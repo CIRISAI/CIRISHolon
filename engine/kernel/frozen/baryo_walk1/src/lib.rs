@@ -2,4 +2,5 @@
 //! reachable by `pub fn` wrappers. The spans are the examples' private items, verbatim; unused items of a span are kept.
 #![allow(dead_code, unused_imports)]
 pub mod x_heat;
+pub mod x_heat2;
 pub mod x_join;

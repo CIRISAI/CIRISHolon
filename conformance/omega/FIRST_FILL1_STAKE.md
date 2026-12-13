@@ -1,6 +1,6 @@
 # FIRST-FILL-1: the heaviest state filled from empty by the walk's Yukawa rates, in a bath held thermal from the first frame
 
-Campaign 119, with 117. **REVISED after one adversarial review, not frozen.** The draft as reviewed is `0fa5211f`; the review
+Campaign 119, with 117. **FROZEN 2026-12-13 by the lead, after one adversarial review (the revision is `bba6aebf`).** The draft as reviewed is `0fa5211f`; the review
 is `first_fill1_prefreeze/REVIEW.md` (B 5, M 6, S 6, N 6), and the lead's ruling, every finding accepted, is applied here in
 one pass and written item by item in `first_fill1_prefreeze/REVIEW_RESPONSE.md`. No instrument for this stake exists, and no
 walk value of it has been computed. Records will be `conformance/omega/first_fill1_runs/`.

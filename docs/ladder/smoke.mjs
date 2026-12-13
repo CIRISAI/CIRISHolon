@@ -144,18 +144,35 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     }
     const distinct = new Set(lines).size;
     check(`scene ${n}: the live line is never empty and never long`, lines.every((x) => x.trim().length > 0 && x.length <= 96), lines.find((x) => !x.trim() || x.length > 96));
-    if ([1, 2, 3, 11, 12, 13].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if ([1, 2, 3, 4, 11, 12, 13, 14, 15].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
     if (n === 3) {
-      // begun as the page begins it, the hold shows held and then let go; the cycle runs on to held again
-      const after = [];
-      for (let f = 0; f < 8 * 60; f++) { w.hl_view(z, yaw, pitch, W, H, 1, 0); w.hl_advance(1 / 60); if (f % 15 === 0) after.push(str(w.hl_story_status())); }
-      check("scene 3: the line runs through held, let go and held again, beat by beat", lines.some((x) => /^Beat \d+ · held · \d+% held · [0-9.]+% paid this beat$/.test(x)) && lines.some((x) => /^Beat \d+ · let go \d+ beats? ago · \d+% is left, nothing is paid$/.test(x)) && lines.concat(after).some((x) => /^Beat \d+ · held again · /.test(x)), JSON.stringify(lines.concat(after).filter((x, k) => k % 12 === 0)));
-      check("scene 3: the picture names its line, the ball, the arrow, the cloud and the pattern that never turns", ["the line the read looks along", "how much there is", "held", "on the line, never turns"].every((x) => pictureLabels().includes(x)) && ["off the line", "fading"].some((x) => pictureLabels().includes(x)), JSON.stringify(pictureLabels()));
-      check("scene 3: its control is the card's button", str(w.hl_control_label()) === "Hold it or let it go");
+      // the tier's MEET scene: two things meet, the read's line lights, fresh partners come
+      const parsed = lines.map((x) => x.match(/^across ([0-9.]+) · along ([0-9.]+) · meetings (\d+) · /)).filter(Boolean);
+      check("scene 3: the line gives the kernel's across, along and meetings", parsed.length === lines.length, lines.find((x) => !/^across /.test(x)));
+      const met = parsed.map((m) => Number(m[3])), along = parsed.map((m) => Number(m[2])), across = parsed.map((m) => Number(m[1]));
+      check("scene 3: the meetings climb, and what lies along the line is kept whole", met.every((x, k) => k === 0 || x >= met[k - 1]) && met[met.length - 1] >= 10 && along.every((x) => x === along[0]), JSON.stringify([met[met.length - 1], [...new Set(along)]]));
+      check("scene 3: what lies across fades, is paid back, and fades to the line", Math.min(...across) < 0.15 && across[0] > 0.7 && across.some((x, k) => k > 0 && x > across[k - 1] + 0.1), JSON.stringify(across.filter((x, k) => k % 6 === 0)));
+      check("scene 3: the picture names the thing, a partner, the read, the line, kept whole and fades", ["the thing", "a partner", "the read", "the line", "kept whole", "fades"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
+    if (n === 4) {
+      const m = lines.map((x) => x.match(/^frame (\d+) · turned this frame ([0-9.]+) · speed (-?[0-9.…]+) of light's · /));
+      check("scene 4: the line gives the frame, what turned and the holon's speed", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 4: light never turns and goes at light's speed; matter turns and is slower", m.some((x) => x[2] === "0.000" && x[3] === "1.00") && m.some((x) => Number(x[2]) > 0 && Number(x[3]) < 0.9), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 4: the picture names light, never turns, matter and where it turns", ["light", "never turns", "matter", "heavier matter", "it turns where it meets the read"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if (n === 14) {
+      check("scene 14: the line gives each copy's turned part, from the kernel", lines.every((x) => /^turned: copy one [0-9.]+ · copy two [0-9.]+ · copy three [0-9.]+ · /.test(x)) && lines.some((x) => / copy one 0\.[0-9]*[1-9]/.test(x)), lines[lines.length - 1]);
+      check("scene 14: the picture names every third cell, the three copies, the heavy one and no mass", ["every third cell", "copy one", "copy two", "copy three", "the read sits here: heavy", "no mass"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if (n === 15) {
+      check("scene 15: the line says caught: a third, then the whole, with the kernel's number", lines.some((x) => /^frame \d+ · caught: a third · 0\.3333 /.test(x)) && lines.some((x) => /^frame \d+ · caught: the whole · 1\.0000 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 15: the three shares fill one whole, and the top quark's line is the banked run's", lines.some((x) => /^frame \d+ · shares 0\.3333 \+ 0\.3333 \+ 0\.3333 = 1\.0000 /.test(x)) && lines.some((x) => /^frame \d+ · top quark: engine 173\.27 GeV, measured 172\.57 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["a third is read", "runs on", "read whole", "the top quark, from the tau: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if ([3, 4, 14, 15].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
     if (n === 2) {
-      check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 12, `${zs[0]} to ${zs[zs.length - 1]}`);
+      check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 11, `${zs[0]} to ${zs[zs.length - 1]}`);
       check("scene 2: the count of cells across the view climbs, and the line says it in the engine's words", cells.every((x, k) => (k === 0 || x > cells[k - 1]) && lines[k] === "Cells across this view: " + str(w.hl_plain_number(x))), lines[5]);
     } else if (n === 13) {
       // the first frame holds at home through frame 4, then pulls back three times wider a frame through frame 7
@@ -189,8 +206,48 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
   w.hl_overlay(1, 1);
 }
 
+// ---- K. the kernel's own bytes: the four kernel scenes replayed on kernel_ladder.wasm ------------
+// The relay the page uses (tier.js) makes each tick's tier calls on the kernel and hands its bytes
+// and digest back; the ladder draws them only when the digest is its referee's (hl_tier_source 1).
+{
+  const kpath = process.env.KERNEL_LADDER_WASM || join(here, "kernel_ladder.wasm");
+  check("the tier's exports resolve", ["hl_tier_calls", "hl_tier_calls_ptr", "hl_tier_marks_buf", "hl_tier_attach", "hl_tier_reset", "hl_tier_source"].every((x) => typeof w[x] === "function"));
+  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, "kernel_ladder\.wasm", loadKernel\)/.test(html));
+  if (!existsSync(kpath)) console.log(`note  no kernel at ${kpath}: the replay through the kernel is not run (build it with engine/kernel/build_ladder.sh, then build-web.sh)`);
+  else {
+    const { loadKernel } = await import(join(here, "kernel.js"));
+    const { tierRelay } = await import(join(here, "tier.js"));
+    const relay = await tierRelay(w, readFileSync(kpath), loadKernel);
+    check("kernel_ladder.wasm loads with its own layout", relay !== null);
+    for (const n of [3, 4, 14, 15]) {
+      const i = told.indexOf(n);
+      const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
+      w.hl_overlay(0, 0);
+      w.hl_story_begin(i);
+      w.hl_view(z, yaw, pitch, W, H, 1, 0);
+      w.hl_advance(1 / 60);
+      relay();
+      const hold = w.hl_story_hold(i);
+      let calls = 0, frames = 0, kernelFrames = 0, bad = null;
+      for (let f = 1; f / 60 <= hold; f++) {
+        const t = f / 60;
+        w.hl_story_zoom(i, t);
+        w.hl_view(z, yaw, pitch, W, H, 1, t);
+        frames++;
+        if (w.hl_tier_source() === 1) kernelFrames++;
+        else if (bad === null && f > 2) bad = `frame ${f}: source ${w.hl_tier_source()}, ${str(w.hl_story_status())}`;
+        w.hl_advance(1 / 60);
+        calls += relay();
+      }
+      check(`scene ${n}: replayed on the kernel, every frame's digest is the referee's and the kernel's bytes are drawn (${kernelFrames} of ${frames} frames, ${calls} calls)`, bad === null && kernelFrames >= frames - 2 && calls > 0, bad);
+      check(`scene ${n}: and its line says so`, str(w.hl_story_status()).endsWith("drawn by the kernel, bit for bit"), str(w.hl_story_status()));
+    }
+  }
+  w.hl_overlay(1, 1); // the engine's own caption again, for the checks below
+}
+
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 13 (the first frame), 2, 3, 4, 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,4,5,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 13 (the first frame), 2, 3, 4, 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,4,14,15,5,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

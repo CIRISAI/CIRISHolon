@@ -285,5 +285,5 @@ fn one_read_shared_a_third_the_whole_and_three_thirds() {
     assert!((s[0] + s[1] + s[2] - 1.0).abs() <= 1e-15, "{s:?}");
     drive(&mut w, mid(15, 5));
     let line = w.line_text();
-    assert!(line.starts_with("top quark: engine 173.27 GeV, measured 172.57"), "{line}");
+    assert!(line.contains("top quark: engine 173.27 GeV, measured 172.57"), "{line}");
 }

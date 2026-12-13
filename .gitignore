@@ -37,3 +37,7 @@ docs/ladder/holon_draw_ladder.wasm
 docs/ladder/draw.js
 docs/ladder/text.js
 docs/ladder/holon-ladder.js
+docs/ladder/kernel.js
+docs/ladder/kernel_ladder.wasm
+# kernel.js's one source is engine/crates/holon-draw/web/kernel.js, copied here by the build
+docs/holon-draw/kernel.js

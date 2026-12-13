@@ -245,13 +245,14 @@ impl Walk {
             Kindof::Mass => format!("frame {} · turned this frame {:.3} · speed {} of light's · {src}", self.frames(), self.turned(), sp(3)),
             Kindof::Copies => format!("turned: copy one {:.3} · copy two {:.3} · copy three {:.3} · {src}", self.out(7), self.out(8), self.out(9)),
             Kindof::Shared => {
+                let f = self.frames();
                 if self.beat() >= 4 {
-                    format!("top quark: engine {TOP_ENGINE_GEV:.2} GeV, measured {TOP_MEASURED_GEV:.2} ± {TOP_MEASURED_ERR_GEV:.2} · {src}")
+                    format!("frame {f} · top quark: engine {TOP_ENGINE_GEV:.2} GeV, measured {TOP_MEASURED_GEV:.2} · {src}")
                 } else if self.beat() == 2 {
                     let s = self.shares();
-                    format!("the three shares {:.4} + {:.4} + {:.4} = {:.4} · {src}", s[0], s[1], s[2], s[0] + s[1] + s[2])
+                    format!("frame {f} · shares {:.4} + {:.4} + {:.4} = {:.4} · {src}", s[0], s[1], s[2], s[0] + s[1] + s[2])
                 } else {
-                    format!("caught: {} · {:.4} of the thing is on the read's copy · {src}", if self.player.seg() == 1 { "the whole" } else { "a third" }, self.caught())
+                    format!("frame {f} · caught: {} · {:.4} on the read's copy · {src}", if self.player.seg() == 1 { "the whole" } else { "a third" }, self.caught())
                 }
             }
         }

@@ -13,7 +13,8 @@
 //! slowing, the other two running on, then `ld_set_cls` moving the read.
 //!
 //! Why the read is shown along the line and not in 3D: the base kernel's 3D walk carries no mass
-//! term. A 3D mass needs a thing, its mirror and the read between them, a tier not yet written.
+//! term. A 3D mass needs a thing, its mirror and the read between them: the consolidator, a
+//! fourth kernel beside the three, which is the next tier.
 //!
 //! Copy `r` is slot `r + 1` of the tier bus (`crate::tier`): three runs of the same script, three
 //! referees natively and three instances of `kernel.wasm` on the page, each drawn from its own

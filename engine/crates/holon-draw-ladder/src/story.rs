@@ -375,7 +375,7 @@ pub static SCENES: [StoryScene; 15] = [
         fine: &[
             "Measured in the frame's own closed loop (STEELMAN.md; conformance/unify/TABLE_ROWS2_RESULTS.md): with the measured horizon taken out of the inputs, the loop of the walk, the joining relation and the lightest neutrino closes on the measured horizon at tan beta 51.9 (0.985 at tan beta 52.0, n* = 3.302e4, giving 1.010e61 cells against the measured 1.026e61), and spans 0.64 to 1.89 across tan beta 48.9 to 55.",
             "Two dashed circles, seen from above and named on the picture: the final horizon measured in the sky (N), and the final horizon the closed loop gives, landing right on top of it. The solid circle is the horizon growing on the engine's clock toward the measured one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
-            "At the top quark's own tan beta (49.26, THIRD-JOIN-1) the loop gives 1.733 times the measured horizon with a cell of one Planck length, and lands on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the Standard Model's coefficient (amendments 1 and 2). One setting for the loop and the top is campaign 136.",
+            "At the top quark's own tan beta (49.26, THIRD-JOIN-1) the loop gives 1.733 times the measured horizon with a cell of one Planck length, and lands on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the Standard Model's coefficient (amendments 1 and 2). One tan beta for the loop and the top quark is campaign 136.",
         ],
         home: (24.0, -FLAT, 1.5),
     },

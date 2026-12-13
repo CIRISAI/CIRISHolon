@@ -4,7 +4,8 @@ This page says what the frame proposes, in plain words. It is about one thing: a
 part of the story is that one read, met at a different size. Every number on the page comes from
 the engine in this repository. The records are listed at the end.
 
-The page before this one is kept whole in `archive/2026-12-07/FRAME.md`.
+The pages before this one are kept whole in `archive/2026-12-07/FRAME.md` and
+`archive/2026-12-13d/FRAME.md`.
 
 ## Space and time come in pieces
 
@@ -48,6 +49,9 @@ Reads add up and never undo. Two reads along one line are one stronger read.
 Under every read is a step that could be run backward, shared by the thing and whatever met it.
 The fading is what is left when the other side's share is not kept.
 
+Both sides are read. Each keeps what lies along the line between them. Each loses a little of what
+lies across it, and what one side loses the other carries away as its mark.
+
 To stay off the line, a pattern pays every beat. Holding it there costs a share of it. Let go, and
 it fades. One pattern
 never turns at all. It sits on the line, no read moves it, and it costs nothing to hold.
@@ -58,8 +62,9 @@ The frame has one read. Every part of this page is that read, met a different wa
 - Three colours read together hold exact thirds. No single one does.
 - Read before the travel in place of after it, matter becomes antimatter.
 - Read on one of three copies, it gives that one a mass.
+- Shared by three copies, it gives each a third, and the three thirds make the whole.
 
-Each of these four is a theorem, checked by machine (`lean/CIRISHolon/`). They hold however
+Each of these five is a theorem, checked by machine (`lean/CIRISHolon/`). They hold however
 strong the read is. The strength sets how big each number is. It does not set what is true.
 
 Two more follow the same read up the sizes. What lasts through travel and read is a thing. And
@@ -73,6 +78,9 @@ A holon is a whole thing: a view of the world that traveling never splits. An at
 A drop of water is one. You are one. The universe, taken all at once, is one too, and its
 record is the horizon.
 
+What is closed holds one whole, and its members hold shares of it. Three colours share one
+charge. Three copies share one read.
+
 Every picture after this is a thing and its reads. From far away, you only need a few facts
 about a thing. Those few facts are what a read keeps.
 
@@ -83,8 +91,8 @@ Left alone, light keeps going the same way. It does not turn around on its own.
 Matter turns around. The more often a thing turns around, the heavier it is. That is what
 mass is, in the frame.
 
-The walk holds three copies of every piece of matter. One read gives exactly one of the three a
-mass. That is why matter comes in three families, with one heavy.
+A thing turns around only where it meets something. Each turn is a read. Light is the one
+pattern no read turns.
 
 ## Why there is something and not nothing
 
@@ -133,6 +141,38 @@ antimatter.
 Read this way, matter comes as a set of sixteen pieces. Of 65,536 ways to read the last mark,
 the walk's own is the only one that gives this set.
 
+## Three copies
+
+Each frame moves a thing one cell in each of three directions. Along the line that runs through
+all three, that is three cells at once.
+
+So a thing lands on every third cell. The cells in between hold two more copies of it. Every
+piece of matter comes in three copies.
+
+A read has a place. One read sits on one copy and gives it its mass. The other two get none.
+
+That is why matter comes in three families, with one heavy.
+
+## One read, shared
+
+A thing can sit on one copy. It can also be spread evenly over all three.
+
+A thing on the read's own copy is read whole. A thing spread over all three copies is read by a
+third. Three thirds make the whole, with nothing left over.
+
+It is the rule of the thirds again. No single thing holds a third of a charge, and three read
+together hold it exactly. Here three copies share one read.
+
+The frame's claim: the heavy family's charged pieces, the top quark, the bottom quark and the tau,
+are read by a third, and its neutral piece is read whole. Give the heavy family's charged pieces
+that third. Then one measured mass tells the engine the mass of the heaviest piece of matter. From
+the tau's mass the engine gets the top quark's: 173.3 GeV, against the measured 172.6. Its answer
+is very close to the one we measure.
+
+It is a gentle test. The top quark's mass moves little when the share moves: a third gives a
+strength of 0.577, and any strength from 0.49 to 0.66 lands within three parts in a hundred. Why
+the charged pieces take a third is a derivation the frame owes.
+
 ## The three forces were one
 
 The engine ran nature's three forces back, and they meet.
@@ -175,8 +215,8 @@ Einstein's law of gravity follows.
 ## The smallest and the biggest are tied together
 
 The little bit of left-over matter sets how big the horizon grows. The engine worked out
-the final size of the horizon from the left-over matter alone. Its answer is less than
-twice the size we measure in the sky.
+the final size of the horizon from the left-over matter alone. Its answer lands right on
+the size we measure in the sky.
 
 So the smallest thing, one frame, and the biggest thing, the edge of the universe, are
 parts of one story.
@@ -206,7 +246,9 @@ The frame says what experiments will find:
 | The two orders, when reads do not change | difference exactly 0.0 | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
 | The two orders, when reads change | predicted, then measured within 0.48% | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
 | When matter began | 1.25e16 to 1.85e16 GeV | `conformance/baryo/overshoot1/CONST_TAU_WALK.md` |
-| Horizon from the left-over matter | 1.979e61 cells, 1.929 times the measured size | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
+| Horizon from the left-over matter, the first pass | 1.979e61 cells, 1.929 times the measured size | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
+| The same, with the loop closed | on the measured size at tan beta 51.9 (0.985 of it at 52.0) | `conformance/unify/TABLE_ROWS2_RESULTS.md` |
+| The closed loop at the top quark's own tan beta | 1.733 times the measured size with a cell of one Planck length; on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the plain model's | `conformance/unify/THIRD_JOIN1_RESULTS.md` and its two amendments |
 | Lightest neutrino | 2.2404 meV; the three add up to 61.36 meV | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
 | The three forces meet | to 0.49%, at 1.04e16 to 1.49e16 GeV | `conformance/unify/RUNNING1_RESULTS.md` |
 | Partner particles | 833 to 2,764 GeV | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
@@ -222,6 +264,9 @@ The frame says what experiments will find:
 | Thirds belong to the group | 36 of 36 groups of three hold exact thirds; 0 of 108 single patterns do | `conformance/omega/HELD_CHARGE1_RESULTS.md` |
 | Read before the travel in place of after | the mirror walk, to 1.6e-9 | `conformance/omega/ANTIPARTICLE_FRAME1_RUN.md` |
 | One read on three copies | one of three given a mass, on 1,296 of 1,296 patterns | `conformance/unify/KEYSTONE1_READ.md` |
+| Why three copies | a frame's step is three cells, and a step of three cells is a lattice three times finer; proved | `lean/CIRISHolon/ForcedThree.lean` |
+| One read shared by three copies | a third each, and the three make the whole; proved | `lean/CIRISHolon/ThirdShare.lean` |
+| The top quark from the tau, with the charged heavy family at a third | 173.27 GeV against the measured 172.57 +- 0.29 | `conformance/unify/THIRD_JOIN1_RESULTS.md` |
 
 The origin of matter was measured in a model of how matter began, run in this repository's
 engine.

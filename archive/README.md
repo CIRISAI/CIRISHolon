@@ -178,3 +178,10 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `GANTT3.md` | where the programme stood on 2026-12-06: twelve live fronts and the order of what was owed | `GANTT3.md`, written fresh on 2026-12-13 from the fair table's remaining rows; `CAMPAIGNS.md` for each front's own state |
+
+## 2026-12-13d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `FRAME.md` | the frame in plain words as written on 2026-12-08: one read met four ways, with the three copies under "What mass is" | `FRAME.md`, written fresh on 2026-12-13: the read as a meeting of two sides, "Three copies" and "One read, shared" as sections of their own, the closed loop's horizon, and the whole a closed set holds |
+

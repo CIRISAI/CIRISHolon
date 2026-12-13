@@ -1,0 +1,1192 @@
+grace-sched: 124251-2b65fa queued: holon:cellbeat3 sum E3 0 2 64 16 12, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124251-0a9607 queued: holon:cellbeat3 sum E3 0 0 64 16 12, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124251-8b12a0 queued: holon:cellbeat3 sum E3 0 0 64 16 48, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124251-0a5da8 queued: holon:cellbeat3 sum E3 0 1 64 16 12, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124251-2b65fa running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 12 conformance/unify/cell_beat3
+grace-sched: 124251-0a9607 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 12 conformance/unify/cell_beat3
+grace-sched: 124251-8b12a0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 48 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 12: 0 rows in 0.0 s
+grace-sched: 124251-0a5da8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 12 conformance/unify/cell_beat3
+grace-sched: 124251-0a9607 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 124252-a3fd9c queued: holon:cellbeat3 sum E3 0 1 64 16 48, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124252-a3fd9c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 48 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 12: 64 rows in 11.7 s
+grace-sched: 124251-2b65fa done: rc 0, 12 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 12: 64 rows in 11.7 s
+grace-sched: 124304-643e9b queued: holon:cellbeat3 sum E3 0 2 64 16 48, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124251-0a5da8 done: rc 0, 12 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124304-643e9b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 48 conformance/unify/cell_beat3
+grace-sched: 124304-b97062 queued: holon:cellbeat3 sum E3 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124304-b97062 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 48: 64 rows in 130.9 s
+grace-sched: 124251-8b12a0 done: rc 0, 131 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124503-86db13 queued: holon:cellbeat3 sum E3 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124503-86db13 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 48: 64 rows in 130.1 s
+grace-sched: 124252-a3fd9c done: rc 0, 131 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124504-457132 queued: holon:cellbeat3 sum E3 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124504-457132 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 48: 64 rows in 130.0 s
+grace-sched: 124304-643e9b done: rc 0, 130 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124515-1cfcaf queued: holon:cellbeat3 sum E3 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124515-1cfcaf running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 178.1 s
+grace-sched: 124304-b97062 done: rc 0, 178 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124604-ae2cd9 queued: holon:cellbeat3 sum E3 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124604-ae2cd9 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 96: 51 rows in 154.1 s
+grace-sched: 124503-86db13 done: rc 0, 155 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124738-16a043 queued: holon:cellbeat3 sum E3 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124738-16a043 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 156.6 s
+grace-sched: 124515-1cfcaf done: rc 0, 157 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124752-239e70 queued: holon:cellbeat3 sum E1 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124752-239e70 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 173.0 s
+grace-sched: 124504-457132 done: rc 0, 173 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124758-75a0a2 queued: holon:cellbeat3 sum E1 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124758-75a0a2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 150.7 s
+grace-sched: 124604-ae2cd9 done: rc 0, 151 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 124835-1dbb89 queued: holon:cellbeat3 sum E1 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 124835-1dbb89 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 96: 48 rows in 192.0 s
+grace-sched: 124738-16a043 done: rc 0, 192 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125051-914168 queued: holon:cellbeat3 sum E1 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125051-914168 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 190.5 s
+grace-sched: 124752-239e70 done: rc 0, 191 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125103-bf5a8c queued: holon:cellbeat3 sum E1 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125103-bf5a8c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 194.0 s
+grace-sched: 124758-75a0a2 done: rc 0, 194 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125113-15b683 queued: holon:cellbeat3 sum E1 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125113-15b683 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 190.7 s
+grace-sched: 124835-1dbb89 done: rc 0, 191 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125147-6bb12e queued: holon:cellbeat3 sum E2 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125147-6bb12e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 96: 47 rows in 155.6 s
+grace-sched: 125051-914168 done: rc 0, 156 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125328-0ff866 queued: holon:cellbeat3 sum E2 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125328-0ff866 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 153.3 s
+grace-sched: 125103-bf5a8c done: rc 0, 154 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125338-261e1c queued: holon:cellbeat3 sum E2 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125338-261e1c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 147.6 s
+grace-sched: 125113-15b683 done: rc 0, 148 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125341-bbb16b queued: holon:cellbeat3 sum E2 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125341-bbb16b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 162.1 s
+grace-sched: 125147-6bb12e done: rc 0, 162 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125430-08c39c queued: holon:cellbeat3 sum E2 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125430-08c39c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 64 lfac 16 lcap 96: 52 rows in 172.8 s
+grace-sched: 125328-0ff866 done: rc 0, 173 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125621-4f42cd queued: holon:cellbeat3 sum E2 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125621-4f42cd running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 162.9 s
+grace-sched: 125341-bbb16b done: rc 0, 163 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125625-ecfa32 queued: holon:cellbeat3 sum EQ 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125625-ecfa32 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 171.3 s
+grace-sched: 125338-261e1c done: rc 0, 171 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125630-0fe106 queued: holon:cellbeat3 sum EQ 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125630-0fe106 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 167.8 s
+grace-sched: 125430-08c39c done: rc 0, 168 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125718-d9b920 queued: holon:cellbeat3 sum EQ 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125718-d9b920 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 142.8 s
+grace-sched: 125625-ecfa32 done: rc 0, 143 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125848-420b90 queued: holon:cellbeat3 sum EQ 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125848-420b90 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 2 g 64 lfac 16 lcap 96: 48 rows in 147.2 s
+grace-sched: 125621-4f42cd done: rc 0, 147 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125849-ce55b4 queued: holon:cellbeat3 sum EQ 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125849-ce55b4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 149.8 s
+grace-sched: 125630-0fe106 done: rc 0, 150 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125900-608558 queued: holon:cellbeat3 sum EQ 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125900-608558 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 120.8 s
+grace-sched: 125718-d9b920 done: rc 0, 121 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 125920-aeb2d4 queued: holon:cellbeat3 sum E3 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 125920-aeb2d4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 142.8 s
+grace-sched: 125849-ce55b4 done: rc 0, 143 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130113-04d46b queued: holon:cellbeat3 sum E3 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130113-04d46b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 1 g 64 lfac 16 lcap 96: 46 rows in 153.2 s
+grace-sched: 125848-420b90 done: rc 0, 153 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130122-b44bba queued: holon:cellbeat3 sum E3 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130122-b44bba waits: memory: needs 1.6 GB for its cap and 0.1 GB plus the 6 GB floor for its expected peak, 1.6 GB projected free once running jobs reach their peaks
+DONE sum EQ start 0 axis 2 g 64 lfac 16 lcap 96: 63 rows in 142.5 s
+grace-sched: 125900-608558 done: rc 0, 143 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130124-e60ff5 queued: holon:cellbeat3 sum E3 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130124-e60ff5 waits: memory: needs 1.6 GB for its cap and 0.1 GB plus the 6 GB floor for its expected peak, 1.6 GB projected free once running jobs reach their peaks
+grace-sched: 130122-b44bba running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 130124-e60ff5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 0 g 64 lfac 16 lcap 96: 64 rows in 168.4 s
+grace-sched: 125920-aeb2d4 done: rc 0, 169 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130209-28321d queued: holon:cellbeat3 sum E3 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130209-28321d waits: memory: needs 1.6 GB for its cap and 0.1 GB plus the 6 GB floor for its expected peak, 3.1 GB projected free once running jobs reach their peaks
+grace-sched: 130209-28321d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 1 g 64 lfac 16 lcap 96: 64 rows in 142.2 s
+grace-sched: 130122-b44bba done: rc 0, 143 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130349-e4c652 queued: holon:cellbeat3 sum E3 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130349-e4c652 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 1 g 64 lfac 16 lcap 96: 64 rows in 145.2 s
+grace-sched: 130124-e60ff5 done: rc 0, 145 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130353-5cc8d9 queued: holon:cellbeat3 sum E3 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130353-5cc8d9 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 0 g 64 lfac 16 lcap 96: 49 rows in 163.9 s
+grace-sched: 130113-04d46b done: rc 0, 164 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130357-3d0a44 queued: holon:cellbeat3 sum E3 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130357-3d0a44 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 2 g 64 lfac 16 lcap 96: 64 rows in 143.3 s
+grace-sched: 130209-28321d done: rc 0, 144 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130439-b4fa95 queued: holon:cellbeat3 sum E3 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130439-b4fa95 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 0 g 64 lfac 16 lcap 96: 64 rows in 109.1 s
+grace-sched: 130357-3d0a44 done: rc 0, 109 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130547-1e9fec queued: holon:cellbeat3 sum E3 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130547-1e9fec running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 2 g 64 lfac 16 lcap 96: 54 rows in 130.6 s
+grace-sched: 130349-e4c652 done: rc 0, 131 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130600-05b214 queued: holon:cellbeat3 sum E3 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130600-05b214 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 0 g 64 lfac 16 lcap 96: 64 rows in 149.9 s
+grace-sched: 130353-5cc8d9 done: rc 0, 150 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130623-61bee6 queued: holon:cellbeat3 sum E3 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130623-61bee6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 1 g 64 lfac 16 lcap 96: 64 rows in 110.5 s
+grace-sched: 130439-b4fa95 done: rc 0, 111 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130630-e6feda queued: holon:cellbeat3 sum E1 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130630-e6feda running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 1 g 64 lfac 16 lcap 96: 50 rows in 106.6 s
+grace-sched: 130547-1e9fec done: rc 0, 107 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130734-831f90 queued: holon:cellbeat3 sum E1 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130734-831f90 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 2 g 64 lfac 16 lcap 96: 64 rows in 109.1 s
+grace-sched: 130600-05b214 done: rc 0, 109 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130750-c904d4 queued: holon:cellbeat3 sum E1 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130750-c904d4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 0 g 64 lfac 16 lcap 96: 64 rows in 143.4 s
+grace-sched: 130630-e6feda done: rc 0, 143 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130854-07750f queued: holon:cellbeat3 sum E1 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130854-07750f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 2 g 64 lfac 16 lcap 96: 61 rows in 160.0 s
+grace-sched: 130623-61bee6 done: rc 0, 160 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130904-f3ce4a queued: holon:cellbeat3 sum E1 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130904-f3ce4a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 1 g 64 lfac 16 lcap 96: 64 rows in 107.3 s
+grace-sched: 130750-c904d4 done: rc 0, 107 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130938-5b2bbe queued: holon:cellbeat3 sum E1 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130938-5b2bbe running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 0 g 64 lfac 16 lcap 96: 56 rows in 130.8 s
+grace-sched: 130734-831f90 done: rc 0, 131 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 130946-cd4a7d queued: holon:cellbeat3 sum E1 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 130946-cd4a7d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 1 g 64 lfac 16 lcap 96: 51 rows in 115.9 s
+grace-sched: 130854-07750f done: rc 0, 116 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131051-dbc01a queued: holon:cellbeat3 sum E1 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131051-dbc01a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 2 g 64 lfac 16 lcap 96: 64 rows in 113.1 s
+grace-sched: 130904-f3ce4a done: rc 0, 113 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131057-1ea62b queued: holon:cellbeat3 sum E1 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131057-1ea62b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 2 g 64 lfac 16 lcap 96: 61 rows in 115.6 s
+grace-sched: 130938-5b2bbe done: rc 0, 116 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131134-cf7768 queued: holon:cellbeat3 sum E1 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131134-cf7768 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 0 g 64 lfac 16 lcap 96: 64 rows in 130.3 s
+grace-sched: 130946-cd4a7d done: rc 0, 130 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131157-ad4679 queued: holon:cellbeat3 sum E1 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131157-ad4679 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 0 g 64 lfac 16 lcap 96: 55 rows in 108.2 s
+grace-sched: 131051-dbc01a done: rc 0, 108 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131240-8dbf7c queued: holon:cellbeat3 sum E1 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131240-8dbf7c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 1 g 64 lfac 16 lcap 96: 64 rows in 106.4 s
+grace-sched: 131057-1ea62b done: rc 0, 107 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131245-9e9e4a queued: holon:cellbeat3 sum E3P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131245-9e9e4a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 1 g 64 lfac 16 lcap 96: 60 rows in 117.1 s
+grace-sched: 131134-cf7768 done: rc 0, 117 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131332-1cafac queued: holon:cellbeat3 sum E3P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131332-1cafac running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 2 g 64 lfac 16 lcap 96: 64 rows in 103.8 s
+grace-sched: 131157-ad4679 done: rc 0, 104 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131341-2f8efd queued: holon:cellbeat3 sum E3P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131341-2f8efd running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 2 g 64 lfac 16 lcap 96: 58 rows in 122.4 s
+grace-sched: 131240-8dbf7c done: rc 0, 123 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131443-5afc83 queued: holon:cellbeat3 sum E3P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131443-5afc83 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 118.5 s
+grace-sched: 131245-9e9e4a done: rc 0, 119 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131444-9525ad queued: holon:cellbeat3 sum E3P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131444-9525ad running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 0 g 64 lfac 16 lcap 96: 58 rows in 120.4 s
+grace-sched: 131332-1cafac done: rc 0, 121 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131533-ad5fde queued: holon:cellbeat3 sum E3P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131533-ad5fde waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+DONE sum E3P7 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 113.1 s
+grace-sched: 131341-2f8efd done: rc 0, 113 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131535-0c6a7a queued: holon:cellbeat3 sum E3P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131535-0c6a7a waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+DONE sum E3P7 start 0 axis 1 g 64 lfac 16 lcap 96: 53 rows in 109.4 s
+grace-sched: 131443-5afc83 done: rc 0, 110 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131633-8cb911 queued: holon:cellbeat3 sum E3P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131633-8cb911 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+DONE sum E3P7 start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 144.3 s
+grace-sched: 131444-9525ad done: rc 0, 144 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131709-16ff25 queued: holon:cellbeat3 sum E3P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131709-16ff25 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 131535-0c6a7a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 131709-16ff25 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 131633-8cb911 waits: memory: needs 1.6 GB for its cap and 0.1 GB plus the 6 GB floor for its expected peak, 1.6 GB projected free once running jobs reach their peaks
+grace-sched: 131533-ad5fde running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 131633-8cb911 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 0 g 64 lfac 16 lcap 96: 64 rows in 99.8 s
+grace-sched: 131633-8cb911 done: rc 0, 100 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+DONE sum E3P7 start 5 axis 1 g 64 lfac 16 lcap 96: 64 rows in 103.4 s
+grace-sched: 131926-76cba3 queued: holon:cellbeat3 sum E3P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131709-16ff25 done: rc 0, 104 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 131926-76cba3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 131926-d07dce queued: holon:cellbeat3 sum E3P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 131926-d07dce running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 2 g 64 lfac 16 lcap 96: 32 rows in 141.4 s
+grace-sched: 131533-ad5fde done: rc 0, 142 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132005-6c7bb3 queued: holon:cellbeat3 sum E3P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132005-6c7bb3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 0 g 64 lfac 16 lcap 96: 64 rows in 153.1 s
+grace-sched: 131535-0c6a7a done: rc 0, 153 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132015-446904 queued: holon:cellbeat3 sum E3P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132015-446904 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 1 g 64 lfac 16 lcap 96: 32 rows in 106.2 s
+grace-sched: 131926-76cba3 done: rc 0, 106 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132112-c409a6 queued: holon:cellbeat3 sum E3P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132112-c409a6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 2 g 64 lfac 16 lcap 96: 64 rows in 135.8 s
+grace-sched: 131926-d07dce done: rc 0, 136 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132142-281fa6 queued: holon:cellbeat3 sum E3P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132142-281fa6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 2 g 64 lfac 16 lcap 96: 60 rows in 154.4 s
+grace-sched: 132005-6c7bb3 done: rc 0, 154 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132240-1157c2 queued: holon:cellbeat3 sum E3P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132240-1157c2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 0 g 64 lfac 16 lcap 96: 64 rows in 158.0 s
+grace-sched: 132015-446904 done: rc 0, 158 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132254-f9a834 queued: holon:cellbeat3 sum E3P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132254-f9a834 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 0 g 64 lfac 16 lcap 96: 59 rows in 140.0 s
+grace-sched: 132112-c409a6 done: rc 0, 140 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132333-94d351 queued: holon:cellbeat3 sum E3P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132333-94d351 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 1 g 64 lfac 16 lcap 96: 64 rows in 124.3 s
+grace-sched: 132142-281fa6 done: rc 0, 124 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132348-5f1c15 queued: holon:cellbeat3 sum E1P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132348-5f1c15 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 1 g 64 lfac 16 lcap 96: 57 rows in 162.9 s
+grace-sched: 132240-1157c2 done: rc 0, 163 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132523-660fd7 queued: holon:cellbeat3 sum E1P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132523-660fd7 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 2 g 64 lfac 16 lcap 96: 64 rows in 162.8 s
+grace-sched: 132254-f9a834 done: rc 0, 163 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132538-fdfdea queued: holon:cellbeat3 sum E1P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132538-fdfdea running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 0 g 64 lfac 16 lcap 96: 64 rows in 125.6 s
+grace-sched: 132348-5f1c15 done: rc 0, 126 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132554-fbe062 queued: holon:cellbeat3 sum E1P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132554-fbe062 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 2 g 64 lfac 16 lcap 96: 60 rows in 163.4 s
+grace-sched: 132333-94d351 done: rc 0, 164 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132617-e647d6 queued: holon:cellbeat3 sum E1P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132617-e647d6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 0 g 64 lfac 16 lcap 96: 42 rows in 126.8 s
+grace-sched: 132523-660fd7 done: rc 0, 127 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132731-5f6175 queued: holon:cellbeat3 sum E1P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132731-5f6175 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 1 g 64 lfac 16 lcap 96: 64 rows in 121.5 s
+grace-sched: 132538-fdfdea done: rc 0, 122 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132740-650f3f queued: holon:cellbeat3 sum E1P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132740-650f3f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 1 g 64 lfac 16 lcap 96: 62 rows in 121.4 s
+grace-sched: 132554-fbe062 done: rc 0, 122 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132756-34c21e queued: holon:cellbeat3 sum E1P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132756-34c21e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 2 g 64 lfac 16 lcap 96: 64 rows in 130.7 s
+grace-sched: 132617-e647d6 done: rc 0, 131 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132829-aa0d84 queued: holon:cellbeat3 sum E1P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132829-aa0d84 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 2 g 64 lfac 16 lcap 96: 55 rows in 122.8 s
+grace-sched: 132731-5f6175 done: rc 0, 123 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 132934-f3405f queued: holon:cellbeat3 sum E1P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 132934-f3405f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 0 g 64 lfac 16 lcap 96: 64 rows in 143.5 s
+grace-sched: 132740-650f3f done: rc 0, 144 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133004-61a11f queued: holon:cellbeat3 sum E1P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133004-61a11f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 0 g 64 lfac 16 lcap 96: 63 rows in 133.9 s
+grace-sched: 132756-34c21e done: rc 0, 134 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133011-3420d4 queued: holon:cellbeat3 sum E1P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133011-3420d4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 1 g 64 lfac 16 lcap 96: 64 rows in 121.5 s
+grace-sched: 132829-aa0d84 done: rc 0, 122 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133031-6c504a queued: holon:cellbeat3 sum E1P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133031-6c504a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 1 g 64 lfac 16 lcap 96: 53 rows in 127.0 s
+grace-sched: 132934-f3405f done: rc 0, 127 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133142-9ef6b1 queued: holon:cellbeat3 sum E1P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133142-9ef6b1 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 2 g 64 lfac 16 lcap 96: 64 rows in 123.3 s
+grace-sched: 133011-3420d4 done: rc 0, 124 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133215-537587 queued: holon:cellbeat3 sum E1P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133215-537587 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 2 g 64 lfac 16 lcap 96: 64 rows in 142.1 s
+grace-sched: 133004-61a11f done: rc 0, 142 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133227-53b197 queued: holon:cellbeat3 sum E1P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133227-53b197 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 0 g 64 lfac 16 lcap 96: 64 rows in 137.3 s
+grace-sched: 133031-6c504a done: rc 0, 137 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133249-20ded4 queued: holon:cellbeat3 sum E1P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133249-20ded4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 0 g 64 lfac 16 lcap 96: 55 rows in 136.8 s
+grace-sched: 133142-9ef6b1 done: rc 0, 137 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133359-028002 queued: holon:cellbeat3 sum E1P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133359-028002 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 1 g 64 lfac 16 lcap 96: 64 rows in 119.2 s
+grace-sched: 133215-537587 done: rc 0, 119 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133415-b80b96 queued: holon:cellbeat3 wsum E1 128, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133415-b80b96 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:1000000 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs wsum E1 128 conformance/unify/cell_beat3
+DONE wsum E1 g 128
+grace-sched: 133415-b80b96 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133416-e1e97b queued: holon:cellbeat3 wsum E2 128, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133416-e1e97b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:1000000 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs wsum E2 128 conformance/unify/cell_beat3
+DONE wsum E2 g 128
+grace-sched: 133416-e1e97b done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133417-b4b78a queued: holon:cellbeat3 wsum E3 128, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133417-b4b78a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:1000000 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs wsum E3 128 conformance/unify/cell_beat3
+DONE wsum E3 g 128
+grace-sched: 133417-b4b78a done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133418-5cce80 queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133418-5cce80 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 1 g 64 lfac 16 lcap 96: 63 rows in 137.3 s
+grace-sched: 133227-53b197 done: rc 0, 137 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133445-41ca63 queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133445-41ca63 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 2 g 64 lfac 16 lcap 96: 64 rows in 137.0 s
+grace-sched: 133249-20ded4 done: rc 0, 137 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133506-ee105b queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133506-ee105b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 2 g 64 lfac 16 lcap 96: 54 rows in 103.0 s
+grace-sched: 133359-028002 done: rc 0, 103 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 133543-2c37ee queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133543-2c37ee running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 64 rows in 85.6 s
+grace-sched: 133445-41ca63 done: rc 0, 86 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 133611-e62b26 queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133611-e62b26 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 61 rows in 89.2 s
+grace-sched: 133506-ee105b done: rc 0, 89 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 133636-ad6a67 queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133636-ad6a67 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 64 rows in 104.9 s
+grace-sched: 133636-ad6a67 done: rc 0, 105 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 133822-7c048b queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133822-7c048b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 45 rows in 75.7 s
+grace-sched: 133822-7c048b done: rc 0, 76 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 133938-a0940b queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 133938-a0940b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 64 rows in 378.8 s
+grace-sched: 133418-5cce80 done: rc 0, 379 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134038-8e9a52 queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134038-8e9a52 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 47 rows in 389.6 s
+grace-sched: 133543-2c37ee done: rc 0, 390 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134213-8826f0 queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134213-8826f0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 64 rows in 363.0 s
+grace-sched: 133611-e62b26 done: rc 0, 363 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134215-3383e9 queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134215-3383e9 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 62 rows in 69.9 s
+grace-sched: 134213-8826f0 done: rc 0, 70 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134324-2f8c1f queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134324-2f8c1f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 62 rows in 71.6 s
+grace-sched: 134215-3383e9 done: rc 0, 72 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134327-02bafb queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134327-02bafb running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 27 rows in 327.0 s
+grace-sched: 133938-a0940b done: rc 0, 327 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134505-b15136 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134505-b15136 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 64 rows in 306.0 s
+grace-sched: 134038-8e9a52 done: rc 0, 306 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134544-a13e47 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134544-a13e47 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 61 rows in 67.8 s
+grace-sched: 134505-b15136 done: rc 0, 68 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134614-a8e9f7 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134614-a8e9f7 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 51 rows in 65.8 s
+grace-sched: 134544-a13e47 done: rc 0, 66 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134651-e04f10 queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134651-e04f10 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 29 rows in 286.8 s
+grace-sched: 134324-2f8c1f done: rc 0, 287 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134811-6920c5 queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134811-6920c5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 64 rows in 285.5 s
+grace-sched: 134327-02bafb done: rc 0, 286 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134813-01fb6d queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134813-01fb6d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 62 rows in 77.8 s
+grace-sched: 134811-6920c5 done: rc 0, 78 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134929-eb36f5 queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134929-eb36f5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 62 rows in 79.2 s
+grace-sched: 134813-01fb6d done: rc 0, 79 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 134933-46d5e0 queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 134933-46d5e0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 37 rows in 299.5 s
+grace-sched: 134614-a8e9f7 done: rc 0, 300 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135114-e3adee queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135114-e3adee running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 64 rows in 303.3 s
+grace-sched: 134651-e04f10 done: rc 0, 304 s, need 0.03 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135154-0f465f queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135154-0f465f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 61 rows in 68.0 s
+grace-sched: 135114-e3adee done: rc 0, 68 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135222-c76947 queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135222-c76947 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 51 rows in 65.2 s
+grace-sched: 135154-0f465f done: rc 0, 65 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135300-e9b92d queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135300-e9b92d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 28 rows in 297.0 s
+grace-sched: 134929-eb36f5 done: rc 0, 297 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135427-d42ef5 queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135427-d42ef5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 64 rows in 297.0 s
+grace-sched: 134933-46d5e0 done: rc 0, 297 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135430-64f6c5 queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135430-64f6c5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 121 rows in 125.6 s
+grace-sched: 135430-64f6c5 done: rc 0, 126 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 135636-77d40b queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135636-77d40b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 121 rows in 132.4 s
+grace-sched: 135427-d42ef5 done: rc 0, 133 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 135640-baa13a queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135640-baa13a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 128 rows in 252.9 s
+grace-sched: 135300-e9b92d done: rc 0, 253 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 135714-d2cf1a queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135714-d2cf1a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 37 rows in 322.5 s
+grace-sched: 135222-c76947 done: rc 0, 323 s, need 0.02 GB (memory.peak 0.03, estimate 0.1)
+grace-sched: 135745-db5fb6 queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135745-db5fb6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 126 rows in 131.3 s
+grace-sched: 135714-d2cf1a done: rc 0, 131 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 135925-193ed9 queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135925-193ed9 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 119 rows in 120.2 s
+grace-sched: 135745-db5fb6 done: rc 0, 120 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 135946-9658b3 queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 135946-9658b3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 128 rows in 252.2 s
+grace-sched: 135640-baa13a done: rc 0, 252 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140053-512abb queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 44 rows in 256.6 s
+grace-sched: 140053-512abb running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+grace-sched: 135636-77d40b done: rc 0, 257 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140053-4fde69 queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140053-4fde69 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 123 rows in 128.7 s
+grace-sched: 140053-512abb done: rc 0, 129 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140302-a1e67a queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140302-a1e67a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 123 rows in 133.6 s
+grace-sched: 140053-4fde69 done: rc 0, 134 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140307-ea162d queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140307-ea162d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 56 rows in 254.1 s
+grace-sched: 135925-193ed9 done: rc 0, 254 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140340-e84977 queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140340-e84977 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 128 rows in 261.7 s
+grace-sched: 135946-9658b3 done: rc 0, 262 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140408-0575fd queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140408-0575fd running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 126 rows in 120.6 s
+grace-sched: 140340-e84977 done: rc 0, 121 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140541-45a726 queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140541-45a726 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 117 rows in 120.2 s
+grace-sched: 140408-0575fd done: rc 0, 120 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140609-c04514 queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140609-c04514 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 48 rows in 298.1 s
+grace-sched: 140302-a1e67a done: rc 0, 298 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140800-7e81fc queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140800-7e81fc running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 128 rows in 307.7 s
+grace-sched: 140307-ea162d done: rc 0, 308 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 140816-3250a2 queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 140816-3250a2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 122 rows in 128.7 s
+grace-sched: 140800-7e81fc done: rc 0, 129 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141010-1b47ac queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141010-1b47ac running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 119 rows in 127.9 s
+grace-sched: 140816-3250a2 done: rc 0, 128 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141024-bc7615 queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141024-bc7615 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 62 rows in 299.0 s
+grace-sched: 140541-45a726 done: rc 0, 299 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141040-16b741 queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141040-16b741 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 128 rows in 309.5 s
+grace-sched: 140609-c04514 done: rc 0, 310 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141119-a9d5e0 queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141119-a9d5e0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 127 rows in 158.5 s
+grace-sched: 141040-16b741 done: rc 0, 159 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141320-aab8e3 queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141320-aab8e3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 121 rows in 138.7 s
+grace-sched: 141119-a9d5e0 done: rc 0, 139 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141338-d2c9f8 queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141338-d2c9f8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 48 rows in 293.6 s
+grace-sched: 141010-1b47ac done: rc 0, 294 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141504-7a1839 queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141504-7a1839 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 128 rows in 295.1 s
+grace-sched: 141024-bc7615 done: rc 0, 295 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141520-b00cf7 queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141520-b00cf7 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 128 lfac 16 lcap 96: 122 rows in 120.2 s
+grace-sched: 141504-7a1839 done: rc 0, 120 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141705-d5e935 queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141705-d5e935 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 128 lfac 16 lcap 96: 119 rows in 119.4 s
+grace-sched: 141520-b00cf7 done: rc 0, 120 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141720-16578c queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141720-16578c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 57 rows in 258.7 s
+grace-sched: 141320-aab8e3 done: rc 0, 259 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141739-a3689b queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141739-a3689b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 128 lfac 16 lcap 96: 128 rows in 258.9 s
+grace-sched: 141338-d2c9f8 done: rc 0, 259 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141758-807e55 queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 141758-807e55 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 141758-807e55 done: rc -15, 5 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141705-d5e935 done: rc -15, 59 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141720-16578c done: rc -15, 44 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 141739-a3689b done: rc -15, 25 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142829-131a16 queued: holon:cellbeat3 sum E3 0 1 64 16 12, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142829-539680 queued: holon:cellbeat3 sum E3 0 2 64 16 12, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142829-5953b0 queued: holon:cellbeat3 sum E3 0 0 64 16 48, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142829-94c712 queued: holon:cellbeat3 sum E3 0 0 64 16 12, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142829-131a16 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 12 conformance/unify/cell_beat3
+grace-sched: 142829-539680 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 12 conformance/unify/cell_beat3
+grace-sched: 142829-5953b0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 48 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 12: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 12: 0 rows in 0.0 s
+grace-sched: 142829-94c712 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 12 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 48: 0 rows in 0.0 s
+grace-sched: 142829-131a16 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142829-539680 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 12: 0 rows in 0.0 s
+grace-sched: 142829-94c712 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142830-669d98 queued: holon:cellbeat3 sum E3 0 2 64 16 48, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142830-4c6d9f queued: holon:cellbeat3 sum E3 0 1 64 16 48, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142830-9eab5f queued: holon:cellbeat3 sum E3 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142829-5953b0 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142830-669d98 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 48 conformance/unify/cell_beat3
+grace-sched: 142830-4c6d9f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 48 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 48: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 48: 0 rows in 0.0 s
+grace-sched: 142830-9eab5f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142831-394da4 queued: holon:cellbeat3 sum E3 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142830-669d98 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142831-394da4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142830-9eab5f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142830-4c6d9f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142831-c2b776 queued: holon:cellbeat3 sum E3 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142831-394da4 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142831-1ad629 queued: holon:cellbeat3 sum E3 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142831-bd1897 queued: holon:cellbeat3 sum E3 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142831-c2b776 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142831-4c3c22 queued: holon:cellbeat3 sum E3 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142831-1ad629 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142831-bd1897 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142831-4c3c22 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142831-1ad629 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142831-c2b776 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142831-4c3c22 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142832-f183f8 queued: holon:cellbeat3 sum E1 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142832-f3be3e queued: holon:cellbeat3 sum E1 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142831-bd1897 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142832-5a8c7f queued: holon:cellbeat3 sum E1 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142832-f183f8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142832-f3be3e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142832-0f4834 queued: holon:cellbeat3 sum E1 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142832-5a8c7f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142832-0f4834 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142832-f183f8 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142832-f3be3e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142832-0f4834 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142832-21de55 queued: holon:cellbeat3 sum E1 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142832-c78e3c queued: holon:cellbeat3 sum E1 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142833-bbe3e3 queued: holon:cellbeat3 sum E2 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142832-5a8c7f done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142832-21de55 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142832-c78e3c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142833-bbe3e3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142833-1fba50 queued: holon:cellbeat3 sum E2 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142832-21de55 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142833-1fba50 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142833-bbe3e3 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142832-c78e3c done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E2 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142833-ac87a2 queued: holon:cellbeat3 sum E2 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142833-16e84e queued: holon:cellbeat3 sum E2 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142833-0de848 queued: holon:cellbeat3 sum E2 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142833-1fba50 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142833-ac87a2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142833-16e84e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142833-0de848 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E2 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142834-b9cb80 queued: holon:cellbeat3 sum E2 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142833-16e84e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142833-ac87a2 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142834-b9cb80 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142833-0de848 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E2 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142834-46d8fa queued: holon:cellbeat3 sum EQ 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142834-d75e97 queued: holon:cellbeat3 sum EQ 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142834-b9cb80 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142834-2685de queued: holon:cellbeat3 sum EQ 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142834-46d8fa running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142834-d75e97 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum EQ start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142834-239631 queued: holon:cellbeat3 sum EQ 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142834-2685de running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142834-239631 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142834-d75e97 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142834-46d8fa done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum EQ start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142834-239631 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142835-2fec32 queued: holon:cellbeat3 sum EQ 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142835-a69b62 queued: holon:cellbeat3 sum EQ 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142835-ac1b8c queued: holon:cellbeat3 sum E3 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142834-2685de done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142835-2fec32 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142835-a69b62 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum EQ 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142835-ac1b8c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum EQ start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142835-a554aa queued: holon:cellbeat3 sum E3 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142835-a69b62 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142835-2fec32 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142835-a554aa running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142835-ac1b8c done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142835-95f796 queued: holon:cellbeat3 sum E3 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142835-3a3322 queued: holon:cellbeat3 sum E3 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142836-4ee789 queued: holon:cellbeat3 sum E3 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142835-95f796 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142835-a554aa done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142835-3a3322 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142836-4ee789 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142836-46605e queued: holon:cellbeat3 sum E3 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142836-4ee789 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142835-3a3322 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142835-95f796 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142836-46605e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142836-0ed0ef queued: holon:cellbeat3 sum E3 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142836-a8860e queued: holon:cellbeat3 sum E3 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142836-e2074d queued: holon:cellbeat3 sum E3 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142836-0ed0ef running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142836-a8860e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142836-46605e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142836-e2074d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142836-0ed0ef done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142836-a8860e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142837-b5de49 queued: holon:cellbeat3 sum E3 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142837-b7f5b8 queued: holon:cellbeat3 sum E3 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142836-e2074d done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142837-ea71d1 queued: holon:cellbeat3 sum E3 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142837-b5de49 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142837-b7f5b8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142837-ea71d1 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142837-5b5ed8 queued: holon:cellbeat3 sum E1 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142837-5b5ed8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142837-b7f5b8 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142837-b5de49 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142837-ea71d1 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142838-9fabf1 queued: holon:cellbeat3 sum E1 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-dc7aca queued: holon:cellbeat3 sum E1 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-6d204e queued: holon:cellbeat3 sum E1 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142837-5b5ed8 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142838-9fabf1 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142838-dc7aca running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142838-6d204e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142838-b863f5 queued: holon:cellbeat3 sum E1 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-9fabf1 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142838-b863f5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142838-dc7aca done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142838-6d204e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142838-c2a68f queued: holon:cellbeat3 sum E1 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-c3ac93 queued: holon:cellbeat3 sum E1 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-83b7ab queued: holon:cellbeat3 sum E1 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-b863f5 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142838-c2a68f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 5 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142838-c3ac93 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142838-83b7ab running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142839-f53e10 queued: holon:cellbeat3 sum E1 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142838-c2a68f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142839-f53e10 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142838-83b7ab done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142838-c3ac93 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142839-1a93b1 queued: holon:cellbeat3 sum E1 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142839-25c67c queued: holon:cellbeat3 sum E1 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142839-f53e10 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142839-709b1f queued: holon:cellbeat3 sum E1 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142839-1a93b1 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142839-25c67c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142839-21c181 queued: holon:cellbeat3 sum E3P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+DONE sum E1 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142839-709b1f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 10 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142839-21c181 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142839-25c67c done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142839-1a93b1 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3P7 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142839-21c181 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142840-84fbd5 queued: holon:cellbeat3 sum E3P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-5ecb1f queued: holon:cellbeat3 sum E3P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-84fbd5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142840-e618cd queued: holon:cellbeat3 sum E3P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142839-709b1f done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142840-5ecb1f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142840-e618cd running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142840-cf4037 queued: holon:cellbeat3 sum E3P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-84fbd5 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142840-5ecb1f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142840-cf4037 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142840-e618cd done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3P7 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142840-7b7b0d queued: holon:cellbeat3 sum E3P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-86a420 queued: holon:cellbeat3 sum E3P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-6024f5 queued: holon:cellbeat3 sum E3P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-cf4037 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142840-7b7b0d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142840-86a420 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142840-6024f5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3P7 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142841-01a2b5 queued: holon:cellbeat3 sum E3P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142840-7b7b0d done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142840-86a420 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142841-01a2b5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142840-6024f5 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3P7 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142841-c1e2e1 queued: holon:cellbeat3 sum E3P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142841-5214c9 queued: holon:cellbeat3 sum E3P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142841-01a2b5 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142841-9448a4 queued: holon:cellbeat3 sum E3P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142841-c1e2e1 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142841-5214c9 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3P7 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142841-9448a4 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142841-9508fe queued: holon:cellbeat3 sum E3P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142841-9508fe running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142841-5214c9 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142841-9448a4 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142841-c1e2e1 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3P7 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142842-ff2300 queued: holon:cellbeat3 sum E3P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-62f9b5 queued: holon:cellbeat3 sum E3P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-ae924f queued: holon:cellbeat3 sum E3P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-ff2300 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142841-9508fe done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142842-62f9b5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3P7 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142842-ae924f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142842-ff2300 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142842-62f9b5 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3P7 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142842-bad094 queued: holon:cellbeat3 sum E3P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-bad094 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E3P7 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142842-a89843 queued: holon:cellbeat3 sum E1P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-89a000 queued: holon:cellbeat3 sum E3P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-ae924f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142842-a89843 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142842-89a000 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142842-bad094 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3P7 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142843-79f376 queued: holon:cellbeat3 sum E1P7 0 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-79f376 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142843-431718 queued: holon:cellbeat3 sum E1P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142842-89a000 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142842-a89843 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142843-431718 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142843-79f376 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1P7 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142843-4f6bb2 queued: holon:cellbeat3 sum E1P7 0 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-696311 queued: holon:cellbeat3 sum E1P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-ff9b27 queued: holon:cellbeat3 sum E1P7 0 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-4f6bb2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142843-696311 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 0 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142843-431718 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142843-ff9b27 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 0 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142843-4f6bb2 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1P7 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 0 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142843-827c85 queued: holon:cellbeat3 sum E1P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-50637b queued: holon:cellbeat3 sum E1P7 5 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-ff9b27 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142843-696311 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142843-827c85 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142843-50637b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 5 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142843-d9abbe queued: holon:cellbeat3 sum E1P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-09e2b7 queued: holon:cellbeat3 sum E1P7 5 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-d9abbe running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142843-50637b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142843-827c85 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142843-09e2b7 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 5 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142844-b55b73 queued: holon:cellbeat3 sum E1P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142844-ce1231 queued: holon:cellbeat3 sum E1P7 5 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142843-d9abbe done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142844-b55b73 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142843-09e2b7 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142844-ce1231 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 5 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 5 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142844-abfcbb queued: holon:cellbeat3 sum E1P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142844-bb85c3 queued: holon:cellbeat3 sum E1P7 10 0 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142844-b55b73 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142844-abfcbb running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 0 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142844-ce1231 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142844-bb85c3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 0 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 10 axis 0 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142844-569347 queued: holon:cellbeat3 sum E1P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142844-7323f5 queued: holon:cellbeat3 sum E1P7 10 1 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142844-abfcbb done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142844-569347 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 1 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142844-bb85c3 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142844-7323f5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 1 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 10 axis 1 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142845-23da8a queued: holon:cellbeat3 sum E1P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-ed1210 queued: holon:cellbeat3 sum E1P7 10 2 64 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-23da8a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 2 64 16 96 conformance/unify/cell_beat3
+grace-sched: 142844-569347 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142844-7323f5 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142845-ed1210 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1P7 10 2 64 16 96 conformance/unify/cell_beat3
+DONE sum E1P7 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1P7 start 10 axis 2 g 64 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142845-9ad4d0 queued: holon:cellbeat3 wsum E2 128, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-e12e64 queued: holon:cellbeat3 wsum E1 128, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-23da8a done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142845-9ad4d0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:1000000 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs wsum E2 128 conformance/unify/cell_beat3
+grace-sched: 142845-ed1210 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142845-e12e64 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:1000000 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs wsum E1 128 conformance/unify/cell_beat3
+DONE wsum E2 g 128
+DONE wsum E1 g 128
+grace-sched: 142845-9b1edc queued: holon:cellbeat3 wsum E3 128, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-a024d5 queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-9b1edc running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:1000000 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs wsum E3 128 conformance/unify/cell_beat3
+grace-sched: 142845-9ad4d0 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142845-e12e64 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142845-a024d5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+DONE wsum E3 g 128
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142846-f891a5 queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142846-ee7340 queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142845-9b1edc done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142846-f891a5 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142845-a024d5 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142846-ee7340 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142846-9b2c0b queued: holon:cellbeat3 sum E3 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142846-b70e7d queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142846-9b2c0b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142846-ee7340 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142846-f891a5 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142846-b70e7d running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142846-1ce938 queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142846-911928 queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142846-9b2c0b done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142846-1ce938 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142846-b70e7d done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142846-911928 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142847-66c766 queued: holon:cellbeat3 sum E3 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-9e5c60 queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142846-1ce938 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142847-66c766 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142846-911928 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142847-9e5c60 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142847-41b365 queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-25d10e queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-41b365 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142847-9e5c60 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142847-66c766 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142847-25d10e running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142847-41b365 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142847-5110e8 queued: holon:cellbeat3 sum E3 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-6a2c85 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-30b050 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-5110e8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142847-25d10e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142847-6a2c85 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142847-30b050 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142847-5110e8 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142848-1beae2 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142848-2f9963 queued: holon:cellbeat3 sum E1 0 0 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142847-30b050 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142848-1beae2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142847-6a2c85 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142848-2f9963 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 0 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142848-0176ef queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142848-19c449 queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142848-0176ef running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142848-1beae2 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142848-2f9963 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142848-19c449 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142848-6c90b6 queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142848-e50769 queued: holon:cellbeat3 sum E1 0 1 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142848-0176ef done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142848-6c90b6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142848-19c449 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142848-e50769 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 1 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142849-cb82e1 queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-7d8cd7 queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-cb82e1 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:16 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142848-6c90b6 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142848-e50769 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142849-7d8cd7 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=16:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142849-10ea26 queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-f2011a queued: holon:cellbeat3 sum E1 0 2 64 16 192, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-cb82e1 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142849-10ea26 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=48:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+grace-sched: 142849-7d8cd7 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142849-f2011a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:48 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 64 16 192 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 2 g 64 lfac 16 lcap 192: 0 rows in 0.0 s
+grace-sched: 142849-fd0e5a queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-1427a3 queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-fd0e5a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142849-10ea26 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142849-f2011a done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142849-1427a3 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142850-0fd616 queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142850-03b2bc queued: holon:cellbeat3 sum E3 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142849-fd0e5a done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142850-0fd616 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142849-1427a3 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142850-03b2bc running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142850-e2ab34 queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142850-7b356c queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142850-0fd616 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142850-e2ab34 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142850-03b2bc done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142850-7b356c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142850-68f7c8 queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142850-827bdd queued: holon:cellbeat3 sum E3 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142850-68f7c8 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142850-e2ab34 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142850-7b356c done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142850-827bdd running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142851-7fa597 queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-78de41 queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142850-68f7c8 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142851-7fa597 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142850-827bdd done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142851-78de41 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142851-6e275b queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-456284 queued: holon:cellbeat3 sum E3 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-456284 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142851-7fa597 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142851-78de41 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142851-6e275b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E3 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E3 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142851-40d747 queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-0d471b queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-456284 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142851-40d747 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142851-6e275b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142851-0d471b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142851-548438 queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-648de0 queued: holon:cellbeat3 sum E1 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-548438 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142851-0d471b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142851-40d747 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142851-648de0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 0 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142852-7d11dc queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142852-add96a queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142851-548438 done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142852-7d11dc running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142851-648de0 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142852-add96a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142852-a29b19 queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142852-f8bf4c queued: holon:cellbeat3 sum E1 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142852-a29b19 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142852-7d11dc done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142852-add96a done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142852-f8bf4c running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 1 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142852-807adb queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142852-929113 queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142852-a29b19 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142852-807adb running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142852-f8bf4c done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142852-929113 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142853-d54c2b queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142853-cd0ba2 queued: holon:cellbeat3 sum E1 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142852-807adb done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142853-d54c2b running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142852-929113 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142853-cd0ba2 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E1 0 2 128 16 96 conformance/unify/cell_beat3
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+DONE sum E1 start 0 axis 2 g 128 lfac 16 lcap 96: 0 rows in 0.0 s
+grace-sched: 142853-9f041a queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142853-be491f queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142853-d54c2b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142853-9f041a running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142853-cd0ba2 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142853-be491f running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 128 lfac 16 lcap 96: 19 rows in 0.0 s
+DONE sum E2 start 0 axis 0 g 128 lfac 16 lcap 96: 19 rows in 0.0 s
+grace-sched: 142853-7e27f9 queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142853-cc88c7 queued: holon:cellbeat3 sum E2 0 0 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142853-7e27f9 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142853-9f041a done: rc 0, 0 s, need 0 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142853-be491f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142853-cc88c7 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 0 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 0 g 128 lfac 16 lcap 96: 19 rows in 0.0 s
+grace-sched: 142854-146219 queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142854-0808b6 queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142853-7e27f9 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.1)
+grace-sched: 142854-146219 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142854-0808b6 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=32:64 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142854-82c375 queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 142854-82c375 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=64:96 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 1 g 128 lfac 16 lcap 96: 120 rows in 91.8 s
+grace-sched: 142854-0808b6 done: rc 0, 92 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 143026-48bc39 queued: holon:cellbeat3 sum E2 0 1 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 143026-48bc39 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=96:128 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 1 128 16 96 conformance/unify/cell_beat3
+DONE sum E2 start 0 axis 1 g 128 lfac 16 lcap 96: 120 rows in 113.0 s
+grace-sched: 142854-82c375 done: rc 0, 113 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 143047-3e8bb0 queued: holon:cellbeat3 sum E2 0 2 128 16 96, peak 0.1 GB (declared), cap 1.6 GB, low, small (half the floor)
+grace-sched: 143047-3e8bb0 running (cap 1.6 GB, KSM merge on): nice -n 19 env CELL2_FORK=192 CELL2_ROWS=0:32 node /home/emoore/CIRISHolon/.claude/wt-cell/engine/kernel/cellbeat2.mjs sum E2 0 2 128 16 96 conformance/unify/cell_beat3
+grace-sched: 142854-146219 done: rc -15, 181 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 143026-48bc39 done: rc -15, 89 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 142853-cc88c7 done: rc -15, 181 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)
+grace-sched: 143047-3e8bb0 done: rc -15, 67 s, need 0.01 GB (memory.peak 0.01, estimate 0.1)

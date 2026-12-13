@@ -454,7 +454,15 @@ The sources are opened in
   `13a8fe73`, after one review): the unified coupling at `1 / sqrt 3 = 0.5774` with the joining relation's unit Dirac
   coupling, read at the top over the partner window (line T) and at the closed loop's horizon on the two edges of
   campaign 38's cell (line J, on lane W).
-  Owed: THIRD-JOIN-1's two reads; which word is read as one copy; what breaks rank one (campaign 131).
+  **THIRD-JOIN-1 is read** (2026-12-13, `conformance/unify/THIRD_JOIN1_RESULTS.md` on `unify/third-join1@8fe32727`; every
+  gate green, every plant caught): **T-MET and J-WIDE, the staked forecast.** At the unified coupling `1 / sqrt 3` the
+  tau fixes tan beta at `49.20`, `49.26` and `49.56` for partners at 833, 1000 and 2764 GeV, and the top is `173.363`,
+  `173.266` and `172.651` GeV against the measured `172.57 +- 0.29`, inside MASSES-1's bar. With the reader at that
+  coupling and the unit Dirac coupling, the closed loop's horizon is `1.41355` and `1.05424` of the measured at the
+  cell's two edges and reaches it at a cell of `1.275` Planck lengths, `3.1 %` wide of campaign 38's interval. One tan
+  beta now serves the top and the join, at that cell.
+  Owed: which word is read as one copy; the cell that the join asks for against the count's (campaign 38); what breaks
+  rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -567,7 +575,9 @@ The sources are opened in
   edge at tan beta 50, `181.0` GeV, beside the top at the join, `178.5` GeV at tan beta `51.9`
   (`TABLE_ROWS2_RESULTS.md`); whether one tan beta serves both is this campaign's run. THIRD-JOIN-1 (campaign 130,
   frozen 2026-12-13) makes it at one coupling fixed in advance: the unified coupling `1 / sqrt 3` fixes tan beta from
-  the tau, and its two lines read the top and the join there.
+  the tau, and its two lines read the top and the join there. Read 2026-12-13: tan beta `49.26` at 1 TeV, the top
+  `173.266` GeV (`+0.40 %`), met; the join closes at the same tan beta at a cell of `1.275` Planck lengths, so what
+  stood as three units of tan beta between the join and the top stands as `3.1 %` in the cell's width (campaign 38).
   Worked by hand on 2026-12-07 (`conformance/unify/TABLE_ROWS1_NOTE.md`, branch `docs/steelman-keystone`): dark
   matter as the complete sixteen, `16/3` of the baryons (`5.333` against `5.364 +- 0.065`); the matter of the universe
   from `eta` alone; one measured coupling with the meeting scale from the horizon; the neutrino rule's form from the
@@ -594,6 +604,12 @@ The sources are opened in
   group-read squared charge, a theorem (`lean/CIRISHolon/Forced.lean`) and a run (ruled 2026-12-07); the records are
   on main, the tier's code on branch `kernel/wc-build`. Next: campaign 139; (d); (e); and one tan beta for the join
   and the top.
+  The last measured coupling (2026-12-13): the spine's one sentence, a closed set holds one whole, written for
+  couplings, gives a third for the family's coupling squared, a half for a force's and three sixteenths for light's,
+  with the weak angle `3/8` between the last two, from the sixteen's sums `2` and `16/3` (`lean/CIRISHolon/Whole.lean`,
+  15 theorems; `conformance/unify/WHOLE.md`). The third is read (THIRD-JOIN-1, T-MET). HALF-1 (branch `unify/half1`,
+  drafted, with its one reviewer) reads the half: the three gauge couplings at the Z from the horizon's meeting scale
+  with none measured. Owed: HALF-1's freeze and read; that a coupling is such a share, as a derivation.
 
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.

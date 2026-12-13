@@ -1280,7 +1280,7 @@ mod tests {
 
     /// The vectors of a MEET pin as G-L1 draws them (section 8), for the pin count `count`.
     fn meet_pin_vectors(count: usize) -> Vec<([f64; 3], [f64; 3], [f64; 8])> {
-        crate::ladder::pins::meet_heads(count)
+        super::pins::meet_heads(count)
     }
 
     /// G-L6d on the referee: the own turns keep a product, before any read.

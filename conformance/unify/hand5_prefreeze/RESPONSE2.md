@@ -23,10 +23,11 @@ frozen (`HAND5_STAKE.md`).
 
 The audit asked for M-DEVICE-CLASS, cited for the GPU anchor.
 
-misfits: M-PLANT-OBS, M-DEVICE-CLASS.
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-DEVICE-CLASS.
 
 - M-PLANT-OBS: P-W1, P-W3, P-W5 restated and P-W8, P-W9, P-W10 added, each with its gate and failing number,
   nonzero in the sector the plant acts on.
+- M-PLANT-SECTOR: each plant acts on the four-band carrier's blocks or their mixing, as the stake's section 4 states.
 - M-DEVICE-CLASS: the GPU value is the electron's anchor only; the read is certified bit for bit against the referee.
 
 witness: `CIRISHolon.MirrorCarrier.node_carrier`.

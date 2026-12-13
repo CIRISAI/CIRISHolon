@@ -8,7 +8,7 @@
 // Run on the GPU under the lock, at or below 75 C:
 //   flock /home/emoore/CIRISHolon/.claude/gpu.lock node engine/kernel/gpu/gate_hand5_gpu.mjs
 // usage: node gate_hand5_gpu.mjs [--dir build_h5] [--bs N] [--threads T] [--no-device] [--rate N]
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +35,8 @@ const say = (tag, ok, msg) => {
 // compiled for the device and is cut from the text before the scan.
 const cutHost = (t) => t.replace(/#ifdef H5_HOST\n[\s\S]*?\n#else\n([\s\S]*?)\n#endif/g, '$1');
 const api = new Set(readFileSync(join(here, 'cuda_math_api.txt'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')));
-const srcs = ['hand5_gpu.cu', 'hand5_native.cuh', 'h5rt.cuh', 'build/h5dev.cuh'];
+const hasRules = existsSync(join(B, 'hand5_rules.ptx'));
+const srcs = ['hand5_gpu.cu', 'hand5_native.cuh', 'h5rt.cuh', 'build/h5dev.cuh', ...(hasRules ? ['hand5_rules.cu', 'hand5_rules.cuh'] : [])];
 const apiHits = [];
 for (const f of srcs) {
   const t = cutHost(readFileSync(join(B, f), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/"(\\.|[^"\\])*"/g, '""');
@@ -46,38 +47,41 @@ const asmOk = /cvt\.rni\.f64\.f64/.test(asmT) && /sqrt\.rn\.f64/.test(asmT);
 say('regime-i', apiHits.length === 0 && asmOk,
   `${srcs.length} source files, ${api.size} API names; named: ${apiHits.length ? [...new Set(apiHits)].join(', ') : 'none'}; inline cvt.rni/sqrt.rn ${asmOk ? 'present' : 'MISSING'}`);
 
-const ptx = readFileSync(join(B, 'hand5_gpu.ptx'), 'utf8');
+// regimes ii, iii, iv and v on each PTX the build made: the point runner and, when built, the batched driver's server
 const own = new Set(readFileSync(join(B, 'translate.log'), 'utf8').match(/translated \d+ functions: (.*)/)[1].trim().split(/\s+/).map((n) => 'k_' + n.replace(/[^A-Za-z0-9_]/g, '_')));
-own.add('kh5_items');
-const funcs = [...ptx.matchAll(/^(?:\.visible\s+|\.weak\s+|\.extern\s+)*\.(?:func|entry)\s+(?:\([^)]*\)\s*)?([\w$]+)/gm)].map((m) => m[1]);
-const calls = [...ptx.matchAll(/\bcall(?:\.uni)?\s+(?:\([^)]*\),\s*)?([\w$]+)/g)].map((m) => m[1]);
-const names = [...new Set([...funcs, ...calls])];
-const dem = names.length ? execFileSync('c++filt', { input: names.join('\n') }).toString().trim().split('\n') : [];
-const base = (d) => { const m = d.match(/(?:^|::)([A-Za-z_]\w*)\s*\(/); return m ? m[1] : d; };
-const foreign = names.filter((n, i) => !own.has(base(dem[i])));
-say('regime-ii', foreign.length === 0,
-  `${funcs.length} .func/.entry, ${calls.length} calls; not the kernel's own: ${foreign.length ? foreign.slice(0, 6).join(', ') : 'none'}`);
-
-const body = ptx.replace(/\/\/.*$/gm, '');
-const fma = (body.match(/\bfma\.[\w.]+/g) || []).length;
-const mm = (body.match(/\b(min|max)(\.\w+)*\.f64\b/g) || []).length;
-const arith = body.match(/\b(add|sub|mul|div|sqrt)(\.\w+)*\.f64\b/g) || [];
-const noRn = arith.filter((s) => !/\.rn\b/.test(s));
-say('regime-iii', fma === 0 && mm === 0 && noRn.length === 0,
-  `fma ${fma}, min/max.f64 ${mm}, f64 add/sub/mul/div/sqrt ${arith.length} of which without .rn ${noRn.length}`);
-
-const log = readFileSync(join(B, 'build.log'), 'utf8');
-const fl = (log.match(/^nvcc_flags=(.*)$/m) || [])[1] || '';
-const need = ['-fmad=false', '-prec-div=true', '-prec-sqrt=true', '-ftz=false', '-arch=sm_89', '-fno-fast-math', '-ffp-contract=off'];
-const lack = need.filter((f) => !fl.includes(f));
-say('regime-iv', lack.length === 0 && !/-fmad=true|use_fast_math/.test(fl), `flags "${fl}"${lack.length ? '; missing ' + lack.join(' ') : ''}`);
-
-const spills = [...log.matchAll(/(\d+) bytes spill stores, (\d+) bytes spill loads/g)].map((m) => Number(m[1]) + Number(m[2]));
-const spillTot = spills.reduce((a, b) => a + b, 0);
-const wsha = (log.match(/^wasm_sha256=(\w+)/m) || [])[1] || '';
+for (const n of ['kh5_items', 'kr_pass0', 'kr_pass1', 'kr_calls']) own.add(n);
 const ksha = execFileSync('sha256sum', [join(KDIR, 'kernel_h5.wasm')]).toString().split(' ')[0];
-say('regime-v', spills.length > 0 && spillTot === 0 && wsha === ksha,
-  `${spills.length} functions reported by ptxas, spill bytes ${spillTot}; translated from ${wsha.slice(0, 8)}..., kernel_h5.wasm ${ksha.slice(0, 8)}...`);
+for (const [ptxName, logName] of [['hand5_gpu.ptx', 'build.log'], ...(hasRules ? [['hand5_rules.ptx', 'build_rules.log']] : [])]) {
+  const tag = ptxName === 'hand5_gpu.ptx' ? '' : ' (rules)';
+  const ptx = readFileSync(join(B, ptxName), 'utf8');
+  const funcs = [...ptx.matchAll(/^(?:\.visible\s+|\.weak\s+|\.extern\s+)*\.(?:func|entry)\s+(?:\([^)]*\)\s*)?([\w$]+)/gm)].map((m) => m[1]);
+  const calls = [...ptx.matchAll(/\bcall(?:\.uni)?\s+(?:\([^)]*\),\s*)?([\w$]+)/g)].map((m) => m[1]);
+  const names = [...new Set([...funcs, ...calls])];
+  const dem = names.length ? execFileSync('c++filt', { input: names.join('\n') }).toString().trim().split('\n') : [];
+  const base = (d) => { const m = d.match(/(?:^|::)([A-Za-z_]\w*)\s*\(/); return m ? m[1] : d; };
+  const foreign = names.filter((n, i) => !own.has(base(dem[i])));
+  say('regime-ii' + tag, foreign.length === 0,
+    `${funcs.length} .func/.entry, ${calls.length} calls; not the kernel's own: ${foreign.length ? foreign.slice(0, 6).join(', ') : 'none'}`);
+  const body = ptx.replace(/\/\/.*$/gm, '');
+  const fma = (body.match(/\bfma\.[\w.]+/g) || []).length;
+  const mm = (body.match(/\b(min|max)(\.\w+)*\.f64\b/g) || []).length;
+  const arith = body.match(/\b(add|sub|mul|div|sqrt)(\.\w+)*\.f64\b/g) || [];
+  const noRn = arith.filter((x) => !/\.rn\b/.test(x));
+  say('regime-iii' + tag, fma === 0 && mm === 0 && noRn.length === 0,
+    `fma ${fma}, min/max.f64 ${mm}, f64 add/sub/mul/div/sqrt ${arith.length} of which without .rn ${noRn.length}`);
+  const log = readFileSync(join(B, logName), 'utf8');
+  const fl = (log.match(/^nvcc_flags=(.*)$/m) || [])[1] || '';
+  const need = ['-fmad=false', '-prec-div=true', '-prec-sqrt=true', '-ftz=false', '-arch=sm_89', '-fno-fast-math', '-ffp-contract=off'];
+  const lack = need.filter((f) => !fl.includes(f));
+  say('regime-iv' + tag, lack.length === 0 && !/-fmad=true|use_fast_math/.test(fl), `flags "${fl}"${lack.length ? '; missing ' + lack.join(' ') : ''}`);
+  const spills = [...log.matchAll(/(\d+) bytes spill stores, (\d+) bytes spill loads/g)].map((m) => Number(m[1]) + Number(m[2]));
+  const spillTot = spills.reduce((a, b) => a + b, 0);
+  const wsha = (log.match(/^wasm_sha256=(\w+)/m) || [])[1] || '';
+  say('regime-v' + tag, spills.length > 0 && spillTot === 0 && wsha === ksha,
+    `${spills.length} functions reported by ptxas, spill bytes ${spillTot}; translated from ${wsha.slice(0, 8)}..., kernel_h5.wasm ${ksha.slice(0, 8)}...`);
+}
+const inl = (readFileSync(join(B, 'build.log'), 'utf8').match(/^inline_max=(\d+)/m) || [])[1];
+console.log(`HAND5-GPU build      inline_max=${inl ?? 'unset'} (functions of at most that many instructions forceinline: code placement only)`);
 
 if (!noDevice) {
   const pins = JSON.parse(readFileSync(join(KDIR, 'pins_hand5.json'), 'utf8'));

@@ -17,7 +17,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 mkdir -p "$OUT/keep" "$OUT/build"
-node "$HERE/translate_h5.mjs" "$WASM" "$OUT" > "$OUT/translate.log"
+node "$HERE/translate_h5.mjs" "$WASM" "$OUT" --inline-max "${H5GPU_INLINE_MAX:-400}" > "$OUT/translate.log"
 FLAGS="-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
 cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$OUT/"
 [ -f "$HERE/hand5_rules.cu" ] && cp "$HERE/hand5_rules.cu" "$HERE/hand5_rules.cuh" "$OUT/"
@@ -30,6 +30,7 @@ if [ "$DEV" = 1 ]; then
   {
     echo "nvcc_flags=$FLAGS"
     echo "layout=hand5_native"
+    echo "inline_max=${H5GPU_INLINE_MAX:-400}"
     echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)"
     nvcc --version | tail -1
   } > build.log

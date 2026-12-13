@@ -125,7 +125,7 @@ fn step(s: &Sub, c: f64, order: u8) -> M2 {
 }
 
 /// SPEC_HAND1 section 4.2: `walk_matrix(k)`.
-fn walk_matrix(list: &[Sub], k: [f64; 3]) -> M2 {
+pub fn walk_matrix(list: &[Sub], k: [f64; 3]) -> M2 {
     let mut r = M2::id();
     for s in list {
         r = r.mul(step(s, k[s.axis], 0));
@@ -267,7 +267,7 @@ fn contact_pair(list: &[Sub], a: usize, q: [f64; 3], k: [f64; 3], cross: bool) -
     tot
 }
 
-fn pol_v1(list: &[Sub], slots: &[usize], field: usize, q: [f64; 3], k: [f64; 3], plants: u32) -> M2 {
+pub fn pol_v1(list: &[Sub], slots: &[usize], field: usize, q: [f64; 3], k: [f64; 3], plants: u32) -> M2 {
     if field == 0 {
         phi_static_vertex_l(list, slots, q, k)
     } else {
@@ -277,7 +277,7 @@ fn pol_v1(list: &[Sub], slots: &[usize], field: usize, q: [f64; 3], k: [f64; 3],
     }
 }
 
-fn pol_d2(list: &[Sub], slots: &[usize], field: usize, q: [f64; 3], k: [f64; 3], plants: u32) -> M2 {
+pub fn pol_d2(list: &[Sub], slots: &[usize], field: usize, q: [f64; 3], k: [f64; 3], plants: u32) -> M2 {
     let cross = (plants & PLANT_PH8) == 0;
     if field == 0 {
         phi_static_d2_l(list, slots, q, k, cross)

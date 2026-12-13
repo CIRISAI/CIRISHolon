@@ -739,11 +739,15 @@ fn bdiag(x: M2, y: M2) -> M4 {
 
 /// The filled projector `P_F(k)` and its eigenvalue `e^{i Phi}`; the empty projector is `1 - P_F` with `e^{-i Phi}`.
 pub fn filled_f(lam: f64, k: [f64; 3]) -> (M4, C) {
+    filled_fm(mass(lam, k), k)
+}
+
+/// [`filled_f`] at a given mass `m` (the carrier's, with its plants).
+pub fn filled_fm(m: f64, k: [f64; 3]) -> (M4, C) {
     use crate::lorentz3::{vs_of, walk_matrix};
     let (v, s) = vs_of(walk_matrix(&beat_list(), k));
     let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
     let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
-    let m = mass(lam, k);
     let (cm, sm) = (m.cos(), m.sin());
     let mut ns = M2::ZERO;
     for a in 0..3 {
@@ -766,21 +770,27 @@ pub fn filled_f(lam: f64, k: [f64; 3]) -> (M4, C) {
 }
 
 /// The vertices of `D` in the factored form: first order from `k` to `k + q`, and the contact term at `k`.
-fn d_vertex1(field: FieldL, q: [f64; 3], k: [f64; 3]) -> M4 {
+fn d_vertex1(field: FieldL, q: [f64; 3], k: [f64; 3], adj_scalar: bool) -> M4 {
     use crate::lorentz3::{phi_static_vertex_l, vertex_spatial_l};
     let (f, r) = (beat_list(), beat_rev_list());
     let (nq, nk) = ([-q[0], -q[1], -q[2]], [-k[0], -k[1], -k[2]]);
     match field {
+        // P-W8 (SPEC_HAND5 section 3.2): the partner's scalar vertex as the adjoint of the thing's reverse vertex
+        FieldL::Phi if adj_scalar => {
+            let kq = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+            bdiag(phi_static_vertex_l(&f, q, k), phi_static_vertex_l(&f, nq, kq).adj())
+        }
         FieldL::Phi => bdiag(phi_static_vertex_l(&f, q, k), phi_static_vertex_l(&r, nq, nk)),
         FieldL::A(a) => bdiag(vertex_spatial_l(&f, a, q, k), vertex_spatial_l(&r, a, nq, nk).sc(C::new(-1.0, 0.0))),
     }
 }
 
-fn d_vertex2(field: FieldL, q: [f64; 3], k: [f64; 3]) -> M4 {
+fn d_vertex2(field: FieldL, q: [f64; 3], k: [f64; 3], adj_scalar: bool) -> M4 {
     use crate::lorentz3::{contact_pair_l, phi_static_d2_l};
     let (f, r) = (beat_list(), beat_rev_list());
     let (nq, nk) = ([-q[0], -q[1], -q[2]], [-k[0], -k[1], -k[2]]);
     match field {
+        FieldL::Phi if adj_scalar => bdiag(phi_static_d2_l(&f, q, k, true), phi_static_d2_l(&f, q, k, true).adj()),
         FieldL::Phi => bdiag(phi_static_d2_l(&f, q, k, true), phi_static_d2_l(&r, nq, nk, true)),
         FieldL::A(a) => bdiag(contact_pair_l(&f, a, q, k), contact_pair_l(&r, a, nq, nk)),
     }
@@ -798,9 +808,10 @@ pub fn pol_integrand_f(c: &Carrier, field: FieldL, q: [f64; 3], k: [f64; 3]) -> 
     let e1 = |qq: [f64; 3], p: [f64; 3]| c.v1(&mixf, field, qq, p, false).unwrap_or(M4::ZERO);
     let e2 = |p: [f64; 3]| c.v2(&mixf, field, q, p).unwrap_or(M4::ZERO);
     let (ek, dk) = (e(k), d_val(k));
-    let (pf0, l0) = filled_f(c.lam, k);
+    let adjs = c.plant.mirror_scalar_adjoint;
+    let (pf0, l0) = filled_fm(c.m(k), k);
     // contact term of W = E D E at k
-    let mut v2 = e2(k).mul(&dk).mul(&ek).add(&ek.mul(&d_vertex2(field, q, k)).mul(&ek)).add(&ek.mul(&dk).mul(&e2(k)));
+    let mut v2 = e2(k).mul(&dk).mul(&ek).add(&ek.mul(&d_vertex2(field, q, k, adjs)).mul(&ek)).add(&ek.mul(&dk).mul(&e2(k)));
     let mut outs = Vec::new();
     for sg in [1.0f64, -1.0] {
         let qs = [sg * q[0], sg * q[1], sg * q[2]];
@@ -808,8 +819,8 @@ pub fn pol_integrand_f(c: &Carrier, field: FieldL, q: [f64; 3], k: [f64; 3]) -> 
         let kq = [k[0] + qs[0], k[1] + qs[1], k[2] + qs[2]];
         let (ekq, dkq) = (e(kq), d_val(kq));
         // back: kq -> k (transfer -qs) ; out: k -> kq (transfer qs)
-        let (eb, db) = (e1(mq, kq), d_vertex1(field, mq, kq));
-        let (eo, d_o) = (e1(qs, k), d_vertex1(field, qs, k));
+        let (eb, db) = (e1(mq, kq), d_vertex1(field, mq, kq, adjs));
+        let (eo, d_o) = (e1(qs, k), d_vertex1(field, qs, k, adjs));
         v2 = v2.add(&eb.mul(&d_o).mul(&ek)).add(&eb.mul(&dkq).mul(&eo)).add(&ek.mul(&db).mul(&eo));
         let out = eo.mul(&dk).mul(&ek).add(&ekq.mul(&d_o).mul(&ek)).add(&ekq.mul(&dkq).mul(&eo));
         let back = eb.mul(&dkq).mul(&ekq).add(&ek.mul(&db).mul(&ekq)).add(&ek.mul(&dk).mul(&eb));
@@ -818,7 +829,7 @@ pub fn pol_integrand_f(c: &Carrier, field: FieldL, q: [f64; 3], k: [f64; 3]) -> 
     let il0 = C::I * l0.inv();
     let mut r = il0 * pf0.mul(&v2).tr();
     for (n, (kq, out, back)) in outs.iter().enumerate() {
-        let (pfq, lq) = filled_f(c.lam, *kq);
+        let (pfq, lq) = filled_fm(c.m(*kq), *kq);
         let peq = M4::id().sub(&pfq);
         r = r + il0 * tr4(&pf0, back, &peq, out) * (l0 - lq.conj()).inv();
         if n == 0 {

@@ -1,0 +1,13 @@
+grace-sched: 141404-41dd07 queued: holon:hand1-stage1, peak 0.5 GB (learned (349 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 141404-41dd07 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 1 1 0 0.2 1.200000e-6 0 24 2000000000
+OK list=1 field=1 axis=0 q=0.2 tol=1.200000e-6 plants=0 threads=24 re_bits=0x3e5d48d12e3b1dd3 im_bits=0x3c7fcdc5572e4917 re=2.7273261772926762e-8 im=2.7585392674821668e-17 evals=345081856 boxes=5391904 capped=0 ext_evals=324173824 ext_boxes=5065216 ext_capped=0 cube_evals=20908032 cube_boxes=326688 cube_capped=0 centres=108 amax=0.25 drop=none secs=191.861
+grace-sched: 141404-41dd07 done: rc 0, 192 s, need 0.27 GB (memory.peak 0.28, estimate 0.5)
+grace-sched: 141716-5fc921 queued: holon:hand1-stage1, peak 0.5 GB (learned (350 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 141716-5fc921 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 1 2 1 0.2 1.200000e-6 0 24 2000000000
+OK list=1 field=2 axis=1 q=0.2 tol=1.200000e-6 plants=0 threads=24 re_bits=0x3e5d62cf3253e0d5 im_bits=0x3c73bce993397b95 re=2.7367821027615669e-8 im=1.7119933138768924e-17 evals=335742976 boxes=5245984 capped=0 ext_evals=315146240 ext_boxes=4924160 ext_capped=0 cube_evals=20596736 cube_boxes=321824 cube_capped=0 centres=108 amax=0.25 drop=none secs=186.974
+grace-sched: 141716-5fc921 done: rc 0, 187 s, need 0.27 GB (memory.peak 0.29, estimate 0.5)
+grace-sched: 142023-878ee6 queued: holon:hand1-stage1, peak 0.5 GB (learned (351 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 142023-878ee6 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 1 3 2 0.2 1.200000e-6 0 24 2000000000
+OK list=1 field=3 axis=2 q=0.2 tol=1.200000e-6 plants=0 threads=24 re_bits=0x3e5d58f382e5b0f6 im_bits=0x3c797cdf57d9d953 re=2.7331957302824753e-8 im=2.2107127713762631e-17 evals=342099968 boxes=5345312 capped=0 ext_evals=321175552 ext_boxes=5018368 ext_capped=0 cube_evals=20924416 cube_boxes=326944 cube_capped=0 centres=108 amax=0.25 drop=none secs=166.760
+grace-sched: 142023-878ee6 done: rc 0, 167 s, need 0.27 GB (memory.peak 0.28, estimate 0.5)
+DONE list=1 set=long plants=0 qs=0.2 driver=hand1_drive2.mjs

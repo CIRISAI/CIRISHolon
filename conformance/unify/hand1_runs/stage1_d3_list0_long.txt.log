@@ -1,0 +1,33 @@
+grace-sched: 222206-c0d772 queued: holon:hand1-stage1, peak 0.5 GB (learned (290 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 222206-c0d772 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 1 0 0.1 2.250000e-7 0 12 2000000000 --i0 0x3dc15b2feac25116 0xbc6cfc0deadf5d33
+grace-sched: 222206-c0d772 done: rc 124, 3000 s, need 0.14 GB (memory.peak 0.15, estimate 0.5)
+grace-sched: 231207-d9d329 queued: holon:hand1-stage1, peak 0.5 GB (learned (291 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 231207-d9d329 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 2 1 0.1 2.250000e-7 0 12 2000000000 --i0 0x3dc15b46667f343d 0xbc87bcd01dd2a580
+grace-sched: 231207-d9d329 done: rc 0, 2553 s, need 0.14 GB (memory.peak 0.15, estimate 0.5)
+grace-sched: 235440-cf38b2 queued: holon:hand1-stage1, peak 0.5 GB (learned (292 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 235440-cf38b2 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 3 2 0.1 2.250000e-7 0 12 2000000000 --i0 0x3dc15b447f5ea5a1 0xbc709a82fa8ce615
+grace-sched: 235440-cf38b2 done: rc 0, 2657 s, need 0.14 GB (memory.peak 0.15, estimate 0.5)
+grace-sched: 003858-82597f queued: holon:hand1-stage1, peak 0.5 GB (learned (293 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 003858-82597f running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 1 0 0.05 5.625000e-8 0 12 2000000000 --i0 0x3dc15b2feac25116 0xbc6cfc0deadf5d33
+grace-sched: 003858-82597f done: rc 124, 3000 s, need 0.15 GB (memory.peak 0.16, estimate 0.5)
+grace-sched: 012858-78917e queued: holon:hand1-stage1, peak 0.5 GB (learned (294 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 012858-78917e running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 2 1 0.05 5.625000e-8 0 12 2000000000 --i0 0x3dc15b46667f343d 0xbc87bcd01dd2a580
+grace-sched: 012858-78917e done: rc 124, 3000 s, need 0.14 GB (memory.peak 0.15, estimate 0.5)
+grace-sched: 021858-e25185 queued: holon:hand1-stage1, peak 0.5 GB (learned (295 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 021858-e25185 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 021858-e25185 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 3 2 0.05 5.625000e-8 0 12 2000000000 --i0 0x3dc15b447f5ea5a1 0xbc709a82fa8ce615
+grace-sched: 021858-e25185 done: rc -15, 2459 s, need 0.14 GB (memory.peak 0.15, estimate 0.5)
+grace-sched: 030311-12239a queued: holon:hand1-stage1, peak 0.5 GB (learned (296 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 030311-12239a waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 030311-12239a running (cap 3.5 GB, KSM merge on): timeout 5400 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 1 0 0.1 2.250000e-7 0 16 2000000000 --i0 0x3dc15b2feac25116 0xbc6cfc0deadf5d33
+grace-sched: 030311-12239a done: rc 0, 1822 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 033451-2e0315 queued: holon:hand1-stage1, peak 0.5 GB (learned (297 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 033451-2e0315 waits: disk: 29 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 033451-2e0315 running (cap 3.5 GB, KSM merge on): timeout 9800 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 1 0 0.05 5.625000e-8 0 16 10000000000 --i0 0x3dc15b2feac25116 0xbc6cfc0deadf5d33
+grace-sched: 033451-2e0315 done: rc 0, 2557 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 041741-979cd5 queued: holon:hand1-stage1, peak 0.5 GB (learned (298 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 041741-979cd5 running (cap 3.5 GB, KSM merge on): timeout 9800 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 2 1 0.05 5.625000e-8 0 16 10000000000 --i0 0x3dc15b46667f343d 0xbc87bcd01dd2a580
+grace-sched: 041741-979cd5 done: rc 0, 2558 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)
+grace-sched: 050018-810156 queued: holon:hand1-stage1, peak 0.5 GB (learned (299 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 050018-810156 running (cap 3.5 GB, KSM merge on): timeout 9800 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive3.mjs 0 3 2 0.05 5.625000e-8 0 16 10000000000 --i0 0x3dc15b447f5ea5a1 0xbc709a82fa8ce615
+grace-sched: 050018-810156 done: rc 0, 2597 s, need 0.19 GB (memory.peak 0.2, estimate 0.5)

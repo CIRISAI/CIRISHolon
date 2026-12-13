@@ -73,7 +73,7 @@
   "draw": {
     "rung": "the first frame",
     "marks": [
-      "quad"
+      "box"
     ],
     "span_z": [
       -35.45,

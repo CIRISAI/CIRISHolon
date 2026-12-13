@@ -1,0 +1,77 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.something_not_nothing",
+  "name": "matter and antimatter",
+  "plain": "Matter (travel then read) and antimatter (read then travel, forced by CPT in Locks.lean) carry dual inverted tetrahedra (NODES.md): equal when the read is steady, asymmetric when the read changes in the young universe (CONST_TAU_WALK.md).",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "interlocked dual golden tetrahedra for forward and reversed beat orders inside the cubic zone",
+    "unit_log10_m": -16
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/baryo.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.what_mass_is",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+      "note": "two opposite step orders agree when the read is steady and differ when it changes"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "matter and antimatter",
+    "marks": [
+      "arc",
+      "line",
+      "rod",
+      "sphere"
+    ],
+    "span_z": [
+      -19.5,
+      -18.8
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

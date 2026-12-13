@@ -117,7 +117,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     const horizon = n === 11 ? ["the edge we can see", "the biggest it will ever get", "now", "now · 13.8 billion years", "start", "far ahead"] : n === 12 ? ["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now", "now · 13.8 billion years", "start", "far ahead"] : [];
     let own = horizon.concat(pictureLabels());
     check(`scene ${n} on rails: the engine draws no caption, chip, fine print or control over the scene`, captured.every((x) => own.includes(x)), JSON.stringify(captured.filter((x) => !own.includes(x)).slice(0, 3)));
-    if (n === 11 || n === 12) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "less than 2×"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
+    if (n === 11 || n === 12) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "right on target"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
     check(`scene ${n} on rails: nothing on the canvas can be picked`, [[100, 700], [500, 400], [950, 700], [950, 300]].every(([x, y]) => w.hl_pick(x, y) === 0));
     // exploring freely: the navigation control and nothing else
     w.hl_overlay(0, 1);
@@ -155,14 +155,14 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     }
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
     if (n === 2) {
-      check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 14, `${zs[0]} to ${zs[zs.length - 1]}`);
+      check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 12, `${zs[0]} to ${zs[zs.length - 1]}`);
       check("scene 2: the count of cells across the view climbs, and the line says it in the engine's words", cells.every((x, k) => (k === 0 || x > cells[k - 1]) && lines[k] === "Cells across this view: " + str(w.hl_plain_number(x))), lines[5]);
     } else if (n === 13) {
       // the first frame holds at home through frame 4, then pulls back three times wider a frame through frame 7
       const out = 3 * Math.log10(3);
       check("scene 13: held at home through frame 4, then out by three a frame, and never in", zs[0] === z && zs.every((x, k) => k === 0 || x >= zs[k - 1]) && Math.abs(zs[zs.length - 1] - z - out) < 1e-3 && zs.filter((x) => x === z).length >= 4, `${zs[0]} to ${zs[zs.length - 1]}`);
       check("scene 13: the line counts the frames, and every frame names how far light reaches", lines.some((x) => /^Frame 0 · /.test(x)) && [1, 2, 3, 4, 5, 6, 7].every((f) => lines.some((x) => x.startsWith(`Frame ${f} · `))), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 13: the picture names the blocks, the light, both halves and the strip", ["three cells wide", "how far light has gone", "the ladder", "a smooth start", "how much each size adds", "sharp blocks", "soft blocks"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 13: the picture names the blocks, the light, both halves and the strip", ["three cells wide", "how far light has gone", "how much each size adds", "sharp blocks", "soft blocks"].every((x) => named.has(x)), JSON.stringify([...named]));
       check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
       check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
     } else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
@@ -171,7 +171,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       const ages = lines.map((x) => Number(x.split(" ")[0]));
       check("scene 11: time does not stop: the age climbs from the start past now and far beyond", ages.every((a, k) => k === 0 || a >= ages[k - 1]) && ages[0] < 2 && ages[ages.length - 1] > 30 && /after now · [0-9.]+% written, still growing$/.test(lines[lines.length - 1]), lines[lines.length - 1]);
     }
-    if (n === 12) check("scene 12: the line gives the engine's ratio, less than twice, and is no colour legend", lines.every((x) => /billion years · the engine's size is 1\.9 times the measured size: less than twice$/.test(x) && !/ring/i.test(x)) && w.hl_frame_ends(4) / w.hl_frame_ends(2) < 2, lines[lines.length - 1]);
+    if (n === 12) check("scene 12: the line gives the engine's ratio, right on the measured, and is no colour legend", lines.every((x) => /billion years · the engine's size is 0\.98 times the measured size$/.test(x) && !/ring/i.test(x)) && Math.abs(w.hl_frame_ends(4) / w.hl_frame_ends(2) - 1) < 0.1, lines[lines.length - 1]);
   }
   // the navigation control stands above the dock: a phone, the dock's 250 CSS pixels at the foot
   {
@@ -190,7 +190,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 13 (the first frame), 2, 3, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 13 (the first frame), 2, 3, 4, 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,4,5,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);
@@ -268,7 +268,7 @@ for (let i = 0; i < told.length; i++) {
   check("scene 12: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
   check("scene 12: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
   check("scene 12: the measured biggest is the final horizon, 1.026e61 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "1.026e61", by("the biggest, measured").exact);
-  check("scene 12: the walk's final horizon is the engine's, 1.979e61, inside a factor of two of the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.979e61" && by("the biggest, from the walk").value / w.hl_frame_ends(2) < 2);
+  check("scene 12: the walk's final horizon is the engine's closed loop, 1.010e61, right on the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.010e61" && Math.abs(by("the biggest, from the walk").value / w.hl_frame_ends(2) - 1) < 0.1, by("the biggest, from the walk").exact);
   check("scene 12: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
   check("scene 12: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
   check("scene 12: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));

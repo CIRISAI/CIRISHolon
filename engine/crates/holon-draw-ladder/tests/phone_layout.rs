@@ -171,7 +171,7 @@ fn the_horizon_its_words_and_its_timeline_fit_above_the_dock_and_keep_clear_of_e
             // the timeline lies under the circles, inside the window
             assert!(bar[1] > b[3] && bar[3] <= free[3] && bar[0] >= 0.0 && bar[2] <= free[2], "{w}x{h} scene {n}: timeline {bar:?} under circles {b:?}");
             let names: Vec<&str> = labels.iter().map(|x| x.0.as_str()).collect();
-            let want: &[&str] = if n == 11 { &["the edge we can see", "the biggest it will ever get", "now · 13.8 billion years", "start", "far ahead"] } else { &["the edge we can see", "measured in the sky", "worked out by the engine", "less than 2×", "now · 13.8 billion years", "start", "far ahead"] };
+            let want: &[&str] = if n == 11 { &["the edge we can see", "the biggest it will ever get", "now · 13.8 billion years", "start", "far ahead"] } else { &["the edge we can see", "measured in the sky", "worked out by the engine", "right on target", "now · 13.8 billion years", "start", "far ahead"] };
             assert_eq!(names, want, "{w}x{h} scene {n}");
             for (k, (name, r)) in labels.iter().enumerate() {
                 assert!(r[0] >= 0.0 && r[2] <= free[2] && r[1] >= 0.0 && r[3] <= free[3], "{w}x{h} scene {n}: {name:?} at {r:?} outside {free:?}");

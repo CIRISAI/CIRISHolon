@@ -33,11 +33,11 @@ use holon_closure::held_reads::{chi_axis, cum, dot3, gvec, mode_m, mv, read_matr
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
-/// The rung's span: from the counted gap's top to the three-phase beat.
-pub const READ_LO: f64 = super::GAP_TOP; // -19.5
-pub const READ_HI: f64 = -18.8;
-/// `log10` of the scene's unit in metres (`1e-16 m`), as the beat's.
-pub const READ_UNIT: i32 = -16;
+/// The rung's span: from the counted gap's top to scene 4 (what mass is).
+pub const READ_LO: f64 = super::GAP_TOP; // -20.9
+pub const READ_HI: f64 = -20.2;
+/// `log10` of the scene's unit in metres (`1e-18 m`), matched to `READ_LO..READ_HI`.
+pub const READ_UNIT: i32 = -18;
 
 /// The record's lattice, read place and pump strength (RENT-CUT-1's row).
 pub const LATTICE: Lattice = Lattice::HalfOffset16;
@@ -373,8 +373,16 @@ impl Read {
         let d = view.dpr;
         let Some(o) = view.project([0.0; 3]) else { return 1.0 };
         let (mut dx, mut dy) = (0.0f64, 0.0f64);
-        for s in [-1.0, 1.0] {
-            let e = self.at(self.line, s * ROD_HALF);
+        for sx in [-1.0, 1.0] {
+            for sy in [-1.0, 1.0] {
+                for sz in [-1.0, 1.0] {
+                    if let Some(p) = view.project([sx * FLAVOUR_R, sy * FLAVOUR_R, sz * FLAVOUR_R]) {
+                        dx = dx.max((p[0] - o[0]).abs());
+                        dy = dy.max((p[1] - o[1]).abs());
+                    }
+                }
+            }
+            let e = self.at(self.line, sx * ROD_HALF);
             if let Some(p) = view.project([e[0] as f64, e[1] as f64, e[2] as f64]) {
                 dx = dx.max((p[0] - o[0]).abs());
                 dy = dy.max((p[1] - o[1]).abs());
@@ -383,7 +391,7 @@ impl Read {
         let half_w = 0.5 * (view.width - view.inset_right) - 16.0 * d;
         let half_h = 0.5 * (view.height - view.inset_bottom) - 34.0 * d;
         let k = (half_w / dx.max(1e-9)).min(half_h / dy.max(1e-9));
-        k.clamp(0.05, 1.0)
+        k.clamp(0.05, 2.0)
     }
 
     /// Every mark of the picture at the scene's clock and scale `k`: a pure function of the state, the clock and the scale.
@@ -404,52 +412,176 @@ impl Read {
     pub fn marks(&self) -> (Vec<Instance>, Vec<Instance>) {
         let u = self.beat_fraction();
         let ln = self.line;
-        let mut solid: Vec<Instance> = Vec::with_capacity(DRAWN + 16);
-        let mut thin: Vec<Instance> = Vec::with_capacity(DRAWN + 48);
+        let mut solid: Vec<Instance> = Vec::with_capacity(DRAWN + 140);
+        let mut thin: Vec<Instance> = Vec::with_capacity(DRAWN + 260);
         let fading = self.live.as_ref().is_some_and(|l| !l.pumped);
+        let share = self.share().clamp(0.0, 1.5);
+        let rgb = if fading { PHASE_RGB[2] } else { SAGE };
 
-        // the ball: how much of the thing there is (no read changes it)
-        let mut ball = Instance::new(Kind::Sphere, [0.0; 3], [BALL_R, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 120]);
+        // Orthonormal basis (e1, e2, ln) aligned with the read axis `ln`.
+        let up = if ln[2].abs() < 0.9 { [0.0, 0.0, 1.0] } else { [1.0, 0.0, 0.0] };
+        let cross = |a: [f64; 3], b: [f64; 3]| -> [f64; 3] {
+            [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+        };
+        let norm = |a: [f64; 3]| -> [f64; 3] {
+            let l = dot3(a, a).sqrt().max(1e-12);
+            [a[0] / l, a[1] / l, a[2] / l]
+        };
+        let e1 = norm(cross(up, ln));
+        let e2 = norm(cross(ln, e1));
+        let pt = |z_ax: f64, rad: f64, ang: f64| -> [f32; 3] {
+            let (sn, cs) = ang.sin_cos();
+            let v = [
+                z_ax * ln[0] + rad * (cs * e1[0] + sn * e2[0]),
+                z_ax * ln[1] + rad * (cs * e1[1] + sn * e2[1]),
+                z_ax * ln[2] + rad * (cs * e1[2] + sn * e2[2]),
+            ];
+            [v[0] as f32, v[1] as f32, v[2] as f32]
+        };
+
+        // 1. Subtle outer flavour-sphere boundary rings (reference sphere of radius FLAVOUR_R).
+        let ref_col = [138, 178, 214, 34];
+        const REF_SEG: usize = 36;
+        for k in 0..REF_SEG {
+            let a0 = k as f64 * std::f64::consts::TAU / REF_SEG as f64;
+            let a1 = (k + 1) as f64 * std::f64::consts::TAU / REF_SEG as f64;
+            let mut eq = Instance::new(Kind::Line, pt(0.0, FLAVOUR_R, a0), [0.0010, 0.0, 0.0]).colour(ref_col);
+            eq.aux = pt(0.0, FLAVOUR_R, a1);
+            thin.push(eq);
+        }
+
+        // 2. Faceted 3D trapezohedral surface cage aligned with the read axis:
+        //    two staggered octagonal rings at ±z_mid plus poles at ±FLAVOUR_R form 16 crisp
+        //    trapezoidal / kite-like facets whose transverse waist contracts live as the read
+        //    squeezes off-axis weight toward the line.
+        const SIDES: usize = 8;
+        let read_squeeze = if u < 0.30 { 1.0 - 0.14 * (u / 0.30) } else { 0.86 + 0.14 * ((u - 0.30) / 0.70) };
+        let waist = FLAVOUR_R * (0.26 + 0.66 * share.clamp(0.0, 1.0)) * read_squeeze;
+        let cap_r = waist * 0.44;
+        let z_mid = FLAVOUR_R * 0.36;
+        let z_cap = FLAVOUR_R * 0.78;
+        let pole_hi = self.at(ln, FLAVOUR_R);
+        let pole_lo = self.at(ln, -FLAVOUR_R);
+        let half_step = std::f64::consts::PI / SIDES as f64;
+        let rib_col = [rgb[0], rgb[1], rgb[2], if fading { 85 } else { 115 }];
+        let ring_col = [rgb[0], rgb[1], rgb[2], if fading { 62 } else { 90 }];
+        let diag_col = [BONE[0], BONE[1], BONE[2], 42];
+        for k in 0..SIDES {
+            let a0 = k as f64 * std::f64::consts::TAU / SIDES as f64;
+            let a1 = (k + 1) as f64 * std::f64::consts::TAU / SIDES as f64;
+            let b0 = a0 + half_step;
+            let b1 = a1 + half_step;
+
+            let hi_cap0 = pt(z_cap, cap_r, a0);
+            let hi_cap1 = pt(z_cap, cap_r, a1);
+            let hi_mid0 = pt(z_mid, waist, a0);
+            let hi_mid1 = pt(z_mid, waist, a1);
+            let lo_mid0 = pt(-z_mid, waist, b0);
+            let lo_mid1 = pt(-z_mid, waist, b1);
+            let lo_cap0 = pt(-z_cap, cap_r, b0);
+            let lo_cap1 = pt(-z_cap, cap_r, b1);
+
+            // Trapezoidal facet rings (upper cap, upper waist, lower waist, lower cap)
+            for (p, q) in [(hi_cap0, hi_cap1), (hi_mid0, hi_mid1), (lo_mid0, lo_mid1), (lo_cap0, lo_cap1)] {
+                let mut l = Instance::new(Kind::Line, p, [0.0014, 0.0, 0.0]).colour(ring_col);
+                l.aux = q;
+                thin.push(l);
+            }
+            // Trapezoidal meridian ribs from poles through caps and staggered waist
+            for (p, q) in [(pole_hi, hi_cap0), (hi_cap0, hi_mid0), (lo_mid0, lo_cap0), (lo_cap0, pole_lo)] {
+                let mut r = Instance::new(Kind::Rod, p, [0.0016, 0.0, 0.0]).colour(rib_col);
+                r.aux = q;
+                r.variant = VARIANT_GLOW;
+                solid.push(r);
+            }
+            // Staggered trapezohedron zigzag belt connecting upper and lower waist rings
+            for (p, q) in [(hi_mid0, lo_mid0), (lo_mid0, hi_mid1)] {
+                let mut r = Instance::new(Kind::Rod, p, [0.0018, 0.0, 0.0]).colour(rib_col);
+                r.aux = q;
+                r.variant = VARIANT_GLOW;
+                solid.push(r);
+            }
+            // Subtle inner diagonal struts across each trapezoidal face
+            let mut d1 = Instance::new(Kind::Line, hi_cap0, [0.0008, 0.0, 0.0]).colour(diag_col);
+            d1.aux = hi_mid1;
+            thin.push(d1);
+            let mut d2 = Instance::new(Kind::Line, lo_mid0, [0.0008, 0.0, 0.0]).colour(diag_col);
+            d2.aux = lo_cap1;
+            thin.push(d2);
+            // Vertex nodes on the waist rings
+            let mut vh = Instance::new(Kind::Sphere, hi_mid0, [0.0042; 3]).colour([BONE[0], BONE[1], BONE[2], 140]);
+            vh.variant = VARIANT_METAL;
+            solid.push(vh);
+            let mut vl = Instance::new(Kind::Sphere, lo_mid0, [0.0042; 3]).colour([BONE[0], BONE[1], BONE[2], 140]);
+            vl.variant = VARIANT_METAL;
+            solid.push(vl);
+        }
+
+        // 3. Scanning read-plane ring that pulses along the axis during the read sub-step (u < 0.30).
+        if u < 0.30 {
+            let sweep = u / 0.30;
+            let flash = (1.0 - (2.0 * sweep - 1.0).abs()).max(0.0);
+            let r_scan = waist * (1.05 - 0.35 * sweep);
+            let z_scan = FLAVOUR_R * (0.65 - 1.30 * sweep);
+            let scan_col = [AMBER[0], AMBER[1], AMBER[2], (190.0 * flash) as u8];
+            for k in 0..24 {
+                let a0 = k as f64 * std::f64::consts::TAU / 24.0;
+                let a1 = (k + 1) as f64 * std::f64::consts::TAU / 24.0;
+                let mut seg = Instance::new(Kind::Rod, pt(z_scan, r_scan, a0), [0.0022, 0.0, 0.0]).colour(scan_col);
+                seg.aux = pt(z_scan, r_scan, a1);
+                seg.variant = VARIANT_GLOW;
+                solid.push(seg);
+            }
+        }
+
+        // 4. The ball: how much of the thing there is (no read changes it) — layered glass core.
+        let mut ball = Instance::new(Kind::Sphere, [0.0; 3], [BALL_R, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 195]);
         ball.variant = VARIANT_METAL;
         solid.push(ball);
+        let mut halo = Instance::new(Kind::Sphere, [0.0; 3], [BALL_R * 1.75, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 48]);
+        halo.variant = VARIANT_GLOW;
+        solid.push(halo);
 
-        // the rod: the line the read looks along
-        let mut rod = Instance::new(Kind::Rod, self.at(ln, -ROD_HALF), [0.0035, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 200]);
+        // 5. The rod: the line the read looks along, with glowing core and end-caps.
+        let mut rod = Instance::new(Kind::Rod, self.at(ln, -ROD_HALF), [0.0038, 0.0, 0.0]).colour([BONE[0], BONE[1], BONE[2], 215]);
         rod.aux = self.at(ln, ROD_HALF);
         rod.variant = VARIANT_METAL;
         solid.push(rod);
+        for end in [-ROD_HALF, ROD_HALF] {
+            let mut cap = Instance::new(Kind::Sphere, self.at(ln, end), [0.0065; 3]).colour([BONE[0], BONE[1], BONE[2], 185]);
+            cap.variant = VARIANT_GLOW;
+            solid.push(cap);
+        }
 
-        // the arrow: the share the state holds, along the line
-        let share = self.share().clamp(0.0, 1.5);
+        // 6. The arrow: the share the state holds, along the line.
         let tip = self.at(ln, ARROW_L * share);
-        let mut arrow = Instance::new(Kind::Rod, [0.0; 3], [0.0045, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
+        let mut arrow = Instance::new(Kind::Rod, [0.0; 3], [0.0052, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
         arrow.aux = tip;
         arrow.variant = VARIANT_GLOW;
         solid.push(arrow);
-        let mut head = Instance::new(Kind::Sphere, tip, [0.009, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
+        let mut head = Instance::new(Kind::Sphere, tip, [0.0105, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]);
         head.variant = VARIANT_GLOW;
         solid.push(head);
 
-        // the motes: the drawn patterns' flavour tips, and a thin line from each to its foot on the line
-        let rgb = if fading { PHASE_RGB[2] } else { SAGE };
+        // 7. The motes: the drawn patterns' flavour tips, and a thin line from each to its foot on the line.
         for j in 0..DRAWN {
             let f = self.mote_at(j, u);
             let p = self.at(f, FLAVOUR_R);
             let foot = self.at(ln, FLAVOUR_R * dot3(ln, f));
-            let mut m = Instance::new(Kind::Sphere, p, [0.0055, 0.0, 0.0]).colour([rgb[0], rgb[1], rgb[2], 235]);
+            let mut m = Instance::new(Kind::Sphere, p, [0.0062, 0.0, 0.0]).colour([rgb[0], rgb[1], rgb[2], 240]);
             m.variant = VARIANT_GLOW;
             solid.push(m);
-            let mut across = Instance::new(Kind::Line, p, [0.0008, 0.0, 0.0]).colour([rgb[0], rgb[1], rgb[2], 90]);
+            let mut across = Instance::new(Kind::Line, p, [0.0010, 0.0, 0.0]).colour([rgb[0], rgb[1], rgb[2], 95]);
             across.aux = foot;
             thin.push(across);
         }
 
-        // the one that never turns: on the line, marked with a ring
+        // 8. The one that never turns: on the line, marked with a ring.
         let still = self.at(self.mote_at(DRAWN, u), FLAVOUR_R);
-        let mut s = Instance::new(Kind::Sphere, still, [0.012, 0.0, 0.0]).colour([PHASE_RGB[0][0], PHASE_RGB[0][1], PHASE_RGB[0][2], 255]);
+        let mut s = Instance::new(Kind::Sphere, still, [0.013, 0.0, 0.0]).colour([PHASE_RGB[0][0], PHASE_RGB[0][1], PHASE_RGB[0][2], 255]);
         s.variant = VARIANT_GLOW;
         solid.push(s);
-        push_ring(&mut thin, still, 0.024, 0.0030, [AMBER[0], AMBER[1], AMBER[2], 220], 24);
+        push_ring(&mut thin, still, 0.026, 0.0032, [AMBER[0], AMBER[1], AMBER[2], 230], 24);
         (solid, thin)
     }
 }

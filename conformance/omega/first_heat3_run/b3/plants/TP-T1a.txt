@@ -1,0 +1,13 @@
+G-H1 a=1 T_1 1.7229e18 GeV z_first 1.0893e-2 (printed 1.723e18 / 1.09e-2): ok
+G-H1 a=3.53 T_1 9.1702e17 GeV z_first 7.0083e-3 (printed 9.17e17 / 7.0e-3): ok
+G-H2 a=1 per cell area 7.5186e-1 per Planck area 7.5186e-1 (printed 7.519e-1 / 7.519e-1): ok
+G-H2 a=2 per cell area 2.1266e0 per Planck area 5.3165e-1 (printed 2.127e0 / 5.316e-1): ok
+G-H2 a=3.53 per cell area 4.9866e0 per Planck area 4.0018e-1 (printed 4.987e0 / 4.002e-1): ok
+G-H2 a=3.71 per cell area 5.3728e0 per Planck area 3.9035e-1 (printed 5.373e0 / 3.903e-1): ok
+G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 3.10921913677e-1 (c_- 3.10921913677e-1) offset -6.7907809e-1 offset/p1 -1.3582e2 target 2.6732275e-3 |offset - target| 6.82e-1 bar 2.50e-6 |v| off 2.44e-15 (bar 1e-12): RED
+G-T1 n_e=1e5 p1 1.58114e-3 steps 9.999900e4 phase 2.16299558251e-1 (c_- 2.16299558251e-1) offset -7.8053816e-1 offset/p1 -4.9366e2 target 8.5075444e-4 |offset - target| 7.81e-1 bar 2.50e-7 |v| off 9.10e-15 (bar 1e-12): RED
+G-T1 n_e=1e6 p1 5.00000e-4 steps 9.999990e5 phase 1.48776184634e-1 (c_- 1.48776184634e-1) offset -8.5022382e-1 offset/p1 -1.7004e3 target 2.6957275e-4 |offset - target| 8.50e-1 bar 2.50e-8 |v| off 1.80e-11 (bar 1e-12): RED
+G-T2 r=0.036 T_max 4.7818e15 GeV (printed 4.7818e15): ok
+G-T2 r=0.032 T_max 4.6431e15 GeV (printed 4.6431e15): ok
+G-T3 rho_g / ((pi^2/15) T^4) 1.000000000e0 (bar 1e-6): ok; Delta N_eff 1.9381e-2 (printed 1.938e-2): ok
+GATES RED

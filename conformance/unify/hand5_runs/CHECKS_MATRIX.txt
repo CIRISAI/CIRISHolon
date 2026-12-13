@@ -17,4 +17,5 @@ G-W9 lambda 0.25 (pointwise, 200 modes): max |shift| 1.74e-14 against 1e-12: gre
 G-W9 lambda 0.0625 (pointwise, 200 modes): max |shift| 1.42e-14 against 1e-12: green; P-W8 (adjoint's charge): max 4.407e1, mean 2.208e-2: convicted
 G-W9 lambda 0.015625 (pointwise, 200 modes): max |shift| 1.43e-14 against 1e-12: green; P-W8 (adjoint's charge): max 1.077e1, mean 1.880e-3: convicted
 G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 0.00e0; P-W10 (beat_rev_list's matrix in both blocks): 1.999: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 2.00e-14
 ALL GREEN: every gate above green and every plant above convicted

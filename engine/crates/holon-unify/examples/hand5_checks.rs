@@ -218,6 +218,28 @@ fn main() {
         }
     }
 
+    // the factored form against the chain, at lambda = 0.3 and 0.7 (off the staked point) and at the four lambdas of the ladder
+    {
+        let mut e = 0.0f64;
+        for &lam in &[0.3, 0.7, 1.0, 0.25, 1.0 / 16.0, 1.0 / 64.0] {
+            let c = Carrier::new(lam, st, false, false);
+            for (i, r) in p8.iter().take(60).enumerate() {
+                let k = [r[0], r[1], r[2]];
+                let mut q = [0.0; 3];
+                q[i % 3] = [0.4, 0.05, 0.00625][i % 3];
+                for field in [FieldL::Phi, FieldL::A(0), FieldL::A(1), FieldL::A(2)] {
+                    let a = pol_integrand_w(&c, field, q, k, None);
+                    let b = pol_integrand_f(&c, field, q, k);
+                    e = e.max(((a[0] - b[0]).abs().max((a[1] - b[1]).abs())) / (1.0 + a[0].abs().max(a[1].abs())));
+                }
+            }
+        }
+        println!("factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): {e:.2e}");
+        if e > 1e-10 {
+            red.push("factored form".into());
+        }
+    }
+
     if red.is_empty() {
         println!("ALL GREEN: every gate above green and every plant above convicted");
     } else {

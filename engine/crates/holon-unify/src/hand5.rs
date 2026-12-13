@@ -699,3 +699,131 @@ pub fn slowest_cone_beat(k0: [f64; 3], s: f64) -> f64 {
     let c0 = Carrier::new(0.0, Plant5::default(), false, false);
     dirs26().iter().map(|&d| 3.0 * speed_from(&c0, k0, d, s)).fold(f64::INFINITY, f64::min)
 }
+
+// ----- the factored form (the form the kernel mirrors) ----------------------------------------------------------------------------
+//
+// `U` and `U^dagger` share eigenvectors: `U = s - i v.sigma`, so on the spin projector `P_+- = (1 +- n.sigma)/2` the two blocks are
+// `e^{-+i omega}` and `e^{+-i omega}`, and in each spin sector `W` is the 2 by 2 matrix in the blocks
+// `W_+- = E (cos omega -+ i sin omega tau_z) E = cos omega (cos m - i sin m tau_x) -+ i sin omega tau_z` (`E tau_z E = tau_z`).
+// Its eigenvalues are `e^{+-i Phi}`, `cos Phi = cos m cos omega`, `sin Phi = |a|`, `a = (cos omega sin m, 0, +- sin omega)`, each
+// doubly degenerate over the spin; the filled band (eigenvalue `e^{+i Phi}`) is `P_F = sum_+- P_+- (x) (1 - a.tau/|a|)/2`.
+// The vertices of `D = diag(U, U^dagger)` are HAND-1's: the thing's on `beat_list()` at `(q, k)`, the partner's on `beat_rev_list()`
+// at `(-q, -k)` (`U^dagger(k) = U_rev(-k)`, `NODES.md` item 5), the link's first-order vertex with its sign changed.
+
+/// `tau (x) spin`: the 4 by 4 matrix with blocks `t[b][b'] * s`.
+fn kron(t: [[C; 2]; 2], s: M2) -> M4 {
+    let mut r = M4::ZERO;
+    for b in 0..2 {
+        for bp in 0..2 {
+            for i in 0..2 {
+                for j in 0..2 {
+                    r.m[2 * b + i][2 * bp + j] = t[b][bp] * s.m[i][j];
+                }
+            }
+        }
+    }
+    r
+}
+
+/// `diag(x, y)` in the blocks.
+fn bdiag(x: M2, y: M2) -> M4 {
+    let mut r = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r.m[i][j] = x.m[i][j];
+            r.m[2 + i][2 + j] = y.m[i][j];
+        }
+    }
+    r
+}
+
+/// The filled projector `P_F(k)` and its eigenvalue `e^{i Phi}`; the empty projector is `1 - P_F` with `e^{-i Phi}`.
+pub fn filled_f(lam: f64, k: [f64; 3]) -> (M4, C) {
+    use crate::lorentz3::{vs_of, walk_matrix};
+    let (v, s) = vs_of(walk_matrix(&beat_list(), k));
+    let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
+    let m = mass(lam, k);
+    let (cm, sm) = (m.cos(), m.sin());
+    let mut ns = M2::ZERO;
+    for a in 0..3 {
+        ns = ns.add(M2::sigma(a).sc(C::new(n[a], 0.0)));
+    }
+    let h = C::new(0.5, 0.0);
+    let mut pf = M4::ZERO;
+    let mut sin_phi = 0.0;
+    for sg in [1.0f64, -1.0] {
+        let pspin = M2::id().add(ns.sc(C::new(sg, 0.0))).sc(h);
+        let a = [s * sm, 0.0, sg * vn];
+        let an = (a[0] * a[0] + a[2] * a[2]).sqrt();
+        sin_phi = an;
+        let u = if an > 1e-14 { [a[0] / an, 0.0, a[2] / an] } else { [0.0, 0.0, sg] };
+        // (1 - u.tau)/2 with tau_x, tau_z
+        let qf = [[C::new(0.5 * (1.0 - u[2]), 0.0), C::new(-0.5 * u[0], 0.0)], [C::new(-0.5 * u[0], 0.0), C::new(0.5 * (1.0 + u[2]), 0.0)]];
+        pf = pf.add(&kron(qf, pspin));
+    }
+    (pf, C::new(cm * s, sin_phi))
+}
+
+/// The vertices of `D` in the factored form: first order from `k` to `k + q`, and the contact term at `k`.
+fn d_vertex1(field: FieldL, q: [f64; 3], k: [f64; 3]) -> M4 {
+    use crate::lorentz3::{phi_static_vertex_l, vertex_spatial_l};
+    let (f, r) = (beat_list(), beat_rev_list());
+    let (nq, nk) = ([-q[0], -q[1], -q[2]], [-k[0], -k[1], -k[2]]);
+    match field {
+        FieldL::Phi => bdiag(phi_static_vertex_l(&f, q, k), phi_static_vertex_l(&r, nq, nk)),
+        FieldL::A(a) => bdiag(vertex_spatial_l(&f, a, q, k), vertex_spatial_l(&r, a, nq, nk).sc(C::new(-1.0, 0.0))),
+    }
+}
+
+fn d_vertex2(field: FieldL, q: [f64; 3], k: [f64; 3]) -> M4 {
+    use crate::lorentz3::{contact_pair_l, phi_static_d2_l};
+    let (f, r) = (beat_list(), beat_rev_list());
+    let (nq, nk) = ([-q[0], -q[1], -q[2]], [-k[0], -k[1], -k[2]]);
+    match field {
+        FieldL::Phi => bdiag(phi_static_d2_l(&f, q, k, true), phi_static_d2_l(&r, nq, nk, true)),
+        FieldL::A(a) => bdiag(contact_pair_l(&f, a, q, k), contact_pair_l(&r, a, nq, nk)),
+    }
+}
+
+fn d_val(k: [f64; 3]) -> M4 {
+    let u = crate::lorentz3::walk_matrix(&beat_list(), k);
+    bdiag(u, u.adj())
+}
+
+/// HAND-5's integrand in the factored form; equals [`pol_integrand_w`] (`hand5_checks`, the factored check).
+pub fn pol_integrand_f(c: &Carrier, field: FieldL, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
+    let mixf = Factor::Mix;
+    let e = |p: [f64; 3]| c.val(&mixf, p);
+    let e1 = |qq: [f64; 3], p: [f64; 3]| c.v1(&mixf, field, qq, p, false).unwrap_or(M4::ZERO);
+    let e2 = |p: [f64; 3]| c.v2(&mixf, field, q, p).unwrap_or(M4::ZERO);
+    let (ek, dk) = (e(k), d_val(k));
+    let (pf0, l0) = filled_f(c.lam, k);
+    // contact term of W = E D E at k
+    let mut v2 = e2(k).mul(&dk).mul(&ek).add(&ek.mul(&d_vertex2(field, q, k)).mul(&ek)).add(&ek.mul(&dk).mul(&e2(k)));
+    let mut outs = Vec::new();
+    for sg in [1.0f64, -1.0] {
+        let qs = [sg * q[0], sg * q[1], sg * q[2]];
+        let mq = [-qs[0], -qs[1], -qs[2]];
+        let kq = [k[0] + qs[0], k[1] + qs[1], k[2] + qs[2]];
+        let (ekq, dkq) = (e(kq), d_val(kq));
+        // back: kq -> k (transfer -qs) ; out: k -> kq (transfer qs)
+        let (eb, db) = (e1(mq, kq), d_vertex1(field, mq, kq));
+        let (eo, d_o) = (e1(qs, k), d_vertex1(field, qs, k));
+        v2 = v2.add(&eb.mul(&d_o).mul(&ek)).add(&eb.mul(&dkq).mul(&eo)).add(&ek.mul(&db).mul(&eo));
+        let out = eo.mul(&dk).mul(&ek).add(&ekq.mul(&d_o).mul(&ek)).add(&ekq.mul(&dkq).mul(&eo));
+        let back = eb.mul(&dkq).mul(&ekq).add(&ek.mul(&db).mul(&ekq)).add(&ek.mul(&dk).mul(&eb));
+        outs.push((kq, out, back));
+    }
+    let il0 = C::I * l0.inv();
+    let mut r = il0 * pf0.mul(&v2).tr();
+    for (n, (kq, out, back)) in outs.iter().enumerate() {
+        let (pfq, lq) = filled_f(c.lam, *kq);
+        let peq = M4::id().sub(&pfq);
+        r = r + il0 * tr4(&pf0, back, &peq, out) * (l0 - lq.conj()).inv();
+        if n == 0 {
+            r = r - C::I * tr4(&pf0, back, &pfq, out) * (l0 * lq).inv();
+        }
+    }
+    [r.re, r.im]
+}

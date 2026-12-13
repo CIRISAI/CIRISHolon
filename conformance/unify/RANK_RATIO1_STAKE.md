@@ -1,6 +1,6 @@
 # RANK-RATIO-1: the second light scale on the centred branch, read as the ratio the turn's size drops out of
 
-**REVISED after one adversarial review, 2026-12-13.** Not frozen. The draft as reviewed is `debc2514`. The review is
+**FROZEN 2026-12-13 by the lead, after one adversarial review.** The draft as reviewed is `debc2514` and the revision frozen here is `3632df57`. The review is
 `rank_ratio1_prefreeze/REVIEW.md` (unchanged as sent) and the lead's ruling on its 22 findings is
 `rank_ratio1_prefreeze/REVIEW_RESPONSE.md`. Every finding is accepted and applied in this one pass ("What the review
 changed", at the end). The read is restated (findings B2 and M7). Campaign 131, with 135 and 118 beside it. Branch

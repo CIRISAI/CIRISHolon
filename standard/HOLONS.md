@@ -31,7 +31,7 @@
 | `ladder.three_phase_beat` | the three phase beat | simulated | rung | computed | ladder.something_not_nothing (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `2a037f89ae422e89…` |
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
 | `ladder.what_a_read_does` | what a read does | simulated | rung | computed | ladder.counted_gap (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `df76b3a30c56a1f3…` |
-| `ladder.what_mass_is` | what mass is | simulated | rung | computed | ladder.what_a_read_does (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `4c7568b9608ab0e3…` |
+| `ladder.what_mass_is` | what mass is | simulated | rung | computed | ladder.what_a_read_does (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `5a8c2485a4cc40b8…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |

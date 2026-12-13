@@ -2,11 +2,11 @@
   "spec": "ciris/hsl/0",
   "id": "ladder.what_mass_is",
   "name": "what mass is",
-  "plain": "The base kernel's walk (SPEC.md section 4) on the kernel's tier LADDER at a hop of one, the read on every cell: light (a = 1) goes one cell a frame and never turns; matter (a = 0.8, then 0.5) turns where it meets the read, spreads and is slower (Feynman).",
+  "plain": "Two tracks, two instances of the kernel's tier LADDER at a hop of one with the read on every cell (the base kernel's law, SPEC.md section 4): light (a = 1) goes one cell a frame and never turns; matter (a = 0.8, then 0.5) turns where it meets the read, spreads and falls behind (Feynman).",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "one line of cells, the walk's two directions of travel on each; one pulse, its cells, the flashes where the read turned it, and its middle",
+    "state": "two lines of cells, light's and matter's, the walk's two directions of travel on each; on each one pulse, its cells, the flashes where the read turned it, and its middle; on matter's line a marker where light is",
     "unit_log10_m": -20
   },
   "step": {
@@ -70,6 +70,8 @@
     "rung": "what mass is",
     "marks": [
       "box",
+      "disc",
+      "rod",
       "sphere"
     ],
     "span_z": [

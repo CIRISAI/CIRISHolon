@@ -16,7 +16,7 @@ particle content (`conformance/unify/ONE_CONTENT1_RESULTS.md`); at 3 TeV, `M_U =
 fixed by the tau mass it gives the top mass at `174.8` GeV (measured `172.57`), the strong coupling at `0.1196`
 (measured `0.1179`) and the proton mass at `0.977` GeV (measured `0.938`). The same walk joins the matter excess to
 dark energy: its final horizon is `1.979e61` cells, within a factor of `1.93` of the measured `1.026e61`, and it gives
-a lightest neutrino of `2.24` meV. The fair table stands at 14.5 of 18 for the frame (11 derived, 7 partly, none open)
+a lightest neutrino of `2.24` meV. The fair table stands at 15 of 18 for the frame (12 derived, 6 partly, none open)
 against the smooth GUT's 7 and the Standard Model's 2 (`STEELMAN.md`, "The frame against a smooth universe, counted
 fairly"; `CLAUDE.md`, "The maximal").
 
@@ -32,14 +32,13 @@ Eleven rows are derived. Seven are not, and each has its owed edge as a number (
 | other masses, quark mixing, Higgs | three copies and one heavy; the Higgs bracketed, `118.9` to `135.8` GeV | what breaks rank one: the light families' masses, the mixing's size, the Higgs at one tan beta | 131, 135, 88 | light |
 | neutrino mass values | `2.24`, `8.96`, `50.17` meV from the rule | the rule from the walk, and which pattern takes which mass | 118 | light |
 | matter over antimatter | the loop closes on the measured horizon at tan beta `51.9`, `K = 2.86` | one tan beta for the join and the top; what fills the heavy states at the first frame | 136, 117 | light |
-| dark energy | `w = -1`; a count of frames; the share `0.685` | which length is the cell | 38 | light |
 | the early universe and its ripples (in part) | the start it needs is the walk's own first frame; that frame leaves no primordial B-modes, `r = 4.8e-73`, with thermal gravitons at `0.70` K (FIRST-HEAT-3, arm B3, read on the kernel) | the first frame's rates and the size and tilt of the ripples it leaves in the sky | 117, 119 to 122 | light, then heavy |
 
 ## The light lane: Lean, hand counts and runs on the processor
 
 | | piece | state today | next |
 |---|---|---|---|
-| A | **the cell** (38) | CELL-BEAT-2, read under amendment 1 (branch `unify/cell-beat1`, `CELL_BEAT2_AMEND1_RESULTS.md`): a wall with the read on gives a cell of `0.9559` Planck lengths at the standing read and `0.7792` held by the pump. The share is set by two ratios, the turn to the read and the pump to the turn (`HeldRatio.lean`, on that branch). | what in the walk sets the pump against the turn on the horizon's wall. It is one debt with the hand's size (44) and with the next order of a closed set's mass (139) |
+| A | **the cell** (38), paid | the step holds one word counted whole, four bits: `4 sqrt(ln 2) = 3.330` Planck lengths, the cell `1.110`, inside the measured `1.08` to `1.24` (`ClosedGroup.lean`, `conformance/unify/CLOSED_GROUP.md`). Under the share's reading CELL-BEAT-2 gives `0.9559` at the standing read and `0.7792` held by the pump, and CELL-BEAT-3's sums are banked on `unify/cell-beat1`. | the counts quoted in cells and frames restated at the cell's own length; what in the walk sets the pump against the turn on the wall, one debt with the hand's size (44) and with the next order of a closed set's mass (139) |
 | B | **the third** (130) | proved and on main: one read on three copies gives each copy a third of its rate and its class the whole, so one copy's coupling is the whole's over `sqrt 3` (`lean/CIRISHolon/ThirdShare.lean`, 12 theorems; `conformance/unify/THIRD_SHARE.md`). `1.7321` stands beside the join's factor `1.731`, and `0.5774` beside the unified coupling where the top fits, `0.562` to `0.582`. THIRD-JOIN-1 is read (branch `unify/third-join1`, `THIRD_JOIN1_RESULTS.md`), T-MET and J-WIDE as staked: at the unified coupling `1 / sqrt 3` the top is `173.266` GeV at 1 TeV (`172.651` to `173.363` over the partner window) against `172.57 +- 0.29`, and the join closes at a cell of `1.275` Planck lengths | which word is read as one copy: the derivation that turns the hit into a derived row |
 | C | **one tan beta** (136) | at the third the tau fixes tan beta at `49.26`, where the top is `0.40 %` from its measured value and the join closes at a cell of `1.275` Planck lengths; the three units of tan beta that stood between the join and the top stand as `3.1 %` in the cell's width | the cell (A); the bottom and the Higgs at this tan beta, staked before they are read |
 | D | **what breaks rank one** (131, 135, 88) | strong CP is kept by every breaking (`StrongCP.lean`); six copies as three classes and two parities (`SixCopies.lean`, `SixSpin.lean`) | the six-spin form's levels against the measured mass ratios as the turn varies; the mixing's phase on the up and the down forms; the Higgs at C's tan beta |

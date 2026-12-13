@@ -166,3 +166,9 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `PRIOR_ART.md` | the credits before row C61 (dark energy as a vacuum response with no new field) | `PRIOR_ART.md`, row C61 |
+
+## 2026-12-13b
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the working rules with step 11's campaigns before 141 and 142 | `CLAUDE.md`, step 11; `CAMPAIGNS.md`, 141 and 142 |

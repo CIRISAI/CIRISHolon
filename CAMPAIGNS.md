@@ -625,6 +625,19 @@ The sources are opened in
   that cache, and `1.07` to `1.40` on the GPU lanes. Every gain here is batching in time, credited
   (`PRIOR_ART.md` C50, C52 to C54). Next: the box lane's checkpoint at a stated cadence, by amendment to its
   contract when the lane is bound.
+- **141. The frame's point against a second, independent data set (COSMO-POINT-2).** COSMO-POINT-1 read the frame's
+  unfitted point (the baryon count, dark matter at `16/3` of it, the horizon, three neutrinos, `w = -1`) against the
+  survey's 13 distances: `p = 0.153`. Rulings R1 and R3 (`COSMOLOGY_THRESHOLDS_RULINGS.md`) ask for two independent
+  combinations. Deliverable: the same point, nothing fitted, against the CMB (Planck, ACT, SPT-3G) with the supernova
+  samples (Pantheon+, DES-Dovekie), the combination of Lee, van de Bruck, Di Valentino, Van Waerbeke and Zhitnitsky
+  (arXiv:2606.20036, PRIOR_ART C61), whose fit holds the frame's `Omega_m = 0.3134` and `H0 = 67.32` within `0.5` and
+  `0.8` sigma; the stake first, the likelihoods named, the acoustic angle at the point included.
+- **142. How the organised portion of dark energy scales with the horizon (DE-ORGANISED-1).** The frame's dark energy
+  has two portions at every scale: a fixed core, `Lambda x cell area = 3 / N^2` with `w = -1`, and a priced, organised
+  portion. A changing `w` stands at `2.7` to `3.2` sigma against the ruled 5 (R3); Zhitnitsky and coauthors give a
+  vacuum response growing as `H` that crosses `w = -1` at `z ~ 0.67` (C61). Deliverable: the organised portion's
+  dependence on the horizon count, derived from the walk, and the `w(z)` it gives, so that the frame's answer is on the
+  record before the survey's changing `w` reaches or misses 5 sigma; read against the survey's `w0`, `wa`.
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before

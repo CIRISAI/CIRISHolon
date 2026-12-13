@@ -768,10 +768,13 @@ The sources are opened in
   `ClosedGroup.lean` (`conformance/unify/CLOSED_GROUP.md`; 41 theorems, proved 2026-12-13): a group of any size is
   left alone by its beat exactly when its members' turns add to a whole turn, so three thirds are kept together and
   none alone; and a hop followed by a width-zero read along colour's axis is the record's contact with chance exactly
-  that hop's leak, the chances adding over the beat to `G / 3`. That is the contact that takes a thing. Two
-  identifications stand as named hypotheses: that the pump which puts a thing back has the leak's strength, owed as a
-  conservation theorem from the meeting (`Meeting.lean`); and that HAND-5's mass at strength one is `G / 3`, which is
-  HAND-5's read.
+  that hop's leak, the chances adding over the beat to `G / 3`. That is the contact that takes a thing, and the
+  meeting of `Meeting.lean` is that same contact: what a thing loses across the line goes into the pair's joint
+  numbers, exactly, and no meeting is the pump (52 theorems with part 6). Two identifications stand as named
+  hypotheses. That the pump which puts a thing back has the leak's strength: conservation does not give it, since
+  put-back balances take at every pump strength (`balance_every_pump`); owed is the put-back contact defined in the
+  walk, which step with which partner off the read's line, and a theorem for its strength in units of the hop's
+  turn. And that HAND-5's mass at strength one is `G / 3`, which is HAND-5's read.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

@@ -1,19 +1,21 @@
 # CLOSED-GROUP: a whole is left alone
 
-witness: `ClosedGroup.group_kept_iff` (`lean/CIRISHolon/ClosedGroup.lean`: 41 theorems, zero errors, no `sorry`;
-five planted false statements refused, one error each). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
+witness: `ClosedGroup.group_kept_iff` (`lean/CIRISHolon/ClosedGroup.lean`: 52 theorems, zero errors, no `sorry`;
+eight planted false statements refused, one error each). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
 beat on one thing and on the two a contact makes), `ThirdShare.thirds_make_whole` and `ThirdShare.copy_holds_third`
 (the three copies' rates), `StraightLine.cellWidth` and `cell_holds` (step 11's cell), `Tower.sixteen`,
 `Tower.one_cell_per_frame`, `Tower.never_faster_than_one`, `Tower.top_speed_exactly_when` (floors 1 and 4),
 `StraightLine.travelThenRead` and `siteRead_fixes` (the frame of matter and the read at every site),
 `WordCost.contactBeat` and `pump_is_contact` (the pump as a contact), `ReadLeak.colour_leak` and `beat_leak` (the hop's
-leak to a width-zero colour read), `ReadLaw.G`, `MirrorCarrier.node_carrier` (HAND-5's carrier at a node). Step 3 and step 9
+leak to a width-zero colour read), `ReadLaw.G`, `MirrorCarrier.node_carrier` (HAND-5's carrier at a node),
+`Meeting.meet_whole`, `meet_along`, `meet_across_thing`, `meet_back`, `let_go_loses` (the read as a meeting of two). Step 3 and step 9
 of the straight line: thirds are read as a closed group, never as the lone member. Campaigns 44, 38 and 139. No stake:
 nothing here is a read. It is a theorem about the beat of `Contact.lean`, its arithmetic, and the algebra of the cell.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT, M-BARE-CHARGE, M-COND-PROBE. The sector the plant acts on is
 the Lean statement itself: each planted statement is false, and the checker refuses each (two thirds make the whole;
-the cell of sixteen as `4 sqrt (log 3)`; a kept group faster than one; the hop and read in the pump's form; the beat's leak as `G / 2`). M-PARITY-PROTECT: "parity" names the one
+the cell of sixteen as `4 sqrt (log 3)`; a kept group faster than one; the hop and read in the pump's form; the beat's leak as `G / 2`; the pair's whole grows; the taken part goes to the partner's along-line part; a
+meeting is the pump). M-PARITY-PROTECT: "parity" names the one
 parity rule on the five-bit word, quoted from the survey, and nothing here is protected by a parity. M-BARE-CHARGE:
 "singlet" names the colour singlet in the prior art, and no charge is read. M-COND-PROBE: "inside" names a number
 lying in an interval, and nothing is conditioned on a probe.
@@ -26,6 +28,9 @@ whole turn. Three alike members at a third of a turn each are kept as a group, a
 **A hop followed by a width-zero read along colour's axis is a contact, with chance exactly that hop's leak,
 `(1 - cos (w k_a)) / 3`; over the beat's fifteen hops the chances add to `G(k) / 3`. The contact the read makes takes
 the thing away; the pump's contact puts it back.**
+
+**A meeting takes exactly what goes into the pair's joint numbers, and is the taking contact. No meeting is the pump,
+and balance between put-back and take holds at every pump strength: `H_pump` stays a hypothesis.**
 
 ## Proved
 
@@ -86,12 +91,32 @@ Smallest piece first.
     `k`, `G(k) / 3`, and the node's carrier is its sign times the mixing by the pump (`one_function`, with
     `MirrorCarrier.node_carrier`).
 
+14. **Where the taken part goes.** From two things that hold nothing between them, the thing loses
+    `(tx^2 + ty^2) s^2 (1 - pz^2)` across the line in one meeting, and its joint numbers `xz`, `yz` gain exactly that
+    (`taken_goes_to_joint`); the partner's loss `(px^2 + py^2) s^2 (1 - tz^2)` goes to `zx`, `zy`
+    (`taken_goes_to_joint_partner`). The pair's whole is kept (`Meeting.meet_whole`). Letting the partner go replaces
+    those joint numbers by products of the thing's own across part and the fresh partner's along part, so the gain is
+    dropped (`let_go_drops`), and the thing's across part never grows again (`let_go_never_puts_back`).
+15. **The meeting is the taking contact.** Seen from one side, a meeting with a partner across the line is `Read.read`
+    along `z` with keep `c` (`meeting_is_read`). At the quarter turn, `c = 0`, it is the width-zero read, and a hop
+    about `x` by `phi` followed by the meeting is part 5's taking contact with chance `(1 - cos phi) / 2`
+    (`meeting_after_hop_is_contact`).
+16. **The partner kept puts back at the take's strength.** Two meetings are one at the summed angle (`meet_meet`). With
+    the partner kept, the second quarter-turn meeting puts back whole what the first took (`kept_partner_puts_back`).
+    That put-back keeps the along-line part: it is the take undone.
+17. **No meeting is the pump.** A meeting keeps the along-line part; the pump's contact along the line with chance
+    `a != 0` moves it (`meeting_is_not_pump`).
+18. **Balance does not fix the pump.** For a beat that shortens the thing by `lambda`, every pump strength `a` holds a
+    length at rest, `a / (1 - (1 - a) lambda)`, at which what the pump puts back equals what the beat takes
+    (`balance_every_pump`); at `lambda = 1/2` the pumps `1/4` and `1/2` both do, at different lengths
+    (`balance_two_pumps`).
+
 ### The three identifications
 
 | identification | state |
 |---|---|
 | the leak of `ReadLeak` is a contact in `contactBeat`'s formula, chance the hop's leak, summed `G(k) / 3` | proved (`hop_read_is_contact`, `colour_loss_is_leak`, `beat_loss_sum`); the contact is along `-n`, the identity carrying |
-| the pump of `WordCost` has the leak's strength | hypothesis `H_pump` |
+| the pump of `WordCost` has the leak's strength | hypothesis `H_pump`; not given by the meeting (points 14 to 18): a meeting cannot put back along its line, and balance holds at every strength |
 | HAND-5's mass at `lambda = 1` is the leak | hypothesis `H_mass` (the stake's R-ONE); in `MirrorCarrier` the mass is the free angle `theta = m / 2` |
 
 The record defines no average over the read's outcomes. The sum over the beat is proved as the sum of the per-hop
@@ -99,6 +124,17 @@ chances, which is the expected count of reads that find the thing gone once a pr
 
 The three files come in byte-identical from branch `hand1/drive-amend2` (`ReadLaw.lean`, `ReadLeak.lean`,
 `MirrorCarrier.lean`), so that `ClosedGroup.lean` can import them; they join `main` with that branch.
+
+### What would settle `H_pump`
+
+A definition and a theorem, not a run.
+- **A definition:** the put-back contact in the walk: which step, with which partner, acting off the read's line, since
+  a meeting along the line keeps the along-line part. For the colour read, the meeting written along colour's axis:
+  `Meeting`'s line is `z`, and the pair in a turned frame is not defined.
+- **A theorem:** that contact's strength in units of the hop's turn, equal or not to the leak `G(k) / 3`.
+- The kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`, section 4, frozen 2026-12-13, unbuilt) runs `Meeting`'s step
+  with the partner kept or let go; on letting go it applies `pump` as a field the host sends. A run of it reads the
+  put-back at a pump the host chose, so it cannot give the strength.
 
 ## A ruling the research lead owns
 
@@ -141,7 +177,12 @@ The survey of the contact's rate (`conformance/kernel_spike/SURVEY_CONTACT_RATE.
 ## A run
 
 HAND-5 (campaign 44; stake `conformance/unify/HAND5_STAKE.md` on branch `hand1/drive-amend2`) reads a thing kept at
-the forced strength of the contact: the hypothesis `hkept` of point 8, at that strength. Its read is in progress.
+the forced strength of the contact: the hypothesis `hkept` of point 8, at that strength. Its read is in progress. The theorems here take `hkept` as a hypothesis; HAND-5's
+carrier is what constructs a thing that meets it.
+
+Tier LADDER's MEET (frozen, unbuilt) is the instrument for points 14 to 16 on the kernel: the meeting's step with the
+partner kept (`kept = 1`) or let go (`kept = 0`), bit for bit with `Meeting.lean`'s step. Its reads take the pump as
+the host's field; they test the take and the kept partner's return, not the pump's strength.
 
 ## Planted false statements
 
@@ -155,6 +196,9 @@ committed.
 | 3 | for a kept state, every wave of the bare walk is faster than one | 1 (`linarith failed`) |
 | 4 | a hop then the read is the pump's form: the hop carrying, the contact along `n`, chance the leak | 1 (`unsolved goals`) |
 | 5 | the beat's leaks add to `G(k) / 2` | 1 (`unsolved goals`) |
+| 6 | the pair's whole grows by one in a meeting | 1 (`ring failed`) |
+| 7 | the thing's taken part goes to the partner's along-line part | 1 (`ring failed`) |
+| 8 | a meeting is the pump at chance one half | 1 (`unsolved goals`) |
 
 ## Prior art
 

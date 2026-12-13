@@ -607,9 +607,16 @@ The sources are opened in
   The last measured coupling (2026-12-13): the spine's one sentence, a closed set holds one whole, written for
   couplings, gives a third for the family's coupling squared, a half for a force's and three sixteenths for light's,
   with the weak angle `3/8` between the last two, from the sixteen's sums `2` and `16/3` (`lean/CIRISHolon/Whole.lean`,
-  15 theorems; `conformance/unify/WHOLE.md`). The third is read (THIRD-JOIN-1, T-MET). HALF-1 (branch `unify/half1`,
-  drafted, with its one reviewer) reads the half: the three gauge couplings at the Z from the horizon's meeting scale
-  with none measured. Owed: HALF-1's freeze and read; that a coupling is such a share, as a derivation.
+  15 theorems; `conformance/unify/WHOLE.md`). The third is read (THIRD-JOIN-1, T-MET). **HALF-1 is read** (2026-12-13,
+  `conformance/unify/HALF1_RESULTS.md` on `unify/half1`; frozen `8ef7044b` after one review; every gate green, every
+  plant caught): **ME-BELOW, W-MET, S-MET, the staked forecast.** With the unified coupling at `8 pi` in the engine's
+  scheme at the horizon's meeting scale, one measured coupling, `alpha_em`, puts the partners at `796.62` GeV, `4.34 %`
+  under the frame's window; there `sin^2 theta_W = 0.231962` (`+0.32 %`) and `alpha_s = 0.117392` (`-0.43 %`), both
+  inside MASSES-1's `1 %` rule. The stake's own look-elsewhere lines at `25`, `101/4` and `76/3` meet both couplings
+  too, two of them with the partner scale inside the window, so the read does not pick the half out; read in MS-bar
+  for SO(10) the half stands at `25.345`. Owed: which scheme the half is a statement in, with the walk's own constant
+  between its coupling and the engine's; that a coupling is such a share, as a derivation; a partner spectrum in place
+  of one common scale.
 
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.

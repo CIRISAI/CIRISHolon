@@ -1,56 +1,112 @@
-# GANTT3 — where the programme stands, 2026-12-06
+# GANTT3: where the programme stands, 2026-12-13
 
-*`GANTT.md` is the build graph. `GANTT2.md` is the plan by tier.
-This file is the third view: the LIVE FRONTS as of today, what each has read, what it still
-owes, and what closes it. It is rewritten, not appended. The previous text (2026-12-05) is in git at `a752ca85`. Every claim cites its record.*
+*`GANTT.md` is the build graph. `GANTT2.md` is the log. This file is the third view: what stands today, what each
+remaining row of the fair table owes, and which runs are light and which are heavy. It is rewritten, not appended.
+The previous text (2026-12-06) is `archive/2026-12-13c/GANTT3.md`. Every claim cites its record. A front not named
+here stands as `CAMPAIGNS.md` has it.*
 
-## 0. In one paragraph
+## In one paragraph
 
-The frame's epoch is where the forces unify. The frame's own walk puts the origin of matter at
-`1.25e16` to `1.85e16` GeV (`OBJECT.md`, "The frame's own walk: the measured result"), and at
-that scale the engine finds the three gauge couplings meeting at two loops (inside the window
-for superpartners at 833 to 2764 GeV on one particle content (`ONE_CONTENT1_RESULTS.md`); at 3 TeV, `M_U = 1.044e16` GeV, `1/α_U = 26.03`). It finds SO(10)'s 16 as the smallest single home of one
-generation, with `sin²θ_W = 3/8`, and the generation's charges as the unique answer of their
-size. From one Yukawa coupling fixed by the tau mass it gives the top mass at `174.8` GeV
-(measured `172.57`), the strong coupling at `0.1196` (measured `0.1179`) and the proton mass at
-`0.977` GeV (measured `0.938`). The same walk joins the matter excess to dark energy: its final
-horizon is `1.979e61` cells, within a factor of `1.93` of the measured `1.026e61`, and it gives a
-lightest neutrino of `2.24` meV. The record now holds 79 hits (stakes of the project's own, met)
-and 37 convergent findings (`STANCE.md`; `TIERS.md` §7).
+The frame's epoch is where the forces unify. The frame's own walk puts the origin of matter at `1.25e16` to
+`1.85e16` GeV (`OBJECT.md`, "The frame's own walk: the measured result"), and at that scale the engine finds the
+three gauge couplings meeting at two loops, inside the window for partner particles at 833 to 2764 GeV on one
+particle content (`conformance/unify/ONE_CONTENT1_RESULTS.md`); at 3 TeV, `M_U = 1.044e16` GeV and
+`1/alpha_U = 26.03`. It finds SO(10)'s 16 as the smallest single home of one generation, with
+`sin^2 theta_W = 3/8`, and the generation's charges as the unique answer of their size. From one Yukawa coupling
+fixed by the tau mass it gives the top mass at `174.8` GeV (measured `172.57`), the strong coupling at `0.1196`
+(measured `0.1179`) and the proton mass at `0.977` GeV (measured `0.938`). The same walk joins the matter excess to
+dark energy: its final horizon is `1.979e61` cells, within a factor of `1.93` of the measured `1.026e61`, and it gives
+a lightest neutrino of `2.24` meV. The fair table stands at 14 of 18 for the frame (11 derived, 6 partly, 1 open)
+against the smooth GUT's 7 and the Standard Model's 2 (`STEELMAN.md`, "The frame against a smooth universe, counted
+fairly"; `CLAUDE.md`, "The maximal").
 
-## 1. Live fronts
+## The rows that remain
 
-| front | state today | next | what closes it |
+Eleven rows are derived. Seven are not, and each has its owed edge as a number (`conformance/unify/GAPS_18.md`;
+`STEELMAN.md`, "The owed edges").
+
+| row | what the record holds | what moves it to derived | campaigns | lane |
+|---|---|---|---|---|
+| one top speed | one cell per frame proved; the price `0.0205139` alike on three directions | the term that gives the electron and light one speed; the price's closed form | 44, 128 | heavy |
+| gauge couplings | `sin^2 theta_W = 0.2317`, `alpha_s = 0.1179` from one measured coupling | the join's coupling from the three copies; the last measured coupling | 130, 136 | light |
+| other masses, quark mixing, Higgs | three copies and one heavy; the Higgs bracketed, `118.9` to `135.8` GeV | what breaks rank one: the light families' masses, the mixing's size, the Higgs at one tan beta | 131, 135, 88 | light |
+| neutrino mass values | `2.24`, `8.96`, `50.17` meV from the rule | the rule from the walk, and which pattern takes which mass | 118 | light |
+| matter over antimatter | the loop closes on the measured horizon at tan beta `51.9`, `K = 2.86` | one tan beta for the join and the top; what fills the heavy states at the first frame | 136, 117 | light |
+| dark energy | `w = -1`; a count of frames; the share `0.685` | which length is the cell | 38 | light |
+| the early universe and its ripples (open) | the start it needs is the walk's own first frame | the first frame's rates and what it leaves in the sky | 117, 119 to 122 | light, then heavy |
+
+## The light lane: Lean, hand counts and runs on the processor
+
+| | piece | state today | next |
 |---|---|---|---|
-| **The unification lane** (`engine/crates/holon-unify`; `conformance/unify/`; `TIERS.md` §7) | banked, fifteen campaigns: GROUP1, CHARGES1, RUNNING1, MASSES1, SPECTRUM1, GENERATIONS1, LINKS-1, CELL1, ORDER_LIMIT1, TRIPLET1 (pull request #124: the couplings fix the colour-triplet Higgs at a median `6.17e15` GeV and pin the Dimopoulos–Wilczek effective mass to it; `p → K⁺ ν̄` median `6.6e26` yr) and LORENTZ1 (pull request #125: the photon's speed unrenormalised exactly on the split walk, `κ = −3.063`; Cayley walk `−4.690`), then RCHARGES1, SPLIT1, TRIPLET-C1 and LORENTZ2 (next row); 79 hits and 37 ledger rows over the whole record (`STANCE.md`) | LORENTZ-3C's regulator ladder on the GPU instrument against the band price `0.02051` (`LORENTZ3C_ROUTE_R.md`); then the partners' loop on the beat and two loops | each staked before its run |
-| **The frame** (`FRAME.md`, `PREDICTIONS.md`, `OBJECT.md`) | the law of step order (12 of 12 cells); the fixed-duration walk; FRAME-JOIN-1 (`r = 1.929`); the lightest neutrino `2.2404` meV, normal ordering `61.36` meV under `64.2`; washout above 46 met blind at `K = 55.25` | campaigns 34 to 39 (`CAMPAIGNS.md` H): the light quarks' thresholds, the seesaw neutrino at `M*`, why three families, the order coefficient at `K = 261` | each staked before its run |
-| **The beat and the word** (`conformance/omega/`: KERNEL-READ-2, BEAT-CYCLE-1, MASS-PERIOD-1, RENT-CUT-1, DIAL-1, DIAL-2, COLOUR-1, OFFSET-1, BARRINGTON-1; `STEELMAN.md`) | the frame is the one even-handed member of its family and the only one whose top speed is round (an offset adds exactly `- sin k1 sin k3 sin(2 d k2)` to the clock and lets a diagonal reach `1.2247`); two frames that do not commute make an exact AND gate, and frames of the 8-grid and finer run NAND trees (the walk-as-computer line beyond this is held by the lead); a beat of three frames with the axes turned; a read after one or two frames leaves `0.333334` and `0.666666`; an influence alike on the three axes leaves the shares, one on a single axis moves them by `-2z, +z, +z`; colour as the turn of the beat, one of each colour keeping its charge (`0.00003` against `0.011`); the read model's turn is zero at one momentum, the node with one speed in all three directions, and the other 35 nodes lose flavour coherence with a half-life of `142` beats (NODES-READ-1); upkeep `7.873 %` per beat; the kernel read tier and S1 on the cycled beat built and in review (pull requests #168, #170) | the turning law derived from the walk (campaign 100b); the one-loop speeds on the beat, forward and reversed (LORENTZ-3, campaigns 44, 79); the two beat bits and parity in the walk (campaign 90); the cycled walk's coarse law (campaign 106); the constant drive at a longer history (campaign 105) | one speed left by the read, and the loop on the beat staked before it is read |
-| **The weave** (`CLAUDE.md` step 12; `conformance/unify/WORLDS_CENSUS1_STAKE.md`; campaign 113) | the same beat cut into smaller steps and read from each of them is 2,048 worlds; four cuts priced from their own start, the frame's five steps the highest (`0.020470` against `0.018619`, `0.018403`, `0.018175`); the census's stage 0 green on all 2,048 | stage 1: the band price of every cut at every starting point, first resolution running, then the second | the read at the second resolution: the frame's cut among the cuts, what a shifted start pays, and what picks ours |
-| **The walk in Lean and in print** (`lean/CIRISHolon/`; campaigns 114, 115; `PRIOR_ART.md`, "the walk's neighbours") | `Drive.lean`, `StraightLine.lean` and `OffsetWalk.lean` check with zero errors and no `sorry` on branch `wip/lean-drive-spine`; the offset family is banked (OFFSET-1); the palindromic order is credited to Fillion-Gourdeau, MacLean and Laflamme and the walk itself, its band and its speed bound to Cedzich, Joye, Werner and Werner | the note rewritten to those credits; the three Lean files onto main | one independent review, then the lead's upload |
-| **The ladder story** (`docs/ladder/`, pull requests #112 to #121) | every scene a live engine simulation drawn only through `holon-draw`: the walk (`holon_closure::walk`), water (`holon_render::tip3p`), the drop and the grass (`ciris_sim_core::ambient`), the horizon clock (`holon_closure::frame::horizon_fraction_step`), which stops at the far end; one bottom dock with a live engine line; touch never pauses | the cosmos scenes on `sim/cosmos` (`ciris_sim_core::gravity`: N-body, Kepler, the solar system, a galaxy, the Zel'dovich web) | the scenes live on the deployed page, moving through every hold on a phone |
-| **The stabilizer-rank board** (`conformance/rank/`; `unitaryfoundation/stabrank`) | witness equivalence answered: two classes of rank-6 decompositions of `|H⟩^⊗6`, the V-split class not on the board; upstream #207 merged 2026-12-01 18:38 UTC (`qubit_sqrtT` `m = 8, 9, 10`, `χ ≥ 7`) and #210 merged 2026-12-01 23:45 UTC (`qubit_H` `m = 8, 10`; cat `m = 9, 10`), both approved by the maintainer; #212 merged 2026-12-02 with all checks passing (the V-split class at `qubit_H` `m = 6`, with a checker) | #212's review; campaign 50 (the entangling Cliffords that fix `|H⟩^⊗6`) | upstream's review of #212 |
-| **Stabilizer fidelity** (`conformance/rank/STABFID45_RESULTS.md`) | exact `F` banked to `n = 10`; STABFID-6 (campaign 8) drafted | arm B, the 4-qubit inequality | the lead's word on the blind arm |
-| **The fold below the atom** (`conformance/crystal/`) | VACUUM-GAP-1: the chain's "massless" gap excess is its hidden mass (four hits); LINKS-1 brings SU(2) and SU(3) onto the same chain | the meson masses past `x = 16` (campaigns 29 and 37); GF2, the hadron box | their own stakes |
-| **The drawing engine** (`engine/crates/holon-draw`) | thirteen record kinds on both browser backends; the twin, CEWPOS and this repository's pages on it | a native backend (issue #9) | one engine that draws only holons |
-| **The scaffold** (`engine/SCAFFOLD.md`, `engine/kernel/`) | one hand-written WebAssembly kernel in which each tier's carried state is the draw list. S0, cells and photons: gates K1 to K8 and X1 to X3 green, 5,188 bytes, 7.2 µs a frame, 19 times smaller than the compiled referee. S1, cells in three axes: gates J1 to J7 and Y1 to Y3 green, `V = 0.157947` on all three axes, 2.1 ms a fine frame. S2, charge and the links: an SU(2) chain stepped by its exact propagator, an open colour charge refused, gates 8 of 8. S3, the nucleus on a DECLARED table of ten measured rows: carbon-12 binds at `92.1617` MeV, a frame asking for the inside is refused, gates 7 of 7. S4, the atom: ACUITY-B's scene inside the kernel with its own exponential and the timestep's refinement, the record reprinted (974,848 pairs fine, 3,153,920 skipped, 56 transitions, `work.acuity +8.048375e-3` Ha), a derived curve beside the DECLARED one, gates 8 of 8, plants 15 of 15; the kernel is 105,253 bytes (`S0_RESULTS.md` to `S4_RESULTS.md`) | S5, the molecule and the fluid, and a row born across the frame's face; the first table swaps (the couplings, the nucleus path); the buffer swap in S1; S2's table packing | each step's gates and plants, then one declared table swapped for a derived one at a time |
-| **Closing the proton** (`conformance/unify/RCHARGES1_RESULTS.md`, `SPLIT1_RESULTS.md`) | `Z_4^R` is the one symmetry that forbids the decay, and no four-dimensional texture keeps it (0 of 1,726); heavy scalars clear the bound from 150 TeV only with the bottom threshold gone. TRIPLET-C1 (`TRIPLET_C1_RESULTS.md`): one boundary in place of the triplet, seven stakes met; 3,649 of 3,851 survivors solved by a short tower, `M_c = 7.830e15` and `M_s = 9.994e15` GeV at the median; the proton stable at tree level with matter on the horizon wall | LORENTZ2 read (`LORENTZ2_RESULTS.md`), four stakes met: the partners' loop adds to the electron's slowing on the walk (Yukawa part `0.0885434`, `1.141` times the gauge part; `kappa = -6.5584`). What restores the electron's speed, staked next. A run of the tower at Hall and Nomura's spectrum, to reproduce their `alpha_s = 0.118` | the triplet's read refused at the horizon with `Z_4^R` unbroken inside |
-| **The declaration standard** (`standard/`) | `holonc --check --vectors` gates every root-document quote | the freeze | the lead's merge |
+| A | **the cell** (38) | CELL-BEAT-2, read under amendment 1 (branch `unify/cell-beat1`, `CELL_BEAT2_AMEND1_RESULTS.md`): a wall with the read on gives a cell of `0.9559` Planck lengths at the standing read and `0.7792` held by the pump. The share is set by two ratios, the turn to the read and the pump to the turn (`HeldRatio.lean`, on that branch). | what in the walk sets the pump against the turn on the horizon's wall. It is one debt with the hand's size (44) and with the next order of a closed set's mass (139) |
+| B | **the third** (130) | proved and on main: one read on three copies gives each copy a third of its rate and its class the whole, so one copy's coupling is the whole's over `sqrt 3` (`lean/CIRISHolon/ThirdShare.lean`, 12 theorems; `conformance/unify/THIRD_SHARE.md`). `1.7321` stands beside the join's factor `1.731`, and `0.5774` beside the unified coupling where the top fits, `0.562` to `0.582`. THIRD-JOIN-1 is frozen after one review (branch `unify/third-join1`, `13a8fe73`): the unified coupling at `1 / sqrt 3` with the joining relation's unit Dirac coupling | its instrument, gates and plants; then line T (the top at the tan beta the tau fixes) and line J (the closed loop's horizon at the two edges of the cell, on lane W). Owed beside them: which word is read as one copy |
+| C | **one tan beta** (136) | the join closes at `51.9` and the top fits at `48.9` (`TABLE_ROWS2_RESULTS.md`) | THIRD-JOIN-1's line T reads the top at one coupling fixed in advance |
+| D | **what breaks rank one** (131, 135, 88) | strong CP is kept by every breaking (`StrongCP.lean`); six copies as three classes and two parities (`SixCopies.lean`, `SixSpin.lean`) | the six-spin form's levels against the measured mass ratios as the turn varies; the mixing's phase on the up and the down forms; the Higgs at C's tan beta |
+| E | **the neutrino rule** (118) | the rule's form, `1 : 4 : (3 + sqrt 3)^2` (`Locks.lean`) | the rule from the walk: a returning pattern's own cost under a read; which pattern takes which mass |
+| F | **the first frame** (119, 120, 121) | the start is a bath at the Planck scale; filled heavy states give the right sign | the rates frame by frame, the gravitinos, the washout that changes lepton number by two |
+| G | **the unfitted point against a second data set** (141), **the organised portion** (142) | sized on 2026-12-13: 141 runs on one processor core with a recombination module written in Rust for `theta*` to `2e-5`; the pair to read is the survey alone against the microwave sky with one supernova set | 141's stake, after four rulings (below); 142's stake |
 
-## 2. Owed, in order
+## The heavy lane: one device job at a time, sized on 2026-12-13
 
-0. What the matter excess runs from (campaign 117) and the heavy spectrum with the neutrino masses (campaign 118): FIRST-HEAT-1 read, its amendment 1 being read, the stake for 117 drafted, NU-GAPS-1 frozen.
-0. The census of the weave, stage 1 to the second resolution, and its read (campaign 113); the band price's ladder (LORENTZ-3C, arms N, K, V, F), the partners' loop on the beat and two loops (campaigns 44, 108, 87); the node read (campaign 100); then the two beat bits (campaign 90).
-1. The first declared-to-derived swaps: the couplings table, then the nucleus path (the hadron, the two-nucleon law, the shells), each staked before its run.
-2. S5 of the scaffold: the molecule and the fluid.
-3. The digest set at this merge's green main, sent to the Constitution.
-4. Campaigns 34 to 39 and the restoring term of 44, each staked before its run.
+The sizes are from six engineering spikes, read and measure only (branch `kernel/final-spike`,
+`conformance/kernel_spike/`).
 
-## 3. Standing rules, so they are not repeated
+| | run | state today | size and what it needs |
+|---|---|---|---|
+| 1 | **HAND-5, light's lines** (44; processor) | the four-band integrand certified on `kernel_h5.wasm`; the driver's gate G-DW matches its referee in every bit on cases (i) to (iv); gate G-DWa is running (branch `hand1/drive-amend2`) | 108 lines at `T = 1e-10`, `T2 = 1e-9`, and 54 for the reversed carrier and the longitudinal lines; the cost probe, then the reader, then outcome 2 first |
+| 2 | **HAND-5, the electron's read** (44; the card) | not built. The 4 by 4 line factors exactly into two poles of rank 2 (`cos Phi = cos m cos omega`, checked on 2,000 points to `1.4e-15`), so Route R's point set carries over (`SPIKE_ROUTE_R.md`) | levels 3 and 4 are enough (`5.5e-7` a step against `6.7e-6`); the least staked set is 277 million points, the full set 840.5 million; five new pieces of kernel and host; three items need an amendment to the frozen stake first (below) |
+| 3 | **PRICE-FORM-2** (128; the card) | 75 records on the branch `unify/price-form2-run`, all sound; the queue stopped when the machine slept. Row A's step ratio reads `0.758` against the staked `1/8`, so the frozen grid reads NOT-PINNED (`SPIKE_PRICE_FORM2.md`) | 3,758,547,264 points left on the grid; `1.78e9` for the device plants; `1.27e10` for the controls. Deciding `32/9` at `1e-6` takes a new staked design: the split cells first, then the leading term subtracted at the face points. The runner takes a sleep inhibitor and a fault for a suspend |
+| 4 | **the ripples** (122; the card; held) | RIPPLES-1's long reads are held by the research lead's word of 2026-12-09. Lane D-W: steps 1 and 2 certified, step 3 banked and its gate XW6 owed (`SPIKE_RIPPLES.md`) | `3.02e12` summands with the gates. Line P at `L = 2048` as one phase takes 24.2 GB of memory and 72.5 GB of scratch, more than the machine holds; twelve sub-phases change no bit. A record that carries every momentum at once takes 16 band evaluations where today's takes 180, by an amendment to the lane's contract |
 
-- A view of where the programme stands that is not rewritten goes stale silently; this file is
-  rewritten when a front closes or a date passes.
-- A push is banked when the `verify` run is green; the prereg audit runs before a freeze is
-  committed.
-- Root documents carry results and open campaigns. A document that has grown by dated appends is
-  moved whole into `archive/` and written fresh; run records stay in `conformance/`.
-- A live root document is cited by section name, never by line number.
+## The final kernel
+
+Sixteen kernel trees stand across the branches (`SPIKE_FINAL_KERNEL.md`). Every fragment two forks share is the same
+in every byte except the memory map and the hand's fragment, and no name is defined twice. What blocks a join is
+pages 497 to 524, where HAND-1, HAND-5 and the word-cost tier sit on the lanes' region. A trial join of HAND-1, HAND-5
+and L2 passed every bit line of all three, and moving the hand's two tiers above the lanes changed no output.
+
+What the kernel's own words show (`KERNEL_PHILOLOGY.md`, `WAT_STYLE.md`):
+
+- **One walk and one read is the frame's sentence, and the kernel has 23 bodies that step the walk, 12 that take the
+  read and 11 that run a beat.** They write the one schedule, `0 1 2 1 0 | 1 2 0 2 1 | 2 0 1 0 2`, nine ways. One
+  schedule table and seven sub-step leaves, one for each representation, serve 22 of the 23; three read leaves serve
+  11 of the 12.
+- **The ladder page runs the Rust engine.** No rung is drawn from a kernel tier. The tiers that compute each rung
+  exist for rungs 1, 3, 7 and 9, and the fragments' order is the order they were made, not the ladder's.
+- **Documentation moves no byte.** A comment never changes the built kernel's digest, and renaming an internal name
+  changes the name section and nothing in the code. Two fragments, the walk and the read, were documented to the
+  standard (18 comment lines to 120, and 26 to 167) and the kernel built to the same `519ce282`.
+- **ONE-READ-1 covers 5 of the 12 read bodies.** The run owed reads the other seven against the one read.
+
+Tasks, in order:
+
+1. The research lead's rulings on the words marked AMEND, and on the final page map.
+2. Every fragment documented to the standard, with the digest proof, on main and on each fork as it joins.
+3. The manifest, one row for each tier (its rung, its Lean theorem, its fragments, its pages, its header, its export
+   prefix), and the build that reads it; it rebuilds each fork's binary in every byte before anything is joined.
+4. The joins by digest: the lanes' forks, then L2, then the word-cost tier moved, then HAND-1 and HAND-5 moved.
+5. One numerics fragment, one box rule, one schedule table with its leaves, one read: body for body, every gate rerun.
+6. One translator to the device, with its plants.
+7. The ladder's scenes drawn from the kernel's tiers, rung by rung.
+
+## Waiting on the research lead's word
+
+- **PRICE-FORM-2:** resuming the queue, which pushes after each group; landing its second amendment
+  (`unify/price-form2-run`, `1156e055`); and whether the closed form's decision is restaked with the new design.
+- **The ripples:** release of the held reads, and the split of line P into sub-phases.
+- **HAND-5's electron:** an amendment to the frozen stake on three items: the outer state read at rank 2; plant P-W9,
+  which as written cannot fail its gate; where the carrier's two insertions sit in frame time.
+- **COSMO-POINT-2:** which microwave-sky block, which supernova set is primary, how the shared measurement is carried,
+  where the data files live.
+- **The kernel:** the words marked AMEND; the final page map.
+- **Carried from earlier:** WORD-COST-4's duplicate amendment; plant P8 of CELL-BEAT-2 and which of its two reads the
+  record carries; `PRIOR_ART.md` C28b's wording now that KEYSTONE-1 is read.
+
+## Standing rules, so they are not repeated
+
+- This file is rewritten when a front closes or a date passes; the earlier text goes whole to `archive/`.
+- A stake is committed alone before its instrument; one review, fixes in one pass, then the freeze.
+- Gates before reads; every gate has a plant; a red gate means no read.
+- Every build and run goes through the machine's scheduler, with the memory it will use and no more.
+- A device job holds a sleep inhibitor: the machine suspends when its lid closes.

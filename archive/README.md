@@ -172,3 +172,9 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `CLAUDE.md` | the working rules with step 11's campaigns before 141 and 142 | `CLAUDE.md`, step 11; `CAMPAIGNS.md`, 141 and 142 |
+
+## 2026-12-13c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `GANTT3.md` | where the programme stood on 2026-12-06: twelve live fronts and the order of what was owed | `GANTT3.md`, written fresh on 2026-12-13 from the fair table's remaining rows; `CAMPAIGNS.md` for each front's own state |

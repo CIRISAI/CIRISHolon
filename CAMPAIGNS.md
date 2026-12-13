@@ -401,8 +401,13 @@ The sources are opened in
   as they are produced, then the amendment that takes that setting to its limit.
   The stake and its amendment 1 are on main (2026-12-09). WORKLOADS-1 read the grid's launches: the host's round
   trip is `0.03 %` of a launch of 8,192 records, and splitting those records over 2, 4 or 16 launches loses `49 %`,
-  `75 %` and `94 %` of the card, so the grid runs at 8,192 records a launch or more. Owed before the grid: the
-  stake's misfits amendment.
+  `75 %` and `94 %` of the card, so the grid runs at 8,192 records a launch or more. The stake's misfits amendment
+  is written and admitted (`PRICE_FORM2_AMEND2.md`, branch `unify/price-form2-run`, `1156e055`). The grid stands at
+  75 records, all sound; the queue stopped on 2026-12-09 when the machine slept during a cell, and 3,758,547,264
+  points are left on it (`conformance/kernel_spike/SPIKE_PRICE_FORM2.md`, branch `kernel/final-spike`). Row A's step
+  ratio keeps the frozen grid's read at NOT-PINNED, so deciding `32/9` at `1e-6` takes a new staked design: the split
+  cells first, then the leading term subtracted at the face points. Owed: the research lead's word to resume the
+  queue, which pushes after each group; that design's stake.
 - **129. The keystone: three copies and one read (KEYSTONE-1).** Two runs read together. THREE-FAMILIES-1 is read:
   every staked count holds and the outcome is T, 27 identical cosets; the screw is colour, no second threefold
   exists with a constant matrix, and the three-times-finer walk holds three identical copies with the same charges.
@@ -640,6 +645,11 @@ The sources are opened in
   samples (Pantheon+, DES-Dovekie), the combination of Lee, van de Bruck, Di Valentino, Van Waerbeke and Zhitnitsky
   (arXiv:2606.20036, PRIOR_ART C61), whose fit holds the frame's `Omega_m = 0.3134` and `H0 = 67.32` within `0.5` and
   `0.8` sigma; the stake first, the likelihoods named, the acoustic angle at the point included.
+  Sized on 2026-12-13 (`conformance/kernel_spike/SPIKE_COSMO_POINT2.md`, branch `kernel/final-spike`): the read runs on
+  one processor core; the acoustic angle is needed to `2e-5`, which takes a recombination module in the referee; under
+  R1 the pair that shares no data is the survey alone against the CMB with one supernova sample. Owed before the
+  stake, each the research lead's: the CMB block, the primary supernova sample, how the measurement the point shares
+  with the CMB is carried, and where the data files live.
 - **142. How the organised portion of dark energy scales with the horizon (DE-ORGANISED-1).** The frame's dark energy
   has two portions at every scale: a fixed core, `Lambda x cell area = 3 / N^2` with `w = -1`, and a priced, organised
   portion. A changing `w` stands at `2.7` to `3.2` sigma against the ruled 5 (R3); Zhitnitsky and coauthors give a

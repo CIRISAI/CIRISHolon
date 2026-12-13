@@ -58,8 +58,9 @@ fn style(colour: [u8; 3]) -> Vec<Call> {
 }
 
 fn script(colour: [u8; 3]) -> Script {
-    // the pulses run through beats 1 to 3 and stand while the two numbers are shown
-    Script { preamble: style(colour), segs: vec![Seg::new(0.0, FPS, vec![init(1, 1, 0, 0, 1, 1.0)]), Seg::new(beat_start(SCENE, 3), 0.0, vec![])], cycle: story::reading_hold(SCENE) }
+    // the pulses run through beats 1 to 3; under the two numbers of beats 4 and 5 a fresh pair runs
+    // faint from the start again, so they stay in view
+    Script { preamble: style(colour), segs: vec![Seg::new(0.0, FPS, vec![init(1, 1, 0, 0, 1, 1.0)]), Seg::new(beat_start(SCENE, 3), FPS, vec![init(1, 1, 0, 0, 1, 1.0)])], cycle: story::reading_hold(SCENE) }
 }
 
 fn smooth(u: f64) -> f64 {

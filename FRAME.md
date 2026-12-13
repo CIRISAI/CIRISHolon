@@ -233,6 +233,9 @@ The frame says what experiments will find:
 4. Dark energy never changes. It is the same at every time.
 5. When the universe was at its hottest, particles of different flavours talked to each
    other about a thousand times more strongly than the particles we know would.
+6. The first frame shook space itself. What is left of that shake today is a faint hum,
+   far too weak for any telescope we can build. A strong one in the sky would mean this
+   start is wrong.
 
 ## The numbers
 
@@ -266,6 +269,9 @@ The frame says what experiments will find:
 | Why three copies | a frame's step is three cells, and a step of three cells is a lattice three times finer; proved | `lean/CIRISHolon/ForcedThree.lean` |
 | One read shared by three copies | a third each, and the three make the whole; proved | `lean/CIRISHolon/ThirdShare.lean` |
 | The top quark from the tau, with the charged heavy family at a third | 173.27 GeV against the measured 172.57 +- 0.29 | `conformance/unify/THIRD_JOIN1_RESULTS.md` |
+| The first frame's shake in the sky | 1.3e-71 of what a telescope can reach; as the number telescopes look for, 4.8e-73 | `conformance/omega/FIRST_HEAT3_B3_RESULTS.md` |
+| The hum the first frame leaves | 0.70 K today; it adds 0.0194 to the count of neutrino kinds | `conformance/omega/FIRST_HEAT3_B3_RESULTS.md` |
+| How wide one cell is | 1.110 Planck lengths | `lean/CIRISHolon/ClosedGroup.lean` |
 
 The origin of matter was measured in a model of how matter began, run in this repository's
 engine.

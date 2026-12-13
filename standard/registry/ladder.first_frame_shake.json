@@ -1,0 +1,83 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.first_frame_shake",
+  "name": "the first frame's shake",
+  "plain": "The first frame's shake of space, each of its two twists a massless pulse on the kernel's tier LADDER at a hop of one, one cell a frame; what is left today is FIRST-HEAT-3 arm B3's banked read: a hum of gravitons at 0.70202 K, strain power 7.1009e-82 at the pivot, 1.327e-71 of the 5.3502e-11 a telescope can reach (B-HOT-QUIET).",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "the shake of space the first frame leaves, its two twists as two massless pulses on strips of cells, the view pulling back as space grows; then the hum it leaves today beside the bound a telescope can reach",
+    "unit_log10_m": -32
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/shake.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.the_first_frame",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "conformance/omega/FIRST_HEAT3_B3_RESULTS.md",
+      "note": "the strain power at the pivot is 1.327e-71 of the bound; the thermal gravitons at 0.70202 K; B-HOT-QUIET at a cell of one"
+    },
+    {
+      "path": "engine/kernel/SPEC_LADDER.md",
+      "note": "the kernel tier the two pulses are drawn from, the base kernel's law at a hop of one (gate G-L2)"
+    },
+    {
+      "path": "STEELMAN.md",
+      "note": "primordial gravitational waves: a detection by LiteBIRD or CMB-S4 counts against the frame's start as written"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "the first frame's shake",
+    "marks": [
+      "box",
+      "sphere"
+    ],
+    "span_z": [
+      -33.9,
+      -33.5
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

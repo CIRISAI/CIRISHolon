@@ -1,0 +1,77 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.what_mass_is",
+  "name": "what mass is",
+  "plain": "Mass as a reversal rate on the cubic walk: light sits on the unturned mode and moves straight at one cell per frame, while matter reverses at partner contacts and slows down (Feynman checkerboard; StraightLine.lean step 8; WordCost.lean).",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "a straight light beam beside a reversing matter particle meeting partner contacts on a cubic lattice",
+    "unit_log10_m": -17
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/mass.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.what_a_read_does",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "conformance/unify/CLOSED_SET_MASS.md",
+      "note": "mass as the upkeep of held words at contacts"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "what mass is",
+    "marks": [
+      "arc",
+      "line",
+      "rod",
+      "sphere"
+    ],
+    "span_z": [
+      -20.2,
+      -19.5
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

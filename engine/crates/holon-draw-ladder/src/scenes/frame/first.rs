@@ -666,7 +666,8 @@ impl Phase {
             None if t < b1 => (0, 0.0),
             None => (LAST_FRAME, 1.0),
         };
-        let wipe = ease(ramp(t, b3, b3 + 0.45 * (b4 - b3)));
+        let _ = b4;
+        let wipe = 0.0;
         let strip = ramp(t, b2, b2 + 0.3 * (b3 - b2));
         Phase { lit, fade, running, outline, wipe, strip, beat }
     }
@@ -983,11 +984,14 @@ impl First {
                     f.base[k] as f64 + ph.fade * f.newest[k] as f64
                 };
                 let c = if f.lit == 0 && !noise { [MID[0] as u8, MID[1] as u8, MID[2] as u8, 255] } else { Self::colour(v, scale) };
-                solid.push(Instance::new(Kind::Quad, [(xc * cell) as f32, (yc * cell) as f32, 0.0], [w, w, 0.0]).colour(c));
+                let t = if f.lit == 0 && !noise { 0.0 } else { (v / scale).clamp(-1.0, 1.0) };
+                let h = ((0.35 + 1.15 * t.abs()) * side * cell) as f32;
+                let zc = (0.5 * t * 1.4 * side * cell) as f32;
+                solid.push(Instance::new(Kind::Box, [(xc * cell) as f32, (yc * cell) as f32, zc], [w, w, h]).colour(c));
             }
         }
         let mut thin: Vec<Instance> = Vec::new();
-        let lift = (0.02 * cell) as f32;
+        let lift = (1.1 * side * cell) as f32;
         let px_cell = cell / view.px;
         let line = |a: [f64; 2], b: [f64; 2], wpx: f64, c: [u8; 4]| {
             let mut m = Instance::new(Kind::Line, [(a[0] * cell) as f32, (a[1] * cell) as f32, lift], [(wpx * view.px) as f32, 0.0, 0.0]).colour(c);

@@ -1,10 +1,19 @@
-//! Scene 6: the three-phase beat and the five-bit word, inherently 3D from the vacuum up.
+//! Scene 6: the three-phase beat — the exact 36 Dirac wells in nested T_d polyhedral shells inside
+//! the cubic zone `[-pi, pi]^3`.
 //!
-//! No flat grid: three luminous helical threads (120 degrees apart — Red, Green, Blue) emerge out
-//! of quiet vacuum motes, twist upward into a tight braided thread of matter, pass through a
-//! glowing 3D read ring, and tether to the 16 even-parity words (one full generation of matter)
-//! orbiting around the braid. On-canvas `Overlay` labels anchor the vacuum, the read ring, the
-//! active particle, and three-phase balance directly to the 3D geometry.
+//! Grounded directly in `conformance/unify/lorentz3c_runs/geometry/NODES.md`,
+//! `conformance/unify/HAND1_AMEND1.md`, `conformance/unify/HAND2_NOTE.md`, and `Contact.lean`:
+//! - The 3-frame beat carves 36 exact wells inside the cube `[-pi, pi]^3` with exact tetrahedral
+//!   symmetry `T_d` (order 24), arranged in nested polyhedra from center outward:
+//!     1. Center origin (1, U=+1): full speed of light, zero turn, costs nothing to hold.
+//!     2. Inner octahedron (6, U=-1): `(+-pi/3) e_a`, slowest axis cones.
+//!     3. Inner golden tetrahedron (4, U=-1): `eps * theta`, `theta = arcsin((sqrt(5)-1)/2)`, `prod eps = -1`.
+//!     4. Outer octahedron (6, U=+1): `(+-2pi/3) e_a`.
+//!     5. Mid cube / stella octangula (8): `(+-pi/2)^3`, two interlocked tetrahedra (4 U=+1, 4 U=-1).
+//!     6. Outer golden tetrahedron (4, U=-1): `eps * (pi - theta)`, `prod eps = -1`.
+//!     7. Outer zone boundary `{0, pi}^3` (7 distinct torus points: 3 faces, 3 edges, 1 corner).
+//! - Under the read (`HAND2_NOTE.md`), all 35 outer wells decay as `exp(-1.25 h T)`, leaving only
+//!   the 1 center origin well unturned and holding at 100%.
 
 use crate::scenes::micro::{faded, tile};
 use crate::story::{self, Chip, Control};
@@ -13,9 +22,9 @@ use crate::{Label, Overlay, Scene};
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
 
-/// Zoom span of the 3-phase braid rung: sits between the read's rung (`-19.5 .. -18.8`, scene 3)
+/// Zoom span of the 3-phase beat rung: sits between scene 5 (`-19.5 .. -18.8`)
 /// and the quark sea (`-18.0`), right where matter coalesces from the vacuum.
-pub const BEAT_LO: f64 = super::read::READ_HI; // -18.8
+pub const BEAT_LO: f64 = -18.8;
 pub const BEAT_HI: f64 = -18.0;
 /// `log10` of the scene's unit in metres (`1e-16 m`).
 pub const BEAT_UNIT: i32 = -16;
@@ -24,74 +33,137 @@ pub const BEAT_UNIT: i32 = -16;
 pub(super) const VARIANT_METAL: u8 = 0x20;
 pub(super) const VARIANT_GLOW: u8 = 0x30;
 
-/// Three spatial phase colours (Sienna-red, Verdigris-green, Lapis-blue) + warm Bone & Amber.
+/// Three spatial axis / phase colours (Sienna-red X, Verdigris-green Y, Lapis-blue Z) + Bone, Sage, Amber.
 pub(super) const PHASE_RGB: [[u8; 3]; 3] = [
-    [224, 122, 95],  // phase 1 (Red)
-    [130, 179, 102], // phase 2 (Green)
-    [106, 155, 204], // phase 3 (Blue)
+    [224, 122, 95],  // axis 0 (X, Red)
+    [130, 179, 102], // axis 1 (Y, Green)
+    [106, 155, 204], // axis 2 (Z, Blue)
 ];
 pub(super) const BONE: [u8; 3] = [237, 233, 223];
 pub(super) const SAGE: [u8; 3] = [143, 195, 171];
 pub(super) const AMBER: [u8; 3] = [212, 154, 54];
 
-const Z_BOT: f32 = -0.34;
-const Z_TOP: f32 = 0.34;
-const TURNS: f32 = 2.85;
+/// Half-width of the outer Brillouin cube `[-pi, pi]^3` in world units.
+const CUBE_HALF: f32 = 0.285;
+/// Cycle duration in seconds during auto-play (15 units across read-off -> standing read -> deep read).
+const CYCLE_SECS: f64 = 14.0;
+/// Fixed read axis `n_hat`, tilted 60 degrees off +z (`Contact.lean`).
+const READ_AXIS: [f32; 3] = [0.75, 0.433_012_7, 0.5];
 
-/// All 16 even-parity 5-bit words `[s1, s2, s3, w1, w2]` (matches `frame_sixteen.rs` bit-for-bit).
-#[derive(Clone, Copy)]
-struct Word16 {
-    bits: [u8; 5],
-    q6: i8,
-    k: u8,
-    beat: u8,
+/// Convert momentum coordinate in `[-pi, pi]^3` to scene world position.
+#[inline]
+fn k_to_world(k: [f32; 3]) -> [f32; 3] {
+    let s = CUBE_HALF / std::f32::consts::PI;
+    [k[0] * s, k[1] * s, k[2] * s]
 }
 
-fn sixteen_words() -> [Word16; 16] {
-    let mut out = [Word16 {
-        bits: [0; 5],
-        q6: 0,
-        k: 0,
-        beat: 0,
-    }; 16];
-    let mut n = 0usize;
-    for m in 0..32u8 {
-        let b = [
-            m & 1,
-            (m >> 1) & 1,
-            (m >> 2) & 1,
-            (m >> 3) & 1,
-            (m >> 4) & 1,
-        ];
-        let ones: u8 = b.iter().sum();
-        if ones % 2 != 0 {
-            continue;
-        }
-        let sg = |v: u8| -> i8 {
-            if v == 1 {
-                -1
-            } else {
-                1
-            }
-        };
-        let q6 = 3 * sg(b[3]) + sg(b[0]) + sg(b[1]) + sg(b[2]);
-        let k = b[0] + b[1] + b[2];
-        out[n] = Word16 {
-            bits: b,
-            q6,
-            k,
-            beat: b[3],
-        };
-        n += 1;
+/// Push a wireframe tetrahedron connecting all 6 pairs of its 4 vertices.
+fn push_tetra(out: &mut Vec<Instance>, verts: &[[f32; 3]; 4], width: f32, rgba: [u8; 4]) {
+    if rgba[3] < 4 {
+        return;
     }
-    // Sort by charge descending so the orbital ring reads smoothly from +1 down to -1.
-    out.sort_by(|a, b| b.q6.cmp(&a.q6).then(a.k.cmp(&b.k)));
-    out
+    for i in 0..4 {
+        for j in (i + 1)..4 {
+            let mut l = Instance::new(Kind::Line, verts[i], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = verts[j];
+            out.push(l);
+        }
+    }
 }
 
-/// The 3D vacuum-to-braid thread scene for story scene 6.
+/// Push a wireframe octahedron connecting the 12 edges of its 6 axis vertices `[+x,-x,+y,-y,+z,-z]`.
+fn push_octa(out: &mut Vec<Instance>, verts: &[[f32; 3]; 6], width: f32, rgba: [u8; 4]) {
+    if rgba[3] < 4 {
+        return;
+    }
+    for a in 0..2 {
+        for b in 2..4 {
+            let mut l = Instance::new(Kind::Line, verts[a], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = verts[b];
+            out.push(l);
+        }
+        for c in 4..6 {
+            let mut l = Instance::new(Kind::Line, verts[a], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = verts[c];
+            out.push(l);
+        }
+    }
+    for b in 2..4 {
+        for c in 4..6 {
+            let mut l = Instance::new(Kind::Line, verts[b], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = verts[c];
+            out.push(l);
+        }
+    }
+}
+
+/// Push a wireframe cube of half-width `h` centered at the origin.
+fn push_cube(out: &mut Vec<Instance>, h: f32, width: f32, rgba: [u8; 4]) {
+    if rgba[3] < 4 {
+        return;
+    }
+    let s = [-h, h];
+    for &y in &s {
+        for &z in &s {
+            let mut l = Instance::new(Kind::Line, [-h, y, z], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = [h, y, z];
+            out.push(l);
+        }
+    }
+    for &x in &s {
+        for &z in &s {
+            let mut l = Instance::new(Kind::Line, [x, -h, z], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = [x, h, z];
+            out.push(l);
+        }
+    }
+    for &x in &s {
+        for &y in &s {
+            let mut l = Instance::new(Kind::Line, [x, y, -h], [width, 0.0, 0.0]).colour(rgba);
+            l.aux = [x, y, h];
+            out.push(l);
+        }
+    }
+}
+
+/// Push a CIRISGame-style layered glass marble for one well.
+fn push_well(
+    solid: &mut Vec<Instance>,
+    glow: &mut Vec<Instance>,
+    pos: [f32; 3],
+    radius: f32,
+    rgb: [u8; 3],
+    weight: f32,
+) {
+    let w = weight.clamp(0.0, 1.0);
+    if w < 0.015 {
+        // Faint ghost trace so the empty outer well stays legible as a quiet scar.
+        let mut g = Instance::new(Kind::Sphere, pos, [radius * 0.45; 3])
+            .colour([rgb[0], rgb[1], rgb[2], 22]);
+        g.variant = VARIANT_METAL;
+        solid.push(g);
+        return;
+    }
+    let r = radius * (0.52 + 0.48 * w.sqrt());
+    // Emissive inner nucleus.
+    let mut core = Instance::new(Kind::Sphere, pos, [r * 0.65; 3])
+        .colour([BONE[0], BONE[1], BONE[2], (190.0 * w) as u8]);
+    core.variant = VARIANT_GLOW;
+    glow.push(core);
+    // Tinted metallic body.
+    let mut body = Instance::new(Kind::Sphere, pos, [r; 3])
+        .colour([rgb[0], rgb[1], rgb[2], (45.0 + 200.0 * w) as u8]);
+    body.variant = VARIANT_METAL;
+    solid.push(body);
+    // Translucent glass halo.
+    let mut halo = Instance::new(Kind::Sphere, pos, [r * 1.55; 3])
+        .colour([rgb[0], rgb[1], rgb[2], (72.0 * w) as u8]);
+    halo.variant = VARIANT_GLOW;
+    glow.push(halo);
+}
+
+/// The nested 36-well T_d polyhedral crystal scene for story scene 6.
 pub struct Beat {
-    words: [Word16; 16],
     selected: f64,
     manual: bool,
     elapsed: f64,
@@ -100,52 +172,42 @@ pub struct Beat {
 impl Beat {
     pub fn new() -> Self {
         Self {
-            words: sixteen_words(),
-            selected: 15.0,
+            selected: 0.0,
             manual: false,
             elapsed: 0.0,
         }
     }
 
-    fn active_index(&self) -> usize {
+    /// Position in `[0.0, 15.0]`: `0..5` shows all 36 wells (read off), `5..15` ramps `h T` from 0 to 12.
+    fn dial(&self) -> f64 {
         if self.manual {
-            (self.selected.round() as isize).clamp(0, 15) as usize
+            self.selected.clamp(0.0, 15.0)
         } else {
-            // Start on index 15 (electron: all 3 phases braided) then cycle through all 16 words.
-            (15 + (self.elapsed / 2.2) as usize) % 16
+            // Smooth cycle: hold read-off -> sweep read on -> linger on the single origin well -> reset.
+            let phase = (self.elapsed / CYCLE_SECS) % 1.0;
+            if phase < 0.30 {
+                (phase / 0.30) * 5.0
+            } else if phase < 0.80 {
+                5.0 + ((phase - 0.30) / 0.50) * 10.0
+            } else {
+                15.0
+            }
         }
     }
 
-    fn active_word(&self) -> Word16 {
-        self.words[self.active_index()]
+    /// Read strength `h T` (`0` for `dial <= 5`, ramping to `12` at `dial = 15`).
+    fn read_ht(&self) -> f32 {
+        let d = self.dial() as f32;
+        if d <= 5.0 {
+            0.0
+        } else {
+            ((d - 5.0) / 10.0) * 12.0
+        }
     }
 
-    fn read_u(&self, active: Word16, t: f32) -> f32 {
-        0.46 + 0.10 * (active.k as f32 / 3.0) + 0.025 * (t * 0.85).sin()
-    }
-
-    fn read_z(&self, active: Word16, t: f32) -> f32 {
-        Z_BOT + (Z_TOP - Z_BOT) * self.read_u(active, t)
-    }
-
-    fn strand_point(p: usize, u: f32, t: f32) -> [f32; 3] {
-        // Coalesce smoothly from wide gossamer vacuum flare into a tight, silky 3-strand braid.
-        let coalesce = smoothstep(u / 0.36);
-        let crown = smoothstep((u - 0.82) / 0.18);
-        let r = 0.29 * (1.0 - coalesce) + 0.115 * coalesce + 0.03 * crown;
-        let theta = u * TURNS * std::f32::consts::TAU
-            + (p as f32) * (std::f32::consts::TAU / 3.0)
-            - t * 0.55;
-        let z = Z_BOT + (Z_TOP - Z_BOT) * u;
-        [r * theta.cos(), r * theta.sin(), z]
-    }
-
-    fn word_pos(&self, idx: usize, read_z: f32, t: f32) -> [f32; 3] {
-        let w = self.words[idx];
-        let ang = (idx as f32) * (std::f32::consts::TAU / 16.0) + t * 0.12;
-        let ring_r = 0.35 + if w.beat == 1 { 0.025 } else { -0.015 };
-        let ring_z = read_z + (w.q6 as f32) * 0.018;
-        [ring_r * ang.cos(), ring_r * ang.sin(), ring_z]
+    /// Surviving share of each of the 35 slow outer wells (`HAND2_NOTE.md`: `exp(-1.25 h T)`).
+    fn outer_share(&self) -> f32 {
+        (-1.25 * self.read_ht()).exp()
     }
 }
 
@@ -206,7 +268,7 @@ impl Scene for Beat {
             label: "Which piece of the beat",
             lo: 0.0,
             hi: 15.0,
-            value: self.active_index() as f64,
+            value: self.dial(),
             log: false,
             stops: Vec::new(),
             button: false,
@@ -219,109 +281,74 @@ impl Scene for Beat {
     }
 
     fn action_line(&self, _z: f64, _width_px: f64) -> Option<String> {
-        let w = self.active_word();
-        let line = match (w.k, w.q6) {
-            (3, -6) => "All three waves before the read: an electron",
-            (3, 0) => "All three waves on the next beat: a neutrino",
-            (0, 6) => "No wave before the read: the mirror of an electron",
-            (0, 0) => "No wave on this beat: a quiet neutral piece",
-            (1, _) => {
-                if w.bits[0] == 1 {
-                    "One of three waves before the read: a red piece of a proton"
-                } else if w.bits[1] == 1 {
-                    "One of three waves before the read: a green piece of a proton"
-                } else {
-                    "One of three waves before the read: a blue piece of a proton"
-                }
-            }
-            (2, _) => "Two of three waves before the read: a mirror piece of a proton",
-            _ => "Three waves braided into one beat",
+        let ht = self.read_ht();
+        let line = if ht < 0.05 {
+            "Read off: thirty six nested wells inside the cube"
+        } else if ht < 3.5 {
+            "Read on: the thirty five outer wells pay rent and dim"
+        } else {
+            "Only the centre well lasts: one speed of light in every direction"
         };
         Some(line.to_string())
     }
 
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
-        let t = self.elapsed as f32;
-        let active_idx = self.active_index();
-        let active = self.words[active_idx];
-        let read_z = self.read_z(active, t);
+        let ht = self.read_ht();
+        let share = self.outer_share();
         let d = view.dpr as f32;
-
         let mut labels = Vec::new();
         let proj = |p: [f32; 3]| -> Option<[f32; 2]> {
             view.project([p[0] as f64, p[1] as f64, p[2] as f64])
                 .map(|[x, y]| [x as f32, y as f32])
         };
 
-        // 1. Callout cleanly to the screen-right of the read ring (stays clear of the braid at any yaw).
-        let right_edge = [
-            (0.41 * view.right[0]) as f32,
-            (0.41 * view.right[1]) as f32,
-            read_z,
+        // 1. Center origin well label.
+        if let Some([cx, cy]) = proj([0.0, 0.0, 0.0]) {
+            labels.push(Label {
+                text: "centre well · costs nothing".into(),
+                x: cx,
+                y: cy - 22.0 * d,
+                align: 0,
+                style: 1,
+                colour: [BONE[0], BONE[1], BONE[2], 245],
+            });
+        }
+
+        // 2. Outer nested shells label.
+        if let Some([ox, oy]) = proj([0.0, 0.0, CUBE_HALF + 0.04]) {
+            let text = if ht < 0.05 {
+                "thirty five slow wells in nested shells"
+            } else if share > 0.04 {
+                "thirty five slow wells fading under the read"
+            } else {
+                "outer shells drained · one cone left"
+            };
+            let col = if ht < 0.05 { PHASE_RGB[0] } else { AMBER };
+            labels.push(Label {
+                text: text.into(),
+                x: ox,
+                y: (oy - 8.0 * d).max(16.0 * d),
+                align: 0,
+                style: 0,
+                colour: [col[0], col[1], col[2], 230],
+            });
+        }
+
+        // 3. Read axis label.
+        let tip = [
+            READ_AXIS[0] * 0.36,
+            READ_AXIS[1] * 0.36,
+            READ_AXIS[2] * 0.36,
         ];
-        if let Some([rx, ry]) = proj(right_edge) {
-            let max_x = (view.width as f32) - 16.0 * d;
-            let on_right = rx + 96.0 * d < max_x;
-            let lx = if on_right { rx + 8.0 * d } else { max_x };
-            let align = if on_right { -1 } else { 1 };
+        if let Some([rx, ry]) = proj(tip) {
             labels.push(Label {
-                text: "the read".into(),
-                x: lx,
-                y: ry - 12.0 * d,
-                align,
-                style: 1,
-                colour: [BONE[0], BONE[1], BONE[2], 235],
-            });
-            labels.push(Label {
-                text: "charge in thirds".into(),
-                x: lx,
-                y: ry + 6.0 * d,
-                align,
+                text: "the read line".into(),
+                x: rx + 8.0 * d,
+                y: ry,
+                align: -1,
                 style: 0,
-                colour: [SAGE[0], SAGE[1], SAGE[2], 205],
+                colour: [AMBER[0], AMBER[1], AMBER[2], if ht > 0.05 { 245 } else { 155 }],
             });
-        }
-
-        // 2. Callout cleanly below the active orbiting 5-bit particle jewel (clamped inside viewport).
-        let ap = self.word_pos(active_idx, read_z, t);
-        if let Some([ax, ay]) = proj(ap) {
-            let pad = 88.0 * d;
-            let lx = ax.clamp(pad, ((view.width as f32) - pad).max(pad));
-            let col = word_colour(&active);
-            labels.push(Label {
-                text: short_particle_label(&active).into(),
-                x: lx,
-                y: ay + 22.0 * d,
-                align: 0,
-                style: 1,
-                colour: [col[0], col[1], col[2], 245],
-            });
-        }
-
-        // 3. Callout at the vacuum roots below the braid.
-        if let Some([vx, vy]) = proj([0.0, 0.0, Z_BOT - 0.02]) {
-            labels.push(Label {
-                text: "empty space · unread".into(),
-                x: vx,
-                y: vy + 10.0 * d,
-                align: 0,
-                style: 0,
-                colour: [BONE[0], BONE[1], BONE[2], 145],
-            });
-        }
-
-        // 4. Callout at the braided crown when all 3 phases balance.
-        if active.k == 3 || active.k == 0 {
-            if let Some([tx, ty]) = proj([0.0, 0.0, Z_TOP + 0.02]) {
-                labels.push(Label {
-                    text: "three waves balanced".into(),
-                    x: tx,
-                    y: (ty - 20.0 * d).max(16.0 * d),
-                    align: 0,
-                    style: 0,
-                    colour: [AMBER[0], AMBER[1], AMBER[2], 200],
-                });
-            }
         }
 
         Overlay {
@@ -332,211 +359,198 @@ impl Scene for Beat {
 
     fn tiles(&mut self, _z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
         let t = self.elapsed as f32;
-        let active_idx = self.active_index();
-        let active = self.words[active_idx];
-        let read_u = self.read_u(active, t);
-        let read_z = self.read_z(active, t);
+        let ht = self.read_ht();
+        let share = self.outer_share();
+        let pi = std::f32::consts::PI;
+        // Exact golden-ratio angle from NODES.md: theta = arcsin((sqrt(5) - 1) / 2) = 0.212071 * pi.
+        let theta = ((5.0_f32.sqrt() - 1.0) * 0.5).asin();
+        let pi_m_theta = pi - theta;
 
-        let mut solid: Vec<Instance> = Vec::with_capacity(640);
-        let mut threads: Vec<Instance> = Vec::with_capacity(512);
+        let mut solid = Vec::with_capacity(600);
+        let mut glow = Vec::with_capacity(900);
 
-        // 1. Quiet 3D vacuum motes drifting around the roots where the thread emerges.
-        let mut seed: u32 = 0xB7A1_D005;
-        let mut next_f = || -> f32 {
-            seed ^= seed << 13;
-            seed ^= seed >> 17;
-            seed ^= seed << 5;
-            (seed as f32) / (u32::MAX as f32)
-        };
-        for i in 0..84 {
-            let ang = next_f() * std::f32::consts::TAU + t * (0.04 + (i % 5) as f32 * 0.01);
-            let rad = 0.10 + next_f() * 0.56;
-            let z = Z_BOT - 0.14 + next_f() * (Z_TOP - Z_BOT + 0.24);
-            let vac_a = (44.0 * (1.0 - (z - Z_BOT + 0.14) / 0.95).clamp(0.15, 1.0)) as u8;
-            let mut mote = Instance::new(
-                Kind::Sphere,
-                [rad * ang.cos(), rad * ang.sin(), z],
-                [0.005 + next_f() * 0.006, 0.0, 0.0],
-            )
-            .colour([BONE[0], BONE[1], BONE[2], vac_a]);
-            mote.variant = VARIANT_GLOW;
-            threads.push(mote);
+        // 1. Outer cubic zone [-pi, pi]^3 frame (always visible as the fixed cubic cell).
+        push_cube(&mut glow, CUBE_HALF, 0.0014, [138, 178, 214, 72]);
+
+        // 2. Shell 7: Outer zone boundary wells {0, pi}^3 (7 distinct torus points: 3 faces, 3 edges, 1 corner).
+        let outer_w = share;
+        // 3 face centers: pi e_a (U = -1)
+        for &k in &[[pi, 0.0, 0.0], [0.0, pi, 0.0], [0.0, 0.0, pi]] {
+            push_well(&mut solid, &mut glow, k_to_world(k), 0.013, PHASE_RGB[0], outer_w);
         }
-
-        // 2. Three silky 3D helical phase threads emerging from the vacuum and braiding upward.
-        const SEGS: usize = 96;
-        for p in 0..3 {
-            let phase_on = active.bits[p] == 1;
-            let rgb = PHASE_RGB[p];
-
-            for s in 0..SEGS {
-                let u0 = (s as f32) / (SEGS as f32);
-                // Slight overlap (+0.003) eliminates cylinder-cap seams so the braid flows like silk.
-                let u1 = (((s + 1) as f32) / (SEGS as f32) + 0.003).min(1.0);
-                let p0 = Self::strand_point(p, u0, t);
-                let p1 = Self::strand_point(p, u1, t);
-
-                let emerge = smoothstep(u0 / 0.22) * smoothstep((1.0 - u1) / 0.12);
-                let before_read = u1 <= read_u;
-                let a = if phase_on {
-                    if before_read {
-                        (248.0 * emerge).clamp(24.0, 255.0) as u8
-                    } else {
-                        (190.0 * emerge).clamp(22.0, 205.0) as u8
-                    }
-                } else {
-                    (132.0 * emerge).clamp(18.0, 150.0) as u8
-                };
-
-                let rad =
-                    (0.0035 + 0.0115 * smoothstep(u0 / 0.30)) * if phase_on { 1.15 } else { 0.80 };
-                let mut rod = Instance::new(Kind::Rod, p0, [rad, 0.0, 0.0])
-                    .colour([rgb[0], rgb[1], rgb[2], a]);
-                rod.aux = p1;
-                rod.variant = if phase_on && before_read {
-                    VARIANT_GLOW
-                } else {
-                    VARIANT_METAL
-                };
-                solid.push(rod);
-            }
-
-            // Luminous intersection pearl where each strand pierces the read plane.
-            let hit = Self::strand_point(p, read_u, t);
-            let pearl_r = if phase_on { 0.028 } else { 0.015 };
-            let mut pearl = Instance::new(Kind::Sphere, hit, [pearl_r, 0.0, 0.0]).colour([
-                rgb[0],
-                rgb[1],
-                rgb[2],
-                if phase_on { 255 } else { 145 },
-            ]);
-            pearl.variant = VARIANT_GLOW;
-            solid.push(pearl);
+        // 3 edge midpoints: (pi, pi, 0) perms (U = +1)
+        for &k in &[[pi, pi, 0.0], [pi, 0.0, pi], [0.0, pi, pi]] {
+            push_well(&mut solid, &mut glow, k_to_world(k), 0.013, PHASE_RGB[2], outer_w);
         }
+        // 1 corner: (pi, pi, pi) (U = -1)
+        push_well(&mut solid, &mut glow, k_to_world([pi, pi, pi]), 0.013, PHASE_RGB[0], outer_w);
 
-        // 3. Delicate central neutral filament (brightens when all 3 phases balance).
-        let balanced = active.k == 3 || active.k == 0;
-        let mut core = Instance::new(
+        // 3. Shell 6: Outer golden tetrahedron — eps * (pi - theta), prod eps = -1 (4 wells, U = -1).
+        let eps_neg: [[f32; 3]; 4] = [
+            [-1.0, -1.0, -1.0],
+            [-1.0, 1.0, 1.0],
+            [1.0, -1.0, 1.0],
+            [1.0, 1.0, -1.0],
+        ];
+        let eps_pos: [[f32; 3]; 4] = [
+            [1.0, 1.0, 1.0],
+            [1.0, -1.0, -1.0],
+            [-1.0, 1.0, -1.0],
+            [-1.0, -1.0, 1.0],
+        ];
+        let mut outer_gold = [[0.0_f32; 3]; 4];
+        for (i, &e) in eps_neg.iter().enumerate() {
+            let p = k_to_world([e[0] * pi_m_theta, e[1] * pi_m_theta, e[2] * pi_m_theta]);
+            outer_gold[i] = p;
+            push_well(&mut solid, &mut glow, p, 0.015, AMBER, outer_w);
+        }
+        push_tetra(
+            &mut glow,
+            &outer_gold,
+            0.0014,
+            [AMBER[0], AMBER[1], AMBER[2], (14.0 + 96.0 * outer_w) as u8],
+        );
+
+        // 4. Shell 5: Mid cube / stella octangula — (+-pi/2)^3 (8 wells: 4 U=+1, 4 U=-1).
+        let hp = pi * 0.5;
+        let mut mid_pos = [[0.0_f32; 3]; 4];
+        let mut mid_neg = [[0.0_f32; 3]; 4];
+        for i in 0..4 {
+            let ep = eps_pos[i];
+            let pp = k_to_world([ep[0] * hp, ep[1] * hp, ep[2] * hp]);
+            mid_pos[i] = pp;
+            push_well(&mut solid, &mut glow, pp, 0.015, SAGE, outer_w);
+
+            let en = eps_neg[i];
+            let pn = k_to_world([en[0] * hp, en[1] * hp, en[2] * hp]);
+            mid_neg[i] = pn;
+            push_well(&mut solid, &mut glow, pn, 0.015, PHASE_RGB[0], outer_w);
+        }
+        push_tetra(
+            &mut glow,
+            &mid_pos,
+            0.0014,
+            [SAGE[0], SAGE[1], SAGE[2], (14.0 + 100.0 * outer_w) as u8],
+        );
+        push_tetra(
+            &mut glow,
+            &mid_neg,
+            0.0014,
+            [PHASE_RGB[0][0], PHASE_RGB[0][1], PHASE_RGB[0][2], (14.0 + 90.0 * outer_w) as u8],
+        );
+
+        // 5. Shell 4: Outer octahedron — (+-2pi/3) e_a (6 wells, U = +1).
+        let r_o2 = 2.0 * pi / 3.0;
+        let oct2: [[f32; 3]; 6] = [
+            k_to_world([r_o2, 0.0, 0.0]),
+            k_to_world([-r_o2, 0.0, 0.0]),
+            k_to_world([0.0, r_o2, 0.0]),
+            k_to_world([0.0, -r_o2, 0.0]),
+            k_to_world([0.0, 0.0, r_o2]),
+            k_to_world([0.0, 0.0, -r_o2]),
+        ];
+        for &p in &oct2 {
+            push_well(&mut solid, &mut glow, p, 0.016, PHASE_RGB[2], outer_w);
+        }
+        push_octa(
+            &mut glow,
+            &oct2,
+            0.0015,
+            [PHASE_RGB[2][0], PHASE_RGB[2][1], PHASE_RGB[2][2], (16.0 + 115.0 * outer_w) as u8],
+        );
+
+        // 6. Shell 3: Inner golden tetrahedron — eps * theta, prod eps = -1 (4 wells, U = -1, slowest off-axis cones).
+        let mut inner_gold = [[0.0_f32; 3]; 4];
+        for (i, &e) in eps_neg.iter().enumerate() {
+            let p = k_to_world([e[0] * theta, e[1] * theta, e[2] * theta]);
+            inner_gold[i] = p;
+            push_well(&mut solid, &mut glow, p, 0.018, AMBER, outer_w);
+        }
+        push_tetra(
+            &mut glow,
+            &inner_gold,
+            0.0020,
+            [AMBER[0], AMBER[1], AMBER[2], (20.0 + 155.0 * outer_w) as u8],
+        );
+
+        // 7. Shell 2: Inner octahedron — (+-pi/3) e_a (6 wells, U = -1, slowest axis cones).
+        let r_o1 = pi / 3.0;
+        let oct1: [[f32; 3]; 6] = [
+            k_to_world([r_o1, 0.0, 0.0]),
+            k_to_world([-r_o1, 0.0, 0.0]),
+            k_to_world([0.0, r_o1, 0.0]),
+            k_to_world([0.0, -r_o1, 0.0]),
+            k_to_world([0.0, 0.0, r_o1]),
+            k_to_world([0.0, 0.0, -r_o1]),
+        ];
+        for &p in &oct1 {
+            push_well(&mut solid, &mut glow, p, 0.019, PHASE_RGB[0], outer_w);
+        }
+        push_octa(
+            &mut glow,
+            &oct1,
+            0.0021,
+            [PHASE_RGB[0][0], PHASE_RGB[0][1], PHASE_RGB[0][2], (22.0 + 165.0 * outer_w) as u8],
+        );
+
+        // 8. Shell 1: Center Origin Well (1 of 36) — ALWAYS at 100% weight! Never pays rent.
+        let pulse = 1.0 + 0.06 * (t * 2.4).sin();
+        push_well(&mut solid, &mut glow, [0.0, 0.0, 0.0], 0.028 * pulse, BONE, 1.0);
+
+        // 9. Fixed Read Axis `n_hat` passing through the origin well (`Kind::Rod`), brightening as read turns on.
+        let read_on = (ht / 2.0).clamp(0.0, 1.0);
+        let rl = 0.36;
+        let n0 = [-READ_AXIS[0] * rl, -READ_AXIS[1] * rl, -READ_AXIS[2] * rl];
+        let n1 = [READ_AXIS[0] * rl, READ_AXIS[1] * rl, READ_AXIS[2] * rl];
+        let mut r_rod = Instance::new(
             Kind::Rod,
-            [0.0, 0.0, Z_BOT + 0.06],
-            [if balanced { 0.0055 } else { 0.0028 }, 0.0, 0.0],
+            n0,
+            [0.0022 + 0.0020 * read_on, 0.0, 0.0],
         )
-        .colour([BONE[0], BONE[1], BONE[2], if balanced { 155 } else { 52 }]);
-        core.aux = [0.0, 0.0, Z_TOP - 0.04];
-        core.variant = VARIANT_GLOW;
-        solid.push(core);
+        .colour([AMBER[0], AMBER[1], AMBER[2], (85.0 + 155.0 * read_on) as u8]);
+        r_rod.aux = n1;
+        r_rod.variant = VARIANT_GLOW;
+        glow.push(r_rod);
 
-        // 4. Crisp 3D read-plane halo ring + subtle outer orbit guide.
-        push_ring(
-            &mut threads,
-            [0.0, 0.0, read_z],
-            0.20,
-            0.0055,
-            [BONE[0], BONE[1], BONE[2], 195],
-            36,
-        );
-        push_ring(
-            &mut threads,
-            [0.0, 0.0, read_z],
-            0.35,
-            0.0032,
-            [AMBER[0], AMBER[1], AMBER[2], 70],
-            36,
-        );
-
-        // 5. The 16 even-parity 5-bit words orbiting the braided thread in 3D.
-        let mut active_pos = [0.0f32; 3];
-        for (idx, w) in self.words.iter().enumerate() {
-            let is_act = idx == active_idx;
-            let pos = self.word_pos(idx, read_z, t);
-            if is_act {
-                active_pos = pos;
-            }
-
-            let col = word_colour(w);
-            let r = if is_act { 0.028 } else { 0.014 };
-            let mut jewel = Instance::new(Kind::Sphere, pos, [r, 0.0, 0.0]).colour([
-                col[0],
-                col[1],
-                col[2],
-                if is_act { 255 } else { 215 },
-            ]);
-            jewel.variant = VARIANT_GLOW;
-            solid.push(jewel);
-
-            if is_act {
-                push_ring(
-                    &mut threads,
-                    pos,
-                    0.048,
-                    0.0045,
-                    [AMBER[0], AMBER[1], AMBER[2], 230],
-                    20,
-                );
-            }
+        // 10. Three-phase orbital frame arcs (`Kind::Arc`) around the cube (the 3-frame beat schedule).
+        let active_frame = ((t * 0.9) as usize) % 3;
+        for f in 0..3usize {
+            let a0 = (f as f32) * (std::f32::consts::TAU / 3.0) + 0.12 + t * 0.08;
+            let a1 = ((f + 1) as f32) * (std::f32::consts::TAU / 3.0) - 0.12 + t * 0.08;
+            let r_arc = 0.42;
+            let p0 = [r_arc * a0.cos(), r_arc * a0.sin(), -0.30];
+            let p1 = [r_arc * a1.cos(), r_arc * a1.sin(), -0.30];
+            let col = PHASE_RGB[f];
+            let is_cur = f == active_frame;
+            let mut arc = Instance::new(
+                Kind::Arc,
+                p0,
+                [if is_cur { 0.0052 } else { 0.0024 }, 0.0, 0.0],
+            )
+            .colour([col[0], col[1], col[2], if is_cur { 215 } else { 68 }]);
+            arc.aux = p1;
+            arc.variant = VARIANT_GLOW;
+            glow.push(arc);
         }
 
-        // 6. Gossamer 3D phase-tether arcs linking the active 5-bit word to its active strands.
-        for p in 0..3 {
-            if active.bits[p] == 1 {
-                let hit = Self::strand_point(p, read_u, t);
-                let rgb = PHASE_RGB[p];
-                let mut arc = Instance::new(Kind::Arc, active_pos, [0.007, 0.06, 0.0])
-                    .colour([rgb[0], rgb[1], rgb[2], 205]);
-                arc.aux = hit;
-                threads.push(arc);
-            }
+        // 11. Subtle read pulse ring around the origin well when the read is active.
+        if read_on > 0.05 {
+            let rp = 0.5 + 0.5 * (t * 2.2).sin();
+            push_ring(
+                &mut glow,
+                [0.0, 0.0, 0.0],
+                0.065 + 0.025 * rp,
+                0.0022 * read_on,
+                [AMBER[0], AMBER[1], AMBER[2], (145.0 * read_on) as u8],
+                48,
+            );
         }
 
         let mut t1 = faded(tile(601, 0, solid), alpha);
         t1.params[PARAM_FLOOR] = 0.6;
-        let mut t2 = faded(tile(602, 1, threads), alpha);
+        let mut t2 = faded(tile(602, 1, glow), alpha);
         t2.params[PARAM_FLOOR] = 0.6;
         vec![t1, t2]
-    }
-}
-
-fn short_particle_label(w: &Word16) -> &'static str {
-    match (w.k, w.q6) {
-        (3, -6) => "electron · three waves",
-        (3, 0) => "neutrino · next beat",
-        (0, 6) => "mirror electron · no wave",
-        (0, 0) => "quiet neutral · no wave",
-        (1, _) => {
-            if w.bits[0] == 1 {
-                "red piece · one wave"
-            } else if w.bits[1] == 1 {
-                "green piece · one wave"
-            } else {
-                "blue piece · one wave"
-            }
-        }
-        (2, _) => "mirror piece · two waves",
-        _ => "one piece of the beat",
-    }
-}
-
-fn word_colour(w: &Word16) -> [u8; 3] {
-    match w.k {
-        1 => {
-            if w.bits[0] == 1 {
-                PHASE_RGB[0]
-            } else if w.bits[1] == 1 {
-                PHASE_RGB[1]
-            } else {
-                PHASE_RGB[2]
-            }
-        }
-        2 => {
-            if w.bits[0] == 0 {
-                PHASE_RGB[0]
-            } else if w.bits[1] == 0 {
-                PHASE_RGB[1]
-            } else {
-                PHASE_RGB[2]
-            }
-        }
-        _ => BONE,
     }
 }
 

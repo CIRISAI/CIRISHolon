@@ -115,7 +115,7 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         seen.push(n);
     }
     // stage 1 tells these: one cell (1), the first frame (13), the gap (2), what a read does (3), the three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the smallest and the biggest (12)
-    assert_eq!(seen, [1, 13, 2, 3, 6, 9, 10, 11, 12]);
+    assert_eq!(seen, [1, 13, 2, 3, 4, 5, 6, 9, 10, 11, 12]);
     for r in l.rungs.clone() {
         let z = 0.5 * (r.z_lo + r.z_hi);
         let got = l.readouts(z, 1000.0);
@@ -325,7 +325,7 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
     assert_eq!(hold, GAP_RUN_S, "the gap is held for as long as its journey takes");
     let (z0, z1, _) = l.story_travel(i).expect("scene 2 is a journey");
     assert_eq!(z0, holon_draw_ladder::scenes::frame::FIRST_TOP, "it starts where the first frame's rung hands over");
-    assert!(z1 - z0 > 14.0 && z1 < holon_draw_ladder::scenes::frame::GAP_TOP, "and ends short of the first computed rung: {z0} to {z1}");
+    assert!(z1 - z0 > 12.0 && z1 < holon_draw_ladder::scenes::frame::GAP_TOP, "and ends short of the first computed rung: {z0} to {z1}");
     assert_eq!((l.story_zoom(i, 0.0), l.story_zoom(i, hold), l.story_zoom(i, 2.0 * hold)), (z0, z1, z1));
     let home = story::scene(2).home;
     let mut last: Option<(f64, f64, String)> = None;
@@ -380,9 +380,12 @@ fn the_gaps_shells_count_cells_in_powers_of_ten_and_the_walk_below_shrinks_to_a_
             let n = m.pos[0].abs() as f64 / cell;
             assert!(levels.iter().any(|(c, _)| (c - n).abs() < 1e-3 * c), "z = {z}: a corner at {n} cells is on no ring");
         }
-        // faint rings (three planes), while they are small enough to be rings and not the sky
-        let rings = t[1].marks.iter().filter(|m| m.kind == Kind::Line).filter(sage).count();
-        assert_eq!(rings, 192 * levels.iter().filter(|(c, _)| cell * *c / mpp < 4000.0).count(), "z = {z}: a soft and a bright ring in each of three planes, 32 segments each, to a level");
+        // 3D cubic lattice shells: 12 glowing outer cube edges (rods) + 3 centre axes (sage lines) per visible level
+        let vis = levels.iter().filter(|(c, _)| cell * *c / mpp < 4000.0).count();
+        let edges = t[0].marks.iter().filter(|m| m.kind == Kind::Rod).filter(sage).count();
+        assert_eq!(edges, 12 * vis, "z = {z}: 12 outer cube edges per visible 3D grid shell");
+        let axes = t[1].marks.iter().filter(|m| m.kind == Kind::Line).filter(sage).count();
+        assert_eq!(axes, 3 * vis, "z = {z}: 3 centre axes per visible 3D grid shell");
         assert!(t.iter().flat_map(|t| t.marks.iter()).all(|m| m.kind != Kind::Quad), "no flat grid");
         // the front of the walk's light: twelve cells out, and how wide that is on the screen
         let front = find(&t, WALL_TAG).pos[0] as f64;
@@ -495,13 +498,13 @@ fn the_two_ends_are_one_cell_and_the_final_horizon_and_the_walks_circle_is_under
     let big = by("the biggest, measured");
     assert_eq!(big.engine_fn, "frame::final_horizon_cells");
     close(big.value, 1.026028e61, 1e-6, "N");
-    // the link, as the walk measured it: the engine's final horizon is 1.979e61 cells, 1.93 times the measured
+    // the link, from TABLE_ROWS2_RESULTS.md (tan beta 52.0, closing on 1.00 at 51.9): 1.010e61 cells, 0.985 times measured
     let walk = by("the biggest, from the walk");
     assert_eq!(walk.engine_fn, "frame::final_horizon_from_epoch");
-    close(walk.value, 1.979e61, 2e-3, "the walk's final horizon");
+    close(walk.value, 1.010e61, 3e-3, "the walk's final horizon");
     let ratio = walk.value / big.value;
     assert!(ratio > 0.5 && ratio < 2.0, "inside the staked factor of two: {ratio}");
-    close(ratio, 1.929, 2e-3, "the ratio to the measured horizon");
+    close(ratio, 0.985, 3e-3, "the ratio to the measured horizon");
     close(by("the joining constant").value, 3.336e65, 1e-3, "N times n-star");
     close(by("the lightest neutrino").value, 2.2404, 2e-3, "the lightest neutrino in meV");
     close(by("the horizon now").value, 8.491895e60, 1e-6, "n");

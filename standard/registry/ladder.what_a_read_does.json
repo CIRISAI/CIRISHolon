@@ -7,7 +7,7 @@
   "standing": "rung",
   "carrier": {
     "state": "a count, drawn as a ball, and the flavour vectors of the held state's patterns about it; one axis through the ball, the line the read looks along; the pattern that does not turn, on that line",
-    "unit_log10_m": -16
+    "unit_log10_m": -18
   },
   "step": {
     "kind": "computed",
@@ -74,8 +74,8 @@
       "sphere"
     ],
     "span_z": [
-      -19.5,
-      -18.8
+      -20.9,
+      -20.2
     ],
     "join_below": "cut",
     "join_above": "cut",

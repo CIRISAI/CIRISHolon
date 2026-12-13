@@ -796,24 +796,67 @@ impl Scene for Grid {
         let mut shell: Vec<Instance> = Vec::with_capacity(64);
         ease_cloud(&self.prev.cloud, &self.cur.cloud, s, &mut solid);
         ease_shell(&self.prev.shell, &self.cur.shell, s, &mut solid, &mut shell);
-        push_edges(&mut solid, (taken as f64 + s as f64) as f32 * c, 0.14 * c);
-        solid.extend(self.cur.braid.iter().cloned());
-        // the five beads light in turn as the next frame arrives
+        let reach_r = (taken as f64 + s as f64) as f32 * c;
+        push_edges(&mut solid, reach_r, 0.14 * c);
+        // Subtle 5x5x5 cubic cell lattice at the walk's origin so the grid reads cleanly in 3D
+        // without a vertical braid cutting through the wave cloud.
         let active = ((s * 5.0) as usize).min(4);
-        for (j, b) in self.cur.beads.iter().enumerate() {
-            let mut b = b.clone();
-            b.rgba[3] = if j < active { 235 } else if j == active { 255 } else { 120 };
-            if j == active {
-                b.size[0] *= 1.3;
+        let substeps = braid_substeps(taken);
+        let (act_axis, act_full) = substeps[active];
+        let act_rgb = PHASE_RGB[act_axis];
+        for ix in -2i32..=2 {
+            for iy in -2i32..=2 {
+                for iz in -2i32..=2 {
+                    let p = [(ix as f32) * c, (iy as f32) * c, (iz as f32) * c];
+                    let mut n = Instance::new(Kind::Sphere, p, [0.11 * c; 3])
+                        .colour([BONE[0], BONE[1], BONE[2], 32]);
+                    n.variant = VARIANT_METAL;
+                    solid.push(n);
+                    let dirs = [
+                        (0usize, ix < 2, [((ix + 1) as f32) * c, (iy as f32) * c, (iz as f32) * c]),
+                        (1usize, iy < 2, [(ix as f32) * c, ((iy + 1) as f32) * c, (iz as f32) * c]),
+                        (2usize, iz < 2, [(ix as f32) * c, (iy as f32) * c, ((iz + 1) as f32) * c]),
+                    ];
+                    for (ax, ok, q) in dirs {
+                        if !ok {
+                            continue;
+                        }
+                        let is_act = ax == act_axis;
+                        let col = if is_act {
+                            [act_rgb[0], act_rgb[1], act_rgb[2], if act_full { 95 } else { 58 }]
+                        } else {
+                            [138, 178, 214, 20]
+                        };
+                        let mut l = Instance::new(
+                            if is_act { Kind::Rod } else { Kind::Line },
+                            p,
+                            [if is_act { 0.065 * c } else { 0.03 * c }, 0.0, 0.0],
+                        )
+                        .colour(col);
+                        if is_act {
+                            l.variant = VARIANT_GLOW;
+                        }
+                        l.aux = q;
+                        shell.push(l);
+                    }
+                }
             }
+        }
+        // Five sub-step phase beads neatly below the reach cube (half, half, whole, half, half).
+        let bead_z = -(reach_r.max(3.5 * c) + 2.2 * c);
+        for (j, &(ax_j, is_full)) in substeps.iter().enumerate() {
+            let rgb = PHASE_RGB[ax_j];
+            let bx = ((j as f32) - 2.0) * 1.45 * c;
+            let is_cur = j == active;
+            let r = (if is_full { 0.42 } else { 0.30 }) * c * if is_cur { 1.35 } else { 1.0 };
+            let a = if is_cur { 255 } else if j < active { 195 } else { 85 };
+            let mut b = Instance::new(Kind::Sphere, [bx, 0.0, bead_z], [r; 3])
+                .colour([rgb[0], rgb[1], rgb[2], a]);
+            b.variant = if is_cur { VARIANT_GLOW } else { VARIANT_METAL };
             solid.push(b);
         }
         solid.extend(self.cur.holon.clone());
         push_vacuum(&mut solid, c);
-        // the clock ring at the height the engine's counter has reached, round the braid's axis
-        let ax = braid_axis();
-        let zc = ((BRAID_Z0 + ((taken % 3) as f64 + s as f64) * FRAME_H) * cell) as f32;
-        push_ring(&mut shell, [(ax[0] * cell) as f32, (ax[1] * cell) as f32, zc], (SLOT + 2.5 * STRAND_R) as f32 * c, 0.12 * c, [BONE[0], BONE[1], BONE[2], 190], 40);
         let shift = centre_shift(cell);
         vec![thin_tile(0x5200_0100, 10, solid, alpha, shift), thin_tile(0x5200_0101, 11, shell, alpha, shift)]
     }
@@ -1000,7 +1043,8 @@ impl Scene for Gap {
         let home = story::scene(2).home;
         self.tiles_in(z, clock, alpha, &View::posed(z, GAP_UNIT, home.1, home.2))
     }
-    /// The marks of the walk as it stands (no glide: from here a frame is under a pixel).
+    /// The 3D cubic grid zooming out across powers of ten cells, with the walk at the centre
+    /// shrinking smoothly into a glowing origin point.
     fn tiles_in(&mut self, z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
         let mpp = 10f64.powf(z - GAP_UNIT as f64); // units per device pixel
         let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
@@ -1015,24 +1059,81 @@ impl Scene for Gap {
         let d = &self.dens.as_ref().expect("read above").1;
         // the cloud is 30 cells across at its largest: it fades out as that gets small
         let fade = ((30.0 * cell / mpp - 3.0) / 10.0).clamp(0.0, 1.0);
-        // the braid is white once its width is a few pixels
-        let thread_white = (1.0 - (SLOT + STRAND_R) * cell / mpp / 4.0).clamp(0.0, 1.0);
-        let params = Scene2Params { cell, mpp, cap: GAP_MARK_CAP, cull: 0.05, fade, thread_white, levels: faded_levels(z, view) };
-        let marks = scene2_from(d, frames, &params);
-        // faint rings go over the opaque marks, in a layer of their own
-        let drawn = |m: &Instance| !((m.kind == Kind::Box && m.size[0] <= 0.0) || (m.kind == Kind::Line && m.aux == m.pos));
-        let (shell, solid): (Vec<Instance>, Vec<Instance>) = marks.into_iter().filter(drawn).partition(|m| matches!(m.kind, Kind::Box | Kind::Line));
+        let look = Look { cloud_cap: GAP_CLOUD_BUDGET, cloud_floor: 0.5 * mpp, braid_floor: 0.0, reach_floor: 1.6 * mpp, fade };
+        let s = sections(d, frames, cell, 0.05, look);
+        let mut solid: Vec<Instance> = Vec::with_capacity(s.cloud.len() + 256);
+        let mut shell: Vec<Instance> = Vec::with_capacity(512);
+        solid.extend(s.cloud);
+        for m in s.shell {
+            let empty = (m.kind == Kind::Box && m.size[0] <= 0.0) || (m.kind == Kind::Line && m.aux == m.pos);
+            if empty {
+                continue;
+            }
+            if matches!(m.kind, Kind::Box | Kind::Line) {
+                shell.push(m);
+            } else {
+                solid.push(m);
+            }
+        }
+        // Nested 3D cubic lattice shells at every visible scale (10, 20, 50, 100, ... cells out)
+        let levels = faded_levels(z, view);
+        const GRID_STEPS: [f64; 5] = [-1.0, -0.5, 0.0, 0.5, 1.0];
+        for (cells, w) in &levels {
+            let r = cell * cells;
+            if r / mpp < 4000.0 {
+                let rod_r = (1.35 * mpp) as f32;
+                let rod_col = [RING_RGB[0], RING_RGB[1], RING_RGB[2], (190.0 * w) as u8];
+                let axis_w = (1.1 * mpp) as f32;
+                let axis_col = [RING_RGB[0], RING_RGB[1], RING_RGB[2], (105.0 * w) as u8];
+                let line_w = (0.85 * mpp) as f32;
+                let line_col = [140, 185, 210, (55.0 * w) as u8];
+                for axis in 0..3u8 {
+                    for &u in &GRID_STEPS {
+                        for &v in &GRID_STEPS {
+                            let is_edge = u.abs() == 1.0 && v.abs() == 1.0;
+                            let is_axis = u == 0.0 && v == 0.0;
+                            let (p0, p1) = match axis {
+                                0 => ([(-r) as f32, (u * r) as f32, (v * r) as f32], [r as f32, (u * r) as f32, (v * r) as f32]),
+                                1 => ([(u * r) as f32, (-r) as f32, (v * r) as f32], [(u * r) as f32, r as f32, (v * r) as f32]),
+                                _ => ([(u * r) as f32, (v * r) as f32, (-r) as f32], [(u * r) as f32, (v * r) as f32, r as f32]),
+                            };
+                            if is_edge {
+                                let mut rod = Instance::new(Kind::Rod, p0, [rod_r, 0.0, 0.0]).colour(rod_col);
+                                rod.aux = p1;
+                                rod.variant = VARIANT_GLOW;
+                                solid.push(rod);
+                            } else {
+                                let (lw, lc) = if is_axis { (axis_w, axis_col) } else { (line_w, line_col) };
+                                let mut seg = Instance::new(Kind::Line, p0, [lw, 0.0, 0.0]).colour(lc);
+                                seg.aux = p1;
+                                shell.push(seg);
+                            }
+                        }
+                    }
+                }
+            }
+            for corner in 0..8u8 {
+                let sg = |bit: u8| if corner & bit == 0 { -r } else { r };
+                let mut dot = Instance::new(Kind::Sphere, [sg(1) as f32, sg(2) as f32, sg(4) as f32], [(2.0 * mpp) as f32, 0.0, 0.0])
+                    .colour([RING_RGB[0], RING_RGB[1], RING_RGB[2], (230.0 * w) as u8]);
+                dot.variant = VARIANT_GLOW;
+                solid.push(dot);
+            }
+        }
+        let mut core = Instance::new(Kind::Sphere, [0.0; 3], [(0.5 * cell).max(3.5 * mpp) as f32, 0.0, 0.0])
+            .colour([BONE[0], BONE[1], BONE[2], 255])
+            .tagged(CELL_TAG);
+        core.variant = VARIANT_GLOW;
+        solid.push(core);
         let shift = centre_shift(cell);
         vec![thin_tile(0x5200_0200, 10, solid, alpha, shift), thin_tile(0x5200_0201, 11, shell, alpha, shift)]
     }
-    /// How many cells out each ring is, written beside its corner.
+    /// How many cells out each 3D grid cube is, written beside its corner.
     fn overlay(&self, z: f64, view: &View) -> Overlay {
-        let mpp = 10f64.powf(z - GAP_UNIT as f64);
         let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
-        let sh = centre_shift(cell);
         let mut labels = Vec::new();
         let rt = view.right;
-        // one ring at a time: the largest ring wholly inside the view, at its right-hand edge
+        // one cube at a time: the largest 3D grid shell wholly inside the view, at its right-hand edge
         let levels = faded_levels(z, view);
         if let Some(i) = labelled(&levels) {
             let (cells, w) = levels[i];
@@ -1047,15 +1148,12 @@ impl Scene for Gap {
             if view.width / d >= 600.0 && fits {
                 put(&mut labels, view, right, &text, 0, colour, -1);
             } else {
-                // centred under the ring: below its lowest point on the screen
+                // centred under the 3D cube: below its lowest corner on the screen
                 let mut low: Option<f64> = None;
-                for k in 0..48 {
-                    let t = k as f64 * std::f64::consts::TAU / 48.0;
-                    let (sn, cs) = t.sin_cos();
-                    for p in [[r * cs, r * sn, 0.0], [r * cs, 0.0, r * sn], [0.0, r * cs, r * sn]] {
-                        if let Some(q) = view.project(p) {
-                            low = Some(low.map_or(q[1], |l: f64| l.max(q[1])));
-                        }
+                for corner in 0..8u8 {
+                    let sg = |bit: u8| if corner & bit == 0 { -r } else { r };
+                    if let Some(q) = view.project([sg(1), sg(2), sg(4)]) {
+                        low = Some(low.map_or(q[1], |l: f64| l.max(q[1])));
                     }
                 }
                 if let (Some(c), Some(l)) = (view.project([0.0, 0.0, 0.0]), low) {

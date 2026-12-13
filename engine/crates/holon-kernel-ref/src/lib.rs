@@ -17,6 +17,8 @@ pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
 pub mod coarse;
+// COPIES (kernel/SPEC_COPIES.md): three copies as lanes, the read at the beat's two ends.
+pub mod copies;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;

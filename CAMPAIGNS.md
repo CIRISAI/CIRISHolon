@@ -792,8 +792,15 @@ The sources are opened in
   group's colour part after a beat is exactly `1 - (2/3)(1 - cos 6 kappa)`, a turn by the beat's summed angle: `1 - 3 G`
   at leading order (within `49 kappa^4` for `|kappa| <= 1/6`) against the lone thing's `1 - (2/3) G` at most, and
   whole again at `kappa = pi / 3`, where the lone thing never is. So no pure number `x` gives `1 - x G` at every
-  mode: the kept group turns, it does not leak. Owed: the leading coefficient off the axes, and the four things'
-  own state space under the branch form.
+  mode. Owed: the leading coefficient off the axes, and the four things' own state space under the branch form.
+  Part 9 (`ClosedGroupHand.lean`, 14 theorems): in each branch the kept beat is `ForcedThree`'s kick proportional
+  to the mode, at the whole-hop setting `+1` or `-1` only (`kept_is_not_drive` rules out three, two and every
+  other setting); the `6 kappa` is the walk's own six half-cells an axis a beat. With every partner on its line the
+  thing after a beat is the bare beat at the signed mode and keeps its length at every mode: a turn with no leak,
+  and the meeting is the hop itself. With a partner across its line the beat along that axis is a read, length
+  squared `1 - (2/3) sin^2 6 kappa`. So for a closed group the pump is the wrong question; what replaces it is
+  that each kept partner lies on its line, and what holds it there is the open statement. The drive at a setting
+  other than `+1` or `-1`, the hand, is not given by a kept group; its size stays HAND-5's read.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

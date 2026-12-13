@@ -151,7 +151,7 @@ fn main() {
                 match root(ms) {
                     Ok((tb, it, p)) => {
                         println!(
-                            "m_S = {ms}: tan_beta_H = {:.17e}  ({} halvings)  y_u = {:.17e}  m_t = {:.17e} GeV  M_U = {:.6e}  alpha_s = {:.5}",
+                            "m_S = {ms}: tan_beta_H = {:.16e}  ({} halvings)  y_u = {:.16e}  m_t = {:.16e} GeV  M_U = {:.6e}  alpha_s = {:.5}",
                             tb, it, p.y_u, p.m_t_pole, p.m_u, p.alpha_s
                         );
                         mts.push(p.m_t_pole);

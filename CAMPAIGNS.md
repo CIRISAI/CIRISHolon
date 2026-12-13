@@ -472,8 +472,19 @@ The sources are opened in
   Hill), and the third lands `0.40 %` from the measured mass where the record's coupling at tan beta 50 lands `1.28 %`
   away. The records of THIRD-JOIN-1 and HALF-1 are on main; their instruments are on `unify/third-join1` and
   `unify/half1`.
-  Owed: which word is read as one copy; the supersymmetric flavour damping coefficient at the join's temperature, one
-  number against `1.340` (campaign 136); the cell from the walk (campaign 38); what breaks rank one (campaign 131).
+  **JOIN-RATE-1 is read** (2026-12-13, `conformance/unify/JOIN_RATE1_RESULTS.md`; the stake frozen at `c41d2a36`
+  after one adversarial review, every gate green, 9 of 9 plants caught; the instrument on `unify/join-rate1-run`). It
+  divides the coefficient the join asks for. Line H, H-HALF: at the same coefficient the paper's own equation damps the
+  tau's flavour coherence at half the rate the record's reader applies, `F_half = 1/2` to `1.1e-16`; the reader's
+  operator is Blanchet, Di Bari and Raffelt's, whose own coefficient, `8e-3`, is `1.656` of the record's. Line C,
+  C-NONE: the paper's formula at the join's unified couplings gives `7.4115e-3`, `1.534` times the record's
+  coefficient. So a cell of one asks the three factors still owed, the tau Yukawa's own terms, the supersymmetric
+  fields and the unified theory's states above the meeting scale, for `1.747 +- 1.077` between them (`1.580` at
+  `1.08333`, `1.345` at `1.23667`, `1.303` at `1.26919`); the band is the paper's own next order carried to the join's
+  couplings.
+  Owed: which word is read as one copy; that product, computed (campaign 136); the reader's convention carried to
+  FRAME-JOIN-1, CELL-WIDTH-1, RANK-JOIN-1 and THIRD-JOIN-1 by an amendment of each; the cell from the walk
+  (campaign 38); what breaks rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -590,7 +601,10 @@ The sources are opened in
   `173.266` GeV (`+0.40 %`), met; the join closes at the same tan beta along a curve, the cell against its reader's
   coefficient: `1.269` Planck lengths at the Standard Model's coefficient, one at `1.340` times it (campaign 130's
   amendments). What stood as three units of tan beta between the join and the top stands as one number owed, the
-  supersymmetric flavour damping coefficient at the join's temperature, with the cell (campaign 38).
+  supersymmetric flavour damping coefficient at the join's temperature, with the cell (campaign 38). JOIN-RATE-1
+  (read 2026-12-13, `conformance/unify/JOIN_RATE1_RESULTS.md`) divides that number: a half from the reader's
+  convention, exact; `1.534` from the join's couplings; and a product of three owed factors, asked for
+  `1.747 +- 1.077` at a cell of one.
   Worked by hand on 2026-12-07 (`conformance/unify/TABLE_ROWS1_NOTE.md`, branch `docs/steelman-keystone`): dark
   matter as the complete sixteen, `16/3` of the baryons (`5.333` against `5.364 +- 0.065`); the matter of the universe
   from `eta` alone; one measured coupling with the meeting scale from the horizon; the neutrino rule's form from the
@@ -1201,6 +1215,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | 133, the drive on a chip | `omega/array-drive1-run` | the stake, amendments 1 to 14, the instrument built and run (the pilot, the 38 sensors, the walk medium, the dial, the pump sweep's first band, drive and skip forward and backward, the slowdown front), `ChipLimits.lean` and `ChipClosure.lean` on main |
 | 136 (a), the cost of a word | `kernel/wc-build` | the tier WC built and certified, the three WORD-COST runs and their COMPARE |
 | 136, the fair table's rows | `docs/steelman-keystone` | `STEELMAN.md`, `CLAUDE.md`, `conformance/unify/TABLE_ROWS1_NOTE.md`, `lean/CIRISHolon/Locks.lean`, `tools/bank_worktrees.sh` |
+| 136, the join's reader rate | `unify/join-rate1-run` | JOIN-RATE-1's instrument (`engine/kernel/join_rate1.mjs`, `holon-unify/src/join_rate1.rs`, `holon-kernel-ref/examples/join_rate1_eng.rs`); its stake, records and results are on main |
 | the seven papers | `papers/drafts-2026-12-07` | sources, PDFs, check scripts, the open drafts |
 | this list | `docs/credits-2026-12-07` | `CAMPAIGNS.md` as it stands |
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |

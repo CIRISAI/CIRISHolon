@@ -91,6 +91,17 @@ mkdir -p "$SCR/XT-P4/old"; cp "$SCR/XT-P4/src/"*.wat "$SCR/XT-P4/old/"; rm "$SCR
   node "$HERE/fh3t.mjs" xt0c "$SCR/old_certified.wasm" "$SCR/XT-P4/kernel.wasm" || true; } > "$REC/XT-P4.txt"
 verdict XT-P4 "XT0 (b)" "$REC/XT-P4.txt"; verdict XT-P4 "XT0 (c)" "$REC/XT-P4.txt"
 
+# XT-P5 (amendment 4): a second file changed under engine/kernel/src, committed in a scratch detached worktree of HEAD
+WT="$SCR/XT-P5-tree"
+git -C "$K" worktree remove --force "$WT" 2>/dev/null || true
+git -C "$K" worktree add -q --detach "$WT" HEAD
+printf ";; XT-P5 plant line\n" >> "$WT/engine/kernel/src/00_memory.wat"
+git -C "$WT" -c user.name=plant -c user.email=plant@localhost commit -q -am "XT-P5 plant (scratch, detached)"
+bash "$WT/engine/kernel/gate_s1x/fh3t_gates.sh" "$SCR/XT-P5-rec" "$SCR/XT-P5-scr" "${FH3_REF:?}" > /dev/null 2>&1 || true
+cp "$SCR/XT-P5-rec/XT0.txt" "$REC/XT-P5.txt"
+git -C "$K" worktree remove --force "$WT"
+verdict XT-P5 "XT0 (a)" "$REC/XT-P5.txt"
+
 # host plants
 for P in TP-H1 TP-H2 TP-T2 TP-T3; do
   node "$HERE/fh3t.mjs" gates "$K/kernel.wasm" --plant "$P" > "$REC/$P.txt" || true

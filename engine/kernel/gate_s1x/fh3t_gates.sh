@@ -8,9 +8,11 @@ REC="$(realpath -m "$1")"; SCR="$(realpath -m "$2")"; REF="$3"
 mkdir -p "$REC" "$SCR"
 cd "$K"
 {
-  ch=$(git diff --name-only 95270a45 -- src/ ; git ls-files --others --exclude-standard src/)
-  [ "$ch" = "engine/kernel/src/f0_tensorx.wat" ] && a=GREEN || a=RED
-  echo "XT0 (a): changed under engine/kernel/src/ against 95270a45: $(echo $ch): $a"
+  top=$(git rev-parse --show-toplevel)
+  ch=$(git -C "$top" diff --name-only 95270a45..HEAD -- engine/kernel/src | tr "\n" " " | sed "s/ $//")
+  wt=$(git -C "$top" status --porcelain -- engine/kernel/src | tr "\n" ";" | sed "s/;$//")
+  [ "$ch" = "engine/kernel/src/f0_tensorx.wat" ] && [ -z "$wt" ] && a=GREEN || a=RED
+  echo "XT0 (a): changed under engine/kernel/src between 95270a45 and HEAD $(git -C "$top" rev-parse --short HEAD): [$ch]; uncommitted: [$wt]: $a"
   rm -rf "${SCR:?}/old_src"; mkdir -p "$SCR/old_src"; cp src/*.wat "$SCR/old_src/"; rm "$SCR/old_src/f0_tensorx.wat"
   ./build.sh "$SCR/old_src" "$SCR/old_rebuilt.wasm" > /dev/null
   git show 95270a45:engine/kernel/kernel.wasm > "$SCR/old_certified.wasm"

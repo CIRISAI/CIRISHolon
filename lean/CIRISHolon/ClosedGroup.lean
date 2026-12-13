@@ -81,11 +81,64 @@ PROVED.
   walk's band (`OffsetWalk`); the Lean record states it for the band, and the band of
   `StraightLine.run` is step 7's, so the third clause of `kept_frame_one_cell` is the bare walk's
   speed bound placed beside the frame's identity, not a theorem that composes them.
+
+  Part 5. The hop's leak and the contact.
+  * `cr`, `turnAbout`, `turnAbout_two`  One hop's turn of the spin about axis `a` by `φ = w k_a`;
+                             about `z` it is `Contact.turnZ`.
+  * `hop_axis_dot`           The hop keeps `n · R n = 1 - (1 - n_a²)(1 - cos φ)` along `n`.
+  * `lossChance`, `lossChance_eq`  The chance that a width-zero read along `n` after the hop finds
+                             the thing gone, `(1 - n · R n) / 2 = (1 - n_a²)(1 - cos φ) / 2`.
+  * `contactVec`, `contactVec_is_contactBeat`  `WordCost.contactBeat`'s formula on the read's
+                             vectors, the same formula on every inner product space.
+  * `turnAbout_smul`, `hop_read_scale`  A hop then a width-zero read (`Read.read n 0`) on `c n`
+                             returns `c (1 - 2 L) n`.
+  * `hop_read_is_contact`    **(a), proved in this form.** A hop then a width-zero read along `n`,
+                             on the thing along `n`, is `contactBeat`'s formula with chance the loss
+                             chance `L`, carriage the identity, and the contact along `-n`.
+  * `hop_read_is_contact_neg` From `-n` the chance is the same `L`: the read's chance does not
+                             depend on what earlier reads found.
+  * `colour`, `colour_sq`, `colour_unit`  The colour axis `(1, 1, 1) / sqrt 3`, `n_a² = 1/3`.
+  * `colour_loss_is_leak`    On the colour axis the loss chance is `ReadLeak.leak`,
+                             `(1 - cos (w k_a)) / 3`.
+  * `beat_loss_sum`          **(b), proved.** The fifteen hops' loss chances add to `G k / 3`.
+  * `readsAfterHops`, `reads_after_hops`  The mean state over the beat: the thing stays on the
+                             colour axis with its length multiplied by `prod_t (1 - 2 leak_t)`.
+  * `hop_read_not_pump_form` The form with the hop as carriage and the contact along `n` fails at
+                             every chance: on the colour axis, for the half-turn about `z`.
+  * `one_function`           **(c), on two named hypotheses.** With `H_mass` and `H_pump`, the mass
+                             in `MirrorCarrier.node_carrier`, the pump and the leak are one function,
+                             `G k / 3`, and the node's carrier is its sign times the mixing by the
+                             pump.
+
+  Which identifications are proved and which are hypotheses.
+  * Proved: the leak is a contact. A hop and then a width-zero colour read, on the thing along the
+    axis, is `contactBeat`'s formula with chance exactly the hop's leak (`hop_read_is_contact`,
+    `colour_loss_is_leak`), and the chances add over the beat to `G k / 3` (`beat_loss_sum`). The
+    width-zero read is `Read.read n 0`, the same object as `Contact.beat`'s read at keep `0`.
+  * Proved, and different from the brief's form: the contact the read makes is along `-n`, the
+    read's other outcome, with the identity as carriage; it removes the thing. The pump of
+    `WordCost.pump_is_contact` makes the thing anew along `n` with the beat as carriage. The form
+    with the hop as carriage and the contact along `n` fails at every chance
+    (`hop_read_not_pump_form`). So the leak is the rate of the contact that takes the thing, and
+    the pump is the rate of the contact that puts it back.
+  * Hypothesis `H_pump`: the pump's strength `a(k)` is the beat's summed leak. The pump that holds
+    a word against this read at that strength is what the hypothesis names; nothing in `WordCost`
+    or `ReadLeak` fixes it.
+  * Hypothesis `H_mass`: HAND-5's mass at `λ = 1`, `m(k) = G(k) / 3` (its stake's R-ONE). In
+    `MirrorCarrier` the mass is the angle `θ = m / 2`, free in the file.
+  * Not defined in the record: an average over the read's outcomes. "Summed over the beat" is
+    proved as the sum of the per-hop chances, which is the expected count of reads that find the
+    thing gone once a probability over the outcomes is set; the chance does not depend on the
+    earlier outcomes (`hop_read_is_contact_neg`). The mean state's length is the product
+    `prod_t (1 - 2 leak_t)` (`reads_after_hops`), whose first order is `1 - (2/3) G k`.
 -/
 import Mathlib.Data.Complex.ExponentialBounds
 import CIRISHolon.Contact
 import CIRISHolon.ThirdShare
 import CIRISHolon.Tower
+import CIRISHolon.WordCost
+import CIRISHolon.ReadLeak
+import CIRISHolon.MirrorCarrier
 
 namespace CIRISHolon.ClosedGroup
 
@@ -322,5 +375,185 @@ theorem kept_frame_one_cell (S : Spin Read.Vec) (r : Fin 3) (n : Vec) (e : ℝ)
     (Tower.one_cell_per_frame Read.Vec S).1 r,
     fun k₁ k₂ k₃ h => ⟨Tower.never_faster_than_one k₁ k₂ k₃ h,
       Tower.top_speed_exactly_when k₁ k₂ k₃ h⟩⟩
+
+/-! ## Part 5. The hop's leak and the contact. -/
+
+/-- The cross product on the read's vectors. -/
+def cr (u v : Vec) : Vec :=
+  ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
+
+/-- One hop's turn of the spin: the turn about axis `a` by the angle `φ` (Rodrigues' form). A
+    sub-step of `w` half-cells on axis `a` at momentum `k` turns the spin by `φ = w k_a`
+    (`OrderBlind.rot` at the half-angle `w k_a / 2`). -/
+noncomputable def turnAbout (a : Fin 3) (φ : ℝ) (v : Vec) : Vec :=
+  fun i => Real.cos φ * v i + (1 - Real.cos φ) * v a * unit a i + Real.sin φ * cr (unit a) v i
+
+/-- **The hop about `z` is `Contact.turnZ`.** -/
+theorem turnAbout_two (φ : ℝ) (v : Vec) : turnAbout 2 φ v = turnZ φ v := by
+  funext i
+  fin_cases i <;> simp [turnAbout, unit, cr] <;> ring
+
+/-- What the hop keeps along `n`: `n · R n = 1 - (1 - n_a²)(1 - cos φ)`. -/
+theorem hop_axis_dot (n : Vec) (hn : dot n n = 1) (a : Fin 3) (φ : ℝ) :
+    dot n (turnAbout a φ n) = 1 - (1 - n a ^ 2) * (1 - Real.cos φ) := by
+  have e : dot n (turnAbout a φ n) = Real.cos φ * dot n n + (1 - Real.cos φ) * n a ^ 2 := by
+    fin_cases a <;> simp [dot, turnAbout, unit, cr] <;> ring
+  rw [e, hn]
+  ring
+
+/-- The chance that a width-zero read along `n` after the hop finds the thing gone: the weight of
+    the read's other outcome, `(1 - n · R n) / 2`. -/
+noncomputable def lossChance (n : Vec) (a : Fin 3) (φ : ℝ) : ℝ :=
+  (1 - n a ^ 2) * (1 - Real.cos φ) / 2
+
+theorem lossChance_eq (n : Vec) (hn : dot n n = 1) (a : Fin 3) (φ : ℝ) :
+    lossChance n a φ = (1 - dot n (turnAbout a φ n)) / 2 := by
+  rw [hop_axis_dot n hn, lossChance]
+  ring
+
+/-- `WordCost.contactBeat`'s formula on the read's vectors: with chance `c` a contact makes the
+    thing anew along `t`; otherwise `M` carries it. (`WordCost.contactBeat` is stated on an inner
+    product space; `Read.Vec` carries the sup norm, so the formula is restated here, unchanged.) -/
+def contactVec (M : Vec → Vec) (t : Vec) (c : ℝ) (f : Vec) : Vec := c • t + (1 - c) • M f
+
+/-- The formula is `WordCost.contactBeat`'s, on every inner product space. -/
+theorem contactVec_is_contactBeat {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (M : E → E) (t : E) (c : ℝ) (f : E) :
+    WordCost.contactBeat M t c f = c • t + (1 - c) • M f := rfl
+
+/-- The hop is linear along `n`. -/
+theorem turnAbout_smul (a : Fin 3) (φ c : ℝ) (v : Vec) :
+    turnAbout a φ (c • v) = c • turnAbout a φ v := by
+  funext i
+  fin_cases i <;> fin_cases a <;> simp [turnAbout, unit, cr] <;> ring
+
+/-- **A hop then a width-zero read, on a thing along the read's axis.** The thing at `c n` comes
+    back along `n`, its length multiplied by `1 - 2 L`, with `L` the loss chance. -/
+theorem hop_read_scale (n : Vec) (hn : dot n n = 1) (a : Fin 3) (φ c : ℝ) :
+    Read.read n 0 (turnAbout a φ (c • n)) = (c * (1 - 2 * lossChance n a φ)) • n := by
+  rw [turnAbout_smul]
+  have hd : dot n (c • turnAbout a φ n) = c * dot n (turnAbout a φ n) := by
+    simp only [dot, Pi.smul_apply, smul_eq_mul]
+    ring
+  funext i
+  simp only [Read.read, Pi.smul_apply, smul_eq_mul]
+  rw [hd, hop_axis_dot n hn, lossChance]
+  ring
+
+/-- **(a) The single hop, as a contact.** A hop and then a width-zero read along `n`, on the
+    thing along `n`, is `contactBeat`'s formula with chance the loss chance `L`, the carriage the
+    identity, and the contact making the thing anew along `-n`, the read's other outcome. -/
+theorem hop_read_is_contact (n : Vec) (hn : dot n n = 1) (a : Fin 3) (φ : ℝ) :
+    Read.read n 0 (turnAbout a φ n) = contactVec id (-n) (lossChance n a φ) n := by
+  have h := hop_read_scale n hn a φ 1
+  rw [one_smul] at h
+  rw [h]
+  funext i
+  simp only [contactVec, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, id]
+  ring
+
+/-- From the other outcome the chance is the same: the thing at `-n` is made anew along `n` with
+    the same chance `L`. The chance a hop's read finds the thing gone does not depend on what the
+    earlier reads found. -/
+theorem hop_read_is_contact_neg (n : Vec) (hn : dot n n = 1) (a : Fin 3) (φ : ℝ) :
+    Read.read n 0 (turnAbout a φ (-n)) = contactVec id n (lossChance n a φ) (-n) := by
+  have h := hop_read_scale n hn a φ (-1)
+  rw [neg_one_smul] at h
+  rw [h]
+  funext i
+  simp only [contactVec, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, id]
+  ring
+
+/-- The colour axis `(1, 1, 1) / sqrt 3`. -/
+noncomputable def colour : Vec := fun _ => 1 / Real.sqrt 3
+
+theorem colour_sq (a : Fin 3) : colour a ^ 2 = 1 / 3 := by
+  simp only [colour, div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+
+theorem colour_unit : dot colour colour = 1 := by
+  have h := colour_sq
+  simp only [dot, ← sq, h]
+  norm_num
+
+/-- **On the colour axis the loss chance is `ReadLeak.leak`.** For the hop `t` (axis `t.1`,
+    `t.2` half-cells) at momentum `k`, the chance is `(1 - cos (t.2 k_{t.1})) / 3`. -/
+theorem colour_loss_is_leak (k : Fin 3 → ℝ) (t : Fin 3 × ℕ) :
+    lossChance colour t.1 ((t.2 : ℝ) * k t.1) = ReadLeak.leak k t := by
+  rw [ReadLeak.colour_leak, lossChance, colour_sq]
+  unfold ReadLaw.hopTurn
+  ring
+
+/-- **(b) The sum over the beat.** The fifteen hops' loss chances on the colour axis add to
+    `G k / 3` (`ReadLeak.beat_leak`). -/
+theorem beat_loss_sum (k : Fin 3 → ℝ) :
+    (OrderBlind.subs.map (fun t => lossChance colour t.1 ((t.2 : ℝ) * k t.1))).sum
+      = ReadLaw.G k / 3 := by
+  have : OrderBlind.subs.map (fun t => lossChance colour t.1 ((t.2 : ℝ) * k t.1))
+      = OrderBlind.subs.map (ReadLeak.leak k) := by
+    apply List.map_congr_left
+    intro t _
+    exact colour_loss_is_leak k t
+  rw [this, ReadLeak.beat_leak]
+
+/-- The hops of a list in time order, each followed by a width-zero read along the colour axis. -/
+noncomputable def readsAfterHops (k : Fin 3 → ℝ) : List (Fin 3 × ℕ) → Vec → Vec
+  | [], v => v
+  | t :: l, v => readsAfterHops k l (Read.read colour 0 (turnAbout t.1 ((t.2 : ℝ) * k t.1) v))
+
+/-- **The mean state over the beat.** Started along the colour axis, the beat of fifteen hops,
+    each read, leaves the thing along the axis with its length multiplied by
+    `prod_t (1 - 2 leak_t)`. -/
+theorem reads_after_hops (k : Fin 3 → ℝ) (l : List (Fin 3 × ℕ)) (c : ℝ) :
+    readsAfterHops k l (c • colour)
+      = (c * (l.map (fun t => 1 - 2 * ReadLeak.leak k t)).prod) • colour := by
+  induction l generalizing c with
+  | nil => simp [readsAfterHops]
+  | cons t l ih =>
+    simp only [readsAfterHops, List.map_cons, List.prod_cons]
+    rw [hop_read_scale colour colour_unit, colour_loss_is_leak, ih]
+    congr 1
+    ring
+
+/-- **A turning hop is not the pump.** On the colour axis, the hop about `z` by a half-turn
+    followed by the read is not `contactBeat`'s formula with the hop as the carriage and the
+    contact along `n`, at any chance `c`: the formula keeps the part of the turned vector off the
+    axis, and the read keeps none. -/
+theorem hop_read_not_pump_form (c : ℝ) :
+    Read.read colour 0 (turnAbout 2 Real.pi colour)
+      ≠ contactVec (turnAbout 2 Real.pi) colour c colour := by
+  intro h
+  have h2 := congrFun h 2
+  have hl := hop_read_is_contact colour colour_unit 2 Real.pi
+  rw [hl] at h2
+  have hL : lossChance colour 2 Real.pi = 2 / 3 := by
+    rw [lossChance, colour_sq, Real.cos_pi]
+    norm_num
+  have ht : turnAbout 2 Real.pi colour 2 = colour 2 := by
+    simp [turnAbout, unit, cr]
+    ring
+  simp only [contactVec, Pi.add_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul, id, hL, ht] at h2
+  have hpos : 0 < colour 2 := by
+    simp only [colour]
+    positivity
+  nlinarith
+
+/-- **(c) One function of `k`, on two named hypotheses.** HAND-5's mass at `λ = 1`
+    (`H_mass : m k = G k / 3`, the stake's R-ONE) and the pump's strength read as the beat's summed
+    loss chance (`H_pump`) make the mass, the pump and the leak one function: `G k / 3`. With the
+    mass in the node's carrier (`MirrorCarrier.node_carrier`, `θ = m / 2`), the carrier at the node
+    is the node's sign times the mixing by the pump. -/
+theorem one_function {ι : Type*} [Fintype ι] [DecidableEq ι] (m a : (Fin 3 → ℝ) → ℝ)
+    (H_mass : ∀ k, m k = ReadLaw.G k / 3)
+    (H_pump : ∀ k,
+      a k = (OrderBlind.subs.map (fun t => lossChance colour t.1 ((t.2 : ℝ) * k t.1))).sum)
+    (s : ℂ) (k : Fin 3 → ℝ) :
+    m k = a k ∧ a k = (OrderBlind.subs.map (ReadLeak.leak k)).sum ∧
+      a k = ReadLaw.G k / 3 ∧
+      MirrorCarrier.carrier ((s • 1 : Matrix ι ι ℂ)) (s • 1) (m k / 2)
+        = s • MirrorCarrier.mix (a k) := by
+  have ha : a k = ReadLaw.G k / 3 := by rw [H_pump, beat_loss_sum]
+  refine ⟨by rw [H_mass, ha], by rw [ha, ReadLeak.beat_leak], ha, ?_⟩
+  rw [MirrorCarrier.node_carrier, H_mass, ha,
+    show 2 * (ReadLaw.G k / 3 / 2) = ReadLaw.G k / 3 by ring]
 
 end CIRISHolon.ClosedGroup

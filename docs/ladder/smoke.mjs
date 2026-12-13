@@ -171,7 +171,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["caught: a third, 0.3333", "runs on", "caught whole", "from the tau's mass: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 16) {
-      check("scene 16: the line gives the frame and how far the shake has gone, one cell a frame", lines.every((x) => { const m = x.match(/^frame (\d+) · the shake is (-?\d+) cells out · /); return m && m[1] === m[2]; }), lines.find((x) => !/^frame /.test(x)));
+      check("scene 16: the line gives the frame and how far the shake has gone, one cell a frame", lines.every((x) => { const m = x.match(/^frame (\d+) · the shake is (-?\d+) cells? out · /); return m && m[1] === m[2]; }), lines.find((x) => !/^frame /.test(x)));
       check("scene 16: the picture names the two twists, one cell a frame, the telescope's reach, the hum and the banked run", ["one twist", "the other twist", "one cell a frame", "what a telescope can reach: 5.3502e-11", "the hum today: 7.1009e-82, 1.327e-71 of the bar", "the engine's banked run"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if ([3, 4, 14, 15, 16].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);

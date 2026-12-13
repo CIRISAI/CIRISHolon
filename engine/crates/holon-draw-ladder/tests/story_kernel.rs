@@ -342,5 +342,5 @@ fn the_first_frame_shake_moves_like_light_and_the_view_pulls_back() {
     assert_eq!(s.zoom_at(0.0), Some(Z_NEAR));
     let end = story::reading_hold(16);
     assert!((s.zoom_at(end).unwrap() - Z_FAR).abs() < 1e-12, "the view has pulled back by the end of beat 3");
-    assert!(s.line_text().starts_with(&format!("frame {f} · the shake is {f} cells out")), "{}", s.line_text());
+    assert!(s.line_text().starts_with(&format!("frame {f} · the shake is {f} cell{} out", if f == 1 { "" } else { "s" })), "{}", s.line_text());
 }

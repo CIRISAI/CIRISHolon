@@ -36,7 +36,7 @@ pub const Z_FAR: f64 = -33.52;
 pub const FPS: f64 = 1.2;
 pub const TRACK_Y: f64 = 1.6;
 /// Where the camera sits: the pulses start a few cells left of the middle.
-const ORIGIN_X: f64 = 153.5;
+const ORIGIN_X: f64 = 145.5;
 
 /// FIRST-HEAT-3 arm B3's banked read (`conformance/omega/FIRST_HEAT3_B3_RESULTS.md`).
 pub const Q_PIVOT: f64 = 7.1009e-82;
@@ -99,7 +99,7 @@ impl Shake {
         Source::all(&[self.one.source(), self.two.source()])
     }
     pub fn line_text(&self) -> String {
-        format!("frame {} · the shake is {:.0} cells out · {}", self.frames(), self.out(), self.source().words())
+        format!("frame {} · the shake is {:.0} cell{} out · {}", self.frames(), self.out(), if self.out() == 1.0 { "" } else { "s" }, self.source().words())
     }
 }
 

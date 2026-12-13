@@ -40,6 +40,13 @@ G6: scalar minus-sign residual 0.9456 of 3q (1.418e-2 at q = 5e-3, 1.417e-3 at 5
 lambda = 0 at 0.194 of its bar on points inside F (as L2G2(b)), all plants <= 1.9e-2. G2(a), G3, G4, G5, G7w as before.
 Departures: `target-h5e` (537 MB) kept as the build dir; one `g2at` read (seconds) run outside the scheduler.
 
+## The device
+
+H5E-G1 on the device: 5,632 sigma and 2,630 point pins, 0 differing, no error flags. GP2 caught (every call differs).
+A level-1 production run at the staked `lambda = 1` was made before the gates (two launch shapes); only its bits were
+compared (24 of 24 totals equal) and its audit read (green); no value of it was read. From here every shape, speed or
+cost check uses `lambda = 0` or `0.3` until G-W1's electron clause is green and both P-W9 plants are caught.
+
 ## Next
 
 The device's bit gate (queued, the card at 77-78 C waiting for 75), the speed read at level 2, then G-W1's electron

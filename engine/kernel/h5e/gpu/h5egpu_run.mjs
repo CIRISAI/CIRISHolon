@@ -21,6 +21,8 @@ const nsl = Number(opt('--slices', '8'));
 const bin = opt('--bin', BIN);
 const seed = Number(opt('--seed', '20261213'));
 const wasm = join(KDIR, 'kernel_h5e.wasm');
+const passOpts = [];
+for (const k of ['--bs', '--shape', '--chunk', '--budget']) if (a.includes(k)) passOpts.push(k, opt(k));
 const X = await wasmKernel(wasm);
 if (X.l2_world(0, 0, 0) !== 1 || X.l2_level(level) !== 1) throw new Error('refused');
 X.h5e_init();
@@ -36,7 +38,7 @@ for (let s = 0; s < nsl; s++) {
   if (existsSync(fdone)) continue;
   const fin = join(dir, `slice${s}.in`);
   writeJob(fin, images, [[['u32', 0], ['i32', d0], ['i32', d1]]]);
-  const r = spawnSync(join(here, 'gpurun.sh'), [bin, 'run', fin, fout], { maxBuffer: 1 << 26 });
+  const r = spawnSync(join(here, 'gpurun.sh'), [bin, 'run', fin, fout, ...passOpts], { maxBuffer: 1 << 26 });
   const text = r.stdout.toString().trim();
   if (r.status !== 0) { log(`slice ${s} [${d0}, ${d1}) exit ${r.status}: ${r.stderr.toString().slice(-400)}`); process.exit(r.status || 1); }
   const js = JSON.parse(text.split('\n').pop());
@@ -66,7 +68,7 @@ const rec = {
   tot: tot.map(hex), pv: [tot[0], tot[1], tot[2]], x: xs, x_mean: (xs[0] + xs[1] + xs[2]) / 3,
   int_a: tot[7], int_b: [tot[0] - tot[7], tot[1] - tot[7], tot[2] - tot[7]],
   vol: tot[3], quad: [tot[4], tot[5], tot[6]], core: [tot[8] / 6.39, tot[9] / 6.39, tot[10] / 6.39],
-  error_flags: flags, secs_device: secs, secs_total: (performance.now() - t0) / 1000,
+  opts: passOpts, error_flags: flags, secs_device: secs, secs_total: (performance.now() - t0) / 1000,
   kernel_digest: createHash('sha256').update(readFileSync(wasm)).digest('hex'),
   gpu_digest: createHash('sha256').update(readFileSync(bin)).digest('hex'),
 };

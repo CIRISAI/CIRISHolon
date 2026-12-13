@@ -594,6 +594,12 @@ The sources are opened in
   group-read squared charge, a theorem (`lean/CIRISHolon/Forced.lean`) and a run (ruled 2026-12-07); the records are
   on main, the tier's code on branch `kernel/wc-build`. Next: campaign 139; (d); (e); and one tan beta for the join
   and the top.
+  The last measured coupling (2026-12-13): the spine's one sentence, a closed set holds one whole, written for
+  couplings, gives a third for the family's coupling squared, a half for a force's and three sixteenths for light's,
+  with the weak angle `3/8` between the last two, from the sixteen's sums `2` and `16/3` (`lean/CIRISHolon/Whole.lean`,
+  15 theorems; `conformance/unify/WHOLE.md`). The third is read (THIRD-JOIN-1, T-MET). HALF-1 (branch `unify/half1`,
+  drafted, with its one reviewer) reads the half: the three gauge couplings at the Z from the horizon's meeting scale
+  with none measured. Owed: HALF-1's freeze and read; that a coupling is such a share, as a derivation.
 
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.

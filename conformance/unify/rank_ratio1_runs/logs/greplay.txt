@@ -1,0 +1,10 @@
+grace-sched: 175017-a5c075 queued: holon:c131 rank-ratio1 G-REPLAY, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 175017-a5c075 running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/ratio_host.mjs greplay /home/emoore/CIRISHolon/.claude/data-rratio/L21
+G-REPLAY C0: canonical c84823b67a0b77e7f0ac49a074352eddc177c67628db679190094a50fef694cf equal
+G-REPLAY C1: canonical aa3f613c63ec8e8717b2599afab5d9c305638b9567194d896f9a213ebc7623bc equal
+G-REPLAY C2: canonical 8f8d0064b370eff31b3f297dac735bb60a1ca21d4edb600469f5fb87ce2f363f equal
+G-REPLAY C34: canonical 51d6177791c94a5b82035a80e912b2e8775389805cbff54b7abab58804be1c50 equal
+G-REPLAY C14: canonical 7e227a23e86857bb483728b08d0a054c39193f4e498e4b53644674887bd2d129 equal
+P-REPLAY (one bit of C1's last record flipped): differs: CONVICTED
+G-REPLAY GREEN: 5 of 5 equal; P-REPLAY CONVICTED
+grace-sched: 175017-a5c075 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)

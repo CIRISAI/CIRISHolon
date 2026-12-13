@@ -645,6 +645,9 @@ The sources are opened in
   Cut on the research lead's word (amendment 6, G-H3 read on the ratio its clause names): **stage 1 read, outcome 2,
   RUNS, `L = -1.92640` on all six pairs against the derived `-1.845477`, AS DERIVED** (`HAND1_STAGE1_RESULTS.md`).
   Next: light's price with the read's masses on the 35 cones (HAND-5).
+  A strength with nothing set (`ReadLeak.lean`): a width-zero read along the colour axis after each hop leaks
+  `G(k) / 3` a beat, the turning law at scale `1/3`, zero only at the origin. Owed: that the record's read is this
+  one, and HAND-5 at that rate.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

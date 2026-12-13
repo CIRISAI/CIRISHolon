@@ -77,6 +77,20 @@ Bloch vector's overlap with itself under the hop's rotation), are what a derivat
 read's axis: floor 4 fixes it by colour to `(1, 1, 1)` (`ONE_READ1_STAKE.md`, section 4), which on a carrier turning
 about one axis is `sin^2 χ = 2/3`; the record's flavour floors use `60°` (`3/4`).
 
+**A strength with nothing set: the read along the colour axis after each hop.** A hop of size `w` on axis `a`
+turns the spin by the half-angle `w k_a / 2`; a spin with `<σ_a> = s` keeps `1 - (1 - s^2) sin^2 (w k_a / 2)` of
+itself, so a read of width zero along its own direction after the hop finds it gone with weight
+`(1 - s^2) sin^2 (w k_a / 2)` (`ReadLeak.hop_keep`). On the colour axis `(1, 1, 1) / √3`, the axis floor 4 fixes by
+colour, every `s^2 = 1/3` and a hop leaks `(1 - cos (w k_a)) / 3` (`colour_leak`). Over the beat's fifteen hops the
+leak is **`G(k) / 3`**, the record's turning law at the scale `1/3` (`beat_leak`), zero exactly at the origin
+(`beat_leak_zero_iff`). Nothing in it is set: the width is the one-bit read's, the axis is colour's, the turn is
+the hop's own. At the axis cones `(2π/3) e_a` it is `G / 3 = 2.5` a beat: the 35 cones' masses sit at the cell's
+scale, and light's logarithm stops there.
+
+Owed, as runs: that the record's read is this one, taken after each hop along the colour axis (floor 4 takes one
+read a beat along that axis), staked against ONE-READ-1's floors; and HAND-5 at the rate `G(k) / 3`, light's price
+with those masses on the four-band beat, against `X_F`.
+
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE, M-VOLUME-SCALE.
 
 - M-PLANT-OBS, M-PLANT-SECTOR: the three plants (a doubled mass in the square, a zero mass at `(π, π, π)`, a zero
@@ -85,4 +99,4 @@ misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-BARE-CHARGE, M-VOLUME-SCAL
 - M-VOLUME-SCALE: 'lattice' is NODES-READ-1's quoted name for Wilson's term; nothing here scales with a volume.
 - M-LOOP-BLIND: no loop is computed here; the loop is part 1, owed.
 
-witness: `CIRISHolon.ReadWidth.record_overlap`, `CIRISHolon.ReadLaw.law_is_subs`, `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.
+witness: `CIRISHolon.ReadLeak.beat_leak`, `CIRISHolon.ReadWidth.record_overlap`, `CIRISHolon.ReadLaw.law_is_subs`, `CIRISHolon.WilsonRead.dirac_sq`, `CIRISHolon.WilsonRead.wilson_zero_iff`, `CIRISHolon.LinkRead.turnOp_dress`.

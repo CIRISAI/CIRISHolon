@@ -33,9 +33,10 @@
     Space here is a grid of tiny boxes. On every frame a pattern moves one step along each of
     the three directions, so it spreads out into a growing shape. Three separate copies of the
     same small program are running side by side on this page, each in its own memory. Each
-    copy is drawn in its own colour, nudged a third of a step along the bright line that points
-    equally along all three directions, so you can see the three stacked together. Where they
-    overlap, their colours mix. The picture is drawn from the lists of marks
+    copy is drawn in its own colour. First the three stand apart along the bright line that
+    points equally along all three directions, so you see three shapes growing side by side.
+    Then they slide together until each sits a third of a step from the next, and the three
+    fill in one finer grid. The picture is drawn from the lists of marks
     the three programs write themselves, byte for byte. Below, each copy's fingerprint of its
     grid is shown: they are the same.
   </p>
@@ -50,9 +51,16 @@
     <button id="bstep">Step</button>
     <button id="bplay">Pause</button>
     <button id="bagain">Start again</button>
+    <button id="bapart">Put together</button>
+    <button id="bview">Look along the line</button>
   </div>
+  <p id="state" style="margin-top:10px;color:var(--ink)"></p>
   <p style="margin-top:12px">
-    Drag to turn the view. Each copy is the kernel <code>kernel.wasm</code> running its 3D walk
+    Drag to turn the view. <b>Apart</b>, the three copies stand side by side along the bright
+    line, each its own coloured shape. <b>Together</b>, they sit a third of a step apart and fill
+    in one finer lattice: the middle layer is drawn bright and the rest faint, so the three
+    colours stay apart where they interleave. Only where each copy is drawn moves; no mark of
+    any list changes. Each copy is the kernel <code>kernel.wasm</code> running its 3D walk
     on the cycled beat (tier S1P); each draws at most 19,685 marks, one more than the walk's
     largest frame, so no mark is ever left out. The drawing engine puts the three lists in one
     picture.
@@ -87,18 +95,21 @@
     dv.setUint32(o + 44, 0, true);
     dv.setUint8(o + 48, kind); dv.setUint8(o + 49, 0); dv.setUint8(o + 50, 0); dv.setUint8(o + 51, 0x02);
   }
-  const E = 27; // the walk reaches 26 half-cells at frame 13; the frame sits just outside
-  const edges = [];
-  for (const a of [-E, E]) for (const b of [-E, E]) {
-    edges.push([[-E, a, b], [E, a, b]], [[a, -E, b], [a, E, b]], [[a, b, -E], [a, b, E]]);
-  }
-  const frameBytes = new Uint8Array(52 * (edges.length + 1));
-  {
+  const E = 27; // the walk reaches 26 half-cells at frame 13
+  // The lattice's frame: the box the walk can reach by this frame (one half-cell outside its
+  // reach), so it grows with the walk; and the line through the three directions.
+  const frameBytes = new Uint8Array(52 * 13);
+  function frameMarks(e) {
     const dv = new DataView(frameBytes.buffer);
-    edges.forEach(([p, e], i) => record(dv, i, KIND.LINE, p, [0.12, 0, 0], e, [150, 180, 210, 90]));
+    let i = 0;
+    for (const a of [-e, e]) for (const b of [-e, e]) {
+      for (const [p, q] of [[[-e, a, b], [e, a, b]], [[a, -e, b], [a, e, b]], [[a, b, -e], [a, b, e]]]) record(dv, i++, KIND.LINE, p, [0.12, 0, 0], q, [150, 180, 210, 90]);
+    }
     const D = 40;
-    record(dv, edges.length, KIND.LINE, [-D, -D, -D], [0.22, 0, 0], [D, D, D], [255, 236, 190, 230]);
+    record(dv, i, KIND.LINE, [-D, -D, -D], [0.22, 0, 0], [D, D, D], [255, 236, 190, 230]);
   }
+  frameMarks(E);
+  const edges = { length: 12 };
   const frameParams = PARAMS_NEUTRAL.slice(); frameParams[PARAM.FLOOR] = 0.6;
 
   // ---- the camera: perspective, orbiting (0, 0, 0), z up
@@ -134,13 +145,21 @@
 
     // Copy r: its own tile, at r / 3 of a cell (2r / 3 half-cells) along (1, 1, 1), tinted
     // with its class colour through the tile's settings. The records are the kernel's.
+    // Apart, copy r sits a further (r - 1) * APART half-cells along each axis: the three
+    // stand side by side along (1, 1, 1). Together (apart = 0) they are 2r / 3 half-cells apart.
+    const APART = 26;
+    const FULL = 45, FAINT = 4;
     const tiles = COLOURS.map((c, r) => {
       const boxes = PARAMS_NEUTRAL.slice();
-      boxes[0] = c[0] / 255; boxes[1] = c[1] / 255; boxes[2] = c[2] / 255; boxes[PARAM.FADE] = 45;
+      boxes[0] = c[0] / 255; boxes[1] = c[1] / 255; boxes[2] = c[2] / 255; boxes[PARAM.FADE] = FULL;
       const holon = boxes.slice(); holon[PARAM.FADE] = 0.035;
       const o = (2 * r) / 3;
       return { offset: [o, o, o], params: boxes, byKind: { [KIND.SPHERE]: { params: holon, blend: "add" } } };
     });
+    // the boxes' settings at a given fade, one array per copy, made once
+    const fadeParams = (r, f) => { const p = tiles[r].params.slice(); p[PARAM.FADE] = f; return p; };
+    const ladder = 16; // fades between FAINT and FULL, so no array is made per frame
+    const fades = tiles.map((_, r) => Array.from({ length: ladder + 1 }, (_, i) => fadeParams(r, FAINT + ((FULL - FAINT) * i) / ladder)));
     const handles = [0, 0, 0];
 
     // Painter's order. A kernel writes its boxes site by site with z the slowest index, so its
@@ -149,9 +168,9 @@
     // eye is above and the highest first when it is below, with the depth test off: a box the
     // kernel wrote clear (alpha 0) then hides nothing. Each piece is a range of the copy's
     // resident buffer, drawn with no upload.
-    let layers = [], spheres = [];
+    let pieces = [], spheres = [], midZ = 0;
     function upload() {
-      const byZ = new Map();
+      pieces = [];
       spheres = [];
       ks.forEach((k, r) => {
         const { bytes: b, count } = k.marks();
@@ -160,28 +179,34 @@
         for (const x of k.tile(tiles[r])) {
           const first = (x.bytes.byteOffset - S1P_LAYOUT.marksPtr) / 52;
           const { bytes: _, ...rest } = x;
-          if (x.kind !== KIND.BOX) { spheres.push({ ...rest, handle: handles[r], first }); continue; }
+          if (x.kind !== KIND.BOX) { spheres.push({ ...rest, handle: handles[r], first, r }); continue; }
           let i = first;
           while (i < first + x.count) {
             const z = dv.getFloat32(i * 52 + 8, true);
             let j = i + 1;
             while (j < first + x.count && dv.getFloat32(j * 52 + 8, true) === z) j++;
-            if (!byZ.has(z)) byZ.set(z, []);
-            byZ.get(z).push({ ...rest, handle: handles[r], first: i, count: j - i });
+            pieces.push({ ...rest, handle: handles[r], first: i, count: j - i, r, z });
             i = j;
           }
         }
       });
-      layers = [...byZ.keys()].sort((a, b) => a - b).map((z) => byZ.get(z));
+      // the middle layer: the kernel's layer nearest z = 0
+      frameMarks(Math.max(2, ks[0].exports.w3_reach() + 1));
+      drawer.update(frameHandle, frameBytes);
+      midZ = pieces.reduce((m, p) => (Math.abs(p.z) < Math.abs(m) ? p.z : m), Infinity);
       hud();
     }
-    function ordered(eyeAbove) {
-      const out = [];
-      for (let n = 0; n < layers.length; n++) {
-        const L = layers[eyeAbove ? n : layers.length - 1 - n];
-        for (let r = 0; r < L.length; r++) out.push(L[eyeAbove ? r : L.length - 1 - r]);
-      }
-      return out.concat(spheres);
+    // Each piece at its copy's place for this amount apart (0 together, 1 apart), in painter's
+    // order by its height in the world; together, the layers off the middle are drawn faint.
+    function ordered(eyeAbove, apart) {
+      const at = (r) => { const o = (2 * r) / 3 + (r - 1) * APART * apart; return [o, o, o]; };
+      const offs = [at(0), at(1), at(2)];
+      const fi = Math.round(apart * ladder);
+      const out = pieces.map((p) => ({ ...p, offset: offs[p.r], params: p.z === midZ ? tiles[p.r].params : fades[p.r][fi], wz: p.z + offs[p.r][2] }));
+      out.sort((a, b) => (eyeAbove ? a.wz - b.wz : b.wz - a.wz) || (eyeAbove ? a.r - b.r : b.r - a.r));
+      // together, the middle layer is drawn over the faint rest, so its three colours read
+      if (apart < 0.5) out.sort((a, b) => (a.z === midZ) - (b.z === midZ));
+      return out.concat(spheres.map((p) => ({ ...p, offset: offs[p.r] })));
     }
     function restart() {
       for (const k of ks) { k.exports.w3_init(); k.exports.w3_cycle(1); k.exports.w3_set_budget(BUDGET, WORK); k.exports.w3_frame(1); }
@@ -209,17 +234,38 @@
 
     // controls
     let playing = true, last = 0, hold = 0;
+    // apart: 1 apart, 0 together; it moves toward target. The story on load: apart, step to
+    // frame 6, slide together, go on to frame 13.
+    let apart = 1, target = 1, story = true, along = false;
+    const ease = (x) => x * x * (3 - 2 * x);
+    function words() {
+      $("bapart").textContent = target > 0.5 ? "Put together" : "Pull apart";
+      $("state").innerHTML = apart !== target
+        ? (target > 0.5 ? "<b>Pulling apart…</b>" : "<b>Sliding together…</b>")
+        : target > 0.5 ? "<b>Apart:</b> three copies side by side." : "<b>Together:</b> one finer lattice.";
+    }
+    $("bapart").onclick = () => { story = false; target = target > 0.5 ? 0 : 1; words(); };
+    $("bview").onclick = () => {
+      along = !along;
+      $("bview").textContent = along ? "Turn around the shape" : "Look along the line";
+      if (along) { yaw = Math.PI / 4; pitch = Math.asin(1 / Math.sqrt(3)); }
+      else { yaw = -0.6; pitch = 0.3; }
+    };
     $("bplay").onclick = () => { playing = !playing; $("bplay").textContent = playing ? "Pause" : "Play"; };
     $("bstep").onclick = () => { playing = false; $("bplay").textContent = "Play"; if (!step()) restart(); };
     $("bagain").onclick = () => { restart(); last = performance.now(); };
     restart();
     // ?frame=N starts at frame N, paused; ?still keeps the view from turning (for a check)
     const start = Math.min(CAP, Math.max(1, Number(q.get("frame")) || 1));
-    if (q.has("frame")) { while (Number(ks[0].exports.w3_t()) < start) step(); playing = false; $("bplay").textContent = "Play"; }
+    if (q.has("frame")) { while (Number(ks[0].exports.w3_t()) < start) step(); playing = false; $("bplay").textContent = "Play"; story = false; }
+    // ?apart=x holds the copies x apart (0 together, 1 apart); ?along looks along the line
+    if (q.has("apart")) { apart = target = Math.max(0, Math.min(1, Number(q.get("apart")) || 0)); story = false; }
     const still = q.has("still");
 
     // the view starts across the line through the three directions, so the copies stand side by side along it
     let yaw = -0.6, pitch = 0.3, drag = null;
+    if (q.has("along")) { along = true; yaw = Math.PI / 4; pitch = Math.asin(1 / Math.sqrt(3)); $("bview").textContent = "Turn around the shape"; }
+    words();
     canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointermove", (e) => {
       if (!drag) return;
@@ -232,22 +278,32 @@
     let prev = performance.now();
     function frame(now) {
       const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
-      if (!drag && !still) yaw += 0.12 * dt;
-      if (playing && now - last > 650) {
+      if (!drag && !still && !along) yaw += 0.12 * dt;
+      if (apart !== target) {
+        apart = target > apart ? Math.min(target, apart + dt / 2.2) : Math.max(target, apart - dt / 2.2);
+        words();
+        last = now; // the kernels wait while the copies move
+      } else if (playing && now - last > 650) {
         last = now;
-        if (!step() && ++hold > 4) { hold = 0; restart(); }
+        if (story && Number(ks[0].exports.w3_t()) >= 6) { story = false; target = 0; words(); }
+        else if (!step() && ++hold > 4) { hold = 0; restart(); }
       }
+      const sv = ease(apart);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       // far enough that the lattice frame (radius 27 * sqrt 3 half-cells) fits the narrower side
       const half = Math.atan(Math.min(1, w / h) * Math.tan(0.375));
-      const dist = (0.95 * E * Math.sqrt(3)) / Math.sin(half);
+      // apart: the three shapes and the lattice frame fit; together: the shape fits, so the
+      // interleaved layer is large enough to read
+      const reach = ks[0].exports.w3_reach();
+      const fit = (E + 0.75 * APART) * sv + Math.max(10, 0.6 * reach + 4) * (1 - sv);
+      const dist = (0.95 * fit * Math.sqrt(3)) / Math.sin(half);
       const vp = vpMatrix(yaw, pitch, dist, w / h);
       gl.viewport(0, 0, w, h);
       gl.clearColor(0.015, 0.03, 0.045, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      const all = [{ kind: KIND.LINE, handle: frameHandle, first: 0, count: edges.length + 1, offset: [0, 0, 0], params: frameParams }, ...ordered(pitch >= 0)];
+      const all = [{ kind: KIND.LINE, handle: frameHandle, first: 0, count: edges.length + 1, offset: [0, 0, 0], params: frameParams }, ...ordered(pitch >= 0, sv)];
       drawer.draw(all, vp, { viewport: [0, 0, w, h], ambient: 0.55, depthTest: false, flatLines: false });
       requestAnimationFrame(frame);
     }

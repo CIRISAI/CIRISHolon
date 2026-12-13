@@ -654,7 +654,7 @@ The sources are opened in
   one carrier, ONE-SPEED at `|δγ - δf| <= 2e-5`. The four-band integrand certified on the kernel (`kernel_h5.wasm`,
   `SPEC_HAND5.md` and amendment 1: 16,384 points, 72 special, 14 refusals, 64 box rules bit for bit, plants P-W2, P-W3,
   P-W5, P-W8, P-W10 caught); the stage-B driver and twin (`SPEC_HAND5_DRIVE.md`, amendments 1 and 2: light's lines at
-  `T = 1e-10`, `T2 = 1e-9`), gate G-DW running. Next: G-DW, G-DWa, the four-band reader, light's lines at `λ = 1`;
+  `T = 1e-10`, `T2 = 1e-9`), gates G-DW and G-DWa pass (2026-12-13, `conformance/unify/hand5_runs/G_DW_gate.txt`, `G_DWa_gate.txt`): the driver on one thread, the driver on four and its referee on four agree in every bit pattern and count on four cases, and a planted ulp in `λ` is caught; at `λ = 0` the four-band line equals the sum of the two lists to `2.4e-8` on the scalar and `8.1e-8` on the link `A_1` against `9e-5`, and the plant at half the momentum is caught (`6.3e-2` against `9e-4`). Next: the cost probe, the four-band reader, light's lines at `λ = 1`;
   then the electron's read on a Route R fork.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through

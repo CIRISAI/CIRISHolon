@@ -58,3 +58,4 @@ import CIRISHolon.Tower
 import CIRISHolon.Contact
 import CIRISHolon.WordCost
 import CIRISHolon.ThirdShare
+import CIRISHolon.Whole

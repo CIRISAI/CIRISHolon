@@ -6,6 +6,7 @@
 //   node third_join1.mjs gates <scratch_dir> <gates_out.txt>           every line-J gate and plant; exit 0 when the line is green
 //   node third_join1.mjs lane  <scratch_dir> <raw.jsonl> <GATES.txt>   the four read loops and their further passes, the kernel's raw outputs
 //   node third_join1.mjs host  <raw.jsonl> <GATES.txt> <READ_J.txt>    the read from the raw outputs: line J's branch and the numbers beside
+//   node third_join1.mjs locate <scratch_dir> <LOCATE_raw.jsonl> <LOCATE.txt>   amendment 1: the closing cell a_J, its margin, G-LOC, P-L
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -340,5 +341,82 @@ if (cmd === 'lane' || cmd === 'host') {
   writeFileSync(readTxt, log.join('\n') + '\n');
   process.exit(0);
 }
-console.error('usage: node third_join1.mjs gates|lane|host ...');
+// ---- amendment 1 (conformance/unify/THIRD_JOIN1_AMEND1.md, 931234c3): the closing cell a_J by bisection on [1.23667, 2]
+//   node third_join1.mjs locate <scratch_dir> <LOCATE_raw.jsonl> <LOCATE.txt>
+if (cmd === 'locate') {
+  const dir = process.argv[3], rawPath = process.argv[4], outTxt = process.argv[5];
+  mkdirSync(dir, { recursive: true });
+  const log = []; const say = (s) => { console.log(s); log.push(s); };
+  const recs = [];
+  const rec = (o) => recs.push(JSON.stringify(o));
+  const kernelAt = (a, tag) => (K) => { const raw = rawRoot(dir, 'kernel', K, Y_H, a, SCAN_READ); rec({ run: tag, kind: 'kernel', a, K, Kbits: bits(K), raw }); return largest(raw); };
+  say(`THIRD-JOIN-1 amendment 1 (931234c3): the closing cell; kernel.wasm ${kernelSha}; ${letter}; y_H = ${Y_H}; scan 1, 1e10, 1400; stop 1e-6, 60 passes`);
+  // one point: the closed loop at (y_H, a) and its four gates (G-KREF, G-ARITH, G-RES, G-CONV), as at the read points
+  const point = (a, tag) => {
+    const L = readLoop(kernelAt(a, tag), a);
+    const why = [];
+    if (!(L.status === 'stopped' && L.fp && L.fp.move !== undefined && L.fp.move < CONV_BAR)) why.push(`G-CONV (${L.status}, further pass ${L.fp && L.fp.move !== undefined ? fmtE(L.fp.move, 3) : '-'})`);
+    if (L.last) {
+      const k = rawRoot(dir, 'kernel', L.last.K, Y_H, a, SCAN_READ), r = rawRoot(dir, 'ref', L.last.K, Y_H, a, SCAN_READ);
+      rec({ run: tag, kind: 'ref-kernel-mode', a, K: L.last.K, Kbits: bits(L.last.K), raw: r });
+      if (!sameBits(k, r)) why.push('G-KREF');
+      const p = L.last, hr = joining(G, V) / p.n / nMeas;
+      const h = { washout_k: washoutK(p.m, G, S2, 2.0, V), r: hr, lightest_mev: lightestMev(hr * nMeas), t_star_gev: tStar(p.n, G) };
+      const rf = Object.fromEntries(execFileSync(REF, ['arith_at', String(p.n), String(p.m), String(G), String(S2), String(V)]).toString().trim().split('\n').map((l) => l.split(' ')).map(([kk, v]) => [kk, Number(v)]));
+      rec({ run: tag, kind: 'arith_at', a, args: [p.n, p.m, G, S2, V], ref: rf });
+      const bad = Object.keys(h).filter((kk) => sig(h[kk], 12) !== sig(rf[kk], 12));
+      if (bad.length) why.push(`G-ARITH (${bad.join(', ')})`);
+      const worst = Math.max(...L.ps.map((q) => q.resid), ...(L.fp && L.fp.resid !== undefined ? [L.fp.resid] : []));
+      if (!(worst <= 1e-4)) why.push(`G-RES (${fmtE(worst, 3)})`);
+      L.worst = worst;
+    } else why.push('no pass');
+    L.green = why.length === 0; L.why = why;
+    const p = L.last;
+    say(`  ${tag} a = ${sig(a, 9)}: r_c = ${sig(L.rc, 10)}  r_c - 1 = ${fmtE(L.rc - 1, 4)}  K = ${p ? sig(p.K, 8) : '-'}  n' = ${p ? fmtE(p.n, 6) : '-'}  passes ${L.ps.length}  q = ${sig(L.q, 6)}  e_J = ${fmtE(L.eJ, 4)}  residual worst ${L.worst !== undefined ? fmtE(L.worst, 2) : '-'}  further ${L.fp && L.fp.move !== undefined ? fmtE(L.fp.move, 2) : '-'}: gates ${L.green ? 'green' : 'RED: ' + why.join('; ')}`);
+    return L;
+  };
+  // the bisection; `wrong` keeps the half without the sign change (plant P-L)
+  const bisect = (tag, wrong) => {
+    say(`${tag}: bisection of r_c(y_H, a) - 1 on [1.23667, 2]${wrong ? ' keeping the half WITHOUT the sign change (plant P-L)' : ''}`);
+    let lo = point(EDGE_HI, tag), hi = point(2.0, tag);
+    const pts = [lo, hi];
+    const within = (L) => Math.abs(L.rc - 1) <= L.eJ;
+    let sLast = null, halvings = 0;
+    const slope = () => { if (!within(lo) && !within(hi)) sLast = { s: Math.abs(hi.rc - lo.rc) / (hi.a - lo.a), lo: lo.a, hi: hi.a }; };
+    slope();
+    while (halvings < 14 && !(within(lo) && within(hi)) && pts.every((L) => L.green)) {
+      const m = 0.5 * (lo.a + hi.a);
+      const M = point(m, tag); pts.push(M); halvings++;
+      if (!M.green) break;
+      const pos = M.rc - 1 > 0;
+      if (pos !== wrong) lo = M; else hi = M;
+      say(`  ${tag} halving ${halvings}: bracket [${sig(lo.a, 10)}, ${sig(hi.a, 10)}], width ${fmtE(hi.a - lo.a, 3)}`);
+      slope();
+    }
+    const allGreen = pts.every((L) => L.green);
+    const loc = allGreen && lo.rc >= 1 && 1 >= hi.rc;
+    say(`${tag}: ${halvings} halvings; final bracket [${sig(lo.a, 10)}, ${sig(hi.a, 10)}], r_c = ${sig(lo.rc, 10)}, ${sig(hi.rc, 10)} (r_c - 1 = ${fmtE(lo.rc - 1, 4)}, ${fmtE(hi.rc - 1, 4)}); loops ${pts.length}, all green: ${allGreen}`);
+    say(`${tag}: G-LOC (every loop green; r_c(lo) >= 1 >= r_c(hi)): ${loc ? 'GREEN' : 'RED'}`);
+    return { lo, hi, halvings, pts, allGreen, loc, sLast };
+  };
+  const B = bisect('locate', false);
+  if (B.loc && B.sLast) {
+    const eJ = Math.max(B.lo.eJ, B.hi.eJ);
+    const aJ = 0.5 * (B.lo.a + B.hi.a);
+    const eA = 0.5 * (B.hi.a - B.lo.a) + eJ / B.sLast.s;
+    say(`a_J = ${sig(aJ, 10)} Planck lengths (the final bracket's midpoint)`);
+    say(`s = ${sig(B.sLast.s, 8)} per Planck length (on the last bracket with both ends more than e_J from one, [${sig(B.sLast.lo, 10)}, ${sig(B.sLast.hi, 10)}])`);
+    say(`e_a = half width ${fmtE(0.5 * (B.hi.a - B.lo.a), 4)} + e_J / s = ${fmtE(eJ, 4)} / ${sig(B.sLast.s, 6)} = ${fmtE(eJ / B.sLast.s, 4)}: e_a = ${fmtE(eA, 4)}`);
+    say(`a_J = ${sig(aJ, 6)} +- ${fmtE(eA, 2)} Planck lengths`);
+  } else say('NOT LOCATED: nothing is printed as a_J');
+  say(`beside: the stake's straight line a_x = 1.27523`);
+  const P = bisect('P-L', true);
+  const pl = !P.loc;
+  say(`P-L: final bracket's r_c - 1 = ${fmtE(P.lo.rc - 1, 4)}, ${fmtE(P.hi.rc - 1, 4)} (${Math.sign(P.lo.rc - 1) === Math.sign(P.hi.rc - 1) ? 'one sign' : 'opposite signs'}); G-LOC ${P.loc ? 'green: MISSED' : 'red: convicts'}`);
+  say(B.loc && pl ? 'AMENDMENT 1: LOCATED (G-LOC green, P-L convicts)' : `AMENDMENT 1: NOT LOCATED (G-LOC ${B.loc ? 'green' : 'red'}, P-L ${pl ? 'convicts' : 'MISSED'})`);
+  writeFileSync(rawPath, recs.join('\n') + '\n');
+  writeFileSync(outTxt, log.join('\n') + '\n');
+  process.exit(B.loc && pl ? 0 : 1);
+}
+console.error('usage: node third_join1.mjs gates|lane|host|locate ...');
 process.exit(2);

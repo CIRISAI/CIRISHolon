@@ -81,12 +81,13 @@
       const { instance } = await WebAssembly.instantiate(await (await fetch("holon_draw_ladder.wasm")).arrayBuffer(), { env });
       w = instance.exports;
       window.holonLadder = w;
-      // THE KERNEL'S OWN BYTES: four scenes are drawn from marks the kernel's tier LADDER writes.
-      // The relay makes the scene's calls on kernel_ladder.wasm and copies its bytes back; the
-      // ladder draws them when their digest is its referee's (tier.js). Without the kernel the
-      // ladder draws its referee's bytes and says so.
+      // THE KERNELS' OWN BYTES: four scenes are drawn from marks kernels write, the tier LADDER
+      // (kernel_ladder.wasm) and, for the three copies, three instances of the base kernel
+      // (kernel.wasm, made only while that scene is in view). The relay makes the scene's calls
+      // on them and copies their bytes back; the ladder draws them when their digests and bytes
+      // are its referees' (tier.js). Without the kernels it draws its referees' bytes and says so.
       let relay = null;
-      tierRelay(w, "kernel_ladder.wasm", loadKernel).then((r) => { relay = r; window.holonTierRelay = r; document.body.dataset.kernel = r ? "attached" : "none"; });
+      tierRelay(w, { ladder: "kernel_ladder.wasm", base: "kernel.wasm" }, loadKernel).then((r) => { relay = r; window.holonTierRelay = r; document.body.dataset.kernel = r ? "attached" : "none"; });
       const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
       const drawer = createDrawer(gl, { text });
       // the host's band: on this page there is no host, so with the switch OFF the ladder draws the
@@ -279,6 +280,9 @@
             // a scene that is a journey moves the view itself, along the engine's own path
             const z = w.hl_clamp_z(w.hl_story_zoom(rail.i, rail.t));
             if (z !== target) { target = z; view.z = z; }
+            // a scene whose view turns while it is held (the three copies) says its pose too
+            const yw = w.hl_story_pose(rail.i, rail.t, 0);
+            if (!Number.isNaN(yw)) { view.yaw = yw; view.pitch = w.hl_story_pose(rail.i, rail.t, 1); rail.aim = null; }
           }
           if (rail.t >= HOLD(rail.i)) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
         }

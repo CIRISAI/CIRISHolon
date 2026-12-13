@@ -169,7 +169,8 @@ impl Player {
         } else {
             self.away += dt;
         }
-        let in_view = self.away < 0.25;
+        // in view: drawn since the last tick (two scenes must not both claim a slot)
+        let in_view = self.away == 0.0;
         if !in_view {
             self.run.live = false;
             self.rail.set(None);
@@ -215,8 +216,14 @@ impl Player {
     pub fn tile(&mut self, id: u64, origin: [f64; 3], alpha: f64) -> (Tile, Source) {
         self.drawn.set(true);
         if !self.started {
-            // never run yet (a test, `rungs_dump`): the script's state at zero
+            // not started (a test, `rungs_dump`, or a view before the run's first tick): the
+            // script's state at zero, made off the bus; the next tick starts the run afresh on it,
+            // so the kernel is given every call
+            let live = self.run.live;
+            self.run.live = false;
             self.sync(0.0);
+            self.run.live = live;
+            self.started = false;
         }
         let (bytes, src) = self.run.marks();
         let mut params = PARAMS_NEUTRAL;

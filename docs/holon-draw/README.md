@@ -59,3 +59,37 @@ continued over the ledger, is `digest()`, and every record has a kind from 1 to 
 numbers. `--plant` flips the kind byte of one record and the check fails. The page
 `checks/kernel.html` draws the walk live from the kernel's own marks; on the site the deploy
 puts `engine/kernel/kernel.wasm` next to it (`.github/workflows/pages.yml`).
+
+## Three kernels side by side
+
+`checks/kernel3d.html` runs three separate instances of `engine/kernel/kernel.wasm`, each its
+own memory, each the kernel's 3D walk on the cycled beat (tier S1P: `w3_init`, `w3_cycle(1)`,
+`w3_frame(1)` to the cap of 13 frames; `engine/kernel/SPEC_S1.md`, `SPEC_S1P.md`). A kernel
+writes one Box per lit site, in half-cells, then the holon's Sphere, at `MARKS3 = 0x1900000`
+with the count the i32 at offset 160; `kernel.js` reads them with the layout
+`{ marksPtr: 0x1900000, countPtr: 160 }`.
+
+Why three: a frame moves a thing one cell in each of three directions, so along the line
+through all three it lands on every third cell, and each class of cells carries an exact copy
+of the walk (`lean/CIRISHolon/ForcedThree.lean`, `conformance/unify/FORCED_THREE.md`). Copy `r`
+is drawn as a tile of its own, offset `r / 3` of a cell along `(1, 1, 1)` and tinted with its
+class colour through the tile's settings; its bytes are the kernel's, untouched. Each list is
+resident on the GPU, uploaded once per kernel frame, and drawn as ranges in painter's order
+(the kernel writes z slowest, so each list is cut into its layers of one z and the three
+copies' layers are interleaved).
+
+The budget is `w3_set_budget(19685, 262144)` on every device: one more than the 19,684 marks of
+frame 13, so no mark is ever cut and each list's digest is the pinned one. A smaller budget
+cuts the last sites in index order, which removes the top of the shape: the picture would be
+wrong, not lighter. At the cap the page holds 59,052 boxes in three resident buffers and draws
+them in 81 ranges with no upload between kernel frames.
+
+The check, `node checks/kernel3d_copies.mjs [--plant]`: at every frame the three cells digests,
+marks digests and mark counts are equal; frames 1 to 12 equal `engine/kernel/pins3p.json`
+(straight3p; the file's SHA-256 is checked against `pins3p.sha256`); FNV-1a over the bytes
+`marks()` returns equals `w3_marks_digest`; every record is a valid mark, Boxes then the holon
+Sphere. `--plant` puts one copy a frame ahead and the check fails.
+
+Here the drawing engine consolidates the three lists into one picture. A consolidator kernel,
+one module that writes the one fine lattice and carries the read between the copies, is the
+next tier, and it is not built.

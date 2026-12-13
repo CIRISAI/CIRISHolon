@@ -1,0 +1,2 @@
+XT0 (b) plant: module without f0 6ee97f7e4311d3c2... against 488faa8aaea2e4f7...: RED
+XT0 (c): 925 indexed items of the old module (types, functions, globals, memory, data) checked: 0 missing, 1 with a different printed body; 152 old exports, 0 moved or changed; new module 1084 items against 1077; first: global 112 changed: RED

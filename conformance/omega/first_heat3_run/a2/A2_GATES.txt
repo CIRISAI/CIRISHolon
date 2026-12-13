@@ -1,0 +1,23 @@
+kernel.wasm 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d; K = 2.864; rungs 32, 64, 128 (decays 1.0); row 3's bar 6.636e-8
+z_first (crate 4 x_heat2::z_first): a = 1 0.010892501664685809 (n' 16856.784148639257), a = 3.53 0.0070083360595592885 (n' 143739.08093941442)
+XW2 (0) spans and files: 17 DIGESTS rows, 0 differing from git show: GREEN
+XW2 (0) plant XW-P-A2a (one byte of a scratch copy of x_heat2.rs): 1 row(s) differ: convicts
+G-A on the builder: tables at Z0 on the grid extended to z_first(3.53) (start index 327, z_s 0.01000000); beside: byte-identical to wframes cell's at Z0: true, true, true
+G-A builder a = 1 row 1 (kernel against the referee in kernel mode, three nets and A): equal; A = +1.1526611e-3 (3f52e29c67ba0000)
+G-A builder a = 1 row 2 (the referee in platform mode): A_th +1.1526611e-3 against the record +1.1526611e-3; its bits equal the frozen instrument's: ok
+G-A builder a = 1 row 3 (kernel against the record within the bar): |A_kernel - A_platform| = 0.000e+0, 0.000e+0 of the bar: ok
+G-A builder a = 1 row 4 (the Richardson order in [0.98, 1.05]): order 1.0011, e 5.227e-4: ok
+G-A builder a = 1 plant N_i = 0 at Z0: kernel A -2.7193110e-3, |A - A_th| 5.84e+4 of the bar: convicts
+G-A builder a = 1 plant built at 32, 64, 256 labelled 32, 64, 128: order 1.5011: convicts
+G-A builder a = 3.53 row 1 (kernel against the referee in kernel mode, three nets and A): equal; A = +2.7844839e-3 (3f66cf7c6a1ac000)
+G-A builder a = 3.53 row 2 (the referee in platform mode): A_th +2.7844839e-3 against the record +2.7844839e-3; its bits equal the frozen instrument's: ok
+G-A builder a = 3.53 row 3 (kernel against the record within the bar): |A_kernel - A_platform| = 0.000e+0, 0.000e+0 of the bar: ok
+G-A builder a = 3.53 row 4 (the Richardson order in [0.98, 1.05]): order 1.0010, e 5.030e-4: ok
+G-A builder a = 3.53 plant N_i = 0 at Z0: kernel A -6.4239781e-3, |A - A_th| 1.39e+5 of the bar: convicts
+G-A builder a = 3.53 plant built at 32, 64, 256 labelled 32, 64, 128: order 1.5011: convicts
+G-A2x extension to z_first(3.53) = 0.0070083360595592885: 327 points below Z0, lowest 0.007007268538839016; record points kept bit for bit: true; worst step deviation 9.717e-13 (<= 1e-8); reaches below: true: ok
+G-A2x plant (twice the step): worst step deviation 1.000e+0: convicts
+XW2 (b) A2 row a = 1: reprint +1.1526611e-3 1.0011 5.227e-4 +1.1526444e-3 0.01089717 1.0011 5.206e-4 1.4488e-5 5.2063e-4 5.2274e-4 1.0434e-3 against the record +1.1526611e-3 1.0011 5.227e-4 +1.1526444e-3 0.01089717 1.0011 5.206e-4 1.4488e-5 5.2063e-4 5.2274e-4 1.0434e-3: equal; instrument bits equal
+XW2 (b) A2 row a = 3.53: reprint +2.7844839e-3 1.0010 5.030e-4 +2.7845896e-3 0.00701489 1.0011 5.098e-4 3.7960e-5 5.0979e-4 5.0302e-4 1.0128e-3 against the record +2.7844839e-3 1.0010 5.030e-4 +2.7845896e-3 0.00701489 1.0011 5.098e-4 3.7960e-5 5.0979e-4 5.0302e-4 1.0128e-3: equal; instrument bits equal
+XW2 (b) A2 row: GREEN
+A2 GATES GREEN

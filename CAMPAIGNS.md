@@ -781,6 +781,12 @@ The sources are opened in
   put-back balances take at every pump strength (`balance_every_pump`); owed is the put-back contact defined in the
   walk, which step with which partner off the read's line, and a theorem for its strength in units of the hop's
   turn. And that HAND-5's mass at strength one is `G / 3`, which is HAND-5's read.
+  Part 7 (`ClosedGroupTurned.lean`, 31 theorems): a meeting along a hop's own axis takes from a thing on colour's
+  axis exactly the hop's leak; with the partner kept, the thing's colour part is `1 - (2/3)(1 - cos Theta)` of the
+  summed angle and comes back whole at a whole turn, a mirror of the take and no contact at any strength; with every
+  partner let go, the beat's take is at most `G(k) / 3`. Over four quarter turns the kept thing holds `1` and the
+  let-go thing `1/3`. Owed for the pump: the thing with three kept partners at once, a state of four things, and
+  its beat against `G(k) / 3`.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -1128,6 +1134,18 @@ about any sample of material.
   both widths (`+1.1526611e-3`, `+2.7844839e-3`), orders `1.0011` and `1.0010`, both plants caught. Next for A2: an
   amendment to `SPEC_S1X_AMEND8`, committed alone, that adds the A2 table builder to lane W; then G-A's rows rerun on
   that builder's tables, with G-A2x and its step plant.
+  FIRST-HEAT-3's arm A2 is read on lane W's kernel (2026-12-13, `omega/first-heat3-run` at `958eb3d8`;
+  `FIRST_HEAT3_A2_RESULTS.md`; `engine/kernel/SPEC_S1X_AMEND8_A2.md` binds FIRST-HEAT-2's A2 builder into frozen crate
+  4). The walk started at its own first frame gives the record's excess: `1.4488e-5` against the stake's bar
+  `1.0434e-3` at `a = 1`, and `3.7960e-5` against `1.0128e-3` at `a = 3.53`, kernel and referee bit for bit.
+  A-HOT-OWED at `a = 1`, A-OVERFULL at `a = 3.53`, the stake's predictions.
+  Both arms are read at the cell's own length, `a = 4 sqrt(ln 2) / 3` (amendment 5, `FIRST_HEAT3_AMEND5.md`, committed
+  alone; `FIRST_HEAT3_CELL_RESULTS.md`, `a231b57c`): the first frame's bath fits the record's capacity (`0.8794`);
+  B-HOT-QUIET (`Q(k*)` at `1.327e-71` of the bound, `r = 4.78e-73`, `Delta N_eff = 0.01938`, gravitons at `0.70` K)
+  and A-HOT-OWED (A2 holds, `7.0046e-6` against `1.0424e-3`). The width's row on lane W: `n' = 20356.383`, `kappa =
+  0.039365`, `T* = 1.7078e16` GeV, `z_first = 0.0104434`. The start is the walk's own first frame at the cell the
+  walk counts. Owed: the scalar sector from the initial state (campaign 58), the filling rates frame by frame
+  (campaign 119, FIRST-FILL-1 in review), the tensor mode's device step.
 
 ### Water, chemistry and the nucleus
 

@@ -1,0 +1,11 @@
+kernel.wasm 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d; K = 2.864; rungs 32, 64, 128 (decays 1.0); row 3's bar 6.636e-8
+z_first (crate 4 x_heat2::z_first): a = 1 0.010892501664685809 (n' 16856.784148639257), a = 3.53 0.0070083360595592885 (n' 143739.08093941442)
+a = (4 sqrt(LN_2)) / 3 = 1.1100728148769303 (bits 3ff1c2dbb6413385)
+K = washout_k(2.24, 228.75, 0.9996, 2, 174) = 2.8641865924810377e0; tables cw at rungs 32, 64, 128; grid geomspace(1e-8, 2, 150); scan (1, 1e10, 1400)
+G-CELL (i) a = 1.1100728148769303: kernel 1 roots, the largest n' = 2.035638e+4, kappa = 3.936504e-2; referee in kernel mode 1 roots; every root's bits equal: true
+G-CELL (iii) direct check |n_direct / n' - 1| = 7.949e-6 (<= 1e-5): ok
+G-CELL (ii) platform reprint a = 1: n' 1.68561e4 kappa 3.582e-2 against CELL_WIDTH1 1.68561e4 / 3.582e-2: ok
+G-CELL (ii) platform reprint a = 3.53: n' 1.43741e5 kappa 1.0460e-1 against CELL_WIDTH1 1.43741e5 / 1.0460e-1: ok
+G-CELL plant (scale = 1 at a = 3.53): n' 1.68561e4 against 1.43741e5: convicts
+the cell's row: n' 20356.383029616172 (40d3e118838ea6b7), kappa 0.03936503864352331 (3fa427a78328cf98), M = T* = 1.7078e16 GeV (434e5615859f54cc); z_first 0.010443364214395068 by z_first_pub (n' 20356.383029616172), 0.010443364214395068 by sqrt(2a/n'): agree at 6 figures: true
+G-CELL GREEN

@@ -1,7 +1,8 @@
 # CLOSED-GROUP: a whole is left alone
 
-witness: `ClosedGroup.group_kept_iff` (`lean/CIRISHolon/ClosedGroup.lean`: 52 theorems, zero errors, no `sorry`;
-eight planted false statements refused, one error each). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
+witness: `ClosedGroup.group_kept_iff` (`lean/CIRISHolon/ClosedGroup.lean`: 52 theorems, and
+`lean/CIRISHolon/ClosedGroupTurned.lean`: 31 theorems; zero errors, no `sorry`; twelve planted false statements
+refused, one error each). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
 beat on one thing and on the two a contact makes), `ThirdShare.thirds_make_whole` and `ThirdShare.copy_holds_third`
 (the three copies' rates), `StraightLine.cellWidth` and `cell_holds` (step 11's cell), `Tower.sixteen`,
 `Tower.one_cell_per_frame`, `Tower.never_faster_than_one`, `Tower.top_speed_exactly_when` (floors 1 and 4),
@@ -15,7 +16,8 @@ nothing here is a read. It is a theorem about the beat of `Contact.lean`, its ar
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT, M-BARE-CHARGE, M-COND-PROBE. The sector the plant acts on is
 the Lean statement itself: each planted statement is false, and the checker refuses each (two thirds make the whole;
 the cell of sixteen as `4 sqrt (log 3)`; a kept group faster than one; the hop and read in the pump's form; the beat's leak as `G / 2`; the pair's whole grows; the taken part goes to the partner's along-line part; a
-meeting is the pump). M-PARITY-PROTECT: "parity" names the one
+meeting is the pump; two kept quarter turns bring the thing back along colour; four let-go quarter turns bring it
+back; the meeting keeps only `c` along `n`; the lone thing's take is at most `G / 6`). M-PARITY-PROTECT: "parity" names the one
 parity rule on the five-bit word, quoted from the survey, and nothing here is protected by a parity. M-BARE-CHARGE:
 "singlet" names the colour singlet in the prior art, and no charge is read. M-COND-PROBE: "inside" names a number
 lying in an interval, and nothing is conditioned on a probe.
@@ -31,6 +33,12 @@ the thing away; the pump's contact puts it back.**
 
 **A meeting takes exactly what goes into the pair's joint numbers, and is the taking contact. No meeting is the pump,
 and balance between put-back and take holds at every pump strength: `H_pump` stays a hypothesis.**
+
+**A meeting along a hop's own line, seen along colour's axis, takes exactly the hop's leak, whatever the partner holds.
+With the partner kept, the thing's colour part is `1 - (2/3)(1 - cos Theta)` of the summed meeting angle alone: it
+comes back whole at a whole turn and mirrors the take step for step. That put-back is no map of the thing alone, so it
+is not a contact of `contactBeat`'s form at any strength. With every partner let go, the lone thing's take over the
+beat is at most the beat's summed leak, `G(k) / 3`.**
 
 ## Proved
 
@@ -111,12 +119,50 @@ Smallest piece first.
     (`balance_every_pump`); at `lambda = 1/2` the pumps `1/4` and `1/2` both do, at different lengths
     (`balance_two_pumps`).
 
+Part 7, the meeting along the hops' own lines (`ClosedGroupTurned.lean`).
+
+19. **The pair in a turned frame.** Turning the pair's frame so that its `z` is the axis `e_a` is a cyclic relabelling
+    of the fifteen numbers (`rot1`, `frameTo`, `frameBack`, `frame_back_to`, `frame_to_back`). The meeting along `e_a`
+    is the frame turned, `Meeting.meet`, the frame turned back (`meetAlong`; along `z` it is `Meeting.meet`,
+    `meetAlong_two`), and in the turned frame it is `Meeting.meet` itself (`frame_meetAlong`). It keeps the pair's
+    whole (`whole_frameTo`, `whole_frameBack`, `meetAlong_whole`) and the thing's part along `e_a` (`meetAlong_along`),
+    and what the thing loses across `e_a` goes to the pair's joint numbers exactly as for `z` (`productV`, `fr`,
+    `frameTo_product`, `meetAlong_taken_goes_to_joint`). From two things holding nothing between them, the thing's
+    vector after the meeting along a line `m` is `(t . m) m + c (t - (t . m) m) + s w (m x t)`, `w` the partner's part
+    along `m` (`thingMeet`, `thingVec_meetAlong`).
+20. **One meeting along a hop's axis, seen along colour's axis.** For a thing along a unit `n`, its part along `n` after
+    the meeting along `e_a` is `1 - (1 - n_a^2)(1 - c)`, whatever the partner holds (`along_n_meet`). That is the hop's
+    own: at `c = cos theta` the meeting takes from the thing along `n` exactly what the hop about `e_a` by `theta` does
+    (`meeting_take_is_hop_take`), and on colour's axis it is `1 - 2 leak` (`colour_meet_is_leak`).
+21. **A hop is a meeting with a partner on its line.** With the partner on the meeting's line the meeting is the hop, a
+    turn of the thing (`meeting_on_line_is_hop`), and the pair stays two things holding nothing between them
+    (`meet_on_line_stays_product`): nothing is taken and nothing is held between them.
+22. **The partner kept.** Meetings along one line with the partner kept are one meeting at the summed angle
+    (`meetAlong_meet`, `kept_angles_add`), so the thing's part along `n` is `1 - (1 - n_a^2)(1 - cos Theta)` of the
+    summed angle `Theta` alone (`kept_along_n`). It comes back whole when `Theta` is a whole turn
+    (`kept_returns_whole`), the closed group of part 1 for the meetings' angles, and the put-back mirrors the take, the
+    value at `2 pi - Theta` being the value at `Theta` (`kept_mirror`). Four quarter turns are the half turn, the
+    three-quarter turn and the whole turn (`quarter_turns`). Along colour's axis the thing holds `1`, `1/3`, `-1/3`,
+    `1/3`, `1`: at the half turn its across part is back at full length (point 16) and turned half a revolution about
+    the line; at the whole turn it is back as it was.
+23. **The kept put-back is no map of the thing alone.** With the partner across the line, the thing's vector after one
+    and after three quarter turns is the same, and after two and after four it differs (`kept_partner_not_a_map`). So
+    no map of the thing's vector carries the sequence, and the put-back is not `contactBeat`'s formula at any carriage,
+    target or chance (`kept_partner_not_contact`).
+24. **The lone thing.** With a fresh partner across each meeting's line, each meeting along `e_a` is the read along
+    `e_a` with keep `c` (`thingMeet_across`); over a list, component `i` is multiplied by the keeps of the meetings off
+    `i` (`letGoReads`, `letGo_component`). With the beat's fifteen meetings at the hops' own cosines, each in `[0, 1]`
+    (`beatKeeps`), the chance a colour read after the beat finds the thing gone is at most `G(k) / 3`
+    (`letGo_beat_take_le`, from `prod_ge_one_sub_sum` and `two_axes_off`). Four quarter turns along `z`: kept, the thing
+    comes back whole, `1`; let go, it holds `1/3` (`kept_vs_let_go`).
+25. **`one_function` stands** with `H_mass` and `H_pump` both hypotheses (`one_function_stands`).
+
 ### The three identifications
 
 | identification | state |
 |---|---|
 | the leak of `ReadLeak` is a contact in `contactBeat`'s formula, chance the hop's leak, summed `G(k) / 3` | proved (`hop_read_is_contact`, `colour_loss_is_leak`, `beat_loss_sum`); the contact is along `-n`, the identity carrying |
-| the pump of `WordCost` has the leak's strength | hypothesis `H_pump`; not given by the meeting (points 14 to 18): a meeting cannot put back along its line, and balance holds at every strength |
+| the pump of `WordCost` has the leak's strength | hypothesis `H_pump`; not given by the meeting along the read's line (points 14 to 18) nor along the hops' lines (points 19 to 24): the kept partner's put-back is no map of the thing alone, so it has no strength in `contactBeat`'s form |
 | HAND-5's mass at `lambda = 1` is the leak | hypothesis `H_mass` (the stake's R-ONE); in `MirrorCarrier` the mass is the free angle `theta = m / 2` |
 
 The record defines no average over the read's outcomes. The sum over the beat is proved as the sum of the per-hop
@@ -127,7 +173,16 @@ The three files come in byte-identical from branch `hand1/drive-amend2` (`ReadLa
 
 ### What would settle `H_pump`
 
-A definition and a theorem, not a run.
+The meeting along the hops' lines is now defined (point 19) and its put-back is of another form (points 22, 23). What
+is left, a definition and a theorem:
+- **A definition:** the beat with every partner kept across the three lines: the thing with its three kept partners at
+  once, a state of four things, and the meetings of the beat in the walk's order. Meetings along different lines do not
+  add their angles, so the beat is not one meeting.
+- **A theorem:** what that beat leaves along colour's axis, set against the summed leak `G(k) / 3`. The pump of
+  `WordCost.pump_is_contact` is a map of the thing alone; the theorem would say whether a kept group's beat has such a
+  form at all.
+
+The earlier items, kept for the record of how the question narrowed:
 - **A definition:** the put-back contact in the walk: which step, with which partner, acting off the read's line, since
   a meeting along the line keeps the along-line part. For the colour read, the meeting written along colour's axis:
   `Meeting`'s line is `z`, and the pair in a turned frame is not defined.
@@ -174,6 +229,19 @@ The survey of the contact's rate (`conformance/kernel_spike/SURVEY_CONTACT_RATE.
 | the wall's cell under the share's reading (arm C) | `0.734` to `0.740` at `h / delta = 2/3`, `0.601` at `h = delta` | under one, and under campaign 38's interval |
 | the wall's cell with one word counted whole | `4 sqrt (log 2) / 3 = 1.110` (point 7) | inside `1.08333` to `1.23667` |
 
+Part 7 rules nothing. It leaves the research lead one choice of reading, with both statements proved: a closed
+group's put-back is the take run on to a whole turn (points 22, 23), and a lone thing's take is bounded by the leak
+(point 24). Which of the two the pump of `WordCost` stands for is not a theorem of the record.
+
+What part 7 gives each campaign, one sentence each:
+- **Campaign 44, the hand's contact and its size:** a meeting along a hop's line takes the hop's own leak whatever the
+  partner holds (point 20), and with the partner on its line it is the hop (point 21), so the contact the hand needs is
+  a meeting whose angle is the hop's; its size `h*` is not given here.
+- **Campaign 139's next order (`5.281`, pull `-1.27`, at a rate of a third):** the lone thing's take over the beat is
+  at most `G(k) / 3` (point 24); the next order's coefficient for the kept group needs the beat defined under "What
+  would settle `H_pump`".
+- **HAND-5's read:** `H_mass` stays HAND-5's; nothing in part 7 touches the mass.
+
 ## A run
 
 HAND-5 (campaign 44; stake `conformance/unify/HAND5_STAKE.md` on branch `hand1/drive-amend2`) reads a thing kept at
@@ -182,7 +250,9 @@ carrier is what constructs a thing that meets it.
 
 Tier LADDER's MEET (frozen, unbuilt) is the instrument for points 14 to 16 on the kernel: the meeting's step with the
 partner kept (`kept = 1`) or let go (`kept = 0`), bit for bit with `Meeting.lean`'s step. Its reads take the pump as
-the host's field; they test the take and the kept partner's return, not the pump's strength.
+the host's field; they test the take and the kept partner's return, not the pump's strength. Its line is `z`; the
+meetings along `x` and `y` of point 19 are the same step in a relabelled frame, so the tier's step serves all three
+lines by relabelling the fifteen numbers.
 
 ## Planted false statements
 
@@ -199,6 +269,10 @@ committed.
 | 6 | the pair's whole grows by one in a meeting | 1 (`ring failed`) |
 | 7 | the thing's taken part goes to the partner's along-line part | 1 (`ring failed`) |
 | 8 | a meeting is the pump at chance one half | 1 (`unsolved goals`) |
+| 9 | with the partner kept, two quarter turns bring the thing back along colour's axis | 1 (`unsolved goals`) |
+| 10 | with each partner let go, four quarter turns bring the thing back whole | 1 (`unsolved goals`) |
+| 11 | a meeting along `e_a` keeps only `c` of the thing along `n` | 1 (`unsolved goals`) |
+| 12 | the lone thing's take over the beat is at most `G(k) / 6` | 1 (`linarith failed`) |
 
 ## Prior art
 

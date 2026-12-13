@@ -34,6 +34,14 @@ const t0 = performance.now();
 const log = (s) => { console.error(s); writeFileSync(join(dir, 'progress.log'), s + '\n', { flag: 'a' }); };
 // --slice s runs that one slice and exits; --combine runs none and combines the slices on disk
 const only = opt('--slice', null), combineOnly = a.includes('--combine');
+// --plan: parse, set up the world and the rule, print the plan and exit; the device is not touched
+if (a.includes('--plan')) {
+  const sl = [];
+  for (let s = 0; s < nsl; s++) sl.push([Math.floor((ndir * s) / nsl), Math.floor((ndir * (s + 1)) / nsl)]);
+  console.log(JSON.stringify({ plan: true, lam, plants, level, ndir, nrad, points: ndir * nrad, slices: sl.length, only, combineOnly, bin, passOpts,
+    first_slice: sl[0], last_slice: sl[sl.length - 1], bin_exists: existsSync(bin), dir }));
+  process.exit(0);
+}
 for (let s = 0; s < nsl; s++) {
   if (combineOnly || (only !== null && Number(only) !== s)) continue;
   const d0 = Math.floor((ndir * s) / nsl), d1 = Math.floor((ndir * (s + 1)) / nsl);
@@ -52,10 +60,7 @@ if (only !== null) process.exit(0);
 // gather in rising d
 const parts = [], counts = [], dirs = [];
 let flags = 0, secs = 0;
-// --slice s runs that one slice and exits; --combine runs none and combines the slices on disk
-const only = opt('--slice', null), combineOnly = a.includes('--combine');
 for (let s = 0; s < nsl; s++) {
-  if (combineOnly || (only !== null && Number(only) !== s)) continue;
   const d0 = Math.floor((ndir * s) / nsl);
   const out = readFileSync(join(dir, `slice${s}.out`));
   const js = JSON.parse(readFileSync(join(dir, `slice${s}.json`), 'utf8'));

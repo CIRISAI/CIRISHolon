@@ -1,15 +1,17 @@
 # CELL-BEAT-3 stake: the wall held by a pump equal to the turn, read at the standing strengths and in the limit of small strength, against the record's cells
 
-REVISED 2026-12-13 in one pass after its one adversarial review (`cell_beat3_prefreeze/REVIEW.md`, verdict
-FIX-THEN-FREEZE; every item answered in `cell_beat3_prefreeze/REVIEW_RESPONSE.md`). No code for this stake exists and
-nothing in it has been run. Campaign 38, the cell's length (the fair table's dark-energy row). It is CELL-BEAT-2
-(`CELL_BEAT2_STAKE.md`, frozen `acae123c`) with one family of arms added, read on the fork of its amendment 1
-(`CELL_BEAT2_AMEND1.md`, `490d0594`). Every definition, gate and plant of CELL-BEAT-2 that this file names is taken by
-reference and stands as frozen there, with amendment 1's G6 in place of the stake's.
+FROZEN 2026-12-13 after one adversarial review (`cell_beat3_prefreeze/REVIEW.md`, verdict FIX-THEN-FREEZE; every item
+answered in `cell_beat3_prefreeze/REVIEW_RESPONSE.md`; the revision is `a05cf8af`, and this freeze changes this
+paragraph and the next and nothing else). No code for this stake exists at the freeze and nothing in it has been run.
+Campaign 38, the cell's length (the fair table's dark-energy row). It is CELL-BEAT-2 (`CELL_BEAT2_STAKE.md`, frozen
+`acae123c`) with one family of arms added, read on the fork of its amendment 1 (`CELL_BEAT2_AMEND1.md`, `490d0594`).
+Every definition, gate and plant of CELL-BEAT-2 that this file names is taken by reference and stands as frozen
+there, with amendment 1's G6 in place of the stake's.
 
-**The freeze changes this paragraph and nothing else.** Every edge below is a figure already on the record. The
-freeze is taken after THIRD-JOIN-1 amendment 2's record (`third_join1_runs/LOCM.txt`, branch `unify/third-join1`) is
-committed; that record sets no edge here and feeds one printed line (section 6).
+**Every edge below is a figure on the record at the freeze.** THIRD-JOIN-1 amendment 2's record
+(`third_join1_runs/LOCM.txt`, branch `unify/third-join1`) sets no edge here. It feeds one printed line (section 6),
+read as that record stands when this stake's read is taken, and printed as "not located" where it holds no pair of
+points that bracket the cell.
 
 **In view when drafted and revised.**
 - CELL-BEAT-2's two reads: as staked, G6 red and every line at its 0 branch (`CELL_BEAT2_RESULTS.md`); under

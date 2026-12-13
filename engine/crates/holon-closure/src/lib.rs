@@ -78,6 +78,7 @@
 pub mod closure;
 pub mod edge;
 pub mod frame;
+pub mod cell_length;
 pub mod frames_exact;
 pub mod grammar;
 pub mod phase;

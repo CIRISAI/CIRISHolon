@@ -1,0 +1,652 @@
+//! HAND-5's electron (`conformance/unify/HAND5_STAKE.md` with `HAND5_AMEND1.md`; contract `engine/kernel/SPEC_HAND5_ELECTRON.md`):
+//! Route R's one-loop self-energy and band price with the electron's line on the four-band carrier
+//! `W(k) = E(k) diag(U(k), U(k)^dagger) E(k)`, `E = cos(m/2) - i sin(m/2) tau_x`, `m = lambda G(k) / 3`.
+//!
+//! This is the instrument: written from the chain of factors (each factor's value, first-order vertex and own contact
+//! term, as `hand5::Carrier`), the four runs of the contract's section 2 (`E_l` alone at time `N`; each frame slot with its
+//! phase on both blocks, the thing's hops and the mirror's adjoint hops; `E_r` with slot 0), Route R's closed-form
+//! photon-time coefficients (`lorentz3::c_part`, `c_hole`, copied), the factored bands (`hand5::filled_fm`), the readout `Q`
+//! of amendment 1 and Route R's stencils. Platform trigonometry. Its time-domain reference is [`sigma_ref_w`]: the same
+//! definition summed beat by beat, with `bands4`'s eigenprojectors and vertices formed by direct products.
+
+use crate::hand5::{bands4, f_d1, f_d2, f_der, f_val, filled_fm, mass, M4};
+use crate::lorentz::{C, M2};
+use crate::lorentz3::{beat_list, beat_rev_list, frame_blocks, photon_w_band, vs_of, walk_matrix, Sub};
+use std::f64::consts::PI;
+
+/// Plant switches of the contract's section 5 (and P-W2). All false is the staked electron.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct PlantE {
+    pub pw9a: bool,
+    pub pw9b: bool,
+    pub qfrozen: bool,
+    pub swapb: bool,
+    pub noe: bool,
+    pub lefte0: bool,
+    pub mirord: bool,
+    pub noepair: bool,
+    /// P-W2: the vertices of `m` left out.
+    pub undressed: bool,
+}
+
+impl PlantE {
+    pub fn from_bits(b: u32) -> PlantE {
+        PlantE {
+            pw9a: b & 0x01 != 0,
+            pw9b: b & 0x02 != 0,
+            qfrozen: b & 0x04 != 0,
+            swapb: b & 0x08 != 0,
+            noe: b & 0x10 != 0,
+            lefte0: b & 0x20 != 0,
+            mirord: b & 0x40 != 0,
+            noepair: b & 0x80 != 0,
+            undressed: false,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+enum Fac {
+    Mix,
+    Phase { block: usize },
+    Hop { block: usize, sub: Sub, dag: bool },
+}
+
+/// The field: `0` the scalar, `1 + a` the link on axis `a`.
+pub type Field = usize;
+
+fn hop(s: &Sub, c: f64, order: u8) -> M2 {
+    let a = s.alpha;
+    let (cs, sn) = ((a * c).cos(), (a * c).sin());
+    let x = M2::id().sc(C::new(cs, 0.0)).add(M2::sigma(s.axis).sc(C::new(0.0, -sn)));
+    match order {
+        0 => x,
+        1 => M2::sigma(s.axis).mul(x).sc(C::new(0.0, -a)),
+        _ => x.sc(C::new(-a * a, 0.0)),
+    }
+}
+
+fn add3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+    [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
+}
+fn neg3(a: [f64; 3]) -> [f64; 3] {
+    [-a[0], -a[1], -a[2]]
+}
+
+/// The electron's carrier as a chain of factors in matrix order, grouped into runs with their photon times.
+#[derive(Clone, Debug)]
+pub struct Elec {
+    pub lam: f64,
+    pub plant: PlantE,
+    fac: Vec<(Fac, usize)>,
+    /// time position of each run
+    pub times: [i64; 4],
+    pub rev: bool,
+}
+
+impl Elec {
+    /// The staked electron on `beat_list()` (`rev = false`), or the carrier built on `beat_rev_list()` (for the Ward gate).
+    pub fn new(lam: f64, plant: PlantE, rev: bool) -> Elec {
+        let list = if rev { beat_rev_list() } else { beat_list() };
+        let bl = frame_blocks(&list);
+        assert_eq!(bl.len(), 3);
+        let mut fac = vec![(Fac::Mix, 0usize)];
+        for r in 1..=3usize {
+            fac.push((Fac::Phase { block: 0 }, r));
+            fac.push((Fac::Phase { block: 1 }, r));
+            let (s, e) = bl[r - 1];
+            for t in s..e {
+                fac.push((Fac::Hop { block: 0, sub: list[t], dag: false }, r));
+            }
+            // the mirror's run r is the adjoint of the list's block 3 - r, its entries reversed (MIRORD: runs 1 and 2 exchanged)
+            let mb = match (plant.mirord, r) {
+                (true, 1) => 1,
+                (true, 2) => 2,
+                _ => 3 - r,
+            };
+            let (ms, me) = bl[mb];
+            for t in (ms..me).rev() {
+                fac.push((Fac::Hop { block: 1, sub: list[t], dag: true }, r));
+            }
+        }
+        fac.push((Fac::Mix, 3));
+        let times = if plant.lefte0 { [0, 2, 1, 0] } else { [3, 2, 1, 0] };
+        Elec { lam, plant, fac, times, rev }
+    }
+
+    pub fn m(&self, k: [f64; 3]) -> f64 {
+        mass(self.lam, k)
+    }
+
+    fn m1(&self, a: usize, q: [f64; 3], k: [f64; 3], ward: bool) -> f64 {
+        if self.plant.undressed {
+            return 0.0;
+        }
+        let c = k[a] + 0.5 * q[a];
+        -self.lam / 3.0
+            * beat_list()
+                .iter()
+                .filter(|s| s.axis == a)
+                .map(|s| {
+                    let w = if ward { (s.alpha * q[a]).sin() / s.alpha } else { 1.0 };
+                    w * 2.0 * s.alpha * (2.0 * s.alpha * c).sin()
+                })
+                .sum::<f64>()
+    }
+
+    fn m2(&self, a: usize, k: [f64; 3]) -> f64 {
+        if self.plant.undressed {
+            return 0.0;
+        }
+        self.lam / 3.0 * beat_list().iter().filter(|s| s.axis == a).map(|s| 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
+    }
+
+    fn val(&self, f: &Fac, k: [f64; 3]) -> M4 {
+        match *f {
+            Fac::Hop { block, sub, dag } => {
+                let x = hop(&sub, k[sub.axis], 0);
+                M4::emb_id(block, if dag { x.adj() } else { x })
+            }
+            Fac::Phase { .. } => M4::id(),
+            Fac::Mix => f_val(self.m(k)),
+        }
+    }
+
+    /// First-order vertex of one factor from `k` to `k + q`.
+    fn v1(&self, f: &Fac, field: Field, q: [f64; 3], k: [f64; 3], ward: bool) -> Option<M4> {
+        match *f {
+            Fac::Hop { block, sub, dag } if field == 1 + sub.axis => {
+                let a = sub.axis;
+                let d = hop(&sub, k[a] + 0.5 * q[a], 1);
+                let d = if dag { d.adj() } else { d };
+                let w = if ward { 2.0 / sub.alpha * (sub.alpha * q[a] / 2.0).sin() } else { 1.0 };
+                Some(M4::emb_zero(block, d.sc(C::new(-w, 0.0))))
+            }
+            Fac::Phase { block } if field == 0 => Some(M4::emb_zero(block, M2::id().sc(C::new(0.0, -1.0)))),
+            Fac::Mix if field >= 1 && !self.plant.noe => {
+                let a = field - 1;
+                let kq = add3(k, q);
+                Some(f_d1(self.m(k), self.m(kq)).sc(C::new(self.m1(a, q, k, ward), 0.0)))
+            }
+            _ => None,
+        }
+    }
+
+    /// The factor's own contact term at `k` (photon modes `+q` and `-q`, unit amplitude, both orderings).
+    fn v2(&self, f: &Fac, field: Field, q: [f64; 3], k: [f64; 3]) -> Option<M4> {
+        match *f {
+            Fac::Hop { block, sub, dag } if field == 1 + sub.axis => {
+                let d = hop(&sub, k[sub.axis], 2);
+                Some(M4::emb_zero(block, if dag { d.adj() } else { d }))
+            }
+            Fac::Phase { block } if field == 0 => Some(M4::emb_zero(block, M2::id().sc(C::new(-1.0, 0.0)))),
+            Fac::Mix if field >= 1 && !self.plant.noe => {
+                let a = field - 1;
+                let mk = self.m(k);
+                let mut t = f_der(mk).sc(C::new(self.m2(a, k), 0.0));
+                for sg in [1.0f64, -1.0] {
+                    let qs = [sg * q[0], sg * q[1], sg * q[2]];
+                    let kq = add3(k, qs);
+                    let back = self.m1(a, neg3(qs), kq, false);
+                    let out = self.m1(a, qs, k, false);
+                    t = t.add(&f_d2(mk, self.m(kq)).sc(C::new(back * out, 0.0)));
+                }
+                Some(t)
+            }
+            _ => None,
+        }
+    }
+
+    pub fn w(&self, k: [f64; 3]) -> M4 {
+        let mut r = M4::id();
+        for (f, _) in &self.fac {
+            r = r.mul(&self.val(f, k));
+        }
+        r
+    }
+
+    fn prefix(&self, k: [f64; 3]) -> Vec<M4> {
+        let mut p = vec![M4::id()];
+        for (i, (f, _)) in self.fac.iter().enumerate() {
+            let nx = p[i].mul(&self.val(f, k));
+            p.push(nx);
+        }
+        p
+    }
+
+    fn suffix(&self, k: [f64; 3]) -> Vec<M4> {
+        let n = self.fac.len();
+        let mut s = vec![M4::id(); n + 1];
+        for i in (0..n).rev() {
+            s[i] = self.val(&self.fac[i].0, k).mul(&s[i + 1]);
+        }
+        s
+    }
+
+    /// The vertices of every run for every field, transfer `q` from `k` (prefix at `k + q`, suffix at `k`).
+    pub fn run_vertices(&self, q: [f64; 3], k: [f64; 3], ward: bool) -> [[M4; 4]; 4] {
+        let pre = self.prefix(add3(k, q));
+        let suf = self.suffix(k);
+        let mut v = [[M4::ZERO; 4]; 4];
+        for (i, (f, r)) in self.fac.iter().enumerate() {
+            for field in 0..4 {
+                if let Some(x) = self.v1(f, field, q, k, ward) {
+                    v[*r][field] = v[*r][field].add(&pre[i].mul(&x).mul(&suf[i + 1]));
+                }
+            }
+        }
+        v
+    }
+
+    /// The loop at beat fugacity `zb` (closing inside) and the contact, at external `p`, photon momentum `l`.
+    pub fn sigma(&self, zb: f64, p: [f64; 3], l: [f64; 3]) -> M4 {
+        sigma_closed_c(self, C::new(zb, 0.0), p, l)
+    }
+
+    /// The equal-time terms of one beat: every run's own second-order terms (halved) and its pairs (one sign, `p + l` between).
+    pub fn contact(&self, p: [f64; 3], l: [f64; 3], w: f64) -> M4 {
+        let d0 = 0.25 / (w / 2.0).sin();
+        let pre = self.prefix(p);
+        let suf = self.suffix(p);
+        let pl = add3(p, l);
+        let mut tot = M4::ZERO;
+        for field in 0..4 {
+            let eps = if field == 0 { -1.0 } else { 1.0 };
+            let mut acc = M4::ZERO;
+            for (i, (f, _)) in self.fac.iter().enumerate() {
+                if let Some(x) = self.v2(f, field, l, p) {
+                    acc = acc.add(&pre[i].mul(&x).mul(&suf[i + 1]).sc(C::new(0.5, 0.0)));
+                }
+            }
+            let n = self.fac.len();
+            for i in 0..n {
+                let Some(vl) = self.v1(&self.fac[i].0, field, neg3(l), pl, false) else { continue };
+                let mut mid = M4::id();
+                for j in i + 1..n {
+                    if self.fac[j].1 != self.fac[i].1 {
+                        break;
+                    }
+                    if let Some(vr) = self.v1(&self.fac[j].0, field, l, p, false) {
+                        let skip = self.plant.noepair && matches!(self.fac[j].0, Fac::Mix);
+                        if !skip {
+                            acc = acc.add(&pre[i].mul(&vl).mul(&mid).mul(&vr).mul(&suf[j + 1]));
+                        }
+                    }
+                    mid = mid.mul(&self.val(&self.fac[j].0, pl));
+                }
+            }
+            tot = tot.add(&acc.sc(C::new(eps, 0.0)));
+        }
+        tot.sc(C::new(d0, 0.0))
+    }
+
+    /// The four-band readout projector `Q(p)` (amendment 1), with the plants.
+    pub fn q_of(&self, p: [f64; 3]) -> M4 {
+        let zero = p[0] == 0.0 && p[1] == 0.0 && p[2] == 0.0;
+        let u = walk_matrix(&beat_list(), p);
+        let (v, s) = vs_of(u);
+        let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+        let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
+        let sm = self.m(p).sin();
+        let an = ((s * sm) * (s * sm) + vn * vn).sqrt();
+        let (a, b) = if an > 1e-14 { ((s * sm) / an, vn / an) } else { (0.0, 1.0) };
+        let mut ns = M2::ZERO;
+        for i in 0..3 {
+            ns = ns.add(M2::sigma(i).sc(C::new(n[i], 0.0)));
+        }
+        let q0 = kron([[C::ONE, C::ZERO], [C::ZERO, C::ZERO]], M2::id());
+        let q = if zero || self.plant.qfrozen {
+            q0
+        } else {
+            M4::id()
+                .add(&kron([[C::new(b, 0.0), C::ZERO], [C::ZERO, C::new(-b, 0.0)]], M2::id()))
+                .add(&kron([[C::ZERO, C::new(a, 0.0)], [C::new(a, 0.0), C::ZERO]], ns))
+                .sc(C::new(0.5, 0.0))
+        };
+        if self.plant.pw9a {
+            let (a, b) = if zero { (0.0, 1.0) } else { (a, b) };
+            let n = if zero { [0.0, 0.0, 1.0] } else { n };
+            let mut ns = M2::ZERO;
+            for i in 0..3 {
+                ns = ns.add(M2::sigma(i).sc(C::new(n[i], 0.0)));
+            }
+            let ps = M2::id().sub(ns).sc(C::new(0.5, 0.0));
+            let t = [[C::new(0.5 * (1.0 + b), 0.0), C::new(-0.5 * a, 0.0)], [C::new(-0.5 * a, 0.0), C::new(0.5 * (1.0 - b), 0.0)]];
+            return kron(t, ps).sc(C::new(2.0, 0.0));
+        }
+        if self.plant.pw9b {
+            return M4::id().sub(&q);
+        }
+        q
+    }
+
+    /// `(a, [c_0, c_1, c_2])` of `Sigma` read with `Q` (amendment 1).
+    pub fn readout(&self, q: &M4, sig: &M4) -> (C, [C; 3]) {
+        let a = trq(q, sig).scale(0.5);
+        let o: Vec<M4> = (0..3).map(|i| q.mul(&sig4(i)).mul(q)).collect();
+        let r: Vec<C> = o.iter().map(|x| trq(x, sig)).collect();
+        let mut g = [[0.0; 3]; 3];
+        for i in 0..3 {
+            for k in 0..3 {
+                g[i][k] = trq(&o[i], &o[k]).re;
+            }
+        }
+        if self.plant.pw9a {
+            let tg = g[0][0] + g[1][1] + g[2][2];
+            return (a, [r[0].scale(1.0 / tg), r[1].scale(1.0 / tg), r[2].scale(1.0 / tg)]);
+        }
+        let det = g[0][0] * (g[1][1] * g[2][2] - g[1][2] * g[2][1]) - g[0][1] * (g[1][0] * g[2][2] - g[1][2] * g[2][0])
+            + g[0][2] * (g[1][0] * g[2][1] - g[1][1] * g[2][0]);
+        let mut c = [C::ZERO; 3];
+        for j in 0..3 {
+            let mut num = C::ZERO;
+            for i in 0..3 {
+                num = num + r[i].scale(cofactor(&g, i, j));
+            }
+            c[j] = num.scale(1.0 / det);
+        }
+        (a, c)
+    }
+
+    /// Route R's steps with the four-band electron: `Omega -> Phi(-l)`, `|v| -> sin Phi`.
+    pub fn steps(&self, l: [f64; 3], fac: f64) -> (f64, f64) {
+        let wb = 3.0 * photon_w_band(&beat_list(), l);
+        let nl = neg3(l);
+        let (v, s) = vs_of(walk_matrix(&beat_list(), nl));
+        let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+        let (sm, cm) = self.m(nl).sin_cos();
+        let an = ((s * sm) * (s * sm) + vn * vn).sqrt();
+        let t = wb + an.atan2(cm * s);
+        let rho = t.min(2.0 * PI - t).max(0.0);
+        ((0.01 * rho).clamp(1e-13, 0.02) * fac, (0.01 * an.min(rho)).clamp(1e-12, 0.02) * fac)
+    }
+
+    /// `(A, [B_j])`, `g_j = A + B_j`, and the stencils' scales `(S_A, [S_B,j])`.
+    pub fn derivative(&self, l: [f64; 3], fac: f64) -> (f64, [f64; 3], f64, [f64; 3]) {
+        let (hz, hp) = self.steps(l, fac);
+        let q0 = self.q_of([0.0; 3]);
+        let fz = |z: f64| self.readout(&q0, &self.sigma(z, [0.0; 3], l)).0;
+        let zs = [fz(1.0 + 2.0 * hz), fz(1.0 + hz), fz(1.0 - hz), fz(1.0 - 2.0 * hz)];
+        let sa = zs.iter().map(|z| z.norm2().sqrt()).fold(0.0, f64::max);
+        let dz = st5(zs[0], zs[1], zs[2], zs[3], hz);
+        let mut b = [0.0; 3];
+        let mut sb = [0.0; 3];
+        for j in 0..3 {
+            let fc = |pv: f64| {
+                let mut p = [0.0; 3];
+                p[j] = pv;
+                self.readout(&self.q_of(p), &self.sigma(1.0, p, l)).1[j]
+            };
+            let cs = [fc(2.0 * hp), fc(hp), fc(-hp), fc(-2.0 * hp)];
+            sb[j] = cs.iter().map(|z| z.norm2().sqrt()).fold(0.0, f64::max);
+            b[j] = -st5(cs[0], cs[1], cs[2], cs[3], hp).im / 3.0;
+        }
+        (dz.re, b, sa, sb)
+    }
+
+    pub fn g_all(&self, l: [f64; 3]) -> [f64; 3] {
+        let (a, b, _, _) = self.derivative(l, 1.0);
+        [a + b[0], a + b[1], a + b[2]]
+    }
+
+    /// The frame-resolved Ward identity on the four runs (wrapped: runs 0 and 3 one gauge value). `c = [c_1, c_2, c_3]` are
+    /// the gauge values of runs 1, 2, 3 (run 0 takes run 3's). Max-norm of lhs - rhs.
+    pub fn ward_frames(&self, q: [f64; 3], k: [f64; 3], c: [f64; 3]) -> f64 {
+        let cv = [c[2], c[0], c[1], c[2]]; // run 0 (E_l) shares run 3's value
+        let pre = self.prefix(add3(k, q));
+        let suf = self.suffix(k);
+        let mut lhs = M4::ZERO;
+        let mut first_of_run = [usize::MAX; 4];
+        for (i, (f, r)) in self.fac.iter().enumerate() {
+            if first_of_run[*r] == usize::MAX {
+                first_of_run[*r] = i;
+            }
+            for field in 1..4 {
+                if let Some(x) = self.v1(f, field, q, k, true) {
+                    lhs = lhs.sub(&pre[i].mul(&x).mul(&suf[i + 1]).sc(C::new(cv[*r], 0.0)));
+                }
+            }
+        }
+        // temporal shifts at the left edge of runs 1, 2, 3: theta_r = c_r - c_{r-1}; none at run 0 (c_{-1} = c(run 0))
+        for r in 1..4 {
+            let i = first_of_run[r];
+            let wt = pre[i].mul(&suf[i]);
+            lhs = lhs.add(&wt.sc(C::new(cv[r] - cv[r - 1], 0.0)));
+        }
+        let rhs = self.w(add3(k, q)).sub(&self.w(k)).sc(C::new(cv[3], 0.0));
+        lhs.sub(&rhs).maxnorm()
+    }
+}
+
+/// `tr(A B)`.
+pub fn trq(a: &M4, b: &M4) -> C {
+    let mut s = C::ZERO;
+    for i in 0..4 {
+        for j in 0..4 {
+            s = s + a.m[i][j] * b.m[j][i];
+        }
+    }
+    s
+}
+
+pub fn sig4(i: usize) -> M4 {
+    kron([[C::ONE, C::ZERO], [C::ZERO, C::ONE]], M2::sigma(i))
+}
+
+fn cofactor(g: &[[f64; 3]; 3], i: usize, j: usize) -> f64 {
+    let rs: Vec<usize> = (0..3).filter(|&x| x != i).collect();
+    let cs: Vec<usize> = (0..3).filter(|&x| x != j).collect();
+    let mi = g[rs[0]][cs[0]] * g[rs[1]][cs[1]] - g[rs[0]][cs[1]] * g[rs[1]][cs[0]];
+    if (i + j) % 2 == 0 { mi } else { -mi }
+}
+
+pub fn kron(t: [[C; 2]; 2], s: M2) -> M4 {
+    let mut r = M4::ZERO;
+    for b in 0..2 {
+        for bp in 0..2 {
+            for i in 0..2 {
+                for j in 0..2 {
+                    r.m[2 * b + i][2 * bp + j] = t[b][bp] * s.m[i][j];
+                }
+            }
+        }
+    }
+    r
+}
+
+pub fn st5(fp2: C, fp1: C, fm1: C, fm2: C, h: f64) -> C {
+    (fm2 - fp2 + (fp1 - fm1).scale(8.0)).scale(1.0 / (12.0 * h))
+}
+
+// ---- the time-domain reference ----------------------------------------------------------------------------------------------
+
+impl Elec {
+    /// The vertex of run `r` for `field`, by direct products (no prefix or suffix vectors).
+    fn ref_vertex(&self, r: usize, field: Field, q: [f64; 3], k: [f64; 3]) -> M4 {
+        let kq = add3(k, q);
+        let mut tot = M4::ZERO;
+        for (i, (f, rr)) in self.fac.iter().enumerate() {
+            if *rr != r {
+                continue;
+            }
+            let Some(x) = self.v1(f, field, q, k, false) else { continue };
+            let mut m = M4::id();
+            for (t, (g, _)) in self.fac.iter().enumerate() {
+                let y = if t < i { self.val(g, kq) } else if t > i { self.val(g, k) } else { x };
+                m = m.mul(&y);
+            }
+            tot = tot.add(&m);
+        }
+        tot
+    }
+
+    /// The reference's contact: for every run, each factor's own term (halved) and each ordered pair inside the run, by direct
+    /// products.
+    fn ref_contact(&self, p: [f64; 3], l: [f64; 3], w: f64) -> M4 {
+        let pl = add3(p, l);
+        let n = self.fac.len();
+        let mut tot = M4::ZERO;
+        for field in 0..4 {
+            let eps = if field == 0 { -1.0 } else { 1.0 };
+            for i in 0..n {
+                if let Some(x) = self.v2(&self.fac[i].0, field, l, p) {
+                    let mut m = M4::id();
+                    for t in 0..n {
+                        m = m.mul(&if t == i { x } else { self.val(&self.fac[t].0, p) });
+                    }
+                    tot = tot.add(&m.sc(C::new(0.5 * eps, 0.0)));
+                }
+                for j in i + 1..n {
+                    if self.fac[j].1 != self.fac[i].1 {
+                        continue;
+                    }
+                    let (Some(a), Some(b)) = (self.v1(&self.fac[i].0, field, neg3(l), pl, false), self.v1(&self.fac[j].0, field, l, p, false)) else {
+                        continue;
+                    };
+                    let mut m = M4::id();
+                    for t in 0..n {
+                        let y = if t == i { a } else if t == j { b } else if t > i && t < j { self.val(&self.fac[t].0, pl) } else { self.val(&self.fac[t].0, p) };
+                        m = m.mul(&y);
+                    }
+                    tot = tot.add(&m.sc(C::new(eps, 0.0)));
+                }
+            }
+        }
+        tot.sc(C::new(0.25 / (w / 2.0).sin(), 0.0))
+    }
+}
+
+/// The photon-time coefficients summed beat by beat (`lorentz3_ref::lag_coeffs`, written for one band's eigenvalue).
+fn lag_part(delta: i64, n: usize, w: f64, zb: C, lu: C, t_max: usize) -> C {
+    let nn = n as i64;
+    let pref = 0.25 / (w / 2.0).sin();
+    let zinv = zb.inv();
+    let mut cu = C::ZERO;
+    if delta >= 1 {
+        cu = cu + lu.inv() * C::exp_i(-w * delta as f64);
+    }
+    let t1 = zinv * C::exp_i(-w * (nn + delta) as f64);
+    let r = lu * C::exp_i(-w * nn as f64) * zinv;
+    let jwin = t_max / n + 1;
+    let jexp = if r.norm2() <= 1.0 { jwin } else { jwin.min(3) };
+    let mut term = t1;
+    for _ in 1..=jexp {
+        cu = cu + term;
+        term = term * r;
+    }
+    cu = cu + term * (C::ONE - r).inv();
+    cu.scale(pref)
+}
+
+fn lag_hole(delta: i64, n: usize, w: f64, zb: C, ll: C, t_max: usize) -> C {
+    let nn = n as i64;
+    let pref = 0.25 / (w / 2.0).sin();
+    let n0 = if delta >= 1 { 1 } else { 0 };
+    let nmax = t_max / n + 1;
+    let linv = ll.inv();
+    let mut zn = C::ONE;
+    let mut lp = linv;
+    let mut sum = C::ZERO;
+    for m in 0..=nmax {
+        if m >= n0 {
+            let tau = (delta - m as i64 * nn).abs() as f64;
+            sum = sum + zn * lp * C::exp_i(-w * tau);
+        }
+        zn = zn * zb;
+        lp = lp * linv;
+    }
+    -(sum.scale(pref))
+}
+
+/// The time-domain reference of [`Elec::sigma`] at beat fugacity `zb` (complex; the hole series needs `|zb| < 1`). It is the
+/// definition: no plant of `e` enters it except the mass's own (P-W2), so a planted closed form must differ from it.
+pub fn sigma_ref_w(e: &Elec, zb: C, p: [f64; 3], l: [f64; 3], t_max: usize) -> M4 {
+    let e = &Elec::new(e.lam, PlantE { undressed: e.plant.undressed, ..PlantE::default() }, e.rev);
+    let w = photon_w_band(&beat_list(), l);
+    let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+    let b = bands4(&e.w(k));
+    let mut tot = M4::ZERO;
+    for bo in 0..4 {
+        for bi in 0..4 {
+            let d = e.times[bo] - e.times[bi];
+            let mut mm = M4::ZERO;
+            for nb in 0..4 {
+                let cf = if b.filled[nb] { lag_hole(d, 3, w, zb, b.lam[nb], t_max) } else { lag_part(d, 3, w, zb, b.lam[nb], t_max) };
+                mm = mm.add(&b.proj[nb].sc(cf));
+            }
+            for f in 0..4 {
+                let t = e.ref_vertex(bo, f, l, k).mul(&mm).mul(&e.ref_vertex(bi, f, neg3(l), p));
+                tot = if f == 0 { tot.sub(&t) } else { tot.add(&t) };
+            }
+        }
+    }
+    tot.add(&e.ref_contact(p, l, w))
+}
+
+/// The closed form at a complex beat fugacity, for the comparison with [`sigma_ref_w`] (the same as [`Elec::sigma`] at real `zb`).
+pub fn sigma_closed_c(e: &Elec, zb: C, p: [f64; 3], l: [f64; 3]) -> M4 {
+    let w = photon_w_band(&beat_list(), l);
+    let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+    let vo = e.run_vertices(l, k, false);
+    let vi = e.run_vertices(neg3(l), p, false);
+    let (pf, lf) = filled_fm(e.m(k), k);
+    let (plo, pup) = (pf, M4::id().sub(&pf));
+    let (ll, lu) = (lf, lf.conj());
+    let sh = (w / 2.0).sin();
+    let part = |lam: C, d: i64| {
+        let ed = C::exp_i(-w * d as f64);
+        let first = if d >= 1 { ed * lam.inv() } else { C::ZERO };
+        let an = C::exp_i(3.0 * w) * zb;
+        (first + ed * (an - lam).inv()).scale(0.25 / sh)
+    };
+    let hole = |lam: C, d: i64| {
+        let ed = C::exp_i(w * d as f64);
+        let bn = C::exp_i(-3.0 * w) * zb;
+        let inner = if d <= 0 { (lam - bn).inv() } else { bn * (lam * (lam - bn)).inv() };
+        -(ed * inner).scale(0.25 / sh)
+    };
+    let mut tot = M4::ZERO;
+    for bo in 0..4 {
+        for bi in 0..4 {
+            let d = e.times[bo] - e.times[bi];
+            let (cu, cl) = (part(lu, d), hole(ll, d));
+            // SWAPB (the contract's section 3.3): the particle band takes the hole coefficient and the hole band the particle's
+            let (bu, bl) = if e.plant.swapb { (cl, cu) } else { (cu, cl) };
+            let m = pup.sc(bu).add(&plo.sc(bl));
+            for f in 0..4 {
+                let t = vo[bo][f].mul(&m).mul(&vi[bi][f]);
+                tot = if f == 0 { tot.sub(&t) } else { tot.add(&t) };
+            }
+        }
+    }
+    tot.add(&e.contact(p, l, w))
+}
+
+/// Route R's `g_all` on `beat_list()` (`lorentz3c_formula::derivative`, `fac = 1`), for the `lambda = 0` reduction.
+pub fn route_r_g(l: [f64; 3]) -> [f64; 3] {
+    use crate::lorentz3::{omega_of, sigma_total_band, PlantOpts};
+    let list = beat_list();
+    let po = PlantOpts::default();
+    let wb = 3.0 * photon_w_band(&list, l);
+    let m = walk_matrix(&list, neg3(l));
+    let (v, _) = vs_of(m);
+    let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let t = wb + omega_of(m);
+    let rho = t.min(2.0 * PI - t).max(0.0);
+    let hz = (0.01 * rho).clamp(1e-13, 0.02);
+    let hp = (0.01 * vn.min(rho)).clamp(1e-12, 0.02);
+    let half = |x: M2| x.tr() * C::new(0.5, 0.0);
+    let fz = |z: f64| half(sigma_total_band(&list, z, [0.0; 3], l, &po));
+    let dz = st5(fz(1.0 + 2.0 * hz), fz(1.0 + hz), fz(1.0 - hz), fz(1.0 - 2.0 * hz), hz);
+    let mut g = [0.0; 3];
+    for j in 0..3 {
+        let fc = |pv: f64| {
+            let mut p = [0.0; 3];
+            p[j] = pv;
+            half(M2::sigma(j).mul(sigma_total_band(&list, 1.0, p, l, &po)))
+        };
+        let dc = st5(fc(2.0 * hp), fc(hp), fc(-hp), fc(-2.0 * hp), hp);
+        g[j] = dz.re + (-dc.im / 3.0);
+    }
+    g
+}

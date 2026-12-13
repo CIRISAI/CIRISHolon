@@ -47,6 +47,14 @@ A level-1 production run at the staked `lambda = 1` was made before the gates (t
 compared (24 of 24 totals equal) and its audit read (green); no value of it was read. From here every shape, speed or
 cost check uses `lambda = 0` or `0.3` until G-W1's electron clause is green and both P-W9 plants are caught.
 
+## Device stages
+
+- GP7 caught: trap flag set, run void, exit 9 (`ELECTRON_GP7.txt`).
+- Level-2 speed read at lambda = 0: X = 0.02046959499809972, 0.020469599955536717, 0.020469595839593492 against Route R's
+  0.0204695950, 0.0204696000, 0.0204695958 (every axis within 4.5e-11), 11,400,000 points in 218.5 device-seconds
+  (52,200 points/s), audit green (`ELECTRON_L2_lam0_speed.txt`).
+- G-W1 at lambda = 0, level 3: 32 slices running (campaign_gw1.sh). Once the disk fell to 29 GB the scheduler held a slice until it recovered.
+
 ## Next
 
 The device's bit gate (queued, the card at 77-78 C waiting for 75), the speed read at level 2, then G-W1's electron

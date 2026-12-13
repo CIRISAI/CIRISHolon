@@ -245,19 +245,19 @@ constant at the present epoch is bounded at about `0.03` for the stated bound on
 perturbation amplitude, against a survey hint several times larger. The relation used is the known expansion–growth consistency relation (a
 note, not on the main branch), and no fit to data has been made.
 
-**The lambda function.** In frame units the cosmological constant is `3 / N² = 2.850e-122`,
-with `N = 1.026e61` the horizon's final size in cells, and the dark-energy fraction is the
+**The lambda function.** In frame units the cosmological constant is `3 / N² = 3.512e-122`,
+with `N = 9.243e60` the horizon's final size in cells (`2.850e-122` and `1.026e61` in Planck units), and the dark-energy fraction is the
 square of how far the horizon has grown toward it, `(n / N)² = 0.8276² = 0.685`. In frames
 the two portions are these: the static portion is the fixed number `N`, and the organised
-portion is how much of the Record's capacity, `π N² = 3.307e122` (a convergent finding with
+portion is how much of the Record's capacity, `π (1.110 N)² = 3.307e122` (a convergent finding with
 Gibbons and Hawking), is written. `N` follows from the flat Friedmann equation and the matter
-the frame counts: `1.024e61` and a dark-energy fraction of `0.6876`, beside `1.026e61` and
-`0.685`. The age is `8.075669e60` frames and `n / N = tanh(3t / 2N)`, with `3 t0 / 2N = 1.180`;
-from now the horizon reaches `0.90` of its final size in `1.9946e60` frames (`3.41` Gyr) and
-`0.99` in `1.0028e61` frames (`17.13` Gyr) (`conformance/omega/FRAME_SUMMARY.txt`). The matter
-excess gives `N` too. On the frame's own walk, `N × n* = 4.883e65` with `n* = 5.56e4` to `2.55e4`
-frames per Hubble time (`1.25e16` to `1.85e16` GeV) gives a final horizon of `8.8e60` to `1.9e61`
-cells; the measured `1.026e61` is at `n* = 4.76e4` and `1.35e16` GeV, inside the range, and the
+the frame counts: `9.225e60` cells (`1.024e61` Planck lengths) and a dark-energy fraction of `0.6876`, beside `9.243e60` (`1.026e61`) and
+`0.685`. The age is `7.274900e60` frames (`8.075669e60` Planck times) and `n / N = tanh(3t / 2N)`, with `3 t0 / 2N = 1.180`;
+from now the horizon reaches `0.90` of its final size in `1.7968e60` frames (`1.9946e60` Planck times, `3.41` Gyr) and
+`0.99` in `9.0336e60` frames (`1.0028e61` Planck times, `17.13` Gyr) (`conformance/omega/FRAME_SUMMARY.txt`). The matter
+excess gives `N` too. On the frame's own walk, `N × n* = 4.883e65` in Planck units with `n* = 5.01e4` to `2.30e4`
+frames per Hubble time (`5.56e4` to `2.55e4` Planck times; `1.25e16` to `1.85e16` GeV) gives a final horizon of `7.9e60` to `1.7e61`
+cells (`8.8e60` to `1.9e61` Planck lengths); the measured `9.243e60` (`1.026e61`) is at `n* = 4.29e4` frames (`4.76e4` Planck times) and `1.35e16` GeV, inside the range, and the
 same relation gives the lightest neutrino `2.24` meV (`OBJECT.md`, "The frame's own walk: the measured result"). Where the present frame sits against the end is an input (`OBJECT.md`, "The frame";
 `conformance/omega/DERIVE_N_NOTE.md`).
 

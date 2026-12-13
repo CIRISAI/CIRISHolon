@@ -53,7 +53,7 @@
     },
     {
       "path": "TIERS.md",
-      "quote": "In frame units the cosmological constant is `3 / N² = 2.850e-122`, with `N = 1.026e61` the horizon's final size in cells"
+      "quote": "In frame units the cosmological constant is `3 / N² = 3.512e-122`, with `N = 9.243e60` the horizon's final size in cells (`2.850e-122` and `1.026e61` in Planck units)"
     },
     {
       "path": "conformance/omega/DERIVE_N_NOTE.md",
@@ -163,7 +163,7 @@
   ],
   "row": {
     "path": "TIERS.md",
-    "quote": "In frame units the cosmological constant is `3 / N² = 2.850e-122`, with `N = 1.026e61` the horizon's final size in cells"
+    "quote": "In frame units the cosmological constant is `3 / N² = 3.512e-122`, with `N = 9.243e60` the horizon's final size in cells (`2.850e-122` and `1.026e61` in Planck units)"
   },
   "kill": {
     "text": "The floor claim on the order coefficient is recanted if a re-run of the crate's frame_coeff table 4 reads a maximum below the claim's bound, or if the holon-baryo gate fails (the signer's own recants, CC 3.1.11); a longer run that raises the floor is a supersedes.",

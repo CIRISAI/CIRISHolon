@@ -1,4 +1,5 @@
-# frame_summary at the relabelled module (Note 2026-11-29 at the end), inputs H0 = 67.4 km/s/Mpc, Omega_Lambda = 0.685 (cargo run -p holon-closure --example frame_summary)
+# frame_summary at the relabelled module (Note 2026-11-29 at the end), inputs H0 = 67.4 km/s/Mpc, Omega_Lambda = 0.685, and the cell at 4 sqrt(ln 2) / 3 Planck lengths (Note 2026-12-13 at the end) (cargo run -p holon-closure --example frame_summary)
+# the Planck-unit set, the values the record has carried: in this block a cell is one Planck length and a frame one Planck time
 h0 = 6.740000e1 km/s/Mpc
 omega_lambda = 6.850000e-1 
 cell = 1.616255e-35 m
@@ -21,4 +22,40 @@ lambda_cell_units = 2.849723e-122 cell^-2
 lambda_per_m2 = 1.090895e-52 m^-2
 dark_energy_density_planck = 1.133869e-123 Planck units
 {"h0": 6.740000e1, "omega_lambda": 6.850000e-1, "cell": 1.616255e-35, "frame": 5.391247e-44, "n": 8.491895e60, "n_final": 1.026028e61, "n_over_n_final": 8.276473e-1, "age": 8.075669e60, "age_gyr": 1.379634e1, "to_090": 1.994590e60, "to_090_gyr": 3.407524e0, "to_099": 1.002793e61, "to_099_gyr": 1.713155e1, "to_0999": 1.791842e61, "to_0999_gyr": 3.061153e1, "n_frames_gyr": 1.752849e1, "record_capacity": 3.307262e122, "record_written_fraction": 6.850000e-1, "lambda_cell_units": 2.849723e-122, "lambda_per_m2": 1.090895e-52, "dark_energy_density_planck": 1.133869e-123}
+# at the cell's own length: the cell is 4 sqrt(ln 2) / 3 Planck lengths (ClosedGroup.lean, cell_of_sixteen), a frame the same number of Planck times; each count beside its Planck-unit value above
+cell_over_planck = 1.110073e0 Planck lengths
+cell_own = 1.794161e-35 m
+frame_own = 5.984677e-44 s
+n_own = 7.649854e60 cells
+n_final_own = 9.242892e60 cells
+age_own = 7.274900e60 frames
+to_090_own = 1.796810e60 frames
+to_099_own = 9.033581e60 frames
+to_0999_own = 1.614167e61 frames
+lambda_cell_units_own = 3.511604e-122 cell^-2
+three_over_n_final_own_sq = 3.511604e-122 cell^-2
+n_final_own_x_cell = 1.026028e61 Planck lengths
+# cell: own / Planck-unit = 1.1100728148769303e0
+# frame: own / Planck-unit = 1.1100728148769303e0
+# n: own / Planck-unit = 9.0084180658983737e-1
+# n_final: own / Planck-unit = 9.0084180658983737e-1
+# age: own / Planck-unit = 9.0084180658983748e-1
+# to_090: own / Planck-unit = 9.0084180658983737e-1
+# to_099: own / Planck-unit = 9.0084180658983726e-1
+# to_0999: own / Planck-unit = 9.0084180658983737e-1
+# lambda_cell_units: own / Planck-unit = 1.2322616543287914e0
+# cell-free, recomputed from the cell's own set; each equals its Planck-unit line above to every printed digit:
+n_over_n_final_own = 8.276473e-1
+age_gyr_own = 1.379634e1
+to_090_gyr_own = 3.407524e0
+to_099_gyr_own = 1.713155e1
+to_0999_gyr_own = 3.061153e1
+n_frames_gyr_own = 1.752849e1
+record_capacity_own = 3.307262e122
+record_written_fraction_own = 6.850000e-1
+lambda_per_m2_own = 1.090895e-52
+dark_energy_density_planck_own = 1.133869e-123
+omega_lambda_own = 6.850000e-1
+{"cell_over_planck": 1.110073e0, "cell_own": 1.794161e-35, "frame_own": 5.984677e-44, "n_own": 7.649854e60, "n_final_own": 9.242892e60, "age_own": 7.274900e60, "to_090_own": 1.796810e60, "to_099_own": 9.033581e60, "to_0999_own": 1.614167e61, "lambda_cell_units_own": 3.511604e-122, "three_over_n_final_own_sq": 3.511604e-122, "n_final_own_x_cell": 1.026028e61}
 # Note 2026-11-29: record_capacity was printed in "cells" and is in nats (the horizon's entropy, a quarter of its area 4 pi N^2 in cell areas); no value changed. First digest of the declaration that cites this file: 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7.
+# Note 2026-12-13: the cell is 4 sqrt(ln 2) / 3 = 1.1100728 Planck lengths, the step of three cells holding one word counted whole, four bits (lean/CIRISHolon/ClosedGroup.lean, cell_of_sixteen; conformance/unify/CLOSED_GROUP.md), so the summary prints a second block at the cell's own length (holon-closure src/cell_length.rs): every count in cells and frames is the first block's over 1.1100728 (Lambda in cell units times its square), and the cell-free quantities, recomputed from that block, are unchanged to every printed digit. The first block is the record's earlier output, byte for byte, kept as the Planck-unit set; frame.rs is unchanged.

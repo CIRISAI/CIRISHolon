@@ -787,6 +787,13 @@ The sources are opened in
   partner let go, the beat's take is at most `G(k) / 3`. Over four quarter turns the kept thing holds `1` and the
   let-go thing `1/3`. Owed for the pump: the thing with three kept partners at once, a state of four things, and
   its beat against `G(k) / 3`.
+  Part 8 (`ClosedGroupBeat.lean`, 23 theorems): the thing with three kept partners, as eight branches of the partners'
+  signs; the kept beat in each branch is the bare beat at the mode with its signs flipped. Along each axis the kept
+  group's colour part after a beat is exactly `1 - (2/3)(1 - cos 6 kappa)`, a turn by the beat's summed angle: `1 - 3 G`
+  at leading order (within `49 kappa^4` for `|kappa| <= 1/6`) against the lone thing's `1 - (2/3) G` at most, and
+  whole again at `kappa = pi / 3`, where the lone thing never is. So no pure number `x` gives `1 - x G` at every
+  mode: the kept group turns, it does not leak. Owed: the leading coefficient off the axes, and the four things'
+  own state space under the branch form.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

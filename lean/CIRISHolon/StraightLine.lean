@@ -100,6 +100,15 @@ The exact counts behind the keystone and the locks of 2026-12-07 (three copies
 and one read is rank one; the sixteen's charge sums and `16/3`; `2^5 / 3^2`;
 the neutrino rule's `1 : 4 : (3 + sqrt 3)^2`) are in `CIRISHolon/Locks.lean`.
 
+Steps 3, 6, 9 and 11 say one sentence between them: a closed set holds one whole.
+Three colours read together hold one whole beat (`colours_make_a_whole`); the
+groups of three hold exact thirds (step 9); the sixteen are balanced (step 6) and
+their squared charge sums to `16/3` (step 11's dark ratio). That sentence written
+once, with what it counts for couplings (a third for three copies, a half and
+three sixteenths for the sixteen, the weak angle `3/8` between them), is in
+`CIRISHolon/Whole.lean`; one copy's third of the read is in
+`CIRISHolon/ThirdShare.lean`.
+
 The read of `CIRISHolon.Read` is a member of what the steps call a read: taken
 at every site it has reach zero (`siteRead_reach`) and step 5 holds for it with
 the along-axis part as the count (`no_change_no_matter_read`). The step order of

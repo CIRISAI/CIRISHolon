@@ -1,0 +1,160 @@
+THIRD-JOIN-1 gates and plants (stake conformance/unify/THIRD_JOIN1_STAKE.md, frozen at 13a8fe73; instrument d8cf0c26, adbde255)
+line T: engine/crates/holon-unify/examples/third_top.rs gates, then --plant P-M1, P-M2, P-T (a plant convicts when its gate prints RED)
+
+THIRD-JOIN-1 line T gates; y_H = 0.5773502691896258; masses engine holon-unify predict, Point::new (Delta_b = 0)
+G-PIN-M row 1: engine "49.0 0.569553 172.726 1.4983e16 0.11965" banked "49.0 0.569553 172.726 1.4983e16 0.11965": equal
+G-PIN-M row 2: engine "50.0 0.600649 174.787 1.4938e16 0.11959" banked "50.0 0.600649 174.787 1.4938e16 0.11959": equal
+G-PIN-M row 3: engine "1000 0 48.926 0.56735 4.904 0.11965" banked "1000 0 48.926 0.56735 4.904 0.11965": equal
+G-PIN-M: GREEN
+G-MONO-T m_S = 833: y_u(40) = 0.371933, y_u(57) = 0.943382, 35 points; no Err, strictly increasing: ok
+G-MONO-T m_S = 1000: y_u(40) = 0.371770, y_u(57) = 0.935164, 35 points; no Err, strictly increasing: ok
+G-MONO-T m_S = 2764: y_u(40) = 0.371176, y_u(57) = 0.895763, 35 points; no Err, strictly increasing: ok
+G-MONO-T: GREEN
+LINE T GATES GREEN
+== plant (convicts when its gate is RED): P-M1
+THIRD-JOIN-1 line T gates; y_H = 0.5773502691896258; masses engine holon-unify predict, Point::new (Delta_b = 0)
+G-PIN-M row 1: engine "49.0 0.569553 172.726 1.4983e16 0.11965" banked "49.0 0.569553 172.726 1.4983e16 0.11965": equal
+G-PIN-M row 2: engine "50.5 0.617246 175.791 1.4913e16 0.11956" banked "50.0 0.600649 174.787 1.4938e16 0.11959": DIFFERS
+G-PIN-M row 3: engine "1000 0 48.926 0.56735 4.904 0.11965" banked "1000 0 48.926 0.56735 4.904 0.11965": equal
+G-PIN-M under P-M1: RED
+G-MONO-T m_S = 833: y_u(40) = 0.371933, y_u(57) = 0.943382, 35 points; no Err, strictly increasing: ok
+G-MONO-T m_S = 1000: y_u(40) = 0.371770, y_u(57) = 0.935164, 35 points; no Err, strictly increasing: ok
+G-MONO-T m_S = 2764: y_u(40) = 0.371176, y_u(57) = 0.895763, 35 points; no Err, strictly increasing: ok
+G-MONO-T: GREEN
+== plant (convicts when its gate is RED): P-M2
+THIRD-JOIN-1 line T gates; y_H = 0.5773502691896258; masses engine holon-unify predict, Point::new (Delta_b = 0)
+G-PIN-M row 1: engine "49.0 0.569553 172.726 1.4983e16 0.11965" banked "49.0 0.569553 172.726 1.4983e16 0.11965": equal
+G-PIN-M row 2: engine "50.0 0.600649 174.787 1.4938e16 0.11959" banked "50.0 0.600649 174.787 1.4938e16 0.11959": equal
+G-PIN-M row 3: engine "1000 0 49.069 0.57161 4.900 0.11964" banked "1000 0 48.926 0.56735 4.904 0.11965": DIFFERS
+G-PIN-M under P-M2: RED
+G-MONO-T m_S = 833: y_u(40) = 0.371933, y_u(57) = 0.943382, 35 points; no Err, strictly increasing: ok
+G-MONO-T m_S = 1000: y_u(40) = 0.371770, y_u(57) = 0.935164, 35 points; no Err, strictly increasing: ok
+G-MONO-T m_S = 2764: y_u(40) = 0.371176, y_u(57) = 0.895763, 35 points; no Err, strictly increasing: ok
+G-MONO-T: GREEN
+== plant (convicts when its gate is RED): P-T
+THIRD-JOIN-1 line T gates; y_H = 0.5773502691896258; masses engine holon-unify predict, Point::new (Delta_b = 0)
+G-PIN-M row 1: engine "49.0 0.569553 172.726 1.4983e16 0.11965" banked "49.0 0.569553 172.726 1.4983e16 0.11965": equal
+G-PIN-M row 2: engine "50.0 0.600649 174.787 1.4938e16 0.11959" banked "50.0 0.600649 174.787 1.4938e16 0.11959": equal
+G-PIN-M row 3: engine "1000 0 48.926 0.56735 4.904 0.11965" banked "1000 0 48.926 0.56735 4.904 0.11965": equal
+G-PIN-M: GREEN
+G-MONO-T m_S = 833: y_u(40) = 0.371933, y_u(57) = -0.943382, 35 points; no Err, not increasing at tan beta 57.0: RED
+G-MONO-T m_S = 1000: y_u(40) = 0.371770, y_u(57) = -0.935164, 35 points; no Err, not increasing at tan beta 57.0: RED
+G-MONO-T m_S = 2764: y_u(40) = 0.371176, y_u(57) = -0.895763, 35 points; no Err, not increasing at tan beta 57.0: RED
+G-MONO-T under P-T: RED
+P-M1: G-PIN-M RED (row 2 0.617246, 175.791 against 0.600649, 174.787): convicts
+P-M2: G-PIN-M RED (the root at 49.069, past 49.0): convicts
+P-T: G-MONO-T RED (the last step falls at each window point): convicts
+LINE T: G-PIN-M GREEN, G-MONO-T GREEN, P-M1, P-M2, P-T convict
+
+line J: engine/kernel/third_join1.mjs gates (lane W, kernel 488faa8a; referee lanew_ref)
+THIRD-JOIN-1 line J gates; kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; LANE W LETTER: (a), certified with the device (kernel 488faa8a, sxw PTX 270ec233), S1X_RESULTS.md "Lane W's outcome".; y_H = 0.5773502691896258; c 0.00483, d 0.00892, eta 6.1e-10, g* 228.75, h = 1.66 sqrt(g*), sin^2 beta 0.9996, v 174; N_meas = 1.026028300e61
+G-PIN-J (i) y = 0.600649: stopped at pass 7 on the referee's platform roots: K = 2.3752  n* = 2.23475e4  r = 1.4547 against 2.3752, 2.23475e4, 1.4547: equal
+G-PIN-J (ii) y = 0.600649 pass 1 K = 2.8641865924810377: kernel n' 2.415664687e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.600649 pass 2 K = 2.4693798167809065: kernel n' 2.280299558e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.600649 pass 3 K = 2.3991948490968995: kernel n' 2.246893040e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.600649 pass 4 K = 2.3815558373984138: kernel n' 2.237999119e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.600649 pass 5 K = 2.3768376836974210: kernel n' 2.235585506e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.600649 pass 6 K = 2.3755556653308250: kernel n' 2.234927140e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.600649 pass 7 K = 2.3752058462907004: kernel n' 2.234747312e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (i) y = 0.671921: stopped at pass 4 on the referee's platform roots: K = 2.8870  n* = 3.30191e4  r = 0.9845 against 2.8870, 3.30191e4, 0.9845: equal
+G-PIN-J (ii) y = 0.671921 pass 1 K = 2.8641865924810377: kernel n' 3.295188149e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.671921 pass 2 K = 2.8840957683769735: kernel n' 3.301074261e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.671921 pass 3 K = 2.8866705130846855: kernel n' 3.301818621e4, referee (kernel mode) bit for bit: equal
+G-PIN-J (ii) y = 0.671921 pass 4 K = 2.8869959527378515: kernel n' 3.301912435e4, referee (kernel mode) bit for bit: equal
+G-PIN-J: GREEN
+G-PIN-J under P-G (g* = 106.75) (i) y = 0.600649: stopped at pass 4 on the referee's platform roots: K = 3.4621  n* = 3.24368e4  r = 1.4671 against 2.3752, 2.23475e4, 1.4547: DIFFER
+G-PIN-J under P-G (g* = 106.75) (i) y = 0.671921: stopped at pass 4 on the referee's platform roots: K = 3.9467  n* = 4.21538e4  r = 1.1289 against 2.8870, 3.30191e4, 0.9845: DIFFER
+P-G: G-PIN-J red: convicts
+G-PIN-A a = 1: K = 2.8641865924810377; (i) platform n* = 1.68561e4  r = 1.92861 against 1.68561e4, 1.92861: equal; (ii) kernel and kernel-mode referee bit for bit: equal
+G-PIN-A a = 2: K = 2.8641865924810377; (i) platform n* = 5.69518e4  r = 0.57081 against 5.69518e4, 0.57081: equal; (ii) kernel and kernel-mode referee bit for bit: equal
+P-A: r from n'/a at a = 2: r = 1.14163 against 0.57081 (factor 2.00002): convicts
+G-PIN-A: GREEN
+read loop a = 1: stopped after 13 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 2.144837585e4  kappa = 4.705749e-2  r = 1.51567979126  T* = 1.663738e16 GeV  lightest 1.8197574 meV  residual 5.68e-6
+  pass 2: m = 1.819757363 meV  K = 2.326841358  n' = 1.957489957e4  kappa = 4.495534e-2  r = 1.66074261078  T* = 1.741536e16 GeV  lightest 1.7384654 meV  residual 5.97e-6
+  pass 3: m = 1.738465398 meV  K = 2.222897002  n' = 1.902768590e4  kappa = 4.432253e-2  r = 1.70850359853  T* = 1.766401e16 GeV  lightest 1.7139939 meV  residual 9.31e-6
+  pass 4: m = 1.713993878 meV  K = 2.191606378  n' = 1.884941345e4  kappa = 4.411441e-2  r = 1.72466214465  T* = 1.774734e16 GeV  lightest 1.7059457 meV  residual 9.91e-6
+  pass 5: m = 1.705945686 meV  K = 2.181315518  n' = 1.878937613e4  kappa = 4.404410e-2  r = 1.73017292345  T* = 1.777567e16 GeV  lightest 1.7032267 meV  residual 1.00e-5
+  pass 6: m = 1.703226713 meV  K = 2.177838891  n' = 1.876893468e4  kappa = 4.402013e-2  r = 1.73205727327  T* = 1.778535e16 GeV  lightest 1.7023000 meV  residual 1.01e-5
+  pass 7: m = 1.702299969 meV  K = 2.176653905  n' = 1.876194899e4  kappa = 4.401194e-2  r = 1.73270217521  T* = 1.778866e16 GeV  lightest 1.7019831 meV  residual 1.01e-5
+  pass 8: m = 1.701983146 meV  K = 2.176248798  n' = 1.875955856e4  kappa = 4.400914e-2  r = 1.73292296439  T* = 1.778979e16 GeV  lightest 1.7018747 meV  residual 1.01e-5
+  pass 9: m = 1.701874719 meV  K = 2.176110157  n' = 1.875874041e4  kappa = 4.400818e-2  r = 1.73299854389  T* = 1.779018e16 GeV  lightest 1.7018376 meV  residual 1.01e-5
+  pass 10: m = 1.701837607 meV  K = 2.176062704  n' = 1.875846027e4  kappa = 4.400785e-2  r = 1.73302442529  T* = 1.779031e16 GeV  lightest 1.7018249 meV  residual 1.01e-5
+  pass 11: m = 1.701824900 meV  K = 2.176046455  n' = 1.875836430e4  kappa = 4.400774e-2  r = 1.73303329097  T* = 1.779036e16 GeV  lightest 1.7018205 meV  residual 1.01e-5
+  pass 12: m = 1.701820547 meV  K = 2.176040889  n' = 1.875833151e4  kappa = 4.400770e-2  r = 1.73303632080  T* = 1.779038e16 GeV  lightest 1.7018191 meV  residual 1.01e-5
+  pass 13: m = 1.701819059 meV  K = 2.176038987  n' = 1.875832023e4  kappa = 4.400769e-2  r = 1.73303736286  T* = 1.779038e16 GeV  lightest 1.7018185 meV  residual 1.01e-5
+  further pass: K = 2.176038333  n' = 1.875831637e4  r = 1.73303771930  |r_next / r - 1| = 2.057e-7
+read loop a = 1.08333: stopped after 11 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 2.469048124e4  kappa = 5.048895e-2  r = 1.31665598220  T* = 1.550663e16 GeV  lightest 1.9524551 meV  residual 7.04e-6
+  pass 2: m = 1.952455108 meV  K = 2.496515957  n' = 2.341552703e4  kappa = 4.916811e-2  r = 1.38834670611  T* = 1.592320e16 GeV  lightest 1.9013771 meV  residual 5.68e-6
+  pass 3: m = 1.901377053 meV  K = 2.431204760  n' = 2.310702292e4  kappa = 4.884314e-2  r = 1.40688265809  T* = 1.602914e16 GeV  lightest 1.8888100 meV  residual 3.63e-6
+  pass 4: m = 1.888810017 meV  K = 2.415135860  n' = 2.302688649e4  kappa = 4.875837e-2  r = 1.41177878474  T* = 1.605701e16 GeV  lightest 1.8855319 meV  residual 2.95e-6
+  pass 5: m = 1.885531924 meV  K = 2.410944310  n' = 2.300570259e4  kappa = 4.873594e-2  r = 1.41307876563  T* = 1.606440e16 GeV  lightest 1.8846644 meV  residual 2.75e-6
+  pass 6: m = 1.884664414 meV  K = 2.409835065  n' = 2.300007701e4  kappa = 4.872998e-2  r = 1.41342439055  T* = 1.606636e16 GeV  lightest 1.8844340 meV  residual 2.70e-6
+  pass 7: m = 1.884433971 meV  K = 2.409540408  n' = 2.299858134e4  kappa = 4.872839e-2  r = 1.41351630949  T* = 1.606689e16 GeV  lightest 1.8843727 meV  residual 2.69e-6
+  pass 8: m = 1.884372699 meV  K = 2.409462062  n' = 2.299818348e4  kappa = 4.872797e-2  r = 1.41354076325  T* = 1.606702e16 GeV  lightest 1.8843564 meV  residual 2.69e-6
+  pass 9: m = 1.884356399 meV  K = 2.409441221  n' = 2.299807761e4  kappa = 4.872786e-2  r = 1.41354727032  T* = 1.606706e16 GeV  lightest 1.8843521 meV  residual 2.68e-6
+  pass 10: m = 1.884352062 meV  K = 2.409435675  n' = 2.299804950e4  kappa = 4.872783e-2  r = 1.41354899810  T* = 1.606707e16 GeV  lightest 1.8843509 meV  residual 2.68e-6
+  pass 11: m = 1.884350911 meV  K = 2.409434203  n' = 2.299804202e4  kappa = 4.872782e-2  r = 1.41354945793  T* = 1.606707e16 GeV  lightest 1.8843506 meV  residual 2.68e-6
+  further pass: K = 2.409433811  n' = 2.299803999e4  r = 1.41354958212  |r_next / r - 1| = 8.785e-8
+read loop a = 1.23667: stopped after 7 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 3.108238646e4  kappa = 5.664854e-2  r = 1.04589362436  T* = 1.382054e16 GeV  lightest 2.1906523 meV  residual 4.81e-6
+  pass 2: m = 2.190652329 meV  K = 2.801087960  n' = 3.087536221e4  kappa = 5.645957e-2  r = 1.05290650859  T* = 1.386680e16 GeV  lightest 2.1833447 meV  residual 4.59e-6
+  pass 3: m = 2.183344720 meV  K = 2.791744051  n' = 3.084266741e4  kappa = 5.642967e-2  r = 1.05402264297  T* = 1.387415e16 GeV  lightest 2.1821884 meV  residual 4.55e-6
+  pass 4: m = 2.182188411 meV  K = 2.790265531  n' = 3.083744472e4  kappa = 5.642489e-2  r = 1.05420115459  T* = 1.387532e16 GeV  lightest 2.1820036 meV  residual 4.54e-6
+  pass 5: m = 2.182003645 meV  K = 2.790029279  n' = 3.083660900e4  kappa = 5.642413e-2  r = 1.05422972480  T* = 1.387551e16 GeV  lightest 2.1819741 meV  residual 4.54e-6
+  pass 6: m = 2.181974078 meV  K = 2.789991473  n' = 3.083647506e4  kappa = 5.642401e-2  r = 1.05423430395  T* = 1.387554e16 GeV  lightest 2.1819693 meV  residual 4.54e-6
+  pass 7: m = 2.181969339 meV  K = 2.789985413  n' = 3.083645374e4  kappa = 5.642399e-2  r = 1.05423503290  T* = 1.387554e16 GeV  lightest 2.1819686 meV  residual 4.54e-6
+  further pass: K = 2.789984449  n' = 3.083645034e4  r = 1.05423514915  |r_next / r - 1| = 1.103e-7
+read loop a = 2: stopped after 6 passes
+  pass 1: m = 2.240000000 meV  K = 2.864186592  n' = 6.962100871e4  kappa = 8.478162e-2  r = 0.466940517336  T* = 9.234472e15 GeV  lightest 3.2785849 meV  residual 3.15e-7
+  pass 2: m = 3.278584908 meV  K = 4.192178096  n' = 7.056695337e4  kappa = 8.535564e-2  r = 0.460681215104  T* = 9.172369e15 GeV  lightest 3.3007829 meV  residual 2.01e-6
+  pass 3: m = 3.300782922 meV  K = 4.220561692  n' = 7.048827905e4  kappa = 8.530805e-2  r = 0.461195396773  T* = 9.177487e15 GeV  lightest 3.2989424 meV  residual 1.79e-6
+  pass 4: m = 3.298942405 meV  K = 4.218208307  n' = 7.049488724e4  kappa = 8.531205e-2  r = 0.461152164342  T* = 9.177057e15 GeV  lightest 3.2990970 meV  residual 1.81e-6
+  pass 5: m = 3.299097038 meV  K = 4.218406028  n' = 7.049433269e4  kappa = 8.531171e-2  r = 0.461155791996  T* = 9.177093e15 GeV  lightest 3.2990841 meV  residual 1.81e-6
+  pass 6: m = 3.299084062 meV  K = 4.218389436  n' = 7.049437903e4  kappa = 8.531174e-2  r = 0.461155488876  T* = 9.177090e15 GeV  lightest 3.2990851 meV  residual 1.81e-6
+  further pass: K = 4.218390822  n' = 7.049437526e4  r = 0.461155513504  |r_next / r - 1| = 5.341e-8
+G-KREF a = 1 K = 2.1760389872781456: 1 root(s); kernel and kernel-mode referee (roots, nmax, kstar, amax, imax, A and FSCAN digests): equal; beside: kernel against platform mode, largest root relative 8.62e-12, root counts 1/1
+G-KREF a = 1.08333 K = 2.4094342026167714: 1 root(s); kernel and kernel-mode referee (roots, nmax, kstar, amax, imax, A and FSCAN digests): equal; beside: kernel against platform mode, largest root relative 0.00e0, root counts 1/1
+P-K: the kernel's largest root at a = 1.08333 with its last bit flipped (40d67582b0611598 -> 40d67582b0611599): one bit differs, convicts
+G-KREF a = 1.23667 K = 2.7899854133115660: 1 root(s); kernel and kernel-mode referee (roots, nmax, kstar, amax, imax, A and FSCAN digests): equal; beside: kernel against platform mode, largest root relative 2.01e-11, root counts 1/1
+G-KREF a = 2 K = 4.2183894359278611: 1 root(s); kernel and kernel-mode referee (roots, nmax, kstar, amax, imax, A and FSCAN digests): equal; beside: kernel against platform mode, largest root relative 3.83e-12, root counts 1/1
+G-KREF: GREEN
+G-ARITH a = 1 washout_k: host 2.1760389872781456, referee 2.1760389872781456; at 12 figures equal
+G-ARITH a = 1 r: host 1.7330373628628084, referee 1.7330373628628084; at 12 figures equal
+G-ARITH a = 1 lightest_mev: host 1.7018185473122907, referee 1.7018185473122907; at 12 figures equal
+G-ARITH a = 1 t_star_gev: host 17790380794600794, referee 17790380794600794; at 12 figures equal
+G-ARITH a = 1.08333 washout_k: host 2.4094342026167714, referee 2.4094342026167714; at 12 figures equal
+G-ARITH a = 1.08333 r: host 1.4135494579329706, referee 1.4135494579329706; at 12 figures equal
+G-ARITH a = 1.08333 lightest_mev: host 1.8843506041724882, referee 1.8843506041724882; at 12 figures equal
+G-ARITH a = 1.08333 t_star_gev: host 16067073682020916, referee 16067073682020916; at 12 figures equal
+P-H: the host's joining constant with v = 246 at a = 1.08333: r 0.353807938519 against 1.41354945793 (ratio 0.25029753, (174/246)^4 = 0.25029753); differs in r, lightest_mev: convicts
+G-ARITH a = 1.23667 washout_k: host 2.7899854133115660, referee 2.7899854133115660; at 12 figures equal
+G-ARITH a = 1.23667 r: host 1.0542350329007810, referee 1.0542350329007810; at 12 figures equal
+G-ARITH a = 1.23667 lightest_mev: host 2.1819685845884265, referee 2.1819685845884265; at 12 figures equal
+G-ARITH a = 1.23667 t_star_gev: host 13875543494917370, referee 13875543494917370; at 12 figures equal
+G-ARITH a = 2 washout_k: host 4.2183894359278611, referee 4.2183894359278611; at 12 figures equal
+G-ARITH a = 2 r: host 0.46115548887605040, referee 0.46115548887605040; at 12 figures equal
+G-ARITH a = 2 lightest_mev: host 3.2990851457753849, referee 3.2990851457753849; at 12 figures equal
+G-ARITH a = 2 t_star_gev: host 9177089605816832.0, referee 9177089605816832.0; at 12 figures equal
+G-ARITH: GREEN
+G-RES a = 1: |direct / n' - 1| at the last pass 1.009e-5, worst over 14 roots 1.009e-5 (bar 1e-4): ok
+G-RES a = 1.08333: |direct / n' - 1| at the last pass 2.685e-6, worst over 12 roots 7.038e-6 (bar 1e-4): ok
+G-RES a = 1.23667: |direct / n' - 1| at the last pass 4.540e-6, worst over 8 roots 4.809e-6 (bar 1e-4): ok
+G-RES a = 2: |direct / n' - 1| at the last pass 1.807e-6, worst over 7 roots 2.009e-6 (bar 1e-4): ok
+P-R: the root at a = 1.08333 replaced by 1.01 n': |direct / n' - 1| = 9.9036e-3: above 1e-4, convicts
+G-RES: GREEN
+G-CONV a = 1: stopped at pass 13 (of at most 60); further pass |r_next / r - 1| = 2.057e-7 (bar 1e-6): ok
+G-CONV a = 1.08333: stopped at pass 11 (of at most 60); further pass |r_next / r - 1| = 8.785e-8 (bar 1e-6): ok
+G-CONV a = 1.23667: stopped at pass 7 (of at most 60); further pass |r_next / r - 1| = 1.103e-7 (bar 1e-6): ok
+G-CONV a = 2: stopped at pass 6 (of at most 60); further pass |r_next / r - 1| = 5.341e-8 (bar 1e-6): ok
+P-C: the stop at 1e-1 at a = 1.08333: stopped at pass 2, r = 1.38834670611; further pass |r_next / r - 1| = 1.335e-2: above 1e-6, convicts
+G-CONV: GREEN
+G-MONO-J: r_c = 1.733037363 (a = 1, q = 0.342550), 1.413549458 (a = 1.08333, q = 0.266097), 1.054235033 (a = 1.23667, q = 0.160277), 0.4611554889 (a = 2, q = 0.0840801): strictly decreasing, q < 1 at each: true: GREEN
+P-J: r_c at a = 1 and a = 2 exchanged: 0.46115549, 1.4135495, 1.0542350, 1.7330374: the order rises, convicts
+G-EDGE-J a = 1.08333: |r_c - 1| = 4.1355e-1, e_J = 2e-4 / (1 - q) = 2.7252e-4 (q = 0.266097): above, ok
+P-E at a = 1.08333: r_c replaced by 1 + e_J / 2 = 1.000136258: |r_c - 1| = 1.3626e-4: inside its margin, convicts
+G-EDGE-J a = 1.23667: |r_c - 1| = 5.4235e-2, e_J = 2e-4 / (1 - q) = 2.3817e-4 (q = 0.160277): above, ok
+P-E at a = 1.23667: r_c replaced by 1 + e_J / 2 = 1.000119087: |r_c - 1| = 1.1909e-4: inside its margin, convicts
+G-EDGE-J: GREEN
+LINE J GATES GREEN (every gate green, every plant convicts)

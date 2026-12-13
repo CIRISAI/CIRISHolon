@@ -4,6 +4,8 @@
 //! carries (none, PW9A, PW9B, QFROZEN, SWAPB, NOE, LEFTE0, MIRORD, NOEPAIR). Usage: `check_h5e_ref [n_sigma n_point]`.
 
 use holon_kernel_ref::beat2::{scripts, Beat2, Trig};
+#[allow(unused_imports)]
+use holon_kernel_ref::beat2::scripts as _s;
 use holon_kernel_ref::h5e::H5e;
 use holon_unify::hand5e::{Elec, PlantE};
 
@@ -33,8 +35,9 @@ fn main() {
         sp.push((z, p, l));
     }
     let b = Beat2::new(Trig::Kernel);
-    let mut pts = scripts::point_points(&b, 0x4835_2028, np);
-    pts.extend(scripts::special_points());
+    // amendment 2 section 5: as lane L2's L2G2(b) (SPEC_L2.md section 9), the tolerance comparison is on points drawn inside
+    // F; the special points of the point script (section 8) are bit pins only (H5E-G1(a))
+    let pts = scripts::point_points(&b, 0x4835_2028, np);
     let mut ok = true;
     let cases: Vec<(f64, i32)> = vec![(0.0, 0), (0.25, 0), (1.0, 0), (1.0, 0x01), (1.0, 0x02), (1.0, 0x04), (1.0, 0x08), (1.0, 0x10), (1.0, 0x20), (1.0, 0x40), (1.0, 0x80)];
     for (lam, pl) in cases {

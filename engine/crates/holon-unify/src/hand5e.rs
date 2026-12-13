@@ -753,3 +753,173 @@ pub fn route_r_g(l: [f64; 3]) -> [f64; 3] {
     }
     g
 }
+
+// ---- amendment 2: the arithmetic bar of H5E-G2(b) -------------------------------------------------------------------------
+//
+// Route R's Sigma on a list at (Z, p, l), evaluated a second time on absolute values (every entry |x|, every sum a sum of
+// absolute values, every product of absolute values): the forward-error bound of the expression (Higham, Accuracy and
+// Stability, section 3.1), with the photon's phase w carried apart because its rounding is amplified by 1 / sin(w_B / 2).
+
+type R2 = [[f64; 2]; 2];
+
+fn rmul(a: &R2, b: &R2) -> R2 {
+    let mut r = [[0.0; 2]; 2];
+    for i in 0..2 {
+        for j in 0..2 {
+            r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j];
+        }
+    }
+    r
+}
+fn radd(a: &R2, b: &R2) -> R2 {
+    [[a[0][0] + b[0][0], a[0][1] + b[0][1]], [a[1][0] + b[1][0], a[1][1] + b[1][1]]]
+}
+fn rsc(a: &R2, s: f64) -> R2 {
+    [[a[0][0] * s, a[0][1] * s], [a[1][0] * s, a[1][1] * s]]
+}
+const RID: R2 = [[1.0, 0.0], [0.0, 1.0]];
+
+/// `|X_s(c)|` on absolute values, order 0, 1, 2.
+fn habs(s: &Sub, c: f64, ord: u8) -> R2 {
+    let (cs, sn) = ((s.alpha * c).cos().abs(), (s.alpha * c).sin().abs());
+    let x = if s.axis == 2 { [[cs + sn, 0.0], [0.0, cs + sn]] } else { [[cs, sn], [sn, cs]] };
+    match ord {
+        0 => x,
+        1 => {
+            let p = if s.axis == 2 { x } else { [[x[1][0], x[1][1]], [x[0][0], x[0][1]]] };
+            rsc(&p, s.alpha)
+        }
+        _ => rsc(&x, s.alpha * s.alpha),
+    }
+}
+
+/// What the bar is built from, at one point: `S` (the absolute evaluation of every term), `S_w` (each term's absolute value
+/// times the bound on its logarithmic derivative in w) and `dw` (the bound on the photon phase's rounding).
+pub struct AbsBound {
+    pub s: R2,
+    pub sw: R2,
+    pub dw: f64,
+}
+
+/// The absolute evaluation of `lorentz3::sigma_total_band(list, z, p, l)` (closing inside, not wrapped, N frames).
+pub fn route_r_abs(list: &[Sub], z: f64, p: [f64; 3], l: [f64; 3]) -> AbsBound {
+    let u = f64::EPSILON / 2.0;
+    let n = list.len();
+    let bl = frame_blocks(list);
+    let nb = bl.len() as f64;
+    let w = photon_w_band(list, l);
+    // the photon: s = (1/2) Re tr U(l/2), rounded along the chain's 3 n + 2 levels (two products and a sum a matrix product)
+    let half = [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]];
+    let mut ua = RID;
+    for s in list {
+        ua = rmul(&ua, &habs(s, half[s.axis], 0));
+    }
+    let ds = ((3 * n + 2) as f64) * u * 0.5 * (ua[0][0] + ua[1][1]);
+    let x = (nb * w / 2.0).sin(); // sin(w_B / 2)
+    let dw = (2.0 / nb) * ds / x.abs().max(1e-300);
+    let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+    let kl = add3(k, l);
+    let nl = neg3(l);
+    // chains on absolute values
+    let chains = |q: [f64; 3], kq: [f64; 3], kk: [f64; 3]| -> (Vec<[R2; 3]>, Vec<R2>) {
+        let mut pre = vec![RID; n + 1];
+        for t in 0..n {
+            pre[t + 1] = rmul(&pre[t], &habs(&list[t], kq[list[t].axis], 0));
+        }
+        let mut suf = vec![RID; n + 1];
+        for t in (0..n).rev() {
+            suf[t] = rmul(&habs(&list[t], kk[list[t].axis], 0), &suf[t + 1]);
+        }
+        let mut sp = vec![[[[0.0; 2]; 2]; 3]; bl.len()];
+        let mut ph = vec![[[0.0; 2]; 2]; bl.len()];
+        for (b, &(s0, e0)) in bl.iter().enumerate() {
+            for t in s0..e0 {
+                let a = list[t].axis;
+                let tt = rmul(&rmul(&pre[t], &habs(&list[t], kk[a] + 0.5 * q[a], 1)), &suf[t + 1]);
+                sp[b][a] = radd(&sp[b][a], &tt);
+            }
+            ph[b] = rmul(&pre[s0], &suf[s0]);
+        }
+        (sp, ph)
+    };
+    let (so, po) = chains(l, kl, k);
+    let (si, pi) = chains(nl, k, p);
+    // the band at k: projectors (1 +- n.sigma)/2 with n = v/|v| conditioned by |v|_abs / |v|
+    let um = walk_matrix(list, k);
+    let (v, sv) = vs_of(um);
+    let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let mut uk = RID;
+    for s in list {
+        uk = rmul(&uk, &habs(s, k[s.axis], 0));
+    }
+    let vabs = 0.5 * (uk[0][1] + uk[1][0] + uk[0][0] + uk[1][1]);
+    let cn = 1.0 + vabs / vn.max(1e-300);
+    let pa: R2 = [[0.5 * (1.0 + cn), 0.5 * cn * 2f64.sqrt()], [0.5 * cn * 2f64.sqrt(), 0.5 * (1.0 + cn)]];
+    let om = vn.atan2(sv);
+    let sh = (w / 2.0).sin().abs();
+    let mut s = [[0.0; 2]; 2];
+    let mut sw = [[0.0; 2]; 2];
+    for bo in 0..bl.len() {
+        for bi in 0..bl.len() {
+            let d = bi as f64 - bo as f64;
+            // |c| and its conditioning: a reciprocal of a difference of two unit-size numbers is conditioned by (2 + |Z|) / |den|
+            let ea = C::exp_i(nb * w).scale(z) - C::exp_i(-om);
+            let eb = C::exp_i(om) - C::exp_i(-nb * w).scale(z);
+            let (da, db) = (ea.norm2().sqrt(), eb.norm2().sqrt());
+            let cu = 0.25 / sh * ((if d >= 1.0 { 1.0 } else { 0.0 }) + (1.0 + z) / (da * da));
+            let cl = 0.25 / sh * ((1.0 + z) / (db * db)) * (if d >= 1.0 { z.max(1.0) } else { 1.0 });
+            let su = 0.25 / sh * ((if d >= 1.0 { 1.0 } else { 0.0 }) + 1.0 / da) * (d.abs() + 1.0 / (2.0 * sh) + nb * z / da + nb);
+            let sl = 0.25 / sh * (1.0 / db) * (d.abs() + 1.0 / (2.0 * sh) + nb * z / db + nb);
+            let terms = |c: f64, sens: f64, s: &mut R2, sw: &mut R2| {
+                let mut add = |x: R2| {
+                    *s = radd(s, &rsc(&x, c));
+                    *sw = radd(sw, &rsc(&x, sens));
+                };
+                add(rmul(&rmul(&po[bo], &pa), &pi[bi]));
+                for a in 0..3 {
+                    add(rmul(&rmul(&so[bo][a], &pa), &si[bi][a]));
+                }
+            };
+            terms(cu, su, &mut s, &mut sw);
+            terms(cl, sl, &mut s, &mut sw);
+        }
+    }
+    // the contact: own terms and the pairs of each run, times D(0) = 1/(4 sh), whose logarithmic derivative is 1/(2 tan(w/2))
+    let mut ct = rsc(&rmul(&RID, &RID), 0.5 * nb + 0.5 * list.iter().map(|s| s.alpha * s.alpha).sum::<f64>());
+    let mut up = RID;
+    for s in list {
+        up = rmul(&up, &habs(s, p[s.axis], 0));
+    }
+    ct = rsc(&ct, up[0][0].max(up[0][1]).max(1.0));
+    let pl = add3(p, l);
+    for &(b0, b1) in &bl {
+        for s0 in b0..b1 {
+            for s1 in s0 + 1..b1 {
+                if list[s0].axis != list[s1].axis {
+                    continue;
+                }
+                let a = list[s0].axis;
+                let mut m = RID;
+                for t in 0..n {
+                    let x = if t == s0 || t == s1 {
+                        habs(&list[t], p[a] + 0.5 * l[a], 1)
+                    } else if t > s0 && t < s1 {
+                        habs(&list[t], pl[list[t].axis], 0)
+                    } else {
+                        habs(&list[t], p[list[t].axis], 0)
+                    };
+                    m = rmul(&m, &x);
+                }
+                ct = radd(&ct, &m);
+            }
+        }
+    }
+    let d0 = 0.25 / sh;
+    s = radd(&s, &rsc(&ct, d0));
+    sw = radd(&sw, &rsc(&ct, d0 / (2.0 * sh)));
+    AbsBound { s, sw, dw }
+}
+
+/// The rounding count of amendment 2 (H5E-G2(b)): the longest chain of rounded operations in one code's evaluation of one
+/// entry of Sigma, outside the photon's phase (carried by `dw`). Counted in `SPEC_HAND5_ELECTRON_AMEND2.md` section 3.
+pub const G2B_ROUNDINGS: f64 = 218.0;

@@ -33,7 +33,14 @@ its review and amendment 1 (85909b69). Records in `conformance/unify/hand5_runs/
 
 Departures: one build of kernel_h5e.wasm (1 s) and one translation were run outside the scheduler.
 
+## Amendment 2 (152d4d98), the gates read under it (`ELECTRON_amend2_gates.txt`): all green, every plant caught
+
+G6: scalar minus-sign residual 0.9456 of 3q (1.418e-2 at q = 5e-3, 1.417e-3 at 5e-4), plus sign >= 1.996 |V|, links
+1.3e-13; P-W8 caught (5.998 at both q). G2(b): 9.48e-4 of its arithmetic bar (n = 218); MIRORD 3.95e8 of it. G1(d):
+lambda = 0 at 0.194 of its bar on points inside F (as L2G2(b)), all plants <= 1.9e-2. G2(a), G3, G4, G5, G7w as before.
+Departures: `target-h5e` (537 MB) kept as the build dir; one `g2at` read (seconds) run outside the scheduler.
+
 ## Next
 
-The lead's word on G6's scalar line, G2(b)'s and G1(d)'s bars near cancellation, MIRORD's gate. Meanwhile: nvcc the
-device fork, gate the device's bits against the pins, speed read at level 2 (no staked value).
+The device's bit gate (queued, the card at 77-78 C waiting for 75), the speed read at level 2, then G-W1's electron
+clause at lambda = 0, level 3 (P-W9b's expected number from its channel 7 first), then P-W9a and P-W9b.

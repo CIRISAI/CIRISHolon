@@ -1,0 +1,40 @@
+The documentation pass of 2026-12-13: comments and blank lines only, in the 15 hand-written fragments of src/.
+Base: origin/main at 8f2bb690. The seven generated fragments (61, 62, 91, 96, 98, a1, b1) are untouched.
+Every build and run below went through the machine's scheduler.
+
+1. The built kernel is the same kernel.
+   build.sh over the documented src/:  size_bytes=134712  imports=0
+   sha256 519ce282d92284b09029eef66242a64e589989935d1da9c06c450eaebd432d3d
+   This is the digest of the tracked kernel_read.wasm, which is what main's src/ builds.
+
+2. No token of code moved.
+   For each of the 22 fragments, docproof/strip.mjs (every comment and blank line removed) prints the same text for
+   the fragment as it was on main and as it is here: 22 of 22 identical.
+
+3. Every plant still plants.
+   docproof/plantcheck.mjs, the static check (each plant's old string occurs as often as before, and first in code):
+   43 plant edits checked, 0 broken.
+   The plant scripts themselves, run on the documented tree:
+     plants1r.mjs   8 of 8 turned their named gate red
+     plants2.mjs    S2 plants: 9/9
+     plants3p.mjs   plants3p: 7 of 7
+     plants3n.mjs   S3 plants: 8/8
+     plants4.mjs    S4 plants: 15/15
+     plantsl1.mjs   L1 plants: 7/7 caught
+     plants_hand1.sh  P-H2, P-H3, P-H4, P-H8 caught; HAND1 PLANTS PASS
+   plants3.mjs stops at its first plant, "order_12312: EDIT FOUND NOTHING in 60_walk3.wat", on the documented tree and
+   on main's untouched src/ alike: three of its twelve patches (order_12312, s3_one_float, coarse_no_4) name code that
+   main's 60_walk3.wat and 70_acuity3.wat no longer hold. plants3p.mjs carries S1's plants on the beat. This pass
+   changes nothing in that; it is recorded here as found.
+   plants.sh (S0) needs pins.json, which the referee generates and git does not track; its patches are covered by
+   the static check above.
+
+4. What changed.
+   Comment lines in src/: 511 before, 3,441 after. Lines in src/: 6,675 before, 9,606 after.
+   Every hand-written fragment now opens with the header of WAT_STYLE.md rule H, and every function carries the
+   comment of rule F. Of the 38 Lean names cited in the headers, 36 are declared in lean/CIRISHolon on main; the other
+   two (PairLine.lean's, in d0_hand1.wat) are named there as on branch hand1/drive-amend2.
+
+To repeat: build with build.sh and compare the digest; for a fragment F,
+   diff <(node docproof/strip.mjs <main's F>) <(node docproof/strip.mjs src/F)
+and node docproof/plantcheck.mjs . <main's src>.

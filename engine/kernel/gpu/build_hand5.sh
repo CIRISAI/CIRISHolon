@@ -19,12 +19,13 @@ done
 mkdir -p "$OUT/keep" "$OUT/build"
 node "$HERE/translate_h5.mjs" "$WASM" "$OUT" --inline-max "${H5GPU_INLINE_MAX:-400}" > "$OUT/translate.log"
 FLAGS="-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
-cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$OUT/"
+cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$HERE/h5rules_host.cpp" "$OUT/"
 [ -f "$HERE/hand5_rules.cu" ] && cp "$HERE/hand5_rules.cu" "$HERE/hand5_rules.cuh" "$OUT/"
 cp "$OUT/h5dev.cuh" "$OUT/build/"
 cd "$OUT"
 if [ "$HOST" = 1 ]; then
   g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST -DH5_W499_BYTES=0x10000 -DH5_W500_BYTES=0x10000 -x c++ h5host.cpp -o h5host
+  [ -f h5rules_host.cpp ] && g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST -x c++ h5rules_host.cpp -o h5rules_host
 fi
 if [ "$DEV" = 1 ]; then
   {

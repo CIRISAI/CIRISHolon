@@ -8,11 +8,15 @@
 //   node hand5_gdrive.mjs <lam> <field> <axis_q> <q> <tol> <plants> <threads> [max_evals]
 //        [--i0 | --i0 <re_bits> <im_bits>] [--cost-only] [--amax <f64>] [--abig <f64>]
 //        [--drop-cube <p>] [--drop-shell <m>] [--rules path] [--dev-threads T] [--batch N] [--timeout s]
-//        [--plant-order]
+//        [--plant-order | --plant-order-all | --plant-rule-order] [--box-digest] [--slice s] [--checkpoint file]
+// --slice s: take the card a slice of at most s device seconds at a time, each under the GPU lock at or below 75 C
+// (the driver takes the lock itself; run it outside gpu/gpu_job.sh); --timeout then counts device seconds.
+// --checkpoint file: append each finished task; a rerun of the same line skips them.
+// --lock path and --no-temp are for the host server only (gpu/h5rules_host): another lock file, no temperature reads.
 // <threads> is printed in the line as the CPU driver's is (the gate sets it aside); the device's instances are
 // --dev-threads. --plant-order is the twin gate's plant P-DWg (SPEC_HAND5_DRIVE_AMEND4): one accepted box's eight sums added in the
 // reverse child order.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { spawn, execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +44,18 @@ const CULL_MARGIN = 1e-9;
 const bb = new BigUint64Array(1);
 const ff = new Float64Array(bb.buffer);
 const hex = (x) => { ff[0] = x; return '0x' + bb[0].toString(16).padStart(16, '0'); };
+// SPEC_HAND5_DRIVE_AMEND5 section 4: the digest of the accepted boxes (64-bit FNV-1a over the little-endian bytes of
+// each accepted box's two sums, in the order they enter the task's accumulator; the tasks' digests folded in task
+// order). It only reads values already formed.
+const FNV_OFF = 0xcbf29ce484222325n;
+const FNV_P = 0x100000001b3n;
+const M64 = (1n << 64n) - 1n;
+const foldBits = (h, b) => {
+  for (let i = 0; i < 8; i++) { h ^= b & 0xffn; h = (h * FNV_P) & M64; b >>= 8n; }
+  return h;
+};
+const foldF64 = (h, x) => { ff[0] = x; return foldBits(h, bb[0]); };
+
 const parseF64 = (s) => {
   if (/^0x[0-9a-fA-F]{16}$/.test(s)) {
     bb[0] = BigInt(s);
@@ -235,6 +251,7 @@ class Rules {
     return out;
   }
   close() { const z = Buffer.alloc(4); this.p.stdin.write(z); this.p.stdin.end(); }
+  closeWait() { if (this.dead) return Promise.resolve(); const w = new Promise((res) => this.p.once('exit', res)); this.close(); return w; }
   kill() { try { process.kill(this.p.pid, 'SIGKILL'); } catch (e) { /* gone */ } }
 }
 
@@ -260,6 +277,13 @@ const gpuTemp = () => {
   let batch = 32768;
   let timeoutS = 0;
   let plantOrder = false;
+  let boxDigest = false;
+  let sliceS = 0;
+  let lockPath = '/home/emoore/CIRISHolon/.claude/gpu.lock';
+  let useTemp = true;
+  let ckptPath = null;
+  let plantAll = false; // PLANT P-DWg of SPEC_HAND5_DRIVE_AMEND5: every box's eight sums in the reverse child order
+  let plantRule = false; // PLANT P-DWr of SPEC_HAND5_DRIVE_AMEND5: every rule's sum on the device in the reverse point order
   const isBits = (s) => typeof s === 'string' && /^0[xX][0-9a-fA-F]{16}$/.test(s);
   const pos = [];
   for (let i = 0; i < rawArgs.length; i++) {
@@ -291,8 +315,22 @@ const gpuTemp = () => {
       batch = parseIntArg(rawArgs[++i], 'batch');
     } else if (rawArgs[i] === '--timeout') {
       timeoutS = Number(rawArgs[++i]);
+    } else if (rawArgs[i] === '--lock') {
+      lockPath = rawArgs[++i];
+    } else if (rawArgs[i] === '--no-temp') {
+      useTemp = false;
+    } else if (rawArgs[i] === '--slice') {
+      sliceS = Number(rawArgs[++i]);
+    } else if (rawArgs[i] === '--checkpoint') {
+      ckptPath = rawArgs[++i];
+    } else if (rawArgs[i] === '--box-digest') {
+      boxDigest = true;
     } else if (rawArgs[i] === '--plant-order') {
       plantOrder = true;
+    } else if (rawArgs[i] === '--plant-order-all') {
+      plantAll = true;
+    } else if (rawArgs[i] === '--plant-rule-order') {
+      plantRule = true;
     } else if (rawArgs[i].startsWith('--')) {
       console.error(`unknown option: ${rawArgs[i]}`);
       process.exit(2);
@@ -358,6 +396,7 @@ const gpuTemp = () => {
   const geoBuf = Buffer.alloc(32 + 8 * (3 * MAXC + MAXC + 3 * MAXN + MAXN + 8 + 3));
   geoBuf.writeUInt32LE(nC, 0); geoBuf.writeUInt32LE(nN, 4); geoBuf.writeUInt32LE(geo.nested ? 1 : 0, 8);
   geoBuf.writeUInt32LE(nv, 12); geoBuf.writeUInt32LE(i0Mode ? 1 : 0, 16); geoBuf.writeUInt32LE(single ? 1 : 0, 20);
+  geoBuf.writeUInt32LE(plantRule ? 2 : 0, 24);
   {
     let o = 32;
     const put = (arr, len) => { for (let i = 0; i < len; i++) geoBuf.writeDoubleLE(i < arr.length ? arr[i] : 0.0, o + 8 * i); o += 8 * len; };
@@ -438,13 +477,17 @@ const gpuTemp = () => {
     replay() {
       const st = [0];
       let a0 = 0.0, a1 = 0.0;
+      let dig = FNV_OFF;
       while (st.length) {
         const i = st.pop();
-        if (this.kid[i] === -1) { a0 = a0 + this.sum[2 * i]; a1 = a1 + this.sum[2 * i + 1]; }
+        if (this.kid[i] === -1) {
+          a0 = a0 + this.sum[2 * i]; a1 = a1 + this.sum[2 * i + 1];
+          if (boxDigest) dig = foldF64(foldF64(dig, this.sum[2 * i]), this.sum[2 * i + 1]);
+        }
         else if (this.kid[i] >= 0) { for (let k = 0; k < 8; k++) st.push(this.kid[i] + k); }
         else throw new Error(`task ${this.task}: node ${i} was never expanded`);
       }
-      this.acc0 = a0; this.acc1 = a1;
+      this.acc0 = a0; this.acc1 = a1; this.dig = dig;
     }
   }
 
@@ -458,17 +501,52 @@ const gpuTemp = () => {
   };
 
   const t0 = process.hrtime.bigint();
-  const dev = new Rules(rulesPath, devThreads, geoBuf, lineBuf);
-  let paused = false, killed = false, hot85 = 0;
+  const now = () => Number(process.hrtime.bigint() - t0) / 1e9;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // the device: one session for the whole line (sliceS = 0; the caller holds the GPU lock, gpu/gpu_job.sh), or one
+  // session a slice of at most sliceS seconds, each taken under the GPU lock at or below 75 C and released after
+  let dev = null, lockProc = null, sliceStart = 0, devSecs = 0, slices = 0;
+  let paused = false, killed = false, hot85 = 0, endSlice = false;
+  const LOCK = lockPath;
+  async function acquire() {
+    if (sliceS <= 0) { dev = new Rules(rulesPath, devThreads, geoBuf, lineBuf); sliceStart = now(); slices++; return; }
+    for (;;) {
+      while (useTemp && gpuTemp() > 75) await sleep(10000);
+      lockProc = spawn('flock', [LOCK, '-c', 'echo locked; exec sleep 100000000'], { stdio: ['ignore', 'pipe', 'inherit'] });
+      await new Promise((res) => lockProc.stdout.once('data', res));
+      if (!useTemp || gpuTemp() <= 75) break;
+      lockProc.kill('SIGKILL'); await new Promise((res) => lockProc.once('exit', res)); lockProc = null;
+    }
+    dev = new Rules(rulesPath, devThreads, geoBuf, lineBuf); sliceStart = now(); slices++; endSlice = false;
+  }
+  async function release() {
+    if (dev) { await dev.closeWait(); dev = null; devSecs += now() - sliceStart; }
+    if (lockProc) { lockProc.kill('SIGKILL'); await new Promise((res) => lockProc.once('exit', res)); lockProc = null; }
+  }
   const watch = setInterval(() => {
+    if (!dev || !useTemp) return;
     const t = gpuTemp();
     if (t >= 85) { hot85++; killed = true; dev.kill(); }
-    else if (t >= 83) paused = true;
+    else if (t >= 83) { if (sliceS > 0) endSlice = true; else paused = true; }
     else if (paused && t <= 80) paused = false;
   }, 10000);
-  const waitCool = async () => { while (paused && !killed) await new Promise((r) => setTimeout(r, 2000)); };
+  const waitCool = async () => { while (paused && !killed) await sleep(2000); };
+  const devTime = () => devSecs + (dev ? now() - sliceStart : 0);
 
   const done = new Array(nTasks);
+  // the checkpoint: one row a finished task (its sums' bits and counts); a restarted line skips those tasks, each of
+  // which is computed alone, so the line is the same in every bit
+  const lineKey = process.argv.slice(2).filter((a, i, v) => !['--slice', '--checkpoint', '--timeout', '--lock', '--no-temp'].includes(a) && !['--slice', '--checkpoint', '--timeout', '--lock'].includes(v[i - 1])).join(' ');
+  if (ckptPath) {
+    if (existsSync(ckptPath)) {
+      const rows = readFileSync(ckptPath, 'utf8').split('\n').filter(Boolean);
+      if (rows[0] !== '# ' + lineKey) throw new Error(`checkpoint ${ckptPath} is another line's (${rows[0]})`);
+      for (const r of rows.slice(1)) {
+        const o = JSON.parse(r);
+        done[o.task] = { task: o.task, acc0: parseF64(o.acc0), acc1: parseF64(o.acc1), evals: BigInt(o.evals), boxes: BigInt(o.boxes), capped: BigInt(o.capped), kcalls: BigInt(o.kcalls), dig: BigInt(o.dig) };
+      }
+    } else writeFileSync(ckptPath, '# ' + lineKey + '\n');
+  }
   const queue = []; // [tree, node] pairs awaiting expansion, FIFO
   let nextTask = 0;
   let claimed = 0n;
@@ -478,20 +556,28 @@ const gpuTemp = () => {
   let plantAt = null;
   const finish = (tr) => {
     tr.replay();
-    done[tr.task] = { task: tr.task, acc0: tr.acc0, acc1: tr.acc1, evals: tr.evals, boxes: tr.boxes, capped: tr.capped, kcalls: tr.kcalls };
+    done[tr.task] = { task: tr.task, acc0: tr.acc0, acc1: tr.acc1, evals: tr.evals, boxes: tr.boxes, capped: tr.capped, kcalls: tr.kcalls, dig: tr.dig };
+    if (ckptPath) {
+      appendFileSync(ckptPath, JSON.stringify({ task: tr.task, acc0: hex(tr.acc0), acc1: hex(tr.acc1), evals: String(tr.evals),
+        boxes: String(tr.boxes), capped: String(tr.capped), kcalls: String(tr.kcalls), dig: '0x' + tr.dig.toString(16) }) + '\n');
+    }
   };
+  for (const r of done) if (r) claimed += r.evals;
   const maxExp = Math.max(1, Math.floor(batch / 8));
 
+  while (nextTask < nTasks && done[nextTask]) nextTask++;
   while (nextTask < nTasks || queue.length) {
-    if (timeoutS > 0 && Number(process.hrtime.bigint() - t0) / 1e9 > timeoutS) { timedOut = true; break; }
+    if (timeoutS > 0 && (sliceS > 0 ? devTime() : now()) > timeoutS) { timedOut = true; break; }
     await waitCool();
     if (killed) break;
+    if (!dev) await acquire();
     // this round: up to maxExp expansions from the queue, and new tasks' roots while the batch has room
     const exps = queue.splice(0, Math.min(queue.length, maxExp));
     const roots = [];
     while (nextTask < nTasks && exps.length * 8 + roots.length < batch && queue.length < 4 * maxExp) {
       roots.push(new Tree(nextTask, taskSpec(nextTask)));
       nextTask++;
+      while (nextTask < nTasks && done[nextTask]) nextTask++;
     }
     const n = exps.length * 8 + roots.length;
     if (n === 0) break;
@@ -550,7 +636,8 @@ const gpuTemp = () => {
       }
       let sum0 = 0.0;
       let sum1 = 0.0;
-      for (let k = 0; k < 8; k++) { sum0 = sum0 + v0[k]; sum1 = sum1 + v1[k]; }
+      if (plantAll) { for (let k = 7; k >= 0; k--) { sum0 = sum0 + v0[k]; sum1 = sum1 + v1[k]; } }
+      else { for (let k = 0; k < 8; k++) { sum0 = sum0 + v0[k]; sum1 = sum1 + v1[k]; } }
       tr.boxes += 8n;
       tr.evals += 512n;
       const d = tr.depth[i];
@@ -584,10 +671,13 @@ const gpuTemp = () => {
       }
       if (tr.open === 0) finish(tr);
     }
+    if (sliceS > 0 && (endSlice || now() - sliceStart >= sliceS)) await release();
   }
   clearInterval(watch);
-  if (!killed) dev.close();
+  if (!killed) await release();
+  else if (lockProc) lockProc.kill('SIGKILL');
   const secs = Number(process.hrtime.bigint() - t0) / 1e9;
+  console.error(`device: ${slices} session(s), ${devTime().toFixed(1)} s on the card, ${secs.toFixed(1)} s wall`);
   const dropStr = dropCube >= 0 ? `cube${dropCube}` : (dropShell >= 0 ? `shell${dropShell}` : 'none');
   const part = [[0n, 0n, 0n], [0n, 0n, 0n], [0n, 0n, 0n]];
   let kcalls = 0n;
@@ -668,6 +758,12 @@ const gpuTemp = () => {
     ? 're_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN'
     : `re_bits=${hex(re)} im_bits=${hex(im)} re=${re.toExponential(16)} im=${im.toExponential(16)} ` +
       `d_re_bits=${hex(dRe)} d_im_bits=${hex(dIm)} i0_re_bits=${hex(i0Re)} i0_im_bits=${hex(i0Im)}`;
-  console.log(`OK ${head} ${value} ${counts()} secs=${secs.toFixed(3)}`);
+  let digStr = '';
+  if (boxDigest) {
+    let h = FNV_OFF;
+    for (let t = 0; t < nTasks; t++) h = foldBits(h, get(t).dig);
+    digStr = ` box_digest=0x${h.toString(16).padStart(16, '0')}`;
+  }
+  console.log(`OK ${head} ${value} ${counts()}${digStr} secs=${secs.toFixed(3)}`);
   if (plantOrder) console.error(`plant-order: ${planted ? 'one box summed in the reverse child order: ' + JSON.stringify(plantAt) : 'no box where the reverse order moves a bit'}`);
 }

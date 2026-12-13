@@ -52,15 +52,12 @@ if (set === 'i0') {
   // P-W10: the reversed carrier with beat_rev_list's matrix in both blocks, one line (the scalar, axis 0, q 0.035, T)
   line('PW10', 0, 0, '0.035', T(0.035), 32, '');
 } else if (set === 'read' || set === 'gw6' || set === 'pw7') {
+  // the scalar lines first (they need no I0), then the links
   const pl = set === 'gw6' ? 16 : 0;
-  for (const q of QS) {
-    for (let a = 0; a < 3; a++) {
-      const tols = set === 'pw7' ? [['T2', 1e-4]] : (set === 'gw6' ? [['T', T(Number(q))]] : [['T', T(Number(q))], ['T2', T2(Number(q))]]);
-      for (const [tn, tol] of tols) {
-        line(`${set}_s_a${a}_q${q}_${tn}`, 0, a, q, tol, pl, '');
-        for (const f of trans(a)) line(`${set}_f${f}_a${a}_q${q}_${tn}`, f, a, q, 0.75 * tol, pl, `--i0 I0:${f}:${pl}`);
-      }
-    }
+  const tolsOf = (q) => (set === 'pw7' ? [['T2', 1e-4]] : (set === 'gw6' ? [['T', T(Number(q))]] : [['T', T(Number(q))], ['T2', T2(Number(q))]]));
+  for (const q of QS) for (let a = 0; a < 3; a++) for (const [tn, tol] of tolsOf(q)) line(`${set}_s_a${a}_q${q}_${tn}`, 0, a, q, tol, pl, '');
+  for (const q of QS) for (let a = 0; a < 3; a++) for (const [tn, tol] of tolsOf(q)) {
+    for (const f of trans(a)) line(`${set}_f${f}_a${a}_q${q}_${tn}`, f, a, q, 0.75 * tol, pl, `--i0 I0:${f}:${pl}`);
   }
 } else {
   console.error('usage: node light_lines.mjs <i0|gates|read|gw6|pw7> [--rate0 r] [--rate1 r]');

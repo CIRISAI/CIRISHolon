@@ -23,12 +23,22 @@ L2IN void h5n_start(Ctx &c, uint8_t *errp) {
   k_export_h5_init(c);
 }
 
+#ifdef H5_LAYOUT_REG
+// SPEC_HAND5_GPU_AMEND1: the register layout's point and box rule in place of the translated exports
+#include "hand5_reg.cuh"
+#define H5N_ARGS h5r_eval
+#define H5N_BOX h5r_box64
+#else
+#define H5N_ARGS k_export_h5_eval_args
+#define H5N_BOX k_export_h5_eval_box64
+#endif
+
 L2IN H5Out h5n_item(Ctx &c, const H5Item &it) {
   uint32_t rc;
   if (it.mode == 1u)
-    rc = k_export_h5_eval_box64(c, it.field, it.plants, it.lam, it.q0, it.q1, it.q2, it.x0, it.x1, it.x2, it.h0, it.h1, it.h2);
+    rc = H5N_BOX(c, it.field, it.plants, it.lam, it.q0, it.q1, it.q2, it.x0, it.x1, it.x2, it.h0, it.h1, it.h2);
   else
-    rc = k_export_h5_eval_args(c, it.field, it.plants, it.lam, it.q0, it.q1, it.q2, it.x0, it.x1, it.x2);
+    rc = H5N_ARGS(c, it.field, it.plants, it.lam, it.q0, it.q1, it.q2, it.x0, it.x1, it.x2);
   H5Out o;
   o.re = l2_f64_of(c.B[H5_OUT_W]);
   o.im = l2_f64_of(c.B[H5_OUT_W + 1u]);

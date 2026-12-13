@@ -80,6 +80,30 @@ is owed before the read (sets its cap).
   longitudinal lines' tolerance; G-W4's left side divided by N_f q^2 as the stake writes it; P-W3 on A_1 along axis 0
   at T2(q) with its own I0 (plants 0x02); P-W10 one scalar line (axis 0, q 0.035, T) in place of its gw6 twin.
 
+### 3b. Amendment 5 and the slice form (amendment 5 `78325395`, alone; code in the next commit)
+
+- `--box-digest` in `hand5_drive.mjs` (an option; the line without it is the certified text's) and in
+  `hand5_gdrive.mjs`; plants `--plant-order-all` (host) and `--plant-rule-order` (device, plantOrder 2).
+- `gate_hand5_gdrive.sh` rewritten for amendment 5 (`--cpu-only` takes the CPU lines and the digest check). CPU lines
+  with the digest taken: cases (i), (ii), (iii) (`build/gdwg/cpu_di*.txt`, 2 threads); (iv) withdrawn at the disk
+  stop. Device part and the two plants wait for the card.
+- `hand5_gdrive.mjs --slice s --checkpoint f`: each slice takes the GPU lock at 75 C for at most s device seconds and
+  releases it; each finished task is appended to f, and a rerun of the same line skips those tasks (exact: each task is
+  computed alone). `run_lines.sh` with `SLICE=25` runs a set this way. `light_lines.mjs read` lists the 36 scalar
+  lines first.
+- `gpu/h5rules_host.cpp`: the batched driver's server on the host (the same rule code and translated kernel), to check
+  the host side and the slices without the card; built in `gpu/build_h5host`; not yet run.
+
+### 2b. The register layout (contract `c53c2efc`, alone)
+
+- `gpu/hand5_reg.cuh`, first form: h5_eval_impl's own code (masses' combination, D, E and its vertices, the 4 by 4
+  products as h5_ede and h5_mul4, h5_filled, h5_trlast, the result) in registers; the parts and the masses still the
+  translated routines. Selected by `-DH5_LAYOUT_REG` in `hand5_native.cuh`. Not yet built or checked (the host build
+  was withdrawn at the disk stop). Next: host build, `h5host_check.mjs` on it (every pin and plant), then the parts.
+
 ### Stops
 
-- 2026-12-13: /home at 34 GB free (rule: stop under 35 GB); nothing of this line running. Resume on the lead's word.
+- 2026-12-13: /home at 34 GB free (the brief's 35 GB line); nothing of this line running. The lead then set the line at
+  31 GB.
+- 2026-12-13, 16:00: /home at 29.5 to 30 GB free (under 31 GB); two waiting jobs withdrawn; nothing running.
+- A breach found late: the inline-5000 nvcc build (14:41) was killed at its 3.5 GB cap (2 GB declared).

@@ -15,7 +15,7 @@
 
 struct H5Geo {
   uint32_t nC, nN, nested, nv;              // centres, nodes, nested run, calls a point (1 or 3)
-  uint32_t i0Mode, single, plantOrder, pad; // the line's modes; plantOrder: the gate's plant (host-side only)
+  uint32_t i0Mode, single, plantOrder, pad; // the line's modes; plantOrder 2: plant P-DWr (device)
   double cenC[3 * H5R_MAXC];
   double cenA[H5R_MAXC];
   double nodeC[3 * H5R_MAXN];
@@ -36,7 +36,11 @@ struct H5Res {
   uint32_t kcalls, wholebox;
 };
 
+#ifdef H5_HOST
+#define RIN static inline
+#else
 #define RIN static __device__ __forceinline__
+#endif
 
 RIN double r_abs(double x) { return l2_abs(x); }
 RIN double r_pd(const H5Geo &G, double x, double y) {
@@ -110,6 +114,12 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
   const uint32_t nv = G.nv;
   const double c0 = R.c0, c1 = R.c1, c2 = R.c2, h0 = R.h0, h1 = R.h1, h2 = R.h2;
   int pt = 0;
+  // PLANT P-DWr (SPEC_HAND5_DRIVE_AMEND5): with plantOrder 2, pass 1 forms every rule's sum over its points in the
+  // reverse point order (the terms the same, each formed as the driver forms it)
+  const bool rev = pass == 1 && G.plantOrder == 2u;
+  double P0[64 * 3], P1[64 * 3];
+  uint8_t PU[64];
+  if (rev) for (int x = 0; x < 64; x++) PU[x] = 0u;
   auto use = [&](double k0, double k1, double k2) {
     const uint32_t s = 64u * r + (uint32_t)pt;
     S.K[3u * s] = k0; S.K[3u * s + 1u] = k1; S.K[3u * s + 2u] = k2; S.U[s] = 1u;
@@ -149,14 +159,16 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
             else {
               const double *f = fat();
               for (uint32_t v = 0; v < nv; v++) {
-                s0[v] = s0[v] + (w * f[2 * v]);
-                s1[v] = s1[v] + (w * f[2 * v + 1]);
+                const double t0 = w * f[2 * v], t1 = w * f[2 * v + 1];
+                if (rev) { P0[3 * pt + v] = t0; P1[3 * pt + v] = t1; PU[pt] = 1u; }
+                else { s0[v] = s0[v] + t0; s1[v] = s1[v] + t1; }
               }
             }
             pt++;
           }
         }
       }
+      if (rev) for (int x = 63; x >= 0; x--) if (PU[x]) for (uint32_t v = 0; v < nv; v++) { s0[v] = s0[v] + P0[3 * x + v]; s1[v] = s1[v] + P1[3 * x + v]; }
       out.kcalls = 64u * nv;
       if (G.i0Mode || G.single) { out.r0 = s0[0]; out.r1 = s1[0]; }
       else {
@@ -182,14 +194,16 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
           if (pass == 0) use(k0, k1, k2);
           else {
             double v0, v1; r_dat(G, fat(), v0, v1);
-            r0 = r0 + (w * (g * v0));
-            r1 = r1 + (w * (g * v1));
+            const double t0 = (w * (g * v0)), t1 = (w * (g * v1));
+            if (rev) { P0[pt] = t0; P1[pt] = t1; PU[pt] = 1u; }
+            else { r0 = r0 + t0; r1 = r1 + t1; }
           }
           out.kcalls += nv;
           pt++;
         }
       }
     }
+    if (rev) for (int x = 63; x >= 0; x--) if (PU[x]) { r0 = r0 + P0[x]; r1 = r1 + P1[x]; }
     out.r0 = r0; out.r1 = r1;
     return out;
   }
@@ -223,8 +237,9 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
           if (pass == 0) use(kk[0], kk[1], kk[2]);
           else {
             double v0, v1; r_dat(G, fat(), v0, v1);
-            r0 = r0 + (w * (jw * v0));
-            r1 = r1 + (w * (jw * v1));
+            const double t0 = (w * (jw * v0)), t1 = (w * (jw * v1));
+            if (rev) { P0[pt] = t0; P1[pt] = t1; PU[pt] = 1u; }
+            else { r0 = r0 + t0; r1 = r1 + t1; }
           }
           out.kcalls += nv;
           pt++;
@@ -259,8 +274,9 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
           if (pass == 0) use(kk[0], kk[1], kk[2]);
           else {
             double v0, v1; r_dat(G, fat(), v0, v1);
-            r0 = r0 + (w * (ww * v0));
-            r1 = r1 + (w * (ww * v1));
+            const double t0 = (w * (ww * v0)), t1 = (w * (ww * v1));
+            if (rev) { P0[pt] = t0; P1[pt] = t1; PU[pt] = 1u; }
+            else { r0 = r0 + t0; r1 = r1 + t1; }
           }
           out.kcalls += nv;
           pt++;
@@ -268,6 +284,7 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
       }
     }
   }
+  if (rev) for (int x = 63; x >= 0; x--) if (PU[x]) { r0 = r0 + P0[x]; r1 = r1 + P1[x]; }
   out.r0 = r0; out.r1 = r1;
   return out;
 }

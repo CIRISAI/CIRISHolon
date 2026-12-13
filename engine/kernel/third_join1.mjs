@@ -8,6 +8,7 @@
 //   node third_join1.mjs host  <raw.jsonl> <GATES.txt> <READ_J.txt>    the read from the raw outputs: line J's branch and the numbers beside
 //   node third_join1.mjs locate <scratch_dir> <LOCATE_raw.jsonl> <LOCATE.txt>   amendment 1: the closing cell a_J, its margin, G-LOC, P-L
 //   node third_join1.mjs locm   <scratch_dir> <LOCM_raw.jsonl> <LOCM.txt>       amendment 2: the reader's coefficient m_a at four cells, G-M1, G-MY, G-LOC-M, P-LM, P-MD
+//   node third_join1.mjs locm4  <scratch_dir> <LOCM4_raw.jsonl> <LOCM4.txt>     amendment 4: the same read at the cell's own length 4 sqrt(ln 2) / 3, with amendment 2's gates and plants
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -422,12 +423,16 @@ if (cmd === 'locate') {
   process.exit(B.loc && pl ? 0 : 1);
 }
 // ---- amendment 2 (conformance/unify/THIRD_JOIN1_AMEND2.md, f0688875): the reader's coefficient m_a at which the join closes at a cell a
-if (cmd === 'locm') {
+if (cmd === 'locm' || cmd === 'locm4') {
+  const A4 = cmd === 'locm4';
+  // amendment 4 (conformance/unify/THIRD_JOIN1_AMEND4.md, 0b7a12bf): the cell 4 sqrt(ln 2) / 3 (ClosedGroup.lean, cell_of_sixteen)
+  const A_C = 4 * Math.sqrt(Math.LN2) / 3;
   const dir = process.argv[3], rawPath = process.argv[4], outTxt = process.argv[5];
   mkdirSync(dir, { recursive: true });
   const log = []; const say = (s) => { console.log(s); log.push(s); };
   const recs = [];
   const rec = (o) => recs.push(JSON.stringify(o));
+  if (A4) { say(`THIRD-JOIN-1 amendment 4 (0b7a12bf): the reader's coefficient at the cell's own length a_c = 4 sqrt(ln 2) / 3 = ${A_C} (bits ${bits(A_C)})`); if (bits(A_C) !== '3ff1c2dbb6413385') { say('a_c: bits differ from 3ff1c2dbb6413385: RED'); writeFileSync(outTxt, log.join('\n') + '\n'); process.exit(1); } }
   say(`THIRD-JOIN-1 amendment 2 (f0688875): the reader's coefficient at the record's cells; kernel.wasm ${kernelSha}; ${letter}; y_H = ${Y_H}; c = ${CC} (the Standard Model's, m = 1); scan 1, 1e10, 1400; stop 1e-6, 60 passes`);
   // one point: the closed loop at the cell a with the coefficient m c (planted: m on d), under the four gates of a read point
   const point = (a, m, tag, { y = Y_H, md = false } = {}) => {
@@ -496,8 +501,9 @@ if (cmd === 'locm') {
     say(`${tag}: a = ${sig(a, 9)}: G-LOC-M: ${loc ? 'GREEN' : 'RED'}`);
     return { a, lo, hi, halvings, pts, allGreen, first, loc, sLast };
   };
-  const CELLS = [1.0, 0.9559, 1.08333, 1.23667];
-  const located = [{ m: 1.0, a: 1.26919, what: "amendment 1's a_J" }];
+  const CELLS = A4 ? [A_C] : [1.0, 0.9559, 1.08333, 1.23667];
+  const located = A4 ? [{ m: 1.03155, a: 1.23667, what: "amendment 2's" }, { m: 1.21224, a: 1.08333, what: "amendment 2's" }] : [{ m: 1.0, a: 1.26919, what: "amendment 1's a_J" }];
+  let mC = null;
   let nLoc = 0;
   for (const a of CELLS) {
     const B = bisectM(a, 'locm', false);
@@ -507,7 +513,7 @@ if (cmd === 'locm') {
       const eM = 0.5 * (B.hi.m - B.lo.m) + eJ / B.sLast.s;
       say(`m_a at a = ${sig(a, 9)}: ${sig(mA, 10)} (the final bracket's midpoint); s = ${sig(B.sLast.s, 8)} per unit of m (on [${sig(B.sLast.lo, 10)}, ${sig(B.sLast.hi, 10)}]); e_m = half width ${fmtE(0.5 * (B.hi.m - B.lo.m), 4)} + e_J / s = ${fmtE(eJ / B.sLast.s, 4)}: e_m = ${fmtE(eM, 4)}`);
       say(`m_a = ${sig(mA, 6)} +- ${fmtE(eM, 2)} at a cell of ${sig(a, 9)} Planck lengths`);
-      located.push({ m: mA, a, what: 'located' }); nLoc++;
+      located.push({ m: mA, a, what: 'located' }); nLoc++; mC = mA;
     } else say(`NOT LOCATED at a = ${sig(a, 9)}: nothing is printed as its m_a`);
   }
   located.sort((p, q) => p.m - q.m);
@@ -516,11 +522,12 @@ if (cmd === 'locm') {
     const [p, q] = [located[i], located[i + 1]];
     say(`  (m, a) = (${sig(p.m, 6)}, ${sig(p.a, 6)}) to (${sig(q.m, 6)}, ${sig(q.a, 6)}): d ln a / d ln m = ${sig(Math.log(q.a / p.a) / Math.log(q.m / p.m), 5)}`);
   }
+  if (A4 && mC !== null) say(`beside, deciding nothing: X_c = m_c / (F_half F_coup) = ${sig(mC, 6)} / (0.5 x 1.53446) = ${sig(mC / (0.5 * 1.53446), 5)} (JOIN-RATE-1's F_half and F_coup)`);
   const P = bisectM(1.0, 'P-LM', true);
   const pl = !P.loc;
   say(`P-LM: final bracket's r_c - 1 = ${fmtE(P.lo.rc - 1, 4)}, ${fmtE(P.hi.rc - 1, 4)} (${Math.sign(P.lo.rc - 1) === Math.sign(P.hi.rc - 1) ? 'one sign' : 'opposite signs'}); G-LOC-M ${P.loc ? 'green: MISSED' : 'red: convicts'}`);
   const ok = gM1 && gMY && pMD && pl && nLoc === CELLS.length;
-  say(`AMENDMENT 2: G-M1 ${gM1 ? 'green' : 'RED'}, G-MY ${gMY ? 'green' : 'RED'}, P-MD ${pMD ? 'convicts' : 'MISSED'}, P-LM ${pl ? 'convicts' : 'MISSED'}; located at ${nLoc} of ${CELLS.length} cells`);
+  say(`AMENDMENT ${A4 ? 4 : 2}: G-M1 ${gM1 ? 'green' : 'RED'}, G-MY ${gMY ? 'green' : 'RED'}, P-MD ${pMD ? 'convicts' : 'MISSED'}, P-LM ${pl ? 'convicts' : 'MISSED'}; located at ${nLoc} of ${CELLS.length} cells`);
   writeFileSync(rawPath, recs.join('\n') + '\n');
   writeFileSync(outTxt, log.join('\n') + '\n');
   process.exit(ok ? 0 : 1);

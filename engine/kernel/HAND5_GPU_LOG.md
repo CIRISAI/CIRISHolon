@@ -49,4 +49,37 @@ is owed before the read (sets its cap).
 - `gpu_job.sh`: waits for 75 C outside the lock, takes the lock, looks again. The first version waited inside the lock
   (40 minutes holding it at 77-78 C); replaced before any device work ran.
 
-(filled in as each step is committed)
+### 3. The batched driver -- amendment 3 `07a77291`, amendment 4 `415bc0f3`, code `0cd0528a`
+
+- `hand5_gdrive.mjs` (host: the CPU driver's geometry, tasks, tolerances and final sums copied; each task's tree grown
+  breadth first; accepted sums replayed in the CPU driver's depth-first order) and `gpu/hand5_rules.cu(h)` (device:
+  each rule in two passes; the integrand calls variant-major, so a warp shares one q).
+- G-DWg (`gate_hand5_gdrive.sh`; records `hand5_runs/G_DWg_gate_run1.txt`, `_run2.txt`): cases (i) to (iv) at
+  lam = 0.3 match the CPU driver (4 threads) in every bit pattern and count, on the inline-0 and the inline-400
+  builds. Device times: (i) 10.6 s, (ii) 8.6 s, (iii) 87.8 s (inline 0, interleaved variants), 67.1 s (variant-major),
+  45.3 s (inline 400); CPU 4 threads: 88 s, 58 s, 335 s.
+- P-DWg NOT CAUGHT twice: run 1 on task 0's split root; run 2 (amendment 4, first accepted box) on task 2's root,
+  a move of 8.7e-19 in the imaginary part that rounds away in the line. A one-box last-bit fault is below the line's
+  resolution. Proposed to the lead: amendment 5 with P-DWg every box's eight-sum reversed (`--plant-order-all`) and
+  P-DWr every rule's 64-point sum reversed on the device (`--plant-rule-order`, plantOrder 2 in H5Geo). The code for
+  both is written, uncommitted, in this worktree (hand5_gdrive.mjs, gpu/hand5_rules.cuh); the rebuilt device code is
+  regime-green with 0 spills. The ruling is pending. No line of the batched driver is taken until G-DWg is green.
+- Device build default: inline 400 (`build_hand5.sh`); its pins gate `hand5_runs/GATE_HAND5_GPU_i400.txt`: PASS,
+  2.39 to 2.55M scalar and 1.31 to 1.37M link points a second.
+
+### 4. Light-side gates -- tooling `51feb896`, nothing run on the card yet
+
+- `light_lines.mjs` writes the line sets (i0, gates, read, gw6, pw7) with caps and timeouts; `run_lines.sh` runs a
+  set on the card, one checkpoint a line, filling I0 bits from the results file.
+- `holon-unify/examples/hand5_light_read.rs`: the reader. Checked on synthetic lines only (D0 0.05 recovered).
+- Pointwise gates replayed (`hand5_runs/CHECKS_MATRIX_replay.txt`): identical to `CHECKS_MATRIX.txt`, plus the newer
+  G-W6 integrand line (1.51e-14; P-W10 822.9).
+- Order to run, once G-DWg is green: `node light_lines.mjs i0 > i0.tsv; run_lines.sh i0.tsv RES` (the I0s), then
+  `gates`, `read`, `gw6`, `pw7` into the same RES, then `hand5_light_read RES --gates-only`, then without it.
+- Design choices to name in GATES_LIGHT.txt: G-W4's Z_B at q = 0.05 from one transverse line per axis at the
+  longitudinal lines' tolerance; G-W4's left side divided by N_f q^2 as the stake writes it; P-W3 on A_1 along axis 0
+  at T2(q) with its own I0 (plants 0x02); P-W10 one scalar line (axis 0, q 0.035, T) in place of its gw6 twin.
+
+### Stops
+
+- 2026-12-13: /home at 34 GB free (rule: stop under 35 GB); nothing of this line running. Resume on the lead's word.

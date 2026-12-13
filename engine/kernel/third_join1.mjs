@@ -7,6 +7,7 @@
 //   node third_join1.mjs lane  <scratch_dir> <raw.jsonl> <GATES.txt>   the four read loops and their further passes, the kernel's raw outputs
 //   node third_join1.mjs host  <raw.jsonl> <GATES.txt> <READ_J.txt>    the read from the raw outputs: line J's branch and the numbers beside
 //   node third_join1.mjs locate <scratch_dir> <LOCATE_raw.jsonl> <LOCATE.txt>   amendment 1: the closing cell a_J, its margin, G-LOC, P-L
+//   node third_join1.mjs locm   <scratch_dir> <LOCM_raw.jsonl> <LOCM.txt>       amendment 2: the reader's coefficient m_a at four cells, G-M1, G-MY, G-LOC-M, P-LM, P-MD
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -33,6 +34,8 @@ const nuSum = (m) => m + Math.sqrt(m * m + 7.49e-5 * 1e6) + Math.sqrt(m * m + 2.
 // ---- the stake's constants (section 2)
 const Y_H = 0.5773502691896258;
 const CC = 4.83e-3, D = 8.92e-3, ETA = 6.1e-10, G = 228.75, S2 = 0.9996, V = 174.0;
+// amendment 2: the reader's coefficient is CM * CC; one everywhere but in `locm`. MD is plant P-MD: the multiplier on d.
+let CM = 1.0, MD = false;
 const SCAN_READ = [1.0, 1.0e10, 1400], SCAN_PIN = [1.0, 1.0e9, 1200];
 const A_READ = [1.0, 1.08333, 1.23667, 2.0];
 const EDGE_LO = 1.08333, EDGE_HI = 1.23667;
@@ -47,9 +50,9 @@ const tablesFor = (dir, K) => {
   return pre;
 };
 const memo = new Map();
-const reader = (y, a, g) => ({ c: CC, y, h: HC * Math.sqrt(g), d: D, eta: ETA, scale: a });
+const reader = (y, a, g) => ({ c: MD ? CC : CC * CM, y, h: HC * Math.sqrt(g), d: MD ? D * CM : D, eta: ETA, scale: a });
 function rawRoot(dir, mode, K, y, a, scan, g = G) {
-  const key = [mode, bits(K), bits(y), bits(a), scan.join(','), bits(g)].join('|');
+  const key = [mode, bits(K), bits(y), bits(a), scan.join(','), bits(g), bits(CM), MD].join('|');
   if (memo.has(key)) return memo.get(key);
   const pre = tablesFor(dir, K);
   const rd = reader(y, a, g);
@@ -418,5 +421,109 @@ if (cmd === 'locate') {
   writeFileSync(outTxt, log.join('\n') + '\n');
   process.exit(B.loc && pl ? 0 : 1);
 }
-console.error('usage: node third_join1.mjs gates|lane|host|locate ...');
+// ---- amendment 2 (conformance/unify/THIRD_JOIN1_AMEND2.md, f0688875): the reader's coefficient m_a at which the join closes at a cell a
+if (cmd === 'locm') {
+  const dir = process.argv[3], rawPath = process.argv[4], outTxt = process.argv[5];
+  mkdirSync(dir, { recursive: true });
+  const log = []; const say = (s) => { console.log(s); log.push(s); };
+  const recs = [];
+  const rec = (o) => recs.push(JSON.stringify(o));
+  say(`THIRD-JOIN-1 amendment 2 (f0688875): the reader's coefficient at the record's cells; kernel.wasm ${kernelSha}; ${letter}; y_H = ${Y_H}; c = ${CC} (the Standard Model's, m = 1); scan 1, 1e10, 1400; stop 1e-6, 60 passes`);
+  // one point: the closed loop at the cell a with the coefficient m c (planted: m on d), under the four gates of a read point
+  const point = (a, m, tag, { y = Y_H, md = false } = {}) => {
+    CM = m; MD = md;
+    const kernelAt = (K) => { const raw = rawRoot(dir, 'kernel', K, y, a, SCAN_READ); rec({ run: tag, kind: 'kernel', a, m, md, y, K, Kbits: bits(K), raw }); return largest(raw); };
+    const L = readLoop(kernelAt, a);
+    L.m = m;
+    const why = [];
+    if (!(L.status === 'stopped' && L.fp && L.fp.move !== undefined && L.fp.move < CONV_BAR)) why.push(`G-CONV (${L.status}, further pass ${L.fp && L.fp.move !== undefined ? fmtE(L.fp.move, 3) : '-'})`);
+    if (L.last) {
+      const k = rawRoot(dir, 'kernel', L.last.K, y, a, SCAN_READ), r = rawRoot(dir, 'ref', L.last.K, y, a, SCAN_READ);
+      rec({ run: tag, kind: 'ref-kernel-mode', a, m, md, y, K: L.last.K, Kbits: bits(L.last.K), raw: r });
+      if (!sameBits(k, r)) why.push('G-KREF');
+      const p = L.last, hr = joining(G, V) / p.n / nMeas;
+      const h = { washout_k: washoutK(p.m, G, S2, 2.0, V), r: hr, lightest_mev: lightestMev(hr * nMeas), t_star_gev: tStar(p.n, G) };
+      const rf = Object.fromEntries(execFileSync(REF, ['arith_at', String(p.n), String(p.m), String(G), String(S2), String(V)]).toString().trim().split('\n').map((l) => l.split(' ')).map(([kk, v]) => [kk, Number(v)]));
+      rec({ run: tag, kind: 'arith_at', a, m, args: [p.n, p.m, G, S2, V], ref: rf });
+      const bad = Object.keys(h).filter((kk) => sig(h[kk], 12) !== sig(rf[kk], 12));
+      if (bad.length) why.push(`G-ARITH (${bad.join(', ')})`);
+      const worst = Math.max(...L.ps.map((q) => q.resid), ...(L.fp && L.fp.resid !== undefined ? [L.fp.resid] : []));
+      if (!(worst <= 1e-4)) why.push(`G-RES (${fmtE(worst, 3)})`);
+      L.worst = worst;
+    } else why.push('no pass');
+    L.green = why.length === 0; L.why = why;
+    const p = L.last;
+    say(`  ${tag} a = ${sig(a, 9)} m = ${sig(m, 10)}${md ? ' (on d)' : ''}${y !== Y_H ? ` y = ${sig(y, 12)}` : ''}: r_c = ${sig(L.rc, 10)}  r_c - 1 = ${fmtE(L.rc - 1, 4)}  K = ${p ? sig(p.K, 8) : '-'}  n' = ${p ? fmtE(p.n, 6) : '-'}  kappa = ${p ? fmtE(p.kappa, 6) : '-'}  passes ${L.ps.length}  q = ${sig(L.q, 6)}  e_J = ${fmtE(L.eJ, 4)}  residual worst ${L.worst !== undefined ? fmtE(L.worst, 2) : '-'}  further ${L.fp && L.fp.move !== undefined ? fmtE(L.fp.move, 2) : '-'}: gates ${L.green ? 'green' : 'RED (' + why.join('; ') + ')'}`);
+    CM = 1.0; MD = false;
+    return L;
+  };
+  // G-M1: the multiplier changes nothing where it is one (READ_J.txt, a = 1, pass 13)
+  const L1 = point(1.0, 1.0, 'G-M1');
+  const m1s = L1.last ? [sig(L1.rc, 12), sig(L1.last.K, 10), fmtE(L1.last.n, 9)] : ['-', '-', '-'];
+  const gM1 = L1.green && m1s[0] === '1.73303736286' && m1s[1] === '2.176038987' && m1s[2] === '1.875832023e4';
+  say(`G-M1: r_c ${m1s[0]} against 1.73303736286, K ${m1s[1]} against 2.176038987, n' ${m1s[2]} against 1.875832023e4: ${gM1 ? 'GREEN' : 'RED'}`);
+  // G-MY: the multiplier sits on the reader's rate, c y^2, and nowhere else; P-MD: the multiplier on d
+  const LA = point(1.0, 1.3, 'G-MY'), LB = point(1.0, 1.0, 'G-MY', { y: Y_H * Math.sqrt(1.3) });
+  const dMY = Math.abs(LA.rc / LB.rc - 1);
+  const gMY = LA.green && LB.green && dMY <= 1e-6;
+  say(`G-MY: r_c at (1.3 c, y_H) over r_c at (c, y_H sqrt 1.3) - 1 = ${fmtE(dMY, 3)} against 1e-6: ${gMY ? 'GREEN' : 'RED'}`);
+  const LD = point(1.0, 1.3, 'P-MD', { md: true });
+  const dMD = Math.abs(LD.rc / LB.rc - 1);
+  const pMD = !(LD.green && dMD <= 1e-6);
+  say(`P-MD: the multiplier on d: r_c ${sig(LD.rc, 10)}, off the reader's by ${fmtE(dMD, 3)} against 1e-6; G-MY ${pMD ? 'red: convicts' : 'green: MISSED'}`);
+  // the bisection in m at a cell; `wrong` keeps the half without the sign change (plant P-LM)
+  const bisectM = (a, tag, wrong) => {
+    const m0 = Math.pow(1.26919 / a, 1.2286);
+    say(`${tag}: a = ${sig(a, 9)}: bisection of r_c - 1 in m on [${sig(m0 / 1.15, 8)}, ${sig(1.15 * m0, 8)}] (m_0 = ${sig(m0, 6)})${wrong ? ' keeping the half WITHOUT the sign change (plant P-LM)' : ''}`);
+    let lo = point(a, m0 / 1.15, tag), hi = point(a, 1.15 * m0, tag);
+    const first = lo.rc > 1 && 1 > hi.rc;
+    const pts = [lo, hi];
+    const within = (L) => Math.abs(L.rc - 1) <= L.eJ;
+    let sLast = null, halvings = 0;
+    const slope = () => { if (!within(lo) && !within(hi)) sLast = { s: Math.abs(hi.rc - lo.rc) / (hi.m - lo.m), lo: lo.m, hi: hi.m }; };
+    slope();
+    while (first && halvings < 12 && !(within(lo) && within(hi)) && pts.every((L) => L.green)) {
+      const M = point(a, 0.5 * (lo.m + hi.m), tag); pts.push(M); halvings++;
+      if (!M.green) break;
+      const pos = M.rc - 1 > 0;
+      if (pos !== wrong) lo = M; else hi = M;
+      say(`  ${tag} halving ${halvings}: bracket [${sig(lo.m, 10)}, ${sig(hi.m, 10)}], width ${fmtE(hi.m - lo.m, 3)}`);
+      slope();
+    }
+    const allGreen = pts.every((L) => L.green);
+    const loc = allGreen && first && lo.rc >= 1 && 1 >= hi.rc;
+    say(`${tag}: a = ${sig(a, 9)}: ${halvings} halvings; first bracket r_c(lo) > 1 > r_c(hi): ${first}; final bracket [${sig(lo.m, 10)}, ${sig(hi.m, 10)}], r_c - 1 = ${fmtE(lo.rc - 1, 4)}, ${fmtE(hi.rc - 1, 4)}; loops ${pts.length}, all green: ${allGreen}`);
+    say(`${tag}: a = ${sig(a, 9)}: G-LOC-M: ${loc ? 'GREEN' : 'RED'}`);
+    return { a, lo, hi, halvings, pts, allGreen, first, loc, sLast };
+  };
+  const CELLS = [1.0, 0.9559, 1.08333, 1.23667];
+  const located = [{ m: 1.0, a: 1.26919, what: "amendment 1's a_J" }];
+  let nLoc = 0;
+  for (const a of CELLS) {
+    const B = bisectM(a, 'locm', false);
+    if (B.loc && B.sLast) {
+      const eJ = Math.max(B.lo.eJ, B.hi.eJ);
+      const mA = 0.5 * (B.lo.m + B.hi.m);
+      const eM = 0.5 * (B.hi.m - B.lo.m) + eJ / B.sLast.s;
+      say(`m_a at a = ${sig(a, 9)}: ${sig(mA, 10)} (the final bracket's midpoint); s = ${sig(B.sLast.s, 8)} per unit of m (on [${sig(B.sLast.lo, 10)}, ${sig(B.sLast.hi, 10)}]); e_m = half width ${fmtE(0.5 * (B.hi.m - B.lo.m), 4)} + e_J / s = ${fmtE(eJ / B.sLast.s, 4)}: e_m = ${fmtE(eM, 4)}`);
+      say(`m_a = ${sig(mA, 6)} +- ${fmtE(eM, 2)} at a cell of ${sig(a, 9)} Planck lengths`);
+      located.push({ m: mA, a, what: 'located' }); nLoc++;
+    } else say(`NOT LOCATED at a = ${sig(a, 9)}: nothing is printed as its m_a`);
+  }
+  located.sort((p, q) => p.m - q.m);
+  say('the closing cell against the coefficient, neighbouring located points:');
+  for (let i = 0; i + 1 < located.length; i++) {
+    const [p, q] = [located[i], located[i + 1]];
+    say(`  (m, a) = (${sig(p.m, 6)}, ${sig(p.a, 6)}) to (${sig(q.m, 6)}, ${sig(q.a, 6)}): d ln a / d ln m = ${sig(Math.log(q.a / p.a) / Math.log(q.m / p.m), 5)}`);
+  }
+  const P = bisectM(1.0, 'P-LM', true);
+  const pl = !P.loc;
+  say(`P-LM: final bracket's r_c - 1 = ${fmtE(P.lo.rc - 1, 4)}, ${fmtE(P.hi.rc - 1, 4)} (${Math.sign(P.lo.rc - 1) === Math.sign(P.hi.rc - 1) ? 'one sign' : 'opposite signs'}); G-LOC-M ${P.loc ? 'green: MISSED' : 'red: convicts'}`);
+  const ok = gM1 && gMY && pMD && pl && nLoc === CELLS.length;
+  say(`AMENDMENT 2: G-M1 ${gM1 ? 'green' : 'RED'}, G-MY ${gMY ? 'green' : 'RED'}, P-MD ${pMD ? 'convicts' : 'MISSED'}, P-LM ${pl ? 'convicts' : 'MISSED'}; located at ${nLoc} of ${CELLS.length} cells`);
+  writeFileSync(rawPath, recs.join('\n') + '\n');
+  writeFileSync(outTxt, log.join('\n') + '\n');
+  process.exit(ok ? 0 : 1);
+}
+console.error('usage: node third_join1.mjs gates|lane|host|locate|locm ...');
 process.exit(2);

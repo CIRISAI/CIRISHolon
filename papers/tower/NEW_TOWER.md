@@ -1,6 +1,6 @@
 # The new tower: one walk, one read
 
-2026-12-07, state of 2026-12-08. The plan for recasting the seven papers as one argument, with its task list. The
+2026-12-07, state of 2026-12-13. The plan for recasting the seven papers as one argument, with its task list. The
 opening paper of the new tower is `papers/0`; `papers/1` to `papers/7` are recast as floors 1 to 8, and `papers/8`
 is floor 9.
 
@@ -14,11 +14,14 @@ axis, reversible underneath. What a thing is, is how it stands to the read.
 
 **The ground.** The walk; the first frame, the bath the walk starts in; the read, where the two meet.
 
-**The ground's reach.** The walk and the read together compute what quantum mechanics computes, and no more. One thing
-with its frames chosen from outside computes `NC^1`: Barrington's theorem, on the walk's own frames. Two things meeting
-through the read's reversible form compute `BQP`: the read at `pi/4` is a perfect entangler, and with one thing's frames
-the set is dense in `SU(4)` (Brylinski and Brylinski). The read is Born measurement, not postselection, so the walk does
-not reach `PostBQP = PP` (Aaronson). The speed limit bounds any function of `n` cells at `T >= (n^(1/D) - 1)/2` frames.
+**The ground's reach.** The walk and the read together compute what quantum mechanics computes, and no more: `BQP`, or
+`BQP/poly` with a cut chosen per step. One thing with its frames chosen from outside computes `NC^1`: Barrington's theorem,
+on the walk's own frames. Two things meeting through the read's reversible form compute `BQP`: the read's dilation at
+`pi/4` is a perfect entangler, and with one thing's frames the set is dense in `SU(4)` (Brylinski and Brylinski). On the
+certified kernel the read reaches `g <= 0.297` rad, `0.488` rad short of `pi/4` in one beat, and two-thing computation on
+the tiers `S0` to `S4` names the extensions `{E-SHIFT, E-BATH, E-COUP}` (`B2-BRIDGE`). The read is Born measurement, not
+postselection, so the walk does not reach `PostBQP = PP` (Aaronson). The speed limit bounds any function of `n` cells at
+`T >= (n^(1/D) - 1)/2` frames.
 Record: `conformance/omega/BARRINGTON_LINE_SUMMARY.md`.
 
 **The forced floors.** They hold for every read of the class, whatever its axis or strength.
@@ -32,7 +35,7 @@ Record: `conformance/omega/BARRINGTON_LINE_SUMMARY.md`.
 | 4 | the node it meets | the sixteen, its weak charge and its parity | 5 | proved (`Forced.reading_forced`, 1 of 65,536) |
 | 5 | the travel's order | antimatter | 6 | proved (`Read.read_order`, `Locks.antiparticle_frame`; `Antiparticle.cpt_readUnitary_iff`, `antiparticle_frame_channel`), run to `1.6e-9` |
 | 6 | the other sector | matter over antimatter exists | 6 | proved (step 5), read |
-| 7 | the three copies | three families, one heavy | 7 | proved for every read on one class of sites (`OneClass.one_class_read`, `plane_in_one_class`; the all-ones algebra `Locks.J_sq`); staked and read on 1,296 of 1,296 modes |
+| 7 | the three copies | three families, one heavy | 7 | the three copies forced (`ForcedThree.lean`: a frame spans three cells, a step of three cells is a lattice three times finer); proved for every read on one class of sites (`OneClass.one_class_read`, `plane_in_one_class`; the all-ones algebra `Locks.J_sq`); read on 1,296 of 1,296 modes, a hit under amendment 1 |
 | 8 | the cut it reads from | our world among 2,048; the price of light's speed | 4 | proved (step 12); the price computed to six resolutions |
 | 9 | the momentum it leaves alone | the one momentum that costs nothing to hold | 8, new | proved (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
 
@@ -43,7 +46,7 @@ strength, the pump's strength and the turn's scale.
 |---|---|---|
 | 10 | how much matter over antimatter | 117, 119 to 122 |
 | 11 | the masses, the mixing, and what breaks rank one | 131, 135, 136 (d), (e) |
-| 12 | the mass of a closed set, and dark matter as mass | 139 |
+| 12 | a closed set's mass past first order in the contact; one sixteen for each baryon | 139, 44, 136 |
 | 13 | the early universe's ripples | 117 |
 | 14 | the horizon and dark energy | 12, 38 |
 
@@ -95,14 +98,17 @@ strength, the pump's strength and the turn's scale.
   held applications, the planted pins in 42 of 42 runs), reviewed once, then frozen, built, and amendment 2's letter
   (floors 2, 3 and 9 across the class; `kernel/wc-build`).
 - [ ] B5. A tier for the two-sector walk, TS: frozen after blind review (`SPEC_TS.md` on `kernel/ts-build`), five
-  read kinds; steps 1 and 2 certified (the referee: 0 differences, every referee plant caught); the kernel step
-  building, then the device steps and its letter (floors 4 to 6).
+  read kinds; certified, kernel `06805289`, letter (c), on which ONE-READ-1's TS rows were read and read again in order
+  (`one_read1/TS_REREAD.md`) (floors 4 to 6). Owed: the replacement of device plant TP17, which reaches no returned bit
+  (`ONE_READ1_RESULTS.md`), the research lead's ruling.
 - [ ] B6. The kernel tiers joined on one branch and merged (L2, the joint rule, WC, S1X, TS each sit on their own).
   The read does not wait on it: each tier's rows are read on that tier's own certified kernel.
 
 **C. The sized floors**
 - [ ] C1. What the first frame fixes: the read's axis and strength, the pump, the turn's scale (campaign 117).
-- [ ] C2. The mass of a closed set (campaign 139).
+- [ ] C2. The mass of a closed set (campaign 139): at first order in the contact a closed set's mass is its count of words
+  (`WordCost.lean`, `CLOSED_SET_MASS.md`, WORD-COST-4); owed, the next order, `0.072` under the count at a contact rate of
+  half the read's turn, one debt with the hand (44).
 - [ ] C3. What breaks rank one, then the mixing and the neutrino patterns (campaigns 131, 135, 136 (d), (e)).
   Campaign 131's line D7 is read and its stake met: a read whose plane drifts gives each copy the single read's mass
   times its share of the window, on 1,296 of 1,296 modes in ten runs, so the drifting read is closed as the breaker
@@ -124,7 +130,9 @@ strength, the pump's strength and the turn's scale.
   record, answered by a run where it names one, ruled by the research lead where it asks for a choice. The fair
   table, scored under its own rubric, is 15 of 18, each owed edge named with its campaign (`STEELMAN.md`, "The owed
   edges"); the forced three is derived (`conformance/unify/FORCED_THREE.md`), and one derivation moves it to 15.5
-  (campaign 44).
+  (campaign 44). The ledger is `REVIEW_ANSWERS_2026-12-09.md`: the nine papers and the introduction brought to the
+  record of 2026-12-13 with the claims ledger, the tower rebuilt; the items for the research lead's ruling are listed
+  there.
 
 **E. The tests that separate**
 - [ ] E1. The bench drive (campaigns 110, 133): the hardware is the research lead's.

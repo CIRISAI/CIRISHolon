@@ -713,6 +713,15 @@ The sources are opened in
   record written whole into its cell at every scale (the read's bit, the step's word, the horizon's quarter nat per
   Planck area), so `hfill` holds and `1 / alpha_U = 8 pi` is derived at the cell. Owed: the carry from the cell to
   the meeting scale (this campaign), and the field the spectrum feels whose turn per hop is `w A`.
+  The carry (`lean/CIRISHolon/ForceWholeCarry.lean`, 8 theorems; `FORCE_WHOLE_CARRY.md`; survey
+  `SURVEY_GAUGE_CARRY.md`): with the whole at every scale on one multiplet, the coupling is equal at every scale of
+  the interval, so `1 / alpha_U = 8 pi` holds at the meeting scale if the sixteen are one multiplet from the cell
+  down to `M*`, and the unified running there has `b_U = 0` (`no_run_on`, `b_zero`). The three sixteens of
+  supersymmetric SO(10) give `b = -18`, so the rest of the content above `M*` must carry index 18: the finite-
+  unification condition, credited to Kapetanakis, Mondragon and Zoupanos, Jones and Raby, and Heinemeyer,
+  Mondragon, Tracas and Zoupanos. HALF-1's room: `|b_U| <= 0.111` in DR-bar over 6.70 e-folds, inside the scheme
+  shift. Owed: the content above `M*` from the walk, the partner scale from the walk, the walk's matching
+  constant to the scheme.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

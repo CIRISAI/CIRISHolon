@@ -21,7 +21,7 @@
 
 #define CK(x) do { cudaError_t e_ = (x); if (e_ != cudaSuccess) { fprintf(stderr, "CUDA %s at %s:%d\n", cudaGetErrorString(e_), __FILE__, __LINE__); exit(3); } } while (0)
 static_assert(sizeof(H5Req) == 72, "H5Req size");
-static_assert(sizeof(H5Res) == 24, "H5Res size");
+static_assert(sizeof(H5Res) == 40, "H5Res size");
 
 __constant__ H5Geo cG;
 struct H5Line { uint32_t field, plants; double lam, q0, q1, q2; };

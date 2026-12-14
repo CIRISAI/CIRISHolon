@@ -8,7 +8,8 @@
 //   node hand5_gdrive.mjs <lam> <field> <axis_q> <q> <tol> <plants> <threads> [max_evals]
 //        [--i0 | --i0 <re_bits> <im_bits>] [--cost-only] [--amax <f64>] [--abig <f64>]
 //        [--drop-cube <p>] [--drop-shell <m>] [--rules path] [--dev-threads T] [--batch N] [--timeout s]
-//        [--plant-order | --plant-order-all | --plant-rule-order] [--box-digest] [--slice s] [--checkpoint file]
+//        [--plant-order | --plant-order-all | --plant-rule-order] [--box-digest] [--abs-mass] [--slice s] [--checkpoint file]
+// --abs-mass prints the line's absolute weight W and mass A (HAND5_AMEND2 section 3, G-W6 part (b)'s case-1 bound)
 // --slice s: take the card a slice of at most s device seconds at a time, each under the GPU lock at or below 75 C
 // (the driver takes the lock itself; run it outside gpu/gpu_job.sh); --timeout then counts device seconds.
 // --checkpoint file: append each finished task; a rerun of the same line skips them.
@@ -212,7 +213,8 @@ function geometry(nodeList, qVec, amax, abig, i0Mode) {
   return { c, a, n, node, big, noct, nN, nested };
 }
 
-// ---- the device: hand5_rules on a pipe
+// ---- the device: hand5_rules on a pipe (results of RES bytes: r0, r1, kcalls, wholebox, aw, am)
+const RES = 40;
 class Rules {
   constructor(path, devThreads, geo, line) {
     this.p = spawn(path, ['--threads', String(devThreads)], { stdio: ['pipe', 'pipe', 'inherit'] });
@@ -240,13 +242,13 @@ class Rules {
   async run(reqBuf, n) {
     if (this.dead) throw new Error(this.dead);
     const hdr = Buffer.alloc(4); hdr.writeUInt32LE(n, 0);
-    this.want = n * 24 + 4;
+    this.want = n * RES + 4;
     const pr = new Promise((res) => { this.resolve = res; });
     this.p.stdin.write(Buffer.concat([hdr, reqBuf]));
     this.pump();
     const out = await pr;
     if (!out) throw new Error(this.dead);
-    const e = out.readUInt32LE(n * 24);
+    const e = out.readUInt32LE(n * RES);
     if (e !== 0) throw new Error(`the device's integrand refused or returned a non-finite value (flag ${e})`);
     return out;
   }
@@ -278,6 +280,7 @@ const gpuTemp = () => {
   let timeoutS = 0;
   let plantOrder = false;
   let boxDigest = false;
+  let absMass = false;
   let sliceS = 0;
   let lockPath = '/home/emoore/CIRISHolon/.claude/gpu.lock';
   let useTemp = true;
@@ -323,6 +326,8 @@ const gpuTemp = () => {
       sliceS = Number(rawArgs[++i]);
     } else if (rawArgs[i] === '--checkpoint') {
       ckptPath = rawArgs[++i];
+    } else if (rawArgs[i] === '--abs-mass') {
+      absMass = true;
     } else if (rawArgs[i] === '--box-digest') {
       boxDigest = true;
     } else if (rawArgs[i] === '--plant-order') {
@@ -458,6 +463,7 @@ const gpuTemp = () => {
       this.depth = new Int32Array(this.cap); this.kid = new Int32Array(this.cap); this.sum = new Float64Array(2 * this.cap);
       this.vol0 = (spec[7] * spec[8]) * spec[9];
       this.acc0 = 0.0; this.acc1 = 0.0; this.evals = 0n; this.boxes = 0n; this.capped = 0n; this.kcalls = 0n;
+      this.aw = 0.0; this.am = 0.0; // the accepted boxes' absolute weight and mass (HAND5_AMEND2 section 3)
       this.open = 0; // nodes awaiting expansion or in flight
     }
     add(c0, c1, c2, h0, h1, h2, v0, v1, d) {
@@ -552,7 +558,7 @@ const gpuTemp = () => {
       if (rows[0] !== '# ' + lineKey) throw new Error(`checkpoint ${ckptPath} is another line's (${rows[0]})`);
       for (const r of rows.slice(1)) {
         const o = JSON.parse(r);
-        done[o.task] = { task: o.task, acc0: parseF64(o.acc0), acc1: parseF64(o.acc1), evals: BigInt(o.evals), boxes: BigInt(o.boxes), capped: BigInt(o.capped), kcalls: BigInt(o.kcalls), dig: BigInt(o.dig) };
+        done[o.task] = { task: o.task, acc0: parseF64(o.acc0), acc1: parseF64(o.acc1), evals: BigInt(o.evals), boxes: BigInt(o.boxes), capped: BigInt(o.capped), kcalls: BigInt(o.kcalls), dig: BigInt(o.dig), aw: o.aw ?? 0, am: o.am ?? 0 };
       }
     } else writeFileSync(ckptPath, '# ' + lineKey + '\n');
   }
@@ -565,10 +571,10 @@ const gpuTemp = () => {
   let plantAt = null;
   const finish = (tr) => {
     tr.replay();
-    done[tr.task] = { task: tr.task, acc0: tr.acc0, acc1: tr.acc1, evals: tr.evals, boxes: tr.boxes, capped: tr.capped, kcalls: tr.kcalls, dig: tr.dig };
+    done[tr.task] = { task: tr.task, acc0: tr.acc0, acc1: tr.acc1, evals: tr.evals, boxes: tr.boxes, capped: tr.capped, kcalls: tr.kcalls, dig: tr.dig, aw: tr.aw, am: tr.am };
     if (ckptPath) {
       appendFileSync(ckptPath, JSON.stringify({ task: tr.task, acc0: hex(tr.acc0), acc1: hex(tr.acc1), evals: String(tr.evals),
-        boxes: String(tr.boxes), capped: String(tr.capped), kcalls: String(tr.kcalls), dig: '0x' + tr.dig.toString(16) }) + '\n');
+        boxes: String(tr.boxes), capped: String(tr.capped), kcalls: String(tr.kcalls), dig: '0x' + tr.dig.toString(16), aw: tr.aw, am: tr.am }) + '\n');
     }
   };
   for (const r of done) if (r) claimed += r.evals;
@@ -625,7 +631,7 @@ const gpuTemp = () => {
     try { out = await dev.run(buf, n); } catch (err) { if (killed) break; throw err; }
     j = 0;
     for (const tr of roots) {
-      const r0 = out.readDoubleLE(24 * j), r1 = out.readDoubleLE(24 * j + 8), kc = out.readUInt32LE(24 * j + 16);
+      const r0 = out.readDoubleLE(RES * j), r1 = out.readDoubleLE(RES * j + 8), kc = out.readUInt32LE(RES * j + 16);
       j++;
       const s = tr.spec;
       tr.boxes += 1n; tr.evals += 64n; tr.kcalls += BigInt(kc);
@@ -639,8 +645,10 @@ const gpuTemp = () => {
       const h0 = tr.box[6 * i + 3], h1 = tr.box[6 * i + 4], h2 = tr.box[6 * i + 5];
       const hc0 = h0 / 2.0, hc1 = h1 / 2.0, hc2 = h2 / 2.0;
       const v0 = new Float64Array(8), v1 = new Float64Array(8);
+      let kaw = 0.0, kam = 0.0;
       for (let k = 0; k < 8; k++) {
-        v0[k] = out.readDoubleLE(24 * j); v1[k] = out.readDoubleLE(24 * j + 8); tr.kcalls += BigInt(out.readUInt32LE(24 * j + 16));
+        v0[k] = out.readDoubleLE(RES * j); v1[k] = out.readDoubleLE(RES * j + 8); tr.kcalls += BigInt(out.readUInt32LE(RES * j + 16));
+        kaw += out.readDoubleLE(RES * j + 24); kam += out.readDoubleLE(RES * j + 32);
         j++;
       }
       let sum0 = 0.0;
@@ -669,6 +677,7 @@ const gpuTemp = () => {
           }
         }
         tr.kid[i] = -1; tr.sum[2 * i] = sum0; tr.sum[2 * i + 1] = sum1;
+        tr.aw += kaw; tr.am += kam;
       } else {
         const base = tr.n;
         for (let k = 0; k < 8; k++) {
@@ -767,11 +776,17 @@ const gpuTemp = () => {
     ? 're_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN'
     : `re_bits=${hex(re)} im_bits=${hex(im)} re=${re.toExponential(16)} im=${im.toExponential(16)} ` +
       `d_re_bits=${hex(dRe)} d_im_bits=${hex(dIm)} i0_re_bits=${hex(i0Re)} i0_im_bits=${hex(i0Im)}`;
-  let digStr = '';
+  let absStr = '';
+  if (absMass) {
+    let aw = 0.0, am = 0.0;
+    for (let t = 0; t < nTasks; t++) { aw += get(t).aw; am += get(t).am; }
+    absStr = ` abs_w=${(aw / TWO_PI_3).toExponential(6)} abs_m=${(am / TWO_PI_3).toExponential(6)} abs_tasks=${nTasks}`;
+  }
+  let digStr = absStr;
   if (boxDigest) {
     let h = FNV_OFF;
     for (let t = 0; t < nTasks; t++) h = foldBits(h, get(t).dig);
-    digStr = ` box_digest=0x${h.toString(16).padStart(16, '0')}`;
+    digStr = absStr + ` box_digest=0x${h.toString(16).padStart(16, '0')}`;
   }
   console.log(`OK ${head} ${value} ${counts()}${digStr} secs=${secs.toFixed(3)}`);
   if (plantOrder) console.error(`plant-order: ${planted ? 'one box summed in the reverse child order: ' + JSON.stringify(plantAt) : 'no box where the reverse order moves a bit'}`);

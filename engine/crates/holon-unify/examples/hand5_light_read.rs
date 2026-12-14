@@ -16,7 +16,7 @@ const B: f64 = 2e-5;
 const NF2: f64 = 6.0; // 2 N_f: the four-band read is per block (stake section 2)
 
 #[derive(Clone, Copy, Debug)]
-struct Rec { re: f64, im: f64, evals: u64, capped: u64 }
+struct Rec { re: f64, im: f64, evals: u64, capped: u64, boxes: u64, ext: u64, cube: u64, shell: u64, aw: f64, am: f64, tasks: u64 }
 
 fn parse(paths: &[String]) -> (HashMap<String, Rec>, Vec<String>) {
     let mut m = HashMap::new();
@@ -27,7 +27,10 @@ fn parse(paths: &[String]) -> (HashMap<String, Rec>, Vec<String>) {
             if !line.starts_with("OK ") { bad.push(format!("{id}: {}", line.split_whitespace().next().unwrap_or(""))); continue; }
             let kv: HashMap<&str, &str> = line.split_whitespace().filter_map(|t| t.split_once('=')).collect();
             let bits = |k: &str| f64::from_bits(u64::from_str_radix(kv[k].trim_start_matches("0x"), 16).unwrap());
-            m.insert(id.to_string(), Rec { re: bits("re_bits"), im: bits("im_bits"), evals: kv["evals"].parse().unwrap(), capped: kv["capped"].parse().unwrap() });
+            let u = |k: &str| kv.get(k).map(|v| v.parse::<u64>().unwrap()).unwrap_or(0);
+            let f = |k: &str| kv.get(k).map(|v| v.parse::<f64>().unwrap()).unwrap_or(f64::NAN);
+            m.insert(id.to_string(), Rec { re: bits("re_bits"), im: bits("im_bits"), evals: u("evals"), capped: u("capped"), boxes: u("boxes"),
+                ext: u("ext_boxes"), cube: u("cube_boxes"), shell: u("shell_boxes"), aw: f("abs_w"), am: f("abs_m"), tasks: u("abs_tasks") });
         }
     }
     (m, bad)
@@ -48,6 +51,13 @@ fn fit_m0(qs: &[f64], ys: &[f64]) -> f64 {
 }
 
 struct Pair { j: usize, a: usize, d0: f64, l6: f64, d05: f64, l5: f64 }
+
+/// the weights c_q of D0 in the 6-point fit (D0 = sum c_q Delta_q), from the fit itself on unit vectors
+fn c6() -> [f64; 6] {
+    let mut c = [0.0; 6];
+    for i in 0..6 { let mut y = [0.0; 6]; y[i] = 1.0; c[i] = fit_dl(&QS, &y).0; }
+    c
+}
 
 /// light's pairs (j, a) from the lines of one set and class: Delta(q) = Z_E^(a) - Z_B^(c), Z_E from the scalar along a,
 /// Z_B from the link A_a (field a + 1) along j, as HAND-1's reader (`hand1_read.rs`), per block (2 N_f)
@@ -153,21 +163,45 @@ fn main() {
         let spread = v.iter().cloned().fold(f64::MIN, f64::max) - v.iter().cloned().fold(f64::MAX, f64::min);
         say("G-W7", format!("{pol}: the 3 values of delta over the axes spread {:.3e} against b / 3 = {:.3e}", spread, ng_bar), spread <= ng_bar);
     }
-    // G-W6 and P-W10: the reversed carrier's delta_gamma against the forward's
-    match pairs(&m, "gw6", "T", 0.0, None) {
-        Some(rv) => {
-            let w = full.iter().zip(&rv).map(|(f, r)| (f.d0 / 2.0 - r.d0 / 2.0).abs()).fold(0.0, f64::max);
-            say("G-W6", format!("the reversed carrier's delta against the forward's, largest difference over the 6 pairs {:.3e} against 1e-10", w), w <= 1e-10);
-            match m.get("PW10") {
-                Some(&p) => {
-                    let pv = pairs(&m, "gw6", "T", 0.0, Some(("gw6_s_a0_q0.035_T", p))).unwrap();
-                    let w10 = full.iter().zip(&pv).map(|(f, r)| (f.d0 / 2.0 - r.d0 / 2.0).abs()).fold(0.0, f64::max);
-                    say("P-W10", format!("beat_rev_list's matrix in both blocks (one line): largest difference {:.3e}: {}", w10, if w10 > 1e-10 { "CAUGHT" } else { "NOT CAUGHT" }), w10 > 1e-10);
+    // G-W6 part (b) and P-W10's part (b) (HAND5_AMEND2 sections 3 and 4); part (a) is gw6_part_a.sh's record
+    {
+        const U: f64 = 1.1102230246251565e-16;
+        const RHO: f64 = 2.907e-14;
+        let tq = |q: f64| 1e-10 * (q / QMIN).powi(2);
+        let pairs_b = [("read_s_a0_q0.035_T", "gw6b_s_a0_q0.035_T", 0.035, 0usize, 36.0),
+                       ("read_f2_a0_q0.035_T", "gw6b_f2_a0_q0.035_T", 0.035, 0usize, 72.0),
+                       ("read_f3_a0_q0.00625_T", "gw6b_f3_a0_q0.00625_T", 0.00625, 5usize, 72.0)];
+        for (fid, rid, q, qi, wden) in pairs_b {
+            match (m.get(fid), m.get(rid)) {
+                (Some(f), Some(r)) => {
+                    let same = f.evals == r.evals && f.boxes == r.boxes && f.capped == r.capped && f.ext == r.ext && f.cube == r.cube && f.shell == r.shell;
+                    let d = (f.re - r.re).abs().max((f.im - r.im).abs());
+                    println!("  G-W6(b) {rid}: forward evals {} boxes {} capped {} ext {} cube {} shell {}; reversed evals {} boxes {} capped {} ext {} cube {} shell {}",
+                        f.evals, f.boxes, f.capped, f.ext, f.cube, f.shell, r.evals, r.boxes, r.capped, r.ext, r.cube, r.shell);
+                    let wline = c6()[qi].abs() / (wden * q * q);
+                    if same {
+                        // case 1: n = 64 + 8 + N_acc + N_tasks, N_acc from the counts
+                        let t = f.tasks as f64;
+                        let e = (f.boxes as f64 - t) / 8.0;
+                        let nacc = e - (e - t) / 8.0;
+                        let a = f.am.max(r.am);
+                        let w = f.aw.max(r.aw);
+                        let b1 = RHO * (w + a) + 2.0 * U * (72.0 + nacc + t) * a;
+                        say("G-W6(b)", format!("{rid}: case 1 (the trees are the same): |dE2| = {:.3e} against B1 = {:.3e}; |dE2| x its weight in delta_gamma = {:.3e} beside 1e-10 (reported)", d, b1, d * wline), d <= b1 && a.is_finite());
+                    } else {
+                        let nb = (f.boxes as i64 - r.boxes as i64).abs();
+                        say("G-W6(b)", format!("{rid}: case 2 (a split flipped: boxes differ by {nb}, ext {}, cube {}, shell {}): |dE2| = {:.3e} against 2 T(q) = {:.3e}; x its weight {:.3e} (reported)",
+                            (f.ext as i64 - r.ext as i64).abs(), (f.cube as i64 - r.cube as i64).abs(), (f.shell as i64 - r.shell as i64).abs(), d, 2.0 * tq(q), d * wline), d <= 2.0 * tq(q));
+                    }
                 }
-                None => say("P-W10", "line PW10 absent".into(), false),
+                _ => say("G-W6(b)", format!("{fid} or {rid} absent"), false),
             }
         }
-        None => { say("G-W6", "lines gw6_* absent".into(), false); say("P-W10", "not run without G-W6's lines".into(), false); }
+        match (m.get("read_s_a0_q0.035_T"), m.get("gw6b_PW10_s_a0_q0.035_T")) {
+            (Some(f), Some(p)) => { let d = (f.re - p.re).abs().max((f.im - p.im).abs());
+                say("P-W10(b)", format!("beat_rev_list's matrix in both blocks: |dE2| = {:.3e}, must pass 2 T(0.035) = {:.3e}: {}", d, 2.0 * tq(0.035), if d > 2.0 * tq(0.035) { "CAUGHT" } else { "NOT CAUGHT" }), d > 2.0 * tq(0.035)); }
+            _ => say("P-W10(b)", "lines absent".into(), false),
+        }
     }
     // P-W6: a synthetic ln(1/q) / (12 pi^2) added to Z_E; outcome 2's test (|L| / 2 > b / ln(1/q_min) on a pair) must fire
     {

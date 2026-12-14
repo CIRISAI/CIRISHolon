@@ -31,9 +31,12 @@ struct H5Req {
   double sg, c0, c1, c2, h0, h1, h2;
 };
 // one rule's result: the sum, the kernel calls (driver's kcalls), and whether it took the whole-box path
+// and (HAND5_AMEND2 section 3, G-W6 part (b)) the rule's absolute weight aw = sum |w g| sum_v |c_v| and absolute mass
+// am = sum |w g| sum_v |c_v| (|re f_v| + |im f_v|), formed beside the sums and changing none of their bits
 struct H5Res {
   double r0, r1;
   uint32_t kcalls, wholebox;
+  double aw, am;
 };
 
 #ifdef H5_HOST
@@ -110,7 +113,12 @@ RIN void r_dat(const H5Geo &G, const double *f, double &v0, double &v1) {
 
 // one rule, pass 0 (write the points) or pass 1 (the sum)
 RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5Slots &S) {
-  H5Res out; out.r0 = 0.0; out.r1 = 0.0; out.kcalls = 0u; out.wholebox = 0u;
+  H5Res out; out.r0 = 0.0; out.r1 = 0.0; out.kcalls = 0u; out.wholebox = 0u; out.aw = 0.0; out.am = 0.0;
+  const double cv[3] = {G.nv == 1u ? 1.0 : 0.5, 0.5, 1.0};
+  auto absAdd = [&](double wg, const double *f) {
+    const double a = r_abs(wg);
+    for (uint32_t v = 0; v < G.nv; v++) { out.aw += a * cv[v]; out.am += a * cv[v] * (r_abs(f[2 * v]) + r_abs(f[2 * v + 1])); }
+  };
   const uint32_t nv = G.nv;
   const double c0 = R.c0, c1 = R.c1, c2 = R.c2, h0 = R.h0, h1 = R.h1, h2 = R.h2;
   int pt = 0;
@@ -158,6 +166,7 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
             if (pass == 0) use(k0, k1, k2);
             else {
               const double *f = fat();
+              absAdd(w, f);
               for (uint32_t v = 0; v < nv; v++) {
                 const double t0 = w * f[2 * v], t1 = w * f[2 * v + 1];
                 if (rev) { P0[3 * pt + v] = t0; P1[3 * pt + v] = t1; PU[pt] = 1u; }
@@ -194,6 +203,7 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
           if (pass == 0) use(k0, k1, k2);
           else {
             double v0, v1; r_dat(G, fat(), v0, v1);
+            absAdd(w * g, fat());
             const double t0 = (w * (g * v0)), t1 = (w * (g * v1));
             if (rev) { P0[pt] = t0; P1[pt] = t1; PU[pt] = 1u; }
             else { r0 = r0 + t0; r1 = r1 + t1; }
@@ -237,6 +247,7 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
           if (pass == 0) use(kk[0], kk[1], kk[2]);
           else {
             double v0, v1; r_dat(G, fat(), v0, v1);
+            absAdd(w * jw, fat());
             const double t0 = (w * (jw * v0)), t1 = (w * (jw * v1));
             if (rev) { P0[pt] = t0; P1[pt] = t1; PU[pt] = 1u; }
             else { r0 = r0 + t0; r1 = r1 + t1; }
@@ -274,6 +285,7 @@ RIN H5Res r_rule(const H5Geo &G, const H5Req &R, uint32_t r, int pass, const H5S
           if (pass == 0) use(kk[0], kk[1], kk[2]);
           else {
             double v0, v1; r_dat(G, fat(), v0, v1);
+            absAdd(w * ww, fat());
             const double t0 = (w * (ww * v0)), t1 = (w * (ww * v1));
             if (rev) { P0[pt] = t0; P1[pt] = t1; PU[pt] = 1u; }
             else { r0 = r0 + t0; r1 = r1 + t1; }

@@ -6,7 +6,8 @@
 // at the measured rate (points a second for the field, --rate0 and --rate1).
 // usage: node light_lines.mjs <set> [--rate0 pts_per_s] [--rate1 pts_per_s]
 //   sets: i0 (the link I0s, forward and reversed), gates (G-W4, G-W9 and P-W8, P-W3, P-W10), read (the 108 lines),
-//         gw6 (the 54 reversed lines), pw7 (P-W7's 54 lines)
+//         gw6b (G-W6 part (b)'s reversed lines and P-W10's, HAND5_AMEND2), pw7 (P-W7's 54 lines); gw6 (the stake's 54
+//         reversed lines) is not taken (HAND5_AMEND2 section 5)
 const args = process.argv.slice(2);
 const set = args[0];
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? Number(args[i + 1]) : d; };
@@ -49,18 +50,26 @@ if (set === 'i0') {
   // P-W3: the pair sum of E's contact left out, the link A_1 on axis 0 at the window's q, at T2(q), its own I0
   line('PW3_I0', 2, 0, '0.035', T2(QMIN) / 4, 2, '--i0', I0FP / 10);
   for (const q of QS) line(`PW3_q${q}`, 2, 0, q, 0.75 * T2(Number(q)), 2, '--i0 I0:2:2');
-  // P-W10: the reversed carrier with beat_rev_list's matrix in both blocks, one line (the scalar, axis 0, q 0.035, T)
-  line('PW10', 0, 0, '0.035', T(0.035), 32, '');
+  // P-W10's line is in the gw6b set (HAND5_AMEND2 section 4)
+} else if (set === 'gw6b') {
+  // G-W6 part (b) (HAND5_AMEND2 section 3): the reversed lines of the three pairs, whose forward lines are read lines;
+  // P-W10's line on the scalar pair (section 4)
+  line('gw6b_s_a0_q0.035_T', 0, 0, '0.035', T(0.035), 16, '--abs-mass --box-digest');
+  line('gw6b_f2_a0_q0.035_T', 2, 0, '0.035', 0.75 * T(0.035), 16, '--i0 I0:2:16 --abs-mass --box-digest');
+  line('gw6b_f3_a0_q0.00625_T', 3, 0, '0.00625', 0.75 * T(0.00625), 16, '--i0 I0:3:16 --abs-mass --box-digest');
+  line('gw6b_PW10_s_a0_q0.035_T', 0, 0, '0.035', T(0.035), 32, '--abs-mass --box-digest');
 } else if (set === 'read' || set === 'gw6' || set === 'pw7') {
-  // the scalar lines first (they need no I0), then the links
+  // the scalar lines first (they need no I0), then the links; every read line carries the absolute mass and the box
+  // digest (extra fields only), which G-W6 part (b) reads on three of them
   const pl = set === 'gw6' ? 16 : 0;
+  const ex = set === 'read' ? '--abs-mass --box-digest' : '';
   const tolsOf = (q) => (set === 'pw7' ? [['T2', 1e-4]] : (set === 'gw6' ? [['T', T(Number(q))]] : [['T', T(Number(q))], ['T2', T2(Number(q))]]));
-  for (const q of QS) for (let a = 0; a < 3; a++) for (const [tn, tol] of tolsOf(q)) line(`${set}_s_a${a}_q${q}_${tn}`, 0, a, q, tol, pl, '');
+  for (const q of QS) for (let a = 0; a < 3; a++) for (const [tn, tol] of tolsOf(q)) line(`${set}_s_a${a}_q${q}_${tn}`, 0, a, q, tol, pl, ex);
   for (const q of QS) for (let a = 0; a < 3; a++) for (const [tn, tol] of tolsOf(q)) {
-    for (const f of trans(a)) line(`${set}_f${f}_a${a}_q${q}_${tn}`, f, a, q, 0.75 * tol, pl, `--i0 I0:${f}:${pl}`);
+    for (const f of trans(a)) line(`${set}_f${f}_a${a}_q${q}_${tn}`, f, a, q, 0.75 * tol, pl, `--i0 I0:${f}:${pl} ${ex}`.trim());
   }
 } else {
-  console.error('usage: node light_lines.mjs <i0|gates|read|gw6|pw7> [--rate0 r] [--rate1 r]');
+  console.error('usage: node light_lines.mjs <i0|gates|read|gw6b|pw7> [--rate0 r] [--rate1 r]');
   process.exit(2);
 }
 console.log(rows.join('\n'));

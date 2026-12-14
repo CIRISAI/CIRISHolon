@@ -9,3 +9,7 @@ orphan holders after the kill: 0
 second run rc 0 ; tasks checkpointed 3104
 device: 8 session(s), 659.2 s on the card, 659.4 s wall
 RESUMED LINE MATCHES the CPU driver in every field incl box_digest
+
+The absolute weight and mass (HAND5_AMEND2 section 3, --abs-mass; each rule's aw and am formed beside its sums): case
+(ii) on the host server with --box-digest --abs-mass: the line equal to the CPU driver's in every field and the box
+digest, the abs_ fields set aside; abs_w = 1.000199e+0, abs_m = 2.750953e-1 (lam = 0.3, off the staked point).

@@ -99,7 +99,8 @@ are HAND-7's read (its G-V7).
 ## The read once a frame
 
 The other cadence, five hops and then one width-zero read along colour, is a different carrier
-(`HAND8_STAKE.md`, ca4a25b4 on `unify/lambda-star`, "the forms at the frame's cadence"). A frame's leak is
+(`HAND8_STAKE.md`, ca4a25b4 on `unify/lambda-star`, "the forms at the frame's cadence"; the working is
+`FRAME_CADENCE_NOTE.md`, 7c97ecf4 on the same branch). A frame's leak is
 `L_f = (1 - n · R_f n) / 2` for the frame's composed rotation `R_f`. Each frame turns every axis by `2 k_a` in total,
 and turns by `π` about the coordinate axes commute, so `R_f = I` at the eight points of `{0, π}^3` and `L_f` is zero
 there (`0` to `1e-16` on the referee). Seven nodes besides the origin are massless on it: `π e_a`, `(π, π, 0)` and

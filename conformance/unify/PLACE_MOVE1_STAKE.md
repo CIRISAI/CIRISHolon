@@ -18,6 +18,12 @@ with lane R's results are used by reference where named.
 - `CIRISHolon.OneClass.one_class_read`: a read on one class of sites leaves the other classes alone.
 - `CIRISHolon.SixCopies.class_is_two_sectors`, `two_sectors_opposite_parity`, `whole_step_keeps_sector`: the six sectors
   are three classes by two parities; a class is the two sectors `s` and `s + 3`.
+- `CIRISHolon.PlaceMove.class_vectors_orthogonal`, `moved_read_takes_nothing`: the three class vectors are orthogonal
+  (Hermitian), and a read on class `m` takes nothing from class `l ≠ m` (`(Locks.rate Γ m).mulVec v_l = 0`).
+  `real_class_axes`: colour's axis and `sqrt (2/3) (1, -1/2, -1/2)` are unit and orthogonal real axes; the class vectors
+  of classes 1 and 2 are complex conjugates sharing one real plane. `place_move_share`, `place_move_is_c_zero`: a move of
+  the read's place off class 0 is a change of real axis with `c = 0`, RipplesJoin's size at `c = 0`. `drift_excluded`: a
+  drifting axis is held to `d >= arccos ((B / 5.7e-5)^(1/4))` by the first frame's record.
 - `CIRISHolon.RipplesJoin.join_size`, `old_share_variance`: a change of the read with `c = (n . n')^2` writes a record of
   size `(1 - c) ...`, and an older record keeps the share `c`; `c = 0` is the change the measured ripples' size picks out
   (`RIPPLES_JOIN_NOTE.md`).
@@ -51,8 +57,18 @@ that frame? At the hand's size and at half and twice it.
 - **Sectors and classes.** BREAK-RANK-ONE-3's `B_s`, `s = 0 .. 5`, at each mode from T(eps)'s own copies; the read touches
   `B_0`. The class `l ∈ {0, 1, 2}` is the pair `{B_l, B_{l+3}}` (`class_is_two_sectors`); its weight
   `w_l (t) = |<B_l | ψ (t)>|^2 + |<B_{l+3} | ψ (t)>|^2` after `t` beats.
+- **The moves, and each one's `c` on the record's object.** A move `0 -> 1` or `0 -> 2` (off colour's class) is a change
+  of real axis with `c = 0` (`real_class_axes`, `place_move_is_c_zero`): RipplesJoin's real `c`. A move `1 -> 2` has
+  `c = 0` on the Hermitian overlap and on the rate (`class_vectors_orthogonal`, `moved_read_takes_nothing`), not as a real
+  axis: classes 1 and 2 share one real plane. A move `2 -> 0` is a move onto colour's class, real `c = 0` as `0 -> 2`
+  read backward.
 - **The start.** `ψ (0) = B_0`, the read's sector vector. Unread, `w_0` is the same from `B_0` and from AS1's class vector
   `(B_0 + B_3) / sqrt 2` (below); with the read the two differ by about `1e-5` in `c`.
+- **Which move is read.** The deciding view starts on class 0, so it reads the move `0 -> 1` (where `D > 0`) or
+  `0 -> 2` (where `D < 0`), both off colour's class, real `c = 0` on the record's object; the count of each is reported.
+  Beside it, deciding nothing, the same view from `B_1` (the move `1 -> 2` at `D > 0`, `1 -> 0` at `D < 0`) and from `B_2`
+  (`2 -> 0` at `D > 0`, `2 -> 1` at `D < 0`), each labelled with its move and its `c` as above. Unread the Fejér form is the
+  same from every start; the read touches sector 0 only.
 - **The view, mode by mode.** `t_m`: the first beat `t >= 1` at which `w_0` is lower than at the beat before and not higher than at
   the beat after (`w_0 (t) < w_0 (t - 1)`, `w_0 (t) <= w_0 (t + 1)`), with `w_0 (t) < 1/2`; the frame `n_m = 3 t_m`; the old class's share `c_m = w_0 (t_m)`; the
   class `l'_m` of largest weight at `t_m`. A split mode with no such beat to `T = 64` beats has not moved.
@@ -134,8 +150,8 @@ as a comparison; neither is a bar. The read's `c_m` is printed beside the note's
 
 - **MOVE-AT-n:** the hop off three moves the read's place one class at frame `n`, with the old class's share `c_m` there;
   the law in the hop's size. Its share is set beside the ripples' bound and its epoch beside `n_ask` (section 5).
-- **Owed beside it:** that the old class's share `c_m` is RipplesJoin's `c = (n . n')^2`, the overlap of the read's old
-  and new axes at a change (117).
+- **Beside it, on the record:** a move off class 0 is a change of real axis with `c = 0` (`place_move_is_c_zero`); the read
+  `c_m` is the old class's weight at the whole beat nearest the move, set beside that and beside the ripples' bound.
 - **NO-MOVE:** the hop off three at that size does not move the place within `T`.
 - **NOT-READ:** the gate and its number; the read is made again after an amendment committed alone.
 - **Owed, as runs of their own:** the hop's size from the walk (44, 133); the light families' masses from the same move
@@ -168,4 +184,7 @@ M-PARITY-PROTECT
 
 witness: `CIRISHolon.Locks.rate_rank_one`, `CIRISHolon.Locks.rate_class_vector`, `CIRISHolon.ThirdShare.class_weight_third`,
 `CIRISHolon.ForcedThree.step_three_keeps_class`, `CIRISHolon.ForcedThree.tripled_is_driven`,
-`CIRISHolon.OneClass.one_class_read`, `CIRISHolon.SixCopies.class_is_two_sectors`, `CIRISHolon.RipplesJoin.join_size`
+`CIRISHolon.OneClass.one_class_read`, `CIRISHolon.SixCopies.class_is_two_sectors`, `CIRISHolon.RipplesJoin.join_size`,
+`CIRISHolon.PlaceMove.class_vectors_orthogonal`, `CIRISHolon.PlaceMove.moved_read_takes_nothing`,
+`CIRISHolon.PlaceMove.real_class_axes`, `CIRISHolon.PlaceMove.place_move_share`, `CIRISHolon.PlaceMove.place_move_is_c_zero`,
+`CIRISHolon.PlaceMove.drift_excluded`

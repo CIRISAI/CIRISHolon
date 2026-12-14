@@ -1,6 +1,6 @@
 # CARRY-WALL-1: `8 pi` at the record's own cutoff, and the strong coupling it predicts
 
-**REVISED after one adversarial review, not frozen.** The draft as reviewed is `1657d893`. The review is
+**FROZEN 2026-12-14 by the lead, after one adversarial review (the revision is `58d642af`).** The draft as reviewed is `1657d893`. The review is
 `carry_wall1_prefreeze/REVIEW.md` (B 3, M 6, S 5, N 4), and every finding is answered item by item in
 `carry_wall1_prefreeze/REVIEW_RESPONSE.md`. No code for this stake exists, and the engine has not been run with the
 condition it stakes. Campaign 136, the gauge-couplings row. Records will be `conformance/unify/carry_wall1_runs/`.

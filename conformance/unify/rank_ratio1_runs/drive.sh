@@ -73,6 +73,7 @@ gcells)
 plants)
   node "$HOST" gcells "$ROOT" --plant one > "$LG/plant_one.txt" 2>&1; need plant_one ": CONVICTED"
   node "$HOST" gcells "$ROOT" --plant same > "$LG/plant_same.txt" 2>&1; need plant_same ": CONVICTED"
+  node "$HOST" gcells "$ROOT" --plant label > "$LG/plant_label.txt" 2>&1; need plant_label ": CONVICTED"
   # P-FORM: the form with a plus for the minus, on the box of 21 at its middle cell
   P="$ROOT/pform"; mkdir -p "$P"; cp "$ROOT/L21/C1.tab" "$P/"
   sched "form P-FORM L21 C1" 0.5 7200 node "$FORM" form "$P" 1 "$(node -e 'console.log(21 * 2 / (1024 * 21))')" 0.5 C 21 54 rows="$P/C1.rows" plant=pole > "$LG/plant_form_job.txt" 2>&1

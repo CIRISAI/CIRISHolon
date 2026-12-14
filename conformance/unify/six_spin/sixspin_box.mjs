@@ -73,7 +73,19 @@ if (MODE === 'form') {
     rt = rt.map((r0) => { const cand = roots(Hof(r0)); let best = cand[0]; for (const x of cand) if (abs2(sub(x, r0)) < abs2(sub(best, r0))) best = x; return best; });
     const rates = rt.map((x) => -Math.log(abs2(x))).sort((a, b) => a - b);
     res.push({ key, meas: [1, 2, 3, 4, 5].map((i) => G(v[i])), gb: -Math.log(v[0][0]), rates });
-    if (ROWS) appendFileSync(ROWS, `${key} ${rates.map(hx).join(' ')}\n`);
+    if (ROWS) {
+      // amendment 1: each level's eigenvector of H(z) by inverse iteration at its refined root, and its six content weights
+      // (pair 1 even, pair 1 odd, pair 2 even, pair 2 odd, middle, edge) for the mirror c -> -c, J = c + 3; levels in rate order
+      const solve = (M0, b0) => { const n = 6, M = M0.map((r, i) => [...r.map((x) => [...x]), [...b0[i]]]);
+        for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (abs2(M[r][i]) > abs2(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]]; if (abs2(M[i][i]) === 0) M[i][i] = c(1e-300);
+          const iv = inv(M[i][i]); for (let r = 0; r < n; r++) if (r !== i) { const fct = mulc(M[r][i], iv); for (let k = i; k <= n; k++) M[r][k] = sub(M[r][k], mulc(fct, M[i][k])); } }
+        return M.map((r, i) => mulc(r[n], inv(r[i]))); };
+      const lv = rt.map((r0) => { const Hm = Hof(r0).map((row, a) => row.map((x, b) => (a === b ? sub(x, r0) : x)));
+        let x = Array.from({ length: 6 }, () => c(1)); for (let it = 0; it < 3; it++) { x = solve(Hm, x); const nn = Math.sqrt(x.reduce((s, y) => s + abs2(y), 0)); x = x.map((y) => [y[0] / nn, y[1] / nn]); }
+        const h = 0.5, w = [abs2(add(x[4], x[2])) * h, abs2(sub(x[4], x[2])) * h, abs2(add(x[5], x[1])) * h, abs2(sub(x[5], x[1])) * h, abs2(x[3]), abs2(x[0])];
+        return { rate: -Math.log(abs2(r0)), w }; }).sort((p, q) => p.rate - q.rate);
+      appendFileSync(ROWS, `${key} ${rates.map(hx).join(' ')} ${lv.map((l) => l.w.map(hx).join(' ')).join(' ')}\n`);
+    }
   }
   // match: each measured light rate against the nearest root's rate (in ratio)
   const near = (x, rs) => rs.reduce((b, r) => (Math.abs(Math.log(r / x)) < Math.abs(Math.log(b / x)) ? r : b), rs[0]);

@@ -167,11 +167,23 @@ if (cmd === 'gcount') {
     }
     // G-SAME: the law (p at t = 1/2) and the form label at every box
     const law = (L, i) => { const ks = box[L].keys.filter((k) => [0, 1, 2].every((j) => box[L].cell[`12|${j}`].one[k][i])); const ps = ks.map((k) => lsq(turns(L).map(Math.log), [0, 1, 2].map((j) => Math.log(box[L].cell[`12|${j}`].g[k][i])))); const lo = i <= 2 ? 1.5 : 3.5, hi = i <= 2 ? 2.5 : 4.5; const n = ps.filter((p) => p > lo && p < hi).length; return { n, read: ks.length, ok: 2 * n > ks.length && ks.length > 0, med: median(ps) }; };
-    const label = (L, sfx, j, i) => { const c = box[L].cell[`${sfx}|${j}`]; const cnt = [0, 0, 0, 0, 0]; let tot = 0; for (const k of c.keys) { if (!c.one[k][i] || !c.rows.has(k)) continue; const lr = c.rows.get(k).slice(0, 5); const x = c.g[k][i]; let b = 0; for (let q = 1; q < 5; q++) if (Math.abs(Math.log(lr[q] / x)) < Math.abs(Math.log(lr[b] / x))) b = q; cnt[b]++; tot++; } const best = cnt.indexOf(Math.max(...cnt)); return 2 * cnt[best] > tot && tot > 0 ? best : -1; };
+    // amendment 1: a level is named by its content (pair 1 even, pair 1 odd, pair 2 even, pair 2 odd, middle, edge), the class
+    // of largest weight when it clears the second by theta^2, theta G-EVEN's median angle at the box and turn
+    const CLS = ['p1e', 'p1o', 'p2e', 'p2o', 'mid', 'edge'];
+    const GE = process.env.GEVEN_DIR ?? new URL('../logs', import.meta.url).pathname;
+    const theta = {}; for (const L of BOXES) { const ls = lines(`${GE}/geven_L${L}.txt`).filter((l) => l.startsWith(`G-EVEN box ${L}, turn`)); ls.forEach((l, q) => { theta[`${L}|${q}`] = Number(l.match(/median angle between u_1 and u_-1 ([^ ]+) rad/)[1]); }); }
+    const nameOf = (w, m) => { const o = w.map((x, q) => [x, q]).sort((a, b) => b[0] - a[0]); return o[0][0] - o[1][0] > m ? CLS[o[0][1]] : null; };
+    const nearest = (c, k, i) => { const lr = c.rows.get(k).slice(0, 5); const x = c.g[k][i]; let b = 0; for (let q = 1; q < 5; q++) if (Math.abs(Math.log(lr[q] / x)) < Math.abs(Math.log(lr[b] / x))) b = q; return b; };
+    const wOf = (c, k, q) => c.rows.get(k).slice(6 + 6 * q, 12 + 6 * q);
+    const label = (L, sfx, j, i) => { const c = box[L].cell[`${sfx}|${j}`]; const m = theta[`${L}|${j}`] ** 2; const cnt = new Map(); let tot = 0;
+      for (const k of c.keys) { if (!c.one[k][i] || !c.rows.has(k)) continue; let ii = i;
+        if (plant === 'label' && L === 21 && sfx === '12' && j === 1 && (i === 1 || i === 2)) ii = i === 1 ? 2 : 1; // P-LABEL: o_1's and o_2's names swapped
+        const nm = nameOf(wOf(c, k, nearest(c, k, ii)), m); tot++; if (nm) cnt.set(nm, (cnt.get(nm) ?? 0) + 1); }
+      let best = null, bn = 0; for (const [nm, n] of cnt) if (n > bn) { best = nm; bn = n; } return 2 * bn > tot && tot > 0 ? best : '-'; };
     const same = {};
     for (const i of [1, 2, 4, 5]) {
       let ok = true; const laws = BOXES.map((L) => law(L, i)); ok &&= laws.every((x) => x.ok);
-      const labs = []; for (const [, sfx] of STR) for (const j of [0, 1, 2]) { const ls = BOXES.map((L) => label(L, sfx, j, i)); labs.push(ls.join('/')); ok &&= ls[0] >= 0 && ls.every((x) => x === ls[0]); }
+      const labs = []; for (const [, sfx] of STR) for (const j of [0, 1, 2]) { const ls = BOXES.map((L) => label(L, sfx, j, i)); labs.push(ls.join('/')); ok &&= ls[0] !== '-' && ls.every((x) => x === ls[0]); }
       same[i] = ok;
       say(`G-SAME ${NAMES[i]}: law ${BOXES.map((L, q) => `box ${L} ${laws[q].n} of ${laws[q].read} in the cell (median p ${f(laws[q].med, 3)})`).join('; ')}; form labels by cell (15/21/27) ${labs.join(' ')}: ${ok ? 'GREEN' : 'RED'}`);
     }
@@ -182,6 +194,11 @@ if (cmd === 'gcount') {
       const ok = meds.every((m) => m >= 0.875 && m <= 1.125); gform &&= ok;
       say(`G-FORM box ${L}, ${tag(j, sfx)}: the form's nearest light level over the kernel's rate, medians ${meds.map((m) => f(m, 5)).join(', ')} (o_1, o_2, e_2, e_3)${ok ? '' : ' RED'}`);
     }
+    // amendment 1, section 4: the crossing cells, per box, against the order at j = 0, strength 1/2
+    for (const L of BOXES) { const ord = (sfx, j) => { const c = box[L].cell[`${sfx}|${j}`]; const m = theta[`${L}|${j}`] ** 2; const cnt = new Map(); for (const k of c.keys) { if (!c.rows.has(k)) continue; const s = [0, 1, 2, 3, 4].map((q) => nameOf(wOf(c, k, q), m) ?? '-').join(','); cnt.set(s, (cnt.get(s) ?? 0) + 1); } let b = '', n = 0; for (const [s, x] of cnt) if (x > n) { b = s; n = x; } return b; };
+      const ref = ord('12', 0); let cross = 0; const list = []; for (const [snm, sfx] of STR) for (const j of [0, 1, 2]) { const o = ord(sfx, j); if (o !== ref) cross++; list.push(`${snm}/j${j} ${o}`); }
+      say(`crossing box ${L}: ${cross} of 9 cells order their named light levels by rate otherwise than the cell j = 0, strength 1/2 (${ref}); by cell: ${list.join('; ')}`); }
+    if (plant === 'label') { say(`P-LABEL (o_1's and o_2's names swapped on the box of 21, j = 1, strength 1/2): G-SAME for o_1 ${same[1] ? 'passes' : 'fails'}, for o_2 ${same[2] ? 'passes' : 'fails'}: ${!same[1] && !same[2] ? 'CONVICTED' : 'NOT CONVICTED'}`); done(!same[1] && !same[2]); }
     if (oneB) { say(`P-ONE (o_1's series replaced by b's): ${goneOk ? 'G-ONE passes: NOT CONVICTED' : 'G-ONE fails: CONVICTED'}`); done(!goneOk); }
     if (swap27) { say(`P-SAME (e_2's and e_3's tables swapped on the box of 27): G-SAME for e_2 ${same[4] ? 'passes: NOT CONVICTED' : 'fails: CONVICTED'}`); done(!same[4]); }
     writeFileSync(`${ROOT}/same.txt`, [1, 2, 4, 5].map((i) => `${i} ${same[i] ? 1 : 0}`).join('\n') + '\n');

@@ -765,6 +765,7 @@ fn compound() {
     let mut variants: Vec<(String, WF, WF)> = Vec::new();
     variants.push(("once-a-beat, mu = K_b, HAND-5 mirror".into(), Box::new(|lam, k| once_w(kb_gamma(lam, k).0, k)), Box::new(|_lam, k| first_frame_both(k))));
     variants.push(("once-a-beat, Gamma = -ln(1 - K_b), HAND-5 mirror".into(), Box::new(|lam, k| once_w(kb_gamma(lam, k).1, k)), Box::new(|_lam, k| first_frame_both(k))));
+    variants.push(("control: HAND-5's carrier, m = lambda G / 3 (first order), HAND-5 mirror".into(), Box::new(|lam, k| once_w(holon_unify::hand5e::hop_leaks(lam, k).iter().sum(), k)), Box::new(|_lam, k| first_frame_both(k))));
     variants.push(("once-a-beat, mu = K_b, own-adjoint mirror".into(), Box::new(|lam, k| once_w_own(kb_gamma(lam, k).0, k)), Box::new(|_lam, k| first_frame_own(k))));
     variants.push(("once-a-beat, Gamma = -ln(1 - K_b), own-adjoint mirror".into(), Box::new(|lam, k| once_w_own(kb_gamma(lam, k).1, k)), Box::new(|_lam, k| first_frame_own(k))));
     for (fname, f) in [("mu_i = lam p_i", form_mu as fn(f64) -> f64), ("gamma_i = -ln(1 - lam p_i)", form_gamma), ("sin^2 mu_i = lam p_i", form_sin2)] {

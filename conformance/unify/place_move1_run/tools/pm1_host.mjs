@@ -43,7 +43,9 @@ function refs(tag, plant) {
       const DD = sg * 2 * Math.PI * eps * r;
       let dep = 0, folded = false;
       for (let j = 0; j < 6; j++) { const x = a + j * DD; if (x < 0 || x > Math.PI) folded = true; dep = Math.max(dep, Math.abs(fold(x) - om[j])); }
-      if (dep < best.dep) best = { dep, r, folded };
+      // a fit within the bar that does not leave [0, pi] is preferred: the same phases read as the unfolded line
+      const pass = dep <= 6 * NU, bpass = best.dep <= 6 * NU;
+      if ((pass && !bpass) || (pass === bpass && (bpass ? (best.folded && !folded) || (best.folded === folded && dep < best.dep) : dep < best.dep))) best = { dep, r, folded };
     }
     const ratio = eps === 0 ? 0 : Math.abs(Dd) / (2 * Math.PI * eps);
     out.set(Number(w[1]), { eps, D: Dd, dep: best.dep, r: best.r, folded: best.folded, ratio, split: Math.abs(Dd) > 6 * NU || (best.folded && best.dep <= 6 * NU) });

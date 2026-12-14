@@ -9,7 +9,10 @@ class only); `ClosedGroup.turnAbout`, `lossChance`, `hop_read_is_contact`, `colo
 `Meeting.product` (the pair's whole, and two things that hold nothing between them); `ClosedGroup.lossChance_eq` and
 `SixSpin.read_keeps_trace` (the branch weight as the chance, and the two branches keeping the whole). The act's
 outcomes: `ForceWholeAct.act_whole` (`lean/CIRISHolon/ForceWholeAct.lean`: 19 theorems, zero errors, no `sorry`,
-`#print axioms` only the standard three; eight planted false statements refused). Steps 3, 6 and 11 of the straight line: a closed set holds one whole, read as the group, never as the
+`#print axioms` only the standard three; eight planted false statements refused). The act's angle beside the hand:
+`ForceWholeHand.independent` (`lean/CIRISHolon/ForceWholeHand.lean`: 8 theorems, zero errors, no `sorry`, the standard
+axioms only; six planted false statements refused), with `ClosedGroupHand.branch_setting`, `ClosedGroupHand.kept_is_not_drive`,
+`ForcedThree.kick_proportional_is_turn`, `ClosedGroup.colour_loss_is_leak`, `ClosedGroup.beat_loss_sum`, `ReadLeak.leak`. Steps 3, 6 and 11 of the straight line: a closed set holds one whole, read as the group, never as the
 lone word. Campaigns 136 and 130, the gauge-couplings row of the fair table. No stake: nothing here is a read.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE, M-COND-PROBE. The sector the plant acts on is the Lean statement
@@ -38,6 +41,14 @@ act's strength: on colour's axis it fixes the act's angle, `theta^2 = 3` at firs
 exactly.**
 
 The remaining statement is a theorem fixing the act's angle.
+
+**The act's angle and the hand's strength are not the same object, and in the record's definitions neither is a
+function of the other. All three of the act's angle `theta`, HAND-5's strength `lambda` and the drive's setting `m` are
+read off one function, the read's chance after a hop on colour's axis: `theta` sets the angle inside it, `lambda`
+multiplies its sum over the beat's fifteen hops, and `m` multiplies the mode and is `1` or `-1` on the kept beat. The
+definition that joins `theta` to `lambda`: the act's chance on a word is the hand's chance at strength `lambda` on one
+hop `(a, w)` at mode `k`. Under it `sin^2 (theta t / 2) = lambda sin^2 (w k_a / 2)`, and at `lambda = 1` the act's turn
+is the hop's.**
 
 ## Proved
 
@@ -90,6 +101,19 @@ Smallest piece first.
     `4 arcsin (sqrt 3 / 4) = 1.79133` (arith); read through the first-order coefficient `g2 = theta^2 / 6`, the second gives `g2 = 0.53481` and
     `1/alpha_U = 4 pi / g2 = 23.497` (arith), beside the first's `8 pi = 25.1327`. Printed, deciding nothing.
 
+12. **The act and a hop are one chance** (`ForceWholeHand`). When the act's turn on a word, `theta t`, equals the hop
+    `(a, w)`'s turn at mode `k`, `w k_a`, the act's chance is that hop's leak (`act_is_hop_leak`).
+13. **The hand multiplies the sum.** HAND-5's mass at strength `lambda`, `lambda G(k) / 3`, is `lambda` times the
+    fifteen hops' chances added (`hand_scales_sum`).
+14. **No shared variable.** For every `lambda` the hand's mass is defined, and the act's first-order whole fixes
+    `theta^2 = 3` whatever `lambda` is (`independent`).
+15. **The setting is whole.** The kept beat's setting is `1` or `-1` on each line (`setting_whole`), and no whole
+    number squared is `3` (`angle_not_setting`): the act's first-order angle is not a whole-hop setting.
+16. **The join and its map.** With the joining definition as the hypothesis `hjoin`,
+    `sin^2 (theta t / 2) = lambda sin^2 (w k_a / 2)` (`join_map`); at `lambda = 1`, `cos (theta t) = cos (w k_a)`
+    (`join_at_one`); on the eight words of charge `1/2`, `hone`'s exact form `sin^2 (theta / 4) = 3/16` becomes
+    `lambda sin^2 (w k_a / 2) = 3/16` (`join_whole`).
+
 ### The two parts of the hypothesis
 
 | part | state |
@@ -108,6 +132,10 @@ one theorem, not a run:
   the question campaign 44 carries for the hand.
 - Which of the two wholes is the coupling's statement, the first-order one or the exact one, is the same theorem's
   business: the record's coupling, `Whole.inverse_couplings` and HALF-1's `8 pi`, is the first-order coefficient.
+- **The join** (`ForceWholeHand.join_map`'s hypothesis) is a definition the record does not make: which hop and which
+  mode the act's chance on a word is the hand's chance at. With it, a theorem or a read of `lambda` at that hop and
+  mode gives `theta`. The price `0.0205` is the slowing per unit of the coupling: it multiplies a coupling that is
+  given and fixes none, so no value of `theta`, and no `1/alpha_U`, follows from it.
 - The meeting step of tier LADDER (`engine/kernel/SPEC_LADDER.md`, section 4, frozen, unbuilt) runs `Meeting`'s step at
   a strength the host sends. A run of it reads the take at that strength, so it cannot give `hone`.
 
@@ -157,6 +185,17 @@ Each was placed in a scratch copy of the file, after the true theorems, with the
 | 6 | the exact whole holds exactly when `sin^2 (theta / 4) = 1/4` | 3 (`linarith failed`) |
 | 7 | a pair's four joint weights add to two | 1 (`unsolved goals`) |
 | 8 | six words of the sixteen carry isospin | 1 (`unsolved goals`) |
+
+`ForceWholeHand.lean`:
+
+| plant | statement | errors |
+|---|---|---|
+| 1 | the act's first-order whole fixes `theta^2 = 3 lambda` | 3 (`linarith failed`) |
+| 2 | the kept beat's setting is `3` | 2 (`simp made no progress`) |
+| 3 | some whole number squared is `3` | 1 (`unsolved goals`) |
+| 4 | the join's map carries `lambda^2` | 1 (`linarith failed`) |
+| 5 | at `lambda = 1` the act's turn is the hop's reversed, `cos (theta t) = -cos (w k_a)` | 1 (`linarith failed`) |
+| 6 | the act's chance is the leak of the hop one half-cell longer | 1 (`type mismatch`) |
 
 ## Prior art
 

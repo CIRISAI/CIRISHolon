@@ -230,7 +230,8 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
             tiles.push(holon_draw::Tile { id: 9990 + k as u64, origin: [0.0; 3], version: 1, layer: 240, screen: true, params, marks: std::mem::take(&mut ui.marks) });
         }
         // the ring round the thing the sentence names (`Scene::spotlight`)
-        let ring = s.ladder.spotlight_marks(z, yaw, pitch, width, height, dpr, clock);
+        let mut ring = s.ladder.spotlight_marks(z, yaw, pitch, width, height, dpr, clock);
+        ring.extend(s.ladder.outline_marks(&mut s.text, z, yaw, pitch, width, height, dpr, clock));
         if !ring.is_empty() {
             let mut params = holon_draw::PARAMS_NEUTRAL;
             params[holon_draw::PARAM_DIM + 3] = share as f32;

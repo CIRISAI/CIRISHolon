@@ -363,17 +363,22 @@ fn psi2_g<T: Sc>(u: T) -> T {
         acc
     } else { (T::c(1.0) - psi1_g(u)) / u }
 }
+fn inv_fact(n: u32) -> f64 {
+    let mut f = 1.0f64;
+    for i in 2..=n { f = f * (i as f64); }
+    1.0 / f
+}
 fn ph1_g<T: Sc>(z: T, ez: T) -> T {
-    if z.v().abs() < 1e-3 {
-        let mut acc = T::c(1.0 / 120.0);
-        for c in [1.0 / 24.0, 1.0 / 6.0, 1.0 / 2.0, 1.0] { acc = acc * z + T::c(c); }
+    if z.v().abs() < 0.1 {
+        let mut acc = T::c(inv_fact(11));
+        for n in (0..10u32).rev() { acc = acc * z + T::c(inv_fact(n + 1)); }
         acc
     } else { (ez - T::c(1.0)) / z }
 }
 fn ph2_g<T: Sc>(z: T, ez: T) -> T {
-    if z.v().abs() < 1e-2 {
-        let mut acc = T::c(1.0 / 720.0);
-        for c in [1.0 / 120.0, 1.0 / 24.0, 1.0 / 6.0, 1.0 / 2.0] { acc = acc * z + T::c(c); }
+    if z.v().abs() < 0.1 {
+        let mut acc = T::c(inv_fact(12));
+        for n in (0..10u32).rev() { acc = acc * z + T::c(inv_fact(n + 2)); }
         acc
     } else { (ez - T::c(1.0) - z) / (z * z) }
 }

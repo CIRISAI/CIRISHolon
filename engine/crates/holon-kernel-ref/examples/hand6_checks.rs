@@ -10,14 +10,15 @@
 //!   gz8ii <lam>          the 35 gapped nodes' means at rho = 1e-2 and 1e-3
 //!   gz8i <lam> <g_bar> <N>...   the gap at every point the read evaluates with |k|_T >= r_c
 //!   gap <lam>            the half-gap at the closing node (for P-Z0)
-use holon_kernel_ref::hand5::{eval5, eval5f};
+use holon_kernel_ref::hand5::eval5;
+use holon_unify::hand6::*;
 use std::sync::atomic::{AtomicI32, Ordering};
 
-/// HAND-8's form word (`--form <word>`, `SPEC_HAND8_MASS.md` with amendment 1): `0` is HAND-6's run, every bit as before.
-static FORM: AtomicI32 = AtomicI32::new(0);
-fn form() -> i32 { FORM.load(Ordering::Relaxed) }
-fn hform() -> holon_unify::hand6::Form { match form() & 0xff { 3 => holon_unify::hand6::Form::F3, 5 => holon_unify::hand6::Form::F5, _ => holon_unify::hand6::Form::F0 } }
-use holon_unify::hand6::*;
+/// HAND-8 (SPEC_HAND6_DRIVE_AMEND3): the form word every gate here reads with (`--form w`, default 0, HAND-6's).
+static WORD: AtomicI32 = AtomicI32::new(0);
+fn word() -> i32 { WORD.load(Ordering::Relaxed) }
+fn form() -> Form { match word() & 0xff { 3 => Form::F3, 5 => Form::F5, _ => Form::F0 } }
+fn tag() -> String { if word() == 0 { String::new() } else { format!(" [form {}]", word()) } }
 use holon_unify::hand6_jet::{jet_q2, JetPlant};
 use std::f64::consts::PI;
 
@@ -43,7 +44,7 @@ fn step_rule(r: f64) -> f64 { let h = r / 64.0; if h < HMAX { h } else { HMAX } 
 
 /// The point's real part.
 fn pt(lam: f64, f: usize, q: [f64; 3], k: [f64; 3], plants: i32) -> f64 {
-    if form() == 0 { eval5(f as i32, plants, lam, q, k).expect("refused")[0] } else { eval5f(form(), f as i32, plants, lam, q, k).expect("refused")[0] }
+    holon_kernel_ref::hand5::eval5f(word(), f as i32, plants, lam, q, k).expect("refused")[0]
 }
 
 /// The instrument's `T[f][x]` at `k` with step `h` (SPEC_HAND6_DRIVE section 1).
@@ -84,22 +85,22 @@ fn ridge_points() -> Vec<[f64; 3]> {
 }
 
 fn gz0(lam: f64) -> bool {
-    let mins = gap_minima(lam, 60, 0.3);
+    let mins = gap_minima_f(form(), lam, 60, 0.3);
     println!("G-Z0 lam {lam}: {} minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished", mins.len());
     let mut shown = Vec::new();
     for m in &mins { let g = (m.gap * 1e5).round() / 1e5; if !shown.contains(&g) && shown.len() < 6 { shown.push(g);
         let cnt = mins.iter().filter(|x| (x.gap - m.gap).abs() < 1e-7).count();
         println!("  half-gap {:.5} x {cnt} at ({:.4}, {:.4}, {:.4}) pi", m.gap, m.k[0] / PI, m.k[1] / PI, m.k[2] / PI); } }
     let g = mins[0].gap;
-    let (s_min, fam, q01, med, failed, failed_gap) = strips(lam, &mins, 48, 512, 0.9);
+    let (s_min, fam, q01, med, failed, failed_gap) = strips_f(form(), lam, &mins, 48, 512, 0.9);
     let delta = s_min.min(fam);
     let (n, np, npp) = grids(delta);
     println!("  strips: through the minima {:.5}; the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4}; delta {:.5}; N = {n}, N' = {np}, N'' = {npp}; Newton runs not converged {failed} (smallest half-gap at their seeds {failed_gap:.4})", s_min, fam, q01, med, delta);
     let rp = ridge_points();
     let (mut worst_excess, mut bmin, mut gmin, mut gmax) = (f64::INFINITY, f64::INFINITY, f64::INFINITY, 0.0f64);
     for k in &rp {
-        let hg = half_gap(lam, *k);
-        let b = ridge_bound(lam, *k);
+        let hg = half_gap_f(form(), lam, *k);
+        let b = ridge_bound_f(form(), lam, *k);
         worst_excess = worst_excess.min(hg - b);
         bmin = bmin.min(b);
         let gg = turn_g(*k);
@@ -108,16 +109,25 @@ fn gz0(lam: f64) -> bool {
     }
     println!("  ridges: {} points, G {:.3} to {:.3}; smallest half-gap minus the bound {:.3e} (>= -1e-12); smallest bound {:.4} (>= 0.95)", rp.len(), gmin, gmax, worst_excess, bmin);
     let ok_g = g >= 0.05;
-    let ok_r = worst_excess >= -1e-12 && bmin >= 0.95;
-    let ok_ref = if lam == 1.0 { (g - 0.11104).abs() <= 1e-4 && (delta - 0.0687).abs() <= 1e-4 } else { true };
-    println!("  g_lam {:.5} ({:.3e}) >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: {}",
-        g, g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, if ok_ref { "green" } else { "RED" });
+    // HAND8_AMEND2: F3's ridges are held by the strip (the three axis lines through each ridge point at least delta_f), F5's
+    // and F0's by the bound
+    let ok_r = if form() == Form::F3 {
+        let mut sr = f64::INFINITY;
+        for k in &rp { for d in 0..3 { let mut p = *k; let t0 = p[d]; p[d] = 0.0; let x = strip_at_f(form(), lam, p, d, t0); if x.is_finite() { sr = sr.min(x); } } }
+        println!("  ridges held by the strip (HAND8_AMEND2): the axis lines through the 20 points {:.5} against delta {:.5}; half-gap there {:.4} against g {:.5}",
+            sr, delta, rp.iter().map(|k| half_gap_f(form(), lam, *k)).fold(f64::INFINITY, f64::min), g);
+        worst_excess >= -1e-12 && sr >= delta
+    } else { worst_excess >= -1e-12 && bmin >= 0.95 };
+    let (rg, rd) = match form() { Form::F0 => (0.11104, 0.0687), Form::F3 => (0.73792, 0.26806), Form::F5 => (0.24369, 0.09440) };
+    let ok_ref = if lam == 1.0 { (g - rg).abs() <= 1e-4 && (delta - rd).abs() <= 1e-4 } else { true };
+    println!("  g_lam {:.5} ({:.3e}) >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's {} and {} within 1e-4: {}",
+        g, g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, rg, rd, if ok_ref { "green" } else { "RED" });
     println!("  r_c = max(0.1, 2 g / 3) = {:.4}; 0.99 g = {:.5}", (2.0 * g / 3.0).max(0.1), 0.99 * g);
     ok_g && ok_r && ok_ref
 }
 
 fn near_closings(lam: f64) -> Vec<[f64; 3]> {
-    gap_minima_f(hform(), lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
+    gap_minima_f(form(), lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
 }
 
 fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
@@ -140,7 +150,7 @@ fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
 fn probe(lam: f64, n: usize, f: usize, x: usize) -> bool {
     let k = gz1_modes(lam)[n];
     let h = step_rule(torus_r(k));
-    let r = jet_q2(lam, f, x, k, JetPlant { form: form(), ..Default::default() });
+    let r = jet_q2(lam, f, x, k, JetPlant { form: word() & 0xff, ..Default::default() });
     println!("mode {n} k ({:.6}, {:.6}, {:.6}) |k|_T {:.6} h {:.3e}; jet {:.15e}", k[0], k[1], k[2], torus_r(k), h, r);
     for s in [2.0, 1.0, 0.5, 0.25, 0.125] {
         let t = inst_t(lam, f, x, k, h * s, false);
@@ -151,7 +161,7 @@ fn probe(lam: f64, n: usize, f: usize, x: usize) -> bool {
 
 fn gz1(lam: f64, onesided: bool, phi1: bool, coef: bool) -> bool {
     let modes = gz1_modes(lam);
-    let pl = JetPlant { phi1_no_z2: phi1, form: form() & 0xff, ..Default::default() };
+    let pl = JetPlant { phi1_no_z2: phi1, form: word() & 0xff };
     // the groups: 1,000 uniform, the spheres 0.01, 0.003, 0.001, the 200 near the eight near-closings
     let group = |n: usize| if n < 1000 { 0 } else if n < 1067 { 1 } else if n < 1134 { 2 } else if n < 1200 { 3 } else { 4 };
     let names = ["uniform", "|k| = 0.01", "|k| = 0.003", "|k| = 0.001", "near-closings"];
@@ -385,10 +395,10 @@ fn gz8i(lam: f64, gbar: f64, ns: &[usize]) -> bool {
     let mut cnt = 0u64;
     let mut check = |k: [f64; 3], h: f64| {
         if torus_r(k) < rc { return; }
-        gmin = gmin.min(half_gap(lam, k));
+        gmin = gmin.min(half_gap_f(form(), lam, k));
         cnt += 1;
         for x in 0..3 {
-            for s in [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap(lam, kk)); cnt += 1; }
+            for s in [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap_f(form(), lam, kk)); cnt += 1; }
         }
     };
     for &n in ns {
@@ -442,10 +452,54 @@ fn jet_check(lam: f64) -> bool {
     ok
 }
 
+/// SPEC_HAND8_MASS G-M0 (i) (with amendment 1): the referee's point (holon_kernel_ref::hand5::pol_integrand5f) and masses
+/// (holon_kernel_ref::mass8 on list 0 with loop1's sincos) at HAND-6's 1,400 G-Z1 modes and the twelve combinations, q = h e_x with
+/// HAND-6's step rule, as lines of bits: word lam plants field x k[3] q[3] re im mk mq0 mq1 mb0 mb1 ou0 ou1 bk0 bk1 m2k
+fn pins8(word: i32, lam: f64, plants: u32) -> bool {
+    use holon_kernel_ref::hand5::{pol_integrand5f, FORM_PM0};
+    use holon_kernel_ref::mass8::Mass8;
+    let hops: Vec<(usize, f64)> = holon_kernel_ref::hand1::build_list(0).0.iter().map(|s| (s.axis, s.alpha)).collect();
+    let m8 = Mass8 { form: word & 0xff, lam, plant_pm0: word & FORM_PM0 != 0, list: &hops, sincos: holon_kernel_ref::loop1::sincos };
+    let pw2 = plants & 1 != 0;
+    let hx = |x: f64| format!("{:016x}", x.to_bits());
+    for k in gz1_modes(1.0) {
+        let h = step_rule(torus_r(k));
+        for f in 0..4usize {
+            for x in 0..3usize {
+                let mut q = [0.0; 3];
+                q[x] = h;
+                let r = pol_integrand5f(word, f, plants, lam, q, k);
+                let a = if f == 0 { 0 } else { f - 1 };
+                let qs = [q, [-q[0], -q[1], -q[2]]];
+                let kq: Vec<[f64; 3]> = (0..2).map(|g| [k[0] + qs[g][0], k[1] + qs[g][1], k[2] + qs[g][2]]).collect();
+                let mb: Vec<[f64; 3]> = (0..2).map(|g| [kq[g][0] + (-qs[g][0]), kq[g][1] + (-qs[g][1]), kq[g][2] + (-qs[g][2])]).collect();
+                let mut v = vec![m8.m(k)];
+                for g in 0..2 { v.push(m8.m(kq[g])); }
+                for g in 0..2 { v.push(m8.m(mb[g])); }
+                if f == 0 {
+                    v.extend([0.0f64; 5]);
+                } else {
+                    let z = |x: f64| if pw2 { 0.0 } else { x };
+                    for g in 0..2 { v.push(z(m8.m1(a, qs[g], k))); }
+                    for g in 0..2 { let nq = [-qs[g][0], -qs[g][1], -qs[g][2]]; v.push(z(m8.m1(a, nq, kq[g]))); }
+                    v.push(z(m8.m2(a, qs[0], k)));
+                }
+                println!("{word} {} {plants} {f} {x} {} {} {} {} {} {} {} {} {}", hx(lam), hx(k[0]), hx(k[1]), hx(k[2]), hx(q[0]), hx(q[1]), hx(q[2]), hx(r[0]), hx(r[1]),
+                    v.iter().map(|&y| hx(y)).collect::<Vec<_>>().join(" "));
+            }
+        }
+    }
+    true
+}
+
 fn main() {
-    let a: Vec<String> = std::env::args().skip(1).collect();
+    let mut a: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(i) = a.iter().position(|x| x == "--form") {
+        WORD.store(a[i + 1].parse().unwrap(), Ordering::Relaxed);
+        a.drain(i..i + 2);
+    }
+    if word() != 0 { println!("(form word {})", word()); }
     let has = |s: &str| a.iter().any(|x| x == s);
-    if let Some(i) = a.iter().position(|x| x == "--form") { FORM.store(a[i + 1].parse().unwrap(), Ordering::Relaxed); }
     let ok = match a[0].as_str() {
         "gz0" => gz0(a[1].parse().unwrap()),
         "gz1" => gz1(a[1].parse().unwrap(), has("--plant-onesided"), has("--plant-phi1"), has("--plant-coef")),
@@ -456,6 +510,7 @@ fn main() {
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
         "gz4diag" => gz4diag(),
         "nodeprobe" => nodeprobe(a[1].parse().unwrap()),
+        "pins8" => pins8(a[1].parse().unwrap(), a[2].parse().unwrap(), a.get(3).map(|x| x.parse().unwrap()).unwrap_or(0)),
         "jet" => jet_check(a[1].parse().unwrap()),
         "probe" => probe(a[1].parse().unwrap(), a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap()),
         "gap" => { let lam: f64 = a[1].parse().unwrap(); let m = gap_minima(lam, 60, 0.3); println!("smallest half-gap off the origin at lam {lam}: {:.3e} at {:?}", m[0].gap, m[0].k); m[0].gap >= 0.05 }

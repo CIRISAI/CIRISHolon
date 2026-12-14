@@ -1,0 +1,30 @@
+SPEC_HAND8_MASS (unify/lambda-star c0e6ba84) with amendment 1 (6dd4cd30: P-M0 in the form word, bit 0x100), section 4, gate G-M0 on the light side's WebAssembly fork, 2026-12-14 (this record replaces the first, taken before amendment 1).
+The fork: engine/kernel/h8/e0_hand5f.wat (HAND-5's e0_hand5.wat with the form word at H5_IN + 0x40, the export h5_form, the $h8_* functions), built by engine/kernel/build_h8.sh into kernel_h8.wasm, sha256 62326a4406349749d145152fabaa6a772099175024aae29ecc1882373c59f50e. The referee: lambda-star's holon_kernel_ref::mass8 and hand5::pol_integrand5f (unify/hand8-referee dc1599fc, merged).
+
+## (i) the kernel against the referee, F3 and F5 at lam 0, 0.25, 1: HAND-6's 1,400 G-Z1 modes x 12 combinations, q = h e_x by HAND-6's step rule; the output and the ten masses the kernel holds at H5_MS (engine/kernel/gate_hand8_mass.mjs against hand6_checks pins8)
+G-M0 (i) pins_3_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+
+## P-M0 (word bit 0x100): the kernel planted against the unplanted referee, lam = 1
+G-M0 (i) pins_3_1.txt [kernel word + P-M0 0x100]: 16800 points, output differs at 16800, masses differ at 16800, refused 0
+G-M0 (i) pins_5_1.txt [kernel word + P-M0 0x100]: 16800 points, output differs at 16800, masses differ at 16800, refused 0
+F5's m at (2 pi / 3) e_0, lam = 1: 3.465735902799726, with P-M0 3.4657383211988777, moved 2.418e-6 (the contract's 2.4e-6).
+
+## (iii) f = 0
+- the fork against pins_hand5.json (gate_hand5.mjs):
+HAND5 box64   PASS  64 calls, 0 differ
+HAND5 points  PASS  16384 calls, 0 differ
+HAND5 special PASS  72 calls, 0 differ
+HAND5 refuse  PASS  14 calls, 0 differ
+GATE HAND5 PASS
+HAND5 regime (kernel side): PASS imports 0, pages 501 before, 501 after
+HAND5 PLANTS PASS (imports=0, pages=501->501)
+- refuse[13] (plants 0x40) is refused again, equal in the bytes; the word 0x40 is refused by h5_form.
+- the merged referee at f = 0 rewrites pins_hand5.json byte for byte (examples/pin_hand5.rs).
+- the fork at f = 0 in HAND-6's driver (lam 0.3, N = 32, the ball halved): the line equals the certified kernel's (G-ZT's drv2) in every field.
+
+G-M0 (i) and (iii) green; P-M0 caught. (ii), the device layout, follows.

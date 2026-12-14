@@ -3,7 +3,7 @@
 //! `holon-kernel-ref` because `holon-unify` does not depend on the kernel's referee. Gate G-ZT compares its line with the
 //! driver's in every bit pattern and count.
 //! usage: hand6_drive_ref <lam> <N> <plants> <threads> [--nr n --nc n --np n] [--hscale 0.5] [--plant-onesided] [--plant-hball]
-use holon_kernel_ref::hand5::eval5;
+use holon_kernel_ref::hand5::eval5f;
 
 const PI: f64 = std::f64::consts::PI;
 const TWO_PI: f64 = 2.0 * PI;
@@ -158,6 +158,8 @@ struct Cfg {
     hscale: f64,
     hball: bool,
     onesided: bool,
+    /// SPEC_HAND6_DRIVE_AMEND3: HAND-8's mass form
+    form: i32,
 }
 
 fn step_of(r: f64, hscale: f64, hball: bool) -> f64 {
@@ -186,7 +188,7 @@ fn lines_of(cfg: &Cfg, k: [f64; 3], h: f64) -> [f64; NL] {
                 _ => -h2,
             };
         }
-        let v = eval5(f as i32, cfg.plants, cfg.lam, q, k).expect("the point refused");
+        let v = eval5f(cfg.form, f as i32, cfg.plants, cfg.lam, q, k).expect("the point refused");
         assert!(v[0].is_finite(), "the point is not finite");
         iv[j] = v[0];
     }
@@ -257,6 +259,7 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let (mut nr, mut nc, mut np, mut hscale, mut onesided, mut hball) = (48usize, 48usize, 96usize, 1.0f64, false, false);
     let (mut no_ext, mut no_ball) = (false, false);
+    let mut form = 0i32;
     let mut pos = Vec::new();
     let mut i = 0;
     while i < args.len() {
@@ -269,6 +272,7 @@ fn main() {
             "--plant-hball" => hball = true,
             "--no-ext" => no_ext = true,
             "--no-ball" => no_ball = true,
+            "--form" => { i += 1; form = args[i].parse().unwrap(); }
             a => pos.push(a.to_string()),
         }
         i += 1;
@@ -277,7 +281,7 @@ fn main() {
     let n: usize = pos[1].parse().unwrap();
     let plants: i32 = pos[2].parse().unwrap();
     let threads: usize = pos[3].parse().unwrap();
-    let cfg = Cfg { lam, plants, n, h: TWO_PI / (n as f64), hscale, hball, onesided };
+    let cfg = Cfg { lam, plants, n, h: TWO_PI / (n as f64), hscale, hball, onesided, form };
     let lay = ball_layout(nr, nc, np);
     let units = n + 2 * nr;
     let results: Vec<([f64; NL], usize)> = {
@@ -322,6 +326,7 @@ fn main() {
         if onesided { " plant=onesided" } else { "" }, if hball { " plant=hball" } else { "" }, pext, pball, NC * (pext + pball)
     );
     let line = line.replace(" points_ext=", &format!("{}{} points_ext=", if no_ext { " no_ext=1" } else { "" }, if no_ball { " no_ball=1" } else { "" }));
+    let line = if form != 0 { line.replacen(" nr=", &format!(" form={} nr=", form), 1) } else { line };
     let mut line = line;
     line += &(0..NL).map(|l| format!("E{}_bits={}", l, hex(e[l]))).collect::<Vec<_>>().join(" ");
     line += " ";

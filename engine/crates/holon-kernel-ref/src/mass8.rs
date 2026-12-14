@@ -47,12 +47,21 @@ pub fn psi2(u: f64) -> f64 {
     }
 }
 
-/// `(e^z - 1) / z` from `ez = e^z`.
+/// `1 / n!` for `n = 0 .. 12`.
+fn inv_fact(n: u32) -> f64 {
+    let mut f = 1.0f64;
+    for i in 2..=n {
+        f = f * (i as f64);
+    }
+    1.0 / f
+}
+
+/// `(e^z - 1) / z` from `ez = e^z` (SPEC_HAND8_MASS amendment 2): below `|z| = 0.1` the series to `z^10`.
 pub fn ph1(z: f64, ez: f64) -> f64 {
-    if z.abs() < 1e-3 {
-        let mut acc = 1.0 / 120.0;
-        for c in [1.0 / 24.0, 1.0 / 6.0, 1.0 / 2.0, 1.0] {
-            acc = (acc * z) + c;
+    if z.abs() < 0.1 {
+        let mut acc = inv_fact(11);
+        for n in (0..10u32).rev() {
+            acc = (acc * z) + inv_fact(n + 1);
         }
         acc
     } else {
@@ -60,12 +69,12 @@ pub fn ph1(z: f64, ez: f64) -> f64 {
     }
 }
 
-/// `(e^z - 1 - z) / z^2` from `ez = e^z`.
+/// `(e^z - 1 - z) / z^2` from `ez = e^z` (amendment 2): below `|z| = 0.1` the series to `z^10`.
 pub fn ph2(z: f64, ez: f64) -> f64 {
-    if z.abs() < 1e-2 {
-        let mut acc = 1.0 / 720.0;
-        for c in [1.0 / 120.0, 1.0 / 24.0, 1.0 / 6.0, 1.0 / 2.0] {
-            acc = (acc * z) + c;
+    if z.abs() < 0.1 {
+        let mut acc = inv_fact(12);
+        for n in (0..10u32).rev() {
+            acc = (acc * z) + inv_fact(n + 2);
         }
         acc
     } else {
@@ -194,6 +203,14 @@ mod tests {
 
     #[test]
     fn transcendentals() {
+        for &z in &[-0.09, -1e-3, 0.0, 2e-4, 0.05, 0.099, 0.1, -0.5, 2.0] {
+            let ez = f64::exp(z);
+            let (e1, e2) = if z == 0.0 { (1.0, 0.5) } else { ((ez - 1.0) / z, (ez - 1.0 - z) / (z * z)) };
+            let e1x = if z.abs() < 0.1 { (z.exp_m1()) / z } else { e1 };
+            let e1x = if z == 0.0 { 1.0 } else { e1x };
+            assert!((ph1(z, ez) - e1x).abs() < 1e-15, "ph1 {z}");
+            assert!((ph2(z, ez) - e2).abs() < if z.abs() < 0.1 && z != 0.0 { 1e-8 } else { 1e-15 }, "ph2 {z}");
+        }
         for &x in &[1.0 / 3.0, 0.5, 0.9, 1.0, 2.0, 3.0] { assert!((ln_k(x) - x.ln()).abs() < 2e-16 * (1.0 + x.ln().abs()) * 4.0, "{x}"); }
         for &u in &[-0.6, -0.1, -5e-3, 1e-4, 0.3, 1.9] {
             assert!((psi1(u) - u.ln_1p() / u).abs() < 1e-15);

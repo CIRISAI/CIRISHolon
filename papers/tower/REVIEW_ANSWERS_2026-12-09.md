@@ -21,10 +21,10 @@ An item with a second part carries it after the first word.
 
 | disposition | must-fix | should-fix | speed and computing | all |
 |---|---|---|---|---|
-| APPLIED | 13 | 20 | 2 | 35 |
+| APPLIED | 13 | 21 | 2 | 36 |
 | ANSWERED BY THE RECORD | 9 | 4 | 0 | 13 |
 | A RUN OWED | 1 | 0 | 0 | 1 |
-| FOR THE LEAD'S RULING | 1 | 1 | 2 | 4 |
+| FOR THE LEAD'S RULING | 1 | 0 | 2 | 3 |
 | **all** | **24** | **25** | **4** | **53** |
 
 Several items carry a second part, a ruling or a run owed, named in the item. The list for the research lead's ruling,
@@ -351,7 +351,10 @@ and "the read's dilation at `pi/4` is a perfect entangler ... On the certified k
 `0.488` rad short of `pi/4` in one beat, and two-thing computation on the tiers `S0` to `S4` names the extensions
 `{E-SHIFT, E-BATH, E-COUP}` (`B2-BRIDGE`)."
 
-**S24. `PRIOR_ART.md` C28b.** FOR THE LEAD'S RULING (a root document); proposed text P6.
+**S24. `PRIOR_ART.md` C28b.** APPLIED (P6, on the lead session's word of 2026-12-13, `PRIOR_ART.md` archived whole to
+`archive/2026-12-13k/` first). Before: "**Staked, not yet read** (KEYSTONE-1, a draft stake not on main)" and "No run has
+been read." After: "**Read** (KEYSTONE-1, 2026-12-07, a hit under amendment 1, `conformance/unify/KEYSTONE1_READ.md`; the
+three copies forced, `conformance/unify/FORCED_THREE.md`)" and "Read on 1,296 of 1,296 modes."
 
 **S25. The tests table.** ANSWERED BY THE RECORD. The 27 shares: `HELD_CHARGE1_RESULTS.md` and `STEELMAN.md` floors 2 and
 3. The dark-matter row's mass is stated (M8). The partner window against the colliders is `STEELMAN.md`'s run owed
@@ -391,9 +394,15 @@ three families with the ninefold owed; the score 12, 6, 0, 0, **15 of 18**; the 
 - Each changed paper rebuilt with `pdflatex` through the scheduler, no undefined reference; the tower rebuilt with
   `papers/tower/build.sh` through the scheduler: 114 pages, introduction 4.
 - `PRIOR_ART.md` read for every credit added: Nielsen and Ninomiya (C22), Davidson and Ibarra (line 245), Hall, Rattazzi
-  and Sarid and Ananthanarayan, Lazarides and Shafi (C25), Strauch (not there: P6). No result is called new in this pass.
+  and Sarid and Ananthanarayan, Lazarides and Shafi (C25, now with its journal line), Strauch (now C62). The two
+  references added from memory were checked by the lead session against INSPIRE and arXiv: Ananthanarayan, Lazarides
+  and Shafi's title corrected to "Top mass prediction from supersymmetric GUTs", Phys. Rev. D 44, 1613 (1991); Strauch's,
+  Phys. Rev. A 73, 054302 (2006), arXiv:quant-ph/0508096, as cited. No result is called new in this pass.
 
 ## For the research lead's ruling
+
+R1 to R7 and R11 go to the research lead as questions. R8, R9 and R10 are applied (below).
+
 
 - **R1 (M2).** Keep "with K, the lightest neutrino and the sum as outputs" for the loop at tan beta `51.9`, or write
   "where `K = 2.86`; there the lightest neutrino is `2.24` meV and the sum `61.37` meV"? The engine computes the lightest
@@ -408,11 +417,10 @@ three families with the ninefold owed; the score 12, 6, 0, 0, **15 of 18**; the 
 - **R6 (M18, S11).** Open campaigns for the lattice's size, `32` (the first response's promise), and for the cell bound
   from the palindrome's `|k|^2` anisotropy. Proposed text P7 (a), (b).
 - **R7 (M20).** TS's device plant TP17 reaches no returned bit (`ONE_READ1_RESULTS.md`): rule its replacement.
-- **R8 (S24, S11; P6).** `PRIOR_ART.md`: C28b's status; a row for Strauch; the journal line for Ananthanarayan,
-  Lazarides and Shafi in C25.
-- **R9 (P1).** `STEELMAN.md` still writes "setting" for the term that gives the electron and light one speed, a word the
-  maximal forbids for the frame.
-- **R10 (P2, P3).** `STEELMAN.md`'s first-frame bullet and floor 7 brought to today's record.
+- **R8 (S24, S11; P6).** APPLIED on the lead session's word of 2026-12-13: an update the rules decide, not a ruling.
+- **R9 (P1).** APPLIED on the lead session's word of 2026-12-13: "setting" for the frame's term is "term" in each place
+  listed; the maximal forbids the word.
+- **R10 (P2, P3).** APPLIED on the lead session's word of 2026-12-13.
 - **R11 (scope sentences).** The papers keep scope sentences and reading lists the maximal names as hedges or
   disclosures: paper 6, "Nothing here shows that nature uses this mechanism"; paper 7, "We add no prediction beyond the
   frozen stake's own words"; the "Not opened" lists of papers 1 to 7. Sweep them, or keep them as the papers' scope
@@ -420,7 +428,12 @@ three families with the ninefold owed; the score 12, 6, 0, 0, **15 of 18**; the 
   is an input, not an output" now reads "is a measurement the frame count is read from (C5)"; "the spread of the inputs"
   now "the spread of the tau coupling and the dilution it uses").
 
-## Proposed text for root documents
+## Text for root documents
+
+P1, P2, P3 and P6 are applied, in one commit, with `STEELMAN.md` and `PRIOR_ART.md` archived whole to
+`archive/2026-12-13k/` first (`SHA256SUMS`, a row in `archive/README.md`); P6's Strauch row is C62 with the arXiv record
+and C25's journal line carries the corrected title, and the list of names without a journal line drops Ananthanarayan,
+Lazarides and Shafi. P4, P5 and P7 stand as proposed, with R2, R3, R5 and R6.
 
 **P1. `STEELMAN.md`, "setting" for the term (R9).**
 - Line 411: "One setting of that size gives the electron and light one speed." → "One term of that size gives the
@@ -461,10 +474,10 @@ images of sampling (`PUMP_FIRST.md`); the drive in nature is the bench's (campai
   2026-12-07, a hit under amendment 1, `conformance/unify/KEYSTONE1_READ.md`; the three copies forced,
   `conformance/unify/FORCED_THREE.md`)"; its "No run has been read." → "Read on 1,296 of 1,296 modes."
 - A new row: "| C62 | Discrete-time walks with a relativistic continuum limit (paper 1, prior work) | Strauch,
-  "Relativistic quantum walks", Phys. Rev. A 73, 054302 (2006) | The palindrome's continuum limit is a relativistic
-  walk's; credited. | not read |"
-- C25: "Ananthanarayan, Lazarides and Shafi;" → "Ananthanarayan, Lazarides and Shafi, Phys. Rev. D 44, 1613 (1991);"
-  (the journal line as paper 7 now cites it; to be opened and checked).
+  "Relativistic quantum walks", Phys. Rev. A 73, 054302 (2006), arXiv:quant-ph/0508096 | The palindrome's continuum
+  limit is a relativistic walk's; credited in paper 1. | not read; the record checked against INSPIRE and arXiv |"
+- C25: "Ananthanarayan, Lazarides and Shafi;" → "Ananthanarayan, Lazarides and Shafi, "Top mass prediction from
+  supersymmetric GUTs", Phys. Rev. D 44, 1613 (1991);" (the title as INSPIRE gives it).
 
 **P7. `CAMPAIGNS.md`, three campaigns (R5, R6); the numbers are the next free ones after 142.**
 - (a) "**143. The lattice's size.** The census of returns holds for every `L` (paper 2): the periods are the divisors of

@@ -1,0 +1,121 @@
+Gate G-Z0 (HAND6_STAKE section 3), host, 2026-12-13, through grace-sched on the referee (holon_unify::hand6 and examples/hand5_checks.rs; HAND-6's part in holon-kernel-ref/examples/hand6_checks.rs gz0).
+
+## HAND-5's G-W0, G-W3, G-W8, G-W9 at the five strengths read (hand5_checks conformance/unify/hand5_runs 1 0.82 0.86 0.90 0.95), exit 0
+bands: |W - sum lambda P| max 6.06e-15 over 1000 modes at lambda = 1; modes without two filled bands 0
+G-W0 lambda 1: nodes against s mix(m) 8.08e-16; smallest node gap 0.5664; origin speed 1.0000000000 .. 1.0000000000; q* 0.2832 at (1.571,1.571,-1.571), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.82: nodes against s mix(m) 6.78e-16; smallest node gap 0.4036; origin speed 1.0000000000 .. 1.0000000000; q* 0.2768 at (3.142,3.142,3.142), 8 q_max(0.035) = 0.280: q* clause NOT met; green
+G-W0 lambda 0.86: nodes against s mix(m) 8.55e-16; smallest node gap 1.0363; origin speed 1.0000000000 .. 1.0000000000; q* 0.5968 at (3.142,3.142,3.142), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.9: nodes against s mix(m) 8.83e-16; smallest node gap 1.4832; origin speed 1.0000000000 .. 1.0000000000; q* 0.7416 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.95: nodes against s mix(m) 8.35e-16; smallest node gap 1.1664; origin speed 1.0000000000 .. 1.0000000000; q* 0.5832 at (1.571,1.571,-1.571), 8 q_max(0.035) = 0.280: q* clause met; green
+P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by 1.295e3: convicted
+G-W1 light (lambda = 0, 20 points x 4 fields): thing block 8.43e-15, partner block 6.57e-15 against 1e-12: green
+P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): 9.84e-3: convicted
+G-W3 beat_list (lambda = 1, 20 points): 1.40e-15 against 1e-12: green; P-W2 (mass undressed): 2.94e-1: convicted
+G-W3 beat_rev_list (lambda = 1, 20 points): 1.60e-15 against 1e-12: green; P-W2 (mass undressed): 3.80e-1: convicted
+G-W8 lambda 1: 9.99e-16 against 1e-12: green; P-W1 (partner copied): 1.999: convicted
+G-W8 lambda 0.82: 7.71e-16 against 1e-12: green; P-W1 (partner copied): 1.998: convicted
+G-W8 lambda 0.86: 6.87e-16 against 1e-12: green; P-W1 (partner copied): 1.999: convicted
+G-W8 lambda 0.9: 7.77e-16 against 1e-12: green; P-W1 (partner copied): 1.995: convicted
+G-W8 lambda 0.95: 8.88e-16 against 1e-12: green; P-W1 (partner copied): 1.998: convicted
+G-W9 lambda 1 (pointwise, 200 modes): max |shift| 1.26e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.430e1, mean -9.523e-1: convicted
+G-W9 lambda 0.82 (pointwise, 200 modes): max |shift| 1.24e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.376e1, mean 3.811e-1: convicted
+G-W9 lambda 0.86 (pointwise, 200 modes): max |shift| 1.10e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.063e1, mean 1.361e-1: convicted
+G-W9 lambda 0.9 (pointwise, 200 modes): max |shift| 1.60e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.090e1, mean -9.174e-2: convicted
+G-W9 lambda 0.95 (pointwise, 200 modes): max |shift| 1.45e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.347e1, mean -6.639e-1: convicted
+G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 0.00e0; P-W10 (beat_rev_list's matrix in both blocks): 1.987: convicted
+G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): 1.23e-14; P-W10: 822.926: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 2.00e-14
+ALL GREEN: every gate above green and every plant above convicted
+
+## gz0 1.0, exit 0
+G-Z0 lam 1: 53 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.11104 x 4 at (0.5197, -0.5197, 0.5197) pi
+  half-gap 0.11178 x 4 at (-0.5196, 0.5196, -0.5196) pi
+  half-gap 0.34744 x 12 at (-0.6665, -0.1475, 0.1475) pi
+  half-gap 0.45680 x 12 at (0.9926, 0.0718, -0.0718) pi
+  half-gap 0.69519 x 4 at (-0.3008, 0.3008, 0.3008) pi
+  half-gap 0.76239 x 6 at (-1.0000, 0.1985, -1.0000) pi
+  strips: through the minima 0.06864; the 3 x 48^2 family smallest 0.06873, 1 % 0.1316, median 0.5006; delta 0.06864; N = 288, N' = 256, N'' = 224; Newton runs not converged 122 (smallest half-gap at their seeds 1.2879)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 3.454e-6 (>= -1e-12); smallest bound 1.2578 (>= 0.95)
+  g_lam 0.11104 >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1000; 0.99 g = 0.10993
+
+## gz0 0.82, exit 0
+G-Z0 lam 0.82: 56 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.18760 x 4 at (-0.7681, -0.7681, -0.7681) pi
+  half-gap 0.27681 x 1 at (-1.0000, -1.0000, -1.0000) pi
+  half-gap 0.46785 x 12 at (-0.6569, -0.2316, 0.2316) pi
+  half-gap 0.66014 x 4 at (0.6160, -0.6160, -0.6160) pi
+  half-gap 0.70872 x 4 at (-0.3662, -0.3662, -0.3662) pi
+  half-gap 0.72193 x 12 at (-0.9388, 0.1889, 0.1889) pi
+  strips: through the minima 0.13871; the 3 x 48^2 family smallest 0.13893, 1 % 0.1890, median 0.4933; delta 0.13871; N = 160, N' = 128, N'' = 96; Newton runs not converged 172 (smallest half-gap at their seeds 1.3558)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 3.011e-5 (>= -1e-12); smallest bound 1.0314 (>= 0.95)
+  g_lam 0.18760 >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1251; 0.99 g = 0.18572
+
+## gz0 0.86, exit 0
+G-Z0 lam 0.86: 68 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.40080 x 4 at (-0.6352, -0.6352, -0.6352) pi
+  half-gap 0.44555 x 12 at (0.6604, -0.2112, -0.2112) pi
+  half-gap 0.51244 x 4 at (0.5935, -0.5935, -0.5935) pi
+  half-gap 0.59681 x 1 at (-1.0000, -1.0000, -1.0000) pi
+  half-gap 0.67782 x 12 at (-0.1619, 0.1619, 0.9576) pi
+  half-gap 0.73092 x 4 at (-0.3482, -0.3482, -0.3482) pi
+  strips: through the minima 0.19103; the 3 x 48^2 family smallest 0.19083, 1 % 0.2154, median 0.5126; delta 0.19083; N = 128, N' = 96, N'' = 64; Newton runs not converged 216 (smallest half-gap at their seeds 1.3408)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 2.241e-5 (>= -1e-12); smallest bound 1.0817 (>= 0.95)
+  g_lam 0.40080 >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.2672; 0.99 g = 0.39679
+
+## gz0 0.90, exit 0
+G-Z0 lam 0.9: 65 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.34530 x 4 at (0.5791, -0.5791, 0.5791) pi
+  half-gap 0.38266 x 4 at (0.5705, 0.5705, 0.5705) pi
+  half-gap 0.42037 x 12 at (0.6629, 0.1922, 0.1922) pi
+  half-gap 0.62525 x 12 at (-0.9709, 0.1370, 0.1370) pi
+  half-gap 0.73533 x 4 at (0.3312, -0.3312, 0.3312) pi
+  half-gap 0.90686 x 6 at (-0.2822, -0.0000, 0.0000) pi
+  strips: through the minima 0.17185; the 3 x 48^2 family smallest 0.17021, 1 % 0.2009, median 0.5183; delta 0.17021; N = 160, N' = 128, N'' = 96; Newton runs not converged 202 (smallest half-gap at their seeds 1.2224)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 1.490e-5 (>= -1e-12); smallest bound 1.1320 (>= 0.95)
+  g_lam 0.34530 >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.2302; 0.99 g = 0.34184
+
+## gz0 0.95, exit 0
+G-Z0 lam 0.95: 69 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.23179 x 4 at (-0.5449, -0.5449, -0.5449) pi
+  half-gap 0.23988 x 4 at (-0.5435, -0.5435, 0.5435) pi
+  half-gap 0.38560 x 12 at (0.6651, -0.1695, -0.1695) pi
+  half-gap 0.54841 x 12 at (0.1063, 0.1063, -0.9832) pi
+  half-gap 0.72169 x 4 at (0.3139, 0.3139, -0.3139) pi
+  half-gap 0.91314 x 6 at (-1.0000, -0.2425, -1.0000) pi
+  strips: through the minima 0.14975; the 3 x 48^2 family smallest 0.15363, 1 % 0.1705, median 0.4996; delta 0.14975; N = 160, N' = 128, N'' = 96; Newton runs not converged 280 (smallest half-gap at their seeds 1.2237)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 5.688e-6 (>= -1e-12); smallest bound 1.1949 (>= 0.95)
+  g_lam 0.23179 >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1545; 0.99 g = 0.22947
+
+## P-Z0: gz0 0.794481 (the closing), exit 1
+G-Z0 lam 0.794481: 56 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.00000 x 4 at (-0.7879, 0.7879, 0.7879) pi
+  half-gap 0.07266 x 1 at (-1.0000, -1.0000, -1.0000) pi
+  half-gap 0.48011 x 12 at (-0.2457, -0.2457, 0.6537) pi
+  half-gap 0.68477 x 4 at (-0.3774, -0.3774, -0.3774) pi
+  half-gap 0.74451 x 12 at (0.2086, 0.2086, -0.9217) pi
+  half-gap 0.76419 x 4 at (-0.6295, -0.6295, 0.6295) pi
+  strips: through the minima 0.00000; the 3 x 48^2 family smallest 0.04794, 1 % 0.1526, median 0.4973; delta 0.00000; N = 10351552, N' = 10351520, N'' = 10351488; Newton runs not converged 180 (smallest half-gap at their seeds 1.3633)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 3.515e-5 (>= -1e-12); smallest bound 0.9993 (>= 0.95)
+  g_lam 0.00000 (2.365e-6) >= 0.05: NOT READ; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1000; 0.99 g = 0.00000
+
+## P-Z0b: gz0 0.082 (the ridge clause), exit 1
+G-Z0 lam 0.082: 35 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.09556 x 6 at (-0.3329, -0.0000, -0.0000) pi
+  half-gap 0.13210 x 4 at (-0.2109, 0.2109, 0.2109) pi
+  half-gap 0.20497 x 6 at (0.6663, -0.0000, -0.0000) pi
+  half-gap 0.21867 x 3 at (-1.0000, -0.0000, -0.0000) pi
+  half-gap 0.43733 x 3 at (-1.0000, -1.0000, 0.0000) pi
+  half-gap 0.48281 x 4 at (-0.4829, 0.4829, 0.4829) pi
+  strips: through the minima 0.03187; the 3 x 48^2 family smallest 0.03277, 1 % 0.0505, median 0.6500; delta 0.03187; N = 608, N' = 576, N'' = 544; Newton runs not converged 144 (smallest half-gap at their seeds 1.2530)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 8.615e-4 (>= -1e-12); smallest bound 0.1031 (>= 0.95)
+  g_lam 0.09556 >= 0.05: green; ridge clause: RED; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1000; 0.99 g = 0.09460
+
+G-Z0 green at 1, 0.82, 0.86, 0.90, 0.95; the grids N = 288, 160, 128, 160, 160 as staked; P-Z0 reads NOT READ (half-gap 2.365e-6 at the closing; its G-Z8 (i) part is in G_Z8.txt); P-Z0b caught (the bound 0.1031 against 0.95). The Newton runs that did not converge on the 3 x 48^2 family sit on lines whose half-gap at the seed is at least 1.22, ten times the strip's scale; the strip is taken from the converged ones.

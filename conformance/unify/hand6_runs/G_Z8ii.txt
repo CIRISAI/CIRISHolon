@@ -1,0 +1,21 @@
+Gate G-Z8 (ii) (HAND6_STAKE section 3), host, 2026-12-13: hand6_checks gz8ii <lam>; spheres about each of the 35 nodes off the origin at rho = 1e-2 and 1e-3, 16 x 32 angular nodes, step rho / 1024.
+
+## gz8ii 1.0, exit 0
+G-Z8 (ii) lam 1: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 971.178 (>= 500, or both below 1e-12): green
+
+## gz8ii 0.82, exit 0
+G-Z8 (ii) lam 0.82: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 970.031 (>= 500, or both below 1e-12): green
+
+## gz8ii 0.86, exit 0
+G-Z8 (ii) lam 0.86: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 678.356 (>= 500, or both below 1e-12): green
+
+## gz8ii 0.90, exit 0
+G-Z8 (ii) lam 0.9: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 607.407 (>= 500, or both below 1e-12): green
+
+## gz8ii 0.95, exit 0
+G-Z8 (ii) lam 0.95: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 870.968 (>= 500, or both below 1e-12): green
+
+## P-Z8: gz8ii 0, exit 1
+G-Z8 (ii) lam 0: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 0.870 (>= 500, or both below 1e-12): RED
+
+G-Z8 (ii) green at the five strengths (smallest fall 607, bar 500); P-Z8 caught (fall 0.870 at lam = 0).

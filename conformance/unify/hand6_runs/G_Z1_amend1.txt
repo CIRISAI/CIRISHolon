@@ -1,0 +1,163 @@
+Gate G-Z1 on HAND6_AMEND1's bar (the mode's scale), host, 2026-12-13: hand6_checks gz1 <lam> [--plant-onesided | --plant-phi1 | --plant-coef], through grace-sched; the per-combination form printed beside.
+
+## gz1 1.0 , exit 0
+G-Z1 lam 1: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.346e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.838e-6
+  uniform: on the mode's scale largest 5.396e-9, modes above 1e-7: 0; per combination largest 1.022e-8
+  |k| = 0.01: on the mode's scale largest 1.277e-8, modes above 1e-7: 0; per combination largest 2.838e-6
+  |k| = 0.003: on the mode's scale largest 1.346e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 8.420e-9, modes above 1e-7: 0; per combination largest 8.025e-7
+
+## gz1 1.0 --plant-onesided, exit 1
+G-Z1 lam 1 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.974e-4 (mode 1161) against 1e-7: RED; per combination (beside) 6.029e-2
+  uniform: on the mode's scale largest 3.077e-5, modes above 1e-7: 977; per combination largest 2.846e-4
+  |k| = 0.01: on the mode's scale largest 2.548e-4, modes above 1e-7: 67; per combination largest 5.510e-2
+  |k| = 0.003: on the mode's scale largest 2.971e-4, modes above 1e-7: 67; per combination largest 2.023e-2
+  |k| = 0.001: on the mode's scale largest 2.974e-4, modes above 1e-7: 66; per combination largest 6.029e-2
+  near-closings: on the mode's scale largest 1.901e-4, modes above 1e-7: 200; per combination largest 2.159e-2
+
+## gz1 1.0 --plant-phi1, exit 1
+G-Z1 lam 1 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 6.983e-2 (mode 59) against 1e-7: RED; per combination (beside) 3.291e-1
+  uniform: on the mode's scale largest 6.983e-2, modes above 1e-7: 999; per combination largest 1.911e-1
+  |k| = 0.01: on the mode's scale largest 1.277e-8, modes above 1e-7: 0; per combination largest 2.838e-6
+  |k| = 0.003: on the mode's scale largest 1.346e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 1.400e-3, modes above 1e-7: 200; per combination largest 3.291e-1
+
+## gz1 1.0 --plant-coef, exit 1
+G-Z1 lam 1 [P-Z1c: T[0][0] x (1 + 1e-6)]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.003e-6 (mode 1366) against 1e-7: RED; per combination (beside) 2.838e-6
+  uniform: on the mode's scale largest 9.761e-7, modes above 1e-7: 386; per combination largest 9.878e-7
+  |k| = 0.01: on the mode's scale largest 6.630e-7, modes above 1e-7: 56; per combination largest 2.838e-6
+  |k| = 0.003: on the mode's scale largest 6.224e-7, modes above 1e-7: 62; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 6.759e-7, modes above 1e-7: 61; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 1.003e-6, modes above 1e-7: 200; per combination largest 1.004e-6
+
+## gz1 0.82 , exit 0
+G-Z1 lam 0.82: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.345e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.840e-6
+  uniform: on the mode's scale largest 6.947e-9, modes above 1e-7: 0; per combination largest 9.011e-9
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.840e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.095e-6
+  |k| = 0.001: on the mode's scale largest 1.308e-8, modes above 1e-7: 0; per combination largest 2.512e-6
+  near-closings: on the mode's scale largest 8.967e-10, modes above 1e-7: 0; per combination largest 9.489e-9
+
+## gz1 0.82 --plant-onesided, exit 1
+G-Z1 lam 0.82 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.974e-4 (mode 1161) against 1e-7: RED; per combination (beside) 6.028e-2
+  uniform: on the mode's scale largest 1.753e-5, modes above 1e-7: 952; per combination largest 9.674e-5
+  |k| = 0.01: on the mode's scale largest 2.548e-4, modes above 1e-7: 67; per combination largest 5.518e-2
+  |k| = 0.003: on the mode's scale largest 2.971e-4, modes above 1e-7: 67; per combination largest 2.024e-2
+  |k| = 0.001: on the mode's scale largest 2.974e-4, modes above 1e-7: 66; per combination largest 6.028e-2
+  near-closings: on the mode's scale largest 4.713e-5, modes above 1e-7: 200; per combination largest 1.105e-3
+
+## gz1 0.82 --plant-phi1, exit 1
+G-Z1 lam 0.82 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 4.657e-2 (mode 784) against 1e-7: RED; per combination (beside) 1.176e-1
+  uniform: on the mode's scale largest 4.657e-2, modes above 1e-7: 999; per combination largest 1.176e-1
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.840e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.095e-6
+  |k| = 0.001: on the mode's scale largest 1.308e-8, modes above 1e-7: 0; per combination largest 2.512e-6
+  near-closings: on the mode's scale largest 7.386e-3, modes above 1e-7: 175; per combination largest 2.492e-2
+
+## gz1 0.82 --plant-coef, exit 1
+G-Z1 lam 0.82 [P-Z1c: T[0][0] x (1 + 1e-6)]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 9.945e-7 (mode 1275) against 1e-7: RED; per combination (beside) 2.840e-6
+  uniform: on the mode's scale largest 9.359e-7, modes above 1e-7: 433; per combination largest 9.579e-7
+  |k| = 0.01: on the mode's scale largest 6.630e-7, modes above 1e-7: 56; per combination largest 2.840e-6
+  |k| = 0.003: on the mode's scale largest 6.224e-7, modes above 1e-7: 62; per combination largest 1.095e-6
+  |k| = 0.001: on the mode's scale largest 6.759e-7, modes above 1e-7: 61; per combination largest 2.512e-6
+  near-closings: on the mode's scale largest 9.945e-7, modes above 1e-7: 200; per combination largest 9.946e-7
+
+## gz1 0.86 , exit 0
+G-Z1 lam 0.86: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.345e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.845e-6
+  uniform: on the mode's scale largest 5.696e-9, modes above 1e-7: 0; per combination largest 8.494e-9
+  |k| = 0.01: on the mode's scale largest 1.277e-8, modes above 1e-7: 0; per combination largest 2.845e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.091e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.508e-6
+  near-closings: on the mode's scale largest 9.397e-10, modes above 1e-7: 0; per combination largest 2.036e-9
+
+## gz1 0.86 --plant-onesided, exit 1
+G-Z1 lam 0.86 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.974e-4 (mode 1161) against 1e-7: RED; per combination (beside) 6.028e-2
+  uniform: on the mode's scale largest 2.274e-5, modes above 1e-7: 971; per combination largest 2.568e-4
+  |k| = 0.01: on the mode's scale largest 2.548e-4, modes above 1e-7: 67; per combination largest 5.517e-2
+  |k| = 0.003: on the mode's scale largest 2.971e-4, modes above 1e-7: 67; per combination largest 2.024e-2
+  |k| = 0.001: on the mode's scale largest 2.974e-4, modes above 1e-7: 66; per combination largest 6.028e-2
+  near-closings: on the mode's scale largest 2.082e-5, modes above 1e-7: 200; per combination largest 1.198e-4
+
+## gz1 0.86 --plant-phi1, exit 1
+G-Z1 lam 0.86 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 5.410e-2 (mode 323) against 1e-7: RED; per combination (beside) 1.102e-1
+  uniform: on the mode's scale largest 5.410e-2, modes above 1e-7: 999; per combination largest 1.102e-1
+  |k| = 0.01: on the mode's scale largest 1.277e-8, modes above 1e-7: 0; per combination largest 2.845e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.091e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.508e-6
+  near-closings: on the mode's scale largest 6.521e-3, modes above 1e-7: 200; per combination largest 2.487e-2
+
+## gz1 0.86 --plant-coef, exit 1
+G-Z1 lam 0.86 [P-Z1c: T[0][0] x (1 + 1e-6)]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 9.705e-7 (mode 1396) against 1e-7: RED; per combination (beside) 2.845e-6
+  uniform: on the mode's scale largest 9.613e-7, modes above 1e-7: 432; per combination largest 9.613e-7
+  |k| = 0.01: on the mode's scale largest 6.630e-7, modes above 1e-7: 56; per combination largest 2.845e-6
+  |k| = 0.003: on the mode's scale largest 6.224e-7, modes above 1e-7: 62; per combination largest 1.091e-6
+  |k| = 0.001: on the mode's scale largest 6.759e-7, modes above 1e-7: 61; per combination largest 2.508e-6
+  near-closings: on the mode's scale largest 9.705e-7, modes above 1e-7: 200; per combination largest 9.754e-7
+
+## gz1 0.90 , exit 0
+G-Z1 lam 0.9: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.345e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.837e-6
+  uniform: on the mode's scale largest 5.477e-9, modes above 1e-7: 0; per combination largest 8.780e-9
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.837e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.306e-8, modes above 1e-7: 0; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 1.277e-9, modes above 1e-7: 0; per combination largest 4.165e-9
+
+## gz1 0.90 --plant-onesided, exit 1
+G-Z1 lam 0.9 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.974e-4 (mode 1161) against 1e-7: RED; per combination (beside) 6.028e-2
+  uniform: on the mode's scale largest 2.179e-5, modes above 1e-7: 974; per combination largest 8.401e-5
+  |k| = 0.01: on the mode's scale largest 2.548e-4, modes above 1e-7: 67; per combination largest 5.515e-2
+  |k| = 0.003: on the mode's scale largest 2.971e-4, modes above 1e-7: 67; per combination largest 2.024e-2
+  |k| = 0.001: on the mode's scale largest 2.974e-4, modes above 1e-7: 66; per combination largest 6.028e-2
+  near-closings: on the mode's scale largest 1.531e-5, modes above 1e-7: 200; per combination largest 4.139e-5
+
+## gz1 0.90 --plant-phi1, exit 1
+G-Z1 lam 0.9 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 5.688e-2 (mode 172) against 1e-7: RED; per combination (beside) 1.317e-1
+  uniform: on the mode's scale largest 5.688e-2, modes above 1e-7: 999; per combination largest 1.317e-1
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.837e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.306e-8, modes above 1e-7: 0; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 2.659e-3, modes above 1e-7: 200; per combination largest 1.525e-2
+
+## gz1 0.90 --plant-coef, exit 1
+G-Z1 lam 0.9 [P-Z1c: T[0][0] x (1 + 1e-6)]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 9.737e-7 (mode 737) against 1e-7: RED; per combination (beside) 2.837e-6
+  uniform: on the mode's scale largest 9.737e-7, modes above 1e-7: 432; per combination largest 9.753e-7
+  |k| = 0.01: on the mode's scale largest 6.630e-7, modes above 1e-7: 56; per combination largest 2.837e-6
+  |k| = 0.003: on the mode's scale largest 6.224e-7, modes above 1e-7: 62; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 6.759e-7, modes above 1e-7: 61; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 9.675e-7, modes above 1e-7: 200; per combination largest 9.681e-7
+
+## gz1 0.95 , exit 0
+G-Z1 lam 0.95: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.347e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.841e-6
+  uniform: on the mode's scale largest 5.766e-9, modes above 1e-7: 0; per combination largest 8.848e-9
+  |k| = 0.01: on the mode's scale largest 1.278e-8, modes above 1e-7: 0; per combination largest 2.841e-6
+  |k| = 0.003: on the mode's scale largest 1.347e-8, modes above 1e-7: 0; per combination largest 1.092e-6
+  |k| = 0.001: on the mode's scale largest 1.309e-8, modes above 1e-7: 0; per combination largest 2.523e-6
+  near-closings: on the mode's scale largest 1.144e-9, modes above 1e-7: 0; per combination largest 3.035e-8
+
+## gz1 0.95 --plant-onesided, exit 1
+G-Z1 lam 0.95 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.974e-4 (mode 1161) against 1e-7: RED; per combination (beside) 6.028e-2
+  uniform: on the mode's scale largest 2.643e-5, modes above 1e-7: 968; per combination largest 8.869e-5
+  |k| = 0.01: on the mode's scale largest 2.548e-4, modes above 1e-7: 67; per combination largest 5.513e-2
+  |k| = 0.003: on the mode's scale largest 2.971e-4, modes above 1e-7: 67; per combination largest 2.024e-2
+  |k| = 0.001: on the mode's scale largest 2.974e-4, modes above 1e-7: 66; per combination largest 6.028e-2
+  near-closings: on the mode's scale largest 4.000e-5, modes above 1e-7: 200; per combination largest 6.421e-4
+
+## gz1 0.95 --plant-phi1, exit 1
+G-Z1 lam 0.95 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 6.816e-2 (mode 948) against 1e-7: RED; per combination (beside) 1.403e-1
+  uniform: on the mode's scale largest 6.816e-2, modes above 1e-7: 999; per combination largest 1.403e-1
+  |k| = 0.01: on the mode's scale largest 1.278e-8, modes above 1e-7: 0; per combination largest 2.841e-6
+  |k| = 0.003: on the mode's scale largest 1.347e-8, modes above 1e-7: 0; per combination largest 1.092e-6
+  |k| = 0.001: on the mode's scale largest 1.309e-8, modes above 1e-7: 0; per combination largest 2.523e-6
+  near-closings: on the mode's scale largest 1.996e-3, modes above 1e-7: 200; per combination largest 9.532e-2
+
+## gz1 0.95 --plant-coef, exit 1
+G-Z1 lam 0.95 [P-Z1c: T[0][0] x (1 + 1e-6)]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 9.916e-7 (mode 1275) against 1e-7: RED; per combination (beside) 2.841e-6
+  uniform: on the mode's scale largest 9.646e-7, modes above 1e-7: 395; per combination largest 9.857e-7
+  |k| = 0.01: on the mode's scale largest 6.630e-7, modes above 1e-7: 56; per combination largest 2.841e-6
+  |k| = 0.003: on the mode's scale largest 6.224e-7, modes above 1e-7: 62; per combination largest 1.092e-6
+  |k| = 0.001: on the mode's scale largest 6.759e-7, modes above 1e-7: 61; per combination largest 2.523e-6
+  near-closings: on the mode's scale largest 9.916e-7, modes above 1e-7: 200; per combination largest 9.916e-7
+
+G-Z1 green at the five strengths (1.35e-8 of the mode's scale, against 1e-7); P-Z1 caught at 2.97e-4 (>= 1e-4), P-Z1b at 4.7e-2 to 7.0e-2 (>= 1e-3), P-Z1c at 9.7e-7 to 1.0e-6 (> 2e-7), at every strength.

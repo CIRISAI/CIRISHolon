@@ -934,6 +934,14 @@ The sources are opened in
   colour part after a beat is `1 - 12 |k|^2 = 1 - 3 G` at leading order at every direction of `k` (within `752 s^3`,
   `s = |k_0| + |k_1| + |k_2| <= 1/3`), with the cross terms `12 (w_0 w_1 k_0 k_1 + ...)` for general partners. What
   remains of the pump is one statement: what holds a kept partner on its line.
+  HAND-6, read (`conformance/unify/HAND6_RESULTS.md`, stake frozen at 5a26dd60 with amendments 1 to 4; branch
+  `hand1/hand6-run` at 4f2cdb17 holds the instrument): light's one-loop deficit at zero momentum at the walk's
+  strength is `delta_gamma(1) = 0.034147230` (error `4.1e-9`), the electron's is `0.0213699295377`, and
+  `d = +0.0127773`, 639 times the bar `2e-5`: LIGHT-SLOWER. The five lines made twice on the device are equal in
+  every field. Light's three axes differ by `2.19e-2`, the electron's by `7.12e-4`; the two polarisations' means
+  agree to ten digits. Owed: the ladder at `0.82, 0.86, 0.90, 0.95` on both sides, light's axes against the read's
+  place in the beat, and the carrier that reads every frame with the three directions alike and the origin the only
+  massless point (HAND-7, drafted, `hand7_prefreeze/`).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

@@ -1,0 +1,18 @@
+Gate G-Z4 (HAND6_STAKE section 3), host, 2026-12-13: hand6_checks gz4 [--plant-nf] at lam = 0; the node places are hand5::nodes()' exact ones, matched to the table's rows (the table prints them to four decimals of pi); ellipsoids |V dk| = rho at 1e-3 and 5e-4, 16 x 32 angular nodes, step rho / 1024.
+
+## gz4, exit 0
+G-Z4: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 6.627e-7 (<= 3e-6); the sum over the nodes on each pair [-1.845477, -1.845476, -1.845476, -1.845476, -1.845476, -1.845477], largest |sum + 1.845477| 7.594e-7 (<= 1e-5): green
+
+## gz4 --plant-nf (P-Z4), exit 1
+G-Z4 [P-Z4: N_f in place of 2 N_f]: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 2.026e-1 (<= 3e-6); the sum over the nodes on each pair [-3.690953, -3.690953, -3.690953, -3.690953, -3.690952, -3.690953], largest |sum + 1.845477| 1.845e0 (<= 1e-5): RED
+
+## the node table read from the rounded places first (seen before the fix): a node 1e-4 off its place gives a mean that runs off as rho falls below 3e-4; node 1 at the exact place, rho = 4e-3 .. 1.25e-4:
+node 1: lorentz3 v [5.551115123125783e-16, 0.0, 0.0] s -1; hand6_jet v [5.551115123125783e-16, 0.0, 0.0] s -1; |det V| 0.013889
+  rho 4.000e-3: mean -2.004984039e-1  table -2.026026832e-1
+  rho 2.000e-3: mean -2.020605433e-1  table -2.026026832e-1
+  rho 1.000e-3: mean -2.024665127e-1  table -2.026026832e-1
+  rho 5.000e-4: mean -2.025690114e-1  table -2.026026832e-1
+  rho 2.500e-4: mean -2.025947487e-1  table -2.026026832e-1
+  rho 1.250e-4: mean -2.026010758e-1  table -2.026026832e-1
+
+G-Z4 green: largest node difference 6.6e-7 (bar 3e-6), sums -1.845477 on each pair (bar 1e-5); P-Z4 caught, the sum -3.690953 as the stake forecast.

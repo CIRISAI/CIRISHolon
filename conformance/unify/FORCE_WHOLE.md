@@ -87,7 +87,8 @@ Smallest piece first.
 11. **What `hone` fixes.** On colour's axis, the first-order whole `g2 = 1/2` holds exactly when `theta^2 = 3`
     (`first_order_angle`); the exact chances over the sixteen add to `(16/3) sin^2 (theta / 4)`, one exactly when
     `sin^2 (theta / 4) = 3/16` (`exact_whole_iff`). The two angles are `sqrt 3 = 1.73205` and
-    `4 arcsin (sqrt 3 / 4) = 1.79133` (arith).
+    `4 arcsin (sqrt 3 / 4) = 1.79133` (arith); read through the first-order coefficient `g2 = theta^2 / 6`, the second gives `g2 = 0.53481` and
+    `1/alpha_U = 4 pi / g2 = 23.497` (arith), beside the first's `8 pi = 25.1327`. Printed, deciding nothing.
 
 ### The two parts of the hypothesis
 

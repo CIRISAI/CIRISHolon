@@ -7,7 +7,7 @@
 //! `[60, 120]`, and the general path (a platform walk with the stake's EVOLVE and the record's read).
 //!
 //! As a program (the platform side of the gates): `dl2_wash1 <mode> ...`, modes `zb <K>`, `quad <width> <row> <line>`,
-//! `onshell <width> <j>`, `form`, `gen <table_file> <p> <kappa> <read>`. std only, single-threaded, deterministic.
+//! `onshell <width> <j>`, `form [P|PROJINV] [om]`, `gen <table_file> <p> <kappa> <read>`. std only, single-threaded, deterministic.
 use holon_baryo::bessel_k_scaled;
 use holon_baryo::walk::{geomspace, source, tick_data, Source, NZ, Z0, Z1};
 use std::f64::consts::PI;
@@ -64,7 +64,7 @@ impl Var {
     pub fn primary() -> Var {
         Var { f_susy: 2.0, g_ref: 106.75, zon1_is_one: false, p_off: false, pm2: None }
     }
-    /// A variant by name: `P` (primary), `F3`, `F1`, `G108` (`108.75`), `Z1` (`z_on,1 = 1`), `PA` (G-PATH a), `PB` (G-PATH b).
+    /// A variant by name: `P` (primary), `F3`, `F1`, `G108` (`108.75`), `Z1` (`z_on,1 = 1`), `PA` (G-PATH a), `PB` (G-PATH b), `TINY` (P-OFF-ON: the terms at `2^-30`).
     pub fn named(s: &str) -> Var {
         let mut v = Var::primary();
         match s {
@@ -75,6 +75,7 @@ impl Var {
             "Z1" => v.zon1_is_one = true,
             "PA" => v.p_off = true,
             "PB" => v.pm2 = Some(M3_D * M3_D),
+            "TINY" => v.f_susy = 2.0 * (1.0 / 1073741824.0),
             x => panic!("unknown variant {}", x),
         }
         v
@@ -341,11 +342,12 @@ fn main() {
         }
         Some("form") => {
             // G-FORM (i): one frame from (0.8, 0.6, 0.1), source and W zero, read off, r_p = r_perp = 1/z^2 over [3, 6]
-            let t = (vec![1.0 / 6.0], vec![0.0], vec![3.0], vec![1.0 / 6.0]);
+            let om: f64 = a.get(3).map(|s| s.parse().unwrap()).unwrap_or(1.0 / 6.0);
+            let t = (vec![om], vec![0.0], vec![3.0], vec![om]);
             let inv = a.get(2).map(|s| s == "PROJINV").unwrap_or(false);
             let t2 = if inv { (t.0.clone(), t.1.clone(), t.2.clone(), vec![0.0]) } else { t.clone() };
             let y = gen_sector(&t2, 0.5, 0.0, 2, false, [0.8, 0.6, 0.1], true);
-            println!("{{\"A_eq\":{:e},\"B_eq\":{:e},\"X\":{:e},\"ref\":{:e}}}", y[0] - 0.5, y[1] - 0.5, y[2], (-(1.0f64 / 3.0 - 1.0 / 6.0)).exp());
+            println!("{{\"A_eq\":{:e},\"B_eq\":{:e},\"X\":{:e},\"ref\":{:e},\"om\":{:e}}}", y[0] - 0.5, y[1] - 0.5, y[2], (-(1.0f64 / 3.0 - 1.0 / 6.0)).exp(), om);
         }
         Some("gen") => {
             // G-PLAT: the general path on a table file, both sectors; `noperp` is plant XD-P3

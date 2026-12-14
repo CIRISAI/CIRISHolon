@@ -673,6 +673,14 @@ The sources are opened in
   the meeting scale, which needs the unified theory's states above it (JOIN-RATE-1's owed factors). Convergent with
   Terazawa, Chikashige and Akama (1977), who reach `sin^2 theta_W = 3/8` and the gluon coupling at `8/3` of the fine
   structure constant from Bjorken's condition on composite vector fields; credited by name.
+  The act (2026-12-13, `lean/CIRISHolon/ForceWholeAct.lean`, 19 theorems): under the record's own rule (a read's
+  taken chance is its branch weight, words that hold nothing between them weigh as products) the act on the sixteen is
+  one event whose outcomes make one whole, but it can miss and can take more than one word, so it never lands on
+  exactly one word with certainty (`never_exactly_one`). The hypothesis becomes the act's expected count of words
+  taken set to one (`hone_is_count`), and that fixes the act's angle: `theta^2 = 3` on colour's axis at first order,
+  `sin^2(theta / 4) = 3/16` exactly; at it the act misses with `(7/8)^8 = 0.344`. Owed: the theorem that fixes the
+  act's angle, the same object as the hand's contact strength (campaign 44); and which whole, first order or exact,
+  is the coupling's statement (the first order gives `8 pi`, the exact one `23.50`).
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -1073,6 +1081,15 @@ about any sample of material.
   they give with no equilibrium assumed; the heavy states' Yukawa at these masses (`0.7` to `2`) carried through.
   Staked before it is run; it decides what the excess runs from (with campaign 117). Raised by the blind report on
   paper 6.
+  FIRST-FILL-1 read (2026-12-13; `conformance/omega/FIRST_FILL1_RESULTS.md`; instrument on `omega/first-fill1-run` at
+  `24dd1913`; lane W's kernel `488faa8a` equal to the referee in every bit on 231 cells, read twice, byte-identical).
+  In a bath held thermal from the first frame, at the cell's own length, the published Yukawa rate (Besak and
+  Bödeker, Eq. 29, at the unified coupling) is `2.34e-3` of the expansion at the first frame; it fills the empty
+  heaviest state to `0.76` of equilibrium by `z = 1.34`, too late, and the excess comes out with the wrong sign
+  (Y-FLIPS, `R_fill = -1.951`). The filling asks for a rate equal to the expansion at the first frame, `G* = 1`,
+  `428` times the published one (G-MORE). The same branches hold at `a = 1` and `3.53`. Owed: the walk's own filling
+  rate at the first frame (the gauge class above `M_U`, the superpartners, the unified plasma), the bath's own
+  thermalisation, the first frame's state (122).
 - **120. Gravitinos in a bath that hot.** A supersymmetric bath at `1e15` GeV and above makes gravitinos; the
   published bounds on the reheating temperature are `1e5` to `1e10` GeV by gravitino mass (Khlopov and Linde 1984;
   Kawasaki, Kohri and Moroi 2005). Deliverable: the gravitino yield of the walk's history for the surviving spectra,
@@ -1082,6 +1099,10 @@ about any sample of material.
   the `Delta L = 2` term added to the two-sector walk and the excess read with it on, the bar written first; the
   two exponents restated from one stated `z_B`; the masses set against the published bound of `1e14` to `1e15` GeV
   (Buchmüller, Di Bari and Plümacher 2005; Giudice and coauthors 2004).
+  DL2-WASH-1 frozen (2026-12-13, `conformance/omega/DL2_WASH1_STAKE.md`, after one review and a review of the
+  revision's additions; the research lead ruled it may use `K = 64.2`): the term on the direction the heaviest state
+  couples to and on the two lighter directions, the switch-on bracketed, `F_susy = 2` primary, at the cell's own
+  length; building on `omega/first-frame-rates`.
 - **122. A start with no inflation: the horizon, flatness and isocurvature.** The first frame is an initial state.
   Deliverable: that state written down; its correlations beyond the horizon set against the CMB's acoustic peaks
   and the large-angle temperature-polarisation signal (Spergel and Zaldarriaga 1997; Hu, Spergel and White 1997);

@@ -171,11 +171,16 @@ pub fn switch_ons(w: Width, row: Row, line: Line, v: Var) -> (f64, f64) {
 /// The two washout rates `(r_p, r_perp)` at `z`, the added terms times `s` (`s = 1`, or `2^k` for G-ODE); `rec` keeps the record's
 /// `W` on `p` (the window), which the tail drops.
 pub fn rates(w: Width, row: Row, line: Line, v: Var, z: f64, s: f64, rec: bool) -> (f64, f64) {
+    let (zon1, zonj) = switch_ons(w, row, line, v);
+    rates_on(w, row, v, z, s, rec, zon1, zonj)
+}
+
+/// `rates` with the switch-ons given (the tail computes them once).
+pub fn rates_on(w: Width, row: Row, v: Var, z: f64, s: f64, rec: bool, zon1: f64, zonj: f64) -> (f64, f64) {
     let wp = if rec { w_rec(w.k, z) } else { 0.0 };
     if row == Row::Off {
         return (wp, 0.0);
     }
-    let (zon1, zonj) = switch_ons(w, row, line, v);
     if row == Row::F1 {
         let d = if z >= zon1 { s * (c_of(v, w.m, MBAR2_D) / (z * z)) } else { 0.0 };
         return (wp + d, d);
@@ -209,8 +214,9 @@ pub fn dl_source(w: Width, row: Row, line: Line, v: Var) -> (Source, Source) {
     let mut wp = s.w.clone();
     let mut wq = vec![0.0; n];
     if row != Row::Off {
+        let (zon1, zonj) = switch_ons(w, row, line, v);
         for i in 0..n {
-            let (rp, rq) = rates(w, row, line, v, s.z[i], 1.0, false);
+            let (rp, rq) = rates_on(w, row, v, s.z[i], 1.0, false, zon1, zonj);
             if rp != 0.0 {
                 wp[i] = wp[i] + rp;
             }
@@ -229,8 +235,9 @@ pub fn dl_ode_source(w: Width, row: Row, line: Line, v: Var, s: f64) -> (Source,
     let n = z.len();
     let mut wp = vec![0.0; n];
     let mut wq = vec![0.0; n];
+    let (zon1, zonj) = switch_ons(w, row, line, v);
     for i in 0..n {
-        let (rp, rq) = rates(w, row, line, v, z[i], s, false);
+        let (rp, rq) = rates_on(w, row, v, z[i], s, false, zon1, zonj);
         wp[i] = rp;
         wq[i] = rq;
     }

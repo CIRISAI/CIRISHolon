@@ -61,6 +61,9 @@ THE CHAIN, in order.
   9b. the write   `link_write_where`: the record kept whole after a change of the read's axis is the
                   record written at that change; records written before it fade
                   (`WriteWhere.record_at_the_change`).
+  9c. the place   `link_place_move`: a move of the read's place by one class is a change with
+                  `c = 0`; the class vectors are orthogonal, and the size has no term from the
+                  older record (`PlaceMove.place_move_is_c_zero`).
  10. the end      `end_to_end_forced` (no argument), `end_to_end_ruled (r : Ruled)` (the ruled
                   principles only), and `end_to_end (r) (o) (m)` (with the debts and the measured
                   number).
@@ -93,9 +96,11 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   dark matter               | `dark_is_light_inverse`, `link_whole_counts`   | next order (139, 44)
                             | (`Locks.sixteen_balanced`, `WordCost`)         |
   proton stability          | none in Lean: the wall on the record           | none
-  early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`; size (117);
-                            | `frame_nine_and_shift`, `link_write_where`     | the temperature at which the
-                            | (`WriteWhere.record_at_the_change`)            | read changes (117, 130)
+  early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`; the frame
+                            | `frame_nine_and_shift`, `link_write_where`     | at which the read's place
+                            | (`WriteWhere.record_at_the_change`),           | moves (117, 131)
+                            | `link_place_move`                              |
+                            | (`PlaceMove.place_move_is_c_zero`)             |
 
 DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
 
@@ -135,6 +140,7 @@ import CIRISHolon.DriveProgram
 import CIRISHolon.CompoundKeep
 import CIRISHolon.RipplesWrite
 import CIRISHolon.WriteWhere
+import CIRISHolon.PlaceMove
 
 namespace CIRISHolon.EndToEnd
 
@@ -795,6 +801,20 @@ theorem link_write_where :
       ⟨(WriteWhere.record_at_the_change n n' hn hn' e he0 he1 hc).1,
         (WriteWhere.record_at_the_change n n' hn hn' e he0 he1 hc).2.1,
         (WriteWhere.record_at_the_change n n' hn hn' e he0 he1 hc).2.2.2.1⟩⟩
+
+/-! ## 9c. A move of the read's place -/
+
+/-- **Link 9c.** A move of the read's place by one class is a change with `c = 0`: the class vectors `l` and `l + 1`
+    are orthogonal, the moved read takes nothing from the old class vector, on the real read the older record keeps
+    nothing from the first read on at width zero, and the size is RipplesJoin's `(1 - 0)` times its coefficient over
+    `S`, with no term from the older record (`PlaceMove.place_move_is_c_zero`). -/
+theorem link_place_move (Γ : ℂ) (l : ℕ) (y S : ℝ) (hS : 0 < S) (hy1 : 64.02 ≤ y) (hy2 : y ≤ 64.05)
+    (m : ℕ) (hm : 1 ≤ m) :
+    ∑ a : Fin 3, (starRingEnd ℂ) (Locks.omega ^ (l * a.val)) * Locks.omega ^ ((l + 1) * a.val) = 0 ∧
+    (Locks.rate Γ (l + 1)).mulVec (fun a => Locks.omega ^ (l * a.val)) = 0 ∧
+    Read.dot ClosedGroup.colour ((Read.read PlaceMove.classOneReal 0)^[m] ClosedGroup.colour) = 0 :=
+  let h := PlaceMove.place_move_is_c_zero Γ l y S hS hy1 hy2 m hm
+  ⟨h.1, h.2.1, h.2.2.1⟩
 
 /-! ## 10. The end -/
 

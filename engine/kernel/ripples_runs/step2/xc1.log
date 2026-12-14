@@ -1,0 +1,17 @@
+XC1 POW3: 81/81 entries equal in bits
+XC1 c-band: 41/41 calls equal (5152 records)
+XC1 c-term: 1015/1015 calls equal (116452 records)
+XC1 c-scalar: 4/4 calls equal (512 records)
+XC1 c-r6: 261/261 calls equal (12841 records)
+XC1 c-ladder: 5/5 calls equal (348 records)
+XC1 c-mellin: 6/6 calls equal (534 records)
+XC1 c-ln: 65/65 calls equal (8201 records)
+XC1 refuse: 12/12 calls equal (12 records)
+XC1 export pairsum: 14/14 equal
+XC1 export slab: 8/8 equal
+XC1 export chain: 147/147 equal
+XC1 export fft: 1/1 equal
+XC1 export line: 128/128 equal
+XC1 refuse (exports): 14/14 refused as the contract says
+XC1 regime: imports 0, memory.grow 0, (memory (;0;) 950 950), memory 950 -> 950 pages (want 950), exports 8/8
+XC1 GREEN

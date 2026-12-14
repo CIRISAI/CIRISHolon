@@ -159,7 +159,7 @@ if (gate === 'tsg0') {
   }
 } else if (gate === 'tsg0t') {
   const [, work, oldTr, laneR] = argv; mkdirSync(work, { recursive: true });
-  const newTr = join(kdir, '../crates/holon-gpu/s1x/translate.mjs');
+  const newTr = join(kdir, '../crates/holon-gpu/s1x/translate_ts.mjs');
   // lane M's root lists (step1.mjs, xg6.mjs from pinsx.json's fns; xg6 runs with SX_INLINE=all) in the default mode, lane R's
   // (xr0.mjs, xk4.mjs) with --slot; every plant flag either translator knows; on lane R's certified kernel and on TS's
   const fns = JSON.parse(readFileSync(join(kdir, 'pinsx.json'), 'utf8')).fns;

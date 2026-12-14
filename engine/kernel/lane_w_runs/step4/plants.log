@@ -1,0 +1,27 @@
+grace-sched: 103806-63c762 queued: holon:lane W step 4 plants, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 103806-63c762 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ bash gate_w/plants_step4.sh /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables /tmp/claude-1000/s/194484402520/sc
+build: ptx_gate=RED; ptx_f64_arith=224 ptx_f64_without_rn=199 ptx_fma_mad_rcp_approx=49; ptx_allowed: int_mad_lo_hi=1 rcp_rn_f64=0 div_one_sites=0 (amendment 3); ptx c86efb1784ae140d4101ac83376619aa1f7c13aaf82022d531b864b6d232721f; leaves 3855ee45773cc0650badf079e0b7b7f40ab3477d654bffcabdcbc9833eb7c462; wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant WP13
+XW6 176 WALK and 0 region records: 256xlargest/1L: walk diff 173, twice identical; region diff 0, twice identical (7.2 s)
+XW6 first differences: walk 0 (k0_t2, kappa 3.7635468303741724) word 2: device 3f52647e66e50785 kernel 3f52647e66e51f85
+XW6 first differences: walk 1 (k0_t2, kappa 0.614945320116731) word 2: device 3f7118899ea467a8 kernel 3f7118899ea465a8
+XW6 first differences: walk 2 (k0_t2, kappa 3.5674294654106014) word 2: device 3f4486c893f437c7 kernel 3f4486c893f447c7
+XW6 first differences: walk 3 (k0_t2, kappa 0.5227693824238115) word 2: device 3f6accb99821b5d6 kernel 3f6accb99821b3d6
+XW6 first differences: walk 4 (k0_t2, kappa 1.5970370426618548) word 2: device 3f27c1aad558cf68 kernel 3f27c1aad5598f68
+XW6 first differences: walk 5 (k0_t2, kappa 2.1004378226004716) word 2: device 3f61b6415360f1eb kernel 3f61b641536109eb
+XW6 first differences: walk 6 (k0_t2, kappa 0.13342465475774912) word 2: device 3f45b67b24f8dbbc kernel 3f45b67b24f903bc
+XW6 first differences: walk 7 (k0_t2, kappa 0.16883365282886587) word 2: device 3f39c2766e69631b kernel 3f39c2766e69831b
+XW6 RED: PTX gate; bits (173 differ, 0 flags)
+WP13 CAUGHT
+XW6 176 WALK and 0 region records: 256xlargest/1L: walk diff 128 flags 176, twice identical; region diff 0, twice identical (7.2 s)
+XW6 first differences: walk 0: guard flag 1
+XW6 first differences: walk 0 (k0_t2, kappa 3.7635468303741724) word 2: device 0000000000000000 kernel 3f52647e66e51f85
+XW6 first differences: walk 1: guard flag 1
+XW6 first differences: walk 1 (k0_t2, kappa 0.614945320116731) word 2: device 0000000000000000 kernel 3f7118899ea465a8
+XW6 first differences: walk 2: guard flag 1
+XW6 first differences: walk 2 (k0_t2, kappa 3.5674294654106014) word 2: device 0000000000000000 kernel 3f4486c893f447c7
+XW6 first differences: walk 3: guard flag 1
+XW6 first differences: walk 3 (k0_t2, kappa 0.5227693824238115) word 2: device 0000000000000000 kernel 3f6accb99821b3d6
+XW6 RED: bits (128 differ, 176 flags)
+WP14 CAUGHT
+GPU_RUN mode bit attempt 1: rc 0, samples 101, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 103806-63c762 done: rc 0, 35 s, need 0.23 GB (memory.peak 0.25, estimate 6)

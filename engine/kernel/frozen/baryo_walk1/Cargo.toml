@@ -1,0 +1,22 @@
+# SPEC_S1X amendment 8 section 1, frozen crate 4: FRAME-JOIN-1's example verbatim at 2e497157, and the bound spans of frame_join.rs
+# and first_heat2.rs (see DIGESTS). Its own `[workspace]`; holon_baryo and holon_closure are SPEC_TS's frozen crates 2 and 1 under
+# their lib names, so the example and the spans compile verbatim.
+[package]
+name = "holon-walkw-frozen"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "holon_walkw_spans"
+path = "src/lib.rs"
+
+[dependencies]
+holon_baryo = { package = "holon-ts-baryo-frozen", path = "../two_sector1/baryo" }
+holon_closure = { package = "holon-ts-closure-frozen", path = "../two_sector1/closure" }
+
+[workspace]
+
+[profile.release]
+debug = true

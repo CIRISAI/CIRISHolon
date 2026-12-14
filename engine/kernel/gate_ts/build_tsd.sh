@@ -7,7 +7,7 @@
 #   the true kernel).
 #   --gate: the TSG0 gate build (the kernel built with gate_ts/tsg0/f0_ts_gate.wat; roots add the tsx_ probes; -DTSD_X0)
 set -euo pipefail
-K="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; TR="$K/../crates/holon-gpu/s1x/translate.mjs"; CU="$K/../crates/holon-gpu/ts/tsd.cu"
+K="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; TR="$K/../crates/holon-gpu/s1x/translate_ts.mjs"; CU="$K/../crates/holon-gpu/ts/tsd.cu"
 WASM="$(realpath "$1")"; OUT="$(realpath -m "$2")"; shift 2
 GATE=0; PLANT=""
 while [ $# -gt 0 ]; do case "$1" in --gate) GATE=1; shift;; --plant) PLANT="$2"; shift 2;; *) echo "unknown $1"; exit 2;; esac; done

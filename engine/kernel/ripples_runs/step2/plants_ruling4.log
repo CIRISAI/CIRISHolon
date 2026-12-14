@@ -1,0 +1,6 @@
+control gatec: GREEN (XC1 GREEN)
+control gated: GREEN (XD1 GREEN)
+PLANT XD-P1a (dsum frame orientation fixed at r = 0 (ruling 4)): CAUGHT -- XD1 d-sum: 9/38 calls equal (2498 records) (first: fn 2: digest 07b7da29bc4b5e43/144f2d5e03b3a7f9, refused 0/0, first record O0 kernel 3fdf140436c82a25 referee 3fdd5dc2e5a99cfa) | XD1 RED: d-sum
+PLANT XD-P1b (dsum non-reversing swap A_j ... A_2 A_0 A_1 (ruling 4)): CAUGHT -- XD1 d-sum: 31/38 calls equal (2498 records) (first: fn 2: digest d0a97df146ec8a9f/b1f17917dd3edc5c, refused 0/0, first record O0 kernel 3f3bc3498cbd5148 referee 3f3bbf03d0cc5c3c) | XD1 RED: d-sum
+PLANT XD-P1c (sxd_coh right-multiplied A^(n-1)(D - d) A_{r_n}(d) (ruling 4)): CAUGHT -- XD1 exports (coh, pctl): 7/9 equal (first: coh 4: 0055d76fa669c7cd/bca5a258799960ad) | XD1 RED: coh
+plants: 0 missed

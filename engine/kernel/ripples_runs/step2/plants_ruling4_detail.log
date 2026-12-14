@@ -1,0 +1,36 @@
+=== XD-P1a ===
+XD1 KTAB: 864/864 entries equal in bits (both rules)
+XD1 KBLD: sxd_kernel(0) digest 9f90b0ce707227a5/9f90b0ce707227a5, sxd_kernel(1) digest 6f93861e16d81ca5/6f93861e16d81ca5
+XD1 d-kernel: 3/3 calls equal (384 records)
+XD1 d-sum: 9/38 calls equal (2498 records) (first: fn 2: digest 07b7da29bc4b5e43/144f2d5e03b3a7f9, refused 0/0, first record O0 kernel 3fdf140436c82a25 referee 3fdd5dc2e5a99cfa)
+XD1 d-spec: 6/6 calls equal (768 records)
+XD1 d-draw: 80/80 calls equal (10240 records)
+XD1 refuse: 7/7 calls equal (7 records)
+XD1 exports (coh, pctl): 9/9 equal
+XD1 refuse (exports): 8/8 refused as the contract says
+XD1 regime: imports 0, memory.grow 0, (memory (;0;) 950 950), memory 950 -> 950 pages (want 950), exports 6/6
+XD1 RED: d-sum
+=== XD-P1b ===
+XD1 KTAB: 864/864 entries equal in bits (both rules)
+XD1 KBLD: sxd_kernel(0) digest 9f90b0ce707227a5/9f90b0ce707227a5, sxd_kernel(1) digest 6f93861e16d81ca5/6f93861e16d81ca5
+XD1 d-kernel: 3/3 calls equal (384 records)
+XD1 d-sum: 31/38 calls equal (2498 records) (first: fn 2: digest d0a97df146ec8a9f/b1f17917dd3edc5c, refused 0/0, first record O0 kernel 3f3bc3498cbd5148 referee 3f3bbf03d0cc5c3c)
+XD1 d-spec: 6/6 calls equal (768 records)
+XD1 d-draw: 80/80 calls equal (10240 records)
+XD1 refuse: 7/7 calls equal (7 records)
+XD1 exports (coh, pctl): 9/9 equal
+XD1 refuse (exports): 8/8 refused as the contract says
+XD1 regime: imports 0, memory.grow 0, (memory (;0;) 950 950), memory 950 -> 950 pages (want 950), exports 6/6
+XD1 RED: d-sum
+=== XD-P1c ===
+XD1 KTAB: 864/864 entries equal in bits (both rules)
+XD1 KBLD: sxd_kernel(0) digest 9f90b0ce707227a5/9f90b0ce707227a5, sxd_kernel(1) digest 6f93861e16d81ca5/6f93861e16d81ca5
+XD1 d-kernel: 3/3 calls equal (384 records)
+XD1 d-sum: 38/38 calls equal (2498 records)
+XD1 d-spec: 6/6 calls equal (768 records)
+XD1 d-draw: 80/80 calls equal (10240 records)
+XD1 refuse: 7/7 calls equal (7 records)
+XD1 exports (coh, pctl): 7/9 equal (first: coh 4: 0055d76fa669c7cd/bca5a258799960ad)
+XD1 refuse (exports): 8/8 refused as the contract says
+XD1 regime: imports 0, memory.grow 0, (memory (;0;) 950 950), memory 950 -> 950 pages (want 950), exports 6/6
+XD1 RED: coh

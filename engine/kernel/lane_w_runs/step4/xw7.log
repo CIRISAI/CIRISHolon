@@ -1,0 +1,3 @@
+XW7 kernel: sxw_net on cap_t256 (m = 460800, 2 sectors): 20.996 ms, 22.78 ns per frame-step (net 0.000003200893361850571)
+nice: ‘/home/emoore/CIRISHolon/.claude/tgt-lane-w/release/examples/tsg8_ref’: No such file or directory
+TSG8 instrument: sector_walk kind 0 ER on cap_tau384 (m = 691200), best of 10: 10.441 ms, 15.11 ns per frame-step (sink 1.489565267252404e-1)

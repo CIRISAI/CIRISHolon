@@ -29,3 +29,5 @@ mr1_frozen = { package = "holon-moving-read1-frozen", path = "../../kernel/froze
 # SPEC_TS: the frozen two-sector instrument (crate 2) and its spans (crate 3), for TSG2 and TSG4 and the table writer.
 ts_baryo = { package = "holon-ts-baryo-frozen", path = "../../kernel/frozen/two_sector1/baryo" }
 ts_spans = { package = "holon-ts-spans-frozen", path = "../../kernel/frozen/two_sector1/spans" }
+# SPEC_S1X amendment 8: frozen crate 4 (FRAME-JOIN-1's example and the spans of frame_join.rs and first_heat2.rs), for XW2 and the table writer.
+walkw_frozen = { package = "holon-walkw-frozen", path = "../../kernel/frozen/baryo_walk1" }

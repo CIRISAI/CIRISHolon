@@ -1,0 +1,12 @@
+grace-sched: 093838-074167 queued: holon:lane W step 3 WP7, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 093838-074167 waits: memory: needs 5.5 GB for its cap and 4.0 GB plus the 6 GB floor for its expected peak, 8.8 GB projected free once running jobs reach their peaks
+grace-sched: 093838-074167 waits: the critical server:CIRISServer-067: cargo build --bin is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 093838-074167 running (cap 5.5 GB, KSM merge on): bash gate_w/plant_wp7.sh /home/emoore/CIRISHolon/.claude/tgt-lane-w /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew
+XW1 w-net: 209 calls, digest 3b94c362b0f3bcf3 equal to the pin (0.9 s)
+XW1 w-aphys: 71 calls, digest 1471849afb133c46 equal to the pin (0.1 s)
+XW1 w-grid: 37 calls, digest 1eb5f33ce40c7b4a DIFFERS from 282348cd424ee450 (5.7 s)
+XW1 w-solve: 11451 calls, digest 286068a572bf7729 DIFFERS from 79cb0331fb85487e (11.5 s)
+XW1 w-refuse: 402 calls, digest 7b8f8c42d79ae212 DIFFERS from 9a319ab20fa56a6b (0.7 s)
+GATEW RED: XW1 w-grid; XW1 w-solve; XW1 w-refuse
+WP7 CAUGHT
+grace-sched: 093838-074167 done: rc 0, 44 s, need 0.27 GB (memory.peak 0.4, estimate 4)

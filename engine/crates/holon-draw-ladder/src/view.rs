@@ -65,6 +65,9 @@ pub struct View {
     pub inset_bottom: f64,
     /// Device pixels at the right of the window covered by a control (`Ladder::inset_right`).
     pub inset_right: f64,
+    /// The story on rails is told now (`Ladder::say`): the sentence is in the picture, so a
+    /// scene's caption that says the same is left out.
+    pub rails: bool,
 }
 
 impl View {
@@ -93,6 +96,7 @@ impl View {
             hosted: false,
             inset_bottom: 0.0,
             inset_right: 0.0,
+            rails: false,
         }
     }
 

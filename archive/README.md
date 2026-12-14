@@ -262,4 +262,12 @@ result as written on the day.
 
 | file | what it was | where its subject is stated now |
 |---|---|---|
+| `STEELMAN.md` | the steelman with the ripples' tilt owed | `STEELMAN.md`: the early-universe row and the paragraph under the score, the tilt derived from the whole |
+| `CLAUDE.md` | the stance with the ripples' size and tilt both 117's | `CLAUDE.md`: the maximal, "In part" |
+| `PRIOR_ART.md` | the prior art before C63 | `PRIOR_ART.md`: C63, the `1 - 2/N` class credited |
+
+## 2026-12-14c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
 | `FRAME.md` | the frame in plain words with the ladder's opening on clouds, strips of cells, balls and sticks | `FRAME.md`, written on 2026-12-14 with the opening on the mesh: space stacked in three directions, a thing moving one cell in each, the read turning part of it around (shown in white), and matter's front at one cell a frame while most of it falls behind |

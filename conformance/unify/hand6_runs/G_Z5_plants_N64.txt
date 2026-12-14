@@ -1,0 +1,20 @@
+G-Z5's plants on the layout N = 64, nr = nc = 24, np = 48 at lam = 1 (the stake: P-Z5a's expected |m0| computed by the referee on this layout before the read), host, 2026-12-13; driver lines on the CPU, read by hand6_read gz5. The unplanted line is printed for comparison; G-Z5 itself is read on each strength's own layout.
+
+## plants 0
+file: plants 0 N 64 nr 24
+G-Z5: |m0_a| = 1.059e-6 1.059e-6 1.059e-6 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 1.448e-18 against 1e-12: green
+exit 1
+
+## plants 2
+file: plants 2 N 64 nr 24
+G-Z5: |m0_a| = 1.059e-6 1.059e-6 1.059e-6 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 1.448e-18 against 1e-12: green
+exit 1
+
+## plants 8
+file: plants 8 N 64 nr 24
+G-Z5: |m0_a| = 1.059e-6 1.059e-6 1.059e-6 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 9.282e-2 against 1e-12: RED
+exit 1
+
+E13 bits (the link A_0's q = 0 line): plants 0 E13_bits=0xbedaa6021f5a01d3, plants 2 E13_bits=0xbedaa6021f5b2b0e.
+
+P-Z5b caught on the scalar's clause (9.28e-2 against 1e-12; the stake's bar for the plant 1e-3). P-Z5a's expected |m0| on this layout is 1.059e-6 on each axis, equal to the unplanted line's to 1e-13 relative: P-W3 leaves out a sum that vanishes at q = 0 to that order, and its m0 is not above 10 b / 30 = 6.7e-6. Brought to the research lead.

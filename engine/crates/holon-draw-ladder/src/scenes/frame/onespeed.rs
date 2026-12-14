@@ -12,7 +12,7 @@
 //! (`NoLogAtOne.closings`: `pi/8`, `0.397241`, `pi/6`, `3 pi/16`, `pi/4`, `0.794481`); the kernel
 //! flashes each closed node. Beat 4 ("At the full read, only light's fast way stays dark."): at the
 //! walk's own strength every cell is lit but the origin's (`NoLogAtOne.massless_at_one`), the floor
-//! `0.111` at four basins. Beat 5 ("A run now going tells if light and the electron slow alike."):
+//! `0.111` at four basins. Beat 5 ("Read once a beat, light and the electron do not slow alike."):
 //! two empty dials, the run that tells whether they meet here (HAND-6); no needle is drawn until a
 //! value at `lambda = 1` is read.
 //!

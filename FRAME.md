@@ -5,7 +5,7 @@ part of the story is that one read, met at a different size. Every number on the
 the engine in this repository. The records are listed at the end.
 
 The pages before this one are kept whole in `archive/2026-12-07/FRAME.md`,
-`archive/2026-12-13d/FRAME.md` and `archive/2026-12-14b/FRAME.md`.
+`archive/2026-12-13d/FRAME.md` and `archive/2026-12-14c/FRAME.md`.
 
 ## Space and time come in pieces
 
@@ -105,7 +105,7 @@ Each point shows the slowest way in a row. Dark pits and valleys are the slow wa
 Turn up the read, and they fill in. Some pits go dark for a moment on the way. At the full read,
 only light's fast way stays dark.
 
-A run now going tells if light and the electron slow alike.
+Read once a beat, light and the electron do not slow alike.
 
 ## Three copies
 

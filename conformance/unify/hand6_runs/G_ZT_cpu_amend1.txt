@@ -1,0 +1,12 @@
+Gate G-ZT, CPU part, rerun on the driver and twin of SPEC_HAND6_DRIVE_AMEND1 (the exterior and the ball printed as parts), 2026-12-13: same layout as G_ZT_cpu.txt. No value printed.
+G-ZT: match (driver 1 and 2 CPU threads, twin; every bit pattern and count)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+GATE G-ZT PASS
+
+## G-ZT's device part, 2026-12-13 (gate_hand6_zt.sh --device gpu/build_h6/hand6_points; the driver of SPEC_HAND6_DRIVE amendments 1 and 2)
+G-ZT: match (driver 1 and 2 CPU threads, twin; every bit pattern and count)
+device: 1 session(s), 2.2 s on the card, 102.6 s wall
+G-ZT device: match (the device server against the twin)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+GATE G-ZT PASS
+DONE rc 0

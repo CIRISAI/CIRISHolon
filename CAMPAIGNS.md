@@ -846,7 +846,7 @@ The sources are opened in
   from #416) and its records (HAND-1 to HAND-5 stakes, amendments, notes, stage 1's results `L = -1.92640`, the
   cone count, the gates on the card, the kernel contracts' texts); the instruments stay on their branches. HAND-5's
   electron: G-W1's clause green at level 3 on the card, `delta_f(0) = 0.02051324615` against `0.0205139` (0.098 of
-  the bar), the plants caught, and the staked read at `lambda = 1` taken at levels 3 and 4 (`conformance/unify/HAND5_ELECTRON_RESULTS.md`, 2026-12-14): the axis mean `delta_f(1) = 0.0213699295377`, level step `1.07e-14`, and G-W7 red, the three axes `0.021412`, `0.020993`, `0.021705`, spread `7.12e-4` against `b / 3 = 6.67e-6` (`5.72e-9` at `lambda = 0`); outcome NOT READ by section 6, so HAND-6 forms no `d` on this carrier. Owed: the check that the three values turn one place with the read's place in the beat, and the stake for the read on every frame (branch `hand1/h5-electron`). Light's register layout certified on the device
+  the bar), the plants caught, and the staked read at `lambda = 1` taken at levels 3 and 4 (`conformance/unify/HAND5_ELECTRON_RESULTS.md`, 2026-12-14): the axis mean `delta_f(1) = 0.0213699295377`, level step `1.07e-14`, and G-W7 red, the three axes `0.021412`, `0.020993`, `0.021705`, spread `7.12e-4` against `b / 3 = 6.67e-6` (`5.72e-9` at `lambda = 0`); outcome NOT READ by section 6, so HAND-6 forms no `d` on this carrier. By the research lead's ruling of 2026-12-14 the axis mean is the read (`HAND5_AMEND3.md`; HAND-6 amendments 3 and 4 on `hand1/hand6-run`), and `d` is formed when light's read lands. The three values turn one place with the read's place in the beat (addendum 1, the identity held to `2.4e-13`). HAND-7, the read on every frame, is drafted and not frozen (`HAND7_STAKE.md`, `hand7_prefreeze/`): of the carriers checked on the matrices (the read each frame at both ends or one side, the read each hop, each with two mirrors) none keeps the three axes alike with the origin the only massless point. Owed: that carrier (branch `hand1/h5-electron`). Light's register layout certified on the device
   (1.3 to 1.55 times the translated point). A second route for light at the walk's strength, the zero-momentum
   integral (no logarithm there: every cone gapped, the origin's cancelled), is being staked as HAND-6.
   NO-LOG-AT-ONE (`lean/CIRISHolon/NoLogAtOne.lean`, 39 theorems; `conformance/unify/NO_LOG_AT_ONE.md`): at
@@ -934,6 +934,14 @@ The sources are opened in
   colour part after a beat is `1 - 12 |k|^2 = 1 - 3 G` at leading order at every direction of `k` (within `752 s^3`,
   `s = |k_0| + |k_1| + |k_2| <= 1/3`), with the cross terms `12 (w_0 w_1 k_0 k_1 + ...)` for general partners. What
   remains of the pump is one statement: what holds a kept partner on its line.
+  HAND-6, read (`conformance/unify/HAND6_RESULTS.md`, stake frozen at 5a26dd60 with amendments 1 to 4; branch
+  `hand1/hand6-run` at 4f2cdb17 holds the instrument): light's one-loop deficit at zero momentum at the walk's
+  strength is `delta_gamma(1) = 0.034147230` (error `4.1e-9`), the electron's is `0.0213699295377`, and
+  `d = +0.0127773`, 639 times the bar `2e-5`: LIGHT-SLOWER. The five lines made twice on the device are equal in
+  every field. Light's three axes differ by `2.19e-2`, the electron's by `7.12e-4`; the two polarisations' means
+  agree to ten digits. Owed: the ladder at `0.82, 0.86, 0.90, 0.95` on both sides, light's axes against the read's
+  place in the beat, and the carrier that reads every frame with the three directions alike and the origin the only
+  massless point (HAND-7, drafted, `hand7_prefreeze/`).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -1155,7 +1163,7 @@ about any sample of material.
 - **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
   without assuming a thermal start. Records so far: `conformance/omega/FIRST_HEAT1_RESULTS.md` (from an empty bath at
   the reheating ceiling the excess reverses sign on fixed-duration frames); carried on by campaign 117.
-- **117. What the excess runs from.** The mechanism needs the heavy states in equilibrium at its start. Candidates, each
+- **117. What the excess runs from.** State, 2026-12-14: the ripples' tilt is derived from the whole on the ladder (`lean/CIRISHolon/RipplesTilt.lean`, 18 theorems; `RipplesGroup.lean`, 6 theorems: the closed group's beat keeps its read axis whole where a lone member keeps `-1/2`, so one record's shifts add; `conformance/omega/FIRST_RIPPLES_NOTE.md` with its review and response; `conformance/kernel_spike/SURVEY_RIPPLES.md`), `n_s = 0.9688` under W-SHARP, `0.9680` at `k = 1/b`, `0.9696` under W-ROOT; owed: the size (`M u^2 = 2.858e-12`; RIPPLES-SIZE-1, the write frame at the matter record's freeze, drafted and not frozen after its review, `conformance/omega/ripples_size1_prefreeze/REVIEW.md`: what it needs is a write rule for every tier that stands with `cone_frames` and RIPPLES-2's clock line, and one `n*` for the cell's `K`), the bispectrum and trispectrum on line L's carrier, the reads per block. The mechanism needs the heavy states in equilibrium at its start. Candidates, each
   staked before it is run, the smallest decisive first: the lightest of a hierarchical heavy spectrum, which a bath at
   the ceiling fills (with campaign 118); the walk's own first frames; the walk's epoch in place of inflation and its
   gravitational waves (campaign 55, arm b); a non-thermal source (FIRST-HEAT-1, FH4); the frame spacing. Records so far:

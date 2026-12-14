@@ -1199,3 +1199,43 @@ pub fn first_frame_own(k: [f64; 3]) -> M4 {
     let (s0, e0) = bl[2];
     emb2(&walk_matrix(&list[s0..e0], k), &own_adjoint(&list[s0..e0], k))
 }
+
+// ---- the read once a frame, three a beat, with the compounded keep (the lead, 2026-12-14: "isnt it thirds?") ------------
+
+/// A frame's leak compounded over its own five hops: `l_f = 1 - prod_{s in f} (1 - lambda p_s)`, so that the beat's keep
+/// `prod_f (1 - l_f)` is the compounded keep `1 - K_b`. `t` is the time slot (0 acts first; block `2 - t`).
+pub fn frame_leak(lam: f64, t: usize, k: [f64; 3]) -> f64 {
+    let list = beat_list();
+    let (s0, e0) = frame_blocks(&list)[2 - t];
+    1.0 - list[s0..e0].iter().map(|s| 1.0 - lam * (1.0 - (2.0 * s.alpha * k[s.axis]).cos()) / 3.0).product::<f64>()
+}
+
+/// One frame's factor with its read: one-sided `mix(theta) diag(F, M)` (a travel and then a read) or straddled
+/// `mix(theta / 2) diag(F, M) mix(theta / 2)`, `theta = form(l_f)`; the mirror as [`MirrorKind`].
+pub fn frame_read_slot(lam: f64, mk: MirrorKind, form: fn(f64) -> f64, straddle: bool, t: usize, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let bl = frame_blocks(&list);
+    let (s0, e0) = bl[2 - t];
+    let fr = walk_matrix(&list[s0..e0], k);
+    let mb = match mk {
+        MirrorKind::SameSlot => 2 - t,
+        MirrorKind::Reversed => t,
+    };
+    let (ms, me) = bl[mb];
+    let fm = walk_matrix(&list[ms..me], k).adj();
+    let th = form(frame_leak(lam, t, k));
+    let d = emb2(&fr, &fm);
+    if straddle {
+        let e = f_val(th);
+        e.mul(&d).mul(&e)
+    } else {
+        crate::hand5::mix(th).mul(&d)
+    }
+}
+
+/// The beat of three frame reads, `S_2 S_1 S_0` in matrix order.
+pub fn frame_read_w(lam: f64, mk: MirrorKind, form: fn(f64) -> f64, straddle: bool, k: [f64; 3]) -> M4 {
+    frame_read_slot(lam, mk, form, straddle, 2, k)
+        .mul(&frame_read_slot(lam, mk, form, straddle, 1, k))
+        .mul(&frame_read_slot(lam, mk, form, straddle, 0, k))
+}

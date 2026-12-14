@@ -3,7 +3,7 @@
 //! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
-use holon_unify::hand5e::{first_frame_own, once_w_own, first_frame_both, kb_gamma, once_w, per_hop_first_form, per_hop_w_form, per_hop_first, per_hop_w, half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::hand5e::{frame_read_slot, frame_read_w, first_frame_own, once_w_own, first_frame_both, kb_gamma, once_w, per_hop_first_form, per_hop_w_form, per_hop_first, per_hop_w, half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
 use holon_unify::lorentz::{C, M2};
 use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
@@ -768,6 +768,21 @@ fn compound() {
     variants.push(("control: HAND-5's carrier, m = lambda G / 3 (first order), HAND-5 mirror".into(), Box::new(|lam, k| once_w(holon_unify::hand5e::hop_leaks(lam, k).iter().sum(), k)), Box::new(|_lam, k| first_frame_both(k))));
     variants.push(("once-a-beat, mu = K_b, own-adjoint mirror".into(), Box::new(|lam, k| once_w_own(kb_gamma(lam, k).0, k)), Box::new(|_lam, k| first_frame_own(k))));
     variants.push(("once-a-beat, Gamma = -ln(1 - K_b), own-adjoint mirror".into(), Box::new(|lam, k| once_w_own(kb_gamma(lam, k).1, k)), Box::new(|_lam, k| first_frame_own(k))));
+    let thirds_only = std::env::var("THIRDS").is_ok();
+    if thirds_only { variants.clear(); }
+    for (fname, f) in [("mu_f = l_f", form_mu as fn(f64) -> f64), ("gamma_f = -ln(1 - l_f)", form_gamma), ("sin^2 theta_f = l_f", form_sin2)] {
+        for straddle in [false, true] {
+            for mk in [MirrorKind::Reversed, MirrorKind::SameSlot] {
+                let (f1, f2) = (f, f);
+                variants.push((format!("thirds: three frame reads, {}, {}, mirror {:?}", fname, if straddle { "straddled" } else { "one-sided" }, mk),
+                    Box::new(move |lam, k| frame_read_w(lam, mk, f1, straddle, k)),
+                    Box::new(move |lam, k| frame_read_slot(lam, mk, f2, straddle, 0, k))));
+            }
+        }
+    }
+    if thirds_only {
+        // fall through to the loop below with the thirds block only
+    } else {
     for (fname, f) in [("mu_i = lam p_i", form_mu as fn(f64) -> f64), ("gamma_i = -ln(1 - lam p_i)", form_gamma), ("sin^2 mu_i = lam p_i", form_sin2)] {
         for mk in [MirrorKind::SameSlot, MirrorKind::Reversed] {
             let f1 = f;
@@ -776,6 +791,7 @@ fn compound() {
                 Box::new(move |lam, k| per_hop_w_form(lam, mk, f1, k)),
                 Box::new(move |lam, k| per_hop_first_form(lam, mk, f2, 5, k))));
         }
+    }
     }
     let special: Vec<(&str, [f64; 3])> = vec![("(pi/2)^3", [PI / 2.0; 3]), ("(pi,0,0)", [PI, 0.0, 0.0]), ("(pi,pi,0)", [PI, PI, 0.0]), ("(pi,pi,pi)", [PI; 3]),
         ("(0.63,0.61,-0.69)", [0.6340, 0.6079, -0.6854]), ("(pi/3)e_0", [PI / 3.0, 0.0, 0.0]), ("(2pi/3)e_0", [2.0 * PI / 3.0, 0.0, 0.0])];

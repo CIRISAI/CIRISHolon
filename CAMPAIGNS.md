@@ -814,6 +814,13 @@ The sources are opened in
   exactly at `lambda = j pi / M`; in `(pi/4, 1]` only the orbit `(pi - theta) epsilon` closes, at
   `2 pi / M_9 = 0.79448`, which HAND-5's list omits. HAND-5's G-W0 takes the gaps from the carrier itself
   (`q* = 0.2832`), so its window stands.
+  GAPPED-NO-LOG (`lean/CIRISHolon/GappedNoLog.lean`, 16 theorems): a response bounded at small `q` has no
+  `ln(1/q)` coefficient, and in the record's own fit basis its fitted `L` is zero (`fit_L_zero`). The massive Dirac
+  cone of `WilsonRead` has a response bounded at every `q`, its denominator at least twice the mass
+  (`gapped_no_log`), and at every node off the origin the carrier's two halves differ by `2 |sin m| > 0` at
+  `lambda = 1` (`floquet_gap_at_one`). Owed for the full carrier: its light response written as a sum over the
+  zone with its quasi-energy denominators and vertices, a lower bound on the denominators near a node by the
+  half-gap, and a bound on the vertices there.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

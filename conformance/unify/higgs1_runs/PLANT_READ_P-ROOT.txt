@@ -1,0 +1,454 @@
+HIGGS-1 read (stake 3d92eb7b); plant Root; Eq. (9) of hep-ph/9504316, v = 174.1, M_Z = 91.1876, N_f = 5, M_SUSY^2 = m_S^2 + m_t^2
+regime: the degenerate spectrum, every partner at m_S; stop sector at Eq. (9)'s order; m_A ~ M_SUSY; HALF-1's boundary 1.353e16 GeV for column H, gut(p) for column E
+== cells (58) ==
+reading 25 H | m_S 6.2705141996e2 tan beta 4.9255537545e1 M_t 1.7099145583e2 alpha_3(M_Z) 1.1686655382e-1 M_U 1.353000e16 | m_t(Eq 8) 163.546981 engine m_t(m_t) 161.944508 alpha_3(M_t) 0.107251 t 2.664643 | m_h(0) 107.5937 d -17.6563 Z-BELOW | m_h(2) 121.7895 m_h(sqrt 6) 123.4492 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 107.3028; LL pole minus running 3.3061; bracket 0.34040
+  joint root: 45 tan beta halvings; 1/alpha_em(M_Z) 127.9510000000 y_U 5.7735026918961263e-1
+reading 25 E | m_S 6.2705141996e2 tan beta 4.9103554438e1 M_t 1.7350413083e2 alpha_3(M_Z) 1.2122818824e-1 M_U 1.745976e16 | m_t(Eq 8) 165.718602 engine m_t(m_t) 163.988095 alpha_3(M_t) 0.110695 t 2.637168 | m_h(0) 108.2619 d -16.9881 Z-BELOW | m_h(2) 122.9536 m_h(sqrt 6) 124.6684 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 107.9509; LL pole minus running 3.5299; bracket 0.33685
+reading 8 pi H | m_S 8.0831482597e2 tan beta 4.9290225931e1 M_t 1.7170211681e2 alpha_3(M_Z) 1.1746063585e-1 M_U 1.353000e16 | m_t(Eq 8) 164.197280 engine m_t(m_t) 162.574900 alpha_3(M_t) 0.107693 t 3.138816 | m_h(0) 109.8255 d -15.4245 Z-BELOW | m_h(2) 122.8309 m_h(sqrt 6) 124.3610 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 109.6673; LL pole minus running 3.9512; bracket 0.31132
+  joint root: 45 tan beta halvings; 1/alpha_em(M_Z) 127.9510000000 y_U 5.7735026918960641e-1
+reading 8 pi E | m_S 8.0831482597e2 tan beta 4.9189588720e1 M_t 1.7337897108e2 alpha_3(M_Z) 1.2035589422e-1 M_U 1.605765e16 | m_t(Eq 8) 165.647211 engine m_t(m_t) 163.939777 alpha_3(M_t) 0.109978 t 3.120082 | m_h(0) 110.3240 d -14.9260 Z-BELOW | m_h(2) 123.5954 m_h(sqrt 6) 125.1554 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 110.1591; LL pole minus running 4.1291; bracket 0.30838
+reading 101/4 H | m_S 1.0118652998e3 tan beta 4.9319058867e1 M_t 1.7232611795e2 alpha_3(M_Z) 1.1798984474e-1 M_U 1.353000e16 | m_t(Eq 8) 164.767729 engine m_t(m_t) 163.127577 alpha_3(M_t) 0.108086 t 3.566494 | m_h(0) 111.6547 d -13.5953 Z-BELOW | m_h(2) 123.5911 m_h(sqrt 6) 125.0030 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 111.5640; LL pole minus running 4.5182; bracket 0.28493
+  joint root: 45 tan beta halvings; 1/alpha_em(M_Z) 127.9510000000 y_U 5.7735026918963173e-1
+  G-ROOT reading 101/4 E: ends opposite true residual 5.824e-1 GeV^2 bound 1.481e-11 (slope 5.841462e2)
+reading 101/4 E | m_S 1.0118652998e3 tan beta 4.9262612030e1 M_t 1.7325967605e2 alpha_3(M_Z) 1.1959474766e-1 M_U 1.491403e16 | m_t(Eq 8) 165.575254 engine m_t(m_t) 163.887925 alpha_3(M_t) 0.109352 t 3.555942 | m_h(0) 111.9529 d -13.2971 Z-BELOW | m_h(2) 124.0059 m_h(sqrt 6) 125.4311 X-ROOT x* 2.298970 | beside: M_SUSY = m_S m_h(0) 111.8603; LL pole minus running 4.6306; bracket 0.28300
+  G-ROOT reading 76/3 H: ends opposite true residual 4.370e-1 GeV^2 bound 1.475e-11 (slope 4.386821e2)
+reading 76/3 H | m_S 1.1871725853e3 tan beta 4.9338576181e1 M_t 1.7276760429e2 alpha_3(M_Z) 1.1836850246e-1 M_U 1.353000e16 | m_t(Eq 8) 165.171018 engine m_t(m_t) 163.518127 alpha_3(M_t) 0.108367 t 3.873937 | m_h(0) 112.8620 d -12.3880 Z-BELOW | m_h(2) 124.0307 m_h(sqrt 6) 125.3569 X-ROOT x* 2.330411 | beside: M_SUSY = m_S m_h(0) 112.8016; LL pole minus running 4.9182; bracket 0.26586
+  joint root: 45 tan beta halvings; 1/alpha_em(M_Z) 127.9510000000 y_U 5.7735026918962062e-1
+  G-ROOT reading 76/3 E: ends opposite true residual 6.938e-1 GeV^2 bound 1.486e-11 (slope 6.953675e2)
+reading 76/3 E | m_S 1.1871725853e3 tan beta 4.9312969831e1 M_t 1.7317047058e2 alpha_3(M_Z) 1.1905919943e-1 M_U 1.415167e16 | m_t(Eq 8) 165.519575 engine m_t(m_t) 163.846372 alpha_3(M_t) 0.108912 t 3.869359 | m_h(0) 112.9956 d -12.2544 Z-BELOW | m_h(2) 124.2052 m_h(sqrt 6) 125.5360 X-ROOT x* 2.251868 | beside: M_SUSY = m_S m_h(0) 112.9348; LL pole minus running 4.9706; bracket 0.26494
+grid 0 H | m_S 8.3278679295e2 tan beta 4.9292958329e1 M_t 1.7190976265e2 alpha_3(M_Z) 1.1774363639e-1 M_U 1.353000e16 | m_t(Eq 8) 164.381128 engine m_t(m_t) 162.750199 alpha_3(M_t) 0.107913 t 3.193838 | m_h(0) 110.1141 d -15.1359 Z-BELOW | m_h(2) 122.9976 m_h(sqrt 6) 124.5144 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 109.9666; LL pole minus running 4.0400; bracket 0.30763
+  45 halvings; 1/alpha_em(M_Z) 127.910828 (unmatched) y_U 5.7735026918961108e-1
+grid 0 E | m_S 8.3278679295e2 tan beta 4.9199444906e1 M_t 1.7336356840e2 alpha_3(M_Z) 1.2025425436e-1 M_U 1.590073e16 | m_t(Eq 8) 165.638107 engine m_t(m_t) 163.933360 alpha_3(M_t) 0.109894 t 3.177571 | m_h(0) 110.5511 d -14.6989 Z-BELOW | m_h(2) 123.6586 m_h(sqrt 6) 125.2006 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 110.3983; LL pole minus running 4.1973; bracket 0.30501
+grid 1 H | m_S 8.7547735198e2 tan beta 4.9297446612e1 M_t 1.7225923015e2 alpha_3(M_Z) 1.1822107131e-1 M_U 1.353000e16 | m_t(Eq 8) 164.690438 engine m_t(m_t) 163.045043 alpha_3(M_t) 0.108285 t 3.286313 | m_h(0) 110.5947 d -14.6553 Z-BELOW | m_h(2) 123.2710 m_h(sqrt 6) 124.7650 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 110.4636; LL pole minus running 4.1901; bracket 0.30139
+  45 halvings; 1/alpha_em(M_Z) 127.843503 (unmatched) y_U 5.7735026918963261e-1
+  G-ROOT grid 1 E: ends opposite true residual 2.087e-1 GeV^2 bound 1.465e-11 (slope 2.108369e2)
+grid 1 E | m_S 8.7547735198e2 tan beta 4.9215853306e1 M_t 1.7333744172e2 alpha_3(M_Z) 1.2008428147e-1 M_U 1.564125e16 | m_t(Eq 8) 165.622531 engine m_t(m_t) 163.922275 alpha_3(M_t) 0.109755 t 3.274222 | m_h(0) 110.9244 d -14.3256 Z-BELOW | m_h(2) 123.7586 m_h(sqrt 6) 125.2704 X-ROOT x* 2.401417 | beside: M_SUSY = m_S m_h(0) 110.7899; LL pole minus running 4.3104; bracket 0.29937
+grid 2 H | m_S 9.2035632688e2 tan beta 4.9301819753e1 M_t 1.7261050655e2 alpha_3(M_Z) 1.1870242611e-1 M_U 1.353000e16 | m_t(Eq 8) 165.001217 engine m_t(m_t) 163.341181 alpha_3(M_t) 0.108660 t 3.379082 | m_h(0) 111.0709 d -14.1791 Z-BELOW | m_h(2) 123.5365 m_h(sqrt 6) 125.0073 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 110.9544; LL pole minus running 4.3417; bracket 0.29508
+  45 halvings; 1/alpha_em(M_Z) 127.776186 (unmatched) y_U 5.7735026918963261e-1
+  G-ROOT grid 2 E: ends opposite true residual 4.099e-1 GeV^2 bound 1.473e-11 (slope 4.118144e2)
+grid 2 E | m_S 9.2035632688e2 tan beta 4.9232124678e1 M_t 1.7331093607e2 alpha_3(M_Z) 1.1991479222e-1 M_U 1.538611e16 | m_t(Eq 8) 165.606564 engine m_t(m_t) 163.910785 alpha_3(M_t) 0.109615 t 3.371212 | m_h(0) 111.2884 d -13.9616 Z-BELOW | m_h(2) 123.8511 m_h(sqrt 6) 125.3329 X-ROOT x* 2.350647 | beside: M_SUSY = m_S m_h(0) 111.1701; LL pole minus running 4.4223; bracket 0.29372
+grid 3 H | m_S 9.6753590085e2 tan beta 4.9306077157e1 M_t 1.7296361111e2 alpha_3(M_Z) 1.1918774998e-1 M_U 1.353000e16 | m_t(Eq 8) 165.313479 engine m_t(m_t) 163.638623 alpha_3(M_t) 0.109036 t 3.472118 | m_h(0) 111.5423 d -13.7077 Z-BELOW | m_h(2) 123.7937 m_h(sqrt 6) 125.2409 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 111.4391; LL pole minus running 4.4947; bracket 0.28872
+  45 halvings; 1/alpha_em(M_Z) 127.708878 (unmatched) y_U 5.7735026918964016e-1
+  G-ROOT grid 3 E: ends opposite true residual 5.174e-1 GeV^2 bound 1.478e-11 (slope 5.192326e2)
+grid 3 E | m_S 9.6753590085e2 tan beta 4.9248262183e1 M_t 1.7328406224e2 alpha_3(M_Z) 1.1974578620e-1 M_U 1.513526e16 | m_t(Eq 8) 165.590217 engine m_t(m_t) 163.898901 alpha_3(M_t) 0.109476 t 3.468511 | m_h(0) 111.6431 d -13.6069 Z-BELOW | m_h(2) 123.9361 m_h(sqrt 6) 125.3880 X-ROOT x* 2.319850 | beside: M_SUSY = m_S m_h(0) 111.5391; LL pole minus running 4.5327; bracket 0.28807
+  G-ROOT grid 4 H: ends opposite true residual 6.309e-1 GeV^2 bound 1.483e-11 (slope 6.326539e2)
+grid 4 H | m_S 1.0171340079e3 tan beta 4.9310218209e1 M_t 1.7331856337e2 alpha_3(M_Z) 1.1967709294e-1 M_U 1.353000e16 | m_t(Eq 8) 165.627239 engine m_t(m_t) 163.937384 alpha_3(M_t) 0.109416 t 3.565396 | m_h(0) 112.0087 d -13.2413 Z-BELOW | m_h(2) 124.0423 m_h(sqrt 6) 125.4653 X-ROOT x* 2.284762 | beside: M_SUSY = m_S m_h(0) 111.9173; LL pole minus running 4.6491; bracket 0.28230
+  45 halvings; 1/alpha_em(M_Z) 127.641577 (unmatched) y_U 5.7735026918963239e-1
+  G-ROOT grid 4 E: ends opposite true residual 5.886e-1 GeV^2 bound 1.481e-11 (slope 5.903602e2)
+grid 4 E | m_S 1.0171340079e3 tan beta 4.9264268901e1 M_t 1.7325683074e2 alpha_3(M_Z) 1.1957726296e-1 M_U 1.488860e16 | m_t(Eq 8) 165.573501 engine m_t(m_t) 163.886633 alpha_3(M_t) 0.109338 t 3.566092 | m_h(0) 111.9883 d -13.2617 Z-BELOW | m_h(2) 124.0136 m_h(sqrt 6) 125.4357 X-ROOT x* 2.296835 | beside: M_SUSY = m_S m_h(0) 111.8969; LL pole minus running 4.6418; bracket 0.28241
+  G-ROOT grid 5 H: ends opposite true residual 8.576e-1 GeV^2 bound 1.493e-11 (slope 8.591229e2)
+grid 5 H | m_S 1.0692746275e3 tan beta 4.9314242290e1 M_t 1.7367538314e2 alpha_3(M_Z) 1.2017050584e-1 M_U 1.353000e16 | m_t(Eq 8) 165.942513 engine m_t(m_t) 164.237476 alpha_3(M_t) 0.109798 t 3.658895 | m_h(0) 112.4698 d -12.7802 Z-BELOW | m_h(2) 124.2819 m_h(sqrt 6) 125.6803 X-ROOT x* 2.210976 | beside: M_SUSY = m_S m_h(0) 112.3888; LL pole minus running 4.8050; bracket 0.27582
+  45 halvings; 1/alpha_em(M_Z) 127.574285 (unmatched) y_U 5.7735026918962795e-1
+  G-ROOT grid 5 E: ends opposite true residual 6.378e-1 GeV^2 bound 1.484e-11 (slope 6.394602e2)
+grid 5 E | m_S 1.0692746275e3 tan beta 4.9280147847e1 M_t 1.7322925183e2 alpha_3(M_Z) 1.1940922201e-1 M_U 1.464607e16 | m_t(Eq 8) 165.556424 engine m_t(m_t) 163.873991 alpha_3(M_t) 0.109199 t 3.663929 | m_h(0) 112.3240 d -12.9260 Z-BELOW | m_h(2) 124.0835 m_h(sqrt 6) 125.4760 X-ROOT x* 2.278695 | beside: M_SUSY = m_S m_h(0) 112.2438; LL pole minus running 4.7496; bracket 0.27676
+  G-ROOT grid 6 H: ends opposite true residual 1.008e0 GeV^2 bound 1.500e-11 (slope 1.009003e3)
+grid 6 H | m_S 1.1240880948e3 tan beta 4.9318148765e1 M_t 1.7403409050e2 alpha_3(M_Z) 1.2066804041e-1 M_U 1.353000e16 | m_t(Eq 8) 166.259317 engine m_t(m_t) 164.538912 alpha_3(M_t) 0.110183 t 3.752593 | m_h(0) 112.9252 d -12.3248 Z-BELOW | m_h(2) 124.5121 m_h(sqrt 6) 125.8855 X-ROOT x* 2.153496 | beside: M_SUSY = m_S m_h(0) 112.8536; LL pole minus running 4.9624; bracket 0.26928
+  45 halvings; 1/alpha_em(M_Z) 127.507002 (unmatched) y_U 5.7735026918962040e-1
+  G-ROOT grid 6 E: ends opposite true residual 6.712e-1 GeV^2 bound 1.485e-11 (slope 6.728437e2)
+grid 6 E | m_S 1.1240880948e3 tan beta 4.9295901959e1 M_t 1.7320133555e2 alpha_3(M_Z) 1.1924166284e-1 M_U 1.440759e16 | m_t(Eq 8) 165.538998 engine m_t(m_t) 163.860984 alpha_3(M_t) 0.109062 t 3.762001 | m_h(0) 112.6502 d -12.5998 Z-BELOW | m_h(2) 124.1458 m_h(sqrt 6) 125.5087 X-ROOT x* 2.264214 | beside: M_SUSY = m_S m_h(0) 112.5799; LL pole minus running 4.8560; bracket 0.27111
+  G-ROOT grid 7 H: ends opposite true residual 1.117e0 GeV^2 bound 1.505e-11 (slope 1.117939e3)
+grid 7 H | m_S 1.1817114259e3 tan beta 4.9321936992e1 M_t 1.7439470581e2 alpha_3(M_Z) 1.2116974928e-1 M_U 1.353000e16 | m_t(Eq 8) 166.577666 engine m_t(m_t) 164.841704 alpha_3(M_t) 0.110570 t 3.846471 | m_h(0) 113.3745 d -11.8755 Z-BELOW | m_h(2) 124.7326 m_h(sqrt 6) 126.0804 X-ROOT x* 2.104410 | beside: M_SUSY = m_S m_h(0) 113.3114; LL pole minus running 5.1212; bracket 0.26269
+  45 halvings; 1/alpha_em(M_Z) 127.439726 (unmatched) y_U 5.7735026918963084e-1
+  G-ROOT grid 7 E: ends opposite true residual 6.924e-1 GeV^2 bound 1.486e-11 (slope 6.939576e2)
+grid 7 E | m_S 1.1817114259e3 tan beta 4.9311534114e1 M_t 1.7317309168e2 alpha_3(M_Z) 1.1907458490e-1 M_U 1.417310e16 | m_t(Eq 8) 165.521230 engine m_t(m_t) 163.847622 alpha_3(M_t) 0.108924 t 3.860284 | m_h(0) 112.9669 d -12.2831 Z-BELOW | m_h(2) 124.2005 m_h(sqrt 6) 125.5340 X-ROOT x* 2.252781 | beside: M_SUSY = m_S m_h(0) 112.9053; LL pole minus running 4.9610; bracket 0.26546
+  G-ROOT grid 8 H: ends opposite true residual 1.199e0 GeV^2 bound 1.508e-11 (slope 1.199748e3)
+grid 8 H | m_S 1.2422886611e3 tan beta 4.9325606313e1 M_t 1.7475724972e2 alpha_3(M_Z) 1.2167568597e-1 M_U 1.353000e16 | m_t(Eq 8) 166.897577 engine m_t(m_t) 165.145867 alpha_3(M_t) 0.110960 t 3.940514 | m_h(0) 113.8176 d -11.4324 Z-BELOW | m_h(2) 124.9429 m_h(sqrt 6) 126.2647 X-ROOT x* 2.060724 | beside: M_SUSY = m_S m_h(0) 113.7619; LL pole minus running 5.2815; bracket 0.25604
+  45 halvings; 1/alpha_em(M_Z) 127.372460 (unmatched) y_U 5.7735026918961152e-1
+  G-ROOT grid 8 E: ends opposite true residual 7.034e-1 GeV^2 bound 1.486e-11 (slope 7.048918e2)
+grid 8 E | m_S 1.2422886611e3 tan beta 4.9327047115e1 M_t 1.7314452979e2 alpha_3(M_Z) 1.1890798760e-1 M_U 1.394253e16 | m_t(Eq 8) 165.503131 engine m_t(m_t) 163.833913 alpha_3(M_t) 0.108787 t 3.958761 | m_h(0) 113.2741 d -11.9759 Z-BELOW | m_h(2) 124.2476 m_h(sqrt 6) 125.5519 X-ROOT x* 2.244079 | beside: M_SUSY = m_S m_h(0) 113.2201; LL pole minus running 5.0647; bracket 0.25981
+  G-ROOT grid 9 H: ends opposite true residual 1.261e0 GeV^2 bound 1.511e-11 (slope 1.261581e3)
+grid 9 H | m_S 1.3059712241e3 tan beta 4.9329156062e1 M_t 1.7512174315e2 alpha_3(M_Z) 1.2218590492e-1 M_U 1.353000e16 | m_t(Eq 8) 167.219067 engine m_t(m_t) 165.451412 alpha_3(M_t) 0.111352 t 4.034704 | m_h(0) 114.2540 d -10.9960 Z-BELOW | m_h(2) 125.1428 m_h(sqrt 6) 126.4380 X-ROOT x* 2.020932 | beside: M_SUSY = m_S m_h(0) 114.2050; LL pole minus running 5.4432; bracket 0.24934
+  45 halvings; 1/alpha_em(M_Z) 127.305201 (unmatched) y_U 5.7735026918962373e-1
+  G-ROOT grid 9 E: ends opposite true residual 7.055e-1 GeV^2 bound 1.487e-11 (slope 7.069724e2)
+grid 9 E | m_S 1.3059712241e3 tan beta 4.9342443709e1 M_t 1.7311565921e2 alpha_3(M_Z) 1.1874187033e-1 M_U 1.371581e16 | m_t(Eq 8) 165.484709 engine m_t(m_t) 163.819867 alpha_3(M_t) 0.108651 t 4.057414 | m_h(0) 113.5718 d -11.6782 Z-BELOW | m_h(2) 124.2871 m_h(sqrt 6) 125.5622 X-ROOT x* 2.237955 | beside: M_SUSY = m_S m_h(0) 113.5246; LL pole minus running 5.1671; bracket 0.25417
+  G-ROOT grid 10 H: ends opposite true residual 1.307e0 GeV^2 bound 1.484e-11 (slope 1.307742e3)
+grid 10 H | m_S 1.3729183012e3 tan beta 4.9332585559e1 M_t 1.7548820735e2 alpha_3(M_Z) 1.2270046153e-1 M_U 1.353000e16 | m_t(Eq 8) 167.542151 engine m_t(m_t) 165.758354 alpha_3(M_t) 0.111748 t 4.129027 | m_h(0) 114.6836 d -10.5664 Z-BELOW | m_h(2) 125.3317 m_h(sqrt 6) 126.5998 X-ROOT x* 1.984160 | beside: M_SUSY = m_S m_h(0) 114.6405; LL pole minus running 5.6065; bracket 0.24258
+  45 halvings; 1/alpha_em(M_Z) 127.237951 (unmatched) y_U 5.7735026918962129e-1
+  G-ROOT grid 10 E: ends opposite true residual 6.996e-1 GeV^2 bound 1.486e-11 (slope 7.010295e2)
+grid 10 E | m_S 1.3729183012e3 tan beta 4.9357726574e1 M_t 1.7308648907e2 alpha_3(M_Z) 1.1857623245e-1 M_U 1.349287e16 | m_t(Eq 8) 165.465973 engine m_t(m_t) 163.805493 alpha_3(M_t) 0.108514 t 4.156226 | m_h(0) 113.8600 d -11.3900 Z-BELOW | m_h(2) 124.3190 m_h(sqrt 6) 125.5651 X-ROOT x* 2.234372 | beside: M_SUSY = m_S m_h(0) 113.8188; LL pole minus running 5.2681; bracket 0.24854
+  G-ROOT grid 11 H: ends opposite true residual 1.340e0 GeV^2 bound 1.485e-11 (slope 1.341077e3)
+grid 11 H | m_S 1.4432972389e3 tan beta 4.9335894113e1 M_t 1.7585666385e2 alpha_3(M_Z) 1.2321941216e-1 M_U 1.353000e16 | m_t(Eq 8) 167.866847 engine m_t(m_t) 166.066707 alpha_3(M_t) 0.112146 t 4.223469 | m_h(0) 115.1059 d -10.1441 Z-BELOW | m_h(2) 125.5094 m_h(sqrt 6) 126.7498 X-ROOT x* 1.949858 | beside: M_SUSY = m_S m_h(0) 115.0681; LL pole minus running 5.7712; bracket 0.23577
+  45 halvings; 1/alpha_em(M_Z) 127.170710 (unmatched) y_U 5.7735026918963528e-1
+  G-ROOT grid 11 E: ends opposite true residual 6.862e-1 GeV^2 bound 1.486e-11 (slope 6.875217e2)
+grid 11 E | m_S 1.4432972389e3 tan beta 4.9372898330e1 M_t 1.7305702826e2 alpha_3(M_Z) 1.1841107328e-1 M_U 1.327365e16 | m_t(Eq 8) 165.446931 engine m_t(m_t) 163.790798 alpha_3(M_t) 0.108378 t 4.255183 | m_h(0) 114.1388 d -11.1112 Z-BELOW | m_h(2) 124.3433 m_h(sqrt 6) 125.5605 X-ROOT x* 2.233390 | beside: M_SUSY = m_S m_h(0) 114.1028; LL pole minus running 5.3678; bracket 0.24291
+  G-ROOT grid 12 H: ends opposite true residual 1.363e0 GeV^2 bound 1.485e-11 (slope 1.363596e3)
+grid 12 H | m_S 1.5172839621e3 tan beta 4.9339081020e1 M_t 1.7622713448e2 alpha_3(M_Z) 1.2374281417e-1 M_U 1.353000e16 | m_t(Eq 8) 168.193172 engine m_t(m_t) 166.376484 alpha_3(M_t) 0.112547 t 4.318020 | m_h(0) 115.5206 d -9.7294 Z-BELOW | m_h(2) 125.6753 m_h(sqrt 6) 126.8875 X-ROOT x* 1.917664 | beside: M_SUSY = m_S m_h(0) 115.4876; LL pole minus running 5.9374; bracket 0.22890; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 127.103477 (unmatched) y_U 5.7735026918962440e-1
+  G-ROOT grid 12 E: ends opposite true residual 6.652e-1 GeV^2 bound 1.485e-11 (slope 6.665813e2)
+grid 12 E | m_S 1.5172839621e3 tan beta 4.9387961537e1 M_t 1.7302728549e2 alpha_3(M_Z) 1.1824639214e-1 M_U 1.305808e16 | m_t(Eq 8) 165.427592 engine m_t(m_t) 163.775792 alpha_3(M_t) 0.108243 t 4.354273 | m_h(0) 114.4082 d -10.8418 Z-BELOW | m_h(2) 124.3600 m_h(sqrt 6) 125.5485 X-ROOT x* 2.235161 | beside: M_SUSY = m_S m_h(0) 114.3768; LL pole minus running 5.4663; bracket 0.23729; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 13 H: ends opposite true residual 1.376e0 GeV^2 bound 1.486e-11 (slope 1.376791e3)
+grid 13 H | m_S 1.5950634143e3 tan beta 4.9342145565e1 M_t 1.7659964140e2 alpha_3(M_Z) 1.2427072590e-1 M_U 1.353000e16 | m_t(Eq 8) 168.521142 engine m_t(m_t) 166.687699 alpha_3(M_t) 0.112950 t 4.412667 | m_h(0) 115.9276 d -9.3224 Z-BELOW | m_h(2) 125.8291 m_h(sqrt 6) 127.0125 X-ROOT x* 1.887333 | beside: M_SUSY = m_S m_h(0) 115.8987; LL pole minus running 6.1051; bracket 0.22197; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 127.036252 (unmatched) y_U 5.7735026918962395e-1
+  G-ROOT grid 13 E: ends opposite true residual 6.367e-1 GeV^2 bound 1.484e-11 (slope 6.379964e2)
+grid 13 E | m_S 1.5950634143e3 tan beta 4.9402918699e1 M_t 1.7299726927e2 alpha_3(M_Z) 1.1808218829e-1 M_U 1.284611e16 | m_t(Eq 8) 165.407965 engine m_t(m_t) 163.760482 alpha_3(M_t) 0.108108 t 4.453482 | m_h(0) 114.6682 d -10.5818 Z-BELOW | m_h(2) 124.3691 m_h(sqrt 6) 125.5290 X-ROOT x* 2.239947 | beside: M_SUSY = m_S m_h(0) 114.6409; LL pole minus running 5.5634; bracket 0.23168; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 14 H: ends opposite true residual 1.381e0 GeV^2 bound 1.486e-11 (slope 1.381812e3)
+grid 14 H | m_S 1.6768300194e3 tan beta 4.9345087016e1 M_t 1.7697420707e2 alpha_3(M_Z) 1.2480320676e-1 M_U 1.353000e16 | m_t(Eq 8) 168.850776 engine m_t(m_t) 167.000366 alpha_3(M_t) 0.113357 t 4.507402 | m_h(0) 116.3264 d -8.9236 Z-BELOW | m_h(2) 125.9703 m_h(sqrt 6) 127.1244 X-ROOT x* 1.858702 | beside: M_SUSY = m_S m_h(0) 116.3012; LL pole minus running 6.2744; bracket 0.21499; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.969036 (unmatched) y_U 5.7735026918964527e-1
+  G-ROOT grid 14 E: ends opposite true residual 5.998e-1 GeV^2 bound 1.482e-11 (slope 6.011188e2)
+grid 14 E | m_S 1.6768300194e3 tan beta 4.9417772262e1 M_t 1.7296698790e2 alpha_3(M_Z) 1.1791846099e-1 M_U 1.263766e16 | m_t(Eq 8) 165.388056 engine m_t(m_t) 163.744876 alpha_3(M_t) 0.107973 t 4.552800 | m_h(0) 114.9189 d -10.3311 Z-BELOW | m_h(2) 124.3707 m_h(sqrt 6) 125.5021 X-ROOT x* 2.248161 | beside: M_SUSY = m_S m_h(0) 114.8952; LL pole minus running 5.6593; bracket 0.22608; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 15 H: ends opposite true residual 1.379e0 GeV^2 bound 1.486e-11 (slope 1.379575e3)
+grid 15 H | m_S 1.7627881681e3 tan beta 4.9347904635e1 M_t 1.7735085429e2 alpha_3(M_Z) 1.2534031720e-1 M_U 1.353000e16 | m_t(Eq 8) 169.182091 engine m_t(m_t) 167.314501 alpha_3(M_t) 0.113766 t 4.602213 | m_h(0) 116.7167 d -8.5333 Z-BELOW | m_h(2) 126.0985 m_h(sqrt 6) 127.2226 X-ROOT x* 1.831669 | beside: M_SUSY = m_S m_h(0) 116.6948; LL pole minus running 6.4452; bracket 0.20796; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.901829 (unmatched) y_U 5.7735026918962618e-1
+  G-ROOT grid 15 E: ends opposite true residual 5.534e-1 GeV^2 bound 1.480e-11 (slope 5.546403e2)
+grid 15 E | m_S 1.7627881681e3 tan beta 4.9432524621e1 M_t 1.7293644950e2 alpha_3(M_Z) 1.1775520946e-1 M_U 1.243268e16 | m_t(Eq 8) 165.367874 engine m_t(m_t) 163.728982 alpha_3(M_t) 0.107839 t 4.652218 | m_h(0) 115.1604 d -10.0896 Z-BELOW | m_h(2) 124.3648 m_h(sqrt 6) 125.4678 X-ROOT x* 2.260453 | beside: M_SUSY = m_S m_h(0) 115.1397; LL pole minus running 5.7540; bracket 0.22048; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 16 H: ends opposite true residual 1.370e0 GeV^2 bound 1.486e-11 (slope 1.370822e3)
+grid 16 H | m_S 1.8531527284e3 tan beta 4.9350597665e1 M_t 1.7772960619e2 alpha_3(M_Z) 1.2588211874e-1 M_U 1.353000e16 | m_t(Eq 8) 169.515106 engine m_t(m_t) 167.630116 alpha_3(M_t) 0.114178 t 4.697093 | m_h(0) 117.0982 d -8.1518 Z-BELOW | m_h(2) 126.2133 m_h(sqrt 6) 127.3068 X-ROOT x* 1.806178 | beside: M_SUSY = m_S m_h(0) 117.0793; LL pole minus running 6.6175; bracket 0.20087; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.834630 (unmatched) y_U 5.7735026918962151e-1
+  G-ROOT grid 16 E: ends opposite true residual 4.948e-1 GeV^2 bound 1.477e-11 (slope 4.960650e2)
+grid 16 E | m_S 1.8531527284e3 tan beta 4.9447178112e1 M_t 1.7290566201e2 alpha_3(M_Z) 1.1759243290e-1 M_U 1.223112e16 | m_t(Eq 8) 165.347427 engine m_t(m_t) 163.712808 alpha_3(M_t) 0.107705 t 4.751725 | m_h(0) 115.3927 d -9.8573 Z-BELOW | m_h(2) 124.3513 m_h(sqrt 6) 125.4262 X-ROOT x* 2.277904 | beside: M_SUSY = m_S m_h(0) 115.3747; LL pole minus running 5.8475; bracket 0.21490; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 17 H: ends opposite true residual 1.356e0 GeV^2 bound 1.485e-11 (slope 1.356176e3)
+grid 17 H | m_S 1.9481495830e3 tan beta 4.9353165340e1 M_t 1.7811048623e2 alpha_3(M_Z) 1.2642867401e-1 M_U 1.353000e16 | m_t(Eq 8) 169.849838 engine m_t(m_t) 167.947228 alpha_3(M_t) 0.114594 t 4.792035 | m_h(0) 117.4707 d -7.7793 Z-BELOW | m_h(2) 126.3141 m_h(sqrt 6) 127.3764 X-ROOT x* 1.782215 | beside: M_SUSY = m_S m_h(0) 117.4543; LL pole minus running 6.7915; bracket 0.19373; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.767440 (unmatched) y_U 5.7735026918963017e-1
+  G-ROOT grid 17 E: ends opposite true residual 4.190e-1 GeV^2 bound 1.474e-11 (slope 4.202780e2)
+grid 17 E | m_S 1.9481495830e3 tan beta 4.9461735028e1 M_t 1.7287463317e2 alpha_3(M_Z) 1.1743013049e-1 M_U 1.203290e16 | m_t(Eq 8) 165.326721 engine m_t(m_t) 163.696362 alpha_3(M_t) 0.107571 t 4.851313 | m_h(0) 115.6158 d -9.6342 Z-BELOW | m_h(2) 124.3304 m_h(sqrt 6) 125.3771 X-ROOT x* 2.302536 | beside: M_SUSY = m_S m_h(0) 115.6002; LL pole minus running 5.9397; bracket 0.20933; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 18 H: ends opposite true residual 1.336e0 GeV^2 bound 1.485e-11 (slope 1.336159e3)
+grid 18 H | m_S 2.0480161941e3 tan beta 4.9355606877e1 M_t 1.7849351820e2 alpha_3(M_Z) 1.2698004677e-1 M_U 1.353000e16 | m_t(Eq 8) 170.186306 engine m_t(m_t) 168.265850 alpha_3(M_t) 0.115012 t 4.887031 | m_h(0) 117.8337 d -7.4163 Z-BELOW | m_h(2) 126.4005 m_h(sqrt 6) 127.4308 X-ROOT x* 1.759803 | beside: M_SUSY = m_S m_h(0) 117.8196; LL pole minus running 6.9671; bracket 0.18654; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.700258 (unmatched) y_U 5.7735026918962640e-1
+  G-ROOT grid 18 E: ends opposite true residual 3.129e-1 GeV^2 bound 1.469e-11 (slope 3.142004e2)
+grid 18 E | m_S 2.0480161941e3 tan beta 4.9476197603e1 M_t 1.7284337057e2 alpha_3(M_Z) 1.1726830138e-1 M_U 1.183798e16 | m_t(Eq 8) 165.305765 engine m_t(m_t) 163.679649 alpha_3(M_t) 0.107438 t 4.950976 | m_h(0) 115.8298 d -9.4202 Z-BELOW | m_h(2) 124.3020 m_h(sqrt 6) 125.3208 X-ROOT x* 2.339191 | beside: M_SUSY = m_S m_h(0) 115.8164; LL pole minus running 6.0307; bracket 0.20377; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 19 H: ends opposite true residual 1.311e0 GeV^2 bound 1.484e-11 (slope 1.311219e3)
+grid 19 H | m_S 2.1530021965e3 tan beta 4.9357921481e1 M_t 1.7887872627e2 alpha_3(M_Z) 1.2753630194e-1 M_U 1.353000e16 | m_t(Eq 8) 170.524530 engine m_t(m_t) 168.585999 alpha_3(M_t) 0.115433 t 4.982074 | m_h(0) 118.1870 d -7.0630 Z-BELOW | m_h(2) 126.4719 m_h(sqrt 6) 127.4697 X-ROOT x* 1.739001 | beside: M_SUSY = m_S m_h(0) 118.1748; LL pole minus running 7.1443; bracket 0.17928; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.633085 (unmatched) y_U 5.7735026918964150e-1
+  G-ROOT grid 19 E: ends opposite true residual 9.992e-2 GeV^2 bound 1.460e-11 (slope 1.013389e2)
+grid 19 E | m_S 2.1530021965e3 tan beta 4.9490568029e1 M_t 1.7281188161e2 alpha_3(M_Z) 1.1710694472e-1 M_U 1.164629e16 | m_t(Eq 8) 165.284565 engine m_t(m_t) 163.662678 alpha_3(M_t) 0.107305 t 5.050706 | m_h(0) 116.0348 d -9.2152 Z-BELOW | m_h(2) 124.2662 m_h(sqrt 6) 125.2571 X-ROOT x* 2.414592 | beside: M_SUSY = m_S m_h(0) 116.0232; LL pole minus running 6.1206; bracket 0.19821; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 20 H: ends opposite true residual 1.281e0 GeV^2 bound 1.484e-11 (slope 1.281746e3)
+grid 20 H | m_S 2.2633700219e3 tan beta 4.9360108343e1 M_t 1.7926613494e2 alpha_3(M_Z) 1.2809750562e-1 M_U 1.353000e16 | m_t(Eq 8) 170.864527 engine m_t(m_t) 168.907689 alpha_3(M_t) 0.115857 t 5.077160 | m_h(0) 118.5301 d -6.7199 Z-BELOW | m_h(2) 126.5279 m_h(sqrt 6) 127.4924 X-ROOT x* 1.719908 | beside: M_SUSY = m_S m_h(0) 118.5198; LL pole minus running 7.3232; bracket 0.17198; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.565921 (unmatched) y_U 5.7735026918962573e-1
+grid 20 E | m_S 2.2633700219e3 tan beta 4.9504848447e1 M_t 1.7278017353e2 alpha_3(M_Z) 1.1694605961e-1 M_U 1.145778e16 | m_t(Eq 8) 165.263129 engine m_t(m_t) 163.645456 alpha_3(M_t) 0.107172 t 5.150497 | m_h(0) 116.2309 d -9.0191 Z-BELOW | m_h(2) 124.2230 m_h(sqrt 6) 125.1861 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 116.2209; LL pole minus running 6.2094; bracket 0.19268; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 21 H: ends opposite true residual 1.248e0 GeV^2 bound 1.483e-11 (slope 1.248073e3)
+grid 21 H | m_S 2.3793955549e3 tan beta 4.9362166641e1 M_t 1.7965576909e2 alpha_3(M_Z) 1.2866372511e-1 M_U 1.353000e16 | m_t(Eq 8) 171.206317 engine m_t(m_t) 169.230935 alpha_3(M_t) 0.116284 t 5.172282 | m_h(0) 118.8628 d -6.3872 Z-BELOW | m_h(2) 126.5679 m_h(sqrt 6) 127.4983 X-ROOT x* 1.702665 | beside: M_SUSY = m_S m_h(0) 118.8540; LL pole minus running 7.5038; bracket 0.16461; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.498765 (unmatched) y_U 5.7735026918962840e-1
+grid 21 E | m_S 2.3793955549e3 tan beta 4.9519040954e1 M_t 1.7274825342e2 alpha_3(M_Z) 1.1678564515e-1 M_U 1.127241e16 | m_t(Eq 8) 165.241462 engine m_t(m_t) 163.627989 alpha_3(M_t) 0.107040 t 5.250344 | m_h(0) 116.4181 d -8.8319 Z-BELOW | m_h(2) 124.1724 m_h(sqrt 6) 125.1079 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 116.4095; LL pole minus running 6.2970; bracket 0.18715; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 22 H: ends opposite true residual 1.210e0 GeV^2 bound 1.482e-11 (slope 1.210488e3)
+grid 22 H | m_S 2.5013688226e3 tan beta 4.9364095535e1 M_t 1.8004765395e2 alpha_3(M_Z) 1.2923502894e-1 M_U 1.353000e16 | m_t(Eq 8) 171.549920 engine m_t(m_t) 169.555754 alpha_3(M_t) 0.116714 t 5.267436 | m_h(0) 119.1846 d -6.0654 Z-BELOW | m_h(2) 126.5913 m_h(sqrt 6) 127.4869 X-ROOT x* 1.687461 | beside: M_SUSY = m_S m_h(0) 119.1772; LL pole minus running 7.6861; bracket 0.15720; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.431619 (unmatched) y_U 5.7735026918961374e-1
+grid 22 E | m_S 2.5013688226e3 tan beta 4.9533147599e1 M_t 1.7271612818e2 alpha_3(M_Z) 1.1662570041e-1 M_U 1.109010e16 | m_t(Eq 8) 165.219572 engine m_t(m_t) 163.610284 alpha_3(M_t) 0.106908 t 5.350241 | m_h(0) 116.5964 d -8.6536 Z-BELOW | m_h(2) 124.1145 m_h(sqrt 6) 125.0224 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 116.5890; LL pole minus running 6.3835; bracket 0.18163; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 23 H: ends opposite true residual 1.169e0 GeV^2 bound 1.481e-11 (slope 1.169235e3)
+grid 23 H | m_S 2.6295947194e3 tan beta 4.9365894175e1 M_t 1.8044181516e2 alpha_3(M_Z) 1.2981148692e-1 M_U 1.353000e16 | m_t(Eq 8) 171.895357 engine m_t(m_t) 169.882162 alpha_3(M_t) 0.117148 t 5.362617 | m_h(0) 119.4952 d -5.7548 Z-BELOW | m_h(2) 126.5976 m_h(sqrt 6) 127.4576 X-ROOT x* 1.674548 | beside: M_SUSY = m_S m_h(0) 119.4890; LL pole minus running 7.8702; bracket 0.14972; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.364481 (unmatched) y_U 5.7735026918962995e-1
+grid 23 E | m_S 2.6295947194e3 tan beta 4.9547170391e1 M_t 1.7268380459e2 alpha_3(M_Z) 1.1646622444e-1 M_U 1.091082e16 | m_t(Eq 8) 165.197466 engine m_t(m_t) 163.592348 alpha_3(M_t) 0.106777 t 5.450185 | m_h(0) 116.7660 d -8.4840 Z-BELOW | m_h(2) 124.0492 m_h(sqrt 6) 124.9297 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 116.7597; LL pole minus running 6.4689; bracket 0.17613; above 1.5 TeV, outside the sources' stated range
+  G-ROOT grid 24 H: ends opposite true residual 1.124e0 GeV^2 bound 1.480e-11 (slope 1.124511e3)
+grid 24 H | m_S 2.7643937695e3 tan beta 4.9367561692e1 M_t 1.8083827870e2 alpha_3(M_Z) 1.3039317016e-1 M_U 1.353000e16 | m_t(Eq 8) 172.242646 engine m_t(m_t) 170.210174 alpha_3(M_t) 0.117584 t 5.457822 | m_h(0) 119.7943 d -5.4557 Z-BELOW | m_h(2) 126.5862 m_h(sqrt 6) 127.4097 X-ROOT x* 1.664248 | beside: M_SUSY = m_S m_h(0) 119.7891; LL pole minus running 8.0560; bracket 0.14219; above 1.5 TeV, outside the sources' stated range
+  45 halvings; 1/alpha_em(M_Z) 126.297352 (unmatched) y_U 5.7735026918962284e-1
+grid 24 E | m_S 2.7643937695e3 tan beta 4.9561111293e1 M_t 1.7265128927e2 alpha_3(M_Z) 1.1630721628e-1 M_U 1.073451e16 | m_t(Eq 8) 165.175149 engine m_t(m_t) 163.574186 alpha_3(M_t) 0.106646 t 5.550169 | m_h(0) 116.9269 d -8.3231 Z-BELOW | m_h(2) 123.9766 m_h(sqrt 6) 124.8298 X-NONE-LOW x* - | beside: M_SUSY = m_S m_h(0) 116.9215; LL pole minus running 6.5532; bracket 0.17064; above 1.5 TeV, outside the sources' stated range
+== gaps, column H minus column E ==
+gap reading 25: tan beta +0.151983 M_t -2.512675 alpha_s(M_Z) -0.004362 M_U -3.9298e15 m_h(0) -0.6682
+gap reading 8 pi: tan beta +0.100637 M_t -1.676854 alpha_s(M_Z) -0.002895 M_U -2.5276e15 m_h(0) -0.4985
+gap reading 101/4: tan beta +0.056447 M_t -0.933558 alpha_s(M_Z) -0.001605 M_U -1.3840e15 m_h(0) -0.2982
+gap reading 76/3: tan beta +0.025606 M_t -0.402866 alpha_s(M_Z) -0.000691 M_U -6.2167e14 m_h(0) -0.1337
+gap grid 0: tan beta +0.093513 M_t -1.453806 alpha_s(M_Z) -0.002511 M_U -2.3707e15 m_h(0) -0.4370
+gap grid 1: tan beta +0.081593 M_t -1.078212 alpha_s(M_Z) -0.001863 M_U -2.1112e15 m_h(0) -0.3298
+gap grid 2: tan beta +0.069695 M_t -0.700430 alpha_s(M_Z) -0.001212 M_U -1.8561e15 m_h(0) -0.2176
+gap grid 3: tan beta +0.057815 M_t -0.320451 alpha_s(M_Z) -0.000558 M_U -1.6053e15 m_h(0) -0.1008
+gap grid 4: tan beta +0.045949 M_t +0.061733 alpha_s(M_Z) +0.000100 M_U -1.3586e15 m_h(0) +0.0205
+gap grid 5: tan beta +0.034094 M_t +0.446131 alpha_s(M_Z) +0.000761 M_U -1.1161e15 m_h(0) +0.1458
+gap grid 6: tan beta +0.022247 M_t +0.832755 alpha_s(M_Z) +0.001426 M_U -8.7759e14 m_h(0) +0.2750
+gap grid 7: tan beta +0.010403 M_t +1.221614 alpha_s(M_Z) +0.002095 M_U -6.4310e14 m_h(0) +0.4076
+gap grid 8: tan beta -0.001441 M_t +1.612720 alpha_s(M_Z) +0.002768 M_U -4.1253e14 m_h(0) +0.5435
+gap grid 9: tan beta -0.013288 M_t +2.006084 alpha_s(M_Z) +0.003444 M_U -1.8581e14 m_h(0) +0.6823
+gap grid 10: tan beta -0.025141 M_t +2.401718 alpha_s(M_Z) +0.004124 M_U +3.7130e13 m_h(0) +0.8236
+gap grid 11: tan beta -0.037004 M_t +2.799636 alpha_s(M_Z) +0.004808 M_U +2.5635e14 m_h(0) +0.9671
+gap grid 12: tan beta -0.048881 M_t +3.199849 alpha_s(M_Z) +0.005496 M_U +4.7192e14 m_h(0) +1.1125
+gap grid 13: tan beta -0.060773 M_t +3.602372 alpha_s(M_Z) +0.006189 M_U +6.8389e14 m_h(0) +1.2594
+gap grid 14: tan beta -0.072685 M_t +4.007219 alpha_s(M_Z) +0.006885 M_U +8.9234e14 m_h(0) +1.4074
+gap grid 15: tan beta -0.084620 M_t +4.414405 alpha_s(M_Z) +0.007585 M_U +1.0973e15 m_h(0) +1.5563
+gap grid 16: tan beta -0.096580 M_t +4.823944 alpha_s(M_Z) +0.008290 M_U +1.2989e15 m_h(0) +1.7056
+gap grid 17: tan beta -0.108570 M_t +5.235853 alpha_s(M_Z) +0.008999 M_U +1.4971e15 m_h(0) +1.8549
+gap grid 18: tan beta -0.120591 M_t +5.650148 alpha_s(M_Z) +0.009712 M_U +1.6920e15 m_h(0) +2.0039
+gap grid 19: tan beta -0.132647 M_t +6.066845 alpha_s(M_Z) +0.010429 M_U +1.8837e15 m_h(0) +2.1521
+gap grid 20: tan beta -0.144740 M_t +6.485961 alpha_s(M_Z) +0.011151 M_U +2.0722e15 m_h(0) +2.2992
+gap grid 21: tan beta -0.156874 M_t +6.907516 alpha_s(M_Z) +0.011878 M_U +2.2576e15 m_h(0) +2.4447
+gap grid 22: tan beta -0.169052 M_t +7.331526 alpha_s(M_Z) +0.012609 M_U +2.4399e15 m_h(0) +2.5882
+gap grid 23: tan beta -0.181276 M_t +7.758011 alpha_s(M_Z) +0.013345 M_U +2.6192e15 m_h(0) +2.7292
+gap grid 24: tan beta -0.193550 M_t +8.186989 alpha_s(M_Z) +0.014086 M_U +2.7955e15 m_h(0) +2.8674
+== cell gates ==
+G-MONO: bracket > 0 at 58 of 58 cells: GREEN
+G-ROOT: 0 of 43 X-ROOT cells within the bound (not at reading 101/4 E, reading 76/3 H, reading 76/3 E, grid 1 E, grid 2 E, grid 3 E, grid 4 H, grid 4 E, grid 5 H, grid 5 E, grid 6 H, grid 6 E, grid 7 H, grid 7 E, grid 8 H, grid 8 E, grid 9 H, grid 9 E, grid 10 H, grid 10 E, grid 11 H, grid 11 E, grid 12 H, grid 12 E, grid 13 H, grid 13 E, grid 14 H, grid 14 E, grid 15 H, grid 15 E, grid 16 H, grid 16 E, grid 17 H, grid 17 E, grid 18 H, grid 18 E, grid 19 H, grid 19 E, grid 20 H, grid 21 H, grid 22 H, grid 23 H, grid 24 H): RED
+G-ERR: 58 cells read, 0 refusals, Errs or missing brackets: GREEN
+== branches, every cell ==
+reading 25 H: m_h(0) 107.5937 Z-BELOW X-NONE-LOW
+reading 25 E: m_h(0) 108.2619 Z-BELOW X-NONE-LOW
+reading 8 pi H: m_h(0) 109.8255 Z-BELOW X-NONE-LOW
+reading 8 pi E: m_h(0) 110.3240 Z-BELOW X-NONE-LOW
+reading 101/4 H: m_h(0) 111.6547 Z-BELOW X-NONE-LOW
+reading 101/4 E: m_h(0) 111.9529 Z-BELOW X-ROOT
+reading 76/3 H: m_h(0) 112.8620 Z-BELOW X-ROOT
+reading 76/3 E: m_h(0) 112.9956 Z-BELOW X-ROOT
+grid 0 H: m_h(0) 110.1141 Z-BELOW X-NONE-LOW
+grid 0 E: m_h(0) 110.5511 Z-BELOW X-NONE-LOW
+grid 1 H: m_h(0) 110.5947 Z-BELOW X-NONE-LOW
+grid 1 E: m_h(0) 110.9244 Z-BELOW X-ROOT
+grid 2 H: m_h(0) 111.0709 Z-BELOW X-NONE-LOW
+grid 2 E: m_h(0) 111.2884 Z-BELOW X-ROOT
+grid 3 H: m_h(0) 111.5423 Z-BELOW X-NONE-LOW
+grid 3 E: m_h(0) 111.6431 Z-BELOW X-ROOT
+grid 4 H: m_h(0) 112.0087 Z-BELOW X-ROOT
+grid 4 E: m_h(0) 111.9883 Z-BELOW X-ROOT
+grid 5 H: m_h(0) 112.4698 Z-BELOW X-ROOT
+grid 5 E: m_h(0) 112.3240 Z-BELOW X-ROOT
+grid 6 H: m_h(0) 112.9252 Z-BELOW X-ROOT
+grid 6 E: m_h(0) 112.6502 Z-BELOW X-ROOT
+grid 7 H: m_h(0) 113.3745 Z-BELOW X-ROOT
+grid 7 E: m_h(0) 112.9669 Z-BELOW X-ROOT
+grid 8 H: m_h(0) 113.8176 Z-BELOW X-ROOT
+grid 8 E: m_h(0) 113.2741 Z-BELOW X-ROOT
+grid 9 H: m_h(0) 114.2540 Z-BELOW X-ROOT
+grid 9 E: m_h(0) 113.5718 Z-BELOW X-ROOT
+grid 10 H: m_h(0) 114.6836 Z-BELOW X-ROOT
+grid 10 E: m_h(0) 113.8600 Z-BELOW X-ROOT
+grid 11 H: m_h(0) 115.1059 Z-BELOW X-ROOT
+grid 11 E: m_h(0) 114.1388 Z-BELOW X-ROOT
+grid 12 H: m_h(0) 115.5206 Z-BELOW X-ROOT
+grid 12 E: m_h(0) 114.4082 Z-BELOW X-ROOT
+grid 13 H: m_h(0) 115.9276 Z-BELOW X-ROOT
+grid 13 E: m_h(0) 114.6682 Z-BELOW X-ROOT
+grid 14 H: m_h(0) 116.3264 Z-BELOW X-ROOT
+grid 14 E: m_h(0) 114.9189 Z-BELOW X-ROOT
+grid 15 H: m_h(0) 116.7167 Z-BELOW X-ROOT
+grid 15 E: m_h(0) 115.1604 Z-BELOW X-ROOT
+grid 16 H: m_h(0) 117.0982 Z-BELOW X-ROOT
+grid 16 E: m_h(0) 115.3927 Z-BELOW X-ROOT
+grid 17 H: m_h(0) 117.4707 Z-BELOW X-ROOT
+grid 17 E: m_h(0) 115.6158 Z-BELOW X-ROOT
+grid 18 H: m_h(0) 117.8337 Z-BELOW X-ROOT
+grid 18 E: m_h(0) 115.8298 Z-BELOW X-ROOT
+grid 19 H: m_h(0) 118.1870 Z-BELOW X-ROOT
+grid 19 E: m_h(0) 116.0348 Z-BELOW X-ROOT
+grid 20 H: m_h(0) 118.5301 Z-BELOW X-ROOT
+grid 20 E: m_h(0) 116.2309 Z-BELOW X-NONE-LOW
+grid 21 H: m_h(0) 118.8628 Z-BELOW X-ROOT
+grid 21 E: m_h(0) 116.4181 Z-BELOW X-NONE-LOW
+grid 22 H: m_h(0) 119.1846 Z-BELOW X-ROOT
+grid 22 E: m_h(0) 116.5964 Z-BELOW X-NONE-LOW
+grid 23 H: m_h(0) 119.4952 Z-BELOW X-ROOT
+grid 23 E: m_h(0) 116.7660 Z-BELOW X-NONE-LOW
+grid 24 H: m_h(0) 119.7943 Z-BELOW X-ROOT
+grid 24 E: m_h(0) 116.9269 Z-BELOW X-NONE-LOW
+count: 58 cells, 116 branch reads; line Z {"Z-BELOW": 58}; line X {"X-NONE-LOW": 15, "X-ROOT": 43}
+STAKED CELL reading 8 pi H: m_h(0) 109.825465 GeV, d -15.424535; LINE Z Z-BELOW; LINE X X-NONE-LOW
+== printed beside, deciding nothing ==
+SPECTRUM-1 min: Q 2369.1 A_t -19145.7 X_t -19235.0 (mu cot beta 89.3 at |mu| 4402) x 8.1190 m_h NaN (x outside [0, sqrt 6])
+SPECTRUM-1 p10: Q 4501.9 A_t -7314.9 X_t -7404.2 (mu cot beta 89.3 at |mu| 4402) x 1.6447 m_h 120.4910
+SPECTRUM-1 median: Q 5989.9 A_t -5464.2 X_t -5553.5 (mu cot beta 89.3 at |mu| 4402) x 0.9271 m_h 118.0606
+SPECTRUM-1 p90: Q 7451.3 A_t -2311.6 X_t -2400.9 (mu cot beta 89.3 at |mu| 4402) x 0.3222 m_h 117.1168
+SPECTRUM-1 max: Q 13656.3 A_t 2943.3 X_t 2854.0 (mu cot beta 89.3 at |mu| 4402) x 0.2090 m_h 115.7595
+hep-ph/9504316 Fig. 1 point (M_SUSY 1000, tan beta 15, M_t 175, alpha_3(M_Z) 0.118): m_h at X = 0 112.2097, at X = 6 126.5924 GeV
+== EV lines for G-NODE (217) ==
+EV reading 25 H | 6.2705141995522672e2 4.9255537545337390e1 1.7099145582981075e2 1.1686655381687054e-1 0.0000000000000000e0 1.1576402099412227e4
+EV reading 25 H | 6.2705141995522672e2 4.9255537545337390e1 1.7099145582981075e2 1.1686655381687054e-1 2.0000000000000000e0 1.4832670714787089e4
+EV reading 25 H | 6.2705141995522672e2 4.9255537545337390e1 1.7099145582981075e2 1.1686655381687054e-1 2.4494897427831779e0 1.5239704291708947e4
+EV reading 25 E | 6.2705141995522672e2 4.9103554437824542e1 1.7350413082953978e2 1.2122818824157627e-1 0.0000000000000000e0 1.1720635895886930e4
+EV reading 25 E | 6.2705141995522672e2 4.9103554437824542e1 1.7350413082953978e2 1.2122818824157627e-1 2.0000000000000000e0 1.5117581989575043e4
+EV reading 25 E | 6.2705141995522672e2 4.9103554437824542e1 1.7350413082953978e2 1.2122818824157627e-1 2.4494897427831779e0 1.5542200251286054e4
+EV reading 8 pi H | 8.0831482597282184e2 4.9290225931463013e1 1.7170211680687200e2 1.1746063585164798e-1 0.0000000000000000e0 1.2061632720960664e4
+EV reading 8 pi H | 8.0831482597282184e2 4.9290225931463013e1 1.7170211680687200e2 1.1746063585164798e-1 2.0000000000000000e0 1.5087432503102675e4
+EV reading 8 pi H | 8.0831482597282184e2 4.9290225931463013e1 1.7170211680687200e2 1.1746063585164798e-1 2.4494897427831779e0 1.5465657475870423e4
+EV reading 8 pi E | 8.0831482597282184e2 4.9189588720045649e1 1.7337897108341221e2 1.2035589422475559e-1 0.0000000000000000e0 1.2171378011449244e4
+EV reading 8 pi E | 8.0831482597282184e2 4.9189588720045649e1 1.7337897108341221e2 1.2035589422475559e-1 2.0000000000000000e0 1.5275828472044199e4
+EV reading 8 pi E | 8.0831482597282184e2 4.9189588720045649e1 1.7337897108341221e2 1.2035589422475559e-1 2.4494897427831779e0 1.5663884779618566e4
+EV reading 101/4 H | 1.0118652997813499e3 4.9319058866796823e1 1.7232611795402198e2 1.1798984474310049e-1 0.0000000000000000e0 1.2466762499636578e4
+EV reading 101/4 H | 1.0118652997813499e3 4.9319058866796823e1 1.7232611795402198e2 1.1798984474310049e-1 2.0000000000000000e0 1.5274757330174674e4
+EV reading 101/4 H | 1.0118652997813499e3 4.9319058866796823e1 1.7232611795402198e2 1.1798984474310049e-1 2.4494897427831779e0 1.5625756683991938e4
+EV reading 101/4 E | 1.0118652997813499e3 4.9262612030142535e1 1.7325967604610639e2 1.1959474766061888e-1 0.0000000000000000e0 1.2533440985412122e4
+EV reading 101/4 E | 1.0118652997813499e3 4.9262612030142535e1 1.7325967604610639e2 1.1959474766061888e-1 2.0000000000000000e0 1.5377462015233679e4
+EV reading 101/4 E | 1.0118652997813499e3 4.9262612030142535e1 1.7325967604610639e2 1.1959474766061888e-1 2.4494897427831779e0 1.5732964643961372e4
+EV reading 101/4 E | 1.0118652997813499e3 4.9262612030142535e1 1.7325967604610639e2 1.1959474766061888e-1 2.2989698066343500e0 1.5687562499999996e4
+EV reading 76/3 H | 1.1871725853270291e3 4.9338576181094950e1 1.7276760428528021e2 1.1836850246118147e-1 0.0000000000000000e0 1.2737823139424119e4
+EV reading 76/3 H | 1.1871725853270291e3 4.9338576181094950e1 1.7276760428528021e2 1.1836850246118147e-1 2.0000000000000000e0 1.5383623630054090e4
+EV reading 76/3 H | 1.1871725853270291e3 4.9338576181094950e1 1.7276760428528021e2 1.1836850246118147e-1 2.4494897427831779e0 1.5714348691382838e4
+EV reading 76/3 H | 1.1871725853270291e3 4.9338576181094950e1 1.7276760428528021e2 1.1836850246118147e-1 2.3304113353392628e0 1.5687562500000000e4
+EV reading 76/3 E | 1.1871725853270291e3 4.9312969831174044e1 1.7317047057624453e2 1.1905919943385496e-1 0.0000000000000000e0 1.2768009792742861e4
+EV reading 76/3 E | 1.1871725853270291e3 4.9312969831174044e1 1.7317047057624453e2 1.1905919943385496e-1 2.0000000000000000e0 1.5426923332274098e4
+EV reading 76/3 E | 1.1871725853270291e3 4.9312969831174044e1 1.7317047057624453e2 1.1905919943385496e-1 2.4494897427831779e0 1.5759287524715503e4
+EV reading 76/3 E | 1.1871725853270291e3 4.9312969831174044e1 1.7317047057624453e2 1.1905919943385496e-1 2.2518679000915958e0 1.5687562500000000e4
+EV grid 0 H | 8.3278679294905658e2 4.9292958329241330e1 1.7190976265473790e2 1.1774363639469715e-1 0.0000000000000000e0 1.2125117852804568e4
+EV grid 0 H | 8.3278679294905658e2 4.9292958329241330e1 1.7190976265473790e2 1.1774363639469715e-1 2.0000000000000000e0 1.5128413463767502e4
+EV grid 0 H | 8.3278679294905658e2 4.9292958329241330e1 1.7190976265473790e2 1.1774363639469715e-1 2.4494897427831779e0 1.5503825415137868e4
+EV grid 0 E | 8.3278679294905658e2 4.9199444905598639e1 1.7336356840056132e2 1.2025425436083040e-1 0.0000000000000000e0 1.2221545976946894e4
+EV grid 0 E | 8.3278679294905658e2 4.9199444905598639e1 1.7336356840056132e2 1.2025425436083040e-1 2.0000000000000000e0 1.5291449558254859e4
+EV grid 0 E | 8.3278679294905658e2 4.9199444905598639e1 1.7336356840056132e2 1.2025425436083040e-1 2.4494897427831779e0 1.5675187505918355e4
+EV grid 1 H | 8.7547735198081045e2 4.9297446611782433e1 1.7225923015198194e2 1.1822107130577558e-1 0.0000000000000000e0 1.2231180844401133e4
+EV grid 1 H | 8.7547735198081045e2 4.9297446611782433e1 1.7225923015198194e2 1.1822107130577558e-1 2.0000000000000000e0 1.5195735603819969e4
+EV grid 1 H | 8.7547735198081045e2 4.9297446611782433e1 1.7225923015198194e2 1.1822107130577558e-1 2.4494897427831779e0 1.5566304948747322e4
+EV grid 1 E | 8.7547735198081045e2 4.9215853306218960e1 1.7333744171989102e2 1.2008428146716785e-1 0.0000000000000000e0 1.2304229487587989e4
+EV grid 1 E | 8.7547735198081045e2 4.9215853306218960e1 1.7333744171989102e2 1.2008428146716785e-1 2.0000000000000000e0 1.5316186446377951e4
+EV grid 1 E | 8.7547735198081045e2 4.9215853306218960e1 1.7333744171989102e2 1.2008428146716785e-1 2.4494897427831779e0 1.5692681066226694e4
+EV grid 1 E | 8.7547735198081045e2 4.9215853306218960e1 1.7333744171989102e2 1.2008428146716785e-1 2.4014166707650961e0 1.5687562500000000e4
+EV grid 2 H | 9.2035632687827444e2 4.9301819753342457e1 1.7261050654522188e2 1.1870242610771806e-1 0.0000000000000000e0 1.2336734305829665e4
+EV grid 2 H | 9.2035632687827444e2 4.9301819753342457e1 1.7261050654522188e2 1.1870242610771806e-1 2.0000000000000000e0 1.5261256956662455e4
+EV grid 2 H | 9.2035632687827444e2 4.9301819753342457e1 1.7261050654522188e2 1.1870242610771806e-1 2.4494897427831779e0 1.5626822288016554e4
+EV grid 2 E | 9.2035632687827444e2 4.9232124678484823e1 1.7331093607478431e2 1.1991479221708394e-1 0.0000000000000000e0 1.2385119051708582e4
+EV grid 2 E | 9.2035632687827444e2 4.9232124678484823e1 1.7331093607478431e2 1.1991479221708394e-1 2.0000000000000000e0 1.5339095869362798e4
+EV grid 2 E | 9.2035632687827444e2 4.9232124678484823e1 1.7331093607478431e2 1.1991479221708394e-1 2.4494897427831779e0 1.5708342971569577e4
+EV grid 2 E | 9.2035632687827444e2 4.9232124678484823e1 1.7331093607478431e2 1.1991479221708394e-1 2.3506468257988526e0 1.5687562499999998e4
+EV grid 3 H | 9.6753590085267660e2 4.9306077156693519e1 1.7296361110531203e2 1.1918774998054973e-1 0.0000000000000000e0 1.2441689675950340e4
+EV grid 3 H | 9.6753590085267660e2 4.9306077156693519e1 1.7296361110531203e2 1.1918774998054973e-1 2.0000000000000000e0 1.5324874157214483e4
+EV grid 3 H | 9.6753590085267660e2 4.9306077156693519e1 1.7296361110531203e2 1.1918774998054973e-1 2.4494897427831779e0 1.5685272217372501e4
+EV grid 3 E | 9.6753590085267660e2 4.9248262183162595e1 1.7328406224073072e2 1.1974578619642165e-1 0.0000000000000000e0 1.2464177625697974e4
+EV grid 3 E | 9.6753590085267660e2 4.9248262183162595e1 1.7328406224073072e2 1.1974578619642165e-1 2.0000000000000000e0 1.5360161705968203e4
+EV grid 3 E | 9.6753590085267660e2 4.9248262183162595e1 1.7328406224073072e2 1.1974578619642165e-1 2.4494897427831779e0 1.5722159716001981e4
+EV grid 3 E | 9.6753590085267660e2 4.9248262183162595e1 1.7328406224073072e2 1.1974578619642165e-1 2.3198496748887862e0 1.5687562500000000e4
+EV grid 4 H | 1.0171340078836787e3 4.9310218208501780e1 1.7331856336806669e2 1.1967709293655031e-1 0.0000000000000000e0 1.2545959300975777e4
+EV grid 4 H | 1.0171340078836787e3 4.9310218208501780e1 1.7331856336806669e2 1.1967709293655031e-1 2.0000000000000000e0 1.5386483375654356e4
+EV grid 4 H | 1.0171340078836787e3 4.9310218208501780e1 1.7331856336806669e2 1.1967709293655031e-1 2.4494897427831779e0 1.5741548884989179e4
+EV grid 4 H | 1.0171340078836787e3 4.9310218208501780e1 1.7331856336806669e2 1.1967709293655031e-1 2.2847620862723641e0 1.5687562500000000e4
+EV grid 4 E | 1.0171340078836787e3 4.9264268901279806e1 1.7325683073671343e2 1.1957726295586875e-1 0.0000000000000000e0 1.2541372883700715e4
+EV grid 4 E | 1.0171340078836787e3 4.9264268901279806e1 1.7325683073671343e2 1.1957726295586875e-1 2.0000000000000000e0 1.5379370815353583e4
+EV grid 4 E | 1.0171340078836787e3 4.9264268901279806e1 1.7325683073671343e2 1.1957726295586875e-1 2.4494897427831779e0 1.5734120556810189e4
+EV grid 4 E | 1.0171340078836787e3 4.9264268901279806e1 1.7325683073671343e2 1.1957726295586875e-1 2.2968354998284770e0 1.5687562500000000e4
+EV grid 5 H | 1.0692746275169427e3 4.9314242289631991e1 1.7367538313925226e2 1.2017050583774611e-1 0.0000000000000000e0 1.2649456184467941e4
+EV grid 5 H | 1.0692746275169427e3 4.9314242289631991e1 1.7367538313925226e2 1.2017050583774611e-1 2.0000000000000000e0 1.5445980090364832e4
+EV grid 5 H | 1.0692746275169427e3 4.9314242289631991e1 1.7367538313925226e2 1.2017050583774611e-1 2.4494897427831779e0 1.5795545578601945e4
+EV grid 5 H | 1.0692746275169427e3 4.9314242289631991e1 1.7367538313925226e2 1.2017050583774611e-1 2.2109755102412034e0 1.5687562499999996e4
+EV grid 5 E | 1.0692746275169427e3 4.9280147847007882e1 1.7322925183128558e2 1.1940922201018472e-1 0.0000000000000000e0 1.2616676806972569e4
+EV grid 5 E | 1.0692746275169427e3 4.9280147847007882e1 1.7322925183128558e2 1.1940922201018472e-1 2.0000000000000000e0 1.5396712750567316e4
+EV grid 5 E | 1.0692746275169427e3 4.9280147847007882e1 1.7322925183128558e2 1.1940922201018472e-1 2.4494897427831779e0 1.5744217243516661e4
+EV grid 5 E | 1.0692746275169427e3 4.9280147847007882e1 1.7322925183128558e2 1.1940922201018472e-1 2.2786954134308210e0 1.5687562500000000e4
+EV grid 6 H | 1.1240880947736946e3 4.9318148764583484e1 1.7403409049961587e2 1.2066804041447431e-1 0.0000000000000000e0 1.2752093743115307e4
+EV grid 6 H | 1.1240880947736946e3 4.9318148764583484e1 1.7403409049961587e2 1.2066804041447431e-1 2.0000000000000000e0 1.5503258866202759e4
+EV grid 6 H | 1.1240880947736946e3 4.9318148764583484e1 1.7403409049961587e2 1.2066804041447431e-1 2.4494897427831779e0 1.5847154506588689e4
+EV grid 6 H | 1.1240880947736946e3 4.9318148764583484e1 1.7403409049961587e2 1.2066804041447431e-1 2.1534959503639435e0 1.5687562499999998e4
+EV grid 6 E | 1.1240880947736946e3 4.9295901959229880e1 1.7320133555069097e2 1.1924166284139527e-1 0.0000000000000000e0 1.2690065299961503e4
+EV grid 6 E | 1.1240880947736946e3 4.9295901959229880e1 1.7320133555069097e2 1.1924166284139527e-1 2.0000000000000000e0 1.5412179493431926e4
+EV grid 6 E | 1.1240880947736946e3 4.9295901959229880e1 1.7320133555069097e2 1.1924166284139527e-1 2.4494897427831779e0 1.5752443767615727e4
+EV grid 6 E | 1.1240880947736946e3 4.9295901959229880e1 1.7320133555069097e2 1.1924166284139527e-1 2.2642137177120638e0 1.5687562500000002e4
+EV grid 7 H | 1.1817114259469636e3 4.9321936991660877e1 1.7439470581016425e2 1.2116974928379302e-1 0.0000000000000000e0 1.2853785569211337e4
+EV grid 7 H | 1.1817114259469636e3 4.9321936991660877e1 1.7439470581016425e2 1.2116974928379302e-1 2.0000000000000000e0 1.5558213138555828e4
+EV grid 7 H | 1.1817114259469636e3 4.9321936991660877e1 1.7439470581016425e2 1.2116974928379302e-1 2.4494897427831779e0 1.5896266584723886e4
+EV grid 7 H | 1.1817114259469636e3 4.9321936991660877e1 1.7439470581016425e2 1.2116974928379302e-1 2.1044101240692843e0 1.5687562499999998e4
+EV grid 7 E | 1.1817114259469636e3 4.9311534113800903e1 1.7317309168452232e2 1.1907458489802532e-1 0.0000000000000000e0 1.2761517832893878e4
+EV grid 7 E | 1.1817114259469636e3 4.9311534113800903e1 1.7317309168452232e2 1.1907458489802532e-1 2.0000000000000000e0 1.5425765209933756e4
+EV grid 7 E | 1.1817114259469636e3 4.9311534113800903e1 1.7317309168452232e2 1.1907458489802532e-1 2.4494897427831779e0 1.5758796132063737e4
+EV grid 7 E | 1.1817114259469636e3 4.9311534113800903e1 1.7317309168452232e2 1.1907458489802532e-1 2.2527814885561908e0 1.5687562500000002e4
+EV grid 8 H | 1.2422886610988819e3 4.9325606312514921e1 1.7475724971574869e2 1.2167568596902158e-1 0.0000000000000000e0 1.2954445200098038e4
+EV grid 8 H | 1.2422886610988819e3 4.9325606312514921e1 1.7475724971574869e2 1.2167568596902158e-1 2.0000000000000000e0 1.5610735002871459e4
+EV grid 8 H | 1.2422886610988819e3 4.9325606312514921e1 1.7475724971574869e2 1.2167568596902158e-1 2.4494897427831779e0 1.5942771228218138e4
+EV grid 8 H | 1.2422886610988819e3 4.9325606312514921e1 1.7475724971574869e2 1.2167568596902158e-1 2.0607240876612476e0 1.5687562499999998e4
+EV grid 8 E | 1.2422886610988819e3 4.9327047115436173e1 1.7314452979326293e2 1.1890798759805875e-1 0.0000000000000000e0 1.2831017110766090e4
+EV grid 8 E | 1.2422886610988819e3 4.9327047115436173e1 1.7314452979326293e2 1.1890798759805875e-1 2.0000000000000000e0 1.5437466025874604e4
+EV grid 8 E | 1.2422886610988819e3 4.9327047115436173e1 1.7314452979326293e2 1.1890798759805875e-1 2.4494897427831779e0 1.5763272140263172e4
+EV grid 8 E | 1.2422886610988819e3 4.9327047115436173e1 1.7314452979326293e2 1.1890798759805875e-1 2.2440791801781987e0 1.5687562500000000e4
+EV grid 9 H | 1.3059712241151815e3 4.9329156062205456e1 1.7512174315273049e2 1.2218590491914012e-1 0.0000000000000000e0 1.3053985895547179e4
+EV grid 9 H | 1.3059712241151815e3 4.9329156062205456e1 1.7512174315273049e2 1.2218590491914012e-1 2.0000000000000000e0 1.5660715010782329e4
+EV grid 9 H | 1.3059712241151815e3 4.9329156062205456e1 1.7512174315273049e2 1.2218590491914012e-1 2.4494897427831779e0 1.5986556150186723e4
+EV grid 9 H | 1.3059712241151815e3 4.9329156062205456e1 1.7512174315273049e2 1.2218590491914012e-1 2.0209318060116681e0 1.5687562499999996e4
+EV grid 9 E | 1.3059712241151815e3 4.9342443709390196e1 1.7311565921361822e2 1.1874187032827380e-1 0.0000000000000000e0 1.2898548767723489e4
+EV grid 9 E | 1.3059712241151815e3 4.9342443709390196e1 1.7311565921361822e2 1.1874187032827380e-1 2.0000000000000000e0 1.5447279821485397e4
+EV grid 9 E | 1.3059712241151815e3 4.9342443709390196e1 1.7311565921361822e2 1.1874187032827380e-1 2.4494897427831779e0 1.5765871203205636e4
+EV grid 9 E | 1.3059712241151815e3 4.9342443709390196e1 1.7311565921361822e2 1.1874187032827380e-1 2.2379549326181767e0 1.5687562500000000e4
+EV grid 10 H | 1.3729183012169090e3 4.9332585558825357e1 1.7548820735263345e2 1.2270046152935961e-1 0.0000000000000000e0 1.3152320422174073e4
+EV grid 10 H | 1.3729183012169090e3 4.9332585558825357e1 1.7548820735263345e2 1.2270046152935961e-1 2.0000000000000000e0 1.5708041971031676e4
+EV grid 10 H | 1.3729183012169090e3 4.9332585558825357e1 1.7548820735263345e2 1.2270046152935961e-1 2.4494897427831779e0 1.6027507164638879e4
+EV grid 10 H | 1.3729183012169090e3 4.9332585558825357e1 1.7548820735263345e2 1.2270046152935961e-1 1.9841598288286235e0 1.5687562500000000e4
+EV grid 10 E | 1.3729183012169090e3 4.9357726573654546e1 1.7308648906552435e2 1.1857623244693204e-1 0.0000000000000000e0 1.2964101086087183e4
+EV grid 10 E | 1.3729183012169090e3 4.9357726573654546e1 1.7308648906552435e2 1.1857623244693204e-1 2.0000000000000000e0 1.5455206044370796e4
+EV grid 10 E | 1.3729183012169090e3 4.9357726573654546e1 1.7308648906552435e2 1.1857623244693204e-1 2.4494897427831779e0 1.5766594164156246e4
+EV grid 10 E | 1.3729183012169090e3 4.9357726573654546e1 1.7308648906552435e2 1.1857623244693204e-1 2.2343723944959777e0 1.5687562500000000e4
+EV grid 11 H | 1.4432972388755193e3 4.9335894113469280e1 1.7585666384812399e2 1.2321941216156940e-1 0.0000000000000000e0 1.3249360845531766e4
+EV grid 11 H | 1.4432972388755193e3 4.9335894113469280e1 1.7585666384812399e2 1.2321941216156940e-1 2.0000000000000000e0 1.5752602756179538e4
+EV grid 11 H | 1.4432972388755193e3 4.9335894113469280e1 1.7585666384812399e2 1.2321941216156940e-1 2.4494897427831779e0 1.6065507995010510e4
+EV grid 11 H | 1.4432972388755193e3 4.9335894113469280e1 1.7585666384812399e2 1.2321941216156940e-1 1.9498581935343644e0 1.5687562499999996e4
+EV grid 11 E | 1.4432972388755193e3 4.9372898330096845e1 1.7305702825709565e2 1.1841107328312436e-1 0.0000000000000000e0 1.3027664738587178e4
+EV grid 11 E | 1.4432972388755193e3 4.9372898330096845e1 1.7305702825709565e2 1.1841107328312436e-1 2.0000000000000000e0 1.5461245539314585e4
+EV grid 11 E | 1.4432972388755193e3 4.9372898330096845e1 1.7305702825709565e2 1.1841107328312436e-1 2.4494897427831779e0 1.5765443139405510e4
+EV grid 11 E | 1.4432972388755193e3 4.9372898330096845e1 1.7305702825709565e2 1.1841107328312436e-1 2.2333902070748533e0 1.5687562500000000e4
+EV grid 12 H | 1.5172839621260066e3 4.9339081019928145e1 1.7622713447866801e2 1.2374281416600132e-1 0.0000000000000000e0 1.3345018329289867e4
+EV grid 12 H | 1.5172839621260066e3 4.9339081019928145e1 1.7622713447866801e2 1.2374281416600132e-1 2.0000000000000000e0 1.5794282114125261e4
+EV grid 12 H | 1.5172839621260066e3 4.9339081019928145e1 1.7622713447866801e2 1.2374281416600132e-1 2.4494897427831779e0 1.6100440087229686e4
+EV grid 12 H | 1.5172839621260066e3 4.9339081019928145e1 1.7622713447866801e2 1.2374281416600132e-1 1.9176639635295669e0 1.5687562500000000e4
+EV grid 12 E | 1.5172839621260066e3 4.9387961536933474e1 1.7302728549125030e2 1.1824639213937901e-1 0.0000000000000000e0 1.3089232552763244e4
+EV grid 12 E | 1.5172839621260066e3 4.9387961536933474e1 1.7302728549125030e2 1.1824639213937901e-1 2.0000000000000000e0 1.5465400394172819e4
+EV grid 12 E | 1.5172839621260066e3 4.9387961536933474e1 1.7302728549125030e2 1.1824639213937901e-1 2.4494897427831779e0 1.5762421374349015e4
+EV grid 12 E | 1.5172839621260066e3 4.9387961536933474e1 1.7302728549125030e2 1.1824639213937901e-1 2.2351607705538141e0 1.5687562499999996e4
+EV grid 13 H | 1.5950634143237264e3 4.9342145564580093e1 1.7659964139562243e2 1.2427072590279915e-1 0.0000000000000000e0 1.3439202941157120e4
+EV grid 13 H | 1.5950634143237264e3 4.9342145564580093e1 1.7659964139562243e2 1.2427072590279915e-1 2.0000000000000000e0 1.5832962484036550e4
+EV grid 13 H | 1.5950634143237264e3 4.9342145564580093e1 1.7659964139562243e2 1.2427072590279915e-1 2.4494897427831779e0 1.6132182426896477e4
+EV grid 13 H | 1.5950634143237264e3 4.9342145564580093e1 1.7659964139562243e2 1.2427072590279915e-1 1.8873328611607838e0 1.5687562500000000e4
+EV grid 13 E | 1.5950634143237264e3 4.9402918699384415e1 1.7299726927026276e2 1.1808218829092461e-1 0.0000000000000000e0 1.3148799295898036e4
+EV grid 13 E | 1.5950634143237264e3 4.9402918699384415e1 1.7299726927026276e2 1.1808218829092461e-1 2.0000000000000000e0 1.5467673800334669e4
+EV grid 13 E | 1.5950634143237264e3 4.9402918699384415e1 1.7299726927026276e2 1.1808218829092461e-1 2.4494897427831779e0 1.5757533113389247e4
+EV grid 13 E | 1.5950634143237264e3 4.9402918699384415e1 1.7299726927026276e2 1.1808218829092461e-1 2.2399465450681761e0 1.5687562499999996e4
+EV grid 14 H | 1.6768300194441601e3 4.9345087016135707e1 1.7697420706909787e2 1.2480320676484234e-1 0.0000000000000000e0 1.3531823465364832e4
+EV grid 14 H | 1.6768300194441601e3 4.9345087016135707e1 1.7697420706909787e2 1.2480320676484234e-1 2.0000000000000000e0 1.5868523816575394e4
+EV grid 14 H | 1.6768300194441601e3 4.9345087016135707e1 1.7697420706909787e2 1.2480320676484234e-1 2.4494897427831779e0 1.6160611360476716e4
+EV grid 14 H | 1.6768300194441601e3 4.9345087016135707e1 1.7697420706909787e2 1.2480320676484234e-1 1.8587020358815844e0 1.5687562500000000e4
+EV grid 14 E | 1.6768300194441601e3 4.9417772262394791e1 1.7296698790198414e2 1.1791846098818007e-1 0.0000000000000000e0 1.3206361479358058e4
+EV grid 14 E | 1.6768300194441601e3 4.9417772262394791e1 1.7296698790198414e2 1.1791846098818007e-1 2.0000000000000000e0 1.5468069926974928e4
+EV grid 14 E | 1.6768300194441601e3 4.9417772262394791e1 1.7296698790198414e2 1.1791846098818007e-1 2.4494897427831779e0 1.5750783482927036e4
+EV grid 14 E | 1.6768300194441601e3 4.9417772262394791e1 1.7296698790198414e2 1.1791846098818007e-1 2.2481606152714635e0 1.5687562499999996e4
+EV grid 15 H | 1.7627881680812229e3 4.9347904635465667e1 1.7735085429320216e2 1.2534031720050853e-1 0.0000000000000000e0 1.3622787220848390e4
+EV grid 15 H | 1.7627881680812229e3 4.9347904635465667e1 1.7735085429320216e2 1.2534031720050853e-1 2.0000000000000000e0 1.5900843397324577e4
+EV grid 15 H | 1.7627881680812229e3 4.9347904635465667e1 1.7735085429320216e2 1.2534031720050853e-1 2.4494897427831779e0 1.6185600419384104e4
+EV grid 15 H | 1.7627881680812229e3 4.9347904635465667e1 1.7735085429320216e2 1.2534031720050853e-1 1.8316687295053473e0 1.5687562499999996e4
+EV grid 15 E | 1.7627881680812229e3 4.9432524620830705e1 1.7293644950412380e2 1.1775520945607386e-1 0.0000000000000000e0 1.3261917180693426e4
+EV grid 15 E | 1.7627881680812229e3 4.9432524620830705e1 1.7293644950412380e2 1.1775520945607386e-1 2.0000000000000000e0 1.5466593807650388e4
+EV grid 15 E | 1.7627881680812229e3 4.9432524620830705e1 1.7293644950412380e2 1.1775520945607386e-1 2.4494897427831779e0 1.5742178386020008e4
+EV grid 15 E | 1.7627881680812229e3 4.9432524620830705e1 1.7293644950412380e2 1.1775520945607386e-1 2.2604529189052993e0 1.5687562500000000e4
+EV grid 16 H | 1.8531527283589603e3 4.9350597665387042e1 1.7772960619238444e2 1.2588211873773081e-1 0.0000000000000000e0 1.3711999884892579e4
+EV grid 16 H | 1.8531527283589603e3 4.9350597665387042e1 1.7772960619238444e2 1.2588211873773081e-1 2.0000000000000000e0 1.5929795673328685e4
+EV grid 16 H | 1.8531527283589603e3 4.9350597665387042e1 1.7772960619238444e2 1.2588211873773081e-1 2.4494897427831779e0 1.6207020146883198e4
+EV grid 16 H | 1.8531527283589603e3 4.9350597665387042e1 1.7772960619238444e2 1.2588211873773081e-1 1.8061778403816273e0 1.5687562499999998e4
+EV grid 16 E | 1.8531527283589603e3 4.9447178112446707e1 1.7290566201006223e2 1.1759243289635932e-1 0.0000000000000000e0 1.3315465882387467e4
+EV grid 16 E | 1.8531527283589603e3 4.9447178112446707e1 1.7290566201006223e2 1.1759243289635932e-1 2.0000000000000000e0 1.5463251238500528e4
+EV grid 16 E | 1.8531527283589603e3 4.9447178112446707e1 1.7290566201006223e2 1.1759243289635932e-1 2.4494897427831779e0 1.5731724408014659e4
+EV grid 16 E | 1.8531527283589603e3 4.9447178112446707e1 1.7290566201006223e2 1.1759243289635932e-1 2.2779037991274720e0 1.5687562500000000e4
+EV grid 17 H | 1.9481495830337478e3 4.9353165340437315e1 1.7811048622791071e2 1.2642867400802915e-1 0.0000000000000000e0 1.3799365321630947e4
+EV grid 17 H | 1.9481495830337478e3 4.9353165340437315e1 1.7811048622791071e2 1.2642867400802915e-1 2.0000000000000000e0 1.5955252082116403e4
+EV grid 17 H | 1.9481495830337478e3 4.9353165340437315e1 1.7811048622791071e2 1.2642867400802915e-1 2.4494897427831779e0 1.6224737927177084e4
+EV grid 17 H | 1.9481495830337478e3 4.9353165340437315e1 1.7811048622791071e2 1.2642867400802915e-1 1.7822149259600262e0 1.5687562500000000e4
+EV grid 17 E | 1.9481495830337478e3 4.9461735027657895e1 1.7287463317279622e2 1.1743013048686064e-1 0.0000000000000000e0 1.3367008325694489e4
+EV grid 17 E | 1.9481495830337478e3 4.9461735027657895e1 1.7287463317279622e2 1.1743013048686064e-1 2.0000000000000000e0 1.5458048686735750e4
+EV grid 17 E | 1.9481495830337478e3 4.9461735027657895e1 1.7287463317279622e2 1.1743013048686064e-1 2.4494897427831779e0 1.5719428731865912e4
+EV grid 17 E | 1.9481495830337478e3 4.9461735027657895e1 1.7287463317279622e2 1.1743013048686064e-1 2.3025361044099970e0 1.5687562499999996e4
+EV grid 18 H | 2.0480161941295801e3 4.9355606876682899e1 1.7849351820311884e2 1.2698004677188884e-1 0.0000000000000000e0 1.3884785414581698e4
+EV grid 18 H | 2.0480161941295801e3 4.9355606876682899e1 1.7849351820311884e2 1.2698004677188884e-1 2.0000000000000000e0 1.5977080882280759e4
+EV grid 18 H | 2.0480161941295801e3 4.9355606876682899e1 1.7849351820311884e2 1.2698004677188884e-1 2.4494897427831779e0 1.6238617815743146e4
+EV grid 18 H | 2.0480161941295801e3 4.9355606876682899e1 1.7849351820311884e2 1.2698004677188884e-1 1.7598028642309127e0 1.5687562500000000e4
+EV grid 18 E | 2.0480161941295801e3 4.9476197602723843e1 1.7284337057048882e2 1.1726830138381028e-1 0.0000000000000000e0 1.3416546378565316e4
+EV grid 18 E | 2.0480161941295801e3 4.9476197602723843e1 1.7284337057048882e2 1.1726830138381028e-1 2.0000000000000000e0 1.5450993208776934e4
+EV grid 18 E | 2.0480161941295801e3 4.9476197602723843e1 1.7284337057048882e2 1.1726830138381028e-1 2.4494897427831779e0 1.5705299062553389e4
+EV grid 18 E | 2.0480161941295801e3 4.9476197602723843e1 1.7284337057048882e2 1.1726830138381028e-1 2.3391909744419355e0 1.5687562499999996e4
+EV grid 19 H | 2.1530021965178585e3 4.9357921481462242e1 1.7887872627169571e2 1.2753630194413562e-1 0.0000000000000000e0 1.3968159903317985e4
+EV grid 19 H | 2.1530021965178585e3 4.9357921481462242e1 1.7887872627169571e2 1.2753630194413562e-1 2.0000000000000000e0 1.5995146986063726e4
+EV grid 19 H | 2.1530021965178585e3 4.9357921481462242e1 1.7887872627169571e2 1.2753630194413562e-1 2.4494897427831779e0 1.6248520371406943e4
+EV grid 19 H | 2.1530021965178585e3 4.9357921481462242e1 1.7887872627169571e2 1.2753630194413562e-1 1.7390012744361041e0 1.5687562500000000e4
+EV grid 19 E | 2.1530021965178585e3 4.9490568029130785e1 1.7281188161005500e2 1.1710694472096256e-1 0.0000000000000000e0 1.3464082916205425e4
+EV grid 19 E | 2.1530021965178585e3 4.9490568029130785e1 1.7281188161005500e2 1.1710694472096256e-1 2.0000000000000000e0 1.5442092376843071e4
+EV grid 19 E | 2.1530021965178585e3 4.9490568029130785e1 1.7281188161005500e2 1.1710694472096256e-1 2.4494897427831779e0 1.5689343559422774e4
+EV grid 19 E | 2.1530021965178585e3 4.9490568029130785e1 1.7281188161005500e2 1.1710694472096256e-1 2.4145918535470017e0 1.5687562500000002e4
+EV grid 20 H | 2.2633700219254406e3 4.9360108343196757e1 1.7926613494317374e2 1.2809750562072053e-1 0.0000000000000000e0 1.4049386222825568e4
+EV grid 20 H | 2.2633700219254406e3 4.9360108343196757e1 1.7926613494317374e2 1.2809750562072053e-1 2.0000000000000000e0 1.6009311792109045e4
+EV grid 20 H | 2.2633700219254406e3 4.9360108343196757e1 1.7926613494317374e2 1.2809750562072053e-1 2.4494897427831779e0 1.6254302488269481e4
+EV grid 20 H | 2.2633700219254406e3 4.9360108343196757e1 1.7926613494317374e2 1.2809750562072053e-1 1.7199083183091002e0 1.5687562499999996e4
+EV grid 20 E | 2.2633700219254406e3 4.9504848446982336e1 1.7278017353245781e2 1.1694605961191402e-1 0.0000000000000000e0 1.3509621713424089e4
+EV grid 20 E | 2.2633700219254406e3 4.9504848446982336e1 1.7278017353245781e2 1.1694605961191402e-1 2.0000000000000000e0 1.5431354213489005e4
+EV grid 20 E | 2.2633700219254406e3 4.9504848446982336e1 1.7278017353245781e2 1.1694605961191402e-1 2.4494897427831779e0 1.5671570775997119e4
+EV grid 21 H | 2.3793955549307661e3 4.9362166641115564e1 1.7965576909009712e2 1.2866372510553395e-1 0.0000000000000000e0 1.4128359345685023e4
+EV grid 21 H | 2.3793955549307661e3 4.9362166641115564e1 1.7965576909009712e2 1.2866372510553395e-1 2.0000000000000000e0 1.6019433018896536e4
+EV grid 21 H | 2.3793955549307661e3 4.9362166641115564e1 1.7965576909009712e2 1.2866372510553395e-1 2.4494897427831779e0 1.6255817228047976e4
+EV grid 21 H | 2.3793955549307661e3 4.9362166641115564e1 1.7965576909009712e2 1.2866372510553395e-1 1.7026648629351611e0 1.5687562500000002e4
+EV grid 21 E | 2.3793955549307661e3 4.9519040954009640e1 1.7274825341602843e2 1.1678564514920506e-1 0.0000000000000000e0 1.3553167347449842e4
+EV grid 21 E | 2.3793955549307661e3 4.9519040954009640e1 1.7274825341602843e2 1.1678564514920506e-1 2.0000000000000000e0 1.5418787133011741e4
+EV grid 21 E | 2.3793955549307661e3 4.9519040954009640e1 1.7274825341602843e2 1.1678564514920506e-1 2.4494897427831779e0 1.5651989606206982e4
+EV grid 22 H | 2.5013688225878554e3 4.9364095535059661e1 1.8004765395497094e2 1.2923502893868888e-1 0.0000000000000000e0 1.4204971626199485e4
+EV grid 22 H | 2.5013688225878554e3 4.9364095535059661e1 1.8004765395497094e2 1.2923502893868888e-1 2.0000000000000000e0 1.6025364537849269e4
+EV grid 22 H | 2.5013688225878554e3 4.9364095535059661e1 1.8004765395497094e2 1.2923502893868888e-1 2.4494897427831779e0 1.6252913651805495e4
+EV grid 22 H | 2.5013688225878554e3 4.9364095535059661e1 1.8004765395497094e2 1.2923502893868888e-1 1.6874613026203757e0 1.5687562499999996e4
+EV grid 22 E | 2.5013688225878554e3 4.9533147599170817e1 1.7271612818139835e2 1.1662570040642767e-1 0.0000000000000000e0 1.3594725110514777e4
+EV grid 22 E | 2.5013688225878554e3 4.9533147599170817e1 1.7271612818139835e2 1.1662570040642767e-1 2.0000000000000000e0 1.5404399889335215e4
+EV grid 22 E | 2.5013688225878554e3 4.9533147599170817e1 1.7271612818139835e2 1.1662570040642767e-1 2.4494897427831779e0 1.5630609236687771e4
+EV grid 23 H | 2.6295947194020091e3 4.9365894175194100e1 1.8044181515756941e2 1.2981148692486374e-1 0.0000000000000000e0 1.4279112646091788e4
+EV grid 23 H | 2.6295947194020091e3 4.9365894175194100e1 1.8044181515756941e2 1.2981148692486374e-1 2.0000000000000000e0 1.6026956205860963e4
+EV grid 23 H | 2.6295947194020091e3 4.9365894175194100e1 1.8044181515756941e2 1.2981148692486374e-1 2.4494897427831779e0 1.6245436650832111e4
+EV grid 23 H | 2.6295947194020091e3 4.9365894175194100e1 1.8044181515756941e2 1.2981148692486374e-1 1.6745476860460502e0 1.5687562500000000e4
+EV grid 23 E | 2.6295947194020091e3 4.9547170391298735e1 1.7268380459470339e2 1.1646622443752311e-1 0.0000000000000000e0 1.3634300931056263e4
+EV grid 23 E | 2.6295947194020091e3 4.9547170391298735e1 1.7268380459470339e2 1.1646622443752311e-1 2.0000000000000000e0 1.5388201529454673e4
+EV grid 23 E | 2.6295947194020091e3 4.9547170391298735e1 1.7268380459470339e2 1.1646622443752311e-1 2.4494897427831779e0 1.5607439104254476e4
+EV grid 24 H | 2.7643937694694214e3 4.9367561691794279e1 1.8083827870178550e2 1.3039317016318305e-1 0.0000000000000000e0 1.4350669061053381e4
+EV grid 24 H | 2.7643937694694214e3 4.9367561691794279e1 1.8083827870178550e2 1.3039317016318305e-1 2.0000000000000000e0 1.6024053696468582e4
+EV grid 24 H | 2.7643937694694214e3 4.9367561691794279e1 1.8083827870178550e2 1.3039317016318305e-1 2.4494897427831779e0 1.6233226775895480e4
+EV grid 24 H | 2.7643937694694214e3 4.9367561691794279e1 1.8083827870178550e2 1.3039317016318305e-1 1.6642482636864195e0 1.5687562500000000e4
+EV grid 24 E | 2.7643937694694214e3 4.9561111292900009e1 1.7265128927212606e2 1.1630721627861675e-1 0.0000000000000000e0 1.3671901302940183e4
+EV grid 24 E | 2.7643937694694214e3 4.9561111292900009e1 1.7265128927212606e2 1.1630721627861675e-1 2.0000000000000000e0 1.5370201352106018e4
+EV grid 24 E | 2.7643937694694214e3 4.9561111292900009e1 1.7265128927212606e2 1.1630721627861675e-1 2.4494897427831779e0 1.5582488858251745e4
+DONE

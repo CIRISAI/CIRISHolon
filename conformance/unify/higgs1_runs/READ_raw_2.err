@@ -1,0 +1,3 @@
+grace-sched: 193615-6a4490 queued: holon:higgs1 read pass 2, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 193615-6a4490 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-higgs/release/examples/higgs1 read
+grace-sched: 193615-6a4490 done: rc 0, 265 s, need 0 GB (memory.peak 0, estimate 1)

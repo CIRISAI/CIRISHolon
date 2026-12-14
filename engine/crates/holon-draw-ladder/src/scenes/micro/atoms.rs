@@ -120,21 +120,6 @@ impl Scene for Atoms {
         }
         self.seen = false;
     }
-    /// The spotlight on what each sentence names: the molecule (its two atoms and the bond
-    /// between them) for the first three, the first atom for the last two.
-    fn spotlight(&self, _z: f64, view: &crate::view::View, beat: usize) -> Option<[f32; 3]> {
-        let a = &self.world.sim.atoms;
-        if a.len() < 2 {
-            return None;
-        }
-        let k = ANGSTROM_PER_BOHR;
-        let b = [(a[1].x - a[0].x) * k, (a[1].y - a[0].y) * k, (a[1].z - a[0].z) * k];
-        let bond = (b[0] * b[0] + b[1] * b[1] + b[2] * b[2]).sqrt();
-        let (centre, reach) = if beat < 3 { ([0.5 * b[0], 0.5 * b[1], 0.5 * b[2]], 0.5 * bond + 0.6 * bond) } else { ([0.0; 3], 0.6 * bond) };
-        let [x, y] = view.project(centre)?;
-        let r = (reach / view.px.max(1e-12)) as f32 + 8.0 * view.dpr as f32;
-        Some([x as f32, y as f32, r.min(0.45 * view.width.min(view.height) as f32)])
-    }
     fn tiles(&mut self, _z: f64, _clock: f64, _alpha: f64) -> Vec<Tile> {
         self.seen = true;
         if !self.world.ready() || self.world.sim.n == 0 {

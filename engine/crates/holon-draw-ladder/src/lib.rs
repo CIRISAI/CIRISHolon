@@ -999,27 +999,9 @@ impl Ladder {
         };
         let said = words(sentence);
         let labels: Vec<Label> = self.picture_overlays(text, z, yaw, pitch, width, height, dpr).into_iter().flat_map(|(_, o)| o.labels).collect();
-        // a scene with no words on its picture names no part apart from the picture itself: the
-        // ring goes round the middle of what is drawn (the tiers between, scene 10)
+        // a scene with no words on its picture names no part: no ring
         if labels.is_empty() {
-            let Some(b) = self.drawn_box else { return Vec::new() };
-            let (x, y) = (0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3]));
-            let rr = (0.5 * (b[2] - b[0]).min(b[3] - b[1])).min(0.3 * width.min(height) as f32).max(24.0 * dpr as f32);
-            let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
-            let total: f64 = sc.sentences.iter().map(|x| weight(x)).sum();
-            let share = hold * weight(sentence) / total;
-            let a = ((part * share / SAY_FADE).min((1.0 - part) * share / SAY_FADE)).clamp(0.0, 1.0) as f32;
-            let alpha = (235.0 * a * (0.75 + 0.25 * (clock as f32 * 2.4).sin())) as u8;
-            let d = dpr as f32;
-            return (0..72)
-                .map(|q| {
-                    let a0 = std::f32::consts::TAU * q as f32 / 72.0;
-                    let a1 = std::f32::consts::TAU * (q + 1) as f32 / 72.0;
-                    let mut m = holon_draw::Instance::new(holon_draw::Kind::Line, [x + rr * a0.cos(), y + rr * a0.sin(), 0.0], [2.5 * d, 0.0, 0.0]).colour([212, 154, 54, alpha]);
-                    m.aux = [x + rr * a1.cos(), y + rr * a1.sin(), 0.0];
-                    m
-                })
-                .collect();
+            return Vec::new();
         }
         let best = labels.iter().map(|l| (words(&l.text).iter().filter(|w| said.contains(w)).count(), l)).filter(|(c, _)| *c > 0).max_by_key(|(c, _)| *c);
         let Some((_, l)) = best else { return Vec::new() };

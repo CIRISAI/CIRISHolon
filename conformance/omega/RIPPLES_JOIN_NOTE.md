@@ -1,114 +1,126 @@
-# RIPPLES-JOIN note: the ripples are written where the read changes, by every site of the horizon
+# RIPPLES-JOIN note: the ripples' size at a change of the read's axis
 
-Campaign 117. Written 2026-12-14 on `omega/ripples-size` (merged up to `origin/main` at `d5403406`). The research
-lead's word: "Proceed, land it". The derivation's algebra is proved in Lean, `lean/CIRISHolon/RipplesJoin.lean`
-(`6b1d850b`, committed alone).
+Campaign 117. Written 2026-12-14 on `omega/ripples-size`, on the research lead's word ("Proceed, land it"), and
+restated the same day with what `WriteWhere.lean` proves (`a5ae688c`, on main through #447, 20 theorems).
+The algebra is `lean/CIRISHolon/RipplesJoin.lean` (`6818d69d`, committed alone).
 
-**The finding.** The record that reaches the sky is written where the read changes, by every site of the horizon.
-Its size is **`A_s = 133.975 / S`**, with `S` the nats of the horizon at which the new record is whole. Set against the
-measured `2.099e-9`, it reads that horizon:
-- `S = 6.383e10` nats;
-- a radius of `1.2840e5` cells;
-- `T = 6.45e15` GeV, with the frame's content (`g* = 228.75`).
+**The finding.** A change of the read's axis, from `n` to `n'` with `c = (n . n')^2`, writes a record at every site
+of the horizon. Each outcome has spread `(1 - c) / 4`. The size is
 
-It reads the change itself three of that tier's frames earlier, at `sqrt 3` times that temperature: **`1.118e16` GeV**.
-The size is a reading of when the read changed.
+**`A_s = (1 - c) 133.975 / S + c^2 A_old`**
+
+- `S` is the nats of the horizon at which the new record is whole.
+- `A_old` is the size of any older record. An older record keeps the share `c` along its own axis, so it keeps `c` of
+  its shift.
+
+The measured `2.099e-9` picks out one line in the plane of the holder `S` (the epoch of the change) and `c` (the size
+of the change). The first frame's record, under the landed rule (`RipplesWrite`, frame `9`), bounds `c` at
+`5.96e-3`.
 
 misfits: M-SCREEN-SCOPE-UNSTATED (the prior-art screen is `PRIOR_ART.md` read line by line, stated below), M-HOMOG
 (the tiers are an ensemble over offsets, homogeneous as RIPPLES-1 defines it).
 
-## The regime
+## What `WriteWhere.lean` proves, and what this note uses from it
 
-H0's radiation era: the Hubble radius at frame `n` is `2n` cells, and the Hubble time in Planck times is
-`M_Pl^2 / (h T^2)` with `h = 25.1067` (`g* = 228.75`, the content the frame's walk runs with everywhere it is read:
-FRAME-JOIN-1's rule R1, FIRST-HEAT-3, RANK-JOIN-1, DL2-WASH-1). The cell is `a = 1.11007` Planck lengths. The pivot's
-count of scales with W-SHARP's centroid is `y = 64.036`. One read is one bit at `q = 1/4`. Measured:
-`ln(1e10 A_s) = 3.044 +- 0.014` (Planck 2018 VI).
+- **No outcome on the axis.** At width zero a unit state's outcome is certain exactly when it lies along the read's
+  axis (`spread_zero_iff`). A still read on states along its axis writes nothing (`still_read_writes_nothing`).
+- **The spread at a change.** `taken n v = (1 - n . v) / 2` and `spread = taken (1 - taken)`. A site holding the old
+  axis, read on the new one, has spread `(1 - c) / 4` (`RipplesJoin.spread_at_change`). It is `1/4` only for a change to
+  an orthogonal axis, and `0` for no change.
+- **An older record keeps the share `c`.** After `m` reads of width `e` on the new axis, the share of the old record
+  along its own axis is `c + e^m (1 - c)` (`record_share`), and `c` from the first read on at width zero
+  (`record_share_zero_width`). It vanishes only for `c = 0`. It is whole for `c = 1` (`record_whole_at_c_one`), and not
+  whole for `c < 1` (`record_not_whole`). The share is the record's component along its axis, an amplitude: its shift
+  is `c` times its own, and its variance `c^2` times its own (`RipplesJoin.old_share_variance`).
+- **Every site changes.** With `c < 1` and `e ≠ 1`, the change moves every site of the holder that holds a nonzero
+  amplitude (`every_site_changes`). The read is taken at every site, so every bit of the holder is a read:
+  `M = S / ln 2`.
+- **The travel between reads is not in the file** (its own header). This note uses reads only.
 
 ## The spine, read
 
-- **The read writes off its axis.** A bit on the read's axis is kept whole by every later read; once the axis
-  changes, an older record lies off it and fades. Hypothesis: a hop of keep `s` at angle `theta`; constructed: the
-  bit written before the change, at `theta` off the new axis.
-  witness: hop_keep
-- **The write in thirds.** One frame writes a third and the beat makes it whole; a tier's beat is three of its frames.
+- **The read writes off its axis.** Hypotheses: unit axes `n`, `n'`, width `e`; constructed: the record written
+  before the change and the change itself.
+  witness: spread_zero_iff
+  witness: record_share_zero_width
+  witness: every_site_changes
+- **The write in thirds.** The new record is whole one beat of its tier after the change, three of the tier's frames.
   Hypothesis: a tier of frames `3^j`; constructed: the tier whose frame is the change's Hubble time.
   witness: tier_beat
-- **The whole on the ladder.** One holder for every tier keeps each tier's variance `j^2` times one shift's, and the
-  tilt stays. Hypothesis: `0 < x`; constructed: the pivot's count of scales.
-  witness: wholeOnLadder_variance
-- **The size's algebra.** The hypotheses are named on each theorem: `hM`, every site reads (the holder's `S / ln 2`
-  bits each a read); `hu`, one bit's share, `ln 2 / (2 S)`; `hcap`, a quarter nat per Planck area; `hy`,
-  `64.02 <= y <= 64.05`. `hM` and `hu` are the statements `WriteWhere.lean` proves (branch
-  `lean/write-where-read-changes`).
+- **The size's algebra.** The hypotheses are named on each theorem: `hM`, every site reads; `hu`, one bit's share
+  `ln 2 / (2 S)`; `hq`, the spread at the change; `hshare`, an older record's shift at the share `c`; `hcap`, a quarter
+  nat per Planck area; `hy`, `64.02 <= y <= 64.05`.
   witness: join_size
+  witness: old_share_variance
   witness: join_coeff_window
   witness: holder_three
   witness: join_flat
-  witness: kurtosis_falls
 
 ## The derivation, in plain steps
 
-1. **Where it is written.** A read writes an outcome only for what lies off its axis. A record on the axis is kept
-   whole (`hop_keep` at `theta = 0`; `RIPPLES_SIZE2_NOTE.md`). Once the axis changes, an older record lies off it and
-   fades at every read. So the record that reaches the sky is the one written where the read changes.
-2. **By whom.** The read is taken at every site, so a change of axis acts on every bit of the holder: `M = S / ln 2`
-   reads, each one bit's share, `u = ln 2 / (2 S)` (`hM`, `hu`).
-3. **The size goes as `1 / S`.** `A_s = (1/4) ln 2 (y / ln 3)^2 / (4 ln 3 S)` (`join_size`). The coefficient is
-   `133.975` at `y = 64.036`, inside `(133.5, 134.5)` (`join_coeff_window`, with `ln 3` from `3^5` against `2^8`,
-   `log3_window`).
-4. **When it is whole.** Built in thirds, the new record is whole three of the tier's frames after the change
-   (`tier_beat`). In radiation the horizon's radius is twice the time, so at three times the time it is three times
-   the radius, and the capacity is nine times (`holder_three`). The temperature is lower by `sqrt 3`.
-5. **The ladder stays flat.** That one holder serves every tier, so each tier's variance is `j^2 (M u^2 q)` and the
-   tilt is `-2 / x` (`join_flat`). With `M` of order `1e11` reads, the kurtosis is `-2 / M` (`kurtosis_falls`) and the
-   squared skewness falls as `1 / M` (`skew_sq_falls`).
+1. **The change writes at every site.** A change of axis with `c < 1` moves every site, and each site's outcome has
+   spread `q = (1 - c) / 4`.
+2. **The size of the new record.** With `M = S / ln 2` reads of shift `ln 2 / (2 S)`, the size is
+   `(1 - c) (1/4) ln 2 (y / ln 3)^2 / (4 ln 3 S)` (`join_size`). The coefficient is `133.975` at `y = 64.036`, inside
+   `(133.5, 134.5)` (`join_coeff_window`).
+3. **Where it is whole.** Built in thirds, the new record is whole one beat of its tier after the change. If the
+   change's tier has the change's Hubble time as its frame, that is three times the time, three times the radius and
+   nine times the capacity (`holder_three`). The table gives both, with and without the nine.
+4. **What older records add.** An older record keeps the share `c` along its axis, so it adds `c^2 A_old`
+   (`old_share_variance`).
+5. **The ladder stays flat.** The holder is one for every tier (`join_flat`), so the tilt stands. With `M` near
+   `1e11`, the kurtosis is `(1 - 6q) / (M q)` (`kurtosis_falls`).
 
-## The numbers, under each window
+## The size as a function of `S` and `c`
 
-The size against the measured value reads the whole horizon. Beside it are the tilt under the same window, and the
-size if the read changed exactly at the meeting scale that the gauge couplings' run reads, `1.3529e16` GeV (Hubble radius
-`2.922e4` cells, the holder at three times that).
+The line the measured `2.099e-9` picks out, without the older records' term: `1 - c = 2.099e-9 S / C`, with `C` the
+coefficient of the window. At `c = 0` it reads `S` alone. The record's own points on the line:
 
-| window | coefficient | horizon read `S`, radius | `T` whole | `T` of the change | size at the meeting scale | `n_s` |
+- the meeting scale the gauge couplings' run reads, `1.3529e16` GeV with partners (`g* = 228.75`, Hubble radius
+  `2.922e4` cells), as the holder itself and with the thirds' nine;
+- RANK-JOIN-1's closing bound, `n* >= 1.24587e5`, as the holder, and with the nine.
+
+| window | `C` | `S` at `c = 0` | `c` asked at `M*` | `c` asked at `M*` with the nine | `c` asked at RANK-JOIN-1's bound | with the nine |
 |---|---|---|---|---|---|---|
-| `k = 1/b` | `127.260` | `6.063e10` nats, `1.2514e5` cells | `6.54e15` GeV | `1.132e16` GeV | `4.28e-9` (`ln R +0.712`) | `0.9680` |
-| **W-SHARP** | **`133.975`** | **`6.383e10` nats, `1.2840e5` cells** | **`6.45e15` GeV** | **`1.118e16` GeV** | **`4.50e-9` (`+0.763`)** | **`0.9688`** |
-| W-ROOT | `141.556` | `6.744e10` nats, `1.3199e5` cells | `6.37e15` GeV | `1.103e16` GeV | `4.76e-9` (`+0.818`) | `0.9696` |
+| `k = 1/b` (`n_s = 0.9680`) | `127.260` | `6.063e10` | `0.946` | `0.509` | `0.0089` | no `c` in `[0, 1]`: `A_s` at most `2.35e-10` |
+| W-SHARP (`n_s = 0.9688`) | `133.975` | `6.383e10` | `0.948` | `0.534` | `0.059` | no `c`: at most `2.48e-10` |
+| W-ROOT (`n_s = 0.9696`) | `141.556` | `6.744e10` | `0.951` | `0.559` | `0.109` | no `c`: at most `2.62e-10` |
 
-**RANK-JOIN-1's closing bound.** The join closes at the band's edge when `T*` is at or below `6.903e15` GeV and `n*`
-is at least `1.24587e5` (`RANK_JOIN1_RESULTS.md`). Under W-SHARP the horizon the size reads, `1.2840e5` frames per
-Hubble time at `6.45e15` GeV, lies on the closing side of both edges: `3.1 %` past `n*`'s and `6.5 %` under `T*`'s.
+The holders are: `S(M*) = 3.305e9` nats, `9 S(M*) = 2.975e10`, `S` at RANK-JOIN-1's bound `6.009e10`, and nine times
+that `5.408e11`. At `c = 0` the horizon read is `1.2514e5`, `1.2840e5` and `1.3199e5` cells under the three windows
+(`T = 6.54e15`, `6.45e15` and `6.37e15` GeV with partners). A change whose new record is whole there happened three of
+the tier's frames earlier, at `1.132e16`, `1.118e16` and `1.103e16` GeV.
 
-## This supersedes the first frame's holder
+## What the first frame's record contributes
 
-`RIPPLES_WRITE_NOTE.md` put the holder at the first frame's horizon, at frame `9`. That bit was written on the first
-frame's read axis. After the read changes it lies off the new axis and fades at every read, so it does not reach the
-sky, and its holder is not the one the size reads. The thirds rule itself stands: it is what makes the new record
-whole three of the tier's frames after the change (step 4). `RIPPLES_SIZE_NOTE.md`, `RIPPLES_SIZE2_NOTE.md` and
-`RIPPLES_SIZE3_NOTE.md` stay as the record of the readings tried.
+Under the landed rule (`RipplesWrite`, frame `9`), the first frame's record has size `A_old = 5.903e-5`. Kept at the
+share `c` after the change, it adds `c^2 x 5.903e-5`. The record's first frame is a hot bath (FIRST-HEAT-3), whose
+state does not lie along its read, so the first frame's outcomes are written: `spread_zero_iff` holds only for a unit
+state on the axis. The measured size then bounds the change: **`c <= sqrt(2.099e-9 / 5.903e-5) = 5.96e-3`**. That is a
+change to an axis within `0.077` of orthogonal in `n . n'`. On the line above, only `c` near zero stays under the
+bound. There the holder is the one read at `c = 0`, `6.383e10` nats under W-SHARP. The points with `c` of `0.06` to
+`0.95` add `2e-7` to `5e-5` from the first frame's record.
 
-## What it fixes that was not used
+## What the law fixes that was not used
 
-- **The tilt and the running.** The holder is one for every tier, so `N = 62.41` and `y` do not move:
-  `n_s = 0.9688` under W-SHARP, running `-4.9e-4`.
-- **No skewness.** One bit at `q = 1/4` has no third cumulant, and the fourth falls as `-2 / M` with `M` near `9e10`.
-- **The tensors.** `r = 4.8e-73` from the first frame's bath. The write is a scalar record and adds none at first order.
-- **The temperature of the write.** The new record is whole at `6.45e15` GeV, after a change at `1.118e16` GeV.
+- **The tilt and the running.** The holder is one for every tier, so `N = 62.41` stands: `n_s = 0.9688` under
+  W-SHARP, running `-4.9e-4`.
+- **The skewness.** The third cumulant is `q (1 - 2 taken)` per read. Squared and standardized it falls as `1 / M`
+  (`skew_sq_falls`), with `M` near `1e11`.
+- **The tensors.** `r = 4.8e-73` from the first frame. The write is a scalar record and adds none at first order.
 
-## What is owed beside it
+## What is owed
 
-The temperature at which the read changes, derived from the walk. It is one number for the ripples' size (campaign
-117), and for the join's factor `1.731`, a factor `2.996` in `T*` (campaigns 130 and 136).
+The epoch and the angle of the change of read, derived from the walk: `S` and `c` (campaigns 117, 130, 131). The
+measured size asks a point on the line above with `c <= 5.96e-3`.
 
 ## Prior art, read line by line
 
-- **The `1/S` form.** The scalar power as the inverse of the horizon's entropy is the de Sitter form, `A_s = 1 / (eps S)`.
-  It combines the slow-roll amplitude `H^2 / (8 pi^2 eps M_red^2)` with the de Sitter entropy `S = pi / (G H^2)` of
-  Gibbons and Hawking (Phys. Rev. D 15, 2738 (1977)). Arkani-Hamed, Dubovsky, Nicolis, Trincherini and Villadoro
-  ("A Measure of de Sitter Entropy and Eternal Inflation", arXiv:0704.1814; abstract read) bound the horizon's area
-  growth per e-fold. A CONVERGENT FINDING in form. `PRIOR_ART.md` holds no row for it, and one is proposed.
-- **The horizon's capacity.** The holder `S = pi R^2`, a quarter nat per Planck area, is the entry "Horizon entropy
-  `pi N^2` as record capacity": Cohen, Kaplan and Nelson (hep-th/9803132) and the others there. A CLOSE RELATIVE.
-- **The tilt.** Row C63: Mukhanov and Chibisov; Starobinsky; Mukhanov; Roest.
-- **The thirds.** Rows C5 and C7.
+- **The `1/S` form.** The scalar power as the inverse of the horizon's entropy is the de Sitter form,
+  `A_s = 1 / (eps S)`. It combines the slow-roll amplitude with the de Sitter entropy of Gibbons and Hawking (Phys.
+  Rev. D 15, 2738 (1977)). Arkani-Hamed, Dubovsky, Nicolis, Trincherini and Villadoro ("A Measure of de Sitter Entropy
+  and Eternal Inflation", arXiv:0704.1814; abstract read) bound the horizon's area growth per e-fold. A CONVERGENT
+  FINDING in form. `PRIOR_ART.md` holds no row for it, and one is proposed.
+- **The horizon's capacity.** The entry "Horizon entropy `pi N^2` as record capacity" (Cohen, Kaplan and Nelson,
+  hep-th/9803132, and the others there). A CLOSE RELATIVE.
+- **The tilt.** Row C63. **The thirds.** Rows C5 and C7.

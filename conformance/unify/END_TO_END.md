@@ -1,8 +1,8 @@
 # END-TO-END: the hypothesis ledger of the chain
 
-Written 2026-12-14 on `lean/end-to-end` with `lean/CIRISHolon/EndToEnd.lean` (commit `f88182ad`): 51 theorems,
+Written 2026-12-14 on `lean/end-to-end` with `lean/CIRISHolon/EndToEnd.lean`: 61 theorems,
 zero errors, no `sorry`, no `axiom`; `end_to_end_forced` and `end_to_end` depend on `propext`, `Classical.choice` and
-`Quot.sound` only. A copy with `frame_third_of_beat` set to `1/4` fails the checker, exit 1.
+`Quot.sound` only. A copy with `frame_third_of_beat` set to `1/4` fails the checker, exit 1, and so does a copy with `massive_iff_turns` turned to `K_b = 0 ↔ Phi k ≠ 0`.
 
 witness: end_to_end_forced
 witness: end_to_end
@@ -12,14 +12,17 @@ misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof
 
 ## The count
 
-The theorems the chain uses carry **28** named hypotheses. **10** are discharged by the chain, each from an earlier
-link. **6** are carried by the three structures: **2** by `Ruled` (holonomics, ruled 2026-12-13), **1** by `Owed`
-(campaign 44), **3** by `Measured` (`ln K1`). **5** are premises of theorems the chain states for every value, so
-they ask nothing. **7** stay with theorems the chain does not use, each with its campaign.
+The theorems the chain uses carry **33** named hypotheses. **13** are discharged by the chain, each from an earlier
+link. **7** are carried: **3** by the ruled rules (`Ruled`'s two fields, holonomics, ruled 2026-12-13, and H0's holder
+of four cells in the write rule, ruled 2026-12-14), **1** by `Owed` (campaign 44), **3** by `Measured` (`ln K1`). **6**
+are premises of theorems the chain states for every value, so they ask nothing. **7** stay with theorems the chain
+does not use, each with its campaign.
 
 The link that discharged the most is the walk's own turns, `Drive.walk_adds` and `Drive.walk_period32` (links 7 and
-9): **5** of the 10. The colour axis (link 3) discharged **2**, the turning corners (link 2) **2**, and the form of
-light's act **1**.
+9): **5** of the 13. The colour axis (link 3) discharged **2**, the turning corners (link 2) **2**, the cell from one
+word **2**, the carrier's mass (link 6) **1**, and the form of light's act **1**. The carrier's mass discharges the
+widest one: step 3's `Phi k ≠ 0` holds for every carrier with mass, at every strength in `(0, 1]`
+(`massive_iff_turns`), because the beat's whole turn is the read law's sum (`Phi_eq_G`).
 
 ## The keystone
 
@@ -80,12 +83,18 @@ so the bit is whole at frame `9` (`bit_whole_at_nine`).
 | 23 | `ForceWholeCarry`, `no_run_on` | `hone` at every scale | the whole at every scale of the interval | holonomics at every scale; with row 22, campaign 136 |
 | 24 | `ForceWholeCarry`, `b_zero` | `hrun` | a one-loop running on the interval | open, campaign 136; not used by the chain |
 | 25 | `RipplesTilt`, `window_ns` | `hy`, `hv` | W-SHARP's centroid and spread | the centroid is the referee's (`ripples_channel.rs`); not used by the chain |
-| 26 | `RipplesSize`, `holder_at_cell` (branch `omega/ripples-size`) | `ha : a^2 = 16 ln 2 / 9` | the cell's square | its content is proved in `cell_from_one_word` (from `ClosedGroup.cell_of_sixteen`); applied when the file lands |
+| 26 | `RipplesSize`, `bit_shift_at_cell` | `ha : a^2 = 16 ln 2 / 9` | the cell's square | discharged in `frame_nine_and_shift` by `cell_from_one_word` (from `ClosedGroup.cell_of_sixteen`): one bit shifts the scale by `9 / (128 pi)` |
 | 27 | `RipplesSize`, `size_window` | `hy1`, `hy2` | the pivot's count of scales | the size is campaign 117's; not used by the chain |
 | 28 | `WordCost`, `sixteen_over_three` | `hS`, `hP` | at first order every share is zero | the next order is campaign 139's (with 44); not used by the chain |
 
-Rows 1 to 10: discharged (10). Rows 11 to 16: carried (6). Rows 17 to 21: stated for every value (5). Rows 22 to
-28: with theorems the chain does not use (7).
+| 29 | `RipplesWrite`, `shift_at_nine` | `ha : a^2 = 16 ln 2 / 9` | the cell's square | discharged in `frame_nine_and_shift` by `cell_from_one_word` |
+| 30 | `StraightLine`, `step3_thirds` | `Phi k ≠ 0` | the wave turns | discharged for every carrier with mass in `massive_writes_thirds` by `massive_iff_turns` (link 6) |
+| 31 | `CompoundKeep`, `Kb_zero_iff` and its siblings | `hl0 : 0 < λ`, `hl1 : λ ≤ 1` | the strength lies in `(0, 1]` | stated for every such strength in `link_carrier_mass` |
+| 32 | `RipplesWrite`, `held_iff` | `hdiam : d = 2 * 2` | the first frame's holder is four cells across (H0) | carried at `d = 2 * 2` in `frame_nine_and_shift`, the write rule as ruled 2026-12-14 |
+| 33 | `RipplesWrite`, `size_at_nine_window` | `hy1`, `hy2` | the pivot's count of scales | the size is campaign 117's; not used by the chain |
+
+Discharged (13): rows 1 to 10, 26, 29, 30. Carried (7): rows 11 to 16, 32. Stated for every value (6): rows 17 to 21,
+31. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
 
 ## What `end_to_end` takes beyond `end_to_end_forced`
 
@@ -102,7 +111,13 @@ the formal statement of what the chain owes and what it measures.
   write rule on them (`ladder_flat`).
 - `RipplesTilt.wholeOnLadder` is a definition and carries no hypothesis. What `RipplesTilt` and `RipplesGroup` leave
   open is the axis (rows 6, 7, discharged) and the windows (rows 14 to 16, 25).
-- Link 6 waits on `CompoundKeep.lean`; `link_carrier` holds step 1, step 8, never faster than light, and the kept
-  state on the bare walk.
+- Link 6 is closed with `CompoundKeep.lean`: the carrier's mass is not zero exactly where the beat turns
+  (`massive_iff_turns`), so light, the origin, is the only massless thing at every strength in `(0, 1]`
+  (`light_massless`, `corners_massive`), and every massive thing writes in thirds (`massive_writes_thirds`). With
+  `link_carrier` (step 1, step 8, never faster than light, the kept state on the bare walk) that ties the carrier to
+  the third: what has mass is what the beat turns, and what the beat turns writes a third a frame.
+- Link 5 meets `RipplesWrite.lean`: `tierBeat` is its `beatEnd` (`tierBeat_is_beatEnd`), the write rule's three thirds
+  are step 3's increments (`write_thirds_are_step_three`), and the bit is whole at frame `9` with the shift
+  `1 / (1152 pi)` from the cell (`frame_nine_and_shift`).
 - Rows with no theorem in Lean: the gauge group (GROUP-1's search, 4 of 132), top and bottom from the tau, that
   neutrinos have mass (the seesaw), and the proton's stability (the wall).

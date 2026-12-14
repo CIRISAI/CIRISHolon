@@ -109,6 +109,26 @@ if (cmd === 'other') {
   console.log(`G-STILL (amendment 1) ${ta} (${which}): ${n} modes, ${fail} with w_1 + w_2 over z_W = ${ZW.toExponential(2)}; largest ${worst.toExponential(3)} (${worstAt}): ${green ? 'GREEN' : 'RED'}`);
   process.exit(green ? 0 : 1);
 }
+if (cmd === 'forecast') {
+  // beside the read, deciding nothing: the unread forecast from the referee's own band-+ phases omega_j (folded or not):
+  // weight on sector s after t beats = |(1/6) sum_j e^(-i omega_j t) e^(2 pi i s j / 6)|^2; w_0 = sectors 0 and 3
+  const [reftag] = rest;
+  const r = new Map();
+  for (const l of readFileSync(`${D}/${reftag}.req.ref`, 'utf8').split('\n').filter(Boolean)) { const w = l.trim().split(' '); const e = [0, ...w.slice(7, 12).map(fx)]; r.set(Number(w[1]), e.map((x) => fx(w[12]) + x)); }
+  const ref = refs(reftag);
+  const med = (v) => { const s = [...v].sort((a, b) => a - b); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  const out = { f: { n: [], c: [] }, u: { n: [], c: [] } };
+  for (const [mi, x] of ref) {
+    if (!x.split || x.r !== 1) continue;
+    const om = r.get(mi);
+    const w0 = (t) => { let tot = 0; for (const sct of [0, 3]) { let re = 0, im = 0; for (let j = 0; j < 6; j++) { const ph = -om[j] * t + 2 * Math.PI * sct * j / 6; re += Math.cos(ph); im += Math.sin(ph); } tot += (re * re + im * im) / 36; } return tot; };
+    let tm = -1; for (let t = 1; t < T; t++) { if (w0(t) < w0(t - 1) && w0(t) <= w0(t + 1) && w0(t) < 0.5) { tm = t; break; } }
+    const k = x.folded ? 'f' : 'u';
+    if (tm > 0) { out[k].n.push(3 * tm); out[k].c.push(w0(tm)); }
+  }
+  for (const k of ['u', 'f']) console.log(`FORECAST ${reftag} (unread, the referee's phases) ${k === 'u' ? 'unfolded' : 'folded'} of the 378: ${out[k].n.length} move, n median ${out[k].n.length ? med(out[k].n) : 'NaN'} frames, c median ${out[k].c.length ? med(out[k].c).toExponential(3) : 'NaN'}`);
+  process.exit(0);
+}
 if (cmd === 'bits') {
   const [tk, tr] = rest;
   const K = table(tk), R = table(tr);

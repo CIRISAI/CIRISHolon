@@ -1,31 +1,31 @@
 {
   "spec": "ciris/hsl/0",
   "id": "ladder.one_cell",
-  "name": "one cell, one frame",
-  "plain": "Computed live and drawn in 3D: nothing this small can be seen. One cell is the Planck length, 1.6e-35 m, and one frame is the Planck time, 5.4e-44 s (holon-closure, frame.rs). The cloud is the engine's own three-direction walk on the beat (holon-closure, walk3.rs, cycled): a thing starts in the middle cell of a periodic lattice of 64 half-cells a side, and each frame is five sub-steps, half, half, full, half, half, one direction each, the three axes taking turns from frame to frame, so three frames make one beat (the discrete-time Dirac walk of D'Ariano and Perinotti; Feynman, and Jacobson and Schulman, walked such grids first). Every mote is a lattice site that holds weight, its size and glow the engine's density there; the engine holds the total at one and its reach inside one cell per frame in its tests, and the faint box is that limit. The braid beside it is the order of the sub-steps: three places in a frame, outer, middle and centre, and each frame the strand that was outer takes the centre and passes in front of the other two; after three frames every strand is home. It is driven by the engine's frame counter. The lattice is 32 cells across, so a run is 15 frames and then the walk starts again. The marks of each frame are a pure function of the walk's state; the glide between frames is only displayed. The constants are CODATA 2018 values typed from memory of the tables and held only by the module's own consistency tests. That space is a grid of cells and time a count of frames is the project's reading (STANCE.md statement 10), not a measurement.",
+  "name": "the walk on the mesh",
+  "plain": "The opening of the story, told on the mesh: the walk in its own three directions on the kernel's tier COPIES (kernel_copies.wasm), the base kernel's 3D walk on the cycled beat in every bit. A thing starts in one cell; each frame is five sub-steps, half, half, full, half, half, one direction each, the directions turned one place each frame, so three frames make one beat, and the front never passes one cell a frame along each direction. The read at the beat's two ends turns part of the thing into its mirror (MirrorCarrier.lean), drawn in white; on three copies side by side, the read on one, the two it does not touch spread at light's pace while the read one keeps its front at one cell a frame and most of it falls behind (OneClass.lean): at frame nine 4.336 half-cells of spread against 8.781. One cell is 4 sqrt(ln 2) / 3 = 1.110 Planck lengths (ClosedGroup.lean, cell_of_sixteen); one frame is the time light takes to cross it.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "a grid of cells in three space dimensions with the engine's own walk on it, drawn as a cloud of amplitude; three threads of the beat leave the cloud, one for each direction of space",
-    "unit_log10_m": -35
+    "state": "a block of cubes in three directions, each a site of the walk holding weight; one thing from one cell; its mirror part in white where the read turns it; three copies side by side, the read on one",
+    "unit_log10_m": -37
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/crates/holon-closure/src/walk.rs"
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/mesh.rs"
   },
   "below": [],
   "source": [
     {
-      "path": "engine/crates/holon-closure/src/frame.rs",
-      "note": "the cell is PLANCK_LENGTH_M and the frame PLANCK_TIME_S, CODATA 2018, typed from memory of the tables"
+      "path": "engine/kernel/SPEC_COPIES.md",
+      "note": "the kernel tier the mesh is drawn from: each copy's thing is tier S1P's walk in every bit (gate G-C2), the read at the beat's two ends (G-C4)"
     },
     {
-      "path": "archive/2026-12-02/STANCE.md",
-      "note": "statement 10: the universe runs at a frame rate"
+      "path": "engine/kernel/COPIES_RESULTS.md",
+      "note": "G-C0 to G-C6 green; the read on one copy leaves the other two in every bit (G-C3)"
     },
     {
-      "path": "engine/crates/holon-closure/src/walk.rs",
-      "note": "the walk: unitary to 1e-12, nothing past the light cone, spread equal to Konno's law (tests in the file)"
+      "path": "lean/CIRISHolon/ClosedGroup.lean",
+      "note": "cell_of_sixteen: the step is 4 sqrt(ln 2) Planck lengths and the cell 1.110"
     }
   ],
   "views": [
@@ -62,18 +62,15 @@
     }
   ],
   "draw": {
-    "rung": "one cell, one frame",
+    "rung": "the walk on the mesh",
     "marks": [
-      "box",
-      "line",
-      "rod",
-      "sphere"
+      "box"
     ],
     "span_z": [
-      -38,
-      -35.45
+      -38.0,
+      -37.25
     ],
-    "join_below": "none",
+    "join_below": "cut",
     "join_above": "cut",
     "label": "simulated live"
   }

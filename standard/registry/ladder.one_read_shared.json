@@ -7,7 +7,7 @@
   "standing": "rung",
   "carrier": {
     "state": "a thing spread evenly over the three classes of cells crossing the read on one class, and a thing on the read's own class; the three shares the read takes",
-    "unit_log10_m": -19
+    "unit_log10_m": -35
   },
   "step": {
     "kind": "computed",
@@ -74,8 +74,8 @@
       "sphere"
     ],
     "span_z": [
-      -20.2,
-      -19.5
+      -36.2,
+      -35.45
     ],
     "join_below": "cut",
     "join_above": "cut",

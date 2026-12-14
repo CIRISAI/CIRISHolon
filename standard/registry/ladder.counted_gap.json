@@ -55,14 +55,13 @@
   "draw": {
     "rung": "the counted gap",
     "marks": [
-      "box",
       "line",
       "rod",
       "sphere"
     ],
     "span_z": [
       -33.5,
-      -22.3
+      -19.5
     ],
     "join_below": "cut",
     "join_above": "cut",

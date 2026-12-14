@@ -4,18 +4,20 @@ This page says what the frame proposes, in plain words. It is about one thing: a
 part of the story is that one read, met at a different size. Every number on the page comes from
 the engine in this repository. The records are listed at the end.
 
-The pages before this one are kept whole in `archive/2026-12-07/FRAME.md` and
-`archive/2026-12-13d/FRAME.md`.
+The pages before this one are kept whole in `archive/2026-12-07/FRAME.md`,
+`archive/2026-12-13d/FRAME.md` and `archive/2026-12-14c/FRAME.md`.
 
 ## Space and time come in pieces
 
-Space is made of tiny cells. A cell is the smallest piece of space there is.
+Space is made of tiny cells, stacked in three directions. A cell is the smallest piece of space
+there is.
 
-Time moves in tiny steps. One step is called a frame. A frame is one view of the world,
-held for one step.
+Time moves in tiny steps called frames. A frame is one view of the world, held for one step.
 
-Light moves one cell every frame. That is why light has one speed, and why nothing goes
-faster.
+Each frame, a thing moves one cell in each of the three directions. Three frames make one beat,
+and the directions trade places like a braid.
+
+Light moves one cell every frame, and nothing goes faster. That is why light has one speed.
 
 The universe is about seven million billion billion billion billion billion billion
 frames old. That is 13.8 billion years.
@@ -32,6 +34,8 @@ So a wave and a particle are not two kinds of thing. They are the two halves of 
 frame. Between reads, a thing is a wave. At a read, it is a particle.
 
 ## What a read does
+
+A read looks at a thing and turns part of it around. The part that turns shows in white.
 
 Picture a lighthouse. The lamp turns, and once every turn someone looks at it. Between looks the
 beam could be anywhere. At a look it is somewhere. What you see depends on when in the turn you
@@ -88,8 +92,9 @@ about a thing. Those few facts are what a read keeps.
 
 Left alone, light keeps going the same way. It does not turn around on its own.
 
-Matter turns around where it meets something. The more often a thing turns around, the heavier
-it is. That is what mass is, in the frame.
+Matter turns around where it meets something. Its front still moves one cell a frame, but most of
+it falls behind. The more often a thing turns around, the heavier it is. That is what mass is, in
+the frame.
 
 Each turn is a read. Light is the one pattern no read turns.
 
@@ -100,7 +105,7 @@ Each point shows the slowest way in a row. Dark pits and valleys are the slow wa
 Turn up the read, and they fill in. Some pits go dark for a moment on the way. At the full read,
 only light's fast way stays dark.
 
-A run now going tells if light and the electron slow alike.
+Read once a beat, light and the electron do not slow alike.
 
 ## Three copies
 

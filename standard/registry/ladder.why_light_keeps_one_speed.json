@@ -7,7 +7,7 @@
   "standing": "rung",
   "carrier": {
     "state": "one face of the walk's zone, 60 by 60 cells, each a block as tall and as lit as the smallest gap on the line behind it; the read's strength rising from 0 to 1 and resting at each strength where a node's gap closes, a flash there; light's own cone at the centre; at the end two empty dials",
-    "unit_log10_m": -19
+    "unit_log10_m": -35
   },
   "step": {
     "kind": "computed",
@@ -15,7 +15,7 @@
   },
   "below": [
     {
-      "id": "ladder.what_mass_is",
+      "id": "ladder.one_cell",
       "relation": "context"
     }
   ],
@@ -77,8 +77,8 @@
       "sphere"
     ],
     "span_z": [
-      -21.25,
-      -20.9
+      -37.25,
+      -36.9
     ],
     "join_below": "cut",
     "join_above": "cut",

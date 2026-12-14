@@ -145,21 +145,24 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     }
     const distinct = new Set(lines).size;
     check(`scene ${n}: the live line is never empty and never long`, lines.every((x) => x.trim().length > 0 && x.length <= 96), lines.find((x) => !x.trim() || x.length > 96));
-    if ([1, 2, 3, 4, 11, 12, 13, 14, 15, 17].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if ([2, 11, 12, 13, 14, 15, 17].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if (n === 1) {
+      const m = lines.map((x) => x.match(/^frame (\d+) · beat (\d+) · front (\d+) cells? out · /));
+      check("scene 1: the line counts frames and beats, and the front is as many cells out as frames, from the tier COPIES", m.every((x) => x && x[1] === x[3] && Number(x[2]) === Math.ceil(Number(x[1]) / 3)), lines.find((x, k) => !m[k]));
+      check("scene 1: the walk runs to frame 9, three beats", lines.some((x) => x.startsWith("frame 9 · beat 3 · front 9 cells out")), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 1: the picture names one cell, the three directions and light's front", ["one cell", "three directions", "light: one cell a frame"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
     if (n === 3) {
-      // the tier's MEET scene: two things meet, the read's line lights, fresh partners come
-      const parsed = lines.map((x) => x.match(/^across ([0-9.]+) · along (-?[0-9.]+) · meetings (\d+) · /)).filter(Boolean);
-      check("scene 3: the line gives the kernel's across, along and meetings", parsed.length === lines.length, lines.find((x) => !/^across /.test(x)));
-      const met = parsed.map((m) => Number(m[3])), along = parsed.map((m) => Number(m[2])), across = parsed.map((m) => Number(m[1]));
-      check("scene 3: the meetings climb, and what lies along the line is kept whole", met.every((x, k) => k === 0 || x >= met[k - 1]) && met[met.length - 1] >= 10 && along.every((x) => x === along[0]), JSON.stringify([met[met.length - 1], [...new Set(along)]]));
-      check("scene 3: what lies across fades, is paid back, and fades to the line", Math.min(...across) < 0.15 && across[0] > 0.7 && across.some((x, k) => k > 0 && x > across[k - 1] + 0.1), JSON.stringify(across.filter((x, k) => k % 6 === 0)));
-      check("scene 3: the picture names the thing, a partner, the read's line, kept whole, fades, takes a mark and pays", ["the thing", "a partner", "the read's line", "kept whole", "fades", "takes a mark", "pays"].every((x) => named.has(x)), JSON.stringify([...named]));
+      const m = lines.map((x) => x.match(/^frame (\d+) · turned ([0-9.]+) of it · /));
+      check("scene 3: the line gives the share the read turned, from the tier COPIES", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 3: the read turns 0.640 of it at its first read", m.some((x) => x && x[2] === "0.640"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 3: the picture names the thing read and its turned part in white", ["a thing, read", "turned around, in white"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 4) {
-      const m = lines.map((x) => x.match(/^frame (\d+) · (light ([0-9.]+) · (matter|heavier) (-?[0-9.]+) of light's speed|light and (matter|heavier) start together) · /));
-      check("scene 4: the line gives light's and matter's speeds, from the two kernels", m.every(Boolean), lines.find((x, k) => !m[k]));
-      check("scene 4: light goes at light's speed while matter is slower, and heavier slower still", m.some((x) => x[3] === "1.00" && x[4] === "matter" && Number(x[5]) < 0.9) && m.some((x) => x[3] === "1.00" && x[4] === "heavier" && Number(x[5]) < 0.3), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 4: the picture names light, matter, turns here and heavier", ["light", "matter", "turns here", "heavier"].every((x) => named.has(x)), JSON.stringify([...named]));
+      const m = lines.map((x) => x.match(/^frame (\d+) · spread: light ([0-9.]+), matter ([0-9.]+) cells · /));
+      check("scene 4: the line gives light's and matter's spread, from the tier COPIES", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 4: at frame 9 light has spread 4.39 cells and matter 2.17", m.some((x) => x && x[1] === "9" && x[2] === "4.39" && x[3] === "2.17"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 4: the picture names matter, light and matter's front", ["read: matter", "no read: light", "its front"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 14) {
       check("scene 14: the line gives the copies' frame and digest, then the read copy's mirror, from the tier COPIES", lines.every((x) => /^frame \d+ · (one copy · digest [0-9a-f…]+|three copies, one digest [0-9a-f]+|read on copy one · mirror [0-9.]+) · /.test(x)) && lines.some((x) => /three copies, one digest [0-9a-f]{8} /.test(x)) && lines.some((x) => / mirror 0\.[0-9]*[1-9]/.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
@@ -182,8 +185,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 16: the line gives the frame and how far the shake has gone, one cell a frame", lines.every((x) => { const m = x.match(/^frame (\d+) · the shake is (-?\d+) cells? out · /); return m && m[1] === m[2]; }), lines.find((x) => !/^frame /.test(x)));
       check("scene 16: the picture names the two twists, one cell a frame, the telescope's reach, the hum and the banked run", ["one twist", "the other twist", "one cell a frame", "what a telescope can reach: 5.3502e-11", "the hum today: 7.1009e-82, 1.327e-71 of the bar", "the engine's banked run"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
-    if ([3, 4, 14, 15, 16].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
-    if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
+    if ([1, 3, 4, 14, 15, 16].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
     if (n === 2) {
       check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 11, `${zs[0]} to ${zs[zs.length - 1]}`);
       check("scene 2: the count of cells across the view climbs, and the line says it in the engine's words", cells.every((x, k) => (k === 0 || x > cells[k - 1]) && lines[k] === "Cells across this view: " + str(w.hl_plain_number(x))), lines[5]);
@@ -195,7 +197,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 13: the picture names the blocks, the light, both halves and the strip", ["three cells wide", "how far light has gone", "how much each size adds", "sharp blocks", "soft blocks"].every((x) => named.has(x)), JSON.stringify([...named]));
       check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
       check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
-    } else if (n === 14) check("scene 14: it starts at its home and its zoom fits the shape, inside its own span", zs[0] === z && zs.every((x) => x >= -20.9 && x <= -20.2) && new Set(zs).size > 3, `${zs[0]} to ${zs[zs.length - 1]}`);
+    } else if (n === 14) check("scene 14: it starts at its home and its zoom fits the shape, inside its own span", zs[0] === z && zs.every((x) => x >= -36.9 && x <= -36.2) && new Set(zs).size > 3, `${zs[0]} to ${zs[zs.length - 1]}`);
     else if (n === 16) check("scene 16: the view pulls back as space grows, inside its own span", zs[0] === z && zs.every((x, k) => k === 0 || x >= zs[k - 1]) && zs[zs.length - 1] > z + 0.2 && zs.every((x) => x >= -33.9 && x <= -33.5), `${zs[0]} to ${zs[zs.length - 1]}`);
     else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
     if (n === 11) {
@@ -239,7 +241,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     if (!existsSync(lpath)) console.log(`note  no kernel at ${lpath}: scene 17 is drawn by its referee (build it with engine/kernel/build_landscape.sh, then build-web.sh)`);
     const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0), landscape: existsSync(lpath) ? readFileSync(lpath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
-    for (const n of [3, 4, 17, 14, 15, 16]) {
+    for (const n of [1, 3, 4, 17, 14, 15, 16]) {
       const i = told.indexOf(n);
       const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
       w.hl_overlay(0, 0);
@@ -247,6 +249,15 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       w.hl_view(z, yaw, pitch, W, H, 1, 0);
       w.hl_advance(1 / 60);
       relay();
+      if ([1, 3, 4].includes(n)) {
+        // the mesh: the tier COPIES is made when the scene owns slot 5, then its run starts afresh
+        await relay.ready();
+        check(`scene ${n}: one instance of kernel_copies.wasm draws the mesh`, relay.slots[5] !== null && w.hl_tier_slots() === 0b100000, `slots ${w.hl_tier_slots()}`);
+        w.hl_story_begin(i);
+        w.hl_view(z, yaw, pitch, W, H, 1, 0);
+        w.hl_advance(1 / 60);
+        relay();
+      }
       if (n === 14) {
         // the tier COPIES is made when the scene owns its slot, then its run starts afresh
         await relay.ready();
@@ -287,7 +298,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 13 (the first frame), 16 (the first frame's shake), 2, 3, 4, 17 (why light keeps one speed), 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,16,2,3,4,17,14,15,5,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells the opening on the mesh and the land (1, 3, 4, 17, 14, 15), the gap (2), 5, 6, 9, 10, 11 and 12, and last the first frame (13) and its shake (16)", JSON.stringify(told) === "[1,3,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);
@@ -406,10 +417,10 @@ for (let i = 0; i < told.length; i++) {
   check("the end card has a Start again button, keyboard reachable, with the engine's label", /<button type="button" class="go" data-r="replay">\$\{esc\(str\(w\.hl_end_label\(2\)\)\)\}<\/button>/.test(html));
   check("the end card shows the engine's end sentence", /id="rail-desc">\$\{esc\(str\(w\.hl_end_sentence\(\)\)\)\}/.test(html));
   check("the card's buttons are 44px on a phone", /min-height: 44px/.test(html));
-  // it shows at the top of the range on the last scene and nowhere else
+  // the story ends on its one jump back down: the first frame's shake (16), told last
   const last = told[told.length - 1];
-  view(w.hl_story_home(told.indexOf(12), 0));
-  check("the last scene is the end scene", w.hl_story_at() === 12 && last === 12);
+  view(w.hl_story_home(told.indexOf(16), 0));
+  check("the last scene is the first frame's shake, after the jump back to the cell", w.hl_story_at() === 16 && last === 16);
   view(w.hl_story_home(told.indexOf(11), 0));
   check("the record scene is not the end", w.hl_story_at() === 11);
 }

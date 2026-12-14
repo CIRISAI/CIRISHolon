@@ -7,7 +7,7 @@
   "standing": "rung",
   "carrier": {
     "state": "three copies of the 3D walk on the cycled beat, each its own kernel, interleaved at thirds of a cell along the line through the three directions, and that line with the cells a copy lands on; then the walk at a hop of three, three lanes, the read's comb on one",
-    "unit_log10_m": -19
+    "unit_log10_m": -35
   },
   "step": {
     "kind": "computed",
@@ -78,8 +78,8 @@
       "sphere"
     ],
     "span_z": [
-      -20.9,
-      -20.2
+      -36.9,
+      -36.2
     ],
     "join_below": "cut",
     "join_above": "cut",

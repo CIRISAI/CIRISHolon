@@ -166,22 +166,20 @@ pub static SCENES: [StoryScene; 17] = [
         name: "space and time come in pieces",
         built: true,
         sentences: &[
-            "Space is made of tiny cells.",
+            "Space is made of tiny cells, stacked in three directions.",
             "Time moves in tiny steps called frames.",
-            "Each frame steps through the three directions in turn.",
+            "Each frame, a thing moves one cell in each of the three directions.",
             "Three frames make one beat, and the directions trade places like a braid.",
             "Light moves one cell every frame, and nothing goes faster.",
         ],
         chips: &[Chip::OurClaim, Chip::Measured],
         credit: "",
-        control: Some("Slower or faster"),
+        control: None,
         fine: &[
-            "THE PROJECT'S READING. One frame is the Planck time and one cell the Planck length. Walks on such a grid: Feynman; Jacobson and Schulman; D'Ariano and Perinotti.",
-            "COMPUTED AS YOU WATCH. The cloud is the engine's own three-direction walk on the beat (`holon_closure::walk3::Walk3`, cycled): a thing starts in the middle cell, and each frame is five sub-steps, half, half, full, half, half, one direction each. Every mote is a site of the lattice that holds weight; its size and glow are the engine's density there. The total stays one, and none of it is ever more than one cell per frame from where it began: the faint box is that limit. A mote's colour is its share of distance along x, y and z, in the strands' red, green and blue. The lattice is 64 half-cells a side, so a run is 15 frames and then the walk starts again from the one cell.",
-            "THE BRAID. A frame has three places: outer (a half step first and last), middle (a half step second and fourth) and centre (the one full step). In frame one the directions x, y, z hold outer, middle, centre; in frame two, y, z, x; in frame three, z, x, y. Each frame the strand that was outer takes the centre and passes in front of the other two, and after three frames every strand is home. The braid is driven by the engine's frame counter (`Walk3::frames`), and the five beads are the current frame's sub-steps.",
-            "The cell and the frame are `holon_closure::frame::PLANCK_LENGTH_M` and `PLANCK_TIME_S` (CODATA 2018, typed from memory of the tables and checked by the module's consistency tests). The control sets engine frames per second of the visitor's time, at most one engine frame per drawn frame, and a step of the whole lattice is heavy, so the control stops at twelve frames a second.",
+            "THE CELL AND THE FRAME. One cell is 4 sqrt(ln 2) / 3 = 1.110 Planck lengths: the step holds one word counted whole, four bits, so it is 4 sqrt(ln 2) Planck lengths wide, and the cell is a third of the step (lean/CIRISHolon/ClosedGroup.lean, cell_of_sixteen; conformance/unify/CLOSED_GROUP.md). One frame is the time light takes to cross one cell. Walks on such a grid: Feynman; Jacobson and Schulman; D'Ariano and Perinotti.",
+            "COMPUTED AS YOU WATCH, ON THE KERNEL. The block of cubes is the kernel's tier COPIES (engine/kernel/SPEC_COPIES.md, kernel_copies.wasm), the base kernel's 3D walk on the cycled beat (tier S1P) in every bit: a thing starts in one cell, and each frame is five sub-steps, half, half, full, half, half, one direction each, the directions turned one place each frame. Each cube is a site that holds weight, as bright as the weight there. The front never passes one cell a frame along each direction (StraightLine.step1_one_cell_per_frame); the line reads the kernel's reach (cp_out(32)). Nine frames, three beats, the tier's own cap.",
         ],
-        home: (-35.72, 0.72, 0.5),
+        home: (crate::scenes::frame::mesh::ONE_HOME, crate::scenes::frame::mesh::POSE.0, crate::scenes::frame::mesh::POSE.1),
     },
     StoryScene {
         n: 2,
@@ -191,7 +189,7 @@ pub static SCENES: [StoryScene; 17] = [
         chips: &[Chip::Measured],
         credit: "",
         control: None,
-        fine: &["No rung lives between these scales. The view pulls back from the cells of the scene before toward the size of an atom, and the walk of that scene, still running, shrinks to a thread of light, then a point. The faint shells, with a dot at each corner, are ten, a hundred, a thousand cells out: that many cells, and that many frames of light, from the start cell. The counts of cells and frames are arithmetic (`holon_closure::frame::cells`, `frames`)."],
+        fine: &["No rung lives between these scales. The view pulls back from the cells toward the size of an atom, and the walk from its one cell shrinks to a point. The faint shells, with a dot at each corner, are ten, a hundred, a thousand cells out: that many cells, and that many frames of light, from the start cell. The counts of cells and frames are arithmetic (`holon_closure::frame::cells`, `frames`)."],
         home: (-27.0, 0.72, 0.5),
     },
     StoryScene {
@@ -200,23 +198,22 @@ pub static SCENES: [StoryScene; 17] = [
         built: true,
         sentences: &[
             "Each frame, things travel and are then read.",
-            "A read is a meeting: one thing takes a mark from another.",
-            "A read looks along one line.",
-            "What lies along that line is kept whole.",
-            "What lies across it fades a little.",
-            "To stay off the line, a pattern pays every beat.",
-            "Let go, and it fades.",
+            "A read looks at a thing and turns part of it around.",
+            "The part that turns shows in white.",
+            "Each turn is a read.",
+            "Light is the one pattern no read turns.",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Kraus, Stinespring and Zurek",
         control: None,
         fine: &[
-            "THE READ, DEFINED ONCE. On a thing's flavour vector v a read about the unit axis n of strength e is e v + (1 - e)(n . v) n: it keeps the part along n and the share e of what lies across. Proved for every axis and strength, with no errors and no sorry, in lean/CIRISHolon/Read.lean: the axis is left alone and is the only direction left alone (read_axis, read_fixes_iff), reads about one axis compose and never undo (read_read), the count is never changed (count_kept), and the read of strength cos 2 theta is the mixture of doing nothing and a half-turn about the axis (read_mixture), so underneath a read is a reversible step whose other half is not kept.",
-            "ONE READ ON EVERY FLOOR. Charge is where in the beat a thing is read (StraightLine.lean steps 6 and 9); three colours read together hold exact thirds and no lone member does (step 3; conformance/omega/HELD_CHARGE1_RESULTS.md, 36 of 36 groups, 0 of 108 single patterns); antimatter is the same read taken before the travel (Locks.lean, antiparticle_frame; run to 1.6e-9, conformance/omega/ANTIPARTICLE_FRAME1_RUN.md); one read gives exactly one of three copies a mass (conformance/unify/KEYSTONE1_READ.md, 1,296 of 1,296 modes). Between reads a thing is a wave and at a read it is a particle; a read is a meeting in which one thing takes a mark from another (FRAME.md).",
-            "The picture is two things and the reversible step they share, run on the kernel (tier LADDER, engine/kernel/SPEC_LADDER.md section 4; lean/CIRISHolon/Meeting.lean): each side keeps what lies along the line exactly and loses across it by what the other holds along it, and the pair's whole is kept. In the record's own regime (RENT-CUT-1, 4,096 patterns) the pump pays 7.873 % a beat, and let go, half is left after 41 beats.",
-            "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; a fresh partner at every step is the collision model of Rau and of Scarani, Ziman, Stelmachovic, Gisin and Buzek; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh; that a state is a relation between two things that meet, with no observer outside, is Rovelli's. The paper is papers/0/the_read.tex.",
+            "COMPUTED AS YOU WATCH, ON THE KERNEL. The walk on the mesh (tier COPIES, kernel_copies.wasm), with the read at the beat's two ends on the thing: E = cos(theta) - i sin(theta) tau_x mixes the thing with its mirror, the beat's adjoint (lean/CIRISHolon/MirrorCarrier.lean, carrier). At the scene's strength each read turns 0.64 of the thing into its mirror and back; the mirror is drawn in white, and the share turned is the kernel's cp_out(3).",
+            "A READ KEEPS WHAT LIES ALONG ITS LINE. On a thing's flavour vector v a read about the unit axis n of strength e is e v + (1 - e)(n . v) n: it keeps the part along n whole and fades what lies across it (lean/CIRISHolon/Read.lean, read_axis and read_fixes_iff; ReadLine; lean/CIRISHolon/Meeting.lean, a read as a meeting of two things, each keeping what lies along the line). Reads about one axis compose and never undo (read_read), the count is never changed (count_kept), and underneath a read is a reversible step whose other half is not kept (read_mixture).",
+            "TO STAY OFF THE LINE, A PATTERN PAYS. In the record's own regime (RENT-CUT-1, 4,096 patterns) holding a pattern off the read's line costs 7.873 % a beat, and let go, half is left after 41 beats (lean/CIRISHolon/Meeting.lean: each side of a meeting keeps what lies along the line exactly and loses across it by what the other holds along it).",
+            "ONE READ ON EVERY FLOOR. Charge is where in the beat a thing is read (StraightLine.lean steps 6 and 9); three colours read together hold exact thirds (step 3); antimatter is the same read taken before the travel (Locks.lean, antiparticle_frame); one read gives exactly one of three copies a mass (conformance/unify/KEYSTONE1_READ.md, 1,296 of 1,296 modes).",
+            "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh. The paper is papers/0/the_read.tex.",
         ],
-        home: (crate::scenes::frame::MEET_HOME, -FLAT, 0.75),
+        home: (crate::scenes::frame::mesh::READ_HOME, crate::scenes::frame::mesh::POSE.0, crate::scenes::frame::mesh::POSE.1),
     },
     StoryScene {
         n: 4,
@@ -224,16 +221,16 @@ pub static SCENES: [StoryScene; 17] = [
         built: true,
         sentences: &[
             "Left alone, light keeps going the same way.",
-            "It does not turn around on its own.",
             "Matter turns around where it meets something.",
+            "Its front still moves one cell a frame, but most of it falls behind.",
             "The more often a thing turns around, the heavier it is.",
             "That is what mass is.",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Feynman",
         control: None,
-        fine: &["The walk is the base kernel's own law (engine/kernel/SPEC.md section 4), run on the ladder's kernel tier at a hop of one with the read on every cell, bit for bit: a read mixes the two directions of travel at a cell. Mass as a reversal amplitude in one space dimension is Feynman's."],
-        home: (crate::scenes::frame::MASS_HOME, -FLAT, 0.85),
+        fine: &["COMPUTED AS YOU WATCH, ON THE KERNEL. Three copies of the walk on the mesh (tier COPIES), side by side, the read on copy one only (lean/CIRISHolon/OneClass.lean, one_class_read): the two the read does not touch run on exactly as they were and spread at light's pace; the read one keeps its front at one cell a frame (cp_out(32)) while its spread, thing and mirror together, falls behind. At frame nine, the read at the scene's strength: 4.336 half-cells against light's 8.781 (cp_out(14..31)). Mass as a reversal amplitude in one space dimension is Feynman's."],
+        home: (crate::scenes::frame::mesh::MASS_HOME, crate::scenes::frame::mesh::POSE.0, crate::scenes::frame::mesh::POSE.1),
     },
     StoryScene {
         n: 5,
@@ -472,7 +469,7 @@ pub static SCENES: [StoryScene; 17] = [
             "Turn up the read, and they fill in.",
             "Some pits go dark for a moment on the way.",
             "At the full read, only light's fast way stays dark.",
-            "A run now going tells if light and the electron slow alike.",
+            "Read once a beat, light and the electron do not slow alike.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -481,18 +478,18 @@ pub static SCENES: [StoryScene; 17] = [
             "FORCED BY THE GEOMETRY. The landscape, its closings at j pi / M (NoLogAtOne.closings: (pi, pi, pi) at pi/8 and pi/4, both corner orbits at pi/6, (pi, pi, 0) at 3 pi/16, the orbit at pi - theta at 0.397241 and 0.794481), and light alone left massless at the full strength (NoLogAtOne.massless_at_one), for the carrier HAND-5 stakes, W = E diag(U, U^dagger) E with the read's mass m = lambda G / 3 (MirrorCarrier.carrier).",
             "RUN ON THE KERNEL. Each cell of one face of the zone (60 by 60) is the smallest gap g = min(Phi, pi - Phi) on the line of 60 points behind it, by the closed form cos Phi = s cos m, sin Phi = sqrt(s^2 sin^2 m + |v|^2), on the kernel's tier LANDSCAPE (engine/kernel/SPEC_LANDSCAPE.md, kernel_landscape.wasm), bit for bit with its referee; at the full strength the floor is 0.111 at four basins near the corners (pi/2)^3.",
             "OWED (HAND-5 section 7, R-ONE): reading a rate read once a beat as that mass.",
-            "THE NEEDLES. None at lambda = 1 until a value there is read: the run is HAND-6. The electron's 0.0205 is its price with no mass (conformance/unify/LORENTZ3C_ROUTE_R.md); it is not drawn as the full read's.",
+            "READ, ONCE A BEAT (HAND-6, conformance/unify/HAND6_RESULTS.md, branch LIGHT-SLOWER). At the walk's own strength light's deficit is 0.034147230 and the electron's 0.0213699295377: with the read once a beat they do not slow alike. OWED: the read on every frame. The electron's 0.0205 with no mass is conformance/unify/LORENTZ3C_ROUTE_R.md's; it is not drawn as the full read's.",
         ],
         home: (crate::scenes::frame::onespeed::ONESPEED_HOME, crate::scenes::frame::onespeed::POSE.0, crate::scenes::frame::onespeed::POSE.1),
     },
 ];
 
-/// The order the story tells its scenes in: the first frame (13) between one cell (1) and the
-/// counted gap (2); the three copies (14) and one read shared (15) after what mass is (4), the
-/// order `FRAME.md` tells them in; the first frame's shake (16) right after the first frame; why
-/// light keeps one speed (17) between what mass is and the three copies; then the rest by number.
-/// It is the order of the zoom too.
-pub const TOLD: [u8; 17] = [1, 13, 16, 2, 3, 4, 17, 14, 15, 5, 6, 7, 8, 9, 10, 11, 12];
+/// The order the story tells its scenes in: the opening on the mesh and the land, in the cell's own
+/// band (space and time 1, what a read does 3, what mass is 4, why light keeps one speed 17, three
+/// copies 14, one read shared 15); the counted gap (2); the rest by number; and last the first frame
+/// (13) and its shake (16), the story's one jump back down the zoom, to the cell, under "the
+/// smallest and the biggest are tied together". Every other step is the order of the zoom.
+pub const TOLD: [u8; 17] = [1, 3, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {

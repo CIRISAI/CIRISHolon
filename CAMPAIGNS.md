@@ -1181,6 +1181,13 @@ about any sample of material.
   carries its light mass (the rule takes the matter-order member, `22.392`, gap ratio `33.361`; the orbit's sum gives
   `38.333`), that the rule's read runs across the middle axis, the rows the rule leaves out, and the single-pass dose
   law `1 / g` as a read.
+  The member (2026-12-14, `lean/CIRISHolon/NuOrbitMember.lean`, 21 theorems): on the carrier each level holds
+  matter order with weight `(1 + eps b / r) / 2`, half and half at a node, and one order alone only with the read's
+  mass off; the third orbit at matter weight `w` is `12 + 6 sqrt 3 (2w - 1)`, so `22.392` is `w = 1`, the level's
+  own mixture gives `12` (gap ratio `9.533`) and the whole `24` (`38.333`). Neither the carrier nor a record written
+  whole fixes the member. The keystone's plane lies across colour's diagonal, which is not its own CPT image. Two
+  named hypotheses stand: H-MEMBER (the matter-order member carries the mass) and H-LINE (the rule's read runs
+  across the middle axis).
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

@@ -5,7 +5,7 @@
 # "FAILED: ..." at the first failure.
 set -uo pipefail
 H="$(cd "$(dirname "$0")" && pwd)"; R="$H/build/runs"; W="$H/../../../.."; C="$W/conformance/unify/hand5_runs"
-until git -C "$W" fetch -q origin hand1/hand6-run 2>/dev/null && git -C "$W" ls-tree -r --name-only origin/hand1/hand6-run conformance/unify | grep -q "HAND6_AMEND6.md"; do sleep 60; done
+until git -C "$W" fetch -q origin hand1/hand6-run 2>/dev/null && git -C "$W" cat-file -e origin/hand1/hand6-run:conformance/unify/HAND6_AMEND6.md 2>/dev/null; do sleep 60; done
 echo "HAND6_AMEND6 on hand1/hand6-run: $(git -C "$W" log -1 --format=%h origin/hand1/hand6-run -- conformance/unify/HAND6_AMEND6.md)"
 for lam in "$@"; do
   for lv in 3 4; do

@@ -287,6 +287,9 @@ fn phi_static_d2_l<T: Sc>(list: &[Sub], q: [T; 3], k: [T; 3]) -> M2g<T> {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct JetPlant {
     pub phi1_no_z2: bool,
+    /// HAND-8's form word (`engine/kernel/SPEC_HAND8_MASS.md` with amendment 1): `0` HAND-5's mass (every bit as before), `3` F3
+    /// (`mu = K_b`), `5` F5 (`Gamma = -ln(1 - K_b)`); bit `0x100` is P-M0, the form's argument scaled by `1 + 1e-6`.
+    pub form: i32,
 }
 
 fn phi1<T: Sc>(z: T, pl: JetPlant) -> Cg<T> {
@@ -341,6 +344,122 @@ fn m2<T: Sc>(lam: f64, a: usize, k: [T; 3]) -> T {
     let mut acc = T::c(0.0);
     for s in beat_list().iter().filter(|s| s.axis == a) { acc = acc + T::c(4.0 * s.alpha * s.alpha) * (T::c(2.0 * s.alpha) * k[a]).cos(); }
     T::c(lam / 3.0) * acc
+}
+
+// ----- HAND-8's forms, generic in the scalar (`SPEC_HAND8_MASS.md` section 3; branches on the value part) -------------------------
+
+fn atl_g<T: Sc>(z: T) -> T {
+    let y = z * z;
+    let mut acc = T::c(1.0 / 55.0);
+    for i in (0..27usize).rev() { acc = acc * y + T::c(1.0 / ((2 * i + 1) as f64)); }
+    acc
+}
+fn ln_g<T: Sc>(x: T) -> T { let z = (x - T::c(1.0)) / (x + T::c(1.0)); T::c(2.0) * z * atl_g(z) }
+fn psi1_g<T: Sc>(u: T) -> T { (T::c(2.0) / (T::c(2.0) + u)) * atl_g(u / (T::c(2.0) + u)) }
+fn psi2_g<T: Sc>(u: T) -> T {
+    if u.v().abs() < 1e-2 {
+        let mut acc = T::c(1.0 / 8.0);
+        for c in [-1.0 / 7.0, 1.0 / 6.0, -1.0 / 5.0, 1.0 / 4.0, -1.0 / 3.0, 1.0 / 2.0] { acc = acc * u + T::c(c); }
+        acc
+    } else { (T::c(1.0) - psi1_g(u)) / u }
+}
+fn ph1_g<T: Sc>(z: T, ez: T) -> T {
+    if z.v().abs() < 1e-3 {
+        let mut acc = T::c(1.0 / 120.0);
+        for c in [1.0 / 24.0, 1.0 / 6.0, 1.0 / 2.0, 1.0] { acc = acc * z + T::c(c); }
+        acc
+    } else { (ez - T::c(1.0)) / z }
+}
+fn ph2_g<T: Sc>(z: T, ez: T) -> T {
+    if z.v().abs() < 1e-2 {
+        let mut acc = T::c(1.0 / 720.0);
+        for c in [1.0 / 120.0, 1.0 / 24.0, 1.0 / 6.0, 1.0 / 2.0] { acc = acc * z + T::c(c); }
+        acc
+    } else { (ez - T::c(1.0) - z) / (z * z) }
+}
+fn scale8(pl: JetPlant) -> f64 { if pl.form & 0x100 != 0 { 1.0 + 1e-6 } else { 1.0 } }
+fn prod8<T: Sc>(k: [T; 3], sf: f64) -> T {
+    let mut p = T::c(1.0);
+    for s in beat_list() { p = p * ((T::c(2.0) + (T::c(2.0 * s.alpha) * k[s.axis] * T::c(sf)).cos()) / T::c(3.0)); }
+    p
+}
+fn gamma8<T: Sc>(k: [T; 3], sf: f64) -> T {
+    let mut g = T::c(0.0);
+    for s in beat_list() { g = g - ln_g((T::c(2.0) + (T::c(2.0 * s.alpha) * k[s.axis] * T::c(sf)).cos()) / T::c(3.0)); }
+    g
+}
+fn f1_f5<T: Sc>(a: usize, l: [T; 3], p: [T; 3], sf: f64) -> T {
+    let mut acc = T::c(0.0);
+    for s in beat_list().iter().filter(|s| s.axis == a) {
+        let tw = T::c(2.0 * s.alpha);
+        let cs = (tw * p[a] * T::c(sf)).cos();
+        let sc = (tw * (p[a] + T::c(0.5) * l[a]) * T::c(sf)).sin();
+        let sh = (tw * (T::c(0.5) * l[a]) * T::c(sf)).sin();
+        let d = (T::c(2.0) / tw) * sh;
+        let u = -(tw * d * sc) / (T::c(2.0) + cs);
+        acc = acc + (-(tw * sc) / (T::c(2.0) + cs)) * psi1_g(u);
+    }
+    acc
+}
+fn f2_f5<T: Sc>(a: usize, l: [T; 3], p: [T; 3], sf: f64) -> T {
+    let mut acc = T::c(0.0);
+    for s in beat_list().iter().filter(|s| s.axis == a) {
+        let tw = T::c(2.0 * s.alpha);
+        let cs = (tw * p[a] * T::c(sf)).cos();
+        let sh = (tw * (T::c(0.5) * l[a]) * T::c(sf)).sin();
+        let d = (T::c(2.0) / tw) * sh;
+        let sp = (tw * (p[a] + T::c(0.5) * l[a]) * T::c(sf)).sin();
+        let sm = (tw * (p[a] - T::c(0.5) * l[a]) * T::c(sf)).sin();
+        let vp = -(tw * sp) / (T::c(2.0) + cs);
+        let vm = (tw * sm) / (T::c(2.0) + cs);
+        acc = acc + (tw * tw * cs) / (T::c(2.0) + cs) + vp * vp * psi2_g(d * vp) + vm * vm * psi2_g(d * vm);
+    }
+    acc
+}
+fn mass_p<T: Sc>(lam: f64, k: [T; 3], pl: JetPlant) -> T {
+    let sf = scale8(pl);
+    match pl.form & 0xff {
+        0 => mass(lam, k),
+        3 => T::c(lam) * (T::c(1.0) - prod8(k, sf)),
+        5 => T::c(lam) * gamma8(k, sf),
+        f => panic!("form {f}"),
+    }
+}
+fn m1_p<T: Sc>(lam: f64, a: usize, l: [T; 3], p: [T; 3], pl: JetPlant) -> T {
+    let sf = scale8(pl);
+    match pl.form & 0xff {
+        0 => m1(lam, a, l, p),
+        5 => T::c(lam) * f1_f5(a, l, p, sf),
+        3 => {
+            let pq = add3(p, l);
+            let (pp, pql) = (prod8(p, sf), prod8(pq, sf));
+            let dg = gamma8(pq, sf) - gamma8(p, sf);
+            T::c(lam) * (pp * ph1_g(-dg, pql / pp)) * f1_f5(a, l, p, sf)
+        }
+        f => panic!("form {f}"),
+    }
+}
+fn m2_p<T: Sc>(lam: f64, a: usize, l: [T; 3], p: [T; 3], pl: JetPlant) -> T {
+    let sf = scale8(pl);
+    match pl.form & 0xff {
+        0 => m2(lam, a, p),
+        5 => T::c(lam) * f2_f5(a, l, p, sf),
+        3 => {
+            let pp = prod8(p, sf);
+            let gp = gamma8(p, sf);
+            let mut acc = pp * f2_f5(a, l, p, sf);
+            for sg in [1.0f64, -1.0] {
+                let sgt = T::c(sg);
+                let qs = [sgt * l[0], sgt * l[1], sgt * l[2]];
+                let pq = add3(p, qs);
+                let nqs = [-qs[0], -qs[1], -qs[2]];
+                let w = -(pp * ph2_g(-(gamma8(pq, sf) - gp), prod8(pq, sf) / pp));
+                acc = acc + w * (f1_f5(a, nqs, pq, sf) * f1_f5(a, qs, p, sf));
+            }
+            T::c(lam) * acc
+        }
+        f => panic!("form {f}"),
+    }
 }
 
 fn kron<T: Sc>(t: [[Cg<T>; 2]; 2], s: M2g<T>) -> M4g<T> {
@@ -407,24 +526,24 @@ fn tr4<T: Sc>(a: &M4g<T>, b: &M4g<T>, c: &M4g<T>, d: &M4g<T>) -> Cg<T> { a.mul(b
 /// HAND-5's factored integrand (`hand5::pol_integrand_f` on the staked carrier), generic in the scalar; field 0 the scalar, `a + 1`
 /// the link `A_a`. Returns the complex value.
 pub fn pol_integrand_g<T: Sc>(lam: f64, field: usize, q: [T; 3], k: [T; 3], pl: JetPlant) -> Cg<T> {
-    let mm = |p: [T; 3]| mass(lam, p);
+    let mm = |p: [T; 3]| mass_p(lam, p, pl);
     let e = |p: [T; 3]| f_val(mm(p));
     let e1v = |qq: [T; 3], p: [T; 3]| -> M4g<T> {
         if field == 0 { return M4g::zero(); }
         let kq = add3(p, qq);
-        f_d1(mm(p), mm(kq), pl).sc(Cg::new(m1(lam, field - 1, qq, p), T::c(0.0)))
+        f_d1(mm(p), mm(kq), pl).sc(Cg::new(m1_p(lam, field - 1, qq, p, pl), T::c(0.0)))
     };
     let e2v = |p: [T; 3]| -> M4g<T> {
         if field == 0 { return M4g::zero(); }
         let a = field - 1;
         let mk = mm(p);
-        let mut t = f_d1(mk, mk, pl).sc(Cg::new(m2(lam, a, p), T::c(0.0)));
+        let mut t = f_d1(mk, mk, pl).sc(Cg::new(m2_p(lam, a, q, p, pl), T::c(0.0)));
         for sg in [1.0f64, -1.0] {
             let sgt = T::c(sg);
             let qs = [sgt * q[0], sgt * q[1], sgt * q[2]];
             let kq = add3(p, qs);
-            let back = m1(lam, a, [-qs[0], -qs[1], -qs[2]], kq);
-            let out = m1(lam, a, qs, p);
+            let back = m1_p(lam, a, [-qs[0], -qs[1], -qs[2]], kq, pl);
+            let out = m1_p(lam, a, qs, p, pl);
             t = t.add(&f_d2(mk, mm(kq)).sc(Cg::new(back * out, T::c(0.0))));
         }
         t

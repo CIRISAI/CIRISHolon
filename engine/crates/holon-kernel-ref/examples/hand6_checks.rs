@@ -10,7 +10,13 @@
 //!   gz8ii <lam>          the 35 gapped nodes' means at rho = 1e-2 and 1e-3
 //!   gz8i <lam> <g_bar> <N>...   the gap at every point the read evaluates with |k|_T >= r_c
 //!   gap <lam>            the half-gap at the closing node (for P-Z0)
-use holon_kernel_ref::hand5::eval5;
+use holon_kernel_ref::hand5::{eval5, eval5f};
+use std::sync::atomic::{AtomicI32, Ordering};
+
+/// HAND-8's form word (`--form <word>`, `SPEC_HAND8_MASS.md` with amendment 1): `0` is HAND-6's run, every bit as before.
+static FORM: AtomicI32 = AtomicI32::new(0);
+fn form() -> i32 { FORM.load(Ordering::Relaxed) }
+fn hform() -> holon_unify::hand6::Form { match form() & 0xff { 3 => holon_unify::hand6::Form::F3, 5 => holon_unify::hand6::Form::F5, _ => holon_unify::hand6::Form::F0 } }
 use holon_unify::hand6::*;
 use holon_unify::hand6_jet::{jet_q2, JetPlant};
 use std::f64::consts::PI;
@@ -37,7 +43,7 @@ fn step_rule(r: f64) -> f64 { let h = r / 64.0; if h < HMAX { h } else { HMAX } 
 
 /// The point's real part.
 fn pt(lam: f64, f: usize, q: [f64; 3], k: [f64; 3], plants: i32) -> f64 {
-    eval5(f as i32, plants, lam, q, k).expect("refused")[0]
+    if form() == 0 { eval5(f as i32, plants, lam, q, k).expect("refused")[0] } else { eval5f(form(), f as i32, plants, lam, q, k).expect("refused")[0] }
 }
 
 /// The instrument's `T[f][x]` at `k` with step `h` (SPEC_HAND6_DRIVE section 1).
@@ -111,7 +117,7 @@ fn gz0(lam: f64) -> bool {
 }
 
 fn near_closings(lam: f64) -> Vec<[f64; 3]> {
-    gap_minima(lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
+    gap_minima_f(hform(), lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
 }
 
 fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
@@ -134,7 +140,7 @@ fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
 fn probe(lam: f64, n: usize, f: usize, x: usize) -> bool {
     let k = gz1_modes(lam)[n];
     let h = step_rule(torus_r(k));
-    let r = jet_q2(lam, f, x, k, JetPlant::default());
+    let r = jet_q2(lam, f, x, k, JetPlant { form: form(), ..Default::default() });
     println!("mode {n} k ({:.6}, {:.6}, {:.6}) |k|_T {:.6} h {:.3e}; jet {:.15e}", k[0], k[1], k[2], torus_r(k), h, r);
     for s in [2.0, 1.0, 0.5, 0.25, 0.125] {
         let t = inst_t(lam, f, x, k, h * s, false);
@@ -145,7 +151,7 @@ fn probe(lam: f64, n: usize, f: usize, x: usize) -> bool {
 
 fn gz1(lam: f64, onesided: bool, phi1: bool, coef: bool) -> bool {
     let modes = gz1_modes(lam);
-    let pl = JetPlant { phi1_no_z2: phi1 };
+    let pl = JetPlant { phi1_no_z2: phi1, form: form() & 0xff, ..Default::default() };
     // the groups: 1,000 uniform, the spheres 0.01, 0.003, 0.001, the 200 near the eight near-closings
     let group = |n: usize| if n < 1000 { 0 } else if n < 1067 { 1 } else if n < 1134 { 2 } else if n < 1200 { 3 } else { 4 };
     let names = ["uniform", "|k| = 0.01", "|k| = 0.003", "|k| = 0.001", "near-closings"];
@@ -439,6 +445,7 @@ fn jet_check(lam: f64) -> bool {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let has = |s: &str| a.iter().any(|x| x == s);
+    if let Some(i) = a.iter().position(|x| x == "--form") { FORM.store(a[i + 1].parse().unwrap(), Ordering::Relaxed); }
     let ok = match a[0].as_str() {
         "gz0" => gz0(a[1].parse().unwrap()),
         "gz1" => gz1(a[1].parse().unwrap(), has("--plant-onesided"), has("--plant-phi1"), has("--plant-coef")),

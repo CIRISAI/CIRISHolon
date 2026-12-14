@@ -86,6 +86,22 @@ Smallest piece first.
     and their half-angles add to `pi`: `Q = -1` (`rot_zero`, `rot0_add`, `node_rep1`; `mass_rep`). There two levels
     across the pair stay `2 sin (7/6) - 10 |k - k_n|_1 = 1.8389 - 10 |k - k_n|_1` apart (`node_gap_rep1`).
 
+## The closed form (addendum)
+
+`lean/CIRISHolon/CarrierSpectrum.lean` (19 theorems, zero errors, zero warnings, no `sorry`, axioms `propext`,
+`Classical.choice`, `Quot.sound` only; three planted false statements refused: the closed form with `cos theta` for
+`cos 2 theta`, 2 errors; the levels without the root, 2 errors; the two levels `sin Phi` apart, 1 error) gives the
+carrier's spectrum exactly, at every `k`. With `U = s - i (v . sigma)`, `diag (U, U^dagger) = s - i tau_z (v . sigma)`
+and `E tau_z E = tau_z` (`diag_block`, `mix_tz_mix`), so `W = (s cos m) 1 - i A` with
+`A = s sin m tau_x + (v . sigma) tau_z = WilsonRead.dirac v (s sin m)` and `A^2 = (|v|^2 + s^2 sin^2 m) 1`
+(`carrier_closed`, `W_closed`, `WilsonRead.dirac_sq`). The levels of `W lambda k` are exactly `cos Phi +- i sin Phi`,
+`cos Phi = s cos m`, `sin Phi = sqrt (|v|^2 + s^2 sin^2 m)`, both present when `sin Phi > 0` (`shift_levels`,
+`level_plus`, `level_minus`, `W_levels`, `W_levels_iff`), on the unit circle (`unit_phase`), and `2 sin Phi` apart
+(`levels_apart_exact`). At a node the two are `node_spectrum`'s `s e^{-+ i m}` (`node_levels_closed`), with no
+Lipschitz step. MirrorCarrier writes the blocks as the record does; `tau_z (P) = fromBlocks P 0 0 (-P)` is `tz`. The
+closed form was found by the ladder session's agent and checked by the lead session; `GANTT3.md`'s numeric check of it,
+`cos Phi = cos m cos omega` on 2,000 points to `1.4e-15`, is `carrier_closed` proved.
+
 ## A ruling the research lead owns
 
 The research lead ruled the 4 by 4 gap carried as HAND-6's numeric gate, with the Lean statement owed to a spectral

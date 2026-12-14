@@ -5,7 +5,7 @@
 //        [--plant-hball] [--rules path] [--slice s] [--dev-threads T] [--wasm path]
 import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { spawn, execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { PI, TWO_PI, psi, ballLayout } from './hand6_num.mjs';
@@ -108,9 +108,11 @@ function unitSums(ks, ws, I, onesided) {
 }
 
 if (!isMainThread) {
-  const { wasmBytes, lam, plants, cfgBase, units } = workerData;
+  const { wasmBytes, lam, plants, cfgBase, units, form } = workerData;
   const X = new WebAssembly.Instance(new WebAssembly.Module(wasmBytes), {}).exports;
   X.h5_init();
+  // amendment 3: HAND-8's mass form, set once
+  if (form) { if (X.h5_form(form) !== 1) throw new Error(`the kernel refused form ${form}`); }
   const dv = new DataView(X.memory.buffer);
   const OUT = X.h5_out_ptr();
   const cfg = { ...cfgBase, lay: ballLayout(cfgBase.nr, cfgBase.nc, cfgBase.np) };
@@ -149,7 +151,8 @@ if (!isMainThread) {
     else if (a === '--rules') o.rules = raw[++i];
     else if (a === '--slice') o.slice = Number(raw[++i]);
     else if (a === '--dev-threads') o.devThreads = Number(raw[++i]);
-    else if (a === '--wasm') o.wasm = raw[++i];
+    else if (a === '--wasm') { o.wasm = raw[++i]; o.wasmSet = true; }
+    else if (a === '--form') o.form = Number(raw[++i]);
     else if (a === '--checkpoint') o.checkpoint = raw[++i];
     else if (a.startsWith('--')) { console.error(`unknown option ${a}`); process.exit(2); }
     else pos.push(a);
@@ -168,7 +171,11 @@ if (!isMainThread) {
   // amendment 2: the checkpoint, keyed without the device options
   const done = new Uint8Array(nUnits);
   let resumed = 0;
-  const key = `key lam=${pos[0]} N=${N} plants=${plants} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale} onesided=${+o.onesided} hball=${+o.hball} no_ext=${+o.noExt} no_ball=${+o.noBall}`;
+  if (![0, 3, 5].includes(o.form ?? 0)) throw new Error('--form must be 0, 3 or 5');
+  const form = o.form ?? 0;
+  if (form && !o.wasmSet) o.wasm = join(here, 'kernel_h8.wasm');
+  const fstr = form ? ` form=${form}` : '';
+  const key = `key lam=${pos[0]} N=${N} plants=${plants}${fstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale} onesided=${+o.onesided} hball=${+o.hball} no_ext=${+o.noExt} no_ball=${+o.noBall}`;
   if (o.checkpoint) {
     if (existsSync(o.checkpoint)) {
       const lines = readFileSync(o.checkpoint, 'utf8').split('\n');
@@ -195,13 +202,14 @@ if (!isMainThread) {
     const per = Array.from({ length: threads }, () => []);
     { let i = 0; for (let u = 0; u < nUnits; u++) if (todo(u)) per[(i++) % threads].push(u); }
     await Promise.all(per.filter((x) => x.length).map((units) => new Promise((res, rej) => {
-      const w = new Worker(fileURLToPath(import.meta.url), { workerData: { wasmBytes, lam, plants, cfgBase, units } });
+      const w = new Worker(fileURLToPath(import.meta.url), { workerData: { wasmBytes, lam, plants, cfgBase, units, form } });
       w.on('message', (r) => { if (r.done) res(); else { sums[r.u] = r.acc; counts[r.u] = r.n; keep(r.u, r.acc, r.n); } });
       w.once('error', rej);
     })));
   } else {
     const { runDevice } = await import('./hand6_device.mjs');
     await runDevice({ rules: o.rules, devThreads: o.devThreads, slice: o.slice, lam, plants, nUnits, active: todo,
+      form: basename(o.rules) === 'hand8_points' ? form : null,
       modesOf: (u) => unitModes(u, cfg), sumsOf: (ks, ws, I) => unitSums(ks, ws, I, o.onesided), sums, counts, keep });
   }
   // the exterior's slabs in i0 order, the ball's radial nodes in p order (section 2)
@@ -217,7 +225,7 @@ if (!isMainThread) {
   const E = Array.from({ length: NL }, (_, l) => (ext[l] + ball[l]) / TWO_PI_3);
   const secs = Number(process.hrtime.bigint() - t0) / 1e9;
   const a0 = sums[N], a1 = sums[N + 1];
-  console.log(`OK lam=${pos[0]} N=${N} plants=${plants} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale}` +
+  console.log(`OK lam=${pos[0]} N=${N} plants=${plants}${fstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale}` +
     `${o.onesided ? ' plant=onesided' : ''}${o.hball ? ' plant=hball' : ''}${o.noExt ? ' no_ext=1' : ''}${o.noBall ? ' no_ball=1' : ''} points_ext=${pext} points_ball=${pball} kcalls=${NC * (pext + pball)} ` +
     E.map((v, l) => `E${l}_bits=${hex(v)}`).join(' ') + ' ' +
     Array.from({ length: NL }, (_, l) => `EXT${l}_bits=${hex(ext[l] / TWO_PI_3)} BALL${l}_bits=${hex(ball[l] / TWO_PI_3)}`).join(' ') + ' ' +

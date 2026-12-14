@@ -8,12 +8,14 @@ const gpuTemp = () => { try { return Number(execFileSync('nvidia-smi', ['--query
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 class Server {
-  constructor(path, devThreads, plants, lam) {
+  constructor(path, devThreads, plants, lam, form) {
     this.p = spawn(path, ['--threads', String(devThreads)], { stdio: ['pipe', 'pipe', 'inherit'] });
     this.buf = Buffer.alloc(0); this.want = 0; this.resolve = null; this.dead = null;
     this.p.stdout.on('data', (d) => { this.buf = this.buf.length ? Buffer.concat([this.buf, d]) : d; this.pump(); });
     this.p.on('exit', (c, s) => { this.dead = `hand6_points exited (${c}, ${s})`; if (this.resolve) { const r = this.resolve; this.resolve = null; r(null); } });
-    const h = Buffer.alloc(12); h.writeUInt32LE(plants, 0); h.writeDoubleLE(lam, 4);
+    // hand8_points (SPEC_HAND6_DRIVE_AMEND3) reads a u32 form after lam
+    const h = Buffer.alloc(form === null || form === undefined ? 12 : 16); h.writeUInt32LE(plants, 0); h.writeDoubleLE(lam, 4);
+    if (h.length === 16) h.writeUInt32LE(form, 12);
     this.p.stdin.write(h);
   }
   pump() {
@@ -40,7 +42,7 @@ class Server {
   kill() { try { process.kill(this.p.pid, 'SIGKILL'); } catch (e) { /* gone */ } }
 }
 
-export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits, active, modesOf, sumsOf, sums, counts, keep }) {
+export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits, active, modesOf, sumsOf, sums, counts, keep, form = null }) {
   let dev = null, lockProc = null, start = 0, killed = false, endSlice = false, devSecs = 0, sessions = 0;
   const t0 = Date.now();
   const watch = setInterval(() => {
@@ -58,7 +60,7 @@ export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits,
         const w = new Promise((r) => lockProc.once('exit', r)); lockProc.stdin.end(); await w; lockProc = null;
       }
     }
-    dev = new Server(rules, devThreads, plants, lam); start = Date.now(); sessions++; endSlice = false;
+    dev = new Server(rules, devThreads, plants, lam, form); start = Date.now(); sessions++; endSlice = false;
   }
   async function release() {
     if (dev) { await dev.closeWait(); dev = null; devSecs += (Date.now() - start) / 1000; }

@@ -1,0 +1,21 @@
+# SPEC_TS section 1, frozen crate 2: holon-baryo's lib.rs, json.rs, walk.rs, two_sector.rs and five examples verbatim at 9d2bfc20,
+# one_read1_baryo.rs verbatim at 8f96b5c4 (see ../DIGESTS). Its own `[workspace]`. The library is named holon_baryo so the examples
+# compile verbatim; holon_closure is frozen crate 1 under its lib name.
+[package]
+name = "holon-ts-baryo-frozen"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "holon_baryo"
+path = "src/lib.rs"
+
+[dependencies]
+holon_closure = { package = "holon-ts-closure-frozen", path = "../closure" }
+
+[workspace]
+
+[profile.release]
+debug = true

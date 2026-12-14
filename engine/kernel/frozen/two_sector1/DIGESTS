@@ -1,0 +1,23 @@
+# SPEC_TS section 1: every frozen file and span. Columns: sha256, local path (from this directory), repository path, commit[, source lines, local lines].
+4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4  closure/src/frame.rs  engine/crates/holon-closure/src/frame.rs  8f96b5c4
+4e24b0164e63e95b86b0ac24d0f4d278faae3567610a13bddb929d9a057bfb2d  closure/src/held_reads.rs  engine/crates/holon-closure/src/held_reads.rs  8f96b5c4
+8e4779e502f855a90faa274451eca0e69ee0fb760f1535e422e37edc80cf1ab9  closure/src/one_read.rs  engine/crates/holon-closure/src/one_read.rs  8f96b5c4
+73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86  baryo/src/lib.rs  engine/crates/holon-baryo/src/lib.rs  9d2bfc20
+986f67bcb2207fe3234143bbcd1f04d6dad80f2a2cf1859705a06a974b45efdd  baryo/src/json.rs  engine/crates/holon-baryo/src/json.rs  9d2bfc20
+9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013  baryo/src/walk.rs  engine/crates/holon-baryo/src/walk.rs  9d2bfc20
+51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f  baryo/src/two_sector.rs  engine/crates/holon-baryo/src/two_sector.rs  9d2bfc20
+f3694e1a9b33256dd8fc5fe29d731ad84f0781caeaee627c9c70cd4ea0eda609  baryo/examples/frame_sixteen.rs  engine/crates/holon-baryo/examples/frame_sixteen.rs  9d2bfc20
+7d33a1fd65390d65a8d22ff43b9e939c18b2ed7be8af62486448e5500574c582  baryo/examples/frame_words.rs  engine/crates/holon-baryo/examples/frame_words.rs  9d2bfc20
+e4ac252cf1e2559feacf70bfbe70007711177ff245d89f194b808b827e89959f  baryo/examples/dilated_read.rs  engine/crates/holon-baryo/examples/dilated_read.rs  9d2bfc20
+fe07e52fa71c52b69968641a72d333ac73637df301594a65283a07a2ed0d9a12  baryo/examples/frame_derive.rs  engine/crates/holon-baryo/examples/frame_derive.rs  9d2bfc20
+512123aede0c8ff5cff625698e5f6b10abc290bf15f023d60f49d8191e376528  baryo/examples/two_sector_walk.rs  engine/crates/holon-baryo/examples/two_sector_walk.rs  9d2bfc20
+8d9b1ab860299c82765f7f8a7d76a3307f098255865b6bc63e21dc37f86ef8ed  baryo/examples/one_read1_baryo.rs  engine/crates/holon-baryo/examples/one_read1_baryo.rs  8f96b5c4
+1ef25f257557ab599017eb18df40a5789fff348dd5e22137bf4314a26bb7a84a  bound/engine/crates/holon-closure/src/lib.rs  engine/crates/holon-closure/src/lib.rs  8f96b5c4
+de84b1075dc30d8f14c5a08e23a92aeb8f51604755a62dbd23920310150fe24d  bound/engine/crates/holon-closure/Cargo.toml  engine/crates/holon-closure/Cargo.toml  8f96b5c4
+05b3e54f69382c3cd4b6e154ae5d1bd879606081f6972ee660a17492cbd2fb1e  bound/engine/crates/holon-baryo/Cargo.toml  engine/crates/holon-baryo/Cargo.toml  9d2bfc20
+23de83168fe5254e40aea5d315126510c6dae2c92d100f2e0738213f9953c9c7  bound/engine/Cargo.lock  engine/Cargo.lock  9d2bfc20
+abaf1f54eb1196edc91456db701d18cca13b1e636cd04acaafe872dbf500e2f2  bound/engine/rust-toolchain.toml  engine/rust-toolchain.toml  9d2bfc20
+29614f1fbc6fe86f26a1b1d90deb3919c3147866c402b04c440e68071f7a2540  spans/src/x_sixteen.rs  engine/crates/holon-baryo/examples/frame_sixteen.rs  9d2bfc20  2,44  1,43
+08c9bd82c6ae4e6bc33b7b40c6e4dc23cdacb06c06b0e3dccd838b95ffc9fa33  spans/src/x_words.rs  engine/crates/holon-baryo/examples/frame_words.rs  9d2bfc20  3,33  1,31
+5899dc9e1ca62dca3b6782bcb853bff991887992dde13645d984c6b77563ec6a  spans/src/x_dilated.rs  engine/crates/holon-baryo/examples/dilated_read.rs  9d2bfc20  7,67  1,61
+42658d2a5e3b55cdc3b92dc21e0159e1d1710a02fa1001680909d488340d2053  spans/src/x_bloch.rs  engine/crates/holon-baryo/examples/one_read1_baryo.rs  8f96b5c4  33,40  2,9

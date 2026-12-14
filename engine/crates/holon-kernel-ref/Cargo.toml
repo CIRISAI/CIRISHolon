@@ -17,9 +17,15 @@ holon-chem = { path = "../holon-chem" }
 # `generate_table`, and the referee's Mirror is compared against `Sim`, so holon-render is a
 # path dependency here (it carries no optional features and nothing depends on this crate).
 holon-render = { path = "../holon-render" }
+# SPEC_TS section 1: the frozen holon-closure (frame, held_reads, one_read at 8f96b5c4), its own workspace. The referee's kind 1, 2
+# and 4 reads call its one_read directly; renamed so it never meets the workspace's holon-closure by name.
+ts_closure = { package = "holon-ts-closure-frozen", path = "../../kernel/frozen/two_sector1/closure" }
 
 # SPEC_S1X section 4: the frozen crate of DRIFT-1's instrument (its own workspace, excluded from the engine's), for XG2(a) and XG3(0)
 # only. Its library is named holon_closure, so it is renamed here; it never meets the workspace's holon-closure by name.
 [dev-dependencies]
 drift1_frozen = { package = "holon-drift1-frozen", path = "../../kernel/frozen/drift1" }
 mr1_frozen = { package = "holon-moving-read1-frozen", path = "../../kernel/frozen/moving_read1" }
+# SPEC_TS: the frozen two-sector instrument (crate 2) and its spans (crate 3), for TSG2 and TSG4 and the table writer.
+ts_baryo = { package = "holon-ts-baryo-frozen", path = "../../kernel/frozen/two_sector1/baryo" }
+ts_spans = { package = "holon-ts-spans-frozen", path = "../../kernel/frozen/two_sector1/spans" }

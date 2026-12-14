@@ -74,6 +74,13 @@ fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
                     }
                 }
                 let rects: Vec<[f32; 4]> = labels.iter().map(|x| label_rect(x, &mut text, w, h, dpr)).collect();
+                // no label lies on the spotlight's ring
+                let ring: Vec<[f32; 4]> = l.spotlight_marks(z, yaw, pitch, w, h, dpr, t).iter().map(mark_rect).collect();
+                for (x, r) in labels.iter().zip(&rects) {
+                    if ring.iter().any(|g| overlap(r, g)) {
+                        out.push(format!("scene {n} t {t:.2}: {:?} lies on the spotlight's ring", x.text));
+                    }
+                }
                 for (a, ra) in rects.iter().enumerate() {
                     let la = &labels[a].text;
                     if ra[1] < SAY_TOP * dpr as f32 || ra[1] + ra[3] > h as f32 || ra[0] < 0.0 || ra[0] + ra[2] > w as f32 {

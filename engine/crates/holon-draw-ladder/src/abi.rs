@@ -241,8 +241,17 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         if !say.is_empty() {
             s.picture_labels.extend(say.iter().map(|l| l.text.clone()));
             let mut ui = holon_draw::ui::Ui::new(&mut s.text, dpr as f32);
-            for l in &say {
-                let r = crate::label_rect(l, &mut *ui.text, width, height, dpr);
+            // a soft dark pill behind the sentence, so it reads over any picture (after CEWP's pill)
+            let rects: Vec<[f32; 4]> = say.iter().map(|l| crate::label_rect(l, &mut *ui.text, width, height, dpr)).collect();
+            let (d, a) = (dpr as f32, say[0].colour[3] as f32 / 255.0);
+            let x0 = rects.iter().map(|r| r[0]).fold(f32::MAX, f32::min) - 14.0 * d;
+            let x1 = rects.iter().map(|r| r[0] + r[2]).fold(f32::MIN, f32::max) + 14.0 * d;
+            let y0 = rects.iter().map(|r| r[1]).fold(f32::MAX, f32::min) - 8.0 * d;
+            let y1 = rects.iter().map(|r| r[1] + r[3]).fold(f32::MIN, f32::max) + 8.0 * d;
+            let mut pill = holon_draw::Instance::new(holon_draw::Kind::Quad, [0.5 * (x0 + x1), 0.5 * (y0 + y1), 0.0], [x1 - x0, y1 - y0, 0.0]).colour([11, 15, 14, (175.0 * a) as u8]);
+            pill.aux[0] = 14.0 * d;
+            ui.marks.push(pill);
+            for (l, r) in say.iter().zip(&rects) {
                 ui.run(&l.text, l.style, l.colour, r[0], r[1]);
             }
             let mut params = holon_draw::PARAMS_NEUTRAL;

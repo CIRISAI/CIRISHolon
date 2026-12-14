@@ -280,9 +280,10 @@ fn covers_drawing(r: &[f32; 4], marks: &[[f32; 3]]) -> bool {
 /// half a line at a time. Within four steps it looks for a place clear of the labels before it
 /// AND of the drawn marks (`marks`, `[x, y, r]` device pixels); failing that, the nearest place
 /// clear of the labels. So a label stays beside its mark.
-pub fn layout_labels(labels: &mut [Label], text: &mut dyn holon_draw::ui::Text, width: f64, height: f64, dpr: f64, marks: &[[f32; 3]]) {
+pub fn layout_labels(labels: &mut [Label], text: &mut dyn holon_draw::ui::Text, width: f64, height: f64, dpr: f64, marks: &[[f32; 3]], hard: &[[f32; 4]]) {
     let gap = (2.0 * dpr as f32).round();
-    let mut placed: Vec<[f32; 4]> = Vec::new();
+    // boxes no label may meet, as if labels already placed (the spotlight's ring)
+    let mut placed: Vec<[f32; 4]> = hard.to_vec();
     for l in labels.iter_mut() {
         let r0 = label_rect(l, text, width, height, dpr);
         let step = 0.6 * r0[3];
@@ -608,7 +609,9 @@ impl Ladder {
             }
         }
         let mut all: Vec<Label> = o.iter().flat_map(|(_, x)| x.labels.iter().cloned()).collect();
-        layout_labels(&mut all, text, width, height, dpr, &self.drawn_marks);
+        // the labels keep off the drawing where they can, and off the spotlight's ring always
+        let ring: Vec<[f32; 4]> = self.spotlight_marks(z, yaw, pitch, width, height, dpr, 0.0).iter().map(mark_rect).collect();
+        layout_labels(&mut all, text, width, height, dpr, &self.drawn_marks, &ring);
         let mut it = all.into_iter();
         for (_, x) in o.iter_mut() {
             for l in x.labels.iter_mut() {

@@ -1,24 +1,35 @@
-# FIRST-RIPPLES note: a record written whole at every scale gives the ripples' tilt
+# FIRST-RIPPLES note: the whole on the ladder gives the ripples' tilt
 
 Campaign 117, with 122 and 58. Written 2026-12-13, restated 2026-12-14 on `omega/first-frame-ripples` on the research
-lead's word. The working is `conformance/kernel_spike/SURVEY_RIPPLES.md`; the derivation is proved in Lean,
-`lean/CIRISHolon/RipplesTilt.lean` (committed alone, `4d047644`).
+lead's word and with the review answered (`first_ripples_prefreeze/REVIEW.md`, `RESPONSE.md`). The working is
+`conformance/kernel_spike/SURVEY_RIPPLES.md`; the derivation is proved in Lean, `lean/CIRISHolon/RipplesTilt.lean`;
+the arithmetic of the walk's channel and the window has the referee
+`engine/crates/holon-closure/tests/ripples_channel.rs`.
 
-**A record written whole at every scale between the cell and the sky gives the ripples' tilt, `n_s = 1 - 2/62.41 =
-0.9680`, against the measured `0.9649 +- 0.0042`, with running `-5.1e-4`, no skewness, and no primordial B-modes
-(`r = 4.8e-73`, FIRST-HEAT-3).** Derived from holonomics, the research lead's ruled principle, and the cell's own
-length; `0.73` sigma from the measured tilt; the running inside Planck's `-0.0045 +- 0.0067`.
+**A record written whole at every scale between the cell and the sky gives the ripples' tilt: `n_s = 0.9688`
+under the window of the read of a cube (W-SHARP), `0.9680` at the convention `k = 1/b`, against the measured
+`0.9649 +- 0.0042`, with running `-4.9e-4`, no skewness, and no primordial B-modes (`r = 4.8e-73` from the first
+frame, FIRST-HEAT-3).** Derived from holonomics, the research lead's ruled principle, read on the ladder; set by the
+count of scales between the first frame's cell and the pivot, `ln K1 = 62.41`; `0.92` sigma (`0.73` at `k = 1/b`)
+from the measured tilt; the running inside Planck's `-0.0045 +- 0.0067`.
 
 misfits: M-SCREEN-SCOPE-UNSTATED (the prior-art screen of the credits is stated with its list), M-HOMOG (the blocks
 are an ensemble over offsets, homogeneous as RIPPLES-1 defines it).
+
+## The rule
+
+**The whole on the ladder: a tier-`j` outcome shifts its block's curvature by `u` at each of the `j` nested scales the
+block holds.** (`RipplesTilt.wholeOnLadder`.)
 
 ## The regime
 
 H0 (`FIRST_HEAT3_STAKE.md`): radiation from the first frame, `g* = g*s = 228.75`, `h = 25.1067`, `k*/T = 5.2855e-27`.
 The cell at its own length `a = 4 sqrt(ln 2) / 3 = 1.11007` Planck lengths (`FIRST_HEAT3_AMEND5.md`): the first
-frame's `T = 0.148685` per cell, the pivot `K1 = 1/k* = 1.27247e27` cells out, **`ln K1 = 62.411` e-folds of scale from
-the cell to the pivot**, the pivot's tier `j* = ln K1 / ln 3 = 56.809`. Measured: `A_s = 2.099e-9`, `n_s = 0.9649 +-
-0.0042`, running `-0.0045 +- 0.0067` (Planck 2018 VI); `f_NL^local = -0.9 +- 5.1`, `g_NL^local = (-5.8 +- 6.5)e4`
+frame's `T = 0.148685` per cell, the pivot `K1 = 1/k* = 1.27247e27` cells out. **`ln K1 = 62.411` is the count of
+scales between the first frame's cell and the pivot, which the record gives from `k*/T` (today's temperature and the
+pivot) and the first frame's temperature per cell: `60.505 + 1.906`**, of which the cell's length is `0.052`. The
+pivot's tier is `j* = ln K1 / ln 3 = 56.809`. The pivot `0.05` per Mpc is where Planck quotes the tilt. Measured:
+`A_s = 2.099e-9`, `n_s = 0.9649 +- 0.0042`, running `-0.0045 +- 0.0067` (Planck 2018 VI); `f_NL^equil = -26 +- 47`
 (Planck 2018 IX, arXiv:1905.05697).
 
 ## The spine, read
@@ -35,72 +46,102 @@ the cell to the pivot**, the pivot's tier `j* = ln K1 / ln 3 = 56.809`. Measured
 - **One bit written whole.** A read of width zero writes one bit, with weights a half each. Hypothesis: width `e = 0`;
   constructed: the read that writes its record whole into one cell.
   witness: weights_half
-- **The derivation.** The tilt, its running, the exact tier form, the window on `n_s` and the third cumulant.
-  Hypotheses: `0 < x` for the slope; `62.40 <= x <= 62.42` for the windows, constructed from the record's
-  `ln K1 = 62.411`.
+- **The derivation, under the whole on the ladder.** The block's shift and variance, the tilt, its running, the exact
+  tier form, the window's tilt, the windows on `n_s` and the third cumulant. Hypotheses: `0 < x` for the slope;
+  `62.40 <= x <= 62.42` and `64.02 <= N + mu <= 64.05`, constructed from the record's `ln K1 = 62.411` and W-SHARP's
+  `mu = 1.6255`.
+  witness: wholeOnLadder_variance
   witness: log_slope
-  witness: ns_window
+  witness: window_tilt
+  witness: window_ns
   witness: no_skew
 
 ## The derivation, in plain steps
 
 1. **A block holds every scale inside it.** The ladder's blocks nest: a block at tier `j` is made of blocks at tier
    `j - 1`, down to the cell. So it holds `j` scales.
-2. **The whole at every scale.** A record is written whole into its cell, at every scale. So the block's record is
-   written whole at each of its `j` scales, and its shift is `j` equal shifts, `j u` (`whole_shift`).
+2. **The whole on the ladder.** A tier-`j` outcome shifts its block's curvature by `u` at each of those `j` scales, so
+   the block's shift is `j u` (`wholeOnLadder_eq`).
 3. **The variance grows as `j^2`.** One read of variance `q`, scaled by `j u`, has variance `j^2 u^2 q`
-   (`whole_variance`).
+   (`wholeOnLadder_variance`).
 4. **The spectrum goes as `(ln(1/k))^2`.** The spectrum per `ln k` is the per-tier variance over `ln 3`, and
    `j = ln(1/k) / ln 3` (`tier_to_log`).
-5. **The tilt is `-2 / ln(1/k)`.** The log-slope of `(ln(1/k))^p` is `-p / ln(1/k)` and its running is
-   `-p / ln^2(1/k)` (`log_slope`, `log_running`). At `p = 2` these are `-2 / ln(1/k)` and `-2 / ln^2(1/k)`
-   (`tilt_whole`). On whole tiers the tilt is `-p ln(1 + 1/j) / ln 3` (`tier_tilt`), `-0.03177` at `j* = 56.809`.
-6. **The number.** At `ln K1 = 62.411`, `0.9679 < n_s < 0.9681` and `-5.14e-4 < running < -5.13e-4` (`ns_window`,
-   `running_window`). On whole tiers, `n_s = 0.9682`, `0.79` sigma.
-7. **No skewness.** One bit written whole has weights a half each, so `q = 1/4` and the third cumulant of every
-   tier's step is zero (`bern_k3`, `no_skew`).
+5. **The tilt is `-2 / ln(1/k)`.** The log-slope of `(ln(1/k))^p` is `-p / ln(1/k)` and its running `-p / ln^2(1/k)`
+   (`log_slope`, `log_running`, `tilt_whole`); on whole tiers `-p ln(1 + 1/j) / ln 3` (`tier_tilt`). At `k = 1/b`:
+   `0.9679 < n_s < 0.9681`, running between `-5.14e-4` and `-5.13e-4` (`ns_window`, `running_window`).
+6. **The window fixes where a tier sits.** A tier's power is spread in `ln x` (`x = k b`) by its window. The
+   period-averaged spectrum is proportional to `(N + mu)^2 + v`, `N = ln(1/k)`, with `mu` and `v` the window's mean
+   and variance of `ln x` (`window_tilt`). For W-SHARP, `mu = 1.6255` and `v = 1.17` (a closed form, referee test
+   `w_sharp_centroid_in_ln_x`), so `N + mu = 64.036` and **`0.9687 < n_s < 0.9689`** (`window_ns`): `n_s = 0.96877`.
+7. **No skewness.** One bit written whole has weights a half each, so `q = 1/4` and the third cumulant of every tier's
+   step is zero (`bern_k3`, `no_skew`).
 
 **The walker alone gives CHAIN, and that is why the whole is the frame's statement here.** A walker's own nested
 outcomes, kept scale by scale, add as independent terms: the tripling's digits are unique (no interference,
-RIPPLES-2), the position contracts by `3` per tier, and the frame's spin channel with position traced out is
-`(-1/2, -1/4, +1/4)` on the Bloch vector per frame and `1/32` on every axis per beat. So the covariance of two scales'
-outcomes falls at least as `2^-(j - i)`, the variance grows as `j` (`chain_variance`), and the tilt is `-1 / ln(1/k)`
-(`tilt_chain`): `n_s = 0.9840`. The whole doubles it.
+RIPPLES-2); the position contracts by `3` per tier; the frame's spin channel with position traced out is
+`(-1/2, -1/4, +1/4)` on the Bloch vector per frame and `1/32` on every axis per beat (referee tests
+`eighteen_kernels_rebuild_the_frame` and `the_frame_channel_contracts_by_half_and_the_beat_by_a_thirty_second`); and
+the conditioned reads contract at least as fast, by data processing. So the variance of their sum grows as `j`
+(`chain_variance`), and the tilt is `-1 / ln(1/k)` (`tilt_chain`): `n_s = 0.9840`. The whole on the ladder makes the
+`j` shifts one record's and doubles the tilt.
 
 ## Ruled
 
-- **2026-12-13, the research lead:** holonomics is a principle of the frame: a record is written whole into its cell,
-  at every scale (`conformance/unify/FORCE_WHOLE.md`, "Ruled, 2026-12-13").
-- **2026-12-14, the research lead, on this note:** "Derivations are easy just land them man, this is the whole point
-  of the keystone."
+- **2026-12-13, the research lead, the principle:** holonomics is a principle of the frame: a record is written whole
+  into its cell, at every scale (`conformance/unify/FORCE_WHOLE.md`, "Ruled, 2026-12-13").
+- **2026-12-14, the research lead, its reading on the ladder:** "Derivations are easy just land them man, this is
+  the whole point of the keystone." The principle read on the ladder is its consequence and lands as derived.
 
 ## What the other rules give
+
+Four rules for a tier's record were read. At `k = 1/b`:
 
 | rule for a tier's record | `p` | `n_s` | sigma from `0.9649` |
 |---|---|---|---|
 | P-SIZE, one shift per outcome on its own block (RIPPLES-2) | `0` | `1.0000` | `8.4` |
 | P-CLOCK, or the horizon's count written frame by frame | per read frame | `1.0320` | `16` |
 | CHAIN, each scale keeps its own outcome: the walker alone | `1` | `0.9840` | `4.5` |
-| **WHOLE, one record written whole at every scale of its cell** | **`2`** | **`0.9680`** (on tiers `0.9682`) | **`0.73`** (`0.79`) |
+| **the whole on the ladder** | **`2`** | **`0.9680`** (W-SHARP `0.9688`) | **`0.73`** (`0.92`) |
 
-Beside them, from the survey: the first frame's bath leaves `Delta^2_zeta(k*) = 2.485e-83` with slope `+3`; the
-Record's count at the first frame, `1.6e-55` (area) and `1.2e-82` (volume), blue; the horizon's count frame by frame
-is P-CLOCK's law times `1 / (pi a^2) = 0.2583`, so `1/S = A_s` at frame `5,547`, tilted blue.
+The measured tilt asks `p = 2.19 +- 0.26` at `k = 1/b` (`2.25 +- 0.27` under W-SHARP). Across the sky's scales the
+rule gives (W-SHARP) `n_s = 0.9681` at `0.2` per Mpc, `0.9688` at `0.05`, `0.9703` at `0.002` and `0.9715` at `1e-4`;
+at the other conventions, `0.9685` (`k = pi/b`) and `0.9689` (`k = 2 pi/b`); under W-ROOT (`mu = 2 psi(6) = 3.412`),
+the window RIPPLES-1's line R allows, `0.9696` (`1.12` sigma).
 
-## What is owed, once: the size (campaign 117)
+Beside them, from the survey: the first frame's bath leaves `Delta^2_zeta(k*) = 2.485e-83` with slope `+3` (and less,
+since a conserved density's power falls as `k^4` outside the horizon); the Record's count at the first frame,
+`1.6e-55` (area) and `1.2e-82` (volume), blue; the horizon's count frame by frame is P-CLOCK's law times
+`1 / (pi a^2) = 0.2583`, so `1/S = A_s` at frame `5,547`, tilted blue.
 
-At `q = 1/4`, the measured amplitude asks **`M u^2 = A_s ln 3 / (q j*^2) = 2.858e-12`**: `M` independent reads per
-pivot block, each shifting `u` e-folds at each scale of its block; `u = 1.691e-6` at `M = 1`. At `q = 1/4` the
-fourth cumulant of one read per block is `S_4 = -2.4e7` over the `5.96` tiers from the pivot to the horizon, a local
-`g_NL ~ -2.8e6` against `(-5.8 +- 6.5)e4`; Planck's `g_NL` at two sigma asks `M >= 22`, and then `u <= 3.6e-7`. The
-size is the count `M` and the shift `u`, from the whole and the record's counts.
+**Gaussianity.** Under the whole on the ladder over the `5.96` tiers from the pivot to the horizon (`j` from `56.8` to
+`62.8`), the one-point cumulants at `p = 1/2` are `S_3 = 0` and `S_4 = -2.2e7`; at RIPPLES-2's raw `p_5 = 0.548675`,
+`|S_3| = 651`, of order `3.3` sigma from Planck's equilateral bound at one-point level. Magnitudes only: the sign of
+`u` is a staked read.
+
+**What separates it from a smooth universe.** The large-`N` tilt with no primordial tensors, a test LiteBIRD and
+CMB-S4 read: the Starobinsky class gives `n_s = 0.9600` to `0.9667` with `r = 0.0048` to `0.0033` (`N = 50` to `60`);
+the rule gives `0.9688` with `r` below `1e-6` (the first frame's `4.8e-73`, and the second-order tensors any scalar
+ladder of amplitude `A_s` sources, of order `A_s^2`).
+
+## What is owed, once
+
+- **The size (campaign 117).** At `q = 1/4`, `M u^2 = A_s ln 3 / (q j*^2) = 2.858e-12`: the count `M` of reads per
+  pivot block and the shift `u` each makes at each scale, from the whole and the record's counts.
+- **Three runs opened.** (a) The ladder's bispectrum and trispectrum on RIPPLES-2 line L's carrier (`L = 243`,
+  `729`), shape-resolved against Planck's local, equilateral and orthogonal templates, with the sign of `u` staked.
+  (b) The whole on the ladder read on the walk, a closed group in each block, variance against tier. (c) `M` reads per
+  block, as an amendment to P-GRID or a new line. RIPPLES-2 stays frozen and reads `p_j` as staked.
 
 ## Credits
 
-WHOLE's `n_s = 1 - 2/N` with running `-2/N^2` and `Delta^2 proportional to N^2` is the large-`N` universality class
-of inflation: a CONVERGENT FINDING in form with Starobinsky (Phys. Lett. B 91, 99 (1980)), Mukhanov ("Quantum
-cosmological perturbations: predictions and observations", arXiv:1303.3925) and Roest ("Universality classes of
-inflation", arXiv:1309.1285). Here `N` is the e-folds of scale from the cell to the pivot, `62.41`, with no
-inflation. The counting noise `1/sqrt(count)` of the survey is CONVERGENT in form with Ahmed, Dodelson, Greene and
-Sorkin, "Everpresent Lambda" (astro-ph/0209274). The screen: those four, abstracts read, and `PRIOR_ART.md`, which
-holds no entry on either; the entries go in with the merge.
+The match in form: Mukhanov and Chibisov's scalar spectrum of the `R^2` model, growing as the square of the logarithm
+(JETP Lett. 33, 532 (1981)), a CONVERGENT FINDING; Starobinsky's `R^2` model (Phys. Lett. B 91, 99 (1980)) is the model
+it is computed in. The class `n_s - 1 = -2/N` is Mukhanov's `alpha = 2`, with `N + 1` ("Quantum cosmological
+perturbations: predictions and observations", arXiv:1303.3925), and Roest's large-`N` universality class
+("Universality classes of inflation", arXiv:1309.1285). The nearest relatives in kind, a tilt with no inflation:
+McFadden and Skenderis (arXiv:0907.5542) and Afshordi, Coriano, Delle Rose, Gould and Skenderis (arXiv:1607.04878),
+holographic cosmology with a tilt logarithmic in the scale; Magueijo, Smolin and Contaldi (astro-ph/0611695), near
+scale invariance from a thermal holographic phase. The survey's counting noise `1/sqrt(count)` is CONVERGENT in form
+with Ahmed, Dodelson, Greene and Sorkin, "Everpresent Lambda" (astro-ph/0209274), a fluctuation of Lambda. Here `N`
+is the e-folds of scale from the cell to the pivot, `62.41`, with no inflation. The screen: these, abstracts and the
+review's reading, and `PRIOR_ART.md`, which holds no entry on any; the entries go in with the merge.

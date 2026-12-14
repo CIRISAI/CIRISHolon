@@ -1,9 +1,11 @@
 # SURVEY-RIPPLES: the shortest road from the first frame to the scalar ripples' size and tilt
 
 Campaign 117, with 122 and 58. Written 2026-12-13 on branch `omega/first-frame-ripples` from `origin/main` at
-`3f395ecd`. Reading and arithmetic only: nothing built, nothing run, nothing on the card. Every number marked
+`3f395ecd`; corrected 2026-12-14 by the review (`conformance/omega/first_ripples_prefreeze/REVIEW.md`, answered in
+`RESPONSE.md` beside it) and the research lead's rulings. Reading and arithmetic only: nothing built, nothing run, nothing on the card. Every number marked
 **[arithmetic]** is a `node -e` line on the record's own numbers; the spin channel's numbers are from a 2 x 2 product
-of the frame's projectors (`walk3.rs` `frame_matrix`, `U = A B C B A`), done in scratch space.
+of the frame's projectors (`walk3.rs` `frame_matrix`, `U = A B C B A`), committed as the referee test
+`engine/crates/holon-closure/tests/ripples_channel.rs` (three tests green, with W-SHARP's centroid).
 
 **The measured values.** `A_s = 2.099e-9`, `n_s = 0.9649 +- 0.0042`, so the tilt `s = n_s - 1 = -0.0351 +- 0.0042`
 (Planck 2018 VI, as RIPPLES-1 cites it); `f_NL^local = -0.9 +- 5.1`, `f_NL^equil = -26 +- 47`, `g_NL^local =
@@ -15,7 +17,9 @@ Planck lengths (amendment 5, `FIRST_HEAT3_CELL_RESULTS.md`), where the first fra
 (`0.8794`). At that width the first frame's temperature is `T = sqrt(a / 2h) = 0.148685` per cell, the pivot sits
 `K1 = 1/k* = 1.27247e27` cells out, `ln K1 = 62.411` e-folds of scale from the cell to the pivot, and the pivot's tier
 is `ln K1 / ln 3 = 56.809` **[arithmetic]** (`a = 1`: `62.463`, `56.856`; `a = 3.53`: `61.832`, `56.282`, RIPPLES-1
-amendment 1).
+amendment 1). `ln K1 = 60.505 + 1.906`: the first term is `ln(1/(k*/T))`, the pivot counted in today's thermal
+wavelengths (today's temperature, the pivot `0.05` per Mpc, `g*s`); the second is the first frame's temperature per
+cell, of which the cell's length is `0.052`. The pivot `0.05` per Mpc is where Planck quotes the tilt.
 
 ## What the record already holds
 
@@ -59,6 +63,9 @@ the measured tilt is red. This is B3's tensor result read on the scalar: there `
 holds for the whole bath, bosons included, so it reaches past RIPPLES-1's Pauli cap (which covers the walk's own
 fermion states, at most `2.5e-77`) and past C7's bosonic clock mode (`+1`, Rayleigh-Jeans, with the factor `k*`).
 
+White noise is the most the bath gives: a conserved energy density's power falls as `k^4` far outside the horizon,
+so the bath's true number at the pivot is smaller still.
+
 **The ripples are not the bath's.** A thermal start, of any species, leaves the scalar sector empty at the pivot, as it
 leaves the tensor sector empty (`r = 4.8e-73`). The ripples are carried by a structure in the first frame's state
 across scales, which is what RIPPLES-1's C6 and RIPPLES-2's ladder stake.
@@ -85,90 +92,104 @@ relative fluctuation `1 / sqrt(S)`.
 The size `1/S ~ A_s` at a few thousand frames is the frame's form of the textbook statement that the scalar power is
 the inverse horizon entropy at horizon exit divided by a slow-roll factor. CONVERGENT in form with Sorkin's
 everpresent Lambda, a fluctuation `1/sqrt(V)` from counting a discrete spacetime (Ahmed, Dodelson, Greene and Sorkin,
-"Everpresent Lambda", astro-ph/0209274, abstract read), which the frame also meets in its dark energy (`3 / N^2`).
+"Everpresent Lambda", astro-ph/0209274, abstract read; theirs is a fluctuation of Lambda, not of the ripples), which
+the frame also meets in its dark energy (`3 / N^2`).
 Every per-frame count falls with the frame (`1/n^2`), and later frames read larger tiers, so **every count or clock
 written frame by frame gives a blue tilt.** The measured red tilt asks the opposite: a per-tier variance that grows
 with the tier.
 
-### 2b. The tilt: a count of scales, `n_s = 1 - 2 / ln K1 = 0.9680`
+### 2b. The tilt: a count of scales, `n_s = 0.9688` under the whole on the ladder
 
 `Delta^2_zeta` per `ln k` is the per-tier variance over `ln 3` (RIPPLES-1, "The slope, derived"). If the variance a
 tier-`j` block lays down grows as `j^p`, then
 
 `s = -log_3 ((1 + 1/j)^p) -> -p / ln(1/k)`, with running `ds / d ln k = -p / ln^2(1/k)`.
 
-At the pivot `ln(1/k*) = ln K1 = 62.411` **[arithmetic]**:
+Four rules for a tier's record were read; with the block-to-wavenumber convention `k = 1/b`, `ln(1/k*) = ln K1 =
+62.411` **[arithmetic]**:
 
 | rule for a tier's record | `p` | `s` at the pivot | `n_s` | against `-0.0351 +- 0.0042` |
 |---|---|---|---|---|
 | P-SIZE: one outcome, one shift `u`, laid on its own block (RIPPLES-2) | `0` | `0` to `4.7e-27` | `1.0000` | `8.4` sigma |
 | P-CLOCK, or the horizon count frame by frame (2a) | `-2` (per read frame) | `+0.0320` | `1.0320` | `16` sigma |
 | CHAIN: each scale inside the block keeps its own outcome, and the region's shift is their sum | `1` | `-0.0160` | `0.9840` | `4.5` sigma |
-| WHOLE: one outcome written whole at every scale of its cell | `2` | `-0.0320` (on tiers, exact: `-0.03177`) | `0.9680` (`0.9682`) | `0.73` sigma (`0.79`) |
+| WHOLE: the whole on the ladder | `2` | `-0.0320` (on tiers, exact: `-0.03177`) | `0.9680` (`0.9682`) | `0.73` sigma (`0.79`) |
 
-The WHOLE rule's running is `-2 / ln^2 K1 = -5.1e-4`, inside Planck's `-0.0045 +- 0.0067`, and its tensors stay the
-first frame's (`r = 4.8e-73`).
+The measured tilt asks `p = 2.19 +- 0.26` at `k = 1/b`, and `2.25 +- 0.27` under the W-SHARP convention below.
 
-**Which rule the walker's own reads give, decided by arithmetic: CHAIN.** A walker's nested outcomes `o_1 .. o_j`
-(inside or outside its tier-`i` block at the frame the cone closes over it, RIPPLES-2's P-READ on every scale of one
-block) are a classical chain: the tripling's balanced-ternary digits are unique, so no two strings interfere (RIPPLES-2,
-"The digits"). Two things carry memory from scale to scale, and both contract:
+**The rule.** *The whole on the ladder: a tier-`j` outcome shifts its block's curvature by `u` at each of the `j`
+nested scales the block holds.* It is holonomics, ruled by the research lead on 2026-12-13 (a record is written whole
+into its cell, at every scale; `FORCE_WHOLE.md`), read on the ladder of closed views; the research lead ruled on
+2026-12-14 that this reading is the principle's consequence and lands as derived ("Derivations are easy just land
+them man, this is the whole point of the keystone"). Under it the block's shift is `j u`, its variance
+`j^2 u^2 p_j (1 - p_j)`, and `p = 2` (`lean/CIRISHolon/RipplesTilt.lean`, `wholeOnLadder`).
+
+**The convention, fixed by the window.** A tier's power sits at `x = k b` spread by the window, weight `x^3 |W(x)|^2`
+per `d ln x`. With the per-tier variance `j^2` and `j = (ln x + ln(1/k)) / ln 3`, the period-averaged spectrum is
+proportional to `(N + mu)^2 + v` with `N = ln(1/k)`, `mu` and `v` the window's mean and variance of `ln x`
+(`RipplesTilt.window_tilt`). So the tilt is `-2 (N + mu) / ((N + mu)^2 + v)`, and the window, not a convention, fixes
+where a tier sits. For W-SHARP, RIPPLES-2's window of the read of a cube, `mu = E[ln |x|]` with the three coordinates
+independent of density `sinc^2(x/2) / (2 pi)`, which the closed form `phi(t) = E[exp(-t x^2)] = (2/pi) [sqrt(pi t)
+(exp(-1/(4t)) - 1) + (pi/2) erf(1/(2 sqrt t))]` gives as `mu = int (exp(-t) - phi(t)^3) / (2t) dt = 1.6255`, `v = 1.17`
+**[arithmetic; referee test `w_sharp_centroid_in_ln_x`]**. **So `N + mu = 64.036` and `n_s = 0.96877`, `0.92` sigma**
+(`RipplesTilt.window_ns`: `0.9687 < n_s < 0.9689`); the spread moves it by under `1e-5`. Beside it: `k = 1/b` gives
+`0.9680`, `k = pi/b` `0.9685`, `k = 2 pi/b` `0.9689`, and W-ROOT, the window line R allows (`mu = 2 psi(6) = 3.412`),
+`0.9696` (`1.12` sigma).
+
+**Across the sky's scales** (W-SHARP): `n_s = 0.9681` at `0.2` per Mpc, `0.9688` at `0.05`, `0.9703` at `0.002`,
+`0.9715` at `1e-4`. Running `-2 / (N + mu)^2 = -4.9e-4` at the pivot, inside Planck's `-0.0045 +- 0.0067`.
+
+**The count it reads.** `N = ln K1 = 62.41` is the count of scales between the first frame's cell and the pivot,
+which the record gives from `k*/T` (today's temperature and the pivot) and the first frame's temperature per cell:
+`60.505 + 1.906`. It is, to within two, the pivot's wavelength in today's thermal wavelengths, a conserved entropy
+count.
+
+**The walker alone gives CHAIN.** A walker's nested outcomes `o_1 .. o_j` (inside or outside its tier-`i` block at
+the frame the cone closes over it, RIPPLES-2's P-READ on every scale of one block) are a classical chain: the
+tripling's balanced-ternary digits are unique, so no two strings interfere (RIPPLES-2, "The digits"). Two things carry
+memory from scale to scale, and both contract:
 - the position: `X_(i+1) = X_i / 3 + d_(i+1) / 3`, a contraction by `3` per tier;
 - the spin: the frame's channel with position traced out is diagonal on the Bloch vector, `(-1/2, -1/4, +1/4)` on
-  frame 0 and the same turned on frames 1 and 2; on the beat it is `1/32` on every axis **[arithmetic: the `18`
-  digit kernels of `U = A B C B A`, summed]**.
+  frame 0 and the same turned on frames 1 and 2; on the beat it is `1/32` on every axis (referee tests
+  `eighteen_kernels_rebuild_the_frame`, which rebuilds `frame_matrix` from the eighteen kernels, and
+  `the_frame_channel_contracts_by_half_and_the_beat_by_a_thirty_second`).
 
-So `cov(o_i, o_j)` falls at least as `2^-(j - i)`, the variance of the region's count of outcomes grows as
-`V_j = j q (1 + 2c) + O(1)`, and `p = 1`. The walker's own nested record is CHAIN: red, half the measured tilt,
-`4.5` sigma short. The factor `2` is the step from CHAIN to WHOLE.
+The outcomes are conditioned reads, not the traced-out evolution; conditioning on an earlier read and then forgetting
+it is a channel, and by data processing no read's dependence on an earlier scale exceeds the channel's contraction. So
+`cov(o_i, o_j)` falls at least as `2^-(j - i)`, the variance of the region's count of outcomes grows as
+`V_j = j q (1 + 2c) + O(1)`, and `p = 1`. The whole on the ladder is what makes the `j` shifts one record's.
 
-**WHOLE is holonomics read on the ladder.** The research lead ruled on 2026-12-13 that a record is written whole into
-its cell, at every scale (`FORCE_WHOLE.md`). Read on a tier-`j` block, one record written whole at every scale of its
-cell shifts the region's count of cells at each of the `j` scales it holds, so the block's shift is `j u` and its
-variance `j^2 u^2 p_j (1 - p_j)`: `p = 2`. The tilt is then the count of scales between the cell and the pivot,
-`62.41` e-folds of scale, which the record derives from `k*/T`, `h` and the cell's length: **`n_s = 1 - 2 / 62.41 =
-0.9680`.**
+**Credits.** The match in form is Mukhanov and Chibisov's spectrum of the `R^2` model, `Delta^2` growing as the square
+of the logarithm (JETP Lett. 33, 532 (1981)), a CONVERGENT FINDING; Starobinsky's `R^2` model (Phys. Lett. B 91, 99
+(1980)) is the model it is computed in. The class `n_s - 1 = -2/N` is Mukhanov's `alpha = 2` with `N + 1`
+("Quantum cosmological perturbations: predictions and observations", arXiv:1303.3925) and Roest's large-`N`
+universality class ("Universality classes of inflation", arXiv:1309.1285). The nearest relatives in kind, a tilt with
+no inflation: holographic cosmology (McFadden and Skenderis, arXiv:0907.5542; Afshordi, Coriano, Delle Rose, Gould and
+Skenderis, arXiv:1607.04878), whose tilt is logarithmic in the scale in another form, and Magueijo, Smolin and Contaldi
+(astro-ph/0611695), near scale invariance from a thermal holographic phase. Here `N` is the e-folds of scale from the
+cell to the pivot, with no inflation.
 
-CONVERGENT in form with the large-`N` universality class of inflation, `n_s = 1 - 2/N` and running `-2/N^2` with
-`Delta^2 proportional to N^2` (Starobinsky, Phys. Lett. B 91, 99 (1980); Mukhanov, "Quantum cosmological
-perturbations: predictions and observations", arXiv:1303.3925; Roest, "Universality classes of inflation",
-arXiv:1309.1285; abstracts read). There `N` is the e-folds from horizon exit to the end of inflation, about 55; here it
-is the e-folds of scale from the cell to the pivot, `62.41`, with no inflation. `PRIOR_ART.md` holds no entry on
-either; the credits go in with the note.
+**What separates it from a smooth universe.** The large-`N` tilt with no primordial tensors, a test LiteBIRD and
+CMB-S4 read: the Starobinsky class gives `n_s = 0.9600` to `0.9667` and `r = 12/N^2 = 0.0048` to `0.0033` at `N = 50`
+to `60`; the rule gives `0.9688` and `r` below `1e-6` (the first frame's own `4.8e-73`, and the tensors any scalar
+ladder of amplitude `A_s` sources at second order, of order `A_s^2`).
 
-**The count near 57.** The record's derived counts near 57 to 63: the pivot's tier `56.809` and `ln K1 = 62.411`
-(both from `k*/T`, `h`, `a`); the doubling history's `91` frames is the next. The measured tilt asks
-`2 / 0.0351 = 56.98`, within `0.3 %` of the pivot's tier. No rule on the record gives `1 - n_s = 2 / j*` in tiers:
-per-tier variance `j^p` gives `p / (j ln 3)`, which is `2 / j` only at `p = 2 ln 3 = 2.197`. The number is printed
-here; the rule that reads it is WHOLE's `2 / ln K1`.
+### 2c. Gaussianity: one-point cumulants, and no skewness under the whole
 
-### 2c. Near-Gaussianity: one outcome per block is excluded; a block carries at least 350 reads
+The ladder of RIPPLES-2 lays one two-outcome read per block per tier (P-GRID, P-READ). Under the whole on the ladder a
+tier-`j` block's step is `j u (o - p)`; at the pivot's scale the tiers from the pivot to today's horizon carry the field,
+`j` from `56.8` to `62.8` (`5.96` tiers); finer tiers average over many blocks. With `j*^2 u^2 q = A_s ln 3`, the
+one-point cumulants over those six tiers are **[arithmetic]**: at RIPPLES-2's raw `p_5 = 0.548675`, `S_3 = -651` and
+`S_4 = -2.2e7`; at `p = 1/2`, `S_3 = 0` and `S_4 = -2.2e7`. Magnitudes only: the sign of `u`, whether "not inside"
+raises or lowers the curvature, is a staked read.
 
-The ladder of RIPPLES-2 lays one two-outcome read per block per tier (P-GRID, P-READ). Its field at a point is a sum
-over tiers of independent Bernoulli outcomes, each of variance `u^2 q`, `q = p (1 - p)`, third cumulant
-`u^3 q (1 - 2p)` and fourth `u^4 q (1 - 6q)`. At the pivot's scale the tiers from the pivot to today's horizon
-carry the field, `J = ln(0.05 x 14000) / ln 3 = 5.96` tiers; finer tiers average over many blocks and are Gaussian.
-With `u^2 q = A_s ln 3` per tier (RIPPLES-1, RIPPLES-2):
+The tiers are independent, so a tier's bispectrum sits where all three wavenumbers are near `1/b_j`: no squeezed
+coupling, an equilateral-like shape. Carried over as an order of magnitude through `S_3 = (18/5) f_NL`, `p_5` reads as
+`|f_NL| ~ 181` against Planck's `f_NL^equil = -26 +- 47`, about `3.3` sigma at one-point level.
 
-`S_3 = <zeta^3> / <zeta^2>^2 = (1 - 2p) / (J sqrt(q) sqrt(A_s ln 3))`, `S_4 = (1 - 6q) / (J^2 u^2 q^2)`.
-
-| `p_infinity` | `S_3` | `S_4` |
-|---|---|---|
-| `1/6` (the forced floor) | `+6.2e3` | `+1.5e7` |
-| `0.548675` (RIPPLES-2's raw `p_5`) | `-683` | `-2.4e7` |
-| `1/2` | `0` | `-2.4e7` |
-| `7/8` (the forced ceiling) | `-7.9e3` | `+3.8e7` |
-
-**[arithmetic]** Against the local templates (`S_3 = (18/5) f_NL`, `S_4 = (216/25) g_NL` at leading order; the
-window changes these by factors of order one), `p_5` is `f_NL ~ -190`, `37` sigma from Planck's `-0.9 +- 5.1`, and at
-`p = 1/2` the kurtosis alone is `g_NL ~ -2.8e6`, `43` sigma from `(-5.8 +- 6.5)e4`. Every `p` in the forced range
-`[1/6, 7/8]` is excluded. **A ladder of one read per block is far from Gaussian, and the sky excludes it.**
-
-With `M` independent reads per block at the pivot's tiers, `S_3` falls as `1/sqrt(M)` and `S_4` as `1/M`. Planck's
-`f_NL` at two sigma asks **`M >= 346`** at `p_5`, and its `g_NL` at two sigma asks `M >= 22` at `p_5` and `M >= 34` at
-`p = 7/8` **[arithmetic]**.
-So near-Gaussianity is itself a count the first frame owes: each pivot block carries at least `346` independent reads,
-and the per-read shift is `u / sqrt(M)`.
+**Under the whole there is no skewness.** One bit written whole has weights a half each (`ReadWidth.weights_half`), so
+`p = 1/2`, `q = 1/4`, and the third cumulant of every tier's step is zero (`RipplesTilt.no_skew`). The fourth cumulant,
+`S_4 = -2.2e7`, is the trispectrum's, a read owed against Planck's non-local trispectrum bounds.
 
 ### 2d. The wall and the heavy spectrum
 
@@ -186,33 +207,25 @@ line I's zero uses.
 | the bath's scalar power | arithmetic: `2.5e-83`, `+3` | section 1 |
 | counting noise at the first frame | arithmetic: `1.6e-55` (area), `1.2e-82` (volume), blue | 2a |
 | counting noise frame by frame | arithmetic: P-CLOCK's law times `0.2583`, `+0.0320` | 2a |
-| the tilt of each rule | arithmetic: `0`, `+0.0320`, `-0.0160`, `-0.0320` | 2b |
-| which rule the walker's own nested reads give | arithmetic: CHAIN, by the contractions `1/3` per tier and `1/2` per frame (`1/32` per beat) | 2b |
-| near-Gaussianity of a one-read ladder | arithmetic: excluded, `M >= 346` | 2c |
+| the tilt of each rule | arithmetic and Lean: `0`, `+0.0320`, `-0.0160`, `-0.0320`; the whole on the ladder `0.9688` under W-SHARP | 2b |
+| which rule the walker's own nested reads give | arithmetic, with the referee: CHAIN, by the contractions `1/3` per tier and `1/2` per frame (`1/32` per beat) | 2b |
+| the one-point cumulants | arithmetic: `S_3 = 0` under the whole, `S_4 = -2.2e7` | 2c |
 | `p_infinity`, the flat ladder's fall, the ripple | runs already staked: RIPPLES-2 line L and RIPPLES-3 on lanes D and D-W | the reads log |
 
-No question this survey raises waits on a kernel read: each is a closed form on the record's numbers, and the one
-read of the walk it uses (the spin channel's contraction) is a product of eighteen `2 x 2` kernels. The runs that
-remain are the ones the record already stakes: `p_infinity` on lane D (which sets `u` and the sign of `S_3`), and
-RIPPLES-3's doubling ladder on lane D-W. So this survey ends in a note, `conformance/omega/FIRST_RIPPLES_NOTE.md`,
-and no new stake.
+Three runs are opened, each named once in the note's "Owes": the ladder's bispectrum and trispectrum on line L's
+carrier, shape-resolved, with the sign of `u` staked; the whole on the ladder on the walk itself, a closed group in
+each block; `M` reads per block, as an amendment to P-GRID or a new line. RIPPLES-2 stays frozen and reads `p_j` as
+staked.
 
 ## 4. The verdict
 
-**The shortest road.** The ripples are not the first frame's bath (`2.5e-83`, blue) and not its count of words
-(`1.6e-55`, blue). They are the ladder of closed views read whole: under holonomics, one record written whole at every
-scale of its cell, the tilt is the count of scales from the cell to the pivot, **`n_s = 1 - 2 / 62.41 = 0.9680`**
-(`0.73` sigma), with running `-5.1e-4`, adiabatic (`S_B = 0`), and `r = 4.8e-73`. The walker's own reads, kept
-scale by scale, give half that tilt (`0.9840`, `4.5` sigma), and every clock or count written frame by frame gives it
-blue (`1.0320`).
+**The tilt is derived.** The ripples are not the first frame's bath (`2.5e-83`, blue) and not its count of words
+(`1.6e-55`, blue). They are the ladder of closed views read whole: under the whole on the ladder, the tilt is set by
+the count of scales between the first frame's cell and the pivot, `ln K1 = 62.41`, which the record gives from `k*/T`
+(today's temperature and the pivot) and the first frame's temperature per cell. With W-SHARP's window, **`n_s =
+0.9688`** (`0.92` sigma), running `-4.9e-4`, no skewness, adiabatic (`S_B = 0`), and `r` below `1e-6`. The walker's own
+reads, kept scale by scale, give half that tilt (`0.9840`, `4.5` sigma), and every clock or count written frame by
+frame gives it blue (`1.0320`).
 
-**What it reads.** The size and the Gaussianity reduce to one product at the pivot:
-`M u^2 = A_s ln 3 / (q j*^2) = 2.89e-12` (at `p_5`, `j* = 56.81`), with `M >= 346` reads per block; per read, a shift
-of at most `u = 9.1e-8` e-folds **[arithmetic]**.
-
-**What it leaves owed, as the row's gap.** Two things the walk has to give, one principle: (i) that holonomics writes a
-tier's record whole at each scale of its cell, read on the ladder (WHOLE), which the walker's own nested reads do not
-give by themselves (they give CHAIN); (ii) the count of independent reads a pivot block carries and the shift each
-makes, `M u^2 = 2.89e-12` with `M >= 346`. Without a principle that gives (i) and (ii), no road on the record gives
-`A_s` and `n_s`; with WHOLE, `n_s` is derived from the cell's length and `A_s` is one number owed. Owed with them, as
-the record already holds: P-DELTA-N (the missing metric), P-SURVIVE, and the `L = 4` anisotropy bound.
+**The size is owed (campaign 117).** At `q = 1/4`, `M u^2 = A_s ln 3 / (q j*^2) = 2.86e-12`: the count of reads per
+pivot block and the shift each makes, from the whole and the record's counts.

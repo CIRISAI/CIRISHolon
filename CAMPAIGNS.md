@@ -723,6 +723,14 @@ The sources are opened in
   Mondragon, Tracas and Zoupanos. HALF-1's room: `|b_U| <= 0.111` in DR-bar over 6.70 e-folds, inside the scheme
   shift. Owed: the content above `M*` from the walk, the partner scale from the walk, the walk's matching
   constant to the scheme.
+  The content counted (2026-12-14, `conformance/unify/CARRY_CONTENT_NOTE.md`, arithmetic in
+  `carry_content/carry_content.mjs`): of 4,320 contents built from the record's pieces, 90 have `b_U = 0`; the
+  finiteness rows leave 12, each with a net of 0 or 2 families, as Kapetanakis, Mondragon and Zoupanos state for
+  their SO(10) proposal. No three-family content of the record's pieces is one-loop finite, so the carry is not a
+  four-dimensional identity with those pieces. In the wall picture TRIPLET-C1's survivors have `1 / alpha(M_s)` of
+  `26.77` to `28.16` (`26.34` at `x -> 1`) against `8 pi`; which coupling the whole fixes there is undecided on
+  the record. Owed: CARRY-WALL-1 (staked on `unify/carry-content`: `8 pi` imposed at the cutoff, `alpha_s(M_Z)`
+  read), or content outside the record's pieces.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

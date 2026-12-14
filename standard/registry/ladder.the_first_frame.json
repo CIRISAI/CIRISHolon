@@ -15,7 +15,7 @@
   },
   "below": [
     {
-      "id": "ladder.one_cell",
+      "id": "ladder.one_read_shared",
       "relation": "context"
     }
   ],

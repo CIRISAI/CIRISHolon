@@ -47,8 +47,8 @@ pub const READ_U: f64 = 0.5;
 /// The copy the read sits on.
 pub const READ_COPY: i32 = 0;
 /// The zoom when the whole span is shown (at the rung's coarse edge) and when closest.
-pub const Z_WIDE: f64 = -20.22;
-pub const Z_CLOSE: f64 = -20.86;
+pub const Z_WIDE: f64 = -36.22;
+pub const Z_CLOSE: f64 = -36.86;
 /// The poses: across the line through the three directions, and face-on to a layer once the three
 /// are together.
 pub const POSE_3D: (f64, f64) = (-std::f64::consts::FRAC_PI_4, 0.45);

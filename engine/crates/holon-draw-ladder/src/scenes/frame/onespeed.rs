@@ -30,13 +30,14 @@ use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile};
 
 pub const SCENE: u8 = 17;
-/// The scene's span, from what mass is (scene 4, `-21.6 .. -21.25`) to the three copies (scene 14).
-pub const ONESPEED_LO: f64 = -21.25;
-pub const ONESPEED_HI: f64 = -20.9;
+/// The scene's span, in the cell's own band: from the mesh's opening (scenes 1, 3 and 4) to the three
+/// copies (scene 14).
+pub const ONESPEED_LO: f64 = -37.25;
+pub const ONESPEED_HI: f64 = -36.9;
 /// One unit is one radian of wave number; at the home a face cell (`2 pi / 60`) is 12.3 device
 /// pixels and the face 738 across (SPEC_LANDSCAPE section 11).
-pub const ONESPEED_UNIT: i32 = -19;
-pub const ONESPEED_HOME: f64 = -20.95;
+pub const ONESPEED_UNIT: i32 = -35;
+pub const ONESPEED_HOME: f64 = -36.95;
 /// The three-quarter view from above.
 pub const POSE: (f64, f64) = (-std::f64::consts::FRAC_PI_2, 1.0);
 /// The STYLE the scene sets (SPEC_LANDSCAPE section 8): a low land, so the pits and the ridges read

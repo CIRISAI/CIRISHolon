@@ -43,7 +43,6 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("tenth", "plain_number: 'about seven tenths' (a share under one)"),
     ("billion", "plain_number: 'about three billion'"),
     ("trillion", "plain_number: 'about two trillion'"),
-    ("fade", "FRAME.md scene 3: 'What lies across it fades a little, every read'"),
     ("mass", "FRAME.md scene 4: 'That is what mass is'"),
     ("halves", "FRAME.md scene 5: 'the two halves'"),
     ("nature", "FRAME.md scene 6: 'nature's forces'"),

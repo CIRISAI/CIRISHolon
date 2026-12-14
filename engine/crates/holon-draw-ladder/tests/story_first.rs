@@ -187,7 +187,9 @@ fn marks_are_pure() {
 fn the_journey_runs_on_its_frames() {
     let l = Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false });
     let told: Vec<u8> = (0..l.story_len()).map(|i| l.story_home(i).0).collect();
-    assert_eq!(told[..4], [1, 13, 16, 2]);
+    // the opening on the mesh and the land, then the first frame and its shake told last
+    assert_eq!(told[..4], [1, 3, 4, 17]);
+    assert_eq!(told[told.len() - 2..], [13, 16]);
     let i = told.iter().position(|&n| n == 13).unwrap();
     let hold = l.story_hold(i);
     assert!((hold - story::reading_hold(13)).abs() < 1e-12 && hold <= 18.0, "hold {hold}");

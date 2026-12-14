@@ -38,7 +38,7 @@ fn lines_over_the_hold(l: &mut Ladder, i: usize) -> Vec<String> {
 
 /// The scenes whose rung says what it is doing from its own live state (`Scene::action_line`).
 /// The rungs of scenes 9 and 10 give the count of cells across the view until their scenes say more.
-const LIVE: [u8; 4] = [1, 2, 11, 12];
+const LIVE: [u8; 3] = [2, 11, 12];
 
 #[test]
 fn every_told_scene_has_a_live_line_and_it_changes_across_the_hold() {
@@ -67,13 +67,14 @@ fn every_told_scene_has_a_live_line_and_it_changes_across_the_hold() {
 fn the_live_lines_say_what_the_engine_computed() {
     let mut l = standard();
     let at = |l: &Ladder, n: u8| (0..l.story_len()).find(|&i| l.story_home(i).0 == n).unwrap();
-    // scene 1: the frame the walk is on, and light one cell per frame
+    // scene 1: the frame the walk is on, its beat, and the front one cell per frame, from the kernel's reach
     let i = at(&l, 1);
     let lines = lines_over_the_hold(&mut l, i);
     for s in &lines {
         let nums: Vec<u64> = s.split(|c: char| !c.is_ascii_digit()).filter(|x| !x.is_empty()).map(|x| x.parse().unwrap()).collect();
-        assert!(s.starts_with("Frame ") && nums.len() == 2 && nums[0] == nums[1], "{s}");
+        assert!(s.starts_with("frame ") && nums.len() == 3 && nums[0] == nums[2] && nums[1] == nums[0].div_ceil(3), "{s}");
     }
+    assert!(lines.iter().any(|s| s.starts_with("frame 9 ")), "{lines:?}");
     // scene 11: the age climbs, the share written climbs, it says now at 13.8 billion years
     let i = at(&l, 11);
     let lines = lines_over_the_hold(&mut l, i);

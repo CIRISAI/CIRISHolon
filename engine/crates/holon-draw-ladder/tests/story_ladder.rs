@@ -31,7 +31,7 @@ fn the_ladder_now_reaches_down_to_one_planck_cell() {
     assert_eq!(Z_MIN, -38.0);
     let l = standard();
     assert_eq!(l.rungs[0].z_lo, Z_MIN);
-    assert_eq!(l.rungs[0].name, "one cell, one frame");
+    assert_eq!(l.rungs[0].name, "the walk on the mesh");
     assert_eq!(l.rungs.last().unwrap().z_hi, Z_MAX);
     // at the bottom of the range a view a thousand pixels across is less than one cell (at the cell's own length)
     let across = holon_closure::cell_length::in_cells(frame::cells(10f64.powf(Z_MIN) * 1000.0).unwrap());
@@ -114,14 +114,19 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         }
         seen.push(n);
     }
-    // the order told: one cell (1), the first frame (13), the first frame's shake (16), the gap (2), what a read does (3), what
-    // mass is (4), why light keeps one speed (17), three copies (14), one read shared (15), something not nothing (5), the
-    // three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the
-    // smallest and the biggest (12)
-    assert_eq!(seen, [1, 13, 16, 2, 3, 4, 17, 14, 15, 5, 6, 9, 10, 11, 12]);
-    // and the zoom's order is the order told: each scene's home lies above the last one's
+    // the order told: the opening on the mesh and the land (space and time 1, what a read does 3, what
+    // mass is 4, why light keeps one speed 17, three copies 14, one read shared 15), the gap (2),
+    // something not nothing (5), the three-phase beat (6), atoms and molecules (9), the tiers between
+    // (10), the record (11), the smallest and the biggest (12), and last the first frame (13) and its
+    // shake (16)
+    assert_eq!(seen, [1, 3, 4, 17, 14, 15, 2, 5, 6, 9, 10, 11, 12, 13, 16]);
+    // and the zoom's order is the order told, but for exactly one step: the jump back down to the
+    // cell after scene 12, to the first frame (ruled 2026-12-14)
     let homes: Vec<f64> = (0..l.story_len()).map(|i| l.story_home(i).1).collect();
-    assert!(homes.windows(2).all(|w| w[0] < w[1]), "homes out of the told order: {homes:?}");
+    let down: Vec<usize> = (1..homes.len()).filter(|&k| homes[k] <= homes[k - 1]).collect();
+    let jump = seen.iter().position(|&n| n == 13).unwrap();
+    assert_eq!(down, vec![jump], "homes out of the told order but at the closing jump: {homes:?}");
+    assert!(homes[jump..].windows(2).all(|w| w[0] < w[1]) && homes[jump] < homes[0] + 4.0, "the jump lands back at the cell: {homes:?}");
     for r in l.rungs.clone() {
         let z = 0.5 * (r.z_lo + r.z_hi);
         let got = l.readouts(z, 1000.0);

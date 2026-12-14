@@ -1,0 +1,147 @@
+;; g0_dl2walk.wat -- SPEC_S1X amendment 8, amendment 4: lane W2, DL2-WASH-1's walk, on pages of its own (1784 to 2175).
+;; TS's kind-0 walk ($ts_walk_y, e0_two_sector.wat) line for line, with the travel $dl_travel: TS's $ts_travel for A and X, the
+;; stake's perp line for B and its second factor on X; the read is TS's $ts_read unchanged; exp is S4's $a_exp. The referee is
+;; holon-kernel-ref's walkw_dl2 in kernel mode. No fused multiply-add, no SIMD, no imports.
+;;
+;; Region (offsets from $HEADW2): header 0x0 (i32 m 0, refusals 4; f64 decays 8); TS's slot form at 0x100 (m @0, kind 12, washout 16,
+;; read 20, p 32, kappa 40, decays 56, s2 64, c2 72); OUT0 0x200 (the lepton, ER), OUT1 0x280 (the antilepton, RE); the start
+;; states at 0x400 (lepton A, B, X; antilepton A, B, X); tables at 0x10000: OM_P +0, SV +0x600000, H +0xC00000, OM_PERP +0x1200000.
+
+(global $HEADW2 i32 (i32.const 0x6F80000))
+(global $D_MAXM i32 (i32.const 786432))
+
+(func $dl_tab (param $i i32) (result i32)
+  (i32.add (i32.add (global.get $HEADW2) (i32.const 0x10000)) (i32.mul (local.get $i) (i32.const 0x600000))))
+
+;; the travel of one frame: A = (0.5 + ((A - 0.5) exp(-om))) + sv; B = B + ((B - 0.5) (exp(-omq) - 1)); X = (X exp(-0.5 om)) exp(-0.5 omq)
+(func $dl_travel (param $y0 f64) (param $y1 f64) (param $y2 f64) (param $om f64) (param $sv f64) (param $omq f64) (result f64 f64 f64)
+  (f64.add (f64.add (f64.const 0.5) (f64.mul (f64.sub (local.get $y0) (f64.const 0.5)) (call $a_exp (f64.neg (local.get $om))))) (local.get $sv))
+  (f64.add (local.get $y1) (f64.mul (f64.sub (local.get $y1) (f64.const 0.5)) (f64.sub (call $a_exp (f64.neg (local.get $omq))) (f64.const 1.0))))
+  (f64.mul (f64.mul (local.get $y2) (call $a_exp (f64.mul (f64.const -0.5) (local.get $om)))) (call $a_exp (f64.mul (f64.const -0.5) (local.get $omq)))))
+
+;; one sector at order 2 (ER) or 1 (RE), from the start state at $st, into OUT record $o; 1 on an internal refusal
+(func $dl_walk (param $order i32) (param $o i32) (param $st i32) (result i32)
+  (local $slot i32) (local $m i32) (local $k i32) (local $y0 f64) (local $y1 f64) (local $y2 f64) (local $om f64) (local $sv f64)
+  (local $omq f64) (local $w f64) (local $src f64) (local $rdt f64) (local $inj f64) (local $d f64) (local $i f64) (local $s i32)
+  (local $washout i32) (local $read i32) (local $tom i32) (local $tsv i32) (local $th i32) (local $toq i32)
+  (local.set $slot (i32.add (global.get $HEADW2) (i32.const 0x100)))
+  (local.set $m (i32.load offset=0 (local.get $slot)))
+  (local.set $washout (i32.load offset=16 (local.get $slot)))
+  (local.set $read (i32.load offset=20 (local.get $slot)))
+  (local.set $tom (call $dl_tab (i32.const 0)))
+  (local.set $tsv (call $dl_tab (i32.const 1)))
+  (local.set $th (call $dl_tab (i32.const 2)))
+  (local.set $toq (call $dl_tab (i32.const 3)))
+  (local.set $y0 (f64.load offset=0 (local.get $st)))
+  (local.set $y1 (f64.load offset=8 (local.get $st)))
+  (local.set $y2 (f64.load offset=16 (local.get $st)))
+  (local.set $src (f64.const 0.0))
+  (local.set $rdt (f64.const 0.0))
+  (local.set $inj (f64.const 0.0))
+  (block $done (loop $frames
+    (br_if $done (i32.ge_u (local.get $k) (local.get $m)))
+    (local.set $om (select (call $ts_tab (local.get $tom) (local.get $k)) (f64.const 0.0) (local.get $washout)))
+    (local.set $sv (call $ts_tab (local.get $tsv) (local.get $k)))
+    (local.set $omq (select (call $ts_tab (local.get $toq) (local.get $k)) (f64.const 0.0) (local.get $washout)))
+    (if (i32.ne (local.get $order) (i32.const 1))
+      (then
+        (call $dl_travel (local.get $y0) (local.get $y1) (local.get $y2) (local.get $om) (local.get $sv) (local.get $omq))
+        (local.set $y2) (local.set $y1) (local.set $y0)
+        (local.set $src (f64.add (local.get $src) (local.get $sv)))
+        (local.set $inj (f64.add (local.get $inj) (local.get $sv)))))
+    (if (local.get $read)
+      (then
+        (local.set $w (call $ts_tab (local.get $th) (local.get $k)))
+        (call $ts_read (local.get $slot) (local.get $y0) (local.get $y1) (local.get $y2) (local.get $w))
+        (local.set $s) (local.set $i) (local.set $d) (local.set $y2) (local.set $y1) (local.set $y0)
+        (if (local.get $s) (then (return (i32.const 1))))
+        (local.set $rdt (f64.add (local.get $rdt) (local.get $d)))
+        (local.set $inj (f64.add (local.get $inj) (local.get $i)))))
+    (if (i32.eq (local.get $order) (i32.const 1))
+      (then
+        (call $dl_travel (local.get $y0) (local.get $y1) (local.get $y2) (local.get $om) (local.get $sv) (local.get $omq))
+        (local.set $y2) (local.set $y1) (local.set $y0)
+        (local.set $src (f64.add (local.get $src) (local.get $sv)))
+        (local.set $inj (f64.add (local.get $inj) (local.get $sv)))))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br $frames)))
+  (drop (call $ts_out_y (local.get $o) (local.get $y0) (local.get $y1) (local.get $y2)))
+  (f64.store offset=72 (local.get $o) (local.get $src))
+  (f64.store offset=80 (local.get $o) (local.get $rdt))
+  (f64.store offset=88 (local.get $o) (local.get $inj))
+  (i32.const 0))
+
+(func $dl_refuse_f (result f64)
+  (i32.store offset=4 (global.get $HEADW2) (i32.add (i32.load offset=4 (global.get $HEADW2)) (i32.const 1)))
+  (f64.const -inf))
+
+(func (export "dl_init")
+  (local $st i32)
+  (local.set $st (i32.add (global.get $HEADW2) (i32.const 0x400)))
+  (f64.store offset=0 (local.get $st) (f64.const 0.5)) (f64.store offset=8 (local.get $st) (f64.const 0.5)) (f64.store offset=16 (local.get $st) (f64.const 0.0))
+  (f64.store offset=24 (local.get $st) (f64.const 0.5)) (f64.store offset=32 (local.get $st) (f64.const 0.5)) (f64.store offset=40 (local.get $st) (f64.const 0.0))
+  (i32.store offset=0 (global.get $HEADW2) (i32.const 0))
+  (i32.store offset=4 (global.get $HEADW2) (i32.const 0)))
+
+(func (export "dl_base") (param $i i32) (result i32)
+  (if (result i32) (i32.lt_u (local.get $i) (i32.const 4)) (then (call $dl_tab (local.get $i))) (else (global.get $HEADW2))))
+
+(func (export "dl_start") (param $s i32) (param $a f64) (param $b f64) (param $x f64)
+  (local $p i32)
+  (local.set $p (i32.add (i32.add (global.get $HEADW2) (i32.const 0x400)) (i32.mul (i32.and (local.get $s) (i32.const 1)) (i32.const 24))))
+  (f64.store offset=0 (local.get $p) (local.get $a)) (f64.store offset=8 (local.get $p) (local.get $b)) (f64.store offset=16 (local.get $p) (local.get $x)))
+
+;; the tables' entries checked as sxw_frames checks them: OM_P, H, OM_PERP in [0, 1e300], SV finite with |SV| <= 1e300
+(func (export "dl_frames") (param $m i32) (param $decays f64) (result i32)
+  (local $k i32) (local $o f64) (local $s f64) (local $w f64) (local $q f64)
+  (if (i32.or (i32.lt_s (local.get $m) (i32.const 1)) (i32.gt_s (local.get $m) (global.get $D_MAXM)))
+    (then (drop (call $dl_refuse_f)) (return (i32.const 0))))
+  (if (i32.eqz (i32.and (f64.gt (local.get $decays) (f64.const 0.0)) (f64.lt (local.get $decays) (f64.const inf))))
+    (then (drop (call $dl_refuse_f)) (return (i32.const 0))))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $k) (local.get $m)))
+    (local.set $o (call $ts_tab (call $dl_tab (i32.const 0)) (local.get $k)))
+    (local.set $s (call $ts_tab (call $dl_tab (i32.const 1)) (local.get $k)))
+    (local.set $w (call $ts_tab (call $dl_tab (i32.const 2)) (local.get $k)))
+    (local.set $q (call $ts_tab (call $dl_tab (i32.const 3)) (local.get $k)))
+    (if (i32.eqz (i32.and (i32.and (i32.and (f64.ge (local.get $o) (f64.const 0.0)) (f64.le (local.get $o) (f64.const 1e300)))
+                                   (i32.and (f64.ge (local.get $w) (f64.const 0.0)) (f64.le (local.get $w) (f64.const 1e300))))
+                          (i32.and (i32.and (f64.ge (local.get $q) (f64.const 0.0)) (f64.le (local.get $q) (f64.const 1e300)))
+                                   (f64.le (f64.abs (local.get $s)) (f64.const 1e300)))))
+      (then (drop (call $dl_refuse_f)) (return (i32.const 0))))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br $l)))
+  (i32.store offset=0 (global.get $HEADW2) (local.get $m))
+  (f64.store offset=8 (global.get $HEADW2) (local.get $decays))
+  (i32.const 1))
+
+;; both sectors: the lepton at order 2 into OUT0, the antilepton at order 1 into OUT1; (excess0 - excess1) / decays
+(func (export "dl_net") (param $p f64) (param $kappa f64) (param $read i32) (result f64)
+  (local $slot i32) (local $net f64)
+  (if (i32.eqz (i32.load offset=0 (global.get $HEADW2))) (then (return (call $dl_refuse_f))))
+  (if (i32.eqz (i32.and (i32.and (f64.ge (local.get $p) (f64.const 0.0)) (f64.le (local.get $p) (f64.const 1.0)))
+                        (i32.and (f64.ge (local.get $kappa) (f64.const 0.0)) (f64.le (local.get $kappa) (f64.const 1e300)))))
+    (then (return (call $dl_refuse_f))))
+  (local.set $slot (i32.add (global.get $HEADW2) (i32.const 0x100)))
+  (i32.store offset=0 (local.get $slot) (i32.load offset=0 (global.get $HEADW2)))
+  (i32.store offset=12 (local.get $slot) (i32.const 0))
+  (i32.store offset=16 (local.get $slot) (i32.const 1))
+  (i32.store offset=20 (local.get $slot) (local.get $read))
+  (f64.store offset=32 (local.get $slot) (local.get $p))
+  (f64.store offset=40 (local.get $slot) (local.get $kappa))
+  (f64.store offset=56 (local.get $slot) (f64.load offset=8 (global.get $HEADW2)))
+  (f64.store offset=64 (local.get $slot) (f64.mul (f64.const 2.0) (f64.sqrt (f64.mul (local.get $p) (f64.sub (f64.const 1.0) (local.get $p))))))
+  (f64.store offset=72 (local.get $slot) (f64.sub (f64.mul (f64.const 2.0) (local.get $p)) (f64.const 1.0)))
+  (if (call $dl_walk (i32.const 2) (i32.add (global.get $HEADW2) (i32.const 0x200)) (i32.add (global.get $HEADW2) (i32.const 0x400)))
+    (then (return (call $dl_refuse_f))))
+  (if (call $dl_walk (i32.const 1) (i32.add (global.get $HEADW2) (i32.const 0x280)) (i32.add (global.get $HEADW2) (i32.const 0x418)))
+    (then (return (call $dl_refuse_f))))
+  (local.set $net (f64.div (f64.sub (f64.load offset=0x240 (global.get $HEADW2)) (f64.load offset=0x2C0 (global.get $HEADW2)))
+                           (f64.load offset=8 (global.get $HEADW2))))
+  (local.get $net))
+
+(func (export "dl_exp") (param $x f64) (result f64)
+  (call $a_exp (local.get $x)))
+
+(func (export "dl_refusals") (result i32)
+  (i32.load offset=4 (global.get $HEADW2)))

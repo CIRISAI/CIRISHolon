@@ -129,6 +129,18 @@ if (cmd === 'forecast') {
   for (const k of ['u', 'f']) console.log(`FORECAST ${reftag} (unread, the referee's phases) ${k === 'u' ? 'unfolded' : 'folded'} of the 378: ${out[k].n.length} move, n median ${out[k].n.length ? med(out[k].n) : 'NaN'} frames, c median ${out[k].c.length ? med(out[k].c).toExponential(3) : 'NaN'}`);
   process.exit(0);
 }
+if (cmd === 'leak') {
+  // amendment 3, beside: the read's leak on the unsplit modes, w_1 + w_2 at the move frame n (beat n / 3), and its largest to T
+  const [ta, reftag, nf] = rest;
+  const A = table(ta), r = refs(reftag);
+  const tag = [...A.keys()][0].split('|')[0];
+  const beat = Math.round(Number(nf) / 3);
+  const at = [], big = [];
+  for (const [mi, x] of r) { if (x.split) continue; const w1 = series(A, tag, mi, 0, 1), w2 = series(A, tag, mi, 0, 2); at.push(w1[beat - 1] + w2[beat - 1]); big.push(Math.max(...w1.map((v, t) => v + w2[t]))); }
+  const med = (v) => { const s = [...v].sort((a, b) => a - b); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  console.log(`LEAK ${ta} (the read, unsplit modes, beside): at the move frame ${nf} (beat ${beat}) median ${med(at).toExponential(3)}, largest ${Math.max(...at).toExponential(3)}; largest to T ${Math.max(...big).toExponential(3)}; the ripples' bound 5.96e-3`);
+  process.exit(0);
+}
 if (cmd === 'bits') {
   const [tk, tr] = rest;
   const K = table(tk), R = table(tr);

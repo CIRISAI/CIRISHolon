@@ -1,0 +1,7 @@
+br3ref cw: tag Z0, eps 0.000000000e0, start B_0, 64 beats; 3888 requests, 0 modes skipped
+br3ref cw: tag PH, eps 0.000000000e0, start B_1, 64 beats; 3888 requests, 0 modes skipped
+br3ref cw: tag E1, eps 1.068496475e-2, start B_0, 64 beats; 3888 requests, 0 modes skipped
+br3ref cw: tag E2, eps 2.136992950e-2, start B_0, 64 beats; 3888 requests, 0 modes skipped
+br3ref cw: tag E3, eps 4.273985900e-2, start B_0, 64 beats; 3888 requests, 0 modes skipped
+br3ref cw: tag W1, eps 1.000000000e0, start B_0, 64 beats; 3240 requests, 216 modes skipped
+br3ref cw: tag WP, eps 1.001000000e0, start B_0, 64 beats; 3888 requests, 0 modes skipped

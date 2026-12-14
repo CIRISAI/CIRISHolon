@@ -1,0 +1,58 @@
+grace-sched: 141908-6bf4a8 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs Z0.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+grace-sched: 141929-af9bcd running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs PH.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+grace-sched: 141950-5d22ed running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs E1.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+grace-sched: 142011-92e8fd running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs E2.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+grace-sched: 142031-7384eb running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs E3.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+grace-sched: 142051-17c5b9 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs W1.req /home/emoore/CI
+mr1_run: 0 of 3240 records answered
+grace-sched: 142051-352e4c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs WP.req /home/emoore/CI
+mr1_run: 0 of 3888 records answered
+grace-sched: 142052-91faac done: rc 0, 3 s, need 0.02 GB (memory.peak 0.02, estimate 1.5)
+G-STILL Z0.tab against Z0.ref.tab (all, starts 0 and 0): 1296 modes, 0 over z_W = 6.82e-13; largest 0.000e+0 (): GREEN
+G-STILL (amendment 1) E1.tab (unsplit): 864 modes, 432 with w_1 + w_2 over z_W = 6.82e-13; largest 8.534e-5 (mode 1274, first beat over 1): RED
+G-STILL (amendment 1) E2.tab (unsplit): 864 modes, 432 with w_1 + w_2 over z_W = 6.82e-13; largest 3.451e-4 (mode 1236, first beat over 1): RED
+G-STILL (amendment 1) E3.tab (unsplit): 864 modes, 432 with w_1 + w_2 over z_W = 6.82e-13; largest 1.222e-3 (mode 276, first beat over 1): RED
+node:fs:448
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/home/emoore/CIRISHolon/.claude/data-pm1/W1.tab'
+    at readFileSync (node:fs:448:20)
+    at table (file:///home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/tools/pm1_host.mjs:22:22)
+    at file:///home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/tools/pm1_host.mjs:94:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/emoore/CIRISHolon/.claude/data-pm1/W1.tab'
+}
+
+Node.js v20.20.2
+node:fs:448
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/home/emoore/CIRISHolon/.claude/data-pm1/WP.tab'
+    at readFileSync (node:fs:448:20)
+    at table (file:///home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/tools/pm1_host.mjs:22:22)
+    at file:///home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/tools/pm1_host.mjs:94:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/emoore/CIRISHolon/.claude/data-pm1/WP.tab'
+}
+
+Node.js v20.20.2
+plant P-THREE CONVICTED
+G-STILL PH.tab against Z0.ref.tab (all, starts 1 and 0): 1296 modes, 1296 over z_W = 6.82e-13; largest 9.991e-1 (mode 825, first beat over 1): RED
+plant P-HAND CONVICTED

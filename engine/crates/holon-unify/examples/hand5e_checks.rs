@@ -3,7 +3,7 @@
 //! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
-use holon_unify::hand5e::{per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::hand5e::{half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
 use holon_unify::lorentz::{C, M2};
 use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
@@ -572,6 +572,91 @@ fn turn7() {
     }
 }
 
+/// HAND-7 review B1 and B4, on the matrices, off lambda = 1: the one-sided carrier (a travel and then a read) for both
+/// mirror choices: the turn, the corners' mass, the massless points off the origin, the smallest gap.
+fn onesided() {
+    use std::f64::consts::PI;
+    let pts = read_pts("points_gw8.txt");
+    let r2 = {
+        let mut r = M2::id().sc(C::new(0.5, 0.0));
+        for a in 0..3 {
+            r = r.add(M2::sigma(a).sc(C::new(0.0, -0.5)));
+        }
+        r
+    };
+    let mut r4 = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r4.m[i][j] = r2.m[i][j];
+            r4.m[2 + i][2 + j] = r2.m[i][j];
+        }
+    }
+    let t = |k: [f64; 3]| [k[1], k[2], k[0]];
+    let lams = [0.05, 0.1, 0.2, 0.25, 0.3, 0.37, 0.4, 0.5, 0.6, 0.7, 0.79, 0.8, 0.83, 0.86, 0.9, 0.95, 0.99];
+    for mk in [MirrorKind::SameSlot, MirrorKind::Reversed] {
+        println!("== mirror {:?}", mk);
+        // the turn: R W(Tk) R+ against S0 W S0^-1 and the other conjugators
+        for lam in [0.5, 0.83] {
+            let (mut a, mut b, mut c) = (0.0f64, 0.0f64, 0.0f64);
+            for v in pts.iter().take(300) {
+                let k = [v[0], v[1], v[2]];
+                let w = one_sided_w(lam, mk, k);
+                let lhs = r4.mul(&one_sided_w(lam, mk, t(k))).mul(&r4.adj());
+                let s0 = one_sided_slot(lam, mk, 0, k);
+                let s2 = one_sided_slot(lam, mk, 2, k);
+                a = a.max(lhs.sub(&s0.mul(&w).mul(&s0.adj())).maxnorm());
+                b = b.max(lhs.sub(&s2.adj().mul(&w).mul(&s2)).maxnorm());
+                // spectra alone: the sorted eigenphases
+                let ph = |m: &M4| { let mut x: Vec<f64> = holon_unify::hand5::bands4(m).lam.iter().map(|l| l.im.atan2(l.re)).collect(); x.sort_by(|p, q| p.partial_cmp(q).unwrap()); x };
+                let (p1, p2) = (ph(&lhs), ph(&w));
+                c = c.max((0..4).map(|i| (p1[i] - p2[i]).abs()).fold(0.0, f64::max));
+            }
+            println!("  turn, lambda = {}: R W(Tk) R+ = S0 W S0^-1 worst {:.3e}; = S2^-1 W S2 worst {:.3e}; eigenphases alone worst {:.3e} (300 points)", lam, a, b, c);
+        }
+        // the corners (+-pi/2)^3 and the 36 nodes, per strength: the smallest half-gap at the 35 nodes off the origin
+        let nodes = holon_unify::hand5::nodes();
+        for &lam in &lams {
+            let mut worst_node = (f64::INFINITY, [0.0; 3]);
+            for (k, _) in nodes.iter().skip(1) {
+                let g = half_gap4(&one_sided_w(lam, mk, *k));
+                if g < worst_node.0 { worst_node = (g, *k); }
+            }
+            // body diagonals (+-t,+-t,+-t) and a seeded draw of 4000 points with descent
+            let mut g = Lcg(0x7e57_0001 ^ (lam.to_bits()));
+            let mut best = (f64::INFINITY, [0.0; 3]);
+            let mut consider = |k: [f64; 3], best: &mut (f64, [f64; 3])| {
+                let r = (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]).sqrt();
+                if r < 0.15 { return; }
+                let h = half_gap4(&one_sided_w(lam, mk, k));
+                if h < best.0 { *best = (h, k); }
+            };
+            for sx in [1.0, -1.0] { for sy in [1.0, -1.0] { for sz in [1.0, -1.0] {
+                for i in 1..=600 { let tt = PI * i as f64 / 600.0; consider([sx * tt, sy * tt, sz * tt], &mut best); }
+            }}}
+            for _ in 0..4000 { let k = [g.s(PI), g.s(PI), g.s(PI)]; consider(k, &mut best); }
+            // descent from the best point
+            let mut k = best.1;
+            let mut h = best.0;
+            let mut step = 0.05;
+            for _ in 0..4000 {
+                let mut improved = false;
+                for a in 0..3 { for sg in [1.0, -1.0] {
+                    let mut kk = k; kk[a] += sg * step;
+                    let r = (kk[0] * kk[0] + kk[1] * kk[1] + kk[2] * kk[2]).sqrt();
+                    if r < 0.15 { continue; }
+                    let hh = half_gap4(&one_sided_w(lam, mk, kk));
+                    if hh < h { h = hh; k = kk; improved = true; }
+                }}
+                if !improved { step *= 0.5; if step < 1e-9 { break; } }
+            }
+            let corner = [PI / 2.0, PI / 2.0, PI / 2.0];
+            let gc = half_gap4(&one_sided_w(lam, mk, corner));
+            println!("  lambda = {:.2}: corner (pi/2)^3 half-gap {:.4e}; smallest at the 35 nodes {:.4e} at ({:+.3},{:+.3},{:+.3}); smallest off the origin (|k| > 0.15, diagonals + 4000 + descent) {:.4e} at ({:+.4},{:+.4},{:+.4})",
+                lam, gc, worst_node.0, worst_node.1[0], worst_node.1[1], worst_node.1[2], h, k[0], k[1], k[2]);
+        }
+    }
+}
+
 fn main() {
     let what = std::env::args().nth(1).unwrap_or_else(|| "all".into());
     let mut ok = true;
@@ -589,6 +674,9 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "onesided" {
+        onesided();
     }
     if what == "turn7" {
         turn7();

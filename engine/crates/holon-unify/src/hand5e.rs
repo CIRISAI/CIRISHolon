@@ -1018,3 +1018,56 @@ pub fn per_frame_factor(lam: f64, b: usize, k: [f64; 3]) -> M4 {
     }
     e.mul(&d).mul(&e)
 }
+
+// ---- HAND-7 review B1/B4: the one-sided frame (a travel and then a read) ---------------------------------------------------
+
+/// The mirror's choice for the one-sided carrier: `SameSlot` puts each frame's own adjoint `F_f^dagger` in its slot (the
+/// mirror block is `U(-k)`); `Reversed` puts HAND-5's `U^dagger` frame by frame (slot `t` holds `F_{3-t}^dagger`, the
+/// mirror's frames in reversed time), so thing and mirror are degenerate at `lambda = 0`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum MirrorKind {
+    SameSlot,
+    Reversed,
+}
+
+fn emb2(a: &M2, b: &M2) -> M4 {
+    let mut d = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            d.m[i][j] = a.m[i][j];
+            d.m[2 + i][2 + j] = b.m[i][j];
+        }
+    }
+    d
+}
+
+/// One slot of the one-sided carrier, time slot `t` (0 acts first): `mix(m_t) diag(F_thing, F_mirror)`, the read after the
+/// travel; `m_t = lambda G_t / 3` with `G_t` the thing frame's own five hops.
+pub fn one_sided_slot(lam: f64, mk: MirrorKind, t: usize, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let bl = frame_blocks(&list);
+    let (s0, e0) = bl[2 - t];
+    let fr = walk_matrix(&list[s0..e0], k);
+    let mb = match mk {
+        MirrorKind::SameSlot => 2 - t,
+        MirrorKind::Reversed => t,
+    };
+    let (ms, me) = bl[mb];
+    let fm = walk_matrix(&list[ms..me], k).adj();
+    let gt: f64 = list[s0..e0].iter().map(|s| 1.0 - (2.0 * s.alpha * k[s.axis]).cos()).sum();
+    crate::hand5::mix(lam / 3.0 * gt).mul(&emb2(&fr, &fm))
+}
+
+/// The one-sided carrier `W = S_2 S_1 S_0` (matrix order, slot 0 acts first).
+pub fn one_sided_w(lam: f64, mk: MirrorKind, k: [f64; 3]) -> M4 {
+    one_sided_slot(lam, mk, 2, k).mul(&one_sided_slot(lam, mk, 1, k)).mul(&one_sided_slot(lam, mk, 0, k))
+}
+
+/// The half-gap of a unitary 4 by 4: `min_n min(|phi_n|, pi - |phi_n|)` over its eigenphases.
+pub fn half_gap4(w: &M4) -> f64 {
+    let b = bands4(w);
+    b.lam.iter().map(|l| {
+        let p = l.im.atan2(l.re).abs();
+        p.min(PI - p)
+    }).fold(f64::INFINITY, f64::min)
+}

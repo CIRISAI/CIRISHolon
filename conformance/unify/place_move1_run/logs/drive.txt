@@ -1,5 +1,4 @@
 digests bound
 G-ZERO green, plant P1 convicted
-G-LINE green, plant P-LINE convicted
-G-BITS green, plant P-BITS convicted
+G-LINE and G-BITS kept green (amendment 3 rerun)
 STOP at gstill

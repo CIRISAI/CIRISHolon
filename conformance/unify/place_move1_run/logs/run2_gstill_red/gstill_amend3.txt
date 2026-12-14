@@ -1,0 +1,20 @@
+br3ref cw: tag H1, eps 1.068496475e-2, start B_0, 64 beats; 3888 requests, 0 modes skipped
+grace-sched: 161520-4ebb66 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs H1.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+br3ref cw: tag H2, eps 2.136992950e-2, start B_0, 64 beats; 3888 requests, 0 modes skipped
+grace-sched: 161539-62d7fa running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs H2.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+br3ref cw: tag H3, eps 4.273985900e-2, start B_0, 64 beats; 3888 requests, 0 modes skipped
+grace-sched: 161558-c45b87 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs H3.req /home/emoore/CI
+mr1_run: 3888 of 3888 records answered
+grace-sched: 161616-127235 done: rc 0, 3 s, need 0.02 GB (memory.peak 0.03, estimate 1.5)
+grace-sched: 161620-8cd029 done: rc 0, 3 s, need 0.02 GB (memory.peak 0.04, estimate 1.5)
+G-STILL Z0.tab against Z0.ref.tab (all, starts 0 and 0): 1296 modes, 0 over z_W = 6.82e-13; largest 0.000e+0 (): GREEN
+G-STILL (amendment 1) H1.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.270e-15 (mode 174, first beat over -1): GREEN
+G-STILL (amendment 1) H2.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.436e-15 (mode 676, first beat over -1): GREEN
+G-STILL (amendment 1) H3.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.256e-15 (mode 177, first beat over -1): GREEN
+G-STILL (amendment 1) W1.ref.tab (all): 1080 modes, 972 with w_1 + w_2 over z_W = 6.82e-13; largest 2.220e-1 (mode 1145, first beat over 1): RED
+G-STILL (amendment 1) WP.ref.tab (split): 432 modes, 432 with w_1 + w_2 over z_W = 6.82e-13; largest 7.731e-1 (mode 144, first beat over 1): RED
+plant P-THREE CONVICTED
+G-STILL PH.tab against Z0.ref.tab (all, starts 1 and 0): 1296 modes, 1296 over z_W = 6.82e-13; largest 9.991e-1 (mode 825, first beat over 1): RED
+plant P-HAND CONVICTED

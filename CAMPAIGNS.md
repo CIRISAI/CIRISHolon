@@ -948,6 +948,13 @@ The sources are opened in
   sign change: light and the electron have one price at `lambda* = 0.946455` (linear between `0.90` and `0.95`).
   Light's price climbs from `-0.058` to `+0.034` through the window; the electron's falls from `0.0223` to `0.0214`.
   Owed: `lambda*` located by reads either side of it, and what in the walk gives that strength.
+  The carrier, derived 2026-12-14 (`lean/CIRISHolon/CompoundKeep.lean`, 32 theorems; `conformance/unify/COMPOUND_KEEP_NOTE.md`;
+  the matrices in `hand7_prefreeze/COMPOUND_KEEP_CHECK.txt`; the read once a frame in `FRAME_CADENCE_NOTE.md`): the mass is
+  the read's compounded leak, zero at the origin alone, so light is the only massless thing at every strength in `(0, 1]`;
+  the first-order mass `lambda G / 3` of HAND-5 and HAND-6 is its first order. HAND-8 (`HAND8_STAKE.md`, frozen at
+  1f8173c6 on `unify/lambda-star`, amendment 1, `engine/kernel/SPEC_HAND8_MASS.md`; predictions committed before the
+  locating read in `LAMBDA_STAR_PREDICTIONS.md`) reads light's price against the electron's on it at full strength,
+  one branch a form; the locating reads at `0.9400, 0.9450, 0.9475` are amendment 6's.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

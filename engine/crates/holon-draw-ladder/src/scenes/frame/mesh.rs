@@ -290,7 +290,8 @@ impl Scene for Mesh {
             }
             Mode::Read => {
                 if self.out(3) > 0.0 {
-                    put([0.0, 0.0, -2.0 * f - 2.0], self.mirror_origin(0), "turned around, in white", 18.0, BONE);
+                    // a line lower than the thing's name, so the two never run into each other on a phone
+                    put([0.0, 0.0, -2.0 * f - 2.0], self.mirror_origin(0), "turned around, in white", 40.0, BONE);
                 }
                 put([0.0, 0.0, -2.0 * f - 2.0], self.origin(0), "a thing, read", 18.0, CLASS[0]);
             }

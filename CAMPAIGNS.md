@@ -687,7 +687,17 @@ The sources are opened in
   multiplies the mode), and none is a function of another (`independent`, `angle_not_setting`). The definition that
   joins them: the act's chance on a word is the hand's chance on one hop, `sin^2(theta t / 2) = lambda sin^2(w k_a /
   2)`, so at `lambda = 1` the act's turn is the hop's own turn (`join_map`, `join_at_one`). The price `0.0205` fixes
-  no angle. Owed: whether the walk's act is that join, a definition and a theorem.
+  no angle.
+  The join and the angle (`lean/CIRISHolon/ForceWholeJoin.lean`, 14 theorems): the join follows from the record's
+  link. The dressed hop at a mode is the undressed hop at the mode shifted by charge times field (`LinkRead`), so a
+  word is taken with the hop's leak at the field's turn and the act's angle is `theta = w A` (`join_derived`). The
+  record's link is a site phase, pure gauge (`link_is_pure_gauge`): it relabels the mode and fixes no `A`. The step's
+  capacity bounds the act's expected count by one (`capacity_bound`); equality, the whole, is one premise, `hfill`:
+  the act writes the step whole, the same kind of premise by which the record derives the read's width (a record
+  written whole into one cell, `ReadWidth.one_bit_iff`). The read's quarter turn does not fix the act's angle
+  (`quarter_refused`). With `hfill` the chain closes: `g^2 = 1/2`, `1 / alpha_U = 8 pi`, `(w A)^2 = 3` at first
+  order (`chain_first_order`). Owed: `hfill`, and a field the spectrum feels (a link that is not a site phase)
+  that fixes `A`.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

@@ -49,3 +49,9 @@ outcome: NOT READ
 Gates on the read's layout: G-Z2 (iii) green (6.5e-12 against 2e-6), G-Z3 green (N_gamma 4.1e-9 against 6.7e-6), G-Z5 green (3.3e-16 against 6.7e-7; forecast 1.6e-14), outcome 2 does not fire (1.3e-11 against 6.7e-6); G-Z6 reported (amendment 4): the axes spread 2.19e-2 and 2.13e-2. Plants: P-Z2b caught (3.377e-3), P-Z6 reported (delta_plus,0 moved 1e-4), P-Z9 fires outcome 2 (mu_O 8.44e-3, 0.0717), P-Z5c caught (3.301e-4). The count: 2.43e7 points and 1.265e9 calls for the read, as stake section 3 states.
 
 Outcome (section 6 with amendment 3): LIGHT-SLOWER, d = delta_gamma(1) - delta_f(1) = 0.034147230 - 0.021369930 = +1.27773e-2, against b = 2e-5, N_gamma 4.1e-9, e_f 1.07e-14. The ladder's line: UNRESOLVED (amendment 3). Pass 2 (the replay) is running.
+
+## P-Z3 (N' taken as 32 at lam = 1): the exterior at N = 32 on the CPU (hand6_drive.mjs 1 32 0 2 --no-ball, through grace-sched) in place of N' = 256, exit 1
+G-Z3: max |D0(N) - D0(N')| 4.310e-3, |D0(N) - D0(N'')| 2.764e-9, |D0(ball) - D0(ball 3/4)| 1.279e-12, |D0(h) - D0(h/2)| 4.310e-3 (N' = 32, N'' = 224, ball 3/4 nr = 36, h/2 on N' = 256); N_gamma = 6.465e-3 against b / 3 = 6.667e-6: RED
+outcome 2's test: max |mu_O| 1.515e-12, |mu_O| ln (0.9 / r_1) = 1.287e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+outcome: NOT READ
+P-Z3 caught: |D0(N) - D0(32)| = 4.31e-3, above the stake's 3e-3.

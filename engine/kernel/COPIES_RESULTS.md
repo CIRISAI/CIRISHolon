@@ -92,6 +92,12 @@ P-C1c and P-C4 were run again as the table gives them. The unplanted control is 
 
 ## Readings taken where the contract left a choice
 
+- **The page's call stream departs from section 11.** The page keeps the read on copy one through beat 4, where section
+  11 moved it to copy two, so the card's sentence for that beat, "The other two get none", holds on the page. The
+  page's own stream is covered by the ladder crate's test that copies two and three return to their start in every bit
+  at beat 5, and by the smoke's replay, which draws the kernel's own bytes on 1,035 of 1,035 frames of the scene. G-C4's
+  back check stands as recorded, on the stream where the read moves from copy one to copy two.
+
 - **G-C1's MARKS clause** is amendment 1's: MARKS past `mark_count x 52` equals the referee's image bit for bit,
   compared whole after each script's last call (`pins_copies_tail.bin`); the gaps of section 2 are read zero. Section 7
   never zeroes MARKS after `cp_init`, so after a shorter list the earlier records stay. The fault was found while

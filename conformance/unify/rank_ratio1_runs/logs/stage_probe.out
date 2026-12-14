@@ -1,0 +1,11 @@
+br3ref mirror: tag Z34, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+grace-sched: 173710-76f98a running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-rratio-run/conformance/unify/rank_ratio1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 Z34: 432 requests, elapsed 16.5 s at 2 threads
+DONE probe L15
+br3ref mirror: tag Z34, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 173727-aa4297 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-rratio-run/conformance/unify/rank_ratio1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/
+mr1_run: 648 of 648 records answered
+lane L27 Z34: 648 requests, elapsed 84.8 s at 2 threads
+DONE probe L27
+EXIT 0

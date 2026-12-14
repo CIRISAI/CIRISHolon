@@ -1,0 +1,19 @@
+grace-sched: 173656-a9f950 queued: holon:c131 rank-ratio1 form zero L21 34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 173656-a9f950 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-rratio-run/conformance/unify/rank_ratio1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-rratio/L21 34 0.75 21 54 /home/em
+sixspin_box zero: Z34, L 21, 108 modes
+grace-sched: 173656-a9f950 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 173657-575435 queued: holon:c131 rank-ratio1 form zero L21 12, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 173657-575435 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-rratio-run/conformance/unify/rank_ratio1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-rratio/L21 12 0.5 21 54 /home/emo
+sixspin_box zero: Z12, L 21, 108 modes
+grace-sched: 173657-575435 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 173657-821db0 queued: holon:c131 rank-ratio1 form zero L21 14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 173657-821db0 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-rratio-run/conformance/unify/rank_ratio1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-rratio/L21 14 0.25 21 54 /home/em
+sixspin_box zero: Z14, L 21, 108 modes
+grace-sched: 173657-821db0 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+G-HEAVY box 21, strength 3/4: the kernel's F_b(1) equals (1 - c w)^2 + t w^2 s^2 within 1.865e-14 at 108 of 108 modes (largest 7.772e-16); Gamma_b's spread over the modes 1.804e-15; w L / 3 from 1.000000000000 to 1.000000000000; 3 s^2 from 1.000000000000 to 1.000000000000; closed form at w = 3/L, s^2 = 1/3: 1.423162222e-1 against the median 1.423162222e-1
+P-HEAVY box 21, strength 3/4 (B_1's F(1) as b's): passes at 0 of 108 modes
+G-HEAVY box 21, strength 1/2: the kernel's F_b(1) equals (1 - c w)^2 + t w^2 s^2 within 1.865e-14 at 108 of 108 modes (largest 8.882e-16); Gamma_b's spread over the modes 1.457e-15; w L / 3 from 1.000000000000 to 1.000000000000; 3 s^2 from 1.000000000000 to 1.000000000000; closed form at w = 3/L, s^2 = 1/3: 8.178687320e-2 against the median 8.178687320e-2
+P-HEAVY box 21, strength 1/2 (B_1's F(1) as b's): passes at 0 of 108 modes
+G-HEAVY box 21, strength 1/4: the kernel's F_b(1) equals (1 - c w)^2 + t w^2 s^2 within 1.865e-14 at 108 of 108 modes (largest 9.992e-16); Gamma_b's spread over the modes 1.617e-15; w L / 3 from 1.000000000000 to 1.000000000000; 3 s^2 from 1.000000000000 to 1.000000000000; closed form at w = 3/L, s^2 = 1/3: 3.688337124e-2 against the median 3.688337124e-2
+P-HEAVY box 21, strength 1/4 (B_1's F(1) as b's): passes at 0 of 108 modes
+G-HEAVY box 21 GREEN; P-HEAVY CONVICTED

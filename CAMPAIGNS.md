@@ -383,6 +383,12 @@ The sources are opened in
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value. Bracketed by hand (`TABLE_ROWS1_NOTE.md`): `118.9` to `135.8` GeV over the partner window, measured
   `125.25`. Next: the engine's run at the spectrum campaign 136's tan beta fixes.
+  HIGGS-1 read (2026-12-13, frozen `3d92eb7b`, read `f5158b2f` on `unify/mixing-higgs`, `HIGGS1_RESULTS.md`): on
+  HALF-1's boundary at `8 pi`, in the degenerate spectrum, Eq. (9) of hep-ph/9504316 gives `m_h = 109.83` GeV with no
+  stop mixing (Z-BELOW) and `124.36` GeV at maximal mixing (X-NONE-LOW, `0.89` GeV under the measured `125.25`, inside
+  the formula's own 3 GeV), at the joint root `m_S = 808.3` GeV, tan beta `49.29`. The measured value is reached for
+  degenerate partners from `967.5` GeV inside HALF-1's window. Which bar the row reads is the research lead's. Owed:
+  the stop mixing from the walk; the non-degenerate spectrum with its sbottom and stau terms.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -583,6 +589,13 @@ The sources are opened in
   of one 6 by 6 form, the six copies with their spin, give the measured rate of every light start at a median
   within `0.04 %` at the smallest turn (`0.98681` to `1.01509` over the 5 runs). Next line: the form's levels at
   the size of turn the hand gives (44), against the measured mass ratios, with the mixing (135).
+  RANK-RATIO-1 read (2026-12-13, `conformance/unify/RANK_RATIO1_RESULTS.md`; stake `e21d0f4e`, amendment 1 `a416855d`;
+  run on `unify/rank-ratio1-run` at `dd8c9fb6`): every gate green on the boxes of 15, 21 and 27, every gate plant
+  convicted, the second read equal on 36 of 36 tables. All eight lines fire R-NOT-READ: `e_3` changes its law with the
+  box, and on the box of 15 the even start is not lighter than the odd. The light levels cross with the read's rate
+  (the odd pair rises with it, the even three fall), on 7, 5 and 5 of 9 cells; `o_2 / o_1 = 3.993`, `4.005`, `4.000`
+  against `4`. No ratio is read. Owed: a pairing whose mass order holds (this campaign's next stake), and the read's
+  own rate (campaign 44's HAND-6).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read
@@ -700,6 +713,15 @@ The sources are opened in
   record written whole into its cell at every scale (the read's bit, the step's word, the horizon's quarter nat per
   Planck area), so `hfill` holds and `1 / alpha_U = 8 pi` is derived at the cell. Owed: the carry from the cell to
   the meeting scale (this campaign), and the field the spectrum feels whose turn per hop is `w A`.
+  The carry (`lean/CIRISHolon/ForceWholeCarry.lean`, 8 theorems; `FORCE_WHOLE_CARRY.md`; survey
+  `SURVEY_GAUGE_CARRY.md`): with the whole at every scale on one multiplet, the coupling is equal at every scale of
+  the interval, so `1 / alpha_U = 8 pi` holds at the meeting scale if the sixteen are one multiplet from the cell
+  down to `M*`, and the unified running there has `b_U = 0` (`no_run_on`, `b_zero`). The three sixteens of
+  supersymmetric SO(10) give `b = -18`, so the rest of the content above `M*` must carry index 18: the finite-
+  unification condition, credited to Kapetanakis, Mondragon and Zoupanos, Jones and Raby, and Heinemeyer,
+  Mondragon, Tracas and Zoupanos. HALF-1's room: `|b_U| <= 0.111` in DR-bar over 6.70 e-folds, inside the scheme
+  shift. Owed: the content above `M*` from the walk, the partner scale from the walk, the walk's matching
+  constant to the scheme.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -824,13 +846,25 @@ The sources are opened in
   NODE-GAP (`lean/CIRISHolon/NodeGap.lean`, 20 theorems): the denominators' lower bound, proved on the 2 by 2 block:
   a block within `epsilon` of a node's keeps its levels apart by `2 sin mu - 2 epsilon >= (4/pi) mu - 2 epsilon`, `mu`
   the half-gap, and the bare beat's block moves with the mode by at most `6 |k - k_n|_1` (`node_sep_lower`,
-  `beat_sep_near`). The 4 by 4 carrier's bound needs the spectral theorem for normal matrices and the Bauer-Fike
-  bound, which Mathlib lacks; HAND-6 carries it as a numeric gate.
+  `beat_sep_near`). The 4 by 4 carrier's bound is NORMAL-GAP's.
   NODE-VERTEX (`lean/CIRISHolon/NodeVertex.lean`, 18 theorems): every vertex bounded by an explicit constant at every
   mode (a dressed hop by the link's shift, `m_1 <= 2 lambda |q|_1`, `m_2 <= (8/3) lambda |q|^2`, the mixing's by
   `lambda |q|_1`), so on the block model each gapped node contributes nothing to `L` (`node_no_log`). Left for the
   full carrier: that its light response near a node has that form with the 4 by 4 eigenphase differences as
-  denominators, whose bound is the 4 by 4 gap (HAND-6's numeric gate; the Lean owed to Mathlib).
+  denominators, whose bound is the 4 by 4 gap (NORMAL-GAP).
+  NORMAL-GAP (`lean/CIRISHolon/NormalGap.lean`, 60 theorems): Bauer and Fike from Mathlib's C*-algebra library, and
+  the 4 by 4 node gap. Near a node every level of `W(k)` lies within `5 |k - k_n|_1` of `s e^{-i m}` or `s e^{i m}`,
+  and across the pair the levels and the Floquet denominators stay `2 sin mu - 10 |k - k_n|_1` apart
+  (`node_gap_4x4`, `floquet_denominator_ge`); a response with bounded numerators over them has `L = 0`
+  (`node_no_log_4x4`). So the no-logarithm chain closes at each gapped node of the full carrier. Left: light's
+  response on `W` written in Lean as that zone sum. HAND-6's numeric gate on the gap stays, as a cross-check of the
+  node hypothesis (`Q(k_n) = s` real), which HAND-5's G-W0 reads at all 36 nodes.
+  CARRIER-SPECTRUM (`lean/CIRISHolon/CarrierSpectrum.lean`, 50 theorems): the carrier's spectrum in closed form,
+  `W = (cos Phi) 1 - i A` with `A^2` a scalar (`carrier_closed`, `W_closed`), so its levels are exactly
+  `cos Phi -+ i sin Phi` with `cos Phi = s cos m` at every mode; the gap is exact, and near a node the filled and
+  empty levels stay `2 sin mu - 10 |k - k_n|_1` apart with no perturbation bound (`node_gap_closed`,
+  `node_no_log_closed`). Convergent with D'Ariano and Perinotti's Dirac automaton (PRA 90, 062106, 2014, Eqs. 36,
+  37: `cos omega_D = sqrt(1 - m^2) cos omega_W`), credited.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

@@ -1,0 +1,12 @@
+br3ref mirror: tag C1, L 15, eps 2.734375000e-3, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag C1, L 15, eps 2.734376000e-3, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 175621-8a1db1 queued: holon:c131 rank-ratio1 referee kernel mode L15 G-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 175621-8a1db1 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-rratio/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-rratio/L15/BT.req /home/emoore/CIRISHolon/.claude/data-rratio/L15/BT
+br1ref answer kernel: 96 requests
+grace-sched: 175621-8a1db1 done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 175622-459b1a queued: holon:c131 rank-ratio1 referee kernel mode L15 P-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 175622-459b1a running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-rratio/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-rratio/L15/PB.req /home/emoore/CIRISHolon/.claude/data-rratio/L15/PB
+br1ref answer kernel: 96 requests
+grace-sched: 175622-459b1a done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS box 15: 96 of 96 referee series equal lane R's bit for bit; P-BITS (the turn moved by 1e-9): 96 of 96 differ
+G-BITS box 15 GREEN; P-BITS CONVICTED

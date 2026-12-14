@@ -1,0 +1,3 @@
+second read box 15: 12 of 12 tables equal on their canonical digests
+second read box 21: 12 of 12 tables equal on their canonical digests
+second read box 27: 12 of 12 tables equal on their canonical digests

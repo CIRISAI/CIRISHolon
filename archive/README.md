@@ -236,3 +236,10 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `STEELMAN.md` | the steelman with the gauge couplings' row before the holonomics ruling | `STEELMAN.md`, the fair table's gauge couplings row: `1 / alpha_U = 8 pi` derived at the cell, its carry owed |
+
+## 2026-12-13k
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with "setting" for the term that gives the electron and light one speed, the first-frame bullet before FIRST-HEAT-3 and FIRST-FILL-1, and floor 7's "staked and read" | `STEELMAN.md`: floor 8 and "What would end the frame" say "term"; "Where it starts matters" carries the cell's own length, `r = 4.8e-73` and the filling rate `428` times the published one; floor 7 reads "read, a hit under amendment 1" |
+| `PRIOR_ART.md` | the prior art with C28b as "Staked, not yet read" and Ananthanarayan, Lazarides and Shafi without a journal line | `PRIOR_ART.md`: C28b read (KEYSTONE-1, the forced three); C25 with Phys. Rev. D 44, 1613 (1991); C62, Strauch, credited in paper 1 |

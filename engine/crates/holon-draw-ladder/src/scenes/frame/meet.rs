@@ -132,7 +132,7 @@ pub(crate) fn label_at(view: &View, p: [f64; 3], origin: [f64; 3], text: &str, d
     let tw = 0.72 * 11.0 * d * text.chars().count() as f32;
     let lx = (x as f32 + dx * d - 0.5 * tw).clamp(4.0 * d, (w - 4.0 * d - tw).max(4.0 * d));
     let ty = (y as f32 + dy * d).clamp(4.0 * d, (h - 19.0 * d).max(4.0 * d));
-    Some(Label { text: text.into(), x: lx, y: ty, align: -1, style: holon_draw::ui::HEADING, colour: [colour[0], colour[1], colour[2], 235] })
+    Some(Label { at: Some([x as f32, y as f32]), text: text.into(), x: lx, y: ty, align: -1, style: holon_draw::ui::HEADING, colour: [colour[0], colour[1], colour[2], 235] })
 }
 
 const BONE: [u8; 3] = [237, 233, 223];

@@ -190,7 +190,7 @@ impl Scene for Baryo {
         };
 
         if let Some([mx, my]) = proj([0.21, 0.21, -0.21]) {
-            labels.push(Label {
+            labels.push(Label { at: Some([mx, my]),
                 text: "matter · travel then read".into(),
                 x: mx + 8.0 * d,
                 y: my,
@@ -200,7 +200,7 @@ impl Scene for Baryo {
             });
         }
         if let Some([ax, ay]) = proj([-0.21, -0.21, 0.21]) {
-            labels.push(Label {
+            labels.push(Label { at: Some([ax, ay]),
                 text: "antimatter · read then travel".into(),
                 x: ax - 8.0 * d,
                 y: ay,
@@ -215,7 +215,7 @@ impl Scene for Baryo {
             } else {
                 "changing read · left-over matter survives"
             };
-            labels.push(Label {
+            labels.push(Label { at: Some([cx, cy]),
                 text: txt.into(),
                 x: cx,
                 y: cy + 12.0 * d,

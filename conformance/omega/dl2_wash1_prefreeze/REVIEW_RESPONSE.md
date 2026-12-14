@@ -28,3 +28,26 @@ the ruling and where the fix landed. Nothing was built or run.
 | N3 | the other citations check | no change | |
 | N4 | tan beta `50` against `51.9` | accepted | section 2: tan beta `50` from FRAME-JOIN-1's primary |
 | N5 | `omega_f`'s content beside it | accepted | "Seen" and section 2 state `g* = 228.75`, tan beta `50`, `F_susy` with each `omega_f` |
+
+## Addendum: the additions review and the research lead's ruling on `K = 64.2`
+
+The additions review is `REVIEW_ADDITIONS.md` beside this file, of the stake at `553093b2` (B 0, M 6, S 4, N 7). The lead's ruling:
+every finding accepted. The research lead's ruling of 2026-12-13 ("Of course"): the stake may use `K = 64.2` as the lightest heavy
+state's own washout of the orthogonal direction. Both are applied in one pass to `../DL2_WASH1_STAKE.md`. Nothing was built or run.
+
+| # | finding | ruling | where the fix landed |
+|---|---|---|---|
+| ruling | `K = 64.2` and the reserve | the research lead's ruling | "Seen", "The reserve", and the M-RESERVE-BREACHED note: the ruling, its date, and that the blind crossing was read before this use |
+| M1 | `F_susy = 3` holds only with Boltzmann statistics | accepted; the lead's ruling: the primary is `F_susy = 2`, the divisor matching the record's quantum-statistics normalisation (`N_l^eq = 3/4`, BDP Eq. 20); `3` and `1` beside; the record's `K` carrying the same slepton share cited; the factor `6` kept with the reviewer's argument; Plümacher's D.7, D.8 cross-check owed | section 2, "`F_susy = 2`, counted": the totally symmetric fourth derivative and `3a + 6b = 6 (a/2 + b)`; the divisor; `FRAME_JOIN1_STAKE.md` line 29 for the doubled width, its `SUSY.md` row 9 not in this repository and owed; the cross-check owed; "Seen" and section 5 at `F_susy = 2` with `3` and `1` beside; section 7 |
+| M2 | the on-shell term is not Eq. (132) | accepted | section 2: BDP's `W_ID` (Eq. 21) for state `j` in its own variable, the stake's construction, EGNN credited; Eq. (132) cited for what it holds |
+| M3 | the switch-on on `perp` is chosen | accepted; the lead's ruling: derive it from `s << M_j^2` with the thermal mean of `s`, or make each candidate its own line | section 2: `<s> = 18 T^2` gives `z_j >> 4.24`, a strong inequality with no edge, so not derived; three lines L-zB, L-1, L-3, each with its own branch (section 3), the count printed (section 5), section 7 "the read brackets the term"; the reviewer's integrals `414`, `73.2`, `24.4` and `13.1`, `13.0`, `4.35` in "Seen"; `z_on,1 = z_B` kept as BDP's own with `z_Delta = 8.24 > 3.96` |
+| M4 | `y` must be the excess | accepted | section 2's tail equations in `n = y - eq`, with the one-line derivation from the walk's step; `f = Tr D` with `D` read as `(A, B, X)` |
+| M5 | G-ODE's strength search | accepted | G-ODE: the window of `k` derived from `2^k I exp(-2^k I)`, the commutator's part printed at every `k`, red if no `k` clears `10` tolerances |
+| M6 | S-O3's washout lies in the host's tail | accepted | section 6, "Which washout lies where", with each row's and line's kernel and tail shares; G-ODE's `k = 0` row printed on the staked structure |
+| S1 | P-PROJ's failing number | accepted | P-PROJ: from the first frame at which `B != eq` and `om_p > 0` |
+| S2 | G-GEN's exactness rests on `$a_exp`'s row 0 | accepted | section 2 states the condition; G-GEN prints `$a_exp(-0.0)` and `$a_exp(0.0)` on the kernel and in both referee modes |
+| S3 | no closed-form gate for the on-shell term | accepted | G-ONSHELL against `3 pi K_j / 8` with the remainders and the trapezoid bound, plant P-ONSHELL (the factor `m1 / m_j` dropped) |
+| S4 | G-BCST are code-path identities | accepted | renamed G-PATH; S-1F with the read off against BDP Eq. (136) printed beside, not a gate |
+| N2 | `c_3 = 1640.53` | accepted | "Seen" quotes `1640.53` at `F_susy = 3`; the primary's `c_j` at `F_susy = 2` from the unrounded `omega_f` |
+| N6 | `K_j`'s formula | accepted | section 2: `K_j = K m_j / m1`, `11.4312` and `64.1629` at the cell, the walk's; G-REC reads `11.43` and `64.2` against them to their printed figures |
+| N1, N3, N4, N5, N7 | checks that hold | no change | |

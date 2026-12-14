@@ -92,12 +92,6 @@ P-C1c and P-C4 were run again as the table gives them. The unplanted control is 
 
 ## Readings taken where the contract left a choice
 
-- **The page's call stream departs from section 11.** The page keeps the read on copy one through beat 4, where section
-  11 moved it to copy two, so the card's sentence for that beat, "The other two get none", holds on the page. The
-  page's own stream is covered by the ladder crate's test that copies two and three return to their start in every bit
-  at beat 5, and by the smoke's replay, which draws the kernel's own bytes on 1,035 of 1,035 frames of the scene. G-C4's
-  back check stands as recorded, on the stream where the read moves from copy one to copy two.
-
 - **G-C1's MARKS clause** is amendment 1's: MARKS past `mark_count x 52` equals the referee's image bit for bit,
   compared whole after each script's last call (`pins_copies_tail.bin`); the gaps of section 2 are read zero. Section 7
   never zeroes MARKS after `cp_init`, so after a shorter list the earlier records stay. The fault was found while
@@ -109,3 +103,22 @@ P-C1c and P-C4 were run again as the table gives them. The unplanted control is 
   traps on the memory bound. Honest arithmetic cannot reach it: `cp_set_read` refuses a non-finite tangent, and the
   list is bounded at 41,157 records against MARKS' 41,168. G-C4 records a trap in one run as a failure of that run
   and goes on, so the plant's number is the one the contract names, at `u = 0.5`.
+
+## The page's call stream
+
+The ladder page's scene 14 (`copies3.rs`, commit `59286867`) keeps the read on copy one through beats 3 and 4. Section
+11 moves it to copy two for the walk's third beat. The page departs from section 11 there, because the card's
+sentence for beat 4 is "The other two get none": a read moved to copy two would give a second copy a mirror while
+the caption says it gets none. The page's stream is `cp_init(1)`, frames 1 to 3, `cp_set_read(0, 0.5)`, frames 4 to 9,
+then `cp_back(1)` nine times through beat 5.
+
+The gates that cover the page's own stream:
+- G-C1's 48 scripts draw reads on every copy, with backward runs, and compare every call with the referee in every bit.
+- The ladder crate's test `three_copies_in_3d_are_one_kernel_with_one_digest_then_one_read_copy`
+  (`engine/crates/holon-draw-ladder/tests/story_kernel.rs`) plays the page's stream. Copies two and three hold no
+  mirror, every copy keeps its weight to `1e-12`, and after the hold copies two and three equal a fresh start in
+  every bit.
+- The page's smoke (`docs/ladder/smoke.mjs`) replays that stream on `kernel_copies.wasm`. The kernel's bytes are the
+  referee's on 1,035 of 1,035 frames.
+
+G-C4's back check on section 11's stream, with the read moved between copies, stays as recorded above.

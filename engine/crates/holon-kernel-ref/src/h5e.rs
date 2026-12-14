@@ -17,12 +17,18 @@ pub const LEFTE0: u32 = 0x20;
 pub const MIRORD: u32 = 0x40;
 pub const NOEPAIR: u32 = 0x80;
 pub const PLANT_MASK: u32 = 0xff;
+/// HAND-8's P-M0 (`SPEC_HAND8_MASS_AMEND1.md`): bit `0x100` of the form word, the form's argument scaled by `1 + 1e-6`.
+pub const FORM_PM0: i32 = 0x100;
 
 const ZC: C = C { re: 0.0, im: 0.0 };
 const L2_PI: f64 = std::f64::consts::PI;
 
 /// `(c, s)`: the matrix `c 1 + s (-i tau_x)`.
 pub type Pair = (C, C);
+
+fn platform_sincos(x: f64) -> (f64, f64) {
+    (x.sin(), x.cos())
+}
 
 fn padd(a: Pair, b: Pair) -> Pair {
     (a.0 + b.0, a.1 + b.1)
@@ -125,6 +131,8 @@ pub struct H5e {
     /// `ML[u]`: the `P` entry the mirror's entry `u` is the adjoint of
     ml: [usize; 15],
     pub refusals: i32,
+    /// HAND-8's form (`SPEC_HAND8_MASS.md`): `0` HAND-5's mass, `3` or `5` through [`crate::mass8`]
+    pub form: i32,
 }
 
 /// The point's outputs (section 4).
@@ -140,7 +148,7 @@ pub struct PointE {
 impl H5e {
     pub fn new(trig: Trig) -> H5e {
         let list: Vec<(usize, f64)> = holon_unify::lorentz3::beat_list().iter().map(|s| (s.axis, s.alpha)).collect();
-        let mut h = H5e { trig, lam: 0.0, plants: 0, list, ml: [0; 15], refusals: 0 };
+        let mut h = H5e { trig, lam: 0.0, plants: 0, list, ml: [0; 15], refusals: 0, form: 0 };
         h.set_ml();
         h
     }
@@ -164,6 +172,21 @@ impl H5e {
         self.plants = plants as u32;
         self.set_ml();
         1
+    }
+
+    /// `h5e_form` (`SPEC_HAND8_MASS.md` section 1, amendment 1): the form word, `{0, 3, 5}` with P-M0 as bit `0x100` on `3` or
+    /// `5`; anything else is refused.
+    pub fn set_form(&mut self, f: i32) -> i32 {
+        if !(f == 0 || f == 3 || f == 5 || f == (3 | FORM_PM0) || f == (5 | FORM_PM0)) {
+            self.refusals += 1;
+            return 0;
+        }
+        self.form = f;
+        1
+    }
+
+    fn m8(&self) -> crate::mass8::Mass8<'_> {
+        crate::mass8::Mass8 { form: self.form & 0xff, lam: self.lam, plant_pm0: self.form & FORM_PM0 != 0, list: &self.list, sincos: match self.trig { Trig::Platform => platform_sincos, Trig::Kernel => loop1::sincos } }
     }
 
     fn has(&self, b: u32) -> bool {
@@ -237,9 +260,15 @@ impl H5e {
         self.lam / 3.0
     }
     fn m(&self, p: [f64; 3]) -> f64 {
+        if self.form != 0 {
+            return self.m8().m(p);
+        }
         self.mlam() * self.g_of(p)
     }
     fn m1(&self, a: usize, qq: [f64; 3], p: [f64; 3]) -> f64 {
+        if self.form != 0 {
+            return self.m8().m1(a, qq, p);
+        }
         let c = p[a] + (0.5 * qq[a]);
         let mut acc = 0.0f64;
         for &(ax, al) in &self.list {
@@ -252,7 +281,10 @@ impl H5e {
         }
         (-self.mlam()) * acc
     }
-    fn m2(&self, a: usize, p: [f64; 3]) -> f64 {
+    fn m2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        if self.form != 0 {
+            return self.m8().m2(a, l, p);
+        }
         let mut acc = 0.0f64;
         for &(ax, al) in &self.list {
             if ax != a {
@@ -494,7 +526,7 @@ impl H5e {
         ct = ct.add4(&sandwich(ep, &pts, &pms, ep));
         if !noe {
             for a in 0..3 {
-                let mut e2 = pscale(self.ed1(mp, mp), self.m2(a, p));
+                let mut e2 = pscale(self.ed1(mp, mp), self.m2(a, l, p));
                 for sg in [1.0f64, -1.0] {
                     let qs = [sg * l[0], sg * l[1], sg * l[2]];
                     let pq = [p[0] + qs[0], p[1] + qs[1], p[2] + qs[2]];

@@ -49,6 +49,7 @@ import CIRISHolon.OneClass
 import CIRISHolon.SixCopies
 import CIRISHolon.StrongCP
 import CIRISHolon.Ripples
+import CIRISHolon.RipplesTilt
 import CIRISHolon.ReadEdges
 import CIRISHolon.Antiparticle
 import CIRISHolon.HeldPatterns

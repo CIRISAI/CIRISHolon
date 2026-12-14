@@ -1,0 +1,147 @@
+# DL2-WASH-1: the sources, transcribed from their PDFs before the build (stake section 4, G-REC)
+# Buchmüller, Di Bari and Plümacher, "Leptogenesis for Pedestrians", arXiv:hep-ph/0401240v1 (Ann. Phys. 315, 305 (2005)). The PDF as
+# fetched from https://arxiv.org/pdf/hep-ph/0401240 has sha256 86e2074866333de837525f6ad656ea33c83f7f4e760e78f5b654eca586263d1b; the
+# lines below are its text by `pdftotext -layout`, verbatim, with the text file's line numbers.
+#
+# page 3: g* and M_Pl
+   89|                         H≃                     ≃  1.66 g ∗         ,                    (3)
+   90|                                   90 MPl z 2               MPl z 2
+   91| where g∗ = gSM = 106.75 is the total number of degrees of freedom, and MPl = 1.22 ×
+   92| 1019 GeV is the Planck mass. Note that we have not included the N1 degrees of freedom
+#
+# page 7: v and g_N1 = g_l = 2
+  296| 
+  297| 
+  298| with the Higgs vacuum expectation value v = 174 GeV. The decay term D is conveniently
+  299| written in the form [3]                       
+  300|                                                1
+  301|                                  D(z) = K z        .                             (18)
+  302|                                                γ
+  303|    The inverse decay rate is related to the decay rate by
+  304| 
+  305|                                                                 NNeq1 (z)
+  306|                                              ΓID (z) = ΓD (z)             ,             (19)
+  307|                                                                  Nleq
+  308| 
+  309| where Nleq is the equilibrium density of lepton doublets. Since the number of degrees of
+  310| freedom for heavy Majorana neutrinos and lepton doublets is the same, gN1 = gl = 2, one
+  311| has
+  312|                                        3                   3
+#
+# Eqs. (20), (21)
+  311| has
+  312|                                        3                   3
+  313|                             NNeq1 (z) = z 2 K2 (z) , Nleq = .                       (20)
+  314|                                        8                   4
+  315| The contribution of inverse decays to the washout term W is therefore
+  316| 
+  317|                                                   1 ΓID (z)  1
+  318|                                       WID (z) =             = Kz 3 K1 (z) ,             (21)
+  319|                                                   2 H(z) z   4
+  320| 
+#
+# Eq. (59), z_B
+  866| (62).
+  867| 
+  868| Using the approximations (18) and (27), the condition (53) for zB (K) becomes explicitly
+  869|                                       r
+  870|                    K                        π
+  871|                       zB (K)3 e−zB (K) 1 + zB (K) ≃ zB (K) − 1 .                   (59)
+  872|                     4                       2
+#
+# page 30: the condition for neglecting Delta L = 2
+ 1586|                                              f (m                    f (m
+ 1587|                                                                         e 1) ,         (120)
+ 1588| 
+ 1589| with the last inequality indicating the 3σ lower bound. For values of M1 ≪ 1014 GeV
+ 1590| [10] one can use the results of this section for the efficiency factor, neglecting the ∆L = 2
+ 1591| washout term. Eq. (119) then provides a lower bound on M1 which depends only on m        e 1.
+ 1592| 
+#
+# section 4, page 35: Eqs. (130) to (136)
+ 1796| We now want to study the effect of the contribution ∆W to the total washout. This term
+ 1797| originates from the ∆L = 2 processes φl ↔ φ̄¯l and φφ ↔ ¯l¯l with the heavy neutrinos N1 ,
+ 1798| N2 and N3 in s- and t-channel, respectively. ∆W is the only term in the kinetic equations
+ 1799| which is not proportional to m
+ 1800|                              e 1 but instead to the heavy neutrino mass M1 .
+ 1801|     At low temperatures the washout term ∆W reads,
+ 1802|                                                     2
+ 1803|                                       ω       M1        m
+ 1804|                           ∆W (z) ≃ 2         10
+ 1805|                                                                ,                    (130)
+ 1806|                                      z    10 GeV       eV
+ 1807| where m is the absolute neutrino mass scale, and the dimensionless constant ω is given
+ 1808| by                              √
+ 1809|                                9 5 Mp 10−8 GeV3
+ 1810|                           ω=              √       ≃ 0.186 .                      (131)
+ 1811|                                  4π 9/2 gl g⋆ v 4
+ 1812|     ∆W is compared in Fig. 13 of appendix A with the total washout term
+ 1813| 
+ 1814|                                           e 1 ) + ∆W (z ; M1 m2 ) .
+ 1815|                           W (z) = W0 (z ; m                                            (132)
+ 1816| 
+ 1817| As discussed in the appendix, there is a sharp transition to a low temperature regime
+ 1818| where ∆W dominates over W0 . This transition occurs for a value z∆ ≫ 1, which is
+ 1819| determined by
+ 1820|                                 W0 (z∆ ) = ∆W (z∆ ) .                            (133)
+ 1821| 
+ 1822|                                              35
+ 1823| From Eqs. (105) and (130) one easily obtains,
+ 1824|                                                                         2
+ 1825|                              9/2                      M1              m
+ 1826|                           K z∆ e−z∆ ∼ ω                                         .         (134)
+ 1827|                                                    1010 GeV           eV
+ 1828| 
+ 1829|     In the case z∆ & zB , the values of zB and of the efficiency factor at z ∼ z∆ are not
+ 1830| affected by ∆W . Since for z > zB no asymmetry is produced, the total efficiency factor
+ 1831| is simply given by                                      R
+ 1832|                                         2              − z∞ dz ∆W (z)
+ 1833|                          κ̄f (m
+ 1834|                               e 1 , M1 m ) = κf (m
+ 1835|                                                  e 1) e B             ,             (135)
+ 1836| where the second factor describes the modification due to the presence of ∆W . Note that
+ 1837| κ̄f depends on m
+ 1838|                e 1 also via zB . For zB & 3 we can use the low temperature limit (130) for
+ 1839| ∆W , which yields
+ 1840|                                                                  M1             2
+#
+# Eq. (139)
+ 1849| prefer to use instead the lightest neutrino mass m1 . In the case of normal hierarchy, with
+ 1850| m32 − m22 = ∆m2atm and m22 − m12 = ∆m2sol , one has
+ 1851| 
+ 1852|                              m32 = m21 + ∆m2atm + ∆m2sol ,                                (137)
+ 1853|                              m22    =    m21 + ∆m2sol ,                                   (138)
+ 1854|                                 2
+ 1855|                               m     =    3m21 + ∆m2atm + 2 ∆m2sol .                       (139)
+ 1856| 
+#
+# Appendix A: Eqs. (202), (203)
+ 2466|                                 +6 m e 1 − m1 1 − ln(x + 1) + 3m           .       (201)
+ 2467|                                                      x
+ 2468|                                                  47
+ 2469|        For small energies, s ≪ M12 , these matrix elements again reduce to
+ 2470| 
+ 2471|                                                                  6s2 2
+ 2472|                                 |M∆L=2 |2+ = |M∆L=2,t |2 =          m ,                            (202)
+ 2473|                                                                  v4
+ 2474| whereas for intermediate energies M12 ≪ s ≪ M2,3
+ 2475|                                              2
+ 2476|                                                  one finds
+ 2477| 
+ 2478|                                                           6s2                 
+ 2479|                       |M∆L=2|2+ = |M∆L=2,t |2 =               m
+ 2480|                                                               e 2
+ 2481|                                                                 1 + m 2
+ 2482|                                                                         − 2m2
+ 2483|                                                                             1   .                  (203)
+#
+# Appendix A: the RIS subtraction for T < M1
+ 2584| is essential. It is therefore of crucial importance to derive this equation from first prin-
+ 2585| ciples. In the case of non-relativistic heavy neutrinos, i.e. T < M1 , this has been done
+ 2586| 
+ 2587|                                              49
+ 2588| in [38]. Note that in the strong washout regime, where TB < M1 , the decaying neutrinos
+ 2589| are indeed non-relativistic. Eq. (49) of [38] gives the analogue of (212) for Boltzmann
+ 2590| distribution functions rather than the integrated number densities. The starting point
+ 2591| of this derivation are the Kadanoff-Baym equations which describe the full quantum me-
+ 2592| chanical problem. Leptogenesis is then studied as a process close to thermal equilibrium.

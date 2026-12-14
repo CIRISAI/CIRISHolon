@@ -358,6 +358,9 @@ pub struct Label {
     /// A `holon_draw::ui` text style (2 is the largest).
     pub style: u8,
     pub colour: [u8; 4],
+    /// The point on the screen, device pixels, of the thing the label names, where the scene
+    /// knows it (the story's spotlight rings it when a sentence names the label's words).
+    pub at: Option<[f32; 2]>,
 }
 
 /// The rung below kept under a scene: at `weight` of the scene's own, and only inside `ring`
@@ -934,9 +937,11 @@ impl Ladder {
             .collect()
     }
 
-    /// Where a scene names no part to ring ([`Scene::spotlight`] is `None`), the spotlight is an
-    /// outline round the scene's own label that shares the most words with the sentence on show
-    /// (after CEWPOS's outline on the element a step names); none where no label shares a word.
+    /// Where a scene names no part to ring ([`Scene::spotlight`] is `None`), the spotlight goes to
+    /// the scene's own label that shares the most words with the sentence on show: a ring on the
+    /// point of the thing it names where the label knows it ([`Label::at`]), else an outline
+    /// round the label (after CEWPOS's outline on the element a step names); none where no label
+    /// shares a word.
     #[allow(clippy::too_many_arguments)]
     pub fn outline_marks(&self, text: &mut dyn holon_draw::ui::Text, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<holon_draw::Instance> {
         let Some((i, t)) = self.say else { return Vec::new() };
@@ -968,6 +973,20 @@ impl Ladder {
         let d = dpr as f32;
         let breathe = 0.75 + 0.25 * (clock as f32 * 2.4).sin();
         let alpha = (235.0 * a * breathe) as u8;
+        // the label knows the point of the thing it names: a ring on that point
+        if let Some([x, y]) = l.at {
+            let rr = 12.0 * d;
+            let seg = 48;
+            return (0..seg)
+                .map(|q| {
+                    let a0 = std::f32::consts::TAU * q as f32 / seg as f32;
+                    let a1 = std::f32::consts::TAU * (q + 1) as f32 / seg as f32;
+                    let mut m = holon_draw::Instance::new(holon_draw::Kind::Line, [x + rr * a0.cos(), y + rr * a0.sin(), 0.0], [2.5 * d, 0.0, 0.0]).colour([212, 154, 54, alpha]);
+                    m.aux = [x + rr * a1.cos(), y + rr * a1.sin(), 0.0];
+                    m
+                })
+                .collect();
+        }
         let (x0, y0, x1, y1) = (r[0] - 8.0 * d, r[1] - 6.0 * d, r[0] + r[2] + 8.0 * d, r[1] + r[3] + 6.0 * d);
         [[x0, y0, x1, y0], [x1, y0, x1, y1], [x1, y1, x0, y1], [x0, y1, x0, y0]]
             .iter()
@@ -1056,7 +1075,7 @@ impl Ladder {
         let mut others: Vec<[f32; 4]> = pic.iter().flat_map(|(_, o)| o.labels.iter()).map(|l| label_rect(l, text, width, height, dpr)).collect();
         others.extend(pic.iter().flat_map(|(_, o)| o.marks.iter()).filter(|m| is_figure(m, dpr)).map(mark_rect));
         let make = |cx: f32, lines: &[String], y: f32| -> Vec<Label> {
-            lines.iter().enumerate().map(|(j, line)| Label { text: line.clone(), x: cx, y: y + j as f32 * line_h, align: 0, style: holon_draw::ui::STORY, colour }).collect()
+            lines.iter().enumerate().map(|(j, line)| Label { at: None, text: line.clone(), x: cx, y: y + j as f32 * line_h, align: 0, style: holon_draw::ui::STORY, colour }).collect()
         };
         let mut first: Option<Vec<Label>> = None;
         // first clear of all three; then of the labels and the figures alone

@@ -1211,7 +1211,7 @@ impl Scene for First {
         let style = holon_draw::ui::HEADING;
         let say = |o: &mut Overlay, text: String, x: f32, y: f32, align: i8, c: [u8; 3], a: f64| {
             if a > 0.05 {
-                o.labels.push(Label { text, x, y, align, style, colour: [c[0], c[1], c[2], (235.0 * a.min(1.0)) as u8] });
+                o.labels.push(Label { at: None, text, x, y, align, style, colour: [c[0], c[1], c[2], (235.0 * a.min(1.0)) as u8] });
             }
         };
         let proj = |p: [f64; 2]| view.project([p[0] * cell, p[1] * cell, 0.0]).map(|q| [q[0] as f32, q[1] as f32]);

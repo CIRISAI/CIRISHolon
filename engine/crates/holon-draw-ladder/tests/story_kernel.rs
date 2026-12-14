@@ -111,7 +111,7 @@ pub fn drawn(l: &mut Ladder, n: u8) -> Vec<holon_draw::Instance> {
 
 #[test]
 fn every_sentence_has_its_own_beat_in_the_picture() {
-    for n in [1u8, 3, 4, 17, 14, 15, 16] {
+    for n in [1u8, 3, 18, 4, 17, 14, 15, 16] {
         let mut l = ladder();
         let i = told(&l, n);
         let hold = l.story_hold(i);
@@ -137,8 +137,8 @@ fn every_sentence_has_its_own_beat_in_the_picture() {
         assert_eq!(pics.len(), count, "scene {n}");
         for (k, p) in pics.iter().enumerate() {
             // light is one cell and its holon: two marks; every other beat draws more
-            // scenes 1 and 3 open on one cell: one mark
-            assert!(p.len() >= if n == 1 || n == 3 { 1 } else { 2 }, "scene {n} beat {k}: {} marks", p.len());
+            // scenes 1, 3 and 18 open on one cell: one mark
+            assert!(p.len() >= if n == 1 || n == 3 || n == 18 { 1 } else { 2 }, "scene {n} beat {k}: {} marks", p.len());
             if k > 0 {
                 assert_ne!(p, &pics[k - 1], "scene {n}: beat {k} shows the picture of beat {}", k - 1);
             }
@@ -149,7 +149,7 @@ fn every_sentence_has_its_own_beat_in_the_picture() {
 
 #[test]
 fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
-    for n in [1u8, 3, 4, 17, 14, 15, 16] {
+    for n in [1u8, 3, 18, 4, 17, 14, 15, 16] {
         // with no page: the referee's bytes, and the line says so
         let mut l = ladder();
         let i = told(&l, n);
@@ -178,10 +178,10 @@ fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
         let marks = drawn(&mut l, n);
         // the marks drawn are the kernel's records (scenes 1, 4 and 14's are the tier COPIES', slot 5;
         // scene 17's the tier LANDSCAPE's, slot 6; scene 3's the tier LINE's, slot 7)
-        let slot = if [1, 4, 14].contains(&n) { tier::COPIES_SLOT as usize } else if n == 17 { tier::LANDSCAPE_SLOT as usize } else if n == 3 { tier::LINE_SLOT as usize } else { 0 };
+        let slot = if [1, 4, 14].contains(&n) { tier::COPIES_SLOT as usize } else if n == 17 { tier::LANDSCAPE_SLOT as usize } else if n == 3 || n == 18 { tier::LINE_SLOT as usize } else { 0 };
         let want = holon_draw::kernel::decode(page.kernels[slot].marks_bytes()).unwrap();
         let drawn_set: Vec<&holon_draw::Instance> = marks.iter().collect();
-        if [1, 3, 4].contains(&n) {
+        if [1, 3, 18, 4].contains(&n) {
             // the mesh cuts its tiles from the kernel's block table: every mark drawn is one of the
             // kernel's records, and copy one's thing is drawn whole
             assert!(!marks.is_empty() && marks.iter().all(|m| want.iter().any(|w| w.0 == *m)), "scene {n}: a mark drawn that is not the kernel's");

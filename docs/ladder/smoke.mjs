@@ -178,10 +178,17 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 1: the picture names one cell, the three directions and light's front", ["one cell", "three directions", "light: one cell a frame"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 3) {
+      // a check once every frame: the line counts the frames and the checks, one each frame after the first
+      const c = lines.map((x) => x.match(/^frame (\d+) · checks (\d+) · turned ([0-9.]+) · /));
+      check("scene 3: the line counts the frames and the checks, from the tier LINE", c.every(Boolean), lines.find((x, k) => !c[k]));
+      check("scene 3: one check every frame: after frame f there are f + 1 checks, and ten by frame 9, the turned share growing", c.every((x) => !x || Number(x[2]) === 0 || Number(x[2]) === Number(x[1]) + 1) && c.some((x) => x && x[1] === "9" && x[2] === "10" && x[3] === "0.564"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 3: the picture names the thing and its turned part in white, and names it read only at the last sentence", ["a thing", "a thing, read", "turned around, in white"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if (n === 18) {
       const m = lines.map((x) => x.match(/^frame (\d+) · (?:before the read|along kept ([0-9.]+) · across kept ([0-9.]+) · turned ([0-9.]+)) · /));
-      check("scene 3: the line says the read's keeps and the share turned, from the tier LINE", m.every(Boolean), lines.find((x, k) => !m[k]));
-      check("scene 3: the read keeps 1.000 along the line and 0.879 across it, and turns 0.061 of the thing", m.some((x) => x && x[2] === "1.000" && x[3] === "0.879" && x[4] === "0.061"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 3: the picture names the thing read and its turned part in white", ["a thing, read", "turned around, in white"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 18: the line says the read's keeps and the share turned, from the tier LINE", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 18: the read keeps 1.000 along the line and 0.879 across it, and turns 0.061 of the thing", m.some((x) => x && x[2] === "1.000" && x[3] === "0.879" && x[4] === "0.061"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 18: the picture names the thing read and its turned part in white", ["a thing, read", "turned around, in white"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 4) {
       const m = lines.map((x) => x.match(/^frame (\d+) · spread: light ([0-9.]+), matter ([0-9.]+) cells · /));
@@ -265,7 +272,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     if (!existsSync(npath)) console.log(`note  no kernel at ${npath}: scene 3 is drawn by its referee (build it with engine/kernel/build_line.sh, then build-web.sh)`);
     const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0), landscape: existsSync(lpath) ? readFileSync(lpath) : new Uint8Array(0), line: existsSync(npath) ? readFileSync(npath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
-    for (const n of [1, 3, 4, 17, 14, 15, 16]) {
+    for (const n of [1, 3, 18, 4, 17, 14, 15, 16]) {
       const i = told.indexOf(n);
       const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
       w.hl_overlay(0, 0);
@@ -282,11 +289,11 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
         w.hl_advance(1 / 60);
         relay();
       }
-      if (n === 3) {
-        // the read about one line: the tier LINE is made when the scene owns slot 7, then its run
-        // starts afresh; the tier COPIES is let go
+      if (n === 3 || n === 18) {
+        // the reads on the tier LINE: it is made when the scene owns slot 7, then its run starts
+        // afresh; the tier COPIES is let go
         await relay.ready();
-        check("scene 3: one instance of kernel_line.wasm draws the read, and only slot 7 is owned", relay.slots[7] !== null && w.hl_tier_slots() === 0b10000000, `slots ${w.hl_tier_slots()}`);
+        check(`scene ${n}: one instance of kernel_line.wasm draws the reads, and only slot 7 is owned`, relay.slots[7] !== null && w.hl_tier_slots() === 0b10000000, `slots ${w.hl_tier_slots()}`);
         w.hl_story_begin(i);
         w.hl_view(z, yaw, pitch, W, H, 1, 0);
         w.hl_advance(1 / 60);
@@ -332,7 +339,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells the opening on the mesh and the land (1, 3, 4, 17, 14, 15), the gap (2), 5, 6, 9, 10, 11 and 12, and last the first frame (13) and its shake (16)", JSON.stringify(told) === "[1,3,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
+check("the story tells the opening on the mesh and the land (1, 3, 18, 4, 17, 14, 15), the gap (2), 5, 6, 9, 10, 11 and 12, and last the first frame (13) and its shake (16)", JSON.stringify(told) === "[1,3,18,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

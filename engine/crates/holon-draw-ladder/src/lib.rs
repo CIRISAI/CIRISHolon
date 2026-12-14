@@ -205,6 +205,23 @@ pub trait Scene {
     fn say_at(&self, _z: f64, _view: &View, _beat: usize) -> Option<[f32; 2]> {
         None
     }
+    /// The exact thing the story's sentence `beat` names, as a circle on the screen, device pixels
+    /// `[x, y, r]`: the engine rings it while the sentence is on show (after CEWPOS's spotlight).
+    /// `None`: no ring.
+    fn spotlight(&self, _z: f64, _view: &View, _beat: usize) -> Option<[f32; 3]> {
+        None
+    }
+}
+
+/// On rails no number is written on the picture (Eric, 2026-12-14): the numbers are behind the
+/// page's "i". A label with a digit keeps its words before a colon, if they have none; else it is
+/// not drawn.
+pub fn rails_words(text: &str) -> Option<String> {
+    if !text.chars().any(|c| c.is_ascii_digit()) {
+        return Some(text.to_string());
+    }
+    let head = text.split(':').next().unwrap_or("").trim();
+    (text.contains(':') && !head.is_empty() && !head.chars().any(|c| c.is_ascii_digit())).then(|| head.to_string())
 }
 
 /// CSS pixels at the top of the window kept for the page's own row of small controls and its
@@ -578,6 +595,18 @@ impl Ladder {
     #[allow(clippy::too_many_arguments)]
     pub fn picture_overlays(&self, text: &mut dyn holon_draw::ui::Text, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<(f64, Overlay)> {
         let mut o = self.overlays(z, yaw, pitch, width, height, dpr);
+        // on rails, words only: no number on the picture
+        if self.say.is_some() {
+            for (_, x) in o.iter_mut() {
+                x.labels = std::mem::take(&mut x.labels)
+                    .into_iter()
+                    .filter_map(|mut l| {
+                        l.text = rails_words(&l.text)?;
+                        Some(l)
+                    })
+                    .collect();
+            }
+        }
         let mut all: Vec<Label> = o.iter().flat_map(|(_, x)| x.labels.iter().cloned()).collect();
         layout_labels(&mut all, text, width, height, dpr, &self.drawn_marks);
         let mut it = all.into_iter();
@@ -810,6 +839,46 @@ impl Ladder {
         self.dominant(z).and_then(|i| self.scenes[i].action_line(z, width_px)).unwrap_or_else(|| story::cells_line(z, width_px))
     }
 
+    /// The ring round the thing the sentence on show names ([`Scene::spotlight`]): amber, drawn as
+    /// line marks in device pixels, faded in and out with the sentence and breathing slowly.
+    #[allow(clippy::too_many_arguments)]
+    pub fn spotlight(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Option<([f32; 3], f32)> {
+        let (i, t) = self.say?;
+        if i >= self.story_len() {
+            return None;
+        }
+        let (n, _) = self.story_home(i);
+        let hold = self.story_hold(i);
+        let (k, part) = story::beat_and_part(n, t, hold);
+        let sc = story::scene(n);
+        let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
+        let total: f64 = sc.sentences.iter().map(|x| weight(x)).sum();
+        let share = hold * sc.sentences.get(k).map_or(4.0, |x| weight(x)) / total;
+        let a = ((part * share / SAY_FADE).min((1.0 - part) * share / SAY_FADE)).clamp(0.0, 1.0) as f32;
+        let r = self.dominant(z)?;
+        let (_, view) = self.seen(r, z, yaw, pitch, width, height, dpr);
+        self.scenes[r].spotlight(z, &view, k).map(|c| (c, a))
+    }
+
+    /// [`Ladder::spotlight`] as marks: a ring of 72 short lines.
+    #[allow(clippy::too_many_arguments)]
+    pub fn spotlight_marks(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<holon_draw::Instance> {
+        let Some(([x, y, r], a)) = self.spotlight(z, yaw, pitch, width, height, dpr) else { return Vec::new() };
+        let d = dpr as f32;
+        let breathe = 0.75 + 0.25 * (clock as f32 * 2.4).sin();
+        let alpha = (235.0 * a * breathe) as u8;
+        let seg = 72;
+        (0..seg)
+            .map(|s| {
+                let a0 = std::f32::consts::TAU * s as f32 / seg as f32;
+                let a1 = std::f32::consts::TAU * (s + 1) as f32 / seg as f32;
+                let mut m = holon_draw::Instance::new(holon_draw::Kind::Line, [x + r * a0.cos(), y + r * a0.sin(), 0.0], [2.5 * d, 0.0, 0.0]).colour([212, 154, 54, alpha]);
+                m.aux = [x + r * a1.cos(), y + r * a1.sin(), 0.0];
+                m
+            })
+            .collect()
+    }
+
     /// The story's sentence drawn in the picture ([`Ladder::say`]): the sentence of the beat on
     /// show, in the STORY style, wrapped to its block, one label a line, centred on the point
     /// the dominant scene names ([`Scene::say_at`]) or in the band under the page's controls;
@@ -878,7 +947,8 @@ impl Ladder {
                 let bottom = (height as f32 - block - 8.0 * d).max(top);
                 // BESIDE WHAT IT NAMES: where the scene says, else just above its picture, else
                 // just below it, else in the band under the controls
-                let beside = self.drawn_box.map(|b| {
+                let ring = self.spotlight(z, yaw, pitch, width, height, dpr).map(|(c, _)| [c[0] - c[2], c[1] - c[2], c[0] + c[2], c[1] + c[2]]);
+                let beside = ring.or(self.drawn_box).map(|b| {
                     let above = b[1] - block - 16.0 * d;
                     let below = b[3] + 16.0 * d;
                     if above >= top {

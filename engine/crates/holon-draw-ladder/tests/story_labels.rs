@@ -68,6 +68,11 @@ fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
                     }
                 }
                 labels.extend(say);
+                for x in &labels {
+                    if laid && x.text.chars().any(|c| c.is_ascii_digit()) {
+                        out.push(format!("scene {n} t {t:.2}: a number on the picture on rails: {:?}", x.text));
+                    }
+                }
                 let rects: Vec<[f32; 4]> = labels.iter().map(|x| label_rect(x, &mut text, w, h, dpr)).collect();
                 for (a, ra) in rects.iter().enumerate() {
                     let la = &labels[a].text;

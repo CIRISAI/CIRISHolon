@@ -5,7 +5,7 @@ part of the story is that one read, met at a different size. Every number on the
 the engine in this repository. The records are listed at the end.
 
 The pages before this one are kept whole in `archive/2026-12-07/FRAME.md`,
-`archive/2026-12-13d/FRAME.md` and `archive/2026-12-14c/FRAME.md`.
+`archive/2026-12-13d/FRAME.md`, `archive/2026-12-14c/FRAME.md` and `archive/2026-12-14d/FRAME.md`.
 
 ## Space and time come in pieces
 
@@ -35,7 +35,10 @@ frame. Between reads, a thing is a wave. At a read, it is a particle.
 
 ## What a read does
 
-A read looks at a thing and turns part of it around. The part that turns shows in white.
+Once every frame, the world checks each thing. Each check turns part of it around. The part that
+turns shows in white. A check like this is called a read.
+
+A read looks at a thing and turns part of it around.
 
 Picture a lighthouse. The lamp turns, and once every turn someone looks at it. Between looks the
 beam could be anywhere. At a look it is somewhere. What you see depends on when in the turn you

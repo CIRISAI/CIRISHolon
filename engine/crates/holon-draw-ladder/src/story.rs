@@ -35,7 +35,7 @@ pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
 
 /// The words the story teaches, and the scene that teaches each. A taught word is used
 /// only from its scene on, and its scene is the first to use it (`tests/story_reading.rs`).
-pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 1), ("travel", 3), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 8), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
+pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 1), ("travel", 18), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 8), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
 
 // ---------------------------------------------------------------------------------------
 // chips
@@ -160,7 +160,7 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// numbered last and told second, between one cell and the counted gap ([`TOLD`]). Scenes 14 and 15
 /// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]). Scene 17,
 /// why light keeps one speed, is told between scene 4 and scene 14.
-pub static SCENES: [StoryScene; 17] = [
+pub static SCENES: [StoryScene; 18] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -194,23 +194,19 @@ pub static SCENES: [StoryScene; 17] = [
     },
     StoryScene {
         n: 3,
-        name: "what a read does",
+        name: "a check, once every frame",
         built: true,
         sentences: &[
-            "Each frame, things travel and are then read.",
-            "A read looks along one line.",
-            "What lies along that line is kept whole.",
-            "What lies across it fades a little.",
+            "Once every frame, the world checks each thing.",
+            "Each check turns part of it around.",
             "The part that turns shows in white.",
+            "A check like this is called a read.",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Kraus, Stinespring and Zurek",
         control: None,
         fine: &[
-            "COMPUTED AS YOU WATCH, ON THE KERNEL. The walk on the mesh read about one line (tier LINE, kernel_line.wasm, engine/kernel/SPEC_LINE.md): E_a = cos(theta) - i sin(theta) (sigma_a x tau_x) mixes the thing with its mirror through the half-turn about the axis a, here z. The thing starts with a flavour vector across every axis, B = (0.75, 0.375, 0.25), its mirror empty; at the scene's strength u = 1/8 (cos theta = 63/65, sin theta = 16/65) the read keeps what lies along z whole (0.286 to 0.286 of the count) and multiplies what lies across by 3713/4225 = 0.879 (0.958 to 0.842), Read.lean's read_mixture on an empty mirror; the share turned into the mirror, drawn in white, is 256/4225 = 0.061 (cp_out(3) over the count). The step under the read runs backward (ln_now with -u returns every value within 1.1e-16); the read, its partner let go, does not.",
-            "A READ KEEPS WHAT LIES ALONG ITS LINE. On a thing's flavour vector v a read about the unit axis n of strength e is e v + (1 - e)(n . v) n: it keeps the part along n whole and fades what lies across it (lean/CIRISHolon/Read.lean, read_axis and read_fixes_iff; ReadLine; lean/CIRISHolon/Meeting.lean, a read as a meeting of two things, each keeping what lies along the line). Reads about one axis compose and never undo (read_read), the count is never changed (count_kept), and underneath a read is a reversible step whose other half is not kept (read_mixture).",
-            "TO STAY OFF THE LINE, A PATTERN PAYS. In the record's own regime (RENT-CUT-1, 4,096 patterns) holding a pattern off the read's line costs 7.873 % a beat, and let go, half is left after 41 beats (lean/CIRISHolon/Meeting.lean: each side of a meeting keeps what lies along the line exactly and loses across it by what the other holds along it).",
-            "ONE READ ON EVERY FLOOR. Charge is where in the beat a thing is read (StraightLine.lean steps 6 and 9); three colours read together hold exact thirds (step 3); antimatter is the same read taken before the travel (Locks.lean, antiparticle_frame); one read gives exactly one of three copies a mass (conformance/unify/KEYSTONE1_READ.md, 1,296 of 1,296 modes).",
+            "COMPUTED AS YOU WATCH, ON THE KERNEL. The walk on the mesh read once every frame (tier LINE, kernel_line.wasm, engine/kernel/SPEC_LINE.md and amendment 4): a frame is a travel and then a read. The read E_a = cos(theta) - i sin(theta) (sigma_a x tau_x) about z mixes the thing with its mirror; each sweep across the block is one read. At the scene's strength u = 1/8 (cos theta = 63/65, sin theta = 16/65) the first read, on an empty mirror, keeps what lies along z whole and multiplies what lies across by 3713/4225 = 0.879, Read.lean's read_mixture; it turns 256/4225 = 0.061 of the thing into its mirror, drawn in white. Every later read keeps the count and the part along z (count_kept, dot_read); the numbers after each are the kernel's, bit for bit with its referee (G-LN10): after the tenth check 0.564 of the thing is in white.",
             "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh. The paper is papers/0/the_read.tex.",
         ],
         home: (crate::scenes::frame::mesh::READ_HOME, crate::scenes::frame::mesh::POSE.0, crate::scenes::frame::mesh::POSE.1),
@@ -482,14 +478,37 @@ pub static SCENES: [StoryScene; 17] = [
         ],
         home: (crate::scenes::frame::onespeed::ONESPEED_HOME, crate::scenes::frame::onespeed::POSE.0, crate::scenes::frame::onespeed::POSE.1),
     },
+    StoryScene {
+        n: 18,
+        name: "a read looks along one line",
+        built: true,
+        sentences: &[
+            "Each frame, things travel and are then read.",
+            "A read looks along one line.",
+            "What lies along that line is kept whole.",
+            "What lies across it fades a little.",
+            "The part that turns shows in white.",
+        ],
+        chips: &[Chip::Measured, Chip::OthersFirst],
+        credit: "Kraus, Stinespring and Zurek",
+        control: None,
+        fine: &[
+            "COMPUTED AS YOU WATCH, ON THE KERNEL. The walk on the mesh read about one line (tier LINE, kernel_line.wasm, engine/kernel/SPEC_LINE.md): E_a = cos(theta) - i sin(theta) (sigma_a x tau_x) mixes the thing with its mirror through the half-turn about the axis a, here z. The thing starts with a flavour vector across every axis, B = (0.75, 0.375, 0.25), its mirror empty; at the scene's strength u = 1/8 (cos theta = 63/65, sin theta = 16/65) the read keeps what lies along z whole (0.286 to 0.286 of the count) and multiplies what lies across by 3713/4225 = 0.879 (0.958 to 0.842), Read.lean's read_mixture on an empty mirror; the share turned into the mirror, drawn in white, is 256/4225 = 0.061 (cp_out(3) over the count). The step under the read runs backward (ln_now with -u returns every value within 1.1e-16); the read, its partner let go, does not.",
+            "A READ KEEPS WHAT LIES ALONG ITS LINE. On a thing's flavour vector v a read about the unit axis n of strength e is e v + (1 - e)(n . v) n: it keeps the part along n whole and fades what lies across it (lean/CIRISHolon/Read.lean, read_axis and read_fixes_iff; ReadLine; lean/CIRISHolon/Meeting.lean, a read as a meeting of two things, each keeping what lies along the line). Reads about one axis compose and never undo (read_read), the count is never changed (count_kept), and underneath a read is a reversible step whose other half is not kept (read_mixture).",
+            "TO STAY OFF THE LINE, A PATTERN PAYS. In the record's own regime (RENT-CUT-1, 4,096 patterns) holding a pattern off the read's line costs 7.873 % a beat, and let go, half is left after 41 beats (lean/CIRISHolon/Meeting.lean: each side of a meeting keeps what lies along the line exactly and loses across it by what the other holds along it).",
+            "ONE READ ON EVERY FLOOR. Charge is where in the beat a thing is read (StraightLine.lean steps 6 and 9); three colours read together hold exact thirds (step 3); antimatter is the same read taken before the travel (Locks.lean, antiparticle_frame); one read gives exactly one of three copies a mass (conformance/unify/KEYSTONE1_READ.md, 1,296 of 1,296 modes).",
+            "WHOSE RESULTS THESE ARE. A damping that keeps one axis and shrinks the plane across it is the phase-damping channel; its two-operator form is Kraus's; that it is one reversible step with a partner that is then let go is Stinespring's theorem; that the axis kept is chosen by how a thing meets its surroundings is Zurek's pointer basis, after Joos and Zeh. The paper is papers/0/the_read.tex.",
+        ],
+        home: (crate::scenes::frame::mesh::LINE_HOME, crate::scenes::frame::mesh::POSE.0, crate::scenes::frame::mesh::POSE.1),
+    },
 ];
 
 /// The order the story tells its scenes in: the opening on the mesh and the land, in the cell's own
-/// band (space and time 1, what a read does 3, what mass is 4, why light keeps one speed 17, three
+/// band (space and time 1, a check once every frame 3, a read along one line 18, what mass is 4, why light keeps one speed 17, three
 /// copies 14, one read shared 15); the counted gap (2); the rest by number; and last the first frame
 /// (13) and its shake (16), the story's one jump back down the zoom, to the cell, under "the
 /// smallest and the biggest are tied together". Every other step is the order of the zoom.
-pub const TOLD: [u8; 17] = [1, 3, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
+pub const TOLD: [u8; 18] = [1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {

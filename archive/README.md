@@ -271,3 +271,9 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `FRAME.md` | the frame in plain words with the ladder's opening on clouds, strips of cells, balls and sticks | `FRAME.md`, written on 2026-12-14 with the opening on the mesh: space stacked in three directions, a thing moving one cell in each, the read turning part of it around (shown in white), and matter's front at one cell a frame while most of it falls behind |
+
+## 2026-12-14d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `FRAME.md` | the frame in plain words with the opening on the mesh, where a read was named before it was shown | `FRAME.md`, written on 2026-12-14 with "What a read does" opening on the check: once every frame the world checks each thing, each check turns part of it around, shown in white, and a check like this is called a read (Eric's ask, the research lead's sentences); the summary line kept |

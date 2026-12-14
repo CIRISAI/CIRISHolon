@@ -49,6 +49,10 @@ const plants = [
     '(f64.store offset=200 (local.get $p) (f64.const 0.0))',
     '(f64.store offset=200 (local.get $p) (f64.const 0.0))\n    (f64.store offset=192 (local.get $p) (f64.const 0.0))')]]],
   ['P-LN8', 'the scene sends u = 0.25', ['G-LN8'], [], { scene: edit('const LINE_U: f64 = 0.125;', 'const LINE_U: f64 = 0.25;') }],
+  ['P-LN10', 'scene 2 reads every second frame', ['G-LN10'], [], { scene: edit('const READ_EVERY: i32 = 1;', 'const READ_EVERY: i32 = 2;') }],
+  ['P-LN10b', 'ln_now stores ss <- ss x 1.5, on scene 2\'s stream', ['G-LN10'], [[W, edit(
+    '(f64.store offset=0 (global.get $LINEB) (local.get $cc))',
+    '(local.set $ss (f64.mul (local.get $ss) (f64.const 1.5)))\n  (f64.store offset=0 (global.get $LINEB) (local.get $cc))')]]],
   ['P-LN9', 'cp_back applies the plain row whatever the logged lax', ['G-LN9'], [[W, edit(
     '(f64.const -1.0)) (i32.load offset=4 (local.get $lg))',
     '(f64.const -1.0)) (i32.const 0)', 2)]]],
@@ -61,7 +65,7 @@ const build = (dir, out) => {
 const gate = (wasm, ids, extra = []) => {
   const r = spawnSync(process.execPath, [join(here, 'gate_line.mjs'), wasm, '--only', ids.join(','), ...extra], { encoding: 'utf8', maxBuffer: 1 << 28 });
   const lines = {};
-  for (const l of r.stdout.split('\n')) { const m = l.match(/^(G-LN\d) [^:]*: (GREEN|RED)\s+(.*)$/); if (m) lines[m[1]] = { v: m[2], n: m[3] }; }
+  for (const l of r.stdout.split('\n')) { const m = l.match(/^(G-LN\d+) [^:]*: (GREEN|RED)\s+(.*)$/); if (m) lines[m[1]] = { v: m[2], n: m[3] }; }
   return { status: r.status, lines, out: r.stdout + r.stderr };
 };
 
@@ -70,12 +74,12 @@ fs.mkdirSync(work, { recursive: true });
 const src = join(here, 'src_line');
 const copySrc = (to) => { fs.mkdirSync(to, { recursive: true }); for (const f of fs.readdirSync(src)) fs.copyFileSync(join(src, f), join(to, f)); };
 
-const ALL = ['G-LN0', 'G-LN1', 'G-LN2', 'G-LN3', 'G-LN4', 'G-LN5', 'G-LN6', 'G-LN7', 'G-LN8', 'G-LN9'];
+const ALL = ['G-LN0', 'G-LN1', 'G-LN2', 'G-LN3', 'G-LN4', 'G-LN5', 'G-LN6', 'G-LN7', 'G-LN8', 'G-LN9', 'G-LN10'];
 if (!only && !noControl) {
   const ctlDir = join(work, 'control'), ctlWasm = join(work, 'control.wasm');
   copySrc(ctlDir); build(ctlDir, ctlWasm);
   const ctl = gate(ctlWasm, ALL);
-  console.log(`control (unplanted): ${ctl.status === 0 ? 'G-LN0 to G-LN9 GREEN' : 'NOT GREEN'}`);
+  console.log(`control (unplanted): ${ctl.status === 0 ? 'G-LN0 to G-LN10 GREEN' : 'NOT GREEN'}`);
   if (ctl.status !== 0) { console.log(ctl.out); process.exit(1); }
 }
 

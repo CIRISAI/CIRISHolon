@@ -296,7 +296,7 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
     let flat = frame_md.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(flat.contains(story::END_SENTENCE), "the end sentence is FRAME.md's, word for word");
     // and each scene's sentences are FRAME.md's, cut not rephrased: every sentence of a FRAME.md beat is in the file
-    for sc in story::SCENES.iter().filter(|s| [1, 3, 4, 5, 6, 7, 8, 11, 12, 14, 15, 17].contains(&s.n)) {
+    for sc in story::SCENES.iter().filter(|s| [1, 3, 18, 4, 5, 6, 7, 8, 11, 12, 14, 15, 17].contains(&s.n)) {
         for s in sc.sentences {
             let ok_in_frame = flat.contains(s) || flat.contains(&s.replace("traveling", "traveling").replace("left-over", "left-over"));
             let own = ["Each frame steps through the three directions in turn.", "Three frames make one beat, and the directions trade places like a braid."].contains(s);

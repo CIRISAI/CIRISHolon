@@ -288,6 +288,43 @@ if (want('G-LN9')) {
   } catch (e) { report('G-LN9 back from the log', false, `trap: ${e.message}`); }
 }
 
+// ---- G-LN10, scene 2's stream: one read every frame (amendment 4) --------------------------------
+if (want('G-LN10')) {
+  try {
+    const src = existsSync(scenePath) ? readFileSync(scenePath, 'utf8') : '';
+    const mu = src.match(/const LINE_U: f64 = ([-0-9.e]+);/), ma = src.match(/const LINE_AXIS: i32 = (\d+);/), me = src.match(/const READ_EVERY: i32 = (\d+);/);
+    const pinPath = join(here, 'pins_line_scene.json');
+    if (!mu || !ma || !me) report('G-LN10 scene 2', false, `the scene's LINE_U, LINE_AXIS or READ_EVERY not found in ${scenePath}`);
+    else if (!existsSync(pinPath)) report('G-LN10 scene 2', false, 'no pin file pins_line_scene.json');
+    else {
+      const u = parseFloat(mu[1]), a = parseInt(ma[1], 10), every = parseInt(me[1], 10);
+      const pin = JSON.parse(readFileSync(pinPath, 'utf8'));
+      let bad = 0, first = null, rows = 0, wKept = 0;
+      const miss = (w) => { bad++; if (!first) first = w; };
+      if (u !== 0.125 || a !== 2 || every !== 1) miss(`the scene's stream is u ${u}, axis ${a}, a read every ${every} frame(s); staked 0.125, 2, 1`);
+      const X = fresh(); X.cp_init(4); X.ln_clear(0);
+      const row = () => { const o = Array.from({ length: 64 }, (_, k) => hexOf(X.cp_out(k))); const want = pin.out[rows]; o.forEach((h, k) => { if (h !== want[k]) miss(`row ${rows} cp_out(${k}) ${h} against the referee's ${want[k]}`); }); rows++; };
+      row();
+      const b0 = Bv(X, 0), n0 = nOf(X, 0);
+      X.ln_now(0, 0.125, 2); row();
+      const b1 = Bv(X, 0), n1 = nOf(X, 0);
+      const wA = 0.25 / 0.875, wX = Math.sqrt(0.75 * 0.75 + 0.375 * 0.375) / 0.875, wX1 = wX * (3713 / 4225);
+      const firstReads = [[b0[2] / n0, wA], [Math.hypot(b0[0], b0[1]) / n0, wX], [b1[2] / n1, wA], [Math.hypot(b1[0], b1[1]) / n1, wX1]];
+      firstReads.forEach(([v, w], k) => { if (!(Math.abs(v - w) <= 2e-12)) miss(`the first read's value ${k}: ${v} against ${w}`); });
+      for (let f = 1; f <= 9; f++) {
+        X.cp_frame(1); row();
+        const bb = Bv(X, 0), nb = nOf(X, 0);
+        X.ln_now(0, 0.125, 2); row();
+        const ba = Bv(X, 0), na = nOf(X, 0);
+        const dn = Math.abs(na - nb), dz = Math.abs(ba[2] - bb[2]); wKept = Math.max(wKept, dn, dz);
+        if (!(dn <= 2e-12 && dz <= 2e-12)) miss(`read after frame ${f}: count off by ${dn}, along off by ${dz}`);
+      }
+      const turned = X.cp_out(3) / nOf(X, 0);
+      report('G-LN10 scene 2', bad === 0 && rows === 20, `the scene reads u ${u} about axis ${a} every ${every} frame(s); the first read on the emptied mirror: along ${(b1[2] / n1).toFixed(6)}, across ${(Math.hypot(b1[0], b1[1]) / n1).toFixed(6)}; nine later reads keep the count and the along part within ${fmt(wKept)} (bar 2e-12); ${rows} rows of cp_out(0..63) against the referee's pins, EXACT; turned share after frame 9: ${turned.toFixed(6)}; ${bad} failing${first ? `; first: ${first}` : ''}`);
+    }
+  } catch (e) { report('G-LN10 scene 2', false, `trap: ${e.message}`); }
+}
+
 const ok = results.every((x) => x);
 console.log(ok ? `LINE: all ${results.length} gates GREEN` : `LINE: ${results.filter((x) => !x).length} of ${results.length} gates RED`);
 process.exit(ok ? 0 : 1);

@@ -229,6 +229,13 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
             params[holon_draw::PARAM_DIM + 3] = (weight * share) as f32;
             tiles.push(holon_draw::Tile { id: 9990 + k as u64, origin: [0.0; 3], version: 1, layer: 240, screen: true, params, marks: std::mem::take(&mut ui.marks) });
         }
+        // the ring round the thing the sentence names (`Scene::spotlight`)
+        let ring = s.ladder.spotlight_marks(z, yaw, pitch, width, height, dpr, clock);
+        if !ring.is_empty() {
+            let mut params = holon_draw::PARAMS_NEUTRAL;
+            params[holon_draw::PARAM_DIM + 3] = share as f32;
+            tiles.push(holon_draw::Tile { id: 9988, origin: [0.0; 3], version: 1, layer: 239, screen: true, params, marks: ring });
+        }
         // the story's sentence, in the picture beside what it names (`hl_story_say`)
         let say = s.ladder.say_labels(&mut s.text, z, yaw, pitch, width, height, dpr);
         if !say.is_empty() {

@@ -1,0 +1,298 @@
+{
+ "step": 1,
+ "date": "2026-12-08T01:06:59.841Z",
+ "n_per_function": 4194304,
+ "functions": {
+  "l1_sin": {
+   "classes": {
+    "pins": 4107,
+    "near-half": 10488,
+    "half": 90,
+    "edge": 10,
+    "trap": 5,
+    "drawn": 4179604
+   },
+   "traps_pinned": 5,
+   "input_sha256": "ca3d79aa43ddb5958d534fb8312a79d6327a5fdf04bb0aa1c50c760f3e15ca93",
+   "green": true,
+   "runs": [
+    {
+     "shape": "64x1",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "256x127",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (1 of 2)",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (2 of 2)",
+     "diffs": 0,
+     "first": null
+    }
+   ]
+  },
+  "l1_cos": {
+   "classes": {
+    "pins": 4107,
+    "near-half": 10488,
+    "half": 90,
+    "edge": 10,
+    "trap": 5,
+    "drawn": 4179604
+   },
+   "traps_pinned": 5,
+   "input_sha256": "ca3d79aa43ddb5958d534fb8312a79d6327a5fdf04bb0aa1c50c760f3e15ca93",
+   "green": true,
+   "runs": [
+    {
+     "shape": "64x1",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "256x127",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (1 of 2)",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (2 of 2)",
+     "diffs": 0,
+     "first": null
+    }
+   ]
+  },
+  "g_atan": {
+   "classes": {
+    "edge": 8,
+    "branch": 206,
+    "drawn": 4194090
+   },
+   "traps_pinned": 0,
+   "input_sha256": "fe81df6be5642553cfefeb2af42e51e94a035ca1b13a92838b8bfe86237e3a43",
+   "green": true,
+   "runs": [
+    {
+     "shape": "64x1",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "256x127",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (1 of 2)",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (2 of 2)",
+     "diffs": 0,
+     "first": null
+    }
+   ]
+  },
+  "g_sqrt": {
+   "classes": {
+    "edge": 9,
+    "subnormal": 65536,
+    "drawn": 4128759
+   },
+   "traps_pinned": 0,
+   "input_sha256": "1363179ecfda5137ea927bb64311c9b63a84cbd3c6ed70f1a7160e62baaaa937",
+   "green": true,
+   "runs": [
+    {
+     "shape": "64x1",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "256x127",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (1 of 2)",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (2 of 2)",
+     "diffs": 0,
+     "first": null
+    }
+   ]
+  },
+  "g_div": {
+   "classes": {
+    "edge": 248,
+    "subnormal-operand": 131072,
+    "subnormal-result": 131072,
+    "drawn": 3931912
+   },
+   "traps_pinned": 0,
+   "input_sha256": "72d63a53adaaf8cefbc4fdf02f27bdc53136908b273643e49f7df204b4e6500a",
+   "green": true,
+   "runs": [
+    {
+     "shape": "64x1",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "256x127",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (1 of 2)",
+     "diffs": 0,
+     "first": null
+    },
+    {
+     "shape": "1024xlargest, again (2 of 2)",
+     "diffs": 0,
+     "first": null
+    }
+   ]
+  }
+ },
+ "plants": {
+  "XP22": {
+   "l1_sin": {
+    "diffs": 17704,
+    "first": {
+     "i": 76,
+     "x": "0x4032aa2b51959e76",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfc78629a79dcd5a",
+     "device": "0xbfc78629a79dcd5b"
+    }
+   },
+   "l1_cos": {
+    "diffs": 17550,
+    "first": {
+     "i": 29,
+     "x": "0x3ffbc4ddac7595d0",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfc4fead673a77d1",
+     "device": "0xbfc4fead673a77d0"
+    }
+   },
+   "g_atan": {
+    "diffs": 4789,
+    "first": {
+     "i": 1307,
+     "x": "0xbfc9a9698351c840",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfc95375d5c89410",
+     "device": "0xbfc95375d5c8940f"
+    }
+   },
+   "g_sqrt": {
+    "diffs": 0,
+    "first": null
+   },
+   "g_div": {
+    "diffs": 0,
+    "first": null
+   },
+   "ptx_gate": "RED",
+   "bit_differences": 40043,
+   "caught": true
+  },
+  "XP26": {
+   "l1_sin": {
+    "diffs": 8,
+    "first": {
+     "i": 4097,
+     "x": "0x3fe921fb54442d18",
+     "y": "0x0000000000000000",
+     "kernel": "0x3fe6a09e667f3bcc",
+     "device": "0x3fe6a09e667f3bcd"
+    }
+   },
+   "l1_cos": {
+    "diffs": 2,
+    "first": {
+     "i": 5977,
+     "x": "0xc044d02421c87558",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfe6a09e667f3bd2",
+     "device": "0xbfe6a09e667f3bd1"
+    }
+   },
+   "g_atan": {
+    "diffs": 0,
+    "first": null
+   },
+   "g_sqrt": {
+    "diffs": 0,
+    "first": null
+   },
+   "g_div": {
+    "diffs": 0,
+    "first": null
+   },
+   "ptx_gate": "RED",
+   "bit_differences": 10,
+   "caught": true
+  }
+ },
+ "build": {
+  "unit": "step1",
+  "plant": "none",
+  "nvcc_flags": "-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off",
+  "wasm_sha256": "1ffaf3fdc277b329f759c00f2b445f2f82c3d4ef737e145af26b7b480ac1cae4",
+  "leaves_sha256": "bec5c049c0ce92d56651cb3e6b6bea8494432f446c0c175252433db39b4f8c01",
+  "ptx_sha256": "8dab778f1f04135b4230f256ec159d1860e415589d82423aefcdb683206ff219",
+  "bin_sha256": "0bb7f38671f4e8466cc6aa51e6697be5b5ba2f735889b31aa5c7767dfcf725dd",
+  "nvcc": "Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ",
+  "driver": "580.142",
+  "ptx_f64_arith": "91",
+  "ptx_f64_without_rn": "0",
+  "ptx_fma_mad_rcp_approx": "0",
+  "ptx_gate": "GREEN"
+ },
+ "ptx_gate": "GREEN",
+ "verdict": "GREEN"
+}

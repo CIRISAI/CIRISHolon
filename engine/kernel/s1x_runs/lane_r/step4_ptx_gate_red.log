@@ -1,0 +1,13 @@
+unit=sxr
+plant=none
+inline=all
+nvcc_flags=-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off
+wasm_sha256=dc5d19d7af5c1641280b37e170133ad63353666b586500a04a967b85b0561038
+leaves_sha256=45973f28f2236040fbf5b629ad1e12758324ca7ec1fe2594b9f2269c7e4fb58c
+ptx_sha256=5a0e6d9956535d202b734197e174f22e11be897d25832b21e12a94798f2e904b
+bin_sha256=93b390e377715af4ab0a1074410e0c92f3864e1e493fa3114dfd95e8be7b4cde
+nvcc=Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 
+driver=580.142
+ptx_f64_arith=1458 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=15
+ptx_gate=RED
+translated 57 functions (x0_op, f187, l1_sincos, f186, a_exp, sxr_branch_s, r_ent, sx_cmul, r_bq, r_vec, r_phi, r_sn, r_phi_set, r_tp, r_refuse, r_sig_ok, r_fin, sxr_fid_out_s, r_fid, sxr_deriv_s, r_deriv_g, r_out, r_sxs, r_m2mul, r_blk, r_rho, r_deriv_a, r_axpy, r_sp, r_pent, r_sent, r_t2, r_ps, r_zero, r_ch_ok, r_read_a3, r_read_a2, r_m2add, r_m2scale, r_mst, sxr_read_l1, r_read_g, r_blk_store, r_read_a, sxr_fid_s, sxr_walk_s, sxr_rho_set_s, sxr_pure_s, sxr_block_s, r_copy64, r_bq_one, r_beat, sx_mul, sx_rot, sx_sc, sx_pick, sxr_subs_s), 7904 statements

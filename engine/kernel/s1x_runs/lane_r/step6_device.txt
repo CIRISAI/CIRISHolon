@@ -1,0 +1,57 @@
+grace-sched: 221255-62a132 queued: holon:s1x XR3(1) device rows, peak 6 GB (declared), cap 7.5 GB, low
+batch 0: 1024 segments; so far 1024 equal, 0 not
+batch 1: 1024 segments; so far 2048 equal, 0 not
+batch 2: 1024 segments; so far 3072 equal, 0 not
+batch 3: 1024 segments; so far 4096 equal, 0 not
+batch 4: 1024 segments; so far 5120 equal, 0 not
+batch 5: 1024 segments; so far 6144 equal, 0 not
+batch 6: 1024 segments; so far 7168 equal, 0 not
+batch 7: 1024 segments; so far 8192 equal, 0 not
+batch 8: 1024 segments; so far 9216 equal, 0 not
+batch 9: 1024 segments; so far 10240 equal, 0 not
+batch 10: 1024 segments; so far 11264 equal, 0 not
+batch 11: 1024 segments; so far 12288 equal, 0 not
+batch 12: 1024 segments; so far 13312 equal, 0 not
+batch 13: 1024 segments; so far 14336 equal, 0 not
+GPU_RUN STOP at 83 C: the run is stopped
+GPU_RUN mode bit attempt 1: rc 143, samples 2064, max temperature 83 C, thermal/power throttle flags during the run 0x24
+grace-sched: 223350-535fc6 queued: holon:s1x XR3(1) device rows, the rest, peak 6 GB (declared), cap 7.5 GB, low
+batch 0: 392 segments; so far 392 equal, 0 not
+GPU_RUN STOP at 83 C: the run is stopped
+GPU_RUN mode bit attempt 1: rc 143, samples 144, max temperature 83 C, thermal/power throttle flags during the run 0x24
+grace-sched: 234528-ee1618 queued: holon:s1x XR3(1) device rows, slice s00, peak 6 GB (declared), cap 7.5 GB, low
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 141, max temperature 81 C, thermal/power throttle flags during the run 0x0
+grace-sched: 235403-caac2c queued: holon:s1x XR3(1) device rows, slice s01, peak 6 GB (declared), cap 7.5 GB, low
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 135, max temperature 79 C, thermal/power throttle flags during the run 0x24
+grace-sched: 235513-40a073 queued: holon:s1x XR3(1) device rows, slice s02, peak 6 GB (declared), cap 7.5 GB, low
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 137, max temperature 81 C, thermal/power throttle flags during the run 0x24
+grace-sched: 235911-554cc3 queued: holon:s1x XR3(1) device rows, slice s03, peak 0.5 GB (learned (3 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 136, max temperature 81 C, thermal/power throttle flags during the run 0x24
+grace-sched: 000054-33e7f1 queued: holon:s1x XR3(1) device rows, slice s04, peak 0.5 GB (learned (4 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 135, max temperature 80 C, thermal/power throttle flags during the run 0x24
+grace-sched: 000152-24ee61 queued: holon:s1x XR3(1) device rows, slice s05, peak 0.5 GB (learned (5 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 135, max temperature 79 C, thermal/power throttle flags during the run 0x0
+grace-sched: 000335-abdf8d queued: holon:s1x XR3(1) device rows, slice s06, peak 0.5 GB (learned (6 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 134, max temperature 80 C, thermal/power throttle flags during the run 0x0
+grace-sched: 000418-d63b90 queued: holon:s1x XR3(1) device rows, slice s07, peak 0.6 GB (learned (7 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 135, max temperature 80 C, thermal/power throttle flags during the run 0x0
+grace-sched: 000501-26b2cc queued: holon:s1x XR3(1) device rows, slice s08, peak 0.6 GB (learned (8 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 134, max temperature 80 C, thermal/power throttle flags during the run 0x24
+grace-sched: 000628-a61be3 queued: holon:s1x XR3(1) device rows, slice s09, peak 0.6 GB (learned (9 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 134, max temperature 79 C, thermal/power throttle flags during the run 0x24
+grace-sched: 000711-04b4e5 queued: holon:s1x XR3(1) device rows, slice s10, peak 0.7 GB (learned (10 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 134, max temperature 79 C, thermal/power throttle flags during the run 0x24
+grace-sched: 000754-abe049 queued: holon:s1x XR3(1) device rows, slice s11, peak 0.7 GB (learned (11 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+GPU_RUN mode bit attempt 1: rc 0, samples 134, max temperature 79 C, thermal/power throttle flags during the run 0x24

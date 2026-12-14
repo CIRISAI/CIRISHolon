@@ -1,0 +1,9 @@
+038015329521f45a44cedbdb05948cce2d1d5bc6cd7a800609b8d926a3863e4f  src/drift.rs  engine/crates/holon-closure/src/drift.rs
+b985a89538f751f0144aeccf1b40aa0370aaffa6ecdf99a67c8654aa2a55a4cb  src/held_reads.rs  engine/crates/holon-closure/src/held_reads.rs
+974ba874c5e95bf46db2d84ed9d8c946bb0edb04081b0860cd8d4ad83fb2e649  src/held_charge.rs  engine/crates/holon-closure/src/held_charge.rs
+516b58b14a26e69e3737c94e8adb437be4ae9dc13f28c27f67cfceaceadf8606  src/walk3.rs  engine/crates/holon-closure/src/walk3.rs
+0ca553780701ebc2c5c3213b52459523bd90b6b7e9f371fbd9552ccc4572f58f  examples/drift1.rs  engine/crates/holon-closure/examples/drift1.rs
+3b929e8744f7aae50b68ba2dd0922fd521d1714f0318faff4820126435554e83  bound/engine/crates/holon-closure/src/lib.rs  engine/crates/holon-closure/src/lib.rs
+de84b1075dc30d8f14c5a08e23a92aeb8f51604755a62dbd23920310150fe24d  bound/engine/crates/holon-closure/Cargo.toml  engine/crates/holon-closure/Cargo.toml
+d8d4a529a0cf5d3c54f31e78fd5c0373bec7144b7bd1028c5de2bd1c4aefbccf  bound/engine/Cargo.lock  engine/Cargo.lock
+abaf1f54eb1196edc91456db701d18cca13b1e636cd04acaafe872dbf500e2f2  bound/engine/rust-toolchain.toml  engine/rust-toolchain.toml

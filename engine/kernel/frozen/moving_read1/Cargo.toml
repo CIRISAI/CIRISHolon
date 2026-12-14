@@ -1,0 +1,23 @@
+# SPEC_S1X amendment 2 (lane R) section 1: the frozen crate of MOVING-READ-1's instrument at 0c74eddc. Outside the engine workspace (its
+# own `[workspace]`; `kernel/frozen/moving_read1` is in engine/Cargo.toml's `exclude`). The three bound sources are verbatim: the two
+# modules under src/ and the record's driver under examples/ (it was `src/bin/moving_read1.rs`; it compiles unchanged as an example).
+# The files bound "for the build" are kept under bound/ at their repository paths. DIGESTS lists every one; gater_ref checks each
+# against amendment 2 section 1 and against `git show 0c74eddc:<path>`. The library is named `holon_closure` so the driver compiles
+# verbatim; the package has its own name.
+[package]
+name = "holon-moving-read1-frozen"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "holon_closure"
+path = "src/lib.rs"
+
+[dependencies]
+
+[workspace]
+
+[profile.release]
+debug = true

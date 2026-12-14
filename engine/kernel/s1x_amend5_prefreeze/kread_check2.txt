@@ -1,0 +1,7 @@
+proposed plant dag read without conj (K^T): RHO parts differing 477845 of 480384; records 48 of 48
+proposed plant K0 RHO summed in falling k (fragment only): RHO parts differing 269837 of 480384; records 48 of 48
+proposed plant host weights of h/2: largest RHO part moved after one period 1.763e-4
+XK-P5 with C1 moved 1e-12 relative: largest XK3 ratio 1.850e-2 (the plant alone 1.586e-2)
+XK-P5 with C1 moved 1e-11 relative: largest XK3 ratio 2.379e-2 (the plant alone 2.379e-2)
+XK-P5 with C1 moved 1e-10 relative: largest XK3 ratio 2.617e-1 (the plant alone 2.617e-1)
+XK-P5 with C1 moved 1e-9 relative: largest XK3 ratio 2.749e+0 (the plant alone 2.712e+0)

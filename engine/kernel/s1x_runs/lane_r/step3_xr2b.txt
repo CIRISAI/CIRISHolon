@@ -1,0 +1,3 @@
+XR2(b) block: 0 reads, ratio to bar median 0.000e0 99.9% 0.000e0 largest 0.000e0; over the bar 0; BQ largest difference 9.992e-16 (printed)
+XR2(b) read: 1256 reads, ratio to bar median 1.817e-3 99.9% 3.172e-2 largest 4.758e-2; over the bar 0; BQ largest difference 0.000e0 (printed)
+XR2(b) GREEN

@@ -1,0 +1,28 @@
+XG4 pins pins.sha256 pins.json: byte-identical
+XG4 pins pins1r.sha256 src/a1_table1r.wat: byte-identical
+XG4 pins pins1r.sha256 pins1r.json: byte-identical
+XG4 pins pins2.sha256 pins2.json: byte-identical
+XG4 pins pins2.sha256 src/91_table2.wat: byte-identical
+XG4 pins pins3.sha256 pins3.json: byte-identical
+XG4 pins pins3.sha256 src/61_table3.wat: byte-identical
+XG4 pins pins3n.sha256 pins3n.json: byte-identical
+XG4 pins pins3n.sha256 src/96_table3n.wat: byte-identical
+XG4 pins pins3p.sha256 src/62_table3p.wat: byte-identical
+XG4 pins pins3p.sha256 pins3p.json: byte-identical
+XG4 pins pins4.sha256 pins4.json: byte-identical
+XG4 pins pins4.sha256 src/98_table4.wat: byte-identical
+XG4 pins pinsl1.sha256 pinsl1.json: byte-identical
+XG4 pins pinsl1.sha256 src/b1_table_l1.wat: byte-identical
+XG4 regenerated committed pins and tables changed in git: 0
+XG4 kernel.wasm sha256 36f539a719a56204474263a021ceb7642ecef6cd8abee061f20b5ff40b61f733
+XG4 gate gate.mjs: rc 0; K8 kernel: size_bytes=170569 min_mean_frame1_ms=0.006544 (straight, a=0.9, 20 repeats)
+XG4 gate gate1r.mjs: rc 0; S1R: 6 of 6 gates green
+XG4 gate gate2.mjs: rc 0; G9 cost: wasm_bytes=170569 us_per_g_frame1=1.4 (straight2(1), best of 5)
+XG4 gate gate3.mjs: rc 0; J8 cost: wasm_bytes=170569 us_per_w3_frame1=2169.5 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=2093.1 (w3_set_budget(1, 262144))
+XG4 gate gate3n.mjs: rc 0; N8 cost: wasm_bytes=170569
+XG4 gate gate3p.mjs: rc 1; Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits
+XG4 gate gate3p.mjs: in its recorded state (branch (b): Q5 red, the line equal to S1P_RESULTS.md's)
+XG4 gate gate4.mjs: rc 0; A9 cost: wasm_bytes=170569 acuity4_run_ms=237
+XG4 gate gatel1.mjs: rc 0; L1 kernel gates: PASS
+XG4 gate gatex.mjs: rc 0; XG1 GREEN
+XG4 GREEN

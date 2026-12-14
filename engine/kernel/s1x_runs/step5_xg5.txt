@@ -1,0 +1,35 @@
+XG5 start: grace-sched box: 24.9 GB available, 24.9 GB once running jobs peak, 175.4 GB disk free | ksm: on, 122 pages merged into 3, net 0.00 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off) | running: nothing; device NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 16376 MiB, 69, 0 %, 0x0000000000000001
+XG5 saturation XG5 device fn 10 records 1 block 128 passes 371 seconds 2.002 beats_per_second 4.744600e+04 split_ms up 1.8 kernel 1994.3 down 3.8 host 1.8 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 2 block 128 passes 390 seconds 2.004 beats_per_second 9.964971e+04 split_ms up 1.9 kernel 1996.7 down 3.4 host 1.9 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 4 block 128 passes 387 seconds 2.000 beats_per_second 1.981380e+05 split_ms up 1.9 kernel 1993.0 down 3.4 host 1.8 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 8 block 128 passes 385 seconds 2.000 beats_per_second 3.941619e+05 split_ms up 1.9 kernel 1992.0 down 4.7 host 1.8 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 16 block 128 passes 385 seconds 2.001 beats_per_second 7.882450e+05 split_ms up 2.0 kernel 1991.8 down 5.1 host 1.8 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 32 block 128 passes 384 seconds 2.002 beats_per_second 1.571350e+06 split_ms up 2.1 kernel 1993.0 down 5.0 host 1.8 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 64 block 128 passes 214 seconds 2.008 beats_per_second 1.745732e+06 split_ms up 1.3 kernel 2003.3 down 2.7 host 1.0 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 128 block 128 passes 109 seconds 2.011 beats_per_second 1.776210e+06 split_ms up 0.8 kernel 2007.8 down 1.7 host 0.5 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 256 block 128 passes 109 seconds 2.015 beats_per_second 3.545149e+06 split_ms up 1.2 kernel 2010.8 down 2.5 host 0.5 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 512 block 128 passes 109 seconds 2.017 beats_per_second 7.081907e+06 split_ms up 1.2 kernel 2011.7 down 3.9 host 0.5 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 1024 block 128 passes 108 seconds 2.015 beats_per_second 1.405104e+07 split_ms up 2.0 kernel 2005.7 down 6.7 host 0.5 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 2048 block 128 passes 107 seconds 2.010 beats_per_second 2.791648e+07 split_ms up 4.4 kernel 1987.5 down 17.1 host 0.5 device_mem_used_MiB 282 refused 0
+XG5 saturation XG5 device fn 10 records 4096 block 128 passes 106 seconds 2.005 beats_per_second 5.543546e+07 split_ms up 8.3 kernel 1969.0 down 27.2 host 0.6 device_mem_used_MiB 284 refused 0
+XG5 saturation XG5 device fn 10 records 8192 block 128 passes 105 seconds 2.017 beats_per_second 1.091783e+08 split_ms up 17.0 kernel 1952.2 down 47.0 host 0.6 device_mem_used_MiB 286 refused 0
+XG5 saturation XG5 device fn 10 records 16384 block 128 passes 53 seconds 2.030 beats_per_second 1.094925e+08 split_ms up 15.1 kernel 1971.9 down 42.9 host 0.4 device_mem_used_MiB 292 refused 0
+XG5 saturation XG5 device fn 10 records 32768 block 128 passes 27 seconds 2.069 beats_per_second 1.094737e+08 split_ms up 13.9 kernel 2012.7 down 42.1 host 0.2 device_mem_used_MiB 300 refused 0
+XG5 saturated at 8192 records in flight (stopped by: two doublings each under 5 %); throughput 1.092e+8 beats a second, 2301.1 times one record's: scales
+XG5 at the saturated count: device NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 16376 MiB, 78, 100 %, 0x0000000000000004
+XG5 instrument fn 10 threads 16 records 65536 passes 15 seconds 10.635 beats 251658240 beats_per_second 2.366309e7 (checksum 2.833845735924996e1)
+XG5 device fn 10 records 8192 block 128 passes 515 seconds 10.006 beats_per_second 1.079357e+08 split_ms up 78.3 kernel 9725.1 down 199.9 host 3.0 device_mem_used_MiB 286 refused 0
+XG5 instrument fn 10 threads 16 records 65536 passes 13 seconds 10.210 beats 218103808 beats_per_second 2.136263e7 (checksum 2.455999637801663e1)
+XG5 device fn 10 records 8192 block 128 passes 513 seconds 10.011 beats_per_second 1.074696e+08 split_ms up 80.3 kernel 9731.2 down 196.1 host 3.1 device_mem_used_MiB 286 refused 0
+XG5 instrument fn 10 threads 16 records 65536 passes 13 seconds 10.830 beats 218103808 beats_per_second 2.013833e7 (checksum 2.455999637801663e1)
+XG5 device fn 10 records 8192 block 128 passes 509 seconds 10.004 beats_per_second 1.067072e+08 split_ms up 75.7 kernel 9713.3 down 211.6 host 2.9 device_mem_used_MiB 286 refused 0
+XG5 instrument fn 10 threads 16 records 65536 passes 9 seconds 10.581 beats 150994944 beats_per_second 1.427002e7 (checksum 1.700307441554997e1)
+XG5 device fn 10 records 8192 block 128 passes 508 seconds 10.004 beats_per_second 1.064882e+08 split_ms up 80.6 kernel 9705.1 down 215.5 host 3.2 device_mem_used_MiB 286 refused 0
+XG5 instrument fn 10 threads 16 records 65536 passes 9 seconds 10.701 beats 150994944 beats_per_second 1.411040e7 (checksum 1.700307441554997e1)
+XG5 device fn 10 records 8192 block 128 passes 502 seconds 10.009 beats_per_second 1.051796e+08 split_ms up 109.8 kernel 9660.7 down 233.6 host 5.2 device_mem_used_MiB 286 refused 0
+XG5 STAKED: device median 1.067e+8 / instrument median 2.014e+7 beats a second = 5.30 (staked at least 10; expected 12 to 43) -> MISSED
+XG5 beside: fn 11 at tau = 64: device 2.165e+8 / instrument 2.887e+7 = 7.50
+XG5 beside: at DRIFT-1's own instance count (1,044 records): device 1.429e+7 / instrument median 2.014e+7 = 0.71
+XG5 beside: one WebAssembly thread 1.848e+6 beats a second against one instrument thread 1.875e+6 = 0.99; 3.09e+4 beats of an exact run in a 16.7 ms frame (reported, feeds no outcome)
+XG5 end: grace-sched box: 25.5 GB available, 25.5 GB once running jobs peak, 171.1 GB disk free | ksm: on, 122 pages merged into 3, net 0.00 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off) | running: nothing; device NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 16376 MiB, 78, 0 %, 0x0000000000000001
+XG5 RED (the staked ratio missed)

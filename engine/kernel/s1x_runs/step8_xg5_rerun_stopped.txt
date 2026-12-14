@@ -1,0 +1,21 @@
+XG5 start: grace-sched box: 24.9 GB available, 16.7 GB once running jobs peak, 164.3 GB disk free | ksm: on, 122 pages merged into 3, net 0.00 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off) | running:; device NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 16376 MiB, 69, 0 %, 0x0000000000000001
+  GPU_RUN mode timed attempt 1: rc 0, samples 12, max temperature 72 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 2: rc 0, samples 12, max temperature 73 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 3: rc 0, samples 12, max temperature 74 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 4: rc 0, samples 12, max temperature 74 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 5: rc 0, samples 12, max temperature 73 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 6: rc 0, samples 12, max temperature 73 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 7: rc 0, samples 12, max temperature 72 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 8: rc 0, samples 12, max temperature 71 C, thermal/power throttle flags during the run 0x0
+XG5 saturation XG5 device fn 10 records 1 block 128 passes 378 seconds 2.005 beats_per_second 4.827065e+04 split_ms up 1.9 kernel 1996.1 down 4.0 host 2.8 device_mem_used_MiB 282 refused 0
+  GPU_RUN mode timed attempt 1: rc 0, samples 12, max temperature 70 C, thermal/power throttle flags during the run 0x24
+  GPU_RUN timed run does not count (flags 0x24); settling and running again
+  GPU_RUN mode timed attempt 2: rc 0, samples 11, max temperature 71 C, thermal/power throttle flags during the run 0x0
+XG5 saturation XG5 device fn 10 records 2 block 128 passes 372 seconds 2.005 beats_per_second 9.499207e+04 split_ms up 1.8 kernel 1996.9 down 4.5 host 1.8 device_mem_used_MiB 282 refused 0

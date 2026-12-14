@@ -1,0 +1,16 @@
+grace-sched: 212541-e00e67 queued: holon:S1X-R XR0 none, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 212541-e00e67 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr0.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr0 xr0
+build: ptx_gate=GREEN; ptx_f64_arith=1463 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=10 div_one_sites=4 (amendment 3); ptx f4c1714b158c488d119c5ccbc23f1f6c10c6157c043c7ee8b8183880117418b4; leaves 724bfd95e2171a7d6e07c93693053faf190a0cba127474e3a10d46fe9659b555; wasm 4096c825109dd34f8474ea08ea8771420d5861317a40441b592a5fe131234c12; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+build: ptx_forms: mad.lo.s32 10; rcp.rn.f64 10; 
+XR0: 64 slots, 4194304 operations in two launches (65153 of them through the guard's indices)
+  shape (block 64, grid 1, 1 launch a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  shape (block 128, grid largest, 1 launch a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  shape (block 256, grid 127, 1 launch a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  shape (block 1024, grid largest, 1 launch a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  shape (block 256, grid largest, 2 launches a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  shape (block 128, grid largest, 5 launches a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  shape (block 64, grid 1, 1 launch a half): 0 operations differ; guard lines: 0 of 65153 without the flag; slots differing 0 of 64
+  twice: the first shape's two runs are byte-identical
+XR0 GREEN
+GPU_RUN mode bit attempt 1: rc 0, samples 100, max temperature 79 C, thermal/power throttle flags during the run 0x24
+grace-sched: 212541-e00e67 done: rc 0, 20 s, need 1.16 GB (memory.peak 1.29, estimate 6)

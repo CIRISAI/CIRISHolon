@@ -1,0 +1,15 @@
+control: gatea GREEN; regime GREEN (imports 0, memory.grow 0, pages before/after 525 525)
+PLANT XA-P1 (the host skips sxr_axis at beat 32): red XA1, XA6; needs XA1 -> CAUGHT; XA1: 5868 calls, 5100 as pinned (first: turn ["pinrho"]: kernel 4895b3850c68bd60 referee 5e9cd50a1d8cb552; refusals 0/0)
+PLANT XA-P2 (the turn's sign reversed): red XA1, XA6; needs XA1 -> CAUGHT; XA1: 5886 calls, 4354 as pinned (first: turn ["pinrho"]: kernel d426f47253398b1 referee 53aa92b8803a3325; refusals 0/0)
+PLANT XA-P3 (the beat index off by one): red XA1, XA6; needs XA1 -> CAUGHT; XA1: 5886 calls, 4350 as pinned (first: turn ["pinrho"]: kernel cd531ff6d3a061d1 referee 4935ba2522bfeff0; refusals 0/0)
+PLANT XA-P4 (sxr_axis zeroes RHO): red XA1, XA6, XA2; needs XA2 and XA1 -> CAUGHT; XA1: 5886 calls, 3582 as pinned (first: turn ["pinrho"]: kernel ffbc7c23ee9f725 referee 4935ba2522bfeff0; refusals 0/0) | XA2: eps = 0, sxr_axis(n0) every beat against no sxr_axis: 2340 and 2340 pins, 2322 differ
+PLANT XA-P5 (sxr_axis does not clear out_ok): red XA3; needs XA3 -> CAUGHT; XA3: 17 calls, 16 as pinned (first: arefuse ["fidout"]: kernel bfab590cbea48f6a referee bff0000000000000; refusals 4/5)
+PLANT XA-P6k (sxr_axis stores n1 at 56 and n2 at 48): red XA1, XA6; needs XA1 -> CAUGHT; XA1: 5886 calls, 4363 as pinned (first: turn ["pinrho"]: kernel 274b19cb2b74e46c referee 53aa92b8803a3325; refusals 0/0)
+PLANT XA-P7a (an import): XA5 RED -- CAUGHT (imports 1, memory.grow 0, pages before/after instantiation fails: WebAssembly.Instance(): Import #0 module="Math" er)
+PLANT XA-P7b (a memory.grow in a dead function): XA5 RED -- CAUGHT (imports 0, memory.grow 1, pages before/after 525 525)
+PLANT XA-P8 (sxr_axis without the $r_fin test): red XA3; needs XA3 -> CAUGHT; XA3: 17 calls, 6 as pinned (first: arefuse ["axis","3fe3333333333333","7ff8000000000000","3fe9999999999: kernel 1 referee 0; refusals 1/2)
+PLANT XA-P9 (sxr_axis stores the axis before its checks): red XA3; needs XA3 -> CAUGHT; XA3: 17 calls, 13 as pinned (first: arefuse ["pinax"]: kernel 3fe3333333333333 7ff8000 referee 0000000000000000 3fe3333; refusals 2/2)
+PLANT XA-P10 (sxr_deriv forms s_n from the base axis): red none; needs XA6 -> MISSED; XA6: 468 calls, 468 as pinned
+PLANT XA-P11 (sxr_branch forms s_n from the base axis): red XA6; needs XA6 -> CAUGHT; XA6: 468 calls, 448 as pinned (first: turn ["pinvec"]: kernel bc14540688725898 bc01d72 referee bc136878f251b2da bbe7a8c; refusals 0/0)
+PLANT XA-P12 (sxr_kread forms s_n from the base axis): red XA6; needs XA6 -> CAUGHT; XA6: 468 calls, 466 as pinned (first: akread ["pinrho"]: kernel e2e6e5f8496df5c5 referee ca9ba4ea4dd25d15; refusals 0/0)
+plants: 1 missed

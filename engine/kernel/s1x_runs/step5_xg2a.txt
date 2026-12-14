@@ -1,0 +1,41 @@
+XG2(a) referee plant: none
+DIGEST src/drift.rs 038015329521f45a44cedbdb05948cce2d1d5bc6cd7a800609b8d926a3863e4f (10559da8: 038015329521f45a44cedbdb05948cce2d1d5bc6cd7a800609b8d926a3863e4f, section 1: 038015329521f45a44cedbdb05948cce2d1d5bc6cd7a800609b8d926a3863e4f) equal
+DIGEST src/held_reads.rs b985a89538f751f0144aeccf1b40aa0370aaffa6ecdf99a67c8654aa2a55a4cb (10559da8: b985a89538f751f0144aeccf1b40aa0370aaffa6ecdf99a67c8654aa2a55a4cb, section 1: b985a89538f751f0144aeccf1b40aa0370aaffa6ecdf99a67c8654aa2a55a4cb) equal
+DIGEST src/held_charge.rs 974ba874c5e95bf46db2d84ed9d8c946bb0edb04081b0860cd8d4ad83fb2e649 (10559da8: 974ba874c5e95bf46db2d84ed9d8c946bb0edb04081b0860cd8d4ad83fb2e649, section 1: 974ba874c5e95bf46db2d84ed9d8c946bb0edb04081b0860cd8d4ad83fb2e649) equal
+DIGEST src/walk3.rs 516b58b14a26e69e3737c94e8adb437be4ae9dc13f28c27f67cfceaceadf8606 (10559da8: 516b58b14a26e69e3737c94e8adb437be4ae9dc13f28c27f67cfceaceadf8606, section 1: as at 10559da8) equal
+DIGEST bound/engine/crates/holon-closure/src/lib.rs 3b929e8744f7aae50b68ba2dd0922fd521d1714f0318faff4820126435554e83 (10559da8: 3b929e8744f7aae50b68ba2dd0922fd521d1714f0318faff4820126435554e83, section 1: 3b929e87) equal
+DIGEST examples/drift1.rs 0ca553780701ebc2c5c3213b52459523bd90b6b7e9f371fbd9552ccc4572f58f (10559da8: 0ca553780701ebc2c5c3213b52459523bd90b6b7e9f371fbd9552ccc4572f58f, section 1: 0ca553780701ebc2c5c3213b52459523bd90b6b7e9f371fbd9552ccc4572f58f) equal
+DIGEST bound/engine/crates/holon-closure/Cargo.toml de84b1075dc30d8f14c5a08e23a92aeb8f51604755a62dbd23920310150fe24d (10559da8: de84b1075dc30d8f14c5a08e23a92aeb8f51604755a62dbd23920310150fe24d, section 1: de84b107) equal
+DIGEST bound/engine/Cargo.lock d8d4a529a0cf5d3c54f31e78fd5c0373bec7144b7bd1028c5de2bd1c4aefbccf (10559da8: d8d4a529a0cf5d3c54f31e78fd5c0373bec7144b7bd1028c5de2bd1c4aefbccf, section 1: as at 10559da8) equal
+DIGEST bound/engine/rust-toolchain.toml abaf1f54eb1196edc91456db701d18cca13b1e636cd04acaafe872dbf500e2f2 (10559da8: abaf1f54eb1196edc91456db701d18cca13b1e636cd04acaafe872dbf500e2f2, section 1: as at 10559da8) equal
+XG2(a) mode fn 1: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 2: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 3: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 4: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 5: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 6: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 7: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 8: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 9: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 10: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 11: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 12: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) mode fn 13: 1024 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) edge fn 1: 36 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) edge fn 2: 36 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) edge fn 3: 36 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) edge fn 4: 36 records, 0 differ, 114 NaN outputs (class only)
+XG2(a) edge fn 5: 36 records, 0 differ, 18 NaN outputs (class only)
+XG2(a) edge fn 6: 36 records, 0 differ, 18 NaN outputs (class only)
+XG2(a) edge fn 7: 36 records, 0 differ, 36 NaN outputs (class only)
+XG2(a) edge fn 8: 36 records, 0 differ, 18 NaN outputs (class only)
+XG2(a) edge fn 9: 36 records, 0 differ, 60 NaN outputs (class only)
+XG2(a) edge fn 10: 36 records, 0 differ, 24 NaN outputs (class only)
+XG2(a) edge fn 11: 36 records, 0 differ, 6 NaN outputs (class only)
+XG2(a) edge fn 12: 36 records, 0 differ, 6 NaN outputs (class only)
+XG2(a) edge fn 13: 36 records, 0 differ, 18 NaN outputs (class only)
+XG2(a) schedule fn 8: 48 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) schedule fn 10: 48 records, 0 differ, 0 NaN outputs (class only)
+XG2(a) schedule fn 11: 48 records, 0 differ, 0 NaN outputs (class only)
+REPORT beat(P) against driven(lambda = 0), frozen: 1024 of 1024 equal in bits
+XG2(a) GREEN

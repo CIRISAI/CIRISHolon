@@ -1,0 +1,33 @@
+XR4 (xg4) pins pins.sha256 pins.json: byte-identical
+XR4 (xg4) pins pins1r.sha256 src/a1_table1r.wat: byte-identical
+XR4 (xg4) pins pins1r.sha256 pins1r.json: byte-identical
+XR4 (xg4) pins pins2.sha256 pins2.json: byte-identical
+XR4 (xg4) pins pins2.sha256 src/91_table2.wat: byte-identical
+XR4 (xg4) pins pins3.sha256 pins3.json: byte-identical
+XR4 (xg4) pins pins3.sha256 src/61_table3.wat: byte-identical
+XR4 (xg4) pins pins3n.sha256 pins3n.json: byte-identical
+XR4 (xg4) pins pins3n.sha256 src/96_table3n.wat: byte-identical
+XR4 (xg4) pins pins3p.sha256 src/62_table3p.wat: byte-identical
+XR4 (xg4) pins pins3p.sha256 pins3p.json: byte-identical
+XR4 (xg4) pins pins4.sha256 pins4.json: byte-identical
+XR4 (xg4) pins pins4.sha256 src/98_table4.wat: byte-identical
+XR4 (xg4) pins pinsl1.sha256 pinsl1.json: byte-identical
+XR4 (xg4) pins pinsl1.sha256 src/b1_table_l1.wat: byte-identical
+XR4 (xg4) regenerated committed pins and tables changed in git: 0
+XR4 (xg4) kernel.wasm sha256 00eb556fc7f2cda75fde063838713549f84774a7856e36b99c10d3283967b73a
+XR4 (xg4) gate gate.mjs: rc 0; K8 kernel: size_bytes=182496 min_mean_frame1_ms=0.006394 (straight, a=0.9, 20 repeats)
+XR4 (xg4) gate gate1r.mjs: rc 0; S1R: 6 of 6 gates green
+XR4 (xg4) gate gate2.mjs: rc 0; G9 cost: wasm_bytes=182496 us_per_g_frame1=1.5 (straight2(1), best of 5)
+XR4 (xg4) gate gate3.mjs: rc 0; J8 cost: wasm_bytes=182496 us_per_w3_frame1=2068.1 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=2001.8 (w3_set_budget(1, 262144))
+XR4 (xg4) gate gate3n.mjs: rc 0; N8 cost: wasm_bytes=182496
+XR4 (xg4) gate gate3p.mjs: rc 1; Q8 original fine m2 at frame 12: 91.52936660, 92.07732699, 93.01650106 spread=0.016248; equal to pins.orig12_m2 by bits
+XR4 (xg4) gate gate3p.mjs: in its recorded state (branch (b): Q5 red, the line equal to S1P_RESULTS.md's)
+XR4 (xg4) gate gate4.mjs: rc 0; A9 cost: wasm_bytes=182496 acuity4_run_ms=216
+XR4 (xg4) gate gatel1.mjs: rc 0; L1 kernel gates: PASS
+XR4 (xg4) gate gatex.mjs: rc 0; XG1 GREEN
+XR4 (xg4) GREEN
+XR4 pins pinsx.sha256 pinsx.json: byte-identical
+XR4 pins pinsx.sha256 src/d4_table_s1x.wat: byte-identical
+XR4 lane M's pins and table changed in git: 0
+XR4 regime: imports 0, memory.grow 0, (memory (export "memory") 525 525)
+XR4 GREEN

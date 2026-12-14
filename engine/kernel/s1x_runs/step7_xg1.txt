@@ -1,0 +1,37 @@
+XG1 trig: acos digest equal (4096), atan2 digest equal (4096), 19/19 specials equal
+XG1 mode fn 1: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 2: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 3: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 4: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 5: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 6: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 7: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 8: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 9: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 10: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 11: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 12: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 13: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 edge fn 1: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 2: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 3: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 4: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 5: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 6: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 7: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 8: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 9: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 10: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 11: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 12: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 13: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 20: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 21: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 schedule fn 8: 48 records, digest equal, 48/48 pinned records equal, ret 48/48, refused 0/0
+XG1 schedule fn 10: 48 records, digest equal, 48/48 pinned records equal, ret 48/48, refused 0/0
+XG1 schedule fn 11: 48 records, digest equal, 48/48 pinned records equal, ret 48/48, refused 0/0
+XG1 amend2 fn 20: 256 records, digest equal, 256/256 pinned records equal, ret 256/256, refused 0/0
+XG1 amend2 fn 21: 256 records, digest equal, 256/256 pinned records equal, ret 256/256, refused 0/0
+XG1 refuse: 21/21 calls as pinned
+XG4 regime (this tier): imports 0, memory.grow 0, (memory (;0;) 508 508), memory 508 -> 508 pages (want 508)
+XG1 GREEN

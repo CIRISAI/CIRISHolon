@@ -1,0 +1,20 @@
+grace-sched: 213923-9f50a3 queued: holon:S1X-R XR5 device, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 213923-9f50a3 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ bash -c for c in '32 256' '32 1024' '32 4096' '32 8192' '32 12000' '12 1296' '12 12960'; do /home/emoore/CIRISHolon/.claude
+sxr_bench L 32 blocks 256 block 64 passes 250 seconds 10.019 rate 6.3877e+03 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+sxr_bench L 32 blocks 1024 block 64 passes 208 seconds 10.027 rate 2.1243e+04 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+sxr_bench L 32 blocks 4096 block 64 passes 140 seconds 10.062 rate 5.6991e+04 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+sxr_bench L 32 blocks 8192 block 64 passes 65 seconds 10.098 rate 5.2733e+04 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+sxr_bench L 32 blocks 12000 block 64 passes 38 seconds 10.178 rate 4.4803e+04 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+GPU_RUN STOP at 84 C: the run is stopped
+GPU_RUN mode timed1 attempt 1: rc 143, samples 267, max temperature 84 C, thermal/power throttle flags during the run 0x4
+grace-sched: 213923-9f50a3 done: rc 143, 99 s, need 0.04 GB (memory.peak 0.06, estimate 6)
+sxr_bench L 12 blocks 1296 block 64 passes 1707 seconds 10.003 rate 2.2117e+05 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+lock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ /home/emoore/CIRISHolon/.claude/tgt-s1x/xr5/dev/sxr bench 12 1296 10 64 /home/emoore/CIRISHolon/.claude/tgt-s1x/xr5_subs_vc
+sxr_bench L 12 blocks 1296 block 64 passes 1710 seconds 10.005 rate 2.2151e+05 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+GPU_RUN mode timed1 attempt 1: rc 0, samples 52, max temperature 76 C, thermal/power throttle flags during the run 0x24
+grace-sched: 214109-9887db done: rc 0, 358 s, need 0.03 GB (memory.peak 0.06, estimate 6)
+grace-sched: 214707-228b80 queued: holon:S1X-R XR5 device L12, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 214707-228b80 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ /home/emoore/CIRISHolon/.claude/tgt-s1x/xr5/dev/sxr bench 12 12960 10 64 /home/emoore/CIRISHolon/.claude/tgt-s1x/xr5_subs_v
+sxr_bench L 12 blocks 12960 block 64 passes 321 seconds 10.008 rate 4.1568e+05 block-periods/s (setup refusals in block 0: 0; flagged blocks 0; in-flight cap 13797)
+GPU_RUN mode timed1 attempt 1: rc 0, samples 53, max temperature 75 C, thermal/power throttle flags during the run 0x24
+grace-sched: 214707-228b80 done: rc 0, 176 s, need 0.03 GB (memory.peak 0.06, estimate 6)

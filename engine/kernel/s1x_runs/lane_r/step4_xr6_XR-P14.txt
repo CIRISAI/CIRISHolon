@@ -1,0 +1,16 @@
+grace-sched: 213402-bbbe84 queued: holon:S1X-R XR6 XR-P14, peak 1.6 GB (learned (3 runs, below the declared 6)), cap 7.5 GB, low
+grace-sched: 213402-bbbe84 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr6.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr6 --plant XR-P14
+build: ptx_gate=GREEN; ptx_f64_arith=1457 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=5 div_one_sites=3 (amendment 3); ptx f3cdca8113667c72461949b32dd998352cdd5c10361ae09501592832e94e9224; leaves 7abbe9fbe90a4824da5a78a8d8f3271532798ebe475c8aa85e2ab075bc9c425c; wasm f469e3731bc41c2b6b23e994b10f63c801d359a0011276640ab9d75f6fb17b25; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XR-P14
+build: ptx_forms: mad.lo.s32 10; rcp.rn.f64 5; 
+XR6: 33 segments (trig, block, read, refuse), 5540 calls; L per segment 4, 5, 10, 14, 33
+  shape (block 64, grid 1, 1 launch): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  shape (block 128, grid largest, 1 launch): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  shape (block 256, grid 127, 1 launch): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  shape (block 1024, grid largest, 1 launch): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  shape (block 256, grid largest, 2 launches): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  shape (block 128, grid largest, 5 launches): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  shape (block 64, grid 1, 1 launch): trig 1928/1928, block 792/792, read 2430/2792, refuse 28/28; 362 differ (first: segment 28 (read, L 4) call 22 ["pinrho"]: device 2b92e866005b7103	0 kernel 139d628638ab4f46	0)
+  twice: the first shape's two runs are byte-identical
+XR6 RED: XR6 bits
+GPU_RUN mode bit attempt 1: rc 1, samples 156, max temperature 78 C, thermal/power throttle flags during the run 0x24
+grace-sched: 213402-bbbe84 done: rc 1, 47 s, need 0.24 GB (memory.peak 0.26, estimate 1.6)

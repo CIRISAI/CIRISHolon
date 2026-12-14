@@ -1,0 +1,25 @@
+# SPEC_S1X section 4: the frozen crate of DRIFT-1's instrument at 10559da8. Outside the engine workspace (its own
+# `[workspace]`, and `kernel/frozen/drift1` is in engine/Cargo.toml's `exclude`). Every file of SPEC_S1X section 1's
+# table is here verbatim: the four bound modules under src/, the example under examples/, and the files that are
+# bound "for the build" but not compiled here (holon-closure's lib.rs and Cargo.toml, engine/Cargo.lock,
+# engine/rust-toolchain.toml) under bound/, at their repository paths. DIGESTS lists every one; the gate
+# (holon-kernel-ref's gatex_ref, FG1/XP16) checks each against SPEC_S1X section 1 and against `git show 10559da8:<path>`.
+# The library is named `holon_closure` so that the example compiles verbatim; the package has its own name so that it
+# never collides with the workspace's holon-closure.
+[package]
+name = "holon-drift1-frozen"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "holon_closure"
+path = "src/lib.rs"
+
+[dependencies]
+
+[workspace]
+
+[profile.release]
+debug = true

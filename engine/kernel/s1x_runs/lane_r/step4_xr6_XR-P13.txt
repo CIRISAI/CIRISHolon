@@ -1,0 +1,16 @@
+grace-sched: 213332-d7a8d3 queued: holon:S1X-R XR6 XR-P13, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 213332-d7a8d3 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr6.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr6 --plant XR-P13
+build: ptx_gate=RED; ptx_f64_arith=977 ptx_f64_without_rn=966 ptx_fma_mad_rcp_approx=244; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=5 div_one_sites=3 (amendment 3); ptx e872e1b7d2f7925c9295cbbb9b186146b4fdf0843cff602322e93a8455b8829f; leaves d1746710e021d8c12e4f2ff7db6378cee38e877aaa8cba158d4d9c79ab68ac7e; wasm 6e83934a1fb0c82e52572140909dfb31a3201d021282488598ba3eb85d090481; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XR-P13
+build: ptx_forms: fma.rn.f64 244; mad.lo.s32 10; rcp.rn.f64 5; 
+XR6: 33 segments (trig, block, read, refuse), 5540 calls; L per segment 4, 5, 10, 14, 33
+  shape (block 64, grid 1, 1 launch): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  shape (block 128, grid largest, 1 launch): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  shape (block 256, grid 127, 1 launch): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  shape (block 1024, grid largest, 1 launch): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  shape (block 256, grid largest, 2 launches): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  shape (block 128, grid largest, 5 launches): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  shape (block 64, grid 1, 1 launch): trig 1789/1928, block 408/792, read 1579/2792, refuse 28/28; 1736 differ (first: segment 0 (trig, L 4) call 9 ["pinphi"]: device 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0)
+  twice: the first shape's two runs are byte-identical
+XR6 RED: the PTX gate; XR6 bits
+GPU_RUN mode bit attempt 1: rc 1, samples 150, max temperature 78 C, thermal/power throttle flags during the run 0x24
+grace-sched: 213332-d7a8d3 done: rc 1, 30 s, need 0.22 GB (memory.peak 0.25, estimate 6)

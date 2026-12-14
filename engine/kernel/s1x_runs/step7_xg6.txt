@@ -1,0 +1,13 @@
+build: inline=all ptx_gate=GREEN (97028 f64 ops, 0 without .rn, 0 fma/mad/rcp/approx); ptx 6599e8743c0a7d7a9c8a7df885feba731113646fea392a11f54611a032d29279; leaves 79164302b1552cf3b48d2501fab9d3258231062d9bda093e714069711008cad5; wasm fbd3f08570107938f7cad351fab7ff7153dc48c073d5cc97f51369db47ee6c82; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+translated 73 functions (sx_atan2, sx_atan2p, atan, sx_acos, sxm_r21, sx_phase, sx_norm2v, sx_cnorm2, sx_vdot, sx_cmul, sx_m2apply, sx_eig, sx_matq, sx_beat_driven, sx_beat3, sx_mul, sx_frame_d, sx_fr
+device at start: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 73, 0x0000000000000001
+XG6 trig: 8211 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two
+XG6 mode: 13312 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two
+XG6 edge: 540 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two
+XG6 schedule: 144 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two
+XG6 amend2: 512 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two
+XG6 refuse: 78 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two
+XG6 mode-k-handed-in: 13312 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two; against the momenta formed on the device: 0
+XG6 edge-k-handed-in: 540 records; differ from the kernel at 64x1/1 launch: 0; 128xlargest/1 launch: 0; 256x127/1 launch: 0; 1024xlargest/1 launch: 0; 256xlargest/2 launches: 0; 128xlargest/5 launches: 0; twice: 0 differ between the two; against the momenta formed on the device: 0
+device at end: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 77, 0x0000000000000024
+XG6 GREEN (36649 records)

@@ -1,0 +1,10 @@
+XG2(e) step 8 host plant P70 referee plant none
+XG2(e) platform G-SHIFT (a): fn 21 against fn 20 worst 4.441e-15 (bar 1e-9); on the axis (|v_a^2 - 1| <= 4.4e-16) |O0 - eps| worst 2.134e-16 (bar 1e-12); at 0.01 |O0 - eps v_a^2| / 2 eps^2 worst 0.072 (bar 1); sign of O0 against eps: 0 of 118 differ -> green
+XG2(e) platform G-TRAIN (a): fn 22 (no beat) against fn 11 (tau = 0): 0 of 64 differ in bits -> green
+XG2(e) platform G-TRAIN (b): 256 trains (N = 1, 2, 4, 8 at Delta = T/4) at 0.01, walk against the first-order phasor, worst ratio to the residual 45033.257 (bar 1); (d) the norm, worst ratio to e_amp 0.067 -> RED
+XG2(e) kernel G-SHIFT (a): fn 21 against fn 20 worst 4.441e-15 (bar 1e-9); on the axis (|v_a^2 - 1| <= 4.4e-16) |O0 - eps| worst 2.134e-16 (bar 1e-12); at 0.01 |O0 - eps v_a^2| / 2 eps^2 worst 0.072 (bar 1); sign of O0 against eps: 0 of 118 differ -> green
+XG2(e) kernel G-TRAIN (a): fn 22 (no beat) against fn 11 (tau = 0): 0 of 64 differ in bits -> green
+XG2(e) kernel G-TRAIN (b): 256 trains (N = 1, 2, 4, 8 at Delta = T/4) at 0.01, walk against the first-order phasor, worst ratio to the residual 45033.257 (bar 1); (d) the norm, worst ratio to e_amp 0.041 -> RED
+XG2(e) host G-SHIFT (d): the textbook's phase rate after a sudden step (M1) against w0 (1 + eps), at 46 points x 8 bench strengths (18 points with w0 1.6 >= pi not read), worst relative 1.739e-15 (bar 1e-12) -> green
+XG2(e) host G-TRAIN (c): textbook trains (M1, tuned spacing, |eps| 0.4 and 0.6, N <= 8): invariant worst 1.756e-15 relative (bar 1e-12); R_text >= 1/2 at 0 of 512 -> green
+XG2(e) RED: G-TRAIN (b)/(d) platform; G-TRAIN (b)/(d) kernel

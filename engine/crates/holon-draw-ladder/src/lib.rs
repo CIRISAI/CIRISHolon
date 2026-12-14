@@ -713,6 +713,20 @@ impl Ladder {
                         }
                         let at = |o: usize| [p.camera.focus[0] + b.offset[0] as f64 + f32_at(r, o) as f64, p.camera.focus[1] + b.offset[1] as f64 + f32_at(r, o + 4) as f64, p.camera.focus[2] + b.offset[2] as f64 + f32_at(r, o + 8) as f64];
                         let c = at(0);
+                        // a line or a rod covers its whole length: eight points along it
+                        if r[48] == holon_draw::Kind::Line as u8 || r[48] == holon_draw::Kind::Rod as u8 {
+                            let e = at(24);
+                            for q in 0..=8 {
+                                let f = q as f64 / 8.0;
+                                let pt = [c[0] + (e[0] - c[0]) * f, c[1] + (e[1] - c[1]) * f, c[2] + (e[2] - c[2]) * f];
+                                if let Some([x, y, _]) = p.camera.project(pt) {
+                                    if x >= 0.0 && x <= width && y >= 0.0 && y <= height {
+                                        v.push([x as f32, y as f32, (3.0 * dpr) as f32]);
+                                    }
+                                }
+                            }
+                            continue;
+                        }
                         let size = f32_at(r, 12).abs().max(f32_at(r, 16).abs()).max(f32_at(r, 20).abs()) as f64;
                         if let Some([x, y, _]) = p.camera.project(c) {
                             let rad = (0.5 * p.camera.pixels(c, 0.5 * size)).min(0.25 * width.min(height)) as f32;

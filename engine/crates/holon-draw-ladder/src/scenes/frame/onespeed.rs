@@ -184,7 +184,7 @@ impl OneSpeed {
             let what = if closed.len() == 1 { "1 pit closes".to_string() } else { format!("{} pits close", closed.len()) };
             format!("strength {lam:.3} · {what}, gap {g:.3} · {src}")
         } else {
-            format!("strength {lam:.3} · smallest gap {:.3} · {src}", self.hmin())
+            format!("strength {lam:.3} · lowest square {:.3} · {src}", self.hmin())
         }
     }
 
@@ -273,7 +273,7 @@ impl Scene for OneSpeed {
         let mut r = story::view_readouts(z, width_px);
         r.extend([
             Readout { label: "the read's strength", value: self.lam(), unit: "of the walk's own", engine_fn: "kernel tier LANDSCAPE, ls_set_lambda" },
-            Readout { label: "the smallest gap on the face, light's cell out", value: self.hmin(), unit: "radians a beat", engine_fn: "kernel tier LANDSCAPE, ls_hmin" },
+            Readout { label: "the lowest square of the face, light's cell out", value: self.hmin(), unit: "radians a beat", engine_fn: "kernel tier LANDSCAPE, ls_hmin" },
             Readout { label: "nodes whose gap is closed", value: self.nclose() as f64, unit: "of 35", engine_fn: "kernel tier LANDSCAPE, ls_nclose" },
         ]);
         r
@@ -313,7 +313,7 @@ impl Scene for OneSpeed {
                     put(cell_at(c[0], c[1], 2.5), &format!("closes at {l:.3}"), -18.0, BONE);
                 }
             }
-            4 => put(cell_at(14, 46, 0.5), &format!("the lowest, {FLOOR:.3}"), 18.0, AMBER),
+            4 => put(cell_at(14, 46, 0.5), &format!("the lowest point, {FLOOR:.3}"), 18.0, AMBER),
             _ => self.dials(view, &mut marks, &mut labels),
         }
         Overlay { marks, labels }

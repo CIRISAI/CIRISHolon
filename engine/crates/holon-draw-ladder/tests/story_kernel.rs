@@ -414,5 +414,5 @@ fn why_light_keeps_one_speed_sets_each_closing_exactly_and_ends_with_light_alone
     let k = s.player.run.landscape().unwrap();
     assert_eq!((k.lam(), k.ls_h0()), (1.0, 0.0), "at the full strength light's own node is massless");
     assert!(k.ls_hmin() > 0.1 && (0..60).all(|i| (0..60).all(|j| k.ls_h(i, j) > 0.0)), "and every other cell is lit: {}", k.ls_hmin());
-    assert!(s.line_text().starts_with("strength 1.000 · smallest gap 0.149"), "{}", s.line_text());
+    assert!(s.line_text().starts_with("strength 1.000 · lowest square 0.149"), "{}", s.line_text());
 }

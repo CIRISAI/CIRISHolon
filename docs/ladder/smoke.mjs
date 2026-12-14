@@ -172,10 +172,10 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["caught: a third, 0.3333", "runs on", "caught whole", "from the tau's mass: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 17) {
-      const m = lines.map((x) => x.match(/^strength ([0-9.]+) · (smallest gap ([0-9.]+)|(\d+) pits? closes?, gap ([0-9.]+)) · /));
-      check("scene 17: the line gives the read's strength and the smallest gap, or the pits that close, from the tier LANDSCAPE", m.every(Boolean), lines.find((x, k) => !m[k]));
-      check("scene 17: the strength rises from 0 to 1, and at 1 the smallest gap is the floor, 0.11 to 0.15", m.some((x) => x[1] === "0.000") && m.some((x) => x[1] === "1.000" && Number(x[3]) > 0.1 && Number(x[3]) < 0.16), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 17: the picture names light, a slow way, a ridge, a closing, the lowest and the dials' run", ["light", "a slow way", "a ridge", "the lowest, 0.111", "the electron", "the run that tells whether they meet here"].every((x) => named.has(x)) && [...named].some((x) => /^closes at 0\.[0-9]{3}$/.test(x)), JSON.stringify([...named]));
+      const m = lines.map((x) => x.match(/^strength ([0-9.]+) · (lowest square ([0-9.]+)|(\d+) pits? closes?, gap ([0-9.]+)) · /));
+      check("scene 17: the line gives the read's strength and the lowest square, or the pits that close, from the tier LANDSCAPE", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 17: the strength rises from 0 to 1, and at 1 the lowest square is 0.11 to 0.15", m.some((x) => x[1] === "0.000") && m.some((x) => x[1] === "1.000" && Number(x[3]) > 0.1 && Number(x[3]) < 0.16), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 17: the picture names light, a slow way, a ridge, a closing, the lowest and the dials' run", ["light", "a slow way", "a ridge", "the lowest point, 0.111", "the electron", "the run that tells whether they meet here"].every((x) => named.has(x)) && [...named].some((x) => /^closes at 0\.[0-9]{3}$/.test(x)), JSON.stringify([...named]));
       check("scene 17: the view is held at its home and its pose", Math.abs(w.hl_story_pose(i, 0, 0) + Math.PI / 2) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 1.0) < 1e-12);
     }
     if (n === 16) {

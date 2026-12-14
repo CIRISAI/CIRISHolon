@@ -66,7 +66,7 @@ nr=.. nc=.. np=.. hscale=.. points_ext=.. points_ball=.. kcalls=.. E0_bits=.. ..
 
 - `sincos6(x)`: reduce by `n = round(x * (2 / pi))` (`Math.round` and Rust's `round` agree on these arguments, which
   never sit on a half), `y = (x - n * PIO2_HI) - n * PIO2_LO` with the two-part `pi / 2` of `l1_sincos`, then the
-  degree-13 sine and degree-14 cosine Taylor polynomials in Horner form with the coefficients `1 / k!` as the nearest
+  degree-17 sine and degree-18 cosine Taylor polynomials in Horner form with the coefficients `1 / k!` as the nearest
   doubles, and the quadrant swap. Used only for the Gauss-Legendre initial guesses and the ball's `cos phi`, `sin phi`.
 - `exp6(x)`: `n = round(x / ln 2)`, `y = (x - n * LN2_HI) - n * LN2_LO`, a degree-20 Taylor polynomial in Horner form,
   and `2^n` by exponent bits. `erfc6(x)`: for `x < 0` it is `2 - erfc6(-x)`; for `0 <= x < 6` the continued-fraction-free

@@ -52,6 +52,51 @@ pub fn turn_g<T: Sc>(k: [T; 3]) -> T {
     g
 }
 
+/// HAND-8's form selector (`engine/kernel/SPEC_HAND8_MASS.md`): `F0` the mass `G / 3`, `F3` `mu = K_b = 1 - prod_s r_s`,
+/// `F5` `Gamma = -sum_s ln r_s`, with `r_s = (2 + cos(2 alpha_s k_a)) / 3` the hop's keep (`ReadLeak.hop_keep`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Form {
+    F0,
+    F3,
+    F5,
+}
+
+/// The form's mass at strength `lam`, `m = lam F(k)`, at real `k`. `F0` is `lam G / 3` exactly as HAND-6 computes it.
+pub fn mass(form: Form, lam: f64, k: [f64; 3]) -> f64 {
+    match form {
+        Form::F0 => lam * turn_g(k) / 3.0,
+        Form::F3 => {
+            let mut p = 1.0f64;
+            for s in beat_list() { p *= (2.0 + (2.0 * s.alpha * k[s.axis]).cos()) / 3.0; }
+            lam * (1.0 - p)
+        }
+        Form::F5 => {
+            let mut g = 0.0f64;
+            for s in beat_list() { g += -((2.0 + (2.0 * s.alpha * k[s.axis]).cos()) / 3.0).ln(); }
+            lam * g
+        }
+    }
+}
+
+fn z_ln(z: Z) -> Z { Z::new(z.abs().ln(), z.im.atan2(z.re)) }
+
+/// The form's mass at complex `k`, for the strips. `F0` is HAND-6's `(lam / 3) G` in its own order.
+pub fn mass_z(form: Form, lam: f64, k: [Z; 3]) -> Z {
+    match form {
+        Form::F0 => Z::c(lam / 3.0) * turn_g(k),
+        Form::F3 => {
+            let mut p = Z::c(1.0);
+            for s in beat_list() { p = p * ((Z::c(2.0) + (Z::c(2.0 * s.alpha) * k[s.axis]).cos()) / Z::c(3.0)); }
+            Z::c(lam) * (Z::c(1.0) - p)
+        }
+        Form::F5 => {
+            let mut g = Z::c(0.0);
+            for s in beat_list() { g = g - z_ln((Z::c(2.0) + (Z::c(2.0 * s.alpha) * k[s.axis]).cos()) / Z::c(3.0)); }
+            Z::c(lam) * g
+        }
+    }
+}
+
 /// `cos omega(k)`, the beat's half trace, in any scalar.
 pub fn cos_omega<T: Sc>(k: [T; 3]) -> T {
     vs_of(walk_matrix(&beat_list(), k)).1
@@ -65,7 +110,12 @@ pub fn omega(k: [f64; 3]) -> f64 {
 
 /// The four-band carrier's half-gap `min(Phi, pi - Phi)`, `cos Phi = cos omega cos m`, `m = lam G / 3`.
 pub fn half_gap(lam: f64, k: [f64; 3]) -> f64 {
-    let c = (cos_omega(k) * (lam * turn_g(k) / 3.0).cos()).clamp(-1.0, 1.0);
+    half_gap_f(Form::F0, lam, k)
+}
+
+/// [`half_gap`] with the form's mass.
+pub fn half_gap_f(form: Form, lam: f64, k: [f64; 3]) -> f64 {
+    let c = (cos_omega(k) * mass(form, lam, k).cos()).clamp(-1.0, 1.0);
     let p = c.acos();
     p.min(PI - p)
 }
@@ -78,7 +128,12 @@ pub fn dist_pi_z(x: f64) -> f64 {
 
 /// The ridges' bound of stake section 5: `max(dist(omega, pi Z), dist(lam G / 3, pi Z))`.
 pub fn ridge_bound(lam: f64, k: [f64; 3]) -> f64 {
-    dist_pi_z(omega(k)).max(dist_pi_z(lam * turn_g(k) / 3.0))
+    ridge_bound_f(Form::F0, lam, k)
+}
+
+/// [`ridge_bound`] with the form's mass.
+pub fn ridge_bound_f(form: Form, lam: f64, k: [f64; 3]) -> f64 {
+    dist_pi_z(omega(k)).max(dist_pi_z(mass(form, lam, k)))
 }
 
 fn wrap(x: f64) -> f64 {
@@ -102,10 +157,15 @@ pub struct GapMin {
 /// The half-gap's minima off the origin (`|k|_T > r_excl`): the local minima of an `n^3` grid (shifted by half a step), each polished
 /// by a pattern search to `1e-12` in `k`; minima within `1e-6` of one another merged.
 pub fn gap_minima(lam: f64, n: usize, r_excl: f64) -> Vec<GapMin> {
+    gap_minima_f(Form::F0, lam, n, r_excl)
+}
+
+/// [`gap_minima`] with the form's mass.
+pub fn gap_minima_f(form: Form, lam: f64, n: usize, r_excl: f64) -> Vec<GapMin> {
     let h = 2.0 * PI / n as f64;
     let at = |i: usize| -PI + (i as f64 + 0.5) * h;
     let mut vals = vec![0.0f64; n * n * n];
-    for i in 0..n { for j in 0..n { for l in 0..n { vals[(i * n + j) * n + l] = half_gap(lam, [at(i), at(j), at(l)]); } } }
+    for i in 0..n { for j in 0..n { for l in 0..n { vals[(i * n + j) * n + l] = half_gap_f(form, lam, [at(i), at(j), at(l)]); } } }
     let idx = |i: isize, j: isize, l: isize| -> usize {
         let m = n as isize;
         ((((i + m) % m) * m + (j + m) % m) * m + (l + m) % m) as usize
@@ -132,7 +192,7 @@ pub fn gap_minima(lam: f64, n: usize, r_excl: f64) -> Vec<GapMin> {
                         for sgn in [1.0, -1.0] {
                             let mut kt = k;
                             kt[d] += sgn * step;
-                            let ft = half_gap(lam, kt);
+                            let ft = half_gap_f(form, lam, kt);
                             if ft < f { k = kt; f = ft; moved = true; }
                         }
                     }
@@ -151,18 +211,23 @@ pub fn gap_minima(lam: f64, n: usize, r_excl: f64) -> Vec<GapMin> {
 }
 
 /// `F(t) = 1 - cos^2 omega cos^2 m` on the line `p + t e_d`, at complex `t`.
-fn line_f(lam: f64, p: [f64; 3], d: usize, t: Z) -> Z {
+fn line_f(form: Form, lam: f64, p: [f64; 3], d: usize, t: Z) -> Z {
     let mut k = [Z::c(p[0]), Z::c(p[1]), Z::c(p[2])];
     k[d] = k[d] + t;
     let co = cos_omega(k);
-    let cm = (Z::c(lam / 3.0) * turn_g(k)).cos();
+    let cm = mass_z(form, lam, k).cos();
     let x = co * cm;
     Z::c(1.0) - x * x
 }
 
 /// The strip of the line `p + t e_d` near real `t0`: `|Im t|` of the zero of `F` Newton reaches from `t0 + i sqrt(2 F / F'')`.
 pub fn strip_at(lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
-    let fr = |t: f64| line_f(lam, p, d, Z::c(t)).re;
+    strip_at_f(Form::F0, lam, p, d, t0)
+}
+
+/// [`strip_at`] with the form's mass.
+pub fn strip_at_f(form: Form, lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
+    let fr = |t: f64| line_f(form, lam, p, d, Z::c(t)).re;
     let e = 1e-4;
     let (f0, fp, fm) = (fr(t0), fr(t0 + e), fr(t0 - e));
     let f2 = ((fp + fm - 2.0 * f0) / (e * e)).max(1e-12);
@@ -171,8 +236,8 @@ pub fn strip_at(lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
     let mut conv = false;
     for _ in 0..400 {
         let hh = 1e-7;
-        let f = line_f(lam, p, d, t);
-        let df = (line_f(lam, p, d, t + Z::c(hh)) - line_f(lam, p, d, t - Z::c(hh))) / Z::c(2.0 * hh);
+        let f = line_f(form, lam, p, d, t);
+        let df = (line_f(form, lam, p, d, t + Z::c(hh)) - line_f(form, lam, p, d, t - Z::c(hh))) / Z::c(2.0 * hh);
         let mut dt = f / df;
         if !(dt.re.is_finite() && dt.im.is_finite()) { break; }
         let a = dt.abs();
@@ -187,6 +252,11 @@ pub fn strip_at(lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
 /// line, samples in the origin's ball `|k|_T < r_ball` left out, Newton from each line's smallest `F`). Returns
 /// `(through the minima, family smallest, family 1 % quantile, family median, Newton runs that did not converge, the smallest half-gap at their lines' seeds)`.
 pub fn strips(lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f64, f64, f64, f64, usize, f64) {
+    strips_f(Form::F0, lam, mins, m, ns, r_ball)
+}
+
+/// [`strips`] with the form's mass.
+pub fn strips_f(form: Form, lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f64, f64, f64, f64, usize, f64) {
     let mut s_min = f64::INFINITY;
     let mut failed = 0usize;
     let mut failed_gap = f64::INFINITY;
@@ -195,7 +265,7 @@ pub fn strips(lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f
             let mut p = g.k;
             let t0 = p[d];
             p[d] = 0.0;
-            let x = strip_at(lam, p, d, t0);
+            let x = strip_at_f(form, lam, p, d, t0);
             if x.is_finite() { s_min = s_min.min(x); } else { failed += 1; }
         }
     }
@@ -216,16 +286,16 @@ pub fn strips(lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f
                     let mut k = p;
                     k[d] = t;
                     if torus_r(k) < r_ball { continue; }
-                    let f = line_f(lam, p, d, Z::c(t)).re;
+                    let f = line_f(form, lam, p, d, Z::c(t)).re;
                     if f < best.0 { best = (f, t); }
                 }
                 if best.0.is_finite() {
-                    let x = strip_at(lam, p, d, best.1);
+                    let x = strip_at_f(form, lam, p, d, best.1);
                     if x.is_finite() { fam.push(x); } else {
                         failed += 1;
                         let mut k = p;
                         k[d] = best.1;
-                        failed_gap = failed_gap.min(half_gap(lam, k));
+                        failed_gap = failed_gap.min(half_gap_f(form, lam, k));
                     }
                 }
             }

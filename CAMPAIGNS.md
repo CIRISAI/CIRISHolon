@@ -942,6 +942,12 @@ The sources are opened in
   agree to ten digits. Owed: the ladder at `0.82, 0.86, 0.90, 0.95` on both sides, light's axes against the read's
   place in the beat, and the carrier that reads every frame with the three directions alike and the origin the only
   massless point (HAND-7, drafted, `hand7_prefreeze/`).
+  The ladder, read (amendment 5; `hand1/hand6-run` at 0a9751fc; the electron's side in
+  `hand5_runs/ELECTRON_hand6_lam*.txt`): IN THE WINDOW (1). `d = -8.0331e-2`, `-3.6086e-2`, `-1.5309e-2`,
+  `+1.1683e-3` at `0.82, 0.86, 0.90, 0.95` and `+1.27773e-2` at the walk's strength, every strength resolved, one
+  sign change: light and the electron have one price at `lambda* = 0.946455` (linear between `0.90` and `0.95`).
+  Light's price climbs from `-0.058` to `+0.034` through the window; the electron's falls from `0.0223` to `0.0214`.
+  Owed: `lambda*` located by reads either side of it, and what in the walk gives that strength.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

@@ -1,0 +1,204 @@
+COMPOUND_KEEP_CHECK: HAND-7's carrier with the compounded keep, on the matrices, CPU only, no device read.
+Asked by the lead 2026-12-14 (HAND-7's hold lifted for this one check). Instrument: hand5e_checks compound
+(engine/crates/holon-unify/examples/hand5e_checks.rs; hand5e.rs: hop_leaks, kb_gamma, once_w, once_w_own,
+per_hop_w_form, per_hop_first_form, first_frame_both, first_frame_own), one host thread, 23 s.
+
+Seen before this check: ONE_SIDED_CHECK.txt (df9d37b7) and PER_HOP_CHECK.txt (de373621), both with the
+first-order mass; the reviewer's REVIEW.md (B4 M8 S5 N4); LAMBDA_STAR_PREDICTIONS.md (a214afbe on
+unify/lambda-star), which gives p_i, K_b, mu = K_b, Gamma = -ln(1 - K_b) and the node half-gaps on K_b.
+No electron read at any strength of this check was taken; the three lambda* locating reads (0.9400, 0.9450,
+0.9475) wait for HAND6_AMEND6 and none has run.
+
+How lambda enters (stated here, not in a source): each hop's leak is lambda p_i, p_i = (1 - cos(2 alpha_i k_a))/3
+(ReadLeak.colour_leak), so K_b = 1 - prod_i (1 - lambda p_i) and Gamma = -sum_i ln(1 - lambda p_i). At lambda = 1
+these are LAMBDA_STAR_PREDICTIONS' K_b and Gamma; the node half-gaps below at lambda = 1 reproduce its
+mu 0.7589 at (pi/3)e_a and Gamma 1.4224 at (pi/3)e_a, 0.3241 at (2pi/3)e_a.
+
+Variants.
+  once-a-beat: W = E diag(U, M) E, E = mix(m/2), m = K_b or Gamma, with the HAND-5 mirror M = U^dagger,
+    or the own-adjoint mirror M = the slots' adjoints in their own order.
+  per-hop product: each hop's read its own factor mix(theta_j) after that hop, theta_j from lambda p_j as
+    mu_j = lambda p_j, gamma_j = -ln(1 - lambda p_j), or sin^2 theta_j = lambda p_j; mirror SameSlot (own
+    adjoint) or Reversed (HAND-5's).
+Properties.
+  TURN: R W(Tk) R^dagger = P W(k) P^dagger, R = (1 - i(sx+sy+sz))/2 on both blocks, P the first frame's
+    slots (once-a-beat: the first frame on the top block, its mirror on the bottom), worst entry over 200
+    points of points_gw8, and the sorted eigenphases alone.
+  MASSLESS: the 4-band half-gap at the 36 nodes, the named points, a 40^3 zone grid shifted half a step,
+    and coordinate descent from the five lowest grid points; |k| > 0.15 excluded (the origin is massless
+    in every variant: p_i = 0 there).
+
+Summary (TURN yes = worst <= 4e-15; MASSIVE OFF THE ORIGIN yes = no zero found off the origin):
+
+  variant                                         TURN   MASSIVE OFF THE ORIGIN
+  once-a-beat, mu = K_b, HAND-5 mirror             yes    yes: min 0.530 / 0.645 / 0.714 / 0.738 at lambda 0.6 / 0.8 / 0.9457 / 1,
+                                                          always at |k| ~ 1 on an axis
+  once-a-beat, Gamma, HAND-5 mirror                yes    yes at the four strengths, with dips: 0.153 at (pi,pi,pi) (0.6),
+                                                          0.093 at (pi,0,0) (0.8), 0.056 at (0,0,2.088) (0.9457),
+                                                          0.244 at (2.71,2.71,2.71) (1)
+  once-a-beat, mu = K_b, own-adjoint mirror        no     no: zero at (pi/2)^3
+  once-a-beat, Gamma, own-adjoint mirror           no     no: zero at (pi/2)^3
+  per-hop, mu_j, SameSlot                          yes    no: zero at (pi,0,0), (pi,pi,0), (pi,pi,pi)
+  per-hop, mu_j, Reversed                          no     no: zero at (pi,0,0)
+  per-hop, gamma_j, SameSlot                       yes    no: zero at (pi,0,0), (pi,pi,0), (pi,pi,pi)
+  per-hop, gamma_j, Reversed                       no     no: zero at (pi,0,0)
+  per-hop, sin^2 theta_j, SameSlot                 yes    no: zero at (pi,0,0), (pi,pi,0), (pi,pi,pi)
+  per-hop, sin^2 theta_j, Reversed                 no     no: zero at (pi,0,0)
+
+The closing near (0.63, 0.61, -0.69) of the first-order Reversed carrier is not a zero in any compounded
+variant (smallest 0.017, per-hop mu_j SameSlot at 0.6). Both properties together: once-a-beat with the
+HAND-5 mirror, mu = K_b (gap >= 0.53) and Gamma (gap >= 0.056 at the four strengths).
+
+Full output:
+== once-a-beat, mu = K_b, HAND-5 mirror
+  lambda = 0.6: turn worst 8.951e-16, eigenphases alone 4.441e-16; nodes off the origin min 5.407e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 5.295e-1 at (-1.0091,+0.0000,+0.0000); (pi/2)^3 9.852e-1, (pi,0,0) 8.704e-1, (pi,pi,0) 9.832e-1, (pi,pi,pi) 9.978e-1, (0.63,0.61,-0.69) 6.202e-1, (pi/3)e_0 5.407e-1, (2pi/3)e_0 8.319e-1
+  lambda = 0.8: turn worst 8.006e-16, eigenphases alone 4.441e-16; nodes off the origin min 6.615e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 6.445e-1 at (+0.0000,+0.0000,-0.9937); (pi/2)^3 9.975e-1, (pi,0,0) 9.526e-1, (pi,pi,0) 9.978e-1, (pi,pi,pi) 9.999e-1, (0.63,0.61,-0.69) 7.303e-1, (pi/3)e_0 6.615e-1, (2pi/3)e_0 9.222e-1
+  lambda = 0.9457: turn worst 7.871e-16, eigenphases alone 4.441e-16; nodes off the origin min 7.346e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 7.144e-1 at (-0.9841,+0.0000,+0.0000); (pi/2)^3 9.995e-1, (pi,0,0) 9.814e-1, (pi,pi,0) 9.997e-1, (pi,pi,pi) 1.000e0, (0.63,0.61,-0.69) 7.917e-1, (pi/3)e_0 7.346e-1, (2pi/3)e_0 9.593e-1
+  lambda = 1: turn worst 8.252e-16, eigenphases alone 4.441e-16; nodes off the origin min 7.589e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 7.379e-1 at (-0.9810,+0.0000,+0.0000); (pi/2)^3 9.997e-1, (pi,0,0) 9.877e-1, (pi,pi,0) 9.998e-1, (pi,pi,pi) 1.000e0, (0.63,0.61,-0.69) 8.113e-1, (pi/3)e_0 7.589e-1, (2pi/3)e_0 9.687e-1
+== once-a-beat, Gamma = -ln(1 - K_b), HAND-5 mirror
+  lambda = 0.6: turn worst 1.721e-15, eigenphases alone 8.882e-16; nodes off the origin min 1.533e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.533e-1 at (-3.1416,-3.1416,-3.1416); (pi/2)^3 1.069e0, (pi,0,0) 1.098e0, (pi,pi,0) 9.450e-1, (pi,pi,pi) 1.533e-1, (0.63,0.61,-0.69) 9.576e-1, (pi/3)e_0 7.781e-1, (2pi/3)e_0 1.358e0
+  lambda = 0.8: turn worst 2.387e-15, eigenphases alone 2.220e-15; nodes off the origin min 9.303e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 9.303e-2 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 2.749e-1, (pi,0,0) 9.303e-2, (pi,pi,0) 1.861e-1, (pi,pi,pi) 2.791e-1, (0.63,0.61,-0.69) 1.297e0, (pi/3)e_0 1.083e0, (2pi/3)e_0 5.875e-1
+  lambda = 0.9457: turn worst 2.394e-15, eigenphases alone 1.776e-15; nodes off the origin min 5.976e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 5.648e-2 at (+0.0000,+0.0000,+2.0882); (pi/2)^3 1.247e0, (pi,0,0) 8.405e-1, (pi,pi,0) 1.461e0, (pi,pi,pi) 6.202e-1, (0.63,0.61,-0.69) 1.552e0, (pi/3)e_0 1.326e0, (2pi/3)e_0 5.976e-2
+  lambda = 1: turn worst 3.681e-15, eigenphases alone 3.775e-15; nodes off the origin min 3.241e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 2.437e-1 at (-2.7141,-2.7141,-2.7141); (pi/2)^3 1.263e0, (pi,0,0) 1.253e0, (pi,pi,0) 6.359e-1, (pi,pi,pi) 6.170e-1, (0.63,0.61,-0.69) 1.492e0, (pi/3)e_0 1.422e0, (2pi/3)e_0 3.241e-1
+== once-a-beat, mu = K_b, own-adjoint mirror
+  lambda = 0.6: turn worst 1.070e0, eigenphases alone 8.685e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (-1.5708,-1.5708,-1.5708); (pi/2)^3 0.000e0, (pi,0,0) 8.704e-1, (pi,pi,0) 9.832e-1, (pi,pi,pi) 9.978e-1, (0.63,0.61,-0.69) 4.078e-1, (pi/3)e_0 5.407e-1, (2pi/3)e_0 8.319e-1
+  lambda = 0.8: turn worst 1.113e0, eigenphases alone 8.686e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.526e-1, (pi,pi,0) 9.978e-1, (pi,pi,pi) 9.999e-1, (0.63,0.61,-0.69) 5.112e-1, (pi/3)e_0 6.615e-1, (2pi/3)e_0 9.222e-1
+  lambda = 0.9457: turn worst 1.169e0, eigenphases alone 8.686e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.814e-1, (pi,pi,0) 9.997e-1, (pi,pi,pi) 1.000e0, (0.63,0.61,-0.69) 5.696e-1, (pi/3)e_0 7.346e-1, (2pi/3)e_0 9.593e-1
+  lambda = 1: turn worst 1.198e0, eigenphases alone 8.686e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.877e-1, (pi,pi,0) 9.998e-1, (pi,pi,pi) 1.000e0, (0.63,0.61,-0.69) 5.882e-1, (pi/3)e_0 7.589e-1, (2pi/3)e_0 9.687e-1
+== once-a-beat, Gamma = -ln(1 - K_b), own-adjoint mirror
+  lambda = 0.6: turn worst 1.678e0, eigenphases alone 6.515e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.098e0, (pi,pi,0) 9.450e-1, (pi,pi,pi) 1.533e-1, (0.63,0.61,-0.69) 7.288e-1, (pi/3)e_0 7.781e-1, (2pi/3)e_0 1.358e0
+  lambda = 0.8: turn worst 1.655e0, eigenphases alone 7.390e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.303e-2, (pi,pi,0) 1.861e-1, (pi,pi,pi) 2.791e-1, (0.63,0.61,-0.69) 1.058e0, (pi/3)e_0 1.083e0, (2pi/3)e_0 5.875e-1
+  lambda = 0.9457: turn worst 1.687e0, eigenphases alone 7.714e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 8.405e-1, (pi,pi,0) 1.461e0, (pi,pi,pi) 6.202e-1, (0.63,0.61,-0.69) 1.308e0, (pi/3)e_0 1.326e0, (2pi/3)e_0 5.976e-2
+  lambda = 1: turn worst 1.714e0, eigenphases alone 6.531e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.253e0, (pi,pi,0) 6.359e-1, (pi,pi,pi) 6.170e-1, (0.63,0.61,-0.69) 1.249e0, (pi/3)e_0 1.422e0, (2pi/3)e_0 3.241e-1
+== per-hop product, mu_i = lam p_i, mirror SameSlot
+  lambda = 0.6: turn worst 1.116e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 1.556e-2, (pi,0,0) 0.000e0, (pi,pi,0) 2.241e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.722e-2, (pi/3)e_0 1.804e-1, (2pi/3)e_0 3.121e-1
+  lambda = 0.8: turn worst 1.122e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.671e-2, (pi,0,0) 0.000e0, (pi,pi,0) 6.636e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 6.956e-2, (pi/3)e_0 2.475e-1, (2pi/3)e_0 4.264e-1
+  lambda = 0.9457: turn worst 1.490e-15, eigenphases alone 6.661e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 8.707e-2, (pi,0,0) 0.000e0, (pi,pi,0) 1.172e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.244e-1, (pi/3)e_0 2.996e-1, (2pi/3)e_0 5.133e-1
+  lambda = 1: turn worst 1.201e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 1.068e-1, (pi,0,0) 0.000e0, (pi,pi,0) 5.977e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.468e-1, (pi/3)e_0 3.198e-1, (2pi/3)e_0 5.464e-1
+== per-hop product, mu_i = lam p_i, mirror Reversed
+  lambda = 0.6: turn worst 1.708e0, eigenphases alone 8.928e-1; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.162e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.956e-1, (pi,pi,pi) 5.051e-1, (0.63,0.61,-0.69) 5.023e-2, (pi/3)e_0 2.643e-1, (2pi/3)e_0 3.000e-1
+  lambda = 0.8: turn worst 1.586e0, eigenphases alone 1.137e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 6.288e-1, (pi,0,0) 0.000e0, (pi,pi,0) 9.465e-1, (pi,pi,pi) 4.262e-1, (0.63,0.61,-0.69) 1.103e-1, (pi/3)e_0 3.558e-1, (2pi/3)e_0 4.000e-1
+  lambda = 0.9457: turn worst 1.638e0, eigenphases alone 1.207e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 8.180e-1, (pi,0,0) 0.000e0, (pi,pi,0) 1.012e0, (pi,pi,pi) 2.914e-1, (0.63,0.61,-0.69) 1.729e-1, (pi/3)e_0 4.242e-1, (2pi/3)e_0 4.728e-1
+  lambda = 1: turn worst 1.645e0, eigenphases alone 1.257e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 8.960e-1, (pi,0,0) 0.000e0, (pi,pi,0) 1.028e0, (pi,pi,pi) 2.291e-1, (0.63,0.61,-0.69) 1.993e-1, (pi/3)e_0 4.500e-1, (2pi/3)e_0 5.000e-1
+== per-hop product, gamma_i = -ln(1 - lam p_i), mirror SameSlot
+  lambda = 0.6: turn worst 1.144e-15, eigenphases alone 6.661e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 3.128e-3, (pi,0,0) 0.000e0, (pi,pi,0) 1.528e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 2.061e-2, (pi/3)e_0 2.264e-1, (2pi/3)e_0 3.761e-1
+  lambda = 0.8: turn worst 1.111e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 3.358e-2, (pi,0,0) 0.000e0, (pi,pi,0) 6.343e-18, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 8.820e-2, (pi/3)e_0 3.395e-1, (2pi/3)e_0 5.597e-1
+  lambda = 0.9457: turn worst 1.138e-15, eigenphases alone 6.661e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 8.462e-2, (pi,0,0) 0.000e0, (pi,pi,0) 2.696e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.552e-1, (pi/3)e_0 4.408e-1, (2pi/3)e_0 7.214e-1
+  lambda = 1: turn worst 1.241e-15, eigenphases alone 5.551e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 1.062e-1, (pi,0,0) 0.000e0, (pi,pi,0) 8.605e-18, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.831e-1, (pi/3)e_0 4.836e-1, (2pi/3)e_0 7.882e-1
+== per-hop product, gamma_i = -ln(1 - lam p_i), mirror Reversed
+  lambda = 0.6: turn worst 1.632e0, eigenphases alone 1.127e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.992e-1, (pi,0,0) 0.000e0, (pi,pi,0) 9.259e-1, (pi,pi,pi) 4.490e-1, (0.63,0.61,-0.69) 5.873e-2, (pi/3)e_0 3.128e-1, (2pi/3)e_0 3.567e-1
+  lambda = 0.8: turn worst 1.666e0, eigenphases alone 1.452e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 8.497e-1, (pi,0,0) 0.000e0, (pi,pi,0) 1.047e0, (pi,pi,pi) 4.645e-2, (0.63,0.61,-0.69) 1.334e-1, (pi/3)e_0 4.516e-1, (2pi/3)e_0 5.108e-1
+  lambda = 0.9457: turn worst 1.576e0, eigenphases alone 1.523e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 9.454e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.021e-1, (pi,pi,pi) 3.747e-1, (0.63,0.61,-0.69) 2.113e-1, (pi/3)e_0 5.700e-1, (2pi/3)e_0 6.403e-1
+  lambda = 1: turn worst 1.419e0, eigenphases alone 1.559e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 7.747e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.016e-1, (pi,pi,pi) 4.795e-1, (0.63,0.61,-0.69) 2.446e-1, (pi/3)e_0 6.187e-1, (2pi/3)e_0 6.931e-1
+== per-hop product, sin^2 mu_i = lam p_i, mirror SameSlot
+  lambda = 0.6: turn worst 1.113e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 1.963e-1, (pi,0,0) 0.000e0, (pi,pi,0) 1.068e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 9.477e-1, (pi/3)e_0 4.871e-1, (2pi/3)e_0 6.451e-1
+  lambda = 0.8: turn worst 1.554e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 3.182e-1, (pi,0,0) 0.000e0, (pi,pi,0) 6.894e-18, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.162e0, (pi/3)e_0 6.212e-1, (2pi/3)e_0 7.776e-1
+  lambda = 0.9457: turn worst 9.453e-16, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.306e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.254e-18, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.128e0, (pi/3)e_0 7.189e-1, (2pi/3)e_0 8.699e-1
+  lambda = 1: turn worst 1.058e-15, eigenphases alone 6.661e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.788e-1, (pi,0,0) 0.000e0, (pi,pi,0) 3.219e-17, (pi,pi,pi) 0.000e0, (0.63,0.61,-0.69) 1.039e0, (pi/3)e_0 7.554e-1, (2pi/3)e_0 9.037e-1
+== per-hop product, sin^2 mu_i = lam p_i, mirror Reversed
+  lambda = 0.6: turn worst 1.641e0, eigenphases alone 1.300e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 1.267e0, (pi,0,0) 0.000e0, (pi,pi,0) 1.033e0, (pi,pi,pi) 1.963e-1, (0.63,0.61,-0.69) 1.213e0, (pi/3)e_0 6.663e-1, (2pi/3)e_0 5.796e-1
+  lambda = 0.8: turn worst 1.614e0, eigenphases alone 1.407e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 8.180e-1, (pi,0,0) 0.000e0, (pi,pi,0) 9.725e-1, (pi,pi,pi) 6.653e-2, (0.63,0.61,-0.69) 1.514e0, (pi/3)e_0 8.115e-1, (2pi/3)e_0 6.847e-1
+  lambda = 0.9457: turn worst 1.530e0, eigenphases alone 1.408e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 5.618e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.883e-1, (pi,pi,pi) 2.526e-1, (0.63,0.61,-0.69) 1.302e0, (pi/3)e_0 9.153e-1, (2pi/3)e_0 7.582e-1
+  lambda = 1: turn worst 1.479e0, eigenphases alone 1.395e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.932e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.382e-1, (pi,pi,pi) 3.156e-1, (0.63,0.61,-0.69) 1.232e0, (pi/3)e_0 9.538e-1, (2pi/3)e_0 7.854e-1
+ALL PASS
+
+Control, added after the summary above was sent (same instrument, one more variant): HAND-5's own carrier,
+m = lambda G / 3 = sum_i lambda p_i (the compounded keep at first order), HAND-5's mirror. TURN yes (<= 1.7e-15).
+Gapped at the four strengths (min 0.058 / 0.041 / 0.242 / 0.111). On this carrier at lambda = 1 the electron's
+three axes split by 7.12e-4 (HAND5_ELECTRON_RESULTS.md): the turn identity holding on the matrices does not make
+the electron's three axes alike (the review's B2). What mu = K_b changes against it: K_b < 1 < pi, so the mixing
+never wraps and the gap never closes.
+== control: HAND-5's carrier, m = lambda G / 3 (first order), HAND-5 mirror
+  lambda = 0.6: turn worst 1.206e-15, eigenphases alone 1.332e-15; nodes off the origin min 5.841e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 5.841e-2 at (-0.0000,+3.1416,+3.1416); (pi/2)^3 4.584e-1, (pi,0,0) 1.542e0, (pi,pi,0) 5.841e-2, (pi,pi,pi) 1.483e0, (0.63,0.61,-0.69) 9.133e-1, (pi/3)e_0 7.000e-1, (2pi/3)e_0 1.500e0
+  lambda = 0.8: turn worst 1.554e-15, eigenphases alone 1.332e-15; nodes off the origin min 4.364e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 4.118e-2 at (-2.4641,-2.4641,-2.4641); (pi/2)^3 1.483e0, (pi,0,0) 1.008e0, (pi,pi,0) 1.125e0, (pi,pi,pi) 1.168e-1, (0.63,0.61,-0.69) 1.215e0, (pi/3)e_0 9.333e-1, (2pi/3)e_0 1.142e0
+  lambda = 0.9457: turn worst 1.665e-15, eigenphases alone 1.332e-15; nodes off the origin min 6.090e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 2.421e-1 at (-1.7196,+1.7196,+1.7196); (pi/2)^3 6.090e-1, (pi,0,0) 6.197e-1, (pi,pi,0) 1.239e0, (pi,pi,pi) 1.282e0, (0.63,0.61,-0.69) 1.436e0, (pi/3)e_0 1.103e0, (2pi/3)e_0 7.773e-1
+  lambda = 1: turn worst 1.707e-15, eigenphases alone 1.554e-15; nodes off the origin min 2.832e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.110e-1 at (-1.6328,-1.6328,-1.6328); (pi/2)^3 2.832e-1, (pi,0,0) 4.749e-1, (pi,pi,0) 9.499e-1, (pi,pi,pi) 1.425e0, (0.63,0.61,-0.69) 1.518e0, (pi/3)e_0 1.167e0, (2pi/3)e_0 6.416e-1
+
+THIRDS BLOCK (the lead, 2026-12-14, "isnt it thirds?"): the read once a frame, three a beat. Added after the summary,
+the control and HAND-8's freeze on unify/lambda-star (1f8173c6) were seen. Instrument: hand5e.rs frame_leak,
+frame_read_slot, frame_read_w; THIRDS=1 hand5e_checks compound, one host thread.
+Each frame's leak is compounded over its own five hops, l_f = 1 - prod_{s in f}(1 - lambda p_s), so that the beat's
+keep prod_f (1 - l_f) = 1 - K_b: with the three keeps collected into one mass the carrier is the once-a-beat one above
+(mu = K_b, Gamma), whatever the order of the hops. The block below leaves the three reads as three factors, theta_f =
+l_f, -ln(1 - l_f) or asin sqrt(l_f), one-sided (mix(theta_f) after the frame, a travel and then a read) or straddled
+(mix(theta_f / 2) on both sides), mirror Reversed (HAND-5's U^dagger frame by frame) or SameSlot (each frame's own
+adjoint). Turn conjugator: the time-first frame's factor.
+
+  variant (12)                                   TURN   MASSIVE OFF THE ORIGIN
+  any form, one-sided or straddled, SameSlot      yes    no: zero at the corners (pi/2)^3 at every strength and form
+                                                          (<= 1.1e-15 turn)
+  any form, one-sided, Reversed                   no     no: zeros near the body diagonals (|k_a| ~ 0.5 to 0.8), descent
+                                                          to 3e-9 to 4e-8 at every strength
+  any form, straddled, Reversed                   no     no zero at three of four strengths for mu_f, but closings:
+                                                          mu_f 7.9e-10 at lambda = 1; gamma_f 3.7e-10 at 0.8; minimum
+                                                          1.2e-3 to 1.8e-2 near (0.63, 0.61, -0.69) otherwise
+
+The corners under the compounded keep, against the first-order checks (ONE_SIDED_CHECK, PER_HOP_CHECK, review B1):
+the compounded keep does not gap (pi/2)^3 in any three-frame form with the own-adjoint mirror (exact zero: at the
+corners every frame is a half-turn, F_f^dagger = -F_f, and the read cancels); with HAND-5's mirror the corners are
+gapped (0.42 to 1.31) but the turn fails and the body-diagonal closings remain.
+Of every form checked, the one with both properties is the beat's three keeps multiplied into one mass once a beat,
+HAND-5's mirror, mu = K_b (HAND-8's F3).
+
+Full output:
+== thirds: three frame reads, mu_f = l_f, one-sided, mirror Reversed
+  lambda = 0.6: turn worst 1.618e0, eigenphases alone 7.242e-1; nodes off the origin min 7.163e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 4.023e-8 at (-0.6367,-0.6141,-0.6893); (pi/2)^3 7.542e-1, (pi,0,0) 1.280e0, (pi,pi,0) 9.912e-1, (pi,pi,pi) 5.304e-1, (0.63,0.61,-0.69) 1.597e-2, (pi/3)e_0 1.175e-1, (2pi/3)e_0 2.560e-1
+  lambda = 0.8: turn worst 1.612e0, eigenphases alone 8.310e-1; nodes off the origin min 1.166e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 6.390e-9 at (+0.6280,-0.6084,+0.6705); (pi/2)^3 8.650e-1, (pi,0,0) 1.564e0, (pi,pi,0) 6.246e-1, (pi,pi,pi) 2.839e-1, (0.63,0.61,-0.69) 2.755e-2, (pi/3)e_0 1.670e-1, (2pi/3)e_0 3.382e-1
+  lambda = 0.9457: turn worst 1.635e0, eigenphases alone 9.014e-1; nodes off the origin min 1.529e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.421e-8 at (-0.3409,-0.5826,-0.8357); (pi/2)^3 9.187e-1, (pi,0,0) 1.415e0, (pi,pi,0) 4.333e-1, (pi,pi,pi) 1.975e-1, (0.63,0.61,-0.69) 6.279e-2, (pi/3)e_0 2.067e-1, (2pi/3)e_0 3.984e-1
+  lambda = 1: turn worst 1.636e0, eigenphases alone 9.187e-1; nodes off the origin min 1.669e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.039e-8 at (+0.3018,+0.5796,-0.8430); (pi/2)^3 9.342e-1, (pi,0,0) 1.364e0, (pi,pi,0) 3.762e-1, (pi,pi,pi) 1.786e-1, (0.63,0.61,-0.69) 7.650e-2, (pi/3)e_0 2.222e-1, (2pi/3)e_0 4.207e-1
+== thirds: three frame reads, mu_f = l_f, one-sided, mirror SameSlot
+  lambda = 0.6: turn worst 7.022e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.280e0, (pi,pi,0) 9.912e-1, (pi,pi,pi) 5.304e-1, (0.63,0.61,-0.69) 2.345e-2, (pi/3)e_0 1.175e-1, (2pi/3)e_0 2.560e-1
+  lambda = 0.8: turn worst 8.083e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.564e0, (pi,pi,0) 6.246e-1, (pi,pi,pi) 2.839e-1, (0.63,0.61,-0.69) 3.052e-2, (pi/3)e_0 1.670e-1, (2pi/3)e_0 3.382e-1
+  lambda = 0.9457: turn worst 7.216e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.415e0, (pi,pi,0) 4.333e-1, (pi,pi,pi) 1.975e-1, (0.63,0.61,-0.69) 6.205e-2, (pi/3)e_0 2.067e-1, (2pi/3)e_0 3.984e-1
+  lambda = 1: turn worst 7.850e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.364e0, (pi,pi,0) 3.762e-1, (pi,pi,pi) 1.786e-1, (0.63,0.61,-0.69) 7.495e-2, (pi/3)e_0 2.222e-1, (2pi/3)e_0 4.207e-1
+== thirds: three frame reads, mu_f = l_f, straddled, mirror Reversed
+  lambda = 0.6: turn worst 1.733e0, eigenphases alone 4.934e-1; nodes off the origin min 6.990e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.766e-2 at (+0.6340,+0.6079,-0.6854); (pi/2)^3 7.542e-1, (pi,0,0) 1.280e0, (pi,pi,0) 9.912e-1, (pi,pi,pi) 5.304e-1, (0.63,0.61,-0.69) 1.766e-2, (pi/3)e_0 6.990e-2, (2pi/3)e_0 1.911e-1
+  lambda = 0.8: turn worst 1.722e0, eigenphases alone 5.837e-1; nodes off the origin min 1.062e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 2.907e-2 at (+0.6340,+0.6079,-0.6854); (pi/2)^3 8.650e-1, (pi,0,0) 1.564e0, (pi,pi,0) 6.246e-1, (pi,pi,pi) 2.839e-1, (0.63,0.61,-0.69) 2.907e-2, (pi/3)e_0 1.062e-1, (2pi/3)e_0 2.817e-1
+  lambda = 0.9457: turn worst 1.719e0, eigenphases alone 6.179e-1; nodes off the origin min 1.369e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 8.412e-3 at (-0.6295,-0.5688,-0.6789); (pi/2)^3 9.187e-1, (pi,0,0) 1.415e0, (pi,pi,0) 4.333e-1, (pi,pi,pi) 1.975e-1, (0.63,0.61,-0.69) 6.366e-2, (pi/3)e_0 1.369e-1, (2pi/3)e_0 3.508e-1
+  lambda = 1: turn worst 1.717e0, eigenphases alone 6.255e-1; nodes off the origin min 1.492e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 7.913e-10 at (-0.2269,+0.3364,-2.2628); (pi/2)^3 9.342e-1, (pi,0,0) 1.364e0, (pi,pi,0) 3.762e-1, (pi,pi,pi) 1.786e-1, (0.63,0.61,-0.69) 7.728e-2, (pi/3)e_0 1.492e-1, (2pi/3)e_0 3.767e-1
+== thirds: three frame reads, mu_f = l_f, straddled, mirror SameSlot
+  lambda = 0.6: turn worst 9.305e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.280e0, (pi,pi,0) 9.912e-1, (pi,pi,pi) 5.304e-1, (0.63,0.61,-0.69) 2.373e-2, (pi/3)e_0 6.990e-2, (2pi/3)e_0 1.911e-1
+  lambda = 0.8: turn worst 9.092e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.564e0, (pi,pi,0) 6.246e-1, (pi,pi,pi) 2.839e-1, (0.63,0.61,-0.69) 3.081e-2, (pi/3)e_0 1.062e-1, (2pi/3)e_0 2.817e-1
+  lambda = 0.9457: turn worst 9.037e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.415e0, (pi,pi,0) 4.333e-1, (pi,pi,pi) 1.975e-1, (0.63,0.61,-0.69) 6.221e-2, (pi/3)e_0 1.369e-1, (2pi/3)e_0 3.508e-1
+  lambda = 1: turn worst 8.252e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.364e0, (pi,pi,0) 3.762e-1, (pi,pi,pi) 1.786e-1, (0.63,0.61,-0.69) 7.508e-2, (pi/3)e_0 1.492e-1, (2pi/3)e_0 3.767e-1
+== thirds: three frame reads, gamma_f = -ln(1 - l_f), one-sided, mirror Reversed
+  lambda = 0.6: turn worst 1.796e0, eigenphases alone 1.533e0; nodes off the origin min 9.903e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 6.578e-9 at (+0.6353,-0.6155,+0.6713); (pi/2)^3 1.403e0, (pi,0,0) 1.098e0, (pi,pi,0) 9.450e-1, (pi,pi,pi) 1.533e-1, (0.63,0.61,-0.69) 8.920e-3, (pi/3)e_0 1.552e-1, (2pi/3)e_0 4.294e-1
+  lambda = 0.8: turn worst 1.901e0, eigenphases alone 1.513e0; nodes off the origin min 9.303e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 8.724e-9 at (+0.2086,+0.5782,-0.8662); (pi/2)^3 1.139e0, (pi,0,0) 9.303e-2, (pi,pi,0) 1.861e-1, (pi,pi,pi) 2.791e-1, (0.63,0.61,-0.69) 8.342e-2, (pi/3)e_0 2.456e-1, (2pi/3)e_0 6.878e-1
+  lambda = 0.9457: turn worst 1.819e0, eigenphases alone 1.169e0; nodes off the origin min 2.542e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 7.029e-9 at (-0.8278,+0.5874,+0.1958); (pi/2)^3 6.314e-1, (pi,0,0) 8.405e-1, (pi,pi,0) 1.461e0, (pi,pi,pi) 6.202e-1, (0.63,0.61,-0.69) 1.528e-1, (pi/3)e_0 3.307e-1, (2pi/3)e_0 9.302e-1
+  lambda = 1: turn worst 1.785e0, eigenphases alone 1.444e0; nodes off the origin min 2.855e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 5.506e-9 at (-0.0123,-0.5743,-0.8527); (pi/2)^3 4.211e-1, (pi,0,0) 1.253e0, (pi,pi,0) 6.359e-1, (pi,pi,pi) 6.170e-1, (0.63,0.61,-0.69) 1.819e-1, (pi/3)e_0 3.676e-1, (2pi/3)e_0 1.032e0
+== thirds: three frame reads, gamma_f = -ln(1 - l_f), one-sided, mirror SameSlot
+  lambda = 0.6: turn worst 7.022e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.098e0, (pi,pi,0) 9.450e-1, (pi,pi,pi) 1.533e-1, (0.63,0.61,-0.69) 1.797e-2, (pi/3)e_0 1.552e-1, (2pi/3)e_0 4.294e-1
+  lambda = 0.8: turn worst 8.083e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.303e-2, (pi,pi,0) 1.861e-1, (pi,pi,pi) 2.791e-1, (0.63,0.61,-0.69) 8.128e-2, (pi/3)e_0 2.456e-1, (2pi/3)e_0 6.878e-1
+  lambda = 0.9457: turn worst 7.894e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 8.405e-1, (pi,pi,0) 1.461e0, (pi,pi,pi) 6.202e-1, (0.63,0.61,-0.69) 1.478e-1, (pi/3)e_0 3.307e-1, (2pi/3)e_0 9.302e-1
+  lambda = 1: turn worst 7.216e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.253e0, (pi,pi,0) 6.359e-1, (pi,pi,pi) 6.170e-1, (0.63,0.61,-0.69) 1.759e-1, (pi/3)e_0 3.676e-1, (2pi/3)e_0 1.032e0
+== thirds: three frame reads, gamma_f = -ln(1 - l_f), straddled, mirror Reversed
+  lambda = 0.6: turn worst 1.890e0, eigenphases alone 8.287e-1; nodes off the origin min 9.191e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.211e-2 at (+0.6340,+0.6079,-0.6854); (pi/2)^3 1.403e0, (pi,0,0) 1.098e0, (pi,pi,0) 9.450e-1, (pi,pi,pi) 1.533e-1, (0.63,0.61,-0.69) 1.211e-2, (pi/3)e_0 9.191e-2, (2pi/3)e_0 3.335e-1
+  lambda = 0.8: turn worst 1.906e0, eigenphases alone 1.022e0; nodes off the origin min 9.303e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 3.733e-10 at (+0.2446,+0.0335,+2.8818); (pi/2)^3 1.139e0, (pi,0,0) 9.303e-2, (pi,pi,0) 1.861e-1, (pi,pi,pi) 2.791e-1, (0.63,0.61,-0.69) 8.402e-2, (pi/3)e_0 1.547e-1, (2pi/3)e_0 6.048e-1
+  lambda = 0.9457: turn worst 1.735e0, eigenphases alone 1.073e0; nodes off the origin min 2.159e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 3.210e-3 at (+0.6298,+0.4979,-0.6839); (pi/2)^3 6.314e-1, (pi,0,0) 8.405e-1, (pi,pi,0) 1.461e0, (pi,pi,pi) 6.202e-1, (0.63,0.61,-0.69) 1.532e-1, (pi/3)e_0 2.159e-1, (2pi/3)e_0 8.761e-1
+  lambda = 1: turn worst 1.642e0, eigenphases alone 1.070e0; nodes off the origin min 2.428e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.232e-3 at (-0.6282,-0.4790,-0.6841); (pi/2)^3 4.211e-1, (pi,0,0) 1.253e0, (pi,pi,0) 6.359e-1, (pi,pi,pi) 6.170e-1, (0.63,0.61,-0.69) 1.823e-1, (pi/3)e_0 2.428e-1, (2pi/3)e_0 9.949e-1
+== thirds: three frame reads, gamma_f = -ln(1 - l_f), straddled, mirror SameSlot
+  lambda = 0.6: turn worst 8.327e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.098e0, (pi,pi,0) 9.450e-1, (pi,pi,pi) 1.533e-1, (0.63,0.61,-0.69) 1.851e-2, (pi/3)e_0 9.191e-2, (2pi/3)e_0 3.335e-1
+  lambda = 0.8: turn worst 8.252e-16, eigenphases alone 5.551e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.303e-2, (pi,pi,0) 1.861e-1, (pi,pi,pi) 2.791e-1, (0.63,0.61,-0.69) 8.143e-2, (pi/3)e_0 1.547e-1, (2pi/3)e_0 6.048e-1
+  lambda = 0.9457: turn worst 9.037e-16, eigenphases alone 5.551e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 8.405e-1, (pi,pi,0) 1.461e0, (pi,pi,pi) 6.202e-1, (0.63,0.61,-0.69) 1.479e-1, (pi/3)e_0 2.159e-1, (2pi/3)e_0 8.761e-1
+  lambda = 1: turn worst 7.777e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.253e0, (pi,pi,0) 6.359e-1, (pi,pi,pi) 6.170e-1, (0.63,0.61,-0.69) 1.759e-1, (pi/3)e_0 2.428e-1, (2pi/3)e_0 9.949e-1
+== thirds: three frame reads, sin^2 theta_f = l_f, one-sided, mirror Reversed
+  lambda = 0.6: turn worst 1.703e0, eigenphases alone 9.761e-1; nodes off the origin min 8.447e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 6.858e-9 at (+0.5601,-0.5620,+0.6606); (pi/2)^3 1.052e0, (pi,0,0) 1.287e0, (pi,pi,0) 8.447e-2, (pi,pi,pi) 4.660e-1, (0.63,0.61,-0.69) 1.811e-1, (pi/3)e_0 2.370e-1, (2pi/3)e_0 4.576e-1
+  lambda = 0.8: turn worst 1.680e0, eigenphases alone 1.102e0; nodes off the origin min 3.122e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 4.134e-9 at (+0.5276,+0.5505,-0.6439); (pi/2)^3 1.195e0, (pi,0,0) 9.710e-1, (pi,pi,0) 3.802e-1, (pi,pi,pi) 9.122e-1, (0.63,0.61,-0.69) 2.632e-1, (pi/3)e_0 3.122e-1, (2pi/3)e_0 5.911e-1
+  lambda = 0.9457: turn worst 1.760e0, eigenphases alone 1.149e0; nodes off the origin min 3.687e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 4.602e-9 at (+0.5088,-0.5417,+0.6305); (pi/2)^3 1.282e0, (pi,0,0) 7.570e-1, (pi,pi,0) 6.768e-1, (pi,pi,pi) 1.160e0, (0.63,0.61,-0.69) 3.213e-1, (pi/3)e_0 3.687e-1, (2pi/3)e_0 6.889e-1
+  lambda = 1: turn worst 1.805e0, eigenphases alone 1.158e0; nodes off the origin min 3.903e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 2.710e-9 at (+0.5027,-0.5383,+0.6254); (pi/2)^3 1.311e0, (pi,0,0) 6.797e-1, (pi,pi,0) 7.798e-1, (pi,pi,pi) 1.237e0, (0.63,0.61,-0.69) 3.427e-1, (pi/3)e_0 3.903e-1, (2pi/3)e_0 7.256e-1
+== thirds: three frame reads, sin^2 theta_f = l_f, one-sided, mirror SameSlot
+  lambda = 0.6: turn worst 9.155e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.287e0, (pi,pi,0) 8.447e-2, (pi,pi,pi) 4.660e-1, (0.63,0.61,-0.69) 1.753e-1, (pi/3)e_0 2.370e-1, (2pi/3)e_0 4.576e-1
+  lambda = 0.8: turn worst 8.899e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.710e-1, (pi,pi,0) 3.802e-1, (pi,pi,pi) 9.122e-1, (0.63,0.61,-0.69) 2.547e-1, (pi/3)e_0 3.122e-1, (2pi/3)e_0 5.911e-1
+  lambda = 0.9457: turn worst 7.802e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 7.570e-1, (pi,pi,0) 6.768e-1, (pi,pi,pi) 1.160e0, (0.63,0.61,-0.69) 3.110e-1, (pi/3)e_0 3.687e-1, (2pi/3)e_0 6.889e-1
+  lambda = 1: turn worst 1.024e-15, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 6.797e-1, (pi,pi,0) 7.798e-1, (pi,pi,pi) 1.237e0, (0.63,0.61,-0.69) 3.317e-1, (pi/3)e_0 3.903e-1, (2pi/3)e_0 7.256e-1
+== thirds: three frame reads, sin^2 theta_f = l_f, straddled, mirror Reversed
+  lambda = 0.6: turn worst 1.708e0, eigenphases alone 6.679e-1; nodes off the origin min 8.447e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.039e-2 at (-0.5777,-0.5104,-0.6857); (pi/2)^3 1.052e0, (pi,0,0) 1.287e0, (pi,pi,0) 8.447e-2, (pi,pi,pi) 4.660e-1, (0.63,0.61,-0.69) 1.816e-1, (pi/3)e_0 2.119e-1, (2pi/3)e_0 4.292e-1
+  lambda = 0.8: turn worst 1.812e0, eigenphases alone 7.168e-1; nodes off the origin min 2.830e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 9.484e-3 at (-0.5632,+0.4604,+0.6815); (pi/2)^3 1.195e0, (pi,0,0) 9.710e-1, (pi,pi,0) 3.802e-1, (pi,pi,pi) 9.122e-1, (0.63,0.61,-0.69) 2.636e-1, (pi/3)e_0 2.830e-1, (2pi/3)e_0 5.671e-1
+  lambda = 0.9457: turn worst 1.879e0, eigenphases alone 7.158e-1; nodes off the origin min 3.361e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 8.161e-3 at (+0.5559,+0.4261,-0.6755); (pi/2)^3 1.282e0, (pi,0,0) 7.570e-1, (pi,pi,0) 6.768e-1, (pi,pi,pi) 1.160e0, (0.63,0.61,-0.69) 3.218e-1, (pi/3)e_0 3.361e-1, (2pi/3)e_0 6.682e-1
+  lambda = 1: turn worst 1.895e0, eigenphases alone 7.090e-1; nodes off the origin min 3.562e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 7.537e-3 at (+0.5537,-0.4138,+0.6727); (pi/2)^3 1.311e0, (pi,0,0) 6.797e-1, (pi,pi,0) 7.798e-1, (pi,pi,pi) 1.237e0, (0.63,0.61,-0.69) 3.431e-1, (pi/3)e_0 3.562e-1, (2pi/3)e_0 7.061e-1
+== thirds: three frame reads, sin^2 theta_f = l_f, straddled, mirror SameSlot
+  lambda = 0.6: turn worst 8.951e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 1.287e0, (pi,pi,0) 8.447e-2, (pi,pi,pi) 4.660e-1, (0.63,0.61,-0.69) 1.754e-1, (pi/3)e_0 2.119e-1, (2pi/3)e_0 4.292e-1
+  lambda = 0.8: turn worst 8.882e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 9.710e-1, (pi,pi,0) 3.802e-1, (pi,pi,pi) 9.122e-1, (0.63,0.61,-0.69) 2.547e-1, (pi/3)e_0 2.830e-1, (2pi/3)e_0 5.671e-1
+  lambda = 0.9457: turn worst 9.305e-16, eigenphases alone 4.441e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 7.570e-1, (pi,pi,0) 6.768e-1, (pi,pi,pi) 1.160e0, (0.63,0.61,-0.69) 3.110e-1, (pi/3)e_0 3.361e-1, (2pi/3)e_0 6.682e-1
+  lambda = 1: turn worst 1.093e-15, eigenphases alone 8.882e-16; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+1.5708,+1.5708,+1.5708); (pi/2)^3 0.000e0, (pi,0,0) 6.797e-1, (pi,pi,0) 7.798e-1, (pi,pi,pi) 1.237e0, (0.63,0.61,-0.69) 3.317e-1, (pi/3)e_0 3.562e-1, (2pi/3)e_0 7.061e-1
+ALL PASS

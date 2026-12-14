@@ -68,19 +68,21 @@ steps every site:
 
 ## Plants
 
-Fifteen of fifteen turn their gate red: the fourteen of section 10 and P-C1c of amendment 1. The unplanted control is built and run first and is green on G-C0 to G-C6.
+Fifteen of fifteen turn their gate red: the fourteen of section 10 and P-C1c of amendment 1. After amendment 1's
+commit (`01553cb3`), G-C1 was run again: 506 calls of 48 scripts, 0 differing, MARKS whole equal in 48 of 48; and
+P-C1c and P-C4 were run again as the table gives them. The unplanted control is built and run first and is green on G-C0 to G-C6.
 
 | plant | gate | failing number |
 |---|---|---|
 | P-C0 one `f64x2.add` of the read written as `f64x2.relaxed_madd` | G-C0 | the validator refuses it, and the host refuses to compile it ("simd opcode not available") |
 | P-C0b an 18th export | G-C0 | 18 exports, `cp_extra` not section 8's |
 | P-C1 the mirror's weight without its `d_im` term | G-C1 | 5,180 differing; first at script 0, call 2, OUT byte 46 (slot 5, `NM_2`) |
-| P-C1c a byte of the record past the count altered after the list is written (amendment 1) | G-C1 | MARKS whole equal in 0 of 48 scripts; first at script 0, MARKS byte 783,179 |
+| P-C1c one bit of the record past the count flipped after the list is written (amendment 1) | G-C1 | MARKS whole equal in 12 of 48 scripts against 48 of 48 unplanted; first at script 0, MARKS byte 783,179 (a script whose list is written an even number of times flips the bit back) |
 | P-C1b `cp_set_read`'s range test removed | G-C1 | 26 differing; first at script 2, call 1: `cp_set_read(0, 1e200)` returns 0 against 1 |
 | P-C2 `q_im = B_uim - B_dre` in axis 2 | G-C2 | 180 failing; first at frame 1, copy 0, lane 0 at site (17, 19, 17) |
 | P-C2b the mirror's frame `F_r` reversed in place of `F_(2 - r)` reversed | G-C2 | 27 failing; first at frame 1, copy 0, the mirror's digest |
 | P-C3 the read on copy `(cls + 1) mod 3` | G-C3 | 81 failing; first at cls 0, frame 1, copy 1 lane 0 |
-| P-C4 `ss <- (u + u) / (1 - q)` | G-C4 | a trap: at `u = 1.0` the planted `ss` is infinite, the read copy fills with infinities and NaNs, every site lights a tagged mirror box, and the list runs past MARKS (memory access out of bounds) |
+| P-C4 `ss <- (u + u) / (1 - q)` | G-C4 | at `u = 0.5`, `cc^2 + ss^2 = 2.13`: the read copy's weight off 1 by 1.1378 at frame 1 (cls 0); 61 failing; worst `94.4` |
 | P-C4b `cp_back` reads the pending read in place of the log | G-C4 | the scene's back run leaves copy 0 off its start by `1.95e-5` against `1e-13` |
 | P-C4c `cc <- 1 - 2^-53` at `u = 0` | G-C4 | 27 failing; angle zero differs from the baseline at frame 1 |
 | P-C5 `W` from the thing's weights alone | G-C5 | with start 3 every share is 2/3, a third off; 148 failing |
@@ -96,6 +98,8 @@ Fifteen of fifteen turn their gate red: the fourteen of section 10 and P-C1c of 
   building and ruled (b) by the research lead's session. The amendment was committed after the gates had run under
   that reading, and it says so.
 - **`cp_cells_digest(v, l)` with `v` or `l` out of range** hashes no byte and returns FNV-1a's offset basis.
-- **P-C4's number** is a trap where the contract names a weight off 1 by more than 1.1 at frame 1. At `u = 0.5` the
-  planted weight leaves 1 at frame 1, as the contract says. The same loop then reaches `u = 1.0`, where
-  `1 - q = 0` makes the planted `ss` infinite, the run traps, and the gate reports the trap in place of that weight.
+- **P-C4 at `u = 1.0`, an observation.** There `1 - q = 0` makes the planted `ss` infinite, the read copy fills
+  with infinities and NaNs, every site lights a tagged mirror box, the mark writer runs past MARKS, and the module
+  traps on the memory bound. Honest arithmetic cannot reach it: `cp_set_read` refuses a non-finite tangent, and the
+  list is bounded at 41,157 records against MARKS' 41,168. G-C4 records a trap in one run as a failure of that run
+  and goes on, so the plant's number is the one the contract names, at `u = 0.5`.

@@ -223,8 +223,11 @@ if (want('G-C4')) {
   let wWorst = 0, bWorst = 0, bad = 0, first = null;
   const miss = (w) => { bad++; if (!first) first = w; };
   for (let cls = 0; cls < 3; cls++) for (const u of [0.5, -0.3, 1.0]) {
-    const X = fresh(); X.cp_init(1); X.cp_set_read(cls, u);
-    for (let f = 1; f <= 9; f++) { X.cp_frame(1); const d = Math.abs((out(X, cls) + out(X, 3 + cls)) - 1.0); wWorst = Math.max(wWorst, d); if (!(d <= 2e-12)) miss(`weight cls ${cls} u ${u} frame ${f}: ${d}`); }
+    // a trap ends that one run, as a failure, and the gate goes on to the next
+    try {
+      const X = fresh(); X.cp_init(1); X.cp_set_read(cls, u);
+      for (let f = 1; f <= 9; f++) { X.cp_frame(1); const d = Math.abs((out(X, cls) + out(X, 3 + cls)) - 1.0); wWorst = Math.max(wWorst, d); if (!(d <= 2e-12)) miss(`weight cls ${cls} u ${u} frame ${f}: off 1 by ${d}`); }
+    } catch (e) { miss(`weight cls ${cls} u ${u}: trap: ${e.message}`); }
   }
   const backCheck = (X, start, readCopies, label) => {
     const img = copiesImage(X), dvi = new DataView(img.buffer), dvs = new DataView(start.buffer);

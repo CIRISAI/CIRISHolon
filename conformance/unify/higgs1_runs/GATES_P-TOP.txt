@@ -1,0 +1,29 @@
+grace-sched: 174635-671555 queued: holon:higgs1 gates P-TOP, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 174635-671555 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-higgs/release/examples/higgs1 gates --plant P-TOP
+HIGGS-1 gates (stake 3d92eb7b); plant Top
+G-PIN-LL rows.txt line 9: "m_t 163.5 M_S 833 m_h 118.9" against "m_t 163.5 M_S 833 m_h 118.9": equal
+G-PIN-LL rows.txt line 10: "m_t 163.5 M_S 1500 m_h 127.4" against "m_t 163.5 M_S 1500 m_h 127.4": equal
+G-PIN-LL rows.txt line 11: "m_t 163.5 M_S 2764 m_h 135.8" against "m_t 163.5 M_S 2764 m_h 135.8": equal
+G-PIN-LL rows.txt line 12: "m_t 172.6 M_S 833 m_h 123.7" against "m_t 172.6 M_S 833 m_h 123.7": equal
+G-PIN-LL rows.txt line 13: "m_t 172.6 M_S 1500 m_h 133.9" against "m_t 172.6 M_S 1500 m_h 133.9": equal
+G-PIN-LL rows.txt line 14: "m_t 172.6 M_S 2764 m_h 143.7" against "m_t 172.6 M_S 2764 m_h 143.7": equal
+G-PIN-LL: GREEN
+G-PIN-M READ_T.txt line 2: equal
+    engine: m_S = 833: tan_beta_H = 4.9199529279754373e1  (45 halvings)  y_u = 5.7735026918961951e-1  m_t = 1.7336343560199180e2 GeV  M_U = 1.589939e16  alpha_s = 0.12025
+    banked: m_S = 833: tan_beta_H = 4.9199529279754373e1  (45 halvings)  y_u = 5.7735026918961951e-1  m_t = 1.7336343560199180e2 GeV  M_U = 1.589939e16  alpha_s = 0.12025
+G-PIN-M READ_T.txt line 3: equal
+    engine: m_S = 1000: tan_beta_H = 4.9258843748787896e1  (45 halvings)  y_u = 5.7735026918962284e-1  m_t = 1.7326612441855113e2 GeV  M_U = 1.497195e16  alpha_s = 0.11963
+    banked: m_S = 1000: tan_beta_H = 4.9258843748787896e1  (45 halvings)  y_u = 5.7735026918962284e-1  m_t = 1.7326612441855113e2 GeV  M_U = 1.497195e16  alpha_s = 0.11963
+G-PIN-M READ_T.txt line 4: equal
+    engine: m_S = 2764: tan_beta_H = 4.9561071682165093e1  (45 halvings)  y_u = 5.7735026918961485e-1  m_t = 1.7265138219230593e2 GeV  M_U = 1.073500e16  alpha_s = 0.11631
+    banked: m_S = 2764: tan_beta_H = 4.9561071682165093e1  (45 halvings)  y_u = 5.7735026918961485e-1  m_t = 1.7265138219230593e2 GeV  M_U = 1.073500e16  alpha_s = 0.11631
+G-PIN-M: GREEN
+G-PIN-H: m_E 7.9662127327235203e2 against 7.9662127327235203e2; y_U 5.9969999023586040e-1 against 5.9969999023586040e-1; both strings on READ.txt lines 5 and 11: true
+G-PIN-H: GREEN
+G-TOP: alpha_3(M_t) 1.08686067539189e-1 against 1.07875137959564e-1; m_t 1.67283576678919e2 against 1.67338629993552e2 (15 figures; N_f = 6 would give 1.0868606753918927e-1)
+G-TOP: RED
+G-MAX: X(sqrt 6) = 5.99999999999999911e0, X - 6 = -8.882e-16 (bound 4 spacings = 3.553e-15); X(sqrt 6 - 1e-3) = 5.99999600163282665e0, X(sqrt 6 + 1e-3) = 5.99999599836684006e0
+G-MAX: GREEN
+GATES (G-PIN-LL, G-PIN-M, G-PIN-H, G-TOP, G-MAX) RED
+DONE
+grace-sched: 174635-671555 done: rc 0, 7 s, need 0 GB (memory.peak 0, estimate 1)

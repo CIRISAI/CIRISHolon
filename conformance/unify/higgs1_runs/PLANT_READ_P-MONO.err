@@ -1,0 +1,3 @@
+grace-sched: 180542-edfd7b queued: holon:higgs1 planted read P-MONO, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 180542-edfd7b running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-higgs/release/examples/higgs1 read --plant P-MONO
+grace-sched: 180542-edfd7b done: rc 0, 329 s, need 0 GB (memory.peak 0, estimate 1)

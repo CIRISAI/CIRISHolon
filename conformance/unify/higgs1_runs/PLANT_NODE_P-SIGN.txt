@@ -1,0 +1,3 @@
+G-NODE: 186 EV lines; worst |difference| = 11462820202651532.000 eps m_h^2 at "EV grid 24 H"; bound 64; 186 over the bound
+G-NODE: RED
+DONE

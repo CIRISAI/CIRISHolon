@@ -383,6 +383,12 @@ The sources are opened in
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value. Bracketed by hand (`TABLE_ROWS1_NOTE.md`): `118.9` to `135.8` GeV over the partner window, measured
   `125.25`. Next: the engine's run at the spectrum campaign 136's tan beta fixes.
+  HIGGS-1 read (2026-12-13, frozen `3d92eb7b`, read `f5158b2f` on `unify/mixing-higgs`, `HIGGS1_RESULTS.md`): on
+  HALF-1's boundary at `8 pi`, in the degenerate spectrum, Eq. (9) of hep-ph/9504316 gives `m_h = 109.83` GeV with no
+  stop mixing (Z-BELOW) and `124.36` GeV at maximal mixing (X-NONE-LOW, `0.89` GeV under the measured `125.25`, inside
+  the formula's own 3 GeV), at the joint root `m_S = 808.3` GeV, tan beta `49.29`. The measured value is reached for
+  degenerate partners from `967.5` GeV inside HALF-1's window. Which bar the row reads is the research lead's. Owed:
+  the stop mixing from the walk; the non-degenerate spectrum with its sbottom and stau terms.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.

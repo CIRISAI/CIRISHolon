@@ -387,7 +387,8 @@ The sources are opened in
   HALF-1's boundary at `8 pi`, in the degenerate spectrum, Eq. (9) of hep-ph/9504316 gives `m_h = 109.83` GeV with no
   stop mixing (Z-BELOW) and `124.36` GeV at maximal mixing (X-NONE-LOW, `0.89` GeV under the measured `125.25`, inside
   the formula's own 3 GeV), at the joint root `m_S = 808.3` GeV, tan beta `49.29`. The measured value is reached for
-  degenerate partners from `967.5` GeV inside HALF-1's window. Which bar the row reads is the research lead's. Owed:
+  degenerate partners from `967.5` GeV inside HALF-1's window. The row reads the formula's own bar, 3 GeV (line Z's): the
+  lead session's ruling, delegated by the research lead ("the bar is your call", 2026-12-14); the row stays partly. Owed:
   the stop mixing from the walk; the non-degenerate spectrum with its sbottom and stau terms.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
@@ -783,6 +784,16 @@ The sources are opened in
   vacuum response growing as `H` that crosses `w = -1` at `z ~ 0.67` (C61). Deliverable: the organised portion's
   dependence on the horizon count, derived from the walk, and the `w(z)` it gives, so that the frame's answer is on the
   record before the survey's changing `w` reaches or misses 5 sigma; read against the survey's `w0`, `wa`.
+- **143. The lattice's size.** The census of returns holds for every `L` (paper 2): the periods are the divisors of `L`,
+  with 3 and 6 when 8 divides `L`. The eight returns of step 7 are those of `L = 32`. Deliverable, a run owed, staked
+  before it is run: what in the walk fixes `L`. Opened 2026-12-14 on the research lead's ruling (tower review, item M18).
+- **144. The cell from the palindrome's anisotropy.** The frame's first unevenness is `-(1/6) |k|^3 S` (paper 1,
+  Section 5). Deliverable, a run owed, staked before it is run: the bound on the cell from Lorentz-violation data by
+  Mlodinow and Brun's method (2025), set against `4 sqrt(ln 2) / 3` Planck lengths. Opened 2026-12-14 on the research
+  lead's ruling (tower review, item S11).
+- **145. The sixteen's interactions.** Deliverable, a run owed, staked before it is run: why the complete sixteen, with
+  coloured and charged words, neither annihilates nor scatters, and its abundance through BBN and the CMB; with campaign
+  136's one sixteen for each baryon. Opened 2026-12-14 on the research lead's ruling (tower review, item M8).
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before

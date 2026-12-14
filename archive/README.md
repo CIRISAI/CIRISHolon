@@ -243,3 +243,11 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman with "setting" for the term that gives the electron and light one speed, the first-frame bullet before FIRST-HEAT-3 and FIRST-FILL-1, and floor 7's "staked and read" | `STEELMAN.md`: floor 8 and "What would end the frame" say "term"; "Where it starts matters" carries the cell's own length, `r = 4.8e-73` and the filling rate `428` times the published one; floor 7 reads "read, a hit under amendment 1" |
 | `PRIOR_ART.md` | the prior art with C28b as "Staked, not yet read" and Ananthanarayan, Lazarides and Shafi without a journal line | `PRIOR_ART.md`: C28b read (KEYSTONE-1, the forced three); C25 with Phys. Rev. D 44, 1613 (1991); C62, Strauch, credited in paper 1 |
+
+## 2026-12-14a
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `CLAUDE.md` | the stance with the lightest neutrino and the sum "as outputs", step 10's faster-than-light sentence without the walk's regime, and the Higgs by hand alone | `CLAUDE.md`: step 5 and the maximal ("outputs of the horizon, evaluated in the loop"); step 10 ("On the walk, ..."); the maximal's Higgs with HIGGS-1 beside it |
+| `STEELMAN.md` | the steelman with "as outputs", "the electron's and the neutrino's" for the origin corner's words, and the Higgs by hand alone | `STEELMAN.md`: the matter row and "What the locks give"; floor 9 ("the lepton doublet's two words"); the Higgs row and "The Higgs" with HIGGS-1 at the formula's 3 GeV |
+| `CAMPAIGNS.md` | the campaigns before 143 to 145 and campaign 88's bar | `CAMPAIGNS.md`: 143 (the lattice's size), 144 (the cell from the anisotropy), 145 (the sixteen's interactions); 88 reads the formula's 3 GeV |

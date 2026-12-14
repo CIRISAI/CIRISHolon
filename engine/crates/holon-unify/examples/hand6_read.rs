@@ -6,6 +6,7 @@
 //!
 //!   read <main> <N'> <N''> <ball 3/4> <step-halved>  [--plant-zero-consts] [--plant-p6] [--plant-p9] [--plant-z5c] [--delta-f x --e-f x]
 //!   gz7 <forward> <reversed>
+//!   zero <l g f> x 4 <sigma>   lambda* and the prices there (HAND6_AMEND6)
 //!   gz5 <file> [<ball file>] [--plant-z5c]   the massless clauses (P-Z5b, P-Z5c of HAND6_AMEND2)
 use std::collections::HashMap;
 use std::f64::consts::PI;
@@ -85,6 +86,51 @@ fn main() {
             let ok = d <= 1e-10;
             println!("G-Z7: plants {} against {} on N = {}, nr = {}: |delta_gamma difference| {:.3e} against 1e-10: {}", r.get("plants"), f.get("plants"), f.get("N"), f.get("nr"), d, if ok { "green" } else { "RED" });
             ok
+        }
+        "zero" => {
+            // zero l1 g1 f1 l2 g2 f2 l3 g3 f3 l4 g4 f4 sigma (HAND6_AMEND6): lambda* by the quadratic through the first three
+            // (lambda, delta_gamma, delta_f), the alternative through the three bracketing it other than the first set,
+            // and the prices at lambda* interpolated the same way
+            let v: Vec<f64> = a[1..].iter().filter(|x| !x.starts_with("--")).map(|x| x.parse().unwrap()).collect();
+            let pts: Vec<(f64, f64, f64)> = (0..4).map(|i| (v[3 * i], v[3 * i + 1], v[3 * i + 2])).collect();
+            let sigma = v[12];
+            let lag = |xs: [f64; 3], ys: [f64; 3], x: f64| -> f64 {
+                (0..3).map(|i| { let mut t = ys[i]; for j in 0..3 { if j != i { t *= (x - xs[j]) / (xs[i] - xs[j]); } } t }).sum()
+            };
+            let zero_of = |idx: [usize; 3]| -> (f64, f64) {
+                let xs = [pts[idx[0]].0, pts[idx[1]].0, pts[idx[2]].0];
+                let ds = [pts[idx[0]].1 - pts[idx[0]].2, pts[idx[1]].1 - pts[idx[1]].2, pts[idx[2]].1 - pts[idx[2]].2];
+                // bisection on the bracket of a sign change among the three, then the slope
+                let mut br = None;
+                for i in 0..2 { if ds[i] * ds[i + 1] <= 0.0 { br = Some((xs[i], xs[i + 1])); } }
+                let (mut lo, mut hi) = br.unwrap_or((xs[1], xs[2]));
+                let f = |x: f64| lag(xs, ds, x);
+                for _ in 0..200 { let m = 0.5 * (lo + hi); if f(lo) * f(m) <= 0.0 { hi = m; } else { lo = m; } }
+                let z = 0.5 * (lo + hi);
+                let hh = 1e-6;
+                (z, (f(z + hh) - f(z - hh)) / (2.0 * hh))
+            };
+            let (z, slope) = zero_of([0, 1, 2]);
+            // the alternative: the ladder's 0.95 in place of the strength farthest from lambda*
+            let far = (0..3).max_by(|&i, &j| (pts[i].0 - z).abs().total_cmp(&(pts[j].0 - z).abs())).unwrap();
+            let mut alt: Vec<usize> = (0..3).filter(|&i| i != far).collect();
+            alt.push(3);
+            let (z2, _) = zero_of([alt[0], alt[1], alt[2]]);
+            let e_reads = sigma / slope.abs();
+            let e_fit = (z - z2).abs();
+            println!("lambda* = {:.7} (the quadratic through {} {} {}); d' = {:.5e}; error: the reads' {:.3e} + the fit's {:.3e} = {:.3e} (the alternative through {} {} {}: {:.7})",
+                z, pts[0].0, pts[1].0, pts[2].0, slope, e_reads, e_fit, e_reads + e_fit, pts[alt[0]].0, pts[alt[1]].0, pts[alt[2]].0, z2);
+            let price = |k: usize, idx: [usize; 3], x: f64| -> f64 {
+                let xs = [pts[idx[0]].0, pts[idx[1]].0, pts[idx[2]].0];
+                let ys = if k == 1 { [pts[idx[0]].1, pts[idx[1]].1, pts[idx[2]].1] } else { [pts[idx[0]].2, pts[idx[1]].2, pts[idx[2]].2] };
+                lag(xs, ys, x)
+            };
+            for (k, nm) in [(1usize, "delta_gamma"), (2, "delta_f")] {
+                let p1 = price(k, [0, 1, 2], z);
+                let p2 = price(k, [alt[0], alt[1], alt[2]], z2);
+                println!("{nm}(lambda*) = {:.9e}; the alternative's (at its own zero) {:.9e}, difference {:.3e}", p1, p2, (p1 - p2).abs());
+            }
+            true
         }
         "gz6" => {
             // gz6 <main>: G-Z6 and the axes on the main line alone (the lead's early read)

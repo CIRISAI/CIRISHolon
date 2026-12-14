@@ -512,7 +512,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let kroot = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel");
     let lane = std::env::current_exe().unwrap();
-    eprintln!("wcgpu: kernel.wasm {}  lane {}  ptx {}", sha256_file(&format!("{}/kernel.wasm", kroot)), sha256_file(lane.to_str().unwrap()),
+    eprintln!("wcgpu: kernel_wc.wasm {}  lane {}  ptx {}", sha256_file(&format!("{}/kernel_wc.wasm", kroot)), sha256_file(lane.to_str().unwrap()),
         sha256_file(concat!(env!("CARGO_MANIFEST_DIR"), "/kernels/wc.ptx")));
     let d = Arc::new(Dev::new());
     match args.get(1).map(|s| s.as_str()) {

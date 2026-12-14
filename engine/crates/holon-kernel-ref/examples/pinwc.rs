@@ -1,4 +1,4 @@
-//! Writes `engine/kernel/src/c1_table_wc.wat` (first run only; otherwise compares and exits non-zero on any
+//! Writes `engine/kernel/src_wc/c1_table_wc.wat` (first run only; otherwise compares and exits non-zero on any
 //! difference) and `engine/kernel/pinswc.json`: the scripts of `kernel/SPEC_WC.md` section 8 on the referee in
 //! kernel mode (`words_pins::pins_json`). `pinwc [--plant N] [--out path]`.
 //!
@@ -139,11 +139,11 @@ fn main() {
     let out = arg(&args, "--out").unwrap_or_else(|| kernel_dir("pinswc.json"));
     if plant == 0 {
         let wat = table_wat();
-        let wat_path = kernel_dir("src/c1_table_wc.wat");
+        let wat_path = kernel_dir("src_wc/c1_table_wc.wat");
         match std::fs::read_to_string(&wat_path) {
             Ok(old) => {
                 if old != wat {
-                    eprintln!("pinwc: src/c1_table_wc.wat differs from the generated table");
+                    eprintln!("pinwc: src_wc/c1_table_wc.wat differs from the generated table");
                     std::process::exit(1);
                 }
             }

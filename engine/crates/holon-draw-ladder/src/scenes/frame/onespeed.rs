@@ -204,7 +204,7 @@ impl OneSpeed {
         let h = (view.height - view.inset_bottom) as f32;
         let wide = w / d >= 700.0;
         let r = if wide { 46.0 * d } else { 26.0 * d };
-        let centres = if wide { [[0.14 * w, 0.42 * h], [0.86 * w, 0.42 * h]] } else { [[0.5 * w - 2.0 * r, 14.0 * d + r], [0.5 * w + 2.0 * r, 14.0 * d + r]] };
+        let centres = if wide { [[0.14 * w, 0.42 * h], [0.86 * w, 0.42 * h]] } else { [[0.27 * w, 14.0 * d + r], [0.73 * w, 14.0 * d + r]] };
         for (q, (name, c)) in [("light", BONE), ("the electron", SKY)].iter().enumerate() {
             let [x, y] = centres[q];
             let seg = 48;
@@ -230,12 +230,19 @@ impl OneSpeed {
             needle.aux = [x + 0.85 * r * a.cos(), y + 0.85 * r * a.sin(), 0.0];
             marks.push(needle);
             marks.push(Instance::new(Kind::Disc, [x, y, 0.0], [3.0 * d, 0.0, 0.0]).colour([c[0], c[1], c[2], 255]));
-            labels.push(Label { text: format!("{name}: {v:.4}"), x, y: y + r + 6.0 * d, align: 0, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
+            // the name and its number: one line on a wide view, two on a narrow one
+            let lines = if wide { vec![format!("{name}: {v:.4}")] } else { vec![name.to_string(), format!("{v:.4}")] };
+            for (k, text) in lines.into_iter().enumerate() {
+                labels.push(Label { text, x, y: y + r + (6.0 + 20.0 * k as f32) * d, align: 0, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
+            }
         }
-        let text = "read once a beat, light and the electron do not meet";
-        // one caption for the two: over the land on a wide view, under the dials on a narrow one
-        let y = if wide { 22.0 * d } else { 14.0 * d + 2.0 * r + 26.0 * d };
-        labels.push(Label { text: text.into(), x: 0.5 * w, y, align: 0, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
+        // one caption for the two: over the land on a wide view; under the dials on a narrow one, in
+        // two lines
+        let caption: &[&str] = if wide { &["read once a beat, light and the electron do not meet"] } else { &["read once a beat,", "light and the electron do not meet"] };
+        let y0 = if wide { 22.0 * d } else { 14.0 * d + 2.0 * r + 48.0 * d };
+        for (k, text) in caption.iter().enumerate() {
+            labels.push(Label { text: (*text).into(), x: 0.5 * w, y: y0 + 20.0 * k as f32 * d, align: 0, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
+        }
     }
 }
 

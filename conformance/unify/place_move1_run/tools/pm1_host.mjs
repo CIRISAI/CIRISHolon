@@ -1,0 +1,165 @@
+// PLACE-MOVE-1 (conformance/unify/PLACE_MOVE1_STAKE.md, frozen at d160bcf2, moves named at a2b2fa82): the host's gates and read
+// on the class weights that `br3ref cw` asks (engine/kernel/SPEC_PLACE_MOVE1.md on kernel/s1x-place-move1). Tables are lane R's
+// runner's or the referee's answers: `<tag>|<mode>|<start>|<class> <w(1) .. w(T)> <the six sector weights after the last beat>`.
+// usage:
+//   node pm1_host.mjs gline <D> <tag> [--plant-line]     G-LINE on <tag>.req.ref
+//   node pm1_host.mjs still <D> <tabA> <tabB> <which: all|unsplit|split> <reftag> [sA=0] [sB=0]   G-STILL: class-0 series of
+//        start sA in table A against start sB in table B, within z_W at every beat
+//   node pm1_host.mjs bits <D> <tabK> <tabR>              G-BITS: every series in tabK equal to tabR's in every bit
+//   node pm1_host.mjs view <D> <tab> <reftag> <start>     the view and the branch for one strength
+//   node pm1_host.mjs gzero <D> <pintab>                  G-ZERO, BREAK-RANK-ONE-3's (i): AS1's class rates a(h) = (4 G(h/2) - G(h)) / h
+//        from `br3ref pin` at h = 2/512 and 1/512, 512 beats; (1.194707e-1 within 5e-8, <= z_R, <= z_R) on every mode
+import { readFileSync } from 'node:fs';
+
+const fx = (w) => { const d = new DataView(new ArrayBuffer(8)); d.setBigUint64(0, BigInt('0x' + w)); return d.getFloat64(0); };
+const T = 64;
+const NU = 48 * 2 ** -52; // n u, n = 48
+const ZW = NU * T; // 6.82e-13
+const [, , cmd, D, ...rest] = process.argv;
+
+function table(file) {
+  const m = new Map();
+  for (const line of readFileSync(`${D}/${file}`, 'utf8').split('\n')) {
+    if (!line) continue;
+    const sp = line.indexOf(' ');
+    m.set(line.slice(0, sp), line.slice(sp + 1).trim().split(' '));
+  }
+  return m;
+}
+function refs(tag, plant) {
+  const out = new Map();
+  for (const l of readFileSync(`${D}/${tag}.req.ref`, 'utf8').split('\n').filter(Boolean)) {
+    const w = l.trim().split(' ');
+    const eps = fx(w[2]);
+    const e = [0, ...w.slice(7, 12).map(fx)];
+    if (plant) e[3] += 1e-6;
+    const Dd = e[5] / 5;
+    const dep = Math.max(...e.map((x, j) => Math.abs(x - j * Dd)));
+    const ratio = eps === 0 ? 0 : Math.abs(Dd) / (2 * Math.PI * eps);
+    out.set(Number(w[1]), { eps, D: Dd, dep, ratio, split: Math.abs(Dd) > 6 * NU });
+  }
+  return out;
+}
+const series = (tab, tag, mi, s, l) => { const v = tab.get(`${tag}|${mi}|${s}|${l}`); return v ? v.slice(0, T).map(fx) : null; };
+
+if (cmd === 'gline') {
+  const [tag, pl] = rest;
+  const r = refs(tag, pl === '--plant-line');
+  let n1 = 0, n3 = 0, bad = 0, uns = 0, worstDep = 0, worstR = 0;
+  for (const [, x] of r) {
+    if (!x.split) { uns++; continue; }
+    worstDep = Math.max(worstDep, x.dep);
+    const tol = 6 * NU / (2 * Math.PI * x.eps);
+    const ok1 = Math.abs(x.ratio - 1) <= tol, ok3 = Math.abs(x.ratio - 3) <= tol;
+    worstR = Math.max(worstR, Math.min(Math.abs(x.ratio - 1), Math.abs(x.ratio - 3)) / tol);
+    if (x.dep < 6 * NU && (ok1 || ok3)) { if (ok1) n1++; else n3++; } else bad++;
+  }
+  const green = bad === 0 && n1 === 378 && n3 === 54;
+  console.log(`G-LINE ${tag}${pl ? ' [P-LINE]' : ''}: split ${n1 + n3 + bad} (|D| = 2 pi eps: ${n1}, 6 pi eps: ${n3}, off the line: ${bad}), unsplit ${uns}; largest departure ${worstDep.toExponential(3)} against ${(6 * NU).toExponential(2)}; largest ratio miss ${worstR.toExponential(3)} of its bar: ${green ? 'GREEN' : 'RED'}`);
+  process.exit(green ? 0 : 1);
+}
+if (cmd === 'still') {
+  const [ta, tb, which, reftag, sa = 'sA=0', sb = 'sB=0'] = rest;
+  const A = table(ta), B = table(tb), r = refs(reftag);
+  const tagA = [...A.keys()][0].split('|')[0], tagB = [...B.keys()][0].split('|')[0];
+  const s1 = sa.split('=')[1], s2 = sb.split('=')[1];
+  let n = 0, fail = 0, worst = 0, worstAt = '';
+  for (const [mi, x] of r) {
+    if (which === 'unsplit' && x.split) continue;
+    if (which === 'split' && !x.split) continue;
+    const a = series(A, tagA, mi, s1, 0), b = series(B, tagB, mi, s2, 0);
+    if (!a || !b) { console.log(`missing series at mode ${mi}`); process.exit(2); }
+    n++;
+    let m = 0, first = -1;
+    for (let t = 0; t < T; t++) { const d = Math.abs(a[t] - b[t]); if (d > m) m = d; if (d > ZW && first < 0) first = t + 1; }
+    if (m > ZW) fail++;
+    if (m > worst) { worst = m; worstAt = `mode ${mi}, first beat over ${first}`; }
+  }
+  const green = fail === 0;
+  console.log(`G-STILL ${ta} against ${tb} (${which}, starts ${s1} and ${s2}): ${n} modes, ${fail} over z_W = ${ZW.toExponential(2)}; largest ${worst.toExponential(3)} (${worstAt}): ${green ? 'GREEN' : 'RED'}`);
+  process.exit(green ? 0 : 1);
+}
+if (cmd === 'other') {
+  // amendment 1: G-STILL (ii), (iii): w_1 + w_2 <= z_W at every beat (start B_0)
+  const [ta, which, reftag] = rest;
+  const A = table(ta), r = refs(reftag);
+  const tag = [...A.keys()][0].split('|')[0];
+  let n = 0, fail = 0, worst = 0, worstAt = '';
+  for (const [mi, x] of r) {
+    if (which === 'unsplit' && x.split) continue;
+    if (which === 'split' && !x.split) continue;
+    const w1 = series(A, tag, mi, 0, 1), w2 = series(A, tag, mi, 0, 2);
+    if (!w1 || !w2) { console.log(`missing series at mode ${mi}`); process.exit(2); }
+    n++;
+    let m = 0, first = -1;
+    for (let t = 0; t < T; t++) { const v = w1[t] + w2[t]; if (v > m) m = v; if (v > ZW && first < 0) first = t + 1; }
+    if (m > ZW) fail++;
+    if (m > worst) { worst = m; worstAt = `mode ${mi}, first beat over ${first}`; }
+  }
+  const green = fail === 0;
+  console.log(`G-STILL (amendment 1) ${ta} (${which}): ${n} modes, ${fail} with w_1 + w_2 over z_W = ${ZW.toExponential(2)}; largest ${worst.toExponential(3)} (${worstAt}): ${green ? 'GREEN' : 'RED'}`);
+  process.exit(green ? 0 : 1);
+}
+if (cmd === 'bits') {
+  const [tk, tr] = rest;
+  const K = table(tk), R = table(tr);
+  let n = 0, diff = 0;
+  for (const [k, v] of K) { const w = R.get(k); if (!w) continue; n++; if (v.slice(0, T).join(' ') !== w.slice(0, T).join(' ')) diff++; }
+  const green = n === 96 && diff === 0;
+  console.log(`G-BITS ${tk} against ${tr}: ${n} series, ${diff} differ in some bit: ${green ? 'GREEN' : 'RED'}`);
+  process.exit(green ? 0 : 1);
+}
+if (cmd === 'view') {
+  const [tb, reftag, start] = rest;
+  const tab = table(tb), r = refs(reftag);
+  const tag = [...tab.keys()][0].split('|')[0];
+  const med = (v) => { if (!v.length) return NaN; const s = [...v].sort((a, b) => a - b); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  const g = { 1: { n: [], c: [], to: [0, 0, 0], none: 0 }, 3: { n: [], c: [], to: [0, 0, 0], none: 0 } };
+  let moved = 0, split = 0;
+  const s = Number(start);
+  for (const [mi, x] of r) {
+    if (!x.split) continue;
+    split++;
+    const grp = Math.abs(x.ratio - 1) < Math.abs(x.ratio - 3) ? 1 : 3;
+    const w = [0, 1, 2].map((l) => series(tab, tag, mi, start, l));
+    if (w.some((v) => !v)) { console.log(`missing series at mode ${mi}`); process.exit(2); }
+    const old = w[s % 3];
+    let tm = -1; // series index i is beat i + 1; beat 0 is the start, weight 1 on its own class
+    for (let i = 0; i < T - 1; i++) {
+      const prev = i === 0 ? 1 : old[i - 1];
+      if (old[i] < prev && old[i] <= old[i + 1] && old[i] < 0.5) { tm = i; break; }
+    }
+    if (tm < 0) { g[grp].none++; continue; }
+    moved++;
+    const beat = tm + 1;
+    const to = [0, 1, 2].reduce((b, l) => (w[l][tm] > w[b][tm] ? l : b), 0);
+    g[grp].n.push(3 * beat); g[grp].c.push(old[tm]); g[grp].to[to]++;
+  }
+  const branch = moved * 2 > split ? 'MOVE-AT-n' : 'NO-MOVE';
+  const line = (k) => { const x = g[k]; return `${x.n.length} moved (${x.none} not), n median ${med(x.n)} frames, range ${Math.min(...x.n)} to ${Math.max(...x.n)}; c median ${med(x.c).toExponential(3)}, largest ${Math.max(...x.c).toExponential(3)}; to class 0/1/2: ${x.to.join('/')}`; };
+  const eps = [...r.values()][0].eps;
+  console.log(`VIEW ${tb} eps ${eps.toExponential(9)} start B_${start}: split modes ${split}, moved ${moved}`);
+  console.log(`  the 378 at 2 pi eps: ${line(1)}`);
+  console.log(`  the 54 at 6 pi eps (beside): ${line(3)}`);
+  console.log(`BRANCH ${branch} n ${med(g[1].n)} c ${med(g[1].c).toExponential(3)}`);
+  process.exit(0);
+}
+if (cmd === 'gzero') {
+  const [pt] = rest;
+  const TB = 512, H = 2 / 512, zR = (5 * 48 * 2 ** -52) / H;
+  const slope = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n; let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; } return sxy / sxx; };
+  const G = (F) => { const xs = [], ys = []; for (let t = 64; t <= 512; t++) { xs.push(t); ys.push(Math.log(F[t - 1])); } return -slope(xs, ys); };
+  const pin = new Map();
+  for (const line of readFileSync(`${D}/${pt}`, 'utf8').split('\n')) { if (!line) continue; const sp = line.indexOf(' '); pin.set(line.slice(0, sp), G(line.slice(sp + 1).trim().split(' ').slice(0, TB).map(fx))); }
+  let n1 = 0, modes = 0, zmax = 0, gmin = Infinity, gmax = -Infinity;
+  for (const mi of [...pin.keys()].filter((k) => k.startsWith('A|0|') && k.endsWith('|0')).map((k) => k.split('|')[2])) {
+    modes++;
+    const a = [0, 1, 2].map((l) => (4 * pin.get(`A|1|${mi}|${l}`) - pin.get(`A|0|${mi}|${l}`)) / H);
+    gmin = Math.min(gmin, a[0]); gmax = Math.max(gmax, a[0]); zmax = Math.max(zmax, Math.abs(a[1]), Math.abs(a[2]));
+    if (Math.abs(a[0] - 1.194707e-1) <= 5e-8 && Math.abs(a[1]) <= zR && Math.abs(a[2]) <= zR) n1++;
+  }
+  const green = n1 === modes && modes > 0;
+  console.log(`G-ZERO ${pt}: (1.194707e-1 within 5e-8, <= z_R, <= z_R) on ${n1} of ${modes} modes; Gamma_1 in [${gmin.toExponential(7)}, ${gmax.toExponential(7)}]; other classes at most ${zmax.toExponential(3)} (z_R ${zR.toExponential(3)}): ${green ? 'GREEN' : 'RED'}`);
+  process.exit(green ? 0 : 1);
+}
+console.log('unknown command'); process.exit(2);

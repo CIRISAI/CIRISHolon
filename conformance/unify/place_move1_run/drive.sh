@@ -1,0 +1,59 @@
+#!/bin/bash
+# PLACE-MOVE-1 (conformance/unify/PLACE_MOVE1_STAKE.md, frozen at d160bcf2, the moves named at a2b2fa82), stage by stage, on lane R's
+# certified kernel through campaign 131's B request (engine/kernel/SPEC_PLACE_MOVE1.md on kernel/s1x-place-move1). Every kernel and
+# referee job goes through the scheduler at nice 19. A red gate or a plant not convicted stops the run before the read.
+# usage: drive.sh <directory holding br3ref and br1ref> <data dir> <log dir> [threads]
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd); TL="$HERE/../break_rank_one1_run/tools"; B3="$HERE/../break_rank_one3_run/tools/br3_host.mjs"
+HOST="$HERE/tools/pm1_host.mjs"; BIN="$1"; D="$2"; LG="$3"; TH="${4:-3}"; L=12; T=64; mkdir -p "$D" "$LG"
+sched() { local kind="$1" peak="$2"; shift 2; ~/.local/bin/grace-sched run --owner holon --kind "place-move1 $kind" --peak "$peak" --priority low --timeout 86400 --wait 86400 -- nice -n 19 "$@"; }
+need() { grep -q -- "$2" "$LG/$1.txt" || { echo "STOP at $1: '$2' not found"; exit 1; }; }
+bits() { node -e 'const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, eval(process.argv[1])); console.log(d.getBigUint64(0).toString(16));' "$1"; }
+lane() { rm -f "${D:?}/$1.tab"; sched "lane R: $1" 1.5 node "$TL/mr1_run.mjs" "$D/$1.req" "$D/$1.tab" "$TH" "$TL/kernel.wasm" 2>&1 | grep "mr1_run" | sed "s|$D/||g; s| on .*||"; }
+refr() { rm -f "${D:?}/$1.ref.tab"; sched "referee: $1" 1.5 "$BIN/br1ref" answer kernel "$D/$1.req" "$D/$1.ref.tab" "$TH" 2>&1 | tail -1; }
+cw() { "$BIN/br3ref" cw "$L" "$D/sched.txt" "$HW" "$1" "$T" "$2" "$D/$3.req" "${@:4}"; }
+X0=0.0213699295; HW=$(bits "2/512")
+E0=$(bits 0); E1=$(bits "$X0/2"); E2=$(bits "$X0"); E3=$(bits "2*$X0"); EW=$(bits 1); EWP=$(bits "1+1e-3")
+
+{ sha256sum "$TL/kernel.wasm" "$TL/mr1_run.mjs" "$BIN/br3ref" "$BIN/br1ref" | sed "s|$TL/||; s|$BIN/||"; } > "$LG/digests.txt"
+need digests "^6e83934a"; need digests "^ce93adce"; echo "digests bound"
+node "$TL/br1_host.mjs" sched "$D/sched.txt" > /dev/null
+DR=$(node "$B3" draw)
+
+# G-ZERO and its plant P1 (the diluted read, channel 2, on the 32 drawn modes)
+{ "$BIN/br3ref" pin "$L" "$D/sched.txt" 0.00390625,0.001953125 "$D/pin.req"; lane pin; node "$HOST" gzero "$D" pin.tab
+  "$BIN/br3ref" pin "$L" "$D/sched.txt" 0.00390625,0.001953125 "$D/pinp.req" ch=2
+  awk -F'|' -v s=",$DR," '{ if (index(s, "," $3 ",")) print }' "$D/pinp.req" > "$D/pinp.req.sub" && mv "$D/pinp.req.sub" "$D/pinp.req"; lane pinp
+  node "$HOST" gzero "$D" pinp.tab && echo "plant P1 NOT CONVICTED" || echo "plant P1 CONVICTED"; } > "$LG/gzero.txt" 2>&1
+need gzero "pin.tab: .*: GREEN"; need gzero "plant P1 CONVICTED"; echo "G-ZERO green, plant P1 convicted"
+
+# the requests
+{ cw "$E0" Z0 Z0; cw "$E0" PH PH start=1; cw "$E1" E1 E1; cw "$E2" E2 E2; cw "$E3" E3 E3; cw "$EW" W1 W1; cw "$EWP" WP WP; } > "$LG/emit.txt" 2>&1
+
+# G-LINE with plant P-LINE
+{ for t in E1 E2 E3; do node "$HOST" gline "$D" "$t"; done; node "$HOST" gline "$D" E2 --plant-line && echo "plant P-LINE NOT CONVICTED" || echo "plant P-LINE CONVICTED"; } > "$LG/gline.txt" 2>&1
+[ "$(grep -c ': GREEN' "$LG/gline.txt")" = 3 ] || { echo "STOP at gline"; exit 1; }; need gline "plant P-LINE CONVICTED"; echo "G-LINE green, plant P-LINE convicted"
+
+# G-BITS with plant P-BITS, at each staked strength, on the 32 drawn modes
+{ for k in 1 2 3; do EV=$(eval echo \$E$k); EP=$(bits "$(node -e 'const d=new DataView(new ArrayBuffer(8));d.setBigUint64(0,BigInt("0x"+process.argv[1]));console.log(d.getFloat64(0)+1e-9)' "$EV")")
+    cw "$EV" "BT$k" "BT$k" "draw=$DR"; cw "$EP" "BT$k" "BP$k" "draw=$DR"; lane "BT$k"; refr "BT$k"; lane "BP$k"
+    node "$HOST" bits "$D" "BT$k.tab" "BT$k.ref.tab"; node "$HOST" bits "$D" "BP$k.tab" "BT$k.ref.tab" && echo "plant P-BITS NOT CONVICTED" || echo "plant P-BITS CONVICTED"; done; } > "$LG/gbits.txt" 2>&1
+[ "$(grep -c 'BT.\.tab against .*: GREEN' "$LG/gbits.txt")" = 3 ] || { echo "STOP at gbits"; exit 1; }
+[ "$(grep -c 'plant P-BITS CONVICTED' "$LG/gbits.txt")" = 3 ] || { echo "STOP at gbits: P-BITS"; exit 1; }; echo "G-BITS green, plant P-BITS convicted"
+
+# the answers, then G-STILL (i) to (iii) (amendment 1: (ii) and (iii) read w_1 + w_2) with plants P-THREE and P-HAND
+{ for t in Z0 PH E1 E2 E3 W1 WP; do lane "$t"; done; refr Z0
+  node "$HOST" still "$D" Z0.tab Z0.ref.tab all Z0
+  for t in E1 E2 E3; do node "$HOST" other "$D" "$t.tab" unsplit "$t"; done
+  node "$HOST" other "$D" W1.tab all W1
+  node "$HOST" other "$D" WP.tab split WP && echo "plant P-THREE NOT CONVICTED" || echo "plant P-THREE CONVICTED"
+  node "$HOST" still "$D" PH.tab Z0.ref.tab all Z0 sA=1 sB=0 && echo "plant P-HAND NOT CONVICTED" || echo "plant P-HAND CONVICTED"; } > "$LG/gstill.txt" 2>&1
+[ "$(grep -c ': GREEN' "$LG/gstill.txt")" = 5 ] || { echo "STOP at gstill"; exit 1; }
+need gstill "plant P-THREE CONVICTED"; need gstill "plant P-HAND CONVICTED"; echo "G-STILL green, plants P-THREE and P-HAND convicted"
+
+# the read: the deciding view from B_0 at each strength, then the views from B_1 and B_2 beside, deciding nothing
+{ for k in 1 2 3; do node "$HOST" view "$D" "E$k.tab" "E$k" 0; done; } > "$LG/read.txt" 2>&1
+grep -E "^BRANCH" "$LG/read.txt"
+{ for k in 1 2 3; do EV=$(eval echo \$E$k); SPL=$(awk '$7 == 1 { printf "%s%s", (n++ ? "," : ""), $2 }' "$D/E$k.req.ref")
+    for s in 1 2; do cw "$EV" "S$k$s" "S$k$s" "start=$s" "draw=$SPL"; lane "S$k$s"; node "$HOST" view "$D" "S$k$s.tab" "E$k" "$s"; done; done; } > "$LG/beside.txt" 2>&1
+echo "READ-DONE"

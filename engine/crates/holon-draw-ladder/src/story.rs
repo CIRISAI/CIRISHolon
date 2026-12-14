@@ -158,8 +158,9 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// `FRAME.md` has no section for, is scene 2. Scene 13, the first frame (the object's ladder of
 /// blocks, from the frozen RIPPLES-1 and RIPPLES-2), has no section in `FRAME.md` either; it is
 /// numbered last and told second, between one cell and the counted gap ([`TOLD`]). Scenes 14 and 15
-/// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]).
-pub static SCENES: [StoryScene; 16] = [
+/// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]). Scene 17,
+/// why light keeps one speed, is told between scene 4 and scene 14.
+pub static SCENES: [StoryScene; 17] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -461,13 +462,37 @@ pub static SCENES: [StoryScene; 16] = [
         ],
         home: (crate::scenes::frame::shake::Z_NEAR, -FLAT, 0.75),
     },
+    StoryScene {
+        n: 17,
+        name: "why light keeps one speed",
+        built: true,
+        sentences: &[
+            "Each point shows the slowest way in a row.",
+            "Dark pits and valleys are the slow ways.",
+            "Turn up the read, and they fill in.",
+            "Some pits go dark for a moment on the way.",
+            "At the full read, only light's fast way stays dark.",
+            "A run now going tells if light and the electron slow alike.",
+        ],
+        chips: &[Chip::Measured, Chip::OurClaim],
+        credit: "",
+        control: None,
+        fine: &[
+            "FORCED BY THE GEOMETRY. The landscape, its closings at j pi / M (NoLogAtOne.closings: (pi, pi, pi) at pi/8 and pi/4, both corner orbits at pi/6, (pi, pi, 0) at 3 pi/16, the orbit at pi - theta at 0.397241 and 0.794481), and light alone left massless at the full strength (NoLogAtOne.massless_at_one), for the carrier HAND-5 stakes, W = E diag(U, U^dagger) E with the read's mass m = lambda G / 3 (MirrorCarrier.carrier).",
+            "RUN ON THE KERNEL. Each cell of one face of the zone (60 by 60) is the smallest gap g = min(Phi, pi - Phi) on the line of 60 points behind it, by the closed form cos Phi = s cos m, sin Phi = sqrt(s^2 sin^2 m + |v|^2), on the kernel's tier LANDSCAPE (engine/kernel/SPEC_LANDSCAPE.md, kernel_landscape.wasm), bit for bit with its referee; at the full strength the floor is 0.111 at four basins near the corners (pi/2)^3.",
+            "OWED (HAND-5 section 7, R-ONE): reading a rate read once a beat as that mass.",
+            "THE NEEDLES. None at lambda = 1 until a value there is read: the run is HAND-6. The electron's 0.0205 is its price with no mass (conformance/unify/LORENTZ3C_ROUTE_R.md); it is not drawn as the full read's.",
+        ],
+        home: (crate::scenes::frame::onespeed::ONESPEED_HOME, crate::scenes::frame::onespeed::POSE.0, crate::scenes::frame::onespeed::POSE.1),
+    },
 ];
 
 /// The order the story tells its scenes in: the first frame (13) between one cell (1) and the
 /// counted gap (2); the three copies (14) and one read shared (15) after what mass is (4), the
-/// order `FRAME.md` tells them in; the first frame's shake (16) right after the first frame; then
-/// the rest by number. It is the order of the zoom too.
-pub const TOLD: [u8; 16] = [1, 13, 16, 2, 3, 4, 14, 15, 5, 6, 7, 8, 9, 10, 11, 12];
+/// order `FRAME.md` tells them in; the first frame's shake (16) right after the first frame; why
+/// light keeps one speed (17) between what mass is and the three copies; then the rest by number.
+/// It is the order of the zoom too.
+pub const TOLD: [u8; 17] = [1, 13, 16, 2, 3, 4, 17, 14, 15, 5, 6, 7, 8, 9, 10, 11, 12];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {
@@ -512,7 +537,7 @@ pub const END_SENTENCE: &str = "So the smallest thing, one frame, and the bigges
 /// The end panel's three controls, in words: two links to pages and one to start again.
 pub const END_LABELS: [&str; 3] = ["Predictions", "For scientists", "Start again"];
 
-/// The scene numbered `n` (1 to 16).
+/// The scene numbered `n` (1 to 17).
 pub fn scene(n: u8) -> &'static StoryScene {
     &SCENES[(n as usize).clamp(1, SCENES.len()) - 1]
 }

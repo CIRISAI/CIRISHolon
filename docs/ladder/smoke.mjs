@@ -145,7 +145,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     }
     const distinct = new Set(lines).size;
     check(`scene ${n}: the live line is never empty and never long`, lines.every((x) => x.trim().length > 0 && x.length <= 96), lines.find((x) => !x.trim() || x.length > 96));
-    if ([1, 2, 3, 4, 11, 12, 13, 14, 15].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
+    if ([1, 2, 3, 4, 11, 12, 13, 14, 15, 17].includes(n)) check(`scene ${n}: the live line changes across the hold (${distinct} lines in ${hold} s)`, distinct >= Math.floor(hold), `${distinct}`);
     if (n === 3) {
       // the tier's MEET scene: two things meet, the read's line lights, fresh partners come
       const parsed = lines.map((x) => x.match(/^across ([0-9.]+) · along (-?[0-9.]+) · meetings (\d+) · /)).filter(Boolean);
@@ -170,6 +170,13 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 15: the line says caught: a third, then the whole, with the kernel's number", lines.some((x) => /^frame \d+ · caught: a third · 0\.3333 /.test(x)) && lines.some((x) => /^frame \d+ · caught: the whole · 1\.0000 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 15: the three shares fill one whole, and the top quark's line is the banked run's", lines.some((x) => /^frame \d+ · shares 0\.3333 \+ 0\.3333 \+ 0\.3333 = 1\.0000 /.test(x)) && lines.some((x) => /^frame \d+ · top quark: engine 173\.27 GeV, measured 172\.57 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["caught: a third, 0.3333", "runs on", "caught whole", "from the tau's mass: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if (n === 17) {
+      const m = lines.map((x) => x.match(/^strength ([0-9.]+) · (smallest gap ([0-9.]+)|(\d+) pits? closes?, gap ([0-9.]+)) · /));
+      check("scene 17: the line gives the read's strength and the smallest gap, or the pits that close, from the tier LANDSCAPE", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 17: the strength rises from 0 to 1, and at 1 the smallest gap is the floor, 0.11 to 0.15", m.some((x) => x[1] === "0.000") && m.some((x) => x[1] === "1.000" && Number(x[3]) > 0.1 && Number(x[3]) < 0.16), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 17: the picture names light, a slow way, a ridge, a closing, the lowest and the dials' run", ["light", "a slow way", "a ridge", "the lowest, 0.111", "the electron", "the run that tells whether they meet here"].every((x) => named.has(x)) && [...named].some((x) => /^closes at 0\.[0-9]{3}$/.test(x)), JSON.stringify([...named]));
+      check("scene 17: the view is held at its home and its pose", Math.abs(w.hl_story_pose(i, 0, 0) + Math.PI / 2) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 1.0) < 1e-12);
     }
     if (n === 16) {
       check("scene 16: the line gives the frame and how far the shake has gone, one cell a frame", lines.every((x) => { const m = x.match(/^frame (\d+) · the shake is (-?\d+) cells? out · /); return m && m[1] === m[2]; }), lines.find((x) => !/^frame /.test(x)));
@@ -214,13 +221,13 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
   w.hl_overlay(1, 1);
 }
 
-// ---- K. the kernel's own bytes: the kernel scenes replayed on kernel_ladder.wasm and kernel_copies.wasm
+// ---- K. the kernel's own bytes: the kernel scenes replayed on kernel_ladder.wasm, kernel_copies.wasm and kernel_landscape.wasm
 // The relay the page uses (tier.js) makes each tick's tier calls on the kernel and hands its bytes
 // and digest back; the ladder draws them only when the digest is its referee's (hl_tier_source 1).
 {
   const kpath = process.env.KERNEL_LADDER_WASM || join(here, "kernel_ladder.wasm");
   check("the tier's exports resolve", ["hl_tier_calls", "hl_tier_calls_ptr", "hl_tier_slots", "hl_tier_marks_buf", "hl_tier_attach", "hl_tier_reset", "hl_tier_source", "hl_story_pose"].every((x) => typeof w[x] === "function"));
-  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, \{ ladder: "kernel_ladder\.wasm", base: "kernel\.wasm", copies: "kernel_copies\.wasm" \}, loadKernel\)/.test(html) && /hl_story_pose\(rail\.i, rail\.t, 0\)/.test(html));
+  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, \{ ladder: "kernel_ladder\.wasm", base: "kernel\.wasm", copies: "kernel_copies\.wasm", landscape: "kernel_landscape\.wasm" \}, loadKernel\)/.test(html) && /hl_story_pose\(rail\.i, rail\.t, 0\)/.test(html));
   if (!existsSync(kpath)) console.log(`note  no kernel at ${kpath}: the replay through the kernel is not run (build it with engine/kernel/build_ladder.sh, then build-web.sh)`);
   else {
     const { loadKernel } = await import(join(here, "kernel.js"));
@@ -228,9 +235,11 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     const bpath = process.env.KERNEL_WASM || join(here, "kernel.wasm");
     const cpath = process.env.KERNEL_COPIES_WASM || join(here, "kernel_copies.wasm");
     if (!existsSync(cpath)) console.log(`note  no kernel at ${cpath}: scene 14 is drawn by its referee (build it with engine/kernel/build_copies.sh, then build-web.sh)`);
-    const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0) }, loadKernel);
+    const lpath = process.env.KERNEL_LANDSCAPE_WASM || join(here, "kernel_landscape.wasm");
+    if (!existsSync(lpath)) console.log(`note  no kernel at ${lpath}: scene 17 is drawn by its referee (build it with engine/kernel/build_landscape.sh, then build-web.sh)`);
+    const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0), landscape: existsSync(lpath) ? readFileSync(lpath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
-    for (const n of [3, 4, 14, 15, 16]) {
+    for (const n of [3, 4, 17, 14, 15, 16]) {
       const i = told.indexOf(n);
       const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
       w.hl_overlay(0, 0);
@@ -242,6 +251,15 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
         // the tier COPIES is made when the scene owns its slot, then its run starts afresh
         await relay.ready();
         check("scene 14: one instance of kernel_copies.wasm is made for its three copies, and no base kernel", relay.slots[5] !== null && relay.slots.slice(1, 4).every((k) => k === null) && w.hl_tier_slots() === 0b100000, `slots ${w.hl_tier_slots()}`);
+        w.hl_story_begin(i);
+        w.hl_view(z, yaw, pitch, W, H, 1, 0);
+        w.hl_advance(1 / 60);
+        relay();
+      }
+      if (n === 17) {
+        // the tier LANDSCAPE is made when the scene owns its slot, then its run starts afresh
+        await relay.ready();
+        check("scene 17: one instance of kernel_landscape.wasm is made for its land, and no other tier but the ladder's", relay.slots[6] !== null && [1, 2, 3, 5].every((k) => relay.slots[k] === null) && w.hl_tier_slots() === 0b1000000, `slots ${w.hl_tier_slots()}`);
         w.hl_story_begin(i);
         w.hl_view(z, yaw, pitch, W, H, 1, 0);
         w.hl_advance(1 / 60);
@@ -261,6 +279,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       }
       check(`scene ${n}: replayed on the kernel, every frame's digest is the referee's and the kernel's bytes are drawn (${kernelFrames} of ${frames} frames, ${calls} calls)`, bad === null && kernelFrames >= frames - 2 && calls > 0, bad);
       check(`scene ${n}: and its line says so`, str(w.hl_story_status()).endsWith("drawn by the kernel, bit for bit"), str(w.hl_story_status()));
+      if (n === 14) check("after scene 17 the tier LANDSCAPE is let go", relay.slots[6] === null, JSON.stringify(relay.slots.map((k) => k !== null)));
       if (n === 15) check("after scene 14 the tier COPIES is let go", relay.slots[5] === null && relay.slots.slice(1, 4).every((k) => k === null), JSON.stringify(relay.slots.map((k) => k !== null)));
     }
   }
@@ -268,7 +287,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 13 (the first frame), 16 (the first frame's shake), 2, 3, 4, 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,16,2,3,4,14,15,5,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 13 (the first frame), 16 (the first frame's shake), 2, 3, 4, 17 (why light keeps one speed), 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,16,2,3,4,17,14,15,5,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

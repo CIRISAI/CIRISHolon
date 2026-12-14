@@ -93,6 +93,15 @@ it is. That is what mass is, in the frame.
 
 Each turn is a read. Light is the one pattern no read turns.
 
+## Why light keeps one speed
+
+Each point shows the slowest way in a row. Dark pits and valleys are the slow ways.
+
+Turn up the read, and they fill in. Some pits go dark for a moment on the way. At the full read,
+only light's fast way stays dark.
+
+A run now going tells if light and the electron slow alike.
+
 ## Three copies
 
 Each frame moves a thing one cell in each of three directions. Along the line that runs through

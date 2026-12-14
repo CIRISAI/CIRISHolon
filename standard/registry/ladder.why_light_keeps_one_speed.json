@@ -1,0 +1,87 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.why_light_keeps_one_speed",
+  "name": "why light keeps one speed",
+  "plain": "The four-band carrier HAND-5 stakes, W = E diag(U, U^dagger) E with the read's mass m = lambda G / 3, drawn as a land on the kernel's tier LANDSCAPE: each cell of one face of the zone is the smallest gap on the line behind it; the nodes' gaps close at the six strengths NoLogAtOne puts them at, and at lambda = 1 only the origin, light, is massless, the floor 0.111044 at four basins.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "one face of the walk's zone, 60 by 60 cells, each a block as tall and as lit as the smallest gap on the line behind it; the read's strength rising from 0 to 1 and resting at each strength where a node's gap closes, a flash there; light's own cone at the centre; at the end two empty dials",
+    "unit_log10_m": -19
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/crates/holon-draw-ladder/src/scenes/frame/onespeed.rs"
+  },
+  "below": [
+    {
+      "id": "ladder.what_mass_is",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/SPEC_LANDSCAPE.md",
+      "note": "the kernel tier the land is drawn from, the carrier's gap by the closed form cos Phi = s cos m, bit for bit with its referee"
+    },
+    {
+      "path": "engine/kernel/LANDSCAPE_RESULTS.md",
+      "note": "G-LS-B to G-LS7 green: the six closings exactly, light alone at lambda = 1, the floor 0.111044 and 0.111783, nine plants caught"
+    },
+    {
+      "path": "conformance/unify/HAND5_STAKE.md",
+      "note": "the carrier W = E diag(U, U^dagger) E and the read's mass m = lambda G / 3; that a rate read once a beat is that mass (R-ONE) is owed there, section 7"
+    },
+    {
+      "path": "lean/CIRISHolon/NoLogAtOne.lean",
+      "note": "the closings at j pi / M and massless_at_one: at lambda = 1 the only massless orbit is the origin"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "why light keeps one speed",
+    "marks": [
+      "box",
+      "sphere"
+    ],
+    "span_z": [
+      -21.25,
+      -20.9
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "simulated live"
+  }
+}

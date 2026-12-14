@@ -27,7 +27,7 @@ pub fn told(l: &Ladder, n: u8) -> usize {
 
 /// A stand-in for the page's kernels: a second run of each slot's kernel, given every call the
 /// bus carries for it (slots 0 and 4 the tier LADDER, slots 1 to 3 the base kernel's 3D walk, slot 5
-/// the tier COPIES).
+/// the tier COPIES, slot 6 the tier LANDSCAPE).
 pub struct Page {
     pub kernels: Vec<Ref>,
     pub calls: usize,
@@ -111,7 +111,7 @@ pub fn drawn(l: &mut Ladder, n: u8) -> Vec<holon_draw::Instance> {
 
 #[test]
 fn every_sentence_has_its_own_beat_in_the_picture() {
-    for n in [3u8, 4, 14, 15, 16] {
+    for n in [3u8, 4, 17, 14, 15, 16] {
         let mut l = ladder();
         let i = told(&l, n);
         let hold = l.story_hold(i);
@@ -148,7 +148,7 @@ fn every_sentence_has_its_own_beat_in_the_picture() {
 
 #[test]
 fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
-    for n in [3u8, 4, 14, 15, 16] {
+    for n in [3u8, 4, 17, 14, 15, 16] {
         // with no page: the referee's bytes, and the line says so
         let mut l = ladder();
         let i = told(&l, n);
@@ -175,8 +175,9 @@ fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
         assert!(page.calls > 3, "scene {n}: {} calls relayed", page.calls);
         assert!(l.story_status(z, 780.0).ends_with("drawn by the kernel, bit for bit"), "{}", l.story_status(z, 780.0));
         let marks = drawn(&mut l, n);
-        // the marks drawn are the kernel's records (scene 14's are the tier COPIES', slot 5)
-        let slot = if n == 14 { tier::COPIES_SLOT as usize } else { 0 };
+        // the marks drawn are the kernel's records (scene 14's are the tier COPIES', slot 5; scene
+        // 17's the tier LANDSCAPE's, slot 6)
+        let slot = if n == 14 { tier::COPIES_SLOT as usize } else if n == 17 { tier::LANDSCAPE_SLOT as usize } else { 0 };
         let want = holon_draw::kernel::decode(page.kernels[slot].marks_bytes()).unwrap();
         let drawn_set: Vec<&holon_draw::Instance> = marks.iter().collect();
         assert!(want.iter().all(|w| drawn_set.iter().any(|m| **m == w.0)), "scene {n}: the marks drawn are the kernel's records");
@@ -219,13 +220,14 @@ fn the_calls_on_the_bus_round_trip_through_their_words() {
         .into_iter()
         .chain([Call::W3Init, Call::W3Cycle(1), Call::W3Frame(3), Call::W3SetBudget(4915, 262144)])
         .chain([Call::CpInit(1), Call::CpSetRead(0, 0.5), Call::CpFrame(3), Call::CpBack(2)])
+        .chain([Call::LsTable, Call::LsSetLambda(0.397), Call::LsFrame])
         .enumerate()
     {
         let slot = (k % tier::SLOTS) as u32;
         assert_eq!(Call::from_words(&c.words(slot)), Some((slot, c)));
     }
-    assert_eq!(Call::from_words(&[0.0, 21.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
-    assert_eq!(Call::from_words(&[6.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 6");
+    assert_eq!(Call::from_words(&[0.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
+    assert_eq!(Call::from_words(&[7.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 7");
 }
 
 /// Drives a scene by itself on rails to rail time `until` (a view, the rail's time, an advance).
@@ -368,4 +370,49 @@ fn the_first_frame_shake_moves_like_light_and_the_view_pulls_back() {
     let end = story::reading_hold(16);
     assert!((s.zoom_at(end).unwrap() - Z_FAR).abs() < 1e-12, "the view has pulled back by the end of beat 3");
     assert!(s.line_text().starts_with(&format!("frame {f} · the shake is {f} cell{} out", if f == 1 { "" } else { "s" })), "{}", s.line_text());
+}
+
+#[test]
+fn why_light_keeps_one_speed_sets_each_closing_exactly_and_ends_with_light_alone() {
+    use holon_draw_ladder::landscape::{closings, node_rows};
+    use holon_draw_ladder::scenes::frame::onespeed::{strengths, OneSpeed, SCENE};
+    use holon_draw_ladder::Scene as _;
+    // the script sets each closing strength exactly, in rising order, and ends at one
+    let st = strengths();
+    let ls: Vec<f64> = st.iter().map(|x| x.1).collect();
+    assert!(ls.windows(2).all(|w| w[1] >= w[0]) && st.windows(2).all(|w| w[1].0 > w[0].0), "the strength rises with time");
+    for (_, _, l) in closings() {
+        assert!(ls.iter().any(|x| x.to_bits() == l.to_bits()), "the closing at {l} is set exactly");
+    }
+    assert_eq!(*ls.last().unwrap(), 1.0);
+    let hold = story::reading_hold(SCENE);
+    assert!(st.last().unwrap().0 < holon_draw_ladder::scenes::frame::kwalk::beat_start(SCENE, 4), "the rise ends by beat 4");
+    // driven on rails, the tier's own reads: each closing's rows close there and nowhere between
+    let rows = node_rows();
+    let mut s = OneSpeed::new();
+    let dt = 1.0 / 60.0;
+    s.begin(0);
+    let (mut t, mut seen) = (0.0, Vec::new());
+    while t <= hold {
+        s.tiles(0.0, 0.0, 1.0);
+        s.zoom_at(t);
+        s.advance(dt);
+        let n = s.nclose();
+        // at zero every node of the massless beat is closed; past zero only a closing closes one
+        if n > 0 && s.lam() > 0.0 {
+            let lam = s.lam();
+            let c = closings().into_iter().find(|c| c.2.to_bits() == lam.to_bits()).expect("closed only at a closing strength");
+            let want = rows.iter().filter(|r| r.orbit as usize == c.0 || (c.0 == 6 && r.orbit == 7)).count();
+            assert_eq!(n as usize, want, "at {lam}: {n} rows closed");
+            if !seen.contains(&c.2.to_bits()) {
+                seen.push(c.2.to_bits());
+            }
+        }
+        t += dt;
+    }
+    assert_eq!(seen.len(), 6, "all six closings are shown");
+    let k = s.player.run.landscape().unwrap();
+    assert_eq!((k.lam(), k.ls_h0()), (1.0, 0.0), "at the full strength light's own node is massless");
+    assert!(k.ls_hmin() > 0.1 && (0..60).all(|i| (0..60).all(|j| k.ls_h(i, j) > 0.0)), "and every other cell is lit: {}", k.ls_hmin());
+    assert!(s.line_text().starts_with("strength 1.000 · smallest gap 0.149"), "{}", s.line_text());
 }

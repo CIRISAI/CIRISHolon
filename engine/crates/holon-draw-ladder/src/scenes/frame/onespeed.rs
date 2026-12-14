@@ -240,7 +240,8 @@ impl OneSpeed {
         }
         // one caption for the two: over the land on a wide view; under the dials on a narrow one, in
         // two lines
-        let caption: &[&str] = if wide { &["read once a beat, light and the electron do not meet"] } else { &["read once a beat,", "light and the electron do not meet"] };
+        // on rails the story's sentence says it, so the caption is left out
+        let caption: &[&str] = if view.rails { &[] } else if wide { &["read once a beat, light and the electron do not meet"] } else { &["read once a beat,", "light and the electron do not meet"] };
         let y0 = if wide { top + 4.0 * d } else { top + 8.0 * d + 2.0 * r + 48.0 * d };
         for (k, text) in caption.iter().enumerate() {
             labels.push(Label { text: (*text).into(), x: 0.5 * w, y: y0 + 20.0 * k as f32 * d, align: 0, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });

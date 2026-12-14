@@ -1,17 +1,20 @@
 /-
-CIRISHolon.RipplesTilt: the ripples' tilt from a record written whole at every scale
+CIRISHolon.RipplesTilt: the ripples' tilt under the whole on the ladder
 (campaign 117; `conformance/omega/FIRST_RIPPLES_NOTE.md`).
 
-The ladder of closed views lays a shift on each block of each tier. Holonomics, ruled by the research lead on
-2026-12-13 (`conformance/unify/FORCE_WHOLE.md`): a record is written whole into its cell, at every scale. A block
-at tier `j` holds the whole record of each of the `j` scales inside it, so its shift is `j` equal shifts, `j u`, and
-its variance is `j^2` times one shift's. The spectrum per `ln k` is the per-tier variance over `ln 3`, with
-`j = ln(1/k) / ln 3`, so it goes as `(ln(1/k))^2`, and its log-slope is `-2 / ln(1/k)`.
+**The whole on the ladder** (`wholeOnLadder`): a tier-`j` outcome shifts its block's curvature by `u` at each of the
+`j` nested scales the block holds. It is holonomics (ruled by the research lead on 2026-12-13,
+`conformance/unify/FORCE_WHOLE.md`: a record is written whole into its cell, at every scale) read on the ladder of
+closed views, which the research lead ruled on 2026-12-14 lands as derived. Under it a tier-`j` block's shift is
+`j u`, its variance `j^2` times one shift's, the spectrum per `ln k` goes as `(ln(1/k))^2`, and its log-slope is
+`-2 / ln(1/k)`.
 
 PROVED:
 
   * `whole_shift`       `j` equal shifts `u`, one for each scale of the block, sum to `j u`.
+  * `wholeOnLadder_eq`  Under the whole on the ladder a tier-`j` block's shift is `j u`.
   * `whole_variance`    A two-outcome read of variance `q` scaled by `j u` has variance `j^2 (u^2 q)`: WHOLE.
+  * `wholeOnLadder_variance` Under the whole on the ladder the block's variance is `j^2 (u^2 q)`.
   * `chain_variance`    `j` independent outcomes, one per scale, have variance `j (u^2 q)`: CHAIN.
   * `tier_to_log`       Per-tier variance `K j^p` with `j = x / ln 3` is `(K / (ln 3)^p) x^p` in `x = ln(1/k)`.
   * `log_slope`         `ln Δ = ln c + p ln(-l)` at `l = ln k = -x` has derivative `-p / x`: the tilt `-p / ln(1/k)`.
@@ -23,11 +26,17 @@ PROVED:
   * `running_window`    With the same `x`, `-5.14e-4 < -2/x^2 < -5.13e-4`.
   * `bern_var`, `bern_k3` The central moments of a two-outcome read with weight `p`: `p (1 - p)` and
                         `p (1 - p) (1 - 2p)`.
+  * `window_tilt`       A tier window of centroid `mu` and spread `v` in `ln x` gives the period-averaged spectrum
+                        `(N + mu)^2 + v` (`N = ln(1/k)`), whose slope in `N` is `2 (N + mu) / ((N + mu)^2 + v)`.
+  * `window_ns`         With `64.02 ≤ N + mu ≤ 64.05` (W-SHARP's `mu = 1.6255` on `ln K1 = 62.411`) and
+                        `0 ≤ v ≤ 1.2`, `0.9687 < 1 - 2 (N + mu) / ((N + mu)^2 + v) < 0.9689`.
   * `no_skew`           One bit written whole has weights a half each (`ReadWidth.weights_half`), so `q = 1/4` and
                         the third cumulant of a tier's step, scaled by `j u`, is zero.
 
 The hypotheses each theorem uses are stated on it; the record constructs them as the note says: `x` is the
-record's `ln K1` at the cell's own length, and the width zero of `no_skew` is `ReadWidth.one_bit_iff`'s one bit.
+record's `ln K1`, the count of scales from the first frame's cell to the pivot, `mu` is W-SHARP's centroid (the
+referee `engine/crates/holon-closure/tests/ripples_channel.rs`), and the width zero of `no_skew` is
+`ReadWidth.one_bit_iff`'s one bit.
 -/
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -40,6 +49,18 @@ open Real Finset
 /-- **The whole at every scale.** One shift `u` written at each of the `j` scales sums to `j u`. -/
 theorem whole_shift (j : ℕ) (u : ℝ) : ∑ _i ∈ range j, u = (j : ℝ) * u := by
   simp [sum_const, card_range, nsmul_eq_mul]
+
+/-- **The whole on the ladder.** A tier-`j` outcome shifts its block's curvature by `u` at each of the `j` nested
+scales the block holds: the block's shift is the sum of those `j` shifts. -/
+def wholeOnLadder (j : ℕ) (u : ℝ) : ℝ := ∑ _i ∈ range j, u
+
+/-- Under the whole on the ladder a tier-`j` block's shift is `j u`. -/
+theorem wholeOnLadder_eq (j : ℕ) (u : ℝ) : wholeOnLadder j u = (j : ℝ) * u := whole_shift j u
+
+/-- Under the whole on the ladder, a two-outcome read of variance `q` gives the block variance `j^2 (u^2 q)`. -/
+theorem wholeOnLadder_variance (j : ℕ) (u q : ℝ) :
+    (wholeOnLadder j u) ^ 2 * q = (j : ℝ) ^ 2 * (u ^ 2 * q) := by
+  rw [wholeOnLadder_eq]; ring
 
 /-- **WHOLE.** One outcome of variance `q`, written whole at `j` scales, has variance `j^2 (u^2 q)`. -/
 theorem whole_variance (j : ℕ) (u q : ℝ) : ((j : ℝ) * u) ^ 2 * q = (j : ℝ) ^ 2 * (u ^ 2 * q) := by ring
@@ -117,6 +138,28 @@ theorem running_window (x : ℝ) (h1 : 62.40 ≤ x) (h2 : x ≤ 62.42) :
     rw [neg_div]; linarith
   · have : 5.13e-4 < 2 / x ^ 2 := by rw [lt_div_iff₀ hx2]; nlinarith
     rw [neg_div]; linarith
+
+/-- **The window's tilt.** Under the whole on the ladder the period-averaged spectrum over a tier window of
+centroid `mu` and spread `v` in `ln x` is proportional to `(N + mu)^2 + v`, `N = ln(1/k)`; its log-slope in `N`. -/
+theorem window_tilt (mu v N : ℝ) (hv : 0 ≤ v) (hy : 0 < N + mu) :
+    HasDerivAt (fun n : ℝ => Real.log ((n + mu) ^ 2 + v)) (2 * (N + mu) / ((N + mu) ^ 2 + v)) N := by
+  have hpos : 0 < (N + mu) ^ 2 + v := by positivity
+  have h1 : HasDerivAt (fun n : ℝ => (n + mu) ^ 2 + v) (2 * (N + mu)) N := by
+    have := ((hasDerivAt_id N).add_const mu).pow 2
+    convert this.add_const v using 1
+    simp
+  exact h1.log hpos.ne'
+
+/-- **The number under W-SHARP.** With `64.02 ≤ y = N + mu ≤ 64.05` and `0 ≤ v ≤ 1.2`:
+`0.9687 < 1 - 2 y / (y^2 + v) < 0.9689`. -/
+theorem window_ns (y v : ℝ) (h1 : 64.02 ≤ y) (h2 : y ≤ 64.05) (hv0 : 0 ≤ v) (hv1 : v ≤ 1.2) :
+    0.9687 < 1 - 2 * y / (y ^ 2 + v) ∧ 1 - 2 * y / (y ^ 2 + v) < 0.9689 := by
+  have hd : 0 < y ^ 2 + v := by nlinarith
+  constructor
+  · have : 2 * y / (y ^ 2 + v) < 0.0313 := by rw [div_lt_iff₀ hd]; nlinarith
+    linarith
+  · have : 0.0311 < 2 * y / (y ^ 2 + v) := by rw [lt_div_iff₀ hd]; nlinarith
+    linarith
 
 /-- The second central moment of a two-outcome read with weight `p` on `1`. -/
 theorem bern_var (p : ℝ) : p * (1 - p) ^ 2 + (1 - p) * (0 - p) ^ 2 = p * (1 - p) := by ring

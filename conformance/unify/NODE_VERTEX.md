@@ -46,6 +46,7 @@ What is left for the full carrier: that its light response near a node has the f
 4 by 4 carrier's eigenphase differences. Their lower bound by the half-gap is the 4 by 4 gap: carried as HAND-6's
 numeric gate, with the Lean statement owed to Mathlib's spectral theory for normal matrices (`NODE_GAP.md`), as the
 research lead ruled.
+Paid by NORMAL-GAP (`NormalGap.lean`, `node_gap_4x4`, #424).
 
 ## A run
 

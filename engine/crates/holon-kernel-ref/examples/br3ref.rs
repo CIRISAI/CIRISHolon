@@ -453,9 +453,13 @@ fn main() {
                     .collect()
             });
             let lev = opt("lev=").is_some();
-            let subs: Vec<(usize, f64)> = match epsv {
-                Some(e) => Carrier::Vc { start: 0 }.subs().into_iter().map(|(ax, s)| (ax, s * (1.0 + e[ax]))).collect(),
-                None => turned(eps, &axes),
+            // TURN-ONE-1 (`conformance/unify/TURN_ONE1_STAKE.md`): subv=<15 bits> one turn per sub-step position (operator order),
+            // each sub-step at its size times 1 + e_i; it takes precedence over epsv
+            let subv: Option<Vec<f64>> = opt("subv=").map(|v| v.split(',').map(fb).collect());
+            let subs: Vec<(usize, f64)> = match (&subv, epsv) {
+                (Some(ev), _) => Carrier::Vc { start: 0 }.subs().into_iter().enumerate().map(|(i, (ax, s))| (ax, s * (1.0 + ev[i]))).collect(),
+                (None, Some(e)) => Carrier::Vc { start: 0 }.subs().into_iter().map(|(ax, s)| (ax, s * (1.0 + e[ax]))).collect(),
+                (None, None) => turned(eps, &axes),
             };
             let vc = Carrier::Vc { start: 0 }.subs();
             let third = l / 3;

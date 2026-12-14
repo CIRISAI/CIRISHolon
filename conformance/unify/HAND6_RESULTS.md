@@ -65,6 +65,9 @@ polarisations' means agree to ten digits, so the axes' spread is within each pol
 | G-Z8 (ii), the gapped nodes | fall `≥ 607` | P-Z8 | fall `0.870` |
 | outcome 2, the origin's logarithm | `1.3e-11` against `6.7e-6`: does not fire | P-Z9 | fires (`μ_O = 8.44e-3`, `0.0717`) |
 
+**The replay.** Pass 2 made the five lines again in order on the device; each equals pass 1 in every field but the
+thread count and the seconds (`hand6_runs/READ_L1_pass2.txt`).
+
 ## Departures from the stake
 
 1. **The twin sits in `holon-kernel-ref`** (`examples/hand6_drive_ref.rs`), not `holon-unify`, because `holon-unify`
@@ -83,7 +86,6 @@ polarisations' means agree to ten digits, so the axes' spread is within each pol
 
 ## What is owed beside it
 
-- The replay: pass 2 of the five lines, the bytes compared line by line (running).
 - The ladder at `λ = 0.82, 0.86, 0.90, 0.95`, light's side and the electron's, for the sign sequence of `d`.
 - The three axes on light's side read against the read's place in the beat, as HAND-5's addendum 1 does for the
   electron.

@@ -12,12 +12,17 @@ outcomes: `ForceWholeAct.act_whole` (`lean/CIRISHolon/ForceWholeAct.lean`: 19 th
 `#print axioms` only the standard three; eight planted false statements refused). The act's angle beside the hand:
 `ForceWholeHand.independent` (`lean/CIRISHolon/ForceWholeHand.lean`: 8 theorems, zero errors, no `sorry`, the standard
 axioms only; six planted false statements refused), with `ClosedGroupHand.branch_setting`, `ClosedGroupHand.kept_is_not_drive`,
-`ForcedThree.kick_proportional_is_turn`, `ClosedGroup.colour_loss_is_leak`, `ClosedGroup.beat_loss_sum`, `ReadLeak.leak`. Steps 3, 6 and 11 of the straight line: a closed set holds one whole, read as the group, never as the
+`ForcedThree.kick_proportional_is_turn`, `ClosedGroup.colour_loss_is_leak`, `ClosedGroup.beat_loss_sum`, `ReadLeak.leak`.
+The join from the link and what fixes the act's angle: `ForceWholeJoin.chain_first_order`
+(`lean/CIRISHolon/ForceWholeJoin.lean`: 14 theorems, zero errors, no `sorry`, the standard axioms only; seven planted
+false statements refused), with `LinkRead.dress`, `turnOp_on_mode`, `inv_cancel`, `spectrum_kept` and
+`ReadWidth.one_bit_iff`, `quarter_turn` (both byte for byte from `hand1/drive-amend2`), and
+`ClosedGroup.cell_of_sixteen`. Steps 3, 6 and 11 of the straight line: a closed set holds one whole, read as the group, never as the
 lone word. Campaigns 136 and 130, the gauge-couplings row of the fair table. No stake: nothing here is a read.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE, M-COND-PROBE. The sector the plant acts on is the Lean statement
 itself: each planted statement is false, and the checker refuses each. M-BARE-CHARGE: "squared charge" is the sum of
-`Q^2`, or of the squared weak isospin, over the sixteen words of `Whole.sixteenIso`; no bare charge is read.
+`Q^2`, or of the squared weak isospin, over the sixteen words of `Whole.sixteenIso`; "dressed" names `LinkRead.dress`, the link's phase on a hop; no bare charge is read.
 M-COND-PROBE: nothing here is a read, and no number is conditioned on a run.
 
 ## The finding
@@ -49,6 +54,20 @@ multiplies its sum over the beat's fifteen hops, and `m` multiplies the mode and
 definition that joins `theta` to `lambda`: the act's chance on a word is the hand's chance at strength `lambda` on one
 hop `(a, w)` at mode `k`. Under it `sin^2 (theta t / 2) = lambda sin^2 (w k_a / 2)`, and at `lambda = 1` the act's turn
 is the hop's.**
+
+**The join follows from the record's link. The link is a phase on every hop from a function on the sites
+(`LinkRead.dress`). On a mode it carries the hop's number to the dressed state unchanged, so with a plane site phase
+the dressed hop at mode `k'` is the undressed hop at `k' - c`: minimal coupling, the mode shifted by charge times
+field. A word at the origin mode is then taken with the hop's leak at mode `t A`, which is `ForceWhole`'s chance at
+`theta = w A`. The record's link is pure gauge: the dressed walk keeps the undressed spectrum, so the shift relabels
+the word, and the field's size `A` is fixed by nothing on the record.**
+
+**What fixes the angle: the step's capacity gives the act's expected count at most one. Equality, `hone`, is the one
+remaining premise, `hfill`: the act writes the step whole. That is the same kind of statement as the read writing its
+record whole into one cell, which `ReadWidth` also takes as a premise, and the record proves neither. The read's
+quarter turn does not fix the act's angle in either reading. With `hfill` the chain closes: the link's angle
+`theta = w A`, then `g^2 = 1/2` and `1/alpha_U = 8 pi` at first order with `(w A)^2 = 3`, or `sin^2 (w A / 4) = 3/16`
+exactly.**
 
 ## Proved
 
@@ -114,6 +133,25 @@ Smallest piece first.
     (`join_at_one`); on the eight words of charge `1/2`, `hone`'s exact form `sin^2 (theta / 4) = 3/16` becomes
     `lambda sin^2 (w k_a / 2) = 3/16` (`join_whole`).
 
+17. **The link on a mode** (`ForceWholeJoin`). If the hop multiplies `v` by `lam`, the dressed hop multiplies the
+    dressed state `diag g v` by the same `lam` (`dressed_mode`), and so does the read's turn built of dressed hops
+    with its undressed number (`dressed_turn_mode`). With `g x = e^{i c x}`, `diag g` carries the plane wave at `k`
+    to the plane wave at `k + c` (`plane_link_shifts`), so on the plane wave at `k'` the dressed hop is the
+    undressed hop at `k' - c` (`dressed_at_shifted`).
+18. **The join, derived.** A word of charge `t` at the origin mode, under the link `c = t A` on axis `a`: the read
+    after the dressed hop `(a, w)` takes it with the hop's leak at mode `t A`, and that is `ForceWhole`'s chance at
+    `theta = w A` (`join_derived`). On colour's axis the first-order coupling is `(w A)^2 / 6` (`join_coupling`).
+19. **The link is pure gauge.** The dressed walk keeps `det (z - W R)` for every `z` (`link_is_pure_gauge`, from
+    `LinkRead.spectrum_kept`).
+20. **The step's capacity.** If each word taken writes `log 16` into one step and one act writes at most the step's
+    `log 16`, the expected count is at most one (`capacity_bound`); if the act writes the step whole, it is one
+    (`capacity_fill`).
+21. **The read's quarter turn, refused.** At `theta = pi / 4`, `theta^2 < 3` and the exact count
+    `(16/3) sin^2 (pi/16)` is below one (`quarter_refused`). The act writing one bit on a word of charge `1/2`,
+    `theta (1/2) / 2 = pi / 4`, has `theta = pi`: `pi^2 > 3`, and the exact count is `8/3` (`one_bit_act_refused`).
+22. **The chain.** With `hfill` at the link's angle: `g^2 = 1/2`, `4 pi / g^2 = 8 pi` and `(w A)^2 = 3` at first
+    order (`chain_first_order`); `sin^2 (w A / 4) = 3/16` exactly (`chain_exact`).
+
 ### The two parts of the hypothesis
 
 | part | state |
@@ -132,10 +170,19 @@ one theorem, not a run:
   the question campaign 44 carries for the hand.
 - Which of the two wholes is the coupling's statement, the first-order one or the exact one, is the same theorem's
   business: the record's coupling, `Whole.inverse_couplings` and HALF-1's `8 pi`, is the first-order coefficient.
-- **The join** (`ForceWholeHand.join_map`'s hypothesis) is a definition the record does not make: which hop and which
-  mode the act's chance on a word is the hand's chance at. With it, a theorem or a read of `lambda` at that hop and
-  mode gives `theta`. The price `0.0205` is the slowing per unit of the coupling: it multiplies a coupling that is
-  given and fixes none, so no value of `theta`, and no `1/alpha_U`, follows from it.
+- **The join** is derived from the link at `lambda = 1` (`ForceWholeJoin.join_derived`), with `theta = w A`, the link's
+  angle per hop. The price `0.0205` is the slowing per unit of the coupling: it multiplies a coupling that is given
+  and fixes none, so no value of `theta`, and no `1/alpha_U`, follows from it.
+- **What remains, two statements:**
+  - `hfill`, the act writes the step whole. The step's capacity (`ClosedGroup.cell_of_sixteen`, ruled 2026-12-13)
+    bounds the count; filling it is a premise of the same kind as the read writing one bit
+    (`ReadWidth.one_bit_iff`), and the record proves neither.
+  - A link that is not a site function. The record's link is pure gauge (`link_is_pure_gauge`), so its size `A`
+    relabels the word's mode. A link whose phases are not of the form `g x / g y`, a field the spectrum feels,
+    is the definition the record does not make.
+- **The scale.** The step's capacity is stated at the cell, `4 sqrt (log 2) / 3 = 1.110` Planck lengths; `M* =
+  1.3529e16` GeV is HALF-1's regime for `8 pi`. What carries one to the other is the running through the unified
+  theory's states above the meeting scale (campaign 136).
 - The meeting step of tier LADDER (`engine/kernel/SPEC_LADDER.md`, section 4, frozen, unbuilt) runs `Meeting`'s step at
   a strength the host sends. A run of it reads the take at that strength, so it cannot give `hone`.
 
@@ -196,6 +243,18 @@ Each was placed in a scratch copy of the file, after the true theorems, with the
 | 4 | the join's map carries `lambda^2` | 1 (`linarith failed`) |
 | 5 | at `lambda = 1` the act's turn is the hop's reversed, `cos (theta t) = -cos (w k_a)` | 1 (`linarith failed`) |
 | 6 | the act's chance is the leak of the hop one half-cell longer | 1 (`type mismatch`) |
+
+`ForceWholeJoin.lean`:
+
+| plant | statement | errors |
+|---|---|---|
+| 1 | the plane site phase shifts the mode to `k - c` | 1 (`unsolved goals`) |
+| 2 | on colour's axis the link's coupling is `(w A)^2 / 4` | 1 (`unsolved goals`) |
+| 3 | the step's capacity bounds the count by `1/2` | 1 (`linarith failed`) |
+| 4 | the quarter turn's square exceeds `3` | 1 (`linarith failed`) |
+| 5 | the one-bit act's exact count is one | 1 (`unsolved goals`) |
+| 6 | the chain gives `(w A)^2 = 2` | 1 (`linarith failed`) |
+| 7 | the dressed hop at `k'` is the undressed hop at `k' + c` | 1 (`type mismatch`) |
 
 ## Prior art
 

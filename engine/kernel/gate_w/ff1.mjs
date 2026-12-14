@@ -30,7 +30,7 @@ const G6 = { lo: 0.98, hi: 1.05, rich: 0.01 }; // first_heat2_a2.rs lines 38, 39
 const CR = JSON.parse(readFileSync(join(REPO, 'conformance/omega/first_heat3_run/a_cell/cell_row.json'), 'utf8'));
 const KCELL = run(WFRAMES, ['kwash', 'x']).trim();
 const W = [
-  { name: 'cell', a: unbits(CR.a), M: unbits(CR.m), kappa: unbits(CR.kappa), K: KCELL, a2rec: '+1.2539937e-3', z0empty: '-2.9549530e-3' },
+  { name: 'cell', a: unbits(CR.a), M: unbits(CR.m), kappa: unbits(CR.kappa), K: KCELL, a2rec: '+1.2539937e-3', z0empty: '-2.9549530e-3', recK: '2.864' }, // amendment 1: the cell's record rows were made at K = 2.864
   { name: 'a=1', a: 1.0, M: 1.8767e16, kappa: 0.03582, K: '2.864', a2rec: '+1.1526444e-3', z0empty: '-2.7193110e-3', late: { z0: '3.910', rec: '-1.8988103e-5' } },
   { name: 'a=3.53', a: 3.53, M: 6.4268e15, kappa: 0.1046, K: '2.864', a2rec: '+2.7845896e-3', z0empty: '-6.4239781e-3', late: { z0: '1.339', rec: '-1.4450308e-3' } },
 ];
@@ -181,12 +181,13 @@ function gates() {
   }
   // G-ZERO (ii): the empty start at Z0 at each width's kappa (on the grid extended to z_first(3.53), as FIRST-HEAT-3's G-A built it)
   for (const w of W) {
-    const fx = JSON.parse(wf('ffx', dir, 'gz_f', w.K, ZF353, '0.01', 'empty', '0', w.zf, '1', '-', 'P', '1'));
-    const lx = JSON.parse(wf('ffx', dir, 'gz_l', w.K, ZF353, '0.01', 'empty', '0', w.zf, '1', '-', 'late', '1'));
+    const rk = w.recK ?? w.K;
+    const fx = JSON.parse(wf('ffx', dir, 'gz_f', rk, ZF353, '0.01', 'empty', '0', w.zf, '1', '-', 'P', '1'));
+    const lx = JSON.parse(wf('ffx', dir, 'gz_l', rk, ZF353, '0.01', 'empty', '0', w.zf, '1', '-', 'late', '1'));
     const same = ['grid', 'g', 'w', 'wc'].every((q) => fx.fnv[q] === lx.fnv[q]);
-    const c = walkCell('gz_ii', w, 'empty', '0', '1', '-', 'P', { zext: ZF353, z0: '0.01' });
+    const c = walkCell('gz_ii', w, 'empty', '0', '1', '-', 'P', { zext: ZF353, z0: '0.01', K: rk });
     const fig = e7(c.a) === w.z0empty;
-    say(`G-ZERO (ii) ${w.name} at Z0: g, w, wc equal to late_on's in every bit: ${same}; A_X ${e7(c.a)} against the record ${w.z0empty}: ${fig}`);
+    say(`G-ZERO (ii) ${w.name} at Z0, K ${rk}: g, w, wc equal to late_on's in every bit: ${same}; A_X ${e7(c.a)} against the record ${w.z0empty}: ${fig}`);
     gz &&= same && fig && c.gk;
   }
   const w0 = W[0];
@@ -196,10 +197,10 @@ function gates() {
   // G-A2: the filled start at z_s with D_X = 0
   let ga = true;
   for (const w of W) {
-    const c = walkCell('ga2', w, 'filled', '0', '1', '-', 'P');
+    const c = walkCell('ga2', w, 'filled', '0', '1', '-', 'P', { K: w.recK ?? w.K });
     const rec = Number(w.a2rec), half = 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(rec))) - 7);
     const okA = Math.abs(c.a - rec) <= half * (1 + 1e-9) && c.order >= G6.lo && c.order <= G6.hi;
-    say(`G-A2 ${w.name}: A2 ${e7(c.a)} at z_s ${c.z_s_fmt} (index ${c.i_s}) against ${w.a2rec} within ${half.toExponential(1)}; order ${c.order.toFixed(4)}: ${okA}`);
+    say(`G-A2 ${w.name}, K ${w.recK ?? w.K}: A2 ${e7(c.a)} at z_s ${c.z_s_fmt} (index ${c.i_s}) against ${w.a2rec} within ${half.toExponential(1)}; order ${c.order.toFixed(4)}: ${okA}`);
     w.A2 = c.a;
     ga &&= okA && c.gk;
   }
@@ -251,8 +252,13 @@ function gates() {
   const hf0 = hostForms(Number(w0.K), w0.M, w0.a, w0.zf, w0.zf);
   const rf0 = refForms(w0.K, w0.M, w0.a, w0.zf, w0.zf);
   const rc = walkCell('grp', w0, 'filled', rf0.G_Y, '1', '-', 'P');
-  const rp2 = walkCell('grp2', w0, 'filled', rf0.G_Y, '1', '-', 'P', { built: '32,64,256', labels: RUNGS });
-  ok('G-RICH (its plant; the gate is applied to the read)', richOk(rc), 'P-RICH (built 32, 64, 256, labelled 32, 64, 128)', !richOk(rp2), `clean order ${rc.order.toFixed(4)} e ${e4(rc.err)}; under the plant order ${rp2.order.toFixed(4)}`);
+  const rce = walkCell('grpe', w0, 'empty', rf0.G_Y, '1', '-', 'P');
+  const cleanPair = { x: rce, f: rc, R: rce.a / rc.a }; cleanPair.tolR = 0.5 * (rce.delta + Math.abs(cleanPair.R) * rc.delta) / Math.abs(rc.a);
+  // amendment 1: the plant read on a pair by the full G-RICH rule
+  const pe = walkCell('grp2e', w0, 'empty', rf0.G_Y, '1', '-', 'P', { built: '32,64,256', labels: RUNGS });
+  const pf2 = walkCell('grp2f', w0, 'filled', rf0.G_Y, '1', '-', 'P', { built: '32,64,256', labels: RUNGS });
+  const pp = { x: pe, f: pf2, R: pe.a / pf2.a }; pp.tolR = 0.5 * (pe.delta + Math.abs(pp.R) * pf2.delta) / Math.abs(pf2.a);
+  ok('G-RICH (its plant; the gate is applied to the read)', richOk(rc), 'P-RICH (a pair built 32, 64, 256, labelled 32, 64, 128; amendment 1)', !deciding(pp), `clean pair: filled order ${rc.order.toFixed(4)} e ${e4(rc.err)}, empty order ${rce.order.toFixed(4)} e ${e4(rce.err)}, tol_R ${e4(cleanPair.tolR)}, the rule ${deciding(cleanPair)}; under the plant: filled order ${pf2.order.toFixed(4)} e ${e4(pf2.err)}, empty order ${pe.order.toFixed(4)} e ${e4(pe.err)}, tol_R ${e4(pp.tolR)}, the rule ${deciding(pp)}`);
   // G-K's plant: the kernel's last OUT word (A) replaced by its next f64 in the comparison
   const nxt = (h) => (BigInt('0x' + h) + 1n).toString(16).padStart(16, '0');
   ok('G-K (on every cell walked here)', allGk, "P-K (A's next f64)", nxt(rc.ahex) !== rc.refA, `${cellCount} cells so far, kernel = referee in every bit on each`);

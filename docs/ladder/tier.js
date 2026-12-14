@@ -6,35 +6,40 @@
 // its mirror, and the read, in one module. Slots 1 to 3 are three instances of the base kernel
 // (kernel.wasm, its 3D walk on the cycled beat, tier S1P, engine/kernel/SPEC_S1P.md), for a scene
 // that owns them. Slot 6 is the tier LANDSCAPE (kernel_landscape.wasm, engine/kernel/SPEC_LANDSCAPE.md):
-// the carrier's gap over a face of the zone, scene 17. In each tick the ladder's scene in
+// the carrier's gap over a face of the zone, scene 17. Slot 7 is the tier LINE (kernel_line.wasm,
+// engine/kernel/SPEC_LINE.md), a fork of COPIES with the read about one line: scene 3. In each tick the ladder's scene in
 // view makes its calls on its Rust referees and lists them (hl_tier_calls, ten f64 words a call:
 // the slot, the code, the arguments). This file makes the SAME calls on the kernel in each slot,
 // then copies each slot's mark bytes and digests back into the ladder (hl_tier_marks_buf,
 // hl_tier_attach). The ladder compares them with its referee's and draws the kernel's own bytes
 // when they are equal. Nothing here computes: it relays calls one way and bytes the other.
 //
-// The three base kernels are 32 MB of memory each, the tier COPIES 30 MB and the tier LANDSCAPE
-// 5.6 MB: each is instantiated only while the scene in view owns its slots (hl_tier_slots), and let
+// The three base kernels are 32 MB of memory each, the tiers COPIES and LINE 30 MB each and the tier
+// LANDSCAPE 5.6 MB: each is instantiated only while the scene in view owns its slots (hl_tier_slots), and let
 // go after.
 //
-//   const relay = await tierRelay(ladderExports, { ladder: "kernel_ladder.wasm", base: "kernel.wasm", copies: "kernel_copies.wasm", landscape: "kernel_landscape.wasm" }, loadKernel);
+//   const relay = await tierRelay(ladderExports, { ladder: "kernel_ladder.wasm", base: "kernel.wasm", copies: "kernel_copies.wasm", landscape: "kernel_landscape.wasm", line: "kernel_line.wasm" }, loadKernel);
 //   ladder.hl_advance(dt); relay(); ladder.hl_view(...);
 //
 // The codes are tier::Call's, in its order (engine/crates/holon-draw-ladder/src/tier.rs).
 
 export const WORDS = 10;
-export const SLOTS = 7;
-/** Slots 0 and 4 hold the tier LADDER; 1 to 3 the base kernel; 5 the tier COPIES; 6 the tier LANDSCAPE. */
+export const SLOTS = 8;
+/** Slots 0 and 4 hold the tier LADDER; 1 to 3 the base kernel; 5 the tier COPIES; 6 the tier LANDSCAPE; 7 the tier LINE. */
 export const isLadder = (slot) => slot === 0 || slot === 4;
 export const COPIES_SLOT = 5;
 export const isCopies = (slot) => slot === COPIES_SLOT;
 export const LANDSCAPE_SLOT = 6;
 export const isLandscape = (slot) => slot === LANDSCAPE_SLOT;
+export const LINE_SLOT = 7;
+export const isLine = (slot) => slot === LINE_SLOT;
 /** Where the tier LADDER says its marks are, and the S1P tier's marks (MARKS3, the count at 160). */
 export const LADDER_LAYOUT = Object.freeze({ marksPtrExport: "ld_marks_ptr", countExport: "ld_mark_count" });
 export const S1P_LAYOUT = Object.freeze({ marksPtr: 0x1900000, countPtr: 160 });
 /** Where the tier COPIES says its marks are. */
 export const COPIES_LAYOUT = Object.freeze({ marksPtrExport: "cp_marks_ptr", countExport: "cp_mark_count" });
+/** Where the tier LINE says its marks are (COPIES' exports, kept by the fork). */
+export const LINE_LAYOUT = Object.freeze({ marksPtrExport: "cp_marks_ptr", countExport: "cp_mark_count" });
 /** Where the tier LANDSCAPE says its marks are. */
 export const LANDSCAPE_LAYOUT = Object.freeze({ marksPtrExport: "ls_marks_ptr", countExport: "ls_mark_count" });
 
@@ -99,9 +104,19 @@ function landscapeCall(e, c) {
   }
 }
 
+/** Makes call `c` on the tier LINE's exports `e`: COPIES' calls, then cp_init(4), ln_now, ln_clear. */
+function lineCall(e, c) {
+  switch (c[0]) {
+    case 24: e.cp_init(4); return true;
+    case 25: e.ln_now(c[1], c[2], c[3]); return true;
+    case 26: e.ln_clear(c[1]); return true;
+    default: return copiesCall(e, c);
+  }
+}
+
 /** Makes call `c` on the kernel in `slot`. Returns false for a code that kernel does not take. */
 export function makeCall(slot, e, c) {
-  return isLadder(slot) ? ladderCall(e, c) : isCopies(slot) ? copiesCall(e, c) : isLandscape(slot) ? landscapeCall(e, c) : baseCall(e, c);
+  return isLadder(slot) ? ladderCall(e, c) : isCopies(slot) ? copiesCall(e, c) : isLandscape(slot) ? landscapeCall(e, c) : isLine(slot) ? lineCall(e, c) : baseCall(e, c);
 }
 
 async function bytesOf(source) {
@@ -118,13 +133,13 @@ async function bytesOf(source) {
  * hl_advance and hl_view, or null if the tier is not there (the ladder then draws its referees'
  * bytes and says so).
  * @param {WebAssembly.Exports} w the ladder's exports
- * @param {{ladder: any, base: any, copies: any, landscape: any}} sources kernel_ladder.wasm,
- *   kernel.wasm, kernel_copies.wasm and kernel_landscape.wasm (URLs or bytes)
+ * @param {{ladder: any, base: any, copies: any, landscape: any, line: any}} sources kernel_ladder.wasm,
+ *   kernel.wasm, kernel_copies.wasm, kernel_landscape.wasm and kernel_line.wasm (URLs or bytes)
  * @param {Function} loadKernel kernel.js's loader
  */
 export async function tierRelay(w, sources, loadKernel) {
-  const slots = [null, null, null, null, null, null, null];
-  let baseBytes = null, loading = null, copiesBytes = null, copiesLoading = null, landBytes = null, landLoading = null;
+  const slots = [null, null, null, null, null, null, null, null];
+  let baseBytes = null, loading = null, copiesBytes = null, copiesLoading = null, landBytes = null, landLoading = null, lineBytes = null, lineLoading = null;
   try {
     const ladderBytes = await bytesOf(sources.ladder);
     slots[0] = await loadKernel(ladderBytes, LADDER_LAYOUT);
@@ -135,6 +150,7 @@ export async function tierRelay(w, sources, loadKernel) {
   try { baseBytes = await bytesOf(sources.base); } catch (e) { baseBytes = null; }
   try { copiesBytes = sources.copies ? await bytesOf(sources.copies) : null; } catch (e) { copiesBytes = null; }
   try { landBytes = sources.landscape ? await bytesOf(sources.landscape) : null; } catch (e) { landBytes = null; }
+  try { lineBytes = sources.line ? await bytesOf(sources.line) : null; } catch (e) { lineBytes = null; }
   w.hl_tier_reset(); // every kernel scene starts afresh, so the kernels and the referees start together
   const relay = () => {
     // the base kernels live while the scene in view owns their slots
@@ -171,8 +187,19 @@ export async function tierRelay(w, sources, loadKernel) {
     } else if (!wantLand && slots[LANDSCAPE_SLOT] && !landLoading) {
       slots[LANDSCAPE_SLOT] = null; // let the 5.6 MB go
     }
+    // the tier LINE lives while the scene in view owns slot 7
+    const wantLine = (owned & (1 << LINE_SLOT)) !== 0;
+    if (wantLine && !slots[LINE_SLOT] && !lineLoading && lineBytes && lineBytes.length) {
+      lineLoading = loadKernel(lineBytes, LINE_LAYOUT).then((k) => {
+        slots[LINE_SLOT] = k;
+        lineLoading = null;
+        w.hl_tier_reset(); // the scene starts its run afresh on the new kernel
+      }, () => { lineLoading = null; lineBytes = null; });
+    } else if (!wantLine && slots[LINE_SLOT] && !lineLoading) {
+      slots[LINE_SLOT] = null; // let the 30 MB go
+    }
     const n = w.hl_tier_calls();
-    const touched = [false, false, false, false, false, false, false];
+    const touched = [false, false, false, false, false, false, false, false];
     if (n > 0) {
       // the calls, copied out before the ladder's memory can move
       const calls = new Float64Array(w.memory.buffer, w.hl_tier_calls_ptr(), n * WORDS).slice();
@@ -191,13 +218,13 @@ export async function tierRelay(w, sources, loadKernel) {
       const at = w.hl_tier_marks_buf(bytes.length);
       new Uint8Array(w.memory.buffer, at, bytes.length).set(bytes);
       if (isLadder(slot)) w.hl_tier_attach(slot, bytes.length, e.ld_digest(), 0n);
-      else if (isCopies(slot)) w.hl_tier_attach(slot, bytes.length, e.cp_digest(), e.cp_cells_digest(0, 0));
+      else if (isCopies(slot) || isLine(slot)) w.hl_tier_attach(slot, bytes.length, e.cp_digest(), e.cp_cells_digest(0, 0));
       else if (isLandscape(slot)) w.hl_tier_attach(slot, bytes.length, e.ls_digest(), 0n);
       else w.hl_tier_attach(slot, bytes.length, e.w3_marks_digest(), e.w3_cells_digest());
     }
     return n;
   };
   relay.slots = slots;
-  relay.ready = () => Promise.all([loading || Promise.resolve(), copiesLoading || Promise.resolve(), landLoading || Promise.resolve()]);
+  relay.ready = () => Promise.all([loading || Promise.resolve(), copiesLoading || Promise.resolve(), landLoading || Promise.resolve(), lineLoading || Promise.resolve()]);
   return relay;
 }

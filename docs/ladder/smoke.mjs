@@ -178,9 +178,9 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 1: the picture names one cell, the three directions and light's front", ["one cell", "three directions", "light: one cell a frame"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 3) {
-      const m = lines.map((x) => x.match(/^frame (\d+) · turned ([0-9.]+) of it · /));
-      check("scene 3: the line gives the share the read turned, from the tier COPIES", m.every(Boolean), lines.find((x, k) => !m[k]));
-      check("scene 3: the read turns 0.640 of it at its first read", m.some((x) => x && x[2] === "0.640"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      const m = lines.map((x) => x.match(/^frame (\d+) · (?:before the read|along kept ([0-9.]+) · across kept ([0-9.]+) · turned ([0-9.]+)) · /));
+      check("scene 3: the line says the read's keeps and the share turned, from the tier LINE", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 3: the read keeps 1.000 along the line and 0.879 across it, and turns 0.061 of the thing", m.some((x) => x && x[2] === "1.000" && x[3] === "0.879" && x[4] === "0.061"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 3: the picture names the thing read and its turned part in white", ["a thing, read", "turned around, in white"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 4) {
@@ -245,13 +245,13 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
   w.hl_overlay(1, 1);
 }
 
-// ---- K. the kernel's own bytes: the kernel scenes replayed on kernel_ladder.wasm, kernel_copies.wasm and kernel_landscape.wasm
+// ---- K. the kernel's own bytes: the kernel scenes replayed on kernel_ladder.wasm, kernel_copies.wasm, kernel_landscape.wasm and kernel_line.wasm
 // The relay the page uses (tier.js) makes each tick's tier calls on the kernel and hands its bytes
 // and digest back; the ladder draws them only when the digest is its referee's (hl_tier_source 1).
 {
   const kpath = process.env.KERNEL_LADDER_WASM || join(here, "kernel_ladder.wasm");
   check("the tier's exports resolve", ["hl_tier_calls", "hl_tier_calls_ptr", "hl_tier_slots", "hl_tier_marks_buf", "hl_tier_attach", "hl_tier_reset", "hl_tier_source", "hl_story_pose"].every((x) => typeof w[x] === "function"));
-  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, \{ ladder: "kernel_ladder\.wasm", base: "kernel\.wasm", copies: "kernel_copies\.wasm", landscape: "kernel_landscape\.wasm" \}, loadKernel\)/.test(html) && /hl_story_pose\(rail\.i, rail\.t, 0\)/.test(html));
+  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, \{ ladder: "kernel_ladder\.wasm", base: "kernel\.wasm", copies: "kernel_copies\.wasm", landscape: "kernel_landscape\.wasm", line: "kernel_line\.wasm" \}, loadKernel\)/.test(html) && /hl_story_pose\(rail\.i, rail\.t, 0\)/.test(html));
   if (!existsSync(kpath)) console.log(`note  no kernel at ${kpath}: the replay through the kernel is not run (build it with engine/kernel/build_ladder.sh, then build-web.sh)`);
   else {
     const { loadKernel } = await import(join(here, "kernel.js"));
@@ -261,7 +261,9 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     if (!existsSync(cpath)) console.log(`note  no kernel at ${cpath}: scene 14 is drawn by its referee (build it with engine/kernel/build_copies.sh, then build-web.sh)`);
     const lpath = process.env.KERNEL_LANDSCAPE_WASM || join(here, "kernel_landscape.wasm");
     if (!existsSync(lpath)) console.log(`note  no kernel at ${lpath}: scene 17 is drawn by its referee (build it with engine/kernel/build_landscape.sh, then build-web.sh)`);
-    const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0), landscape: existsSync(lpath) ? readFileSync(lpath) : new Uint8Array(0) }, loadKernel);
+    const npath = process.env.KERNEL_LINE_WASM || join(here, "kernel_line.wasm");
+    if (!existsSync(npath)) console.log(`note  no kernel at ${npath}: scene 3 is drawn by its referee (build it with engine/kernel/build_line.sh, then build-web.sh)`);
+    const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0), landscape: existsSync(lpath) ? readFileSync(lpath) : new Uint8Array(0), line: existsSync(npath) ? readFileSync(npath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
     for (const n of [1, 3, 4, 17, 14, 15, 16]) {
       const i = told.indexOf(n);
@@ -271,10 +273,20 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       w.hl_view(z, yaw, pitch, W, H, 1, 0);
       w.hl_advance(1 / 60);
       relay();
-      if ([1, 3, 4].includes(n)) {
+      if ([1, 4].includes(n)) {
         // the mesh: the tier COPIES is made when the scene owns slot 5, then its run starts afresh
         await relay.ready();
         check(`scene ${n}: one instance of kernel_copies.wasm draws the mesh`, relay.slots[5] !== null && w.hl_tier_slots() === 0b100000, `slots ${w.hl_tier_slots()}`);
+        w.hl_story_begin(i);
+        w.hl_view(z, yaw, pitch, W, H, 1, 0);
+        w.hl_advance(1 / 60);
+        relay();
+      }
+      if (n === 3) {
+        // the read about one line: the tier LINE is made when the scene owns slot 7, then its run
+        // starts afresh; the tier COPIES is let go
+        await relay.ready();
+        check("scene 3: one instance of kernel_line.wasm draws the read, and only slot 7 is owned", relay.slots[7] !== null && w.hl_tier_slots() === 0b10000000, `slots ${w.hl_tier_slots()}`);
         w.hl_story_begin(i);
         w.hl_view(z, yaw, pitch, W, H, 1, 0);
         w.hl_advance(1 / 60);

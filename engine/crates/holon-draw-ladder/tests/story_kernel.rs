@@ -137,8 +137,8 @@ fn every_sentence_has_its_own_beat_in_the_picture() {
         assert_eq!(pics.len(), count, "scene {n}");
         for (k, p) in pics.iter().enumerate() {
             // light is one cell and its holon: two marks; every other beat draws more
-            // scene 1 opens on one cell: one mark
-            assert!(p.len() >= if n == 1 { 1 } else { 2 }, "scene {n} beat {k}: {} marks", p.len());
+            // scenes 1 and 3 open on one cell: one mark
+            assert!(p.len() >= if n == 1 || n == 3 { 1 } else { 2 }, "scene {n} beat {k}: {} marks", p.len());
             if k > 0 {
                 assert_ne!(p, &pics[k - 1], "scene {n}: beat {k} shows the picture of beat {}", k - 1);
             }
@@ -176,9 +176,9 @@ fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
         assert!(page.calls > 3, "scene {n}: {} calls relayed", page.calls);
         assert!(l.story_status(z, 780.0).ends_with("drawn by the kernel, bit for bit"), "{}", l.story_status(z, 780.0));
         let marks = drawn(&mut l, n);
-        // the marks drawn are the kernel's records (scene 14's are the tier COPIES', slot 5; scene
-        // 17's the tier LANDSCAPE's, slot 6)
-        let slot = if [1, 3, 4, 14].contains(&n) { tier::COPIES_SLOT as usize } else if n == 17 { tier::LANDSCAPE_SLOT as usize } else { 0 };
+        // the marks drawn are the kernel's records (scenes 1, 4 and 14's are the tier COPIES', slot 5;
+        // scene 17's the tier LANDSCAPE's, slot 6; scene 3's the tier LINE's, slot 7)
+        let slot = if [1, 4, 14].contains(&n) { tier::COPIES_SLOT as usize } else if n == 17 { tier::LANDSCAPE_SLOT as usize } else if n == 3 { tier::LINE_SLOT as usize } else { 0 };
         let want = holon_draw::kernel::decode(page.kernels[slot].marks_bytes()).unwrap();
         let drawn_set: Vec<&holon_draw::Instance> = marks.iter().collect();
         if [1, 3, 4].contains(&n) {
@@ -228,13 +228,14 @@ fn the_calls_on_the_bus_round_trip_through_their_words() {
         .chain([Call::W3Init, Call::W3Cycle(1), Call::W3Frame(3), Call::W3SetBudget(4915, 262144)])
         .chain([Call::CpInit(1), Call::CpSetRead(0, 0.5), Call::CpFrame(3), Call::CpBack(2)])
         .chain([Call::LsTable, Call::LsSetLambda(0.397), Call::LsFrame])
+        .chain([Call::LnInit4, Call::LnNow(0, 0.125, 2), Call::LnClear(1)])
         .enumerate()
     {
         let slot = (k % tier::SLOTS) as u32;
         assert_eq!(Call::from_words(&c.words(slot)), Some((slot, c)));
     }
-    assert_eq!(Call::from_words(&[0.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
-    assert_eq!(Call::from_words(&[7.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 7");
+    assert_eq!(Call::from_words(&[0.0, 27.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
+    assert_eq!(Call::from_words(&[8.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 8");
 }
 
 /// Drives a scene by itself on rails to rail time `until` (a view, the rail's time, an advance).

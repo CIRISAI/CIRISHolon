@@ -171,7 +171,7 @@ if (!isMainThread) {
   // amendment 2: the checkpoint, keyed without the device options
   const done = new Uint8Array(nUnits);
   let resumed = 0;
-  if (![0, 3, 5].includes(o.form ?? 0)) throw new Error('--form must be 0, 3 or 5');
+  if (![0, 3, 5, 0x103, 0x105].includes(o.form ?? 0)) throw new Error('--form must be a form word: 0, 3, 5, 259 or 261 (SPEC_HAND8_MASS_AMEND1)');
   const form = o.form ?? 0;
   if (form && !o.wasmSet) o.wasm = join(here, 'kernel_h8.wasm');
   const fstr = form ? ` form=${form}` : '';

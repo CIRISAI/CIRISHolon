@@ -436,10 +436,15 @@ fn jet_check(lam: f64) -> bool {
     ok
 }
 
-/// SPEC_HAND8_MASS G-M0 (i): the referee's point and masses at HAND-6's 1,400 G-Z1 modes and the twelve combinations,
-/// q = h e_x with HAND-6's step rule, as lines of bits: form lam plants field x k[3] q[3] re im mk mq0 mq1 mb0 mb1 ou0 ou1 bk0 bk1 m2k
-fn pins8(form: u32, lam: f64, plants: u32) -> bool {
-    use holon_kernel_ref::hand5::{mass5f, pol_integrand5f};
+/// SPEC_HAND8_MASS G-M0 (i) (with amendment 1): the referee's point (holon_kernel_ref::hand5::pol_integrand5f) and masses
+/// (holon_kernel_ref::mass8 on list 0 with loop1's sincos) at HAND-6's 1,400 G-Z1 modes and the twelve combinations, q = h e_x with
+/// HAND-6's step rule, as lines of bits: word lam plants field x k[3] q[3] re im mk mq0 mq1 mb0 mb1 ou0 ou1 bk0 bk1 m2k
+fn pins8(word: i32, lam: f64, plants: u32) -> bool {
+    use holon_kernel_ref::hand5::{pol_integrand5f, FORM_PM0};
+    use holon_kernel_ref::mass8::Mass8;
+    let hops: Vec<(usize, f64)> = holon_kernel_ref::hand1::build_list(0).0.iter().map(|s| (s.axis, s.alpha)).collect();
+    let m8 = Mass8 { form: word & 0xff, lam, plant_pm0: word & FORM_PM0 != 0, list: &hops, sincos: holon_kernel_ref::loop1::sincos };
+    let pw2 = plants & 1 != 0;
     let hx = |x: f64| format!("{:016x}", x.to_bits());
     for k in gz1_modes(1.0) {
         let h = step_rule(torus_r(k));
@@ -447,23 +452,23 @@ fn pins8(form: u32, lam: f64, plants: u32) -> bool {
             for x in 0..3usize {
                 let mut q = [0.0; 3];
                 q[x] = h;
-                let r = pol_integrand5f(form, f, plants, lam, q, k);
+                let r = pol_integrand5f(word, f, plants, lam, q, k);
                 let a = if f == 0 { 0 } else { f - 1 };
                 let qs = [q, [-q[0], -q[1], -q[2]]];
                 let kq: Vec<[f64; 3]> = (0..2).map(|g| [k[0] + qs[g][0], k[1] + qs[g][1], k[2] + qs[g][2]]).collect();
                 let mb: Vec<[f64; 3]> = (0..2).map(|g| [kq[g][0] + (-qs[g][0]), kq[g][1] + (-qs[g][1]), kq[g][2] + (-qs[g][2])]).collect();
-                let mk = mass5f(form, plants, lam, a, qs[0], k);
-                let mut v = vec![mk[0]];
-                for g in 0..2 { v.push(mass5f(form, plants, lam, a, qs[g], kq[g])[0]); }
-                for g in 0..2 { v.push(mass5f(form, plants, lam, a, qs[g], mb[g])[0]); }
+                let mut v = vec![m8.m(k)];
+                for g in 0..2 { v.push(m8.m(kq[g])); }
+                for g in 0..2 { v.push(m8.m(mb[g])); }
                 if f == 0 {
                     v.extend([0.0f64; 5]);
                 } else {
-                    for g in 0..2 { v.push(mass5f(form, plants, lam, a, qs[g], k)[1]); }
-                    for g in 0..2 { let nq = [-qs[g][0], -qs[g][1], -qs[g][2]]; v.push(mass5f(form, plants, lam, a, nq, kq[g])[1]); }
-                    v.push(mk[2]);
+                    let z = |x: f64| if pw2 { 0.0 } else { x };
+                    for g in 0..2 { v.push(z(m8.m1(a, qs[g], k))); }
+                    for g in 0..2 { let nq = [-qs[g][0], -qs[g][1], -qs[g][2]]; v.push(z(m8.m1(a, nq, kq[g]))); }
+                    v.push(z(m8.m2(a, qs[0], k)));
                 }
-                println!("{form} {} {plants} {f} {x} {} {} {} {} {} {} {} {} {}", hx(lam), hx(k[0]), hx(k[1]), hx(k[2]), hx(q[0]), hx(q[1]), hx(q[2]), hx(r[0]), hx(r[1]),
+                println!("{word} {} {plants} {f} {x} {} {} {} {} {} {} {} {} {}", hx(lam), hx(k[0]), hx(k[1]), hx(k[2]), hx(q[0]), hx(q[1]), hx(q[2]), hx(r[0]), hx(r[1]),
                     v.iter().map(|&y| hx(y)).collect::<Vec<_>>().join(" "));
             }
         }

@@ -318,7 +318,7 @@ RG double massm2(Ctx &c, const H5List &L0, double mlam, uint32_t plants, int a, 
 RG double h8sel(int a, double x0, double x1, double x2) { return a == 0 ? x0 : (a == 1 ? x1 : x2); }
 RG R_f64_f64 h8sc(Ctx &c, uint32_t plants, double tw, double x) {
   double g = l2_mul(tw, x);
-  if (plants & 0x40u) g = l2_mul(g, l2_add(1.0, 1e-6));
+  if (plants & 0x100u) g = l2_mul(g, l2_add(1.0, 1e-6));  // P-M0: bit 0x100 of the form word (SPEC_HAND8_MASS_AMEND1)
   return k_l1_sincos(c, g);
 }
 RG double h8atl(double z) {
@@ -346,15 +346,21 @@ RG double h8psi2(double u) {
 }
 RG double h8ph1(double z, double ez) {
   if (l2_abs(z) < 1e-3) {
-    const double z2 = l2_mul(z, z);
-    return l2_add(l2_add(l2_add(l2_add(1.0, l2_div(z, 2.0)), l2_div(z2, 6.0)), l2_div(l2_mul(z, z2), 24.0)), l2_div(l2_mul(z2, z2), 120.0));
+    double acc = l2_div(1.0, 120.0);
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 24.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 6.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 2.0));
+    return l2_add(l2_mul(acc, z), 1.0);
   }
   return l2_div(l2_sub(ez, 1.0), z);
 }
 RG double h8ph2(double z, double ez) {
   if (l2_abs(z) < 1e-2) {
-    const double z2 = l2_mul(z, z);
-    return l2_add(l2_add(l2_add(l2_add(0.5, l2_div(z, 6.0)), l2_div(z2, 24.0)), l2_div(l2_mul(z, z2), 120.0)), l2_div(l2_mul(z2, z2), 720.0));
+    double acc = l2_div(1.0, 720.0);
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 120.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 24.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 6.0));
+    return l2_add(l2_mul(acc, z), l2_div(1.0, 2.0));
   }
   return l2_div(l2_sub(l2_sub(ez, 1.0), z), l2_mul(z, z));
 }
@@ -406,14 +412,13 @@ RGN double h8f25(Ctx &c, const H5List &L0, uint32_t plants, int a, double pa, do
   }
   return acc;
 }
-RGN double h8m(Ctx &c, const H5List &L0, uint32_t form, double lam, double mlam, uint32_t plants, double p0, double p1, double p2) {
-  const double x = form == 3u ? l2_mul(lam, l2_sub(1.0, h8prd(c, L0, plants, p0, p1, p2)))
-                              : l2_mul(lam, h8gam(c, L0, plants, p0, p1, p2));
-  return (plants & 4u) ? l2_add(x, mlam) : x;
+// $w the form word (P-M0 in bit 0x100); P-W5 does not act on the forms, P-W2 (plants bit 1) zeroes m1 and m2
+RGN double h8m(Ctx &c, const H5List &L0, uint32_t form, double lam, uint32_t w, double p0, double p1, double p2) {
+  return form == 3u ? l2_mul(lam, l2_sub(1.0, h8prd(c, L0, w, p0, p1, p2))) : l2_mul(lam, h8gam(c, L0, w, p0, p1, p2));
 }
-RGN double h8m1(Ctx &c, const H5List &L0, uint32_t form, double lam, uint32_t plants, int a,
+RGN double h8m1(Ctx &c, const H5List &L0, uint32_t form, double lam, uint32_t pw2, uint32_t plants, int a,
                 double p0, double p1, double p2, double l0, double l1, double l2) {
-  if (plants & 1u) return 0.0;
+  if (pw2 & 1u) return 0.0;
   const double f = h8f15(c, L0, plants, a, h8sel(a, p0, p1, p2), h8sel(a, l0, l1, l2));
   if (form == 5u) return l2_mul(lam, f);
   const double pp = h8prd(c, L0, plants, p0, p1, p2);
@@ -421,9 +426,9 @@ RGN double h8m1(Ctx &c, const H5List &L0, uint32_t form, double lam, uint32_t pl
   const double dg = l2_sub(h8gam(c, L0, plants, q0, q1, q2), h8gam(c, L0, plants, p0, p1, p2));
   return l2_mul(lam, l2_mul(l2_mul(pp, h8ph1(l2_neg(dg), l2_div(h8prd(c, L0, plants, q0, q1, q2), pp))), f));
 }
-RGN double h8m2(Ctx &c, const H5List &L0, uint32_t form, double lam, uint32_t plants, int a,
+RGN double h8m2(Ctx &c, const H5List &L0, uint32_t form, double lam, uint32_t pw2, uint32_t plants, int a,
                 double p0, double p1, double p2, double l0, double l1, double l2) {
-  if (plants & 1u) return 0.0;
+  if (pw2 & 1u) return 0.0;
   const double pa = h8sel(a, p0, p1, p2), la = h8sel(a, l0, l1, l2);
   if (form == 5u) return l2_mul(lam, h8f25(c, L0, plants, a, pa, la));
   const double pp = h8prd(c, L0, plants, p0, p1, p2);
@@ -500,22 +505,25 @@ RGN Cx filled2(Ctx &c, M4 &d, double m, const M2 &u) {
 // ---- h5_eval_impl on the native parts and masses (hand5_reg.cuh's h5r_eval with these in place of the translated
 // routines; every other line the same)
 RG uint32_t h8r2_eval(Ctx &c, uint32_t form, uint32_t field, uint32_t plants, double lam, double q0, double q1, double q2, double k0, double k1, double k2) {
-  if (field > 3u || (plants & 0xffffff80u) != 0u) return h5r_refuse(c);
-  if (!(form == 0u || form == 3u || form == 5u)) return h5r_refuse(c);
+  if (field > 3u || (plants & 0xffffffc0u) != 0u) return h5r_refuse(c);
+  // the form word (SPEC_HAND8_MASS_AMEND1): 0, 3, 5, 3 | 0x100, 5 | 0x100
+  const uint32_t fw = form;
+  if (!(fw == 0u || fw == 3u || fw == 5u || fw == 0x103u || fw == 0x105u)) return h5r_refuse(c);
+  form = fw & 0xffu;
   if (!(lam >= 0.0 && lam <= 4.0)) return h5r_refuse(c);
   if (!(l2_abs(q0) < 16.0 && l2_abs(q1) < 16.0 && l2_abs(q2) < 16.0 && l2_abs(k0) < 16.0 && l2_abs(k1) < 16.0 && l2_abs(k2) < 16.0)) return h5r_refuse(c);
   H5List L0; h5l_load(L0, 0);
   const double mlam = l2_div(lam, 3.0);
   const uint32_t a = field - 1u;
-  const double mk = form == 0u ? massm(c, L0, mlam, plants, k0, k1, k2) : h8m(c, L0, form, lam, mlam, plants, k0, k1, k2);
+  const double mk = form == 0u ? massm(c, L0, mlam, plants, k0, k1, k2) : h8m(c, L0, form, lam, fw, k0, k1, k2);
   double mq[2], mb[2], ou[2], bk[2], m2k = 0.0;
   for (int g = 0; g < 2; g++) {
     const double sg = g == 0 ? 1.0 : -1.0;
     const double qs0 = l2_mul(sg, q0), qs1 = l2_mul(sg, q1), qs2 = l2_mul(sg, q2);
     const double kq0 = l2_add(k0, qs0), kq1 = l2_add(k1, qs1), kq2 = l2_add(k2, qs2);
-    mq[g] = form == 0u ? massm(c, L0, mlam, plants, kq0, kq1, kq2) : h8m(c, L0, form, lam, mlam, plants, kq0, kq1, kq2);
+    mq[g] = form == 0u ? massm(c, L0, mlam, plants, kq0, kq1, kq2) : h8m(c, L0, form, lam, fw, kq0, kq1, kq2);
     mb[g] = form == 0u ? massm(c, L0, mlam, plants, l2_add(kq0, l2_neg(qs0)), l2_add(kq1, l2_neg(qs1)), l2_add(kq2, l2_neg(qs2)))
-                       : h8m(c, L0, form, lam, mlam, plants, l2_add(kq0, l2_neg(qs0)), l2_add(kq1, l2_neg(qs1)), l2_add(kq2, l2_neg(qs2)));
+                       : h8m(c, L0, form, lam, fw, l2_add(kq0, l2_neg(qs0)), l2_add(kq1, l2_neg(qs1)), l2_add(kq2, l2_neg(qs2)));
     if (field != 0u) {
       const double qsa = a == 0u ? qs0 : (a == 1u ? qs1 : qs2);
       const double kqa = a == 0u ? kq0 : (a == 1u ? kq1 : kq2);
@@ -525,9 +533,9 @@ RG uint32_t h8r2_eval(Ctx &c, uint32_t form, uint32_t field, uint32_t plants, do
         bk[g] = massm1(c, L0, mlam, plants, (int)a, kqa, l2_neg(qsa));
         if (g == 0) m2k = massm2(c, L0, mlam, plants, (int)a, ka);
       } else {
-        ou[g] = h8m1(c, L0, form, lam, plants, (int)a, k0, k1, k2, qs0, qs1, qs2);
-        bk[g] = h8m1(c, L0, form, lam, plants, (int)a, kq0, kq1, kq2, l2_neg(qs0), l2_neg(qs1), l2_neg(qs2));
-        if (g == 0) m2k = h8m2(c, L0, form, lam, plants, (int)a, k0, k1, k2, qs0, qs1, qs2);
+        ou[g] = h8m1(c, L0, form, lam, plants, fw, (int)a, k0, k1, k2, qs0, qs1, qs2);
+        bk[g] = h8m1(c, L0, form, lam, plants, fw, (int)a, kq0, kq1, kq2, l2_neg(qs0), l2_neg(qs1), l2_neg(qs2));
+        if (g == 0) m2k = h8m2(c, L0, form, lam, plants, fw, (int)a, k0, k1, k2, qs0, qs1, qs2);
       }
     } else { ou[g] = 0.0; bk[g] = 0.0; }
   }

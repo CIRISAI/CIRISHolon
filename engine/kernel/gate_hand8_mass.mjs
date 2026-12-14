@@ -1,12 +1,12 @@
 // SPEC_HAND8_MASS section 4, G-M0 (i) on the WebAssembly kernel: the light kernel with the form selector against the
 // referee's lines (hand6_checks pins8 <form> <lam> [plants]) at HAND-6's 1,400 G-Z1 modes and the twelve combinations:
 // the point's output and the masses the kernel holds at H5_MS (mk, mq[g], mb[g], ou[g], bk[g], m2k), every bit.
-// usage: node gate_hand8_mass.mjs <kernel.wasm> <pins file> [--plants p]   (exit 0 when every bit is equal)
+// usage: node gate_hand8_mass.mjs <kernel.wasm> <pins file> [--pm0]   (--pm0: the kernel's word gains P-M0, bit 0x100; exit 0 when every bit is equal)
 import { readFileSync } from 'node:fs';
 const args = process.argv.slice(2);
 const wasm = args[0], pinsFile = args[1];
-const pi = args.indexOf('--plants');
-const kplants = pi >= 0 ? Number(args[pi + 1]) : null;
+const pi = args.indexOf("--pm0");
+const wbit = pi >= 0 ? 0x100 : 0; const kplants = pi >= 0 ? 1 : null;
 const X = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(wasm)), {}).exports;
 X.h5_init();
 const dv = new DataView(X.memory.buffer);
@@ -19,7 +19,7 @@ let n = 0, bad = 0, badOut = 0, badMass = 0, refused = 0, first = null;
 for (const ln of readFileSync(pinsFile, 'utf8').split('\n')) {
   const w = ln.trim().split(/\s+/);
   if (w.length !== 23) continue;
-  const form = Number(w[0]), lam = f(w[1]), plants = kplants ?? Number(w[2]), field = Number(w[3]);
+  const form = (Number(w[0]) | wbit), lam = f(w[1]), plants = Number(w[2]), field = Number(w[3]);
   const k = [f(w[5]), f(w[6]), f(w[7])], q = [f(w[8]), f(w[9]), f(w[10])];
   if (X.h5_form(form) !== 1) { refused++; continue; }
   const rc = X.h5_eval_args(field, plants, lam, q[0], q[1], q[2], k[0], k[1], k[2]);
@@ -38,6 +38,6 @@ for (const ln of readFileSync(pinsFile, 'utf8').split('\n')) {
   if (!okOut || !okMass) { bad++; if (!first) first = `${ln.slice(0, 60)}... out ${out} mass ${ms.slice(0, nm)}`; }
 }
 X.h5_form(0);
-console.log(`G-M0 (i) ${pinsFile.split('/').pop()}${kplants !== null ? ` [kernel plants ${kplants}]` : ''}: ${n} points, output differs at ${badOut}, masses differ at ${badMass}, refused ${refused}`);
+console.log(`G-M0 (i) ${pinsFile.split('/').pop()}${kplants !== null ? ` [kernel word + P-M0 0x100]` : ''}: ${n} points, output differs at ${badOut}, masses differ at ${badMass}, refused ${refused}`);
 if (first) console.log(`  first: ${first}`);
 process.exit(bad === 0 && n > 0 ? 0 : 1);

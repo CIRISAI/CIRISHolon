@@ -1,17 +1,20 @@
 //! The kernels the ladder's kernel scenes are drawn from, as those scenes use them: a run of a
 //! kernel, the calls a scene makes on it, and the bytes it draws.
 //!
-//! There are six SLOTS. Slots 0 and 4 are the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
+//! There are seven SLOTS. Slots 0 and 4 are the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
 //! `kernel_ladder.wasm`), which scenes 3, 4 and 15 draw from; slot 4 is scene 4's second track.
 //! Slot 5 is the tier COPIES (`engine/kernel/SPEC_COPIES.md`, `kernel_copies.wasm`): the three
 //! copies of scene 14, each a thing and its mirror, and the read at the beat's two ends, in one
 //! module. Slots 1 to 3 are three instances of the base kernel's 3D walk on the cycled beat (tier
 //! S1P, `engine/kernel/SPEC_S1P.md`, `kernel.wasm`), kept on the bus for a scene that runs S1P itself.
+//! Slot 6 is the tier LANDSCAPE (`engine/kernel/SPEC_LANDSCAPE.md`, `kernel_landscape.wasm`): the
+//! carrier's gap over a face of the zone as the read's strength rises, scene 17.
 //!
 //! A scene does not compute its picture. It chooses which exports to call and when; the kernel
 //! writes the marks. Natively (the tests, `rungs_dump`) every call goes to the kernel's Rust
 //! referee (`holon_kernel_ref::ladder::Ladder` for slots 0 and 4, `holon_kernel_ref::kernel3::Kernel3`
-//! for slots 1 to 3, `holon_kernel_ref::copies::Copies` for slot 5, each compiled into this crate
+//! for slots 1 to 3, `holon_kernel_ref::copies::Copies` for slot 5,
+//! `holon_kernel_ref::landscape::Landscape` for slot 6, each compiled into this crate
 //! from its one source). On the page the same
 //! calls go to the real kernels:
 //!
@@ -36,10 +39,11 @@ use std::cell::RefCell;
 pub use crate::copies::Copies;
 pub use crate::kernel3::Kernel3;
 pub use crate::ladder::Ladder as Referee;
+pub use crate::landscape::Landscape;
 
 /// How many slots there are: the tier LADDER, the three base kernels, a second tier LADDER (scene
-/// 4's two tracks, light and matter, side by side), and the tier COPIES.
-pub const SLOTS: usize = 6;
+/// 4's two tracks, light and matter, side by side), the tier COPIES, and the tier LANDSCAPE.
+pub const SLOTS: usize = 7;
 
 /// The slot of the tier COPIES.
 pub const COPIES_SLOT: u32 = 5;
@@ -47,6 +51,14 @@ pub const COPIES_SLOT: u32 = 5;
 /// Slot `s` holds the tier COPIES.
 pub fn is_copies(slot: u32) -> bool {
     slot == COPIES_SLOT
+}
+
+/// The slot of the tier LANDSCAPE.
+pub const LANDSCAPE_SLOT: u32 = 6;
+
+/// Slot `s` holds the tier LANDSCAPE.
+pub fn is_landscape(slot: u32) -> bool {
+    slot == LANDSCAPE_SLOT
 }
 
 /// Slot `s` holds a tier LADDER (0 and 4), not a base kernel (1 to 3).
@@ -83,6 +95,12 @@ pub enum Call {
     CpSetRead(i32, f64),
     CpFrame(i32),
     CpBack(i32),
+    /// `ls_table()`, `ls_set_lambda(lam)`, `ls_frame()` (SPEC_LANDSCAPE section 9), which go to slot
+    /// 6; there `Marks`, `Style`, `Paint` and `StyleReset` are `ls_marks`, `ls_style`, `ls_paint`
+    /// and `ls_style_reset`.
+    LsTable,
+    LsSetLambda(f64),
+    LsFrame,
 }
 
 /// Words a call takes on the bus: its slot, its code, then up to eight arguments, each an `f64`
@@ -90,7 +108,7 @@ pub enum Call {
 pub const WORDS: usize = 10;
 
 impl Call {
-    /// The call as its code (1 to 20, in the order of [`Call`]) and its arguments.
+    /// The call as its code (1 to 23, in the order of [`Call`]) and its arguments.
     fn code_args(&self) -> (f64, Vec<f64>) {
         match *self {
             Call::WalkInit { hop, period, cls, n, order, start, a } => (1.0, vec![hop as f64, period as f64, cls as f64, n as f64, order as f64, start as f64, a]),
@@ -113,6 +131,9 @@ impl Call {
             Call::CpSetRead(c, u) => (18.0, vec![c as f64, u]),
             Call::CpFrame(k) => (19.0, vec![k as f64]),
             Call::CpBack(k) => (20.0, vec![k as f64]),
+            Call::LsTable => (21.0, vec![]),
+            Call::LsSetLambda(l) => (22.0, vec![l]),
+            Call::LsFrame => (23.0, vec![]),
         }
     }
 
@@ -154,6 +175,9 @@ impl Call {
             18 => Call::CpSetRead(i(1), a(2)),
             19 => Call::CpFrame(i(1)),
             20 => Call::CpBack(i(1)),
+            21 => Call::LsTable,
+            22 => Call::LsSetLambda(a(1)),
+            23 => Call::LsFrame,
             _ => return None,
         };
         let slot = w[0] as i64;
@@ -164,11 +188,12 @@ impl Call {
     }
 }
 
-/// A referee: the tier LADDER's, a base kernel's 3D walk, or the tier COPIES.
+/// A referee: the tier LADDER's, a base kernel's 3D walk, the tier COPIES, or the tier LANDSCAPE.
 pub enum Ref {
     Ladder(Box<Referee>),
     Walk3(Box<Kernel3>),
     Copies(Box<Copies>),
+    Landscape(Box<Landscape>),
 }
 
 impl Ref {
@@ -178,6 +203,8 @@ impl Ref {
             Ref::Ladder(Box::new(Referee::new()))
         } else if is_copies(slot) {
             Ref::Copies(Box::new(Copies::new()))
+        } else if is_landscape(slot) {
+            Ref::Landscape(Box::new(Landscape::new()))
         } else {
             Ref::Walk3(Box::new(Kernel3::new()))
         }
@@ -240,6 +267,18 @@ impl Ref {
                 Call::SetBudget(m) => k.cp_set_budget(m),
                 _ => {}
             },
+            Ref::Landscape(k) => match *c {
+                Call::LsTable => k.ls_table(),
+                Call::LsSetLambda(l) => k.ls_set_lambda(l),
+                Call::LsFrame => k.ls_frame(),
+                Call::Marks => {
+                    k.ls_marks();
+                }
+                Call::Style(s, v) => k.ls_style(s, v),
+                Call::Paint(s, rgba) => k.ls_paint(s, rgba as i32),
+                Call::StyleReset => k.ls_style_reset(),
+                _ => {}
+            },
         }
     }
 
@@ -249,24 +288,28 @@ impl Ref {
             Ref::Ladder(r) => r.marks_bytes(),
             Ref::Walk3(k) => k.marks_bytes(),
             Ref::Copies(k) => k.marks_bytes(),
+            Ref::Landscape(k) => k.marks_bytes(),
         }
     }
 
     /// The digest the kernel gives for the same state: `ld_digest` (marks then OUT),
-    /// `w3_marks_digest`, or `cp_digest` (marks, BLOCKS, LOG, OUT).
+    /// `w3_marks_digest`, `cp_digest` (marks, BLOCKS, LOG, OUT), or `ls_digest` (marks, then the
+    /// header's first 48 bytes).
     pub fn digest(&self) -> u64 {
         match self {
             Ref::Ladder(r) => r.ld_digest() as u64,
             Ref::Walk3(k) => k.marks_digest(),
             Ref::Copies(k) => k.cp_digest() as u64,
+            Ref::Landscape(k) => k.ls_digest() as u64,
         }
     }
 
     /// The cells digest the page hands back with the bytes: `w3_cells_digest` for a base kernel,
-    /// `cp_cells_digest(0, 0)` (copy 0's thing) for the tier COPIES, 0 for the tier LADDER.
+    /// `cp_cells_digest(0, 0)` (copy 0's thing) for the tier COPIES, 0 for the tiers LADDER and
+    /// LANDSCAPE.
     pub fn cells_digest(&self) -> u64 {
         match self {
-            Ref::Ladder(_) => 0,
+            Ref::Ladder(_) | Ref::Landscape(_) => 0,
             Ref::Walk3(k) => k.cells_digest(),
             Ref::Copies(k) => k.cp_cells_digest(0, 0) as u64,
         }
@@ -275,6 +318,13 @@ impl Ref {
     pub fn copies(&self) -> Option<&Copies> {
         match self {
             Ref::Copies(k) => Some(k),
+            _ => None,
+        }
+    }
+
+    pub fn landscape(&self) -> Option<&Landscape> {
+        match self {
+            Ref::Landscape(k) => Some(k),
             _ => None,
         }
     }
@@ -359,7 +409,7 @@ struct Bus {
 }
 
 thread_local! {
-    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
+    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
 }
 
 /// A new tick: the last tick's calls are dropped (`Ladder::advance` calls this first). The owners
@@ -432,7 +482,7 @@ pub fn reset() {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
         b.generation += 1;
-        b.attached = [None, None, None, None, None, None];
+        b.attached = [None, None, None, None, None, None, None];
     })
 }
 
@@ -546,6 +596,11 @@ impl Run {
     /// The tier COPIES' referee, for its reads (`cp_out`, `cp_t`, `cp_alike`, BLOCKS).
     pub fn copies(&self) -> Option<&Copies> {
         self.referee.as_ref().and_then(|r| r.copies())
+    }
+
+    /// The tier LANDSCAPE's referee, for its reads (`ls_hmin`, `ls_nodeg`, `ls_h`).
+    pub fn landscape(&self) -> Option<&Landscape> {
+        self.referee.as_ref().and_then(|r| r.landscape())
     }
 
     fn attached(&self) -> Option<Attached> {

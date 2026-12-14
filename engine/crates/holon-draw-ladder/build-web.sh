@@ -35,6 +35,13 @@ if [ -f "$workspace/kernel/kernel_copies.wasm" ]; then
 else
   rm -f "$out/kernel_copies.wasm"
 fi
+# the tier LANDSCAPE, the carrier's gap over a face of the zone for scene 17
+# (engine/kernel/build_landscape.sh builds it; made by the page only while that scene is in view)
+if [ -f "$workspace/kernel/kernel_landscape.wasm" ]; then
+  cp "$workspace/kernel/kernel_landscape.wasm" "$out/"
+else
+  rm -f "$out/kernel_landscape.wasm"
+fi
 # the base kernel (tier S1P), the bus's slots 1 to 3
 cp "$workspace/kernel/kernel.wasm" "$out/"
 # the adapter a host calls (window.HOLON_LADDER), beside the files it imports

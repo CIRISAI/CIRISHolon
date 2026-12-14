@@ -33,6 +33,12 @@ pub mod kernel3;
 #[path = "../../holon-kernel-ref/src/copies.rs"]
 #[allow(clippy::all, dead_code)]
 pub mod copies;
+/// The referee of the tier LANDSCAPE (`engine/kernel/SPEC_LANDSCAPE.md`), compiled here from its one
+/// source for scene 17, why light keeps one speed (`tier`, slot 6). It needs only `std` and
+/// `holon_draw`.
+#[path = "../../holon-kernel-ref/src/landscape.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod landscape;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};
@@ -119,7 +125,7 @@ pub trait Scene {
 
     // ---- the story of the frame (stage 1; `story.rs`) ----
 
-    /// The story scenes (1 to 16, `story::SCENES`) this rung tells; none for a rung that only
+    /// The story scenes (1 to 17, `story::SCENES`) this rung tells; none for a rung that only
     /// carries its count of cells and frames.
     fn story(&self) -> &'static [u8] {
         &[]
@@ -436,19 +442,32 @@ impl Ladder {
     /// their marks, a timeline): each rung's weight and its [`Overlay`]. A host draws them over
     /// the passes, through its text provider.
     #[allow(clippy::too_many_arguments)]
+    /// Of the rungs visible at `z`, keep those with no cut between them and the rung whose span
+    /// holds `z` (two rungs that meet at a cut never fade into each other, and a narrow rung's
+    /// view takes neither neighbour across its cuts); a rung left alone is at full weight.
+    fn keep_uncut(&self, live: &mut Vec<(usize, f64)>, z: f64) {
+        if live.len() < 2 {
+            return;
+        }
+        let Some(h) = live.iter().find(|(i, _)| self.rungs[*i].z_lo <= z && z < self.rungs[*i].z_hi).map(|x| x.0) else { return };
+        let cut_below = |k: usize| self.cuts.iter().any(|&c| (c - self.rungs[k].z_lo).abs() < 1e-12);
+        live.retain(|(i, _)| {
+            let (a, b) = if *i < h { (*i + 1, h) } else { (h + 1, *i) };
+            !(a..=b).any(cut_below)
+        });
+        if live.len() == 1 {
+            live[0].1 = 1.0;
+        }
+    }
+
     pub fn overlays(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<(f64, Overlay)> {
         let host = self.host_share(z);
         if host >= 1.0 {
             return Vec::new();
         }
         let mut live: Vec<(usize, f64)> = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).collect();
-        // at a cut, as in the passes: only the rung whose span holds z writes on the picture
-        if live.len() == 2 && self.cuts.iter().any(|&c| (c - self.rungs[live[1].0].z_lo).abs() < 1e-12) {
-            live.retain(|(i, _)| self.rungs[*i].z_lo <= z && z < self.rungs[*i].z_hi);
-            for l in live.iter_mut() {
-                l.1 = 1.0;
-            }
-        }
+        // at a cut, as in the passes: only the rungs on z's side of every cut write on the picture
+        self.keep_uncut(&mut live, z);
         let total: f64 = live.iter().map(|x| x.1).sum::<f64>().max(1e-12);
         live.into_iter()
             .map(|(i, w)| ((1.0 - host) * w / total, self.scenes[i].overlay(z, &self.seen(i, z, yaw, pitch, width, height, dpr).1)))
@@ -465,13 +484,9 @@ impl Ladder {
             return out;
         }
         let mut live: Vec<(usize, f64)> = visible(&self.rungs, z).into_iter().filter(|(i, _)| self.rungs[*i].z_hi > self.rungs[*i].z_lo).collect();
-        // at a cut, no fade: only the rung whose span holds z is drawn, at full weight
-        if live.len() == 2 && self.cuts.iter().any(|&c| (c - self.rungs[live[1].0].z_lo).abs() < 1e-12) {
-            live.retain(|(i, _)| self.rungs[*i].z_lo <= z && z < self.rungs[*i].z_hi);
-            for l in live.iter_mut() {
-                l.1 = 1.0;
-            }
-        }
+        // at a cut, no fade: a rung across a cut from the one whose span holds z is not drawn; the
+        // one left alone is drawn at full weight
+        self.keep_uncut(&mut live, z);
         let total: f64 = live.iter().map(|x| x.1).sum::<f64>().max(1e-12);
         for (i, w) in live {
             // the ladder's share is (1 - host), split between its visible rungs

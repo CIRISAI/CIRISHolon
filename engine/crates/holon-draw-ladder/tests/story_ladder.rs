@@ -115,10 +115,10 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         seen.push(n);
     }
     // the order told: one cell (1), the first frame (13), the first frame's shake (16), the gap (2), what a read does (3), what
-    // mass is (4), three copies (14), one read shared (15), something not nothing (5), the
+    // mass is (4), why light keeps one speed (17), three copies (14), one read shared (15), something not nothing (5), the
     // three-phase beat (6), atoms and molecules (9), the tiers between (10), the record (11), the
     // smallest and the biggest (12)
-    assert_eq!(seen, [1, 13, 16, 2, 3, 4, 14, 15, 5, 6, 9, 10, 11, 12]);
+    assert_eq!(seen, [1, 13, 16, 2, 3, 4, 17, 14, 15, 5, 6, 9, 10, 11, 12]);
     // and the zoom's order is the order told: each scene's home lies above the last one's
     let homes: Vec<f64> = (0..l.story_len()).map(|i| l.story_home(i).1).collect();
     assert!(homes.windows(2).all(|w| w[0] < w[1]), "homes out of the told order: {homes:?}");

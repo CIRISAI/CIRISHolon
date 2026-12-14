@@ -29,11 +29,12 @@
 | `ladder.solar_system` | the solar system | simulated; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d26195bdf8676198…` |
 | `ladder.something_not_nothing` | matter and antimatter | simulated | rung | computed | ladder.one_read_shared (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `47b919e895f63c4c…` |
 | `ladder.the_first_frame` | the first frame | simulated | rung | computed | ladder.one_cell (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `04177380e443aec2…` |
-| `ladder.three_copies` | three copies | simulated | rung | computed | ladder.what_mass_is (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `0414cb9cb6290c90…` |
+| `ladder.three_copies` | three copies | simulated | rung | computed | ladder.why_light_keeps_one_speed (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `2cea84c8d57c6371…` |
 | `ladder.three_phase_beat` | the three phase beat | simulated | rung | computed | ladder.something_not_nothing (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `2a037f89ae422e89…` |
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
 | `ladder.what_a_read_does` | what a read does | simulated | rung | computed | ladder.counted_gap (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `df76b3a30c56a1f3…` |
-| `ladder.what_mass_is` | what mass is | simulated | rung | computed | ladder.what_a_read_does (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `5a8c2485a4cc40b8…` |
+| `ladder.what_mass_is` | what mass is | simulated | rung | computed | ladder.what_a_read_does (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `698e7409f0847893…` |
+| `ladder.why_light_keeps_one_speed` | why light keeps one speed | simulated | rung | computed | ladder.what_mass_is (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `be0cc483106ff3d6…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |
@@ -80,7 +81,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-75 declarations: 6 catalogue, 4 declared, 1 illustration, 19 measured, 44 simulated, 1 wager, and 1 statements that are not declarations of a holon (cuts and stakes).
+76 declarations: 6 catalogue, 4 declared, 1 illustration, 19 measured, 45 simulated, 1 wager, and 1 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -118,6 +119,7 @@
 | `ladder.water` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.what_a_read_does` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.what_mass_is` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
+| `ladder.why_light_keeps_one_speed` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `sectors.hbond_network` | bond_counts/momentum_law_50fs | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | momentum_law_50fs | none | single |
 | `sectors.hbond_network` | bond_counts/own_block | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | own_block | none | single |
 | `sectors.hbond_network` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | momentum_law_50fs, own_block | not_stated | not_measured |

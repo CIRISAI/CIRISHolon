@@ -975,3 +975,46 @@ pub fn beat_started_at(f: usize) -> Vec<Sub> {
     }
     v
 }
+
+// ---- the read on every frame (draft stake HAND-7): the carrier and its turn ------------------------------------------------
+
+/// The read on every frame: `W = W_c W_b W_a` in matrix order over `beat_list()`'s frame blocks `a, b, c` (block 2 acts
+/// first), each `W_f = E_f diag(F_f, F_f^dagger) E_f`, `E_f = mix(m_f / 2)`, `m_f = lambda G_f / 3` with `G_f` the frame's
+/// own five hops' turns (`sum_f G_f = G`, `ReadLeak.beat_leak`).
+pub fn per_frame_w(lam: f64, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let bl = frame_blocks(&list);
+    let mut w = M4::id();
+    for &(s0, e0) in &bl {
+        let fr = walk_matrix(&list[s0..e0], k);
+        let gf: f64 = list[s0..e0].iter().map(|s| 1.0 - (2.0 * s.alpha * k[s.axis]).cos()).sum();
+        let mf = lam / 3.0 * gf;
+        let e = f_val(mf);
+        let mut d = M4::ZERO;
+        for i in 0..2 {
+            for j in 0..2 {
+                d.m[i][j] = fr.m[i][j];
+                d.m[2 + i][2 + j] = fr.adj().m[i][j];
+            }
+        }
+        w = w.mul(&e.mul(&d).mul(&e));
+    }
+    w
+}
+
+/// One frame of [`per_frame_w`], block `b` of `beat_list()` (0 acts last in time).
+pub fn per_frame_factor(lam: f64, b: usize, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let (s0, e0) = frame_blocks(&list)[b];
+    let fr = walk_matrix(&list[s0..e0], k);
+    let gf: f64 = list[s0..e0].iter().map(|s| 1.0 - (2.0 * s.alpha * k[s.axis]).cos()).sum();
+    let e = f_val(lam / 3.0 * gf);
+    let mut d = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            d.m[i][j] = fr.m[i][j];
+            d.m[2 + i][2 + j] = fr.adj().m[i][j];
+        }
+    }
+    e.mul(&d).mul(&e)
+}

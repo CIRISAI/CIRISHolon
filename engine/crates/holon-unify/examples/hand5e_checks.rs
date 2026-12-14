@@ -3,7 +3,7 @@
 //! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
-use holon_unify::hand5e::{beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::hand5e::{per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
 use holon_unify::lorentz::{C, M2};
 use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
@@ -528,6 +528,50 @@ fn cyc() -> bool {
     ok
 }
 
+/// Draft HAND-7: the read on every frame. With the axes turned one place the carrier is the same carrier conjugated by one
+/// frame. Every candidate form is tried and its worst residual printed (the one that holds is the identity).
+fn turn7() {
+    let pts = read_pts("points_gw8.txt");
+    let r2 = {
+        let mut r = M2::id().sc(C::new(0.5, 0.0));
+        for a in 0..3 {
+            r = r.add(M2::sigma(a).sc(C::new(0.0, -0.5)));
+        }
+        r
+    };
+    let mut r4 = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r4.m[i][j] = r2.m[i][j];
+            r4.m[2 + i][2 + j] = r2.m[i][j];
+        }
+    }
+    let r4d = r4.adj();
+    let t = |k: [f64; 3]| [k[1], k[2], k[0]];
+    let ti = |k: [f64; 3]| [k[2], k[0], k[1]];
+    for lam in [1.0, 0.5] {
+        let mut worst = [0.0f64; 8];
+        let names = ["R W(Tk) R+ = W2 W W2^-1", "R W(Tk) R+ = W2^-1 W W2", "R W(Tk) R+ = W0 W W0^-1", "R W(Tk) R+ = W0^-1 W W0",
+            "R+ W(T^-1 k) R = W2 W W2^-1", "R+ W(T^-1 k) R = W2^-1 W W2", "R+ W(T^-1 k) R = W0 W W0^-1", "R+ W(T^-1 k) R = W0^-1 W W0"];
+        for v in pts.iter() {
+            let k = [v[0], v[1], v[2]];
+            let w = per_frame_w(lam, k);
+            let w2 = per_frame_factor(lam, 2, k);
+            let w0 = per_frame_factor(lam, 0, k);
+            let lhs1 = r4.mul(&per_frame_w(lam, t(k))).mul(&r4d);
+            let lhs2 = r4d.mul(&per_frame_w(lam, ti(k))).mul(&r4);
+            let c = [w2.mul(&w).mul(&w2.adj()), w2.adj().mul(&w).mul(&w2), w0.mul(&w).mul(&w0.adj()), w0.adj().mul(&w).mul(&w0)];
+            for i in 0..4 {
+                worst[i] = worst[i].max(lhs1.sub(&c[i]).maxnorm());
+                worst[4 + i] = worst[4 + i].max(lhs2.sub(&c[i]).maxnorm());
+            }
+        }
+        for i in 0..8 {
+            println!("  HAND-7 turn, lambda = {}: {}: worst {:.3e} at 1000 points", lam, names[i], worst[i]);
+        }
+    }
+}
+
 fn main() {
     let what = std::env::args().nth(1).unwrap_or_else(|| "all".into());
     let mut ok = true;
@@ -545,6 +589,9 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "turn7" {
+        turn7();
     }
     if what == "cyc" {
         ok &= cyc();

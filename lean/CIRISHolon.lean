@@ -51,6 +51,7 @@ import CIRISHolon.StrongCP
 import CIRISHolon.Ripples
 import CIRISHolon.RipplesTilt
 import CIRISHolon.RipplesGroup
+import CIRISHolon.RipplesSize
 import CIRISHolon.ReadEdges
 import CIRISHolon.Antiparticle
 import CIRISHolon.HeldPatterns

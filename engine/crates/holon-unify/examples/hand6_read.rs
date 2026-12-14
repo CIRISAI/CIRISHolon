@@ -4,9 +4,9 @@
 //! P-Z9), and the outcome. Lines: `E[3 f + x]` the coefficient of `q^2` of field `f` (0 the scalar, `a + 1` the link `A_a`) along
 //! `e_x`, `E[12 + f]` the field's `q = 0` integrand; each `(2 pi)^-3` of its integral.
 //!
-//!   read <main> <N'> <N''> <ball 3/4> <step-halved>  [--plant-zero-consts] [--plant-p6] [--plant-p9] [--delta-f x --e-f x]
+//!   read <main> <N'> <N''> <ball 3/4> <step-halved>  [--plant-zero-consts] [--plant-p6] [--plant-p9] [--plant-z5c] [--delta-f x --e-f x]
 //!   gz7 <forward> <reversed>
-//!   gz5 <file>        the massless clauses on one file (P-Z5a's expected |m0| on N = 64, P-Z5b)
+//!   gz5 <file> [<ball file>] [--plant-z5c]   the massless clauses (P-Z5b, P-Z5c of HAND6_AMEND2)
 use std::collections::HashMap;
 use std::f64::consts::PI;
 
@@ -67,6 +67,13 @@ fn gz5(e: &[f64; NL]) -> bool {
     ok_m && ok_s
 }
 
+/// P-Z5c (HAND6_AMEND2): the ball's part of each link's `q = 0` line times `1 + 0.1`; prints the planted shift of `m0_a`.
+fn plant_z5c(e: &mut [f64; NL], ball: &[f64; NL]) {
+    for x in 0..3 { e[13 + x] += 0.1 * ball[13 + x]; }
+    println!("P-Z5c: m0_a moved by {:.4e} {:.4e} {:.4e} (0.1 x the ball's part / 6), against 10 b / 30 = {:.2e}",
+        0.1 * ball[13] / 6.0, 0.1 * ball[14] / 6.0, 0.1 * ball[15] / 6.0, 10.0 * B / 30.0);
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let has = |s: &str| a.iter().any(|x| x == s);
@@ -80,9 +87,20 @@ fn main() {
             ok
         }
         "gz5" => {
+            // gz5 <file> [<ball file>]: with a second file, the exterior of the first and the ball of the second
             let f = Line::load(&a[1]);
-            println!("file: plants {} N {} nr {}", f.get("plants"), f.get("N"), f.get("nr"));
-            gz5(&f.e())
+            let mut e = f.e();
+            let mut ball = f.ball();
+            if a.len() > 2 && !a[2].starts_with("--") {
+                let g = Line::load(&a[2]);
+                ball = g.ball();
+                e = add(&f.ext(), &ball);
+                println!("file: plants {} N {} (exterior) with the ball of nr {} nc {} np {}", f.get("plants"), f.get("N"), g.get("nr"), g.get("nc"), g.get("np"));
+            } else {
+                println!("file: plants {} N {} nr {}", f.get("plants"), f.get("N"), f.get("nr"));
+            }
+            if has("--plant-z5c") { plant_z5c(&mut e, &ball); }
+            gz5(&e)
         }
         "read" => {
             let (m, np, npp, b34, half) = (Line::load(&a[1]), Line::load(&a[2]), Line::load(&a[3]), Line::load(&a[4]), Line::load(&a[5]));
@@ -90,7 +108,8 @@ fn main() {
             for (nm, f) in [("N'", &np), ("N''", &npp), ("ball 3/4", &b34), ("step-halved", &half)] {
                 if f.get("lam") != lam { panic!("{nm} is at lam {} against the read's {lam}", f.get("lam")); }
             }
-            let e = m.e();
+            let mut e = m.e();
+            if has("--plant-z5c") { plant_z5c(&mut e, &m.ball()); }
             let co = if has("--plant-zero-consts") { 0.0 } else { c_o() };
             let cl = if has("--plant-zero-consts") { 0.0 } else { c_long() };
             println!("HAND-6 read at lam = {lam}: N = {} nr = {} nc = {} np = {}; points {} + {}, kernel calls {}", m.get("N"), m.get("nr"), m.get("nc"), m.get("np"), m.get("points_ext"), m.get("points_ball"), m.get("kcalls"));

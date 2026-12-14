@@ -1,6 +1,6 @@
 # DL2-WASH-1: the `Delta L = 2` washout in the two-sector walk, with the lighter heavy states on the orthogonal direction
 
-Campaign 121, with 117. **REVISED after one adversarial review and a review of the revision's additions, not frozen.** The
+Campaign 121, with 117. **FROZEN 2026-12-13 by the lead, after one adversarial review and a review of the revision's additions (the revision is `3198dc72`).** The
 draft as reviewed is `09b6041a`; the review is `dl2_wash1_prefreeze/REVIEW.md` (B 1, M 7, S 9, N 5; verdict "restate the
 read"), applied at `553093b2`; the additions review is `dl2_wash1_prefreeze/REVIEW_ADDITIONS.md` (B 0, M 6, S 4, N 7), applied
 here with the research lead's ruling on `K = 64.2`. The lead's rulings, every finding of both accepted, are written item by item

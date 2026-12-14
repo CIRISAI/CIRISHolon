@@ -1,0 +1,14 @@
+join: logs/canon1_L15.txt:6: is not sorted: C14.tab 8f0466f29a6e8539cf8bc1dc356ca7d35cc1f0316cfd8ff49c1d23b54925f500
+join: logs/canon2_L15.txt:5: is not sorted: C14.tab 8f0466f29a6e8539cf8bc1dc356ca7d35cc1f0316cfd8ff49c1d23b54925f500
+join: input is not in sorted order
+join: logs/canon1_L21.txt:6: is not sorted: C14.tab 7e227a23e86857bb483728b08d0a054c39193f4e498e4b53644674887bd2d129
+join: logs/canon2_L21.txt:5: is not sorted: C14.tab 7e227a23e86857bb483728b08d0a054c39193f4e498e4b53644674887bd2d129
+join: input is not in sorted order
+join: logs/canon1_L27.txt:6: is not sorted: C14.tab d518c0b22bf07c2739483d7335b667d74979077be5285fdc5aa2a3636ff16680
+join: logs/canon2_L27.txt:5: is not sorted: C14.tab d518c0b22bf07c2739483d7335b667d74979077be5285fdc5aa2a3636ff16680
+join: input is not in sorted order
+second read box 15: 12 of 12 tables equal on their canonical digests
+second read box 21: 12 of 12 tables equal on their canonical digests
+second read box 27: 12 of 12 tables equal on their canonical digests
+DONE second
+EXIT 0

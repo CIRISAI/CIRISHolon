@@ -1,0 +1,13 @@
+G-TURN box 15 C0x34: 432 of 432 requests carry the turn 1.3671875e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C0: 432 of 432 requests carry the turn 1.3671875e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C0x14: 432 of 432 requests carry the turn 1.3671875e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C34: 432 of 432 requests carry the turn 2.7343750e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C1: 432 of 432 requests carry the turn 2.7343750e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C14: 432 of 432 requests carry the turn 2.7343750e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C2x34: 432 of 432 requests carry the turn 5.4687500e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C2: 432 of 432 requests carry the turn 5.4687500e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 C2x14: 432 of 432 requests carry the turn 5.4687500e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 15 Z34: 432 of 432 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 15 Z12: 432 of 432 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 15 Z14: 432 of 432 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 15 GREEN: 0 of 5184 differ

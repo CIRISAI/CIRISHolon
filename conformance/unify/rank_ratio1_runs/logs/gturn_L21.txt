@@ -1,0 +1,14 @@
+G-TURN box 21 C0x34: 648 of 648 requests carry the turn 9.7656250e-4 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C0: 648 of 648 requests carry the turn 9.7656250e-4 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C0x14: 648 of 648 requests carry the turn 9.7656250e-4 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C34: 648 of 648 requests carry the turn 1.9531250e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C1: 648 of 648 requests carry the turn 1.9531250e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C14: 648 of 648 requests carry the turn 1.9531250e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C2x34: 648 of 648 requests carry the turn 3.9062500e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C2: 648 of 648 requests carry the turn 3.9062500e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 21 C2x14: 648 of 648 requests carry the turn 3.9062500e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 21 Z34: 648 of 648 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 21 Z12: 648 of 648 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 21 Z14: 648 of 648 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+P-TURN (all 3 directions turned): G-TURN fails 648 of 648: CONVICTED
+G-TURN box 21 GREEN: 0 of 7776 differ; P-TURN CONVICTED

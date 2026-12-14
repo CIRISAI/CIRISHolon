@@ -1,0 +1,4 @@
+G-EVEN box 27, turn 7.5954861e-4: the 2 pairs' levels the same within 9.592e-14 and E_1 - E_0 over 9.592e-12 at 108 of 108 modes (largest difference 1.216e-14; smallest split 8.830e-7; median angle between u_1 and u_-1 1.0689e-2 rad, eps L = 0.020508)
+G-EVEN box 27, turn 1.5190972e-3: the 2 pairs' levels the same within 9.592e-14 and E_1 - E_0 over 9.592e-12 at 108 of 108 modes (largest difference 1.210e-14; smallest split 3.533e-6; median angle between u_1 and u_-1 2.1378e-2 rad, eps L = 0.041016)
+G-EVEN box 27, turn 3.0381944e-3: the 2 pairs' levels the same within 9.592e-14 and E_1 - E_0 over 9.592e-12 at 108 of 108 modes (largest difference 1.227e-14; smallest split 1.415e-5; median angle between u_1 and u_-1 4.2753e-2 rad, eps L = 0.082031)
+G-EVEN box 27 GREEN

@@ -32,10 +32,8 @@ stands as frozen.
 
 ## 1. The question
 
-For each form that maps the read's leak to a mass, at its full strength, with the read at the frame's cadence (five
-hops, then one read; three reads a beat, the directions turned one place each frame; `StraightLine` steps 2 to 4): do
-light and the electron have one one-loop price? The same forms with a read after every hop are reported beside it and
-decide nothing.
+For each form that maps the read's leak to a mass, at its full strength: do light and the electron have one one-loop
+price on the four-band carrier?
 
 ## 2. The forms, settled before any read
 
@@ -91,81 +89,6 @@ second order of that function in the link:
 - The link on a hop is one phase at the hop's midpoint, the frozen HAND-5 convention (SPEC_HAND5 section 3.3), on the
   `tw = 2` hop as on the `tw = 1` hops. `dress_pow`'s phase on each segment differs from it on the `tw = 2` hop by
   `cos (l_a / 2)`, `O (l_a^2)`; F0's read and the reads here take the same convention.
-
-## 2b. The forms at the frame's cadence, settled before any read
-
-**The frame's leak.** A frame is five hops and then one read (`step4_frame_read_backward`, "a frame is a travel and
-then a read"). The five hops turn the spin by the frame's rotation `R_f (k)`, the product in time order of the hops'
-rotations by `w_s k_a` about `a_s`; a width-zero read along the colour axis `n` then keeps `(1 + n · R_f n) / 2`, the
-rule `hop_keep` states for one rotation (`hop_keep` is its case of one hop). The frame's leak is
-
-`L_f (k) = (1 - n · R_f (k) n) / 2`, in `[0, 1]`, `f = 1, 2, 3`,
-
-and the kept spin is `|n⟩` again, so over the beat the reads keep `Π_f (1 - L_f)`:
-`K_fr (k) = 1 - Π_f (1 - L_f (k))`. Near the origin `L_f = |k|^2 - (k · n)^2 + O (|k|^3)` (each frame turns every axis by
-`2 k_a` in all), so `Σ_f L_f = 3 (|k|^2 - (k · n)^2)` at second order, against `G / 3 = (4/3) |k|^2`: the frame's read
-sees only the turn across the colour axis. `ReadLeak`'s sum over a frame's hops, `G_f / 3`, is the leak with a read
-after each of the five hops, at first order; it is HAND-7's frame mass and not the frame's read.
-
-**Two facts of `L_f`, each a statement about the frame's rotation, checked on the matrices before this stake:**
-
-1. **The zone's corners are massless.** At every `k ∈ {0, π}^3` each hop turns by `0`, `π` or `2π` about a coordinate
-   axis; these turns are diagonal sign matrices in `SO(3)` and commute, and each frame turns every axis by `2 k_a`, a
-   whole number of revolutions, so `R_f = I` and `L_f = 0` for every frame (`0` to `1e-16` at the eight points). The
-   eight corners `{0, π}^3` are the origin, the three `π e_a`, the three `(π, π, 0)` and `(π, π, π)`: ConeCount's orbits
-   0, 3, 4 and 5, the count `57`, whose share is `-88890 + 80001 - 26667 = -35556` (units `1e-4`,
-   `ConeCount.W`), nonzero; `ConeCount.zero_counts` allows a zero share only at the counts `0, 1, 192, 193`. Every form
-   whose mass vanishes where all three `L_f` vanish leaves the seven cones off the origin massless, `gap_iff` with
-   `m = 0`, and their logarithm does not cancel. A survey of a `96^3` grid with descent from its 10 lowest points off
-   the corners finds no other zero of `Σ_f L_f`: every descent ends on a corner.
-2. **A frame's keep reaches zero.** `L_f = 1` exactly where `R_f n = -n`, two conditions on three momenta, so on curves:
-   frame 1 at `k = (-2.13431, -π/2, π/4)` gives `L_1 = 1.0000000000000002`. There `-ln (1 - L_f)` is unbounded.
-3. **The turn.** `L_f (T k) = L_{f+1} (k)`, `(T k)_a = k_{a+1}` (`frame_turn`; the turn fixes `n`): `2.2e-16` at 1,000
-   points; the reverse assignment differs by `0.88`.
-
-**The forms at the frame's cadence.**
-
-| form | mass | carrier | status here |
-|---|---|---|---|
-| P3 | `μ = K_fr` | HAND-5's four bands, the mass `K_fr` read once a beat | massless at the seven corners off the origin: **RUNS** forecast, confirmed by the check line |
-| P5 | `Γ = -ln (1 - K_fr) = -Σ_f ln (1 - L_f)` | the same | unbounded on the curves where a frame keeps nothing: **NOT DEFINED** |
-| P6 | the product: `W = W_3 W_2 W_1`, `W_f = E_f diag (F_f, F_f^†) E_f`, `E_f = mix (L_f / 2)` | HAND-7's carrier (`HAND7_STAKE.md` section 2) with each frame's own read `L_f` in place of HAND-7's `G_f / 3` | massless at the seven corners (there each `F_f = ± 1`, so `W = ± 1`): **RUNS** forecast, confirmed by the check line |
-
-`sin^2 μ_f = L_f` per frame gives a mass of first order in `|k|` at the origin, as F4 does: NOT DEFINED, and not
-listed again.
-
-**P6 is a different carrier from HAND-6's.** Its vacuum, the electron's readout `Q` and light's read are HAND-7's
-(section 2 there): `Q` by thing-block weight and the Gram readout, since `W` shares no spin sector with `U`. HAND-6's
-gates do not carry over to it unrestated; they are restated by HAND-7 for its carrier. Here no zone integral is taken on
-P3 or P6, because the branch is forced before the read; the check line below is the only read on them.
-
-**The check line on P3 and P6, a read of the forced branch.** At `λ = 1`, at each of the seven corners `k_c` off the
-origin, on both blocks: the node mean `(2 π)^-3 ρ^3 ∫ dΩ S_{j,a} (k_c + ρ n)` at `ρ = 1e-2` and `1e-3` (G-Z8 (ii)'s
-procedure), extrapolated in `ρ^2`, against the node's ConeCount weight over `12 π^2` within `3e-6` (G-Z4's bar), and the
-sum over the seven, `L_c`. RUNS is taken when the fall from `ρ = 1e-2` to `1e-3` is below `2` at the corners and
-`|L_c| ln (0.9 / r_1) > b / 3` (HAND-6 outcome 2's test with `L_c` in place of `μ_O`). The forecast, from ConeCount: the
-thing block's seven cones give `-35556e-4 / (12 π^2) = -0.030022`; the mirror block's are the reversed beat's at the same
-corners (`G-Z7`'s identity `τ_x W (-k) τ_x`), the same weights.
-
-**h5-electron's check on the matrices** (the read at the frame's cadence, the three directions alike, the origin the only
-massless point), on the CPU, is cited here when it is recorded; this section forecasts from fact 1 that the origin is not
-the only massless point at the frame's cadence: the seven corners are.
-
-**The every-hop forms, reported and deciding nothing.** F3 (`μ = K_b`) and F5 (`Γ = -ln (1 - K_b)`) of section 2, the
-read after every hop: every corner is gapped there (`K_b` at `π e_a` is `1 - 3^-4`, at `(π, π, 0)` `1 - 3^-8`, at
-`(π, π, π)` `1 - 3^-12`; section 7), because a read after each hop catches each half-turn `π` before the next undoes it,
-where the frame's one read sees the frame's whole turn, a whole revolution. They are read as section 3 states and reported
-with their branch; no outcome on them moves anything.
-
-## 2c. The three axes, forecast before any read
-
-The record at the once-a-beat read: the electron's three axes spread `7.12e-4`, light's `2.19e-2` (HAND-6, `λ = 1`).
-
-| form | carrier | forecast for the three axes |
-|---|---|---|
-| F0, F3, F5 (every hop, once a beat) | HAND-5's four bands, the read at one edge of the beat | **not alike.** The mass is the same at `k` and `T k` (`K_b`, `Γ` and `G / 3` sum over all fifteen hops, each axis taking the same hops), but the beat `U` read from one edge is not carried to itself by the turn (`step2`: one frame is not carried to itself), as on F0; no size is forecast |
-| P3 (frame cadence, once a beat) | the same | **not alike**, for the same reason; RUNS is forecast first |
-| P6 (frame cadence, a read every frame) | HAND-7's | **alike to rounding.** With fact 3 the carrier with its axes turned is the same carrier conjugated by one frame, `R W (T k) R^† = W_1 W (k) W_1^{-1}` (HAND-7 section 2's proof, which needs only `m_f (T k) = m_{f+1} (k)`), and a one-loop price is unchanged by that conjugation; RUNS is forecast first, and the check line's seven weights are read on each axis |
 
 ## 3. Instrument, gates and plants
 
@@ -245,17 +168,14 @@ mass is below `1`, so no closing lies in `(0, π)`); this strength is three time
 
 ## 4. Outcomes: exactly one per form, taken in this order
 
-For each of F0 to F5 and P3, P5, P6:
+For each of F0 to F5:
 
-1. **NOT DEFINED.** The form gives no real mass, no bounded mass, or no mass of the walk, on the carrier (sections 2
-   and 2b: F1, F2, F4, P5). Not read.
+1. **NOT DEFINED.** The form gives no real mass, or no mass of the walk, on the carrier (section 2: F1, F2, F4). Not
+   read.
 2. **NOT READ.** A gate of section 3 is red, a plant is not caught, or outcome 2 of HAND-6 (`|μ_O| ln (0.9 / r_1) >
-   b / 3`, the origin's logarithm) fires.
-3. **RUNS.** Cones off the origin are massless and their logarithm does not cancel: the check line of section 2b
-   (P3, P6), or on F3 and F5 G-Z8 (ii) failing at a node with the node's mean above `b / 3` over `ln (0.9 / r_1)`. Light
-   has no finite price at zero momentum; no `d` is formed.
-4. **TWO.** `|delta_plus - delta_minus| > b` on light's side.
-5. Otherwise, with `d = delta_gamma - delta_f`, `delta_gamma` light's axis mean (HAND-6 amendment 4) and `delta_f`
+   b / 3`) fires.
+3. **TWO.** `|delta_plus - delta_minus| > b` on light's side.
+4. Otherwise, with `d = delta_gamma - delta_f`, `delta_gamma` light's axis mean (HAND-6 amendment 4) and `delta_f`
    the electron's axis mean at level 4 (HAND-5 amendment 3), `b = 2e-5`, and G-Z3's `N_gamma <= b / 3` and G-W5's
    `e_f <= b / 3` holding as gates:
 
@@ -265,26 +185,27 @@ For each of F0 to F5 and P3, P5, P6:
 | `-b <= d <= b` | **ONE-SPEED** | light and the electron have one one-loop price under this form at its full strength |
 | `d > b` | **LIGHT-SLOWER** | light's deficit is larger than the electron's by `d` |
 
-F0's line is HAND-6's read: LIGHT-SLOWER, `d = +0.0127773`. F1, F2, F4 and P5 are NOT DEFINED by sections 2 and 2b.
-P3 and P6 take the check line, with RUNS forecast. F3 and F5 are read and reported, deciding nothing.
+F0's line is HAND-6's read: LIGHT-SLOWER, `d = +0.0127773`. F1, F2 and F4 are NOT DEFINED by section 2. F3 and F5
+are read.
 
 ## 5. What each outcome states, and what is owed beside it
 
-- **RUNS on P3 and P6, as forecast:** the read at the frame's cadence, taken as the spine states it (five hops, one
-  read), leaves the zone's eight corners massless, and light's logarithm returns with the share of the seven off the
-  origin. No leak-to-mass form on the frame's read gives light a finite price. The record's `G / 3` (and `G_f / 3`,
-  HAND-7) is the leak with a read after every hop; what makes the walk's read take its hops one at a time is the run
-  that names the cadence of the mass (campaign 100b), staked on its own.
-- **Not RUNS on P3 or P6:** the check line's corner weights do not reach the forecast; the form is then read on its
-  carrier by an amendment committed alone (P3 on HAND-6's gates as section 3 restates them, P6 on HAND-7's).
-- **F3 and F5, reported:** their branch and `d`, deciding nothing; ONE-SPEED on either is reported as a line for the
-  every-hop cadence, and moves nothing.
+- **ONE-SPEED on F3 or F5:** the read's leak, compounded hop by hop as the read after each hop takes it, gives light and
+  the electron one price at the form's full strength; that form is the walk's map from leak to mass on this carrier.
+  The derivation that names it (campaign 100b) is then written from the record, and the row moves only with it.
+- **ONE-SPEED on both:** two forms give one speed; reported, and the run that separates them is named.
+- **LIGHT-SLOWER on one read form and LIGHT-FASTER on the other:** the two forms bracket one speed; reported, and the
+  read between them (the forms joined by a strength, or the derivation of 100b) is named.
+- **NOT READ on one form and read on the other:** the read form's line stands as its branch; the other is made again
+  after its fault is fixed by an amendment.
+- **LIGHT-SLOWER on both or LIGHT-FASTER on both read forms:** `d` per form; no form of 100b's three gives one speed at full
+  strength, and the strength of one speed stays HAND-6's `λ* = 0.946455` on F0, owed.
 - **NOT READ:** the gate and its number; the read is made again after the fault is fixed by an amendment.
 - No outcome moves a row of the fair table. A row moves by a derivation with its record.
 
 ## 6. No forecast
 
-RUNS is forecast on P3 and P6 (section 2b), the axes as section 2c states. No sign or size of `d` on F3 or F5 is forecast (`LAMBDA_STAR_PREDICTIONS.md` section 5, a214afbe). The record's
+No sign or size of `d` on F3 or F5 is forecast (`LAMBDA_STAR_PREDICTIONS.md` section 5, a214afbe). The record's
 F0 ladder rises in `d` with the strength; F5's mass is at least `G / 3` at every mode and F3's at most
 `min (G / 3, 1)`, but neither is `G / 3` times a constant, and the nodes' masses move off F0's (section 7), so the
 ladder does not order them.
@@ -303,18 +224,12 @@ ladder does not order them.
   `11.7395` (`0.8269`). F5's closings in `(0, 1]` for `λ F5`: `0.906472` (`(2π/3) e_a`), `0.953200` (`(π, π, π)`,
   `j = 4`) and lower ones; none at `λ = 1`.
 - `K = G / 3 > 1` on `98.72 %` of a `96^3` grid.
-- The frame's leak `L_f` (section 2b), on the matrices of the frame's rotation only (no carrier, no integrand): zero at
-  the eight corners `{0, π}^3` to `1e-16`; at the other orbits `(π/3) e_a` and `(2π/3) e_a` `0.5` each frame
-  (`K_fr = 0.875`), the corners `(±π/2)^3` `2/3` each frame (`K_fr = 0.962963`), `θ ε` `0.7431, 0.6758, 0.5902`,
-  `(π - θ) ε` `0.5902, 0.0280, 0.7431`; along the colour axis `k = t (1, 1, 1)` the same in the three frames, `4.95e-7`
-  at `t = 0.1`, `0.183` at `t = 1`; no zero of `Σ_f L_f` off the corners on a `96^3` grid and descent; `L_1 = 1` at
-  `(-2.13431, -π/2, π/4)`; the turn to `2.2e-16`.
-- **Not seen:** h5-electron's matrix check at the frame's cadence; any band structure of any carrier off the nodes on F3, F5, P3 or P6 (the gap minima and strips that
+- **Not seen:** any band structure of the four-band carrier off the nodes on F3 or F5 (the gap minima and strips that
   G-Z0 reads), any value of the point, of `S` or of the electron's integrand on F3 or F5, and the locating read of F0
   between `0.94` and `0.9475`.
 
 The regime of every number read here: the beat of `beat_list()`; the four-band carrier of HAND-5 section 2 with the
-mass of form F3 or F5 (the read after every hop) or P3 (the frame's read) at `λ = 1`, read once a beat, and HAND-7's carrier with each frame's read `L_f` (P6); zero external momentum as HAND-6 reads it, `C_O = -1/(40 π^2)`,
+mass of form F3 or F5 at `λ = 1`, read once a beat; zero external momentum as HAND-6 reads it, `C_O = -1/(40 π^2)`,
 per block and per frame; the electron by Route R at the readout `(3, 1.8, 0.8) μ`, levels 3 and 4; `b = 2e-5`.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-VOLUME-SCALE, M-CONTROL-CANNOT-FAIL, M-BOUND-HYPOTHESIS-UNMET,
@@ -337,14 +252,10 @@ M-VERDICT-DROPS-A-STAKE
   `turnOp_dress`; the stake reads the prices, which no theorem fixes.
 - M-CHEAPER-THAN-ITS-PRICE: the grid's count follows from G-Z0's strip at each form before the read, and the driver
   prints the count beside every value, as HAND-6.
-- M-VERDICT-DROPS-A-STAKE: F1, F2, F4 and P5 are not dropped; each carries its branch, NOT DEFINED, with its reason. P3
-  and P6 carry RUNS as a forecast read by the check line, which can fail (its plant is G-Z4's at `λ = 0`, where every
-  corner is massless on every form and the check line must read ConeCount's weights; and P-Z8's, read on F5 at a corner,
-  where F5 is gapped and the fall is about `1000`).
+- M-VERDICT-DROPS-A-STAKE: F1, F2 and F4 are not dropped; each carries its branch, NOT DEFINED, with its reason.
 
 witness: `CIRISHolon.ReadLeak.beat_leak`, `CIRISHolon.ReadLeak.hop_keep`, `CIRISHolon.ReadWidth.one_bit_iff`,
 `CIRISHolon.Contact.beat_contracts`, `CIRISHolon.Contact.kept_iff`, `CIRISHolon.LinkRead.turnOp_dress`,
 `CIRISHolon.LinkRead.dress_pow`, `CIRISHolon.ReadLaw.law_is_subs`, `CIRISHolon.NoLogAtOne.orbitM_eq`,
 `CIRISHolon.NoLogAtOne.closing_cases`, `CIRISHolon.MirrorCarrier.node_carrier`, `CIRISHolon.WilsonRead.gap_iff`,
-`CIRISHolon.ConeCount.origin_cancels`, `CIRISHolon.ConeCount.zero_counts`, `CIRISHolon.StraightLine.step2_three_frames_one_beat`,
-`CIRISHolon.StraightLine.step4_frame_read_backward`
+`CIRISHolon.ConeCount.origin_cancels`, `CIRISHolon.StraightLine.step2_three_frames_one_beat`

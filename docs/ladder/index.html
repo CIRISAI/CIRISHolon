@@ -82,12 +82,12 @@
       w = instance.exports;
       window.holonLadder = w;
       // THE KERNELS' OWN BYTES: four scenes are drawn from marks kernels write, the tier LADDER
-      // (kernel_ladder.wasm) and, for the three copies, three instances of the base kernel
-      // (kernel.wasm, made only while that scene is in view). The relay makes the scene's calls
+      // (kernel_ladder.wasm) and, for the three copies, the tier COPIES (kernel_copies.wasm, made
+      // only while that scene is in view). The relay makes the scene's calls
       // on them and copies their bytes back; the ladder draws them when their digests and bytes
       // are its referees' (tier.js). Without the kernels it draws its referees' bytes and says so.
       let relay = null;
-      tierRelay(w, { ladder: "kernel_ladder.wasm", base: "kernel.wasm" }, loadKernel).then((r) => { relay = r; window.holonTierRelay = r; document.body.dataset.kernel = r ? "attached" : "none"; });
+      tierRelay(w, { ladder: "kernel_ladder.wasm", base: "kernel.wasm", copies: "kernel_copies.wasm" }, loadKernel).then((r) => { relay = r; window.holonTierRelay = r; document.body.dataset.kernel = r ? "attached" : "none"; });
       const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
       const drawer = createDrawer(gl, { text });
       // the host's band: on this page there is no host, so with the switch OFF the ladder draws the

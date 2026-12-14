@@ -725,8 +725,9 @@ pub extern "C" fn hl_tier_calls_ptr() -> *const f64 {
     crate::tier::bus_ptr().0
 }
 
-/// The slots the scene in view owns, one bit each (bit 0 the tier LADDER, bits 1 to 3 the three
-/// base kernels): the page instantiates a slot's kernel while its bit is set and lets it go after.
+/// The slots the scene in view owns, one bit each (bits 0 and 4 the tier LADDER, bits 1 to 3 the
+/// three base kernels, bit 5 the tier COPIES): the page instantiates a slot's kernel while its bit
+/// is set and lets it go after.
 #[no_mangle]
 pub extern "C" fn hl_tier_slots() -> u32 {
     crate::tier::slots_owned()
@@ -739,8 +740,9 @@ pub extern "C" fn hl_tier_marks_buf(len: u32) -> *mut u8 {
 }
 
 /// The page made the last `hl_advance`'s calls on the kernel in `slot`, wrote its `len` bytes of
-/// marks to `hl_tier_marks_buf`, and its digest is `digest` (`ld_digest`, or `w3_marks_digest`);
-/// `cells` is a base kernel's `w3_cells_digest` (0 for the tier LADDER). The scene draws those
+/// marks to `hl_tier_marks_buf`, and its digest is `digest` (`ld_digest`, `w3_marks_digest` or
+/// `cp_digest`); `cells` is a base kernel's `w3_cells_digest` or the tier COPIES'
+/// `cp_cells_digest(0, 0)` (0 for the tier LADDER). The scene draws those
 /// bytes when the digest and every byte are its referee's.
 #[no_mangle]
 pub extern "C" fn hl_tier_attach(slot: u32, len: u32, digest: i64, cells: i64) {

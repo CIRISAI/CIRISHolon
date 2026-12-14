@@ -162,9 +162,9 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 4: the picture names light, matter, turns here and heavier", ["light", "matter", "turns here", "heavier"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
     if (n === 14) {
-      check("scene 14: the line gives the 3D copies' frame and digest, then each lane's turned part, from the kernels", lines.every((x) => /^frame \d+ · (one copy · digest [0-9a-f…]+|three copies, one digest [0-9a-f]+|turned: one [0-9.]+ · two [0-9.]+ · three [0-9.]+) · /.test(x)) && lines.some((x) => /three copies, one digest [0-9a-f]{8} /.test(x)) && lines.some((x) => / one 0\.[0-9]*[1-9]/.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
-      check("scene 14: the picture names the line through the three directions, where a copy lands, the three copies, the heavy one and no mass", ["the line through the three directions", "it lands here", "one copy", "copy one", "copy two", "copy three", "three copies, one finer lattice", "the read sits here", "heavy", "no mass"].every((x) => named.has(x)), JSON.stringify([...named]));
-      check("scene 14: the view turns from the 3D copies to look along the line", Math.abs(w.hl_story_pose(i, 0, 0) + Math.PI / 4) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 0) + Math.PI / 2) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 1.05) < 1e-12);
+      check("scene 14: the line gives the copies' frame and digest, then the read copy's mirror, from the tier COPIES", lines.every((x) => /^frame \d+ · (one copy · digest [0-9a-f…]+|three copies, one digest [0-9a-f]+|read on copy one · mirror [0-9.]+) · /.test(x)) && lines.some((x) => /three copies, one digest [0-9a-f]{8} /.test(x)) && lines.some((x) => / mirror 0\.[0-9]*[1-9]/.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 14: the picture names the line through the three directions, where a copy lands, the three copies, the read copy's mirror and the two with none", ["the line through the three directions", "it lands here", "one copy", "copy one", "copy two", "copy three", "three copies, one finer lattice", "copy one, read: its mirror in white", "copies two and three: no read, no mirror"].every((x) => named.has(x)), JSON.stringify([...named]));
+      check("scene 14: the view comes round face-on to the layer and turns back to the 3D copies for the read", Math.abs(w.hl_story_pose(i, 0, 0) + Math.PI / 4) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 0) + Math.PI / 4) < 1e-12 && Math.abs(w.hl_story_pose(i, hold, 1) - 0.45) < 1e-12);
     }
     if (n === 15) {
       check("scene 15: the line says caught: a third, then the whole, with the kernel's number", lines.some((x) => /^frame \d+ · caught: a third · 0\.3333 /.test(x)) && lines.some((x) => /^frame \d+ · caught: the whole · 1\.0000 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
@@ -214,19 +214,21 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
   w.hl_overlay(1, 1);
 }
 
-// ---- K. the kernel's own bytes: the four kernel scenes replayed on kernel_ladder.wasm ------------
+// ---- K. the kernel's own bytes: the kernel scenes replayed on kernel_ladder.wasm and kernel_copies.wasm
 // The relay the page uses (tier.js) makes each tick's tier calls on the kernel and hands its bytes
 // and digest back; the ladder draws them only when the digest is its referee's (hl_tier_source 1).
 {
   const kpath = process.env.KERNEL_LADDER_WASM || join(here, "kernel_ladder.wasm");
   check("the tier's exports resolve", ["hl_tier_calls", "hl_tier_calls_ptr", "hl_tier_slots", "hl_tier_marks_buf", "hl_tier_attach", "hl_tier_reset", "hl_tier_source", "hl_story_pose"].every((x) => typeof w[x] === "function"));
-  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, \{ ladder: "kernel_ladder\.wasm", base: "kernel\.wasm" \}, loadKernel\)/.test(html) && /hl_story_pose\(rail\.i, rail\.t, 0\)/.test(html));
+  check("the page relays the tier between hl_advance and hl_view", /w\.hl_advance\(dt\);\s*if \(relay\) relay\(\);\s*const epoch/.test(html) && /tierRelay\(w, \{ ladder: "kernel_ladder\.wasm", base: "kernel\.wasm", copies: "kernel_copies\.wasm" \}, loadKernel\)/.test(html) && /hl_story_pose\(rail\.i, rail\.t, 0\)/.test(html));
   if (!existsSync(kpath)) console.log(`note  no kernel at ${kpath}: the replay through the kernel is not run (build it with engine/kernel/build_ladder.sh, then build-web.sh)`);
   else {
     const { loadKernel } = await import(join(here, "kernel.js"));
     const { tierRelay } = await import(join(here, "tier.js"));
     const bpath = process.env.KERNEL_WASM || join(here, "kernel.wasm");
-    const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0) }, loadKernel);
+    const cpath = process.env.KERNEL_COPIES_WASM || join(here, "kernel_copies.wasm");
+    if (!existsSync(cpath)) console.log(`note  no kernel at ${cpath}: scene 14 is drawn by its referee (build it with engine/kernel/build_copies.sh, then build-web.sh)`);
+    const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0), copies: existsSync(cpath) ? readFileSync(cpath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
     for (const n of [3, 4, 14, 15, 16]) {
       const i = told.indexOf(n);
@@ -237,9 +239,9 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       w.hl_advance(1 / 60);
       relay();
       if (n === 14) {
-        // the three base kernels are made when the scene owns their slots, then every run starts afresh
+        // the tier COPIES is made when the scene owns its slot, then its run starts afresh
         await relay.ready();
-        check("scene 14: three instances of kernel.wasm are made for its three copies", relay.slots.slice(1, 4).every((k) => k !== null) && (w.hl_tier_slots() & 0b1111) === 0b1111, `slots ${w.hl_tier_slots()}`);
+        check("scene 14: one instance of kernel_copies.wasm is made for its three copies, and no base kernel", relay.slots[5] !== null && relay.slots.slice(1, 4).every((k) => k === null) && w.hl_tier_slots() === 0b100000, `slots ${w.hl_tier_slots()}`);
         w.hl_story_begin(i);
         w.hl_view(z, yaw, pitch, W, H, 1, 0);
         w.hl_advance(1 / 60);
@@ -259,7 +261,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       }
       check(`scene ${n}: replayed on the kernel, every frame's digest is the referee's and the kernel's bytes are drawn (${kernelFrames} of ${frames} frames, ${calls} calls)`, bad === null && kernelFrames >= frames - 2 && calls > 0, bad);
       check(`scene ${n}: and its line says so`, str(w.hl_story_status()).endsWith("drawn by the kernel, bit for bit"), str(w.hl_story_status()));
-      if (n === 15) check("after scene 14 the three base kernels are let go", relay.slots.slice(1, 4).every((k) => k === null), JSON.stringify(relay.slots.map((k) => k !== null)));
+      if (n === 15) check("after scene 14 the tier COPIES is let go", relay.slots[5] === null && relay.slots.slice(1, 4).every((k) => k === null), JSON.stringify(relay.slots.map((k) => k !== null)));
     }
   }
   w.hl_overlay(1, 1); // the engine's own caption again, for the checks below

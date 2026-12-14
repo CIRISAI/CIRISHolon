@@ -28,8 +28,14 @@ if [ -f "$workspace/kernel/kernel_ladder.wasm" ]; then
 else
   rm -f "$out/kernel_ladder.wasm"
 fi
-# the base kernel, three instances of which are the three copies of scene 14 (made by the page
-# only while that scene is in view)
+# the tier COPIES, the three copies of scene 14 and their mirrors in one module
+# (engine/kernel/build_copies.sh builds it; made by the page only while that scene is in view)
+if [ -f "$workspace/kernel/kernel_copies.wasm" ]; then
+  cp "$workspace/kernel/kernel_copies.wasm" "$out/"
+else
+  rm -f "$out/kernel_copies.wasm"
+fi
+# the base kernel (tier S1P), the bus's slots 1 to 3
 cp "$workspace/kernel/kernel.wasm" "$out/"
 # the adapter a host calls (window.HOLON_LADDER), beside the files it imports
 cp "$here/web/holon-ladder.js" "$out/"

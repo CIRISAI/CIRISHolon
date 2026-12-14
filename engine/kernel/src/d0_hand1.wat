@@ -61,22 +61,22 @@
 ;;          (h1_read_eval_args); engine/crates/holon-kernel-ref/examples/hand1_drive_ref.rs, `eval_rule`
 ;;          (h1_eval_box64's rule). Bit for bit.
 ;;
-;; MEMORY IT OWNS (page 499, 0x1F30000 to 0x1F3FFFF, SPEC_HAND1 section 2; SPEC_HAND1_READ section 2).
-;;   The bases are globals of this fragment, not of 00_memory.wat, which only names page 499 HAND-1's:
-;;   the rule A2 fault on the record (WAT_STYLE.md section 4). HAND-1 reads and writes page 499 only.
-;;   $H1_IN     0x1F30000, 64 bytes: list_id i32 @0, field i32 @4, plants i32 @8, reserved i32 @12,
+;; MEMORY IT OWNS (page 1785, 0x6F90000 to 0x6F9FFFF, SPEC_HAND1 section 2; SPEC_HAND1_READ section 2).
+;;   The bases are globals of this fragment, not of 00_memory.wat, which only names page 1785 HAND-1's:
+;;   the rule A2 fault on the record (WAT_STYLE.md section 4). HAND-1 reads and writes page 1785 only.
+;;   $H1_IN     0x6F90000, 64 bytes: list_id i32 @0, field i32 @4, plants i32 @8, reserved i32 @12,
 ;;              q f64 x 3 @16, k f64 x 3 @40.
-;;   $H1_RD     0x1F30040, 24 bytes: delta f64 @0, eps f64 @8, weight i32 @16, rplants i32 @20.
-;;   $H1_OUT    0x1F30100, 16 bytes: re f64 @0, im f64 @8.
-;;   $H1_STATUS 0x1F30180, 8 bytes: refusals i32 @0, last_rc i32 @4 (0 refused, 1 done, 2 not finite).
-;;   $H1_META   0x1F301C0, 32 bytes: n i32 @0, nslots i32 @4, nax i32 @8 (written and read by nothing),
+;;   $H1_RD     0x6F90040, 24 bytes: delta f64 @0, eps f64 @8, weight i32 @16, rplants i32 @20.
+;;   $H1_OUT    0x6F90100, 16 bytes: re f64 @0, im f64 @8.
+;;   $H1_STATUS 0x6F90180, 8 bytes: refusals i32 @0, last_rc i32 @4 (0 refused, 1 done, 2 not finite).
+;;   $H1_META   0x6F901C0, 32 bytes: n i32 @0, nslots i32 @4, nax i32 @8 (written and read by nothing),
 ;;              consts_ready i32 @12, cached_list i32 @16 (-1 none), read_on i32 @20.
-;;   $H1_LIST   0x1F30200, 16 x 16 bytes: sub-step t's axis i32 @0, frame i32 @4, alpha f64 @8.
-;;   $H1_SLOTS  0x1F30300, 4 x i32: the clock slots.
-;;   0x1F30400 .. 0x1F30BBF: the constant matrices, 3-vectors, band eigenvalues and single matrices
-;;              (one global each, below). 0x1F31000 .. 0x1F33FFF: twelve arrays of 16 matrices (0x400
-;;              bytes each). 0x1F34000, 0x1F34200: two step caches of 6 matrices. 0x1F34400: GX, GW.
-;;              0x1F34500: the axis slot lists. 0x1F35000 .. 0x1F359FF: stage A2's scratch.
+;;   $H1_LIST   0x6F90200, 16 x 16 bytes: sub-step t's axis i32 @0, frame i32 @4, alpha f64 @8.
+;;   $H1_SLOTS  0x6F90300, 4 x i32: the clock slots.
+;;   0x6F90400 .. 0x6F90BBF: the constant matrices, 3-vectors, band eigenvalues and single matrices
+;;              (one global each, below). 0x6F91000 .. 0x6F93FFF: twelve arrays of 16 matrices (0x400
+;;              bytes each). 0x6F94000, 0x6F94200: two step caches of 6 matrices. 0x6F94400: GX, GW.
+;;              0x6F94500: the axis slot lists. 0x6F95000 .. 0x6F959FF: stage A2's scratch.
 ;;   Memory of other fragments: none.
 ;;
 ;; CALLS.     b0_loop1.wat (L1): $l1_sincos, $l1_cmul, $l1_mmul, $l1_madd, $l1_msub, $l1_mcs, $l1_mcopy,
@@ -147,106 +147,106 @@
 (global $H1_PIO2     f64 (f64.const 1.5707963267948966))
 (global $H1_PILO     f64 (f64.const 1.2246467991473532e-16))
 
-;; ---- page 499 memory layout ($HEADH1 = 0x1F30000)
+;; ---- page 1785 memory layout ($HEADH1 = 0x6F90000)
 ;; One global per block; offsets in the header's MEMORY IT OWNS. The SPEC fixes IN, OUT, STATUS, LIST and
 ;; SLOTS (SPEC_HAND1 section 2) and RD (SPEC_HAND1_READ section 2); the rest is the fragment's own WORK.
-(global $H1_IN       i32 (i32.const 0x1F30000)) ;; 64 B: list_id@0 field@4 plants@8 pad@12 q[3]@16 k[3]@40
-(global $H1_OUT      i32 (i32.const 0x1F30100)) ;; 16 B: re@0 im@8
-(global $H1_STATUS   i32 (i32.const 0x1F30180)) ;;  8 B: refusals@0 last_rc@4
-(global $H1_META     i32 (i32.const 0x1F301C0)) ;; 32 B: n@0 nslots@4 nax@8 consts_ready@12 cached_list@16
-(global $H1_LIST     i32 (i32.const 0x1F30200)) ;; 16 x 16 B: axis@0 i32, frame@4 i32, alpha@8 f64
-(global $H1_SLOTS    i32 (i32.const 0x1F30300)) ;; 4 x 4 B: clock slots
-(global $H1_AXSL     i32 (i32.const 0x1F34500)) ;; 3 x 16 x 4 B = 0xC0: axis-a sub-step indices at +64*a, counts at +0xC0+4*a
+(global $H1_IN       i32 (i32.const 0x6F90000)) ;; 64 B: list_id@0 field@4 plants@8 pad@12 q[3]@16 k[3]@40
+(global $H1_OUT      i32 (i32.const 0x6F90100)) ;; 16 B: re@0 im@8
+(global $H1_STATUS   i32 (i32.const 0x6F90180)) ;;  8 B: refusals@0 last_rc@4
+(global $H1_META     i32 (i32.const 0x6F901C0)) ;; 32 B: n@0 nslots@4 nax@8 consts_ready@12 cached_list@16
+(global $H1_LIST     i32 (i32.const 0x6F90200)) ;; 16 x 16 B: axis@0 i32, frame@4 i32, alpha@8 f64
+(global $H1_SLOTS    i32 (i32.const 0x6F90300)) ;; 4 x 4 B: clock slots
+(global $H1_AXSL     i32 (i32.const 0x6F94500)) ;; 3 x 16 x 4 B = 0xC0: axis-a sub-step indices at +64*a, counts at +0xC0+4*a
 
 ;; ---- constant matrices (5 x 64 B)
 ;; ID = the 2 by 2 identity; sigma_0, sigma_1, sigma_2 = the three Pauli matrices, one per direction of
 ;; space, at H1_S0 + 64 a; ZERO = all +0.0. Written by $h1_consts with SPEC_HAND1 section 1's bits.
-(global $H1_ID       i32 (i32.const 0x1F30400))
-(global $H1_S0       i32 (i32.const 0x1F30440)) ;; sigma_a at H1_S0 + 64 * a
-(global $H1_ZERO     i32 (i32.const 0x1F30500))
+(global $H1_ID       i32 (i32.const 0x6F90400))
+(global $H1_S0       i32 (i32.const 0x6F90440)) ;; sigma_a at H1_S0 + 64 * a
+(global $H1_ZERO     i32 (i32.const 0x6F90500))
 
 ;; ---- 3-vectors (32 B each)
 ;; Each 3-vector is 3 f64 in a 32-byte slot. k is the hole's momentum, q light's, sg = +1 or -1 the sign
 ;; of the pass, qs = sg q, kq = k + qs the particle's momentum; VKQ2 holds the point a chain is built at.
-(global $H1_VK       i32 (i32.const 0x1F30540)) ;; k
-(global $H1_VQ       i32 (i32.const 0x1F30560)) ;; q
-(global $H1_VQS      i32 (i32.const 0x1F30580)) ;; qs = sg * q
-(global $H1_VNQS     i32 (i32.const 0x1F305A0)) ;; nqs = -qs
-(global $H1_VKQ      i32 (i32.const 0x1F305C0)) ;; kq = k + qs
-(global $H1_VKQ2     i32 (i32.const 0x1F305E0)) ;; inner kq = k_arg + q_arg
+(global $H1_VK       i32 (i32.const 0x6F90540)) ;; k
+(global $H1_VQ       i32 (i32.const 0x6F90560)) ;; q
+(global $H1_VQS      i32 (i32.const 0x6F90580)) ;; qs = sg * q
+(global $H1_VNQS     i32 (i32.const 0x6F905A0)) ;; nqs = -qs
+(global $H1_VKQ      i32 (i32.const 0x6F905C0)) ;; kq = k + qs
+(global $H1_VKQ2     i32 (i32.const 0x6F905E0)) ;; inner kq = k_arg + q_arg
 
 ;; ---- band eigenvalues (16 B each: re@0, im@8)
 ;; b0 is the band at k (the hole's), bq at kq (the particle's). LU = exp(-i om), the upper band's
 ;; eigenvalue; LL = exp(+i om), the lower band's (SPEC_HAND1 4.3 step 8).
-(global $H1_B0_LU    i32 (i32.const 0x1F30600))
-(global $H1_B0_LL    i32 (i32.const 0x1F30610))
-(global $H1_BQ_LU    i32 (i32.const 0x1F30620))
-(global $H1_BQ_LL    i32 (i32.const 0x1F30630))
+(global $H1_B0_LU    i32 (i32.const 0x6F90600))
+(global $H1_B0_LL    i32 (i32.const 0x6F90610))
+(global $H1_BQ_LU    i32 (i32.const 0x6F90620))
+(global $H1_BQ_LL    i32 (i32.const 0x6F90630))
 
 ;; ---- single working matrices (64 B each)
 ;; B0_PU, B0_PL, BQ_PU, BQ_PL: the band projectors at k and at kq. D2: the second-order term. MOUT, MBACK:
 ;; the first-order vertex going out (at k) and coming back (at kq). TC, T1, T2, R: products in progress.
 ;; NS, TA, TB and STEP are declared and used by no function.
-(global $H1_B0_PU    i32 (i32.const 0x1F30700))
-(global $H1_B0_PL    i32 (i32.const 0x1F30740))
-(global $H1_BQ_PU    i32 (i32.const 0x1F30780))
-(global $H1_BQ_PL    i32 (i32.const 0x1F307C0))
-(global $H1_D2       i32 (i32.const 0x1F30800))
-(global $H1_MOUT     i32 (i32.const 0x1F30840))
-(global $H1_MBACK    i32 (i32.const 0x1F30880))
-(global $H1_NS       i32 (i32.const 0x1F308C0))
-(global $H1_TA       i32 (i32.const 0x1F30900))
-(global $H1_TB       i32 (i32.const 0x1F30940))
-(global $H1_TC       i32 (i32.const 0x1F30980))
-(global $H1_T1       i32 (i32.const 0x1F309C0))
-(global $H1_T2       i32 (i32.const 0x1F30A00))
-(global $H1_R        i32 (i32.const 0x1F30A40))
-(global $H1_STEP     i32 (i32.const 0x1F30A80))
-(global $H1_DM05     i32 (i32.const 0x1F30AC0)) ;; cached order-1 step at alpha=0.5
-(global $H1_DM10     i32 (i32.const 0x1F30B00)) ;; cached order-1 step at alpha=1.0
-(global $H1_D2M05    i32 (i32.const 0x1F30B40)) ;; cached order-2 step at alpha=0.5
-(global $H1_D2M10    i32 (i32.const 0x1F30B80)) ;; cached order-2 step at alpha=1.0
+(global $H1_B0_PU    i32 (i32.const 0x6F90700))
+(global $H1_B0_PL    i32 (i32.const 0x6F90740))
+(global $H1_BQ_PU    i32 (i32.const 0x6F90780))
+(global $H1_BQ_PL    i32 (i32.const 0x6F907C0))
+(global $H1_D2       i32 (i32.const 0x6F90800))
+(global $H1_MOUT     i32 (i32.const 0x6F90840))
+(global $H1_MBACK    i32 (i32.const 0x6F90880))
+(global $H1_NS       i32 (i32.const 0x6F908C0))
+(global $H1_TA       i32 (i32.const 0x6F90900))
+(global $H1_TB       i32 (i32.const 0x6F90940))
+(global $H1_TC       i32 (i32.const 0x6F90980))
+(global $H1_T1       i32 (i32.const 0x6F909C0))
+(global $H1_T2       i32 (i32.const 0x6F90A00))
+(global $H1_R        i32 (i32.const 0x6F90A40))
+(global $H1_STEP     i32 (i32.const 0x6F90A80))
+(global $H1_DM05     i32 (i32.const 0x6F90AC0)) ;; cached order-1 step at alpha=0.5
+(global $H1_DM10     i32 (i32.const 0x6F90B00)) ;; cached order-1 step at alpha=1.0
+(global $H1_D2M05    i32 (i32.const 0x6F90B40)) ;; cached order-2 step at alpha=0.5
+(global $H1_D2M10    i32 (i32.const 0x6F90B80)) ;; cached order-2 step at alpha=1.0
 
 ;; ---- matrix arrays (16 x 64 B = 0x400 each)
 ;; Array t holds the matrix of sub-step t (t = 0 .. n - 1), or a chain's partial product (t = 0 .. n).
 ;; X_t(v) is the order-0 step of sub-step t at the point v; PRE_t = ID X_0 ... X_{t-1}; SUF_t = X_t ... X_{n-1}.
-(global $H1_XK       i32 (i32.const 0x1F31000)) ;; X_t(k), order 0
-(global $H1_PREK     i32 (i32.const 0x1F31400)) ;; PRE_t(k), t = 0..n
-(global $H1_PRE      i32 (i32.const 0x1F31800)) ;; PRE_t scratch for back when kq-qs != k
-(global $H1_SUF      i32 (i32.const 0x1F31C00)) ;; SUF_t scratch for link_v1
-(global $H1_XKQ      i32 (i32.const 0x1F32000)) ;; X_t(kq2) scratch for back when kq-qs != k
-(global $H1_XKP      i32 (i32.const 0x1F32400)) ;; X_t(k + (+1)*q), order 0
-(global $H1_XKM      i32 (i32.const 0x1F32800)) ;; X_t(k + (-1)*q), order 0
-(global $H1_XMP      i32 (i32.const 0x1F32C00)) ;; X'_t(k[a] + 0.5*q[a]), order 1
-(global $H1_XMM      i32 (i32.const 0x1F33000)) ;; X'_t(k[a] - 0.5*q[a]), order 1
-(global $H1_PRE_XKP  i32 (i32.const 0x1F33400)) ;; PRE_t(k + q), t = 0..n
-(global $H1_PRE_XKM  i32 (i32.const 0x1F33800)) ;; PRE_t(k - q), t = 0..n
-(global $H1_SUFK     i32 (i32.const 0x1F33C00)) ;; SUF_t(k), t = 0..n
+(global $H1_XK       i32 (i32.const 0x6F91000)) ;; X_t(k), order 0
+(global $H1_PREK     i32 (i32.const 0x6F91400)) ;; PRE_t(k), t = 0..n
+(global $H1_PRE      i32 (i32.const 0x6F91800)) ;; PRE_t scratch for back when kq-qs != k
+(global $H1_SUF      i32 (i32.const 0x6F91C00)) ;; SUF_t scratch for link_v1
+(global $H1_XKQ      i32 (i32.const 0x6F92000)) ;; X_t(kq2) scratch for back when kq-qs != k
+(global $H1_XKP      i32 (i32.const 0x6F92400)) ;; X_t(k + (+1)*q), order 0
+(global $H1_XKM      i32 (i32.const 0x6F92800)) ;; X_t(k + (-1)*q), order 0
+(global $H1_XMP      i32 (i32.const 0x6F92C00)) ;; X'_t(k[a] + 0.5*q[a]), order 1
+(global $H1_XMM      i32 (i32.const 0x6F93000)) ;; X'_t(k[a] - 0.5*q[a]), order 1
+(global $H1_PRE_XKP  i32 (i32.const 0x6F93400)) ;; PRE_t(k + q), t = 0..n
+(global $H1_PRE_XKM  i32 (i32.const 0x6F93800)) ;; PRE_t(k - q), t = 0..n
+(global $H1_SUFK     i32 (i32.const 0x6F93C00)) ;; SUF_t(k), t = 0..n
 
 ;; ---- 6-entry step caches (3 axes x 2 alphas: slot = ax*2 + (al==1.0 ? 1 : 0), 6 x 64 B = 0x180)
 ;; Slot 2 ax holds the order-0 step along axis ax at alpha 0.5, slot 2 ax + 1 at alpha 1.0.
-(global $H1_SC_K     i32 (i32.const 0x1F34000)) ;; step cache for k
-(global $H1_SC_TMP   i32 (i32.const 0x1F34200)) ;; step cache scratch
+(global $H1_SC_K     i32 (i32.const 0x6F94000)) ;; step cache for k
+(global $H1_SC_TMP   i32 (i32.const 0x6F94200)) ;; step cache scratch
 
 ;; ---- stage A2 (SPEC_HAND1_READ.md): the read block and the read's scratch
-;; Stage A2's scratch is 0x1F35000 .. 0x1F359FF. H1R_A is the augmented array of the read's solve, up to
+;; Stage A2's scratch is 0x6F95000 .. 0x6F959FF. H1R_A is the augmented array of the read's solve, up to
 ;; 9 rows of 9 complex entries and the right-hand side (160 bytes a row); P, RZ, M1, M2 are 3 by 3 real,
 ;; row-major (24 bytes a row).
-(global $H1_RD       i32 (i32.const 0x1F30040)) ;; 24 B: delta@0 eps@8 weight@16 rplants@20
-(global $H1R_A       i32 (i32.const 0x1F35000)) ;; 9 rows x 10 complex (row stride 160 B)
-(global $H1R_P       i32 (i32.const 0x1F35600)) ;; 9 f64: the read on a vector
-(global $H1R_N       i32 (i32.const 0x1F35650)) ;; 3 f64: the read's axis
-(global $H1R_RZ      i32 (i32.const 0x1F35670)) ;; 9 f64: the turn about z
-(global $H1R_M1      i32 (i32.const 0x1F356C0)) ;; 9 f64: the hole's beat
-(global $H1R_M2      i32 (i32.const 0x1F35710)) ;; 9 f64: the particle's beat
-(global $H1R_CS      i32 (i32.const 0x1F35760)) ;; 6 f64: cos((2 alpha) k_ax), slot = ax*2 + (alpha == 1.0)
-(global $H1R_T       i32 (i32.const 0x1F35800)) ;; 4 x 4 complex
-(global $H1R_MM      i32 (i32.const 0x1F35900)) ;; 4 x 4 complex
+(global $H1_RD       i32 (i32.const 0x6F90040)) ;; 24 B: delta@0 eps@8 weight@16 rplants@20
+(global $H1R_A       i32 (i32.const 0x6F95000)) ;; 9 rows x 10 complex (row stride 160 B)
+(global $H1R_P       i32 (i32.const 0x6F95600)) ;; 9 f64: the read on a vector
+(global $H1R_N       i32 (i32.const 0x6F95650)) ;; 3 f64: the read's axis
+(global $H1R_RZ      i32 (i32.const 0x6F95670)) ;; 9 f64: the turn about z
+(global $H1R_M1      i32 (i32.const 0x6F956C0)) ;; 9 f64: the hole's beat
+(global $H1R_M2      i32 (i32.const 0x6F95710)) ;; 9 f64: the particle's beat
+(global $H1R_CS      i32 (i32.const 0x6F95760)) ;; 6 f64: cos((2 alpha) k_ax), slot = ax*2 + (alpha == 1.0)
+(global $H1R_T       i32 (i32.const 0x6F95800)) ;; 4 x 4 complex
+(global $H1R_MM      i32 (i32.const 0x6F95900)) ;; 4 x 4 complex
 
 ;; ---- 4-pt Gauss-Legendre nodes & weights (8 x 8 B = 64 B)
-;; GX at 0x1F34400 and GW at 0x1F34420, 4 f64 each; values and bits in the header's CONSTANTS.
-(global $H1_GX       i32 (i32.const 0x1F34400))
-(global $H1_GW       i32 (i32.const 0x1F34420))
+;; GX at 0x6F94400 and GW at 0x6F94420, 4 f64 each; values and bits in the header's CONSTANTS.
+(global $H1_GX       i32 (i32.const 0x6F94400))
+(global $H1_GW       i32 (i32.const 0x6F94420))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; self-contained vector/matrix/trig helpers (no dependency on c0_beat2.wat)
@@ -1692,9 +1692,9 @@
   (i64.store offset=16 (global.get $H1_RD) (i64.const 0))
   (call $h1_consts))
 
-;; h1_in_ptr() -> i32 (export, no $name): 0x1F30000, the input block IN (SPEC_HAND1 section 5).
+;; h1_in_ptr() -> i32 (export, no $name): 0x6F90000, the input block IN (SPEC_HAND1 section 5).
 (func (export "h1_in_ptr") (result i32) (global.get $H1_IN))
-;; h1_out_ptr() -> i32 (export, no $name): 0x1F30100, the output block OUT (SPEC_HAND1 section 5).
+;; h1_out_ptr() -> i32 (export, no $name): 0x6F90100, the output block OUT (SPEC_HAND1 section 5).
 (func (export "h1_out_ptr") (result i32) (global.get $H1_OUT))
 ;; h1_refusals() -> i32 (export, no $name): the count of refused calls since h1_init, STATUS @0
 ;; (SPEC_HAND1 section 5).
@@ -1706,7 +1706,7 @@
 ;; term traced on the hole's band, plus, for each sign sg = +1 then -1, the pair's round tr4(b0.pl, back,
 ;; bq.pu, out) over the between-band denominator b0.ll - bq.lu (or, with the read, times the pair's sum
 ;; S over b0.ll), and the within-band term pff at sg = +1; then r = ((I / b0.ll) tot) - (I pff).
-;; Result: 1 done, 0 refused. Reads IN, RD, META. Writes OUT, STATUS, and the work of page 499.
+;; Result: 1 done, 0 refused. Reads IN, RD, META. Writes OUT, STATUS, and the work of page 1785.
 ;; Must not break: every chain and sum in the SPEC's order; the reuse of PREK only on a bit comparison;
 ;; the sign loop + then -; pff at + only.
 (func $h1_eval_impl (result i32)

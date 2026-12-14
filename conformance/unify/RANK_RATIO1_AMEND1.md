@@ -11,7 +11,7 @@ witness: `CIRISHolon.MirrorFamilies.odd_is_class_difference`
 witness: `CIRISHolon.MirrorFamilies.even_is_class_sum`
 witness: `CIRISHolon.MirrorKeeps.reach_splits`
 
-misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT, M-BAR-FROM-THE-READ, M-SPINE-UNREAD
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PARITY-PROTECT, M-BAR-FROM-THE-READ
 
 ## Seen when this was written
 

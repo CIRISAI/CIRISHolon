@@ -21,7 +21,8 @@ grace-sched: 142051-17c5b9 running (cap 3.0 GB, KSM merge on): nice -n 19 node /
 grace-sched: 142051-352e4c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs WP.req /home/emoore/CI
 ```
 
-(the runner's record: `RED: W1|0|0|0 B ... sxr_block refused`), so `W1.tab` and `WP.tab` were never written and G-STILL
+with the runner's own lines in the same log, `mr1_run: 0 of 3240 records answered` (W1) and
+`mr1_run: 0 of 3888 records answered` (WP), and its record on a six-request check `RED: W1|0|0|0 B ... sxr_block refused`, so `W1.tab` and `WP.tab` were never written and G-STILL
 (iii)'s line and P-THREE's line read a missing file. G-STILL (i) was green (`Z0.tab` against `Z0.ref.tab`, 1,296 modes, largest
 `0`); P-HAND convicted. No class-weight series of the deciding view has been read.
 

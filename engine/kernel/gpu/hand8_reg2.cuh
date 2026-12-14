@@ -344,23 +344,38 @@ RG double h8psi2(double u) {
   }
   return l2_div(l2_sub(1.0, h8psi1(u)), u);
 }
+// SPEC_HAND8_MASS_AMEND2: ph1, ph2 on their series below |z| = 0.1, to z^10, Horner from the top
 RG double h8ph1(double z, double ez) {
-  if (l2_abs(z) < 1e-3) {
-    double acc = l2_div(1.0, 120.0);
+  if (l2_abs(z) < 0.1) {
+    double acc = l2_div(1.0, 39916800.0);
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 3628800.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 362880.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 40320.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 5040.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 720.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 120.0));
     acc = l2_add(l2_mul(acc, z), l2_div(1.0, 24.0));
     acc = l2_add(l2_mul(acc, z), l2_div(1.0, 6.0));
     acc = l2_add(l2_mul(acc, z), l2_div(1.0, 2.0));
-    return l2_add(l2_mul(acc, z), 1.0);
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 1.0));
+    return acc;
   }
   return l2_div(l2_sub(ez, 1.0), z);
 }
 RG double h8ph2(double z, double ez) {
-  if (l2_abs(z) < 1e-2) {
-    double acc = l2_div(1.0, 720.0);
+  if (l2_abs(z) < 0.1) {
+    double acc = l2_div(1.0, 479001600.0);
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 39916800.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 3628800.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 362880.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 40320.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 5040.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 720.0));
     acc = l2_add(l2_mul(acc, z), l2_div(1.0, 120.0));
     acc = l2_add(l2_mul(acc, z), l2_div(1.0, 24.0));
     acc = l2_add(l2_mul(acc, z), l2_div(1.0, 6.0));
-    return l2_add(l2_mul(acc, z), l2_div(1.0, 2.0));
+    acc = l2_add(l2_mul(acc, z), l2_div(1.0, 2.0));
+    return acc;
   }
   return l2_div(l2_sub(l2_sub(ez, 1.0), z), l2_mul(z, z));
 }

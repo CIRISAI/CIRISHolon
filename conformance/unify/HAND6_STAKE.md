@@ -1,6 +1,6 @@
 # HAND-6: light's price at zero momentum on the four-band beat, at the walk's strength and on a ladder in the window `(0.79448, 1]`
 
-REVISED 2026-12-13 after one adversarial review, not frozen. The review (`hand6_prefreeze/REVIEW.md`: FIX, THEN FREEZE;
+FROZEN 2026-12-13 by the lead, after one adversarial review (the revision is `35dda54a`). The review (`hand6_prefreeze/REVIEW.md`: FIX, THEN FREEZE;
 2 blockers, 4 majors, 4 should-fix, 8 notes) read the draft at `3661f1a1` (`hand6_prefreeze/STAKE_DRAFT_as_reviewed.md`);
 every finding is accepted and applied in one pass (`hand6_prefreeze/REVIEW_RESPONSE.md`). No code for this stake
 exists. Campaigns 44 and 133, the first owed edge of `STEELMAN.md` ("the hand"). Records will be

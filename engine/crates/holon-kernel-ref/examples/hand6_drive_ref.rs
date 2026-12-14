@@ -256,6 +256,7 @@ fn hex(x: f64) -> String {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let (mut nr, mut nc, mut np, mut hscale, mut onesided, mut hball) = (48usize, 48usize, 96usize, 1.0f64, false, false);
+    let (mut no_ext, mut no_ball) = (false, false);
     let mut pos = Vec::new();
     let mut i = 0;
     while i < args.len() {
@@ -266,6 +267,8 @@ fn main() {
             "--hscale" => { i += 1; hscale = args[i].parse().unwrap(); }
             "--plant-onesided" => onesided = true,
             "--plant-hball" => hball = true,
+            "--no-ext" => no_ext = true,
+            "--no-ball" => no_ball = true,
             a => pos.push(a.to_string()),
         }
         i += 1;
@@ -283,7 +286,7 @@ fn main() {
             let hs: Vec<_> = (0..threads)
                 .map(|t| {
                     let (cfg, lay) = (&cfg, &lay);
-                    sc.spawn(move || (t..units).step_by(threads).map(|u| (u, unit_sums(cfg, lay, u))).collect::<Vec<_>>())
+                    sc.spawn(move || (t..units).step_by(threads).filter(|&u| if u < n { !no_ext } else { !no_ball }).map(|u| (u, unit_sums(cfg, lay, u))).collect::<Vec<_>>())
                 })
                 .collect();
             for h in hs {
@@ -318,7 +321,11 @@ fn main() {
         pos[0], n, plants, nr, nc, np, if hscale == 1.0 { "1".to_string() } else { format!("{}", hscale) },
         if onesided { " plant=onesided" } else { "" }, if hball { " plant=hball" } else { "" }, pext, pball, NC * (pext + pball)
     );
+    let line = line.replace(" points_ext=", &format!("{}{} points_ext=", if no_ext { " no_ext=1" } else { "" }, if no_ball { " no_ball=1" } else { "" }));
+    let mut line = line;
     line += &(0..NL).map(|l| format!("E{}_bits={}", l, hex(e[l]))).collect::<Vec<_>>().join(" ");
+    line += " ";
+    line += &(0..NL).map(|l| format!("EXT{}_bits={} BALL{}_bits={}", l, hex(ext[l] / two_pi_3), l, hex(ball[l] / two_pi_3))).collect::<Vec<_>>().join(" ");
     line += &format!(" r0_bits={} r1_bits={} ", hex(lay.rn[0]), hex(lay.rn[1]));
     line += &(0..NL).map(|l| format!("A0_{}_bits={} A1_{}_bits={}", l, hex(a0[l]), l, hex(a1[l]))).collect::<Vec<_>>().join(" ");
     println!("{} threads={} secs=0", line, threads);

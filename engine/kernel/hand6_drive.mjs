@@ -135,7 +135,7 @@ if (!isMainThread) {
 } else {
   const raw = process.argv.slice(2);
   const pos = [];
-  const o = { nr: 48, nc: 48, np: 96, hscale: 1.0, onesided: false, hball: false, rules: null, slice: 0, devThreads: 32768, wasm: join(here, 'kernel_h5.wasm') };
+  const o = { noBall: false, noExt: false, nr: 48, nc: 48, np: 96, hscale: 1.0, onesided: false, hball: false, rules: null, slice: 0, devThreads: 32768, wasm: join(here, 'kernel_h5.wasm') };
   for (let i = 0; i < raw.length; i++) {
     const a = raw[i];
     if (a === '--nr') o.nr = Number(raw[++i]);
@@ -143,6 +143,8 @@ if (!isMainThread) {
     else if (a === '--np') o.np = Number(raw[++i]);
     else if (a === '--hscale') o.hscale = Number(raw[++i]);
     else if (a === '--plant-onesided') o.onesided = true;
+    else if (a === '--no-ball') o.noBall = true;
+    else if (a === '--no-ext') o.noExt = true;
     else if (a === '--plant-hball') o.hball = true;
     else if (a === '--rules') o.rules = raw[++i];
     else if (a === '--slice') o.slice = Number(raw[++i]);
@@ -159,11 +161,14 @@ if (!isMainThread) {
   const nUnits = N + 2 * o.nr;
   const sums = new Array(nUnits);
   const counts = new Array(nUnits);
+  // --no-ext, --no-ball: the units of the other part only (the reader adds the parts of separate runs); the skipped units sum zero
+  const active = (u) => (u < N ? !o.noExt : !o.noBall);
+  for (let u = 0; u < nUnits; u++) if (!active(u)) { sums[u] = new Float64Array(NL); counts[u] = 0; }
   const t0 = process.hrtime.bigint();
   if (!o.rules) {
     const wasmBytes = readFileSync(o.wasm);
     const per = Array.from({ length: threads }, () => []);
-    for (let u = 0; u < nUnits; u++) per[u % threads].push(u);
+    { let i = 0; for (let u = 0; u < nUnits; u++) if (active(u)) per[(i++) % threads].push(u); }
     const parts = await Promise.all(per.filter((x) => x.length).map((units) => new Promise((res, rej) => {
       const w = new Worker(fileURLToPath(import.meta.url), { workerData: { wasmBytes, lam, plants, cfgBase, units } });
       w.once('message', res); w.once('error', rej);
@@ -171,7 +176,7 @@ if (!isMainThread) {
     for (const part of parts) for (const r of part) { sums[r.u] = r.acc; counts[r.u] = r.n; }
   } else {
     const { runDevice } = await import('./hand6_device.mjs');
-    await runDevice({ rules: o.rules, devThreads: o.devThreads, slice: o.slice, lam, plants, nUnits,
+    await runDevice({ rules: o.rules, devThreads: o.devThreads, slice: o.slice, lam, plants, nUnits, active,
       modesOf: (u) => unitModes(u, cfg), sumsOf: (ks, ws, I) => unitSums(ks, ws, I, o.onesided), sums, counts });
   }
   // the exterior's slabs in i0 order, the ball's radial nodes in p order (section 2)
@@ -188,8 +193,9 @@ if (!isMainThread) {
   const secs = Number(process.hrtime.bigint() - t0) / 1e9;
   const a0 = sums[N], a1 = sums[N + 1];
   console.log(`OK lam=${pos[0]} N=${N} plants=${plants} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale}` +
-    `${o.onesided ? ' plant=onesided' : ''}${o.hball ? ' plant=hball' : ''} points_ext=${pext} points_ball=${pball} kcalls=${NC * (pext + pball)} ` +
+    `${o.onesided ? ' plant=onesided' : ''}${o.hball ? ' plant=hball' : ''}${o.noExt ? ' no_ext=1' : ''}${o.noBall ? ' no_ball=1' : ''} points_ext=${pext} points_ball=${pball} kcalls=${NC * (pext + pball)} ` +
     E.map((v, l) => `E${l}_bits=${hex(v)}`).join(' ') + ' ' +
+    Array.from({ length: NL }, (_, l) => `EXT${l}_bits=${hex(ext[l] / TWO_PI_3)} BALL${l}_bits=${hex(ball[l] / TWO_PI_3)}`).join(' ') + ' ' +
     `r0_bits=${hex(cfg.lay.rn[0])} r1_bits=${hex(cfg.lay.rn[1])} ` +
     Array.from({ length: NL }, (_, l) => `A0_${l}_bits=${hex(a0[l])} A1_${l}_bits=${hex(a1[l])}`).join(' ') +
     ` threads=${threads} secs=${secs.toFixed(3)}`);

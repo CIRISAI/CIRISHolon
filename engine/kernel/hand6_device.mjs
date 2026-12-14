@@ -40,7 +40,7 @@ class Server {
   kill() { try { process.kill(this.p.pid, 'SIGKILL'); } catch (e) { /* gone */ } }
 }
 
-export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits, modesOf, sumsOf, sums, counts }) {
+export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits, active, modesOf, sumsOf, sums, counts }) {
   let dev = null, lockProc = null, start = 0, killed = false, endSlice = false, devSecs = 0, sessions = 0;
   const t0 = Date.now();
   const watch = setInterval(() => {
@@ -66,6 +66,7 @@ export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits,
   }
   try {
     for (let u = 0; u < nUnits; u++) {
+      if (!active(u)) continue;
       if (killed) throw new Error('the card reached 85 C');
       if (!dev) await acquire();
       const { ks, ws } = modesOf(u);

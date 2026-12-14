@@ -824,13 +824,19 @@ The sources are opened in
   NODE-GAP (`lean/CIRISHolon/NodeGap.lean`, 20 theorems): the denominators' lower bound, proved on the 2 by 2 block:
   a block within `epsilon` of a node's keeps its levels apart by `2 sin mu - 2 epsilon >= (4/pi) mu - 2 epsilon`, `mu`
   the half-gap, and the bare beat's block moves with the mode by at most `6 |k - k_n|_1` (`node_sep_lower`,
-  `beat_sep_near`). The 4 by 4 carrier's bound needs the spectral theorem for normal matrices and the Bauer-Fike
-  bound, which Mathlib lacks; HAND-6 carries it as a numeric gate.
+  `beat_sep_near`). The 4 by 4 carrier's bound is NORMAL-GAP's.
   NODE-VERTEX (`lean/CIRISHolon/NodeVertex.lean`, 18 theorems): every vertex bounded by an explicit constant at every
   mode (a dressed hop by the link's shift, `m_1 <= 2 lambda |q|_1`, `m_2 <= (8/3) lambda |q|^2`, the mixing's by
   `lambda |q|_1`), so on the block model each gapped node contributes nothing to `L` (`node_no_log`). Left for the
   full carrier: that its light response near a node has that form with the 4 by 4 eigenphase differences as
-  denominators, whose bound is the 4 by 4 gap (HAND-6's numeric gate; the Lean owed to Mathlib).
+  denominators, whose bound is the 4 by 4 gap (NORMAL-GAP).
+  NORMAL-GAP (`lean/CIRISHolon/NormalGap.lean`, 60 theorems): Bauer and Fike from Mathlib's C*-algebra library, and
+  the 4 by 4 node gap. Near a node every level of `W(k)` lies within `5 |k - k_n|_1` of `s e^{-i m}` or `s e^{i m}`,
+  and across the pair the levels and the Floquet denominators stay `2 sin mu - 10 |k - k_n|_1` apart
+  (`node_gap_4x4`, `floquet_denominator_ge`); a response with bounded numerators over them has `L = 0`
+  (`node_no_log_4x4`). So the no-logarithm chain closes at each gapped node of the full carrier. Left: light's
+  response on `W` written in Lean as that zone sum. HAND-6's numeric gate on the gap stays, as a cross-check of the
+  node hypothesis (`Q(k_n) = s` real), which HAND-5's G-W0 reads at all 36 nodes.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

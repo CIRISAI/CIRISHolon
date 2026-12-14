@@ -1,0 +1,68 @@
+# FIRST-FILL-1: the rate's source, transcribed from its PDF before the build (stake section 4, G-REC)
+# Besak and Bödeker, "Thermal production of ultrarelativistic right-handed neutrinos: Complete leading-order results",
+# arXiv:1202.1288v2 [hep-ph] 27 Apr 2015 (v2: the version that corrected c_V). The PDF as fetched from https://arxiv.org/pdf/1202.1288
+# has sha256 4004c49ff879193b66a139c9bf3282210cd9599a84fc39a86c8c3a1787c0fd9d; the lines below are its text by `pdftotext -layout`,
+# verbatim (the layout's spacing kept), with the text file's line numbers.
+#
+# Section 2, the definition of the rate and its regime:
+  176| We consider a hot electroweak plasma that is fully equilibrated, except for the right-
+  177| handed Majorana neutrinos, which are assumed to have negligible number density. We
+  178| compute their production rate Γ, i.e., the number of right-handed neutrinos which
+  179| are thermally produced per unit time and unit volume, at leading order in the Yukawa
+  180| interaction (2). We focus on the lightest Majorana neutrinos N1 ≡ N, which we assume
+  181| to be the dominant source of lepton asymmetry. We include all contributions of leading
+  182| order in the SU(2) and U(1) gauge couplings g and g ′ , the top quark Yukawa coupling
+  183| constant ht and the Higgs self-coupling λ. For the power counting we assume that all
+  184| these couplings are of the same order and collectively refer to them by g. All other SM
+  185| couplings are neglected. We perform the computation in the high-temperature regime
+  186| where MN ≪ T . This allows us to formally treat the mass of the Majorana neutrino
+  187| as being soft, MN ∼ gT , and therefore parametrically of the same order as the thermal
+  188| Higgs and lepton masses. The leading order rate is then of order h2 g 2 where
+  189|                                           X
+  190|                                      h2 ≡    |h1j |2 .                               (3)
+#
+# Eq. (4), the 1 <-> 2 processes (the inverse decay among them):
+  194| leading order. Among the first are the 1 ↔ 2 processes (see Fig. 1(a))
+  195| 
+  196|                            ϕℓ → N,     ϕ → ℓ̄N,    ℓ → ϕN.                          (4)
+  197| 
+#
+# Section 5, Eq. (29) to (31):
+  634| 
+  635| 5    Numerical results
+  636| The total rate of the 2 → 2 processes can be written as
+  637|                                                                     
+  638|                2→2    h2 T 4    2         2   ′2          1
+  639|              Γ     =           ht cQ + (3g + g ) ln                + cV    ,        (29)
+  640|                       1536π                          3g 2 + g ′2
+  641| 
+  642| where ht is the top Yukawa coupling. We determined the constants cQ and cV numer-
+  643| ically, with the results
+  644| 
+  645|                                        cQ = 2.52 ,                                  (30)
+  646|                                        cV = 3.17 .                                  (31)
+  647| 
+#
+# Section 5, the text near z = 1:
+  661| process is kinematically allowed. Adding soft gauge interactions closes this gap. Even
+  662| when the Higgs decay is allowed, gauge interactions enhance the rate by almost a factor
+  663| 3. When the inverse N decay is kinematically allowed, which happens close to z = 1,
+  664| the effect of gauge interactions becomes small, and our result for the complete 1 ↔ 2
+  665| rate is approximately equal to the inverse decay rate of the right-handed neutrinos.
+  666| This indicates that our 1 ↔ 2 result which assumed the Majorana neutrino mass to be
+  667| soft (MN ∼ gT ) would smoothly match onto the result for hard (MN ∼ T ) Majorana
+  668| mass, for which the soft gauge interactions are suppressed. However, we cannot expect
+#
+# Table 2 (the 1 <-> 2 rate with gauge interactions, m_H = 125 GeV):
+  826|                                                 17
+  827|                                  T /GeV       Γ/(h2 T 4 )
+  828|                                 1.00 × 102    9.5 × 10−4
+  829|                                 1.60 × 103    7.9 × 10−4
+  830|                                 2.56 × 104    6.9 × 10−4
+  831|                                 4.10 × 105    6.2 × 10−4
+  832|                                 6.55 × 106    5.7 × 10−4
+  833|                                 1.05 × 108    5.4 × 10−4
+  834|                                 1.68 × 109    5.1 × 10−4
+  835|                                 6.71 × 109    5.0 × 10−4
+  836| Table 2: Production rate Γ of massless right-handed neutrinos from 1 ↔ 2 scattering
+  837| including gauge interactions for mH = 125 GeV.

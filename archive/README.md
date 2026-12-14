@@ -223,3 +223,10 @@ result as written on the day.
 | `STANCE.md` | the stance with the walk's horizon counts in Planck units | `STANCE.md`, statement 10 |
 | `TIERS.md` | the tiers with the lambda function's counts in Planck units | `TIERS.md`, "The lambda function" |
 | `PREDICTIONS.md` | the predictions with the horizons and frame counts in Planck units | `PREDICTIONS.md`, predictions 1 and 11 and the table |
+
+## 2026-12-13i
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the first frame's owed edge as what fills the heavy states | `STEELMAN.md`, "The owed edges": the filling rate the first frame asks for, `428` times the published one (FIRST-FILL-1) |
+| `GANTT3.md` | where we stand, with front F before FIRST-FILL-1's read | `GANTT3.md`, front F |

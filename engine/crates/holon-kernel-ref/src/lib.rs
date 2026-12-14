@@ -8,10 +8,6 @@
 // the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
-// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine; brought from hand1/kernel-lane for the
-// HAND-5 electron fork (kernel/SPEC_HAND5_ELECTRON.md).
-#[cfg(not(target_arch = "wasm32"))]
-pub mod beat2;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;
@@ -20,7 +16,8 @@ pub mod bk_trig;
 pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
-// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine.
+// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine; the HAND-5 electron fork uses it too
+// (kernel/SPEC_HAND5_ELECTRON.md).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod beat2;
 pub mod coarse;

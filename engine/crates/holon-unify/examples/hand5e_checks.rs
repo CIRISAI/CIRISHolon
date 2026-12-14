@@ -3,7 +3,7 @@
 //! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
-use holon_unify::hand5e::{per_hop_first, per_hop_w, half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::hand5e::{first_frame_own, once_w_own, first_frame_both, kb_gamma, once_w, per_hop_first_form, per_hop_w_form, per_hop_first, per_hop_w, half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
 use holon_unify::lorentz::{C, M2};
 use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
@@ -735,6 +735,100 @@ fn perhop() {
     }
 }
 
+fn form_mu(p: f64) -> f64 { p }
+fn form_gamma(p: f64) -> f64 { -(1.0 - p).ln() }
+fn form_sin2(p: f64) -> f64 { p.sqrt().asin() }
+
+/// HAND-7 with the compounded keep (the lead's check, 2026-12-14): once-a-beat with mu = K_b and Gamma = -ln (1 - K_b), and
+/// the per-hop product with each hop's read its own factor (mu_i = lambda p_i, gamma_i = -ln (1 - lambda p_i),
+/// sin^2 mu_i = lambda p_i), each per-hop form under the own-adjoint and HAND-5's mirrors. The turn and the massless points.
+fn compound() {
+    use std::f64::consts::PI;
+    let pts = read_pts("points_gw8.txt");
+    let r2 = {
+        let mut r = M2::id().sc(C::new(0.5, 0.0));
+        for a in 0..3 {
+            r = r.add(M2::sigma(a).sc(C::new(0.0, -0.5)));
+        }
+        r
+    };
+    let mut r4 = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r4.m[i][j] = r2.m[i][j];
+            r4.m[2 + i][2 + j] = r2.m[i][j];
+        }
+    }
+    let t = |k: [f64; 3]| [k[1], k[2], k[0]];
+    let ph = |m: &M4| { let mut x: Vec<f64> = holon_unify::hand5::bands4(m).lam.iter().map(|l| l.im.atan2(l.re)).collect(); x.sort_by(|p, q| p.partial_cmp(q).unwrap()); x };
+    type WF = Box<dyn Fn(f64, [f64; 3]) -> M4>;
+    let mut variants: Vec<(String, WF, WF)> = Vec::new();
+    variants.push(("once-a-beat, mu = K_b, HAND-5 mirror".into(), Box::new(|lam, k| once_w(kb_gamma(lam, k).0, k)), Box::new(|_lam, k| first_frame_both(k))));
+    variants.push(("once-a-beat, Gamma = -ln(1 - K_b), HAND-5 mirror".into(), Box::new(|lam, k| once_w(kb_gamma(lam, k).1, k)), Box::new(|_lam, k| first_frame_both(k))));
+    variants.push(("once-a-beat, mu = K_b, own-adjoint mirror".into(), Box::new(|lam, k| once_w_own(kb_gamma(lam, k).0, k)), Box::new(|_lam, k| first_frame_own(k))));
+    variants.push(("once-a-beat, Gamma = -ln(1 - K_b), own-adjoint mirror".into(), Box::new(|lam, k| once_w_own(kb_gamma(lam, k).1, k)), Box::new(|_lam, k| first_frame_own(k))));
+    for (fname, f) in [("mu_i = lam p_i", form_mu as fn(f64) -> f64), ("gamma_i = -ln(1 - lam p_i)", form_gamma), ("sin^2 mu_i = lam p_i", form_sin2)] {
+        for mk in [MirrorKind::SameSlot, MirrorKind::Reversed] {
+            let f1 = f;
+            let f2 = f;
+            variants.push((format!("per-hop product, {}, mirror {:?}", fname, mk),
+                Box::new(move |lam, k| per_hop_w_form(lam, mk, f1, k)),
+                Box::new(move |lam, k| per_hop_first_form(lam, mk, f2, 5, k))));
+        }
+    }
+    let special: Vec<(&str, [f64; 3])> = vec![("(pi/2)^3", [PI / 2.0; 3]), ("(pi,0,0)", [PI, 0.0, 0.0]), ("(pi,pi,0)", [PI, PI, 0.0]), ("(pi,pi,pi)", [PI; 3]),
+        ("(0.63,0.61,-0.69)", [0.6340, 0.6079, -0.6854]), ("(pi/3)e_0", [PI / 3.0, 0.0, 0.0]), ("(2pi/3)e_0", [2.0 * PI / 3.0, 0.0, 0.0])];
+    let nodes = holon_unify::hand5::nodes();
+    let n = 40usize;
+    for (name, wf, cf) in &variants {
+        println!("== {}", name);
+        for lam in [0.6, 0.8, 0.9457, 1.0] {
+            let (mut a, mut c) = (0.0f64, 0.0f64);
+            for v in pts.iter().take(200) {
+                let k = [v[0], v[1], v[2]];
+                let w = wf(lam, k);
+                let lhs = r4.mul(&wf(lam, t(k))).mul(&r4.adj());
+                let p = cf(lam, k);
+                a = a.max(lhs.sub(&p.mul(&w).mul(&p.adj())).maxnorm());
+                let (p1, p2) = (ph(&lhs), ph(&w));
+                c = c.max((0..4).map(|i| (p1[i] - p2[i]).abs()).fold(0.0, f64::max));
+            }
+            let hg = |k: [f64; 3]| half_gap4(&wf(lam, k));
+            let sp: Vec<String> = special.iter().map(|(nm, k)| format!("{} {:.3e}", nm, hg(*k))).collect();
+            let mut wn = f64::INFINITY;
+            for (k, _) in nodes.iter().skip(1) { wn = wn.min(hg(*k)); }
+            // a grid n^3 over the zone shifted by half a step, then descent from the five lowest grid points off the origin
+            let mut low: Vec<(f64, [f64; 3])> = Vec::new();
+            for i in 0..n { for jj in 0..n { for kk in 0..n {
+                let k = [-PI + (i as f64 + 0.5) * 2.0 * PI / n as f64, -PI + (jj as f64 + 0.5) * 2.0 * PI / n as f64, -PI + (kk as f64 + 0.5) * 2.0 * PI / n as f64];
+                if (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]).sqrt() < 0.15 { continue; }
+                low.push((hg(k), k));
+            }}}
+            low.sort_by(|p, q| p.0.partial_cmp(&q.0).unwrap());
+            let mut best = (f64::INFINITY, [0.0; 3]);
+            for &(h0, k0) in low.iter().take(5) {
+                let (mut h, mut k) = (h0, k0);
+                let mut step = PI / n as f64;
+                for _ in 0..3000 {
+                    let mut improved = false;
+                    for ax in 0..3 { for sg in [1.0, -1.0] {
+                        let mut kk = k; kk[ax] += sg * step;
+                        if (kk[0] * kk[0] + kk[1] * kk[1] + kk[2] * kk[2]).sqrt() < 0.15 { continue; }
+                        let hh = hg(kk);
+                        if hh < h { h = hh; k = kk; improved = true; }
+                    }}
+                    if !improved { step *= 0.5; if step < 1e-9 { break; } }
+                }
+                if h < best.0 { best = (h, k); }
+            }
+            for (nm, k) in &special { let h = hg(*k); if h < best.0 && nm.len() > 0 { best = (h, *k); } }
+            if wn < best.0 { /* a node is lower */ }
+            println!("  lambda = {}: turn worst {:.3e}, eigenphases alone {:.3e}; nodes off the origin min {:.3e}; off the origin (|k| > 0.15, grid {}^3 + descent + specials) min {:.3e} at ({:+.4},{:+.4},{:+.4}); {}",
+                lam, a, c, wn, n, best.0.min(wn), best.1[0], best.1[1], best.1[2], sp.join(", "));
+        }
+    }
+}
+
 fn main() {
     let what = std::env::args().nth(1).unwrap_or_else(|| "all".into());
     let mut ok = true;
@@ -752,6 +846,9 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "compound" {
+        compound();
     }
     if what == "perhop" {
         perhop();

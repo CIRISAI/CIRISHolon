@@ -1108,3 +1108,94 @@ pub fn per_hop_first(lam: f64, mk: MirrorKind, n: usize, k: [f64; 3]) -> M4 {
     }
     w
 }
+
+// ---- the compounded keep (ReadLeak.hop_keep): a read after each hop keeps prod (1 - p_i) ------------------------------------
+
+/// Each hop's leak at strength `lambda`: `lambda p_i`, `p_i = (1 - cos (2 al k_a)) / 3` (`ReadLeak.colour_leak`).
+pub fn hop_leaks(lam: f64, k: [f64; 3]) -> Vec<f64> {
+    beat_list().iter().map(|s| lam * (1.0 - (2.0 * s.alpha * k[s.axis]).cos()) / 3.0).collect()
+}
+
+/// The beat's compounded leak `K_b = 1 - prod_i (1 - lambda p_i)` and its decay `Gamma = -sum_i ln (1 - lambda p_i)`.
+pub fn kb_gamma(lam: f64, k: [f64; 3]) -> (f64, f64) {
+    let p = hop_leaks(lam, k);
+    let keep: f64 = p.iter().map(|x| 1.0 - x).product();
+    (1.0 - keep, -p.iter().map(|x| (1.0 - x).ln()).sum::<f64>())
+}
+
+/// The once-a-beat carrier `E diag(U, U^dagger) E`, `E = mix(m / 2)`, with the mass `m` given.
+pub fn once_w(m: f64, k: [f64; 3]) -> M4 {
+    let u = walk_matrix(&beat_list(), k);
+    let e = f_val(m);
+    e.mul(&emb2(&u, &u.adj())).mul(&e)
+}
+
+/// The per-hop carrier with each hop's read as its own factor `mix(theta_j)`, `theta_j = form(lambda p_j)`.
+pub fn per_hop_w_form(lam: f64, mk: MirrorKind, form: fn(f64) -> f64, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let mut w = M4::id();
+    for j in (0..15).rev() {
+        let th = list[14 - j];
+        let mi = match mk {
+            MirrorKind::SameSlot => list[14 - j],
+            MirrorKind::Reversed => list[j],
+        };
+        let x = walk_matrix(&[th], k);
+        let y = walk_matrix(&[mi], k).adj();
+        let p = lam * (1.0 - (2.0 * th.alpha * k[th.axis]).cos()) / 3.0;
+        w = w.mul(&crate::hand5::mix(form(p)).mul(&emb2(&x, &y)));
+    }
+    w
+}
+
+/// The first `n` time slots of [`per_hop_w_form`] (the turn's conjugator, `n = 5`).
+pub fn per_hop_first_form(lam: f64, mk: MirrorKind, form: fn(f64) -> f64, n: usize, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let mut w = M4::id();
+    for j in (0..n).rev() {
+        let th = list[14 - j];
+        let mi = match mk {
+            MirrorKind::SameSlot => list[14 - j],
+            MirrorKind::Reversed => list[j],
+        };
+        let x = walk_matrix(&[th], k);
+        let y = walk_matrix(&[mi], k).adj();
+        let p = lam * (1.0 - (2.0 * th.alpha * k[th.axis]).cos()) / 3.0;
+        w = w.mul(&crate::hand5::mix(form(p)).mul(&emb2(&x, &y)));
+    }
+    w
+}
+
+/// The time-first frame of the beat, `diag(F, F)` on both blocks (the once-a-beat carrier's turn conjugator).
+pub fn first_frame_both(k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let bl = frame_blocks(&list);
+    let (s0, e0) = bl[2];
+    let f = walk_matrix(&list[s0..e0], k);
+    emb2(&f, &f)
+}
+
+/// The slots' adjoints in the slots' own order (the own-adjoint mirror of a whole list).
+pub fn own_adjoint(list: &[Sub], k: [f64; 3]) -> M2 {
+    let mut r = M2::id();
+    for s in list {
+        r = r.mul(walk_matrix(&[*s], k).adj());
+    }
+    r
+}
+
+/// The once-a-beat carrier under the own-adjoint mirror, `E diag(U, U~) E`, `U~` the slots' adjoints in their own order.
+pub fn once_w_own(m: f64, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let u = walk_matrix(&list, k);
+    let e = f_val(m);
+    e.mul(&emb2(&u, &own_adjoint(&list, k))).mul(&e)
+}
+
+/// Its turn conjugator: the time-first frame and that frame's own adjoint.
+pub fn first_frame_own(k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let bl = frame_blocks(&list);
+    let (s0, e0) = bl[2];
+    emb2(&walk_matrix(&list[s0..e0], k), &own_adjoint(&list[s0..e0], k))
+}

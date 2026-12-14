@@ -15,7 +15,7 @@
   },
   "below": [
     {
-      "id": "ladder.the_first_frame",
+      "id": "ladder.first_frame_shake",
       "relation": "context"
     }
   ],
@@ -61,7 +61,7 @@
       "sphere"
     ],
     "span_z": [
-      -33.9,
+      -33.5,
       -22.3
     ],
     "join_below": "cut",

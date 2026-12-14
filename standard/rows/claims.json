@@ -4,6 +4,7 @@
  "names": {
   "0414cb9cb6290c9027467558e5672cd7ab291a0d217c1189c502ff2e7172e112": "standard/registry/ladder.three_copies.json",
   "04177380e443aec2c3af8ad2543751dbaf12e4a3cc8f2c97aeb54644f49894d4": "standard/registry/ladder.the_first_frame.json",
+  "077ba441e6fd4399d47b54a07c98599d0dcd396b3c7fb81da74882065958d2fc": "standard/registry/ladder.first_frame_shake.json",
   "0971a75a351812b834aa0bfb37efc29d58bcd714cc72310ed28f388b6cb11891": "standard/registry/sandbox.crystal.json",
   "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98": "standard/registry/ours.cut.json",
@@ -12,7 +13,6 @@
   "1d659cf7528bc9ca5bbf27f1f7ffdd87d276c78e397041bec61a370e002c86d6": "standard/registry/sandbox.galactic.json",
   "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
   "1dbf8a4e8d2f2d091823d6f5396cb40d20a033251a078683907dc4e0b42c4bcf": "standard/registry/twin.wm_uneven.json",
-  "1e339d291d349fccce4ae967cf14269c29c372d77577e1693862780cfa6d55f7": "standard/registry/ladder.counted_gap.json",
   "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836": "conformance/omega/FRAME_JOIN1_RESULTS.md",
   "1fc7f0d189cb6be505f347351db5032547de57d296df62b9adf49b74cb81a1a8": "standard/registry/ladder.one_read_shared.json",
   "249acecdc3938b7a86d5b003aacf49a88406d65a8492966b08da0d1dc46b22f9": "standard/registry/qvm.mps.json",
@@ -31,6 +31,7 @@
   "3ef141439983d298d06c2b5239e65fbae683e4cde07aaa59a24d2454eceb5156": "standard/registry/ladder.sea.json",
   "47b919e895f63c4c5e655ed34856cd62f9af5442e5e6866a354da9edb0b91313": "standard/registry/ladder.something_not_nothing.json",
   "491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8": "engine/crates/holon-baryo/tests/const_tau.rs",
+  "4934f28d11b2d4aa3d6dae0d80233465bfcacb5b82770321b1502ae86935f276": "standard/registry/ladder.counted_gap.json",
   "4b18dc1ac07197f426e738cf9da2a98f4237dc79ba0cfe71d42b5d2efad0a9e3": "standard/registry/qvm.rank_h7.json",
   "4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4": "engine/crates/holon-closure/src/frame.rs",
   "4ceb73ba3ea257aabe5aba501ecc32a90ab4ce22a82e391e1e4f0712487cee07": "standard/registry/twin.wm_household.json",

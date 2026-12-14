@@ -213,7 +213,7 @@ bits. The two-sector tier's letter is (c), and its rows were read again in the o
 FOR THE LEAD'S RULING: TS's device plant TP17 reaches no returned bit; its replacement is pending; see R7.
 
 **M21. What R1 tests.** APPLIED. Paper 0's relations row, before: "the eight read moments fall at thirds of the unit";
-after: "a read placed after $j$ of a frame's three sub-steps, $b$ frames ahead, leaves its moment $b+(3-j)/3$ times the
+after: "a read placed after $j$ of a frame's three sub-steps, with the read width of the frame $b$ ahead, leaves its moment $b+(3-j)/3$ times the
 unit", with "each read placed at its moment and the excess it leaves read against it (FRAME-SIXTEEN-1)". Section 4,
 before: "the eight read moments sit on $0, \tfrac13, \dots, 2$ within $0.0200\,\%$"; after: "a read placed at each of the
 eight moments ... leaves that moment times the unit within $0.0200\,\%$". Paper 5's item (ii) the same.
@@ -316,7 +316,7 @@ bits are read from the corners, which both walks carry, and the quasi-energy fro
 whose only nodes are the eight corners is campaign 100's search."
 
 **S17. "6 of 96".** APPLIED. Paper 5's (ii), before: "the walk leaves its excesses at $0,\tfrac13,\dots,2$ of the unit,
-each within $0.02\%$." After: "a read placed after $j$ of a frame's three sub-steps, $b$ frames ahead, leaves an excess of
+each within $0.02\%$." After: "a read placed after $j$ of a frame's three sub-steps, with the read width of the frame $b$ ahead, leaves an excess of
 its moment $b+(3-j)/3$ times the unit, at $0,\tfrac13,\dots,2$, each within $0.02\%$, so the charge each state is matched
 against is the excess the walk leaves at its moment."
 

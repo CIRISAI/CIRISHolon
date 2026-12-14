@@ -1202,6 +1202,38 @@ impl Scene for First {
         t2.params[PARAM_FLOOR] = 0.6;
         vec![t1, t2]
     }
+    /// The spotlight on what each sentence names: a block three cells wide (beat 1), how far light
+    /// has gone across it (beat 2), the clouds (beats 3 and 5), the strip of how much each size
+    /// adds (beat 4).
+    fn spotlight(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 3]> {
+        let d = view.dpr as f32;
+        let cell = cell_units();
+        let proj = |p: [f64; 2]| view.project([p[0] * cell, p[1] * cell, 0.0]).map(|q| [q[0] as f32, q[1] as f32]);
+        let (fw, fh) = ((view.width - view.inset_right).max(1.0) as f32, (view.height - view.inset_bottom).max(1.0) as f32);
+        match beat {
+            0 => {
+                let h = pow3(1) as f64 / 2.0;
+                let [x, y] = proj([0.0, 0.0])?;
+                let [xe, _] = proj([h, h])?;
+                Some([x, y, (xe - x).abs() * 1.5 + 10.0 * d])
+            }
+            1 => {
+                let rc = self.reach_now()?;
+                let [x, y] = proj([rc, rc])?;
+                Some([x, y, 20.0 * d])
+            }
+            3 => {
+                let pw = (300.0 * d).min(fw - 28.0 * d);
+                let ph_ = (136.0 * d).min(0.32 * fh);
+                let (x0, y1) = (14.0 * d, fh - 14.0 * d);
+                Some([x0 + 0.5 * pw, y1 - 0.5 * ph_, 0.5 * pw.max(ph_) + 6.0 * d])
+            }
+            _ => {
+                let [x, y] = proj([0.0, 0.0])?;
+                Some([x, y, 0.3 * fw.min(fh)])
+            }
+        }
+    }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let ph = self.phase();
         let d = view.dpr as f32;
@@ -1209,11 +1241,12 @@ impl Scene for First {
         let mut o = Overlay::default();
         let cell = cell_units();
         let style = holon_draw::ui::HEADING;
-        let say = |o: &mut Overlay, text: String, x: f32, y: f32, align: i8, c: [u8; 3], a: f64| {
+        let say_at = |o: &mut Overlay, text: String, x: f32, y: f32, align: i8, c: [u8; 3], a: f64, at: Option<[f32; 2]>| {
             if a > 0.05 {
-                o.labels.push(Label { at: None, text, x, y, align, style, colour: [c[0], c[1], c[2], (235.0 * a.min(1.0)) as u8] });
+                o.labels.push(Label { at, text, x, y, align, style, colour: [c[0], c[1], c[2], (235.0 * a.min(1.0)) as u8] });
             }
         };
+        let say = |o: &mut Overlay, text: String, x: f32, y: f32, align: i8, c: [u8; 3], a: f64| say_at(o, text, x, y, align, c, a, None);
         let proj = |p: [f64; 2]| view.project([p[0] * cell, p[1] * cell, 0.0]).map(|q| [q[0] as f32, q[1] as f32]);
         // a run of words kept inside the free window: its left edge, from a rough width per letter
         let keep = |x: f32, text: &str| x.min(fw - 8.0 * d - 8.2 * d * text.chars().count() as f32).max(8.0 * d);
@@ -1229,7 +1262,7 @@ impl Scene for First {
                 floor_y = ty;
                 if ty > 4.0 * d {
                     let tx = keep(x + 6.0 * d, &text);
-                    say(&mut o, text, tx, ty, -1, BONE, *a);
+                    say_at(&mut o, text, tx, ty, -1, BONE, *a, Some([x, y]));
                 }
             }
         }
@@ -1237,7 +1270,7 @@ impl Scene for First {
             if let Some([x, y]) = proj([rc, rc]) {
                 let text = "how far light has gone";
                 let ty = (y - 18.0 * d).max(6.0 * d);
-                say(&mut o, text.into(), keep(x + 6.0 * d, text), ty, -1, LIGHT, 1.0 - ramp(u, 0.9, 1.0));
+                say_at(&mut o, text.into(), keep(x + 6.0 * d, text), ty, -1, LIGHT, 1.0 - ramp(u, 0.9, 1.0), Some([x, y]));
             }
         }
         if ph.wipe > 0.0 {

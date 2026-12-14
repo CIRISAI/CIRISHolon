@@ -371,6 +371,26 @@ impl Scene for Walk {
             Kindof::Shared => super::SHARED_HOME,
         })
     }
+    /// Scene 15, one read shared: the spotlight on what each sentence names. The thing on copy
+    /// one (beats 1, 2, 4, 5, 6: read by a third, read whole, the heavy family's piece, its mass),
+    /// and the three shares filling one whole (beat 3, the bar at the top).
+    fn spotlight(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 3]> {
+        if self.kind != Kindof::Shared {
+            return None;
+        }
+        let d = view.dpr as f32;
+        if beat == 2 {
+            let w = ((view.width - view.inset_right) as f32 * 0.6).min(420.0 * d);
+            let x0 = 0.5 * ((view.width - view.inset_right) as f32 - w);
+            let y0 = crate::SAY_TOP * d + 6.0 * d;
+            return Some([x0 + 0.5 * w, y0 + 12.0 * d, 0.5 * w + 8.0 * d]);
+        }
+        let o = self.kind.origin(self.player.seg());
+        let tier = self.player.run.tier();
+        let m = x_of(tier.ld_mean_class(0));
+        let [x, y] = view.project([m + o[0], self.lanes_y(0) + o[1], o[2]])?;
+        Some([x as f32, y as f32, 30.0 * d])
+    }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let o = self.kind.origin(self.player.seg());
         let b = self.beat();

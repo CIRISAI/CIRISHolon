@@ -235,7 +235,7 @@ impl OneSpeed {
             // the name and its number: one line on a wide view, two on a narrow one
             let lines = if wide { vec![format!("{name}: {v:.4}")] } else { vec![name.to_string(), format!("{v:.4}")] };
             for (k, text) in lines.into_iter().enumerate() {
-                labels.push(Label { at: None, text, x, y: y + r + (6.0 + 20.0 * k as f32) * d, align: 0, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
+                labels.push(Label { at: Some([x, y + r]), text, x, y: y + r + (6.0 + 20.0 * k as f32) * d, align: 0, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
             }
         }
         // one caption for the two: over the land on a wide view; under the dials on a narrow one, in
@@ -315,6 +315,28 @@ impl Scene for OneSpeed {
     }
     fn pose_at(&self, _t: f64) -> Option<(f64, f64)> {
         Some(POSE)
+    }
+    /// The spotlight on what each sentence names: a slow way (beats 1 and 2), the land filling in
+    /// (beat 3), the pit that closes (beat 4), light's fast way (beat 5), the two dials (beat 6,
+    /// at light's).
+    fn spotlight(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 3]> {
+        let d = view.dpr as f32;
+        let ring = |p: [f64; 3], r: f32| view.project(p).map(|[x, y]| [x as f32, y as f32, r * d]);
+        match beat {
+            0 | 1 => ring(cell_at(45, 45, 0.0), 22.0),
+            2 => ring([0.0, 0.0, 0.0], 60.0),
+            3 => self.last_closing().and_then(|(_, c)| ring(cell_at(c[0], c[1], 2.5), 22.0)),
+            4 => ring([0.0, 0.0, 0.6], 22.0),
+            _ => {
+                let w = (view.width - view.inset_right) as f32;
+                let h = (view.height - view.inset_bottom) as f32;
+                let wide = w / d >= 700.0;
+                let r = if wide { 46.0 * d } else { 26.0 * d };
+                let top = crate::SAY_TOP * d;
+                let c = if wide { [0.14 * w, 0.42 * h] } else { [0.27 * w, top + 8.0 * d + r] };
+                Some([c[0], c[1], r + 6.0 * d])
+            }
+        }
     }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let b = self.beat();

@@ -9,7 +9,7 @@
 //!   ([`holon_draw_ladder::SAY_TOP`]);
 //! * the sentence on show is the scene's sentence for that beat, and it is drawn.
 use holon_draw::ladder::Band;
-use holon_draw_ladder::{is_figure, label_rect, mark_rect, story, Label, Ladder, SAY_TOP};
+use holon_draw_ladder::{is_figure, label_reach, label_rect, mark_rect, story, LEADER_CSS, Label, Ladder, SAY_TOP};
 
 fn ladder() -> Ladder {
     Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false })
@@ -31,6 +31,10 @@ struct Count {
     labels_forced: usize,
     spotlit: usize,
     ringed: usize,
+    /// each label's distance to the thing it names, CSS pixels
+    reach: Vec<f32>,
+    /// labels farther than the leader bound, each drawn with its leader line
+    leaders: usize,
     widest: f32,
 }
 
@@ -70,6 +74,20 @@ fn play(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize, Vec<(u8, C
                 }
                 let (pic, forced) = if laid { l.picture_overlays_forced(&mut text, z, yaw, pitch, w, h, dpr) } else { (l.overlays(z, yaw, pitch, w, h, dpr), Vec::new()) };
                 c.labels_forced += forced.iter().filter(|x| **x).count();
+                for x in pic.iter().flat_map(|(_, o)| o.labels.iter()) {
+                    if let Some((_, _, far)) = label_reach(x, &mut text, w, h, dpr) {
+                        let css = far / dpr as f32;
+                        c.reach.push(css);
+                        if css > LEADER_CSS {
+                            c.leaders += 1;
+                            // its leader line is drawn
+                            let has = pic.iter().flat_map(|(_, o)| o.marks.iter()).any(|m| m.kind == holon_draw::Kind::Line && (m.size[0] - 1.2 * dpr as f32).abs() < 1e-3);
+                            if laid && !has {
+                                out.push(format!("scene {n} t {t:.2}: {:?} is {css:.0} CSS px from its mark with no leader line", x.text));
+                            }
+                        }
+                    }
+                }
                 // a label on a drawn mark is a fault unless no place in the window was clear of the drawing
                 {
                     let ls: Vec<&Label> = pic.iter().flat_map(|(_, o)| o.labels.iter()).collect();
@@ -186,8 +204,11 @@ fn the_test_finds_the_overlaps_the_layout_removes() {
 }
 
 fn report(on: &str, counts: &[(u8, Count)]) {
-    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · of them a ring on the thing · widest drawing across the window");
+    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · of them a ring on the thing · widest drawing across the window · label to its mark, CSS px: median, largest · labels with a leader line");
     for (n, c) in counts {
-        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.ringed, c.widest);
+        let mut r = c.reach.clone();
+        r.sort_by(|a, b| a.total_cmp(b));
+        let (med, max) = if r.is_empty() { (0.0, 0.0) } else { (r[r.len() / 2], r[r.len() - 1]) };
+        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2} · {med:>4.0}, {max:>4.0} · {:>3}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.ringed, c.widest, c.leaders);
     }
 }

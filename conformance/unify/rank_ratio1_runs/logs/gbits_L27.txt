@@ -1,0 +1,17 @@
+br3ref mirror: tag C1, L 27, eps 1.519097222e-3, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag C1, L 27, eps 1.519098222e-3, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 181534-6313d0 queued: holon:c131 rank-ratio1 referee kernel mode L27 G-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 181534-6313d0 waits: the critical edge:edge 47.4.3 tests is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 181534-6313d0 waits: memory: needs 3.0 GB for its cap and 1.5 GB plus the 6 GB floor for its expected peak, 2.0 GB projected free once running jobs reach their peaks
+grace-sched: 181534-6313d0 waits: disk: 30 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 181534-6313d0 waits: memory: needs 3.0 GB for its cap and 1.5 GB plus the 6 GB floor for its expected peak, 2.0 GB projected free once running jobs reach their peaks
+grace-sched: 181534-6313d0 waits: the last slot is kept for the critical server:CIRISServer-a629: cargo build --bin, which is waiting
+grace-sched: 181534-6313d0 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-rratio/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-rratio/L27/BT.req /home/emoore/CIRISHolon/.claude/data-rratio/L27/BT
+br1ref answer kernel: 96 requests
+grace-sched: 181534-6313d0 done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 182517-5aeeb2 queued: holon:c131 rank-ratio1 referee kernel mode L27 P-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 182517-5aeeb2 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-rratio/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-rratio/L27/PB.req /home/emoore/CIRISHolon/.claude/data-rratio/L27/PB
+br1ref answer kernel: 96 requests
+grace-sched: 182517-5aeeb2 done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS box 27: 96 of 96 referee series equal lane R's bit for bit; P-BITS (the turn moved by 1e-9): 96 of 96 differ
+G-BITS box 27 GREEN; P-BITS CONVICTED

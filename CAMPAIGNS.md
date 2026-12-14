@@ -583,6 +583,13 @@ The sources are opened in
   of one 6 by 6 form, the six copies with their spin, give the measured rate of every light start at a median
   within `0.04 %` at the smallest turn (`0.98681` to `1.01509` over the 5 runs). Next line: the form's levels at
   the size of turn the hand gives (44), against the measured mass ratios, with the mixing (135).
+  RANK-RATIO-1 read (2026-12-13, `conformance/unify/RANK_RATIO1_RESULTS.md`; stake `e21d0f4e`, amendment 1 `a416855d`;
+  run on `unify/rank-ratio1-run` at `dd8c9fb6`): every gate green on the boxes of 15, 21 and 27, every gate plant
+  convicted, the second read equal on 36 of 36 tables. All eight lines fire R-NOT-READ: `e_3` changes its law with the
+  box, and on the box of 15 the even start is not lighter than the odd. The light levels cross with the read's rate
+  (the odd pair rises with it, the even three fall), on 7, 5 and 5 of 9 cells; `o_2 / o_1 = 3.993`, `4.005`, `4.000`
+  against `4`. No ratio is read. Owed: a pairing whose mass order holds (this campaign's next stake), and the read's
+  own rate (campaign 44's HAND-6).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read

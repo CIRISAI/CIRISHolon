@@ -1,0 +1,9 @@
+br3ref mirror: tag C0, L 27, eps 7.595486111e-4, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C0x34, L 27, eps 7.595486111e-4, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C0x14, L 27, eps 7.595486111e-4, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C1, L 27, eps 1.519097222e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C34, L 27, eps 1.519097222e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C14, L 27, eps 1.519097222e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C2, L 27, eps 3.038194444e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C2x34, L 27, eps 3.038194444e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C2x14, L 27, eps 3.038194444e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped

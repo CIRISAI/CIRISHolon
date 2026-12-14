@@ -660,6 +660,19 @@ The sources are opened in
   between its coupling and the engine's; that a coupling is such a share, as a derivation; a partner spectrum in place
   of one common scale.
 
+  The gauge couplings' row (2026-12-13, `conformance/unify/FORCE_WHOLE.md`, `lean/CIRISHolon/ForceWhole.lean`, 20
+  theorems, zero errors; survey `conformance/kernel_spike/SURVEY_LAST_COUPLING.md`): the share sentence for a force
+  is split into its two parts and the first is proved. The chance a hop's turn by `theta t` takes a thing is exactly
+  `(1 - n_a^2) sin^2(theta t / 2)`, so the squared coupling is `(1 - n_a^2) theta^2 / 4` at first order (`theta^2 / 6`
+  on colour's axis), the next order fourth in the angle. With that form and one whole on the sixteen, every force's
+  `g^2` is `1/2`, light's `3/16`, and `1 / alpha_U = 8 pi` (`force_whole`, `light_whole`). The whole itself is not
+  given by the meeting's bookkeeping: it keeps the pair's whole at every strength, so it fixes that what is taken is
+  returned, never how much (`whole_fixes_no_strength`). The row's derivation stands on one named hypothesis, `hone`:
+  one act on the complete sixteen takes one whole in total. Owed: the force's act defined as one event on the sixteen
+  with its outcomes, and the theorem that the walk's act takes one word per act; then the running from the cell to
+  the meeting scale, which needs the unified theory's states above it (JOIN-RATE-1's owed factors). Convergent with
+  Terazawa, Chikashige and Akama (1977), who reach `sin^2 theta_W = 3/8` and the gluon coupling at `8/3` of the fine
+  structure constant from Bjorken's condition on composite vector fields; credited by name.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

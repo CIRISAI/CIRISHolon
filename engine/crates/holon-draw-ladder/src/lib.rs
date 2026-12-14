@@ -268,6 +268,29 @@ pub fn is_figure(m: &holon_draw::Instance, dpr: f64) -> bool {
     m.kind == holon_draw::Kind::Quad || m.size[0].abs() <= 24.0 * dpr as f32
 }
 
+/// The dark backings of the labels that had to lie on the picture (no clear place in the window):
+/// one near-opaque box round each, and one round labels stacked a line apart over each other, so
+/// a block of words reads as one. `forced` is [`layout_labels`]'s mark, one per label.
+pub fn label_backings(labels: &[Label], forced: &[bool], text: &mut dyn holon_draw::ui::Text, width: f64, height: f64, dpr: f64) -> Vec<[f32; 4]> {
+    let d = dpr as f32;
+    let mut rects: Vec<[f32; 4]> = labels.iter().zip(forced).filter(|(_, f)| **f).map(|(l, _)| label_rect(l, text, width, height, dpr)).collect();
+    rects.sort_by(|a, b| a[1].total_cmp(&b[1]));
+    let mut blocks: Vec<[f32; 4]> = Vec::new();
+    for r in rects {
+        // [x0, y0, x1, y1]
+        let b = [r[0], r[1], r[0] + r[2], r[1] + r[3]];
+        if let Some(last) = blocks.last_mut() {
+            let near = b[1] - last[3] <= 0.6 * r[3] && b[0] < last[2] && last[0] < b[2];
+            if near {
+                *last = [last[0].min(b[0]), last[1], last[2].max(b[2]), last[3].max(b[3])];
+                continue;
+            }
+        }
+        blocks.push(b);
+    }
+    blocks.into_iter().map(|b| [b[0] - 8.0 * d, b[1] - 4.0 * d, b[2] - b[0] + 16.0 * d, b[3] - b[1] + 8.0 * d]).collect()
+}
+
 /// Farther than this (CSS pixels) from the point of the thing it names, a label is joined to it
 /// by a leader line.
 pub const LEADER_CSS: f32 = 56.0;

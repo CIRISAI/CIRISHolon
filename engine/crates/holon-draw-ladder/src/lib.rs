@@ -1189,9 +1189,11 @@ impl Ladder {
                     let cand = make(cx, lines, y);
                     let clear = cand.iter().all(|l| {
                         let r = label_rect(l, text, width, height, dpr);
-                        // a little air round each line of the sentence
+                        // a little air round each line of the sentence; more against the labels and
+                        // figures, so the sentence's pill and a label's backing never touch
+                        let near = [r[0] - 22.0 * d, r[1] - 12.0 * d, r[2] + 44.0 * d, r[3] + 24.0 * d];
                         let r = [r[0] - 4.0 * d, r[1] - 2.0 * d, r[2] + 8.0 * d, r[3] + 4.0 * d];
-                        others.iter().all(|o| !rects_meet(&r, o)) && !(keep_off_drawing && covers_drawing(&r, &self.drawn_marks))
+                        others.iter().all(|o| !rects_meet(&near, o)) && !(keep_off_drawing && covers_drawing(&r, &self.drawn_marks))
                     });
                     if clear {
                         return cand;

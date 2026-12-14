@@ -1,6 +1,7 @@
 # TURN-SPREAD-1: the turn on all three axes with the hand's spread, and whether the spread gives a second light scale
 
-**DRAFT 2026-12-14, revised after one adversarial review; for the lead's word to freeze.** The draft as reviewed is
+**FROZEN 2026-12-14 by the lead, at the revision `ee6ebdad` and this commit, which records the lead's four rulings of
+2026-12-14 alone ("The lead's rulings", below).** The draft as reviewed is
 `0eb58a60`. The review is `turn_spread1_prefreeze/REVIEW.md`, unchanged as sent; the answer to each of its 17 findings
 is `turn_spread1_prefreeze/REVIEW_RESPONSE.md`, and every finding is applied in this one pass ("What the review changed",
 at the end). Campaign 131, with 44 beside it. Branch `unify/turn-spread1`, made from `origin/main` at `64fcbe88`. The
@@ -55,6 +56,19 @@ from `0.8174513` to `0.8174023`; the spread alone `0.82439`; three axes alike at
 place 0 at `k'_a = k_(a+1)`, `e'_a = e_(a+1)`, the six rates to `2.2e-16`.
 
 **The forecast from both, counting zero:** ONE-SCALE, with the spread's own move first order in the spread.
+
+## The lead's rulings, 2026-12-14
+
+Given on the revision `ee6ebdad`, after the review and its answer, before any instrument code or read. Seen before
+them: the review, its answer, and the drafter's and the review's arithmetic in "Seen".
+
+1. **G-REPLAY** through the per-axis path on RANK-RATIO-1's nine canonical digests, its plant `eps` doubled, stands in
+   place of the surveyed G-ZERO ("`a = 0` reproduces BREAK-RANK-ONE-3's `0.791`"): accepted.
+2. **G-SAME's plant**, `g_1`'s order in the turn moved by one on the box of 27 (P-SAME), in place of the surveyed
+   "`e_3` with no cone": accepted.
+3. **G-FORM's band `[0.875, 1.125]` on the five sorted ranks**, extending RANK-RATIO-1's ruling on four named starts:
+   accepted, a ruling of 2026-12-14.
+4. **Read as staked.** A forecast is not a read.
 
 ## 0. The spine and the record, read first
 
@@ -215,8 +229,8 @@ away from the other four, at what order in the spread?
   mirror modes.
 - **G-FORM.** At every one of the 270 cells, for each rank `i = 1 .. 5`, the median over the modes where all five starts
   are one rate of `g_i / G_(i)`, matched one to one by rank, lies in `[0.875, 1.125]`. The bar is the one-rate
-  condition's width, RANK-RATIO-1's G-FORM ruling; that ruling held four named starts, and this stake holds the five
-  sorted ranks to it.
+  condition's width, RANK-RATIO-1's G-FORM ruling; that ruling held four named starts, and the lead's ruling of
+  2026-12-14 (ruling 3) holds the five sorted ranks to it.
 - **G-AGREE.** At every one of the 243 line cells, `r(cell) / r_k(cell)` lies in `[7/9, 9/7]`, the width `phi`.
 - **G-SAME.** For each of `g_1 .. g_5`, its order in the turn, the median over the modes of the least-squares slope of
   `ln g_i` against `ln eps_i` over the 3 rungs at `t = 1/2`, `s = 1`, `o = 0`, lies in the same cell on the three boxes,

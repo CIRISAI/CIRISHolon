@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "cosmos.frame",
   "name": "the universe as a grid of frames",
-  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. The two sectors take opposite step orders, the CPT-consistent pairing, with no CP phase in the decay. The walk on this grid is measured in a two-sector leptogenesis model: on frames of fixed duration the two step orders differ at first order in one over the frame count with the predicted coefficient (the declaration cosmos.frame_walk); the observed excess puts the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV (5.56e4 to 2.55e4 frames per Hubble time); at inputs fixed in advance the walk gives a final horizon 1.929 times the measured one, and the lightest neutrino 2.24 meV with normal ordering summing to 61.36 meV (the declaration cosmos.frame_join). The floor claim of this declaration is on the ladder with a fixed number of frames per Hubble time: the order coefficient's maximum is at least 0.294581. The cell is exactly one Planck length.",
+  "plain": "The universe taken as one holon that runs on a grid: a cell of 4 sqrt(ln 2) / 3 = 1.110 Planck lengths, a frame of as many Planck times, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its values and its formula. The two sectors take opposite step orders, the CPT-consistent pairing, with no CP phase in the decay. The walk on this grid is measured in a two-sector leptogenesis model: on frames of fixed duration the two step orders differ at first order in one over the frame count with the predicted coefficient (the declaration cosmos.frame_walk); the observed excess puts the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV (5.56e4 to 2.55e4 frames per Hubble time); at values fixed in advance the walk gives a final horizon 1.929 times the measured one, and the lightest neutrino 2.24 meV with normal ordering summing to 61.36 meV (the declaration cosmos.frame_join). The floor claim of this declaration is on the ladder with a fixed number of frames per Hubble time: the order coefficient's maximum is at least 0.294581. The cell is 4 sqrt(ln 2) / 3 Planck lengths, the step of three cells holding one word counted whole (lean/CIRISHolon/ClosedGroup.lean, cell_of_sixteen); the parameters' counts are in Planck lengths and Planck times, the first block of conformance/omega/FRAME_SUMMARY.txt, and its second block counts them in cells and frames at the cell's own length.",
   "status": "measured",
   "standing": "recorded",
   "carrier": {
@@ -176,7 +176,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "cell = 1.616255e-35 m frame = 5.391247e-44 s",
-        "note": "input, as the engine used it: the cell is put in as exactly one Planck length, not derived; the ratios n / N and dark energy's share, the tanh form and the capacity as an entropy do not depend on it"
+        "note": "the Planck length, the unit of the summary's first block; the cell is derived, 4 sqrt(ln 2) / 3 = 1.110073 Planck lengths, 1.794161e-35 m, the step of three cells holding one word counted whole (lean/CIRISHolon/ClosedGroup.lean, cell_of_sixteen), and the summary's second block counts at it; the ratios n / N and dark energy's share, the tanh form and the capacity as an entropy do not depend on it"
       }
     },
     "frame": {
@@ -185,7 +185,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "cell = 1.616255e-35 m frame = 5.391247e-44 s",
-        "note": "input, as the engine used it"
+        "note": "the Planck time, the unit of the summary's first block; the frame is the cell's factor of Planck times, 5.984677e-44 s (the summary's second block)"
       }
     },
     "hubble_constant": {
@@ -194,7 +194,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "h0 = 6.740000e1 km/s/Mpc omega_lambda = 6.850000e-1",
-        "note": "input, as the engine used it"
+        "note": "a measured observable the summary reads: the Hubble rate today, Planck 2018 (arXiv:1807.06209, Table 2, 67.36 +- 0.54; conformance/sources/SOURCES1.md), at the record's rounding 67.4; with the cell it gives the horizon now, n = 7.649854e60 cells"
       }
     },
     "dark_energy_fraction": {
@@ -203,35 +203,35 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "h0 = 6.740000e1 km/s/Mpc omega_lambda = 6.850000e-1",
-        "note": "input, as the engine used it; the frame reads it as (n / N)^2"
+        "note": "the frame's own share of dark energy, (n / N)^2 = 0.685 with n the horizon now and N its final size; the record derives N from flatness and the matter the frame counts, giving 0.6876 (conformance/omega/DERIVE_N_NOTE.md, OBJECT.md item 6); measured beside, Planck 2018, 0.6847 +- 0.0073 (conformance/sources/SOURCES1.md); the summary reads 0.685"
       }
     },
     "speed_of_light": {
       "value": 299792458,
       "unit": "metres per second",
       "source": {
-        "external": "input: the SI definition"
+        "external": "defined: the SI definition, exact"
       }
     },
     "megaparsec": {
       "value": 3.0857e22,
       "unit": "metres",
       "source": {
-        "external": "input, as used"
+        "external": "a unit: the megaparsec at the round value the engine carries (frame.rs)"
       }
     },
     "julian_year": {
       "value": 31557600,
       "unit": "seconds",
       "source": {
-        "external": "input, as used: 365.25 days"
+        "external": "a unit: the Julian year, 365.25 days"
       }
     },
     "proton_electron_mass_ratio": {
       "value": 1836.15267343,
       "unit": "relative",
       "source": {
-        "external": "input: CODATA 2018 (1836.15267343(11)), typed from the published table"
+        "external": "measured: CODATA 2018 (1836.15267343(11)), typed from the published table"
       }
     },
     "hubble_rate": {
@@ -247,7 +247,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "n = 8.491895e60 cells n_final = 1.026028e61 cells n_over_n_final = 8.276473e-1",
-        "note": "n; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "n; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "horizon_today_fraction": {
@@ -256,7 +256,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "n = 8.491895e60 cells n_final = 1.026028e61 cells n_over_n_final = 8.276473e-1",
-        "note": "n / N; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "n / N; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "horizon_final_radius": {
@@ -265,7 +265,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "n = 8.491895e60 cells n_final = 1.026028e61 cells n_over_n_final = 8.276473e-1",
-        "note": "N; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "N; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "cosmological_constant_cell": {
@@ -274,7 +274,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "record_written_fraction = 6.850000e-1 lambda_cell_units = 2.849723e-122 cell^-2",
-        "note": "3 / N^2; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "3 / N^2; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "cosmological_constant_si": {
@@ -283,7 +283,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "lambda_cell_units = 2.849723e-122 cell^-2 lambda_per_m2 = 1.090895e-52 m^-2",
-        "note": "3 / (N x cell)^2; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "3 / (N x cell)^2; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "record_capacity": {
@@ -292,7 +292,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "n_frames_gyr = 1.752849e1 Gyr record_capacity = 3.307262e122 nats",
-        "note": "formula: pi x N^2; the horizon's entropy in nats, a quarter of its area 4 pi N^2 in cell areas (horizon_final_area); engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "formula: pi x N^2; the horizon's entropy in nats, a quarter of its area 4 pi N^2 in cell areas (horizon_final_area); engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "horizon_final_area": {
@@ -308,7 +308,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "record_written_fraction = 6.850000e-1 lambda_cell_units = 2.849723e-122 cell^-2",
-        "note": "(n / N)^2; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "(n / N)^2; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "record_unwritten_fraction": {
@@ -324,7 +324,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "age = 8.075669e60 frames age_gyr = 1.379634e1 Gyr",
-        "note": "t = (2N/3) atanh(n/N); engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "t = (2N/3) atanh(n/N); engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "age_years": {
@@ -333,7 +333,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "age = 8.075669e60 frames age_gyr = 1.379634e1 Gyr",
-        "note": "the line reads 1.379634e1 Gyr, 1 Gyr being 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "the line reads 1.379634e1 Gyr, 1 Gyr being 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "three_age_over_two_n": {
@@ -351,7 +351,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "n_frames_gyr = 1.752849e1 Gyr record_capacity = 3.307262e122 nats",
-        "note": "N frames in years; 1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "N frames in years; 1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "to_90_percent_frames": {
@@ -360,7 +360,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "to_090 = 1.994590e60 frames to_090_gyr = 3.407524e0 Gyr",
-        "note": "engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "to_90_percent_years": {
@@ -369,7 +369,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "to_090 = 1.994590e60 frames to_090_gyr = 3.407524e0 Gyr",
-        "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "to_99_percent_frames": {
@@ -378,7 +378,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "to_099 = 1.002793e61 frames to_099_gyr = 1.713155e1 Gyr",
-        "note": "engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "to_99_percent_years": {
@@ -387,7 +387,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "to_099 = 1.002793e61 frames to_099_gyr = 1.713155e1 Gyr",
-        "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "to_999_percent_frames": {
@@ -396,7 +396,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "to_0999 = 1.791842e61 frames to_0999_gyr = 3.061153e1 Gyr",
-        "note": "engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "to_999_percent_years": {
@@ -405,7 +405,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "to_0999 = 1.791842e61 frames to_0999_gyr = 3.061153e1 Gyr",
-        "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the values above agrees digit for digit"
       }
     },
     "order_coefficient_lowest_maximum": {
@@ -430,14 +430,14 @@
       "value": 1.220890e19,
       "unit": "GeV",
       "source": {
-        "external": "input: the Planck mass energy, CODATA 2018 (1.220890(14) e19 GeV), typed from the published table"
+        "external": "measured: the Planck mass energy, CODATA 2018 (1.220890(14) e19 GeV), typed from the published table"
       }
     },
     "proton_mass_energy": {
       "value": 0.93827208816,
       "unit": "GeV",
       "source": {
-        "external": "input: the proton mass energy, CODATA 2018 (938.27208816(29) MeV), typed from the published table"
+        "external": "measured: the proton mass energy, CODATA 2018 (938.27208816(29) MeV), typed from the published table"
       }
     },
     "proton_reversal_amplitude": {
@@ -509,7 +509,7 @@
       "source": {
         "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
-        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at values fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "final_horizon_from_walk_low": {
@@ -518,7 +518,7 @@
       "source": {
         "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
-        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at values fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "final_horizon_from_walk_high": {
@@ -527,7 +527,7 @@
       "source": {
         "path": "archive/2026-12-02/OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
-        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at values fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "frames_at_the_epoch": {
@@ -536,7 +536,7 @@
       "source": {
         "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
-        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at values fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "lightest_neutrino_mass": {
@@ -545,7 +545,7 @@
       "source": {
         "path": "archive/2026-12-02/OBJECT.md",
         "quote": "The same relation gives the lightest neutrino `2.24` meV.",
-        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at values fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     }
   },
@@ -559,7 +559,7 @@
   ],
   "remainder": "the Record itself, written to record_written_fraction today and never fully (TIERS.md section 4)",
   "not_claimed": [
-    "The grid, age and remaining-life figures are arithmetic on the inputs named under parameters, each with its formula. H0, the dark-energy fraction and the Planck units are published values used at their published size; the dark-energy fraction here is the measured density fraction, which the frame reads as the written share of the Record.",
+    "The grid, age and remaining-life figures are arithmetic on the values named under parameters, each with its formula. H0, the dark-energy fraction and the Planck units are published values used at their published size; the dark-energy fraction here is the measured density fraction, which the frame reads as the written share of the Record.",
     "Two sentences that the frame makes true are convergent findings, not new: mass as a reversal rate with Feynman's checkerboard, and the horizon's capacity with holographic dark energy (OBJECT.md, The frame).",
     "The horizon does not stop growing at N in finite time: it approaches N and never passes it, so 'remaining life' means the time to reach a stated fraction of N, not a date of ending.",
     "Governance, what is claimed as a row: one claim only, the floor on the order coefficient's maximum (certificate kind floor): the coefficient's maximum is at least the consumer's budget, with the value realised, order_coefficient_lowest_maximum, beside it. The grid, the age, the remaining life and the six rules are stated values and statements held in this blob (HOLON-DECL.md section 9: a blob, named by the SHA-256 of its stored bytes); none is a row.",

@@ -21,6 +21,16 @@ pub fn cell_in_planck_lengths() -> f64 {
     4.0 * std::f64::consts::LN_2.sqrt() / 3.0
 }
 
+/// A length in Planck lengths, in cells at the cell's own length.
+pub fn in_cells(planck_lengths: f64) -> f64 {
+    planck_lengths / cell_in_planck_lengths()
+}
+
+/// A time in Planck times, in frames at the cell's own length.
+pub fn in_frames(planck_times: f64) -> f64 {
+    planck_times / cell_in_planck_lengths()
+}
+
 /// The frame's numbers with lengths in cells and times in frames at the cell's own length.
 /// Units are in the field names.
 #[derive(Clone, Copy, Debug, PartialEq)]

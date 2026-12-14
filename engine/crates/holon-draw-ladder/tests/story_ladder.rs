@@ -33,8 +33,8 @@ fn the_ladder_now_reaches_down_to_one_planck_cell() {
     assert_eq!(l.rungs[0].z_lo, Z_MIN);
     assert_eq!(l.rungs[0].name, "one cell, one frame");
     assert_eq!(l.rungs.last().unwrap().z_hi, Z_MAX);
-    // at the bottom of the range a view a thousand pixels across is a cell and a half or less
-    let across = frame::cells(10f64.powf(Z_MIN) * 1000.0).unwrap();
+    // at the bottom of the range a view a thousand pixels across is less than one cell (at the cell's own length)
+    let across = holon_closure::cell_length::in_cells(frame::cells(10f64.powf(Z_MIN) * 1000.0).unwrap());
     assert!(across < 1.0, "{across}");
 }
 
@@ -89,10 +89,10 @@ fn every_rung_counts_cells_and_frames_as_the_frame_module_does() {
             let got = l.readouts(z, width);
             let metres = 10f64.powf(z) * width;
             assert_eq!(got.len(), got.iter().filter(|x| !x.engine_fn.is_empty() && !x.label.is_empty()).count(), "{}: every readout names its engine function", r.name);
-            let cells = got.iter().find(|x| x.engine_fn == "frame::cells").unwrap_or_else(|| panic!("{} (rung {i}) has no count of cells", r.name));
-            let frames = got.iter().find(|x| x.engine_fn == "frame::frames").unwrap_or_else(|| panic!("{} has no count of frames", r.name));
-            assert_eq!(cells.value, frame::cells(metres).unwrap(), "{} cells at width {width}", r.name);
-            assert_eq!(frames.value, frame::frames(metres / frame::C_M_S).unwrap(), "{} frames at width {width}", r.name);
+            let cells = got.iter().find(|x| x.engine_fn == "cell_length::in_cells(frame::cells)").unwrap_or_else(|| panic!("{} (rung {i}) has no count of cells", r.name));
+            let frames = got.iter().find(|x| x.engine_fn == "cell_length::in_frames(frame::frames)").unwrap_or_else(|| panic!("{} has no count of frames", r.name));
+            assert_eq!(cells.value, holon_closure::cell_length::in_cells(frame::cells(metres).unwrap()), "{} cells at width {width}", r.name);
+            assert_eq!(frames.value, holon_closure::cell_length::in_frames(frame::frames(metres / frame::C_M_S).unwrap()), "{} frames at width {width}", r.name);
         }
     }
 }
@@ -341,7 +341,7 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
     while t <= hold {
         let z = l.story_zoom(i, t);
         assert_eq!(l.story_at(z), Some(2), "the gap is the story all the way: z = {z}");
-        let cells = frame::cells(10f64.powf(z) * 1000.0).unwrap();
+        let cells = holon_closure::cell_length::in_cells(frame::cells(10f64.powf(z) * 1000.0).unwrap());
         let line = l.story_status(z, 1000.0);
         assert_eq!(line, format!("Cells across this view: {}", story::plain_number(cells)));
         if let Some((pz, pc, pl)) = &last {
@@ -470,8 +470,8 @@ fn horizon_now_is_13_80_gyr() {
     close(Universe::frames_to_gyr(now), 13.80, 5e-3, "now, in billions of years");
     // and the readout beside it says so, from the engine
     let r = h.readouts(23.7, 1000.0);
-    let age = r.iter().find(|x| x.engine_fn == "frame::age_frames").unwrap();
-    close(age.value, now, 1e-12, "the age at now");
+    let age = r.iter().find(|x| x.engine_fn == "cell_length::in_frames(frame::age_frames)").unwrap();
+    close(age.value, holon_closure::cell_length::in_frames(now), 1e-12, "the age at now, in frames at the cell's own length");
     h.set_control(c.stops[2].1);
     assert_eq!(h.control().unwrap().value, c.stops[2].1);
 }
@@ -481,7 +481,7 @@ fn horizon_numbers_are_the_registrys() {
     let mut h = Horizon::new();
     let r = h.readouts(23.7, 1000.0);
     let get = |f: &str| r.iter().find(|x| x.engine_fn == f).unwrap_or_else(|| panic!("no readout from {f}")).value;
-    close(get("frame::final_horizon_cells"), 1.026028e61, 1e-6, "N");
+    close(get("cell_length::in_cells(frame::final_horizon_cells)"), 9.242892e60, 1e-6, "N in cells");
     close(get("frame::dark_energy_fraction"), 0.685, 1e-3, "dark energy's share now");
     close(get("frame::record_capacity"), 3.307262e122, 1e-6, "the Record's capacity in nats");
     let s = uni().summary();
@@ -507,19 +507,19 @@ fn the_two_ends_are_one_cell_and_the_final_horizon_and_the_walks_circle_is_under
     let one = by("the smallest");
     assert_eq!((one.engine_fn, one.value, one.unit), ("frame::cells", 1.0, "cells"));
     let big = by("the biggest, measured");
-    assert_eq!(big.engine_fn, "frame::final_horizon_cells");
-    close(big.value, 1.026028e61, 1e-6, "N");
+    assert_eq!(big.engine_fn, "cell_length::in_cells(frame::final_horizon_cells)");
+    close(big.value, 9.242892e60, 1e-6, "N in cells");
     // the link, from TABLE_ROWS2_RESULTS.md (tan beta 52.0, closing on 1.00 at 51.9): 1.010e61 cells, 0.985 times measured
     let walk = by("the biggest, from the walk");
-    assert_eq!(walk.engine_fn, "frame::final_horizon_from_epoch");
-    close(walk.value, 1.010e61, 3e-3, "the walk's final horizon");
+    assert_eq!(walk.engine_fn, "cell_length::in_cells(frame::final_horizon_from_epoch)");
+    close(walk.value, 9.100e60, 3e-3, "the walk's final horizon in cells");
     let ratio = walk.value / big.value;
     assert!(ratio > 0.5 && ratio < 2.0, "inside the staked factor of two: {ratio}");
     close(ratio, 0.985, 3e-3, "the ratio to the measured horizon");
     close(by("the joining constant").value, 3.336e65, 1e-3, "N times n-star");
     close(by("the lightest neutrino").value, 2.2404, 2e-3, "the lightest neutrino in meV");
-    close(by("the horizon now").value, 8.491895e60, 1e-6, "n");
-    close(by("the age now").value, 8.075669e60, 1e-6, "age in frames");
+    close(by("the horizon now").value, 7.649854e60, 1e-6, "n in cells");
+    close(by("the age now").value, 7.274900e60, 1e-6, "age in frames at the cell's own length");
     // the picture: two dashed circles about one centre, the walk's 1.93 times the measured
     let mut h = Horizon::new();
     let t = h.tiles(z, 0.0, 1.0);

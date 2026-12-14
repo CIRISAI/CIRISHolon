@@ -373,7 +373,7 @@ pub static SCENES: [StoryScene; 16] = [
         credit: "",
         control: Some("Go back to one cell"),
         fine: &[
-            "Measured in the frame's own closed loop (STEELMAN.md; conformance/unify/TABLE_ROWS2_RESULTS.md): with the measured horizon taken out of the inputs, the loop of the walk, the joining relation and the lightest neutrino closes on the measured horizon at tan beta 51.9 (0.985 at tan beta 52.0, n* = 3.302e4, giving 1.010e61 cells against the measured 1.026e61), and spans 0.64 to 1.89 across tan beta 48.9 to 55.",
+            "Measured in the frame's own closed loop (STEELMAN.md; conformance/unify/TABLE_ROWS2_RESULTS.md): with the measured horizon taken out of the inputs, the loop of the walk, the joining relation and the lightest neutrino closes on the measured horizon at tan beta 51.9 (0.985 at tan beta 52.0, n* = 2.975e4 frames (3.302e4 Planck times), giving 9.100e60 cells against the measured 9.243e60 (1.010e61 against 1.026e61 Planck lengths)), and spans 0.64 to 1.89 across tan beta 48.9 to 55.",
             "Two dashed circles, seen from above and named on the picture: the final horizon measured in the sky (N), and the final horizon the closed loop gives, landing right on top of it. The solid circle is the horizon growing on the engine's clock toward the measured one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
             "At the top quark's own tan beta (49.26, THIRD-JOIN-1) the loop gives 1.733 times the measured horizon with a cell of one Planck length, and lands on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the Standard Model's coefficient (amendments 1 and 2). One tan beta for the loop and the top quark is campaign 136.",
         ],
@@ -532,14 +532,16 @@ pub struct Readout {
 
 /// The two counts every rung carries: how many cells across the view, and how many frames light
 /// takes to cross it, for a view `width_px` device pixels wide at zoom `z` (log10 metres per
-/// pixel). Both from `holon_closure::frame`.
+/// pixel). Both from `holon_closure::frame`, in cells and frames at the cell's own length,
+/// `4 sqrt(ln 2) / 3` Planck lengths (`holon_closure::cell_length`, `ClosedGroup.lean`).
 pub fn view_readouts(z: f64, width_px: f64) -> Vec<Readout> {
+    use holon_closure::cell_length::{in_cells, in_frames};
     let metres = 10f64.powf(z) * width_px;
-    let cells = holon_closure::frame::cells(metres).unwrap_or(f64::NAN);
-    let frames = holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN);
+    let cells = in_cells(holon_closure::frame::cells(metres).unwrap_or(f64::NAN));
+    let frames = in_frames(holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN));
     vec![
-        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "frame::cells" },
-        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "frame::frames" },
+        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "cell_length::in_cells(frame::cells)" },
+        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "cell_length::in_frames(frame::frames)" },
     ]
 }
 
@@ -895,8 +897,9 @@ pub fn summary_rows(s: &holon_closure::frame::Summary) -> [(&'static str, f64, &
 }
 
 /// The live line a rung with nothing of its own to say shows: the count of cells across a view
-/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells`.
+/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells` in cells
+/// at the cell's own length (`holon_closure::cell_length::in_cells`).
 pub fn cells_line(z: f64, width_px: f64) -> String {
-    let cells = holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN);
+    let cells = holon_closure::cell_length::in_cells(holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN));
     format!("Cells across this view: {}", plain_number(cells))
 }

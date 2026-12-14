@@ -37,6 +37,7 @@ in general (`E (k)` mixes the blocks, `U (k)` turns the spin). Its levels' bound
 a normal (here unitary) matrix, which Mathlib has for Hermitian matrices only (`Matrix.IsHermitian.spectral_theorem`);
 and the Bauer and Fike bound, that each eigenvalue of `A + Δ` with `A` normal lies within the operator norm of `Δ` of
 an eigenvalue of `A`. With both, the 4 by 4 bound follows from this file's Lipschitz bounds on `U` and on `E`.
+Paid by NORMAL-GAP (`NormalGap.lean`, `node_gap_4x4`, #424).
 -/
 import Mathlib
 import CIRISHolon.ClosedGroupLead

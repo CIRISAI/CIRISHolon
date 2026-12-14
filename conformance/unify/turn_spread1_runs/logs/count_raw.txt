@@ -1,0 +1,4 @@
+count 15 rule 72
+count 21 rule 108
+count 27 rule 108
+count 27 nocone 144

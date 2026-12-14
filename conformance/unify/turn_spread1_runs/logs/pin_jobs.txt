@@ -1,0 +1,73 @@
+grace-sched: 094234-b162a8 queued: holon:c131 turn-spread1 G-FORM-PIN, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 094234-b162a8 running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- $r; node '/home/emoore/CIRISHolon/.claude/wt-tsrun/confor
+file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39
+  const c = (re, im = 0) => [re, im], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mulc = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], conj = (a) => [a[0], -a[1]], abs2 = (a) => a[0] * a[0] + a[1] * a[1];
+                                                                                                                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at conj (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39:216)
+    at Rreg (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:67:54)
+    at Hof (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:71:57)
+    at file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:80:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39
+  const c = (re, im = 0) => [re, im], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mulc = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], conj = (a) => [a[0], -a[1]], abs2 = (a) => a[0] * a[0] + a[1] * a[1];
+                                                                                                                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at conj (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39:216)
+    at Rreg (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:67:54)
+    at Hof (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:71:57)
+    at file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:80:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39
+  const c = (re, im = 0) => [re, im], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mulc = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], conj = (a) => [a[0], -a[1]], abs2 = (a) => a[0] * a[0] + a[1] * a[1];
+                                                                                                                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at conj (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39:216)
+    at Rreg (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:67:54)
+    at Hof (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:71:57)
+    at file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:80:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39
+  const c = (re, im = 0) => [re, im], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mulc = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], conj = (a) => [a[0], -a[1]], abs2 = (a) => a[0] * a[0] + a[1] * a[1];
+                                                                                                                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at conj (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39:216)
+    at Rreg (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:67:54)
+    at Hof (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:71:57)
+    at file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:80:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39
+  const c = (re, im = 0) => [re, im], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mulc = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], conj = (a) => [a[0], -a[1]], abs2 = (a) => a[0] * a[0] + a[1] * a[1];
+                                                                                                                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at conj (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:39:216)
+    at Rreg (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:67:54)
+    at Hof (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:71:57)
+    at file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/six_spin/sixspin_axes.mjs:80:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+grace-sched: 094234-b162a8 done: rc 0, 140 s, need 0.13 GB (memory.peak 0.17, estimate 0.5)

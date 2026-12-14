@@ -86,6 +86,17 @@ fn main() {
             println!("G-Z7: plants {} against {} on N = {}, nr = {}: |delta_gamma difference| {:.3e} against 1e-10: {}", r.get("plants"), f.get("plants"), f.get("N"), f.get("nr"), d, if ok { "green" } else { "RED" });
             ok
         }
+        "gz6" => {
+            // gz6 <main>: G-Z6 and the axes on the main line alone (the lead's early read)
+            let m = Line::load(&a[1]);
+            let (p, mm) = deltas(&m.e(), c_o());
+            let spread = |x: [f64; 3]| x.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - x.iter().cloned().fold(f64::INFINITY, f64::min);
+            println!("lam {} N {} nr {}: delta_plus,j = {:.9e} {:.9e} {:.9e} (spread {:.3e}); delta_minus,j = {:.9e} {:.9e} {:.9e} (spread {:.3e})",
+                m.get("lam"), m.get("N"), m.get("nr"), p[0], p[1], p[2], spread(p), mm[0], mm[1], mm[2], spread(mm));
+            let ok = spread(p) <= B / 3.0 && spread(mm) <= B / 3.0;
+            println!("G-Z6: against b / 3 = {:.3e}: {}; delta_gamma = {:.9e}", B / 3.0, if ok { "green" } else { "RED" }, (mean3(p) + mean3(mm)) / 2.0);
+            ok
+        }
         "gz5" => {
             // gz5 <file> [<ball file>]: with a second file, the exterior of the first and the ball of the second
             let f = Line::load(&a[1]);

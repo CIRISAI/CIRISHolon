@@ -1,134 +1,317 @@
 # The kernel, tier LINE: the read's line on the mesh. The contract the fork is written against
 
-DRAFT 2026-12-14, committed alone for its one adversarial review. No fragment, referee line, pin or scene code exists.
-Names, offsets and operation order are binding once frozen: the gates compare bits.
+REVISED after one adversarial review, not frozen. The draft (`44ce839c` on this branch; first written as `f7cca1a1`)
+was committed alone before any fragment, referee line, pin or scene code existed. The review is
+`line_prefreeze/REVIEW.md`. Its verdict was to rewrite sections 3 and 4, then freeze: B 8, M 7, S 8, N 4. The research
+lead accepted every finding and ruled:
+1. The scene's strength is `u = 0.25`.
+2. The scene reads with `ln_now` on a copy whose mirror is emptied first, by the new export `ln_clear`.
+3. The card takes `FRAME.md`'s own "The part that turns shows in white."
 
-**What it is for.** The research lead's ruling R1(b) of 2026-12-14. The opening's scene 3 ("What a read does") on the
-mesh shows a read turning part of a thing into its mirror. That is tier COPIES' read, `E = cos(theta) - i sin(theta)
-tau_x`, and it has no line. `FRAME.md` says more: "A read looks along one line. What lies along that line is kept
-whole. What lies across it fades a little." This tier draws that statement on the mesh, from the kernel's own numbers.
+The answer to each item is `line_prefreeze/REVIEW_RESPONSE.md`. This revision is the one pass, and nothing has been
+built or run. Names, offsets and operation order are binding once frozen: the gates compare bits.
+
+**What it is for.** The research lead's ruling R1(b) of 2026-12-14. Scene 3 ("What a read does") on the mesh shows a
+read turning part of a thing into its mirror. That is tier COPIES' read, `E = cos(theta) - i sin(theta) tau_x`, and it
+has no line. `FRAME.md` says more: "A read looks along one line. What lies along that line is kept whole. What lies
+across it fades a little." This tier draws that statement on the mesh, from the kernel's own numbers.
 
 **What it rests on.**
-- `CIRISHolon.Read.read`: `read n e v = e v + (1 - e)(n . v) n`. Its theorems:
-  - `dot_read`: along `n` the vector is kept exactly;
+- `CIRISHolon.Read`: `read n e v = e v + (1 - e)(n . v) n`, with these theorems:
+  - `dot_read`: along `n` the vector is kept;
   - `read_across`: across `n` it is multiplied by `e`;
-  - `read_read`: two reads compose;
-  - `read_mixture`: the read with keep `cos 2 theta` is doing nothing with weight `cos^2 theta` and the half-turn
+  - `read_mixture`: the read with keep `cos 2 theta` is doing nothing with weight `cos^2 theta` plus the half-turn
     about the axis with weight `sin^2 theta`;
-  - `count_kept`: the count is never changed.
-- `CIRISHolon.Meeting`: the meeting, the reversible step under a read, shared by the thing and its partner.
-  - `meet_whole`: the pair's whole is kept.
-  - `meet_back`: the step with the other sign undoes it.
-  - `let_go_loses`: the fading is what the partner carried away.
-- `CIRISHolon.MirrorCarrier.carrier` and tier COPIES (`SPEC_COPIES.md`, frozen at `4b43562b`, with amendment 1).
-- `CIRISHolon.OneClass.one_class_read`: the read on one copy leaves the other two as they were.
+  - `count_kept`: the count is unchanged.
+- `CIRISHolon.Meeting`:
+  - `meet_across_thing`: from two things that hold nothing between them, the thing's part across the line shrinks by
+    a factor set by what the partner holds along the line;
+  - `let_go_loses`: when the partner is not kept, the thing's vector is the one read off over both lanes.
+- `CIRISHolon.MirrorCarrier`:
+  - `mix`, `carrier`: tier COPIES' read;
+  - `mix_add`: two reads in a row are one read of the summed angle.
+- `CIRISHolon.OneClass.one_class_read`: a read on one copy leaves the other two as they were.
+- Tier COPIES: `SPEC_COPIES.md`, frozen at `4b43562b`, with amendment 1, certified in `COPIES_RESULTS.md`.
+
+**The hypotheses this tier constructs.**
+- `read_mixture`'s axis `n` is the unit vector `e_a`, and its angle `theta` is set through `u = tan(theta / 2)`.
+  `ln_now` constructs both, from `a` and from `u` by `cp_set_read`'s Cayley form.
+- `meet_across_thing`'s partner holding nothing (its `pz = 0`, all its numbers zero) is constructed by an empty mirror
+  lane. `cp_init(4)` gives one at the start, and `ln_clear` gives one before any read.
+- `one_class_read`'s read is on a single class. `ln_now` and `ln_set_line` construct that by acting on copy `c` alone.
 
 ## 1. The step
 
-The line read on copy `cls` at strength `u` about axis `a` (`a` = 0, 1, 2 for `x`, `y`, `z`) is the COPIES read with the
-partner's half-turn `sigma_a` inserted:
+The line read on copy `c` at strength `u` about axis `a` (`a` = 0, 1, 2 for `x`, `y`, `z`; COPIES' sub-step axes are
+numbered 1 to 3, and `a = k - 1`) is COPIES' read with the partner's half-turn `sigma_a` put in:
 
-    E_a = cos(theta) 1 - i sin(theta) (sigma_a (x) tau_x),     u = tan(theta / 2), as cp_set_read's Cayley form.
+    E_a = cos(theta) 1 - i sin(theta) (sigma_a (x) tau_x),     cc = cos(theta), ss = sin(theta), from u by cp_set_read's form.
 
-On the two lanes, the thing `T` and the mirror `M`, each a two-component spinor `(u, d)` at a site:
+On the two lanes, the thing `T` and the mirror `M`, each a spinor `(u, d)` at a site:
 
-    T' = c T - i s sigma_a M,     M' = c M - i s sigma_a T,     c = cos(theta), s = sin(theta).
+    T' = cc T - i ss sigma_a M,     M' = cc M - i ss sigma_a T.
 
-It is unitary, since `sigma_a (x) tau_x` is Hermitian and squares to one. At a site whose mirror holds nothing,
-`T' = c T` and `M' = -i s sigma_a T`. The thing's state, taken over both lanes, becomes
-`c^2 rho + s^2 sigma_a rho sigma_a`. On its flavour vector `B` that is exactly `read_mixture` with keep
-`e = cos(2 theta) = c^2 - s^2`:
-- the part along axis `a` is kept;
-- what lies across is multiplied by `e`;
+The step is unitary, because `sigma_a (x) tau_x` is Hermitian and squares to one.
+
+At a site whose mirror holds nothing, `T' = cc T` and `M' = -i ss sigma_a T`. The thing's state over both lanes is then
+`cc^2 rho + ss^2 sigma_a rho sigma_a`, and its flavour vector `B` is `read_mixture` with `n = e_a` and keep
+`e = cc^2 - ss^2 = cos 2 theta`, exactly:
+- the part along `a` is kept;
+- the two parts across are multiplied by `e`;
 - the count is kept.
 
-The mirror lane holds the partner's record of the meeting, and drawn in white it is what a read turns. With
-`sigma_a = 1` the step is COPIES' `E` exactly, which `MirrorCarrier.mix` fixes.
+The thing read over both lanes, its partner the lane, is `let_go_loses`'s picture. The mirror lane holds the partner's
+record; drawn in white, it is the part that turns.
 
-In real lanes, with `sigma_z (u, d) = (u, -d)`, `sigma_x (u, d) = (d, u)` and `sigma_y (u, d) = (-i d, i u)`, each
-written component by component in section 3 of the frozen contract with operation order fixed: both outputs from the
-OLD values, each product formed first, then one sum.
+When the mirror is not empty, the along part is still kept, since `sigma_a (x) 1` commutes with the step. Across
+picks up the partner's cross term:
+
+    B_b' = e B_b + sin(2 theta) eps_{b a c} C_c,     C_c = 2 Re sum_sites T^dagger sigma_c M.
+
+So this tier reads the law only on an empty mirror. That is the law's own condition, `meet_across_thing` with
+`pz = 0`.
+
+**The lanes, binding** (the review's B3 table). Notation:
+- `R_u`, `I_u`, `R_d`, `I_d` are the `f64x2` vectors of `u_re`, `u_im`, `d_re`, `d_im`, with the thing in lane 0 and
+  the mirror in lane 1;
+- `swap` is COPIES' `i8x16.shuffle` with indices `8..15, 0..7`;
+- `c` and `s` are splats of `cc` and `ss`.
+
+Every output is formed from the OLD values. Each product is formed first, then one `f64x2.add` or `f64x2.sub`, and every
+minus is `f64x2.sub`.
+
+| `lax` | read | `R_u'` | `I_u'` | `R_d'` | `I_d'` |
+|---|---|---|---|---|---|
+| 0 | plain (COPIES) | `(c*R_u) + (s*swap(I_u))` | `(c*I_u) - (s*swap(R_u))` | `(c*R_d) + (s*swap(I_d))` | `(c*I_d) - (s*swap(R_d))` |
+| 1 | `x` | `(c*R_u) + (s*swap(I_d))` | `(c*I_u) - (s*swap(R_d))` | `(c*R_d) + (s*swap(I_u))` | `(c*I_d) - (s*swap(R_u))` |
+| 2 | `y` | `(c*R_u) - (s*swap(R_d))` | `(c*I_u) - (s*swap(I_d))` | `(c*R_d) + (s*swap(R_u))` | `(c*I_d) + (s*swap(I_u))` |
+| 3 | `z` | `(c*R_u) + (s*swap(I_u))` | `(c*I_u) - (s*swap(R_u))` | `(c*R_d) - (s*swap(I_d))` | `(c*I_d) + (s*swap(R_d))` |
+
+The row `lax = 0` is COPIES' section 4 operand for operand, so it gives the same bits, signed zeros included. It is the
+only row that equals COPIES' read. The table needs no instruction outside G-C0's census.
 
 ## 2. The tier: a fork of COPIES
 
 The tier is `kernel_line.wasm`, built by `build_line.sh` from `src_line/*.wat`, on pages of its own. It is a fork of
-tier COPIES' certified lanes kernel (`kernel_copies.wasm`, COPIES_RESULTS.md) with:
-- the memory, the walk, the consolidator, the marks and every COPIES export unchanged;
-- one more export, `ln_set_line(c: i32, u: f64, a: i32) -> i32`, which sets a pending line read on copy `c` about
-  axis `a`. It takes COPIES' range tests on `c` and `u` and returns `3` for `a` outside 0 to 2, changing nothing. It
-  is applied where COPIES applies its read, at the beat's two ends;
-- one more export, `ln_now(c: i32, u: f64, a: i32) -> i32`, which applies the line read at once, with no travel, then
-  runs the consolidator. The gates read the law through it;
-- one more call to the consolidator: per copy `v` the thing's flavour vector over both lanes and every site, `B_v`,
-  in OUT slots `44 + 3 v + k`, `k` = `x`, `y`, `z`. Each component is a sum from `+0.0` in site index order:
-  - `Bx = 2 (u_re d_re + u_im d_im)`;
-  - `By = 2 (u_re d_im - u_im d_re)`;
-  - `Bz = (u_re u_re + u_im u_im) - (d_re d_re + d_im d_im)`;
+tier COPIES' certified kernel (`src_copies/`), with the memory map, the walk, the marks and COPIES' 17 exports
+unchanged except as listed here.
 
-  each formed per lane, then the thing's lane plus the mirror's.
+**Header.** COPIES' header has two fields this tier uses:
+- offset 28 holds `lax`, the pending read's kind (i32);
+- offset 56 holds `lflag` (i32), which `cp_init` sets to `1` for start 4 and to `0` otherwise, and which any `ln_*`
+  call sets to `1`. Offset 60 stays zero.
 
-Its referee is `holon-kernel-ref/src/line.rs`, `pub struct Line`, the COPIES referee with the step and the sums, `std`
-and `holon_draw` only. It joins the lanes kernel later by digest. On the page it is slot 7 (`SLOTS = 8`); scene 3 takes
-it, and the COPIES slot stays scene 1's, scene 4's and scene 14's.
+**LOG.** COPIES leaves 4 zero bytes in each LOG entry, at `0x84 + 24 b`. This tier writes the logged read's `lax` there.
 
-## 3. Gates (each compares the kernel with the referee, with tier COPIES, or with a derived number)
+**The pending read.** There is one pending read:
+- `cp_set_read` sets `lax <- 0`;
+- `ln_set_line` sets `lax <- a + 1`.
 
-- **G-LN0, the build.** The validator accepts, 0 imports, the pages fixed, COPIES' 17 exports and the 2 new ones and
-  no other, the instruction census of G-C0.
-- **G-LN1, the referee in every bit.** Scripts as G-C1's, drawn from splitmix64 with seed 4, with `ln_set_line` and
-  `ln_now` among the calls: every region of every call bit for bit, and OUT slots 44 to 52.
-- **G-LN2, the fork is COPIES with no line read.** COPIES' 48 pinned scripts replayed on this tier: every byte equal
-  to COPIES' pins.
-- **G-LN3, the read's law** (`dot_read`, `read_across`, `count_kept`). On a copy whose mirror holds nothing, at
-  frames 0 to 9 of the unread stream (starts 1 and 3), before and after `ln_now(c, u, a)` with `u` in `0.25`, `0.5`,
-  `1.0` and each axis. The law holds exactly when the partner's lane starts empty: a mirror that already holds part of
-  the thing meets it again, and that is `Meeting.lean`'s general step, not `read_mixture`.
-  - `B_c`'s component along `a` is kept within `B_al`;
-  - the two across are multiplied by `e = (1 - q)^2 - (2u)^2` over `(1 + q)^2`, with `q = u u`, within `B_ac`;
-  - the copy's count `n_c` is kept within `B_n`.
+At the beat's two ends the read applied is the logged `lax`'s row of the table. `cp_back` applies the logged row with
+`-ss`. Every COPIES script leaves `lax = 0` and `lflag = 0`, so the header, LOG and every other byte is COPIES'.
 
-  The bounds are derived in the frozen contract from the step's rounding, per the frozen COPIES bars.
-- **G-LN4, the meeting runs backward** (`meet_back`). `ln_now(c, u, a)` then `ln_now(c, -u, a)` returns every lane
-  of copy `c` to its start within `2.2e-16` per value. The whole, thing plus mirror, is kept through each step
-  (`meet_whole`).
-- **G-LN5, one copy only** (`one_class_read`). The two copies the line read does not sit on are their unread selves in
-  every bit.
-- **G-LN6, two reads are one stronger read** (`read_read`). Two `ln_now` about one axis with keeps `e1` and `e2`
-  multiply the across part by `e1 e2`, within the bound. This holds only where the mirror held nothing before the
-  first read. The gate takes the second read from a fresh mirror, as the scene does between beats.
+**Start 4.** `cp_init(4)`:
+- zeroes as COPIES does;
+- in every copy at the centre, on lane 0, sets `u_re <- 0.75`, `u_im <- 0.0`, `d_re <- 0.5`, `d_im <- 0.25`. These are
+  exact dyadics: count `0.875`, `B = (0.75, 0.375, 0.25)`;
+- leaves the mirror empty;
+- sets `lflag <- 1`;
+- then runs the consolidator and writes the marks.
 
-**Plants.** Each must turn its gate red:
-- P-LN0: an extra export;
-- P-LN1: one byte of a pinned record;
-- P-LN2: the consolidator's `By` term written with the wrong sign, which breaks only the new slots. G-LN2 compares
-  COPIES' bytes, so P-LN2's twin is P-LN2b: the line read applied with `ln_set_line` pending when it should not be;
-- P-LN3: `sigma_a` taken as `1`, the COPIES read, so that the across part keeps `cos^2 theta` of its length in place
-  of `e`;
-- P-LN4: the mirror's line `M' = c M + i s sigma_a T`, so that the step no longer runs backward;
-- P-LN5: the read applied to copy `(cls + 1) mod 3`;
-- P-LN6: `e` formed as `c^2` in the referee's bound check, which G-LN6 convicts against the kernel.
+Starts 1 to 3 are COPIES'.
+
+**The flavour vector.** When `lflag = 1`, and only then, the consolidator writes per copy `v` the thing's flavour
+vector over both lanes and every site, `B_v`, into OUT slots `44 + 3 v + k`, with `k` = 0, 1, 2 for `x`, `y`, `z`.
+- Per site it forms, in `f64x2`, lane by lane:
+  - `bx = (u_re * d_re) + (u_im * d_im)`;
+  - `by = (u_re * d_im) - (u_im * d_re)`;
+  - `bz = ((u_re * u_re) + (u_im * u_im)) - ((d_re * d_re) + (d_im * d_im))`.
+- Each is summed from `+0.0` in site index order.
+- After the pass over the sites, in scalar: `Bx = 2.0 * (lane0 + lane1)` of the `bx` sum, the same for `By`, and `Bz = lane0 + lane1`.
+
+When `lflag = 0` slots 44 to 63 stay `0.0`, as COPIES has them.
+
+**Three more exports** (20 in all).
+- `ln_set_line(c: i32, u: f64, a: i32) -> i32` sets a pending line read. It returns:
+  - `2` if `c` is outside -1 to 2;
+  - else `1` if `u` fails COPIES' two range tests;
+  - else `3` if `a` is outside 0 to 2.
+
+  In each of those cases nothing changes. Otherwise it does what `cp_set_read(c, u)` does, then sets `lax <- a + 1`
+  and `lflag <- 1`, and returns `0`. `ln_set_line(-1, u, a)` sets no read (`cls = -1`) and `lax <- 0`.
+- `ln_now(c: i32, u: f64, a: i32) -> i32`:
+  - returns `2` if `c` is outside 0 to 2, `1` if `u` fails the range tests, or `3` if `a` is outside 0 to 2, in that
+    order, and then changes nothing;
+  - otherwise forms `q = u * u`, `w = 1.0 + q`, `cc = (1.0 - q) / w` and `ss = (u + u) / w`, as `cp_set_read` does;
+  - writes `cc` and `ss` into OUT slots 53 and 54;
+  - applies row `a + 1` of the table at every site of copy `c`;
+  - sets `lflag <- 1`, then runs the consolidator and writes the marks;
+  - returns `mark_count`.
+
+  It touches neither `t`, LOG, the pending read nor any other copy, and `cp_back` does not undo it.
+- `ln_clear(c: i32) -> i32` empties copy `c`'s mirror lane:
+  - returns `2` if `c` is outside 0 to 2, and changes nothing;
+  - otherwise stores `+0.0` in lane 1 of the copy's four reals at every site;
+  - sets `lflag <- 1`, then runs the consolidator and writes the marks;
+  - returns `mark_count`.
+
+  It is the start of a fresh meeting with a new, empty partner, and nothing else. It does not let the old partner go
+  with the mixture kept: a pure state on two lanes cannot hold the mixture without its partner. After a read,
+  `ln_clear` leaves the thing's lane, `cc T`, whose normalised vector is the vector before the read. The scene
+  therefore draws the law from a read on an emptied mirror, and only from that read.
+
+**The referee** is `holon-kernel-ref/src/line.rs`, `pub struct Line`. It is COPIES' referee with the table, start 4,
+the sums and the three exports, using `std` and `holon_draw` only. The tier joins the lanes kernel later by digest.
+
+**On the page** it takes slot 7, and the page changes with it:
+- `tier.rs`: `SLOTS = 8`, the `attached` array literal of eight `None`s, `LINE_SLOT`, `is_line`, and the claimed
+  bitmask;
+- `tier.js`: `SLOTS`, the relay's file map (`line: "kernel_line.wasm"`), `isLine`, `LINE_LAYOUT` (`cp_marks_ptr`,
+  `cp_mark_count`);
+- `tier::Call` gains the codes 24 (`LnInit4` as `cp_init(4)`), 25 (`LnNow`) and 26 (`LnClear`) at the end of the list,
+  so no other code moves;
+- `story_kernel.rs`, `smoke.mjs`, and `build-web.sh` copying `kernel_line.wasm`;
+- `mesh.rs`: scene 3's player moves to slot 7. The mesh rung claims slot 7 only while scene 3 is the mode, and slot 5
+  only while scene 1 or 4 is. `tier.rs`'s header is corrected: scene 3 no longer draws from tier LADDER.
+
+## 3. Gates
+
+Each gate compares the kernel with the referee, with tier COPIES, or with a derived number. `u_r = 2^-53`.
+
+**The bars, derived.**
+- `cc^2 + ss^2 = 1 + eps`, with `|eps| <= 8 u_r`.
+- Each new real of a step carries 3 roundings. Each per-site bilinear carries 3 more, and the factor `2.0` is exact.
+- A site sum over at most `2 x 6,859` lit terms per lane costs `13,718 u_r` relative to `sum |term| <= n_c <= 1`.
+- So `|Delta B_k| <= (13,718 + 8 + 12) u_r = 1.53e-12`, and the bar is `2e-12`. The same derivation gives `2e-12` for
+  the count.
+- A value of at most `m` in size, after two steps, is within `(8 + 12) u_r m = 2.2e-15 m`. With `m <= 1` the bar is
+  `2.5e-15`.
+
+**The gates.** Each has its witness, and each fails as stated.
+
+- **G-LN0, the build.** witness: none (a build check). The validator accepts with relaxed SIMD, bulk memory, threads
+  and reference types off. There are 0 imports and 464 fixed pages. The 20 exports are COPIES' 17 plus `ln_set_line`,
+  `ln_now` and `ln_clear`, and no other. Every instruction is in G-C0's census, and every shuffle is the keep or the
+  swap. G-LN0 fails if any one of these is false.
+- **G-LN1, the referee in every bit.** witness: none (a bit comparison). Scripts as G-C1's, from splitmix64 with seed
+  4, 48 of them, each starting `cp_init(1 + pick(4))` so that starts 1 to 4 occur. Draws:
+  - `pick(10)` rows 0 to 7 are COPIES';
+  - row 8 is `ln_set_line(pick(4) - 1, 4 u - 2, pick(5) - 1)`, so codes 2, 1 and 3 all occur;
+  - row 9 is `ln_now` with the same draw;
+  - every fourth call is `ln_clear(pick(4) - 1)`;
+  - script 3 adds the fixed calls `ln_now(0, NaN, 0)`, `ln_now(0, 0.5, 3)` and `ln_set_line(0, 0.25, -1)`.
+
+  After every call, every region of COPIES' G-C1 is compared bit for bit with the referee, with `cp_out(k)` for `k` =
+  -1 to 64. The pins are `pins_line.json` and their side files, git-ignored, with their digests committed beside them.
+  EXACT. G-LN1 fails if any byte or any value differs.
+- **G-LN2, the fork is COPIES with no line read.** witness: none (a replay). COPIES' 48 pinned scripts
+  (`pins_copies.json` and its side files) are replayed on this tier, and every pinned byte must equal its pin, OUT, `cp_digest`, CELLS
+  and MARKS whole included. EXACT, because a COPIES script leaves `lflag = 0` and `lax = 0`. G-LN2 fails on any byte.
+- **G-LN3, the read's law on an empty mirror.** witness: `read_mixture`, `dot_read`, `read_across`, `count_kept`,
+  `meet_across_thing`. One fresh run for each `t` in 0 to 9: `cp_init(4)`, `cp_frame(t)`, `ln_clear(c)`, then
+  `ln_now(c, u, a)`, for every `c` in 0 to 2, `a` in 0 to 2, and `u` in `0.25`, `0.37`, `1.0`, `1.7`. With `e` formed
+  once as `(OUT53 * OUT53) - (OUT54 * OUT54)`:
+  - `B_c`'s component along `a` is within `2e-12` of its value before;
+  - each across component is within `2e-12` of `e` times its value before;
+  - `n_c` is within `2e-12` of its value before.
+
+  Before means after `ln_clear` and before `ln_now`. At `u = 1.0`, `e = -1`: the across part reverses, which is the
+  algebra; "fades" is not claimed there. G-LN3 fails if any of the 360 reads misses a bar.
+- **G-LN4, the step runs backward.** witness: `mix_add`. After each G-LN3 read, `ln_now(c, -u, a)` returns every
+  value of copy `c`'s two lanes to its value before the first `ln_now`, within `2.5e-15`, and `n_c` is kept within
+  `2e-12` through each step. The step under the read runs backward; the read, once its partner is let go, does not
+  (`read_never_undone`). G-LN4 fails if any value misses.
+- **G-LN5, one copy only.** witness: `one_class_read`.
+  - On G-LN3's reads, the two copies other than `c` are their values before, in every bit.
+  - On the beat-end stream (`cp_init(4)`, `ln_set_line(c, 0.25, 2)`, nine frames), those two copies equal the unread
+    run's in every bit, both lit from start 4 at every frame.
+
+  EXACT. G-LN5 fails on any bit.
+- **G-LN6, two reads in a row are one read of the summed angle.** witness: `mix_add`. With
+  `u12 = (u1 + u2) / (1.0 - (u1 * u2))`, for `(u1, u2)` in `(0.25, 0.25)`, `(0.3, 0.2)`, `(0.7, 0.3)`,
+  `(-0.4, 0.9)`, every axis and every copy, starting from start 4 after `cp_frame(3)` and `ln_clear(c)`:
+  `ln_now(c, u1, a)` then `ln_now(c, u2, a)` equals `ln_now(c, u12, a)` from the same start, every value within
+  `5e-15`. That bar is `(2 x 3 + 3 + 4 + 16) u_r = 3.2e-15` for values of at most 1.
+  - Through `ln_clear` between the two reads, the product of keeps `read_read` cannot be read. The clear leaves the
+    thing's lane, whose normalised vector is the one before the first read. The gate does not stake it.
+  - G-LN6 fails if any value misses.
+- **G-LN7, the clear.** witness: none (a store of `+0.0` on one lane; no theorem). After `ln_clear(c)`:
+  - every lane 1 real of copy `c` is `+0.0` in bits;
+  - copy `c`'s lane 0 and the other copies are their values before, in every bit.
+
+  EXACT. G-LN7 fails on any bit.
+- **G-LN8, the scene's stream draws the law.** witness: `read_mixture`. On scene 3's exact call stream (section 4), at
+  its read, the bars' numbers are the kernel's `B_0 / n_0` before and after:
+  - along within `2e-12` of before;
+  - across within `2e-12` of `e` times before, with `e = 161 / 289 = 0.557093` at `u = 0.25`
+    (`cc = 15 / 17`, `ss = 8 / 17`).
+
+  G-LN8 fails if either bar misses.
+- **G-LN9, a line read undone from the log.** witness: `mix_add`. COPIES' G-C4 back clause with `lax != 0`:
+  `cp_init(4)`, then `ln_set_line(0, 0.25, a)` for each `a`, nine frames, then `cp_back(9)`. Every real of both lanes of
+  every copy is within `1e-13` of its start, the G-C4 bar. G-LN9 fails if any real misses.
+
+**Plants.** Each plant must turn its gate red. Each is nonzero in the sector it acts on, stated beside it.
+- **P-LN0:** a 21st export. G-LN0 fails on the export list.
+- **P-LN1:** one byte of one pinned record flipped. G-LN1 fails on that record.
+- **P-LN1b:** the `y` row's `R_d'` written with `-` for `+`. This is nonzero in the `d` lane of any read about `y`;
+  start 4 has `d != 0`. G-LN1 fails at the first `ln_now` with `a = 1`, and G-LN3 fails too.
+- **P-LN2:** the consolidator's `by` written as `(u_im * d_re) - (u_re * d_im)`. This is nonzero where `By != 0`; start
+  4 has `By = 0.375`. G-LN1 and G-LN3 fail.
+- **P-LN2b:** `cp_set_read` stores `lax <- 3` in place of `0`. This is nonzero on any read copy whose `d` lane holds
+  weight, which is so from frame 1 of start 1. G-LN2 fails at the first beat-end read.
+- **P-LN3:** `sigma_a` taken as `1` in `ln_now`, so the plain row. The vector over both lanes is then kept whole
+  (factor 1) where `e` is required. This is nonzero across the axis, which is so at start 4 on every axis. G-LN3 fails.
+- **P-LN4:** the mirror's rows with the sign of `s` flipped. The step is then not unitary and does not run backward.
+  This is nonzero on every lit site of the read copy. G-LN4 fails.
+- **P-LN5:** the read applied to copy `(c + 1) mod 3`. This is nonzero on that copy, which is lit. G-LN5 fails.
+- **P-LN6:** `ln_now` stores `ss <- ss * 1.5`. This is nonzero for every `u != 0`. G-LN6 fails, and G-LN3 too.
+- **P-LN7:** `ln_clear` also stores `+0.0` in lane 0's `d_im`. This is nonzero at start 4 (`d_im = 0.25`). G-LN7 fails.
+- **P-LN8:** the scene sends `u = 0.5`. Its keep is `-0.28`, which is nonzero against `161 / 289`. G-LN8 fails.
+- **P-LN9:** `cp_back` applies the plain row whatever the logged `lax` is. This is nonzero for `a = 0` and `a = 2` on
+  start 4's `d != 0`. G-LN9 fails.
+
+misfits: M-PLANT-OBS (every plant is a fault in the kernel, the scene or the pin file, each named against the gate
+that reads it); M-PLANT-SECTOR (each plant's sector stated above, nonzero at the staked points).
 
 ## 4. The scene
 
-Scene 3 on the mesh takes the line read on copy one about `z`, `u = 0.5`, at the beat's two ends.
-- **The picture:** the thing's cloud, the mirror's in white beside it, as now. Two bars over the cloud, from the
-  kernel's OUT: "along the line", `B_z`, kept; "across", `sqrt(Bx^2 + By^2)`, fading at each read. Each bar is
-  labelled.
-- **The card:** five sentences from `FRAME.md`, inside the reading gate. They are counted with the test's rule, and
-  the rule is to be stated in the frozen contract:
-  - "Each frame, things travel and are then read."
-  - "A read looks along one line."
-  - "What lies along that line is kept whole."
-  - "What lies across it fades a little."
-  - "The part that fades shows in white."
+Scene 3 on the mesh takes tier LINE, slot 7, as the mesh rung's third player.
+- **The stream.** `cp_init(4)`. Then three frames of travel in beat 0, the frames spread over its first share of the
+  hold. At the start of beat 1, `ln_clear(0)` then `ln_now(0, 0.25, 2)`: the read about `z` at the scene's strength,
+  once, on copy 0. No frame follows, so the cloud stands still from the read to the end of the hold.
+- **The picture.** The thing's cloud and its turned part in white beside it, as now. From beat 1 on, two labelled bars
+  are drawn over the cloud from the kernel's OUT, `B_0 / n_0`:
+  - "along the line", `Bz / n`, before and after the read;
+  - "across", `sqrt(Bx^2 + By^2) / n`, before and after the read.
 
-  These are 8, 6, 8, 6 and 7 words, 35 in all, a 11.75 s hold.
-- **The start:** the thing starts with a flavour vector across `z` as well as along it, `cp_init` start 3 or a start
-  this contract adds, so that both bars stand at the start. The scene says which in the frozen contract.
+  The before values are the kernel's OUT taken after `ln_clear` and before `ln_now`. G-LN8 checks both.
+- **The strength.** `u = 0.25` is the scene's number, the research lead's ruling. Its keep is `e = 161 / 289 =
+  0.557`, so what lies across keeps 56 % at the read. The turned part is `ss^2 = 64 / 289 = 0.221` of the thing.
+- **The card.** `FRAME.md`'s own sentences, counted with the reading gate's rule:
+  - "Each frame, things travel and are then read." (8)
+  - "A read looks along one line." (6)
+  - "What lies along that line is kept whole." (8)
+  - "What lies across it fades a little." (7)
+  - "The part that turns shows in white." (7)
+
+  That is 36 words, and the hold is `3 + 0.25 x 36 = 12.0 s`. The shortest sentence's share is `(6 + 4) / (36 + 20) x
+  12.0 = 2.14 s`. The supplement gains
+  `("fade", "FRAME.md scene 3: 'What lies across it fades a little'")`.
+- **The fine print.** The first item names tier LINE and `E_a`. It also says that the step under the read runs
+  backward and that the read, its partner let go, does not.
 
 ## 5. What it states
 
-The tier computes the line read on the mesh, bit for bit with its referee. The law it shows, along kept, across
-multiplied by the read's keep and the count kept, is `Read.lean`'s, and the gates check that the kernel's numbers carry
-it. The step under it, which runs backward and keeps the whole, is `Meeting.lean`'s. Which line the walk's own reads
-take, and their strength, is campaign 44's.
+The tier computes the read's line on the mesh, bit for bit with its referee.
+- On an empty mirror the kernel's numbers carry `Read.lean`'s law: along kept, across multiplied by the read's keep, the
+  count kept. That is the law's own condition, `meet_across_thing` with nothing on the partner's side.
+- The step under it runs backward (`mix_add`).
+- The read on one copy leaves the other two as they were (`one_class_read`).
+
+Three Lean lemmas for `E_a` are owed to `MirrorCarrier`, each a few lines of its kind:
+- `E_a` is unitary;
+- `E_a(theta1) E_a(theta2) = E_a(theta1 + theta2)`;
+- `node_carrier` for `E_a`.
+
+Which line the walk's own reads take, and their strength, is campaign 44's.

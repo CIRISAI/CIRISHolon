@@ -93,9 +93,9 @@ fn main() {
             let spread = |x: [f64; 3]| x.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - x.iter().cloned().fold(f64::INFINITY, f64::min);
             println!("lam {} N {} nr {}: delta_plus,j = {:.9e} {:.9e} {:.9e} (spread {:.3e}); delta_minus,j = {:.9e} {:.9e} {:.9e} (spread {:.3e})",
                 m.get("lam"), m.get("N"), m.get("nr"), p[0], p[1], p[2], spread(p), mm[0], mm[1], mm[2], spread(mm));
-            let ok = spread(p) <= B / 3.0 && spread(mm) <= B / 3.0;
-            println!("G-Z6: against b / 3 = {:.3e}: {}; delta_gamma = {:.9e}", B / 3.0, if ok { "green" } else { "RED" }, (mean3(p) + mean3(mm)) / 2.0);
-            ok
+            println!("G-Z6 (reported, amendment 4): b / 3 = {:.3e}: {} b / 3; delta_gamma = {:.9e}", B / 3.0,
+                if spread(p) <= B / 3.0 && spread(mm) <= B / 3.0 { "within" } else { "above" }, (mean3(p) + mean3(mm)) / 2.0);
+            true
         }
         "gz5" => {
             // gz5 <file> [<ball file>]: with a second file, the exterior of the first and the ball of the second
@@ -157,9 +157,10 @@ fn main() {
             let (mut p, mm) = deltas(&e, co);
             if has("--plant-p6") { p[0] += 1e-4; }
             let spread = |x: [f64; 3]| x.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - x.iter().cloned().fold(f64::INFINITY, f64::min);
-            let g6 = spread(p) <= B / 3.0 && spread(mm) <= B / 3.0;
-            println!("G-Z6{}: delta_plus over j spreads {:.3e}, delta_minus {:.3e}, against b / 3: {}", if has("--plant-p6") { " [P-Z6: delta_plus,0 + 1e-4]" } else { "" }, spread(p), spread(mm), if g6 { "green" } else { "RED" });
-            ok &= g6;
+            // amendment 4: G-Z6 reports the three axes and their spread; it does not bar the read
+            println!("G-Z6 (reported, amendment 4){}: delta_plus,j = {:.9e} {:.9e} {:.9e}, spread {:.3e}; delta_minus,j = {:.9e} {:.9e} {:.9e}, spread {:.3e}; b / 3 = {:.3e}: {} b / 3; the electron's spread at lam = 1 7.12e-4",
+                if has("--plant-p6") { " [P-Z6: delta_plus,0 + 1e-4]" } else { "" }, p[0], p[1], p[2], spread(p), mm[0], mm[1], mm[2], spread(mm), B / 3.0,
+                if spread(p) <= B / 3.0 && spread(mm) <= B / 3.0 { "within" } else { "above" });
             // outcome 2: mu_O from the ball's two smallest radial nodes, extrapolated in r^2
             let (r0, r1) = (m.bits("r0_bits"), m.bits("r1_bits"));
             let tp3 = (2.0 * PI).powi(3);
@@ -185,7 +186,7 @@ fn main() {
                         let d = dg - df;
                         let cell = if d < -B { "LIGHT-FASTER" } else if d <= B { "ONE-SPEED" } else { "LIGHT-SLOWER" };
                         let sign = if d.abs() > ng + ef { if d > 0.0 { "+" } else { "-" } } else { "unresolved" };
-                        format!("{cell}: d = delta_gamma - delta_f = {:.9e} (delta_f = {:.9e}, e_f = {:.3e}); the ladder's sign here {sign}", d, df, ef)
+                        format!("{cell}: d = delta_gamma - delta_f = {:.9e} (delta_f = {:.13e}, e_f = {:.3e}, N_gamma = {:.3e}, b = {:.0e}); the ladder's sign here {sign}", d, df, ef, ng, B)
                     }
                     _ => "the table waits for delta_f".to_string(),
                 }

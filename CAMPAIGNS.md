@@ -808,6 +808,12 @@ The sources are opened in
   the bar), the plants and the staked read at `lambda = 1` running. Light's register layout certified on the device
   (1.3 to 1.55 times the translated point). A second route for light at the walk's strength, the zero-momentum
   integral (no logarithm there: every cone gapped, the origin's cancelled), is being staked as HAND-6.
+  NO-LOG-AT-ONE (`lean/CIRISHolon/NoLogAtOne.lean`, 39 theorems; `conformance/unify/NO_LOG_AT_ONE.md`): at
+  `lambda = 1` the origin is the only massless node, every other orbit gapped with its half-gap `dist (m, pi Z)` in
+  closed form (the corners `2 pi - 6 = 0.283` the smallest), and the massless count's share is zero. The gaps close
+  exactly at `lambda = j pi / M`; in `(pi/4, 1]` only the orbit `(pi - theta) epsilon` closes, at
+  `2 pi / M_9 = 0.79448`, which HAND-5's list omits. HAND-5's G-W0 takes the gaps from the carrier itself
+  (`q* = 0.2832`), so its window stands.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

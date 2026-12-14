@@ -1,0 +1,15 @@
+HAND-7, the lead's check: the read after every hop (ReadLeak.beat_leak: fifteen reads a beat, slot j = mix(m_j) diag(X_thing, X_mirror), m_j = lambda (1 - cos 2 al k_a) / 3, the shares summing to G / 3), on the referee's matrices, off lambda = 1 (hand5e_checks perhop, holon_unify::hand5e per_hop_w). Mirrors (a) SameSlot (each hop's own adjoint in its slot) and (b) Reversed (HAND-5's U^dagger hop by hop). The turn's conjugator P is the first frame's five slots.
+== per-hop read, mirror SameSlot
+  turn, lambda = 0.5: R W(Tk) R+ = P W P^-1 (P the first frame's five slots) worst 1.365e-15; eigenphases alone worst 6.661e-16 (300 points)
+  turn, lambda = 0.83: R W(Tk) R+ = P W P^-1 (P the first frame's five slots) worst 1.252e-15; eigenphases alone worst 8.882e-16 (300 points)
+  lambda = 0.25: corner (pi/2)^3 half-gap 4.9541e-4; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 0.0000e0; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 0.0000e0 at (+3.1416,+3.1416,+3.1416)
+  lambda = 0.50: corner (pi/2)^3 half-gap 7.6568e-3; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 0.0000e0; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 0.0000e0 at (+3.1416,+3.1416,+3.1416)
+  lambda = 0.83: corner (pi/2)^3 half-gap 5.3636e-2; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 0.0000e0; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 0.0000e0 at (+3.1416,+3.1416,+3.1416)
+  lambda = 0.95: corner (pi/2)^3 half-gap 8.8532e-2; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 0.0000e0; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 0.0000e0 at (+3.1416,+3.1416,+3.1416)
+== per-hop read, mirror Reversed
+  turn, lambda = 0.5: R W(Tk) R+ = P W P^-1 (P the first frame's five slots) worst 1.765e0; eigenphases alone worst 7.281e-1 (300 points)
+  turn, lambda = 0.83: R W(Tk) R+ = P W P^-1 (P the first frame's five slots) worst 1.624e0; eigenphases alone worst 1.161e0 (300 points)
+  lambda = 0.25: corner (pi/2)^3 half-gap 1.5271e-1; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 2.0449e-2; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 1.6472e-2 at (+0.6849,+0.6486,-0.6506)
+  lambda = 0.50: corner (pi/2)^3 half-gap 3.2861e-1; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 3.0440e-2; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 2.1741e-2 at (+0.6879,+0.6150,-0.6415)
+  lambda = 0.83: corner (pi/2)^3 half-gap 6.6531e-1; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 2.8314e-2; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 1.4788e-8 at (-3.0984,-0.1676,+0.2107)
+  lambda = 0.95: corner (pi/2)^3 half-gap 8.2400e-1; smallest at the 35 nodes 0.0000e0 at (+3.142,+0.000,+0.000); body diagonals 2.5488e-2; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) 7.2126e-3 at (+0.6769,+0.5135,-0.6375)

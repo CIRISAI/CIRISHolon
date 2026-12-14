@@ -78,18 +78,23 @@ coefficient of the window. At `c = 0` it reads `S` alone. The record's own point
 
 - the meeting scale the gauge couplings' run reads, `1.3529e16` GeV with partners (`g* = 228.75`, Hubble radius
   `2.922e4` cells), as the holder itself and with the thirds' nine;
-- RANK-JOIN-1's closing bound, `n* >= 1.24587e5`, as the holder, and with the nine.
+- RANK-JOIN-1's closing bound, `n* >= 1.24587e5` Planck times a Hubble time (`T* <= 6.903e15` GeV), a horizon of
+  `1.24587e5` Planck lengths, as the holder, and with the nine.
 
 | window | `C` | `S` at `c = 0` | `c` asked at `M*` | `c` asked at `M*` with the nine | `c` asked at RANK-JOIN-1's bound | with the nine |
 |---|---|---|---|---|---|---|
-| `k = 1/b` (`n_s = 0.9680`) | `127.260` | `6.063e10` | `0.946` | `0.509` | `0.0089` | no `c` in `[0, 1]`: `A_s` at most `2.35e-10` |
-| W-SHARP (`n_s = 0.9688`) | `133.975` | `6.383e10` | `0.948` | `0.534` | `0.059` | no `c`: at most `2.48e-10` |
-| W-ROOT (`n_s = 0.9696`) | `141.556` | `6.744e10` | `0.951` | `0.559` | `0.109` | no `c`: at most `2.62e-10` |
+| `k = 1/b` (`n_s = 0.9680`) | `127.260` | `6.063e10` | `0.946` | `0.509` | `0.196` | no `c` in `[0, 1]`: `A_s` at most `2.90e-10` |
+| W-SHARP (`n_s = 0.9688`) | `133.975` | `6.383e10` | `0.948` | `0.534` | `0.236` | no `c`: at most `3.05e-10` |
+| W-ROOT (`n_s = 0.9696`) | `141.556` | `6.744e10` | `0.951` | `0.559` | `0.277` | no `c`: at most `3.23e-10` |
 
-The holders are: `S(M*) = 3.305e9` nats, `9 S(M*) = 2.975e10`, `S` at RANK-JOIN-1's bound `6.009e10`, and nine times
-that `5.408e11`. At `c = 0` the horizon read is `1.2514e5`, `1.2840e5` and `1.3199e5` cells under the three windows
+The holders are: `S(M*) = 3.305e9` nats, `9 S(M*) = 2.975e10`, `S` at RANK-JOIN-1's bound `4.876e10`, and nine times
+that `4.389e11`. At `c = 0` the horizon read is `1.2514e5`, `1.2840e5` and `1.3199e5` cells under the three windows
 (`T = 6.54e15`, `6.45e15` and `6.37e15` GeV with partners). A change whose new record is whole there happened three of
 the tier's frames earlier, at `1.132e16`, `1.118e16` and `1.103e16` GeV.
+
+**Corrected 2026-12-14:** the RANK-JOIN-1 rows used `n* = 1.24587e5` as frames of `1.110` Planck lengths; it is in
+Planck times a Hubble time, so the holder at the bound is `4.876e10` nats (not `6.009e10`) and the `c` it asks is
+`0.196`, `0.236`, `0.277` (not `0.0089`, `0.059`, `0.109`).
 
 ## What the first frame's record contributes
 
@@ -98,8 +103,8 @@ share `c` after the change, it adds `c^2 x 5.903e-5`. The record's first frame i
 state does not lie along its read, so the first frame's outcomes are written: `spread_zero_iff` holds only for a unit
 state on the axis. The measured size then bounds the change: **`c <= sqrt(2.099e-9 / 5.903e-5) = 5.96e-3`**. That is a
 change to an axis within `0.077` of orthogonal in `n . n'`. On the line above, only `c` near zero stays under the
-bound. There the holder is the one read at `c = 0`, `6.383e10` nats under W-SHARP. The points with `c` of `0.06` to
-`0.95` add `2e-7` to `5e-5` from the first frame's record.
+bound. There the holder is the one read at `c = 0`, `6.383e10` nats under W-SHARP. The points with `c` of `0.2` to
+`0.95` add `2e-6` to `5e-5` from the first frame's record.
 
 ## What the law fixes that was not used
 

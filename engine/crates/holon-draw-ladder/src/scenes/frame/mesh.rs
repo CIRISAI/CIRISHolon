@@ -64,7 +64,7 @@ pub const READ_EVERY: i32 = 1;
 /// Scene 3: the first read at this many seconds into the hold, and the nine frames spread from
 /// there to this share of the hold; the sweep of each check lasts `SWEEP` seconds, and the turned
 /// part peels off to the side over `PEEL` seconds after the first.
-const CHECK_FIRST: f64 = 0.9;
+const CHECK_FIRST: f64 = 1.2;
 const CHECK_END: f64 = 0.92;
 const SWEEP: f64 = 0.4;
 const PEEL: f64 = 0.7;
@@ -556,7 +556,9 @@ impl Scene for Mesh {
             // the copy's thing, every layer, and its mirror part
             out.push(tile_of(range(b(0), b(3)), 0x5300_0120 + r as u64, 1, BOX_FADE, origins[r]));
             let mirror = range(b(3), b(4));
-            if !mirror.is_empty() {
+            // scene 3: the white copy only from the first check on
+            let checked = mode != Mode::Check || p.t >= CHECK_FIRST;
+            if !mirror.is_empty() && checked {
                 out.push(tile_of(mirror, 0x5300_0130 + r as u64, 2, MIRROR_FADE * (1.0 + 1.5 * pulse), mirrors[r]));
             }
             if let (0, Some(m)) = (r, sweep.clone()) {

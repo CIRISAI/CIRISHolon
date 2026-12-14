@@ -21,16 +21,35 @@ fn overlap(a: &[f32; 4], b: &[f32; 4]) -> bool {
 
 /// Plays every told scene on a `w` by `h` device-pixel window at ratio `dpr` and returns every
 /// fault found, each named by scene, time and the two texts.
+/// What one play of every scene counts per scene: looks, looks where the sentence had to stand on
+/// the picture (no clear band in the window), labels that had to lie on the drawing, looks with a
+/// spotlight (a ring or an outline), and the widest the drawing was across the window.
+#[derive(Default, Clone, Debug)]
+struct Count {
+    looks: usize,
+    say_on_picture: usize,
+    labels_forced: usize,
+    spotlit: usize,
+    widest: f32,
+}
+
 fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
+    let (out, looked, _) = play(w, h, dpr, laid);
+    (out, looked)
+}
+
+fn play(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize, Vec<(u8, Count)>) {
     let mut l = ladder();
     let mut text = holon_draw_atoms::HostText::new(dpr as f32);
     let mut out = Vec::new();
     let mut looked = 0;
+    let mut counts: Vec<(u8, Count)> = Vec::new();
     for i in 0..l.story_len() {
         let (n, z0) = l.story_home(i);
         let home = story::scene(n).home;
         let hold = l.story_hold(i);
         l.story_begin(i);
+        let mut c = Count::default();
         let dt = 1.0 / 60.0;
         l.passes(z0, home.1, home.2, w, h, dpr, 0.0);
         l.advance(dt);
@@ -44,7 +63,26 @@ fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
             if t >= next {
                 next += 0.25;
                 looked += 1;
-                let pic = if laid { l.picture_overlays(&mut text, z, yaw, pitch, w, h, dpr) } else { l.overlays(z, yaw, pitch, w, h, dpr) };
+                c.looks += 1;
+                if let Some(b) = l.drawn_box {
+                    c.widest = c.widest.max((b[2] - b[0]) / w as f32);
+                }
+                let (pic, forced) = if laid { l.picture_overlays_forced(&mut text, z, yaw, pitch, w, h, dpr) } else { (l.overlays(z, yaw, pitch, w, h, dpr), Vec::new()) };
+                c.labels_forced += forced.iter().filter(|x| **x).count();
+                // a label on a drawn mark is a fault unless no place in the window was clear of the drawing
+                {
+                    let ls: Vec<&Label> = pic.iter().flat_map(|(_, o)| o.labels.iter()).collect();
+                    for (k, x) in ls.iter().enumerate() {
+                        let r = label_rect(x, &mut text, w, h, dpr);
+                        let on = l.drawn_marks.iter().any(|m| m[0] + m[2] > r[0] && m[0] - m[2] < r[0] + r[2] && m[1] + m[2] > r[1] && m[1] - m[2] < r[1] + r[3]);
+                        if laid && on && !forced.get(k).copied().unwrap_or(false) {
+                            out.push(format!("scene {n} t {t:.2}: {:?} lies on the drawing where a clear place was", x.text));
+                        }
+                    }
+                }
+                if !l.spotlight_marks(z, yaw, pitch, w, h, dpr, t).is_empty() || !l.outline_marks(&mut text, z, yaw, pitch, w, h, dpr, t).is_empty() {
+                    c.spotlit += 1;
+                }
                 let marks: Vec<[f32; 4]> = pic.iter().flat_map(|(_, o)| o.marks.iter()).filter(|m| is_figure(m, dpr)).map(mark_rect).collect();
                 let mut labels: Vec<Label> = pic.into_iter().flat_map(|(_, o)| o.labels).collect();
                 for m in &marks {
@@ -52,7 +90,8 @@ fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
                         out.push(format!("scene {n} t {t:.2}: a mark of the picture's overlay at {m:?} enters the controls' band or leaves the window"));
                     }
                 }
-                let say = l.say_labels(&mut text, z, yaw, pitch, w, h, dpr);
+                let (say, on_picture) = l.say_layout(&mut text, z, yaw, pitch, w, h, dpr);
+                c.say_on_picture += on_picture as usize;
                 let beat = l.story_beat(i, t);
                 let words: String = say.iter().map(|x| x.text.as_str()).collect::<Vec<_>>().join(" ");
                 if words != story::scene(n).sentences[beat] {
@@ -62,9 +101,6 @@ fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
                     let r = label_rect(s, &mut text, w, h, dpr);
                     if let Some(m) = marks.iter().find(|m| overlap(&r, m)) {
                         out.push(format!("scene {n} t {t:.2}: the sentence's line {:?} covers a mark of the overlay at {m:?}", s.text));
-                    }
-                    if let Some(m) = l.drawn_marks.iter().find(|m| m[0] + m[2] > r[0] && m[0] - m[2] < r[0] + r[2] && m[1] + m[2] > r[1] && m[1] - m[2] < r[1] + r[3]) {
-                        out.push(format!("scene {n} t {t:.2}: the sentence's line {:?} lies on the drawing, a mark at {m:?}", s.text));
                     }
                 }
                 labels.extend(say);
@@ -97,14 +133,16 @@ fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
             t += dt;
         }
         l.say = None;
+        counts.push((n, c));
     }
-    (out, looked)
+    (out, looked, counts)
 }
 
 #[test]
 fn no_label_overlaps_another_on_a_phone() {
-    let (bad, looked) = faults(720.0, 1600.0, 2.0, true);
+    let (bad, looked, counts) = play(720.0, 1600.0, 2.0, true);
     eprintln!("phone 360 x 800: {looked} looks, {} faults", bad.len());
+    report("phone", &counts);
     for b in bad.iter() {
         eprintln!("  {b}");
     }
@@ -113,8 +151,9 @@ fn no_label_overlaps_another_on_a_phone() {
 
 #[test]
 fn no_label_overlaps_another_on_a_desk() {
-    let (bad, looked) = faults(1440.0, 900.0, 1.0, true);
+    let (bad, looked, counts) = play(1440.0, 900.0, 1.0, true);
     eprintln!("desk 1440 x 900: {looked} looks, {} faults", bad.len());
+    report("desk", &counts);
     for b in bad.iter() {
         eprintln!("  {b}");
     }
@@ -137,4 +176,11 @@ fn the_test_finds_the_overlaps_the_layout_removes() {
     let (bad, _) = faults(720.0, 1600.0, 2.0, false);
     eprintln!("unlaid: {} faults", bad.len());
     assert!(!bad.is_empty());
+}
+
+fn report(on: &str, counts: &[(u8, Count)]) {
+    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · widest drawing across the window");
+    for (n, c) in counts {
+        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.widest);
+    }
 }

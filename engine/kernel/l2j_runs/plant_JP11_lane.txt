@@ -1,0 +1,2 @@
+unplanted: d* = 383230; L2G7 (ii) on 5 directions: 0 differ -> green; error flags 0
+PLANT JP11 (d* zeroed): d* = 383230; L2G7 (ii) on 5 directions: 1 differ -> RED; error flags 0

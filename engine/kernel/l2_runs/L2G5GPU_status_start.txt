@@ -1,0 +1,12 @@
+box: 16.8 GB available, 5.4 GB once running jobs peak, 84.9 GB disk free
+ksm: on, 908 pages merged into 56, net 0.00 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off)
+running:
+  014532-27df16  holon:THREE-FAMILIES-1 gates and read rerun (GA3 prints j)  1h05m  using 0.0 of ~4.0 GB
+  024626-e58314  edge:edge: 47.0.3 release gate (loops)  1m55s  using 0.01 of ~5.4 GB
+  025132-834919  holon:l2gpu L2G5-GPU speed P and d9 L2 (instrument single thread core 5)  0m00s  using 0.01 of ~0.5 GB
+  202934-17c698  holon:DRIFT-2 amend gates staked  6h21m  using 0.01 of ~0.5 GB
+  220511-edecd5  holon:DRIFT-2 amend plant 63  4h46m  using 0.0 of ~0.5 GB
+waiting:
+  022247-d10168  edge:edge: 47.0.3 calls base proof build  [normal]  28m43s  — memory: needs 8.5 GB for its cap and 7.0 GB plus the 6 GB floor for its expected peak, 5.4 GB projected free once running jobs reach their peaks
+  022910-273d05  CIRISConstitution:rc23 full PDF  [normal]  22m22s  — memory: needs 5.5 GB for its cap and 4.0 GB plus the 6 GB floor for its expected peak, 5.4 GB projected free once running jobs reach their peaks
+  024223-8876c1  ratchet:explorer build, Market 4 run 47771186537  [normal]  9m08s  — memory: needs 4.8 GB for its cap and 3.3 GB plus the 6 GB floor for its expected peak, 5.4 GB projected free once running jobs reach their peaks

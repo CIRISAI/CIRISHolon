@@ -1,0 +1,74 @@
+# native layout: gates and plants, first pass (regime clause (i) red on a profiling counter; LP14 not wired)
+== L2G4-GPU regime, native
+L2G4-GPU (i)   FAIL  5 source files, 692 API names; named: l2gpu.cu:atomicAdd; inline cvt.rni/cvt.rmi/sqrt.rn present
+L2G4-GPU (ii)  PASS  70 .func, 198 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+L2G4-GPU (iii) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 2164 of which without .rn 0
+L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"
+L2G4-GPU (v)   PASS  328 device words (GL 64, EXP4 264) against the fragments' 328: 0 differ
+GATE L2G4-GPU FAIL
+rc=1
+== L2G8 mesh rule, native
+L2G8 P_L1: 13 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> PASS
+L2G8 P_L2: 13 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> PASS
+L2G8 d9_L2: 13 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> PASS
+GATE L2G8 PASS
+rc=0
+== L2G9 saturation P, native
+N      4096    305737 points/s  gain 93.6 %
+N      8192    554623 points/s  gain 81.4 %
+N     16384    538511 points/s  gain -2.9 %
+N     32768    518359 points/s  gain -3.7 %
+counters at the filled point: {"rate":533283.4354680263,"occupancy":{"regs":255,"local_bytes":60728,"bs":128,"blocks_per_sm":2,"threads_per_sm":256,"max_threads_per_sm":1536,"sms":76,"occupancy":0.1667,"resident_device":19456,"l2_bytes":67108864},"dmon_samples":6,"sm_pct_mean":97.16666666666667,"mem_pct_mean":15.333333333333334,"sm_clock_mhz":1692.5,"mem_clock_mhz":9001,"power_w":72.66666666666667,"fp64_pipe_utilisation_derived":0.6243842447490292,"dmon_header":["gpu","pwr","gtemp","mtemp","sm","mem","enc","dec","jpg","ofa","mclk","pclk","fb","bar1","ccpm"]}
+L2G9 P: filled at N = 8192 resident points, 554623 points/s (the next two doublings add -2.9 % and -3.7 %)
+rc=0
+== L2G9 saturation d9, native
+N      4096    136005 points/s  gain 91.8 %
+N      8192    229072 points/s  gain 68.4 %
+N     16384    216543 points/s  gain -5.5 %
+N     32768    202869 points/s  gain -6.3 %
+counters at the filled point: {"rate":202592.83283425597,"occupancy":{"regs":255,"local_bytes":60728,"bs":128,"blocks_per_sm":2,"threads_per_sm":256,"max_threads_per_sm":1536,"sms":76,"occupancy":0.1667,"resident_device":19456,"l2_bytes":67108864},"dmon_samples":14,"sm_pct_mean":100,"mem_pct_mean":15.076923076923077,"sm_clock_mhz":1596.4285714285713,"mem_clock_mhz":8786.714285714286,"power_w":64.42857142857143,"fp64_pipe_utilisation_derived":0.5566042242382776,"dmon_header":["gpu","pwr","gtemp","mtemp","sm","mem","enc","dec","jpg","ofa","mclk","pclk","fb","bar1","ccpm"]}
+L2G9 d9: filled at N = 8192 resident points, 229072 points/s (the next two doublings add -5.5 % and -6.3 %)
+rc=0
+== plants, native
+GP1 L2G4-GPU: red (caught)
+GP1 L2G6: red (caught)
+GP2 L2G4-GPU: red (caught)
+GP2 L2G6: red (caught)
+GP3 L2G8: red (caught)
+GP3 L2G6(scripts): red (caught)
+GP3 L2G6(integral P_L2): red (caught)
+GP4 L2G8: red (caught)
+GP5 L2G4-GPU: red (caught)
+GP6 L2G6: red (caught)
+GP7 error flag (run void): red (caught)
+LP14 L2G6: GREEN (MISSED)
+LP15zero L2G7(ii) volume: red (caught)
+LP15drop L2G7(i) coverage: red (caught)
+rc=0
+
+# after the fix (counter in gpu/l2count.cuh, copied only into counting builds; LP14 built with the native switch)
+build native rc=0
+build port rc=0
+== L2G4-GPU regime, native
+L2G4-GPU (i)   PASS  5 source files, 692 API names; named: none; inline cvt.rni/cvt.rmi/sqrt.rn present
+L2G4-GPU (ii)  PASS  70 .func, 198 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+L2G4-GPU (iii) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 2164 of which without .rn 0
+L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"
+L2G4-GPU (v)   PASS  328 device words (GL 64, EXP4 264) against the fragments' 328: 0 differ
+GATE L2G4-GPU PASS
+rc=0
+== L2G4-GPU regime, port
+GATE L2G4-GPU PASS
+rc=0
+== L2G6 scripts, native
+L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
+GATE L2G6 (scripts) PASS
+rc=0
+== plants GP1 GP2 GP5 LP14, native
+GP1 L2G4-GPU: red (caught)
+GP1 L2G6: red (caught)
+GP2 L2G4-GPU: red (caught)
+GP2 L2G6: red (caught)
+GP5 L2G4-GPU: red (caught)
+LP14 L2G6: red (caught)
+rc=0

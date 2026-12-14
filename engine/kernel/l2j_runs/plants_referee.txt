@@ -1,0 +1,50 @@
+cargo build --release -p holon-kernel-ref --example gatel2j_ref --example pinl2 2>&1 | grep -E '^error' -A5
+for p in facbeforeclamp wg10ulp innerweightassoc; do echo "=== PLANT $p: LJ3a"; L2_TH
+=== PLANT facbeforeclamp: LJ3a
+LJ3a point P fac 0.5: 71 points, 27 differ from derivative(ctx, l, fac) and steps  FAIL
+LJ3a point P fac 0.25: 71 points, 27 differ from derivative(ctx, l, fac) and steps  FAIL
+LJ3a point P fac 0.125: 71 points, 27 differ from derivative(ctx, l, fac) and steps  FAIL
+LJ3a point d6 fac 0.5: 71 points, 27 differ from derivative(ctx, l, fac) and steps  FAIL
+LJ3a point d6 fac 0.25: 71 points, 27 differ from derivative(ctx, l, fac) and steps  FAIL
+LJ3a point d6 fac 0.125: 71 points, 27 differ from derivative(ctx, l, fac) and steps  FAIL
+=== PLANT wg10ulp: LJ3a
+LJ3a dir_points          C12 reduced to (6,10,0.25,10,6,10,6): 117600 directions x 630 points = 74088000 (instrument 74088000): 19134328 differ  FAIL  [1 s]
+LJ3a dir_points     CORE1_r3 reduced to (6,6,0.25,10,6,6,6): 42336 directions x 602 points = 25486272 (instrument 25486272): 2230440 differ  FAIL  [1 s]
+LJ3a dir_points     DIR10_15 reduced to (6,10,0.25,6,6,6,6): 117600 directions x 378 points = 44452800 (instrument 44452800): 8023168 differ  FAIL  [1 s]
+LJ3a dir_points       W10_15 reduced to (6,6,0.25,6,6,10,6): 42336 directions x 406 points = 17188416 (instrument 17188416): 292404 differ  FAIL  [0 s]
+LJ3a point: 324 of 852 points (fac < 1) have hz or hp on a clamp (JP1 needs some)
+LJ3a cal channels 4, 5, 6 at C9@rmin6,0.25: 38 directions, 15 differ from the instrument's sums over ray_points  FAIL
+=== PLANT innerweightassoc: LJ3a
+LJ3a dir_points           A9 reduced to (6,6,0.25,6,6,6,6): 42336 directions x 378 points = 16003008 (instrument 16003008): 7568160 differ  FAIL  [0 s]
+LJ3a dir_points           B9 reduced to (6,8,0.25,12,6,8,6): 75264 directions x 728 points = 54792192 (instrument 54792192): 24235848 differ  FAIL  [1 s]
+LJ3a dir_points          C12 reduced to (6,10,0.25,10,6,10,6): 117600 directions x 630 points = 74088000 (instrument 74088000): 34951656 differ  FAIL  [1 s]
+LJ3a dir_points     CORE1_r3 reduced to (6,6,0.25,10,6,6,6): 42336 directions x 602 points = 25486272 (instrument 25486272): 12550536 differ  FAIL  [1 s]
+LJ3a dir_points    CORE4b_r3 reduced to (6,6,0.25,16,6,6,6): 42336 directions x 938 points = 39711168 (instrument 39711168): 18536232 differ  FAIL  [1 s]
+LJ3a dir_points    IN_0.25_8 reduced to (6,6,0.25,8,6,6,6): 42336 directions x 490 points = 20744640 (instrument 20744640): 8927040 differ  FAIL  [0 s]
+=== PLANT innerrmin6: LJ3b
+
+thread 'main' (3202091) panicked at crates/holon-kernel-ref/examples/gatel2j_ref.rs:300:9:
+assertion `left == right` failed: C12
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+LJ3b           B9 at depth 6 (rmin 1e-5): npan 56 (recomputed 47); vol 4.959683180807091 - vol(rmin 1e-6, panel 0.25) 4.959683180807091 - (4 pi/3)(1e-18 - rmin^3) = 4.185e-15  FAIL [npan 56 recomputed 47; u0 -13.815510557964274 recomputed -11.51292546497023; RIN r[0] = 0.000001276894551906288 outside [0.00000999999999999998, 0.000012775649214671111]]
+=== PLANT innerweightassoc: LJ2b (the old pins regenerated)
+LJ2b old pins differ (sha256 aaf3c51b68711879 vs 450218a7bdabf66d): PLANT CAUGHT
+=== PLANT cal1first (referee side of JP8/JP9): LJ7
+LJ7 T(15) channels 0..3: 20.713038578845 +7.337227e-10 30.696492286558 20.739123767022  (volume 4.9596831808)
+LJ7 T(18) channels 0..3: 20.713043255713 +1.187875e-10 30.696496313529 20.739139229796  (volume 4.9596831808)
+LJ7 channel 0: R = 20.713043923837, exact 48 ln(4/3) = 13.808739477685, |R - exact| / exact = 5.000e-1 (bar 1e-8)  FAIL
+LJ7 channel 1: R = +3.094e-11 (bar 1e-8 from zero)  PASS
+LJ7 channel 2: R = 30.696496888810, exact 48 J = 30.696496889775, |R - exact| / exact = 3.143e-11 (bar 1e-8)  PASS
+LJ7 channel 3 (reported): R = 20.739141438763, exact 13.834841350776, relative 4.991e-1
+GATE LJ7 (referee, kernel mode) FAIL
+=== PLANT caldq3 (referee side of JP8/JP9): LJ7
+LJ7 T(15) channels 0..3: 13.808734132316 -1.713318e0 30.696492286558 13.834819320493  (volume 4.9596831808)
+LJ7 T(18) channels 0..3: 13.808738809184 -1.713318e0 30.696496313529 13.834834783266  (volume 4.9596831808)
+LJ7 channel 0: R = 13.808739477308, exact 48 ln(4/3) = 13.808739477685, |R - exact| / exact = 2.736e-11 (bar 1e-8)  PASS
+LJ7 channel 1: R = -1.713e0 (bar 1e-8 from zero)  FAIL
+LJ7 channel 2: R = 30.696496888810, exact 48 J = 30.696496889775, |R - exact| / exact = 3.143e-11 (bar 1e-8)  PASS
+LJ7 channel 3 (reported): R = 13.834836992234, exact 13.834841350776, relative 3.150e-7
+GATE LJ7 (referee, kernel mode) FAIL
+grace-sched: 183406-2a3b5d done: rc 0, 53 s, need 2.96 GB (memory.peak 3.44, estimate 10)

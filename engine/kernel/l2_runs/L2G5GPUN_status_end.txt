@@ -1,0 +1,7 @@
+box: 14.9 GB available, 8.4 GB once running jobs peak, 87.0 GB disk free
+ksm: on, 109 pages merged into 8, net 0.00 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off)
+running:
+  091836-98ab53  holon:l2 gpu native L2G5 full level 2  4m55s  using 0.01 of ~5.0 GB
+waiting:
+  091218-f5c47d  edge:edge: 1085 rc23 old-behaviour proof  [normal]  11m59s  — memory: needs 8.5 GB for its cap and 7.0 GB plus the 6 GB floor for its expected peak, 8.4 GB projected free once running jobs reach their peaks
+  091826-a3147f  edge:edge: nod persist 62.3.0 rc: blob  [normal]  5m51s  — memory: needs 8.5 GB for its cap and 7.0 GB plus the 6 GB floor for its expected peak, 8.4 GB projected free once running jobs reach their peaks

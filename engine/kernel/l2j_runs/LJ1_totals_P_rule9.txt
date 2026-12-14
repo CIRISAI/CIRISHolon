@@ -1,0 +1,4 @@
+LJ1_lane_P_rule9.json: 240000 directions; per-direction PART+count differing from the referee: 0; CAL differing: 0
+  the lane's 24 totals (as reported) == host rule on the referee's values
+  the lane's 8 calibration totals == host rule on the referee's values
+LJ1 totals PASS

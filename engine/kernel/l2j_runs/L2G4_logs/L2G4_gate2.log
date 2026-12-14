@@ -1,0 +1,10 @@
+G1 bits: PASS
+G2 conservation: PASS
+G3 derived tables: PASS  (kernel half; the referee half is run by pin2)
+G4 fine meets coarse: PASS
+G5 acuity: PASS
+G6 closure: PASS
+G7 one holon: PASS
+G8 regime: PASS  (imports=0 pages=499->499; S0's and S1's gates (gate.mjs, gate3.mjs) are run separately)
+S2 kernel gates: 8/8
+G9 cost: wasm_bytes=138603 us_per_g_frame1=1.3 (straight2(1), best of 5)

@@ -1,0 +1,12 @@
+grace-sched: 165459-5ae143 queued: holon:L2J LJ7 referee, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 165459-5ae143 running (cap 5.5 GB, KSM merge on): env L2_THREADS=24 /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/tgt-l2j/release/examples/gatel2j_ref lj7
+instrument: /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-l2/engine/crates/holon-kernel-ref/pf1_instrument/lorentz3c_formula.rs (sha256 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6; db68ef3e's blob 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6: equal)
+LJ7 J = 0.6395103518703097 (64 and 128 panels agree to 4.4e-16); 48 J = 30.696496889775
+LJ7 T(15) channels 0..3: 13.808734132316 +7.337227e-10 30.696492286558 13.834819320493  (volume 4.9596831808)
+LJ7 T(18) channels 0..3: 13.808738809184 +1.187875e-10 30.696496313529 13.834834783266  (volume 4.9596831808)
+LJ7 channel 0: R = 13.808739477308, exact 48 ln(4/3) = 13.808739477685, |R - exact| / exact = 2.736e-11 (bar 1e-8)  PASS
+LJ7 channel 1: R = +3.094e-11 (bar 1e-8 from zero)  PASS
+LJ7 channel 2: R = 30.696496888810, exact 48 J = 30.696496889775, |R - exact| / exact = 3.143e-11 (bar 1e-8)  PASS
+LJ7 channel 3 (reported): R = 13.834836992234, exact 13.834841350776, relative 3.150e-7
+GATE LJ7 (referee, kernel mode) PASS
+grace-sched: 165459-5ae143 done: rc 0, 5 s, need 0.09 GB (memory.peak 0.09, estimate 4)

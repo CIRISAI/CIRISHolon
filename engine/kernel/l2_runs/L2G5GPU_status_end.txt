@@ -1,0 +1,12 @@
+box: 16.7 GB available, 5.3 GB once running jobs peak, 84.9 GB disk free
+ksm: on, 1074 pages merged into 58, net 0.00 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off)
+running:
+  014532-27df16  holon:THREE-FAMILIES-1 gates and read rerun (GA3 prints j)  1h09m  using 0.0 of ~4.0 GB
+  024626-e58314  edge:edge: 47.0.3 release gate (loops)  5m54s  using 0.01 of ~5.4 GB
+  025132-834919  holon:l2gpu L2G5-GPU speed P and d9 L2 (instrument single thread core 5)  3m58s  using 0.01 of ~0.5 GB
+  202934-17c698  holon:DRIFT-2 amend gates staked  6h25m  using 0.01 of ~0.5 GB
+  220511-edecd5  holon:DRIFT-2 amend plant 63  4h50m  using 0.0 of ~0.5 GB
+waiting:
+  022247-d10168  edge:edge: 47.0.3 calls base proof build  [normal]  32m41s  — memory: needs 8.5 GB for its cap and 7.0 GB plus the 6 GB floor for its expected peak, 5.3 GB projected free once running jobs reach their peaks
+  022910-273d05  CIRISConstitution:rc23 full PDF  [normal]  26m20s  — behind edge:edge: 47.0.3 calls base proof build, which has waited 33 min; nothing passes it now
+  025409-942046  edge:edge: files on 62.2 test blob window  [normal]  1m20s  — behind edge:edge: 47.0.3 calls base proof build, which has waited 33 min; nothing passes it now

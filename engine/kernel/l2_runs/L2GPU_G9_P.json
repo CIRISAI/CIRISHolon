@@ -1,0 +1,157 @@
+{
+ "world": "P",
+ "level": 2,
+ "dirs": 6000,
+ "nrad": 190,
+ "rows": [
+  {
+   "N": 1024,
+   "per_launch": 1024,
+   "launches": 1200,
+   "points": 1140000,
+   "secs_points": 37.8944,
+   "rate": 30083.60074311772,
+   "gain": null,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 2048,
+   "per_launch": 2048,
+   "launches": 600,
+   "points": 1140000,
+   "secs_points": 20.6141,
+   "rate": 55301.953517252754,
+   "gain": 0.8382757433019146,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 4096,
+   "per_launch": 4096,
+   "launches": 286,
+   "points": 1140000,
+   "secs_points": 11.2898,
+   "rate": 100976.10232245036,
+   "gain": 0.8259047990221262,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 8192,
+   "per_launch": 8192,
+   "launches": 140,
+   "points": 1140000,
+   "secs_points": 7.3247,
+   "rate": 155637.77356069192,
+   "gain": 0.5413327508293855,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 16384,
+   "per_launch": 16384,
+   "launches": 70,
+   "points": 1140000,
+   "secs_points": 6.7332,
+   "rate": 169310.28337194797,
+   "gain": 0.08784827422325203,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 32768,
+   "per_launch": 32768,
+   "launches": 35,
+   "points": 1140000,
+   "secs_points": 8.4794,
+   "rate": 134443.47477415856,
+   "gain": -0.2059343821496804,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 65536,
+   "per_launch": 65536,
+   "launches": 18,
+   "points": 1140000,
+   "secs_points": 7.5538,
+   "rate": 150917.4190473669,
+   "gain": 0.12253435357038822,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 131072,
+   "per_launch": 131072,
+   "launches": 9,
+   "points": 1140000,
+   "secs_points": 6.538,
+   "rate": 174365.24931171612,
+   "gain": 0.15536861425512383,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 262144,
+   "per_launch": 262144,
+   "launches": 5,
+   "points": 1140000,
+   "secs_points": 6.4049,
+   "rate": 177988.72738059924,
+   "gain": 0.02078096457399803,
+   "gpu_seen_busy_before": false
+  },
+  {
+   "N": 524288,
+   "per_launch": 524288,
+   "launches": 3,
+   "points": 1140000,
+   "secs_points": 6.3194,
+   "rate": 180396.8731208659,
+   "gain": 0.013529765484064926,
+   "gpu_seen_busy_before": false
+  }
+ ],
+ "filled": {
+  "N": 131072,
+  "per_launch": 131072,
+  "launches": 9,
+  "points": 1140000,
+  "secs_points": 6.538,
+  "rate": 174365.24931171612,
+  "gain": 0.15536861425512383,
+  "gpu_seen_busy_before": false
+ },
+ "counters": {
+  "rate": 173083.93052350296,
+  "occupancy": {
+   "regs": 152,
+   "local_bytes": 60496,
+   "bs": 128,
+   "blocks_per_sm": 3,
+   "threads_per_sm": 384,
+   "max_threads_per_sm": 1536,
+   "sms": 76,
+   "occupancy": 0.25,
+   "resident_device": 29184,
+   "l2_bytes": 67108864
+  },
+  "dmon_samples": 9,
+  "sm_pct_mean": 86.66666666666667,
+  "mem_pct_mean": 78.55555555555556,
+  "sm_clock_mhz": 1060,
+  "mem_clock_mhz": 6223.222222222223,
+  "power_w": 68.11111111111111,
+  "fp64_pipe_utilisation_derived": 0.20265185837483296,
+  "dmon_header": [
+   "gpu",
+   "pwr",
+   "gtemp",
+   "mtemp",
+   "sm",
+   "mem",
+   "enc",
+   "dec",
+   "jpg",
+   "ofa",
+   "mclk",
+   "pclk",
+   "fb",
+   "bar1",
+   "ccpm"
+  ]
+ }
+}

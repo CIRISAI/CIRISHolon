@@ -11,9 +11,10 @@
 ;; WHY IT EXISTS.
 ;;   One page map, so that no two tiers claim the same bytes (WAT_STYLE rule A2). Each tier's SPEC adds
 ;;   its regions here and raises the memory size once: S0 4 pages (SPEC.md 3), S1 480 (SPEC_S1 3), S2 482
-;;   (SPEC_S2 3), S3 483 (SPEC_S3 2), S4 486 (SPEC_S4 2), S1R 496 (SPEC_S1R 3), L1 497 (SPEC_L1 4), HAND-1
-;;   500 (SPEC_HAND1 2, page 499 for its own use). The gates K6 (S0) and the later tiers' regime gates
-;;   (R6, LG4, ...) read the memory size before and after a run and the import count of zero.
+;;   (SPEC_S2 3), S3 483 (SPEC_S3 2), S4 486 (SPEC_S4 2), S1R 496 (SPEC_S1R 3), L1 497 (SPEC_L1 4), L2
+;;   499 (SPEC_L2 4, pages 497 and 498), HAND-1 500 (SPEC_HAND1 2, page 499 for its own use). The gates
+;;   K6 (S0) and the later tiers' regime gates (R6, LG4, ...) read the memory size before and after a run
+;;   and the import count of zero.
 ;;
 ;; LADDER AND STRAIGHT LINE.
 ;;   No rung of its own: it is the floor every rung's tier stands on. S0's regions carry rung 1, "space
@@ -176,5 +177,11 @@
 ;; L1, the one-loop integrand (SPEC_L1 4), page 496. Header fields from $HEADL1: z 0, p 8/16/24,
 ;; images 32 i32, mode 36 i32, t0 40, t1 48, tol 56, nslab 64, mind 68, maxd 72, refusals 76, boxes 80 i64,
 ;; capped 88 i64, OUT 0x100 (8 f64), WORK 0x200..0x2000, STACK 0x2000..0x10000 (128-byte records).
-;; Pages 497 and 498 have no global in this file; page 499 is HAND-1's, its base kept in d0_hand1.wat.
+;; Pages 497 and 498 are L2's ($HEADL2 below); page 499 is HAND-1's, its base kept in d0_hand1.wat.
 (global $HEADL1 i32 (i32.const 0x1F00000))
+
+;; SPEC_L2 section 4: the L2 tier (the band price on the beat). The region is 0x20000 bytes from $HEADL2 (pages 497
+;; and 498). Header fields: kind 0, mask 4, offset 8, n 12, runs 16, wrapped 20, N 24, refusals 28, J 32 f64, R_IN 40 f64,
+;; scan_steps 48, m_dir 52, ng_dir 56, ng_in 60, panel 64 f64, m_w 72, ng_w 76, npan 80, ndir 84, nrad 88, fold 96 f64;
+;; OUT 0x100, PART 0x200, LIST 0x300, UW 0x1000, RIN 0x3000, ED/ED_W 0x7000, WORK 0x8000..0x20000.
+(global $HEADL2 i32 (i32.const 0x1F10000))

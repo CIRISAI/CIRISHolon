@@ -5,3 +5,4 @@ pins_copies.json
 pins_copies_marks.bin
 pins_copies_cells.bin
 pins_copies_tail.bin
+build_*/

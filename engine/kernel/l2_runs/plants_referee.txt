@@ -1,0 +1,96 @@
+== LP7
+PLANT TripleRight
+  sigma differs: Cc00o0 z=1.001e0 p=[0.0, 0.0073049673500662675, 0.0] l=[-1.0650058836731686, 0.036023499866009966, -0.5854808988249379]
+  sigma differs: Cc00o0 z=1.001e0 p=[0.0, -0.007212232031522863, 0.0] l=[-0.5905419231845054, 0.8224611096467869, 0.07951100815252356]
+  sigma differs: Cc00o0 z=1e0 p=[0.0, 0.0, 0.0] l=[0.04348490846938748, -0.46183082599253833, 0.6980494407264388]
+  sigma differs: Cc00o0 z=1e0 p=[0.007829976813237249, 0.0, 0.0] l=[-0.30267323162482734, -0.6425537738498145, 0.26347140784305834]
+  sigma differs: Cc00o0 z=9.99e-1 p=[0.0, 0.0, 0.003359032355394178] l=[-0.09739725702054622, -0.16371487473350008, -0.232103574508856]
+L2G2(a) sigma and point: 1664 sigma points, 1846 points, 1496 differ
+L2G2(a) the instrument by name against itself by census name: 0 differ
+L2G2(a) dir_points level 1 on P: 1580544 referee points, 1580544 instrument points, 0 differ
+L2G2(a) dir_points level 1 on Cc00o0: 1580544 referee points, 1580544 instrument points, 0 differ
+L2G2(a) dir_points level 2 on P: 11400000 referee points, 11400000 instrument points, 0 differ
+L2G2(a) dir_points level 2 on Cc00o0: 11400000 referee points, 11400000 instrument points, 0 differ
+GATE L2G2a FAIL
+L2G2 a: RED (8 s)
+rc 1
+== LP8
+PLANT WgUlp
+L2G2(a) sigma and point: 1664 sigma points, 1846 points, 0 differ
+L2G2(a) the instrument by name against itself by census name: 0 differ
+L2G2(a) dir_points level 1 on P: 1580544 referee points, 1580544 instrument points, 0 differ
+L2G2(a) dir_points level 1 on Cc00o0: 1580544 referee points, 1580544 instrument points, 0 differ
+  point 0 (direction 0) differs: ref ([-1.6004129246703906e-6, -2.979174670103957e-9, -2.979174670103957e-9], 1.2826795857704967e-26, 1) inst ([-1.6004129246703906e-6, -2.979174670103957e-9, -2.979174670103957e-9], 1.2826795857704964e-26, 1)
+  point 1 (direction 0) differs: ref ([-1.4616200524016198e-6, -2.720811217097443e-9, -2.720811217097443e-9], 1.9738305924719883e-26, 1) inst ([-1.4616200524016198e-6, -2.720811217097443e-9, -2.720811217097443e-9], 1.9738305924719877e-26, 1)
+  point 2 (direction 0) differs: ref ([-1.2797977792551946e-6, -2.3823483727473742e-9, -2.3823483727473742e-9], 1.5749225320350108e-26, 1) inst ([-1.2797977792551946e-6, -2.3823483727473742e-9, -2.3823483727473742e-9], 1.5749225320350105e-26, 1)
+L2G2(a) dir_points level 2 on P: 11400000 referee points, 11400000 instrument points, 4273376 differ
+  point 0 (direction 0) differs: ref ([-1.6004129246703906e-6, -2.979174670103957e-9, -2.979174670103957e-9], 1.2826795857704967e-26, 1) inst ([-1.6004129246703906e-6, -2.979174670103957e-9, -2.979174670103957e-9], 1.2826795857704964e-26, 1)
+  point 1 (direction 0) differs: ref ([-1.4616200524016198e-6, -2.720811217097443e-9, -2.720811217097443e-9], 1.9738305924719883e-26, 1) inst ([-1.4616200524016198e-6, -2.720811217097443e-9, -2.720811217097443e-9], 1.9738305924719877e-26, 1)
+  point 2 (direction 0) differs: ref ([-1.2797977792551946e-6, -2.3823483727473742e-9, -2.3823483727473742e-9], 1.5749225320350108e-26, 1) inst ([-1.2797977792551946e-6, -2.3823483727473742e-9, -2.3823483727473742e-9], 1.5749225320350105e-26, 1)
+L2G2(a) dir_points level 2 on Cc00o0: 11400000 referee points, 11400000 instrument points, 4273376 differ
+GATE L2G2a FAIL
+L2G2 a: RED (11 s)
+rc 1
+== LP16
+PLANT AsinBad
+GATE L2G2d FAIL asin worst 1.349e-1, atan2 worst 4.441e-16 (bar 1e-15 absolute)
+L2G2 d: RED (0 s)
+rc 1
+PLANT AsinBad
+L2G2(b) Sigma, kernel mode against the instrument: worst |d|/max(1,|v|) = 2.561e-1 (bar 1e-12)
+  Cc00o0   ratio to bar: median 1.15e10  99.9% 9.03e10  max 9.38e10   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc08o0   ratio to bar: median 1.13e10  99.9% 9.45e10  max 1.16e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc14o0   ratio to bar: median 1.12e10  99.9% 9.42e10  max 1.05e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc55o0   ratio to bar: median 1.12e10  99.9% 9.53e10  max 1.00e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc01o0   ratio to bar: median 1.16e10  99.9% 8.76e10  max 9.43e10   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc40o0   ratio to bar: median 1.16e10  99.9% 8.74e10  max 9.93e10   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc2ao0   ratio to bar: median 1.13e10  99.9% 8.95e10  max 1.06e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc7fo0   ratio to bar: median 1.12e10  99.9% 9.52e10  max 1.16e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc00o1   ratio to bar: median 1.38e10  99.9% 1.09e11  max 1.27e11   clamped points 1468 (max ratio 3.46e10, no bar)
+  Cc00o4   ratio to bar: median 1.46e10  99.9% 1.01e11  max 1.10e11   clamped points 1468 (max ratio 3.31e10, no bar)
+  Cc08o3   ratio to bar: median 1.23e10  99.9% 1.12e11  max 2.04e11   clamped points 1468 (max ratio 3.70e10, no bar)
+  Cc55o8   ratio to bar: median 1.25e10  99.9% 9.39e10  max 1.20e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Cc7fo11  ratio to bar: median 1.24e10  99.9% 9.55e10  max 1.11e11   clamped points 1468 (max ratio 3.43e10, no bar)
+  Rc00o1   ratio to bar: median 1.14e10  99.9% 7.87e10  max 1.02e11   clamped points 1468 (max ratio 3.55e10, no bar)
+  Rc00o4   ratio to bar: median 1.15e10  99.9% 9.76e10  max 1.35e11   clamped points 1468 (max ratio 3.56e10, no bar)
+  Rc08o5   ratio to bar: median 1.12e10  99.9% 9.18e10  max 1.14e11   clamped points 1468 (max ratio 3.56e10, no bar)
+  Rc14o2   ratio to bar: median 1.16e10  99.9% 9.34e10  max 1.12e11   clamped points 1468 (max ratio 3.80e10, no bar)
+  Rc55o7   ratio to bar: median 1.12e10  99.9% 8.94e10  max 1.00e11   clamped points 1468 (max ratio 3.56e10, no bar)
+  Rc7fo13  ratio to bar: median 1.13e10  99.9% 9.42e10  max 1.17e11   clamped points 1468 (max ratio 3.51e10, no bar)
+  NUc01    ratio to bar: median 1.15e10  99.9% 8.96e10  max 9.39e10   clamped points 1468 (max ratio 3.43e10, no bar)
+  NUc40    ratio to bar: median 1.15e10  99.9% 8.96e10  max 9.39e10   clamped points 1468 (max ratio 3.43e10, no bar)
+  NUc7f    ratio to bar: median 1.14e10  99.9% 9.69e10  max 1.14e11   clamped points 1468 (max ratio 3.43e10, no bar)
+L2G2(b) g: worst ratio to the scaled bar 2.037e11 (pass at <= 1)
+GATE L2G2b FAIL
+L2G2 b: RED (45 s)
+rc 1
+== LP17
+PLANT S1Shift
+L2G2(b) Sigma, kernel mode against the instrument: worst |d|/max(1,|v|) = 1.530e-12 (bar 1e-12)
+  Cc00o0   ratio to bar: median 6.70e-3  99.9% 2.01e0  max 4.72e0   clamped points 1468 (max ratio 2.76e-2, no bar)
+  Cc08o0   ratio to bar: median 6.99e-3  99.9% 3.42e0  max 6.03e0   clamped points 1468 (max ratio 2.47e-2, no bar)
+  Cc14o0   ratio to bar: median 6.75e-3  99.9% 2.99e0  max 4.98e0   clamped points 1468 (max ratio 2.59e-2, no bar)
+  Cc55o0   ratio to bar: median 6.27e-3  99.9% 2.37e0  max 3.61e0   clamped points 1468 (max ratio 3.52e-2, no bar)
+  Cc01o0   ratio to bar: median 6.64e-3  99.9% 1.72e0  max 4.37e0   clamped points 1468 (max ratio 2.80e-2, no bar)
+  Cc40o0   ratio to bar: median 6.70e-3  99.9% 1.66e0  max 4.42e0   clamped points 1468 (max ratio 2.94e-2, no bar)
+  Cc2ao0   ratio to bar: median 6.46e-3  99.9% 3.00e0  max 3.93e0   clamped points 1468 (max ratio 2.22e-2, no bar)
+  Cc7fo0   ratio to bar: median 5.59e-3  99.9% 1.21e0  max 1.42e0   clamped points 1468 (max ratio 2.71e-2, no bar)
+  Cc00o1   ratio to bar: median 6.28e-3  99.9% 1.00e0  max 1.28e0   clamped points 1468 (max ratio 3.82e-2, no bar)
+  Cc00o4   ratio to bar: median 7.29e-3  99.9% 7.15e-1  max 1.44e0   clamped points 1468 (max ratio 2.87e-2, no bar)
+  Cc08o3   ratio to bar: median 7.09e-3  99.9% 1.43e0  max 8.84e0   clamped points 1468 (max ratio 2.48e-2, no bar)
+  Cc55o8   ratio to bar: median 6.28e-3  99.9% 1.26e0  max 1.66e0   clamped points 1468 (max ratio 2.66e-2, no bar)
+  Cc7fo11  ratio to bar: median 5.35e-3  99.9% 6.62e-1  max 1.26e0   clamped points 1468 (max ratio 2.60e-2, no bar)
+  Rc00o1   ratio to bar: median 6.47e-3  99.9% 2.02e0  max 4.66e0   clamped points 1468 (max ratio 3.34e-2, no bar)
+  Rc00o4   ratio to bar: median 6.41e-3  99.9% 2.03e0  max 4.71e0   clamped points 1468 (max ratio 2.69e-2, no bar)
+  Rc08o5   ratio to bar: median 6.83e-3  99.9% 3.40e0  max 6.03e0   clamped points 1468 (max ratio 2.36e-2, no bar)
+  Rc14o2   ratio to bar: median 6.86e-3  99.9% 2.94e0  max 4.92e0   clamped points 1468 (max ratio 2.94e-2, no bar)
+  Rc55o7   ratio to bar: median 6.50e-3  99.9% 2.37e0  max 3.64e0   clamped points 1468 (max ratio 2.33e-2, no bar)
+  Rc7fo13  ratio to bar: median 5.68e-3  99.9% 1.23e0  max 1.41e0   clamped points 1468 (max ratio 2.90e-2, no bar)
+  NUc01    ratio to bar: median 6.53e-3  99.9% 1.74e0  max 4.73e0   clamped points 1468 (max ratio 3.19e-2, no bar)
+  NUc40    ratio to bar: median 6.57e-3  99.9% 1.76e0  max 4.73e0   clamped points 1468 (max ratio 2.62e-2, no bar)
+  NUc7f    ratio to bar: median 6.76e-3  99.9% 1.78e0  max 3.33e0   clamped points 1468 (max ratio 2.89e-2, no bar)
+L2G2(b) g: worst ratio to the scaled bar 8.842e0 (pass at <= 1)
+GATE L2G2b FAIL
+L2G2 b: RED (495 s)
+rc 1
+PLANT S1Shift

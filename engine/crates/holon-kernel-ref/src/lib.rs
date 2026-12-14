@@ -16,6 +16,9 @@ pub mod bk_trig;
 pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
+// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod beat2;
 pub mod coarse;
 // COPIES (kernel/SPEC_COPIES.md): three copies as lanes, the read at the beat's two ends.
 pub mod copies;

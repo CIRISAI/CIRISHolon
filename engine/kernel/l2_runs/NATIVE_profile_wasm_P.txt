@@ -1,0 +1,112 @@
+grace-sched: 075814-5ca4d4 queued: holon:l2 gpu native profile, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 075814-5ca4d4 running (cap 2.5 GB, KSM merge on): node native_profile.mjs ../kernel.wasm ../opcount/out/ptsP.txt 0 0 0 256
+points 256; a point: loads 135834 (8-byte 128726), stores 71943 (8-byte 71438)
+function                calls/pt   inclusive words/pt (ld+st)   own ld   own st
+l1_mmul                   4338.6       104127      69418    34709
+l1_madd                   1257.6        30184      20122    10061
+l1_mcs                    1760.9        28175      14087    14087
+l1_mcopy                   929.5        14872       7436     7436
+l1_msub                    547.0        13128       8752     4376
+b2_keyeq                  2966.0         5932       5932        0
+b2_xs                      119.0         3196       2703      480
+b2_ax                     2773.8         2774       2774        0
+b2_fr                     1260.0         1260       1260        0
+b2_v                      1196.6         1197       1197        0
+b2_al                      989.6          990        990        0
+b2_loop_contract            16.0          362        336        0
+b2_vset                    120.0          360          0      360
+b2_n                       267.0          267        267        0
+b2_runs                     42.0          253          0      252
+b2_N                       175.0          175        175        0
+b2_vs                       15.0          120        120        0
+f286                         1.0           94          0        0
+b2_st2                      42.0           84          0       84
+b2_rs                       78.0           78         78        0
+b2_re                       78.0           78         78        0
+b2_halftr                   16.0           64         64        0
+b2_point                     1.0           63         33       22
+b2_loop_prep                13.0           54         13       13
+l1_mzero                     5.0           40          0       40
+b2_consts                    1.0           31          0       10
+b2_step                    599.6           27          0        0
+b2_sig_w                    12.0           22          0        0
+b2_contact                  13.0           20          0        0
+b2_presuf                   26.0           18          0        0
+b2_cclear                    1.0           13          0       13
+b2_subterms                 26.0           11          0        0
+b2_band                     13.0           11          0        0
+b2_zsig                      4.0            6          0        0
+b2_comp                     12.0            3          0        0
+b2_wchain                   26.0            2          0        0
+b2_steps                     1.0            1          0        0
+b2_photon                    1.0            1          0        0
+b2_walk                      2.0            1          0        0
+b2_cpart                    80.0            0          0        0
+
+leaf traffic by caller (words a point, ld+st):
+  b2_loop_contract          46208
+  b2_step                   44084
+  b2_contact                26364
+  b2_presuf                 19786
+  b2_subterms               18954
+  b2_xs                     17322
+  b2_loop_prep              14742
+  b2_wchain                  9984
+  b2_band                    2808
+  b2_walk                     752
+  b2_sig_w                    288
+  b2_comp                     288
+  b2_zsig                      96
+  b2_point                     45
+  b2_consts                    40
+  b2_photon                     6
+  b2_steps                      6
+  f286                          3
+
+call edges (a point):
+  b2_xs -> b2_keyeq: 2966.0
+  b2_presuf -> b2_m: 2366.0
+  b2_loop_prep -> b2_m: 1573.0
+  b2_subterms -> b2_m: 1560.0
+  b2_step -> l1_mcs: 1431.9
+  b2_contact -> b2_m: 1417.0
+  b2_loop_contract -> b2_m: 1376.0
+  b2_runs -> b2_fr: 1260.0
+  b2_wchain -> b2_m: 1248.0
+  b2_xs -> b2_ax: 1199.1
+  b2_loop_contract -> l1_mmul: 1152.0
+  b2_contact -> l1_mmul: 936.0
+  b2_step -> b2_sig: 832.3
+  b2_presuf -> l1_mmul: 780.0
+  b2_subterms -> l1_mmul: 780.0
+  b2_contact -> b2_ax: 780.0
+  b2_step -> b2_al: 599.6
+  b2_step -> b2_ax: 599.6
+  b2_step -> l1_sincos: 599.6
+  b2_step -> l1_madd: 599.6
+  b2_xs -> b2_v: 599.6
+  b2_xs -> b2_step: 599.6
+  b2_xs -> l1_mcopy: 599.5
+  b2_loop_contract -> l1_madd: 512.0
+  b2_wchain -> l1_mmul: 416.0
+  b2_loop_prep -> l1_msub: 390.0
+  b2_contact -> b2_al: 390.0
+  b2_expi -> l1_sincos: 346.0
+  b2_loop_prep -> l1_mcopy: 234.0
+  b2_step -> l1_mmul: 232.6
+  b2_loop_prep -> b2_ax: 195.0
+  b2_loop_contract -> l1_mcs: 160.0
+  b2_cpart -> b2_expi: 160.0
+  b2_chole -> b2_expi: 160.0
+  b2_presuf -> b2_v: 156.0
+  b2_subterms -> b2_v: 156.0
+  b2_contact -> b2_v: 156.0
+  b2_loop_contract -> l1_msub: 144.0
+  b2_chole -> l1_cmul: 144.0
+  b2_xs -> b2_n: 119.0
+  b2_loop_prep -> b2_v: 117.0
+  b2_cpart -> b2_inv: 112.0
+  b2_cpart -> l1_cmul: 112.0
+  b2_loop_contract -> b2_cpart: 80.0
+  b2_loop_contract -> b2_chole: 80.0
+grace-sched: 075814-5ca4d4 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.02, estimate 1)

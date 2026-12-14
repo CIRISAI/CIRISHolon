@@ -1,0 +1,10 @@
+GATE L2G2d PASS asin worst 2.220e-16, atan2 worst 4.441e-16 (bar 1e-15 absolute)
+L2G2 d: all green (0 s)
+L2G2(a) sigma and point: 1664 sigma points, 1846 points, 0 differ
+L2G2(a) the instrument by name against itself by census name: 0 differ
+L2G2(a) dir_points level 1 on P: 1580544 referee points, 1580544 instrument points, 0 differ
+L2G2(a) dir_points level 1 on Cc00o0: 1580544 referee points, 1580544 instrument points, 0 differ
+L2G2(a) dir_points level 2 on P: 11400000 referee points, 11400000 instrument points, 0 differ
+L2G2(a) dir_points level 2 on Cc00o0: 11400000 referee points, 11400000 instrument points, 0 differ
+GATE L2G2a PASS
+L2G2 a: all green (9 s)

@@ -1,0 +1,17 @@
+CAUGHT dt_never_refined: red A1,A3,A4,A5,A7 (named A3; allowed A3,A1,A5,A4,A7)
+CAUGHT min_image_ties_to_even: red A1 (named A1; allowed A1,A3)
+CAUGHT exp_without_c5: red A1,A2 (named A2; allowed A2,A1,A3)
+CAUGHT slope_regrouped: red A1 (named A1; allowed A1,A3)
+CAUGHT reaction_dropped_on_coarse_side: red A1,A3,A4 (named A4; allowed A4,A1,A3)
+CAUGHT coarsening_not_posted_nor_worked: red A1,A3,A6 (named A6; allowed A6,A1,A3,A4)
+CAUGHT out_pair_counted_fine: red A1,A3,A6 (named A3; allowed A3,A1,A6)
+CAUGHT straddle_rule_removed: red A1,A6 (named A6; allowed A6,A1,A7,A5)
+CAUGHT init_matches_z_alone: red A1,A6 (named A6; allowed A6,A1)
+CAUGHT refine_without_restoring_bank: red A1,A6 (named A6; allowed A6,A1)
+CAUGHT two_tagged_marks_per_row: red A1,A7 (named A7; allowed A7,A1)
+CAUGHT curve_knot_e98_last_bit: red A1,A2 (named A2; allowed A2,A1,A3,A5)
+CAUGHT one_math_import: red A8 (named A8; allowed A8)
+CAUGHT skip_pairs_accumulated_still_skipped: red A1,A3,A4 (named A1; allowed A1,A3,A4)
+CAUGHT declared_bit_cleared_on_slot0_marks: red A1,A7 (named A7; allowed A7,A1)
+S4 plants: 15/15
+rc 0

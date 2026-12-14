@@ -1,0 +1,13 @@
+LG1 trig PASS
+LG1 point PASS
+LG1 special PASS
+LG1 corner PASS
+LG1 tests PASS
+LG1 base PASS
+LG1 base2 PASS
+LG1 refuse PASS
+LG1 PASS
+LG4 regime: PASS (imports 0, memory 499 -> 499 pages)
+LG5 speed: skipped (--no-speed)
+LG8 corner phase: PASS (product form: 16/16 within the bar, worst error/bar 6.891e-5; original sum form, reported: 16/16 fail the bar, 4/4 at d = 1e-5, staked at least 1)
+L1 kernel gates: PASS

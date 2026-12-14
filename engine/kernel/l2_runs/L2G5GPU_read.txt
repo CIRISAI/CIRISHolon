@@ -1,0 +1,4 @@
+L2G5-GPU P  MISSED  184848 points/s end to end (11400000 points in 61.67 s); bars: 100x single thread 736507 (instrument 135776 ns a point, median of 18 passes), 10x sixteen threads 588000; 0.251 of the binding bar; foreign GPU samples 0; audit green
+L2G5-GPU d9 MISSED  82850 points/s end to end (11400000 points in 137.60 s); bars: 100x single thread 185563 (instrument 538901 ns a point, median of 5 passes), 10x sixteen threads 120000; 0.446 of the binding bar; foreign GPU samples 0; audit green
+GATE L2G5-GPU MISSED
+{"P":{"rate":184848.27847879595,"secs_run":61.6722,"points":11400000,"instrument_ns_median":135776,"passes":18,"bar_100x_single":736507.1883101579,"bar_10x_16threads":588000,"foreign_gpu_samples":0,"audit_ok":true,"void":false},"d9":{"rate":82849.92100187358,"secs_run":137.5982,"points":11400000,"instrument_ns_median":538901,"passes":5,"bar_100x_single":185562.8399279274,"bar_10x_16threads":120000,"foreign_gpu_samples":0,"audit_ok":true,"void":false}}

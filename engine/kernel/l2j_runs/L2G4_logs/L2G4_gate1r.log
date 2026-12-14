@@ -1,0 +1,8 @@
+R1 bits: PASS 
+R2 thirds: PASS D(15)=-8.818103e-2 D(5)/D(15)=0.333120 (1/3, off 0.0639%) D(10)/D(15)=0.666510 (2/3, off 0.0235%)
+R3 no change, no offset: PASS still |P(15)-P(0)|=0.000e+0; word |D(15)|=8.818e-2
+R4 the turn is a turn: PASS unread digests equal; max|norm-1|=4.530e-14; word(512,15) norm_max-1=-3.219e-1
+R5 closure: PASS ledger rows 2; refuse returns 0,0,0
+R6 regime: PASS imports=0, pages=499; earlier tiers' gates (gate.mjs, gate3.mjs, ...) are run separately
+R7 cost (reported): wasm 138603 bytes; 176.5 us per beat (word(512,0))
+S1R: 6 of 6 gates green

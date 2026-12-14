@@ -1,0 +1,10 @@
+read_before_place_plus_1: named R1; RED; red gates: R1,R2,R3
+substep7_size_1: named R1; RED; red gates: R1,R2
+third_frame_order_as_first: named R1; RED; red gates: R1,R2
+e_is_1_minus_h: named R1; RED; red gates: R1
+refine_replays_from_beat0: named R5; RED; red gates: R1,R5
+bank_not_restored: named R5; RED; red gates: R1,R5
+flag0_stuck_on: named R3; RED; red gates: R1,R2,R3
+math_import: named R6; RED; red gates: R6
+plants1r: 8 of 8 turned their named gate red
+rc 0

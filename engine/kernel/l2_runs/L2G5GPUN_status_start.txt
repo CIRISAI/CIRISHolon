@@ -1,0 +1,8 @@
+box: 13.7 GB available, 3.2 GB once running jobs peak, 86.5 GB disk free
+ksm: on, 114 pages merged into 27, net -0.02 GB saved across processes (jobs opt in; GRACE_SCHED_KSM=0 turns it off)
+running:
+  090426-f52a10  ratchet:explorer check (Chrome)  14m17s  using 0.59 of ~3.1 GB
+  091836-98ab53  holon:l2 gpu native L2G5 full level 2  0m00s  using 0.02 of ~5.0 GB
+waiting:
+  091218-f5c47d  edge:edge: 1085 rc23 old-behaviour proof  [normal]  7m04s  — memory: needs 8.5 GB for its cap and 7.0 GB plus the 6 GB floor for its expected peak, 3.2 GB projected free once running jobs reach their peaks
+  091826-a3147f  edge:edge: nod persist 62.3.0 rc: blob  [normal]  0m56s  — memory: needs 8.5 GB for its cap and 7.0 GB plus the 6 GB floor for its expected peak, 3.2 GB projected free once running jobs reach their peaks

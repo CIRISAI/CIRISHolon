@@ -1,0 +1,6 @@
+rebuild from src: 1a79f3223fec90affcb58b007554afff2ab07952b20e08edd3b5f022be78b2a3
+committed kernel.wasm: 1a79f3223fec90affcb58b007554afff2ab07952b20e08edd3b5f022be78b2a3
+byte-identical
+imports: 0
+memory.grow: 0
+memory line:   (memory (;0;) 499 499)

@@ -564,13 +564,13 @@ pub extern "C" fn hl_exact(x: f64) -> u32 {
     put(story::exact(x))
 }
 
-/// `frame::cells`: metres to cells, NaN if refused.
+/// `frame::cells`: metres to Planck lengths (the readouts divide by the cell's factor, `cell_length::in_cells`), NaN if refused.
 #[no_mangle]
 pub extern "C" fn hl_frame_cells(metres: f64) -> f64 {
     holon_closure::frame::cells(metres).unwrap_or(f64::NAN)
 }
 
-/// `frame::frames`: seconds to frames, NaN if refused.
+/// `frame::frames`: seconds to Planck times (the readouts divide by the cell's factor, `cell_length::in_frames`), NaN if refused.
 #[no_mangle]
 pub extern "C" fn hl_frame_frames(seconds: f64) -> f64 {
     holon_closure::frame::frames(seconds).unwrap_or(f64::NAN)

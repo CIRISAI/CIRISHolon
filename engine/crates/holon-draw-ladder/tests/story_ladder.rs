@@ -33,8 +33,8 @@ fn the_ladder_now_reaches_down_to_one_planck_cell() {
     assert_eq!(l.rungs[0].z_lo, Z_MIN);
     assert_eq!(l.rungs[0].name, "one cell, one frame");
     assert_eq!(l.rungs.last().unwrap().z_hi, Z_MAX);
-    // at the bottom of the range a view a thousand pixels across is a cell and a half or less
-    let across = frame::cells(10f64.powf(Z_MIN) * 1000.0).unwrap();
+    // at the bottom of the range a view a thousand pixels across is less than one cell (at the cell's own length)
+    let across = holon_closure::cell_length::in_cells(frame::cells(10f64.powf(Z_MIN) * 1000.0).unwrap());
     assert!(across < 1.0, "{across}");
 }
 
@@ -89,10 +89,10 @@ fn every_rung_counts_cells_and_frames_as_the_frame_module_does() {
             let got = l.readouts(z, width);
             let metres = 10f64.powf(z) * width;
             assert_eq!(got.len(), got.iter().filter(|x| !x.engine_fn.is_empty() && !x.label.is_empty()).count(), "{}: every readout names its engine function", r.name);
-            let cells = got.iter().find(|x| x.engine_fn == "frame::cells").unwrap_or_else(|| panic!("{} (rung {i}) has no count of cells", r.name));
-            let frames = got.iter().find(|x| x.engine_fn == "frame::frames").unwrap_or_else(|| panic!("{} has no count of frames", r.name));
-            assert_eq!(cells.value, frame::cells(metres).unwrap(), "{} cells at width {width}", r.name);
-            assert_eq!(frames.value, frame::frames(metres / frame::C_M_S).unwrap(), "{} frames at width {width}", r.name);
+            let cells = got.iter().find(|x| x.engine_fn == "cell_length::in_cells(frame::cells)").unwrap_or_else(|| panic!("{} (rung {i}) has no count of cells", r.name));
+            let frames = got.iter().find(|x| x.engine_fn == "cell_length::in_frames(frame::frames)").unwrap_or_else(|| panic!("{} has no count of frames", r.name));
+            assert_eq!(cells.value, holon_closure::cell_length::in_cells(frame::cells(metres).unwrap()), "{} cells at width {width}", r.name);
+            assert_eq!(frames.value, holon_closure::cell_length::in_frames(frame::frames(metres / frame::C_M_S).unwrap()), "{} frames at width {width}", r.name);
         }
     }
 }
@@ -341,7 +341,7 @@ fn the_counted_gap_is_a_zoom_whose_count_of_cells_climbs() {
     while t <= hold {
         let z = l.story_zoom(i, t);
         assert_eq!(l.story_at(z), Some(2), "the gap is the story all the way: z = {z}");
-        let cells = frame::cells(10f64.powf(z) * 1000.0).unwrap();
+        let cells = holon_closure::cell_length::in_cells(frame::cells(10f64.powf(z) * 1000.0).unwrap());
         let line = l.story_status(z, 1000.0);
         assert_eq!(line, format!("Cells across this view: {}", story::plain_number(cells)));
         if let Some((pz, pc, pl)) = &last {

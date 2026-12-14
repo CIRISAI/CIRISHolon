@@ -532,14 +532,16 @@ pub struct Readout {
 
 /// The two counts every rung carries: how many cells across the view, and how many frames light
 /// takes to cross it, for a view `width_px` device pixels wide at zoom `z` (log10 metres per
-/// pixel). Both from `holon_closure::frame`.
+/// pixel). Both from `holon_closure::frame`, in cells and frames at the cell's own length,
+/// `4 sqrt(ln 2) / 3` Planck lengths (`holon_closure::cell_length`, `ClosedGroup.lean`).
 pub fn view_readouts(z: f64, width_px: f64) -> Vec<Readout> {
+    use holon_closure::cell_length::{in_cells, in_frames};
     let metres = 10f64.powf(z) * width_px;
-    let cells = holon_closure::frame::cells(metres).unwrap_or(f64::NAN);
-    let frames = holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN);
+    let cells = in_cells(holon_closure::frame::cells(metres).unwrap_or(f64::NAN));
+    let frames = in_frames(holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN));
     vec![
-        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "frame::cells" },
-        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "frame::frames" },
+        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "cell_length::in_cells(frame::cells)" },
+        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "cell_length::in_frames(frame::frames)" },
     ]
 }
 
@@ -895,8 +897,9 @@ pub fn summary_rows(s: &holon_closure::frame::Summary) -> [(&'static str, f64, &
 }
 
 /// The live line a rung with nothing of its own to say shows: the count of cells across a view
-/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells`.
+/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells` in cells
+/// at the cell's own length (`holon_closure::cell_length::in_cells`).
 pub fn cells_line(z: f64, width_px: f64) -> String {
-    let cells = holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN);
+    let cells = holon_closure::cell_length::in_cells(holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN));
     format!("Cells across this view: {}", plain_number(cells))
 }

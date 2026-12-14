@@ -58,6 +58,9 @@ THE CHAIN, in order.
   8. couplings    `colour_coupling_third`, `force_coupling`, `light_coupling`, `dark_is_light_inverse`,
                   `link_whole_counts`.
   9. the drive    `link_drive`.
+  9b. the write   `link_write_where`: the record kept whole after a change of the read's axis is the
+                  record written at that change; records written before it fade
+                  (`WriteWhere.record_at_the_change`).
  10. the end      `end_to_end_forced` (no argument), `end_to_end_ruled (r : Ruled)` (the ruled
                   principles only), and `end_to_end (r) (o) (m)` (with the debts and the measured
                   number).
@@ -90,8 +93,9 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   dark matter               | `dark_is_light_inverse`, `link_whole_counts`   | next order (139, 44)
                             | (`Locks.sixteen_balanced`, `WordCost`)         |
   proton stability          | none in Lean: the wall on the record           | none
-  early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`; size (117)
-                            | `frame_nine_and_shift`                         |
+  early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`; size (117);
+                            | `frame_nine_and_shift`, `link_write_where`     | the temperature at which the
+                            | (`WriteWhere.record_at_the_change`)            | read changes (117, 130)
 
 DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
 
@@ -130,6 +134,7 @@ import CIRISHolon.WordCost
 import CIRISHolon.DriveProgram
 import CIRISHolon.CompoundKeep
 import CIRISHolon.RipplesWrite
+import CIRISHolon.WriteWhere
 
 namespace CIRISHolon.EndToEnd
 
@@ -766,6 +771,30 @@ theorem link_drive :
     Step10 :=
   ⟨Drive.driven_frame_scaled_mode Drive.walk_adds, ForcedThree.tripled_is_driven Drive.walk_adds,
     ForcedThree.kick_proportional_is_turn Drive.walk_adds, step10_speed_limit_is_a_setting⟩
+
+/-! ## 9b. Where a record is written -/
+
+/-- **Link 9b.** A read that does not change writes nothing (step 5); after a change of the read's axis
+    from `n` to `n'` with `(n . n')^2 < 1` and width `0 ≤ e < 1`, the record kept whole is the one written
+    along `n'` at the change, a record written along `n` keeps `c + e^m (1 - c)` and its part across `n'`
+    fades, and the change acts at every site (`WriteWhere.record_at_the_change`). -/
+theorem link_write_where :
+    (∀ (S : Spin Read.Vec) (n : Read.Vec), Read.dot n n = 1 → ∀ (e : ℝ) (ψ0 : Site → Read.Vec),
+      (∀ x, WriteWhere.Along n (ψ0 x)) → siteRead n e ψ0 = ψ0 ∧
+        ∀ k, alongAxis n (matterRun (walkFrame S) (fun _ => siteRead n e) ψ0 k)
+          = alongAxis n (antiRun (walkFrame S) (fun _ => siteRead n e) ψ0 k)) ∧
+    (∀ (n n' : Read.Vec), Read.dot n n = 1 → Read.dot n' n' = 1 → ∀ e : ℝ, 0 ≤ e → e < 1 →
+      Read.dot n n' ^ 2 < 1 →
+      (∀ (m : ℕ) (b : ℝ), (Read.read n' e)^[m] (b • n') = b • n') ∧
+      (∀ m : ℕ, 1 ≤ m → Read.dot n ((Read.read n' e)^[m] n) < 1) ∧
+      Filter.Tendsto (fun m : ℕ => Read.dot n ((Read.read n' e)^[m] n) - Read.dot n n' ^ 2)
+        Filter.atTop (nhds 0)) :=
+  ⟨fun S n hn e ψ0 h0 => ⟨(WriteWhere.still_read_writes_nothing S n hn e ψ0 h0).1,
+      (WriteWhere.still_read_writes_nothing S n hn e ψ0 h0).2.2⟩,
+    fun n n' hn hn' e he0 he1 hc =>
+      ⟨(WriteWhere.record_at_the_change n n' hn hn' e he0 he1 hc).1,
+        (WriteWhere.record_at_the_change n n' hn hn' e he0 he1 hc).2.1,
+        (WriteWhere.record_at_the_change n n' hn hn' e he0 he1 hc).2.2.2.1⟩⟩
 
 /-! ## 10. The end -/
 

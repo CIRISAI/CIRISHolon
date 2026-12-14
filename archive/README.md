@@ -185,6 +185,12 @@ result as written on the day.
 |---|---|---|
 | `FRAME.md` | the frame in plain words as written on 2026-12-08: one read met four ways, with the three copies under "What mass is" | `FRAME.md`, written fresh on 2026-12-13: the read as a meeting of two sides, "Three copies" and "One read, shared" as sections of their own, the closed loop's horizon, and the whole a closed set holds |
 
+## 2026-12-13e
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `FRAME.md` | the frame in plain words as written fresh on 2026-12-13 after the ladder's revamp, with five things to look for | `FRAME.md`, written on 2026-12-13 with a sixth thing to look for, the first frame's shake of space and the faint hum it leaves, and the two numbers of FIRST-HEAT-3's tensor arm |
+
 ## 2026-12-13f
 
 | file | what it was | where its subject is stated now |
@@ -206,3 +212,14 @@ result as written on the day.
 | `GANTT3.md` | where the programme stood with the cell as a front and the score 14.5 of 18 | `GANTT3.md`, the first paragraph, "The rows that remain" and the fronts |
 | `OBJECT.md` | the object with one cell as one Planck length and a quarter nat per cell | `OBJECT.md`, items 1 and 3 and the list of what follows: the cell at `1.110` Planck lengths, a quarter nat per Planck area, one word for every square of the step; the counts stated as in Planck lengths and Planck times |
 
+
+## 2026-12-13h
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `OBJECT.md` | the object with its counts in Planck lengths and Planck times and a sentence saying so | `OBJECT.md`, items 1, 2, 6, 7, the list of what follows and the walk's results: counts in cells and frames at the cell's own length, `4 sqrt(ln 2) / 3` Planck lengths, the Planck-unit figure beside (`conformance/omega/FRAME_SUMMARY.txt`, second block) |
+| `FRAME.md` | the page with the age and the horizons in Planck units | `FRAME.md`, the opening and "The numbers": a row for the cell, counts in cells and frames, the Planck-unit figure beside |
+| `README.md` | the front page with the frame's counts in Planck units | `README.md`, "The frame" and the walk's measured result |
+| `STANCE.md` | the stance with the walk's horizon counts in Planck units | `STANCE.md`, statement 10 |
+| `TIERS.md` | the tiers with the lambda function's counts in Planck units | `TIERS.md`, "The lambda function" |
+| `PREDICTIONS.md` | the predictions with the horizons and frame counts in Planck units | `PREDICTIONS.md`, predictions 1 and 11 and the table |

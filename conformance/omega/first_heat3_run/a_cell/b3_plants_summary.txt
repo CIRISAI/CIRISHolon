@@ -1,0 +1,20 @@
+grace-sched: 173205-24d395 queued: holon:FH3 cell B3 plants rerun, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 173205-24d395 running (cap 2.5 GB, KSM merge on): nice -n 19 env FH3_REF=/home/emoore/CIRISHolon/.claude/target-fh3/release/examples/fh3t_ref engine/kernel/gate_s1x/fh3t_plants.sh conformance/omega/first_heat3_run/a_cell/b3_plants /tmp/claude-1000/s/
+TP-T1a 3 of 3 G-T1 rungs red
+TP-T1a CAUGHT (G-T1 red): G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 3.10921913677e-1 (c_- 3.10921913677e-1) offset -6.7907809e-1 offset/p1 -1.3582e2 target 2.6732275e-3 |offset - target| 6.82e-1 bar 2.50e-6 |v| off 2.4
+TP-T1b 3 of 3 G-T1 rungs red
+TP-T1b CAUGHT (G-T1 red): G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 9.92673227248e-1 (c_- 9.92673227248e-1) offset 2.6732272e-3 offset/p1 5.3465e-1 target 2.6732275e-3 |offset - target| 2.08e-10 bar 2.50e-6 |v| off 6.2
+XT-P1 CAUGHT (XT1 red): XT1 bits: 28 records x 48 outputs, 113 differ; return 28 (pin 28); refusals 0 (pin 0): RED
+XT-P1 CAUGHT (G-T1 red): G-T1 n_e=1e4 p1 5.00000e-3 steps 9.999000e3 phase 9.87723227248e-1 (c_- 9.87723227248e-1) offset -2.2767728e-3 offset/p1 -4.5535e-1 target 2.6732275e-3 |offset - target| 4.95e-3 bar 2.50e-6 |v| off 5.
+XT-P2 CAUGHT (XT2 red): XT2 refusals: 10 refused records, 7 output bits differ; return 1 (pin 0); refusals 10 pinned; bad counts 0 -> -1, refusals 10; 1025 -> -1, refusals 11: RED
+XT-P3a CAUGHT (XT3 red): XT3 regime: imports 1: RED (the module is not instantiated)
+XT-P3b CAUGHT (XT3 red): XT3 regime: imports 0, memory.grow 1, pages 1784 before and 1784 after ((memory (;0;) 1784 1784)): RED
+XT-P4 CAUGHT (XT0 (b) red): XT0 (b) plant: module without f0 6ee97f7e4311d3c2... against 488faa8aaea2e4f7...: RED
+XT-P4 CAUGHT (XT0 (c) red): XT0 (c): 925 indexed items of the old module (types, functions, globals, memory, data) checked: 0 missing, 1 with a different printed body; 152 old exports, 0 moved or changed; new module 1084 items a
+XT-P5 CAUGHT (XT0 (a) red): XT0 (a): changed under engine/kernel/src between 95270a45 and HEAD ca88e9d5: [engine/kernel/src/00_memory.wat engine/kernel/src/f0_tensorx.wat]; uncommitted: []: RED
+TP-H1 CAUGHT (G-H1 red): G-H1 a=1 T_1 2.4366e18 GeV z_first 7.7023e-3 (printed 1.723e18 / 1.09e-2): RED
+TP-H2 CAUGHT (G-H2 red): G-H2 a=1 per cell area 3.7593e-1 per Planck area 3.7593e-1 (printed 7.519e-1 / 7.519e-1): RED
+TP-T2 CAUGHT (G-T2 red): G-T2 r=0.036 T_max 2.3972e16 GeV (printed 4.7818e15): RED
+TP-T3 CAUGHT (G-T3 red): G-T3 rho_g / ((pi^2/15) T^4) 8.750000000e-1 (bar 1e-6): RED; Delta N_eff 1.9381e-2 (printed 1.938e-2): ok
+PLANTS DONE
+grace-sched: 173205-24d395 done: rc 0, 10 s, need 0.06 GB (memory.peak 0.35, estimate 1)

@@ -1,0 +1,189 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "cosmos.first_frame_shake",
+  "name": "the first frame's shake of space: its gravitons today",
+  "plain": "The first frame shakes space itself. FIRST-HEAT-3's tensor arm carries each of the shake's two helicities on the kernel as general relativity's radiation-era mode, to 2.6e-13 over a million frames, and reads what the hot first frame leaves today: a thermal background of gravitons at 0.70202 K (Delta N_eff = 0.01938) whose strain power at the pivot 0.05 per Mpc is 7.1009e-82, 1.327e-71 of the bound a telescope can reach (5.3502e-11); the largest in the band 0.001 to 0.1 per Mpc is 5.681e-81, 1.06e-70 of the bound; as the number telescopes look for, r = 4.78e-73. The stake's branch at a cell of one is B-HOT-QUIET: no primordial B-modes at any reachable level. A detection by LiteBIRD or CMB-S4 counts against the frame's start as written.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the tensor modes of the walk from the first frame (history H0, start S-TH) to re-entry, each helicity carried by the kernel fragment f0_tensorx as the radiation-era mode, and the strain power they leave over k in [0.001, 0.1] per Mpc"
+  },
+  "step": {
+    "kind": "computed",
+    "engine_external": "CIRISAI/CIRISHolon at 607533d3 (branch omega/first-heat3-run): engine/kernel/src/f0_tensorx.wat in engine/kernel/kernel.wasm sha-256 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d; referee holon-kernel-ref walkx/tensor.rs and examples/fh3t_ref.rs; host engine/kernel/gate_s1x/fh3t.mjs"
+  },
+  "below": [
+    {
+      "id": "cosmos.frame",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "conformance/omega/FIRST_HEAT3_B3_RESULTS.md",
+      "quote": "Under H0 and S-TH the strain power at re-entry is `Q(k*) = 7.1009e-82` at the pivot `0.05 Mpc^-1`, `1.327e-71` of the bound"
+    },
+    {
+      "path": "conformance/omega/FIRST_HEAT3_B3_RESULTS.md",
+      "quote": "The thermal gravitons are a background at `T_g,0 = 0.70202 K` with `Delta N_eff = 0.01938`"
+    },
+    {
+      "path": "conformance/omega/FIRST_HEAT3_STAKE.md",
+      "quote": "| **B-HOT-QUIET** | no accelerating interval, and the largest Q in the band is at most `Q_bar` |"
+    }
+  ],
+  "views": [
+    {
+      "id": "strain_power_band",
+      "reads": "the strain power Q(k) of the first frame's thermal gravitons at re-entry, under the history H0 and the start S-TH at a cell of one, over k in [0.001, 0.1] per Mpc, as its largest value over the bound Q_bar = 5.3502e-11 a telescope can reach (sin^2(1) x 0.036 x A_s)"
+    }
+  ],
+  "reads": [
+    {
+      "id": "strain_power_band/telescope_bound",
+      "readers": [
+        {
+          "id": "telescope_bound",
+          "kind": "target",
+          "stated": {
+            "path": "conformance/omega/FIRST_HEAT3_STAKE.md",
+            "quote": "Q_bar = sin^2(1) x 0.036 x A_s = 5.3502e-11"
+          },
+          "budget": {
+            "quantity": "the largest strain power in the band over the bound Q_bar a telescope can reach; the bound binds at 1",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "strain_power_band"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "regime": "FIRST-HEAT-3 arm B3, the history H0 and the start S-TH at a cell of one Planck length (a = 1), the tensor mode stepped on the kernel's S1X lane M with the fragment f0_tensorx (kernel 2275b5d1...), the pivot 0.05 per Mpc, the band 0.001 to 0.1 per Mpc",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "strain_power_band/telescope_bound",
+        "of": "reader",
+        "reader": "telescope_bound"
+      },
+      "bound": {
+        "value": 1.06e-70,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "conformance/omega/first_heat3_run/b3/read/read1_host.txt",
+          "digest": {
+            "alg": "sha-256",
+            "value": "a8a48c75425f93cabaee06f26a2936afdd67e2f8fed49d2dc3d6aff31413bd21"
+          },
+          "quote": "READ Q(k*) 7.1009e-82; Q(k*)/Q_bar 1.327e-71; largest Q in the band 5.681e-81 at k = 1.000e-1 Mpc^-1, 1.06e-70 of Q_bar; r_equiv 4.78e-73; n_crit 1.4255e97"
+        },
+        {
+          "path": "conformance/omega/FIRST_HEAT3_B3_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "269203ac885274e929732178530569eabd732b824fe9b0093d5b9b9b31e584f3"
+          },
+          "quote": "**13 of 13 plants caught**: TP-H1 (`z_first` `7.7023e-3`)"
+        },
+        {
+          "path": "conformance/omega/first_heat3_run/b3/gates/gates_host.txt",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c5499be88faee1b9606decacf46ee51128e7670d29f2c5dae4bf52c40558f9cb"
+          },
+          "quote": "G-T1 n_e=1e6 p1 5.00000e-4 steps 9.999990e5"
+        },
+        {
+          "path": "conformance/omega/FIRST_HEAT3_STAKE.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9a0e74760e763434c570f9b6925c6f233426d67fe3091c34914936b148efdfe5"
+          },
+          "quote": "Q_bar = sin^2(1) x 0.036 x A_s = 5.3502e-11"
+        },
+        {
+          "path": "conformance/omega/FIRST_HEAT3_STAKE.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9a0e74760e763434c570f9b6925c6f233426d67fe3091c34914936b148efdfe5"
+          },
+          "quote": "| **B-HOT-QUIET** | no accelerating interval, and the largest Q in the band is at most `Q_bar` |"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "strain_power_pivot": {
+      "value": 7.1009e-82,
+      "unit": "strain power at the pivot 0.05 per Mpc",
+      "source": {
+        "path": "conformance/omega/first_heat3_run/b3/read/read1_host.txt",
+        "quote": "READ Q(k*) 7.1009e-82; Q(k*)/Q_bar 1.327e-71; largest Q in the band 5.681e-81 at k = 1.000e-1 Mpc^-1, 1.06e-70 of Q_bar; r_equiv 4.78e-73; n_crit 1.4255e97"
+      }
+    },
+    "telescope_bound": {
+      "value": 5.3502e-11,
+      "unit": "strain power",
+      "source": {
+        "path": "conformance/omega/FIRST_HEAT3_STAKE.md",
+        "quote": "Q_bar = sin^2(1) x 0.036 x A_s = 5.3502e-11"
+      }
+    },
+    "ratio_pivot": {
+      "value": 1.327e-71,
+      "unit": "relative: Q(k*) / Q_bar",
+      "source": {
+        "path": "conformance/omega/first_heat3_run/b3/read/read1_host.txt",
+        "quote": "READ Q(k*) 7.1009e-82; Q(k*)/Q_bar 1.327e-71; largest Q in the band 5.681e-81 at k = 1.000e-1 Mpc^-1, 1.06e-70 of Q_bar; r_equiv 4.78e-73; n_crit 1.4255e97"
+      }
+    },
+    "ratio_band_largest": {
+      "value": 1.06e-70,
+      "unit": "relative: the band's largest Q / Q_bar",
+      "source": {
+        "path": "conformance/omega/first_heat3_run/b3/read/read1_host.txt",
+        "quote": "READ Q(k*) 7.1009e-82; Q(k*)/Q_bar 1.327e-71; largest Q in the band 5.681e-81 at k = 1.000e-1 Mpc^-1, 1.06e-70 of Q_bar; r_equiv 4.78e-73; n_crit 1.4255e97"
+      }
+    },
+    "r_equivalent": {
+      "value": 4.78e-73,
+      "unit": "tensor-to-scalar ratio at the pivot",
+      "source": {
+        "path": "conformance/omega/first_heat3_run/b3/read/read1_host.txt",
+        "quote": "READ Q(k*) 7.1009e-82; Q(k*)/Q_bar 1.327e-71; largest Q in the band 5.681e-81 at k = 1.000e-1 Mpc^-1, 1.06e-70 of Q_bar; r_equiv 4.78e-73; n_crit 1.4255e97"
+      }
+    },
+    "graviton_temperature_today": {
+      "value": 0.70202,
+      "unit": "K",
+      "source": {
+        "path": "conformance/omega/FIRST_HEAT3_B3_RESULTS.md",
+        "quote": "The thermal gravitons are a background at `T_g,0 = 0.70202 K` with `Delta N_eff = 0.01938`"
+      }
+    },
+    "delta_n_eff": {
+      "value": 0.01938,
+      "unit": "dimensionless",
+      "source": {
+        "path": "conformance/omega/FIRST_HEAT3_B3_RESULTS.md",
+        "quote": "The thermal gravitons are a background at `T_g,0 = 0.70202 K` with `Delta N_eff = 0.01938`"
+      }
+    }
+  },
+  "not_claimed": [
+    "The read is the tensor sector of the hot first frame at a cell of one; the scalar sector is owed by the initial state (campaign 58), and at a = 3.53 the branch is B-OVERFULL, whose history's first frames are owed."
+  ],
+  "owed": [
+    "The device step of TENSOR (XT1 from the device bit for bit against the kernel); A2 on lane W, which decides the A branches; a history whose first frame fits the record's capacity at the measured width, as a new stake (FIRST_HEAT3_B3_RESULTS.md, Owed)."
+  ]
+}

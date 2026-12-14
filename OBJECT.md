@@ -56,11 +56,9 @@ are the frame's statements; records are under `conformance/omega/` and `conforma
    equation exactly, with an exact light cone. The step, three cells, holds one word
    counted whole, four bits, and the area its record occupies has side `4 sqrt(ln 2) = 3.330`
    Planck lengths (`ClosedGroup.lean`); two is the side of the area one unit of record occupies.
-   The counts below are in Planck lengths and Planck times, as the engine's summary prints them;
-   in cells and frames each is smaller by `1.110`.
 2. **Mass.** A wall that steps the same way every frame is light; one that sometimes reverses is
-   matter, and `m c² = ħ × rate`. A proton reverses once in `1.3e19` frames, an electron once in
-   `2.4e22`, a `0.05` eV neutrino once in `2.4e29`. Between reads the walk is a wave, at a read a
+   matter, and `m c² = ħ × rate`. A proton reverses once in `1.2e19` frames (`1.3e19` Planck times), an electron once in
+   `2.2e22` (`2.4e22`), a `0.05` eV neutrino once in `2.2e29` (`2.4e29`). Between reads the walk is a wave, at a read a
    particle; the two orders of the halves belong to matter and antimatter.
 3. **Gravity.** `G = c⁵ τ² / ħ` defines the Planck time; Jacobson's route (a quarter nat per Planck area, one word for every square of the step)
    gives `n / N = tanh(3t / 2N)`.
@@ -72,17 +70,17 @@ are the frame's statements; records are under `conformance/omega/` and `conforma
    `−0.0984`); leptons and antileptons with opposite orders give an excess, equal orders give zero.
 5. **The U(1) connection.** A walker's unread phase forces a U(1) connection on the grid's edges
    and whole-number charges: kinematics only.
-6. **Dark energy: the lambda function.** `Λ × cell area = 3 / N²` with `N = 1.026e61` the final
-   horizon in cells, `Λ = 2.850e-122` in Planck units; `Ω_Λ = (n / N)² = 0.8276² = 0.685` with
-   `n = 8.492e60`; the Record's capacity is `π N² = 3.307e122`. `N = 1.024e61` follows from the
+6. **Dark energy: the lambda function.** `Λ × cell area = 3 / N²` with `N = 9.243e60` the final
+   horizon in cells (`1.026e61` Planck lengths), `Λ = 3.512e-122` per cell area and `2.850e-122` in Planck units; `Ω_Λ = (n / N)² = 0.8276² = 0.685` with
+   `n = 7.650e60` cells (`8.492e60` Planck lengths); the Record's capacity is `π (1.110 N)² = 3.307e122`. `N = 9.225e60` cells (`1.024e61` Planck lengths) follows from the
    matter content (`conformance/omega/DERIVE_N_NOTE.md`); the present frame and remaining life are
    in `conformance/omega/FRAME_SUMMARY.txt`.
-7. **Photons.** The Hubble sphere holds `4.448e87` photons; against `n0^(3/2) = 2.475e91`, `5563`.
+7. **Photons.** The Hubble sphere holds `4.448e87` photons; against `n0^(3/2) = 2.116e91` with `n0` in cells, `4757` (`2.475e91` and `5563` in Planck lengths).
 8. **In one sentence.** Three inputs (a frame, a step of one cell per frame, an action per step),
    and the cosmological numbers are counts of frames.
 
-Headline results of the walk: the origin of matter at `1.25e16` to `1.85e16` GeV, `5.56e4` to
-`2.55e4` frames per Hubble time, a final horizon of `8.8e60` to `1.9e61` cells; FRAME-JOIN-1 gives
+Headline results of the walk: the origin of matter at `1.25e16` to `1.85e16` GeV, `5.01e4` to
+`2.30e4` frames per Hubble time (`5.56e4` to `2.55e4` Planck times), a final horizon of `7.9e60` to `1.7e61` cells (`8.8e60` to `1.9e61` Planck lengths); FRAME-JOIN-1 gives
 `1.929` times the measured horizon (`FRAME_JOIN1_RESULTS.md`); the closed loop gives `1.8899`,
 `1.4512` and `0.6367` at tan beta 48.9, 50 and 55 (`conformance/omega/`); an interacting electron
 is slowed, `kappa = -6.5584`, `c_e - c_gamma = -1.99e-2` on one frame with its partners
@@ -101,8 +99,8 @@ priced at one number alike on the three axes, the band price `X_F = 0.02051`, `k
    (the Zeno crossover of Blanchet, Di Bari and Raffelt).
 6. The arrow of time: the Record is append-only; a surviving order difference leaves equilibrium.
 7. Horizons and entropy: an area `A` holds `A` over four Planck areas, one word for every square of the step; the final horizon holds
-   `π N² = 3.307e122`.
-8. The smallness of dark energy: `3 / N² = 2.850e-122`, its share `(n / N)² = 0.685`.
+   `π (1.110 N)² = 3.307e122`.
+8. The smallness of dark energy: `3 / N² = 3.512e-122` per cell area (`2.850e-122` per Planck area), its share `(n / N)² = 0.685`.
 9. Gravity's weakness: `(7.7e-20)² × 137 = 8.1e-37`, beside the known `1e-36`.
 10. The photon count: item 7.
 11. Why the conserved fields with a short record close: a slope and a few frames are the two axes
@@ -331,11 +329,11 @@ Two-sector leptogenesis model on fixed-duration frames, stakes committed first
 
 1. Step order: order `1.00` to `1.02`; coefficient `−0.0983` against `−0.0984`.
 2. Origin of matter: excess `6.1e-10`, one decay per sector (`0.500000`), at `1.25e16` to `1.85e16`
-   GeV; with `N × n* = 4.883e65` the horizon is `8.8e60` to `1.9e61`, the measured `1.026e61` at
-   `n* = 4.76e4` inside it; the lightest neutrino is `2.24` meV.
+   GeV; with `N × n* = 4.883e65` in Planck units the horizon is `7.9e60` to `1.7e61` cells (`8.8e60` to `1.9e61` Planck lengths), the measured `9.243e60` (`1.026e61`) at
+   `n* = 4.29e4` frames (`4.76e4` Planck times) inside it; the lightest neutrino is `2.24` meV.
 3. The reader: tau Yukawa `0.4` to `0.7` at `1e16` GeV, a reader rate of `0.03` to `0.5` of the
    expansion rate; the Standard Model's coupling gives a rate of `2.5e-5`.
-4. FRAME-JOIN-1 (`FRAME_JOIN1_RESULTS.md`): `n* = 1.686e4`, horizon `1.979e61`, `1.929` times the
+4. FRAME-JOIN-1 (`FRAME_JOIN1_RESULTS.md`): `n* = 1.519e4` frames (`1.686e4` Planck times), horizon `1.783e61` cells (`1.979e61` Planck lengths), `1.929` times the
    measured; normal ordering sums to `61.36` meV, below `64.2`; inverted `101.26`, above it.
    `N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h`.
 

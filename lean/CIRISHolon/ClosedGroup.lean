@@ -131,6 +131,45 @@ PROVED.
     thing gone once a probability over the outcomes is set; the chance does not depend on the
     earlier outcomes (`hop_read_is_contact_neg`). The mean state's length is the product
     `prod_t (1 - 2 leak_t)` (`reads_after_hops`), whose first order is `1 - (2/3) G k`.
+
+  Part 6. The meeting, the take, and the put-back (`Meeting.lean`).
+  * `taken_goes_to_joint`, `taken_goes_to_joint_partner`  From two things that hold nothing
+                             between them, what the thing loses across the line in one meeting,
+                             `(tx² + ty²) s² (1 - pz²)`, is exactly what its joint numbers `xz`, `yz`
+                             gain; the partner's loss, `(px² + py²) s² (1 - tz²)`, is what `zx`, `zy`
+                             gain. The taken part goes to what the two hold between them.
+  * `let_go_drops`           Letting the partner go replaces those joint numbers by products of the
+                             thing's own across part and the fresh partner's along part: the gain is
+                             dropped.
+  * `let_go_never_puts_back` With the partner let go, the thing's across part never grows.
+  * `thingVec`, `meeting_is_read`  Seen from one side, a meeting with a partner across the line
+                             (`pz = 0`) is `Read.read` along `z` with keep `c`.
+  * `meeting_after_hop_is_contact`  At the quarter turn (`c = 0`, `s = 1`: width zero), a hop about
+                             `x` by `φ` and then the meeting is part 5's taking contact, chance
+                             `(1 - cos φ) / 2`.
+  * `meeting_is_not_pump`    No meeting is the pump: a meeting keeps the along-line part
+                             (`Meeting.meet_along`), and the pump's contact with chance `a ≠ 0` moves
+                             it.
+  * `meet_meet`              Two meetings are one meeting at the summed angle.
+  * `kept_partner_puts_back` With the partner kept, the next quarter-turn meeting puts back whole
+                             what the first took: the put-back comes at the take's own strength,
+                             and it is the take run on, the step's reversibility, not the pump.
+  * `balance_every_pump`, `balance_two_pumps`  For a beat that shortens the thing by `λ`, every pump
+                             strength `a` holds a length at rest at which what it puts back equals
+                             what the beat takes; at `λ = 1/2` the pumps `1/4` and `1/2` both do.
+                             Balance does not fix the strength.
+
+  What part 6 gives about `H_pump`. Not discharged. The meeting is the taking contact (proved);
+  the taken part sits in the pair's joint numbers and the pair's whole is kept (proved); letting
+  the partner go drops it, and the thing's across part never comes back (proved). With the partner kept, the next meeting
+  puts the taken part back whole, at the take's own strength (proved); that put-back keeps the
+  along-line part, so it is the take undone, not `WordCost`'s pump. The meeting
+  cannot be the put-back contact, because it keeps the along-line part (proved). Balance between
+  put-back and take holds at every pump strength (proved), so a conservation or balance
+  statement alone gives no strength. Missing: a definition of the put-back contact in the walk
+  (which step, with which partner, acting off the read's line), and a theorem giving its strength
+  in units of the hop's turn. Also missing for the colour read: `Meeting`'s line is `z`; the
+  meeting along the colour axis needs the pair written in a turned frame.
 -/
 import Mathlib.Data.Complex.ExponentialBounds
 import CIRISHolon.Contact
@@ -139,6 +178,7 @@ import CIRISHolon.Tower
 import CIRISHolon.WordCost
 import CIRISHolon.ReadLeak
 import CIRISHolon.MirrorCarrier
+import CIRISHolon.Meeting
 
 namespace CIRISHolon.ClosedGroup
 
@@ -555,5 +595,140 @@ theorem one_function {ι : Type*} [Fintype ι] [DecidableEq ι] (m a : (Fin 3 �
   refine ⟨by rw [H_mass, ha], by rw [ha, ReadLeak.beat_leak], ha, ?_⟩
   rw [MirrorCarrier.node_carrier, H_mass, ha,
     show 2 * (ReadLaw.G k / 3 / 2) = ReadLaw.G k / 3 by ring]
+
+/-! ## Part 6. The meeting, the take, and the put-back. -/
+
+/-- **Where the thing's taken part goes.** From two things that hold nothing between them, what the
+    thing loses across the line in one meeting is exactly what the two joint numbers of its across
+    part with the partner's along part (`xz`, `yz`) gain, and it is `(tx² + ty²) s² (1 - pz²)`. -/
+theorem taken_goes_to_joint (c s tx ty tz px py pz : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
+    (tx ^ 2 + ty ^ 2) - Meeting.acrossThing (Meeting.meet c s (Meeting.product tx ty tz px py pz))
+      = ((Meeting.meet c s (Meeting.product tx ty tz px py pz)).xz ^ 2
+          + (Meeting.meet c s (Meeting.product tx ty tz px py pz)).yz ^ 2)
+        - ((tx * pz) ^ 2 + (ty * pz) ^ 2) ∧
+    (tx ^ 2 + ty ^ 2) - Meeting.acrossThing (Meeting.meet c s (Meeting.product tx ty tz px py pz))
+      = (tx ^ 2 + ty ^ 2) * s ^ 2 * (1 - pz ^ 2) := by
+  simp only [Meeting.acrossThing, Meeting.meet, Meeting.product]
+  constructor
+  · linear_combination (-(tx ^ 2 + ty ^ 2) * (1 + pz ^ 2)) * h
+  · linear_combination (-(tx ^ 2 + ty ^ 2)) * h
+
+/-- **And the partner's.** What the partner loses across the line goes to the joint numbers
+    `zx`, `zy`, and it is `(px² + py²) s² (1 - tz²)`. -/
+theorem taken_goes_to_joint_partner (c s tx ty tz px py pz : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
+    (px ^ 2 + py ^ 2) - Meeting.acrossPartner (Meeting.meet c s (Meeting.product tx ty tz px py pz))
+      = ((Meeting.meet c s (Meeting.product tx ty tz px py pz)).zx ^ 2
+          + (Meeting.meet c s (Meeting.product tx ty tz px py pz)).zy ^ 2)
+        - ((tz * px) ^ 2 + (tz * py) ^ 2) ∧
+    (px ^ 2 + py ^ 2) - Meeting.acrossPartner (Meeting.meet c s (Meeting.product tx ty tz px py pz))
+      = (px ^ 2 + py ^ 2) * s ^ 2 * (1 - tz ^ 2) := by
+  simp only [Meeting.acrossPartner, Meeting.meet, Meeting.product]
+  constructor
+  · linear_combination (-(px ^ 2 + py ^ 2) * (1 + tz ^ 2)) * h
+  · linear_combination (-(px ^ 2 + py ^ 2)) * h
+
+/-- **Letting the partner go drops what was taken.** After the partner is let go for a fresh one
+    `f`, the thing's joint numbers with the new partner are products of its own across part and
+    `fz`: the gain of the meeting is not among them. -/
+theorem let_go_drops (q : Meeting.Pair) (fx fy fz : ℝ) :
+    (Meeting.letGo q fx fy fz).xz ^ 2 + (Meeting.letGo q fx fy fz).yz ^ 2
+      = Meeting.acrossThing q * fz ^ 2 := by
+  simp only [Meeting.letGo, Meeting.product, Meeting.acrossThing]
+  ring
+
+/-- **Meeting after meeting with fresh partners, nothing comes back.** With the partner let go,
+    the thing's across part after the meeting is no longer than before. -/
+theorem let_go_never_puts_back (c s tx ty tz px py pz fx fy fz : ℝ) (h : c ^ 2 + s ^ 2 = 1)
+    (hw : pz ^ 2 ≤ 1) :
+    Meeting.acrossThing (Meeting.letGo (Meeting.meet c s (Meeting.product tx ty tz px py pz)) fx fy fz)
+      ≤ tx ^ 2 + ty ^ 2 := by
+  rw [Meeting.let_go_loses]
+  have hf := Meeting.meet_fades c s pz h hw
+  have h0 : 0 ≤ tx ^ 2 + ty ^ 2 := by positivity
+  nlinarith
+
+/-- The thing's own vector in a pair. -/
+def thingVec (q : Meeting.Pair) : Vec := ![q.tx, q.ty, q.tz]
+
+/-- **Seen from one side, a meeting with a partner across the line is the read.** From two things
+    that hold nothing between them, with the partner holding nothing along the line (`pz = 0`),
+    the thing's vector after the meeting is `Read.read` along `z` with keep `c`. -/
+theorem meeting_is_read (c s : ℝ) (v : Vec) (px py : ℝ) :
+    thingVec (Meeting.meet c s (Meeting.product (v 0) (v 1) (v 2) px py 0))
+      = Read.read (unit 2) c v := by
+  funext i
+  fin_cases i <;> simp [thingVec, Meeting.meet, Meeting.product, Read.read, dot, unit]
+  ring
+
+/-- **At a quarter turn, after a hop, the meeting is part 5's taking contact.** With `c = 0`,
+    `s = 1` (the read that writes one bit, width zero) and the partner across the line, a hop about
+    `x` by `φ` and then the meeting, on the thing along the line, is `contactBeat`'s formula with
+    the identity carrying, the contact along `-z`, and chance the loss chance `(1 - cos φ) / 2`. -/
+theorem meeting_after_hop_is_contact (φ px py : ℝ) :
+    thingVec (Meeting.meet 0 1 (Meeting.product (turnAbout 0 φ (unit 2) 0)
+        (turnAbout 0 φ (unit 2) 1) (turnAbout 0 φ (unit 2) 2) px py 0))
+      = contactVec id (-(unit 2)) (lossChance (unit 2) 0 φ) (unit 2) ∧
+    lossChance (unit 2) 0 φ = (1 - Real.cos φ) / 2 := by
+  refine ⟨?_, ?_⟩
+  · rw [meeting_is_read]
+    exact hop_read_is_contact (unit 2) (unit_dot_unit 2) 0 φ
+  · simp [lossChance, unit]
+
+/-- **No meeting is the pump.** A meeting keeps the thing's along-line part (`Meeting.meet_along`),
+    and the pump's contact along the line with chance `a ≠ 0` moves it: at the thing that holds
+    nothing, the meeting leaves `0` along the line and the pump puts `a` there. -/
+theorem meeting_is_not_pump (a : ℝ) (ha : a ≠ 0) (c s px py pz : ℝ) :
+    thingVec (Meeting.meet c s (Meeting.product 0 0 0 px py pz)) ≠ contactVec id (unit 2) a 0 := by
+  intro h
+  have h2 := congrFun h 2
+  simp [thingVec, Meeting.meet, Meeting.product, contactVec, unit] at h2
+  exact ha h2.symm
+
+/-- **Balance holds at every pump.** For a thing along `n` whose beat shortens it by `λ`, and the
+    pump of `WordCost.contactBeat` at any strength `a` with `1 - (1 - a) λ ≠ 0`, the held length
+    `ℓ = a / (1 - (1 - a) λ)` is at rest, and what the pump puts back, `a (1 - λ ℓ)`, equals what
+    the beat takes, `(1 - λ) ℓ`. Balance alone does not fix the pump's strength. -/
+theorem balance_every_pump (a l : ℝ) (hd : 1 - (1 - a) * l ≠ 0) :
+    WordCost.contactBeat (fun x : ℝ => l * x) 1 a (a / (1 - (1 - a) * l)) = a / (1 - (1 - a) * l) ∧
+    a * (1 - l * (a / (1 - (1 - a) * l))) = (1 - l) * (a / (1 - (1 - a) * l)) := by
+  unfold WordCost.contactBeat
+  simp only [smul_eq_mul, mul_one]
+  constructor
+  · field_simp
+    ring
+  · field_simp
+    ring
+
+/-- **Two pumps, both balanced.** At the beat's factor `λ = 1/2`, the pumps `a = 1/4` and
+    `a = 1/2` each hold a length at rest with put-back equal to take, and the two lengths differ. -/
+theorem balance_two_pumps :
+    (WordCost.contactBeat (fun x : ℝ => (1 / 2) * x) 1 (1 / 4) (2 / 5) = 2 / 5 ∧
+      (1 / 4 : ℝ) * (1 - (1 / 2) * (2 / 5)) = (1 - 1 / 2) * (2 / 5)) ∧
+    (WordCost.contactBeat (fun x : ℝ => (1 / 2) * x) 1 (1 / 2) (2 / 3) = 2 / 3 ∧
+      (1 / 2 : ℝ) * (1 - (1 / 2) * (2 / 3)) = (1 - 1 / 2) * (2 / 3)) ∧
+    (2 / 5 : ℝ) ≠ 2 / 3 := by
+  unfold WordCost.contactBeat
+  norm_num
+
+/-- **Two meetings are one meeting at the summed angle.** -/
+theorem meet_meet (c s c' s' : ℝ) (q : Meeting.Pair) :
+    Meeting.meet c' s' (Meeting.meet c s q) = Meeting.meet (c' * c - s' * s) (s' * c + c' * s) q := by
+  ext <;> simp only [Meeting.meet] <;> ring
+
+/-- **With the partner kept, the next meeting puts back what the first took.** Two meetings at the
+    quarter turn (width zero) are the half turn, which leaves every across part as it was. From two
+    things that hold nothing between them, the first takes the thing's across part down to
+    `(tx² + ty²) pz²`, and the second puts it back whole. -/
+theorem kept_partner_puts_back (tx ty tz px py pz : ℝ) :
+    Meeting.acrossThing (Meeting.meet 0 1 (Meeting.product tx ty tz px py pz))
+      = (tx ^ 2 + ty ^ 2) * pz ^ 2 ∧
+    Meeting.acrossThing (Meeting.meet 0 1 (Meeting.meet 0 1 (Meeting.product tx ty tz px py pz)))
+      = tx ^ 2 + ty ^ 2 := by
+  constructor
+  · rw [Meeting.meet_across_thing]
+    ring
+  · rw [meet_meet]
+    simp only [Meeting.acrossThing, Meeting.meet, Meeting.product]
+    ring
 
 end CIRISHolon.ClosedGroup

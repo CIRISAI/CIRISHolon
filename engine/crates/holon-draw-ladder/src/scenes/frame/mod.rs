@@ -10,6 +10,7 @@ mod grid;
 pub mod kscene;
 pub mod kwalk;
 pub mod mass2;
+pub mod shake;
 pub mod meet;
 
 pub use baryo::{Baryo, BARYO_HI, BARYO_LO, BARYO_UNIT};
@@ -26,8 +27,11 @@ use crate::Scene;
 
 /// The top of scene 1's span, where the first frame's rung (scene 13) begins, in `z`.
 pub const GRID_TOP: f64 = -35.45;
-/// Where the first frame's rung ends and the counted gap (scene 2) begins.
+/// Where the first frame's rung ends and the first frame's shake (scene 16) begins.
 pub const FIRST_TOP: f64 = -33.9;
+/// Where the first frame's shake ends and the counted gap (scene 2) begins: 0.4 decades taken
+/// from the start of the gap, whose journey keeps 11.1 decades.
+pub const SHAKE_TOP: f64 = -33.5;
 /// Where the counted gap ends and the read's rung begins (`-22.3 .. -21.6`), followed by
 /// scene 4 (`-21.6 .. -20.9`), scene 14 (`-20.9 .. -20.2`), scene 15 (`-20.2 .. -19.5`), scene 5
 /// (`-19.5 .. -18.8`), and scene 6 (`-18.8 .. -18.0`): the zoom's order is the order told.
@@ -42,6 +46,7 @@ pub const SHARED_HOME: f64 = -20.15;
 pub fn story() -> Vec<Box<dyn Scene>> {
     let grid = Grid::new();
     let first = First::new();
+    let shake = shake::Shake::new();
     let gap = Gap::above(&grid);
     let read = Meet::new();
     let mass = mass2::Mass2::new();
@@ -49,5 +54,5 @@ pub fn story() -> Vec<Box<dyn Scene>> {
     let shared = Walk::shared();
     let baryo = Baryo::new();
     let beat = Beat::new();
-    vec![Box::new(grid), Box::new(first), Box::new(gap), Box::new(read), Box::new(mass), Box::new(copies), Box::new(shared), Box::new(baryo), Box::new(beat)]
+    vec![Box::new(grid), Box::new(first), Box::new(shake), Box::new(gap), Box::new(read), Box::new(mass), Box::new(copies), Box::new(shared), Box::new(baryo), Box::new(beat)]
 }

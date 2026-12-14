@@ -487,8 +487,13 @@ The sources are opened in
   numbers stand as printed, at a reader twice the paper's damping at its coefficient; in the paper's units
   THIRD-JOIN-1's coefficients double (a cell of one at `2.68052`) and RANK-JOIN-1's closing asks for `5.992` in the
   product `c y^2`.
-  Owed: which word is read as one copy; that product, computed (campaign 136); the join located at the cell's own
-  length, `1.110`; what breaks rank one (campaign 131).
+  The join is located at the cell's own length (2026-12-13, THIRD-JOIN-1 amendment 4, committed alone;
+  `THIRD_JOIN1_AMEND4_RESULTS.md`, `unify/third-join1-amend4` at `40e06dcf`): at a cell of `4 sqrt(ln 2) / 3` Planck
+  lengths the join closes at `1.17630 +- 2.53e-4` times the record's `4.83e-3`, so the product asked of the three
+  owed factors is `X = 1.5332`, against JOIN-RATE-1's leading-order `1.7469 +- 1.0771`. Gates green, both plants
+  convict.
+  Owed: which word is read as one copy; that product, computed to the order that reads `1.5332` (campaign 136);
+  what breaks rank one (campaign 131).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -591,6 +596,12 @@ The sources are opened in
   states' phases removes (the triple product `1 + i` on three states). Convergent with Beg and Tsao, Mohapatra and
   Senjanovic, Babu and Mohapatra, Nelson, Barr. The research lead ruled the strong CP row derived on 2026-12-12 (the
   fair table is 14 of 18). Owed here: the size of that phase on the walk's own up and down forms.
+  MIXING-MIRROR (2026-12-13, `conformance/unify/MIXING_MIRROR.md`, `lean/CIRISHolon/MixingMirror.lean`, 9 theorems, zero
+  errors): when the up words' form and the down words' form both keep the walk's mirror, every mass state has one
+  mirror parity, an up state and a down state of opposite parity do not mix, and with one family odd and two even
+  the mixing holds no phase. So the largest mixing, `V_us`, and the whole of the phase sit on the part of the forms
+  that breaks the mirror. Owed: that part for the up words and for the down words, and how they differ (the word's
+  dependence in the read, channel (b)).
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
@@ -768,10 +779,33 @@ The sources are opened in
   `ClosedGroup.lean` (`conformance/unify/CLOSED_GROUP.md`; 41 theorems, proved 2026-12-13): a group of any size is
   left alone by its beat exactly when its members' turns add to a whole turn, so three thirds are kept together and
   none alone; and a hop followed by a width-zero read along colour's axis is the record's contact with chance exactly
-  that hop's leak, the chances adding over the beat to `G / 3`. That is the contact that takes a thing. Two
-  identifications stand as named hypotheses: that the pump which puts a thing back has the leak's strength, owed as a
-  conservation theorem from the meeting (`Meeting.lean`); and that HAND-5's mass at strength one is `G / 3`, which is
-  HAND-5's read.
+  that hop's leak, the chances adding over the beat to `G / 3`. That is the contact that takes a thing, and the
+  meeting of `Meeting.lean` is that same contact: what a thing loses across the line goes into the pair's joint
+  numbers, exactly, and no meeting is the pump (52 theorems with part 6). Two identifications stand as named
+  hypotheses. That the pump which puts a thing back has the leak's strength: conservation does not give it, since
+  put-back balances take at every pump strength (`balance_every_pump`); owed is the put-back contact defined in the
+  walk, which step with which partner off the read's line, and a theorem for its strength in units of the hop's
+  turn. And that HAND-5's mass at strength one is `G / 3`, which is HAND-5's read.
+  Part 7 (`ClosedGroupTurned.lean`, 31 theorems): a meeting along a hop's own axis takes from a thing on colour's
+  axis exactly the hop's leak; with the partner kept, the thing's colour part is `1 - (2/3)(1 - cos Theta)` of the
+  summed angle and comes back whole at a whole turn, a mirror of the take and no contact at any strength; with every
+  partner let go, the beat's take is at most `G(k) / 3`. Over four quarter turns the kept thing holds `1` and the
+  let-go thing `1/3`. Owed for the pump: the thing with three kept partners at once, a state of four things, and
+  its beat against `G(k) / 3`.
+  Part 8 (`ClosedGroupBeat.lean`, 23 theorems): the thing with three kept partners, as eight branches of the partners'
+  signs; the kept beat in each branch is the bare beat at the mode with its signs flipped. Along each axis the kept
+  group's colour part after a beat is exactly `1 - (2/3)(1 - cos 6 kappa)`, a turn by the beat's summed angle: `1 - 3 G`
+  at leading order (within `49 kappa^4` for `|kappa| <= 1/6`) against the lone thing's `1 - (2/3) G` at most, and
+  whole again at `kappa = pi / 3`, where the lone thing never is. So no pure number `x` gives `1 - x G` at every
+  mode. Owed: the leading coefficient off the axes, and the four things' own state space under the branch form.
+  Part 9 (`ClosedGroupHand.lean`, 14 theorems): in each branch the kept beat is `ForcedThree`'s kick proportional
+  to the mode, at the whole-hop setting `+1` or `-1` only (`kept_is_not_drive` rules out three, two and every
+  other setting); the `6 kappa` is the walk's own six half-cells an axis a beat. With every partner on its line the
+  thing after a beat is the bare beat at the signed mode and keeps its length at every mode: a turn with no leak,
+  and the meeting is the hop itself. With a partner across its line the beat along that axis is a read, length
+  squared `1 - (2/3) sin^2 6 kappa`. So for a closed group the pump is the wrong question; what replaces it is
+  that each kept partner lies on its line, and what holds it there is the open statement. The drive at a setting
+  other than `+1` or `-1`, the hand, is not given by a kept group; its size stays HAND-5's read.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -965,6 +999,11 @@ about any sample of material.
   turn against the read with no free number (a width-zero read along colour's axis after each hop), which the cell
   tier needs one new kind to run. Owed: the contact's rate on the wall in units of the hop's turn, the same contact
   as the hand's (campaigns 44, 139).
+  The counts are restated at the cell's own length (2026-12-13, `engine/crates/holon-closure/src/cell_length.rs`,
+  `conformance/omega/FRAME_SUMMARY.txt`): `N = 9.242892e60` cells, `n = 7.649854e60` cells, the age `7.274900e60`
+  frames, `Lambda x cell area = 3 / N^2 = 3.511604e-122`; the share `0.685`, the years and the capacity do not move.
+  The join located at the cell's own length is THIRD-JOIN-1's amendment 4 (`conformance/unify/THIRD_JOIN1_AMEND4.md`,
+  committed alone), read: the coefficient is `1.17630 +- 2.53e-4` (`THIRD_JOIN1_AMEND4_RESULTS.md`).
 - **55. `T*` against the gravitational-wave limit.** `T* = 1.88e16` GeV against `r < 0.036` at 95 % (arXiv:2110.00483);
   instant reheating allows at most `4.8e15` GeV at `g* = 228.75`, so `T*` is `3.9` times that. What is the frame's
   fast-growth epoch, stated so its tensor amplitude can be computed, and does a thermal bath at `T*` exist in it?
@@ -1006,6 +1045,14 @@ about any sample of material.
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
   walk (the self-energy of a returning pattern under a read), and a selection rule for the fourth state the rule
   assigns at `3.60` meV, each staked before it is run.
+  NU-ORBITS (2026-12-13, `conformance/unify/NU_ORBITS.md`, `lean/CIRISHolon/NuOrbits.lean`, 24 theorems, zero errors):
+  under the walk's own CPT, for a read across the middle axis, a pattern moving with the read becomes one moving
+  against it, and the rule's five rows fall into exactly three orbits: the heavy state with the lightest neutrino,
+  the third neutrino with the state at `3.60` meV, and the second alone. The state at `3.60` meV is the third
+  neutrino read in antimatter's order, so the rule holds three light states. Owed: which member of the third orbit
+  carries its light mass (the rule takes the matter-order member, `22.392`, gap ratio `33.361`; the orbit's sum gives
+  `38.333`), that the rule's read runs across the middle axis, the rows the rule leaves out, and the single-pass dose
+  law `1 / g` as a read.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:
@@ -1106,6 +1153,18 @@ about any sample of material.
   both widths (`+1.1526611e-3`, `+2.7844839e-3`), orders `1.0011` and `1.0010`, both plants caught. Next for A2: an
   amendment to `SPEC_S1X_AMEND8`, committed alone, that adds the A2 table builder to lane W; then G-A's rows rerun on
   that builder's tables, with G-A2x and its step plant.
+  FIRST-HEAT-3's arm A2 is read on lane W's kernel (2026-12-13, `omega/first-heat3-run` at `958eb3d8`;
+  `FIRST_HEAT3_A2_RESULTS.md`; `engine/kernel/SPEC_S1X_AMEND8_A2.md` binds FIRST-HEAT-2's A2 builder into frozen crate
+  4). The walk started at its own first frame gives the record's excess: `1.4488e-5` against the stake's bar
+  `1.0434e-3` at `a = 1`, and `3.7960e-5` against `1.0128e-3` at `a = 3.53`, kernel and referee bit for bit.
+  A-HOT-OWED at `a = 1`, A-OVERFULL at `a = 3.53`, the stake's predictions.
+  Both arms are read at the cell's own length, `a = 4 sqrt(ln 2) / 3` (amendment 5, `FIRST_HEAT3_AMEND5.md`, committed
+  alone; `FIRST_HEAT3_CELL_RESULTS.md`, `a231b57c`): the first frame's bath fits the record's capacity (`0.8794`);
+  B-HOT-QUIET (`Q(k*)` at `1.327e-71` of the bound, `r = 4.78e-73`, `Delta N_eff = 0.01938`, gravitons at `0.70` K)
+  and A-HOT-OWED (A2 holds, `7.0046e-6` against `1.0424e-3`). The width's row on lane W: `n' = 20356.383`, `kappa =
+  0.039365`, `T* = 1.7078e16` GeV, `z_first = 0.0104434`. The start is the walk's own first frame at the cell the
+  walk counts. Owed: the scalar sector from the initial state (campaign 58), the filling rates frame by frame
+  (campaign 119, FIRST-FILL-1 in review), the tensor mode's device step.
 
 ### Water, chemistry and the nucleus
 

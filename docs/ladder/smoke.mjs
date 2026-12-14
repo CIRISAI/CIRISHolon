@@ -80,6 +80,7 @@ const sentences = () => { const s = []; for (let k = 0; k < w.hl_sentences(); k+
 // the words the scenes anchor to their own geometry (Scene::overlay), as the engine reports them for the last view
 const pictureLabels = () => { const r = []; for (let k = 0; k < w.hl_picture_labels(); k++) r.push(str(w.hl_picture_label(k))); return r; };
 const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
+const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedGroup.lean, cell_of_sixteen); hl_frame_cells and hl_frame_frames count Planck lengths and times
 
 // ---- 2. the range -----------------------------------------------------------------------
 {
@@ -170,7 +171,11 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 15: the three shares fill one whole, and the top quark's line is the banked run's", lines.some((x) => /^frame \d+ · shares 0\.3333 \+ 0\.3333 \+ 0\.3333 = 1\.0000 /.test(x)) && lines.some((x) => /^frame \d+ · top quark: engine 173\.27 GeV, measured 172\.57 /.test(x)), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 15: the picture names a third read, runs on, read whole and the top quark", ["caught: a third, 0.3333", "runs on", "caught whole", "from the tau's mass: 173.27 GeV", "measured: 172.57 GeV"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
-    if ([3, 4, 14, 15].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
+    if (n === 16) {
+      check("scene 16: the line gives the frame and how far the shake has gone, one cell a frame", lines.every((x) => { const m = x.match(/^frame (\d+) · the shake is (-?\d+) cells? out · /); return m && m[1] === m[2]; }), lines.find((x) => !/^frame /.test(x)));
+      check("scene 16: the picture names the two twists, one cell a frame, the telescope's reach, the hum and the banked run", ["one twist", "the other twist", "one cell a frame", "what a telescope can reach: 5.3502e-11", "the hum today: 7.1009e-82, 1.327e-71 of the bar", "the engine's banked run"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
+    if ([3, 4, 14, 15, 16].includes(n)) check(`scene ${n}: drawn by the referee when no kernel is attached, and it says so`, lines.every((x) => x.endsWith("drawn by the referee")), lines[0]);
     if (n === 1) check("scene 1: the line counts frames, and the light is as many cells out", lines.every((x) => { const m = x.match(/^Frame (\d+) · the light is (\d+) cells? out$/); return m && m[1] === m[2]; }), lines[3]);
     if (n === 2) {
       check("scene 2: the view zooms out all the way through the hold", zs.every((x, k) => k === 0 || x > zs[k - 1]) && zs[zs.length - 1] - zs[0] > 11, `${zs[0]} to ${zs[zs.length - 1]}`);
@@ -184,6 +189,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
       check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
       check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
     } else if (n === 14) check("scene 14: it starts at its home and its zoom fits the shape, inside its own span", zs[0] === z && zs.every((x) => x >= -20.9 && x <= -20.2) && new Set(zs).size > 3, `${zs[0]} to ${zs[zs.length - 1]}`);
+    else if (n === 16) check("scene 16: the view pulls back as space grows, inside its own span", zs[0] === z && zs.every((x, k) => k === 0 || x >= zs[k - 1]) && zs[zs.length - 1] > z + 0.2 && zs.every((x) => x >= -33.9 && x <= -33.5), `${zs[0]} to ${zs[zs.length - 1]}`);
     else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
     if (n === 11) {
       check("scene 11: the line says now at 13.8 billion years, with the share of the record written", lines.includes("13.8 billion years · now · 69% of the record is written"), lines.find((x) => /now/.test(x)));
@@ -222,7 +228,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
     const bpath = process.env.KERNEL_WASM || join(here, "kernel.wasm");
     const relay = await tierRelay(w, { ladder: readFileSync(kpath), base: existsSync(bpath) ? readFileSync(bpath) : new Uint8Array(0) }, loadKernel);
     check("kernel_ladder.wasm loads with its own layout", relay !== null);
-    for (const n of [3, 4, 14, 15]) {
+    for (const n of [3, 4, 14, 15, 16]) {
       const i = told.indexOf(n);
       const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
       w.hl_overlay(0, 0);
@@ -260,7 +266,7 @@ const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells scenes 1, 13 (the first frame), 2, 3, 4, 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,2,3,4,14,15,5,6,9,10,11,12]", JSON.stringify(told));
+check("the story tells scenes 1, 13 (the first frame), 16 (the first frame's shake), 2, 3, 4, 14 (three copies), 15 (one read, shared), 5, 6, 9, 10, 11 and 12", JSON.stringify(told) === "[1,13,16,2,3,4,14,15,5,6,9,10,11,12]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);
@@ -274,8 +280,8 @@ for (let i = 0; i < told.length; i++) {
   check(`scene ${told[i]}: every word of every sentence was handed to the text provider`, missing.length === 0, missing.slice(0, 4).join(" "));
   const r = readouts();
   const metres = Math.pow(10, z) * W;
-  check(`scene ${told[i]}: cells across the view equal frame::cells`, r[0].fn === "frame::cells" && near(r[0].value, w.hl_frame_cells(metres), 1e-9), `${r[0].value} vs ${w.hl_frame_cells(metres)}`);
-  check(`scene ${told[i]}: frames across the view equal frame::frames`, r[1].fn === "frame::frames" && near(r[1].value, w.hl_frame_frames(metres / 299792458), 1e-9), `${r[1].value} vs ${w.hl_frame_frames(metres / 299792458)}`);
+  check(`scene ${told[i]}: cells across the view equal frame::cells at the cell's own length`, r[0].fn === "cell_length::in_cells(frame::cells)" && near(r[0].value, w.hl_frame_cells(metres) / CELL, 1e-9), `${r[0].value} vs ${w.hl_frame_cells(metres) / CELL}`);
+  check(`scene ${told[i]}: frames across the view equal frame::frames at the cell's own length`, r[1].fn === "cell_length::in_frames(frame::frames)" && near(r[1].value, w.hl_frame_frames(metres / 299792458) / CELL, 1e-9), `${r[1].value} vs ${w.hl_frame_frames(metres / 299792458) / CELL}`);
   for (let k = 0; k < 2; k++) {
     check(`scene ${told[i]}: the words for number ${k} are plain_number of the export`, r[k].words === str(w.hl_plain_number(r[k].value)) && r[k].words.length > 0, r[k].words);
     check(`scene ${told[i]}: those words are in the sentence shown`, ss.some((s) => s.includes(r[k].words)), r[k].words);
@@ -293,7 +299,7 @@ for (let i = 0; i < told.length; i++) {
   check("a tap on a chip opens the fine print and asks the host to fly nowhere", Number.isNaN(r) && w.hl_story_fine_open() === 1 && was === 0);
   // the scene's clock starts at the start when the scene is entered; the control sets it to now
   view(w.hl_story_home(told.indexOf(12), 0), 0.8, 0.42); // scene 12 reports the age now, frames
-  const nowT = readouts().find((x) => x.fn === "frame::age_frames").value;
+  const nowT = readouts().find((x) => x.fn === "cell_length::in_frames(frame::age_frames)").value * CELL;
   view(z); // entering scene 11 starts its clock at the start
   w.hl_control_set(nowT);
   view(z);
@@ -305,10 +311,10 @@ for (let i = 0; i < told.length; i++) {
   }
   const share = rs.find((x) => x.fn === "frame::dark_energy_fraction");
   check("the horizon opens at now: dark energy's share is 0.685", share && near(share.value, 0.685, 1e-3) && share.exact === "0.6850", share && share.exact);
-  const nfin = rs.find((x) => x.fn === "frame::final_horizon_cells");
+  const nfin = rs.find((x) => x.fn === "cell_length::in_cells(frame::final_horizon_cells)");
   const cap = rs.find((x) => x.fn === "frame::record_capacity");
   check("the Record's capacity is in nats", cap && cap.label.includes("entropy") && (/nats/).test(str(w.hl_readout_text(rs.indexOf(cap), 1))), cap && cap.label);
-  check("the final horizon is 1.026e61 cells", nfin && nfin.exact === "1.026e61", nfin && nfin.exact);
+  check("the final horizon is 9.243e60 cells", nfin && nfin.exact === "9.243e60", nfin && nfin.exact);
   const age = rs.find((x) => x.fn === "Universe::frames_to_gyr" && x.label.includes("billions"));
   check("the age is 13.80 billion years", age && age.exact === "13.80", age && age.exact);
 
@@ -337,8 +343,8 @@ for (let i = 0; i < told.length; i++) {
   const by = (p) => rs.find((x) => x.label.startsWith(p));
   check("scene 12: the smallest is one cell, from frame::cells", by("the smallest").fn === "frame::cells" && by("the smallest").value === w.hl_frame_ends(0));
   check("scene 12: the horizon now is the engine's", near(by("the horizon now").value, w.hl_frame_ends(1), 1e-12));
-  check("scene 12: the measured biggest is the final horizon, 1.026e61 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "1.026e61", by("the biggest, measured").exact);
-  check("scene 12: the walk's final horizon is the engine's closed loop, 1.010e61, right on the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "1.010e61" && Math.abs(by("the biggest, from the walk").value / w.hl_frame_ends(2) - 1) < 0.1, by("the biggest, from the walk").exact);
+  check("scene 12: the measured biggest is the final horizon, 9.243e60 cells", near(by("the biggest, measured").value, w.hl_frame_ends(2), 1e-12) && by("the biggest, measured").exact === "9.243e60", by("the biggest, measured").exact);
+  check("scene 12: the walk's final horizon is the engine's closed loop, 9.100e60 cells, right on the measured", near(by("the biggest, from the walk").value, w.hl_frame_ends(4), 1e-12) && by("the biggest, from the walk").exact === "9.100e60" && Math.abs(by("the biggest, from the walk").value / w.hl_frame_ends(2) - 1) < 0.1, by("the biggest, from the walk").exact);
   check("scene 12: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
   check("scene 12: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
   check("scene 12: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));

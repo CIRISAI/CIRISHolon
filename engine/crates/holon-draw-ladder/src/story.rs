@@ -159,7 +159,7 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// blocks, from the frozen RIPPLES-1 and RIPPLES-2), has no section in `FRAME.md` either; it is
 /// numbered last and told second, between one cell and the counted gap ([`TOLD`]). Scenes 14 and 15
 /// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]).
-pub static SCENES: [StoryScene; 15] = [
+pub static SCENES: [StoryScene; 16] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -373,7 +373,7 @@ pub static SCENES: [StoryScene; 15] = [
         credit: "",
         control: Some("Go back to one cell"),
         fine: &[
-            "Measured in the frame's own closed loop (STEELMAN.md; conformance/unify/TABLE_ROWS2_RESULTS.md): with the measured horizon taken out of the inputs, the loop of the walk, the joining relation and the lightest neutrino closes on the measured horizon at tan beta 51.9 (0.985 at tan beta 52.0, n* = 3.302e4, giving 1.010e61 cells against the measured 1.026e61), and spans 0.64 to 1.89 across tan beta 48.9 to 55.",
+            "Measured in the frame's own closed loop (STEELMAN.md; conformance/unify/TABLE_ROWS2_RESULTS.md): with the measured horizon taken out of the inputs, the loop of the walk, the joining relation and the lightest neutrino closes on the measured horizon at tan beta 51.9 (0.985 at tan beta 52.0, n* = 2.975e4 frames (3.302e4 Planck times), giving 9.100e60 cells against the measured 9.243e60 (1.010e61 against 1.026e61 Planck lengths)), and spans 0.64 to 1.89 across tan beta 48.9 to 55.",
             "Two dashed circles, seen from above and named on the picture: the final horizon measured in the sky (N), and the final horizon the closed loop gives, landing right on top of it. The solid circle is the horizon growing on the engine's clock toward the measured one. The seesaw coincidence of dark energy's scale with the neutrino mass scale is Fardon, Nelson and Weiner's.",
             "At the top quark's own tan beta (49.26, THIRD-JOIN-1) the loop gives 1.733 times the measured horizon with a cell of one Planck length, and lands on it with a cell of 1.269, or with the bath's read of flavour 1.340 times the Standard Model's coefficient (amendments 1 and 2). One tan beta for the loop and the top quark is campaign 136.",
         ],
@@ -439,12 +439,35 @@ pub static SCENES: [StoryScene; 15] = [
         fine: &["ThirdShare.lean: one read on three copies gives each spread form a third, and the three make the whole (gate G-L5 on the kernel). THIRD-JOIN-1: with the charged heavy family's coupling at 1/sqrt 3 the tau's mass fixes tan beta at 49.26, and the top comes out at 173.27 GeV against the measured 172.57 +- 0.29. The top's mass leans gently on the coupling (the fixed point of Pendleton, Ross and Hill): couplings from 0.49 to 0.66 land within 3 %. OWED (campaign 130): why the charged pieces take a third."],
         home: (crate::scenes::frame::SHARED_HOME, -FLAT, 1.05),
     },
+    StoryScene {
+        n: 16,
+        name: "the first frame's shake",
+        built: true,
+        sentences: &[
+            "The first frame shakes space itself, as well as filling it.",
+            "That shake moves like light, one cell each frame.",
+            "As space grows, the shake thins out.",
+            "Today it is a faint hum, far too weak to find.",
+            "A strong one in the sky would mean this start is wrong.",
+        ],
+        chips: &[Chip::Measured, Chip::OurClaim],
+        credit: "",
+        control: None,
+        fine: &[
+            "FIRST-HEAT-3, arm B3 (conformance/omega/FIRST_HEAT3_B3_RESULTS.md): what the first frame leaves today is a thermal hum of gravitons at 0.70202 K (Delta N_eff = 0.01938). Its strain power at the pivot 0.05 per Mpc is 7.1009e-82, 1.327e-71 of the bound a telescope can reach, 5.3502e-11; as the number telescopes look for, r = 4.78e-73. The stake's branch at a cell of one is B-HOT-QUIET.",
+            "The quiet sky follows from the hot start. What the kernel adds is the tensor mode itself: the walk carries each of its two helicities as general relativity's radiation-era mode, to 2.6e-13 over a million frames (engine/kernel/src/f0_tensorx.wat, 13 of 13 plants caught).",
+            "What stands against it in the sky: a detection of primordial B-modes by LiteBIRD or CMB-S4 counts against the frame's start as written (STEELMAN.md, 'Where the frame and a smooth universe disagree').",
+            "The picture: the two helicities as two massless pulses, each on its own instance of the kernel's tier LADDER at a hop of one with a = 1, one cell a frame, bit for bit, as light is drawn in what mass is; the two marks of the last beats are the banked run's numbers.",
+        ],
+        home: (crate::scenes::frame::shake::Z_NEAR, -FLAT, 0.75),
+    },
 ];
 
 /// The order the story tells its scenes in: the first frame (13) between one cell (1) and the
 /// counted gap (2); the three copies (14) and one read shared (15) after what mass is (4), the
-/// order `FRAME.md` tells them in; then the rest by number. It is the order of the zoom too.
-pub const TOLD: [u8; 15] = [1, 13, 2, 3, 4, 14, 15, 5, 6, 7, 8, 9, 10, 11, 12];
+/// order `FRAME.md` tells them in; the first frame's shake (16) right after the first frame; then
+/// the rest by number. It is the order of the zoom too.
+pub const TOLD: [u8; 16] = [1, 13, 16, 2, 3, 4, 14, 15, 5, 6, 7, 8, 9, 10, 11, 12];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {
@@ -489,7 +512,7 @@ pub const END_SENTENCE: &str = "So the smallest thing, one frame, and the bigges
 /// The end panel's three controls, in words: two links to pages and one to start again.
 pub const END_LABELS: [&str; 3] = ["Predictions", "For scientists", "Start again"];
 
-/// The scene numbered `n` (1 to 15).
+/// The scene numbered `n` (1 to 16).
 pub fn scene(n: u8) -> &'static StoryScene {
     &SCENES[(n as usize).clamp(1, SCENES.len()) - 1]
 }
@@ -509,14 +532,16 @@ pub struct Readout {
 
 /// The two counts every rung carries: how many cells across the view, and how many frames light
 /// takes to cross it, for a view `width_px` device pixels wide at zoom `z` (log10 metres per
-/// pixel). Both from `holon_closure::frame`.
+/// pixel). Both from `holon_closure::frame`, in cells and frames at the cell's own length,
+/// `4 sqrt(ln 2) / 3` Planck lengths (`holon_closure::cell_length`, `ClosedGroup.lean`).
 pub fn view_readouts(z: f64, width_px: f64) -> Vec<Readout> {
+    use holon_closure::cell_length::{in_cells, in_frames};
     let metres = 10f64.powf(z) * width_px;
-    let cells = holon_closure::frame::cells(metres).unwrap_or(f64::NAN);
-    let frames = holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN);
+    let cells = in_cells(holon_closure::frame::cells(metres).unwrap_or(f64::NAN));
+    let frames = in_frames(holon_closure::frame::frames(metres / holon_closure::frame::C_M_S).unwrap_or(f64::NAN));
     vec![
-        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "frame::cells" },
-        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "frame::frames" },
+        Readout { label: "cells across the view", value: cells, unit: "cells", engine_fn: "cell_length::in_cells(frame::cells)" },
+        Readout { label: "frames for light to cross the view", value: frames, unit: "frames", engine_fn: "cell_length::in_frames(frame::frames)" },
     ]
 }
 
@@ -872,8 +897,9 @@ pub fn summary_rows(s: &holon_closure::frame::Summary) -> [(&'static str, f64, &
 }
 
 /// The live line a rung with nothing of its own to say shows: the count of cells across a view
-/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells`.
+/// `width_px` device pixels wide at zoom `z`, in words, from `holon_closure::frame::cells` in cells
+/// at the cell's own length (`holon_closure::cell_length::in_cells`).
 pub fn cells_line(z: f64, width_px: f64) -> String {
-    let cells = holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN);
+    let cells = holon_closure::cell_length::in_cells(holon_closure::frame::cells(10f64.powf(z) * width_px).unwrap_or(f64::NAN));
     format!("Cells across this view: {}", plain_number(cells))
 }

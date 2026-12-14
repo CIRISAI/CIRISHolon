@@ -1,6 +1,7 @@
 # COPIES results: three copies and their mirrors as lanes of one kernel, the read at the beat's two ends
 
-Contract: `SPEC_COPIES.md`, FROZEN at `4b43562b` (its review and the answer item by item in `copies_prefreeze/`).
+Contract: `SPEC_COPIES.md`, FROZEN at `4b43562b` (its review and the answer item by item in `copies_prefreeze/`), with
+`SPEC_COPIES_AMEND1.md` (G-C1's MARKS clause, reading (b), and plant P-C1c).
 Kernel: `src_copies/*.wat`, assembled in name order by `build_copies.sh` into `kernel_copies.wasm`. Referee:
 `engine/crates/holon-kernel-ref/src/copies.rs`, `Copies`, scalar and lane by lane. Pins: the example `pin_copies`
 writes `pins_copies.json` (924,084 bytes), `pins_copies_marks.bin` (113,626,188), `pins_copies_cells.bin`
@@ -11,9 +12,12 @@ writes `pins_copies.json` (924,084 bytes), `pins_copies_marks.bin` (113,626,188)
 ## The result
 
 The hand-written module reproduces the Rust referee in every bit on every call of the 48 pinned scripts. With no
-read, each copy's thing lane is tier S1P in every bit at every frame to 9. The mirror lane takes the beat's
-adjoint, and it equals the referee's independent reflected `F2, F1, F0` walk. G-C0 to G-C6 are green. G-C7, the
-cost, is red: the kernel runs the scene at 1.9 times the time of three S1P instances, and at 0.58 of the referee's.
+read, each copy's thing lane is tier S1P in every bit at every frame to 9. The mirror lane takes the beat's adjoint,
+and it equals the referee's independent reflected `F2, F1, F0` walk. G-C0 to G-C6 are green. G-C7 is red against
+three S1P instances, 9,968 against 5,261 microseconds a frame. It is green against the referee: the tier beats it
+1.73 times, 9,968 against 17,290, which is the repository's ship rule. By the research lead's ruling of 2026-12-13,
+G-C7 does not stop the scene's move. Its grounds: the contract's own sentence, the ruling of 2026-12-07 that speed
+gates no longer block, and the ship rule. No bar is changed.
 
 | gate | number | verdict |
 |---|---|---|
@@ -24,7 +28,7 @@ cost, is red: the kernel runs the scene at 1.9 times the time of three S1P insta
 | G-C4 the read copy | weight worst `8.88e-15` against `2e-12` (3 copies x 3 angles x 9 frames); back on the scene's own stream (copy 0 read in beat 1, copy 1 in beat 2) and on each copy read for three beats: worst `2.22e-16` against `1e-13`, the copy no read touched its start in every bit; angle zero, 162 lane comparisons with the baseline in every bit | GREEN |
 | G-C5 the consolidator | read off, starts 1 and 3, frames 0 to 9: shares exactly a third (worst 0 against `4.5e-16`), whole exactly 1 (worst 0 against `1e-15`), alike and one digest; read on: shares worst `6.11e-16` from a third against `1e-12`, whole worst 0 against `1e-15` | GREEN |
 | G-C6 the marks | 30 lists decoded (starts 1 and 3 at frames 0 to 9, and the scene's stream): every lit site a box in its block, its position and its paint; the mirror blocks of every copy with a mirror, copy 0's included in beat 2; the holons; BLOCKS; the largest list 40,071 records against the bound 41,157, nothing cut; at frame 3, 324 boxes a copy equal field for field to S1P's | GREEN |
-| G-C7 the cost to beat | median microseconds a frame over the scene's nine frames: kernel 9,968 (runs 9,775 to 10,108); three S1P instances 5,261 (runs 5,147 to 5,413); the referee native 17,290 (runs 17,227 to 17,412). HIT iff the kernel is below both | RED |
+| G-C7 the cost to beat | median microseconds a frame over the scene's nine frames: kernel 9,968 (runs 9,775 to 10,108); three S1P instances 5,261 (runs 5,147 to 5,413); the referee native 17,290 (runs 17,227 to 17,412). HIT iff the kernel is below both | RED against three S1P instances (1.89 times their time); GREEN against the referee (1.73 times faster) |
 
 The machine carried a load average between 8 and 23 through these runs. The absolute times moved with the load, by
 up to 2 times between runs. Across every run in one harness, the kernel's time over S1P's stayed between 1.9 and
@@ -33,7 +37,7 @@ up to 2 times between runs. Across every run in one harness, the kernel's time o
 ## Why G-C7 is red, read off the work
 
 - The mirror is work S1P does not have. In the scene's last beat two copies carry mirrors, so the tier takes five
-  lane-lines a site where three S1P instances take three. In the frames with `r = 0` and `r = 2` the thing and the
+  lane-lines a site where three S1P instances take three: five against three. In the frames with `r = 0` and `r = 2` the thing and the
   mirror move along different axes, so each lane's line is formed on a whole vector and half of it is dropped
   (section 3).
 - A site of this tier is 256 bytes (four reals, four vectors, two lanes) against S1P's 32, so the box spills out of
@@ -64,13 +68,14 @@ steps every site:
 
 ## Plants
 
-Fourteen of fourteen turn their gate red. The unplanted control is built and run first and is green on G-C0 to G-C6.
+Fifteen of fifteen turn their gate red: the fourteen of section 10 and P-C1c of amendment 1. The unplanted control is built and run first and is green on G-C0 to G-C6.
 
 | plant | gate | failing number |
 |---|---|---|
 | P-C0 one `f64x2.add` of the read written as `f64x2.relaxed_madd` | G-C0 | the validator refuses it, and the host refuses to compile it ("simd opcode not available") |
 | P-C0b an 18th export | G-C0 | 18 exports, `cp_extra` not section 8's |
 | P-C1 the mirror's weight without its `d_im` term | G-C1 | 5,180 differing; first at script 0, call 2, OUT byte 46 (slot 5, `NM_2`) |
+| P-C1c a byte of the record past the count altered after the list is written (amendment 1) | G-C1 | MARKS whole equal in 0 of 48 scripts; first at script 0, MARKS byte 783,179 |
 | P-C1b `cp_set_read`'s range test removed | G-C1 | 26 differing; first at script 2, call 1: `cp_set_read(0, 1e200)` returns 0 against 1 |
 | P-C2 `q_im = B_uim - B_dre` in axis 2 | G-C2 | 180 failing; first at frame 1, copy 0, lane 0 at site (17, 19, 17) |
 | P-C2b the mirror's frame `F_r` reversed in place of `F_(2 - r)` reversed | G-C2 | 27 failing; first at frame 1, copy 0, the mirror's digest |
@@ -85,10 +90,11 @@ Fourteen of fourteen turn their gate red. The unplanted control is built and run
 
 ## Readings taken where the contract left a choice
 
-- **G-C1, "MARKS reads zero past `mark_count x 52`."** `cp_marks` rewrites the list from record 0 and does not zero
-  what lies past it (section 7). After a shorter list the earlier records stay. MARKS is therefore compared whole,
-  byte for byte, against the referee's image after each script's last call (`pins_copies_tail.bin`). The gaps of
-  section 2 are read zero as written. This reading was put to the research lead's session when it was taken.
+- **G-C1's MARKS clause** is amendment 1's: MARKS past `mark_count x 52` equals the referee's image bit for bit,
+  compared whole after each script's last call (`pins_copies_tail.bin`); the gaps of section 2 are read zero. Section 7
+  never zeroes MARKS after `cp_init`, so after a shorter list the earlier records stay. The fault was found while
+  building and ruled (b) by the research lead's session. The amendment was committed after the gates had run under
+  that reading, and it says so.
 - **`cp_cells_digest(v, l)` with `v` or `l` out of range** hashes no byte and returns FNV-1a's offset basis.
 - **P-C4's number** is a trap where the contract names a weight off 1 by more than 1.1 at frame 1. At `u = 0.5` the
   planted weight leaves 1 at frame 1, as the contract says. The same loop then reaches `u = 1.0`, where

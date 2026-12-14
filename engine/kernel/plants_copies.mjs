@@ -1,4 +1,4 @@
-// The plants of tier COPIES (SPEC_COPIES.md section 10): each edit is made to a copy of src_copies/, the module is
+// The plants of tier COPIES (SPEC_COPIES.md section 10, and P-C1c of SPEC_COPIES_AMEND1.md): each edit is made to a copy of src_copies/, the module is
 // rebuilt, gate_copies.mjs is run on it for the plant's gate, and that gate must turn RED, with the number it shows.
 // The unplanted copy is built and run first on every gate but G-C7 and must be GREEN (the control). Every edit is an
 // exact-string replacement (whitespace-tolerant) that must match the stated number of times, else the run stops.
@@ -34,6 +34,9 @@ const plants = [
   ['P-C1b', "cp_set_read's range test removed", 'G-C1', [[W, edit(
     '(if (i32.eqz (i32.and (f64.ge (local.get $u) (f64.const -67108864.0)) (f64.le (local.get $u) (f64.const 67108864.0))))',
     '(if (i32.const 0)')]]],
+  ['P-C1c', 'a byte of the record past the count altered after the list is written (amendment 1)', 'G-C1', [[M, edit(
+    '(call $cp_block (i32.const 15))',
+    '(call $cp_block (i32.const 15))\n  (i32.store8 offset=7 (i32.add (global.get $MARKS) (i32.mul (i32.load offset=16 (global.get $HEADC)) (i32.const 52))) (i32.const 90))')]]],
   ['P-C2', 'q_im = B_uim - B_dre in axis 2', 'G-C2', [[W, edit(
     '(local.set $tw (f64x2.add (local.get $B1) (local.get $B2)))',
     '(local.set $tw (f64x2.sub (local.get $B1) (local.get $B2)))', 4)]]],

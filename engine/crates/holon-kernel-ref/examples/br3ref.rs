@@ -524,6 +524,71 @@ fn main() {
             }
             println!("br3ref mirror: tag {}, L {}, eps {:.9e}, axes {:?}, channel {}, base moved back {} copies; {} mirror modes, {} requests, {} skipped", tag, l, eps, axes, ch, mid, nm, count, skipped);
         }
+        "cw" => {
+            // PLACE-MOVE-1 (`engine/kernel/SPEC_PLACE_MOVE1.md`): per-beat class weights. For each mode, the start B_s and the
+            // vectors B_0 .. B_5; one B request per class l with g = {l, l + 3}; `<out>.ref`: phases by successive differences.
+            //   br3ref cw <L> <schedules> <h-bits> <eps-bits> <beats> <tag> <out> [start=<s>] [draw=<i,j,..>]
+            let l: usize = a[2].parse().unwrap();
+            let h = fb(&a[4]);
+            let eps = fb(&a[5]);
+            let beats: usize = a[6].parse().unwrap();
+            let tag = &a[7];
+            let toks: String = as1_tokens(&a[3]).split(' ').take(beats).collect::<Vec<_>>().join(" ");
+            assert_eq!(toks.split(' ').count(), beats);
+            let opt = |name: &str| a.iter().skip(9).find_map(|o| o.strip_prefix(name).map(|v| v.to_string()));
+            let st: usize = opt("start=").map_or(0, |v| v.parse().unwrap());
+            let draw: Option<Vec<usize>> = opt("draw=").map(|v| v.split(',').map(|x| x.parse().unwrap()).collect());
+            let subs = turned(eps, &[0]);
+            let modes = vc_modes(l);
+            let mut f = std::fs::File::create(&a[8]).unwrap();
+            let mut g = std::fs::File::create(format!("{}.ref", a[8])).unwrap();
+            let (mut count, mut skipped) = (0, 0);
+            let nu = 48.0 * f64::EPSILON;
+            for (mi, k) in modes.iter().enumerate() {
+                if let Some(d) = &draw {
+                    if !d.contains(&mi) {
+                        continue;
+                    }
+                }
+                let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
+                let t = match six(&blk) {
+                    Some(t) => t,
+                    None => {
+                        skipped += 1;
+                        continue;
+                    }
+                };
+                let sv: Vec<String> = (0..NC).map(|s| cvec(&embed(&blk, &t, &sector(s)))).collect();
+                let psi = sv[st].clone();
+                let sp = spec(l, *k, 0, mr::diag(), &subs);
+                for lc in 0..3 {
+                    writeln!(f, "{}|{}|{}|{} B {} 0 {} {} {} {} {} 2 {} {} {}", tag, mi, st, lc, sp, hx(h), beats, psi, NC, sv.join(" "), lc, lc + 3, toks).unwrap();
+                    count += 1;
+                }
+                // the six eigenphases from successive differences, each wrapped into (-pi, pi]
+                let step = blk.l / 3;
+                let mut lam = [C::ZERO; NC];
+                for j in 0..NC {
+                    let qi = (j * step) % blk.qs.len();
+                    let b = blk.bq[qi];
+                    let u = t.u[j];
+                    let bu = [b[0][0] * u[0] + b[0][1] * u[1], b[1][0] * u[0] + b[1][1] * u[1]];
+                    lam[j] = u[0].conj() * bu[0] + u[1].conj() * bu[1];
+                }
+                let mut e = [0.0f64; NC];
+                for j in 1..NC {
+                    let w = lam[j] * lam[j - 1].conj();
+                    e[j] = e[j - 1] + (-w.im.atan2(w.re));
+                }
+                let d = e[NC - 1] / (NC - 1) as f64;
+                let dep = (0..NC).map(|j| (e[j] - j as f64 * d).abs()).fold(0.0f64, f64::max);
+                let ratio = if eps == 0.0 { 0.0 } else { d.abs() / (2.0 * PI * eps) };
+                let split = if d.abs() > 6.0 * nu { 1 } else { 0 };
+                let es: Vec<String> = e[1..].iter().map(|x| hx(*x)).collect();
+                writeln!(g, "{} {} {} {} {} {} {} {}", tag, mi, hx(eps), hx(d), hx(dep), hx(ratio), split, es.join(" ")).unwrap();
+            }
+            println!("br3ref cw: tag {}, eps {:.9e}, start B_{}, {} beats; {} requests, {} modes skipped", tag, eps, st, beats, count, skipped);
+        }
         "zero" | "pin" => {
             let l: usize = a[2].parse().unwrap();
             let pin = a[1] == "pin";

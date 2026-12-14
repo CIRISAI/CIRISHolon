@@ -1,0 +1,15 @@
+Gate G-Z8 (i) (HAND6_STAKE section 3), host, 2026-12-13: hand6_checks gz8i <lam> <g> <N> <N'> <N''>; every point the read and its checks evaluate with |k|_T >= r_c (the three grids, the ball's points, and every step's points at +-h, +-h/2, +-h/4 on each axis), the half-gap against 0.99 g. P-Z0 at the closing 0.794481 with every bar from 0.82.
+## gz8i 1.0 0.11104 288 256 224, exit 0
+G-Z8 (i) lam 1: 992910664 points with |k|_T >= r_c = 0.1000 (grids [288, 256, 224], the ball, every step's points); smallest half-gap 0.11106 against 0.99 g = 0.10993: green
+## gz8i 0.82 0.18760 160 128 96, exit 0
+G-Z8 (i) lam 0.82: 141042016 points with |k|_T >= r_c = 0.1251 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.18761 against 0.99 g = 0.18572: green
+## gz8i 0.86 0.40080 128 96 64, exit 0
+G-Z8 (i) lam 0.86: 66694864 points with |k|_T >= r_c = 0.2672 (grids [128, 96, 64], the ball, every step's points); smallest half-gap 0.40080 against 0.99 g = 0.39679: green
+## gz8i 0.90 0.34530 160 128 96, exit 0
+G-Z8 (i) lam 0.9: 139968440 points with |k|_T >= r_c = 0.2302 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.34566 against 0.99 g = 0.34185: green
+## gz8i 0.95 0.23179 160 128 96, exit 0
+G-Z8 (i) lam 0.95: 140774648 points with |k|_T >= r_c = 0.1545 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.23206 against 0.99 g = 0.22947: green
+## gz8i 0.794481 0.18760 160 128 96, exit 1
+G-Z8 (i) lam 0.794481: 141042016 points with |k|_T >= r_c = 0.1251 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.00439 against 0.99 g = 0.18572: RED
+
+G-Z8 (i) green at the five strengths; P-Z0's clause caught (the smallest half-gap 0.00439 against 0.1857; the stake's forecast at most 0.10).

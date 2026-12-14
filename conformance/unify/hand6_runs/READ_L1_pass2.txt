@@ -1,0 +1,18 @@
+HAND-6's read at lam = 1, pass 2 (the replay), 2026-12-14: run_hand6_read.sh made each of the five lines again in order on the device, and compared every field of each line but threads= and secs= with pass 1. The pass-2 lines are in read_l1/*_p2.txt.
+
+main pass 1: done
+np pass 1: done
+npp pass 1: done
+b34 pass 1: done
+half pass 1: done
+main pass 2: done
+np pass 2: done
+npp pass 2: done
+b34 pass 2: done
+half pass 2: done
+main: the two passes equal, every field
+np: the two passes equal, every field
+npp: the two passes equal, every field
+b34: the two passes equal, every field
+half: the two passes equal, every field
+DONE rc 0

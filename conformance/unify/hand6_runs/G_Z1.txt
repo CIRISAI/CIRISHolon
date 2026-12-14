@@ -1,0 +1,43 @@
+Gate G-Z1 (HAND6_STAKE section 3), host, 2026-12-13: hand6_checks gz1 <lam> [--plant-onesided | --plant-phi1]; each combination as its term of S (T / 6) against the referee's exact jet (holon_unify::hand6_jet::jet_q2).
+
+## gz1_1.0, exit 1
+G-Z1 lam 1: 1400 modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = 2.838e-6 (mode 1051, field 3, axis 2) against 1e-7: RED
+  uniform: largest 1.022e-8, combinations above 1e-7: 0; the largest error over (1 + the mode's largest |S|) 5.396e-9
+  |k| = 0.01: largest 2.838e-6, combinations above 1e-7: 35; the largest error over (1 + the mode's largest |S|) 1.277e-8
+  |k| = 0.003: largest 1.093e-6, combinations above 1e-7: 42; the largest error over (1 + the mode's largest |S|) 1.346e-8
+  |k| = 0.001: largest 2.522e-6, combinations above 1e-7: 38; the largest error over (1 + the mode's largest |S|) 1.307e-8
+  near-closings: largest 8.025e-7, combinations above 1e-7: 10; the largest error over (1 + the mode's largest |S|) 8.420e-9
+
+## gz1_0.82, exit 1
+G-Z1 lam 0.82: 1400 modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = 2.840e-6 (mode 1051, field 3, axis 2) against 1e-7: RED
+  uniform: largest 9.011e-9, combinations above 1e-7: 0; the largest error over (1 + the mode's largest |S|) 6.947e-9
+  |k| = 0.01: largest 2.840e-6, combinations above 1e-7: 35; the largest error over (1 + the mode's largest |S|) 1.276e-8
+  |k| = 0.003: largest 1.095e-6, combinations above 1e-7: 42; the largest error over (1 + the mode's largest |S|) 1.345e-8
+  |k| = 0.001: largest 2.512e-6, combinations above 1e-7: 39; the largest error over (1 + the mode's largest |S|) 1.308e-8
+  near-closings: largest 9.489e-9, combinations above 1e-7: 0; the largest error over (1 + the mode's largest |S|) 8.967e-10
+
+## P-Z1 (one-sided), exit 1
+G-Z1 lam 1 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = 6.029e-2 (mode 1165, field 3, axis 1) against 1e-7: RED
+  uniform: largest 2.846e-4, combinations above 1e-7: 7108; the largest error over (1 + the mode's largest |S|) 3.077e-5
+  |k| = 0.01: largest 5.510e-2, combinations above 1e-7: 804; the largest error over (1 + the mode's largest |S|) 2.548e-4
+  |k| = 0.003: largest 2.023e-2, combinations above 1e-7: 803; the largest error over (1 + the mode's largest |S|) 2.971e-4
+  |k| = 0.001: largest 6.029e-2, combinations above 1e-7: 792; the largest error over (1 + the mode's largest |S|) 2.974e-4
+  near-closings: largest 2.159e-2, combinations above 1e-7: 2398; the largest error over (1 + the mode's largest |S|) 1.901e-4
+
+## P-Z1b (phi1 without z^2), exit 1
+G-Z1 lam 1 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = 3.291e-1 (mode 1263, field 2, axis 1) against 1e-7: RED
+  uniform: largest 1.911e-1, combinations above 1e-7: 8103; the largest error over (1 + the mode's largest |S|) 6.983e-2
+  |k| = 0.01: largest 2.838e-6, combinations above 1e-7: 35; the largest error over (1 + the mode's largest |S|) 1.277e-8
+  |k| = 0.003: largest 1.093e-6, combinations above 1e-7: 42; the largest error over (1 + the mode's largest |S|) 1.346e-8
+  |k| = 0.001: largest 2.522e-6, combinations above 1e-7: 38; the largest error over (1 + the mode's largest |S|) 1.307e-8
+  near-closings: largest 3.291e-1, combinations above 1e-7: 1800; the largest error over (1 + the mode's largest |S|) 1.400e-3
+
+## the worst mode, looked at closely (hand6_checks probe 1.0 1051 3 2): the instrument falls on the jet as h^4
+mode 1051 k (0.006750, 0.005874, -0.004464) |k|_T 0.010000 h 1.563e-4; jet 8.867863880275392e3
+  h x 2: Richardson 8.868267412762878e3  rel 4.550e-5
+  h x 1: Richardson 8.867889062190838e3  rel 2.839e-6
+  h x 0.5: Richardson 8.867865453163571e3  rel 1.773e-7
+  h x 0.25: Richardson 8.867863863706380e3  rel -1.868e-9
+  h x 0.125: Richardson 8.867864708105515e3  rel 9.334e-8
+
+G-Z1 RED at 1 and 0.82, for a reason the stake did not foresee: the Richardson pair's error is 1.3e-8 of the mode's largest |S| on the three spheres about the origin (the stake's forecast 1.5e-8), but the bar 1e-7 (1 + |S|) is read on each combination's own |S|, and on those spheres a combination near the zero of its angular form is up to 220 times smaller than the mode's largest. The uniform modes are within 1.0e-8. Brought to the research lead; the bar is not changed.

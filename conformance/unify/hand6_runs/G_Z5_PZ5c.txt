@@ -1,0 +1,25 @@
+G-Z5's plant P-Z5c (HAND6_AMEND2) and m0 against N and the ball's orders, host, 2026-12-13, lam = 1: driver lines on the CPU (kernel_h5.wasm), read by holon-unify/examples/hand6_read.rs gz5.
+## gz5 /tmp/claude-1000/s/251638134553/scratchpad/gz7/p0.txt
+file: plants 0 N 64 nr 24
+G-Z5: |m0_a| = 1.059e-6 1.059e-6 1.059e-6 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 1.448e-18 against 1e-12: green
+exit 1
+## gz5 /tmp/claude-1000/s/251638134553/scratchpad/gz7/p0.txt --plant-z5c
+file: plants 0 N 64 nr 24
+P-Z5c: m0_a moved by -3.3011e-4 -3.3011e-4 -3.3011e-4 (0.1 x the ball's part / 6), against 10 b / 30 = 6.67e-6
+G-Z5: |m0_a| = 3.312e-4 3.312e-4 3.312e-4 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 1.448e-18 against 1e-12: green
+exit 1
+## gz5 /tmp/claude-1000/s/251638134553/scratchpad/m0_ext128.txt /tmp/claude-1000/s/251638134553/scratchpad/m0_ball48.txt
+file: plants 0 N 128 (exterior) with the ball of nr 48 nc 48 np 96
+G-Z5: |m0_a| = 9.217e-10 9.217e-10 9.217e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 8.647e-19 against 1e-12: green
+exit 0
+## gz5 /tmp/claude-1000/s/251638134553/scratchpad/m0_ext128.txt /tmp/claude-1000/s/251638134553/scratchpad/m0_ball48.txt --plant-z5c
+file: plants 0 N 128 (exterior) with the ball of nr 48 nc 48 np 96
+P-Z5c: m0_a moved by -3.3011e-4 -3.3011e-4 -3.3011e-4 (0.1 x the ball's part / 6), against 10 b / 30 = 6.67e-6
+G-Z5: |m0_a| = 3.301e-4 3.301e-4 3.301e-4 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 8.647e-19 against 1e-12: green
+exit 1
+
+[exited with code 0]
+
+m0's parts (each / 6): ball at nr = nc = 24, np = 48: -3.3010688955e-3; at 48, 48, 96: -3.3010688852e-3; exterior at N = 64: 3.3000099804e-3; at N = 128: 3.3010679635e-3. m0 = -1.059e-6 at N = 64, -9.217e-10 at N = 128 (fall 1,149, e^{-0.110 dN}).
+
+P-Z5c caught: m0 moved by 3.301e-4 on each axis (the amendment's derived 3.301e-4), 49.5 times 10 b / 30. G-Z5 at N = 128 with the read's ball green by 728; forecast at N = 288 on the strip's law 1.6e-14.

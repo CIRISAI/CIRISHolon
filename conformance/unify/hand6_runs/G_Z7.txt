@@ -1,0 +1,8 @@
+Gate G-Z7 (HAND6_STAKE section 3), host, 2026-12-13: the driver (CPU, 1 thread) at lam = 1, N = 64, nr = nc = 24, np = 48, plants 0, 0x10 (the reversed carrier) and 0x20 (P-Z7, P-W10), read by holon-unify/examples/hand6_read.rs gz7.
+G-Z7: plants 16 against 0 on N = 64, nr = 24: |delta_gamma difference| 1.069e-11 against 1e-10: green
+exit 0
+## P-Z7
+G-Z7: plants 32 against 0 on N = 64, nr = 24: |delta_gamma difference| 7.480e-2 against 1e-10: RED
+exit 1
+
+G-Z7 green (1.07e-11 against 1e-10); P-Z7 caught (7.48e-2, above 1e-3).

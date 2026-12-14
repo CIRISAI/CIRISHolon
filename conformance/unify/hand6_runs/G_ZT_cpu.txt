@@ -1,0 +1,6 @@
+Gate G-ZT (HAND6_STAKE section 3; SPEC_HAND6_DRIVE section 6), CPU part, 2026-12-13: lam = 0.3, N = 32, nr = nc = 24, np = 48; the driver (engine/kernel/hand6_drive.mjs on kernel_h5.wasm 3cb5be4c) on 1 and 2 threads, the twin (holon-kernel-ref/examples/hand6_drive_ref.rs on eval5) on 2 threads; through grace-sched. No value printed. The device part (the driver on gpu/hand6_points, the register layout's second form) waits for the card.
+G-ZT: match (driver 1 and 2 CPU threads, twin; every bit pattern and count)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+GATE G-ZT PASS
+counts: points_ext=32768 points_ball=55296 kcalls=4579328 
+Departures, said once: 2 threads where the specification says 4 (the machine's limit; the bits do not depend on the threads); the twin sits in holon-kernel-ref/examples, not holon-unify/examples (holon-unify does not depend on the kernel's referee).

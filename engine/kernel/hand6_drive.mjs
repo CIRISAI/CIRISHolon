@@ -1,0 +1,196 @@
+// THE HAND-6 DRIVER (SPEC_HAND6_DRIVE.md): light's lines at zero momentum on a fixed layout, the exterior grid and the
+// origin's ball, from HAND-5's certified point (52 calls a mode). The calls run on the CPU kernel (kernel_h5.wasm, on
+// worker threads) or on the device server (gpu/hand6_points, --rules); the host forms every sum in the binding order.
+// usage: node hand6_drive.mjs <lam> <N> <plants> <threads> [--nr n --nc n --np n] [--hscale 0.5] [--plant-onesided]
+//        [--plant-hball] [--rules path] [--slice s] [--dev-threads T] [--wasm path]
+import { readFileSync, existsSync } from 'node:fs';
+import { spawn, execFileSync } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { PI, TWO_PI, psi, ballLayout } from './hand6_num.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const NL = 16; // the twelve combinations T[f][x] (3 f + x), then Z[f] = I(f, 0)
+const NC = 52;
+const TWO_PI_3 = (TWO_PI * TWO_PI) * TWO_PI;
+const HMAX = 0.0009765625; // 2^-10
+
+const bb = new BigUint64Array(1);
+const ff = new Float64Array(bb.buffer);
+const hex = (x) => { ff[0] = x; return '0x' + bb[0].toString(16).padStart(16, '0'); };
+
+// the step (section 1)
+function stepOf(r, hscale, hball) {
+  let h;
+  if (hball) h = r / 2.0;
+  else { h = r / 64.0; if (!(h < HMAX)) h = HMAX; }
+  if (hscale !== 1.0) h = h * hscale;
+  return h;
+}
+
+// the call j's field and momentum (section 1)
+function callSpec(j, h) {
+  const f = Math.floor(j / 13), c = j % 13;
+  const q = [0.0, 0.0, 0.0];
+  if (c > 0) {
+    const x = Math.floor((c - 1) / 4), s = (c - 1) % 4;
+    const h2 = h * 0.5;
+    q[x] = s === 0 ? h : (s === 1 ? -h : (s === 2 ? h2 : -h2));
+  }
+  return { f, q };
+}
+
+// the sixteen lines of one mode from its 52 calls (section 1)
+function linesOf(I, o, h, onesided, L) {
+  const h2 = h * 0.5;
+  for (let f = 0; f < 4; f++) {
+    const i0 = I[o + 13 * f];
+    for (let x = 0; x < 3; x++) {
+      const b = o + 13 * f + 1 + 4 * x;
+      let t;
+      if (onesided) t = ((2.0 * (I[b] - i0)) / (h * h)) / 2.0;
+      else {
+        const sh = ((I[b] + I[b + 1]) - 2.0 * i0) / (2.0 * (h * h));
+        const sh2 = ((I[b + 2] + I[b + 3]) - 2.0 * i0) / (2.0 * (h2 * h2));
+        t = (4.0 * sh2 - sh) / 3.0;
+      }
+      L[3 * f + x] = t;
+    }
+    L[12 + f] = i0;
+  }
+}
+
+// the modes of a unit: an exterior slab (u < N) or a radial node of the ball (u - N)
+function unitModes(u, cfg) {
+  const { N, H, lay } = cfg;
+  const ks = [], ws = [];
+  if (u < N) {
+    const k0 = -PI + (u + 0.5) * H;
+    const w3 = (H * H) * H;
+    for (let i1 = 0; i1 < N; i1++) {
+      const k1 = -PI + (i1 + 0.5) * H;
+      for (let i2 = 0; i2 < N; i2++) {
+        const k2 = -PI + (i2 + 0.5) * H;
+        const r = Math.sqrt((k0 * k0 + k1 * k1) + k2 * k2);
+        ks.push(k0, k1, k2, stepOf(r, cfg.hscale, false));
+        ws.push(w3 * (1.0 - psi(r)));
+      }
+    }
+  } else {
+    const p = u - N;
+    const r = lay.rn[p];
+    const h = stepOf(r, cfg.hscale, cfg.hball);
+    for (let t = 0; t < lay.cn.length; t++) {
+      const c = lay.cn[t];
+      const s = Math.sqrt(1.0 - c * c);
+      const wt = lay.cw[t] * lay.dphi;
+      for (let v = 0; v < lay.cph.length; v++) {
+        ks.push(r * (s * lay.cph[v]), r * (s * lay.sph[v]), r * c, h);
+        ws.push(wt);
+      }
+    }
+  }
+  return { ks, ws };
+}
+
+// a unit's sixteen sums from its modes' calls, in mode order
+function unitSums(ks, ws, I, onesided) {
+  const acc = new Float64Array(NL);
+  const L = new Float64Array(NL);
+  const n = ws.length;
+  for (let i = 0; i < n; i++) {
+    linesOf(I, NC * i, ks[4 * i + 3], onesided, L);
+    const w = ws[i];
+    for (let l = 0; l < NL; l++) acc[l] = acc[l] + w * L[l];
+  }
+  return acc;
+}
+
+if (!isMainThread) {
+  const { wasmBytes, lam, plants, cfgBase, units } = workerData;
+  const X = new WebAssembly.Instance(new WebAssembly.Module(wasmBytes), {}).exports;
+  X.h5_init();
+  const dv = new DataView(X.memory.buffer);
+  const OUT = X.h5_out_ptr();
+  const cfg = { ...cfgBase, lay: ballLayout(cfgBase.nr, cfgBase.nc, cfgBase.np) };
+  const res = [];
+  for (const u of units) {
+    const { ks, ws } = unitModes(u, cfg);
+    const n = ws.length;
+    const I = new Float64Array(NC * n);
+    for (let i = 0; i < n; i++) {
+      const k0 = ks[4 * i], k1 = ks[4 * i + 1], k2 = ks[4 * i + 2], h = ks[4 * i + 3];
+      for (let j = 0; j < NC; j++) {
+        const { f, q } = callSpec(j, h);
+        const rc = X.h5_eval_args(f, plants, lam, q[0], q[1], q[2], k0, k1, k2);
+        const v = dv.getFloat64(OUT, true);
+        if (rc !== 1 || !Number.isFinite(v)) throw new Error(`the point refused or is not finite at k = (${k0}, ${k1}, ${k2}), call ${j}`);
+        I[NC * i + j] = v;
+      }
+    }
+    res.push({ u, acc: unitSums(ks, ws, I, cfg.onesided), n });
+  }
+  parentPort.postMessage(res);
+} else {
+  const raw = process.argv.slice(2);
+  const pos = [];
+  const o = { nr: 48, nc: 48, np: 96, hscale: 1.0, onesided: false, hball: false, rules: null, slice: 0, devThreads: 32768, wasm: join(here, 'kernel_h5.wasm') };
+  for (let i = 0; i < raw.length; i++) {
+    const a = raw[i];
+    if (a === '--nr') o.nr = Number(raw[++i]);
+    else if (a === '--nc') o.nc = Number(raw[++i]);
+    else if (a === '--np') o.np = Number(raw[++i]);
+    else if (a === '--hscale') o.hscale = Number(raw[++i]);
+    else if (a === '--plant-onesided') o.onesided = true;
+    else if (a === '--plant-hball') o.hball = true;
+    else if (a === '--rules') o.rules = raw[++i];
+    else if (a === '--slice') o.slice = Number(raw[++i]);
+    else if (a === '--dev-threads') o.devThreads = Number(raw[++i]);
+    else if (a === '--wasm') o.wasm = raw[++i];
+    else if (a.startsWith('--')) { console.error(`unknown option ${a}`); process.exit(2); }
+    else pos.push(a);
+  }
+  if (pos.length !== 4) { console.error('usage: node hand6_drive.mjs <lam> <N> <plants> <threads> [options]'); process.exit(2); }
+  const lam = Number(pos[0]), N = Number(pos[1]), plants = Number(pos[2]), threads = Number(pos[3]);
+  if (!(N > 0 && N % 4 === 0)) throw new Error('N must be a positive multiple of 4');
+  const cfgBase = { N, H: TWO_PI / N, nr: o.nr, nc: o.nc, np: o.np, hscale: o.hscale, hball: o.hball, onesided: o.onesided };
+  const cfg = { ...cfgBase, lay: ballLayout(o.nr, o.nc, o.np) };
+  const nUnits = N + 2 * o.nr;
+  const sums = new Array(nUnits);
+  const counts = new Array(nUnits);
+  const t0 = process.hrtime.bigint();
+  if (!o.rules) {
+    const wasmBytes = readFileSync(o.wasm);
+    const per = Array.from({ length: threads }, () => []);
+    for (let u = 0; u < nUnits; u++) per[u % threads].push(u);
+    const parts = await Promise.all(per.filter((x) => x.length).map((units) => new Promise((res, rej) => {
+      const w = new Worker(fileURLToPath(import.meta.url), { workerData: { wasmBytes, lam, plants, cfgBase, units } });
+      w.once('message', res); w.once('error', rej);
+    })));
+    for (const part of parts) for (const r of part) { sums[r.u] = r.acc; counts[r.u] = r.n; }
+  } else {
+    const { runDevice } = await import('./hand6_device.mjs');
+    await runDevice({ rules: o.rules, devThreads: o.devThreads, slice: o.slice, lam, plants, nUnits,
+      modesOf: (u) => unitModes(u, cfg), sumsOf: (ks, ws, I) => unitSums(ks, ws, I, o.onesided), sums, counts });
+  }
+  // the exterior's slabs in i0 order, the ball's radial nodes in p order (section 2)
+  const ext = new Float64Array(NL), ball = new Float64Array(NL);
+  let pext = 0, pball = 0;
+  for (let u = 0; u < N; u++) { for (let l = 0; l < NL; l++) ext[l] = ext[l] + sums[u][l]; pext += counts[u]; }
+  for (let p = 0; p < 2 * o.nr; p++) {
+    const r = cfg.lay.rn[p];
+    const wp = (cfg.lay.rw[p] * (r * r)) * psi(r);
+    for (let l = 0; l < NL; l++) ball[l] = ball[l] + wp * sums[N + p][l];
+    pball += counts[N + p];
+  }
+  const E = Array.from({ length: NL }, (_, l) => (ext[l] + ball[l]) / TWO_PI_3);
+  const secs = Number(process.hrtime.bigint() - t0) / 1e9;
+  const a0 = sums[N], a1 = sums[N + 1];
+  console.log(`OK lam=${pos[0]} N=${N} plants=${plants} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale}` +
+    `${o.onesided ? ' plant=onesided' : ''}${o.hball ? ' plant=hball' : ''} points_ext=${pext} points_ball=${pball} kcalls=${NC * (pext + pball)} ` +
+    E.map((v, l) => `E${l}_bits=${hex(v)}`).join(' ') + ' ' +
+    `r0_bits=${hex(cfg.lay.rn[0])} r1_bits=${hex(cfg.lay.rn[1])} ` +
+    Array.from({ length: NL }, (_, l) => `A0_${l}_bits=${hex(a0[l])} A1_${l}_bits=${hex(a1[l])}`).join(' ') +
+    ` threads=${threads} secs=${secs.toFixed(3)}`);
+}

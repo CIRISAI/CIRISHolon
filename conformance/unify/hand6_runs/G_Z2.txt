@@ -1,0 +1,43 @@
+Gate G-Z2 (i), (ii), (iv) (HAND6_STAKE section 3), host, 2026-12-13: hand6_checks gz2 <lam> [--plant-hball | --plant-shift] and gz2iv [--plant-co], through grace-sched. (iii) is read on the read's own layout and is recorded with the read.
+
+## gz2 1.0, exit 0
+G-Z2 (i) lam 1: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.061e-9 (<= 1e-6): green
+G-Z2 (ii) lam 1: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.959e-1 (<= 1): green
+
+## gz2 0.82, exit 0
+G-Z2 (i) lam 0.82: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.038e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.82: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.693e-1 (<= 1): green
+
+## gz2 0.86, exit 0
+G-Z2 (i) lam 0.86: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.059e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.86: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.747e-1 (<= 1): green
+
+## gz2 0.90, exit 0
+G-Z2 (i) lam 0.9: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.053e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.9: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.805e-1 (<= 1): green
+
+## gz2 0.95, exit 0
+G-Z2 (i) lam 0.95: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.065e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.95: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.880e-1 (<= 1): green
+
+## gz2 1.0 --plant-hball, exit 1
+G-Z2 (i) lam 1 [P-Z2a: h = r/2]: 98 directions x 6 pairs; smallest fall at a halving 0.137 (>= 3); largest |extrapolated - f| 6.759e-3 (<= 1e-6): RED
+G-Z2 (ii) lam 1: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.959e-1 (<= 1): green
+
+## gz2 1.0 --plant-shift, exit 1
+G-Z2 (i) lam 1: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.061e-9 (<= 1e-6): green
+G-Z2 (ii) lam 1 [P-Z2d: the link's q = 0 term at k + q e_j / 2]: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 4.161e6 (<= 1): RED
+
+## gz2iv, exit 0
+  U = 24: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025326631, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 48: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025329380, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 96: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025330067, (2 pi)^-3 int Phi_long = 0.0033773728
+G-Z2 (iv): the steps fall by 4.001; extrapolated in U^-2 -0.002533029593 against C_O -0.002533029591 (|d| 1.508e-12), 0.003377372788 against C_long 0.003377372788 (|d| 2.279e-13), bars 1e-9: green
+
+## gz2iv --plant-co, exit 1
+  U = 24: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025326631, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 48: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025329380, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 96: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025330067, (2 pi)^-3 int Phi_long = 0.0033773728
+G-Z2 (iv) [P-Z2c: C_O = +1/(40 pi^2)]: the steps fall by 4.001; extrapolated in U^-2 -0.002533029593 against C_O 0.002533029591 (|d| 5.066e-3), 0.003377372788 against C_long 0.003377372788 (|d| 2.279e-13), bars 1e-9: RED
+
+G-Z2 (i), (ii), (iv) green at the five strengths; P-Z2a caught (fall 0.137, |d| 6.8e-3), P-Z2d caught (4.2e6 of 2 q^2), P-Z2c caught (5.07e-3). (iv)'s ball integral is taken shell by shell in |u|, each shell's angular integral exact in bipolar coordinates about the shift's axis (k1 = |u|, k2 = |u +- e|, 48 Gauss-Legendre nodes in each), the subtracted (1 - u_a^2)/|u| term's shell (8 pi / 3)|u| in the same shell.

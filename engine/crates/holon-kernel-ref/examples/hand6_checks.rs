@@ -15,6 +15,8 @@ use holon_unify::hand6::*;
 use holon_unify::hand6_jet::{jet_q2, JetPlant};
 use std::f64::consts::PI;
 
+fn wrap(x: f64) -> f64 { (x + PI).rem_euclid(2.0 * PI) - PI }
+
 const HMAX: f64 = 0.0009765625;
 
 struct Lcg(u64);
@@ -267,7 +269,10 @@ fn read_node_table() -> Vec<([f64; 3], f64)> {
         let k: Vec<f64> = l[a + 1..b].split(',').map(|x| x.trim().parse::<f64>().unwrap() * PI).collect();
         let e: f64 = l.split("E part").nth(1).unwrap().split_whitespace().next().unwrap().parse().unwrap();
         let bb: f64 = l.split("B part").nth(1).unwrap().split_whitespace().next().unwrap().parse().unwrap();
-        out.push(([k[0], k[1], k[2]], (e - bb) / (12.0 * PI * PI)));
+        // the table prints the place to four decimals of pi: take the exact node of hand5::nodes() it names
+        let exact = holon_unify::hand5::nodes().into_iter().map(|x| x.0)
+            .find(|x| (0..3).all(|d| (wrap(x[d] - k[d])).abs() < 1e-3)).expect("a node of the table not in hand5::nodes()");
+        out.push((exact, (e - bb) / (12.0 * PI * PI)));
     }
     out
 }
@@ -290,6 +295,40 @@ fn ellipsoid_mean(lam: f64, k: [f64; 3], v: Option<([[f64; 3]; 3], f64)>, rho: f
     }
     let det = v.map(|x| x.1).unwrap_or(1.0);
     acc * rho * rho * rho / det / (2.0 * PI).powi(3)
+}
+
+/// G-Z4 node by node: the velocity matrix's |det| against the table's, and the mean at two angular orders.
+fn gz4diag() -> bool {
+    let t = std::fs::read_to_string("conformance/unify/hand1_runs/logs_from_nodes.txt").unwrap();
+    let dets: Vec<f64> = t.lines().filter(|l| l.trim().starts_with("node (")).map(|l| l.split("|det V| =").nth(1).unwrap().split_whitespace().next().unwrap().parse().unwrap()).collect();
+    for (i, (k, w)) in read_node_table().iter().enumerate() {
+        let v = node_velocity(*k);
+        let mut av = [0.0f64; 2];
+        for (o, (nc, np)) in [(16usize, 32usize), (32, 64)].iter().enumerate() {
+            for (j, a) in pairs() {
+                let m1 = ellipsoid_mean(0.0, *k, Some(v), 1e-3, j, a, *nc, *np, 6.0);
+                let m2 = ellipsoid_mean(0.0, *k, Some(v), 5e-4, j, a, *nc, *np, 6.0);
+                av[o] += (4.0 * m2 - m1) / 3.0 / 6.0;
+            }
+        }
+        println!("node {i:2} ({:+.4}, {:+.4}, {:+.4}) pi  |det V| {:.6} (table {:.6})  mean 16x32 {:+.6e}  32x64 {:+.6e}  table {:+.6e}  x 12 pi^2: {:+.4} {:+.4}",
+            k[0] / PI, k[1] / PI, k[2] / PI, v.1, dets[i], av[0], av[1], w, av[1] * 12.0 * PI * PI, w * 12.0 * PI * PI);
+    }
+    true
+}
+
+fn nodeprobe(i: usize) -> bool {
+    let (k, w) = read_node_table()[i];
+    let v = node_velocity(k);
+    let (v0, s0) = holon_unify::lorentz3::vs_of(holon_unify::lorentz3::walk_matrix(&holon_unify::lorentz3::beat_list(), k));
+    let (v1, s1) = holon_unify::hand6_jet::vs_of(holon_unify::hand6_jet::walk_matrix(&holon_unify::lorentz3::beat_list(), k));
+    println!("node {i}: lorentz3 v {:?} s {s0}; hand6_jet v {:?} s {s1}; |det V| {:.6}", v0, v1, v.1);
+    for rho in [4e-3, 2e-3, 1e-3, 5e-4, 2.5e-4, 1.25e-4] {
+        let mut av = 0.0;
+        for (j, a) in pairs() { av += ellipsoid_mean(0.0, k, Some(v), rho, j, a, 16, 32, 6.0) / 6.0; }
+        println!("  rho {rho:.3e}: mean {:+.9e}  table {:+.9e}", av, w);
+    }
+    true
 }
 
 fn gz4(plant_nf: bool) -> bool {
@@ -343,7 +382,7 @@ fn gz8i(lam: f64, gbar: f64, ns: &[usize]) -> bool {
         gmin = gmin.min(half_gap(lam, k));
         cnt += 1;
         for x in 0..3 {
-            for s in [h, -h, 0.5 * h, -0.5 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap(lam, kk)); cnt += 1; }
+            for s in [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap(lam, kk)); cnt += 1; }
         }
     };
     for &n in ns {
@@ -408,6 +447,8 @@ fn main() {
         "gz4" => gz4(has("--plant-nf")),
         "gz8ii" => gz8ii(a[1].parse().unwrap()),
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
+        "gz4diag" => gz4diag(),
+        "nodeprobe" => nodeprobe(a[1].parse().unwrap()),
         "jet" => jet_check(a[1].parse().unwrap()),
         "probe" => probe(a[1].parse().unwrap(), a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap()),
         "gap" => { let lam: f64 = a[1].parse().unwrap(); let m = gap_minima(lam, 60, 0.3); println!("smallest half-gap off the origin at lam {lam}: {:.3e} at {:?}", m[0].gap, m[0].k); m[0].gap >= 0.05 }

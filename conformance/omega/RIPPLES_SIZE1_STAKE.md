@@ -1,7 +1,8 @@
 # RIPPLES-SIZE-1 stake: the tiers' records are written at the frame the matter record is written
 
 Campaign 117. Drafted 2026-12-14 on `omega/first-frame-ripples`, for its one blind review; committed alone before any
-instrument line of it is built or any read of it is taken. Not frozen. The candidate is the research lead session's;
+instrument line of it is built or any read of it is taken. **Status: draft, not frozen, see the review**
+(`ripples_size1_prefreeze/REVIEW.md`). No read is taken. The candidate is the research lead session's;
 the numbers it has already seen by hand are written below as seen.
 
 misfits: M-RETRODICTION-AS-PREDICTION (line A's number was seen before this text; it is staked as seen, and only

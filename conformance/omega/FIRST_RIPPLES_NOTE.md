@@ -141,7 +141,9 @@ ladder of amplitude `A_s` sources, of order `A_s^2`).
 ## What is owed, once
 
 - **The size (campaign 117).** At `q = 1/4`, `M u^2 = A_s ln 3 / (q j*^2) = 2.858e-12`: the count `M` of reads per
-  pivot block and the shift `u` each makes at each scale, from the whole and the record's counts.
+  pivot block and the shift `u` each makes at each scale. In the terms of RIPPLES-SIZE-1's review
+  (`ripples_size1_prefreeze/REVIEW.md`), the size needs a write rule for every tier, P-WRITE with P-SURVIVE, that stands
+  with `cone_frames` and with RIPPLES-2's reading of the clock (CLOCK-KILLED), and one `n*` for the cell's `K`.
 - **Two runs opened.** (a) The ladder's bispectrum and trispectrum on RIPPLES-2 line L's carrier (`L = 243`,
   `729`), shape-resolved against Planck's local, equilateral and orthogonal templates, with the sign of `u` staked.
   (b) `M` reads per block, as an amendment to P-GRID or a new line. RIPPLES-2 stays frozen and reads `p_j` as staked.

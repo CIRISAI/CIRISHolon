@@ -71,3 +71,13 @@ Gate G-W7's electron clause is red, so outcome 1 fires: **NOT READ.** No `d` is 
 - Builds used `.claude/target-h5e`; two short reads and one build ran outside the scheduler (logged).
 - The read at `lambda = 1/4, 1/16, 1/64` (the stake's ladder) and HAND-6's `lambda = 0.82` to `0.95` were not taken:
   NOT READ stops them.
+
+## Addendum: the outcome under amendment 3 (2026-12-14)
+
+By the research lead's ruling of 2026-12-14 (`HAND5_AMEND3.md`, 204678e2), G-W7's electron clause no longer bars the
+read. **The electron's read at `lambda = 1` is `delta_f(1) = 0.0213699295377`**, the axis mean at level 4, its error the
+level step under G-W5, `1.07e-14`. Reported with it as a finding: the three axes `0.0214118824, 0.0209930265,
+0.0217048797` and their spread `7.119e-4` (`5.72e-9` at `lambda = 0`). Its run: the read's place in the beat (the
+electron's addendum 1: the carrier on the beat started at its second or third frame is the first with its axes turned,
+`2.4e-13`) and the read on every frame (HAND-7, draft). Section 6 of the stake is taken with this `delta_f(1)` when
+light's number lands; no `d` is formed here.

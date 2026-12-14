@@ -1,11 +1,11 @@
 # HAND-6: the response to its one adversarial review, item by item
 
 2026-12-13. The review (`REVIEW.md`, this folder) read the stake at `3661f1a1`, kept here as
-`STAKE_DRAFT_as_reviewed.md`. Its verdict was FIX, THEN FREEZE: 2 blockers, 4 majors, 4 should-fix, 7 notes. Every
-finding is accepted and applied in one pass to `HAND6_STAKE.md`, which is marked "REVISED after one adversarial review,
+`STAKE_DRAFT_as_reviewed.md`. Its verdict was FIX, THEN FREEZE: 2 blockers, 4 majors, 4 should-fix, 8 notes (the
+eighth, the ridge bound, added to the review after its first form). Every finding is accepted and applied in one pass to `HAND6_STAKE.md`, which is marked "REVISED after one adversarial review,
 not frozen". The survey's section 12, which carried B1's words, was corrected alone before this (`41298a7e`). Nothing
-of the read was computed for this response: its one new number is the origin's gap law, band structure only (4,000
-directions at the five strengths read, no integrand).
+of the read was computed for this response: its new numbers are the origin's gap law (4,000 directions at the five
+strengths read) and the half-gap at HAND-1's 20 recorded ridge points (N8), band structure only, no integrand.
 
 The review's eight items confirm the route: `D0 = (2 π)^-3 PV_O ∫ S + C_O` is HAND-5's `q -> 0` limit of `Delta(q)`
 exactly; `C_O = -1/(40 π^2)` and `C_long = 1/(30 π^2)` derived again in closed form and by a spherical integral to
@@ -114,6 +114,15 @@ beside its bar.
 conservative on the review's measurement. A third grid, `N'' = N - 64` (`224` at `λ = 1`, forecast `2e-6`), enters
 `N_gamma`, which takes the larger of the two grid differences, because the alias oscillates with `N`.
 
+**N8.** Accepted. Section 5 states the bound: `cos Φ = cos ω cos m` gives
+`min (Φ, π - Φ) >= max (dist (ω, π Z), dist (λ G / 3, π Z))` at every mode; on the ridges, where `G` runs `3.57` to
+`5.85`, the floor's half-gap is at least `0.96` at `λ = 0.82` (`0.957` at the end node `(π/3) e_a`) and `1.17` at
+`λ = 1` (`1.167` there), and no closing is reachable on a ridge below `λ = 3π / 5.85 = 1.61`. G-Z0 gains the clause: at HAND-1's 20
+recorded ridge points (`G` from `3.773` to `4.803`) the half-gap is at least the bound within `1e-12` and the bound at
+least `0.95` (it reads `1.031` at `0.82`, `1.258` at `1`). Plant P-Z0b reads the clause at `λ = 0.082`, where the
+ridges return: the bound reads `0.103` there, and G-Z0 must fail. The section 3 count says the ridges are lifted by the
+bound, not only by the survey's samples.
+
 ## On HAND-5
 
 The review's item 8 reads both of the survey's HAND-5 statements against HAND-5's record. HAND-5's light read is either
@@ -122,7 +131,7 @@ the nodes. Nothing in HAND-6 changes for it; the survey's section 8 stands as sa
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-CONTROL-CANNOT-FAIL, M-BAR-FROM-THE-READ, M-LOOP-BLIND.
 
-- M-PLANT-OBS, M-PLANT-SECTOR: the plants added (P-Z0, P-Z1b, P-Z2c, P-Z2d) and restated (P-Z3, P-Z9) each name their
+- M-PLANT-OBS, M-PLANT-SECTOR: the plants added (P-Z0, P-Z0b, P-Z1b, P-Z2c, P-Z2d) and restated (P-Z3, P-Z9) each name their
   gate and failing number, nonzero in the sector the plant acts on.
 - M-CONTROL-CANNOT-FAIL: B2's plant now acts in the reader, where outcome 2 can fire before any gate reads it.
 - M-BAR-FROM-THE-READ: the one new bar quantity, G-Z8's cut, is the origin's gap law, a band-structure number; no value

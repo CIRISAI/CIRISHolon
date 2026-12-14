@@ -1,7 +1,7 @@
 # HAND-6: light's price at zero momentum on the four-band beat, at the walk's strength and on a ladder in the window `(0.79448, 1]`
 
 REVISED 2026-12-13 after one adversarial review, not frozen. The review (`hand6_prefreeze/REVIEW.md`: FIX, THEN FREEZE;
-2 blockers, 4 majors, 4 should-fix, 7 notes) read the draft at `3661f1a1` (`hand6_prefreeze/STAKE_DRAFT_as_reviewed.md`);
+2 blockers, 4 majors, 4 should-fix, 8 notes) read the draft at `3661f1a1` (`hand6_prefreeze/STAKE_DRAFT_as_reviewed.md`);
 every finding is accepted and applied in one pass (`hand6_prefreeze/REVIEW_RESPONSE.md`). No code for this stake
 exists. Campaigns 44 and 133, the first owed edge of `STEELMAN.md` ("the hand"). Records will be
 `conformance/unify/hand6_runs/`. The derivations are `conformance/kernel_spike/SURVEY_HAND6.md`. `HAND5_STAKE.md` with
@@ -140,8 +140,9 @@ register layout's second form (7.4 to 8.7 million scalar calls a second, 3.7 to 
 is about 250 card seconds and `λ = 1` with every check about 630. HAND-5's measured law for `I0`
 (`points = 7.14e8 (tol / 2.5e-8)^-0.50`, `hand5_runs/COST_I0.txt` on `hand1/h5-light-gpu`) puts an adaptive driver for
 `S` at `3.1e7` to `5.4e7` points a line, a floor: `S`'s peaks go as `Φ^-3` where `I0`'s go as `Φ^-1`, and its origin
-needs the ball. HAND-1's ridges, the slow cones' valleys at `λ = 0`, are lifted at `λ = 1` to a four-band gap of `1.17`
-and more (survey section 11), so no ridge crosses the grid in the window.
+needs the ball. HAND-1's ridges, the slow cones' valleys at `λ = 0`, are lifted in the window by the bound of section 5
+to a half-gap of at least `0.96` (`1.17` at `λ = 1`), which G-Z0 reads at HAND-1's recorded ridge points, so no ridge
+crosses the grid in the window.
 
 - **G-Z0, the carrier and its gaps.** On the referee's matrices (`examples/hand5_checks.rs`), at each `λ` read and
   before its integrals: HAND-5's G-W0, G-W3, G-W8 and G-W9, each at its own bar (the record has G-W0, G-W8, G-W9 at
@@ -149,7 +150,11 @@ and more (survey section 11), so no ridge crosses the grid in the window.
   off the origin (a 60-point grid and descent on `cos Φ = cos ω cos m`) and the strip, the smaller of the nearest
   complex zero of `1 - cos^2 ω cos^2 m` on the three axis lines through each minimum and on every line of a `3 x 48^2`
   family (512 samples a line, the origin's ball left out); the smallest gap `g_λ` is at least `0.05`, else NOT READ at
-  that `λ`. At `λ = 1` the referee reproduces the survey's `0.11104` and `0.0687` within `1e-4`.
+  that `λ`. At `λ = 1` the referee reproduces the survey's `0.11104` and `0.0687` within `1e-4`. The ridges: at HAND-1's
+  20 recorded ridge points (`hand1_runs/DRIVE3_POINTWISE2.txt`: the climbs about `(π/3) e_0` and `(π/3) e_1` and the
+  two polished off-axis ends), the half-gap is at least the bound `max (dist (ω, π Z), dist (λ G / 3, π Z))` of section 5
+  within `1e-12`, and the bound is at least `0.95` (`G` runs `3.773` to `4.803` there; the bound reads `1.031` at
+  `λ = 0.82` and `1.258` at `λ = 1`).
 - **G-ZT, the twin.** At `λ = 0.3` (off every read strength), `N = 32`, the ball's orders halved: the driver on 1 and 4
   threads and the twin, every bit pattern and count equal; values are not printed.
 - **G-Z1, the zero-momentum integrand (a).** At each `λ` read, at 1,400 fixed modes (1,000 uniform on the zone, 200 on
@@ -205,6 +210,8 @@ A plant fails when its gate stays green with the plant in, at the gate's number.
   below `0.05`), and G-Z8 (i) must fail: the gap rises from the closing node at most at the beat's top speed, `3` a beat
   with the mass's gradient `0.242` beside it, so at the grid's points nearest the four nodes at `π - θ`, within `0.034`
   at `N = 160`, it is at most `0.10`, below `0.1857`.
+- **P-Z0b:** G-Z0's ridge clause read at `λ = 0.082`, a tenth of the ladder's lowest strength, where the ridges return.
+  G-Z0 must fail (the bound reads `0.103` at the recorded ridge points, against `0.95`).
 - **P-ZT:** the driver at `λ = 0.30000000000000004` against the twin at `0.3`. G-ZT must fail (some bit differs).
 - **P-Z1:** `S` from the one-sided difference `2 [I(k; h e) - I(k; 0)] / h^2`. G-Z1 must fail (above `1e-3 (1 + |S|)`
   at some mode: the pointwise `O(q)` part enters at `1 / h`).
@@ -256,6 +263,15 @@ A plant fails when its gate stays green with the plant in, at the gate's number.
   light's price is not continuous with its value at the walk's strength: they are the branch below the closing, derived
   here and not read. In the window `(0.79448, 1]` the price rises from `-∞` at `0.79448`, so a zero of `d` lies in the
   window exactly when `d > 0` somewhere in it.
+- **The ridges' floor, bounded.** In each spin sector `cos Φ = cos ω cos m`, so `|cos Φ| <= |cos ω|` and
+  `|cos Φ| <= |cos m|`, and at every mode the half-gap obeys
+  `min (Φ, π - Φ) >= max (dist (ω, π Z), dist (λ G / 3, π Z))`. `G` depends on neither `λ` nor the beat's gap. On
+  HAND-1's ridges `G` runs `3.57` to `5.85` (the low-beat-gap points of the survey's `96^3` grid away from the nodes;
+  `3.773` to `4.803` at the 20 recorded ridge points), between the end nodes' `3.5` at `(π/3) e_a` and `4.858` at `θ ε`.
+  So the floor's half-gap is at least `0.96` at `λ = 0.82` (`0.957` at the end node `(π/3) e_a` itself), `1.05` at `0.90`
+  and `1.17` at `λ = 1` (`1.167` at that end node); its denominators there are at most `1 / (2 sin 0.957) = 0.61` and the projector's `1 / sin Φ`
+  at most `1.22`. The floor's `m` reaches `π Z` only where `λ G / 3 = π`, which needs `λ >= 3π / 5.85 = 1.61`: no closing
+  is reachable on a ridge in the window. The ridges return as `λ -> 0`, where `m -> 0`.
 - No value of `delta_gamma` or `delta_f` at any `λ > 0` is forecast.
 
 ## 6. Outcomes: exactly one, taken in this order, at `λ = 1`
@@ -336,7 +352,8 @@ against `C_O = 2.5e-3`: it reads the route's constant at the definition HAND-1 a
 - **The ridges** (HAND-1's records, `DRIVE3_POINTWISE2.txt`): `|f| / q^2` from `3e3` to `2e4` along them at `λ = 0`; the
   valley floor from `(π/3) e_0` to `(θ, -θ, θ)` at a beat gap of `0.010` to `0.075`, and at `λ = 1` a four-band gap of
   `1.17` to `1.57` there; the valley points of a `96^3` grid (`0.03 %` of the zone) at a four-band gap of `1.19` and more
-  at `λ = 1`.
+  at `λ = 1`; at the 20 recorded ridge points `G` from `3.773` to `4.803`, the half-gap above the section 5 bound at every
+  point, the smallest `1.0324` at `λ = 0.82` and `1.2583` at `λ = 1`, and `0.1187` at `λ = 0.082`.
 - **HAND-5's `I0` law** (`COST_I0.txt`): 361,502,720 points at `1e-7`, 714,004,480 at `2.5e-8`, 2.22 million a second.
 - **The review's synthetic cone** (review, item 5): the grid's error at `3e-4` to `0.27` of the forecast law.
 - **Main's Lean** (#420, #423): `NoLogAtOne.lean`, `GappedNoLog.lean`, `NodeGap.lean`, `NodeVertex.lean` and their
@@ -356,7 +373,8 @@ misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-LOOP-BLIND, M-VOLUME-SCALE, M-CONTROL-CA
 M-BARE-CHARGE, M-DEVICE-CLASS, M-BAR-FROM-THE-READ, M-SPINE-UNREAD, M-REFEREE-FIT-FORM, M-CHEAPER-THAN-ITS-PRICE.
 
 - M-PLANT-OBS, M-PLANT-SECTOR: each gate carries a plant that names its failing number, nonzero in the sector the
-  plant acts on (section 4); G-Z0 and G-Z8 (i) carry P-Z0, G-Z2 (ii) P-Z2d, G-Z2 (iv) P-Z2c, G-Z1's referee P-Z1b.
+  plant acts on (section 4); G-Z0 and G-Z8 (i) carry P-Z0, G-Z0's ridge clause P-Z0b, G-Z2 (ii) P-Z2d, G-Z2 (iv)
+  P-Z2c, G-Z1's referee P-Z1b.
 - M-CONTROL-CANNOT-FAIL: G-Z7 is an identity and carries P-Z7; G-Z2 (iii) is an identity and carries P-Z2b; G-Z8 (ii)
   holds by `gapped_at_one` and carries P-Z8; outcome 2 is forced not to fire and carries P-Z9, applied in the reader so
   that no gate turns red first.

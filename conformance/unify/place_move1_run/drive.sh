@@ -20,7 +20,8 @@ need digests "^6e83934a"; need digests "^ce93adce"; echo "digests bound"
 node "$TL/br1_host.mjs" sched "$D/sched.txt" > /dev/null
 DR=$(node "$B3" draw)
 
-# G-ZERO and its plant P1 (the diluted read, channel 2, on the 32 drawn modes)
+# G-ZERO and its plant P1 (the diluted read, channel 2, on the 32 drawn modes); PM1_KEEP_ZERO=1 keeps a green G-ZERO (amendment 2's rerun)
+[ "${PM1_KEEP_ZERO:-}" = 1 ] && grep -q "pin.tab: .*: GREEN" "$LG/gzero.txt" && grep -q "plant P1 CONVICTED" "$LG/gzero.txt" ||
 { "$BIN/br3ref" pin "$L" "$D/sched.txt" 0.00390625,0.001953125 "$D/pin.req"; lane pin; node "$HOST" gzero "$D" pin.tab
   "$BIN/br3ref" pin "$L" "$D/sched.txt" 0.00390625,0.001953125 "$D/pinp.req" ch=2
   awk -F'|' -v s=",$DR," '{ if (index(s, "," $3 ",")) print }' "$D/pinp.req" > "$D/pinp.req.sub" && mv "$D/pinp.req.sub" "$D/pinp.req"; lane pinp

@@ -27,16 +27,26 @@ function table(file) {
   return m;
 }
 function refs(tag, plant) {
+  // amendment 2: the band-+ phases omega_j = omega_0 + (E_j - E_0), tested against a line folded at 0
+  const fold = (x) => Math.acos(Math.cos(x));
   const out = new Map();
   for (const l of readFileSync(`${D}/${tag}.req.ref`, 'utf8').split('\n').filter(Boolean)) {
     const w = l.trim().split(' ');
     const eps = fx(w[2]);
     const e = [0, ...w.slice(7, 12).map(fx)];
     if (plant) e[3] += 1e-6;
+    const om0 = w.length > 12 ? fx(w[12]) : NaN;
+    const om = e.map((x) => om0 + x);
     const Dd = e[5] / 5;
-    const dep = Math.max(...e.map((x, j) => Math.abs(x - j * Dd)));
+    let best = { dep: Infinity, r: 0, folded: false };
+    if (eps !== 0) for (const r of [1, 3]) for (const sg of [1, -1]) for (const a of [om0, -om0]) {
+      const DD = sg * 2 * Math.PI * eps * r;
+      let dep = 0, folded = false;
+      for (let j = 0; j < 6; j++) { const x = a + j * DD; if (x < 0 || x > Math.PI) folded = true; dep = Math.max(dep, Math.abs(fold(x) - om[j])); }
+      if (dep < best.dep) best = { dep, r, folded };
+    }
     const ratio = eps === 0 ? 0 : Math.abs(Dd) / (2 * Math.PI * eps);
-    out.set(Number(w[1]), { eps, D: Dd, dep, ratio, split: Math.abs(Dd) > 6 * NU });
+    out.set(Number(w[1]), { eps, D: Dd, dep: best.dep, r: best.r, folded: best.folded, ratio, split: Math.abs(Dd) > 6 * NU || (best.folded && best.dep <= 6 * NU) });
   }
   return out;
 }
@@ -45,17 +55,14 @@ const series = (tab, tag, mi, s, l) => { const v = tab.get(`${tag}|${mi}|${s}|${
 if (cmd === 'gline') {
   const [tag, pl] = rest;
   const r = refs(tag, pl === '--plant-line');
-  let n1 = 0, n3 = 0, bad = 0, uns = 0, worstDep = 0, worstR = 0;
+  let n1 = 0, n3 = 0, bad = 0, uns = 0, worstDep = 0, nf = 0;
   for (const [, x] of r) {
     if (!x.split) { uns++; continue; }
     worstDep = Math.max(worstDep, x.dep);
-    const tol = 6 * NU / (2 * Math.PI * x.eps);
-    const ok1 = Math.abs(x.ratio - 1) <= tol, ok3 = Math.abs(x.ratio - 3) <= tol;
-    worstR = Math.max(worstR, Math.min(Math.abs(x.ratio - 1), Math.abs(x.ratio - 3)) / tol);
-    if (x.dep < 6 * NU && (ok1 || ok3)) { if (ok1) n1++; else n3++; } else bad++;
+    if (x.dep <= 6 * NU) { if (x.r === 1) n1++; else n3++; if (x.folded) nf++; } else bad++;
   }
   const green = bad === 0 && n1 === 378 && n3 === 54;
-  console.log(`G-LINE ${tag}${pl ? ' [P-LINE]' : ''}: split ${n1 + n3 + bad} (|D| = 2 pi eps: ${n1}, 6 pi eps: ${n3}, off the line: ${bad}), unsplit ${uns}; largest departure ${worstDep.toExponential(3)} against ${(6 * NU).toExponential(2)}; largest ratio miss ${worstR.toExponential(3)} of its bar: ${green ? 'GREEN' : 'RED'}`);
+  console.log(`G-LINE ${tag}${pl ? ' [P-LINE]' : ''} (amendment 2, the folded line): split ${n1 + n3 + bad} (2 pi eps: ${n1}, 6 pi eps: ${n3}, off the line: ${bad}; folded: ${nf}), unsplit ${uns}; largest departure ${worstDep.toExponential(3)} against ${(6 * NU).toExponential(2)}: ${green ? 'GREEN' : 'RED'}`);
   process.exit(green ? 0 : 1);
 }
 if (cmd === 'still') {
@@ -115,12 +122,14 @@ if (cmd === 'view') {
   const tag = [...tab.keys()][0].split('|')[0];
   const med = (v) => { if (!v.length) return NaN; const s = [...v].sort((a, b) => a - b); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
   const g = { 1: { n: [], c: [], to: [0, 0, 0], none: 0 }, 3: { n: [], c: [], to: [0, 0, 0], none: 0 } };
+  const fo = { u: { n: [], c: [], to: [0, 0, 0], none: 0 }, f: { n: [], c: [], to: [0, 0, 0], none: 0 } };
   let moved = 0, split = 0;
   const s = Number(start);
   for (const [mi, x] of r) {
     if (!x.split) continue;
     split++;
-    const grp = Math.abs(x.ratio - 1) < Math.abs(x.ratio - 3) ? 1 : 3;
+    const grp = x.r === 3 ? 3 : 1;
+    const fk = x.folded ? 'f' : 'u';
     const w = [0, 1, 2].map((l) => series(tab, tag, mi, start, l));
     if (w.some((v) => !v)) { console.log(`missing series at mode ${mi}`); process.exit(2); }
     const old = w[s % 3];
@@ -129,18 +138,21 @@ if (cmd === 'view') {
       const prev = i === 0 ? 1 : old[i - 1];
       if (old[i] < prev && old[i] <= old[i + 1] && old[i] < 0.5) { tm = i; break; }
     }
-    if (tm < 0) { g[grp].none++; continue; }
+    if (tm < 0) { g[grp].none++; fo[fk].none++; continue; }
     moved++;
     const beat = tm + 1;
     const to = [0, 1, 2].reduce((b, l) => (w[l][tm] > w[b][tm] ? l : b), 0);
     g[grp].n.push(3 * beat); g[grp].c.push(old[tm]); g[grp].to[to]++;
+    fo[fk].n.push(3 * beat); fo[fk].c.push(old[tm]); fo[fk].to[to]++;
   }
   const branch = moved * 2 > split ? 'MOVE-AT-n' : 'NO-MOVE';
-  const line = (k) => { const x = g[k]; return `${x.n.length} moved (${x.none} not), n median ${med(x.n)} frames, range ${Math.min(...x.n)} to ${Math.max(...x.n)}; c median ${med(x.c).toExponential(3)}, largest ${Math.max(...x.c).toExponential(3)}; to class 0/1/2: ${x.to.join('/')}`; };
+  const line = (k, G = g) => { const x = G[k]; return `${x.n.length} moved (${x.none} not), n median ${med(x.n)} frames, range ${Math.min(...x.n)} to ${Math.max(...x.n)}; c median ${med(x.c).toExponential(3)}, largest ${Math.max(...x.c).toExponential(3)}; to class 0/1/2: ${x.to.join('/')}`; };
   const eps = [...r.values()][0].eps;
   console.log(`VIEW ${tb} eps ${eps.toExponential(9)} start B_${start}: split modes ${split}, moved ${moved}`);
   console.log(`  the 378 at 2 pi eps: ${line(1)}`);
   console.log(`  the 54 at 6 pi eps (beside): ${line(3)}`);
+  console.log(`  beside (amendment 2): unfolded ${line('u', fo)}`);
+  console.log(`  beside (amendment 2): folded ${line('f', fo)}`);
   console.log(`BRANCH ${branch} n ${med(g[1].n)} c ${med(g[1].c).toExponential(3)}`);
   process.exit(0);
 }

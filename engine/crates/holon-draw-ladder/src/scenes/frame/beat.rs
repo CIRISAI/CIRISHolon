@@ -292,6 +292,14 @@ impl Scene for Beat {
         Some(line.to_string())
     }
 
+    /// The spotlight on what each sentence names: the read line's tip where a charge is where in
+    /// the beat it is read, else the centre well the three phases meet at.
+    fn spotlight(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 3]> {
+        let d = view.dpr as f32;
+        let p = if beat == 1 { [READ_AXIS[0] * 0.36, READ_AXIS[1] * 0.36, READ_AXIS[2] * 0.36] } else { [0.0; 3] };
+        let [x, y] = view.project([p[0] as f64, p[1] as f64, p[2] as f64])?;
+        Some([x as f32, y as f32, 24.0 * d])
+    }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let ht = self.read_ht();
         let share = self.outer_share();

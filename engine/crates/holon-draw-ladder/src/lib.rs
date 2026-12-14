@@ -268,6 +268,30 @@ pub fn is_figure(m: &holon_draw::Instance, dpr: f64) -> bool {
     m.kind == holon_draw::Kind::Quad || m.size[0].abs() <= 24.0 * dpr as f32
 }
 
+/// Farther than this (CSS pixels) from the point of the thing it names, a label is joined to it
+/// by a leader line.
+pub const LEADER_CSS: f32 = 56.0;
+
+/// A label's reach to the thing it names ([`Label::at`]): from a point just off that thing to
+/// the nearest point of the label's box, and the distance between them, device pixels.
+pub fn label_reach(l: &Label, text: &mut dyn holon_draw::ui::Text, width: f64, height: f64, dpr: f64) -> Option<([f32; 2], [f32; 2], f32)> {
+    let [ax, ay] = l.at?;
+    // a thing off the screen has no point to reach
+    if !(ax >= 0.0 && ax <= width as f32 && ay >= 0.0 && ay <= height as f32) {
+        return None;
+    }
+    let r = label_rect(l, text, width, height, dpr);
+    let nx = ax.clamp(r[0], r[0] + r[2]);
+    let ny = ay.clamp(r[1], r[1] + r[3]);
+    let (dx, dy) = (nx - ax, ny - ay);
+    let far = (dx * dx + dy * dy).sqrt();
+    if far <= 0.0 {
+        return Some(([ax, ay], [nx, ny], 0.0));
+    }
+    let off = (5.0 * dpr as f32).min(0.5 * far);
+    Some(([ax + dx / far * off, ay + dy / far * off], [nx, ny], far))
+}
+
 fn rects_meet(a: &[f32; 4], b: &[f32; 4]) -> bool {
     a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]
 }
@@ -632,9 +656,21 @@ impl Ladder {
         let ring: Vec<[f32; 4]> = self.spotlight_marks(z, yaw, pitch, width, height, dpr, 0.0).iter().map(mark_rect).collect();
         let forced = layout_labels(&mut all, text, width, height, dpr, &self.drawn_marks, &ring);
         let mut it = all.into_iter();
+        let d = dpr as f32;
         for (_, x) in o.iter_mut() {
             for l in x.labels.iter_mut() {
                 *l = it.next().expect("one laid-out label for each");
+            }
+            // A LABEL MOVED AWAY FROM ITS MARK keeps a thin leader line to it: from the point of
+            // the thing it names to the nearest edge of its words
+            for l in &x.labels {
+                if let Some((from, to, far)) = label_reach(l, text, width, height, dpr) {
+                    if far > LEADER_CSS * d {
+                        let mut m = holon_draw::Instance::new(holon_draw::Kind::Line, [from[0], from[1], 0.0], [1.2 * d, 0.0, 0.0]).colour([l.colour[0], l.colour[1], l.colour[2], (l.colour[3] as f32 * 0.6) as u8]);
+                        m.aux = [to[0], to[1], 0.0];
+                        x.marks.push(m);
+                    }
+                }
             }
         }
         (o, forced)
@@ -963,6 +999,28 @@ impl Ladder {
         };
         let said = words(sentence);
         let labels: Vec<Label> = self.picture_overlays(text, z, yaw, pitch, width, height, dpr).into_iter().flat_map(|(_, o)| o.labels).collect();
+        // a scene with no words on its picture names no part apart from the picture itself: the
+        // ring goes round the middle of what is drawn (the tiers between, scene 10)
+        if labels.is_empty() {
+            let Some(b) = self.drawn_box else { return Vec::new() };
+            let (x, y) = (0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3]));
+            let rr = (0.5 * (b[2] - b[0]).min(b[3] - b[1])).min(0.3 * width.min(height) as f32).max(24.0 * dpr as f32);
+            let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
+            let total: f64 = sc.sentences.iter().map(|x| weight(x)).sum();
+            let share = hold * weight(sentence) / total;
+            let a = ((part * share / SAY_FADE).min((1.0 - part) * share / SAY_FADE)).clamp(0.0, 1.0) as f32;
+            let alpha = (235.0 * a * (0.75 + 0.25 * (clock as f32 * 2.4).sin())) as u8;
+            let d = dpr as f32;
+            return (0..72)
+                .map(|q| {
+                    let a0 = std::f32::consts::TAU * q as f32 / 72.0;
+                    let a1 = std::f32::consts::TAU * (q + 1) as f32 / 72.0;
+                    let mut m = holon_draw::Instance::new(holon_draw::Kind::Line, [x + rr * a0.cos(), y + rr * a0.sin(), 0.0], [2.5 * d, 0.0, 0.0]).colour([212, 154, 54, alpha]);
+                    m.aux = [x + rr * a1.cos(), y + rr * a1.sin(), 0.0];
+                    m
+                })
+                .collect();
+        }
         let best = labels.iter().map(|l| (words(&l.text).iter().filter(|w| said.contains(w)).count(), l)).filter(|(c, _)| *c > 0).max_by_key(|(c, _)| *c);
         let Some((_, l)) = best else { return Vec::new() };
         let r = label_rect(l, text, width, height, dpr);
@@ -1074,6 +1132,8 @@ impl Ladder {
         let pic = self.picture_overlays(text, z, yaw, pitch, width, height, dpr);
         let mut others: Vec<[f32; 4]> = pic.iter().flat_map(|(_, o)| o.labels.iter()).map(|l| label_rect(l, text, width, height, dpr)).collect();
         others.extend(pic.iter().flat_map(|(_, o)| o.marks.iter()).filter(|m| is_figure(m, dpr)).map(mark_rect));
+        // and off the spotlight's ring
+        others.extend(self.spotlight_marks(z, yaw, pitch, width, height, dpr, 0.0).iter().map(mark_rect));
         let make = |cx: f32, lines: &[String], y: f32| -> Vec<Label> {
             lines.iter().enumerate().map(|(j, line)| Label { at: None, text: line.clone(), x: cx, y: y + j as f32 * line_h, align: 0, style: holon_draw::ui::STORY, colour }).collect()
         };

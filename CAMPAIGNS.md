@@ -942,6 +942,19 @@ The sources are opened in
   agree to ten digits. Owed: the ladder at `0.82, 0.86, 0.90, 0.95` on both sides, light's axes against the read's
   place in the beat, and the carrier that reads every frame with the three directions alike and the origin the only
   massless point (HAND-7, drafted, `hand7_prefreeze/`).
+  The ladder, read (amendment 5; `hand1/hand6-run` at 0a9751fc; the electron's side in
+  `hand5_runs/ELECTRON_hand6_lam*.txt`): IN THE WINDOW (1). `d = -8.0331e-2`, `-3.6086e-2`, `-1.5309e-2`,
+  `+1.1683e-3` at `0.82, 0.86, 0.90, 0.95` and `+1.27773e-2` at the walk's strength, every strength resolved, one
+  sign change: light and the electron have one price at `lambda* = 0.946455` (linear between `0.90` and `0.95`).
+  Light's price climbs from `-0.058` to `+0.034` through the window; the electron's falls from `0.0223` to `0.0214`.
+  Owed: `lambda*` located by reads either side of it, and what in the walk gives that strength.
+  The carrier, derived 2026-12-14 (`lean/CIRISHolon/CompoundKeep.lean`, 32 theorems; `conformance/unify/COMPOUND_KEEP_NOTE.md`;
+  the matrices in `hand7_prefreeze/COMPOUND_KEEP_CHECK.txt`; the read once a frame in `FRAME_CADENCE_NOTE.md`): the mass is
+  the read's compounded leak, zero at the origin alone, so light is the only massless thing at every strength in `(0, 1]`;
+  the first-order mass `lambda G / 3` of HAND-5 and HAND-6 is its first order. HAND-8 (`HAND8_STAKE.md`, frozen at
+  1f8173c6 on `unify/lambda-star`, amendment 1, `engine/kernel/SPEC_HAND8_MASS.md`; predictions committed before the
+  locating read in `LAMBDA_STAR_PREDICTIONS.md`) reads light's price against the electron's on it at full strength,
+  one branch a form; the locating reads at `0.9400, 0.9450, 0.9475` are amendment 6's.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -1163,7 +1176,7 @@ about any sample of material.
 - **74. Whether the heavy states were ever in the bath.** Deliverable: the production of the heavy states computed
   without assuming a thermal start. Records so far: `conformance/omega/FIRST_HEAT1_RESULTS.md` (from an empty bath at
   the reheating ceiling the excess reverses sign on fixed-duration frames); carried on by campaign 117.
-- **117. What the excess runs from.** State, 2026-12-14: the ripples' tilt is derived from the whole on the ladder (`lean/CIRISHolon/RipplesTilt.lean`, 18 theorems; `RipplesGroup.lean`, 6 theorems: the closed group's beat keeps its read axis whole where a lone member keeps `-1/2`, so one record's shifts add; `conformance/omega/FIRST_RIPPLES_NOTE.md` with its review and response; `conformance/kernel_spike/SURVEY_RIPPLES.md`), `n_s = 0.9688` under W-SHARP, `0.9680` at `k = 1/b`, `0.9696` under W-ROOT; owed: the size (`M u^2 = 2.858e-12`; RIPPLES-SIZE-1, the write frame at the matter record's freeze, drafted and not frozen after its review, `conformance/omega/ripples_size1_prefreeze/REVIEW.md`: what it needs is a write rule for every tier that stands with `cone_frames` and RIPPLES-2's clock line, and one `n*` for the cell's `K`), the bispectrum and trispectrum on line L's carrier, the reads per block. The mechanism needs the heavy states in equilibrium at its start. Candidates, each
+- **117. What the excess runs from.** State, 2026-12-14: the ripples' tilt is derived from the whole on the ladder (`lean/CIRISHolon/RipplesTilt.lean`, 18 theorems; `RipplesGroup.lean`, 6 theorems: the closed group's beat keeps its read axis whole where a lone member keeps `-1/2`, so one record's shifts add; `conformance/omega/FIRST_RIPPLES_NOTE.md` with its review and response; `conformance/kernel_spike/SURVEY_RIPPLES.md`), `n_s = 0.9688` under W-SHARP, `0.9680` at `k = 1/b`, `0.9696` under W-ROOT; the write in thirds is derived (ruled 2026-12-14; `lean/CIRISHolon/RipplesWrite.lean`, 10 theorems, on `RipplesSize.lean`; `conformance/omega/RIPPLES_WRITE_NOTE.md`, with the readings tried before it in `RIPPLES_SIZE_NOTE.md`, `RIPPLES_SIZE2_NOTE.md`, `RIPPLES_SIZE3_NOTE.md`): one frame writes a third of a bit, its beat makes it whole, a tier's beat is `3^(j+1)` frames, and the bit is whole at frame 9 at every tier, where the size's closed form is `y^2 / (5308416 pi^2 (ln 3)^3)`; owed: the size (the measured `2.099e-9` asks the holder of frame `116.55 +- 0.41`, a factor `12.95 +- 0.05` in frames beside frame 9; `M u^2 = 2.858e-12`; RIPPLES-SIZE-1, the write frame at the matter record's freeze, drafted and not frozen after its review, `conformance/omega/ripples_size1_prefreeze/REVIEW.md`: what it needs is a write rule for every tier that stands with `cone_frames` and RIPPLES-2's clock line, and one `n*` for the cell's `K`), the bispectrum and trispectrum on line L's carrier, the reads per block. The mechanism needs the heavy states in equilibrium at its start. Candidates, each
   staked before it is run, the smallest decisive first: the lightest of a hierarchical heavy spectrum, which a bath at
   the ceiling fills (with campaign 118); the walk's own first frames; the walk's epoch in place of inflation and its
   gravitational waves (campaign 55, arm b); a non-thermal source (FIRST-HEAT-1, FH4); the frame spacing. Records so far:

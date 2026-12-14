@@ -3,13 +3,17 @@
 **Outcome at `λ = 1`: LIGHT-SLOWER.** Light's one-loop deficit at zero momentum is
 `delta_gamma(1) = 0.034147230`, the electron's is `delta_f(1) = 0.0213699295377`, and
 `d = delta_gamma(1) - delta_f(1) = +0.0127773`, which is 639 times the bar `b = 2e-5`. Light's error from its own grids
-is `N_gamma(1) = 4.1e-9`; the electron's is `e_f(1) = 1.07e-14`. The ladder's line reads UNRESOLVED (amendment 3: the
-electron is not read at the ladder's strengths).
+is `N_gamma(1) = 4.1e-9`; the electron's is `e_f(1) = 1.07e-14`.
+
+**The ladder: IN THE WINDOW (1).** `d` is negative at `0.82`, `0.86` and `0.90` and positive at `0.95` and `1`, every
+strength resolved: light and the electron have one one-loop price at `λ* = 0.946455`, by linear interpolation between
+`0.90` and `0.95`, in the window `(0.79448, 1]` next to the walk's own strength.
 
 The stake is `HAND6_STAKE.md` (frozen at 5a26dd60), with amendments 1 to 4, each committed alone before the run it
 governs: `HAND6_AMEND1.md` (G-Z1's bar on the mode's scale), `HAND6_AMEND2.md` (P-Z5a replaced by P-Z5c; G-Z5's
 forecast), `HAND6_AMEND3.md` (outcome 1 reads HAND-5's electron under its amendment), `HAND6_AMEND4.md` (light's read is
-its axis mean; G-Z6 reports the axes). Records are in `hand6_runs/`.
+its axis mean; G-Z6 reports the axes), `HAND6_AMEND5.md` (the ladder read against the electron's axis means at its
+strengths). Records are in `hand6_runs/`.
 
 ## The read
 
@@ -68,6 +72,24 @@ polarisations' means agree to ten digits, so the axes' spread is within each pol
 **The replay.** Pass 2 made the five lines again in order on the device; each equals pass 1 in every field but the
 thread count and the seconds (`hand6_runs/READ_L1_pass2.txt`).
 
+## The ladder (`hand6_runs/READ_LADDER.txt`, amendment 5)
+
+One pass at each strength on its own layout; every gate of the read's layout green at each (G-Z2 (iii) at most
+`9.2e-10`, G-Z5 at most `3.0e-10`, outcome 2's test at most `1.2e-11`).
+
+| `λ` | `N` | `delta_gamma` | `N_gamma` | axes' spread (plus, minus) | `delta_f` | `d` | sign |
+|---|---|---|---|---|---|---|---|
+| `0.82` | 160 | `-5.803916924e-2` | `2.9e-7` | `4.42e-3`, `2.13e-2` | `0.022291809484` | `-8.0331e-2` | `-` |
+| `0.86` | 128 | `-1.396986796e-2` | `2.5e-6` | `3.58e-3`, `1.62e-2` | `0.022116210827` | `-3.6086e-2` | `-` |
+| `0.90` | 160 | `6.614754691e-3` | `1.1e-7` | `8.17e-3`, `1.14e-2` | `0.021923451550` | `-1.5309e-2` | `-` |
+| `0.95` | 160 | `2.282753457e-2` | `2.4e-7` | `1.49e-2`, `1.48e-2` | `0.021659187058` | `+1.1683e-3` | `+` |
+| `1` | 288 | `3.414723001e-2` | `4.1e-9` | `2.19e-2`, `2.13e-2` | `0.021369929538` | `+1.27773e-2` | `+` |
+
+`e_f = 1.07e-14` at each strength. The sequence from the closing is `-` (section 5), `-`, `-`, `-`, `+`, `+`: one sign
+change, between `0.90` and `0.95`. Light's price rises through the window from `-0.058` to `+0.034` while the
+electron's falls gently from `0.0223` to `0.0214`; they cross at `λ* = 0.946455`. The electron's axes spread `6.4e-4`
+to `7.1e-4` across the ladder; light's `3.6e-3` to `2.2e-2`.
+
 ## Departures from the stake
 
 1. **The twin sits in `holon-kernel-ref`** (`examples/hand6_drive_ref.rs`), not `holon-unify`, because `holon-unify`
@@ -86,6 +108,6 @@ thread count and the seconds (`hand6_runs/READ_L1_pass2.txt`).
 
 ## What is owed beside it
 
-- The ladder at `λ = 0.82, 0.86, 0.90, 0.95`, light's side and the electron's, for the sign sequence of `d`.
+- The zero `λ*` located finer than the ladder's linear interpolation, by reads between `0.90` and `0.95`.
 - The three axes on light's side read against the read's place in the beat, as HAND-5's addendum 1 does for the
   electron.

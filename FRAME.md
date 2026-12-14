@@ -5,7 +5,7 @@ part of the story is that one read, met at a different size. Every number on the
 the engine in this repository. The records are listed at the end.
 
 The pages before this one are kept whole in `archive/2026-12-07/FRAME.md`,
-`archive/2026-12-13d/FRAME.md`, `archive/2026-12-14c/FRAME.md` and `archive/2026-12-14d/FRAME.md`.
+`archive/2026-12-13d/FRAME.md`, `archive/2026-12-14c/FRAME.md` and `archive/2026-12-14f/FRAME.md`.
 
 ## Space and time come in pieces
 

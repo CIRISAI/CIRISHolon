@@ -51,6 +51,8 @@ import CIRISHolon.StrongCP
 import CIRISHolon.Ripples
 import CIRISHolon.RipplesTilt
 import CIRISHolon.RipplesGroup
+import CIRISHolon.RipplesSize
+import CIRISHolon.RipplesWrite
 import CIRISHolon.ReadEdges
 import CIRISHolon.Antiparticle
 import CIRISHolon.HeldPatterns
@@ -88,3 +90,4 @@ import CIRISHolon.NormalGap
 import CIRISHolon.CarrierSpectrum
 import CIRISHolon.ForceWholeCarry
 import CIRISHolon.NuOrbitMember
+import CIRISHolon.CompoundKeep

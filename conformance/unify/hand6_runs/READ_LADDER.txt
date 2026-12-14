@@ -1,0 +1,45 @@
+HAND-6's ladder, light's side (HAND6_STAKE section 6 with amendments 1 to 5), 2026-12-14: one pass at each strength on its own layout, the driver on the device server under the GPU lock (engine/kernel/build/read/ladder.sh through grace-sched, run_hand6_read.sh <lam> <N> <N'> <N''> ... 1), read by holon-unify/examples/hand6_read.rs against the electron's axis means at level 4 (hand1/h5-electron, hand5_runs/ELECTRON_hand6_lam*.txt; e_f the level step 1.07e-14). The lines (bits) are in read_ladder/.
+
+## lam 0.82 (hand6_read read ... --delta-f 0.022291809483594 --e-f 1.07e-14), exit 0
+HAND-6 read at lam = 0.82: N = 160 nr = 48 nc = 48 np = 96; points 4096000 + 442368, kernel calls 235995136
+G-Z2 (iii): |Z_long,a(0)| = 1.809e-11 2.220e-11 3.040e-13 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 1.060e-9, |D0(N) - D0(N'')| 1.960e-7, |D0(ball) - D0(ball 3/4)| 9.594e-13, |D0(h) - D0(h/2)| 5.777e-11 (N' = 128, N'' = 96, ball 3/4 nr = 36, h/2 on N' = 128); N_gamma = 2.940e-7 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 8.706e-13 8.707e-13 8.706e-13 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 3.382e-19 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -5.993906095e-2 -5.866118680e-2 -5.551725997e-2, spread 4.422e-3; delta_minus,j = -6.730529975e-2 -6.075780147e-2 -4.605440651e-2, spread 2.125e-2; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.398e-12, |mu_O| ln (0.9 / r_1) = 1.188e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -5.803916924e-2, delta_minus = -5.803916924e-2, delta_gamma = -5.803916924e-2; N_gamma = 2.940e-7
+outcome: LIGHT-FASTER: d = delta_gamma - delta_f = -8.033097873e-2 (delta_f = 2.2291809483594e-2, e_f = 1.070e-14, N_gamma = 2.940e-7, b = 2e-5); the ladder's sign here -
+
+## lam 0.86 (hand6_read read ... --delta-f 0.022116210826832 --e-f 1.07e-14), exit 0
+HAND-6 read at lam = 0.86: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii): |Z_long,a(0)| = 9.125e-10 9.221e-10 8.969e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 6.424e-8, |D0(N) - D0(N'')| 1.640e-6, |D0(ball) - D0(ball 3/4)| 4.184e-13, |D0(h) - D0(h/2)| 5.852e-11 (N' = 96, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 2.460e-6 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 2.998e-10 2.998e-10 2.998e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 4.953e-19 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -1.300748627e-2 -1.624202886e-2 -1.266008878e-2, spread 3.582e-3; delta_minus,j = -2.233742072e-2 -1.344733764e-2 -6.124845513e-3, spread 1.621e-2; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.294e-12, |mu_O| ln (0.9 / r_1) = 1.099e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -1.396986797e-2, delta_minus = -1.396986796e-2, delta_gamma = -1.396986796e-2; N_gamma = 2.460e-6
+outcome: LIGHT-FASTER: d = delta_gamma - delta_f = -3.608607879e-2 (delta_f = 2.2116210826832e-2, e_f = 1.070e-14, N_gamma = 2.460e-6, b = 2e-5); the ladder's sign here -
+
+## lam 0.90 (hand6_read read ... --delta-f 0.021923451549767 --e-f 1.07e-14), exit 0
+HAND-6 read at lam = 0.90: N = 160 nr = 48 nc = 48 np = 96; points 4096000 + 442368, kernel calls 235995136
+G-Z2 (iii): |Z_long,a(0)| = 2.045e-12 2.886e-12 1.529e-11 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 5.185e-11, |D0(N) - D0(N'')| 7.078e-8, |D0(ball) - D0(ball 3/4)| 7.701e-13, |D0(h) - D0(h/2)| 4.493e-11 (N' = 128, N'' = 96, ball 3/4 nr = 36, h/2 on N' = 128); N_gamma = 1.062e-7 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 8.898e-13 8.897e-13 8.897e-13 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 9.350e-19 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = 1.033144080e-2 2.160665313e-3 7.352157956e-3, spread 8.171e-3; delta_minus,j = -8.706852226e-4 1.050161028e-2 1.021333901e-2, spread 1.137e-2; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.359e-12, |mu_O| ln (0.9 / r_1) = 1.155e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = 6.614754691e-3, delta_minus = 6.614754692e-3, delta_gamma = 6.614754691e-3; N_gamma = 1.062e-7
+outcome: LIGHT-FASTER: d = delta_gamma - delta_f = -1.530869686e-2 (delta_f = 2.1923451549767e-2, e_f = 1.070e-14, N_gamma = 1.062e-7, b = 2e-5); the ladder's sign here -
+
+## lam 0.95 (hand6_read read ... --delta-f 0.021659187057841 --e-f 1.07e-14), exit 0
+HAND-6 read at lam = 0.95: N = 160 nr = 48 nc = 48 np = 96; points 4096000 + 442368, kernel calls 235995136
+G-Z2 (iii): |Z_long,a(0)| = 2.687e-10 2.684e-10 2.543e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 5.378e-10, |D0(N) - D0(N'')| 1.581e-7, |D0(ball) - D0(ball 3/4)| 7.673e-13, |D0(h) - D0(h/2)| 6.574e-11 (N' = 128, N'' = 96, ball 3/4 nr = 36, h/2 on N' = 128); N_gamma = 2.372e-7 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 8.377e-13 8.376e-13 8.376e-13 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 6.697e-19 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = 2.983967753e-2 1.496606439e-2 2.367686180e-2, spread 1.487e-2; delta_minus,j = 1.647860194e-2 3.125828220e-2 2.074571957e-2, spread 1.478e-2; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.451e-12, |mu_O| ln (0.9 / r_1) = 1.233e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = 2.282753457e-2, delta_minus = 2.282753457e-2, delta_gamma = 2.282753457e-2; N_gamma = 2.372e-7
+outcome: LIGHT-SLOWER: d = delta_gamma - delta_f = 1.168347514e-3 (delta_f = 2.1659187057841e-2, e_f = 1.070e-14, N_gamma = 2.372e-7, b = 2e-5); the ladder's sign here +
+
+## the ladder's line
+sequence: - at the closing 0.79448 (section 5), - at 0.82 (d = -8.0331e-2), - at 0.86 (-3.6086e-2), - at 0.90 (-1.5309e-2), + at 0.95 (+1.1683e-3), + at 1 (+1.27773e-2); every strength resolved (|d| > N_gamma + e_f at each).
+branch: IN THE WINDOW (1); the zero lambda* of d by linear interpolation between 0.90 and 0.95: 0.946455.

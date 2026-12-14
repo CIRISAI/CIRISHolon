@@ -585,7 +585,8 @@ fn main() {
                 let ratio = if eps == 0.0 { 0.0 } else { d.abs() / (2.0 * PI * eps) };
                 let split = if d.abs() > 6.0 * nu { 1 } else { 0 };
                 let es: Vec<String> = e[1..].iter().map(|x| hx(*x)).collect();
-                writeln!(g, "{} {} {} {} {} {} {} {}", tag, mi, hx(eps), hx(d), hx(dep), hx(ratio), split, es.join(" ")).unwrap();
+                let om0 = -lam[0].im.atan2(lam[0].re);
+                writeln!(g, "{} {} {} {} {} {} {} {} {}", tag, mi, hx(eps), hx(d), hx(dep), hx(ratio), split, es.join(" "), hx(om0)).unwrap();
             }
             println!("br3ref cw: tag {}, eps {:.9e}, start B_{}, {} beats; {} requests, {} modes skipped", tag, eps, st, beats, count, skipped);
         }

@@ -82,10 +82,10 @@ fn gz0(lam: f64) -> bool {
         let cnt = mins.iter().filter(|x| (x.gap - m.gap).abs() < 1e-7).count();
         println!("  half-gap {:.5} x {cnt} at ({:.4}, {:.4}, {:.4}) pi", m.gap, m.k[0] / PI, m.k[1] / PI, m.k[2] / PI); } }
     let g = mins[0].gap;
-    let (s_min, fam, q01, med) = strips(lam, &mins, 48, 512, 0.9);
+    let (s_min, fam, q01, med, failed, failed_gap) = strips(lam, &mins, 48, 512, 0.9);
     let delta = s_min.min(fam);
     let (n, np, npp) = grids(delta);
-    println!("  strips: through the minima {:.5}; the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4}; delta {:.5}; N = {n}, N' = {np}, N'' = {npp}", s_min, fam, q01, med, delta);
+    println!("  strips: through the minima {:.5}; the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4}; delta {:.5}; N = {n}, N' = {np}, N'' = {npp}; Newton runs not converged {failed} (smallest half-gap at their seeds {failed_gap:.4})", s_min, fam, q01, med, delta);
     let rp = ridge_points();
     let (mut worst_excess, mut bmin, mut gmin, mut gmax) = (f64::INFINITY, f64::INFINITY, f64::INFINITY, 0.0f64);
     for k in &rp {
@@ -101,8 +101,8 @@ fn gz0(lam: f64) -> bool {
     let ok_g = g >= 0.05;
     let ok_r = worst_excess >= -1e-12 && bmin >= 0.95;
     let ok_ref = if lam == 1.0 { (g - 0.11104).abs() <= 1e-4 && (delta - 0.0687).abs() <= 1e-4 } else { true };
-    println!("  g_lam {:.5} >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: {}",
-        g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, if ok_ref { "green" } else { "RED" });
+    println!("  g_lam {:.5} ({:.3e}) >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: {}",
+        g, g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, if ok_ref { "green" } else { "RED" });
     println!("  r_c = max(0.1, 2 g / 3) = {:.4}; 0.99 g = {:.5}", (2.0 * g / 3.0).max(0.1), 0.99 * g);
     ok_g && ok_r && ok_ref
 }
@@ -111,7 +111,7 @@ fn near_closings(lam: f64) -> Vec<[f64; 3]> {
     gap_minima(lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
 }
 
-fn gz1(lam: f64, onesided: bool, phi1: bool) -> bool {
+fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
     let mut rng = Lcg(0x4836_2026);
     let mut modes: Vec<[f64; 3]> = (0..1000).map(|_| [PI * (2.0 * rng.u() - 1.0), PI * (2.0 * rng.u() - 1.0), PI * (2.0 * rng.u() - 1.0)]).collect();
     for (i, r) in [0.01, 0.003, 0.001].iter().enumerate() {
@@ -124,24 +124,61 @@ fn gz1(lam: f64, onesided: bool, phi1: bool) -> bool {
         let rr = 0.1 * rng.u().cbrt();
         modes.push(add(c, d, rr));
     }
+    modes
+}
+
+/// One mode of G-Z1, looked at closely: the jet, `S(h)` and the Richardson value at `h`, `h/2`, `h/4`, `2h`.
+fn probe(lam: f64, n: usize, f: usize, x: usize) -> bool {
+    let k = gz1_modes(lam)[n];
+    let h = step_rule(torus_r(k));
+    let r = jet_q2(lam, f, x, k, JetPlant::default());
+    println!("mode {n} k ({:.6}, {:.6}, {:.6}) |k|_T {:.6} h {:.3e}; jet {:.15e}", k[0], k[1], k[2], torus_r(k), h, r);
+    for s in [2.0, 1.0, 0.5, 0.25, 0.125] {
+        let t = inst_t(lam, f, x, k, h * s, false);
+        println!("  h x {s}: Richardson {:.15e}  rel {:.3e}", t, (t - r) / (1.0 + r.abs()));
+    }
+    true
+}
+
+fn gz1(lam: f64, onesided: bool, phi1: bool) -> bool {
+    let modes = gz1_modes(lam);
     let pl = JetPlant { phi1_no_z2: phi1 };
     let mut worst = 0.0f64;
     let mut worst_at = (0usize, 0usize, 0usize);
+    // the groups: 1,000 uniform, the spheres 0.01, 0.003, 0.001, the 200 near the eight near-closings
+    let group = |n: usize| if n < 1000 { 0 } else if n < 1067 { 1 } else if n < 1134 { 2 } else if n < 1200 { 3 } else { 4 };
+    let names = ["uniform", "|k| = 0.01", "|k| = 0.003", "|k| = 0.001", "near-closings"];
+    let mut gw = [0.0f64; 5];
+    let mut gover = [0usize; 5];
+    let mut gscale = [0.0f64; 5];
     for (n, &k) in modes.iter().enumerate() {
         let h = step_rule(torus_r(k));
+        let mut emax_abs = 0.0f64;
+        let mut smax = 0.0f64;
         for f in 0..4 {
             for x in 0..3 {
-                let t = inst_t(lam, f, x, k, h, onesided);
-                let r = jet_q2(lam, f, x, k, pl);
+                // each combination as its term of S: T / 6
+                let t = inst_t(lam, f, x, k, h, onesided) / 6.0;
+                let r = jet_q2(lam, f, x, k, pl) / 6.0;
                 let e = (t - r).abs() / (1.0 + r.abs());
                 if e > worst { worst = e; worst_at = (n, f, x); }
+                let g = group(n);
+                gw[g] = gw[g].max(e);
+                if e > 1e-7 { gover[g] += 1; }
+                emax_abs = emax_abs.max((t - r).abs());
+                smax = smax.max(r.abs());
             }
         }
+        let g = group(n);
+        gscale[g] = gscale[g].max(emax_abs / (1.0 + smax));
     }
     let ok = worst <= 1e-7;
     println!("G-Z1 lam {lam}{}{}: {} modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = {:.3e} (mode {}, field {}, axis {}) against 1e-7: {}",
         if onesided { " [P-Z1: one-sided]" } else { "" }, if phi1 { " [P-Z1b: phi1 without z^2]" } else { "" },
         modes.len(), worst, worst_at.0, worst_at.1, worst_at.2, if ok { "green" } else { "RED" });
+    for g in 0..5 {
+        println!("  {}: largest {:.3e}, combinations above 1e-7: {}; the largest error over (1 + the mode's largest |S|) {:.3e}", names[g], gw[g], gover[g], gscale[g]);
+    }
     ok
 }
 
@@ -368,6 +405,7 @@ fn main() {
         "gz8ii" => gz8ii(a[1].parse().unwrap()),
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
         "jet" => jet_check(a[1].parse().unwrap()),
+        "probe" => probe(a[1].parse().unwrap(), a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap()),
         "gap" => { let lam: f64 = a[1].parse().unwrap(); let m = gap_minima(lam, 60, 0.3); println!("smallest half-gap off the origin at lam {lam}: {:.3e} at {:?}", m[0].gap, m[0].k); m[0].gap >= 0.05 }
         _ => { eprintln!("unknown subcommand"); std::process::exit(2) }
     };

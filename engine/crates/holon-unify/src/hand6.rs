@@ -146,7 +146,7 @@ pub fn gap_minima(lam: f64, n: usize, r_excl: f64) -> Vec<GapMin> {
             }
         }
     }
-    out.sort_by(|a, b| a.gap.partial_cmp(&b.gap).unwrap());
+    out.sort_by(|a, b| a.gap.total_cmp(&b.gap));
     out
 }
 
@@ -167,28 +167,36 @@ pub fn strip_at(lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
     let (f0, fp, fm) = (fr(t0), fr(t0 + e), fr(t0 - e));
     let f2 = ((fp + fm - 2.0 * f0) / (e * e)).max(1e-12);
     let mut t = Z::new(t0, (2.0 * f0.max(0.0) / f2).sqrt().max(1e-4));
-    for _ in 0..200 {
+    // Newton, each step cut to at most 0.05 so that it stays with the zero nearest the seed
+    let mut conv = false;
+    for _ in 0..400 {
         let hh = 1e-7;
         let f = line_f(lam, p, d, t);
         let df = (line_f(lam, p, d, t + Z::c(hh)) - line_f(lam, p, d, t - Z::c(hh))) / Z::c(2.0 * hh);
-        let dt = f / df;
+        let mut dt = f / df;
+        if !(dt.re.is_finite() && dt.im.is_finite()) { break; }
+        let a = dt.abs();
+        if a > 0.05 { dt = Z::new(dt.re * 0.05 / a, dt.im * 0.05 / a); }
         t = t - dt;
-        if dt.abs() < 1e-14 { break; }
+        if a < 1e-13 { conv = true; break; }
     }
-    t.im.abs()
+    if conv { t.im.abs() } else { f64::NAN }
 }
 
 /// The smallest strip over the three axis lines through each minimum, and over the `3 x m^2` family of axis lines (`ns` samples a
 /// line, samples in the origin's ball `|k|_T < r_ball` left out, Newton from each line's smallest `F`). Returns
-/// `(through the minima, family smallest, family 1 % quantile, family median)`.
-pub fn strips(lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f64, f64, f64, f64) {
+/// `(through the minima, family smallest, family 1 % quantile, family median, Newton runs that did not converge, the smallest half-gap at their lines' seeds)`.
+pub fn strips(lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f64, f64, f64, f64, usize, f64) {
     let mut s_min = f64::INFINITY;
+    let mut failed = 0usize;
+    let mut failed_gap = f64::INFINITY;
     for g in mins {
         for d in 0..3 {
             let mut p = g.k;
             let t0 = p[d];
             p[d] = 0.0;
-            s_min = s_min.min(strip_at(lam, p, d, t0));
+            let x = strip_at(lam, p, d, t0);
+            if x.is_finite() { s_min = s_min.min(x); } else { failed += 1; }
         }
     }
     let mut fam = Vec::new();
@@ -211,13 +219,21 @@ pub fn strips(lam: f64, mins: &[GapMin], m: usize, ns: usize, r_ball: f64) -> (f
                     let f = line_f(lam, p, d, Z::c(t)).re;
                     if f < best.0 { best = (f, t); }
                 }
-                if best.0.is_finite() { fam.push(strip_at(lam, p, d, best.1)); }
+                if best.0.is_finite() {
+                    let x = strip_at(lam, p, d, best.1);
+                    if x.is_finite() { fam.push(x); } else {
+                        failed += 1;
+                        let mut k = p;
+                        k[d] = best.1;
+                        failed_gap = failed_gap.min(half_gap(lam, k));
+                    }
+                }
             }
         }
     }
-    fam.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    fam.sort_by(|a, b| a.total_cmp(b));
     let q = |x: f64| fam[((fam.len() as f64 - 1.0) * x) as usize];
-    (s_min, fam[0], q(0.01), q(0.5))
+    (s_min, fam[0], q(0.01), q(0.5), failed, failed_gap)
 }
 
 /// The grid of stake section 3 from the strip: `N' = 32 ceil(17.5 / (32 delta))`, `N = N' + 32`, `N'' = N - 64`.

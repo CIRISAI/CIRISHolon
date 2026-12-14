@@ -834,6 +834,10 @@ The sources are opened in
   squared `1 - (2/3) sin^2 6 kappa`. So for a closed group the pump is the wrong question; what replaces it is
   that each kept partner lies on its line, and what holds it there is the open statement. The drive at a setting
   other than `+1` or `-1`, the hand, is not given by a kept group; its size stays HAND-5's read.
+  Part 10 (`ClosedGroupLead.lean`, 28 theorems): off the axes too, for partners across their lines the kept group's
+  colour part after a beat is `1 - 12 |k|^2 = 1 - 3 G` at leading order at every direction of `k` (within `752 s^3`,
+  `s = |k_0| + |k_1| + |k_2| <= 1/3`), with the cross terms `12 (w_0 w_1 k_0 k_1 + ...)` for general partners. What
+  remains of the pump is one statement: what holds a kept partner on its line.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

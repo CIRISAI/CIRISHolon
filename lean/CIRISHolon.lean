@@ -66,6 +66,10 @@ import CIRISHolon.MixingMirror
 import CIRISHolon.ClosedGroupTurned
 import CIRISHolon.ClosedGroupBeat
 import CIRISHolon.ClosedGroupHand
+<<<<<<< HEAD
 import CIRISHolon.ForceWhole
 import CIRISHolon.ForceWholeAct
 import CIRISHolon.ForceWholeHand
+=======
+import CIRISHolon.ClosedGroupLead
+>>>>>>> c916c32b

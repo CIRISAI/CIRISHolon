@@ -298,7 +298,8 @@ impl Scene for Mesh {
                 for r in 0..3usize {
                     let o = self.origin(r);
                     let (text, c) = if r == 0 { ("read: matter", CLASS[0]) } else { ("no read: light", CLASS[r]) };
-                    put([0.0, 0.0, -2.0 * f - 2.0], o, text, 18.0, c);
+                    // staggered down the screen, so the three names never run into each other on a phone
+                    put([0.0, 0.0, -2.0 * f - 2.0], o, text, 18.0 + 22.0 * r as f32, c);
                 }
                 if b >= 2 {
                     let o = self.origin(0);

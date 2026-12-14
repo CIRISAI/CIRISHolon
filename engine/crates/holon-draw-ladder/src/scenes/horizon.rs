@@ -340,6 +340,29 @@ impl Scene for Horizon {
     fn overlay(&self, z: f64, view: &crate::view::View) -> Overlay {
         self.words(z, view)
     }
+    /// The ring each sentence names, as a spotlight just inside it: scene 11, the edge we can see
+    /// (written at the horizon, the record) and the biggest it will ever get (the final size);
+    /// scene 12, the final size, the engine's ring, and the ring measured in the sky.
+    fn spotlight(&self, z: f64, view: &crate::view::View, beat: usize) -> Option<[f32; 3]> {
+        let l = self.lay(z, view);
+        let (cx, cy, d) = (l.centre[0], l.centre[1], l.d);
+        let edge = l.final_px * self.f as f32;
+        let engine = l.final_px * self.engine_over_measured() as f32;
+        let r = if Horizon::engine_shown(z) > 0.0 {
+            match beat {
+                0 | 2 => l.final_px,
+                1 => engine,
+                _ => return None,
+            }
+        } else {
+            match beat {
+                1 | 2 => edge,
+                3 => l.final_px,
+                _ => return None,
+            }
+        };
+        Some([cx, cy, (r - 5.0 * d).max(4.0 * d)])
+    }
     /// THE WEB STAYS: the rung below is kept under the circles, faint inside the dashed circle
     /// and bright inside the edge we can see, so the edge is seen to enclose what the visitor
     /// has just zoomed out through, and more of it comes into view as the edge grows.
@@ -492,7 +515,7 @@ impl Horizon {
         let mut o = Overlay::default();
         let mut say = |o: &mut Overlay, text: &str, x: f32, y: f32, align: i8, style: u8, colour: [u8; 4]| {
             if colour[3] > 8 {
-                o.labels.push(Label { text: text.to_string(), x, y, align, style, colour });
+                o.labels.push(Label { at: None, text: text.to_string(), x, y, align, style, colour });
             }
         };
         let sline = |a: [f32; 2], b: [f32; 2], w: f32, c: [u8; 4], dashed: bool| {

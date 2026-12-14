@@ -30,6 +30,7 @@ struct Count {
     say_on_picture: usize,
     labels_forced: usize,
     spotlit: usize,
+    ringed: usize,
     widest: f32,
 }
 
@@ -80,8 +81,14 @@ fn play(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize, Vec<(u8, C
                         }
                     }
                 }
-                if !l.spotlight_marks(z, yaw, pitch, w, h, dpr, t).is_empty() || !l.outline_marks(&mut text, z, yaw, pitch, w, h, dpr, t).is_empty() {
+                let explicit = l.spotlight_marks(z, yaw, pitch, w, h, dpr, t).len();
+                let generic = l.outline_marks(&mut text, z, yaw, pitch, w, h, dpr, t).len();
+                if explicit + generic > 0 {
                     c.spotlit += 1;
+                }
+                // a ring on the thing (the scene's own, or on the point its label knows); an outline round a label is 4 lines
+                if explicit > 0 || generic > 4 {
+                    c.ringed += 1;
                 }
                 let marks: Vec<[f32; 4]> = pic.iter().flat_map(|(_, o)| o.marks.iter()).filter(|m| is_figure(m, dpr)).map(mark_rect).collect();
                 let mut labels: Vec<Label> = pic.into_iter().flat_map(|(_, o)| o.labels).collect();
@@ -164,8 +171,8 @@ fn no_label_overlaps_another_on_a_desk() {
 #[test]
 fn the_overlap_test_catches_two_labels_on_one_spot() {
     let mut text = holon_draw_atoms::HostText::new(2.0);
-    let a = Label { text: "a thing, read".into(), x: 200.0, y: 600.0, align: -1, style: holon_draw::ui::HEADING, colour: [255; 4] };
-    let b = Label { text: "turned around, in white".into(), x: 260.0, y: 604.0, align: -1, style: holon_draw::ui::HEADING, colour: [255; 4] };
+    let a = Label { at: None, text: "a thing, read".into(), x: 200.0, y: 600.0, align: -1, style: holon_draw::ui::HEADING, colour: [255; 4] };
+    let b = Label { at: None, text: "turned around, in white".into(), x: 260.0, y: 604.0, align: -1, style: holon_draw::ui::HEADING, colour: [255; 4] };
     assert!(overlap(&label_rect(&a, &mut text, 720.0, 1600.0, 2.0), &label_rect(&b, &mut text, 720.0, 1600.0, 2.0)));
 }
 
@@ -179,8 +186,8 @@ fn the_test_finds_the_overlaps_the_layout_removes() {
 }
 
 fn report(on: &str, counts: &[(u8, Count)]) {
-    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · widest drawing across the window");
+    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · of them a ring on the thing · widest drawing across the window");
     for (n, c) in counts {
-        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.widest);
+        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.ringed, c.widest);
     }
 }

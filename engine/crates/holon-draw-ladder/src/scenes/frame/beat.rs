@@ -304,7 +304,7 @@ impl Scene for Beat {
 
         // 1. Center origin well label.
         if let Some([cx, cy]) = proj([0.0, 0.0, 0.0]) {
-            labels.push(Label {
+            labels.push(Label { at: Some([cx, cy]),
                 text: "centre well · costs nothing".into(),
                 x: cx,
                 y: cy - 22.0 * d,
@@ -324,7 +324,7 @@ impl Scene for Beat {
                 "outer shells drained · one cone left"
             };
             let col = if ht < 0.05 { PHASE_RGB[0] } else { AMBER };
-            labels.push(Label {
+            labels.push(Label { at: Some([ox, oy]),
                 text: text.into(),
                 x: ox,
                 y: (oy - 8.0 * d).max(16.0 * d),
@@ -341,7 +341,7 @@ impl Scene for Beat {
             READ_AXIS[2] * 0.36,
         ];
         if let Some([rx, ry]) = proj(tip) {
-            labels.push(Label {
+            labels.push(Label { at: Some([rx, ry]),
                 text: "the read line".into(),
                 x: rx + 8.0 * d,
                 y: ry,

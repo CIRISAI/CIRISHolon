@@ -199,11 +199,11 @@ impl Scene for Shake {
             let mut bar = Instance::new(Kind::Quad, [x0 + 0.5 * w, y + 9.0 * d, 0.0], [w, 18.0 * d, 0.0]).colour([BONE[0], BONE[1], BONE[2], 210]);
             bar.aux[0] = 4.0 * d;
             marks.push(bar);
-            labels.push(crate::Label { text: format!("what a telescope can reach: {Q_BAR:.4e}"), x: x0, y: y + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
+            labels.push(crate::Label { at: None, text: format!("what a telescope can reach: {Q_BAR:.4e}"), x: x0, y: y + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
             let y2 = y + 60.0 * d;
             marks.push(Instance::new(Kind::Disc, [x0 + 2.0 * d, y2 + 9.0 * d, 0.0], [2.0 * d, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]));
-            labels.push(crate::Label { text: format!("the hum today: {Q_PIVOT:.4e}, {Q_RATIO:.3e} of the bar"), x: x0, y: y2 + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [AMBER[0], AMBER[1], AMBER[2], 240] });
-            labels.push(crate::Label { text: "the engine's banked run".into(), x: x0, y: y2 + 44.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [150, 160, 154, 230] });
+            labels.push(crate::Label { at: None, text: format!("the hum today: {Q_PIVOT:.4e}, {Q_RATIO:.3e} of the bar"), x: x0, y: y2 + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [AMBER[0], AMBER[1], AMBER[2], 240] });
+            labels.push(crate::Label { at: None, text: "the engine's banked run".into(), x: x0, y: y2 + 44.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [150, 160, 154, 230] });
         }
         Overlay { marks, labels }
     }

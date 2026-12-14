@@ -585,11 +585,11 @@ fn read_panel(view: &View, bars: [(f64, f64); 2], marks: &mut Vec<Instance>, lab
     let len = if wide { 240.0 * d } else { 0.62 * w };
     let x0 = if wide { 28.0 * d } else { 0.5 * (w - len) };
     let mut y = crate::SAY_TOP * d + 8.0 * d;
-    labels.push(Label { text: "at the read".into(), x: x0, y, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
+    labels.push(Label { at: None, text: "at the read".into(), x: x0, y, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
     y += 26.0 * d;
     let [before, after] = bars;
     for (name, b, a, c) in [("along the line", before.0, after.0, BONE), ("across", before.1, after.1, CLASS[0])] {
-        labels.push(Label { text: format!("{name}: {b:.3} to {a:.3}"), x: x0, y, align: -1, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
+        labels.push(Label { at: None, text: format!("{name}: {b:.3} to {a:.3}"), x: x0, y, align: -1, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
         y += 24.0 * d;
         let bar = |v: f64, thick: f32, alpha: u8| {
             let mut m = Instance::new(Kind::Line, [x0, y, 0.0], [thick * d, 0.0, 0.0]).colour([c[0], c[1], c[2], alpha]);

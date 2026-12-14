@@ -821,6 +821,11 @@ The sources are opened in
   `lambda = 1` (`floquet_gap_at_one`). Owed for the full carrier: its light response written as a sum over the
   zone with its quasi-energy denominators and vertices, a lower bound on the denominators near a node by the
   half-gap, and a bound on the vertices there.
+  NODE-GAP (`lean/CIRISHolon/NodeGap.lean`, 20 theorems): the denominators' lower bound, proved on the 2 by 2 block:
+  a block within `epsilon` of a node's keeps its levels apart by `2 sin mu - 2 epsilon >= (4/pi) mu - 2 epsilon`, `mu`
+  the half-gap, and the bare beat's block moves with the mode by at most `6 |k - k_n|_1` (`node_sep_lower`,
+  `beat_sep_near`). The 4 by 4 carrier's bound needs the spectral theorem for normal matrices and the Bauer-Fike
+  bound, which Mathlib lacks; HAND-6 carries it as a numeric gate.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

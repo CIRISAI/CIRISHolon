@@ -42,9 +42,14 @@ THE CHAIN, in order.
                   `whole_colour_axis`, `whole_class_vector`, `whole_sixteen_light`.
   5. the ladder   `ladder_ratio`, `tierBeat_eq`, `beat_three_is_ladder_three`, `whole_below`,
                   `whole_first_at`, `own_frames_three`, `ladder_flat`, `held_scales`,
-                  `bit_whole_at_nine`, `colour_off_z`, `ladder_whole_on_colour`.
+                  `bit_whole_at_nine`, `colour_off_z`, `ladder_whole_on_colour`, `tierBeat_is_beatEnd`,
+                  `write_thirds_are_step_three`, `frame_nine_and_shift`.
   6. the carrier  `link_carrier`: one cell a frame, never faster than light, and a state the read
-                  keeps walks the bare walk. CompoundKeep's section waits on its file.
+                  keeps walks the bare walk. `Phi_eq_G`, `massive_iff_turns`: the carrier's mass
+                  (`CompoundKeep.Kb`) is not zero exactly where the beat turns, so every massive
+                  carrier writes in thirds (`massive_writes_thirds`), light is the origin
+                  (`light_massless`), every other corner is massive (`corners_massive`), and the
+                  hop's keep is the colour axis's (`hop_factor_is_keep`); `link_carrier_mass`.
   7. matter       `charge_is_written`, `link_matter`.
   8. couplings    `colour_coupling_third`, `force_coupling`, `light_coupling`, `dark_is_light_inverse`,
                   `link_whole_counts`.
@@ -56,8 +61,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
 
   row                       | carried here by                                | open: field (campaign)
   --------------------------|------------------------------------------------|-----------------------------
-  one top speed             | `link_ground` (Step1), `link_carrier`          | `Owed.electron_kept` (44)
-                            | (`Tower.never_faster_than_one`)                | the size 0.0205 (44, 133)
+  one top speed             | `link_ground` (Step1), `link_carrier`,         | `Owed.electron_kept` (44)
+                            | `link_carrier_mass`, `light_massless`          | the size 0.0205 (44, 133)
   three directions alike    | `link_ground` (Step2), `the_third`             | none
   gauge group               | none in Lean: GROUP-1's search, 4 of 132       | none
   one generation's          | `link_matter` (`Forced.reading_forced_sm`,     | none
@@ -80,7 +85,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   dark matter               | `dark_is_light_inverse`, `link_whole_counts`   | next order (139, 44)
                             | (`Locks.sixteen_balanced`, `WordCost`)         |
   proton stability          | none in Lean: the wall on the record           | none
-  early universe            | `ladder_whole_on_colour`, `ripples_tilt`       | `Measured.lnK1`; size (117)
+  early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`; size (117)
+                            | `frame_nine_and_shift`                         |
 
 DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
 
@@ -89,6 +95,10 @@ DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
   * `StraightLine.step3_thirds`'s `Phi k ≠ 0`, at every corner but the origin, by
     `Forced.corner_turns` (link 2).
   * `Forced.squared_charge_group_read`'s `Phi k ≠ 0` likewise (`whole_sixteen_light_at_corners`).
+  * `StraightLine.step3_thirds`'s `Phi k ≠ 0` for every carrier with mass, by `massive_iff_turns`
+    (link 6 into link 2).
+  * `RipplesSize.bit_shift_at_cell`'s and `RipplesWrite.shift_at_nine`'s `ha : a^2 = 16 ln 2 / 9`,
+    by `cell_from_one_word` (`frame_nine_and_shift`).
   * `ForceWholeJoin.chain_first_order`'s `hfill` and `ForceWhole.light_whole`'s `hone`: carried by
     `Ruled`, holonomics, ruled 2026-12-13.
 
@@ -109,6 +119,8 @@ import CIRISHolon.ForceWholeJoin
 import CIRISHolon.StrongCP
 import CIRISHolon.WordCost
 import CIRISHolon.DriveProgram
+import CIRISHolon.CompoundKeep
+import CIRISHolon.RipplesWrite
 
 namespace CIRISHolon.EndToEnd
 
@@ -500,11 +512,44 @@ theorem cell_from_one_word :
     Real.sq_sqrt (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2))]
   ring
 
+/-- **The ladder's beat is `RipplesWrite`'s.** `tierBeat`, built from step 2's three frames and ForcedThree's three
+    cells, is `RipplesWrite.beatEnd`. -/
+theorem tierBeat_is_beatEnd (j : ℕ) : tierBeat j = RipplesWrite.beatEnd j := by
+  rw [tierBeat_eq, RipplesWrite.tier_beat]
+
+/-- **The write rule's thirds are step 3's.** The three frames' increments, each `1/3` by step 3
+    (`one_frame_writes_a_third`), are the three thirds of `RipplesWrite.thirds_make_beat`. -/
+theorem write_thirds_are_step_three (k : Axis → ℝ) (hk : Phi k ≠ 0) :
+    (written k 1 - written k 0) + (written k 2 - written k 1) + (written k 3 - written k 2)
+      = (1 : ℝ) / 3 + 1 / 3 + 1 / 3 ∧ (1 : ℝ) / 3 + 1 / 3 + 1 / 3 = 1 := by
+  have h := one_frame_writes_a_third k hk
+  refine ⟨?_, RipplesWrite.thirds_make_beat⟩
+  have a := h 0 (by norm_num)
+  have b := h 1 (by norm_num)
+  have c := h 2 (by norm_num)
+  norm_num at a b c
+  linarith
+
+/-- **Frame nine, and the shift at the cell.** The holder four cells across holds the scales `3^s` with `s ≤ 1`
+    (`RipplesWrite.held_iff`), so the bit is whole at frame `9` (`RipplesWrite.frame_nine`); the cell's square from one
+    word (`cell_from_one_word`) discharges `ha` of `RipplesSize.bit_shift_at_cell` and `RipplesWrite.shift_at_nine`:
+    one bit shifts the scale by `9 / (128 pi)` at the first frame and by `1 / (1152 pi)` at frame `9`. -/
+theorem frame_nine_and_shift :
+    (∀ s : ℕ, 3 ^ s ≤ 2 * 2 ↔ s ≤ 1) ∧ RipplesWrite.beatEnd 1 = 9 ∧
+    Real.log 2 / (2 * (Real.pi * (2 * (StraightLine.cellWidth (Real.log 16) / 3)) ^ 2))
+      = 9 / (128 * Real.pi) ∧
+    Real.log 2 / (2 * (Real.pi * (2 * (StraightLine.cellWidth (Real.log 16) / 3) * 9) ^ 2))
+      = 1 / (1152 * Real.pi) := by
+  refine ⟨RipplesWrite.held_iff (2 * 2) rfl, RipplesWrite.frame_nine,
+    RipplesSize.bit_shift_at_cell _ cell_from_one_word.2, ?_⟩
+  obtain ⟨h1, h2⟩ := RipplesWrite.shift_at_nine _ cell_from_one_word.2
+  rw [h1, h2]
+
 /-! ## 6. The carrier -/
 
 /-- **Link 6.** One cell a frame (step 1); the bare walk is never faster than light, and reaches
     light's speed only straight along an axis (`Tower`); a state the read keeps walks the bare
-    walk. CompoundKeep's "light alone is massless" joins here when its file lands. -/
+    walk. The carrier's mass is `link_carrier_mass`. -/
 theorem link_carrier :
     Step1 ∧ Step8 ∧
     (∀ k₁ k₂ k₃ : ℝ, (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2 ≠ 1 →
@@ -517,6 +562,60 @@ theorem link_carrier :
   ⟨step1_one_cell_per_frame, step8_speeds, Tower.never_faster_than_one,
     fun S r e ψ h => ⟨(ClosedGroup.kept_frame_one_cell S r _ e ψ h).1,
       (ClosedGroup.kept_frame_one_cell S r _ e ψ h).2.1⟩⟩
+
+/-- **The beat's whole turn is the read law's sum**: the same fifteen hops. -/
+theorem Phi_eq_G (k : Axis → ℝ) : Phi k = ReadLaw.G k := by
+  rw [← ReadLaw.law_is_subs]
+  simp only [Phi, cum, beat_take_fifteen, OrderBlind.subs, ReadLaw.hopTurn, gturn, List.map_cons,
+    List.map_nil, List.sum_cons, List.sum_nil]
+
+/-- **The carrier has mass exactly where the thirds hold.** At every strength in `(0, 1]` the compounded leak
+    (`CompoundKeep.Kb`) is not zero exactly where the beat turns, `Phi k ≠ 0`, the hypothesis of step 3. -/
+theorem massive_iff_turns (lam : ℝ) (hl0 : 0 < lam) (hl1 : lam ≤ 1) (k : Axis → ℝ) :
+    CompoundKeep.Kb lam k ≠ 0 ↔ Phi k ≠ 0 := by
+  rw [Ne, Ne, CompoundKeep.Kb_zero_iff lam hl0 hl1 k, Phi_eq_G, ReadLaw.law_zero_iff]
+
+/-- **Every massive carrier writes in thirds.** Step 3's `Phi k ≠ 0` is discharged by the carrier's mass. -/
+theorem massive_writes_thirds (lam : ℝ) (hl0 : 0 < lam) (hl1 : lam ≤ 1) (k : Axis → ℝ)
+    (hm : CompoundKeep.Kb lam k ≠ 0) :
+    written k 0 = 0 ∧ written k 1 = 1 / 3 ∧ written k 2 = 2 / 3 ∧ written k 3 = 1 :=
+  write_rule k ((massive_iff_turns lam hl0 hl1 k).mp hm)
+
+/-- **Light is the origin.** The corner that does not turn carries no mass, at every strength. -/
+theorem light_massless (lam : ℝ) (hl0 : 0 < lam) (hl1 : lam ≤ 1) :
+    CompoundKeep.Kb lam (Forced.corner fun _ => false) = 0 := by
+  rw [CompoundKeep.Kb_zero_iff lam hl0 hl1]
+  intro a
+  simp [Forced.corner]
+
+/-- **Every other corner is massive.** -/
+theorem corners_massive (lam : ℝ) (hl0 : 0 < lam) (hl1 : lam ≤ 1) (n : Axis → Bool)
+    (hn : n ≠ fun _ => false) : CompoundKeep.Kb lam (Forced.corner n) ≠ 0 :=
+  (massive_iff_turns lam hl0 hl1 _).mpr (Forced.corner_turns n (Forced.pis_ne_zero_of_ne n hn))
+
+/-- **A hop's keep at full strength is the colour axis's keep** (`ReadLeak.hop_keep`, link 3). -/
+theorem hop_factor_is_keep (k : Fin 3 → ℝ) (t : Fin 3 × ℕ) :
+    CompoundKeep.hopFactor 1 k t
+      = Real.cos ((t.2 : ℝ) * k t.1 / 2) ^ 2
+        + ClosedGroup.colour t.1 ^ 2 * Real.sin ((t.2 : ℝ) * k t.1 / 2) ^ 2 := by
+  rw [kept_is_colour_third]
+  unfold CompoundKeep.hopFactor
+  ring
+
+/-- **The carrier's mass, from the read.** At every strength in `(0, 1]`: `0 ≤ K_b < 1`; `K_b = 0` exactly at the
+    origin; `K_b ≠ 0` exactly where the beat turns; `K_b` the same on the turned axes, as `Phi` is on the turned
+    colours; and `K_b` under its first order `λ G / 3`. -/
+theorem link_carrier_mass :
+    ∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ k : Axis → ℝ,
+      (0 ≤ CompoundKeep.Kb lam k ∧ CompoundKeep.Kb lam k < 1) ∧
+      (CompoundKeep.Kb lam k = 0 ↔ ∀ a, Real.cos (k a) = 1) ∧
+      (CompoundKeep.Kb lam k ≠ 0 ↔ Phi k ≠ 0) ∧
+      CompoundKeep.Kb lam (CompoundKeep.turnK k) = CompoundKeep.Kb lam k ∧ Phi (sigma k) = Phi k ∧
+      CompoundKeep.Kb lam k ≤ lam * ReadLaw.G k / 3 :=
+  fun lam hl0 hl1 k =>
+    ⟨⟨CompoundKeep.Kb_nonneg lam hl0.le hl1 k, CompoundKeep.Kb_lt_one lam hl0.le hl1 k⟩,
+      CompoundKeep.Kb_zero_iff lam hl0 hl1 k, massive_iff_turns lam hl0 hl1 k,
+      CompoundKeep.Kb_turn lam k, Phi_sigma k, CompoundKeep.Kb_le_first_order lam hl0.le hl1 k⟩
 
 /-- **The electron walks one cell a frame** under campaign 44's read (`Owed.electron_kept`). -/
 theorem electron_one_cell (o : Owed) (r : Fin 3) (e : ℝ) :
@@ -659,9 +758,12 @@ theorem end_to_end_forced :
     ((∀ j, 3 ^ j ≤ 4 → WholeAt j 9) ∧ (∀ n, 0 < n → (∀ j, 3 ^ j ≤ 4 → WholeAt j n) → 9 ≤ n)) ∧
     (∀ (e : ℝ) (k : ℕ), Read.dot ClosedGroup.colour
         ((ClosedGroup.groupBeat ClosedGroup.colour e ClosedGroup.third)^[k] ClosedGroup.colour) = 1) ∧
-    -- 6. the carrier
+    -- 6. the carrier: never faster than light; light alone massless; mass where the thirds hold
     (∀ k₁ k₂ k₃ : ℝ, (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2 ≠ 1 →
       Tower.speedSquared k₁ k₂ k₃ ≤ 1) ∧
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ k : Axis → ℝ,
+      (CompoundKeep.Kb lam k = 0 ↔ ∀ a, Real.cos (k a) = 1) ∧
+      (CompoundKeep.Kb lam k ≠ 0 ↔ Phi k ≠ 0)) ∧
     -- 7. matter: the sixteen, three copies, rank one
     Fintype.card {w : Word // Allowed w} = 16 ∧
     (∀ (Γ : ℂ), Γ ≠ 0 → ∀ l : ℕ, (Locks.rate Γ l).rank = 1) ∧
@@ -677,6 +779,7 @@ theorem end_to_end_forced :
     fun m j hj => whole_below m j hj, own_frames_three, bit_whole_at_nine,
     fun e k => (ladder_whole_on_colour e 0 0 0 0 1 one_pos).1 k,
     Tower.never_faster_than_one,
+    fun lam hl0 hl1 k => ⟨(link_carrier_mass lam hl0 hl1 k).2.1, (link_carrier_mass lam hl0 hl1 k).2.2.1⟩,
     Tower.sixteen, (link_matter.2.2.2.2.2.2.2.2.2.1),
     Whole.weak_angle,
     link_drive.1⟩

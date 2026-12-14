@@ -1071,3 +1071,40 @@ pub fn half_gap4(w: &M4) -> f64 {
         p.min(PI - p)
     }).fold(f64::INFINITY, f64::min)
 }
+
+// ---- the read after every hop (ReadLeak.beat_leak: fifteen reads a beat) -----------------------------------------------------
+
+/// One time slot `j` (0 acts first) of the per-hop carrier: `mix(m_j) diag(X_thing, X_mirror)`, the read after the hop,
+/// `m_j = lambda (1 - cos (2 al k_a)) / 3`, the hop's share of the beat's leak `G / 3` (`ReadLeak.colour_leak`).
+/// `SameSlot`: the mirror's hop is the thing hop's adjoint; `Reversed`: HAND-5's `U^dagger` hop by hop (slot `j` holds
+/// the adjoint of the thing's hop at time `14 - j`).
+pub fn per_hop_slot(lam: f64, mk: MirrorKind, j: usize, k: [f64; 3]) -> M4 {
+    let list = beat_list();
+    let th = list[14 - j];
+    let mi = match mk {
+        MirrorKind::SameSlot => list[14 - j],
+        MirrorKind::Reversed => list[j],
+    };
+    let x = walk_matrix(&[th], k);
+    let y = walk_matrix(&[mi], k).adj();
+    let mj = lam / 3.0 * (1.0 - (2.0 * th.alpha * k[th.axis]).cos());
+    crate::hand5::mix(mj).mul(&emb2(&x, &y))
+}
+
+/// The per-hop carrier, matrix order slot 14 leftmost.
+pub fn per_hop_w(lam: f64, mk: MirrorKind, k: [f64; 3]) -> M4 {
+    let mut w = M4::id();
+    for j in (0..15).rev() {
+        w = w.mul(&per_hop_slot(lam, mk, j, k));
+    }
+    w
+}
+
+/// The product of the first `n` time slots (the conjugator of the turn: `n = 5`, the first frame).
+pub fn per_hop_first(lam: f64, mk: MirrorKind, n: usize, k: [f64; 3]) -> M4 {
+    let mut w = M4::id();
+    for j in (0..n).rev() {
+        w = w.mul(&per_hop_slot(lam, mk, j, k));
+    }
+    w
+}

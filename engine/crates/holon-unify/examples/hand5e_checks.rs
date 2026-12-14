@@ -3,7 +3,7 @@
 //! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
-use holon_unify::hand5e::{half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::hand5e::{per_hop_first, per_hop_w, half_gap4, one_sided_slot, one_sided_w, MirrorKind, per_frame_factor, per_frame_w, beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
 use holon_unify::lorentz::{C, M2};
 use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
@@ -657,6 +657,84 @@ fn onesided() {
     }
 }
 
+/// The lead's check: the read after every hop (fifteen a beat, each hop's share of G / 3), mirrors (a) and (b): the turn,
+/// the massless points off the origin (36 nodes, corners, body diagonals, a zone scan with descent), the smallest gap.
+fn perhop() {
+    use std::f64::consts::PI;
+    let pts = read_pts("points_gw8.txt");
+    let r2 = {
+        let mut r = M2::id().sc(C::new(0.5, 0.0));
+        for a in 0..3 {
+            r = r.add(M2::sigma(a).sc(C::new(0.0, -0.5)));
+        }
+        r
+    };
+    let mut r4 = M4::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r4.m[i][j] = r2.m[i][j];
+            r4.m[2 + i][2 + j] = r2.m[i][j];
+        }
+    }
+    let t = |k: [f64; 3]| [k[1], k[2], k[0]];
+    let ph = |m: &M4| { let mut x: Vec<f64> = holon_unify::hand5::bands4(m).lam.iter().map(|l| l.im.atan2(l.re)).collect(); x.sort_by(|p, q| p.partial_cmp(q).unwrap()); x };
+    for mk in [MirrorKind::SameSlot, MirrorKind::Reversed] {
+        println!("== per-hop read, mirror {:?}", mk);
+        for lam in [0.5, 0.83] {
+            let (mut a, mut c) = (0.0f64, 0.0f64);
+            for v in pts.iter().take(300) {
+                let k = [v[0], v[1], v[2]];
+                let w = per_hop_w(lam, mk, k);
+                let lhs = r4.mul(&per_hop_w(lam, mk, t(k))).mul(&r4.adj());
+                let p = per_hop_first(lam, mk, 5, k);
+                a = a.max(lhs.sub(&p.mul(&w).mul(&p.adj())).maxnorm());
+                let (p1, p2) = (ph(&lhs), ph(&w));
+                c = c.max((0..4).map(|i| (p1[i] - p2[i]).abs()).fold(0.0, f64::max));
+            }
+            println!("  turn, lambda = {}: R W(Tk) R+ = P W P^-1 (P the first frame's five slots) worst {:.3e}; eigenphases alone worst {:.3e} (300 points)", lam, a, c);
+        }
+        let nodes = holon_unify::hand5::nodes();
+        for lam in [0.25, 0.5, 0.83, 0.95] {
+            let hg = |k: [f64; 3]| half_gap4(&per_hop_w(lam, mk, k));
+            let mut worst_node = (f64::INFINITY, [0.0; 3]);
+            for (k, _) in nodes.iter().skip(1) {
+                let g = hg(*k);
+                if g < worst_node.0 { worst_node = (g, *k); }
+            }
+            let gc = hg([PI / 2.0, PI / 2.0, PI / 2.0]);
+            let mut best = (f64::INFINITY, [0.0; 3]);
+            let mut consider = |k: [f64; 3], best: &mut (f64, [f64; 3])| {
+                if (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]).sqrt() < 0.15 { return; }
+                let h = hg(k);
+                if h < best.0 { *best = (h, k); }
+            };
+            let mut diag = (f64::INFINITY, [0.0; 3]);
+            for sx in [1.0, -1.0] { for sy in [1.0, -1.0] { for sz in [1.0, -1.0] {
+                for i in 1..=600 { let tt = PI * i as f64 / 600.0; consider([sx * tt, sy * tt, sz * tt], &mut diag); }
+            }}}
+            let mut g = Lcg(0x7e57_0002 ^ lam.to_bits());
+            for _ in 0..6000 { let k = [g.s(PI), g.s(PI), g.s(PI)]; consider(k, &mut best); }
+            if diag.0 < best.0 { best = diag; }
+            // descent from the best five starts of a second pass is costly; descend from the best point
+            let mut k = best.1;
+            let mut h = best.0;
+            let mut step = 0.05;
+            for _ in 0..4000 {
+                let mut improved = false;
+                for a in 0..3 { for sg in [1.0, -1.0] {
+                    let mut kk = k; kk[a] += sg * step;
+                    if (kk[0] * kk[0] + kk[1] * kk[1] + kk[2] * kk[2]).sqrt() < 0.15 { continue; }
+                    let hh = hg(kk);
+                    if hh < h { h = hh; k = kk; improved = true; }
+                }}
+                if !improved { step *= 0.5; if step < 1e-9 { break; } }
+            }
+            println!("  lambda = {:.2}: corner (pi/2)^3 half-gap {:.4e}; smallest at the 35 nodes {:.4e} at ({:+.3},{:+.3},{:+.3}); body diagonals {:.4e}; smallest off the origin (|k| > 0.15, diagonals + 6000 + descent) {:.4e} at ({:+.4},{:+.4},{:+.4})",
+                lam, gc, worst_node.0, worst_node.1[0], worst_node.1[1], worst_node.1[2], diag.0, h, k[0], k[1], k[2]);
+        }
+    }
+}
+
 fn main() {
     let what = std::env::args().nth(1).unwrap_or_else(|| "all".into());
     let mut ok = true;
@@ -674,6 +752,9 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "perhop" {
+        perhop();
     }
     if what == "onesided" {
         onesided();

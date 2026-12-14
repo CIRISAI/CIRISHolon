@@ -82,11 +82,18 @@ fn bisect(s: &Setup, t: f64, lo: Eval, hi: Eval, halvings: usize) -> Result<Bise
     Ok(Bisect { pts, root })
 }
 
+/// Amendment 1: a fall in `1/alpha` above twice the derived solve tolerance between points sorted by `x`.
+const MONO_TOL: f64 = 2.2e-9;
+
 fn monotone(pts: &[(f64, f64)]) -> bool {
     let mut v = pts.to_vec();
     v.sort_by(|p, q| p.0.partial_cmp(&q.0).unwrap());
-    v.dedup_by(|p, q| p.0 == q.0);
-    v.windows(2).all(|w| w[1].1 > w[0].1)
+    v.windows(2).all(|w| w[0].1 - w[1].1 <= MONO_TOL)
+}
+
+/// Amendment 1: G-ERR's precondition, read before a survivor's solve.
+fn precondition(r: &Record, s: &Setup) -> bool {
+    r.t_susy.is_finite() && r.t_susy > 0.0 && s.cfg.m_susy.is_finite() && s.cfg.m_susy > 0.0
 }
 
 /// The outcome of line WALL for one survivor at one target.
@@ -254,9 +261,11 @@ fn gates(plant: Plant) -> bool {
     // G-ERR on the median's wall line at 8 pi (and the plant's m_S = -1)
     let mut s_err = setup_for(&sv[med]);
     if plant == Plant::Err { s_err.cfg.m_susy = -1.0; }
+    let pre = precondition(&sv[med], &s_err);
     let w = wall_line(&s_err, 8.0 * PI, 1.2765, HALVINGS);
-    let ok = !matches!(w, Wall::Fault(_));
-    println!("G-ERR: the median's wall line, every Err inside the table: {:?}: {}", branch_wall(&w), if ok { "green" } else { "RED" });
+    let ok = pre && !matches!(w, Wall::Fault(_));
+    println!("G-ERR: precondition (T_SUSY and m_S finite and positive): {}; the median's wall line, every Err inside the table: {:?}: {}",
+        if pre { "met" } else { "FAILED" }, branch_wall(&w), if ok { "green" } else { "RED" });
     if let Wall::Fault(m) = &w { println!("  the Err outside the table: {m}"); }
     green &= ok;
 
@@ -278,6 +287,7 @@ struct Line {
 
 fn line_for(r: &Record, with_wall: bool) -> Line {
     let s = setup_for(r);
+    assert!(precondition(r, &s), "G-ERR precondition failed: T_SUSY or m_S not finite and positive");
     let c1 = c1_work(r);
     let (c1_x, c1_inv, c1_refusal) = match &c1.tower {
         Ok(t) => (Some(t.x), Some(t.unif.inv_g), None),

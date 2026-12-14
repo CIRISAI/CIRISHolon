@@ -115,6 +115,18 @@ is owed before the read (sets its cap).
 - Owed on the card, in the lead's order: G-DWg's device part with the digest and plants P-DWg, P-DWr; the layout's
   device certificate and rate; the I0 cost line; the light-side integral gates and G-W6 part (b); the read.
 
+### Device steps between the electron's slices (2026-12-13 night)
+
+- Layout first form certified on the device (`GATE_HAND5_GPU_reg1.txt`): 3.25 to 3.95M scalar, 1.69 to 1.86M link.
+- G-DWg PASS under amendment 5 on both servers; P-DWg and P-DWr caught (`G_DWg_gate_amend5.txt`).
+- I0 cost law (`COST_I0.txt`): exponent 0.5; an I0 at 2.5e-11 is about 2.4e10 points, 10,000 card-s.
+- G-W9's line: 7.8e-17 against 1e-12 (`light_gates.tsv`). P-W8 held for the lead (1e-13 with a nonzero integrand
+  is about 3.6e11 points; proposed at 1e-6 by amendment).
+- Running: `SLICE=25 run_lines.sh build/gates_queue.tsv conformance/unify/hand5_runs/light_gates.tsv --rules
+  gpu/build_h5reg/hand5_rules`: PW3_I0, the six PW3 lines, I0_f1..f3 (p0), the twelve GW4 lines. Resumable: rerun the
+  same command; each line resumes from `light_gates.tsv.ckpt/<id>`.
+- Then: gw6b (needs I0_f2_p16 and I0_f3_p16 from the i0 set), then the reader with --gates-only once the read is in.
+
 ### Stops
 
 - 2026-12-13: /home at 34 GB free (the brief's 35 GB line); nothing of this line running. The lead then set the line at

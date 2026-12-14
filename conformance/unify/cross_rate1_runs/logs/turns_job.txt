@@ -1,0 +1,10 @@
+grace-sched: 224035-ec7773 queued: holon:c131 cross-rate1 turns by bisection, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 224035-ec7773 running (cap 2.5 GB, KSM merge on): nice -n 19 node conformance/unify/cross_rate1_runs/tools/turns.mjs /home/emoore/CIRISHolon/.claude/target-xrate/release/examples/br3ref /home/emoore/CIRISHolon/.claude/data-xrate/turnwork conformance/
+turns: box 15, j 0: eps 5.986401255e-4, chi 7.242589150904e-3 against 7.242589150579e-3, 30 steps
+turns: box 15, j 1: eps 1.196738754e-3, chi 1.447815589065e-2 against 1.447815589207e-2, 26 steps
+turns: box 15, j 2: eps 2.389136025e-3, chi 2.890004842616e-2 against 2.890004842457e-2, 33 steps
+turns: box 27, j 0: eps 6.980998830e-4, chi 7.242589150439e-3 against 7.242589150579e-3, 28 steps
+turns: box 27, j 1: eps 1.395645313e-3, chi 1.447815589173e-2 against 1.447815589207e-2, 32 steps
+turns: box 27, j 2: eps 2.786840497e-3, chi 2.890004842658e-2 against 2.890004842457e-2, 31 steps
+DONE turns conformance/unify/cross_rate1_runs/logs/turns.txt
+grace-sched: 224035-ec7773 done: rc 0, 26 s, need 0.01 GB (memory.peak 0.02, estimate 1)

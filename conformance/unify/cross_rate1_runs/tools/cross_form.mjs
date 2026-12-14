@@ -4,7 +4,7 @@
 //   node cross_form.mjs cross <turns.txt> <out dir> [L=<box>] [carrier=1]    one file per box and turn: cross_L<L>_j<j>.txt
 //   node cross_form.mjs var <out file>                                       G-VAR and P-VAR at box 21, turn 1/512, t = 1/2
 // carrier=1: box 27 at RANK-RATIO-1's turns 21 2^j / (1024 x 27) (P-BOX-CARRIER), files cross_L27c_j<j>.txt.
-// A row: `key theta1 theta2 D2 | X1 status t_x Gamma_x | X2 status t_x Gamma_x`, status B (bracketed) or U (not) or N (a name lost).
+// A row: `key theta1 theta2 D2 | X1 status t_x Gamma_x r_o(1/8) r_e(1/8) r_o(7/8) r_e(7/8) | X2 ...`, status B (bracketed) or U (not) or N (a name lost).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { levels, copies, mirrorModes, namedRate } from '../../six_spin/form_core.mjs';
@@ -13,12 +13,15 @@ const Gb = (t, L) => { const c = 1 - Math.sqrt(1 - t); return -Math.log((1 - 3 *
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length; return m === 0 ? NaN : m % 2 ? s[(m - 1) / 2] : 0.5 * (s[m / 2 - 1] + s[m / 2]); };
 const LINES = [['X1', 'p1o', 'p2e'], ['X2', 'p2o', 'p2e']];
 const crossAt = (L, key, eps, m, odd, even) => {
-  const f = (t) => { const lv = levels(L, TOK, key, eps, eps, t); const a = namedRate(lv, odd, m), b = namedRate(lv, even, m); return a === null || b === null ? null : a - b; };
-  let lo = TLO, hi = THI, flo = f(lo), fhi = f(hi);
-  if (flo === null || fhi === null) return ['N', NaN, NaN];
-  if (Math.sign(flo) === Math.sign(fhi)) return ['U', NaN, NaN];
-  for (let i = 0; i < 80 && hi - lo > 1e-9 * lo; i++) { const mid = 0.5 * (lo + hi), fm = f(mid); if (fm === null) return ['N', NaN, NaN]; if (Math.sign(fm) === Math.sign(flo)) { lo = mid; flo = fm; } else { hi = mid; } }
-  const t = 0.5 * (lo + hi); return ['B', t, Gb(t, L)];
+  // returns [status, t_x, Gamma_x, r_odd(1/8), r_even(1/8), r_odd(7/8), r_even(7/8)] (the end rates for P-BRACKET)
+  const rr = (t) => { const lv = levels(L, TOK, key, eps, eps, t); return [namedRate(lv, odd, m), namedRate(lv, even, m)]; };
+  const f = (t) => { const [a, b] = rr(t); return a === null || b === null ? null : a - b; };
+  const [olo, elo] = rr(TLO), [ohi, ehi] = rr(THI); const ends = [olo, elo, ohi, ehi].map((x) => (x === null ? NaN : x));
+  if (olo === null || elo === null || ohi === null || ehi === null) return ['N', NaN, NaN, ...ends];
+  let lo = TLO, hi = THI, flo = olo - elo; const fhi = ohi - ehi;
+  if (Math.sign(flo) === Math.sign(fhi)) return ['U', NaN, NaN, ...ends];
+  for (let i = 0; i < 80 && hi - lo > 1e-9 * lo; i++) { const mid = 0.5 * (lo + hi), fm = f(mid); if (fm === null) return ['N', NaN, NaN, ...ends]; if (Math.sign(fm) === Math.sign(flo)) { lo = mid; flo = fm; } else { hi = mid; } }
+  const tx = 0.5 * (lo + hi); return ['B', tx, Gb(tx, L), ...ends];
 };
 if (!isMainThread) {
   const { L, eps, m, keys } = workerData; const out = [];

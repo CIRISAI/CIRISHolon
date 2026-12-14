@@ -271,3 +271,19 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `FRAME.md` | the frame in plain words with the ladder's opening on clouds, strips of cells, balls and sticks | `FRAME.md`, written on 2026-12-14 with the opening on the mesh: space stacked in three directions, a thing moving one cell in each, the read turning part of it around (shown in white), and matter's front at one cell a frame while most of it falls behind |
+
+## 2026-12-14d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the ripples' write owed with their size | `STEELMAN.md`: the early-universe row and the paragraph under the score, the write in thirds derived |
+| `CLAUDE.md` | the stance with the ripples' write not stated | `CLAUDE.md`: the maximal, "In part" |
+| `PRIOR_ART.md` | the prior art before C64 | `PRIOR_ART.md`: C64, the write in thirds |
+
+## 2026-12-14e
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the carrier's mass taken at first order | `STEELMAN.md`: the top-speed row and the owed edge "the hand", the compounded leak derived |
+| `CLAUDE.md` | the stance with the term for one speed owed whole | `CLAUDE.md`: the maximal, "In part" |
+| `PRIOR_ART.md` | the prior art before C65 | `PRIOR_ART.md`: C65, the compounded leak |

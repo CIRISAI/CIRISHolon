@@ -377,8 +377,10 @@ ruling carries it as HAND-6's numeric gate (`NODE_VERTEX.md`).
 
 The zero-momentum route needs it in one form. Its denominators at `q = 0` are `1 / (2 i sin Φ)`, and the band
 projector's is `1 / sin Φ`, so the read rests on `sin Φ` bounded below at every point it evaluates and on `S` finite at
-each gapped node. Both are numeric: the four-band gap at every point of the grid and the balls at least `0.99` of the
-band structure's minimum (`0.11104` at `λ = 1`); and at each of the 35 nodes off the origin the mean of `ρ^3 S` on
+each gapped node. Both are numeric: the four-band gap at least `0.99` of the band structure's minimum (`0.11104` at
+`λ = 1`) at every point of the grid and the balls with `|k|_T >= r_c = max (0.1, 2 g / 3)`, off the origin's own cone,
+whose half-gap is `3 |k|` a beat to `4e-4` out to `|k| = 0.27` and which the principal value and the origin's gate hold
+(the origin is massless at every strength: within `0.0366` of it at `λ = 1` the gap is below the bar); and at each of the 35 nodes off the origin the mean of `ρ^3 S` on
 spheres `ρ = 1e-2` and `1e-3` falling by at least 500 (as `ρ^3`, by 1000, for a bounded `S`; a massless cone's mean is
 constant in `ρ`, the node's weight). The stake carries them as gate G-Z8, its plant read at `λ = 0`, where every node is
 massless and the means are the node table's.

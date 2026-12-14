@@ -37,6 +37,7 @@ PROVED.
 WHAT IS LEFT FOR THE FULL CARRIER. That the carrier's light response near a node has this form, its denominators the
 4 by 4 carrier's eigenphase differences: their lower bound by the half-gap is the 4 by 4 gap, carried as HAND-6's
 numeric gate, with the Lean statement owed to Mathlib's spectral theory for normal matrices (`NODE_GAP.md`).
+Paid by NORMAL-GAP (`NormalGap.lean`, `node_gap_4x4`, #424).
 -/
 import Mathlib
 import CIRISHolon.GappedNoLog

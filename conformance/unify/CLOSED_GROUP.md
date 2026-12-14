@@ -2,7 +2,8 @@
 
 witness: `ClosedGroup.group_kept_iff` (`lean/CIRISHolon/ClosedGroup.lean`: 52 theorems, and
 `lean/CIRISHolon/ClosedGroupTurned.lean`: 31 theorems, and `lean/CIRISHolon/ClosedGroupBeat.lean`: 23 theorems, and
-`lean/CIRISHolon/ClosedGroupHand.lean`: 14 theorems; zero errors, no `sorry`; twenty planted false statements refused). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
+`lean/CIRISHolon/ClosedGroupHand.lean`: 14 theorems, and `lean/CIRISHolon/ClosedGroupLead.lean`: 28 theorems; zero
+errors, no `sorry`; twenty-three planted false statements refused). Spine: `Contact.kept_iff` and `Contact.pair_kept_iff` (one
 beat on one thing and on the two a contact makes), `ThirdShare.thirds_make_whole` and `ThirdShare.copy_holds_third`
 (the three copies' rates), `StraightLine.cellWidth` and `cell_holds` (step 11's cell), `Tower.sixteen`,
 `Tower.one_cell_per_frame`, `Tower.never_faster_than_one`, `Tower.top_speed_exactly_when` (floors 1 and 4),
@@ -20,7 +21,8 @@ meeting is the pump; two kept quarter turns bring the thing back along colour; f
 back; the meeting keeps only `c` along `n`; the lone thing's take is at most `G / 6`; the kept group's leading rate is a
 third; the kept group holds a third at `kappa = pi/3`; the branch weights add to two; the lone thing loses more than
 the kept group; the kept beat is the drive at three; across its line the kept beat keeps the length; on the line the
-thing holds a third; a branch's setting is three). M-PARITY-PROTECT: "parity" names the one
+thing holds a third; a branch's setting is three; across its line the leading rate is the lone thing's `2/3`; the
+bare beat's leading return is `1 - 12 |k|^2`; the cross term's coefficient is `6`). M-PARITY-PROTECT: "parity" names the one
 parity rule on the five-bit word, quoted from the survey, and nothing here is protected by a parity. M-BARE-CHARGE:
 "singlet" names the colour singlet in the prior art, and no charge is read. M-COND-PROBE: "inside" names a number
 lying in an interval, and nothing is conditioned on a probe. M-HOMOG: "local" names a meeting acting on a thing and its partner
@@ -225,6 +227,27 @@ Part 9, the kept beat against the turn `ForcedThree` names (`ClosedGroupHand.lea
 38. **`H_line` replaces `H_pump` for a closed group.** `H_line`: each kept partner lies on its line. Under it the
     group's beat leaks nothing at any mode (`one_function_on_line`).
 
+Part 10, the leading coefficient off the axes (`ClosedGroupLead.lean`).
+
+39. **The bare beat as one unit quaternion.** The hop by `theta` about `e_a` is conjugation by
+    `cos (theta/2) + sin (theta/2) e_a` (`pure`, `conj_rot_half`, `conj_rot`); the bare beat is conjugation by the
+    product `Q` of its fifteen (`qB`, `bareBeat_quat`), `|Q| = 1` (`qB_normSq`), and its colour return is
+    `1 - 2 |Q_vec|^2 + (2/3)(Q_1 + Q_2 + Q_3)^2` (`colour_of_quat`).
+40. **Second order with a bound on the rest.** A product of `1 + u_t` is `1 + sum u_t` plus a rest no longer than
+    `prod (1 + |u_t|) - 1 - sum |u_t|` (`PL`, `qB_eq_PL`, `norm_PL_sub_one`, `norm_PL_second`), which is at most
+    `(sum |u_t|)^2` when the sum is at most one (`sum_le_sum'`, `prod_le_exp`, `rest_le_sq`). Each `|u_t|` is at most
+    its half angle, and the beat's half angles add to `3 s`, `s = |k_1| + |k_2| + |k_3|` (`norm_rot_sub_one`,
+    `sum_half_angles`, `sum_norm_le`). So each component of `Q_vec` is `3 k_a` within `11 s^2` for `s <= 1/3`
+    (`abs_im_le_norm`, `sin_near`, `sum_u_im`, `Q_im_near`), and the bare beat's colour return is
+    `1 - 18 |k|^2 + 6 (k_1 + k_2 + k_3)^2` within `750 s^3` (`quad_core`, `abs_add3`, `quad_bound`, `bare_leading`).
+41. **The branch mean.** For partners with `|w_a| <= 1` the kept group's colour part after one beat is
+    `1 - 12 |k|^2 + 12 (w_0 w_1 k_0 k_1 + w_0 w_2 k_0 k_2 + w_1 w_2 k_1 k_2)` within `750 s^3`, at every direction of
+    `k` with `s <= 1/3` (`weight_nonneg`, `mean_lead`, `kept_leading`). For partners across their lines it is
+    `1 - 12 |k|^2` within `750 s^3` (`kept_leading_across`); with `G = 4 |k|^2` within `(25/24) s^4` (`G_near`) it is
+    `1 - 3 G` within `752 s^3` (`kept_leading_across_G`): the leading rate `x = 3` at every direction, the hand value
+    of part 9 proved. With every partner on its line (`w = epsilon`) the formula is the bare beat's,
+    `1 - 18 |k|^2 + 6 (sum_a epsilon_a k_a)^2`.
+
 ### The three identifications
 
 | identification | state |
@@ -241,10 +264,9 @@ The three files come in byte-identical from branch `hand1/drive-amend2` (`ReadLa
 
 ### What would settle `H_pump`
 
-Part 9: for a closed group the question is `H_line` (point 38), what holds each kept partner on its line. The leading
-coefficient off the axes for partners across their lines needs the bare beat's fifteen turns expanded to second order
-with a bound on the rest; that expansion is not proved. Worked by hand, it is the branch mean of
-`1 - 18 |k|^2 + 6 (sum_a epsilon_a k_a)^2`, which is `1 - 12 |k|^2 = 1 - 3 G` for partners across their lines.
+Part 9: for a closed group the question is `H_line` (point 38), what holds each kept partner on its line; it goes to
+the research lead as the cascade's gap. Part 10 proves the leading coefficient off the axes (point 41): `x = 3` at
+every direction for partners across their lines.
 
 Part 8 defines the beat with three kept partners and computes it (points 26 to 31). The kept group's colour loss is
 not a contact's: at leading order it is `3 G`, four and a half times the lone thing's `(2/3) G`, and it returns whole
@@ -379,6 +401,9 @@ committed.
 | 18 | with partner `a` across its line the kept beat keeps the length | 1 (`unsolved goals`) |
 | 19 | on the line the thing holds a third of its length after a beat | 1 (`unsolved goals`) |
 | 20 | a branch's whole-hop setting is three | 1 (`unsolved goals`) |
+| 21 | partners across their lines: the leading term is the lone thing's `1 - (2/3) G` | 3 (`linarith failed` twice, `unsolved goals`) |
+| 22 | the bare beat's leading colour return is `1 - 12 abs(k)^2` | 3 (`linarith failed` twice, `unsolved goals`) |
+| 23 | the cross term's coefficient in the branch mean is `6` | 1 (`unsolved goals`) |
 
 ## Prior art
 

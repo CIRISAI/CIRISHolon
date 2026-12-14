@@ -1,17 +1,19 @@
 //! Pin writer for HAND-8's form selector on the electron (`engine/kernel/SPEC_HAND8_MASS.md` section 4, G-M0 (i)): writes
 //! `engine/kernel/pins_h8e.json` from the bit referee `holon_kernel_ref::h5e` in kernel mode, at `f` in `{3, 5}` and `lam`
-//! in `{0, 0.25, 1}`, no plant. Every input and output is written as bits.
+//! in `{0, 0.25, 1}`, no plant (with amendment 1: P-M0 is bit `0x100` of the form word). The mass rows are
+//! `holon_kernel_ref::mass8`, which `h5e` calls for `f != 0`. Every input and output is written as bits.
 //!
 //! - `mass`: 1,000 loop points (`seed = 0x4838_2030`, drawn as `pin_h5e`'s sigma points): `m(p)`, `m(k)`, `m1_a(l, k)`,
 //!   `m1_a(-l, p)`, `m2_a(l, p)` for `a = 0, 1, 2`, `k = p - l`.
 //! - `sigma`: the same 1,000 loop points through `h5e_sigma` (40 words).
 //! - `point`: 256 points inside `F` (L2's `point_points` at level 1, `seed = 0x4838_2028`) and L2's special points
 //!   through `h5e_point` (14 words).
-//! - `refuse`: `h5e_form` at `4`, `-1`, `6` with the running count.
+//! - `refuse`: `h5e_form` at `4`, `-1`, `6`, `0x100`, `0x104` (refused) and `0x103`, `0x105` (accepted) with the running count.
 //! Usage: `pin_h8e [loop_count point_count]`; threads from `H8E_THREADS` (default 1).
 
 use holon_kernel_ref::beat2::{scripts, Beat2, Trig};
 use holon_kernel_ref::h5e::H5e;
+use holon_kernel_ref::mass8::Mass8;
 
 struct G(u64);
 impl G {
@@ -74,15 +76,17 @@ fn main() {
         assert_eq!(h.set_form(f), 1);
         let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
         let nl = [-l[0], -l[1], -l[2]];
-        let mut v = vec![h.mass(p), h.mass(k)];
+        let list: Vec<(usize, f64)> = holon_unify::lorentz3::beat_list().iter().map(|s| (s.axis, s.alpha)).collect();
+        let m8 = Mass8 { form: f, lam, plant_pm0: false, list: &list, sincos: holon_kernel_ref::loop1::sincos };
+        let mut v = vec![m8.m(p), m8.m(k)];
         for a in 0..3 {
-            v.push(h.mass1(a, l, k));
+            v.push(m8.m1(a, l, k));
         }
         for a in 0..3 {
-            v.push(h.mass1(a, nl, p));
+            v.push(m8.m1(a, nl, p));
         }
         for a in 0..3 {
-            v.push(h.mass2(a, l, p));
+            v.push(m8.m2(a, l, p));
         }
         let mv: Vec<String> = v.iter().map(|x| hx(*x)).collect();
         let out = h.sigma(z, p, l).expect("in bounds");
@@ -117,7 +121,7 @@ fn main() {
 
     let mut h = H5e::new(Trig::Kernel);
     let mut rf = Vec::new();
-    for f in [4, -1, 6] {
+    for f in [4, -1, 6, 0x100, 0x104, 0x103, 0x105] {
         let r = h.set_form(f);
         rf.push(format!("[{}, {}, {}]", f, r, h.refusals));
     }

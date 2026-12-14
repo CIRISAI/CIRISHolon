@@ -1,7 +1,7 @@
 // HAND-8's form selector on the electron kernel, G-M0 (i) and P-M0 (SPEC_HAND8_MASS.md section 4): bit for bit against
 // pins_h8e.json (written by holon-kernel-ref examples/pin_h8e.rs, the referee in kernel mode) at f in {3, 5}, lam in
 // {0, 0.25, 1}: the mass functions (h5e_mass, h5e_mass1, h5e_mass2), h5e_sigma and h5e_point, and h5e_form's refusals.
-// P-M0 (plant 0x100) on the lam = 1 rows must convict: at least one differing row in each of mass, sigma and point, each form.
+// P-M0 (bit 0x100 of the form word, SPEC_HAND8_MASS_AMEND1) on the lam = 1 rows must convict: at least one differing row in each of mass, sigma and point, each form.
 // G-M0 (iii), f = 0 against the certified pins, is gate_h5e.mjs on the same kernel.
 // usage: node gate_h8e.mjs [path/to/kernel.wasm] [--pins path] [--max N]
 import { readFileSync } from 'node:fs';
@@ -66,7 +66,7 @@ for (const [name, rows, fn] of [['mass', pins.mass, massRow], ['sigma', pins.sig
       if (bad <= 5) console.log(`  ${name} row ${n} (f=${f} lam=${lam}): first word ${got ? got.findIndex((x, i) => x !== want[i]) : 'rc'}`);
     }
     if (lam === 1) {
-      X.h5e_set(1, 0x100);
+      X.h5e_form(f | 0x100);
       conv[f][0]++;
       if (!same(fn(r), want)) conv[f][1]++;
     }
@@ -75,7 +75,7 @@ for (const [name, rows, fn] of [['mass', pins.mass, massRow], ['sigma', pins.sig
   console.log(`G-M0(i) ${name}: ${n} calls, ${bad} differing: ${bad === 0 ? 'PASS' : 'FAIL'}`);
   for (const f of [3, 5]) {
     const c = conv[f][1] > 0;
-    console.log(`P-M0 ${name} f=${f}: ${conv[f][1]} of ${conv[f][0]} lam = 1 rows differ under 0x100: ${c ? 'CONVICTED' : 'NOT CONVICTED'}`);
+    console.log(`P-M0 ${name} f=${f}: ${conv[f][1]} of ${conv[f][0]} lam = 1 rows differ under form word f | 0x100: ${c ? 'CONVICTED' : 'NOT CONVICTED'}`);
     if (!c) ok = false;
   }
   if (bad) ok = false;

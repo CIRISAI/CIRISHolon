@@ -32,6 +32,7 @@ pub mod loop1;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
 pub mod hand5;
+pub mod mass8;
 // HAND-5 electron (kernel/SPEC_HAND5_ELECTRON.md) uses L2's point set and trig, L1's sincos and HAND-5's 4 by 4 algebra.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod h5e;

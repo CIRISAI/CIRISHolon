@@ -5,7 +5,7 @@
 ;; $b2_gw, the header at $H2) for the direction sum. No fused multiply-add, no SIMD, no bulk memory, no imports.
 
 ;; ---- header and outputs
-(global $EH    i32 (i32.const 0x1F50000)) ;; plants i32 +0, refusals i32 +4, lam f64 +8, last_rc i32 +16, form i32 +20 (SPEC_HAND8_MASS)
+(global $EH    i32 (i32.const 0x1F50000)) ;; plants i32 +0, refusals i32 +4, lam f64 +8, last_rc i32 +16, form word i32 +20 (SPEC_HAND8_MASS and its amendment 1: the form is word & 0xff, P-M0 is bit 0x100)
 (global $E_FM  i32 (i32.const 0x1F50440)) ;; after SIGOUT, private to the instance on the device: the forms' vectors: PL 0x00, PQ 0x20, NQS 0x40, QS 0x60; the exports' P 0x80, Q 0xA0
 (global $EOUT  i32 (i32.const 0x1F50100)) ;; 16 f64
 (global $EPART i32 (i32.const 0x1F50200)) ;; 24 f64
@@ -369,7 +369,7 @@
   (f64.mul (call $e_mlam) (local.get $acc)))
 
 ;; ---- SPEC_HAND8_MASS: the form selector (0 F0, 3 F3, 5 F5) on m, m1_a, m2_a; strength times the form
-(func $e_form (result i32) (i32.load offset=20 (global.get $EH)))
+(func $e_form (result i32) (i32.and (i32.load offset=20 (global.get $EH)) (i32.const 0xff)))
 (func $e_lamv (result f64) (f64.load offset=8 (global.get $EH)))
 (func $e_m (param $p i32) (result f64)
   (if (result f64) (i32.eq (call $e_form) (i32.const 3))
@@ -389,9 +389,9 @@
     (else (if (result f64) (i32.eq (call $e_form) (i32.const 5))
       (then (f64.mul (call $e_lamv) (call $e_f52 (local.get $a) (local.get $l) (local.get $p))))
       (else (call $e_m2_0 (local.get $a) (local.get $p)))))))
-;; l1_sincos (tw * x) with P-M0 (0x100): the argument times (1 + 1e-6)
+;; l1_sincos (tw * x) with P-M0 (bit 0x100 of the form word): the argument times (1 + 1e-6)
 (func $e_fsc (param $x f64) (result f64 f64)
-  (call $l1_sincos (select (f64.mul (local.get $x) (f64.add (f64.const 1.0) (f64.const 1e-6))) (local.get $x) (call $e_has (i32.const 0x100)))))
+  (call $l1_sincos (select (f64.mul (local.get $x) (f64.add (f64.const 1.0) (f64.const 1e-6))) (local.get $x) (i32.ne (i32.and (i32.load offset=20 (global.get $EH)) (i32.const 0x100)) (i32.const 0)))))
 (func $e_atl (param $z f64) (result f64)
   (local $y f64) (local $acc f64) (local $i i32)
   (local.set $y (f64.mul (local.get $z) (local.get $z)))
@@ -423,21 +423,26 @@
       (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $u)) (f64.div (f64.const -1.0) (f64.const 3.0))))
       (f64.add (f64.mul (local.get $acc) (local.get $u)) (f64.div (f64.const 1.0) (f64.const 2.0))))
     (else (f64.div (f64.sub (f64.const 1.0) (call $e_psi1 (local.get $u))) (local.get $u)))))
+;; ph1, ph2: Horner from the top term (holon_kernel_ref::mass8)
 (func $e_ph1 (param $z f64) (param $ez f64) (result f64)
-  (local $z2 f64)
-  (local.set $z2 (f64.mul (local.get $z) (local.get $z)))
+  (local $acc f64)
   (if (result f64) (f64.lt (f64.abs (local.get $z)) (f64.const 1e-3))
-    (then (f64.add (f64.add (f64.add (f64.add (f64.const 1.0) (f64.div (local.get $z) (f64.const 2.0)))
-      (f64.div (local.get $z2) (f64.const 6.0))) (f64.div (f64.mul (local.get $z2) (local.get $z)) (f64.const 24.0)))
-      (f64.div (f64.mul (local.get $z2) (local.get $z2)) (f64.const 120.0))))
+    (then
+      (local.set $acc (f64.div (f64.const 1.0) (f64.const 120.0)))
+      (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 24.0))))
+      (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 6.0))))
+      (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 2.0))))
+      (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.const 1.0)))
     (else (f64.div (f64.sub (local.get $ez) (f64.const 1.0)) (local.get $z)))))
 (func $e_ph2 (param $z f64) (param $ez f64) (result f64)
-  (local $z2 f64)
-  (local.set $z2 (f64.mul (local.get $z) (local.get $z)))
+  (local $acc f64)
   (if (result f64) (f64.lt (f64.abs (local.get $z)) (f64.const 1e-2))
-    (then (f64.add (f64.add (f64.add (f64.add (f64.const 0.5) (f64.div (local.get $z) (f64.const 6.0)))
-      (f64.div (local.get $z2) (f64.const 24.0))) (f64.div (f64.mul (local.get $z2) (local.get $z)) (f64.const 120.0)))
-      (f64.div (f64.mul (local.get $z2) (local.get $z2)) (f64.const 720.0))))
+    (then
+      (local.set $acc (f64.div (f64.const 1.0) (f64.const 720.0)))
+      (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 120.0))))
+      (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 24.0))))
+      (local.set $acc (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 6.0))))
+      (f64.add (f64.mul (local.get $acc) (local.get $z)) (f64.div (f64.const 1.0) (f64.const 2.0))))
     (else (f64.div (f64.sub (f64.sub (local.get $ez) (f64.const 1.0)) (local.get $z)) (f64.mul (local.get $z) (local.get $z))))))
 ;; r_t(p) = (2 + cos (tw p_a)) / 3
 (func $e_keep (param $t i32) (param $p i32) (result f64)
@@ -1486,7 +1491,8 @@
     (br_if $l (i32.lt_u (local.get $i) (i32.const 0x400)))))
 ;; SPEC_HAND8_MASS: the form and the mass functions for G-M0
 (func (export "h5e_form") (param $f i32) (result i32)
-  (if (i32.eqz (i32.or (i32.or (i32.eqz (local.get $f)) (i32.eq (local.get $f) (i32.const 3))) (i32.eq (local.get $f) (i32.const 5))))
+  (if (i32.eqz (i32.or (i32.or (i32.or (i32.eqz (local.get $f)) (i32.eq (local.get $f) (i32.const 3))) (i32.eq (local.get $f) (i32.const 5)))
+                       (i32.or (i32.eq (local.get $f) (i32.const 0x103)) (i32.eq (local.get $f) (i32.const 0x105)))))
     (then (call $e_refuse) (return (i32.const 0))))
   (i32.store offset=20 (global.get $EH) (local.get $f))
   (i32.const 1))
@@ -1504,7 +1510,7 @@
 (func (export "h5e_refusals") (result i32) (i32.load offset=4 (global.get $EH)))
 (func (export "h5e_set") (param $lam f64) (param $plants i32) (result i32)
   (if (i32.or (i32.eqz (i32.and (f64.ge (local.get $lam) (f64.const 0.0)) (f64.le (local.get $lam) (f64.const 4.0))))
-              (i32.ne (i32.and (local.get $plants) (i32.const 0xfffffe00)) (i32.const 0)))
+              (i32.ne (i32.and (local.get $plants) (i32.const 0xffffff00)) (i32.const 0)))
     (then (call $e_refuse) (return (i32.const 0))))
   (f64.store offset=8 (global.get $EH) (local.get $lam))
   (i32.store (global.get $EH) (local.get $plants))

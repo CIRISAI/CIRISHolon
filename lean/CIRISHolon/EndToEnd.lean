@@ -5,9 +5,9 @@ THE MODEL. The walk of `StraightLine`: space is cells (counted in half-cells), t
 a frame is five sub-steps on the axes `a b c b a`, and a beat is three frames with the axes
 turned one place. A read is `Read.read n e v = e v + (1 - e) (n . v) n`, done at one site.
 
-THE KEYSTONE. The third is one over the order of the axis turn. Step 2 turns the three axes one
-place a frame and comes back after three. That one turn of order three gives the third in four
-places, each proved here from the file that states it:
+THE KEYSTONE (`keystone`). The third is one over the order of the axis turn. Step 2 turns the three
+axes one place a frame and comes back after three. That one turn of order three gives the third in
+four places, each proved here from the file that states it, and the later links cite `keystone`:
 
   * in time: a frame is a third of a beat (`frame_third_of_beat`), and the three colours, the
     orbit of a wave under the turn, read together after one frame hold a third of the beat
@@ -22,11 +22,13 @@ places, each proved here from the file that states it:
     square (`copy_weight_is_colour_square`);
   * on the ladder: a frame spans three cells (`ForcedThree.frame_spans_three_cells`), so one scale
     is three of the one below, and the beat's three frames are that same three
-    (`beat_three_is_ladder_three`).
+    (`beat_three_is_ladder_three`);
+  * on the carrier: the beat's whole turn (`Phi_sigma`) and the carrier's mass
+    (`CompoundKeep.Kb_turn`) are the same on the turned axes.
 
 The third in time and the third in space are different objects: one is a share of a turn summed
 over an orbit, the other a squared component of a fixed vector. What is one is their source, the
-order-three turn, and `the_third` states the four with the denominator written as that order,
+order-three turn, and `keystone` states them with the denominator written as that order,
 `Fintype.card (Fin 3)`.
 
 THE CHAIN, in order.
@@ -37,12 +39,14 @@ THE CHAIN, in order.
                   `beat_writes_whole`, `write_rule_at_corners`.
   3. space        `turn_fixed_unit_third`, `turn_fixed_unit_is_colour`, `colour_third_from_turn`,
                   `leak_is_colour_third`, `kept_is_colour_third`, `copies_read_on_colour_axis`,
-                  `copy_weight_is_colour_square`, `the_third`.
+                  `copy_weight_is_colour_square`, `keystone`.
   4. the whole    one predicate, `ForceWhole.MakesWhole`: `whole_colours`, `whole_written`,
                   `whole_colour_axis`, `whole_class_vector`, `whole_sixteen_light`.
   5. the ladder   `ladder_ratio`, `tierBeat_eq`, `beat_three_is_ladder_three`, `whole_below`,
-                  `whole_first_at`, `own_frames_three`, `ladder_flat`, `held_scales`,
-                  `bit_whole_at_nine`, `colour_off_z`, `ladder_whole_on_colour`, `tierBeat_is_beatEnd`,
+                  `whole_first_at`, `own_frames_three`, `ladder_flat` (the beat's ladder: three own
+                  frames at every tier); `tilt_write_frame` (the tilt's ladder: with the holder's span,
+                  the bit whole at frame 9 at every scale it spans, the same for every tilt tier);
+                  `colour_off_z`, `ladder_whole_on_colour`, `tierBeat_is_beatEnd`,
                   `write_thirds_are_step_three`, `frame_nine_and_shift`.
   6. the carrier  `link_carrier`: one cell a frame, never faster than light, and a state the read
                   keeps walks the bare walk. `Phi_eq_G`, `massive_iff_turns`: the carrier's mass
@@ -54,8 +58,9 @@ THE CHAIN, in order.
   8. couplings    `colour_coupling_third`, `force_coupling`, `light_coupling`, `dark_is_light_inverse`,
                   `link_whole_counts`.
   9. the drive    `link_drive`.
- 10. the end      `end_to_end_forced` (no argument) and `end_to_end` (the ruled principle, the debts
-                  and the measured number).
+ 10. the end      `end_to_end_forced` (no argument), `end_to_end_ruled (r : Ruled)` (the ruled
+                  principles only), and `end_to_end (r) (o) (m)` (with the debts and the measured
+                  number).
 
 THE FAIR TABLE, one line a row (`STEELMAN.md`).
 
@@ -63,7 +68,7 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   --------------------------|------------------------------------------------|-----------------------------
   one top speed             | `link_ground` (Step1), `link_carrier`,         | `Owed.electron_kept` (44)
                             | `link_carrier_mass`, `light_massless`          | the size 0.0205 (44, 133)
-  three directions alike    | `link_ground` (Step2), `the_third`             | none
+  three directions alike    | `link_ground` (Step2), `keystone`               | none
   gauge group               | none in Lean: GROUP-1's search, 4 of 132       | none
   one generation's          | `link_matter` (`Forced.reading_forced_sm`,     | none
     hypercharges            | the sixteen)                                   |
@@ -91,7 +96,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
 DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
 
   * `RipplesGroup.group_gives_whole`'s `hn : dot n n = 1` and `hoff : ¬ (n 0 = 0 ∧ n 1 = 0)`, at the
-    colour axis, by `ClosedGroup.colour_unit` and `colour_off_z` (link 3 into link 5).
+    colour axis, by `keystone` (its fixed unit axis) and `colour_off_z` (from `keystone`), link 3
+    into link 5. These two are the keystone's discharges.
   * `StraightLine.step3_thirds`'s `Phi k ≠ 0`, at every corner but the origin, by
     `Forced.corner_turns` (link 2).
   * `Forced.squared_charge_group_read`'s `Phi k ≠ 0` likewise (`whole_sixteen_light_at_corners`).
@@ -101,9 +107,12 @@ DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
     by `cell_from_one_word` (`frame_nine_and_shift`).
   * `ForceWholeJoin.chain_first_order`'s `hfill` and `ForceWhole.light_whole`'s `hone`: carried by
     `Ruled`, holonomics, ruled 2026-12-13.
+  * `RipplesWrite.held_iff`'s `hdiam`: carried by `Ruled.holder_span`, the write rule, ruled
+    2026-12-14.
 
 OPEN, carried as fields: `Owed.electron_kept` (44), `Owed.nu_rule` (118), `Measured.lnK1`.
-The ruled principle the chain uses is `Ruled` (holonomics); it is neither owed nor measured.
+The ruled principles the chain uses are `Ruled` (holonomics, 2026-12-13; the write rule's holder,
+2026-12-14); they are neither owed nor measured.
 -/
 import Mathlib.Tactic
 import CIRISHolon.Tower
@@ -135,8 +144,13 @@ noncomputable section
 `Owed` is one field for each owed statement the chain uses, with its campaign. `Measured` is one
 field for each measured number a statement uses, with its source. -/
 
-/-- Holonomics, ruled 2026-12-13 (`conformance/unify/FORCE_WHOLE.md`): a record is written whole
-    into its cell, at every scale. The chain uses it twice, on the sixteen. -/
+/-- The principles the research lead has ruled, as the chain uses them, each with its date and file.
+    * Holonomics, ruled 2026-12-13 (`conformance/unify/FORCE_WHOLE.md`): a record is written whole into its
+      cell, at every scale. Used twice, on the sixteen (`act_fills`, `light_whole`). Its reading on the tilt's
+      ladder (ruled 2026-12-14, `RipplesTilt.lean`) is the definition `RipplesTilt.wholeOnLadder` and needs no field.
+    * The write rule, ruled derived 2026-12-14 (`RipplesWrite.lean`, `conformance/omega/RIPPLES_WRITE_NOTE.md`):
+      its one statement that is not proved from step 3 and the ladder is H0, the first frame's holder spans four
+      cells (`holder_span`, `RipplesWrite.held_iff`'s `hdiam`). -/
 structure Ruled where
   /-- The angle of the force's act on colour's axis, per unit of charge. -/
   actAngle : ℝ
@@ -148,6 +162,10 @@ structure Ruled where
   lightCoupling : ℚ
   /-- Light's act on the complete sixteen takes one whole (`ForceWhole.light_whole`'s `hone`). -/
   light_whole : Whole.sumOver (fun q _ => lightCoupling * (q * q)) = 1
+  /-- The cells across the first frame's holder. -/
+  holderAcross : ℕ
+  /-- The write rule, 2026-12-14: H0, the first frame's holder is the horizon of radius two cells. -/
+  holder_span : holderAcross = 2 * 2
 
 /-- The owed statements the chain uses. Each field names its campaign. -/
 structure Owed where
@@ -268,9 +286,71 @@ theorem turn_fixed_unit_is_colour (v : Read.Vec) (hfix : ∀ a, v (a + 1) = v a)
     rw [turn_fixed_const v hfix a, h]
     rfl
 
-/-- The colour axis's third, from the turn and its length. -/
-theorem colour_third_from_turn (a : Fin 3) : ClosedGroup.colour a ^ 2 = 1 / 3 :=
-  turn_fixed_unit_third _ colour_turn_fixed ClosedGroup.colour_unit a
+/-- The colour turn has order three. -/
+theorem sigma_order_three (k : Axis → ℝ) : sigma (sigma (sigma k)) = k := by
+  funext a
+  fin_cases a <;> rfl
+
+/-- The colour turn leaves the colour axis fixed. -/
+theorem colour_sigma_fixed : sigma ClosedGroup.colour = ClosedGroup.colour := by
+  funext a
+  fin_cases a <;> rfl
+
+/-- The ladder's ratio: the cells a frame spans (`ForcedThree.frame_spans_three_cells`, in
+    half-cells, so halved). -/
+def ladderRatio : ℕ := ((frame 0).map SubStep.size).sum / 2
+
+theorem ladder_ratio : ladderRatio = 3 := by
+  unfold ladderRatio
+  rw [ForcedThree.frame_spans_three_cells 0]
+
+/-- A tier-`j` frame, counted in frames: the ratio to the power `j`. -/
+def tierFrame (j : ℕ) : ℕ := ladderRatio ^ j
+
+/-- A tier-`j` beat: the beat's frames (step 2) of tier-`j` frames. -/
+def tierBeat (j : ℕ) : ℕ := (beat.length / (frame 0).length) * tierFrame j
+
+/-- **The beat's three is the ladder's three.** -/
+theorem beat_three_is_ladder_three : beat.length / (frame 0).length = ladderRatio := by
+  rw [ladder_ratio, step2_three_frames_one_beat.1, step2_three_frames_one_beat.2.1 0]
+
+/-- **The keystone: the order-three turn of the axes** (step 2). The turn comes back after three, and the third
+    is one over that order, `Fintype.card (Fin 3)`:
+    * the turn has order three on every wave;
+    * a unit vector the turn leaves fixed has every square a third, and it is the colour axis or its negative;
+    * the colour axis is fixed by the turn and has length one;
+    * in time: a frame is a third of a beat, and the colours, the turn's orbit of a wave, read after one frame
+      hold a third of it;
+    * on the copies: one copy holds a third of the read's rate;
+    * on the ladder: the beat's three frames are the frame's three cells, the ladder's ratio;
+    * the beat's whole turn and the carrier's mass (`CompoundKeep.Kb_turn`) are the same on the turned axes.
+    The third in time and the third in space are two objects, a share of a turn summed over the turn's orbit and a
+    squared component of the turn's fixed vector, with this one root. -/
+theorem keystone :
+    (∀ k : Axis → ℝ, sigma (sigma (sigma k)) = k) ∧
+    (∀ v : Read.Vec, (∀ a, v (a + 1) = v a) → Read.dot v v = 1 →
+      (∀ a, v a ^ 2 = 1 / Fintype.card (Fin 3)) ∧ (v = ClosedGroup.colour ∨ v = -ClosedGroup.colour)) ∧
+    ((∀ a, ClosedGroup.colour (a + 1) = ClosedGroup.colour a) ∧
+      Read.dot ClosedGroup.colour ClosedGroup.colour = 1) ∧
+    ((frame 0).length : ℚ) / (beat.length : ℚ) = 1 / Fintype.card (Fin 3) ∧
+    (∀ k : Axis → ℝ, Phi k ≠ 0 → orbitShare k 5 = 1 / Fintype.card (Fin 3)) ∧
+    (∀ (Γ : ℂ) (l : ℕ) (a : Fin 3), Locks.rate Γ l a a = Γ / Fintype.card (Fin 3)) ∧
+    (beat.length / (frame 0).length = ladderRatio ∧ ladderRatio = Fintype.card (Fin 3)) ∧
+    (∀ k : Axis → ℝ, Phi (sigma k) = Phi k) ∧
+    (∀ (lam : ℝ) (k : Fin 3 → ℝ),
+      CompoundKeep.Kb lam (CompoundKeep.turnK k) = CompoundKeep.Kb lam k) := by
+  simp only [Fintype.card_fin]
+  refine ⟨sigma_order_three,
+    fun v hfix hu => ⟨turn_fixed_unit_third v hfix hu, turn_fixed_unit_is_colour v hfix hu⟩,
+    ⟨colour_turn_fixed, ClosedGroup.colour_unit⟩, ?_, fun k hk => orbitShare_five k hk, fun Γ l a => ?_,
+    ⟨beat_three_is_ladder_three, ladder_ratio⟩, Phi_sigma, CompoundKeep.Kb_turn⟩
+  · rw [frame_third_of_beat]; norm_num
+  · rw [ThirdShare.copy_holds_third]; norm_num
+
+/-- The colour axis's third, from the keystone. -/
+theorem colour_third_from_turn (a : Fin 3) : ClosedGroup.colour a ^ 2 = 1 / 3 := by
+  have h := (keystone.2.1 _ keystone.2.2.1.1 keystone.2.2.1.2).1 a
+  simpa using h
 
 /-- **The leak's third is the colour axis's.** `ReadLeak.leak`'s `1 - 1/3` is one minus the
     squared component of the axis the turn leaves fixed. -/
@@ -301,32 +381,6 @@ theorem copy_weight_is_colour_square (l : ℕ) (a : Fin 3) :
     Complex.normSq (Locks.omega ^ (l * a.val) / ((Real.sqrt 3 : ℝ) : ℂ))
       = ClosedGroup.colour a ^ 2 := by
   rw [ThirdShare.class_weight_third, colour_third_from_turn]
-
-/-- The colour turn has order three. -/
-theorem sigma_order_three (k : Axis → ℝ) : sigma (sigma (sigma k)) = k := by
-  funext a
-  fin_cases a <;> rfl
-
-/-- The colour turn leaves the colour axis fixed. -/
-theorem colour_sigma_fixed : sigma ClosedGroup.colour = ClosedGroup.colour := by
-  funext a
-  fin_cases a <;> rfl
-
-/-- **The third, one over the order of the turn.** With `3 = Fintype.card (Fin 3)`, the order of
-    the axis turn: a frame is that part of a beat; the colours read after one frame hold that part
-    of the beat; the fixed unit axis has that square on every axis; one copy holds that part of the
-    read's rate. -/
-theorem the_third :
-    sigma (sigma (sigma ClosedGroup.colour)) = ClosedGroup.colour ∧
-    ((frame 0).length : ℚ) / (beat.length : ℚ) = 1 / Fintype.card (Fin 3) ∧
-    (∀ k : Axis → ℝ, Phi k ≠ 0 → orbitShare k 5 = 1 / Fintype.card (Fin 3)) ∧
-    (∀ a : Fin 3, ClosedGroup.colour a ^ 2 = 1 / Fintype.card (Fin 3)) ∧
-    (∀ (Γ : ℂ) (l : ℕ) (a : Fin 3), Locks.rate Γ l a a = Γ / Fintype.card (Fin 3)) := by
-  simp only [Fintype.card_fin]
-  refine ⟨sigma_order_three _, ?_, fun k hk => orbitShare_five k hk, colour_third_from_turn,
-    fun Γ l a => ?_⟩
-  · rw [frame_third_of_beat]; norm_num
-  · rw [ThirdShare.copy_holds_third]; norm_num
 
 /-! ## 4. The whole: one predicate, `ForceWhole.MakesWhole` -/
 
@@ -394,24 +448,6 @@ theorem whole_sixteen_light_at_corners (n : Axis → Bool) (hn : n ≠ fun _ => 
 
 /-! ## 5. The ladder -/
 
-/-- The ladder's ratio: the cells a frame spans (`ForcedThree.frame_spans_three_cells`, in
-    half-cells, so halved). -/
-def ladderRatio : ℕ := ((frame 0).map SubStep.size).sum / 2
-
-theorem ladder_ratio : ladderRatio = 3 := by
-  unfold ladderRatio
-  rw [ForcedThree.frame_spans_three_cells 0]
-
-/-- A tier-`j` frame, counted in frames: the ratio to the power `j`. -/
-def tierFrame (j : ℕ) : ℕ := ladderRatio ^ j
-
-/-- A tier-`j` beat: the beat's frames (step 2) of tier-`j` frames. -/
-def tierBeat (j : ℕ) : ℕ := (beat.length / (frame 0).length) * tierFrame j
-
-/-- **The beat's three is the ladder's three.** -/
-theorem beat_three_is_ladder_three : beat.length / (frame 0).length = ladderRatio := by
-  rw [ladder_ratio, step2_three_frames_one_beat.1, step2_three_frames_one_beat.2.1 0]
-
 /-- **A tier-`j` beat is `3^(j+1)` frames.** -/
 theorem tierBeat_eq (j : ℕ) : tierBeat j = 3 ^ (j + 1) := by
   unfold tierBeat tierFrame
@@ -455,24 +491,24 @@ theorem ladder_flat (k : Axis → ℝ) (hk : Phi k ≠ 0) (j : ℕ) :
   · unfold tierWritten; rw [Nat.div_self hpos]; exact h1
   · unfold tierWritten; rw [own_frames_three]; exact h3
 
-/-- **The scales the first frame's holder holds.** The holder has radius two cells
-    (`RipplesSize`, H0), so diameter four: the scales `3^j ≤ 4` are the cell and the step. -/
-theorem held_scales (j : ℕ) : 3 ^ j ≤ 4 ↔ j ≤ 1 := by
-  constructor
-  · intro h
-    by_contra hj
-    push_neg at hj
-    have : 3 ^ 2 ≤ 3 ^ j := Nat.pow_le_pow_right (by norm_num) hj
-    omega
-  · intro h
-    interval_cases j <;> norm_num
-
-/-- **The bit is whole at frame `9`** at every scale the first frame's holder holds, and at no
-    earlier frame. -/
-theorem bit_whole_at_nine :
-    (∀ j, 3 ^ j ≤ 4 → WholeAt j 9) ∧ (∀ n, 0 < n → (∀ j, 3 ^ j ≤ 4 → WholeAt j n) → 9 ≤ n) := by
-  refine ⟨fun j hj => whole_below 1 j ((held_scales j).mp hj), fun n hn h => ?_⟩
-  exact whole_first_at 1 n hn (h 1 (by norm_num))
+/-- **Two ladders, one rule.** The beat's ladder (`tierBeat`) is the one above: a tier-`j` beat is `3^(j+1)` frames,
+    and three of its own frames at every tier. The tilt's ladder is `RipplesTilt`'s: a tier-`j` outcome is written at
+    the `j` nested scales of its block. A bit written whole into a holder `d` cells across is whole at every scale
+    the holder spans at the frame `tierBeat 1 = 9` and at no earlier frame, given the holder's span `hd : d = 2 * 2`
+    (H0, the write rule's, `RipplesWrite.held_iff`); that frame does not depend on the tilt tier
+    (`RipplesWrite.write_frame_flat`). So every tilt tier gets the same shift and the tilt's ladder is flat. -/
+theorem tilt_write_frame (d : ℕ) (hd : d = 2 * 2) :
+    (∀ s, 3 ^ s ≤ d → WholeAt s (tierBeat 1)) ∧
+    (∀ n, 0 < n → (∀ s, 3 ^ s ≤ d → WholeAt s n) → tierBeat 1 ≤ n) ∧
+    tierBeat 1 = 9 ∧
+    (∀ j k : ℕ, RipplesWrite.writeFrame j = RipplesWrite.writeFrame k ∧
+      RipplesWrite.writeFrame j = tierBeat 1) := by
+  refine ⟨fun s hs => ?_, fun n hn h => ?_, by rw [tierBeat_eq]; norm_num, fun j k => ⟨(RipplesWrite.write_frame_flat j k).1, ?_⟩⟩
+  · rw [tierBeat_eq]
+    exact whole_below 1 s ((RipplesWrite.held_iff d hd s).mp hs)
+  · rw [tierBeat_eq]
+    exact whole_first_at 1 n hn (h 1 ((RipplesWrite.held_iff d hd 1).mpr le_rfl))
+  · rw [(RipplesWrite.write_frame_flat j k).2, tierBeat_eq]; norm_num
 
 /-- The colour axis is off `z`. -/
 theorem colour_off_z : ¬ (ClosedGroup.colour 0 = 0 ∧ ClosedGroup.colour 1 = 0) := by
@@ -491,7 +527,7 @@ theorem ladder_whole_on_colour (e : ℝ) (j : ℕ) (u q c x : ℝ) (hx : 0 < x) 
     (∑ _i ∈ Finset.range j, ∑ _k ∈ Finset.range j, (u ^ 2 * q)
       = (RipplesTilt.wholeOnLadder j u) ^ 2 * q) ∧
     HasDerivAt (fun l : ℝ => Real.log c + 2 * Real.log (-l)) (-2 / x) (-x) :=
-  RipplesGroup.group_gives_whole ClosedGroup.colour ClosedGroup.colour_unit colour_off_z e j u q c x hx
+  RipplesGroup.group_gives_whole ClosedGroup.colour keystone.2.2.1.2 colour_off_z e j u q c x hx
 
 /-- **The ripples' tilt at the measured count of scales.** -/
 theorem ripples_tilt (m : Measured) :
@@ -530,17 +566,16 @@ theorem write_thirds_are_step_three (k : Axis → ℝ) (hk : Phi k ≠ 0) :
   norm_num at a b c
   linarith
 
-/-- **Frame nine, and the shift at the cell.** The holder four cells across holds the scales `3^s` with `s ≤ 1`
-    (`RipplesWrite.held_iff`), so the bit is whole at frame `9` (`RipplesWrite.frame_nine`); the cell's square from one
-    word (`cell_from_one_word`) discharges `ha` of `RipplesSize.bit_shift_at_cell` and `RipplesWrite.shift_at_nine`:
+/-- **Frame nine, and the shift at the cell.** Tier `1`'s beat ends at frame `9` (`RipplesWrite.frame_nine`); the
+    cell's square from one word (`cell_from_one_word`) discharges `ha` of `RipplesSize.bit_shift_at_cell` and `RipplesWrite.shift_at_nine`:
     one bit shifts the scale by `9 / (128 pi)` at the first frame and by `1 / (1152 pi)` at frame `9`. -/
 theorem frame_nine_and_shift :
-    (∀ s : ℕ, 3 ^ s ≤ 2 * 2 ↔ s ≤ 1) ∧ RipplesWrite.beatEnd 1 = 9 ∧
+    RipplesWrite.beatEnd 1 = 9 ∧
     Real.log 2 / (2 * (Real.pi * (2 * (StraightLine.cellWidth (Real.log 16) / 3)) ^ 2))
       = 9 / (128 * Real.pi) ∧
     Real.log 2 / (2 * (Real.pi * (2 * (StraightLine.cellWidth (Real.log 16) / 3) * 9) ^ 2))
       = 1 / (1152 * Real.pi) := by
-  refine ⟨RipplesWrite.held_iff (2 * 2) rfl, RipplesWrite.frame_nine,
+  refine ⟨RipplesWrite.frame_nine,
     RipplesSize.bit_shift_at_cell _ cell_from_one_word.2, ?_⟩
   obtain ⟨h1, h2⟩ := RipplesWrite.shift_at_nine _ cell_from_one_word.2
   rw [h1, h2]
@@ -755,7 +790,7 @@ theorem end_to_end_forced :
     -- 5. the ladder: whole at scales 0..m at frame 3^(m+1), the cell and the step at frame 9
     (∀ m j : ℕ, j ≤ m → WholeAt j (3 ^ (m + 1))) ∧
     (∀ j : ℕ, tierBeat j / tierFrame j = 3) ∧
-    ((∀ j, 3 ^ j ≤ 4 → WholeAt j 9) ∧ (∀ n, 0 < n → (∀ j, 3 ^ j ≤ 4 → WholeAt j n) → 9 ≤ n)) ∧
+    (∀ m n : ℕ, 0 < n → WholeAt m n → 3 ^ (m + 1) ≤ n) ∧
     (∀ (e : ℝ) (k : ℕ), Read.dot ClosedGroup.colour
         ((ClosedGroup.groupBeat ClosedGroup.colour e ClosedGroup.third)^[k] ClosedGroup.colour) = 1) ∧
     -- 6. the carrier: never faster than light; light alone massless; mass where the thirds hold
@@ -776,7 +811,7 @@ theorem end_to_end_forced :
     fun n hn => ⟨(write_rule_at_corners n hn).2.1, (write_rule_at_corners n hn).2.2.2⟩,
     turn_fixed_unit_is_colour, leak_is_colour_third,
     whole_colour_axis, whole_sixteen_light_at_corners,
-    fun m j hj => whole_below m j hj, own_frames_three, bit_whole_at_nine,
+    fun m j hj => whole_below m j hj, own_frames_three, whole_first_at,
     fun e k => (ladder_whole_on_colour e 0 0 0 0 1 one_pos).1 k,
     Tower.never_faster_than_one,
     fun lam hl0 hl1 k => ⟨(link_carrier_mass lam hl0 hl1 k).2.1, (link_carrier_mass lam hl0 hl1 k).2.2.1⟩,
@@ -784,16 +819,35 @@ theorem end_to_end_forced :
     Whole.weak_angle,
     link_drive.1⟩
 
-/-- **End to end.** What is forced, and with the ruled principle, the owed statements and the
-    measured number: the unified coupling `8 pi` at the cell, light's `3/16` and the dark ratio
-    `16/3`, the electron walking one cell a frame, the neutrino gaps' ratio `33.361`, and the
-    ripples' tilt `0.968`. -/
+/-- **End to end with the ruled principles.** What is forced, and with holonomics and the write rule: the unified
+    coupling `8 pi` at the cell, light's `3/16` and the dark ratio `16/3`; and on the tilt's ladder the bit whole at
+    frame `9` at every scale the first frame's holder spans and not before, the same frame for every tilt tier, so
+    every tier's variance is `j^2` times one shift's: the ladder flat. -/
+theorem end_to_end_ruled (r : Ruled) :
+    (Step1 ∧ Step2 ∧ Step3 ∧ Step4 ∧ Step5 ∧ Step6 ∧ Step7 ∧ Step8 ∧ Step9 ∧ Step10 ∧
+      Step11 ∧ Step12 ∧ Step12Least) ∧
+    (4 * Real.pi / ForceWhole.coupling ClosedGroup.colour 0 r.actAngle = 8 * Real.pi ∧
+      r.lightCoupling = 3 / 16 ∧ 1 / r.lightCoupling = 16 / 3) ∧
+    ((∀ s, 3 ^ s ≤ r.holderAcross → WholeAt s 9) ∧
+      (∀ n, 0 < n → (∀ s, 3 ^ s ≤ r.holderAcross → WholeAt s n) → 9 ≤ n) ∧
+      (∀ j k : ℕ, RipplesWrite.writeFrame j = RipplesWrite.writeFrame k ∧ RipplesWrite.writeFrame j = 9)) ∧
+    (∀ (j : ℕ) (q : ℝ), (RipplesTilt.wholeOnLadder j (1 / (1152 * Real.pi))) ^ 2 * q
+      = (j : ℝ) ^ 2 * ((1 / (1152 * Real.pi)) ^ 2 * q)) := by
+  obtain ⟨hw, hl, h9, hf⟩ := tilt_write_frame r.holderAcross r.holder_span
+  rw [h9] at hw hl hf
+  exact ⟨end_to_end_forced.1,
+    ⟨(force_coupling r).2.1, (light_coupling r).1, (dark_is_light_inverse r).1⟩,
+    ⟨hw, hl, hf⟩,
+    fun j q => (RipplesWrite.flat_keeps_tilt j q 1 1 one_pos).1⟩
+
+/-- **End to end.** The ruled chain, and with the owed statements and the measured number: the electron walking one
+    cell a frame (44), the neutrino gaps' ratio `33.361` (118), and the ripples' tilt `0.968`. -/
 theorem end_to_end (r : Ruled) (o : Owed) (m : Measured) :
     (Step1 ∧ Step2 ∧ Step3 ∧ Step4 ∧ Step5 ∧ Step6 ∧ Step7 ∧ Step8 ∧ Step9 ∧ Step10 ∧
       Step11 ∧ Step12 ∧ Step12Least) ∧
-    -- the couplings and the dark ratio (Ruled)
     (4 * Real.pi / ForceWhole.coupling ClosedGroup.colour 0 r.actAngle = 8 * Real.pi ∧
       r.lightCoupling = 3 / 16 ∧ 1 / r.lightCoupling = 16 / 3) ∧
+    (∀ j k : ℕ, RipplesWrite.writeFrame j = RipplesWrite.writeFrame k ∧ RipplesWrite.writeFrame j = 9) ∧
     -- one top speed: the electron walks the bare walk (Owed, 44)
     (∀ (rr : Fin 3) (e : ℝ), travelThenRead o.spin rr (siteRead ClosedGroup.colour e) o.electron
         = run o.spin (frame rr) o.electron) ∧
@@ -802,8 +856,7 @@ theorem end_to_end (r : Ruled) (o : Owed) (m : Measured) :
       33.36 < Locks.gapRatio ∧ Locks.gapRatio < 33.362) ∧
     -- the ripples' tilt (Measured)
     (0.9679 < 1 - 2 / m.lnK1 ∧ 1 - 2 / m.lnK1 < 0.9681) :=
-  ⟨end_to_end_forced.1,
-    ⟨(force_coupling r).2.1, (light_coupling r).1, (dark_is_light_inverse r).1⟩,
+  ⟨(end_to_end_ruled r).1, (end_to_end_ruled r).2.1, (end_to_end_ruled r).2.2.1.2.2,
     fun rr e => (electron_one_cell o rr e).1,
     neutrino_gaps o,
     (ripples_tilt m).1⟩

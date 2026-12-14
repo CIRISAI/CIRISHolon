@@ -7,7 +7,7 @@
 set -uo pipefail
 H="$(cd "$(dirname "$0")" && pwd)"; R="$H/build/runs"; W="$H/../../../.."; C="$W/conformance/unify/hand8_runs"
 mkdir -p "$C"
-K="$(cd "$H/../.." && pwd)/kernel_h8e.wasm"; B="$H/build_h8e/h5egpu"
+K="${H8E_WASM:-$(cd "$H/../.." && pwd)/kernel_h8e.wasm}"; B="${H8E_BIN:-$H/build_h8e/h5egpu}"
 [ -s "$K" ] && [ -x "$B" ] || { echo "FAILED: kernel or device build missing"; exit 1; }
 for f in "$@"; do
   for lv in 3 4; do

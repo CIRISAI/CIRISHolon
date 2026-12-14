@@ -19,6 +19,8 @@ pub mod barrington5k;
 pub mod coarse;
 // COPIES (kernel/SPEC_COPIES.md): three copies as lanes, the read at the beat's two ends.
 pub mod copies;
+// LINE (kernel/SPEC_LINE.md): the read about one line, a fork of COPIES.
+pub mod line;
 // LANDSCAPE (kernel/SPEC_LANDSCAPE.md): the carrier's gap over a face of the zone, as the read's strength rises.
 pub mod landscape;
 pub mod exact;

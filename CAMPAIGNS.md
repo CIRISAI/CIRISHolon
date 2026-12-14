@@ -826,6 +826,11 @@ The sources are opened in
   the half-gap, and the bare beat's block moves with the mode by at most `6 |k - k_n|_1` (`node_sep_lower`,
   `beat_sep_near`). The 4 by 4 carrier's bound needs the spectral theorem for normal matrices and the Bauer-Fike
   bound, which Mathlib lacks; HAND-6 carries it as a numeric gate.
+  NODE-VERTEX (`lean/CIRISHolon/NodeVertex.lean`, 18 theorems): every vertex bounded by an explicit constant at every
+  mode (a dressed hop by the link's shift, `m_1 <= 2 lambda |q|_1`, `m_2 <= (8/3) lambda |q|^2`, the mixing's by
+  `lambda |q|_1`), so on the block model each gapped node contributes nothing to `L` (`node_no_log`). Left for the
+  full carrier: that its light response near a node has that form with the 4 by 4 eigenphase differences as
+  denominators, whose bound is the 4 by 4 gap (HAND-6's numeric gate; the Lean owed to Mathlib).
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

@@ -1,0 +1,9 @@
+grace-sched: 080316-379697 queued: holon:gate G-DW, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 080316-379697 running (cap 4.5 GB, KSM merge on): nice -n 19 bash gate_hand5_drive.sh /home/emoore/CIRISHolon/.claude/target-hand1d2/release/examples/hand5_drive_ref 4
+G-DW (i): match (driver 1t, driver 4t, twin 4t; every bit pattern and count)
+G-DW (ii): match (driver 1t, driver 4t, twin 4t; every bit pattern and count)
+G-DW (iii): match (driver 1t, driver 4t, twin 4t; every bit pattern and count)
+G-DW (iv): match (driver 1t, driver 4t, twin 4t; every bit pattern and count)
+P-DWt: CAUGHT (one ulp in lam moves the line)
+GATE G-DW PASS
+grace-sched: 080316-379697 done: rc 0, 7421 s, need 0.06 GB (memory.peak 0.07, estimate 3)

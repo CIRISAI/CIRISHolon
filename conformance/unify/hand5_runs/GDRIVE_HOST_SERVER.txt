@@ -1,0 +1,15 @@
+The batched driver on the host server (gpu/h5rules_host: the same rule code and translated kernel on the CPU, 1 thread), case (ii) of G-DWg with --box-digest, against the CPU driver's line (build/gdwg/cpu_dii.txt): every field equal, the box digest included (0x0393d8a9d879e2dc), the threads= and secs= fields set aside; 795 s. 2026-12-13.
+
+Slices and checkpoint (2026-12-13, host server, 1 thread, a scratch lock in place of the GPU lock, --no-temp): case (ii)
+with --box-digest --slice 60 --checkpoint, the first run killed by `timeout 300` with 808 of 3,104 tasks checkpointed;
+no lock holder outlived it (0 orphans; the holder waits on a pipe from the driver); the second run resumed from the
+checkpoint and finished the other 2,296 tasks in 8 sessions of at most 60 s (659 s); its line equals the CPU driver's
+in every field and the box digest.
+orphan holders after the kill: 0
+second run rc 0 ; tasks checkpointed 3104
+device: 8 session(s), 659.2 s on the card, 659.4 s wall
+RESUMED LINE MATCHES the CPU driver in every field incl box_digest
+
+The absolute weight and mass (HAND5_AMEND2 section 3, --abs-mass; each rule's aw and am formed beside its sums): case
+(ii) on the host server with --box-digest --abs-mass: the line equal to the CPU driver's in every field and the box
+digest, the abs_ fields set aside; abs_w = 1.000199e+0, abs_m = 2.750953e-1 (lam = 0.3, off the staked point).

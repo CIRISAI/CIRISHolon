@@ -1,0 +1,16 @@
+G-W6's identity at lam = 1, measured for the lead's decision (2026-12-13); differences and counts only, no value.
+
+1. Pointwise (engine/kernel/gw6_identity.mjs 100000, kernel_h5.wasm 3cb5be4c..., 1 thread, 3 s): the reversed carrier's
+   integrand (plants 0x10) at (q, k) against the forward carrier's at (-q, -k); k uniform on [-pi, pi)^3, q along a
+   random axis with |q| uniform on [0.00625, 0.035], field uniform on 0..3.
+G-W6 pointwise identity at lam = 1: 100000 points; bit-equal 887 (by field 0/24943, 263/24788, 337/25146, 287/25123); largest |difference| 5.507e-14, largest relative 8.271e-7, largest |difference| / (1 + |value|) 2.907e-14, largest real-part distance 2176996576 units in the last place
+
+2. One line pair (engine/kernel/gw6_linepair.sh 0 0 0.035 1e-4 2: the CPU driver, scalar, axis 0, q 0.035, tol 1e-4,
+   2 threads), forward (plants 0) and reversed (plants 0x10):
+|dE2| re 2.168e-18 im 2.173e-17; relative re 6.188e-15
+evals forward 21825536 reversed 21825536
+boxes forward 341024 reversed 341024
+capped forward 0 reversed 0
+ext_boxes forward 85504 reversed 85504
+cube_boxes forward 189216 reversed 189216
+shell_boxes forward 66304 reversed 66304

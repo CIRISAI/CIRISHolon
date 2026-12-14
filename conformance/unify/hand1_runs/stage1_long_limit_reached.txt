@@ -1,0 +1,4 @@
+2026-12-12T03:00:28-06:00 stage1_d3_list0_long.txt: stopped by hand at 2,450 s of timeout 3000 for the hand-over to amendment 9: list=0 field=3 axis=2 q=0.05 tol=7.500000e-8 plants=0
+2026-12-12T03:03:10-06:00 stage1_d3_list0_long.txt: FAILED list=0 field=1 axis=0 q=0.1 tol=3.000000e-7 plants=0 
+2026-12-12T03:03:10-06:00 stage1_d3_list0_long.txt: FAILED list=0 field=1 axis=0 q=0.05 tol=7.500000e-8 plants=0 
+2026-12-12T03:03:10-06:00 stage1_d3_list0_long.txt: FAILED list=0 field=2 axis=1 q=0.05 tol=7.500000e-8 plants=0 

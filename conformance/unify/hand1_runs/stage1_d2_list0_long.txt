@@ -1,0 +1,14 @@
+grace-sched: 105015-54a253 queued: holon:hand1-stage1, peak 0.5 GB (learned (310 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 105015-54a253 waits: disk: 29 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 105015-54a253 running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 0 1 0 0.2 1.200000e-6 0 24 2000000000
+OK list=0 field=1 axis=0 q=0.2 tol=1.200000e-6 plants=0 threads=24 re_bits=0x3e5d48d12fd28494 im_bits=0x3c761cca111e76a2 re=2.7273261861267855e-8 im=1.9179500258608568e-17 evals=345081856 boxes=5391904 capped=0 ext_evals=324173824 ext_boxes=5065216 ext_capped=0 cube_evals=20908032 cube_boxes=326688 cube_capped=0 centres=108 amax=0.25 drop=none secs=161.785
+grace-sched: 105015-54a253 done: rc 0, 162 s, need 0.27 GB (memory.peak 0.29, estimate 0.5)
+grace-sched: 111248-f9d3ba queued: holon:hand1-stage1, peak 0.5 GB (learned (311 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 111248-f9d3ba running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 0 2 1 0.2 1.200000e-6 0 24 2000000000
+OK list=0 field=2 axis=1 q=0.2 tol=1.200000e-6 plants=0 threads=24 re_bits=0x3e5d62cf314b97d2 im_bits=0x3c618a0f01f7fcf6 re=2.7367820970307951e-8 im=7.6064551789069194e-18 evals=335742976 boxes=5245984 capped=0 ext_evals=315146240 ext_boxes=4924160 ext_capped=0 cube_evals=20596736 cube_boxes=321824 cube_capped=0 centres=108 amax=0.25 drop=none secs=160.490
+grace-sched: 111248-f9d3ba done: rc 0, 161 s, need 0.27 GB (memory.peak 0.28, estimate 0.5)
+grace-sched: 111529-1e465a queued: holon:hand1-stage1, peak 0.5 GB (learned (312 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 111529-1e465a running (cap 3.5 GB, KSM merge on): timeout 3000 nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-hand1d2/engine/kernel/hand1_drive2.mjs 0 3 2 0.2 1.200000e-6 0 24 2000000000
+OK list=0 field=3 axis=2 q=0.2 tol=1.200000e-6 plants=0 threads=24 re_bits=0x3e5d58f380dae8f6 im_bits=0x3c6369d51b71c431 re=2.7331957189464640e-8 im=8.4192236549981370e-18 evals=342099968 boxes=5345312 capped=0 ext_evals=321175552 ext_boxes=5018368 ext_capped=0 cube_evals=20924416 cube_boxes=326944 cube_capped=0 centres=108 amax=0.25 drop=none secs=164.802
+grace-sched: 111529-1e465a done: rc 0, 165 s, need 0.27 GB (memory.peak 0.28, estimate 0.5)
+DONE list=0 set=long plants=0 qs=0.2 driver=hand1_drive2.mjs

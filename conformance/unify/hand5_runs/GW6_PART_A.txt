@@ -1,0 +1,22 @@
+G-W6 part (a) (HAND5_AMEND2 section 2) and P-W10 on it (section 4), 2026-12-13: engine/kernel/gw6_part_a.sh <dir> 16, then 32;
+kernel_h5.wasm 3cb5be4c... for the differences, gpu/h5count (the translated kernel on the host, H5_COUNT) for each point's bound; 1 thread, through grace-sched. Differences, counts and bounds only.
+
+-- the reversed carrier (plants 0x10)
+field 0: 24943 pairs; rounded operations an evaluation 19329 to 21185; largest |intermediate| 2.400e+01; largest 2 N u M / (1 + |value|) 1.128e-10
+field 1: 24788 pairs; rounded operations an evaluation 48710 to 51174; largest |intermediate| 2.000e+04; largest 2 N u M / (1 + |value|) 2.124e-07
+field 2: 25146 pairs; rounded operations an evaluation 48230 to 50694; largest |intermediate| 2.000e+04; largest 2 N u M / (1 + |value|) 2.097e-07
+field 3: 25123 pairs; rounded operations an evaluation 48230 to 50694; largest |intermediate| 2.000e+04; largest 2 N u M / (1 + |value|) 2.098e-07
+G-W6 pointwise identity at lam = 1 (reversed side plants 0x10): 100000 points; bit-equal 887 (by field 0/24943, 263/24788, 337/25146, 287/25123); largest |difference| 5.507e-14, largest relative 8.271e-7, largest |difference| / (1 + |value|) 2.907e-14, largest real-part distance 2176996576 units in the last place
+G-W6 part (a): 0 of 100000 points over their own bound 2 N u M / (1 + |value|); largest ratio to the bound 3.774e-4
+
+-- P-W10 (plants 0x20: beat_rev_list's matrix in both blocks)
+field 0: 24943 pairs; rounded operations an evaluation 19329 to 21185; largest |intermediate| 2.400e+01; largest 2 N u M / (1 + |value|) 1.128e-10
+field 1: 24788 pairs; rounded operations an evaluation 48710 to 51174; largest |intermediate| 2.000e+04; largest 2 N u M / (1 + |value|) 2.124e-07
+field 2: 25146 pairs; rounded operations an evaluation 48230 to 50694; largest |intermediate| 2.000e+04; largest 2 N u M / (1 + |value|) 2.097e-07
+field 3: 25123 pairs; rounded operations an evaluation 48230 to 50694; largest |intermediate| 2.000e+04; largest 2 N u M / (1 + |value|) 2.098e-07
+G-W6 pointwise identity at lam = 1 (reversed side plants 0x20): 100000 points; bit-equal 0 (by field 0/24943, 0/24788, 0/25146, 0/25123); largest |difference| 3.344e+1, largest relative 3.362e+10, largest |difference| / (1 + |value|) 1.845e+1, largest real-part distance 9338915775121619000 units in the last place
+G-W6 part (a): 100000 of 100000 points over their own bound 2 N u M / (1 + |value|); largest ratio to the bound 2.330e+11
+
+G-W6 part (a): GREEN (0 of 100,000 over their bound; the largest difference is 3.8e-4 of its bound).
+P-W10 on part (a): CAUGHT (100,000 of 100,000 over their bound; largest |difference| / (1 + |value|) 18.45, expected
+in advance at order 1e-1 to 1e0 and above).

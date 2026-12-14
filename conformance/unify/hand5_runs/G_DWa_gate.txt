@@ -1,0 +1,12 @@
+grace-sched: 082528-c565ad queued: holon:gate G-DWa, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 082528-c565ad running (cap 4.5 GB, KSM merge on): nice -n 19 bash gate_hand5_drive_a.sh 12
+OK lam=0 field=0 axis=0 q=0.1 tol=3e-5 plants=0 threads=12 evals=205363200 kcalls=198285836 boxes=3208800 capped=0 ext_evals=118128640 ext_boxes=1845760 ext_capped=0 cube_evals=12404736 cube_boxes=193824 cube_capped=0 shell_evals=74829824 shell_boxes=1169216 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=6 drop=none secs=700.820 
+OK lam=0 field=2 axis=0 q=0.1 tol=7.5e-6 plants=0 threads=12 evals=274618368 kcalls=274618368 boxes=4290912 capped=0 ext_evals=260030464 ext_boxes=4062976 ext_capped=0 cube_evals=14587904 cube_boxes=227936 cube_capped=0 shell_evals=0 shell_boxes=0 shell_capped=0 centres=36 nested=0 i0_mode=1 amax=0.25 abig=0.3 octaves=0 drop=none secs=1859.637 
+OK lam=0 field=2 axis=0 q=0.1 tol=2.25e-5 plants=0 threads=12 evals=213538816 kcalls=623371440 boxes=3336544 capped=0 ext_evals=118046720 ext_boxes=1844480 ext_capped=0 cube_evals=15616000 cube_boxes=244000 cube_capped=0 shell_evals=79876096 shell_boxes=1248064 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=6 drop=none secs=3194.448 
+OK lam=0 field=0 axis=0 q=0.05 tol=7.5e-6 plants=0 threads=12 evals=264269824 kcalls=257279164 boxes=4129216 capped=0 ext_evals=133693440 ext_boxes=2088960 ext_capped=0 cube_evals=12339200 cube_boxes=192800 cube_capped=0 shell_evals=118237184 shell_boxes=1847456 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=7 drop=none secs=1144.468 
+G-DWa scalar: |E2(four-band, lam = 0) - (E2(list 0) + E2(list 1))| = 2.442e-8 against 0.00009 (within): ok
+G-DWa link A_1: |E2(four-band, lam = 0) - (E2(list 0) + E2(list 1))| = 8.079e-8 against 0.00009 (within): ok
+P-DWa (scalar at q = 0.05): |E2(four-band, lam = 0) - (E2(list 0) + E2(list 1))| = 6.313e-2 against 0.0009000000000000001 (beyond): ok
+P-DWa: CAUGHT
+GATE G-DWa PASS
+grace-sched: 082528-c565ad done: rc 0, 6900 s, need 0.15 GB (memory.peak 0.17, estimate 3)

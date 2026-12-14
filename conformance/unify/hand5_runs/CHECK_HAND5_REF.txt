@@ -1,0 +1,6 @@
+check: 49152 points, 0 over 1e-10 (1 + |value|), largest relative difference 1.497e-13 (field 3 lam 1 q [0.4, 0.0, 0.0] k [2.494212003106541, -2.6927526507401867, 1.7922971264144296])
+P-W2: against the semantic referee with the plant 1.776e-14; largest move off the unplanted 1.662e1
+P-W3: against the semantic referee with the plant 1.834e-14; largest move off the unplanted 2.998e0
+P-W5: against the semantic referee with the plant 1.222e-14; largest move off the unplanted 1.034e1
+P-W8: against the semantic referee with the plant 8.889e-15; largest move off the unplanted 3.289e1
+PASS

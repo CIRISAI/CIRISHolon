@@ -55,6 +55,14 @@ cost check uses `lambda = 0` or `0.3` until G-W1's electron clause is green and 
   (52,200 points/s), audit green (`ELECTRON_L2_lam0_speed.txt`).
 - G-W1 at lambda = 0, level 3: 32 slices running (campaign_gw1.sh). Once the disk fell to 29 GB the scheduler held a slice until it recovered.
 
+## Spin-down, 2026-12-13
+
+G-W1's electron clause GREEN (6.54e-7 against 6.67e-6); P-W9a and P-W9b CAUGHT. Staked read lambda = 1: level 3 has
+slices 0 to 30 of 32 on disk (`ELECTRON_staked_L3_checkpoint.txt`), slice 31 and level 4 not run; no value read.
+Resume (from the worktree): `cd engine/kernel/h5e/gpu && nice -n 19 ./campaign_staked.sh > build/runs/campaign_staked.log 2>&1`
+(it re-checks the plants, skips finished slices, runs slice 31, combines level 3, then level 4 in 48 slices). Then
+`campaign_hand6.sh` (HAND-6's M4). Then message delta_f(1) to the lead and h5-light-gpu.
+
 ## Next
 
 The device's bit gate (queued, the card at 77-78 C waiting for 75), the speed read at level 2, then G-W1's electron

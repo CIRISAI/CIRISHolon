@@ -263,9 +263,10 @@ if (cmd === 'gcount') {
   }
   if (plant) {
     // the line plants, signed away from the zero cell given the unplanted value (section 5)
-    let conv = true;
+    let conv = true, applied = 0;
     for (const r of results.filter((x) => x.reading === 'A')) {
       if (r.br === 'R-NOT-READ') { say(`plant ${plant} on ${r.nm}: the line is not read (${r.notRead}); no plant applies`); continue; }
+      if (!(plant !== 'tau' && r.br === 'R-TURN')) applied++;
       const sgn = (x) => (x < 0 ? -1 : 1);
       const evalP = (Rcell, Rpair) => { const taus = []; for (const L of BOXES) for (const [, sfx] of STR) taus.push(lsq(turns(L).map(Math.log), Rcell[`${L}|${sfx}`].map(Math.log))); const y = []; for (const L of BOXES) for (const [, sfx] of STR) y.push(Math.log(Rpair[`${L}|${sfx}`])); const [a, rho, sigma] = J.fit(y); return { tauM: median(taus), rho, sigma, Rfree: median(y.map(Math.exp)) }; };
       const bandsP = BANDS.filter((b) => b[0] === 'record point');
@@ -286,10 +287,12 @@ if (cmd === 'gcount') {
         if (plant === 'cross') { let worst = 0; for (const L of BOXES) { const xs = STR.map(([snm]) => Math.log(box[L].gam[snm])); const [a0, r0] = lsqLine(xs, STR.map(([, sfx]) => Math.log(r.Rls[`${L}|${sfx}`]))); const [a1, r1] = lsqLine(xs, STR.map(([, sfx]) => Math.log(Rl2[`${L}|${sfx}`]))); for (const [, , lo, hi] of BANDS) { const mid = Math.log(Math.sqrt(lo * hi)); worst = Math.max(worst, Math.abs(((mid - a1) / r1 - (mid - a0) / r0) - (-Math.log(2) / r0))); } } const ok = worst <= 1e-12; conv &&= ok; say(`P-CROSS on ${r.nm} (a check of the host): every printed ln Gamma_x moves by -ln 2 / rho_L within ${e(worst, 2)}: ${ok ? 'CONVICTED' : 'NOT CONVICTED'}`); }
       }
     }
-    say(`plant ${plant}: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(conv);
+    if (applied === 0) { say(`plant ${plant}: NOT APPLICABLE: no line is read, so the plant acts on no line`); done(true); }
+    say(`plant ${plant}: ${conv ? 'CONVICTED' : 'NOT CONVICTED'} on ${applied} line(s)`); done(conv);
   }
   for (const r of results) {
     say(`line ${r.nm}-${r.reading}: ${r.br}${r.notRead ? ` (${r.notRead})` : ''}; the Standard Model set gives ${r.brS}`);
+    if (r.br === 'R-NOT-READ') { if (r.reading === 'A') say(`  entering: ${r.cnts.join('; ')}`); continue; }
     say(`  laws: median tau ${f(r.v.tauM, 5)} (zero cell ${f(D_TAU, 5)}); rho ${f(r.v.rho, 5)} (zero cell ${f(D_RHO, 5)}); sigma ${f(r.v.sigma, 5)} (zero cell ${f(D_SIGMA, 5)}); R_free ${e(r.v.Rfree, 4)}`);
     if (r.reading === 'A') {
       say(`  tau by box and strength: ${BOXES.map((L) => STR.map(([snm, sfx]) => `${L}/${snm} ${f(r.tau[`${L}|${sfx}`], 3)}`).join(' ')).join(' ')}`);

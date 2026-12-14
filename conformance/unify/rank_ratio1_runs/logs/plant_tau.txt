@@ -1,0 +1,8 @@
+counts tried: 8 lines (4 independent: 2 readings of the pairing, E3 and E2, by 2 readings of a rate, A and B), 9 box-strength pairs, 3 sectors, 2 band sets
+zero cells: delta_tau 0.50978, delta_rho 0.54803, delta_sigma 1.39079 (as staked); recomputed from G-ZERO's Gamma_b: delta_rho 0.54803, delta_sigma 1.39079
+Gamma_b: box 15 1.9845094e-1, 1.1323495e-1, 5.0807662e-2; box 21 1.4231622e-1, 8.1786873e-2, 3.6883371e-2; box 27 1.1086259e-1, 6.3974069e-2, 2.8936379e-2
+plant tau on E3O2: the line is not read (G-SAME red for e_3); no plant applies
+plant tau on E3O1: the line is not read (G-SAME red for e_3); no plant applies
+plant tau on E2O2: the line is not read (box 15, strength 1/2: 18 of 72 modes enter); no plant applies
+plant tau on E2O1: the line is not read (box 15, strength 3/4: 18 of 72 modes enter); no plant applies
+plant tau: CONVICTED

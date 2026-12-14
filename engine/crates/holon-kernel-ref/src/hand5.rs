@@ -20,6 +20,8 @@ pub const CARRIER_REV: u32 = 0x10;
 /// P-W10: the reversed carrier with `beat_rev_list()`'s matrix in both blocks.
 pub const PLANT_PW10: u32 = 0x20;
 pub const PLANT_MASK5: u32 = 0x3f;
+/// HAND-8's P-M0 (`SPEC_HAND8_MASS_AMEND1.md`): bit `0x100` of the form word, the form's argument scaled by `1 + 1e-6`.
+pub const FORM_PM0: i32 = 0x100;
 
 const ZC: C = C { re: 0.0, im: 0.0 };
 
@@ -199,10 +201,24 @@ struct Mass {
     mlam: f64,
     plants: u32,
     beat: Vec<hand1::Sub>,
+    /// HAND-8's form (`SPEC_HAND8_MASS.md`): `0` HAND-5's mass, `3` or `5` through [`crate::mass8`]
+    form: i32,
+    lam: f64,
+    hops: Vec<(usize, f64)>,
+}
+
+fn sincos_l1(x: f64) -> (f64, f64) {
+    loop1::sincos(x)
 }
 
 impl Mass {
+    fn m8(&self) -> crate::mass8::Mass8<'_> {
+        crate::mass8::Mass8 { form: self.form & 0xff, lam: self.lam, plant_pm0: self.form & FORM_PM0 != 0, list: &self.hops, sincos: sincos_l1 }
+    }
     fn m(&self, p: [f64; 3]) -> f64 {
+        if self.form != 0 {
+            return self.m8().m(p);
+        }
         let g = hand1::turn_g_list(&self.beat, p);
         let x = self.mlam * g;
         if self.plants & PLANT_PW5 != 0 {
@@ -215,6 +231,9 @@ impl Mass {
         if self.plants & PLANT_PW2 != 0 {
             return 0.0;
         }
+        if self.form != 0 {
+            return self.m8().m1(a, qq, p);
+        }
         let c = p[a] + (0.5 * qq[a]);
         let mut acc = 0.0f64;
         for s in self.beat.iter().filter(|s| s.axis == a) {
@@ -224,9 +243,12 @@ impl Mass {
         }
         (-self.mlam) * acc
     }
-    fn m2(&self, a: usize, p: [f64; 3]) -> f64 {
+    fn m2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
         if self.plants & PLANT_PW2 != 0 {
             return 0.0;
+        }
+        if self.form != 0 {
+            return self.m8().m2(a, l, p);
         }
         let mut acc = 0.0f64;
         for s in self.beat.iter().filter(|s| s.axis == a) {
@@ -275,12 +297,20 @@ fn filled(m: f64, u: &M2) -> (M4, C) {
 
 /// SPEC_HAND5 section 3: the integrand at one point.
 pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
-    assert!(field <= 3 && (plants & !PLANT_MASK5) == 0);
+    assert!((plants & !PLANT_MASK5) == 0);
+    pol_integrand5f(0, field, plants, lam, q, k)
+}
+
+/// HAND-8 (`SPEC_HAND8_MASS.md`): the integrand with the form `form` in `{0, 3, 5}`; `form = 0` is [`pol_integrand5`] bit for bit.
+pub fn pol_integrand5f(form: i32, field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
+    assert!(field <= 3 && (plants & !PLANT_MASK5) == 0 && [0, 3, 5, 3 | FORM_PM0, 5 | FORM_PM0].contains(&form));
     let rev = plants & (CARRIER_REV | PLANT_PW10) != 0;
     let (lt, lp) = if rev { (1, 0) } else { (0, 1) };
     let (lf, sf) = hand1::build_list(lt);
     let (lr, sr) = hand1::build_list(lp);
-    let mass = Mass { mlam: lam / 3.0, plants, beat: hand1::build_list(0).0 };
+    let beat0 = hand1::build_list(0).0;
+    let hops: Vec<(usize, f64)> = beat0.iter().map(|s| (s.axis, s.alpha)).collect();
+    let mass = Mass { mlam: lam / 3.0, plants, beat: beat0, form, lam, hops };
     let sgs = [1.0f64, -1.0];
     let qs: Vec<[f64; 3]> = sgs.iter().map(|&sg| scl3(sg, q)).collect();
     let kq: Vec<[f64; 3]> = (0..2).map(|g| add3(k, qs[g])).collect();
@@ -333,7 +363,7 @@ pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64;
             let pq = add3(p, qq);
             fd1(mass.m(p), mass.m(pq)).sc4(C::new(mass.m1(a, qq, p), 0.0))
         };
-        let mut e2k = fd1(mk, mk).sc4(C::new(mass.m2(a, k), 0.0));
+        let mut e2k = fd1(mk, mk).sc4(C::new(mass.m2(a, qs[0], k), 0.0));
         if plants & PLANT_PW3 == 0 {
             for g in 0..2 {
                 let pq = add3(k, qs[g]);
@@ -380,6 +410,17 @@ pub fn eval5(field: i32, plants: i32, lam: f64, q: [f64; 3], k: [f64; 3]) -> Opt
         return None;
     }
     Some(pol_integrand5(field as usize, plants as u32, lam, q, k))
+}
+
+/// HAND-8 (`SPEC_HAND8_MASS.md` section 1, amendment 1): [`eval5`] with the form word; a word outside `{0, 3, 5}` (with P-M0 as
+/// bit `0x100` on `3` or `5`) is refused.
+pub fn eval5f(form: i32, field: i32, plants: i32, lam: f64, q: [f64; 3], k: [f64; 3]) -> Option<[f64; 2]> {
+    let ok_in = |x: f64| x.abs() < 16.0;
+    if ![0, 3, 5, 3 | FORM_PM0, 5 | FORM_PM0].contains(&form) || !(0..=3).contains(&field) || (plants & !0x3f) != 0 || !(lam >= 0.0 && lam <= 4.0)
+        || !q.iter().chain(k.iter()).all(|&x| ok_in(x)) {
+        return None;
+    }
+    Some(pol_integrand5f(form, field as usize, plants as u32, lam, q, k))
 }
 
 /// SPEC_HAND5_AMEND1 section 3: the 64-point Gauss-Legendre box rule on the integrand; `None` when a point is refused.

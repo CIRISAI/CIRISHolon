@@ -191,49 +191,105 @@ Not merged:
   against `ts-build` in one (`holon-gpu/s1x/translate.mjs`), and `s1x-build` against `ts-build` in one
   (`kernel.wasm`).
 
-## 5. Outcome at the spin-down of 2026-12-13
+## 5. Outcome, 2026-12-14
 
-**Joined on `land/tiers-b6`:** `kernel/l2-build` (merge `32f0a47c`). The joined `kernel.wasm` is `264b69a2` (500
-pages; L2 on 497 and 498, HAND-1 on 499). It is rebuilt from the joined `src/`, so HAND-1 is at stage A2.
-- Every pin writer regenerates its committed pins byte for byte, `pinl2` and `pinl2 j` among them.
-  `holon-kernel-ref`'s tests pass.
-- L2G1 is green (`gatel2.mjs`). LJ1, LJ2a, LJ5, LJ3b kernel side and LJ6 are green (`gatel2j.mjs`). The regime is
-  500 pages before and after, with no import and no `memory.grow`.
-- `gate_hand1` and `gate_hand1_read` are green. Every other earlier gate is in its state on main.
-- Plants:
-  - `plantsl2.sh`: 8 of 9 caught. LP4 is NOT APPLIED. Its `sed` names line 1220 of `c0_beat2.wat`, and that line
-    moved at amendment 3. The file and the script are byte-identical to the branch head's, so the same holds there.
-  - `plantsl2j.sh`: JP1k, JP2, JP3 and JP5 caught. The run was stopped at the spin-down with JP7 to JP14 not run.
-- Owed for this join before the lead merges: the rest of `plantsl2j.sh`, `gatel2_record.mjs kernel`, and the four
-  before-a-merge checks (holonc, rungs, holonc ladder, end smoke).
+Every certified tier but B2X and GoldWorm is on `land/tiers-b6`. One module, `kernel.wasm` (`9c0fd57e`, 1786 pages),
+holds S0 to L1, L2, HAND-1, S1X lanes M and R, TS, and lanes C, D and W. Every S1X, TS, C, D and W fragment equals its
+certified branch's byte for byte. WC lands beside it as its own module, `kernel_wc.wasm`, byte-identical to its
+certificate. HAND-5's two forks and HAND-1's A2 build keep their bytes.
 
-**Joined and committed off the branch, checks not yet run:** five merges and one fix, on a detached worktree
-from `32f0a47c`. Their head is `fa7da058`, banked at `refs/bank/2026-12-13/land/tiers-b6-staged`.
-- `hand1/h5-light-gpu` (`e953369f`).
-- `hand1/h5-electron` (`5f30d8af`). `build_h5e.sh` rebuilds `kernel_h5e.wasm` (`fce15ab3`) byte for byte.
-- A fix, `b3b56261`. `build_h5.sh` leaves out L2's two fragments, so it rebuilds `kernel_h5.wasm` (`3cb5be4c`)
-  byte for byte. Without the fix it built `493e6e30`.
-- `kernel/final-spike` (`2574e43f`).
-- `unify/half1` (`e9b2300a`).
-- `omega/array-drive1-run` (`fa7da058`).
-- Their checks, written down and owed: `holon-kernel-ref` and `holon-unify` builds and tests; `pin_hand5` and
-  `pin_h5e` byte-identical; `gate_hand5` with its plants and `plants_hand5.sh`; `gate_h5e`;
-  `gate_hand1_drive5`; `half1 gates`; a `holon-gpu` build with no device run; the before-a-merge checks. Once
-  they pass, fast-forward `land/tiers-b6` to `fa7da058`.
+### Per module: the certificate, its named digest, the landed digest
 
-**The ruling on page 499 (the lead, 2026-12-13): route (c) for the S1X family, WC as its own module.** The next
-joins, in order:
-1. Copy every certified module that the records name, byte for byte, to `engine/kernel/certified/<sha256>.wasm`.
-   Add a manifest naming the records that cite each one (lane W `488faa8a`, lane R `c2e47b50`, TS `06805289`, WC
-   `539bbb3a` and `6fefc97a`, and the rest).
-2. A `SPEC_HAND1` amendment, committed alone. It moves HAND-1 above the lanes' top page and names the new base and
-   the one address in `gate_hand1.mjs`. Then the move, then `gate_hand1` at 65,536 points and its plants, with the
-   record.
-3. Merge `kernel/s1x-build`, then `kernel/ts-build`, then `kernel/lane-w`. Records are kept whole and
-   `kernel.wasm` is rebuilt from the joined sources. Each fragment's WAT digest is checked against its
-   certificate. Each tier's host-side gates are rerun, never the device gates.
-4. WC as `kernel_wc.wasm` from `src_wc/`, byte-identical, with its digest pinned. Then the path edits and WC's
-   host gates.
-5. The instruments on the joined tiers (section 3).
+| module | certificate | named digest | landed | equal |
+|---|---|---|---|---|
+| L2, with the joint rule | `L2_RESULTS.md`; `L2J_RESULTS.md` (outcome (g)) | `1a79f322`; `f48c20f7` | in `kernel.wasm` `9c0fd57e` | joined; both kept in `certified/` |
+| HAND-1 (stage A; A2) | `pins_hand1.sha256`; `pins_hand1_read.sha256` | `3694277f`; `519ce282` | in `kernel.wasm`, moved to page 1785 | joined; both kept in `certified/`; `519ce282` rebuilds from `src_fork499/` |
+| S1X lane M | `S1X_RESULTS.md`, outcome (b) | `00eb556f`, `240c722d`, `36f539a7`, `b083eb50` | in `kernel.wasm` | joined; fragments `d0` to `d5` byte-identical; kept in `certified/` |
+| S1X lane R, amendments 5 and 6 | `S1X_RESULTS.md`, (a); `ONE_READ1_AMEND5.md` | `7a6214de`; `c2e47b50` | in `kernel.wasm` | joined; kept in `certified/` |
+| TS | `TS_RESULTS.md`; `ONE_READ1_RESULTS.md`, letter (c) | `06805289` | in `kernel.wasm` | joined; `e0_two_sector.wat` byte-identical; kept in `certified/` |
+| lanes C and D | `S1X_RESULTS.md` amendment 7, (a) | `60a46681` | in `kernel.wasm` | joined; `d6`, `d7` byte-identical; kept in `certified/` |
+| lane W | `S1X_RESULTS.md` amendment 8, (a); `LANE_W_LOG.md` | `488faa8a`; `b135185d` | in `kernel.wasm` | joined; `d8`, `01_splitmix` byte-identical; kept in `certified/` |
+| WC, amendment 2's letter | `WC_A2_RESULTS.md`, `pinswc*.sha256` | `6fe2bdea` | `kernel_wc.wasm` `6fe2bdea` | yes, byte for byte (`cmp`) |
+| WC, amendment 1's letter | `WC_A1_RESULTS.md`, `ONE_READ1_AMEND5.md` | `539bbb3a` | kept in `certified/` | yes |
+| HAND-5 (light) | `pins_hand5.sha256` | `3cb5be4c` | `kernel_h5.wasm`, rebuilt from `src_fork499/` | yes |
+| HAND-5 (electron) | `pins_h5e.sha256` | `fce15ab3` | `kernel_h5e.wasm`, rebuilt from `src_fork499/` | yes |
 
-Owed later, as its own re-certification: joining WC into the one module.
+`engine/kernel/certified/` holds 21 certified kernels by sha256, with `MANIFEST.md` naming the records that cite
+each and `SHA256SUMS`. The `kernel.wasm` lines of `pinsx`, `pinsra`, `pinsrk` and the earlier tiers' digest files
+name the certified kernels. Those kernels are in `certified/`; every other line of those files checks.
+
+### The joins, in order, with their checks
+
+1. **`kernel/l2-build`** (`32f0a47c`).
+   - Pins regenerate byte for byte; `holon-kernel-ref`'s tests pass.
+   - Gates green: L2G1, LJ1, LJ2a, LJ5, LJ3b and LJ6.
+   - `plantsl2.sh`: 8 of 9 caught. LP4 is NOT APPLIED; its `sed` names a line that moved at amendment 3, and the
+     file is byte-identical to the branch head's.
+   - `plantsl2j.sh`: 10 of 10 caught. `gatel2_record.mjs kernel` is green.
+2. **`hand1/h5-light-gpu`, `hand1/h5-electron`, `kernel/final-spike`, `unify/half1`, `omega/array-drive1-run`**
+   (`4f25a2b9`).
+   - Fixes: one duplicate `pub mod beat2;` removed (both joins declared it). `build_h5.sh` and `build_h5e.sh` now
+     build from `src_fork499/`.
+   - Green: `pin_hand5` and `pin_h5e` byte-identical; `gate_hand5`, its plants and `plants_hand5.sh`; `gate_h5e`;
+     `half1 gates`; the `holon-gpu` build, with no device run.
+   - `holon-unify`: tests pass.
+   - G-D5 of HAND-1's fifth driver: five lines green (G-D5, G-D5t (i) ext and near, G-D5s (i), and P-D5 convicted).
+     Its case (iii), 132 million rule points three times, was stopped unread on two cores; that run is owed.
+3. **`engine/kernel/certified/`** (`d3447ec7`): 21 kernels, every one byte-checked against its sha256.
+4. **`SPEC_HAND1_AMEND1.md`** (`2b67fb3f`), committed alone. Then the move (`e011325a`): HAND-1 to page 1785, 91
+   addresses, memory 1786. On the joined kernel:
+   - `gate_hand1` is green at 65,536 points, bit for bit against the unchanged `pins_hand1.json`.
+   - `plants_hand1.sh` catches 4 of 4 (P-H2, P-H3, P-H4, P-H8), with the regime at 1786 pages.
+   - `gate_hand1_read` is green.
+5. **`kernel/s1x-build`, `kernel/ts-build`, `kernel/lane-w`** (`3e79acd2`, then the TS merge, then `0c051c42`).
+   - The page lines move to 1786.
+   - The GPU translator splits by tier, each file byte-identical to its branch: `translate.mjs` is lane-w's;
+     `translate_ts.mjs` is ts-build's, and its two callers point at it.
+   - `S1X_RESULTS.md` keeps every amendment's section whole.
+   - On the joined kernel:
+     - XW4 is green. It covers XA0's list, regenerated pins and tables, `gatec`, `gated`, `gatek`, `gatea` and
+       `gatets`; every pin, sha256 file, table and call file is unchanged in git.
+     - `gatex`, `gater` and `gatew` are green, with `pinsw.json` and `w_calls` regenerated byte-identical.
+     - Every earlier gate is in its state on main: S0, S1, S2, S3, S4, S1R and L1 green; gate3p's Q5, COPIES' cost
+       gate and LADDER's L6c as on main.
+     - `holon-closure`'s tests pass.
+   - The `holon-kernel-ref` examples build except `gater_ref.rs`. It matches a lane R `Call` enum that amendment 5
+     grew, and it is byte-identical on `kernel/s1x-build`, so it fails there too. Mending it is owed to lane R.
+6. **`kernel/wc-build` as `kernel_wc.wasm`** (`4c1cc571`, with `8127643e`).
+   - Path edits only.
+   - Green: `pinwc` and stages a1 to a3 byte-identical; `pinswc`, `pinswcb` and `pinswcc` check; `gatewc`, `gatewca`,
+     `gatewcb` and `gatewcc`.
+   - `wca_rows.json` regenerates equal except its recorded `ldd --version` line (the machine's glibc moved from
+     `2.39-0ubuntu8.12` to `8.13`), so `pinswca.sha256` names the committed file, which is kept.
+   - `plantswc.mjs`: 9 of 10 caught. WP2 is NOT APPLIED; its edit names a line that a later amendment changed, and
+     the fragment is byte-identical to the branch head's.
+7. **`unify/mixing-higgs`** (`53ecddc4`): HIGGS-1's instrument; `higgs1 gates` green.
+8. **`origin/main`** merged with no conflict (`f008c9c1`).
+9. The before-a-merge checks (holonc, rungs, holonc ladder, end smoke) are green at every head above.
+
+### HAND-1's `atan2` against its referee (the lead's question of 2026-12-13)
+
+- **The fault.** `d0_hand1.wat`'s `$h1_atan2` is fdlibm: with `k > 60` it sets `m &= 1`, so for `x < 0` it returns
+  `PIO2 + 0.5 PI_LO`, which rounds to `0x3FF921FB54442D18`. That is the correctly rounded `atan2`.
+- **The referee.** HAND-1's referee calls `bk_trig::atan2_k` (`hand1.rs` line 161). It applies the quadrant by `x`'s
+  sign there and returns `PI - (z - PI_LO)` = `0x3FF921FB54442D19`, one ulp above.
+- **Which SPEC_L2 defines.** SPEC_L2 section 1 cites "fdlibm `e_atan2.c` restricted to that half plane", and L2's own
+  certified kernel (`$b2_atan2`) and referee (`beat2::atan2_k`) carry `m &= 1`. Its sentence "Then `z` when `x > 0`,
+  `PI - (z - PI_LO)` when `x < 0`" omits that step, and `bk_trig` (with the BARRINGTON-4 and -5 tiers) follows the
+  sentence. By the fdlibm it cites, the kernel's is right.
+- **Where it can matter.** The case needs `x = s < 0` with `|s| < 2^-60 |v|` (exponent gap above 60).
+- **The probe.** `$h1_atan2` was built with a trap on exactly that case and run through every pinned point. It did
+  not fire once, so no pinned point has the case:
+  - HAND-1, 65,536 points (`gate_hand1`);
+  - A2's 65,536, 224, 16,384 and 1,200 calls (`gate_hand1_read`);
+  - HAND-5's 16,384 points and its plants (`gate_hand5`, `--plants`).
+- **Owed.** The read points (HAND-1 stage 1's 108 integrals and HAND-5's light lines) are a run on the same probe.
+
+### Next
+
+1. `kernel/b2x` (page 1784) and `kernel/goldworm` (pages 1078 to 1205) join the same way.
+2. The instruments on the joined tiers: `omega/first-heat3-run`, `first-fill1-run`, `dl2-wash1-run`,
+   `unify/third-join1-amend4`, `join-rate1-run`, `rank-ratio1-run`, `omega/one-read1-hosts`, `one-read1-run` and
+   `unify/word-cost4` (the WC host, on `kernel_wc.wasm`).
+3. Joining WC into the one module, with its own re-certification.
+4. HAND-1's referee `atan2` against SPEC_L2's cited fdlibm, which is the lead's ruling.

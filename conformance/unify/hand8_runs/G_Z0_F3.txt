@@ -1,0 +1,33 @@
+HAND-8, G-Z0 at F3 (form word 3) on the rebuilt checks binary (source engine/crates/holon-kernel-ref/examples/hand6_checks.rs sha256 9cc51d69409c428799e621ab6287c6942cea624b39d6b70c2356905fe48947ab, binary c39470695341b9cb201630056613b53552d1901668d038f61cc18141f7b87c18), with HAND8_AMEND2's references and F3's ridge rule, host, through grace-sched, 2026-12-14. The red runs under the old binary are G_Z0_F3_red_old_binary.txt.
+
+## gz0 1 --form 3, exit 0
+(form word 3)
+G-Z0 lam 1: 31 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.73792 x 6 at (-0.3123, -0.0000, -0.0000) pi
+  half-gap 0.96864 x 6 at (0.0000, -0.0000, -0.6648) pi
+  half-gap 0.98765 x 3 at (-1.0000, -0.0000, -0.0000) pi
+  half-gap 0.99971 x 8 at (-0.4997, 0.4997, 0.4997) pi
+  half-gap 0.99985 x 3 at (-1.0000, -1.0000, 0.0000) pi
+  half-gap 0.99999 x 4 at (-0.7879, -0.7879, -0.7879) pi
+  strips: through the minima 0.26806; the 3 x 48^2 family smallest 0.27049, 1 % 0.3018, median 1.1961; delta 0.26806; N = 128, N' = 96, N'' = 64; Newton runs not converged 672 (smallest half-gap at their seeds 1.2003)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 1.053e-4 (>= -1e-12); smallest bound 0.7737 (>= 0.95)
+  ridges held by the strip (HAND8_AMEND2): the axis lines through the 20 points 0.30345 against delta 0.26806; half-gap there 0.7754 against g 0.73792
+  g_lam 0.73792 (7.379e-1) >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.73792 and 0.26806 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.4919; 0.99 g = 0.73054
+
+## gz0 3.141599 --form 3, exit 1
+(form word 3)
+G-Z0 lam 3.141599: 29 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.00000 x 1 at (-1.0000, -1.0000, -1.0000) pi
+  half-gap 0.00002 x 4 at (-0.7879, -0.7879, -0.7879) pi
+  half-gap 0.00047 x 3 at (-1.0000, -1.0000, 0.0000) pi
+  half-gap 0.00089 x 8 at (-0.5000, -0.5000, 0.5000) pi
+  half-gap 0.03878 x 3 at (-1.0000, 0.0000, -0.0000) pi
+  half-gap 0.09810 x 6 at (-0.0000, -0.6671, 0.0000) pi
+  strips: through the minima 0.00001; the 3 x 48^2 family smallest 0.03344, 1 % 0.0709, median 0.4979; delta 0.00001; N = 1302624, N' = 1302592, N'' = 1302560; Newton runs not converged 292 (smallest half-gap at their seeds 1.2117)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 1.872e-4 (>= -1e-12); smallest bound 0.5474 (>= 0.95)
+  ridges held by the strip (HAND8_AMEND2): the axis lines through the 20 points 0.17918 against delta 0.00001; half-gap there 0.5476 against g 0.00000
+  g_lam 0.00000 (4.350e-7) >= 0.05: NOT READ; ridge clause: green; at lam = 1 the survey's 0.73792 and 0.26806 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1000; 0.99 g = 0.00000
+
+G-Z0 green at F3, lam = 1: g_f 0.73792 and delta_f 0.26806 equal the survey's; grid 128 / 96 / 64; the ridges held by the strip (0.30345 against delta_f 0.26806; their half-gap 0.7754 against g_f), the half-gap minus the bound 1.053e-4 >= -1e-12. P-Z0 at F3's closing (lam = 3.141599): NOT READ, half-gap 4.35e-7 against 0.05, caught.

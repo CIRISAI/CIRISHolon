@@ -109,10 +109,19 @@ fn gz0(lam: f64) -> bool {
     }
     println!("  ridges: {} points, G {:.3} to {:.3}; smallest half-gap minus the bound {:.3e} (>= -1e-12); smallest bound {:.4} (>= 0.95)", rp.len(), gmin, gmax, worst_excess, bmin);
     let ok_g = g >= 0.05;
-    let ok_r = worst_excess >= -1e-12 && bmin >= 0.95;
-    let ok_ref = if lam == 1.0 { (g - 0.11104).abs() <= 1e-4 && (delta - 0.0687).abs() <= 1e-4 } else { true };
-    println!("  g_lam {:.5} ({:.3e}) >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: {}",
-        g, g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, if ok_ref { "green" } else { "RED" });
+    // HAND8_AMEND2: F3's ridges are held by the strip (the three axis lines through each ridge point at least delta_f), F5's
+    // and F0's by the bound
+    let ok_r = if form() == Form::F3 {
+        let mut sr = f64::INFINITY;
+        for k in &rp { for d in 0..3 { let mut p = *k; let t0 = p[d]; p[d] = 0.0; let x = strip_at_f(form(), lam, p, d, t0); if x.is_finite() { sr = sr.min(x); } } }
+        println!("  ridges held by the strip (HAND8_AMEND2): the axis lines through the 20 points {:.5} against delta {:.5}; half-gap there {:.4} against g {:.5}",
+            sr, delta, rp.iter().map(|k| half_gap_f(form(), lam, *k)).fold(f64::INFINITY, f64::min), g);
+        worst_excess >= -1e-12 && sr >= delta
+    } else { worst_excess >= -1e-12 && bmin >= 0.95 };
+    let (rg, rd) = match form() { Form::F0 => (0.11104, 0.0687), Form::F3 => (0.73792, 0.26806), Form::F5 => (0.24369, 0.09440) };
+    let ok_ref = if lam == 1.0 { (g - rg).abs() <= 1e-4 && (delta - rd).abs() <= 1e-4 } else { true };
+    println!("  g_lam {:.5} ({:.3e}) >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's {} and {} within 1e-4: {}",
+        g, g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, rg, rd, if ok_ref { "green" } else { "RED" });
     println!("  r_c = max(0.1, 2 g / 3) = {:.4}; 0.99 g = {:.5}", (2.0 * g / 3.0).max(0.1), 0.99 * g);
     ok_g && ok_r && ok_ref
 }

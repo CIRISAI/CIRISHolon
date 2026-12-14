@@ -589,7 +589,7 @@ fn put(labels: &mut Vec<Label>, view: &View, at: Option<[f64; 2]>, text: &str, s
         (x - 10.0 * d, 1)
     };
     let ly = if side == 0 { y - 22.0 * d } else if side == 2 { y + 12.0 * d } else { y - 8.0 * d };
-    labels.push(Label { at: None, text: text.to_string(), x: lx, y: ly.clamp(14.0 * d, (h - 24.0 * d).max(14.0 * d)), align, style, colour });
+    labels.push(Label { at: Some([x, y]), text: text.to_string(), x: lx, y: ly.clamp(14.0 * d, (h - 24.0 * d).max(14.0 * d)), align, style, colour });
 }
 
 // ---------------------------------------------------------------------------------------

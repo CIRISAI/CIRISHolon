@@ -170,6 +170,21 @@ impl Scene for Shake {
         self.two.rail.set(Some(t));
         Some(Z_NEAR + (Z_FAR - Z_NEAR) * Self::back_at(t))
     }
+    /// The spotlight on what each sentence names: the shake's pulse (beats 1 to 3), then the faint
+    /// hum, the dot at the bar's start (beats 4 and 5).
+    fn spotlight(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 3]> {
+        let d = view.dpr as f32;
+        if beat <= 2 {
+            let x = x_of(self.one.run.tier().ld_mean());
+            let o = [ORIGIN_X, TRACK_Y, 0.0];
+            let [px, py] = view.project([x + o[0], o[1], 1.0 + o[2]])?;
+            return Some([px as f32, py as f32, 26.0 * d]);
+        }
+        let w = ((view.width - view.inset_right) as f32 * 0.75).min(560.0 * d);
+        let x0 = 0.5 * ((view.width - view.inset_right) as f32 - w);
+        let y2 = crate::SAY_TOP * d + 6.0 * d + 60.0 * d;
+        Some([x0 + 2.0 * d, y2 + 9.0 * d, 12.0 * d])
+    }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
         let b = self.beat();
         let mut labels = Vec::new();
@@ -199,10 +214,10 @@ impl Scene for Shake {
             let mut bar = Instance::new(Kind::Quad, [x0 + 0.5 * w, y + 9.0 * d, 0.0], [w, 18.0 * d, 0.0]).colour([BONE[0], BONE[1], BONE[2], 210]);
             bar.aux[0] = 4.0 * d;
             marks.push(bar);
-            labels.push(crate::Label { at: None, text: format!("what a telescope can reach: {Q_BAR:.4e}"), x: x0, y: y + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
+            labels.push(crate::Label { at: Some([x0 + 0.5 * w, y + 9.0 * d]), text: format!("what a telescope can reach: {Q_BAR:.4e}"), x: x0, y: y + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });
             let y2 = y + 60.0 * d;
             marks.push(Instance::new(Kind::Disc, [x0 + 2.0 * d, y2 + 9.0 * d, 0.0], [2.0 * d, 0.0, 0.0]).colour([AMBER[0], AMBER[1], AMBER[2], 255]));
-            labels.push(crate::Label { at: None, text: format!("the hum today: {Q_PIVOT:.4e}, {Q_RATIO:.3e} of the bar"), x: x0, y: y2 + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [AMBER[0], AMBER[1], AMBER[2], 240] });
+            labels.push(crate::Label { at: Some([x0 + 2.0 * d, y2 + 9.0 * d]), text: format!("the hum today: {Q_PIVOT:.4e}, {Q_RATIO:.3e} of the bar"), x: x0, y: y2 + 22.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [AMBER[0], AMBER[1], AMBER[2], 240] });
             labels.push(crate::Label { at: None, text: "the engine's banked run".into(), x: x0, y: y2 + 44.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [150, 160, 154, 230] });
         }
         Overlay { marks, labels }

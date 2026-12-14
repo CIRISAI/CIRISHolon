@@ -1,0 +1,5 @@
+grace-sched: 194610-558e88 queued: holon:c131 rank-ratio1 gcells after amendment 1, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 194610-558e88 running (cap 3.0 GB, KSM merge on): nice -n 19 ./drive.sh gcells /home/emoore/CIRISHolon/.claude/target-rratio/release/examples /home/emoore/CIRISHolon/.claude/data-rratio logs
+DONE G-REPLAY, G-ONE, G-SAME (per start, see gcells.txt), G-FORM
+grace-sched: 194610-558e88 done: rc 0, 2 s, need 0.07 GB (memory.peak 0.15, estimate 1.5)
+EXIT 0

@@ -1,0 +1,13 @@
+G-TURN box 27 C0x34: 648 of 648 requests carry the turn 7.5954861e-4 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C0: 648 of 648 requests carry the turn 7.5954861e-4 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C0x14: 648 of 648 requests carry the turn 7.5954861e-4 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C34: 648 of 648 requests carry the turn 1.5190972e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C1: 648 of 648 requests carry the turn 1.5190972e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C14: 648 of 648 requests carry the turn 1.5190972e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C2x34: 648 of 648 requests carry the turn 3.0381944e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C2: 648 of 648 requests carry the turn 3.0381944e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 27 C2x14: 648 of 648 requests carry the turn 3.0381944e-3 to the bit, branch C's base and V-C's plane
+G-TURN box 27 Z34: 648 of 648 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 27 Z12: 648 of 648 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 27 Z14: 648 of 648 requests carry the turn 0.0000000e+0 to the bit, branch C's base and V-C's plane
+G-TURN box 27 GREEN: 0 of 7776 differ

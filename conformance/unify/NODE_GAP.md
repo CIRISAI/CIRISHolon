@@ -54,6 +54,7 @@ moves with `k`, and `U (k)` turns the spin. Its levels' bound needs two things M
 
 With both, the 4 by 4 bound follows from point 4 (for `U`) and from the same Lipschitz bound for `E`'s angle `m (k) / 2`.
 Whether to write them into this repository's Lean or to wait for Mathlib is the research lead's.
+Paid by NORMAL-GAP (`NormalGap.lean`, `node_gap_4x4`, #424).
 
 The other two pieces of `GAPPED_NO_LOG.md`, one sentence each:
 - **The light response as a zone sum** is a Lean definition of the record's, the response `HAND5_STAKE.md` section 2

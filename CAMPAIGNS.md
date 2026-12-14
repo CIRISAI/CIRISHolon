@@ -383,6 +383,13 @@ The sources are opened in
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value. Bracketed by hand (`TABLE_ROWS1_NOTE.md`): `118.9` to `135.8` GeV over the partner window, measured
   `125.25`. Next: the engine's run at the spectrum campaign 136's tan beta fixes.
+  HIGGS-1 read (2026-12-13, frozen `3d92eb7b`, read `f5158b2f` on `unify/mixing-higgs`, `HIGGS1_RESULTS.md`): on
+  HALF-1's boundary at `8 pi`, in the degenerate spectrum, Eq. (9) of hep-ph/9504316 gives `m_h = 109.83` GeV with no
+  stop mixing (Z-BELOW) and `124.36` GeV at maximal mixing (X-NONE-LOW, `0.89` GeV under the measured `125.25`, inside
+  the formula's own 3 GeV), at the joint root `m_S = 808.3` GeV, tan beta `49.29`. The measured value is reached for
+  degenerate partners from `967.5` GeV inside HALF-1's window. The row reads the formula's own bar, 3 GeV (line Z's): the
+  lead session's ruling, delegated by the research lead ("the bar is your call", 2026-12-14); the row stays partly. Owed:
+  the stop mixing from the walk; the non-degenerate spectrum with its sbottom and stau terms.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -583,6 +590,13 @@ The sources are opened in
   of one 6 by 6 form, the six copies with their spin, give the measured rate of every light start at a median
   within `0.04 %` at the smallest turn (`0.98681` to `1.01509` over the 5 runs). Next line: the form's levels at
   the size of turn the hand gives (44), against the measured mass ratios, with the mixing (135).
+  RANK-RATIO-1 read (2026-12-13, `conformance/unify/RANK_RATIO1_RESULTS.md`; stake `e21d0f4e`, amendment 1 `a416855d`;
+  run on `unify/rank-ratio1-run` at `dd8c9fb6`): every gate green on the boxes of 15, 21 and 27, every gate plant
+  convicted, the second read equal on 36 of 36 tables. All eight lines fire R-NOT-READ: `e_3` changes its law with the
+  box, and on the box of 15 the even start is not lighter than the odd. The light levels cross with the read's rate
+  (the odd pair rises with it, the even three fall), on 7, 5 and 5 of 9 cells; `o_2 / o_1 = 3.993`, `4.005`, `4.000`
+  against `4`. No ratio is read. Owed: a pairing whose mass order holds (this campaign's next stake), and the read's
+  own rate (campaign 44's HAND-6).
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read
@@ -700,6 +714,23 @@ The sources are opened in
   record written whole into its cell at every scale (the read's bit, the step's word, the horizon's quarter nat per
   Planck area), so `hfill` holds and `1 / alpha_U = 8 pi` is derived at the cell. Owed: the carry from the cell to
   the meeting scale (this campaign), and the field the spectrum feels whose turn per hop is `w A`.
+  The carry (`lean/CIRISHolon/ForceWholeCarry.lean`, 8 theorems; `FORCE_WHOLE_CARRY.md`; survey
+  `SURVEY_GAUGE_CARRY.md`): with the whole at every scale on one multiplet, the coupling is equal at every scale of
+  the interval, so `1 / alpha_U = 8 pi` holds at the meeting scale if the sixteen are one multiplet from the cell
+  down to `M*`, and the unified running there has `b_U = 0` (`no_run_on`, `b_zero`). The three sixteens of
+  supersymmetric SO(10) give `b = -18`, so the rest of the content above `M*` must carry index 18: the finite-
+  unification condition, credited to Kapetanakis, Mondragon and Zoupanos, Jones and Raby, and Heinemeyer,
+  Mondragon, Tracas and Zoupanos. HALF-1's room: `|b_U| <= 0.111` in DR-bar over 6.70 e-folds, inside the scheme
+  shift. Owed: the content above `M*` from the walk, the partner scale from the walk, the walk's matching
+  constant to the scheme.
+  The content counted (2026-12-14, `conformance/unify/CARRY_CONTENT_NOTE.md`, arithmetic in
+  `carry_content/carry_content.mjs`): of 4,320 contents built from the record's pieces, 90 have `b_U = 0`; the
+  finiteness rows leave 12, each with a net of 0 or 2 families, as Kapetanakis, Mondragon and Zoupanos state for
+  their SO(10) proposal. No three-family content of the record's pieces is one-loop finite, so the carry is not a
+  four-dimensional identity with those pieces. In the wall picture TRIPLET-C1's survivors have `1 / alpha(M_s)` of
+  `26.77` to `28.16` (`26.34` at `x -> 1`) against `8 pi`; which coupling the whole fixes there is undecided on
+  the record. Owed: CARRY-WALL-1 (staked on `unify/carry-content`: `8 pi` imposed at the cutoff, `alpha_s(M_Z)`
+  read), or content outside the record's pieces.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -763,6 +794,16 @@ The sources are opened in
   vacuum response growing as `H` that crosses `w = -1` at `z ~ 0.67` (C61). Deliverable: the organised portion's
   dependence on the horizon count, derived from the walk, and the `w(z)` it gives, so that the frame's answer is on the
   record before the survey's changing `w` reaches or misses 5 sigma; read against the survey's `w0`, `wa`.
+- **143. The lattice's size.** The census of returns holds for every `L` (paper 2): the periods are the divisors of `L`,
+  with 3 and 6 when 8 divides `L`. The eight returns of step 7 are those of `L = 32`. Deliverable, a run owed, staked
+  before it is run: what in the walk fixes `L`. Opened 2026-12-14 on the research lead's ruling (tower review, item M18).
+- **144. The cell from the palindrome's anisotropy.** The frame's first unevenness is `-(1/6) |k|^3 S` (paper 1,
+  Section 5). Deliverable, a run owed, staked before it is run: the bound on the cell from Lorentz-violation data by
+  Mlodinow and Brun's method (2025), set against `4 sqrt(ln 2) / 3` Planck lengths. Opened 2026-12-14 on the research
+  lead's ruling (tower review, item S11).
+- **145. The sixteen's interactions.** Deliverable, a run owed, staked before it is run: why the complete sixteen, with
+  coloured and charged words, neither annihilates nor scatters, and its abundance through BBN and the CMB; with campaign
+  136's one sixteen for each baryon. Opened 2026-12-14 on the research lead's ruling (tower review, item M8).
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before
@@ -891,6 +932,12 @@ The sources are opened in
   (`node_no_log_4x4`). So the no-logarithm chain closes at each gapped node of the full carrier. Left: light's
   response on `W` written in Lean as that zone sum. HAND-6's numeric gate on the gap stays, as a cross-check of the
   node hypothesis (`Q(k_n) = s` real), which HAND-5's G-W0 reads at all 36 nodes.
+  CARRIER-SPECTRUM (`lean/CIRISHolon/CarrierSpectrum.lean`, 50 theorems): the carrier's spectrum in closed form,
+  `W = (cos Phi) 1 - i A` with `A^2` a scalar (`carrier_closed`, `W_closed`), so its levels are exactly
+  `cos Phi -+ i sin Phi` with `cos Phi = s cos m` at every mode; the gap is exact, and near a node the filled and
+  empty levels stay `2 sin mu - 10 |k - k_n|_1` apart with no perturbation bound (`node_gap_closed`,
+  `node_no_log_closed`). Convergent with D'Ariano and Perinotti's Dirac automaton (PRA 90, 062106, 2014, Eqs. 36,
+  37: `cos omega_D = sqrt(1 - m^2) cos omega_W`), credited.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's
@@ -1188,6 +1235,13 @@ about any sample of material.
   carries its light mass (the rule takes the matter-order member, `22.392`, gap ratio `33.361`; the orbit's sum gives
   `38.333`), that the rule's read runs across the middle axis, the rows the rule leaves out, and the single-pass dose
   law `1 / g` as a read.
+  The member (2026-12-14, `lean/CIRISHolon/NuOrbitMember.lean`, 21 theorems): on the carrier each level holds
+  matter order with weight `(1 + eps b / r) / 2`, half and half at a node, and one order alone only with the read's
+  mass off; the third orbit at matter weight `w` is `12 + 6 sqrt 3 (2w - 1)`, so `22.392` is `w = 1`, the level's
+  own mixture gives `12` (gap ratio `9.533`) and the whole `24` (`38.333`). Neither the carrier nor a record written
+  whole fixes the member. The keystone's plane lies across colour's diagonal, which is not its own CPT image. Two
+  named hypotheses stand: H-MEMBER (the matter-order member carries the mass) and H-LINE (the rule's read runs
+  across the middle axis).
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

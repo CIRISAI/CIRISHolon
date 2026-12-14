@@ -76,11 +76,15 @@ and on **the walk's first frame** (campaign 117).
 - **Where it starts matters, and the start it needs is the first frame.** FIRST-HEAT-1, read, on the
   frame's own ladder (fixed in proper time; `FIRST_HEAT2_D0_RULING.md`): from an empty bath at the
   reheating ceiling a bath alone does not make the excess (all eight rows), and an empty start makes
-  it with the wrong sign (FH2). At the measured cell width, filling the heavy states with one to two
-  times their equilibrium number, for under 1.5 % of the radiation's energy, makes it (FH4,
-  `FIRST_HEAT1_AMEND1_RESULTS.md`). The record's own thermal start is a bath at a hundred times the
-  heavy mass: at the Planck scale. The walk's first frame puts a bath there, at `z = 0.0109` against
-  the record's `0.01`. Nothing equilibrates that early, so the first frame is an initial condition the
+  it with the wrong sign (FH2). At the measured step read as one cell (`3.53` Planck lengths), filling
+  the heavy states with one to two times their equilibrium number, for under 1.5 % of the radiation's
+  energy, makes it (FH4, `FIRST_HEAT1_AMEND1_RESULTS.md`). The record's own thermal start is a bath at a
+  hundred times the heavy mass: at the Planck scale. The walk's first frame puts a bath there. At the
+  cell's own length, `4 sqrt(ln 2) / 3 = 1.110` Planck lengths, the bath fits inside the first frame's
+  capacity (`0.8794` of it), its gravitational waves leave `r = 4.8e-73`, and the walk started there
+  gives the record's excess to `7.0e-6` (FIRST-HEAT-3, `FIRST_HEAT3_CELL_RESULTS.md`); the heaviest
+  state started empty there asks for a filling rate equal to the expansion at the first frame, `428`
+  times the published leading-order rate (FIRST-FILL-1). Nothing equilibrates that early, so the first frame is an initial condition the
   walk must state. A standard inflationary history cannot reach it: it would make the CMB's
   gravitational waves about a billion times too large. So the walk's earliest epoch must break one of
   the standard assumptions (a known route is a squeezed state, which can lower the waves below the
@@ -385,7 +389,7 @@ energy share today is `0.6849`.
 The read taken relative to the three copies: one read gives exactly one of three copies a mass. For every axis and
 strength of the read the other two copies take none: that is proved (`OneClass.one_class_read`, the plane's offsets
 staying in one class by `OneClass.plane_in_one_class`, with the all-ones algebra `Locks.J_sq`). The read's own copy
-takes `Gamma_1 = 1.194707e-1` on 1,296 of 1,296 modes: that is staked and read, a hit under amendment 1.
+takes `Gamma_1 = 1.194707e-1` on 1,296 of 1,296 modes: that is read, a hit under amendment 1.
 
 *Paper 7. Drafted on the keystone's reading (`papers/7`); campaign 130 is read, and campaign 131's lines D7 and D8 are read.*
 
@@ -408,7 +412,7 @@ walk, and five sub-steps is the least. It rests on `StraightLine.lean` step 12.
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
-**In plain words.** Let the walking particle feel light. On the beat it slows by one number, `0.0205` for each unit of coupling, the same in all three directions, with nothing in it that grows as the grid is refined. One setting of that size gives the electron and light one speed. The geometry of the walk fixes the number. The same beat cut into more steps pays less; ours is the coarsest cut, read from its own start, and among cuts read that way it pays the most.
+**In plain words.** Let the walking particle feel light. On the beat it slows by one number, `0.0205` for each unit of coupling, the same in all three directions, with nothing in it that grows as the grid is refined. One term of that size gives the electron and light one speed. The geometry of the walk fixes the number. The same beat cut into more steps pays less; ours is the coarsest cut, read from its own start, and among cuts read that way it pays the most.
 
 - **Where an interacting electron's speed can run.** At one loop the electron's speed against light's
   can grow as the logarithm of the regulator only where the photon is soft and the walk matrix is `+1`:
@@ -431,14 +435,14 @@ walk, and five sub-steps is the least. It rests on `StraightLine.lean` step 12.
 first band the interacting electron and light differ in speed by one number, the band price,
 `X_F = 0.02051` for each unit of the coupling (`kappa = -0.810`): the same along the three directions to
 `6e-9`, with no regulator in it, computed from the beat alone with nothing fitted
-(`conformance/unify/LORENTZ3C_ROUTE_R.md`). One setting of that size gives the electron and light one
-speed. The walk fixes the setting's size; what is chosen is the point at which it is read, and how the
+(`conformance/unify/LORENTZ3C_ROUTE_R.md`). One term of that size gives the electron and light one
+speed. The walk fixes the term's size; what is chosen is the point at which it is read, and how the
 price moves with that point is known in closed form: the origin's share is `2/3 + ln[a^2 / (b^2 + (3 p)^2)]`
 in units of `1 / (16 pi^2)` for a reading at energies `a`, `b` and momentum `p` in units of the regulator. On the single frame the same electron alone is priced at `kappa = -3.063`, nearly four
 times as much, and the frame with its partners at `-6.56`.
 
 **The speed of light is locked at one loop.** The bar was set before the run: on the beat, no
-regulator in the shift, the same in all three directions, and cancelled by one stated setting. The
+regulator in the shift, the same in all three directions, and cancelled by one stated term. The
 band price meets each clause, and it has converged: `0.0204696`, `0.0205132`, `0.0205138`, `0.0205138` and `0.0205139` at the
 second to sixth resolutions. The partners' loop on the beat also comes to one number,
 `0.0103789` at the second resolution, alike in the three directions to `1e-12`; its staked reading
@@ -479,7 +483,7 @@ The read taken relative to the momentum it leaves alone. It rests on two theorem
 one fixes exactly the vectors along its axis (`Read.read_fixes_iff`), and the origin of the momentum zone does not
 turn over a beat (`Forced.origin_no_turn`).
 
-**In plain words.** A beat turns each pattern's flavour by an amount set by its momentum, and the read is tilted to that turn. A pattern whose turn over a beat is a whole number of revolutions stands along the read's axis every beat, and the read leaves it alone. The turn is zero at one momentum, the origin, and nowhere else. A state held there costs nothing; a state anywhere else pays rent every beat. Two words of the sixteen sit at the origin: the electron's and the neutrino's.
+**In plain words.** A beat turns each pattern's flavour by an amount set by its momentum, and the read is tilted to that turn. A pattern whose turn over a beat is a whole number of revolutions stands along the read's axis every beat, and the read leaves it alone. The turn is zero at one momentum, the origin, and nowhere else. A state held there costs nothing; a state anywhere else pays rent every beat. Two words of the sixteen sit at the origin: the lepton doublet's two words, charges `-1` and `0`; which family is light is campaign 131's.
 
 - **The thirty-six nodes (NODES-READ-1, campaign 100).** On the beat's 36 nodes, at `delta = 3/512`,
   `h = 2/512` and again at ten times `delta`, the turn vanishes at the origin and at no other node, the smallest
@@ -493,7 +497,7 @@ turn over a beat (`Forced.origin_no_turn`).
   of 32,768 modes, which holds the origin, the origin keeps modulus `1.000000000000000` at every place of the beat,
   and the largest modulus off it is `0.999644817217` (`conformance/omega/HELD_READS1_RUN.txt`, line D3).
 - **The sixteen words (WORD-COST-1 to -3, campaign 136 (a)).** Held on the certified kernel tier WC at
-  `delta = h = 0.02` and `a = 0.01`, the two words on the origin corner, the electron's and the neutrino's, hold at
+  `delta = h = 0.02` and `a = 0.01`, the two words on the origin corner, the lepton doublet's two words, hold at
   zero rent, and the fourteen words on corners that turn pay within `3.05 %` of one another, the kernel's rents
   equal to the referee's bit for bit (`conformance/unify/WORD_COST_RESULTS.md`). The stake was met: a hit. The
   free momentum is one sharp mode: held over its corner's part of the zone, the origin's word has no weight on
@@ -566,11 +570,11 @@ that confirm that content confirm the frame as much as the others.
 | three families | 7 | measured | measured | derived (three copies of every word: a frame moves the front one cell in each of three directions, three cells along colour's axis, and a walk whose step is three cells is the walk on a lattice three times finer, proved in Lean and run on the kernel and on the chip; one read makes one heavy, for every axis and strength of the read, proved in Lean for a state held on one class; read on 1,296 of 1,296 modes, a hit under amendment 1); owed: the masses of the two light families and the ninefold (campaign 131) |
 | gauge couplings | 14 | 3 measured | 2 measured, the third derived | partly: 1 measured, two derived, the meeting scale `1.353e16` GeV from the horizon and the Higgs value (`sin^2 theta_W = 0.2317`, `alpha_s = 0.1179`); the unified coupling `1 / alpha_U = 8 pi` derived at the cell from the act written whole (holonomics, ruled 2026-12-13; `ForceWholeJoin.lean`), its carry to the meeting scale owed (136) |
 | top and bottom masses | 11 | measured | derived from tau | derived from tau |
-| other fermion masses, quark mixing, Higgs | 11 | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window (measured `125.25`); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
+| other fermion masses, quark mixing, Higgs | 11 | measured (free parameters) | partly: the Higgs bracketed by the partners; the rest measured | partly: the Higgs bracketed, `118.9` to `135.8` GeV over the partner window by hand, and `109.8` to `124.4` GeV across the stop mixing at the frame's partner scale on the engine (HIGGS-1; measured `125.25`, inside the formula's 3 GeV at maximal mixing); the stop mixing from the walk owed (campaign 88); the light families and the mixing owed as derivations (campaigns 88, 131, 135) |
 | strong CP (`theta_QCD`) | 7, 11 | open | open | derived (the walk carries no phase and is its own mirror, and a mass is what the read takes: for every walk, every read that keeps the whole and every breaking, that form is Hermitian and non-negative, so `arg det(M_u M_d) = 0`, proved in Lean (`StrongCP.lean`); the mixing keeps its phase; unobservable at rank one; owed: the size of that phase, campaign 135) |
 | neutrino masses exist | 11 | open | derived (seesaw) | derived (seesaw) |
 | neutrino mass values | 11 | measured | measured | partly: all three stated with no neutrino measurement, `2.24`, `8.96`, `50.17` meV; the form `1 / g^2` from the moving read and the seesaw; the choice of the three patterns owed (campaign 118); the gap ratio `33.361` is frozen ahead of its measurement |
-| matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
+| matter over antimatter | 6, 10 | open | partly: mechanism, size fitted by a CP phase | partly: mechanism with no CP phase, and antimatter's opposite step order derived from CPT; the loop closes on the measured horizon at tan beta `51.9`, giving `K = 2.86`, with the lightest neutrino `2.24` meV and the sum `61.37` meV as outputs of the horizon, evaluated in the loop; owed: one tan beta for the join and the top (campaign 136) and the size from the first frame (campaign 117) |
 | dark energy | 14 | measured | measured | derived: `w = -1`, and dark energy as a count of frames, `Lambda x cell area = 3 / N^2`, share `(n / N)^2 = 0.685`; the cell is `4 sqrt(ln 2) / 3 = 1.110` Planck lengths, the step's one word counted whole (proved, `ClosedGroup.lean`), inside the measured `1.08` to `1.24`; a fixed core and a priced record. The count from the join comes to `0.64` to `1.89` of the measured horizon across tan beta `48.9` to `55` at a cell of one Planck length, and one tan beta for it is campaign 136's |
 | dark matter | 3, 12 | open | partly: a candidate | derived (the complete sixteen, balanced in every charge, one for each baryon; a closed set's mass is its count of words: a word is held by its contacts, and at first order in the contact every word of nonzero width costs one unit, proved in Lean (`WordCost.lean`) and read on the kernel (WORD-COST-4), so the sixteen weigh `16/3` of the proton and the neutron weighs one proton, one observable for both; `5.3333`, pull `-0.47` against the measured `5.364 +- 0.065`; the sixteen's group-read squared charge gives the same `16/3`, a theorem and a run); owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose size is the coupling (campaigns 139, 44); one sixteen for each baryon is campaign 136's |
 | proton stability | 14 | derived (an accidental symmetry) | assumed (must be arranged) | derived (stable at tree level behind the wall) |
@@ -646,7 +650,10 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
   `1 / g^2`, follows from the keystone's moving read (time in the plane goes as `1 / g`) and the seesaw (which
   squares it). Which pattern moves with the read and which against is owed.
 - **The Higgs.** The partner window brackets it: `118.9` to `135.8` GeV, `127.4` at mid-window; measured
-  `125.25`.
+  `125.25`. On the engine (HIGGS-1, `conformance/unify/HIGGS1_RESULTS.md`), at the frame's partner scale, `808` GeV,
+  Eq. (9) of hep-ph/9504316 gives `109.8` GeV with no stop mixing and `124.4` GeV at maximal mixing, `0.89` GeV under
+  the measured value and inside the formula's own 3 GeV, the bar the row reads (line Z's; the lead session's ruling,
+  delegated by the research lead, 2026-12-14). Owed: the stop mixing from the walk (campaign 88).
 - **Strong CP.** At rank one two families are massless and the angle cannot be observed. After any breaking the
   angle is zero: a mass is what the read takes, and for every walk, every read that keeps the whole, every set of
   states and every number of beats that form is Hermitian and non-negative, so `arg det(M_u M_d) = 0`
@@ -656,7 +663,8 @@ Worked by hand from pieces already on the record (`conformance/unify/TABLE_ROWS1
 - **The excess, the horizon and the neutrinos close together.** Run on the engine (`conformance/unify/TABLE_ROWS2_RESULTS.md`):
   with the measured horizon not an input, the loop of the walk, the joining relation and the lightest neutrino closes on
   the measured horizon at tan beta `51.9`, and there gives the washout `K = 2.86`, the heavy state's epoch `1.35e16` GeV,
-  the lightest neutrino `2.24` meV and the sum `61.37` meV: the values the frame states, now as outputs. Owed: the same
+  the lightest neutrino `2.24` meV and the sum `61.37` meV: the values the frame states, now outputs of the horizon,
+  evaluated in the loop. Owed: the same
   coupling puts the top at `178.5` GeV there, where tan beta `48.9` fits the top (`172.57`); the gap is about 3 in tan
   beta.
 - **Antimatter takes the other step order, from CPT.** Write a read as a reversible step of the particle with a
@@ -746,10 +754,10 @@ energy with `w = -1`; Majorana neutrinos.
   band price is one number. Three runs can end it. The staked regulator ladder on the second instrument
   must read `0.02051` on the first band (`LORENTZ3C_AMEND3.md`, S11). The partners' loop on the beat,
   one number alike in the three directions at the second resolution, must stay so at the third; on the
-  single frame the partners doubled the price. And one setting must still be enough at two loops. The frame's own cut has its own two: the
+  single frame the partners doubled the price. And one term must still be enough at two loops. The frame's own cut has its own two: the
   band's integral, `-6.13565` at the fourth resolution, must stay between `-6.1360` and `-6.1356` as the
   resolution rises and close on `-6.135808`, and the prices of the other cuts must follow one rule,
-  written down before the next cut is run. The setting is stated openly: without it the
+  written down before the next cut is run. The term is stated openly: without it the
   electron would trail light by `2.5e-3` at the record's coupling, which measurement excludes by many
   orders, so it must hold to that precision. If any of the three runs gives a price that grows with
   the regulator or differs by direction, the grid is not the world's. The read model's turn is zero at
@@ -797,7 +805,7 @@ newest record. A question that is still open is a campaign, named with what it m
 
 | | question | where it stands | what is owed |
 |---|---|---|---|
-| 1 | The speed of light | On the beat, with light in its first band, the interacting electron's slowing is one number, `0.0205138`, alike in the three directions, with no regulator in it, and one setting cancels it. The partners add `0.0103790`, also alike (`LORENTZ3C_ROUTE_R.md`, `LORENTZ3D_PROGRESS.md`). On the single frame the slowing was `kappa = -3.063` and not alike. Light's own response on the beat with nothing held carries a logarithm of `-1.845` from 35 slow cones, and the read that leaves the origin alone takes it, to `-0.151` at the record's standing read (`HAND1_AMEND1.md`, `HAND2_NOTE.md`; `Contact.lean`); its integrand runs bit for bit on the kernel and on the GPU. | The setting derived, not put in; one setting holding at two loops; the second instrument's ladder; which cut of the beat is ours (`0.0205` for five sub-steps, `0.0187` for six). |
+| 1 | The speed of light | On the beat, with light in its first band, the interacting electron's slowing is one number, `0.0205138`, alike in the three directions, with no regulator in it, and one term cancels it. The partners add `0.0103790`, also alike (`LORENTZ3C_ROUTE_R.md`, `LORENTZ3D_PROGRESS.md`). On the single frame the slowing was `kappa = -3.063` and not alike. Light's own response on the beat with nothing held carries a logarithm of `-1.845` from 35 slow cones, and the read that leaves the origin alone takes it, to `-0.151` at the record's standing read (`HAND1_AMEND1.md`, `HAND2_NOTE.md`; `Contact.lean`); its integrand runs bit for bit on the kernel and on the GPU. | The term derived from the walk; one term holding at two loops; the second instrument's ladder; which cut of the beat is ours (`0.0205` for five sub-steps, `0.0187` for six). |
 | 2 | Dark energy | `w = -1`. The record's organised portion is 4 to 12 orders too small to make the surveys' hint (`TIERS.md`, "Two portions"). The frame counts as ruled out by a changing `w` at 5 sigma in each of two independent combinations; the hint stands at `2.7` to `3.2`. | A size of the organised portion forced before it is read (`TIERS.md`). |
 | 3 | The proton | In four dimensions the proton lives `6.6e26` years, `1.4e5` short of the bound, and no four-dimensional layout keeps the one symmetry that forbids the decay (0 of 1,726). A boundary at the horizon removes the triplet: 3,649 of 3,851 spectra solve and the proton is stable at tree level on the horizon wall (`TRIPLET_C1_RESULTS.md`). | The boundary route beyond tree level. |
 | 4 | The first heat | The origin of matter sits at `3.91` times the reheating bound for a cell of one Planck length and `1.34` times at the measured width of `3.53` (`CELL_WIDTH1_RESULTS.md`). From an empty bath at that bound the excess reverses sign on the fixed-duration frames (`FIRST_HEAT1_RESULTS.md`). | What puts the heavy states in equilibrium at the start (campaign 117); the walk's own gravitational waves (campaign 55). |

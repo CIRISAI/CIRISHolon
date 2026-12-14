@@ -1,6 +1,6 @@
 # CROSS-RATE-1: where the light levels cross, computed from the form and held to the walk
 
-**REVISED after one adversarial review, 2026-12-13, not frozen.** The draft as reviewed is `34d78900`. The review is
+**FROZEN 2026-12-14 by the lead, after one adversarial review (the revision is `12079ec1`).** The draft as reviewed is `34d78900`. The review is
 `cross_rate1_prefreeze/REVIEW.md`, unchanged as sent. The answer to each of its 22 findings is in
 `cross_rate1_prefreeze/REVIEW_RESPONSE.md`: every finding is accepted and applied in this one pass. Campaign 131, with
 135 beside it. Branch `unify/cross-rate1`, made from `origin/main` at `23c7b2d4`. No code for this stake exists, and

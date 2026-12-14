@@ -37,9 +37,13 @@ session's list, in one pass, with the landing of the tilt as derived on the rese
   stays as he was. Ahmed, Dodelson, Greene and Sorkin are credited for a fluctuation of Lambda. McFadden and Skenderis,
   Afshordi and others, and Magueijo, Smolin and Contaldi are named as the nearest relatives in kind.
 - **M5, applied.** Gaussianity is now worked under the rule the note states, with `j` from `56.8` to `62.8`.
-- **M6, applied.** RIPPLES-2 stays frozen. The note names the three runs opened, each once, in "Owes": (a) the
-  bispectrum and trispectrum on line L's carrier, with the sign of `u` staked; (b) the whole on the ladder on the walk,
-  with a closed group in each block; (c) `M` reads per block.
+- **M6, applied.** RIPPLES-2 stays frozen. The note names the runs opened, each once, in "Owes": (a) the bispectrum
+  and trispectrum on line L's carrier, with the sign of `u` staked; (b) `M` reads per block. The third run the review
+  asked for, the whole on the ladder on the walk, is answered in Lean instead: the closed group keeps its record with
+  eigenvalue one at every beat, so the `j` shifts add (`RipplesGroup.lean`, `8a4f9e83`).
+- **B2, the strongest objection (the walker gives CHAIN), answered.** The lone walker gives CHAIN, and the spine's object
+  is the closed group. `RipplesGroup.lean` proves that the group keeps its record whole at every beat, so the whole on
+  the ladder is the group's.
 - **S1, applied.** Moot under B3: the survey no longer prints `346` or `350`.
 - **S2, applied.** The survey and the note give `n_s(k)` across the sky's scales.
 - **S3, applied.** Cumulants are given as magnitudes only; the sign of `u` is a staked read.

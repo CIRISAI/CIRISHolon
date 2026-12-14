@@ -217,10 +217,23 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         // what the scenes draw ON their pictures (labels beside their rings, the timeline): part
         // of the picture, so drawn whatever the caption and the control are set to
         s.picture_labels.clear();
-        for (k, (weight, o)) in s.ladder.picture_overlays(&mut s.text, z, yaw, pitch, width, height, dpr).into_iter().enumerate() {
+        let (pic, forced) = s.ladder.picture_overlays_forced(&mut s.text, z, yaw, pitch, width, height, dpr);
+        // a label that had to lie on the picture is backed, as the sentence is: near-opaque dark
+        let all: Vec<crate::Label> = pic.iter().flat_map(|(_, o)| o.labels.iter().cloned()).collect();
+        let mut backings: Vec<holon_draw::Instance> = crate::label_backings(&all, &forced, &mut s.text, width, height, dpr)
+            .into_iter()
+            .map(|b| {
+                let mut q = holon_draw::Instance::new(holon_draw::Kind::Quad, [b[0] + 0.5 * b[2], b[1] + 0.5 * b[3], 0.0], [b[2], b[3], 0.0]).colour([11, 15, 14, 235]);
+                q.aux[0] = 8.0 * dpr as f32;
+                q
+            })
+            .collect();
+        for (k, (weight, o)) in pic.into_iter().enumerate() {
             s.picture_labels.extend(o.labels.iter().map(|l| l.text.clone()));
             let mut ui = holon_draw::ui::Ui::new(&mut s.text, dpr as f32);
-            ui.marks = o.marks;
+            // the backings go under the first overlay's words
+            ui.marks = std::mem::take(&mut backings);
+            ui.marks.extend(o.marks);
             for l in &o.labels {
                 let r = crate::label_rect(l, &mut *ui.text, width, height, dpr);
                 ui.run(&l.text, l.style, l.colour, r[0], r[1]);

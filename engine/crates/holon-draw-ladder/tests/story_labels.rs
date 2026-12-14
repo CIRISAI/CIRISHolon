@@ -9,7 +9,7 @@
 //!   ([`holon_draw_ladder::SAY_TOP`]);
 //! * the sentence on show is the scene's sentence for that beat, and it is drawn.
 use holon_draw::ladder::Band;
-use holon_draw_ladder::{is_figure, label_reach, label_rect, mark_rect, story, LEADER_CSS, Label, Ladder, SAY_TOP};
+use holon_draw_ladder::{is_figure, label_backings, label_reach, label_rect, mark_rect, story, LEADER_CSS, Label, Ladder, SAY_TOP};
 
 fn ladder() -> Ladder {
     Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false })
@@ -36,6 +36,8 @@ struct Count {
     /// labels farther than the leader bound, each drawn with its leader line
     leaders: usize,
     widest: f32,
+    /// the most label backings on one look
+    backings: usize,
 }
 
 fn faults(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize) {
@@ -74,6 +76,20 @@ fn play(w: f64, h: f64, dpr: f64, laid: bool) -> (Vec<String>, usize, Vec<(u8, C
                 }
                 let (pic, forced) = if laid { l.picture_overlays_forced(&mut text, z, yaw, pitch, w, h, dpr) } else { (l.overlays(z, yaw, pitch, w, h, dpr), Vec::new()) };
                 c.labels_forced += forced.iter().filter(|x| **x).count();
+                // every label on the picture is backed, and a stack of them shares one backing
+                if laid && forced.iter().any(|f| *f) {
+                    let ls: Vec<Label> = pic.iter().flat_map(|(_, o)| o.labels.iter().cloned()).collect();
+                    let backs = label_backings(&ls, &forced, &mut text, w, h, dpr);
+                    for (x, f) in ls.iter().zip(&forced) {
+                        if *f {
+                            let r = label_rect(x, &mut text, w, h, dpr);
+                            if !backs.iter().any(|b| b[0] <= r[0] && b[1] <= r[1] && b[0] + b[2] >= r[0] + r[2] && b[1] + b[3] >= r[1] + r[3]) {
+                                out.push(format!("scene {n} t {t:.2}: {:?} lies on the picture with no backing", x.text));
+                            }
+                        }
+                    }
+                    c.backings = c.backings.max(backs.len());
+                }
                 for x in pic.iter().flat_map(|(_, o)| o.labels.iter()) {
                     if let Some((_, _, far)) = label_reach(x, &mut text, w, h, dpr) {
                         let css = far / dpr as f32;
@@ -204,11 +220,11 @@ fn the_test_finds_the_overlaps_the_layout_removes() {
 }
 
 fn report(on: &str, counts: &[(u8, Count)]) {
-    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · of them a ring on the thing · widest drawing across the window · label to its mark, CSS px: median, largest · labels with a leader line");
+    eprintln!("{on}: scene · looks · sentence on the picture · labels on the drawing (no clear place) · looks spotlit · of them a ring on the thing · widest drawing across the window · label to its mark, CSS px: median, largest · labels with a leader line · most label backings on a look");
     for (n, c) in counts {
         let mut r = c.reach.clone();
         r.sort_by(|a, b| a.total_cmp(b));
         let (med, max) = if r.is_empty() { (0.0, 0.0) } else { (r[r.len() / 2], r[r.len() - 1]) };
-        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2} · {med:>4.0}, {max:>4.0} · {:>3}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.ringed, c.widest, c.leaders);
+        eprintln!("{on}: {n:>2} · {:>3} · {:>3} · {:>3} · {:>3} · {:>3} · {:.2} · {med:>4.0}, {max:>4.0} · {:>3} · {}", c.looks, c.say_on_picture, c.labels_forced, c.spotlit, c.ringed, c.widest, c.leaders, c.backings);
     }
 }

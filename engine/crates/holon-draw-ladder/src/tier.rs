@@ -1,15 +1,18 @@
 //! The kernels the ladder's kernel scenes are drawn from, as those scenes use them: a run of a
 //! kernel, the calls a scene makes on it, and the bytes it draws.
 //!
-//! There are five SLOTS. Slots 0 and 4 are the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
-//! `kernel_ladder.wasm`), which scenes 3, 4, 14 and 15 draw from. Slots 1 to 3 are three
-//! instances of the base kernel's 3D walk on the cycled beat (tier S1P, `engine/kernel/SPEC_S1P.md`,
-//! `kernel.wasm`), the three copies of scene 14. Slot 4 is scene 4's second track.
+//! There are six SLOTS. Slots 0 and 4 are the kernel's tier LADDER (`engine/kernel/SPEC_LADDER.md`,
+//! `kernel_ladder.wasm`), which scenes 3, 4 and 15 draw from; slot 4 is scene 4's second track.
+//! Slot 5 is the tier COPIES (`engine/kernel/SPEC_COPIES.md`, `kernel_copies.wasm`): the three
+//! copies of scene 14, each a thing and its mirror, and the read at the beat's two ends, in one
+//! module. Slots 1 to 3 are three instances of the base kernel's 3D walk on the cycled beat (tier
+//! S1P, `engine/kernel/SPEC_S1P.md`, `kernel.wasm`), kept on the bus for a scene that runs S1P itself.
 //!
 //! A scene does not compute its picture. It chooses which exports to call and when; the kernel
 //! writes the marks. Natively (the tests, `rungs_dump`) every call goes to the kernel's Rust
-//! referee (`holon_kernel_ref::ladder::Ladder` for slot 0, `holon_kernel_ref::kernel3::Kernel3`
-//! for slots 1 to 3, both compiled into this crate from their one source). On the page the same
+//! referee (`holon_kernel_ref::ladder::Ladder` for slots 0 and 4, `holon_kernel_ref::kernel3::Kernel3`
+//! for slots 1 to 3, `holon_kernel_ref::copies::Copies` for slot 5, each compiled into this crate
+//! from its one source). On the page the same
 //! calls go to the real kernels:
 //!
 //! 1. in `hl_advance` the scene in view makes its calls on its referees, and each call is also
@@ -26,15 +29,25 @@
 //! kernels have just loaded (`hl_tier_reset`), starts its runs afresh, so the kernel and the
 //! referee start from the same state: every fresh run begins with the calls that set every field
 //! the marks read. The slots a scene in view owns are [`slots_owned`]: the page instantiates the
-//! three base kernels (32 MB each) only while slots 1 to 3 are owned, and lets them go after.
+//! three base kernels (32 MB each) only while slots 1 to 3 are owned, and the tier COPIES (30 MB)
+//! only while slot 5 is, and lets them go after.
 use std::cell::RefCell;
 
+pub use crate::copies::Copies;
 pub use crate::kernel3::Kernel3;
 pub use crate::ladder::Ladder as Referee;
 
-/// How many slots there are: the tier LADDER, the three base kernels, and a second tier LADDER
-/// (scene 4's two tracks, light and matter, side by side).
-pub const SLOTS: usize = 5;
+/// How many slots there are: the tier LADDER, the three base kernels, a second tier LADDER (scene
+/// 4's two tracks, light and matter, side by side), and the tier COPIES.
+pub const SLOTS: usize = 6;
+
+/// The slot of the tier COPIES.
+pub const COPIES_SLOT: u32 = 5;
+
+/// Slot `s` holds the tier COPIES.
+pub fn is_copies(slot: u32) -> bool {
+    slot == COPIES_SLOT
+}
 
 /// Slot `s` holds a tier LADDER (0 and 4), not a base kernel (1 to 3).
 pub fn is_ladder(slot: u32) -> bool {
@@ -63,6 +76,13 @@ pub enum Call {
     W3Cycle(i32),
     W3Frame(i32),
     W3SetBudget(i32, i32),
+    /// `cp_init(start)`, `cp_set_read(c, u)`, `cp_frame(k)`, `cp_back(k)` (SPEC_COPIES section 8),
+    /// which go to slot 5; there `Marks`, `Style`, `Paint`, `StyleReset` and `SetBudget` are
+    /// `cp_marks`, `cp_style`, `cp_paint`, `cp_style_reset` and `cp_set_budget`.
+    CpInit(i32),
+    CpSetRead(i32, f64),
+    CpFrame(i32),
+    CpBack(i32),
 }
 
 /// Words a call takes on the bus: its slot, its code, then up to eight arguments, each an `f64`
@@ -70,7 +90,7 @@ pub enum Call {
 pub const WORDS: usize = 10;
 
 impl Call {
-    /// The call as its code (1 to 16, in the order of [`Call`]) and its arguments.
+    /// The call as its code (1 to 20, in the order of [`Call`]) and its arguments.
     fn code_args(&self) -> (f64, Vec<f64>) {
         match *self {
             Call::WalkInit { hop, period, cls, n, order, start, a } => (1.0, vec![hop as f64, period as f64, cls as f64, n as f64, order as f64, start as f64, a]),
@@ -89,6 +109,10 @@ impl Call {
             Call::W3Cycle(on) => (14.0, vec![on as f64]),
             Call::W3Frame(n) => (15.0, vec![n as f64]),
             Call::W3SetBudget(m, w) => (16.0, vec![m as f64, w as f64]),
+            Call::CpInit(s) => (17.0, vec![s as f64]),
+            Call::CpSetRead(c, u) => (18.0, vec![c as f64, u]),
+            Call::CpFrame(k) => (19.0, vec![k as f64]),
+            Call::CpBack(k) => (20.0, vec![k as f64]),
         }
     }
 
@@ -126,6 +150,10 @@ impl Call {
             14 => Call::W3Cycle(i(1)),
             15 => Call::W3Frame(i(1)),
             16 => Call::W3SetBudget(i(1), i(2)),
+            17 => Call::CpInit(i(1)),
+            18 => Call::CpSetRead(i(1), a(2)),
+            19 => Call::CpFrame(i(1)),
+            20 => Call::CpBack(i(1)),
             _ => return None,
         };
         let slot = w[0] as i64;
@@ -136,10 +164,11 @@ impl Call {
     }
 }
 
-/// A referee: the tier LADDER's, or a base kernel's 3D walk.
+/// A referee: the tier LADDER's, a base kernel's 3D walk, or the tier COPIES.
 pub enum Ref {
     Ladder(Box<Referee>),
     Walk3(Box<Kernel3>),
+    Copies(Box<Copies>),
 }
 
 impl Ref {
@@ -147,6 +176,8 @@ impl Ref {
     pub fn for_slot(slot: u32) -> Ref {
         if is_ladder(slot) {
             Ref::Ladder(Box::new(Referee::new()))
+        } else if is_copies(slot) {
+            Ref::Copies(Box::new(Copies::new()))
         } else {
             Ref::Walk3(Box::new(Kernel3::new()))
         }
@@ -189,6 +220,26 @@ impl Ref {
                 Call::W3SetBudget(m, w) => k.set_budget(m, w),
                 _ => {}
             },
+            Ref::Copies(k) => match *c {
+                Call::CpInit(s) => k.cp_init(s),
+                Call::CpSetRead(cls, u) => {
+                    k.cp_set_read(cls, u);
+                }
+                Call::CpFrame(n) => {
+                    k.cp_frame(n);
+                }
+                Call::CpBack(n) => {
+                    k.cp_back(n);
+                }
+                Call::Marks => {
+                    k.cp_marks();
+                }
+                Call::Style(s, v) => k.cp_style(s, v),
+                Call::Paint(s, rgba) => k.cp_paint(s, rgba as i32),
+                Call::StyleReset => k.cp_style_reset(),
+                Call::SetBudget(m) => k.cp_set_budget(m),
+                _ => {}
+            },
         }
     }
 
@@ -197,15 +248,34 @@ impl Ref {
         match self {
             Ref::Ladder(r) => r.marks_bytes(),
             Ref::Walk3(k) => k.marks_bytes(),
+            Ref::Copies(k) => k.marks_bytes(),
         }
     }
 
-    /// The digest the kernel gives for the same state: `ld_digest` (marks then OUT), or
-    /// `w3_marks_digest`.
+    /// The digest the kernel gives for the same state: `ld_digest` (marks then OUT),
+    /// `w3_marks_digest`, or `cp_digest` (marks, BLOCKS, LOG, OUT).
     pub fn digest(&self) -> u64 {
         match self {
             Ref::Ladder(r) => r.ld_digest() as u64,
             Ref::Walk3(k) => k.marks_digest(),
+            Ref::Copies(k) => k.cp_digest() as u64,
+        }
+    }
+
+    /// The cells digest the page hands back with the bytes: `w3_cells_digest` for a base kernel,
+    /// `cp_cells_digest(0, 0)` (copy 0's thing) for the tier COPIES, 0 for the tier LADDER.
+    pub fn cells_digest(&self) -> u64 {
+        match self {
+            Ref::Ladder(_) => 0,
+            Ref::Walk3(k) => k.cells_digest(),
+            Ref::Copies(k) => k.cp_cells_digest(0, 0) as u64,
+        }
+    }
+
+    pub fn copies(&self) -> Option<&Copies> {
+        match self {
+            Ref::Copies(k) => Some(k),
+            _ => None,
         }
     }
 
@@ -289,7 +359,7 @@ struct Bus {
 }
 
 thread_local! {
-    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
+    static BUS: RefCell<Bus> = const { RefCell::new(Bus { words: Vec::new(), owner: [0; SLOTS], attached: [None, None, None, None, None, None], buf: Vec::new(), generation: 0, claimed: 0 }) };
 }
 
 /// A new tick: the last tick's calls are dropped (`Ladder::advance` calls this first). The owners
@@ -362,7 +432,7 @@ pub fn reset() {
     BUS.with(|b| {
         let mut b = b.borrow_mut();
         b.generation += 1;
-        b.attached = [None, None, None, None, None];
+        b.attached = [None, None, None, None, None, None];
     })
 }
 
@@ -390,7 +460,8 @@ pub struct Run {
 
 impl Run {
     pub fn new(id: u32, slot: u32) -> Run {
-        // the tier LADDER's referee is 256 KB and is made at once; a base kernel's (8 MB) when it starts
+        // the tier LADDER's referee is 256 KB and is made at once; a base kernel's (8 MB) and the
+        // tier COPIES' (30 MB) when the run starts
         let referee = if is_ladder(slot) { Some(Ref::for_slot(slot)) } else { None };
         Run { id, slot, referee, generation: generation(), live: false, log: Vec::new(), cells: RefCell::new(None) }
     }
@@ -472,6 +543,11 @@ impl Run {
         self.referee.as_ref().and_then(|r| r.walk3())
     }
 
+    /// The tier COPIES' referee, for its reads (`cp_out`, `cp_t`, `cp_alike`, BLOCKS).
+    pub fn copies(&self) -> Option<&Copies> {
+        self.referee.as_ref().and_then(|r| r.copies())
+    }
+
     fn attached(&self) -> Option<Attached> {
         BUS.with(|b| b.borrow().attached[self.slot as usize].clone()).filter(|a| a.owner == self.id && self.live)
     }
@@ -496,6 +572,14 @@ impl Run {
     /// A base kernel's cells digest: the kernel's when its bytes are drawn (it gave it), else the
     /// referee's (kept per frame: it reads 8 MB).
     pub fn cells_digest(&self) -> Option<u64> {
+        if let Some(c) = self.copies() {
+            if self.source() == Source::Kernel {
+                if let Some(a) = self.attached() {
+                    return Some(a.cells);
+                }
+            }
+            return Some(c.cp_cells_digest(0, 0) as u64);
+        }
         let k = self.walk3()?;
         if self.source() == Source::Kernel {
             if let Some(a) = self.attached() {

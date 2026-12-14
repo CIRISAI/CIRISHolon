@@ -117,10 +117,10 @@ impl Kindof {
                 ],
                 cycle: hold,
             },
-            // The LADDER half of scene 14 (`copies3`): beats 0 to 2 are the three base kernels in
-            // 3D, and this run stands at its start, three pulses one on each class, the lanes
-            // apart. 3 and 4: the read on class 0 turns that copy alone, the other two run on. 5:
-            // `ld_set_cls` moves the read to class 1.
+            // The three copies along the line on the tier LADDER, timed to scene 14's beats (scene 14
+            // draws the tier COPIES in 3D; this run is read by its own test): three pulses one on
+            // each class, the lanes apart. 3 and 4: the read on class 0 turns that copy alone, the
+            // other two run on. 5: `ld_set_cls` moves the read to class 1.
             Kindof::Copies => Script {
                 preamble: preamble(1.5, 7.0, 3.0, 0.8, 12.0),
                 segs: vec![

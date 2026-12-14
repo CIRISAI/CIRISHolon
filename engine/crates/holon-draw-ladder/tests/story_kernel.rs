@@ -26,7 +26,8 @@ pub fn told(l: &Ladder, n: u8) -> usize {
 }
 
 /// A stand-in for the page's kernels: a second run of each slot's kernel, given every call the
-/// bus carries for it (slot 0 the tier LADDER, slots 1 to 3 the base kernel's 3D walk).
+/// bus carries for it (slots 0 and 4 the tier LADDER, slots 1 to 3 the base kernel's 3D walk, slot 5
+/// the tier COPIES).
 pub struct Page {
     pub kernels: Vec<Ref>,
     pub calls: usize,
@@ -62,7 +63,7 @@ impl Page {
                     bytes[i] ^= 1;
                 }
             }
-            let cells = k.walk3().map_or(0, |x| x.cells_digest());
+            let cells = k.cells_digest();
             tier::attach_bytes(slot, &bytes, k.digest() ^ self.flip_digest, cells);
         }
     }
@@ -174,8 +175,9 @@ fn the_picture_is_the_tiers_bytes_and_on_the_page_the_kernels() {
         assert!(page.calls > 3, "scene {n}: {} calls relayed", page.calls);
         assert!(l.story_status(z, 780.0).ends_with("drawn by the kernel, bit for bit"), "{}", l.story_status(z, 780.0));
         let marks = drawn(&mut l, n);
-        // the marks drawn are the kernel's records (the line's half of scene 14 is the tier LADDER's too)
-        let want = holon_draw::kernel::decode(page.kernels[0].marks_bytes()).unwrap();
+        // the marks drawn are the kernel's records (scene 14's are the tier COPIES', slot 5)
+        let slot = if n == 14 { tier::COPIES_SLOT as usize } else { 0 };
+        let want = holon_draw::kernel::decode(page.kernels[slot].marks_bytes()).unwrap();
         let drawn_set: Vec<&holon_draw::Instance> = marks.iter().collect();
         assert!(want.iter().all(|w| drawn_set.iter().any(|m| **m == w.0)), "scene {n}: the marks drawn are the kernel's records");
 
@@ -213,12 +215,17 @@ fn the_calls_on_the_bus_round_trip_through_their_words() {
         Call::StyleReset,
         Call::SetBudget(16),
     ];
-    for (k, c) in calls.into_iter().chain([Call::W3Init, Call::W3Cycle(1), Call::W3Frame(3), Call::W3SetBudget(4915, 262144)]).enumerate() {
+    for (k, c) in calls
+        .into_iter()
+        .chain([Call::W3Init, Call::W3Cycle(1), Call::W3Frame(3), Call::W3SetBudget(4915, 262144)])
+        .chain([Call::CpInit(1), Call::CpSetRead(0, 0.5), Call::CpFrame(3), Call::CpBack(2)])
+        .enumerate()
+    {
         let slot = (k % tier::SLOTS) as u32;
         assert_eq!(Call::from_words(&c.words(slot)), Some((slot, c)));
     }
-    assert_eq!(Call::from_words(&[0.0, 17.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
-    assert_eq!(Call::from_words(&[5.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 5");
+    assert_eq!(Call::from_words(&[0.0, 21.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None);
+    assert_eq!(Call::from_words(&[6.0, 7.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), None, "no slot 6");
 }
 
 /// Drives a scene by itself on rails to rail time `until` (a view, the rail's time, an advance).
@@ -301,30 +308,48 @@ fn one_read_shared_a_third_the_whole_and_three_thirds() {
 }
 
 #[test]
-fn three_copies_in_3d_are_three_kernels_with_one_digest_and_no_mark_cut() {
-    use holon_draw_ladder::scenes::frame::copies3::{Copies3, BUDGET_3D, FRAMES_3D};
+fn three_copies_in_3d_are_one_kernel_with_one_digest_then_one_read_copy() {
+    use holon_draw_ladder::scenes::frame::copies3::{Copies3, BUDGET_3D, FRAMES_3D, POSE_3D};
     use holon_draw_ladder::Scene;
     let mut c = Copies3::new();
-    // beat 2, the three together at frame 3
+    // beat 2, the three together at frame 3: alike in every bit, and each copy's thing is S1P's
+    // walk (its cells digest at frame 3 is the base kernel's pin, engine/kernel/pins3p.json, taken
+    // on the 64-cube: the copy's 38-box is compared site by site with it by gate G-C2)
     drive(&mut c, mid(14, 2) + 1.4);
-    let k = c.copies();
-    eprintln!("{k:?} {}", c.line_text());
-    assert!(k.iter().all(|x| x.0 == FRAMES_3D as u64 && x.1 == k[0].1 && x.1.is_some()), "three copies at frame 3, one cells digest: {k:?}");
-    let counts: Vec<u32> = c.three.iter().map(|p| p.run.walk3().unwrap().mark_count()).collect();
-    assert!(counts.iter().all(|&n| n == 325 && (n as i32) < BUDGET_3D), "{counts:?}: the budget never cuts a mark");
-    // each copy's marks and cells digests are the kernel's pins for frame 3 (engine/kernel/pins3p.json,
-    // straight3p[2]: taken at the default budget, which at frame 3 cuts nothing either)
-    for p in &c.three {
-        let w = p.run.walk3().unwrap();
-        assert_eq!((w.marks_digest(), w.cells_digest()), (0xede88c0f535f6fc7, 0x921de62a9e44b5e1));
-    }
+    eprintln!("{}", c.line_text());
+    assert_eq!(c.frame(), FRAMES_3D);
+    let d = c.digests();
+    assert!(d.iter().all(|x| x.is_some() && *x == d[0]), "three copies, one cells digest: {d:?}");
+    assert_eq!(c.out(10), 1.0, "alike");
+    let k = c.player.run.copies().unwrap();
+    assert!(k.mark_count() < BUDGET_3D - 8, "the budget never cuts a mark: {}", k.mark_count());
     assert!(c.line_text().contains("three copies, one digest"), "{}", c.line_text());
-    // the view turns and the line's half takes over from beat 3
-    assert_eq!(c.pose_at(0.0), Some(holon_draw_ladder::scenes::frame::copies3::POSE_3D));
-    let late = c.pose_at(mid(14, 4)).unwrap();
-    assert!((late.0 + std::f64::consts::FRAC_PI_2).abs() < 1e-12 && (late.1 - 1.05).abs() < 1e-12);
+    assert_eq!(c.pose_at(0.0), Some(POSE_3D));
+    // beat 4: the read has sat on copy 0 for its beat's two ends; copy 0 holds a mirror, the other
+    // two none, and each keeps its weight
     drive(&mut c, mid(14, 4));
-    assert!(c.handover() > 0.99 && c.line_text().starts_with("frame "), "{}", c.line_text());
+    let k = c.player.run.copies().unwrap();
+    eprintln!("{} at frame {}", c.line_text(), c.frame());
+    assert!(c.out(3) > 1e-3, "the read copy's mirror: {}", c.out(3));
+    assert_eq!((c.out(4), c.out(5)), (0.0, 0.0), "the other two hold no mirror");
+    for v in 0..3 {
+        assert!(((c.out(v) + c.out(3 + v)) - 1.0).abs() < 1e-12, "copy {v} keeps its weight");
+    }
+    assert_eq!(k.cp_cells_digest(1, 0), k.cp_cells_digest(2, 0), "copies two and three run on alike");
+    assert!(c.line_text().contains("read on copy one · mirror 0."), "{}", c.line_text());
+    // the mirror block is drawn: a tile of its own, from the kernel's block table
+    let tiles = c.tiles(0.0, 0.0, 1.0);
+    assert!(tiles.iter().any(|t| t.id == 0x5300_1460 && !t.marks.is_empty()), "the mirror's block is drawn");
+    // the hold: the run taken back to its start from the tier's log; the two copies no read
+    // touched are their start in every bit
+    drive(&mut c, story::reading_hold(14) - 0.05);
+    assert_eq!(c.frame(), 0, "back to the start");
+    let k = c.player.run.copies().unwrap();
+    let mut fresh = holon_draw_ladder::copies::Copies::new();
+    fresh.cp_init(1);
+    for v in [1, 2] {
+        assert_eq!(k.cp_cells_digest(v, 0), fresh.cp_cells_digest(v, 0), "copy {v} returns in every bit");
+    }
 }
 
 #[test]

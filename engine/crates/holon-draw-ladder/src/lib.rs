@@ -27,6 +27,12 @@ pub mod ladder;
 #[path = "../../holon-kernel-ref/src/kernel3.rs"]
 #[allow(clippy::all, dead_code)]
 pub mod kernel3;
+/// The referee of the tier COPIES (`engine/kernel/SPEC_COPIES.md`), compiled here from its one
+/// source for scene 14's three copies and their mirrors (`tier`, slot 5). It needs only `std` and
+/// `holon_draw`.
+#[path = "../../holon-kernel-ref/src/copies.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod copies;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};

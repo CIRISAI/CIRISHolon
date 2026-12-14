@@ -92,7 +92,8 @@ pub struct Player {
 }
 
 impl Player {
-    /// A player of `script` on a run of the kernel in `slot` (0 the tier LADDER, 1 to 3 a base kernel).
+    /// A player of `script` on a run of the kernel in `slot` (0 and 4 the tier LADDER, 1 to 3 a base
+    /// kernel, 5 the tier COPIES).
     pub fn new(id: u32, slot: u32, script: Script) -> Player {
         Player { run: Run::new(id, slot), script, seg: 0, frames: 0, lanes: None, t: 0.0, started: false, restarts: 0, rail: Cell::new(None), drawn: Cell::new(false), away: 1e9 }
     }
@@ -128,6 +129,8 @@ impl Player {
     fn frame_call(&self, k: i32) -> Call {
         if crate::tier::is_ladder(self.run.slot()) {
             Call::Frame(k)
+        } else if crate::tier::is_copies(self.run.slot()) {
+            Call::CpFrame(k)
         } else {
             Call::W3Frame(k)
         }
@@ -160,7 +163,7 @@ impl Player {
             self.frames = want;
         }
         // a setting made after the last frame: the marks are written again
-        if self.run.log.len() > made && !matches!(self.run.log.last(), Some(Call::Frame(_)) | Some(Call::W3Frame(_))) {
+        if self.run.log.len() > made && !matches!(self.run.log.last(), Some(Call::Frame(_)) | Some(Call::W3Frame(_)) | Some(Call::CpFrame(_)) | Some(Call::CpBack(_))) {
             self.run.call(Call::Marks);
         }
         self.t = t;
@@ -181,7 +184,8 @@ impl Player {
         if !in_view {
             self.run.live = false;
             self.rail.set(None);
-            // a base kernel's referee holds 8 MB: let it go a second after the scene left the view
+            // a base kernel's referee holds 8 MB and the tier COPIES' 30 MB: let it go a second after
+            // the scene left the view
             if !crate::tier::is_ladder(self.run.slot()) && self.away > 1.0 && self.started {
                 self.run.release();
                 self.started = false;

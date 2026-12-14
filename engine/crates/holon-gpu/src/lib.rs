@@ -35,6 +35,8 @@
 /// The budgeted prefix on the device: `holon::acuity::DeviceFold` for the GPU
 /// and for its CPU twin (QVM-GPUFOLD-1).
 pub mod acuity;
+/// ARRAY-DRIVE-1: the placed timing array on the GPU as a medium (stake ARRAY_DRIVE1_STAKE.md).
+pub mod array_drive;
 pub mod cpu;
 pub mod desc;
 /// The device-class provider for `holon-chem`'s determinant solve (RESOURCE_DESIGN

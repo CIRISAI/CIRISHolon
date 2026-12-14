@@ -1,15 +1,19 @@
 # The kernel, tier LINE: the read's line on the mesh. The contract the fork is written against
 
-REVISED after one adversarial review, not frozen. The draft (`44ce839c` on this branch; first written as `f7cca1a1`)
+Revised after one adversarial review, then frozen by the research lead's ruling (below). The draft (`44ce839c` on this branch; first written as `f7cca1a1`)
 was committed alone before any fragment, referee line, pin or scene code existed. The review is
 `line_prefreeze/REVIEW.md`. Its verdict was to rewrite sections 3 and 4, then freeze: B 8, M 7, S 8, N 4. The research
 lead accepted every finding and ruled:
-1. The scene's strength is `u = 0.25`.
+1. The scene's strength is `u = 1/8` (first ruled `0.25`; restated before the freeze, section 4).
 2. The scene reads with `ln_now` on a copy whose mirror is emptied first, by the new export `ln_clear`.
 3. The card takes `FRAME.md`'s own "The part that turns shows in white."
 
 The answer to each item is `line_prefreeze/REVIEW_RESPONSE.md`. This revision is the one pass, and nothing has been
-built or run. Names, offsets and operation order are binding once frozen: the gates compare bits.
+built or run.
+
+FROZEN 2026-12-14 with the research lead's restatement of the scene's strength to `u = 1/8`, where the across part
+keeps `3713 / 4225 = 0.879`, a loss of 12 % ("fades a little"); the bars and G-LN8's values that depend on `u` are
+restated with it. Names, offsets and operation order are binding once frozen: the gates compare bits.
 
 **What it is for.** The research lead's ruling R1(b) of 2026-12-14. Scene 3 ("What a read does") on the mesh shows a
 read turning part of a thing into its mirror. That is tier COPIES' read, `E = cos(theta) - i sin(theta) tau_x`, and it
@@ -209,7 +213,7 @@ Each gate compares the kernel with the referee, with tier COPIES, or with a deri
   and MARKS whole included. EXACT, because a COPIES script leaves `lflag = 0` and `lax = 0`. G-LN2 fails on any byte.
 - **G-LN3, the read's law on an empty mirror.** witness: `read_mixture`, `dot_read`, `read_across`, `count_kept`,
   `meet_across_thing`. One fresh run for each `t` in 0 to 9: `cp_init(4)`, `cp_frame(t)`, `ln_clear(c)`, then
-  `ln_now(c, u, a)`, for every `c` in 0 to 2, `a` in 0 to 2, and `u` in `0.25`, `0.37`, `1.0`, `1.7`. With `e` formed
+  `ln_now(c, u, a)`, for every `c` in 0 to 2, `a` in 0 to 2, and `u` in `0.125`, `0.37`, `1.0`, `1.7`. With `e` formed
   once as `(OUT53 * OUT53) - (OUT54 * OUT54)`:
   - `B_c`'s component along `a` is within `2e-12` of its value before;
   - each across component is within `2e-12` of `e` times its value before;
@@ -223,7 +227,7 @@ Each gate compares the kernel with the referee, with tier COPIES, or with a deri
   (`read_never_undone`). G-LN4 fails if any value misses.
 - **G-LN5, one copy only.** witness: `one_class_read`.
   - On G-LN3's reads, the two copies other than `c` are their values before, in every bit.
-  - On the beat-end stream (`cp_init(4)`, `ln_set_line(c, 0.25, 2)`, nine frames), those two copies equal the unread
+  - On the beat-end stream (`cp_init(4)`, `ln_set_line(c, 0.125, 2)`, nine frames), those two copies equal the unread
     run's in every bit, both lit from start 4 at every frame.
 
   EXACT. G-LN5 fails on any bit.
@@ -241,14 +245,17 @@ Each gate compares the kernel with the referee, with tier COPIES, or with a deri
 
   EXACT. G-LN7 fails on any bit.
 - **G-LN8, the scene's stream draws the law.** witness: `read_mixture`. On scene 3's exact call stream (section 4), at
-  its read, the bars' numbers are the kernel's `B_0 / n_0` before and after:
-  - along within `2e-12` of before;
-  - across within `2e-12` of `e` times before, with `e = 161 / 289 = 0.557093` at `u = 0.25`
-    (`cc = 15 / 17`, `ss = 8 / 17`).
+  its read, the bars' numbers are the kernel's `B_0 / n_0` before and after. The read is taken on start 4 itself, so:
+  - the read's constants at `u = 1/8` are `cc = 63 / 65`, `ss = 16 / 65`, and `e = cc^2 - ss^2 = 3713 / 4225 =
+    0.878817`;
+  - before the read, along is `Bz / n = 0.25 / 0.875 = 0.285714` and across is `sqrt(0.75^2 + 0.375^2) / 0.875 =
+    0.958315`, each within `2e-12`;
+  - after the read, along is still `0.285714` within `2e-12`, and across is `0.958315 x 3713 / 4225 = 0.842183` within
+    `2e-12`.
 
   G-LN8 fails if either bar misses.
 - **G-LN9, a line read undone from the log.** witness: `mix_add`. COPIES' G-C4 back clause with `lax != 0`:
-  `cp_init(4)`, then `ln_set_line(0, 0.25, a)` for each `a`, nine frames, then `cp_back(9)`. Every real of both lanes of
+  `cp_init(4)`, then `ln_set_line(0, 0.125, a)` for each `a`, nine frames, then `cp_back(9)`. Every real of both lanes of
   every copy is within `1e-13` of its start, the G-C4 bar. G-LN9 fails if any real misses.
 
 **Plants.** Each plant must turn its gate red. Each is nonzero in the sector it acts on, stated beside it.
@@ -267,7 +274,8 @@ Each gate compares the kernel with the referee, with tier COPIES, or with a deri
 - **P-LN5:** the read applied to copy `(c + 1) mod 3`. This is nonzero on that copy, which is lit. G-LN5 fails.
 - **P-LN6:** `ln_now` stores `ss <- ss * 1.5`. This is nonzero for every `u != 0`. G-LN6 fails, and G-LN3 too.
 - **P-LN7:** `ln_clear` also stores `+0.0` in lane 0's `d_im`. This is nonzero at start 4 (`d_im = 0.25`). G-LN7 fails.
-- **P-LN8:** the scene sends `u = 0.5`. Its keep is `-0.28`, which is nonzero against `161 / 289`. G-LN8 fails.
+- **P-LN8:** the scene sends `u = 0.25`. Its keep is `161 / 289 = 0.557`, which is nonzero against `3713 / 4225`. G-LN8
+  fails on the across value after the read (`0.534` against `0.842`).
 - **P-LN9:** `cp_back` applies the plain row whatever the logged `lax` is. This is nonzero for `a = 0` and `a = 2` on
   start 4's `d != 0`. G-LN9 fails.
 
@@ -277,17 +285,23 @@ that reads it); M-PLANT-SECTOR (each plant's sector stated above, nonzero at the
 ## 4. The scene
 
 Scene 3 on the mesh takes tier LINE, slot 7, as the mesh rung's third player.
-- **The stream.** `cp_init(4)`. Then three frames of travel in beat 0, the frames spread over its first share of the
-  hold. At the start of beat 1, `ln_clear(0)` then `ln_now(0, 0.25, 2)`: the read about `z` at the scene's strength,
-  once, on copy 0. No frame follows, so the cloud stands still from the read to the end of the hold.
+- **The stream.** `cp_init(4)`, and beat 0 shows the thing at its start. At the start of beat 1, `ln_clear(0)` then
+  `ln_now(0, 0.125, 2)`: the read about `z` at the scene's strength, once, on copy 0, on start 4 itself. Then nine
+  frames of travel over the rest of the hold. The thing's cloud and its turned part each spread from there.
 - **The picture.** The thing's cloud and its turned part in white beside it, as now. From beat 1 on, two labelled bars
   are drawn over the cloud from the kernel's OUT, `B_0 / n_0`:
   - "along the line", `Bz / n`, before and after the read;
   - "across", `sqrt(Bx^2 + By^2) / n`, before and after the read.
 
-  The before values are the kernel's OUT taken after `ln_clear` and before `ln_now`. G-LN8 checks both.
-- **The strength.** `u = 0.25` is the scene's number, the research lead's ruling. Its keep is `e = 161 / 289 =
-  0.557`, so what lies across keeps 56 % at the read. The turned part is `ss^2 = 64 / 289 = 0.221` of the thing.
+  The before values are the kernel's OUT taken after `ln_clear` and before `ln_now`, and the after values are its OUT
+  just after `ln_now`. The scene holds the two pairs from that read and draws them labelled "at the read". G-LN8
+  checks both pairs. The travel that follows moves the live vector, and the bars do not follow it.
+- **The strength.** `u = 1/8` is the scene's number, the research lead's ruling. Its keep is `e = 3713 / 4225 =
+  0.879`, so what lies across keeps 88 % at the read and loses 12 %. The thing's lane keeps `cc^2 = 3969 / 4225 =
+  0.939`. The turned part is `ss^2 = 256 / 4225 = 0.061` of the thing.
+- **The white part.** At `0.061` of the thing's weight, the turned part is faint. If it is too faint to see on a phone,
+  the scene draws its tile on its own brightness scale, through the tile's alpha multiplier and never through the
+  kernel's records, and the fine print says so. `u` is not raised.
 - **The card.** `FRAME.md`'s own sentences, counted with the reading gate's rule:
   - "Each frame, things travel and are then read." (8)
   - "A read looks along one line." (6)

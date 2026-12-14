@@ -131,7 +131,7 @@ vector over both lanes and every site, `B_v`, into OUT slots `44 + 3 v + k`, wit
   - `by = (u_re * d_im) - (u_im * d_re)`;
   - `bz = ((u_re * u_re) + (u_im * u_im)) - ((d_re * d_re) + (d_im * d_im))`.
 - Each is summed from `+0.0` in site index order.
-- After the pass over the sites, in scalar: `Bx = 2.0 * (lane0 + lane1)` of the `bx` sum, the same for `By`, and `Bz = lane0 + lane1`.
+- After the site loop, in scalar: `Bx = 2.0 * (lane0 + lane1)` of the `bx` sum, the same for `By`, and `Bz = lane0 + lane1`.
 
 When `lflag = 0` slots 44 to 63 stay `0.0`, as COPIES has them.
 
@@ -206,7 +206,8 @@ Each gate compares the kernel with the referee, with tier COPIES, or with a deri
   - script 3 adds the fixed calls `ln_now(0, NaN, 0)`, `ln_now(0, 0.5, 3)` and `ln_set_line(0, 0.25, -1)`.
 
   After every call, every region of COPIES' G-C1 is compared bit for bit with the referee, with `cp_out(k)` for `k` =
-  -1 to 64. The pins are `pins_line.json` and their side files, git-ignored, with their digests committed beside them.
+  -1 to 64. The pins are `pins_line.json` and their side files, git-ignored, with their sha256 digests committed beside them
+  (`pins_line.sha256`; what a digest proves and does not prove is amendment 3).
   EXACT. G-LN1 fails if any byte or any value differs.
 - **G-LN2, the fork is COPIES with no line read.** witness: none (a replay). COPIES' 48 pinned scripts
   (`pins_copies.json` and its side files) are replayed on this tier, and every pinned byte must equal its pin, OUT, `cp_digest`, CELLS
@@ -280,7 +281,11 @@ Each gate compares the kernel with the referee, with tier COPIES, or with a deri
   start 4's `d != 0`. G-LN9 fails.
 
 misfits: M-PLANT-OBS (every plant is a fault in the kernel, the scene or the pin file, each named against the gate
-that reads it); M-PLANT-SECTOR (each plant's sector stated above, nonzero at the staked points).
+that reads it); M-PLANT-SECTOR (each plant's sector stated above, nonzero at the staked points); M-LOOP-BLIND (the one loop here is the kernel's site loop, a program
+loop; no quantity this tier stakes is a loop-class or holonomy read, and each staked read is a direct per-copy sum
+whose branch difference a plant shows red, amendment 3); M-PROVENANCE-OVERREACH (a sha256 beside a pin names those
+bytes and nothing inferred beside them; the kernel is named by its own sha256 from `build_line.sh`, whose exit status
+is recorded, amendment 3).
 
 ## 4. The scene
 

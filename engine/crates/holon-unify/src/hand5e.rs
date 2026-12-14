@@ -9,7 +9,7 @@
 //! of amendment 1 and Route R's stencils. Platform trigonometry. Its time-domain reference is [`sigma_ref_w`]: the same
 //! definition summed beat by beat, with `bands4`'s eigenprojectors and vertices formed by direct products.
 
-use crate::hand5::{bands4, f_d1, f_d2, f_der, f_val, filled_fm, mass, M4};
+use crate::hand5::{bands4, f_d1, f_d2, f_der, f_val, M4};
 use crate::lorentz::{C, M2};
 use crate::lorentz3::{beat_list, beat_rev_list, frame_blocks, photon_w_band, vs_of, walk_matrix, Sub};
 use std::f64::consts::PI;
@@ -88,12 +88,19 @@ pub struct Elec {
     /// time position of each run
     pub times: [i64; 4],
     pub rev: bool,
+    /// the beat's list in matrix order (`beat_list()` for the staked carrier; addendum 1: the beat started at another frame)
+    pub list: Vec<Sub>,
 }
 
 impl Elec {
     /// The staked electron on `beat_list()` (`rev = false`), or the carrier built on `beat_rev_list()` (for the Ward gate).
     pub fn new(lam: f64, plant: PlantE, rev: bool) -> Elec {
         let list = if rev { beat_rev_list() } else { beat_list() };
+        Elec::new_with_list(lam, plant, list, rev)
+    }
+
+    /// The carrier on a given beat list (addendum 1): the read at that beat's boundary, everything else as [`Elec::new`].
+    pub fn new_with_list(lam: f64, plant: PlantE, list: Vec<Sub>, rev: bool) -> Elec {
         let bl = frame_blocks(&list);
         assert_eq!(bl.len(), 3);
         let mut fac = vec![(Fac::Mix, 0usize)];
@@ -117,11 +124,12 @@ impl Elec {
         }
         fac.push((Fac::Mix, 3));
         let times = if plant.lefte0 { [0, 2, 1, 0] } else { [3, 2, 1, 0] };
-        Elec { lam, plant, fac, times, rev }
+        Elec { lam, plant, fac, times, rev, list }
     }
 
     pub fn m(&self, k: [f64; 3]) -> f64 {
-        mass(self.lam, k)
+        // as hand5::mass, on this carrier's own list (the same operations when the list is beat_list())
+        self.lam / 3.0 * self.list.iter().map(|s| 1.0 - (2.0 * s.alpha * k[s.axis]).cos()).sum::<f64>()
     }
 
     fn m1(&self, a: usize, q: [f64; 3], k: [f64; 3], ward: bool) -> f64 {
@@ -130,7 +138,8 @@ impl Elec {
         }
         let c = k[a] + 0.5 * q[a];
         -self.lam / 3.0
-            * beat_list()
+            * self
+                .list
                 .iter()
                 .filter(|s| s.axis == a)
                 .map(|s| {
@@ -144,7 +153,7 @@ impl Elec {
         if self.plant.undressed {
             return 0.0;
         }
-        self.lam / 3.0 * beat_list().iter().filter(|s| s.axis == a).map(|s| 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
+        self.lam / 3.0 * self.list.iter().filter(|s| s.axis == a).map(|s| 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
     }
 
     fn val(&self, f: &Fac, k: [f64; 3]) -> M4 {
@@ -290,7 +299,7 @@ impl Elec {
     pub fn q_of(&self, p: [f64; 3]) -> M4 {
         let j = (0..3).find(|&i| p[i] != 0.0).unwrap_or(2);
         let zero = p[0] == 0.0 && p[1] == 0.0 && p[2] == 0.0;
-        let u = walk_matrix(&beat_list(), p);
+        let u = walk_matrix(&self.list, p);
         let (v, s) = vs_of(u);
         let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
         let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
@@ -358,9 +367,9 @@ impl Elec {
 
     /// Route R's steps with the four-band electron: `Omega -> Phi(-l)`, `|v| -> sin Phi`.
     pub fn steps(&self, l: [f64; 3], fac: f64) -> (f64, f64) {
-        let wb = 3.0 * photon_w_band(&beat_list(), l);
+        let wb = 3.0 * photon_w_band(&self.list, l);
         let nl = neg3(l);
-        let (v, s) = vs_of(walk_matrix(&beat_list(), nl));
+        let (v, s) = vs_of(walk_matrix(&self.list, nl));
         let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
         let (sm, cm) = self.m(nl).sin_cos();
         let an = ((s * sm) * (s * sm) + vn * vn).sqrt();
@@ -456,7 +465,7 @@ impl Elec {
                     0.0
                 } else {
                     self.lam / 3.0
-                        * beat_list().iter().filter(|s| s.axis == a).map(|s| (s.alpha * q[a]).sin() / s.alpha * 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
+                        * self.list.iter().filter(|s| s.axis == a).map(|s| (s.alpha * q[a]).sin() / s.alpha * 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
                 };
                 let mut t = f_der(mk).sc(C::new(m2w, 0.0));
                 if !self.plant.noe2 {
@@ -664,8 +673,8 @@ fn lag_hole(delta: i64, n: usize, w: f64, zb: C, ll: C, t_max: usize) -> C {
 /// The time-domain reference of [`Elec::sigma`] at beat fugacity `zb` (complex; the hole series needs `|zb| < 1`). It is the
 /// definition: no plant of `e` enters it except the mass's own (P-W2), so a planted closed form must differ from it.
 pub fn sigma_ref_w(e: &Elec, zb: C, p: [f64; 3], l: [f64; 3], t_max: usize) -> M4 {
-    let e = &Elec::new(e.lam, PlantE { undressed: e.plant.undressed, ..PlantE::default() }, e.rev);
-    let w = photon_w_band(&beat_list(), l);
+    let e = &Elec::new_with_list(e.lam, PlantE { undressed: e.plant.undressed, ..PlantE::default() }, e.list.clone(), e.rev);
+    let w = photon_w_band(&e.list, l);
     let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
     let b = bands4(&e.w(k));
     let mut tot = M4::ZERO;
@@ -688,11 +697,11 @@ pub fn sigma_ref_w(e: &Elec, zb: C, p: [f64; 3], l: [f64; 3], t_max: usize) -> M
 
 /// The closed form at a complex beat fugacity, for the comparison with [`sigma_ref_w`] (the same as [`Elec::sigma`] at real `zb`).
 pub fn sigma_closed_c(e: &Elec, zb: C, p: [f64; 3], l: [f64; 3]) -> M4 {
-    let w = photon_w_band(&beat_list(), l);
+    let w = photon_w_band(&e.list, l);
     let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
     let vo = e.run_vertices(l, k, false);
     let vi = e.run_vertices(neg3(l), p, false);
-    let (pf, lf) = filled_fm(e.m(k), k);
+    let (pf, lf) = filled_on(&e.list, e.m(k), k);
     let (plo, pup) = (pf, M4::id().sub(&pf));
     let (ll, lu) = (lf, lf.conj());
     let sh = (w / 2.0).sin();
@@ -923,3 +932,46 @@ pub fn route_r_abs(list: &[Sub], z: f64, p: [f64; 3], l: [f64; 3]) -> AbsBound {
 /// The rounding count of amendment 2 (H5E-G2(b)): the longest chain of rounded operations in one code's evaluation of one
 /// entry of Sigma, outside the photon's phase (carried by `dw`). Counted in `SPEC_HAND5_ELECTRON_AMEND2.md` section 3.
 pub const G2B_ROUNDINGS: f64 = 218.0;
+
+/// `hand5::filled_fm` on a given beat list (the same operations when the list is `beat_list()`).
+pub fn filled_on(list: &[Sub], m: f64, k: [f64; 3]) -> (M4, C) {
+    let (v, s) = vs_of(walk_matrix(list, k));
+    let vn = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    let n = if vn > 1e-14 { [v[0] / vn, v[1] / vn, v[2] / vn] } else { [0.0, 0.0, 1.0] };
+    let (cm, sm) = (m.cos(), m.sin());
+    let mut ns = M2::ZERO;
+    for a in 0..3 {
+        ns = ns.add(M2::sigma(a).sc(C::new(n[a], 0.0)));
+    }
+    let h = C::new(0.5, 0.0);
+    let mut pf = M4::ZERO;
+    let mut sin_phi = 0.0;
+    for sg in [1.0f64, -1.0] {
+        let pspin = M2::id().add(ns.sc(C::new(sg, 0.0))).sc(h);
+        let a = [s * sm, 0.0, sg * vn];
+        let an = (a[0] * a[0] + a[2] * a[2]).sqrt();
+        sin_phi = an;
+        let u = if an > 1e-14 { [a[0] / an, 0.0, a[2] / an] } else { [0.0, 0.0, sg] };
+        let qf = [[C::new(0.5 * (1.0 - u[2]), 0.0), C::new(-0.5 * u[0], 0.0)], [C::new(-0.5 * u[0], 0.0), C::new(0.5 * (1.0 + u[2]), 0.0)]];
+        pf = pf.add(&kron(qf, pspin));
+    }
+    (pf, C::new(cm * s, sin_phi))
+}
+
+/// Addendum 1: the beat started at its frame `f` (0 the staked beat, 1 its second frame, 2 its third), in matrix order:
+/// the blocks of `beat_list()` rotated so the frame acting first in time is the original's frame `f`.
+pub fn beat_started_at(f: usize) -> Vec<Sub> {
+    let b = beat_list();
+    let bl = frame_blocks(&b);
+    // time order of the original: blocks 2, 1, 0 (block 2 acts first); started at frame f: time order (2 - f), ..., cyclic
+    let time: Vec<usize> = (0..3).map(|t| (2 + 3 - ((t + f) % 3)) % 3).collect();
+    let mut v = Vec::new();
+    for &bi in time.iter().rev() {
+        let (s0, e0) = bl[bi];
+        for (i, sub) in b[s0..e0].iter().enumerate() {
+            let _ = i;
+            v.push(Sub { axis: sub.axis, alpha: sub.alpha, frame: 2 - time.iter().position(|&x| x == bi).unwrap() });
+        }
+    }
+    v
+}

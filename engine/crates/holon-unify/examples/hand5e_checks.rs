@@ -3,7 +3,7 @@
 //! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
 
 use holon_unify::hand5::{Carrier, Plant5, M4};
-use holon_unify::hand5e::{route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::hand5e::{beat_started_at, route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
 use holon_unify::lorentz::{C, M2};
 use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
 
@@ -483,6 +483,51 @@ fn carrier() -> bool {
     pass
 }
 
+/// Addendum 1: the carrier on the beat started at its second and third frame against the first with its axes turned.
+fn cyc() -> bool {
+    let pts = read_pts("points_gw1.txt");
+    let t1 = |l: [f64; 3]| [l[1], l[2], l[0]];
+    // the lists themselves: the beat started at frame f is beat_list() with every axis turned f places
+    let b0 = beat_list();
+    for f in 1..3usize {
+        let bf = beat_started_at(f);
+        let same = bf.iter().zip(b0.iter()).all(|(x, y)| x.axis == (y.axis + f) % 3 && x.alpha == y.alpha);
+        println!("  the beat started at frame {}: axes [{}] = beat_list()'s turned {} place(s): {}", f + 1,
+            bf.iter().map(|s| s.axis.to_string()).collect::<Vec<_>>().join(""), f, same);
+    }
+    let mut ok = true;
+    for lam in [0.5, 0.0] {
+        let e1 = Elec::new_with_list(lam, PlantE::default(), beat_started_at(0), false);
+        let e2 = Elec::new_with_list(lam, PlantE::default(), beat_started_at(1), false);
+        let e3 = Elec::new_with_list(lam, PlantE::default(), beat_started_at(2), false);
+        let (mut w2, mut w3, mut wsym) = (0.0f64, 0.0f64, 0.0f64);
+        println!("  lambda = {}: per point, residuals of g2_(j+1)(l) - g1_j(Tl) and g3_(j+2)(l) - g1_j(T^2 l) over (1 + |value|), max over j; and g1_(j+1)(l) - g1_j(Tl) (reported)", lam);
+        for v in &pts {
+            let l = [v[0], v[1], v[2]];
+            let g1t = e1.g_all(t1(l));
+            let g1tt = e1.g_all(t1(t1(l)));
+            let g1 = e1.g_all(l);
+            let g2 = e2.g_all(l);
+            let g3 = e3.g_all(l);
+            let (mut r2, mut r3, mut rs) = (0.0f64, 0.0f64, 0.0f64);
+            for j in 0..3 {
+                r2 = r2.max((g2[(j + 1) % 3] - g1t[j]).abs() / (1.0 + g1t[j].abs()));
+                r3 = r3.max((g3[(j + 2) % 3] - g1tt[j]).abs() / (1.0 + g1tt[j].abs()));
+                rs = rs.max((g1[(j + 1) % 3] - g1t[j]).abs() / (1.0 + g1t[j].abs()));
+            }
+            println!("    l=({:+.4},{:+.4},{:+.4})  second {:.3e}  third {:.3e}  first-start turned {:.3e}", l[0], l[1], l[2], r2, r3, rs);
+            w2 = w2.max(r2);
+            w3 = w3.max(r3);
+            wsym = wsym.max(rs);
+        }
+        let pass = w2 <= 1e-12 && w3 <= 1e-12;
+        ok &= pass;
+        println!("CHECK addendum 1 {} lambda = {}: second start worst {:.3e}, third start worst {:.3e} (bar 1e-12 (1 + |value|)); the first start against itself turned, worst {:.3e} (reported)",
+            if pass { "HOLDS" } else { "FAILS" }, lam, w2, w3, wsym);
+    }
+    ok
+}
+
 fn main() {
     let what = std::env::args().nth(1).unwrap_or_else(|| "all".into());
     let mut ok = true;
@@ -500,6 +545,9 @@ fn main() {
     }
     if what == "g6" || what == "all" {
         ok &= g6();
+    }
+    if what == "cyc" {
+        ok &= cyc();
     }
     if what == "g2at" {
         g2_at();

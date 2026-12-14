@@ -87,7 +87,7 @@
       // on them and copies their bytes back; the ladder draws them when their digests and bytes
       // are its referees' (tier.js). Without the kernels it draws its referees' bytes and says so.
       let relay = null;
-      tierRelay(w, { ladder: "kernel_ladder.wasm", base: "kernel.wasm", copies: "kernel_copies.wasm", landscape: "kernel_landscape.wasm" }, loadKernel).then((r) => { relay = r; window.holonTierRelay = r; document.body.dataset.kernel = r ? "attached" : "none"; });
+      tierRelay(w, { ladder: "kernel_ladder.wasm", base: "kernel.wasm", copies: "kernel_copies.wasm", landscape: "kernel_landscape.wasm", line: "kernel_line.wasm" }, loadKernel).then((r) => { relay = r; window.holonTierRelay = r; document.body.dataset.kernel = r ? "attached" : "none"; });
       const str = (len) => dec.decode(new Uint8Array(w.memory.buffer, w.hl_text_ptr(), len));
       const drawer = createDrawer(gl, { text });
       // the host's band: on this page there is no host, so with the switch OFF the ladder draws the

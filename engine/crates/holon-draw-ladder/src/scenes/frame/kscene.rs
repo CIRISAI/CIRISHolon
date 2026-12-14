@@ -93,7 +93,7 @@ pub struct Player {
 
 impl Player {
     /// A player of `script` on a run of the kernel in `slot` (0 and 4 the tier LADDER, 1 to 3 a base
-    /// kernel, 5 the tier COPIES).
+    /// kernel, 5 the tier COPIES, 6 the tier LANDSCAPE, 7 the tier LINE).
     pub fn new(id: u32, slot: u32, script: Script) -> Player {
         Player { run: Run::new(id, slot), script, seg: 0, frames: 0, lanes: None, t: 0.0, started: false, restarts: 0, rail: Cell::new(None), drawn: Cell::new(false), away: 1e9 }
     }
@@ -129,7 +129,7 @@ impl Player {
     fn frame_call(&self, k: i32) -> Call {
         if crate::tier::is_ladder(self.run.slot()) {
             Call::Frame(k)
-        } else if crate::tier::is_copies(self.run.slot()) {
+        } else if crate::tier::is_copies(self.run.slot()) || crate::tier::is_line(self.run.slot()) {
             Call::CpFrame(k)
         } else if crate::tier::is_landscape(self.run.slot()) {
             Call::LsFrame
@@ -165,7 +165,7 @@ impl Player {
             self.frames = want;
         }
         // a setting made after the last frame: the marks are written again
-        if self.run.log.len() > made && !matches!(self.run.log.last(), Some(Call::Frame(_)) | Some(Call::W3Frame(_)) | Some(Call::CpFrame(_)) | Some(Call::CpBack(_))) {
+        if self.run.log.len() > made && !matches!(self.run.log.last(), Some(Call::Frame(_)) | Some(Call::W3Frame(_)) | Some(Call::CpFrame(_)) | Some(Call::CpBack(_)) | Some(Call::LnNow(..)) | Some(Call::LnClear(_))) {
             self.run.call(Call::Marks);
         }
         self.t = t;

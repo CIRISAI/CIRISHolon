@@ -39,6 +39,11 @@ pub mod copies;
 #[path = "../../holon-kernel-ref/src/landscape.rs"]
 #[allow(clippy::all, dead_code)]
 pub mod landscape;
+/// The referee of the tier LINE (`engine/kernel/SPEC_LINE.md`), compiled here from its one source for
+/// scene 3, what a read does (`tier`, slot 7). It needs only `std` and `holon_draw`.
+#[path = "../../holon-kernel-ref/src/line.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod line;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};

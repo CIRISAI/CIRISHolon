@@ -42,6 +42,13 @@ if [ -f "$workspace/kernel/kernel_landscape.wasm" ]; then
 else
   rm -f "$out/kernel_landscape.wasm"
 fi
+# the tier LINE, the read about one line for scene 3
+# (engine/kernel/build_line.sh builds it; made by the page only while that scene is in view)
+if [ -f "$workspace/kernel/kernel_line.wasm" ]; then
+  cp "$workspace/kernel/kernel_line.wasm" "$out/"
+else
+  rm -f "$out/kernel_line.wasm"
+fi
 # the base kernel (tier S1P), the bus's slots 1 to 3
 cp "$workspace/kernel/kernel.wasm" "$out/"
 # the adapter a host calls (window.HOLON_LADDER), beside the files it imports

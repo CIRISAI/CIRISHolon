@@ -26,7 +26,7 @@
 \begin{document}
 \title{The interacting walk on the beat: a one-loop slowing of $0.0205$, alike in three directions, its closed form, and the readings of one braid}
 \author{Eric Moore\\ Independent researcher}
-\date{7 December 2026}
+\date{7 December 2026; brought to the record of 13 December 2026}
 \maketitle
 
 \begin{abstract}
@@ -34,7 +34,7 @@ We let the palindromic split-step walk on the cubic lattice interact with its ow
 \[
 X_F=0.0205138\qquad(\text{fourth resolution}),
 \]
-the same along the three axes to $6\times10^{-9}$, with no regulator in it. Over six resolutions of a principal-value integral on the first band, the last two on the GPU kernel, it reads $0.0202300$, $0.0204696$, $0.0205132$, $0.0205138$, $0.0205138$, $0.0205139$. The walk computes its size with nothing fitted, and the closed form under test is
+the same along the three axes to $6\times10^{-9}$, with no regulator in it, read at the record's readout point $(\kappa,\xi,p)=(3,1.8,0.8)$ in units of the regulator, where the origin's logarithm is zero; read at another point the price moves by $\ln[\kappa^2/(\xi^2+(3p)^2)]/(16\pi^2)$, in closed form. Over six resolutions of a principal-value integral on the first band, the last two on the GPU kernel, it reads $0.0202300$, $0.0204696$, $0.0205132$, $0.0205138$, $0.0205138$, $0.0205139$. The walk computes its size with nothing fitted, and the closed form under test is
 \[
 16\pi^2X_F=\tfrac{32}{9}\ln3-\tfrac23,\qquad X_F=\frac{16\ln3-3}{72\pi^2}=0.0205144,
 \]
@@ -70,7 +70,7 @@ fifteen sub-steps, three frames ($N=3$), and hop weight $J=3$ on every axis. Wri
 X_j=-\Bigl[(2\pi)^{-3}\,\PV\!\!\int_F g_j\,d^3l+c_0\Bigr],\qquad c_0=\frac{2/3}{16\pi^2}=\frac1{24\pi^2}=0.0042217,
 \label{eq:X}
 \end{equation}
-per unit of the coupling, where $F=\{l:s(l)>0\}$ is the photon's \emph{first band}, the star-shaped region around $l=0$ bounded by the fold $s=0$ (volume $4.959683181$), and $c_0$ is the origin's share. A positive $X$ is a slower particle. In the record's units $\kappa=-4\pi^2X_F=-0.810$, and before the counterterm $c_e-c_\gamma=-2.45\times10^{-3}$ at $\alpha=1/105$. On the single frame the same particle alone is priced at $\kappa=-3.063$ and the three directions differ \cite{Paper1}. The price is a pure number per unit of coupling in cell units; the cell's own width is measured separately, $3.25$ to $3.71$ Planck lengths, central $3.53$, from the entanglement per boundary cell (\path{CELL1_RESULTS.md}).
+per unit of the coupling, where $F=\{l:s(l)>0\}$ is the photon's \emph{first band}, the star-shaped region around $l=0$ bounded by the fold $s=0$ (volume $4.959683181$), and $c_0$ is the origin's share. A positive $X$ is a slower particle. The unit of the coupling is $e^2=4\pi\alpha$. In the record's units $\kappa=-4\pi^2X_F=-0.810$, and without the term that gives the particle and light one speed $c_e-c_\gamma=-2.45\times10^{-3}$ at $\alpha=1/105$, which is $-X_F\,e^2$; that term, of the size $X_F$ computes, is owed as a derivation from the walk (campaign~44). On the single frame the same particle alone is priced at $\kappa=-3.063$ and the three directions differ \cite{Paper1}. The price is a pure number per unit of coupling in cell units. The cell is $4\sqrt{\ln2}/3=1.110$ Planck lengths: the step holds one word counted whole, four bits, so it is $4\sqrt{\ln2}=3.330$ Planck lengths wide (\path{lean/CIRISHolon/ClosedGroup.lean}; \path{conformance/unify/CLOSED_GROUP.md}), inside the $3.25$ to $3.71$ measured from the entanglement per boundary cell (\path{CELL1_RESULTS.md}).
 
 \section{The band price is one number}\label{s:price}
 
@@ -368,7 +368,7 @@ PRICE-FORM-2 (rung C) & & & & & \\
 
 \section{Conclusion}
 
-On the beat the interacting walk slows by one number, $0.0205$ per unit of coupling, alike in the three directions, with no regulator in it. The closed form under test is $(16\ln3-3)/(72\pi^2)$. The same walk read on finer cuts pays less; ours is the coarsest cut and the dearest of the four priced. WORLDS-CENSUS-1 reads whether the readings of one braid share a conserved total; PRICE-FORM-1 and PRICE-FORM-2 read $32/9$ on our cut to $10^{-6}$.
+On the beat the interacting walk slows by one number, $0.0205$ per unit of coupling, alike in the three directions, with no regulator in it, at the record's readout point, where the origin's logarithm is zero. The closed form under test is $(16\ln3-3)/(72\pi^2)$. The same walk read on finer cuts pays less; ours is the coarsest cut and the dearest of the four priced. WORLDS-CENSUS-1 reads whether the readings of one braid share a conserved total; PRICE-FORM-1 and PRICE-FORM-2 read $32/9$ on our cut to $10^{-6}$.
 
 \section*{Disclosure}
 AI-assisted research by a non-physicist, stated openly.

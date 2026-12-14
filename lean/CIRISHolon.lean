@@ -82,3 +82,4 @@ import CIRISHolon.NoLogAtOne
 import CIRISHolon.GappedNoLog
 import CIRISHolon.NodeGap
 import CIRISHolon.NodeVertex
+import CIRISHolon.NormalGap

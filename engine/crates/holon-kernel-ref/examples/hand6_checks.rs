@@ -12,6 +12,13 @@
 //!   gap <lam>            the half-gap at the closing node (for P-Z0)
 use holon_kernel_ref::hand5::eval5;
 use holon_unify::hand6::*;
+use std::sync::atomic::{AtomicI32, Ordering};
+
+/// HAND-8 (SPEC_HAND6_DRIVE_AMEND3): the form word every gate here reads with (`--form w`, default 0, HAND-6's).
+static WORD: AtomicI32 = AtomicI32::new(0);
+fn word() -> i32 { WORD.load(Ordering::Relaxed) }
+fn form() -> Form { match word() & 0xff { 3 => Form::F3, 5 => Form::F5, _ => Form::F0 } }
+fn tag() -> String { if word() == 0 { String::new() } else { format!(" [form {}]", word()) } }
 use holon_unify::hand6_jet::{jet_q2, JetPlant};
 use std::f64::consts::PI;
 
@@ -37,7 +44,7 @@ fn step_rule(r: f64) -> f64 { let h = r / 64.0; if h < HMAX { h } else { HMAX } 
 
 /// The point's real part.
 fn pt(lam: f64, f: usize, q: [f64; 3], k: [f64; 3], plants: i32) -> f64 {
-    eval5(f as i32, plants, lam, q, k).expect("refused")[0]
+    holon_kernel_ref::hand5::eval5f(word(), f as i32, plants, lam, q, k).expect("refused")[0]
 }
 
 /// The instrument's `T[f][x]` at `k` with step `h` (SPEC_HAND6_DRIVE section 1).
@@ -78,22 +85,22 @@ fn ridge_points() -> Vec<[f64; 3]> {
 }
 
 fn gz0(lam: f64) -> bool {
-    let mins = gap_minima(lam, 60, 0.3);
+    let mins = gap_minima_f(form(), lam, 60, 0.3);
     println!("G-Z0 lam {lam}: {} minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished", mins.len());
     let mut shown = Vec::new();
     for m in &mins { let g = (m.gap * 1e5).round() / 1e5; if !shown.contains(&g) && shown.len() < 6 { shown.push(g);
         let cnt = mins.iter().filter(|x| (x.gap - m.gap).abs() < 1e-7).count();
         println!("  half-gap {:.5} x {cnt} at ({:.4}, {:.4}, {:.4}) pi", m.gap, m.k[0] / PI, m.k[1] / PI, m.k[2] / PI); } }
     let g = mins[0].gap;
-    let (s_min, fam, q01, med, failed, failed_gap) = strips(lam, &mins, 48, 512, 0.9);
+    let (s_min, fam, q01, med, failed, failed_gap) = strips_f(form(), lam, &mins, 48, 512, 0.9);
     let delta = s_min.min(fam);
     let (n, np, npp) = grids(delta);
     println!("  strips: through the minima {:.5}; the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4}; delta {:.5}; N = {n}, N' = {np}, N'' = {npp}; Newton runs not converged {failed} (smallest half-gap at their seeds {failed_gap:.4})", s_min, fam, q01, med, delta);
     let rp = ridge_points();
     let (mut worst_excess, mut bmin, mut gmin, mut gmax) = (f64::INFINITY, f64::INFINITY, f64::INFINITY, 0.0f64);
     for k in &rp {
-        let hg = half_gap(lam, *k);
-        let b = ridge_bound(lam, *k);
+        let hg = half_gap_f(form(), lam, *k);
+        let b = ridge_bound_f(form(), lam, *k);
         worst_excess = worst_excess.min(hg - b);
         bmin = bmin.min(b);
         let gg = turn_g(*k);
@@ -111,7 +118,7 @@ fn gz0(lam: f64) -> bool {
 }
 
 fn near_closings(lam: f64) -> Vec<[f64; 3]> {
-    gap_minima(lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
+    gap_minima_f(form(), lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
 }
 
 fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
@@ -379,10 +386,10 @@ fn gz8i(lam: f64, gbar: f64, ns: &[usize]) -> bool {
     let mut cnt = 0u64;
     let mut check = |k: [f64; 3], h: f64| {
         if torus_r(k) < rc { return; }
-        gmin = gmin.min(half_gap(lam, k));
+        gmin = gmin.min(half_gap_f(form(), lam, k));
         cnt += 1;
         for x in 0..3 {
-            for s in [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap(lam, kk)); cnt += 1; }
+            for s in [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap_f(form(), lam, kk)); cnt += 1; }
         }
     };
     for &n in ns {
@@ -477,7 +484,12 @@ fn pins8(word: i32, lam: f64, plants: u32) -> bool {
 }
 
 fn main() {
-    let a: Vec<String> = std::env::args().skip(1).collect();
+    let mut a: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(i) = a.iter().position(|x| x == "--form") {
+        WORD.store(a[i + 1].parse().unwrap(), Ordering::Relaxed);
+        a.drain(i..i + 2);
+    }
+    if word() != 0 { println!("(form word {})", word()); }
     let has = |s: &str| a.iter().any(|x| x == s);
     let ok = match a[0].as_str() {
         "gz0" => gz0(a[1].parse().unwrap()),

@@ -436,6 +436,41 @@ fn jet_check(lam: f64) -> bool {
     ok
 }
 
+/// SPEC_HAND8_MASS G-M0 (i): the referee's point and masses at HAND-6's 1,400 G-Z1 modes and the twelve combinations,
+/// q = h e_x with HAND-6's step rule, as lines of bits: form lam plants field x k[3] q[3] re im mk mq0 mq1 mb0 mb1 ou0 ou1 bk0 bk1 m2k
+fn pins8(form: u32, lam: f64, plants: u32) -> bool {
+    use holon_kernel_ref::hand5::{mass5f, pol_integrand5f};
+    let hx = |x: f64| format!("{:016x}", x.to_bits());
+    for k in gz1_modes(1.0) {
+        let h = step_rule(torus_r(k));
+        for f in 0..4usize {
+            for x in 0..3usize {
+                let mut q = [0.0; 3];
+                q[x] = h;
+                let r = pol_integrand5f(form, f, plants, lam, q, k);
+                let a = if f == 0 { 0 } else { f - 1 };
+                let qs = [q, [-q[0], -q[1], -q[2]]];
+                let kq: Vec<[f64; 3]> = (0..2).map(|g| [k[0] + qs[g][0], k[1] + qs[g][1], k[2] + qs[g][2]]).collect();
+                let mb: Vec<[f64; 3]> = (0..2).map(|g| [kq[g][0] + (-qs[g][0]), kq[g][1] + (-qs[g][1]), kq[g][2] + (-qs[g][2])]).collect();
+                let mk = mass5f(form, plants, lam, a, qs[0], k);
+                let mut v = vec![mk[0]];
+                for g in 0..2 { v.push(mass5f(form, plants, lam, a, qs[g], kq[g])[0]); }
+                for g in 0..2 { v.push(mass5f(form, plants, lam, a, qs[g], mb[g])[0]); }
+                if f == 0 {
+                    v.extend([0.0f64; 5]);
+                } else {
+                    for g in 0..2 { v.push(mass5f(form, plants, lam, a, qs[g], k)[1]); }
+                    for g in 0..2 { let nq = [-qs[g][0], -qs[g][1], -qs[g][2]]; v.push(mass5f(form, plants, lam, a, nq, kq[g])[1]); }
+                    v.push(mk[2]);
+                }
+                println!("{form} {} {plants} {f} {x} {} {} {} {} {} {} {} {} {}", hx(lam), hx(k[0]), hx(k[1]), hx(k[2]), hx(q[0]), hx(q[1]), hx(q[2]), hx(r[0]), hx(r[1]),
+                    v.iter().map(|&y| hx(y)).collect::<Vec<_>>().join(" "));
+            }
+        }
+    }
+    true
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let has = |s: &str| a.iter().any(|x| x == s);
@@ -449,6 +484,7 @@ fn main() {
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
         "gz4diag" => gz4diag(),
         "nodeprobe" => nodeprobe(a[1].parse().unwrap()),
+        "pins8" => pins8(a[1].parse().unwrap(), a[2].parse().unwrap(), a.get(3).map(|x| x.parse().unwrap()).unwrap_or(0)),
         "jet" => jet_check(a[1].parse().unwrap()),
         "probe" => probe(a[1].parse().unwrap(), a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap()),
         "gap" => { let lam: f64 = a[1].parse().unwrap(); let m = gap_minima(lam, 60, 0.3); println!("smallest half-gap off the origin at lam {lam}: {:.3e} at {:?}", m[0].gap, m[0].k); m[0].gap >= 0.05 }

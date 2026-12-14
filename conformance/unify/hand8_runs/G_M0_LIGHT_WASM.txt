@@ -1,0 +1,22 @@
+SPEC_HAND8_MASS (unify/lambda-star c0e6ba84) section 4, gate G-M0 on the light side's WebAssembly fork, 2026-12-14.
+The fork: engine/kernel/h8/e0_hand5f.wat (HAND-5's e0_hand5.wat with the form selector: $h8_* functions, form at H5_IN + 0x40, the export h5_form, plant bit 0x40 P-M0), built by engine/kernel/build_h8.sh into kernel_h8.wasm, sha256 176f496032b418bebe7918470a0866ba9ef109e302206f5cec008f657cfb2adf. The referee: holon_kernel_ref::hand5's Mass with the form (pol_integrand5f, eval5f, mass5f).
+
+## (i) the kernel against the referee, F3 and F5 at lam 0, 0.25, 1: HAND-6's 1,400 G-Z1 modes x 12 combinations, q = h e_x by HAND-6's step rule; the output and the ten masses at H5_MS (engine/kernel/gate_hand8_mass.mjs against hand6_checks pins8)
+G-M0 (i) pins_3_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+
+## P-M0 (bit 0x40, the forms' arguments scaled by 1 + 1e-6): the kernel planted against the unplanted referee, lam = 1
+G-M0 (i) pins_3_1.txt [kernel plants 64]: 16800 points, output differs at 16800, masses differ at 16800, refused 0
+G-M0 (i) pins_5_1.txt [kernel plants 64]: 16800 points, output differs at 16800, masses differ at 16800, refused 0
+F5's m at (2 pi / 3) e_0, lam = 1: 3.465735902799726, with P-M0 3.4657383211988777, moved 2.418e-6 (the contract's forecast 2.4e-6).
+
+## (iii) f = 0 against the certified pins
+- the referee at f = 0 rewrites pins_hand5.json (examples/pin_hand5.rs) byte for byte equal to the committed file.
+- the fork at f = 0 against pins_hand5.json (gate_hand5.mjs): the 16,384 points, the 72 specials, the plants' 72 x 6 and the box rules equal in every bit; one refusal pin differs, refuse[13] = plants 0x40, which HAND-5 refuses and the contract now accepts as P-M0 (bits 7 to 31 must be 0).
+- the fork at f = 0 in HAND-6's driver (lam 0.3, N = 32, the ball halved): the line equals the certified kernel's (G-ZT's drv2) in every field.
+
+G-M0 (i) green at both forms and three strengths; P-M0 caught; (iii) green except the refusal of bit 0x40, which the contract changes. (ii), the device layout, is next.

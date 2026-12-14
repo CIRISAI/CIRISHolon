@@ -199,12 +199,121 @@ struct Mass {
     mlam: f64,
     plants: u32,
     beat: Vec<hand1::Sub>,
+    /// SPEC_HAND8_MASS: the form `f` in `{0, 3, 5}` and the strength it multiplies (`m = lam F` at `f != 0`)
+    form: u32,
+    lam: f64,
+}
+
+/// SPEC_HAND8_MASS section 3, the plant P-M0 (bit `0x40`): the form's sine and cosine arguments scaled by `1 + 1e-6`.
+pub const PLANT_PM0: u32 = 0x40;
+
+/// `atl(z) = sum_{i=0}^{27} z^{2i} / (2i + 1)`, Horner from the top term (SPEC_HAND8_MASS section 3).
+fn atl(z: f64) -> f64 {
+    let y = z * z;
+    let mut acc = 1.0 / 55.0;
+    for i in (0..=26u32).rev() {
+        acc = (acc * y) + (1.0 / ((2 * i + 1) as f64));
+    }
+    acc
+}
+fn ln_k(x: f64) -> f64 {
+    let z = (x - 1.0) / (x + 1.0);
+    (2.0 * z) * atl(z)
+}
+fn psi1(u: f64) -> f64 {
+    (2.0 / (2.0 + u)) * atl(u / (2.0 + u))
+}
+fn psi2(u: f64) -> f64 {
+    if u.abs() < 1e-2 {
+        let mut acc = 1.0 / 8.0;
+        for c in [-(1.0 / 7.0), 1.0 / 6.0, -(1.0 / 5.0), 1.0 / 4.0, -(1.0 / 3.0), 1.0 / 2.0] {
+            acc = (acc * u) + c;
+        }
+        acc
+    } else {
+        (1.0 - psi1(u)) / u
+    }
+}
+fn ph1(z: f64, ez: f64) -> f64 {
+    if z.abs() < 1e-3 {
+        let z2 = z * z;
+        (((1.0 + (z / 2.0)) + (z2 / 6.0)) + ((z * z2) / 24.0)) + ((z2 * z2) / 120.0)
+    } else {
+        (ez - 1.0) / z
+    }
+}
+fn ph2(z: f64, ez: f64) -> f64 {
+    if z.abs() < 1e-2 {
+        let z2 = z * z;
+        (((0.5 + (z / 6.0)) + (z2 / 24.0)) + ((z * z2) / 120.0)) + ((z2 * z2) / 720.0)
+    } else {
+        ((ez - 1.0) - z) / (z * z)
+    }
 }
 
 impl Mass {
+    /// `l1_sincos(tw x)`, with P-M0's scaling inside the forms
+    fn fsc(&self, tw: f64, x: f64) -> (f64, f64) {
+        let arg = tw * x;
+        loop1::sincos(if self.plants & PLANT_PM0 != 0 { arg * (1.0 + 1e-6) } else { arg })
+    }
+    /// F5's `Gamma(p) = sum_t -ln_k(r_t(p))` and F3's `P(p) = prod_t r_t(p)`, list order
+    fn gam(&self, p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for s in &self.beat {
+            let tw = 2.0 * s.alpha;
+            let (_, cs) = self.fsc(tw, p[s.axis]);
+            acc = acc + (-ln_k((2.0 + cs) / 3.0));
+        }
+        acc
+    }
+    fn prd(&self, p: [f64; 3]) -> f64 {
+        let mut acc = 1.0f64;
+        for s in &self.beat {
+            let tw = 2.0 * s.alpha;
+            let (_, cs) = self.fsc(tw, p[s.axis]);
+            acc = acc * ((2.0 + cs) / 3.0);
+        }
+        acc
+    }
+    /// F5's `F1_a(l, p)` at strength one
+    fn f1_5(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for s in self.beat.iter().filter(|s| s.axis == a) {
+            let tw = 2.0 * s.alpha;
+            let (_, cs) = self.fsc(tw, p[a]);
+            let c = p[a] + (0.5 * l[a]);
+            let (sc, _) = self.fsc(tw, c);
+            let (sh, _) = self.fsc(tw, 0.5 * l[a]);
+            let d = (2.0 / tw) * sh;
+            let u = -(((tw * d) * sc) / (2.0 + cs));
+            acc = acc + ((-((tw * sc) / (2.0 + cs))) * psi1(u));
+        }
+        acc
+    }
+    /// F5's `F2_a(l, p)` at strength one
+    fn f2_5(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for s in self.beat.iter().filter(|s| s.axis == a) {
+            let tw = 2.0 * s.alpha;
+            let (_, cs) = self.fsc(tw, p[a]);
+            let (sp, _) = self.fsc(tw, p[a] + (0.5 * l[a]));
+            let (sm, _) = self.fsc(tw, p[a] - (0.5 * l[a]));
+            let (sh, _) = self.fsc(tw, 0.5 * l[a]);
+            let d = (2.0 / tw) * sh;
+            let vp = -((tw * sp) / (2.0 + cs));
+            let vm = (tw * sm) / (2.0 + cs);
+            let (up, um) = (d * vp, d * vm);
+            acc = acc + ((((tw * tw) * cs) / (2.0 + cs)) + ((vp * vp) * psi2(up)) + ((vm * vm) * psi2(um)));
+        }
+        acc
+    }
     fn m(&self, p: [f64; 3]) -> f64 {
-        let g = hand1::turn_g_list(&self.beat, p);
-        let x = self.mlam * g;
+        let x = match self.form {
+            0 => self.mlam * hand1::turn_g_list(&self.beat, p),
+            3 => self.lam * (1.0 - self.prd(p)),
+            _ => self.lam * self.gam(p),
+        };
         if self.plants & PLANT_PW5 != 0 {
             x + self.mlam
         } else {
@@ -215,26 +324,55 @@ impl Mass {
         if self.plants & PLANT_PW2 != 0 {
             return 0.0;
         }
-        let c = p[a] + (0.5 * qq[a]);
-        let mut acc = 0.0f64;
-        for s in self.beat.iter().filter(|s| s.axis == a) {
-            let tw = 2.0 * s.alpha;
-            let (sn, _) = loop1::sincos(tw * c);
-            acc = acc + (tw * sn);
+        match self.form {
+            0 => {
+                let c = p[a] + (0.5 * qq[a]);
+                let mut acc = 0.0f64;
+                for s in self.beat.iter().filter(|s| s.axis == a) {
+                    let tw = 2.0 * s.alpha;
+                    let (sn, _) = loop1::sincos(tw * c);
+                    acc = acc + (tw * sn);
+                }
+                (-self.mlam) * acc
+            }
+            5 => self.lam * self.f1_5(a, qq, p),
+            _ => {
+                let pp = self.prd(p);
+                let pl = add3(p, qq);
+                let dg = self.gam(pl) - self.gam(p);
+                self.lam * ((pp * ph1(-dg, self.prd(pl) / pp)) * self.f1_5(a, qq, p))
+            }
         }
-        (-self.mlam) * acc
     }
-    fn m2(&self, a: usize, p: [f64; 3]) -> f64 {
+    fn m2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
         if self.plants & PLANT_PW2 != 0 {
             return 0.0;
         }
-        let mut acc = 0.0f64;
-        for s in self.beat.iter().filter(|s| s.axis == a) {
-            let tw = 2.0 * s.alpha;
-            let (_, cs) = loop1::sincos(tw * p[a]);
-            acc = acc + ((tw * tw) * cs);
+        match self.form {
+            0 => {
+                let mut acc = 0.0f64;
+                for s in self.beat.iter().filter(|s| s.axis == a) {
+                    let tw = 2.0 * s.alpha;
+                    let (_, cs) = loop1::sincos(tw * p[a]);
+                    acc = acc + ((tw * tw) * cs);
+                }
+                self.mlam * acc
+            }
+            5 => self.lam * self.f2_5(a, l, p),
+            _ => {
+                let pp = self.prd(p);
+                let gp = self.gam(p);
+                let mut acc = pp * self.f2_5(a, l, p);
+                for sg in [1.0f64, -1.0] {
+                    let qs = scl3(sg, l);
+                    let pq = add3(p, qs);
+                    let dgs = self.gam(pq) - gp;
+                    let t = (-(pp * ph2(-dgs, self.prd(pq) / pp))) * (self.f1_5(a, neg3(qs), pq) * self.f1_5(a, qs, p));
+                    acc = acc + t;
+                }
+                self.lam * acc
+            }
         }
-        self.mlam * acc
     }
 }
 
@@ -275,12 +413,17 @@ fn filled(m: f64, u: &M2) -> (M4, C) {
 
 /// SPEC_HAND5 section 3: the integrand at one point.
 pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
-    assert!(field <= 3 && (plants & !PLANT_MASK5) == 0);
+    pol_integrand5f(0, field, plants, lam, q, k)
+}
+
+/// SPEC_HAND8_MASS: the integrand with the mass form `f` (`0` is HAND-5's, bit for bit).
+pub fn pol_integrand5f(form: u32, field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
+    assert!(field <= 3 && (plants & !(PLANT_MASK5 | PLANT_PM0)) == 0 && matches!(form, 0 | 3 | 5));
     let rev = plants & (CARRIER_REV | PLANT_PW10) != 0;
     let (lt, lp) = if rev { (1, 0) } else { (0, 1) };
     let (lf, sf) = hand1::build_list(lt);
     let (lr, sr) = hand1::build_list(lp);
-    let mass = Mass { mlam: lam / 3.0, plants, beat: hand1::build_list(0).0 };
+    let mass = Mass { mlam: lam / 3.0, plants, beat: hand1::build_list(0).0, form, lam };
     let sgs = [1.0f64, -1.0];
     let qs: Vec<[f64; 3]> = sgs.iter().map(|&sg| scl3(sg, q)).collect();
     let kq: Vec<[f64; 3]> = (0..2).map(|g| add3(k, qs[g])).collect();
@@ -333,7 +476,7 @@ pub fn pol_integrand5(field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64;
             let pq = add3(p, qq);
             fd1(mass.m(p), mass.m(pq)).sc4(C::new(mass.m1(a, qq, p), 0.0))
         };
-        let mut e2k = fd1(mk, mk).sc4(C::new(mass.m2(a, k), 0.0));
+        let mut e2k = fd1(mk, mk).sc4(C::new(mass.m2(a, qs[0], k), 0.0));
         if plants & PLANT_PW3 == 0 {
             for g in 0..2 {
                 let pq = add3(k, qs[g]);
@@ -380,6 +523,22 @@ pub fn eval5(field: i32, plants: i32, lam: f64, q: [f64; 3], k: [f64; 3]) -> Opt
         return None;
     }
     Some(pol_integrand5(field as usize, plants as u32, lam, q, k))
+}
+
+/// SPEC_HAND8_MASS section 1: the refusal rule with the form (`f` in `{0, 3, 5}`, plant bit `0x40` allowed).
+pub fn eval5f(form: i32, field: i32, plants: i32, lam: f64, q: [f64; 3], k: [f64; 3]) -> Option<[f64; 2]> {
+    let ok_in = |x: f64| x.abs() < 16.0;
+    if !matches!(form, 0 | 3 | 5) || !(0..=3).contains(&field) || (plants & !0x7f) != 0 || !(lam >= 0.0 && lam <= 4.0)
+        || !q.iter().chain(k.iter()).all(|&x| ok_in(x)) {
+        return None;
+    }
+    Some(pol_integrand5f(form as u32, field as usize, plants as u32, lam, q, k))
+}
+
+/// SPEC_HAND8_MASS section 4, G-M0: the three mass functions at one point, for the gate.
+pub fn mass5f(form: u32, plants: u32, lam: f64, a: usize, l: [f64; 3], p: [f64; 3]) -> [f64; 3] {
+    let mass = Mass { mlam: lam / 3.0, plants, beat: hand1::build_list(0).0, form, lam };
+    [mass.m(p), mass.m1(a, l, p), mass.m2(a, l, p)]
 }
 
 /// SPEC_HAND5_AMEND1 section 3: the 64-point Gauss-Legendre box rule on the integrand; `None` when a point is refused.

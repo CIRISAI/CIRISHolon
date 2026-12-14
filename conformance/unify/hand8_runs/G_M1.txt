@@ -1,0 +1,18 @@
+G-M1 (HAND8_STAKE section 3), host, 2026-12-14 12:09, hand8_gm1 at this commit on the referee at 54fafa22. A first run at 11:52 read O(1) on every line because the example handed mass8 its hop list as (axis, tw) where mass8 takes (axis, alpha); fixed in the example before this run, mass8 unchanged.
+
+## hand8_gm1 
+G-M1 form F5: m1 along 1.415e-13, across 2.014e-13 (bar 1e-8); m2 along 3.922e-10, across 3.888e-10 (bar 5e-8): green
+G-M1 form F3: m1 along 4.182e-15, across 4.286e-15 (bar 1e-7); m2 along 2.807e-10, across 5.856e-10 (bar 3e-6): green
+exit 0
+## hand8_gm1 --plant-pm1
+G-M1 form F5 [P-M1]: m1 along 7.035e-6, across 8.378e-6 (bar 1e-8); m2 along 7.903e-6, across 8.722e-6 (bar 5e-8): RED
+G-M1 form F3 [P-M1]: m1 along 6.120e-7, across 4.588e-7 (bar 1e-7); m2 along 1.069e-6, across 1.280e-6 (bar 3e-6): RED
+exit 1
+## hand8_gm1 --plant-pm2
+G-M1 form F5 [P-M2]: m1 along 1.085e0, across 2.014e-13 (bar 1e-8); m2 along 1.120e0, across 3.888e-10 (bar 5e-8): RED
+G-M1 form F3 [P-M2]: m1 along 4.182e-15, across 4.286e-15 (bar 1e-7); m2 along 2.807e-10, across 5.856e-10 (bar 3e-6): green
+exit 1
+## hand8_gm1 --plant-pm3
+G-M1 form F5 [P-M3]: m1 along 1.415e-13, across 2.014e-13 (bar 1e-8); m2 along 3.922e-10, across 3.888e-10 (bar 5e-8): green
+G-M1 form F3 [P-M3]: m1 along 4.182e-15, across 4.286e-15 (bar 1e-7); m2 along 6.394e-1, across 3.045e-1 (bar 3e-6): RED
+exit 1

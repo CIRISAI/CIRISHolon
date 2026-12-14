@@ -3,7 +3,7 @@
 // One line a row: <id> <TAB> <args>. An argument I0:<field>:<plants> is the bits of that I0 line's result, filled in
 // by run_lines.sh from the results file when the line runs. Caps and limits as COST_AMEND1.txt: max_evals four times
 // the forecast 1.51e9 (r / 2.56e-6)^-0.64 rule points (r = tol / q^2), never below 4e8; the timeout twice the forecast
-// at the measured rate (points a second for the field, --rate0 and --rate1).
+// at the measured rate (points a second for the field, --rate0 and --rate1), in card seconds (the driver's --slice).
 // usage: node light_lines.mjs <set> [--rate0 pts_per_s] [--rate1 pts_per_s]
 //   sets: i0 (the link I0s, forward and reversed), gates (G-W4, G-W9 and P-W8, P-W3, P-W10), read (the 108 lines),
 //         gw6b (G-W6 part (b)'s reversed lines and P-W10's, HAND5_AMEND2), pw7 (P-W7's 54 lines); gw6 (the stake's 54
@@ -11,8 +11,9 @@
 const args = process.argv.slice(2);
 const set = args[0];
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? Number(args[i + 1]) : d; };
-const rate0 = opt('--rate0', 1.5e6); // scalar rule points a second on the device
-const rate1 = opt('--rate1', 1.5e5); // link rule points a second (about 3 calls a point)
+const rate0 = opt('--rate0', 3.6e6); // scalar rule points a second on the device (register layout, GATE_HAND5_GPU_reg1)
+const rate1 = opt('--rate1', 6.0e5); // link rule points a second (1.77M calls, about 3 a point)
+const rateI0 = 2.22e6; // I0 rule points a second (COST_I0.txt)
 const LAM = '1';
 const QS = ['0.035', '0.025', '0.0175', '0.0125', '0.00875', '0.00625'];
 const QMIN = 0.00625;
@@ -24,13 +25,13 @@ const rows = [];
 const line = (id, field, axis, q, tol, plants, extra, fpts) => {
   const fp = fpts ?? forecast(tol, Number(q));
   const cap = Math.max(4e8, 4 * fp);
-  const rate = field === 0 ? rate0 : rate1;
+  const rate = extra.startsWith('--i0') && !extra.includes('I0:') ? rateI0 : (field === 0 ? rate0 : rate1);
   const to = Math.max(3600, Math.ceil(2 * fp / rate));
   rows.push(`${id}\t${LAM} ${field} ${axis} ${q} ${fmt(tol)} ${plants} 4 ${Math.round(cap)} ${extra} --timeout ${to}`.trim());
 };
 const trans = (a) => [((a + 1) % 3) + 1, ((a + 2) % 3) + 1];
 const I0TOL = T(QMIN) / 4; // one quarter of the smallest tolerance any link line is read at
-const I0FP = 1e11; // the spike's high end at 2.5e-11 (COST_AMEND1.txt)
+const I0FP = 2.4e10; // COST_I0.txt: 7.14e8 (tol / 2.5e-8)^-0.51 at 2.5e-11
 if (set === 'i0') {
   for (const pl of [0, 16]) for (const f of [1, 2, 3]) line(`I0_f${f}_p${pl}`, f, 0, '0.035', I0TOL, pl, '--i0', I0FP);
 } else if (set === 'gates') {
@@ -48,7 +49,7 @@ if (set === 'i0') {
     line(`GW4_trans_a${a}_q0.05`, f, a, '0.05', 0.75 * 3e-6 * 0.0025, 0, `--i0 I0:${f}:0`);
   }
   // P-W3: the pair sum of E's contact left out, the link A_1 on axis 0 at the window's q, at T2(q), its own I0
-  line('PW3_I0', 2, 0, '0.035', T2(QMIN) / 4, 2, '--i0', I0FP / 10);
+  line('PW3_I0', 2, 0, '0.035', T2(QMIN) / 4, 2, '--i0', 7.14e8 * Math.pow((T2(QMIN) / 4) / 2.5e-8, -0.51));
   for (const q of QS) line(`PW3_q${q}`, 2, 0, q, 0.75 * T2(Number(q)), 2, '--i0 I0:2:2');
   // P-W10's line is in the gw6b set (HAND5_AMEND2 section 4)
 } else if (set === 'gw6b') {

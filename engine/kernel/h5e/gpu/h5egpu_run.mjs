@@ -5,6 +5,7 @@
 // kernel's l2_vol_dir(d), (iii) the quadrupole channels below 1e-10, (iv) every d = s + 1009 i recomputed by the WASM
 // kernel's h5e_dir, its 24 partials equal in bits. A red audit voids the run.
 // usage: node h5egpu_run.mjs <lam> <plants> <level> --dir <run dir> [--slices N] [--seed s] [--bin path] [--no-audit]
+//   [--wasm path --form f]: HAND-8's mass form (SPEC_HAND8_MASS), set by h5e_form before the image is taken
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -20,13 +21,15 @@ mkdirSync(dir, { recursive: true });
 const nsl = Number(opt('--slices', '8'));
 const bin = opt('--bin', BIN);
 const seed = Number(opt('--seed', '20261213'));
-const wasm = join(KDIR, 'kernel_h5e.wasm');
+const wasm = opt('--wasm', join(KDIR, 'kernel_h5e.wasm'));
+const form = opt('--form', null);
 const passOpts = [];
 for (const k of ['--bs', '--shape', '--chunk', '--budget']) if (a.includes(k)) passOpts.push(k, opt(k));
 const X = await wasmKernel(wasm);
 if (X.l2_world(0, 0, 0) !== 1 || X.l2_level(level) !== 1) throw new Error('refused');
 X.h5e_init();
 if (X.h5e_set(lam, plants) !== 1) throw new Error('h5e_set refused');
+if (form !== null && X.h5e_form(Number(form)) !== 1) throw new Error('h5e_form refused');
 const ndir = X.l2_ndir(), nrad = X.l2_nrad();
 const images = new H5IMG();
 images.add(X);
@@ -38,7 +41,7 @@ const only = opt('--slice', null), combineOnly = a.includes('--combine');
 if (a.includes('--plan')) {
   const sl = [];
   for (let s = 0; s < nsl; s++) sl.push([Math.floor((ndir * s) / nsl), Math.floor((ndir * (s + 1)) / nsl)]);
-  console.log(JSON.stringify({ plan: true, lam, plants, level, ndir, nrad, points: ndir * nrad, slices: sl.length, only, combineOnly, bin, passOpts,
+  console.log(JSON.stringify({ plan: true, lam, plants, level, form, wasm, ndir, nrad, points: ndir * nrad, slices: sl.length, only, combineOnly, bin, passOpts,
     first_slice: sl[0], last_slice: sl[sl.length - 1], bin_exists: existsSync(bin), dir }));
   process.exit(0);
 }
@@ -76,7 +79,7 @@ const tp3 = (2 * Math.PI) ** 3, c0 = 1 / (24 * Math.PI * Math.PI);
 const Xc = (pv) => -(pv / tp3 + c0);
 const xs = [Xc(tot[0]), Xc(tot[1]), Xc(tot[2])];
 const rec = {
-  tier: 'HAND-5 electron', lam, plants, level, ndir, nrad, dirs: dirs.length, points: counts.reduce((s, c) => s + (c > 0 ? c : 0), 0),
+  tier: 'HAND-5 electron', lam, plants, level, form: form === null ? 0 : Number(form), wasm: wasm.split('/').pop(), ndir, nrad, dirs: dirs.length, points: counts.reduce((s, c) => s + (c > 0 ? c : 0), 0),
   tot: tot.map(hex), pv: [tot[0], tot[1], tot[2]], x: xs, x_mean: (xs[0] + xs[1] + xs[2]) / 3,
   int_a: tot[7], int_b: [tot[0] - tot[7], tot[1] - tot[7], tot[2] - tot[7]],
   vol: tot[3], quad: [tot[4], tot[5], tot[6]], core: [tot[8] / 6.39, tot[9] / 6.39, tot[10] / 6.39],

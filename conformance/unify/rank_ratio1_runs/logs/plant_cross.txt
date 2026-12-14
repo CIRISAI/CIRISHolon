@@ -5,4 +5,4 @@ plant cross on E3O2: the line is not read (G-SAME red for e_3); no plant applies
 plant cross on E3O1: the line is not read (G-SAME red for e_3); no plant applies
 plant cross on E2O2: the line is not read (box 15, strength 1/2: 18 of 72 modes enter); no plant applies
 plant cross on E2O1: the line is not read (box 15, strength 3/4: 18 of 72 modes enter); no plant applies
-plant cross: CONVICTED
+plant cross: NOT APPLICABLE: no line is read, so the plant acts on no line

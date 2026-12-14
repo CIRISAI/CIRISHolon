@@ -8,6 +8,10 @@
 //!        wframes a2zfirst                                       A2_CELLS and z_first per width (round-trip decimals)
 //!        wframes kwash | zfirst <a> <M>                         FIRST-HEAT-3 amendment 5: the record K; z_first at a width
 //!        wframes a2grid <z_ext> <step_mult>                     G-A2x's figures on the frozen spans
+//!        wframes ffcell <dir> <prefix> <K> <z_ext> <z0> <start> <G> <z_first> <z_y> <G12|-> <P|S|noforce|euler> <n,n,...> [step_mult]
+//!        wframes ffx <dir> <name> <K> <z_ext> <z0> <start> <G> <z_first> <z_y> <G12|-> <P|S|noforce|euler|late> <z,z,...>
+//!        wframes ffarith <K> <M> <a> <z_first> <z_s>                SPEC_S1X amendment 8, amendment 3: FIRST-FILL-1 (crate 4 x_fill1)
+//!        (start: empty | filled | twice | x0=<v> | <N_i>; the added rate D_X = G / z_first, row 12's G12 / z_first)
 //! Each line printed: name, K, m, decays (bits), FNV-1a 64 of the file, sha256 is the caller's.
 use holon_kernel_ref::two_sector_scripts::{fnv, Table};
 use holon_kernel_ref::walkw_scripts::{tables, WTab};
@@ -16,6 +20,7 @@ use ts_baryo::walk::{source, Z0, Z1};
 use walkw_frozen::x_heat;
 use walkw_frozen::x_heat2;
 use ts_baryo::walk::{geomspace, NZ};
+use walkw_frozen::x_fill1;
 
 fn tau(k: f64, n: f64) -> Table {
     let t = Ticks::new(&source(k), &edges_tau(n, Z0, Z1));
@@ -33,6 +38,32 @@ fn a2cell(k: f64, z_ext: f64, z0: f64, n_i: Option<f64>, n: f64, mult: f64) -> (
     let t = x_heat::ticks_abs_pub(&s, &edges_tau(n, z_s, Z1));
     (Table { decays: t.decays, om: t.om, sv: t.sv, h: t.h }, i_s, z_s)
 }
+/// SPEC_S1X amendment 8, amendment 3: FIRST-FILL-1's start and rate from the mode's arguments.
+fn ff_start(s: &str) -> x_fill1::FStart {
+    match s {
+        "empty" => x_fill1::FStart::Abundance(0.0),
+        "filled" => x_fill1::FStart::Filled,
+        "twice" => x_fill1::FStart::TwiceEq,
+        v if v.starts_with("x0=") => x_fill1::FStart::X0(v[3..].parse().unwrap()),
+        v => x_fill1::FStart::Abundance(v.parse().unwrap()),
+    }
+}
+fn ff_rate(g: &str, z_first: &str, z_y: &str, g12: &str, var: &str) -> x_fill1::Rate {
+    let (g, zf, zy): (f64, f64, f64) = (g.parse().unwrap(), z_first.parse().unwrap(), z_y.parse().unwrap());
+    let mut r = x_fill1::Rate::record();
+    r.dx = if g == 0.0 { 0.0 } else { g / zf };
+    r.z_y = zy;
+    r.d12 = if g12 == "-" { None } else { Some(g12.parse::<f64>().unwrap() / zf) };
+    r.src = var == "S";
+    r.force = var != "noforce";
+    r.euler = var == "euler";
+    r
+}
+fn fput(dir: &str, name: &str, v: &[f64]) -> String {
+    let b: Vec<u8> = v.iter().flat_map(|x| x.to_le_bytes()).collect();
+    std::fs::write(format!("{}/{}.bin", dir, name), &b).unwrap();
+    format!("{:016x}", fnv(v.iter().map(|x| x.to_bits())))
+}
 fn put(dir: &str, name: &str, k: f64, t: &Table) {
     let b = t.to_bytes();
     std::fs::write(format!("{}/{}.bin", dir, name), &b).unwrap();
@@ -46,7 +77,7 @@ fn rungs(s: &str) -> Vec<f64> {
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let dir = a.get(2).cloned().expect("usage: wframes <scripts|ladder|cell> <dir> ...");
-    if !["a2grid", "a2zfirst", "kwash", "zfirst"].contains(&a[1].as_str()) {
+    if !["a2grid", "a2zfirst", "kwash", "zfirst", "ffarith"].contains(&a[1].as_str()) {
         std::fs::create_dir_all(&dir).unwrap();
     }
     match a[1].as_str() {
@@ -106,6 +137,59 @@ fn main() {
                 worst = worst.max(((g[i + 1] / g[i]).ln() / st - 1.0).abs());
             }
             println!("{{\"prepended\":{},\"lowest\":{:e},\"keep\":{},\"worst\":{:e},\"reach\":{}}}", j, g[0], keep, worst, g[0] <= z_ext);
+        }
+        "ffcell" => {
+            let (pre, k, z_ext, z0) = (&a[3], a[4].parse::<f64>().unwrap(), a[5].parse::<f64>().unwrap(), a[6].parse::<f64>().unwrap());
+            let st = ff_start(&a[7]);
+            let r = ff_rate(&a[8], &a[9], &a[10], &a[11], &a[12]);
+            let mult = a.get(14).map(|x| x.parse::<f64>().unwrap()).unwrap_or(1.0);
+            let (g, _) = x_heat2::ext_grid_pub(z_ext, mult);
+            let (s, _x, i_s, z_s) = x_fill1::fill_on_pub(g, k, z0, st, r);
+            for n in rungs(&a[13]) {
+                let t = x_heat::ticks_abs_pub(&s, &edges_tau(n, z_s, Z1));
+                print!("i_s={} z_s={:016x} z_s_fmt={:.8} ", i_s, z_s.to_bits(), z_s);
+                put(&dir, &format!("{}_t{}", pre, n), k, &Table { decays: t.decays, om: t.om, sv: t.sv, h: t.h });
+            }
+        }
+        "ffx" => {
+            let (nm, k, z_ext, z0) = (&a[3], a[4].parse::<f64>().unwrap(), a[5].parse::<f64>().unwrap(), a[6].parse::<f64>().unwrap());
+            let (g, _) = x_heat2::ext_grid_pub(z_ext, 1.0);
+            let (s, x, i_s, z_s) = if a[12] == "late" {
+                let n_i = if a[7] == "filled" { None } else if a[7] == "empty" { Some(0.0) } else { Some(a[7].parse::<f64>().unwrap()) };
+                let (s, i_s, z_s) = x_heat2::late_on_pub(g, k, z0, n_i);
+                let n = s.z.len();
+                (s, vec![0.0; n], i_s, z_s)
+            } else {
+                x_fill1::fill_on_pub(g, k, z0, ff_start(&a[7]), ff_rate(&a[8], &a[9], &a[10], &a[11], &a[12]))
+            };
+            let dz = fput(&dir, &format!("{}_grid", nm), &s.z);
+            let dx = fput(&dir, &format!("{}_x", nm), &x);
+            let dg = fput(&dir, &format!("{}_g", nm), &s.g);
+            let dw = fput(&dir, &format!("{}_w", nm), &s.w);
+            let dc = fput(&dir, &format!("{}_wc", nm), &s.wc);
+            let views: Vec<String> = a[13]
+                .split(',')
+                .map(|v| v.parse::<f64>().unwrap())
+                .map(|v| {
+                    let j = s.z.partition_point(|&q| q < v).min(s.z.len() - 1);
+                    let ne = ts_baryo::n_eq(s.z[j]);
+                    format!("{{\"z\":{:e},\"zi\":{:e},\"occ\":{:e}}}", v, s.z[j], (x[j] + ne) / ne)
+                })
+                .collect();
+            println!(
+                "{{\"n\":{},\"i_s\":{},\"z_s\":\"{:016x}\",\"fnv\":{{\"grid\":\"{}\",\"x\":\"{}\",\"g\":\"{}\",\"w\":\"{}\",\"wc\":\"{}\"}},\"views\":[{}]}}",
+                s.z.len(), i_s, z_s.to_bits(), dz, dx, dg, dw, dc, views.join(",")
+            );
+        }
+        "ffarith" => {
+            let v: Vec<f64> = a[2..7].iter().map(|x| x.parse().unwrap()).collect();
+            let (k, m, aw, zf, zs) = (v[0], v[1], v[2], v[3], v[4]);
+            let y2 = x_fill1::y2_of(k, m);
+            let gy = x_fill1::g_of(x_fill1::gamma_y(y2), aw);
+            let g12 = x_fill1::g_of(x_fill1::gamma_12(y2), aw);
+            for (n, val) in [("y2", y2), ("eq29", x_fill1::eq29()), ("n_eq_fd", x_fill1::n_eq_fd()), ("gamma_y", x_fill1::gamma_y(y2)), ("G_Y", gy), ("D_Y", gy / zf), ("gamma_12", x_fill1::gamma_12(y2)), ("G_12", g12), ("G_gauge", x_fill1::g_gauge(aw)), ("g_U", x_fill1::g_u()), ("D_2zs", x_fill1::d_rec(k, 2.0 * zs)), ("T_1", 1.220890e19 / (2.0 * (1.66 * 228.75f64.sqrt()) * aw).sqrt())] {
+                println!("{} {:.16e}", n, val);
+            }
         }
         m => panic!("unknown mode {}", m),
     }

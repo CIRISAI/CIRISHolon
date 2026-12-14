@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "cosmos.frame_join",
   "name": "the frame's walk joined to dark energy and the neutrino masses",
-  "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 101.26 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is exactly one Planck length.",
+  "plain": "The frame's walk, at values fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 101.26 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The runs were made at a cell of one Planck length.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -34,7 +34,7 @@
   "views": [
     {
       "id": "joining_ratio_at_fixed_inputs",
-      "reads": "r = N_pred / N_meas, the final horizon the joining relation gives from the walk's n* divided by the horizon measured from H0 = 67.4 and the dark-energy fraction 0.685, at the inputs fixed in advance by the stake (washout 2.864, tan beta 50, supersymmetric content, one decay per sector, nothing maximised); the claim bounds the factor r from above by the band edge 2 (r is above 1, so the lower edge one half is not the one tested)"
+      "reads": "r = N_pred / N_meas, the final horizon the joining relation gives from the walk's n* divided by the horizon measured from H0 = 67.4 and the dark-energy fraction 0.685, at the values fixed in advance by the stake (washout 2.864, tan beta 50, supersymmetric content, one decay per sector, nothing maximised); the claim bounds the factor r from above by the band edge 2 (r is above 1, so the lower edge one half is not the one tested)"
     }
   ],
   "reads": [
@@ -139,7 +139,7 @@
       "source": {
         "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
         "quote": "primary: n* = 1.68561e4, r = 1.92861",
-        "note": "the walk's n* at the primary inputs"
+        "note": "the walk's n* at the primary values"
       }
     },
     "ratio_n_pred_over_n_meas": {
@@ -166,7 +166,7 @@
       "source": {
         "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
         "quote": "with `N_meas = 1.026028e61` (`frame_summary`, H0 = 67.4",
-        "note": "N_meas, from frame_summary: H0 = 67.4, dark-energy fraction 0.685, no walk input"
+        "note": "N_meas, from frame_summary: H0 = 67.4, dark-energy fraction 0.685, no walk value"
       }
     },
     "horizon_predicted": {
@@ -265,7 +265,7 @@
       "source": {
         "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
         "quote": "`2.2404` meV from the engine function at `N_meas`",
-        "note": "from the measured horizon, no walk input"
+        "note": "from the measured horizon, no walk value"
       }
     },
     "mass_sum_normal_ordering": {

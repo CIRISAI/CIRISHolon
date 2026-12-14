@@ -2,7 +2,8 @@
 
 Draft 2026-12-14 (c2ec25a4), revised after one adversarial review (`place_move1_prefreeze/REVIEW.md`: FIX THEN FREEZE;
 2 blockers, 2 majors, 5 should-fix, 3 notes), every item answered and applied in one pass
-(`place_move1_prefreeze/REVIEW_RESPONSE.md`). Freezing is the research lead's. No code for this stake exists. Campaigns 117 (the
+(`place_move1_prefreeze/REVIEW_RESPONSE.md`). FROZEN 2026-12-14 at d160bcf2 on the lead's standing word, with the
+moves each view reads named at a2b2fa82 at the lead's request (`PlaceMove.lean`, #452). No code for this stake exists. Campaigns 117 (the
 ripples' size: `c = 0` and the epoch) and 131 (the light families). Records will be `conformance/unify/place_move1_run/`.
 `BREAK_RANK_ONE3_STAKE.md` (frozen `d90bde34`) with amendments 1 and 2, its results, and `ONE_READ1_STAKE.md` section 8
 with lane R's results are used by reference where named.

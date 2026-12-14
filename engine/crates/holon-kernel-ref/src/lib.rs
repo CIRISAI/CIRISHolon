@@ -34,6 +34,7 @@ pub mod loop1;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
+pub mod hand5;
 pub mod nucleus3;
 pub mod read1r;
 

@@ -711,6 +711,8 @@ The sources are opened in
   word on the corner that does not turn costs to hold when its closed set is held; the moving read, where the beat
   sector shifts a held share by exactly one unit; the cross terms of a closed set. Staked after the spine is read
   (`StraightLine.lean` Step 3, `Forced.lean`), on the certified tier WC.
+  Amendment 1 (`conformance/unify/WORD_COST4_AMEND1.md`) rewrites the stake's audit lines; no gate, bar or number
+  moves.
   State, 2026-12-11: WORD-COST-4 is read (branch `unify/word-cost4`, `d262e130`; stake frozen after one review,
   `conformance/unify/WORD_COST4_STAKE.md`; results `WORD_COST4_RESULTS.md`; tier WC's carrier 0, no change to the
   kernel; 12 gates green, 11 plants caught). Each word held over its corner's part of the zone: the still corner's
@@ -791,6 +793,58 @@ The sources are opened in
   the tolerance). What costs is a set of ridges, lines that run from node to node, the same at every `q`. Gate G-H1c
   at stage 1 is green with the second driver (108 integrals, `8.81e-11` of the bar). Stage 1's integrals on lists 0
   and 1 are being taken (`hand1_runs/stage1_chain.sh`); no value of theirs is read until every integral is in.
+  The fourth driver takes the integral with the read on (the pair's weight and the line's): gate G-D4 green, 19
+  of 19, with the read off it prints the third driver's line and on the beat it matches the third to `2.5e-17`
+  (`hand1_runs/G_D4_gate.txt`). The fifth driver splits the zone into an exterior and a near part: gate G-D5
+  green, 9 of 9, under amendment 8; the two parts add to the whole within `1.26e-16` of their sizes, bit for bit
+  with the twin on each part, and the exterior holds 2 of every 3 rule points (`hand1_runs/G_D5_gate.txt`). No
+  integral for HAND-3 has been taken.
+  State, 2026-12-12 (branch `hand1/drive-amend2`): the read carries the link (`conformance/unify/LINK_READ.md`,
+  `lean/CIRISHolon/LinkRead.lean`, 25 theorems, three plants refused). The read's turn `1 - cos(m k)` is built of the
+  walk's own hops, so a link on the hops is a link on the read; with it on both a longitudinal link keeps the beat's
+  spectrum for every `z` at every order, and left off the read it moves a trace (`3` to `1` on two sites), the fault
+  HAND-3 measured as `Pi_L = +1.2695`. The second piece: a pair is one line, and its weight is the first power
+  `c(t) = n . M^t n`, not HAND-3's `c(t)^2` (`lean/CIRISHolon/PairLine.lean`, 6 theorems). Owed: light's loop with both,
+  staked after stage 1.
+  State, 2026-12-12, later: HAND-4's draft is not frozen (its review, `hand4_prefreeze/REVIEW.md`: carried through
+  the link, the read wears pair and vacuum alike and the logarithm stays). CONE-COUNT (`conformance/unify/CONE_COUNT.md`,
+  `lean/CIRISHolon/ConeCount.lean`, 12 theorems): of the 1,024 counts of the beat's ten node orbits exactly four give
+  light no logarithm, none, the origin, the eight corners and both, exact on the nodes' velocity matrices, every other
+  count at least `0.0022` away and certified against the table's rounding; the cell admits only the origin's; the
+  ratio ninety is retired (`ninety_excluded`). Owed: COUNT-1, three readings of one count (light's deficit on the
+  origin's cone, the electron's line through the origin's copies at `±(2π/3) e_a`, the beat's per-cone weight).
+  Later: `AxisCopies.lean` (on each axis the beat is one turn by `3 k`; the six whole-zone logarithm points are the
+  origin's axis copies). COUNT-1's draft (light's pair held to the region where the electron's phase is below a
+  quarter turn) reviewed RESTAKE (`count1_prefreeze/REVIEW.md`): a cut on charged lines leaves a mass for light or
+  a Fermi surface; not frozen. The read's turn as a mass (`conformance/unify/HAND5_NOTE.md`,
+  `lean/CIRISHolon/WilsonRead.lean`, 5 theorems): it gaps every cone but the origin's and keeps the link, so light's
+  logarithm goes gauge-invariantly. Owed: light's price with the masses, staked after stage 1's read, and the
+  strength `h*` from the walk (R-ONE is used, not derived).
+  The read's turning law is derived in form from the walk: the sum over the beat's fifteen sub-steps of each hop's
+  turn (`lean/CIRISHolon/ReadLaw.lean`, `law_is_subs`), NODES-READ-1's `G`, which has Wilson's form; its strength is
+  campaign 100b's remainder and the hand's size together.
+  The read's width is derived: it is the overlap of the two records the read writes (`ReadWidth.lean`), so a read
+  that writes one bit has width zero (a quarter-turn coupling). Owed: the read's turn `δ` and axis angle `χ`.
+  HAND-1 stage 1 taken whole (108 of 108 integrals on each beat, none capped; plants caught; G-H1c, G-H5, G-H6, G-H7
+  green); G-H3's ratio clause was read below the integrator's floor, so amendment 5 (`HAND1_AMEND5.md`) reruns its
+  longitudinal lines ten times tighter and reads it once the axes agree; the stage-1 read waits on that rerun.
+  At `3e-6 q^2` (list 0, 9 of 9, none capped): the ratio G-H3 reads, `q = 0.2` over `0.1`, resolved at `3.122`,
+  `3.051`, `3.073` (spread `0.071`); `q = 0.1` over `0.05` spread `0.422`, unresolved, so by amendment 5 the lines
+  run again at `3e-7 q^2`, list 0 first.
+  Cut on the research lead's word (amendment 6, G-H3 read on the ratio its clause names): **stage 1 read, outcome 2,
+  RUNS, `L = -1.92640` on all six pairs against the derived `-1.845477`, AS DERIVED** (`HAND1_STAGE1_RESULTS.md`).
+  Next: light's price with the read's masses on the 35 cones (HAND-5).
+  A strength with nothing set (`ReadLeak.lean`): a width-zero read along the colour axis after each hop leaks
+  `G(k) / 3` a beat, the turning law at scale `1/3`, zero only at the origin. Owed: that the record's read is this
+  one, and HAND-5 at that rate.
+  HAND-5 frozen (`HAND5_STAKE.md`, `hand1/drive-amend2` at `846e095c`, two reviews answered in `hand5_prefreeze/`):
+  the read's mass `m = λ G / 3` once a beat between the beat and its partner, `W = E diag(U, U†) E`
+  (`MirrorCarrier.node_carrier`: all 35 cones gapped, the origin at speed 1); light's and the electron's deficits on
+  one carrier, ONE-SPEED at `|δγ - δf| <= 2e-5`. The four-band integrand certified on the kernel (`kernel_h5.wasm`,
+  `SPEC_HAND5.md` and amendment 1: 16,384 points, 72 special, 14 refusals, 64 box rules bit for bit, plants P-W2, P-W3,
+  P-W5, P-W8, P-W10 caught); the stage-B driver and twin (`SPEC_HAND5_DRIVE.md`, amendments 1 and 2: light's lines at
+  `T = 1e-10`, `T2 = 1e-9`), gates G-DW and G-DWa pass (2026-12-13, `conformance/unify/hand5_runs/G_DW_gate.txt`, `G_DWa_gate.txt`): the driver on one thread, the driver on four and its referee on four agree in every bit pattern and count on four cases, and a planted ulp in `λ` is caught; at `λ = 0` the four-band line equals the sum of the two lists to `2.4e-8` on the scalar and `8.1e-8` on the link `A_1` against `9e-5`, and the plant at half the momentum is caught (`6.3e-2` against `9e-4`). Next: the cost probe, the four-band reader, light's lines at `λ = 1`;
+  then the electron's read on a Route R fork.
   State, 2026-12-13 (branches `hand1/drive-amend2`, `hand1/h5-light-gpu`, `hand1/h5-electron`): HAND-5 is frozen
   (`conformance/unify/HAND5_STAKE.md`): on one four-band beat, a thing and its mirror with the read's turn as the mass
   between them at the strength the leak `G / 3` gives, do light's and the electron's one-loop deficits agree to

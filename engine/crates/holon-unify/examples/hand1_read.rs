@@ -105,8 +105,27 @@ fn main() {
         }
     }
     if let Some(p) = opt("--long") {
-        let lg = load(&p, 3e-5);
+        // amendment 5: the longitudinal lines' tolerance class (`--long-tol`, default amendment 3's 3e-5) and the resolution
+        // condition: for each of the two ratios the three axes agree within 0.1, else G-H3 is not read
+        let ltol: f64 = opt("--long-tol").map(|s| s.parse().unwrap()).unwrap_or(3e-5);
+        let lg = load(&p, ltol);
         let mut ok = lg.len() == 9;
+        let mut r21 = Vec::new();
+        let mut r10 = Vec::new();
+        for a in 0..3 {
+            let pl = |qi: usize| lg.get(&(a + 1, a, qi, 0)).map(|r| r.re.abs() / (3.0 * QS[qi] * QS[qi]));
+            if let (Some(p2), Some(p1), Some(p05)) = (pl(1), pl(2), pl(3)) { r21.push(p2 / p1); r10.push(p1 / p05); }
+        }
+        let spread = |v: &Vec<f64>| v.iter().cloned().fold(f64::MIN, f64::max) - v.iter().cloned().fold(f64::MAX, f64::min);
+        if r21.len() == 3 {
+            println!("  amendment 5: ratios q = 0.2 over 0.1 {:.3} {:.3} {:.3} (spread {:.3}); q = 0.1 over 0.05 {:.3} {:.3} {:.3} (spread {:.3})",
+                r21[0], r21[1], r21[2], spread(&r21), r10[0], r10[1], r10[2], spread(&r10));
+            // amendment 6: the condition is read on the ratio G-H3's clause names (q = 0.2 over 0.1); the other is reported
+            if opt("--long-tol").is_some() && spread(&r21) > 0.1 {
+                println!("G-H3 at stage 1  UNRESOLVED (amendment 5): tighten the longitudinal lines ten times and rerun");
+                std::process::exit(3);
+            }
+        }
         for a in 0..3 {
             let pl = |qi: usize| lg.get(&(a + 1, a, qi, 0)).map(|r| r.re.abs() / (3.0 * QS[qi] * QS[qi]));
             let zb = (0..3).filter(|&j| j != a).filter_map(|j| fwd.get(&(a + 1, j, 3, 0)).map(|r| (r.re / (3.0 * 0.05 * 0.05)).abs())).fold(f64::MAX, f64::min);

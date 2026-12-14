@@ -1,0 +1,3 @@
+grace-sched: 175544-78af03 queued: holon:higgs1 planted read P-T2, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 175544-78af03 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-higgs/release/examples/higgs1 read --plant P-T2
+grace-sched: 175544-78af03 done: rc 0, 285 s, need 0 GB (memory.peak 0, estimate 1)

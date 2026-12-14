@@ -1,0 +1,6 @@
+done pass 1
+done pass 2
+BYTES EQUAL
+04f313ce130c062ee076a0d8f300b56b7c2437ba29f43b3d641993e2a5415863  conformance/unify/higgs1_runs/READ_raw_1.txt
+04f313ce130c062ee076a0d8f300b56b7c2437ba29f43b3d641993e2a5415863  conformance/unify/higgs1_runs/READ_raw_2.txt
+DONE

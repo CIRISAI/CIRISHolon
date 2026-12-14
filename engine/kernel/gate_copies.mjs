@@ -47,7 +47,9 @@ const fnv64 = (u8) => {
   return ((BigInt(h3) << 48n) | (BigInt(h2) << 32n) | (BigInt(h1) << 16n) | BigInt(h0)).toString(16).padStart(16, '0');
 };
 
-const module = new WebAssembly.Module(readFileSync(wasmPath));
+// a module the host refuses to compile is reported by G-C0 and no other gate can run on it
+let module = null, compileError = null;
+try { module = new WebAssembly.Module(readFileSync(wasmPath)); } catch (e) { compileError = e.message; }
 const fresh = () => new WebAssembly.Instance(module, {}).exports;
 const results = [];
 const report = (id, ok, number) => { results.push(ok); console.log(`${id}: ${ok ? 'GREEN' : 'RED'}  ${number}`); };
@@ -65,12 +67,11 @@ const sceneStream = (X, u) => { X.cp_init(1); for (let f = 0; f < 9; f++) { if (
 if (want('G-C0')) {
   const v = spawnSync('wasm-tools', ['validate', '--features=-relaxed-simd,-bulk-memory,-threads,-reference-types', wasmPath], { encoding: 'utf8' });
   const accepted = v.status === 0;
-  const imports = WebAssembly.Module.imports(module).length;
-  const names = WebAssembly.Module.exports(module).map((e) => e.name).sort();
+  const imports = module ? WebAssembly.Module.imports(module).length : -1;
+  const names = module ? WebAssembly.Module.exports(module).map((e) => e.name).sort() : [];
   const exact = names.length === EXPORTS.length && [...EXPORTS].sort().every((n, i) => n === names[i]);
-  const X = fresh();
-  const pages = X.memory.buffer.byteLength / 65536;
-  let grows = true; try { X.memory.grow(1); } catch { grows = false; }
+  let pages = 0, grows = true;
+  if (module) { const X = fresh(); pages = X.memory.buffer.byteLength / 65536; try { X.memory.grow(1); } catch { grows = false; } }
   const ALLOW = new Set(['block', 'loop', 'br', 'br_if', 'if', 'else', 'end', 'call', 'return', 'select', 'drop',
     'local.get', 'local.set', 'local.tee', 'global.get',
     ...['const', 'add', 'sub', 'mul', 'and', 'or', 'xor', 'shl', 'shr_s', 'div_s', 'rem_s', 'eq', 'ne', 'eqz', 'lt_s', 'le_s', 'gt_s', 'ge_s', 'lt_u', 'ge_u', 'load', 'store', 'store8', 'load8_u', 'trunc_f64_u'].map((s) => 'i32.' + s),
@@ -94,9 +95,11 @@ if (want('G-C0')) {
   const census = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ');
   console.log(`G-C0 census: ${census}`);
   const ok = accepted && imports === 0 && pages === PAGES && !grows && exact && bad.size === 0 && badShuffle === 0 && p.status === 0;
-  report('G-C0 build', ok, `validator ${accepted ? 'accepts' : 'refuses'}; ${imports} imports; ${pages} pages, ${grows ? 'grows' : 'fixed'}; ${names.length} exports${exact ? ', section 8 exactly' : ` (not section 8's: ${names.filter((n) => !EXPORTS.includes(n))})`}; ` +
+  report('G-C0 build', ok && !compileError, `${compileError ? `the host refuses to compile it (${compileError.slice(0, 120)}); ` : ''}validator ${accepted ? 'accepts' : 'refuses'}; ${imports} imports; ${pages} pages, ${grows ? 'grows' : 'fixed'}; ${names.length} exports${exact ? ', section 8 exactly' : ` (not section 8's: ${names.filter((n) => !EXPORTS.includes(n))})`}; ` +
     `${count.size} instructions, ${bad.size} outside the list${bad.size ? ` (${[...bad.entries()].map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}; ${count.get('i8x16.shuffle') || 0} shuffles, ${badShuffle} with another immediate`);
 }
+
+if (compileError) { console.log('COPIES: the module does not compile; G-C1 to G-C7 not run'); process.exit(1); }
 
 // ---- G-C1, the referee in every bit -------------------------------------------------------------------------------
 const pins = existsSync(join(here, 'pins_copies.json')) ? readFileSync(join(here, 'pins_copies.json'), 'utf8').split('\n').filter((x) => x) : null;
@@ -114,8 +117,10 @@ if (want('G-C1')) {
       s.calls.forEach((c, ci) => {
         calls++;
         const miss = (w) => { bad++; if (!first) first = `script ${s.script} call ${ci} (${c.fn}): ${w}`; };
+        if (s.trapped) return;
         const args = c.args.map((a) => (typeof a === 'string' ? F(a) : a));
-        const ret = X[c.fn](...args);
+        let ret;
+        try { ret = X[c.fn](...args); } catch (e) { s.trapped = true; miss(`trap: ${e.message}`); return; }
         if (c.ret !== undefined && ret !== c.ret) miss(`result ${ret} against ${c.ret}`);
         const m = u8(X), mc = dv(X).getInt32(16, true);
         for (const [name, base, len] of [['header', 0, 64], ['blocks', BLOCKS, 64], ['log', LOG, 72], ['out', OUT, 512], ['style', STYLE, 128], ['paint', PAINT, 32]]) {
@@ -146,6 +151,7 @@ if (want('G-C1')) {
 // ---- G-C2, S1P on every copy, read off -----------------------------------------------------------------------------
 const S1P = () => { const S = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(join(here, 'kernel.wasm'))), {}).exports; S.w3_init(); S.w3_cycle(1); S.w3_set_budget(65536, 262144); return S; };
 if (want('G-C2')) {
+  try {
   const X = fresh(); X.cp_init(3);
   const S = S1P();
   let comps = 0, bad = 0, first = null;
@@ -182,6 +188,8 @@ if (want('G-C2')) {
     if (X.cp_alike() !== 1) miss(`frame ${f}: alike ${X.cp_alike()}`);
   }
   report('G-C2 S1P', bad === 0 && comps === 27, `${comps} comparisons (9 frames x 3 copies): lane 0 with S1P at 219,488 values each, S1P zero outside the box, the 64-cube digest, norm, m2 and reach in every bit, the mirror lane against the referee's reflected F2, F1, F0 walk; ${bad} failing${first ? `; first: ${first}` : ''}`);
+
+  } catch (e) { report('G-C2 S1P', false, `trap: ${e.message}`); }
 }
 
 // ---- the baseline run, read off, start 1 ----------------------------------------------------------------------------
@@ -190,6 +198,7 @@ const baseline = () => { if (base) return base; const X = fresh(); X.cp_init(1);
 
 // ---- G-C3, the read on one copy leaves the other two ----------------------------------------------------------------
 if (want('G-C3')) {
+  try {
   const B = baseline();
   let comps = 0, bad = 0, first = null;
   const miss = (w) => { bad++; if (!first) first = w; };
@@ -204,10 +213,13 @@ if (want('G-C3')) {
     }
   }
   report('G-C3 one copy', bad === 0 && comps === 108, `${comps} lane comparisons (3 x 9 x 2 copies x 2 lanes) with the baseline in every bit; the read copy's mirror weight above 0 and alike 0 from frame 1; ${bad} failing${first ? `; first: ${first}` : ''}`);
+
+  } catch (e) { report('G-C3 one copy', false, `trap: ${e.message}`); }
 }
 
 // ---- G-C4, the read copy -------------------------------------------------------------------------------------------
 if (want('G-C4')) {
+  try {
   let wWorst = 0, bWorst = 0, bad = 0, first = null;
   const miss = (w) => { bad++; if (!first) first = w; };
   for (let cls = 0; cls < 3; cls++) for (const u of [0.5, -0.3, 1.0]) {
@@ -229,10 +241,13 @@ if (want('G-C4')) {
     for (let f = 1; f <= 9; f++) { X.cp_frame(1); const img = copiesImage(X); for (let v = 0; v < 3; v++) for (let l = 0; l < 2; l++) { zeroComps++; if (!laneEq(img, B[f - 1], v, l)) miss(`angle zero cls ${cls} frame ${f}: copy ${v} lane ${l}`); } }
   }
   report('G-C4 read copy', bad === 0, `weight worst ${fmt(wWorst)} (bar 2e-12) over 3 copies x 3 angles x 9 frames; back on the scene's stream and on each copy read for three beats: worst ${fmt(bWorst)} (bar 1e-13), the unread copies their start in every bit; angle zero ${zeroComps} lane comparisons with the baseline in every bit; ${bad} failing${first ? `; first: ${first}` : ''}`);
+
+  } catch (e) { report('G-C4 read copy', false, `trap: ${e.message}`); }
 }
 
 // ---- G-C5, the consolidator ----------------------------------------------------------------------------------------
 if (want('G-C5')) {
+  try {
   let offS = 0, offW = 0, onS = 0, onW = 0, bad = 0, first = null;
   const miss = (w) => { bad++; if (!first) first = w; };
   for (const st of [1, 3]) {
@@ -254,10 +269,13 @@ if (want('G-C5')) {
     }
   }
   report('G-C5 consolidator', bad === 0, `read off: shares worst ${fmt(offS)} from a third (bar 4.5e-16), whole worst ${fmt(offW)} (bar 1e-15), alike 1 and one digest at frames 0 to 9 of starts 1 and 3; read on: shares worst ${fmt(onS)} (bar 1e-12), whole worst ${fmt(onW)} (bar 1e-15); ${bad} failing${first ? `; first: ${first}` : ''}`);
+
+  } catch (e) { report('G-C5 consolidator', false, `trap: ${e.message}`); }
 }
 
 // ---- G-C6, the marks -----------------------------------------------------------------------------------------------
 if (want('G-C6')) {
+  try {
   let bad = 0, first = null, maxCount = 0, checked = 0;
   const miss = (w) => { bad++; if (!first) first = w; };
   const rec = (X, k) => { const d = dv(X), m = u8(X), o = MARKS + MB * k; return { pos: [d.getFloat32(o, true), d.getFloat32(o + 4, true), d.getFloat32(o + 8, true)], size: [d.getFloat32(o + 12, true), d.getFloat32(o + 16, true), d.getFloat32(o + 20, true)], aux: d.getFloat32(o + 24, true), rgb: [m[o + 40], m[o + 41], m[o + 42]], a: m[o + 43], tag: d.getUint32(o + 44, true), kind: m[o + 48], flags: m[o + 50] }; };
@@ -313,10 +331,13 @@ if (want('G-C6')) {
     }
   }
   report('G-C6 marks', bad === 0, `${checked} lists decoded (starts 1 and 3, frames 0 to 9, and the scene's stream): every lit site a box in its block and paint, the mirror blocks, the holons, BLOCKS; largest list ${maxCount} (bound 41,157), nothing cut; frame 3: ${s1pBoxes} boxes a copy equal to S1P's; ${bad} failing${first ? `; first: ${first}` : ''}`);
+
+  } catch (e) { report('G-C6 marks', false, `trap: ${e.message}`); }
 }
 
 // ---- G-C7, the cost to beat ----------------------------------------------------------------------------------------
 if (want('G-C7') && !noTime) {
+  try {
   const runK = () => { const X = fresh(); X.cp_init(1); const t0 = performance.now(); for (let f = 0; f < 9; f++) { if (f === 3) X.cp_set_read(0, 0.5); if (f === 6) X.cp_set_read(1, 0.5); X.cp_frame(1); } return (performance.now() - t0) * 1000 / 9; };
   const runS = () => { const three = [S1P(), S1P(), S1P()]; const t0 = performance.now(); for (let f = 0; f < 9; f++) for (const S of three) S.w3_frame(1); return (performance.now() - t0) * 1000 / 9; };
   const k = [], s = [];
@@ -327,6 +348,8 @@ if (want('G-C7') && !noTime) {
   const km = med(k), sm = med(s);
   const ok = km < sm && km < ref;
   report('G-C7 cost', ok, `kernel ${km.toFixed(1)} us a frame (runs ${k.map((x) => x.toFixed(0)).join(', ')}); three S1P instances ${sm.toFixed(1)} us a frame (runs ${s.map((x) => x.toFixed(0)).join(', ')}); referee native ${Number.isNaN(ref) ? 'not read' : ref.toFixed(1) + ' us a frame'}; HIT iff the kernel is below both`);
+
+  } catch (e) { report('G-C7 cost', false, `trap: ${e.message}`); }
 }
 
 const ok = results.every((x) => x);

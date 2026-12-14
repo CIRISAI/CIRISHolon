@@ -20,10 +20,18 @@ struct H5Out {
 
 L2IN void h5n_start(Ctx &c, uint8_t *errp) {
   h5_ctx_zero(c, errp);
+#ifndef H5_LAYOUT_REG2
   k_export_h5_init(c);
+#endif
 }
 
-#ifdef H5_LAYOUT_REG
+#if defined(H5_LAYOUT_REG2)
+// SPEC_HAND5_GPU_AMEND1, second form: the parts and masses by hand too; the instance keeps only H5_OUT and H5_STATUS
+#include "hand5_reg.cuh"
+#include "hand5_reg2.cuh"
+#define H5N_ARGS h5r2_eval
+#define H5N_BOX h5r2_box64
+#elif defined(H5_LAYOUT_REG)
 // SPEC_HAND5_GPU_AMEND1: the register layout's point and box rule in place of the translated exports
 #include "hand5_reg.cuh"
 #define H5N_ARGS h5r_eval

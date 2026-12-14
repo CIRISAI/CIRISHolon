@@ -21,7 +21,9 @@ node "$HERE/translate_h5.mjs" "$WASM" "$OUT" --inline-max "${H5GPU_INLINE_MAX:-4
 FLAGS="-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
 # H5_LAYOUT=reg: the register layout (SPEC_HAND5_GPU_AMEND1) in place of the translated exports
 LAYOUT_DEF=""; [ "${H5_LAYOUT:-}" = reg ] && LAYOUT_DEF="-DH5_LAYOUT_REG"
-cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$HERE/h5rules_host.cpp" "$HERE/hand5_reg.cuh" "$OUT/"
+# H5_LAYOUT=reg2: the second form (the parts and masses by hand too; an instance keeps only H5_OUT and H5_STATUS)
+[ "${H5_LAYOUT:-}" = reg2 ] && LAYOUT_DEF="-DH5_LAYOUT_REG2 -DH5_W499_BYTES=8 -DH5_W500_BYTES=0x200"
+cp "$HERE/hand5_gpu.cu" "$HERE/hand5_native.cuh" "$HERE/h5rt.cuh" "$HERE/h5host.cpp" "$HERE/h5rules_host.cpp" "$HERE/hand5_reg.cuh" "$HERE/hand5_reg2.cuh" "$OUT/"
 [ -f "$HERE/hand5_rules.cu" ] && cp "$HERE/hand5_rules.cu" "$HERE/hand5_rules.cuh" "$OUT/"
 cp "$OUT/h5dev.cuh" "$OUT/build/"
 cd "$OUT"
@@ -32,7 +34,7 @@ fi
 if [ "$DEV" = 1 ]; then
   {
     echo "nvcc_flags=$FLAGS"
-    echo "layout=hand5_native${LAYOUT_DEF:+ reg}"
+    echo "layout=hand5_native${H5_LAYOUT:+ $H5_LAYOUT}"
     echo "inline_max=${H5GPU_INLINE_MAX:-400}"
     echo "wasm_sha256=$(sha256sum "$WASM" | cut -d' ' -f1)"
     nvcc --version | tail -1

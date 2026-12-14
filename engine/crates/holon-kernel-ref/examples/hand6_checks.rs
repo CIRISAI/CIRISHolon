@@ -2,7 +2,8 @@
 //! `holon_kernel_ref::hand5::eval5`, the driver's Richardson pair and step rule, SPEC_HAND6_DRIVE section 1) against the referee
 //! (`holon_unify::hand6`, `hand6_jet`). Each subcommand prints its gate's numbers, its verdict, and no value of an integral.
 //!   gz0 <lam>            the gap's minima, the strips, the grids, the ridges' bound at HAND-1's 20 points
-//!   gz1 <lam> [--plant-onesided | --plant-phi1]   1,400 modes, 12 combinations, instrument against the jet
+//!   gz1 <lam> [--plant-onesided | --plant-phi1 | --plant-coef]   1,400 modes, 12 combinations, instrument against the jet,
+//!                        the bar on the mode's scale (HAND6_AMEND1)
 //!   gz2 <lam> [--plant-hball | --plant-shift]     (i) the origin's form, (ii) the inner limit
 //!   gz2iv [--plant-co]   (iv) the constants
 //!   gz4 [--plant-nf]     the record at lam = 0: the 36 nodes' weights and their sum
@@ -140,44 +141,47 @@ fn probe(lam: f64, n: usize, f: usize, x: usize) -> bool {
     true
 }
 
-fn gz1(lam: f64, onesided: bool, phi1: bool) -> bool {
+fn gz1(lam: f64, onesided: bool, phi1: bool, coef: bool) -> bool {
     let modes = gz1_modes(lam);
     let pl = JetPlant { phi1_no_z2: phi1 };
-    let mut worst = 0.0f64;
-    let mut worst_at = (0usize, 0usize, 0usize);
     // the groups: 1,000 uniform, the spheres 0.01, 0.003, 0.001, the 200 near the eight near-closings
     let group = |n: usize| if n < 1000 { 0 } else if n < 1067 { 1 } else if n < 1134 { 2 } else if n < 1200 { 3 } else { 4 };
     let names = ["uniform", "|k| = 0.01", "|k| = 0.003", "|k| = 0.001", "near-closings"];
+    // amendment 1: the bar on the mode's scale decides; the per-combination form is printed beside it
+    let (mut worst, mut worst_c) = (0.0f64, 0.0f64);
+    let mut worst_at = 0usize;
     let mut gw = [0.0f64; 5];
     let mut gover = [0usize; 5];
-    let mut gscale = [0.0f64; 5];
+    let mut gc = [0.0f64; 5];
     for (n, &k) in modes.iter().enumerate() {
         let h = step_rule(torus_r(k));
-        let mut emax_abs = 0.0f64;
+        let mut emax = 0.0f64;
         let mut smax = 0.0f64;
+        let g = group(n);
         for f in 0..4 {
             for x in 0..3 {
                 // each combination as its term of S: T / 6
-                let t = inst_t(lam, f, x, k, h, onesided) / 6.0;
+                let mut t = inst_t(lam, f, x, k, h, onesided) / 6.0;
+                if coef && f == 0 && x == 0 { t *= 1.0 + 1e-6; }
                 let r = jet_q2(lam, f, x, k, pl) / 6.0;
-                let e = (t - r).abs() / (1.0 + r.abs());
-                if e > worst { worst = e; worst_at = (n, f, x); }
-                let g = group(n);
-                gw[g] = gw[g].max(e);
-                if e > 1e-7 { gover[g] += 1; }
-                emax_abs = emax_abs.max((t - r).abs());
+                emax = emax.max((t - r).abs());
                 smax = smax.max(r.abs());
+                let ec = (t - r).abs() / (1.0 + r.abs());
+                gc[g] = gc[g].max(ec);
+                worst_c = worst_c.max(ec);
             }
         }
-        let g = group(n);
-        gscale[g] = gscale[g].max(emax_abs / (1.0 + smax));
+        let e = emax / (1.0 + smax);
+        gw[g] = gw[g].max(e);
+        if e > 1e-7 { gover[g] += 1; }
+        if e > worst { worst = e; worst_at = n; }
     }
     let ok = worst <= 1e-7;
-    println!("G-Z1 lam {lam}{}{}: {} modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = {:.3e} (mode {}, field {}, axis {}) against 1e-7: {}",
-        if onesided { " [P-Z1: one-sided]" } else { "" }, if phi1 { " [P-Z1b: phi1 without z^2]" } else { "" },
-        modes.len(), worst, worst_at.0, worst_at.1, worst_at.2, if ok { "green" } else { "RED" });
+    println!("G-Z1 lam {lam}{}{}{}: {} modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = {:.3e} (mode {}) against 1e-7: {}; per combination (beside) {:.3e}",
+        if onesided { " [P-Z1: one-sided]" } else { "" }, if phi1 { " [P-Z1b: phi1 without z^2]" } else { "" }, if coef { " [P-Z1c: T[0][0] x (1 + 1e-6)]" } else { "" },
+        modes.len(), worst, worst_at, if ok { "green" } else { "RED" }, worst_c);
     for g in 0..5 {
-        println!("  {}: largest {:.3e}, combinations above 1e-7: {}; the largest error over (1 + the mode's largest |S|) {:.3e}", names[g], gw[g], gover[g], gscale[g]);
+        println!("  {}: on the mode's scale largest {:.3e}, modes above 1e-7: {}; per combination largest {:.3e}", names[g], gw[g], gover[g], gc[g]);
     }
     ok
 }
@@ -398,7 +402,7 @@ fn main() {
     let has = |s: &str| a.iter().any(|x| x == s);
     let ok = match a[0].as_str() {
         "gz0" => gz0(a[1].parse().unwrap()),
-        "gz1" => gz1(a[1].parse().unwrap(), has("--plant-onesided"), has("--plant-phi1")),
+        "gz1" => gz1(a[1].parse().unwrap(), has("--plant-onesided"), has("--plant-phi1"), has("--plant-coef")),
         "gz2" => gz2(a[1].parse().unwrap(), has("--plant-hball"), has("--plant-shift")),
         "gz2iv" => gz2iv(has("--plant-co")),
         "gz4" => gz4(has("--plant-nf")),

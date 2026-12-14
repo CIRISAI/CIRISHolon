@@ -16,7 +16,9 @@ pub const NOE: u32 = 0x10;
 pub const LEFTE0: u32 = 0x20;
 pub const MIRORD: u32 = 0x40;
 pub const NOEPAIR: u32 = 0x80;
-pub const PLANT_MASK: u32 = 0xff;
+/// P-M0 (`SPEC_HAND8_MASS.md` section 4): every `sincos (tw * x)` of the F3 and F5 mass functions takes `(tw * x) * (1 + 1e-6)`.
+pub const PM0: u32 = 0x100;
+pub const PLANT_MASK: u32 = 0x1ff;
 
 const ZC: C = C { re: 0.0, im: 0.0 };
 const L2_PI: f64 = std::f64::consts::PI;
@@ -125,6 +127,8 @@ pub struct H5e {
     /// `ML[u]`: the `P` entry the mirror's entry `u` is the adjoint of
     ml: [usize; 15],
     pub refusals: i32,
+    /// the mass form (`SPEC_HAND8_MASS.md`): 0 F0 (HAND-5's), 3 F3 (`K_b`), 5 F5 (`Gamma`)
+    pub form: i32,
 }
 
 /// The point's outputs (section 4).
@@ -140,7 +144,7 @@ pub struct PointE {
 impl H5e {
     pub fn new(trig: Trig) -> H5e {
         let list: Vec<(usize, f64)> = holon_unify::lorentz3::beat_list().iter().map(|s| (s.axis, s.alpha)).collect();
-        let mut h = H5e { trig, lam: 0.0, plants: 0, list, ml: [0; 15], refusals: 0 };
+        let mut h = H5e { trig, lam: 0.0, plants: 0, list, ml: [0; 15], refusals: 0, form: 0 };
         h.set_ml();
         h
     }
@@ -163,6 +167,16 @@ impl H5e {
         self.lam = lam;
         self.plants = plants as u32;
         self.set_ml();
+        1
+    }
+
+    /// `h5e_form`: `0`, `3` or `5`; any other value is refused.
+    pub fn set_form(&mut self, f: i32) -> i32 {
+        if f != 0 && f != 3 && f != 5 {
+            self.refusals += 1;
+            return 0;
+        }
+        self.form = f;
         1
     }
 
@@ -237,9 +251,36 @@ impl H5e {
         self.lam / 3.0
     }
     fn m(&self, p: [f64; 3]) -> f64 {
-        self.mlam() * self.g_of(p)
+        match self.form {
+            3 => self.lam * (1.0 - self.pprod(p)),
+            5 => self.lam * self.gam(p),
+            _ => self.mlam() * self.g_of(p),
+        }
+    }
+    pub fn mass(&self, p: [f64; 3]) -> f64 {
+        self.m(p)
+    }
+    pub fn mass1(&self, a: usize, qq: [f64; 3], p: [f64; 3]) -> f64 {
+        self.m1(a, qq, p)
+    }
+    pub fn mass2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        self.m2(a, l, p)
     }
     fn m1(&self, a: usize, qq: [f64; 3], p: [f64; 3]) -> f64 {
+        match self.form {
+            3 => self.lam * self.f3_1(a, qq, p),
+            5 => self.lam * self.f5_1(a, qq, p),
+            _ => self.m1_f0(a, qq, p),
+        }
+    }
+    fn m2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        match self.form {
+            3 => self.lam * self.f3_2(a, l, p),
+            5 => self.lam * self.f5_2(a, l, p),
+            _ => self.m2_f0(a, p),
+        }
+    }
+    fn m1_f0(&self, a: usize, qq: [f64; 3], p: [f64; 3]) -> f64 {
         let c = p[a] + (0.5 * qq[a]);
         let mut acc = 0.0f64;
         for &(ax, al) in &self.list {
@@ -252,7 +293,7 @@ impl H5e {
         }
         (-self.mlam()) * acc
     }
-    fn m2(&self, a: usize, p: [f64; 3]) -> f64 {
+    fn m2_f0(&self, a: usize, p: [f64; 3]) -> f64 {
         let mut acc = 0.0f64;
         for &(ax, al) in &self.list {
             if ax != a {
@@ -263,6 +304,143 @@ impl H5e {
             acc = acc + ((tw * tw) * cs);
         }
         self.mlam() * acc
+    }
+
+    // ---- the forms F3 and F5 (SPEC_HAND8_MASS.md section 3)
+    /// `l1_sincos (tw * x)` with P-M0's scaling: the argument is formed by the caller as `tw * x`.
+    fn fsc(&self, arg: f64) -> (f64, f64) {
+        if self.has(PM0) {
+            self.sincos(arg * (1.0 + 1e-6))
+        } else {
+            self.sincos(arg)
+        }
+    }
+    fn atl(z: f64) -> f64 {
+        let y = z * z;
+        let mut acc = 1.0 / 55.0;
+        for i in (0..=26).rev() {
+            acc = (acc * y) + (1.0 / ((2 * i + 1) as f64));
+        }
+        acc
+    }
+    fn ln_k(x: f64) -> f64 {
+        let z = (x - 1.0) / (x + 1.0);
+        (2.0 * z) * H5e::atl(z)
+    }
+    fn psi1(u: f64) -> f64 {
+        (2.0 / (2.0 + u)) * H5e::atl(u / (2.0 + u))
+    }
+    fn psi2(u: f64) -> f64 {
+        if u.abs() < 1e-2 {
+            let mut acc = 1.0 / 8.0;
+            acc = (acc * u) + ((-1.0) / 7.0);
+            acc = (acc * u) + (1.0 / 6.0);
+            acc = (acc * u) + ((-1.0) / 5.0);
+            acc = (acc * u) + (1.0 / 4.0);
+            acc = (acc * u) + ((-1.0) / 3.0);
+            (acc * u) + (1.0 / 2.0)
+        } else {
+            (1.0 - H5e::psi1(u)) / u
+        }
+    }
+    fn ph1(z: f64, ez: f64) -> f64 {
+        if z.abs() < 1e-3 {
+            let z2 = z * z;
+            (((1.0 + (z / 2.0)) + (z2 / 6.0)) + ((z2 * z) / 24.0)) + ((z2 * z2) / 120.0)
+        } else {
+            (ez - 1.0) / z
+        }
+    }
+    fn ph2(z: f64, ez: f64) -> f64 {
+        if z.abs() < 1e-2 {
+            let z2 = z * z;
+            (((0.5 + (z / 6.0)) + (z2 / 24.0)) + ((z2 * z) / 120.0)) + ((z2 * z2) / 720.0)
+        } else {
+            ((ez - 1.0) - z) / (z * z)
+        }
+    }
+    /// `r_t (p) = (2 + cos (tw p_a)) / 3`, the hop's keep.
+    fn keep(&self, t: usize, p: [f64; 3]) -> f64 {
+        let (a, al) = self.list[t];
+        let tw = 2.0 * al;
+        let (_, cs) = self.fsc(tw * p[a]);
+        (2.0 + cs) / 3.0
+    }
+    /// `Gamma (p) = sum_t (-ln r_t (p))`, F5's mass at strength one.
+    fn gam(&self, p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for t in 0..15 {
+            acc = acc + (-H5e::ln_k(self.keep(t, p)));
+        }
+        acc
+    }
+    /// `P (p) = prod_t r_t (p)`.
+    fn pprod(&self, p: [f64; 3]) -> f64 {
+        let mut acc = 1.0f64;
+        for t in 0..15 {
+            acc = acc * self.keep(t, p);
+        }
+        acc
+    }
+    fn f5_1(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for &(ax, al) in &self.list {
+            if ax != a {
+                continue;
+            }
+            let tw = 2.0 * al;
+            let (_, cs) = self.fsc(tw * p[a]);
+            let c = p[a] + (0.5 * l[a]);
+            let (sc, _) = self.fsc(tw * c);
+            let (sh, _) = self.fsc(tw * (0.5 * l[a]));
+            let d = (2.0 / tw) * sh;
+            let den = 2.0 + cs;
+            let u = (-((tw * d) * sc)) / den;
+            acc = acc + (((-(tw * sc)) / den) * H5e::psi1(u));
+        }
+        acc
+    }
+    fn f5_2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for &(ax, al) in &self.list {
+            if ax != a {
+                continue;
+            }
+            let tw = 2.0 * al;
+            let (_, cs) = self.fsc(tw * p[a]);
+            let (sp, _) = self.fsc(tw * (p[a] + (0.5 * l[a])));
+            let (sm, _) = self.fsc(tw * (p[a] - (0.5 * l[a])));
+            let (sh, _) = self.fsc(tw * (0.5 * l[a]));
+            let d = (2.0 / tw) * sh;
+            let den = 2.0 + cs;
+            let vp = (-(tw * sp)) / den;
+            let vm = (tw * sm) / den;
+            let up = d * vp;
+            let um = d * vm;
+            acc = acc + (((((tw * tw) * cs) / den) + ((vp * vp) * H5e::psi2(up))) + ((vm * vm) * H5e::psi2(um)));
+        }
+        acc
+    }
+    fn f3_1(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let pl = [p[0] + l[0], p[1] + l[1], p[2] + l[2]];
+        let pp = self.pprod(p);
+        let dg = self.gam(pl) - self.gam(p);
+        let ez = self.pprod(pl) / pp;
+        (pp * H5e::ph1(-dg, ez)) * self.f5_1(a, l, p)
+    }
+    fn f3_2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let pp = self.pprod(p);
+        let gp = self.gam(p);
+        let mut acc = pp * self.f5_2(a, l, p);
+        for sg in [1.0f64, -1.0] {
+            let qs = [sg * l[0], sg * l[1], sg * l[2]];
+            let pq = [p[0] + qs[0], p[1] + qs[1], p[2] + qs[2]];
+            let nqs = [-qs[0], -qs[1], -qs[2]];
+            let dgs = self.gam(pq) - gp;
+            let ez = self.pprod(pq) / pp;
+            acc = acc + ((-(pp * H5e::ph2(-dgs, ez))) * (self.f5_1(a, nqs, pq) * self.f5_1(a, qs, p)));
+        }
+        acc
     }
 
     // ---- E
@@ -494,7 +672,7 @@ impl H5e {
         ct = ct.add4(&sandwich(ep, &pts, &pms, ep));
         if !noe {
             for a in 0..3 {
-                let mut e2 = pscale(self.ed1(mp, mp), self.m2(a, p));
+                let mut e2 = pscale(self.ed1(mp, mp), self.m2(a, l, p));
                 for sg in [1.0f64, -1.0] {
                     let qs = [sg * l[0], sg * l[1], sg * l[2]];
                     let pq = [p[0] + qs[0], p[1] + qs[1], p[2] + qs[2]];

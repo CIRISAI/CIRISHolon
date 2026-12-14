@@ -40,7 +40,7 @@
 #define H5_HDR_WORDS 4u                      // the electron's header (plants, refusals, lam, last_rc) after the L2 image
 #define L2_IMG_WORDS (L2_IMG_WORDS0 + H5_HDR_WORDS)
 #define H5_E0 0x1F50000u
-#define H5_E1 0x1F50440u
+#define H5_E1 0x1F50500u                      // SPEC_HAND8_MASS: the forms' vectors [0x1F50440, 0x1F50500) private too
 #define H5_EWORDS ((H5_E1 - H5_E0) / 8u)
 #define H5_W0 0x1F51000u
 #define H5_W1 0x1F5A000u

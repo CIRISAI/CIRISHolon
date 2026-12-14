@@ -1,0 +1,375 @@
+//! HAND-6's host gates (`conformance/unify/HAND6_STAKE.md`, frozen): the instrument's `S` (HAND-5's certified point through
+//! `holon_kernel_ref::hand5::eval5`, the driver's Richardson pair and step rule, SPEC_HAND6_DRIVE section 1) against the referee
+//! (`holon_unify::hand6`, `hand6_jet`). Each subcommand prints its gate's numbers, its verdict, and no value of an integral.
+//!   gz0 <lam>            the gap's minima, the strips, the grids, the ridges' bound at HAND-1's 20 points
+//!   gz1 <lam> [--plant-onesided | --plant-phi1]   1,400 modes, 12 combinations, instrument against the jet
+//!   gz2 <lam> [--plant-hball | --plant-shift]     (i) the origin's form, (ii) the inner limit
+//!   gz2iv [--plant-co]   (iv) the constants
+//!   gz4 [--plant-nf]     the record at lam = 0: the 36 nodes' weights and their sum
+//!   gz8ii <lam>          the 35 gapped nodes' means at rho = 1e-2 and 1e-3
+//!   gz8i <lam> <g_bar> <N>...   the gap at every point the read evaluates with |k|_T >= r_c
+//!   gap <lam>            the half-gap at the closing node (for P-Z0)
+use holon_kernel_ref::hand5::eval5;
+use holon_unify::hand6::*;
+use holon_unify::hand6_jet::{jet_q2, JetPlant};
+use std::f64::consts::PI;
+
+const HMAX: f64 = 0.0009765625;
+
+struct Lcg(u64);
+impl Lcg {
+    fn u(&mut self) -> f64 {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (self.0 >> 11) as f64 / 9007199254740992.0
+    }
+    fn dir(&mut self) -> [f64; 3] {
+        let c = 2.0 * self.u() - 1.0;
+        let p = 2.0 * PI * self.u();
+        let s = (1.0 - c * c).sqrt();
+        [s * p.cos(), s * p.sin(), c]
+    }
+}
+
+fn step_rule(r: f64) -> f64 { let h = r / 64.0; if h < HMAX { h } else { HMAX } }
+
+/// The point's real part.
+fn pt(lam: f64, f: usize, q: [f64; 3], k: [f64; 3], plants: i32) -> f64 {
+    eval5(f as i32, plants, lam, q, k).expect("refused")[0]
+}
+
+/// The instrument's `T[f][x]` at `k` with step `h` (SPEC_HAND6_DRIVE section 1).
+fn inst_t(lam: f64, f: usize, x: usize, k: [f64; 3], h: f64, onesided: bool) -> f64 {
+    let q = |v: f64| { let mut q = [0.0; 3]; q[x] = v; q };
+    let i0 = pt(lam, f, [0.0; 3], k, 0);
+    let (ip, im) = (pt(lam, f, q(h), k, 0), pt(lam, f, q(-h), k, 0));
+    if onesided { return ((2.0 * (ip - i0)) / (h * h)) / 2.0; }
+    let h2 = h * 0.5;
+    let (ip2, im2) = (pt(lam, f, q(h2), k, 0), pt(lam, f, q(-h2), k, 0));
+    let sh = ((ip + im) - 2.0 * i0) / (2.0 * (h * h));
+    let sh2 = ((ip2 + im2) - 2.0 * i0) / (2.0 * (h2 * h2));
+    (4.0 * sh2 - sh) / 3.0
+}
+
+/// `S_{j,a}(k) = -T[0][a] / 6 - T[a + 1][j] / 6` with step `h`.
+fn s_ja(lam: f64, j: usize, a: usize, k: [f64; 3], h: f64) -> f64 {
+    -inst_t(lam, 0, a, k, h, false) / 6.0 - inst_t(lam, a + 1, j, k, h, false) / 6.0
+}
+
+fn pairs() -> Vec<(usize, usize)> { (0..3).flat_map(|j| [((j + 1) % 3), ((j + 2) % 3)].into_iter().map(move |a| (j, a))).collect() }
+
+fn add(a: [f64; 3], b: [f64; 3], s: f64) -> [f64; 3] { [a[0] + s * b[0], a[1] + s * b[1], a[2] + s * b[2]] }
+
+fn ridge_points() -> Vec<[f64; 3]> {
+    // HAND-1's records (conformance/unify/hand1_runs/DRIVE3_POINTWISE2.txt): the climbs' starts about (pi/3) e_0 and (pi/3) e_1
+    // (the node itself and the one low peak at |d| = 0.41 left out) and the two polished off-axis ends
+    let n0 = [PI / 3.0, 0.0, 0.0];
+    let n1 = [0.0, PI / 3.0, 0.0];
+    let d0 = [[-0.113, -0.425, 0.425], [-0.113, 0.425, -0.425], [-0.125, -0.450, 0.438], [-0.125, 0.450, -0.438], [-0.138, -0.463, 0.463], [-0.138, 0.463, -0.463]];
+    let d1 = [[0.250, -0.038, -0.238], [-0.250, -0.038, 0.238], [-0.288, -0.050, 0.288], [0.288, -0.050, -0.288], [-0.413, -0.100, 0.388], [0.413, -0.100, -0.388],
+              [-0.325, -0.063, 0.313], [0.325, -0.063, -0.313], [0.388, -0.088, -0.375], [-0.388, -0.088, 0.375], [0.363, -0.075, -0.338], [-0.363, -0.075, 0.338]];
+    let mut v: Vec<[f64; 3]> = d0.iter().map(|d| add(n0, *d, 1.0)).collect();
+    v.extend(d1.iter().map(|d| add(n1, *d, 1.0)));
+    v.push(add(n1, [-0.65375, -0.38096, 0.66624], 1.0));
+    v.push(add(n1, [0.65375, -0.38096, -0.66624], 1.0));
+    v
+}
+
+fn gz0(lam: f64) -> bool {
+    let mins = gap_minima(lam, 60, 0.3);
+    println!("G-Z0 lam {lam}: {} minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished", mins.len());
+    let mut shown = Vec::new();
+    for m in &mins { let g = (m.gap * 1e5).round() / 1e5; if !shown.contains(&g) && shown.len() < 6 { shown.push(g);
+        let cnt = mins.iter().filter(|x| (x.gap - m.gap).abs() < 1e-7).count();
+        println!("  half-gap {:.5} x {cnt} at ({:.4}, {:.4}, {:.4}) pi", m.gap, m.k[0] / PI, m.k[1] / PI, m.k[2] / PI); } }
+    let g = mins[0].gap;
+    let (s_min, fam, q01, med) = strips(lam, &mins, 48, 512, 0.9);
+    let delta = s_min.min(fam);
+    let (n, np, npp) = grids(delta);
+    println!("  strips: through the minima {:.5}; the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4}; delta {:.5}; N = {n}, N' = {np}, N'' = {npp}", s_min, fam, q01, med, delta);
+    let rp = ridge_points();
+    let (mut worst_excess, mut bmin, mut gmin, mut gmax) = (f64::INFINITY, f64::INFINITY, f64::INFINITY, 0.0f64);
+    for k in &rp {
+        let hg = half_gap(lam, *k);
+        let b = ridge_bound(lam, *k);
+        worst_excess = worst_excess.min(hg - b);
+        bmin = bmin.min(b);
+        let gg = turn_g(*k);
+        gmin = gmin.min(gg);
+        gmax = gmax.max(gg);
+    }
+    println!("  ridges: {} points, G {:.3} to {:.3}; smallest half-gap minus the bound {:.3e} (>= -1e-12); smallest bound {:.4} (>= 0.95)", rp.len(), gmin, gmax, worst_excess, bmin);
+    let ok_g = g >= 0.05;
+    let ok_r = worst_excess >= -1e-12 && bmin >= 0.95;
+    let ok_ref = if lam == 1.0 { (g - 0.11104).abs() <= 1e-4 && (delta - 0.0687).abs() <= 1e-4 } else { true };
+    println!("  g_lam {:.5} >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: {}",
+        g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, if ok_ref { "green" } else { "RED" });
+    println!("  r_c = max(0.1, 2 g / 3) = {:.4}; 0.99 g = {:.5}", (2.0 * g / 3.0).max(0.1), 0.99 * g);
+    ok_g && ok_r && ok_ref
+}
+
+fn near_closings(lam: f64) -> Vec<[f64; 3]> {
+    gap_minima(lam, 60, 0.3).into_iter().take(8).map(|m| m.k).collect()
+}
+
+fn gz1(lam: f64, onesided: bool, phi1: bool) -> bool {
+    let mut rng = Lcg(0x4836_2026);
+    let mut modes: Vec<[f64; 3]> = (0..1000).map(|_| [PI * (2.0 * rng.u() - 1.0), PI * (2.0 * rng.u() - 1.0), PI * (2.0 * rng.u() - 1.0)]).collect();
+    for (i, r) in [0.01, 0.003, 0.001].iter().enumerate() {
+        for _ in 0..(if i < 2 { 67 } else { 66 }) { let d = rng.dir(); modes.push([r * d[0], r * d[1], r * d[2]]); }
+    }
+    let nc = near_closings(lam);
+    for i in 0..200 {
+        let c = nc[i % nc.len()];
+        let d = rng.dir();
+        let rr = 0.1 * rng.u().cbrt();
+        modes.push(add(c, d, rr));
+    }
+    let pl = JetPlant { phi1_no_z2: phi1 };
+    let mut worst = 0.0f64;
+    let mut worst_at = (0usize, 0usize, 0usize);
+    for (n, &k) in modes.iter().enumerate() {
+        let h = step_rule(torus_r(k));
+        for f in 0..4 {
+            for x in 0..3 {
+                let t = inst_t(lam, f, x, k, h, onesided);
+                let r = jet_q2(lam, f, x, k, pl);
+                let e = (t - r).abs() / (1.0 + r.abs());
+                if e > worst { worst = e; worst_at = (n, f, x); }
+            }
+        }
+    }
+    let ok = worst <= 1e-7;
+    println!("G-Z1 lam {lam}{}{}: {} modes x 12 combinations; largest |S_inst - S_jet| / (1 + |S|) = {:.3e} (mode {}, field {}, axis {}) against 1e-7: {}",
+        if onesided { " [P-Z1: one-sided]" } else { "" }, if phi1 { " [P-Z1b: phi1 without z^2]" } else { "" },
+        modes.len(), worst, worst_at.0, worst_at.1, worst_at.2, if ok { "green" } else { "RED" });
+    ok
+}
+
+fn dirs98() -> Vec<[f64; 3]> {
+    let mut v = Vec::new();
+    for a in -1i32..=1 { for b in -1i32..=1 { for c in -1i32..=1 {
+        if (a, b, c) == (0, 0, 0) { continue; }
+        let n = ((a * a + b * b + c * c) as f64).sqrt();
+        v.push([a as f64 / n, b as f64 / n, c as f64 / n]);
+    } } }
+    let mut rng = Lcg(0x4836_2026 ^ 0x98);
+    for _ in 0..72 { v.push(rng.dir()); }
+    v
+}
+
+fn gz2(lam: f64, hball: bool, shift: bool) -> bool {
+    // (i) the origin's form
+    let dirs = dirs98();
+    let (mut worst_fall, mut worst_ext) = (f64::INFINITY, 0.0f64);
+    for n in &dirs {
+        for (j, a) in pairs() {
+            let fx = f_ja(j, a, *n);
+            let x = |r: f64| { let h = if hball { r / 2.0 } else { step_rule(r) }; r * r * r * s_ja(lam, j, a, [r * n[0], r * n[1], r * n[2]], h) };
+            let (x1, x2, x3) = (x(0.01), x(0.005), x(0.0025));
+            let (d1, d2, d3) = ((x1 - fx).abs(), (x2 - fx).abs(), (x3 - fx).abs());
+            worst_fall = worst_fall.min(d1 / d2).min(d2 / d3);
+            worst_ext = worst_ext.max(((4.0 * x3 - x2) / 3.0 - fx).abs());
+        }
+    }
+    let ok1 = worst_fall >= 3.0 && worst_ext <= 1e-6;
+    println!("G-Z2 (i) lam {lam}{}: 98 directions x 6 pairs; smallest fall at a halving {:.3} (>= 3); largest |extrapolated - f| {:.3e} (<= 1e-6): {}",
+        if hball { " [P-Z2a: h = r/2]" } else { "" }, worst_fall, worst_ext, if ok1 { "green" } else { "RED" });
+    // (ii) the inner limit
+    let mut rng = Lcg(0x4836_2026 ^ 0x96);
+    let us: Vec<[f64; 3]> = [0.3, 0.8, 1.2, 3.0].iter().flat_map(|&m| (0..24).map(|_| { let d = rng.dir(); [m * d[0], m * d[1], m * d[2]] }).collect::<Vec<_>>()).collect();
+    let mut worst2 = 0.0f64;
+    for &q in &[1e-3, 5e-4] {
+        for u in &us {
+            let k = [q * u[0], q * u[1], q * u[2]];
+            for (j, a) in pairs() {
+                let qa = { let mut v = [0.0; 3]; v[a] = q; v };
+                let qj = { let mut v = [0.0; 3]; v[j] = q; v };
+                let neg = |v: [f64; 3]| [-v[0], -v[1], -v[2]];
+                let ie = 0.5 * (pt(lam, 0, qa, k, 0) + pt(lam, 0, neg(qa), k, 0));
+                let e_val = -q * (ie - pt(lam, 0, [0.0; 3], k, 0)) / 6.0;
+                let ib = 0.5 * (pt(lam, a + 1, qj, k, 0) + pt(lam, a + 1, neg(qj), k, 0));
+                let k0 = if shift { add(k, qj, 0.5) } else { k };
+                let b_val = q * (ib - pt(lam, a + 1, [0.0; 3], k0, 0)) / 6.0;
+                worst2 = worst2.max((e_val - phi_e(a, *u)).abs() / (2.0 * q * q)).max((b_val - phi_b(j, a, *u)).abs() / (2.0 * q * q));
+            }
+        }
+    }
+    let ok2 = worst2 <= 1.0;
+    println!("G-Z2 (ii) lam {lam}{}: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = {:.3e} (<= 1): {}",
+        if shift { " [P-Z2d: the link's q = 0 term at k + q e_j / 2]" } else { "" }, worst2, if ok2 { "green" } else { "RED" });
+    ok1 && ok2
+}
+
+fn gz2iv(plant_co: bool) -> bool {
+    let c_o = if plant_co { 1.0 / (40.0 * PI * PI) } else { -1.0 / (40.0 * PI * PI) };
+    let c_l = 1.0 / (30.0 * PI * PI);
+    let vals: Vec<(f64, f64)> = [24.0, 48.0, 96.0].iter().map(|&u| cone_constants(u, 48)).collect();
+    for (i, u) in [24, 48, 96].iter().enumerate() { println!("  U = {u}: (2 pi)^-3 int (Phi_E - Phi_B) = {:.10}, (2 pi)^-3 int Phi_long = {:.10}", vals[i].0, vals[i].1); }
+    let r_o = (vals[1].0 - vals[0].0) / (vals[2].0 - vals[1].0);
+    let ext_o = (4.0 * vals[2].0 - vals[1].0) / 3.0;
+    let ext_l = (4.0 * vals[2].1 - vals[1].1) / 3.0;
+    let (d_o, d_l) = ((ext_o - c_o).abs(), (ext_l - c_l).abs());
+    let ok = d_o <= 1e-9 && d_l <= 1e-9;
+    println!("G-Z2 (iv){}: the steps fall by {:.3}; extrapolated in U^-2 {:.12} against C_O {:.12} (|d| {:.3e}), {:.12} against C_long {:.12} (|d| {:.3e}), bars 1e-9: {}",
+        if plant_co { " [P-Z2c: C_O = +1/(40 pi^2)]" } else { "" }, r_o, ext_o, c_o, d_o, ext_l, c_l, d_l, if ok { "green" } else { "RED" });
+    ok
+}
+
+fn read_node_table() -> Vec<([f64; 3], f64)> {
+    let t = std::fs::read_to_string("conformance/unify/hand1_runs/logs_from_nodes.txt").expect("node table (run from the repository root)");
+    let mut out = Vec::new();
+    for l in t.lines() {
+        let l = l.trim();
+        if !l.starts_with("node (") { continue; }
+        let a = l.find('(').unwrap();
+        let b = l.find(')').unwrap();
+        let k: Vec<f64> = l[a + 1..b].split(',').map(|x| x.trim().parse::<f64>().unwrap() * PI).collect();
+        let e: f64 = l.split("E part").nth(1).unwrap().split_whitespace().next().unwrap().parse().unwrap();
+        let bb: f64 = l.split("B part").nth(1).unwrap().split_whitespace().next().unwrap().parse().unwrap();
+        out.push(([k[0], k[1], k[2]], (e - bb) / (12.0 * PI * PI)));
+    }
+    out
+}
+
+/// `(2 pi)^-3 |det V|^-1 rho^3 int dOmega S_{j,a}(k_n + V^-1 rho n)` on a product rule (`nc` Gauss-Legendre in cos theta, `np` in phi).
+fn ellipsoid_mean(lam: f64, k: [f64; 3], v: Option<([[f64; 3]; 3], f64)>, rho: f64, j: usize, a: usize, nc: usize, np: usize, nf2: f64) -> f64 {
+    let (cn, cw) = gauss_legendre(nc, -1.0, 1.0);
+    let h = rho / 1024.0;
+    let mut acc = 0.0;
+    for t in 0..nc {
+        let s = (1.0 - cn[t] * cn[t]).sqrt();
+        for u in 0..np {
+            let ph = 2.0 * PI * u as f64 / np as f64;
+            let nn = [s * ph.cos(), s * ph.sin(), cn[t]];
+            let dk = match v { Some((m, _)) => solve3(m, [rho * nn[0], rho * nn[1], rho * nn[2]]), None => [rho * nn[0], rho * nn[1], rho * nn[2]] };
+            let kk = add(k, dk, 1.0);
+            let sv = -inst_t(lam, 0, a, kk, h, false) / nf2 - inst_t(lam, a + 1, j, kk, h, false) / nf2;
+            acc += cw[t] * (2.0 * PI / np as f64) * sv;
+        }
+    }
+    let det = v.map(|x| x.1).unwrap_or(1.0);
+    acc * rho * rho * rho / det / (2.0 * PI).powi(3)
+}
+
+fn gz4(plant_nf: bool) -> bool {
+    let nf2 = if plant_nf { 3.0 } else { 6.0 };
+    let table = read_node_table();
+    let mut sums = vec![0.0f64; 6];
+    let mut worst = 0.0f64;
+    for (k, w) in &table {
+        let v = node_velocity(*k);
+        let mut avg = 0.0;
+        for (p, (j, a)) in pairs().into_iter().enumerate() {
+            let m1 = ellipsoid_mean(0.0, *k, Some(v), 1e-3, j, a, 16, 32, nf2);
+            let m2 = ellipsoid_mean(0.0, *k, Some(v), 5e-4, j, a, 16, 32, nf2);
+            let ex = (4.0 * m2 - m1) / 3.0;
+            sums[p] += ex;
+            avg += ex / 6.0;
+        }
+        worst = worst.max((avg - w).abs());
+    }
+    let worst_sum = sums.iter().map(|s| (s - (-1.845477)).abs()).fold(0.0, f64::max);
+    let ok = worst <= 3e-6 && worst_sum <= 1e-5;
+    println!("G-Z4{}: {} nodes; largest |node mean - (E - B) / (12 pi^2)| {:.3e} (<= 3e-6); the sum over the nodes on each pair {:?}, largest |sum + 1.845477| {:.3e} (<= 1e-5): {}",
+        if plant_nf { " [P-Z4: N_f in place of 2 N_f]" } else { "" }, table.len(), worst, sums.iter().map(|s| (s * 1e6).round() / 1e6).collect::<Vec<_>>(), worst_sum, if ok { "green" } else { "RED" });
+    ok
+}
+
+fn gz8ii(lam: f64) -> bool {
+    let nodes = holon_unify::hand5::nodes();
+    let mut ok = true;
+    let mut worst_fall = f64::INFINITY;
+    for (k, _) in nodes.iter().skip(1) {
+        for (j, a) in pairs() {
+            let m1 = ellipsoid_mean(lam, *k, None, 1e-2, j, a, 16, 32, 6.0);
+            let m2 = ellipsoid_mean(lam, *k, None, 1e-3, j, a, 16, 32, 6.0);
+            let small = m1.abs() < 1e-12 && m2.abs() < 1e-12;
+            let fall = m1.abs() / m2.abs();
+            if !small { worst_fall = worst_fall.min(fall); if fall < 500.0 { ok = false; } }
+        }
+    }
+    println!("G-Z8 (ii) lam {lam}: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 {:.3} (>= 500, or both below 1e-12): {}",
+        worst_fall, if ok { "green" } else { "RED" });
+    ok
+}
+
+fn gz8i(lam: f64, gbar: f64, ns: &[usize]) -> bool {
+    let rc = (2.0 * gbar / 3.0).max(0.1);
+    let mut gmin = f64::INFINITY;
+    let mut cnt = 0u64;
+    let mut check = |k: [f64; 3], h: f64| {
+        if torus_r(k) < rc { return; }
+        gmin = gmin.min(half_gap(lam, k));
+        cnt += 1;
+        for x in 0..3 {
+            for s in [h, -h, 0.5 * h, -0.5 * h] { let mut kk = k; kk[x] += s; gmin = gmin.min(half_gap(lam, kk)); cnt += 1; }
+        }
+    };
+    for &n in ns {
+        let hh = 2.0 * PI / n as f64;
+        for i in 0..n { for j in 0..n { for l in 0..n {
+            let k = [-PI + (i as f64 + 0.5) * hh, -PI + (j as f64 + 0.5) * hh, -PI + (l as f64 + 0.5) * hh];
+            check(k, step_rule(torus_r(k)));
+        } } }
+    }
+    // the ball's points with r >= r_c (48 + 48 radial nodes, 48 x 96 angles)
+    let (a, aw) = gauss_legendre(48, 0.0, 0.3);
+    let (b, _) = gauss_legendre(48, 0.3, 0.9);
+    let _ = aw;
+    let (cn, _) = gauss_legendre(48, -1.0, 1.0);
+    for &r in a.iter().chain(b.iter()) {
+        if r < rc { continue; }
+        for &c in &cn { let s = (1.0 - c * c).sqrt(); for u in 0..96 { let p = 2.0 * PI * u as f64 / 96.0; check([r * s * p.cos(), r * s * p.sin(), r * c], step_rule(r)); } }
+    }
+    let ok = gmin >= 0.99 * gbar;
+    println!("G-Z8 (i) lam {lam}: {cnt} points with |k|_T >= r_c = {:.4} (grids {:?}, the ball, every step's points); smallest half-gap {:.5} against 0.99 g = {:.5}: {}",
+        rc, ns, gmin, 0.99 * gbar, if ok { "green" } else { "RED" });
+    ok
+}
+
+/// The jet module's `f64` instance against `hand5::pol_integrand_f` (every branch), and the instrument's point against both.
+fn jet_check(lam: f64) -> bool {
+    use holon_unify::hand5::{pol_integrand_f, Carrier, Plant5};
+    use holon_unify::lorentz3::FieldL;
+    let c = Carrier::new(lam, Plant5::default(), false, false);
+    let mut rng = Lcg(0x4836_2026 ^ 0x1e7);
+    let (mut w_ref, mut w_pt) = (0.0f64, 0.0f64);
+    for i in 0..400 {
+        let k = if i < 300 { [PI * (2.0 * rng.u() - 1.0), PI * (2.0 * rng.u() - 1.0), PI * (2.0 * rng.u() - 1.0)] } else { let d = rng.dir(); let r = 0.001 + 0.3 * rng.u(); [r * d[0], r * d[1], r * d[2]] };
+        let qs = [0.0, 1e-3, 0.05, 0.4];
+        for f in 0..4 {
+            for x in 0..3 {
+                let mut q = [0.0; 3];
+                q[x] = qs[(i + x) % 4];
+                let field = if f == 0 { FieldL::Phi } else { FieldL::A(f - 1) };
+                let r = pol_integrand_f(&c, field, q, k);
+                let g = holon_unify::hand6_jet::pol_integrand_f64(lam, f, q, k);
+                let p = eval5(f as i32, 0, lam, q, k).unwrap();
+                w_ref = w_ref.max((g[0] - r[0]).abs() / (1.0 + r[0].abs())).max((g[1] - r[1]).abs() / (1.0 + r[1].abs()));
+                w_pt = w_pt.max((p[0] - r[0]).abs() / (1.0 + r[0].abs()));
+            }
+        }
+    }
+    let ok = w_ref <= 1e-12 && w_pt <= 1e-12;
+    println!("jet lam {lam}: 400 modes x 12 combinations x q in (0, 1e-3, 0.05, 0.4); the generic f64 instance against hand5::pol_integrand_f {:.3e}, the point against it {:.3e} (1e-12): {}",
+        w_ref, w_pt, if ok { "green" } else { "RED" });
+    ok
+}
+
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect();
+    let has = |s: &str| a.iter().any(|x| x == s);
+    let ok = match a[0].as_str() {
+        "gz0" => gz0(a[1].parse().unwrap()),
+        "gz1" => gz1(a[1].parse().unwrap(), has("--plant-onesided"), has("--plant-phi1")),
+        "gz2" => gz2(a[1].parse().unwrap(), has("--plant-hball"), has("--plant-shift")),
+        "gz2iv" => gz2iv(has("--plant-co")),
+        "gz4" => gz4(has("--plant-nf")),
+        "gz8ii" => gz8ii(a[1].parse().unwrap()),
+        "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
+        "jet" => jet_check(a[1].parse().unwrap()),
+        "gap" => { let lam: f64 = a[1].parse().unwrap(); let m = gap_minima(lam, 60, 0.3); println!("smallest half-gap off the origin at lam {lam}: {:.3e} at {:?}", m[0].gap, m[0].k); m[0].gap >= 0.05 }
+        _ => { eprintln!("unknown subcommand"); std::process::exit(2) }
+    };
+    std::process::exit(if ok { 0 } else { 1 });
+}

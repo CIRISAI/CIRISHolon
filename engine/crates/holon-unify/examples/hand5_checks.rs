@@ -27,7 +27,9 @@ fn main() {
     let p1 = read_rows(&format!("{dir}/points_gw1.txt"));
     let p3 = read_rows(&format!("{dir}/points_gw3.txt"));
     let p8 = read_rows(&format!("{dir}/points_gw8.txt"));
-    let lams = [1.0, 0.25, 1.0 / 16.0, 1.0 / 64.0];
+    // the strengths: the record's four by default; HAND-6's G-Z0 names its own after the points directory
+    let extra: Vec<f64> = std::env::args().skip(2).map(|x| x.parse().expect("strength")).collect();
+    let lams: Vec<f64> = if extra.is_empty() { vec![1.0, 0.25, 1.0 / 16.0, 1.0 / 64.0] } else { extra };
     let st = Plant5::default();
     let mut red = Vec::new();
 

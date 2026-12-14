@@ -10,6 +10,7 @@ mod grid;
 pub mod kscene;
 pub mod kwalk;
 pub mod mass2;
+pub mod onespeed;
 pub mod shake;
 pub mod meet;
 
@@ -33,7 +34,7 @@ pub const FIRST_TOP: f64 = -33.9;
 /// from the start of the gap, whose journey keeps 11.1 decades.
 pub const SHAKE_TOP: f64 = -33.5;
 /// Where the counted gap ends and the read's rung begins (`-22.3 .. -21.6`), followed by
-/// scene 4 (`-21.6 .. -20.9`), scene 14 (`-20.9 .. -20.2`), scene 15 (`-20.2 .. -19.5`), scene 5
+/// scene 4 (`-21.6 .. -21.25`), scene 17 (`-21.25 .. -20.9`), scene 14 (`-20.9 .. -20.2`), scene 15 (`-20.2 .. -19.5`), scene 5
 /// (`-19.5 .. -18.8`), and scene 6 (`-18.8 .. -18.0`): the zoom's order is the order told.
 pub const GAP_TOP: f64 = -22.3;
 /// The zoom each of the four kernel scenes is held at: its picture's cells at a size a phone shows.
@@ -42,7 +43,7 @@ pub const MASS_HOME: f64 = -21.45;
 pub const COPIES_HOME: f64 = copies3::Z_CLOSE;
 pub const SHARED_HOME: f64 = -20.15;
 
-/// Scenes 1, 13 (the first frame), 2, 3 (what a read does), 4 (what mass is), 14 (three copies), 15 (one read, shared), 5 (something not nothing), and 6 (36-well beat).
+/// Scenes 1, 13 (the first frame), 2, 3 (what a read does), 4 (what mass is), 17 (why light keeps one speed), 14 (three copies), 15 (one read, shared), 5 (something not nothing), and 6 (36-well beat).
 pub fn story() -> Vec<Box<dyn Scene>> {
     let grid = Grid::new();
     let first = First::new();
@@ -50,9 +51,10 @@ pub fn story() -> Vec<Box<dyn Scene>> {
     let gap = Gap::above(&grid);
     let read = Meet::new();
     let mass = mass2::Mass2::new();
+    let onespeed = onespeed::OneSpeed::new();
     let copies = Copies3::new();
     let shared = Walk::shared();
     let baryo = Baryo::new();
     let beat = Beat::new();
-    vec![Box::new(grid), Box::new(first), Box::new(shake), Box::new(gap), Box::new(read), Box::new(mass), Box::new(copies), Box::new(shared), Box::new(baryo), Box::new(beat)]
+    vec![Box::new(grid), Box::new(first), Box::new(shake), Box::new(gap), Box::new(read), Box::new(mass), Box::new(onespeed), Box::new(copies), Box::new(shared), Box::new(baryo), Box::new(beat)]
 }

@@ -21,11 +21,11 @@ use crate::{Overlay, Scene};
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile};
 
-/// Scene 4's span, from what a read does to the three copies.
+/// Scene 4's span, from what a read does to why light keeps one speed (scene 17, `-21.25 .. -20.9`).
 pub const MASS_LO: f64 = super::meet::MEET_HI; // -21.6
-pub const MASS_HI: f64 = -20.9;
-/// Scene 14's span, from what mass is to one read shared.
-pub const COPIES_LO: f64 = MASS_HI; // -20.9
+pub const MASS_HI: f64 = super::onespeed::ONESPEED_LO; // -21.25
+/// Scene 14's span, from why light keeps one speed to one read shared.
+pub const COPIES_LO: f64 = -20.9;
 pub const COPIES_HI: f64 = -20.2;
 /// Scene 15's span, up to why there is something and not nothing.
 pub const SHARED_LO: f64 = COPIES_HI; // -20.2

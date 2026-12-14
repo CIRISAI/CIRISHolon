@@ -131,6 +131,8 @@ impl Player {
             Call::Frame(k)
         } else if crate::tier::is_copies(self.run.slot()) {
             Call::CpFrame(k)
+        } else if crate::tier::is_landscape(self.run.slot()) {
+            Call::LsFrame
         } else {
             Call::W3Frame(k)
         }

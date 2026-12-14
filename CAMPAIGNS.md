@@ -846,7 +846,7 @@ The sources are opened in
   from #416) and its records (HAND-1 to HAND-5 stakes, amendments, notes, stage 1's results `L = -1.92640`, the
   cone count, the gates on the card, the kernel contracts' texts); the instruments stay on their branches. HAND-5's
   electron: G-W1's clause green at level 3 on the card, `delta_f(0) = 0.02051324615` against `0.0205139` (0.098 of
-  the bar), the plants and the staked read at `lambda = 1` running. Light's register layout certified on the device
+  the bar), the plants caught, and the staked read at `lambda = 1` taken at levels 3 and 4 (`conformance/unify/HAND5_ELECTRON_RESULTS.md`, 2026-12-14): the axis mean `delta_f(1) = 0.0213699295377`, level step `1.07e-14`, and G-W7 red, the three axes `0.021412`, `0.020993`, `0.021705`, spread `7.12e-4` against `b / 3 = 6.67e-6` (`5.72e-9` at `lambda = 0`); outcome NOT READ by section 6, so HAND-6 forms no `d` on this carrier. Owed: the check that the three values turn one place with the read's place in the beat, and the stake for the read on every frame (branch `hand1/h5-electron`). Light's register layout certified on the device
   (1.3 to 1.55 times the translated point). A second route for light at the walk's strength, the zero-momentum
   integral (no logarithm there: every cone gapped, the origin's cancelled), is being staked as HAND-6.
   NO-LOG-AT-ONE (`lean/CIRISHolon/NoLogAtOne.lean`, 39 theorems; `conformance/unify/NO_LOG_AT_ONE.md`): at

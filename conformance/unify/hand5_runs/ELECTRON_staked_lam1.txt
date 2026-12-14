@@ -1,0 +1,7 @@
+HAND-5, the electron's deficit delta_f at lambda = 1 on the four-band carrier (Route R, readout Q, SPEC_HAND5_ELECTRON with amendments 1 and 2), on the device
+level 3: X_j = [0.02141188238872588,0.020993026489494686,0.021704879734892935], delta_f = 0.021369929537704502; 60450624 points, 146016 directions, flags 0, audit GREEN (145 resampled directions equal in bits), device seconds 1327.6; kernel fce15ab3, device b5a641c9
+  G-W7 (electron): the three axes, max - min = 7.119e-4 against b / 3 = 6.667e-6: RED; quadrupole [-1.42e-15,-1.45e-15,-1.44e-15]; volume of F 4.95968318080011
+level 4: X_j = [0.021411882388725895,0.020993026489482414,0.021704879734873256], delta_f = 0.021369929537693854; 95551488 points, 221184 directions, flags 0, audit GREEN (219 resampled directions equal in bits), device seconds 2966.8; kernel fce15ab3, device b5a641c9
+  G-W7 (electron): the three axes, max - min = 7.119e-4 against b / 3 = 6.667e-6: RED; quadrupole [-1.44e-15,-1.47e-15,-1.46e-15]; volume of F 4.959683180800109
+G-W5 (electron): |X_4 - X_3| = 1.065e-14 (axes [1.388e-17,-1.227e-14,-1.968e-14]) against b / 3 = 6.667e-6: GREEN
+delta_f(1) = 0.021369929537693854 (level 4), its error the level step 1.065e-14

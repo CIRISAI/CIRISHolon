@@ -1,6 +1,6 @@
 # The kernel, tier LANDSCAPE: the carrier's gap over a face of the zone, as the read's strength rises. The contract the fragment is written against
 
-REVISED after one adversarial review, not frozen. The draft (`ddae89e9`) was committed alone before any fragment,
+FROZEN 2026-12-13 by the lead, after one adversarial review (the revision is `192b2839`). The draft (`ddae89e9`) was committed alone before any fragment,
 referee line, pin or scene code existed. The review is `landscape_prefreeze/REVIEW.md` (fix-then-freeze: B 6, M 9,
 S 12, N 4); the research lead accepted every finding and ruled on M5 and M7; the answer to each item is
 `landscape_prefreeze/REVIEW_RESPONSE.md`. This revision is the one pass. Nothing has been written, built or run. Names,

@@ -2,6 +2,10 @@
 CIRISHolon.RipplesSize: the ripples' size under holonomics' write rule
 (campaign 117; `conformance/omega/RIPPLES_SIZE_NOTE.md`).
 
+This file is the frame-one algebra: the holder, one bit's shift and the size for a bit whole at the first frame. The
+write frame is `RipplesWrite`'s: built in thirds, the bit is whole at frame `9` for every tier, and the size there is
+this file's `A_1 / 9^4`.
+
 Holonomics (ruled 2026-12-13): a record is written whole into its cell, at every scale. Under the whole on the ladder
 (`RipplesTilt.wholeOnLadder`) the size is `A = (y / ln 3)^2 q M u^2 / ln 3`, with `y` the pivot's count of scales
 (`ln K1` plus the window's centroid), `q` a read's variance, `M` the reads behind a tier's outcome and `u` the shift of

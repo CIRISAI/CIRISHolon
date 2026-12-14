@@ -257,3 +257,11 @@ result as written on the day.
 | `CLAUDE.md` | the stance with the lightest neutrino and the sum "as outputs", step 10's faster-than-light sentence without the walk's regime, and the Higgs by hand alone | `CLAUDE.md`: step 5 and the maximal ("outputs of the horizon, evaluated in the loop"); step 10 ("On the walk, ..."); the maximal's Higgs with HIGGS-1 beside it |
 | `STEELMAN.md` | the steelman with "as outputs", "the electron's and the neutrino's" for the origin corner's words, and the Higgs by hand alone | `STEELMAN.md`: the matter row and "What the locks give"; floor 9 ("the lepton doublet's two words"); the Higgs row and "The Higgs" with HIGGS-1 at the formula's 3 GeV |
 | `CAMPAIGNS.md` | the campaigns before 143 to 145 and campaign 88's bar | `CAMPAIGNS.md`: 143 (the lattice's size), 144 (the cell from the anisotropy), 145 (the sixteen's interactions); 88 reads the formula's 3 GeV |
+
+## 2026-12-14b
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the ripples' tilt owed | `STEELMAN.md`: the early-universe row and the paragraph under the score, the tilt derived from the whole |
+| `CLAUDE.md` | the stance with the ripples' size and tilt both 117's | `CLAUDE.md`: the maximal, "In part" |
+| `PRIOR_ART.md` | the prior art before C63 | `PRIOR_ART.md`: C63, the `1 - 2/N` class credited |

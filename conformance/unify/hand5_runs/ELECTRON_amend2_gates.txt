@@ -1,0 +1,46 @@
+CHECK carrier PASS the electron's chain W against hand5::Carrier's at 600 points: worst 0.000e0
+GATE H5E-G2(a) PASS lambda=0, 276 points x 6 (Z, p): thing block vs Route R on P worst 1.294e-14 (bar 1e-12 max(1,|v|)); g vs g_all worst 5.047e-2 of the scaled bar 1e-12 (SA/hz + SB/(3hp))
+GATE H5E-G2(b) PASS lambda=0: mirror block vs Route R on beat_rev_list at (-p, -l): worst |difference| = 9.483e-4 of its bar max(n 2^-52 S + 2 dw S_w, 1e-12 max(1,|Sigma|)), n = 218
+PLANT MIRORD CAUGHT H5E-G2(b) worst 3.948e8 of the bar (must exceed 1)
+  (reported) P-W8 on H5E-G2(b): 9.483e-4
+GATE H5E-G3 PASS frame Ward, four runs, lambda=1, P list: worst 7.934e-16 (bar 1e-12)
+GATE H5E-G3 PASS frame Ward, four runs, lambda=1, reversed list: worst 1.357e-15 (bar 1e-12)
+PLANT NOE CAUGHT H5E-G3 residual 1.176e-1 (must exceed 1e-3)
+PLANT P-W2 CAUGHT H5E-G3 residual 1.176e-1 (must exceed 1e-3)
+GATE H5E-G4 PASS closed form vs time domain at 100 points: worst 5.184e-15 (bar 1e-10)
+PLANT LEFTE0 CAUGHT H5E-G4 worst 4.645e-1 (must exceed 1e-6)
+PLANT SWAPB CAUGHT H5E-G4 worst 4.579e0 (must exceed 1e-6)
+PLANT NOEPAIR CAUGHT H5E-G4 worst 1.947e-1 (must exceed 1e-6)
+GATE H5E-G6 PASS (amendment 2) scalar minus-sign residual worst 0.9456 of K q (K = 3) over q = 5e-3, 5e-4 [1.4184e-2 at 5e-3, 1.4170e-3 at 5e-4]; plus-sign residual at least 1.9961 |V|; links worst 1.307e-13 (bar 1e-12), 1000 points
+PLANT P-W8 CAUGHT H5E-G6 scalar minus-sign residual 5.9985e0 at 5e-3, 5.9984e0 at 5e-4 (3998.9 of K q at worst; must exceed K q at both)
+GATE H5E-G7w PASS second-order Ward identity, lambda=1, 20 points x 4 fields: worst 7.697e-15 (bar 1e-12)
+PLANT NOE2 CAUGHT H5E-G7w worst 5.118e-1 (must exceed 1e-3)
+GATE H5E-G5 PASS origin: slope of max_j |g(lam=1) - g(lam=0)| from r = 1e-3 to 1e-4, smallest over 26 directions = -1.0009 (green at >= -1.5); max D(1e-3) = 1.975e2, D(1e-4) = 1.979e3
+H5E-G9 the steps' self-check at 10 points of [-0.55, 0.55]^3, lambda = 1 (h against h/2), reported:
+  l=(+0.4022,+0.3766,+0.0654) A=-1.767842260971e0 relA=3.6e-8 B=(+6.805410e-1,+9.934814e-1,+3.122178e0) relB=9.3e-7,7.7e-7,1.2e-6
+  l=(-0.3408,-0.2931,-0.0359) A=-2.956600481902e0 relA=2.6e-8 B=(+9.263685e-1,+2.226298e0,+5.774106e0) relB=2.6e-6,1.6e-6,1.4e-6
+  l=(+0.5365,-0.2087,+0.3000) A=-1.414159548036e0 relA=1.2e-8 B=(-1.637078e-2,+1.727411e0,+1.382138e0) relB=6.7e-5,6.2e-7,3.2e-7
+  l=(+0.0788,-0.0757,-0.4234) A=-3.188881748434e0 relA=2.2e-8 B=(+6.061209e0,+6.009061e0,-2.392725e0) relB=1.2e-6,1.2e-6,4.0e-7
+  l=(+0.4661,+0.3385,-0.1439) A=-1.559060231245e0 relA=3.0e-8 B=(+1.884684e-1,+1.354151e0,+2.378405e0) relB=2.2e-6,5.1e-8,9.0e-7
+  l=(+0.4377,+0.0856,-0.2227) A=-2.252892498089e0 relA=3.6e-8 B=(-6.422698e-1,+4.164875e0,+3.048603e0) relB=3.9e-9,1.2e-6,1.6e-7
+  l=(+0.2831,+0.1173,+0.4016) A=-2.192592006345e0 relA=3.7e-8 B=(+2.259413e0,+3.848456e0,+2.477100e-1) relB=4.0e-7,1.0e-6,3.8e-6
+  l=(-0.2299,-0.3011,+0.2155) A=-3.260710590616e0 relA=2.1e-8 B=(+3.830506e0,+1.925308e0,+4.162702e0) relB=7.7e-7,2.1e-6,5.4e-7
+  l=(+0.3836,-0.3020,+0.1576) A=-2.116787217398e0 relA=3.7e-8 B=(+6.699306e-1,+1.961482e0,+3.450224e0) relB=1.7e-6,5.6e-7,7.8e-7
+  l=(-0.5083,+0.0340,-0.4647) A=-1.419574805874e0 relA=7.5e-9 B=(+4.386206e-1,+1.705499e0,+6.519885e-1) relB=3.2e-6,7.7e-7,1.6e-6
+ALL PASS
+H5E-G1(d) lam=0 plants=0x00: Sigma worst 5.137e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.942e-1 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=0.25 plants=0x00: Sigma worst 3.450e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.099e-2 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x00: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.119e-2 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x01: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.887e-2 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x02: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 6.626e-3 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x04: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.335e-2 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x08: Sigma worst 1.092e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 6.656e-4 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x10: Sigma worst 2.287e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 5.551e-3 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x20: Sigma worst 1.412e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 3.699e-3 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x40: Sigma worst 1.253e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 7.312e-3 of its scaled bar at 64 points: PASS
+H5E-G1(d) lam=1 plants=0x80: Sigma worst 1.615e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 9.722e-3 of its scaled bar at 64 points: PASS
+H5E-G1(d) PASS
+  G2(b) at |l|=4.145e-3, z=1, p=[0.0, 0.001, 0.0], |Sigma|=7.3409e4: staked |difference| 3.0586e-7, bar 6.2581e-3 (n 2^-52 S part 3.9669e-5, w part 4.5079e-3), ratio 4.8875e-5
+  G2(b) at |l|=4.145e-3, z=1, p=[0.0, 0.001, 0.0], |Sigma|=7.3409e4: MIRORD |difference| 6.4264e-4, bar 4.5475e-3 (n 2^-52 S part 3.9669e-5, w part 4.5079e-3), ratio 1.4131e-1
+  G2(b) at |l|=4.145e-3, z=1, p=[0.0, 0.0, 0.0], |Sigma|=7.8393e4: staked |difference| 3.3768e-7, bar 8.6463e-3 (n 2^-52 S part 5.8419e-5, w part 6.1846e-3), ratio 3.9054e-5
+  G2(b) at |l|=4.145e-3, z=1, p=[0.0, 0.0, 0.0], |Sigma|=7.8393e4: MIRORD |difference| 3.3235e-4, bar 6.2431e-3 (n 2^-52 S part 5.8419e-5, w part 6.1846e-3), ratio 5.3235e-2

@@ -1,0 +1,20 @@
+grace-sched: 105116-ef3c83 queued: holon:hand5 amend2 gate+plants, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 105116-ef3c83 running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c node gate_hand5.mjs; echo "gate rc=$?"; bash plants_hand5.sh; echo "plants rc=$?"
+HAND5 box64   PASS  64 calls, 0 differ
+HAND5 points  PASS  16384 calls, 0 differ
+HAND5 special PASS  72 calls, 0 differ
+HAND5 refuse  PASS  14 calls, 0 differ
+GATE HAND5 PASS
+HAND5 regime (kernel side): PASS imports 0, pages 501 before, 501 after
+gate rc=0
+pins_hand5.json: OK
+kernel_h5.wasm: OK
+PLANT P-W2 (mask=0x1) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=54
+PLANT P-W3 (mask=0x2) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=54
+PLANT P-W5 (mask=0x4) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=72
+PLANT P-W8 (mask=0x8) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=18
+CARRIER REV (mask=0x10, not a plant) EQUAL: total=72 diff_vs_ref_with_rev=0 diff_vs_forward_ref=72 (reported, decides nothing)
+PLANT P-W10 (mask=0x20) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_rev_ref=72
+HAND5 PLANTS PASS (imports=0, pages=501->501)
+plants rc=0
+grace-sched: 105116-ef3c83 done: rc 0, 1 s, need 0.03 GB (memory.peak 0.03, estimate 0.5)

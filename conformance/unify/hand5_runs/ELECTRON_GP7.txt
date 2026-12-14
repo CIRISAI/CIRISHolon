@@ -1,0 +1,7 @@
+HAND-5 electron, device plant GP7 (SPEC_L2_AMEND1's trap flag): the build h5egpu f0674b51... (translate --plant GP7) forces
+one instance's l1_sincos argument to |x| >= 64, where the WASM kernel traps. Production path at lambda = 0, level 1, one slice:
+  error flag 1 at instance 1234
+  h5egpu failed with exit status 9
+  the slice's record was not written; the run is void (queue: "FAILED: slice 0 rc 9"; campaign: "GP7 CAUGHT")
+CAUGHT: the trap flag is set, the run voided, exit status 9, as the plant requires.
+(gpurun.sh paused the job at 84 C after the device's work had ended; it closed at rc 9.)

@@ -1,0 +1,10 @@
+HAND-5 electron, the device's gates (h5egpu b5a641c9..., kernel_h5e.wasm fce15ab3...)
+H5E-G1 on the device (gate_h5egpu.mjs, pins_h5e.json 8871f8ef...):
+  sigma: 5632 calls, 0 differing, error flags 0: PASS; point: 2630 calls, 0 differing, error flags 0: PASS
+Plant GP2 (-fmad=true build 42127066...):
+  H5E-G1 device sigma: 5632 calls, 5632 differing, error flags 0, 0.3196 s: FAIL
+  H5E-G1 device point: 2630 calls, 2630 differing, error flags 0, 0.2669 s: FAIL
+  H5E-G1 device FAIL (/home/emoore/CIRISHolon/.claude/wt-h5e/engine/kernel/h5e/gpu/build_GP2/h5egpu)
+Launch shapes (L2G8's analogue), production path at level 1, run at lam = 1, the staked point, before gate G-W1 (a fault of order, disclosed): only the bits of the two runs' 24 totals were compared, no value was read, printed or reported:
+  bs 128 in 2 slices against bs 64 in 3 slices: 24 totals, 24 equal in bits, differing words: []; audit (coverage, every direction volume against l2_vol_dir, quadrupole channels, 19 resampled directions by the WASM kernel): green on both; error flags 0, 0; device rate 49,600 to 55,200 points/s
+Plant GP7: not yet run (queued for the card).

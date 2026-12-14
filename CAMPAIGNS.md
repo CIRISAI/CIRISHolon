@@ -798,6 +798,14 @@ The sources are opened in
   read's turn sits in the frame, and sets each light line's tolerance by what the fit needs. With those tolerances
   the 108 light lines are about `2.7e11` kernel calls, the same at both ends of the window to `0.1 %`
   (`hand5_runs/COST_AMEND1.txt`), so the card is the instrument.
+  On main since 2026-12-13 (pull request from `land/campaign44-records`): campaign 44's Lean (`ConeCount.lean`,
+  `WilsonRead.lean`, `AxisCopies.lean`, `PairLine.lean`, `HandFit.lean`, with `LinkRead.lean` and `ReadWidth.lean`
+  from #416) and its records (HAND-1 to HAND-5 stakes, amendments, notes, stage 1's results `L = -1.92640`, the
+  cone count, the gates on the card, the kernel contracts' texts); the instruments stay on their branches. HAND-5's
+  electron: G-W1's clause green at level 3 on the card, `delta_f(0) = 0.02051324615` against `0.0205139` (0.098 of
+  the bar), the plants and the staked read at `lambda = 1` running. Light's register layout certified on the device
+  (1.3 to 1.55 times the translated point). A second route for light at the walk's strength, the zero-momentum
+  integral (no logarithm there: every cone gapped, the origin's cancelled), is being staked as HAND-6.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

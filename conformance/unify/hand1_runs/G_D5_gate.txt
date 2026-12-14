@@ -1,0 +1,10 @@
+PASS G-D5 (i) weight 0, field 0, q 0.05: the fifth driver with --part all prints the fourth's line and part=all; evals 16605184 nested 1
+PASS G-D5t (i) weight 0, field 0, q 0.05, ext: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; evals 11304960 kcalls 10431936
+PASS G-D5t (i) weight 0, field 0, q 0.05, near: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; evals 5300224 kcalls 5300224
+PASS G-D5s (i) weight 0, field 0, q 0.05: |all - (ext + near)| is 2.08e-17 of M = |ext| + |near| (bar 7.11e-15); counts add exactly: true; the exterior takes 11304960 of 16605184 rule points
+PASS P-D5 (a shell left out of near): G-D5s misses by 3.10e-1 of M (must be over 1e-9): CONVICTED
+PASS G-D5 (iii) weight 0, field 2, q 0.05, I0 given as zero: the fifth driver with --part all prints the fourth's line and part=all; evals 132341760 nested 1
+PASS G-D5t (iii) weight 0, field 2, q 0.05, I0 given as zero, ext: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; evals 88571904 kcalls 262165824
+PASS G-D5t (iii) weight 0, field 2, q 0.05, I0 given as zero, near: driver 1t, driver 4t, twin 4t equal on every bit pattern and count; evals 43769856 kcalls 131309568
+PASS G-D5s (iii) weight 0, field 2, q 0.05, I0 given as zero: |all - (ext + near)| is 1.26e-16 of M = |ext| + |near| (bar 7.11e-15); counts add exactly: true; the exterior takes 88571904 of 132341760 rule points
+GATE G-D5 GREEN: 9 PASS, 0 FAIL

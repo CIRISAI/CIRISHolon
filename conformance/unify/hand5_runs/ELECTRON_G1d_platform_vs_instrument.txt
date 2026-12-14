@@ -1,0 +1,15 @@
+H5E-G1(d) lam=0 plants=0x00: Sigma worst 5.137e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.263e2 of its scaled bar at 71 points: FAIL
+H5E-G1(d) lam=0.25 plants=0x00: Sigma worst 3.450e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.099e-2 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x00: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.119e-2 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x01: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.887e-2 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x02: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 6.626e-3 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x04: Sigma worst 1.640e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 1.335e-2 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x08: Sigma worst 1.092e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 6.656e-4 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x10: Sigma worst 2.287e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 5.551e-3 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x20: Sigma worst 1.412e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 3.699e-3 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x40: Sigma worst 1.253e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 7.312e-3 of its scaled bar at 71 points: PASS
+H5E-G1(d) lam=1 plants=0x80: Sigma worst 1.615e-15 of max(1,|v|) (bar 1e-12) at 512 points; g worst 9.722e-3 of its scaled bar at 71 points: PASS
+H5E-G1(d) FAIL
+
+[exited with code 0]
+(the worst lambda=0 g point, from the rerun with the location printed: l = (0, pi/3 - 1e-7, 0), L2's special point 1e-7 from the beat's node on axis 1; there Sigma itself, referee platform mode against the instrument, differs by 3.942e-10 of max(1,|v|), against 5e-15 at the 512 sigma points. At lambda = 0.25 and 1 the node is gapped and every g is within 1.9e-2 of its bar.)

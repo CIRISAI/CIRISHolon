@@ -1,0 +1,11 @@
+HAND-5 electron on the device: the level-2 speed read at lambda = 0 (plants 0), beat P, every direction (SPEC_HAND5_ELECTRON section 8; no run at the staked lambda)
+kernel_h5e.wasm fce15ab3bfd51f3b9ed5fec1f04da37060ae680da3b886a79b41d79927c952b8; h5egpu b5a641c98138907b30633cd6045bbc0e2719bc60b1a5cfb80401a1b7d4864892
+directions 60000 of 60000, points 11400000 (190 a direction), 8 slices, error flags 0, device seconds 218.5 (52170 points/s)
+audit (L2G7): coverage true, every direction's volume equal in bits to l2_vol_dir true, quadrupole channels [-2.131e-15,-2.155e-15,-1.917e-15] true, 59 resampled directions recomputed by the WASM kernel equal in bits true: GREEN
+volume of F 4.95968318169242 (record 4.95968318)
+X_0 = 0.02046959499809972  Route R level 2 (routeR_L2.txt, SPEC_L2 L2G3) 0.0204695950  difference -1.90e-12
+X_1 = 0.020469599955536717  Route R level 2 (routeR_L2.txt, SPEC_L2 L2G3) 0.0204696000  difference -4.45e-11
+X_2 = 0.020469595839593492  Route R level 2 (routeR_L2.txt, SPEC_L2 L2G3) 0.0204695958  difference 3.96e-11
+PV_0 = -6.124684959554687  record -6.1246849596  difference 4.53e-11
+The electron tier at lambda = 0 reproduces Route R's level-2 price: on every axis within 4.45e-11 of the ten-decimal record (half a printed unit 5e-11, L2G3's bar 1e-10); PV_0 within 4.53e-11 (bar 1e-8).
+channel 7 (A, amendment 1 section 8): Int A = -64.4556602646162; Int B_j = [58.330975305061514,58.330974075368204,58.3309750963288]

@@ -1,0 +1,43 @@
+HAND-5 light's lines: the cost law at HAND5_AMEND1 section 4's tolerances (task 1 of the device line)
+
+2026-12-13. Branch hand1/h5-light-gpu. Cost-only lines of the CPU driver (engine/kernel/hand5_drive.mjs, kernel_h5.wasm
+3cb5be4c...), 4 threads each, through grace-sched at low priority (engine/kernel/cost_hand5_amend1.sh): lam = 1, the
+scalar field, axis 0, plants 0. Counts and times only; every value HIDDEN; no integral was read. Raw lines:
+cost_amend1/q<q>_t<tol>.txt.
+
+T(q) = 1e-10 (q / 0.00625)^2, T2(q) = 10 T(q): at q = 0.035, T = 3.136e-9 and T2 = 3.136e-8; at q = 0.00625, T = 1e-10
+and T2 = 1e-9. Every line of the window then sits at one r = tol / q^2: 2.56e-6 at T, 2.56e-5 at T2.
+
+line                     evals (rule points)   kcalls          ext             cube         shell        capped  secs
+q 0.035   T  3.136e-9    1,509,230,592         1,373,890,936   1,377,484,800   14,174,208   117,571,584  0       5,807
+q 0.00625 T  1e-10       1,509,898,240         1,375,950,800   1,365,786,624   14,174,208   129,937,408  0       5,856
+q 0.035   T2 3.136e-8      370,296,832           348,004,972     317,227,008   13,289,472    39,780,352  0       2,056
+q 0.00625 T2 1e-9          368,572,416           345,191,944     312,459,264   13,289,472    42,823,680  0       2,123
+
+What the counts show
+- At one r the two ends of the window cost the same to 0.1 % (1.509e9 and 1.510e9 points at T): the exterior is a
+  function of r alone, as the spike found, so under amendment 1 every q of the window costs one line's points.
+- The exterior's exponent d log(ext) / d log(1/r): 0.742 (q = 0.00625) and 0.755 (q = 0.035) from the spike's r =
+  8.16e-5 (132.2M, q = 0.035, tol 1e-7) to 2.56e-5; 0.641 and 0.638 from 2.56e-5 to 2.56e-6; 0.677 over the whole
+  span. Refit law: ext = 1.37e9 (r / 2.56e-6)^-0.64 at and near the window's r.
+- The shells go as r^-0.48 (0.482, 0.471) over the last decade; the small cubes leave their floor (12.11M) and sit at
+  13.29M (T2) and 14.17M (T). No box was capped (EXT_MAX_DEPTH 22 not reached).
+- CPU rate on the loaded machine: 1.51e9 points in 5,830 s on 4 threads, 6.5e4 points a thread-second.
+
+Forecast of the read at lam = 1 (108 lines with their I0)
+- scalar, 18 lines at T: 18 x 1.51e9 = 2.72e10 points; 18 at T2: 18 x 0.370e9 = 0.67e10. Calls about 0.91 a point.
+- links, 36 lines: each ID at 3 T / 4 or 3 T2 / 4 costs (4/3)^0.64 = 1.20 of the scalar's points: 36 x 1.81e9 +
+  36 x 0.444e9 = 8.1e10 points, at 2.85 to 2.97 calls a point (spike): 2.3e11 to 2.4e11 kernel calls.
+- I0 for fields 1, 2, 3 at T / 4 = 2.5e-11: not measured here (no cost run at this tolerance); the spike's law
+  (tol^-0.44 to tol^-0.64 from 112.25M at 1e-6) gives 1.2e10 to 1.0e11 points each. Its cap is set from a cost-only
+  I0 line on the device (owed, task 4, before the read).
+- Total without I0: about 2.7e11 kernel calls; with I0, 3.1e11 to 5.7e11.
+
+Caps and limits (SPEC_HAND5_DRIVE section 3: max_evals four times the forecast, timeout twice the forecast's time at
+the rate measured on the machine)
+- scalar at T(q): forecast 1.51e9 points, max_evals 6.04e9. Scalar at T2(q): forecast 0.370e9, max_evals 1.48e9.
+- link at T(q) (ID at 3 T(q) / 4): forecast 1.82e9 points, max_evals 7.28e9. Link at T2(q): forecast 0.445e9,
+  max_evals 1.78e9.
+- G-W6's 54 lines at T with plants 0x10: the forward line's caps.
+- timeout: 2 x forecast points / (the batched device driver's measured points a second for the field), set when the
+  rate is measured (task 3) and written into the read's script.

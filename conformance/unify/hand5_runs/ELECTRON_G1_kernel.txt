@@ -1,0 +1,18 @@
+H5E-G1 on kernel_h5e.wasm sha256 fce15ab3bfd51f3b9ed5fec1f04da37060ae680da3b886a79b41d79927c952b8 against pins_h5e.json sha256 8871f8ef9a0aeafd63d8a9006df705197428a376be8e74deb4be30e7aeab98b0 (pin_h5e, kernel mode)
+H5E-G1(a) sigma: 5632 calls, 0 differing: PASS
+H5E-G1(a) point: 2630 calls, 0 differing: PASS
+H5E-G1(a) dir: 32 calls, 0 differing: PASS
+H5E-G1(a) refuse: 9 calls, 0 differing: PASS
+H5E-G1(b) regime: imports 0, pages 502 -> 502: PASS
+H5E-G1 PASS (12.4 s, kernel_h5e.wasm)
+H5E-G1(c) L2's pins (pinsl2.json of hand1/kernel-lane f6db6910) on the fork, gatel2.mjs:
+L2G1 trig   PASS  8205 calls
+L2G1 list   PASS  44 calls
+L2G1 sigma  PASS  1408 calls
+L2G1 point  PASS  1584 calls
+L2G1 fold   PASS  836 calls
+L2G1 dir    PASS  1848 calls
+L2G1 rule   PASS  21 calls
+L2G1 refuse PASS  11 calls
+GATE L2G1 PASS
+(gatel2's L2G4 line reads 502 pages against L2's 500: the fork's memory, as SPEC_HAND5_ELECTRON section 1 sets it; H5E-G1(b) is the fork's regime gate)

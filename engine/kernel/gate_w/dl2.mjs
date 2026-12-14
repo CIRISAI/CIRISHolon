@@ -127,6 +127,8 @@ function rich(nets, labels = RUNGS) {
 
 // ---- a cell: the window on the fork, G-K against the referee (kernel mode), G-PLAT (platform referee = general path), the tail ----
 let cellCount = 0, allGk = true, allPlat = true;
+// A cell whose three nets are exactly zero has no Richardson error or order: the referee prints null, and such a cell is read only
+// by G-PATH (a), which compares end states in bits; it is never a deciding cell (the read's cells all have the read on).
 const refCell = (pre, w, read, platform, starts) => JSON.parse(run(REF, ['cell', dir, pre, 0.5, w.kappa, read, RUNGS.join(','), RUNGS.join(','), ...(platform ? ['--platform'] : []), ...(starts ? ['--start', ...starts.flat()] : [])]));
 function windowCell(pre, wname, row, line, vname, opt = {}) {
   const w = WID[wname];
@@ -282,7 +284,7 @@ function gates() {
   const aEq = pa.ends_hex.every((e, q) => e[0] === po0.ends_hex[q][0] && e[3] === po0.ends_hex[q][3]);
   const ps = windowCell('gps', 'cell', 'R1', 'LzB', 'PB', { read: 0, noPlat: true });
   const swapD = ps.ends_hex.some((e, q) => e[0] !== po0.ends_hex[q][0]);
-  ok('G-PATH (a) (a code-path identity, read at the end states)', aEq && pa.gk && po0.gk, 'P-SWAP (the term on p)', swapD);
+  ok('G-PATH (a) (a code-path identity, read at the end states)', aEq && pa.gk && po0.gk, 'P-SWAP (the term on p)', swapD, `the read off: the nets of both cells are exactly zero at every rung (${[...pa.nets, ...po0.nets].every((x) => x === 0)}), so they carry no Richardson value; G-PATH (a) reads their end states in bits and requires the A channel's to be equal`);
   // G-FORM
   const f1 = JSON.parse(run(BLD, ['form'])), f2 = JSON.parse(run(BLD, ['form', 'PROJINV']));
   const st = [0.3, 0.1, 0.1]; const fi = [f1.A_eq, f1.B_eq, f1.X].every((x, j) => Math.abs(x / (st[j] * f1.ref) - 1) <= 4 * U);

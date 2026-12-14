@@ -1,0 +1,45 @@
+grace-sched: 222014-1e1870 queued: holon:DL2 gates, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 222014-1e1870 running (cap 3.5 GB, KSM merge on): nice -n 19 <scratch>/dl2/host.sh gates <scratch>/dl2/gates /home/emoore/CIRISHolon/.claude/wt-dl2-run/conformance/omega/dl2_wash1_runs
+XD0 (a) the kept fragments: GREEN (32 fragments, 0 differ); plant XD-P0 (one byte of a scratch copy): convicts
+XD0 (b) the base rebuild: GREEN (base rebuild 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d; the fork 48932bc1e14660888a017bc59f02ea179a8e7119d14a06c6169b5e44650686fd); plant (none: a digest identity): convicts
+G-OFF cell2864 (K 2.864): tables equal source(K)'s and om_perp = 0 in every bit: true; A +1.2540024e-3 against the record +1.2540024e-3: true; kernel = referee: true
+G-OFF a1 (K 2.864): tables equal source(K)'s and om_perp = 0 in every bit: true; A +1.1526611e-3 against the record +1.1526611e-3: true; kernel = referee: true
+G-OFF a353 (K 2.864): tables equal source(K)'s and om_perp = 0 in every bit: true; A +2.7844839e-3 against the record +2.7844839e-3: true; kernel = referee: true
+G-OFF cell (K 2.8641865924810377): tables equal source(K)'s and om_perp = 0 in every bit: true; A +1.2540163e-3 (the read's A_off at the cell's K, amendment 1); kernel = referee: true
+G-OFF: GREEN; plant P-OFF-ON (the terms at 2^-30 c): convicts
+G-QUAD O2 LzB dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O2 LzB dWj: trapezoid 8.175807630e+0 against c(1/z_on - 1/Z1) 8.175802794e+0, relative 5.9141e-7 against 5.9141e-7; straddle 4.7579e-3
+G-QUAD O2 L1 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O2 L1 dWj: trapezoid 8.118867398e+0 against c(1/z_on - 1/Z1) 8.118862596e+0, relative 5.9141e-7 against 5.9141e-7; straddle 4.7270e-3
+G-QUAD O2 L3 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O2 L3 dWj: trapezoid 2.317897040e+0 against c(1/z_on - 1/Z1) 2.317895669e+0, relative 5.9141e-7 against 5.9141e-7; straddle 1.5742e-3
+G-QUAD O3 LzB dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O3 LzB dWj: trapezoid 2.575828480e+2 against c(1/z_on - 1/Z1) 2.575826956e+2, relative 5.9141e-7 against 5.9141e-7; straddle 1.4990e-1
+G-QUAD O3 L1 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O3 L1 dWj: trapezoid 3.054661781e+1 against c(1/z_on - 1/Z1) 3.054659974e+1, relative 5.9141e-7 against 5.9141e-7; straddle 2.6509e-2
+G-QUAD O3 L3 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O3 L3 dWj: switch-on 67.205 past Z1, the term lies in the tail
+G-QUAD: GREEN; plant P-DOUBLE: convicts
+G-ONSHELL j = 2: window 1.346591255e+1 + tail 1.123810010e-3 = 1.346703636e+1 against 3 pi K_j / 8 - below 1.346703373e+1 (K_j 11.431173275348428); |diff| 2.6341e-6 against 5.4859e-6
+G-ONSHELL j = 3: window 3.090428955e+1 + tail 4.468583453e+1 = 7.559012408e+1 against 3 pi K_j / 8 - below 7.559012900e+1 (K_j 64.1628942904904); |diff| 4.9175e-6 against 5.1791e-6
+G-ONSHELL: GREEN; plant P-ONSHELL (the factor m1/m_j dropped): convicts
+G-GEN S-R1 rung 32: dl_net 3f14ef964bb88000, lane W in the fork 3f14ef964bb88000, in 488faa8a 3f14ef964bb88000: true
+G-GEN G-PATH (b) rung 32: dl_net 3efeb6ba0a180000, lane W in the fork 3efeb6ba0a180000, in 488faa8a 3efeb6ba0a180000: true
+G-GEN exp(-0.0), exp(0.0): kernel 3ff0000000000000, 3ff0000000000000; referee kernel mode 3ff0000000000000, 3ff0000000000000; platform 3ff0000000000000, 3ff0000000000000: true
+G-GEN: GREEN (under the plant 0000000000000000 against 3efeb6ba0a180000); plant P-PROJ (om_perp = om_p): convicts
+<anonymous_script>:1
+{"nets":["0000000000000000","0000000000000000","0000000000000000"],"ends":[["3fe5eeea2f8a22fd","3fe0000000000000","0000000000000000","3fe5eeea2f8a22fd","3fe0000000000000","0000000000000000"],["3fe5eeea3e08f53a","3fe0000000000000","0000000000000000","3fe5eeea3e08f53a","3fe0000000000000","0000000000000000"],["3fe5eeea48905fb8","3fe0000000000000","0000000000000000","3fe5eeea48905fb8","3fe0000000000000","0000000000000000"]],"a":"0000000000000000","err":NaN,"order":NaN}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^
+
+SyntaxError: Unexpected token 'N', ..."00","err":NaN,"order"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at refCell (file:///home/emoore/CIRISHolon/.claude/wt-dl2-run/engine/kernel/gate_w/dl2.mjs:130:58)
+    at windowCell (file:///home/emoore/CIRISHolon/.claude/wt-dl2-run/engine/kernel/gate_w/dl2.mjs:136:14)
+    at gates (file:///home/emoore/CIRISHolon/.claude/wt-dl2-run/engine/kernel/gate_w/dl2.mjs:280:14)
+    at file:///home/emoore/CIRISHolon/.claude/wt-dl2-run/engine/kernel/gate_w/dl2.mjs:470:32
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2
+grace-sched: 222014-1e1870 done: rc 1, 45 s, need 0.08 GB (memory.peak 0.1, estimate 2)

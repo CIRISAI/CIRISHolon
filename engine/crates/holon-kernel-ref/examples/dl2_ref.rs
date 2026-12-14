@@ -102,13 +102,16 @@ fn main() {
             }
             let (ra, _, rerr, rorder) = walkw_frozen::x_heat::rich_on_pub(&[labels[0], labels[1], labels[2]], [nets[0], nets[1], nets[2]]);
             let e: Vec<String> = ends.iter().map(|o| format!("[{}]", o.iter().flat_map(|y| y.iter().map(|x| format!("\"{}\"", hx(*x)))).collect::<Vec<_>>().join(","))).collect();
+            // A cell whose three nets are exactly zero (the read off: the spine's no-change case) has no Richardson error or order
+            // (0/0); they print as null, never as NaN.
+            let num = |x: f64| if x.is_finite() { format!("{:e}", x) } else { "null".to_string() };
             println!(
-                "{{\"nets\":[{}],\"ends\":[{}],\"a\":\"{}\",\"err\":{:e},\"order\":{}}}",
+                "{{\"nets\":[{}],\"ends\":[{}],\"a\":\"{}\",\"err\":{},\"order\":{}}}",
                 nets.iter().map(|x| format!("\"{}\"", hx(*x))).collect::<Vec<_>>().join(","),
                 e.join(","),
                 hx(ra),
-                rerr,
-                rorder
+                num(rerr),
+                num(rorder)
             );
         }
         "tail" => {

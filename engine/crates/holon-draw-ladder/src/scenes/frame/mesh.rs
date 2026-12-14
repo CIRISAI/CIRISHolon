@@ -303,7 +303,8 @@ impl Scene for Mesh {
                 }
                 if b >= 2 {
                     let o = self.origin(0);
-                    put([2.0 * self.reach(0), 0.0, 0.0], o, "its front", -16.0, BONE);
+                    // above the matter copy, clear of its cloud and its name
+                    put([0.0, 0.0, 2.0 * f + 4.0], o, "its front", -26.0, BONE);
                 }
             }
         }

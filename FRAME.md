@@ -105,7 +105,7 @@ Each point shows the slowest way in a row. Dark pits and valleys are the slow wa
 Turn up the read, and they fill in. Some pits go dark for a moment on the way. At the full read,
 only light's fast way stays dark.
 
-Read once a beat, light and the electron do not slow alike.
+Read once a beat, light and electron slow differently; the run owed reads every frame.
 
 ## Three copies
 

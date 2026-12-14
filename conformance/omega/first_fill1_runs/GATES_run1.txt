@@ -1,0 +1,29 @@
+kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; widths: cell a 1.1100728148769303 K 2.8641865924810377e0 M 17077799474866584 kappa 0.03936503864352331 z_first 0.010443364214395068 n' 20356.383029616172; a=1 a 1 K 2.864 M 18767000000000000 kappa 0.03582 z_first 0.010892501664685809 n' 16856.784148639257; a=3.53 a 3.53 K 2.864 M 6426800000000000 kappa 0.1046 z_first 0.0070083360595592885 n' 143739.08093941442
+XW2 (0): GREEN (19 DIGESTS rows, 0 differ; under the plant 1 differ); plant XW-P-F1a (one byte of a scratch copy of x_fill1.rs): convicts
+G-ZERO (i) a=1 z0 3.910: g, w, wc equal to late_on's in every bit: true; A_X -1.8988103e-5 against the record -1.8988103e-5: true
+G-ZERO (i) a=3.53 z0 1.339: g, w, wc equal to late_on's in every bit: true; A_X -1.4450308e-3 against the record -1.4450308e-3: true
+G-ZERO (ii) cell at Z0: g, w, wc equal to late_on's in every bit: true; A_X -2.9550604e-3 against the record -2.9549530e-3: false
+G-ZERO (ii) a=1 at Z0: g, w, wc equal to late_on's in every bit: true; A_X -2.7193110e-3 against the record -2.7193110e-3: true
+G-ZERO (ii) a=3.53 at Z0: g, w, wc equal to late_on's in every bit: true; A_X -6.4239781e-3 against the record -6.4239781e-3: true
+G-ZERO: RED (under the plant the g table's FNV 9164ba244288cbdd against late_on's 5d6c6770a5c14ca2); plant P-ZERO-ON (G = 2^-16 in row (ii) at the cell): convicts
+G-A2 cell: A2 +1.2540075e-3 at z_s 0.01044463 (index 40) against +1.2539937e-3 within 5.0e-11; order 1.0011: false
+G-A2 a=1: A2 +1.1526444e-3 at z_s 0.01089717 (index 79) against +1.1526444e-3 within 5.0e-11; order 1.0011: true
+G-A2 a=3.53: A2 +2.7845896e-3 at z_s 0.00701489 (index 1) against +2.7845896e-3 within 5.0e-11; order 1.0011: true
+G-A2: RED (A under the plant +5.4628779e-3); plant P-A2-FILL (x0 = +N_eq at the cell): convicts
+G-FAST: GREEN (G = 2^16: R_fill +9.9999981e-1, tol_R 4.4191e-5; A_X +6.9142118e-4 (order 1.0000, e 2.2067e-5), A2_X +6.9142131e-4 (order 1.0000, e 2.2123e-5); kernel = referee (kernel mode): true; |R - 1| 1.9388e-7 against tol_R + b_F = 4.4335e-5 (b_F 1.4390e-7); under the plant R -2.3563358e+0); plant P-FAST-OFF (the G = 2^16 row built with D_X = 0): convicts
+G-INT: GREEN (worst 1.6667e-1 of the bound, 0 points over; under the plant 7959 points over); plant P-INT-EULER: convicts
+G-X cell G = 0.0625: N_c 1151; worst 1.8086e-8 of the bound; 0 points over
+G-X cell G = 16: N_c 1151; worst 1.4041e-5 of the bound; 0 points over
+G-X a=1 G = 0.0625: N_c 1145; worst 6.7746e-4 of the bound; 0 points over
+G-X a=1 G = 16: N_c 1145; worst 6.7746e-4 of the bound; 0 points over
+G-X a=3.53 G = 0.0625: N_c 1199; worst 3.1338e-8 of the bound; 0 points over
+G-X a=3.53 G = 16: N_c 1199; worst 5.4948e-8 of the bound; 0 points over
+G-X: GREEN; plant P-X-DM (the host's dm without D_X at G = 2^4): convicts
+G-RICH (its plant; the gate is applied to the read): GREEN (clean order 1.0011 e 5.1965e-4; under the plant order 1.5011); plant P-RICH (built 32, 64, 256, labelled 32, 64, 128): MISSED
+G-K (on every cell walked here): GREEN (15 cells so far, kernel = referee in every bit on each); plant P-K (A's next f64): convicts
+G-ARITH cell: y2 1.264023605e+0, eq29 1.136206446e-3, n_eq_fd 1.826907424e-1, gamma_y 7.861327559e-3, G_Y 2.337718987e-3, D_Y 2.238473100e-1, gamma_12 3.459462665e-3, G_12 1.028738657e-3, G_gauge 4.690503410e-4, g_U 7.064569355e-1, D_2zs 6.242153293e-4, T_1 1.635277591e+18
+G-ARITH a=1: y2 1.388960306e+0, eq29 1.136206446e-3, n_eq_fd 1.826907424e-1, gamma_y 8.638344956e-3, G_Y 2.438098352e-3, D_Y 2.238327271e-1, gamma_12 3.801397619e-3, G_12 1.072911688e-3, G_gauge 4.451882799e-4, g_U 7.064569355e-1, D_2zs 6.789717253e-4, T_1 1.722928357e+18
+G-ARITH a=3.53: y2 4.756524801e-1, eq29 1.136206446e-3, n_eq_fd 1.826907424e-1, gamma_y 2.958220033e-3, G_Y 1.568694972e-3, D_Y 2.238327271e-1, gamma_12 1.301796889e-3, G_12 6.903212783e-4, G_gauge 8.364328389e-4, g_U 7.064569355e-1, D_2zs 2.812197245e-4, T_1 9.170222354e+17
+G-ARITH: GREEN; plant P-LOG: convicts
+G-REC: GREEN (32 strings, 0 not found); plant P-REC (2.865): convicts
+FF1 GATES RED

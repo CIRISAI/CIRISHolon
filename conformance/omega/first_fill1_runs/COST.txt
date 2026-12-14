@@ -1,0 +1,1 @@
+one cell (empty start at the cell, G_Y): 3749 ms wall in the host (tables, kernel walk, referee walk); A_X -2.3758929e-3; kernel = referee: true

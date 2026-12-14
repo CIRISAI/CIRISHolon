@@ -78,49 +78,51 @@
   (i32.store8 offset=50 (local.get $r) (local.get $flags))
   (i32.store offset=16 (global.get $HEADC) (i32.add (local.get $mc) (i32.const 1))))   ;; mark_count
 
-;; $cp_boxes(v, l, paint, tag, layer): a box over every site, in index order, where lane l of copy v
+;; $cp_boxes(v, l, paint, tag, layer, ext): a box over every site, in index order, where lane l of copy v
 ;; holds weight, for the sites of one layer: layer 0 the centre layer, 1 above it, 2 below it, 3 every
-;; site (SPEC_COPIES 7; referee `Copies::boxes`).
-(func $cp_boxes (param $v i32) (param $l i32) (param $paint i32) (param $tag i32) (param $layer i32)
-  (local $x i32) (local $y i32) (local $z i32) (local $s i32) (local $dz i32) (local $take i32)
-  (local $o f64) (local $gain f64) (local $bw f64) (local $rho f64)
+;; site (SPEC_COPIES 7; referee `Copies::boxes`). Only the sites within ext of the centre are visited:
+;; beyond it every real is plus zero, and a site with no bit set in the copy's vector holds no weight.
+(func $cp_boxes (param $v i32) (param $l i32) (param $paint i32) (param $tag i32) (param $layer i32) (param $ext i32)
+  (local $x i32) (local $y i32) (local $z i32) (local $zlo i32) (local $zhi i32) (local $lo i32) (local $hi i32)
+  (local $q i32) (local $o f64) (local $gain f64) (local $bw f64) (local $rho f64)
   (local.set $o (f64.div (f64.mul (f64.const 2.0) (f64.convert_i32_s (local.get $v))) (f64.const 3.0)))
   (local.set $gain (f64.load offset=0 (global.get $STYLE)))   ;; GAIN
   (local.set $bw (f64.load offset=8 (global.get $STYLE)))     ;; BOXW
+  (local.set $lo (i32.sub (global.get $C) (local.get $ext)))
+  (local.set $hi (i32.add (global.get $C) (local.get $ext)))
+  ;; the box's own sites only: a displacement of 19 is the site at -19, coordinate 0
+  (if (i32.lt_s (local.get $lo) (i32.const 0)) (then (local.set $lo (i32.const 0))))
+  (if (i32.gt_s (local.get $hi) (i32.const 37)) (then (local.set $hi (i32.const 37))))
+  (local.set $zlo (local.get $lo))
+  (local.set $zhi (local.get $hi))
+  (if (i32.eqz (local.get $layer)) (then (local.set $zlo (global.get $C)) (local.set $zhi (global.get $C))))
+  (if (i32.eq (local.get $layer) (i32.const 1)) (then (local.set $zlo (i32.add (global.get $C) (i32.const 1)))))
+  (if (i32.eq (local.get $layer) (i32.const 2)) (then (local.set $zhi (i32.sub (global.get $C) (i32.const 1)))))
+  (local.set $z (local.get $zlo))
   (block $zdone (loop $zagain
-    (br_if $zdone (i32.ge_s (local.get $z) (global.get $L)))
-    (local.set $dz (i32.sub (local.get $z) (global.get $C)))
-    (local.set $take
-      (if (result i32) (i32.eqz (local.get $layer))
-        (then (i32.eqz (local.get $dz)))
-        (else
-          (if (result i32) (i32.eq (local.get $layer) (i32.const 1))
-            (then (i32.gt_s (local.get $dz) (i32.const 0)))
-            (else
-              (if (result i32) (i32.eq (local.get $layer) (i32.const 2))
-                (then (i32.lt_s (local.get $dz) (i32.const 0)))
-                (else (i32.const 1))))))))
-    (local.set $y (i32.const 0))
+    (br_if $zdone (i32.gt_s (local.get $z) (local.get $zhi)))
+    (local.set $y (local.get $lo))
     (block $ydone (loop $yagain
-      (br_if $ydone (i32.ge_s (local.get $y) (global.get $L)))
-      (local.set $x (i32.const 0))
+      (br_if $ydone (i32.gt_s (local.get $y) (local.get $hi)))
+      (local.set $x (local.get $lo))
       (block $xdone (loop $xagain
-        (br_if $xdone (i32.ge_s (local.get $x) (global.get $L)))
-        (if (local.get $take)
+        (br_if $xdone (i32.gt_s (local.get $x) (local.get $hi)))
+        (local.set $q (i32.add (i32.add (global.get $CELLS)
+          (i32.shl (i32.add (local.get $x) (i32.mul (global.get $L) (i32.add (local.get $y) (i32.mul (global.get $L) (local.get $z))))) (i32.const 8)))
+          (i32.shl (local.get $v) (i32.const 4))))
+        (if (v128.any_true (v128.or (v128.or (v128.load offset=0 (local.get $q)) (v128.load offset=64 (local.get $q)))
+                                    (v128.or (v128.load offset=128 (local.get $q)) (v128.load offset=192 (local.get $q)))))
           (then
-            (local.set $rho (call $cp_rho
-              (i32.add (i32.add (global.get $CELLS) (i32.shl (local.get $s) (i32.const 8)))
-                (i32.add (i32.shl (local.get $v) (i32.const 4)) (i32.shl (local.get $l) (i32.const 3))))))
+            (local.set $rho (call $cp_rho (i32.add (local.get $q) (i32.shl (local.get $l) (i32.const 3)))))
             (if (f64.ne (local.get $rho) (f64.const 0.0))
               (then
                 (call $cp_put (i32.const 5)
                   (f64.add (f64.convert_i32_s (i32.sub (local.get $x) (global.get $C))) (local.get $o))
                   (f64.add (f64.convert_i32_s (i32.sub (local.get $y) (global.get $C))) (local.get $o))
-                  (f64.add (f64.convert_i32_s (local.get $dz)) (local.get $o))
+                  (f64.add (f64.convert_i32_s (i32.sub (local.get $z) (global.get $C))) (local.get $o))
                   (local.get $bw) (local.get $bw) (local.get $bw) (local.get $rho)
                   (local.get $paint) (call $cp_alpha (f64.mul (f64.sqrt (local.get $rho)) (local.get $gain)))
                   (local.get $tag) (i32.const 0))))))
-        (local.set $s (i32.add (local.get $s) (i32.const 1)))
         (local.set $x (i32.add (local.get $x) (i32.const 1)))
         (br $xagain)))
       (local.set $y (i32.add (local.get $y) (i32.const 1)))
@@ -134,20 +136,20 @@
 
 ;; $cp_marks_all() -> i32: the consolidator, then the list (SPEC_COPIES 7; referee `Copies::cp_marks`).
 (func $cp_marks_all (result i32)
-  (local $v i32) (local $o f64) (local $m i32)
-  (call $cp_consolidate)
+  (local $v i32) (local $o f64) (local $m i32) (local $ext i32)
+  (local.set $ext (call $cp_consolidate))
   (i32.store offset=16 (global.get $HEADC) (i32.const 0))   ;; mark_count
   (block $done (loop $again
     (br_if $done (i32.ge_s (local.get $v) (i32.const 3)))
     (local.set $m (i32.mul (local.get $v) (i32.const 5)))
     (call $cp_block (local.get $m))
-    (call $cp_boxes (local.get $v) (i32.const 0) (local.get $v) (i32.const 0) (i32.const 0))
+    (call $cp_boxes (local.get $v) (i32.const 0) (local.get $v) (i32.const 0) (i32.const 0) (local.get $ext))
     (call $cp_block (i32.add (local.get $m) (i32.const 1)))
-    (call $cp_boxes (local.get $v) (i32.const 0) (local.get $v) (i32.const 0) (i32.const 1))
+    (call $cp_boxes (local.get $v) (i32.const 0) (local.get $v) (i32.const 0) (i32.const 1) (local.get $ext))
     (call $cp_block (i32.add (local.get $m) (i32.const 2)))
-    (call $cp_boxes (local.get $v) (i32.const 0) (local.get $v) (i32.const 0) (i32.const 2))
+    (call $cp_boxes (local.get $v) (i32.const 0) (local.get $v) (i32.const 0) (i32.const 2) (local.get $ext))
     (call $cp_block (i32.add (local.get $m) (i32.const 3)))
-    (call $cp_boxes (local.get $v) (i32.const 1) (i32.const 3) (i32.const 4) (i32.const 3))
+    (call $cp_boxes (local.get $v) (i32.const 1) (i32.const 3) (i32.const 4) (i32.const 3) (local.get $ext))
     (call $cp_block (i32.add (local.get $m) (i32.const 4)))
     ;; the copy's holon: its middle, as wide as the root of its thing's spread on each axis
     (local.set $o (f64.div (f64.mul (f64.const 2.0) (f64.convert_i32_s (local.get $v))) (f64.const 3.0)))

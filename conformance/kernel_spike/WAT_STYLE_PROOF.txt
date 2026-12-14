@@ -1,0 +1,45 @@
+WAT_STYLE_PROOF: the two exemplar fragments were rewritten in comments and blank lines only; no byte of the kernel moved.
+date: 2026-12-13T15:41Z; source: wt-pa engine/kernel/src at a0a76a5f249052caa8f68617468f7b14b6af05cf (origin/main, clean)
+scratch: wt-spike engine/kernel/spike/doc/ (src = documented copy, src_orig = untouched copy, build.sh = wt-pa's build.sh, copied unchanged)
+
+$ cmp build.sh /home/emoore/CIRISHolon/.claude/wt-pa/engine/kernel/build.sh && echo build.sh identical
+build.sh identical
+
+$ diff -rq src_orig /home/emoore/CIRISHolon/.claude/wt-pa/engine/kernel/src && echo src_orig identical to wt-pa
+src_orig identical to wt-pa
+
+$ diff -rq src_orig src    # only the two exemplars differ
+Files src_orig/10_walk.wat and src/10_walk.wat differ
+Files src_orig/a0_read1r.wat and src/a0_read1r.wat differ
+
+1. Build both, through the scheduler:
+$ ~/.local/bin/grace-sched run --owner holon --kind wat-style-build --peak 1 --priority low --wait 86400 --timeout 600 -- nice -n 19 bash -c './build.sh src_orig out/orig.wasm && ./build.sh src out/doc.wasm'
+size_bytes=134712
+imports=0
+size_bytes=134712
+imports=0
+
+$ sha256sum out/orig.wasm out/doc.wasm
+519ce282d92284b09029eef66242a64e589989935d1da9c06c450eaebd432d3d  out/orig.wasm
+519ce282d92284b09029eef66242a64e589989935d1da9c06c450eaebd432d3d  out/doc.wasm
+
+$ cmp out/orig.wasm out/doc.wasm && echo kernel.wasm byte-identical
+kernel.wasm byte-identical
+
+2. Strip every comment and blank line (strip.mjs) and diff, fragment by fragment:
+$ diff <(node strip.mjs src_orig/10_walk.wat) <(node strip.mjs src/10_walk.wat) && echo 10_walk.wat: no difference
+10_walk.wat: no difference
+   lines before/after: 160 / 262; comment lines before/after: 18 / 120
+$ diff <(node strip.mjs src_orig/a0_read1r.wat) <(node strip.mjs src/a0_read1r.wat) && echo a0_read1r.wat: no difference
+a0_read1r.wat: no difference
+   lines before/after: 350 / 491; comment lines before/after: 26 / 167
+
+3. Stronger: with comments stripped, every code line is the same line in the same order (no token moved):
+$ node strip.mjs src_orig/10_walk.wat | sha256sum; node strip.mjs src/10_walk.wat | sha256sum
+46a6a7fd3934f9b26c46b02a27ef426800b07005e45710107631a8774f7316fe  -
+46a6a7fd3934f9b26c46b02a27ef426800b07005e45710107631a8774f7316fe  -
+$ node strip.mjs src_orig/a0_read1r.wat | sha256sum; node strip.mjs src/a0_read1r.wat | sha256sum
+c70afb527dfedaa52cee55a4c181f42d7c8db7030fbc987c536fee637d1e00b3  -
+c70afb527dfedaa52cee55a4c181f42d7c8db7030fbc987c536fee637d1e00b3  -
+
+Note. The committed wt-pa engine/kernel/kernel.wasm is not a build of today's src/ (sha256 3694277fa89d53b6a604e3112d09e199d33528dc69ccd773553984ebcc0cc745); it is the pinned build that predates d0_hand1's stage A2 (SPIKE_FINAL_KERNEL.md section 2). The comparison above is build against build from the same script.

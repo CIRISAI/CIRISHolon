@@ -447,7 +447,7 @@ impl Scene for Walk {
                     let mut frame = Instance::new(Kind::Quad, [x0 + 0.5 * w, y0 + 12.0 * d, 0.0], [w + 6.0 * d, 30.0 * d, 0.0]).colour([237, 233, 223, 60]);
                     frame.aux[0] = 7.0 * d;
                     marks.insert(0, frame);
-                    extra.push(crate::Label { text: format!("a third, a third, a third: {:.4} in all", s[0] + s[1] + s[2]), x: x0, y: y0 + 32.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 235] });
+                    extra.push(crate::Label { at: None, text: format!("a third, a third, a third: {:.4} in all", s[0] + s[1] + s[2]), x: x0, y: y0 + 32.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 235] });
                 }
                 if b >= 3 {
                     put([m, self.lanes_y(0), hz], "the charged pieces: a third", -18.0, CLASS[0]);
@@ -464,7 +464,7 @@ impl Scene for Walk {
                         let mut q = Instance::new(Kind::Quad, [x0 + 0.5 * len, y + 9.0 * d, 0.0], [len, 18.0 * d, 0.0]).colour([c[0], c[1], c[2], 220]);
                         q.aux[0] = 4.0 * d;
                         marks.push(q);
-                        extra.push(crate::Label { text, x: x0, y: y + 20.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
+                        extra.push(crate::Label { at: None, text, x: x0, y: y + 20.0 * d, align: -1, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
                     }
                 }
             }

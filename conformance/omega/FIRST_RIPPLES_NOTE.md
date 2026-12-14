@@ -55,6 +55,12 @@ pivot's tier is `j* = ln K1 / ln 3 = 56.809`. The pivot `0.05` per Mpc is where 
   witness: window_tilt
   witness: window_ns
   witness: no_skew
+- **The closed group.** Three alike members at a third of a turn each, carried through the beat together and read
+  once, keep the read's axis; a lone member keeps `-1/2` of it. Hypotheses: a unit read axis off `z`; constructed:
+  the group as `ClosedGroup` builds it.
+  witness: thirds_group_kept
+  witness: group_record_every_beat
+  witness: group_gives_whole
 
 ## The derivation, in plain steps
 
@@ -84,6 +90,15 @@ RIPPLES-2); the position contracts by `3` per tier; the frame's spin channel wit
 the conditioned reads contract at least as fast, by data processing. So the variance of their sum grows as `j`
 (`chain_variance`), and the tilt is `-1 / ln(1/k)` (`tilt_chain`): `n_s = 0.9840`. The whole on the ladder makes the
 `j` shifts one record's and doubles the tilt.
+
+**The closed group gives the whole** (`lean/CIRISHolon/RipplesGroup.lean`). The spine's object is the closed group of
+three colours read together, never the lone word. A lone member's beat turns its flavour vector by a third of a turn
+and reads it; along the read's axis it keeps `cos (2 pi / 3) = -1/2` of it (`lone_axis_third`), the lone walker's
+`-1/2` a frame. The group's beat turns by the three thirds' sum, a whole turn, and leaves the read's axis alone
+(`ClosedGroup.thirds_group_kept`), beat after beat (`group_record_every_beat`): eigenvalue one on the record
+(`group_axis_one`). So every scale reads one record, every pair of the `j` scales covaries by the whole, the block's
+shift is `wholeOnLadder j u` and its variance `j^2 u^2 q` (`one_record_shift`, `one_record_variance`), and the tilt is
+`-2 / ln(1/k)` (`group_gives_whole`). The lone walker gives CHAIN; the closed group gives the whole on the ladder.
 
 ## Ruled
 
@@ -127,10 +142,9 @@ ladder of amplitude `A_s` sources, of order `A_s^2`).
 
 - **The size (campaign 117).** At `q = 1/4`, `M u^2 = A_s ln 3 / (q j*^2) = 2.858e-12`: the count `M` of reads per
   pivot block and the shift `u` each makes at each scale, from the whole and the record's counts.
-- **Three runs opened.** (a) The ladder's bispectrum and trispectrum on RIPPLES-2 line L's carrier (`L = 243`,
+- **Two runs opened.** (a) The ladder's bispectrum and trispectrum on RIPPLES-2 line L's carrier (`L = 243`,
   `729`), shape-resolved against Planck's local, equilateral and orthogonal templates, with the sign of `u` staked.
-  (b) The whole on the ladder read on the walk, a closed group in each block, variance against tier. (c) `M` reads per
-  block, as an amendment to P-GRID or a new line. RIPPLES-2 stays frozen and reads `p_j` as staked.
+  (b) `M` reads per block, as an amendment to P-GRID or a new line. RIPPLES-2 stays frozen and reads `p_j` as staked.
 
 ## Credits
 

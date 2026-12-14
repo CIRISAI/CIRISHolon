@@ -157,7 +157,10 @@ memory from scale to scale, and both contract:
 The outcomes are conditioned reads, not the traced-out evolution; conditioning on an earlier read and then forgetting
 it is a channel, and by data processing no read's dependence on an earlier scale exceeds the channel's contraction. So
 `cov(o_i, o_j)` falls at least as `2^-(j - i)`, the variance of the region's count of outcomes grows as
-`V_j = j q (1 + 2c) + O(1)`, and `p = 1`. The whole on the ladder is what makes the `j` shifts one record's.
+`V_j = j q (1 + 2c) + O(1)`, and `p = 1`. The whole on the ladder is what makes the `j` shifts one record's, and the closed group gives it: the spine's object
+is the closed group of three colours, whose beat turns by a whole turn and keeps its record with eigenvalue one
+(`ClosedGroup.thirds_group_kept`; `RipplesGroup.group_record_every_beat`), where a lone member keeps
+`cos (2 pi / 3) = -1/2` (`RipplesGroup.lone_axis_third`), the lone walker's `-1/2` a frame.
 
 **Credits.** The match in form is Mukhanov and Chibisov's spectrum of the `R^2` model, `Delta^2` growing as the square
 of the logarithm (JETP Lett. 33, 532 (1981)), a CONVERGENT FINDING; Starobinsky's `R^2` model (Phys. Lett. B 91, 99
@@ -212,9 +215,10 @@ line I's zero uses.
 | the one-point cumulants | arithmetic: `S_3 = 0` under the whole, `S_4 = -2.2e7` | 2c |
 | `p_infinity`, the flat ladder's fall, the ripple | runs already staked: RIPPLES-2 line L and RIPPLES-3 on lanes D and D-W | the reads log |
 
-Three runs are opened, each named once in the note's "Owes": the ladder's bispectrum and trispectrum on line L's
-carrier, shape-resolved, with the sign of `u` staked; the whole on the ladder on the walk itself, a closed group in
-each block; `M` reads per block, as an amendment to P-GRID or a new line. RIPPLES-2 stays frozen and reads `p_j` as
+Two runs are opened, each named once in the note's "Owes": the ladder's bispectrum and trispectrum on line L's
+carrier, shape-resolved, with the sign of `u` staked; `M` reads per block, as an amendment to P-GRID or a new line.
+The whole on the ladder on the walk itself is proved for the closed group: its beat keeps its record with eigenvalue
+one, where a lone member keeps `-1/2` (`lean/CIRISHolon/RipplesGroup.lean`). RIPPLES-2 stays frozen and reads `p_j` as
 staked.
 
 ## 4. The verdict

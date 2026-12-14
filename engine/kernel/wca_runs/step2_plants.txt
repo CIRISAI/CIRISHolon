@@ -1,0 +1,15 @@
+WA-P1: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section axes differs at char 100: kernel …c000000000000","carrier":0,"mask":1,"rows":[{"beat":1,"state":{"flav_digest":"0x8ee842204f6ca05f","rent_digest":"0x79c50264d8f411dd","f":[["… pins …c000000000000","carr
+WA-P2: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section axes differs at char 100: kernel …c000000000000","carrier":0,"mask":1,"rows":[{"beat":1,"state":{"flav_digest":"0x7bc150cc160806eb","rent_digest":"0x73f613384188b192","f":[["… pins …c000000000000","carr
+WA-P4: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section axes differs at char 101: kernel …000000000000","carrier":0,"mask":1,"rows":[{"beat":1,"state":{"flav_digest":"0x36b721771d91b685","rent_digest":"0x65c7337512d7a205","f":[["0… pins …000000000000","carri
+WA-P7: named WA3; RED (caught); red gates: WA3
+    WA3: FAIL the frozen gatewc.mjs on the amended kernel: {"WCG1":false,"WCG3":false,"WCG4":true,"WCG5":false,"WCG6":true} WCG1: FAIL beat c=0 m=1 b=1 return: got 0x0000000000000000 want 0x3ff8597c1e290bc1  17083 comparison
+WA-P14a: named WA6; NOT CAUGHT; red gates: none; gate did not finish: RISHolon/.claude/wt-wc/engine/kernel/gatewca.mjs:348:19     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)  Node.js v20.20.2 
+WA-P14b: named WA6; RED (caught); red gates: WA6
+    WA6: FAIL memory.grow 1  imports 0, memory.grow 1, pages before 509 after 509, declared 509 509 (the earlier tiers: regimewca.sh)
+WC amendment 1 kernel plants: 5 of 6 caught
+WA-P14a: named WA6; RED (caught); red gates: WA6
+    WA6: FAIL imports 1  imports 1, memory.grow 0, pages before 509 after 509, declared 509 509 (the earlier tiers: regimewca.sh)
+WC amendment 1 kernel plants: 1 of 1 caught

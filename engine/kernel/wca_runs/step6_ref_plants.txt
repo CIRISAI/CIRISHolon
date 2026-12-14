@@ -1,0 +1,25 @@
+WA-P1: named WA2i; RED (caught); red: WA2i,WA2ii,WA2iii,WA2iv,WA2k
+    WA2i: FAIL  173376 FLAV entries against Held bit for bit at 7 axes; worst group rho 7.27e1 relative (bar 1e-12); group rent 2.23e1 relative (reported); d 7 kind 1 Small { l: 2, half: false } mask 1 state 0 f[0]: 9.92546151641322e-1 vs Held 1.2186934340514748e-1
+    WA2k: FAIL  kernel mode against platform mode, worst FLAV entry 9.98e-1 after 4,000 beats (bar 1e-13)
+    WA2ii: FAIL  1430752 state-beats of carrier 3 against CORNERS, AXIS32, HALF16 in every FLAV and RENT bit (held and moving); g rows equal gvec(k) (by construction): true; k digests NODES45 6d54cf5fa07b8840, HELD108 ea8a5f9d85abe8a1; corners flags 0 mask 1 beat 1 state 0: [0.7986355100472928, 0.0, 0.6018150231520483] vs [0.6018150231520483, 0.0, 0.7986355100472928]
+    WA2iii: FAIL  HELD108 at s = 1.0, 0.7, 1.3, axes [22.0, 67.0]: 10368 reads against p_modes (s = 1) and p_modes_scaled (held_charge.rs blob b9c79533395c79523db74abf110086054e499365, bound b9c79533395c79523db74abf110086054e499365) bit for bit; s 1 d 22 mode 0 place 0: 2.6626027836683674e-1 vs p_modes(_scaled) 6.717267548573715e-1
+    WA2iv: FAIL  NODES45 columns against beat_matrix, worst entry 9.717e-3 (87519496513428.00 u) over 7 axes x 2 widths x 45 states (bar 1e-14)
+WA-P4: named WA2i; RED (caught); red: WA2i,WA2ii,WA2iii,WA2iv,WA2k
+    WA2i: FAIL  173376 FLAV entries against Held bit for bit at 7 axes; worst group rho 9.18e-1 relative (bar 1e-12); group rent 6.05e0 relative (reported); d 7 kind 1 Small { l: 2, half: false } mask 1 state 0 f[0]: 6.22304157394283e-2 vs Held 1.2186934340514748e-1
+    WA2k: FAIL  kernel mode against platform mode, worst FLAV entry 7.35e-1 after 4,000 beats (bar 1e-13)
+    WA2ii: FAIL  1430752 state-beats of carrier 3 against CORNERS, AXIS32, HALF16 in every FLAV and RENT bit (held and moving); g rows equal gvec(k) (by construction): true; k digests NODES45 6d54cf5fa07b8840, HELD108 ea8a5f9d85abe8a1; corners flags 0 mask 1 beat 1 state 0: [0.5990012921713931, 0.0, 0.7949015629199815] vs [0.6018150231520483, 0.0, 0.7986355100472928]
+    WA2iii: FAIL  HELD108 at s = 1.0, 0.7, 1.3, axes [22.0, 67.0]: 10368 reads against p_modes (s = 1) and p_modes_scaled (held_charge.rs blob b9c79533395c79523db74abf110086054e499365, bound b9c79533395c79523db74abf110086054e499365) bit for bit; s 1 d 22 mode 0 place 0: 1.7821296793516989e-1 vs p_modes(_scaled) 6.717267548573715e-1
+    WA2iv: FAIL  NODES45 columns against beat_matrix, worst entry 4.774e-3 (43000918355563.60 u) over 7 axes x 2 widths x 45 states (bar 1e-14)
+WA-P5: named WA2ii; RED (caught); red: WA2ii,WA2iii,WA2iv
+    WA2i: PASS  173376 FLAV entries against Held bit for bit at 7 axes; worst group rho 4.40e-15 relative (bar 1e-12); group rent 2.86e-11 relative (reported)
+    WA2k: PASS  kernel mode against platform mode, worst FLAV entry 7.22e-16 after 4,000 beats (bar 1e-13)
+    WA2ii: FAIL  1430752 state-beats of carrier 3 against CORNERS, AXIS32, HALF16 in every FLAV and RENT bit (held and moving); g rows equal gvec(k) (by construction): true; k digests NODES45 6d54cf5fa07b8840, HELD108 ea8a5f9d85abe8a1; corners flags 0 mask 1 beat 1 state 0: [0.5899387525632553, 0.11836656603291139, 0.7986355100472928] vs [0.6018150231520483, 0.0, 0.7986355100472928]
+    WA2iii: FAIL  HELD108 at s = 1.0, 0.7, 1.3, axes [22.0, 67.0]: 10368 reads against p_modes (s = 1) and p_modes_scaled (held_charge.rs blob b9c79533395c79523db74abf110086054e499365, bound b9c79533395c79523db74abf110086054e499365) bit for bit; s 1 d 22 mode 0 place 0: 6.403822227626377e-1 vs p_modes(_scaled) 6.717267548573715e-1
+    WA2iv: FAIL  NODES45 columns against beat_matrix, worst entry 2.377e-1 (2140977770667182.50 u) over 7 axes x 2 widths x 45 states (bar 1e-14)
+WA-P6: named WA2iii; RED (caught); red: WA2iii
+    WA2i: PASS  173376 FLAV entries against Held bit for bit at 7 axes; worst group rho 4.40e-15 relative (bar 1e-12); group rent 2.86e-11 relative (reported)
+    WA2k: PASS  kernel mode against platform mode, worst FLAV entry 7.22e-16 after 4,000 beats (bar 1e-13)
+    WA2ii: PASS  1430752 state-beats of carrier 3 against CORNERS, AXIS32, HALF16 in every FLAV and RENT bit (held and moving); g rows equal gvec(k) (by construction): true; k digests NODES45 6d54cf5fa07b8840, HELD108 ea8a5f9d85abe8a1
+    WA2iii: FAIL  HELD108 at s = 1.0, 0.7, 1.3, axes [22.0, 67.0]: 10368 reads against p_modes (s = 1) and p_modes_scaled (held_charge.rs blob b9c79533395c79523db74abf110086054e499365, bound b9c79533395c79523db74abf110086054e499365) bit for bit; s 0.7 d 22 mode 0 place 0: 6.385574823673488e-1 vs p_modes(_scaled) 7.415340846173114e-1
+    WA2iv: PASS  NODES45 columns against beat_matrix, worst entry 1.110e-15 (10.00 u) over 7 axes x 2 widths x 45 states (bar 1e-14)
+WC amendment 1 referee plants: 4 of 4 caught

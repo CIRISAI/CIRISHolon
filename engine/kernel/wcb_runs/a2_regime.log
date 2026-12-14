@@ -1,0 +1,28 @@
+grace-sched: 004435-fb09a4 queued: holon:WC-A2 regime, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 004435-fb09a4 waits: 4 jobs running, the most this box runs at once
+grace-sched: 004435-fb09a4 running (cap 5.5 GB, KSM merge on): nice -n 19 ./regimewca.sh
+== the earlier tiers' gates on the joined kernel (recorded: S0 9/9, S1 9/9, S2 8/8, S1P 6 of 7 with Q5 red, S3 7/7, S4 8/8, S1R 6/6, L1 PASS)
+S0: as recorded (9/9)
+S1: as recorded (J1 PASS J2 PASS J3 PASS J4 PASS J5 PASS J6 PASS J7 PASS )
+S1-Y: as recorded (Y1 PASS Y2 PASS )
+S2: as recorded (G1 PASS G2 PASS G3 PASS G4 PASS G5 PASS G6 PASS G7 PASS G8 PASS )
+S1P: as recorded (Q1 PASS Q2 PASS Q3 PASS Q4 PASS Q5 FAIL Q6 PASS Q7 PASS )
+S3: as recorded (N1 PASS N2 PASS N3 PASS N4 PASS N5 PASS N6 PASS N7 PASS )
+S4: as recorded (A1 PASS A2 PASS A3 PASS A4 PASS A5 PASS A6 PASS A7 PASS A8 PASS )
+S1R: as recorded (6 of 6)
+L1: as recorded (PASS)
+== every earlier pin regenerated (the referee writes into kernel/; git compares the bytes)
+pin: rc 0
+pin2: rc 0
+pin3: rc 0
+pin3n: rc 0
+pin3p: rc 0
+pin4: rc 0
+pin1r: rc 0
+pinl1: rc 0
+pinwc: rc 0
+every pins*.json and every generated table byte-identical (git status clean)
+== the recorded digests: each pins*.sha256 line but kernel.wasm
+c1_table_wc.wat 65fc32f2... (bound 65fc32f2...)
+regimewca: PASS
+grace-sched: 004435-fb09a4 done: rc 0, 48 s, need 0.03 GB (memory.peak 0.04, estimate 4)

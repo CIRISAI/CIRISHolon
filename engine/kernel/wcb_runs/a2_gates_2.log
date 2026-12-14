@@ -1,0 +1,30 @@
+WB0: skipped
+WB1: PASS  sections equal to pinswcb.json: matrices (15966 chars), held_k1 (366252 chars), held_k0 (366252 chars), moving_k1 (69220 chars), moving_k0 (69220 chars), columns_k1 (122249 chars), columns_k0 (122249 chars), origin (7529 chars), after_init (3090 chars), refuse (532 chars); the whole file byte for byte (14.5 s)
+WB2host: PASS  12 moving runs, 3072 beats: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I
+WB5: PASS  imports 0, memory.grow 0, pages before 509 after 509, declared 509 509 (the earlier tiers: regimewca.sh)
+WC amendment 2 kernel (bmats plant 0): 3 of 3 gates green
+bmats plant 0; referee plant 0
+WB2a: PASS  3142 matrices of bmats_a2.json equal bloch(n, e) in every bit (by construction)
+WB2host: PASS  the file's moving lists: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I, 3 x 2 x 256 beats
+WB2b: PASS  NODES45 state 0, one kind 1 beat on e_j: column j of B in every bit, 14 points, referee and kernel (by construction)
+WB3held: PASS  7 axes x HALF16, CORNERS x {0}, {0, 5, 10}: every FLAV entry within sqrt 3 E'_r (min(N_on, 1/a) + N_off), E'_r = 32 u r + (6 r + 10) u; worst at 0.0238 of its bar
+WB3moving: PASS  (22, 1.0), (67, 1.0), (37, 1.3): every FLAV entry within sqrt 3 x 44 u x N at beats 1, 2, 10, 100, 256; worst at 0.0262 of its bar
+WB3columns: PASS  NODES45, 7 axes x 2 widths, one beat from e_j: worst entry 2.220e-16 = 2.00 u (bar sqrt 3 x 38 u = 7.307e-15)
+WA4iii_k0: PASS  K at most 1.027e-16 = 0.93 u, |Gamma| at most 8.898e-17 (bars 6 u = 6.661e-16); FLAV after 1,000 beats within 0.000e0 of n (bar 1e-14); Gamma at its bracket's end at 7 of 14
+WA4iii_k1: PASS  K at most 3.095e-16 = 2.79 u, |Gamma| at most 3.095e-16 (bars 129 u = 1.432e-14); Gamma at its bracket's end at 0 of 14
+    7deg h3/512: kind 0 K 0.80 u Gamma 8.898e-17; kind 1 K 2.79 u Gamma 3.095e-16
+    7deg h5/512: kind 0 K 0.84 u Gamma 1.556e-60; kind 1 K 1.17 u Gamma 1.295e-16
+    22deg h3/512: kind 0 K 0.36 u Gamma 1.556e-60; kind 1 K 1.51 u Gamma 1.673e-16
+    22deg h5/512: kind 0 K 0.10 u Gamma 1.075e-17; kind 1 K 1.90 u Gamma 2.105e-16
+    37deg h3/512: kind 0 K 0.36 u Gamma 4.044e-17; kind 1 K 2.01 u Gamma 2.233e-16
+    37deg h5/512: kind 0 K 0.52 u Gamma 5.828e-17; kind 1 K 1.95 u Gamma 2.166e-16
+    52deg h3/512: kind 0 K 0.17 u Gamma 1.556e-60; kind 1 K 2.01 u Gamma 2.227e-16
+    52deg h5/512: kind 0 K 0.13 u Gamma 1.429e-17; kind 1 K 1.98 u Gamma 2.195e-16
+    67deg h3/512: kind 0 K 0.93 u Gamma 1.556e-60; kind 1 K 2.53 u Gamma 2.813e-16
+    67deg h5/512: kind 0 K 0.60 u Gamma 1.556e-60; kind 1 K 1.48 u Gamma 1.644e-16
+    83deg h3/512: kind 0 K 0.80 u Gamma 8.898e-17; kind 1 K 2.79 u Gamma 3.095e-16
+    83deg h5/512: kind 0 K 0.84 u Gamma 1.556e-60; kind 1 K 1.17 u Gamma 1.295e-16
+    89.5deg h3/512: kind 0 K 0.32 u Gamma 1.556e-60; kind 1 K 1.68 u Gamma 1.870e-16
+    89.5deg h5/512: kind 0 K 0.33 u Gamma 3.614e-17; kind 1 K 2.33 u Gamma 2.582e-16
+WCG4k1: PASS  140 CORNERS states pinned in kind 1 (held): the 8 pairs (2c, 2c + 1) equal in every FLAV bit, 0 pairs differ (by construction: both sectors read BM0)
+{"WA4iii_k0":true,"WA4iii_k1":true,"WB2a":true,"WB2b":true,"WB2host":true,"WB3columns":true,"WB3held":true,"WB3moving":true,"WCG4k1":true}

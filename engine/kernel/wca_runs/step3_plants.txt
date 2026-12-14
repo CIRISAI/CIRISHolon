@@ -1,0 +1,11 @@
+WA-P5: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section nodes differs at char 77: kernel …,"nodes":[{"d":"0x401c000000000000","h":"0x3f78000000000000","cols":[["0x3fefb75ebe38a5a6","0x3fb41e1932587133","0x3f4728168dbd2c00","0xb… pins …,"nodes":[{"d":"0x401c0
+WA-P10: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section nodes differs at char 268: kernel …000000","0x3f4728168dbd2c00","0x0000000000000000","0x3fefff4a07d3daee"],["0x3fefd0d9e632e30c","0x0000000000000000","0x3f4728168dbd2c00","0x0… pins …000000","0x3f472816
+WA-P9: named WA4iv; RED (caught); red gates: WA4iv,WA4rec,WA1
+    pinwc a1: plant 9: k digests DIFFER, as planted | WA4iv: FAIL  N3 ratio at least 2223.5 (bar 700); N4 in [32.7846, 33.3658] (bar [15, 17]); N5 spread at most 6.945e-4 (bar 2.1e-3) | WA4rec: FAIL  22 printed values reproduced in platform mode at the record's point (6 nodes at G = 3.5), worst at 454276.833 of half a unit; Gamma dir 0 q 0.1: 4.3640802214160784e-5 against printed 2.10438e-5
+WA-P12: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section axis_clears differs at char 392: kernel …0000","0x0000000000000000","0x0000000000000000"],"after_load":{"flav_digest":"0x7052c8a902816051","rent_digest":"0x8421ae126c7ced25","f":[["… pins …0000","0x0000
+WA-P13: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section axis_clears differs at char 1926: kernel …"0x3ff0000000000000","rent_all":"0x0000000000000000"},"moving":{"rho_digest":"0x8ce26472dd146cf7","rho_first":["0x3fc3adacfce2417a","0x3fc3a… pins …"0x3ff000000
+WC amendment 1 kernel plants: 5 of 5 caught

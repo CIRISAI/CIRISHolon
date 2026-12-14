@@ -1,0 +1,5 @@
+planted PTX: 7 wc_gtab references, axis from the constant: 7c14ed33123fcffd against a1b08bba47093564
+GPU_RUN start at 75 C
+WA5: FAIL (lane pins 1156876 bytes against kernel/pinswca.json 1156876 bytes; equal byte for byte: false; first difference at byte 217: lane …er":0,"mask":1,"rows":[{"beat":1,"state":{"flav_digest":"0x30a8a1af41e72bb9","rent_digest":"0x0cd8eec5306d3a8d","f":[["0… pins …er":0,"mask":1,"rows":[{"beat":1,"state":{"flav_digest":"0x3adee3f09d350dd3","rent_digest":"0xbbed7131706ebef5","f":[["0…)
+GPU_RUN rc 1, max temperature 79 C
+WA-P8: named WA5; RED (caught)

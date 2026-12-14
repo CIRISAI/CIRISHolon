@@ -60,6 +60,15 @@ pub mod walkw_scripts;
 // S1X amendment 7 (lanes C and D, RIPPLES-1 and RIPPLES-2): the two modes of the referee in holon-unify.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod walkc;
+// WC (kernel/SPEC_WC.md) uses L1's sincos and S4's exp in kernel mode, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins_a1;
+pub mod words_pins_a2;
+pub mod words_pins_a3;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

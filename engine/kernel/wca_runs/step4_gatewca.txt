@@ -1,0 +1,5 @@
+WA1: PASS  sections equal to pinswca.json: axes (366249 chars), b8 (3108 chars), nodes (178636 chars), held (4905 chars), moving_scaled (38044 chars), axis_clears (2666 chars), imitation (560867 chars), over (1765 chars), refuse (518 chars); the whole file byte for byte (5.0 s)
+WA3: PASS  frozen gatewc.mjs unedited: {"WCG1":true,"WCG3":true,"WCG4":true,"WCG5":true,"WCG6":true}; with wc_axis(N0, N2) and wc_wscale(1.0) inserted after 123 wc_init calls: {"WCG1":true,"WCG3":true,"WCG4":true,"WCG5":true,"WCG6":true}; WCG3: PASS  rho_ss 0.1137048929493 rent/rho_ss 0.078734306 H1 1.39e-17 H2 5.72e-17 H3 1.10e-12 H4 1.39e-17 half 41 tenth 153 hundredth 340 (1.3 s)
+WA6: PASS  imports 0, memory.grow 0, pages before 509 after 509, declared 509 509 (the earlier tiers: regimewca.sh)
+WA7 (reported): kernel 47.6 us per beat (HALF16, mask {0}, axis 37 deg, single thread); WCG8's frozen figure 42 to 49 us
+WC amendment 1 kernel: 3 of 3 gates green

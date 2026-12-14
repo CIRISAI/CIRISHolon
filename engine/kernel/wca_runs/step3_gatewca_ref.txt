@@ -1,0 +1,14 @@
+PINS: PASS  8 of 8 routines text-identical to one_read1.rs; source blob f4c686fcafed1fe13ac4c71fc6e00ed2a9083bf5 (bound f4c686fcafed1fe13ac4c71fc6e00ed2a9083bf5)
+rows: ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39 | rustc 1.95.0 (59807616e 2026-04-14)
+WA3a: PASS  d = 60.0: (0x3febb67ae8584caa, 0x3fe0000000000001); chi_axis() (0x3febb67ae8584caa, 0x3fe0000000000001); angle 0x3ff0c152382d7365 (by construction)
+WA2i: PASS  173376 FLAV entries against Held bit for bit at 7 axes; worst group rho 4.40e-15 relative (bar 1e-12); group rent 2.86e-11 relative (reported)
+WA2k: PASS  kernel mode against platform mode, worst FLAV entry 7.22e-16 after 4,000 beats (bar 1e-13)
+WA2ii: PASS  1430752 state-beats of carrier 3 against CORNERS, AXIS32, HALF16 in every FLAV and RENT bit (held and moving); g rows equal gvec(k) (by construction): true; k digests NODES45 6d54cf5fa07b8840, HELD108 ea8a5f9d85abe8a1
+WA2iii: PASS  HELD108 at s = 1.0, axes [22.0, 67.0]: 2 x 1,728 reads against p_modes bit for bit; at s = 0.7, 1.3: not yet bound (p_modes_scaled)
+WA2iv: PASS  NODES45 columns against beat_matrix, worst entry 1.110e-15 (10.00 u) over 7 axes x 2 widths x 45 states (bar 1e-14)
+WA4i: PASS  origin g all 0.0: true; smallest G of states 1..35 3.499999999999999 at 6 states; every other above 3.5 + 1e-9: true (by construction)
+WA4ii: PASS  states 1..44, kernel rate against walk_delta: worst 2.264e-16 = 2.04 u (bar 8 u)
+WA4iii: PASS  origin rate at most 8.898e-17 (bar 1e-15); its FLAV after 1,000 beats within 0.000e0 of n (bar 1e-14)
+WA4iv: PASS  N3 ratio at least 2223.5 (bar 700); N4 in [15.8983, 16.0376] (bar [15, 17]); N5 spread at most 6.945e-4 (bar 2.1e-3)
+WA4rec: PASS  22 printed values reproduced in platform mode at the record's point (6 nodes at G = 3.5), worst at 0.986 of half a unit
+{"PINS":true,"WA2i":true,"WA2ii":true,"WA2iii":true,"WA2iv":true,"WA2k":true,"WA3a":true,"WA4i":true,"WA4ii":true,"WA4iii":true,"WA4iv":true,"WA4rec":true}

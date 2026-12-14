@@ -1,0 +1,6 @@
+GPU_RUN start at 75 C
+wcgpu: kernel.wasm 539bbb3a0b38d6cd1d6ef6aa1ef57037650cfafc0d37506a22ab0c4185bd480d  lane 1a04c25e5b8bbe917b405b03c8806e556197948bcb2f4ecca09a33cf4c704b50  ptx a1b08bba47093564c991b02b5edb65179e6dfd6d3ddbcd4b072c771609cc4d0a
+WCG7: PASS (lane pins 376577 bytes against kernel/pinswc.json 376577 bytes; equal byte for byte: true)
+wcgpu: kernel.wasm 539bbb3a0b38d6cd1d6ef6aa1ef57037650cfafc0d37506a22ab0c4185bd480d  lane 1a04c25e5b8bbe917b405b03c8806e556197948bcb2f4ecca09a33cf4c704b50  ptx a1b08bba47093564c991b02b5edb65179e6dfd6d3ddbcd4b072c771609cc4d0a
+WA5: PASS (lane pins 1156876 bytes against kernel/pinswca.json 1156876 bytes; equal byte for byte: true)
+GPU_RUN rc 0, max temperature 79 C

@@ -42,6 +42,8 @@ q8-mps = { path = "../q8-mps" }
 # ARRAY-DRIVE-1: NVML is dlopen'd by hand (cudarc has no NVML binding); run records are JSON.
 libloading = "0.8"
 serde_json = "1"
+# the WC lane (kernel/SPEC_WC.md section 7) reads the kernel's tables and runs the pin scripts of words_pins
+holon-kernel-ref = { path = "../holon-kernel-ref" }
 
 # dynamic-loading: libcuda.so is dlopen'd at RUN time, so a build needs no CUDA
 # stub libraries and no toolkit — only running does. cuda-13000 matches the
@@ -61,6 +63,10 @@ debug = true
 [[bin]]
 name = "array-drive1"
 path = "src/bin/array-drive1.rs"
+
+[[bin]]
+name = "wcgpu"
+path = "src/bin/wcgpu.rs"
 
 [[bin]]
 name = "gpu-bench"

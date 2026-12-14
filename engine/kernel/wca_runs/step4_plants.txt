@@ -1,0 +1,7 @@
+WA-P3: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section refuse differs at char 43: kernel …,"refuse":{"returns":["0","0","0","0","0","1","0","0","0","0","1","0","0","0","0","0","0","1","1","1","… pins …,"refuse":{"returns":["0","0","0","0","0","0","0","0","0
+WA-P6: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section held differs at char 900: kernel …b"}},{"d":"0x4036000000000000","s":"0x3fe6666666666666","read":{"rho_digest":"0xfa66020ba735bf4e","rho_first":["0x3fe46f1019ec4894","0x3fe46… pins …b"}},{"d":"0x4036000
+WA-P11: named WA1; RED (caught); red gates: WA1
+    WA1: FAIL section moving_scaled differs at char 2015: kernel …eea57a0563fd"]}},{"beat":2,"ret":"0x0000000000000000","state":{"flav_digest":"0x11b942f386445f01","rent_digest":"0x8421ae126c7ced25","f":[["… pins …eea57a0563
+WC amendment 1 kernel plants: 3 of 3 caught

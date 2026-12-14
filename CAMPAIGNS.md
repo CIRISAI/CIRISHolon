@@ -837,6 +837,12 @@ The sources are opened in
   (`node_no_log_4x4`). So the no-logarithm chain closes at each gapped node of the full carrier. Left: light's
   response on `W` written in Lean as that zone sum. HAND-6's numeric gate on the gap stays, as a cross-check of the
   node hypothesis (`Q(k_n) = s` real), which HAND-5's G-W0 reads at all 36 nodes.
+  CARRIER-SPECTRUM (`lean/CIRISHolon/CarrierSpectrum.lean`, 50 theorems): the carrier's spectrum in closed form,
+  `W = (cos Phi) 1 - i A` with `A^2` a scalar (`carrier_closed`, `W_closed`), so its levels are exactly
+  `cos Phi -+ i sin Phi` with `cos Phi = s cos m` at every mode; the gap is exact, and near a node the filled and
+  empty levels stay `2 sin mu - 10 |k - k_n|_1` apart with no perturbation bound (`node_gap_closed`,
+  `node_no_log_closed`). Convergent with D'Ariano and Perinotti's Dirac automaton (PRA 90, 062106, 2014, Eqs. 36,
+  37: `cos omega_D = sqrt(1 - m^2) cos omega_W`), credited.
   Light's side (`hand1/h5-light-gpu`): the device point is bit for bit on every pin and plant, at `2.5` million scalar
   and `1.35` million link points a second on its faster build. The batched driver matches the CPU driver in every bit
   pattern and count on four cases and on two device builds (gate G-DWg). Its plant is restated by the driver's

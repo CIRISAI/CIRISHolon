@@ -123,3 +123,7 @@ normal element of a C*-algebra is its norm, and the C*-structure on matrices, ar
 (`Mathlib/Analysis/CStarAlgebra/Spectrum.lean` and `Matrix.lean`, Jireh Loreaux and coauthors). The spectrum of
 `s (e^{-i m} P + e^{i m} Q)` and the Lipschitz bounds are standard. `PRIOR_ART.md` is searched before any page calls the
 statement new.
+
+Addendum, 2026-12-13: the carrier's spectrum in closed form (`lean/CIRISHolon/CarrierSpectrum.lean`,
+`conformance/unify/CARRIER_SPECTRUM.md`, #425) gives the 4 by 4 gap exactly, `2 sin Phi` with `cos Phi = s cos m`,
+so the node gap holds without the perturbation step; this file's Bauer-Fike stands as a general tool.

@@ -673,6 +673,14 @@ The sources are opened in
   the meeting scale, which needs the unified theory's states above it (JOIN-RATE-1's owed factors). Convergent with
   Terazawa, Chikashige and Akama (1977), who reach `sin^2 theta_W = 3/8` and the gluon coupling at `8/3` of the fine
   structure constant from Bjorken's condition on composite vector fields; credited by name.
+  The act (2026-12-13, `lean/CIRISHolon/ForceWholeAct.lean`, 19 theorems): under the record's own rule (a read's
+  taken chance is its branch weight, words that hold nothing between them weigh as products) the act on the sixteen is
+  one event whose outcomes make one whole, but it can miss and can take more than one word, so it never lands on
+  exactly one word with certainty (`never_exactly_one`). The hypothesis becomes the act's expected count of words
+  taken set to one (`hone_is_count`), and that fixes the act's angle: `theta^2 = 3` on colour's axis at first order,
+  `sin^2(theta / 4) = 3/16` exactly; at it the act misses with `(7/8)^8 = 0.344`. Owed: the theorem that fixes the
+  act's angle, the same object as the hand's contact strength (campaign 44); and which whole, first order or exact,
+  is the coupling's statement (the first order gives `8 pi`, the exact one `23.50`).
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

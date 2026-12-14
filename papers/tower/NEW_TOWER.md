@@ -145,3 +145,18 @@ strength, the pump's strength and the turn's scale.
   in `lean/CIRISHolon/ChipClosure.lean`. The restake on 30 fresh blocks a finding is the run owed.
 - [ ] E2. The ratio of the neutrino mass gaps, `33.361`, ahead of JUNO.
 - [ ] E3. The neutrino sum, `61.37` meV, against cosmology.
+
+**F. Drafts**
+
+Drafts live under `papers/drafts/`, each with its own source and built PDF; the tower keeps its papers until the research
+lead adopts a draft, and the main claims ledger is unchanged until then.
+- [ ] F1. Paper 8 regrown as the carrier paper (`papers/drafts/8_carrier/`, branch `papers/carrier-draft`): floor 9's
+  theorem and its three staked reads kept, and the same fact read through the mass. The read's turn is the walk's
+  sub-steps and its leak along colour's axis is `G / 3` (`ReadLaw.lean`, `ReadLeak.lean`, `ReadWidth.lean`); the carrier
+  `W = E diag(U, U†) E` has its spectrum in closed form (`CarrierSpectrum.lean`, convergent with D'Ariano and
+  Perinotti's Dirac automaton); at the walk's strength the origin is its one massless node, every closing in closed form
+  (`NoLogAtOne.lean`); light's logarithm on the massless beat derived and read, and none at a gapped node
+  (`ConeCount.lean`, `GappedNoLog.lean`, `NodeGap.lean`, `NodeVertex.lean`, `NormalGap.lean`). Its claims table is
+  `CLAIMS_DRAFT.tsv`. Owed before adoption: light's price at the walk's strength, HAND-6's read (campaign 44), filled
+  into the section's marked line.
+- [ ] F2. The tenth paper, "The whole" (`papers/drafts/9_whole/`), drafted by its own session.

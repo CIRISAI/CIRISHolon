@@ -101,3 +101,15 @@ Full output:
   lambda = 0.9457: turn worst 1.530e0, eigenphases alone 1.408e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 5.618e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.883e-1, (pi,pi,pi) 2.526e-1, (0.63,0.61,-0.69) 1.302e0, (pi/3)e_0 9.153e-1, (2pi/3)e_0 7.582e-1
   lambda = 1: turn worst 1.479e0, eigenphases alone 1.395e0; nodes off the origin min 0.000e0; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 0.000e0 at (+3.1416,+0.0000,+0.0000); (pi/2)^3 4.932e-1, (pi,0,0) 0.000e0, (pi,pi,0) 7.382e-1, (pi,pi,pi) 3.156e-1, (0.63,0.61,-0.69) 1.232e0, (pi/3)e_0 9.538e-1, (2pi/3)e_0 7.854e-1
 ALL PASS
+
+Control, added after the summary above was sent (same instrument, one more variant): HAND-5's own carrier,
+m = lambda G / 3 = sum_i lambda p_i (the compounded keep at first order), HAND-5's mirror. TURN yes (<= 1.7e-15).
+Gapped at the four strengths (min 0.058 / 0.041 / 0.242 / 0.111). On this carrier at lambda = 1 the electron's
+three axes split by 7.12e-4 (HAND5_ELECTRON_RESULTS.md): the turn identity holding on the matrices does not make
+the electron's three axes alike (the review's B2). What mu = K_b changes against it: K_b < 1 < pi, so the mixing
+never wraps and the gap never closes.
+== control: HAND-5's carrier, m = lambda G / 3 (first order), HAND-5 mirror
+  lambda = 0.6: turn worst 1.206e-15, eigenphases alone 1.332e-15; nodes off the origin min 5.841e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 5.841e-2 at (-0.0000,+3.1416,+3.1416); (pi/2)^3 4.584e-1, (pi,0,0) 1.542e0, (pi,pi,0) 5.841e-2, (pi,pi,pi) 1.483e0, (0.63,0.61,-0.69) 9.133e-1, (pi/3)e_0 7.000e-1, (2pi/3)e_0 1.500e0
+  lambda = 0.8: turn worst 1.554e-15, eigenphases alone 1.332e-15; nodes off the origin min 4.364e-2; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 4.118e-2 at (-2.4641,-2.4641,-2.4641); (pi/2)^3 1.483e0, (pi,0,0) 1.008e0, (pi,pi,0) 1.125e0, (pi,pi,pi) 1.168e-1, (0.63,0.61,-0.69) 1.215e0, (pi/3)e_0 9.333e-1, (2pi/3)e_0 1.142e0
+  lambda = 0.9457: turn worst 1.665e-15, eigenphases alone 1.332e-15; nodes off the origin min 6.090e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 2.421e-1 at (-1.7196,+1.7196,+1.7196); (pi/2)^3 6.090e-1, (pi,0,0) 6.197e-1, (pi,pi,0) 1.239e0, (pi,pi,pi) 1.282e0, (0.63,0.61,-0.69) 1.436e0, (pi/3)e_0 1.103e0, (2pi/3)e_0 7.773e-1
+  lambda = 1: turn worst 1.707e-15, eigenphases alone 1.554e-15; nodes off the origin min 2.832e-1; off the origin (|k| > 0.15, grid 40^3 + descent + specials) min 1.110e-1 at (-1.6328,-1.6328,-1.6328); (pi/2)^3 2.832e-1, (pi,0,0) 4.749e-1, (pi,pi,0) 9.499e-1, (pi,pi,pi) 1.425e0, (0.63,0.61,-0.69) 1.518e0, (pi/3)e_0 1.167e0, (2pi/3)e_0 6.416e-1

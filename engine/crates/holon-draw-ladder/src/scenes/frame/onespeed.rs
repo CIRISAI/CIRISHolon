@@ -12,8 +12,9 @@
 //! (`NoLogAtOne.closings`: `pi/8`, `0.397241`, `pi/6`, `3 pi/16`, `pi/4`, `0.794481`); the kernel
 //! flashes each closed node. Beat 4 ("At the full read, only light's fast way stays dark."): at the
 //! walk's own strength every cell is lit but the origin's (`NoLogAtOne.massless_at_one`), the floor
-//! `0.111` at four basins. Beat 5 ("Read once a beat, light and the electron do not slow alike."):
-//! two empty dials, the run that tells whether they meet here (HAND-6); no needle is drawn until a
+//! `0.111` at four basins. Beat 5 ("Read once a beat, light and electron slow differently; the run owed reads every frame."):
+//! two dials with HAND-6's read on them, one read a beat: light's needle at 0.0341, the electron's at
+//! 0.0214 (SPEC_LANDSCAPE amendment 4); they do not meet. Formerly: no needle is drawn until a
 //! value at `lambda = 1` is read.
 //!
 //! Nothing here moves a mark: the scene sets the strength and asks for a frame; the kernel writes the
@@ -47,6 +48,11 @@ pub const STYLE: [(i32, f64); 3] = [(1, 0.8), (3, 0.06), (4, 0.1)];
 /// gate G-LS5's descents on the kernel (`ls_gap_at`, four basins near the corners `(pi/2)^3`); the
 /// grid's own smallest cell is `ls_hmin`.
 pub const FLOOR: f64 = 0.11104;
+/// HAND-6's read at the walk's strength, one read a beat (`conformance/unify/HAND6_RESULTS.md`,
+/// LIGHT-SLOWER): light's deficit at zero momentum and the electron's.
+pub const HAND6_READ: [f64; 2] = [0.034147230, 0.0213699295377];
+/// The dials' shared scale: zero at the left end of the upper half, this at the right.
+pub const DIAL_TOP: f64 = 0.05;
 /// Seconds the strength rests at each closing.
 pub const REST_S: f64 = 0.25;
 /// Seconds between two strengths on the way up.
@@ -209,16 +215,24 @@ impl OneSpeed {
                 m.aux = [x + r * a1.cos(), y + r * a1.sin(), 0.0];
                 marks.push(m);
             }
-            // ticks over the upper half, as a gauge's face; no needle
+            // ticks over the upper half, as a gauge's face
             for k in 0..7 {
                 let a = std::f32::consts::PI * (1.0 + k as f32 / 6.0);
                 let mut m = Instance::new(Kind::Line, [x + 0.74 * r * a.cos(), y + 0.74 * r * a.sin(), 0.0], [1.5 * d, 0.0, 0.0]).colour([c[0], c[1], c[2], 200]);
                 m.aux = [x + 0.94 * r * a.cos(), y + 0.94 * r * a.sin(), 0.0];
                 marks.push(m);
             }
-            labels.push(Label { text: name.to_string(), x, y: y + r + 6.0 * d, align: 0, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
+            // the needle: HAND-6's banked read on the shared scale, 0 at the left end of the upper
+            // half and DIAL_TOP at the right (amendment 4)
+            let v = HAND6_READ[q];
+            let a = std::f32::consts::PI * (1.0 + (v / DIAL_TOP) as f32);
+            let mut needle = Instance::new(Kind::Line, [x, y, 0.0], [3.0 * d, 0.0, 0.0]).colour([c[0], c[1], c[2], 255]);
+            needle.aux = [x + 0.85 * r * a.cos(), y + 0.85 * r * a.sin(), 0.0];
+            marks.push(needle);
+            marks.push(Instance::new(Kind::Disc, [x, y, 0.0], [3.0 * d, 0.0, 0.0]).colour([c[0], c[1], c[2], 255]));
+            labels.push(Label { text: format!("{name}: {v:.4}"), x, y: y + r + 6.0 * d, align: 0, style: holon_draw::ui::HEADING, colour: [c[0], c[1], c[2], 240] });
         }
-        let text = "the run that tells whether they meet here";
+        let text = "read once a beat, light and the electron do not meet";
         // one caption for the two: over the land on a wide view, under the dials on a narrow one
         let y = if wide { 22.0 * d } else { 14.0 * d + 2.0 * r + 26.0 * d };
         labels.push(Label { text: text.into(), x: 0.5 * w, y, align: 0, style: holon_draw::ui::HEADING, colour: [BONE[0], BONE[1], BONE[2], 240] });

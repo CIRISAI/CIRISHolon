@@ -8,53 +8,41 @@
     <style>
       html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0f0e; }
       canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-      /* THE ONE TEXT BOX (after CEWPOS's rail card): a dock at the bottom centre. Nothing else on
-         the page carries words; every word in it but its own buttons is asked of the engine. */
-      #rail { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(720px, 94vw); z-index: 6; color: #ede9df; font: 15px/1.45 system-ui, sans-serif; }
-      #rail .card { background: rgba(17,24,22,.84); backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%); border: 1.5px solid rgba(112,166,142,.42); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; }
-      #rail .track { height: 4px; background: rgba(237,233,223,.08); }
-      #rail .fill { height: 100%; width: 0; background: linear-gradient(90deg, #70a68e, #d49a36); }
-      #rail .body { padding: 12px 16px 13px; }
-      #rail .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-      #rail .badges { display: flex; align-items: center; gap: 8px; min-width: 0; }
-      #rail .live { display: inline-flex; align-items: center; gap: 6px; font: 700 11px ui-monospace, monospace; letter-spacing: .04em; color: #70a68e; background: rgba(112,166,142,.14); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-      #rail .dot { width: 7px; height: 7px; border-radius: 50%; background: #70a68e; animation: railPulse 1.4s ease-in-out infinite; }
-      #rail.paused .dot, #rail.free .dot { animation: none; background: #d49a36; }
-      @keyframes railPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
-      #rail .pill { font: 600 11px ui-monospace, monospace; color: #d49a36; background: rgba(212,154,54,.12); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-      #rail .ctl { display: flex; gap: 6px; flex: none; }
-      #rail button, #rail a.btn { font: 600 14px system-ui, sans-serif; color: #ede9df; background: #2c3833; border: 1px solid rgba(112,166,142,.35); border-radius: 9px; padding: 0 11px; min-height: 40px; min-width: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; }
-      #rail button:hover, #rail a.btn:hover { border-color: #70a68e; }
-      #rail button.go, #rail a.btn.go { background: #236957; }
-      #rail button:disabled { opacity: .4; cursor: default; }
-      #rail button:focus-visible, #rail a.btn:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
-      #rail .title { font-weight: 700; font-size: 17px; line-height: 1.3; margin: 2px 0 4px; }
-      #rail .desc { font-size: 16px; margin: 0 0 9px; min-height: 2.9em; }
-      #rail .status { font: 12.5px/1.45 ui-monospace, monospace; color: #8fc3ab; background: rgba(237,233,223,.05); border: 1px solid rgba(112,166,142,.22); border-radius: 9px; padding: 6px 10px; min-height: 1.45em; }
-      #rail .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      #rail.free .top { margin-bottom: 4px; }
-      #rail.free .title { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      #rail.free .status { background: none; border: 0; padding: 0; }
-      #rail.told .desc { min-height: 0; }
-      @media (max-width: 520px) {
-        #rail .body { padding: 10px 13px 12px; }
-        #rail .live .t, #rail button .t { display: none; }
-        #rail .desc { min-height: 4.35em; }
-        #rail .status { min-height: 2.9em; }
-        #rail.told .row > * { flex: 1 1 40%; min-height: 44px; }
-      }
+      /* NO CARD (Eric, 2026-12-14: "Get rid of the bottom bar"; after CEWP's story pill). The
+         story's sentence is drawn by the engine IN the picture, beside what it names. The page
+         keeps only a thin progress line at the top edge, a row of small icons at the top right
+         (pause, back, next, exit, and "i" for the scene's name and its numbers), and, when the
+         story is told, its end panel in the middle. The engine keeps the top 52 CSS pixels clear
+         of words (SAY_TOP). */
+      #bar { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 6; background: rgba(237,233,223,.08); pointer-events: none; }
+      #bar .fill { height: 100%; width: 0; background: linear-gradient(90deg, #70a68e, #d49a36); }
+      #ctl { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 6; display: flex; gap: 6px; }
+      #ctl button { font: 600 15px system-ui, sans-serif; color: #ede9df; background: rgba(17,24,22,.55); border: 1px solid rgba(112,166,142,.3); border-radius: 50%; width: 36px; height: 36px; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+      #ctl button:hover { border-color: #70a68e; }
+      #ctl button:disabled { opacity: .35; cursor: default; }
+      #ctl button:focus-visible, #end button:focus-visible, #end a.btn:focus-visible { outline: 3px solid #d49a36; outline-offset: 2px; }
+      #ctl button.on { background: #236957; }
+      #info { position: fixed; top: calc(max(8px, env(safe-area-inset-top)) + 44px); right: max(8px, env(safe-area-inset-right)); z-index: 6; width: min(340px, 92vw); display: none; color: #ede9df; font: 14px/1.45 system-ui, sans-serif; background: rgba(17,24,22,.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(112,166,142,.35); border-radius: 12px; padding: 10px 12px; box-sizing: border-box; }
+      #info.open { display: block; }
+      #info .title { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
+      #info .where { font: 600 11px ui-monospace, monospace; color: #d49a36; margin: 0 0 6px; }
+      #info .status { font: 12.5px/1.45 ui-monospace, monospace; color: #8fc3ab; }
+      #end { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); z-index: 6; display: none; color: #ede9df; font: 16px/1.45 system-ui, sans-serif; background: rgba(17,24,22,.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid rgba(112,166,142,.42); border-radius: 18px; padding: 16px 18px; box-sizing: border-box; }
+      #end.open { display: block; }
+      #end .desc { margin: 0 0 12px; }
+      #end .row { display: flex; flex-wrap: wrap; gap: 8px; }
+      #end button, #end a.btn { font: 600 14px system-ui, sans-serif; color: #ede9df; background: #2c3833; border: 1px solid rgba(112,166,142,.35); border-radius: 9px; padding: 0 12px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 1 1 40%; }
+      #end button.go { background: #236957; }
       #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; color: #ede9df; font: 14px sans-serif; text-align: center; }
     </style>
   </head>
   <body data-engine="loading">
-    <canvas id="c" aria-label="The story of the frame: one read, followed in one zoom from one cell to the horizon of the universe. The story plays itself; the card at the bottom of the page tells it and holds its buttons. Exit the story to zoom and turn freely: wheel or pinch to zoom, drag to turn."></canvas>
+    <canvas id="c" aria-label="The story of the frame: one read, followed in one zoom from one cell to the horizon of the universe. The story plays itself and says each sentence in the picture; the small buttons at the top right pause it, go back, go on, leave it, and show the scene's numbers. Exit the story to zoom and turn freely: wheel or pinch to zoom, drag to turn."></canvas>
     <div id="err"></div>
-    <section id="rail" aria-label="The story">
-      <div class="card">
-        <div class="track"><div class="fill" id="rail-fill"></div></div>
-        <div class="body" id="rail-body"></div>
-      </div>
-    </section>
+    <div id="bar"><div class="fill" id="rail-fill"></div></div>
+    <nav id="ctl" aria-label="The story's controls"></nav>
+    <section id="info" aria-label="This scene" aria-live="polite"><div class="title" id="rail-title"></div><div class="where" id="rail-where"></div><div class="status" id="rail-status"></div></section>
+    <section id="end" aria-label="The story is told"></section>
     <script type="module">
       import { createDrawer } from "./draw.js";
       import { createTextProvider } from "./text.js";
@@ -66,7 +54,8 @@
       const gl = canvas.getContext("webgl2", { antialias: true }) || canvas.getContext("webgl", { antialias: true });
       if (!gl) fail("This browser offers no WebGL.");
       const DPR = q.get("dpr") ? Number(q.get("dpr")) : devicePixelRatio;
-      const text = createTextProvider(gl, { dpr: DPR });
+      // style 5 is the story's sentence in the picture (holon_draw::ui::STORY): sans, 21 px, sentence case
+      const text = createTextProvider(gl, { dpr: DPR, styles: [{ px: 21, weight: "", family: '-apple-system, "Segoe UI", sans-serif', upper: false, spacing: 0 }] });
       let w = null;
       const dec = new TextDecoder();
       const env = {
@@ -197,55 +186,45 @@
       });
       const up = (e) => { touches.delete(e.pointerId); pinch = null; drag = null; };
       canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
-      // THE STORY ON RAILS (after CEWPOS's tour), told in ONE card at the bottom of the page. It
-      // plays itself from the engine's homes, a scene at a time; each scene's sentences are beats
-      // shown one at a time, and under them a live line says what the scene is doing now. Every
-      // one of those words is the engine's (hl_story_name, hl_story_sentence, hl_story_status).
-      // Pause, back, forward and exit are the card's buttons and NOTHING ELSE pauses: no touch,
-      // wheel or key on the canvas. While the story holds the view the engine draws no control
-      // over the scene; on exit, or at the end, the whole zoom is the reader's, the engine's
-      // navigation control comes back, and the card folds to the rung's name and its line.
+      // THE STORY ON RAILS (after CEWPOS's tour and CEWP's story pill). It plays itself from the
+      // engine's homes, a scene at a time; each scene's sentences are beats, and the ENGINE draws
+      // the sentence of the beat on show in the picture, beside what it names, fading in and out
+      // with it (hl_story_say). The page holds no sentence of its own. Its controls are a row of
+      // small icons at the top right: pause, back, next, exit, and "i", which opens the scene's
+      // name and its live line of numbers (hl_story_name, hl_story_status). NOTHING ELSE pauses:
+      // no touch, wheel or key on the canvas. While the story holds the view the engine draws no
+      // control over the scene; on exit, or at the end, the whole zoom is the reader's and the
+      // engine's navigation control comes back.
       const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own time, the engine's
-      const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, arrived: false, aim: null };
+      const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, arrived: false, aim: null, info: false };
       const guided = () => rail.on && !rail.done && !rail.paused;
       window.holonRail = rail;
-      const railEl = document.getElementById("rail"), railBody = document.getElementById("rail-body"), railFill = document.getElementById("rail-fill");
+      const railEl = document.getElementById("ctl"), infoEl = document.getElementById("info"), endEl = document.getElementById("end"), railFill = document.getElementById("rail-fill");
       const sceneName = (i) => { const t = str(w.hl_story_name(i)); return t.charAt(0).toUpperCase() + t.slice(1); };
-      const sentence = (i, t) => str(w.hl_story_sentence(i, w.hl_story_beat(i, t)));
       const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; rail.arrived = false; w.hl_story_begin(rail.i); const h = home(rail.i); target = w.hl_clamp_z(w.hl_story_zoom(rail.i, 0)); rail.aim = h; w.hl_pan_reset(); railDraw(); };
+      const icon = (r, glyph, label, extra = "") => `<button type="button" data-r="${r}" aria-label="${label}" title="${label}" ${extra}>${glyph}</button>`;
       const railDraw = () => {
-        railEl.className = !rail.on ? "free" : rail.done ? "told" : rail.paused ? "paused" : "";
         // the engine's own overlay: never its caption panel on this page, and its navigation
         // control only when the view is the reader's
         w.hl_overlay(0, rail.on && !rail.done ? 0 : 1);
-        if (!rail.on) {
-          railBody.innerHTML = `<div class="top"><div class="title" id="rail-title"></div><div class="ctl"><button type="button" class="go" data-r="play" aria-label="Play the story">▶<span class="t">Play the story</span></button></div></div>
-            <div class="status" id="rail-status"></div>`;
-          railFill.style.width = "0";
-        } else if (rail.done) {
-          railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span>THE STORY IS TOLD</span></div></div>
-            <div class="desc" id="rail-desc">${esc(str(w.hl_end_sentence()))}</div>
+        const info = icon("info", "i", rail.info ? "Hide this scene's numbers" : "Show this scene's numbers", rail.info ? 'class="on"' : "");
+        if (!rail.on) railEl.innerHTML = icon("play", "▶", "Play the story", 'class="on"') + info;
+        else if (rail.done) railEl.innerHTML = icon("close", "✕", "Explore freely");
+        else railEl.innerHTML = icon("pause", rail.paused ? "▶" : "⏸", rail.paused ? "Resume the story" : "Pause the story") + icon("prev", "⏮", "Previous scene", rail.i === 0 ? "disabled" : "") + icon("next", "⏭", "Next scene") + icon("close", "✕", "Exit the story") + info;
+        infoEl.className = rail.info && !rail.done ? "open" : "";
+        endEl.className = rail.done ? "open" : "";
+        if (rail.done) {
+          endEl.innerHTML = `<div class="desc" id="rail-desc">${esc(str(w.hl_end_sentence()))}</div>
             <div class="row"><a class="btn" id="end-predictions" href="predictions.html">${esc(str(w.hl_end_label(0)))}</a><a class="btn" id="end-scientists" href="scientists.html">${esc(str(w.hl_end_label(1)))}</a><button type="button" class="go" data-r="replay">${esc(str(w.hl_end_label(2)))}</button><button type="button" data-r="close">Explore freely</button></div>`;
           railFill.style.width = "100%";
-        } else {
-          railBody.innerHTML = `<div class="top"><div class="badges"><span class="live"><span class="dot"></span><span class="t">${rail.paused ? "PAUSED" : "ON RAILS"}</span></span><span class="pill">SCENE ${rail.i + 1} OF ${N}</span></div>
-            <div class="ctl"><button type="button" data-r="pause" aria-label="${rail.paused ? "Resume the story" : "Pause the story"}">${rail.paused ? "▶" : "⏸"}<span class="t">${rail.paused ? "Resume" : "Pause"}</span></button><button type="button" data-r="prev" aria-label="Previous scene" ${rail.i === 0 ? "disabled" : ""}>⏮</button><button type="button" data-r="next" aria-label="Next scene">⏭</button><button type="button" data-r="close" aria-label="Exit the story">✕<span class="t">Exit</span></button></div></div>
-            <div class="title">${esc(sceneName(rail.i))}</div>
-            <div class="desc" id="rail-desc" aria-live="polite">${esc(sentence(rail.i, rail.t))}</div>
-            <div class="status" id="rail-status"></div>`;
-        }
-        railShown.desc = railShown.status = railShown.title = null;
-        railInset();
+        } else if (!rail.on) railFill.style.width = "0";
+        railShown.status = railShown.title = railShown.where = null;
+        w.hl_inset(0); // no card covers the foot: the scene stands in the middle of the window
       };
-      // the engine is told how much of the window's foot the card covers: it draws the scene in
-      // the middle of what is left and stands its navigation control above the card
-      const railInset = () => w.hl_inset(Math.max(0, innerHeight - railEl.getBoundingClientRect().top) * DPR);
-      new ResizeObserver(railInset).observe(railEl);
-      addEventListener("resize", railInset);
       const railFinish = () => { rail.done = true; rail.paused = false; rail.aim = null; railDraw(); };
       const railStart = (i) => { rail.on = true; rail.done = false; rail.paused = false; railGo(i); };
-      railEl.addEventListener("click", (e) => {
+      const railClick = (e) => {
         const r = e.target.closest("[data-r]"); if (!r) return;
         const k = r.dataset.r, here = () => { const at = sceneAt(w.hl_story_at()); return at >= 0 ? at : rail.i; };
         if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused) railGo(here()); else { rail.aim = null; railDraw(); } }
@@ -254,17 +233,20 @@
         else if (k === "close") { rail.on = false; rail.done = false; rail.paused = false; rail.aim = null; railDraw(); }
         else if (k === "replay") railStart(0);
         else if (k === "play") railStart(here());
-      });
-      // the card's words that change while it stands: the sentence on show, the live line, and
-      // (exploring freely) the rung's name; asked of the engine five times a second
-      const railShown = { desc: null, status: null, title: null, at: 0 };
+        else if (k === "info") { rail.info = !rail.info; railDraw(); }
+      };
+      railEl.addEventListener("click", railClick);
+      endEl.addEventListener("click", railClick);
+      // the words behind "i" that change while it stands: the scene's name, where it is in the
+      // story, and the live line; asked of the engine five times a second
+      const railShown = { status: null, title: null, where: null, at: 0 };
       const put = (id, key, text) => { if (railShown[key] === text) return; const el = document.getElementById(id); if (el) { el.textContent = text; railShown[key] = text; } };
       const railWords = (now) => {
         if (now - railShown.at < 200 && railShown.status !== null) return;
         railShown.at = now;
-        if (!rail.done) put("rail-status", "status", str(w.hl_story_status()));
-        if (!rail.on) put("rail-title", "title", str(w.hl_rung_name()));
-        else if (!rail.done) put("rail-desc", "desc", sentence(rail.i, rail.t));
+        put("rail-status", "status", str(w.hl_story_status()));
+        put("rail-title", "title", rail.on ? sceneName(rail.i) : str(w.hl_rung_name()));
+        put("rail-where", "where", rail.on ? `SCENE ${rail.i + 1} OF ${N}${rail.paused ? " · PAUSED" : ""}` : "EXPLORING FREELY");
       };
       const railStep = (dt) => {
         if (rail.aim) { // turn toward the scene's own angle while the zoom travels
@@ -272,6 +254,8 @@
           view.yaw += (rail.aim.yaw - view.yaw) * k; view.pitch += (rail.aim.pitch - view.pitch) * k;
           if (Math.abs(rail.aim.yaw - view.yaw) < 1e-3 && Math.abs(rail.aim.pitch - view.pitch) < 1e-3 && Math.abs(target - view.z) < 1e-3) rail.aim = null;
         }
+        // the sentence in the picture: the scene told and the time into its hold, or none
+        w.hl_story_say(rail.i, rail.on && !rail.done ? rail.t : NaN);
         if (!rail.on || rail.done) return;
         if (!rail.paused) {
           if (!rail.arrived && Math.abs(target - view.z) < 1e-2) rail.arrived = true; // the hold starts when the view arrives
@@ -286,7 +270,8 @@
           }
           if (rail.t >= HOLD(rail.i)) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
         }
-        railFill.style.width = Math.min(1, rail.t / HOLD(rail.i)) * 100 + "%";
+        // the thin line at the top: the whole story's progress, scene by scene
+        railFill.style.width = Math.min(1, (rail.i + Math.min(1, rail.t / HOLD(rail.i))) / N) * 100 + "%";
       };
       if (rail.on) railGo(rail.i); else railDraw();
       const batches = []; const pool = [];

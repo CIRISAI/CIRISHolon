@@ -48,8 +48,11 @@ pub const STATUS: u8 = 2;
 pub const BUTTON: u8 = 3;
 /// Monospace 11 px.
 pub const SMALL: u8 = 4;
+/// Sans 21 px, sentence case: a story's sentence drawn in its picture. A host adds it as its
+/// first own style (`options.styles[0]` of `text.js`), so its number is 5.
+pub const STORY: u8 = 5;
 /// The nominal font size of each style, CSS pixels.
-pub const STYLE_PX: [f32; 5] = [13.0, 11.0, 16.0, 13.0, 11.0];
+pub const STYLE_PX: [f32; 6] = [13.0, 11.0, 16.0, 13.0, 11.0, 21.0];
 
 pub const INK: [u8; 4] = [0x17, 0x20, 0x1d, 217];
 pub const EDGE: [u8; 4] = [0x70, 0xa6, 0x8e, 71];
@@ -155,7 +158,7 @@ impl<'a> Ui<'a> {
     }
     /// The height of a line of a style.
     pub fn line(&self, style: u8) -> f32 {
-        (STYLE_PX[style as usize % 5] * 1.15 * self.dpr).ceil()
+        (STYLE_PX[style as usize % STYLE_PX.len()] * 1.15 * self.dpr).ceil()
     }
     /// The width of a space of a style, measured: `"x x"` less two `"x"`.
     fn space(&mut self, style: u8) -> f32 {
@@ -410,7 +413,7 @@ pub struct FakeText {
 impl Text for FakeText {
     fn place(&mut self, text: &str, style: u8) -> Placed {
         self.placed += 1;
-        let px = STYLE_PX[style as usize % 5] * self.dpr;
+        let px = STYLE_PX[style as usize % STYLE_PX.len()] * self.dpr;
         Placed { w: (text.chars().count() as f32 * 0.6 * px).ceil(), h: (px * 1.15).ceil(), u0: 0.0, v0: 0.0, u1: 1.0, v1: 1.0, page: 0, drawn: Drawn::Exact }
     }
 }

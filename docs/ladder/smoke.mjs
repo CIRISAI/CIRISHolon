@@ -16,18 +16,22 @@
 //      toExponential: the engine owns the digits).
 //   2. THE RANGE. The zoom runs from one cell (z = -38) to the horizon with a drawn rung and the
 //      overlay pass at every step, so no zoom shows nothing.
-//   D. THE DOCK (the page's one text box). As the page sets the overlay on rails the engine
-//      draws NO text over the scene at any told scene: no caption panel, chip, fine print,
-//      readout or control. Exploring freely it draws its navigation control and nothing else.
+//   D. NO CARD (Eric, 2026-12-14). The page has no bottom dock and holds no sentence: the
+//      engine draws the story's sentence IN the picture (hl_story_say), and the page keeps a thin
+//      progress line at the top, a row of small icons at the top right, and "i" for the scene's
+//      name and live line. As the page sets the overlay on rails the engine draws no other text
+//      over the scene at any told scene: no caption panel, chip, fine print, readout or control;
+//      with the story saying, every sentence of every scene is drawn in the picture at its beat.
+//      Exploring freely it draws its navigation control and nothing else.
 //      Every told scene has sentences with no digit, shown as beats one at a time; its live line
 //      (`hl_story_status`) is never empty and changes across the hold; scene 2's zoom moves and
 //      its count of cells climbs; scene 11 says now at 13.8 billion years and runs on. The
-//      navigation control stands above the dock. No touch, wheel or key on the canvas pauses.
+//      navigation control stands at the foot. No touch, wheel or key on the canvas pauses.
 //   3 to 7. THE ENGINE'S OWN CAPTION, which this page turns off and a host (the twin) may show:
 //      its sentences, counts, fine print, the horizon's control and the two ends agree with the
 //      frame module's exports, as before.
 //   8. THE REGISTRY'S ROWS, asked through the exports, are the engine's.
-//   9. THE END CARD: the end sentence and the two links, in the dock.
+//   9. THE END PANEL: the end sentence and the two links, in the middle of the window.
 //
 // Exit 0 on success, 1 with a named failure, 2 when there is no wasm to run. Node only.
 import { readFileSync, existsSync } from "node:fs";
@@ -90,16 +94,21 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
   check("the range reaches one cell", w.hl_clamp_z(-100) === -38, `clamped to ${w.hl_clamp_z(-100)}`);
 }
 
-// ---- D. the dock: the page's one text box -------------------------------------------------
+// ---- D. no card: the sentence in the picture, small icons at the top -----------------------
 {
   check("the page never asks the engine for its caption panel", /w\.hl_overlay\(0, /.test(html) && !/w\.hl_overlay\(1/.test(html));
-  check("the page has one text box: no numbers table, end panel, top bar or fine-print toggle", !/id="numbers"|id="end"|id="rail-open"|the numbers, in full|hl_story_fine|hl_story_slide|hl_story_act|hl_caption_line/.test(html));
-  check("the dock is a card at the bottom centre, CEWPOS's width", /#rail \{ position: fixed; left: 50%; bottom: max\(14px, env\(safe-area-inset-bottom\)\); transform: translateX\(-50%\); width: min\(720px, 94vw\)/.test(html));
+  check("the page has no card and holds no sentence: no bottom dock, numbers table or fine-print toggle, and it never asks for a sentence to show", !/id="rail"|id="rail-body"|id="numbers"|id="rail-open"|the numbers, in full|hl_story_sentence\(|hl_story_fine|hl_story_slide|hl_story_act|hl_caption_line|bottom: max\(14px/.test(html));
+  check("the engine is told the sentence's scene and time every frame on rails, and none off them", /w\.hl_story_say\(rail\.i, rail\.on && !rail\.done \? rail\.t : NaN\);/.test(html));
+  check("the progress is a thin line at the top edge", /#bar \{ position: fixed; left: 0; right: 0; top: 0; height: 3px;/.test(html));
+  check("the controls are small icons at the top right, 36 CSS pixels, with an \"i\" for the scene's numbers", /#ctl \{ position: fixed; top: max\(8px, env\(safe-area-inset-top\)\); right: max\(8px, env\(safe-area-inset-right\)\);/.test(html) && /width: 36px; height: 36px;/.test(html) && /icon\("info", "i"/.test(html) && /icon\("pause"/.test(html) && /icon\("prev"/.test(html) && /icon\("next"/.test(html) && /icon\("close"/.test(html));
+  check("the engine is told no card covers the foot", /w\.hl_inset\(0\);/.test(html) && !/w\.hl_inset\(Math/.test(html));
+  check("the story's sentence style is the provider's first own style (holon_draw::ui::STORY = 5)", /createTextProvider\(gl, \{ dpr: DPR, styles: \[\{ px: 21,/.test(html));
   // a touch never pauses: the canvas has no handler that pauses, and on rails takes no gesture
   {
-    // the one statement that pauses is in the dock's own click handler, after the last canvas listener
+    // the one statement that pauses is in the controls' own click handler, which only the icon row and the end panel carry
     const sets = [...html.matchAll(/rail\.paused = (!rail\.paused|true)/g)].map((m) => m.index);
-    check("nothing but the dock's Pause button pauses the story", !/railPause/.test(html) && sets.length === 1 && html.lastIndexOf('railEl.addEventListener("click"', sets[0]) > html.lastIndexOf("canvas.addEventListener(", sets[0]) && /data-r="pause"/.test(html));
+    const handler = html.indexOf("const railClick = (e) => {");
+    check("nothing but the Pause icon pauses the story", !/railPause/.test(html) && sets.length === 1 && handler > html.lastIndexOf("canvas.addEventListener(") && sets[0] > handler && html.indexOf('railEl.addEventListener("click", railClick)') > sets[0] && /data-r="\$\{r\}"/.test(html) && /icon\("pause"/.test(html) && (html.match(/addEventListener\("click", railClick\)/g) || []).length === 2 && /railEl\.addEventListener\("click", railClick\);\s*endEl\.addEventListener\("click", railClick\);/.test(html));
   }
   for (const ev of ["pointerdown", "wheel"]) {
     const at = html.indexOf(`canvas.addEventListener("${ev}"`);
@@ -120,6 +129,22 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     check(`scene ${n} on rails: the engine draws no caption, chip, fine print or control over the scene`, captured.every((x) => own.includes(x)), JSON.stringify(captured.filter((x) => !own.includes(x)).slice(0, 3)));
     if (n === 11 || n === 12) check(`scene ${n}: its rings and its timeline are named on the picture, with NOW`, ["the edge we can see", n === 11 ? "the biggest it will ever get" : "measured in the sky", "now · 13.8 billion years", "start", "far ahead"].concat(n === 12 ? ["worked out by the engine", "right on target"] : []).every((x) => captured.includes(x)), JSON.stringify(captured));
     check(`scene ${n} on rails: nothing on the canvas can be picked`, [[100, 700], [500, 400], [950, 700], [950, 300]].every(([x, y]) => w.hl_pick(x, y) === 0));
+    // the story saying: every beat's sentence is drawn in the picture, word for word, on a 360 by 800 phone
+    {
+      const count = w.hl_story_sentences(i), hold = w.hl_story_hold(i), ok = [];
+      for (let k = 0; k < count; k++) {
+        let t = 0; while (t < hold && w.hl_story_beat(i, t) < k) t += 0.05;
+        let t1 = t; while (t1 < hold && w.hl_story_beat(i, t1) === k) t1 += 0.05;
+        w.hl_story_say(i, 0.5 * (t + t1));
+        captured = []; w.hl_text_stale(); w.hl_view(z, yaw, pitch, 720, 1600, 2, 0);
+        // the sentence's lines are the last labels of the picture, drawn after the scene's own
+        const labels = pictureLabels(), want = str(w.hl_story_sentence(i, k));
+        const j = labels.findIndex((_, a) => labels.slice(a).join(" ") === want);
+        ok.push(j >= 0 && labels.slice(j).every((x) => captured.includes(x)));
+      }
+      w.hl_story_say(0, NaN);
+      check(`scene ${n} on rails: each of its ${count} sentences is drawn in the picture at its beat, word for word`, ok.every(Boolean), JSON.stringify(ok));
+    }
     // exploring freely: the navigation control and nothing else
     w.hl_overlay(0, 1);
     view(z, yaw, pitch);
@@ -196,7 +221,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 13: the line counts the frames, and every frame names how far light reaches", lines.some((x) => /^Frame 0 · /.test(x)) && [1, 2, 3, 4, 5, 6, 7].every((f) => lines.some((x) => x.startsWith(`Frame ${f} · `))), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 13: the picture names the blocks, the light, both halves and the strip", ["three cells wide", "how far light has gone", "how much each size adds", "sharp blocks", "soft blocks"].every((x) => named.has(x)), JSON.stringify([...named]));
       check("scene 13: across the cut, one cell's words are not written on the first frame", !named.has("one beat is three frames") && !named.has("light's limit: one cell per frame"), JSON.stringify([...named]));
-      check("scene 13: its control is the card's button", str(w.hl_control_label()) === "Sharp or soft blocks");
+      check("scene 13: its control keeps its label", str(w.hl_control_label()) === "Sharp or soft blocks");
     } else if (n === 14) check("scene 14: it starts at its home and its zoom fits the shape, inside its own span", zs[0] === z && zs.every((x) => x >= -36.9 && x <= -36.2) && new Set(zs).size > 3, `${zs[0]} to ${zs[zs.length - 1]}`);
     else if (n === 16) check("scene 16: the view pulls back as space grows, inside its own span", zs[0] === z && zs.every((x, k) => k === 0 || x >= zs[k - 1]) && zs[zs.length - 1] > z + 0.2 && zs.every((x) => x >= -33.9 && x <= -33.5), `${zs[0]} to ${zs[zs.length - 1]}`);
     else check(`scene ${n}: it is held at its home`, zs.every((x) => x === z));
@@ -207,19 +232,16 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
     }
     if (n === 12) check("scene 12: the line gives the engine's ratio, right on the measured, and is no colour legend", lines.every((x) => /billion years · the engine's size is 0\.98 times the measured size$/.test(x) && !/ring/i.test(x)) && Math.abs(w.hl_frame_ends(4) / w.hl_frame_ends(2) - 1) < 0.1, lines[lines.length - 1]);
   }
-  // the navigation control stands above the dock: a phone, the dock's 250 CSS pixels at the foot
+  // the navigation control stands inside the window on a phone, at its foot (no card covers it)
   {
-    const [pw, ph, dpr, dock] = [1081, 2402, 2.625, 656];
+    const [pw, ph, dpr] = [1081, 2402, 2.625];
     w.hl_overlay(0, 1);
-    w.hl_inset(dock);
-    w.hl_view(w.hl_story_home(0, 0), 0.8, 0.42, pw, ph, dpr, 0);
-    const box = [6, 7, 8, 9].map((k) => w.hl_nav(k));
-    check("on a 412 by 915 phone the navigation control stands above the dock", box[3] <= ph - dock && box[1] >= 0 && box[2] <= pw && box[2] > box[0], JSON.stringify(box));
     w.hl_inset(0);
     w.hl_view(w.hl_story_home(0, 0), 0.8, 0.42, pw, ph, dpr, 0);
-    check("and with no dock it stands at the foot of the window", w.hl_nav(9) > ph - dock);
+    const box = [6, 7, 8, 9].map((k) => w.hl_nav(k));
+    check("on a 412 by 915 phone the navigation control stands inside the window, at its foot", box[3] <= ph && box[1] >= 0 && box[2] <= pw && box[2] > box[0] && box[3] > 0.75 * ph, JSON.stringify(box));
   }
-  check("exploring freely the card is named by the rung on screen", (() => { w.hl_view(w.hl_story_home(told.indexOf(11), 0), 0, 1.5, W, H, 1, 0); return str(w.hl_rung_name()) === "The horizon"; })());
+  check("exploring freely the \"i\" panel is named by the rung on screen", (() => { w.hl_view(w.hl_story_home(told.indexOf(11), 0), 0, 1.5, W, H, 1, 0); return str(w.hl_rung_name()) === "The horizon"; })());
   w.hl_overlay(1, 1);
 }
 
@@ -402,7 +424,7 @@ for (let i = 0; i < told.length; i++) {
 }
 
 
-// ---- 9. the end card, in the dock ----------------------------------------------------------
+// ---- 9. the end panel, in the middle of the window ------------------------------------------
 {
   const endSentence = str(w.hl_end_sentence());
   const frameMd = readFileSync(join(here, "..", "..", "FRAME.md"), "utf8").split(/\s+/).join(" ");
@@ -411,12 +433,12 @@ for (let i = 0; i < told.length; i++) {
   const labels = [0, 1, 2].map((k) => str(w.hl_end_label(k)));
   check("the end panel's three controls are Predictions, For scientists and Start again", JSON.stringify(labels) === '["Predictions","For scientists","Start again"]', JSON.stringify(labels));
   for (const [id, file] of [["end-predictions", "predictions.html"], ["end-scientists", "scientists.html"]]) {
-    check(`the end card's #${id} links to ${file} as a plain link`, new RegExp(`<a class="btn" id="${id}" href="${file}">`).test(html));
+    check(`the end panel's #${id} links to ${file} as a plain link`, new RegExp(`<a class="btn" id="${id}" href="${file}">`).test(html));
     check(`${file} resolves to a file in the tree`, existsSync(join(here, file)));
   }
-  check("the end card has a Start again button, keyboard reachable, with the engine's label", /<button type="button" class="go" data-r="replay">\$\{esc\(str\(w\.hl_end_label\(2\)\)\)\}<\/button>/.test(html));
-  check("the end card shows the engine's end sentence", /id="rail-desc">\$\{esc\(str\(w\.hl_end_sentence\(\)\)\)\}/.test(html));
-  check("the card's buttons are 44px on a phone", /min-height: 44px/.test(html));
+  check("the end panel has a Start again button, keyboard reachable, with the engine's label", /<button type="button" class="go" data-r="replay">\$\{esc\(str\(w\.hl_end_label\(2\)\)\)\}<\/button>/.test(html));
+  check("the end panel shows the engine's end sentence", /id="rail-desc">\$\{esc\(str\(w\.hl_end_sentence\(\)\)\)\}/.test(html));
+  check("the end panel's buttons are 44px on a phone", /#end button, #end a\.btn \{[^}]*min-height: 44px/.test(html));
   // the story ends on its one jump back down: the first frame's shake (16), told last
   const last = told[told.length - 1];
   view(w.hl_story_home(told.indexOf(16), 0));

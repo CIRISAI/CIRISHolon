@@ -217,18 +217,30 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         // what the scenes draw ON their pictures (labels beside their rings, the timeline): part
         // of the picture, so drawn whatever the caption and the control are set to
         s.picture_labels.clear();
-        for (k, (weight, o)) in s.ladder.overlays(z, yaw, pitch, width, height, dpr).into_iter().enumerate() {
+        for (k, (weight, o)) in s.ladder.picture_overlays(&mut s.text, z, yaw, pitch, width, height, dpr).into_iter().enumerate() {
             s.picture_labels.extend(o.labels.iter().map(|l| l.text.clone()));
             let mut ui = holon_draw::ui::Ui::new(&mut s.text, dpr as f32);
             ui.marks = o.marks;
             for l in &o.labels {
-                let w = if l.align < 0 { 0.0 } else { ui.measure(&l.text, l.style) };
-                let x = (l.x - if l.align == 0 { 0.5 * w } else if l.align > 0 { w } else { 0.0 }).clamp(ui.px(4.0), (width as f32 - w - ui.px(4.0)).max(ui.px(4.0)));
-                ui.run(&l.text, l.style, l.colour, x, l.y);
+                let r = crate::label_rect(l, &mut *ui.text, width, height, dpr);
+                ui.run(&l.text, l.style, l.colour, r[0], r[1]);
             }
             let mut params = holon_draw::PARAMS_NEUTRAL;
             params[holon_draw::PARAM_DIM + 3] = (weight * share) as f32;
             tiles.push(holon_draw::Tile { id: 9990 + k as u64, origin: [0.0; 3], version: 1, layer: 240, screen: true, params, marks: std::mem::take(&mut ui.marks) });
+        }
+        // the story's sentence, in the picture beside what it names (`hl_story_say`)
+        let say = s.ladder.say_labels(&mut s.text, z, yaw, pitch, width, height, dpr);
+        if !say.is_empty() {
+            s.picture_labels.extend(say.iter().map(|l| l.text.clone()));
+            let mut ui = holon_draw::ui::Ui::new(&mut s.text, dpr as f32);
+            for l in &say {
+                let r = crate::label_rect(l, &mut *ui.text, width, height, dpr);
+                ui.run(&l.text, l.style, l.colour, r[0], r[1]);
+            }
+            let mut params = holon_draw::PARAMS_NEUTRAL;
+            params[holon_draw::PARAM_DIM + 3] = share as f32;
+            tiles.push(holon_draw::Tile { id: 9989, origin: [0.0; 3], version: 1, layer: 241, screen: true, params, marks: std::mem::take(&mut ui.marks) });
         }
         if s.overlay.1 {
             // the control stands above whatever the host's own card covers
@@ -244,6 +256,13 @@ pub extern "C" fn hl_view(z: f64, yaw: f64, pitch: f64, width: f64, height: f64,
         s.vp = s.passes.iter().map(|p| p.camera.relative()).collect();
         s.passes.len() as u32
     })
+}
+
+/// The story on rails says its sentence in the picture: the `i`th scene told, `t` seconds into
+/// its hold. A `t` that is not a number, or below zero, stops it (off the rails, or at the end).
+#[no_mangle]
+pub extern "C" fn hl_story_say(i: u32, t: f64) {
+    with((), |s| s.ladder.say = if t.is_finite() && t >= 0.0 { Some((i as usize, t)) } else { None })
 }
 
 /// The control under a pixel (a `nav::` handle), or 0. The last pass is the overlay.

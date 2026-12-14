@@ -1,6 +1,8 @@
 # HAND-8: light and the electron at full strength under each form that maps the read's leak to a mass
 
-DRAFT for review, 2026-12-14. No code for this stake exists. Campaigns 44 and 100b, the first owed edge of
+Draft 2026-12-14 (9604edba), revised after one adversarial review (`hand8_prefreeze/REVIEW.md`: FIX THEN FREEZE;
+1 blocker, 2 majors, 3 should-fix, 3 notes); every item is answered and applied in one pass
+(`hand8_prefreeze/REVIEW_RESPONSE.md`). Freezing is the research lead's. No code for this stake exists. Campaigns 44 and 100b, the first owed edge of
 `STEELMAN.md` ("the hand"). Records will be `conformance/unify/hand8_runs/`. `HAND6_STAKE.md` with amendments 1 to 5
 and `HAND5_STAKE.md` with amendments 1 to 3 are used by reference where named; every clause of theirs not changed here
 stands as frozen.
@@ -38,7 +40,7 @@ price on the four-band carrier?
 **The leak where `K > 1`.** `K = G / 3` exceeds `1` on `98.72 %` of the zone (a `96^3` grid); `G / 3` is a sum of
 fifteen per-hop leaks, each at most `2/3`. The record's read is taken after each hop (HAND-5 section 7). By `hop_keep`
 the hop keeps `1 - p_s` and the read leaves the spin on the colour axis, so the next hop leaks from `s^2 = 1/3` again:
-over the beat the read keeps `Π_s (1 - p_s)`, in the beat's time order. The beat's leak as a weight is
+over the beat the read keeps `Π_s (1 - p_s)` (at a mode the factors are numbers, and their order does not enter). The beat's leak as a weight is
 
 `K_b (k) = 1 - Π_s (1 - p_s (k))`, in `[0, 1)` at every mode, with `G / 3 = Σ_s p_s` its first order (`beat_leak`).
 
@@ -73,15 +75,20 @@ second order of that function in the link:
   these are HAND-5's `m1` and `m2` exactly, at every `l` (the identity
   `cos (tw p) - cos (tw (p + l)) = 2 sin (tw c) sin (tw l / 2)`, `c = p + l / 2`), so F5's vertices reduce to the
   frozen instrument's on F0.
-- F3 is `1 - Π_s r_s (T_s^A)`, `r_s (x) = (2 + cos (tw_s x)) / 3`, the product in the beat's time order (the first
-  sub-step acting first). Factors on other axes carry no link and are diagonal in momentum; a factor on axis `a` moves
-  the momentum from `p` to `p + l`, so factors acting before it are taken at `p` and after it at `p + l`:
-  `m1_a (l, p) = Σ_{s: a_s = a} [Π_{t after s} r_t (p + l)] · D1[r_s] (p, l) · [Π_{t before s} r_t (p)]`,
-  `D1[r_s] (p, l) = [r_s (p_a + l_a) - r_s (p_a)] / Δ_s (l)`; `m2_a (l, p)` is the second order of the same product:
-  each factor's `D2[r_s]` in place, and each ordered pair of factors on axis `a` with the momentum `p + l` (or `p - l`)
-  between them. Its explicit sum is written in the instrument's specification (section 3), committed alone before code.
+- F3 is the weight the same rate leaves taken, `1 - exp (-Γ)`, as a function of F5's operator: `F3^A = f (Γ^A)`,
+  `f (x) = 1 - e^{-x}`. At each mode `K_b = 1 - Π_s r_s = 1 - exp (-Σ_s g_s)`, so this is `K_b`; as an operator it is
+  Hermitian, and no order of the hops enters. Its vertices are the divided differences of `f` on F5's (Daleckii and
+  Krein), with `Γ_p = Γ (p)`:
+  `m1_a^{F3} (l, p) = f[Γ_p, Γ_{p+l}] · m1_a^{F5} (l, p)` and
+  `m2_a^{F3} (l, p) = f' (Γ_p) · m2_a^{F5} (l, p) + Σ_± f[Γ_p, Γ_p, Γ_{p±l}] · m1_a^{F5} (∓l, p ± l) · m1_a^{F5} (±l, p)`,
+  in HAND-5's normalisation of `m2` (the convention factor `2` its linear `m2` carries, which the review checked on a
+  ring). The first divided differences use the series of `f` where `|Γ_p - Γ_{p+l}| < 1e-6`.
 - The carrier's `E` and its divided differences are HAND-5's, unchanged: `E2` takes `m2_a (l, p)` where HAND-5 takes the
-  `l`-free `m2_a (p)` (equal on F0).
+  `l`-free `m2_a (p)` (equal on F0). `E2 = ed2' (m) m2 + Σ_± ed2 m1 m1` is the second-order Daleckii-Krein formula for
+  any Hermitian mass operator, so it holds with an `l`-dependent `m2`.
+- The link on a hop is one phase at the hop's midpoint, the frozen HAND-5 convention (SPEC_HAND5 section 3.3), on the
+  `tw = 2` hop as on the `tw = 1` hops. `dress_pow`'s phase on each segment differs from it on the `tw = 2` hop by
+  `cos (l_a / 2)`, `O (l_a^2)`; F0's read and the reads here take the same convention.
 
 ## 3. Instrument, gates and plants
 
@@ -94,50 +101,70 @@ instrument's. The strength `λ` multiplies the form's mass (`m = λ F (k)`) so t
 closing plants carry over; the read is at `λ = 1`.
 
 **Gates, by reference.** HAND-6's G-ZT, G-Z0 to G-Z8 (with amendments 1, 2, 4) and outcome 2's test, on each read
-form, each at its own bar, with the grid `N` from G-Z0's strip at that form (the count exact before it runs, from
-`N`); HAND-5's electron gates (G-W0 to G-W9, G-W5's electron clause, amendment 1's `Q`, amendment 3's axis mean), at
-levels 3 and 4. G-Z4 runs at `λ = 0`, where every form's mass is zero.
+form, each at its own bar; HAND-5's electron gates (G-W0 to G-W9, G-W5's electron clause, amendment 1's `Q`, amendment
+3's axis mean), at levels 3 and 4. G-Z4 runs at `λ = 0`, where every form's mass is zero. The origin's constants
+(`C_O`, `C_long`), G-Z2's forms and G-Z5 carry over unchanged (F3 and F5 equal `G / 3` through second order;
+`g_s'' (0) = tw_s^2 / 3`, F0's `m2` at the origin); G-Z0's gap-law window moves by about `6e-6` at `|k| = 0.1`, inside it.
+
+**The survey of each form, before any carrier integral.** Every number HAND-6's gates take from F0's band structure is
+read again on F3 and on F5 by the referee (`holon_unify::hand6`, G-Z0's own procedure), with the form's mass, and
+recorded in an amendment committed alone before any integral of the carrier on that form: the gap's minima off the
+origin `g_f` and the strip `δ_f` (in place of `0.11104` and `0.0687`); the grid `N = N' + 32`,
+`N' = 32 ⌈17.5 / (32 δ_f)⌉`, `N'' = N - 64`, and the count of calls (in place of `288, 256, 224`); G-Z3's forecast from
+`δ_f`; G-Z8's cut `r_c = max (0.1, 2 g_f / 3)`, its gap bar `0.99 g_f` and its denominator bound; and at HAND-1's 20
+ridge points the four-band half-gap and the bound `max (dist (ω, π Z), dist (m_f, π Z))` with the form's mass `m_f`.
+The ridge clause then reads: the half-gap at the 20 ridge points is at least the bound within `1e-12`, and at least
+`g_f`; where the bound falls below `0.95` (F3's mass is below `1` on the ridges), the ridges are held by the strip
+instead, the line family of G-Z0 taking the three axis lines through each of the 20 points, so `δ_f` covers them.
+`g_f >= 0.05` stands as G-Z0's bar, else that form is NOT READ. Every bar so re-derived is the stake's rule applied to
+the form's survey; no bar is set from a value of the read.
 
 **New gates, on the mass.**
 
 - **G-M0, the instrument against its referee.** At `λ = 1` on each read form, at HAND-6's 1,400 fixed modes and the
   twelve combinations and at 1,000 electron loop points (HAND-5's point set), `m`, `m1_a` and `m2_a` and the point's
   output from the kernel equal the referee's in every bit; at `f = 0` they equal the frozen instrument's in every bit.
-- **G-M1, the referee against the hops.** On a periodic lattice of `L = 64` cells of the hops' own step on each axis
-  (`L^3` modes, the link a plane wave of momentum `l` on the lattice, amplitude `ε = 1e-4`), the referee builds each
-  hop's unitary with the link's phases, takes the form by its functional calculus (F5) or the ordered product (F3),
-  and reads the matrix elements `<p + l| m^A |p>` and `<p| m^A |p>` at first and second order in the link's amplitude
-  `ε` by the symmetric pairs at `ε = 1e-3` and `5e-4`, Richardson in `ε^2` (truncation `O (ε^4) ~ 1e-13`; rounding
-  `1e-16 / ε` at first order and `1e-16 / ε^2 = 4e-10` at second). At 200 seeded pairs `(p, l)` (LCG seed
-  `0x4838_2026`), 100 with `l` along `a` and 100 across it, the referee's `m1_a` matches within `1e-10 (1 + |m1_a|)`
-  and `m2_a` within `1e-8 (1 + |m2_a|)`. And the referee's `m (p)` for F3 against `1 - exp (-Γ (p))` with `Γ` F5's, within `1e-14 (1 + |m|)`, at the
-  1,400 modes.
+- **G-M1, the referee against the hops.** The lattice unit is the `tw = 1` hop; `p` and `l` are lattice momenta
+  `2π n / L` (the LCG, seed `0x4838_2026`, draws the integers `n`); "along `a`" is `l` on `e_a`, "across `a`" is
+  `l_a = 0`. The referee builds each hop's unitary with the link's midpoint phase, a plane wave of amplitude `ε`, and
+  takes the form: F5 on a lattice of `L = 64`, each hop diagonalised line by line (`64 x 64`), `Σ_s g_s (T_s^A)` by its
+  eigendecomposition; F3 on a lattice of `L = 16` (`4,096` modes), `1 - exp (-Γ^A)` by the eigendecomposition of the
+  Hermitian `Γ^A`. It reads `<p + l| m^A |p>` and `<p| m^A |p>` at first and second order in `ε` from the symmetric pairs
+  at `ε = 1e-2, 5e-3, 2.5e-3`, two Richardson stages (truncation `O (ε^6) ~ 1e-12`). The rounding floor is
+  `n u max |g| / ε^2`, with `u = 1.1e-16`, `n` the dimension diagonalised (`64` or `4,096`) and `max |g| = 13.2`:
+  `1.5e-8` (F5) and `9.5e-7` (F3) at second order, at `ε = 2.5e-3`, and `ε` times that at first order. At 200 pairs
+  `(p, l)`, 100 along `a` and 100 across it, on each form, the referee's `m1_a` matches within `1e-8 (1 + |m1_a|)` (F5)
+  and `1e-7 (1 + |m1_a|)` (F3), and `m2_a` within `5e-8 (1 + |m2_a|)` (F5) and `3e-6 (1 + |m2_a|)` (F3), each about
+  three times its floor. And the referee's `m (p)` for F3 against `1 - exp (-Γ (p))`, `Γ` F5's computed as
+  `-ln Π_s r_s`, within `1e-14 (1 + |m|)` at the 1,400 modes.
 - **G-M2, the node masses.** At the ten orbit representatives of `NoLogAtOne.rep`, the referee's `m` at `λ = 1` equals
   section 7's closed forms within `1e-13`: F5: `0`, `4 ln (6/5) + ln 2 = 1.4224334`, `5 ln 2 = 3.4657359`,
-  `4 ln 3 = 4.3944492`, `8 ln 3 = 8.7888983`, `12 ln 3 = 13.1833475`, the corners `3 (4 ln (3/2) + ln 3) = 8.1613576`
+  `4 ln 3 = 4.3944492`, `8 ln 3 = 8.7888983`, `12 ln 3 = 13.1833475`, the corners `3 (4 ln (3/2) + ln 3) = 8.1614182`
   (two orbits), and the two golden orbits; F3: `1 - exp (-Γ)` at each.
 
 **New plants.** A plant fails when its gate stays green with the plant in.
 
-- **P-M0** (in the kernel): the form's argument scaled by `1 + 1e-6` (`tw_s x -> (1 + 1e-6) tw_s x` inside `g_s` and
+- **P-M0** (in the kernel): the form's argument scaled by `1 + 1e-6` (`tw_s x -> (1 + 1e-6) tw_s x` in `g_s` and
   `r_s`). G-M0 must fail (bits differ; the mass moves by about `1e-6` relative at `|k| ~ 1`).
-- **P-M1** (in the referee): the same scaling in the referee alone. G-M1 must fail (the referee's `m1_a` moves by about
-  `1e-6 (1 + |m1|)` against the lattice, `1e4` times its bar) and G-M2 must fail (`12 ln 3` moves by `2.6e-6` at
-  `(π, π, π)` against `1e-13`).
+- **P-M1** (in the referee): the same scaling in the referee alone, not in the lattice it is checked against. G-M1
+  must fail (the referee's `m1_a` moves by about `1e-6 (1 + |m1_a|)`, `100` times F5's bar and `10` times F3's) and G-M2
+  must fail (the first order vanishes where every `sin (tw_s k_a) = 0`, at `(π, π, π)`, `π e_a` and `(π, π, 0)`; it
+  moves `(2π/3) e_a` by `2.42e-6`, `(π/3) e_a` by `2.66e-6` and the corners by `9.42e-6`, against `1e-13`).
 - **P-M2** (in the referee, F5): `m1_a` and `m2_a` taken at the midpoint, `-Σ g_s' (p_a + l_a / 2)` and `Σ g_s'' (p_a)`,
   the linear form's convention applied to `g_s`. G-M1 must fail on the pairs with `l` along `a` (the convention is
   exact only for a single cosine; its error is `O (l_a^2)` and computed by the referee at the 100 pairs before the read,
   recorded beside the bar).
-- **P-M3** (in the referee, F3): the product taken in the reversed order. G-M1 must fail on the pairs with `l` across
-  `a` (the order changes the first-order vertex by the commutator of the factors across `a`, computed by the referee
-  at the 100 pairs before the read, recorded beside the bar).
+- **P-M3** (in the referee, F3): the pair term `Σ_± f[Γ_p, Γ_p, Γ_{p±l}] m1 m1` dropped from `m2_a^{F3}`. G-M1 must fail
+  on F3's second order (the dropped term is computed by the referee at the 200 pairs before the read and recorded
+  beside the bar; it is nonzero wherever `m1_a^{F5} ≠ 0`).
 - **P-M4** (in the driver): the selector set to F0 on the light line and F5 on the electron line. G-M0 must fail (the
   point's output differs from the referee's at the form named in the record).
 
 Every plant of HAND-6 (P-Z0 to P-Z9, P-Z1c, P-Z5b, P-Z5c) and of HAND-5 stands by reference on each read form. P-Z0's
 strength on F5 is the closing nearest the read, `λ = 4π / (12 ln 3) = 0.953200` (the orbit `(π, π, π)`, `j = 4`;
 `closing_cases` with the orbit's F5 mass); on F3 it is `λ = π / (1 - 3^-12) = 3.141599` (the same orbit; every F3 node
-mass is below `1`, so no closing lies in `(0, π)`).
+mass is below `1`, so no closing lies in `(0, π)`); this strength is three times the read's, within the kernel's
+`λ <= 4`, and the plant is a check of G-Z0 and G-Z8 only.
 
 ## 4. Outcomes: exactly one per form, taken in this order
 
@@ -167,7 +194,11 @@ are read.
   the electron one price at the form's full strength; that form is the walk's map from leak to mass on this carrier.
   The derivation that names it (campaign 100b) is then written from the record, and the row moves only with it.
 - **ONE-SPEED on both:** two forms give one speed; reported, and the run that separates them is named.
-- **LIGHT-SLOWER or LIGHT-FASTER on both read forms:** `d` per form; no form of 100b's three gives one speed at full
+- **LIGHT-SLOWER on one read form and LIGHT-FASTER on the other:** the two forms bracket one speed; reported, and the
+  read between them (the forms joined by a strength, or the derivation of 100b) is named.
+- **NOT READ on one form and read on the other:** the read form's line stands as its branch; the other is made again
+  after its fault is fixed by an amendment.
+- **LIGHT-SLOWER on both or LIGHT-FASTER on both read forms:** `d` per form; no form of 100b's three gives one speed at full
   strength, and the strength of one speed stays HAND-6's `λ* = 0.946455` on F0, owed.
 - **NOT READ:** the gate and its number; the read is made again after the fault is fixed by an amendment.
 - No outcome moves a row of the fair table. A row moves by a derivation with its record.
@@ -189,7 +220,7 @@ ladder does not order them.
   the orbit masses `K_b` and their half-gaps on F3: `0`, `0.758873` (`(π/3) e_a`, half-gap `0.758873`, the smallest),
   `0.96875`, `0.987654`, `1 - 3^-8`, `1 - 3^-12`, `0.999715` (both corner orbits), `0.8295` (`θ ε`), `1.0000`
   (`(π - θ) ε`); on F5: `0`, `1.422433`, `3.465736` (half-gap `0.324143`, the smallest), `4.394449` (`1.252856`),
-  `8.788898` (`0.635884`), `13.183347` (`0.616976`), `8.161358` (`1.263420`, both corner orbits), `1.7691` (`1.3725`),
+  `8.788898` (`0.635884`), `13.183347` (`0.616976`), `8.161418` (`1.263360`, both corner orbits), `1.7691` (`1.3725`),
   `11.7395` (`0.8269`). F5's closings in `(0, 1]` for `λ F5`: `0.906472` (`(2π/3) e_a`), `0.953200` (`(π, π, π)`,
   `j = 4`) and lower ones; none at `λ = 1`.
 - `K = G / 3 > 1` on `98.72 %` of a `96^3` grid.
@@ -207,7 +238,7 @@ M-VERDICT-DROPS-A-STAKE
 
 - M-PLANT-OBS, M-PLANT-SECTOR: each new gate carries a plant naming its failing number, nonzero in the sector it acts
   on: P-M0 in the kernel's mass (G-M0), P-M1 in the referee's mass and vertices (G-M1, G-M2), P-M2 in the longitudinal
-  vertex (G-M1's pairs along `a`), P-M3 in the transverse vertex's order (G-M1's pairs across `a`), P-M4 in the driver's
+  vertex (G-M1's pairs along `a`), P-M3 in F3's second-order pair term (G-M1's second order on F3), P-M4 in the driver's
   selector (G-M0). HAND-6's and HAND-5's plants stand on each read form.
 - M-CONTROL-CANNOT-FAIL: G-M0 at `f = 0` is an identity with the frozen instrument and carries P-M4; G-M2 carries P-M1.
 - M-BOUND-HYPOTHESIS-UNMET: `node_carrier` needs `U = s · 1` at the nodes, which the beat gives whatever the mass;

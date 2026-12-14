@@ -2,7 +2,8 @@
 
 Draft 2026-12-14 (9604edba), revised after one adversarial review (`hand8_prefreeze/REVIEW.md`: FIX THEN FREEZE;
 1 blocker, 2 majors, 3 should-fix, 3 notes); every item is answered and applied in one pass
-(`hand8_prefreeze/REVIEW_RESPONSE.md`). Freezing is the research lead's. No code for this stake exists. Campaigns 44 and 100b, the first owed edge of
+(`hand8_prefreeze/REVIEW_RESPONSE.md`). FROZEN 2026-12-14 at 1f8173c6 on the lead's word, under the research lead's
+standing direction. No code for this stake exists. Campaigns 44 and 100b, the first owed edge of
 `STEELMAN.md` ("the hand"). Records will be `conformance/unify/hand8_runs/`. `HAND6_STAKE.md` with amendments 1 to 5
 and `HAND5_STAKE.md` with amendments 1 to 3 are used by reference where named; every clause of theirs not changed here
 stands as frozen.

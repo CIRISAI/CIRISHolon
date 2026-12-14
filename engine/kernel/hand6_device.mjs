@@ -40,7 +40,7 @@ class Server {
   kill() { try { process.kill(this.p.pid, 'SIGKILL'); } catch (e) { /* gone */ } }
 }
 
-export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits, active, modesOf, sumsOf, sums, counts }) {
+export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits, active, modesOf, sumsOf, sums, counts, keep }) {
   let dev = null, lockProc = null, start = 0, killed = false, endSlice = false, devSecs = 0, sessions = 0;
   const t0 = Date.now();
   const watch = setInterval(() => {
@@ -73,6 +73,7 @@ export async function runDevice({ rules, devThreads, slice, lam, plants, nUnits,
       const I = await dev.run(ks, ws.length);
       sums[u] = sumsOf(ks, ws, I);
       counts[u] = ws.length;
+      if (keep) keep(u, sums[u], counts[u]);
       if (slice > 0 && (endSlice || (Date.now() - start) / 1000 >= slice)) await release();
     }
   } finally {

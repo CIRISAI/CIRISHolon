@@ -3,7 +3,7 @@
 // worker threads) or on the device server (gpu/hand6_points, --rules); the host forms every sum in the binding order.
 // usage: node hand6_drive.mjs <lam> <N> <plants> <threads> [--nr n --nc n --np n] [--hscale 0.5] [--plant-onesided]
 //        [--plant-hball] [--rules path] [--slice s] [--dev-threads T] [--wasm path]
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { spawn, execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -114,7 +114,6 @@ if (!isMainThread) {
   const dv = new DataView(X.memory.buffer);
   const OUT = X.h5_out_ptr();
   const cfg = { ...cfgBase, lay: ballLayout(cfgBase.nr, cfgBase.nc, cfgBase.np) };
-  const res = [];
   for (const u of units) {
     const { ks, ws } = unitModes(u, cfg);
     const n = ws.length;
@@ -129,9 +128,10 @@ if (!isMainThread) {
         I[NC * i + j] = v;
       }
     }
-    res.push({ u, acc: unitSums(ks, ws, I, cfg.onesided), n });
+    // each unit as it is summed (amendment 2: the main thread checkpoints it)
+    parentPort.postMessage({ u, acc: unitSums(ks, ws, I, cfg.onesided), n });
   }
-  parentPort.postMessage(res);
+  parentPort.postMessage({ done: true });
 } else {
   const raw = process.argv.slice(2);
   const pos = [];
@@ -150,6 +150,7 @@ if (!isMainThread) {
     else if (a === '--slice') o.slice = Number(raw[++i]);
     else if (a === '--dev-threads') o.devThreads = Number(raw[++i]);
     else if (a === '--wasm') o.wasm = raw[++i];
+    else if (a === '--checkpoint') o.checkpoint = raw[++i];
     else if (a.startsWith('--')) { console.error(`unknown option ${a}`); process.exit(2); }
     else pos.push(a);
   }
@@ -164,20 +165,44 @@ if (!isMainThread) {
   // --no-ext, --no-ball: the units of the other part only (the reader adds the parts of separate runs); the skipped units sum zero
   const active = (u) => (u < N ? !o.noExt : !o.noBall);
   for (let u = 0; u < nUnits; u++) if (!active(u)) { sums[u] = new Float64Array(NL); counts[u] = 0; }
+  // amendment 2: the checkpoint, keyed without the device options
+  const done = new Uint8Array(nUnits);
+  let resumed = 0;
+  const key = `key lam=${pos[0]} N=${N} plants=${plants} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale} onesided=${+o.onesided} hball=${+o.hball} no_ext=${+o.noExt} no_ball=${+o.noBall}`;
+  if (o.checkpoint) {
+    if (existsSync(o.checkpoint)) {
+      const lines = readFileSync(o.checkpoint, 'utf8').split('\n');
+      if (lines[0] !== key) throw new Error(`the checkpoint ${o.checkpoint} is for another run: ${lines[0]}`);
+      for (const ln of lines.slice(1)) {
+        const w = ln.trim().split(' ');
+        if (w.length !== NL + 2) continue;
+        if (!w.slice(2).every((x) => /^0x[0-9a-f]{16}$/.test(x))) continue;
+        const u = Number(w[0]);
+        if (!(u >= 0 && u < nUnits) || !active(u) || done[u]) continue;
+        const acc = new Float64Array(NL);
+        for (let l = 0; l < NL; l++) { bb[0] = BigInt(w[2 + l]); acc[l] = ff[0]; }
+        sums[u] = acc; counts[u] = Number(w[1]); done[u] = 1; resumed++;
+      }
+    } else writeFileSync(o.checkpoint, key + '\n');
+  }
+  const hexs = (acc) => Array.from(acc, (v) => hex(v)).join(' ');
+  const keep = (u, acc, n) => { if (o.checkpoint) appendFileSync(o.checkpoint, `${u} ${n} ${hexs(acc)}\n`); };
+  const todo = (u) => active(u) && !done[u];
+  if (o.checkpoint) console.error(`checkpoint: ${resumed} unit(s) taken from ${o.checkpoint}`);
   const t0 = process.hrtime.bigint();
   if (!o.rules) {
     const wasmBytes = readFileSync(o.wasm);
     const per = Array.from({ length: threads }, () => []);
-    { let i = 0; for (let u = 0; u < nUnits; u++) if (active(u)) per[(i++) % threads].push(u); }
-    const parts = await Promise.all(per.filter((x) => x.length).map((units) => new Promise((res, rej) => {
+    { let i = 0; for (let u = 0; u < nUnits; u++) if (todo(u)) per[(i++) % threads].push(u); }
+    await Promise.all(per.filter((x) => x.length).map((units) => new Promise((res, rej) => {
       const w = new Worker(fileURLToPath(import.meta.url), { workerData: { wasmBytes, lam, plants, cfgBase, units } });
-      w.once('message', res); w.once('error', rej);
+      w.on('message', (r) => { if (r.done) res(); else { sums[r.u] = r.acc; counts[r.u] = r.n; keep(r.u, r.acc, r.n); } });
+      w.once('error', rej);
     })));
-    for (const part of parts) for (const r of part) { sums[r.u] = r.acc; counts[r.u] = r.n; }
   } else {
     const { runDevice } = await import('./hand6_device.mjs');
-    await runDevice({ rules: o.rules, devThreads: o.devThreads, slice: o.slice, lam, plants, nUnits, active,
-      modesOf: (u) => unitModes(u, cfg), sumsOf: (ks, ws, I) => unitSums(ks, ws, I, o.onesided), sums, counts });
+    await runDevice({ rules: o.rules, devThreads: o.devThreads, slice: o.slice, lam, plants, nUnits, active: todo,
+      modesOf: (u) => unitModes(u, cfg), sumsOf: (ks, ws, I) => unitSums(ks, ws, I, o.onesided), sums, counts, keep });
   }
   // the exterior's slabs in i0 order, the ball's radial nodes in p order (section 2)
   const ext = new Float64Array(NL), ball = new Float64Array(NL);

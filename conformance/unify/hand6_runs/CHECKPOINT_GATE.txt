@@ -1,0 +1,3 @@
+The driver's checkpoint (SPEC_HAND6_DRIVE_AMEND2), host, 2026-12-13: lam = 0.3, N = 32, nr = nc = 24, np = 48, 2 threads; a run with --checkpoint stopped by its 12 s cap (exit 124) after 26 units, then resumed from the file:
+checkpoint: 26 unit(s) taken from /tmp/claude-1000/s/251638134553/scratchpad/ck.txt
+the resumed line equals the whole line of G_ZT_cpu_amend1 (build/gzt/drv2) in every field but threads= and secs=: RESUMED EQUALS WHOLE.

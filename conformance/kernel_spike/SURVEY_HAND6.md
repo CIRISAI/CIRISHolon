@@ -4,7 +4,9 @@
 cone's integrals; the certified HAND-5 point (`engine/kernel/kernel_h5.wasm`, digest `3cb5be4c`, the digest its pins
 record) evaluated pointwise at `λ = 0` and `λ = 0.5` only; the four-band band structure (no integrand) at
 `λ = 1` and at the ladder's strengths. No zone integral of any integrand was taken at any `λ`; no value of the
-integrand at `λ = 1` or at a ladder strength was computed; nothing ran on the graphics card.
+integrand at `λ = 1` or at a ladder strength was computed; nothing ran on the graphics card. Revised the same day
+with HAND-5's measured cost law for `I0` (section 10), HAND-1's ridges (section 11), and the window `(0.79448, 1]`
+that `NoLogAtOne.lean` (main, #420) fixes for the ladder (sections 5 and 9).
 
 ## The verdict
 
@@ -21,7 +23,9 @@ integrand at `λ = 1` or at a ladder strength was computed; nothing ran on the g
 3. Off the origin the integrand is analytic, but its narrowest strip is `0.0687`, set by eight near-closings of gap
    `0.111` just off the corners (the mass's gradient moves them off the nodes, where HAND-5's `q* = 0.283` is read):
    a plain periodic grid needs `N = 288`, about `1.3e9` kernel calls for the read at `λ = 1` and `2.1e9` with its
-   resolution check (`6e8` and `9e8` with balls at the corners), against `2.7e11` for HAND-5's light read.
+   resolution check (`6e8` and `9e8` with balls at the corners), against `2.7e11` for HAND-5's light read. HAND-1's
+   ridges are not there at `λ = 1`: the mass lifts their floor to a gap of `1.17` and more. The read needs `1.3e-5`
+   on each line's integral where the fit route's `I0` needs `2.5e-11`.
 
 ## 1. What the read is, from the definitions
 
@@ -138,8 +142,9 @@ So the constant is derived for HAND-5's own integrand with the filled state at `
 **Gapped off the origin.** In each spin sector `W = cos ω (cos m - i sin m τ_x) ∓ i sin ω τ_z` (the referee's factored
 form), `cos Φ = cos ω cos m`. A gap closes only where `|cos ω| = 1` and `|cos m| = 1`: at a node of the beat with
 `m ∈ π Z`. At `λ = 1` the nodes' `dist (m, π Z)` are `0.2832` (corners), `0.4749` (`π e_a`), `0.6416` (`(2π/3) e_a`),
-`0.9499` (`(π, π, 0)`), `1.1667` (`(π/3) e_a`), `1.4248` (`(π, π, π)`), `1.5223` and `1.5163` (the two orbits off the
-axes): none near `0` or `π`.
+`0.9499` (`(π, π, 0)`), `1.1667` (`(π/3) e_a`), `1.4248` (`(π, π, π)`), `1.5223` and `1.5162` (the two orbits off the
+axes): none near `0` or `π`. These are `NoLogAtOne.lean`'s half-gaps in closed form (`gapped_at_one`, `massless_at_one`:
+at `λ = 1` the origin is the only massless node), and a gap closes exactly where `sin m = 0` (`mix_scalar_iff`).
 
 **The filled projector has no singularity of its own.** `P_F = [1 - (cos ω sin m τ_x + (v·σ) τ_z) / sin Φ] / 2`: it
 depends on `k` through `cos ω`, `v`, `m` (entire) and `1 / sin Φ`. So the integrand's complex singularities are the
@@ -163,7 +168,10 @@ minima at `λ = 1`:
 | `1.42478` | 1 | `(π, π, π)` | `1.3180` |
 
 The strip is the imaginary part of the nearest zero of `sin^2 Φ` on a line parallel to an axis through the minimum
-(Newton in complex `t` on the beat's own fifteen hops at complex momentum). At the eight near-closings it is `0.0687`:
+(Newton in complex `t` on the beat's own fifteen hops at complex momentum). A scan of every axis line of a family of
+`3 x 48^2` lines (512 samples a line, Newton from each line's minimum, the origin's ball left out) finds the same
+smallest strip, `0.0687`, with 1 % of the lines' minima below `0.149` and the median `0.537`. At the eight
+near-closings it is `0.0687`:
 that, not the nodes' `0.283`, sets the convergence of a periodic grid and the radius of the integrand's Taylor series in
 `q` (the zone integral's own threshold sits near twice it, `0.137`).
 
@@ -171,7 +179,8 @@ that, not the nodes' `0.283`, sets the convergence of a periodic grid and the ra
 after subtracting `f / r^3` is still not smooth (`h(n) / r`), so a subtraction alone leaves a plain grid converging as
 `N^-2`. The origin needs its own ball, in spherical coordinates, with the angular rule first.
 
-**The closings.** `m = λ G / 3` passes `π Z` at a node at
+**The closings.** `m = λ G / 3` passes `π Z` at a node at (`NoLogAtOne.closing_cases`, `closings`; in `(π/4, 1]` only
+the orbit at `π - θ` closes, `closing_above_quarter`)
 
 | `λ` | orbit | `m` | log weight at the closing (units of `1/(12 π^2)`) |
 |---|---|---|---|
@@ -199,10 +208,12 @@ periodic product grid shifted by half a cell, `N ≡ 0 (mod 4)`, which puts no p
 is a multiple of `π/6` or irrational).
 
 **Rate.** For a periodic function analytic in a strip of width `δ` the grid's error is about `2 P e^{-δN}` for each
-of the three directions, `P` the integral of the narrow peaks. The eight corner regions carry about `0.05` each
-(`(8/3) / (12 π^2)` times the logarithm of their scale over their gap), `P ≈ 0.4` with no cancellation counted. With
-`δ = 0.0687`: `5e-7` at `N = 224`, `5.5e-8` at `256`, `6e-9` at `288`. The stake's rule takes the check grid `N'` at
-`δ N' >= 17.5` and the read at `N = N' + 32`: `N' = 256`, `N = 288` at `λ = 1`.
+of the three directions, `P` the integral of the narrow peaks; `S`'s peaks go as `Φ^-3`, a singularity of order `3/2`
+at the complex zero, whose Fourier coefficients carry a further `(δ n)^{1/2}`. The eight corner regions carry about
+`0.05` each (`(8/3) / (12 π^2)` times the logarithm of their scale over their gap), `P ≈ 0.4` with no cancellation
+counted. With `δ = 0.0687`: `2e-6` at `N = 224`, `2.3e-7` at `256`, `2.7e-8` at `288`. The stake's rule takes the check
+grid `N'` at `δ N' >= 17.5` and the read at `N = N' + 32`: `N' = 256`, `N = 288` at `λ = 1`. The convergence is
+geometric at that rate everywhere off the origin's ball: no ridge crosses the grid at `λ = 1` (section 11).
 
 **Count.** Each point of the read takes 52 kernel calls: the scalar on three axes and the link `A_a` on the three axes
 of `q` (the six transverse pairs and the three longitudinal checks), four calls each, with each field's `q = 0` call
@@ -223,19 +234,23 @@ what the resolution gate measures. The certified point costs 32 to 41 microsecon
 for the spike's bit-identical variant (`SPIKE_H5_LIGHT.md`), and the certified device layout takes 1.7 to 3.9 million
 calls a second (branch `hand1/h5-light-gpu`): the read is minutes on the device and hours on four threads.
 
-**The ladder's grids** (the strip at the smallest of the gap's minima, the same rule):
+**The ladder's grids**, in the window `(0.79448, 1]`, where light's price is a smooth function of the strength next to
+the walk's own: the one closing in `(π/4, 1]` is the orbit at `π - θ`, at `2 π / M_9 = 0.79448`
+(`NoLogAtOne.closing_above_quarter`). The strip is the smaller of the two scans (the lines through the gap's minima and
+the `3 x 48^2` family); the same rule:
 
-| `λ` | interval | smallest gap | strip | `N'`, `N` | points |
-|---|---|---|---|---|---|
-| `0.25` | `(0, π/8)` | `0.2886` | `0.0963` | 192, 224 | `1.83e7` |
-| `0.46` | `(0.397241, π/6)` | `0.2551` | `0.1701` | 128, 160 | `6.2e6` |
-| `0.556` | `(π/6, 3π/16)` | `0.1198` | `0.0961` | 192, 224 | `1.83e7` |
-| `0.687` | `(3π/16, π/4)` | `0.4967` | `0.2272` | 96, 128 | `3.0e6` |
-| `0.9` | `(0.794481, π/3)` | `0.3453` | `0.1719` | 128, 160 | `6.2e6` |
-| `1` | `(0.794481, π/3)` | `0.1110` | `0.0687` | 256, 288 | `4.07e7` |
+| `λ` | smallest gap | strip | `N'`, `N` | exterior points |
+|---|---|---|---|---|
+| `0.82` | `0.1876` (4, beside the orbit at `π - θ`) | `0.1387` | 128, 160 | `6.2e6` |
+| `0.86` | `0.4008` (4) | `0.1908` | 96, 128 | `3.0e6` |
+| `0.90` | `0.3453` (4) | `0.1702` | 128, 160 | `6.2e6` |
+| `0.95` | `0.2318` (4) | `0.1497` | 128, 160 | `6.2e6` |
+| `1` | `0.1110` (8) | `0.0687` | 256, 288 | `4.07e7` |
 
-`9.3e7` exterior points and `3.8e6` in the six origin balls, `5.0e9` calls for light's whole ladder with its checks. Below `λ = 1/4` every cone's gap falls with
-`λ` and a plain grid's `N` grows as `1/λ`: `1/16` and `1/64` stay HAND-5's finite-`q` reads.
+`6.2e7` exterior points and `3.2e6` in the five origin balls, `3.4e9` calls for light's ladder with its checks; the
+electron's four new strengths are four Route R lines at level 3 on HAND-5's electron instrument. Below the window, at
+`λ = 1/4`, the strip is `0.0977` (the line family) and `N = 224`; as `λ -> 0` every cone's gap falls with `λ`, the
+ridges of section 11 come back with it, and a plain grid's `N` grows as `1/λ`.
 
 ## 6. What makes the route fail, and what does not
 
@@ -282,13 +297,99 @@ value at `π/3`, and `λ = 1` sits there; and to `-∞` at both ends of `(3π/16
 The electron's line holds the photon in its first band `F`, which reaches none of the closing orbits, so `delta_f(λ)`
 is continuous on `(0, π/3]`. Then `d = delta_gamma - delta_f` **has a zero in `(0, π/8)` and one in
 `(0.397241, 0.589049)`**: the carrier has strengths at which light and the electron share one one-loop speed, forced by
-the closings. What the read decides is whether the walk's own strength, `λ = 1`, is one; the ladder of section 5
-locates the zeros where it is not.
+the closings. Both lie below the closing at `0.79448`, across which light's price is not continuous with its value at
+the walk's strength: they are their own branch, stated as derived and not located by the read. In the window
+`(0.79448, 1]` the price rises from `-∞` at the closing (the orbit at `π - θ` returns with `-10.0388`), so a zero of `d`
+lies in the window exactly when `d > 0` somewhere in it, and the ladder of section 5 locates it. What the read decides
+first is whether the walk's own strength, `λ = 1`, is one.
+
+## 10. Against HAND-5's cost law for `I0`
+
+HAND-5's third driver writes each light line as `E2 = I0 + ID`, `I0` the zone integral of the link's integrand at
+`q = 0` (`hand5_gdrive.mjs --i0`). Its cost on the card (`hand5_runs/COST_I0.txt`, branch `hand1/h5-light-gpu`, commit
+`9b7248e6`; `λ = 1`, the link `A_1`): 361,502,720 rule points at `1e-7` and 714,004,480 at `2.5e-8`, the law
+`points = 7.14e8 (tol / 2.5e-8)^-0.50`, at 2.22 million points a second. The fit route stakes `I0` at `2.5e-11`
+(`2.1e10` to `2.4e10` points, 9,500 to 10,900 card seconds each), because it reads `Z = (I0 + ID) / (6 q^2)` with
+`q_min^2 = 3.9e-5`.
+
+**The tolerance a zero-momentum read needs.** Each line integrates `E_X = (2 π)^-3 PV ∫ [I_X]_2 d^3 k`, and the read is
+`D0 = -(E_φ + E_A) / 6 + C_O`, so a tolerance `τ` on each line moves `D0` by at most `τ / 3` and `delta` by `τ / 6`. The
+stake's resolution bar `N_gamma = (3/2) max |ΔD0| <= b / 3` allows `|ΔD0| <= 2b/9 = 4.4e-6`: `τ = 1.3e-5` meets it
+exactly, and `τ = 4.4e-6` leaves the noise at a third of the bar. Nothing is divided by `q^2`: the lines need `1.3e-5`
+where the fit route's `I0` needs `2.5e-11`, five and a half decades looser.
+
+**On the measured law.** `3.1e7` points a line at `τ = 1.3e-5`, `5.4e7` at `4.4e-6`. `S` takes five calls a point (the
+Richardson pair) where `I0` takes one, so at the measured 2.22 million calls a second a line is 70 to 120 card seconds,
+and the twelve lines (3 scalar, 6 transverse, 3 longitudinal) 840 to 1,460 s; on the register layout's second form
+(3.7 to 5.1 million link calls a second, `0d99acd9`) about half that.
+
+**Why the law is a floor for `S`, not its estimate.** Off the origin `S` has `I0`'s singular set (the zeros of
+`sin^2 Φ`, strip `0.0687` at the near-closings): the two integrands are analytic on one domain. Two things differ. At
+the near-closings `I0`'s integrand, `∂_a^2` of the filled phases, peaks as `Φ^-1`, and `S` as `Φ^-3`,
+`1 / Φ_min^2 = 81` times taller on the same width `Φ_min / v`; on the law a peak 81 times taller at the same width costs
+as a tolerance 81 times tighter there, up to 9 times the points. At the origin `I0` goes as `1 / |k|`, which an
+adaptive cube integrates; `S` goes as `f / |k|^3` with zero mean, conditionally convergent, and a Cartesian cube returns
+the cube's own constant: `S`'s origin needs the spherical ball, off the law. An adaptive driver for `S` is `5.4e7` to
+`4.9e8` points a line, `3.2e9` to `2.9e10` calls for the twelve lines.
+
+**The stake's grid against that.** The periodic grid evaluates all twelve lines at each point: `2.39e7` points at
+`N = 288`, `1.24e9` calls, a count exact before it runs. At the first form's rates (3.25 to 3.95 million scalar calls a
+second, 2.22 million link) that is about 500 card seconds, on the second form about 250; with the check grid
+`N' = 256`, about 850 and 420. It is below the adaptive law's floor of `3.2e9` calls, and its error has a derived rate.
+
+## 11. The ridges
+
+HAND-1's third driver found where its points go (`hand1_runs/DRIVE3_POINTWISE2.txt`, `SPEC_HAND1_DRIVE_AMEND5.md`,
+`KERNEL_B_LOG.md`, 2026-12-11): around the twelve on-axis nodes at `±π/3` and `±2π/3` the integrand is 20 to 52 times
+its mean on 1 % to 4 % of a face, and the ridges are lines that run from node to node, a climb of `|f|` from any point of
+one ending at an on-axis node or at an off-axis node `(±θ, ..)`, with `|f| / q^2` from `3e3` to `2e4` against a median of
+2, the same at every `q`. They are the massless beat's own band structure: the slow cones' valleys. The two slowest
+orbits, `(π/3) e_a` (`|det V| = 1/72`) and `θ ε` (`|det V| = 0.008362`), sit `1.016` apart, and between them the beat's
+gap `min (ω, π - ω)` runs in a valley whose floor is `0.010` to `0.075` (from `(π/3) e_0` to `(θ, -θ, θ)`, the floor
+found across the segment at eleven points, `0.02` to `0.12` off it). The pair denominator along that floor is what the
+driver pays for, and it does not depend on `q`.
+
+At `λ = 1` the mass lifts the floor. On the floor `ω ≈ 0`, so `cos Φ ≈ cos m` and the four-band gap is the mass there:
+`1.17` to `1.57` along the same path. Over the zone, the points where the beat's gap is below `0.1` and farther than
+`0.25` from every node (`0.03 %` of a `96^3` grid) have four-band gap at least `1.19` at `λ = 1`, median `1.40`. So:
+
+- the zero-momentum integrand at `λ = 1` carries no ridge: its features narrower than `0.4` are the origin's cone and the
+  near-closings, strips `0.0687` to `0.16` (section 4's line scan); these are what any adaptive rule refines at `λ = 1`,
+  for `I0` as for `S`;
+- the origin's ball does not touch them: they run between nodes `1.047` and `1.154` from the origin, beyond the ball's
+  transition, and at `λ = 1` the integrand there has a strip near `0.4`;
+- the grid estimate stands, geometric at `0.0687` with `S`'s `(δ n)^{1/2}`;
+- in the window `(0.79448, 1]` the floor's gap is the mass, at least `0.82 x 1.17 = 0.96`. The ridges come back as
+  `λ -> 0`, where the floor's gap falls with `λ`; there a grid needs an adaptive driver as HAND-1's third, or the
+  valley's own closed form. The window needs neither.
+
+## 12. What main's Lean carries, and the gate the read owes it
+
+`NoLogAtOne.lean` (39 theorems, main #420): at `λ = 1` the origin is the only massless node (`massless_at_one`), every
+other orbit gapped with its half-gap `dist (m, π Z)` in closed form (`gapped_at_one`), the massless count's share zero
+(`no_log_at_one`); the closings at `λ = j π / M` (`closing_cases`), in `(π/4, 1]` only `2 π / M_9`
+(`closing_above_quarter`). `GappedNoLog.lean`: a response bounded as `q -> 0` has no `ln (1/q)` (`bounded_no_log`), and
+the massive Dirac cone's is bounded (`gapped_no_log`). `NodeGap.lean`: on the 2 by 2 block a block within `ε` of a
+node's keeps its levels apart by `2 sin μ - 2 ε` (`node_sep_lower`). `NodeVertex.lean`: every vertex bounded
+(`node_no_log` on the block model). The full four-band carrier's piece is the 4 by 4 gap near each node, for which
+Mathlib lacks the spectral theorem for normal matrices and the Bauer and Fike bound (`NODE_GAP.md`); the research lead's
+ruling carries it as HAND-6's numeric gate (`NODE_VERTEX.md`).
+
+The zero-momentum route needs it in one form. Its denominators at `q = 0` are `1 / (2 i sin Φ)`, and the band
+projector's is `1 / sin Φ`, so the read rests on `sin Φ` bounded below at every point it evaluates and on `S` finite at
+each gapped node. Both are numeric: the four-band gap at every point of the grid and the balls at least `0.99` of the
+band structure's minimum (`0.11104` at `λ = 1`); and at each of the 35 nodes off the origin the mean of `ρ^3 S` on
+spheres `ρ = 1e-2` and `1e-3` falling by at least 500 (as `ρ^3`, by 1000, for a bounded `S`; a massless cone's mean is
+constant in `ρ`, the node's weight). The stake carries them as gate G-Z8, its plant read at `λ = 0`, where every node is
+massless and the means are the node table's.
 
 ## What was computed for this survey, and where
 
 All in node, outside the repository: the continuum expansions and ball integrals (sections 1, 2); the certified
 point's pointwise checks at `λ = 0` and `0.5` (section 2's table); the band structure at `λ = 0.25, 0.46, 0.5, 0.556,
-0.687, 0.9, 1` and at the two new closings, the gap's minima by a 60-point grid and descent, the strips by complex
-Newton (section 4, 5); the closings by `λ = 3 n π / G_node` (section 4). The stake has the referee recompute every
+0.687, 0.82, 0.86, 0.9, 0.95, 1` and at the two new closings, the gap's minima by a 60-point grid and descent, the
+strips by complex Newton on the lines through them and on the `3 x 48^2` line family at `λ = 0.25, 0.82, 0.86, 0.9,
+0.95, 1` (sections 4, 5); the ridge's valley floor and the valley points of a `96^3` grid at `λ = 0` and `1`
+(section 11); the closings by `λ = 3 n π / G_node` (section 4). Read, not computed: HAND-5's `I0` law
+(`COST_I0.txt`) and HAND-1's ridge records (sections 10, 11). The stake has the referee recompute every
 number it uses (the gap's minima, the strips, the grid sizes, the closings and the constants) before any integral.

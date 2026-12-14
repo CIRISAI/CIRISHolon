@@ -230,3 +230,9 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the first frame's owed edge as what fills the heavy states | `STEELMAN.md`, "The owed edges": the filling rate the first frame asks for, `428` times the published one (FIRST-FILL-1) |
 | `GANTT3.md` | where we stand, with front F before FIRST-FILL-1's read | `GANTT3.md`, front F |
+
+## 2026-12-13j
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the gauge couplings' row before the holonomics ruling | `STEELMAN.md`, the fair table's gauge couplings row: `1 / alpha_U = 8 pi` derived at the cell, its carry owed |

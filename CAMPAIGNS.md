@@ -696,8 +696,10 @@ The sources are opened in
   the act writes the step whole, the same kind of premise by which the record derives the read's width (a record
   written whole into one cell, `ReadWidth.one_bit_iff`). The read's quarter turn does not fix the act's angle
   (`quarter_refused`). With `hfill` the chain closes: `g^2 = 1/2`, `1 / alpha_U = 8 pi`, `(w A)^2 = 3` at first
-  order (`chain_first_order`). Owed: `hfill`, and a field the spectrum feels (a link that is not a site phase)
-  that fixes `A`.
+  order (`chain_first_order`). Ruled 2026-12-13 by the research lead: holonomics is a principle of the frame, a
+  record written whole into its cell at every scale (the read's bit, the step's word, the horizon's quarter nat per
+  Planck area), so `hfill` holds and `1 / alpha_U = 8 pi` is derived at the cell. Owed: the carry from the cell to
+  the meeting scale (this campaign), and the field the spectrum feels whose turn per hop is `w A`.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

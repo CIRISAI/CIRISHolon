@@ -205,6 +205,15 @@ the heavy-spectrum edge (campaigns 131, 130, 136). No stake carries it.
 Whether the gauge-couplings row moves. It stands today as "partly: 1 measured, two derived". This record proves the
 form and names the whole; it moves nothing.
 
+**Ruled, 2026-12-13.** The research lead ruled holonomics a principle of the frame: a record is written whole into
+its cell, at every scale. The read writes one bit whole into one cell (`ReadWidth.one_bit_iff`, the read's width);
+the step holds one word counted whole (`ClosedGroup.cell_of_sixteen`, the cell's length); the horizon holds a quarter
+nat per Planck area, one word for every square of the step (Jacobson's route, the expansion law and dark energy,
+`OBJECT.md` item 3). So `hfill` holds: the act writes the step whole, and the chain gives `g^2 = 1/2`, light's
+`3/16` and `1 / alpha_U = 8 pi` at the cell (`ForceWholeJoin.chain_first_order`), with `(w A)^2 = 3` the field's
+turn per hop. The row stays partly: carrying the coupling from the cell to the meeting scale is owed (campaign 136),
+and so is the field the spectrum feels whose turn is `w A`.
+
 ## Planted false statements
 
 Each was placed in a scratch copy of the file, after the true theorems, with the namespace renamed, and checked with

@@ -681,6 +681,13 @@ The sources are opened in
   `sin^2(theta / 4) = 3/16` exactly; at it the act misses with `(7/8)^8 = 0.344`. Owed: the theorem that fixes the
   act's angle, the same object as the hand's contact strength (campaign 44); and which whole, first order or exact,
   is the coupling's statement (the first order gives `8 pi`, the exact one `23.50`).
+  The act beside the hand (`lean/CIRISHolon/ForceWholeHand.lean`, 8 theorems): in the record's definitions the
+  act's angle, HAND-5's strength `lambda` and the kept beat's setting are three readings of one function, the read's
+  chance after a hop on colour's axis (the angle sits inside it, `lambda` multiplies its sum over the beat, the setting
+  multiplies the mode), and none is a function of another (`independent`, `angle_not_setting`). The definition that
+  joins them: the act's chance on a word is the hand's chance on one hop, `sin^2(theta t / 2) = lambda sin^2(w k_a /
+  2)`, so at `lambda = 1` the act's turn is the hop's own turn (`join_map`, `join_at_one`). The price `0.0205` fixes
+  no angle. Owed: whether the walk's act is that join, a definition and a theorem.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).

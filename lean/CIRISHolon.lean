@@ -68,3 +68,4 @@ import CIRISHolon.ClosedGroupBeat
 import CIRISHolon.ClosedGroupHand
 import CIRISHolon.ForceWhole
 import CIRISHolon.ForceWholeAct
+import CIRISHolon.ForceWholeHand

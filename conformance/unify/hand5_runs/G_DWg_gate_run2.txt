@@ -1,0 +1,7 @@
+G-DWg (i): match (CPU driver 4t, batched device driver; every bit pattern and count)
+G-DWg (ii): match (CPU driver 4t, batched device driver; every bit pattern and count)
+G-DWg (iii): match (CPU driver 4t, batched device driver; every bit pattern and count)
+G-DWg (iv): match (CPU driver 4t, batched device driver; every bit pattern and count)
+plant-order: one box summed in the reverse child order: {"task":2,"node":0,"depth":3,"d0":0,"d1":8.673617379884035e-19}
+P-DWg: NOT CAUGHT
+GATE G-DWg FAIL

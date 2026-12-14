@@ -1,0 +1,14 @@
+HAND-5 light: the cost law of the links' I0 (the zone integral at q = 0), for its cap at T(q_min) / 4 = 2.5e-11.
+2026-12-13. Device cost-only lines (values HIDDEN): hand5_gdrive.mjs 1 2 0 0.035 <tol> 0 4 4e9 --i0 --cost-only
+--slice 25 on the register layout's server (gpu/build_h5reg, certified), lam = 1, the link A_1. Raw: cost_i0/.
+
+tol       rule points   exterior      cubes         capped  card s   sessions  wall s
+1e-6      112,250,000   (the spike, CPU, cost/batch2: exterior 81.99M, cubes 30.27M)
+1e-7      361,502,720   296,960,000   64,542,720    0       160.7    7         2,110.6
+2.5e-8    714,004,480   590,217,216   123,787,264   0       321.0    13        2,160.5
+
+Exponent d log(points) / d log(1 / tol): 0.508 (1e-6 to 1e-7), 0.491 (1e-7 to 2.5e-8). Law: points = 7.14e8
+(tol / 2.5e-8)^-0.50. At 2.5e-11: 2.1e10 to 2.4e10 points an I0 (exponent 0.49 to 0.51), about 9,500 to 10,900 s of
+card each at the measured 2.22M points a second; P-W3's I0 at 2.5e-10: about 7e9 points, about 3,200 s.
+Cap for an I0 line at 2.5e-11: max_evals 4 x 2.4e10 = 9.6e10; its timeout counts card seconds: 2 x 10,900 = 21,800.
+Duty cycle measured on these two lines: 482 s of card in 4,271 s of wall, 11 %.

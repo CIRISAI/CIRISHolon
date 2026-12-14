@@ -1,0 +1,15 @@
+grace-sched: 112652-6a7107 queued: holon:gate G-DWa amend2, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 112652-6a7107 running (cap 2.0 GB, KSM merge on): nice -n 19 bash gate_hand5_drive_a.sh 12
+OK lam=0 field=0 axis=0 q=0.1 tol=3e-5 plants=0 threads=12 evals=205363200 kcalls=198285836 boxes=3208800 capped=0 ext_evals=118128640 ext_boxes=1845760 ext_capped=0 cube_evals=12404736 cube_boxes=193824 cube_capped=0 shell_evals=74829824 shell_boxes=1169216 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=6 drop=none secs=211.284 
+OK lam=0 field=2 axis=0 q=0.1 tol=7.5e-6 plants=0 threads=12 evals=274618368 kcalls=274618368 boxes=4290912 capped=0 ext_evals=260030464 ext_boxes=4062976 ext_capped=0 cube_evals=14587904 cube_boxes=227936 cube_capped=0 shell_evals=0 shell_boxes=0 shell_capped=0 centres=36 nested=0 i0_mode=1 amax=0.25 abig=0.3 octaves=0 drop=none secs=863.353 
+OK lam=0 field=2 axis=0 q=0.1 tol=2.25e-5 plants=0 threads=12 evals=213538816 kcalls=623371440 boxes=3336544 capped=0 ext_evals=118046720 ext_boxes=1844480 ext_capped=0 cube_evals=15616000 cube_boxes=244000 cube_capped=0 shell_evals=79876096 shell_boxes=1248064 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=6 drop=none secs=2041.977 
+OK lam=0 field=0 axis=0 q=0.05 tol=7.5e-6 plants=0 threads=12 evals=264269824 kcalls=257279164 boxes=4129216 capped=0 ext_evals=133693440 ext_boxes=2088960 ext_capped=0 cube_evals=12339200 cube_boxes=192800 cube_capped=0 shell_evals=118237184 shell_boxes=1847456 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=7 drop=none secs=584.742 
+G-DWa scalar: |E2(four-band, lam = 0) - (E2(list 0) + E2(list 1))| = 2.442e-8 against 0.00009 (within): ok
+G-DWa link A_1: |E2(four-band, lam = 0) - (E2(list 0) + E2(list 1))| = 8.079e-8 against 0.00009 (within): ok
+P-DWa (scalar at q = 0.05): |E2(four-band, lam = 0) - (E2(list 0) + E2(list 1))| = 6.313e-2 against 0.0009000000000000001 (beyond): ok
+P-DWa: CAUGHT
+GATE G-DWa PASS
+grace-sched: 112652-6a7107 done: rc 0, 3702 s, need 0.15 GB (memory.peak 0.15, estimate 0.5)
+--- comparison with G_DWa_gate.txt (old binary 300e3425..., 94c71900), the four count lines without secs= and the three differences and verdicts, character for character: identical
+kernel: 3cb5be4cba5d91b75fe72c428856fef0190464339f948c8c0c08af7574b05454
+wall: 3702 s at 12 threads, load average 42 to 65 during the run (old 6900 s)

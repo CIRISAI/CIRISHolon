@@ -1,0 +1,8 @@
+G-DWg CPU part (SPEC_HAND5_DRIVE_AMEND5 section 4), 2026-12-13: gate_hand5_gdrive.sh 2 build/gdwg --cpu-only (CPU driver, 2 threads, grace-sched).
+G-DWg digest (i)..(iv): the CPU driver's line with --box-digest equals its line without it (the stored lines of G-DWg runs 1-2), the field set aside
+G-DWg CPU PART PASS
+the CPU driver's box digests (the batched driver's must equal them):
+  (i) box_digest=0x41e82f77682ea90e evals=12834816 boxes=200544 
+  (ii) box_digest=0x0393d8a9d879e2dc evals=15960064 boxes=249376 
+  (iii) box_digest=0x505e0fd4f7fa1375 evals=16205824 boxes=253216 
+  (iv) box_digest=0xd75c598ba134ad94 evals=15960064 boxes=249376 

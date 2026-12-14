@@ -1,0 +1,13 @@
+The register layout, second form (gpu/hand5_reg2.cuh; SPEC_HAND5_GPU_AMEND1): the parts and masses by hand too, an instance keeping only H5_OUT and H5_STATUS; on the host (g++ -O2 -ffp-contract=off -fno-fast-math -DH5_HOST -DH5_LAYOUT_REG2), gpu/h5host_check.mjs on pins_hand5.json, 2026-12-13:
+H5HOST points   PASS 16384 items, 0 differ
+H5HOST special  PASS 72 items, 0 differ
+H5HOST refuse   PASS 14 items, 0 differ
+H5HOST box64    PASS 64 items, 0 differ
+H5HOST P-W2     CAUGHT diff_vs_planted_ref=0 diff_vs_unplanted=54
+H5HOST P-W3     CAUGHT diff_vs_planted_ref=0 diff_vs_unplanted=54
+H5HOST P-W5     CAUGHT diff_vs_planted_ref=0 diff_vs_unplanted=72
+H5HOST P-W8     CAUGHT diff_vs_planted_ref=0 diff_vs_unplanted=18
+H5HOST REV      EQUAL diff_vs_planted_ref=0 diff_vs_unplanted=72
+H5HOST P-W10    CAUGHT diff_vs_planted_ref=0 diff_vs_rev=72
+H5HOST PASS
+Device build (H5_LAYOUT=reg2 RULES=1 gpu/build_hand5.sh gpu/build_h5reg2): regime audit PASS on both PTX files, 0 spill bytes, stack frame 18,304 bytes.

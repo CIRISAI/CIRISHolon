@@ -551,11 +551,15 @@ const gpuTemp = () => {
   const done = new Array(nTasks);
   // the checkpoint: one row a finished task (its sums' bits and counts); a restarted line skips those tasks, each of
   // which is computed alone, so the line is the same in every bit
-  const lineKey = process.argv.slice(2).filter((a, i, v) => !['--slice', '--checkpoint', '--timeout', '--lock', '--no-temp'].includes(a) && !['--slice', '--checkpoint', '--timeout', '--lock'].includes(v[i - 1])).join(' ');
+  // the line's key: its arguments without the ones that change no bit of it (the device server, slices, limits, lock);
+  // every certified server gives the CPU driver's bits, so a line may resume on another
+  const noKey = ['--slice', '--checkpoint', '--timeout', '--lock', '--rules', '--dev-threads', '--batch'];
+  const keyOf = (v) => v.filter((a, i) => a !== '--no-temp' && !noKey.includes(a) && !noKey.includes(v[i - 1])).join(' ');
+  const lineKey = keyOf(process.argv.slice(2));
   if (ckptPath) {
     if (existsSync(ckptPath)) {
       const rows = readFileSync(ckptPath, 'utf8').split('\n').filter(Boolean);
-      if (rows[0] !== '# ' + lineKey) throw new Error(`checkpoint ${ckptPath} is another line's (${rows[0]})`);
+      if (keyOf(rows[0].replace(/^# /, '').split(' ')) !== lineKey) throw new Error(`checkpoint ${ckptPath} is another line's (${rows[0]})`);
       for (const r of rows.slice(1)) {
         const o = JSON.parse(r);
         done[o.task] = { task: o.task, acc0: parseF64(o.acc0), acc1: parseF64(o.acc1), evals: BigInt(o.evals), boxes: BigInt(o.boxes), capped: BigInt(o.capped), kcalls: BigInt(o.kcalls), dig: BigInt(o.dig), aw: o.aw ?? 0, am: o.am ?? 0 };

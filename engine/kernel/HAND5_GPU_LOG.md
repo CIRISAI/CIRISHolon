@@ -127,6 +127,16 @@ is owed before the read (sets its cap).
   same command; each line resumes from `light_gates.tsv.ckpt/<id>`.
 - Then: gw6b (needs I0_f2_p16 and I0_f3_p16 from the i0 set), then the reader with --gates-only once the read is in.
 
+### The second form (2026-12-13 night)
+
+- `gpu/hand5_reg2.cuh`: the parts and masses by hand; host check PASS (`REG_LAYOUT_HOST_2.txt`); device certificate
+  PASS with 7.4 to 8.7M scalar and 3.7 to 5.1M link points a second (`GATE_HAND5_GPU_reg2.txt`); G-DWg PASS on its
+  server (`G_DWg_gate_amend5.txt`). Build: `H5_LAYOUT=reg2 RULES=1 gpu/build_hand5.sh gpu/build_h5reg2`.
+- The gate queue moved to the second form's server mid-way through PW3_I0 (330 tasks were checkpointed on the first
+  form; a task's bits are the same on every certified server). The checkpoint's key now leaves out the server, the
+  slice length and the limits; restart: `SLICE=25 run_lines.sh build/gates_queue.tsv
+  conformance/unify/hand5_runs/light_gates.tsv --rules gpu/build_h5reg2/hand5_rules`.
+
 ### Stops
 
 - 2026-12-13: /home at 34 GB free (the brief's 35 GB line); nothing of this line running. The lead then set the line at

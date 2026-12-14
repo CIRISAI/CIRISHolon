@@ -1,0 +1,2 @@
+device: 13 session(s), 321.0 s on the card, 2160.5 s wall
+OK lam=1 field=2 axis=0 q=0.035 tol=2.5e-8 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=714004480 kcalls=714004480 boxes=11156320 capped=0 ext_evals=590217216 ext_boxes=9222144 ext_capped=0 cube_evals=123787264 cube_boxes=1934176 cube_capped=0 shell_evals=0 shell_boxes=0 shell_capped=0 centres=36 nested=0 i0_mode=1 amax=0.25 abig=0.3 octaves=0 drop=none secs=2160.489

@@ -57,6 +57,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("prediction", "the end panel's button: 'Predictions'"),
     ("ripple", "scene 13: 'These clouds seed the ripples we see in the sky' (what the scene is about)"),
     ("electron", "scene 17: 'Read once a beat, light and electron slow differently' (HAND-6's read)"),
+    ("fade", "FRAME.md scene 3: 'What lies across it fades a little'"),
 ];
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
@@ -295,7 +296,7 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
     let flat = frame_md.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(flat.contains(story::END_SENTENCE), "the end sentence is FRAME.md's, word for word");
     // and each scene's sentences are FRAME.md's, cut not rephrased: every sentence of a FRAME.md beat is in the file
-    for sc in story::SCENES.iter().filter(|s| [1, 3, 4, 5, 6, 7, 8, 11, 12, 14, 15, 17].contains(&s.n)) {
+    for sc in story::SCENES.iter().filter(|s| [1, 3, 18, 4, 5, 6, 7, 8, 11, 12, 14, 15, 17].contains(&s.n)) {
         for s in sc.sentences {
             let ok_in_frame = flat.contains(s) || flat.contains(&s.replace("traveling", "traveling").replace("left-over", "left-over"));
             let own = ["Each frame steps through the three directions in turn.", "Three frames make one beat, and the directions trade places like a braid."].contains(s);

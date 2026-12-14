@@ -41,4 +41,5 @@ docs/ladder/kernel.js
 docs/ladder/kernel_ladder.wasm
 docs/ladder/kernel_copies.wasm
 docs/ladder/kernel_landscape.wasm
+docs/ladder/kernel_line.wasm
 docs/ladder/kernel.wasm

@@ -433,7 +433,7 @@ impl Scene for Walk {
                     let d = view.dpr as f32;
                     let w = ((view.width - view.inset_right) as f32 * 0.6).min(420.0 * d);
                     let x0 = 0.5 * ((view.width - view.inset_right) as f32 - w);
-                    let y0 = 22.0 * d;
+                    let y0 = crate::SAY_TOP * d + 6.0 * d; // below the band the page keeps for its controls
                     let s = self.shares();
                     let mut x = x0;
                     for (k, v) in s.iter().enumerate() {
@@ -459,7 +459,7 @@ impl Scene for Walk {
                     let x0 = 0.5 * ((view.width - view.inset_right) as f32 - w);
                     let full = 180.0f32;
                     for (k, (v, text, c)) in [(TOP_ENGINE_GEV, format!("from the tau's mass: {TOP_ENGINE_GEV:.2} GeV"), AMBER), (TOP_MEASURED_GEV, format!("measured: {TOP_MEASURED_GEV:.2} GeV"), BONE)].into_iter().enumerate() {
-                        let y = 20.0 * d + k as f32 * 46.0 * d;
+                        let y = crate::SAY_TOP * d + 6.0 * d + k as f32 * 46.0 * d;
                         let len = w * v as f32 / full;
                         let mut q = Instance::new(Kind::Quad, [x0 + 0.5 * len, y + 9.0 * d, 0.0], [len, 18.0 * d, 0.0]).colour([c[0], c[1], c[2], 220]);
                         q.aux[0] = 4.0 * d;

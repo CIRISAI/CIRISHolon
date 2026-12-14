@@ -195,7 +195,7 @@ impl Scene for Shake {
             let d = view.dpr as f32;
             let w = ((view.width - view.inset_right) as f32 * 0.75).min(560.0 * d);
             let x0 = 0.5 * ((view.width - view.inset_right) as f32 - w);
-            let y = 24.0 * d;
+            let y = crate::SAY_TOP * d + 6.0 * d; // below the band the page keeps for its controls
             let mut bar = Instance::new(Kind::Quad, [x0 + 0.5 * w, y + 9.0 * d, 0.0], [w, 18.0 * d, 0.0]).colour([BONE[0], BONE[1], BONE[2], 210]);
             bar.aux[0] = 4.0 * d;
             marks.push(bar);

@@ -39,6 +39,11 @@ pub mod copies;
 #[path = "../../holon-kernel-ref/src/landscape.rs"]
 #[allow(clippy::all, dead_code)]
 pub mod landscape;
+/// The referee of the tier LINE (`engine/kernel/SPEC_LINE.md`), compiled here from its one source for
+/// scene 3, what a read does (`tier`, slot 7). It needs only `std` and `holon_draw`.
+#[path = "../../holon-kernel-ref/src/line.rs"]
+#[allow(clippy::all, dead_code)]
+pub mod line;
 pub mod view;
 
 pub use story::{Chip, Control, Readout};
@@ -194,6 +199,123 @@ pub trait Scene {
     fn underlay(&self, _z: f64, _view: &View) -> Vec<Underlay> {
         Vec::new()
     }
+    /// Where the story's sentence `beat` stands in this scene's picture, seen through `view`:
+    /// the top centre of its block, device pixels, beside the thing it describes. `None`: the
+    /// sentence stands in the band at the top of the picture ([`SAY_TOP`]).
+    fn say_at(&self, _z: f64, _view: &View, _beat: usize) -> Option<[f32; 2]> {
+        None
+    }
+    /// The exact thing the story's sentence `beat` names, as a circle on the screen, device pixels
+    /// `[x, y, r]`: the engine rings it while the sentence is on show (after CEWPOS's spotlight).
+    /// `None`: no ring.
+    fn spotlight(&self, _z: f64, _view: &View, _beat: usize) -> Option<[f32; 3]> {
+        None
+    }
+}
+
+/// On rails no number is written on the picture (Eric, 2026-12-14): the numbers are behind the
+/// page's "i". A label with a digit keeps its words before a colon, if they have none; else it is
+/// not drawn.
+pub fn rails_words(text: &str) -> Option<String> {
+    if !text.chars().any(|c| c.is_ascii_digit()) {
+        return Some(text.to_string());
+    }
+    let head = text.split(':').next().unwrap_or("").trim();
+    (text.contains(':') && !head.is_empty() && !head.chars().any(|c| c.is_ascii_digit())).then(|| head.to_string())
+}
+
+/// CSS pixels at the top of the window kept for the page's own row of small controls and its
+/// progress line: no sentence and no label is drawn there on rails.
+pub const SAY_TOP: f32 = 52.0;
+/// The widest a sentence's block is, CSS pixels.
+pub const SAY_WIDE: f32 = 560.0;
+/// Seconds a sentence takes to fade in at the start of its beat and out at its end.
+pub const SAY_FADE: f64 = 0.45;
+
+/// Where a label is drawn, device pixels `[left, top, width, height]`, as `hl_view` draws it:
+/// its run measured by the host's provider, placed by its alignment, held 4 CSS pixels inside
+/// the window, and kept below the band of the page's controls ([`SAY_TOP`]) and above the foot.
+pub fn label_rect(l: &Label, text: &mut dyn holon_draw::ui::Text, width: f64, height: f64, dpr: f64) -> [f32; 4] {
+    let p = if l.text.trim().is_empty() { holon_draw::ui::Placed::default() } else { text.place(&l.text, l.style) };
+    let pad = (4.0 * dpr as f32).round();
+    let w = p.w;
+    let x = (l.x - if l.align == 0 { 0.5 * w } else if l.align > 0 { w } else { 0.0 }).clamp(pad, (width as f32 - w - pad).max(pad));
+    let h = (holon_draw::ui::STYLE_PX[l.style as usize % holon_draw::ui::STYLE_PX.len()] * 1.15 * dpr as f32).ceil();
+    let top = SAY_TOP * dpr as f32;
+    let y = l.y.clamp(top, (height as f32 - h - pad).max(top));
+    [x, y, w, h]
+}
+
+/// The box a screen mark of an overlay covers, device pixels `[left, top, width, height]`: its
+/// centre and, for a line, its other end, grown by its size.
+pub fn mark_rect(m: &holon_draw::Instance) -> [f32; 4] {
+    if m.kind == holon_draw::Kind::Quad {
+        let (w, h) = (m.size[0].abs(), m.size[1].abs());
+        return [m.pos[0] - 0.5 * w, m.pos[1] - 0.5 * h, w, h];
+    }
+    let r = m.size[0].abs().max(1.0);
+    let (x0, x1) = if m.kind == holon_draw::Kind::Line { (m.pos[0].min(m.aux[0]), m.pos[0].max(m.aux[0])) } else { (m.pos[0], m.pos[0]) };
+    let (y0, y1) = if m.kind == holon_draw::Kind::Line { (m.pos[1].min(m.aux[1]), m.pos[1].max(m.aux[1])) } else { (m.pos[1], m.pos[1]) };
+    [x0 - r, y0 - r, x1 - x0 + 2.0 * r, y1 - y0 + 2.0 * r]
+}
+
+/// A screen mark of an overlay that is a figure (a panel, a line, a tick, a dot, a needle: a quad
+/// of any size, or any other mark at most 24 CSS pixels thick), not a soft glow laid under the
+/// picture.
+pub fn is_figure(m: &holon_draw::Instance, dpr: f64) -> bool {
+    m.kind == holon_draw::Kind::Quad || m.size[0].abs() <= 24.0 * dpr as f32
+}
+
+fn rects_meet(a: &[f32; 4], b: &[f32; 4]) -> bool {
+    a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]
+}
+
+/// Does a box `[left, top, width, height]` cover any drawn mark (`[x, y, r]`, device pixels)?
+fn covers_drawing(r: &[f32; 4], marks: &[[f32; 3]]) -> bool {
+    marks.iter().any(|m| m[0] + m[2] > r[0] && m[0] - m[2] < r[0] + r[2] && m[1] + m[2] > r[1] && m[1] - m[2] < r[1] + r[3])
+}
+
+/// Lays labels out so that no two meet and, where it can, none lies on the drawing: each, in the
+/// order given, keeps its place if it is clear; else it moves down or up, the nearest first, by
+/// half a line at a time. Within four steps it looks for a place clear of the labels before it
+/// AND of the drawn marks (`marks`, `[x, y, r]` device pixels); failing that, the nearest place
+/// clear of the labels. So a label stays beside its mark.
+pub fn layout_labels(labels: &mut [Label], text: &mut dyn holon_draw::ui::Text, width: f64, height: f64, dpr: f64, marks: &[[f32; 3]], hard: &[[f32; 4]]) {
+    let gap = (2.0 * dpr as f32).round();
+    // boxes no label may meet, as if labels already placed (the spotlight's ring)
+    let mut placed: Vec<[f32; 4]> = hard.to_vec();
+    for l in labels.iter_mut() {
+        let r0 = label_rect(l, text, width, height, dpr);
+        let step = 0.6 * r0[3];
+        let at = |k: i32| if k == 0 { 0.0 } else if k % 2 == 1 { step * ((k + 1) / 2) as f32 } else { -step * (k / 2) as f32 };
+        let mut try_at = |k: i32, l: &Label, text: &mut dyn holon_draw::ui::Text| {
+            let mut cand = l.clone();
+            cand.y = r0[1] + at(k);
+            let r = label_rect(&cand, text, width, height, dpr);
+            let grown = [r[0], r[1] - gap, r[2], r[3] + 2.0 * gap];
+            (r, placed.iter().all(|p| !rects_meet(&grown, p)))
+        };
+        let mut chosen = None;
+        for k in 0..9 {
+            let (r, clear) = try_at(k, l, text);
+            if clear && !covers_drawing(&r, marks) {
+                chosen = Some(r);
+                break;
+            }
+        }
+        if chosen.is_none() {
+            for k in 0..80 {
+                let (r, clear) = try_at(k, l, text);
+                if clear {
+                    chosen = Some(r);
+                    break;
+                }
+            }
+        }
+        let chosen = chosen.unwrap_or(r0);
+        l.y = chosen[1];
+        placed.push(chosen);
+    }
 }
 
 /// One pass: the frame of one visible rung, with the camera it was built for.
@@ -259,6 +381,15 @@ pub struct Ladder {
     /// navigation control, when it is drawn): the point looked at is drawn at the middle of
     /// what is left beside it.
     pub inset_right: f64,
+    /// The story on rails says its sentence in the picture: the `i`th scene told, `t` seconds
+    /// into its hold (`hl_story_say`). `None`: no sentence is drawn.
+    pub say: Option<(usize, f64)>,
+    /// Where the weightiest rung's picture was drawn in the last [`Ladder::passes`], device pixels
+    /// `[left, top, right, bottom]` of its marks on the screen: the sentence stands beside it.
+    pub drawn_box: Option<[f32; 4]>,
+    /// The marks of that picture on the screen, `[x, y, r]` device pixels (at most a few
+    /// thousand, every so many taken): the sentence and the labels keep off them.
+    pub drawn_marks: Vec<[f32; 3]>,
 }
 
 /// A host on whose canvas the ladder draws (the CEWP twin).
@@ -369,7 +500,7 @@ impl Ladder {
             }
         }
         let cuts = (1..rungs.len()).filter(|&i| scenes[i].cut_below() || scenes[i - 1].cut_above()).map(|i| rungs[i].z_lo).collect();
-        Ladder { scenes, rungs, band, pan: [0.0; 2], host: None, cuts, inset: 0.0, inset_right: 0.0 }
+        Ladder { scenes, rungs, band, pan: [0.0; 2], host: None, cuts, inset: 0.0, inset_right: 0.0, say: None, drawn_box: None, drawn_marks: Vec::new() }
     }
 
     /// The standard ladder: every scene of `scenes::micro` and `scenes::cosmos`, around a
@@ -460,6 +591,36 @@ impl Ladder {
         }
     }
 
+    /// [`Ladder::overlays`], with every label of every rung laid out together so that no two
+    /// meet ([`layout_labels`]): what `hl_view` draws.
+    #[allow(clippy::too_many_arguments)]
+    pub fn picture_overlays(&self, text: &mut dyn holon_draw::ui::Text, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<(f64, Overlay)> {
+        let mut o = self.overlays(z, yaw, pitch, width, height, dpr);
+        // on rails, words only: no number on the picture
+        if self.say.is_some() {
+            for (_, x) in o.iter_mut() {
+                x.labels = std::mem::take(&mut x.labels)
+                    .into_iter()
+                    .filter_map(|mut l| {
+                        l.text = rails_words(&l.text)?;
+                        Some(l)
+                    })
+                    .collect();
+            }
+        }
+        let mut all: Vec<Label> = o.iter().flat_map(|(_, x)| x.labels.iter().cloned()).collect();
+        // the labels keep off the drawing where they can, and off the spotlight's ring always
+        let ring: Vec<[f32; 4]> = self.spotlight_marks(z, yaw, pitch, width, height, dpr, 0.0).iter().map(mark_rect).collect();
+        layout_labels(&mut all, text, width, height, dpr, &self.drawn_marks, &ring);
+        let mut it = all.into_iter();
+        for (_, x) in o.iter_mut() {
+            for l in x.labels.iter_mut() {
+                *l = it.next().expect("one laid-out label for each");
+            }
+        }
+        o
+    }
+
     pub fn overlays(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<(f64, Overlay)> {
         let host = self.host_share(z);
         if host >= 1.0 {
@@ -514,6 +675,26 @@ impl Ladder {
             let frame = DrawScene { tiles, modal: None }.frame(&cam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
             out.push(Pass { rung: i, weight, camera: cam, frame, under: false });
         }
+        // the box of the weightiest picture's marks on the screen
+        self.drawn_marks = out
+            .iter()
+            .filter(|p| !p.under)
+            .max_by(|a, b| a.weight.total_cmp(&b.weight))
+            .map(|p| {
+                let on: Vec<&holon_draw::Mark> = p.frame.marks.iter().filter(|m| m.on_screen && m.r < 0.25 * width.min(height)).collect();
+                let every = (on.len() / 4000).max(1);
+                on.into_iter().step_by(every).map(|m| [m.x as f32, m.y as f32, m.r as f32]).collect()
+            })
+            .unwrap_or_default();
+        self.drawn_box = out.iter().filter(|p| !p.under).max_by(|a, b| a.weight.total_cmp(&b.weight)).and_then(|p| {
+            let (w, h) = (width as f32, height as f32);
+            let mut b = [f32::MAX, f32::MAX, f32::MIN, f32::MIN];
+            for m in p.frame.marks.iter().filter(|m| m.on_screen) {
+                let (x, y, r) = (m.x as f32, m.y as f32, m.r as f32);
+                b = [b[0].min(x - r).max(0.0), b[1].min(y - r).max(0.0), b[2].max(x + r).min(w), b[3].max(y + r).min(h)];
+            }
+            (b[0] < b[2] && b[1] < b[3]).then_some(b)
+        });
         out
     }
 
@@ -659,6 +840,166 @@ impl Ladder {
     /// `holon_closure::frame::cells`.
     pub fn story_status(&self, z: f64, width_px: f64) -> String {
         self.dominant(z).and_then(|i| self.scenes[i].action_line(z, width_px)).unwrap_or_else(|| story::cells_line(z, width_px))
+    }
+
+    /// The ring round the thing the sentence on show names ([`Scene::spotlight`]): amber, drawn as
+    /// line marks in device pixels, faded in and out with the sentence and breathing slowly.
+    #[allow(clippy::too_many_arguments)]
+    pub fn spotlight(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Option<([f32; 3], f32)> {
+        let (i, t) = self.say?;
+        if i >= self.story_len() {
+            return None;
+        }
+        let (n, _) = self.story_home(i);
+        let hold = self.story_hold(i);
+        let (k, part) = story::beat_and_part(n, t, hold);
+        let sc = story::scene(n);
+        let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
+        let total: f64 = sc.sentences.iter().map(|x| weight(x)).sum();
+        let share = hold * sc.sentences.get(k).map_or(4.0, |x| weight(x)) / total;
+        let a = ((part * share / SAY_FADE).min((1.0 - part) * share / SAY_FADE)).clamp(0.0, 1.0) as f32;
+        let r = self.dominant(z)?;
+        let (_, view) = self.seen(r, z, yaw, pitch, width, height, dpr);
+        self.scenes[r].spotlight(z, &view, k).map(|c| (c, a))
+    }
+
+    /// [`Ladder::spotlight`] as marks: a ring of 72 short lines.
+    #[allow(clippy::too_many_arguments)]
+    pub fn spotlight_marks(&self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<holon_draw::Instance> {
+        let Some(([x, y, r], a)) = self.spotlight(z, yaw, pitch, width, height, dpr) else { return Vec::new() };
+        let d = dpr as f32;
+        let breathe = 0.75 + 0.25 * (clock as f32 * 2.4).sin();
+        let alpha = (235.0 * a * breathe) as u8;
+        let seg = 72;
+        (0..seg)
+            .map(|s| {
+                let a0 = std::f32::consts::TAU * s as f32 / seg as f32;
+                let a1 = std::f32::consts::TAU * (s + 1) as f32 / seg as f32;
+                let mut m = holon_draw::Instance::new(holon_draw::Kind::Line, [x + r * a0.cos(), y + r * a0.sin(), 0.0], [2.5 * d, 0.0, 0.0]).colour([212, 154, 54, alpha]);
+                m.aux = [x + r * a1.cos(), y + r * a1.sin(), 0.0];
+                m
+            })
+            .collect()
+    }
+
+    /// The story's sentence drawn in the picture ([`Ladder::say`]): the sentence of the beat on
+    /// show, in the STORY style, wrapped to its block, one label a line, centred on the point
+    /// the dominant scene names ([`Scene::say_at`]) or in the band under the page's controls;
+    /// faded in over the first [`SAY_FADE`] seconds of its beat and out over the last.
+    #[allow(clippy::too_many_arguments)]
+    pub fn say_labels(&self, text: &mut dyn holon_draw::ui::Text, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64) -> Vec<Label> {
+        let Some((i, t)) = self.say else { return Vec::new() };
+        if i >= self.story_len() {
+            return Vec::new();
+        }
+        let (n, _) = self.story_home(i);
+        let hold = self.story_hold(i);
+        let (k, part) = story::beat_and_part(n, t, hold);
+        let sc = story::scene(n);
+        let Some(sentence) = sc.sentences.get(k) else { return Vec::new() };
+        let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
+        let total: f64 = sc.sentences.iter().map(|x| weight(x)).sum();
+        let share = hold * weight(sentence) / total;
+        let a = ((part * share / SAY_FADE).min((1.0 - part) * share / SAY_FADE)).clamp(0.0, 1.0);
+        let d = dpr as f32;
+        let wide = (SAY_WIDE * d).min(0.88 * width as f32);
+        // the words, wrapped greedily by the provider's own measure, to a block `maxw` wide
+        let wrap = |maxw: f32, text: &mut dyn holon_draw::ui::Text| -> Vec<String> {
+            let mut lines: Vec<String> = Vec::new();
+            for word in sentence.split_whitespace() {
+                let next = match lines.last() {
+                    Some(l) => format!("{l} {word}"),
+                    None => word.to_string(),
+                };
+                if lines.is_empty() || text.place(&next, holon_draw::ui::STORY).w > maxw {
+                    lines.push(word.to_string());
+                } else {
+                    *lines.last_mut().unwrap() = next;
+                }
+            }
+            lines
+        };
+        let line_h = (holon_draw::ui::STYLE_PX[holon_draw::ui::STORY as usize] * 1.32 * d).ceil();
+        let at = self.dominant(z).and_then(|r| {
+            let (_, view) = self.seen(r, z, yaw, pitch, width, height, dpr);
+            self.scenes[r].say_at(z, &view, k)
+        });
+        let top = SAY_TOP * d;
+        let colour = [237, 233, 223, (255.0 * a) as u8];
+        // the columns the block may stand in: across the middle, and on a window wider than it is
+        // tall, down either side, narrower
+        let mut columns: Vec<(f32, Vec<String>)> = vec![(0.5 * width as f32, wrap(wide, text))];
+        if width > height {
+            let side = wide.min(0.3 * width as f32);
+            let lines = wrap(side, text);
+            columns.push((16.0 * d + 0.5 * side, lines.clone()));
+            columns.push((width as f32 - 16.0 * d - 0.5 * side, lines));
+        }
+        // CLEAR OF EVERY LABEL OF THE PICTURE, of the overlay's figures and of the drawing
+        let pic = self.picture_overlays(text, z, yaw, pitch, width, height, dpr);
+        let mut others: Vec<[f32; 4]> = pic.iter().flat_map(|(_, o)| o.labels.iter()).map(|l| label_rect(l, text, width, height, dpr)).collect();
+        others.extend(pic.iter().flat_map(|(_, o)| o.marks.iter()).filter(|m| is_figure(m, dpr)).map(mark_rect));
+        let make = |cx: f32, lines: &[String], y: f32| -> Vec<Label> {
+            lines.iter().enumerate().map(|(j, line)| Label { text: line.clone(), x: cx, y: y + j as f32 * line_h, align: 0, style: holon_draw::ui::STORY, colour }).collect()
+        };
+        let mut first: Option<Vec<Label>> = None;
+        // first clear of all three; then of the labels and the figures alone
+        for keep_off_drawing in [true, false] {
+            for (c, (cx0, lines)) in columns.iter().enumerate() {
+                let block = line_h * lines.len() as f32;
+                let bottom = (height as f32 - block - 8.0 * d).max(top);
+                // BESIDE WHAT IT NAMES: where the scene says, else just above its picture, else
+                // just below it, else in the band under the controls
+                let ring = self.spotlight(z, yaw, pitch, width, height, dpr).map(|(c, _)| [c[0] - c[2], c[1] - c[2], c[0] + c[2], c[1] + c[2]]);
+                let beside = ring.or(self.drawn_box).map(|b| {
+                    let above = b[1] - block - 16.0 * d;
+                    let below = b[3] + 16.0 * d;
+                    if above >= top {
+                        above
+                    } else if below + block <= height as f32 - 8.0 * d {
+                        below
+                    } else {
+                        top + 8.0 * d
+                    }
+                });
+                let (cx, y0) = match (c, at) {
+                    (0, Some([x, y])) => (x, y),
+                    _ => (*cx0, beside.unwrap_or(top + 8.0 * d)),
+                };
+                let y0 = y0.clamp(top, bottom);
+                let half = 0.5 * if c == 0 { wide } else { wide.min(0.3 * width as f32) };
+                let cx = cx.clamp(half.min(0.5 * width as f32), (width as f32 - half).max(0.5 * width as f32));
+                if first.is_none() {
+                    first = Some(make(cx, lines, y0));
+                }
+                // the nearest height first, down then up, half a line at a time
+                let step = 0.5 * line_h;
+                let mut tries = vec![y0];
+                let mut k = 1.0;
+                while y0 + k * step <= bottom || y0 - k * step >= top {
+                    if y0 + k * step <= bottom {
+                        tries.push(y0 + k * step);
+                    }
+                    if y0 - k * step >= top {
+                        tries.push(y0 - k * step);
+                    }
+                    k += 1.0;
+                }
+                for &y in &tries {
+                    let cand = make(cx, lines, y);
+                    let clear = cand.iter().all(|l| {
+                        let r = label_rect(l, text, width, height, dpr);
+                        // a little air round each line of the sentence
+                        let r = [r[0] - 4.0 * d, r[1] - 2.0 * d, r[2] + 8.0 * d, r[3] + 4.0 * d];
+                        others.iter().all(|o| !rects_meet(&r, o)) && !(keep_off_drawing && covers_drawing(&r, &self.drawn_marks))
+                    });
+                    if clear {
+                        return cand;
+                    }
+                }
+            }
+        }
+        first.unwrap_or_default()
     }
 }
 

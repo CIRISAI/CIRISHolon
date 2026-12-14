@@ -5,8 +5,11 @@ seven planted false statements refused, one error each; `#print axioms` shows on
 `Whole.colour_sq`, `Whole.whole_of_three` (the sixteen's sums and the three copies); `ThirdShare.copy_holds_third` and
 `ThirdShare.thirds_make_whole` (one read on three copies); `OneClass.one_class_read` (the read gives a rate to its own
 class only); `ClosedGroup.turnAbout`, `lossChance`, `hop_read_is_contact`, `colour_sq`, `taken_goes_to_joint`,
-`kept_partner_puts_back` (the hop, the read's take, the meeting's take and its return); `Meeting.meet_whole` (the
-pair's whole). Steps 3, 6 and 11 of the straight line: a closed set holds one whole, read as the group, never as the
+`kept_partner_puts_back` (the hop, the read's take, the meeting's take and its return); `Meeting.meet_whole` and
+`Meeting.product` (the pair's whole, and two things that hold nothing between them); `ClosedGroup.lossChance_eq` and
+`SixSpin.read_keeps_trace` (the branch weight as the chance, and the two branches keeping the whole). The act's
+outcomes: `ForceWholeAct.act_whole` (`lean/CIRISHolon/ForceWholeAct.lean`: 19 theorems, zero errors, no `sorry`,
+`#print axioms` only the standard three; eight planted false statements refused). Steps 3, 6 and 11 of the straight line: a closed set holds one whole, read as the group, never as the
 lone word. Campaigns 136 and 130, the gauge-couplings row of the fair table. No stake: nothing here is a read.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE, M-COND-PROBE. The sector the plant acts on is the Lean statement
@@ -25,6 +28,16 @@ coupling squared is `1/2` and light's `3/16`.**
 
 The row's derivation therefore stands on one named statement, `hone`: one act on the complete sixteen takes, in total,
 one whole.
+
+**The act as one event, under the record's own rule (the branch weight as the chance, products for words that hold
+nothing between them): its outcomes make one whole on every closed set; it can miss, and it can take more than one
+word, so it never lands on exactly one word with certainty. `hone` is the act's expected count of words taken, set to
+one: each of the eight words with isospin taken with `1/8`. At `hone` the act misses with `(7/8)^8 = 0.34361`, lands
+on exactly one word with `(7/8)^7 = 0.39270` and on two or more with `0.26370` (arith). `hone` is a statement about the
+act's strength: on colour's axis it fixes the act's angle, `theta^2 = 3` at first order and `sin^2 (theta / 4) = 3/16`
+exactly.**
+
+The remaining statement is a theorem fixing the act's angle.
 
 ## Proved
 
@@ -55,20 +68,45 @@ Smallest piece first.
    `s = 1` both keep the whole, and they take `0` and `1` (`whole_fixes_no_strength`). With the partner kept, the next
    quarter-turn meeting returns the take (`kept_returns`).
 
+7. **The rule, one level up** (`ForceWholeAct`). One read keeps the whole between its two branches: the taken chance
+   `(1 - n . R n) / 2` and the kept chance `(1 + n . R n) / 2` add to one (`branches_whole`). A pair's four joint
+   outcome weights `(1 + a tz + b pz + a b zz) / 4` add to one for every pair (`pair_weights_whole`); on two things that
+   hold nothing between them (`Meeting.product`) each is the product of the single weights (`product_pair_weights`).
+8. **The act is one event.** On a finite closed set read once a word, an outcome is the set of words taken, with chance
+   the product of the words' branch weights (`outcomeWeight`), and the outcomes' chances add to one (`act_whole`). The
+   act misses with `prod_i (1 - p_i)` (`miss_weight`) and takes word `i` alone with `p_i prod_{j != i} (1 - p_j)`
+   (`only_weight`). With every chance below one, the miss has chance above zero (`miss_pos`).
+9. **The sixteen.** Under the weak isospin, eight words have `t^2 = 1/4` and eight have `t = 0` (`eight_carry`). With
+   the form, `hone` holds exactly when each of the eight is taken with `1/8` (`hone_iff_eighth`). On eight words of equal
+   chance `p` the act misses with `(1 - p)^8` (`eight_miss`) and lands on exactly one with `8 p (1 - p)^7`
+   (`eight_only`); none, exactly one and two or more add to one, the third a sum of non-negative terms
+   (`eight_split`); and `8 p (1 - p)^7 != 1` for every `p` in `[0, 1]` (`never_exactly_one`). At `p = 1/8` the miss
+   is `5764801/16777216` and exactly one `823543/2097152` (`at_hone`).
+10. **`hone` is the count.** A word's chance of being taken is its marginal over the act's outcomes, `p`
+    (`hone_is_count`), so the sum of the chances is the act's expected count of words taken, and `hone` sets it to one.
+11. **What `hone` fixes.** On colour's axis, the first-order whole `g2 = 1/2` holds exactly when `theta^2 = 3`
+    (`first_order_angle`); the exact chances over the sixteen add to `(16/3) sin^2 (theta / 4)`, one exactly when
+    `sin^2 (theta / 4) = 3/16` (`exact_whole_iff`). The two angles are `sqrt 3 = 1.73205` and
+    `4 arcsin (sqrt 3 / 4) = 1.79133` (arith).
+
 ### The two parts of the hypothesis
 
 | part | state |
 |---|---|
 | the form: the act takes a word with chance `g2` times its squared charge under the force | proved at first order for a turn by an angle proportional to the charge followed by the read (`chance_exact`, `chance_first_order`); the next order is fourth in the angle |
-| the whole: the chances over the complete sixteen add to one | the named hypothesis `hone`; the meeting's conservation holds at every strength (`whole_fixes_no_strength`), so it does not give it |
+| the whole: the chances over the complete sixteen add to one | the named hypothesis `hone`; the meeting's conservation holds at every strength (`whole_fixes_no_strength`), so it does not give it; under the record's rule the act's outcomes make one whole (`act_whole`) and `hone` is the act's expected count set to one (`hone_is_count`), a statement of the act's angle (`first_order_angle`, `exact_whole_iff`) |
 
-### What would discharge `hone`
+### What discharges `hone`
 
-A definition and a theorem, not a run.
-- **A definition:** the force's act as one event on the sixteen, an outcome distribution over the words it lands on.
-  The record defines no average over the read's outcomes (`CLOSED_GROUP.md`, under "The three identifications").
-- **A theorem:** that the walk's act, so defined, takes one word with certainty per act. With it, `force_whole` gives
-  `g2 = 1/2` and `Whole.inverse_couplings` gives `1/alpha_U = 8 pi = 25.1327`.
+The definition is made (`ForceWholeAct.outcomeWeight`, on the rule the record's reads use). The theorem it was to carry,
+that the act takes one word with certainty, is false under that rule (`never_exactly_one`, `miss_pos`). What remains is
+one theorem, not a run:
+- **A theorem fixing the act's angle:** `theta^2 = 3` on colour's axis for the first-order whole, or
+  `sin^2 (theta / 4) = 3/16` for the exact one. With it, `force_whole` gives `g2 = 1/2` and `Whole.inverse_couplings`
+  gives `1/alpha_U = 8 pi = 25.1327`. The record holds no statement of the act's angle; the strength of the contact is
+  the question campaign 44 carries for the hand.
+- Which of the two wholes is the coupling's statement, the first-order one or the exact one, is the same theorem's
+  business: the record's coupling, `Whole.inverse_couplings` and HALF-1's `8 pi`, is the first-order coefficient.
 - The meeting step of tier LADDER (`engine/kernel/SPEC_LADDER.md`, section 4, frozen, unbuilt) runs `Meeting`'s step at
   a strength the host sends. A run of it reads the take at that strength, so it cannot give `hone`.
 
@@ -105,6 +143,19 @@ Each was placed in a scratch copy of the file, after the true theorems, with the
 | 5 | conservation fixes the strength: the quarter-turn meeting takes nothing | 1 (`unsolved goals`) |
 | 6 | three alike chances that make one whole are each `1/2` | 1 (`linarith failed`) |
 | 7 | the chance is strictly above its first order | 1 (`linarith failed`) |
+
+`ForceWholeAct.lean`:
+
+| plant | statement | errors |
+|---|---|---|
+| 1 | eight words at chance `1/2`: the act never misses | 1 (`unsolved goals`) |
+| 2 | at `hone` the act lands on exactly one word with certainty | 1 (`unsolved goals`) |
+| 3 | at `hone` the miss is `(7/8)^7` | 1 (`unsolved goals`) |
+| 4 | `hone` holds exactly when each of the eight is taken with `1/4` | 3 (`linarith failed`) |
+| 5 | the first-order whole holds exactly when `theta^2 = 2` | 3 (`linarith failed`) |
+| 6 | the exact whole holds exactly when `sin^2 (theta / 4) = 1/4` | 3 (`linarith failed`) |
+| 7 | a pair's four joint weights add to two | 1 (`unsolved goals`) |
+| 8 | six words of the sixteen carry isospin | 1 (`unsolved goals`) |
 
 ## Prior art
 

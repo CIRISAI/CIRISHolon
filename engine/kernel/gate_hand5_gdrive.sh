@@ -23,7 +23,10 @@ cpu() { # tag args...
 }
 dev() { # tag args...
   local tag="$1"; shift
-  [ -s "$OUT/dev_$tag.txt" ] || gpu/gpu_job.sh node hand5_gdrive.mjs "$@" | grep -E '^(OK|CAPPED|KILLED)' > "$OUT/dev_$tag.txt"
+  # slice by slice (the driver takes the GPU lock at 75 C for each slice of at most 25 device seconds), held awake;
+  # RULES selects the device server (default the translated point's; the register layout's in gpu/build_h5reg)
+  [ -s "$OUT/dev_$tag.txt" ] || systemd-inhibit --what=sleep:idle --why="HAND-5 G-DWg" nice -n 19 node hand5_gdrive.mjs "$@" \
+    --slice 25 --rules "${RULES:-gpu/build_h5/hand5_rules}" | grep -E '^(OK|CAPPED|KILLED)' > "$OUT/dev_$tag.txt"
   cat "$OUT/dev_$tag.txt"
 }
 fail=0

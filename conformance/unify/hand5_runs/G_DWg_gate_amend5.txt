@@ -1,0 +1,41 @@
+Gate G-DWg with amendment 5 (box digest, plants P-DWg and P-DWr), 2026-12-13. CPU driver 2 threads; the batched driver slice by slice (--slice 25, the GPU lock at 75 C each slice).
+
+-- on the translated point's server (gpu/build_h5/hand5_rules, inline 400)
+G-DWg digest (i): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (ii): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (iii): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (iv): the CPU driver's line with --box-digest equals its line without it, the field set aside
+device: 1 session(s), 6.9 s on the card, 47.1 s wall
+G-DWg (i): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 6.6 s on the card, 56.9 s wall
+G-DWg (ii): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 2 session(s), 35.5 s on the card, 95.9 s wall
+G-DWg (iii): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 5.9 s on the card, 26.0 s wall
+G-DWg (iv): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 5.9 s on the card, 15.9 s wall
+P-DWg: CAUGHT (line moved: yes; digest moved: yes)
+device: 1 session(s), 6.4 s on the card, 16.5 s wall
+P-DWr: CAUGHT (line moved: yes; digest moved: yes)
+GATE G-DWg PASS
+
+-- on the register layout's server (gpu/build_h5reg/hand5_rules, SPEC_HAND5_GPU_AMEND1)
+G-DWg digest (i): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (ii): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (iii): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (iv): the CPU driver's line with --box-digest equals its line without it, the field set aside
+device: 1 session(s), 5.6 s on the card, 5.7 s wall
+G-DWg (i): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 5.4 s on the card, 15.4 s wall
+G-DWg (ii): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 2 session(s), 26.1 s on the card, 146.4 s wall
+G-DWg (iii): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 4.6 s on the card, 74.9 s wall
+G-DWg (iv): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 5.4 s on the card, 15.4 s wall
+P-DWg: CAUGHT (line moved: yes; digest moved: yes)
+device: 1 session(s), 4.6 s on the card, 14.6 s wall
+P-DWr: CAUGHT (line moved: yes; digest moved: yes)
+GATE G-DWg PASS
+
+Against amendment 5's derivation: it expected neither plant to move the line's bits except through a flipped accept-or-split decision; both moved the line (and the digest) on case (ii).

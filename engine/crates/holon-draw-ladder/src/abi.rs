@@ -609,18 +609,20 @@ pub extern "C" fn hl_frame_summary_text(slot: u32, which: u32) -> u32 {
 
 /// The two ends, from `frame`: 0 one cell across (`frame::cells` of the Planck length), 1 the
 /// horizon now in cells, 2 the measured final horizon in cells, 3 the age now in frames, 4 the
-/// final horizon the walk gives (`frame::final_horizon_from_epoch`), 5 the joining constant.
+/// final horizon the walk gives (`frame::final_horizon_from_epoch`), 5 the joining constant (Planck units).
+/// Slots 1 to 4 are at the cell's own length, `4 sqrt(ln 2) / 3` Planck lengths (`cell_length`).
 #[no_mangle]
 pub extern "C" fn hl_frame_ends(slot: u32) -> f64 {
     use crate::scenes::horizon::{ELECTROWEAK_V_GEV as V, WALK_G_STAR as G, WALK_N_STAR as NS};
+    use holon_closure::cell_length::{in_cells, in_frames};
     use holon_closure::frame::{age_frames, cells, final_horizon_from_epoch, joining_constant, PLANCK_LENGTH_M};
     let u = universe();
     match slot {
         0 => cells(PLANCK_LENGTH_M).unwrap_or(f64::NAN),
-        1 => u.n(),
-        2 => u.n_final(),
-        3 => age_frames(u.n(), u.n_final()).unwrap_or(f64::NAN),
-        4 => final_horizon_from_epoch(NS, G, V).unwrap_or(f64::NAN),
+        1 => in_cells(u.n()),
+        2 => in_cells(u.n_final()),
+        3 => in_frames(age_frames(u.n(), u.n_final()).unwrap_or(f64::NAN)),
+        4 => in_cells(final_horizon_from_epoch(NS, G, V).unwrap_or(f64::NAN)),
         5 => joining_constant(G, V).unwrap_or(f64::NAN),
         _ => f64::NAN,
     }

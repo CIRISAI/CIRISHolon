@@ -34,6 +34,7 @@ use crate::scenes::micro::{faded, tile};
 use crate::story::{self, Chip, Control, Readout};
 use crate::{CoordinationPhase, Label, Overlay, Scene, Underlay};
 use holon_draw::ui::STYLE_PX;
+use holon_closure::cell_length::{in_cells, in_frames};
 use holon_closure::frame::{self, Universe, PLANCK_LENGTH_M};
 use holon_draw::ladder::Status;
 use holon_draw::{Instance, Kind, Tile, PARAM_FLOOR};
@@ -216,7 +217,7 @@ impl Scene for Horizon {
         CoordinationPhase::Wager
     }
     fn source(&self) -> &'static str {
-        "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 1.026e61 cells, from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The solid circle is the edge we can see, the horizon, seen from above and growing on the engine's clock; the dashed circle is its final size; each is named on the picture, and the bar under them is time from the start to far ahead with now marked on it. The rung below, the cosmic web, is kept inside the circles, bright inside the edge. The horizon's entropy is the Record's capacity in nats (a quarter of its area in cell areas), and the share of the dashed circle's area inside the edge is the share of it written, (n over N) squared, which is also dark energy's share of the density. The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading that share as the Record written is the project's. Past the split a second dashed circle is the final size the frame's own walk gives (conformance/omega/FRAME_JOIN1_RESULTS.md). This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4)."
+        "The edge of what can ever be seen, drawn from the frame's own arithmetic (holon-closure, frame.rs): the Hubble horizon is n cells across now and approaches N = 9.243e60 cells (1.026e61 Planck lengths), from H0 = 67.4 km/s/Mpc and a dark-energy share of 0.685 taken as the registry's inputs (conformance/omega/FRAME_SUMMARY.txt). The solid circle is the edge we can see, the horizon, seen from above and growing on the engine's clock; the dashed circle is its final size; each is named on the picture, and the bar under them is time from the start to far ahead with now marked on it. The rung below, the cosmic web, is kept inside the circles, bright inside the edge. The horizon's entropy is the Record's capacity in nats (a quarter of its area in Planck areas), and the share of the dashed circle's area inside the edge is the share of it written, (n over N) squared, which is also dark energy's share of the density. The curve is the flat matter-plus-constant solution with radiation neglected: Friedmann's, with the horizon-entropy reading of Gibbons and Hawking. Reading that share as the Record written is the project's. Past the split a second dashed circle is the final size the frame's own walk gives (conformance/omega/FRAME_JOIN1_RESULTS.md). This repository does not test the cosmology; its cosmological rung is a wager (TIERS.md section 4)."
     }
     fn span(&self) -> (f64, f64) {
         (HORIZON_BOTTOM, holon_draw::ladder::Z_MAX)
@@ -303,25 +304,25 @@ impl Scene for Horizon {
         let ok = |x: Result<f64, frame::FrameRefusal>| x.unwrap_or(f64::NAN);
         if z >= SPLIT_Z {
             r.push(Readout { label: "the smallest: one cell across", value: ok(frame::cells(PLANCK_LENGTH_M)), unit: "cells", engine_fn: "frame::cells" });
-            r.push(Readout { label: "the horizon now, n", value: self.u.n(), unit: "cells", engine_fn: "frame::horizon_cells" });
-            r.push(Readout { label: "the biggest, measured: the final horizon, N", value: nf, unit: "cells", engine_fn: "frame::final_horizon_cells" });
-            r.push(Readout { label: "the joining constant, N times n-star", value: ok(frame::joining_constant(WALK_G_STAR, ELECTROWEAK_V_GEV)), unit: "", engine_fn: "frame::joining_constant" });
-            r.push(Readout { label: "the walk's frame count at the origin of matter, from the record", value: WALK_N_STAR, unit: "frames per Hubble time", engine_fn: "FRAME_JOIN1_RESULTS" });
-            r.push(Readout { label: "the biggest, from the walk: the engine's final horizon", value: ok(frame::final_horizon_from_epoch(WALK_N_STAR, WALK_G_STAR, ELECTROWEAK_V_GEV)), unit: "cells", engine_fn: "frame::final_horizon_from_epoch" });
+            r.push(Readout { label: "the horizon now, n", value: in_cells(self.u.n()), unit: "cells", engine_fn: "cell_length::in_cells(frame::horizon_cells)" });
+            r.push(Readout { label: "the biggest, measured: the final horizon, N", value: in_cells(nf), unit: "cells", engine_fn: "cell_length::in_cells(frame::final_horizon_cells)" });
+            r.push(Readout { label: "the joining constant, N times n-star", value: ok(frame::joining_constant(WALK_G_STAR, ELECTROWEAK_V_GEV)), unit: "Planck units", engine_fn: "frame::joining_constant" });
+            r.push(Readout { label: "the walk's frame count at the origin of matter, from the record", value: in_frames(WALK_N_STAR), unit: "frames per Hubble time", engine_fn: "cell_length::in_frames(FRAME_JOIN1_RESULTS)" });
+            r.push(Readout { label: "the biggest, from the walk: the engine's final horizon", value: in_cells(ok(frame::final_horizon_from_epoch(WALK_N_STAR, WALK_G_STAR, ELECTROWEAK_V_GEV))), unit: "cells", engine_fn: "cell_length::in_cells(frame::final_horizon_from_epoch)" });
             r.push(Readout { label: "the lightest neutrino the measured horizon implies", value: ok(frame::lightest_mass_mev(nf)), unit: "meV", engine_fn: "frame::lightest_mass_mev" });
-            r.push(Readout { label: "the age now", value: ok(frame::age_frames(self.u.n(), nf)), unit: "frames", engine_fn: "frame::age_frames" });
-            r.push(Readout { label: "the horizon as the clock runs, n", value: n, unit: "cells", engine_fn: "Horizon::advance" });
+            r.push(Readout { label: "the age now", value: in_frames(ok(frame::age_frames(self.u.n(), nf))), unit: "frames", engine_fn: "cell_length::in_frames(frame::age_frames)" });
+            r.push(Readout { label: "the horizon as the clock runs, n", value: in_cells(n), unit: "cells", engine_fn: "cell_length::in_cells(Horizon::advance)" });
             r.push(Readout { label: "the share of the final size reached", value: self.f, unit: "", engine_fn: "Horizon::advance" });
             r.push(Readout { label: "the share of the Record written", value: ok(frame::record_written_fraction(n, nf)), unit: "", engine_fn: "frame::record_written_fraction" });
         } else {
-            r.push(Readout { label: "the horizon's final size, N", value: nf, unit: "cells", engine_fn: "frame::final_horizon_cells" });
+            r.push(Readout { label: "the horizon's final size, N", value: in_cells(nf), unit: "cells", engine_fn: "cell_length::in_cells(frame::final_horizon_cells)" });
             r.push(Readout { label: "how far the horizon has grown, n over N", value: self.f, unit: "", engine_fn: "Horizon::advance" });
             r.push(Readout { label: "the time since the start", value: Universe::frames_to_gyr(self.t), unit: "Gyr", engine_fn: "Universe::frames_to_gyr" });
             r.push(Readout { label: "dark energy's share of the density", value: ok(frame::dark_energy_fraction(n, nf)), unit: "", engine_fn: "frame::dark_energy_fraction" });
             r.push(Readout { label: "the share of the Record written", value: ok(frame::record_written_fraction(n, nf)), unit: "", engine_fn: "frame::record_written_fraction" });
             r.push(Readout { label: "the Record's capacity, the horizon's entropy", value: ok(frame::record_capacity(nf)), unit: "nats", engine_fn: "frame::record_capacity" });
             let age = ok(frame::age_frames(n, nf));
-            r.push(Readout { label: "the age at this horizon", value: age, unit: "frames", engine_fn: "frame::age_frames" });
+            r.push(Readout { label: "the age at this horizon", value: in_frames(age), unit: "frames", engine_fn: "cell_length::in_frames(frame::age_frames)" });
             r.push(Readout { label: "the same age in billions of years", value: Universe::frames_to_gyr(age), unit: "Gyr", engine_fn: "Universe::frames_to_gyr" });
         }
         r

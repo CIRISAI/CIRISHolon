@@ -176,7 +176,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "cell = 1.616255e-35 m frame = 5.391247e-44 s",
-        "note": "input, as the engine used it: the cell is put in as exactly one Planck length, not derived; the ratios n / N and dark energy's share, the tanh form and the capacity as an entropy do not depend on it"
+        "note": "the Planck length, the unit of the summary's first block; the cell is derived, 4 sqrt(ln 2) / 3 = 1.110073 Planck lengths, 1.794161e-35 m, the step of three cells holding one word counted whole (lean/CIRISHolon/ClosedGroup.lean, cell_of_sixteen), and the summary's second block counts at it; the ratios n / N and dark energy's share, the tanh form and the capacity as an entropy do not depend on it"
       }
     },
     "frame": {
@@ -185,7 +185,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "cell = 1.616255e-35 m frame = 5.391247e-44 s",
-        "note": "input, as the engine used it"
+        "note": "the Planck time, the unit of the summary's first block; the frame is the cell's factor of Planck times, 5.984677e-44 s (the summary's second block)"
       }
     },
     "hubble_constant": {

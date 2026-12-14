@@ -37,7 +37,8 @@ if (set === 'i0') {
 } else if (set === 'gates') {
   // G-W9: the scalar's mass term at q = 0, tol 1e-13; P-W8 the same with plants 0x08 (forecast: the spike's I0 law)
   line('GW9', 0, 0, '0.035', 1e-13, 0, '--i0', 1e8);
-  line('PW8', 0, 0, '0.035', 1e-13, 8, '--i0', I0FP);
+  // P-W8's line at 1e-6 (SPEC_HAND5_DRIVE_AMEND6): it convicts at 1e-3
+  line('PW8', 0, 0, '0.035', 1e-6, 8, '--i0', 7.14e8 * Math.pow(1e-6 / 2.5e-8, -0.5));
   // G-W4: the longitudinal link (field a + 1 along a) at 3e-6 q^2, ID at three quarters; Z_B at q = 0.05 from the
   // first transverse link at the same tolerance
   for (let a = 0; a < 3; a++) {

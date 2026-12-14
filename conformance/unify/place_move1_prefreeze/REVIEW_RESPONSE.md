@@ -11,6 +11,8 @@ Every item is accepted and applied in one pass to `PLACE_MOVE1_STAKE.md`.
    modulo `2 π`. P-THREE reads its phases the same way.
 3. **MAJOR, accepted.** Section 6 no longer identifies the two. `c_m` is printed beside the note's bound `c <= 5.96e-3`
    (section 5). That the old class's share is RipplesJoin's `c = (n . n')^2` is named as owed (117).
+   2026-12-14: the identification named as owed here is now supplied by `PlaceMove.place_move_is_c_zero` (main, #452)
+   and cited in section 6 at a2b2fa82, so the response and the stake agree.
 4. **MAJOR, accepted.** G-STILL takes `w_0^ref (t; 0)`, the referee's own series at `eps = 0`, and is now three checks:
    (i) kernel against referee at `eps = 0` within `z_W`; (ii) the 864 unsplit modes at the staked strengths against it
    within `z_W`; (iii) every mode at `eps = 1` against it. P-THREE at `eps = 1 + 1e-3` fails (iii) from beat 1.

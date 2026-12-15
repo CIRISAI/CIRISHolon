@@ -1,0 +1,25 @@
+HAND-8, light's device gates at F3 (form word 3), 2026-12-14 21:48:59: the device server gpu/build_h8/hand8_points (kernel_h8.wasm 91e5f2a6), pins from hand6_checks pins8 on the amended referee 54fafa22 (pins_3_1 e9668eaf), the twin 8646321e; under the GPU lock.
+## G-M0 (ii) pins_3_1
+device: 1 session(s), 0.5 s on the card, 0.5 s wall
+G-M0 (ii) pins_3_1.txt: 16800 points (1400 modes), device differs at 0
+exit 0
+## G-M0 (ii) pins_3_0
+device: 1 session(s), 0.5 s on the card, 10.6 s wall
+G-M0 (ii) pins_3_0.txt: 16800 points (1400 modes), device differs at 0
+exit 0
+## G-M0 (ii) pins_3_0.25
+device: 1 session(s), 0.4 s on the card, 0.5 s wall
+G-M0 (ii) pins_3_0.25.txt: 16800 points (1400 modes), device differs at 0
+exit 0
+## P-M0 on the device (pins_3_1 --pm0)
+device: 1 session(s), 0.4 s on the card, 10.5 s wall
+G-M0 (ii) pins_3_1.txt [device word + P-M0]: 16800 points (1400 modes), device differs at 16800
+  first: k=1.1241768825308367,-1.2292386025107411,-0.04922916784522799 j=1 got 3e83a2b90d0e6d6e want 3e83a2b91580ce5e
+exit 1
+## G-ZT at F3 with the device (P-ZT inside)
+G-ZT: match (driver 1 and 2 CPU threads, twin; every bit pattern and count)
+device: 1 session(s), 4.2 s on the card, 4.3 s wall
+G-ZT device: match (the device server against the twin)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+GATE G-ZT PASS
+exit 0

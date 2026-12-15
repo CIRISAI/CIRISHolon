@@ -1,0 +1,8 @@
+grace-sched: 085216-a4b2b7 queued: holon:c118 nu-dose1 a8 ref, peak 0.5 GB (learned (3 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 085216-a4b2b7 waits: memory: needs 3.5 GB for its cap and 0.5 GB plus the 6 GB floor for its expected peak, 3.5 GB projected free once running jobs reach their peaks
+grace-sched: 085216-a4b2b7 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs ref /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+grace-sched: 085216-a4b2b7 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)

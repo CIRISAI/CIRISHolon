@@ -1,0 +1,5 @@
+grace-sched: 100112-827240 queued: holon:c118 kept-read1 range, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 100112-827240 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs range /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRI
+G-RANGE: least F over beats 1..171, four members 0.418780; plant (theta = pi/4) 0.195018
+G-RANGE GREEN; plant CONVICTED
+grace-sched: 100112-827240 done: rc 0, 1 s, need 0.02 GB (memory.peak 0.02, estimate 2)

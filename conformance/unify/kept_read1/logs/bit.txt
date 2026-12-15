@@ -1,0 +1,5 @@
+grace-sched: 100026-2d4732 queued: holon:KEPT-READ-1 G-TURN (G-BIT), peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 100026-2d4732 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs bit /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRISH
+G-TURN: 32 drawn densities, sxr_turn and sxr_mixb against kr1ref: bit-equal on every word
+G-TURN GREEN; plant CONVICTED
+grace-sched: 100026-2d4732 done: rc 0, 4 s, need 0.05 GB (memory.peak 0.06, estimate 2)

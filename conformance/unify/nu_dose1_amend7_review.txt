@@ -1,0 +1,6 @@
+NU-DOSE-1 amendment 7: adversarial review (one fresh reviewer, 2026-12-15), on dd76e32e. No BLOCKER, no MAJOR.
+Passes: one branch per outcome; h = ln(32/29) 0.0984401, ln(6/5) 0.1823216, ln(4/3) 0.2876821; bar and replay as amendment 5.
+MINOR: a host digest differing should be NOT-READ; fix h's floating form (Math.log(32/29) etc.); state eps = 2^-52;
+A5 said nothing derived lies in the window: say how the shares relate; the forecast tests only a sign change between WITH
+points (|Delta_3| >= 1.2e-6, bars ~1e-13); the title reads as if the shares were the read's strengths, and ALL-WITH does
+not discharge 118's owed clause. No take computed.

@@ -1,0 +1,26 @@
+grace-sched: 082801-ce1511 queued: holon:c118 nu-dose1 a5 amend5b, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 082801-ce1511 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs amend5b /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+replay: Delta_3 at h -8.442279e-11 (results -8.442279e-11), at h/2 1.770637e-11 (results 1.770637e-11): EQUAL
+  rung 0 h 3.906250000e-3 lambda 0.0077973: Delta_3 -8.442279041e-11 [bdd734b9ca300000] bar 5.8028e-14 F_min 0.942502 WITH; Delta_1 4.186681102e-5 bar 5.7994e-14 F_min1 0.943063
+  rung 1 h 7.812500000e-3 lambda 0.0155641: Delta_3 -1.715855267e-9 [be1d7a6948ea0000] bar 6.1224e-14 F_min 0.893306 WITH; Delta_1 1.269802588e-4 bar 6.1131e-14 F_min1 0.894674
+  rung 2 h 1.562500000e-2 lambda 0.0310071: Delta_3 -1.925278088e-8 [be54ac2a03240000] bar 6.7133e-14 F_min 0.814677 WITH; Delta_1 3.122186707e-4 bar 6.6941e-14 F_min1 0.817012
+  rung 3 h 3.125000000e-2 lambda 0.0615335: Delta_3 -1.776375342e-7 [be87d79446507000] bar 7.6828e-14 F_min 0.711871 WITH; Delta_1 5.817597748e-4 bar 7.6514e-14 F_min1 0.714800
+  rung 4 h 6.250000000e-2 lambda 0.1211739: Delta_3 -1.217480242e-6 [beb46d09aee5be00] bar 8.8475e-14 F_min 0.618164 WITH; Delta_1 7.804201271e-4 bar 8.8043e-14 F_min1 0.621197
+  rung 5 h 1.250000000e-1 lambda 0.2350062: Delta_3 -4.376572528e-6 [bed25b4f18a0d600] bar 9.5414e-14 F_min 0.573205 WITH; Delta_1 6.735047668e-4 bar 9.4897e-14 F_min1 0.576331
+  rung 6 h 2.500000000e-1 lambda 0.4423984: Delta_3 -4.629696834e-6 [bed36b19601daf80] bar 9.6546e-14 F_min 0.566486 WITH; Delta_1 3.207020939e-4 bar 9.6023e-14 F_min1 0.569570
+  rung 7 h 5.000000000e-1 lambda 0.7869387: Delta_3 5.274102038e-6 [3ed61f062118f250] bar 9.6574e-14 F_min 0.566319 AGAINST; Delta_1 7.329850767e-5 bar 9.6044e-14 F_min1 0.569444
+k* = 7: octave [2.500000000e-1, 5.000000000e-1]
+  oct 0 h 2.500000000e-1 lambda 0.4423984: Delta_3 -4.629696834e-6 [bed36b19601daf80] bar 9.6546e-14 F_min 0.566486 WITH; Delta_1 3.207020939e-4 bar 9.6023e-14 F_min1 0.569570
+  oct 1 h 2.726269332e-1 lambda 0.4772464: Delta_3 -3.956666638e-6 [bed098703e73d240] bar 9.6555e-14 F_min 0.566435 WITH; Delta_1 2.786374304e-4 bar 9.6034e-14 F_min1 0.569505
+  oct 2 h 2.973017788e-1 lambda 0.5143604: Delta_3 -3.101721687e-6 [beca04e587c2fd40] bar 9.6558e-14 F_min 0.566413 WITH; Delta_1 2.393214396e-4 bar 9.6040e-14 F_min1 0.569472
+  oct 3 h 3.242098887e-1 lambda 0.5538031: Delta_3 -2.070057853e-6 [bec15d6a56ebd500] bar 9.6560e-14 F_min 0.566406 WITH; Delta_1 2.031205636e-4 bar 9.6042e-14 F_min1 0.569456
+  oct 4 h 3.535533906e-1 lambda 0.5956230: Delta_3 -8.707329362e-7 [bead3789f9db8a00] bar 9.6560e-14 F_min 0.566403 WITH; Delta_1 1.702724743e-4 bar 9.6044e-14 F_min1 0.569449
+  oct 5 h 3.855527064e-1 lambda 0.6398507: Delta_3 4.832873763e-7 [3ea037682dfd1d00] bar 9.6561e-14 F_min 0.566398 AGAINST; Delta_1 1.408961193e-4 bar 9.6044e-14 F_min1 0.569446
+  oct 6 h 4.204482076e-1 lambda 0.6864952: Delta_3 1.974668626e-6 [3ec090918ece7260] bar 9.6563e-14 F_min 0.566388 AGAINST; Delta_1 1.150051357e-4 bar 9.6044e-14 F_min1 0.569445
+  oct 7 h 4.585020216e-1 lambda 0.7355400: Delta_3 3.580995642e-6 [3ece0a212c700de0] bar 9.6566e-14 F_min 0.566369 AGAINST; Delta_1 9.252296889e-5 bar 9.6044e-14 F_min1 0.569445
+  oct 8 h 5.000000000e-1 lambda 0.7869387: Delta_3 5.274102038e-6 [3ed61f062118f250] bar 9.6574e-14 F_min 0.566319 AGAINST; Delta_1 7.329850767e-5 bar 9.6044e-14 F_min1 0.569444
+  sign change of Delta_3 between j = 4 and 5
+bracket: j = 4 (WITH, Delta_3 -8.707329e-7) and j = 5 (AGAINST, Delta_3 4.832874e-7)
+edge: h 3.741313e-1 (lambda 0.6242268), linear in h between the bracketing points
+BRANCH: EDGE
+grace-sched: 082801-ce1511 done: rc 0, 11 s, need 0.01 GB (memory.peak 0.01, estimate 2)

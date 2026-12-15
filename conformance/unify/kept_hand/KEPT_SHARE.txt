@@ -1,0 +1,12 @@
+grace-sched: 094312-cf6b1b queued: holon:kept share host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 094312-cf6b1b running (cap 2.5 GB, KSM merge on): nice -n 19 node kept_share.mjs
+KEPT-HAND task 2 (forms 1a2f1c62); record first order 4/3 = 1.33333333 in every direction
+SIZE  M (start 0; cosine form vs finite differences 3.1e-6): x 4.87225531 y 4.94001370 z 4.79106886 n 3.343643e-4; eigenvalues 0.000048693875, 7.2370444, 7.3662448
+      averaged over starts: across n 7.30150175, along n 3.343643e-4; orbits (one representative, start 0): (pi/3) e_a 0.093815; (2pi/3) e_a 0.23343; pi e_a 0.096324; (pi,pi,0) 0.0066973; (pi,pi,pi) 0.00011881; (pi/2)^3 + 0.059536; (pi/2)^3 - 0.057380; theta eps 0.018929; (pi-theta) eps 0.014009
+STEP  M (start 0; cosine form vs finite differences 3.5e-6): x 4.89026635 y 4.87966006 z 4.88765127 n 6.618481e-5; eigenvalues 0.000064606271, 7.3239954, 7.3335177
+      averaged over starts: across n 7.32875575, along n 6.618481e-5; orbits (one representative, start 0): (pi/3) e_a 0.097654; (2pi/3) e_a 0.22207; pi e_a 0.077914; (pi,pi,0) 0.0096766; (pi,pi,pi) 0.000036036; (pi/2)^3 + 0.059374; (pi/2)^3 - 0.020979; theta eps 0.018899; (pi-theta) eps 0.019473
+END   M (start 0; cosine form vs finite differences 1.4e-9): x 4.97606774 y 4.97606774 z 4.97606774 n 4.440892e-16; eigenvalues 2.5639502e-16, 7.4641016, 7.4641016
+      averaged over starts: across n 7.46410162, along n 1.776357e-15; orbits (one representative, start 0): (pi/3) e_a 0.12500; (2pi/3) e_a 0.12500; pi e_a 1.0785e-31; (pi,pi,0) 3.0815e-33; (pi,pi,pi) 1.2326e-32; (pi/2)^3 + 0.056885; (pi/2)^3 - 0.056885; theta eps 0.020662; (pi-theta) eps 0.051631
+START M (start 0; cosine form vs finite differences 1.4e-9): x 4.97606774 y 4.97606774 z 4.97606774 n 8.881784e-16; eigenvalues 1.0620230e-16, 7.4641016, 7.4641016
+      averaged over starts: across n 7.46410162, along n 8.881784e-16; orbits (one representative, start 0): (pi/3) e_a 0.12500; (2pi/3) e_a 0.12500; pi e_a 1.1247e-31; (pi,pi,0) 2.3882e-32; (pi,pi,pi) 2.0030e-32; (pi/2)^3 + 0.056885; (pi/2)^3 - 0.056885; theta eps 0.020662; (pi-theta) eps 0.051631
+grace-sched: 094312-cf6b1b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1)

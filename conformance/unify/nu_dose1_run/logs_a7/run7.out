@@ -1,0 +1,48 @@
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+  L 12: 64 frames byte-equal (F(64) 9.898102598789e-1); plant differs
+  L 16: 64 frames byte-equal (F(64) 9.923203648655e-1); plant differs
+G-REPLAY GREEN; plant CONVICTED
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+  first_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  first_against: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  third_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 1.414e+0
+  third_against: |B(-k1) - B(k1)^T| = 1.110e-16 (bar 1.776e-14); without the transpose 1.414e+0
+  rest: |B(-k1) - B(k1)^T| = 3.925e-17 (bar 1.776e-14); without the transpose 3.925e-17
+G-CPT GREEN; plant CONVICTED
+  first_with: k (0.000000, 0.392699, 0.000000) returns at 16: true (deviation 7.772e-16, bar 1.430e-13); earlier at []; v1 1.000000000000 (table 1.000000000000); cos omega 0.923879532511
+  first_against: k (0.000000, 12.173672, 0.000000) returns at 16: true (deviation 1.527e-14, bar 1.705e-13); earlier at []; v1 -1.000000000000 (table -1.000000000000); cos omega 0.923879532511
+  third_with: k (0.785398, 0.785398, 0.000000) returns at 6: true (deviation 4.441e-16, bar 5.396e-14); earlier at []; v1 0.577350269190 (table 0.577350269190); cos omega 0.500000000000
+  third_against: k (0.785398, 11.780972, 0.000000) returns at 6: true (deviation 3.830e-15, bar 6.395e-14); earlier at []; v1 -0.577350269190 (table -0.577350269190); cos omega 0.500000000000
+  rest: k (1.570796, 0.392699, 1.570796) returns at 4: true (deviation 8.882e-16, bar 3.575e-14); earlier at []; v1 0.000000000000 (table 0.000000000000); cos omega 0.000000000000
+  plant (third with at m = 3): returns at 6: false
+G-MODE GREEN; plant CONVICTED
+  first_with: max |F - 1| at h = 0: 9.992e-16 (bar 7.276e-12)
+  first_against: max |F - 1| at h = 0: 9.959e-14 (bar 7.276e-12)
+  third_with: max |F - 1| at h = 0: 7.949e-14 (bar 7.276e-12)
+  third_against: max |F - 1| at h = 0: 7.039e-14 (bar 7.276e-12)
+  rest: max |F - 1| at h = 0: 2.274e-13 (bar 7.276e-12)
+  plant (h = 2/512): max |F - 1| 5.749e-2
+G-ZERO GREEN; plant CONVICTED
+  first_with: F(512) at h = 2/512: 0.960950101
+  first_against: F(512) at h = 2/512: 0.943062532
+  third_with: F(512) at h = 2/512: 0.942505148
+  third_against: F(512) at h = 2/512: 0.942502005
+  rest: F(512) at h = 2/512: 0.941301193
+  plant (start scaled by 2^(-1/2)): F(512) 0.235626287
+G-RANGE GREEN; plant CONVICTED
+replay: Delta_3 at h -8.442279e-11, at h/2 1.770637e-11: EQUAL
+  S1 light 3/16: h 9.844007281e-2 lambda 0.1875000: Delta_3 -3.119764315e-6 bar 9.3885e-14 F_min 0.582540 WITH; Delta_1 7.523805595e-4 bar 9.3393e-14 F_min1 0.585613
+  S2 family 1/3: h 1.823215568e-1 lambda 0.3333333: Delta_3 -5.579014276e-6 bar 9.6389e-14 F_min 0.567406 WITH; Delta_1 4.879303908e-4 bar 9.5860e-14 F_min1 0.570542
+  S3 force 1/2: h 2.876820725e-1 lambda 0.5000000: Delta_3 -3.447455443e-6 bar 9.6557e-14 F_min 0.566419 WITH; Delta_1 2.538967846e-4 bar 9.6038e-14 F_min1 0.569482
+BRANCH: ALL-WITH
+DONE

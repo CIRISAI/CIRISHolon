@@ -1458,6 +1458,22 @@ about any sample of material.
   (`weakRead_table`); the lightest fixes the sign (NuMember's `s = 1`): the beat is even at the fast rows and odd at the
   period-3-or-6 rows. Owed: the direction term from the walk; the rest row's edge; the link's form
   `m1^4 = 3/(8 pi N^2)`; tan beta (136).
+  READ-STACK (2026-12-15, `conformance/unify/READ_STACK.md`, `NU_DOSE1_RESULTS_A5.md`, `_A7.md`, `_A8.md`;
+  `lean/CIRISHolon/ReadStack.lean`, 7 theorems, `NuThirdRead.lean`, 7, `NuShareStrength.lean`, 7, zero errors): NU-DOSE-1's
+  window, the walk taking the third pattern with the read, is `lambda` from `0.0056998` to `0.6242268` (amendments 4, 5:
+  EDGE at `h = 0.3741313`); at `3/16`, `1/3`, `1/2` (amendment 7) and at a frame's third in both measures, `0.1339746` and
+  `1/3` (amendment 8, read twice, byte-equal), WITH; so on one frame repeated with a fresh reader each frame, `s = 1` and
+  the table. Three frames' reads make one bit whole only on a kept reader (three turns of `pi/12`); a fresh reader each
+  frame leaves `8/27`. Amendment 6 (the other node orbits on the frame carrier) closed unread: the frame carrier does not
+  see the beat's nodes. Owed, a run: the same take on three stacked frames, the beat's own carrier, with one reader kept
+  across the beat, staked alone; the rest row's edge convention; the link's form `m1^4 = 3/(8 pi N^2)`. Branch
+  `unify/weak-read`.
+  KEPT-READ-1 (2026-12-15, `conformance/unify/KEPT_READ1_STAKE.md` frozen f520bbae, amendment 1, `KEPT_READ1_RESULTS.md`;
+  fork with `sxr_turn` and `sxr_mixb`, bit for bit with `kr1ref` on branch `kernel/kept-read1`): on the beat with one
+  reader kept across it, at a third of the turn a frame (`lambda = 0.1339746`), the walk takes more from the third pair's
+  `k1 = -pi/4` member, the member moving with the read on the beat: MINUS, `Delta = +1.59e-4` a beat against `7.9e-13`
+  (forecast PLUS, not met). Beside: the beat with a fresh reader each frame keeps the dose run's side (`-9.03e-5`), one
+  frame repeated with the kept reader turns it (`+6.48e-4`); the first pair's control holds. Branch `unify/weak-read`.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

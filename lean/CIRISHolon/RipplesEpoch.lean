@@ -8,7 +8,8 @@ The record's statements this file stands on, each named on the theorem that uses
     `n . n' = 0` (`PlaceMove.place_move_share`, `OwedPay.ripples_angle`: every move of the place has `c = 0`);
   * `RipplesJoin.join_size`, `old_share_variance`: after a change the size is `A_new + c^2 A_old`;
   * `RipplesJoin.holder_three` with the join note's step 3: a change at frame `t` writes on the tier whose frame is
-    `t` and is whole one beat of that tier later, at `3 t`, in a holder of radius `3 t` cells;
+    `t` and is whole one beat of that tier later, at frame `3 t`, in the Hubble holder of that frame, radius
+    `2 (3 t) = 6 t` cells (H0: the Hubble radius is `2 n` cells at frame `n`; `RipplesWrite.shift_at_nine`);
   * PLACE-MOVE-1 (measured on the kernel): the place moves one class every `nu / eps` frames, `nu = 0.5129`; at
     `X_0` that is `24` frames.
 
@@ -25,9 +26,9 @@ PROVED:
                           whole before the next: a steady place keeps no whole record.
   * `x0_gap_short`        At `X_0` the gap is `24` frames; a write at frame `t ≥ 13` needs more than `24`.
   * `epoch_window`        The kept size `C / (pi a^2 (3 t)^2)` with `133.5 < C < 134.5`, `a^2 = 16 ln 2 / 9`, equal to
-                          the measured `2.099e-9`, puts the last move at `42660 < t < 42960` frames.
+                          the measured `2.099e-9`, puts the last move at `21330 < t < 21480` frames.
   * `hand_at_epoch`       The last move's write is whole only if the gap after it, `nu / eps`, is at least `2 t`:
-                          `eps ≤ nu / (2 t)`; at `nu = 0.5129`, `t > 42660`: `eps < 6.02e-6`.
+                          `eps ≤ nu / (2 t)`; at `nu = 0.5129`, `t > 21330`: `eps < 1.21e-5`.
 -/
 import Mathlib.Tactic
 import Mathlib.Data.Complex.ExponentialBounds
@@ -102,11 +103,11 @@ theorem x0_gap_short (t : ℝ) (ht : 13 ≤ t) : ¬ (2 * t ≤ 24) := by
 /-! ## 4. The epoch the measured size reads -/
 
 /-- **The epoch.** The kept write's size at frame `t`, `C / (pi a^2 (3 t)^2)` (`RipplesJoin.join_size` at `c = 0`,
-holder radius `3 t` cells of `a` Planck lengths, `a^2 = 16 ln 2 / 9`), with the coefficient `133.5 < C < 134.5`
-(`RipplesJoin.join_coeff_window`), equal to the measured `2.099e-9`, puts the last move at `42660 < t < 42960`. -/
+holder radius `2 (3 t) = 6 t` cells of `a` Planck lengths, the Hubble radius at the whole frame `3 t`, `a^2 = 16 ln 2 / 9`), with the coefficient `133.5 < C < 134.5`
+(`RipplesJoin.join_coeff_window`), equal to the measured `2.099e-9`, puts the last move at `21330 < t < 21480`. -/
 theorem epoch_window (t C a2 : ℝ) (ht : 0 < t) (ha : a2 = 16 * Real.log 2 / 9)
-    (hC1 : 133.5 < C) (hC2 : C < 134.5) (hA : C / (π * a2 * (3 * t) ^ 2) = 2.099e-9) :
-    42660 < t ∧ t < 42960 := by
+    (hC1 : 133.5 < C) (hC2 : C < 134.5) (hA : C / (π * a2 * (6 * t) ^ 2) = 2.099e-9) :
+    21330 < t ∧ t < 21480 := by
   have l2a := Real.log_two_gt_d9
   have l2b := Real.log_two_lt_d9
   have p1 := Real.pi_gt_d4
@@ -115,30 +116,30 @@ theorem epoch_window (t C a2 : ℝ) (ht : 0 < t) (ha : a2 = 16 * Real.log 2 / 9)
   have ha2 : a2 < 1.2323 := by rw [ha]; linarith
   have hpa1 : 3.1415 * 1.2322 < π * a2 := by nlinarith
   have hpa2 : π * a2 < 3.1416 * 1.2323 := by nlinarith
-  have hden : 0 < π * a2 * (3 * t) ^ 2 := by positivity
-  have hCeq : C = 2.099e-9 * (π * a2 * (3 * t) ^ 2) := by
+  have hden : 0 < π * a2 * (6 * t) ^ 2 := by positivity
+  have hCeq : C = 2.099e-9 * (π * a2 * (6 * t) ^ 2) := by
     rw [div_eq_iff hden.ne'] at hA; linarith
   have ht2 : 0 < t ^ 2 := by positivity
-  have hform : C = (2.099e-9 * 9) * (π * a2) * t ^ 2 := by rw [hCeq]; ring
+  have hform : C = (2.099e-9 * 36) * (π * a2) * t ^ 2 := by rw [hCeq]; ring
   constructor
   · by_contra h
     push_neg at h
-    have h2 : t ^ 2 ≤ 42660 ^ 2 := by nlinarith
-    have : C < (2.099e-9 * 9) * (3.1416 * 1.2323) * 42660 ^ 2 := by
+    have h2 : t ^ 2 ≤ 21330 ^ 2 := by nlinarith
+    have : C < (2.099e-9 * 36) * (3.1416 * 1.2323) * 21330 ^ 2 := by
       rw [hform]
-      have : (π * a2) * t ^ 2 < (3.1416 * 1.2323) * 42660 ^ 2 := by nlinarith
+      have : (π * a2) * t ^ 2 < (3.1416 * 1.2323) * 21330 ^ 2 := by nlinarith
       nlinarith
     norm_num at this; linarith
   · by_contra h
     push_neg at h
-    have h2 : 42960 ^ 2 ≤ t ^ 2 := by nlinarith
+    have h2 : 21480 ^ 2 ≤ t ^ 2 := by nlinarith
     have hP0 : (0 : ℝ) ≤ π * a2 := by linarith
-    have hm : (3.1415 * 1.2322) * 42960 ^ 2 < (π * a2) * t ^ 2 :=
-      calc (3.1415 * 1.2322) * 42960 ^ 2 < (π * a2) * 42960 ^ 2 :=
+    have hm : (3.1415 * 1.2322) * 21480 ^ 2 < (π * a2) * t ^ 2 :=
+      calc (3.1415 * 1.2322) * 21480 ^ 2 < (π * a2) * 21480 ^ 2 :=
             mul_lt_mul_of_pos_right hpa1 (by norm_num)
         _ ≤ (π * a2) * t ^ 2 := mul_le_mul_of_nonneg_left h2 hP0
-    have : (2.099e-9 * 9) * (3.1415 * 1.2322) * 42960 ^ 2 < C := by
-      rw [hform, mul_assoc, mul_assoc (2.099e-9 * 9)]
+    have : (2.099e-9 * 36) * (3.1415 * 1.2322) * 21480 ^ 2 < C := by
+      rw [hform, mul_assoc, mul_assoc (2.099e-9 * 36)]
       exact mul_lt_mul_of_pos_left hm (by norm_num)
     norm_num at this; linarith
 
@@ -149,13 +150,13 @@ theorem hand_at_epoch (nu eps t : ℝ) (heps : 0 < eps) (ht : 0 < t) :
   rw [le_div_iff₀ heps, le_div_iff₀ (by positivity)]
   constructor <;> intro h <;> linarith
 
-/-- **The number.** At `nu = 0.5129` and `t > 42660`, a whole last write asks `eps < 6.02e-6`. -/
-theorem hand_at_epoch_number (eps t : ℝ) (heps : 0 < eps) (ht : 42660 < t)
-    (hwhole : 2 * t ≤ 0.5129 / eps) : eps < 6.02e-6 := by
+/-- **The number.** At `nu = 0.5129` and `t > 21330`, a whole last write asks `eps < 1.21e-5`. -/
+theorem hand_at_epoch_number (eps t : ℝ) (heps : 0 < eps) (ht : 21330 < t)
+    (hwhole : 2 * t ≤ 0.5129 / eps) : eps < 1.21e-5 := by
   have h := (hand_at_epoch 0.5129 eps t heps (by linarith)).1 hwhole
-  have : 0.5129 / (2 * t) < 0.5129 / (2 * 42660) := by
+  have : 0.5129 / (2 * t) < 0.5129 / (2 * 21330) := by
     apply div_lt_div_of_pos_left (by norm_num) (by norm_num) (by linarith)
-  have h3 : (0.5129 : ℝ) / (2 * 42660) < 6.02e-6 := by norm_num
+  have h3 : (0.5129 : ℝ) / (2 * 21330) < 1.21e-5 := by norm_num
   linarith
 
 end CIRISHolon.RipplesEpoch

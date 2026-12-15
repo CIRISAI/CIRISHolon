@@ -44,4 +44,4 @@ The gauge carrier's own loop on the walk, defined and run: its static electric c
 DR-bar against MS-bar: Martin and Vaughn, hep-ph/9308222 (credited, the method). The static potential's one-loop constant:
 as printed in Assi and Kniehl, arXiv:2011.06437, and Smirnov, Smirnov and Steinhauser, arXiv:0809.1927 (credited). The
 constant between a lattice coupling and MS-bar as a sum over fields of finite parts: the standard lattice matching
-(searched in generic terms; the Lambda-parameter ratios of lattice gauge theory are its convergent relative, not opened).
+(searched in generic terms): the Lambda-parameter ratios of lattice gauge theory are its relative.

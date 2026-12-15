@@ -331,6 +331,21 @@ fn main() {
             println!("PLANTS {}", if all { "10 of 10 convict" } else { "NOT ALL CONVICT" });
         }
         Some("read") => read(),
+        // timing host: `probe fe <G> <depth>`, `probe phi <depth>`, `probe lpm <depth>`; prints value, GK15 panels, seconds
+        Some("probe") => {
+            use std::sync::atomic::Ordering;
+            let what = a.get(2).map(|s| s.as_str()).unwrap_or("fe");
+            let depth: u32 = a.last().unwrap().parse().unwrap_or(40);
+            DEPTH.store(depth, Ordering::Relaxed);
+            let t = std::time::Instant::now();
+            let v = match what {
+                "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),
+                "phi" => gamma_phi(1.0, 0.0, false),
+                "lpm" => gamma_n_phi(&coll_sm_table1(2.0)).0,
+                _ => f64::NAN,
+            };
+            println!("probe {what} depth {depth}: value {v:.9e}  panels {}  seconds {:.2}", PANELS.load(Ordering::Relaxed), t.elapsed().as_secs_f64());
+        }
         _ => {
             eprintln!("usage: join_rate2_ref gates | plants | read");
             std::process::exit(2);

@@ -179,8 +179,13 @@ fn gk15(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64) -> (f64, f64) {
     }
     (rk * h, ((rk - rg) * h).abs())
 }
+/// The depth cap used by `adapt_split` (40 as frozen; the `probe` host lowers it to time the integrals).
+pub static DEPTH: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(40);
+/// Count of GK15 panels evaluated, for the `probe` host.
+pub static PANELS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// Adaptive GK15 on `[a, b]` to absolute `eabs` or relative `erel`, at most `depth` levels.
 pub fn adapt(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, eabs: f64, erel: f64, depth: u32) -> f64 {
+    PANELS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let (r, e) = gk15(f, a, b);
     if depth == 0 || e <= eabs.max(erel * r.abs()) || (b - a).abs() < 1e-13 {
         return r;
@@ -200,7 +205,7 @@ fn adapt_split(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, cuts: &[f64], eabs
     pts.sort_by(|x, y| x.partial_cmp(y).unwrap());
     let mut s = 0.0;
     for w in pts.windows(2) {
-        s += adapt(f, w[0], w[1], eabs / (pts.len() as f64), erel, 40);
+        s += adapt(f, w[0], w[1], eabs / (pts.len() as f64), erel, DEPTH.load(std::sync::atomic::Ordering::Relaxed));
     }
     s
 }

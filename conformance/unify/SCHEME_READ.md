@@ -46,6 +46,33 @@ line E-D; HALF-1); the MS-bar rows and the last two were missing and are run her
 with `25.2511`, a DR-bar target. The partners move into the window under that reading only. `8 pi` read as MS-bar
 moves them down, to `617.57` and `530.16` GeV.
 
+## 2b. Where the record makes the comparison, and what each number is a start of
+
+- `conformance/kernel_spike/SURVEY_LAST_COUPLING.md` on main, line 37, the row "the same, read in MS-bar (SU(5),
+  SO(10))": `25.2654`, `25.3449`, set against `25.2511` (`+0.014`, `+0.094`). `25.2654` and `25.3449` are the DR-bar
+  `8 pi` written in MS-bar; they are not starts of the engine. `25.2511` is a DR-bar start (`table_rows2/one_coupling.txt`
+  line 4, partners at 1 TeV). The row sets an MS-bar number against a DR-bar start.
+- The same file, lines 50 to 53: "`101/4` and `76/3` put the partners inside the window ... the scheme shift (`0.133`
+  SU(5), `0.212` SO(10)) is as large as the spacing."
+- `conformance/unify/HALF1_RESULTS.md` on main, lines 20 to 31, the look-elsewhere table: `25` (`617.4` GeV), `8 pi`
+  (`796.6`), `101/4` (`997.9`, in), `76/3` (`1171.4`, in), and line 30, "its two neighbours above put the partner
+  scale inside the window". Each of these four is a DR-bar start of the engine at `M*`.
+- `HALF1_RESULTS.md` lines 38 to 41, "The scheme": "Read in MS-bar it is `25.2654` for SU(5) and `25.3449` for SO(10)
+  ... beside the look-elsewhere lines at `25.25` and `25.3333`". The MS-bar numbers stand beside DR-bar starts.
+- What `8 pi` read as MS-bar starts the engine at: `8 pi - C_A / (12 pi)`, `25.0001` (SU(5)) and `24.9205` (SO(10))
+  (`ms_reading_start`); the partners at `617.57` and `530.16` GeV, below the window.
+
+### Proposed line for campaign 136 (`CAMPAIGNS.md`)
+
+The reading of the cell's `8 pi` (2026-12-15, `conformance/unify/SCHEME_READ.md`, `lean/CIRISHolon/SchemeRead.lean`,
+branch `unify/carrier-response`): the derivation's `8 pi` is the act's share at every scale of `[M*, cell]`
+(`whole_of_sixteen`'s `hg`, `chain_first_order`'s `hfill`, `carry_paid`'s `hol`), no subtraction scheme. Run at `M*`
+(common scale / split root, GeV): the act at `-8/pi`, `22.5863`, no root; DR-bar `25.1327`, `796.62` / `690.50`;
+`8 pi` as MS-bar, `25.0001` and `24.9205`, `617.57` / `530.62` and `530.16` / none. The survey's MS-bar line
+(`SURVEY_LAST_COUPLING.md` line 37) sets the DR-bar `8 pi` written in MS-bar against a DR-bar start; taken as DR-bar
+starts, `25.2654` and `25.3449` put the partners at `1027.88` and `1197.88` GeV. Owed: the act's chance at one loop
+as a response of the light species at `M*` (`SLOW_NODES.md`).
+
 ## 3. Which reading the derivation establishes
 
 The derivation establishes the act's reading: `8 pi` is the act's share at every scale of `[M*, cell]`, the vertex at

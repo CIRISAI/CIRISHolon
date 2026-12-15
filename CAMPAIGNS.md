@@ -741,8 +741,21 @@ The sources are opened in
   their SO(10) proposal. No three-family content of the record's pieces is one-loop finite, so the carry is not a
   four-dimensional identity with those pieces. In the wall picture TRIPLET-C1's survivors have `1 / alpha(M_s)` of
   `26.77` to `28.16` (`26.34` at `x -> 1`) against `8 pi`; which coupling the whole fixes there is undecided on
-  the record. Owed: CARRY-WALL-1 (staked on `unify/carry-content`: `8 pi` imposed at the cutoff, `alpha_s(M_Z)`
-  read), or content outside the record's pieces.
+  the record. CARRY-WALL-1 is read (stake frozen after one review, `conformance/unify/CARRY_WALL1_STAKE.md`;
+  amendment 1; records `conformance/unify/carry_wall1_runs/`, the read made twice and byte-identical; results
+  `CARRY_WALL1_RESULTS.md`; instrument on `unify/carry-wall1-run`, `30013ad3`, records through `93b35f23`): `8 pi`
+  imposed at the wall's cutoff fires WALL-NO-ROOT at 3,851 of 3,851 survivors, floors `25.3554` to `26.7191` above
+  `8 pi = 25.1327` (narrowest margin `0.2227`), the forecast met; gates green under amendment 1, six plants convict.
+  The whole fixes the coupling at the meeting scale, not at the wall's cutoff.
+  The carry paid (2026-12-14, `lean/CIRISHolon/GaugeCarryPaid.lean`, `conformance/unify/GAUGE_CARRY_PAID.md`, branch
+  `unify/gauge-carry-paid`): the meeting scale is where the unified group breaks, so the sixteen are one multiplet
+  from the cell down to `M*`; with holonomics at every scale `1 / alpha_U = 8 pi` holds at `M*`, the cell's value,
+  and `b_U = 0` on the interval (`carry_paid`, `b_zero_paid`; ledger rows 22 to 24 discharged or ruled).
+  CARRY-WALL-1 (`unify/carry-wall1-run`, `93b35f23`): WALL-NO-ROOT at 3,851 of 3,851, floors `25.3554` to `26.7191`
+  above `8 pi`, the forecast met; the whole fixes the coupling at the meeting scale, where HALF-1 reads both
+  couplings inside `1 %`. HALF-1's room `|b_U| <= 0.111` holds `0` and sits `162` times inside the three sixteens'
+  `18`. Owed: the partner scale from the walk (88, 131); the content above `M*` with index `18`, the
+  finite-unification condition (credited).
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -1221,6 +1234,12 @@ about any sample of material.
   whole fixes the member. The keystone's plane lies across colour's diagonal, which is not its own CPT image. Two
   named hypotheses stand: H-MEMBER (the matter-order member carries the mass) and H-LINE (the rule's read runs
   across the middle axis).
+  NU-MEMBER (2026-12-14, `conformance/unify/NU_MEMBER_NOTE.md`, `lean/CIRISHolon/NuMember.lean`, 14 theorems, zero
+  errors): H-LINE derived, the rule's lightest needs a unit component on the line, so the line is an axis, and step
+  4's CPT-kept read makes it the middle axis; the first orbit forced (with the read, `g = 0`, the heavy state;
+  against, the lightest); H-MEMBER reduced to one sign, the third pattern with the read (`22.392`, gap ratio
+  `33.361`) against it (`1.608`, `0.106`). Owed: what in the walk sets the period-3-or-6 pattern with the read and
+  the fast pattern against it; the link `m1 = rho_Lambda^(1/4)`. Branch `unify/nu-member-paid`.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

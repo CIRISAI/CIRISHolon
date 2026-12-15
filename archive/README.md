@@ -321,3 +321,11 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the join's factor owed | `STEELMAN.md`: the join, the owed edges and the three families' test, the factor the three copies' `sqrt 3` |
 | `CLAUDE.md` | the stance with the join's factor owed | `CLAUDE.md`: the maximal, "Derived, on the record" and "Owed" |
+
+## 2026-12-14k
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the gauge couplings' carry to the meeting scale owed and the neutrino rule's choice of patterns owed | `STEELMAN.md`: the gauge-couplings and neutrino-mass rows, "All three neutrino masses" and the owed edges, the carry derived and the rule's line derived |
+| `CLAUDE.md` | the stance with the carry and the neutrino rule's choice of patterns owed | `CLAUDE.md`: the maximal, "In part" and "Owed" |
+| `PRIOR_ART.md` | the prior art before C68 to C70 | `PRIOR_ART.md`: C68 to C70, the value `8 pi`, finite unification and `3/8` from a condition; the searches under "Unification" |

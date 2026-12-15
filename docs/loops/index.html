@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f0e" />
+<title>Loops on a sphere</title>
+<style>
+  :root { --ground:#0b0f0e; --bone:#ede9df; --amber:#d49a36; --sage:#70a68e; --sage2:#8fc3ab; --sky:#8cbee6; --panel:rgba(17,24,22,.84); --line:rgba(112,166,142,.35); }
+  html, body { margin:0; background:var(--ground); color:var(--bone); font:15px/1.45 system-ui, sans-serif; }
+  #wrap { max-width:1280px; margin:0 auto; padding:0 max(8px, env(safe-area-inset-left)); box-sizing:border-box; }
+  header { padding:10px 2px 4px; }
+  header h1 { font-size:19px; margin:0; font-weight:650; }
+  header p { margin:2px 0 0; color:#c9c4b8; font-size:14px; }
+  #top { display:grid; grid-template-columns:minmax(0,1fr) 350px; gap:12px; align-items:start; }
+  @media (max-width:900px) { #top { grid-template-columns:1fr; } }
+  #scenecol { min-width:0; }
+  #scene { display:block; touch-action:none; cursor:grab; margin:0 auto; }
+  #bars { display:block; width:100%; height:130px; margin-top:6px; }
+  #panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 10px; box-sizing:border-box; }
+  #panel h2 { font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--sage2); margin:10px 0 4px; font-weight:650; }
+  #panel h2:first-child { margin-top:2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; }
+  .chips button, .btn { font:600 13px system-ui, sans-serif; color:var(--bone); background:#1c2622; border:1px solid var(--line); border-radius:8px; min-height:34px; padding:0 9px; cursor:pointer; }
+  .chips button.on { background:#2f4a3f; border-color:var(--sage2); }
+  .row { display:flex; align-items:center; gap:8px; margin:3px 0; font-size:13px; }
+  .row label { width:62px; flex:none; color:#c9c4b8; }
+  .row input[type=range] { flex:1; min-width:0; accent-color:var(--sage2); }
+  .row output { width:74px; flex:none; text-align:right; font:12px ui-monospace, monospace; }
+  #nums { font:12px/1.5 ui-monospace, monospace; margin-top:8px; white-space:pre-wrap; color:#dcd8cd; }
+  .say { font-size:14px; margin:6px 2px; color:#dcd8cd; max-width:70ch; }
+  .say b { color:var(--bone); }
+  .drawn { color:var(--amber); font-size:13px; }
+  section { margin:16px 2px 30px; }
+  section h2 { font-size:16px; margin:14px 0 6px; }
+  table { border-collapse:collapse; font:12px ui-monospace, monospace; width:100%; max-width:820px; }
+  th, td { border-bottom:1px solid rgba(112,166,142,.2); padding:3px 6px; text-align:right; }
+  th { color:var(--sage2); font-weight:600; }
+  .scroll { overflow-x:auto; }
+  ul.rec { font-size:13px; padding-left:18px; max-width:80ch; }
+  ul.rec code, .say code { font:12px ui-monospace, monospace; color:var(--sage2); }
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <h1>Loops on a sphere</h1>
+  <p>The walk turns an arrow. A read looks along one line. Watch the path the arrow draws.</p>
+</header>
+<div id="top">
+  <div id="scenecol">
+    <canvas id="scene" aria-label="The sphere of directions with the arrow's path"></canvas>
+    <p class="say" id="sayMain"></p>
+    <canvas id="bars" aria-label="The line's weight for forty beats"></canvas>
+    <p class="say" id="sayLine"></p>
+  </div>
+  <div id="panel">
+    <h2>The pattern</h2>
+    <div class="chips" id="pats"></div>
+    <div class="row"><label for="kx">wave x</label><input id="kx" type="range" min="-64" max="64" step="1"><output id="okx"></output></div>
+    <div class="row"><label for="ky">wave y</label><input id="ky" type="range" min="-64" max="64" step="1"><output id="oky"></output></div>
+    <div class="row"><label for="kz">wave z</label><input id="kz" type="range" min="-64" max="64" step="1"><output id="okz"></output></div>
+    <h2>The read</h2>
+    <div class="chips" id="axisChips"><button data-ax="colour">colour corner</button><button data-ax="middle">middle axis (y)</button></div>
+    <div class="row"><label for="lam">strength</label><input id="lam" type="range" min="0" max="1000" step="1"><output id="olam"></output></div>
+    <div class="chips" id="modeChips"><button data-mode="alone">walk alone</button><button data-mode="read">walk with the read</button></div>
+    <h2>Time</h2>
+    <div class="chips"><button id="play" class="btn">play</button><button id="step" class="btn">one step</button><button id="all" class="btn">show all</button></div>
+    <div class="chips" style="margin-top:5px" id="runChips"><button data-run="beat">one beat</button><button data-run="on">run on</button></div>
+    <div class="chips" style="margin-top:5px" id="frameChips"><button data-fm="turn">frames turn (the beat)</button><button data-fm="repeat">one frame again</button></div>
+    <h2>Mirror and patch</h2>
+    <div class="chips"><button id="mirror" class="btn">mirror</button><button id="patch" class="btn">patch</button><button id="hull" class="btn">corners</button></div>
+    <h2>The line</h2>
+    <div class="row"><label for="h">width h</label><input id="h" type="range" min="2" max="50" step="1"><output id="oh"></output></div>
+    <div id="nums"></div>
+  </div>
+</div>
+
+<section>
+  <h2>The steps of this pattern</h2>
+  <p class="say">One row for each step. The turn is the step's size times the wave number on its axis. The leak is what a read at the dot takes at that step. The keep is one minus the strength times the leak.</p>
+  <div class="scroll"><table id="tbl"></table></div>
+
+  <h2>What is drawn, and where it is on the record</h2>
+  <ul class="rec" id="rec">
+    <li>The steps: <code>StraightLine.frame</code>, <code>beat</code>, <code>OrderBlind.subs</code>. Frame 0 is axes x y z y x with sizes 1 1 2 1 1. Each frame turns the axes one place.</li>
+    <li>One step turns the arrow by its size times the wave number: <code>ClosedGroup.turnAbout</code>, from <code>OrderBlind.rot</code> at half that angle.</li>
+    <li>The read: <code>Read.read</code>. Its axis: <code>ClosedGroup.colour</code> or <code>EndToEnd.middleAxis</code>. The two overlap by a third: <code>EndToEnd.two_reads</code>.</li>
+    <li>The leak: <code>ReadLeak.leak</code> on the colour corner, <code>ClosedGroup.lossChance</code> on any axis. Chord squared over four equals it: <code>ClosedGroup.lossChance_eq</code>.</li>
+    <li>The keep and the mass: <code>CompoundKeep.hopFactor</code>, <code>beatKeep</code>, <code>Kb</code> (zero at light alone: <code>Kb_zero_iff</code>). Its first order: <code>ReadLaw.G</code> over three (<code>ReadLeak.beat_leak</code>).</li>
+    <li>The beat's turn and the share: <code>StraightLine.gturn</code>, <code>cum</code>, <code>Phi</code>, <code>share</code>, <code>orbitShare</code>; the rows' shares: <code>NuStep9.fast_share</code>, <code>third_share</code>, <code>mirror_share</code>.</li>
+    <li>The rows: <code>NuWords</code> (fast, period 3 or 6, at rest). The census: <code>Periods.periods_32</code>, <code>StraightLine.period_one</code> to <code>period_thirty_two</code>. The speed: <code>StraightLine.vel</code>, Step 8.</li>
+    <li>The line: <code>Contact.beat</code>, <code>PairLine.weight_is_first_power</code>, with the referee's width and turn (<code>lorentz3::line_kept_sum</code>).</li>
+    <li class="drawn">Drawn from the path; no theorem on the record names it: the patch the loop wraps and its signed size; the corners' solid; the bright bands at axes other than the colour corner (they use <code>lossChance</code>, which holds at every axis, in <code>CompoundKeep</code>'s product); the read's keep taken as one minus the strength.</li>
+  </ul>
+</section>
+</div>
+
+<script src="loops-math.js"></script>
+<script>
+(function () {
+'use strict';
+const L = window.LoopsMath, PI = Math.PI;
+const COL = { x: '#8cbee6', y: '#8fc3ab', z: '#d49a36', bone: '#ede9df', amber: '#d49a36', sage: '#70a68e', sky: '#8cbee6', ground: '#0b0f0e' };
+const AXC = [COL.x, COL.y, COL.z], AXN = ['x', 'y', 'z'];
+
+const PATTERNS = [
+  { id: 'light', name: 'light', k: [0, 0, 0] },
+  { id: 'c1', name: 'corner (π,0,0)', k: [64, 0, 0] },
+  { id: 'c2', name: 'corner (π,π,0)', k: [64, 64, 0] },
+  { id: 'c3', name: 'corner (π,π,π)', k: [64, 64, 64] },
+  { id: 'fastW', name: 'fast, with', k: [0, 8, 0] },
+  { id: 'fastA', name: 'fast, against', k: [0, -8, 0] },
+  { id: 'thirdW', name: '3 or 6, with', k: [16, 16, 0] },
+  { id: 'thirdA', name: '3 or 6, against', k: [16, -16, 0] },
+  { id: 'rest', name: 'at rest', k: [32, 0, 32] },
+].concat(L.CENSUS.map((c) => ({ id: 'p' + c.P, name: 'returns ' + c.P, k: c.k.map((x) => Math.round(x / PI * 64)), P: c.P })));
+
+const S = {
+  k: [16, 16, 0], axis: 'colour', lam: 1, mode: 'alone', run: 'beat', fm: 'turn', mirror: true, patch: true, hull: true,
+  h: 0.01, t: Infinity, playing: false, yaw: -2.25, pitch: 0.38, pat: 'thirdW',
+};
+// URL hash: #p=thirdW&mode=read&axis=middle&run=on&fm=repeat&lam=0.5&mirror=0&yaw=..&pitch=..
+(function parseHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get('p')) { const p = PATTERNS.find((x) => x.id === q.get('p')); if (p) { S.k = p.k.slice(); S.pat = p.id; } }
+  for (const key of ['mode', 'axis', 'run', 'fm']) if (q.get(key)) S[key] = q.get(key);
+  for (const key of ['lam', 'yaw', 'pitch', 'h']) if (q.get(key)) S[key] = parseFloat(q.get(key));
+  for (const key of ['mirror', 'patch', 'hull']) if (q.get(key)) S[key] = q.get(key) === '1';
+})();
+
+const kRad = () => S.k.map((m) => m * PI / 64);
+const axisVec = () => (S.axis === 'colour' ? L.COLOUR : L.MIDDLE);
+const fmtK = (m) => { if (m === 0) return '0'; const g = gcd(Math.abs(m), 64); const a = m / g, b = 64 / g; return (a === 1 ? '' : a === -1 ? '−' : String(a).replace('-', '−')) + 'π' + (b === 1 ? '' : '/' + b); };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const f = (x, d) => (x === null || x === undefined || !isFinite(x)) ? '—' : (Math.abs(x) < 0.5 * Math.pow(10, -d) ? (0).toFixed(d) : x.toFixed(d)).replace('-', '−');
+
+// ---------- the model for the current state ----------
+let MODEL = null;
+function build() {
+  const k = kRad(), n = axisVec();
+  const ret = L.returns(k, S.fm, 64);
+  let nFrames = 3;
+  let closed = false;
+  if (S.run === 'on') {
+    if (ret.arrow) { nFrames = ret.arrow; closed = true; if (nFrames < 3) nFrames = Math.max(nFrames, 1); }
+    else nFrames = 36;
+  }
+  const list = L.subList(nFrames, S.fm);
+  const opt = { n, lam: S.lam, withRead: S.mode === 'read', e: 1 - S.lam };
+  const path = L.path(k, n, list, opt);
+  const km = [k[0], -k[1], k[2]];
+  const mpath = L.path(km, n, list, opt);
+  const beat = L.path(k, n, L.SUBS, { n, lam: S.lam, withRead: true, e: 0 });
+  // loop points for the patch (walk alone: unit sphere)
+  const ptsOf = (p) => { const pts = [p.hops.length ? p.hops[0].from : n]; for (const h of p.hops) for (let j = 1; j < h.arc.length; j++) pts.push(h.arc[j]); return pts; };
+  const pts = ptsOf(path), mpts = ptsOf(mpath);
+  const area = S.mode === 'alone' ? L.solidAngle(pts) : null;
+  const marea = S.mode === 'alone' ? L.solidAngle(mpts) : null;
+  // heat: K_b with the read at each direction
+  const heat = []; let hmax = 0, hmin = Infinity;
+  const NU = 40, NV = 20;
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const u0 = 2 * PI * i / NU, u1 = 2 * PI * (i + 1) / NU, v0 = PI * j / NV - PI / 2, v1 = PI * (j + 1) / NV - PI / 2;
+    const c = sph((u0 + u1) / 2, (v0 + v1) / 2);
+    const val = L.Kb(S.lam, k, c);
+    hmax = Math.max(hmax, val); hmin = Math.min(hmin, val);
+    heat.push({ q: [sph(u0, v0), sph(u1, v0), sph(u1, v1), sph(u0, v1)], c, val });
+  }
+  // the corners' solid (walk alone, closed loop)
+  let hull = null;
+  if (S.mode === 'alone' && closed && S.run === 'on') hull = convexHull(path.hops.map((h) => h.to));
+  const G = L.G(k), Phi = L.Phi(k);
+  MODEL = { k, km, n, list, path, mpath, beat, pts, mpts, area, marea, heat, hmax, hmin, ret, nFrames, closed, hull, G, Phi,
+    Kb: L.Kb(S.lam, k, n), first: S.lam * G / 3, fb: L.fourBand(S.lam, k), speed: L.speed(k),
+    line: lineData(k, n) };
+  if (!S.playing) S.t = Math.min(S.t, list.length);
+  if (!isFinite(S.t)) S.t = list.length;
+}
+function sph(u, v) { return [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)]; }
+function lineData(k, n) {
+  const e = Math.exp(-S.h), phi = 1.5 * S.h * L.G(k);
+  const ws = L.lineWeights(n, e, phi, 40);
+  const sum40 = ws.slice(1).reduce((a, b) => a + b, 0);
+  const all = phi < 1e-12 ? Infinity : L.lineSum(n, e, phi);
+  return { ws, sum40, all, phi, e };
+}
+
+// brute-force convex hull of up to ~100 points; returns { faces, flat, poly }
+function convexHull(P0) {
+  const P = [];
+  for (const p of P0) if (!P.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1e-7)) P.push(p);
+  if (P.length < 3) return null;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  // coplanar?
+  let nrm = null;
+  for (let i = 1; i < P.length && !nrm; i++) for (let j = i + 1; j < P.length; j++) { const c = L.cross(sub(P[i], P[0]), sub(P[j], P[0])); if (L.norm(c) > 1e-6) { nrm = c; break; } }
+  if (!nrm) return null;
+  const flat = P.every((p) => Math.abs(L.dot(nrm, sub(p, P[0]))) < 1e-6 * L.norm(nrm));
+  if (flat) {
+    const c = P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length, a[2] + p[2] / P.length], [0, 0, 0]);
+    const nn = nrm.map((x) => x / L.norm(nrm));
+    const u = sub(P[0], c).map((x) => x / L.norm(sub(P[0], c))), w = L.cross(nn, u);
+    const poly = P.slice().sort((a, b) => Math.atan2(L.dot(sub(a, c), w), L.dot(sub(a, c), u)) - Math.atan2(L.dot(sub(b, c), w), L.dot(sub(b, c), u)));
+    return { flat: true, poly, count: P.length };
+  }
+  const faces = [];
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) for (let l = j + 1; l < P.length; l++) {
+    const nv = L.cross(sub(P[j], P[i]), sub(P[l], P[i])); const nl = L.norm(nv); if (nl < 1e-9) continue;
+    let pos = 0, neg = 0;
+    for (let m = 0; m < P.length; m++) { const d = L.dot(nv, sub(P[m], P[i])) / nl; if (d > 1e-7) pos++; else if (d < -1e-7) neg++; if (pos && neg) break; }
+    if (!(pos && neg)) faces.push([P[i], P[j], P[l]]);
+  }
+  return { flat: false, faces, count: P.length };
+}
+
+// ---------- drawing ----------
+const cv = document.getElementById('scene'), ctx = cv.getContext('2d');
+const bars = document.getElementById('bars'), bctx = bars.getContext('2d');
+let W = 600, H = 600, R = 240, CX = 300, CY = 300, DPR = 1, TOPPAD = 0;
+function layout() {
+  const col = document.getElementById('scenecol');
+  const wide = window.innerWidth > 900;
+  const size = Math.max(280, Math.min(col.clientWidth, wide ? window.innerHeight - 70 : col.clientWidth));
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const narrow = size < 600;
+  TOPPAD = narrow ? 112 : 0;
+  const hgt = size + TOPPAD + (narrow ? 34 : 0);
+  cv.style.width = size + 'px'; cv.style.height = hgt + 'px';
+  cv.width = Math.round(size * DPR); cv.height = Math.round(hgt * DPR);
+  W = size; H = hgt; CX = size / 2; CY = TOPPAD + size / 2 + (narrow ? 4 : 10); R = size * (narrow ? 0.4 : 0.37);
+  const bw = bars.clientWidth; bars.width = Math.round(bw * DPR); bars.height = Math.round(130 * DPR);
+}
+function proj(p) {
+  const cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const x1 = cy * p[0] - sy * p[1], y1 = sy * p[0] + cy * p[1], z1 = p[2];
+  const y2 = cp * y1 - sp * z1, z2 = sp * y1 + cp * z1;
+  return { x: CX + R * x1, y: CY - R * z2, d: -y2 };
+}
+let placed = [];
+function rectFree(r) { return !placed.some((q) => r.x < q.x + q.w && r.x + r.w > q.x && r.y < q.y + q.h && r.y + r.h > q.y) && r.x >= 2 && r.y >= 2 && r.x + r.w <= W - 2 && r.y + r.h <= H - 2; }
+function label(text, x, y, color, size, prefer) {
+  ctx.font = `${size || 12}px system-ui, sans-serif`;
+  const w = ctx.measureText(text).width + 6, h = (size || 12) + 5;
+  const offs = prefer || [[8, -h - 2], [8, 4], [-w - 8, -h - 2], [-w - 8, 4], [-w / 2, -h - 10], [-w / 2, 10], [14, -h - 16], [-w - 14, 14]];
+  for (const [dx, dy] of offs) {
+    const r = { x: x + dx, y: y + dy, w, h };
+    if (rectFree(r)) {
+      placed.push(r);
+      ctx.fillStyle = 'rgba(11,15,14,.72)'; ctx.fillRect(r.x, r.y, w, h);
+      ctx.fillStyle = color || COL.bone; ctx.textBaseline = 'top'; ctx.fillText(text, r.x + 3, r.y + 2.5);
+      return true;
+    }
+  }
+  return false;
+}
+function poly3(pts, close) {
+  ctx.beginPath();
+  pts.forEach((p, i) => { const q = proj(p); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); });
+  if (close) ctx.closePath();
+}
+function segLine(a, b, color, width, dashBack) {
+  const pa = proj(a), pb = proj(b), back = (pa.d + pb.d) / 2 < 0;
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.globalAlpha *= back ? 0.32 : 1;
+  ctx.setLineDash(back && dashBack ? [3, 4] : []);
+  ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+  ctx.globalAlpha /= back ? 0.32 : 1; ctx.setLineDash([]);
+}
+function arrowHead(a, b, color, size) {
+  const pa = proj(a), pb = proj(b); const dx = pb.x - pa.x, dy = pb.y - pa.y, l = Math.hypot(dx, dy); if (l < 1e-6) return;
+  const ux = dx / l, uy = dy / l, s = size || 8;
+  ctx.fillStyle = color; ctx.globalAlpha *= pb.d < 0 ? 0.4 : 1;
+  ctx.beginPath(); ctx.moveTo(pb.x + ux * s * 0.4, pb.y + uy * s * 0.4); ctx.lineTo(pb.x - ux * s - uy * s * 0.55, pb.y - uy * s + ux * s * 0.55);
+  ctx.lineTo(pb.x - ux * s + uy * s * 0.55, pb.y - uy * s - ux * s * 0.55); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha /= pb.d < 0 ? 0.4 : 1;
+}
+
+function drawScene() {
+  const M = MODEL; placed = [];
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = COL.ground; ctx.fillRect(0, 0, W, H);
+  // readout box reserved first (top-left)
+  const small = W < 500, fs = small ? 11 : 12;
+  const readLines = readoutLines();
+  ctx.font = `${fs}px ui-monospace, monospace`;
+  const rw = Math.max(...readLines.map((s) => ctx.measureText(s).width)) + 12, rh = readLines.length * (fs + 4) + 8;
+  placed.push({ x: 4, y: 4, w: rw, h: rh });
+  // caption reserved (bottom)
+  const cap = captionLines(small);
+  placed.push({ x: 0, y: H - cap.length * 17 - 10, w: W, h: cap.length * 17 + 10 });
+
+  // sphere: heat on the front half
+  for (const cell of M.heat) {
+    const pc = proj(cell.c); if (pc.d <= 0) continue;
+    const span = M.hmax - M.hmin;
+    const a = span > 1e-9 ? Math.pow((cell.val - M.hmin) / span, 2) : 0;
+    if (a < 0.03) continue;
+    ctx.fillStyle = `rgba(237,233,223,${(0.26 * a).toFixed(3)})`;
+    poly3(cell.q, true); ctx.fill();
+  }
+  // outline and grid
+  ctx.strokeStyle = 'rgba(143,195,171,.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * PI); ctx.stroke();
+  ctx.lineWidth = 0.6;
+  for (let j = -2; j <= 2; j++) { const v = j * PI / 6; const pts = []; for (let i = 0; i <= 72; i++) pts.push(sph(2 * PI * i / 72, v)); drawCurve(pts, 'rgba(143,195,171,.16)', 0.6); }
+  for (let i = 0; i < 6; i++) { const u = i * PI / 6; const pts = []; for (let j = 0; j <= 36; j++) pts.push(sph(u, -PI / 2 + PI * j / 36)); drawCurve(pts, 'rgba(143,195,171,.12)', 0.6); }
+  // the cube of the eight corners
+  const s3 = 1 / Math.sqrt(3);
+  const corners = []; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) corners.push([a * s3, b * s3, c * s3]);
+  ctx.globalAlpha = 0.35;
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) { const d = corners[i].filter((v, m) => v !== corners[j][m]).length; if (d === 1) segLine(corners[i], corners[j], COL.sage, 0.8, true); }
+  ctx.globalAlpha = 1;
+  for (const c of corners) { const p = proj(c); ctx.fillStyle = p.d > 0 ? 'rgba(143,195,171,.7)' : 'rgba(143,195,171,.25)'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 2 * PI); ctx.fill(); }
+  // axes
+  for (let a = 0; a < 3; a++) {
+    const e = L.unit(a), me = e.map((x) => -x * 1.08), pe = e.map((x) => x * 1.08);
+    ctx.globalAlpha = 0.5; segLine(me, pe, AXC[a], 1, true); ctx.globalAlpha = 1;
+    const q = proj(e.map((x) => x * 1.16));
+    ctx.font = `600 ${small ? 12 : 13}px system-ui, sans-serif`; ctx.fillStyle = AXC[a]; ctx.textBaseline = 'middle';
+    ctx.fillText(AXN[a], q.x - 4, q.y); placed.push({ x: q.x - 6, y: q.y - 8, w: 14, h: 16 });
+  }
+
+  // the patch the loop wraps
+  if (S.patch && S.mode === 'alone' && M.area !== null) drawPatch(M.pts, M.area);
+  // the corners' solid
+  if (S.hull && M.hull) drawHull(M.hull);
+
+  // mirror ghost
+  if (S.mirror) { ctx.globalAlpha = 0.42; drawPath(M.mpath, Infinity, true); ctx.globalAlpha = 1; }
+  // the path up to time t
+  drawPath(M.path, S.t, false);
+
+  // the reads' axes
+  const n = M.n, pn = proj(n);
+  const other = S.axis === 'colour' ? L.MIDDLE : L.COLOUR, po = proj(other);
+  ctx.strokeStyle = 'rgba(237,233,223,.35)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(po.x, po.y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(237,233,223,.45)'; ctx.beginPath(); ctx.arc(po.x, po.y, 3.5, 0, 2 * PI); ctx.fill();
+  ctx.strokeStyle = COL.bone; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(pn.x, pn.y); ctx.stroke();
+  ctx.fillStyle = COL.bone; ctx.beginPath(); ctx.arc(pn.x, pn.y, 5.5, 0, 2 * PI); ctx.fill();
+  ctx.strokeStyle = COL.ground; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(pn.x, pn.y, 2.5, 0, 2 * PI); ctx.stroke();
+  label('the read looks here', pn.x, pn.y, COL.bone, small ? 11 : 12);
+  label(S.axis === 'colour' ? 'middle axis' : 'colour corner', po.x, po.y, 'rgba(237,233,223,.7)', small ? 10 : 11);
+
+  // the arrow tip now
+  const tip = tipAt(M.path, S.t);
+  if (tip) { const p = proj(tip); ctx.fillStyle = COL.amber; ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, 2 * PI); ctx.fill(); label('arrow', p.x, p.y, COL.amber, small ? 10 : 11); }
+
+  // readouts
+  ctx.fillStyle = 'rgba(17,24,22,.84)'; ctx.fillRect(4, 4, rw, rh); ctx.strokeStyle = 'rgba(112,166,142,.35)'; ctx.strokeRect(4.5, 4.5, rw - 1, rh - 1);
+  ctx.font = `${fs}px ui-monospace, monospace`; ctx.fillStyle = COL.bone; ctx.textBaseline = 'top';
+  readLines.forEach((s, i) => ctx.fillText(s, 10, 9 + i * (fs + 4)));
+  // caption
+  ctx.font = `${small ? 12 : 13}px system-ui, sans-serif`; ctx.fillStyle = '#dcd8cd'; ctx.textBaseline = 'bottom';
+  cap.forEach((s, i) => ctx.fillText(s, 8, H - 6 - (cap.length - 1 - i) * 17));
+}
+function drawCurve(pts, color, width) {
+  for (let i = 1; i < pts.length; i++) { const a = proj(pts[i - 1]), b = proj(pts[i]); if (a.d < 0 && b.d < 0) continue; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+}
+function tipAt(path, t) {
+  const hs = path.hops; if (!hs.length) return null;
+  const tt = Math.max(0, Math.min(t, hs.length)); const i = Math.min(Math.floor(tt), hs.length - 1), fr = tt - i;
+  if (tt >= hs.length) return hs[hs.length - 1].read;
+  const h = hs[i]; const j = Math.round(fr * (h.arc.length - 1)); return h.arc[j];
+}
+function drawPath(path, t, ghost) {
+  const hs = path.hops; const tt = Math.min(t, hs.length);
+  for (let i = 0; i < hs.length && i < tt; i++) {
+    const h = hs[i]; const fr = Math.min(1, tt - i); const last = Math.max(1, Math.round(fr * (h.arc.length - 1)));
+    const c = AXC[h.axis];
+    if (Math.abs(h.phi) > 1e-12) {
+      ctx.setLineDash(ghost ? [5, 4] : []);
+      for (let j = 1; j <= last; j++) {
+        const a = proj(h.arc[j - 1]), b = proj(h.arc[j]); const back = (a.d + b.d) / 2 < 0 && L.norm(h.arc[j]) > 0.98;
+        ctx.strokeStyle = c; ctx.lineWidth = ghost ? 1.6 : 2.6; const ga = ctx.globalAlpha; ctx.globalAlpha = ga * (back ? 0.35 : 1);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.globalAlpha = ga;
+      }
+      ctx.setLineDash([]);
+      if (!ghost && fr >= 1 && hs.length <= 48) arrowHead(h.arc[h.arc.length - 3], h.arc[h.arc.length - 1], c, 7.5);
+      if (ghost && fr >= 1 && hs.length <= 48) arrowHead(h.arc[h.arc.length - 3], h.arc[h.arc.length - 1], c, 6);
+      // chord
+      if (!ghost && fr >= 1 && hs.length <= 48) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * 0.75; ctx.setLineDash([2, 3]); segLine(h.from, h.to, COL.bone, 1, false); ctx.setLineDash([]); ctx.globalAlpha = ga; }
+    }
+    // the read pulls back
+    if (S.mode === 'read' && fr >= 1) {
+      const a = h.to, b = h.read; if (L.norm([a[0] - b[0], a[1] - b[1], a[2] - b[2]]) > 1e-6) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * (ghost ? 0.5 : 0.9); ctx.setLineDash([1.5, 3]); segLine(a, b, COL.bone, 1.2, false); ctx.setLineDash([]); ctx.globalAlpha = ga; }
+    }
+  }
+}
+function drawPatch(pts, area) {
+  // fan from the loop's mean direction, each triangle split into small spherical pieces
+  const c = L.loopApex(pts.map((p) => { const l = L.norm(p) || 1; return p.map((x) => x / l); }));
+  const al = MODEL.closed && S.run === 'on' ? 0.2 : 0.09;
+  const fill = area >= 0 ? `rgba(140,190,230,${al})` : `rgba(212,154,54,${al})`;
+  const nrm = (p) => { const l = L.norm(p); return p.map((x) => x / l); };
+  const loop = pts.concat([pts[0]]);
+  for (let i = 1; i < loop.length; i++) {
+    const a = loop[i - 1], b = loop[i];
+    const NS = 6;
+    for (let s = 0; s < NS; s++) {
+      const r0 = s / NS, r1 = (s + 1) / NS;
+      const q = [nrm(mix(c, a, r0)), nrm(mix(c, a, r1)), nrm(mix(c, b, r1)), nrm(mix(c, b, r0))];
+      const mid = nrm(mix(c, mix(a, b, 0.5), (r0 + r1) / 2));
+      if (proj(mid).d < -0.05) continue;
+      ctx.fillStyle = fill; poly3(q, true); ctx.fill();
+    }
+  }
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+function drawHull(H) {
+  ctx.strokeStyle = 'rgba(237,233,223,.28)'; ctx.lineWidth = 0.8;
+  if (H.flat) { ctx.fillStyle = 'rgba(237,233,223,.06)'; poly3(H.poly, true); ctx.fill(); ctx.stroke(); }
+  else for (const fc of H.faces) { ctx.fillStyle = 'rgba(237,233,223,.02)'; poly3(fc, true); ctx.fill(); ctx.stroke(); }
+}
+
+function readoutLines() {
+  const M = MODEL, hs = M.path.hops, n = hs.length;
+  const i = Math.max(0, Math.min(n - 1, Math.ceil(S.t) - 1));
+  const lines = [];
+  if (n) {
+    const h = hs[i];
+    lines.push(`step ${i + 1}/${n}: about ${AXN[h.axis]}, size ${h.size}, turn ${f(h.phi, 3)}`);
+    // keep of this hop and the product over the beat so far (CompoundKeep.hopFactor, against the read's axis)
+    const inBeat = i % 15; let prod = 1; for (let j = i - inBeat; j <= i; j++) prod *= hs[j].keep;
+    lines.push(`keeps ${f(h.keep, 4)}   product ${f(prod, 4)}`);
+  }
+  lines.push(`mass K_b ${f(M.Kb, 4)}   first order ${f(M.first, 4)}`);
+  lines.push(`beat's turn Φ ${f(M.Phi, 4)}`);
+  const sh5 = M.Phi > 1e-12 ? L.share(M.k, 5) : null, sh10 = M.Phi > 1e-12 ? L.share(M.k, 10) : null;
+  lines.push(`share after frame 1: ${f(sh5, 4)}, 2: ${f(sh10, 4)}`);
+  if (S.mode === 'alone' && M.area !== null) lines.push(`patch ${f(M.area, 4)}${S.mirror ? `   mirror ${f(M.marea, 4)}` : ''}`);
+  return lines;
+}
+function captionLines(small) {
+  const M = MODEL, words = [];
+  if (S.run === 'on' && S.mode === 'alone') {
+    const P = (L.CENSUS.find((c) => Math.abs(c.k[0] - M.k[0]) + Math.abs(c.k[1] - M.k[1]) + Math.abs(c.k[2] - M.k[2]) < 1e-12) || {}).P;
+    if (M.closed) words.push(`The arrow is back after ${M.ret.arrow} frame${M.ret.arrow === 1 ? '' : 's'}.` + (M.ret.wave ? ` The wave, sign and all, after ${M.ret.wave}.` : '') + (P ? ` Census: ${P}.` : ''));
+    else words.push(`Not back within ${M.nFrames} frames.` + (P ? ` The census counts ${P} with one frame again.` : ''));
+  } else if (S.mode === 'read') {
+    words.push('After each step the read pulls the arrow back toward the dot.');
+  } else {
+    words.push('Each step turns the arrow about x, y or z. Fifteen steps make a beat.');
+  }
+  // wrap
+  ctx.font = `${small ? 12 : 13}px system-ui, sans-serif`;
+  const out = []; let cur = '';
+  for (const w of words.join(' ').split(' ')) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > W - 16) { out.push(cur); cur = w; } else cur = t; }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function drawBars() {
+  const M = MODEL, d = M.line, w = bars.width / DPR, h = 130;
+  bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.fillStyle = COL.ground; bctx.fillRect(0, 0, w, h);
+  const top = 22, bot = h - 18, mid = (top + bot) / 2, half = (bot - top) / 2;
+  bctx.strokeStyle = 'rgba(143,195,171,.35)'; bctx.lineWidth = 1; bctx.beginPath(); bctx.moveTo(30, mid); bctx.lineTo(w - 4, mid); bctx.stroke();
+  bctx.font = '11px system-ui, sans-serif'; bctx.fillStyle = '#c9c4b8'; bctx.textBaseline = 'middle';
+  bctx.fillText('+1', 4, top); bctx.fillText('0', 12, mid); bctx.fillText('−1', 6, bot);
+  const bw = (w - 36) / 40;
+  for (let t = 1; t <= 40; t++) {
+    const v = d.ws[t]; const x = 32 + (t - 1) * bw;
+    bctx.fillStyle = v >= 0 ? COL.sage2 : COL.amber;
+    const y0 = mid, y1 = mid - v * half;
+    bctx.fillRect(x, Math.min(y0, y1), Math.max(1, bw - 2), Math.abs(y1 - y0));
+  }
+  bctx.fillStyle = COL.bone; bctx.textBaseline = 'top'; bctx.font = '12px system-ui, sans-serif';
+  bctx.fillText(`c(t), t = 1 to 40 beats.  Sum ${f(d.sum40, 3)}.  All beats from t = 0: ${isFinite(d.all) ? f(d.all, 2) : 'never fades'}`, 32, 2);
+  bctx.textBaseline = 'bottom'; bctx.fillStyle = '#c9c4b8'; bctx.font = '11px system-ui, sans-serif';
+  bctx.fillText('1', 32, h - 2); bctx.fillText('40', w - 18, h - 2);
+}
+
+function updateText() {
+  const M = MODEL;
+  const lineSent = `<b>One line of a loop.</b> It goes out from the read's line, turns ${f(M.line.phi, 4)} each beat, and is read once a beat. The bars are c(t), what comes back along the read after t beats (<code>PairLine</code>). They are not light's price or the electron's: those are the record's device reads.`;
+  document.getElementById('sayLine').innerHTML = lineSent;
+  let s = '<b>What you see.</b> The ball holds every way an arrow can point. The white dot is where the read looks. A read keeps the part of the arrow that points at the dot. Each step turns the arrow about x, y or z, by the step\'s size times the wave number. The dashed line across each arc is its chord. ';
+  if (S.mode === 'read' && S.lam === 1) s += 'With the read at full strength every step starts at the dot, and each chord squared over four is what the read takes at that step. ';
+  else s += 'When every step starts at the dot (walk with the read, full strength), each chord squared over four is what the read takes at that step. ';
+  s += 'Bright bands: where a read would take the most from this pattern in one beat. A read on a step\'s own axis takes nothing from that step. ';
+  if (S.mirror) s += 'The faint dashed path is the mirror: the same wave with its y number flipped. With the read on at full strength its chords match one for one (<code>NuStep9.mirror_share</code>). Its turns about y run the other way. ';
+  if (S.patch && S.mode === 'alone') s += `The shaded patch is what the path wraps, closed by the shortest way home: signed size ${f(M.area, 4)}${S.mirror ? `, the mirror's ${f(M.marea, 4)}` : ''}. <span class="drawn">Drawn from the path; no theorem on the record names it.</span>`;
+  if (S.hull && M.hull) s += ' <span class="drawn">The pale solid joins the loop\'s corners: drawn from the path; no theorem on the record names it.</span>';
+  document.getElementById('sayMain').innerHTML = s;
+  // numbers panel
+  const fb = M.fb, ret = M.ret;
+  const nums = [
+    `k = (${S.k.map(fmtK).join(', ')})`,
+    `G = ${f(M.G, 5)}   λG/3 = ${f(M.first, 5)}`,
+    `K_b = ${f(M.Kb, 6)} on the ${S.axis === 'colour' ? 'colour corner' : 'middle axis'}`,
+    `four-band gap g = ${f(fb.g, 5)}`,
+    `speed on the frame = ${f(M.speed, 6)}`,
+    `frame's turn ω = ${f(L.phase(M.k), 5)}`,
+    `${S.fm === 'repeat' ? 'one frame again' : 'frames turn'}: wave back at ${ret.wave || '—'}, arrow at ${ret.arrow || '—'} (of 64)`,
+    `group of three: ${M.Phi > 1e-12 ? f(L.orbitShare(M.k, 5), 6) + ', ' + f(L.orbitShare(M.k, 10), 6) : '—'}`,
+    `line: keep e^(−h) = ${f(M.line.e, 4)}`,
+  ];
+  document.getElementById('nums').textContent = nums.join('\n');
+  // table
+  const hs = M.path.hops, rows = [`<tr><th>#</th><th>frame</th><th>axis</th><th>size</th><th>turn</th><th>chord</th><th>chord²/4</th><th>leak</th><th>keep</th></tr>`];
+  hs.slice(0, 60).forEach((h, i) => rows.push(`<tr><td>${i + 1}</td><td>${Math.floor(i / 5) + 1}</td><td style="color:${AXC[h.axis]}">${AXN[h.axis]}</td><td>${h.size}</td><td>${f(h.phi, 4)}</td><td>${f(h.chord, 4)}</td><td>${f(h.chord * h.chord / 4, 4)}</td><td>${f(h.leakRead, 4)}</td><td>${f(h.keep, 4)}</td></tr>`));
+  if (hs.length > 60) rows.push(`<tr><td colspan="9" style="text-align:left">… ${hs.length - 60} more steps</td></tr>`);
+  document.getElementById('tbl').innerHTML = rows.join('');
+}
+
+function render() { drawScene(); drawBars(); }
+
+// ---------- controls ----------
+const pats = document.getElementById('pats');
+PATTERNS.forEach((p) => { const b = document.createElement('button'); b.textContent = p.name; b.dataset.id = p.id; b.onclick = () => { S.k = p.k.slice(); S.pat = p.id; if (p.P) { S.run = 'on'; S.fm = 'repeat'; S.mode = 'alone'; } refresh(true); }; pats.appendChild(b); });
+const sl = ['kx', 'ky', 'kz'].map((id) => document.getElementById(id));
+sl.forEach((el, a) => el.oninput = () => { S.k[a] = parseInt(el.value, 10); S.pat = null; refresh(true); });
+const lamEl = document.getElementById('lam'); lamEl.oninput = () => { S.lam = parseInt(lamEl.value, 10) / 1000; refresh(false); };
+const hEl = document.getElementById('h'); hEl.oninput = () => { S.h = parseInt(hEl.value, 10) / 1000; refresh(false); };
+const chipGroup = (id, key, attr) => document.querySelectorAll(`#${id} button`).forEach((b) => b.onclick = () => { S[key] = b.dataset[attr]; refresh(true); });
+chipGroup('axisChips', 'axis', 'ax'); chipGroup('modeChips', 'mode', 'mode'); chipGroup('runChips', 'run', 'run'); chipGroup('frameChips', 'fm', 'fm');
+for (const key of ['mirror', 'patch', 'hull']) document.getElementById(key).onclick = () => { S[key] = !S[key]; refresh(false); };
+document.getElementById('play').onclick = () => { if (S.playing) { S.playing = false; } else { if (S.t >= MODEL.path.hops.length) S.t = 0; S.playing = true; lastTs = null; requestAnimationFrame(tick); } syncUI(); };
+document.getElementById('step').onclick = () => { S.playing = false; const n = MODEL.path.hops.length; S.t = (S.t >= n) ? 1 : Math.floor(S.t) + 1; syncUI(); render(); };
+document.getElementById('all').onclick = () => { S.playing = false; S.t = MODEL.path.hops.length; syncUI(); render(); };
+let lastTs = null;
+function tick(ts) {
+  if (!S.playing) return;
+  if (lastTs !== null) S.t += (ts - lastTs) / 1000 * (MODEL.path.hops.length > 30 ? 5 : 1.8);
+  lastTs = ts;
+  if (S.t >= MODEL.path.hops.length) { S.t = MODEL.path.hops.length; S.playing = false; syncUI(); }
+  render(); if (S.playing) requestAnimationFrame(tick);
+}
+function syncUI() {
+  sl.forEach((el, a) => { el.value = S.k[a]; document.getElementById('o' + el.id).textContent = fmtK(S.k[a]); });
+  lamEl.value = Math.round(S.lam * 1000); document.getElementById('olam').textContent = 'λ = ' + f(S.lam, 3);
+  hEl.value = Math.round(S.h * 1000); document.getElementById('oh').textContent = f(S.h, 3);
+  document.querySelectorAll('#pats button').forEach((b) => b.classList.toggle('on', b.dataset.id === S.pat));
+  document.querySelectorAll('#axisChips button').forEach((b) => b.classList.toggle('on', b.dataset.ax === S.axis));
+  document.querySelectorAll('#modeChips button').forEach((b) => b.classList.toggle('on', b.dataset.mode === S.mode));
+  document.querySelectorAll('#runChips button').forEach((b) => b.classList.toggle('on', b.dataset.run === S.run));
+  document.querySelectorAll('#frameChips button').forEach((b) => b.classList.toggle('on', b.dataset.fm === S.fm));
+  for (const key of ['mirror', 'patch', 'hull']) document.getElementById(key).classList.toggle('on', S[key]);
+  document.getElementById('play').textContent = S.playing ? 'pause' : 'play';
+}
+function refresh(resetTime) { if (resetTime) S.t = Infinity; S.playing = false; build(); syncUI(); updateText(); render(); }
+
+// drag to turn
+let drag = null;
+cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw: S.yaw, pitch: S.pitch }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+cv.addEventListener('pointermove', (e) => { if (!drag) return; S.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; S.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); render(); });
+const endDrag = () => { drag = null; cv.style.cursor = 'grab'; };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+window.addEventListener('resize', () => { layout(); render(); });
+
+layout(); refresh(false);
+})();
+</script>
+</body>
+</html>

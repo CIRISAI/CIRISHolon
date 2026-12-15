@@ -2,23 +2,36 @@
 
 Campaigns 44 and 117. Written 2026-12-14 on `omega/hand-epoch`, on the research lead's word ("please just get it done, no
 more moving goalposts"). The algebra is `lean/CIRISHolon/HandEpoch.lean` (10 theorems, zero errors, no `sorry`, no
-`axiom`; a copy with `fails_at_join_epoch` raised to `680` and the namespace renamed is refused, `unsolved goals`). The
-arithmetic is `conformance/omega/hand_epoch/hand_epoch.mjs` (committed at f8f2aa44 before it was run), its output
-`hand_epoch/hand_epoch.out`. No kernel run.
+`axiom`; a copy with `fails_at_join_epoch` raised to `340` and the namespace renamed is refused, `unsolved goals`). The
+arithmetic is `conformance/omega/hand_epoch/hand_epoch.mjs` (committed at f8f2aa44 before its first run, and again with
+the corrected epoch before its rerun), its output `hand_epoch/hand_epoch.out`. No kernel run. The join's epoch is the one
+corrected at 4793e01b on `omega/ripples-epoch`: holder radius `6 t` (the Hubble radius `2 n` cells,
+`RipplesSize.holder_at_cell`, `RipplesWrite.shift_at_nine`, written whole at `3 t`, `RipplesWrite.tier_beat`),
+`epoch_window` `21330 < t < 21480`.
 
 **The finding.** The record's hand is light's share of the price, `eps = e^2 X = (3/16) X_0 = 4.0069e-3`, and it is the
-same at every frame from the cell to the meeting scale (frame `1.46e4`): nothing it is built from depends on the frame.
-At that size the place moves every `128.0` frames (`126` at the beat), and the hand meets the bound `nu / (2 t)` at frame
-**`64.00`** and never after (`meets_frame`). The measured size asks the last move at frame `4.280e4` (the join's law),
-where the record's hand is **`669` times** the asked `5.99e-6` (`fails_at_join_epoch`; `345` times at the floor of the
-coupling's running, `fails_below_meeting`), or at frame `116.55 +- 0.41` (the first-frame law), where it is **`1.82`
-times** the asked `2.200e-3` (`fails_at_first_law`), frame `64.00` lying `128` errors below `116.55`.
+same at every frame from the cell to the meeting scale (frame `14610`, `1.3529e16` GeV): nothing it is built from depends
+on the frame. At that size the place moves every `128.0` frames (`126` at the beat), and the hand meets the bound
+`nu / (2 t)` at frame **`64.00`** and never after (`meets_frame`). The measured size asks the last move at frame
+`2.140e4` (`1.118e16` GeV, the join's law), where the record's hand is **`334` times** the asked `1.198e-5`, `X_0 / 1783`
+(`fails_at_join_epoch`, more than `333` over the whole window; `172` times at the floor of the coupling's running,
+`fails_below_meeting`), or at frame `116.55 +- 0.41` (the first-frame law), where it is **`1.82` times** the asked
+`2.200e-3` (`fails_at_first_law`), frame `64.00` lying `128` errors below `116.55`.
 
 **The statement that fails.** "The walk's own hand falls with the frame and puts the last move where the measured size
 asks." On the record the hand is steady (`hand_steady`), so the place moves every `128` frames for as long as the whole
 on the sixteen holds, and a steady place keeps no whole write (`steady_never_whole`). The one object owed is **a hand
 that ends: the contact's rate as a function of the frame** (campaigns 44, 133, with 117). A hand that equals the record's
-`4.0069e-3` and falls below `nu / (2 t)` must fall by `669` by frame `4.280e4`, or by `1.82` by frame `116.55`.
+`4.0069e-3` and falls below `nu / (2 t)` must fall by `334` by frame `2.140e4`, or by `1.82` by frame `116.55`.
+
+**Where the asked change stands against the record's hand.** The join's last move, frame `2.140e4`, lies after the
+meeting scale (frame `14610`) and before the write is whole (frame `6.42e4`, `6.45e15` GeV). Through the whole span where
+the whole on the sixteen holds, frames `1` to `14610`, the record's hand is `4.0069e-3`, and in it the place moves
+`114` times (`14610 / 128.0`); the frame `64.00` where that hand last meets `nu / (2 t)` is `334` times earlier than the
+asked `2.140e4`. From `14610` to `2.140e4`, `6790` frames, the coupling runs below `3/16`, by a factor of at most `1.91`
+at any frame; at that floor the gap is `244` frames, `28` moves in that span, and the last move still needs a gap of
+`2 t = 4.28e4` frames, `175` times the gap. The asked hand change, a fall by `334` to below `1.198e-5`, lies in the span
+from `14610` to `2.140e4`, where the coupling's run gives at most `1.91`.
 
 ## 1. The hand as PLACE-MOVE-1 uses it, and what it is built from
 
@@ -45,7 +58,8 @@ speed is `eps = e^2 X`. Every quantity it depends on, with what fixes it:
 ## 2. Each against the frame, over the first hundred thousand frames
 
 Under H0 (`T(n) = M_Pl / sqrt(2 h a n)`, `h = 25.1067`, `a = 1.1101`): `T(116.55) = 1.515e17` GeV, the meeting scale
-`M* = 1.3529e16` GeV at frame `14610`, `T(4.280e4) = 7.904e15` GeV, `T(1e5) = 5.171e15` GeV.
+`M* = 1.3529e16` GeV at frame `14610`, `T(2.140e4) = 1.118e16` GeV, the write whole at `6.42e4` (`6.45e15` GeV),
+`T(1e5) = 5.171e15` GeV.
 
 - `lambda`, `X`, the mode, the mass, the angle: one value at every frame.
 - `e^2`: exactly `3/16` from frame 1 to frame `14610`; from there to `1e5` it runs down by at most a factor `1.91`
@@ -57,19 +71,19 @@ The hand is `eps(t) = (3/16) X_0 = 4.0069e-3` at every frame to `14610` (`hand_i
 `hand_number`), and between `2.099e-3` and `4.007e-3` from there to `1e5`. The bound falls as `nu / (2 t)`; the two meet
 at `t = nu / (2 eps)` (`meets_iff`):
 
-| `X` | hand `eps` | gap `nu / eps` (frames) | meets `nu / (2 t)` at frame | over the bound at `4.280e4` | at `116.55` |
+| `X` | hand `eps` | gap `nu / eps` (frames) | meets `nu / (2 t)` at frame | over the bound at `2.140e4` | at `116.55` |
 |---|---|---|---|---|---|
-| `X_0`, `lambda = 1` | `4.0069e-3` | `128.0` (beat: `126`, `c = 1.4e-4`) | **`64.00`** | **`669`** | **`1.82`** |
-| `lambda* = 0.9457` | `4.0656e-3` | `126.2` | `63.08` | `679` | `1.85` |
-| `X_F`, `lambda = 0` | `3.8464e-3` | `133.3` | `66.67` | `642` | `1.75` |
-| `X_0`, floor of the running | `2.099e-3` | `244` | `122` | `350` | below `M*` only |
+| `X_0`, `lambda = 1` | `4.0069e-3` | `128.0` (beat: `126`, `c = 1.4e-4`) | **`64.00`** | **`334`** | **`1.82`** |
+| `lambda* = 0.9457` | `4.0656e-3` | `126.2` | `63.08` | `339` | `1.85` |
+| `X_F`, `lambda = 0` | `3.8464e-3` | `133.3` | `66.67` | `321` | `1.75` |
+| `X_0`, floor of the running | `2.099e-3` | `244` | `122` | `175` | below `M*` only |
 
 Beside, the force's coupling `1/2` gives `X_0 / 2`, the strength PLACE-MOVE-1 read on the kernel: `48` frames, as the
 Fejér form gives (`48`, `24` at `X_0`, reproduced by the host).
 
-The asked frames: `4.280e4` (`42660` to `42960`) under the join's law; `116.55 +- 0.41` under the first-frame law. The
-record's hand meets the bound at `64.00`; a hand that stays at `4.0069e-3` keeps moving the place every `128` frames,
-so it never stops, and no write it leaves is whole (`steady_never_whole`).
+The asked frames: `2.140e4` (`21330` to `21480`, bound `1.194e-5` to `1.202e-5`) under the join's law; `116.55 +- 0.41`
+under the first-frame law. The record's hand meets the bound at `64.00`; a hand that stays at `4.0069e-3` keeps moving
+the place every `128` frames, so it never stops, and no write it leaves is whole (`steady_never_whole`).
 
 ## Premises ledger
 
@@ -81,7 +95,7 @@ so it never stops, and no write it leaves is whole (`steady_never_whole`).
 | a turn `eps` makes the top speed `1 + eps` | read (step 10, 300 cases) | `STEELMAN.md` step 10 |
 | `X_0 = 0.0213699295377`, `X_F = 0.0205139`, the ladder | run | HAND-5, HAND-6, step 2 |
 | `n eps = 0.5129`; `|D| = 2 pi eps` on the split modes | run | PLACE-MOVE-1; BREAK-RANK-ONE-3 amendment 2 |
-| whole only with no move for `2 t`; the epoch `42660 < t < 42960`; `116.55 +- 0.41` | theorem; theorem; derived | `RipplesEpoch.whole_before_next`, `epoch_window` (branch `omega/ripples-epoch`); `RIPPLES_SIZE` notes |
+| whole only with no move for `2 t`; the epoch `21330 < t < 21480` (holder radius `6 t`); `116.55 +- 0.41` | theorem; theorem; derived | `RipplesEpoch.whole_before_next`, `epoch_window` (4793e01b, `omega/ripples-epoch`); `RIPPLES_SIZE` notes |
 | `T(n)` and `M*` | the record's H0; derived | `FIRST_HEAT3_STAKE.md`; `FORCE_WHOLE_CARRY.md` |
 | `alpha_em(M_Z) = 1/127.95` | measured | PDG |
 | the hand as a function of the frame | **owed** | campaigns 44, 133, with 117 |
@@ -94,7 +108,7 @@ none of the frame.
 
 The contact's rate against the frame: what in the walk turns it (the owed edge "the hand", 44 and 133), stated so that
 its size at frame `t` is a function of `t`. The record fixes its value where the whole holds, `(3/16) X_0`; the ripples
-ask it below `nu / (2 t)` from the last move on, a fall of `669` by `4.280e4` or of `1.82` by `116.55`. No kernel read
+ask it below `nu / (2 t)` from the last move on, a fall of `334` by `2.140e4` or of `1.82` by `116.55`. No kernel read
 is owed for this note: the gap at `(3/16) X_0` follows from PLACE-MOVE-1's law, exact at the beat at `X_0 / 2` and `X_0`.
 
 ## Proposed row text (fair table, "the early universe and its ripples")
@@ -105,11 +119,11 @@ is owed for this note: the gap at `(3/16) X_0` follows from PLACE-MOVE-1's law, 
 > derived (`RipplesWrite.lean`); the size's law at a change of the read's axis derived (`WriteWhere.lean`,
 > `RipplesJoin.lean`), `(1 - c) 133.975 / S`; the angle derived, every move of the read's place has `c = 0`
 > (`OwedPay.lean`, `PlaceMove.lean`); which write the sky keeps derived: the last move's, whole only with no move for
-> `2 t` after it (`RipplesEpoch.lean`), so the measured size puts the last move at frame `4.280e4` and asks the hand
-> there at most `5.99e-6`; the hand's size derived where the whole holds, light's share of the price,
+> `2 t` after it (`RipplesEpoch.lean`), so the measured size puts the last move at frame `2.140e4` (`1.118e16` GeV) and
+> asks the hand there at most `1.198e-5`; the hand's size derived where the whole holds, light's share of the price,
 > `(3/16) X_0 = 4.007e-3` at every frame from the cell to the meeting scale, a move every `128` frames
-> (`HandEpoch.lean`); owed: the hand as a function of the frame, the contact's rate that ends the moves (campaigns 117,
-> 44, 133)
+> (`HandEpoch.lean`); owed: the hand as a function of the frame, the contact's rate that ends the moves between the
+> meeting scale and frame `2.140e4` (campaigns 117, 44, 133)
 
 ## Proposed CAMPAIGNS.md lines
 
@@ -120,9 +134,9 @@ is owed for this note: the gap at `(3/16) X_0` follows from PLACE-MOVE-1's law, 
 
 > **117** — the hand at the epoch (2026-12-14; `HandEpoch.lean`; `HAND_EPOCH_NOTE.md`; branch `omega/hand-epoch`): the
 > record's hand moves the place every `128.0` frames and meets `nu / (2 t)` at frame `64.00` (`meets_frame`); at the
-> join's epoch `4.280e4` it is `669` times the asked `5.99e-6` (`fails_at_join_epoch`), at the first-frame law's
-> `116.55` it is `1.82` times the asked `2.200e-3` (`fails_at_first_law`); owed: the hand as a function of the frame (44,
-> 133).
+> join's epoch `2.140e4` it is `334` times the asked `1.198e-5` (`fails_at_join_epoch`), at the first-frame law's
+> `116.55` it is `1.82` times the asked `2.200e-3` (`fails_at_first_law`); owed: the hand as a function of the frame,
+> ending the moves between `M*` (frame `14610`) and `2.140e4` (44, 133).
 
 ## Prior art and convergent findings
 

@@ -1,0 +1,10 @@
+grace-sched: 205816-7efaae queued: holon:c118 nu-pass1 mode32, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 205816-7efaae running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/pass1.mjs mode32 /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/../nu_dose1_run/kernel
+  first_with: returns at 16: true (deviation 7.772e-16, bar 1.430e-13); earlier []; v1 1.000000000000; window 512
+  first_against: returns at 16: true (deviation 1.527e-14, bar 1.705e-13); earlier []; v1 -1.000000000000; window 16
+  third_with: returns at 6: true (deviation 4.441e-16, bar 5.396e-14); earlier []; v1 0.577350269190; window 76
+  third_against: returns at 6: true (deviation 3.830e-15, bar 6.395e-14); earlier []; v1 -0.577350269190; window 21
+  rest: returns at 4: true (deviation 8.882e-16, bar 3.575e-14); earlier []; v1 0.000000000000; window 32
+  plant (third with at m* + 1): deviation at 6 5.957e-1
+G-MODE (L = 32) GREEN; plant CONVICTED
+grace-sched: 205816-7efaae done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

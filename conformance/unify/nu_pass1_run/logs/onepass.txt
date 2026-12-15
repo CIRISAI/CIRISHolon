@@ -1,0 +1,9 @@
+grace-sched: 205818-eb9cf8 queued: holon:c118 nu-pass1 onepass, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 205818-eb9cf8 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/pass1.mjs onepass /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/../nu_dose1_run/kernel
+  first_against: window 16, maxima above a tenth of the peak: 1; peak 1.1055e-1 at t = 8; ends 6.289e-8, 5.212e-8
+  third_with: window 76, maxima above a tenth of the peak: 4; peak 4.8898e-2 at t = 38; ends 3.814e-8, 5.465e-3
+  third_against: window 21, maxima above a tenth of the peak: 1; peak 8.8872e-2 at t = 10; ends 3.814e-8, 1.097e-4
+  rest: window 32, maxima above a tenth of the peak: 1; peak 1.1055e-1 at t = 16; ends 6.289e-8, 3.115e-9
+  plant (third with over 133 frames): maxima above a tenth: 7
+G-ONE-PASS RED; plant CONVICTED
+grace-sched: 205818-eb9cf8 done: rc 1, 0 s, need 0.01 GB (memory.peak 0.02, estimate 2)

@@ -1,0 +1,7 @@
+grace-sched: 205815-d10889 queued: holon:c118 nu-pass1 ref32, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 205815-d10889 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/pass1.mjs ref32 /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/../nu_dose1_run/kernel
+  block (0.0000, 0.0000) L 32: 64 of 64 bit-equal; plant differs at 63
+  block (0.7854, 0.0000) L 32: 64 of 64 bit-equal; plant differs at 63
+  block (1.5708, 1.5708) L 32: 64 of 64 bit-equal; plant differs at 63
+G-REF (L = 32) GREEN; plant CONVICTED
+grace-sched: 205815-d10889 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 2)

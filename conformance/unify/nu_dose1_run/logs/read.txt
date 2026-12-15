@@ -1,0 +1,19 @@
+grace-sched: 203816-8e2fd4 queued: holon:c118 nu-dose1 read, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 203816-8e2fd4 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_dose1_run/nudose1.mjs read /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_dose1_run/kernel
+  first_with: G(h) 7.163276123e-5  G(h/2) 4.656393550e-5  G(h/4) 2.662852481e-5  A 3.114481742e-2  r 1.801e-3  D 3.125000000e-2  c 0.000000000
+    F at multiples of 16: 16:0.998078117 32:0.996217565 128:0.986233075 256:0.975589793 384:0.967345423 512:0.960950101
+  first_against: G(h) 1.134995722e-4  G(h/2) 5.867971796e-5  G(h/4) 2.989264037e-5  A 3.122410228e-2  r 1.920e-4  D 3.125000000e-2  c 0.000000000
+    F at multiples of 16: 16:0.998053381 32:0.996119790 128:0.984775111 256:0.970267080 384:0.956383395 512:0.943062532
+  third_with: G(h) 1.149279335e-4  G(h/2) 5.907029643e-5  G(h/4) 2.994432940e-5  A 3.108718227e-2  r 2.075e-5  D 3.108723958e-2  c 0.408248290
+    F at multiples of 6: 6:0.999274014 12:0.998549248 384:0.956041139 510:0.942712947
+  third_against: G(h) 1.149278490e-4  G(h/2) 5.907031413e-5  G(h/4) 2.994433836e-5  A 3.108718139e-2  r 2.071e-5  D 3.108723958e-2  c 0.408248290
+    F at multiples of 6: 6:0.999272479 12:0.998545754 384:0.956038748 510:0.942709308
+  rest: G(h) 1.178959226e-4  G(h/2) 5.951370747e-5  G(h/4) 2.989867176e-5  A 3.076172196e-2  r 1.042e-6  D 3.076171875e-2  c 0.707106781
+    F at multiples of 4: 4:0.999519869 8:0.999039858 128:0.984800140 256:0.969956713 384:0.955460154 512:0.941301193
+M3: Delta_3 = G_against - G_with at h -8.442279e-11, h/2 1.770637e-11, h/4 8.957033e-12; order p NaN, p' 0.9832; bar 2 z_G 1.0938e-13
+M3 BRANCH: DOSE-WITH
+C1: Delta_1 = 4.186681e-5; forecast WITH-STANDS; WITH-STANDS (control holds)
+D: third_with |A - D| 5.731e-8 against r + 3 z_R 2.075e-5
+D: third_against |A - D| 5.819e-8 against r + 3 z_R 2.071e-5
+D: A_with / A_against 1.000000028 beside 2 + 3^(1/2) = 3.732050808; FLAT (control holds)
+grace-sched: 203816-8e2fd4 done: rc 0, 2 s, need 0.01 GB (memory.peak 0.01, estimate 2)

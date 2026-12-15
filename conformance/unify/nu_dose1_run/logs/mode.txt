@@ -1,0 +1,10 @@
+grace-sched: 203810-73d79e queued: holon:c118 nu-dose1 mode, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 203810-73d79e running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_dose1_run/nudose1.mjs mode /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_dose1_run/kernel
+  first_with: k (0.000000, 0.392699, 0.000000) returns at 16: true (deviation 7.772e-16, bar 1.430e-13); earlier at []; v1 1.000000000000 (table 1.000000000000); cos omega 0.923879532511
+  first_against: k (0.000000, 12.173672, 0.000000) returns at 16: true (deviation 1.527e-14, bar 1.705e-13); earlier at []; v1 -1.000000000000 (table -1.000000000000); cos omega 0.923879532511
+  third_with: k (0.785398, 0.785398, 0.000000) returns at 6: true (deviation 4.441e-16, bar 5.396e-14); earlier at []; v1 0.577350269190 (table 0.577350269190); cos omega 0.500000000000
+  third_against: k (0.785398, 11.780972, 0.000000) returns at 6: true (deviation 3.830e-15, bar 6.395e-14); earlier at []; v1 -0.577350269190 (table -0.577350269190); cos omega 0.500000000000
+  rest: k (1.570796, 0.392699, 1.570796) returns at 4: true (deviation 8.882e-16, bar 3.575e-14); earlier at []; v1 0.000000000000 (table 0.000000000000); cos omega 0.000000000000
+  plant (third with at m = 3): returns at 6: false
+G-MODE GREEN; plant CONVICTED
+grace-sched: 203810-73d79e done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

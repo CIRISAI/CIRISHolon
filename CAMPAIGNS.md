@@ -634,7 +634,9 @@ The sources are opened in
   theorems, branch `unify/light-families-math`): the light levels derived in closed form, `gamma_k = 36 pi^2 c_k eps^2 /
   Gamma_h`, `c_k` the critical values of the six copies' even ladder, `2.047197` twice, `2.483048` twice, `2.606178`, sum
   `35/3`; within `0.962` to `1.067` of the form at 27 cells. One light scale, forced: ratios `0.7855` and `0.9528`. A
-  second scale needs a tie among the copies' phases (`tie_share_zero`). TURN-SPREAD-1 read (2026-12-14,
+  second scale needs a tie among the copies' phases (`tie_share_zero`). The families' turn is not the hand: one strength
+  cannot serve the ripples and charm over top (`EndToEnd.hand_two_rows`); owed, the turn that sets the families' scale.
+  TURN-SPREAD-1 read (2026-12-14,
   `conformance/unify/TURN_SPREAD1_RESULTS.md`, amendments 1 and 2; instrument `45cf984f` on `unify/turn-spread1-run`,
   `ba108493`): line TS fired ONE-SCALE, `r = 0.81267` to `0.82325` at 270 of 270 cells, `n_med = 1.000175`, the
   forecast met on both counts. TURN-ONE-1 frozen (`TURN_ONE1_STAKE.md`, amendment 1): its gates are being run on
@@ -806,6 +808,11 @@ The sources are opened in
   `G ~ 6` (P-LOW, B-ROBUST at all eight alternatives); at the join `m_D / (pi T) = 0.48`, and the rate there is owed from
   the lattice of the reduced theory, with the complete leading order on the processor as its estimate (JOIN-RATE-2, frozen
   after one review, not run). Owed: the breaking of `Z_4^R` and its scale; that rate.
+  Three rows in Lean (2026-12-14, branch `lean/three-rows`, `9da5a09e`): THIRD-FAMILY-LEAN, the third family's one
+  coupling and tan beta from the tau (`ThirdFamily.lean`, `conformance/unify/THIRD_FAMILY_LEAN.md`); NEUTRINO-SEESAW-LEAN,
+  the charge-free word and the seesaw (`NeutrinoSeesaw.lean`, `NEUTRINO_SEESAW_LEAN.md`); PROTON-WALL-LEAN, `Z_4^R` unique
+  for every `N`, the wall's parity and the triplet's zero propagator (`ProtonWall.lean`, `PROTON_WALL_LEAN.md`). The
+  running to the weak scale and the 3,649 of 3,851 solve stay the engine's.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -1030,10 +1037,13 @@ The sources are opened in
   1f8173c6 on `unify/lambda-star`, amendment 1, `engine/kernel/SPEC_HAND8_MASS.md`; predictions committed before the
   locating read in `LAMBDA_STAR_PREDICTIONS.md`) reads light's price against the electron's on it at full strength,
   one branch a form; the locating reads at `0.9400, 0.9450, 0.9475` are amendment 6's.
-  The hand's size against the frame derived (2026-12-14; `lean/CIRISHolon/HandEpoch.lean`, 10 theorems;
-  `conformance/omega/HAND_EPOCH_NOTE.md`; branch `omega/hand-epoch`): the hand that gives the electron and light one
-  speed is light's share of the price, `e^2 X = (3/16) X_0 = 4.0069e-3` (`hand_is_light_share`), the same at every frame
-  from the cell to `M*` (`hand_steady`); owed: the contact's rate as a function of the frame (with 133, 117).
+  The hand's share where the whole holds derived (2026-12-14; `lean/CIRISHolon/HandEpoch.lean`, 10 theorems;
+  `conformance/omega/HAND_EPOCH_NOTE.md`; branch `omega/hand-epoch`): light's share `e^2 = 3/16`, the same at every frame
+  from the cell to `M*` (`hand_is_light_share`, `hand_steady`). The hand the record defines is the difference of the two
+  prices, light's minus the electron's (`conformance/unify/END_TO_END.md`, item 11; branch `lean/end-to-end-2`,
+  `27e167df`): HAND-6 reads it on the first-order carrier at `+0.0127773` at full strength and zero at `0.946455`, so the
+  steady hand is `(3/16) d = 2.3957e-3` (`EndToEnd.diff_hand_numbers`); PLACE-MOVE-1's law `n eps = 0.5129` stands with
+  it. Owed: HAND-8's read of the difference on the compounded carrier (with 133, 117).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -1283,15 +1293,13 @@ about any sample of material.
   standing record is the last move's write (`kept_is_last`), whole only with no move for `2 t` after it
   (`whole_before_next`); a steady place keeps no whole record (`steady_never_whole`); the measured `2.099e-9` puts the
   last move at frame `2.140e4` (`21330 < t < 21480`, `epoch_window`; `1.118e16` GeV, whole at `6.45e15` GeV), after the
-  unified group breaks (`EndToEnd.order_of_events`), and asks the hand there at most `1.198e-5`, `X_0 / 1783`
-  (`hand_at_epoch_number`). The hand at the epoch (`HandEpoch.lean`, `HAND_EPOCH_NOTE.md`, branch `omega/hand-epoch`):
-  the record's hand moves the place every `128.0` frames and meets `nu / (2 t)` at frame `64.00` (`meets_frame`); at the
-  join's epoch it is `334` times the asked `1.198e-5` (`fails_at_join_epoch`), at the first-frame law's `116.55` it is
-  `1.82` times the asked `2.200e-3` (`fails_at_first_law`). FILL-WRITE-1 read (2026-12-14,
+  unified group breaks (`EndToEnd.order_of_events`), and asks the hand there at most `1.198e-5`
+  (`hand_at_epoch_number`). With the hand read as the price difference, that ask is the read's strength within `1.96e-4`
+  of the one-price strength `0.946455` from the last move on (`EndToEnd.hand_at_last_move_diff`). FILL-WRITE-1 read (2026-12-14,
   `conformance/omega/FILL_WRITE1_RESULTS.md`, amendment 1; instrument on `omega/fill-write1`, `58558a36`): line W fired
   W-INSIDE, `R_W = 0.9983161`, `|R_W - 1| + tol_R = 2.456e-3` inside `0.01`; line A fired A-AGREES with the derivation's
-  `0.998384`; both the forecast. Owed: the hand as a function of the frame, ending the moves between `M*` (frame
-  `14610`) and `2.140e4` (44, 133); one tan beta (136); the size on the three-flavour walk (121, 131).
+  `0.998384`; both the forecast. Owed: what holds the read's strength at the one-price strength from the last move on,
+  where HAND-8 reads that strength on the compounded carrier (44, 133); one tan beta (136); the size on the three-flavour walk (121, 131).
 - **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
   one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
@@ -1335,6 +1343,12 @@ about any sample of material.
   (`NuWords.lean` removes its use for the rows). EndToEnd carries the debt as `Owed.weak_light` (branch
   `lean/end-to-end-2`). Owed: the weak read of the rule's rows off the corners, and that the row at `12 - 6 sqrt 3` is not
   a light weak-read state.
+  NU-PASS-2 read (2026-12-14, `conformance/unify/NU_PASS2_RESULTS.md`; amendments 1 and 2; lane L, the open line,
+  `engine/kernel/SPEC_OPENL.md`, certified in `engine/kernel/OPENL_RESULTS.md`; kernel and host on `unify/nu-pass2`,
+  `973bbd54`): one pass carries the dose law `1 / g` on the walk. The third orbit's doses equal their dwells, `2.34928` and
+  `0.65072` for the packet (`(3 +- sqrt 3) / 2` with no spread), ratio `3.610` against `2 + sqrt 3`; read at the record's
+  strength `2.3318` and `0.6532`, within `0.74 %` (line DL, G-LAW, met); the member is not selected. The rule's form is
+  derived (`NuPass.lean`) and run.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

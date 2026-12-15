@@ -1,0 +1,10 @@
+grace-sched: 225024-62dd10 queued: holon:c118 nu-pass2 band, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 225024-62dd10 running (cap 2.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-openlane/conformance/unify/nu_pass2_run/pass2.mjs band /home/emoore/CIRISHolon/.claude/wt-openlane/engine/kernel/openl/out
+  first_with: 297 momenta, least neighbour overlap 1.000000000 (bar 0.707107), D undefined (v = 1)
+  first_against: 297 momenta, least neighbour overlap 1.000000000 (bar 0.707107), D 0.250000000
+  third_with: 297 momenta, least neighbour overlap 0.999903643 (bar 0.707107), D 1.174641351
+  third_against: 297 momenta, least neighbour overlap 0.999903643 (bar 0.707107), D 0.325358649
+  rest: 297 momenta, least neighbour overlap 1.000000000 (bar 0.707107), D 0.500000000
+  plant (third with, u_1 from the other eigenvector): least overlap 0.009196
+G-BAND GREEN; plant CONVICTED
+grace-sched: 225024-62dd10 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 1)

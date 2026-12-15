@@ -114,3 +114,6 @@ import CIRISHolon.PartnerTrace
 import CIRISHolon.PartnerLoop
 import CIRISHolon.PartnerTraceWord
 import CIRISHolon.PartnerBreak
+import CIRISHolon.ThirdFamily
+import CIRISHolon.NeutrinoSeesaw
+import CIRISHolon.ProtonWall

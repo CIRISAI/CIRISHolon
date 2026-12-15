@@ -110,11 +110,14 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
                             | `link_whole_counts` (3/8, 2/3),                | partner scale (88, 131);
                             | `link_gauge_carry` (8 pi on [M*, cell], b = 0),| split spectrum
                             | `counts_at_meeting`, `link_partner_scale`      | (SPLIT-SPECTRUM-1)
-  top and bottom masses     | none in Lean: from the tau on the record       | none
+  top and bottom masses     | `ThirdFamily.one_coupling`,                    | none (the running to the weak
+                            | `third_family_masses`, `tan_beta_from_tau`,    | scale is the engine's: MASSES-1,
+                            | `family_coupling`                              | THIRD-JOIN-1)
   other masses, mixing,     | none in Lean                                   | 88, 131, 135
     Higgs                   |                                                |
   strong CP                 | `link_matter` (`StrongCP.two_sectors`)         | the mixing's phase (135)
-  neutrino masses exist     | none in Lean: the seesaw on the record         | none
+  neutrino masses exist     | `NeutrinoSeesaw.neutrinos_massive`,           | none
+                            | `charge_free_unique`, `majorana_allowed`      |
   neutrino mass values      | `neutrino_gaps`, `link_nu_member` (the line    | the third pattern's sign,
                             | across the middle axis), `link_nu_rows`        | `Owed.weak_light` (118);
                             |                                                | `Measured.m1`
@@ -123,7 +126,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   dark energy               | `link_ground` (Step11), `cell_from_one_word`   | none
   dark matter               | `dark_is_light_inverse`, `link_whole_counts`   | next order (139, 44)
                             | (`Locks.sixteen_balanced`, `WordCost`)         |
-  proton stability          | none in Lean: the wall on the record           | none
+  proton stability          | `ProtonWall.proton_tree_level`              | none (the 3,649 of 3,851 solve
+                            | (`z4r_unique`, `triplet_propagator_zero`)   | is the engine's, TRIPLET-C1)
   early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`,
                             | `frame_nine_and_shift`, `link_write_where`     | `Measured.epoch`; the hand
                             | (`WriteWhere.record_at_the_change`),           | at the last move,

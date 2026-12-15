@@ -99,3 +99,7 @@ import CIRISHolon.OwedPay
 import CIRISHolon.GaugeCarryPaid
 import CIRISHolon.NuMember
 import CIRISHolon.FirstFillRate
+import CIRISHolon.RipplesEpoch
+import CIRISHolon.HandEpoch
+import CIRISHolon.LightFamilies
+import CIRISHolon.PartnerScale

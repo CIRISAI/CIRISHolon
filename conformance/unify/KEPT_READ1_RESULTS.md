@@ -51,6 +51,9 @@ the read ran twice: the two new reads equal each other and the recorded `logs/re
 `3f24e6948982e840` among them, with C1K, both beside lines and the CPT distance; the series log equals the recorded one apart
 from its G-PLACE lines. Logs `kept_read1/logs_a2/`, `kept_read1/run_a2.out`.
 
+HOP-READ-1's G-REPLAY-K1 (`hop_read1/logs/replayk1.txt`, on its own host) also replays M3K's `Delta` bit for bit,
+`3f24e6948982e840`.
+
 **The read stands as recorded, read under amendments 1 and 2: MINUS**, `Delta = +1.594597168e-4` a beat.
 
 ## The placement read here, and the per-hop placement as the next line

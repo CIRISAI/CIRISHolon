@@ -64,7 +64,7 @@ function ddm(k, place, t, u) { const subs = subsFrom(0); let s = 0; const none =
   return s; }
 let seed = 777n; const rnd = () => { seed = (seed * 6364136223846793005n + 1442695040888963407n) & ((1n << 64n) - 1n); return Number(seed >> 11n) / 2 ** 53; };
 console.log('KEPT-HAND task 5 (forms 764b9506)');
-for (const place of ['END', 'SIZE']) {
+for (const place of ['END', 'SIZE', 'STEP']) {
   let e1 = 0, e2 = 0; const subs = subsFrom(0);
   for (let i = 0; i < 200; i++) { const k = [0, 1, 2].map(() => PI * (2 * rnd() - 1)); const a = i % 3; const h = 1e-4;
     const kp = k.slice(), km = k.slice(); kp[a] += h; km[a] -= h;

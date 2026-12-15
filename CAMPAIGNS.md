@@ -511,6 +511,8 @@ The sources are opened in
   since RANK-JOIN-1 read the unified Yukawa `0.601` as every heavy word's Dirac coupling without naming it one copy's.
   RANK-JOIN-1's printed reads give `1.730651` (square `2.995153`) against `sqrt 3 = 1.732051`, relative `8.1e-4`, with
   no error stated on the factor.
+  Ruled 2026-12-14 by the research lead ("Just pay this"): paid. The heavy family is the keystone's one massive copy,
+  so the coupling RANK-JOIN-1 read from the tau is one copy's, and the join couples the whole: the factor is `sqrt 3`.
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the

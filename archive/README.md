@@ -314,3 +314,10 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman with the ripples' angle owed | `STEELMAN.md`: the early-universe row and the paragraph under the score, the angle derived |
 | `CLAUDE.md` | the stance with the ripples' angle owed | `CLAUDE.md`: the maximal, "In part" |
+
+## 2026-12-14j
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the join's factor owed | `STEELMAN.md`: the join, the owed edges and the three families' test, the factor the three copies' `sqrt 3` |
+| `CLAUDE.md` | the stance with the join's factor owed | `CLAUDE.md`: the maximal, "Derived, on the record" and "Owed" |

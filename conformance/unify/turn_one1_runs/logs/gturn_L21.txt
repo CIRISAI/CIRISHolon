@@ -1,0 +1,2 @@
+P-TURN (T-FRAME's factor at all 15 positions): 648 of 648 fail G-TURN: CONVICTED
+G-TURN box 21 GREEN: 0 of 14904 requests differ from the written vectors; P-TURN CONVICTED

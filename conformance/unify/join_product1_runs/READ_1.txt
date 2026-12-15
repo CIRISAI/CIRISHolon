@@ -1,0 +1,24 @@
+G-SM-PIN: decomposed Gamma_0 at the paper's running: 5.19329e-3 at 1e7 against 5.19e-3, 4.83225e-3 at 1e13 against 4.83e-3, each +- 0.005e-3: GREEN
+G-COUP: Gamma_0 / 4.83e-3 = 1.534463 against 1.53446 (six figures); decomposed against gamma97 relative 0.00e0 against 1.42e-14: GREEN
+G-REDUCE: Gamma_y(y = 0) - Gamma_0 = 0e0; Gamma_3(w = 0) - Gamma_2 = 0e0, EXACT: GREEN
+G-CAS: C2(16) = 45/8, C2(5bar) = 12/5, C2(10) = 18/5, C2_SM(L) = 9/10, dG = 189/20, 201/20 (SO(10)), 3/1, 6/1 (SU(5)), EXACT: GREEN
+G-W: w_m(0) = 0.999999999999955, w_n(0) = 0.999999999999950; massless 2.467401100272 against pi^2/4 = 2.467401100272, 2.404113806319 against 2 zeta(3) = 2.404113806319; w_m at M_U/T* with 2^15 and 2^16: 0.461408602699495, 0.461408602699484: GREEN
+G-MONO: y_u(40) = 0.371770, y_u(57) = 0.935164, 35 points: GREEN
+G-END: X_c = 1.533175: y_J = 0.577350269190 against y_H, tan beta 49.2588 against 49.2588, top 173.266 against 173.266: GREEN
+JOIN-PRODUCT-1 read; T* = 1.351293e16 GeV (n' = 32513.62), M_U / T* = 1.105460, w_m = 0.461409, w_n = 0.704572, w_n(M_HC = 8.13e15) = 0.870024; 1/alpha_U = 25.179, g_U^2 = 0.499081, g1^2 = 0.299449
+beside: g* with the 33 SO(10) vector multiplets added massless: 228.75 + 33 x (2 + 7/8 x 2) = 352.5
+at y_H: Gamma_0 = 7.411455e-3  F_coup = 1.534463  F_y = 1.394505  F_susy = 3.222953  F_U = 1.972761  X = 8.866427 (asked 1.588 at the top's tan beta)
+Gamma_3's G_l' = 6.815660, G_R' = 7.159766
+frozen rulings: y_J = 0.255593988  X_B = 7.822926  F_y = 1.087095  F_susy = 3.363271  F_U = 2.246885 (at y_J); below y_u(40) = 0.371770
+beside: the band at Gamma_3's G_l' = 6.2797: d58 = 0.2121, dNLO = 4.1864, d12 = 0.0079; X_B = 7.8229 +- 32.7922
+beside: the slepton's coherence rate under R-CHI equals the fermion's; under the alternative (c) the supermultiplet's rate is 1.932642e-2 against 5.797926e-2
+LINE P: P-LOW
+  (a) the draft's mirror: P-LOW: y_J = 0.315805689  X_B = 5.124254  F_y = 1.130766  F_susy = 2.010927  F_U = 2.351348 (at y_J); below y_u(40) = 0.371770
+  (b) R-MSSM-G off: P-LOW: y_J = 0.313343523  X_B = 5.205100  F_y = 1.128830  F_susy = 2.107212  F_U = 2.283877 (at y_J); below y_u(40) = 0.371770
+  (c) R-CHI's alternative, over 3: P-LOW: y_J = 0.429980596  X_B = 2.764221  F_y = 1.233080  F_susy = 1.095977  F_U = 2.100956 (at y_J); tan beta 43.2288  top 159.514 GeV  (-13.056 GeV)
+  (d) SU(5)'s 12 vectors: P-LOW: y_J = 0.301307585  X_B = 5.629248  F_y = 1.119546  F_susy = 3.344788  F_U = 1.571150 (at y_J); below y_u(40) = 0.371770
+  (e) w_n for the heavy vectors: P-LOW: y_J = 0.234024332  X_B = 9.331436  F_y = 1.073398  F_susy = 3.371419  F_U = 2.713156 (at y_J); below y_u(40) = 0.371770
+  (f) R-HC off: P-LOW: y_J = 0.257063331  X_B = 7.733752  F_y = 1.088067  F_susy = 3.362701  F_U = 2.219353 (at y_J); below y_u(40) = 0.371770
+  (g) M_HC = 6.33e15: P-LOW: y_J = 0.255527541  X_B = 7.826996  F_y = 1.087051  F_susy = 3.363296  F_U = 2.248142 (at y_J); below y_u(40) = 0.371770
+  (h) M_HC = 1.61e16: P-LOW: y_J = 0.255916175  X_B = 7.803241  F_y = 1.087308  F_susy = 3.363146  F_U = 2.240807 (at y_J); below y_u(40) = 0.371770
+LINE B: B-ROBUST

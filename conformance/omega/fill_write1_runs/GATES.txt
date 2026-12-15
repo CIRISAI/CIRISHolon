@@ -1,0 +1,9 @@
+kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; cell a 1.1100728148769303 K 2.8641865924810377e0 kappa 0.03936503864352331 z_first 0.010443364214395068 n' 20356.383029616172
+XW2 (0): GREEN (20 DIGESTS rows, 0 differ; under the plant 1 differ); plant XW-P (one byte of a scratch copy of x_write1.rs): convicts
+G-REDUCE: GREEN (Start's grid, g, w, wc FNV equal to fill_on filled: true; i_W = i_s 40; under the plant g 50b88ee84b9d7499 against 10e93b99e6d01c53); plant P-REDUCE (handover x = +N_eq(z_s)): convicts
+G-A2: GREEN (A2 +1.2540075e-3 against +1.2540075e-3 within 5.0e-11, order 1.0011; under the plant +5.4628779e-3); plant P-A2-FILL (x0 = +N_eq(z_s)): convicts
+G-WRITE: GREEN (i_W host 1051 builder 1051; inside the write 0 over, worst 3.5844e-3 of the bound (N_c 577); past the handover 0 over, worst 1.2135e-8 (N_c 1019); k 1: i 545, partition_point(z_first sqrt(3k)) 545, min |n_i - 3k| 2.4426e-4; k 2: i 864, partition_point(z_first sqrt(3k)) 864, min |n_i - 3k| 4.8456e-3; k 3: i 1051, partition_point(z_first sqrt(3k)) 1051, min |n_i - 3k| 7.1842e-4; under the plant 559 points over, i_W builder 864); plant P-W-STEP (thirds at frames 2, 4, 6, builder side): convicts
+G-RICH (its plant): GREEN (W9 order 1.0013 e 2.5230e-4; A2 order 1.0011 e 5.2069e-4; tol_R 7.7169e-4; under the plant W9 order 1.5016 e 1.1054e+3, A2 order 1.5011 e 2.4155e+3, tol_R 7.6867e+3; tol_A 2.6829e-4, under the plant 8.3088e-4); plant P-RICH (a pair built 32, 64, 256, labelled 32, 64, 128; amendment 1): convicts
+G-K (every cell walked here): GREEN (5 cells, kernel = referee in every bit on each); plant P-K (A's next f64): convicts
+G-REC: GREEN (6 strings, 0 not found; under the plant 1); plant P-REC (0.998394 for 0.998384): convicts
+GATES: ALL GREEN, every plant convicts

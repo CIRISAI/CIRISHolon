@@ -1,0 +1,31 @@
+br3ref mirror: tag Z78, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 202044-f87df0 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z78.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 Z78: 648 requests, elapsed 66.3 s at 2 threads
+br3ref mirror: tag Z34, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 202150-427caa running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 Z34: 648 requests, elapsed 70.4 s at 2 threads
+br3ref mirror: tag Z12, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 202301-490bd3 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z12.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 Z12: 648 requests, elapsed 69.2 s at 2 threads
+br3ref mirror: tag Z14, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 202411-595d6c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z14.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 Z14: 648 requests, elapsed 63.7 s at 2 threads
+br3ref mirror: tag Z18, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 202515-920c2f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z18.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 Z18: 648 requests, elapsed 77.9 s at 2 threads
+br3ref mirror: tag PZ, L 21, eps 0.000000000e0, axes [0], channel 2, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 202633-b0f046 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs PZ.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 PZ: 648 requests, elapsed 84.3 s at 2 threads
+G-ZERO box 21, strength 7/8: the 5 sector starts keep their weight at 108 of 108 (largest 1.132e-13 against 9.550e-12); Gamma_b = 1.865925251e-1
+G-ZERO box 21, strength 3/4: the 5 sector starts keep their weight at 108 of 108 (largest 1.185e-13 against 9.550e-12); Gamma_b = 1.423162222e-1
+G-ZERO box 21, strength 1/2: the 5 sector starts keep their weight at 108 of 108 (largest 1.104e-13 against 9.550e-12); Gamma_b = 8.178687320e-2
+G-ZERO box 21, strength 1/4: the 5 sector starts keep their weight at 108 of 108 (largest 1.105e-13 against 9.550e-12); Gamma_b = 3.688337124e-2
+G-ZERO box 21, strength 1/8: the 5 sector starts keep their weight at 108 of 108 (largest 1.069e-13 against 9.550e-12); Gamma_b = 1.767282340e-2
+P-ZERO: G-ZERO fails at 108 of 108 modes: CONVICTED
+G-ZERO box 21 GREEN; P-ZERO CONVICTED

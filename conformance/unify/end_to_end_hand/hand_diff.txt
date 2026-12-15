@@ -1,0 +1,12 @@
+d(lambda): 0.82: -8.033098e-2, 0.86: -3.608608e-2, 0.9: -1.530870e-2, 0.95: 1.168348e-3, 1: 1.277730e-2
+root segment [0.9, 0.95], slope 0.3295409, lambda* = 0.946455
+share whole: hand = 0.000188 at |lambda - lambda*| = 5.7049e-4 (ct); inside the segment: true
+share whole: hand = 0.00001198 at |lambda - lambda*| = 3.6354e-5 (ripples); inside the segment: true
+share whole: hand = 0.0000121 at |lambda - lambda*| = 3.6718e-5 (ripplesLean); inside the segment: true
+share whole: hand at lambda = 1 is 1.277730e-2; the place's gap 40.14 frames; meets nu/(2t) at t = 20.07; over the ripples' 1.21e-5 by 1056.0; over c/t's 1.88e-4 by 67.96
+share light: hand = 0.000188 at |lambda - lambda*| = 3.0426e-3 (ct); inside the segment: true
+share light: hand = 0.00001198 at |lambda - lambda*| = 1.9389e-4 (ripples); inside the segment: true
+share light: hand = 0.0000121 at |lambda - lambda*| = 1.9583e-4 (ripplesLean); inside the segment: true
+share light: hand at lambda = 1 is 2.395744e-3; the place's gap 214.09 frames; meets nu/(2t) at t = 107.04; over the ripples' 1.21e-5 by 198.0; over c/t's 1.88e-4 by 12.74
+for comparison, X_0: gap 24.00; (3/16) X_0: gap 128.01
+c/t's turn moves the place every 2728.2 frames, whichever hand is meant

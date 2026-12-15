@@ -1,0 +1,7 @@
+grace-sched: 214407-c07c6d queued: holon:c131 cross-rate1 turns plant P-CHI, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 214407-c07c6d running (cap 2.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/tools/turns.mjs /home/emoore/CIRISHolon/.claude/target-xrate/release/examples/br3ref /home/emoore/CIRISH
+turns: box 15, j 0: eps 5.986401255e-4, chi 7.242589150904e-3 against 7.242589150579e-3, 30 steps
+turns: box 15, j 1: eps 1.196738754e-3, chi 1.447815589065e-2 against 1.447815589207e-2, 26 steps
+turns: box 15, j 2: eps 2.389136025e-3, chi 2.890004842616e-2 against 2.890004842457e-2, 33 steps
+DONE turns /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/logs/turns_pchi.txt
+grace-sched: 214407-c07c6d done: rc 0, 18 s, need 0.01 GB (memory.peak 0.01, estimate 1)

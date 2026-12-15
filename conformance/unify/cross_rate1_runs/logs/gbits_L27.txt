@@ -1,0 +1,12 @@
+br3ref mirror: tag C1, L 27, eps 1.395645313e-3, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag C1, L 27, eps 1.395646313e-3, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 213627-af75a6 queued: holon:c131 cross-rate1 referee kernel mode L27 G-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 213627-af75a6 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-xrate/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-xrate/L27/BT.req /home/emoore/CIRISHolon/.claude/data-xrate/L27/BT.re
+br1ref answer kernel: 96 requests
+grace-sched: 213627-af75a6 done: rc 0, 3 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 213630-e14c1f queued: holon:c131 cross-rate1 referee kernel mode L27 P-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 213630-e14c1f running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-xrate/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-xrate/L27/PB.req /home/emoore/CIRISHolon/.claude/data-xrate/L27/PB.re
+br1ref answer kernel: 96 requests
+grace-sched: 213630-e14c1f done: rc 0, 3 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS box 27: 96 of 96 equal; P-BITS 96 of 96 differ
+G-BITS box 27 GREEN; P-BITS CONVICTED

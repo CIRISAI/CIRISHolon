@@ -1,0 +1,18 @@
+grace-sched: 153942-9a171d queued: holon:c131 turn-spread1 form hand's view L15, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 153942-9a171d running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c for o in 0 1 2; do node '/home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs' lev '/home/emoore/CIRISHolon/.claude/data-tspread
+sixspin_axes lev: tag H0, L 15, turn [0.021411882388725895,0.020993026489482414,0.021704879734873256], strength 0.5, place 0, 72 modes, 72 converged
+sixspin_axes lev: tag H1, L 15, turn [0.020993026489482414,0.021704879734873256,0.021411882388725895], strength 0.5, place 0, 72 modes, 72 converged
+sixspin_axes lev: tag H2, L 15, turn [0.021704879734873256,0.021411882388725895,0.020993026489482414], strength 0.5, place 0, 72 modes, 72 converged
+grace-sched: 153942-9a171d done: rc 0, 52 s, need 0.03 GB (memory.peak 0.04, estimate 0.5)
+grace-sched: 154034-034671 queued: holon:c131 turn-spread1 form hand's view L21, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 154034-034671 running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c for o in 0 1 2; do node '/home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs' lev '/home/emoore/CIRISHolon/.claude/data-tspread
+sixspin_axes lev: tag H0, L 21, turn [0.021411882388725895,0.020993026489482414,0.021704879734873256], strength 0.5, place 0, 108 modes, 108 converged
+sixspin_axes lev: tag H1, L 21, turn [0.020993026489482414,0.021704879734873256,0.021411882388725895], strength 0.5, place 0, 108 modes, 108 converged
+sixspin_axes lev: tag H2, L 21, turn [0.021704879734873256,0.021411882388725895,0.020993026489482414], strength 0.5, place 0, 108 modes, 108 converged
+grace-sched: 154034-034671 done: rc 0, 77 s, need 0.04 GB (memory.peak 0.04, estimate 0.5)
+grace-sched: 154152-517317 queued: holon:c131 turn-spread1 form hand's view L27, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 154152-517317 running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c for o in 0 1 2; do node '/home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs' lev '/home/emoore/CIRISHolon/.claude/data-tspread
+sixspin_axes lev: tag H0, L 27, turn [0.021411882388725895,0.020993026489482414,0.021704879734873256], strength 0.5, place 0, 108 modes, 108 converged
+sixspin_axes lev: tag H1, L 27, turn [0.020993026489482414,0.021704879734873256,0.021411882388725895], strength 0.5, place 0, 108 modes, 108 converged
+sixspin_axes lev: tag H2, L 27, turn [0.021704879734873256,0.021411882388725895,0.020993026489482414], strength 0.5, place 0, 108 modes, 108 converged
+grace-sched: 154152-517317 done: rc 0, 91 s, need 0.03 GB (memory.peak 0.04, estimate 0.5)

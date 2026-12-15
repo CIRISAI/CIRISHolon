@@ -1,0 +1,9 @@
+grace-sched: 205817-82c2cc queued: holon:c118 nu-pass1 free, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 205817-82c2cc running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/pass1.mjs free /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_pass1_run/../nu_dose1_run/kernel
+  first_with: 512 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 4.299e+9
+  first_against: 16 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 1.373e+9
+  third_with: 76 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 8.040e+7
+  third_against: 21 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 7.511e+8
+  rest: 32 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 6.867e+8
+G-FREE GREEN; plant CONVICTED
+grace-sched: 205817-82c2cc done: rc 0, 1 s, need 0.04 GB (memory.peak 0.05, estimate 2)

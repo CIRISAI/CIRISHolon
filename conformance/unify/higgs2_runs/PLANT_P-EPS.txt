@@ -1,0 +1,16 @@
+HIGGS-2 (stake b0793e72, amendments 2cb32ce4, 763765a0, 14afb2d6): mode gates; plant Eps
+G-EQ9: GREEN 109.8255, 124.3610 (HIGGS-1: 109.8255, 124.3610)
+G-PLANCK: GREEN g1 [0.615266, 0.615367] u 1.53e-5 printed 0.6154 in; g2 [0.505459, 0.505501] u 2.45e-6 printed 0.5055 in; g3 [0.487315, 0.487400] u 3.57e-6 printed 0.4873 in; y_t [0.382451, 0.382566] u 3.47e-5 printed 0.3825 in; lambda [-0.014370, -0.014361] u 3.66e-5 printed -0.0143 in; 
+G-BENCH: GREEN M_h 123.588378 against S1's 123.6; bar 0.05 + e = 0.052509 (y_b, y_tau off +0.002221; four-loop off -0.000287)
+G-RK: GREEN N against 2N: 0.000e0 GeV (bar 1e-6)
+G-SBOT: GREEN ratio 0.838239160 against 1, e_b 1.618e-1
+G-FN: GREEN F1 -1.667e-7; F2 -3.996e-7; F3 -4.444e-7; F4 -1.454e-13; F5 -2.798e-7; F7 -3.001e-7; f1 -1.715e-7; f2 -1.334e-7; f3 2.666e-7; f4 3.420e-7; f5 4.133e-9; f6 -6.903e-8; f7 5.167e-7; f8 -1.208e-7; S2 f1 -1.000000 vs outer -0.999999; S2 f2 0.500000 vs outer 0.500001; S2 bracket -0.000003 vs outer -0.000012; 
+G-K: GREEN -0.1953256032 (S2: -0.1953256)
+G-EPS: RED root eps0 rel 3.57e1 bar 1.06e-12; root epsY rel 3.81e1 bar 6.47e-13; survivor 0 eps0 rel 8.26e1 bar 6.27e-13; survivor 0 epsY rel 1.14e2 bar 1.85e-12; 
+G-CUT: GREEN E8 3440 of 3851 (record 3440); A at tan beta 49: 1926.6 false 1926.8 true
+G-ROOTPIN: GREEN ["690.495729", "49.057201005", "1293.9768", "161.1334", "0.121783", "212.99"] (READ.txt ["690.495729", "49.057201005", "1293.9768", "161.1334", "0.121783", "212.99"])
+G-SCANPIN: GREEN survivors read 5, strings differing 0
+G-RUN: GREEN Q to Q bit-equal true; Q to 2Q and back worst relative 2.54e-16
+G-ITER: GREEN points with an unclosed run: 0
+G-ERR: GREEN points refused: 0 []
+gates: RED

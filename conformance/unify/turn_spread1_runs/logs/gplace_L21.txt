@@ -1,0 +1,18 @@
+br3ref mirror: tag GP1, L 21, eps 6.103515625e-5, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag GI1, L 21, eps 6.103515625e-5, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag GP2, L 21, eps 6.103515625e-5, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag GI2, L 21, eps 6.103515625e-5, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag PP1, L 21, eps 6.103515625e-5, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 124034-79e566 queued: holon:c131 turn-spread1 form G-PLACE L21, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 124034-79e566 waits: disk: 29 GB free, under the 30 GB floor; free space (old target dirs) before anything starts
+grace-sched: 124034-79e566 running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c node '/home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs' lev '/home/emoore/CIRISHolon/.claude/data-tspread/L21/GP1.req.ref' G
+sixspin_axes lev: tag GP1, L 21, turn [0.00006115497877039517,0.0000599586746266933,0.00006199181535291154], strength 0.5, place 1, 108 modes, 108 converged
+sixspin_axes lev: tag GP2, L 21, turn [0.00006115497877039517,0.0000599586746266933,0.00006199181535291154], strength 0.5, place 2, 108 modes, 108 converged
+sixspin_axes lev: tag GI1, L 21, turn [0.0000599586746266933,0.00006199181535291154,0.00006115497877039517], strength 0.5, place 0, 108 modes, 108 converged
+sixspin_axes lev: tag GI2, L 21, turn [0.00006199181535291154,0.00006115497877039517,0.0000599586746266933], strength 0.5, place 0, 108 modes, 108 converged
+sixspin_axes lev: tag PP1, L 21, turn [0.00006115497877039517,0.0000599586746266933,0.00006199181535291154], strength 0.5, place 0, 108 modes, 108 converged
+grace-sched: 124034-79e566 done: rc 0, 132 s, need 0.04 GB (memory.peak 0.04, estimate 0.5)
+G-PLACE box 21, p = 1: place 1 at k against place 0 at k'_a = k_(a+1) with the sizes turned 1 places: 108 of 108 modes within 7.461e-14 (largest: levels 4.441e-16, spin vectors 2.220e-16, form rates 5.551e-16)
+G-PLACE box 21, p = 2: place 2 at k against place 0 at k'_a = k_(a+2) with the sizes turned 2 places: 108 of 108 modes within 7.461e-14 (largest: levels 4.441e-16, spin vectors 2.220e-16, form rates 2.498e-16)
+P-PLACE (place 1 against place 0 at k' with the sizes not turned): passes at 0 of 108 modes: CONVICTED
+G-PLACE box 21 GREEN; P-PLACE CONVICTED

@@ -1,0 +1,8 @@
+grace-sched: 225022-902f86 queued: holon:c118 nu-pass2 ring, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 225022-902f86 running (cap 2.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-openlane/conformance/unify/nu_pass2_run/pass2.mjs ring /home/emoore/CIRISHolon/.claude/wt-openlane/engine/kernel/openl/out
+  third with (m = 2): G lane L 1.149279335e-4, fork 1.149279335e-4, |difference| 1.038e-16 (bar 3.555e-12); plant 1.086e-10
+  third against (m = 30): G lane L 1.149278490e-4, fork 1.149278490e-4, |difference| 1.734e-16 (bar 3.555e-12); plant 1.086e-10
+  Delta_3: lane L -8.442251e-11, fork -8.442279e-11, NU-DOSE-1 A4 printed -8.442279e-11; |L - fork| 2.772e-16, |L - printed| 2.767e-16 (bar 7.110e-12)
+  beside: NU-DOSE-1 printed G_with 1.149279335e-4, G_against 1.149278490e-4
+G-RING GREEN; plant CONVICTED
+grace-sched: 225022-902f86 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.02, estimate 1)

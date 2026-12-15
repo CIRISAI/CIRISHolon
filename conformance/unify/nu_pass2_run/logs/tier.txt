@@ -1,0 +1,4 @@
+grace-sched: 225019-0a983a queued: holon:c118 nu-pass2 tier, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 225019-0a983a running (cap 2.5 GB, KSM merge on): nice -n 19 bash -c bash '/home/emoore/CIRISHolon/.claude/wt-openlane/engine/kernel/openl/run_gates.sh' '/tmp/claude-1000/s/315028387226/scratchpad/openl/bin/openl_ref' '/tmp/claude-1000/s/315028387226
+DONE
+grace-sched: 225019-0a983a done: rc 0, 3 s, need 0.16 GB (memory.peak 0.24, estimate 1)

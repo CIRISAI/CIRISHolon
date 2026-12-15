@@ -1,0 +1,5 @@
+G-BIT: GREEN  10688 of 10688 raw f64 equal
+G-NODE: RED  1064 points, 1064 over the bar (worst 1.427e+12 of the bar); integrated at 1e-6: 4.985e-2 0.000e+0 (P-CONTACT)
+G-CARRIER: GREEN  K_b((pi/3)e_0): 0.758873 at 1 (0.7589), 0.734556 at 0.9457 (0.7346)
+G-CONV: RED  boxes 8, 120, 120, 288; capped 0, 0, 0, 0; Re loop 5.694000779e-2, 5.693574279e-2, 5.693574279e-2, 5.693574174e-2; last step 1.046e-9
+gates: RED

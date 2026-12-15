@@ -1,0 +1,240 @@
+grace-sched: 204753-27030a queued: holon:c131 cross-rate1 form L21 C0x78, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 204753-27030a running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 0x78 9.765625000e-4 0.87
+table C0x78, turn 0.0009765625, strength 0.875
+o_1: nearest light root / measured: min 0.7249 median 1.00079 max 1.1406; within 1 %: 27 of 108; within 10 %: 90 of 108
+o_2: nearest light root / measured: min 0.9931 median 1.00422 max 1.0987; within 1 %: 63 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.8624 median 0.99956 max 1.0205; within 1 %: 36 of 108; within 10 %: 99 of 108
+e_2: nearest light root / measured: min 0.6359 median 1.00038 max 1.0853; within 1 %: 36 of 108; within 10 %: 99 of 108
+e_3: nearest light root / measured: min 0.6534 median 1.00054 max 1.0799; within 1 %: 36 of 108; within 10 %: 99 of 108
+heavy root's rate / (-ln F_b(1)): min 0.52255 median 1.42501 max 1.79993
+1 meas 2.384e-6 9.547e-6 9.159e-6 2.161e-7 1.833e-8 | roots 1.791e-8 2.101e-7 2.331e-6 9.296e-6 9.510e-6 2.480e-1
+21 meas 2.204e-6 8.823e-6 8.376e-6 1.980e-7 1.702e-8 | roots 1.631e-8 1.892e-7 2.137e-6 8.548e-6 8.763e-6 2.660e-1
+148 meas 2.384e-6 9.547e-6 9.159e-6 2.161e-7 1.833e-8 | roots 1.791e-8 2.101e-7 2.331e-6 9.296e-6 9.510e-6 2.480e-1
+168 meas 2.204e-6 8.823e-6 8.376e-6 1.980e-7 1.702e-8 | roots 1.631e-8 1.892e-7 2.137e-6 8.548e-6 8.763e-6 2.660e-1
+295 meas 2.384e-6 9.547e-6 9.159e-6 2.161e-7 1.833e-8 | roots 1.791e-8 2.101e-7 2.331e-6 9.296e-6 9.510e-6 2.480e-1
+315 meas 2.204e-6 8.823e-6 8.376e-6 1.980e-7 1.702e-8 | roots 1.631e-8 1.892e-7 2.137e-6 8.548e-6 8.763e-6 2.660e-1
+grace-sched: 204753-27030a done: rc 0, 60 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 204854-4b9ffb queued: holon:c131 cross-rate1 form L21 C0x34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 204854-4b9ffb running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 0x34 9.765625000e-4 0.75
+table C0x34, turn 0.0009765625, strength 0.75
+o_1: nearest light root / measured: min 0.7885 median 1.00040 max 1.0686; within 1 %: 36 of 108; within 10 %: 99 of 108
+o_2: nearest light root / measured: min 0.9970 median 1.00237 max 1.0499; within 1 %: 81 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9298 median 1.00038 max 1.0128; within 1 %: 63 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.7134 median 1.00035 max 1.0423; within 1 %: 36 of 108; within 10 %: 99 of 108
+e_3: nearest light root / measured: min 0.7315 median 1.00044 max 1.0389; within 1 %: 54 of 108; within 10 %: 99 of 108
+heavy root's rate / (-ln F_b(1)): min 1.08580 median 1.33494 max 1.48051
+1 meas 1.693e-6 6.777e-6 6.586e-6 1.981e-7 1.851e-8 | roots 1.838e-8 1.961e-7 1.675e-6 6.637e-6 6.767e-6 1.833e-1
+21 meas 1.596e-6 6.389e-6 6.149e-6 1.873e-7 1.773e-8 | roots 1.738e-8 1.834e-7 1.572e-6 6.214e-6 6.370e-6 1.889e-1
+148 meas 1.693e-6 6.777e-6 6.586e-6 1.981e-7 1.851e-8 | roots 1.838e-8 1.961e-7 1.675e-6 6.637e-6 6.767e-6 1.833e-1
+168 meas 1.596e-6 6.389e-6 6.149e-6 1.873e-7 1.773e-8 | roots 1.738e-8 1.834e-7 1.572e-6 6.214e-6 6.370e-6 1.889e-1
+295 meas 1.693e-6 6.777e-6 6.586e-6 1.981e-7 1.851e-8 | roots 1.838e-8 1.961e-7 1.675e-6 6.637e-6 6.767e-6 1.833e-1
+315 meas 1.596e-6 6.389e-6 6.149e-6 1.873e-7 1.773e-8 | roots 1.738e-8 1.834e-7 1.572e-6 6.214e-6 6.370e-6 1.889e-1
+grace-sched: 204854-4b9ffb done: rc 0, 75 s, need 0.05 GB (memory.peak 0.06, estimate 0.5)
+grace-sched: 205009-a441f6 queued: holon:c131 cross-rate1 form L21 C0, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205009-a441f6 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 0 9.765625000e-4 0.5 C 2
+table C0, turn 0.0009765625, strength 0.5
+o_1: nearest light root / measured: min 0.9065 median 1.00016 max 1.0187; within 1 %: 90 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9740 median 1.00024 max 1.0143; within 1 %: 90 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9812 median 1.00005 max 1.0576; within 1 %: 90 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.8746 median 1.00040 max 1.0108; within 1 %: 81 of 108; within 10 %: 99 of 108
+e_3: nearest light root / measured: min 0.8908 median 1.00025 max 1.0092; within 1 %: 90 of 108; within 10 %: 99 of 108
+heavy root's rate / (-ln F_b(1)): min 1.18862 median 1.20312 max 1.24078
+1 meas 8.822e-7 3.531e-6 3.671e-6 2.291e-7 2.515e-8 | roots 2.515e-8 2.290e-7 8.802e-7 3.531e-6 3.679e-6 9.722e-2
+21 meas 8.446e-7 3.379e-6 3.491e-6 2.243e-7 2.480e-8 | roots 2.469e-8 2.233e-7 8.410e-7 3.376e-6 3.500e-6 9.791e-2
+148 meas 8.822e-7 3.531e-6 3.671e-6 2.291e-7 2.515e-8 | roots 2.515e-8 2.290e-7 8.802e-7 3.531e-6 3.679e-6 9.722e-2
+168 meas 8.446e-7 3.379e-6 3.491e-6 2.243e-7 2.480e-8 | roots 2.469e-8 2.233e-7 8.410e-7 3.376e-6 3.500e-6 9.791e-2
+295 meas 8.822e-7 3.531e-6 3.671e-6 2.291e-7 2.515e-8 | roots 2.515e-8 2.290e-7 8.802e-7 3.531e-6 3.679e-6 9.722e-2
+315 meas 8.446e-7 3.379e-6 3.491e-6 2.243e-7 2.480e-8 | roots 2.469e-8 2.233e-7 8.410e-7 3.376e-6 3.500e-6 9.791e-2
+grace-sched: 205009-a441f6 done: rc 0, 72 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205122-3714ef queued: holon:c131 cross-rate1 form L21 C0x14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205122-3714ef running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 0x14 9.765625000e-4 0.25
+table C0x14, turn 0.0009765625, strength 0.25
+o_1: nearest light root / measured: min 0.9799 median 0.98700 max 1.0036; within 1 %: 45 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9850 median 0.99546 max 1.0028; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9914 median 1.00598 max 1.0119; within 1 %: 90 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.9881 median 1.01405 max 1.0151; within 1 %: 18 of 108; within 10 %: 108 of 108
+e_3: nearest light root / measured: min 0.9960 median 1.01453 max 1.0152; within 1 %: 27 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.11058 median 1.11469 max 1.12226
+1 meas 3.707e-7 1.483e-6 2.175e-6 4.292e-7 5.156e-8 | roots 5.234e-8 3.706e-7 4.354e-7 1.483e-6 2.188e-6 4.097e-2
+21 meas 3.617e-7 1.447e-6 2.125e-6 4.276e-7 5.146e-8 | roots 5.215e-8 3.561e-7 4.331e-7 1.426e-6 2.117e-6 4.102e-2
+148 meas 3.707e-7 1.483e-6 2.175e-6 4.292e-7 5.156e-8 | roots 5.234e-8 3.706e-7 4.354e-7 1.483e-6 2.188e-6 4.097e-2
+168 meas 3.617e-7 1.447e-6 2.125e-6 4.276e-7 5.146e-8 | roots 5.215e-8 3.561e-7 4.331e-7 1.426e-6 2.117e-6 4.102e-2
+295 meas 3.707e-7 1.483e-6 2.175e-6 4.292e-7 5.156e-8 | roots 5.234e-8 3.706e-7 4.354e-7 1.483e-6 2.188e-6 4.097e-2
+315 meas 3.617e-7 1.447e-6 2.125e-6 4.276e-7 5.146e-8 | roots 5.215e-8 3.561e-7 4.331e-7 1.426e-6 2.117e-6 4.102e-2
+grace-sched: 205122-3714ef done: rc 0, 45 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205208-5c7905 queued: holon:c131 cross-rate1 form L21 C0x18, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205208-5c7905 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 0x18 9.765625000e-4 0.12
+table C0x18, turn 0.0009765625, strength 0.125
+o_1: nearest light root / measured: min 0.9090 median 0.99566 max 1.0009; within 1 %: 54 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9098 median 0.99916 max 1.0007; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9918 median 1.07689 max 1.1004; within 1 %: 18 of 108; within 10 %: 99 of 108
+e_2: nearest light root / measured: min 1.0829 median 1.10762 max 1.1094; within 1 %: 0 of 108; within 10 %: 18 of 108
+e_3: nearest light root / measured: min 1.0935 median 1.10833 max 1.1095; within 1 %: 0 of 108; within 10 %: 18 of 108
+heavy root's rate / (-ln F_b(1)): min 1.07795 median 1.07968 max 1.08115
+1 meas 1.724e-7 6.899e-7 2.168e-6 8.087e-7 9.899e-8 | roots 1.098e-7 1.724e-7 6.900e-7 8.964e-7 2.336e-6 1.906e-2
+21 meas 1.823e-7 7.292e-7 2.198e-6 8.089e-7 9.902e-8 | roots 1.097e-7 1.658e-7 6.635e-7 8.953e-7 2.303e-6 1.906e-2
+148 meas 1.724e-7 6.899e-7 2.168e-6 8.087e-7 9.899e-8 | roots 1.098e-7 1.724e-7 6.900e-7 8.964e-7 2.336e-6 1.906e-2
+168 meas 1.823e-7 7.292e-7 2.198e-6 8.089e-7 9.902e-8 | roots 1.097e-7 1.658e-7 6.635e-7 8.953e-7 2.303e-6 1.906e-2
+295 meas 1.724e-7 6.899e-7 2.168e-6 8.087e-7 9.899e-8 | roots 1.098e-7 1.724e-7 6.900e-7 8.964e-7 2.336e-6 1.906e-2
+315 meas 1.823e-7 7.292e-7 2.198e-6 8.089e-7 9.902e-8 | roots 1.097e-7 1.658e-7 6.635e-7 8.953e-7 2.303e-6 1.906e-2
+grace-sched: 205208-5c7905 done: rc 0, 45 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205253-53b71d queued: holon:c131 cross-rate1 form L21 C78, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205253-53b71d running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 78 1.953125000e-3 0.875 
+table C78, turn 0.001953125, strength 0.875
+o_1: nearest light root / measured: min 0.7247 median 1.00223 max 1.1492; within 1 %: 27 of 108; within 10 %: 90 of 108
+o_2: nearest light root / measured: min 0.9977 median 1.00488 max 1.0989; within 1 %: 63 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.8675 median 0.99410 max 1.0219; within 1 %: 45 of 108; within 10 %: 99 of 108
+e_2: nearest light root / measured: min 0.6868 median 1.00057 max 1.0880; within 1 %: 36 of 108; within 10 %: 99 of 108
+e_3: nearest light root / measured: min 0.7371 median 0.99988 max 1.0782; within 1 %: 63 of 108; within 10 %: 90 of 108
+heavy root's rate / (-ln F_b(1)): min 0.51078 median 1.42424 max 1.80053
+1 meas 9.461e-6 3.801e-5 3.883e-5 1.688e-6 1.723e-7 | roots 1.712e-7 1.670e-6 9.326e-6 3.807e-5 3.959e-5 2.478e-1
+21 meas 8.761e-6 3.516e-5 3.530e-5 1.612e-6 1.680e-7 | roots 1.617e-7 1.550e-6 8.548e-6 3.508e-5 3.616e-5 2.658e-1
+148 meas 9.461e-6 3.801e-5 3.883e-5 1.688e-6 1.723e-7 | roots 1.712e-7 1.670e-6 9.326e-6 3.807e-5 3.959e-5 2.478e-1
+168 meas 8.761e-6 3.516e-5 3.530e-5 1.612e-6 1.680e-7 | roots 1.617e-7 1.550e-6 8.548e-6 3.508e-5 3.616e-5 2.658e-1
+295 meas 9.461e-6 3.801e-5 3.883e-5 1.688e-6 1.723e-7 | roots 1.712e-7 1.670e-6 9.326e-6 3.807e-5 3.959e-5 2.478e-1
+315 meas 8.761e-6 3.516e-5 3.530e-5 1.612e-6 1.680e-7 | roots 1.617e-7 1.550e-6 8.548e-6 3.508e-5 3.616e-5 2.658e-1
+grace-sched: 205253-53b71d done: rc 0, 36 s, need 0.04 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205330-d08b0b queued: holon:c131 cross-rate1 form L21 C34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205330-d08b0b running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 34 1.953125000e-3 0.75 C
+table C34, turn 0.001953125, strength 0.75
+o_1: nearest light root / measured: min 0.7902 median 1.00166 max 1.0751; within 1 %: 54 of 108; within 10 %: 99 of 108
+o_2: nearest light root / measured: min 0.9951 median 1.00297 max 1.0539; within 1 %: 72 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9341 median 1.00008 max 1.0230; within 1 %: 63 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.7671 median 0.99995 max 1.0433; within 1 %: 72 of 108; within 10 %: 99 of 108
+e_3: nearest light root / measured: min 0.8131 median 0.99994 max 1.0363; within 1 %: 63 of 108; within 10 %: 99 of 108
+heavy root's rate / (-ln F_b(1)): min 1.07993 median 1.33553 max 1.48077
+1 meas 6.733e-6 2.702e-5 2.896e-5 1.913e-6 2.102e-7 | roots 2.103e-7 1.911e-6 6.701e-6 2.709e-5 2.927e-5 1.833e-1
+21 meas 6.358e-6 2.549e-5 2.692e-5 1.871e-6 2.082e-7 | roots 2.042e-7 1.835e-6 6.290e-6 2.550e-5 2.728e-5 1.888e-1
+148 meas 6.733e-6 2.702e-5 2.896e-5 1.913e-6 2.102e-7 | roots 2.103e-7 1.911e-6 6.701e-6 2.709e-5 2.927e-5 1.833e-1
+168 meas 6.358e-6 2.549e-5 2.692e-5 1.871e-6 2.082e-7 | roots 2.042e-7 1.835e-6 6.290e-6 2.550e-5 2.728e-5 1.888e-1
+295 meas 6.733e-6 2.702e-5 2.896e-5 1.913e-6 2.102e-7 | roots 2.103e-7 1.911e-6 6.701e-6 2.709e-5 2.927e-5 1.833e-1
+315 meas 6.358e-6 2.549e-5 2.692e-5 1.871e-6 2.082e-7 | roots 2.042e-7 1.835e-6 6.290e-6 2.550e-5 2.728e-5 1.888e-1
+grace-sched: 205330-d08b0b done: rc 0, 41 s, need 0.04 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205412-8b0e9a queued: holon:c131 cross-rate1 form L21 C1, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205412-8b0e9a running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 1 1.953125000e-3 0.5 C 2
+table C1, turn 0.001953125, strength 0.5
+o_1: nearest light root / measured: min 0.9091 median 1.00091 max 1.0222; within 1 %: 81 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9760 median 1.00198 max 1.0165; within 1 %: 90 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9838 median 1.00029 max 1.0585; within 1 %: 90 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.9181 median 1.00041 max 1.0101; within 1 %: 81 of 108; within 10 %: 108 of 108
+e_3: nearest light root / measured: min 0.9430 median 1.00029 max 1.0070; within 1 %: 90 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.18823 median 1.20315 max 1.24092
+1 meas 3.519e-6 1.411e-5 1.894e-5 3.008e-6 3.569e-7 | roots 3.580e-7 3.015e-6 3.521e-6 1.413e-5 1.901e-5 9.719e-2
+21 meas 3.374e-6 1.351e-5 1.807e-5 2.993e-6 3.568e-7 | roots 3.551e-7 2.978e-6 3.365e-6 1.352e-5 1.814e-5 9.788e-2
+148 meas 3.519e-6 1.411e-5 1.894e-5 3.008e-6 3.569e-7 | roots 3.580e-7 3.015e-6 3.521e-6 1.413e-5 1.901e-5 9.719e-2
+168 meas 3.374e-6 1.351e-5 1.807e-5 2.993e-6 3.568e-7 | roots 3.551e-7 2.978e-6 3.365e-6 1.352e-5 1.814e-5 9.788e-2
+295 meas 3.519e-6 1.411e-5 1.894e-5 3.008e-6 3.569e-7 | roots 3.580e-7 3.015e-6 3.521e-6 1.413e-5 1.901e-5 9.719e-2
+315 meas 3.374e-6 1.351e-5 1.807e-5 2.993e-6 3.568e-7 | roots 3.551e-7 2.978e-6 3.365e-6 1.352e-5 1.814e-5 9.788e-2
+grace-sched: 205412-8b0e9a done: rc 0, 47 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205500-c296eb queued: holon:c131 cross-rate1 form L21 C14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205500-c296eb running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 14 1.953125000e-3 0.25 C
+table C14, turn 0.001953125, strength 0.25
+o_1: nearest light root / measured: min 0.9814 median 0.98681 max 1.0051; within 1 %: 45 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9845 median 1.00034 max 1.0037; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9992 median 1.01146 max 1.0139; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 1.0038 median 1.01506 max 1.0170; within 1 %: 18 of 108; within 10 %: 108 of 108
+e_3: nearest light root / measured: min 1.0060 median 1.01509 max 1.0184; within 1 %: 18 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.10972 median 1.11492 max 1.12212
+1 meas 1.481e-6 5.932e-6 1.808e-5 6.579e-6 8.035e-7 | roots 8.182e-7 1.483e-6 5.938e-6 6.691e-6 1.829e-5 4.094e-2
+21 meas 1.448e-6 5.797e-6 1.782e-5 6.579e-6 8.045e-7 | roots 8.171e-7 1.425e-6 5.707e-6 6.676e-6 1.794e-5 4.099e-2
+148 meas 1.481e-6 5.932e-6 1.808e-5 6.579e-6 8.035e-7 | roots 8.182e-7 1.483e-6 5.938e-6 6.691e-6 1.829e-5 4.094e-2
+168 meas 1.448e-6 5.797e-6 1.782e-5 6.579e-6 8.045e-7 | roots 8.171e-7 1.425e-6 5.707e-6 6.676e-6 1.794e-5 4.099e-2
+295 meas 1.481e-6 5.932e-6 1.808e-5 6.579e-6 8.035e-7 | roots 8.182e-7 1.483e-6 5.938e-6 6.691e-6 1.829e-5 4.094e-2
+315 meas 1.448e-6 5.797e-6 1.782e-5 6.579e-6 8.045e-7 | roots 8.171e-7 1.425e-6 5.707e-6 6.676e-6 1.794e-5 4.099e-2
+grace-sched: 205500-c296eb done: rc 0, 49 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205551-68b94b queued: holon:c131 cross-rate1 form L21 C18, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205551-68b94b running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 18 1.953125000e-3 0.125 
+table C18, turn 0.001953125, strength 0.125
+o_1: nearest light root / measured: min 0.9069 median 0.99639 max 1.0016; within 1 %: 54 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9084 median 0.99965 max 1.0012; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 1.0305 median 1.10003 max 1.1074; within 1 %: 0 of 108; within 10 %: 54 of 108
+e_2: nearest light root / measured: min 1.1013 median 1.10975 max 1.1124; within 1 %: 0 of 108; within 10 %: 0 of 108
+e_3: nearest light root / measured: min 1.1047 median 1.10986 max 1.1139; within 1 %: 0 of 108; within 10 %: 0 of 108
+heavy root's rate / (-ln F_b(1)): min 1.07580 median 1.07852 max 1.07990
+1 meas 6.894e-7 2.761e-6 2.684e-5 1.278e-5 1.568e-6 | roots 6.899e-7 1.747e-6 2.762e-6 1.422e-5 2.956e-5 1.901e-2
+21 meas 7.308e-7 2.924e-6 2.693e-5 1.279e-5 1.570e-6 | roots 6.635e-7 1.747e-6 2.657e-6 1.421e-5 2.938e-5 1.902e-2
+148 meas 6.894e-7 2.761e-6 2.684e-5 1.278e-5 1.568e-6 | roots 6.899e-7 1.747e-6 2.762e-6 1.422e-5 2.956e-5 1.901e-2
+168 meas 7.308e-7 2.924e-6 2.693e-5 1.279e-5 1.570e-6 | roots 6.635e-7 1.747e-6 2.657e-6 1.421e-5 2.938e-5 1.902e-2
+295 meas 6.894e-7 2.761e-6 2.684e-5 1.278e-5 1.568e-6 | roots 6.899e-7 1.747e-6 2.762e-6 1.422e-5 2.956e-5 1.901e-2
+315 meas 7.308e-7 2.924e-6 2.693e-5 1.279e-5 1.570e-6 | roots 6.635e-7 1.747e-6 2.657e-6 1.421e-5 2.938e-5 1.902e-2
+grace-sched: 205551-68b94b done: rc 0, 51 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205643-3bc4d6 queued: holon:c131 cross-rate1 form L21 C2x78, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205643-3bc4d6 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 2x78 3.906250000e-3 0.87
+table C2x78, turn 0.00390625, strength 0.875
+o_1: nearest light root / measured: min 0.7242 median 1.01625 max 1.1823; within 1 %: 27 of 108; within 10 %: 90 of 108
+o_2: nearest light root / measured: min 0.9817 median 1.01206 max 1.1188; within 1 %: 36 of 108; within 10 %: 99 of 108
+e_1: nearest light root / measured: min 0.8881 median 1.00117 max 1.0445; within 1 %: 54 of 108; within 10 %: 99 of 108
+e_2: nearest light root / measured: min 0.8090 median 1.00076 max 1.0952; within 1 %: 54 of 108; within 10 %: 90 of 108
+e_3: nearest light root / measured: min 0.8791 median 0.99974 max 1.0702; within 1 %: 54 of 108; within 10 %: 90 of 108
+heavy root's rate / (-ln F_b(1)): min 0.48186 median 1.42280 max 1.80413
+1 meas 3.668e-5 1.492e-4 1.836e-4 1.907e-5 2.187e-6 | roots 2.216e-6 1.930e-5 3.731e-5 1.526e-4 1.894e-4 2.471e-1
+21 meas 3.425e-5 1.390e-4 1.676e-4 1.943e-5 2.253e-6 | roots 2.157e-6 1.855e-5 3.421e-5 1.407e-4 1.723e-4 2.652e-1
+148 meas 3.668e-5 1.492e-4 1.836e-4 1.907e-5 2.187e-6 | roots 2.216e-6 1.930e-5 3.731e-5 1.526e-4 1.894e-4 2.471e-1
+168 meas 3.425e-5 1.390e-4 1.676e-4 1.943e-5 2.253e-6 | roots 2.157e-6 1.855e-5 3.421e-5 1.407e-4 1.723e-4 2.652e-1
+295 meas 3.668e-5 1.492e-4 1.836e-4 1.907e-5 2.187e-6 | roots 2.216e-6 1.930e-5 3.731e-5 1.526e-4 1.894e-4 2.471e-1
+315 meas 3.425e-5 1.390e-4 1.676e-4 1.943e-5 2.253e-6 | roots 2.157e-6 1.855e-5 3.421e-5 1.407e-4 1.723e-4 2.652e-1
+grace-sched: 205643-3bc4d6 done: rc 0, 47 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205731-798e35 queued: holon:c131 cross-rate1 form L21 C2x34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205731-798e35 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 2x34 3.906250000e-3 0.75
+table C2x34, turn 0.00390625, strength 0.75
+o_1: nearest light root / measured: min 0.7971 median 1.01055 max 1.1001; within 1 %: 45 of 108; within 10 %: 90 of 108
+o_2: nearest light root / measured: min 0.9987 median 1.01760 max 1.0694; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9510 median 1.00558 max 1.0295; within 1 %: 63 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.8759 median 1.00075 max 1.0454; within 1 %: 63 of 108; within 10 %: 99 of 108
+e_3: nearest light root / measured: min 0.9209 median 0.99993 max 1.0298; within 1 %: 54 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.06665 median 1.33708 max 1.48238
+1 meas 2.637e-5 1.068e-4 1.526e-4 2.486e-5 2.940e-6 | roots 2.982e-6 2.517e-5 2.682e-5 1.087e-4 1.555e-4 1.829e-1
+21 meas 2.514e-5 1.016e-4 1.431e-4 2.531e-5 3.011e-6 | roots 2.945e-6 2.468e-5 2.518e-5 1.023e-4 1.452e-4 1.885e-1
+148 meas 2.637e-5 1.068e-4 1.526e-4 2.486e-5 2.940e-6 | roots 2.982e-6 2.517e-5 2.682e-5 1.087e-4 1.555e-4 1.829e-1
+168 meas 2.514e-5 1.016e-4 1.431e-4 2.531e-5 3.011e-6 | roots 2.945e-6 2.468e-5 2.518e-5 1.023e-4 1.452e-4 1.885e-1
+295 meas 2.637e-5 1.068e-4 1.526e-4 2.486e-5 2.940e-6 | roots 2.982e-6 2.517e-5 2.682e-5 1.087e-4 1.555e-4 1.829e-1
+315 meas 2.514e-5 1.016e-4 1.431e-4 2.531e-5 3.011e-6 | roots 2.945e-6 2.468e-5 2.518e-5 1.023e-4 1.452e-4 1.885e-1
+grace-sched: 205731-798e35 done: rc 0, 50 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205821-6b09af queued: holon:c131 cross-rate1 form L21 C2, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205821-6b09af running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 2 3.906250000e-3 0.5 C 2
+table C2, turn 0.00390625, strength 0.5
+o_1: nearest light root / measured: min 0.9193 median 1.00398 max 1.0359; within 1 %: 63 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9927 median 1.00455 max 1.0251; within 1 %: 99 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 0.9934 median 1.00522 max 1.0368; within 1 %: 90 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 0.9692 median 1.00129 max 1.0147; within 1 %: 63 of 108; within 10 %: 108 of 108
+e_3: nearest light root / measured: min 0.9678 median 1.00191 max 1.0195; within 1 %: 63 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.18596 median 1.20404 max 1.24104
+1 meas 1.394e-5 5.616e-5 1.408e-4 4.468e-5 5.410e-6 | roots 5.515e-6 1.410e-5 4.533e-5 5.670e-5 1.421e-4 9.695e-2
+21 meas 1.356e-5 5.458e-5 1.367e-4 4.520e-5 5.488e-6 | roots 5.500e-6 1.347e-5 4.508e-5 5.427e-5 1.372e-4 9.765e-2
+148 meas 1.394e-5 5.616e-5 1.408e-4 4.468e-5 5.410e-6 | roots 5.515e-6 1.410e-5 4.533e-5 5.670e-5 1.421e-4 9.695e-2
+168 meas 1.356e-5 5.458e-5 1.367e-4 4.520e-5 5.488e-6 | roots 5.500e-6 1.347e-5 4.508e-5 5.427e-5 1.372e-4 9.765e-2
+295 meas 1.394e-5 5.616e-5 1.408e-4 4.468e-5 5.410e-6 | roots 5.515e-6 1.410e-5 4.533e-5 5.670e-5 1.421e-4 9.695e-2
+315 meas 1.356e-5 5.458e-5 1.367e-4 4.520e-5 5.488e-6 | roots 5.500e-6 1.347e-5 4.508e-5 5.427e-5 1.372e-4 9.765e-2
+grace-sched: 205821-6b09af done: rc 0, 47 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205909-f6aa0a queued: holon:c131 cross-rate1 form L21 C2x14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205909-f6aa0a running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 2x14 3.906250000e-3 0.25
+table C2x14, turn 0.00390625, strength 0.25
+o_1: nearest light root / measured: min 0.9614 median 0.98719 max 1.0110; within 1 %: 36 of 108; within 10 %: 108 of 108
+o_2: nearest light root / measured: min 0.9606 median 1.00019 max 1.0075; within 1 %: 54 of 108; within 10 %: 108 of 108
+e_1: nearest light root / measured: min 1.0058 median 1.02135 max 1.0279; within 1 %: 9 of 108; within 10 %: 108 of 108
+e_2: nearest light root / measured: min 1.0122 median 1.02343 max 1.0384; within 1 %: 0 of 108; within 10 %: 108 of 108
+e_3: nearest light root / measured: min 1.0128 median 1.02645 max 1.0492; within 1 %: 0 of 108; within 10 %: 108 of 108
+heavy root's rate / (-ln F_b(1)): min 1.10113 median 1.11072 max 1.11772
+1 meas 5.904e-6 2.373e-5 2.174e-4 1.020e-4 1.237e-5 | roots 5.936e-6 1.297e-5 2.383e-5 1.060e-4 2.235e-4 4.060e-2
+21 meas 5.933e-6 2.381e-5 2.161e-4 1.026e-4 1.246e-5 | roots 5.704e-6 1.297e-5 2.291e-5 1.058e-4 2.210e-4 4.065e-2
+148 meas 5.904e-6 2.373e-5 2.174e-4 1.020e-4 1.237e-5 | roots 5.936e-6 1.297e-5 2.383e-5 1.060e-4 2.235e-4 4.060e-2
+168 meas 5.933e-6 2.381e-5 2.161e-4 1.026e-4 1.246e-5 | roots 5.704e-6 1.297e-5 2.291e-5 1.058e-4 2.210e-4 4.065e-2
+295 meas 5.904e-6 2.373e-5 2.174e-4 1.020e-4 1.237e-5 | roots 5.936e-6 1.297e-5 2.383e-5 1.060e-4 2.235e-4 4.060e-2
+315 meas 5.933e-6 2.381e-5 2.161e-4 1.026e-4 1.246e-5 | roots 5.704e-6 1.297e-5 2.291e-5 1.058e-4 2.210e-4 4.065e-2
+grace-sched: 205909-f6aa0a done: rc 0, 40 s, need 0.04 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 205950-df5b50 queued: holon:c131 cross-rate1 form L21 C2x18, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 205950-df5b50 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs form /home/emoore/CIRISHolon/.claude/data-xrate/L21 2x18 3.906250000e-3 0.12
+table C2x18, turn 0.00390625, strength 0.125
+o_1: nearest light root / measured: min 0.8778 median 0.99923 max 1.0045; within 1 %: 54 of 108; within 10 %: 72 of 108
+o_2: nearest light root / measured: min 0.8798 median 1.00044 max 1.0030; within 1 %: 54 of 108; within 10 %: 72 of 108
+e_1: nearest light root / measured: min 1.0684 median 1.10846 max 1.1175; within 1 %: 0 of 108; within 10 %: 36 of 108
+e_2: nearest light root / measured: min 1.1088 median 1.12967 max 1.1524; within 1 %: 0 of 108; within 10 %: 0 of 108
+e_3: nearest light root / measured: min 1.1099 median 1.14144 max 1.1687; within 1 %: 0 of 108; within 10 %: 0 of 108
+heavy root's rate / (-ln F_b(1)): min 1.03960 median 1.05891 max 1.07777
+1 meas 2.754e-6 1.106e-5 3.795e-4 1.993e-4 2.382e-5 | roots 2.762e-6 1.108e-5 2.783e-5 2.297e-4 4.241e-4 1.837e-2
+21 meas 3.026e-6 1.211e-5 3.795e-4 1.998e-4 2.391e-5 | roots 2.656e-6 1.067e-5 2.785e-5 2.296e-4 4.217e-4 1.838e-2
+148 meas 2.754e-6 1.106e-5 3.795e-4 1.993e-4 2.382e-5 | roots 2.762e-6 1.108e-5 2.783e-5 2.297e-4 4.241e-4 1.837e-2
+168 meas 3.026e-6 1.211e-5 3.795e-4 1.998e-4 2.391e-5 | roots 2.656e-6 1.067e-5 2.785e-5 2.296e-4 4.217e-4 1.838e-2
+295 meas 2.754e-6 1.106e-5 3.795e-4 1.993e-4 2.382e-5 | roots 2.762e-6 1.108e-5 2.783e-5 2.297e-4 4.241e-4 1.837e-2
+315 meas 3.026e-6 1.211e-5 3.795e-4 1.998e-4 2.391e-5 | roots 2.656e-6 1.067e-5 2.785e-5 2.296e-4 4.217e-4 1.838e-2
+grace-sched: 205950-df5b50 done: rc 0, 42 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)

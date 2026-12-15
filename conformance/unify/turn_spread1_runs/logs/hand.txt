@@ -1,0 +1,9 @@
+hand's view box 15, o = 0, strength 1/2, sizes X turned 0: r 8.9823e-1; light levels 2.077e-2 2.242e-2 2.278e-2 2.295e-2 2.323e-2; the largest rate 2.401e-2; converged 72 of 72
+hand's view box 15, o = 1, strength 1/2, sizes X turned 1: r 8.7659e-1; light levels 1.989e-2 2.233e-2 2.279e-2 2.293e-2 2.322e-2; the largest rate 2.367e-2; converged 72 of 72
+hand's view box 15, o = 2, strength 1/2, sizes X turned 2: r 8.6850e-1; light levels 1.947e-2 2.229e-2 2.274e-2 2.294e-2 2.321e-2; the largest rate 2.421e-2; converged 72 of 72
+hand's view box 21, o = 0, strength 1/2, sizes X turned 0: r 4.0440e-1; light levels 6.312e-3 1.508e-2 1.604e-2 1.630e-2 1.644e-2; the largest rate 1.703e-2; converged 108 of 108
+hand's view box 21, o = 1, strength 1/2, sizes X turned 1: r 4.7422e-1; light levels 7.265e-3 1.530e-2 1.604e-2 1.629e-2 1.643e-2; the largest rate 1.712e-2; converged 108 of 108
+hand's view box 21, o = 2, strength 1/2, sizes X turned 2: r 4.8236e-1; light levels 7.859e-3 1.532e-2 1.604e-2 1.630e-2 1.645e-2; the largest rate 1.719e-2; converged 108 of 108
+hand's view box 27, o = 0, strength 1/2, sizes X turned 0: r 4.0921e-1; light levels 4.865e-3 1.085e-2 1.220e-2 1.263e-2 1.285e-2; the largest rate 1.366e-2; converged 108 of 108
+hand's view box 27, o = 1, strength 1/2, sizes X turned 1: r 3.4399e-1; light levels 4.190e-3 1.102e-2 1.232e-2 1.267e-2 1.291e-2; the largest rate 1.424e-2; converged 108 of 108
+hand's view box 27, o = 2, strength 1/2, sizes X turned 2: r 4.8132e-1; light levels 5.845e-3 1.133e-2 1.215e-2 1.263e-2 1.282e-2; the largest rate 1.381e-2; converged 108 of 108

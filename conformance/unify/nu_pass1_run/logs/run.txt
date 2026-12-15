@@ -1,0 +1,66 @@
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+  L 12: 64 frames byte-equal (F(64) 9.898102598789e-1); plant differs
+  L 16: 64 frames byte-equal (F(64) 9.923203648655e-1); plant differs
+G-REPLAY GREEN; plant CONVICTED
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+  first_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  first_against: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  third_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 1.414e+0
+  third_against: |B(-k1) - B(k1)^T| = 1.110e-16 (bar 1.776e-14); without the transpose 1.414e+0
+  rest: |B(-k1) - B(k1)^T| = 3.925e-17 (bar 1.776e-14); without the transpose 3.925e-17
+G-CPT GREEN; plant CONVICTED
+  first_with: k (0.000000, 0.392699, 0.000000) returns at 16: true (deviation 7.772e-16, bar 1.430e-13); earlier at []; v1 1.000000000000 (table 1.000000000000); cos omega 0.923879532511
+  first_against: k (0.000000, 12.173672, 0.000000) returns at 16: true (deviation 1.527e-14, bar 1.705e-13); earlier at []; v1 -1.000000000000 (table -1.000000000000); cos omega 0.923879532511
+  third_with: k (0.785398, 0.785398, 0.000000) returns at 6: true (deviation 4.441e-16, bar 5.396e-14); earlier at []; v1 0.577350269190 (table 0.577350269190); cos omega 0.500000000000
+  third_against: k (0.785398, 11.780972, 0.000000) returns at 6: true (deviation 3.830e-15, bar 6.395e-14); earlier at []; v1 -0.577350269190 (table -0.577350269190); cos omega 0.500000000000
+  rest: k (1.570796, 0.392699, 1.570796) returns at 4: true (deviation 8.882e-16, bar 3.575e-14); earlier at []; v1 0.000000000000 (table 0.000000000000); cos omega 0.000000000000
+  plant (third with at m = 3): returns at 6: false
+G-MODE GREEN; plant CONVICTED
+  first_with: max |F - 1| at h = 0: 9.992e-16 (bar 7.276e-12)
+  first_against: max |F - 1| at h = 0: 9.959e-14 (bar 7.276e-12)
+  third_with: max |F - 1| at h = 0: 7.949e-14 (bar 7.276e-12)
+  third_against: max |F - 1| at h = 0: 7.039e-14 (bar 7.276e-12)
+  rest: max |F - 1| at h = 0: 2.274e-13 (bar 7.276e-12)
+  plant (h = 2/512): max |F - 1| 5.749e-2
+G-ZERO GREEN; plant CONVICTED
+  first_with: F(512) at h = 2/512: 0.960950101
+  first_against: F(512) at h = 2/512: 0.943062532
+  third_with: F(512) at h = 2/512: 0.942505148
+  third_against: F(512) at h = 2/512: 0.942502005
+  rest: F(512) at h = 2/512: 0.941301193
+  plant (start scaled by 2^(-1/2)): F(512) 0.235626287
+G-RANGE GREEN; plant CONVICTED
+  block (0.0000, 0.0000) L 32: 64 of 64 bit-equal; plant differs at 63
+  block (0.7854, 0.0000) L 32: 64 of 64 bit-equal; plant differs at 63
+  block (1.5708, 1.5708) L 32: 64 of 64 bit-equal; plant differs at 63
+G-REF (L = 32) GREEN; plant CONVICTED
+  first_with: returns at 16: true (deviation 7.772e-16, bar 1.430e-13); earlier []; v1 1.000000000000; window 512
+  first_against: returns at 16: true (deviation 1.527e-14, bar 1.705e-13); earlier []; v1 -1.000000000000; window 16
+  third_with: returns at 6: true (deviation 4.441e-16, bar 5.396e-14); earlier []; v1 0.577350269190; window 76
+  third_against: returns at 6: true (deviation 3.830e-15, bar 6.395e-14); earlier []; v1 -0.577350269190; window 21
+  rest: returns at 4: true (deviation 8.882e-16, bar 3.575e-14); earlier []; v1 0.000000000000; window 32
+  plant (third with at m* + 1): deviation at 6 5.957e-1
+G-MODE (L = 32) GREEN; plant CONVICTED
+  first_with: 512 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 4.299e+9
+  first_against: 16 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 1.373e+9
+  third_with: 76 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 8.040e+7
+  third_against: 21 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 7.511e+8
+  rest: 32 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.0000; plant (plane one cell on) 6.867e+8
+G-FREE GREEN; plant CONVICTED
+  first_against: window 16, maxima above a tenth of the peak: 1; peak 1.1055e-1 at t = 8; ends 6.289e-8, 5.212e-8
+  third_with: window 76, maxima above a tenth of the peak: 4; peak 4.8898e-2 at t = 38; ends 3.814e-8, 5.465e-3
+  third_against: window 21, maxima above a tenth of the peak: 1; peak 8.8872e-2 at t = 10; ends 3.814e-8, 1.097e-4
+  rest: window 32, maxima above a tenth of the peak: 1; peak 1.1055e-1 at t = 16; ends 6.289e-8, 3.115e-9
+  plant (third with over 133 frames): maxima above a tenth: 7
+G-ONE-PASS RED; plant CONVICTED
+STOP at onepass (rc 1)

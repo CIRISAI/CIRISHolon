@@ -1,0 +1,9 @@
+grace-sched: 225031-16830a queued: holon:c118 nu-pass2 free, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 225031-16830a running (cap 2.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-openlane/conformance/unify/nu_pass2_run/pass2.mjs free /home/emoore/CIRISHolon/.claude/wt-openlane/engine/kernel/openl/out
+  first_with: 144 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.000000; plant (plane one cell on) 4.352e+7; kernel sum w 15.952084658, D -
+  first_against: 32 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.000000; plant (plane one cell on) 1.381e+7; kernel sum w 0.250000056, D 0.250000000
+  third_with: 144 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.000000; plant (plane one cell on) 8.015e+5; kernel sum w 1.174641351, D 1.174641351
+  third_against: 144 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.000000; plant (plane one cell on) 7.510e+6; kernel sum w 0.325358649, D 0.325358649
+  rest: 144 frames, max |w_kernel - w_free| / (n^2 eps t) = 0.000000; plant (plane one cell on) 6.905e+6; kernel sum w 0.500000000, D 0.500000000
+G-FREE GREEN; plant CONVICTED
+grace-sched: 225031-16830a done: rc 0, 110 s, need 0.15 GB (memory.peak 0.15, estimate 1)

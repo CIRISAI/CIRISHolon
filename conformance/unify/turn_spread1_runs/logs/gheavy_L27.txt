@@ -1,0 +1,19 @@
+grace-sched: 093000-108ca0 queued: holon:c131 turn-spread1 form zero L27 34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 093000-108ca0 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs zero /home/emoore/CIRISHolon/.claude/data-tspread/L27 34 0.75 27 54 /home/emoo
+sixspin_box zero: Z34, L 27, 108 modes
+grace-sched: 093000-108ca0 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 093001-a42322 queued: holon:c131 turn-spread1 form zero L27 12, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 093001-a42322 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs zero /home/emoore/CIRISHolon/.claude/data-tspread/L27 12 0.5 27 54 /home/emoor
+sixspin_box zero: Z12, L 27, 108 modes
+grace-sched: 093001-a42322 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 093001-031126 queued: holon:c131 turn-spread1 form zero L27 14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 093001-031126 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs zero /home/emoore/CIRISHolon/.claude/data-tspread/L27 14 0.25 27 54 /home/emoo
+sixspin_box zero: Z14, L 27, 108 modes
+grace-sched: 093001-031126 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+G-HEAVY box 27, strength 3/4: F_b(1) = (1 - c w)^2 + t w^2 s^2 within 2.398e-14 at 108 of 108 modes (largest 7.772e-16); Gamma_b's spread 7.494e-16; w L / 3 1.000000000000 to 1.000000000000; 3 s^2 1.000000000000 to 1.000000000000; closed form 1.108625928e-1 against the median 1.108625928e-1
+P-HEAVY box 27, strength 3/4 (B_1's F(1) as b's): passes at 0 of 108 modes
+G-HEAVY box 27, strength 1/2: F_b(1) = (1 - c w)^2 + t w^2 s^2 within 2.398e-14 at 108 of 108 modes (largest 7.772e-16); Gamma_b's spread 8.327e-16; w L / 3 1.000000000000 to 1.000000000000; 3 s^2 1.000000000000 to 1.000000000000; closed form 6.397406924e-2 against the median 6.397406924e-2
+P-HEAVY box 27, strength 1/2 (B_1's F(1) as b's): passes at 0 of 108 modes
+G-HEAVY box 27, strength 1/4: F_b(1) = (1 - c w)^2 + t w^2 s^2 within 2.398e-14 at 108 of 108 modes (largest 1.110e-15); Gamma_b's spread 1.141e-15; w L / 3 1.000000000000 to 1.000000000000; 3 s^2 1.000000000000 to 1.000000000000; closed form 2.893637886e-2 against the median 2.893637886e-2
+P-HEAVY box 27, strength 1/4 (B_1's F(1) as b's): passes at 0 of 108 modes
+G-HEAVY box 27 GREEN; P-HEAVY CONVICTED

@@ -1,0 +1,8 @@
+diag G-BENCH point, y_t(M_t) NNLO 0.94018: M_h 124.061086; lambda_S1 pieces: tree 1.307237e-1 reg -7.702611e-4 heavy -1.305101e-5 chi1 -2.512553e-3 chi2 -0.000000e0 phi_t 0.000000e0 l2 0.000000e0; lambda_S3(Q) 6.371390e-2
+diag G-BENCH point, y_t(M_t) Eq. (57) 0.93690: M_h 123.588378; lambda_S1 pieces: tree 1.307238e-1 reg -7.702627e-4 heavy -1.305104e-5 chi1 -2.512558e-3 chi2 -0.000000e0 phi_t 0.000000e0 l2 0.000000e0; lambda_S3(Q) 6.371396e-2
+diag G-PLANCK input lambda 5e-6: shifts g1 +1.64e-11 g2 +9.54e-12 g3 +5.77e-12 y_t -2.24e-8 lambda +6.83e-6
+diag G-PLANCK input y_t 5e-6: shifts g1 -3.28e-9 g2 -1.65e-9 g3 -1.99e-9 y_t +4.35e-6 lambda -5.63e-6
+diag G-PLANCK input g2 5e-6: shifts g1 +4.41e-9 g2 +2.38e-6 g3 +3.55e-9 y_t -1.17e-6 lambda +1.25e-6
+diag G-PLANCK input gY 5e-6: shifts g1 +1.52e-5 g2 +2.05e-9 g3 +2.25e-9 y_t -1.04e-6 lambda +8.27e-7
+diag G-PLANCK input g3 5e-5: shifts g1 +8.40e-8 g2 +5.98e-8 g3 +3.56e-6 y_t -2.81e-5 lambda +2.20e-5
+diag G-PLANCK summed input rounding: g1 1.53e-5 g2 2.45e-6 g3 3.57e-6 y_t 3.47e-5 lambda 3.66e-5

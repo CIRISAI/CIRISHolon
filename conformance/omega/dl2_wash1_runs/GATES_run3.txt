@@ -1,0 +1,98 @@
+XD0 (a) the kept fragments: GREEN (32 fragments, 0 differ); plant XD-P0 (one byte of a scratch copy): convicts
+XD0 (b) the base rebuild: GREEN (base rebuild 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d; the fork 48932bc1e14660888a017bc59f02ea179a8e7119d14a06c6169b5e44650686fd); plant (none: a digest identity): convicts
+G-OFF cell2864 (K 2.864): tables equal source(K)'s and om_perp = 0 in every bit: true; A +1.2540024e-3 against the record +1.2540024e-3: true; kernel = referee: true
+G-OFF a1 (K 2.864): tables equal source(K)'s and om_perp = 0 in every bit: true; A +1.1526611e-3 against the record +1.1526611e-3: true; kernel = referee: true
+G-OFF a353 (K 2.864): tables equal source(K)'s and om_perp = 0 in every bit: true; A +2.7844839e-3 against the record +2.7844839e-3: true; kernel = referee: true
+G-OFF cell (K 2.8641865924810377): tables equal source(K)'s and om_perp = 0 in every bit: true; A +1.2540163e-3 (the read's A_off at the cell's K, amendment 1); kernel = referee: true
+G-OFF: GREEN; plant P-OFF-ON (the terms at 2^-30 c): convicts
+G-QUAD O2 LzB dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O2 LzB dWj: trapezoid 8.175807630e+0 against c(1/z_on - 1/Z1) 8.175802794e+0, relative 5.9141e-7 against 5.9141e-7; straddle 4.7579e-3
+G-QUAD O2 L1 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O2 L1 dWj: trapezoid 8.118867398e+0 against c(1/z_on - 1/Z1) 8.118862596e+0, relative 5.9141e-7 against 5.9141e-7; straddle 4.7270e-3
+G-QUAD O2 L3 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O2 L3 dWj: trapezoid 2.317897040e+0 against c(1/z_on - 1/Z1) 2.317895669e+0, relative 5.9141e-7 against 5.9141e-7; straddle 1.5742e-3
+G-QUAD O3 LzB dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O3 LzB dWj: trapezoid 2.575828480e+2 against c(1/z_on - 1/Z1) 2.575826956e+2, relative 5.9141e-7 against 5.9141e-7; straddle 1.4990e-1
+G-QUAD O3 L1 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O3 L1 dWj: trapezoid 3.054661781e+1 against c(1/z_on - 1/Z1) 3.054659974e+1, relative 5.9141e-7 against 5.9141e-7; straddle 2.6509e-2
+G-QUAD O3 L3 dW1: trapezoid 5.132768339e-1 against c(1/z_on - 1/Z1) 5.132765303e-1, relative 5.9141e-7 against 5.9141e-7; straddle 2.9870e-4
+G-QUAD O3 L3 dWj: switch-on 67.205 past Z1, the term lies in the tail
+G-QUAD: GREEN; plant P-DOUBLE: convicts
+G-ONSHELL j = 2: window 1.346591255e+1 + tail 1.123810010e-3 = 1.346703636e+1 against 3 pi K_j / 8 - below 1.346703373e+1 (K_j 11.431173275348428); |diff| 2.6341e-6 against 5.4859e-6
+G-ONSHELL j = 3: window 3.090428955e+1 + tail 4.468583453e+1 = 7.559012408e+1 against 3 pi K_j / 8 - below 7.559012900e+1 (K_j 64.1628942904904); |diff| 4.9175e-6 against 5.1791e-6
+G-ONSHELL: GREEN; plant P-ONSHELL (the factor m1/m_j dropped): convicts
+G-GEN S-R1 rung 32: dl_net 3f14ef964bb88000, lane W in the fork 3f14ef964bb88000, in 488faa8a 3f14ef964bb88000: true
+G-GEN G-PATH (b) rung 32: dl_net 3efeb6ba0a180000, lane W in the fork 3efeb6ba0a180000, in 488faa8a 3efeb6ba0a180000: true
+G-GEN exp(-0.0), exp(0.0): kernel 3ff0000000000000, 3ff0000000000000; referee kernel mode 3ff0000000000000, 3ff0000000000000; platform 3ff0000000000000, 3ff0000000000000: true
+G-GEN: GREEN (under the plant 0000000000000000 against 3efeb6ba0a180000); plant P-PROJ (om_perp = om_p): convicts
+G-PATH (a) (a code-path identity, read at the end states): GREEN (the read off: the nets of both cells are exactly zero at every rung (true), so they carry no Richardson value; G-PATH (a) reads their end states in bits and requires the A channel's to be equal); plant P-SWAP (the term on p): convicts
+G-FORM: GREEN ((i) 2.5394e-1, 8.4648e-2, 8.4648e-2 against 8.4648e-1 times the start; (ii) the tables' width 1.663335448e-1 on the grid's points in [3, 6] against 1.663334464e-1); plant P-PROJ-INV: convicts
+G-ZB: GREEN (Eq. (59)'s root 3.96108758574327 (host 3.96108758574327); Eq. (62) 2.8552); plant P-ZB59 (Eq. 62): convicts
+G-ERRATA: GREEN (77.79, 227.15, 79.46, 232.03); plant P-ZB (z_B = 3.96): convicts
+XD1 (G-K) on this table: GREEN (under the plant net bedc3747ccfc0000 against bedc3747ccf80000); plant XD-P1 (the fork's B line as 0.5 + (B - 0.5) exp(-om_perp)): convicts
+XD1 (G-K) its plant P-K: GREEN (under the plant 1 of 7 OUT words differ); plant P-K (the kernel's last OUT word replaced by its next f64 in the comparison): convicts
+XD-P2 (the referee in platform mode in place of kernel mode), a control deciding nothing: 0 of 7 OUT words differ from the kernel's on this table
+XD2 (G-PLAT) on this table: GREEN; plant XD-P3 (the general path without its perp factor): convicts
+XD2 (G-PLAT) its plant P-PLAT: GREEN (under the plant net bedc3886fb580000 against bedc3747ccf80000); plant P-PLAT (the platform referee reads om_perp from the next frame's entry): convicts
+G-TAIL0 rung 128: the net moves 0.0000e+0 against 4.1908e-8
+G-TAIL O2 LzB: |t_1/4 - t_1/2| 1.0263e-14, |t_1/8 - t_1/4| 1.6435e-14, contraction 0.62: true
+G-ODE O2 LzB k = -1: walk 1.970946e-5, equation 1.970945e-5, |diff| 1.0068e-11, tolerance 8.8890e-10, commutator's part 4.3150e-7 (485.4 tolerances); kernel = referee: true
+G-ODE O2 LzB k = 0: walk 3.757255e-5, equation 3.757256e-5, |diff| 7.9845e-12, tolerance 1.6672e-9, commutator's part 7.8924e-7 (473.4 tolerances); kernel = referee: true
+G-ODE O2 LzB k = 1: walk 6.854196e-5, equation 6.854194e-5, |diff| 2.0349e-11, tolerance 3.0715e-9, commutator's part 1.3246e-6 (431.2 tolerances); kernel = referee: true
+G-ODE O2 LzB k = 2: walk 1.157616e-4, equation 1.157616e-4, |diff| 1.9505e-12, tolerance 5.1446e-9, commutator's part 1.8906e-6 (367.5 tolerances); kernel = referee: true
+G-ODE O2 LzB k = 3: walk 1.738526e-4, equation 1.738526e-4, |diff| 3.5612e-12, tolerance 7.7001e-9, commutator's part 2.0333e-6 (264.1 tolerances); kernel = referee: true
+G-ODE O2 LzB k = 4: walk 2.278742e-4, equation 2.278742e-4, |diff| 2.5251e-12, tolerance 1.0058e-8, commutator's part 1.4460e-6 (143.8 tolerances); kernel = referee: true
+G-ODE O2 LzB: I = 2.9040e-1; window -1, 0, 1, 2, 3, 4; read at k = -1: true; P-ODE-SIGN convicts
+G-TAIL O2 L1: |t_1/4 - t_1/2| 1.0213e-14, |t_1/8 - t_1/4| 1.6454e-14, contraction 0.62: true
+G-ODE O2 L1 k = -1: walk 1.969927e-5, equation 1.969928e-5, |diff| 7.1233e-12, tolerance 8.6866e-10, commutator's part 4.3150e-7 (496.7 tolerances); kernel = referee: true
+G-ODE O2 L1 k = 0: walk 3.755318e-5, equation 3.755318e-5, |diff| 6.6265e-12, tolerance 1.6705e-9, commutator's part 7.8925e-7 (472.5 tolerances); kernel = referee: true
+G-ODE O2 L1 k = 1: walk 6.850662e-5, equation 6.850661e-5, |diff| 1.0792e-11, tolerance 3.0438e-9, commutator's part 1.3246e-6 (435.2 tolerances); kernel = referee: true
+G-ODE O2 L1 k = 2: walk 1.157021e-4, equation 1.157020e-4, |diff| 2.1520e-11, tolerance 5.1352e-9, commutator's part 1.8906e-6 (368.2 tolerances); kernel = referee: true
+G-ODE O2 L1 k = 3: walk 1.737634e-4, equation 1.737634e-4, |diff| 6.0666e-12, tolerance 7.6611e-9, commutator's part 2.0333e-6 (265.4 tolerances); kernel = referee: true
+G-ODE O2 L1 k = 4: walk 2.277578e-4, equation 2.277578e-4, |diff| 7.9288e-12, tolerance 9.9832e-9, commutator's part 1.4461e-6 (144.8 tolerances); kernel = referee: true
+G-ODE O2 L1: I = 2.9040e-1; window -1, 0, 1, 2, 3, 4; read at k = -1: true; P-ODE-SIGN convicts
+G-TAIL O2 L3: |t_1/4 - t_1/2| 3.5582e-15, |t_1/8 - t_1/4| 1.0160e-14, contraction 0.35: true
+G-ODE O2 L3 k = -1: walk 1.865513e-5, equation 1.865514e-5, |diff| 4.7557e-12, tolerance 5.8697e-10, commutator's part 4.3262e-7 (737.0 tolerances); kernel = referee: true
+G-ODE O2 L3 k = 0: walk 3.556356e-5, equation 3.556355e-5, |diff| 9.3997e-12, tolerance 1.1305e-9, commutator's part 7.9129e-7 (699.9 tolerances); kernel = referee: true
+G-ODE O2 L3 k = 1: walk 6.488006e-5, equation 6.488005e-5, |diff| 7.9881e-12, tolerance 2.0603e-9, commutator's part 1.3280e-6 (644.6 tolerances); kernel = referee: true
+G-ODE O2 L3 k = 2: walk 1.095870e-4, equation 1.095870e-4, |diff| 8.1097e-12, tolerance 3.4463e-9, commutator's part 1.8955e-6 (550.0 tolerances); kernel = referee: true
+G-ODE O2 L3 k = 3: walk 1.646072e-4, equation 1.646072e-4, |diff| 1.3524e-11, tolerance 5.1943e-9, commutator's part 2.0386e-6 (392.5 tolerances); kernel = referee: true
+G-ODE O2 L3 k = 4: walk 2.158137e-4, equation 2.158137e-4, |diff| 4.8517e-12, tolerance 6.7460e-9, commutator's part 1.4498e-6 (214.9 tolerances); kernel = referee: true
+G-ODE O2 L3: I = 2.9040e-1; window -1, 0, 1, 2, 3, 4; read at k = -1: true; P-ODE-SIGN convicts
+G-TAIL O3 LzB: |t_1/4 - t_1/2| 3.0833e-18, |t_1/8 - t_1/4| 3.0268e-18, contraction 1.02: true
+P-RK2 O3 LzB (a control deciding nothing, amendment 2): contraction 4.01; G-TAIL's condition under it holds (its step difference 7.9552e-12 lies below 8.3816e-8)
+P-TAIL-NM O3 LzB: |t_1/8 - t_1/4| 9.0690e-7 against G-TAIL0's bound 8.3816e-8, contraction 3.40e-12; G-TAIL's condition under it fails
+G-ODE O3 LzB k = -8: walk 9.451958e-6, equation 9.451978e-6, |diff| 1.9959e-11, tolerance 3.5688e-10, commutator's part 7.4618e-7 (2090.9 tolerances); kernel = referee: true
+G-ODE O3 LzB k = -7: walk 1.803289e-5, equation 1.803290e-5, |diff| 4.3098e-12, tolerance 7.2075e-10, commutator's part 1.3660e-6 (1895.3 tolerances); kernel = referee: true
+G-ODE O3 LzB k = -6: walk 3.294678e-5, equation 3.294677e-5, |diff| 1.6760e-11, tolerance 1.3436e-9, commutator's part 2.3027e-6 (1713.8 tolerances); kernel = referee: true
+G-ODE O3 LzB k = -5: walk 5.579039e-5, equation 5.579037e-5, |diff| 1.3617e-11, tolerance 2.2607e-9, commutator's part 3.3495e-6 (1481.7 tolerances); kernel = referee: true
+G-ODE O3 LzB k = -4: walk 8.403767e-5, equation 8.403768e-5, |diff| 1.3235e-11, tolerance 3.3755e-9, commutator's part 3.8802e-6 (1149.5 tolerances); kernel = referee: true
+G-ODE O3 LzB k = -3: walk 1.098893e-4, equation 1.098893e-4, |diff| 4.3101e-12, tolerance 4.4240e-9, commutator's part 3.5204e-6 (795.7 tolerances); kernel = referee: true
+G-ODE O3 LzB k = 0: walk 1.438807e-4, equation 1.438808e-4, |diff| 1.5224e-11, tolerance 5.7603e-9, commutator's part 2.1709e-6 (376.9 tolerances); kernel = referee: true
+G-ODE O3 LzB: I = 4.3120e+1; window -8, -7, -6, -5, -4, -3, 0; read at k = -8: true; P-ODE-SIGN convicts
+G-TAIL O3 L1: |t_1/4 - t_1/2| 2.4843e-17, |t_1/8 - t_1/4| 3.5525e-18, contraction 6.99: true
+G-ODE O3 L1 k = -8: walk 3.390711e-6, equation 3.390690e-6, |diff| 2.0519e-11, tolerance 1.9683e-9, commutator's part 7.7916e-7 (395.9 tolerances); kernel = referee: true
+G-ODE O3 L1 k = -7: walk 6.470318e-6, equation 6.470328e-6, |diff| 1.0890e-11, tolerance 3.7998e-9, commutator's part 1.4264e-6 (375.4 tolerances); kernel = referee: true
+G-ODE O3 L1 k = -6: walk 1.182661e-5, equation 1.182659e-5, |diff| 1.2908e-11, tolerance 6.9096e-9, commutator's part 2.4045e-6 (348.0 tolerances); kernel = referee: true
+G-ODE O3 L1 k = -5: walk 2.004274e-5, equation 2.004277e-5, |diff| 2.1765e-11, tolerance 1.1742e-8, commutator's part 3.4975e-6 (297.9 tolerances); kernel = referee: true
+G-ODE O3 L1 k = -4: walk 3.023335e-5, equation 3.023335e-5, |diff| 3.9226e-13, tolerance 1.7640e-8, commutator's part 4.0517e-6 (229.7 tolerances); kernel = referee: true
+G-ODE O3 L1 k = -3: walk 3.961570e-5, equation 3.961570e-5, |diff| 1.7792e-12, tolerance 2.3046e-8, commutator's part 3.6759e-6 (159.5 tolerances); kernel = referee: true
+G-ODE O3 L1 k = 0: walk 5.215995e-5, equation 5.215994e-5, |diff| 7.7489e-12, tolerance 3.0068e-8, commutator's part 2.2668e-6 (75.4 tolerances); kernel = referee: true
+G-ODE O3 L1: I = 4.3120e+1; window -8, -7, -6, -5, -4, -3, 0; read at k = -8: true; P-ODE-SIGN convicts
+G-TAIL O3 L3: |t_1/4 - t_1/2| 4.0910e-12, |t_1/8 - t_1/4| 6.8193e-13, contraction 6.00: true
+G-ODE O3 L3 k = -8: walk 3.356498e-6, equation 3.356556e-6, |diff| 5.7740e-11, tolerance 2.0410e-9, commutator's part 7.0685e-7 (346.3 tolerances); kernel = referee: true
+G-ODE O3 L3 k = -7: walk 6.408159e-6, equation 6.408262e-6, |diff| 1.0343e-10, tolerance 3.8907e-9, commutator's part 1.2987e-6 (333.8 tolerances); kernel = referee: true
+G-ODE O3 L3 k = -6: walk 1.172269e-5, equation 1.172286e-5, |diff| 1.7386e-10, tolerance 7.1269e-9, commutator's part 2.2038e-6 (309.2 tolerances); kernel = referee: true
+G-ODE O3 L3 k = -5: walk 1.989122e-5, equation 1.989144e-5, |diff| 2.2064e-10, tolerance 1.2061e-8, commutator's part 3.2430e-6 (268.9 tolerances); kernel = referee: true
+G-ODE O3 L3 k = -4: walk 3.004463e-5, equation 3.004485e-5, |diff| 2.2272e-10, tolerance 1.8183e-8, commutator's part 3.8206e-6 (210.1 tolerances); kernel = referee: true
+G-ODE O3 L3 k = -3: walk 3.939742e-5, equation 3.939756e-5, |diff| 1.3904e-10, tolerance 2.3723e-8, commutator's part 3.5251e-6 (148.6 tolerances); kernel = referee: true
+G-ODE O3 L3 k = 0: walk 5.188489e-5, equation 5.188492e-5, |diff| 2.4479e-11, tolerance 3.0956e-8, commutator's part 2.2425e-6 (72.4 tolerances); kernel = referee: true
+G-ODE O3 L3: I = 4.1165e+1; window -8, -7, -6, -5, -4, -3, 0; read at k = -8: true; P-ODE-SIGN convicts
+G-TAIL: GREEN; plant P-TAIL-NM (the 1/8 tail's D without n_M; amendment 2): convicts
+G-TAIL0: GREEN; plant P-TAIL0 (the washout left on): convicts
+G-ODE: GREEN; plant P-ODE-SIGN: convicts
+G-K (XD1) on every cell walked here: GREEN (53 cells); plant XD-P1 and P-K above: convicts
+G-PLAT (XD2) on every cell checked here: GREEN; plant XD-P3 and P-PLAT above: convicts
+G-ARITH: GREEN (tail host -7.081904791e-7, -7.089861792e-7, -7.092078951e-7; referee -7.081904791e-7, -7.089861792e-7, -7.092078951e-7); plant P-ARITH (omega_f's last bit): convicts
+G-REC: GREEN (23 strings, 0 not found; K m_j / m1 = 11.4304, 64.1587 against 11.43, 64.2); plant P-REC (2.24 read as 2.25): convicts
+DL2 GATES GREEN

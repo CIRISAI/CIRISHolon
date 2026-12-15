@@ -1,0 +1,153 @@
+grace-sched: 194900-eaff67 queued: holon:light-families closed form, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 194900-eaff67 running (cap 2.0 GB, KSM merge on): nice -n 19 bash /tmp/claude-1000/s/315028387226/scratchpad/lfc.sh
+lf_closed L 15 turn [0.0000213623046875,0.0000213623046875,0.0000213623046875] file L15/T0s0x34.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.03451e+0, 9.98669e-1 to 1.18412e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.68276e-1 9.65305e-1 9.67452e-1 9.65920e-1 9.66641e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.24105e-1 (8.23614e-1 to 8.24325e-1); the form median 8.22660e-1
+  closed form's lowest over highest light level: median 7.85169e-1
+lf_closed L 15 turn [0.0000213623046875,0.0000213623046875,0.0000213623046875] file L15/T0s0x12.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01510e+0, 1.00701e+0 to 1.05381e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.86991e-1 9.83313e-1 9.86034e-1 9.84201e-1 9.85106e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.24105e-1 (8.23614e-1 to 8.24325e-1); the form median 8.22705e-1
+  closed form's lowest over highest light level: median 7.85169e-1
+lf_closed L 15 turn [0.0000213623046875,0.0000213623046875,0.0000213623046875] file L15/T0s0x14.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.00267e+0, 1.00091e+0 to 1.00907e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.99311e-1 9.95687e-1 9.98181e-1 9.96378e-1 9.97207e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.24105e-1 (8.23614e-1 to 8.24325e-1); the form median 8.22564e-1
+  closed form's lowest over highest light level: median 7.85169e-1
+lf_closed L 15 turn [0.000042724609375,0.000042724609375,0.000042724609375] file L15/T1s0x34.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.03448e+0, 9.97816e-1 to 1.18359e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.69954e-1 9.64109e-1 9.68291e-1 9.65321e-1 9.66662e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23739e-1 (8.22755e-1 to 8.24181e-1); the form median 8.20840e-1
+  closed form's lowest over highest light level: median 7.84821e-1
+lf_closed L 15 turn [0.000042724609375,0.000042724609375,0.000042724609375] file L15/T1s0x12.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01492e+0, 1.00679e+0 to 1.05364e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.89100e-1 9.81721e-1 9.87110e-1 9.83432e-1 9.85226e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23739e-1 (8.22755e-1 to 8.24181e-1); the form median 8.20880e-1
+  closed form's lowest over highest light level: median 7.84821e-1
+lf_closed L 15 turn [0.000042724609375,0.000042724609375,0.000042724609375] file L15/T1s0x14.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.00140e+0, 9.99650e-1 to 1.00784e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.00249e+0 9.95914e-1 1.00016e+0 9.96516e-1 9.98057e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23739e-1 (8.22755e-1 to 8.24181e-1); the form median 8.20277e-1
+  closed form's lowest over highest light level: median 7.84821e-1
+lf_closed L 15 turn [0.00008544921875,0.00008544921875,0.00008544921875] file L15/T2s0x34.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.03428e+0, 9.95892e-1 to 1.18235e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.73480e-1 9.61885e-1 9.70093e-1 9.64232e-1 9.66813e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23007e-1 (8.21026e-1 to 8.23891e-1); the form median 8.17165e-1
+  closed form's lowest over highest light level: median 7.84122e-1
+lf_closed L 15 turn [0.00008544921875,0.00008544921875,0.00008544921875] file L15/T2s0x12.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01410e+0, 1.00592e+0 to 1.05286e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.93991e-1 9.79637e-1 9.89681e-1 9.82261e-1 9.85790e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23007e-1 (8.21026e-1 to 8.23891e-1); the form median 8.17043e-1
+  closed form's lowest over highest light level: median 7.84122e-1
+lf_closed L 15 turn [0.00008544921875,0.00008544921875,0.00008544921875] file L15/T2s0x14.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.96321e-1, 9.94587e-1 to 1.00283e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.01258e+0 9.99934e-1 1.00597e+0 9.99251e-1 1.00150e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.23007e-1 (8.21026e-1 to 8.23891e-1); the form median 8.14528e-1
+  closed form's lowest over highest light level: median 7.84122e-1
+lf_closed L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] file L21/T0s0x34.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01030e+0, 9.50314e-1 to 1.12914e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.91153e-1 9.88470e-1 9.90471e-1 9.89135e-1 9.89800e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.24135e-1 (8.23869e-1 to 8.24412e-1); the form median 8.23241e-1
+  closed form's lowest over highest light level: median 7.85199e-1
+lf_closed L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] file L21/T0s0x12.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01493e+0, 9.92300e-1 to 1.05185e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.85123e-1 9.85505e-1 9.85181e-1 9.85369e-1 9.85262e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.24135e-1 (8.23869e-1 to 8.24412e-1); the form median 8.23250e-1
+  closed form's lowest over highest light level: median 7.85199e-1
+lf_closed L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] file L21/T0s0x14.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.00224e+0, 9.98339e-1 to 1.01123e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.97733e-1 9.97698e-1 9.97603e-1 9.97739e-1 9.97628e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.24135e-1 (8.23869e-1 to 8.24412e-1); the form median 8.23101e-1
+  closed form's lowest over highest light level: median 7.85199e-1
+lf_closed L 21 turn [0.000030517578125,0.000030517578125,0.000030517578125] file L21/T1s0x34.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01024e+0, 9.50798e-1 to 1.12921e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.92578e-1 9.87211e-1 9.91196e-1 9.88524e-1 9.89849e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23800e-1 (8.23268e-1 to 8.24354e-1); the form median 8.21998e-1
+  closed form's lowest over highest light level: median 7.84879e-1
+lf_closed L 21 turn [0.000030517578125,0.000030517578125,0.000030517578125] file L21/T1s0x12.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01471e+0, 9.92057e-1 to 1.05213e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.85230e-1 9.85994e-1 9.85269e-1 9.85645e-1 9.85407e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23800e-1 (8.23268e-1 to 8.24354e-1); the form median 8.21966e-1
+  closed form's lowest over highest light level: median 7.84879e-1
+lf_closed L 21 turn [0.000030517578125,0.000030517578125,0.000030517578125] file L21/T1s0x14.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.00098e+0, 9.97073e-1 to 1.01001e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.99288e-1 9.98287e-1 9.98567e-1 9.98532e-1 9.98465e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23800e-1 (8.23268e-1 to 8.24354e-1); the form median 8.21348e-1
+  closed form's lowest over highest light level: median 7.84879e-1
+lf_closed L 21 turn [0.00006103515625,0.00006103515625,0.00006103515625] file L21/T2s0x34.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.00999e+0, 9.51596e-1 to 1.12923e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.95593e-1 9.84819e-1 9.92760e-1 9.87411e-1 9.90041e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23128e-1 (8.22059e-1 to 8.24239e-1); the form median 8.19470e-1
+  closed form's lowest over highest light level: median 7.84238e-1
+lf_closed L 21 turn [0.00006103515625,0.00006103515625,0.00006103515625] file L21/T2s0x12.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.01383e+0, 9.91125e-1 to 1.05221e+0
+  closed form's level k over the form's level k (both ascending), medians: 9.86042e-1 9.87435e-1 9.85809e-1 9.86559e-1 9.85983e-1
+  r = rate_1 / median(rate_2..5): closed form median 8.23128e-1 (8.22059e-1 to 8.24239e-1); the form median 8.19205e-1
+  closed form's lowest over highest light level: median 7.84238e-1
+lf_closed L 21 turn [0.00006103515625,0.00006103515625,0.00006103515625] file L21/T2s0x14.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.95909e-1, 9.91983e-1 to 1.00502e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.00602e+0 1.00427e+0 1.00268e+0 1.00165e+0 1.00184e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.23128e-1 (8.22059e-1 to 8.24239e-1); the form median 8.16663e-1
+  closed form's lowest over highest light level: median 7.84238e-1
+lf_closed L 27 turn [0.000011867947048611111,0.000011867947048611111,0.000011867947048611111] file L27/T0s0x34.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.46531e-1, 4.31245e-1 to 1.32253e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.05894e+0 1.05446e+0 1.05781e+0 1.05558e+0 1.05669e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.24254e-1 (8.23987e-1 to 8.24466e-1); the form median 8.22384e-1
+  closed form's lowest over highest light level: median 7.85312e-1
+lf_closed L 27 turn [0.000011867947048611111,0.000011867947048611111,0.000011867947048611111] file L27/T0s0x12.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.89657e-1, 7.96135e-1 to 1.07864e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.01277e+0 1.00819e+0 1.01159e+0 1.00930e+0 1.01043e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.24254e-1 (8.23987e-1 to 8.24466e-1); the form median 8.22288e-1
+  closed form's lowest over highest light level: median 7.85312e-1
+lf_closed L 27 turn [0.000011867947048611111,0.000011867947048611111,0.000011867947048611111] file L27/T0s0x14.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.98761e-1, 9.65315e-1 to 1.01291e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.00391e+0 9.98637e-1 1.00255e+0 9.99802e-1 1.00111e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.24254e-1 (8.23987e-1 to 8.24466e-1); the form median 8.22118e-1
+  closed form's lowest over highest light level: median 7.85312e-1
+lf_closed L 27 turn [0.000023735894097222223,0.000023735894097222223,0.000023735894097222223] file L27/T1s0x34.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.46173e-1, 4.31245e-1 to 1.32391e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.06159e+0 1.05264e+0 1.05932e+0 1.05486e+0 1.05708e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.24038e-1 (8.23503e-1 to 8.24462e-1); the form median 8.20294e-1
+  closed form's lowest over highest light level: median 7.85106e-1
+lf_closed L 27 turn [0.000023735894097222223,0.000023735894097222223,0.000023735894097222223] file L27/T1s0x12.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.89372e-1, 7.95929e-1 to 1.07847e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.01538e+0 1.00627e+0 1.01300e+0 1.00843e+0 1.01067e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.24038e-1 (8.23503e-1 to 8.24462e-1); the form median 8.20056e-1
+  closed form's lowest over highest light level: median 7.85106e-1
+lf_closed L 27 turn [0.000023735894097222223,0.000023735894097222223,0.000023735894097222223] file L27/T1s0x14.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.97488e-1, 9.63987e-1 to 1.01166e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.00797e+0 9.98650e-1 1.00478e+0 9.99503e-1 1.00199e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.24038e-1 (8.23503e-1 to 8.24462e-1); the form median 8.19396e-1
+  closed form's lowest over highest light level: median 7.85106e-1
+lf_closed L 27 turn [0.000047471788194444445,0.000047471788194444445,0.000047471788194444445] file L27/T2s0x34.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.45372e-1, 4.31030e-1 to 1.32642e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.06704e+0 1.04915e+0 1.06243e+0 1.05352e+0 1.05794e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.23606e-1 (8.22533e-1 to 8.24454e-1); the form median 8.16098e-1
+  closed form's lowest over highest light level: median 7.84694e-1
+lf_closed L 27 turn [0.000047471788194444445,0.000047471788194444445,0.000047471788194444445] file L27/T2s0x12.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.88336e-1, 7.94919e-1 to 1.07770e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.02135e+0 1.00233e+0 1.01616e+0 1.00708e+0 1.01150e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.23606e-1 (8.22533e-1 to 8.24454e-1); the form median 8.15435e-1
+  closed form's lowest over highest light level: median 7.84694e-1
+lf_closed L 27 turn [0.000047471788194444445,0.000047471788194444445,0.000047471788194444445] file L27/T2s0x14.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 9.92373e-1, 9.58617e-1 to 1.00665e+0
+  closed form's level k over the form's level k (both ascending), medians: 1.01990e+0 1.00171e+0 1.01159e+0 1.00208e+0 1.00554e+0
+  r = rate_1 / median(rate_2..5): closed form median 8.23606e-1 (8.22533e-1 to 8.24454e-1); the form median 8.12798e-1
+  closed form's lowest over highest light level: median 7.84694e-1
+lf_closed L 15 turn [0.021411882388725895,0.020993026489482414,0.021704879734873256] file L15/H0.flev: 72 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 2.40576e-3, 7.17808e-4 to 1.73459e-2
+  closed form's level k over the form's level k (both ascending), medians: 3.66906e+1 1.99669e+2 4.45713e+2 5.82500e+2 6.52436e+2
+  r = rate_1 / median(rate_2..5): closed form median 8.61028e-2 (2.89577e-5 to 5.54288e-1); the form median 8.98229e-1
+  closed form's lowest over highest light level: median 5.26297e-2
+lf_closed L 21 turn [0.021411882388725895,0.020993026489482414,0.021704879734873256] file L21/H0.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 1.44156e-3, -5.81063e-4 to 1.08791e-2
+  closed form's level k over the form's level k (both ascending), medians: 2.75861e+1 2.46483e+2 5.48763e+2 9.19160e+2 1.09248e+3
+  r = rate_1 / median(rate_2..5): closed form median 4.34509e-2 (1.22156e-7 to 6.96181e-1); the form median 4.04396e-1
+  closed form's lowest over highest light level: median 3.20257e-2
+lf_closed L 27 turn [0.021411882388725895,0.020993026489482414,0.021704879734873256] file L27/H0.flev: 108 modes
+  (sum of the form's light rates) x Gamma_h / (4 Var theta): median 7.17663e-4, -5.98513e-4 to 5.31320e-3
+  closed form's level k over the form's level k (both ascending), medians: 1.39890e+1 3.88163e+2 1.16786e+3 1.70134e+3 1.91969e+3
+  r = rate_1 / median(rate_2..5): closed form median 6.68049e-2 (1.27021e-5 to 5.17803e-1); the form median 4.09210e-1
+  closed form's lowest over highest light level: median 3.50384e-2
+grace-sched: 194900-eaff67 done: rc 0, 3 s, need 0.01 GB (memory.peak 0.02, estimate 0.5)

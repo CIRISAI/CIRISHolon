@@ -1,0 +1,16 @@
+grace-sched: 105032-74e91e queued: holon:c131 turn-one1 form zero L15 34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 105032-74e91e running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../six_spin/sixspin_one.mjs zero /home/emoore/CIRISHolon/.claude/data-tone/L15 34 0.75 15 54 /home/emoore/CIRI
+sixspin_box zero: Z34, L 15, 72 modes
+grace-sched: 105032-74e91e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 105033-da268b queued: holon:c131 turn-one1 form zero L15 12, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 105033-da268b running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../six_spin/sixspin_one.mjs zero /home/emoore/CIRISHolon/.claude/data-tone/L15 12 0.5 15 54 /home/emoore/CIRIS
+sixspin_box zero: Z12, L 15, 72 modes
+grace-sched: 105033-da268b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 105033-1c4796 queued: holon:c131 turn-one1 form zero L15 14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 105033-1c4796 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../six_spin/sixspin_one.mjs zero /home/emoore/CIRISHolon/.claude/data-tone/L15 14 0.25 15 54 /home/emoore/CIRI
+sixspin_box zero: Z14, L 15, 72 modes
+grace-sched: 105033-1c4796 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+G-HEAVY box 15, strength 3/4: within 1.332e-14 at 72 of 72 modes (largest 7.772e-16); Gamma_b's spread 1.610e-15; closed form 1.984509387e-1, median 1.984509387e-1; P-HEAVY passes at 0
+G-HEAVY box 15, strength 1/2: within 1.332e-14 at 72 of 72 modes (largest 7.772e-16); Gamma_b's spread 1.735e-15; closed form 1.132349527e-1, median 1.132349527e-1; P-HEAVY passes at 0
+G-HEAVY box 15, strength 1/4: within 1.332e-14 at 72 of 72 modes (largest 9.992e-16); Gamma_b's spread 1.749e-15; closed form 5.080766228e-2, median 5.080766228e-2; P-HEAVY passes at 0
+G-HEAVY box 15 GREEN; P-HEAVY CONVICTED

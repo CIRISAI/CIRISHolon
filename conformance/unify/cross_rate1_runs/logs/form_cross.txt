@@ -1,0 +1,14 @@
+grace-sched: 224156-5e270c queued: holon:c131 cross-rate1 form crossings, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 224156-5e270c running (cap 2.5 GB, KSM merge on): nice -n 19 node tools/cross_form.mjs cross logs/turns.txt /home/emoore/CIRISHolon/.claude/data-xrate/form
+cross box 21 j 0 eps 9.765625000e-4 margin 4.2588e-4: X1 bracketed 90 of 108 (lost names 0), median Gamma_x 4.055719e-2; X2 bracketed 72 of 108 (lost names 0), median Gamma_x 2.685729e-2
+cross box 21 j 1 eps 1.953125000e-3 margin 1.7039e-3: X1 bracketed 72 of 108 (lost names 0), median Gamma_x 7.603777e-2; X2 bracketed 90 of 108 (lost names 0), median Gamma_x 3.970698e-2
+cross box 21 j 2 eps 3.906250000e-3 margin 6.8222e-3: X1 bracketed 72 of 108 (lost names 0), median Gamma_x 1.219626e-1; X2 bracketed 72 of 108 (lost names 0), median Gamma_x 7.430348e-2
+cross box 15 j 0 eps 5.986401255e-4 margin 3.3941e-5: X1 bracketed 54 of 72 (lost names 0), median Gamma_x 4.433065e-2; X2 bracketed 18 of 72 (lost names 9), median Gamma_x 2.831236e-2
+cross box 15 j 1 eps 1.196738754e-3 margin 1.3563e-4: X1 bracketed 72 of 72 (lost names 0), median Gamma_x 7.805891e-2; X2 bracketed 45 of 72 (lost names 9), median Gamma_x 4.346305e-2
+cross box 15 j 2 eps 2.389136025e-3 margin 5.4033e-4: X1 bracketed 72 of 72 (lost names 0), median Gamma_x 1.491134e-1; X2 bracketed 63 of 72 (lost names 9), median Gamma_x 8.280845e-2
+cross box 27 j 0 eps 6.980998830e-4 margin 9.6515e-5: X1 bracketed 72 of 108 (lost names 0), median Gamma_x 5.713765e-2; X2 bracketed 45 of 108 (lost names 18), median Gamma_x 2.859699e-2
+cross box 27 j 1 eps 1.395645313e-3 margin 3.8575e-4: X1 bracketed 36 of 108 (lost names 0), median Gamma_x 7.527971e-2; X2 bracketed 63 of 108 (lost names 9), median Gamma_x 5.714230e-2
+cross box 27 j 2 eps 2.786840497e-3 margin 1.5379e-3: X1 bracketed 36 of 108 (lost names 0), median Gamma_x 5.289287e-2; X2 bracketed 36 of 108 (lost names 0), median Gamma_x 7.388252e-2
+DONE cross
+grace-sched: 224156-5e270c done: rc 0, 5613 s, need 0.14 GB (memory.peak 0.15, estimate 1)
+EXIT 0

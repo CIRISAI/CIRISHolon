@@ -33,3 +33,16 @@ The statement it rests on, as before: the act's chance at `M*`, at one loop, is 
 species light at `M*` (the origin's cone: words, partners, carrier, gauginos). The 35 slow nodes are not among them.
 
 Lean: `SlowNodes.lean`, zero errors.
+
+## 2. The window's edges as DR-bar starts (fixed before the number)
+
+From the runs held (HALF-1's common-scale root; `matching_carrier_runs/SCHEMES.txt`; HALF-1's look-elsewhere table),
+`1/alpha_U(M*)` against `ln m_E`, linear between neighbouring runs:
+
+- **lower edge `832.79` GeV: start `25.1559`**, between `8 pi` (`796.62` GeV) and `101/4` (`997.9`), and the same to
+  `1e-5` between `8 pi` and `25.2654` (`1027.88`);
+- **upper edge `2764.39` GeV: start `25.7797`**, the slope `0.51992` per e-fold from `25.2654` (`1027.88`) and
+  `25.3449` (`1197.88`), carried `0.836` e-fold past the highest run.
+
+A start below `25.1559` puts the common-scale partners below the window; between the two, inside it; above `25.7797`,
+above it.

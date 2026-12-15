@@ -77,6 +77,20 @@ fn put(o: &mut Out, name: &str, g: bool, s: String) {
 
 fn gates(plant: &str) -> Out {
     let mut o = Out { green: true, lines: vec![] };
+    // a plant runs its own gate only
+    let only = match plant {
+        "" => "",
+        "P-FE2" | "P-I0" | "P-SH" => "G-FE",
+        "P-PHI41" => "G-PHI",
+        "P-LPM" => "G-LPM",
+        "P-JP1" => "G-JP1",
+        "P-MONO" | "P-MT" => "G-MONO",
+        "P-CLOSE" => "G-END",
+        _ => "",
+    };
+    let run = |g: &str| only.is_empty() || only == g;
+    if run("G-FE") {
+    let _ = counters_take();
     // G-FE
     let flt = FeFault { half: plant == "P-FE2", no_i0: plant == "P-I0", no_sh: plant == "P-SH" };
     let mut ok = true;
@@ -88,15 +102,28 @@ fn gates(plant: &str) -> Out {
         ok &= r.abs() <= 5e-3;
         s += &format!("G = {g}: fe_full {v:.6e} fit {f:.6e} rel {r:+.4e} (58: {:.6e}); ", fe58(g));
     }
-    put(&mut o, "G-FE", ok, format!("{s}tolerance 5e-3"));
+    let (pn, bh, z, _) = counters_take();
+    put(&mut o, "G-FE", ok, format!("{s}tolerance 5e-3 [panels {pn}, budget hits {bh}, zeroed {z}]"));
+    }
+    if run("G-PHI") {
     // G-PHI
     let cb = gamma_phi(1.0, 0.0, false);
     let cf = gamma_phi(0.0, if plant == "P-PHI41" { 1.0 } else { 3.0 }, false);
     let okp = (cb - 7.71e-4).abs() <= 0.005e-4 && (cf - 1.32e-3).abs() <= 0.005e-3;
-    put(&mut o, "G-PHI", okp, format!("per unit a_B {cb:.6e} against 7.71e-4; per unit h_t^2 {cf:.6e} against 1.32e-3; each +- half a unit of the third figure"));
-    // G-LPM
+    let (pn, bh, z, _) = counters_take();
+    put(&mut o, "G-PHI", okp, format!("per unit a_B {cb:.6e} against 7.71e-4; per unit h_t^2 {cf:.6e} against 1.32e-3; each +- half a unit of the third figure [panels {pn}, budget hits {bh}, zeroed {z}]"));
+    }
+    if run("G-LPM") {
+    // G-LPM, with the start's self-check at b |sqrt Q| <= 40 printed beside (amendment 1)
     let (gn, _) = gamma_n_phi(&coll_sm_table1(if plant == "P-LPM" { 1.0 } else { 2.0 }));
-    put(&mut o, "G-LPM", (5.02e-4..=5.22e-4).contains(&gn), format!("Gamma_N/(h^2 T^4) = {gn:.6e} against [5.02e-4, 5.22e-4]"));
+    let (_, _, _, ceil) = counters_take();
+    *START_BOUND.lock().unwrap() = 40.0;
+    let (gn40, _) = gamma_n_phi(&coll_sm_table1(2.0));
+    *START_BOUND.lock().unwrap() = 20.0;
+    let _ = counters_take();
+    put(&mut o, "G-LPM", (5.02e-4..=5.22e-4).contains(&gn), format!("Gamma_N/(h^2 T^4) = {gn:.6e} against [5.02e-4, 5.22e-4] [starts at the ceiling {ceil}; beside, the start at b|sqrt Q| <= 40: {gn40:.6e}, difference {:.2e} relative]", (gn40 - gn) / gn));
+    }
+    if run("G-JP1") {
     // G-JP1
     let ts = jp1::t_star(N_PRIME);
     let (w, whc) = (jp1::w_m(M_U / ts, NS), jp1::w_n(8.13e15 / ts, NS));
@@ -110,6 +137,8 @@ fn gates(plant: &str) -> Out {
         }
         Err(e) => put(&mut o, "G-JP1", false, format!("no root ({e})")),
     }
+    }
+    if run("G-MONO") {
     // G-MONO, G-MT
     let mut ys = vec![];
     let mut mts = vec![];
@@ -139,6 +168,8 @@ fn gates(plant: &str) -> Out {
     let rises = |v: &Vec<f64>| v.len() == 35 && (1..v.len()).all(|i| (v[i] - v[i - 1]) / v[i - 1].abs() > 1e-9);
     put(&mut o, "G-MONO", err.is_none() && rises(&ys), format!("y_u {:.6} to {:.6}, {} points, floor 1e-9", ys[0], ys[ys.len() - 1], ys.len()));
     put(&mut o, "G-MT", err.is_none() && rises(&mts), format!("m_t {:.3} to {:.3}, {} points, floor 1e-9", mts[0], mts[mts.len() - 1], mts.len()));
+    }
+    if run("G-END") {
     // G-END
     let (g1, g2) = jp1::unified(INV_U);
     let x_c = M_C / (F_HALF * jp1::gamma0(g1, g2, Y_H * Y_H) / C_REC);
@@ -154,11 +185,12 @@ fn gates(plant: &str) -> Out {
         }
         Err(e) => put(&mut o, "G-END", false, format!("no root ({e})")),
     }
+    }
     o
 }
 
 /// G-CM, separate because it evaluates `Gamma_3` thirty times.
-fn gate_cm(j: &Join, plant: &str) -> (bool, String) {
+fn cm_values(j: &Join) -> Vec<f64> {
     let r = Rules::frozen();
     let mut v = vec![];
     for i in 0..30 {
@@ -166,6 +198,12 @@ fn gate_cm(j: &Join, plant: &str) -> (bool, String) {
         let m = F_HALF * rate(j, y, 3, &r).total / C_REC;
         v.push(m * y * y);
     }
+    v
+}
+fn gate_cm(j: &Join, plant: &str) -> (bool, String) {
+    gate_cm_from(cm_values(j), plant)
+}
+fn gate_cm_from(mut v: Vec<f64>, plant: &str) -> (bool, String) {
     if plant == "P-CM" {
         let l = v.len() - 1;
         v[l] = -v[l];
@@ -261,6 +299,8 @@ fn read() {
     println!("  m:         {:?}: {}", mid.side, mid.detail);
     println!("  (1 + e) m: {:?}: {}", hi.side, hi.detail);
     let br = branch(lo.side, mid.side, hi.side);
+    let (pn, bh, z, ce) = counters_take();
+    println!("  self-report over the three multipliers: panels {pn}, budget hits {bh}, zeroed {z}, LPM starts at the ceiling {ce}");
     // beside: the pieces at y_J
     let f0 = jp1::gamma0(g1, g2, Y_H * Y_H);
     if let Some(y) = yj {
@@ -311,8 +351,11 @@ fn main() {
         Some("gates") => {
             let o = gates("");
             let j = join_setup();
-            let (cm, s) = gate_cm(&j, "");
+            let v = cm_values(&j);
+            let (cm, s) = gate_cm_from(v.clone(), "");
             println!("G-CM: {s}: {}", if cm { "GREEN" } else { "RED" });
+            let (pc, sp) = gate_cm_from(v, "P-CM");
+            println!("P-CM on G-CM: {} -- {sp}", if !pc { "convicts" } else { "MISSED" });
             println!("GATES {}", if o.green && cm { "GREEN" } else { "RED" });
         }
         Some("plants") => {
@@ -324,11 +367,7 @@ fn main() {
                 all &= conv;
                 println!("{p} on {gate}: {}", if conv { "convicts" } else { "MISSED" });
             }
-            let j = join_setup();
-            let (cm, s) = gate_cm(&j, "P-CM");
-            all &= !cm;
-            println!("P-CM on G-CM: {} -- {s}", if !cm { "convicts" } else { "MISSED" });
-            println!("PLANTS {}", if all { "10 of 10 convict" } else { "NOT ALL CONVICT" });
+            println!("PLANTS {} (P-CM is read on the gate run's own G-CM values)", if all { "9 of 9 convict" } else { "NOT ALL CONVICT" });
         }
         Some("read") => read(),
         // timing host: `probe fe <G> <depth>`, `probe phi <depth>`, `probe lpm <depth>`; prints value, GK15 panels, seconds
@@ -342,6 +381,18 @@ fn main() {
             let v = match what {
                 "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),
                 "phi" => gamma_phi(1.0, 0.0, false),
+                "fecheck" => {
+                    // amendment 1's off-point check at G = 0.2: the present inner rule against erel 1e-8 and budget 16000
+                    let _ = counters_take();
+                    let v1 = fe_full(0.2, &FeFault::default(), false);
+                    let c1 = counters_take();
+                    *INNER_EREL.lock().unwrap() = 1e-8;
+                    BUDGET.store(16000, Ordering::Relaxed);
+                    let v2 = fe_full(0.2, &FeFault::default(), false);
+                    let c2 = counters_take();
+                    println!("fecheck G = 0.2: rule {v1:.9e} [panels {}, budget hits {}, zeroed {}]; tightened {v2:.9e} [panels {}, budget hits {}, zeroed {}]; difference {:.2e} relative; fit (60) {:.9e}", c1.0, c1.1, c1.2, c2.0, c2.1, c2.2, (v2 - v1) / v1, fe_fit(0.2, 8.31e-4));
+                    v2
+                }
                 "inner" => {
                     // panels and seconds of single k0 integrals at G = 0.2, relative tolerance 10^-depth
                     for &(s, p, kk) in &[(1.0, 1.0, 0.3), (1.0, 1.0, 3.0), (-1.0, 2.0, 1.9), (1.0, 5.0, 0.05), (1.0, 0.1, 10.0)] {

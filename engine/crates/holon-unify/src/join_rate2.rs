@@ -183,9 +183,26 @@ fn gk15(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64) -> (f64, f64) {
 pub static DEPTH: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(40);
 /// Count of GK15 panels evaluated, for the `probe` host.
 pub static PANELS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// Adaptive intervals whose panel budget ran out (amendment 1's self-report).
+pub static BUDGET_HITS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// Integrand values set to 0 because they were not finite (amendment 1's self-report).
+pub static ZEROED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// LPM starts at the ceiling b = 300 with b |sqrt Q| < 10 (amendment 1's self-report).
+pub static CEILING: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// The panel budget per adaptive interval and the inner k0 tolerance (4000 and 1e-7 as amendment 1 rules; the probe
+/// host's check raises them).
+pub static BUDGET: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(4000);
+pub static INNER_EREL: std::sync::Mutex<f64> = std::sync::Mutex::new(1e-7);
+/// The LPM start's bound on b |sqrt Q| (20 as amendment 1 rules; 40 for the printed self-check).
+pub static START_BOUND: std::sync::Mutex<f64> = std::sync::Mutex::new(20.0);
+/// Every counter read and reset: `(panels, budget hits, zeroed, ceiling starts)`.
+pub fn counters_take() -> (u64, u64, u64, u64) {
+    use std::sync::atomic::Ordering::Relaxed;
+    (PANELS.swap(0, Relaxed), BUDGET_HITS.swap(0, Relaxed), ZEROED.swap(0, Relaxed), CEILING.swap(0, Relaxed))
+}
 /// Adaptive GK15 on `[a, b]` to absolute `eabs` or relative `erel`, at most `depth` levels.
 pub fn adapt(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, eabs: f64, erel: f64, depth: u32) -> f64 {
-    let mut budget: i64 = 4000;
+    let mut budget: i64 = BUDGET.load(std::sync::atomic::Ordering::Relaxed);
     adapt_b(f, a, b, eabs, erel, depth, &mut budget)
 }
 /// `adapt` with a panel budget shared by the recursion (4000 panels per interval): a subinterval left when the budget is
@@ -194,7 +211,11 @@ fn adapt_b(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, eabs: f64, erel: f64, 
     PANELS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     *budget -= 1;
     let (r, e) = gk15(f, a, b);
-    if depth == 0 || *budget <= 0 || e <= eabs.max(erel * r.abs()) || (b - a).abs() < 1e-13 {
+    let done = e <= eabs.max(erel * r.abs());
+    if !done && *budget <= 0 {
+        BUDGET_HITS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    if depth == 0 || *budget <= 0 || done || (b - a).abs() < 1e-13 {
         return r;
     }
     let m = 0.5 * (a + b);
@@ -273,11 +294,17 @@ pub fn nested(centre_sign: f64, f: &(dyn Fn(f64, f64, f64, f64) -> f64 + Sync)) 
                     let lo = (kk - p).abs();
                     let mut inner = |k0: f64| -> f64 {
                         let v = f(s, p, kk, k0);
-                        if v.is_finite() { v } else { 0.0 }
+                        if v.is_finite() {
+                            v
+                        } else {
+                            ZEROED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                            0.0
+                        }
                     };
                     let cs = [kk, -kk];
-                    let a = adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, 1e-7)
-                        + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, 1e-7);
+                    let er = *INNER_EREL.lock().unwrap();
+                    let a = adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, er)
+                        + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, er);
                     sum += wk * kk * a;
                 }
             }
@@ -444,10 +471,14 @@ pub fn lpm_pf(c: &Coll, kt: &KTable, k: f64, p: f64) -> f64 {
     // start (amendment 1): scanning inward from b = 300, the first grid point where b |sqrt Q| <= 20, so the RK4 step
     // h 2 b |sqrt Q| <= 0.04 stays inside its stability region; at 300 itself if b |sqrt Q| <= 20 there
     let n_steps_max = (((300.0f64).ln() - T_MIN) / H_T).floor() as usize;
+    let bound = *START_BOUND.lock().unwrap();
     let mut n0 = n_steps_max;
+    if 300.0 * q_at(2 * n0).sqrt().abs() < 10.0 {
+        CEILING.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
     while n0 > 0 {
         let b = (T_MIN + H_T * n0 as f64).exp();
-        if b * q_at(2 * n0).sqrt().abs() <= 20.0 {
+        if b * q_at(2 * n0).sqrt().abs() <= bound {
             break;
         }
         n0 -= 1;

@@ -11,10 +11,10 @@ PROVED:
   * `pair_slope`            At `z = 1`, the pair's slope is `-w (x/(x - 1)^2 + x⁻¹/(x⁻¹ - 1)^2)`, `x = e^{iθ}`, and
                             `x/(x - 1)^2 + x⁻¹/(x⁻¹ - 1)^2 = 1 / (cos θ - 1)`.
   * `slope_positive`        So the slope is `w / (1 - cos θ)`, of one sign for every `θ` off `2π ℤ` and every `w > 0`:
-                            the residue term of a pair with its contact does not cancel pointwise. The partner lines
-                            change the electron's residue by a sign-definite integrand, and no identity of the
-                            integrands makes light's price minus the electron's vanish with them; that difference is
-                            a read (PARTNER-SPEED-1).
+                            the residue term of a pair with its contact does not cancel pointwise. So the identity
+                            that zeroes the pole's shift does not reach the speed: the partner lines' share of the
+                            electron's `z`-slope is one-signed (the momentum slope is not covered here), and light's
+                            price against the electron's with the partners is a read (PARTNER-SPEED-1).
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Calculus.Deriv.Inv

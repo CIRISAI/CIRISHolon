@@ -197,7 +197,7 @@
       // engine's navigation control comes back.
       const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own time, the engine's
-      const rail = { on: !q.get("z"), paused: false, done: false, i: Math.max(0, sceneAt(Number(q.get("scene") || 1))), t: 0, arrived: false, aim: null, info: false };
+      const rail = { on: !q.get("z"), paused: false, done: false, i: q.get("scene") ? Math.max(0, sceneAt(Number(q.get("scene")))) : 0, t: 0, arrived: false, aim: null, info: false };
       const guided = () => rail.on && !rail.done && !rail.paused;
       window.holonRail = rail;
       const railEl = document.getElementById("ctl"), infoEl = document.getElementById("info"), endEl = document.getElementById("end"), railFill = document.getElementById("rail-fill");

@@ -13,6 +13,7 @@ fn main() {
     if a.get(1).map(|s| s.as_str()) == Some("rate") {
         let level: i32 = a[2].parse().unwrap();
         let mut b = Beat2::new(Trig::Kernel);
+        assert_eq!(b.world(0, 0, 0), 1);
         assert_eq!(b.level(level), 1);
         let ps = Ps::new(1.0, 3, 0);
         let t0 = std::time::Instant::now();
@@ -25,6 +26,7 @@ fn main() {
     let level: i32 = a[1].parse().unwrap();
     let threads: usize = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(2);
     let mut b = Beat2::new(Trig::Kernel);
+    assert_eq!(b.world(0, 0, 0), 1);
     assert_eq!(b.level(level), 1);
     let ndir = b.ndir();
     let b = Arc::new(b);

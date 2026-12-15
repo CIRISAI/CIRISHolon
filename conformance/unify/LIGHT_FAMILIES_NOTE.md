@@ -27,14 +27,16 @@ Campaigns 131 and 135, with 88. 2026-12-14. A derivation with its arithmetic, la
   light level over the heaviest is `0.24` to `0.97` (boxes 21 and 27), against `c/t = 2.654e-3`, `s/b = 1.540e-2`,
   `mu/tau = 5.065e-2`. The measured `c/t` asks, on the box of 21 at strength `1/2`, a turn of `1.88e-4` on each axis
   for the lowest light level: `1/114` of the hand's.
-- **The mixing.** The form of channel (a) is the same for every word: the read's place in the beat, which is what
-  separates the up words from the down words (charge is where in the beat a thing is read), changes neither its
-  levels (`4.4e-16`) nor its spin vectors (`2.2e-16`; TURN-SPREAD-1, G-PLACE). One Hermitian form for both sets gives
+- **The mixing.** The up and the down word of one colour are read at the same place in the frame; they differ
+  only in the frame from which the read's width is taken, one frame ahead (`frame_sixteen.rs`, `width(k + 3 b)`;
+  FRAME-SIXTEEN-1, S1). At a steady read that is one operator at one place, so the two words take one form, on channel
+  (a) and on every channel (KEYSTONE-1's K-T says the same for channel (b)). One form for both sets gives
   no mixing between mass states of different levels (`word_blind_mixing_diagonal`): the three angles are `0`, `0`,
   `0` and the phase `0`, against the measured `0.2250`, `0.0418`, `0.0037` and `delta = 1.14` rad. Because the light
   levels come in equal pairs, the mass states inside each pair are fixed by whatever lifts the pair; the mixing is
-  that lift, read differently by the up and down words: channel (b), the part that breaks the mirror
-  (`MixingMirror.lean`). `StrongCP.lean` keeps the phase it will carry.
+  that lift, read differently by the up and down words, and the words differ only through the read's change over one
+  frame: a read whose width changes from frame to frame, the change the record names as the matter excess's source
+  (step 5). MIXING-B-1's review (`unify/mixing-b1`) found this. `StrongCP.lean` keeps the phase it will carry.
 - **The Higgs.** The record's objects give `109.83` GeV with no stop mixing and `124.36` GeV at maximal mixing
   (HIGGS-1). The stop mixing `X_t = A_t - mu cot beta` at tan beta `49.29` is `A_t` to `2 %`; the one object owed is
   the trilinear `A_t` at the partner scale from the walk. No object on the record gives it.
@@ -121,8 +123,7 @@ their order only through what tells the up, down and lepton words apart; channel
 | the step `6 pi eps` | derivation (piece 7) and read, `18.84955` | `lf_ladder.txt` |
 | the form's levels at the rungs and at the hand | read | TURN-SPREAD-1's level files, `data-tspread/L{15,21,27}/*.flev`, made by `sixspin_axes.mjs lev` (branch `unify/turn-spread1-run`) |
 | the hand's size `X` | read | HAND-5, `hand5_runs/ELECTRON_staked_lam1.txt` |
-| the read's place leaves the form unchanged | read | TURN-SPREAD-1, G-PLACE |
-| charge is where in the beat a thing is read | ruled principle | `CLAUDE.md` step 9 |
+| the up and down word of one colour are read at one place, the width from one frame ahead | read (definition) | FRAME-SIXTEEN-1 S1, `frame_sixteen.rs` |
 | the measured Yukawa ratios, the measured mixing (`0.2250`, `0.0418`, `0.0037`; `delta = 1.14` rad, PDG 2024) | measured | arXiv:2510.01312v2 Table 6; CAMPAIGNS 135 |
 | the Higgs at no and maximal stop mixing | read | HIGGS-1 |
 
@@ -135,8 +136,8 @@ form, at every turn alike on three axes, gives it `0.7855` or more.
   already frozen. A turn on one direction is the record's one object with two laws (MIRROR-1: the odd pair at second
   order in the turn, the even three at fourth), and by `tie_share_zero` a second scale is a tie among the copies'
   phases. TURN-ONE-1 reads whether the hand's one-direction turn gives two light scales and their ratio.
-- **The mixing (135):** the read's dependence on the word, channel (b): the up and down words' lift of each equal
-  pair, from which the three angles and the phase's size follow.
+- **The mixing (135):** the up and down forms under a read whose width changes over one frame, at the change the
+  walk gives at the join; that rate is derived first (MIXING-B-1, held unfrozen at its review).
 - **The stop mixing (88):** `A_t` at the partner scale from the walk.
 
 ## Proposed row text (the research lead's to rule)
@@ -155,9 +156,10 @@ and the stop mixing's `A_t` (88).
   within `0.962` to `1.067` of the form at 27 cells. One light scale, forced: ratios `0.7855` and `0.9528`, against the
   measured first over second family `2.0e-3` to `5.0e-2`. A second scale needs a tie among the copies' phases
   (`tie_share_zero`). Next: TURN-ONE-1."
-- **135:** "The form of channel (a) is word-blind (G-PLACE: `4.4e-16`), so it gives no mixing
-  (`word_blind_mixing_diagonal`): angles `0` against `0.2250`, `0.0418`, `0.0037`. The light levels come in equal
-  mirror pairs; the mixing is the up and down words' lift of each pair, channel (b). Owed: that read."
+- **135:** "At a steady read the up and down words, read at one place with the width one frame apart, take one form on
+  every channel, so no mixing (`word_blind_mixing_diagonal`): angles `0` against `0.2250`, `0.0418`, `0.0037`
+  (MIXING-B-1 held unfrozen at its review, `unify/mixing-b1`). Owed: the read's change over a frame at the join, and
+  the up and down forms under it."
 
 ## The record
 

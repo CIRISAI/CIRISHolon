@@ -1,0 +1,7 @@
+origin_constants: ball integrals (2 pi)^-3 int_{|u|<U}
+gate, the word's C_O: -0.0025325076, -0.0025329035, -0.0025330025, -0.0025330272; U^-2 extrapolation -0.0025330355 against -1/(40 pi^2) = -0.0025330296
+plant (the magnetic subtraction dropped): 6.75221e+0, 2.70164e+1, 1.08073e+2, 4.32301e+2
+C_O^sel: 0.0025325076, 0.0025329035, 0.0025330025, 0.0025330272; U^-2 extrapolation 0.0025330355; times 40 pi^2: 1.00000232
+C_long^sel: 0.0008481957, 0.0008481957, 0.0008481957, 0.0008481957; extrapolation 0.0008481957; times 30 pi^2: 0.25114069
+the electric logs: selectrons 0.01979433, 0.02272119, 0.02564761, 0.02857392; word 0.03114627, 0.03699921, 0.04285185, 0.04870442; per doubling of U the selectrons gain 0.00292631 against the word's 0.00585257 (ln 2 / (24 pi^2) = 0.00292627, ln 2 / (12 pi^2) = 0.00585254)
+DONE

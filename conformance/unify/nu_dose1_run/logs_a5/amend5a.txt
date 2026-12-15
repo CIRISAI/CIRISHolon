@@ -1,0 +1,14 @@
+grace-sched: 082754-1b0ce1 queued: holon:c118 nu-dose1 a5 amend5a, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 082754-1b0ce1 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs amend5a /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+replay: Delta_3 at h -8.442279e-11 (results -8.442279e-11), at h/2 1.770637e-11 (results 1.770637e-11): EQUAL
+  rung 0 h 3.906250000e-3 lambda 0.0077973: Delta_3 -8.442279041e-11 [bdd734b9ca300000] bar 5.8028e-14 F_min 0.942502 WITH; Delta_1 4.186681102e-5 bar 5.7994e-14 F_min1 0.943063
+  rung 1 h 7.812500000e-3 lambda 0.0155641: Delta_3 -1.715855267e-9 [be1d7a6948ea0000] bar 6.1224e-14 F_min 0.893306 WITH; Delta_1 1.269802588e-4 bar 6.1131e-14 F_min1 0.894674
+  rung 2 h 1.562500000e-2 lambda 0.0310071: Delta_3 -1.925278088e-8 [be54ac2a03240000] bar 6.7133e-14 F_min 0.814677 WITH; Delta_1 3.122186707e-4 bar 6.6941e-14 F_min1 0.817012
+  rung 3 h 3.125000000e-2 lambda 0.0615335: Delta_3 -1.776375342e-7 [be87d79446507000] bar 7.6828e-14 F_min 0.711871 WITH; Delta_1 5.817597748e-4 bar 7.6514e-14 F_min1 0.714800
+  rung 4 h 6.250000000e-2 lambda 0.1211739: Delta_3 -1.217480242e-6 [beb46d09aee5be00] bar 8.8475e-14 F_min 0.618164 WITH; Delta_1 7.804201271e-4 bar 8.8043e-14 F_min1 0.621197
+  rung 5 h 1.250000000e-1 lambda 0.2350062: Delta_3 -4.376572528e-6 [bed25b4f18a0d600] bar 9.5414e-14 F_min 0.573205 WITH; Delta_1 6.735047668e-4 bar 9.4897e-14 F_min1 0.576331
+  rung 6 h 2.500000000e-1 lambda 0.4423984: Delta_3 -4.629696834e-6 [bed36b19601daf80] bar 9.6546e-14 F_min 0.566486 WITH; Delta_1 3.207020939e-4 bar 9.6023e-14 F_min1 0.569570
+  rung 7 h 5.000000000e-1 lambda 0.7869387: Delta_3 5.274102038e-6 [3ed61f062118f250] bar 9.6574e-14 F_min 0.566319 AGAINST; Delta_1 7.329850767e-5 bar 9.6044e-14 F_min1 0.569444
+k* = 7: octave [2.500000000e-1, 5.000000000e-1]
+stage one done; stage two owed
+grace-sched: 082754-1b0ce1 done: rc 0, 6 s, need 0.01 GB (memory.peak 0.01, estimate 2)

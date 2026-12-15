@@ -342,6 +342,16 @@ fn main() {
             let v = match what {
                 "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),
                 "phi" => gamma_phi(1.0, 0.0, false),
+                "inner" => {
+                    // panels and seconds of single k0 integrals at G = 0.2, relative tolerance 10^-depth
+                    for &(s, p, kk) in &[(1.0, 1.0, 0.3), (1.0, 1.0, 3.0), (-1.0, 2.0, 1.9), (1.0, 5.0, 0.05), (1.0, 0.1, 10.0)] {
+                        let n0 = PANELS.load(Ordering::Relaxed);
+                        let t0 = std::time::Instant::now();
+                        let v = fe_inner(0.2, s, p, kk, (0.1f64).powi(depth as i32));
+                        println!("inner s {s} p {p} K {kk}: {v:.9e}  panels {}  seconds {:.3}", PANELS.load(Ordering::Relaxed) - n0, t0.elapsed().as_secs_f64());
+                    }
+                    0.0
+                }
                 "lpm" => gamma_n_phi(&coll_sm_table1(2.0)).0,
                 "scan" => {
                     // the first non-finite point of each integrand on a grid

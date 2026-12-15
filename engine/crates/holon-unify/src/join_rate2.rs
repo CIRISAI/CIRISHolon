@@ -709,3 +709,15 @@ pub fn fe_point(g: f64, s: f64, p: f64, kk: f64, k0: f64) -> f64 {
     let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
     sg * fe_kernel(g, k0, kk, s, p, &FeFault::default()) * (n_f(k0) + n_b(q0))
 }
+
+/// The `k0` integral of `fe_full` at one `(s, p, K)` (for the `probe` host's cost read).
+pub fn fe_inner(g: f64, s: f64, p: f64, kk: f64, erel: f64) -> f64 {
+    let lo = (kk - p).abs();
+    let kc = s * p;
+    let mut inner = |k0: f64| -> f64 {
+        let v = fe_point(g, s, p, kk, k0);
+        if v.is_finite() { v } else { 0.0 }
+    };
+    let cs = [kk, -kk];
+    adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, erel) + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, erel)
+}

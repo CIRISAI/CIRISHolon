@@ -6,7 +6,7 @@ of 2026-12-14 ("Dont hold, rule and proceed, split spectrum is owed"); spine `Fo
 `GaugeCarryPaid.carry_paid` (`1 / alpha_U = 8 pi` at the meeting scale, `b = 0` above it). Campaigns 88, 136, with 73.
 One adversarial review before freeze; no code before freeze.
 
-misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR. M-LOOP-BLIND: "loop" names the order of the running and of the
+misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE. M-BARE-CHARGE: the word appears only inside "discharged"; no charge is read. M-LOOP-BLIND: "loop" names the order of the running and of the
 soft equations; no holonomy is read. M-PLANT-OBS and M-PLANT-SECTOR: each plant is nonzero in the sector its gate reads
 and moves that gate's observable (listed with each gate).
 
@@ -55,11 +55,11 @@ positive (SPECTRUM-1 S2).
 
 | line | read | branches |
 |---|---|---|
-| M | `M` that `alpha_em` fixes | M-SOLVED (a root in `[200, 5000]` GeV, printed with the physical masses); M-NONE otherwise |
-| W | `sin^2 theta_W(M_Z)` at line M's `M`, against `0.23122 +- 0.00004` | W-MET (HALF-1's `in_bar`); W-MISS otherwise; W-NOT-READ under M-NONE |
-| S | `alpha_s(M_Z)` there, against `0.1179 +- 0.0009` | S-MET (`in_bar`); S-MISS otherwise; S-NOT-READ under M-NONE |
-| H | Eq. (9) as HIGGS-1 implements it at `ms = Q`, `x = abs(A_t(Q) - mu cot beta) / sqrt(Q^2 + m_t^2)`, `M_t` from `top_mass_off`, `alpha_s(M_Z)` the run's own | H-OUT if `Q > 1500` GeV or `x > sqrt 6` (outside the formula's stated range); else H-MET in `[122.25, 128.25]` GeV, H-BELOW under, H-ABOVE over; H-NOT-READ under M-NONE |
-| C | the spectrum against SPECTRUM-1's `lhc_ok` (gluino `>= 2300`, first and second family squarks `>= 1850`, lightest stop `>= 1250` GeV; ATLAS arXiv:2010.14293, arXiv:2004.14060; CMS arXiv:1908.04722) | C-PASS; C-FAIL, each failing part named; C-NOT-READ under M-NONE |
+| M | `M` that `alpha_em` fixes | ROOT-IN (a root in `[200, 5000]` GeV, printed with the physical masses); ROOT-NONE otherwise |
+| W | `sin^2 theta_W(M_Z)` at line M's `M`, against `0.23122 +- 0.00004` | W-MET (HALF-1's `in_bar`); W-MISS otherwise; W-NOT-READ under ROOT-NONE |
+| S | `alpha_s(M_Z)` there, against `0.1179 +- 0.0009` | S-MET (`in_bar`); S-MISS otherwise; S-NOT-READ under ROOT-NONE |
+| H | Eq. (9) as HIGGS-1 implements it at `ms = Q`, `x = abs(A_t(Q) - mu cot beta) / sqrt(Q^2 + m_t^2)`, `M_t` from `top_mass_off`, `alpha_s(M_Z)` the run's own | H-OUT if `Q > 1500` GeV or `x > sqrt 6` (outside the formula's stated range); else H-MET in `[122.25, 128.25]` GeV, H-BELOW under, H-ABOVE over; H-NOT-READ under ROOT-NONE |
+| C | the spectrum against SPECTRUM-1's `lhc_ok` (gluino `>= 2300`, first and second family squarks `>= 1850`, lightest stop `>= 1250` GeV; ATLAS arXiv:2010.14293, arXiv:2004.14060; CMS arXiv:1908.04722) | C-PASS; C-FAIL, each failing part named; C-NOT-READ under ROOT-NONE |
 
 Printed, deciding nothing: `M`, `Q`, `T_SUSY`, `y_U`, the physical spectrum (gluino, stops, sbottoms, staus, first
 family squarks and sleptons, neutralinos, charginos, `m_A`, the lightest partner), `X_t / M_SUSY`, `1/alpha_em` at
@@ -68,7 +68,7 @@ family squarks and sleptons, neutralinos, charginos, `m_A`, the lightest partner
 
 ## Forecast (arithmetic, counts zero)
 
-M-SOLVED near `650` GeV, W-MET, S-MISS (`alpha_s` near `0.122`), H-BELOW (near `117` GeV, `Q` near `1240` GeV inside
+ROOT-IN near `650` GeV, W-MET, S-MISS (`alpha_s` near `0.122`), H-BELOW (near `117` GeV, `Q` near `1240` GeV inside
 the range), C-FAIL (gluino, first family squarks, lightest stop).
 
 ## Records

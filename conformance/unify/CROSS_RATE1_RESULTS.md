@@ -123,3 +123,47 @@ The check fails on every box. Ruled by the lead, the amendment is not made, for 
   cell is read under the stake's rule unchanged, and is not a second fault to amend.
 
 Both lines stay X-NOT-READ on this instrument.
+
+## The host check on the converged solve
+
+The form's levels here come from Durand-Kerner with one refinement and inverse iteration. TURN-ONE-2 found that solve
+unconverged on its own carrier, and the departures above have no order in the turn. So the form was recomputed with
+TURN-ONE-2's solver (`c1bf1178`, taken as text into `tools/form_levels_conv.mjs`). That solver makes each level a
+converged eigenpair of `H(z) x = z x` by the two-sided Rayleigh quotient, with `H` re-evaluated at every step, until the
+residual is at or under `2 b_P` or 40 steps have run. The tools were committed alone before they ran (`3d63996a`). The
+logs are at `fcc1267d` and `3ff072d9`. No kernel job ran, and no gate or line was read.
+
+**(a) The finding holds to every printed figure.** On the converged levels:
+- `C_form(chi_0)` is `4.580753` (X1, band `2.855` to `7.350`) and `3.171938` (X2, band `2.441` to `4.121`), the banked
+  `4.581` and `3.172`;
+- `kappa` is `0.45485` and `0.72571`, and `lambda` is `-0.66589` and `0.04551`;
+- the nine median `Gamma_x` lines are identical to the record's.
+
+Per mode, the crossing files are byte-equal at 4 of 9 cells. At the other five they move by at most `7.3e-6` relative
+(box 27, j 2). Logs: `logs/form_cross_conv.txt`, `logs/formlaws_conv.txt`.
+
+**(b) The 16 two-level cell-starts** (`logs/conv_check.txt`):
+- **The form's half-rates move** by medians of `6e-9` to `6.4e-7`, and at most `3.9e-6`.
+- **Box 21 C2x18 `e_2`** departs from the walk by `2.35e-4` (window 64-288) and `9.66e-4` (window 288-512), against
+  amendment 1's bar `9.45e-3` and `5.76e-4`. It is one rate at 36 of 108, still red.
+- **The other 15** stay green, with box 27 C2x18 `e_2` at 90 of 108.
+
+G-ONE's red there is the walk against the form. It is not the host's solve.
+
+**(c) The departure's order on the converged solve** (`logs/departure_conv.txt`):
+
+| box | `d` at j0 | `d` at j1 | `d` at j2 | slope |
+|---|---|---|---|---|
+| 15 | `1.97e-6` | `2.42e-5` | `3.37e-5` | `2.054` |
+| 21 | `1.97e-5` | `5.00e-5` | `1.45e-4` | `1.440` |
+| 27 | `1.17e-6` | `5.24e-7` | `4.40e-5` | `2.622` |
+
+Box 15 now scales as `eps^2`. Boxes 21 and 27 stay outside `[1.5, 2.5]`.
+
+**(d) Levels not converged** (`logs/form_one_conv.txt`): 9 to 18 per cell, out of 432 or 648, at strengths `7/8` and `3/4`
+only. Every level converges at `1/2`, `1/4` and `1/8`, the strengths where the two-level cells and the red gates sit.
+
+## Owed
+
+The lines X1 and X2, on an instrument whose starts are the form's own eigenvectors: the read by content. It waits on
+TURN-ONE-2's rerun proving that instrument.

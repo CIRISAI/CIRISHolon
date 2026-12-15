@@ -72,3 +72,20 @@ section 5 of `ONE_SPEED_NOTE.md`); the electron's price carries none from a node
   `lambda -> 0` all 36 cones close and the price goes as `(3/2)(-1.845477) ln(1/lambda)` with the partners. **Then one
   price holds at isolated strengths**, as on the compounded carrier (`OneSpeed.log_not_identity`), and its sign at
   strength one is a read (the zone integrals, as HAND-6 and line D).
+
+## K9. Task 5: the kept form's `m`, `m1_a`, `m2_a` (added alone, before any number of it)
+
+Hop `t` (list order, `t = 0 .. 14`) has the turn `phi_t = tw_t p_{a_t}` (`tw_t = 2 al_t`), `R_t = cos(phi_t/2) +
+sin(phi_t/2) e_{a_t}`; on each branch `W_+- = A_t R_t B_t` (`A_t` the factors left of `R_t`, reads included, `B_t` those
+right of it). Then `dR_t/dphi_t = (1/2) e_{a_t} R_t` and `d^2 R_t/dphi_t^2 = -(1/4) R_t`, so in closed form:
+- `m(p) = L_lambda(p) = (1/2) sum_+- |n x v_+-|^2` (the strength inside the reads, not a multiplier);
+- `d_t m = sum_+- (n x v_+-).(n x d_t v_+-)`, `d_t W = (1/2) A_t e_{a_t} R_t B_t`;
+- `d_t d_s m = sum_+- [(n x d_s v).(n x d_t v) + (n x v).(n x d_t d_s v)]`, with `d_t d_s W` the product with
+  `(1/2) e_{a_t}` inserted before `R_t` and `(1/2) e_{a_s}` before `R_s` (`t != s`), and `-(1/4) W` at `t = s`;
+- at `l = 0` (exact, `LinkRead.turnOp_dress`: a uniform link shifts `p_a` in every hop on `a`):
+  `m1_a(0, p) = -sum_{t: a_t = a} tw_t d_t m = -d_a m`, `m2_a(0, p) = sum_{t, s: a_t = a_s = a} tw_t tw_s d_t d_s m = d_a^2 m`.
+Unlike F0, F3 and F5 the kept form is not a sum or product over hops, so `m2_a` holds cross terms between the hops on
+one axis. At `l != 0` the one statement the instrument needs is where each hop's link sits in the product: HAND-5's
+routing (the factors before the vertex at one line's momentum, those after at the other's, the hop at its midpoint)
+gives `m1_a(l, p) = -sum_t D_t(l) d_t m [p_{<t} = p, p_t = p + l/2, p_{>t} = p + l]`, `D_t(l) = (2/tw_t) sin(tw_t l_a / 2)`.
+Check: `-sum tw_t d_t m` and `sum tw_t tw_s d_t d_s m` against finite differences of `m` in `p_a` at 200 modes.

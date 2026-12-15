@@ -14,15 +14,19 @@ nice -n 19 node "$H/h5egpu_run.mjs" "$LAM" "$PL" "$LV" --dir "$DIR" --slices "$N
 rc=$?
 if [ $rc -ne 0 ] || [ ! -s "$DIR/plan.json" ]; then echo "FAILED: plan rc $rc"; exit 1; fi
 RETRIES=0
+# H5E_COOL=1: after three heat kills in a row on one slice, wait for the card to hold 72 C or lower for two minutes
+cool() { local held=0; while [ $held -lt 120 ]; do if [ "$(temp)" -le 72 ]; then held=$((held + 10)); else held=0; fi; sleep 10; done; }
 for ((s = 0; s < NS; s++)); do
   [ -s "$DIR/slice$s.json" ] && continue
+  ROW=0
   while :; do
+    if [ "${H5E_COOL:-0}" = 1 ] && [ $ROW -ge 3 ]; then echo "COOL: slice $s, $ROW heat kills in a row; waiting for 72 C held two minutes"; cool; fi
     until [ "$(temp)" -le 75 ]; do sleep 10; done
     ~/.local/bin/grace-sched run --owner holon --kind "h5e device lam $LAM pl $PL L$LV slice $s" --peak 0.5 --priority low --wait 86400 --timeout 7200 -- \
       nice -n 19 node "$H/h5egpu_run.mjs" "$LAM" "$PL" "$LV" --dir "$DIR" --slices "$NS" --slice "$s" "$@"
     rc=$?
     # a heat kill (gpurun.sh rc 86, the card at 85 C) waits for 75 C and runs the slice again; every other failure stops
-    if [ $rc -eq 86 ]; then RETRIES=$((RETRIES + 1)); echo "RETRY: slice $s killed hot (rc 86), retry $RETRIES of this run"; continue; fi
+    if [ $rc -eq 86 ]; then RETRIES=$((RETRIES + 1)); ROW=$((ROW + 1)); echo "RETRY: slice $s killed hot (rc 86), retry $RETRIES of this run"; continue; fi
     break
   done
   if [ $rc -ne 0 ] || [ ! -s "$DIR/slice$s.json" ]; then echo "FAILED: slice $s rc $rc"; exit 1; fi

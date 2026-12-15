@@ -1,0 +1,87 @@
+//! PARTNER-SPEED-1 line E, the gates on the referee `holon_kernel_ref::ps` (stake b7dc0d4c): G-T2, G-S2, G-LOCAL, G-IR,
+//! each with its plant(s). F3 carrier, `lambda = 1`.
+//! usage: cargo run --release -p holon-kernel-ref --example ps_gates
+use holon_kernel_ref::ps::*;
+use holon_unify::lorentz::C;
+
+fn draw(seed: &mut u64) -> f64 { *seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17; (*seed >> 11) as f64 / 9007199254740992.0 }
+fn dirn(seed: &mut u64) -> [f64; 3] {
+    loop { let v = [2.0 * draw(seed) - 1.0, 2.0 * draw(seed) - 1.0, 2.0 * draw(seed) - 1.0]; let n = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt(); if n > 0.1 && n < 1.0 { return [v[0] / n, v[1] / n, v[2] / n]; } }
+}
+
+fn g_t2(plants: u32) -> f64 {
+    let ps = Ps::new(1.0, 3, plants);
+    let mut seed = 0x7A2_2026u64;
+    let mut worst = 0.0f64;
+    for _ in 0..1000 {
+        let n = dirn(&mut seed);
+        let r = 0.05 + 1.0 * draw(&mut seed);
+        let l = [r * n[0], r * n[1], r * n[2]];
+        let s = ps.sigma(1.0, [0.0; 3], l);
+        let tr = (s.m[0][0] + s.m[1][1] + s.m[2][2] + s.m[3][3]) * C::new(0.25, 0.0);
+        let om = ps.phase([-l[0], -l[1], -l[2]]) / 3.0;
+        let bar = 1e-13 * f64::max(1.0, 1.0 / om.sin());
+        worst = worst.max(((tr.re * tr.re + tr.im * tr.im).sqrt()) / bar);
+    }
+    worst
+}
+
+fn g_s2(z1: bool) -> f64 {
+    let ps = Ps::new(1.0, 3, if z1 { P_Z1 } else { 0 });
+    let mut seed = 0x52_2026u64;
+    let mut worst = 0.0f64;
+    for _ in 0..1000 {
+        let n = dirn(&mut seed);
+        let r = 0.05 + 1.0 * draw(&mut seed);
+        let wf = ps.photon([r * n[0], r * n[1], r * n[2]]);
+        let z = if z1 { 1.0 } else { (0.5 * wf).cos() };
+        let lhs = z / (2.0 * wf.sin());
+        let rhs = 1.0 / (4.0 * (0.5 * wf).sin());
+        worst = worst.max((lhs - rhs).abs() / rhs.abs());
+    }
+    worst
+}
+
+/// G-LOCAL and G-IR at the origin: A r^3 against -1/4, v_j r^3 against -(1/4)(1 - 3 n_j^2), the angular mean of v_j r^3.
+fn origin(plants: u32, r: f64) -> (f64, f64, f64) {
+    let ps = Ps::new(1.0, 3, plants);
+    let mut seed = 0x0_2026u64;
+    let (mut wa, mut wv) = (0.0f64, 0.0f64);
+    let mut mean = [0.0f64; 3];
+    let nd = 200;
+    for _ in 0..nd {
+        let n = dirn(&mut seed);
+        let l = [r * n[0], r * n[1], r * n[2]];
+        let pt = ps.point(l);
+        let r3 = r * r * r;
+        wa = wa.max((pt.v[7] * r3 + 0.25).abs() / 0.25);
+        for j in 0..3 {
+            let want = -0.25 * (1.0 - 3.0 * n[j] * n[j]);
+            wv = wv.max((pt.v[j] * r3 - want).abs() / 0.25);
+            mean[j] += pt.v[j] * r3 / nd as f64;
+        }
+    }
+    (wa, wv, mean.iter().fold(0.0f64, |a, &x| a.max(x.abs())) / 0.25)
+}
+
+fn main() {
+    println!("PARTNER-SPEED-1 line E gates on the referee (F3, lambda = 1)");
+    let t = g_t2(0);
+    let tp = g_t2(P_CONTACT);
+    println!("G-T2: worst |tr Sigma|/4 at (1, 0) in units of its bar {t:.3e}: {}; P-CONTACT {tp:.3e}: convicts {}", if t <= 1.0 { "GREEN" } else { "RED" }, tp > 1.0);
+    let s = g_s2(false);
+    let sp = g_s2(true);
+    println!("G-S2: worst relative {s:.3e}: {}; P-S2 (Z = 1) {sp:.3e}: convicts {}", if s <= 1e-13 { "GREEN" } else { "RED" }, sp > 1e-13);
+    for &r in &[1e-2, 3e-3, 1e-3] {
+        let (wa, wv, mn) = origin(0, r);
+        println!("origin r = {r:e}: A r^3 against -1/4 worst {wa:.3e}; v_j r^3 against the turned quadrupole worst {wv:.3e}; angular mean of v_j r^3 {mn:.3e} (units of 1/4)");
+    }
+    let (wa, wv, mn) = origin(0, 1e-3);
+    println!("G-LOCAL (r = 1e-3): A {wa:.3e}, v {wv:.3e} against 3e-4: {}", if wa <= 3e-4 && wv <= 3e-4 { "GREEN" } else { "RED" });
+    println!("G-IR (r = 1e-3): (i) A {wa:.3e} against 1e-3: {}; (ii) mean {mn:.3e} against 1e-3: {}", if wa <= 1e-3 { "GREEN" } else { "RED" }, if mn <= 1e-3 { "GREEN" } else { "RED" });
+    for (name, pl) in [("P-LOCAL (gauge routing)", P_LOCAL), ("P-LOCAL9 (selectron in beats)", P_LOCAL9), ("P-IR(i) (selectron sign)", P_SEL), ("P-IR(ii) (eps dropped)", P_EPS)] {
+        let (wa, wv, mn) = origin(pl, 1e-3);
+        println!("  {name}: A {wa:.3e}, v {wv:.3e}, mean {mn:.3e}");
+    }
+    println!("DONE");
+}

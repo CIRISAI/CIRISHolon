@@ -1,0 +1,14 @@
+CARRY-WALL-1 gates (plant: None)
+G-REPLAY: the five representatives through TRIPLET-C1's path, against TRIPLET_C1_RUN.txt lines 7 to 11
+  equal     median tau        2576    714.1    6.173e15    8.487e15   0.2388 |  1.2765  0.2441    7.830e15    9.994e15      1  26.774 |    1.932e34    2.985e34    1.269e34  [gate-only 1/alpha 26.774046]
+  equal     shortest tau         0    528.9    6.018e15    1.833e16   0.8352 |  3.5128  1.2564    9.245e15    3.248e16      3  28.162 |    3.366e34    2.984e34    2.730e34  [gate-only 1/alpha 28.161963]
+  equal     longest tau       3850   1565.1    1.121e16    9.570e15  -0.1187 | refused: no tower: M_HC > M_G  [gate-only 1/alpha NaN]
+  equal     lowest T_SUSY      838    522.3    4.691e15    9.767e15   0.5500 |  1.7553  0.5626    8.111e15    1.424e16      1  27.027 |    2.267e34    1.015e34    1.490e34  [gate-only 1/alpha 27.027245]
+  equal     highest T_SUSY     396   1722.1    1.490e16    1.358e16  -0.0695 | refused: no tower: M_HC > M_G  [gate-only 1/alpha NaN]
+  G-REPLAY: green
+G-C2B: alpha_s at the median, x = 10 and 100: 0.1133, 0.1087 against 0.1133, 0.1087: green
+G-EIGHT: the target's bits 0x403921FB54442D18 against 0x403921FB54442D18: green
+G-ROOT: control target 27.0 at the median, bracket [X_LO, X_CAP]: root x = 1.444548, 1/alpha = 27.000000000000, residual 0.000e0, D = -2.167e-12, alpha_s = 0.117405: green
+C-MONO (a check): the control's bisection points monotone in x: NOT MONOTONE
+G-ERR: the median's wall line, every Err inside the table: "WALL-NO-ROOT": green
+gates: ALL GREEN

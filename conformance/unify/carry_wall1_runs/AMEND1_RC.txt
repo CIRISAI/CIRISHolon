@@ -1,0 +1,4 @@
+gates rc=0
+plant err rc=1
+plant mono rc=0
+DONE

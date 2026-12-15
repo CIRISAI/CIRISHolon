@@ -94,9 +94,9 @@ ladder is flat (`end_to_end_ruled`).
 | 19 | `StrongCP`, `arg det (M_u M_d) = 0` (line 129) | `hu`, `hd` | the two mass forms are Hermitian and non-negative | stated for every pair of such forms in `link_matter` |
 | 20 | `Forced`, `reading_forced_sm` | `hl`, `h` | a reading of sixteen bits gives the generation | stated for every reading in `link_matter` |
 | 21 | `Whole`, `shares` | `hg`, `he`, `hy` | the force, light and the family each hold one whole | stated for every coupling in `link_whole_counts` |
-| 22 | `ForceWholeCarry`, `no_run_on` | `hm : OneMultiplet` | the sixteen are one multiplet at every scale of the interval | open, campaign 136; not used by the chain |
-| 23 | `ForceWholeCarry`, `no_run_on` | `hone` at every scale | the whole at every scale of the interval | holonomics at every scale; with row 22, campaign 136 |
-| 24 | `ForceWholeCarry`, `b_zero` | `hrun` | a one-loop running on the interval | open, campaign 136; not used by the chain |
+| 22 | `ForceWholeCarry`, `no_run_on` | `hm : OneMultiplet` | the sixteen are one multiplet at every scale of the interval | discharged in `GaugeCarryPaid.carry_paid` by `one_multiplet_above`: the act breaks at the meeting scale `M* = 1.3529e16` GeV, so on `[M*, cell]` it is one multiplet (`conformance/unify/GAUGE_CARRY_PAID.md`); not used by the chain |
+| 23 | `ForceWholeCarry`, `no_run_on` | `hone` at every scale | the whole at every scale of the interval | holonomics at every scale (ruled 2026-12-13), carried as `GaugeCarryPaid.WritesWhole`, the cell's `hfill` form, and turned into `hone` by `writes_whole_iff` |
+| 24 | `ForceWholeCarry`, `b_zero` | `hrun` | a one-loop running on the interval | a definition, `GaugeCarryPaid.oneLoopCoeff`; `carry_paid` gives it zero from `M*` to the cell, and `b_zero_paid` gives `b = 0` for every running of that form; not used by the chain |
 | 25 | `RipplesTilt`, `window_ns` | `hy`, `hv` | W-SHARP's centroid and spread | the centroid is the referee's (`ripples_channel.rs`); not used by the chain |
 | 26 | `RipplesSize`, `bit_shift_at_cell` | `ha : a^2 = 16 ln 2 / 9` | the cell's square | discharged in `frame_nine_and_shift` by `cell_from_one_word` (from `ClosedGroup.cell_of_sixteen`): one bit shifts the scale by `9 / (128 pi)` |
 | 27 | `RipplesSize`, `size_window` | `hy1`, `hy2` | the pivot's count of scales | the size is campaign 117's; not used by the chain |

@@ -8,7 +8,7 @@
 # when it does (the gate prints a note when a candidate resolves); a stale entry fails the gate.
 #
 # notlean: tokens in backticks that look like Lean names and are not (physics symbols, engine functions)
-# notlean: Gamma_1 M_U X_F alpha_em alpha_s theta_QCD theta_W read_matrix read_vec N_eff alpha_U n_s
+# notlean: Gamma_1 M_U X_F alpha_em alpha_s theta_QCD theta_W read_matrix read_vec N_eff alpha_U n_s R_fill
 # notlean: FormalGen's reconstruction of paper 3 (conformance/formalgen/paper3/), its own Lean names, not this repository's: repair_sine_sum_pos shares_are_thirds
 #
 # allow: SM383 F5 rank one is proved on every class (rate_rank_one); the copies-are-classes step is owed
@@ -82,6 +82,7 @@ SM613	STEELMAN.md:613	`squared_charge`, on Step 3's	16/3 as a theorem on Step 3'
 SM613r	STEELMAN.md:614	pull `-0.47` against the measured `5.364 +- 0.065`	the dark ratio on the walk	run	conformance/unify/WORD_COST_RESULTS.md	RUN	-	-
 SM619	STEELMAN.md:619	that does not turn (`origin_no_turn`)	the origin does not turn	forced	Forced.origin_no_turn	PROVED	-	-
 SM646	STEELMAN.md:646	frame is the read and then the travel, with the same read	the antiparticle's frame from CPT	derived	Locks.antiparticle_frame, ReadEdges.conj_pauli_iff, Antiparticle.cpt_readUnitary_iff, Antiparticle.dilatedRead_bloch, Antiparticle.antiparticle_frame_dilated, Antiparticle.antiparticle_frame_channel	PROVED	as CL04	F4
+SM652	STEELMAN.md:652	CPT-kept read makes it the middle axis	the neutrino rule's read runs across the middle axis: the lightest needs a unit component on the line, so it is an axis, and a read that is its own CPT image is across the middle axis	derived	NuMember.rule_line_middle, NuMember.axis_plane_kept_iff, NuMember.lightest_needs_unit, NuMember.diagonal_no_lightest	PROVED	the read its own CPT image is hypothesis hU, step 4 (Locks.antiparticle_frame); the third pattern's sign is owed, campaign 118 (NU_MEMBER_NOTE.md)	-
 SM683	STEELMAN.md:683	the four values `Drive.lean` proves	the driven fronts 7/6, 5/3, 2, 3	derived	Drive.undriven_extra_doubled, Drive.four_extra_and_tripled	PROVED	-	-
 # papers/0, the read
 P0a	papers/0/the_read.tex:56	\textbf{The axis is left alone.}	Thm 1(a) the axis is left alone	forced	Read.read_axis, Read.dot_read	PROVED	-	-

@@ -1,0 +1,41 @@
+grace-sched: 194914-e4c5e1 queued: holon:first-fill-rate arithmetic, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 194914-e4c5e1 running (cap 2.0 GB, KSM merge on): nice -n 19 node fill_rate.mjs
+FIRST-FILL-RATE arithmetic. Cell a 1.1100728148769303, K 2.8641865924810377, z_first 0.010443364214395068, z_s 0.01044463, n' 20356.383029616172
+expansion per frame at frame n: H * (a t_P) = 1/(2n); at frame 1: 0.5
+check: T_1 = M_Pl/sqrt(2 h a) with h = 1.66 sqrt(228.75): 1.63528e+18 GeV (READ1: 1.635277591e18)
+
+line G: G, I_G (exact D), dA = A2_X - A_X, c = dA / I_G, small-z form 2(2/G^3+2/G^2+1/G) * K zF^3 / 4
+  G 0.25: I_G 2.61844e-4  dA 2.54744e-5  c 9.72884e-2  small-z I 2.67508e-4
+  G 0.5: I_G 4.21191e-5  dA 5.97897e-6  c 1.41954e-1  small-z I 4.24098e-5
+  G 1: I_G 8.13768e-6  dA 1.22009e-6  c 1.49931e-1  small-z I 8.15573e-6
+  G 2: I_G 2.03738e-6  dA 3.05610e-7  c 1.50001e-1  small-z I 2.03893e-6
+  G 4: I_G 6.62452e-7  dA 9.93700e-8  c 1.50003e-1  small-z I 6.62653e-7
+  G 8: I_G 2.61199e-7  dA 3.91800e-8  c 1.50000e-1  small-z I 2.61238e-7
+  G 16: I_G 1.15476e-7  dA 1.73300e-8  c 1.50074e-1  small-z I 1.15486e-7
+  c over G = 1 to 16: 1.49931e-1 to 1.50074e-1 (spread 9.56e-4)
+
+the walk's write: profile, I_w, I_w / I_G(1), dA_w = c I_w (c from min to max), R_w = 1 - dA_w / A2, eta_w
+  eta of the filled start at the cell's fixed point, a d A2 / n' = 6.09980e-10 (the loop's own, measured 6.1e-10)
+  W9  tier-1 thirds, whole at frame 9, from the walk start (primary)
+    z_whole 3.13301e-2  I_w 7.76339e-5  I_w/I_G(1) 9.54006  R_w 0.990709 to 0.990718  1-R_w <= 9.291e-3  eta_w 6.04313e-10 to 6.04318e-10
+    the line-G point with the same small-z deficit: G_eq 0.3957
+  W9s tier-1 thirds, write starting at frame 1 (FIRST-FILL-1 empty at z_first), whole at frame 10
+    z_whole 3.30248e-2  I_w 8.83744e-5  I_w/I_G(1) 10.85990  R_w 0.989424 to 0.989434  1-R_w <= 1.058e-2  eta_w 6.03529e-10 to 6.03535e-10
+    the line-G point with the same small-z deficit: G_eq 0.3767
+  W9l tier-1 written linearly n/9, whole at frame 9
+    z_whole 3.13301e-2  I_w 7.50470e-5  I_w/I_G(1) 9.22216  R_w 0.991019 to 0.991027  1-R_w <= 8.981e-3  eta_w 6.04502e-10 to 6.04507e-10
+    the line-G point with the same small-z deficit: G_eq 0.4008
+  W3  tier-0 thirds, whole at frame 3 (the heavy copy massive: EndToEnd.massive_writes_thirds)
+    z_whole 1.80884e-2  I_w 1.85234e-5  I_w/I_G(1) 2.27625  R_w 0.997783 to 0.997785  1-R_w <= 2.217e-3  eta_w 6.08628e-10 to 6.08629e-10
+    the line-G point with the same small-z deficit: G_eq 0.6996
+
+fill at frame n, walk W9 against line G at G* = 1 (1 - exp(-(sqrt n - 1))):
+  n 1: z 1.0443e-2  walk 0.0000  G*=1 0.0000
+  n 2: z 1.4769e-2  walk 0.0000  G*=1 0.3391
+  n 3: z 1.8088e-2  walk 0.3333  G*=1 0.5191
+  n 4: z 2.0887e-2  walk 0.3333  G*=1 0.6321
+  n 6: z 2.5581e-2  walk 0.6667  G*=1 0.7653
+  n 9: z 3.1330e-2  walk 1.0000  G*=1 0.8647
+  n 10: z 3.3025e-2  walk 1.0000  G*=1 0.8849
+  n 16: z 4.1773e-2  walk 1.0000  G*=1 0.9502
+grace-sched: 194914-e4c5e1 done: rc 0, 4 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)

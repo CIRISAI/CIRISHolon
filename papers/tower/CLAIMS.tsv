@@ -8,7 +8,7 @@
 # when it does (the gate prints a note when a candidate resolves); a stale entry fails the gate.
 #
 # notlean: tokens in backticks that look like Lean names and are not (physics symbols, engine functions)
-# notlean: Gamma_1 M_U X_F alpha_em alpha_s theta_QCD theta_W read_matrix read_vec N_eff alpha_U n_s R_fill
+# notlean: Gamma_1 M_U X_F alpha_em alpha_s theta_QCD theta_W read_matrix read_vec N_eff alpha_U n_s R_fill M_SUSY c_k Gamma_h X_0 X_t
 # notlean: FormalGen's reconstruction of paper 3 (conformance/formalgen/paper3/), its own Lean names, not this repository's: repair_sine_sum_pos shares_are_thirds
 #
 # allow: SM383 F5 rank one is proved on every class (rate_rank_one); the copies-are-classes step is owed
@@ -83,6 +83,9 @@ SM613r	STEELMAN.md:614	pull `-0.47` against the measured `5.364 +- 0.065`	the da
 SM619	STEELMAN.md:619	that does not turn (`origin_no_turn`)	the origin does not turn	forced	Forced.origin_no_turn	PROVED	-	-
 SM646	STEELMAN.md:646	frame is the read and then the travel, with the same read	the antiparticle's frame from CPT	derived	Locks.antiparticle_frame, ReadEdges.conj_pauli_iff, Antiparticle.cpt_readUnitary_iff, Antiparticle.dilatedRead_bloch, Antiparticle.antiparticle_frame_dilated, Antiparticle.antiparticle_frame_channel	PROVED	as CL04	F4
 SM652	STEELMAN.md:652	CPT-kept read makes it the middle axis	the neutrino rule's read runs across the middle axis: the lightest needs a unit component on the line, so it is an axis, and a read that is its own CPT image is across the middle axis	derived	NuMember.rule_line_middle, NuMember.axis_plane_kept_iff, NuMember.lightest_needs_unit, NuMember.diagonal_no_lightest	PROVED	the read its own CPT image is hypothesis hU, step 4 (Locks.antiparticle_frame); the third pattern's sign is owed, campaign 118 (NU_MEMBER_NOTE.md)	-
+SM597	STEELMAN.md:597	after the unified group breaks (`EndToEnd.order_of_events`), and asks	the measured size's frame, the last move past frame 21330, lies after the unified group breaks	derived	EndToEnd.order_of_events, RipplesEpoch.kept_is_last	PROVED	with the measured epoch (Measured.epoch) and H0 at the cell from one word, h >= 25 (END_TO_END.md item 3)	-
+SM589	STEELMAN.md:589	the up and down words taking one form	at a steady read the up and down words take one form, so the mixing is zero	derived	LightFamilies.word_blind_mixing_diagonal, EndToEnd.steady_words_one_read	PROVED	one symmetric form on both word sets gives a diagonal mixing; the read's change at the join is owed (campaign 135)	-
+SM412	STEELMAN.md:412	A second light scale needs a tie among the copies' phases	a second light scale needs a tie among the copies' phases	derived	LightFamilies.tie_share_zero	PROVED	the light levels in closed form, one light scale at a turn alike on three axes (LIGHT_FAMILIES_NOTE.md); TURN-ONE-1 reads the tie (campaign 131)	-
 SM683	STEELMAN.md:683	the four values `Drive.lean` proves	the driven fronts 7/6, 5/3, 2, 3	derived	Drive.undriven_extra_doubled, Drive.four_extra_and_tripled	PROVED	-	-
 # papers/0, the read
 P0a	papers/0/the_read.tex:56	\textbf{The axis is left alone.}	Thm 1(a) the axis is left alone	forced	Read.read_axis, Read.dot_read	PROVED	-	-

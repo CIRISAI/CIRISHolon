@@ -602,4 +602,111 @@ theorem weakRead_every_beat (k : Axis → ℝ) (n m : ℕ) (R : Turn → Bool) :
     (∃ D, walkOf k (beats (m + 1)) = tmul D (walkOf k (beats m)) ∧ R D = R (walkOf k beat)) :=
   ⟨⟨_, beat_increment k n, rfl⟩, ⟨_, beat_increment k m, rfl⟩⟩
 
+/-! ## 8. The corners' rule in the read's own frame: the phase the frame turns during one pass -/
+
+/-- The frames one pass of a read at light's speed spends on a pattern moving at `v` along its line (`NuPass.dwell`;
+    NU-PASS-2: frames). -/
+noncomputable def dwellF (v : ℝ) : ℝ := 1 / (1 - v)
+
+/-- The rows' motion along the read, in units of light's speed (`NuOrbits.Row.v`). -/
+noncomputable def vRow : NuRow → ℝ
+  | .fastWith => 1
+  | .thirdWith => 1 / Real.sqrt 3
+  | .rest => 0
+  | .thirdAgainst => -(1 / Real.sqrt 3)
+  | .fastAgainst => -1
+
+/-- The phase the frame turns while one pass lasts: the frame's quasi-energy times the dwell. -/
+noncomputable def passPhase (k : Axis → ℝ) (v : ℝ) : ℝ := Real.arccos (frameCos (k 0) (k 1) (k 2)) * dwellF v
+
+/-- The corners' rule on that phase, read as the nearer of `0` and `pi`. -/
+noncomputable def passEven (k : Axis → ℝ) (v : ℝ) : Bool := decide (0 ≤ Real.cos (passPhase k v))
+
+/-- **At every corner the pass rule is the record's weak bit** (nothing moves, the dwell is one frame). -/
+theorem pass_corner (s : Forced.State) : passEven (kCorner s) 0 = !(Forced.odd s) := by
+  have hc : frameCos (kCorner s 0) (kCorner s 1) (kCorner s 2) = cornerSign s := rfl
+  have hd : dwellF 0 = 1 := by simp [dwellF]
+  have h := cornerSign_odd s
+  have hu : cornerSign s = 1 ∨ cornerSign s = -1 := by
+    simp only [cornerSign, kCorner, Forced.corner]
+    split_ifs <;> simp
+  simp only [passEven, passPhase, hc, hd, mul_one]
+  rcases hu with h1 | h1
+  · rw [h1, Real.arccos_one, Real.cos_zero]
+    have : Forced.odd s = false := by
+      cases ho : Forced.odd s
+      · rfl
+      · have := h.mpr ho; rw [h1] at this; norm_num at this
+    rw [this]; simp
+  · rw [h1, Real.arccos_neg_one, Real.cos_pi]
+    have : Forced.odd s = true := h.mp (by rw [h1]; norm_num)
+    rw [this]; simp
+
+/-- **On the rows the pass rule reads the mirror of the table.** With the frame's quasi-energy over the dwell in frames,
+    the member of the third orbit moving with the read turns `pi (3 + sqrt 3)/6 = 0.789 pi` (odd) and the member against it
+    `pi (3 - sqrt 3)/6 = 0.211 pi` (even); the lightest `pi/16` (even); rest exactly `pi/2`, cosine `0`. -/
+theorem pass_rows :
+    passEven (kRow .fastAgainst) (vRow .fastAgainst) = true ∧
+    passEven (kRow .thirdWith) (vRow .thirdWith) = false ∧
+    passEven (kRow .thirdAgainst) (vRow .thirdAgainst) = true ∧
+    passEven (kRow .rest) (vRow .rest) = true ∧
+    Real.cos (passPhase (kRow .rest) (vRow .rest)) = 0 := by
+  have hp := Real.pi_pos
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h3p : 0 < Real.sqrt 3 := by positivity
+  have hlo : 1.7 < Real.sqrt 3 := by nlinarith
+  have hhi : Real.sqrt 3 < 1.8 := by nlinarith
+  have hcf : frameCos (kRow .fastAgainst 0) (kRow .fastAgainst 1) (kRow .fastAgainst 2) = Real.cos (Real.pi / 8) := by
+    simp [kRow, frameCos, Real.cos_neg]
+  have hct : ∀ r, r = NuRow.thirdWith ∨ r = NuRow.thirdAgainst →
+      frameCos (kRow r 0) (kRow r 1) (kRow r 2) = Real.cos (Real.pi / 3) := by
+    intro r hr
+    have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    rw [Real.cos_pi_div_three]
+    rcases hr with rfl | rfl <;>
+    · simp only [kRow, frameCos, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+        Matrix.tail_cons, Real.cos_neg, Real.cos_pi_div_four, Real.cos_zero, mul_one]
+      nlinarith [h2]
+  have hcr : frameCos (kRow .rest 0) (kRow .rest 1) (kRow .rest 2) = Real.cos (Real.pi / 2) := by
+    simp [kRow, frameCos]
+  have aF : Real.arccos (Real.cos (Real.pi / 8)) = Real.pi / 8 := Real.arccos_cos (by linarith) (by linarith)
+  have aT : Real.arccos (Real.cos (Real.pi / 3)) = Real.pi / 3 := Real.arccos_cos (by linarith) (by linarith)
+  have aR : Real.arccos (Real.cos (Real.pi / 2)) = Real.pi / 2 := Real.arccos_cos (by linarith) (by linarith)
+  -- the dwells
+  have dF : dwellF (vRow .fastAgainst) = 1 / 2 := by norm_num [dwellF, vRow]
+  have dR : dwellF (vRow .rest) = 1 := by simp [dwellF, vRow]
+  have dW : dwellF (vRow .thirdWith) = Real.sqrt 3 / (Real.sqrt 3 - 1) := by
+    simp only [dwellF, vRow]; field_simp
+  have dA : dwellF (vRow .thirdAgainst) = Real.sqrt 3 / (Real.sqrt 3 + 1) := by
+    simp only [dwellF, vRow]; field_simp
+  have dWlo : 2 < Real.sqrt 3 / (Real.sqrt 3 - 1) := by rw [lt_div_iff₀ (by linarith)]; linarith
+  have dWhi : Real.sqrt 3 / (Real.sqrt 3 - 1) < 5 / 2 := by rw [div_lt_iff₀ (by linarith)]; linarith
+  have dAlo : 0 < Real.sqrt 3 / (Real.sqrt 3 + 1) := by positivity
+  have dAhi : Real.sqrt 3 / (Real.sqrt 3 + 1) < 7 / 10 := by rw [div_lt_iff₀ (by linarith)]; linarith
+  have hph : passPhase (kRow .rest) (vRow .rest) = Real.pi / 2 := by
+    simp only [passPhase]; rw [hcr, aR, dR, mul_one]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simp only [passEven, passPhase, hcf, aF, dF]
+    exact decide_eq_true (Real.cos_nonneg_of_mem_Icc ⟨by nlinarith, by nlinarith⟩)
+  · simp only [passEven, passPhase, hct _ (Or.inl rfl), aT, dW]
+    apply decide_eq_false
+    rw [not_le]
+    apply Real.cos_neg_of_pi_div_two_lt_of_lt <;> nlinarith
+  · simp only [passEven, passPhase, hct _ (Or.inr rfl), aT, dA]
+    exact decide_eq_true (Real.cos_nonneg_of_mem_Icc ⟨by nlinarith, by nlinarith⟩)
+  · simp only [passEven, hph, Real.cos_pi_div_two, le_refl]; rfl
+  · rw [hph, Real.cos_pi_div_two]
+
+/-- **The read's-frame phase with the read's own advance taken off fails at the corners.** The phase the read meets at
+    its own place, `(+-omega - k_1)` a frame, at the corner `(0, pi, 0)` (odd: quasi-energy `pi`) is `0` or `-2 pi`
+    on either band: even, against the record's bit. -/
+theorem doppler_fails_corner :
+    Real.cos (Real.arccos (frameCos 0 Real.pi 0) - Real.pi) = 1 ∧
+    Real.cos (-Real.arccos (frameCos 0 Real.pi 0) - Real.pi) = 1 ∧
+    Forced.odd (false, true, false, true) = true := by
+  have h : frameCos 0 Real.pi 0 = -1 := by simp [frameCos]
+  refine ⟨?_, ?_, by decide⟩
+  · rw [h, Real.arccos_neg_one, sub_self, Real.cos_zero]
+  · rw [h, Real.arccos_neg_one, show -Real.pi - Real.pi = -(2 * Real.pi) by ring, Real.cos_neg, Real.cos_two_pi]
+
 end CIRISHolon.NuWeakRead

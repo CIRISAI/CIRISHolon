@@ -1,8 +1,8 @@
 # WEAK-READ: the record's weak bit carried off the corners to the neutrino rule's rows
 
 witness: `NuWeakRead.no_blind_read`, `NuWeakRead.weakRead_corner`, `NuWeakRead.weakRead_table`
-(`lean/CIRISHolon/NuWeakRead.lean`: 45 theorems and 15 definitions, zero errors, no `sorry`, no `native_decide`, axioms `propext`,
-`Classical.choice`, `Quot.sound` only; seven planted false statements refused, listed below). Spine: `Forced.forced_iff`,
+(`lean/CIRISHolon/NuWeakRead.lean`: 48 theorems and 19 definitions, zero errors, no `sorry`, no `native_decide`, axioms `propext`,
+`Classical.choice`, `Quot.sound` only; nine planted false statements refused, listed below). Spine: `Forced.forced_iff`,
 `Forced.forced_iff_phase`, `Forced.odd` (the corners' weak bit), `StraightLine.frame`, `beat`, `wave`, `tmul`,
 `wave_frame_zero`. Record read first: `EndToEnd` (`Owed.weak_light`, `weak_read_not_parity`, `rowCos`), `NuWords`,
 `NuWeak`, `NuStep9`, `NuOrder`, `NuCount`, `NuPass`, `NuMember`, `NuLoop`, `NuFourth`, `CubeWalk`, `NU_ORBITS.md`,
@@ -104,6 +104,42 @@ mixing lane's finding met from the neutrino side (`MixingAxis.common_mass_states
 read on the record, these included, carries a beat-to-beat part that breaks the copies' turn; that part is the one owed
 statement for `V_us` (campaign 135).
 
+## The direction term in the read's own frame: tried, and where it fails
+
+The corners' rule stated in the read's frame: during one pass the read sits on a pattern for the dwell `1 / (1 - v)`
+frames (`NuPass.dwell`, NU-PASS-2: frames), and the rule reads the phase the walk turns in that time. At a corner nothing
+moves, the dwell is one frame, and the rule is the record's bit exactly (`pass_corner`). On the rows, with the frame's
+quasi-energy and the dwell in frames (`pass_rows`):
+
+| row | quasi-energy a frame | dwell (frames) | phase in one pass | rule |
+|---|---|---|---|---|
+| `fastAgainst` | `pi/8` | `1/2` | `pi/16` | even, read |
+| `rest` | `pi/2` | `1` | `pi/2`, cosine `0` | the edge |
+| `thirdWith` | `pi/3` | `(3 + sqrt 3)/2` | `0.789 pi` | **odd, not read** |
+| `thirdAgainst` | `pi/3` | `(3 - sqrt 3)/2` | `0.211 pi` | **even, read** |
+
+**It gives the mirror of the table**: the third orbit's member against the read, `12 - 6 sqrt 3`, gap ratio `0.106`.
+The same holds with the beat's quasi-energy over the dwell in beats (`weak_read.out` values: `2.850 x 0.789 = 2.248` rad,
+odd; `2.850 x 0.211 = 0.602` rad, even). Taking off the read's own advance (the phase the read meets at its own place,
+`+-omega - k_1` a frame) fails at the corners: at `(0, pi, 0)`, quasi-energy `pi`, it is `0` or `-2 pi` on either band,
+even, against the record's odd bit (`doppler_fails_corner`). So the pass does not derive the term: the exact place is the
+third orbit, where one pass's phase crosses `pi/2` for the member with the read and not for the member against it.
+
+**The cube walk's sense is not the same theorem.** `CubeWalk.front_eighth` fixes the sense of the front by the step order:
+the beat turns one eighth one way, the reversed order the other, at every momentum and for every member alike. The
+reversed order is the beat at `-k` inverted (`NODES.md`, finding 5), a full inversion, not the half-turn that pairs a
+member with its partner (`half_turn`). `beat_turn_form` reads the sign of the beat's odd part along the read's axis at a
+momentum; it differs between partners, the front's sense does not.
+
+**The edge.** At beat cosine (or pass phase) exactly zero the rule "the nearer of `0` and `pi`" has no nearer: `pi/2` is
+equally far from both. The record's literal rule (`Forced.forced_iff_phase`: odd exactly when the cosine is `-1`) puts it
+even, but that literal rule read off the nodes makes every row even and gives no table. The rest row's place on the light
+side is a convention: **ties at quasi-energy `pi/2` go to the even side.** That convention is the debt, named.
+
+**The beat-to-beat column for `weakRead`: no.** `weakRead` is built from the beat's parity (its quasi-energy, not the beat
+bit) and the frame's motion along a fixed axis; each beat adds the same turn (`beat_increment`), so it is one bit at
+every beat (`weakRead_every_beat`) and carries no part that breaks the copies' turn.
+
 ## What is owed
 
 - **The direction term from the walk (campaign 118).** `weakRead` is the corners' rule plus one term the corners cannot
@@ -147,8 +183,8 @@ on the record; `link_scaling` proves only that the `1.929^(1/2)` is the horizon'
 
 **CAMPAIGNS.md, campaign 118, a line:**
 
-> WEAK-READ (2026-12-15, `conformance/unify/WEAK_READ_NOTE.md`, `lean/CIRISHolon/NuWeakRead.lean`, 45 theorems, zero
-> errors, seven plants refused): the walk's half-turn exchanges every orbit's members, so no read blind to the read's
+> WEAK-READ (2026-12-15, `conformance/unify/WEAK_READ_NOTE.md`, `lean/CIRISHolon/NuWeakRead.lean`, 48 theorems, zero
+> errors, nine plants refused): the walk's half-turn exchanges every orbit's members, so no read blind to the read's
 > direction gives the table (`no_blind_read`); the beat's parity read against moving with the read reduces to the
 > forced bit at every corner and gives exactly `fastAgainst`, `rest`, `thirdWith` (`weakRead_table`); the lightest fixes
 > the sign (NuMember's `s = 1`): the beat is even at the fast rows and odd at the period-3-or-6 rows. Owed: the direction
@@ -163,7 +199,7 @@ on the record; `link_scaling` proves only that the `1.929^(1/2)` is the horizon'
 Copies in the scratch directory, namespace renamed, one statement made false; Lean refuses each: `weakRead_table` with
 `thirdAgainst` for `thirdWith` (unsolved goals); `beat_third` with the cosine `+(1 + 2 sqrt 2)/4` (ring failed);
 `weakRead_corner` with `odd` for `!odd` (unsolved goals); `pair_third` with `fastWith` for `thirdWith` (unsolved goals);
-`against_loses_lightest` with `true` (unsolved goals); `link_scaling` with `* sqrt r` for `/ sqrt r` (rewrite failed); `beat_increment` with the frame's turn for the beat's (unsolved goals).
+`against_loses_lightest` with `true` (unsolved goals); `link_scaling` with `* sqrt r` for `/ sqrt r` (rewrite failed); `beat_increment` with the frame's turn for the beat's (unsolved goals); `pass_rows` with `thirdWith` even (apply failed); `pass_corner` with `odd` for `!odd` (unsolved goals).
 
 ## Prior art and convergent findings
 

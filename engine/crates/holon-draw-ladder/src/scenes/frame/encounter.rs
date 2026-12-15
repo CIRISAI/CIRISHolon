@@ -662,15 +662,15 @@ fn draw_walk_inset(
     out: &mut EncounterMarks,
     state: &EncounterState,
 ) {
-    for frame in 0..3 {
+    // Mark the 3 frame-start vertices of the 15-hop zigzag (no cubes).
+    for frame in 0..=3 {
         let p = walk_point(frame * 5);
-
-        cube(
-            &mut out.thin,
-            add(p, [0.075; 3]),
-            0.15,
+        sphere(
+            &mut out.solid,
+            p,
+            0.022,
             BONE,
-            62,
+            190,
         );
     }
 
@@ -880,38 +880,58 @@ fn draw_blocks(out: &mut EncounterMarks, nesting: f64) {
 
                 let core = x == 0 && y == 0 && z == 0;
 
-                cube(
+                // Render each of the 27 nested holons as a luminous node (no cubes),
+                // joined to the central core by faint relational filaments.
+                sphere(
                     &mut out.thin,
                     p,
-                    side,
+                    if core { 0.085 } else { 0.055 },
                     if core { AMBER } else { SAGE },
                     if core {
-                        (225.0 * u) as u8
+                        (235.0 * u) as u8
                     } else {
-                        alpha
+                        (185.0 * u) as u8
                     },
                 );
+
+                if !core {
+                    line(
+                        &mut out.thin,
+                        ZERO,
+                        p,
+                        0.005,
+                        SAGE,
+                        (55.0 * u) as u8,
+                    );
+                }
             }
         }
     }
 
-    // Exact 3:1 parent/child side ratio.
-    cube(
-        &mut out.thin,
-        ZERO,
-        3.0 * side,
-        BONE,
-        (220.0 * u) as u8,
-    );
-
-    // Next tier, deliberately faint.
-    cube(
-        &mut out.thin,
-        ZERO,
-        9.0 * side,
-        SAGE,
-        (28.0 * u) as u8,
-    );
+    // Regular octahedron shell (dual momentum front of CubeWalk) at 3:1 radius — no cubes.
+    let rad = 1.5 * side;
+    let verts = [
+        [rad, 0.0, 0.0],
+        [-rad, 0.0, 0.0],
+        [0.0, rad, 0.0],
+        [0.0, -rad, 0.0],
+        [0.0, 0.0, rad],
+        [0.0, 0.0, -rad],
+    ];
+    for i in 0..6 {
+        for j in (i + 1)..6 {
+            if (i / 2) != (j / 2) {
+                line(
+                    &mut out.thin,
+                    verts[i],
+                    verts[j],
+                    0.007,
+                    BONE,
+                    (175.0 * u) as u8,
+                );
+            }
+        }
+    }
 
     for axis in 0..3 {
         let mut p = [-1.5 * side; 3];
@@ -1745,7 +1765,10 @@ mod tests {
         let children = marks
             .thin
             .iter()
-            .filter(|m| m.kind == Kind::Box && (m.size[0] - 0.47).abs() < 1e-6)
+            .filter(|m| {
+                m.kind == Kind::Sphere
+                    && ((m.size[0] - 0.055).abs() < 1e-6 || (m.size[0] - 0.085).abs() < 1e-6)
+            })
             .count();
 
         assert_eq!(children, 27);

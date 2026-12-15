@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CIRISHolon — Live 128-bit SIMD Relational Field Kernel</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #070b14; color: #e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #hud { position: fixed; top: 14px; left: 14px; background: rgba(11, 17, 32, 0.86); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 12px 14px; width: 320px; backdrop-filter: blur(8px); font-size: 13px; line-height: 1.45; }
+  #hud h1 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; letter-spacing: 0.2px; }
+  .sub { color: #94a3b8; font-size: 11.5px; margin-bottom: 10px; }
+  .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+  button, select { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+  button:hover, select:hover { background: #334155; }
+  button.active { background: #0284c7; border-color: #38bdf8; }
+  .stat { display: flex; justify-content: space-between; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px; margin: 2px 0; }
+  .bars { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0 8px; background: #1e293b; }
+  .b0 { background: #38bdf8; } .b1 { background: #f59e0b; } .b2 { background: #34d399; }
+  .legend { display: flex; gap: 10px; font-size: 11px; color: #cbd5e1; margin-bottom: 6px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  a { color: #38bdf8; text-decoration: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">
+  <h1>CIRISHolon — Live SIMD Relational Kernel</h1>
+  <div class="sub">Real-time <code>kernel_relational_simd.wasm</code> (10.8 KB, 0 imports, 128-bit <code>f64x2</code>). Conditional-shift 3D periodic field + copy-mixing unitary encounters. Zero cubes.</div>
+  <div class="row">
+    <label>L:</label>
+    <select id="selL">
+      <option value="6">L = 6 (216 cells)</option>
+      <option value="12" selected>L = 12 (1,728 cells)</option>
+      <option value="18">L = 18 (5,832 cells)</option>
+      <option value="24">L = 24 (13,824 cells)</option>
+    </select>
+    <select id="selSched">
+      <option value="1" selected>PAIR_B (face middles)</option>
+      <option value="0">PAIR_A (edge middles)</option>
+      <option value="2">STEP (all 15 hops)</option>
+    </select>
+  </div>
+  <div class="row">
+    <button id="btnPlay" class="active">Pause</button>
+    <button id="btnStep">+1 Beat</button>
+    <button id="btnInv">Reverse (-1)</button>
+    <button id="btnReset">Reset</button>
+  </div>
+  <div class="bars"><div id="bar0" class="b0" style="width:100%"></div><div id="bar1" class="b1" style="width:0%"></div><div id="bar2" class="b2" style="width:0%"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#38bdf8"></span>Copy 0</span>
+    <span><span class="dot" style="background:#f59e0b"></span>Copy 1</span>
+    <span><span class="dot" style="background:#34d399"></span>Copy 2</span>
+  </div>
+  <div class="stat"><span>Beats:</span><span id="stBeat">0</span></div>
+  <div class="stat"><span>Unitarity |‖ψ‖²−1|:</span><span id="stNorm">0.00e+0</span></div>
+  <div class="stat"><span>Active marks:</span><span id="stMarks">0</span></div>
+  <div class="stat"><span>Beat time (WASM):</span><span id="stMs">0.00 ms</span></div>
+  <div class="stat"><span>Copy (c0/c1/c2):</span><span id="stCopy">1.00 / 0.00 / 0.00</span></div>
+  <div style="margin-top:8px;font-size:11.5px;color:#94a3b8;">
+    Drag to orbit &middot; <a href="./">Back to Full Ladder</a>
+  </div>
+</div>
+<script type="module">
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+let W = 0, H = 0;
+function resize() { W = cv.width = window.innerWidth * devicePixelRatio; H = cv.height = window.innerHeight * devicePixelRatio; }
+window.addEventListener("resize", resize); resize();
+
+const resp = await fetch("./kernel_relational_simd.wasm");
+const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer(), {});
+const e = instance.exports;
+const mem = e.memory;
+
+let beatCount = 0, playing = true, yaw = 0.65, pitch = 0.42, dragging = false, lx = 0, ly = 0, lastMs = 0;
+cv.addEventListener("pointerdown", ev => { dragging = true; lx = ev.clientX; ly = ev.clientY; });
+window.addEventListener("pointerup", () => dragging = false);
+window.addEventListener("pointermove", ev => {
+  if (!dragging) return;
+  yaw += (ev.clientX - lx) * 0.007;
+  pitch = Math.max(-1.4, Math.min(1.4, pitch + (ev.clientY - ly) * 0.007));
+  lx = ev.clientX; ly = ev.clientY;
+});
+
+function initField() {
+  const L = parseInt(document.getElementById("selL").value, 10);
+  const sched = parseInt(document.getElementById("selSched").value, 10);
+  e.fd_init(L, sched, Math.PI / 24, -1/3, 0.28);
+  e.fd_set_twist(0.015, 0.015, 0.015);
+  const mid = Math.floor(L / 2);
+  // Two localized meeting wavepackets (zero cubes: pure spinor-copy excitations)
+  e.fd_set_cell(mid, mid, mid, 0, 0, Math.SQRT1_2, 0);
+  e.fd_set_cell((mid + 1) % L, mid, mid, 1, 0, 0, Math.SQRT1_2);
+  beatCount = 0;
+}
+initField();
+
+document.getElementById("selL").onchange = initField;
+document.getElementById("selSched").onchange = initField;
+document.getElementById("btnReset").onclick = initField;
+document.getElementById("btnPlay").onclick = ev => {
+  playing = !playing;
+  ev.target.textContent = playing ? "Pause" : "Play";
+  ev.target.classList.toggle("active", playing);
+};
+document.getElementById("btnStep").onclick = () => { const t0 = performance.now(); e.fd_beat(1); lastMs = performance.now() - t0; beatCount++; };
+document.getElementById("btnInv").onclick = () => { const t0 = performance.now(); e.fd_beat_inv(1); lastMs = performance.now() - t0; beatCount--; };
+
+// Regular octahedron dual front vertices (CubeWalk dual — zero cubes)
+const octVerts = [[0.55,0,0],[-0.55,0,0],[0,0.55,0],[0,-0.55,0],[0,0,0.55],[0,0,-0.55]];
+const octEdges = [];
+for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) if ((i >> 1) !== (j >> 1)) octEdges.push([i, j]);
+
+function project(x, y, z) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  const s = Math.min(W, H) * 0.72 / (2.2 - z2);
+  return [W * 0.54 + x1 * s, H * 0.5 - y2 * s, z2, s];
+}
+
+let frameTick = 0;
+function loop() {
+  requestAnimationFrame(loop);
+  if (!dragging) yaw += 0.004;
+  if (playing && (++frameTick % 12 === 0)) {
+    const t0 = performance.now();
+    e.fd_beat(1);
+    lastMs = performance.now() - t0;
+    beatCount++;
+  }
+
+  const count = e.fd_scene_marks(2048, 0.055);
+  const ptr = e.rs_marks_ptr();
+  const dv = new DataView(mem.buffer);
+
+  ctx.fillStyle = "#070b14";
+  ctx.fillRect(0, 0, W, H);
+
+  // Draw faint regular octahedron dual front (no cubes!)
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+  ctx.lineWidth = 1.2 * devicePixelRatio;
+  ctx.beginPath();
+  for (const [i, j] of octEdges) {
+    const a = project(...octVerts[i]), b = project(...octVerts[j]);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  }
+  ctx.stroke();
+
+  // Read 52-byte holon-draw marks directly from WASM memory
+  const pts = [];
+  for (let i = 0; i < count; i++) {
+    const base = ptr + i * 52;
+    const x = dv.getFloat32(base + 0, true);
+    const y = dv.getFloat32(base + 4, true);
+    const z = dv.getFloat32(base + 8, true);
+    const r = dv.getFloat32(base + 12, true);
+    const rgba = dv.getUint32(base + 44, true);
+    const p = project(x, y, z);
+    pts.push({ sx: p[0], sy: p[1], z: p[2], rad: Math.max(2.0 * devicePixelRatio, r * p[3] * 1.6), rgba });
+  }
+  pts.sort((a, b) => a.z - b.z);
+
+  for (const p of pts) {
+    const r = p.rgba & 255, g = (p.rgba >> 8) & 255, b = (p.rgba >> 16) & 255;
+    const grd = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, p.rad * 1.9);
+    grd.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
+    grd.addColorStop(0.5, `rgba(${r},${g},${b},0.45)`);
+    grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(p.sx, p.sy, p.rad * 1.9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const n2 = e.fd_norm2();
+  const c0 = e.fd_copy_norm2(0), c1 = e.fd_copy_norm2(1), c2 = e.fd_copy_norm2(2);
+  document.getElementById("stBeat").textContent = String(beatCount);
+  document.getElementById("stNorm").textContent = Math.abs(n2 - 1).toExponential(2);
+  document.getElementById("stMarks").textContent = String(count);
+  document.getElementById("stMs").textContent = lastMs.toFixed(2) + " ms";
+  document.getElementById("stCopy").textContent = `${c0.toFixed(2)} / ${c1.toFixed(2)} / ${c2.toFixed(2)}`;
+  document.getElementById("bar0").style.width = (c0 * 100).toFixed(1) + "%";
+  document.getElementById("bar1").style.width = (c1 * 100).toFixed(1) + "%";
+  document.getElementById("bar2").style.width = (c2 * 100).toFixed(1) + "%";
+}
+loop();
+</script>
+</body>
+</html>

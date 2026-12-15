@@ -177,8 +177,8 @@ ln(1 / (lambda - 0.794481))`. The words' regular part is flat across the window:
   sits at `lambda_z(c)`, for `c` constant over the window: `0.99984, 0.99595, 0.98654, 0.97185, 0.94583, 0.92383,
   0.90503, 0.87564, 0.85450` at `c = 0.0208, 0.022, 0.025, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10`. The zero returns to the
   words' `0.946455` at `c = 0.039736` (the words' own zero by this interpolation: `0.945783`).
-- **Not ONE-SPEED by identity:** that branch needs `lambda_z` within reach of `b = 2e-5` of strength one, a band of
-  `c` about `5e-6` wide at `c*`.
+- **Not ONE-SPEED by identity:** that branch needs `|c(1) - c*| <= b = 2e-5`, a band `4e-5` wide in the free part;
+  nothing in the walk puts `c(1)` there.
 - **The estimate from the shares** (light's selectron line at half the word's zone part plus `C_O^sel / 2`, the
   electron's partner loop at its gauge loop's principal value with the origin constant turned) gives `c(1) = 0.0226886`,
   above `c*` by `0.0019`: LIGHT-SLOWER, with the zero at about `0.994`. Its error is of the size of its parts (the

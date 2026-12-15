@@ -2,7 +2,7 @@
 # CROSS-RATE-1 (conformance/unify/CROSS_RATE1_STAKE.md), stage by stage, on RANK-RATIO-1's driver. Every job through the
 # scheduler, one at a time, the runner at 2 threads; a red gate stops the stage. Each stage ends on a DONE or FAILED line.
 # usage: drive.sh <stage> <directory holding br3ref and br1ref> <data root> <log dir> [L]
-#   stages: digests | zero L | cells L | bits L | form L | gchi | pin | gcells | plants | lines | second
+#   stages: digests | zero L | cells L | bits L | form L | gchi | pin | formone | gcells | plants | lines | second (formone: amendment 1)
 set -u
 STAGE="$1"; BIN="$2"; ROOT="$3"; LG="$4"; L="${5:-}"
 HERE=$(cd "$(dirname "$0")" && pwd); TL="$HERE/../break_rank_one1_run/tools"; HOST="$HERE/tools/cross_host.mjs"; FORM="$HERE/../six_spin/sixspin_box.mjs"
@@ -65,10 +65,10 @@ pin)
   echo "G-FORM-PIN GREEN; P-FORM-PIN CONVICTED" >> "$LG/gpin.txt"; echo "DONE G-FORM-PIN green" ;;
 gcells)
   node "$HOST" greplay "$ROOT/L21" > "$LG/greplay.txt" 2>&1; need greplay "G-REPLAY GREEN"; need greplay "P-REPLAY CONVICTED"
-  node "$HOST" gcells "$ROOT" > "$LG/gcells.txt" 2>&1; need gcells "G-ONE GREEN"; need gcells "G-FORM GREEN"
+  node "$HOST" gcells "$ROOT" > "$LG/gcells.txt" 2>&1; need gcells "G-START GREEN"; need gcells "G-ONE GREEN"; need gcells "G-FORM GREEN"
   echo "DONE G-REPLAY, G-ONE, G-SAME (see gcells.txt), G-FORM" ;;
 plants)
-  for p in one same label; do node "$HOST" gcells "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; need "plant_$p" ": CONVICTED"; done
+  for p in one same label two onelevel start; do node "$HOST" gcells "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; need "plant_$p" ": CONVICTED"; done
   node "$HOST" gcells "$ROOT" > "$LG/gcells_after_plants.txt" 2>&1
   sched "form P-FORM L21 C1" 0.5 7200 bash -c "mkdir -p '$ROOT/pform' && cp '$ROOT/L21/C1.tab' '$ROOT/pform/' && node '$FORM' form '$ROOT/pform' 1 '$(L=21; epsd 1)' 0.5 C 21 54 rows='$ROOT/pform/C1.rows' plant=pole" > "$LG/plant_form_job.txt" 2>&1
   mv "$ROOT/L21/C1.rows" "$ROOT/L21/C1.rows.true"; cp "$ROOT/pform/C1.rows" "$ROOT/L21/C1.rows"; node "$HOST" gcells "$ROOT" > "$LG/plant_form.txt" 2>&1; mv "$ROOT/L21/C1.rows.true" "$ROOT/L21/C1.rows"
@@ -78,9 +78,12 @@ plants)
   touch "$ROOT/GATES_GREEN"
   for p in bracket cross carrier law box sector; do node "$HOST" lines "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; grep -q "CONVICTED\|NOT CONVICTED" "$LG/plant_$p.txt"; done
   echo "DONE plants (see plant_*.txt)" ;;
+formone)
+  for LL in 15 21 27; do sched "form one-rate side L$LL (amendment 1)" 0.5 14400 node "$HERE/tools/form_one.mjs" "$ROOT" "$LL"; done > "$LG/form_one.txt" 2>&1
+  [ "$(grep -c "^DONE form_one" "$LG/form_one.txt")" = 3 ] || fail "form_one"; echo "DONE form one-rate side" ;;
 lines)
   [ -e "$ROOT/GATES_GREEN" ] || fail "the gates are not green"
-  node "$HOST" lines "$ROOT" > "$LG/lines.txt" 2>&1; grep "^line" "$LG/lines.txt"; echo "DONE lines" ;;
+  node "$HOST" lines "$ROOT" > "$LG/lines.txt" 2>&1; grep "^line" "$LG/lines.txt"; node "$HOST" lines "$ROOT" > "$LG/lines_again.txt" 2>&1; cmp -s "$LG/lines.txt" "$LG/lines_again.txt" && echo "lines read twice: byte-equal" || fail "lines read twice differ"; echo "DONE lines" ;;
 second)
   R2="${ROOT}_2"; mkdir -p "$R2"
   for LL in 15 21 27; do L=$LL; D2="$R2/L$L"; mkdir -p "$D2"; cp "$ROOT/L$L/"*.req "$D2/"

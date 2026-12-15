@@ -1,0 +1,19 @@
+grace-sched: 010835-d81473 queued: holon:one-speed hold host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 010835-d81473 running (cap 2.5 GB, KSM merge on): nice -n 19 node one_speed_hold.mjs
+ONE-SPEED host 2 (forms 3b3a3a1d)
+(1) a_w at the ladder: 0.82: 0.0751364  0.86: 0.0794197  0.9: 0.0800000  0.95: 0.0800387  1: 0.0798332
+    words-only zero (a_w joined linearly, the log exact): 0.945783  HAND-6 linear in d: 0.946455
+    L(1) = -0.0670559   partners' log part at 1, L(1)/2 = -0.0335279
+    threshold: d_tot(1) > 0 exactly when c(1) > c* = 0.0207506
+    c = 0 (the partners' log part alone): zero in the window? NO (d_tot < 0 throughout)
+    d_tot at the ladder with c = 0: 0.82: -0.158065  0.86: -0.093839  0.9: -0.062964  0.95: -0.038267  1: -0.020751
+    lambda_z(c), c constant over the window: c=0.0208: 0.99984  c=0.022: 0.99595  c=0.025: 0.98654  c=0.03: 0.97185  c=0.04: 0.94583  c=0.05: 0.92383  c=0.06: 0.90503  c=0.08: 0.87564  c=0.1: 0.85450
+    the c that returns the zero to 0.946455: 0.039736  (the words' log part at 0.946455, -L/2 there: 0.039924 )
+(2) nodes: 36
+    K_b at the 35 nodes off the origin: least dK_b/dlambda over the window 0.000045 (> 0: no stationary point)
+    zone grid 48^3: least dK_b/dlambda 4.581e-5 ; zone mean of dK_b/dlambda at 0.8: 0.098468  0.85: 0.079396  0.9: 0.064414  0.946455: 0.053351  1: 0.043254
+    G/3 at the node orbits: 0.000000, 1.166667, 2.500000, 2.666667, 5.333333, 8.000000, 6.000000, 1.619327, 7.908538
+    first-order half-gap maxima in the window (lambda, G/3, node/pi): 0.883573 (5.3333; 0.000,1.000,1.000)  0.970031 (1.6193; -0.212,-0.212,-0.212)  0.981748 (8.0000; 1.000,1.000,1.000)  0.993102 (7.9085; -0.788,-0.788,-0.788)
+    the carrier's least node half-gap: maxima in the window 0.89128 (gap 0.76484) ; at 0.946455: 0.60446
+    nearest stationary point to 0.946455: distance 2.358e-2 ; match bar 1e-3: NO MATCH
+grace-sched: 010835-d81473 done: rc 0, 2 s, need 0.01 GB (memory.peak 0.01, estimate 1)

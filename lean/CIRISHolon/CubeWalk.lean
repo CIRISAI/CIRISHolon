@@ -36,12 +36,18 @@ ON THE OCTAHEDRON (how the thing is turned). On a wave a sub-step is a turn abou
   * `frame_fourteen`  After frame 0, on a wave of momentum `k = 2h` a cell: `C_a C_b C_c - i [C_b C_c S_a σ_a
                       + C_c S_b σ_b + S_c σ_c]` (`conformance/unify/lorentz3c_runs/geometry/NODES.md`, finding
                       1), and each coefficient spreads over 8, 8, 4, 2 places at sizes `1/8, 1/8, 1/4, 1/2`
-                      (`frame_spread`), so the shares are `1/8` unturned and `1/8` about `a` on the 8 corners,
-                      `1/4` about `b` on 4 edge middles, `1/2` about `c` on 2 face middles (`frame_shares`).
+                      (`frame_spread`), so the 8 corners together hold `1/8` unturned and `1/8` about `a`, the
+                       4 edge middles together `1/4` about `b`, the 2 face middles together `1/2` about `c` (`frame_shares`).
 
-RUN, not in this file: `home_cancels`, the beat's amplitude at zero displacement is zero (its 512 closed paths
-cancel). The host `conformance/unify/cube_walk_host.mjs` enumerates the 32,768 paths in exact Gaussian
-integers and prints it, beside `odd_eighths`' count.
+HOME CANCELS:
+
+  * `home_cancels`    The beat's amplitude at zero displacement is zero. Each frame is fourteen places with
+                      Gaussian-integer matrices over `8` (`kern`), tied to the closed forms with the axes turned
+                      one place a frame (`frame_one_closed`, `frame_two_closed`, `kern_is_frame`,
+                      `frames_are_kerns`); the beat is the sum over the `14^3 = 2744` triples
+                      (`product_expand`); the triples whose places add to zero add to the zero matrix, by kernel
+                      computation (`home_coeff_zero`, `decide`). The host `conformance/unify/cube_walk_host.mjs`
+                      reads the same on the 32,768 half-cell paths.
 
 No hypothesis of an earlier file is discharged here; the file reads `StraightLine`'s `frame`, `beat`, `rot`,
 `tmul`, `wave` and `ForcedThree.frame_spans_three_cells` as they stand.
@@ -373,6 +379,180 @@ theorem frame_fourteen_matrix (h : Fin 3 → ℝ) :
       Real.cos (2 * h 2) * Real.sin (2 * h 1), Real.sin (2 * h 2)⟩ := by
   rw [← toMat_wave, frame_fourteen]
 
+
+/-! ## 5. Home cancels: the beat's coefficient at the zero place -/
+
+set_option maxHeartbeats 1000000 in
+/-- **Frame 1 after its five sub-steps**, the axes turned one place from frame 0. -/
+theorem frame_one_closed (h : Fin 3 → ℝ) :
+    wave h (frame 1) = ⟨Real.cos (2 * h 0) * Real.cos (2 * h 1) * Real.cos (2 * h 2),
+      Real.sin (2 * h 0), Real.cos (2 * h 2) * Real.cos (2 * h 0) * Real.sin (2 * h 1),
+      Real.cos (2 * h 0) * Real.sin (2 * h 2)⟩ := by
+  have p1 := Real.sin_sq_add_cos_sq (h 1)
+  have p2 := Real.sin_sq_add_cos_sq (h 2)
+  simp only [frame, wave, waveSub, rot, tmul, Nat.cast_one, one_mul, Nat.cast_ofNat, cos2,
+    Real.sin_two_mul]
+  ext
+  · ring
+  · linear_combination (2 * Real.sin (h 0) * Real.cos (h 0) * (Real.sin (h 2) ^ 2 + Real.cos (h 2) ^ 2)) * p1
+      + (2 * Real.sin (h 0) * Real.cos (h 0)) * p2
+  · ring
+  · linear_combination ((Real.cos (h 0) ^ 2 - Real.sin (h 0) ^ 2) * (2 * Real.sin (h 2) * Real.cos (h 2))) * p1
+
+set_option maxHeartbeats 1000000 in
+/-- **Frame 2 after its five sub-steps**, the axes turned two places. -/
+theorem frame_two_closed (h : Fin 3 → ℝ) :
+    wave h (frame 2) = ⟨Real.cos (2 * h 0) * Real.cos (2 * h 1) * Real.cos (2 * h 2),
+      Real.cos (2 * h 1) * Real.sin (2 * h 0), Real.sin (2 * h 1),
+      Real.cos (2 * h 0) * Real.cos (2 * h 1) * Real.sin (2 * h 2)⟩ := by
+  have p2 := Real.sin_sq_add_cos_sq (h 2)
+  have p0 := Real.sin_sq_add_cos_sq (h 0)
+  simp only [frame, wave, waveSub, rot, tmul, Nat.cast_one, one_mul, Nat.cast_ofNat, cos2,
+    Real.sin_two_mul]
+  ext
+  · ring
+  · linear_combination ((Real.cos (h 1) ^ 2 - Real.sin (h 1) ^ 2) * (2 * Real.sin (h 0) * Real.cos (h 0))) * p2
+  · linear_combination (2 * Real.sin (h 1) * Real.cos (h 1) * (Real.sin (h 0) ^ 2 + Real.cos (h 0) ^ 2)) * p2
+      + (2 * Real.sin (h 1) * Real.cos (h 1)) * p0
+  · ring
+
+/-- Gaussian integers, computable: `(re, im)`. -/
+abbrev GI := ℤ × ℤ
+def gadd (x y : GI) : GI := (x.1 + y.1, x.2 + y.2)
+def gmul (x y : GI) : GI := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+/-- A two-by-two matrix of Gaussian integers, entries `(m00, m01, m10, m11)`. -/
+abbrev GM := GI × GI × GI × GI
+def mm (A B : GM) : GM :=
+  (gadd (gmul A.1 B.1) (gmul A.2.1 B.2.2.1), gadd (gmul A.1 B.2.1) (gmul A.2.1 B.2.2.2),
+   gadd (gmul A.2.2.1 B.1) (gmul A.2.2.2 B.2.2.1), gadd (gmul A.2.2.1 B.2.1) (gmul A.2.2.2 B.2.2.2))
+def ma (A B : GM) : GM := (gadd A.1 B.1, gadd A.2.1 B.2.1, gadd A.2.2.1 B.2.2.1, gadd A.2.2.2 B.2.2.2)
+def msc (c : ℤ) (A : GM) : GM := ((c * A.1.1, c * A.1.2), (c * A.2.1.1, c * A.2.1.2),
+  (c * A.2.2.1.1, c * A.2.2.1.2), (c * A.2.2.2.1, c * A.2.2.2.2))
+def gI : GM := ((1, 0), (0, 0), (0, 0), (1, 0))
+def gzero : GM := ((0, 0), (0, 0), (0, 0), (0, 0))
+/-- The Pauli matrices over the Gaussian integers. -/
+def gs : Fin 3 → GM
+  | ⟨0, _⟩ => ((0, 0), (1, 0), (1, 0), (0, 0))
+  | ⟨1, _⟩ => ((0, 0), (0, -1), (0, 1), (0, 0))
+  | ⟨2, _⟩ => ((1, 0), (0, 0), (0, 0), (-1, 0))
+/-- A place, in cells. -/
+abbrev Pl := ℤ × ℤ × ℤ
+def unitPl (a : Fin 3) (e : ℤ) : Pl :=
+  (if a = 0 then e else 0, if a = 1 then e else 0, if a = 2 then e else 0)
+def padd (x y : Pl) : Pl := (x.1 + y.1, x.2.1 + y.2.1, x.2.2 + y.2.2)
+def sgns : List ℤ := [1, -1]
+
+/-- **A frame as fourteen places**, eight times its amplitude: the 8 corners `ε_a a + ε_b b + ε_c c` carry
+    `1 - ε_a σ_a`, the 4 edge middles `ε_b b + ε_c c` carry `-2 ε_b σ_b`, the 2 face middles `ε_c c` carry
+    `-4 ε_c σ_c`. -/
+def kern (a b c : Fin 3) : List (Pl × GM) :=
+  (sgns.flatMap fun ea => sgns.flatMap fun eb => sgns.map fun ec =>
+    (padd (unitPl a ea) (padd (unitPl b eb) (unitPl c ec)), ma gI (msc (-ea) (gs a)))) ++
+  (sgns.flatMap fun eb => sgns.map fun ec =>
+    (padd (unitPl b eb) (unitPl c ec), msc (-2 * eb) (gs b))) ++
+  (sgns.map fun ec => (unitPl c ec, msc (-4 * ec) (gs c)))
+
+def toC (x : GI) : ℂ := (x.1 : ℂ) + (x.2 : ℂ) * I
+def toCM (A : GM) : M2 := !![toC A.1, toC A.2.1; toC A.2.2.1, toC A.2.2.2]
+def dotk (x : Pl) (k : Fin 3 → ℝ) : ℝ := (x.1 : ℝ) * k 0 + (x.2.1 : ℝ) * k 1 + (x.2.2 : ℝ) * k 2
+/-- A finite map from places to matrices, as a wave of momentum `k` a cell (divided by the scale `8`). -/
+def wavesum (K : List (Pl × GM)) (k : Fin 3 → ℝ) : M2 :=
+  (K.map fun p => (cexp (I * (dotk p.1 k : ℂ)) / 8) • toCM p.2).sum
+
+theorem expI (x : ℝ) : cexp (I * (x : ℂ)) = (Real.cos x : ℂ) + (Real.sin x : ℂ) * I := by
+  rw [mul_comm, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+
+/-- The closed form of a frame on axes `a b c b a`, at momentum `k` a cell. -/
+def frameForm (a b c : Fin 3) (k : Fin 3 → ℝ) : M2 :=
+  (Real.cos (k a) * Real.cos (k b) * Real.cos (k c) : ℂ) • 1
+    - I • ((Real.cos (k b) * Real.cos (k c) * Real.sin (k a) : ℂ) • sig a
+      + (Real.cos (k c) * Real.sin (k b) : ℂ) • sig b + (Real.sin (k c) : ℂ) • sig c)
+
+set_option maxHeartbeats 4000000 in
+/-- **The fourteen places are the frame**, for each of the beat's three frames. -/
+theorem kern_is_frame (k : Fin 3 → ℝ) :
+    wavesum (kern 0 1 2) k = frameForm 0 1 2 k ∧ wavesum (kern 1 2 0) k = frameForm 1 2 0 k ∧
+      wavesum (kern 2 0 1) k = frameForm 2 0 1 k := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+  · simp only [wavesum, kern, sgns, List.flatMap, List.map, List.flatten, List.cons_append,
+      List.nil_append, List.sum_cons, List.sum_nil, dotk, expI, frameForm]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [toCM, toC, gI, gs, ma, msc, gadd, unitPl, padd, sig, Matrix.one_apply,
+        Real.cos_add, Real.sin_add, Real.cos_neg, Real.sin_neg] <;>
+      apply Complex.ext <;> simp <;> ring
+
+theorem matWave_append (h : Fin 3 → ℝ) (l1 l2 : List SubStep) :
+    matWave h (l1 ++ l2) = matWave h l2 * matWave h l1 := by
+  induction l1 with
+  | nil => simp [matWave]
+  | cons s l ih => simp [matWave, ih, Matrix.mul_assoc]
+
+/-- **Each frame of the beat is its fourteen places**, at `k = 2 h` a cell, the axes turned one place a frame. -/
+theorem frames_are_kerns (h : Fin 3 → ℝ) :
+    matWave h (frame 0) = wavesum (kern 0 1 2) (fun a => 2 * h a) ∧
+      matWave h (frame 1) = wavesum (kern 1 2 0) (fun a => 2 * h a) ∧
+      matWave h (frame 2) = wavesum (kern 2 0 1) (fun a => 2 * h a) := by
+  obtain ⟨k0, k1, k2⟩ := kern_is_frame (fun a => 2 * h a)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [k0, ← toMat_wave, frame_fourteen]; simp only [toMat, frameForm]; push_cast; module
+  · rw [k1, ← toMat_wave, frame_one_closed]; simp only [toMat, frameForm]; push_cast; module
+  · rw [k2, ← toMat_wave, frame_two_closed]; simp only [toMat, frameForm]; push_cast; module
+
+theorem dotk_add (x y : Pl) (k : Fin 3 → ℝ) : dotk (padd x y) k = dotk x k + dotk y k := by
+  simp only [dotk, padd]; push_cast; ring
+
+/-- The product of three such maps is the sum over triples of places, the matrices multiplied, newest left. -/
+theorem product_expand (K0 K1 K2 : List (Pl × GM)) (k : Fin 3 → ℝ) :
+    wavesum K2 k * wavesum K1 k * wavesum K0 k =
+      (K0.map fun p0 => (K1.map fun p1 => (K2.map fun p2 =>
+        (cexp (I * (dotk (padd p2.1 (padd p1.1 p0.1)) k : ℂ)) / 512) •
+          (toCM p2.2 * toCM p1.2 * toCM p0.2)).sum).sum).sum := by
+  simp only [wavesum, ← List.sum_map_mul_right, ← List.sum_map_mul_left, List.map_map,
+    Function.comp_def]
+  congr 1; apply List.map_congr_left; intro p0 _
+  congr 1; apply List.map_congr_left; intro p1 _
+  congr 1; apply List.map_congr_left; intro p2 _
+  rw [dotk_add, dotk_add]
+  simp only [smul_mul_smul_comm, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  congr 1
+  push_cast
+  rw [mul_add, mul_add, Complex.exp_add, Complex.exp_add]
+  ring
+
+theorem toCM_mm (A B : GM) : toCM (mm A B) = toCM A * toCM B := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [toCM, toC, mm, gadd, gmul, Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;> ring_nf <;>
+    simp [Complex.ext_iff] <;> ring
+
+/-- The beat's triples of places, each with its place and its matrix product (Gaussian integers, `512` times). -/
+def triples (K0 K1 K2 : List (Pl × GM)) : List (Pl × GM) :=
+  K0.flatMap fun p0 => K1.flatMap fun p1 => K2.map fun p2 =>
+    (padd p2.1 (padd p1.1 p0.1), mm p2.2 (mm p1.2 p0.2))
+
+/-- The beat's coefficient at the zero place: the triples whose places add to zero, their matrices added. -/
+def homeCoeff (K0 K1 K2 : List (Pl × GM)) : GM :=
+  ((triples K0 K1 K2).filter (fun q => q.1 = (0, 0, 0))).foldr (fun q acc => ma q.2 acc) gzero
+
+set_option maxRecDepth 100000 in
+/-- **Home cancels**, by kernel computation over the `14^3 = 2744` triples: the beat's coefficient at the zero
+    place is the zero matrix. -/
+theorem home_coeff_zero : homeCoeff (kern 0 1 2) (kern 1 2 0) (kern 2 0 1) = gzero := by
+  decide
+
+/-- **Home cancels, tied to the walk.** On a wave of `h` a half-cell, the beat is the sum over the triples of
+    the three frames' fourteen places (`frames_are_kerns`, `product_expand`), and the triples whose places add
+    to zero add to the zero matrix (`home_coeff_zero`): the amplitude to be back at the start after one beat is
+    zero. -/
+theorem home_cancels (h : Fin 3 → ℝ) :
+    matWave h beat = ((kern 0 1 2).map fun (p0 : Pl × GM) => ((kern 1 2 0).map fun (p1 : Pl × GM) =>
+        ((kern 2 0 1).map fun (p2 : Pl × GM) =>
+        (cexp (I * (dotk (padd p2.1 (padd p1.1 p0.1)) (fun a => 2 * h a) : ℂ)) / 512) •
+          (toCM p2.2 * toCM p1.2 * toCM p0.2)).sum).sum).sum ∧
+      homeCoeff (kern 0 1 2) (kern 1 2 0) (kern 2 0 1) = gzero := by
+  obtain ⟨f0, f1, f2⟩ := frames_are_kerns h
+  refine ⟨?_, home_coeff_zero⟩
+  rw [show beat = frame 0 ++ frame 1 ++ frame 2 from rfl, matWave_append, matWave_append, f0, f1, f2,
+    ← Matrix.mul_assoc, product_expand]
 end Octahedron
 
 end CIRISHolon.CubeWalk

@@ -1,0 +1,60 @@
+grace-sched: 201159-e46e94 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KOhx34.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KOhx34: 648 requests, elapsed 47.5 s at 3 threads
+grace-sched: 201246-8e0d8b running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KOhx12.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KOhx12: 648 requests, elapsed 45.9 s at 3 threads
+grace-sched: 201332-92dd01 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KOhx14.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KOhx14: 648 requests, elapsed 44.7 s at 3 threads
+grace-sched: 201417-13b16f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KO1x34.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KO1x34: 648 requests, elapsed 50.4 s at 3 threads
+grace-sched: 201507-ca5d47 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KO1x12.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KO1x12: 648 requests, elapsed 44.4 s at 3 threads
+grace-sched: 201552-dffe11 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KO1x14.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KO1x14: 648 requests, elapsed 40.9 s at 3 threads
+grace-sched: 201633-bcf570 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KO2x34.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KO2x34: 648 requests, elapsed 52.3 s at 3 threads
+grace-sched: 201725-5aff42 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KO2x12.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KO2x12: 648 requests, elapsed 49.4 s at 3 threads
+grace-sched: 201814-b912dc running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KO2x14.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KO2x14: 648 requests, elapsed 45.7 s at 3 threads
+grace-sched: 201900-ea76e4 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KFhx34.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KFhx34: 648 requests, elapsed 51.4 s at 3 threads
+grace-sched: 201952-383e4b running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KFhx12.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KFhx12: 648 requests, elapsed 51.8 s at 3 threads
+grace-sched: 202043-d3f4d2 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KFhx14.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KFhx14: 648 requests, elapsed 49.7 s at 3 threads
+grace-sched: 202133-b5c19b running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KF1x34.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KF1x34: 648 requests, elapsed 44.4 s at 3 threads
+grace-sched: 202218-596557 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KF1x12.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KF1x12: 648 requests, elapsed 43.2 s at 3 threads
+grace-sched: 202301-67db7e running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KF1x14.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KF1x14: 648 requests, elapsed 41.7 s at 3 threads
+grace-sched: 202343-0670b8 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KF2x34.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KF2x34: 648 requests, elapsed 44.2 s at 3 threads
+grace-sched: 202427-a420eb running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KF2x12.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KF2x12: 648 requests, elapsed 52.0 s at 3 threads
+grace-sched: 202519-cc194b running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs KF2x14.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 KF2x14: 648 requests, elapsed 54.4 s at 3 threads
+grace-sched: 202613-ac39f0 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs SO.req /home/emoore/C
+mr1_run: 648 of 648 records answered
+lane L21 SO: 648 requests, elapsed 445.0 s at 3 threads
+grace-sched: 203338-4bc888 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs SF.req /home/emoore/C
+mr1_run: 648 of 648 records answered
+lane L21 SF: 648 requests, elapsed 421.6 s at 3 threads

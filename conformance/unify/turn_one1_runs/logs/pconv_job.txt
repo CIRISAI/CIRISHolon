@@ -1,0 +1,4 @@
+grace-sched: 222157-fa1b38 queued: holon:c131 turn-one1 form P-CONV, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 222157-fa1b38 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../six_spin/sixspin_one.mjs lev /home/emoore/CIRISHolon/.claude/data-tone/L21/KO1x12.req.ref PC [0.02141188238
+sixspin_one lev: tag PC, L 21, turn [0.021411882388725895,0,0,0,0.021411882388725895,0,0,0.021411882388725895,0,0,0,0.021411882388725895,0,0.021411882388725895,0], strength 0.0038986305298824853, place 0, 108 modes, 0 converged
+grace-sched: 222157-fa1b38 done: rc 0, 25 s, need 0.03 GB (memory.peak 0.04, estimate 0.5)

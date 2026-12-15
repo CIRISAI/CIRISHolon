@@ -1,0 +1,1 @@
+G-TURN box 27 GREEN: 0 of 14904 requests differ from the written vectors

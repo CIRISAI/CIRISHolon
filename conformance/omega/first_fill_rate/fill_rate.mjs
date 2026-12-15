@@ -49,7 +49,7 @@ const nOf = (z) => (z / zF) ** 2;     // H0's frame: z(n) = z_first sqrt(n)
 // integral of D * Delta, with Delta' = -(D + rate(z)) Delta outside the write and Delta = deficit(z) inside it
 function deficitIntegral(rateX, deficitInWrite, zWhole) {
   // deficitInWrite(z): x_ref - x_walk while the write runs (z < zWhole); afterwards Delta decays under D + rateX
-  let I = 0, Delta = deficitInWrite ? deficitInWrite(zS) : Neq(zS), xref = 0;
+  let I = 0, Delta = deficitInWrite ? deficitInWrite(zS) : Neq(zS), xref = 0, handover = 0;
   let prevF = D(zS) * Delta;
   for (let i = 1; i <= NSTEP; i++) {
     const z0 = zS + (i - 1) * hz, z1 = z0 + hz, zm = z0 + hz / 2;
@@ -59,15 +59,17 @@ function deficitIntegral(rateX, deficitInWrite, zWhole) {
     if (deficitInWrite && z1 < zWhole) {
       Delta = deficitInWrite(z1);
     } else if (deficitInWrite && z0 < zWhole) {
-      Delta = xref;                         // at the write's end x_walk = 0, so Delta = x_ref - 0
-    } else {
+      // at the write's end x_walk = 0 and x_ref is the filled run's own small excess over N_eq: a persisting offset
+      // in the start, of the kind the record calibrates by its two filled starts (Z0 and z_s), not by line G
+      handover = xref; Delta = 0;
+    } else if (!deficitInWrite) {
       Delta = Delta * Math.exp(-(dm + rateX(zm)) * hz);
     }
     const f = D(z1) * Delta;
     I += 0.5 * (prevF + f) * hz;
     prevF = f;
   }
-  return I;
+  return deficitInWrite ? [I, handover] : I;
 }
 
 const out = [];
@@ -100,12 +102,18 @@ const profiles = [
 ];
 p(`\nthe walk's write: profile, I_w, I_w / I_G(1), dA_w = c I_w (c from min to max), R_w = 1 - dA_w / A2, eta_w`);
 const IG1 = deficitIntegral(() => 1 / zF, null, 0);
+// the record's start sensitivity: filled at Z0 = 0.01 and at z_s (FIRST_HEAT3_CELL_RESULTS.md): A(Z0), A(z_s)
+const AZ0 = 1.2540024e-3, Azs = 1.2539937e-3, Z0 = 1e-2;
+const sStart = ((AZ0 - Azs) / AZ0) / (Neq(Z0) - Neq(zS));
+p(`  start sensitivity from the record: relative dA per unit of N offset ${sStart.toExponential(4)} (N_eq(Z0) - N_eq(z_s) = ${(Neq(Z0) - Neq(zS)).toExponential(4)})`);
 const etaFilled = a * d * A2 / nP;
 p(`  eta of the filled start at the cell's fixed point, a d A2 / n' = ${etaFilled.toExponential(5)} (the loop's own, measured ${etaObs})`);
 for (const [name, w, nWhole] of profiles) {
   const zWhole = zF * Math.sqrt(nWhole);
-  const I = deficitIntegral((z) => 0, (z) => (1 - w(nOf(z))) * Neq(z), zWhole);
-  const Rlo = 1 - cMax * I / A2, Rhi = 1 - cMin * I / A2;
+  const [I, hand] = deficitIntegral((z) => 0, (z) => (1 - w(nOf(z))) * Neq(z), zWhole);
+  const dRhand = sStart * hand;
+  const Rlo = 1 - cMax * I / A2 - dRhand, Rhi = 1 - cMin * I / A2 - dRhand;
+  p(`    write phase: 1 - R = ${(cMax * I / A2).toExponential(3)};  handover offset x_ref(z_whole) ${hand.toExponential(4)}, its share ${dRhand.toExponential(3)}`);
   p(`  ${name}`);
   p(`    z_whole ${zWhole.toExponential(5)}  I_w ${I.toExponential(5)}  I_w/I_G(1) ${(I / IG1).toFixed(5)}  R_w ${Rlo.toFixed(6)} to ${Rhi.toFixed(6)}  1-R_w <= ${(1 - Rlo).toExponential(3)}  eta_w ${(etaFilled * Rlo).toExponential(5)} to ${(etaFilled * Rhi).toExponential(5)}`);
   // the line-G point with the same deficit integral

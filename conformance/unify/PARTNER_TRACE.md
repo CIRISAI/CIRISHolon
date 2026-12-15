@@ -5,6 +5,12 @@ zero errors, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`; two
 exit 1). Campaigns 88 and 136. A derivation, landed on the research lead's word of 2026-12-14; PARTNER-READ-1's
 forecast, now a theorem.
 
+misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR, M-HOMOG, M-VOLUME-SCALE. M-LOOP-BLIND: no loop value is given here
+(LORENTZ2's loop is cited, not read). M-PLANT-OBS and M-PLANT-SECTOR: the two Lean plants are nonzero in the sector
+the theorem states, the partner's frame (one drops the factor 2 of `partner_frame`, one drops the Hermitian part and
+claims `T` itself scalar, false by its `sin K_b tau_x` term). M-HOMOG and M-VOLUME-SCALE: the identity is pointwise in
+`k` and holds at every mode; no lattice size or local average enters it.
+
 ## The finding
 
 **The read's mix acts on the word-and-mirror index and is the identity on spin, so it commutes with the spin trace.

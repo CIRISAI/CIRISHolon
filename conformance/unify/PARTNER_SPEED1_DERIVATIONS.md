@@ -44,7 +44,22 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
    zeros are `V +- omega`, with the vacuum energy taken over the positive-Krein-norm modes. Owed before item 4 closes:
    the second-order static energy of that pencil (a quadratic-eigenvalue perturbation with the Krein norm) on the
    carrier, in the normalisation `vacuum_cancels` fixes, and its gate against the word's scalar response at `q -> 0`
-   (G-W9's uniform-potential charge). Earlier wording of this item, kept for the record: At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
+   (G-W9's uniform-potential charge).
+   **The time component, closed (2026-12-14; `lean/CIRISHolon/PartnerTime.lean`, zero errors, plant refused).** With
+   LORENTZ2's time links the pencil's zeros are `V +- omega` exactly (`pencil_zero`), of opposite Krein norm
+   (`krein_opposite`), and the vacuum `(1/2)(theta_+ - theta_-)` is unmoved by a uniform potential at every order
+   (`vacuum_uniform`). **The second-order formula (committed before its host).** For `V(x) = 2 V0 cos(q.x)` and the
+   pencil `L(theta) = Phi_V e^{i theta} + Phi_V* e^{-i theta} - K`, `L0 = 2 cos theta - kappa_k`, `L1 = 2 V sin theta`,
+   `L2 = -V^2 cos theta`; a mode at `k` with `theta_0 = +-omega_k` moves at second order by
+   `theta_2 = -[<L2> - <L1 R L1>] / <L0'>`, `R = (2 cos theta_0 - kappa)^{-1}` on `k +- q`, `<L0'> = -2 sin theta_0`. Its
+   vacuum per selectron, `(1/2)(theta_2(omega) - theta_2(-omega))`, is
+   `E2(k; q) = -V0^2 [cot omega_k + 2 sin omega_k sum_+- 1/(kappa_k - kappa_{k+-q})]`, and on the zone (shifting the
+   second sum by `-+q`, `divided_cot`) the same integral as the pair form
+   `E2_sym(k; q) = -V0^2 [cot omega_k - (1/2) sum_+- cot((omega_k + omega_{k+-q}) / 2)]`, zero at `q = 0` pointwise
+   (`pair_form_uniform`), the charged scalar's pair creation in the continuum (`pair_form_continuum`). On the carrier
+   `kappa_k = 2 cos Phi_k`, `cos Phi = s cos K_b` (`s` the beat's half trace, `K_b` HAND-8's F3 at strength one), two
+   selectrons: `I_phi^sel(k; q) = 2 E2_sym(k; q) / V0^2`.
+   Earlier wording of this item, kept for the record: At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
    (tr_spin W[A] + h.c.)` is not proportional to `1` on the mirror index; the time component enters LORENTZ2 T1''s
    pencil with the Krein norm and the charge `e^{-3 i phi}` a beat. To write: `K[A]` to second order in `A`, the
    seagull, the Ward identity (a G-W3-type gate) and light massless with the seagull in (a G-Z5-type gate).

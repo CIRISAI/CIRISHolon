@@ -1,0 +1,1 @@
+G-WARD (pointwise, 200 points x 3 axes): worst 2.280e-7 against 1e-6: GREEN; P-WARD (mass undressed): worst 2.745e0: convicts true

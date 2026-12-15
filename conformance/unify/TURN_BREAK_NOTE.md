@@ -96,6 +96,6 @@ families' pairing (131).
 
 ## The record
 
-- `lean/CIRISHolon/TurnBreak.lean`: 8 theorems, zero errors, no `sorry`, no `axiom`. The plant (the variance `329/36`
+- `lean/CIRISHolon/TurnBreak.lean`: 7 theorems, zero errors, no `sorry`, no `axiom`. The plant (the variance `329/36`
   made `330/36`, namespace renamed) is refused.
 - `light_families/lf_turnone.mjs` (committed before its run, `5e1a02c0`), `lf_turnone.txt`.

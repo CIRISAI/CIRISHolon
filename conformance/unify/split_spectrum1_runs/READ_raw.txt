@@ -1,0 +1,111 @@
+SPLIT-SPECTRUM-1 (stake 0276ac51): 8 pi (bits 0x403921fb54442d18) at M_h 1.353e16; y_U = 1/sqrt 3; mode raw; plant None
+G-SCAN: GREEN G-HALF strings ["1.2795100000000008e2", "2.3196154277428394e-1", "1.1739215696134919e-1", "5.9969999023586040e-1"]; G-SIGN r [0.9954860581756104, 0.9962368800920821, 1.0081025636123149]
+G-BOUND: GREEN worst relative 1.164e-16 (reads the inputs back)
+G-TWIN: GREEN worst relative 1.277e-13 against the analytic one-loop solution
+G-TACHYON: GREEN Ok spectrum, mu 1472.323, m_A 310.813
+G-CONS: GREEN Q 1885.3105 > T_SUSY 210.5467: true; worst relative 2.134e-15
+G-QFIX: GREEN |sqrt(m_t1 m_t2)/Q - 1| = 5.733e-5
+G-TAU: GREEN tan beta 49.130334255 bracketed true
+G-ITER: GREEN closed true in 3 passes
+G-EQ9: GREEN 109.8255, 124.3610 (HIGGS-1: 109.8255, 124.3610)
+G-CUT: GREEN 3851 survivors, 3440 pass (record 3851, 3440)
+gates: ALL GREEN
+  grid M 200.000000 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 206.819684 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 213.871909 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 221.164603 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 228.705967 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 236.504480 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 244.568909 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 252.908323 Err (no tau root in the tan beta bracket)
+  grid M 261.532097 Err (no tau root in the tan beta bracket)
+  grid M 270.449929 Err (no tau root in the tan beta bracket)
+  grid M 279.671844 Err (no tau root in the tan beta bracket)
+  grid M 289.208213 Err (no tau root in the tan beta bracket)
+  grid M 299.069756 Err (no tau root in the tan beta bracket)
+  grid M 309.267563 Err (no tau root in the tan beta bracket)
+  grid M 319.813098 Err (no tau root in the tan beta bracket)
+  grid M 330.718220 Err (no tau root in the tan beta bracket)
+  grid M 341.995189 Err (no tau root in the tan beta bracket)
+  grid M 353.656685 Err (no tau root in the tan beta bracket)
+  grid M 365.715820 Err (no tau root in the tan beta bracket)
+  grid M 378.186152 Err (no tau root in the tan beta bracket)
+  grid M 391.081703 Err (no tau root in the tan beta bracket)
+  grid M 404.416971 Err (no tau root in the tan beta bracket)
+  grid M 418.206952 Err (no tau root in the tan beta bracket)
+  grid M 432.467148 Err (no tau root in the tan beta bracket)
+  grid M 447.213595 Err (no tau root in the tan beta bracket)
+  grid M 462.462873 Err (no tau root in the tan beta bracket)
+  grid M 478.232127 Err (no tau root in the tan beta bracket)
+  grid M 494.539087 Ok residual +0.441354217
+  grid M 511.402090 Ok residual +0.396796947
+  grid M 528.840093 Ok residual +0.352312661
+  grid M 546.872706 Ok residual +0.307861820
+  grid M 565.520202 Ok residual +0.263473382
+  grid M 584.803548 Ok residual +0.219131705
+  grid M 604.744425 Ok residual +0.174832947
+  grid M 625.365256 Ok residual +0.130573700
+  grid M 646.689223 Ok residual +0.086350921
+  grid M 668.740305 Ok residual +0.042161892
+  grid M 691.543294 Ok residual -0.001995833
+  grid M 715.123828 Ok residual -0.046124453
+  grid M 739.508422 Ok residual -0.090225956
+  grid M 764.724491 Ok residual -0.134302142
+  grid M 790.800389 Ok residual -0.178354645
+  grid M 817.765434 Ok residual -0.222384953
+  grid M 845.649944 Ok residual -0.266350109
+  grid M 874.485272 Ok residual -0.310336970
+  grid M 904.303839 Ok residual -0.354305373
+  grid M 935.139173 Ok residual -0.398256355
+  grid M 967.025942 Ok residual -0.442190868
+  grid M 1000.000000 Ok residual -0.486109786
+  grid M 1034.098421 Ok residual -0.530013914
+  grid M 1069.359545 Ok residual -0.573903991
+  grid M 1105.823017 Ok residual -0.617780701
+  grid M 1143.529836 Ok residual -0.661644673
+  grid M 1182.522398 Ok residual -0.705496489
+  grid M 1222.844545 Ok residual -0.749336686
+  grid M 1264.541613 Ok residual -0.793165761
+  grid M 1307.660486 Ok residual -0.836984173
+  grid M 1352.249644 Ok residual -0.880792349
+  grid M 1398.359222 Ok residual -0.924590682
+  grid M 1446.041064 Ok residual -0.968379537
+  grid M 1495.348781 Ok residual -1.012159252
+  grid M 1546.337814 Ok residual -1.055930140
+  grid M 1599.065492 Ok residual -1.099692492
+  grid M 1653.591101 Ok residual -1.143446577
+  grid M 1709.975947 Ok residual -1.187192644
+  grid M 1768.283427 Ok residual -1.230930924
+  grid M 1828.579100 Ok residual -1.274661633
+  grid M 1890.930760 Ok residual -1.318384968
+  grid M 1955.408514 Ok residual -1.362101112
+  grid M 2022.084857 Ok residual -1.405810237
+  grid M 2091.034758 Ok residual -1.449512499
+  grid M 2162.335742 Ok residual -1.493208044
+  grid M 2236.067977 Ok residual -1.536897007
+  grid M 2312.314365 Ok residual -1.580579510
+  grid M 2391.160635 Ok residual -1.624255670
+  grid M 2472.695437 Ok residual -1.667925590
+  grid M 2557.010448 Ok residual -1.711589368
+  grid M 2644.200467 Ok residual -1.755247093
+  grid M 2734.363529 Ok residual -1.798898846
+  grid M 2827.601008 Ok residual -1.842544702
+  grid M 2924.017738 Ok residual -1.886184728
+  grid M 3023.722127 Ok residual -1.929818987
+  grid M 3126.826278 Ok residual -1.973447534
+  grid M 3233.446117 Ok residual -2.017070421
+  grid M 3343.701525 Ok residual -2.060687692
+  grid M 3457.716468 Ok residual -2.104299389
+  grid M 3575.619141 Ok residual -2.147905547
+  grid M 3697.542108 Ok residual -2.191506200
+  grid M 3823.622457 Ok residual -2.235101374
+  grid M 3954.001946 Ok residual -2.278691094
+  grid M 4088.827170 Ok residual -2.322275380
+  grid M 4228.249721 Ok residual -2.365854251
+  grid M 4372.426361 Ok residual -2.409427719
+  grid M 4521.519197 Ok residual -2.452995796
+  grid M 4675.695863 Ok residual -2.496558490
+  grid M 4835.129710 Ok residual -2.540115807
+  grid M 5000.000000 Ok residual -2.583667749
+R M 6.90495729011122194e2 tb 4.90572010048505405e1 1/alpha_em 1.27951000000000022e2 sin2 2.31942507750096283e-1 alpha_s 1.21783279595203298e-1 M_t 1.61133401731692658e2 gluino 1.58719110724863708e3 stop1 1.21099313733005511e3 stop2 1.38429574111903798e3 Q 1.29397679420922691e3
+DONE

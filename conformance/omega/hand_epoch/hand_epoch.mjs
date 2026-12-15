@@ -9,7 +9,7 @@ const e2light = 3 / 16;            // Whole.whole_of_sixteen: light's coupling s
 const g2force = 1 / 2;             // Whole.whole_of_sixteen: a force's coupling squared
 const alphaMZ = 1 / 127.95;        // measured: alpha_em at M_Z (PDG), the low end of the running below M*
 const e2MZ = 4 * Math.PI * alphaMZ;
-const tJoin = 4.280e4, tJoinLo = 42660, tJoinHi = 42960;  // RIPPLES_EPOCH_NOTE.md, epoch_window
+const tJoin = 2.140e4, tJoinLo = 21330, tJoinHi = 21480;  // RIPPLES_EPOCH_NOTE.md, epoch_window as corrected at 4793e01b (holder radius 6 t)
 const tFF = 116.55, tFFerr = 0.41;  // RIPPLES_SIZE notes: the first-frame law's last holder
 // H0 (FIRST_HEAT3_STAKE.md): T(n) = M_Pl / sqrt(2 h a n)
 const MPl = 1.220890e19, h = 25.1067, a = Math.sqrt(16 * Math.log(2) / 9);  // cell a^2 = 16 ln 2 / 9
@@ -21,12 +21,12 @@ for (const [name, X] of [["X_0 (lambda=1)", X0], ["X* (lambda*)", Xstar], ["X_F 
   const eps = e2light * X;
   console.log(`${name}: eps = ${f(eps, 6)}; gap nu/eps = ${f(nu / eps, 6)} frames; ` +
     `meets nu/(2t) at t = nu/(2 eps) = ${f(nu / (2 * eps), 6)}; ` +
-    `ratio to nu/(2 t) at 4.280e4: ${f(eps / (nu / (2 * tJoin)), 5)}; at 116.55: ${f(eps / (nu / (2 * tFF)), 5)}`);
+    `ratio to nu/(2 t) at 2.140e4: ${f(eps / (nu / (2 * tJoin)), 5)}; at 116.55: ${f(eps / (nu / (2 * tFF)), 5)}`);
 }
 console.log(`force's coupling 1/2: eps = X_0/2 = ${f(g2force * X0, 6)}, gap ${f(nu / (g2force * X0), 5)} (PLACE-MOVE-1 read 48)`);
 
 console.log("# the bound nu/(2t)");
-console.log(`at 4.280e4: ${f(nu / (2 * tJoin), 5)} (window ${f(nu / (2 * tJoinHi), 5)} .. ${f(nu / (2 * tJoinLo), 5)})`);
+console.log(`at 2.140e4: ${f(nu / (2 * tJoin), 5)} (window ${f(nu / (2 * tJoinHi), 5)} .. ${f(nu / (2 * tJoinLo), 5)})`);
 console.log(`at 116.55 +- 0.41: ${f(nu / (2 * tFF), 5)} (${f(nu / (2 * (tFF + tFFerr)), 5)} .. ${f(nu / (2 * (tFF - tFFerr)), 5)})`);
 console.log(`frame met by X_0 hand, 64.0, against 116.55: off by ${f((tFF - nu / (2 * e2light * X0)) / tFFerr, 4)} of the error`);
 
@@ -35,7 +35,7 @@ const T = n => MPl / Math.sqrt(2 * h * a * n);
 const nStar = (MPl / Mstar) ** 2 / (2 * h * a);
 console.log(`a = ${f(a, 5)}; frame of M*: ${f(nStar, 5)}; T(116.55) = ${f(T(tFF), 4)} GeV; T(4.280e4) = ${f(T(tJoin), 4)} GeV; T(1e5) = ${f(T(1e5), 4)} GeV`);
 console.log(`below M*: e^2 in [${f(e2MZ, 4)}, ${f(e2light, 4)}]; eps in [${f(e2MZ * X0, 4)}, ${f(e2light * X0, 4)}]; ` +
-  `ratio at 4.280e4 in [${f(e2MZ * X0 / (nu / (2 * tJoin)), 4)}, ${f(e2light * X0 / (nu / (2 * tJoin)), 4)}]`);
+  `ratio at 2.140e4 in [${f(e2MZ * X0 / (nu / (2 * tJoin)), 4)}, ${f(e2light * X0 / (nu / (2 * tJoin)), 4)}]`);
 
 console.log("# the move at the beat, unread Fejer form (PLACE_MOVE1_STAKE.md section 2): w0 = sin^2(3Dt)/(9 sin^2(Dt)), D = 2 pi eps");
 for (const eps of [X0 / 2, X0, e2light * X0]) {

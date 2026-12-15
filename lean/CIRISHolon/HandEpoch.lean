@@ -11,7 +11,7 @@ The record's statements this file stands on, each named on the theorem that uses
   * HAND-5 (run): `X_0 = delta_f(1) = 0.0213699295377` per unit of `e^2`;
   * PLACE-MOVE-1 (run): the place moves every `nu / eps` frames, `nu = 0.5129`;
   * RIPPLES-EPOCH: a write at frame `t` is whole only with no move for `2 t` after it; the measured size puts the last
-    move at `42660 < t < 42960` (the join's law) or `116.55 +- 0.41` (the first-frame law).
+    move at `21330 < t < 21480` (the join's law) or `116.55 +- 0.41` (the first-frame law).
 
 PROVED:
 
@@ -22,9 +22,9 @@ PROVED:
   * `meets_iff`            `eps <= nu / (2 t)` exactly when `t <= nu / (2 eps)`.
   * `meets_frame`          At `X_0` the hand meets the bound at `64.00 < t < 64.01` frames and never after.
   * `steady_never_whole`   A place moving every `g > 0` frames from frame `g` keeps no whole write.
-  * `fails_at_join_epoch`  At `t > 42660` the hand is more than `666` times `nu / (2 t)`.
+  * `fails_at_join_epoch`  At `t > 21330` the hand is more than `333` times `nu / (2 t)`.
   * `fails_below_meeting`  With `e2 >= 4 pi / 127.95` (the measured `alpha_em(M_Z)` as the floor of the running) it is
-                           still more than `345` times.
+                           still more than `172` times.
   * `fails_at_first_law`   At `t >= 116.14` it is more than `1.8` times `nu / (2 t)`.
 -/
 import Mathlib.Tactic
@@ -80,27 +80,27 @@ theorem steady_never_whole (g : ℝ) (hg : 0 < g) (k : ℕ) :
   have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   intro h; nlinarith
 
-/-- **At the join's epoch the record's hand is more than `666` times the bound.** -/
-theorem fails_at_join_epoch (t : ℝ) (ht : 42660 < t) :
-    666 * (0.5129 / (2 * t)) < 3 / 16 * 0.0213699295377 := by
+/-- **At the join's epoch the record's hand is more than `333` times the bound.** -/
+theorem fails_at_join_epoch (t : ℝ) (ht : 21330 < t) :
+    333 * (0.5129 / (2 * t)) < 3 / 16 * 0.0213699295377 := by
   have htp : 0 < t := by linarith
-  have h1 : 0.5129 / (2 * t) < 0.5129 / (2 * 42660) :=
+  have h1 : 0.5129 / (2 * t) < 0.5129 / (2 * 21330) :=
     div_lt_div_of_pos_left (by norm_num) (by norm_num) (by linarith)
-  have h2 : 666 * ((0.5129 : ℝ) / (2 * 42660)) < 3 / 16 * 0.0213699295377 := by norm_num
+  have h2 : 333 * ((0.5129 : ℝ) / (2 * 21330)) < 3 / 16 * 0.0213699295377 := by norm_num
   linarith
 
-/-- **Below the meeting scale the coupling runs down, and the hand stays above `345` times the bound.** With
+/-- **Below the meeting scale the coupling runs down, and the hand stays above `172` times the bound.** With
 `e2 >= 4 pi / 127.95` (the measured `alpha_em(M_Z) = 1/127.95`, the floor of the running) and `X = X_0`. -/
-theorem fails_below_meeting (e2 t : ℝ) (he : 4 * π / 127.95 ≤ e2) (ht : 42660 < t) :
-    345 * (0.5129 / (2 * t)) < e2 * 0.0213699295377 := by
+theorem fails_below_meeting (e2 t : ℝ) (he : 4 * π / 127.95 ≤ e2) (ht : 21330 < t) :
+    172 * (0.5129 / (2 * t)) < e2 * 0.0213699295377 := by
   have hp := Real.pi_gt_d4
   have h0 : (4 * 3.1415 / 127.95 : ℝ) < e2 := by
     have : (4 * 3.1415 / 127.95 : ℝ) < 4 * π / 127.95 := by
       apply div_lt_div_of_pos_right _ (by norm_num); linarith
     linarith
-  have h1 : 0.5129 / (2 * t) < 0.5129 / (2 * 42660) :=
+  have h1 : 0.5129 / (2 * t) < 0.5129 / (2 * 21330) :=
     div_lt_div_of_pos_left (by norm_num) (by norm_num) (by linarith)
-  have h2 : 345 * ((0.5129 : ℝ) / (2 * 42660)) < (4 * 3.1415 / 127.95) * 0.0213699295377 := by norm_num
+  have h2 : 172 * ((0.5129 : ℝ) / (2 * 21330)) < (4 * 3.1415 / 127.95) * 0.0213699295377 := by norm_num
   nlinarith
 
 /-- **At the first-frame law's frame the record's hand is more than `1.8` times the bound.** At `t >= 116.14`

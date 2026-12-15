@@ -111,7 +111,7 @@ the two forms' level vectors give, against the measured `|V_us|`, `|V_cb|`, `|V_
   (`87171158..`) byte for byte. EXACT.
 - **G-FORM-B.** At each rung cell (3 boxes by 3 strengths, `s = 0`), for each light rank `i`, the median over modes of
   the kernel's channel (b) light rate over the form's level of that rank lies in `[0.875, 1.125]` (TURN-SPREAD-1's band).
-- **G-WORDBLIND.** On channel (a), at every rung cell and start, `US`, `CB` and `UB` lie at or under
+- **G-WORDBLIND** (bar `16 L x 2^-52 / g`). On channel (a), at every rung cell and start, `US`, `CB` and `UB` lie at or under
   `b_W = 16 L x 2^-52 / g`, with `g` the smallest distance between two of the six roots in `z` at that mode: the
   rounding of a level (TURN-SPREAD-1's G-PLACE bar) over the gap is the largest turn of a vector that rounding allows.
   This is `word_blind_mixing_diagonal` read on the instrument.
@@ -120,6 +120,8 @@ the two forms' level vectors give, against the measured `|V_us|`, `|V_cb|`, `|V_
 ## 5. Plants
 
 plants:
+
+Each plant is nonzero in the sector the plant acts on, named in its row with its carrier.
 
 | plant | the fault | gate or line | the sector | it fails when |
 |---|---|---|---|---|
@@ -173,9 +175,10 @@ holds only at the rung: the hand's lines take what fires.
 - **BOX:** the box's scale (MOVING-READ-1's T5), staked.
 - **NOT-READ:** the gate is printed; the read is owed on a fixed instrument.
 
-misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-VOLUME-SCALE, M-PARITY-PROTECT, M-PROVENANCE-OVERREACH
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-VOLUME-SCALE, M-PARITY-PROTECT, M-PROVENANCE-OVERREACH, M-HOMOG
 
 - M-PLANT-OBS, M-PLANT-SECTOR: every plant names its gate, its sector and its failing condition.
 - M-VOLUME-SCALE: three boxes, the BOX branch before any hit.
 - M-PARITY-PROTECT: the mirror's parity is printed with each level vector; no line assumes it.
 - M-PROVENANCE-OVERREACH: each digest names what it digests.
+- M-HOMOG: the read is local to the plane; the word enters by the spin sign, an inhomogeneity the lines read and do not assume.

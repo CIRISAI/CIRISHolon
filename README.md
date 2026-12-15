@@ -1,14 +1,38 @@
 # CIRISHolon
 
-Holon is a simulation engine and a research record built on one question: when is a summary
-of a system a real thing? Its answer, a summary whose next state follows from the summary
-alone, is proved in Lean, measured on water built from first principles, and used to build a
-physics and graphics engine in which every level of detail is a certified view of the level
-below. Out of that work came a theory of the universe itself, the frame: space is cells, time
-is frames, and the geometry of that walk forces the speed of light, charge in thirds, antimatter
-and one generation of matter. Counted fairly against the Standard Model and a smooth grand
-unified theory, it derives 15 of 18 rows against their 2 and 7, with no free parameter
-(`STEELMAN.md`). What it still owes is named as runs, each a campaign.
+Picture a grid of cells. In one tick, a pattern can move at most one cell along each axis.
+We call a tick a *frame*. It takes five steps. Turn the order of the axes each frame and
+after three frames you have a *beat*. You can run the whole walk backwards.
+
+Here is a small surprise. On a grid 32 cells across, some waves come back to exactly
+where they started, phase and all, after **three** frames. Three doesn't divide 32.
+Try the wave with momentum $(\pi/4,\pi/4,\pi)$. Multiply the three cosines: you get
+$-1/2$. That's the cosine of the phase change in one frame. The two phases turn by
+$2\pi/3$ in opposite directions. Three steps of that size make a full turn.
+
+We wanted to know which waves do this on *any* grid. Then we asked a harder question:
+when two walkers meet and separate, how much of their shared history do we need to
+predict what happens next? That question connects the mathematics, the simulation
+engine and our proposal about matter.
+
+## Five results you can check
+
+The free walk and its group-speed bound are in [Cedzich, Joye, Werner and Werner, §5.4](https://doi.org/10.1007/s00023-025-01598-4).
+Here is what we worked out starting from that walk. The links lead to the arguments and checks.
+
+| Question | Answer in the model |
+|---|---|
+| [Does the order matter?](papers/I.md) | Move any nonzero share between the two inner steps in our split and some waves travel faster than the unit group-speed bound. Moving it between the outer steps leaves the spectrum alone. |
+| [Which waves return?](papers/I.md#which-waves-return) | We give the periods for every grid size. On the 32-grid, [Lean checks](lean/CIRISHolon/Periods.lean) the count: 6,208 of 32,768 modes. |
+| [What changes over a beat?](papers/II.md) | Of 48 ways to permute and reverse the axes, exactly 24 preserve the beat's dispersion. Three cyclic copies together divide a nonzero turn into exact thirds. |
+| [How much choice is there in the labels?](lean/CIRISHolon/Forced.lean) | With the word table and charge rule fixed, one of 65,536 ways to assign the last bit gives the charges of one generation. |
+| [When is a description enough?](papers/III.md) | Two states that look alike now must still look alike after a step. We give an exact test and construct the smallest invariant space containing the chosen channels. |
+
+The [six paper outlines](papers/README.md) separate the proofs from the [numerical tests](conformance/)
+and the [physical questions](GANTT.md). In particular, does the same interaction produce
+a massive charged excitation and a transverse wave with a common limiting speed?
+[Paper V](papers/V.md) spells out what measurements would answer that. We welcome a
+counterexample, an earlier proof we missed, or a replay on another machine.
 
 | Start here | |
 |---|---|
@@ -19,10 +43,23 @@ unified theory, it derives 15 of 18 rows against their 2 and 7, with no free par
 | **[For the spiritual](https://cirisai.github.io/CIRISHolon/ladder/spiritual.html)** | What the frame says and leaves alone, the old words it shares, and the lead's own belief. |
 | **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
 
-Drafted and checked by Claude Fable 5.2, along with other models. Directed by Eric Moore.
-One outside reader, Drake Stapleton, rebuilt the code on his own machines and confirmed the proofs,
-the kernel and the tests ([issue 138](https://github.com/CIRISAI/CIRISHolon/issues/138)).
-Nobody outside the project has reviewed the physics. We are asking for that review.
+AI-assisted research directed by Eric Moore, a non-physicist. Claude Fable 5.2 and other models
+helped draft and check the work. M. Drake Stapleton [rebuilt an earlier version](https://github.com/CIRISAI/CIRISHolon/issues/138)
+(`4e0f4b42`), checked its Lean library and kernel gates, and reported two platform differences.
+His [audit](https://zenodo.org/records/24754050) also examines the sensitivity of the horizon calculation.
+
+## Try the return count
+
+From the repository root, with Python 3 and SymPy:
+
+```sh
+python3 archive/2026-12-15f/papers/2/checks/census_exact.py 15 32
+```
+
+Read `never` as the number of modes that never return. Subtract it from `total`.
+On side 15 you get 3,375 − 3,332 = **43**. On side 32 you get 32,768 − 26,560 = **6,208**.
+Look for `3: 48` in the second line: 48 modes first return after three frames.
+The script uses integer arithmetic so a near return cannot pass as an exact one.
 
 ## What we offer
 
@@ -71,40 +108,34 @@ declaration is about.
 
 Exact stabilizer-fidelity arithmetic and a simulator that dispatches between tableau,
 rank-sum, matrix-product and dense strata. Three contributions were reviewed and merged by
-the maintainer of the public stabrank board, the only outside review any part of this work
-has had (`CAMPAIGNS.md`).
+the maintainer of the public stabrank board (`CAMPAIGNS.md`).
 
-### 7. The frame: a proposal, with its open questions first
+### 7. The frame: a physical proposal
 
-The universe taken as a grid that advances in frames, each a travel and a read. The order of
-those two steps gives a matter excess at the scale where the three forces meet, and ties it
-to the final size of the horizon. On the way it lands on a known unified model: SO(10) with
-partner particles and a boundary in a fifth dimension. Twelve questions are open. The thirteenth, the
-speed of light on a fixed grid, is priced: on the beat the electron and light differ by one number, the band
-price, and one setting removes it (`STEELMAN.md`). `FRAME.md` says it in plain words,
-`PREDICTIONS.md` lists what it predicts, and the open questions are campaigns 55 to
-69 in `CAMPAIGNS.md`.
+We ask how far one walk with local encounters can take us. [The steelman](STEELMAN.md)
+sets out the full case, including the SO(10) model, the wall in a fifth dimension, the
+matter excess and the horizon. Its comparison gives the frame 15 of 18 points, a smooth
+grand unified theory 7 and the Standard Model 2 under the project's rubric. The frame's
+score counts 12 derived rows and six at half credit. The [research plan](GANTT.md)
+lists the calculations for those six rows. [Predictions](PREDICTIONS.md) lists the tests.
 
 ## Where the record stands
 
-**What the project has earned so far.** Its purpose is to say what is real, and the test of
-that is whether its primitives (closure, the commuting square, carriage, the two portions)
-reach what the field has already established without being told the answer. Each such
-arrival is a CONVERGENT FINDING, credited by name to the programme it belongs to. On the
-main branch the record holds 36 convergent findings, 77 hits (stakes of the project's own,
-typed before the read, that landed inside their bars), and no result counted as NEW (one
-candidate). Further convergent findings read on branches and in notes
-are listed beside the ledger (`STANCE.md`, "The
-convergent-findings ledger").
+We start by asking whether we can recover results other people have found. The
+[earlier tally](archive/2026-12-15h/README.md#where-the-record-stands) counted 36 such
+findings and 77 predictions that met their written tests. See [STANCE.md](STANCE.md)
+for the individual results and [PRIOR_ART.md](PRIOR_ART.md) for the people we learned from.
 
-**What the results mean.** At every scale the project can test, the world reads as conserved
-quantities, a short memory of them, and a reading rate. The first is established by
-convergence on the main branch; the second by convergence with the Mori–Zwanzig picture, in
-a note not on the main branch. The third carries what the frame derives about the universe: dark energy as a count of
-frames, dark matter as the complete sixteen (`16/3` of the baryons), and the matter excess
-from the order of travel and read.
+Our working picture has three parts: conserved quantities, a short memory and a rate at
+which the system is read. The memory question connects to Mori–Zwanzig projection.
+The wider proposal connects the rate and order of the read to the matter excess, the
+complete sixteen to dark matter, and the count of frames to dark energy. [Paper VI](papers/VI.md)
+sets out what has to agree across these calculations.
 
-**The frame.** The universe runs at a frame rate, and the frame rate forces what is seen. On
+<details>
+<summary>What the early frame and horizon calculations returned</summary>
+
+In the frame model, the duration of a frame sets the size of the effect. On
 the frame's own walk (frames of fixed duration) the matter excess comes from decays at the
 grand-unification scale: `5.01e4` to `2.30e4` frames per Hubble time (`5.56e4` to `2.55e4` Planck times), `1.25e16` to `1.85e16`
 GeV, and no lower than `1.25e16` GeV. The same frame counts give dark energy: with `N × n* =
@@ -123,6 +154,8 @@ stands the grid's arithmetic: in frame units the cosmological constant is `3 / N
 `0.8276² = 0.685`, the age `7.274900e60` frames (`8.075669e60` Planck times) and the Record's capacity `π (1.110 N)² = 3.307e122`
 nats, the horizon's entropy; `N` follows from the flat Friedmann equation and the matter the
 frame counts, `9.225e60` beside `9.243e60` cells (`1.024e61` beside `1.026e61` Planck lengths) (`OBJECT.md`, "The frame").
+
+</details>
 
 The lead's judgement of where the weight sits among the rival readings is a
 table in `OBJECT.md`. All ten statements, with their standings, are in `STANCE.md`, "The current
@@ -168,7 +201,7 @@ What this buys as engineering:
 
 The three documents below carry this in full. In brief:
 
-- **Proved** (Lean 4 with Mathlib, 36 files, no `sorry`): the closure and factoring
+- **Proved** (Lean 4 with Mathlib, no `sorry`): the closure and factoring
   theorems, budget composition, the stabilizer stratum's closure, the scene certificate's
   section law, a three-regime map of coordination, antimatter's step order from CPT
   (`antiparticle_frame`) and the limits of a single clock on a chip (`ChipLimits.lean`).
@@ -216,11 +249,18 @@ Read next:
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
 - [The six papers](papers/README.md): exact microscopic structure, relational closure and interacting dynamics, unification and cosmology. [The original Tower](archive/2026-12-15f/papers/tower/tower.pdf) is preserved with its sources and checks.
-  of campaigns. They are logs and keep their history.
 
 ## Running the checks
 
-Continuous integration runs these (`.github/workflows/verify.yml`):
+To check the [claims ledger](papers/CLAIMS.tsv) against theorem names and run records,
+start at the repository root. This checks references. Lean checks the proofs.
+
+```sh
+python3 Audit/claims_audit.py --self-test
+python3 Audit/claims_audit.py
+```
+
+The full checks in [CI](.github/workflows/verify.yml) include:
 
 ```
 cd lean && lake build && lake env lean Audit/AxiomAudit.lean
@@ -289,12 +329,10 @@ An independent 2026 programme, **"Six Birds"** (Ioannis Tsiokos; arXiv
 the same object from its own direction: objects as induced closures under a coarse-graining
 lens, a computable idempotence defect where we compute a closure defect, ledger-gated
 maintenance where we charge rent, and a measured "enabling repair collapses the defect"
-where we prove that maintenance creates what it maintains. No citation links the two
-programmes in either direction; we count it as a convergent finding, corroboration that the
-underlying object is real, not a priority contest. The two-way concept map and the
+where we prove that maintenance creates what it maintains. We count this as a convergent
+finding. The two-way concept map and the
 cross-validation protocol are in `conformance/omega/PRIOR_ART_CONVERGENCE.md`.
 
 
-**The frame's own walk, measured result:** the frame gives the matter excess at the grand-unification scale, `1.25e16` to `1.85e16` GeV, on three stakes met, and ties it to dark energy: the walk's frame counts give a final horizon of `7.9e60` to `1.7e61` cells (`8.8e60` to `1.9e61` Planck lengths) against the measured `9.243e60` (`1.026e61`). It predicts the reader: a lepton-flavour interaction a thousand times the Standard Model's at `1e16` GeV. See the block at the end of `OBJECT.md`.
-
-**The discovery on one page:** `DISCOVERY.md` (plain) and `DISCOVERY_FOR_SCIENTISTS.md` (the law of step order, its null tests with the commands that reproduce them, and the joining relation stated whole).
+For the earlier step-order result, see [the plain account](DISCOVERY.md) or
+[the derivation, null tests and replay commands](DISCOVERY_FOR_SCIENTISTS.md).

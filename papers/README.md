@@ -2,7 +2,10 @@
 
 **One walk. No outside reader. Matter is what closes.**
 
-CIRISHolon is a microscopic theory of matter built from a reversible cubic walk and local encounters. The geometry supplies the beat, the thirds, the sixteen and the three copies. Relational closure supplies the criterion for what must be retained for a thing to remain a thing. The interacting return supplies the spectrum. The common effective cone supplies the propagation geometry. The unified theory and the whole-record law carry the construction from the cell to the sky.
+Start with a reversible walk on a grid. We can ask which waves return, what a description
+must remember when two walkers meet, and whether the joint motion produces the particles
+we observe. The first question has an arithmetic answer. The second has a test we can
+apply in one step. The third requires measurements on the interacting walk.
 
 ## The argument
 
@@ -16,12 +19,29 @@ These are the technical outlines and evidence map for the series. The [original 
 
 | Part | Paper | Source material and result |
 |---|---|---|
-| I · Exact microscopic structure | [I. The cubic quantum walk: causal propagation, dispersion and exact returns](I.md) | 1 + 2. Keep the mathematics intact. Establish the free walk and classify its returns. |
-| I | [II. The fifteen-hop beat: exact thirds, the sixteen and three translation copies](II.md) | 3 + 5 + the geometry of 7. Construct the carrier on which encounters act. |
-| II · Relational closure and interacting dynamics | [III. From measurement to encounter: predictive closure in reversible quantum walks](III.md) | 0 + exact order algebra of 6 + obstructions of 7 + fixed-axis result of 8. Prove the criterion for retaining a joint state. |
-| II | [IV. Local encounters on the cubic beat: the three-copy return algebra and the relational kernel](IV.md) | Interior schedules, joint contact law, return tests and executable kernels. Establish which copy channels communicate. |
-| II | [V. The physical spectrum of the relational walk: poles, flavour and the effective cone](V.md) | 4 + spectral content of 8 + carrier draft. Identify excitations, currents, mixing and propagation from the same evolution. |
+| I · Exact microscopic structure | [I. Rigidity and exact recurrence in three-dimensional quantum walks](I.md) | 1 + 2. DISC-01–DISC-02: distinguish conjugacy from loss of the unit bound. Classify periods and multiplicities on every grid. |
+| I | [II. Cyclic cubic quantum walks: symmetry, exact thirds and the sixteen-state carrier](II.md) | 3 + 5 + geometry of 7. DISC-03–DISC-06: derive the beat polynomial, 24 symmetries, weighted thirds, unique table reading and translation classes. |
+| II · Relational closure and interacting dynamics | [III. What must an object retain? Predictive closure and obstructions in reversible quantum walks](III.md) | 0 + order algebra of 6 + obstructions of 7 + fixed axis of 8. DISC-07–DISC-09: locate the one-class obstruction, reverse the step order under CPT and construct the invariant hull. |
+| II | [IV. Local encounters, interacting returns and exact reductions of many-body quantum walks](IV.md) | DISC-10–DISC-13: compare two schedules, test transfer, reduce the two-body problem to 24 ports and bound the many-body truncation. |
+| II | [V. Persistent excitations, flavour and the common propagation cone](V.md) | 4 + spectral content of 8 + carrier draft. DISC-14–DISC-15: separate cone equivalence and mass positivity from physical measurements of poles and currents. |
 | III · Unification and cosmology | [VI. The whole: unified coupling, the first frame and the observable universe](VI.md) | Cosmology of 6 + matching of 7 + whole draft. Connect the spectrum to one thermal history and independent observations. |
+
+## How to read the evidence
+
+Use the DISC-01–DISC-15 keys in the [ledger](CLAIMS.tsv) to find a result across papers.
+`PROVED` records the matching Lean statement. `ABSENT` means there is no matching Lean
+statement in the audit; read the cited analytic argument where one exists. `NARROWER`
+identifies a smaller formal scope. `RUN` points to a calculation in a specified regime.
+`OWED` names the test needed to establish the claim. Several results need more than one row.
+
+For example, the **all-grid classification** is an analytic argument. The **32-grid census**
+is a Lean theorem. A **finite-volume return** is a measured amplitude. A **particle** needs
+an identified source, a pole with physical weight and control of the limiting procedure.
+The [prior-art comparisons](../PRIOR_ART.md) give the starting points and attributions.
+
+The [publication milestones](../GANTT.md) are cumulative. M1 checks the mathematical papers;
+M2 adds the common encounter rule and reproducible dynamics. M3 and M4 separate the charged
+excitation from the common speed. M5 joins flavour, matching and cosmology.
 
 ## Dependencies and parallel writing
 

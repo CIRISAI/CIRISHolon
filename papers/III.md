@@ -1,10 +1,33 @@
-# III. From measurement to encounter: predictive closure in reversible quantum walks
+# III. What must an object retain? Predictive closure and obstructions in reversible quantum walks
 
 [Part II · Relational closure and interacting dynamics](README.md) · [Previous: geometry](II.md) · [Next: the encounter law](IV.md)
 
 **Question.** If we know everything our description calls the object, can we predict what that description will say after one more step?
 
+## The cubic obstruction
+
+**DISC-07 · Which channels can a boundary read reach?** The plane offsets at a frame boundary
+are zero modulo three. Repeating the schedule adds $18n$, so no repetition changes the
+class. In the class basis a single-class rate has at most one nonzero eigenvalue. Repeating
+the read cannot by itself give access to the other two classes.
+
+For the word reductions $H_u,H_d$, a nonzero commutator requires distinct reductions.
+Distinct matrices can still commute. If one matrix has rank one, the commutator has rank
+at most two: its two products each have rank at most one. A scalar plus a rank-one term
+has the same obstruction. In three dimensions the determinant therefore vanishes. This
+separates three tests: access to a class, noncommutation and a nonzero CP invariant.
+
+**DISC-08 · Order under CPT.** For a frame $RT$ (travel then read), inversion gives
+$T^{-1}R^{-1}$. The walk's CPT map sends the inverse factors to $T$ and $R$ respectively,
+giving $TR$. The [walk proof](../lean/CIRISHolon/WalkCPT.lean) checks the factors including
+the record. The size of a matter excess requires the evolving state and rates in VI.
+
 ## The closure theorem
+
+**DISC-09 · What information can come back?** Exact lumpability asks when a reduced law exists;
+Mori–Zwanzig describes the memory left by projection. Here we can exhibit the missing
+information in a single step and use the familiar cyclic-subspace construction to retain it.
+In the following argument $T$ denotes the entire joint update.
 
 Let $T$ advance the joint state, $P$ project onto the proposed description and $Q=I-P$. Call the description predictively closed when $Px=Py$ implies $PTx=PTy$ for all joint states in the linear space. Then
 

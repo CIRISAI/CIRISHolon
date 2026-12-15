@@ -1,10 +1,9 @@
 # The steelman
 
-CIRISHolon is a microscopic theory of matter built from a reversible cubic walk and local encounters.
-The geometry supplies the beat, the thirds, the sixteen and the three copies. Relational closure supplies
-the criterion for what must be retained for a thing to remain a thing. The interacting return supplies
-the spectrum. The common effective cone supplies the propagation geometry. The unified theory and the
-whole-record law carry the construction from the cell to the sky.
+Start with a grid of cells. A frame takes five steps and moves a pattern at most one cell
+along each axis. Turn the axes through their three places and three frames make a beat.
+Run the steps backwards and the state returns. Which patterns come back when we run it *forwards*?
+When two walkers meet, can we still predict each one from its own state alone?
 
 ## The claim
 
@@ -22,6 +21,44 @@ is three phases, as in a three-phase line: a third of charge is one phase, a set
 each colour is a balanced load, and antimatter is the phase sequence reversed. A
 thing carries a word of five bits: three say which of the beat's three steps come before its
 read, two say which beat. The sixteen words allowed by one parity are one generation of matter.
+
+## What follows from the walk
+
+The free walk, its dispersion and its group-speed bound are in [Cedzich, Joye, Werner and Werner, equations 5.15–5.17](https://doi.org/10.1007/s00023-025-01598-4).
+The splitting goes back to Strang; Fillion-Gourdeau, MacLean and Laflamme use the mirrored order.
+The [prior-art record](PRIOR_ART.md) gives the correspondences. Here are the questions we take up.
+
+**What selects the split?** In [I](papers/I.md), moving the outer split conjugates the walk.
+Moving the inner split by any nonzero amount produces regular momenta arbitrarily near zero
+with Euclidean group speed above one. So the unit bound selects the symmetric inner split
+within this family. The support bound along each axis is a different statement.
+
+**What returns?** On a periodic cube of side $L$, every divisor of $L$ occurs as a period.
+The only additions are 3 and 6 when $8$ divides $L$. For odd $L$, exactly $3L-2$ modes return.
+The [general argument](archive/2026-12-15f/papers/2/returning_modes.tex) credits the referee for
+the axis classification and census proof. [Lean checks the 32-grid](lean/CIRISHolon/Periods.lean).
+
+**What changes when the directions take turns?** [II](papers/II.md) gives the beat polynomial.
+Exactly 24 of the frame's 48 signed permutations preserve it. Sum the turns of a cyclic triple:
+each frame supplies a third when the total is nonzero. Reweight one axis and the three shares
+change by $+z,+z,-2z$. The word table has one successful last-bit assignment in 65,536.
+The three copies come from translations modulo three. They require no orbit of size three
+under the order-64 group of the earlier symmetry search.
+
+**Why keep correlations?** The boundary schedule sees one class. Equal stationary reductions
+commute. Rank-one forms cannot give a nonzero three-family commutator determinant.
+[III](papers/III.md) asks what the retained description loses. For a projection $P$, the next
+retained state is determined by the present one exactly when $PT(I-P)=0$. Otherwise a discarded
+state and zero agree now and disagree one step later. The cyclic span is the smallest invariant
+extension of the seed channels; finite dimension and injectivity make its restriction reversible.
+
+**What can we measure together?** [IV](papers/IV.md) resolves six two-body contacts through
+24 amplitudes away from free poles. Causal folding, symmetric occupations and pair returns
+let us check larger systems against smaller exact calculations. [V](papers/V.md) asks which
+returns carry physical weight. Under its symmetry and normalization hypotheses, a common cone
+is equivalent to $Z_{x,s}Z_E=Z_BZ_{t,s}$ for each species. Independent transverse stiffnesses
+make the gauge measurement essential. [VI](papers/VI.md) uses the same spectrum and units for
+the unified theory, thermal history and sky. The [milestones](GANTT.md) say what each claim needs.
 
 ## The straight line, end to end
 
@@ -47,18 +84,18 @@ Two joint states can agree on the walker and disagree on its next step. A retain
 
 The chain is one theorem, `EndToEndShort.short_chain`, on one page (`conformance/unify/END_TO_END_SHORT.md`), with its relational closure assembly `RelationalEndToEnd.rca_end_to_end` (`conformance/unify/STEELMAN_RCA_END_TO_END_2026-12-15.md`); every hypothesis is counted in `conformance/unify/END_TO_END.md`.
 
-## The relational closure architecture (replacing the tower)
+## From a retained view to a joint walk
 
 The reader is another part of the joint walk. Tracing out its record gives the earlier one-body description. Retaining the correlations that return makes the next step predictable. The [series](papers/README.md) follows that change of description from the cell to the sky.
 
-### Six-paper structure (replacing Papers 0–8)
+### Six papers and their principal results
 
 | Part | Paper | What it supplies |
 |---|---|---|
-| I · Exact microscopic structure | [I. The cubic quantum walk](papers/I.md) | Causal propagation, dispersion and exact returns. |
-| I | [II. The fifteen-hop beat](papers/II.md) | Exact thirds, the sixteen and three translation copies. |
+| I · Exact microscopic structure | [I. Rigidity and recurrence](papers/I.md) | Inner and outer offsets, the equality set and the all-grid period census. |
+| I | [II. The fifteen-hop beat](papers/II.md) | Symmetry polynomial, thirds and their deformation, the sixteen and three translation copies. |
 | II · Relational closure and interacting dynamics | [III. From measurement to encounter](papers/III.md) | Predictive closure, the minimal reversible hull, covariant transport and one-body obstructions. |
-| II | [IV. Local encounters on the cubic beat](papers/IV.md) | The three-copy return algebra and the relational kernel. |
+| II | [IV. Local encounters](papers/IV.md) | The return algebra, 24-port reduction, causal folding and controlled many-body returns. |
 | II | [V. The physical spectrum of the relational walk](papers/V.md) | Physical poles, flavour, dynamical gauge response and the effective cone. |
 | III · Unification and cosmology | [VI. The whole](papers/VI.md) | Unified coupling, the first frame and the observable universe. |
 
@@ -144,7 +181,7 @@ disagrees with the kernel.
 
 ## Floor 0: the read
 
-*Paper 0. Drafted (`papers/0`).*
+*Paper 0. Drafted ([archived source](archive/2026-12-15f/papers/0/)).*
 
 The read taken relative to itself: the one operation every floor uses, defined once. It rests on
 `lean/CIRISHolon/Read.lean`, which checks with no errors and no `sorry`.
@@ -191,7 +228,7 @@ The read taken relative to nothing: the travel alone, with what it carries befor
 
 ### The walk and its top speed
 
-*Paper 1. Written, with its Lean file and exact record; with the lead for review (`papers/1`).*
+*Paper 1. Written, with its Lean file and exact record; with the lead for review ([archived source](archive/2026-12-15f/papers/1/)).*
 
 **The picture.** Put a dot of ink on a grid. A step is a smudge: it smears the dot both ways along one direction, one part sliding forward and the other back. A frame is five smudges: east-west by half a cell, north-south by half, up-down by a whole cell, north-south by half, east-west by half. Read the list backward and it is the same list, so the frame is its own mirror image. However you look at it, the ink is never more than one cell from where it began. Now make the two north-south smudges unequal. The frame is no longer its own mirror image: it has a hand, like a glove, and its ink runs further along one diagonal than along the grid lines.
 
@@ -221,16 +258,16 @@ The read taken relative to nothing: the travel alone, with what it carries befor
 
 ### What comes back, and how fast it moves
 
-*Paper 2. Drafted (`papers/2`).*
+*Paper 2. Drafted ([archived source](archive/2026-12-15f/papers/2/)).*
 
-**The picture.** Every pattern carries a hand on a dial, and each frame turns the hand by the same amount. For most patterns the hand never lands exactly on its starting mark again. For a few it clicks home: after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and after no other number. The patterns whose hand takes 8, 16 or 32 frames run in straight lines along the grid at full speed. The ones that click home after 3 or 6 all drift at the same slower speed. The only ones that stay put are spinning a quarter turn each frame.
+**The picture on the 32-grid.** Every pattern carries a hand on a dial, and each frame turns the hand by the same amount. For most patterns the hand never lands exactly on its starting mark again. For a few it clicks home: after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and after no other number. The patterns whose hand takes 8, 16 or 32 frames run in straight lines along the grid at full speed. The ones that click home after 3 or 6 all drift at the same slower speed. The only ones that stay put are spinning a quarter turn each frame.
 
-**In plain words.** Some patterns on the walk come back to exactly what they were. They can do so only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. How long a pattern takes to come back sets how fast it moves: the long returns move at light's speed, the returns of 3 and 6 all move at one slower speed, and the only patterns at rest come back after 4.
+**On any periodic cube.** A return means a first positive return of a Fourier mode, phase included. The allowed periods are the divisors of the side length, plus 3 and 6 when eight divides the side. For instance, at side 15 they are 1, 3, 5 and 15. The [proof and multiplicities](papers/I.md#which-waves-return) use cyclotomic arithmetic. The following checks use side 32.
 
-- **Return.** A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
+- **Return on the 32-grid.** Of 32,768 modes, 6,208 return. A pattern on the walk can come back to itself only after 1, 2, 3, 4, 6, 8, 16 or
   32 frames.
 
-- **How fast each return moves.** On the frame, the patterns that return after 3 or 6 frames all
+- **Speeds on the 32-grid.** On the frame, the patterns that return after 3 or 6 frames all
   move at `0.816497 = sqrt(2/3)` of light's speed, those of 8, 16 and 32 at light's speed, and the
   368 at rest are all of period 4. On the beat nothing is at rest: the slowest returning pattern
   moves at `0.255122`, and periods 3 and 6 move at `0.324082` to `0.511443` and `0.272666` to
@@ -250,7 +287,7 @@ read together hold exact thirds at every corner that turns; a lone word holds a 
 three `pi`, where the three colours are one word. It rests on `Forced.corner_thirds`,
 `Forced.corner_alone`, `Forced.corner_alone_two_pi` and `Forced.all_pi_lone_third`.
 
-*Paper 3. Drafted (`papers/3`).*
+*Paper 3. Drafted ([archived source](archive/2026-12-15f/papers/3/)).*
 
 **The picture.** Hold a cube by two opposite corners and rotate it a third of a turn. It looks the same, but the three directions have swapped places: east-west has become north-south, north-south has become up-down, up-down has become east-west. Do one frame, rotate, do the frame again, rotate, do it again. After three the cube is back and every direction has had every job once. That is a beat. Stop the count after one frame and you have a third of it; after two, two thirds. Three wires in a power line work the same way, each a third of a turn behind the last, and when all three are loaded alike nothing flows in the spare wire.
 
@@ -331,7 +368,7 @@ walk's own is kept only by paying for it each beat.
 The read taken relative to the node it meets: the second weak bit is the beat read against the node's
 quasi-energy. It rests on `Forced.forced_iff` and `Forced.reading_forced`, one reading of 65,536.
 
-*Paper 5. Drafted (`papers/5`).*
+*Paper 5. Drafted ([archived source](archive/2026-12-15f/papers/5/)).*
 
 **The picture.** Five light switches in a row. Three say which of the beat's three frames come before the look, two say which beat. A rule lets only an even number be off. Count the settings that are left: sixteen. Sort them by how many of the first three are on, none, one, two or three, and they fall into groups of 1, 3, 3 and 1, twice over: the single particles and the ones that come in threes.
 
@@ -365,7 +402,7 @@ rests on `Read.read_order` and `Locks.antiparticle_frame`. Floor 6 is the read t
 the two sectors are one walk with reads one frame apart, and if the read does not change there is no excess. It
 rests on `StraightLine.lean` step 5.
 
-*Paper 6. Drafted and closed out (`papers/6`).*
+*Paper 6. Drafted and closed out ([archived source](archive/2026-12-15f/papers/6/)).*
 
 **The picture.** Film one frame: a travel, then a look. Run the film backward and you see a look, then a travel. That backward film is the mirror walk, and it is antimatter. If the scene holds still while it is filmed, the film and its mirror image leave the same amount behind. If the scene is changing while it is filmed, they do not match, and what is left over is matter.
 
@@ -423,7 +460,7 @@ strength of the read the other two copies take none: that is proved (`OneClass.o
 staying in one class by `OneClass.plane_in_one_class`, with the all-ones algebra `Locks.J_sq`). The read's own copy
 takes `Gamma_1 = 1.194707e-1` on 1,296 of 1,296 modes: that is read, a hit under amendment 1.
 
-*Paper 7. Drafted on the keystone's reading (`papers/7`); campaign 130 is read, and campaign 131's lines D7 and D8 are read.*
+*Paper 7. Drafted on the keystone's reading ([archived source](archive/2026-12-15f/papers/7/)); campaign 130 is read, and campaign 131's lines D7 and D8 are read.*
 
 The keystone is read (campaign 129): on a walk three times finer there are three identical copies of
 every word, and one read gives exactly one of the three a mass (rates `(Gamma, 0, 0)` on 1,296 of 1,296
@@ -449,7 +486,7 @@ Echanobe, del Campo and Lizuain.
 The read taken relative to the cut it reads from: every cut of the beat, read from any of its steps, is the same
 walk, and five sub-steps is the least. It rests on `StraightLine.lean` step 12.
 
-*Paper 4. Drafted (`papers/4`); its price run to the sixth resolution on the GPU kernel; the census of the cuts reads the other worlds.*
+*Paper 4. Drafted ([archived source](archive/2026-12-15f/papers/4/)); its price run to the sixth resolution on the GPU kernel; the census of the cuts reads the other worlds.*
 
 **The picture.** A walker crossing an empty square keeps full pace. In a crowd the walker is jostled and slows a little. On the beat the slowing is the same whichever way the walker heads: north, east or up. It does not grow when the paving stones are made smaller. Give light and the walker the same small allowance and they keep one pace. The same dance can be counted in more, smaller steps; counted in the fewest, from its own first step, it costs the most.
 
@@ -518,7 +555,7 @@ The beat taken in reverse order with its links mirrored pays the same price on e
 
 ## Floor 9: what the read leaves alone
 
-*Paper 8. Drafted (`papers/8`).*
+*Paper 8. Drafted ([archived source](archive/2026-12-15f/papers/8/)).*
 
 The read taken relative to the momentum it leaves alone. It rests on two theorems: a read with keep other than
 one fixes exactly the vectors along its axis (`Read.read_fixes_iff`), and the origin of the momentum zone does not

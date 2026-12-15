@@ -13,6 +13,39 @@ Working rules for AI sessions in this repository, and the case this repository m
 7. **Time and tokens are the research lead's.** Short answers. Agents on request. Say what is running.
 8. **Holon is one part of CIRIS.** It serves the larger work. When pointed somewhere, go there and read it before speaking.
 
+## The discoveries — preserve these across sessions
+
+Start public explanations with cells, frames and the question a reader can check. Give credit
+where the walk begins. State the theorem with its domain, show a small example, then say what
+physical measurement would distinguish it. Use the plain voice of [Holon](https://ciris.ai/holon/).
+The [series](papers/README.md) is organized by results. The [scorecard](STEELMAN.md) counts
+explanatory reach. Neither a score nor an audit of theorem names establishes priority.
+
+The keys below index the [claims ledger](papers/CLAIMS.tsv); they are separate from GANTT task IDs.
+Read the paper for the proof and [PRIOR_ART.md](PRIOR_ART.md) for credit. An analytic proof can
+have no Lean counterpart. Name both scopes. Keep the operator, observable and regime with a run.
+
+| Key | Starting point | What to carry forward | Evidence and scope |
+|---|---|---|---|
+| DISC-01 | Strang; Fillion-Gourdeau et al.; Cedzich et al. | Outer split is conjugacy. Only zero inner offset keeps the unit group-speed bound in this family. | [I](papers/I.md), analytic; Lean checks the symmetric equality set and one-pass bound. |
+| DISC-02 | Cyclotomic valuations; Myerson; referee's axis argument | Periods are divisors of L, plus 3 and 6 when 8 divides L. | I, all L on paper; Lean census at L=32. |
+| DISC-03 | Cyclic sweep and time frames | Beat half-trace preserves exactly 24 of 48 signed permutations. | [II](papers/II.md), analytic; exhaustive node search is numerical. |
+| DISC-04 | Cyclic averaging | A closed triple of nonzero total turn holds thirds; one-axis weighting shifts them by +z,+z,−2z. | II, Lean thirds; analytic deformation. |
+| DISC-05 | Spin(10) sixteen; Harari–Shupe count | On the fixed table one of 65,536 last-bit assignments gives the generation; six of 96 colour assignments work. | II, Forced.lean. |
+| DISC-06 | Translation residue classes | A three-cell step preserves three interleaved copies. Distinguish the 27 spatial sectors. | II, ForcedThree.lean; pole count belongs to V. |
+| DISC-07 | Commutator criterion for CP | Frame-boundary plane offsets stay in one class; equal reductions commute; rank-one and heavy-doublet forms obstruct CP. | [III](papers/III.md), RelationalEndToEnd.lean and the separate 1,296-mode run. |
+| DISC-08 | Reversal of operator order | The walk's CPT map gives travel and read in the opposite order for the antiparticle. | III, WalkCPT.lean. |
+| DISC-09 | Projection and cyclic subspaces | A discarded state returning to view witnesses failure of closure. The minimal invariant hull is reversible for finite dimension and injective evolution. | III, RelationalEndToEnd.lean. |
+| DISC-10 | Reflection within five hops | Two reflected interior pairs exhaust the choices and have complementary soft forms of equal stiffness. | II–IV, RelationalEndToEnd.lean. |
+| DISC-11 | Local collision walks | Test whether the interior returns communicate between copies. | [IV](papers/IV.md), L=6 return algebra under amendment 1; physical mixing belongs to V. |
+| DISC-12 | Finite-rank resolvent reduction | Six two-body encounters need 24 spin amplitudes away from free poles. | IV, ContactEndToEnd.lean and contact controls. |
+| DISC-13 | Finite propagation and symmetric occupations | Fold the tagged observable, retain coherent opposite-pair returns and bound omitted layers. | IV, causal and occupation runs; PairReturn.lean checks bound ingredients. |
+| DISC-14 | Kinetic coefficients and symmetry | Common-cone equivalence under positive normalization; independent stiffness changes the speed. | [V](papers/V.md), ContactEndToEnd.lean; M4 supplies physical coefficients. |
+| DISC-15 | Positive Gram forms | The taken mass forms give a nonnegative determinant product without forcing the mixing phase to vanish. | V, StrongCP.lean; identify the physical sectors separately. |
+
+For a new result, update the corresponding outline, ledger entry and credit together. Check
+[M1–M5](GANTT.md) for prerequisites. Keep the archived sources and their original findings intact.
+
 ## The straight line
 
 Eratosthenes measured the Earth with two shadows and one walk between two towns. This is the same kind of argument. Each step starts from something anyone can observe, takes the simplest thing that explains it, and gives the number a run returned. The deep results come last, because they fall out of the simple ones.
@@ -59,10 +92,10 @@ A thing carries a word of five bits: three say which of the beat's steps come be
 *The campaigns:* what breaks rank one and gives the second light scale (131), the quark mixing from the read's change at the join (135), and one tan beta for the join and the top (136).
 
 **7. Things last.**
-A thing is a pattern that closes: it comes back to itself. On the walk a pattern can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
+On the 32-grid a free mode can return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames as its first exact return. The all-grid rule is DISC-02. Predictive closure asks a different question: does the present view determine its next state? A pattern that is not the walk's own costs 7.873 % of itself per beat to hold, and fades when the upkeep stops. A water molecule passed a closure test that was staked before the instrument existed.
 
 **8. Heavy things move slower than light.**
-How fast a pattern moves is set by how long it takes to return. On the frame, patterns that return after 8, 16 or 32 frames move at light's speed, and those that return after 3 or 6 move at 0.816497, the square root of two thirds. On the beat nothing is at rest: the slowest returning pattern moves at 0.255122.
+On the 32-grid, frame modes of period 8, 16 or 32 move at light's speed, and those of period 3 or 6 move at 0.816497, the square root of two thirds. On the beat nothing is at rest in that census: the slowest returning pattern moves at 0.255122.
 
 **9. Charge is where in the beat you are read.**
 A pattern held between two reads answers with the share of its own turn it has finished. The values are exact: 1/8, (4 - sqrt 2)/32, (4 + sqrt 2)/32 and their like. No single pattern holds exactly a third; the patterns come in groups of three, and each group read together holds exact thirds. Checked on 2,450 reads.

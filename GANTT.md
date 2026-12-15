@@ -36,8 +36,18 @@ calculations use that same state, operator and limit order. B17 supplies both wi
 
 ## Manuscripts and review in parallel
 
-These publication tasks sit outside the 112 research IDs. Apply them per submission in the
-[six-paper series](papers/README.md).
+These publication checks sit outside the 112 research IDs. Run them alongside the research.
+The DISC-01–DISC-15 keys below refer to the [theorem register](papers/CLAIMS.tsv), not the matter
+tasks D1–D14. F8–F10 apply to the evidence used by each submission.
+
+| Manuscript lane | Start from | Completion check |
+|---|---|---|
+| I · M1 | DISC-01–DISC-02 | Give both offset proofs, the regular equality set and the all-grid census. Attribute the axis argument. Replay the 32-grid census separately. |
+| II · M1 | DISC-03–DISC-06 | Derive the trace, 24 symmetries and deformation. Check the zero-turn exception, assignment space, colour count and translation multiplicities. |
+| III · M1 | DISC-07–DISC-09 | Check the abstract proof independently. Use II for the class obstruction. Exhibit the discarded-state witness and give the CPT map and hull hypotheses. |
+| IV · M2 | DISC-10–DISC-13 | Reconcile schedule indices and operators. Reproduce a principal return independently. Give the free-pole exclusion and error budget for each reduction. |
+| V · M3 and M4 | DISC-14–DISC-15 and IV | Check positivity and determinant scope. Track the charged pole at M3. Join it to the independent gauge response and prove the physical equality at M4. |
+| VI · M5 | Whole-record arithmetic alongside V | Trace one scale, partner spectrum and thermal history through all quantitative comparisons. Keep independent observations separate from loop evaluations. |
 
 - Draft the common notation and the three foundation manuscripts together. Paper III’s abstract closure proof can proceed independently of the cubic examples.
 - State each theorem with its hypotheses and proof. Check attribution against [prior art](PRIOR_ART.md) and primary sources. Map claims, regimes and excluded mechanisms to the [ledger](papers/CLAIMS.tsv).

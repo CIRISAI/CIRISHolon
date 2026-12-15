@@ -16,6 +16,21 @@ Start with one word of the sixteen. A complete word carries $\ln 16=4\ln 2$ nats
 4. **The dark sector and the horizon.** Derive the mass of a closed set from its contacts. Distinguish the first-order mass ratio from II's exact squared-charge identity. Check one sixteen per baryon. Relate the horizon count to dark energy and test the absolute neutrino scale against V's neutral spectrum.
 5. **From ripples to observations.** Derive the effective metric, stress response, expansion and temperature history. Use the same thermal history as the washout calculation. Propagate scalar and tensor perturbations to temperature and polarization spectra, then test the joint prediction against independent observations with covariance and cosmic variance.
 
+## Which results depend on the spectrum?
+
+The word count fixes a length under the whole-record law. Its arithmetic can be checked
+without a pole calculation. To use it as a physical scale, carry the same units and
+normalized currents from V through three comparisons.
+
+| Comparison | Shared quantity | What would break the connection |
+|---|---|---|
+| Unified coupling and masses | One partner spectrum and one $\tan\beta$ | The thresholds needed for the three couplings disagree with the third-family or Higgs calculation. |
+| First fill and surviving excess | One charge-changing evolution and temperature history | The physical update conserves baryon number, or the surviving excess has the wrong sign or size. |
+| Horizon and sky | One expansion history and neutral mass scale | The horizon solution fails the independent CMB and supernova comparison in the same units. |
+
+Keep a horizon-loop value separate from an independent measurement of a pole. M5 joins
+the calculations when [B, C, D and E](../GANTT.md) use the same physical quantities.
+
 ## Quantitative ledger
 
 | Result | Regime and test |

@@ -1,4 +1,4 @@
-# IV. Local encounters on the cubic beat: the three-copy return algebra and the relational kernel
+# IV. Local encounters, interacting returns and exact reductions of many-body quantum walks
 
 [Part II · Relational closure and interacting dynamics](README.md) · [Previous: closure](III.md) · [Next: the spectrum](V.md)
 
@@ -11,6 +11,36 @@ Give each walker its own conditional shift. At eligible positions in the beat, a
 $$T_2^{\mathcal P}=V_{15}S_{15}\cdots V_1S_1,\qquad S_i=U_i^{(A)}\otimes U_i^{(B)}.$$
 
 Specify the index map between these factors and the kernel's zero-based schedule. In the contact tier the spin generator at coincidence is $P_{\rm singlet}+Q(A_n\otimes A_n)$, with $A_n=(X+Y+Z)/\sqrt3$. Record the generator, embedding, momentum, charge and state separately for every comparison. Equivalence of different generators requires a map that intertwines their evolution.
+
+## What can be reduced exactly?
+
+**DISC-10–DISC-11 · Geometry and motion.** Reflection pairs hop $j$ with $5-j$ inside one frame.
+The only interior pairs are $(1,4)$ and $(2,3)$. The complementary soft forms on
+$(b+d,b,b)$ and $(b,b+d,b+d)$ both equal $d^2/18$. Equal stiffness is a useful control:
+it leaves the finite return matrices free to distinguish the schedules. The measured
+mixing test below uses the return-algebra operator; compare the joint-contact operator
+on its own state and embedding.
+
+**DISC-12 · Contact amplitudes.** At fixed total momentum, a relative two-body state contributes
+four spin components at coincidence. There are six encounters per beat. Write the update as
+$U=F+JC$, where $F$ is free propagation and $JC$ factors the contact correction through
+the 24 ports. For $R=(zI-F)^{-1}$, an eigenvector obeys $x=RJy$, $y=Cx$. Thus one solves
+$(I-CRJ)y=0$ and reconstructs $x$. A nonzero solution cannot reconstruct to zero since
+$y=Cx$. This is a finite-rank resolvent identity. At a free pole the inverse used here
+does not exist. The [contact controls](../conformance/unify/RCA_CONTACT_TIER_RESULTS.md)
+compare full and lifted relative evolution at $L=6$ to $1.44\times10^{-17}$.
+
+**DISC-13 · Keeping a smaller state.** Each reduction has a different justification.
+
+| What we keep | Why it works and how to check it |
+|---|---|
+| [Backward causal box](../conformance/unify/RCA_CAUSAL_RESULTS.md) | For the uniform tagged-spin probe and PAIR_B at $t$ beats, use side $\ell=\min(L,12t)$. On-site contacts cannot enlarge the backward support. Keep the tag; each spectator enters with probability $(\ell/L)^3/8$ and stays coherent inside. One-beat checks at $L=18,24$ agree to $2.85\times10^{-14}$. |
+| [Spectator occupations](../conformance/unify/RCA_COLLECTIVE1_RESULTS.md) | Group permutations of identical spectators with their orbit weights. Keep the distinguished label separate. The complete calculation agrees with labelled evolution through six walkers to $3.41\times10^{-13}$. |
+| [Momentum-transfer layers](../conformance/unify/RCA_PAIR_RETURN1_RESULTS.md) | Count tag transfers and opposite spectator pairs at the same depth. Retain re-scattering. A path that leaves the retained layers must travel back before contributing to a return. Bound the omitted amplitudes coherently before accepting a truncated answer. |
+
+The folded probability is specific to this source. Charged insertion and transverse
+derivatives need their own reductions. The [pair lemmas](../lean/CIRISHolon/PairReturn.lean)
+cover return length and weighted bounds; the numerical tests check the implementation.
 
 ## Manuscript order
 

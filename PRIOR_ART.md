@@ -24,6 +24,31 @@ arXiv's own index and every DOI through Crossref; title and authors agree with w
 here unless the row says otherwise. A citation with neither is listed at the end under "Citations
 not verified".
 
+## Reading guide for the six papers
+
+The [paper map](papers/README.md) and [ledger](papers/CLAIMS.tsv) distinguish an analytic
+proof, its Lean coverage and a numerical test. The comparisons below concern particular
+claims. A search that finds no match does not establish priority.
+
+| Paper | Work to cite and extent checked | Comparison |
+|---|---|---|
+| I · propagation | [Cedzich, Joye, Werner and Werner](https://doi.org/10.1007/s00023-025-01598-4), §5.4, eqs. 5.12–5.17 (part read); C1–C3 below | Credit the walk, both endpoint dispersions and the unit bound. Compare the inner-offset family and the outer conjugacy separately. |
+| I · recurrence | [Myerson (1993)](https://doi.org/10.1007/BF01844426) (abstract); [MathOverflow, question 458827](https://mathoverflow.net/questions/458827/) (question, answer and Myerson's comment) | The 2023 answer applies a 2-adic valuation to a product of **two** cosines equal to a third. Our census treats three factors, classifies periods and counts multiplicities on each grid. Credit the anonymous referee for the all-grid axis argument as in the original manuscript. |
+| I, V · adjacent construction | [Doubler-Free Non-Abelian Dirac Quantum Walks in Three Dimensions via Palindromic Cl₄ Split Shifts](https://doi.org/10.5281/zenodo.24512191) (preprint, extracts around eqs. 4 and 7) | Compare the shift units, internal dimension and treatment of doublers before comparing velocities. Shared palindromic order alone does not identify the operators. |
+| II · symmetry and charges | C5 and C7 below; the original [beat](archive/2026-12-15f/papers/3/beat_thirds.tex) and [sixteen](archive/2026-12-15f/papers/5/sixteen.tex) | Separate cyclic conjugacy from the signed symmetries of the specific trace. Credit Harari, Shupe and Furey for the charge count. Test uniqueness only in the stated assignment class. |
+| III–IV · mathematical methods | Compare exact lumpability, Mori–Zwanzig projection, cyclic/Krylov spaces, collision walks and the Woodbury identity (literature review task for M1–M2). | Credit the general methods. State the cubic schedule obstruction, contact factorization and observable-specific error bounds separately. |
+
+### Public responses to Holon
+
+M. Drake Stapleton's three Zenodo records are responses from **one author**. The
+[external audit](https://zenodo.org/records/24754050) covers `4e0f4b42`: 1,257 declarations,
+32 kernel gates, sensitivity of FRAME-JOIN-1 and two platform discrepancies. The
+[engine comparison](https://zenodo.org/records/24754087) compares implementations. The
+[physics response](https://zenodo.org/records/24754384) treats the quartic dispersion term,
+the obstruction to size-three orbits in a 2-group and a separate gauge construction.
+Those orbits differ from the translation classes in II. Read scope: audit and physics
+response in part, benchmark excerpt. The newer joint-encounter results need their own replay.
+
 ## Convergent findings (credited, earned)
 
 ### The walk and the frame

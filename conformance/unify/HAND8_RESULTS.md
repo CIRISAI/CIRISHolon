@@ -1,5 +1,35 @@
 # HAND-8 results: light and the electron at full strength under each form that maps the read's leak to a mass
 
+## State at spin-down, 2026-12-15
+
+- Both lines are read and committed: F3 `d = -0.0597278`, F5 `d = -0.1150757`, LIGHT-FASTER on both (`READ_F3_pass1.txt`
+  d4f44677, `READ_F5_pass1.txt` 10f13e07).
+- The replay: F5's read line, pass 2, equals pass 1 in every field but the thread count and the seconds (07:21). F5's
+  other four lines and F3's five are the chain's step 5; F5's `N'` line has waited on the card's heat since 08:06 (card
+  idle at 77 to 78 C, CPU package 97 C under other jobs).
+- HAND-5's electron matrix gates at each form were run by another lane after both reads were committed (F5's read at
+  about 05:50, F3's at 06:20 CST; the gates recorded at about 06:30): `unify/hand8-electron-gates` 3315c7ad (the form
+  word through `hand5_checks`; `mass8` gains `m1_ward`, used by the gate only) and fcbb2098
+  (`hand8_runs/GATES_ELECTRON_FORMS.txt`), all green at F3 and F5 with every plant convicted: G-W0 `8.7e-16` / `7.9e-16`,
+  G-W3 `9.5e-16` / `2.3e-15`, G-W8 `7.0e-16` / `8.9e-16`, G-W9 `1.24e-14` / `1.11e-14` against `1e-12`; P-W5, P-W2,
+  P-W1, P-W8 convicted; form 0 equals `hand5_runs/CHECKS_MATRIX.txt` figure for figure. Pass 2 of each line ends after
+  them. The `mass8` unit tests have not been run since `m1_ward` was added.
+- `engine/crates/holon-kernel-ref/examples/hand6_checks.rs` carries another agent's uncommitted change (HAND8_AMEND1's
+  seven-corner check line, `corners` and `cornerprobe`); it stays out of this lane's commits, as the brief directed.
+
+## RESUME
+
+- The chain's end: the last line of `engine/kernel/build/read/hand8_chain.log` is `HAND8 CHAIN DONE` or
+  `FAILED: <step>`. It runs detached (`hand8_chain.sh`); a light line stopped at 85 C resumes from its checkpoint.
+- The replay against pass 1: `run_hand8_read.sh` prints `<line>: the two passes equal, every field` or `DIFFER` into
+  the chain's log for each of main, np, npp, b34, half; by hand, for each line,
+  `diff <(tr ' ' '\n' < build/read/f5/main_p1.txt | grep -v -E '^threads=|^secs=') <(tr ' ' '\n' < build/read/f5/main_p2.txt | grep -v -E '^threads=|^secs=')`
+  in `engine/kernel`, and the same under `build/read/f3`. Then replace this section's replay line with the comparison.
+- Merge `unify/hand8-electron-gates` into this branch (or cite fcbb2098) and run the `mass8` unit tests once through the
+  scheduler in a target directory of that worktree's own.
+- The research lead has banked a different carrier for the hand: one reader kept across the beat, turned at every hop,
+  read by HAND-9, whose instrument is on branch `hand1/hand9`.
+
 **Outcome: LIGHT-FASTER on both read forms.** At `λ = 1`, with `d = delta_gamma - delta_f` and `b = 2e-5`:
 
 | form | mass | `delta_gamma` (light, axis mean) | `delta_f` (electron, axis mean, level 4) | `d` | branch |

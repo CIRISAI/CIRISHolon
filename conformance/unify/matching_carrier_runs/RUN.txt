@@ -1,0 +1,12 @@
+grace-sched: 005651-f9f92e queued: holon:matching host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 005651-f9f92e running (cap 2.5 GB, KSM merge on): nice -n 19 node partner_scale/matching_constant.mjs
+MATCHING-CARRIER host; plant none
+G-BALL: GREEN c_f^ball 0.693085, 0.693132, 0.693143, 0.693146 -> 0.69314718 (ln 2 = 0.69314718); c_s^ball 1.692960, 1.693101, 1.693136, 1.693145 -> 1.69314788 (1 + ln 2 = 1.69314718)
+G-TAIL: GREEN word r 1000: alpha 0.2499999 beta -0.2499996; word r 10000: alpha 0.2500000 beta -0.2500000; sel r 1000: alpha 0.2499999 beta -0.4999998; sel r 10000: alpha 0.2500000 beta -0.5000000; (closed: word 1/4, -1/4; selectron 1/4, -1/2)
+G-SOURCE: GREEN shifts word -0.16666667 selectron -0.66666667; U0 0.30685282 (1 - ln 2 = 0.30685282); c_s^DR 1.33333403 (4/3; MS-bar = DR-bar for scalars)
+gates: ALL GREEN
+Delta candidate (a), the word's form: kappa_f - kappa_V -0.40909091, kappa_s - kappa_V 0.09090909; Delta = -1.27323954
+Delta candidate (b), the selectron's form: kappa_f - kappa_V -1.40909161, kappa_s - kappa_V -0.90909161; Delta = -5.94178779
+closed forms: (a) -4/pi = -1.27323954; (b) -56/(3 pi) = -5.94178454; c_V^DR = 14/33 = 0.42424242
+DONE
+grace-sched: 005651-f9f92e done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 1)

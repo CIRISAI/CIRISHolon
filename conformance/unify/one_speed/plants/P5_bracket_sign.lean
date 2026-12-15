@@ -20,10 +20,18 @@ PROVED:
   * `log_not_identity`   A logarithm with a nonzero weight is not cancelled by a bounded part.
   * `zero_between`       A continuous difference negative at one end and positive at the other vanishes between.
   * `closing_weight`     The closing's weight with the partners, `(3/2)(-10.0388) = -15.0582 ≠ 0`.
+  * `origin_pair_identity` Light's side at the origin's cone: `Φ_E^sel - Φ_B^sel = -(Φ_E - Φ_B)^word` at every `u`,
+                         whatever the spin overlaps; so `C_O^sel = -C_O`.
+  * `cone_share`         A cone of speed `c` weighs `s (1/c - c)` for the word and half that for the selectrons: opposite
+                         exactly at `c = 1`. The identity is the cone at light's own speed; at every other cone they add.
+  * `exchange_forces_27`, `exchange_placement`
+                         The electron's side: the photino-selectron loop is the gauge loop with its two lines exchanged
+                         exactly at the placement factor `27`: the step in each frame, the selectron counted in frames.
 -/
 import CIRISHolon.MirrorCarrier
 import CIRISHolon.PartnerLoop
 import CIRISHolon.PartnerSpeed
+import CIRISHolon.PartnerYukawa
 
 namespace CIRISHolon.OneSpeedPlant
 
@@ -259,5 +267,70 @@ theorem zero_between (d : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hcont : Cont
 `c^sel / c = 1/2` in both responses), so the closing's weight `w = -10.0388` becomes `(3/2) w`, nonzero. -/
 theorem closing_weight : (1 + 1 / 2 : ℝ) * (-10.0388) = -15.0582 ∧ (1 + 1 / 2 : ℝ) * (-10.0388) ≠ 0 := by
   constructor <;> norm_num
+
+/-! ### The two pointwise identities at the origin's cone -/
+
+/-- The word's electric form at the origin's cone, `u' = u ± e_j`, `A = |u|`, `B± = |u'|`, `p± = n·n'`. -/
+noncomputable def phiEw (A Bp Bm pp pm : ℝ) : ℝ := (1 - pp) / (2 * (A + Bp)) + (1 - pm) / (2 * (A + Bm))
+/-- The word's magnetic form, polarisation `a ⊥ j`, `u_a = u1` the same on `u` and `u'`. -/
+noncomputable def phiBw (u1 A Bp Bm pp pm : ℝ) : ℝ :=
+  -((1 - 2 * (u1 / A) * (u1 / Bp) + pp) / 2 / (A + Bp) + (1 - 2 * (u1 / A) * (u1 / Bm) + pm) / 2 / (A + Bm)
+    - (1 - (u1 / A) ^ 2) / A)
+/-- The two selectrons' electric form. -/
+noncomputable def phiEs (A Bp Bm : ℝ) : ℝ := 1 / A - 1 / (A + Bp) - 1 / (A + Bm)
+/-- The two selectrons' magnetic form. -/
+noncomputable def phiBs (u1 A Bp Bm : ℝ) : ℝ :=
+  (u1 / A) ^ 2 / A - u1 ^ 2 / (A * Bp * (A + Bp)) - u1 ^ 2 / (A * Bm * (A + Bm))
+
+/-- **Light's side: the selectrons' speed integrand is minus the word's at every point of the origin's cone.**
+`Φ_E^sel - Φ_B^sel = -(Φ_E - Φ_B)^word` for every `u` (the spin overlaps `p±` cancel in `E - B`, leaving the orbital
+form, which the selectrons carry with the boson's sign). So `C_O^sel = -C_O`. -/
+theorem origin_pair_identity (u1 A Bp Bm pp pm : ℝ) (hA : 0 < A) (hBp : 0 < Bp) (hBm : 0 < Bm) :
+    phiEs A Bp Bm - phiBs u1 A Bp Bm = -(phiEw A Bp Bm pp pm - phiBw u1 A Bp Bm pp pm) := by
+  unfold phiEs phiBs phiEw phiBw
+  have h1 : A + Bp ≠ 0 := by linarith
+  have h2 : A + Bm ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- **The identity is the cone at light's own speed.** A cone of speed `c` weighs `s (1/c - c)` in light's price for
+the word (`ConeCount`: electric `s/c`, magnetic `s c`) and half that for the two selectrons (the running's shares). The
+two are opposite exactly when `c = 1`, where both vanish: away from the origin the selectrons add. -/
+theorem cone_share (c s : ℝ) (hc : 0 < c) (hs : s ≠ 0) :
+    (1 / 2) * (s * (1 / c - c)) = -(s * (1 / c - c)) ↔ c = 1 := by
+  constructor
+  · intro h
+    have h0 : s * (1 / c - c) = 0 := by linarith
+    rcases mul_eq_zero.mp h0 with h1 | h1
+    · exact absurd h1 hs
+    · have : 1 = c * c := by field_simp at h1; linarith
+      nlinarith
+  · intro h; subst h; norm_num
+
+/-- **The electron's side: the line exchange.** The photino-selectron loop's local form with placement factor `f` has
+identity part `(f / (3 B)) x / D` (`B = |l - p|` the selectron's line, `D = x^2 + rho^2`); the gauge loop's with its two
+lines exchanged (`|l| -> |l - p|`) is `(9 / B) x / D`. They are equal exactly when `f = 27`. -/
+theorem exchange_forces_27 (f B x D : ℝ) (hB : 0 < B) (hx : x ≠ 0) (hD : D ≠ 0) :
+    f / (3 * B) * (x / D) = 9 / B * (x / D) ↔ f = 27 := by
+  constructor
+  · intro h
+    have hxD : x / D ≠ 0 := div_ne_zero hx hD
+    have := mul_right_cancel₀ hxD h
+    field_simp at this
+    have hB0 : B ≠ 0 := ne_of_gt hB
+    have : (f - 27) * B = 0 := by linarith
+    rcases mul_eq_zero.mp this with h0 | h0
+    · linarith
+    · exact absurd h0 hB0
+  · intro h; subst h; field_simp; ring
+
+/-- **The exchange picks the placement.** With the four placements of `PartnerYukawa`, the line exchange holds exactly
+for the step in each frame with the selectron counted in frames. -/
+theorem exchange_placement (e s : Bool) (B x D : ℝ) (hB : 0 < B) (hx : x ≠ 0) (hD : D ≠ 0) :
+    (PartnerYukawa.factor e s : ℝ) / (3 * B) * (x / D) = 9 / B * (x / D) ↔ e = true ∧ s = true := by
+  rw [exchange_forces_27 _ B x D hB hx hD, ← PartnerYukawa.forced e s]
+  constructor
+  · intro h; exact_mod_cast h
+  · intro h; rw [h]; norm_num
 
 end CIRISHolon.OneSpeedPlant

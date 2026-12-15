@@ -1,11 +1,11 @@
 # ONE-SPEED note: the walk's supercharge, what it keeps at one loop, and light's price against the electron's with all four loops
 
-witness: `CIRISHolon.OneSpeed` (`lean/CIRISHolon/OneSpeed.lean`: 2 definitions, 17 theorems, zero errors, no `sorry`,
-no `axiom`, no `native_decide`; seven plants, each the whole file with one statement made false, each refused with exit
+witness: `CIRISHolon.OneSpeed` (`lean/CIRISHolon/OneSpeed.lean`: 6 definitions, 21 theorems, zero errors, no `sorry`,
+no `axiom`, no `native_decide`; ten plants, each the whole file with one statement made false, each refused with exit
 1, `conformance/unify/one_speed/plants/PLANTS.txt`). Spine: `PartnerTrace.partner_degenerate`,
 `MirrorCarrier.carrier`, `PartnerLoop.node_cancels`, `PartnerSpeed.slope_positive`, `ConeCount.origin_cancels`,
 `HAND6_STAKE.md` section 5 (the closings' weights). Forms committed alone before any number:
-`conformance/unify/one_speed/FORMS.md` (4c09770e). Host: `conformance/unify/one_speed/one_speed.mjs`, output
+`conformance/unify/one_speed/FORMS.md` (4c09770e; F5 added alone at 12724b43). Host: `conformance/unify/one_speed/one_speed.mjs`, output
 `one_speed/RUN.txt`. Campaign 44. A derivation: no stake, no read.
 
 ## The finding
@@ -23,6 +23,12 @@ PARTNER-SPEED-1's line D.
 The walk's supercharge is derived on the free carrier at every strength of the read. It is the reason the partners
 cancel at the pole and in each price's origin constant, and the reason they do not tie the two prices: its bracket
 closes on each multiplet's own frame, where the continuum's closes on one momentum shared by all.
+
+Both pointwise identities at the origin's cone are this supercharge applied line by line: on light's side the
+selectrons' speed integrand is minus the word's at every `u` (`origin_pair_identity`), on the electron's side the
+partner loop is the gauge loop with its two lines exchanged, exact only at the placement factor `27`
+(`exchange_placement`), which is the normalisation the symmetry requires. They hold where the lines share one
+generator, the cone at light's own speed (`cone_share`), and nowhere else.
 
 ## 1. The quadratic law (smallest piece)
 
@@ -67,9 +73,8 @@ zero as an identity.
 `w/(e^{i theta} - 1) + w/(e^{-i theta} - 1) = -w` for every `theta`, which the contact `+w` cancels
 (`PartnerLoop.node_cancels`). The weights are equal at every strength of the read (`PartnerLoop.weights_equal`). This
 is the identity behind PARTNER-READ-1's exact zero (loop `+0.05693574`, contact `-0.05693574` per `e^2`, equal to the
-last bit). It also gives each price's origin constant its cancellation: light's selectrons `+1/(40 pi^2)` against the
-word's `-1/(40 pi^2)`, the electron's partner loop `-1/(24 pi^2)` against its gauge loop's `+1/(24 pi^2)`
-(`PARTNER_SPEED1_DERIVATIONS.md`).
+last bit). Each price's origin constant cancels by a second pair of identities, the supercharge acting line by line
+on the origin's cone (section 5b).
 
 **Broken: the slope.** The same pair's `z`-slope at the pole is `w / (1 - cos theta) > 0` and the contact has none
 (`PartnerSpeed.slope_positive`); `kept_and_broken` states the two together. So the supercharge commutes with the free
@@ -124,6 +129,48 @@ and on the compounded one alike, and `D0` goes as `(3/2)(-1.845477) ln(1/lambda)
 exactly when it is positive somewhere in the window, and `d_total(1) > 0` suffices (`zero_between`). On the compounded
 carrier (no closing in `(0, 1]`) the same holds on `(0, 1]` from `lambda -> 0`.
 
+## 5b. The two pointwise identities, and the normalisation the supercharge requires
+
+**Light's side** (found by PARTNER-SPEED-1's second review, `partner_speed1_prefreeze/REVIEW2.md`, here derived):
+`Phi_E^sel - Phi_B^sel = -(Phi_E - Phi_B)^word` at every `u` (`origin_pair_identity`). In `E - B` the word's spin
+overlaps `n.n'` cancel between the electric and the magnetic form, and what remains is the orbital form
+`sum (1 - n_a n'_a)/(|u| + |u'|) - (1 - n_a^2)/|u|`, which the selectrons carry with the boson's sign. The identity holds
+whatever the overlaps are, so it is the projection `R` of section 2 (the selectron as the word's spin trace) carried to
+the static response. Host: `1.8e-12` at the largest over `10^5` points (plant P-F5 convicted). So `C_O^sel = -C_O`.
+
+**The electron's side, its twin:** the photino-selectron loop's local form is the gauge loop's with the loop's two
+lines exchanged, `|l| <-> |l - p|` (the boson's normalisation onto the selectron's line, the fermion's direction onto
+the photino's), and the exchange is exact at one placement only (`exchange_forces_27`, `exchange_placement`). This is
+the intertwiner `Q` on both lines at once: photon to photino on `l`, word to selectron on `l - p`. The origin constants
+come out opposite (`+2/3` and `-2/3`) and not equal because the exchange moves the cutoff from the photon's line to the
+selectron's, and the strip at the cutoff (RESIDUE3 section 2, `pi/3`) turns sign with it; the logarithms agree.
+
+**One symmetry.** Both are step 2's supercharge applied line by line, and both need the lines to share one generator.
+That holds on the origin's cone, where every line moves at one cell a frame, and nowhere else: a cone of speed `c`
+weighs `s (1/c - c)` for the word and half that for the selectrons, opposite exactly at `c = 1` (`cone_share`). So the
+supercharge cancels each price's origin constant and the multiplet's speed integrand pointwise at the origin, and at
+every other cone the selectrons add (section 5). The two price differences are not tied, because the electron's lines
+and light's lines share a generator only on the origin's cone.
+
+**The normalisation the symmetry requires.** The supercharge requires the normalisation in which its line exchange is
+exact, and does not assume one: on light's side the selectrons at weight one against the word (`vacuum_cancels`;
+weight `f` gives `-f` times the word's integrand); on the electron's side the placement factor `27`, the step in each
+frame and the selectron counted in frames, the time of the photon line it replaces (`exchange_placement`). LORENTZ2's S1
+rule, "the normalisation is fixed by the identity", gives the same answer when the identity is the exchange; read as
+the beat's free identity alone (the selectron counted in beats) it leaves the exchange off by `1/3` and the electron's
+origin constants uncancelled (`-1/(72 pi^2)` against `+1/(24 pi^2)` at factor `9`).
+
+## 5c. What the derivation forecasts for PARTNER-SPEED-1 line D (before it is read)
+
+- **Not ONE-SPEED by identity.** `|d_tot| <= b` at strength one would need an isolated zero of `d_tot` to land within
+  `b = 2e-5` of strength one; nothing in the walk puts it there.
+- **The sign is not forced by the derivation.** An estimate from the derivation's shares, on the first-order carrier
+  (HAND-6's numbers): light's selectron line at half the word's zone part plus `C_O^sel / 2`, `0.0189734`; the
+  electron's partner loop at its gauge loop's principal value with the origin constant turned, `0.0298133`. The
+  partners move `d` by `-0.0108399`, giving `d_tot = +0.0019374`: LIGHT-SLOWER. The estimate's own error is of the size
+  of its parts (the electron's two loops sit `14 %` apart on LORENTZ2's split single frame, `0.0885` against `0.0776`;
+  line D's carrier is the compounded one), so the forecast branch is LIGHT-SLOWER with LIGHT-FASTER not excluded.
+
 ## 6. What this answers for the two rows
 
 - **One top speed.** The partners keep the pole and each price's origin constant, and give light's price half the
@@ -163,6 +210,7 @@ supercharge; the lattice supersymmetry no-go.
 | the slope broken while the pole is kept | Kato, Sakamoto and So, "No-Go Theorem of Leibniz Rule and Supersymmetry on the Lattice", arXiv:0810.2360, and "Taming the Leibniz Rule on the Lattice", arXiv:0803.3121; Dondi and Nicolai, Nuovo Cimento A 41, 1 (1977) | **Close relative**: no local, translation-invariant lattice product keeps the Leibniz rule, so interacting lattice supersymmetry is broken; search excerpts only, not opened |
 | the selectrons' cone weight half the word's | the one-loop running of QED: a complex scalar's share `1/3`, a two-component fermion's `2/3` (textbook; recalled, not opened) | **Convergent finding**, the standard running shares, reached as the walk's cone tails `1/12` and `1/6` |
 | the partner's pole protected | Grisaru, Rocek and Siegel, Nucl. Phys. B 159, 429 (1979), as PARTNER-READ-1 records | convergent finding already on the record |
+| `Phi_E^sel - Phi_B^sel = -(Phi_E - Phi_B)^word` | PARTNER-SPEED-1's second reviewer (`REVIEW2.md`, NOTES, checked numerically) | found there, derived here (`origin_pair_identity`), credited to the review |
 
 Proposed `PRIOR_ART.md` row (not entered): next free | the walk's supercharge on the four-band carrier (`OneSpeed.lean`)
 | Suzuki, arXiv:1810.00371; Matsuzawa, arXiv:1903.05061 | CONVERGENT FINDING on the generator (to be opened).

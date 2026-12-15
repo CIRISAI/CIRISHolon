@@ -150,3 +150,28 @@ console.log('F3  c_B^sel  selectrons', fmt(tBs));
 console.log('F3  ratios: c_E^sel / c_E =', (tEs.rich / tE.rich).toFixed(10), '  c_B^sel / c_B =', (tBs.rich / tB.rich).toFixed(10), '  c_E - c_B =', (tE.rich - tB.rich).toExponential(2), '  c_E^sel - c_B^sel =', (tEs.rich - tBs.rich).toExponential(2));
 console.log('F3  as multiples of 1/(4 pi): c_E', (tE.rich * 4 * PI).toFixed(8), ' c_E^sel', (tEs.rich * 4 * PI).toFixed(8));
 console.log('P-F3 (pair sum halved in Phi_E^sel): tail', tEp.rich.toExponential(3), ' ratio', (tEp.rich / tE.rich).toExponential(3), Math.abs(tEp.rich / tE.rich - 0.5) > 1e-3 ? 'CONVICTED' : 'NOT CONVICTED');
+// ---------- F5 (forms 12724b43): the selectrons' origin speed integrand against the word's, one shift e3, polarisation e1
+const E3 = [0, 0, 1];
+function f5(u, plant = false) {
+  const A = norm3(u); let wE = 0, wB = 0, sE = 0, sB = 0;
+  for (const sg of [1, -1]) {
+    const w = add3(u, E3, sg), B = norm3(w);
+    const p = (u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / (A * B);
+    wE += (1 - p) / (2 * (A + B));
+    wB += ((1 - 2 * (u[0] / A) * (w[0] / B) + p) / 2) / (A + B);
+    sE += 1 / (A + B);
+    sB += u[0] * u[0] / (A * B * (A + B));
+  }
+  const PhiE = wE, PhiB = -(wB - (1 - (u[0] / A) ** 2) / A);
+  const PhiEs = 1 / A - (plant ? 0.5 : 1) * sE, PhiBs = (u[0] / A) ** 2 / A - sB;
+  return { res: (PhiEs - PhiBs) + (PhiE - PhiB), scale: Math.abs(PhiE - PhiB) };
+}
+let f5max = 0, f5rel = 0, f5plant = 0;
+for (let i = 0; i < 100000; i++) {
+  const v = [0, 1, 2].map(() => 2 * rnd() - 1); const nv = norm3(v);
+  const r = i % 2 === 0 ? 4 * rnd() : 50; const u = v.map((x) => x / nv * r);
+  const a = f5(u); f5max = Math.max(f5max, Math.abs(a.res)); f5rel = Math.max(f5rel, Math.abs(a.res) / Math.max(a.scale, 1e-300));
+  f5plant = Math.max(f5plant, Math.abs(f5(u, true).res));
+}
+console.log('F5  |(Phi_E^sel - Phi_B^sel) + (Phi_E - Phi_B)| over 1e5 points: max', f5max.toExponential(2), ' relative', f5rel.toExponential(2));
+console.log('P-F5 (selectrons\' pair sum halved): max residual', f5plant.toExponential(2), f5plant > 1e-3 ? 'CONVICTED' : 'NOT CONVICTED');

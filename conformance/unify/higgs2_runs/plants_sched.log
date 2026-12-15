@@ -1,0 +1,3 @@
+grace-sched: 230653-b050db queued: holon:higgs2 plants, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 230653-b050db running (cap 2.5 GB, KSM merge on): ./plants.sh
+grace-sched: 230653-b050db done: rc 0, 414 s, need 0 GB (memory.peak 0.01, estimate 1)

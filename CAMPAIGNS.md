@@ -384,6 +384,11 @@ The sources are opened in
   `1724` GeV (RUNNING-1); bottom threshold (MASSES-1); coloured cut (`3440` pass); neutral lightest partner (`2263`
   of `3851`); boundary (`3649` solve). Not yet computed: Higgs mass, heavy-Higgs and rare-B limits, relic density,
   gravitino bound.
+  HIGGS-2 (frozen `b0793e72`, read on `unify/higgs-2`, `1dd5e97f`, `HIGGS2_RESULTS.md`): the Higgs by S2's EFT, `772` of
+  `3851` inside the measured value's bar (N-SOME); the heavy-Higgs edge (ATLAS `M_h^125`, tan beta `49`, `1927` GeV)
+  passed by `1642` (A-SOME); `B_s -> mu mu` (CMS and LHCb, `2 sigma` each) by `1727` (B-SOME); all four with E8 by `580`
+  (J-SOME, against the forecast J-NONE); at the finite boundary's root A-FAIL and B-FAIL. Owed: `b -> s gamma`, relic
+  density, gravitino bound. No survivor holds the couplings at `8 pi` (SCAN-8PI-1).
 - **88. The Higgs mass.** Deliverable: the light Higgs mass for the surviving spectra at 0.5 to 1.7 TeV, against the
   measured value. Bracketed by hand (`TABLE_ROWS1_NOTE.md`): `118.9` to `135.8` GeV over the partner window, measured
   `125.25`. Next: the engine's run at the spectrum campaign 136's tan beta fixes.
@@ -411,8 +416,11 @@ The sources are opened in
   (S-MISS, `+3.29 %`), Eq. (9) `110.51` GeV (H-BELOW), the coloured cut failed on gluino, squarks and the lightest stop
   (C-FAIL), each the forecast branch. SCAN-8PI-1 read (`SCAN_EIGHT_PI1_RESULTS.md`): with `8 pi` at the meeting scale
   and each partner at its own mass, `0` of 3,851 survivors keep all three couplings inside `1 %` (N-NONE, the forecast;
-  C-NOT-READ). Owed: the breaking of `Z_4^R` and its scale (87, 136), and the Higgs read at the derived stop mixing on an
-  instrument for the derived spectrum.
+  C-NOT-READ). HIGGS-2 read (2026-12-14, frozen `b0793e72`, amendments 1 to 3, `conformance/unify/HIGGS2_RESULTS.md`;
+  instrument on `unify/higgs-2`, `1dd5e97f`): the EFT Higgs valid for multi-TeV stops, certified on S1's `123.6` GeV
+  benchmark; the finite boundary's root `110.0 +- 2.1` GeV (H-BELOW, the forecast); SPECTRUM-1's survivors `111.6` to
+  `128.5` GeV, `772` within their own error (N-SOME, against the forecast N-NONE). Owed: the breaking of `Z_4^R` and its
+  scale (87, 136), the spectrum campaign 136 fixes, read by this instrument.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.

@@ -14,9 +14,10 @@ record places the kept read once a frame (step 4, "a frame is a travel and then 
 start; the two agree to `1.4e-15`), a third of the quarter turn each (`ReadStack.kept_three_thirds`). Its leak per beat
 has the exact form at the origin `M = (4 + 2 sqrt 3)(1 - n n^t)`: `7.4641016` across colour in every direction, `0`
 along it, alike on the three axes at every start. It is zero exactly at the eight corners `{0, pi}^3`, at every
-strength, so the carrier keeps seven massless cones beside the origin, and light's price carries their logarithm,
-`-0.0300215 ln(1/q)` with the words alone and `-0.0450322 ln(1/q)` with the partners (`CompoundKeep.frame_read_count_log`,
-share `-35556`). The electron's price is finite. Their difference runs with the probe's scale.
+strength, so the carrier keeps seven massless cones beside the origin, and light's price carries their logarithm
+(`CompoundKeep.frame_read_count_log`,
+share `-35556`), `-0.0150107 ln(1/q)` in the price with the words alone and `-0.0225161 ln(1/q)` with the partners.
+The electron's price is finite. Their difference runs with the probe's scale.
 
 Shared among the hops (by size, the lead's arithmetic, or equally, as `CompoundKeep`'s one strength at every hop) the
 carrier is massless at the origin alone, and one price holds at isolated strengths, its sign at strength one a read.
@@ -66,17 +67,54 @@ between hops on a kept reader, which the record does not hold.
 
 ## 3. The prices (task 3)
 
-- **Origin constants.** On every placement the origin is massless with mass `O(k^2)`, so its cone is the record's:
-  `C_O = -1/(40 pi^2)`, `C_long = 1/(30 pi^2)`, the electron's `1/(24 pi^2)`; with the partners each cancels in its own
-  price (`OneSpeed.origin_pair_identity`, `exchange_placement`).
-- **Once a frame: one price at no strength.** Seven corner cones beside the origin are massless at every strength, so
-  light's price carries `share(57) / (12 pi^2) = -0.0300215` times `ln(1/q)` (words), `-0.0450322` (with the
-  partners); the electron's (photon and photino in band `F`) carries none. The difference runs with the probe's
-  momentum `q`. (FORMS.md K8 printed `-0.0300203`, `-0.0450305`: slips in the last digits, corrected by the host.)
-- **By size, or equal: isolated strengths.** The origin alone is massless for `0 < lambda <= 1`, the leak stays under
-  `1` and no gap closes in `(0, 1]`; as `lambda -> 0` all 36 cones close, and with the partners the price falls as
-  `-2.768216 ln(1/lambda)`. So `d_tot` rises from `-infinity` and is zero at isolated strengths
-  (`OneSpeed.log_not_identity`); its sign at strength one is the zone integral's (a read, as HAND-6 and line D).
+Forms K8 (a817c98e) and K10 (48d41a79), each committed alone before its numbers; hosts `kept_prices.mjs`,
+`kept_corners.mjs` (`KEPT_PRICES.txt`, `KEPT_CORNERS.txt`). Normalisation: light's price is `delta = D0 / 2` and a cone
+of `ConeCount` share `w` adds `(w / 24 pi^2) ln(1/gap)` to it (HAND-6 section 5); a massless cone puts the probe's
+momentum `q` in the gap's place.
+
+**Once a frame, the record's placement: one price at no strength.**
+- **The seven other corners.** At `{0, pi}^3` the beat is `U = +-1` (to `1e-12`) and the kept leak is `0` at every
+  strength (`1e-31` at `0.3, 0.6, 0.946455, 1`). Near each corner the leak is a non-negative quadratic `delta^t M_c
+  delta`, so the carrier there is the beat's own massless cone and the leak is an irrelevant mass at it. The read does
+  not give these cones the cube's symmetry: `M_c` has eigenvalues `0.133, 1.271, 5.263` at `(pi, 0, 0)` and
+  `(0, pi, 0)`, `0.924, 1.333, 5.385` at `(0, 0, pi)`; at the three `(pi, pi, 0)` corners it has a zero eigenvalue
+  (`0.536, 0.536` at `(pi, pi, 0)`, `2, 2` at the other two), and at `(pi, pi, pi)` `0.248, 1.333, 1.443`. Each corner
+  orbit gives light its `ConeCount` share, unchanged by the shape of the mass:
+
+  | orbit | share | in `delta`, words | with the partners |
+  |---|---|---|---|
+  | `pi e_a` | `-8.8890` | `-0.0375268 ln(1/q)` | `-0.0562903 ln(1/q)` |
+  | `(pi, pi, 0)` | `+8.0001` | `+0.0337742 ln(1/q)` | `+0.0506612 ln(1/q)` |
+  | `(pi, pi, pi)` | `-2.6667` | `-0.0112581 ln(1/q)` | `-0.0168871 ln(1/q)` |
+  | the seven | `-3.5556` | **`-0.0150107 ln(1/q)`** | **`-0.0225161 ln(1/q)`** |
+
+  (`D0`'s coefficient is twice: `-0.0300215`, the number K8 printed.) The selectrons are massless at the corners too
+  (`PartnerTrace.partner_degenerate` holds at every mixing angle), hence the `3/2` (`OneSpeed.cone_share`). The origin's
+  share is `0` (`ConeCount.origin_cancels`).
+- **The soft direction.** Along colour the leak starts at the sixth order: `L(t n) = 9.74e-13, 6.68e-11, 4.95e-9` at
+  `t = 0.02, 0.04, 0.08` (local order `6.10` to `6.64`), and the `(pi, pi, 0)` corners hold a soft direction of their own.
+  A mass of order `|k|^p`, `p >= 2`, enters the cone's integrand at `|k| ~ q` as `O(q^{p-1})`: no logarithm, and the
+  origin's `C_O`, `C_long` unchanged. The soft directions move only the finite part.
+- **The electron.** Route R holds the photon in band `F` (the origin and `+-(pi/3) e_a`); no corner lies in `F`, so a
+  word or selectron at a corner meets a hard photon or photino: `delta_f` and `delta_f^Y` are finite.
+- **The difference** `d(q) = d^fin - 0.0225161 ln(1/q)` with the partners (`-0.0150107` with the words alone): light's
+  price falls without bound as the probe's momentum falls, at every strength. Light and the electron share one price
+  at no strength; their difference runs with the scale.
+- **Origin constants** as the record's (`C_O = -1/(40 pi^2)`, `C_long = 1/(30 pi^2)`, the electron's `1/(24 pi^2)`),
+  each cancelled in its own price by the partners (`OneSpeed.origin_pair_identity`, `exchange_placement`).
+
+**By size, or equal shares, beside: isolated strengths.** The origin alone is massless for `0 < lambda <= 1` (`48^3`
+grid at `0.3, 0.6, 1`), the leak stays under `1`, no gap closes in `(0, 1]`; as `lambda -> 0` all 36 cones close and
+`D0` falls as `(3/2)(-1.845477) ln(1/lambda) = -2.768216 ln(1/lambda)` with the partners. `d_tot` rises from
+`-infinity` and is zero at isolated strengths (`OneSpeed.log_not_identity`); its sign at strength one is the zone
+integral's, a read.
+
+**Where `4 + 2 sqrt 3` comes from.** `M`'s coefficient is `|sum_{f=0}^{2} e^{2 i theta f}|^2 = sin^2(3 theta) /
+sin^2(theta)` at the frame's turn `theta = pi/12`; three frames make the quarter turn, `sin^2(3 theta) = 1/2`, so it is
+`1/(1 - cos 2 theta) = 1/0.1339746`, the inverse of one frame's fresh-read strength (equal to `2 cot(pi/12)`). The
+neutrino rule `2(1 + sin 2 theta)/(1 - cos 2 theta)` takes the same value at `theta = pi/6` because there
+`2 cos^2 2 theta = 1 - cos 2 theta` (`cos(pi/3) = 1/2`); at `pi/12` the rule is `12 + 6 sqrt 3` and the frame sum `2`.
+Two objects meeting at one angle.
 
 ## 4. The lead `(pi/4) cos(pi/12)` (task 4)
 
@@ -108,8 +146,8 @@ not as a multiplier, and its link vertices carry cross terms between hops on one
 
 **One top speed** (frame column), a clause after the partners': "with one reader kept across the beat, read once a
 frame as step 4 places it, the carrier's leak is `(4 + 2 sqrt 3)|k_perp|^2` at the origin, alike on the three axes, and
-zero at the eight corners at every strength, so light's price carries the seven corner cones' logarithm and light and
-the electron share one price at no strength (`KeptLeak.end_form`, `CompoundKeep.frame_read_count_log`); the hand's
+zero at the eight corners at every strength, so light's price carries the seven corner cones' logarithm,
+`-0.0225161 ln(1/q)` with the partners, and light and the electron share one price at no strength (`KeptLeak.end_form`, `CompoundKeep.frame_read_count_log`); the hand's
 carrier is the fresh reader's (44)".
 
 **CAMPAIGNS.md, 44** (a line): "KEPT-HAND (2026-12-15, `lean/CIRISHolon/KeptLeak.lean`, `conformance/unify/KEPT_HAND_NOTE.md`,

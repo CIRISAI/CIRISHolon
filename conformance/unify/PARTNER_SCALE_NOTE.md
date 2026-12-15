@@ -149,7 +149,7 @@ to set `m_A` beside; that comparison is campaign 73's.
 |---|---|---|
 | `b = 0` on `[M*, cell]` | theorem | `GaugeCarryPaid.b_zero_paid` (`unify/gauge-carry-paid`) |
 | holonomics at every scale | ruled principle, 2026-12-13 | `FORCE_WHOLE.md`; `EndToEnd.Ruled.act_fills` |
-| the Yukawa holds on `[M*, cell]` (`NoRun`) and the soft terms hold there | **the ruling asked** (below) | the principle read onto the family's coupling and the soft terms |
+| the Yukawa holds on `[M*, cell]` (`NoRun`) and the soft terms hold there | **ruled principle**, 2026-12-14 | ruling 1 below, given by the research lead: "Dont hold, rule and proceed, split spectrum is owed" |
 | `y_U = 1/sqrt 3` at `M*` | theorem and read | `Whole.lean`; THIRD-JOIN-1 T-MET |
 | `M* = 1.3529e16` GeV | derived from measured `v_u = 174.10` GeV and `m1 = 2.2404` meV | `TABLE_ROWS1_NOTE.md`, section 1 |
 | tan beta `49.29`, `M_t = 171.70` GeV, `alpha_s(M_Z) = 0.11746` at the cell | read | HIGGS-1, `higgs1_runs/READ_raw_1.txt` |
@@ -160,7 +160,7 @@ to set `m_A` beside; that comparison is campaign 73's.
 | the coloured cut | limits on the record | SPECTRUM-1 E8 (ATLAS arXiv:2010.14293, 2004.14060; CMS arXiv:1908.04722) |
 | `125.25` GeV, `M_Z` | measured | the comparison |
 
-**The two rulings asked, each one sentence with the number it gives:**
+**The two rulings asked, each one sentence with the number it gives.** Ruling 1 is given (the research lead, 2026-12-14, verbatim: "Dont hold, rule and proceed, split spectrum is owed"); ruling 2 is not given.
 
 1. Holonomics at every scale holds the family's coupling and the partners' soft terms on `[M*, cell]` unchanged, as
    `GaugeCarryPaid` holds the force's: it gives the stop mixing `X_t / M_SUSY = 1.027` at `808` GeV (`1.041` with the

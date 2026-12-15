@@ -1,0 +1,8 @@
+SCAN-8PI-1 (stake d11f1a44): 1/alpha_U = 8 pi (bits 0x403921fb54442d18) at M_h = 1.353e16 GeV; mode gates; plant Half
+G-HALF: RED 1/alpha_em 1.2795100691468886e2 sin2 2.3196155481737629e-1 alpha_s 1.1740604843124494e-1 y_U 5.9970089988195263e-1 top bit-equal false
+G-SIGN: GREEN delta [0.39788735772973827, 0.6631455962162304, 0.6366197723675812] r [0.9954860581756104, 0.9962368800920821, 1.0081025636123149] (bar [0.98, 1.02])
+G-SURV: GREEN survivors 3851 pass the cut 3440 (record 3851, 3440)
+G-OFF: GREEN sums [2.5, 4.166666666666666, 4.0] offsets at m_S [0.0, 0.0, 0.0]
+G-TAU: GREEN calls failing the bracket check: 0
+G-ERR: GREEN survivors with Err or a non-finite value: 0
+gates: RED

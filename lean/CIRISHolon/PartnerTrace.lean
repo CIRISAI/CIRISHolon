@@ -1,126 +1,85 @@
-import Mathlib
+/-
+CIRISHolon.PartnerTrace: the walk's partner on the four-band carrier has its word's beat.
 
-/-!
-# The partner under the read: the spin trace commutes with the read (campaigns 88 and 136)
+LORENTZ2 (section 1) builds a word's scalar partner from the spin trace of the word's frame: the selectron's frame is
+`K = (1/2)(T + T†)`, `T = tr_spin` of the frame. On the four-band carrier `W = E · diag(U, V) · E`,
+`E = mix θ` (`MirrorCarrier`), the read's mass enters as the mixing angle `θ = K_b / 2`.
 
-The carrier with mass (`CompoundKeep.lean`, HAND-7's carrier): `W = E · diag(U, U†) · E`, with the read's mix
-`E = e ⊗ 1_spin`, `e = c - i s τ_x` acting on the word-and-mirror index alone (`c = cos(K_b / 2)`,
-`s = sin(K_b / 2)`), and the walk's beat `U = a - i (b · σ)` in SU(2) (`a = cos ω`). The mirror is `U†`
-(`walkU_adj`).
+PROVED:
 
-The walk's partner of a word is its spin-traced field (`LORENTZ2_STAKE.md`, section 1): its frame is
-`K_W = (T + T†) / 2`, `T = tr_spin W`. The word's half-gap is read from `H = (W + W†) / 2`, whose
-eigenvalues are the cosines of `W`'s eigenphases.
+  * `spinTrace_carrier`  With `tr U = tr V = t`, the spin trace of the carrier is `t` times the two-by-two mixing
+                         by `2 θ`: `tr_spin W = t · mix₂ (2 θ)`. The mixing commutes with the spin trace.
+  * `partner_frame`      With `t = r` real, `(1/2)(T + T†) = (r cos 2θ) · 1`. For `U` in SU(2), `r = 2 cos ω`, and
+                         with `θ = K_b / 2` the partner's frame is `2 cos ω cos K_b = 2 cos Φ`: the word's own beat
+                         (`cos Φ = cos ω cos K_b`, HAND-6 section 2).
+  * `partner_degenerate` So the partner's quasi-energy equals the word's at every mode and every strength of the
+                         read: the read gives the walk's partner exactly its word's mass, and splits nothing.
 
-Theorems:
-* `walkU_adj`, `walkU_trace`  The mirror's frame is `U†`, and `tr U = 2 a`.
-* `partner_frame`             `K_W = 2 a (c² - s²) · 1`: the read's mix commutes with the spin trace.
-* `word_frame`                `H = a (c² - s²) · 1`.
-* `partner_eq_word`           `K_W` is twice the word's `H`, every mode, every strength.
-* `partner_frame_cos`         With `c = cos(K_b/2)`, `s = sin(K_b/2)`, `a = cos ω`: `K_W = 2 cos ω cos K_b · 1`.
-* `ratio_one`                 The partner's half-gap cosine `|κ| / 2` equals the word's `|h|`, so
-                              `R = (1 - |κ|/2) / (1 - |h|) = 1` wherever the word is massive.
-
-So any read that acts on the word-and-mirror index and is the identity on spin gives the partner its word's
-mass, mode by mode (PARTNER-READ-1's forecast, `conformance/unify/PARTNER_TRACE.md`).
+This closes `PARTNER_READ1_STAKE.md`'s draft by algebra (review, `partner_read1_prefreeze/REVIEW.md`): the read on
+the partner as LORENTZ2 defines it is DEGENERATE at every point, so no run is made of it.
 -/
+import CIRISHolon.MirrorCarrier
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 namespace CIRISHolon.PartnerTrace
 
-open Matrix Complex
+open Complex Matrix CIRISHolon.MirrorCarrier
 
-noncomputable section
+variable {n : Type*} [Fintype n] [DecidableEq n]
 
-set_option maxHeartbeats 1000000
+/-- The spin trace of a carrier matrix: the trace of each block, a two-by-two matrix on the mirror index. -/
+noncomputable def spinTrace (M : Matrix (n ⊕ n) (n ⊕ n) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![Matrix.trace M.toBlocks₁₁, Matrix.trace M.toBlocks₁₂; Matrix.trace M.toBlocks₂₁, Matrix.trace M.toBlocks₂₂]
 
-abbrev M2 := Matrix (Fin 2) (Fin 2) ℂ
-abbrev M4 := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
+/-- The two-by-two mixing on the mirror index. -/
+noncomputable def mix₂ (φ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(Real.cos φ : ℂ), -I * Real.sin φ; -I * Real.sin φ, (Real.cos φ : ℂ)]
 
-/-- The read's mix on the word-and-mirror index, `c - i s τ_x`. -/
-def mixE (c s : ℝ) : M2 := !![(c : ℂ), -(s : ℂ) * I; -(s : ℂ) * I, (c : ℂ)]
+/-- The mixing by `2 θ` in terms of the halves' entries. -/
+theorem mix₂_double (θ : ℝ) :
+    mix₂ (2 * θ) = !![(Real.cos θ : ℂ) ^ 2 + (-I * Real.sin θ) ^ 2, 2 * ((Real.cos θ : ℂ) * (-I * Real.sin θ));
+      2 * ((Real.cos θ : ℂ) * (-I * Real.sin θ)), (Real.cos θ : ℂ) ^ 2 + (-I * Real.sin θ) ^ 2] := by
+  have hr : Real.cos (2 * θ) = Real.cos θ ^ 2 - Real.sin θ ^ 2 := by
+    rw [Real.cos_two_mul]; nlinarith [Real.cos_sq_add_sin_sq θ]
+  have hc : (Real.cos (2 * θ) : ℂ) = (Real.cos θ : ℂ) ^ 2 + (-I * Real.sin θ) ^ 2 := by
+    rw [hr, Complex.ofReal_sub, Complex.ofReal_pow, Complex.ofReal_pow]
+    have : (-I * (Real.sin θ : ℂ)) ^ 2 = -(Real.sin θ : ℂ) ^ 2 := by
+      rw [mul_pow, neg_sq, I_sq]; ring
+    rw [this]; ring
+  have hs : (-I * Real.sin (2 * θ) : ℂ) = 2 * ((Real.cos θ : ℂ) * (-I * Real.sin θ)) := by
+    rw [Real.sin_two_mul, Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_ofNat]; ring
+  rw [mix₂, hc, hs]
 
-/-- The walk's beat in SU(2) form, `a - i (b₁ σ₁ + b₂ σ₂ + b₃ σ₃)`. -/
-def walkU (a b1 b2 b3 : ℝ) : M2 :=
-  !![(a : ℂ) - (b3 : ℂ) * I, -(b2 : ℂ) - (b1 : ℂ) * I; (b2 : ℂ) - (b1 : ℂ) * I, (a : ℂ) + (b3 : ℂ) * I]
+/-- **The mixing commutes with the spin trace.** -/
+theorem spinTrace_carrier (U V : Matrix n n ℂ) (t : ℂ) (hU : Matrix.trace U = t) (hV : Matrix.trace V = t)
+    (θ : ℝ) : spinTrace (carrier U V θ) = t • mix₂ (2 * θ) := by
+  rw [mix₂_double]
+  simp only [spinTrace, carrier, mix, fromBlocks_multiply, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+    Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, toBlocks_fromBlocks₁₁,
+    toBlocks_fromBlocks₁₂, toBlocks_fromBlocks₂₁, toBlocks_fromBlocks₂₂, Matrix.trace_add, Matrix.trace_smul,
+    hU, hV, smul_eq_mul, smul_smul]
+  generalize (Real.cos θ : ℂ) = c
+  generalize (-I * Real.sin θ : ℂ) = s
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp <;> ring
 
-/-- `e ⊗ 1_spin` on the index `(block, spin)`. -/
-def liftE (e : M2) : M4 := Matrix.of fun p q => e p.1 q.1 * (if p.2 = q.2 then 1 else 0)
-
-/-- `diag(U, V)` on the index `(block, spin)`: block 0 the word, block 1 the mirror. -/
-def blockD (U V : M2) : M4 := Matrix.of fun p q =>
-  if p.1 = q.1 then (if p.1 = 0 then U p.2 q.2 else V p.2 q.2) else 0
-
-/-- The carrier with the read in it, `W = E · diag(U, U†) · E`. -/
-def carrier (c s a b1 b2 b3 : ℝ) : M4 :=
-  liftE (mixE c s) * blockD (walkU a b1 b2 b3) (walkU a (-b1) (-b2) (-b3)) * liftE (mixE c s)
-
-/-- The spin trace, a 2 by 2 matrix on the word-and-mirror index. -/
-def trSpin (W : M4) : M2 := Matrix.of fun b b' => ∑ s, W (b, s) (b', s)
-
-/-- Hermitian parts. -/
-def herm2 (X : M2) : M2 := (1 / 2 : ℂ) • (X + Xᴴ)
-def herm4 (X : M4) : M4 := (1 / 2 : ℂ) • (X + Xᴴ)
-
-/-- The carrier's entry: `W_{(i,k),(j,l)} = e_{i0} e_{0j} U_{kl} + e_{i1} e_{1j} V_{kl}`. -/
-theorem lift_mul_apply (e U V : M2) (i k j l : Fin 2) :
-    (liftE e * blockD U V * liftE e) (i, k) (j, l) = e i 0 * e 0 j * U k l + e i 1 * e 1 j * V k l := by
-  fin_cases k <;> fin_cases l <;>
-    simp [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, liftE, blockD] <;> ring
-
-/-- **The mirror's frame is the word's adjoint.** -/
-theorem walkU_adj (a b1 b2 b3 : ℝ) : (walkU a b1 b2 b3)ᴴ = walkU a (-b1) (-b2) (-b3) := by
+/-- **The partner's frame is the word's beat.** -/
+theorem partner_frame (U V : Matrix n n ℂ) (r : ℝ) (hU : Matrix.trace U = r) (hV : Matrix.trace V = r) (θ : ℝ) :
+    (1 / 2 : ℂ) • (spinTrace (carrier U V θ) + (spinTrace (carrier U V θ))ᴴ) =
+      ((r * Real.cos (2 * θ) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [spinTrace_carrier U V r hU hV θ]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [walkU, conjTranspose_apply, Complex.ext_iff]
+    simp [mix₂, Matrix.conjTranspose_apply, Complex.ext_iff, -Complex.ofReal_cos, -Complex.ofReal_sin] <;> ring
 
-/-- **`tr U = 2 a`.** -/
-theorem walkU_trace (a b1 b2 b3 : ℝ) : (walkU a b1 b2 b3).trace = 2 * (a : ℂ) := by
-  simp [walkU, Matrix.trace, Fin.sum_univ_two]
-  ring
-
-/-- **The partner's frame: the read's mix commutes with the spin trace.** -/
-theorem partner_frame (c s a b1 b2 b3 : ℝ) :
-    herm2 (trSpin (carrier c s a b1 b2 b3)) = ((2 * a * (c ^ 2 - s ^ 2) : ℝ) : ℂ) • (1 : M2) := by
-  ext i j
-  simp only [herm2, trSpin, carrier, smul_apply, add_apply, conjTranspose_apply, of_apply, Fin.sum_univ_two,
-    lift_mul_apply]
-  fin_cases i <;> fin_cases j <;>
-    simp [mixE, walkU, Complex.ext_iff, sq, Matrix.one_apply, Prod.ext_iff] <;> (try ring_nf) <;> (try simp)
-
-/-- **The word's Hermitian part.** -/
-theorem word_frame (c s a b1 b2 b3 : ℝ) :
-    herm4 (carrier c s a b1 b2 b3) = ((a * (c ^ 2 - s ^ 2) : ℝ) : ℂ) • (1 : M4) := by
-  ext ⟨i, k⟩ ⟨j, l⟩
-  simp only [herm4, carrier, smul_apply, add_apply, conjTranspose_apply, lift_mul_apply]
-  fin_cases i <;> fin_cases k <;> fin_cases j <;> fin_cases l <;>
-    simp [mixE, walkU, Complex.ext_iff, sq, Matrix.one_apply, Prod.ext_iff] <;> (try ring_nf) <;> (try simp)
-
-/-- **The partner's frame is twice the word's `H`, at every mode and every strength.** -/
-theorem partner_eq_word (c s a b1 b2 b3 : ℝ) :
-    ∃ h : ℝ, herm4 (carrier c s a b1 b2 b3) = (h : ℂ) • (1 : M4) ∧
-      herm2 (trSpin (carrier c s a b1 b2 b3)) = ((2 * h : ℝ) : ℂ) • (1 : M2) :=
-  ⟨a * (c ^ 2 - s ^ 2), word_frame c s a b1 b2 b3, by
-    rw [partner_frame]; congr 2; ring⟩
-
-/-- **At the read's own angle:** `K_W = 2 cos ω cos K_b · 1`. -/
-theorem partner_frame_cos (Kb ω b1 b2 b3 : ℝ) :
-    herm2 (trSpin (carrier (Real.cos (Kb / 2)) (Real.sin (Kb / 2)) (Real.cos ω) b1 b2 b3)) =
-      ((2 * Real.cos ω * Real.cos Kb : ℝ) : ℂ) • (1 : M2) := by
-  rw [partner_frame]
+/-- **The partner is degenerate with its word at every mode and strength.** With `r = 2 cos ω` and
+`θ = K_b / 2`, the partner's frame is `2 cos ω cos K_b`, the word's `2 cos Φ`. -/
+theorem partner_degenerate (U V : Matrix n n ℂ) (ω Kb : ℝ)
+    (hU : Matrix.trace U = ((2 * Real.cos ω : ℝ) : ℂ)) (hV : Matrix.trace V = ((2 * Real.cos ω : ℝ) : ℂ)) :
+    (1 / 2 : ℂ) • (spinTrace (carrier U V (Kb / 2)) + (spinTrace (carrier U V (Kb / 2)))ᴴ) =
+      ((2 * (Real.cos ω * Real.cos Kb) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [partner_frame U V _ hU hV (Kb / 2)]
   congr 2
-  have h1 := Real.cos_two_mul (Kb / 2)
-  have h2 := Real.sin_sq_add_cos_sq (Kb / 2)
-  rw [show 2 * (Kb / 2) = Kb by ring] at h1
-  have h3 : Real.sin (Kb / 2) ^ 2 = 1 - Real.cos (Kb / 2) ^ 2 := by linarith
-  rw [h1, h3]; ring
-
-/-- **The ratio is one.** With the partner's eigenvalue `κ = 2 h` and the word's `h`, the half-gap
-cosines agree, `|κ| / 2 = |h|`, and `R = (1 - |κ|/2) / (1 - |h|) = 1` wherever `|h| < 1`. -/
-theorem ratio_one (h : ℝ) (hh : |h| < 1) : (1 - |2 * h| / 2) / (1 - |h|) = 1 := by
-  have h2 : |2 * h| / 2 = |h| := by rw [abs_mul]; norm_num
-  rw [h2]
-  exact div_self (by linarith)
-
-end
+  rw [show 2 * (Kb / 2) = Kb by ring]; ring
 
 end CIRISHolon.PartnerTrace

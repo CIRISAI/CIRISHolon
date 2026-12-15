@@ -1,0 +1,12 @@
+SPLIT-SPECTRUM-1 (stake 0276ac51): 8 pi (bits 0x403921fb54442d18) at M_h 1.353e16; y_U = 1/sqrt 3; mode gates; plant Scan
+G-SCAN: RED G-HALF strings ["1.2795100691468886e2", "2.3196155481737629e-1", "1.1740604843124494e-1", "5.9970089988195263e-1"]; G-SIGN r [0.9954860581756104, 0.9962368800920821, 1.0081025636123149]
+G-BOUND: GREEN worst relative 1.164e-16 (reads the inputs back)
+G-TWIN: GREEN worst relative 1.277e-13 against the analytic one-loop solution
+G-TACHYON: GREEN Ok spectrum, mu 1472.323, m_A 310.813
+G-CONS: GREEN Q 1885.3105 > T_SUSY 210.5467: true; worst relative 2.134e-15
+G-QFIX: GREEN |sqrt(m_t1 m_t2)/Q - 1| = 5.733e-5
+G-TAU: GREEN tan beta 49.130334255 bracketed true
+G-ITER: GREEN closed true in 3 passes
+G-EQ9: GREEN 109.8255, 124.3610 (HIGGS-1: 109.8255, 124.3610)
+G-CUT: GREEN 3851 survivors, 3440 pass (record 3851, 3440)
+gates: RED

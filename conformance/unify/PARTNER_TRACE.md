@@ -1,6 +1,6 @@
 # PARTNER-TRACE: the read gives the walk's partner its word's mass, mode by mode
 
-witness: `CIRISHolon.PartnerTrace.partner_eq_word` (`lean/CIRISHolon/PartnerTrace.lean`: 8 definitions, 8 theorems,
+witness: `CIRISHolon.PartnerTraceWord.partner_eq_word` (`lean/CIRISHolon/PartnerTraceWord.lean`: 8 definitions, 8 theorems,
 zero errors, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`; two planted false statements refused,
 exit 1). Campaigns 88 and 136. A derivation, landed on the research lead's word of 2026-12-14; PARTNER-READ-1's
 forecast, now a theorem.
@@ -68,7 +68,7 @@ is derived the partners' scale is the measured `alpha_em`'s (HALF-1, `796.62` Ge
 | `W = E diag(U, U†) E`, `E = mix(K_b/2)` on the word-and-mirror index | definition | HAND-7, `COMPOUND_KEEP_NOTE.md`; `hand5e::once_w` on `hand1/h5-electron` |
 | `U` in SU(2) | theorem of the walk | every hop is `cos - i sin sigma_a` (`OrderBlind.rot`) |
 | the partner is the spin-traced field, `K = (T + T†)/2` | definition | `LORENTZ2_STAKE.md` section 1 |
-| the word's half-gap from `H = (W + W†)/2` | definition | `PARTNER_READ1_STAKE.md` section 2 |
+| the word's half-gap from `H = (W + W†)/2` | definition | `PARTNER_READ1_TREE_STAKE.md` section 2 |
 | `K_b` in `[0, 1)`, zero at the origin alone | theorem | `CompoundKeep.no_closing`, `Kb_zero_iff` |
 
 Nothing is measured and nothing is ruled in this derivation.
@@ -91,18 +91,18 @@ opened.
 
 | C | ours | theirs | relation |
 |---|---|---|---|
-| C72 (next free) | the read's mix commutes with the spin trace, so the walk's partner carries its word's compounded-leak mass mode by mode (`PartnerTrace.lean`) | Golterman and Petcher, NPB 319, 307 (1989); Catterall and Karamov, hep-lat/0108024, hep-lat/0305002 | CLOSE RELATIVE (search excerpts) |
+| C72 (next free) | the read's mix commutes with the spin trace, so the walk's partner carries its word's compounded-leak mass mode by mode (`PartnerTraceWord.lean`) | Golterman and Petcher, NPB 319, 307 (1989); Catterall and Karamov, hep-lat/0108024, hep-lat/0305002 | CLOSE RELATIVE (search excerpts) |
 
 ## Proposed row text and campaign lines (the research lead's to rule)
 
 - **gauge couplings** (frame column): partly: 1 measured, two derived; `1/alpha_U = 8 pi` carried to the meeting
   scale; the partners' soft terms held at `A = -M` and the sum rule (`PartnerScale.lean`); the read gives every
-  partner its word's mass, mode by mode (`PartnerTrace.lean`), so the partner scale is the measured `alpha_em`'s,
+  partner its word's mass, mode by mode (`PartnerTraceWord.lean`), so the partner scale is the measured `alpha_em`'s,
   `796.62` GeV at one common scale; owed: the source of supersymmetry breaking (87, 88, 136).
-- **CAMPAIGNS.md, 136:** "The partner under the read derived (2026-12-14, `PartnerTrace.lean`,
+- **CAMPAIGNS.md, 136:** "The partner under the read derived (2026-12-14, `PartnerTraceWord.lean`,
   `conformance/unify/PARTNER_TRACE.md`, branch `unify/partner-read1`): the read's mix commutes with the spin trace,
   `K_W = 2 cos omega cos K_b 1`, `R = 1` at every mode and strength, PARTNER-READ-1's forecast as a theorem; its
   tier is not built. Owed: the source of supersymmetry breaking (`Z_4^R`'s breaking scale, the selectron's mass
   relation at its node, 87)."
 - **CAMPAIGNS.md, 87:** add "the record's partner, the spin trace of the word's frame, keeps the degeneracy under the
-  read (`PartnerTrace.lean`)."
+  read (`PartnerTraceWord.lean`)."

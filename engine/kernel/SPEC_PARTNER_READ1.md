@@ -1,7 +1,7 @@
 # The kernel, PARTNER-READ-1: the word's and the partner's half-gaps on the read's carrier. The contract the fragment is written against
 
-Written and committed alone before any code of this tier exists. Stake: `conformance/unify/PARTNER_READ1_STAKE.md`
-(frozen 2026-12-14, ddf70773), with its review `conformance/unify/partner_read1_prefreeze/REVIEW.md`. `SPEC_L2.md`,
+Written and committed alone before any code of this tier exists. Stake: `conformance/unify/PARTNER_READ1_TREE_STAKE.md`
+(frozen 2026-12-14, ddf70773), with its review `conformance/unify/partner_read1_tree_prefreeze/REVIEW.md`. `SPEC_L2.md`,
 `SPEC_HAND5.md`, `SPEC_HAND5_ELECTRON.md` and their amendments stay in force; nothing in any certified kernel changes.
 Names, offsets, plant bits and operation order here are binding: the gates compare bits.
 

@@ -318,11 +318,28 @@ function gates() {
   const rp = JSON.parse(run(REF, ['cell', dir, 'gp', 0.5, WID.cell.kappa, 1, '32,32,32', '32,64,128', '--platform']));
   const g1 = run(BLD, ['gen', join(dir, 'gp_t32.bin'), 0.5, WID.cell.kappa, 1, 'noperp']);
   const gpl = JSON.parse(run(BLD, ['gen', join(dir, 'gp_t32.bin'), 0.5, WID.cell.kappa, 1]));
-  ok('XD1 (G-K) on this table', kc.net === rk.nets[0] && JSON.stringify(kc.ends) === JSON.stringify(rk.ends[0]), 'XD-P1 (the fork\'s B line as 0.5 + (B - 0.5) exp(-om_perp))', kp1.net !== rk.nets[0] || JSON.stringify(kp1.ends) !== JSON.stringify(rk.ends[0]), `under the plant net ${kp1.net} against ${rk.nets[0]}`);
-  ok('XD1 (G-K): its plant XD-P2', true, 'XD-P2 (the referee in platform mode)', rp.nets[0] !== kc.net);
-  ok('XD2 (G-PLAT) on this table', gpl.net === rp.nets[0] && JSON.stringify([...gpl.l, ...gpl.r]) === JSON.stringify(rp.ends[0]), 'XD-P3 (the general path without its perp factor)', JSON.parse(g1).net !== rp.nets[0]);
+  var pXD1 = kp1.net !== rk.nets[0] || JSON.stringify(kp1.ends) !== JSON.stringify(rk.ends[0]);
+  ok('XD1 (G-K) on this table', kc.net === rk.nets[0] && JSON.stringify(kc.ends) === JSON.stringify(rk.ends[0]), 'XD-P1 (the fork\'s B line as 0.5 + (B - 0.5) exp(-om_perp))', pXD1, `under the plant net ${kp1.net} against ${rk.nets[0]}`);
+  // amendment 2, item 3: XD1's plant is the stake's P-K (the kernel's last OUT word replaced by its next f64 in the comparison);
+  // XD-P2 (the platform referee in place of kernel mode) is printed beside as a control with its count of differing OUT words
+  const outK = [kc.net, ...kc.ends], outR = [rk.nets[0], ...rk.ends[0]];
+  const nextF = (h) => (BigInt('0x' + h) + 1n).toString(16).padStart(16, '0');
+  const outPK = [...outK.slice(0, 6), nextF(outK[6])];
+  const pK = outPK.some((x, i) => x !== outR[i]);
+  ok('XD1 (G-K) its plant P-K', kc.net === rk.nets[0] && JSON.stringify(kc.ends) === JSON.stringify(rk.ends[0]), 'P-K (the kernel\'s last OUT word replaced by its next f64 in the comparison)', pK, `under the plant ${outPK.filter((x, i) => x !== outR[i]).length} of 7 OUT words differ`);
+  const outP = [rp.nets[0], ...rp.ends[0]];
+  say(`XD-P2 (the referee in platform mode in place of kernel mode), a control deciding nothing: ${outP.filter((x, i) => x !== outK[i]).length} of 7 OUT words differ from the kernel's on this table`);
+  // amendment 2, item 4: the stake's P-PLAT, the platform referee reading om_perp from the next frame's entry (the OM_PERP column
+  // of a copy of the table shifted one frame), against the general path on the unshifted table
+  { const src = readFileSync(join(dir, 'gp_t32.bin')); const m = Number(src.readBigUInt64LE(0)); const cp = Buffer.from(src);
+    src.copy(cp, 16 + 24 * m, 16 + 24 * m + 8, 16 + 32 * m); writeFileSync(join(dir, 'gpsh_t32.bin'), cp); }
+  const rsh = JSON.parse(run(REF, ['cell', dir, 'gpsh', 0.5, WID.cell.kappa, 1, '32,32,32', '32,64,128', '--platform']));
+  var pPlat = rsh.nets[0] !== gpl.net || JSON.stringify(rsh.ends[0]) !== JSON.stringify([...gpl.l, ...gpl.r]);
+  var pXD3 = JSON.parse(g1).net !== rp.nets[0];
+  ok('XD2 (G-PLAT) on this table', gpl.net === rp.nets[0] && JSON.stringify([...gpl.l, ...gpl.r]) === JSON.stringify(rp.ends[0]), 'XD-P3 (the general path without its perp factor)', pXD3);
+  ok('XD2 (G-PLAT) its plant P-PLAT', gpl.net === rp.nets[0], 'P-PLAT (the platform referee reads om_perp from the next frame\'s entry)', pPlat, `under the plant net ${rsh.nets[0]} against ${gpl.net}`);
   // G-TAIL, G-TAIL0 and G-ODE at the cell, every primary row and line
-  let gt = true, gt0 = true, pr2 = false, gode = true, pode = true;
+  let gt = true, gt0 = true, pr2 = false, ptnm = false, gode = true, pode = true;
   const offC = windowCell('gto', 'cell', 'Off', 'LzB', 'P', { noPlat: true });
   const off4 = tailOf(offC, 0.25);
   for (const [q, x] of off4.fs.entries()) { const b = 48 * x.nst * U; const mv = Math.abs(x.f - x.f0); gt0 &&= mv <= b; if (q === 2) say(`G-TAIL0 rung 128: the net moves ${e4(mv)} against ${e4(b)}`); }
@@ -342,7 +359,13 @@ function gates() {
       const mid = (h) => { const fs = c.ends.map((e, qq) => { const st = stOf(e.slice(0, 3), e.slice(3, 6), RUNGS[qq]); return midpoint(c, h, st); }); return rich(fs.map((x, qq) => x / RUNGS[qq])).a; };
       const m2 = mid(0.5), m4 = mid(0.25), m8 = mid(0.125);
       pr2 = !(Math.abs(m8 - m4) <= b0 || Math.abs(m4 - m2) / Math.abs(m8 - m4) >= 8);
-      say(`P-RK2 ${row} ${line}: contraction ${(Math.abs(m4 - m2) / Math.abs(m8 - m4)).toFixed(2)}`);
+      say(`P-RK2 ${row} ${line} (a control deciding nothing, amendment 2): contraction ${(Math.abs(m4 - m2) / Math.abs(m8 - m4)).toFixed(2)}; G-TAIL's condition under it ${pr2 ? 'fails' : 'holds (its step difference ' + e4(Math.abs(m8 - m4)) + ' lies below ' + e4(b0) + ')'}`);
+      // amendment 2, item 2: P-TAIL-NM, the step-1/8 tail started with D carried without the factor n_M
+      const fsNM = c.ends.map((e, qq) => { const st = stOf(e.slice(0, 3), e.slice(3, 6), 1); return tail(c.w, row, line, VAR.P, 1, 0.5, c.w.kappa, 60.0, ZT, 0.125, st).y; });
+      const t8nm = rich(fsNM.map((y, qq) => (y[3] + y[4]) / RUNGS[qq])).a;
+      const dnm = Math.abs(t8nm - t4.rich.a);
+      ptnm = !(dnm <= b0 || d1 / dnm >= 8);
+      say(`P-TAIL-NM ${row} ${line}: |t_1/8 - t_1/4| ${e4(dnm)} against G-TAIL0's bound ${e4(b0)}, contraction ${(d1 / dnm).toExponential(2)}; G-TAIL's condition under it ${ptnm ? 'fails' : 'holds'}`);
     }
     // G-ODE: the walk's own frames on [60, 120] against the equation, in a window of strengths
     const I = simpsonPerp(c.w, row, line, VAR.P, 60, 120);
@@ -367,11 +390,11 @@ function gates() {
     say(`G-ODE ${row} ${line}: I = ${e4(I)}; window ${[...ks].sort((a, b) => a - b).join(', ')}; ${cleared ? `read at k = ${cleared.k}: ${cleared.agree}; P-ODE-SIGN ${cleared.flipOff ? 'convicts' : 'MISSED'}` : 'no k clears 10 tolerances: RED'}`);
     gode &&= cleared !== null && cleared.agree; pode &&= cleared !== null && cleared.flipOff;
   }
-  ok('G-TAIL', gt, 'P-RK2', pr2);
+  ok('G-TAIL', gt, 'P-TAIL-NM (the 1/8 tail\'s D without n_M; amendment 2)', ptnm);
   ok('G-TAIL0', gt0, 'P-TAIL0 (the washout left on)', ptail0);
   ok('G-ODE', gode, 'P-ODE-SIGN', pode);
-  ok('G-K (XD1) on every cell walked here', allGk, 'XD-P1, XD-P2 above', true, `${cellCount} cells`);
-  ok('G-PLAT (XD2) on every cell checked here', allPlat, 'XD-P3 above', true);
+  ok('G-K (XD1) on every cell walked here', allGk, 'XD-P1 and P-K above', pXD1 && pK, `${cellCount} cells`);
+  ok('G-PLAT (XD2) on every cell checked here', allPlat, 'XD-P3 and P-PLAT above', pXD3 && pPlat);
   // G-ARITH: the tail, host against referee, on one primary row; P-ARITH: one closed form's last bit flipped in the host
   const ca = windowCell('ga', 'cell', 'O3', 'L1', 'P', { noPlat: true });
   const tA = tailOf(ca, 0.25), rA = refTail(ca, 0.25);
@@ -381,7 +404,7 @@ function gates() {
   // G-REC
   const rec = [
     ['conformance/omega/FRAME_JOIN1_STAKE.md', 38, ['2.24', '2.864']], ['conformance/omega/FRAME_JOIN1_STAKE.md', 39, ['8.94', '11.43']], ['conformance/omega/FRAME_JOIN1_STAKE.md', 40, ['50.18', '64.2']],
-    ['conformance/omega/FIRST_HEAT1_STAKE.md', 174, ['3.96']], ['conformance/omega/first_heat_prefreeze/NOTES.md', 134, ['2.6030e-3']],
+    ['conformance/omega/FIRST_HEAT1_STAKE.md', 174, ['3.96']], ['conformance/omega/first_heat_prefreeze/NOTES.md', 135, ['2.6030e-3']],
     ['conformance/omega/first_heat3_run/a_cell/A2_READ1.txt', 14, ['+1.2540024e-3']],
     ['conformance/omega/CELL_WIDTH1_RESULTS.md', 19, ['0.03582', '1.8767e16']], ['conformance/omega/CELL_WIDTH1_RESULTS.md', 22, ['0.10460', '6.4268e15']],
     ['engine/kernel/LANE_W_LOG.md', 17, ['+1.1526611e-3', '+2.7844839e-3']],

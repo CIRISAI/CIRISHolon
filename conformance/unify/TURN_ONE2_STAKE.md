@@ -1,6 +1,6 @@
 # TURN-ONE-2: the six copies' ratios at the hand's size, each line reading one level's rate from a start on the form's own vector
 
-**DRAFT 2026-12-15, revised after one adversarial review (`turn_one2_prefreeze/REVIEW.md`, every finding answered in
+**FROZEN 2026-12-15 on the lead's word for this stake ("stake first ... one adversarial review ... fixes in one pass, freeze committed alone"). Revised after one adversarial review (`turn_one2_prefreeze/REVIEW.md`, every finding answered in
 `turn_one2_prefreeze/REVIEW_RESPONSE.md` and applied in this one pass); the draft as reviewed is `3a3c3707`.** Campaign 131, with 44 and 135 beside it. The stake is on branch `unify/turn-one2`, made from
 `origin/main` at `d230efc8`. No code for this stake exists, and nothing has been built or run for it. Records will be
 `conformance/unify/turn_one2_runs/`.

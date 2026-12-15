@@ -60,3 +60,7 @@ set it against, so the comparison does not decide it. Two readings on the record
 - THIRD-JOIN-1 prints RANK-JOIN-1's `181.0` GeV over `174 y_H` as `1.802` at the third's own coupling: not `sqrt 3`.
 
 **Owed, once.** Campaign 130's statement above, and with it RANK-JOIN-1's factor with its error on its own instrument.
+
+**Ruled 2026-12-14, after this section was written, by the research lead ("Just pay this"): paid.** The heavy family is the
+keystone's one massive copy, so the coupling RANK-JOIN-1 read from the tau is one copy's, and the join couples the whole;
+`join_factor_whole_over_copy` then gives the factor `sqrt 3 = 1.732051` against the `1.730651` the join asks.

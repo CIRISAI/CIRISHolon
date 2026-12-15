@@ -381,6 +381,20 @@ fn main() {
             let v = match what {
                 "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),
                 "phi" => gamma_phi(1.0, 0.0, false),
+                "reftime" => {
+                    // the referee's cost and convergence off the gate points: the direct fermion exchange at G = 0.01
+                    use holon_unify::join_rate2_gl::*;
+                    let g = 0.01;
+                    let f = move |s: f64, p: f64, kk: f64, k0: f64| fe_point_flt(g, s, p, kk, k0, &FeFault::default());
+                    let mut last = 0.0;
+                    for (o, l) in [(8usize, 6usize), (12, 8), (16, 10)] {
+                        let t0 = std::time::Instant::now();
+                        let v = nested_gl(1.0, &f, Rule { order: o, levels: l }, Some(g), 8);
+                        println!("reftime G = 0.01 order {o} levels {l}: {v:.10e}  change {:.2e}  seconds {:.1}", if last != 0.0 { (v - last) / last } else { 0.0 }, t0.elapsed().as_secs_f64());
+                        last = v;
+                    }
+                    last
+                }
                 "split" => {
                     // the diagnosis: at G (a[3]) the direct integral, its HTL-only part, GGS's C-bar (Eq. 48), and
                     // GGS's semi-analytic C~ (Eqs. 50, 54) at k* = 10 sqrt G and 20 sqrt G

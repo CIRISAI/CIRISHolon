@@ -35,6 +35,7 @@ pub mod running;
 pub mod join_rate1;
 pub mod join_product1;
 pub mod join_rate2;
+pub mod join_rate2_gl;
 pub mod units;
 pub mod weak;
 

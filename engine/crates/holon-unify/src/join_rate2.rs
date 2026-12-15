@@ -864,3 +864,50 @@ pub fn semi_gamma(g: f64, kstar: f64, pmin: f64) -> (f64, f64) {
     }
     (-a / (2.0 * PI * PI), -b / (2.0 * PI * PI))
 }
+
+
+/// The integrand of `fe_full` under a mode or plant (for the referee's independent quadrature).
+pub fn fe_point_flt(g: f64, s: f64, p: f64, kk: f64, k0: f64, flt: &FeFault) -> f64 {
+    let q0 = k0 - s * p;
+    let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
+    sg * fe_kernel(g, k0, kk, s, p, flt) * (n_f(k0) + n_b(q0))
+}
+/// The integrand of the Higgs exchange, GGS Eq. (43) with (41) (`full` false) or without (for the referee).
+pub fn phi_point(a_b: f64, a_f: f64, full: bool, s: f64, p: f64, kk: f64, k0: f64) -> f64 {
+    let q0 = k0 + s * p;
+    let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
+    let k2 = k0 * k0 - kk * kk;
+    let (pb, pf) = pi_shapes(k0, kk);
+    let pi = a_b * pb + a_f * pf;
+    let x = if full { 2.0 * pi * k2 / (k2 * k2 + pi * pi) } else { 2.0 * pi / k2 };
+    let st = (1.0 + n_b(k0)) * n_f(q0) + n_b(k0) * (1.0 - n_f(q0));
+    sg * x * st
+}
+/// The HTL quasiparticle energies of the exchanged fermion at `K` (GGS Eq. 53): `(omega_+, omega_-)` with
+/// `k0 - Sigma^H0 = +-(K - Sigma^Hs)`, both above `K`; `None` where no root lies in `(K, K + 20)`.
+pub fn htl_poles(g: f64, kk: f64) -> (Option<f64>, Option<f64>) {
+    let h = |k0: f64| -> (f64, f64) {
+        let l = ((k0 + kk) / (k0 - kk)).abs().ln();
+        (g / (32.0 * kk) * l, g / (32.0 * kk) * (k0 / kk * l - 2.0))
+    };
+    let root = |sg: f64| -> Option<f64> {
+        let f = |k0: f64| {
+            let (h0, hs) = h(k0);
+            (k0 - h0) - sg * (kk - hs)
+        };
+        let (mut a, mut b) = (kk * (1.0 + 1e-14) + 1e-300, kk + 20.0);
+        let (fa, fb) = (f(a), f(b));
+        if !(fa < 0.0 && fb > 0.0) {
+            return None;
+        }
+        for _ in 0..200 {
+            let m = 0.5 * (a + b);
+            if f(m) < 0.0 { a = m } else { b = m }
+            if b - a < 1e-15 * b {
+                break;
+            }
+        }
+        Some(0.5 * (a + b))
+    };
+    (root(1.0), root(-1.0))
+}

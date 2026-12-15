@@ -78,6 +78,7 @@ THE CHAIN, in order.
                   is the last move's write; the measured size puts the last move at `21330 < t < 21480`.
       11f. the hand   `link_hand_epoch`: the hand `(3/16) X_0` at every scale above the breaking, a move every `128`.
       11g. families   `link_light_families`.
+      11i. nu rows    `link_nu_rows`, `neutrino_owed`, `weak_read_not_parity`.
       11h. partners   `link_partner_scale`: the soft terms held at `A = -M` and `sigma = M^2` (ruled 2026-12-14); the
                   split spectrum owed (SPLIT-SPECTRUM-1).
  12. what the combination gives: `order_of_events` (i), `move_keeps_fill` (ii), `hand_two_rows` and
@@ -113,7 +114,7 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   strong CP                 | `link_matter` (`StrongCP.two_sectors`)         | the mixing's phase (135)
   neutrino masses exist     | none in Lean: the seesaw on the record         | none
   neutrino mass values      | `neutrino_gaps`, `link_nu_member` (the line    | the third pattern's sign,
-                            | across the middle axis), `two_reads`           | `Owed.third_with` (118);
+                            | across the middle axis), `link_nu_rows`        | `Owed.weak_light` (118);
                             |                                                | `Measured.m1`
   matter over antimatter    | `link_ground` (Step5), `link_first_fill`,      | size: 117, 121, 136
                             | `fill_ruled`, `move_keeps_fill`                |
@@ -156,7 +157,7 @@ DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
   * `HandEpoch.hand_is_light_share`'s `hg` by `Whole.isospin_sq`, and `hand_steady`'s `he` by `light_above` (link 11a).
 
 OPEN, carried as fields: `Measured` (`lnK1`, `m1`, `vu`, `planck`, `pivotY`, `amplitude`, `epoch`, `alphaInvMZ`); `Owed m`
-(`third_with`, 118; `last_write_whole`, 44 and 117). With no Lean object, named in `Owed`'s docstring: the electron's term
+(`weak_light`, 118; `last_write_whole`, 44 and 117). With no Lean object, named in `Owed`'s docstring: the electron's term
 (44: no Lean object for the price `X_F` or the electron's state on the carrier).
 The ruled principles the chain uses are `Ruled` (holonomics, 2026-12-13, at the cell and at every scale; its extension
 to a state's occupation, 2026-12-14; the write rule's holder, 2026-12-14; the soft terms held, 2026-12-14); they are
@@ -190,6 +191,11 @@ import CIRISHolon.HandEpoch
 import CIRISHolon.LightFamilies
 import CIRISHolon.PartnerScale
 import CIRISHolon.MirrorFamilies
+import CIRISHolon.NuPass
+import CIRISHolon.NuOrder
+import CIRISHolon.NuCount
+import CIRISHolon.NuWords
+import CIRISHolon.NuWeak
 
 namespace CIRISHolon.EndToEnd
 
@@ -305,13 +311,14 @@ structure Measured where
   alphaInvMZ_value : alphaInvMZ = 127.95
 
 /-- The owed statements the chain uses, each bound to the objects Lean holds.
-    * Campaign 118, the third neutrino pattern's sign: the third neutrino rides the rule's third orbit; that its light
-      member is the one riding with the read, `NuOrbits.Row.thirdWith`, is the debt (`NuMember.third_rule_iff`: the
-      rule's third mass is reached exactly there; at the other member the gap ratio is `0.106`, `NuMember.against_gap`).
-      Carried as `thirdRow` and `third_with`; `end_to_end` gives the third mass from it, and nothing else uses it.
-      Its premise is the read's strength: NU-DOSE-1 reads the member with the read at the record's `h = 2/512` and the
-      member against it at `h/2` and `h/4`. The chain does not fix `h`: `ReadWidth.one_bit_iff` fixes the width of a whole
-      write (one bit exactly at `cos 2 theta = 0`), and `CompoundKeep`'s strength is stated for every value in `(0, 1]`.
+    * Campaign 118, the neutrino rows. The end theorem's three masses `m1`, `4 m1`, `(12 + 6 sqrt 3) m1` need two
+      statements on the rule's rows (`NuOrbits.Row`): that the rows are the neutrinos, read by the weak force off the
+      corners, and that the row at `12 - 6 sqrt 3` (`thirdAgainst`) is not a light weak-read state. Carried as `weakRead`,
+      a weak read on the rows, and `weak_light`: off the heavy row it reads exactly `fastAgainst`, `rest`, `thirdWith`.
+      The record's own weak bit extended off the corners does not pay it: it reads a row through the frame's cosine, and
+      `thirdWith` and `thirdAgainst` share their cosine (`rows_same_cosine`), so no reading of the parity gives the table's
+      three (`weak_read_not_parity`; under NuWeak's three readings four or three light rows, `thirdAgainst` among them).
+      The neutrino link stands on `Locks.ruleMass`, `Locks.gapRatio`, `Measured.m1` and this field alone.
     * Campaigns 44 and 117, the hand at the place's last move: the sky keeps the last move's write whole only if the
       place stays for `2 t` after it (`RipplesEpoch.whole_before_next`), at PLACE-MOVE-1's gap `nu / eps`. Carried as
       `epochHand` and `last_write_whole`, on the measured epoch `m.epoch`; `end_to_end` gives `epochHand < 1.21e-5`, more
@@ -321,10 +328,11 @@ structure Measured where
       hand's strength). A state-level field (`ClosedGroup`'s `hkept` for one state) is met by the zero state, so it does
       not carry the debt; the kept-state implication is stated for every state in `link_carrier`. -/
 structure Owed (m : Measured) where
-  /-- The rule's row the third neutrino's light member rides. -/
-  thirdRow : NuOrbits.Row
-  /-- 118: it rides with the read. -/
-  third_with : thirdRow = NuOrbits.Row.thirdWith
+  /-- The weak read on the rule's rows, off the corners (118). -/
+  weakRead : NuOrbits.Row → Bool
+  /-- 118: off the heavy row, the light weak-read rows are exactly the table's three. -/
+  weak_light : ∀ r, r ≠ NuOrbits.Row.fastWith →
+    (weakRead r = true ↔ r = NuOrbits.Row.fastAgainst ∨ r = NuOrbits.Row.rest ∨ r = NuOrbits.Row.thirdWith)
   /-- The hand at the place's last move. -/
   epochHand : ℝ
   epochHand_pos : 0 < epochHand
@@ -1365,6 +1373,87 @@ theorem two_reads :
   · rw [hd]; exact Locks.rule_third
   · intro a; rw [NuMember.diagComponent_eq]; rfl
 
+/-! ### 11i. The neutrino rows (`NuPass`, `NuOrder`, `NuCount`, `NuWords`, `NuWeak`) -/
+
+/-- The frame's cosine at each row's momentum (`NuWords`): the fast rows at `(0, +- pi/8, 0)`, the period-3-or-6 rows
+    at `(pi/4, +- pi/4, 0)`, the rest row at `(pi/2, 0, pi/2)`. -/
+noncomputable def rowCos : NuOrbits.Row → ℝ
+  | .fastWith => frameCos 0 (1 * (Real.pi / 8)) 0
+  | .fastAgainst => frameCos 0 (-1 * (Real.pi / 8)) 0
+  | .thirdWith => frameCos (Real.pi / 4) (1 * (Real.pi / 4)) 0
+  | .thirdAgainst => frameCos (Real.pi / 4) (-1 * (Real.pi / 4)) 0
+  | .rest => frameCos (Real.pi / 2) 0 (Real.pi / 2)
+
+/-- **The third orbit's two members share their cosine** (`NuWords.third_cos`): `1/2`. -/
+theorem rows_same_cosine : rowCos .thirdWith = rowCos .thirdAgainst := by
+  show frameCos (Real.pi / 4) (1 * (Real.pi / 4)) 0 = frameCos (Real.pi / 4) (-1 * (Real.pi / 4)) 0
+  rw [NuWords.third_cos 1 (Or.inl rfl), NuWords.third_cos (-1) (Or.inr rfl)]
+
+/-- **Link 11i.** The rule's mass is per pass, `(2 dwell)^2` (`NuPass`); step 4's order does not pick an orbit's member
+    (`NuOrder.order_blind`); the rule gives four finite, positive, distinct light masses `1`, `4`, `12 - 6 sqrt 3`,
+    `12 + 6 sqrt 3` beside the heavy row (`NuCount.four_light`); no row sits at a corner (`NuWords.rows_off_corners`); weak
+    isospin needs only the beat and the parity (`NuWeak.count_weak`), and at the third orbit's rows every reading of the
+    parity that agrees at the corners reads them even (`NuWeak.rows_parity`), so both members carry weak isospin. -/
+theorem link_nu_rows :
+    (∀ v : ℝ, Locks.ruleMass v = (2 * NuPass.dwell v) ^ 2) ∧
+    (∀ v : ℝ, ({NuOrder.matterRead v, NuOrder.matterRead (-v)} : Set ℝ)
+      = {NuOrder.antiRead v, NuOrder.antiRead (-v)}) ∧
+    (Locks.ruleMass (-1) = 1 ∧ Locks.ruleMass 0 = 4 ∧
+      Locks.ruleMass (-(1 / Real.sqrt 3)) = 12 - 6 * Real.sqrt 3 ∧
+      Locks.ruleMass (1 / Real.sqrt 3) = 12 + 6 * Real.sqrt 3 ∧ 0 < 12 - 6 * Real.sqrt 3) ∧
+    (∀ (n : Axis → Bool) (s : ℝ), (s = 1 ∨ s = -1) →
+      frameCos (Real.pi / 4) (s * (Real.pi / 4)) 0 ≠ frameCos (Forced.corner n 0) (Forced.corner n 1) (Forced.corner n 2)) ∧
+    (∀ c0 c1 c2 beat : Bool, isospin4 (NuWeak.wordP c0 c1 c2 beat false) ≠ 0) ∧
+    (∀ s : ℝ, (s = 1 ∨ s = -1) →
+      ¬ NuWeak.oddEq (frameCos (Real.pi / 4) (s * (Real.pi / 4)) 0) ∧
+      ¬ NuWeak.oddNeg (frameCos (Real.pi / 4) (s * (Real.pi / 4)) 0) ∧
+      ¬ NuWeak.oddNonpos (frameCos (Real.pi / 4) (s * (Real.pi / 4)) 0)) := by
+  obtain ⟨a1, a2, a3, a4, a5, _⟩ := NuCount.four_light
+  exact ⟨NuPass.rule_is_dwell_sq, NuOrder.order_blind, ⟨a1, a2, a3, a4, a5⟩,
+    fun n s hs => (NuWords.rows_off_corners n s hs 0).2.1,
+    fun c0 c1 c2 beat => (NuWeak.count_weak c0 c1 c2 beat).1,
+    fun s hs => (NuWeak.rows_parity s hs 0).2.1⟩
+
+/-- **No reading of the parity gives the table's three.** Any weak read that is a function of the frame's cosine reads
+    `thirdAgainst` as it reads `thirdWith`. -/
+theorem parity_reads_both (P : ℝ → Bool) : P (rowCos .thirdWith) = P (rowCos .thirdAgainst) := by
+  rw [rows_same_cosine]
+
+/-- **What `Owed` gives for the neutrinos.** The light weak-read rows have the masses `m1`, `4 m1`, `(12 + 6 sqrt 3) m1`;
+    `thirdAgainst` is not weak-read; and that weak read is no function of the frame's cosine, so it is not the record's
+    weak bit extended through the parity (`weak_read_not_parity`). -/
+theorem neutrino_owed (m : Measured) (o : Owed m) :
+    (∀ r, r ≠ NuOrbits.Row.fastWith → o.weakRead r = true →
+        nuMass m r.v = m.m1 ∨ nuMass m r.v = 4 * m.m1 ∨ nuMass m r.v = (12 + 6 * Real.sqrt 3) * m.m1) ∧
+      o.weakRead NuOrbits.Row.thirdAgainst = false ∧
+      (¬ ∃ P : ℝ → Bool, ∀ r, o.weakRead r = P (rowCos r)) := by
+  have hA : o.weakRead NuOrbits.Row.thirdAgainst = false := by
+    have h := o.weak_light NuOrbits.Row.thirdAgainst (by decide)
+    cases hw : o.weakRead NuOrbits.Row.thirdAgainst
+    · rfl
+    · rw [hw] at h
+      rcases h.mp rfl with h1 | h1 | h1 <;> exact absurd h1 (by decide)
+  have hW : o.weakRead NuOrbits.Row.thirdWith = true :=
+    (o.weak_light NuOrbits.Row.thirdWith (by decide)).mpr (Or.inr (Or.inr rfl))
+  refine ⟨fun r hr hw => ?_, hA, ?_⟩
+  · rcases (o.weak_light r hr).mp hw with rfl | rfl | rfl
+    · left; rw [nuMass, NuOrbits.lightest_v, Locks.rule_lightest]; ring
+    · right; left; rw [nuMass, NuOrbits.second_v, Locks.rule_second]; ring
+    · right; right; rw [nuMass, NuOrbits.third_v, Locks.rule_third]; ring
+  · rintro ⟨P, hP⟩
+    have := parity_reads_both P
+    rw [← hP, ← hP, hW, hA] at this
+    exact Bool.noConfusion this
+
+/-- **The weak read the debt asks is not the parity's** (stated with no `Owed`): no function of the frame's cosine
+    reads `thirdWith` and not `thirdAgainst`. -/
+theorem weak_read_not_parity :
+    ¬ ∃ P : ℝ → Bool, P (rowCos .thirdWith) = true ∧ P (rowCos .thirdAgainst) = false := by
+  rintro ⟨P, h1, h2⟩
+  rw [parity_reads_both P] at h1
+  rw [h1] at h2
+  exact Bool.noConfusion h2
+
 /-! ### 12 (viii). The read's three changes
 
 Three rows name a change of the read. As Lean objects:
@@ -1548,7 +1637,9 @@ theorem end_to_end_forced :
     (∀ {V : Type} [AddCommGroup V] (S : Spin V) {Z : Type} [AddCommGroup Z] (tr : (Site → V) → Z)
       (ψ0 : Site → V) (Rd : ℕ → (Site → V) → (Site → V)), (∀ n ψ, tr (Rd n ψ) = tr ψ) → ∀ n,
       tr (matterRun (walkFrame S) Rd ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)
-        = tr (antiRun (walkFrame S) (delay Rd) ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)) :=
+        = tr (antiRun (walkFrame S) (delay Rd) ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)) ∧
+    -- 11i. no reading of the frame's cosine reads `thirdWith` and not `thirdAgainst`
+    (¬ ∃ P : ℝ → Bool, P (rowCos .thirdWith) = true ∧ P (rowCos .thirdAgainst) = false) :=
   ⟨straight_line,
     fun n hn => ⟨(write_rule_at_corners n hn).2.1, (write_rule_at_corners n hn).2.2.2⟩,
     turn_fixed_unit_is_colour, leak_is_colour_third,
@@ -1569,7 +1660,8 @@ theorem end_to_end_forced :
     ⟨two_reads.1, two_reads.2.2.2.2.2.1⟩,
     pairs_differ.2.2.1,
     axis_change_changes, width_change_changes, width_keeps_axis,
-    fun S _ _ tr ψ0 Rd htr n => excess_is_delay S tr ψ0 Rd htr n⟩
+    fun S _ _ tr ψ0 Rd htr n => excess_is_delay S tr ψ0 Rd htr n,
+    weak_read_not_parity⟩
 
 /-- **End to end with the ruled principles.** What is forced, and with holonomics and the write rule: the unified
     coupling `8 pi` at the cell, light's `3/16` and the dark ratio `16/3`; and on the tilt's ladder the bit whole at
@@ -1616,8 +1708,8 @@ theorem end_to_end_ruled (r : Ruled) :
     frame; the neutrino masses and their gaps' ratio `33.361` from the lightest; the ripples' tilt `0.968`; the meeting
     scale `M*` below the cell and `8 pi` carried from it to the cell with no running; light's `3/16` and the dark ratio
     `16/3` at `M*`; the last move at `21330 < t < 21480` frames, its whole frame after the group breaks; with `Owed` the
-    hand at the last move under `1.21e-5` and more than `333` times under the steady hand, and the third neutrino's mass
-    `(12 + 6 sqrt 3) m1`; the masses `8.9616` meV and the sum `61.36` to `61.38` meV. The electron's term (44) has no
+    hand at the last move under `1.21e-5` and more than `333` times under the steady hand, and the light weak-read rows'
+    masses `m1`, `4 m1`, `(12 + 6 sqrt 3) m1`, with that weak read no reading of the frame's cosine; the masses `8.9616` meV and the sum `61.36` to `61.38` meV. The electron's term (44) has no
     Lean object and is named in `Owed`'s docstring. -/
 theorem end_to_end (r : Ruled) (m : Measured) (o : Owed m) :
     (Step1 ∧ Step2 ∧ Step3 ∧ Step4 ∧ Step5 ∧ Step6 ∧ Step7 ∧ Step8 ∧ Step9 ∧ Step10 ∧
@@ -1649,7 +1741,10 @@ theorem end_to_end (r : Ruled) (m : Measured) (o : Owed m) :
     -- 12 (iii). the hand at the last move (Owed, 44 and 117)
     (o.epochHand < 1.21e-5 ∧ 333 * o.epochHand < hand0) ∧
     -- 11b. the third neutrino's mass (Owed, 118), and the masses at the measured lightest
-    (nuMass m o.thirdRow.v = (12 + 6 * Real.sqrt 3) * m.m1 ∧ 4 * m.m1 = 8.9616 ∧
+    ((∀ r, r ≠ NuOrbits.Row.fastWith → o.weakRead r = true →
+        nuMass m r.v = m.m1 ∨ nuMass m r.v = 4 * m.m1 ∨ nuMass m r.v = (12 + 6 * Real.sqrt 3) * m.m1) ∧
+      o.weakRead NuOrbits.Row.thirdAgainst = false ∧
+      (¬ ∃ P : ℝ → Bool, ∀ r, o.weakRead r = P (rowCos r)) ∧ 4 * m.m1 = 8.9616 ∧
       61.36 < m.m1 + 4 * m.m1 + (12 + 6 * Real.sqrt 3) * m.m1 ∧
       m.m1 + 4 * m.m1 + (12 + 6 * Real.sqrt 3) * m.m1 < 61.38) := by
   have hm := NuMember.masses_at_m1
@@ -1664,8 +1759,10 @@ theorem end_to_end (r : Ruled) (m : Measured) (o : Owed m) :
     ⟨hcm.2.2.1, hcm.2.2.2.2.1⟩,
     (link_ripples_epoch m).2.2.1,
     (order_of_events m 25.1067 (by norm_num)).2.2,
-    ⟨hlm.1, hlm.2.1⟩, ⟨?_, ?_, ?_, ?_⟩⟩
-  · rw [o.third_with, nuMass, NuOrbits.third_v, Locks.rule_third]; ring
+    ⟨hlm.1, hlm.2.1⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  · exact (neutrino_owed m o).1
+  · exact (neutrino_owed m o).2.1
+  · exact (neutrino_owed m o).2.2
   · rw [m.m1_value]; exact hm.1
   · rw [m.m1_value]; exact hm.2.2.2.1
   · rw [m.m1_value]; exact hm.2.2.2.2

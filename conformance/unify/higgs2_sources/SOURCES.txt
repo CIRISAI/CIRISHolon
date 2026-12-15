@@ -1,0 +1,272 @@
+# HIGGS-2: the sources, opened and transcribed before the stake (campaigns 73, 88)
+#
+# Each source was fetched on 2026-12-14 from the URL given, its sha256 recorded, its text read by `pdftotext -layout`
+# and every equation used here read again from the page rendered as an image (the multi-line formulas do not survive
+# text extraction). The transcription below is the one the instrument implements, symbol for symbol; where the source
+# writes a fraction as a stacked fraction it is written here inline. Nothing below is from memory.
+#
+# Notation used throughout: L(m^2) = ln(m^2 / mt~^2) where mt~ is the matching scale (BGSS write it m~);
+# c2b = cos 2 beta, s4b = sin 4 beta, sb = sin beta, cb = cos beta; g1 in SU(5) normalisation, g1^2 = (5/3) gY^2.
+#
+# ======================================================================================================================
+# [S1] Bagnaschi, Giudice, Slavich and Strumia, "Higgs Mass and Unnatural Supersymmetry", JHEP 1409 (2014) 092,
+#      arXiv:1407.4081v2. https://arxiv.org/pdf/1407.4081
+#      sha256 c466e36a9516c6476b0b1790829531fbe703fb9162ab4326171141de50d16bdc
+# ======================================================================================================================
+# Convention (S1 Eq. 2, page 2): V(H) = (lambda/2) (H^dag H - v^2)^2, v ~ 174 GeV, tree-level M_h^2 = 2 lambda v^2.
+#   So lambda_S1 = 2 lambda_S3 (S3 below writes V = -m^2|H|^2/2 + lambda |H|^4).
+# Eq. (3): lambda(m~) = (1/4) [ g2^2(m~) + (3/5) g1^2(m~) ] cos^2 2 beta.
+# Eq. (5), High-Scale SUSY tree values: g2u = g2 sb, g1u = sqrt(3/5) g1 sb, g2d = g2 cb, g1d = sqrt(3/5) g1 cb.
+# Eq. (8): lambda(m~) = (1/4)[g2^2 + (3/5) g1^2] c2b^2 + Dl_reg + Dl_phi + Dl_chi1 + Dl_chi2 + Dl_2l.
+# Eq. (9): (4 pi)^2 Dl_reg = -(9/100) g1^4 - (3/10) g1^2 g2^2 - (3/4 - c2b^2/6) g2^4.
+# Eq. (10): Dl_phi with the top only; superseded here by S2 Eq. (11), which adds the bottom and tau terms and reduces to
+#   Eq. (10) when they are dropped (checked term by term: top coefficients 2 N_c = 6; (N_c/4)(9/10)(2/3) = 3/5 * 3/4;
+#   F4 coefficient 2 g2^2 (1/2) + (3/5) g1^2 (2 (1/2) - (3/2)(2/3)) = g2^2; N_c/12 = 1/4).
+#   Its definitions: X~_t = X_t^2 / (m_Q3 m_U3), X_t = A_t - mu cot beta, x_QU = m_Q3 / m_U3.
+# Eq. (11): (4 pi)^2 Dl_chi1 = (1/2) bt_l L(mu^2) + [ -(7/12) f1(r1) (g1d^4 + g1u^4) - (9/4) f2(r2) (g2d^4 + g2u^4)
+#     - (3/2) f3(r1) g1d^2 g1u^2 - (7/2) f4(r2) g2d^2 g2u^2 - (8/3) f5(r1,r2) g1d g1u g2d g2u
+#     - (7/6) f6(r1,r2) (g1d^2 g2d^2 + g1u^2 g2u^2) - (1/6) f7(r1,r2) (g1d^2 g2u^2 + g1u^2 g2d^2)
+#     - (4/3) f8(r1,r2) (g1d g2u + g1u g2d) (g1d g2d + g1u g2u)
+#     + (2/3) f(r1) g1d g1u [lambda - 2 (g1d^2 + g1u^2)] + 2 f(r2) g2d g2u [lambda - 2 (g2d^2 + g2u^2)]
+#     + (1/3) g(r1) lambda (g1d^2 + g1u^2) + g(r2) lambda (g2d^2 + g2u^2) ],     r_i = M_i / mu.
+#   In High-Scale SUSY "the quartic coupling lambda and the effective higgs-higgsino-gaugino couplings entering eq. (11)
+#   must be expressed in terms of the gauge couplings and of the angle beta by means of eqs. (3) and (5)" (page 7).
+# Eq. (12): bt_l = 2 lambda (g1d^2 + g1u^2 + 3 g2d^2 + 3 g2u^2) - g1d^4 - g1u^4 - 5 g2d^4 - 5 g2u^4
+#     - 4 g1d g1u g2d g2u - 2 (g1d^2 + g2u^2) (g1u^2 + g2d^2).
+# Eq. (13): (4 pi)^2 Dl_chi2 = -(1/6) c2b^2 [ 2 g2^4 L(M2^2) + ((9/25) g1^4 + g2^4) L(mu^2) ].
+# Eq. (35): for m_Q3 = m_U3 = m~ and M3 -> 0: Dl_2l = -(g3^2 gt^4 / (32 pi^4)) [3 - 2 X~_t + X~_t^2 / 6].
+# Eq. (36): High-Scale SUSY, M3 = m_Q3 = m_U3 = m~:
+#     Dl_2l,HSS = (g3^2 gt^4 / (96 pi^4)) [ -12 Xt/m~ - 6 Xt^2/m~^2 + 14 Xt^3/m~^3 + (1/2) Xt^4/m~^4 - Xt^5/m~^5 ].
+#   Footnote 6: "We henceforth drop the distinction between g^_t and g_t in Dl_2l, because it amounts to a higher-order
+#   effect."
+# Appendix A, Eq. (69): F1(x) = x ln x^2 / (x^2 - 1);  F2(x) = 6 x^2 [2 - 2 x^2 + (1 + x^2) ln x^2] / (x^2 - 1)^3;
+#     F3(x) = 2 x [5 (1 - x^2) + (1 + 4 x^2) ln x^2] / (3 (x^2 - 1)^2);  F4(x) = 2 x (x^2 - 1 - ln x^2) / (x^2 - 1)^2;
+#     F5(x) = 3 x (1 - x^4 + 2 x^2 ln x^2) / (1 - x^2)^3.
+#   Eq. (70b): F7(x) = -3 (x^4 - 6 x^2 + 1) / (2 (x^2 - 1)^2) + 3 x^4 (x^2 - 3) ln x^2 / (x^2 - 1)^3.
+#   Eq. (71a): f(r) = F5(r), g(r) = F7(r).
+#   (71b) f1(r) = 6 (r^2 + 3) r^2 / (7 (r^2 - 1)^2) + 6 (r^2 - 5) r^4 ln r^2 / (7 (r^2 - 1)^3)
+#   (71c) f2(r) = 2 (r^2 + 11) r^2 / (9 (r^2 - 1)^2) + 2 (5 r^2 - 17) r^4 ln r^2 / (9 (r^2 - 1)^3)
+#   (71d) f3(r) = 2 (r^4 + 9 r^2 + 2) / (3 (r^2 - 1)^2) + 2 (r^4 - 7 r^2 - 6) r^2 ln r^2 / (3 (r^2 - 1)^3)
+#   (71e) f4(r) = 2 (5 r^4 + 25 r^2 + 6) / (7 (r^2 - 1)^2) + 2 (r^4 - 19 r^2 - 18) r^2 ln r^2 / (7 (r^2 - 1)^3)
+#   (71f) (4/3) f5(r1,r2) = [1 + (r1 + r2)^2 - r1^2 r2^2] / ((r1^2 - 1)(r2^2 - 1))
+#             + r1^3 (r1^2 + 1) ln r1^2 / ((r1^2 - 1)^2 (r1 - r2)) - r2^3 (r2^2 + 1) ln r2^2 / ((r1 - r2)(r2^2 - 1)^2)
+#   (71g) (7/6) f6(r1,r2) = [r1^2 + r2^2 + r1 r2 - r1^2 r2^2] / ((r1^2 - 1)(r2^2 - 1))
+#             + r1^5 ln r1^2 / ((r1^2 - 1)^2 (r1 - r2)) - r2^5 ln r2^2 / ((r1 - r2)(r2^2 - 1)^2)
+#   (71h) (1/6) f7(r1,r2) = [1 + r1 r2] / ((r1^2 - 1)(r2^2 - 1))
+#             + r1^3 ln r1^2 / ((r1^2 - 1)^2 (r1 - r2)) - r2^3 ln r2^2 / ((r1 - r2)(r2^2 - 1)^2)
+#   (71i) (2/3) f8(r1,r2) = [r1 + r2] / ((r1^2 - 1)(r2^2 - 1))
+#             + r1^4 ln r1^2 / ((r1^2 - 1)^2 (r1 - r2)) - r2^4 ln r2^2 / ((r1 - r2)(r2^2 - 1)^2)
+#   Page 34: "All functions in eqs. (69)-(71) are equal to 1 when they arguments approach unity, with the exception of
+#   F6 which tends to 0."
+# The benchmark (section 3.1, page 14), pdftotext lines:
+#   "We again focus on a simplified scenario with heavy and degenerate SUSY masses, m~ = 10 TeV, and take Xt = 0 and
+#    tan beta = 20. Fixing the SM input parameters to their central values, we find Mh = 123.6 GeV"
+#   and page 13: "a degenerate superparticle spectrum (i.e., all SUSY mass parameters, including mA and mu, equal to a
+#   common mass m~)"; central values "Mt = 173.34 +- 0.76 GeV [15] and alpha3(MZ) = 0.1184 +- 0.0007 [16]".
+#   Their uncertainty for that point (page 15): "should not be larger than +-1 GeV"; the SUSY part "by varying the
+#   matching scale by a factor of 2 around m~ ... +-0.5 GeV".
+#
+# ======================================================================================================================
+# [S2] Pardo Vega and Villadoro, "SusyHD: Higgs mass Determination in Supersymmetry", JHEP 1507 (2015) 159,
+#      arXiv:1504.05200v1. https://arxiv.org/pdf/1504.05200
+#      sha256 59be28a666c2aa73470e764e0522547eadaf11fb16eba34b5082945a81e3f6e4
+# ======================================================================================================================
+# Abstract: "with this approach, the theoretical uncertainty is within 1 GeV in most of the relevant parameter space".
+# Section 2.1 (pages 4-6): the procedure. SM couplings MS-bar from physical quantities at two loops [30 = S3]; "evolved
+#   from the weak scale to the superpartner scale using the full three-loop renormalization group equations"; at the
+#   SUSY scale "the full one loop thresholds (from [26 = S1] and the O(alpha_b,tau) corrections from appendix A) plus the
+#   leading two-loop thresholds O(alpha_s alpha_t) and O(alpha_t^2)".
+# Eq. (1): m_h^2 = v^2 [lambda(m_t) + d lambda(m_t)], v = 246.22 GeV.   Eq. (3): lambda(Q) = (g^2 + g'^2)/4 c2b^2 + ...
+#   (S2's lambda is S1's: v = 246.22 = sqrt 2 x 174.1.)
+# Eq. (7) and its sentence (page 9): "if mA is close to the EW scale the mixing effects may become important and the
+#   tree-level expression in (3) gets corrections of order  d_EFT lambda = -lambda (m_Z^2 / m_A^2) sin^2(2 beta) + ...
+#   Such contributions become important only when mA is particularly light (mA <~ 200 GeV)".
+# Page 9: "We estimated such corrections by multiplying the one-loop corrections by v^2/m^2_SUSY. Numerically, for stops
+#   above 1 TeV, even at maximal mixing, these corrections are below 1 GeV" ... "The total EFT uncertainty in fig. 1 has
+#   been estimated by taking the sum of the single contributions to D lambda from each SUSY particle with mass m_i
+#   multiplied by the corresponding factor v^2/m_i^2."
+# Page 8: SM uncertainty "computed by summing the effects from O(alpha_s^3) corrections to the top mass and the ~0.15 GeV
+#   estimate [30] of the 3 loop corrections to m_h^2".
+# Page 9: SUSY uncertainty "estimated by taking the maximum of the shifts induced by varying the SUSY matching scale by a
+#   factor of 2 or 1/2 with respect to m_SUSY".
+# Page 10: "The total theoretical uncertainty (computed here conservatively as the linear sum of the three sources of
+#   errors discussed above) is of order 1 GeV or below for most of the parameter space."
+# Appendix A (page 24): "For the numerical part we used the values mt = 173.34 GeV [31], alpha_s(mZ) = 0.1185 [89],
+#   yb(mt) = 0.0156 and y_tau(mt) = 0.0100 [25]." Sign conventions: X_t = A_t - mu cot beta, X_b = A_b - mu tan beta,
+#   X_tau = A_tau - mu tan beta.
+# Eq. (11) (page 25):
+#   (4 pi)^2 Dl_phi = 3 yt^2 [yt^2 + (1/2)(g2^2 - g1^2/5) c2b] L(m_Q3^2) + 3 yt^2 [yt^2 + (2/5) g1^2 c2b] L(m_U3^2)
+#     + (c2b^2 / 300) sum_{i=1..3} [ 3 (g1^4 + 25 g2^4) L(m_Qi^2) + 24 g1^4 L(m_Ui^2) + 6 g1^4 L(m_Di^2)
+#                                     + (9 g1^4 + 25 g2^4) L(m_Li^2) + 18 g1^4 L(m_Ei^2) ]
+#     + (1/4800) [ 261 g1^4 + 630 g1^2 g2^2 + 1325 g2^4 - 4 cos 4b (9 g1^4 + 90 g1^2 g2^2 + 175 g2^4)
+#                  - 9 cos 8b (3 g1^2 + 5 g2^2)^2 ] L(m_A^2) - (3/16) ((3/5) g1^2 + g2^2)^2 s4b^2
+#     + sum_{phi = t, b, tau} { 2 N_c yphi^4 rphi^4 X~phi [F1(xphi) - (X~phi/12) F2(xphi)]
+#        + (N_c/4) yphi^2 rphi^2 X~phi c2b [ (9/10) g1^2 Q_phi F3(xphi) + (2 g2^2 T3 + (3/5) g1^2 (2 T3 - (3/2) Q_phi)) F4(xphi) ]
+#        - (N_c/12) yphi^2 rphi^2 X~phi ((3/5) g1^2 + g2^2) c2b^2 F5(xphi) }.
+#   "T3 is the third component of weak isospin of the left-handed chiral multiplet to which the sfermions belongs,
+#   Q_phi is the electric charge, X~phi = {X_t^2/(m_Q3 m_U3), X_b^2/(m_Q3 m_D3), X_tau^2/(m_L3 m_E3)}, N_c = {3,3,1},
+#   xphi = {m_Q3/m_U3, m_Q3/m_D3, m_L3/m_E3}, and rphi = {1, y^_b cb / yb, y^_tau cb / y_tau}" (y^ the MSSM superpotential
+#   Yukawa; so yphi rphi = y^_phi cos beta for phi = b, tau).
+# Eqs. (14)-(17), (21) (pages 26-27), in the DR-bar scheme, degenerate scalars m_Q3 = m_U3 = m_A = mt~, mu and Q free:
+#   f1(mu^) = mu^2/(1 - mu^2) ln mu^2;  f2(mu^) = [1 + mu^2/(1 - mu^2) ln mu^2] / (1 - mu^2);
+#   f3(mu^) = (-1 + 2 mu^2 + 2 mu^4)/(1 - mu^2)^2 [ln mu^2 ln(1 - mu^2) + Li2(mu^2) - pi^2/6 - mu^2 ln mu^2];
+#   K = -(1/sqrt 3) int_0^{pi/6} ln(2 cos x) dx ~= -0.1953256.   (mu^ = mu / mt~, X^t = X_t/mt~, Y^t = Y_t/mt~,
+#   X_t = A_t - mu cot beta, Y_t = A_t + mu cot beta; here mu^2 means mu^^2.)
+#   Dl_at2 = 3 yt^6 / ((4 pi)^4 sb^2) { (-4 l + 3 l^2) sb^2 - 6 mu^2 l + 1/2 + 6 mu^2 - (8 + 2 mu^2) f1 + 3 mu^2 f2 + 4 f3
+#     + X^t^6 sb^2 (-1/2 + l/2)
+#     + X^t^2 (-7 - 6 mu^2 + 4 f1 - 6 mu^2 f1 - 4 f2 - 6 mu^2 f2 + 27 l + 6 mu^2 l)
+#     + (X^t^4 / 2) (11 + 2 mu^2 - f1 + 2 mu^2 f1 + f2 + mu^2 f2 - 13 l - 2 mu^2 l)
+#     + cb^2 [ -13/2 + 60 K + pi^2 + 9 l + X^t^2 (15 - 24 K - 24 l) - X^t^4 (25/4 - 6 l)
+#              - X^t Y^t (12 + 64 K - 12 l) + X^t^3 Y^t (4 + 16 K - 2 l) - Y^t^2 (3 + 16 K - 3 l)
+#              + X^t^2 Y^t^2 (14/3 + 24 K - 3 l) + X^t^4 Y^t^2 (-19/12 - 8 K + l/2) ] },     l = ln(mt~^2 / Q^2).
+#   "the two-loop O(alpha_t alpha_s) correction ... explicit expressions ... are too long to be reported here and can be
+#   found in the SusyHD package" (page 28): S2 prints no general O(alpha_t alpha_s) expression; S1 Eq. (36) is used.
+#
+# ======================================================================================================================
+# [S3] Buttazzo, Degrassi, Giardino, Giudice, Sala, Salvio and Strumia, "Investigating the near-criticality of the Higgs
+#      boson", JHEP 1312 (2013) 089, arXiv:1307.3536v4. https://arxiv.org/pdf/1307.3536
+#      sha256 d201cda6299774ed8704be2b7b9d272f0bd1bd984afcbff1ff7daaefff10aeb8
+# ======================================================================================================================
+# Page 13: SM potential V = -(1/2) m^2 |H|^2 + lambda |H|^4.  Table 2: M_W = 80.384, M_Z = 91.1876, M_h = 125.15,
+#   M_t = 173.34, V = 246.21971 GeV, alpha3(M_Z) = 0.1184 (5 flavours).  Table 3 (NNLO, mu = M_t): lambda 0.12604,
+#   y_t 0.94018, g2 0.64779, gY 0.35830.
+# Eq. (55): lambda(mu = M_t) = 0.12604 + 0.00206 (M_h/GeV - 125.15) - 0.00004 (M_t/GeV - 173.34) +- 0.00030_th.
+# Eq. (57): y_t(mu = M_t) = 0.93690 + 0.00556 (M_t/GeV - 173.34) - 0.00042 (alpha3(M_Z) - 0.1184)/0.0007 +- 0.00050_th.
+#   "The central value differs from the NNLO value in table 3 because we include here also the NNNLO (3 loop) pure QCD
+#   effect".
+# Eq. (58): g2(mu = M_t) = 0.64779 + 0.00004 (M_t/GeV - 173.34) + 0.00011 (M_W - 80.384 GeV)/0.014 GeV.
+# Eq. (59): gY(mu = M_t) = 0.35830 + 0.00011 (M_t/GeV - 173.34) - 0.00020 (M_W - 80.384 GeV)/0.014 GeV.
+# Eq. (60): g3(mu = M_t) = 1.1666 + 0.00314 (alpha3(M_Z) - 0.1184)/0.0007 - 0.00046 (M_t/GeV - 173.34).
+# Eq. (61), at the Planck mass, central values: g1 = 0.6154, g2 = 0.5055, g3 = 0.4873, y_t = 0.3825, lambda = -0.0143.
+#   Fig. 2 caption: "the Planck mass M_Pl ~= 1.2 x 10^19 GeV".
+# Appendix B, page 36: "Our numerical code includes full RGE at 3 loops"; b and tau "Stopping for simplicity at two loops".
+# (96) dg1^2/dlnmu^2 = g1^4/(4pi)^2 [41/10] + g1^4/(4pi)^4 [44 g3^2/5 + 27 g2^2/10 + 199 g1^2/50 - 17 yt^2/10 - yb^2/2
+#        - 3 ytau^2/2] + g1^4/(4pi)^6 [ yt^2 (189 yt^2/16 - 29 g3^2/5 - 471 g2^2/32 - 2827 g1^2/800)
+#        + lambda (-9 lambda/5 + 9 g2^2/10 + 27 g1^2/50) + 297 g3^4/5 + 789 g2^4/64 - 388613 g1^4/24000 - 3 g3^2 g2^2/5
+#        - 137 g3^2 g1^2/75 + 123 g2^2 g1^2/160 ].
+# (97) dg2^2/dlnmu^2 = g2^4/(4pi)^2 [-19/6] + g2^4/(4pi)^4 [12 g3^2 + 35 g2^2/6 + 9 g1^2/10 - 3 yt^2/2 - 3 yb^2/2
+#        - ytau^2/2] + g2^4/(4pi)^6 [ yt^2 (147 yt^2/16 - 7 g3^2 - 729 g2^2/32 - 593 g1^2/160)
+#        + lambda (-3 lambda + 3 g2^2/2 + 3 g1^2/10) + 81 g3^4 + 324953 g2^4/1728 - 5597 g1^4/1600 + 39 g3^2 g2^2
+#        - g3^2 g1^2/5 + 873 g2^2 g1^2/160 ].
+# (98) dg3^2/dlnmu^2 = g3^4/(4pi)^2 [-7] + g3^4/(4pi)^4 [-26 g3^2 + 9 g2^2/2 + 11 g1^2/10 - 2 yt^2 - 2 yb^2]
+#        + g3^4/(4pi)^6 [ yt^2 (15 yt^2 - 40 g3^2 - 93 g2^2/8 - 101 g1^2/40) + 65 g3^4/2 + 109 g2^4/8 - 523 g1^4/120
+#        + 21 g3^2 g2^2 + 77 g3^2 g1^2/15 - 3 g2^2 g1^2/40 ] + g3^10/(4pi)^8 [-2472.28].
+# (99) dlambda/dlnmu^2 = 1/(4pi)^2 [ lambda (12 lambda + 6 yt^2 + 6 yb^2 + 2 ytau^2 - 9 g2^2/2 - 9 g1^2/10) - 3 yt^4
+#        - 3 yb^4 - ytau^4 + 9 g2^4/16 + 27 g1^4/400 + 9 g2^2 g1^2/40 ]
+#    + 1/(4pi)^4 [ lambda^2 (-156 lambda - 72 yt^2 - 72 yb^2 - 24 ytau^2 + 54 g2^2 + 54 g1^2/5)
+#        + lambda yt^2 (-3 yt^2/2 - 21 yb^2 + 40 g3^2 + 45 g2^2/4 + 17 g1^2/4)
+#        + lambda yb^2 (-3 yb^2/2 + 40 g3^2 + 45 g2^2/4 + 5 g1^2/4) + lambda ytau^2 (-ytau^2/2 + 15 g2^2/4 + 15 g1^2/4)
+#        + lambda (-73 g2^4/16 + 1887 g1^4/400 + 117 g2^2 g1^2/40) + yt^4 (15 yt^2 - 3 yb^2 - 16 g3^2 - 4 g1^2/5)
+#        + yt^2 (-9 g2^4/8 - 171 g1^4/200 + 63 g2^2 g1^2/20) + yb^4 (-3 yt^2 + 15 yb^2 - 16 g3^2 + 2 g1^2/5)
+#        + yb^2 (-9 g2^4/8 + 9 g1^4/40 + 27 g2^2 g1^2/20) + ytau^4 (5 ytau^2 - 6 g1^2/5)
+#        + ytau^2 (-3 g2^4/8 - 9 g1^4/8 + 33 g2^2 g1^2/20) + 305 g2^6/32 - 3411 g1^6/4000 - 289 g2^4 g1^2/160
+#        - 1677 g2^2 g1^4/800 ]
+#    + 1/(4pi)^6 [ lambda^3 (6011.35 lambda + 873 yt^2 - 387.452 g2^2 - 77.490 g1^2)
+#        + lambda^2 yt^2 (1768.26 yt^2 + 160.77 g3^2 - 359.539 g2^2 - 63.869 g1^2)
+#        + lambda^2 (-790.28 g2^4 - 185.532 g1^4 - 316.64 g2^2 g1^2)
+#        + lambda yt^4 (-223.382 yt^2 - 662.866 g3^2 - 5.470 g2^2 - 21.015 g1^2)
+#        + lambda yt^2 (356.968 g3^4 - 319.664 g2^4 - 74.8599 g1^4 + 15.1443 g3^2 g2^2 + 17.454 g3^2 g1^2 + 5.615 g2^2 g1^2)
+#        + lambda g2^4 (-57.144 g3^2 + 865.483 g2^2 + 79.638 g1^2) + lambda g1^4 (-8.381 g3^2 + 61.753 g2^2 + 28.168 g1^2)
+#        + yt^6 (-243.149 yt^2 + 250.494 g3^2 + 74.138 g2^2 + 33.930 g1^2)
+#        + yt^4 (-50.201 g3^4 + 15.884 g2^4 + 15.948 g1^4 + 13.349 g3^2 g2^2 + 17.570 g3^2 g1^2 - 70.356 g2^2 g1^2)
+#        + yt^2 g3^2 (16.464 g2^4 + 1.016 g1^4 + 11.386 g2^2 g1^2) + yt^2 g2^4 (62.500 g2^2 + 13.041 g1^2)
+#        + yt^2 g1^4 (10.627 g2^2 + 11.117 g1^2) + g3^2 (7.536 g2^6 + 0.663 g1^6 + 1.507 g2^4 g1^2 + 1.105 g2^2 g1^4)
+#        - 114.091 g2^8 - 1.508 g1^8 - 37.889 g2^6 g1^2 + 6.500 g2^4 g1^4 - 1.543 g2^2 g1^6 ].
+# (101) dyt^2/dlnmu^2 = yt^2/(4pi)^2 [9 yt^2/2 + 3 yb^2/2 + ytau^2 - 8 g3^2 - 9 g2^2/4 - 17 g1^2/20]
+#    + yt^2/(4pi)^4 [ yt^2 (-12 yt^2 - 11 yb^2/4 - 9 ytau^2/4 - 12 lambda + 36 g3^2 + 225 g2^2/16 + 393 g1^2/80)
+#        + yb^2 (-yb^2/4 + 5 ytau^2/4 + 4 g3^2 + 99 g2^2/16 + 7 g1^2/80) + ytau^2 (-9 ytau^2/4 + 15 g2^2/8 + 15 g1^2/8)
+#        + 6 lambda^2 - 108 g3^4 - 23 g2^4/4 + 1187 g1^4/600 + 9 g3^2 g2^2 + 19 g3^2 g1^2/15 - 9 g2^2 g1^2/20 ]
+#    + yt^2/(4pi)^6 [ yt^4 (58.6028 yt^2 + 198 lambda - 157 g3^2 - 1593 g2^2/16 - 2437 g1^2/80)
+#        + lambda yt^2 (15 lambda/4 + 16 g3^2 - 135 g2^2/2 - 127 g1^2/10)
+#        + yt^2 (363.764 g3^4 + 16.990 g2^4 - 24.422 g1^4 + 48.370 g3^2 g2^2 + 18.074 g3^2 g1^2 + 34.829 g2^2 g1^2)
+#        + lambda^2 (-36 lambda + 45 g2^2 + 9 g1^2) + lambda (-171 g2^4/16 - 1089 g1^4/400 + 117 g2^2 g1^2/40)
+#        - 619.35 g3^6 + 169.829 g2^6 + 16.099 g1^6 + 73.654 g3^4 g2^2 - 15.096 g3^4 g1^2 - 21.072 g3^2 g2^4
+#        - 22.319 g3^2 g1^4 - 321 g3^2 g2^2 g1^2/20 - 4.743 g2^4 g1^2 - 4.442 g2^2 g1^4 ].
+# (102) dyb^2/dlnmu^2 = yb^2/(4pi)^2 [3 yt^2/2 + 9 yb^2/2 + ytau^2 - 8 g3^2 - 9 g2^2/4 - g1^2/4]
+#    + yb^2/(4pi)^4 [ yt^2 (-yt^2/4 - 11 yb^2/4 + 5 ytau^2/4 + 4 g3^2 + 99 g2^2/16 + 91 g1^2/80)
+#        + yb^2 (-12 yb^2 - 9 ytau^2/4 - 12 lambda + 36 g3^2 + 225 g2^2/16 + 237 g1^2/80)
+#        + ytau^2 (-9 ytau^2/4 + 15 g2^2/8 + 15 g1^2/8)
+#        + 6 lambda^2 - 108 g3^4 - 23 g2^4/4 - 127 g1^4/600 + 9 g3^2 g2^2 + 31 g3^2 g1^2/15 - 27 g2^2 g1^2/20 ].
+# (103) dytau^2/dlnmu^2 = ytau^2/(4pi)^2 [3 yt^2 + 3 yb^2 + 5 ytau^2/2 - 9 g2^2/4 - 9 g1^2/4]
+#    + ytau^2/(4pi)^4 [ 6 lambda^2 - 23 g2^4/4 + 1371 g1^4/200 + 27 g2^2 g1^2/20
+#        + yt^2 (-27 yt^2/4 + 3 yb^2/2 - 27 ytau^2/4 + 20 g3^2 + 45 g2^2/8 + 17 g1^2/8)
+#        + yb^2 (-27 yb^2/4 - 27 ytau^2/4 + 20 g3^2 + 45 g2^2/8 + 5 g1^2/8)
+#        + ytau^2 (-3 ytau^2 - 12 lambda + 165 g2^2/16 + 537 g1^2/80) ].
+#
+# ======================================================================================================================
+# [S4] Carena, Espinosa, Quiros and Wagner, Phys. Lett. B 355 (1995) 209, hep-ph/9504316, Eq. (9): HIGGS-1's formula,
+#      transcribed in HIGGS1_STAKE.md section 2 and kept beside here unchanged; its stated range M_SUSY up to about 1.5 TeV,
+#      "an error of less than 3 GeV".
+#
+# ======================================================================================================================
+# [S5] Isidori and Paradisi, "Hints of large tan(beta) in flavour physics", Phys. Lett. B 639 (2006) 499,
+#      hep-ph/0605012. https://arxiv.org/pdf/hep-ph/0605012
+#      sha256 a1fbb6325b99f6f95e3090c0598ca9e11d9ba3ea9b738611a9aa5ae962806ccc
+# ======================================================================================================================
+# Eq. (9): eps0 = -(2 alpha_s mu / (3 pi M_g~)) H2(M_qL^2/M_g~^2, M_dR^2/M_g~^2),
+#          epsY = -(A_U / (16 pi^2 mu)) H2(M_qL^2/mu^2, M_uR^2/mu^2).
+# Eq. (10): H2(x, y) = x ln x / ((1 - x)(x - y)) + y ln y / ((1 - y)(y - x)).
+# Eq. (11): R_Bll = B^SUSY(B_q -> l l) / B^SM(B_q -> l l) = (1 + dS)^2 + (1 - 4 m_l^2 / M_Bq^2) dS^2.
+# Eq. (12): dS = (pi sin^2 theta_w M_Bq^2 / (alpha_em M_A^2 C10A(m_t^2/M_W^2))) x
+#                epsY lambda_t^2 tan^3 beta / ([1 + (eps0 + epsY lambda_t^2) tan beta] [1 + eps0 tan beta]),
+#   "where lambda_t is the top-quark Yukawa coupling, C10A(m_t^2/M_W^2) is the SM Wilson coefficient (lambda_t ~= 1,
+#   C10A ~= 1) and M_A is the mass of the physical pseudoscalar Higgs". Page 4: "We are interested in a scenario with
+#   heavy squarks"; "A_U the three-linear soft-breaking term".
+# Eq. (3) (B_u -> tau nu): R = [1 - (m_B^2 / m_H+-^2) tan^2 beta / (1 + eps0 tan beta)]^2 (printed beside only).
+# Identity used by a gate (algebra, not physics): H2(x, y) = -I(x, y, 1), with the engine's I(a, b, c) of
+#   spectrum.rs; so eps0 tan beta = (2 alpha_s/3 pi) mu M_g~ tan beta I(M_qL^2, M_dR^2, M_g~^2), the engine's gl_term form.
+#
+# ======================================================================================================================
+# [S6] Beneke, Bobeth and Szafron, "Power-enhanced leading-logarithmic QED corrections to B_q -> mu+ mu-",
+#      JHEP 1910 (2019) 232, arXiv:1908.07011v2. https://arxiv.org/pdf/1908.07011
+#      sha256 da4e51f11bfc57b590037c71cacc67223fc634894b260592e03b363a9c83c4d6
+# ======================================================================================================================
+# Eq. (8.10): Br_s_mu^(0) = 3.660 [1 + 0.032|f_Bs + 0.031|CKM + 0.011|m_t + 0.006|pmr + 0.012|non-pmr + (+0.003/-0.005)|LCDA]
+#   x 10^-9 (relative uncertainties). Their sum in quadrature, taking the larger LCDA side: 0.0481, so 0.176 x 10^-9.
+# Table 3: m_Bs = 5366.89(19) MeV; m_mu = 105.658... MeV; alpha_em(m_Z) = 1/127.955(10).
+#
+# ======================================================================================================================
+# [S7] CMS Collaboration, "Measurement of the B0s -> mu+ mu- decay properties and search for the B0 -> mu+ mu- decay in
+#      proton-proton collisions at sqrt s = 13 TeV", Phys. Lett. B 842 (2023) 137955, arXiv:2212.10311.
+#      https://arxiv.org/pdf/2212.10311   sha256 286cd9afb25d915f2e3f8acb12eefefa9a1d3d7225a1d399baa24a880ab09e27
+# ======================================================================================================================
+# Section 9: B(B0s -> mu+ mu-) = [3.83 +0.38/-0.36 (stat) +0.19/-0.16 (syst) +0.14/-0.13 (f_s/f_u)] x 10^-9.
+#   In quadrature: +0.447 / -0.415.
+#
+# [S8] LHCb Collaboration, "Analysis of neutral B-meson decays into two muons", Phys. Rev. Lett. 128 (2022) 041801,
+#      arXiv:2108.09284, abstract page https://arxiv.org/abs/2108.09284 (sha256 of the page as fetched
+#      aeda635893ae7f4e4a234625e43efa0d65ad41db52bdf43406727be1b811484f):
+#   "B(B0s -> mu+ mu-) = (3.09 +0.46+0.15 / -0.43-0.11) x 10^-9". In quadrature: +0.484 / -0.444.
+#
+# ======================================================================================================================
+# [S9] ATLAS Collaboration, "Search for heavy Higgs bosons decaying into two tau leptons with the ATLAS detector using
+#      pp collisions at sqrt s = 13 TeV", Phys. Rev. Lett. 125 (2020) 051801, arXiv:2002.12223.
+#      https://arxiv.org/pdf/2002.12223   sha256 ad850a3df2d7f7017725c89b02c0425575cc01f05f5cfbed4e19b7cd0a65169d
+# ======================================================================================================================
+# Abstract: "tan beta > 8 and tan beta > 21 are excluded at the 95% confidence level for neutral Higgs boson masses of
+#   1.0 TeV and 1.5 TeV, respectively" (the M_h^125 scenario, page 7 line 297).
+# Fig. 2(c) (page 8): "The 95% CL upper limits on tan beta as a function of m_A in the M_h^125 scenario"; the hatched
+#   side is excluded. The HEPData record could not be fetched (an automated-client challenge). The observed curve was
+#   read from the page rendered at 600 dpi (pdftoppm, panel cropped at x 3250, y 2280, 1200 x 1200 px): the axis tick
+#   marks at x = 223.5, 445, 667, 888.5 px (m_A = 500, 1000, 1500, 2000 GeV) and y = 802.5, 692, 581.5, 471, 360.5, 250,
+#   139, 29 px (tan beta = 10 ... 80); the curve's position at each tan beta row is the centre of the right-most dark run
+#   (the solid observed line; the hatches and the dashed expected line lie to its left at these rows), fitted linearly
+#   over the six pixel rows nearest the row. Reading error: the line's half width, 2.5 px = 5.6 GeV, and the tick
+#   calibration, 0.5 px = 1.1 GeV: 7 GeV, linear sum. The observed upper edge of the excluded region, m_A at tan beta:
+#     40 1826.4   41 1839.2   42 1850.5   43 1864.3   44 1875.7   45 1886.1   46 1895.4   47 1906.4   48 1915.6
+#     49 1926.7   50 1937.7   51 1947.1   52 1956.6   53 1967.1   54 1976.0   55 1986.1   56 1994.7   57 2006.0
+#     58 2012.3   59 2020.0
+#   (GeV). Checked against the abstract's point at tan beta 21 by the same reading: 1498.2 GeV against "1.5 TeV" (inside
+#   the 7 GeV reading error). The reading tool is a scratch script, not part of the repository; the numbers above are the
+#   record, and anyone with the PDF and the tick positions can repeat the reading.
+#
+# [S10] CMS Collaboration, arXiv:2208.02717, JHEP 07 (2023) 073 (sha256 ea870681d178f42fe6ff6a74814ceac68c5f3cdfd3b6ad32ad08c183bd55fff1):
+#   abstract, "In the interpretations of the M_h^125 and M_h,EFT^125 minimal supersymmetric SM benchmark scenarios,
+#   additional Higgs bosons with masses below 350 GeV are excluded at 95% CL." Printed beside only.
+#
+# ======================================================================================================================
+# [S11] Particle Data Group, Review of Particle Physics 2022, summary table "Gauge and Higgs bosons",
+#       https://pdg.lbl.gov/2022/tables/rpp2022-sum-gauge-higgs-bosons.pdf (sha256 aab55f21b504d1bba27976c4f5e2c6a9289b5b50eb592933400e3c502c4dbeaf),
+#       line 214: "Mass m = 125.25 +- 0.17 GeV (S = 1.5)".
+#       PDG 2024 quarks summary (sha256 75cc38de8cc976840ba5943ff93b2a300c8d10de3378bcab337f53e1314ac53b), line 56:
+#       "Mass (direct measurements) m = 172.57 +- 0.29 GeV".

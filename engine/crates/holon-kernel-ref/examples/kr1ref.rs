@@ -9,6 +9,10 @@
 //!     mixb  L rho(2 n^2) t2(2 n^2)                               -> 0.5 (rho + t2)
 //!     series L k0 k1 k2 n0 n1 n2 mode sched c s h T psi(2 n)     -> F at each beat's end, T values
 //!       mode: kept | fresh | read | kept2 ; sched: beat | f0 | swap
+//!     hopseries L k0 k1 k2 n0 n1 n2 placement plant T c(15) s(15) psi(2 n)   (HOP-READ-1, frozen 44a2e349)
+//!       per beat, each branch sign +1 then -1: for h = 0 .. 14 the hop's block, then sxr_turn at the hop's place with
+//!       (c_h, s_h); the mixture at the beat's end; F at each beat's end. placement: F (6t + c_h mod 2L) | H (2b, b = 3t + h/5);
+//!       plant: none | start (each frame's five turns first, at 2b, then its five hops)
 use holon_kernel_ref::walkr::{beat_from_n, m2_dag, m2_mul, pauli_dot, su2, Block, Channel, Mode, C, M2, TWO_PI_BITS};
 
 const FRAMES: [[(usize, f64); 5]; 3] = [
@@ -16,6 +20,22 @@ const FRAMES: [[(usize, f64); 5]; 3] = [
     [(1, 1.0), (2, 1.0), (0, 2.0), (2, 1.0), (1, 1.0)],
     [(2, 1.0), (0, 1.0), (1, 2.0), (0, 1.0), (2, 1.0)],
 ];
+
+const CH: [usize; 15] = [0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6];
+
+/// a one-hop block: `sxr_blockm` at `a = (0, 1, 0)` on the beat's hop `h`.
+fn hop_block(l: usize, k: [f64; 3], n_axis: [f64; 3], h: usize) -> Block {
+    let sub = vec![FRAMES[h / 5][h % 5]];
+    let mut b = Block::new(Mode::Kernel, l, k, sub.clone(), 0, n_axis);
+    let two_pi = f64::from_bits(TWO_PI_BITS);
+    b.bq = (0..2 * l)
+        .map(|m| {
+            let q = (two_pi * m as f64) / l as f64;
+            su2(beat_from_n(Mode::Kernel, &sub, [k[0] + q * 0.0, k[1] + q * 1.0, k[2] + q * 0.0], 0.0))
+        })
+        .collect();
+    b
+}
 
 fn hx(x: f64) -> String {
     format!("{:016x}", x.to_bits())
@@ -221,6 +241,51 @@ fn main() {
                     out.push(hx(blocks[0].fidelity_vec(&rho, &psi)));
                 }
                 t += span;
+            }
+        }
+        "hopseries" => {
+            let k = [tk.f(), tk.f(), tk.f()];
+            let ax = [tk.f(), tk.f(), tk.f()];
+            let placement = tk.s();
+            let plant = tk.s();
+            let t_beats = tk.u() as usize;
+            let cs: Vec<f64> = (0..15).map(|_| tk.f()).collect();
+            let ss: Vec<f64> = (0..15).map(|_| tk.f()).collect();
+            let psi = tk.cs(n);
+            let hops: Vec<Block> = (0..15).map(|h| hop_block(l, k, ax, h)).collect();
+            let two_l = 2 * l;
+            let place = |t: usize, h: usize| -> i32 {
+                match placement.as_str() {
+                    "F" => ((6 * t + CH[h]) % two_l) as i32,
+                    "H" => ((2 * (3 * t + h / 5)) % two_l) as i32,
+                    _ => panic!("placement"),
+                }
+            };
+            let mut rho = hops[0].pure_vec(&psi);
+            for t in 0..t_beats {
+                let rho0 = rho.clone();
+                let mut br = [rho0.clone(), rho0];
+                for (bi, sign) in [1i32, -1].iter().enumerate() {
+                    if plant == "start" {
+                        for f in 0..3 {
+                            for j in 0..5 {
+                                let h = 5 * f + j;
+                                turn(&hops[h], &mut br[bi], ((2 * (3 * t + f)) % two_l) as i32, *sign, cs[h], ss[h]);
+                            }
+                            for j in 0..5 {
+                                hops[5 * f + j].walk(&mut br[bi]);
+                            }
+                        }
+                    } else {
+                        for h in 0..15 {
+                            hops[h].walk(&mut br[bi]);
+                            turn(&hops[h], &mut br[bi], place(t, h), *sign, cs[h], ss[h]);
+                        }
+                    }
+                }
+                rho = br[1].clone();
+                mixb(&mut rho, &br[0]);
+                out.push(hx(hops[0].fidelity_vec(&rho, &psi)));
             }
         }
         _ => panic!("request kind"),

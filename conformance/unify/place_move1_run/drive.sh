@@ -51,22 +51,22 @@ else need gline "plant P-LINE CONVICTED"; need gbits "plant P-BITS CONVICTED"; e
 H0=$(bits 0)
 { if [ "$FROM" != still ]; then for t in Z0 PH E1 E2 E3; do lane "$t"; done; refr Z0; fi
   for k in 1 2 3; do [ -s "$D/H$k.tab" ] || { EV=$(eval echo \$E$k); "$BIN/br3ref" cw "$L" "$D/sched.txt" "$H0" "$EV" "$T" "H$k" "$D/H$k.req"; lane "H$k"; }; done
-  # amendment 4: (iii) and P-THREE at h = 0 on the referee; the read-on W1, WP answers stay beside
-  "$BIN/br3ref" cw "$L" "$D/sched.txt" "$H0" "$EW" "$T" W1Z "$D/W1Z.req"; "$BIN/br3ref" cw "$L" "$D/sched.txt" "$H0" "$EWP" "$T" WPZ "$D/WPZ.req"
-  refr W1Z; refr WPZ
+  # amendment 5: (iii)'s whole-hop control struck (recorded); G-COPIES at h = 0 on the kernel, its plant the eps = 1 carrier (referee)
+  for k in 1 2 3; do EV=$(eval echo \$E$k); [ -s "$D/C$k.tab" ] || { "$BIN/br3ref" site "$L" "$D/sched.txt" "$H0" "$EV" "$T" "C$k" "$D/C$k.req"; lane "C$k"; }; done
+  [ -s "$D/CW.ref.tab" ] || { "$BIN/br3ref" site "$L" "$D/sched.txt" "$H0" "$EW" "$T" CW "$D/CW.req"; refr CW; }
   node "$HOST" still "$D" Z0.tab Z0.ref.tab all Z0
   for k in 1 2 3; do node "$HOST" other "$D" "H$k.tab" unsplit "E$k"; done
-  node "$HOST" other "$D" W1Z.ref.tab all W1Z
-  node "$HOST" other "$D" WPZ.ref.tab split WPZ && echo "plant P-THREE NOT CONVICTED" || echo "plant P-THREE CONVICTED"
+  for k in 1 2 3; do node "$HOST" copies "$D" "C$k.tab"; done
+  node "$HOST" copies "$D" CW.ref.tab && echo "plant G-COPIES (eps = 1) NOT CONVICTED" || echo "plant G-COPIES (eps = 1) CONVICTED"
   node "$HOST" still "$D" PH.tab Z0.ref.tab all Z0 sA=1 sB=0 && echo "plant P-HAND NOT CONVICTED" || echo "plant P-HAND CONVICTED"; } > "$LG/gstill.txt" 2>&1
-[ "$(grep -c ': GREEN' "$LG/gstill.txt")" = 5 ] || { echo "STOP at gstill"; exit 1; }
-need gstill "plant P-THREE CONVICTED"; need gstill "plant P-HAND CONVICTED"; echo "G-STILL green, plants P-THREE and P-HAND convicted"
+[ "$(grep -c ': GREEN' "$LG/gstill.txt")" = 7 ] || { echo "STOP at gstill"; exit 1; }
+need gstill "plant G-COPIES (eps = 1) CONVICTED"; need gstill "plant P-HAND CONVICTED"; echo "G-STILL (i), (ii) and G-COPIES green, plants G-COPIES (eps = 1) and P-HAND convicted"
 
 # the read: the deciding view from B_0 at each strength, then the views from B_1 and B_2 beside, deciding nothing
 { for k in 1 2 3; do node "$HOST" view "$D" "E$k.tab" "E$k" 0; done; } > "$LG/read.txt" 2>&1
 grep -E "^BRANCH" "$LG/read.txt"
 { for k in 1 2 3; do N=$(grep "^BRANCH" "$LG/read.txt" | sed -n "${k}p" | awk '{print $4}'); node "$HOST" leak "$D" "E$k.tab" "E$k" "$N"; node "$HOST" forecast "$D" "E$k"; done; } > "$LG/beside_leak.txt" 2>&1
-{ node "$HOST" other "$D" W1.ref.tab all W1; node "$HOST" other "$D" WP.ref.tab split WP; } >> "$LG/beside_leak.txt" 2>&1
+{ for k in 1 2 3; do N=$(grep "^BRANCH" "$LG/read.txt" | sed -n "${k}p" | awk '{print $4}'); node "$HOST" crossing "$D" "C$k.tab" "E$k"; node "$HOST" norm "$D" "E$k.tab" "E$k" "$N"; done; } >> "$LG/beside_leak.txt" 2>&1
 { for k in 1 2 3; do EV=$(eval echo \$E$k); SPL=$(awk '$7 == 1 { printf "%s%s", (n++ ? "," : ""), $2 }' "$D/E$k.req.ref")
     for s in 1 2; do cw "$EV" "S$k$s" "S$k$s" "start=$s" "draw=$SPL"; lane "S$k$s"; node "$HOST" view "$D" "S$k$s.tab" "E$k" "$s"; done; done; } > "$LG/beside.txt" 2>&1
 echo "READ-DONE"

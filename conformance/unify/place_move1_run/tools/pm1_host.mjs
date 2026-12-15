@@ -141,6 +141,52 @@ if (cmd === 'leak') {
   console.log(`LEAK ${ta} (the read, unsplit modes, beside): at the move frame ${nf} (beat ${beat}) median ${med(at).toExponential(3)}, largest ${Math.max(...at).toExponential(3)}; largest to T ${Math.max(...big).toExponential(3)}; the ripples' bound 5.96e-3`);
   process.exit(0);
 }
+if (cmd === 'copies') {
+  // amendment 5, G-COPIES (read off): the weight on the six copies, the three site classes together, stays 1 within z_W
+  const [ta] = rest;
+  const A = table(ta);
+  const tag = [...A.keys()][0].split('|')[0];
+  const modes = [...new Set([...A.keys()].map((k) => Number(k.split('|')[1])))];
+  let fail = 0, worst = 0, at = '';
+  for (const mi of modes) {
+    const s = [0, 1, 2].map((l) => A.get(`${tag}|${mi}|S|${l}`).slice(0, T).map(fx));
+    let m = 0; for (let t = 0; t < T; t++) m = Math.max(m, Math.abs(1 - s[0][t] - s[1][t] - s[2][t]));
+    if (m > ZW) fail++; if (m > worst) { worst = m; at = `mode ${mi}`; }
+  }
+  const green = fail === 0;
+  console.log(`G-COPIES ${ta}: ${modes.length} modes, ${fail} with the copies' weight off 1 by more than z_W = ${ZW.toExponential(2)}; largest ${worst.toExponential(3)} (${at}): ${green ? 'GREEN' : 'RED'}`);
+  process.exit(green ? 0 : 1);
+}
+if (cmd === 'crossing') {
+  // amendment 5 (c), beside: on the 378, the class-0 half-crossing beat for site and sector classes; the site weights' largest
+  // beat-by-beat difference from the sector weights
+  const [ta, reftag] = rest;
+  const A = table(ta), r = refs(reftag);
+  const tag = [...A.keys()][0].split('|')[0];
+  const cr = (v) => { for (let t = 0; t < T; t++) if (v[t] < 0.5) return t + 1; return -1; };
+  let same = 0, n = 0, dmax = 0;
+  for (const [mi, x] of r) {
+    if (!x.split) continue;
+    const S = [0, 1, 2].map((l) => A.get(`${tag}|${mi}|S|${l}`).slice(0, T).map(fx)), B = [0, 1, 2].map((l) => A.get(`${tag}|${mi}|B|${l}`).slice(0, T).map(fx));
+    for (let l = 0; l < 3; l++) for (let t = 0; t < T; t++) dmax = Math.max(dmax, Math.abs(S[l][t] - B[l][t]));
+    if (x.r !== 1) continue;
+    n++; if (cr(S[0]) === cr(B[0])) same++;
+  }
+  console.log(`CROSSING ${ta} (beside, deciding nothing): on the ${n} at 2 pi eps, ${same} cross 1/2 at the same beat for site and sector classes; largest beat-by-beat |site - sector| over the 432: ${dmax.toExponential(3)}`);
+  process.exit(0);
+}
+if (cmd === 'norm') {
+  // amendment 5 (d), beside: at the move frame n (beat n / 3), the band-+ copies' total weight and the class weights raw and normalised
+  const [ta, reftag, nf] = rest;
+  const A = table(ta), r = refs(reftag);
+  const tag = [...A.keys()][0].split('|')[0];
+  const beat = Math.round(Number(nf) / 3);
+  const tot = [], w0 = [], w0n = [];
+  for (const [mi, x] of r) { if (!x.split || x.r !== 1) continue; const w = [0, 1, 2].map((l) => series(A, tag, mi, 0, l)[beat - 1]); const s = w[0] + w[1] + w[2]; tot.push(s); w0.push(w[0]); w0n.push(w[0] / s); }
+  const med = (v) => { const s = [...v].sort((a, b) => a - b); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  console.log(`NORM ${ta} at the move frame ${nf} (beat ${beat}), the 378 (beside, deciding nothing): band-+ copies' total median ${med(tot).toFixed(6)} (smallest ${Math.min(...tot).toFixed(6)}); w_0 raw median ${med(w0).toExponential(3)}, divided by the total ${med(w0n).toExponential(3)}`);
+  process.exit(0);
+}
 if (cmd === 'bits') {
   const [tk, tr] = rest;
   const K = table(tk), R = table(tr);

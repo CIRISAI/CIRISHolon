@@ -6,7 +6,11 @@
 // turn per axis (the turn argument a number eps, read as (eps, 0, 0), or a JSON list [e0, e1, e2]), and a mode `lev` that writes
 // the form's six rates at any listed modes and any place in the beat; with a number for the turn, form, kept and zero print what
 // sixspin_box.mjs prints (gate G-FORM-PIN).
-//   node sixspin_one.mjs lev <ref-or-lev file> <tag> <turn> <t> <L> <tok> <out> [place=<p>] [plant=pole] [convdiv=<n>]
+// TURN-ONE-2 (conformance/unify/TURN_ONE2_STAKE.md, section 2): vec=1 appends to each lev row, after the columns above (which
+// stay byte for byte), for each level in rate order its right vector x_k (6 complex, 12 hex), the residual ||(H(z_k) - z_k) x_k||
+// and the residual of level k+1's vector at level k (P-VEC; level 1's at level 6), then the form's six copy spinors u_J (4 hex
+// each): 14 x 6 + 24 hex.
+//   node sixspin_one.mjs lev <ref-or-lev file> <tag> <turn> <t> <L> <tok> <out> [place=<p>] [plant=pole] [convdiv=<n>] [vec=1]
 //       the modes are the keys of the file's lines (key = n1 L^2 + n2 L + n3, branch C); place p: the beat started at frame p;
 //       rows `<key> rate_1 .. rate_6 (ascending, hex) <converged 0|1>`
 // What follows is sixspin_box.mjs's own header.
@@ -181,8 +185,11 @@ if (MODE === 'form') {
       let x = Array.from({ length: 6 }, () => c(1)); for (let it = 0; it < 3; it++) { x = solve(Hm, x); const nn = Math.sqrt(x.reduce((s, y) => s + abs2(y), 0)); x = x.map((y) => [y[0] / nn, y[1] / nn]); }
       const h = 0.5, w = [abs2(add(x[4], x[2])) * h, abs2(sub(x[4], x[2])) * h, abs2(add(x[5], x[1])) * h, abs2(sub(x[5], x[1])) * h, abs2(x[3]), abs2(x[0])];
       const sb = x.reduce((s, y) => add(s, y), c(0)); w.push(abs2(sb) / 6);
-      return { rate: -Math.log(abs2(r0)), w }; }).sort((p, q) => p.rate - q.rate);
-    out.push(`${key} ${lv.map((l) => hx(l.rate)).join(' ')} ${allConv ? 1 : 0} ${lv.map((l) => l.w.map(hx).join(' ')).join(' ')}`);
+      return { rate: -Math.log(abs2(r0)), w, x, Hm }; }).sort((p, q) => p.rate - q.rate);
+    let row = `${key} ${lv.map((l) => hx(l.rate)).join(' ')} ${allConv ? 1 : 0} ${lv.map((l) => l.w.map(hx).join(' ')).join(' ')}`;
+    if (opt('vec')) { const resid = (M, x) => Math.sqrt(M.reduce((q, rw) => q + abs2(rw.reduce((acc, m, b) => add(acc, mulc(m, x[b])), c(0))), 0)) / Math.sqrt(x.reduce((q, y) => q + abs2(y), 0));
+      row += ' ' + lv.map((l, k) => [...l.x.flatMap((y) => [hx(y[0]), hx(y[1])]), hx(resid(l.Hm, l.x)), hx(resid(l.Hm, lv[(k + 1) % 6].x))].join(' ')).join(' ') + ' ' + u.map((uu) => [uu[0][0], uu[0][1], uu[1][0], uu[1][1]].map(hx).join(' ')).join(' '); }
+    out.push(row);
   }
   writeFileSync(OUT, out.join('\n') + '\n');
   console.log(`sixspin_one lev: tag ${TAG}, L ${L}, turn ${JSON.stringify(EPS)}, strength ${TP}, place ${PLACE}, ${keys.length} modes, ${out.filter((l) => l.split(' ')[7] === '1').length} converged`);

@@ -84,4 +84,16 @@ fn main() {
             m_need / (F_HALF * F_COUP) / 3f64.sqrt()
         );
     }
+    // MASSES-1's rule at m_S = 1000 alone (third_top.rs `band`, `overlaps`): the top at the join's tan beta meets when
+    // 1.03 m_t >= c - s and 0.97 m_t <= c + s, so m_t in [(c - s) / 1.03, (c + s) / 0.97]; the product X at each edge
+    let (mlo, mhi) = ((c - s) / (1.0 + THEORY), (c + s) / (1.0 - THEORY));
+    println!("MASSES-1's bar at m_S = 1000: the top at the join's tan beta meets for m_t in [{mlo:.4}, {mhi:.4}] GeV");
+    let mut xs = Vec::new();
+    for mt in [mlo, mhi] {
+        let (tb, p) = root_mt(mt);
+        let x = M_C * (Y_H / p.y_u).powi(2) / (F_HALF * F_COUP);
+        xs.push(x);
+        println!("  edge m_t = {mt:.4}: tan beta = {tb:.4}  y_u = {:.6}  X = {x:.5}", p.y_u);
+    }
+    println!("the product F_y F_susy F_U for which one tan beta serves the join and the top under MASSES-1's bar: [{:.4}, {:.4}]", xs[1], xs[0]);
 }

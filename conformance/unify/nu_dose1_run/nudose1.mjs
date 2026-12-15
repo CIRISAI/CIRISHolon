@@ -273,6 +273,36 @@ if (stage === 'fork') {
   const flat = ['third_with', 'third_against'].every((nm) => Math.abs(r[nm].A - r[nm].D) <= r[nm].res + 3 * zR);
   for (const nm of ['third_with', 'third_against']) say(`D: ${nm} |A - D| ${e(Math.abs(r[nm].A - r[nm].D), 3)} against r + 3 z_R ${e(r[nm].res + 3 * zR, 3)}`);
   say(`D: A_with / A_against ${(r.third_with.A / r.third_against.A).toFixed(9)} beside 2 + 3^(1/2) = ${(2 + Math.sqrt(3)).toFixed(9)}; ${flat ? 'FLAT (control holds)' : 'D FAILS (a fault of the extrapolation)'}`);
+} else if (stage === 'amend4') {
+  // amendment 4: M3-ONE at h1 = ln 2 (the width-zero read, lambda = 1); beside: the crossover on h (2/512) 2^(-j/8), j = 0..8, and lambda*
+  const Gs = (mb, h) => { const s = series(mb, h); let fmin = 1; for (let t = 64; t <= 512; t++) fmin = Math.min(fmin, s.Fs[t - 1]); return { g: G(s.Fs), fmin }; };
+  const pair = (h) => {
+    const tw = Gs(MEMBERS.third_with, h), ta = Gs(MEMBERS.third_against, h), fw = Gs(MEMBERS.first_with, h), fa = Gs(MEMBERS.first_against, h);
+    return { h, d3: ta.g - tw.g, d1: fa.g - fw.g, gw: tw.g, ga: ta.g, fmin: Math.min(tw.fmin, ta.fmin) };
+  };
+  const rows = [];
+  for (let j = 0; j <= 8; j++) rows.push(pair(H * 2 ** (-j / 8)));
+  // the replay gate: j = 0 and j = 8 equal the results' h and h/2 (NU_DOSE1_RESULTS.md)
+  const want0 = -8.442279e-11, want8 = 1.770637e-11;
+  const rep = Math.abs(rows[0].d3 - want0) <= 5e-17 && Math.abs(rows[8].d3 - want8) <= 5e-17;
+  say(`replay: Delta_3 at h ${e(rows[0].d3, 6)} (results -8.442279e-11), at h/2 ${e(rows[8].d3, 6)} (results 1.770637e-11): ${rep ? 'EQUAL' : 'DIFFERS'}`);
+  if (!rep) { say('STOP: the replay differs'); process.exit(1); }
+  for (const r of rows) say(`  h ${e(r.h, 6)} (lambda ${(2 * (1 - Math.exp(-r.h))).toFixed(7)}): Delta_3 ${e(r.d3, 6)}  Delta_1 ${e(r.d1, 6)}`);
+  let cross = null;
+  for (let j = 0; j < 8; j++) if (Math.sign(rows[j].d3) !== Math.sign(rows[j + 1].d3)) {
+    const a = rows[j], b = rows[j + 1]; cross = b.h + (a.h - b.h) * (0 - b.d3) / (a.d3 - b.d3);
+  }
+  say(cross ? `crossover of Delta_3 at h ${e(cross, 6)} (lambda ${(2 * (1 - Math.exp(-cross))).toFixed(7)}); margin h / h_cross = ${(H / cross).toFixed(4)}` : 'no crossover of Delta_3 on the grid');
+  say(`Delta_1 on the grid: ${rows.every((r) => r.d1 > 0) ? 'positive at every h (no crossover)' : 'changes sign'}`);
+  const ls = pair(-Math.log(1 - 0.946455 / 2));
+  say(`lambda* = 0.946455 (h ${e(ls.h, 6)}): Delta_3 ${e(ls.d3, 6)}  Delta_1 ${e(ls.d1, 6)}  F_min ${ls.fmin.toFixed(6)}`);
+  const one = pair(Math.LN2);
+  const zg1 = (1.9243 * N * EPS) / one.fmin;
+  say(`M3-ONE: h1 = ln 2: G_with ${e(one.gw, 9)}  G_against ${e(one.ga, 9)}  Delta_3 ${e(one.d3, 6)}  F_min ${one.fmin.toFixed(6)}  bar 2 z_G ${e(2 * zg1, 4)}`);
+  if (one.fmin < 0.25) { say('M3-ONE REFUSED: F_min < 0.25'); process.exit(1); }
+  const b = one.d3 < -2 * zg1 ? 'DOSE-WITH' : one.d3 > 2 * zg1 ? 'DOSE-AGAINST' : 'TIE';
+  say(`M3-ONE BRANCH: ${b}`);
+  say(`C1 at h1: Delta_1 ${e(one.d1, 6)} (${one.d1 > 2 * zg1 ? 'WITH-STANDS' : 'not WITH-STANDS'})`);
 } else {
   console.log('unknown stage'); process.exit(2);
 }

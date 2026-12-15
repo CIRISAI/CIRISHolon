@@ -92,7 +92,7 @@ fn gates(plant: &str) -> Out {
     if run("G-FE") {
     let _ = counters_take();
     // G-FE
-    let flt = FeFault { half: plant == "P-FE2", no_i0: plant == "P-I0", no_sh: plant == "P-SH" };
+    let flt = FeFault { half: plant == "P-FE2", no_i0: plant == "P-I0", no_sh: plant == "P-SH", ..FeFault::default() };
     let mut ok = true;
     let mut s = String::new();
     for g in [0.05, 0.1, 0.3, 0.6] {
@@ -381,6 +381,27 @@ fn main() {
             let v = match what {
                 "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),
                 "phi" => gamma_phi(1.0, 0.0, false),
+                "split" => {
+                    // the diagnosis: at G (a[3]) the direct integral, its HTL-only part, GGS's C-bar (Eq. 48), and
+                    // GGS's semi-analytic C~ (Eqs. 50, 54) at k* = 10 sqrt G and 20 sqrt G
+                    let g: f64 = a[3].parse().unwrap();
+                    let full = fe_full(g, &FeFault::default(), false);
+                    let htl = fe_full(g, &FeFault { htl_only: true, ..FeFault::default() }, false);
+                    let bar = fe_full(g, &FeFault { bar: true, ..FeFault::default() }, false);
+                    let nosh = fe_full(g, &FeFault { no_sh: true, ..FeFault::default() }, false);
+                    let noi0 = fe_full(g, &FeFault { no_i0: true, ..FeFault::default() }, false);
+                    println!("split G = {g}: direct {full:.9e}  HTL-only {htl:.9e}  C-bar {bar:.9e}  HTL+C-bar {:.9e}  Sigma^H=0 {nosh:.9e}  I0=0 {noi0:.9e}", htl + bar);
+                    for ks in [10.0 * g.sqrt(), 20.0 * g.sqrt()] {
+                        for pmin in [1e-3, 1e-2] {
+                            let (sg, sl) = semi_gamma(g, ks, pmin);
+                            println!("split G = {g}: semi-analytic C~ k* {ks:.4e} pmin {pmin}: gamma_> {sg:.9e}  gamma_< {sl:.9e}  sum {:.9e}  sum + C-bar {:.9e}", sg + sl, sg + sl + bar);
+                        }
+                    }
+                    let l = (1.0 / g).ln();
+                    let b59 = 3.0 / (1024.0 * PI);
+                    println!("split G = {g}: per G, with b = 3/(2^10 pi) = {b59:.6e}: a(direct) {:.6e}  a(HTL-only) {:.6e}  a(C-bar) {:.6e}; Eq. (58) a = 4.40e-3, b = 9.33e-4", full / g - b59 * l, htl / g - b59 * l, bar / g);
+                    full
+                }
                 "fecheck" => {
                     // amendment 1's off-point check at G = 0.2: the present inner rule against erel 1e-8 and budget 16000
                     let _ = counters_take();

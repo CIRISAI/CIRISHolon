@@ -93,13 +93,30 @@ pub struct FeFault {
     pub no_i0: bool,
     /// P-SH: `Sigma^H := 0`
     pub no_sh: bool,
+    /// diagnosis: `Sigma^A` in its HTL form only (`I1 -> (pi^2/2) theta(K^2 - k0^2)`, `I0 -> 0`), fully resummed
+    pub htl_only: bool,
+    /// diagnosis: GGS's `C-bar`, Eq. (48): `4 [2 (k.p)(Sigma-bar.k) - (Sigma-bar.p) k^2] / k^4` with `I1 - I1~` and `I0`
+    pub bar: bool,
 }
 
 /// `4 N.p / D` at `(k0, K)`, the exchanged fermion's coupling `g`, `p0 = s p`, `c` the angle (GGS Eqs. 30, 32, 53).
 fn fe_kernel(g: f64, k0: f64, kk: f64, s: f64, p: f64, flt: &FeFault) -> f64 {
     let c = (2.0 * k0 * s * p - (k0 * k0 - kk * kk)) / (2.0 * kk * p);
-    let a1 = i1(k0, kk);
-    let a0 = if flt.no_i0 { 0.0 } else { i0(k0, kk) };
+    let i1t = if kk * kk > k0 * k0 { PI * PI / 2.0 } else { 0.0 };
+    if flt.bar {
+        let a1 = i1(k0, kk) - i1t;
+        let a0 = i0(k0, kk);
+        let pre = g / (16.0 * PI * kk);
+        let sb0 = pre * a1;
+        let sbs = pre * (k0 / kk * a1 - (k0 * k0 - kk * kk) / (2.0 * kk) * a0);
+        let k2 = k0 * k0 - kk * kk;
+        let kp = k0 * s * p - kk * p * c;
+        let sbk = sb0 * k0 - sbs * kk;
+        let sbp = sb0 * s * p - sbs * p * c;
+        return 4.0 * (2.0 * kp * sbk - sbp * k2) / (k2 * k2);
+    }
+    let a1 = if flt.htl_only { i1t } else { i1(k0, kk) };
+    let a0 = if flt.no_i0 || flt.htl_only { 0.0 } else { i0(k0, kk) };
     let pre = g / (16.0 * PI * kk);
     let sa0 = pre * a1;
     let sas = pre * (k0 / kk * a1 - (k0 * k0 - kk * kk) / (2.0 * kk) * a0);
@@ -760,4 +777,90 @@ pub fn fe_inner(g: f64, s: f64, p: f64, kk: f64, erel: f64) -> f64 {
     };
     let cs = [kk, -kk];
     adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, erel) + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, erel)
+}
+
+
+/// GGS's semi-analytic `C~` at `p0 = p` (Eqs. 50 and 54), per unit `q`, with `F~(k0, q0) = -w(p) [n_F(k0) + n_B(q0)]`:
+/// `(X_>(k*), X_<(k*))`, each the coefficient of `2 pi delta(p^2)`. `X_>` is Eq. (50) by Gauss-Legendre in `cos` and in
+/// `ln K` on `[k*, 60]`; `X_<` is Eq. (54) at `G' = G`, `k0 = K cos`, the HTL `Sigma^A` and `Sigma^H` fully resummed.
+pub fn semi_ctilde(g: f64, p: f64, kstar: f64) -> (f64, f64) {
+    let gl = gauss_legendre(64);
+    let wp = w6(p);
+    let ft = |k0: f64, q0: f64| -> f64 { -wp * (n_f(k0) + n_b(q0)) };
+    // X_> : (G / (2^7 pi)) int dc int_{k*} dK / K (k0 - 2p) / (p - k0) F~(k0, k0 - p)
+    let (la, lb) = (kstar.ln(), (60.0f64).ln());
+    let mut xg = 0.0;
+    for (ci, cw) in gl.0.iter().zip(gl.1.iter()) {
+        let c = *ci;
+        let mut inner = 0.0;
+        // two panels in ln K, split at ln p
+        let cuts = [la, p.ln().clamp(la, lb), lb];
+        for w in cuts.windows(2) {
+            if w[1] <= w[0] {
+                continue;
+            }
+            let (h, m) = (0.5 * (w[1] - w[0]), 0.5 * (w[0] + w[1]));
+            for (ui, uw) in gl.0.iter().zip(gl.1.iter()) {
+                let kk = (m + h * ui).exp();
+                let k0 = p - (p * p + kk * kk - 2.0 * p * kk * c).max(0.0).sqrt();
+                let v = (k0 - 2.0 * p) / (p - k0) * ft(k0, k0 - p);
+                if v.is_finite() {
+                    inner += uw * h * v; // dK / K = d ln K
+                }
+            }
+        }
+        xg += cw * inner;
+    }
+    let x_gt = g / (128.0 * PI) * xg;
+    // X_< : -F~(0, -p) / ((2 pi)^2 p) int dc int_0^{k*} K^2 dK 2 N.p / D, k0 = K c
+    let f0 = ft(0.0, -p);
+    let mut xs = 0.0;
+    for (ci, cw) in gl.0.iter().zip(gl.1.iter()) {
+        let c = *ci;
+        let (h, m) = (0.5 * kstar, 0.5 * kstar);
+        for (ui, uw) in gl.0.iter().zip(gl.1.iter()) {
+            let kk = m + h * ui;
+            let k0 = kk * c;
+            let flt = FeFault { htl_only: true, ..FeFault::default() };
+            // fe_kernel returns 4 N.p / D with the angle from its own kinematics; here the angle is c and p0 = p:
+            let v = htl_trace(g, k0, kk, p, c, &flt);
+            if v.is_finite() {
+                xs += cw * uw * h * kk * kk * v;
+            }
+        }
+    }
+    let x_lt = -f0 / ((2.0 * PI).powi(2) * p) * xs;
+    (x_gt, x_lt)
+}
+/// `tr[p-slash S~^A(k)] = 2 N.p / D` with the HTL self-energies, `p0 = p`, angle `c` between `k` and `p`.
+fn htl_trace(g: f64, k0: f64, kk: f64, p: f64, c: f64, _f: &FeFault) -> f64 {
+    let i1t = if kk * kk > k0 * k0 { PI * PI / 2.0 } else { 0.0 };
+    let pre = g / (16.0 * PI * kk);
+    let sa0 = pre * i1t;
+    let sas = pre * (k0 / kk * i1t);
+    let l = ((k0 + kk) / (k0 - kk)).abs().ln();
+    let (h0, hs) = (g / (32.0 * kk) * l, g / (32.0 * kk) * (k0 / kk * l - 2.0));
+    let (x0, xs) = (k0 - h0, kk - hs);
+    let ax = sa0 * x0 - sas * xs;
+    let x2 = x0 * x0 - xs * xs;
+    let a2 = sa0 * sa0 - sas * sas;
+    let n0 = 2.0 * x0 * ax - sa0 * (x2 - a2);
+    let ns = 2.0 * xs * ax - sas * (x2 - a2);
+    let d = (x2 - a2) * (x2 - a2) + 4.0 * ax * ax;
+    2.0 * (n0 * p - ns * p * c) / d
+}
+/// GGS's semi-analytic `C~` as a rate: `-(1 / (2 pi^2)) int p dp (X_> + X_<)`, `p` on `[pmin, 30]` by Gauss-Legendre in
+/// `ln p`; returns `(gamma_>, gamma_<)`.
+pub fn semi_gamma(g: f64, kstar: f64, pmin: f64) -> (f64, f64) {
+    let gl = gauss_legendre(64);
+    let (la, lb) = (pmin.ln(), (30.0f64).ln());
+    let (h, m) = (0.5 * (lb - la), 0.5 * (la + lb));
+    let (mut a, mut b) = (0.0, 0.0);
+    for (ui, uw) in gl.0.iter().zip(gl.1.iter()) {
+        let p = (m + h * ui).exp();
+        let (xg, xl) = semi_ctilde(g, p, kstar);
+        a += uw * h * p * p * xg; // p dp = p^2 d ln p
+        b += uw * h * p * p * xl;
+    }
+    (-a / (2.0 * PI * PI), -b / (2.0 * PI * PI))
 }

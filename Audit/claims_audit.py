@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claims audit: every formal claim in the tower has a row, and every row says what Lean holds.
 
-The ledger is papers/tower/CLAIMS.tsv. One row per formal claim of papers 0 to 8, STEELMAN.md's
+The ledger is papers/CLAIMS.tsv. It covers the six-paper series, archived papers 0 to 8, STEELMAN.md's
 floors and CLAUDE.md's straight line. The method is FormalGen's review (Marom and Buehler,
 arXiv 2611.41809) applied by hand and then frozen into a gate: the statement of a claim is
 compared with the statement of the theorem that backs it, and a claim may be called proved
@@ -25,7 +25,7 @@ entry then. A stale entry (unknown row, or a row no longer NARROWER/ABSENT) fail
 
 Checks (exit 1 on any failure):
   1. every name in a row's `lean` column resolves in lean/CIRISHolon/ (prereg_audit's rule);
-  2. every Lean-looking name cited in papers/*/*.tex, STEELMAN.md and CLAUDE.md resolves and
+  2. every Lean-looking name cited in the numbered sources, series, STEELMAN.md and CLAUDE.md resolves and
      appears in some row's `lean` column;
   3. a PROVED row cites at least one theorem;
   4. no source sentence holding a row's anchor says "proved" (or "proved in Lean") when the row
@@ -42,7 +42,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LEDGER = ROOT / "papers" / "tower" / "CLAIMS.tsv"
+LEDGER = ROOT / "papers" / "CLAIMS.tsv"
 LEAN = ROOT / "lean" / "CIRISHolon"
 STATUSES = {"PROVED", "NARROWER", "ABSENT", "RUN", "OWED"}
 KINDS = {"forced", "derived", "run", "owed"}
@@ -96,7 +96,9 @@ def looks_like_lean(tok, notlean):
 
 
 def sources():
-    out = sorted((ROOT / "papers").glob("[0-9]*/*.tex"))
+    out = sorted((ROOT / "archive" / "2026-12-15f" / "papers").glob("[0-9]*/*.tex"))
+    out += sorted((ROOT / "papers").glob("*.md"))
+    out += sorted((ROOT / "papers").rglob("*.tex"))
     return out + [ROOT / "STEELMAN.md", ROOT / "CLAUDE.md"]
 
 

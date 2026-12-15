@@ -1,18 +1,18 @@
 # The steelman
 
-Written fresh on 2026-12-08 as the tower of one walk and one read. The ground is the walk, the bath it starts in at
-its first frame, and the read, where the two meet. Floors 0 to 9 are forced: each is the read taken relative to one
-thing, and each holds for every read of the class. Floors 10 to 14 are sized: each says how much, and each is a set of
-campaigns. Each floor stands on the ones below it, and each draws a picture in words, says plainly what it claims,
-gives the numbers a run returned, what is checked in Lean, whose work it rests on, and what would end it. Records are
-in `conformance/`; every number here is from a run written down before it was made or from an exact derivation
-checked against one. The steelman as a tower of seven papers is in `archive/2026-12-08/STEELMAN.md`.
+CIRISHolon is a microscopic theory of matter built from a reversible cubic walk and local encounters.
+The geometry supplies the beat, the thirds, the sixteen and the three copies. Relational closure supplies
+the criterion for what must be retained for a thing to remain a thing. The interacting return supplies
+the spectrum. The common effective cone supplies the propagation geometry. The unified theory and the
+whole-record law carry the construction from the cell to the sky.
 
 ## The claim
 
 **The world is one walk. Walkers meet. What lasts is what closes under their joint motion.**
 
-*(One walk. No outside reader. Matter is what closes. The earlier Tower sentence — "one walk on a beat of three frames, and what a thing is, is when in the beat it is read" — is the reduced one-body view of a local encounter; the six-paper three-part publication architecture is recorded in `conformance/unify/ASTRA_PAPER_ARCHITECTURE_2026-12-15.md`.)*
+**One walk. No outside reader. Matter is what closes.**
+
+The [six papers](papers/README.md) give the technical argument. The [archived Tower](archive/2026-12-15f/papers/tower/tower.pdf) tells it from the reduced one-body view. The floors below retain their original numbering for citations.
 
 A frame is a travel and a read. A beat is three frames, each the same five sub-steps with the
 three directions of space turned one place, so the beat treats the three directions alike. Drawn
@@ -37,7 +37,11 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 
 **The read's reader is forced.** It is one reader, kept across the beat and turned at every hop: a third of the quarter turn a frame, one whole bit a beat. Three thirds make the whole only on one kept reader (`ReadStack.lean`). Light's price and the electron's can be one only if every massless thing moves at light's speed. With the read inside the frame light is the only massless thing; with one read a frame the seven other corners stay massless at a third of light's speed, and light's price runs from the electron's (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`). On that reader the walk takes the third pattern that moves with the read, by `1.12e-3` a beat (HOP-READ-1).
 
-**Relational closure (multi-particle, single-beat).** Inside a frame, the two reflected interior two-point strata sample edge middles (`PAIR_A`, hops 1 and 4) and face middles (`PAIR_B`, hops 2 and 3), spend the exact quarter-turn budget (`6 x pi/24 = pi/4`), share the cyclic far-corner reflection algebra and identical soft-colour stiffness (`RelationalEndToEnd.pair_strata`, `kept_six_twelfths`, `cyc_half_colour`, `complementary_soft_form`), and lift the `(\pi,\pi,\pi)` near-gap 141x from `3.60e-5` to `5.08e-3` with zero extra zeros on `48^3` (`conformance/unify/ASTRA_SCREEN1_RESULTS_2026-12-15.md`). On the one-body external-plane idealization, any frame-boundary schedule stays in class 0, stationary mixing requires distinct word reductions, and any rank-one or heavy-doublet form forces zero three-family CP (`frame_boundary_schedule_one_class`, `stationary_mixing_requires_distinct_reductions`, `heavyDoublet_comm_det`, `rank_one_no_CP`). Replacing the external one-body reader with local walker-walker encounters restores `OBJECT.md`'s relational closure: a retained projection `P` fails predictive closure whenever `P T Q != 0`, its minimal `T`-invariant extension is the reversible cyclic correlation hull, projected transport between neighbouring closed subspaces transforms as a covariant discrete gauge link with covariant polar factor, and the Cayley response of any unitary beat is Hermitian (`relational_closure_witness`, `cyclic_invariant`, `cyclic_minimal`, `cyclic_reversible`, `link_transform`, `polar_link_covariant`, `cayley_hermitian`, `rca_end_to_end`; full steelman in `conformance/unify/STEELMAN_RCA_END_TO_END_2026-12-15.md`).
+**Relational closure (multi-particle, single-beat).** Inside a frame, the two reflected interior two-point strata sample edge middles (`PAIR_A`, hops 1 and 4) and face middles (`PAIR_B`, hops 2 and 3). Six eligible turns give the quarter-turn budget `6 x pi/24 = pi/4`. The strata share the cyclic far-corner reflection algebra and soft-colour stiffness (`RelationalEndToEnd.interior_strata`, `kept_six_twelfths`, `cyc_half_colour`, `complementary_soft_form`). The screen lifted the `(π,π,π)` near-gap 141× from `3.60e-5` to `5.08e-3` with zero extra zeros on `48³` ([record](conformance/unify/ASTRA_SCREEN1_RESULTS_2026-12-15.md)).
+
+On the one-body external-plane idealization, any frame-boundary schedule stays in class 0, stationary mixing requires distinct word reductions, and any rank-one or heavy-doublet form forces zero three-family CP (`frame_boundary_schedule_one_class`, `stationary_mixing_requires_distinct_reductions`, `heavyDoublet_comm_det`, `rank_one_no_CP`).
+
+Two joint states can agree on the walker and disagree on its next step. A retained projection fails predictive closure whenever `P T Q != 0`. Its minimal invariant extension is the reversible cyclic correlation hull (`relational_closure_witness`, `cyclic_invariant`, `cyclic_minimal`, `cyclic_reversible`). Projected transport gives covariant links with covariant polar factors; the Cayley response is Hermitian where defined (`link_transform`, `polar_link_covariant`, `cayley_hermitian`).
 
 *The campaigns:* the price's closed form at `1e-6` (PRICE-FORM-2, 128); the relational effective-cone reads (`EFFECTIVE_CONE1_RESULTS.md` Amendment 2 `PAIR-B-ROUNDER` at $L=6$: `diag_dev = 0.107%` neutral / `0.059%` charged, $c_{\text{eff}} = 0.7545$ vs $0.7605$; `EFFECTIVE_CONE2_RESULTS.md` $L=6, 9, 12$: even-volume neutral rounds to `0.056%` at $L=12$, `FINITE-VOLUME-DRIFT` from $1/L^3$ dilute 2-body contact; owed: finite-density read on `kernel_relational_simd.wasm`, 44); the two-walker encounter-return algebra gate (`RELATIONAL_RETURN_ALGEBRA1_RESULTS.md` `PASS-MIX-NO-CP` at $L=6$; owed: finite-density CP read, 131, 135); the minimal 3-channel CPT charge-weighted baryogenesis gate (`ITEM3_BARYO_GATE_RESULTS.md`, `FinalThree.lean`, $\Delta Q = +0.4654$ out of equilibrium vs `1.39e-17` at equilibrium; owed: finite-density ensemble); the neutrino rule's rows on the beat (118).
 
@@ -45,18 +49,18 @@ The chain is one theorem, `EndToEndShort.short_chain`, on one page (`conformance
 
 ## The relational closure architecture (replacing the tower)
 
-The old floor-by-floor Tower (`archive/2026-12-07/`) was organised around what one external reader does to one walker. Under `RelationalEndToEnd.lean` and `FinalThree.lean`, the reader is no longer an independent physical primitive: **the world is one walk, walkers meet, and what lasts is what closes under their joint motion.** Every valid theorem and banked record of the old floors survives inside a three-part, six-paper architecture (`conformance/unify/ASTRA_PAPER_ARCHITECTURE_2026-12-15.md`) and a strict three-layer proof chain (`conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md`):
+The reader is another part of the joint walk. Tracing out its record gives the earlier one-body description. Retaining the correlations that return makes the next step predictable. The [series](papers/README.md) follows that change of description from the cell to the sky.
 
 ### Six-paper structure (replacing Papers 0–8)
 
-| Paper | Part | Subject | Core Lean & Conformance Records |
-|---|---|---|---|
-| **I. The Reversible Cubic Walk** | Part 1: Microscopic Geometry | One cell per frame, 5-hop palindrome, 3-frame beat, returning periods `1,2,3,4,6,8,16,32`, `CubeWalk` octahedron | `StraightLine.lean`, `OffsetWalk.lean`, `CubeWalk.lean` (**proved**) |
-| **II. Beats, Thirds, and the Sixteen** | Part 1: Microscopic Geometry | Quarter-turn budget (`6 x pi/24 = pi/4`), charge in thirds, colour closure, 16-word generation (`1 of 65,536`), three translation copies | `ReadWidth.lean`, `ReadStack.lean`, `Forced.lean`, `ForcedThree.lean`, `ClosedGroup*.lean` (**proved**) |
-| **III. Relational Closure** *(central paper)* | Part 2: Interacting Dynamics | One-body obstructions (`frame_boundary_schedule_one_class`, `heavyDoublet_comm_det`, `rank_one_no_CP`), closure witness (`P T Q != 0`), minimal reversible cyclic hull, covariant polar links & Wilson plaquette trace, `PAIR_A`/`PAIR_B` interior strata (141× corner lift) | `Read.lean`, `Locks.lean`, `WalkCPT.lean`, `RelationalEndToEnd.lean`, `FinalThree.lean` (**proved**); `ASTRA_SCREEN1_RESULTS_2026-12-15.md` (**read**) |
-| **IV. Flavor, Mixing, and CP** | Part 2: Interacting Dynamics | Three-copy return algebra, projected resolvent Schur complements `Sigma_u, Sigma_d`, scale-invariant Jarlskog `J`, light-family hierarchy | `OneClass.lean`, `LightFamilies.lean`, `FinalThree.cp_witness_nonzero` (**proved**); `RELATIONAL_RETURN_ALGEBRA1_RESULTS.md` (**read**: `PAIR_A` `PASS-MIX-NO-CP` at `L=6`) |
-| **V. The Universal Effective Cone and Gauge Dynamics** | Part 2: Interacting Dynamics | Cyclic + reflection isotropy (`FinalThree.isotropic_cone_iff`, `cyclic_reflection_forces_isotropy`), neutral vs charged cones, background-connection Hessian `K_{mu nu}^{ab}(q)` (`c_gamma^2 = Z_B/Z_E`, `alpha_R^{-1} = 4 pi Z_kin`) | `KeptLeak.lean`, `NormalGap.lean`, `CarrierSpectrum.lean`, `FinalThree.lean` (**proved**); `EFFECTIVE_CONE1_RESULTS.md` Amend 2 (`PAIR-B-ROUNDER`: `0.107%`/`0.059%`, `c_eff = 0.7545` vs `0.7605`), `EFFECTIVE_CONE2_RESULTS.md` (`0.056%` at `L=12`) (**read**) |
-| **VI. Unification, Baryogenesis, and Cosmology** | Part 3: Physical Identification | CPT charge-weighted baryogenesis, neutrino gap ratio `33.361`, first frame (`1.110 l_P`, `r = 4.8e-73`), horizon and dark energy | `FirstFillRate.lean`, `RipplesEpoch.lean`, `NuPass.lean`, `NuThirdRead.lean` (**proved**); `ITEM3_BARYO_GATE_RESULTS.md`, `FIRST_HEAT3_CELL_RESULTS.md`, `NU_DOSE1` / `KEPT_READ1` / `HOP_READ1` (**read**) |
+| Part | Paper | What it supplies |
+|---|---|---|
+| I · Exact microscopic structure | [I. The cubic quantum walk](papers/I.md) | Causal propagation, dispersion and exact returns. |
+| I | [II. The fifteen-hop beat](papers/II.md) | Exact thirds, the sixteen and three translation copies. |
+| II · Relational closure and interacting dynamics | [III. From measurement to encounter](papers/III.md) | Predictive closure, the minimal reversible hull, covariant transport and one-body obstructions. |
+| II | [IV. Local encounters on the cubic beat](papers/IV.md) | The three-copy return algebra and the relational kernel. |
+| II | [V. The physical spectrum of the relational walk](papers/V.md) | Physical poles, flavour, dynamical gauge response and the effective cone. |
+| III · Unification and cosmology | [VI. The whole](papers/VI.md) | Unified coupling, the first frame and the observable universe. |
 
 ### Master proof chain (`I1–I7` $\to$ `A1–A4` $\to$ `C1–C12`)
 

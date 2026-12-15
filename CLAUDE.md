@@ -108,7 +108,7 @@ These were each ruled by the research lead on 2026-12-07 after a session scored 
 - Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
 - Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.
 
-Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as the tower: one walk and one read, ten forced floors in nine papers, each floor in plain words) and `GANTT.md` (dependencies and parallel work) next.
+Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength), `papers/README.md` (the three-part, six-paper series) and `GANTT.md` (dependencies and parallel work) next.
 
 ## Where things are
 
@@ -124,8 +124,8 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, a
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
 | `GANTT.md` | the dependency graph and parallel work (rewrite, do not append); earlier plans and logs in `archive/2026-12-15e/` |
-| `papers/` | the nine papers of the tower, `papers/0` to `papers/8` (sources, PDFs, check scripts), assembled in `papers/tower/`, and the open drafts |
-| `papers/tower/NEW_TOWER.md` | the tower's task list |
+| `papers/` | the six-paper series: `README.md`, outlines I–VI and `CLAIMS.tsv` |
+| `archive/2026-12-15f/papers/` | the original papers 0–8, drafts, assembled Tower, checks, reviews and original ledger |
 | `PHILOLOGY_BACKPASS.md` | the words of the tower |
 | `docs/history/LINEAGE.md` | how the work was done |
 | `tools/bank_worktrees.sh` | snapshots every worktree's uncommitted work into `refs/bank/<date>/<branch>` |
@@ -177,7 +177,7 @@ Work in a git worktree, not the main checkout: other sessions keep work in progr
 
 Scratch space is cleared by a reboot, and a commit log does not show uncommitted work. So:
 
-- **At every stop, bank.** Commit what belongs on its branch. Snapshot everything else: `tools/bank_worktrees.sh <directory holding the worktrees>` writes each worktree's uncommitted work to `refs/bank/<date>/<branch>` without touching the branch, its index or its files. Papers, drafts and run records written outside a worktree are copied into a branch (`papers/` holds the papers of the tower and the open drafts) and committed.
+- **At every stop, bank.** Commit what belongs on its branch. Snapshot everything else: `tools/bank_worktrees.sh <directory holding the worktrees>` writes each worktree's uncommitted work to `refs/bank/<date>/<branch>` without touching the branch, its index or its files. Papers, drafts and run records written outside a worktree are copied into a branch (`papers/` holds the active series and drafts) and committed.
 - **Before saying anything is not built or not run,** run `git status` in its worktree and look for its data directory. `git log` alone misses work that was written and never committed.
 - **Before predicting what an experiment will show,** read its frozen stake end to end and the instrument's own experiment summaries, and search the session for what was already settled. Do the calculation once and state its result.
 - **When a campaign's state changes, change `CAMPAIGNS.md` in the same batch,** with the branch or bank ref that holds the work.

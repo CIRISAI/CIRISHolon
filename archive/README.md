@@ -381,3 +381,12 @@ result as written on the day.
 | [GANTT6.md](2026-12-15e/GANTT6.md) | complex magic, string breaking and blackbody audit | historical record here |
 | [GANTT7.md](2026-12-15e/GANTT7.md) | gauge cells, oracle checks and CI repair | historical record here |
 | [README.md](2026-12-15e/README.md), [CLAUDE.md](2026-12-15e/CLAUDE.md) | navigation before consolidation | [README.md](../README.md) and [CLAUDE.md](../CLAUDE.md) |
+
+## 2026-12-15f
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [papers/0–8](2026-12-15f/papers/) | nine numbered papers, LaTeX, PDFs and verification files | [Six-paper source map](../papers/README.md) |
+| [papers/drafts](2026-12-15f/papers/drafts/) | carrier and whole drafts, draft ledgers and proposed prior art | [V](../papers/V.md) and [VI](../papers/VI.md) |
+| [papers/tower](2026-12-15f/papers/tower/) | collected edition, build, reviews, task list and original ledger | [Tower PDF](2026-12-15f/papers/tower/tower.pdf) and [live ledger](../papers/CLAIMS.tsv) |
+| [STEELMAN.md](2026-12-15f/STEELMAN.md), [README.md](2026-12-15f/README.md), [CLAUDE.md](2026-12-15f/CLAUDE.md) | steelman and navigation before the six-paper recast | [Steelman](../STEELMAN.md) and [series](../papers/README.md) |

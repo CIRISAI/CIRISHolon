@@ -215,6 +215,7 @@ Read next:
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
+- [The six papers](papers/README.md): exact microscopic structure, relational closure and interacting dynamics, unification and cosmology. [The original Tower](archive/2026-12-15f/papers/tower/tower.pdf) is preserved with its sources and checks.
   of campaigns. They are logs and keep their history.
 
 ## Running the checks

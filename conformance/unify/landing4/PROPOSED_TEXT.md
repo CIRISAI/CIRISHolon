@@ -2,6 +2,18 @@
 
 Prepared on `land/paid-debts-4`, 2026-12-15. Nothing here is applied. Each block quotes the text as it stands on the branch (before) and the text proposed (after), one block per place; each before occurs exactly once in its file. No block changes a cell's word or the score line.
 
+## Applied, 2026-12-15
+
+On `land/paid-debts-4`, on the research lead's standing ruling of 2026-12-14 as the lead session brought it:
+
+- Applied: 1.1 (both places), 1.2, 1.3 (floors 1 and 2), 1.4 (both places), 1.5 (both places), 1.6 (both places); 2.1;
+  2.2's two mixing blocks in `STEELMAN.md` and its `CLAUDE.md` block; 2.3; 2.4 (both places); 2.5; the chain's two
+  count lines.
+- Not applied: 2.2's Higgs block (`125.13 +- 2.19` GeV at the finite boundary with `B = -M` held, `M = 4811` GeV). It waits
+  on the research lead's ruling on whether the soft-terms ruling reaches `B`.
+
+The blocks below stand as written.
+
 ## Group 1: what the record now supports more strongly
 
 ### 1.1 Antiparticles: the walk's own CPT at every wave number

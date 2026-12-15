@@ -46,18 +46,21 @@ coefficient `(16/3)/(24 pi^2) = 2/(9 pi^2)`, and that coefficient times `ln 3`, 
 photon is soft; the corners never enter its loop; the `16/3` is the partners' `3/2` on the corners' weight, not the
 sixteen's charge (`KEPT_HAND_NOTE.md`, section 7).
 
-**6. The neutrino rule `4/(1 - v)^2`, with `v` the tangent of the quarter turn less the reader's turn, gives `12 + 6 sqrt 3`,
-`4` and `1` after one frame, one beat and two beats, gap ratio `33.361`, and the walk takes the third pattern with the read
-at a frame's third.**
-**owed**
-Proved: `tan (pi/4 - pi/12) = 1/sqrt 3`, `tan (pi/4 - pi/4) = 0`, `tan (pi/4 - pi/2) = -1`, and the rule there
-(`EndToEndShort.rule_at_turns`; `Locks.rule_third`, `rule_second`, `rule_lightest`, `Locks.gapRatio_bounds`). Read: NU-DOSE-1
-amendment 8, WITH at both measures of a third, `Delta_3 = -1.5537e-6` and `-5.5790e-6` against bars near `1e-13`
-(`NuThirdRead.takes_with`, `third_read_table`). Read: on three stacked frames with one reader kept across the beat the walk
-takes more from the member that moves with the read there, `1.594597e-4` a beat against a bar of `7.9e-13`, read twice
-(KEPT-READ-1); the staked branch was named by the label and its forecast was not met; the kept reader turns the side and the
-stacked frames alone keep it (`KEPT_READ1_RESULTS.md`). Owed: that a pattern's speed along the read is the tangent of the
-turn left over (the weak-read lane, 118).
+**6. The neutrino rule gives the three masses as one, four and `12 + 6 sqrt 3` times the lightest, and at a frame's third
+of the bit the walk takes the third pattern that moves with the read, on one frame repeated with a new reader each frame and
+on three stacked frames with one kept reader.**
+`Locks.rule_lightest`, `rule_second`, `rule_third`, `Locks.gapRatio_bounds` (gap ratio `33.361`); `NuThirdRead.takes_with`,
+`third_read_table`. **read**
+Read: NU-DOSE-1 amendment 8, one frame repeated with a new reader each frame, WITH at both measures of a third,
+`Delta_3 = -1.5537e-6` and `-5.5790e-6` against bars near `1e-13`; KEPT-READ-1, three stacked frames with one reader kept
+across the beat, the member moving with the read taken more, `1.594597e-4` a beat against a bar of `7.9e-13`, read twice; the
+staked branch was named by the label and its forecast was not met; the kept reader turns the side and the stacked frames alone
+keep it (`KEPT_READ1_RESULTS.md`).
+Recorded as arithmetic, a coincidence of the angles: `tan (pi/4 - theta)` at `theta = pi/12, pi/4, pi/2` is `1/sqrt 3`, `0`,
+`-1`, the rows' three speeds (`EndToEndShort.rule_at_turns`, `ReadTurnRule.rule_turn`). The record's own relation turns the
+reader by `(pi/12)/(1 - v)` a pass, `0.197 pi`, `pi/12` and `pi/24` on the three rows (`ReadTurnRule.pass_turn`,
+`pass_not_identity`, `READ_TURN_RULE.md`); the identity holds only because the rows' speeds are tangents of multiples of
+`pi/12`. Nothing is owed for it.
 
 **7. From there the ledger's chain carries on: the unified coupling `8 pi` as the share of one act, the horizon, dark energy
 as a count of frames, and the first frame's fill.**

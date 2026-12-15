@@ -5,7 +5,8 @@ One theorem, `short_chain`, states each link from the file that proves it. Its t
   * `rows : NuThirdRead.Rows`, NU-DOSE-1 amendment 8's read (link 6, read on the kernel);
   * `ruled : EndToEnd.Ruled`, the principles the research lead ruled (link 7, as the ledger carries them).
 Three small statements are arithmetic proved here, each named on the page: `coefficient` and `price_form` (the match beside
-link 5, on the corners' exact weight `KeptLeak.kept_W_one`) and `rule_at_turns` (link 6). Link 5 itself is the price, a read;
+link 5, on the corners' exact weight `KeptLeak.kept_W_one`) and `rule_at_turns` (a coincidence of the angles beside link 6,
+not in `short_chain`). Link 5 itself is the price, a read;
 what links 5 and 6 owe is on the page.
 -/
 import CIRISHolon.EndToEnd
@@ -38,8 +39,11 @@ theorem price_form :
   have hp : Real.pi ^ 2 ≠ 0 := by positivity
   field_simp; ring
 
-/-- **Link 6, the rule at the reader's turns.** `v = tan (pi/4 - theta)` at `theta = pi/12, pi/4, pi/2` (one frame, one beat,
-    two beats on a kept reader) is `1/sqrt 3`, `0`, `-1`, and the rule there gives `12 + 6 sqrt 3`, `4`, `1`. -/
+/-- **A coincidence of the angles, beside link 6.** `tan (pi/4 - theta)` at `theta = pi/12, pi/4, pi/2` is `1/sqrt 3`, `0`,
+    `-1`, and the rule there gives `12 + 6 sqrt 3`, `4`, `1`. This holds because the rows' speeds are tangents of multiples
+    of `pi/12`; the record's own relation turns the reader by `(pi/12)/(1 - v)` a pass, `0.197 pi`, `pi/12`, `pi/24` on the
+    three rows (`ReadTurnRule.pass_turn`, `pass_not_identity`, `READ_TURN_RULE.md`, `unify/weak-read` `474cb983`).
+    Arithmetic, not part of `short_chain`. -/
 theorem rule_at_turns :
     Real.tan (Real.pi / 4 - Real.pi / 12) = 1 / Real.sqrt 3 ∧
     Real.tan (Real.pi / 4 - Real.pi / 4) = 0 ∧
@@ -90,10 +94,8 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
     (-4 * 1 + 4 / (9 * 1) : ℚ) = -32 / 9 ∧
     ((3 / 2 : ℝ) * (32 / 9) = 16 / 3 ∧ (16 / 3 : ℝ) / (24 * Real.pi ^ 2) = 2 / (9 * Real.pi ^ 2)) ∧
     2 / (9 * Real.pi ^ 2) * Real.log 3 - 1 / (24 * Real.pi ^ 2) = (16 * Real.log 3 - 3) / (72 * Real.pi ^ 2) ∧
-    -- 6. the rule at the reader's turns, the gap ratio, the kernel's read (owed: the speed is the tangent, 118)
-    (Locks.ruleMass (Real.tan (Real.pi / 4 - Real.pi / 12)) = 12 + 6 * Real.sqrt 3 ∧
-      Locks.ruleMass (Real.tan (Real.pi / 4 - Real.pi / 4)) = 4 ∧
-      Locks.ruleMass (Real.tan (Real.pi / 4 - Real.pi / 2)) = 1) ∧
+    -- 6. the rule's three masses, the gap ratio, and the kernel's read at a frame's third
+    (Locks.ruleMass (-1) = 1 ∧ Locks.ruleMass 0 = 4 ∧ Locks.ruleMass (1 / Real.sqrt 3) = 12 + 6 * Real.sqrt 3) ∧
     (33.36 < Locks.gapRatio ∧ Locks.gapRatio < 33.362) ∧
     (rows.deltaT < -rows.barT ∧ rows.deltaW < -rows.barW) ∧
     -- 7. the ledger's chain: 8 pi as the share of one act, light's 3/16, the first frame's fill; the dark energy's count
@@ -102,7 +104,6 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
       ruled.lightCoupling = 3 / 16) ∧
     Step11 ∧
     (ruled.fillDeficit 0 = 1 ∧ ruled.fillDeficit 1 = 2 / 3 ∧ ruled.fillDeficit 2 = 1 / 3) := by
-  obtain ⟨r1, r2, r3, r4, r5, r6⟩ := rule_at_turns
   obtain ⟨_, c2, c3⟩ := coefficient
   obtain ⟨f0, f1, f2, _⟩ := EndToEnd.fill_ruled ruled
   refine ⟨step1_one_cell_per_frame, fun r => (CubeWalk.frame_in_cell r).2.2.2, CubeWalk.beat_three_cells.1,
@@ -111,7 +112,7 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
     ReadWidth.quarter_turn, ReadStack.kept_three_thirds, step3_thirds, KeptLeak.leak_zero_iff,
     WalkCPT.antiparticle_frame_walk,
     NuWeakRead.corner_frame, Tower.sixteen, Whole.charge_sq, ConeCount.count_36,
-    KeptLeak.kept_W_one, ⟨c2, c3⟩, price_form, ⟨r4, r5, r6⟩, Locks.gapRatio_bounds, NuThirdRead.takes_with rows,
+    KeptLeak.kept_W_one, ⟨c2, c3⟩, price_form, ⟨Locks.rule_lightest, Locks.rule_second, Locks.rule_third⟩, Locks.gapRatio_bounds, NuThirdRead.takes_with rows,
     ⟨(EndToEnd.force_coupling ruled).2.1, (EndToEnd.light_coupling ruled).1⟩,
     straight_line.2.2.2.2.2.2.2.2.2.2.1, ⟨f0, f1, f2⟩⟩
 

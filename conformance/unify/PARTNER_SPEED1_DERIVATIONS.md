@@ -25,7 +25,17 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
 
 ## Owed before the freeze (each a derivation, then a gate)
 
-4. **The selectron's gauging on the carrier (F3).** At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
+4. **The selectron's gauging on the carrier (F3): the algebra landed, the numbers host owed.**
+   `lean/CIRISHolon/PartnerGauge.lean` (zero errors; planted sign refused): the selectron doublet's frame
+   `K[A] = (1/2)(tr_spin W[A] + h.c.)` on momentum and the mirror index; its vacuum energy `E_S[A] = Σ_k tr arccos(K[A]/2)`
+   with the normalisation fixed by the free multiplet's mode-by-mode cancellation (`vacuum_cancels`: `2 Φ - 2 Φ = 0`);
+   gauge phases pass through the spin trace (`spinTrace_phase`), so the selectrons' Ward identity and light's
+   masslessness follow from the word's. The seagull is `K`'s second-order term `(1/2)(tr_spin V2 + h.c.)`; the
+   second-order energy is `Σ_k f'(κ_k) tr K_2(k) + Σ_{k,±} f'[κ_k, κ_{k±q}] tr(K_1 K_1†)` (Daleckii and Krein),
+   `K_1(k±q ← k) = (1/2)(tr_spin OUT_± + (tr_spin BACK_±)†)`, with `V2`, `OUT`, `BACK` HAND-5's section 3.5 on HAND-8's
+   F3 mass. Owed: the numbers host, a port of the HAND-5/HAND-8 light point's vertex matrices (`holon_kernel_ref::hand5`
+   with HAND-8's F3 functions) carrying the three gates pointwise (the cancellation at `A = 0`, a pure-gauge link, light
+   massless at `q -> 0`) with their plants. Earlier wording of this item, kept for the record: At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
    (tr_spin W[A] + h.c.)` is not proportional to `1` on the mirror index; the time component enters LORENTZ2 T1''s
    pencil with the Krein norm and the charge `e^{-3 i phi}` a beat. To write: `K[A]` to second order in `A`, the
    seagull, the Ward identity (a G-W3-type gate) and light massless with the seagull in (a G-Z5-type gate).

@@ -33,3 +33,10 @@ or REFUSED (`F_min < 0.25`), as amendment 5's point bar. Beside each member: `B_
 One scheduler job for the reads.
 
 Nothing else changes.
+
+**Closed unread (2026-12-15, the research lead's word (a)).** None of these reads was made. The 36 are nodes of the beat;
+on the beat's carrier each is `+-1` and has no band to start from. The instrument's frame carrier does not see them: on
+the axis line `(0, k1, 0)` the frame is `exp(-i k1 sigma_y)` for every `k1`, so AX1 and AX2 are C1's case at other momenta;
+on `(pi/2, k1, pi/2)` it is `-i sigma_z` for every `k1`, so TET is the rest row's block (`nu_dose1_amend6_review.txt`,
+item 7). Owed as a run under campaign 118: the take on the beat's own carrier just off each node, with its own stake and
+gates.

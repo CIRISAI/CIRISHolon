@@ -94,6 +94,7 @@ import CIRISHolon.NuOrbitMember
 import CIRISHolon.CompoundKeep
 import CIRISHolon.WalkCPT
 import CIRISHolon.EndToEnd
+import CIRISHolon.EndToEndGroup
 import CIRISHolon.WriteWhere
 import CIRISHolon.PlaceMove
 import CIRISHolon.OwedPay
@@ -119,9 +120,9 @@ import CIRISHolon.PartnerSpeed
 import CIRISHolon.PartnerBeat
 import CIRISHolon.PartnerGauge
 import CIRISHolon.PartnerTime
+import CIRISHolon.PartnerYukawa
 import CIRISHolon.NuLoop
 import CIRISHolon.ThirdFamily
 import CIRISHolon.NeutrinoSeesaw
 import CIRISHolon.ProtonWall
 import CIRISHolon.GaugeGroup
-import CIRISHolon.PartnerYukawa

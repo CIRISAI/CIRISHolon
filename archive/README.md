@@ -301,3 +301,9 @@ result as written on the day.
 | `STEELMAN.md` | the steelman with the ripples' size owed as a holder | `STEELMAN.md`: the early-universe row and the paragraph under the score, the size's law at a change of the read's axis |
 | `CLAUDE.md` | the stance with the ripples' size 117's whole | `CLAUDE.md`: the maximal, "In part" |
 | `PRIOR_ART.md` | the prior art before C66 | `PRIOR_ART.md`: C66, the size as a horizon's inverse capacity |
+
+## 2026-12-14h
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the prior art before C67 | `PRIOR_ART.md`: C67, the eight corners as the lattice doublers |

@@ -1,0 +1,3 @@
+1. after one beat, places reached: 343 ; amplitude at zero displacement is zero: true ; entries (times 2^15): [[["0","0"],["0","0"]],[["0","0"],["0","0"]]]
+2. sign paths with t^4 = -(1/2)^30: 32768 of 32768 ; closed paths: 512
+3. after frame 0: places holding something: 14 ; shares by |x|,|y|,|z| in cells: (1,1,1) 0.25, (0,1,1) 0.25, (0,0,1) 0.5

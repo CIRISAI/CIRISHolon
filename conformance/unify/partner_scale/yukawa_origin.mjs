@@ -6,10 +6,11 @@
 // F_A = -1/(4 r (r^2 + a^2)), a = kappa/6 (mu = 1). I_0 = lim_U int_{|l|<U} F d^3l (the quadrupole's shells average to zero),
 // in units 1/(16 pi^2): C = (2/pi) I_0. Gate: the gauge routing gives RESIDUE2's 2/3 on the circle and 2.0530 at
 // (3, 0.4, 0.9). Forecast in the forms (78f1274e, the strip's sign): the Yukawa routing gives -2/3 + ln[kappa^2/(xi^2 + (3p)^2)].
-// usage: node yukawa_origin.mjs
+// usage: node yukawa_origin.mjs [NR] [NT]   (the radial and polar orders; refinement shows the quadrature error)
 const PI = Math.PI;
 function gl(n) { const x = [], w = []; for (let i = 1; i <= n; i++) { let z = Math.cos(PI * (i - 0.25) / (n + 0.5)), pp = 0; for (let it = 0; it < 100; it++) { let p1 = 1, p2 = 0; for (let j = 1; j <= n; j++) { const p3 = p2; p2 = p1; p1 = ((2 * j - 1) * z * p2 - (j - 1) * p3) / j; } pp = n * (z * p1 - p2) / (z * z - 1); const z1 = z; z = z1 - p1 / pp; if (Math.abs(z - z1) < 1e-16) break; } x.push(z); w.push(2 / ((1 - z * z) * pp * pp)); } return { x, w }; }
-const GR = gl(24), GT = gl(96), GP = gl(8);
+const NR = Number(process.argv[2] ?? 24), NT = Number(process.argv[3] ?? 96);
+const GR = gl(NR), GT = gl(NT), GP = gl(8);
 function F(l, kap, P, xi, yuk) {
   const r = Math.hypot(l[0], l[1], l[2]), a = kap / 6;
   let f = -1 / (4 * r * (r * r + a * a));
@@ -23,7 +24,7 @@ function F(l, kap, P, xi, yuk) {
   return f + (3 / P) * B;
 }
 function ball(kap, P, xi, yuk, U) {
-  const edges = [0, P / 2, P * 0.9, P, P * 1.1, 1.5 * P, 2 * P, 4 * P];
+  const edges = [0, P / 4, P / 2, P * 0.8, P * 0.9, P * 0.97, P, P * 1.03, P * 1.1, P * 1.25, 1.5 * P, 2 * P, 4 * P];
   for (let e = 8 * P; e < U; e *= 2) edges.push(e);
   edges.push(U);
   let tot = 0;

@@ -2,10 +2,10 @@
 
 Written 2026-12-14 on `lean/end-to-end`, recounted on `lean/end-to-end-2` with the seven files landed that day chained in
 (`GaugeCarryPaid`, `NuMember`, `FirstFillRate`, `RipplesEpoch`, `HandEpoch`, `LightFamilies`, `PartnerScale`):
-`lean/CIRISHolon/EndToEnd.lean`, 105 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
+`lean/CIRISHolon/EndToEnd.lean`, 125 theorems, and `lean/CIRISHolon/EndToEndGroup.lean` (`link_gauge_group`, importing `GaugeGroup.lean`, whose check takes about 470 s at peak 4.8 GB), zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
 and `end_to_end` depend on `propext`, `Classical.choice` and `Quot.sound` only. Plants, each a copy with the namespace
 renamed: `end_to_end_forced` with `9.75 < walkDeficit` turned to `9.76 <`, `end_to_end_ruled` with `fillDeficit 1 = 2/3`
-turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M`, `end_to_end` with `weakRead thirdAgainst = false` turned to `true`, `diff_hand_numbers` with the gap's `40.1` turned to `40.3`, and `end_to_end` with the difference hand's `197` turned to `199` each fail the checker, exit 1.
+turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M`, `end_to_end` with `weakRead thirdAgainst = false` turned to `true`, `diff_hand_numbers` with the gap's `40.1` turned to `40.3`, `end_to_end` with the difference hand's `197` turned to `199`, `end_to_end_forced` with the wall's `s = 2` turned to `s = 1` and with the partner's `K_b ≠ 0` turned to `K_b = 0`, `end_to_end_ruled` with the record's hand `3/16 d(1)` turned to `1/16 d(1)`, `end_to_end` with the proton operator's `1.017e-13` turned to `1.019e-13` and with the strength window `3.74e-4` turned to `1.9e-4`, and `end_to_end_forced` with the antiparticle axis `n_y = 0` turned to `n_x = 0` each fail the checker, exit 1 (thirteen plants, re-made on 2026-12-15 after the hardening); and `end_to_end_forced` with the partner's placement `e = true` turned to `e = false`, and `link_gauge_group` with `132` turned to `131`, each fail the checker, exit 1. `link_gauge_group` depends on `propext` and `Quot.sound` only.
 The earlier plants (`frame_third_of_beat` at `1/4`; `massive_iff_turns` turned) stand as recorded.
 
 witness: end_to_end_forced
@@ -25,22 +25,36 @@ witness: neutrino_owed
 witness: weak_read_not_parity
 witness: diff_hand_numbers
 witness: hand_at_last_move_diff
+witness: link_partner_carrier
+witness: wall_symmetry
+witness: link_third_family
+witness: link_seesaw
+witness: link_proton
+witness: link_nu_carrier
+witness: link_hand
+witness: antiparticle_walk
+witness: proton_suppression
+witness: window_every_share
+witness: link_walk_cpt
+witness: link_gauge_group
 
 misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof's word and no charged pair is read; "one-loop" names `ForceWholeCarry`'s running and no loop observable is staked; this ledger stakes no gate, no carrier and no read)
 
 ## The count
 
-The theorems the chain uses carry **78** named hypotheses. **31** are discharged by the chain, each from an earlier
-link or a definition. **18** are carried: **9** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at
-every scale, `force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for four hypotheses; its
-extension to a state's occupation, `fill_is_record`, ruled 2026-12-14; the soft terms held, `soft_hold`, ruled 2026-12-14,
-"Dont hold, rule and proceed, split spectrum is owed"; the write rule's holder, `holder_span`, ruled 2026-12-14), **7** by
-`Measured`, **2** by `Owed m` (`weak_light`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **25** are
-premises of theorems the chain states for every value. **4** stay with theorems the chain does not use, each with its
-campaign.
+The theorems the chain uses carry **104** named hypotheses. **36** are discharged by the chain, each from an earlier
+link or a definition. **20** are carried: **10** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at
+every scale at and above the breaking, `force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for
+five hypotheses; its extension to a state's occupation, `fill_is_record`, ruled 2026-12-14; the soft terms held,
+`soft_hold`, ruled 2026-12-14, "Dont hold, rule and proceed, split spectrum is owed"; the write rule's holder, `holder_span`,
+ruled 2026-12-14), **7** by `Measured`, **3** by `Owed m e` (`weak_light` and `m1_link`, 118; `last_write_whole`, 44 and
+117). **42** are premises of theorems the chain states for every value. **1** is decided over data a host wrote (run, not
+derived). **1** is a record (row 102). The engine's numbers enter through `EngineRead`, twelve fields, each with its record (section "Run").
+**4** stay with theorems the chain does not use, each with its campaign.
 
 Before the seven: 38 hypotheses, 14 discharged, 6 carried, 11 stated for every value, 7 unused. The seven, the read's
-three changes and the neutrino rows and the difference hand add rows 39 to 78 (17 discharged, 11 carried, 14 stated for every value) and move rows 22 to 24 off the
+three changes and the neutrino rows the difference hand, the partner on the carrier, the wall's symmetry, the three rows, the neutrino carrier and the
+hardening of 2026-12-15 add rows 39 to 102 (22 discharged, 13 carried, 29 stated for every value, 1 run, 1 record) and move rows 22 to 24 off the
 unused list (22 and 24 discharged, 23 carried by `Ruled`).
 
 The link that discharged the most is still the walk's own turns, `Drive.walk_adds` and `Drive.walk_period32` (links 7
@@ -91,6 +105,11 @@ ladder is flat (`end_to_end_ruled`).
 
 ## The ledger
 
+The labels: *discharged* (proved here from an earlier link or a definition), *carried* (a field of `Ruled`,
+`Measured` or `Owed`), *stated for every value* (a premise the chain quantifies over), *run* (decided over data a host
+wrote), *record: a derivation on the record outside Lean* (a statement the chain carries from a conformance record,
+named with its regime), *unused* (with a theorem the chain does not cite).
+
 | # | file, theorem | hypothesis | what it says | status |
 |---|---|---|---|---|
 | 1 | `DriveProgram`, `driven_frame_scaled_mode` | `h : AddsAngles turn` | the turns add their angles | discharged in `link_drive` by `Drive.walk_adds` (the walk's own turns) |
@@ -133,9 +152,9 @@ ladder is flat (`end_to_end_ruled`).
 | 37 | `OwedPay`, `ripples_angle` | `hR : Commutes R` | the read commutes with the copies' turn | discharged in `link_place_move` (link 9c) at the record's read `Locks.rate Γ l` by `OwedPay.rate_commutes` |
 | 38 | `OwedPay`, `ripples_angle` | `hv`, `hv0`, `hrank` | the axis spans the read's range and is not zero | stated for every such axis in `link_place_move` (link 9c) |
 | 39 | `GaugeCarryPaid`, `carry_paid` | `hle : M* <= cell` | the meeting scale lies below the cell | discharged in `meeting_window` by `GaugeCarryPaid.meeting_scale` and the cell from one word (`cellA_bounds`, link 5) |
-| 40 | `GaugeCarryPaid`, `carry_paid` | `hol` | the act written whole at every scale | carried as `Ruled.force_whole_every_scale` (holonomics at every scale, ruled 2026-12-13) |
+| 40 | `GaugeCarryPaid`, `carry_paid`, as `carry_paid_above` | `hol` at `M* <= mu` | the act written whole at and above the breaking | carried as `Ruled.force_whole_every_scale` (holonomics at every scale at and above the breaking, ruled 2026-12-13) |
 | 41 | `ForceWhole`, `light_whole` at every scale above `v` | `hone` | light's act takes one whole | carried as `Ruled.light_whole_every_scale` (holonomics at every scale) in `light_above` |
-| 42 | `GaugeCarryPaid`, `meeting_scale`, in `meeting_window` | the values | `v_u = 174.10` GeV, `m1 = 2.2404` meV, `E_Pl = 1.22089e19` GeV | carried as `Measured.vu_value`, `m1_value`, `planck_value` |
+| 42 | `GaugeCarryPaid`, `meeting_scale`, in `meeting_window` | the values | `v_u = 174.10` GeV, `rho_Lambda^(1/4) = 2.2404` meV, `E_Pl = 1.22089e19` GeV | carried as `Measured.vu_value`, `rhoQ_value`, `planck_value` |
 | 43 | `GaugeCarryPaid`, `three_sixteens_off` | `hL : 6.70 < L` | the e-folds from the cell to `M*` | stated at `L = 6.71`; the clause the chain uses, `|25.2511 - 8 pi| < 0.12`, holds for every `L` |
 | 44 | `NuMember`, `lightest_needs_unit` | `hlo`, `hhi`, `h` | a component in `[-1, 1]` with the lightest mass | stated for every component in `link_nu_member` |
 | 45 | `NuMember`, `rule_line_middle` | `ht : t ≠ 0`, `hU` | the read moves; it is its own CPT image (step 4's hypothesis on the read) | stated for every axis, frame and read in `link_nu_member` and `end_to_end_forced` |
@@ -143,7 +162,7 @@ ladder is flat (`end_to_end_ruled`).
 | 47 | `Locks.ruleMass` on `NuOrbits.Row`, the neutrino rows | the rows are the neutrinos, read by the weak force off the corners; `thirdAgainst` (`12 - 6 sqrt 3`) is not a light weak-read state | which rows the end theorem's three masses are | carried as `Owed.weakRead` and `Owed.weak_light` (118), rebound 2026-12-14 after NU-DOSE-1's premise was withdrawn (NU-DOSE-1's per-frame take at `h = 2/512` is not the rule's mass and is a premise of nothing); `neutrino_owed` |
 | 48 | `FirstFillRate`, `walkDeficit` | the deficit profile `1, 2/3, 1/3` (a definition) | the write's deficit on tier one's three frames | discharged in `link_first_fill` by `write_rule` (link 2): the profile is `1 - written k t`, `t = 0, 1, 2`, at every carrier that turns, so at every massive one |
 | 49 | `FirstFillRate`, its premise (a) | the occupation is a record | the heaviest state's occupation is the record its write leaves | carried as `Ruled.fill_is_record` (holonomics extended to a state's occupation, ruled 2026-12-14); `fill_ruled` |
-| 50 | `FirstFillRate`, `expansion_per_frame` | `ha : 0 < a`; `hh`, `hn`, `hM` | the cell's width; positive count, frame, mass | `ha` discharged at the cell (`cellA_bounds`) in `expansion_at_cell`; the rest stated for every value |
+| 50 | `FirstFillRate`, `expansion_per_frame` | `ha : 0 < a` | the cell's width | discharged at the cell (`cellA_bounds`) in `expansion_at_cell` |
 | 51 | `RipplesEpoch`, `move_kills` | `hc : n . n' = 0` | the move is orthogonal | discharged in `link_ripples_epoch` by `PlaceMove.real_class_axes` (link 9c) at colour's axis and class one's real axis |
 | 52 | `RipplesEpoch`, `kept_is_last_c` | `hc : c = 0` | the move's share is zero | discharged likewise: `c = (colour . classOneReal)^2 = 0` |
 | 53 | `RipplesEpoch`, `epoch_window` | `ha : a^2 = 16 ln 2 / 9` | the cell's square | discharged by `cell_from_one_word` (`cellA_sq`) |
@@ -152,11 +171,11 @@ ladder is flat (`end_to_end_ruled`).
 | 56 | `RipplesEpoch`, `epoch_window` | `ht`, `hA` | the frame is positive; its write has the measured size | carried as `Measured.epoch_pos`, `epoch_size`, `amplitude_value` (`2.099e-9`) |
 | 57 | `RipplesEpoch`, `steady_never_whole` | `hg : 0 < g` | the gap is positive | stated for every gap; HandEpoch's gap is `128.00` to `128.01` |
 | 58 | `RipplesEpoch`, `hand_at_epoch_number` | `ht : 21330 < t` | the frame | discharged by `epoch_window` (`link_ripples_epoch`) in `hand_at_last_move` |
-| 59 | `RipplesEpoch`, `hand_at_epoch_number` | `heps`, `hwhole` | the hand is positive; the last write is whole | carried as `Owed.epochHand_pos`, `Owed.last_write_whole` (44, 117) |
+| 59 | `RipplesEpoch`, `hand_at_epoch_number` | `hwhole` | the last write is whole | carried as `Owed.last_write_whole`, stated on HAND-6's difference `dLin` at `Owed.strength` with light's share `Owed.share` between `4 pi / 127.95` and `3/16` (44, 117) |
 | 60 | `HandEpoch`, `hand_is_light_share` | `hg` | the force's whole | discharged in `link_hand_epoch` by `Whole.isospin_sq` at `g2 = 1/2` |
 | 61 | `HandEpoch`, `hand_is_light_share` | `he` | light's whole | carried by `Ruled.light_whole_every_scale` at every scale above the breaking |
-| 62 | `HandEpoch`, `hand_steady` | `he : e2 = 3/16 on I` | light's coupling on the span | discharged on `[v, ∞)` by `light_above` (link 11a) |
-| 63 | `HandEpoch`, `hand_steady` | `hX` | the price the same on the span | discharged by its definition: `X_0` has no frame in it |
+| 62 | `HandEpoch`, `hand_steady` | `he : e2 = 3/16 on I` | light's coupling on the span | carried by `Ruled.light_whole_every_scale` through `light_above` (as row 61) |
+| 63 | `HandEpoch`, `hand_steady` | `hX` | the price the same on the span | stated at one value: the walk's strength `1` at every scale, HAND-5's price at `lambda = 1`; what holds the strength is owed (44, with HAND-8) |
 | 64 | `HandEpoch`, `fails_at_join_epoch` | `ht : 21330 < t` | the frame | discharged by `epoch_window` in `hand_at_last_move` |
 | 65 | `HandEpoch`, `fails_below_meeting` | `ht` | the frame | discharged likewise |
 | 66 | `HandEpoch`, `fails_below_meeting` | `he : 4 pi / 127.95 <= e2` | light's coupling above its measured floor | stated for every `e2` above the floor; the floor carried as `Measured.alphaInvMZ_value` |
@@ -172,10 +191,54 @@ ladder is flat (`end_to_end_ruled`).
 | 76 | `NuWords`, `rows_off_corners` | `hs : s = 1 ∨ s = -1` | the row's sign | stated for every sign in `link_nu_rows` |
 | 77 | `NuWeak`, `rows_parity` | `hs` | the row's sign | stated for every sign in `link_nu_rows` |
 | 78 | `EndToEnd`, `diff_hand_window` | `hs : 0 < sh` | the coupling share | stated for every share; the chain reads it at `1` and at light's `3/16` |
+| 79 | `PartnerTraceWord`, `partner_frame_cos` | `c = cos (K_b / 2)`, `s = sin (K_b / 2)` | the read's mix at the carrier's mass | discharged in `link_partner_carrier` at `K_b = CompoundKeep.Kb lam k` (link 6) |
+| 80 | `CompoundKeep` in `link_partner_carrier`, `link_nu_carrier` | `hl0`, `hl1` | the strength in `(0, 1]` | stated for every such strength |
+| 81 | `PartnerLoop`, `partner_loop_zero` | `h : exp (i theta) ≠ 1` | the pair's phase off `2 pi Z` | stated for every phase |
+| 82 | `PartnerSpeed`, `slope_positive` | `h`, `hc`, `hw` | the phase off `2 pi Z`; `cos theta ≠ 1`; a positive weight | stated for every phase and weight |
+| 83 | `PartnerTime`, `pencil_zero` | `hs : s = 1 ∨ s = -1` | the branch | stated for both |
+| 84 | `PartnerGauge`, `vacuum_cancels` | `h0`, `hπ` | the beat's phase in `[0, pi]` | stated for every such phase |
+| 85 | `PartnerBeat`, `photino_Z_unique` | `hc`, `hs`, `h` | the half-angle's cosine and sine not zero; the photon's weight | stated for every phase |
+| 86 | `PartnerBreak`, `boundary_unbroken` | `hA`, `hσ`, `hM` | the boundary `A = -M`, `σ = M^2`; `M = 0` while `Z_4^R` holds | stated for every boundary in `wall_symmetry`; `hA`, `hσ` are `link_partner_scale`'s (ruled) |
+| 87 | `ProtonWall`, `z4r_terms` | `q = 1 ∨ q = 3` | the 16's R-charge | stated for both; `z4r_unique` gives `2 q = 2 mod 4` |
+| 88 | `ThirdFamily`, `family_coupling` | `hc : 0 ≤ c`, `hw : 3 c^2 = 1` | the copies' whole | discharged in `link_third_family` at the colour axis's component by `colour_third_from_turn` (link 3) |
+| 89 | `ThirdFamily`, `one_coupling` | `h : PatiSalamInvariant T` | the wall's Pati-Salam leaves the tensor alone | stated for every such tensor |
+| 90 | `NeutrinoSeesaw`, `neutrinos_massive` | `h`, `hy`, `mm`, `hM` | Pati-Salam; the tau's coupling at the family's; the weak scale; `M >= 0` | `hy`'s value `1 / sqrt 3` discharged by `link_third_family`; the tau's coupling at the colour axis's component, and the rest, stated for every value in `link_seesaw` |
+| 91 | `StraightLine`, `step3_thirds` and `CompoundKeep`, at the rule's rows | `Phi k ≠ 0` | the row turns | discharged in `link_nu_carrier` by `NuStep9.fast_turn`, `third_turn` |
+| 92 | `NuLoop`, `node_sum_by_sector`, `corner_hand_vs_parity` | the 36 nodes' handedness | a list written by `nu_loop/nodes.mjs` | run, not derived: decided over the host's list |
+| 93 | `Owed`, `m1_link` | `m1 = rho_Lambda^(1/4)` | the lightest neutrino is the dark-energy scale | carried as `Owed.m1_link` (118; `NU_MEMBER_NOTE.md` lines 71 to 74); it enters the neutrino masses and `M* = v_u^2 / m1` |
+| 94 | `RipplesEpoch`, `hand_at_epoch_number` | `heps : 0 < eps` | the hand is positive | discharged by `epochHand_pos`: with no difference the gap would be zero, against the measured epoch |
+| 95 | `FirstFillRate`, `expansion_per_frame` | `hh`, `hn`, `hM` | positive count, frame, mass | stated for every value in `expansion_at_cell` |
+| 96 | `EndToEnd`, `antiparticle_walk` | `hn`, `hny : n 1 = 0` | a unit read axis in the real plane | stated for every such axis |
+| 97 | `Locks`, `antiparticle_frame` | `hF` | the travel's generator CPT-invariant | discharged at every wave number by the walk's own CPT map, `W K(X(-k)) W†` with `W = (i sigma_y) ⊗ sigma_z` (`WalkCPT.cpt_travel`, `link_walk_cpt`); on the plane `k_2 = 0` also by conjugation alone (`antiparticle_walk`) |
+| 98 | `Locks`, `antiparticle_frame` | `hU` | the read's generator CPT-invariant | discharged for every read axis and width, colour's included, by the same map (`WalkCPT.cpt_read`); conjugation alone keeps only the axes with `n_y = 0` (`antiparticle_missing`) |
+| 99 | `EndToEnd`, `window_every_share` | `h1`, `h2`, `hh` | the share between the floor and `3/16`; the hand under `1.21e-5` | stated for every share and strength |
+| 100 | `PartnerYukawa`, `carry_to_beat` | `hom`, `hd` | the frequency and the denominator not zero | stated for every value in `link_partner_carrier` |
+| 101 | `PartnerYukawa`, `carry_to_beat`'s `3` | a beat is three frames | the single frame summed over the beat | discharged by link 2 (`beat_three_is_ladder_three`, `ladder_ratio`): `beat.length / (frame 0).length = 3`, and its cube `27` |
+| 102 | `PartnerYukawa`, `forced`'s target `27` | LORENTZ2's single-frame equality | the count the single frame's continuum limit requires, the same as Route R's gauge loop | record: LORENTZ2's equality in its gauge and regime (`PARTNER_YUKAWA_FORMS.md`, `PARTNER_SPEED1_DERIVATIONS.md` item 6), a derivation on the record outside Lean, carried |
+| 103 | `WalkCPT`, `spin_only_obstruction` | `hs`, `hdet` | a sign matrix of determinant one | stated for every such matrix: no product of the point inversion, the half-turns and conjugation on the spin alone keeps the colour read |
+| 104 | `WalkCPT`, `cpt_read` | `hn` | a unit read axis | stated for every unit axis |
 
-Discharged (31): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 62 to 65, 70, 71. Carried (18): rows 11,
-12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66, 68. Stated for every value (25): rows 13, 17 to 21, 31, 34 to
-36, 38, 43 to 46, 57, 67, 69, 72 to 78. With theorems the chain does not use (4): rows 25, 27, 28, 33.
+Discharged (36): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 64, 65, 70, 71, 79, 88, 91, 94, 97, 98,
+101.
+Carried (20): rows 11, 12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 62, 66, 68, 93. Stated for every value (42):
+rows 13, 17 to 21, 31, 34 to 36, 38, 43 to 46, 57, 63, 67, 69, 72 to 78, 80 to 87, 89, 90, 95, 96, 99, 100, 103, 104. Run (1):
+row 92. Record (1): row 102.
+With theorems the chain does not use (4): rows 25, 27, 28, 33.
+
+## Run: the engine reads the chain carries (`EngineRead`)
+
+| # | field | value | record | regime |
+|---|---|---|---|---|
+| R1 | `x0` | `0.0213699295377` | HAND-5, `HAND5_AMEND3.md` | the electron's axis mean, first-order carrier, `lambda = 1` |
+| R2 to R7 | `dGamma90`, `dF90`, `dGamma95`, `dF95`, `dGamma1`, `dF1` | `6.614754691e-3`, `0.021923451550`, `2.282753457e-2`, `0.021659187058`, `3.414723001e-2`, `0.0213699295377` | HAND-6, `HAND6_RESULTS.md` lines 1 to 10, 82 to 85 | light's and the electron's prices, first-order carrier |
+| R8 | `nu` | `0.5129` | PLACE-MOVE-1, `PLACE_MOVE1_RESULTS.md` | BREAK-RANK-ONE-3's carrier, `h = 2/512` |
+| R9 | `hH0` | `25.1067` | H0, `FIRST_HEAT3_STAKE.md` | `h = 1.66 sqrt(g*)`, `g* = 228.75` |
+| R10 | `ctTurn` | `1.88e-4` | `LIGHT_FAMILIES_NOTE.md` | box of 21, strength `1/2` |
+| R11 | `partnerScale` | `796.62` GeV | HALF-1, `PARTNER_SCALE_NOTE.md` line 93 | `8 pi` at `M*`, `alpha_em` measured, one common partner scale |
+| R12 | `wallScale` | `7.83e15` GeV | TRIPLET-C1, `TRIPLET_C1_RESULTS.md` line 9 | the median survivor, two-loop solve |
+
+Intermediate links state these at their recorded values with the record in the docstring; the end theorems take
+`(e : EngineRead)` and state their clauses on its fields.
 
 Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
 every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
@@ -210,7 +273,7 @@ holonomics at every scale, `8 pi` with no running from any breaking scale up to 
 the hand `(3/16) X_0` at every scale above the breaking; and, from its extension to a state's occupation, the fill's
 deficit `1, 2/3, 1/3` with weight `FirstFillRate.walkDeficit`.
 
-`end_to_end (r : Ruled) (m : Measured) (o : Owed m)` adds: a kept state walking one cell a frame (the electron's is
+`end_to_end (r : Ruled) (m : Measured) (e : EngineRead) (o : Owed m e)` adds: a kept state walking one cell a frame (the electron's is
 44's); the neutrino masses `m1`, `4 m1`, `(12 + 6 sqrt 3) m1` and the gap ratio `33.36` to `33.362`; the ripples' tilt
 `0.9679` to `0.9681`; `M*` in `(1.3528e16, 1.3530e16)` GeV below the cell, `8 pi` on `[M*, cell]` and the one-loop
 coefficient zero; light's `3/16` and `16/3` at `M*`; the last move at `21330 < t < 21480` frames and its whole frame
@@ -233,8 +296,8 @@ cosine; `4 m1 = 8.9616` meV and the sum `61.36` to `61.38` meV.
 - Link 5 meets `RipplesWrite.lean`: `tierBeat` is its `beatEnd` (`tierBeat_is_beatEnd`), the write rule's three thirds
   are step 3's increments (`write_thirds_are_step_three`), and the bit is whole at frame `9` with the shift
   `1 / (1152 pi)` from the cell (`frame_nine_and_shift`).
-- Rows with no theorem in Lean: the gauge group (GROUP-1's search, 4 of 132), top and bottom from the tau, that
-  neutrinos have mass (the seesaw), and the proton's stability (the wall).
+- Rows with no theorem in Lean: none. The gauge group is `GaugeGroup.gauge_group_four_of_132`, linked in
+  `EndToEndGroup.link_gauge_group` (not imported by `EndToEnd.lean`, for its check's length).
 
 ## What the consolidation adds
 
@@ -291,8 +354,10 @@ The research lead's question: with the math tied end to end, what else is forced
 8. **The partners' soft terms (ruled 2026-12-14).** With `Ruled.soft_hold` the trilinear holds exactly at `A = -M`, a
    leg's scalar mass exactly on `sigma = M^2`, the gaugino mass with `b = 0`; the sum rule fixes the sum only, so the
    split spectrum is owed (`link_partner_scale`). The one-loop numbers on the record are no hit (`alpha_s` `4.08 %` high,
-   the Higgs at `116.78` GeV, the coloured partners under the collider cut); SPLIT-SPECTRUM-1 is being read, and no
-   number of it is in the chain. *Derived* from the ruling.
+   the Higgs at `116.78` GeV, the coloured partners under the collider cut). SPLIT-SPECTRUM-1 is read
+   (`SPLIT1_SPECTRUM_RESULTS.md`): ROOT-IN (`M = 690.50` GeV), W-MET (`sin^2 theta_W = 0.23194`, `+0.31 %`), S-MISS
+   (`alpha_s = 0.12178`, `+3.29 %`), H-BELOW (`110.51` GeV), C-FAIL (gluino, first and second family squarks, lightest
+   stop), each as forecast; no number of it is in the chain. *Derived* from the ruling.
 9. **The read's three changes (viii).** As Lean objects: the width's change is a read schedule that is not `Steady`;
    the axis's change is `Read.read n e` to `Read.read n' e` with `(n . n')^2 < 1`; the place's move is the axis's change
    between class vectors, `c = 0`. Proved (`three_changes`): the place's move is an axis's change; every axis's change is
@@ -313,7 +378,7 @@ The research lead's question: with the math tied end to end, what else is forced
    them.
    (M3) The operator form `D` of the width's change at the join. With M1 and M2 the measured excess fixes one scalar
    `delta`; the mixing's three angles and phase follow from it only when the walk fixes `D`.
-10. **The neutrino link (118), rebound.** It stands on `Locks.ruleMass`, `Locks.gapRatio` and `Measured.m1`
+10. **The neutrino link (118), rebound.** It stands on `Locks.ruleMass`, `Locks.gapRatio`, `Measured.rhoQ` and the owed link `Owed.m1_link`
     (`neutrino_gaps`, `link_nu_member`, `link_nu_rows`), and on `Owed.weak_light` for which rows are the three masses.
     It hangs off no other link and no other link uses it: the neutrino files (`NuOrbits`, `NuOrbitMember`, `NuMember`,
     `NuPass`, `NuOrder`, `NuCount`, `NuWords`, `NuWeak`) import only `Locks`, `TravelCPT`, `Forced`, `StraightLine` and each
@@ -367,7 +432,67 @@ The research lead's question: with the math tied end to end, what else is forced
     reaches `1`, and the light families need a turn that is not the hand. If it finds no price in `(0, 1]`: campaign 44
     stays owed on the compounded carrier, the hand at the walk's strength is `d_c(1)`, and the ripples' ask is met only at
     a frame where the hand's coupling share falls by `d_c(1) / 1.21e-5`.
-12. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
+13. **The wall's symmetry (`wall_symmetry`).** The proton and the partners answer to one symmetry. `Z_4^R` is the one
+    R symmetry the record's conditions allow (`ProtonWall.z4r_unique`); with the 16 at charge `1` or `3` and the 10 at
+    `0` it forbids the proton operator `16^4`, the Higgsino mass `10 10` and the dimension-four breakers `16 10`,
+    `16 16 16` (which holds `u^c d^c d^c`) and `16 10 10` (`z4r_terms`). The partners' soft terms, the gaugino mass and
+    the trilinear, carry R-charge `2`, and on the ruled boundary they all vanish while `Z_4^R` holds
+    (`PartnerBreak.boundary_unbroken`). A breaking of R-charge `s` lifts them exactly when `s ≠ 0`. **The constraint,
+    proved:** of the breakings that lift the soft terms, exactly those of charge `2` keep every dimension-four breaker
+    forbidden; a charge-`2` breaking opens `16^4` and `10 10` at one power of itself, so the dimension-five proton
+    operator and the triplet's `H H` block (the premise of `triplet_propagator_zero`) come at the breaking's size; a
+    breaking of odd charge opens every dimension-four breaker. So the owed breaking of `Z_4^R` that splits the partners
+    carries R-charge `2` (it leaves matter parity, `Z_2`, unbroken), and the proton's dimension-five rate is then set by
+    its size. The statement the record does not give: the size of that breaking (`wall_twist` reads `1.017e-13` of a turn
+    at the wall for the partner scale `alpha_em` fixes). The convergent finding is Lee, Raby, Ratz, Ross, Schieren,
+    Schmidt-Hoberg and Vaudrevange (2011), arXiv:1009.0905, credited in `ProtonWall.lean`: `Z_4^R` broken by the
+    superpotential's value to matter parity, the dimension-five operator then suppressed by that breaking.
+14. **The partner on the carrier (`link_partner_carrier`).** A partner is the spin trace of its word's frame. With the
+    read's mix at link 6's carrier mass `K_b`, its frame is `2 cos omega cos K_b`, the word's beat, at every strength in
+    `(0, 1]` and every mode: it is massive exactly where the word is, and light's partner is massless. Its one-loop pole
+    shift at the origin is zero; the pair's slope there is `w / (1 - cos theta) > 0`, one sign, so the partners add to
+    the slope and the speed is a read (PARTNER-SPEED-1); with its time links a uniform potential moves its phases to
+    `V +- omega` and leaves its vacuum, so it is a charge. The beat photino's weight is `cos (x / 2)`.
+15. **The three rows as links.** `link_third_family`: one coupling under Pati-Salam; the family's `1 / sqrt 3` is the
+    colour axis's component, `family_coupling`'s whole discharged by the keystone's third; its square over the force's
+    `1/2` at `M*` is the whole's `2/3`. `link_seesaw`: the charge-free word is the sixteen's one (link 7); with the tau's
+    coupling at the colour component, the neutrinos are massive. `link_proton`: `proton_tree_level`. `link_nu_carrier`:
+    every row of the neutrino rule turns, so is a massive carrier writing in thirds (links 2 and 6); the looping's sign
+    does not give the table (derived); the nodes' handedness by sector is run.
+16. **The hand's name.** No theorem names `(3/16) X_0` as the hand. It is `x0LightShare`, light's share of the electron's
+    whole deficit, in `link_x0_share`, `hand_two_rows` and `hand_at_last_move`; the record's hand, `(3/16) d`, is
+    `link_hand`, and `end_to_end_ruled` states it at every scale above the breaking.
+17. **The hardening of 2026-12-15** (the review `harden_2026_12_14/REVIEW.md`, the response beside it). `Measured.m1`
+    split into the measured `rhoQ = rho_Lambda^(1/4)` and the owed `Owed.m1_link` (118), which the meeting scale and the
+    neutrino masses now take. `Owed`'s hand stated on HAND-6's `dLin`: the field is met by any strength within `3.74e-4` of
+    `lambda*` (`1.96e-4` at light's `3/16`, `window_every_share`), and names no process that holds the strength there.
+    `EngineRead` carries the twelve engine numbers. Holonomics at every scale is stated at and above the breaking, with the
+    carry restated (`carry_paid_above`). Antiparticles: `antiparticle_frame`'s two hypotheses are discharged for the walk's
+    travel on the plane `k_2 = 0` and every read axis with `n_y = 0` (`antiparticle_walk`); the statement missing off the
+    plane is the lattice operator with conjugation and the half-turn about the middle axis as a group homomorphism, and the
+    copies' read on colour's axis is not kept by conjugation alone (`antiparticle_missing`). The proton: a charge-2 breaking
+    at the partner scale over the wall's scale gives the dimension-five operator `1.017e-13` of its unsuppressed value and
+    the rate `1.035e-26` (`proton_suppression`); TRIPLET-1's four-dimensional `6.6e26` yr over that factor is past
+    `6e52` yr, a product across two regimes; the read owed is the dimension-five rate at the breaking (87, 88, 136).
+18. **The gauge group and the partner's coupling, linked.** `EndToEndGroup.link_gauge_group`: of the 132 candidates
+    (every irreducible representation of dimension 2 to 32 of the thirty compact simple Lie algebras of rank at most 8),
+    52 are complex and exactly four are consistent, SO(10)'s 16 and 16bar and E6's 27 and 27bar, each holding a
+    generation; SO(10)'s 16 is one of them, and link 7's allowed words are sixteen (`GaugeGroup.lean`, kernel decision,
+    `propext` and `Quot.sound` only). Every fair-table row now has a theorem in Lean. `link_partner_carrier` gains the
+    partner's coupling on the beat (`PartnerYukawa`): a beat is three frames (link 2), the single frame's loop carried to
+    the beat takes `27 = 3^3`, and of the four placements exactly one, the step in each frame with the selectron counted in
+    frames, gives it; that `27` is what the single frame requires is LORENTZ2's equality, carried from the record (row 102).
+19. **The walk's own CPT (`link_walk_cpt`, `WalkCPT.lean`).** On the spin alone no candidate works: the cell's point
+    inversion leaves the spin alone, and a product of the half-turns about the three axes with or without conjugation that
+    keeps every frame turns the frame's axes into themselves in order, a sign matrix of determinant one; the colour read
+    asks one of determinant minus one (`spin_only_obstruction`). The step is written with a bath (step 4), and the map on
+    the whole step works: `Theta X (k) = W K(X(-k)) W†`, `W = (i sigma_y) ⊗ sigma_z`, time reversal on the spin, the wave
+    number reversed, and the bath's phase flip. It is a group homomorphism; it keeps every frame at every wave number
+    (`cpt_travel`) and the read on every axis at every width (`cpt_read`); so `antiparticle_frame` holds for the walk at
+    every wave number with the read on colour's axis (`antiparticle_frame_walk`), the row's `hF` and `hU` discharged
+    (rows 97, 98, 103, 104). The same map with the unitary inversion in place of time reversal (`W = 1 ⊗ sigma_z`, `X(-k)`) keeps both
+    as well, by hand; the antiunitary one is the one proved.
+20. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
     `Ruled`. `Owed` gains two fields bound to Lean objects (`NuOrbits.Row`, the measured epoch); the electron's term
     stays without an object. PartnerScale moves from conditional to ruled (row 68).
 

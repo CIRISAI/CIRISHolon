@@ -338,3 +338,26 @@ result as written on the day.
 | `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the straight line, steps 5, 6, 10 and 11, and the maximal |
 | `PRIOR_ART.md` | the prior art before C72 onward | `PRIOR_ART.md`: the rows of the hand, the ripples' epoch, the light families, the partners, the join's rate, the fill's run and the neutrino rows |
 | `GANTT3.md` | where the programme stood before that landing | `GANTT3.md`, rewritten whole |
+
+## 2026-12-15a
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the third landing of 2026-12-14's work and the hardening review's fixes | `STEELMAN.md`: the fair table's cells with their regimes, the proton cell and question 3 with the wall's symmetry, questions 4, 5, 9 and 10, "The partners", the owed edges and the chain's ledger |
+| `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "Derived", "In part", "Worked by hand" and "Owed" |
+| `PRIOR_ART.md` | the prior art before C95 | `PRIOR_ART.md`: C95 to C97, the step's face as the horizon's area quantum at `k = 16` beside `k = 2` and `k = 3`; C98, the gauge group in Lean |
+| `GANTT3.md` | where the programme stood on 2026-12-14 | `GANTT3.md`, rewritten whole |
+
+## 2026-12-15b
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the prior art before C99 | `PRIOR_ART.md`: C99 to C109, the cube walk, the second light scale, the mixing, the supercharge, the matching, the finite boundary's scale and the weak read |
+| `GANTT3.md` | where the programme stood after the third landing | `GANTT3.md`, rewritten whole |
+
+## 2026-12-15c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the fourth landing's text | `STEELMAN.md`: the antiparticle, gauge-group, gauge-couplings, other-masses, neutrino, one-top-speed and early-universe cells, the tower's floors 1 and 2, "The partners" and the chain's counts in "The owed edges" |
+| `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "Derived" and "In part" |

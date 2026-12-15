@@ -1,0 +1,4 @@
+grace-sched: 082248-bb03ac queued: holon:c118 nu-dose1 a5 time5, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 082248-bb03ac running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs time5 /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+  time h 3.906250000e-3 lambda 0.0077973: Delta_3 -8.442279041e-11 [bdd734b9ca300000] bar 5.8028e-14 F_min 0.942502 WITH; Delta_1 4.186681102e-5 bar 5.7994e-14 F_min1 0.943063
+grace-sched: 082248-bb03ac done: rc 0, 2 s, need 0.01 GB (memory.peak 0.01, estimate 2)

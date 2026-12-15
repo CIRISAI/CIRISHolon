@@ -1,0 +1,11 @@
+NU-DOSE-1 amendment 6: adversarial review (one fresh reviewer, 2026-12-15), on the text committed at a580cdef. Not frozen.
+Table checked right: the six momenta are nodes (NODES.md finding 3); k1 = 2 pi m / L; periods 6, 3, 4; v1 = +-1, +-1, 0; bands nondegenerate.
+1 BLOCKER against members at m = L - m_with land on the +2 pi plane wave of the 4 pi half-cell block; the stake's convention is 2L - m_with (22, 20, 28).
+2 BLOCKER the seven gates touch only the stake's members at L = 16; nothing gates the frame block at L = 12 nor the new members' CPT, return, zero, range.
+3 BLOCKER the host hard-codes L = 16, N = 64; the amendment names no stage, hash or instrument change.
+4 MINOR  golden: no block with base k1 = 0 holds even one golden member (theta / pi irrational).
+5 MAJOR  same h at L = 12 is a different regime (f = 1/24, laps every 12 frames); state L and f; add a first-orbit control at L = 12.
+6 MINOR  B^P = 1 within 64 eps; amendment 2's bar d (ulp + 40 eps) is about 240 eps at P = 6.
+7 MAJOR  on the frame carrier these momenta are not special: on (0, k1, 0) the frame is exp(-i k1 sigma_y) for every k1, so AX1, AX2 are C1's comoving case at other momenta; on (pi/2, k1, pi/2) the frame is -i sigma_z for every k1, so TET is the rest row's block with identical B_m and a flat band. The 36 are the beat's nodes, not the frame's (the frame's are {0, pi}^3).
+8 MINOR  TET's with/against name only the sign of k1; call them +k1, -k1.
+No take computed at the lines' momenta.

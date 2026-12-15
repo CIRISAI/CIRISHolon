@@ -1,0 +1,78 @@
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+  L 12: 64 frames byte-equal (F(64) 9.898102598789e-1); plant differs
+  L 16: 64 frames byte-equal (F(64) 9.923203648655e-1); plant differs
+G-REPLAY GREEN; plant CONVICTED
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+  first_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  first_against: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  third_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 1.414e+0
+  third_against: |B(-k1) - B(k1)^T| = 1.110e-16 (bar 1.776e-14); without the transpose 1.414e+0
+  rest: |B(-k1) - B(k1)^T| = 3.925e-17 (bar 1.776e-14); without the transpose 3.925e-17
+G-CPT GREEN; plant CONVICTED
+  first_with: k (0.000000, 0.392699, 0.000000) returns at 16: true (deviation 7.772e-16, bar 1.430e-13); earlier at []; v1 1.000000000000 (table 1.000000000000); cos omega 0.923879532511
+  first_against: k (0.000000, 12.173672, 0.000000) returns at 16: true (deviation 1.527e-14, bar 1.705e-13); earlier at []; v1 -1.000000000000 (table -1.000000000000); cos omega 0.923879532511
+  third_with: k (0.785398, 0.785398, 0.000000) returns at 6: true (deviation 4.441e-16, bar 5.396e-14); earlier at []; v1 0.577350269190 (table 0.577350269190); cos omega 0.500000000000
+  third_against: k (0.785398, 11.780972, 0.000000) returns at 6: true (deviation 3.830e-15, bar 6.395e-14); earlier at []; v1 -0.577350269190 (table -0.577350269190); cos omega 0.500000000000
+  rest: k (1.570796, 0.392699, 1.570796) returns at 4: true (deviation 8.882e-16, bar 3.575e-14); earlier at []; v1 0.000000000000 (table 0.000000000000); cos omega 0.000000000000
+  plant (third with at m = 3): returns at 6: false
+G-MODE GREEN; plant CONVICTED
+  first_with: max |F - 1| at h = 0: 9.992e-16 (bar 7.276e-12)
+  first_against: max |F - 1| at h = 0: 9.959e-14 (bar 7.276e-12)
+  third_with: max |F - 1| at h = 0: 7.949e-14 (bar 7.276e-12)
+  third_against: max |F - 1| at h = 0: 7.039e-14 (bar 7.276e-12)
+  rest: max |F - 1| at h = 0: 2.274e-13 (bar 7.276e-12)
+  plant (h = 2/512): max |F - 1| 5.749e-2
+G-ZERO GREEN; plant CONVICTED
+  first_with: F(512) at h = 2/512: 0.960950101
+  first_against: F(512) at h = 2/512: 0.943062532
+  third_with: F(512) at h = 2/512: 0.942505148
+  third_against: F(512) at h = 2/512: 0.942502005
+  rest: F(512) at h = 2/512: 0.941301193
+  plant (start scaled by 2^(-1/2)): F(512) 0.235626287
+G-RANGE GREEN; plant CONVICTED
+replay: Delta_3 at h -8.442279e-11 (results -8.442279e-11), at h/2 1.770637e-11 (results 1.770637e-11): EQUAL
+  rung 0 h 3.906250000e-3 lambda 0.0077973: Delta_3 -8.442279041e-11 [bdd734b9ca300000] bar 5.8028e-14 F_min 0.942502 WITH; Delta_1 4.186681102e-5 bar 5.7994e-14 F_min1 0.943063
+  rung 1 h 7.812500000e-3 lambda 0.0155641: Delta_3 -1.715855267e-9 [be1d7a6948ea0000] bar 6.1224e-14 F_min 0.893306 WITH; Delta_1 1.269802588e-4 bar 6.1131e-14 F_min1 0.894674
+  rung 2 h 1.562500000e-2 lambda 0.0310071: Delta_3 -1.925278088e-8 [be54ac2a03240000] bar 6.7133e-14 F_min 0.814677 WITH; Delta_1 3.122186707e-4 bar 6.6941e-14 F_min1 0.817012
+  rung 3 h 3.125000000e-2 lambda 0.0615335: Delta_3 -1.776375342e-7 [be87d79446507000] bar 7.6828e-14 F_min 0.711871 WITH; Delta_1 5.817597748e-4 bar 7.6514e-14 F_min1 0.714800
+  rung 4 h 6.250000000e-2 lambda 0.1211739: Delta_3 -1.217480242e-6 [beb46d09aee5be00] bar 8.8475e-14 F_min 0.618164 WITH; Delta_1 7.804201271e-4 bar 8.8043e-14 F_min1 0.621197
+  rung 5 h 1.250000000e-1 lambda 0.2350062: Delta_3 -4.376572528e-6 [bed25b4f18a0d600] bar 9.5414e-14 F_min 0.573205 WITH; Delta_1 6.735047668e-4 bar 9.4897e-14 F_min1 0.576331
+  rung 6 h 2.500000000e-1 lambda 0.4423984: Delta_3 -4.629696834e-6 [bed36b19601daf80] bar 9.6546e-14 F_min 0.566486 WITH; Delta_1 3.207020939e-4 bar 9.6023e-14 F_min1 0.569570
+  rung 7 h 5.000000000e-1 lambda 0.7869387: Delta_3 5.274102038e-6 [3ed61f062118f250] bar 9.6574e-14 F_min 0.566319 AGAINST; Delta_1 7.329850767e-5 bar 9.6044e-14 F_min1 0.569444
+k* = 7: octave [2.500000000e-1, 5.000000000e-1]
+stage one done; stage two owed
+replay: Delta_3 at h -8.442279e-11 (results -8.442279e-11), at h/2 1.770637e-11 (results 1.770637e-11): EQUAL
+  rung 0 h 3.906250000e-3 lambda 0.0077973: Delta_3 -8.442279041e-11 [bdd734b9ca300000] bar 5.8028e-14 F_min 0.942502 WITH; Delta_1 4.186681102e-5 bar 5.7994e-14 F_min1 0.943063
+  rung 1 h 7.812500000e-3 lambda 0.0155641: Delta_3 -1.715855267e-9 [be1d7a6948ea0000] bar 6.1224e-14 F_min 0.893306 WITH; Delta_1 1.269802588e-4 bar 6.1131e-14 F_min1 0.894674
+  rung 2 h 1.562500000e-2 lambda 0.0310071: Delta_3 -1.925278088e-8 [be54ac2a03240000] bar 6.7133e-14 F_min 0.814677 WITH; Delta_1 3.122186707e-4 bar 6.6941e-14 F_min1 0.817012
+  rung 3 h 3.125000000e-2 lambda 0.0615335: Delta_3 -1.776375342e-7 [be87d79446507000] bar 7.6828e-14 F_min 0.711871 WITH; Delta_1 5.817597748e-4 bar 7.6514e-14 F_min1 0.714800
+  rung 4 h 6.250000000e-2 lambda 0.1211739: Delta_3 -1.217480242e-6 [beb46d09aee5be00] bar 8.8475e-14 F_min 0.618164 WITH; Delta_1 7.804201271e-4 bar 8.8043e-14 F_min1 0.621197
+  rung 5 h 1.250000000e-1 lambda 0.2350062: Delta_3 -4.376572528e-6 [bed25b4f18a0d600] bar 9.5414e-14 F_min 0.573205 WITH; Delta_1 6.735047668e-4 bar 9.4897e-14 F_min1 0.576331
+  rung 6 h 2.500000000e-1 lambda 0.4423984: Delta_3 -4.629696834e-6 [bed36b19601daf80] bar 9.6546e-14 F_min 0.566486 WITH; Delta_1 3.207020939e-4 bar 9.6023e-14 F_min1 0.569570
+  rung 7 h 5.000000000e-1 lambda 0.7869387: Delta_3 5.274102038e-6 [3ed61f062118f250] bar 9.6574e-14 F_min 0.566319 AGAINST; Delta_1 7.329850767e-5 bar 9.6044e-14 F_min1 0.569444
+k* = 7: octave [2.500000000e-1, 5.000000000e-1]
+  oct 0 h 2.500000000e-1 lambda 0.4423984: Delta_3 -4.629696834e-6 [bed36b19601daf80] bar 9.6546e-14 F_min 0.566486 WITH; Delta_1 3.207020939e-4 bar 9.6023e-14 F_min1 0.569570
+  oct 1 h 2.726269332e-1 lambda 0.4772464: Delta_3 -3.956666638e-6 [bed098703e73d240] bar 9.6555e-14 F_min 0.566435 WITH; Delta_1 2.786374304e-4 bar 9.6034e-14 F_min1 0.569505
+  oct 2 h 2.973017788e-1 lambda 0.5143604: Delta_3 -3.101721687e-6 [beca04e587c2fd40] bar 9.6558e-14 F_min 0.566413 WITH; Delta_1 2.393214396e-4 bar 9.6040e-14 F_min1 0.569472
+  oct 3 h 3.242098887e-1 lambda 0.5538031: Delta_3 -2.070057853e-6 [bec15d6a56ebd500] bar 9.6560e-14 F_min 0.566406 WITH; Delta_1 2.031205636e-4 bar 9.6042e-14 F_min1 0.569456
+  oct 4 h 3.535533906e-1 lambda 0.5956230: Delta_3 -8.707329362e-7 [bead3789f9db8a00] bar 9.6560e-14 F_min 0.566403 WITH; Delta_1 1.702724743e-4 bar 9.6044e-14 F_min1 0.569449
+  oct 5 h 3.855527064e-1 lambda 0.6398507: Delta_3 4.832873763e-7 [3ea037682dfd1d00] bar 9.6561e-14 F_min 0.566398 AGAINST; Delta_1 1.408961193e-4 bar 9.6044e-14 F_min1 0.569446
+  oct 6 h 4.204482076e-1 lambda 0.6864952: Delta_3 1.974668626e-6 [3ec090918ece7260] bar 9.6563e-14 F_min 0.566388 AGAINST; Delta_1 1.150051357e-4 bar 9.6044e-14 F_min1 0.569445
+  oct 7 h 4.585020216e-1 lambda 0.7355400: Delta_3 3.580995642e-6 [3ece0a212c700de0] bar 9.6566e-14 F_min 0.566369 AGAINST; Delta_1 9.252296889e-5 bar 9.6044e-14 F_min1 0.569445
+  oct 8 h 5.000000000e-1 lambda 0.7869387: Delta_3 5.274102038e-6 [3ed61f062118f250] bar 9.6574e-14 F_min 0.566319 AGAINST; Delta_1 7.329850767e-5 bar 9.6044e-14 F_min1 0.569444
+  sign change of Delta_3 between j = 4 and 5
+bracket: j = 4 (WITH, Delta_3 -8.707329e-7) and j = 5 (AGAINST, Delta_3 4.832874e-7)
+edge: h 3.741313e-1 (lambda 0.6242268), linear in h between the bracketing points
+BRANCH: EDGE
+ladder replay: stage two's ladder equals stage one's byte for byte
+DONE

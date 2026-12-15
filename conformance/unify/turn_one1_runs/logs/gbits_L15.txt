@@ -1,0 +1,22 @@
+br3ref mirror: tag KO1x12, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag KO1x12, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 211859-e66108 queued: holon:c131 turn-one1 referee kernel mode L15 G-BITS O, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 211859-e66108 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-tone/L15/BT.req /home/emoore/CIRISHolon/.claude/data-to
+br1ref answer kernel: 96 requests
+grace-sched: 211859-e66108 done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 211901-d2ff6b queued: holon:c131 turn-one1 referee kernel mode L15 P-BITS O, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 211901-d2ff6b running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-tone/L15/PB.req /home/emoore/CIRISHolon/.claude/data-to
+br1ref answer kernel: 96 requests
+grace-sched: 211901-d2ff6b done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+br3ref mirror: tag KF1x12, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag KF1x12, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 211903-95bbaa queued: holon:c131 turn-one1 referee kernel mode L15 G-BITS F, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 211903-95bbaa running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-tone/L15/BF.req /home/emoore/CIRISHolon/.claude/data-to
+br1ref answer kernel: 96 requests
+grace-sched: 211903-95bbaa done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 211904-b1c4f4 queued: holon:c131 turn-one1 referee kernel mode L15 P-BITS F, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 211904-b1c4f4 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-tone/L15/PF.req /home/emoore/CIRISHolon/.claude/data-to
+br1ref answer kernel: 96 requests
+grace-sched: 211904-b1c4f4 done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS box 15: 192 of 192 referee series equal lane R's bit for bit (T-ONE and T-FRAME); P-BITS (the turn moved by 1e-9): 192 of 192 differ
+G-BITS box 15 GREEN; P-BITS CONVICTED

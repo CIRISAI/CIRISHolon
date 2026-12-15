@@ -1,27 +1,27 @@
-# GANTT3: where the programme stands, 2026-12-14
+# GANTT3: where the programme stands, 2026-12-15, after the fourth batch
 
 *`GANTT.md` is the build graph. `GANTT2.md` is the log. This file is the third view: what stands tonight, what each
 remaining row of the fair table owes, and what is running. It is rewritten, not appended. The previous text
-(2026-12-13) is `archive/2026-12-14l/GANTT3.md`. Every claim cites its record. A front not named here stands as
+(2026-12-14) is `archive/2026-12-15b/GANTT3.md`. Every claim cites its record. A front not named here stands as
 `CAMPAIGNS.md` has it.*
 
 ## In one paragraph
 
-The chain from the walk to the end theorems is one Lean file, `lean/CIRISHolon/EndToEnd.lean`: 105 theorems, zero
-errors. The theorems it uses carry 78 named hypotheses: 31 discharged by the chain, 18 carried (9 by ruled principles,
-7 measured, 2 owed), 25 premises of theorems stated for every value, and 4 with theorems the chain does not use
-(`conformance/unify/END_TO_END.md`). The two owed are the weak read of the neutrino rule's rows off the corners (118)
-and the place's last write whole, the read's strength held at the one-price strength from the last move on (44, 117). Tonight's derivations and reads: the unified
-coupling `8 pi` carried to the meeting scale (`GaugeCarryPaid.lean`); the first frame's fill derived and run
-(`FirstFillRate.lean`; FILL-WRITE-1 at `0.99832`); which write the sky keeps, the last move's at frame `2.140e4`, after
-the unified group breaks (`RipplesEpoch.lean`, `EndToEnd.order_of_events`); the hand as the record defines it, the difference of light's price and the electron's, `(3/16) d = 2.3957e-3` at full
-strength on the first-order carrier where the whole holds (`EndToEnd.diff_hand_numbers`); one pass of the moving read
-carrying the dose law `1 / g` on the open line (NU-PASS-2, lane L); three derived rows in Lean (`ThirdFamily.lean`,
-`NeutrinoSeesaw.lean`, `ProtonWall.lean`); the light levels in closed form with one light scale (`LightFamilies.lean`;
-TURN-SPREAD-1, ONE-SCALE at 270 of 270 cells); the partners' soft terms held at `A = -M` with the sum rule, and a
-partner at its word's mass at tree level and one loop (`PartnerScale.lean`, `PartnerTraceWord.lean`,
-`PartnerLoop.lean`; PARTNER-READ-1, D-ZERO). The fair table stands at 15 of 18 for the frame (12 derived, 6 partly, none
-open) against the smooth GUT's 7 and the Standard Model's 2 (`STEELMAN.md`; `CLAUDE.md`, "The maximal").
+The chain from the walk to the end theorems is one Lean file, `lean/CIRISHolon/EndToEnd.lean`: 125 theorems, zero
+errors. The theorems it uses carry 104 named hypotheses: 36 discharged by the chain, 20 carried (10 by ruled principles,
+7 measured, 3 owed), 42 premises of theorems stated for every value, 1 decided over data a host wrote, 1 a record, and 4
+with theorems the chain does not use; the engine's numbers enter through `EngineRead`, twelve fields
+(`conformance/unify/END_TO_END.md`). The walk's own CPT map discharges the antiparticle premises at every wave number
+(`WalkCPT.lean`), and the gauge group is linked (`EndToEndGroup.lean`). Every row of the fair table has a theorem in Lean.
+Floors 1 and 2 hold the cube walk: the frame on the cube and the step two ways onto the octahedron, all seven statements
+proved (`CubeWalk.lean`), a convergent finding with Foster and Jacobson's spin on a checkerboard. Tonight's derivations:
+the second light scale in closed form (`TurnBreak.lean`), the mixing the identity on every read the record holds
+(`MixingAxis.lean`), the walk's supercharge and the partner's placement it forces (`OneSpeed.lean`), the weak read that
+gives the table with one term added (`NuWeakRead.lean`), the matching from the act, `-8/pi` (`CarrierResponse.lean`).
+Tonight's reads: SPLIT-SPECTRUM-2 (ROOT-IN at `M = 4811` GeV, H-MET at `125.13 +- 2.19` GeV, E, W, S and T-MISS, E-D
+NO-ROOT), TURN-ONE-1 (NOT-READ on all twelve lines). The fair table stands at 15 of 18 for the frame (12 derived, 6 partly,
+none open) against the smooth GUT's 7 and the Standard Model's 2. The root documents' changes that follow from tonight are
+written out for the research lead in `conformance/unify/landing4/PROPOSED_TEXT.md`, two groups, neither applied.
 
 ## The rows that remain
 
@@ -29,41 +29,49 @@ Twelve rows are derived. Six are partly, each with its owed edge named (`STEELMA
 
 | row | what the record holds tonight | what moves it to derived | campaigns |
 |---|---|---|---|
-| one top speed | one cell per frame proved; the price `0.0205139` alike on three directions; the carrier's mass as the read's compounded leak, light the only massless thing (`CompoundKeep.lean`); the hand the difference of the two prices, `(3/16) d = 2.3957e-3` at full strength on the first-order carrier (`EndToEnd.diff_hand_numbers`) | HAND-8's read of the difference on the compounded carrier | 44 |
-| gauge couplings | `8 pi` derived at the cell and carried to the meeting scale; the two-loop run from it, `0.2317` and `0.1179`; HALF-1 at a common partner scale, `0.2320` and `0.1174`; the soft terms held, a partner at its word's mass at tree level and one loop | the breaking of `Z_4^R` and its scale | 87, 88, 136 |
-| other masses, mixing, Higgs | the third family from the tau; the light levels in closed form, one light scale; the mixing zero at a steady read; the stop mixing derived, `X_t / M_SUSY = 1.03`; the Higgs bracketed | the turn that sets the families' scale, which is not the hand (`EndToEnd.hand_two_rows`), the second light scale (TURN-ONE-1); the read's change at the join with its three statements; the partner spectrum, on which the Higgs is one number (HIGGS-2 read: `111.6` to `128.5` GeV over the record's 3,851 spectra, 772 within its error) | 131, 135, 88, 136 |
-| neutrino mass values | the rule's form derived (`NuPass.lean`) and run (NU-PASS-2, lane L); the read's line across the middle axis (`NuMember.lean`); four finite rows (`NuCount.lean`); the gap ratio `33.361` frozen | the weak read of the rows off the corners, with the row at `12 - 6 sqrt 3` not a light weak-read state | 118 |
-| matter over antimatter | the mechanism with no CP phase; the loop on the measured horizon at tan beta `51.9`; the fill derived and run | one tan beta for the join and the top, from the reader's rate at the join; the size on the three-flavour walk | 136, 121, 131 |
-| the early universe | no primordial B-modes, `r = 4.8e-73`; the tilt `0.9688`; the write in thirds; the size's law and its angle; which write the sky keeps, frame `2.140e4`, after the unified group breaks | what holds the read's strength at the one-price strength from the last move on, where the ripples ask the hand under `1.21e-5` (`EndToEnd.hand_at_last_move_diff`); HAND-8 reads where that strength is | 117, 44, 133 |
+| one top speed | one cell per frame proved; on the beat the electron's price `0.0205139`, alike on three directions to seven figures; on the first-order carrier at full strength its axis mean `0.0213699` (HAND-5); the hand the difference of the two prices; with all four loops one price only at isolated strengths, not as an identity (`OneSpeed.log_not_identity`) | PARTNER-SPEED-1's line D, the sign at full strength; HAND-8's read of the difference on the compounded carrier | 44 |
+| gauge couplings | `8 pi` derived at the cell and carried to the meeting scale; the matching to the run derived from the act, `-8/pi` (`CarrierResponse.lean`); at `1/alpha_U = 22.586` the run finds no partner scale, `1/alpha_em` short by `6.34` to `9.22` (SPLIT-SPECTRUM-2, E-D); the soft terms held; a partner at its word's mass at tree level, one loop and on the carrier; the breaking carries R-charge `2` | the carrier's own loop on the walk, what the cell's `8 pi` is a coupling of; the breaking of `Z_4^R`, its scale and the split spectrum | 87, 88, 136 |
+| other masses, mixing, Higgs | the third family from the tau; the light levels in closed form, one light scale; the second light scale in closed form, three even levels `0.064813 : 0.52621 : 1` (`TurnBreak.lean`); the mixing derived the identity on every read the record holds (`MixingAxis.lean`); HIGGS-2 over the 3,851 spectra; SPLIT-SPECTRUM-2's line H, `125.13 +- 2.19` GeV at `M = 4811` GeV | the read of the light ratios (TURN-ONE-2); a change of the read from one beat to the next that breaks the copies' turn (135); the partner spectrum | 131, 135, 87, 88, 136 |
+| neutrino mass values | the rule's form derived and run; the read's line across the middle axis; four finite rows; the weak read derived up to one term, the beat's parity read against moving with the read, which gives exactly the table (`NuWeakRead.weakRead_table`); the gap ratio `33.361` frozen | the direction term from the walk; the rest row's edge; the link's form `m1^4 = 3/(8 pi N^2)`; tan beta | 118, 136 |
+| matter over antimatter | the mechanism with no CP phase; the loop on the measured horizon at tan beta `51.9`; the fill derived and run | one tan beta for the join and the top, from the reader's rate at the join; the sign and size on the three-flavour walk | 136, 121, 131 |
+| the early universe | no primordial B-modes, `r = 4.8e-73`; the tilt `0.9688` (`RipplesTilt.window_ns`; the bare `1 - 2 / N` gives `0.9680`); the write in thirds; the size's law and its angle; which write the sky keeps, frame `2.140e4`, after the unified group breaks | what holds the read's strength at the one-price strength from the last move on, where the ripples ask the hand under `1.21e-5`: within `1.96e-4` of it at light's share `3/16`, within `3.74e-4` at its measured floor (`EndToEnd.hand_at_last_move_diff`); HAND-8 reads where that strength is | 117, 44, 133 |
+
+## Landed tonight
+
+| piece | what it holds | record |
+|---|---|---|
+| the chain | `EndToEnd.lean` at 125 theorems; `WalkCPT.lean` (`cpt`, `cpt_travel`, `cpt_read`, `spin_only_obstruction`); `EndToEndGroup.lean` | `lean/end-to-end-4`; `END_TO_END.md` |
+| the cube walk | `CubeWalk.lean`, seven statements proved; floors 1 and 2 (papers 1 and 3) | `lean/cube-walk`; `CUBE_WALK.md` |
+| the second light scale and the mixing | `TurnBreak.lean`, `MixingAxis.lean` | `TURN_BREAK_NOTE.md`, `MIXING_AXIS_NOTE.md` |
+| one speed | `OneSpeed.lean`: the supercharge, `exchange_forces_27`, `log_not_identity` | `ONE_SPEED_NOTE.md` |
+| the weak read | `NuWeakRead.lean`, 48 theorems | `WEAK_READ_NOTE.md` |
+| the matching | `CarrierResponse.lean`: `-8/pi` at `M*`; the carrier's two record forms, `-4/pi` and `-56/(3 pi)` | `CARRIER_RESPONSE.md`, `MATCHING_CARRIER_RESULTS.md`, `MATCHING_AT_THE_CELL.md` |
+| SPLIT-SPECTRUM-2 | the read and its amendment | `SPLIT2_SPECTRUM_RESULTS.md` |
+| PARTNER-SPEED-1 | frozen after two reviews, amendment 1 | `PARTNER_SPEED1_STAKE.md` |
+| TURN-ONE-1, TURN-ONE-2 | TURN-ONE-1's results; TURN-ONE-2 frozen | `TURN_ONE1_RESULTS.md`, `TURN_ONE2_STAKE.md` |
+| CROSS-RATE-1 | the form's crossing, the walk's test stopped at G-ONE, amendment 1 frozen; taken at `c0c53d36` while its read runs | `CROSS_RATE1_RESULTS.md` |
 
 ## Read tonight, each branch that fired
 
 | read | branch | numbers | record |
 |---|---|---|---|
-| CARRY-WALL-1 | WALL-NO-ROOT | 3,851 of 3,851; floors `25.3554` to `26.7191` above `8 pi` | `CARRY_WALL1_RESULTS.md` |
-| FILL-WRITE-1 | W-INSIDE, A-AGREES | `R_W = 0.9983161` | `omega/FILL_WRITE1_RESULTS.md` |
-| DL2-WASH-1 | W-ERASED (forecast) | `R2 = -0.100` on `l2`, `-7.1e-4` on `l3`; the term on `p` alone `0.99979` | `omega/DL2_WASH1_RESULTS.md` |
-| TURN-SPREAD-1 | ONE-SCALE (forecast) | `r = 0.81267` to `0.82325` at 270 of 270 cells | `TURN_SPREAD1_RESULTS.md` |
-| PARTNER-READ-1 | D-ZERO | the one-loop shift `0` to the last bit | `PARTNER_READ1_RESULTS.md` |
-| SPLIT-SPECTRUM-1 | ROOT-IN, W-MET, S-MISS, H-BELOW, C-FAIL (each the forecast) | `M = 690.50` GeV; `alpha_s = 0.12178` | `SPLIT1_SPECTRUM_RESULTS.md` |
-| SCAN-8PI-1 | N-NONE (forecast), C-NOT-READ | `alpha_s` `0.1219` to `0.1471` over 3,851 | `SCAN_EIGHT_PI1_RESULTS.md` |
-| JOIN-PRODUCT-1 | P-LOW, B-ROBUST | the reader's product `7.823` against `[1.1663, 2.0290]` | `JOIN_PRODUCT1_RESULTS.md` |
-| NU-DOSE-1 | DOSE-WITH at `h = 2/512`; DOSE-AGAINST at `h = ln 2` under amendment 4 | `Delta_3 = -8.442e-11`, `+1.178e-5`; the per-frame take, a premise of nothing in the chain | `NU_DOSE1_RESULTS.md`, `NU_DOSE1_RESULTS_A4.md` |
-| HIGGS-2 | H-R H-BELOW; H-S N-SOME; J-SOME | `111.6` to `128.5` GeV over 3,851, 772 within error; 580 pass the Higgs, coloured, heavy-Higgs and rare-B limits together | `HIGGS2_RESULTS.md` |
-| NU-PASS-1 | G-ONE-PASS red, no line read | lane R's 32 cells too short for one pass | `NU_PASS1_RESULTS.md` |
-| NU-PASS-2 | DL: G-LAW met | the third orbit's doses `2.3318` and `0.6532` against their dwells, within `0.74 %`; the member not selected | `NU_PASS2_RESULTS.md` |
+| SPLIT-SPECTRUM-2 | ROOT-IN; H-MET; C-PASS; E, W, S, T-MISS; E-D NO-ROOT at either matching | `M = 4811` GeV; `m_h = 125.13 +- 2.19` GeV; `1/alpha_em = 125.417`, `sin^2 theta_W = 0.226465`, `alpha_s = 0.14457`, `M_t = 178.95` GeV | `SPLIT2_SPECTRUM_RESULTS.md` |
+| MATCHING-CARRIER | the carrier's loop not defined on the walk; no partner scale at either form | `Delta = -4/pi` or `-56/(3 pi)` | `MATCHING_CARRIER_RESULTS.md` |
+| TURN-ONE-1 | NOT-READ on all twelve lines (G-ONE, G-FORM, G-FORM-S red) | the five starts one rate at 0 of 72, 108, 108 modes | `TURN_ONE1_RESULTS.md` |
 
 ## Running, not in tonight's landing
 
 | run | campaign | state | branch |
 |---|---|---|---|
-| TURN-ONE-1 | 131 | frozen, amendment 1; G-COUNT, G-ZERO, G-HEAVY, G-REPLAY, G-FORM-PIN green, each plant convicted; no line read | `unify/turn-spread1-run` |
-| CROSS-RATE-1 | 131 | frozen; gates through G-FORM-PIN green; the run stopped at stage G-CELLS; no line read | `unify/cross-rate1-run` |
-| the gauge group in Lean | 136 | the gauge group's row as a Lean statement | `lean/gauge-group` |
-| JOIN-RATE-2 | 136 | frozen after one review; the reader's rate at the join from its own diagrams | `unify/one-tan-beta` |
-| the three-flavour walk | 121, 131 | the size of the excess on the physical densities | |
-| HAND-8 | 44 | frozen; light's price against the electron's on the compounded carrier | `unify/lambda-star` |
-| MIXING-B-1 | 135 | the stake held at its review, with the review and the response | `unify/mixing-b1` |
+| CROSS-RATE-1 | 131 | amendment 1 frozen; the rerun from `gcells` | `unify/cross-rate1-run` |
+| TURN-ONE-2 | 131 | frozen after one review; not run | `unify/turn-one2` |
+| PARTNER-SPEED-1 | 44, 87 | frozen, amendment 1; line D reads the sign at full strength | `unify/partner-scale` |
+| JOIN-RATE-2 | 136 | frozen after one review | `unify/one-tan-beta` |
+| the three-flavour walk | 121, 131 | the sign and size of the excess on the physical densities | |
+| HAND-8 | 44 | frozen; the difference on the compounded carrier | `unify/lambda-star` |
+| MIXING-B-1 | 135 | the stake held at its review | `unify/mixing-b1` |
+| the bound sixteen | 146 | opened 2026-12-15, stake owed | |
+| thirds never alone, as dynamics | 147 | opened 2026-12-15, stake owed | |
 
 ## Carried from 2026-12-13
 

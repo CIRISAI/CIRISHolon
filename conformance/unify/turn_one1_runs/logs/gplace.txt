@@ -1,0 +1,19 @@
+br3ref mirror: tag GPO1, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag GPF1, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag GPO2, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag GPF2, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag PP1, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 221949-e28402 queued: holon:c131 turn-one1 form G-PLACE, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 221949-e28402 running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c node '/home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../six_spin/sixspin_one.mjs' lev '/home/emoore/CIRISHolon/.claude/data-tone/L21/GPO1.req.ref' GPO1 '[
+sixspin_one lev: tag GPO1, L 21, turn [0,0.021411882388725895,0,0.021411882388725895,0,0.021411882388725895,0,0,0,0.021411882388725895,0,0,0.021411882388725895,0,0], strength 0.0038986305298824853, place 1, 108 modes, 108 converged
+sixspin_one lev: tag GPO2, L 21, turn [0,0,0.021411882388725895,0,0,0,0.021411882388725895,0,0.021411882388725895,0,0.021411882388725895,0,0,0,0.021411882388725895], strength 0.0038986305298824853, place 2, 108 modes, 108 converged
+sixspin_one lev: tag GPF1, L 21, turn [0.021411882388725895,0,0,0,0.021411882388725895,0.021411882388725895,0,0,0,0.021411882388725895,0.021411882388725895,0,0,0,0.021411882388725895], strength 0.0038986305298824853, place 1, 108 modes, 108 converged
+sixspin_one lev: tag GPF2, L 21, turn [0.021411882388725895,0,0,0,0.021411882388725895,0.021411882388725895,0,0,0,0.021411882388725895,0.021411882388725895,0,0,0,0.021411882388725895], strength 0.0038986305298824853, place 2, 108 modes, 108 converged
+sixspin_one lev: tag PP1, L 21, turn [0.021411882388725895,0,0,0,0.021411882388725895,0,0,0.021411882388725895,0,0,0,0.021411882388725895,0,0.021411882388725895,0], strength 0.0038986305298824853, place 1, 108 modes, 108 converged
+grace-sched: 221949-e28402 done: rc 0, 127 s, need 0.04 GB (memory.peak 0.04, estimate 0.5)
+G-PLACE T-ONE, p = 1: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+G-PLACE T-ONE, p = 2: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+G-PLACE T-FRAME, p = 1: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+G-PLACE T-FRAME, p = 2: 108 of 108 modes within 7.748e-14 (largest 6.662e-16)
+P-PLACE (T-ONE at place 1 with the turn left on direction 0): passes at 0 of 108: CONVICTED
+G-PLACE GREEN; P-PLACE CONVICTED

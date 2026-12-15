@@ -1,0 +1,49 @@
+ok   K_b at the origin = 0; smallest K_b off the origin on the 24^3 grid at lam 1, 0.5, 0.1 = 8.9811e-3 (lam 0.1, k/pi 0.000,0.083,0.000)
+ok   G(pi,pi,pi) = 24.000000000000, first-order mass G/3 = 8.000000000000 (record 8); G/3 at (pi,0,0) = 2.666666667 (8/3), at (pi,pi,0) = 5.333333333 (16/3)
+ok   ReadLeak.beat_leak: sum of the fifteen leaks minus G/3, worst of 200 = 3.55e-15
+ok   four-band floor at lam 1: negative-product minima 0.11104 0.11104 0.11104 0.11104 (record 0.11104), positive 0.11178 0.11178 0.11178 0.11178 (record 0.11178); distance from (pi/2)^3 0.1069 to 0.1075 (record 0.107 +- 0.01)
+ok   closing pi/8 = 0.392699: orbit 5 node gap 2.45e-16, at +-1e-3 8.00e-3
+ok   closing pi/M9 = 0.397241 (record 0.397241): orbit 9 node gap 5.67e-16, at +-1e-3 7.91e-3
+ok   closing pi/6 = 0.523599: orbit 6 node gap 0.00e+0, at +-1e-3 6.00e-3
+ok   closing pi/6 = 0.523599: orbit 7 node gap 1.65e-16, at +-1e-3 6.00e-3
+ok   closing 3pi/16 = 0.589049: orbit 4 node gap 0.00e+0, at +-1e-3 5.33e-3
+ok   closing pi/4 = 0.785398: orbit 5 node gap 0.00e+0, at +-1e-3 8.00e-3
+ok   closing 2pi/M9 = 0.794481 (record 0.794481): orbit 9 node gap 8.88e-16, at +-1e-3 7.91e-3
+ok   NoLogAtOne.orbitM_eq at the theta orbits: G/3 = 1.619326511, 7.908537534
+ok   step 9, member with the read: fast row share 0.254850 (1/(3+cos pi/8) = 0.254850), period-3-or-6 row 0.269752 ((6-sqrt2)/17 = 0.269752)
+ok   step 9, member against the read: fast row share 0.254850 (1/(3+cos pi/8) = 0.254850), period-3-or-6 row 0.269752 ((6-sqrt2)/17 = 0.269752)
+ok   group of three at 500 momenta: |share - 1/3|, |share - 2/3|, |share - 1| worst 4.44e-16; three lone words read 0.4540, 0.4071, 0.2458
+ok   speeds on the frame: period 3 0.816497, period 6 0.816497 (record 0.816497); periods 8, 16, 32: 1.000000000, 1.000000000, 1.000000000 (light's 1)
+ok   vel_is_slope: finite difference of the phase against vel, worst 4.98e-11
+ok   mirror, read on at full strength: chords of a pattern and its mirror differ by at most 0.00e+0; chord^2/4 against lossChance and ReadLeak.leak, worst 3.33e-16
+     (walking alone, the chords of a pattern and its mirror differ by up to 1.0423: equal chords hold where every hop starts at the read's axis)
+ok   census period 1 at k/pi = (0.0000, 0.0000, 0.0000): one frame repeated, the wave is back at frame 1, the arrow at frame 1; frames turned: wave 1, arrow 1
+ok   census period 2 at k/pi = (1.0000, 0.0000, 0.0000): one frame repeated, the wave is back at frame 2, the arrow at frame 1; frames turned: wave 2, arrow 1
+ok   census period 3 at k/pi = (0.2500, 0.7500, 0.0000): one frame repeated, the wave is back at frame 3, the arrow at frame 3; frames turned: wave not within 192, arrow not within 192
+ok   census period 4 at k/pi = (0.5000, 0.0000, 0.0000): one frame repeated, the wave is back at frame 4, the arrow at frame 2; frames turned: wave 4, arrow 2
+ok   census period 6 at k/pi = (0.2500, 0.2500, 0.0000): one frame repeated, the wave is back at frame 6, the arrow at frame 3; frames turned: wave not within 192, arrow not within 192
+ok   census period 8 at k/pi = (0.2500, 0.0000, 0.0000): one frame repeated, the wave is back at frame 8, the arrow at frame 4; frames turned: wave 8, arrow 4
+ok   census period 16 at k/pi = (0.1250, 0.0000, 0.0000): one frame repeated, the wave is back at frame 16, the arrow at frame 8; frames turned: wave 16, arrow 8
+ok   census period 32 at k/pi = (0.0625, 0.0000, 0.0000): one frame repeated, the wave is back at frame 32, the arrow at frame 16; frames turned: wave 32, arrow 16
+ok   (colour . middle)^2 = 0.333333333333333 (two_reads: 1/3); K_b(T k) - K_b(k) worst 2.22e-16 (Kb_turn)
+ok   PairLine c(t) = n . M^t n summed: a line at the 35 nodes' turns lasts 0.3393/h to 0.3867/h beats (referee L3: 0.3393/h to 0.3867/h)
+ok   solid angle of a circle 0.4 from the pole: 0.495970 against 2 pi (1 - cos 0.4) = 0.495988
+     drawn: one beat walking alone from the colour corner, fast row (0, pi/8, 0): patch 0.5365, its mirror -0.5365
+     drawn: one beat walking alone from the middle axis, fast row (0, pi/8, 0): patch 0.0000, its mirror 0.0000
+     drawn: one beat walking alone from the colour corner, period-3-or-6 row (pi/4, pi/4, 0): patch 1.8260, its mirror -4.0626
+     drawn: one beat walking alone from the middle axis, period-3-or-6 row (pi/4, pi/4, 0): patch 1.9374, its mirror -1.9374
+     drawn: one beat walking alone from the colour corner, rest row (pi/2, 0.3, pi/2): patch -3.3502, its mirror 5.8452
+     drawn: one beat walking alone from the middle axis, rest row (pi/2, 0.3, pi/2): patch -3.2759, its mirror 3.0073
+ok   A  forward piece, half-cells: 000 100 110 112 122 222 232 233 433 434 444 445 545 565 665 666
+ok   A  each frame: corner, edge middle, face middle, through the centre, face middle, edge middle, corner; second half = first half turned through the centre; cells centred at (1,1,1), (3,3,3), (5,5,5) half-cells
+ok   B  each frame: two opposite triangles, signed areas +-0.433013 (sum 0); the beat: wedges at 0+ 60- 120+ 180- 240+ 300-, all six once, alternating; an edge down the line is sqrt(2/3) = 0.816497
+     the six triangles fill the hexagon of the cell's corner eighth (radius 1.000); the whole cell's outline has radius 2.000
+ok   C  places reached after each step: 2 4 8 12 18 24 48 80 100 125 150 180 252 294 343
+ok   C  after frame 0: 14 of 18 places hold the thing: 8 corners of a cube two cells wide (together 1/8 unturned + 1/8 turned about x), 4 edge middles (1/4, about y), 2 face middles (1/2, about z)
+ok   C  after one beat: 336 of 343 places, total share 1.000000000000, share at the start 0; 512 ways come home, 128/128/128/128 at 1/3/5/7 eighths, and they add to 0.0e+0
+ok   D  sum of the 32,768 ways with their phases against the product of the fifteen turns: 1.44e-15; the product against OrderBlind.beat: 0.00e+0
+ok   D  every way steps along octahedron edges (true); size 2^-7.5 to 8.7e-19; turn = minus half the solid angle to 4.0e-15; faces gone round all odd, from -17 to 25
+ok   D  forward piece: only the points +x, +y, +z, the face whose middle is colour's axis; faces 1, turn -1.000 eighths, trace (1.000000 - 1.000000 i)/256; the steps in reverse order: faces -1, turn 1.000
+ok   E  36 nodes, the beat at +1 on 14 and -1 on 22 to 8.9e-16: light +1; octahedra pi/3 -1, 2pi/3 +1; cube (pi/2)^3 = tetrahedron +1 and tetrahedron -1; tetrahedra theta, pi - theta -1 (sin theta = 1/phi = 0.618034); zone faces -1, edges +1, corner -1
+ok   E  the 24 turns and even sign changes of the tetrahedron's group carry every node to a node of the same sign (0 off); k -> -k does not (16 nodes change)
+ALL OK

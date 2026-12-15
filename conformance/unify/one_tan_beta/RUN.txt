@@ -1,5 +1,5 @@
-grace-sched: 200540-120beb queued: holon:one_tan_beta run, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
-grace-sched: 200540-120beb running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/one_tan_beta
+grace-sched: 201141-fb7498 queued: holon:one_tan_beta run, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 201141-fb7498 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/one_tan_beta
 ONE-TAN-BETA; y_H = 1/sqrt 3 = 0.5773502691896258; m_c = 1.1763 +- 0.000253 at the cell 4 sqrt(ln 2) / 3 (THIRD-JOIN-1 amendment 4); F_half = 0.5, F_coup = 1.53446 (JOIN-RATE-1); masses engine predict, Point::new (Delta_b = 0), window m_S = 833, 1000, 2764 GeV
 X_c = m_c / (F_half F_coup) = 1.53318: the product of F_y F_susy F_U at which the join closes at y_H
 the join's factor as the owed product, X = sqrt 3: X = 1.732051  m = F_half F_coup X = 1.328881  y_J = y_H sqrt(m_c / m) = 0.543194 +- 5.8e-5
@@ -18,4 +18,8 @@ the top's own tan beta at m_S = 1000:
   m_t = 172.28: tan beta = 48.7881  y_u = 0.563295  the join closes there at m = m_c (y_H / y_u)^2 = 1.23574, X = 1.61065 (X / sqrt 3 = 0.92991)
   m_t = 172.57: tan beta = 48.9258  y_u = 0.567349  the join closes there at m = m_c (y_H / y_u)^2 = 1.21814, X = 1.58771 (X / sqrt 3 = 0.91666)
   m_t = 172.86: tan beta = 49.0641  y_u = 0.571468  the join closes there at m = m_c (y_H / y_u)^2 = 1.20064, X = 1.56490 (X / sqrt 3 = 0.90350)
-grace-sched: 200540-120beb done: rc 0, 84 s, need 0 GB (memory.peak 0, estimate 1)
+MASSES-1's bar at m_S = 1000: the top at the join's tan beta meets for m_t in [167.2621, 178.2062] GeV
+  edge m_t = 167.2621: tan beta = 46.4960  y_u = 0.501876  X = 2.02898
+  edge m_t = 178.2062: tan beta = 51.7425  y_u = 0.661965  X = 1.16628
+the product F_y F_susy F_U for which one tan beta serves the join and the top under MASSES-1's bar: [1.1663, 2.0290]
+grace-sched: 201141-fb7498 done: rc 0, 82 s, need 0 GB (memory.peak 0, estimate 1)

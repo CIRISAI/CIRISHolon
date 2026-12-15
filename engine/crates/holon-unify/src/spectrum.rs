@@ -502,6 +502,9 @@ pub fn spectrum_from(b: &Boundary, s: &Soft, o: &Opts, sign: f64, q_start: f64) 
     build(&st, q, b.tan_beta, sign)
 }
 
+/// SPLIT-SPECTRUM-2's `spectrum_at`: the spectrum built from a state at scale `q` (the private `build`, reachable).
+pub fn spectrum_at(s: &State, q: f64, tb: f64, sign: f64) -> R<Spectrum> { build(s, q, tb, sign) }
+
 /// [`spectrum_from`] starting at 1 TeV.
 pub fn spectrum(b: &Boundary, s: &Soft, o: &Opts, sign: f64) -> R<Spectrum> {
     spectrum_from(b, s, o, sign, 1000.0)

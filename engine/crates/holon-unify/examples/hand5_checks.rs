@@ -2,7 +2,14 @@
 //! light clause, G-W3, G-W8, G-W9 pointwise, G-W6's identity of the carrier, and the plants that act on them (P-W1, P-W2, P-W4,
 //! P-W5, P-W8, P-W10). No integral over the zone is taken here.
 //!
-//! `cargo run --release -p holon-unify --example hand5_checks -- <dir holding points_gw1.txt, points_gw3.txt, points_gw8.txt>`
+//! `cargo run --release -p holon-unify --example hand5_checks -- <dir holding points_gw1.txt, points_gw3.txt, points_gw8.txt> [--form 0]
+//! [strengths]`
+//!
+//! HAND-8 (`conformance/unify/HAND8_STAKE.md` section 3: HAND-5's gates on each read form): `--form w`, `w` in `{0, 3, 5}`, default
+//! `0`. Every carrier the gates build takes the form's mass and its first- and second-order vertices from the instrument's referee
+//! (`holon_kernel_ref::mass8`, pinned bit for bit to the kernel by G-M0) through `hand5::FormMass`. This crate keeps zero
+//! dependencies, so forms 3 and 5 run from `holon-kernel-ref`'s example `hand5_checks_forms`, which includes this file and supplies
+//! the form; form 0 is HAND-5's carrier, every bit as frozen, from either.
 
 use holon_unify::hand5::*;
 use holon_unify::lorentz3::{beat_list, beat_rev_list, pol_integrand_l, FieldL, PolPlant};
@@ -22,19 +29,41 @@ fn dist_pi_z(m: f64) -> f64 {
     r.min(PI - r)
 }
 
+/// The arguments: the points directory, `--form w` (default 0), the strengths (the record's four by default; HAND-6's G-Z0 names
+/// its own after the points directory).
+pub fn parse_args() -> (String, i32, Vec<f64>) {
+    let mut a: Vec<String> = std::env::args().skip(1).collect();
+    let mut form = 0i32;
+    if let Some(i) = a.iter().position(|x| x == "--form") {
+        form = a.get(i + 1).expect("--form w").parse().expect("form word");
+        assert!([0, 3, 5].contains(&form), "form {form}: the read forms are 0, 3, 5");
+        a.drain(i..i + 2);
+    }
+    let dir = a.first().expect("points directory").clone();
+    let extra: Vec<f64> = a.iter().skip(1).map(|x| x.parse().expect("strength")).collect();
+    let lams: Vec<f64> = if extra.is_empty() { vec![1.0, 0.25, 1.0 / 16.0, 1.0 / 64.0] } else { extra };
+    (dir, form, lams)
+}
+
+#[allow(dead_code)]
 fn main() {
-    let dir = std::env::args().nth(1).expect("points directory");
+    let (dir, form, lams) = parse_args();
+    assert!(form == 0, "form {form}: run holon-kernel-ref's example hand5_checks_forms, which supplies mass8's form");
+    run(&dir, &lams, form, &|lam, pl, rev, both| Carrier::new(lam, pl, rev, both));
+}
+
+/// The gates, every carrier built by `mk(lam, plant, rev, both_fwd)` (HAND-5's `Carrier::new`, or the same with HAND-8's form).
+pub fn run(dir: &str, lams: &[f64], form: i32, mk: &dyn Fn(f64, Plant5, bool, bool) -> Carrier) {
+    println!("form F{form} (HAND-8's form word {form}; 0 is HAND-5's mass lambda G / 3)");
     let p1 = read_rows(&format!("{dir}/points_gw1.txt"));
     let p3 = read_rows(&format!("{dir}/points_gw3.txt"));
     let p8 = read_rows(&format!("{dir}/points_gw8.txt"));
-    // the strengths: the record's four by default; HAND-6's G-Z0 names its own after the points directory
-    let extra: Vec<f64> = std::env::args().skip(2).map(|x| x.parse().expect("strength")).collect();
-    let lams: Vec<f64> = if extra.is_empty() { vec![1.0, 0.25, 1.0 / 16.0, 1.0 / 64.0] } else { extra };
+    let lams = lams.to_vec();
     let st = Plant5::default();
     let mut red = Vec::new();
 
     // the eigen-decomposition: W = sum lambda_n P_n, two filled bands
-    let c1 = Carrier::new(1.0, st, false, false);
+    let c1 = mk(1.0, st, false, false);
     let mut rec = 0.0f64;
     let mut nfill_bad = 0;
     for r in &p8 {
@@ -54,7 +83,7 @@ fn main() {
 
     // G-W0
     for &lam in &lams {
-        let c = Carrier::new(lam, st, false, false);
+        let c = mk(lam, st, false, false);
         let mut node_err = 0.0f64;
         let mut min_gap = f64::INFINITY;
         let mut qstar = f64::INFINITY;
@@ -89,7 +118,7 @@ fn main() {
     }
     // P-W5
     {
-        let c = Carrier::new(1.0, Plant5 { mass_offset: true, ..st }, false, false);
+        let c = mk(1.0, Plant5 { mass_offset: true, ..st }, false, false);
         let sp: Vec<f64> = dirs26().iter().map(|&d| speed_from(&c, [0.0; 3], d, 1.0)).collect();
         let off = sp.iter().map(|x| (x - 1.0).abs()).fold(0.0, f64::max);
         println!("P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by {off:.3e}: {}", if off > 1e-3 { "convicted" } else { "NOT CONVICTED" });
@@ -100,7 +129,7 @@ fn main() {
 
     // G-W1, light: lambda = 0, block by block against HAND-1's integrand
     {
-        let c0 = Carrier::new(0.0, st, false, false);
+        let c0 = mk(0.0, st, false, false);
         let (fwd, rev) = (beat_list(), beat_rev_list());
         let pp = PolPlant::default();
         let (mut e_thing, mut e_mirror, mut e_plant) = (0.0f64, 0.0f64, 0.0f64);
@@ -133,8 +162,8 @@ fn main() {
 
     // G-W3 at lambda = 1 on both lists, and P-W2
     for (rev, name) in [(false, "beat_list"), (true, "beat_rev_list")] {
-        let c = Carrier::new(1.0, st, rev, false);
-        let cp = Carrier::new(1.0, Plant5 { undressed_mass: true, ..st }, rev, false);
+        let c = mk(1.0, st, rev, false);
+        let cp = mk(1.0, Plant5 { undressed_mass: true, ..st }, rev, false);
         let (mut w, mut wp) = (0.0f64, 0.0f64);
         for r in &p3 {
             let k = [r[0], r[1], r[2]];
@@ -154,8 +183,8 @@ fn main() {
 
     // G-W8 at each lambda, P-W1
     for &lam in &lams {
-        let c = Carrier::new(lam, st, false, false);
-        let cp = Carrier::new(lam, Plant5 { copy_mirror: true, ..st }, false, false);
+        let c = mk(lam, st, false, false);
+        let cp = mk(lam, Plant5 { copy_mirror: true, ..st }, false, false);
         let (mut r8, mut rp) = (0.0f64, 0.0f64);
         for r in &p8 {
             let k = [r[0], r[1], r[2]];
@@ -174,8 +203,8 @@ fn main() {
 
     // G-W9 pointwise at q = 0 (uniform phi): the second-order shift of the filled phases; P-W8
     for &lam in &lams {
-        let c = Carrier::new(lam, st, false, false);
-        let cp = Carrier::new(lam, Plant5 { mirror_scalar_adjoint: true, ..st }, false, false);
+        let c = mk(lam, st, false, false);
+        let cp = mk(lam, Plant5 { mirror_scalar_adjoint: true, ..st }, false, false);
         let (mut g, mut gp, mut mean_p) = (0.0f64, 0.0f64, 0.0f64);
         for r in p8.iter().take(200) {
             let k = [r[0], r[1], r[2]];
@@ -200,9 +229,9 @@ fn main() {
         let tx = M4::tau_x();
         let (mut e, mut ep) = (0.0f64, 0.0f64);
         for &lam in &lams {
-            let c = Carrier::new(lam, st, false, false);
-            let cr = Carrier::new(lam, st, true, false);
-            let crp = Carrier::new(lam, st, true, true);
+            let c = mk(lam, st, false, false);
+            let cr = mk(lam, st, true, false);
+            let crp = mk(lam, st, true, true);
             for r in p8.iter().take(200) {
                 let k = [r[0], r[1], r[2]];
                 let rhs = tx.mul(&c.w([-k[0], -k[1], -k[2]])).mul(&tx);
@@ -225,9 +254,9 @@ fn main() {
     {
         let (mut e, mut ep) = (0.0f64, 0.0f64);
         for &lam in &lams {
-            let c = Carrier::new(lam, st, false, false);
-            let cr = Carrier::new(lam, st, true, false);
-            let crp = Carrier::new(lam, st, true, true);
+            let c = mk(lam, st, false, false);
+            let cr = mk(lam, st, true, false);
+            let crp = mk(lam, st, true, true);
             for r in &p1 {
                 let k = [r[0], r[1], r[2]];
                 let mut q = [0.0; 3];
@@ -256,7 +285,7 @@ fn main() {
     {
         let mut e = 0.0f64;
         for &lam in &[0.3, 0.7, 1.0, 0.25, 1.0 / 16.0, 1.0 / 64.0] {
-            let c = Carrier::new(lam, st, false, false);
+            let c = mk(lam, st, false, false);
             for (i, r) in p8.iter().take(60).enumerate() {
                 let k = [r[0], r[1], r[2]];
                 let mut q = [0.0; 3];

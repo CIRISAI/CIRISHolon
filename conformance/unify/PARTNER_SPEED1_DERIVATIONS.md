@@ -1,0 +1,47 @@
+# PARTNER-SPEED-1: the redraft's derivations, where they stand
+
+The review (`partner_speed1_prefreeze/REVIEW.md`, REDRAFT) asks for derivations before the stake can freeze. Ordered by
+the lead, 2026-12-14. Three are landed; three are owed, and the stake does not freeze until they are.
+
+## Landed
+
+1. **The mass the read uses (B1).** The compounded `K_b = 1 - prod_s (1 - lambda p_s)` (the tier PL's `pl_kb`,
+   `CompoundKeep.lean`), the carrier HAND-8 reads light against the electron on. `PartnerTrace.partner_frame` holds at
+   every angle, so the selectron's frame on it is `2 cos omega cos K_b`. HAND-5's and HAND-6's numbers
+   (`0.0213699295`, `0.034147230`, `d = +0.0127773`) are the first-order regime, `m = lambda G / 3`; they are stated
+   beside and not summed with the partner parts. The line's own prices on `K_b` are HAND-8's (its chain on the card);
+   `d_tot = d_HAND8 + delta_gamma^phi - delta_f^Y`, every part on `K_b`.
+2. **The beat photino (B4).** Route R's photon W has frame phase `w_f = w_B / 3`, `w_B = 2 asin sqrt(1 - s^2)`,
+   `s = (1/2) Re tr U_beat(l/2)`, propagator `1 / (4 sin(w_f / 2))`, on region F. Its partner is the frame walker with
+   eigenphase `w_f` on the axis of `U_beat(l/2)` (the photon at half momentum, as LORENTZ2's photino is
+   `U(l/2)^2`), and pairing it with the photon by LORENTZ2's identity fixes its weight:
+   `lean/CIRISHolon/PartnerBeat.lean`, `photino_norm`, `photino_Z_unique`: `Z = cos(w_f / 2) = cos(w_B / 6)` (zero
+   errors; the planted `1 / (2 sin(x/2))` refused). Restricted to F with the photon.
+3. **Two selectrons and their vertex (F1).** `PartnerTrace.partner_frame`: the carrier's spin trace is `2 cos omega` times
+   the mirror mixing, its Hermitian part `2 cos omega cos K_b` times the identity on the two blocks: two degenerate
+   complex scalars, one per block. The Yukawa vertex is block-diagonal, `sum_b phi_b* lambda^T eps psi_b` (each block's
+   selectron with that block's spin doublet), a 4x4 vertex; light's selectron loop carries the factor `2`, one per
+   block. The external state is HAND-5's (HAND-8's) projector `Q`, and the vertex sits after the full `W(p)` (F2).
+
+## Owed before the freeze (each a derivation, then a gate)
+
+4. **The selectron's gauging on the carrier (F3).** At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
+   (tr_spin W[A] + h.c.)` is not proportional to `1` on the mirror index; the time component enters LORENTZ2 T1''s
+   pencil with the Krein norm and the charge `e^{-3 i phi}` a beat. To write: `K[A]` to second order in `A`, the
+   seagull, the Ward identity (a G-W3-type gate) and light massless with the seagull in (a G-Z5-type gate).
+5. **The scalar cone's origin constant (B5).** The continuum massless complex scalar's static responses on the sphere,
+   in HAND-6's normalisation of `S`, giving `C_O^phi` and `C_long^phi` as HAND-6's survey gave `-1/(40 pi^2)` and
+   `1/(30 pi^2)`; its forms `Phi_E^phi`, `Phi_B^phi` and the origin's mean (the scalar cone is not covered by
+   `ConeCount.origin_cancels`). Needs item 4's normalisation.
+6. **The Yukawa loop's Route R origin constant (B5).** The photino-selectron loop's constant on F, beside the electron's
+   `1 / (24 pi^2)` (in the continuum `Sigma_Y = Sigma_gauge` for a Weyl fermion, LORENTZ2 section 3: to be derived on
+   F, not assumed), with the infrared gates G-IR(i), (ii) on the beat (F4).
+
+## Sizes by the record's analogues (for the tier's contract, once 4 to 6 fix the forms)
+
+- Light's selectron line in HAND-6's layout: the read `1.27e9` calls (`N = 288` with its ball), the checks `1.47e9`, the
+  step-halved line `0.90e9`: about `3.6e9` point calls, two scalars in one point.
+- The electron's photino-selectron line by Route R on F: level 3 `6.0e7` rule points, level 4 about eight times that.
+- On the processor at tier PL's measured rate (about `1e6` integrand points a second a thread for its integrand, this
+  session's quadrature: `166,000` points in under a second) the electron's line at level 3 is within reach (minutes);
+  light's line is not (about `3.6e9` heavier points: hours to days on two threads), so light's part is the card's.

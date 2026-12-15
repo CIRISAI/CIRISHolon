@@ -124,11 +124,43 @@ is owed for this note: the gap at `(3/16) X_0` follows from PLACE-MOVE-1's law, 
 > `116.55` it is `1.82` times the asked `2.200e-3` (`fails_at_first_law`); owed: the hand as a function of the frame (44,
 > 133).
 
-## Prior art, read
+## Prior art and convergent findings
 
-Nothing here is claimed new: the hand as a coupling times a one-loop price is the form of a speed-of-light counterterm in
-lattice gauge theory (the record's `kappa` follows LORENTZ-3), and `e^2 = (3/8) g^2` at unification is the SU(5)
-relation of Georgi and Glashow (1974), already credited on the record for `sin^2 theta_W = 3/8`.
+`PRIOR_ART.md` (main) was read for each result: rows C9 (`sin^2 theta_W = 3/8`), C14 and the "Lorentz violation of a fixed
+lattice" entry (the slowing's size, with Anber and Donoghue named for speeds that run toward each other), the
+"slowing `0.0205144`" entry (hep-lat/0001021 named, unread), and C63 (the amplitude frozen at horizon exit). Web searches
+were made with generic terms only, standard mode, extended where thin. What was opened is the search tool's abstract
+or summary of each source; no full text was opened. The status column says so.
+
+| result here | source | what they showed | how ours relates | read |
+|---|---|---|---|---|
+| `hand_is_light_share`: light's coupling squared `3/16 = (3/8)(1/2)` | Georgi and Glashow, "Unity of all elementary-particle forces", Phys. Rev. Lett. 32, 438 (1974); Georgi, Quinn and Weinberg, "Hierarchy of interactions in unified gauge theories", Phys. Rev. Lett. 33, 451 (1974), DOI 10.1103/PhysRevLett.33.451 | `sin^2 theta_W = 3/8` at unification in SU(5), so `e^2 = (3/8) g^2` there; the running of the three couplings from the unification scale | **Convergent finding, credited** (row C9 holds the `3/8`). Ours: `g^2 = 1/2` and `e^2 = 3/16` from the whole on the sixteen, held from the cell to `M*` | INSPIRE abstract (33, 451); ADS record (32, 438) |
+| the hand as a one-loop speed-of-light term per unit of `e^2` | Groote and Shigemitsu, "One-loop self energy and renormalization of the speed of light for some anisotropic improved quark actions", Phys. Rev. D 62, 014508 (2000), hep-lat/0001021; Collins, Perez, Sudarsky, Urrutia and Vucetich, Phys. Rev. Lett. 93, 191301 (2004), gr-qc/0403053 (row C14) | the one-loop speed-of-light coefficient `C0` of a lattice action, tuned so the dispersion is right, mild in the anisotropy; a lattice cutoff's interaction slows a particle by an amount that does not shrink with the cell | **Close relative**: the same one-loop form on lattice gauge actions. Ours is the walk's own price, and the hand is a turn of the walk | arXiv abstract (hep-lat/0001021); C14 as recorded |
+| `hand_steady`, and the owed object, a hand that changes with the frame | Anber and Donoghue, "The emergence of a universal limiting speed", Phys. Rev. D 83 (2011), arXiv:1102.0789; "Limiting velocities as running parameters and superluminal neutrinos", arXiv:1110.0132 | limiting speeds that differ at high energy run toward one speed at low energy under the renormalization group, through each field's self-energy | **Close relative, and the nearest form of the owed object**: a speed difference that is a function of scale. Ours: where the coupling does not run (cell to `M*`), the hand does not change | arXiv abstracts |
+| the owed object, a walk's turn as a function of time | Bañuls and coauthors, quant-ph/0510046; Phys. Rev. A 88, 042301 (2013), arXiv:1212.5821 (the authors are not shown in the result opened); Arrighi and Di Molfetta, arXiv:1906.04483 | walks whose coin changes with time, with a continuum limit; walks with time- and space-dependent angles whose limit is a Dirac fermion in curved spacetime, including synchronous coordinates | **Close relative**: a coin angle that is a function of the time. None of them derives the angle's time dependence from the walk; that is what the owed object asks | arXiv abstracts and the PRA PDF's first page as summarised |
+| which write the sky keeps, set at the last move's frame (the premise from `RipplesEpoch`) | Perez, Sahlmann and Sudarsky, "On the quantum origin of the seeds of cosmic structure", Class. Quant. Grav. 23, 2317 (2006); arXiv:1502.00921 (Eur. Phys. J. C, 2015; authors not shown in the result opened); arXiv:1610.03091; arXiv:1709.06237 | the spectrum `P(k) = (C/pi^2) k^(n_s - 1) Q(k eta_k^c)` is set by each mode's collapse time `eta_k^c`; `eta_k^c = A / k` gives the standard spectrum, `A / k + B` adds a running | **Close relative, convergent in form**: an amplitude fixed at the frame of the last change of the read. Ours: the change is a move of the read's place with `c = 0`, and its frame is what the hand sets | arXiv abstracts |
+| the same, as a basis that stops changing | Kiefer and Lohmar, "Pointer states for primordial fluctuations", astro-ph/0610700; Burgess and coauthors, arXiv:1408.5002 | decoherence after Hubble exit, the pointer basis close to the field amplitudes at large squeezing | **Close relative** (row C63 credits horizon exit) | arXiv abstracts |
+| a coupling that changes with the cosmic epoch | Mosquera and coauthors, "Time variation of the fine structure constant in the early universe and the Bekenstein model", Astron. Astrophys. 478, 675 (2008), arXiv:0707.0661 | under Bekenstein's scalar coupling, nucleosynthesis and the CMB are consistent with no variation of `alpha` | **Close relative, in agreement**: the coupling steady across the epochs, as `hand_steady` uses from the cell to `M*` | arXiv abstract |
+| `meets_iff`, `meets_frame`, `steady_never_whole`, the `fails_*` bounds | none | — | **No match found**: arithmetic on the record's numbers. Searched: "quantum walk time-dependent coin decaying coin parameter continuum limit expanding universe"; "quantum cellular automaton cosmology expanding lattice time-dependent coupling Dirac quantum walk curved spacetime FRW" | — |
+
+Searches made (generic terms): "quantum walk time-dependent coin decaying coin parameter continuum limit expanding
+universe"; "quantum cellular automaton cosmology expanding lattice time-dependent coupling Dirac quantum walk curved
+spacetime FRW"; "collapse models primordial perturbations amplitude set at last collapse inflation"; "objective collapse
+primordial spectrum amplitude determined by time of collapse of each mode" (extended); "decoherence of primordial
+perturbations measurement pointer basis freezes horizon exit"; "running of the speed of light and electron speed toward
+each other renormalization group Lorentz violation"; "coupling constant decreasing with cosmic time cosmological epoch
+varying fine structure constant early universe"; "one-loop renormalization speed of light anisotropic lattice fermion
+action"; "Georgi Quinn Weinberg 1974 sin^2 theta_W 3/8".
+
+### Proposed PRIOR_ART.md rows
+
+> | C9 (add) | the hand at light's share, `e^2 = (3/8) g^2 = 3/16`, steady from the cell to `M*` (`lean/CIRISHolon/HandEpoch.lean`, `hand_is_light_share`) | Georgi, Quinn and Weinberg, Phys. Rev. Lett. 33, 451 (1974), DOI 10.1103/PhysRevLett.33.451 | **Convergent finding, credited**: `3/8` at unification and the couplings' run from it are theirs. Ours: `g^2 = 1/2` from the whole on the sixteen, with no running above `M*` | abstract read |
+
+> | C68 | the hand that gives the electron and light one speed, a one-loop term per unit of `e^2`, and its steadiness where the coupling is steady (`HandEpoch.lean`, `hand_steady`; `conformance/omega/HAND_EPOCH_NOTE.md`) | Groote and Shigemitsu, Phys. Rev. D 62, 014508 (2000), hep-lat/0001021; Anber and Donoghue, Phys. Rev. D 83 (2011), arXiv:1102.0789, and arXiv:1110.0132 | **Close relative**: the one-loop speed-of-light coefficient of a lattice action is theirs; limiting speeds that run toward one under the renormalization group are Anber and Donoghue's, the nearest form of the owed hand as a function of the frame | abstracts read |
+
+> | C69 | the owed object: the walk's turn as a function of the frame (`HAND_EPOCH_NOTE.md`) | Bañuls and coauthors, quant-ph/0510046; Phys. Rev. A 88, 042301 (2013), arXiv:1212.5821; Arrighi and Di Molfetta, arXiv:1906.04483 | **Close relative**: walks whose coin changes with time, and their curved-spacetime Dirac limit, are theirs. The time dependence there is given; here it is owed from the walk | abstracts read |
+
+> | C70 | an amplitude set at the frame of the last change of the read (`RipplesEpoch.lean`, `HandEpoch.lean`) | Perez, Sahlmann and Sudarsky, Class. Quant. Grav. 23, 2317 (2006); arXiv:1502.00921; arXiv:1610.03091, arXiv:1709.06237; Kiefer and Lohmar, astro-ph/0610700 | **Close relative, convergent in form**: the spectrum set by each mode's collapse time, `P(k)` a function of `k eta_k^c`, is theirs; the pointer basis after Hubble exit is Kiefer and Lohmar's. Ours: the change is a move of the read's place with `c = 0` | abstracts read |
 
 misfits: M-REGIME (every number's regime stated: `X` at its strength, `e^2` at its scale, H0's frames),
 M-SPINE-UNREAD (`Whole.whole_of_sixteen`, `ForceWholeCarry.no_run_on` read and used)

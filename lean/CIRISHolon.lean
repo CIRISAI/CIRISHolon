@@ -144,3 +144,4 @@ import CIRISHolon.ReaderWalks
 import CIRISHolon.NextOrderMixing
 import CIRISHolon.EndToEndShort
 import CIRISHolon.RelationalEndToEnd
+import CIRISHolon.FinalThree

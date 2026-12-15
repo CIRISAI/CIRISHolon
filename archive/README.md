@@ -361,3 +361,10 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman before the fourth landing's text | `STEELMAN.md`: the antiparticle, gauge-group, gauge-couplings, other-masses, neutrino, one-top-speed and early-universe cells, the tower's floors 1 and 2, "The partners" and the chain's counts in "The owed edges" |
 | `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "Derived" and "In part" |
+
+## 2026-12-15d
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the fifth landing | `STEELMAN.md`: the one-top-speed, early-universe, other-masses and gauge-couplings cells, the reads after every hop on fresh readers against one kept reader, the scheme of the `8 pi`, and the neutrino blocks |
+| `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "In part" and "Owed" |

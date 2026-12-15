@@ -717,6 +717,7 @@ The sources are opened in
   (hep-ph/9711393). TURN-BREAK: no breaking of the copies' turn the walk holds rides the beat bit
   (`beat_bit_is_a_beat`). Owed: a change of the read from one beat to the next that breaks the copies' turn, whose size
   sets `V_us`.
+  Owed: what a reader kept across beats and changed by each read does to the copies' turn.
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
@@ -871,6 +872,14 @@ The sources are opened in
   CPT discharges the antiparticle premises at every wave number (`WalkCPT.lean`); the gauge group linked
   (`EndToEndGroup.link_gauge_group`). Owed: the carrier's own loop on the walk, which says what the cell's `8 pi` is a
   coupling of at `M*`.
+  The reading of the cell's `8 pi` (2026-12-15, `conformance/unify/SCHEME_READ.md`, `lean/CIRISHolon/SchemeRead.lean`,
+  branch `unify/carrier-response`): the derivation's `8 pi` is the act's share at every scale of `[M*, cell]`
+  (`whole_of_sixteen`'s `hg`, `chain_first_order`'s `hfill`, `carry_paid`'s `hol`), no subtraction scheme. Run at `M*`
+  (common scale / split root, GeV): the act at `-8/pi`, `22.5863`, no root; DR-bar `25.1327`, `796.62` / `690.50`;
+  `8 pi` as MS-bar, `25.0001` and `24.9205`, `617.57` / `530.62` and `530.16` / none. The survey's MS-bar line
+  (`SURVEY_LAST_COUPLING.md` line 37) sets the DR-bar `8 pi` written in MS-bar against a DR-bar start; taken as DR-bar
+  starts, `25.2654` and `25.3449` put the partners at `1027.88` and `1197.88` GeV. Owed: the act's chance at one loop
+  as a response of the light species at `M*` (`SLOW_NODES.md`).
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -1114,6 +1123,9 @@ The sources are opened in
   exactly when positive somewhere, and PARTNER-SPEED-1 line D reads its sign at strength one. PARTNER-SPEED-1 frozen
   (`PARTNER_SPEED1_STAKE.md`, `b7dc0d4c`, after two reviews), amendment 1 committed alone (every placement printed beside),
   branch `unify/partner-scale`, `36bebf87`; not run.
+  The reads after every hop (2026-12-15, `lean/CIRISHolon/ReadStack.lean`, `conformance/unify/READ_STACK.md`): owed: the
+  difference of the two prices at one bit a beat on one kept reader; the hand's reads so far take a whole read after every
+  hop on a fresh reader.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

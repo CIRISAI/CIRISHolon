@@ -1,0 +1,1 @@
+amendment 1's bar at box 21, T2s1o0x12: 108 of 108 modes converged; P-CONV (the bar over 2^20): 0 of 108: CONVICTED

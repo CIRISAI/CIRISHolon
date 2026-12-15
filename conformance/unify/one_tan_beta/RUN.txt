@@ -1,0 +1,25 @@
+grace-sched: 201141-fb7498 queued: holon:one_tan_beta run, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 201141-fb7498 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/one_tan_beta
+ONE-TAN-BETA; y_H = 1/sqrt 3 = 0.5773502691896258; m_c = 1.1763 +- 0.000253 at the cell 4 sqrt(ln 2) / 3 (THIRD-JOIN-1 amendment 4); F_half = 0.5, F_coup = 1.53446 (JOIN-RATE-1); masses engine predict, Point::new (Delta_b = 0), window m_S = 833, 1000, 2764 GeV
+X_c = m_c / (F_half F_coup) = 1.53318: the product of F_y F_susy F_U at which the join closes at y_H
+the join's factor as the owed product, X = sqrt 3: X = 1.732051  m = F_half F_coup X = 1.328881  y_J = y_H sqrt(m_c / m) = 0.543194 +- 5.8e-5
+  m_S = 833: tan beta = 48.0297 [48.0276, 48.0318]  m_t = 170.900 GeV [170.896, 170.905]  m_t - 172.57 = -1.670 GeV (-0.97 %, -5.76 of 0.29)  M_U = 1.5950e16  alpha_s = 0.12030
+  m_S = 1000: tan beta = 48.0819 [48.0798, 48.0840]  m_t = 170.772 GeV [170.767, 170.776]  m_t - 172.57 = -1.798 GeV (-1.04 %, -6.20 of 0.29)  M_U = 1.5021e16  alpha_s = 0.11969
+  m_S = 2764: tan beta = 48.3454 [48.3432, 48.3476]  m_t = 169.993 GeV [169.988, 169.998]  m_t - 172.57 = -2.577 GeV (-1.49 %, -8.89 of 0.29)  M_U = 1.0776e16  alpha_s = 0.11638
+the owed product at one, X = 1: X = 1.000000  m = F_half F_coup X = 0.767230  y_J = y_H sqrt(m_c / m) = 0.714884 +- 7.7e-5
+  m_S = 833: tan beta = 52.9558 [52.9541, 52.9576]  m_t = 180.602 GeV [180.599, 180.606]  m_t - 172.57 = +8.032 GeV (+4.65 %, +27.70 of 0.29)  M_U = 1.5684e16  alpha_s = 0.11998
+  m_S = 1000: tan beta = 53.0397 [53.0379, 53.0414]  m_t = 180.600 GeV [180.597, 180.603]  m_t - 172.57 = +8.030 GeV (+4.65 %, +27.69 of 0.29)  M_U = 1.4760e16  alpha_s = 0.11933
+  m_S = 2764: tan beta = 53.4758 [53.4740, 53.4777]  m_t = 180.485 GeV [180.482, 180.488]  m_t - 172.57 = +7.915 GeV (+4.59 %, +27.29 of 0.29)  M_U = 1.0545e16  alpha_s = 0.11588
+the record's X_c (check: y_J = y_H): X = 1.533178  m = F_half F_coup X = 1.176300  y_J = y_H sqrt(m_c / m) = 0.577350 +- 6.2e-5
+  m_S = 833: tan beta = 49.1995 [49.1975, 49.2016]  m_t = 173.363 GeV [173.359, 173.368]  m_t - 172.57 = +0.793 GeV (+0.46 %, +2.74 of 0.29)  M_U = 1.5899e16  alpha_s = 0.12025
+  m_S = 1000: tan beta = 49.2588 [49.2568, 49.2609]  m_t = 173.266 GeV [173.262, 173.270]  m_t - 172.57 = +0.696 GeV (+0.40 %, +2.40 of 0.29)  M_U = 1.4972e16  alpha_s = 0.11963
+  m_S = 2764: tan beta = 49.5611 [49.5590, 49.5632]  m_t = 172.651 GeV [172.647, 172.656]  m_t - 172.57 = +0.081 GeV (+0.05 %, +0.28 of 0.29)  M_U = 1.0735e16  alpha_s = 0.11631
+the top's own tan beta at m_S = 1000:
+  m_t = 172.28: tan beta = 48.7881  y_u = 0.563295  the join closes there at m = m_c (y_H / y_u)^2 = 1.23574, X = 1.61065 (X / sqrt 3 = 0.92991)
+  m_t = 172.57: tan beta = 48.9258  y_u = 0.567349  the join closes there at m = m_c (y_H / y_u)^2 = 1.21814, X = 1.58771 (X / sqrt 3 = 0.91666)
+  m_t = 172.86: tan beta = 49.0641  y_u = 0.571468  the join closes there at m = m_c (y_H / y_u)^2 = 1.20064, X = 1.56490 (X / sqrt 3 = 0.90350)
+MASSES-1's bar at m_S = 1000: the top at the join's tan beta meets for m_t in [167.2621, 178.2062] GeV
+  edge m_t = 167.2621: tan beta = 46.4960  y_u = 0.501876  X = 2.02898
+  edge m_t = 178.2062: tan beta = 51.7425  y_u = 0.661965  X = 1.16628
+the product F_y F_susy F_U for which one tan beta serves the join and the top under MASSES-1's bar: [1.1663, 2.0290]
+grace-sched: 201141-fb7498 done: rc 0, 82 s, need 0 GB (memory.peak 0, estimate 1)

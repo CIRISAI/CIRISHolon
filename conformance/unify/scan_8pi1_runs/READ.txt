@@ -1,0 +1,24 @@
+SCAN-8PI-1 (stake d11f1a44): 1/alpha_U = 8 pi (bits 0x403921fb54442d18) at M_h = 1.353e16 GeV; mode read; plant None
+G-HALF: GREEN 1/alpha_em 1.2795100000000008e2 sin2 2.3196154277428394e-1 alpha_s 1.1739215696134919e-1 y_U 5.9969999023586040e-1 top bit-equal true
+G-SIGN: GREEN delta [0.39788735772973827, 0.6631455962162304, 0.6366197723675812] r [0.9954860581756104, 0.9962368800920821, 1.0081025636123149] (bar [0.98, 1.02])
+G-SURV: GREEN survivors 3851 pass the cut 3440 (record 3851, 3440)
+G-OFF: GREEN sums [2.5, 4.166666666666666, 4.0] offsets at m_S [0.0, 0.0, 0.0]
+G-TAU: GREEN calls failing the bracket check: 0
+G-ERR: GREEN survivors with Err or a non-finite value: 0
+gates: ALL GREEN
+
+== the staked lines ==
+Line N: survivors keeping all three couplings under the 1 % rule: 0 of 3851; N-NONE
+Line C: of those, passing the coloured cut: 0; C-NOT-READ
+
+== printed beside, deciding nothing ==
+each coupling alone: 1/alpha_em 0, sin2 theta_W 386, alpha_s 0 of 3851
+  1/alpha_em: min 124.639164 median 125.816085 max 126.623820 (measured 127.951 +- 0.009)
+  sin2 theta_W: min 0.225998 median 0.227649 max 0.231421 (measured 0.23122 +- 0.00004)
+  alpha_s: min 0.121944 median 0.138924 max 0.147102 (measured 0.1179 +- 0.0009)
+  alpha_s over the 3440 survivors passing the cut: min 0.130569 median 0.139277 max 0.147102
+N at M_h = 1.3529e16: 0
+HALF-1's common point at tan beta 48.9, zero offsets: 1/alpha_em 127.980993 sin2 0.232007 alpha_s 0.117286
+Higgs, Eq. (9), OUTSIDE the formula's stated range (stops above 1.5 TeV), over all survivors (3851): x > sqrt 6 at 0; Q <= 1500 GeV at 0; m_h min 111.622 median 113.559 max 120.603 GeV; inside [122.25, 128.25] at 0
+beside: finite SU(5), 121 to 126 GeV with coloured partners above 1.5 TeV (Heinemeyer, Mondragon, Zoupanos, arXiv:1201.5171)
+DONE

@@ -1,0 +1,12 @@
+br3ref mirror: tag T1s1o0x12, L 21, eps 3.051757812e-5, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag T1s1o0x12, L 21, eps 3.051757812e-5, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 115347-9f9719 queued: holon:c131 turn-spread1 referee kernel mode L21 G-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 115347-9f9719 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-tspread/L21/BT.req /home/emoore/CIRISHolon/.claude/data-tsp
+br1ref answer kernel: 96 requests
+grace-sched: 115347-9f9719 done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 115350-ef61a4 queued: holon:c131 turn-spread1 referee kernel mode L21 P-BITS, peak 1.5 GB (declared), cap 3 GB, low
+grace-sched: 115350-ef61a4 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-tspread/L21/PB.req /home/emoore/CIRISHolon/.claude/data-tsp
+br1ref answer kernel: 96 requests
+grace-sched: 115350-ef61a4 done: rc 0, 2 s, need 0 GB (memory.peak 0, estimate 1.5)
+G-BITS box 21: 96 of 96 referee series equal lane R's bit for bit; P-BITS (the three sizes each moved by 1e-9): 96 of 96 differ
+G-BITS box 21 GREEN; P-BITS CONVICTED

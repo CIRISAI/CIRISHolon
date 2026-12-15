@@ -1,0 +1,15 @@
+br3ref mirror: tag C0x78, L 15, eps 5.986401255e-4, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C0x34, L 15, eps 5.986401255e-4, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C0, L 15, eps 5.986401255e-4, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C0x14, L 15, eps 5.986401255e-4, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C0x18, L 15, eps 5.986401255e-4, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C78, L 15, eps 1.196738754e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C34, L 15, eps 1.196738754e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C1, L 15, eps 1.196738754e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C14, L 15, eps 1.196738754e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C18, L 15, eps 1.196738754e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C2x78, L 15, eps 2.389136025e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C2x34, L 15, eps 2.389136025e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C2, L 15, eps 2.389136025e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C2x14, L 15, eps 2.389136025e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+br3ref mirror: tag C2x18, L 15, eps 2.389136025e-3, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped

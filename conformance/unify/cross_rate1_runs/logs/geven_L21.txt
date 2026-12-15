@@ -1,0 +1,7 @@
+G-EVEN box 21, turn 9.7656250e-4: 108 of 108 (largest difference 2.146e-14); median angle 2.06369e-2 rad, largest 2.29912e-2
+G-EVEN box 21, turn 1.9531250e-3: 108 of 108 (largest difference 2.137e-14); median angle 4.12788e-2 rad, largest 4.59821e-2
+G-EVEN box 21, turn 3.9062500e-3: 108 of 108 (largest difference 2.143e-14); median angle 8.25969e-2 rad, largest 9.19614e-2
+P-EVEN turn 0: G-EVEN fails at 108 of 108
+P-EVEN turn 1: G-EVEN fails at 108 of 108
+P-EVEN turn 2: G-EVEN fails at 108 of 108
+G-EVEN box 21 GREEN; P-EVEN CONVICTED

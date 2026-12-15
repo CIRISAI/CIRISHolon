@@ -1,0 +1,16 @@
+br3ref mirror: tag Z34, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+grace-sched: 104508-b9a400 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/emoore/CI
+mr1_run: 432 of 432 records answered
+lane L15 Z34: 432 requests, elapsed 287.1 s at 3 threads
+br3ref mirror: tag Z12, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+grace-sched: 104955-200d34 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z12.req /home/emoore/CI
+mr1_run: 432 of 432 records answered
+lane L15 Z12: 432 requests, elapsed 19.1 s at 3 threads
+br3ref mirror: tag Z14, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 72 mirror modes, 432 requests, 0 skipped
+grace-sched: 105014-4a0385 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z14.req /home/emoore/CI
+mr1_run: 432 of 432 records answered
+lane L15 Z14: 432 requests, elapsed 17.4 s at 3 threads
+G-ZERO box 15, strength 3/4: the 5 sector starts keep their weight at 72 of 72 modes (largest 1.739e-13 against 6.821e-12); Gamma_b = 1.984509387e-1
+G-ZERO box 15, strength 1/2: the 5 sector starts keep their weight at 72 of 72 modes (largest 1.735e-13 against 6.821e-12); Gamma_b = 1.132349527e-1
+G-ZERO box 15, strength 1/4: the 5 sector starts keep their weight at 72 of 72 modes (largest 1.729e-13 against 6.821e-12); Gamma_b = 5.080766228e-2
+G-ZERO box 15 GREEN

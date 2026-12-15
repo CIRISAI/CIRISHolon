@@ -1,0 +1,14 @@
+== FILL-WRITE-1 read. kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; cell a 1.1100728148769303 K 2.8641865924810377e0 kappa 0.03936503864352331 z_first 0.010443364214395068 n' 20356.383029616172; b_A 0.0000703
+A2 +1.2540075e-3 (order 1.0011, e 5.2069e-4); A_W +1.2518959e-3 (order 1.0013, e 2.5230e-4), z_s 0.01044463 (index 40), i_W 1051
+R_W 0.9983161, tol_R 7.7169e-4, tol_A 2.6829e-4; |R_W - 1| + tol_R 2.4556e-3; kernel = referee: true; G-RICH: true
+BRANCH line W: W-INSIDE
+BRANCH line A: A-AGREES; R_W - 0.998384 = -6.7893e-5 against tol_A + b_A = 3.3859e-4
+view P (i) write phase alone (handover at x_ref): 1 - A/A2 9.5129e-4 against the arithmetic's 0.0009509
+view P (ii) handover alone: 1 - A2_W/A2 7.3282e-4 against the arithmetic's 0.0006653
+beside R-REF: A2_W +1.2530886e-3; R_W' = A_W / A2_W 0.9990482, tol_R 7.7275e-4; the branch it would fire: W-INSIDE
+beside W9s: R 0.9979824, tol_R 7.0279e-4, tol_A 3.3693e-4, order 1.0014; the branch it would fire: W-INSIDE
+beside W9l: R 0.9986261, tol_R 8.5951e-4, tol_A 1.8066e-4, order 1.0013; the branch it would fire: W-INSIDE
+beside W3: R 0.9996867, tol_R 1.0044e-3, tol_A 3.6719e-5, order 1.0011; the branch it would fire: W-INSIDE
+beside width a=1: A2 +1.1526444e-3 (record +1.1526444e-3); R_W 0.9981286, tol_R 7.3731e-4; the branch it would fire: W-INSIDE
+beside width a=3.53 (B-OVERFULL 4.987: H0's first frame overfills the record's capacity at this width): A2 +2.7845896e-3 (record +2.7845896e-3); R_W 0.9993878, tol_R 9.3645e-4; the branch it would fire: W-INSIDE
+cells walked: 11; kernel = referee in every bit on every cell (G-K): true

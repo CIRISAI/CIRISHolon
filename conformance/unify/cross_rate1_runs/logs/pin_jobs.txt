@@ -1,0 +1,3 @@
+grace-sched: 214426-681edb queued: holon:c131 cross-rate1 G-FORM-PIN, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 214426-681edb running (cap 2.0 GB, KSM merge on): nice -n 19 bash -c for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- $r; node '/home/emoore/CIRISHolon/.claude/wt-xrate-run/co
+grace-sched: 214426-681edb done: rc 0, 157 s, need 0.12 GB (memory.peak 0.16, estimate 0.5)

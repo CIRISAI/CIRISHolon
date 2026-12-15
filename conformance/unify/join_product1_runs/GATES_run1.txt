@@ -1,0 +1,8 @@
+G-SM-PIN: decomposed Gamma_0 at the paper's running: 5.19329e-3 at 1e7 against 5.19e-3, 4.83225e-3 at 1e13 against 4.83e-3, each +- 0.005e-3: GREEN
+G-COUP: Gamma_0 / 4.83e-3 = 1.534463 against 1.53446 (six figures); decomposed against gamma97 relative 0.00e0 against 1.42e-14: GREEN
+G-REDUCE: Gamma_y(y = 0) - Gamma_0 = 0e0; Gamma_3(w = 0) - Gamma_2 = 0e0, EXACT: GREEN
+G-CAS: C2(16) = 45/8, C2(5bar) = 12/5, C2(10) = 18/5, C2_SM(L) = 3/4, dG = 39/4, 201/20 (SO(10)), 33/10, 6/1 (SU(5)), EXACT: RED
+G-W: w_m(0) = 0.999999999999955, w_n(0) = 0.999999999999950; massless 2.467401100272 against pi^2/4 = 2.467401100272, 2.404113806319 against 2 zeta(3) = 2.404113806319; w_m at M_U/T* with 2^15 and 2^16: 0.461408602699495, 0.461408602699484: GREEN
+G-MONO: y_u(40) = 0.371770, y_u(57) = 0.935164, 35 points: GREEN
+G-END: X_c = 1.533175: y_J = 0.577350269190 against y_H, tan beta 49.2588 against 49.2588, top 173.266 against 173.266: GREEN
+GATES RED

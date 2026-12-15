@@ -1,0 +1,82 @@
+br3ref mirror: tag C0, L 21, eps 9.765625000e-4, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C0, L 21, eps 1.953125000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 194326-a6fae6 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 C0: 648 requests, elapsed 565.8 s at 3 threads
+grace-sched: 195252-bfdb71 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C0: 648 requests, elapsed 34.3 s at 3 threads
+br3ref mirror: tag C0x34, L 21, eps 9.765625000e-4, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C0x34, L 21, eps 1.953125000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 195327-b97df3 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x34.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C0x34: 648 requests, elapsed 36.6 s at 3 threads
+grace-sched: 195404-83efea running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x34.req /home/
+mr1_run: 648 of 648 records answered
+lane L21 C0x34: 648 requests, elapsed 39.0 s at 3 threads
+br3ref mirror: tag C0x14, L 21, eps 9.765625000e-4, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C0x14, L 21, eps 1.953125000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 195443-86547f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x14.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C0x14: 648 requests, elapsed 46.5 s at 3 threads
+grace-sched: 195530-15f15f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x14.req /home/
+mr1_run: 648 of 648 records answered
+lane L21 C0x14: 648 requests, elapsed 46.7 s at 3 threads
+br3ref mirror: tag C1, L 21, eps 1.953125000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C1, L 21, eps 3.906250000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 195617-ec1c20 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C1.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 C1: 648 requests, elapsed 57.6 s at 3 threads
+grace-sched: 195715-d0cdd4 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C1.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C1: 648 requests, elapsed 41.1 s at 3 threads
+br3ref mirror: tag C34, L 21, eps 1.953125000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C34, L 21, eps 3.906250000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 195756-8c4219 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C34.req /home/emoor
+mr1_run: 648 of 648 records answered
+lane L21 C34: 648 requests, elapsed 38.7 s at 3 threads
+grace-sched: 195835-6e796c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C34.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 C34: 648 requests, elapsed 37.5 s at 3 threads
+br3ref mirror: tag C14, L 21, eps 1.953125000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C14, L 21, eps 3.906250000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 195913-cbed93 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C14.req /home/emoor
+mr1_run: 648 of 648 records answered
+lane L21 C14: 648 requests, elapsed 46.1 s at 3 threads
+grace-sched: 195959-88b6bd running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C14.req /home/em
+mr1_run: 648 of 648 records answered
+lane L21 C14: 648 requests, elapsed 42.1 s at 3 threads
+br3ref mirror: tag C2, L 21, eps 3.906250000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C2, L 21, eps 7.812500000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 200042-1f32a5 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2.req /home/emoore
+mr1_run: 648 of 648 records answered
+lane L21 C2: 648 requests, elapsed 43.3 s at 3 threads
+grace-sched: 200125-e59d5e running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C2: 648 requests, elapsed 143.5 s at 3 threads
+br3ref mirror: tag C2x34, L 21, eps 3.906250000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C2x34, L 21, eps 7.812500000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 200349-a6a01d running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x34.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C2x34: 648 requests, elapsed 48.0 s at 3 threads
+grace-sched: 200437-1e382d running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x34.req /home/
+mr1_run: 648 of 648 records answered
+lane L21 C2x34: 648 requests, elapsed 155.5 s at 3 threads
+br3ref mirror: tag C2x14, L 21, eps 3.906250000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag C2x14, L 21, eps 7.812500000e-3, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 200713-44f9f4 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x14.req /home/emo
+mr1_run: 648 of 648 records answered
+lane L21 C2x14: 648 requests, elapsed 35.2 s at 3 threads
+grace-sched: 200748-f2a4bf running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x14.req /home/
+mr1_run: 648 of 648 records answered
+lane L21 C2x14: 648 requests, elapsed 80.4 s at 3 threads
+G-REPLAY C0: equal; P-REPLAY differs
+G-REPLAY C0x34: equal; P-REPLAY differs
+G-REPLAY C0x14: equal; P-REPLAY differs
+G-REPLAY C1: equal; P-REPLAY differs
+G-REPLAY C34: equal; P-REPLAY differs
+G-REPLAY C14: equal; P-REPLAY differs
+G-REPLAY C2: equal; P-REPLAY differs
+G-REPLAY C2x34: equal; P-REPLAY differs
+G-REPLAY C2x14: equal; P-REPLAY differs
+G-REPLAY GREEN: 9 of 9 equal; P-REPLAY 0 of 9 equal: CONVICTED

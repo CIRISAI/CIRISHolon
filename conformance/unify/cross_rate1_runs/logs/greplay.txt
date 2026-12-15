@@ -1,0 +1,10 @@
+G-REPLAY C0: equal
+G-REPLAY C1: equal
+G-REPLAY C2: equal
+G-REPLAY C34: equal
+G-REPLAY C14: equal
+G-REPLAY C0x14: equal
+G-REPLAY C0x34: equal
+G-REPLAY C2x14: equal
+G-REPLAY C2x34: equal
+G-REPLAY GREEN: 9 of 9 equal; P-REPLAY CONVICTED

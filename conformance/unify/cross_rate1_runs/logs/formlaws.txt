@@ -1,0 +1,25 @@
+grace-sched: 194015-e16387 queued: holon:c131 cross-rate1 formlaws, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 194015-e16387 running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/cross_host.mjs formlaws /home/emoore/CIRISHolon/.claude/data-xrate
+X1 box 15 j 0: chi 7.242589e-3, bracketed 54 of 72 (not 18, a name lost 0); Gamma_x,form 4.432970e-2 (median interval in ln 0.0921); t_x 0.22053; Gamma_x / chi 6.1207
+X1 box 15 j 1: chi 1.447816e-2, bracketed 72 of 72 (not 0, a name lost 0); Gamma_x,form 7.778041e-2 (median interval in ln 0.0928); t_x 0.36543; Gamma_x / chi 5.3723
+X1 box 15 j 2: chi 2.890005e-2, bracketed 72 of 72 (not 0, a name lost 0); Gamma_x,form 1.488400e-1 (median interval in ln 0.1003); t_x 0.61657; Gamma_x / chi 5.1502
+X1 box 21 j 0: chi 7.242589e-3, bracketed 90 of 108 (not 18, a name lost 0); Gamma_x,form 4.055703e-2 (median interval in ln 0.0862); t_x 0.27264; Gamma_x / chi 5.5998
+X1 box 21 j 1: chi 1.447816e-2, bracketed 72 of 108 (not 36, a name lost 0); Gamma_x,form 7.603762e-2 (median interval in ln 0.0394); t_x 0.47118; Gamma_x / chi 5.2519
+X1 box 21 j 2: chi 2.890005e-2, bracketed 72 of 108 (not 36, a name lost 0); Gamma_x,form 1.212953e-1 (median interval in ln 0.1031); t_x 0.67395; Gamma_x / chi 4.1971
+X1 box 27 j 0: chi 7.242589e-3, bracketed 72 of 108 (not 36, a name lost 0); Gamma_x,form 5.709856e-2 (median interval in ln 0.0559); t_x 0.45534; Gamma_x / chi 7.8837
+X1 box 27 j 1: chi 1.447816e-2, bracketed 36 of 108 (not 72, a name lost 0); Gamma_x,form 7.132549e-2 (median interval in ln 0.1806); t_x 0.54543; Gamma_x / chi 4.9264
+X1 box 27 j 2: chi 2.890005e-2, bracketed 36 of 108 (not 72, a name lost 0); Gamma_x,form 3.756420e-2 (median interval in ln 0.4728); t_x 0.31680; Gamma_x / chi 1.2998
+X1 (pair 1 odd against pair 2 even): kappa 0.45485 (form's own zero cell 0.68352), lambda -0.66589 (form's own zero cell 1.67466, drift 2.6760); C_form(chi_0 = 1.447816e-2) = 4.580753e+0, band in ln 0.4728 (2.8550e+0 to 7.3496e+0)
+X2 box 15 j 0: chi 7.242589e-3, bracketed 18 of 72 (not 45, a name lost 9); Gamma_x,form 2.831235e-2 (median interval in ln 0.0007); t_x 0.14470; Gamma_x / chi 3.9091
+X2 box 15 j 1: chi 1.447816e-2, bracketed 45 of 72 (not 18, a name lost 9); Gamma_x,form 4.346305e-2 (median interval in ln 0.0572); t_x 0.21654; Gamma_x / chi 3.0020
+X2 box 15 j 2: chi 2.890005e-2, bracketed 63 of 72 (not 0, a name lost 9); Gamma_x,form 8.280845e-2 (median interval in ln 0.2618); t_x 0.38568; Gamma_x / chi 2.8653
+X2 box 21 j 0: chi 7.242589e-3, bracketed 72 of 108 (not 36, a name lost 0); Gamma_x,form 2.608930e-2 (median interval in ln 0.1172); t_x 0.18114; Gamma_x / chi 3.6022
+X2 box 21 j 1: chi 1.447816e-2, bracketed 90 of 108 (not 18, a name lost 0); Gamma_x,form 3.970695e-2 (median interval in ln 0.0836); t_x 0.26744; Gamma_x / chi 2.7425
+X2 box 21 j 2: chi 2.890005e-2, bracketed 72 of 108 (not 36, a name lost 0); Gamma_x,form 7.430221e-2 (median interval in ln 0.0381); t_x 0.46230; Gamma_x / chi 2.5710
+X2 box 27 j 0: chi 7.242589e-3, bracketed 45 of 108 (not 45, a name lost 18); Gamma_x,form 2.859699e-2 (median interval in ln 0.0088); t_x 0.24730; Gamma_x / chi 3.9484
+X2 box 27 j 1: chi 1.447816e-2, bracketed 63 of 108 (not 36, a name lost 9); Gamma_x,form 5.714230e-2 (median interval in ln 0.0357); t_x 0.45563; Gamma_x / chi 3.9468
+X2 box 27 j 2: chi 2.890005e-2, bracketed 36 of 108 (not 72, a name lost 0); Gamma_x,form 6.984453e-2 (median interval in ln 0.1829); t_x 0.53647; Gamma_x / chi 2.4168
+X2 (pair 2 odd against pair 2 even): kappa 0.72571 (form's own zero cell 0.37843), lambda 0.04551 (form's own zero cell 0.92717, drift 1.7246); C_form(chi_0 = 1.447816e-2) = 3.171938e+0, band in ln 0.2618 (2.4414e+0 to 4.1210e+0)
+the widths here are the form's own; the lines add the kernel's departure (section 2)
+grace-sched: 194015-e16387 done: rc 0, 0 s, need 0 GB (memory.peak 0.03, estimate 0.5)
+EXIT 0

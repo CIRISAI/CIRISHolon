@@ -88,7 +88,25 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
    in HAND-6's normalisation of `S`, giving `C_O^phi` and `C_long^phi` as HAND-6's survey gave `-1/(40 pi^2)` and
    `1/(30 pi^2)`; its forms `Phi_E^phi`, `Phi_B^phi` and the origin's mean (the scalar cone is not covered by
    `ConeCount.origin_cancels`). Needs item 4's normalisation.
-6. **The Yukawa loop's Route R origin constant: where it stops (2026-12-15).** The gauge loop's constant is derived on the
+6. **The Yukawa loop on the beat, closed (2026-12-15).** The four placements of the Yukawa step (once a beat or in each
+   frame; the selectron, the loop's boson, counted in beats or in frames; the photino a fermion line of unit residue
+   either way) scale the local form by `1, 3, 9, 27`, its logarithm with it (`PARTNER_YUKAWA_FORMS.md`, committed alone,
+   78f1274e). Both targets, set before the comparison as closed forms, give `27`: Route R's gauge loop on the beat
+   (coefficient `1` of `ln[kappa^2/(xi^2 + (3p)^2)]`, RESIDUE3) under LORENTZ2's continuum equality (section 3, Feynman
+   gauge, single frame, the vertex after the frame), and LORENTZ2's single-frame loop carried to three frames
+   (`PartnerYukawa.carry_to_beat`). Exactly one placement passes (`PartnerYukawa.forced`, zero errors, plant refused):
+   **the Yukawa step acts in each frame, and the selectron is counted in frames**, the count of Route R's gauge loop.
+   With it the Yukawa loop's local form is the gauge loop's with the routing swapped (the boson's normalisation and the
+   fermion's direction exchanged between the lines `l` and `l - p`), and the origin's constant, by RESIDUE3's bipolar
+   integral with the cutoff now on the selectron's line, turns the strip's sign: **`C_0^Y = -2/3 + ln[kappa^2/(xi^2 +
+   (3p)^2)]`, so `-1/(24 pi^2)` at the readout, the gauge loop's `+1/(24 pi^2)` with its sign turned** (host
+   `yukawa_origin.mjs`: the gauge routing reproduces RESIDUE2's `2/3`, `2.0530`, `0.0789`; the Yukawa routing converges
+   on the closed form, residuals `3.5e-4`, `8.7e-5`, `2.0e-5` at three quadrature orders, 651bae29). The infrared gates
+   follow from the local form: its logarithm is the gauge loop's (G-IR(i), coefficient `1/(8 pi^2)` in `A`) and cancels
+   in `A - B` (G-IR(ii), the cutoff's `ln Rc` with opposite signs in `A` and `B`). Not reached by the hosts: the word's
+   pole shift on a massive carrier with both loops against PARTNER-READ-1's exact zero.
+   Earlier record of item 6 (the stop), kept:
+6-stop. **The Yukawa loop's Route R origin constant: where it stops (2026-12-15).** The gauge loop's constant is derived on the
    record from Route R's local form at the origin (`lorentz3c_runs/geometry/RESIDUE2.md` 1a, `RESIDUE3.md` section 2):
    `Sigma_loc = -18 alpha + 18 beta n.sigma`, `alpha = -x/(2w(rho^2+x^2))`, `beta = -i rho/(2w(rho^2+x^2))`, `w = |l|` the
    photon's phase a frame, `rho = 3(|l| + |l-p|)`, the block-summed Ward vertices `Phi = -3i`, `S_a = 3i sigma_a` (one

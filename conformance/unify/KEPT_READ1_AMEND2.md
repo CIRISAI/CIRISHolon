@@ -32,7 +32,8 @@ every gate stage reruns, and `read` runs twice; the two new reads must equal eac
 (scheduler lines removed), and the series log's lines other than G-PLACE's must equal `logs/series.txt`. Any byte that
 differs, or a red G-PLACE, makes the read NOT-READ under the stake. Both host sha256 values are recorded.
 
-misfits: M-PLANT-OBS, M-PLANT-SECTOR. The sector the plant acts on is the quantity the gate reads: the stored places; the
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PROVENANCE-OVERREACH (the results record both host sha256 values, the fork's and the
+referee binary's, and claim nothing about a file not hashed). The sector the plant acts on is the quantity the gate reads: the stored places; the
 plant's fault (a one-cell shift) is nonzero in it at every frame, on the carrier of record.
 
 plants: G-PLACE's plant names its carrier (the staked series of the third pair's `k1 = +pi/4` member) and the sector it is

@@ -1,13 +1,22 @@
-br3ref cw: tag W1Z, eps 1.000000000e0, start B_0, 64 beats; 3240 requests, 216 modes skipped
-br3ref cw: tag WPZ, eps 1.001000000e0, start B_0, 64 beats; 3888 requests, 0 modes skipped
-grace-sched: 172943-0ee28b done: rc 0, 2 s, need 0.02 GB (memory.peak 0.02, estimate 1.5)
-grace-sched: 172945-9ce9a6 done: rc 0, 2 s, need 0.02 GB (memory.peak 0.02, estimate 1.5)
+br3ref site: tag C1, eps 1.068496475e-2, 7776 requests
+grace-sched: 181837-ec60ea running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs C1.req /home/emoore/CI
+mr1_run: 7776 of 7776 records answered
+br3ref site: tag C2, eps 2.136992950e-2, 7776 requests
+grace-sched: 181907-fdd8de running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs C2.req /home/emoore/CI
+mr1_run: 7776 of 7776 records answered
+br3ref site: tag C3, eps 4.273985900e-2, 7776 requests
+grace-sched: 181937-c02925 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs C3.req /home/emoore/CI
+mr1_run: 7776 of 7776 records answered
+br3ref site: tag CW, eps 1.000000000e0, 6480 requests
+grace-sched: 182007-ab65d7 done: rc 0, 4 s, need 0.06 GB (memory.peak 0.06, estimate 1.5)
 G-STILL Z0.tab against Z0.ref.tab (all, starts 0 and 0): 1296 modes, 0 over z_W = 6.82e-13; largest 0.000e+0 (): GREEN
 G-STILL (amendment 1) H1.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.270e-15 (mode 174, first beat over -1): GREEN
 G-STILL (amendment 1) H2.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.436e-15 (mode 676, first beat over -1): GREEN
 G-STILL (amendment 1) H3.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.256e-15 (mode 177, first beat over -1): GREEN
-G-STILL (amendment 1) W1Z.ref.tab (all): 1080 modes, 972 with w_1 + w_2 over z_W = 6.82e-13; largest 2.222e-1 (mode 1145, first beat over 1): RED
-G-STILL (amendment 1) WPZ.ref.tab (split): 432 modes, 432 with w_1 + w_2 over z_W = 6.82e-13; largest 7.917e-1 (mode 324, first beat over 1): RED
-plant P-THREE CONVICTED
+G-COPIES C1.tab: 1296 modes, 0 with the copies' weight off 1 by more than z_W = 6.82e-13; largest 3.572e-14 (mode 1127): GREEN
+G-COPIES C2.tab: 1296 modes, 0 with the copies' weight off 1 by more than z_W = 6.82e-13; largest 3.475e-14 (mode 223): GREEN
+G-COPIES C3.tab: 1296 modes, 0 with the copies' weight off 1 by more than z_W = 6.82e-13; largest 3.603e-14 (mode 263): GREEN
+G-COPIES CW.ref.tab: 1080 modes, 972 with the copies' weight off 1 by more than z_W = 6.82e-13; largest 5.000e-1 (mode 1095): RED
+plant G-COPIES (eps = 1) CONVICTED
 G-STILL PH.tab against Z0.ref.tab (all, starts 1 and 0): 1296 modes, 1296 over z_W = 6.82e-13; largest 9.991e-1 (mode 825, first beat over 1): RED
 plant P-HAND CONVICTED

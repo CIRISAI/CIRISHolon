@@ -1,0 +1,54 @@
+br3ref cw: tag S11, eps 1.068496475e-2, start B_1, 64 beats; 1296 requests, 0 modes skipped
+grace-sched: 182015-879c62 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs S11.req /home/emoore/C
+mr1_run: 1296 of 1296 records answered
+VIEW S11.tab eps 1.068496475e-2 start B_1: split modes 432, moved 432
+  the 378 at 2 pi eps: 378 moved (0 not), n median 48 frames, range 48 to 48; c median 9.173e-4, largest 9.234e-4; to class 0/1/2: 189/0/189
+  the 54 at 6 pi eps (beside): 54 moved (0 not), n median 15 frames, range 15 to 15; c median 2.277e-3, largest 2.284e-3; to class 0/1/2: 27/0/27
+  beside (amendment 2): unfolded 432 moved (0 not), n median 48 frames, range 15 to 48; c median 9.234e-4, largest 2.284e-3; to class 0/1/2: 216/0/216
+  beside (amendment 2): folded 0 moved (0 not), n median NaN frames, range Infinity to -Infinity; c median NaN, largest -Infinity; to class 0/1/2: 0/0/0
+BRANCH MOVE-AT-n n 48 c 9.173e-4
+br3ref cw: tag S12, eps 1.068496475e-2, start B_2, 64 beats; 1296 requests, 0 modes skipped
+grace-sched: 182020-4a0337 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs S12.req /home/emoore/C
+mr1_run: 1296 of 1296 records answered
+VIEW S12.tab eps 1.068496475e-2 start B_2: split modes 432, moved 432
+  the 378 at 2 pi eps: 378 moved (0 not), n median 48 frames, range 48 to 48; c median 9.312e-4, largest 9.373e-4; to class 0/1/2: 189/189/0
+  the 54 at 6 pi eps (beside): 54 moved (0 not), n median 15 frames, range 15 to 15; c median 2.257e-3, largest 2.265e-3; to class 0/1/2: 27/27/0
+  beside (amendment 2): unfolded 432 moved (0 not), n median 48 frames, range 15 to 48; c median 9.373e-4, largest 2.265e-3; to class 0/1/2: 216/216/0
+  beside (amendment 2): folded 0 moved (0 not), n median NaN frames, range Infinity to -Infinity; c median NaN, largest -Infinity; to class 0/1/2: 0/0/0
+BRANCH MOVE-AT-n n 48 c 9.312e-4
+br3ref cw: tag S21, eps 2.136992950e-2, start B_1, 64 beats; 1296 requests, 0 modes skipped
+grace-sched: 182025-4307a9 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs S21.req /home/emoore/C
+mr1_run: 1296 of 1296 records answered
+VIEW S21.tab eps 2.136992950e-2 start B_1: split modes 432, moved 432
+  the 378 at 2 pi eps: 378 moved (0 not), n median 24 frames, range 24 to 24; c median 9.282e-4, largest 9.313e-4; to class 0/1/2: 189/0/189
+  the 54 at 6 pi eps (beside): 54 moved (0 not), n median 12 frames, range 12 to 15; c median 1.113e-1, largest 1.124e-1; to class 0/1/2: 36/0/18
+  beside (amendment 2): unfolded 378 moved (0 not), n median 24 frames, range 24 to 24; c median 9.282e-4, largest 9.313e-4; to class 0/1/2: 189/0/189
+  beside (amendment 2): folded 54 moved (0 not), n median 12 frames, range 12 to 15; c median 1.113e-1, largest 1.124e-1; to class 0/1/2: 36/0/18
+BRANCH MOVE-AT-n n 24 c 9.282e-4
+br3ref cw: tag S22, eps 2.136992950e-2, start B_2, 64 beats; 1296 requests, 0 modes skipped
+grace-sched: 182030-70b823 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs S22.req /home/emoore/C
+mr1_run: 1296 of 1296 records answered
+VIEW S22.tab eps 2.136992950e-2 start B_2: split modes 432, moved 432
+  the 378 at 2 pi eps: 378 moved (0 not), n median 24 frames, range 24 to 24; c median 9.351e-4, largest 9.382e-4; to class 0/1/2: 189/189/0
+  the 54 at 6 pi eps (beside): 54 moved (0 not), n median 12 frames, range 12 to 15; c median 1.113e-1, largest 1.125e-1; to class 0/1/2: 27/27/0
+  beside (amendment 2): unfolded 378 moved (0 not), n median 24 frames, range 24 to 24; c median 9.351e-4, largest 9.382e-4; to class 0/1/2: 189/189/0
+  beside (amendment 2): folded 54 moved (0 not), n median 12 frames, range 12 to 15; c median 1.113e-1, largest 1.125e-1; to class 0/1/2: 27/27/0
+BRANCH MOVE-AT-n n 24 c 9.351e-4
+br3ref cw: tag S31, eps 4.273985900e-2, start B_1, 64 beats; 1296 requests, 0 modes skipped
+grace-sched: 182035-591e5f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs S31.req /home/emoore/C
+mr1_run: 1296 of 1296 records answered
+VIEW S31.tab eps 4.273985900e-2 start B_1: split modes 432, moved 432
+  the 378 at 2 pi eps: 378 moved (0 not), n median 13.5 frames, range 12 to 21; c median 5.021e-2, largest 1.124e-1; to class 0/1/2: 189/0/189
+  the 54 at 6 pi eps (beside): 54 moved (0 not), n median 6 frames, range 6 to 6; c median 1.123e-1, largest 1.277e-1; to class 0/1/2: 27/0/27
+  beside (amendment 2): unfolded 126 moved (0 not), n median 12 frames, range 12 to 12; c median 9.341e-4, largest 9.356e-4; to class 0/1/2: 63/0/63
+  beside (amendment 2): folded 306 moved (0 not), n median 15 frames, range 6 to 21; c median 1.111e-1, largest 1.277e-1; to class 0/1/2: 153/0/153
+BRANCH MOVE-AT-n n 13.5 c 5.021e-2
+br3ref cw: tag S32, eps 4.273985900e-2, start B_2, 64 beats; 1296 requests, 0 modes skipped
+grace-sched: 182040-6418e9 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs S32.req /home/emoore/C
+mr1_run: 1296 of 1296 records answered
+VIEW S32.tab eps 4.273985900e-2 start B_2: split modes 432, moved 432
+  the 378 at 2 pi eps: 378 moved (0 not), n median 13.5 frames, range 12 to 21; c median 5.021e-2, largest 1.125e-1; to class 0/1/2: 189/189/0
+  the 54 at 6 pi eps (beside): 54 moved (0 not), n median 6 frames, range 6 to 6; c median 1.124e-1, largest 1.277e-1; to class 0/1/2: 27/27/0
+  beside (amendment 2): unfolded 126 moved (0 not), n median 12 frames, range 12 to 12; c median 9.372e-4, largest 9.386e-4; to class 0/1/2: 63/63/0
+  beside (amendment 2): folded 306 moved (0 not), n median 15 frames, range 6 to 21; c median 1.112e-1, largest 1.277e-1; to class 0/1/2: 153/153/0
+BRANCH MOVE-AT-n n 13.5 c 5.021e-2

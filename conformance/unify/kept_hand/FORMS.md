@@ -46,3 +46,29 @@ The forms K1 to K6 with the reads' turns `theta_i` (sum `pi/4` over the beat) pl
 - **START:** `pi/12` before the first hop of each frame (KEPT-READ-1's order `W = F2 V2 F1 V1 F0 V0`).
 For each: `M` (K4's cosine form with `Theta` the turns before each hop), its values along `x, y, z`, along `n`, its
 eigenvalues, its average over the three starts, and `L` over the ten orbits.
+
+## K8. Task 3: the prices on the kept carrier (added alone, before any number of it)
+
+**The carrier.** HAND-6's four-band carrier with the record's mass replaced by the kept reader's leak per beat:
+`m(k) = L_lambda(k)`, the strength `lambda` the share of the quarter turn a beat takes (`theta_frame = lambda pi/12`
+for END/START, `theta_i = lambda (pi/4) w_i/18` for SIZE, `lambda pi/60` for STEP); `lambda = 1` the whole bit.
+
+**The origin constants.** The origin is massless and its mass is `O(k^2)` on every placement (K4), as on the record's
+carriers, so the origin's cone is the record's: `C_O = -1/(40 pi^2)`, `C_long = 1/(30 pi^2)` for light,
+`1/(24 pi^2)` for the electron, and with the partners each price's origin constant cancels
+(`OneSpeed.origin_pair_identity`, `exchange_placement`).
+
+**The logarithms.** Light's price carries the logarithm of every cone that is massless on the carrier, with the weight
+`ConeCount.share` of their orbits over `12 pi^2` (the words) and `3/2` of it with the partners (`OneSpeed.cone_share`,
+section 5 of `ONE_SPEED_NOTE.md`); the electron's price carries none from a node outside band `F` (HAND-6 section 5).
+- **END/START:** `m = 0` exactly at the eight corners `{0, pi}^3` at every `lambda` (checked on the host at
+  `lambda = 0.3, 0.6, 0.946455, 1`): the count is orbits 0, 3, 4, 5, bit pattern 57, share `-35556` (units `1e-4`,
+  `CompoundKeep.frame_read_count_log`), so light's price goes as `(-3.5556 / (12 pi^2)) ln(1/q) = -0.0300203 ln(1/q)`
+  with the words alone and `-0.0450305 ln(1/q)` with the partners, `q` the probe's momentum, at every strength. The
+  electron's price is finite. **Then light's price and the electron's are one at no strength**: their difference runs
+  with the probe's scale.
+- **SIZE and STEP:** `m = 0` at the origin alone for `0 < lambda <= 1` (the host checks a `48^3` grid at `lambda = 0.3,
+  0.6, 1`) and `m < pi` everywhere, so no cone but the origin is massless and no gap closes in `(0, 1]`; as
+  `lambda -> 0` all 36 cones close and the price goes as `(3/2)(-1.845477) ln(1/lambda)` with the partners. **Then one
+  price holds at isolated strengths**, as on the compounded carrier (`OneSpeed.log_not_identity`), and its sign at
+  strength one is a read (the zone integrals, as HAND-6 and line D).

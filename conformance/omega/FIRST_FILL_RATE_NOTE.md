@@ -86,6 +86,7 @@ in the directory; the fix is its own commit).
 | the first frame's record whole at frame 9 at every tier | ruled principle, 2026-12-14 (the write rule; the holder of four cells) | `RipplesWrite.lean`, `EndToEnd.tilt_write_frame`, `Ruled.holder_span` |
 | the heaviest state writes in thirds | theorem (it is massive) | `EndToEnd.massive_writes_thirds`; `Locks.rate_class_vector` |
 | a record is written whole into its cell at every scale | ruled principle, 2026-12-13 (holonomics) | `FIRST_RIPPLES_NOTE.md` line 105 |
+| a state's occupation is such a record (the heaviest state's occupation, written by the first frame in thirds and whole at frame 9) | ruled principle, holonomics extended by the research lead 2026-12-14: "Yes holonomics covers it" | this note, ledger (a) |
 | the record's equation, linear in the heavy state; the source `D x` (R-SRC) | definition, the record's | `walk.rs` `source`; `FIRST_FILL1_STAKE.md` section 2 |
 | line G's `A_X`, `A2_X`, `R_fill`, `tol_R` at the cell | read on the kernel | `first_fill1_runs/READ1.txt` lines 26 to 33 |
 | the filled starts `A(Z0) = +1.2540024e-3`, `A(z_s) = +1.2539937e-3`; `A2 = +1.2540075e-3` | read on the kernel | `FIRST_HEAT3_CELL_RESULTS.md`; `READ1.txt` line 4 |
@@ -97,9 +98,9 @@ The Lean file's hypotheses are positivity of `h`, `a`, `n`, `M`. Two things stat
 - **(a) The state's occupation as a record written in thirds.** Holonomics (ruled 2026-12-13, `FIRST_RIPPLES_NOTE.md` line 105)
   is ruled for "a record ... written whole into its cell at every scale (read's bit, step's word, horizon)"; the write frame 9 is
   ruled for the first frame's record (`RipplesWrite.lean`, 2026-12-14); `massive_writes_thirds` is proved for a carrier of the walk
-  with `K_b != 0`. **That the heaviest state's occupation number is such a record, filled by that write, is the step this note
-  adds**: it is not ruled or proved on the record under that name. It is the one premise the research lead rules on before the row
-  moves. Without it the debt stands at FIRST-FILL-1's statement (`G* = 1` asked, its supplier owed).
+  with `K_b != 0`. **That the heaviest state's occupation number is such a record, filled by that write, is a ruled principle:**
+  holonomics, ruled 2026-12-13, extended by the research lead on 2026-12-14 to a state's occupation, in his words: "Yes holonomics
+  covers it".
 - **(b) What `6.090e-10` depends on.** `eta = R_fill x a d A2 / n'`. `R_fill = 0.99838` depends on `K` (through `D` in the weight)
   and on line G's read; it is insensitive to tan beta and the horizon at the level printed. `A2`, `n'` and `K = 2.864` are the
   cell's fixed point: `K` is `washout_k` at the lightest neutrino `2.24` meV (the dark-energy scale, measured, `Measured.m1`) and
@@ -157,8 +158,8 @@ The row's word stays **partly** while 136 and 121 are owed.
 > The fill and the size, derived 2026-12-14 (`lean/CIRISHolon/FirstFillRate.lean`; `conformance/omega/FIRST_FILL_RATE_NOTE.md`;
 > branch `omega/first-fill-rate`): the first frame's write fills the heaviest state at line G's `G = 1.012` against FIRST-FILL-1's
 > `G* = 1`, `R_fill = 0.99838` inside the read's bar (`eta = 0.99838` of the loop's filled value, `6.090e-10` on the cell's fixed
-> point, which is set from the measured `6.1e-10`); the occupation read as a record of the write is the note's added step, for
-> ruling; owed: one tan beta (136), DL2-WASH-1 (121), the write on lane W's instrument.
+> point, which is set from the measured `6.1e-10`); the occupation read as a record of the write is holonomics, extended by the
+> research lead 2026-12-14; owed: one tan beta (136), DL2-WASH-1 (121), the write on lane W's instrument.
 
 **CAMPAIGNS.md, 119**, a line after its state:
 

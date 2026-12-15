@@ -7,6 +7,8 @@ THE OBJECTS.
     long, `T(n) = M_Pl / sqrt (2 h a n)`, in the radiation era `H = h T^2 / M_Pl`.
   * The write rule (`RipplesWrite`, ruled derived 2026-12-14): one frame writes a third; the first frame's record is whole
     at frame `9` at every tier (`RipplesWrite.frame_nine`). Tier one writes its thirds at frames `3, 6, 9`.
+  * The heaviest state's occupation is such a record: holonomics (ruled 2026-12-13: a record is written whole into its
+    cell at every scale), extended by the research lead on 2026-12-14 to a state's occupation: "Yes holonomics covers it".
   * FIRST-FILL-1's line G: a rate `Gamma = G H` at frame 1 growing as `T`; the empty state's deficit is
     `exp (-G (u - 1))` with `u = z / z_first = sqrt n`.
   * The bar's measure: the excess moves by the deficit weighted by the inverse decays, `D dz`, which at `z << 1` is

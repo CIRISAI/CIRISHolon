@@ -1,0 +1,20 @@
+grace-sched: 094542-02412e queued: holon:kept prices host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 094542-02412e waits: memory: needs 2.5 GB for its cap and 1.0 GB plus the 6 GB floor for its expected peak, 3.1 GB projected free once running jobs reach their peaks
+grace-sched: 094542-02412e running (cap 2.5 GB, KSM merge on): nice -n 19 node kept_prices.mjs
+KEPT-HAND task 3 (forms a817c98e)
+END lambda 0.3: the leak at the eight corners, largest 1.04e-31
+END lambda 0.6: the leak at the eight corners, largest 1.03e-31
+END lambda 0.946455: the leak at the eight corners, largest 7.01e-32
+END lambda 1: the leak at the eight corners, largest 1.08e-31
+SIZE lambda 0.3: zeros on 48^3 1 (0.00,0.00,0.00); least nonzero 9.732e-7; largest 0.99997 (< pi)
+SIZE lambda 0.6: zeros on 48^3 1 (0.00,0.00,0.00); least nonzero 1.513e-5; largest 0.99987 (< pi)
+SIZE lambda 1: zeros on 48^3 1 (0.00,0.00,0.00); least nonzero 5.899e-5; largest 0.99950 (< pi)
+STEP lambda 0.3: zeros on 48^3 1 (0.00,0.00,0.00); least nonzero 2.889e-7; largest 0.99996 (< pi)
+STEP lambda 0.6: zeros on 48^3 1 (0.00,0.00,0.00); least nonzero 4.637e-6; largest 0.99983 (< pi)
+STEP lambda 1: zeros on 48^3 1 (0.00,0.00,0.00); least nonzero 2.609e-5; largest 0.99968 (< pi)
+END  lambda 0.3: zeros on 48^3 8 (-1.00,-1.00,-1.00 -1.00,-1.00,0.00 -1.00,0.00,-1.00 -1.00,0.00,0.00 0.00,-1.00,-1.00 0.00,-1.00,0.00 0.00,0.00,-1.00 0.00,0.00,0.00); least nonzero 1.076e-6; largest 0.99956 (< pi)
+END  lambda 0.6: zeros on 48^3 8 (-1.00,-1.00,-1.00 -1.00,-1.00,0.00 -1.00,0.00,-1.00 -1.00,0.00,0.00 0.00,-1.00,-1.00 0.00,-1.00,0.00 0.00,0.00,-1.00 0.00,0.00,0.00); least nonzero 1.115e-6; largest 0.99939 (< pi)
+END  lambda 1: zeros on 48^3 8 (-1.00,-1.00,-1.00 -1.00,-1.00,0.00 -1.00,0.00,-1.00 -1.00,0.00,0.00 0.00,-1.00,-1.00 0.00,-1.00,0.00 0.00,0.00,-1.00 0.00,0.00,0.00); least nonzero 1.243e-6; largest 0.99851 (< pi)
+share 57 over 12 pi^2: -0.0300215; with the partners (3/2): -0.0450322  (the forms' -0.0300203 and -0.0450305 were slips in the last digits)
+all 36 with the partners: -2.768216
+grace-sched: 094542-02412e done: rc 0, 8 s, need 0.02 GB (memory.peak 0.02, estimate 1)

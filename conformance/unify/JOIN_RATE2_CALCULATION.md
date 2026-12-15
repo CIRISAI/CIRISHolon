@@ -13,7 +13,7 @@ the soft scale is half the hard scale. Every published method for this class of 
 | `g_U^2` | `0.4991` | `4 pi / 25.179` |
 | Debye mass, SU(2) and SU(3) of the MSSM | `m_D = 1.499 T` | `m_D^2 = 4.5 g^2 T^2` (below) |
 | soft over hard, `m_D / (pi T)` | `0.477` | from the line above |
-| the lepton's asymptotic mass, JOIN-PRODUCT-1's `Gamma_3` | `m_inf = 0.63 T` | `m_inf^2 = G_l' T^2 / 16`, with `G_l' = 6.28` at `y_J` and `6.82` at `y_H` |
+| the lepton's masses, JOIN-PRODUCT-1's `Gamma_3` | HTL mass `m_f = 0.63 T`, asymptotic mass `m_inf = 0.89 T` | `m_f^2 = G_l' T^2 / 16` (GGS Eq. 53), `m_inf^2 = G_l' T^2 / 8` (GGS Eq. 81), with `G_l' = 6.28` at `y_J` and `6.82` at `y_H` |
 | the paper's validity condition `|p| >> sqrt(G) T`, for typical `|p| ~ 3 T` | `sqrt(G_l') T = 2.5 T` against `3 T` | from the line above |
 
 **How `m_D^2 = 4.5 g^2 T^2` is counted.** Per unit `g^2 T^2`, an adjoint gauge field gives `C_A / 3`, a Weyl fermion gives

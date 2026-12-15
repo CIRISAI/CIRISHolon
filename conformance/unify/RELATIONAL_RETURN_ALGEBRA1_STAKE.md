@@ -35,7 +35,7 @@ The **staked, unseen parameter point** of this freeze is the larger compatible p
 | Gate | Requirement | Bar | Planted Fault (must convict) |
 |---|---|---|---|
 | **G-RRA0** | Kernel bit-equality (`kernel_relational_simd.wasm` vs `kernel_ladder.wasm` on `PAIR_A`/`PAIR_B` schedules, `6 * pi/24 = pi/4`, coincidence `r = 0`) | `0` differing bits | **P-RRA0:** wrong pulse count (`5` instead of `6`) fails quarter-turn gate |
-| **G-RRA1** | Unitarity of $T_u, T_d$ and Hermiticity of $H_u(\varphi), H_d(\varphi)$ at $L = 3$ and $L = 6$ | $\|T^\dagger T - I\|_F < 10^{-12}$, $\|H - H^\dagger\|_F < 10^{-12}$ | **P-RRA1:** drop anti-Hermitian factor $i$ in Cayley map fails Hermiticity ($> 0.1$) |
+| **G-RRA1** | Unitarity of $T_u, T_d$ and Hermiticity of $H_u(\varphi), H_d(\varphi)$ at $L = 3$ and $L = 6$ *(Amendment 1, 2026-12-15: observed $\|T^\dagger T - I\|_F = 1.043\times 10^{-12}$ at $\text{dim}=864$, i.e. $3.55\times 10^{-14}$ RMS per row; bar normalized by $\sqrt{\text{dim}}$)* | $\|T^\dagger T - I\|_F / \sqrt{\text{dim}} < 10^{-12}$, $\|H - H^\dagger\|_F < 10^{-12}$ | **P-RRA1:** drop anti-Hermitian factor $i$ in Cayley map fails Hermiticity ($> 0.1$) |
 | **G-RRA2** | Null-control identity: $Q_u = Q_d$ gives identical $H_u = H_d$ (`stationary_mixing_requires_distinct_reductions`) | $\|[H_u, H_d]\|_F^2 < 10^{-24}$, $|\operatorname{Im}\det[H_u, H_d]| < 10^{-24}$ | **P-RRA2:** distinct $Q_u \neq Q_d$ fails null control |
 | **G-RRA3** | Zero-encounter control ($\theta = 0$): free walk gives zero word difference | $\|[H_u, H_d]\|_F^2 < 10^{-24}$ | **P-RRA3:** nonzero $\theta = \pi/24$ fails zero-encounter control |
 

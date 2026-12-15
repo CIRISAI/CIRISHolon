@@ -1,0 +1,75 @@
+;; e0_blockm.wat -- NU-DOSE-1 (conformance/unify/NU_DOSE1_STAKE.md, frozen e2b30e3e): a fork of lane R's block on a fragment of
+;; its own. The kernel is lane R's certified source at 53116cda (sha256 6e83934a...) with this fragment appended; nothing above
+;; it changes. sxr_blockm is $sxr_block_s with the momentum shift q_m multiplied by a_i on axis i before it is added:
+;; a = (1,1,1) is the certified block (q * 1.0 = q exactly); a = (0,1,0) is the plane across the middle axis (k + q * 0.0 = k
+;; exactly). Every other operation, in its order, is $sxr_block_s's and $r_bq_one's (d1_blockx.wat).
+
+(func $rm_bq_one (param $s i32) (param $m i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $l i32)
+                 (param $a0 f64) (param $a1 f64) (param $a2 f64) (result i32)
+  (local $q f64) (local $w f64) (local $x f64) (local $y f64) (local $z f64) (local $bad i32) (local $p i32)
+  ;; 2.0 * PI * m as f64 / l as f64
+  (local.set $q (f64.div (f64.mul (global.get $SX_TWO_PI) (f64.convert_i32_s (local.get $m))) (f64.convert_i32_s (local.get $l))))
+  (call $r_beat (local.get $s)
+    (f64.add (local.get $k0) (f64.mul (local.get $q) (local.get $a0)))
+    (f64.add (local.get $k1) (f64.mul (local.get $q) (local.get $a1)))
+    (f64.add (local.get $k2) (f64.mul (local.get $q) (local.get $a2))))
+  (local.set $bad) (local.set $z) (local.set $y) (local.set $x) (local.set $w)
+  ;; su2: [[(w, -z), (-y, -x)], [(y, -x), (w, z)]]
+  (local.set $p (i32.add (i32.add (local.get $s) (i32.const 0x90000)) (i32.shl (local.get $m) (i32.const 6))))
+  (f64.store offset=0 (local.get $p) (local.get $w)) (f64.store offset=8 (local.get $p) (f64.neg (local.get $z)))
+  (f64.store offset=16 (local.get $p) (f64.neg (local.get $y))) (f64.store offset=24 (local.get $p) (f64.neg (local.get $x)))
+  (f64.store offset=32 (local.get $p) (local.get $y)) (f64.store offset=40 (local.get $p) (f64.neg (local.get $x)))
+  (f64.store offset=48 (local.get $p) (local.get $w)) (f64.store offset=56 (local.get $p) (local.get $z))
+  (local.get $bad))
+
+(func $sxr_blockm_s (param $s i32) (param $l i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $place i32)
+                    (param $n0 f64) (param $n1 f64) (param $n2 f64) (param $a0 f64) (param $a1 f64) (param $a2 f64) (result i32)
+  (local $m i32) (local $bad i32) (local $n i32) (local $i i32)
+  (if (i32.eqz (i32.load offset=20 (local.get $s))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.or (i32.lt_s (local.get $l) (i32.const 1)) (i32.gt_s (local.get $l) (i32.const 32))) (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.or (i32.lt_s (local.get $place) (i32.const 0)) (i32.ge_s (local.get $place) (i32.load offset=20 (local.get $s))))
+    (then (return (call $r_refuse (local.get $s)))))
+  (if (i32.eqz (i32.and (i32.and (i32.and (call $r_fin (local.get $k0)) (call $r_fin (local.get $k1))) (i32.and (call $r_fin (local.get $k2)) (call $r_fin (local.get $n0))))
+                        (i32.and (call $r_fin (local.get $n1)) (call $r_fin (local.get $n2)))))
+    (then (return (call $r_refuse (local.get $s)))))
+  ;; the shift's multipliers: each exactly 0.0 or 1.0, else refused
+  (if (i32.eqz (i32.and (i32.and (i32.or (f64.eq (local.get $a0) (f64.const 0.0)) (f64.eq (local.get $a0) (f64.const 1.0)))
+                                 (i32.or (f64.eq (local.get $a1) (f64.const 0.0)) (f64.eq (local.get $a1) (f64.const 1.0))))
+                        (i32.or (f64.eq (local.get $a2) (f64.const 0.0)) (f64.eq (local.get $a2) (f64.const 1.0)))))
+    (then (return (call $r_refuse (local.get $s)))))
+  (local.set $i (i32.load offset=24 (local.get $s)))
+  (i32.store offset=24 (local.get $s) (local.get $place))
+  (loop $q
+    (local.set $bad (i32.or (local.get $bad) (call $rm_bq_one (local.get $s) (local.get $m) (local.get $k0) (local.get $k1) (local.get $k2) (local.get $l)
+                                                              (local.get $a0) (local.get $a1) (local.get $a2))))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $q (i32.lt_s (local.get $m) (i32.mul (i32.const 2) (local.get $l)))))
+  (if (local.get $bad)
+    (then
+      (i32.store offset=24 (local.get $s) (local.get $i))
+      (return (call $r_refuse (local.get $s)))))
+  (local.set $m (i32.const 0))
+  (loop $c
+    (call $r_copy64 (call $r_bq (local.get $s) (local.get $m))
+                    (i32.add (i32.add (local.get $s) (i32.const 0x90000)) (i32.shl (local.get $m) (i32.const 6))))
+    (local.set $m (i32.add (local.get $m) (i32.const 1)))
+    (br_if $c (i32.lt_s (local.get $m) (i32.mul (i32.const 2) (local.get $l)))))
+  (local.set $n (i32.mul (i32.const 4) (local.get $l)))
+  (i32.store offset=8 (local.get $s) (local.get $l))
+  (i32.store offset=12 (local.get $s) (i32.mul (i32.const 2) (local.get $l)))
+  (i32.store offset=16 (local.get $s) (local.get $n))
+  (f64.store offset=40 (local.get $s) (local.get $n0))
+  (f64.store offset=48 (local.get $s) (local.get $n1))
+  (f64.store offset=56 (local.get $s) (local.get $n2))
+  (call $r_zero (i32.add (local.get $s) (i32.const 0x10000)) (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 4)))
+  (call $r_zero (i32.add (local.get $s) (i32.const 0x3000)) (i32.shl (local.get $n) (i32.const 4)))
+  (call $r_zero (i32.add (local.get $s) (i32.const 0x50000)) (i32.shl (i32.mul (local.get $n) (local.get $n)) (i32.const 4)))
+  (i32.store offset=28 (local.get $s) (i32.const 1))
+  (i32.store offset=32 (local.get $s) (i32.const 0))
+  (i32.store offset=36 (local.get $s) (i32.const 0))
+  (i32.const 1))
+
+(func (export "sxr_blockm") (param $l i32) (param $k0 f64) (param $k1 f64) (param $k2 f64) (param $place i32)
+                            (param $n0 f64) (param $n1 f64) (param $n2 f64) (param $a0 f64) (param $a1 f64) (param $a2 f64) (result i32)
+  (call $sxr_blockm_s (global.get $HEADR) (local.get $l) (local.get $k0) (local.get $k1) (local.get $k2) (local.get $place)
+                      (local.get $n0) (local.get $n1) (local.get $n2) (local.get $a0) (local.get $a1) (local.get $a2)))

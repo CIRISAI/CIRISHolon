@@ -177,7 +177,7 @@ impl H5e {
     /// `h5e_form` (`SPEC_HAND8_MASS.md` section 1, amendment 1): the form word, `{0, 3, 5}` with P-M0 as bit `0x100` on `3` or
     /// `5`; anything else is refused.
     pub fn set_form(&mut self, f: i32) -> i32 {
-        if !(f == 0 || f == 3 || f == 5 || f == (3 | FORM_PM0) || f == (5 | FORM_PM0)) {
+        if !crate::hand5::form_ok(f) {
             self.refusals += 1;
             return 0;
         }
@@ -187,6 +187,17 @@ impl H5e {
 
     fn m8(&self) -> crate::mass8::Mass8<'_> {
         crate::mass8::Mass8 { form: self.form & 0xff, lam: self.lam, plant_pm0: self.form & FORM_PM0 != 0, list: &self.list, sincos: match self.trig { Trig::Platform => platform_sincos, Trig::Kernel => loop1::sincos } }
+    }
+
+    /// HAND-9 (`SPEC_HAND9_MASS.md`): forms `9`, `10`, `11`, P-K0 as bit `0x100`.
+    fn k9(&self) -> Option<crate::kept9::Kept9<'_>> {
+        let f = self.form & 0xff;
+        if f >= 9 {
+            Some(crate::kept9::Kept9 { form: f, lam: self.lam, plant_pk0: self.form & FORM_PM0 != 0, plants: crate::kept9::KeptPlants::default(), list: &self.list,
+                sincos: match self.trig { Trig::Platform => platform_sincos, Trig::Kernel => loop1::sincos } })
+        } else {
+            None
+        }
     }
 
     fn has(&self, b: u32) -> bool {
@@ -260,12 +271,18 @@ impl H5e {
         self.lam / 3.0
     }
     fn m(&self, p: [f64; 3]) -> f64 {
+        if let Some(k) = self.k9() {
+            return k.m(p);
+        }
         if self.form != 0 {
             return self.m8().m(p);
         }
         self.mlam() * self.g_of(p)
     }
     fn m1(&self, a: usize, qq: [f64; 3], p: [f64; 3]) -> f64 {
+        if let Some(k) = self.k9() {
+            return k.m1(a, qq, p);
+        }
         if self.form != 0 {
             return self.m8().m1(a, qq, p);
         }
@@ -282,6 +299,9 @@ impl H5e {
         (-self.mlam()) * acc
     }
     fn m2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        if let Some(k) = self.k9() {
+            return k.m2(a, l, p);
+        }
         if self.form != 0 {
             return self.m8().m2(a, l, p);
         }

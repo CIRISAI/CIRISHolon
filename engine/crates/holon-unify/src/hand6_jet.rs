@@ -421,7 +421,11 @@ fn f2_f5<T: Sc>(a: usize, l: [T; 3], p: [T; 3], sf: f64) -> T {
     }
     acc
 }
+fn kept_p(lam: f64, pl: JetPlant) -> Option<crate::kept9::KeptG> {
+    if [9, 10, 11].contains(&(pl.form & 0xff)) { Some(crate::kept9::KeptG::new(pl.form, lam)) } else { None }
+}
 fn mass_p<T: Sc>(lam: f64, k: [T; 3], pl: JetPlant) -> T {
+    if let Some(kg) = kept_p(lam, pl) { return kg.m(k); }
     let sf = scale8(pl);
     match pl.form & 0xff {
         0 => mass(lam, k),
@@ -431,6 +435,7 @@ fn mass_p<T: Sc>(lam: f64, k: [T; 3], pl: JetPlant) -> T {
     }
 }
 fn m1_p<T: Sc>(lam: f64, a: usize, l: [T; 3], p: [T; 3], pl: JetPlant) -> T {
+    if let Some(kg) = kept_p(lam, pl) { return kg.m1(a, l, p); }
     let sf = scale8(pl);
     match pl.form & 0xff {
         0 => m1(lam, a, l, p),
@@ -445,6 +450,7 @@ fn m1_p<T: Sc>(lam: f64, a: usize, l: [T; 3], p: [T; 3], pl: JetPlant) -> T {
     }
 }
 fn m2_p<T: Sc>(lam: f64, a: usize, l: [T; 3], p: [T; 3], pl: JetPlant) -> T {
+    if let Some(kg) = kept_p(lam, pl) { return kg.m2(a, l, p); }
     let sf = scale8(pl);
     match pl.form & 0xff {
         0 => m2(lam, a, p),

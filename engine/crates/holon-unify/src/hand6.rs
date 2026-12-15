@@ -59,10 +59,29 @@ pub enum Form {
     F0,
     F3,
     F5,
+    /// HAND-9 (`SPEC_HAND9_MASS.md`): the kept leak, `pi/60` a hop; the strength inside the reads
+    K9,
+    /// the kept leak by size
+    K10,
+    /// `-ln(1 - L)` of K9's leak
+    K11,
+}
+
+impl Form {
+    /// The form word's form (`word & 0xff`), `None` outside `{0, 3, 5, 9, 10, 11}`.
+    pub fn of_word(w: i32) -> Option<Form> {
+        match w & 0xff { 0 => Some(Form::F0), 3 => Some(Form::F3), 5 => Some(Form::F5), 9 => Some(Form::K9), 10 => Some(Form::K10), 11 => Some(Form::K11), _ => None }
+    }
+    fn kept(self, lam: f64) -> Option<crate::kept9::KeptG> {
+        match self { Form::K9 => Some(crate::kept9::KeptG::new(9, lam)), Form::K10 => Some(crate::kept9::KeptG::new(10, lam)), Form::K11 => Some(crate::kept9::KeptG::new(11, lam)), _ => None }
+    }
 }
 
 /// The form's mass at strength `lam`, `m = lam F(k)`, at real `k`. `F0` is `lam G / 3` exactly as HAND-6 computes it.
 pub fn mass(form: Form, lam: f64, k: [f64; 3]) -> f64 {
+    if let Some(kg) = form.kept(lam) {
+        return kg.m(k);
+    }
     match form {
         Form::F0 => lam * turn_g(k) / 3.0,
         Form::F3 => {
@@ -75,6 +94,7 @@ pub fn mass(form: Form, lam: f64, k: [f64; 3]) -> f64 {
             for s in beat_list() { g += -((2.0 + (2.0 * s.alpha * k[s.axis]).cos()) / 3.0).ln(); }
             lam * g
         }
+        Form::K9 | Form::K10 | Form::K11 => unreachable!(),
     }
 }
 
@@ -82,6 +102,9 @@ fn z_ln(z: Z) -> Z { Z::new(z.abs().ln(), z.im.atan2(z.re)) }
 
 /// The form's mass at complex `k`, for the strips. `F0` is HAND-6's `(lam / 3) G` in its own order.
 pub fn mass_z(form: Form, lam: f64, k: [Z; 3]) -> Z {
+    if let Some(kg) = form.kept(lam) {
+        return kg.m(k);
+    }
     match form {
         Form::F0 => Z::c(lam / 3.0) * turn_g(k),
         Form::F3 => {
@@ -94,6 +117,7 @@ pub fn mass_z(form: Form, lam: f64, k: [Z; 3]) -> Z {
             for s in beat_list() { g = g - z_ln((Z::c(2.0) + (Z::c(2.0 * s.alpha) * k[s.axis]).cos()) / Z::c(3.0)); }
             Z::c(lam) * g
         }
+        Form::K9 | Form::K10 | Form::K11 => unreachable!(),
     }
 }
 

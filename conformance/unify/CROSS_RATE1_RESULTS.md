@@ -100,3 +100,26 @@ step is the research lead's.
 ## Campaign 131, proposed line
 
 In `cross_rate1_runs/CAMPAIGNS_LINE.md`.
+
+## Amendment 2: drafted, its order check failed, not made
+
+The research lead's word of 2026-12-15 opened a second amendment. Its draft (`CROSS_RATE1_AMEND2.md`, `420247fb`) was
+never frozen. It added to G-ONE's bar at the two-level cell-starts the form's own departure `d(L, j)`. That is the median
+`|ln(h_form / h_walk)|` over each turn's one-rate cell-starts, both windows, at the modes that are one rate by the stake's
+test. The draft required `d` to go as the turn squared, the order of the marked strings the form leaves out: on each box,
+the slope of `ln d` against `ln eps` had to lie in `[1.5, 2.5]` before any bar was used. The tool is `cross_host.mjs
+departure` (`a254b1c0`, committed alone before it ran), and the log is `logs/departure.txt` (`bee4faaa`).
+
+| box | `d` at j0 | `d` at j1 | `d` at j2 | slope |
+|---|---|---|---|---|
+| 15 | `2.69e-6` | `8.60e-6` | `2.35e-6` | `-0.098` |
+| 21 | `2.03e-5` | `5.26e-5` | `1.45e-4` | `1.417` |
+| 27 | `9.50e-6` | `1.67e-5` | `4.61e-5` | `1.141` |
+
+The check fails on every box. Ruled by the lead, the amendment is not made, for two reasons:
+- **G-ONE.** The term fails the order check it had to pass. It is also about 7 times too small to bear on box 21 C2x18
+  `e_2`, whose window-288-512 departure is `1.0e-3` against amendment 1's bar `5.8e-4`.
+- **G-FORM.** Amendment 1, section 2, frozen, already rules that a G-FORM median outside `[0.875, 1.125]` at a two-level
+  cell is read under the stake's rule unchanged, and is not a second fault to amend.
+
+Both lines stay X-NOT-READ on this instrument.

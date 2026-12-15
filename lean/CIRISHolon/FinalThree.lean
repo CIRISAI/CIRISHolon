@@ -138,6 +138,21 @@ theorem isotropic_cone_iff (a b : ℝ) :
   rw [cyclic_diag_value, cyclic_axis_value]
   constructor <;> intro h <;> linarith
 
+/-- **Cyclic + Reflection Isotropy Theorem:** If a cyclic symmetric quadratic dispersion
+    form is invariant under a single coordinate reflection `k ↦ (-k₀, k₁, k₂)`, then its
+    off-diagonal coupling vanishes (`b = 0`) and the cone is strictly spherical `a |k|²`. -/
+theorem cyclic_reflection_forces_isotropy (a b : ℝ)
+    (hrefl : ∀ k : Fin 3 → ℝ, cyclicQuad a b ![-k 0, k 1, k 2] = cyclicQuad a b k) :
+    b = 0 ∧ ∀ k : Fin 3 → ℝ, cyclicQuad a b k = a * ((k 0) ^ 2 + (k 1) ^ 2 + (k 2) ^ 2) := by
+  have h1 := hrefl ![1, 1, 0]
+  unfold cyclicQuad at h1
+  simp at h1
+  have hb : b = 0 := by linarith
+  refine ⟨hb, fun k => ?_⟩
+  unfold cyclicQuad
+  rw [hb]
+  ring
+
 /-! ## 3. Collective Gauge Plaquette Covariance & Wilson Trace Invariance -/
 
 variable {k : Type} [Fintype k] [DecidableEq k]

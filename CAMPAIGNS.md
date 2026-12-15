@@ -394,6 +394,25 @@ The sources are opened in
   degenerate partners from `967.5` GeV inside HALF-1's window. The row reads the formula's own bar, 3 GeV (line Z's): the
   lead session's ruling, delegated by the research lead ("the bar is your call", 2026-12-14); the row stays partly. Owed:
   the stop mixing from the walk; the non-degenerate spectrum with its sbottom and stau terms.
+  The stop mixing derived (2026-12-14, `lean/CIRISHolon/PartnerScale.lean`, `conformance/unify/PARTNER_SCALE_NOTE.md`,
+  branch `unify/partner-scale`): with nothing running above the meeting scale the soft terms sit at `A = -M` and the
+  sum rule (`finite_boundary`; the holding ruled 2026-12-14, "Dont hold, rule and proceed, split spectrum is owed"), a
+  convergent finding with Kazakov, Kalmykov, Kondrashuk and Gladyshev; run to `808.31` GeV it gives `x = 1.027`
+  (`1.006` to `1.073` over every split), and Eq. (9) reads `m_h = 114.69` GeV against `125.25`.
+  PARTNER-READ-1 read (2026-12-14, `conformance/unify/PARTNER_READ1_RESULTS.md`, amendments 1 to 3; instrument on
+  `unify/partner-read1`, `5e84ccad`): line D fired D-ZERO, the partner's one-loop pole shift at full strength `0` to the
+  last bit at four tolerances (loop `+0.05693574` per `e^2`, contact `-0.05693574`), the forecast D-UP not met; every
+  gate green and every plant convicted; with `PartnerTrace.partner_degenerate` the read splits a partner from its word
+  neither at tree level nor at one loop (`PartnerLoop.partner_loop_zero`). PARTNER-READ-1's tree read is staked
+  (`PARTNER_READ1_TREE_STAKE.md`) and answered as a theorem (`PartnerTraceWord.partner_eq_word`,
+  `PARTNER_READ1_TREE_NOTE.md`).
+  SPLIT-SPECTRUM-1 read (`conformance/unify/SPLIT1_SPECTRUM_RESULTS.md`, branch `unify/partner-scale`): with the soft
+  terms held, `alpha_em` fixes `M = 690.50` GeV (ROOT-IN); `sin^2 theta_W = 0.23194` (W-MET), `alpha_s = 0.12178`
+  (S-MISS, `+3.29 %`), Eq. (9) `110.51` GeV (H-BELOW), the coloured cut failed on gluino, squarks and the lightest stop
+  (C-FAIL), each the forecast branch. SCAN-8PI-1 read (`SCAN_EIGHT_PI1_RESULTS.md`): with `8 pi` at the meeting scale
+  and each partner at its own mass, `0` of 3,851 survivors keep all three couplings inside `1 %` (N-NONE, the forecast;
+  C-NOT-READ). Owed: the breaking of `Z_4^R` and its scale (87, 136), and the Higgs read at the derived stop mixing on an
+  instrument for the derived spectrum.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -513,6 +532,8 @@ The sources are opened in
   no error stated on the factor.
   Ruled 2026-12-14 by the research lead ("Just pay this"): paid. The heavy family is the keystone's one massive copy,
   so the coupling RANK-JOIN-1 read from the tau is one copy's, and the join couples the whole: the factor is `sqrt 3`.
+  The join's factor `sqrt 3` (ruled 2026-12-14) stands in the join's Dirac coupling; with the cell, one tan beta for
+  the join and the top waits on campaign 136's rate at the join (`ONE_TAN_BETA_NOTE.md`).
 - **131. What breaks rank one.** The two light families get their masses from whatever breaks rank one inside the
   frame. The keystone lists nine candidates (B1 to B9) and four ninefold readings (N-a to N-d) and prefers none.
   Deliverable: each staked on the driven and read walk with a placed read, smallest decisive first, with the
@@ -609,6 +630,17 @@ The sources are opened in
   (the odd pair rises with it, the even three fall), on 7, 5 and 5 of 9 cells; `o_2 / o_1 = 3.993`, `4.005`, `4.000`
   against `4`. No ratio is read. Owed: a pairing whose mass order holds (this campaign's next stake), and the read's
   own rate (campaign 44's HAND-6).
+  LIGHT-FAMILIES (2026-12-14, `conformance/unify/LIGHT_FAMILIES_NOTE.md`, `lean/CIRISHolon/LightFamilies.lean`, 15
+  theorems, branch `unify/light-families-math`): the light levels derived in closed form, `gamma_k = 36 pi^2 c_k eps^2 /
+  Gamma_h`, `c_k` the critical values of the six copies' even ladder, `2.047197` twice, `2.483048` twice, `2.606178`, sum
+  `35/3`; within `0.962` to `1.067` of the form at 27 cells. One light scale, forced: ratios `0.7855` and `0.9528`. A
+  second scale needs a tie among the copies' phases (`tie_share_zero`). TURN-SPREAD-1 read (2026-12-14,
+  `conformance/unify/TURN_SPREAD1_RESULTS.md`, amendments 1 and 2; instrument `45cf984f` on `unify/turn-spread1-run`,
+  `ba108493`): line TS fired ONE-SCALE, `r = 0.81267` to `0.82325` at 270 of 270 cells, `n_med = 1.000175`, the
+  forecast met on both counts. TURN-ONE-1 frozen (`TURN_ONE1_STAKE.md`, amendment 1): its gates are being run on
+  `unify/turn-spread1-run` (G-COUNT, G-ZERO, G-HEAVY, G-REPLAY and G-FORM-PIN green, each plant convicted); no line read.
+  CROSS-RATE-1 frozen (`CROSS_RATE1_STAKE.md`, branch `unify/cross-rate1`): on `unify/cross-rate1-run` (`6a2719d9`) the
+  gates through G-FORM-PIN are green and the run stopped at stage G-CELLS; no line read.
 - **135. The quark mixing.** The frame has no free parameter, so the mixing angles and the CP phase of the quarks
   are owed as a derivation; nothing on the record computes them. At rank one, up and down are aligned because it is
   the same read, so the mixing is zero until rank one is broken: the mixing is a property of the breaking, read
@@ -628,6 +660,12 @@ The sources are opened in
   the mixing holds no phase. So the largest mixing, `V_us`, and the whole of the phase sit on the part of the forms
   that breaks the mirror. Owed: that part for the up words and for the down words, and how they differ (the word's
   dependence in the read, channel (b)).
+  At a steady read the up and down words, read at one place with the width one frame apart, take one form on every
+  channel, so no mixing (`LightFamilies.word_blind_mixing_diagonal`; `EndToEnd.steady_words_one_read`): angles `0`
+  against `0.2250`, `0.0418`, `0.0037`. MIXING-B-1's stake is held unfrozen at its review, with the review and the
+  response (`MIXING_B1_STAKE.md`, `mixing_b1_prefreeze/`, branch `unify/mixing-b1`). Owed: the read's change over a frame
+  at the join, with its three statements (`END_TO_END.md`, item 9: step 5's first-order rate, that change identified
+  with the one the up and down words see, and its operator form), and the up and down forms under it.
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
@@ -756,6 +794,18 @@ The sources are opened in
   couplings inside `1 %`. HALF-1's room `|b_U| <= 0.111` holds `0` and sits `162` times inside the three sixteens'
   `18`. Owed: the partner scale from the walk (88, 131); the content above `M*` with index `18`, the
   finite-unification condition (credited).
+  The partner under the read derived (2026-12-14, `PartnerTraceWord.lean`, `conformance/unify/PARTNER_TRACE.md`, branch
+  `unify/partner-read1`): the read's mix commutes with the spin trace, `K_W = 2 cos omega cos K_b 1`, `R = 1` at every
+  mode and strength, PARTNER-READ-1's forecast as a theorem. The source of supersymmetry breaking, worked
+  (`PartnerBreak.lean`, `conformance/unify/PARTNER_BREAK.md`): the selectron's node gives no splitting (tree and one
+  loop), the record's `Z_4^R` forbids every soft term on the record's boundary, the wall keeps it; the scale `alpha_em`
+  fixes is `1.017e-13` of the wall's `M_c`. ONE-TAN-BETA, JOIN-PRODUCT-1 and JOIN-RATE-2 (`unify/one-tan-beta`,
+  `8606efd0`; `ONE_TAN_BETA_NOTE.md`, `JOIN_PRODUCT1_RESULTS.md`, `JOIN_RATE2_CALCULATION.md`): at the cell the join
+  closes at tan beta `53.040`, top `180.600` GeV, and the top's own tan beta is `48.93`, which asks the reader's product
+  `1.588`, one tan beta for `[1.1663, 2.0290]`; JOIN-PRODUCT-1 read `7.823` by the leading-order forms carried to
+  `G ~ 6` (P-LOW, B-ROBUST at all eight alternatives); at the join `m_D / (pi T) = 0.48`, and the rate there is owed from
+  the lattice of the reduced theory, with the complete leading order on the processor as its estimate (JOIN-RATE-2, frozen
+  after one review, not run). Owed: the breaking of `Z_4^R` and its scale; that rate.
 - **139. The mass of a closed set.** The dark ratio is carried by the sixteen's group-read squared charge (`16/3`,
   a theorem and a run) and the neutron by the walk's upkeep (`1`); no one observable on the record gives both.
   Squared charge is not a baryon's mass: it makes the neutron `2/3` of a proton (`Forced.lean`, `squared_charge`).
@@ -980,6 +1030,10 @@ The sources are opened in
   1f8173c6 on `unify/lambda-star`, amendment 1, `engine/kernel/SPEC_HAND8_MASS.md`; predictions committed before the
   locating read in `LAMBDA_STAR_PREDICTIONS.md`) reads light's price against the electron's on it at full strength,
   one branch a form; the locating reads at `0.9400, 0.9450, 0.9475` are amendment 6's.
+  The hand's size against the frame derived (2026-12-14; `lean/CIRISHolon/HandEpoch.lean`, 10 theorems;
+  `conformance/omega/HAND_EPOCH_NOTE.md`; branch `omega/hand-epoch`): the hand that gives the electron and light one
+  speed is light's share of the price, `e^2 X = (3/16) X_0 = 4.0069e-3` (`hand_is_light_share`), the same at every frame
+  from the cell to `M*` (`hand_steady`); owed: the contact's rate as a function of the frame (with 133, 117).
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -987,6 +1041,11 @@ The sources are opened in
   opened (`conformance/sources/SOURCES2.md`): exact supersymmetry forbids the dimension-four operator; the paper gives
   no formula for the speed difference once supersymmetry is softly broken. Deliverable: the walk's partner
   calculation repeated with a regulator that keeps the supersymmetry, and the coefficient it gives.
+  The record's partner, the spin trace of the word's frame, keeps the degeneracy under the read
+  (`PartnerTraceWord.lean`, `conformance/unify/PARTNER_TRACE.md`); its one-loop shift on the walk is zero (PARTNER-READ-1,
+  D-ZERO, below under 88), a convergent finding with Grisaru, Rocek and Siegel; every soft term on the record's boundary
+  needs `Z_4^R` broken, and the wall's boundary conditions keep it (`PartnerBreak.lean`, `conformance/unify/PARTNER_BREAK.md`,
+  branch `unify/partner-read1`). Owed: the breaking of `Z_4^R` and its scale.
 
 - **113. The census of the weave (WORLDS-CENSUS-1).** The same beat cut into smaller steps, and each cut read from
   each of its steps: 2,048 worlds on the grid searched. BEAT-SURVEY-2 Part 1
@@ -1219,6 +1278,20 @@ about any sample of material.
   `G* = 1`, `R_fill = 0.99838` inside the read's bar (`eta = 0.99838` of the loop's filled value, `6.090e-10` on the cell's fixed
   point, which is set from the measured `6.1e-10`); the occupation read as a record of the write is holonomics, extended by the
   research lead 2026-12-14; owed: one tan beta (136), DL2-WASH-1 (121), the write on lane W's instrument.
+  Which write the sky keeps, derived (2026-12-14; `lean/CIRISHolon/RipplesEpoch.lean`, 11 theorems;
+  `conformance/omega/RIPPLES_EPOCH_NOTE.md`; branch `omega/ripples-epoch`): every move of the place is `c = 0`, so the
+  standing record is the last move's write (`kept_is_last`), whole only with no move for `2 t` after it
+  (`whole_before_next`); a steady place keeps no whole record (`steady_never_whole`); the measured `2.099e-9` puts the
+  last move at frame `2.140e4` (`21330 < t < 21480`, `epoch_window`; `1.118e16` GeV, whole at `6.45e15` GeV), after the
+  unified group breaks (`EndToEnd.order_of_events`), and asks the hand there at most `1.198e-5`, `X_0 / 1783`
+  (`hand_at_epoch_number`). The hand at the epoch (`HandEpoch.lean`, `HAND_EPOCH_NOTE.md`, branch `omega/hand-epoch`):
+  the record's hand moves the place every `128.0` frames and meets `nu / (2 t)` at frame `64.00` (`meets_frame`); at the
+  join's epoch it is `334` times the asked `1.198e-5` (`fails_at_join_epoch`), at the first-frame law's `116.55` it is
+  `1.82` times the asked `2.200e-3` (`fails_at_first_law`). FILL-WRITE-1 read (2026-12-14,
+  `conformance/omega/FILL_WRITE1_RESULTS.md`, amendment 1; instrument on `omega/fill-write1`, `58558a36`): line W fired
+  W-INSIDE, `R_W = 0.9983161`, `|R_W - 1| + tol_R = 2.456e-3` inside `0.01`; line A fired A-AGREES with the derivation's
+  `0.998384`; both the forecast. Owed: the hand as a function of the frame, ending the moves between `M*` (frame
+  `14610`) and `2.140e4` (44, 133); one tan beta (136); the size on the three-flavour walk (121, 131).
 - **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
   one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
@@ -1228,7 +1301,8 @@ about any sample of material.
   under the walk's own CPT, for a read across the middle axis, a pattern moving with the read becomes one moving
   against it, and the rule's five rows fall into exactly three orbits: the heavy state with the lightest neutrino,
   the third neutrino with the state at `3.60` meV, and the second alone. The state at `3.60` meV is the third
-  neutrino read in antimatter's order, so the rule holds three light states. Owed: which member of the third orbit
+  neutrino's value read in antimatter's order (corrected 2026-12-14: the image momentum is a pattern in its own right, so
+  the rule's rows hold four finite masses, `NuCount.four_light`; which three the weak force reads is owed). Owed: which member of the third orbit
   carries its light mass (the rule takes the matter-order member, `22.392`, gap ratio `33.361`; the orbit's sum gives
   `38.333`), that the rule's read runs across the middle axis, the rows the rule leaves out, and the single-pass dose
   law `1 / g` as a read.
@@ -1245,6 +1319,22 @@ about any sample of material.
   against, the lightest); H-MEMBER reduced to one sign, the third pattern with the read (`22.392`, gap ratio
   `33.361`) against it (`1.608`, `0.106`). Owed: what in the walk sets the period-3-or-6 pattern with the read and
   the fast pattern against it; the link `m1 = rho_Lambda^(1/4)`. Branch `unify/nu-member-paid`.
+  NU-DOSE-1 read (2026-12-14, `conformance/unify/NU_DOSE1_RESULTS.md`, amendments 1 to 3; instrument lane R's fork,
+  branch `unify/nu-dose1`): at `h = 2/512` line M3 fired DOSE-WITH, `Delta_3 = -8.442e-11`, 772 times its bar; C1 and D
+  held. Under amendment 4 (`NU_DOSE1_RESULTS_A4.md`), at the read's derived width `h = ln 2`, M3-ONE fired DOSE-AGAINST,
+  `Delta_3 = +1.178e-5`; the sign crosses at `h = 2.854e-3`; C1 holds at every strength. NU-PASS-1
+  (`NU_PASS1_RESULTS.md`, amendment 1): G-ONE-PASS red on the third orbit's with member on lane R's 32 cells, no line
+  read; a longer certified line lane is owed. The per-frame take is a different quantity from the rule's mass and is a
+  premise of nothing in the chain (`NU_PASS_DEF_NOTE.md`; `END_TO_END.md`, item 10). Derived the same day, each a Lean file
+  with its note: the rule's mass is the dwell squared of one pass and one pass gives both members a mass (`NuPass.lean`);
+  step 4's order does not pick an orbit's member (`NuOrder.lean`); the rows hold four finite masses, `1`, `4`,
+  `12 - 6 sqrt 3`, `12 + 6 sqrt 3` (`NuCount.lean`); no row sits at a corner, so none carries a word (`NuWords.lean`);
+  step 9 reads every row and a member and its mirror alike (`NuStep9.lean`); weak isospin extends off the corners by
+  the parity alone, hypercharge does not, and the record's readings of the parity give four light weak-read rows or
+  three with the row at `12 - 6 sqrt 3` among them (`NuWeak.lean`); `NuFourth.lean` holds at the corners
+  (`NuWords.lean` removes its use for the rows). EndToEnd carries the debt as `Owed.weak_light` (branch
+  `lean/end-to-end-2`). Owed: the weak read of the rule's rows off the corners, and that the row at `12 - 6 sqrt 3` is not
+  a light weak-read state.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:
@@ -1264,6 +1354,8 @@ about any sample of material.
   FIRST-FILL-1's asked rate is met by the walk's own write (FIRST-FILL-RATE, 2026-12-14): whole at frame 9, `G = 1.012` in the
   bar's measure against `G* = 1`. Owed: the write on lane W's instrument, one run; the bath's own thermalisation at the first
   frame, 119's second read.
+  The write the fill asks is run (FILL-WRITE-1, 2026-12-14, `conformance/omega/FILL_WRITE1_RESULTS.md`): W-INSIDE at
+  `R_W = 0.9983161` and A-AGREES with `0.998384`. Owed: the bath's own thermalisation at the first frame.
 - **120. Gravitinos in a bath that hot.** A supersymmetric bath at `1e15` GeV and above makes gravitinos; the
   published bounds on the reheating temperature are `1e5` to `1e10` GeV by gravitino mass (Khlopov and Linde 1984;
   Kawasaki, Kohri and Moroi 2005). Deliverable: the gravitino yield of the walk's history for the surviving spectra,
@@ -1277,6 +1369,12 @@ about any sample of material.
   revision's additions; the research lead ruled it may use `K = 64.2`): the term on the direction the heaviest state
   couples to and on the two lighter directions, the switch-on bracketed, `F_susy = 2` primary, at the cell's own
   length; building on `omega/first-frame-rates`.
+  DL2-WASH-1 read (2026-12-14, `omega/dl2-wash1-run`, `69106e03`, `conformance/omega/DL2_WASH1_RESULTS.md`; amendments
+  1 and 2; gates run 3 green with every plant convicting): with the `Delta L = 2` term on all three directions and the
+  lighter states' on-shell washout of `perp`, all three switch-on lines fire W-ERASED at the cell, `F_susy = 2`:
+  `R2 = -0.100` (`l2`) and `-7.1e-4` (`l3`) on L-zB, the forecast met; the term on `p` alone stands (`0.99979`, BCST case
+  (a), convergent). Owed: the three-flavour walk on the physical densities with the lighter states' own excess on `perp`
+  and the rate below the switch-on, and the loop's root at its excess.
 - **122. A start with no inflation: the horizon, flatness and isocurvature.** The first frame is an initial state.
   Deliverable: that state written down; its correlations beyond the horizon set against the CMB's acoustic peaks
   and the large-angle temperature-polarisation signal (Spergel and Zaldarriaga 1997; Hu, Spergel and White 1997);

@@ -329,3 +329,12 @@ result as written on the day.
 | `STEELMAN.md` | the steelman with the gauge couplings' carry to the meeting scale, the neutrino rule's choice of patterns and the first frame's fill owed | `STEELMAN.md`: the gauge-couplings, neutrino-mass and matter-over-antimatter rows, "All three neutrino masses", "Where it starts matters" and the owed edges, the carry, the rule's line and the fill derived |
 | `CLAUDE.md` | the stance with the carry, the neutrino rule's choice of patterns and the first frame's fill owed | `CLAUDE.md`: step 5, the maximal, "In part" and "Owed" |
 | `PRIOR_ART.md` | the prior art before C68 to C71 | `PRIOR_ART.md`: C68 to C71, the value `8 pi`, finite unification, `3/8` from a condition and the heavy state's start; the searches under "Unification" |
+
+## 2026-12-14l
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the second landing of 2026-12-14's derivations and reads | `STEELMAN.md`: the fair table's six partly rows, "What the locks give", "The owed edges", the tower and the floors, with EndToEnd's ledger |
+| `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the straight line, steps 5, 6, 10 and 11, and the maximal |
+| `PRIOR_ART.md` | the prior art before C72 onward | `PRIOR_ART.md`: the rows of the hand, the ripples' epoch, the light families, the partners, the join's rate, the fill's run and the neutrino rows |
+| `GANTT3.md` | where the programme stood before that landing | `GANTT3.md`, rewritten whole |

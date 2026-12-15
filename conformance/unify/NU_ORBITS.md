@@ -27,6 +27,12 @@ neutrino with NU-GAPS-1's R3, and the second neutrino alone. So R3, the state at
 lightest (`3.602` meV at `m1 = 2.2404` meV), is the third neutrino read in antimatter's order, not a fourth species.
 Three orbits, three light states.**
 
+Correction, 2026-12-14: R3's value is the third neutrino's antimatter reading (`rule_image_third`), but "not a fourth
+species" and "three orbits, three light states" do not follow. The image momentum is a returning pattern of the walk in
+its own right, read in matter's order at `12 - 6 sqrt 3`, so the rule's rows hold four finite masses, `1`, `4`,
+`12 - 6 sqrt 3`, `12 + 6 sqrt 3` (`NuCount.four_light`, `conformance/unify/NU_COUNT_NOTE.md`). Which three of them the weak
+force reads is owed (campaign 118; `EndToEnd.Owed.weak_light`).
+
 **Neither the carrier nor a record written whole fixes the member. The carrier holds the thing in matter's order and
 its mirror in antimatter's order with the read's mass between them, and its two levels are the same when the orders
 are exchanged. At a node every level is the even mixture, half of each order; with the read's mass on, no level holds

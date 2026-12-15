@@ -1,0 +1,24 @@
+== 24 96
+gauge  (3, 0.8, 1.8) the readout (on the circle): 0.6666394, 0.6666599, 0.6666650, 0.6666663, 0.6666666; 1/U extrapolation 0.6666670; closed form 0.6666667
+Yukawa (3, 0.8, 1.8) the readout (on the circle): -0.6670292, -0.6670177, -0.6670149, -0.6670141, -0.6670140; 1/U extrapolation -0.6670138; closed form -0.6666667
+gauge  (3, 0.4, 0.9) off the circle: 2.0529355, 2.0529547, 2.0529595, 2.0529607, 2.0529610; 1/U extrapolation 2.0529613; closed form 2.0529610
+Yukawa (3, 0.4, 0.9) off the circle: 0.7192579, 0.7192748, 0.7192790, 0.7192801, 0.7192804; 1/U extrapolation 0.7192806; closed form 0.7196277
+gauge  (3, 1.2, 1.8) off the circle: 0.0788461, 0.0788716, 0.0788780, 0.0788796, 0.0788800; 1/U extrapolation 0.0788804; closed form 0.0788800
+Yukawa (3, 1.2, 1.8) off the circle: -1.2549093, -1.2548928, -1.2548887, -1.2548877, -1.2548874; 1/U extrapolation -1.2548872; closed form -1.2544533
+DONE
+== 48 192
+gauge  (3, 0.8, 1.8) the readout (on the circle): 0.6666393, 0.6666598, 0.6666650, 0.6666662, 0.6666666; 1/U extrapolation 0.6666669; closed form 0.6666667
+Yukawa (3, 0.8, 1.8) the readout (on the circle): -0.6667692, -0.6667577, -0.6667549, -0.6667541, -0.6667540; 1/U extrapolation -0.6667538; closed form -0.6666667
+gauge  (3, 0.4, 0.9) off the circle: 2.0529354, 2.0529546, 2.0529594, 2.0529606, 2.0529609; 1/U extrapolation 2.0529612; closed form 2.0529610
+Yukawa (3, 0.4, 0.9) off the circle: 0.7195179, 0.7195348, 0.7195390, 0.7195401, 0.7195404; 1/U extrapolation 0.7195406; closed form 0.7196277
+gauge  (3, 1.2, 1.8) off the circle: 0.0788460, 0.0788715, 0.0788779, 0.0788795, 0.0788799; 1/U extrapolation 0.0788803; closed form 0.0788800
+Yukawa (3, 1.2, 1.8) off the circle: -1.2545844, -1.2545679, -1.2545638, -1.2545627, -1.2545625; 1/U extrapolation -1.2545622; closed form -1.2544533
+DONE
+== 64 400
+gauge  (3, 0.8, 1.8) the readout (on the circle): 0.6666393, 0.6666598, 0.6666650, 0.6666662, 0.6666666; 1/U extrapolation 0.6666669; closed form 0.6666667
+Yukawa (3, 0.8, 1.8) the readout (on the circle): -0.6667022, -0.6666907, -0.6666878, -0.6666871, -0.6666869; 1/U extrapolation -0.6666867; closed form -0.6666667
+gauge  (3, 0.4, 0.9) off the circle: 2.0529354, 2.0529546, 2.0529594, 2.0529606, 2.0529609; 1/U extrapolation 2.0529612; closed form 2.0529610
+Yukawa (3, 0.4, 0.9) off the circle: 0.7195850, 0.7196019, 0.7196061, 0.7196072, 0.7196075; 1/U extrapolation 0.7196077; closed form 0.7196277
+gauge  (3, 1.2, 1.8) off the circle: 0.0788460, 0.0788715, 0.0788779, 0.0788795, 0.0788799; 1/U extrapolation 0.0788803; closed form 0.0788800
+Yukawa (3, 1.2, 1.8) off the circle: -1.2545005, -1.2544840, -1.2544799, -1.2544789, -1.2544786; 1/U extrapolation -1.2544784; closed form -1.2544533
+DONE

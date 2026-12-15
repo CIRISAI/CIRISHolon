@@ -109,7 +109,8 @@ by hand (computed, by hand), and what is owed, in one wording for each debt, the
     compounded carrier (44).
   * three directions alike. Lean: Step2 (the beat's lengths, equal hops per axis), `keystone`. Computed: the price alike on
     three axes. Owed: the price's closed form (128).
-  * gauge group. Lean: none. Computed: GROUP-1's search, 4 of 132.
+  * gauge group. Lean: `GaugeGroup.gauge_group_four_of_132` (`GaugeGroup.lean`, not imported here for its check's
+    length), linked in `EndToEndGroup.link_gauge_group`. Computed: GROUP-1's search, 4 of 132, the same count.
   * one generation's hypercharges. Lean: `link_matter` (`Forced.reading_forced_sm`). Computed: SIXTEEN-FORCED-1, 1 of 65,536.
   * charge in thirds. Lean: `write_rule`, `write_rule_at_corners`, `whole_colours`, `charge_is_written`. Computed: `0.333334`,
     `0.666666` on the walk.
@@ -225,6 +226,7 @@ import CIRISHolon.PartnerSpeed
 import CIRISHolon.PartnerBeat
 import CIRISHolon.PartnerGauge
 import CIRISHolon.PartnerTime
+import CIRISHolon.PartnerYukawa
 import CIRISHolon.ProtonWall
 import CIRISHolon.ThirdFamily
 import CIRISHolon.NeutrinoSeesaw
@@ -1694,7 +1696,13 @@ open Complex Matrix in
     slope there is `w / (1 - cos theta) > 0`, one sign (`slope_positive`); with its time links a uniform potential moves
     its phases to `V + omega` and `V - omega` and leaves the vacuum `omega` (`pencil_zero`, `vacuum_uniform`), the vacuum
     cancels the word's filled pair (`vacuum_cancels`), and a gauge phase passes through the spin trace
-    (`spinTrace_phase`): it is a charge. The beat photino's weight is `cos (x / 2)` (`photino_Z_unique`). -/
+    (`spinTrace_phase`): it is a charge. The beat photino's weight is `cos (x / 2)` (`photino_Z_unique`). The partner's
+    coupling on the beat (`PartnerYukawa`): a beat is three frames (link 2, which proves it), so LORENTZ2's single-frame loop
+    summed over the beat and written in beat quantities takes `27 = 3^3` (`carry_to_beat`); of the four placements of the
+    coupling, the step once a beat or in each frame and the selectron counted in beats or in frames, exactly one gives
+    `27`, the step in each frame with the selectron counted in frames (`forced`). That `27` is the count the single frame
+    requires is LORENTZ2's equality, in its gauge and regime, carried from the record (`PARTNER_YUKAWA_FORMS.md`, a ledger
+    row). -/
 theorem link_partner_carrier :
     (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ (k : Axis → ℝ) (ω b1 b2 b3 : ℝ),
       PartnerTraceWord.herm2 (PartnerTraceWord.trSpin (PartnerTraceWord.carrier
@@ -1718,12 +1726,20 @@ theorem link_partner_carrier :
     (∀ V ω : ℝ, (1 / 2 : ℝ) * ((V + ω) - (V - ω)) = ω) ∧
     (∀ Φ : ℝ, 0 ≤ Φ → Φ ≤ Real.pi → 2 * Real.arccos ((2 * Real.cos Φ) / 2) + (-(2 * Φ)) = 0) ∧
     (∀ x Z : ℝ, Real.cos (x / 2) ≠ 0 → Real.sin (x / 2) ≠ 0 →
-      Z / (2 * Real.sin x) = 1 / (4 * Real.sin (x / 2)) → Z = Real.cos (x / 2)) :=
+      Z / (2 * Real.sin x) = 1 / (4 * Real.sin (x / 2)) → Z = Real.cos (x / 2)) ∧
+    -- the partner's coupling on the beat (`PartnerYukawa`): a beat is three frames (link 2), the single frame's loop
+    -- carried to the beat takes `3^3 = 27`, and of the four placements exactly one gives it
+    (beat.length / (frame 0).length = 3 ∧ (beat.length / (frame 0).length) ^ 3 = 27) ∧
+    (∀ x om r : ℝ, om ≠ 0 → x ^ 2 + r ^ 2 ≠ 0 →
+      3 * (x / (om * (x ^ 2 + r ^ 2))) = 27 * (3 * x) / ((3 * om) * ((3 * x) ^ 2 + (3 * r) ^ 2))) ∧
+    (∀ e s : Bool, PartnerYukawa.factor e s = 27 ↔ e = true ∧ s = true) :=
   ⟨fun lam hl0 hl1 k ω b1 b2 b3 => ⟨PartnerTraceWord.partner_frame_cos _ ω b1 b2 b3, massive_iff_turns lam hl0 hl1 k⟩,
     light_massless, PartnerTraceWord.partner_eq_word, PartnerLoop.partner_loop_zero,
     fun θ h hc w hw => (PartnerSpeed.slope_positive θ h hc w hw).2,
     fun V ω s hs => PartnerTime.pencil_zero V ω s hs, PartnerTime.vacuum_uniform,
-    PartnerGauge.vacuum_cancels, PartnerBeat.photino_Z_unique⟩
+    PartnerGauge.vacuum_cancels, PartnerBeat.photino_Z_unique,
+    ⟨beat_three_is_ladder_three.trans ladder_ratio, by rw [beat_three_is_ladder_three, ladder_ratio]; norm_num⟩,
+    PartnerYukawa.carry_to_beat, PartnerYukawa.forced⟩
 
 /-! ### 11k. The wall's symmetry: the one `Z_4^R` that keeps the proton and forbids the soft terms -/
 
@@ -2121,7 +2137,9 @@ theorem end_to_end_forced :
     -- 11n. antiparticles from the walk's own travel on the plane `k_2 = 0`, for every read axis with `n_y = 0`
     (∀ (k₁ k₃ : ℝ) (n : Read.Vec) (hn : Read.dot n n = 1) (θ : ℝ), n 1 = 0 →
       Antiparticle.thetaGrp (Antiparticle.readUnitaryGrp n hn θ * Antiparticle.liftSysUnitary (travelPlane k₁ k₃))⁻¹
-        = Antiparticle.liftSysUnitary (travelPlane k₁ k₃) * Antiparticle.readUnitaryGrp n hn θ) :=
+        = Antiparticle.liftSysUnitary (travelPlane k₁ k₃) * Antiparticle.readUnitaryGrp n hn θ) ∧
+    -- 11j. of the four placements of the partner's coupling on the beat, exactly one gives the beat's `27`
+    (∀ e s : Bool, PartnerYukawa.factor e s = 27 ↔ e = true ∧ s = true) :=
   ⟨straight_line,
     fun n hn => ⟨(write_rule_at_corners n hn).2.1, (write_rule_at_corners n hn).2.2.2⟩,
     turn_fixed_unit_is_colour, leak_is_colour_third,
@@ -2148,7 +2166,7 @@ theorem end_to_end_forced :
     wall_symmetry.2.2.2.2.1, fun q hq => (wall_symmetry.2.2.2.2.2 q hq).1,
     link_third_family.2.1, NeutrinoSeesaw.charge_free_unique,
     fun lam hl0 hl1 s hs => (link_nu_carrier.1 lam hl0 hl1 s hs).2,
-    fun k₁ k₃ n hn θ hny => antiparticle_walk k₁ k₃ n hn θ hny⟩
+    fun k₁ k₃ n hn θ hny => antiparticle_walk k₁ k₃ n hn θ hny, PartnerYukawa.forced⟩
 
 /-- **End to end with the ruled principles.** What is forced, and with holonomics and the write rule: the unified
     coupling `8 pi` at the cell, light's `3/16` and the dark ratio `16/3`; and on the tilt's ladder the bit whole at

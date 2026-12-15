@@ -118,6 +118,7 @@ import CIRISHolon.PartnerSpeed
 import CIRISHolon.PartnerBeat
 import CIRISHolon.PartnerGauge
 import CIRISHolon.PartnerTime
+import CIRISHolon.PartnerYukawa
 import CIRISHolon.NuLoop
 import CIRISHolon.ThirdFamily
 import CIRISHolon.NeutrinoSeesaw

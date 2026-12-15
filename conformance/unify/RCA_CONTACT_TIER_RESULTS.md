@@ -11,11 +11,11 @@ that cannot meet; the interacting and free outputs agreed exactly.
 
 ```sh
 engine/kernel/build_relational_simd.sh --contact
-node conformance/unify/rca_gauge_cone1/contact.mjs --bench
+node conformance/unify/rca_gauge_cone1/run.mjs --bench
 ```
 
-`kernel_contact_simd.wasm`: 13,139 bytes, 160 fixed pages, no imports.
-SHA-256 `db2bc67a8fa068a046341e31c186b28a1c5ed8458a42b94b6dd58fd5b2ac0bec`.
+`kernel_contact_simd.wasm`: 13,464 bytes, 160 fixed pages, no imports.
+SHA-256 `bd7342eb270ac633411dfd99b79ac2c83572fd6a8c8cd2597e2ba4148d2d40f4`.
 The default build still produces the original relational digest. Reference
 output: [contact.out](rca_gauge_cone1/contact.out), Node 20.20.2, wasm-tools
 1.263.0. Engineering checks under [71e852a4](RCA_CONTACT_TIER.md):
@@ -53,13 +53,46 @@ bitwise Rust certification or GPU timings.
   `exp[-i theta (P_singlet + Q A_n tensor A_n)]` at coincidence, with
   `n=(1,1,1)/sqrt(3)`. The implementation factors commuting terms and visits
   only the diagonal for collisions.
+* In relative mode `pair_ports(0)` evolves the interacting beat and records
+  the change at each of the six encounters. `pair_ports_ptr()` locates 48
+  interleaved doubles in pulse order, then spin order. `pair_ports(1)`
+  replaces the collisions by adding those records during free travel.
+  Start from a zero field for the injection map alone.
+
+## The 24-component shortcut
+
+At fixed total momentum write `U = F + J B`. Here `F` is the free beat,
+`B` records the live changes, and `J` transports six injected changes to
+the end. This is the low-rank idea from EFFECTIVE-CONE-2. Recording left
+the ordinary output bit-identical on the four tested inputs. Reconstruction
+error was at most `4.33e-17`; losing the sixth pulse raised it to at least
+`7.14e-4`.
+
+For `R = (zI-F)⁻¹`, solve `(I-BRJ)b = BR source` and return
+`R source + RJb`. [resolvent.mjs](rca_gauge_cone1/resolvent.mjs) obtains
+the free Fourier blocks from four kernel impulses. It factors the 24 by 24
+system once per box, momentum, contact and z. At `z=1.2+0.3i`, eight known
+solutions recovered from ordinary WASM right-hand sides on `L=6,12,18,24`
+had worst error `3.38e-16`. Only the interacting solve is size 24; free
+propagation and reconstruction still depend on volume. The benchmark below
+times beats, not factorizations.
+
+[`ContactEndToEnd.lean`](../../lean/CIRISHolon/ContactEndToEnd.lean) proves
+the replay identity, forced solve and nonzero pole correspondence away
+from free poles. It also proves the shifted phase identity of the original
+field. `cone_iff_cross` reduces the existing `EffectiveCone` predicate to
+`Z_x(s) Z_E = Z_B Z_t(s)` for each species given positive time and gauge
+coefficients, the axis normalization, symmetry, cyclicity and reflection.
+`contact_end_to_end` uses that result in `rca_end_to_end`. Physical pole
+identification, those symmetries, the scalar equality and the physical
+return algebra are obligations, not consequences of the numerical replay.
 
 ## Cost and scope
 
 Translation reduction uses `4 L³` complex amplitudes instead of `4 L⁶`.
-With unit links at `L=6` the median per beat was `0.17941 ms` reduced vs
-`50.79245 ms` full (nine batches of forward/inverse pairs after warmup).
-Reduced `L=24` took `11.64708 ms`. Local sources break translation symmetry;
+With unit links at `L=6` the median per beat was `0.16612 ms` reduced vs
+`47.11331 ms` full (nine batches of forward/inverse pairs after warmup).
+Reduced `L=24` took `10.87333 ms`. Local sources break translation symmetry;
 use the full sector for them.
 
 This is a two-particle restriction, independent of the old six-component

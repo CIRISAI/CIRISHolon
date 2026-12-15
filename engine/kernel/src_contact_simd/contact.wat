@@ -174,8 +174,30 @@
       (local.set $j (i32.sub (local.get $j) (i32.const 1))) (br_if $spin (local.get $j)))
     (local.set $i (i32.add (local.get $i) (i32.const 1))) (br_if $cells (i32.lt_u (local.get $i) (global.get $count)))))
 
-(func (export "pair_beat") (param $inv i32) (result i32)
+;; Six contiguous records of four complex differences at r=0. Only the
+;; translation-reduced sector has four lanes per contact (full has 4V).
+(func (export "pair_ports_ptr") (result i32) (i32.const 0x910100))
+(func $port (param $p i32) (param $inject i32)
+  (local $i i32) (local $x i32) (local $y i32)
+  (if (i32.eqz (local.get $inject)) (then
+    (v128.store (local.get $p) (v128.load (global.get $ca)))
+    (v128.store offset=16 (local.get $p) (v128.load offset=16 (global.get $ca)))
+    (v128.store offset=32 (local.get $p) (v128.load offset=32 (global.get $ca)))
+    (v128.store offset=48 (local.get $p) (v128.load offset=48 (global.get $ca)))
+    (call $contact (i32.const 0))))
+  (loop $lanes
+    (local.set $x (i32.add (global.get $ca) (local.get $i)))
+    (local.set $y (i32.add (local.get $p) (local.get $i)))
+    (if (local.get $inject)
+      (then (v128.store (local.get $x) (f64x2.add (v128.load (local.get $x)) (v128.load (local.get $y)))))
+      (else (v128.store (local.get $y) (f64x2.sub (v128.load (local.get $x)) (v128.load (local.get $y))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 16)))
+    (br_if $lanes (i32.lt_u (local.get $i) (i32.const 64)))))
+
+(func $pair_run (param $inv i32) (param $mode i32) (result i32)
   (local $i i32) (local $h i32) (local $hit i32) (local $a i32) (local $w i32)
+  (local $p i32)
+  (local.set $p (i32.const 0x910100))
   (if (i32.or (i32.eqz (global.get $count)) (i32.gt_u (local.get $inv) (i32.const 1))) (then (return (i32.const 1))))
   (if (local.get $inv) (then (call $temporal (i32.const 1))))
   (loop $hops
@@ -186,7 +208,18 @@
     (if (i32.and (local.get $inv) (local.get $hit)) (then (call $contact (i32.const 1))))
     (call $pair_shift (local.get $inv) (local.get $a) (local.get $w) (local.get $inv))
     (call $pair_shift (i32.eqz (local.get $inv)) (local.get $a) (local.get $w) (local.get $inv))
-    (if (i32.and (i32.eqz (local.get $inv)) (local.get $hit)) (then (call $contact (i32.const 0))))
+    (if (i32.and (i32.eqz (local.get $inv)) (local.get $hit)) (then
+      (if (local.get $mode)
+        (then (call $port (local.get $p) (i32.eq (local.get $mode) (i32.const 2)))
+          (local.set $p (i32.add (local.get $p) (i32.const 64))))
+        (else (call $contact (i32.const 0))))))
     (local.set $i (i32.add (local.get $i) (i32.const 1))) (br_if $hops (i32.lt_u (local.get $i) (i32.const 15))))
   (if (i32.eqz (local.get $inv)) (then (call $temporal (i32.const 0))))
   (i32.const 0))
+
+(func (export "pair_beat") (param $inv i32) (result i32)
+  (call $pair_run (local.get $inv) (i32.const 0)))
+(func (export "pair_ports") (param $inject i32) (result i32)
+  (if (i32.or (i32.eqz (global.get $rel)) (i32.gt_u (local.get $inject) (i32.const 1)))
+    (then (return (i32.const 1))))
+  (call $pair_run (i32.const 0) (i32.add (local.get $inject) (i32.const 1))))

@@ -1,7 +1,11 @@
 // Independent source-scatter and dense spin referee for the contact tier.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {factor} from './resolvent.mjs';
 const bytes = readFileSync(new URL('../../../engine/kernel/kernel_contact_simd.wasm', import.meta.url));
+assert.equal(createHash('sha256').update(bytes).digest('hex'),
+  'bd7342eb270ac633411dfd99b79ac2c83572fd6a8c8cd2597e2ba4148d2d40f4');
 const {instance: {exports: w}} = await WebAssembly.instantiate(bytes);
 const theta = Math.PI/24, q = -1/3;
 const view = () => new Float64Array(w.memory.buffer, w.pair_ptr(), 8*w.pair_count());
@@ -137,6 +141,7 @@ check('free product minor',minor(free));
 check('contact product minor',minor(together),true);
 product[2]=0; product[10]=1;
 check('noncoincident parity',diff(full(4,product,zero),full(4,product,zero,0)));
+assert.notEqual(w.pair_ports(0),0); // no four-lane reduction for arbitrary local sources
 
 // K/2 is periodic here. Lift the relative field with exp(i K.(x+y)/2).
 function lift(x,L,k) {
@@ -162,6 +167,36 @@ for(const L of [6,12,18,24]) {
   check(`relative inverse L=${L}`,diff(beat(1),x));
   const drift=Math.abs(norm(y)-norm(x));
   console.log(`norm drift L=${L}`,drift); assert(drift<1e-11);
+  // Compare the ordinary interacting beat U with F + JB. B records six
+  // changes on the live trajectory. J injects them into an empty free walk.
+  view().set(x);
+  assert.equal(w.pair_ports(0),0);
+  check('record preserves dynamics',diff(view(),y));
+  const ports=new Float64Array(w.memory.buffer,w.pair_ports_ptr(),48);
+  for(let p=0;p<6;p++) assert(norm(ports.subarray(8*p,8*p+8))>0);
+  function inject() {
+    view().fill(0);
+    assert.equal(w.pair_ports(1),0);
+    return view().slice();
+  }
+  const correction=inject();
+  ports.fill(0,40); // plant: lose the sixth pulse
+  const missing=inject();
+  init(L,1,0); view().set(x);
+  k.forEach((v,a)=>assert.equal(w.pair_momentum(a,v),0));
+  const freeBeat=beat();
+  const residual=y.map((v,i)=>v-freeBeat[i]);
+  check(`24-port reconstruction L=${L}`,diff(residual,correction));
+  check('missing last port',diff(residual,missing),true);
+  // Form a known RHS with the ordinary interacting beat, not the port path.
+  // |z|>1 stays off both spectra. Reuse the same factorization for two RHSs.
+  const z=[1.2,0.3], solve=factor(w,L,k,theta,q,z);
+  for(const solution of [x,y]) {
+    view().set(solution);
+    const u=beat();
+    const rhs=solution.map((v,i)=>z[0]*v+(i%2?1:-1)*z[1]*solution[i^1]-u[i]);
+    check(`resolvent L=${L}`,diff(solve(rhs),solution));
+  }
   if(L===6) {
     const z=full(L,lift(x,L,k),zero);
     check('full vs relative',diff(z,lift(y,L,k)));

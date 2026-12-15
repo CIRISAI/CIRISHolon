@@ -1,7 +1,7 @@
 # RCA-GAUGE-CONE-1: Results
 
 **Date:** 2026-12-15. **Stake:** `RCA_GAUGE_CONE1_STAKE.md` (frozen `f349de5c`). **Amendment 1:** `RCA_GAUGE_CONE1_AMENDMENT1.md` (`bd1a8673`, committed before the instrument; its ruling is the research lead's).
-**Instrument:** `rca_gauge_cone1/run.mjs` (Node host; the referee's `6 x 6` algebra in double precision) and the kernel `engine/kernel/kernel_relational_simd.wasm` (sha256 `9bbe340a...d6cdd`). Outputs: `rca_gauge_cone1/run_2026-12-15.out`, `rca_gauge_cone1/census_2026-12-15.out`.
+**Historical replay:** `rca_gauge_cone1/run.mjs all` or `run.mjs census` runs `legacy.mjs` and `engine/kernel/kernel_relational_simd.wasm` (sha256 `9bbe340a...d6cdd`). Outputs: `rca_gauge_cone1/run_2026-12-15.out`, `rca_gauge_cone1/census_2026-12-15.out`. With no arguments the host now checks the [contact kernel](RCA_CONTACT_TIER_RESULTS.md).
 
 **`NOT-READ` under both the frozen stake and Amendment 1.** The test cannot compare light and matter on this field. The static response fails at `L = 6` and `18`. At `L = 12` and `24` the grid hits an exact zero, where rounding determines the sign count. The table below contains diagnostics only. Neither speed nor the gauge coupling was extracted.
 

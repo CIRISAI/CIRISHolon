@@ -145,3 +145,4 @@ import CIRISHolon.NextOrderMixing
 import CIRISHolon.EndToEndShort
 import CIRISHolon.RelationalEndToEnd
 import CIRISHolon.FinalThree
+import CIRISHolon.ContactEndToEnd

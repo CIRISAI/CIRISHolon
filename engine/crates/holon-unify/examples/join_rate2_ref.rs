@@ -342,6 +342,46 @@ fn main() {
                 "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),
                 "phi" => gamma_phi(1.0, 0.0, false),
                 "lpm" => gamma_n_phi(&coll_sm_table1(2.0)).0,
+                "scan" => {
+                    // the first non-finite point of each integrand on a grid
+                    let c = coll_sm_table1(2.0);
+                    let kt = KTable::new(&c);
+                    let mut n = 0;
+                    'a: for &k in &[0.1, 1.0, 5.0] {
+                        for i in 0..400 {
+                            let p = -30.0 + (k + 60.0) * (i as f64 + 0.5) / 400.0;
+                            let v = lpm_pf(&c, &kt, k, p);
+                            if !v.is_finite() {
+                                println!("lpm non-finite at k {k} p {p}: {v}");
+                                n += 1;
+                                if n > 3 { break 'a; }
+                            }
+                        }
+                    }
+                    let mut m = 0;
+                    'b: for &s in &[1.0, -1.0] {
+                        for ip in 0..30 {
+                            let p = 0.05 + ip as f64;
+                            for ik in 0..40 {
+                                let kk = 0.037 + ik as f64;
+                                let lo = (kk - p).abs();
+                                for ik0 in 0..200 {
+                                    let u = (ik0 as f64 + 0.5) / 200.0;
+                                    for (a0, b0) in [(s * p - kk - p, s * p - lo), (s * p + lo, s * p + kk + p)] {
+                                        let k0 = a0 + (b0 - a0) * u;
+                                        let v = fe_point(0.2, s, p, kk, k0);
+                                        if !v.is_finite() {
+                                            println!("fe non-finite at s {s} p {p} K {kk} k0 {k0}: {v}");
+                                            m += 1;
+                                            if m > 5 { break 'b; }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    (n + m) as f64
+                }
                 _ => f64::NAN,
             };
             println!("probe {what} depth {depth}: value {v:.9e}  panels {}  seconds {:.2}", PANELS.load(Ordering::Relaxed), t.elapsed().as_secs_f64());

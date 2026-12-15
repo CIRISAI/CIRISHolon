@@ -231,7 +231,9 @@ pub fn fe_full(g: f64, flt: &FeFault, timelike: bool) -> f64 {
                     }
                     let q0 = k0 - s * p;
                     let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
-                    sg * fe_kernel(g, k0, kk, s, p, flt) * (n_f(k0) + n_b(q0))
+                    let v = sg * fe_kernel(g, k0, kk, s, p, flt) * (n_f(k0) + n_b(q0));
+                    // a node on the light cone (log of zero) or a product 0 x inf: a point of measure zero
+                    if v.is_finite() { v } else { 0.0 }
                 };
                 let cuts = [kk, -kk];
                 let a = adapt_split(&mut inner, s * p - kk - p, s * p - lo, &cuts, 1e-13, 1e-7)
@@ -287,7 +289,8 @@ pub fn gamma_phi(a_b: f64, a_f: f64, full: bool) -> f64 {
                     let x = if full { 2.0 * pi * k2 / (k2 * k2 + pi * pi) } else { 2.0 * pi / k2 };
                     // (e^k0 + e^q0) / ((e^k0 - 1)(e^q0 + 1)) = (1 + n_B(k0)) n_F(q0) + n_B(k0) (1 - n_F(q0))
                     let st = (1.0 + n_b(k0)) * n_f(q0) + n_b(k0) * (1.0 - n_f(q0));
-                    sg * x * st
+                    let v = sg * x * st;
+                    if v.is_finite() { v } else { 0.0 }
                 };
                 let cuts = [kk, -kk];
                 let a = adapt_split(&mut inner, -s * p - kk - p, -s * p - lo, &cuts, 1e-13, 1e-8)
@@ -402,16 +405,16 @@ pub fn lpm_pf(c: &Coll, kt: &KTable, k: f64, p: f64) -> f64 {
     let beta = k / (2.0 * p * (p - k));
     let m2 = ((k - p) * c.ml2 + p * c.mphi2) / k;
     let q_at = |i2: usize| -> C64 { C64 { re: m2, im: kt.vals[i2] / beta } };
-    // start: the smallest grid point b >= 30 with b |sqrt Q| >= 10, at most 300
+    // start (amendment 1): scanning inward from b = 300, the first grid point where b |sqrt Q| <= 20, so the RK4 step
+    // h 2 b |sqrt Q| <= 0.04 stays inside its stability region; at 300 itself if b |sqrt Q| <= 20 there
     let n_steps_max = (((300.0f64).ln() - T_MIN) / H_T).floor() as usize;
-    let mut n0 = (((30.0f64).ln() - T_MIN) / H_T).ceil() as usize;
-    loop {
+    let mut n0 = n_steps_max;
+    while n0 > 0 {
         let b = (T_MIN + H_T * n0 as f64).exp();
-        if b * q_at(2 * n0).sqrt().abs() >= 10.0 || n0 >= n_steps_max {
+        if b * q_at(2 * n0).sqrt().abs() <= 20.0 {
             break;
         }
-        n0 = ((((b + 30.0).min(300.0)).ln() - T_MIN) / H_T).ceil() as usize;
-        n0 = n0.min(n_steps_max);
+        n0 -= 1;
     }
     let b0 = (T_MIN + H_T * n0 as f64).exp();
     let mut sq = q_at(2 * n0).sqrt();
@@ -671,4 +674,11 @@ pub fn brent(f: &mut dyn FnMut(f64) -> f64, mut a: f64, mut b: f64, tol: f64) ->
         fb = f(b);
     }
     b
+}
+
+/// The integrand of `fe_full` at one point (for the `probe` host's scan).
+pub fn fe_point(g: f64, s: f64, p: f64, kk: f64, k0: f64) -> f64 {
+    let q0 = k0 - s * p;
+    let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
+    sg * fe_kernel(g, k0, kk, s, p, &FeFault::default()) * (n_f(k0) + n_b(q0))
 }

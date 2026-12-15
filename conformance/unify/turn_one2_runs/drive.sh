@@ -49,7 +49,7 @@ replay)
     echo "PSO $(sha256sum < "$RP/PSO.req" | cut -d' ' -f1) $(sha256sum < "$REC/L21/S/SO.req" | cut -d' ' -f1)" >> "$RP/digests.txt.new"
     mv "$RP/digests.txt.new" "$LG/replay_raw.txt"; host greplay "$LG/replay_raw.txt"; } > "$LG/greplay.txt" 2>&1
   rm -f "$RP"/*.req "$RP"/*.req.ref
-  need greplay "G-REPLAY GREEN; P-REPLAY CONVICTED"; echo "DONE G-REPLAY green, P-REPLAY convicted" ;;
+  need greplay "G-REPLAY GREEN:"; need greplay "P-REPLAY CONVICTED"; echo "DONE G-REPLAY green, P-REPLAY convicted" ;;
 pin)
   S="$ROOT/pin"; mkdir -p "$S"
   sched "G-FORM-PIN" 0.5 7200 bash -c "for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- \$r; node '$FORM' form '$M1' \$1 \$2 \$3 C 21 54; done > '$S/form.out'; for r in '0 0.0009765625 0.5' '2 0.00390625 0.5'; do set -- \$r; node '$FORM' kept '$M1' \$1 \$2 \$3 21 54; done > '$S/kept.out'; for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- \$r; node '$FORM' form '$M1' \$1 \$2 \$3 C 21 54 plant=nq; done > '$S/form_nq.out'; for r in '0 0.0009765625 0.5' '2 0.00390625 0.5'; do set -- \$r; node '$FORM' kept '$M1' \$1 \$2 \$3 21 54 plant=nq; done > '$S/kept_nq.out'" > "$LG/pin_jobs.txt" 2>&1

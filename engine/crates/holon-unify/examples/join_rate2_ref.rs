@@ -335,8 +335,9 @@ fn main() {
         Some("probe") => {
             use std::sync::atomic::Ordering;
             let what = a.get(2).map(|s| s.as_str()).unwrap_or("fe");
-            let depth: u32 = a.last().unwrap().parse().unwrap_or(40);
-            DEPTH.store(depth, Ordering::Relaxed);
+            let depth: u32 = a.last().unwrap().parse().unwrap_or(4);
+            // the last argument is the tanh-sinh level of the outer two integrals (4 as the gates run)
+            OUTER.lock().unwrap().0 = depth;
             let t = std::time::Instant::now();
             let v = match what {
                 "fe" => fe_full(a[3].parse().unwrap(), &FeFault::default(), false),

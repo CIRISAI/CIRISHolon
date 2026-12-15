@@ -210,42 +210,93 @@ fn adapt_split(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, cuts: &[f64], eabs
     s
 }
 
-/// `fe_full(G)`: GGS Eq. (44), the `delta l` part, as the stake's section 1.1 writes it; `timelike` keeps `|k0| > K` only
-/// (the part printed beside).
-pub fn fe_full(g: f64, flt: &FeFault, timelike: bool) -> f64 {
+/// Tanh-sinh (double-exponential) nodes and weights on `[a, b]` at step `2^-level`, nodes `|t| <= 3.2`. Endpoint
+/// singularities of the integrable kinds met here (logarithms at the light cone, `K = p`) are resolved without
+/// subdivision.
+pub fn tanh_sinh(a: f64, b: f64, level: u32) -> Vec<(f64, f64)> {
+    let h = (0.5f64).powi(level as i32);
+    let n = (3.2 / h).ceil() as i64;
+    let (c, r) = (0.5 * (a + b), 0.5 * (b - a));
+    let mut v = Vec::with_capacity((2 * n + 1) as usize);
+    for k in -n..=n {
+        let t = k as f64 * h;
+        let u = 0.5 * PI * t.sinh();
+        let x = u.tanh();
+        let w = h * 0.5 * PI * t.cosh() / (u.cosh() * u.cosh());
+        // distance from the nearer end, kept exact for the endpoint behaviour
+        let dx = 1.0 / (u.abs().exp() * u.abs().cosh()); // 1 - |x|
+        let xx = if x >= 0.0 { b - r * dx } else { a + r * dx };
+        if xx > a && xx < b && w > 1e-300 {
+            v.push((xx, r * w));
+        }
+    }
+    let _ = c;
+    v
+}
+/// The order of the outer two integrals (tanh-sinh level) and the threads used: `(level, threads)`.
+pub static OUTER: std::sync::Mutex<(u32, usize)> = std::sync::Mutex::new((4, 8));
+
+/// `sum_s s / (32 pi^4) int dp w(s p) int K dK int dk0 F(s, p, K, k0)` over the two `k0` intervals with centres
+/// `kc(s, p) = s p` (fermion exchange) or `-s p` (Higgs exchange), cuts at `k0 = +-K`; `p` on `[0, 30]` cut at `0.5, 2, 6`;
+/// `K` on `[0, 40]` cut at `p, 2p, 1, 4`; the `k0` integral by adaptive Gauss-Kronrod (relative `1e-7`), the outer two
+/// by tanh-sinh. The outer `p` nodes are shared over threads and summed in their own order.
+pub fn nested(centre_sign: f64, f: &(dyn Fn(f64, f64, f64, f64) -> f64 + Sync)) -> f64 {
+    let (level, threads) = *OUTER.lock().unwrap();
     let mut tot = 0.0;
     for &s in &[1.0f64, -1.0] {
-        let mut fp = |p: f64| -> f64 {
-            if p <= 0.0 {
-                return 0.0;
-            }
-            let wp = w6(s * p);
-            let mut fk = |kk: f64| -> f64 {
-                if kk <= 0.0 {
-                    return 0.0;
+        let mut pn: Vec<(f64, f64)> = vec![];
+        for w in [0.0, 0.5, 2.0, 6.0, 30.0].windows(2) {
+            pn.extend(tanh_sinh(w[0], w[1], level));
+        }
+        let per = |p: f64| -> f64 {
+            let mut cuts = vec![0.0, 40.0, 1.0, 4.0];
+            for c in [p, 2.0 * p] {
+                if c > 0.0 && c < 40.0 {
+                    cuts.push(c);
                 }
-                let lo = (kk - p).abs();
-                let mut inner = |k0: f64| -> f64 {
-                    if timelike && k0.abs() <= kk {
-                        return 0.0;
-                    }
-                    let q0 = k0 - s * p;
-                    let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
-                    let v = sg * fe_kernel(g, k0, kk, s, p, flt) * (n_f(k0) + n_b(q0));
-                    // a node on the light cone (log of zero) or a product 0 x inf: a point of measure zero
-                    if v.is_finite() { v } else { 0.0 }
-                };
-                let cuts = [kk, -kk];
-                let a = adapt_split(&mut inner, s * p - kk - p, s * p - lo, &cuts, 1e-13, 1e-7)
-                    + adapt_split(&mut inner, s * p + lo, s * p + kk + p, &cuts, 1e-13, 1e-7);
-                kk * a
-            };
-            wp * adapt_split(&mut fk, 0.0, 40.0, &[p, 2.0 * p, 1.0, 4.0], 1e-12, 1e-7)
+            }
+            cuts.sort_by(|x, y| x.partial_cmp(y).unwrap());
+            cuts.dedup_by(|x, y| (*x - *y).abs() < 1e-12);
+            let kc = centre_sign * s * p;
+            let mut sum = 0.0;
+            for w in cuts.windows(2) {
+                for (kk, wk) in tanh_sinh(w[0], w[1], level) {
+                    let lo = (kk - p).abs();
+                    let mut inner = |k0: f64| -> f64 {
+                        let v = f(s, p, kk, k0);
+                        if v.is_finite() { v } else { 0.0 }
+                    };
+                    let cs = [kk, -kk];
+                    let a = adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, 1e-7)
+                        + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, 1e-7);
+                    sum += wk * kk * a;
+                }
+            }
+            w6(s * p) * sum
         };
-        let v = adapt_split(&mut fp, 0.0, 30.0, &[0.5, 2.0, 6.0], 1e-12, 1e-6);
+        let chunk = (pn.len() + threads - 1) / threads.max(1);
+        let parts: Vec<f64> = std::thread::scope(|sc| {
+            let hs: Vec<_> = pn.chunks(chunk.max(1)).map(|ch| sc.spawn(move || ch.iter().map(|&(p, wp)| wp * per(p)).collect::<Vec<f64>>())).collect();
+            hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        });
+        let v: f64 = parts.iter().sum();
         tot += s * v / (32.0 * PI.powi(4));
     }
     tot
+}
+
+/// `fe_full(G)`: GGS Eq. (44), the `delta l` part, as the stake's section 1.1 writes it; `timelike` keeps `|k0| > K` only
+/// (the part printed beside).
+pub fn fe_full(g: f64, flt: &FeFault, timelike: bool) -> f64 {
+    let flt = *flt;
+    nested(1.0, &move |s, p, kk, k0| {
+        if timelike && k0.abs() <= kk {
+            return 0.0;
+        }
+        let q0 = k0 - s * p;
+        let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
+        sg * fe_kernel(g, k0, kk, s, p, &flt) * (n_f(k0) + n_b(q0))
+    })
 }
 /// Fit (60) and the semi-analytic (58).
 pub fn fe60(g: f64) -> f64 {
@@ -268,41 +319,17 @@ pub fn pi_shapes(k0: f64, kk: f64) -> (f64, f64) {
 /// Eq. (40)/(43): the Higgs-exchange rate for `Pi^A = a_b Pi_B + a_f Pi_F`, with (41) (`full` false) or the full
 /// `2 Pi k^2 / (k^4 + Pi^2)` (`full` true).
 pub fn gamma_phi(a_b: f64, a_f: f64, full: bool) -> f64 {
-    let mut tot = 0.0;
-    for &s in &[1.0f64, -1.0] {
-        let mut fp = |p: f64| -> f64 {
-            if p <= 0.0 {
-                return 0.0;
-            }
-            let wp = w6(s * p);
-            let mut fk = |kk: f64| -> f64 {
-                if kk <= 0.0 {
-                    return 0.0;
-                }
-                let lo = (kk - p).abs();
-                let mut inner = |k0: f64| -> f64 {
-                    let q0 = k0 + s * p;
-                    let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
-                    let k2 = k0 * k0 - kk * kk;
-                    let (pb, pf) = pi_shapes(k0, kk);
-                    let pi = a_b * pb + a_f * pf;
-                    let x = if full { 2.0 * pi * k2 / (k2 * k2 + pi * pi) } else { 2.0 * pi / k2 };
-                    // (e^k0 + e^q0) / ((e^k0 - 1)(e^q0 + 1)) = (1 + n_B(k0)) n_F(q0) + n_B(k0) (1 - n_F(q0))
-                    let st = (1.0 + n_b(k0)) * n_f(q0) + n_b(k0) * (1.0 - n_f(q0));
-                    let v = sg * x * st;
-                    if v.is_finite() { v } else { 0.0 }
-                };
-                let cuts = [kk, -kk];
-                let a = adapt_split(&mut inner, -s * p - kk - p, -s * p - lo, &cuts, 1e-13, 1e-8)
-                    + adapt_split(&mut inner, -s * p + lo, -s * p + kk + p, &cuts, 1e-13, 1e-8);
-                kk * a
-            };
-            wp * adapt_split(&mut fk, 0.0, 40.0, &[p, 2.0 * p, 1.0, 4.0], 1e-12, 1e-7)
-        };
-        let v = adapt_split(&mut fp, 0.0, 30.0, &[0.5, 2.0, 6.0], 1e-12, 1e-6);
-        tot += s * v / (32.0 * PI.powi(4));
-    }
-    -tot
+    -nested(-1.0, &move |s, p, kk, k0| {
+        let q0 = k0 + s * p;
+        let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
+        let k2 = k0 * k0 - kk * kk;
+        let (pb, pf) = pi_shapes(k0, kk);
+        let pi = a_b * pb + a_f * pf;
+        let x = if full { 2.0 * pi * k2 / (k2 * k2 + pi * pi) } else { 2.0 * pi / k2 };
+        // (e^k0 + e^q0) / ((e^k0 - 1)(e^q0 + 1)) = (1 + n_B(k0)) n_F(q0) + n_B(k0) (1 - n_F(q0))
+        let st = (1.0 + n_b(k0)) * n_f(q0) + n_b(k0) * (1.0 - n_f(q0));
+        sg * x * st
+    })
 }
 
 // ------------------------------------------------------------------ the collinear rate (ABB)

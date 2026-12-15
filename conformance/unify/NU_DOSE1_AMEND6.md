@@ -40,3 +40,7 @@ the axis line `(0, k1, 0)` the frame is `exp(-i k1 sigma_y)` for every `k1`, so 
 on `(pi/2, k1, pi/2)` it is `-i sigma_z` for every `k1`, so TET is the rest row's block (`nu_dose1_amend6_review.txt`,
 item 7). Owed as a run under campaign 118: the take on the beat's own carrier just off each node, with its own stake and
 gates.
+The review's three blockers, for the record (`nu_dose1_amend6_review.txt`, items 1 to 3): the against members at
+`L - m` sit on the `+2 pi` plane wave of the `4 pi` half-cell block, where the stake's convention is `2 L - m`; no gate
+covers the frame block at `L = 12` or the new members; the host fixes `L = 16` and `n = 64`, and the amendment named no
+stage or host change.

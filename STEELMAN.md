@@ -10,8 +10,9 @@ checked against one. The steelman as a tower of seven papers is in `archive/2026
 
 ## The claim
 
-**The world is one walk on a beat of three frames, and what a thing is, is when in the beat it
-is read.**
+**The world is one walk. Walkers meet. What lasts is what closes under their joint motion.**
+
+*(One walk. No outside reader. Matter is what closes. The earlier Tower sentence — "one walk on a beat of three frames, and what a thing is, is when in the beat it is read" — is the reduced one-body view of a local encounter; the six-paper three-part publication architecture is recorded in `conformance/unify/ASTRA_PAPER_ARCHITECTURE_2026-12-15.md`.)*
 
 A frame is a travel and a read. A beat is three frames, each the same five sub-steps with the
 three directions of space turned one place, so the beat treats the three directions alike. Drawn

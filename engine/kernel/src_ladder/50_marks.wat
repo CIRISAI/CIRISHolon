@@ -453,3 +453,333 @@
       (local.set $p (i32.add (local.get $p) (i32.const 1)))
       (br $again2)))
   (local.get $h))
+
+;; =====================================================================================================
+;; Scene 14 -- relational encounter 52-byte Instance packing and mark stream.
+;;
+;; Separate from legacy $ld_put: supports angle, detail, explicit RGBA (no legacy $PAINT/$STYLE lookup),
+;; and solid/thin stream separation ($ENC+80 = solid_count, $ENC+84 = thin_count, $HEADL+16 = total).
+;; =====================================================================================================
+
+(func $ld_eput52
+      (param $index i32)
+      (param $kind i32)
+      (param $px f64) (param $py f64) (param $pz f64)
+      (param $sx f64) (param $sy f64) (param $sz f64)
+      (param $ax f64) (param $ay f64) (param $az f64)
+      (param $angle f64)
+      (param $rgba i32)
+      (param $tag i32)
+      (param $detail i32)
+      (param $flags i32)
+      (param $variant i32)
+  (local $r i32)
+  (local $k i32)
+
+  (if (i32.ge_u (local.get $index) (i32.const 2048))
+    (then (return)))
+
+  (local.set $r
+    (i32.add (global.get $MARKS) (i32.mul (local.get $index) (i32.const 52))))
+
+  ;; Zero the entire 52-byte Instance before storing any fields.
+  (block $done
+    (loop $again
+      (br_if $done (i32.ge_u (local.get $k) (i32.const 52)))
+      (i32.store (i32.add (local.get $r) (local.get $k)) (i32.const 0))
+      (local.set $k (i32.add (local.get $k) (i32.const 4)))
+      (br $again)))
+
+  ;; pos
+  (f32.store offset=0  (local.get $r) (f32.demote_f64 (local.get $px)))
+  (f32.store offset=4  (local.get $r) (f32.demote_f64 (local.get $py)))
+  (f32.store offset=8  (local.get $r) (f32.demote_f64 (local.get $pz)))
+  ;; size
+  (f32.store offset=12 (local.get $r) (f32.demote_f64 (local.get $sx)))
+  (f32.store offset=16 (local.get $r) (f32.demote_f64 (local.get $sy)))
+  (f32.store offset=20 (local.get $r) (f32.demote_f64 (local.get $sz)))
+  ;; aux
+  (f32.store offset=24 (local.get $r) (f32.demote_f64 (local.get $ax)))
+  (f32.store offset=28 (local.get $r) (f32.demote_f64 (local.get $ay)))
+  (f32.store offset=32 (local.get $r) (f32.demote_f64 (local.get $az)))
+  ;; angle
+  (f32.store offset=36 (local.get $r) (f32.demote_f64 (local.get $angle)))
+  ;; remaining 12 bytes
+  (i32.store offset=40 (local.get $r) (local.get $rgba))
+  (i32.store offset=44 (local.get $r) (local.get $tag))
+  (i32.store8 offset=48 (local.get $r) (local.get $kind))
+  (i32.store8 offset=49 (local.get $r) (local.get $detail))
+  (i32.store8 offset=50 (local.get $r) (local.get $flags))
+  (i32.store8 offset=51 (local.get $r) (local.get $variant)))
+
+(func $ld_ergba (param $rgb i32) (param $alpha i32) (result i32)
+  (i32.or
+    (i32.and (local.get $rgb) (i32.const 0x00FFFFFF))
+    (i32.shl (local.get $alpha) (i32.const 24))))
+
+(func $ld_ep32_equal (param $a i32) (param $b i32) (result i32)
+  (i32.and
+    (i32.and
+      (f32.eq
+        (f32.demote_f64 (f64.load offset=0 (local.get $a)))
+        (f32.demote_f64 (f64.load offset=0 (local.get $b))))
+      (f32.eq
+        (f32.demote_f64 (f64.load offset=8 (local.get $a)))
+        (f32.demote_f64 (f64.load offset=8 (local.get $b)))))
+    (f32.eq
+      (f32.demote_f64 (f64.load offset=16 (local.get $a)))
+      (f32.demote_f64 (f64.load offset=16 (local.get $b))))))
+
+(func $ld_esphere
+      (param $index i32)
+      (param $p i32)
+      (param $radius f64)
+      (param $rgb i32)
+      (param $alpha i32)
+      (param $variant i32)
+      (result i32)
+  (if (i32.ge_u (local.get $index) (i32.const 2048))
+    (then (return (local.get $index))))
+  (call $ld_eput52
+    (local.get $index)
+    (i32.const 7)
+    (f64.load offset=0 (local.get $p))
+    (f64.load offset=8 (local.get $p))
+    (f64.load offset=16 (local.get $p))
+    (local.get $radius) (f64.const 0.0) (f64.const 0.0)
+    (f64.const 0.0) (f64.const 0.0) (f64.const 0.0)
+    (f64.const 0.0)
+    (call $ld_ergba (local.get $rgb) (local.get $alpha))
+    (i32.const 0) (i32.const 0) (i32.const 0) (local.get $variant))
+  (i32.add (local.get $index) (i32.const 1)))
+
+(func $ld_esegment
+      (param $index i32)
+      (param $kind i32)
+      (param $a i32)
+      (param $b i32)
+      (param $width f64)
+      (param $rgb i32)
+      (param $alpha i32)
+      (param $variant i32)
+      (result i32)
+  (if (i32.ge_u (local.get $index) (i32.const 2048))
+    (then (return (local.get $index))))
+  ;; Skip degenerate segments after f32 demotion.
+  (if (call $ld_ep32_equal (local.get $a) (local.get $b))
+    (then (return (local.get $index))))
+  (call $ld_eput52
+    (local.get $index)
+    (local.get $kind)
+    (f64.load offset=0 (local.get $a))
+    (f64.load offset=8 (local.get $a))
+    (f64.load offset=16 (local.get $a))
+    (local.get $width) (f64.const 0.0) (f64.const 0.0)
+    (f64.load offset=0 (local.get $b))
+    (f64.load offset=8 (local.get $b))
+    (f64.load offset=16 (local.get $b))
+    (f64.const 0.0)
+    (call $ld_ergba (local.get $rgb) (local.get $alpha))
+    (i32.const 0) (i32.const 0) (i32.const 0) (local.get $variant))
+  (i32.add (local.get $index) (i32.const 1)))
+
+(func $ld_ebox
+      (param $index i32)
+      (param $p i32)
+      (param $side f64)
+      (param $rgb i32)
+      (param $alpha i32)
+      (result i32)
+  (if (i32.ge_u (local.get $index) (i32.const 2048))
+    (then (return (local.get $index))))
+  (call $ld_eput52
+    (local.get $index)
+    (i32.const 5)
+    (f64.load offset=0 (local.get $p))
+    (f64.load offset=8 (local.get $p))
+    (f64.load offset=16 (local.get $p))
+    (local.get $side) (local.get $side) (local.get $side)
+    (f64.const 0.0) (f64.const 0.0) (f64.const 0.0)
+    (f64.const 0.0)
+    (call $ld_ergba (local.get $rgb) (local.get $alpha))
+    (i32.const 0) (i32.const 0) (i32.const 0) (i32.const 0))
+  (i32.add (local.get $index) (i32.const 1)))
+
+(func $ld_ephase_rgb (param $k i32) (result i32)
+  (if (result i32) (i32.eqz (local.get $k))
+    (then (i32.const 0x00488EE0))
+    (else
+      (if (result i32) (i32.eq (local.get $k) (i32.const 1))
+        (then (i32.const 0x0078B878))
+        (else (i32.const 0x00E09848))))))
+
+;; ld_encounter_marks() (export): pack Scene 14 endpoint marks into $MARKS (solid then thin).
+;; Requires pinned trig coefficients in $ETRIG ($ENC+88 == 1); returns 0 otherwise.
+;; Stores solid_count at $ENC+80, thin_count at $ENC+84, and total at $HEADL+16.
+(func $ld_encounter_marks (export "ld_encounter_marks") (result i32)
+  (local $idx i32)
+  (local $solid i32)
+  (local $side i32)
+  (local $phase i32)
+  (local $h i32)
+  (local $curve i32)
+  (local $variant i32)
+  (local $i i32)
+  (local $a i32)
+  (local $b i32)
+  (local $ep i32)
+  (local $scratch i32)
+  (local $rgb i32)
+
+  (if (i32.ne (i32.load offset=88 (global.get $ENC)) (i32.const 1))
+    (then
+      (i32.store offset=80 (global.get $ENC) (i32.const 0))
+      (i32.store offset=84 (global.get $ENC) (i32.const 0))
+      (i32.store offset=16 (global.get $HEADL) (i32.const 0))
+      (return (i32.const 0))))
+
+  (drop (call $ld_encounter_samples))
+  (local.set $ep (i32.load offset=0 (global.get $ENC)))
+
+  ;; Solid stream: two backbones and six strands (15 integer-hop segments each).
+  (block $s_done
+    (loop $s_again
+      (br_if $s_done (i32.ge_u (local.get $side) (i32.const 2)))
+      (local.set $variant
+        (if (result i32) (i32.eqz (local.get $side))
+          (then (i32.const 0x30))
+          (else (i32.const 0x20))))
+
+      ;; Backbone rods (curve = side).
+      (local.set $h (i32.const 0))
+      (block $hb_done
+        (loop $hb_again
+          (br_if $hb_done (i32.ge_u (local.get $h) (i32.const 15)))
+          (local.set $idx
+            (call $ld_esegment
+              (local.get $idx)
+              (i32.const 8)
+              (call $ld_esample_addr (local.get $side) (local.get $h))
+              (call $ld_esample_addr (local.get $side) (i32.add (local.get $h) (i32.const 1)))
+              (f64.const 0.014)
+              (call $ld_ephase_rgb (i32.div_u (local.get $h) (i32.const 5)))
+              (i32.const 255)
+              (local.get $variant)))
+          (local.set $h (i32.add (local.get $h) (i32.const 1)))
+          (br $hb_again)))
+
+      ;; Three strand curves per side.
+      (local.set $phase (i32.const 0))
+      (block $p_done
+        (loop $p_again
+          (br_if $p_done (i32.ge_u (local.get $phase) (i32.const 3)))
+          (local.set $curve
+            (i32.add
+              (i32.const 2)
+              (i32.add (i32.mul (local.get $side) (i32.const 3)) (local.get $phase))))
+          (local.set $rgb (call $ld_ephase_rgb (local.get $phase)))
+          (local.set $h (i32.const 0))
+          (block $hs_done
+            (loop $hs_again
+              (br_if $hs_done (i32.ge_u (local.get $h) (i32.const 15)))
+              (local.set $idx
+                (call $ld_esegment
+                  (local.get $idx)
+                  (i32.const 8)
+                  (call $ld_esample_addr (local.get $curve) (local.get $h))
+                  (call $ld_esample_addr (local.get $curve) (i32.add (local.get $h) (i32.const 1)))
+                  (f64.const 0.008)
+                  (local.get $rgb)
+                  (i32.const 210)
+                  (local.get $variant)))
+              (local.set $h (i32.add (local.get $h) (i32.const 1)))
+              (br $hs_again)))
+          (local.set $phase (i32.add (local.get $phase) (i32.const 1)))
+          (br $p_again)))
+
+      (local.set $side (i32.add (local.get $side) (i32.const 1)))
+      (br $s_again)))
+
+  ;; Coincident scheduled contact spheres.
+  (local.set $i (i32.const 0))
+  (block $c_done
+    (loop $c_again
+      (br_if $c_done (i32.ge_u (local.get $i) (i32.const 6)))
+      (local.set $h (i32.load offset=0 (call $ld_econtact_addr (local.get $i))))
+      (local.set $a (call $ld_esample_addr (i32.const 0) (local.get $h)))
+      (local.set $b (call $ld_esample_addr (i32.const 1) (local.get $h)))
+      (if (call $ld_ep32_equal (local.get $a) (local.get $b))
+        (then
+          (local.set $idx
+            (call $ld_esphere
+              (local.get $idx)
+              (local.get $a)
+              (f64.const 0.026)
+              (i32.const 0x00F0D090)
+              (i32.const 255)
+              (i32.const 0x30)))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $c_again)))
+
+  ;; Closed phase: three illustrative copy nodes.
+  (if (i32.eq (local.get $ep) (i32.const 2))
+    (then
+      (drop (call $ld_encounter_copy_nodes))
+      (local.set $i (i32.const 0))
+      (block $n_done
+        (loop $n_again
+          (br_if $n_done (i32.ge_u (local.get $i) (i32.const 3)))
+          (local.set $idx
+            (call $ld_esphere
+              (local.get $idx)
+              (i32.add (global.get $ERETURN) (i32.mul (local.get $i) (i32.const 24)))
+              (f64.const 0.032)
+              (i32.const 0x00D8D4C8)
+              (i32.const 255)
+              (i32.const 0x20)))
+          (local.set $i (i32.add (local.get $i) (i32.const 1)))
+          (br $n_again)))))
+
+  (local.set $solid (local.get $idx))
+
+  ;; Thin stream: Scale phase nested 3x3x3 children + parent + preview boxes.
+  (if (i32.and
+        (i32.eq (local.get $ep) (i32.const 3))
+        (f64.gt (f64.load offset=32 (global.get $ENC)) (f64.const 0.0)))
+    (then
+      (local.set $scratch (i32.add (global.get $ERETURN) (i32.const 96)))
+      (local.set $i (i32.const 0))
+      (block $b_done
+        (loop $b_again
+          (br_if $b_done (i32.ge_u (local.get $i) (i32.const 27)))
+          (f64.store offset=0 (local.get $scratch)
+            (f64.convert_i32_s (i32.sub (i32.rem_u (local.get $i) (i32.const 3)) (i32.const 1))))
+          (f64.store offset=8 (local.get $scratch)
+            (f64.convert_i32_s (i32.sub (i32.rem_u (i32.div_u (local.get $i) (i32.const 3)) (i32.const 3)) (i32.const 1))))
+          (f64.store offset=16 (local.get $scratch)
+            (f64.convert_i32_s (i32.sub (i32.div_u (local.get $i) (i32.const 9)) (i32.const 1))))
+          (local.set $idx
+            (call $ld_ebox
+              (local.get $idx)
+              (local.get $scratch)
+              (f64.const 1.0)
+              (if (result i32) (i32.eq (local.get $i) (i32.const 13))
+                (then (i32.const 0x00F0D090))
+                (else (i32.const 0x00D8D4C8)))
+              (if (result i32) (i32.eq (local.get $i) (i32.const 13))
+                (then (i32.const 200))
+                (else (i32.const 48)))))
+          (local.set $i (i32.add (local.get $i) (i32.const 1)))
+          (br $b_again)))
+      (f64.store offset=0 (local.get $scratch) (f64.const 0.0))
+      (f64.store offset=8 (local.get $scratch) (f64.const 0.0))
+      (f64.store offset=16 (local.get $scratch) (f64.const 0.0))
+      (local.set $idx
+        (call $ld_ebox (local.get $idx) (local.get $scratch) (f64.const 3.0) (i32.const 0x00D8D4C8) (i32.const 96)))
+      (local.set $idx
+        (call $ld_ebox (local.get $idx) (local.get $scratch) (f64.const 9.0) (i32.const 0x00D8D4C8) (i32.const 24)))))
+
+  (i32.store offset=80 (global.get $ENC) (local.get $solid))
+  (i32.store offset=84 (global.get $ENC) (i32.sub (local.get $idx) (local.get $solid)))
+  (i32.store offset=16 (global.get $HEADL) (local.get $idx))
+  (local.get $idx))

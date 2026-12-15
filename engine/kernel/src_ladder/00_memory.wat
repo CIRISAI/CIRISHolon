@@ -77,3 +77,38 @@
 (global $A48  f64 (f64.const 0x1.279a74590331cp-3))
 (global $S32  f64 (f64.const 0x1.bb67ae8584caap-1))
 (global $NS32 f64 (f64.const -0x1.bb67ae8584caap-1))
+
+;; =====================================================================================================
+;; Scene 14 -- relational encounter.
+;; Additive allocation above $PAINT (0xD100) and below $MARKS (0x10000). No existing base moves.
+;;   $ENC      0xD200,  128 bytes: explicit encounter state.
+;;   $ECUBE    0xD280,  192 bytes: 16 integer half-cell positions (i32 x 3 each).
+;;   $ECONTACT 0xD340,   96 bytes: 6 selected contact records (hop, x, y, z; i32 x 4 each).
+;;   $ELOOP    0xD3A0,   96 bytes: 2 loop descriptors (cx, cy, cz, radius, height, sign; f64 x 6 each).
+;;   $ETRIG    0xD400, 1920 bytes: 15 x 128-byte pinned integer-hop trig coefficient records.
+;;   $ESAMPLE  0xDC00, 3072 bytes: 8 curves x 16 endpoints x 24 bytes (2 backbones + 6 strands).
+;;   $EWORDS   0xE800,  256 bytes: reserved 16-word descriptors.
+;;   $ERETURN  0xE900,  256 bytes: 3 copy nodes (24 bytes each) / return diagram workspace.
+;; =====================================================================================================
+
+(global $ENC      i32 (i32.const 0xD200))
+(global $ECUBE    i32 (i32.const 0xD280))
+(global $ECONTACT i32 (i32.const 0xD340))
+(global $ELOOP    i32 (i32.const 0xD3A0))
+(global $ETRIG    i32 (i32.const 0xD400))
+(global $ESAMPLE  i32 (i32.const 0xDC00))
+(global $EWORDS   i32 (i32.const 0xE800))
+(global $ERETURN  i32 (i32.const 0xE900))
+
+(global $E_PI  f64 (f64.const 0x1.921fb54442d18p+1))
+(global $E_TAU f64 (f64.const 0x1.921fb54442d18p+2))
+
+;; Rust: std::f64::consts::PI / 24.0 (0x3FC0C152382D7365).
+;; 6 * E_CONTACT_TURN == PI / 4 (0x3FE921FB54442D18).
+(global $E_CONTACT_TURN f64 (f64.const 0x1.0c152382d7365p-3))
+
+;; Bit h is set iff hop h is a scheduled contact.
+;; PAIR_A: 1, 4, 6, 9, 11, 14 (odd_count == 1)
+;; PAIR_B: 2, 3, 7, 8, 12, 13 (odd_count == 2)
+(global $E_MASK_A i32 (i32.const 0x4A52))
+(global $E_MASK_B i32 (i32.const 0x318C))

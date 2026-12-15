@@ -116,16 +116,12 @@ neutrino rule `2(1 + sin 2 theta)/(1 - cos 2 theta)` takes the same value at `th
 `2 cos^2 2 theta = 1 - cos 2 theta` (`cos(pi/3) = 1/2`); at `pi/12` the rule is `12 + 6 sqrt 3` and the frame sum `2`.
 Two objects meeting at one angle.
 
-## 4. The lead `(pi/4) cos(pi/12)` (task 4)
+## 4. The lead `(pi/4) cos(pi/12)` (task 4): killed
 
-Written through channel A's `lambda = 1 - cos 2 theta`, the strength `(pi/4) cos(pi/12)` is `0.946502`, `4.7e-5` from
-HAND-6's `0.946455`. The root `0.946455` is a linear interpolation of `d` between `0.90` and `0.95`; joining the words'
-regular part linearly and keeping the closing's logarithm exact gives `0.945783` (`one_speed/RUN_HOLD.txt`): the
-interpolation alone moves the root by `6.7e-4`, fourteen times the match's offset. And the root is the words' alone on
-the first-order carrier: with the partners the zero moves (`ONE_SPEED_NOTE.md` 5c), and on the kept carrier once a
-frame there is none. No statement on the record ties the first-order carrier's root to the kept reader's frame turn.
-**Not derived; decided by a read:** HAND-6's owed reads between `0.90` and `0.95` locate the root; the lead is killed if
-it lands outside `|lambda - 0.946502| <= 6.1e-5`.
+Killed: written through `lambda = 1 - cos 2 theta` the strength `(pi/4) cos(pi/12)` is `0.946502`, `4.7e-5` from
+HAND-6's `0.946455`, but the root's own interpolation moves it by `6.7e-4` (linear in `d`, `0.946455`; the words' regular
+part linear with the closing's logarithm exact, `0.945783`, `one_speed/RUN_HOLD.txt`), fourteen times the match, and
+the root is the words' alone on the first-order carrier (the partners move it, `ONE_SPEED_NOTE.md` 5c).
 
 ## 5. What HAND-8's instrument needs (task 5)
 
@@ -141,6 +137,43 @@ not as a multiplier, and its link vertices carry cross terms between hops on one
   sin(tw_t l_a / 2)`, and `m2_a` its second-order companion with the cross terms. On the once-a-frame carrier the light
   instrument also needs the seven corner cones' logarithm subtracted or the probe's scale stated, since the price is not
   finite there.
+
+## 6. Which way the running goes (forms K11, 2ea5872d; host `kept_hand/kept_flow.mjs`, `KEPT_FLOW.txt`)
+
+**Smallest piece.** HAND1_AMEND1's derivation gives a massless cone of sign `s` (the beat's `U = s` at the node) and
+velocity matrix `V` the weight `s (e - b)` in light's logarithm, `e = <G_jj>/|det V|`, `b = <G_jj G_aa - G_ja^2>/|det V|`.
+With light at speed `c` (time rescaled by `c`) the weight is `s (c e - b/c)`; a cone with `V = v 1` gives `s (c/v - v/c)`,
+zero exactly when it moves at light's speed (`KeptLeak.cone_weight_zero_iff`).
+
+**The cones on the kept carrier, from the beat** (host, to `1e-9`): the origin, `s = +1`, speed `1`; the three
+`pi e_a`, `s = -1`, speed `1` along their own axis and `1/3` across (`|det V| = 1/9`); the three `(pi, pi, 0)`, `s = +1`,
+speed `1/3` (`1/27`); `(pi, pi, pi)`, `s = -1`, speed `1/3`. So (`kept_sums`)
+
+`W(c) = -4 c + 4/(9 c)`, `W(1) = -32/9`.
+
+**1. Which way.** Light's slowing runs as `e^2 W / (24 pi^2)` per factor of `e` in `1/q`, so light's speed runs as
+`d c / d ln(1/q) = e^2 (4 c^2 - 4/9) / (24 pi^2)`: at `c = 1`, `+0.0150105 e^2` with the words and `+0.0225158 e^2` with
+the partners. Toward long scale light's speed rises; the electron's price carries no logarithm; **light is the faster at
+long scale, and the two run apart.** The cones of sign `-1` carry it: a cone of sign `+1` pulls light's speed toward its
+own, a cone of sign `-1` (a cone at the frame's quasi-energy `pi`, whose sea is filled from the other side) pushes it
+away, and on the kept carrier the sign `-1` corners outweigh the rest.
+
+**2. The fixed point.** One speed, light and the electron both at `1`, is not a fixed point: `W(1) = -32/9`. The
+coefficient vanishes when every massless cone moves at light's speed, and on the kept carrier it vanishes at
+`c* = 1/3`, the slow corners' speed (`kept_fixed`); the flow `4 c^2 - 4/9` rises through zero there, so `c*` repels toward
+long scale (`kept_repels`): below `1/3` light slows away from it, above it light speeds up away from it. The running is
+driven by the corners' speeds, `1/3` (and `1` with `1/3` at `pi e_a`), against light's `1`.
+
+**3. What the corners are.** `{0, pi}^3` are the frame's eight nodes, the walk's Weyl nodes, and the colour bits are
+these corners (`Forced.lean`; SIXTEEN-FORCED-1). On the kept carrier the massless thing at a corner is the word field's
+mode there: on the forced reading, the generation's member whose colour bits are that corner (the leptons at the origin,
+the one-`pi` and two-`pi` corners the quarks' colours, the all-`pi` word). In light's loop as the record computes it the
+link sits on every hop (`LinkRead.turnOp_dress`), so every corner mode carries the word field's one unit: that loop is
+`W` above. The forced reading gives the word at a corner with `|n|` `pi`s and beat bit `b` the charge `b + |n|/3 - 1`
+(`Forced.forced_charge`); summed over `b` the squared charges are `1, 5/9, 5/9, 1` (`forced_charges`). With those
+weights `W_Q(c) = -(28/9) c - (4/81)/c`, `W_Q(1) = -256/81`, negative at every speed (`kept_WQ`, `kept_WQ_neg`): light
+again the faster at long scale, and no fixed point. (K11 printed `17/9` and `149/81` for these: slips, corrected by the
+host and in Lean.) Which charge light's link gives a corner's mode is the one statement the record does not hold.
 
 ## Proposed text (not entered)
 
@@ -161,3 +194,18 @@ decided by HAND-6's owed reads between `0.90` and `0.95`."
 chapter 8, as KEPT-READ-1 credits). The record's own `CompoundKeep.frame_read_count_log` stated before this note that a
 carrier massless at the corners carries light's logarithm: section 3 is that statement met on the kept carrier. The
 quadratic form's `4 + 2 sqrt 3 = (1 + sqrt 3)^2` and the cosine sums are elementary.
+
+Section 6 against the literature, searched with generic terms (velocity renormalization; emergent Lorentz invariance as
+an infrared fixed point; Lorentz invariance as a low-energy phenomenon; lattice fermion doublers; Floquet pi modes):
+
+| result here | match | relation |
+|---|---|---|
+| a cone's weight in light's running `s (c/v - v/c)`, zero at equal speeds; a cone of sign `+1` pulls light's speed to its own toward long scale | Chadha and Nielsen, "Lorentz invariance as a low energy phenomenon", Nucl. Phys. B 217, 125 (1983) (not opened; read through later citations); Anber and Donoghue, "The emergence of a universal limiting speed", Phys. Rev. D 83, 105027 (2011), arXiv:1102.0789 (abstract opened); Roy, Juricic and Herbut, JHEP 04 (2016) 018, arXiv:1510.07650 (abstract opened: "all three velocities ultimately flow to a common terminal velocity") | **Convergent finding** for the sign `+1` cones: speeds flow together toward long scale; credited by name |
+| cones of sign `-1` (quasi-energy `pi`) push light's speed away; on the kept carrier they win, `W(1) = -32/9`, and the fixed point `c* = 1/3` repels | Floquet pi modes as time-discretization doublers: "Floquet insulators and lattice fermions", arXiv:2306.16463, and its follow-up arXiv:2311.05686 (search excerpts only, not opened) | **Close relative** on what the pi cones are; no source found on their sign in the vacuum polarization or in the running of speeds |
+| the running of light's speed by many cones of different speeds | Gonzalez, Guinea and Vozmediano (graphene's Fermi velocity, logarithmic; search excerpts only) | close relative (a velocity running logarithmically) |
+
+Proposed `PRIOR_ART.md` rows (not entered): next free: a cone's weight in light's running zero at equal speeds and
+attracting for sign `+1` (`KeptLeak.cone_weight_zero_iff`) | Chadha and Nielsen (1983); Anber and Donoghue (2011);
+Roy, Juricic and Herbut (2016) | CONVERGENT FINDING. Next free + 1: cones at quasi-energy `pi` repel; the kept carrier's
+fixed point `1/3` repels (`kept_fixed`, `kept_repels`) | arXiv:2306.16463, 2311.05686 (pi modes as doublers) | CLOSE
+RELATIVE (to be opened).

@@ -70,8 +70,41 @@ fn diag() {
     }
 }
 
+/// G-WARD, pointwise: at q = 0 the selectrons' vertices are the frame's derivatives, K1 = -d_a kappa 1 and K2 = d_a^2 kappa 1
+/// (the spin trace carries the word's Ward identity, `PartnerGauge.spinTrace_phase`); a central difference with step 1e-4
+/// has error below 1e-6 here. With these the q -> 0 integrand is f' kappa'' + f'' kappa'^2 = (arccos(kappa/2))'', whose zone
+/// integral is zero (G-MASSLESS).
+fn ward(plants: u32) -> f64 {
+    let mut worst = 0.0f64;
+    let mut seed: u64 = 0xA11D_2026;
+    let mut draw = || { seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; -std::f64::consts::PI + 2.0 * std::f64::consts::PI * ((seed >> 11) as f64 / 9007199254740992.0) };
+    for _ in 0..200 {
+        let k = [draw(), draw(), draw()];
+        for a in 0..3 {
+            let kap = |kk: [f64; 3]| herm(&tr_s(&vertices5f(FORM, a + 1, plants, LAM, [0.0; 3], kk).w0k))[0][0].re;
+            let v = vertices5f(FORM, a + 1, plants, LAM, [0.0; 3], k);
+            let k1 = half(&add(&tr_s(&v.outs[0]), &adj(&tr_s(&v.backs[0]))));
+            let k2 = herm(&tr_s(&v.v2));
+            let h = 1e-4;
+            let mut kp = k; kp[a] += h; let mut km = k; km[a] -= h;
+            let d1 = (kap(kp) - kap(km)) / (2.0 * h);
+            let d2 = (kap(kp) + kap(km) - 2.0 * kap(k)) / (h * h);
+            let r = (k1[0][0].re + d1).abs().max((k1[1][1].re + d1).abs()).max(k1[0][1].re.abs() + k1[0][1].im.abs())
+                .max((k2[0][0].re - d2).abs()).max((k2[1][1].re - d2).abs()).max(k2[0][1].re.abs() + k2[0][1].im.abs());
+            worst = worst.max(r);
+        }
+    }
+    worst
+}
+
 fn main() {
     if std::env::args().nth(1).as_deref() == Some("diag") { diag(); return; }
+    if std::env::args().nth(1).as_deref() == Some("ward") {
+        let w = ward(0);
+        let wp = ward(PLANT_PW2);
+        println!("G-WARD (pointwise, 200 points x 3 axes): worst {w:.3e} against 1e-6: {}; P-WARD (mass undressed): worst {wp:.3e}: convicts {}", if w <= 1e-6 { "GREEN" } else { "RED" }, wp > 1e-6);
+        return;
+    }
     let n: usize = std::env::args().nth(1).and_then(|s| s.parse().ok()).unwrap_or(16);
     println!("partner_link: form F3, lambda = 1, zone grid N = {n} (shifted half a step)");
     // G-K0

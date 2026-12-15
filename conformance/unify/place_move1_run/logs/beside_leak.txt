@@ -1,0 +1,15 @@
+LEAK E1.tab (the read, unsplit modes, beside): at the move frame 48 (beat 16) median 9.610e-7, largest 2.152e-5; largest to T 8.534e-5; the ripples' bound 5.96e-3
+FORECAST E1 (unread, the referee's phases) unfolded of the 378: 378 move, n median 48 frames, c median 9.391e-4
+FORECAST E1 (unread, the referee's phases) folded of the 378: 0 move, n median NaN frames, c median NaN
+LEAK E2.tab (the read, unsplit modes, beside): at the move frame 24 (beat 8) median 8.811e-7, largest 4.372e-5; largest to T 3.451e-4; the ripples' bound 5.96e-3
+FORECAST E2 (unread, the referee's phases) unfolded of the 378: 378 move, n median 24 frames, c median 9.391e-4
+FORECAST E2 (unread, the referee's phases) folded of the 378: 0 move, n median NaN frames, c median NaN
+LEAK E3.tab (the read, unsplit modes, beside): at the move frame 13.5 (beat 5) median 2.546e-6, largest 9.720e-5; largest to T 1.222e-3; the ripples' bound 5.96e-3
+FORECAST E3 (unread, the referee's phases) unfolded of the 378: 126 move, n median 12 frames, c median 9.391e-4
+FORECAST E3 (unread, the referee's phases) folded of the 378: 252 move, n median 16.5 frames, c median 1.056e-1
+CROSSING C1.tab (beside, deciding nothing): on the 378 at 2 pi eps, 378 cross 1/2 at the same beat for site and sector classes; largest beat-by-beat |site - sector| over the 432: 3.453e-14
+NORM E1.tab at the move frame 48 (beat 16), the 378 (beside, deciding nothing): band-+ copies' total median 0.993224 (smallest 0.993221); w_0 raw median 1.153e-3, divided by the total 1.161e-3
+CROSSING C2.tab (beside, deciding nothing): on the 378 at 2 pi eps, 378 cross 1/2 at the same beat for site and sector classes; largest beat-by-beat |site - sector| over the 432: 4.326e-1
+NORM E2.tab at the move frame 24 (beat 8), the 378 (beside, deciding nothing): band-+ copies' total median 0.996380 (smallest 0.996378); w_0 raw median 1.044e-3, divided by the total 1.048e-3
+CROSSING C3.tab (beside, deciding nothing): on the 378 at 2 pi eps, 162 cross 1/2 at the same beat for site and sector classes; largest beat-by-beat |site - sector| over the 432: 4.444e-1
+NORM E3.tab at the move frame 13.5 (beat 5), the 378 (beside, deciding nothing): band-+ copies' total median 0.998267 (smallest 0.997962); w_0 raw median 7.033e-2, divided by the total 7.048e-2

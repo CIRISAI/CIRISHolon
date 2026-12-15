@@ -1,0 +1,5 @@
+G-LINE E1: split 432 (|D| = 2 pi eps: 378, 6 pi eps: 54, off the line: 0), unsplit 864; largest departure 2.320e-14 against 6.39e-14; largest ratio miss 3.730e-2 of its bar: GREEN
+G-LINE E2: split 432 (|D| = 2 pi eps: 378, 6 pi eps: 0, off the line: 54), unsplit 864; largest departure 9.186e-1 against 6.39e-14; largest ratio miss 1.723e+12 of its bar: RED
+G-LINE E3: split 432 (|D| = 2 pi eps: 126, 6 pi eps: 0, off the line: 306), unsplit 864; largest departure 1.837e+0 against 6.39e-14; largest ratio miss 3.193e+12 of its bar: RED
+G-LINE E2 [P-LINE]: split 432 (|D| = 2 pi eps: 0, 6 pi eps: 0, off the line: 432), unsplit 864; largest departure 9.186e-1 against 6.39e-14; largest ratio miss 1.723e+12 of its bar: RED
+plant P-LINE CONVICTED

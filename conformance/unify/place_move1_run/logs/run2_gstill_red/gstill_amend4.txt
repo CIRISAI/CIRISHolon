@@ -1,0 +1,13 @@
+br3ref cw: tag W1Z, eps 1.000000000e0, start B_0, 64 beats; 3240 requests, 216 modes skipped
+br3ref cw: tag WPZ, eps 1.001000000e0, start B_0, 64 beats; 3888 requests, 0 modes skipped
+grace-sched: 172943-0ee28b done: rc 0, 2 s, need 0.02 GB (memory.peak 0.02, estimate 1.5)
+grace-sched: 172945-9ce9a6 done: rc 0, 2 s, need 0.02 GB (memory.peak 0.02, estimate 1.5)
+G-STILL Z0.tab against Z0.ref.tab (all, starts 0 and 0): 1296 modes, 0 over z_W = 6.82e-13; largest 0.000e+0 (): GREEN
+G-STILL (amendment 1) H1.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.270e-15 (mode 174, first beat over -1): GREEN
+G-STILL (amendment 1) H2.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.436e-15 (mode 676, first beat over -1): GREEN
+G-STILL (amendment 1) H3.tab (unsplit): 864 modes, 0 with w_1 + w_2 over z_W = 6.82e-13; largest 3.256e-15 (mode 177, first beat over -1): GREEN
+G-STILL (amendment 1) W1Z.ref.tab (all): 1080 modes, 972 with w_1 + w_2 over z_W = 6.82e-13; largest 2.222e-1 (mode 1145, first beat over 1): RED
+G-STILL (amendment 1) WPZ.ref.tab (split): 432 modes, 432 with w_1 + w_2 over z_W = 6.82e-13; largest 7.917e-1 (mode 324, first beat over 1): RED
+plant P-THREE CONVICTED
+G-STILL PH.tab against Z0.ref.tab (all, starts 1 and 0): 1296 modes, 1296 over z_W = 6.82e-13; largest 9.991e-1 (mode 825, first beat over 1): RED
+plant P-HAND CONVICTED

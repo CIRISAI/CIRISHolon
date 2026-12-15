@@ -5,6 +5,7 @@
 # Usage:
 #   ./build_relational_simd.sh
 #   ./build_relational_simd.sh src_relational_simd out.wasm
+#   ./build_relational_simd.sh --contact
 #
 # No relaxed SIMD.
 # No bulk memory.
@@ -21,6 +22,14 @@ abs() {
 }
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+tier=relational_simd
+pages=48
+if [[ ${1:-} == --contact ]]; then
+    tier=contact_simd
+    pages=160
+    set -- "$HERE/src_relational_simd" "$HERE/kernel_contact_simd.wasm"
+fi
 
 SRC="$(abs "${1:-$HERE/src_relational_simd}")"
 OUT="$(abs "${2:-$HERE/kernel_relational_simd.wasm}")"
@@ -47,6 +56,9 @@ frags=(
     "$SRC/20_encounter_simd.wat"
     "$SRC/50_marks_simd.wat"
 )
+if [[ $tier == contact_simd ]]; then
+    frags+=("$HERE/src_contact_simd/contact.wat")
+fi
 
 for f in "${frags[@]}"; do
     if [[ ! -f "$f" ]]; then
@@ -59,7 +71,7 @@ done
     printf '(module\n'
 
     for f in "${frags[@]}"; do
-        cat "$f"
+        sed "s/^(memory (export \"memory\") 48 48)/(memory (export \"memory\") $pages $pages)/" "$f"
         printf '\n'
     done
 
@@ -102,10 +114,10 @@ fi
 size="$(wc -c < "$OUT")"
 digest="$(sha256sum "$OUT" | cut -d' ' -f1)"
 
-printf 'kernel=relational_simd\n'
+printf 'kernel=%s\n' "$tier"
 printf 'size_bytes=%s\n' "$size"
 printf 'imports=%s\n' "$imports"
-printf 'pages=48\n'
+printf 'pages=%s\n' "$pages"
 printf 'nmax=729\n'
 printf 'mark_stride=52\n'
 printf 'max_marks=2048\n'

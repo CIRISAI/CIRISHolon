@@ -79,19 +79,19 @@ Nothing is measured and nothing is ruled in this derivation.
 Sudarshan, Wilson's lattice mass term) and the LORENTZ2 row (line 418, the partner loop's slowing, Jain and Ralston)
 are the nearest; no row states that a partner on a lattice inherits its fermion's Wilson-form mass. Searched in
 generic terms: "lattice Wess-Zumino model Wilson mass term for both scalar and fermion preserves supersymmetric
-degeneracy"; "Golterman Petcher local interactive lattice model with supersymmetry". Search excerpts only; no paper
-opened.
+degeneracy"; "Golterman Petcher local interactive lattice model with supersymmetry". Opened since: the arXiv
+abstract pages and the INSPIRE record named in the table (no full text).
 
 | result here | match | what they showed | relation |
 |---|---|---|---|
-| the scalar partner carries exactly its fermion's Wilson-form mass, so the free multiplet stays degenerate with the mass on | Golterman and Petcher, "A local interactive lattice model with supersymmetry", Nucl. Phys. B 319, 307 (1989) (citation confirmed in reference lists, excerpts only); Catterall and Karamov, hep-lat/0108024 (2001) and hep-lat/0305002 (2003), excerpts only | a Wilson mass term placed in the superpotential lifts the doublers of boson and fermion alike and keeps their degeneracy (the lightest states degenerate) | **Close relative**: on a lattice, the mass term that lifts the doublers is shared by the scalar and the fermion and the degeneracy stays; here the read's compounded leak is the Wilson-form term and the spin trace carries it to the partner by algebra |
+| the scalar partner carries exactly its fermion's mass, so the multiplet stays degenerate with the mass on | Catterall and Karamov, "Exact Lattice Supersymmetry: the Two-Dimensional N=2 Wess-Zumino Model", hep-lat/0108024, Phys. Rev. D 65 (2002) 094501 (abstract opened); Golterman and Petcher, "A Local Interactive Lattice Model With Supersymmetry", Nucl. Phys. B 319 (1989) 307 (INSPIRE record opened); Catterall and Karamov, hep-lat/0305002 (abstract opened) | a lattice that keeps one supersymmetry exactly gives equal boson and fermion mass gaps (checked in simulation); Golterman and Petcher's local lattice Wess-Zumino model is supersymmetric in the continuum limit to all orders in perturbation theory; solitons break it partly in finite volumes | **Close relative**: on a lattice that keeps a supersymmetry the boson and fermion gaps stay equal; here the spin trace carries the read's mass to the partner by algebra (credit corrected 2026-12-14 from the search excerpts, `PARTNER_BREAK.md`) |
 | no partner mass from the lattice itself | Catterall, Kaplan and Unsal, arXiv:0903.4881 (2009), cited in the recovered note (abstract read there) | exact lattice supersymmetry keeps a nilpotent subalgebra; a lattice with the MSSM's chiral matter is not known | **Close relative**, context: the partner's splitting comes from outside the lattice structure in their setting too |
 
 ### Proposed `PRIOR_ART.md` row (not entered)
 
 | C | ours | theirs | relation |
 |---|---|---|---|
-| C72 (next free) | the read's mix commutes with the spin trace, so the walk's partner carries its word's compounded-leak mass mode by mode (`PartnerTraceWord.lean`) | Golterman and Petcher, NPB 319, 307 (1989); Catterall and Karamov, hep-lat/0108024, hep-lat/0305002 | CLOSE RELATIVE (search excerpts) |
+| C72 (next free) | the read's mix commutes with the spin trace, so the walk's partner carries its word's compounded-leak mass mode by mode (`PartnerTraceWord.lean`) | Golterman and Petcher, NPB 319, 307 (1989); Catterall and Karamov, hep-lat/0108024, hep-lat/0305002 | CLOSE RELATIVE (abstracts opened) |
 
 ## Proposed row text and campaign lines (the research lead's to rule)
 

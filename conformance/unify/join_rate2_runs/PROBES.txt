@@ -1,0 +1,20 @@
+JOIN-RATE-2 probes before amendment 1, copied from the session's tool outputs (host commits 52924ba9 to a0d54cd4).
+At 6afa3342 (NaN guards, the LPM start at b|sqrt Q| <= 20), nested adaptive rule:
+probe scan depth 40: value 0.000000000e0  panels 0  seconds 1.32
+probe lpm depth 40: value 5.252469365e-4  panels 0  seconds 5.94
+probe phi depth 8: value 7.716992594e-4  panels 6979786  seconds 7.06
+probe fe 0.2 depth 8: killed at 580 s
+At 6afa3342, nested adaptive rule (before the guards: 52924ba9; NaN):
+probe lpm depth 40: value NaN  panels 0  seconds 3.38
+probe phi depth 4: value NaN  panels 55432697  seconds 88.37
+probe fe depth 3: value NaN  panels 18574344  seconds 71.60
+probe fe 0.2 depth 3: value 1.039516016e-3  panels 11949606  seconds 45.36   (after the guards)
+probe fe 0.2 depth 4: value 1.031033612e-3  panels 51399818  seconds 213.95  (after the guards)
+At cfb18b01 (tanh-sinh outer, budget 4000, end nodes dropped):
+probe fe depth 2: value 1.033520034e-3  panels 4734208  seconds 6.14
+probe fe depth 3: value 1.032166008e-3  panels 19779666  seconds 20.73
+probe fe depth 4: value 1.032180704e-3  panels 78736908  seconds 89.60
+probe fe depth 5: value 1.032172745e-3  panels 312416604  seconds 335.99
+At a0d54cd4:
+fecheck G = 0.2: rule 1.032180704e-3 [panels 78736908, budget hits 82764, zeroed 740074]; tightened 1.032180706e-3 [panels 221037924, budget hits 112712, zeroed 740074]; difference 2.34e-9 relative; fit (60) 1.011488581e-3
+probe inner (single k0 integrals, G = 0.2): 160 to 206 panels, 1 to 2 ms each, at relative 1e-5 and 1e-7

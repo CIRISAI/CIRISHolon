@@ -1,0 +1,38 @@
+origin                 U0=1.000 |v|=0.0e+0 det=2.700e+1 sign=1
+axis n=1 a=0           U0=-1.000 |v|=5.6e-16 det=-3.750e-1 sign=-1
+axis n=2 a=0           U0=1.000 |v|=8.9e-16 det=3.375e+0 sign=1
+axis n=4 a=0           U0=1.000 |v|=1.2e-15 det=3.375e+0 sign=1
+axis n=5 a=0           U0=-1.000 |v|=5.6e-16 det=-3.750e-1 sign=-1
+axis n=1 a=1           U0=-1.000 |v|=4.4e-16 det=-3.750e-1 sign=-1
+axis n=2 a=1           U0=1.000 |v|=7.2e-16 det=3.375e+0 sign=1
+axis n=4 a=1           U0=1.000 |v|=1.3e-15 det=3.375e+0 sign=1
+axis n=5 a=1           U0=-1.000 |v|=4.4e-16 det=-3.750e-1 sign=-1
+axis n=1 a=2           U0=-1.000 |v|=3.9e-16 det=-3.750e-1 sign=-1
+axis n=2 a=2           U0=1.000 |v|=8.9e-16 det=3.375e+0 sign=1
+axis n=4 a=2           U0=1.000 |v|=1.3e-15 det=3.375e+0 sign=1
+axis n=5 a=2           U0=-1.000 |v|=3.9e-16 det=-3.750e-1 sign=-1
+corner pi,0,0          U0=-1.000 |v|=3.7e-16 det=3.000e+0 sign=1
+corner 0,pi,0          U0=-1.000 |v|=3.7e-16 det=3.000e+0 sign=1
+corner pi,pi,0         U0=1.000 |v|=1.7e-16 det=-1.000e+0 sign=-1
+corner 0,0,pi          U0=-1.000 |v|=3.7e-16 det=3.000e+0 sign=1
+corner pi,0,pi         U0=1.000 |v|=1.7e-16 det=-1.000e+0 sign=-1
+corner 0,pi,pi         U0=1.000 |v|=1.7e-16 det=-1.000e+0 sign=-1
+corner pi,pi,pi        U0=-1.000 |v|=2.1e-16 det=-1.000e+0 sign=-1
+halfpi +++             U0=1.000 |v|=2.4e-16 det=-1.000e+0 sign=-1
+halfpi -++             U0=-1.000 |v|=1.1e-16 det=-1.000e+0 sign=-1
+halfpi +-+             U0=-1.000 |v|=1.1e-16 det=-1.000e+0 sign=-1
+halfpi --+             U0=1.000 |v|=2.4e-16 det=-1.000e+0 sign=-1
+halfpi ++-             U0=-1.000 |v|=1.1e-16 det=-1.000e+0 sign=-1
+halfpi -+-             U0=1.000 |v|=2.4e-16 det=-1.000e+0 sign=-1
+halfpi +--             U0=1.000 |v|=2.4e-16 det=-1.000e+0 sign=-1
+halfpi ---             U0=-1.000 |v|=1.1e-16 det=-1.000e+0 sign=-1
+theta -1,1,1           U0=-1.000 |v|=2.5e-16 det=2.258e-1 sign=1
+pi-theta -1,1,1        U0=-1.000 |v|=4.9e-16 det=1.886e+0 sign=1
+theta 1,-1,1           U0=-1.000 |v|=2.5e-16 det=2.258e-1 sign=1
+pi-theta 1,-1,1        U0=-1.000 |v|=4.9e-16 det=1.886e+0 sign=1
+theta 1,1,-1           U0=-1.000 |v|=2.5e-16 det=2.258e-1 sign=1
+pi-theta 1,1,-1        U0=-1.000 |v|=4.9e-16 det=1.886e+0 sign=1
+theta -1,-1,-1         U0=-1.000 |v|=2.5e-16 det=2.258e-1 sign=1
+pi-theta -1,-1,-1      U0=-1.000 |v|=4.9e-16 det=1.886e+0 sign=1
+count 36 sum of signs 0
+sum of sign(det)*sign(U) 0

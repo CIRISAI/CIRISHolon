@@ -114,6 +114,13 @@ import CIRISHolon.PartnerTrace
 import CIRISHolon.PartnerLoop
 import CIRISHolon.PartnerTraceWord
 import CIRISHolon.PartnerBreak
+import CIRISHolon.PartnerSpeed
+import CIRISHolon.PartnerBeat
+import CIRISHolon.PartnerGauge
+import CIRISHolon.PartnerTime
+import CIRISHolon.NuLoop
 import CIRISHolon.ThirdFamily
 import CIRISHolon.NeutrinoSeesaw
 import CIRISHolon.ProtonWall
+import CIRISHolon.GaugeGroup
+import CIRISHolon.PartnerYukawa

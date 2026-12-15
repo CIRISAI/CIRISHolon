@@ -134,5 +134,9 @@ fn main() {
     let sp = split(2.0);
     let spp = split(1.0);
     println!("G-SPLIT (pointwise, 1000 points): worst relative {sp:.3e} against 1e-12: {}; P-SPLIT (coupling without sqrt 2) {spp:.3e}: convicts {}", if sp <= 1e-12 { "GREEN" } else { "RED" }, spp > 1e-12);
+    // the kernel's cube root against the library's on z in [0.9, 1.1]
+    let mut cw = 0.0f64;
+    for i in 0..=10000 { let z = 0.9 + 0.2 * (i as f64) / 10000.0; let r = holon_kernel_ref::ps::cbrt_k(z); cw = cw.max(((r - z.cbrt()) / z.cbrt()).abs()); }
+    println!("cbrt_k against f64::cbrt on [0.9, 1.1]: worst relative {cw:.3e}");
     println!("DONE");
 }

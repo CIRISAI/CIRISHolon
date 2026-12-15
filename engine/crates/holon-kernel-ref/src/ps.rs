@@ -66,6 +66,13 @@ fn proj(n: [f64; 3], sg: f64) -> M2 {
     M2::id().add(ns.sc(C::new(sg, 0.0))).sc(C::new(0.5, 0.0))
 }
 
+/// The cube root the kernel takes op for op: Newton from `1 + (z - 1)/3`, six steps (`z` near 1 on every call of the read).
+pub fn cbrt_k(z: f64) -> f64 {
+    let mut y = 1.0 + ((z - 1.0) / 3.0);
+    for _ in 0..6 { y = y - ((((y * y) * y) - z) / ((3.0 * y) * y)); }
+    y
+}
+
 /// The frame-time sum of LORENTZ2's rule over `n = n0 + period m`, `m >= 0`: `x^n0 / (1 - x^period)` (closed form).
 pub fn frame_sum(x: C, n0: i32, period: i32) -> C {
     let mut xn = C::ONE;
@@ -226,7 +233,7 @@ impl Ps {
     /// The loop at `Z` plus the contacts. The chains are rebuilt for the `P_l` part from the stored `P_u` ones by
     /// `pre P_l suf = pre suf - pre P_u suf` (`P_u + P_l = 1`).
     pub fn sigma_z(&self, pr: &PrepY, z: f64, pre_suf: &([[M2; 4]; 4], [[M2; 4]; 4])) -> M4 {
-        let zf = z.cbrt();
+        let zf = cbrt_k(z);
         let mut tot = M4::ZERO;
         for ro in 1..4 {
             for ri in 1..4 {

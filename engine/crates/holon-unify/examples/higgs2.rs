@@ -412,6 +412,35 @@ fn main() {
         Some("P-ITER") => Plant::Iter, Some("P-ERR") => Plant::Err,
         Some(x) => panic!("unknown plant {x}"),
     };
+    if mode == "diag" {
+        // Diagnostics after the first gate run (GATES.txt at 051fb815); they decide nothing and change no gate.
+        let bench = Point {
+            q: 1e4, tb: 20.0, mu: 1e4, m1: 1e4, m2: 1e4, m3: 1e4, at: 1e4 / 20.0, ab: 0.0, atau: 0.0,
+            mq3: 1e4, mu3: 1e4, md3: 1e4, ml3: 1e4, me3: 1e4, mq1: 1e4, mu1: 1e4, md1: 1e4, ml1: 1e4, me1: 1e4,
+            ma: 1e4, yt_hat: 0.0, yb_hat: 0.0, ytau_hat: 0.0, stop1: 1e4,
+        };
+        let r = Rge::standard();
+        for (nm, y0) in [("NNLO 0.94018", YT0_NNLO), ("Eq. (57) 0.93690", YT0_EQ57)] {
+            let b = solve(&bench, 173.34, 0.1184, y0, &Content::s1(), &r, &Shift::default(), CAP);
+            let m = &b.m;
+            println!("diag G-BENCH point, y_t(M_t) {nm}: M_h {:.6}; lambda_S1 pieces: tree {:.6e} reg {:.6e} heavy {:.6e} chi1 {:.6e} chi2 {:.6e} phi_t {:.6e} l2 {:.6e}; lambda_S3(Q) {:.6e}",
+                b.mh, m.tree, m.reg, m.heavy, m.chi1, m.chi2[0] + m.chi2[1], m.phi[0].total(), m.l2, b.lam3_q);
+        }
+        // G-PLANCK: lambda(M_Pl) against half a unit of each printed input of S3 Eqs. (55), (57) to (60)
+        let s0 = sm_at_mt(173.34, 0.1184, 125.15, 80.384, YT0_EQ57);
+        let base = run(&s0, 173.34, 1.2e19, &r);
+        let mut tot = [0.0f64; 5];
+        for (nm, f) in [("lambda 5e-6", 0usize), ("y_t 5e-6", 1), ("g2 5e-6", 2), ("gY 5e-6", 3), ("g3 5e-5", 4)] {
+            let mut s = s0;
+            match f { 0 => s.lam += 5e-6, 1 => s.yt += 5e-6, 2 => s.g2 += 5e-6, 3 => s.g1 += (5.0f64 / 3.0).sqrt() * 5e-6, _ => s.g3 += 5e-5 }
+            let x = run(&s, 173.34, 1.2e19, &r);
+            let d = [x.g1 - base.g1, x.g2 - base.g2, x.g3 - base.g3, x.yt - base.yt, x.lam - base.lam];
+            for j in 0..5 { tot[j] += d[j].abs(); }
+            println!("diag G-PLANCK input {nm}: shifts g1 {:+.2e} g2 {:+.2e} g3 {:+.2e} y_t {:+.2e} lambda {:+.2e}", d[0], d[1], d[2], d[3], d[4]);
+        }
+        println!("diag G-PLANCK summed input rounding: g1 {:.2e} g2 {:.2e} g3 {:.2e} y_t {:.2e} lambda {:.2e}", tot[0], tot[1], tot[2], tot[3], tot[4]);
+        return;
+    }
     println!("HIGGS-2 (stake b0793e72, amendments 2cb32ce4, 763765a0): mode {mode}; plant {:?}", plant);
     // a planted run reads the root and the first five survivors (each plant acts there or on a cheap gate)
     let limit = if plant == Plant::None { None } else { Some(5) };

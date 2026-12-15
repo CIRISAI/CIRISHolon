@@ -74,5 +74,4 @@ MS-bar as a sum of fermion and gluon finite parts. Opened: Adams, arXiv:hep-lat/
 zone. Relation: **close relative**. The doublers of a lattice fermion lifted to the cutoff by a Wilson-type term and
 entering the lattice-to-MS-bar constant as part of the lattice side is the standard lattice result (the same
 decomposition); here the lifted nodes' constants are fixed by the whole and cancel against the act's coupling at
-`M*`. Decoupling of heavy species from the light theory's coupling: the standard one-loop matching across thresholds
-(not opened here; no credit taken).
+`M*`.

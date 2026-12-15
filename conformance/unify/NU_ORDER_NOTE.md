@@ -1,7 +1,7 @@
 # NU-ORDER: step 4's order does not fix the member; the direction does, and one sign gives the table
 
 witness: `NuOrder.order_blind`, `NuOrder.with_table`, `NuOrder.against_table`, `NuOrder.dominant_weight_close`
-(`lean/CIRISHolon/NuOrder.lean`: 10 theorems, zero errors, no `sorry`, no `axiom`, no hypothesis beyond each theorem's own
+(`lean/CIRISHolon/NuOrder.lean`: 8 theorems and 2 definitions, zero errors, no `sorry`, no `axiom`, no hypothesis beyond each theorem's own
 statement; the planted bound `x^2 / (8 b^2)` refused by `linarith`). Campaign 118. A derivation: no stake, no review.
 
 ## The answer

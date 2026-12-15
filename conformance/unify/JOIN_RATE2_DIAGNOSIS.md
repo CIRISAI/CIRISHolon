@@ -21,3 +21,35 @@ the three red gate values (`JOIN_RATE2_GATES_NOTE.md`) and `fe_full` at `G = 1e-
 
 The plants stay as frozen. P-I0 and P-SH move `b` by more than the window, and their numbers are printed. No read has
 been taken.
+
+## The split, term by term (tool `30cc61df`; log `join_rate2_runs/SPLIT.txt`)
+
+Measured, per unit `G` at `G = 1e-3` and `1e-4`. `a` is the linear coefficient once the log term `b G ln(1/G)` is taken
+out, with `b = 3 / (2^10 pi) = 9.3255e-4`.
+
+| piece | instrument, `G = 1e-3` | instrument, `G = 1e-4` | paper | agree? |
+|---|---|---|---|---|
+| log coefficient `b` | `9.3255e-4`, to `0.3 %` | the same | `9.33e-4`, Eq. (59), analytic | **yes** |
+| `C~`, the HTL part fully resummed (exact kinematics) | `9.1595e-6` | `1.12994e-6` | GGS's own semi-analytic method, Eqs. (50), (54), computed here: `9.18e-6` to `9.29e-6` and `1.1282e-6` to `1.1321e-6` across `k*` and the `p` cut | **yes**, to `0.2 %` at `1e-4` |
+| `a` of `C~` | `2.7176e-3` | `2.7103e-3` | not printed separately | |
+| non-HTL part, resummed (direct minus HTL-only) | `+0.827e-3` | `+0.828e-3` | `+1.69e-3`, implied by `4.40e-3 - 2.71e-3` | **no** |
+| of which `I0` (direct minus `I0 = 0`) | `+1.753e-3` | `+1.759e-3` | not printed | |
+| of which `I1 - I1~` (`I0 = 0` minus HTL-only) | `-0.925e-3` | `-0.931e-3` | not printed | |
+| `C-bar` by Eq. (48) taken literally | `-0.0746e-3` | `-0.0746e-3` | the paper's `C-bar` | Eq. (48) has `1/k^4` on the light cone; its value depends on a prescription the paper does not state |
+| hermitian part (direct minus `Sigma^H = 0`) | `+0.110e-3` | `+0.107e-3` | inside `C~` | |
+| total `a` | `3.5448e-3` | `3.5385e-3` | `4.40e-3`, Eq. (58) | `-0.86e-3`, the 20 % |
+
+**Where the gap arises.**
+- The HTL part `C~` agrees with the paper's own method to `0.2 %`, and the log coefficient agrees with the analytic one.
+- The whole difference, `0.86e-3 G`, sits in the non-HTL part, GGS's `C-bar`, which they evaluate by the linearisation
+  of Eq. (48).
+- Resummed, the instrument's non-HTL part is a finite, `G`-stable `+0.828e-3`. Linearised by Eq. (48), the same
+  self-energies give `-0.075e-3`, with the light cone carrying `1/k^4`.
+- The paper's `+1.69e-3` is neither. It lies at the `I0` piece alone, `+1.76e-3`.
+- The gap is the paper's Eq. (48) approximation, with its unstated light-cone prescription, at a size of `0.86e-3 G`
+  (`20 %` of `a`). GGS attribute the `15 %` between their Eqs. (58) and (60) to higher orders. At `G = 1e-4` this
+  `0.86e-3 G` does not fall away, so it is a leading-order difference in `C-bar`.
+- No instrument fault was found. No earlier number of this campaign moves.
+
+**G-PHI.** This comparison does not reach it: Eq. (43) has no fermion self-energy. Its `0.09 %` offset is unexplained
+by these terms.

@@ -1,0 +1,9 @@
+PARTNER-SPLIT: alpha_em fixes M with the partners at the finite boundary's masses; one loop; HALF-1 base m_S = 796.621273272352
+s | M (GeV) | Q | gluino M3(Q) | stop1 | stop2 | bino M1(Q) | stau1 | wino M2 | mu | m_A | squark1 soft | X_t/M_SUSY | m_h Eq.9 | sin2 theta_W | alpha_s | cond
+0.0000 | 110.86 | 220.20 | 279.36 | 186.22 | 335.00 | 47.64 | tachyon (-7.401e+3) | 92.30 | 133.41 | tachyon (-6.352e+3) | 253.29 | 0.789031 | 103.9642 | 0.242071 | 0.108273 | -2.28e+1
+  against measured: sin2 4.693 %, alpha_s -8.165 %; HALF-1's common scale gave +0.321 %, -0.431 %
+0.3333 | 652.07 | 1237.22 | 1517.75 | 1151.63 | 1338.01 | 289.19 | 330.27 | 547.90 | 916.09 | 205.58 | 1414.43 | 1.040884 | 116.7752 | 0.231941 | 0.122709 | 2.57e-15
+  against measured: sin2 0.312 %, alpha_s 4.079 %; HALF-1's common scale gave +0.321 %, -0.431 %
+0.5000 | 618.71 | 1202.41 | 1441.91 | 1119.85 | 1300.73 | 274.25 | 393.77 | 519.79 | 940.95 | 193.54 | 1367.37 | 1.017502 | 116.5022 | 0.232052 | 0.122314 | 2.32e-15
+  against measured: sin2 0.360 %, alpha_s 3.744 %; HALF-1's common scale gave +0.321 %, -0.431 %
+DONE

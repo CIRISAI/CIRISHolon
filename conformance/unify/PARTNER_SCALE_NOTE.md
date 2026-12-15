@@ -19,8 +19,12 @@ own `3` GeV.**
 **The partner scale is not derived. The one statement that fails: no object of the walk, the wall or the read on the
 record gives a partner a mass apart from its word's. LORENTZ2's identity makes the walk's free selectron and photino
 degenerate with the electron and the photon mode by mode, and no theorem, read or run splits them; the soft terms
-above fix every partner mass as a number times one scale `M`, and that scale is the measured `alpha_em`'s, `796.62`
-GeV (HALF-1).** The one run owed is PARTNER-READ-1: the read on the walk's partner against its word.
+above fix every partner mass as a number times one scale `M`, and that scale is the measured `alpha_em`'s.** At one
+common scale it is HALF-1's `796.62` GeV; with the partners at the boundary's own masses `alpha_em` fixes `M = 652.07`
+GeV (gluino `1518`, stops `1152` and `1338`, bino `289` lightest, `m_A = 206` GeV), where `sin^2 theta_W = 0.231941`
+(`+0.31 %`) and `alpha_s = 0.122709` (`+4.08 %`, outside the `1 %` rule) and Eq. (9) reads `116.78` GeV (section 5).
+The runs owed are PARTNER-READ-1 (the read on the walk's partner against its word) and SPLIT-SPECTRUM-1 (the engine's
+read of section 5).
 
 ## 1. What a partner is in the frame, and what gives it its mass
 
@@ -94,6 +98,51 @@ tan beta `49` (campaign 73).
 The walk gives no number for this row. The soft terms make the whole spectrum one scale `M` times derived numbers
 (section 3's table: gluino `2.37 M`, stops `1.94 M`, `mu` `1.4 M` at the thirds); `M` itself is `alpha_em`'s.
 
+## 5. The scale `alpha_em` fixes with the partners at their own masses
+
+HALF-1's `796.62` GeV is one common scale. With the boundary's shape the couplings feel each partner at its own mass.
+Arithmetic (`partner_scale/partner_split.mjs`, `2214ee32`, committed before it ran; output `partner_scale/SPLIT.txt`):
+the record's species thresholds (`TRIPLET1_STAKE.md`, line 27: each species `delta_i = (1/2 pi) Db_{i,s} ln(m_s / m_S)`,
+gluino at `M_3(Q)`, wino at `|M_2(Q)|`, higgsino at `|mu|`, heavy Higgs at `m_A`, sfermions at their soft masses)
+taken at one loop relative to HALF-1's common point (`half1_runs/READ.txt`, line M: `m_S = 796.62127` GeV,
+`sin^2 theta_W = 0.2319615`, `alpha_s = 0.1173922`); `alpha_em` held measured fixes `sum_s (Db_2 + (5/3) Db_1) ln(m_s /
+m_S) = 0`, solved for `M` with a full run of the boundary at each step; physical stops and stau from their mass
+matrices; tan beta, `M_t`, `alpha_s(M_Z)` for Eq. (9) at HIGGS-1's cell.
+
+| | `s = 1/3` (each leg a third) | `s = 1/2` |
+|---|---|---|
+| `M` that `alpha_em` fixes | **`652.07` GeV** | `618.71` GeV |
+| stop scale `Q = sqrt(m_Q3 m_U3)` | `1237.2` | `1202.4` |
+| gluino `M_3(Q)` | `1517.75` | `1441.91` |
+| stops (physical) | `1151.63`, `1338.01` | `1119.85`, `1300.73` |
+| lightest partner | bino `289.19` (stau `330.27`) | bino `274.25` (stau `393.77`) |
+| CP-odd Higgs `m_A` (tree) | `205.58` | `193.54` |
+| first-family squark (soft) | `1414.43` | `1367.37` |
+| `X_t / M_SUSY` | `1.0409` | `1.0175` |
+| Eq. (9) `m_h`, stop scale inside its `1.5` TeV range | `116.78` GeV | `116.50` GeV |
+| `sin^2 theta_W(M_Z)` | `0.231941` (`+0.31 %`) | `0.232052` (`+0.36 %`) |
+| `alpha_s(M_Z)` | `0.122709` (`+4.08 %`) | `0.122314` (`+3.74 %`) |
+
+At `s = 0` the stau and the CP-odd Higgs are tachyonic and no `M` solves. **The statement that fails, with its number:
+with the partners split as the boundary splits them, `alpha_s` comes out `4.08 %` above the measured `0.1179`, outside
+the `1 %` rule; the heavy gluino (`2.33 M`) against light electroweak partners carries it.** `sin^2 theta_W` stays inside.
+Beside it, finite SU(5) (Heinemeyer, Mondragon and Zoupanos, arXiv:1201.5171) gives `121` to `126` GeV with coloured
+partners above `1.5` TeV. The engine's two-loop read of this table is SPLIT-SPECTRUM-1 (`SPLIT1_SPECTRUM_STAKE.md`,
+draft, committed alone at `0c5e0710`, prereg audit ADMITTED at `3574fbd8`; forecast W-MET, S-MISS, H-BELOW, C-FAIL).
+
+## 6. Against the limits the record holds
+
+| limit, as the record holds it | source on the record | common `808` GeV (section 3) | split, `M = 652` GeV (section 5) |
+|---|---|---|---|
+| gluino `>= 2300` GeV | SPECTRUM-1 E8 and S6 (`SPECTRUM1_STAKE.md`; ATLAS arXiv:2010.14293), the coloured cut `3440` of `3851` pass (campaign 66) | `990`: fails | `1518`: fails |
+| first and second family squarks `>= 1850` GeV | the same (ATLAS arXiv:2010.14293) | not printed in section 3 | `1414` (soft): fails |
+| lightest stop `>= 1250` GeV | the same (ATLAS arXiv:2004.14060) | `808` (soft scale): fails | `1152`: fails |
+| heavy-Higgs searches at tan beta 45 to 55 | none: campaign 73 lists them as not yet computed (`CAMPAIGNS.md`, 73) | `m_A = 119` GeV, no limit on the record | `206` GeV, no limit on the record |
+| rare-B limits | none: campaign 73, the same line | | |
+
+Both spectra fail the coloured cut on every one of its three parts. The record holds no heavy-Higgs or rare-B limit
+to set `m_A` beside; that comparison is campaign 73's.
+
 ## The ledger
 
 | premise | kind | record |
@@ -106,11 +155,19 @@ The walk gives no number for this row. The soft terms make the whole spectrum on
 | tan beta `49.29`, `M_t = 171.70` GeV, `alpha_s(M_Z) = 0.11746` at the cell | read | HIGGS-1, `higgs1_runs/READ_raw_1.txt` |
 | one-loop MSSM equations | definitions (Martin, hep-ph/9709356) | `SPECTRUM1_STAKE.md`, E2, gated by SPECTRUM-1's plants |
 | Eq. (9) | definition (Carena, Espinosa, Quiros, Wagner 1995) | HIGGS-1's instrument |
-| `alpha_em(M_Z)` | measured | fixes `M` at `796.62` GeV |
+| `alpha_em(M_Z)` | measured | fixes `M`: `796.62` GeV at one common scale, `652.07` GeV with the partners split (section 5) |
+| the species thresholds | method on the record | `TRIPLET1_STAKE.md`, line 27 |
+| the coloured cut | limits on the record | SPECTRUM-1 E8 (ATLAS arXiv:2010.14293, 2004.14060; CMS arXiv:1908.04722) |
 | `125.25` GeV, `M_Z` | measured | the comparison |
 
-**The ruling asked, one sentence:** holonomics at every scale holds the family's coupling and the partners' soft
-terms on `[M*, cell]` unchanged, as `GaugeCarryPaid` holds the force's.
+**The two rulings asked, each one sentence with the number it gives:**
+
+1. Holonomics at every scale holds the family's coupling and the partners' soft terms on `[M*, cell]` unchanged, as
+   `GaugeCarryPaid` holds the force's: it gives the stop mixing `X_t / M_SUSY = 1.027` at `808` GeV (`1.041` with the
+   partners split at `M = 652` GeV), and Eq. (9) `114.69` GeV (`116.78` split).
+2. A partner's mass is its word's mass times the square root of the read's ratio `R` (PARTNER-READ-1): it gives the
+   stop scale `sqrt(R) 162.57` GeV, which lands in HALF-1's all-three band (`833` to `1017` GeV) for `R` from `26.2`
+   to `39.1`.
 
 ## Prior art and convergent findings
 
@@ -145,8 +202,10 @@ scale and unified couplings. The boundary itself converges with Kazakov and coau
 - **gauge couplings** (frame column): partly: 1 measured, two derived; `1 / alpha_U = 8 pi` derived at the cell and
   carried without running to the meeting scale `1.353e16` GeV (`GaugeCarryPaid.lean`); the partners' soft terms held
   there at `A = -M` and `m_1^2 + m_2^2 + m_3^2 = M^2` (`PartnerScale.lean`), so the spectrum is one scale times derived
-  numbers; the measured `alpha_em` fixes that scale at `796.62` GeV, and HALF-1 reads `sin^2 theta_W = 0.2320` and
-  `alpha_s = 0.1174`, both inside `1 %`; the partner scale from the walk owed (PARTNER-READ-1, 88, 136).
+  numbers; the measured `alpha_em` fixes that scale, `796.62` GeV at one common scale, where HALF-1 reads
+  `sin^2 theta_W = 0.2320` and `alpha_s = 0.1174`, both inside `1 %`; with the partners at the boundary's own masses
+  it is `652.07` GeV and `alpha_s` reads `+4.08 %` (arithmetic; the engine's read SPLIT-SPECTRUM-1 owed); the partner
+  scale from the walk owed (PARTNER-READ-1, 88, 136).
 - **other fermion masses, quark mixing, Higgs** (frame column): partly: the Higgs bracketed, `118.9` to `135.8` GeV
   over the partner window by hand, and `109.8` to `124.4` GeV across the stop mixing at the frame's partner scale on
   the engine (HIGGS-1); the stop mixing derived from the soft terms held above the meeting scale, `X_t / M_SUSY =
@@ -165,6 +224,8 @@ the measured value and outside the bar the row reads; whether the row stays part
   `125.25`. Owed: the partner scale from the walk, PARTNER-READ-1 (`PARTNER_READ1_STAKE.md`, draft); the full spectrum
   on the boundary against the gluino and heavy-Higgs limits (73).
 - **136.** The gauge-couplings row: the soft terms held above `M*` make the partner spectrum one scale `M` times
-  derived numbers; `M` is fixed by the measured `alpha_em` at `796.62` GeV (HALF-1). The walk gives no partner a mass
+  derived numbers; `M` is fixed by the measured `alpha_em`: `796.62` GeV at one common scale (HALF-1), `652.07` GeV
+  with the partners split, where `alpha_s` reads `0.1227` (`+4.08 %`) and the spectrum fails the record's coloured cut
+  (gluino `1518` against `2300` GeV); SPLIT-SPECTRUM-1 (`SPLIT1_SPECTRUM_STAKE.md`, draft) is the engine's read. The walk gives no partner a mass
   apart from its word's on the record (LORENTZ2's identity); PARTNER-READ-1 reads whether the read does. Ruling asked:
   holonomics at every scale holds the family's coupling and the soft terms on `[M*, cell]`.

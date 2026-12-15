@@ -75,13 +75,46 @@ fn put(o: &mut Out, name: &str, g: bool, s: String) {
     o.lines.push(l);
 }
 
+static MEMO: std::sync::Mutex<Option<HashMap<String, f64>>> = std::sync::Mutex::new(None);
+trait MemoExt {
+    fn get(&self, k: &str) -> Option<&f64>;
+    fn insert(&mut self, k: String, v: f64);
+}
+impl MemoExt for std::sync::MutexGuard<'_, Option<HashMap<String, f64>>> {
+    fn get(&self, k: &str) -> Option<&f64> {
+        self.as_ref().and_then(|m| m.get(k))
+    }
+    fn insert(&mut self, k: String, v: f64) {
+        self.get_or_insert_with(HashMap::new).insert(k, v);
+    }
+}
+/// The instrument's `fe_full` under a plant's flags at a tanh-sinh level.
+fn inst_raw(g: f64, htl: bool, level: u32, plant: &str) -> f64 {
+    let flt = FeFault { half: plant == "P-FE2", no_i0: plant == "P-I0", no_sh: plant == "P-SH" && htl, htl_only: htl, ..FeFault::default() };
+    let keep = OUTER.lock().unwrap().0;
+    OUTER.lock().unwrap().0 = level;
+    let v = fe_full(g, &flt, false);
+    OUTER.lock().unwrap().0 = keep;
+    v
+}
+/// The referee's values, shared by the gate run and every plant (no plant acts on the referee).
+fn referee(key: &str, f: impl FnOnce() -> f64) -> f64 {
+    let k = format!("ref|{key}");
+    if let Some(v) = MEMO.lock().unwrap().get(&k) {
+        return *v;
+    }
+    let v = f();
+    MEMO.lock().unwrap().insert(k, v);
+    v
+}
+
 fn gates(plant: &str) -> Out {
     let mut o = Out { green: true, lines: vec![] };
     // a plant runs its own gate only
     let only = match plant {
         "" => "",
         "P-FE2" | "P-I0" | "P-SH" => "G-FE",
-        "P-PHI41" => "G-PHI",
+        "P-PHI41" | "P-PHIB" => "G-PHI",
         "P-LPM" => "G-LPM",
         "P-JP1" => "G-JP1",
         "P-MONO" | "P-MT" => "G-MONO",
@@ -92,51 +125,52 @@ fn gates(plant: &str) -> Out {
     // ---- amendment 2: G-FE as three checks, G-PHI against the referee
     let pfe2 = plant == "P-FE2";
     let inst = |g: f64, htl: bool, level: u32| -> f64 {
-        let flt = FeFault {
-            half: pfe2,
-            no_i0: plant == "P-I0",
-            no_sh: plant == "P-SH" && htl,
-            htl_only: htl,
-            ..FeFault::default()
-        };
-        let keep = OUTER.lock().unwrap().0;
-        OUTER.lock().unwrap().0 = level;
-        let v = fe_full(g, &flt, false);
-        OUTER.lock().unwrap().0 = keep;
+        let key = format!("{plant}|{}|{htl}|{level}", g.to_bits());
+        if let Some(v) = MEMO.lock().unwrap().get(&key) {
+            return *v;
+        }
+        let v = inst_raw(g, htl, level, plant);
+        MEMO.lock().unwrap().insert(key, v);
         v
     };
     let b59 = 3.0 / (1024.0 * PI);
     if run("G-FE") {
         let _ = counters_take();
-        // (i) the analytic log coefficient
-        let f3 = inst(1e-3, false, 4) / 1e-3;
-        let f4 = inst(1e-4, false, 4) / 1e-4;
-        let f5 = inst(1e-5, false, 4) / 1e-5;
+        // (i) the analytic log coefficient (amendment 2 as frozen): four decades, the observed ratio of successive
+        // slope changes at most 1/2, then |b_56 - b| <= |b_56 - b_45| + e_q
+        let gs = [1e-3, 1e-4, 1e-5, 1e-6];
+        let f: Vec<f64> = gs.iter().map(|&g| inst(g, false, 4) / g).collect();
+        let f3l: Vec<f64> = [1e-5, 1e-6].iter().map(|&g| inst(g, false, 3) / g).collect();
         let l10 = (10.0f64).ln();
-        let (b34, b45) = ((f4 - f3) / l10, (f5 - f4) / l10);
-        let eq = 2.0 * 1e-5 * f5 / l10;
-        let tol = (b45 - b34).abs() / (10.0f64.sqrt() - 1.0) + eq;
-        let oki = (b45 - b59).abs() <= tol;
-        put(&mut o, "G-FE(i)", oki, format!("b_34 = {b34:.7e}, b_45 = {b45:.7e} against 3/(2^10 pi) = {b59:.7e}: |b_45 - b| = {:.3e} against |b_45 - b_34|/(sqrt10 - 1) + e_q = {tol:.3e} (e_q {eq:.2e}); f = {f3:.7e}, {f4:.7e}, {f5:.7e}", (b45 - b59).abs()));
+        let b: Vec<f64> = (0..3).map(|i| (f[i + 1] - f[i]) / l10).collect();
+        let rho = (b[2] - b[1]).abs() / (b[1] - b[0]).abs();
+        let eq = ((f[2] - f3l[0]).abs() + (f[3] - f3l[1]).abs()) / l10;
+        let tol = (b[2] - b[1]).abs() + eq;
+        let oki = rho <= 0.5 && (b[2] - b59).abs() <= tol;
+        put(&mut o, "G-FE(i)", oki, format!("slopes b_34 {:.7e}, b_45 {:.7e}, b_56 {:.7e} against 3/(2^10 pi) = {b59:.7e}; ratio {rho:.4} against 0.5; |b_56 - b| = {:.3e} against |b_56 - b_45| + e_q = {tol:.3e} (e_q {eq:.2e}); f = {:.7e}, {:.7e}, {:.7e}, {:.7e}", b[0], b[1], b[2], (b[2] - b59).abs(), f[0], f[1], f[2], f[3]));
         // (ii) the HTL part against the semi-analytic method; 1e-3 beside
         let mut okii = true;
         let mut s2 = String::new();
         for (g, staked) in [(1e-3, false), (1e-4, true), (1e-5, true)] {
             let h = inst(g, true, 4);
             let mut sv = vec![];
+            let mut dq: f64 = 0.0;
             for ks in [10.0 * g.sqrt(), 20.0 * g.sqrt()] {
                 for pmin in [1e-3, 1e-2] {
-                    let (x, y) = semi_gamma(g, ks, pmin);
-                    sv.push(x + y);
+                    let (x, y) = semi_gamma_n(g, ks, pmin, 64);
+                    let (x2, y2) = semi_gamma_n(g, ks, pmin, 128);
+                    sv.push(x2 + y2);
+                    dq = dq.max(((x2 + y2) - (x + y)).abs());
                 }
             }
-            let (mn, mx) = (sv.iter().cloned().fold(f64::INFINITY, f64::min), sv.iter().cloned().fold(f64::NEG_INFINITY, f64::max));
+            let mn = sv.iter().cloned().fold(f64::INFINITY, f64::min) - dq;
+            let mx = sv.iter().cloned().fold(f64::NEG_INFINITY, f64::max) + dq;
             let inside = h >= mn && h <= mx;
             if staked {
                 okii &= inside;
             }
             let off = if h < mn { (h - mn) / mn } else if h > mx { (h - mx) / mx } else { 0.0 };
-            s2 += &format!("G = {g}{}: HTL-only {h:.7e} spread [{mn:.7e}, {mx:.7e}] {} (off {off:+.3e}); sqrt G / k* 0.1 and 0.05, k* {:.3} to {:.3} against p = 1; ", if staked { "" } else { " (beside)" }, if inside { "inside" } else { "outside" }, 10.0 * g.sqrt(), 20.0 * g.sqrt());
+            s2 += &format!("G = {g}{}: HTL-only {h:.7e} spread at 128 nodes widened by the 64-128 difference {dq:.2e}: [{mn:.7e}, {mx:.7e}] {} (off {off:+.3e}); sqrt G / k* 0.1 and 0.05, k* {:.3} to {:.3} against p = 1; ", if staked { "" } else { " (beside)" }, if inside { "inside" } else { "outside" }, 10.0 * g.sqrt(), 20.0 * g.sqrt());
         }
         put(&mut o, "G-FE(ii)", okii, s2);
         // (iii) the non-HTL part, instrument against the referee
@@ -149,17 +183,23 @@ fn gates(plant: &str) -> Out {
             let (d3, h3) = (inst(g, false, 3), inst(g, true, 3));
             let fd = move |s: f64, p: f64, kk: f64, k0: f64| fe_point_flt(g, s, p, kk, k0, &FeFault::default());
             let fh = move |s: f64, p: f64, kk: f64, k0: f64| fe_point_flt(g, s, p, kk, k0, &FeFault { htl_only: true, ..FeFault::default() });
-            let rd16 = nested_gl(1.0, &fd, Rule { order: 16, levels: 10 }, Some(g), 8);
-            let rd12 = nested_gl(1.0, &fd, Rule { order: 12, levels: 8 }, Some(g), 8);
-            let rh16 = nested_gl(1.0, &fh, Rule { order: 16, levels: 10 }, Some(g), 8);
-            let rh12 = nested_gl(1.0, &fh, Rule { order: 12, levels: 8 }, Some(g), 8);
+            let rd16 = referee(&format!("d16{g}"), || nested_gl(1.0, &fd, Rule { order: 16, levels: 10 }, Some(g), 8));
+            let rd12 = referee(&format!("d12{g}"), || nested_gl(1.0, &fd, Rule { order: 12, levels: 8 }, Some(g), 8));
+            let rh16 = referee(&format!("h16{g}"), || nested_gl(1.0, &fh, Rule { order: 16, levels: 10 }, Some(g), 8));
+            let rh12 = referee(&format!("h12{g}"), || nested_gl(1.0, &fh, Rule { order: 12, levels: 8 }, Some(g), 8));
             let (ni, nr) = (d4 - h4, rd16 - rh16);
             let tol = (d4 - d3).abs() + (h4 - h3).abs() + (rd16 - rd12).abs() + (rh16 - rh12).abs();
             okiii &= (ni - nr).abs() <= tol;
             per_g.push(ni / g);
+            let (td, th) = if plant.is_empty() {
+                (fe_full(g, &FeFault::default(), true), fe_full(g, &FeFault { htl_only: true, ..FeFault::default() }, true))
+            } else {
+                (f64::NAN, f64::NAN)
+            };
+            s3 += &format!("G = {g}: beside, the timelike part of n {:.5e} (direct {td:.5e}, HTL {th:.5e}); ", td - th);
             s3 += &format!("G = {g}: instrument n = {ni:.7e} (direct {d4:.7e}, HTL {h4:.7e}), referee n = {nr:.7e} (direct {rd16:.7e}, HTL {rh16:.7e}); |difference| {:.3e} against {tol:.3e}; ", (ni - nr).abs());
         }
-        s3 += &format!("beside: n/G = {:.4e} at 1e-3 and {:.4e} at 1e-4; Eq. (58) a = 4.40e-3, fit (60); the -0.86e-3 G is GGS's Eq. (48) against full resummation (Eq. (48) literally -0.075e-3)", per_g[0], per_g[1]);
+        s3 += &format!("beside: n/G = {:.4e} at 1e-3 and {:.4e} at 1e-4; Eq. (58) a = 4.40e-3, fit (60); the -0.86e-3 G is GGS's Eq. (48) against full resummation (Eq. (48) literally -0.075e-3, a value that depends on the quadrature's light-cone handling); (iii) checks the quadrature only, the integrand rests on review", per_g[0], per_g[1]);
         let (pn, bh, z, _) = counters_take();
         put(&mut o, "G-FE(iii)", okiii, format!("{s3} [panels {pn}, budget hits {bh}, zeroed {z}]"));
         put(&mut o, "G-FE", oki && okii && okiii, "the three checks".into());
@@ -167,13 +207,13 @@ fn gates(plant: &str) -> Out {
     if run("G-PHI") {
         use holon_unify::join_rate2_gl::*;
         let keep = OUTER.lock().unwrap().0;
-        let cb = gamma_phi(1.0, 0.0, false);
+        let cb = gamma_phi(1.0, 0.0, false) * if plant == "P-PHIB" { 1.0 + 1e-5 } else { 1.0 };
         OUTER.lock().unwrap().0 = 3;
         let cb3 = gamma_phi(1.0, 0.0, false);
         OUTER.lock().unwrap().0 = keep;
         let fb = |s: f64, p: f64, kk: f64, k0: f64| phi_point(1.0, 0.0, false, s, p, kk, k0);
-        let r16 = -nested_gl(-1.0, &fb, Rule { order: 16, levels: 10 }, None, 8);
-        let r20 = -nested_gl(-1.0, &fb, Rule { order: 20, levels: 12 }, None, 8);
+        let r16 = referee("phi16", || -nested_gl(-1.0, &fb, Rule { order: 16, levels: 10 }, None, 8));
+        let r20 = referee("phi20", || -nested_gl(-1.0, &fb, Rule { order: 20, levels: 12 }, None, 8));
         let eref = (r20 - r16).abs();
         let eins = (cb - cb3).abs();
         let cf = gamma_phi(0.0, if plant == "P-PHI41" { 1.0 } else { 3.0 }, false);
@@ -430,14 +470,17 @@ fn main() {
         Some("plants") => {
             let mut all = true;
             let mut cache: HashMap<&str, Out> = HashMap::new();
-            for (p, gate) in [("P-FE2", "G-FE(i)"), ("P-FE2", "G-FE(iii)"), ("P-I0", "G-FE(iii)"), ("P-SH", "G-FE(ii)"), ("P-PHI41", "G-PHI"), ("P-LPM", "G-LPM"), ("P-JP1", "G-JP1"), ("P-MONO", "G-MONO"), ("P-MT", "G-MT"), ("P-CLOSE", "G-END")] {
+            // the baseline: a plant convicts only a check that is GREEN here (amendment 2)
+            cache.insert("", gates(""));
+            for (p, gate) in [("P-FE2", "G-FE(i)"), ("P-FE2", "G-FE(iii)"), ("P-I0", "G-FE(iii)"), ("P-SH", "G-FE(ii)"), ("P-PHI41", "G-PHI"), ("P-PHIB", "G-PHI"), ("P-LPM", "G-LPM"), ("P-JP1", "G-JP1"), ("P-MONO", "G-MONO"), ("P-MT", "G-MT"), ("P-CLOSE", "G-END")] {
                 // one gate run per plant, shared by the checks it targets
                 if !cache.contains_key(p) {
                     cache.insert(p, gates(p));
                 }
                 let o = &cache[p];
                 let l = o.lines.iter().find(|s| s.starts_with(gate)).cloned().unwrap_or_default();
-                let conv = l.ends_with("RED");
+                let base = cache[""].lines.iter().find(|s| s.starts_with(gate)).cloned().unwrap_or_default();
+                let conv = base.ends_with("GREEN") && l.ends_with("RED");
                 all &= conv;
                 println!("{p} on {gate}: {}", if conv { "convicts" } else { "MISSED" });
             }

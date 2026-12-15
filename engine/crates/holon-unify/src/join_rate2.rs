@@ -784,7 +784,11 @@ pub fn fe_inner(g: f64, s: f64, p: f64, kk: f64, erel: f64) -> f64 {
 /// `(X_>(k*), X_<(k*))`, each the coefficient of `2 pi delta(p^2)`. `X_>` is Eq. (50) by Gauss-Legendre in `cos` and in
 /// `ln K` on `[k*, 60]`; `X_<` is Eq. (54) at `G' = G`, `k0 = K cos`, the HTL `Sigma^A` and `Sigma^H` fully resummed.
 pub fn semi_ctilde(g: f64, p: f64, kstar: f64) -> (f64, f64) {
-    let gl = gauss_legendre(64);
+    semi_ctilde_n(g, p, kstar, 64)
+}
+/// `semi_ctilde` with `n` Gauss-Legendre nodes per panel (amendment 2's convergence print: 64 and 128).
+pub fn semi_ctilde_n(g: f64, p: f64, kstar: f64, n: usize) -> (f64, f64) {
+    let gl = gauss_legendre(n);
     let wp = w6(p);
     let ft = |k0: f64, q0: f64| -> f64 { -wp * (n_f(k0) + n_b(q0)) };
     // X_> : (G / (2^7 pi)) int dc int_{k*} dK / K (k0 - 2p) / (p - k0) F~(k0, k0 - p)
@@ -852,13 +856,16 @@ fn htl_trace(g: f64, k0: f64, kk: f64, p: f64, c: f64, _f: &FeFault) -> f64 {
 /// GGS's semi-analytic `C~` as a rate: `-(1 / (2 pi^2)) int p dp (X_> + X_<)`, `p` on `[pmin, 30]` by Gauss-Legendre in
 /// `ln p`; returns `(gamma_>, gamma_<)`.
 pub fn semi_gamma(g: f64, kstar: f64, pmin: f64) -> (f64, f64) {
-    let gl = gauss_legendre(64);
+    semi_gamma_n(g, kstar, pmin, 64)
+}
+pub fn semi_gamma_n(g: f64, kstar: f64, pmin: f64, n: usize) -> (f64, f64) {
+    let gl = gauss_legendre(n);
     let (la, lb) = (pmin.ln(), (30.0f64).ln());
     let (h, m) = (0.5 * (lb - la), 0.5 * (la + lb));
     let (mut a, mut b) = (0.0, 0.0);
     for (ui, uw) in gl.0.iter().zip(gl.1.iter()) {
         let p = (m + h * ui).exp();
-        let (xg, xl) = semi_ctilde(g, p, kstar);
+        let (xg, xl) = semi_ctilde_n(g, p, kstar, n);
         a += uw * h * p * p * xg; // p dp = p^2 d ln p
         b += uw * h * p * p * xl;
     }

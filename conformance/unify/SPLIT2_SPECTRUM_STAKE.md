@@ -30,7 +30,7 @@ M-IDLE-CALIBRATED-TIMEOUT: the scheduler's `--timeout` kills a stuck job; no bra
   `B` by `+1.08 M` and `+0.97 M` from `B_0 = -M`, so `B(Q)` lands within a few per cent of `M` of zero; `dB/d ln q ~ -0.097 M`
   per e-fold at the low end, so a factor 2 in `Q` moves `B` by about `0.067 M`.
 
-**Forecast (counts zero):** line M fires ROOT-NONE-WITHIN (no sign change of `d` on the grid, the target inside the band
+**Forecast (counts zero):** line M fires ROOT-NONE-WITHIN (no sign change of `d` on the grid, the target within the band
 at some grid point); every output line then fires NOT-READ.
 
 ## 0. The spine and the record, read first
@@ -108,7 +108,7 @@ trilinear equation is Martin's (6.5.29) divided by `y_t`, term for term (`spectr
 
 | line | read | branches |
 |---|---|---|
-| M | `d`, `delta_r` on the grid (`mu > 0`) | ROOT-IN (exactly one sign change of `d`; the root `M` bisected, with `|d| <= delta_r` there printed); ROOT-MANY (more than one: every root printed, the output lines read at each); ROOT-NONE-WITHIN (no sign change, and `|d| <= delta_r` at one or more Ok grid points: the target lies inside the band, each such `M` printed); ROOT-NONE-FAR (no sign change, and `|d| > delta_r` at every Ok grid point, including all Err) |
+| M | `d`, `delta_r` on the grid (`mu > 0`) | ROOT-IN (exactly one sign change of `d`; the root `M` bisected, with `|d| <= delta_r` there printed); ROOT-MANY (more than one: every root printed, the output lines read at each); ROOT-NONE-WITHIN (no sign change, and `|d| <= delta_r` at one or more Ok grid points: the target lies within the band, each such `M` printed); ROOT-NONE-FAR (no sign change, and `|d| > delta_r` at every Ok grid point, including all Err) |
 | E | `1/alpha_em(M_Z)` against `127.951 +- 0.009` | E-MET (HALF-1's `in_bar`, the record's 1 % rule for couplings and masses, `SCAN_EIGHT_PI1_STAKE.md` line 44); E-MISS; E-NOT-READ unless ROOT-IN or ROOT-MANY |
 | W | `sin^2 theta_W(M_Z)` against `0.23122 +- 0.00004` | W-MET (`in_bar`); W-MISS; W-NOT-READ |
 | S | `alpha_s(M_Z)` against `0.1179 +- 0.0009` | S-MET (`in_bar`); S-MISS; S-NOT-READ |
@@ -124,7 +124,7 @@ the output lines at `mu < 0` (the target `-tau`), at `s = 1/2`, at `M_h = 1.3529
 
 - **ROOT-IN** (exactly `1` sign change): the finite boundary at `8 pi` with `B = -M` gives one scale from electroweak breaking
   at the measured `v`; the couplings, the top, the Higgs and the coloured cut are its outputs, each against its bar.
-- **ROOT-NONE-WITHIN** (`0` sign changes, the target inside the band at `>= 1` grid point): the run carries `B` to within its
+- **ROOT-NONE-WITHIN** (`0` sign changes, the target within the band at `>= 1` grid point): the run carries `B` to within its
   own missing orders of what breaking asks; the scale is not fixed at this order, and the order that fixes it (two-loop soft
   terms, the one-loop potential at `Q_B`) is the run owed (88, 136).
 - **ROOT-NONE-FAR** (`0` sign changes, the target outside the band at every grid point): with `B = -M` held to `M*`, breaking

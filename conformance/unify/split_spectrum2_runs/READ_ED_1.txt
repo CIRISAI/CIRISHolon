@@ -1,0 +1,115 @@
+SPLIT-SPECTRUM-2 (stake 51b49c9c): mode ed; plant None
+G-SPLIT1: GREEN ["690.495729", "49.057201005", "1293.9768", "161.1334", "0.121783", "212.99"] (READ.txt ["690.495729", "49.057201005", "1293.9768", "161.1334", "0.121783", "212.99"])
+G-EREPLAY: GREEN Delta 0 root 690.4957290111222; 1/alpha_U 23.8595016840 Ok 69 Err 28 roots []; 1/alpha_U 19.1909566866 Ok 60 Err 37 roots []; (SCALE.txt: 23.8595016840 69/28 []; 19.1909566866 60/37 [])
+G-ROOT: GREEN bracket [690.4957290111222, 690.4957290111223] width 1.1368683772161603e-13, residuals 2.842170943040401e-14, 0e0
+G-BEW: GREEN b_EW / mu 0.967150 (READ.txt 0.967)
+G-BTWIN: GREEN B(Q) - B_0 -532.8543800565 analytic -532.8543800565 rel 3.07e-14
+G-BMU: GREEN b/mu 108.363961928 B 108.363961928 diff 2.04e-15 M
+G-SIGN: GREEN stops 1210.958679954 1384.261305924 against 1210.958679954 1384.261305924, rel 0.00e0
+G-BSTEP: GREEN B(0.02) 108.363961928 B(0.01) 108.363961928 diff 1.68e-13 M
+G-QB: GREEN split root Q_B 1294.713576 extra pass 2.95e-13; M 400: Err (no tau root in the tan beta bracket); M 1000: Q_B 1842.2113 extra 6.31e-13; M 2500: Q_B 4421.0178 extra 5.37e-14; 
+G-H2: GREEN ["109.8255", "124.3610", "123.588378"]
+G-CUT: GREEN E8 3440 of 3851
+gates: ALL GREEN
+
+== line E-D (amendment 1): Delta = -8/pi = -2.5464790894703255, 1/alpha_U 22.58626213924802 ==
+  grid M 200.000000 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 206.819684 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 213.871909 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 221.164603 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 228.705967 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 236.504480 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 244.568909 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 252.908323 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 261.532097 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 270.449929 Err (OutOfRange("a mass squared is negative at the partner scale"))
+  grid M 279.671844 Err (no tau root in the tan beta bracket)
+  grid M 289.208213 Err (no tau root in the tan beta bracket)
+  grid M 299.069756 Err (no tau root in the tan beta bracket)
+  grid M 309.267563 Err (no tau root in the tan beta bracket)
+  grid M 319.813098 Err (no tau root in the tan beta bracket)
+  grid M 330.718220 Err (no tau root in the tan beta bracket)
+  grid M 341.995189 Err (no tau root in the tan beta bracket)
+  grid M 353.656685 Err (no tau root in the tan beta bracket)
+  grid M 365.715820 Err (no tau root in the tan beta bracket)
+  grid M 378.186152 Err (no tau root in the tan beta bracket)
+  grid M 391.081703 Err (no tau root in the tan beta bracket)
+  grid M 404.416971 Err (no tau root in the tan beta bracket)
+  grid M 418.206952 Err (no tau root in the tan beta bracket)
+  grid M 432.467148 Err (no tau root in the tan beta bracket)
+  grid M 447.213595 Err (no tau root in the tan beta bracket)
+  grid M 462.462873 Err (no tau root in the tan beta bracket)
+  grid M 478.232127 Err (no tau root in the tan beta bracket)
+  grid M 494.539087 Err (no tau root in the tan beta bracket)
+  grid M 511.402090 Err (no tau root in the tan beta bracket)
+  grid M 528.840093 Err (no tau root in the tan beta bracket)
+  grid M 546.872706 Ok residual -6.343603052
+  grid M 565.520202 Ok residual -6.387595269
+  grid M 584.803548 Ok residual -6.431558494
+  grid M 604.744425 Ok residual -6.475440342
+  grid M 625.365256 Ok residual -6.519345128
+  grid M 646.689223 Ok residual -6.563225788
+  grid M 668.740305 Ok residual -6.607083647
+  grid M 691.543294 Ok residual -6.650919916
+  grid M 715.123828 Ok residual -6.694735698
+  grid M 739.508422 Ok residual -6.738532004
+  grid M 764.724491 Ok residual -6.782309761
+  grid M 790.800389 Ok residual -6.826069815
+  grid M 817.765434 Ok residual -6.869812947
+  grid M 845.649944 Ok residual -6.913539871
+  grid M 874.485272 Ok residual -6.957251244
+  grid M 904.303839 Ok residual -7.000947672
+  grid M 935.139173 Ok residual -7.044629710
+  grid M 967.025942 Ok residual -7.088297871
+  grid M 1000.000000 Ok residual -7.131952625
+  grid M 1034.098421 Ok residual -7.175594406
+  grid M 1069.359545 Ok residual -7.219223614
+  grid M 1105.823017 Ok residual -7.262840616
+  grid M 1143.529836 Ok residual -7.306445750
+  grid M 1182.522398 Ok residual -7.350039327
+  grid M 1222.844545 Ok residual -7.393621634
+  grid M 1264.541613 Ok residual -7.437192933
+  grid M 1307.660486 Ok residual -7.480753464
+  grid M 1352.249644 Ok residual -7.524303450
+  grid M 1398.359222 Ok residual -7.567843092
+  grid M 1446.041064 Ok residual -7.611372575
+  grid M 1495.348781 Ok residual -7.654892068
+  grid M 1546.337814 Ok residual -7.698401723
+  grid M 1599.065492 Ok residual -7.741901682
+  grid M 1653.591101 Ok residual -7.785392069
+  grid M 1709.975947 Ok residual -7.828873000
+  grid M 1768.283427 Ok residual -7.872344575
+  grid M 1828.579100 Ok residual -7.915806886
+  grid M 1890.930760 Ok residual -7.959260015
+  grid M 1955.408514 Ok residual -8.002704034
+  grid M 2022.084857 Ok residual -8.046139004
+  grid M 2091.034758 Ok residual -8.089564980
+  grid M 2162.335742 Ok residual -8.132982009
+  grid M 2236.067977 Ok residual -8.176390129
+  grid M 2312.314365 Ok residual -8.219789371
+  grid M 2391.160635 Ok residual -8.263179761
+  grid M 2472.695437 Ok residual -8.306561317
+  grid M 2557.010448 Ok residual -8.349934051
+  grid M 2644.200467 Ok residual -8.393297971
+  grid M 2734.363529 Ok residual -8.436653078
+  grid M 2827.601008 Ok residual -8.479999368
+  grid M 2924.017738 Ok residual -8.523336831
+  grid M 3023.722127 Ok residual -8.566665456
+  grid M 3126.826278 Ok residual -8.609985224
+  grid M 3233.446117 Ok residual -8.653296113
+  grid M 3343.701525 Ok residual -8.696598096
+  grid M 3457.716468 Ok residual -8.739891145
+  grid M 3575.619141 Ok residual -8.783175223
+  grid M 3697.542108 Ok residual -8.826450295
+  grid M 3823.622457 Ok residual -8.869716319
+  grid M 3954.001946 Ok residual -8.912973251
+  grid M 4088.827170 Ok residual -8.956221043
+  grid M 4228.249721 Ok residual -8.999459644
+  grid M 4372.426361 Ok residual -9.042689000
+  grid M 4521.519197 Ok residual -9.085909055
+  grid M 4675.695863 Ok residual -9.129119748
+  grid M 4835.129710 Ok residual -9.172321016
+  grid M 5000.000000 Ok residual -9.215512795
+E-D: Ok 67 Err 30 roots []: NO-ROOT; outputs NOT-READ
+beside: HALF-1's common-scale root at the same Delta: no root on [300, 5000]
+DONE

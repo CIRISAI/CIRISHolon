@@ -55,6 +55,14 @@ factor of two. With either matching constant A gives, `alpha_em` sets no scale (
   bilinear's size (87); the two-loop soft terms and the one-loop potential at `Q_B`, which narrow `I` (88, 136); the gauge
   carrier's own loop (136, 130).
 
+## Amendment 1: line E-D at the derived matching constant (`SPLIT2_AMEND1.md`, `1f407392`)
+
+At `Delta = -8/pi` (`1/alpha_U = 22.58626213924802`, CarrierResponse): 67 Ok, 30 Err, the residual `1/alpha_em(M_Z) -
+127.951` between `-6.34` (at `M = 547` GeV) and `-9.22` (at `5000` GeV), never zero: **E-D fires NO-ROOT**, as forecast;
+outputs NOT-READ. Beside: HALF-1's common-scale root, none on `[300, 5000]` GeV. Gates re-run on this build, all green; the
+read made twice, bytes equal (sha256 `f7c549a3...1cb9f8953` both, `READ_ED_*.txt`). With the derived matching the unified
+coupling at the meeting scale is too strong by `1/alpha_em` `6` to `9` units at every partner scale on the grid.
+
 ## Prior art and convergent findings
 
 `PRIOR_ART.md` read for C80 (the finite boundary), C23, C25. Searched with generic terms: radiative breaking with the

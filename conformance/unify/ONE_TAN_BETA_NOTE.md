@@ -142,28 +142,27 @@ relatives are above. The closure of the join with the top at one tan beta, and t
 
 ## Proposed text (for the research lead; root documents untouched)
 
+The root documents carry what is owed. JOIN-PRODUCT-1's lines stay in its results note and in the campaign line.
+
 **STEELMAN.md, row "matter over antimatter"**, the owed clause:
-> owed: the size from the first frame (campaign 117). At the cell `4 sqrt(ln 2) / 3`, with the reader at leading
-> order, the join closes at tan beta `53.04`, top `180.60` GeV; the top's own tan beta is `48.93`, where the reader's
-> product is asked `1.588`. With the join's content in the rate (MSSM and SO(10) at `T*`) the product is `7.82`
-> (JOIN-PRODUCT-1, robust across eight rulings); owed is the rate at the join's `G ~ 6` from its own diagrams
-> (campaign 136, `ONE_TAN_BETA_NOTE.md`)
+> owed: one tan beta for the join and the top, from the reader's rate at the join computed from its own diagrams
+> (campaign 136), and the size from the first frame (campaign 117)
 
 **STEELMAN.md, row "dark energy"**, the clause on the count from the join:
-> The count from the join lands on the measured horizon, `1.026e61` cells, at the cell `4 sqrt(ln 2) / 3` and tan beta
-> `53.04` at leading order, `48.93` when the reader's product is `1.588` (`ONE_TAN_BETA_NOTE.md`)
+> The count from the join lands on the measured horizon, `1.026e61` cells, at the cell `4 sqrt(ln 2) / 3`; one tan beta
+> for it and the top is owed from the reader's rate at the join (campaign 136)
 
 **STEELMAN.md, owed edge "the heavy spectrum"**, the last clause:
-> The join's factor is the three copies' `sqrt 3` (ruled 2026-12-14). With it and the cell, one tan beta for the join
-> and the top asks the reader's product in `[1.17, 2.03]`, `1.588` at the top's tan beta; carried to the join's content
-> at leading order it is `7.82`; owed as campaign 136's rate at the join's `G ~ 6`
+> The join's factor is the three copies' `sqrt 3` (ruled 2026-12-14). Owed: one tan beta for the join and the top, from
+> the reader's rate at the join's own coupling, computed from its own diagrams (campaign 136, `JOIN_RATE2_CALCULATION.md`)
 
 **CAMPAIGNS.md, campaign 136:**
-> ONE-TAN-BETA and JOIN-PRODUCT-1 (`unify/one-tan-beta`; `ONE_TAN_BETA_NOTE.md`, `JOIN_PRODUCT1_RESULTS.md`): at the
-> cell, reader at leading order, the join at tan beta `53.04`, top `180.60` GeV; the top's own `48.93` asks the product
-> `1.588`, one tan beta for `[1.1663, 2.0290]`; the product with the join's content, `7.823`: P-LOW, B-ROBUST. Owed:
-> the rate at the join's `G ~ 6` beyond the fit.
+> ONE-TAN-BETA, JOIN-PRODUCT-1 and JOIN-RATE-2 (`unify/one-tan-beta`; `ONE_TAN_BETA_NOTE.md`,
+> `JOIN_PRODUCT1_RESULTS.md`, `JOIN_RATE2_CALCULATION.md`): the top's own tan beta `48.93` asks the reader's product
+> `1.588`, one tan beta for `[1.1663, 2.0290]`; JOIN-PRODUCT-1 read `7.823` by the leading-order forms carried to `G ~ 6`
+> (P-LOW, B-ROBUST); at the join `m_D / (pi T) = 0.48`, and the rate there is owed from the lattice of the reduced theory,
+> with the complete leading order on the processor as its estimate.
 
 **CAMPAIGNS.md, campaign 130:**
 > The join's factor `sqrt 3` (ruled 2026-12-14) stands in the join's Dirac coupling; with the cell, one tan beta for
-> the join and the top waits on campaign 136's rate at the join (`ONE_TAN_BETA_NOTE.md`, `JOIN_PRODUCT1_RESULTS.md`).
+> the join and the top waits on campaign 136's rate at the join.

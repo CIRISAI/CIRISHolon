@@ -1,0 +1,11 @@
+grace-sched: 101937-fb2b15 queued: holon:c118 hop-read1 nu_fork, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101937-fb2b15 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../nu_dose1_run/nudose1.mjs fork /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../nu_d
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+grace-sched: 101937-fb2b15 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

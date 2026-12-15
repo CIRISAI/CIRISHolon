@@ -1,0 +1,5 @@
+grace-sched: 101949-afb000 queued: holon:c118 hop-read1 reset, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101949-afb000 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs reset /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /home
+G-RESET: max word difference 2.220e-16 against 1.421e-13; plant 8.444e-3
+G-RESET GREEN; plant CONVICTED
+grace-sched: 101949-afb000 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

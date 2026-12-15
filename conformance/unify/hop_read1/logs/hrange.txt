@@ -1,0 +1,5 @@
+grace-sched: 101955-67e45c queued: holon:c118 hop-read1 hrange, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101955-67e45c running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs hrange /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /hom
+G-RANGE: least F over beats 1..171, four members 0.255979; plant (theta_h = pi/20, pre-check) 0.151739
+G-RANGE GREEN; plant CONVICTED
+grace-sched: 101955-67e45c done: rc 0, 6 s, need 0.02 GB (memory.peak 0.02, estimate 2)

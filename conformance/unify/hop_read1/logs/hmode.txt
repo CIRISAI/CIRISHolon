@@ -1,0 +1,5 @@
+grace-sched: 101954-f23631 queued: holon:c118 hop-read1 hmode, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101954-f23631 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs hmode /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /home
+G-MODE: largest eigen residual 1.388e-16 against 1.421e-14; plant 2.041e-1
+G-MODE GREEN; plant CONVICTED
+grace-sched: 101954-f23631 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

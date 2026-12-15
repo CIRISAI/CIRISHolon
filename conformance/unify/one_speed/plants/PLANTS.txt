@@ -1,0 +1,8 @@
+Plants of lean/CIRISHolon/OneSpeed.lean: each file is the whole file with its namespace renamed and one statement made false; checked with lake env lean through grace-sched at --peak 4. Every plant must exit 1.
+P1_beat_plus.lean  done: rc 1  first error: lean:49:2: error: ring failed, ring expressions not equal
+P2_carrier_half.lean  done: rc 1  first error: lean:201:2: error: ring failed, ring expressions not equal
+P3_generator_plus.lean  done: rc 1  first error: lean:111:2: error: ring failed, ring expressions not equal
+P4_intertwine_sign.lean  done: rc 1  first error: lean:63:2: error: ring failed, ring expressions not equal
+P5_bracket_sign.lean  done: rc 1  first error: lean:100:2: error: unsolved goals
+P6_log_weight_zero.lean  done: rc 1  first error: lean:226:36: error: application type mismatch
+P7_weight_double.lean  done: rc 1  first error: lean:260:103: error: unsolved goals

@@ -1,0 +1,18 @@
+MATCHING-SCALE (MATCHING_CARRIER_OBJECT.md, 4ec26f94): the partner scale alpha_em asks with 1/alpha_U = 8 pi + Delta at M_h 1.353e16
+Delta DR-bar, 0 = 0.00000000; 1/alpha_U 25.1327412287: common scale (HALF-1's root) 7.9662127327235203e2 GeV
+Delta DR-bar, 0: split spectrum (SPLIT-1's grid, s = 1/3, mu > 0) Ok 70 Err 27; roots [690.4957290111222]
+  root M 690.495729: tan beta 49.057201 Q 1293.98 M_t 161.1334 | 1/alpha_em 127.951000 sin2 0.231943 alpha_s 0.121783 | gluino 1587.2 stop1 1211.0
+Delta the bare vertex, -8/pi = -2.54647909; 1/alpha_U 22.5862621392: common scale (HALF-1's root) no root on [300, 5000]
+Delta the bare vertex, -8/pi: split spectrum (SPLIT-1's grid, s = 1/3, mu > 0) Ok 67 Err 30; roots []
+Delta 8 pi in MS-bar, SU(5), -5/(12 pi) = -0.13262912; 1/alpha_U 25.0001121095: common scale (HALF-1's root) 6.1757095101827849e2 GeV
+Delta 8 pi in MS-bar, SU(5), -5/(12 pi): split spectrum (SPLIT-1's grid, s = 1/3, mu > 0) Ok 70 Err 27; roots [530.6182909727273]
+  root M 530.618291: tan beta 48.998752 Q 1016.48 M_t 162.0101 | 1/alpha_em 127.951000 sin2 0.232298 alpha_s 0.121163 | gluino 1240.9 stop1 936.0
+Delta 8 pi in MS-bar, SO(10), -8/(12 pi) = -0.21220659; 1/alpha_U 24.9205346379: common scale (HALF-1's root) 5.3016321398291529e2 GeV
+Delta 8 pi in MS-bar, SO(10), -8/(12 pi): split spectrum (SPLIT-1's grid, s = 1/3, mu > 0) Ok 70 Err 27; roots []
+Delta the record's MS-bar lines as DR-bar starts, SU(5), +5/(12 pi) = 0.13262912; 1/alpha_U 25.2653703480: common scale (HALF-1's root) 1.0278789513644156e3 GeV
+Delta the record's MS-bar lines as DR-bar starts, SU(5), +5/(12 pi): split spectrum (SPLIT-1's grid, s = 1/3, mu > 0) Ok 70 Err 27; roots [899.8179811382792]
+  root M 899.817981: tan beta 49.109949 Q 1654.42 M_t 162.8529 | 1/alpha_em 127.951000 sin2 0.231587 alpha_s 0.122415 | gluino 2033.5 stop1 1564.4
+Delta the record's MS-bar lines as DR-bar starts, SO(10), +8/(12 pi) = 0.21220659; 1/alpha_U 25.3449478195: common scale (HALF-1's root) 1.1978828781757370e3 GeV
+Delta the record's MS-bar lines as DR-bar starts, SO(10), +8/(12 pi): split spectrum (SPLIT-1's grid, s = 1/3, mu > 0) Ok 70 Err 27; roots [1055.1937062820261]
+  root M 1055.193706: tan beta 49.139216 Q 1918.08 M_t 163.6491 | 1/alpha_em 127.951000 sin2 0.231374 alpha_s 0.122799 | gluino 2360.9 stop1 1822.9
+DONE

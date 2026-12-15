@@ -36,7 +36,7 @@ Twelve rows are derived. Six are partly, each with its owed edge named (`STEELMA
 | gauge couplings | `8 pi` derived at the cell and carried to the meeting scale; `0.2317` and `0.1179` with `1 / alpha_U` fixed by `alpha_em` and partners at `1` TeV; `0.2320` and `0.1174` at the derived `8 pi` with one common partner scale (HALF-1); the soft terms held, a convergent finding with finite unified theories; a partner at its word's mass at tree level, one loop and on the carrier; the breaking carries R-charge `2` (`wall_symmetry`) | the breaking of `Z_4^R`, its scale and the split spectrum | 87, 88, 136 |
 | other masses, mixing, Higgs | the third family from the tau; the light levels in closed form, one light scale; the mixing zero at a steady read; the stop mixing derived, `X_t / M_SUSY = 1.03` (`PARTNER_SCALE_NOTE.md`); HIGGS-2: `111.6` to `128.5` GeV over the record's 3,851 spectra, 772 within its error | the partner spectrum, on which the Higgs is one number; the turn that sets the families' scale, which is not the hand (`EndToEnd.hand_two_rows`), the second light scale (TURN-ONE-1); the read's change at the join with its three statements | 131, 135, 87, 88, 136 |
 | neutrino mass values | the rule's form derived (`NuPass.lean`) and run (NU-PASS-2, lane L); the read's line across the middle axis (`NuMember.lean`); four finite rows (`NuCount.lean`); the looping's sign does not give the table, the nodes' handedness sums to zero (`NuLoop.lean`); the gap ratio `33.361` frozen | the weak read of the rows off the corners, with the row at `12 - 6 sqrt 3` not a light weak-read state | 118 |
-| matter over antimatter | the mechanism with no CP phase; the loop on the measured horizon at tan beta `51.9`; the fill derived and run | one tan beta for the join and the top, from the reader's rate at the join; the size on the three-flavour walk | 136, 121, 131 |
+| matter over antimatter | the mechanism with no CP phase; the loop on the measured horizon at tan beta `51.9`; the fill derived and run | one tan beta for the join and the top, from the reader's rate at the join; the sign and size on the three-flavour walk | 136, 121, 131 |
 | the early universe | no primordial B-modes, `r = 4.8e-73`; the tilt `0.9688` (`RipplesTilt.window_ns`; the bare `1 - 2 / N` gives `0.9680`); the write in thirds; the size's law and its angle; which write the sky keeps, frame `2.140e4`, after the unified group breaks | what holds the read's strength at the one-price strength from the last move on, where the ripples ask the hand under `1.21e-5`: within `1.96e-4` of it at light's share `3/16`, within `3.74e-4` at its measured floor (`EndToEnd.hand_at_last_move_diff`); HAND-8 reads where that strength is | 117, 44, 133 |
 
 ## Landed tonight
@@ -63,6 +63,8 @@ Twelve rows are derived. Six are partly, each with its owed edge named (`STEELMA
 | HAND-8 | 44 | frozen; light's price against the electron's on the compounded carrier | `unify/lambda-star` |
 | PARTNER-SPEED-1 | 44, 87 | the stake drafted with its review; light's price against the electron's with the partner lines | `unify/partner-scale` |
 | MIXING-B-1 | 135 | the stake held at its review, with the review and the response | `unify/mixing-b1` |
+| the bound sixteen | 146 | opened 2026-12-15, stake owed | |
+| thirds never alone, as dynamics | 147 | opened 2026-12-15, stake owed | |
 | the cube walk | | the walk as walks on a cube and an octahedron, the theorems behind the loops page | `lean/cube-walk` |
 
 ## Carried from 2026-12-13

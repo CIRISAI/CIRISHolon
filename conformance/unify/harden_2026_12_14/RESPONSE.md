@@ -97,3 +97,13 @@ Two pieces of work follow, and two campaigns are proposed:
 3. The words of four rows, with the evidence above: dark matter, dark energy, top and bottom, one top speed.
 4. The two campaigns.
 5. Step 11's sentence on the two widths (S12); "setting" in step 10's heading (S14).
+
+**The research lead's word, 2026-12-15 ("Yes on your recommendations"), as applied on `land/paid-debts-3`:**
+
+1. Step 5's regime and "the sign and size" owed (B1, M13): applied on the research lead's word, 2026-12-15, in all six places of `PROPOSED_TEXT.md` block 1.
+2. The ledger's count (M4): applied on the research lead's word, 2026-12-15, from `END_TO_END.md` after the hardening (7 measured, 3 owed; `rhoQ` replaces `m1` among the measured).
+3. The neutrino cell's owed clause (M11): applied on the research lead's word, 2026-12-15.
+4. The sum `61.37` meV with its two conditions (M12): applied on the research lead's word, 2026-12-15, in both places.
+5. Step 11's two widths (S12): applied on the research lead's word, 2026-12-15.
+6. The four rows' words, the score line and step 10's heading: unchanged (block 6 not applied).
+7. The two campaigns: applied on the research lead's word, 2026-12-15, as campaigns 146 and 147, opened, stake owed.

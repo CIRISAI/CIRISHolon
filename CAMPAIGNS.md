@@ -907,6 +907,12 @@ The sources are opened in
 - **145. The sixteen's interactions.** Deliverable, a run owed, staked before it is run: why the complete sixteen, with
   coloured and charged words, neither annihilates nor scatters, and its abundance through BBN and the CMB; with campaign
   136's one sixteen for each baryon. Opened 2026-12-14 on the research lead's ruling (tower review, item M8).
+- **146. The bound sixteen.** What keeps a complete sixteen from annihilating, what the strong force reads of it, and how
+  many are made for each baryon. Deliverable: each as a staked read or a derivation on the record, beside campaign 145.
+  Opened 2026-12-15, stake owed (hardening review of 2026-12-14, Part C; the research lead's word, 2026-12-15).
+- **147. Thirds never alone, as dynamics.** The cost of pulling one third from its group, as a read on the walk.
+  Deliverable: the cost against the group's separation, staked before it is read. Opened 2026-12-15, stake owed
+  (hardening review of 2026-12-14, Part C; the research lead's word, 2026-12-15).
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before

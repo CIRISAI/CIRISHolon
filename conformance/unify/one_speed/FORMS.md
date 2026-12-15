@@ -53,3 +53,12 @@ same velocity matrix, `PartnerTrace.partner_degenerate` at every mode and streng
 (`HAND6_STAKE.md` section 5, `w = -10.0388`) light's total price goes as `(3/2) w / (24 pi^2) ln(1 / (lambda -
 lambda_c))`, coefficient `-0.0635714`, while the electron's total price (photon and photino both in band `F`) is
 continuous on `(0, pi/3]`. No host: a consequence of F3 and the record's weights.
+
+## F5. The two pointwise identities at the origin's cone (added after the lead's message of 2026-12-15, before any number of them)
+
+- Light's side (the second review of PARTNER-SPEED-1, `partner_speed1_prefreeze/REVIEW2.md`): with F3's four forms,
+  `Phi_E^sel(u) - Phi_B^sel(u) = -(Phi_E(u) - Phi_B(u))` at every `u`. Check: the largest residual over `10^5` points
+  `u` from the LCG in the ball `|u| < 4` and on the shell `|u| = 50`.
+- The electron's side: the photino-selectron loop's local form (`PARTNER_YUKAWA_FORMS.md`) equals the gauge loop's
+  (RESIDUE2 1a) with the two lines exchanged, `|l| <-> |l - p|`, exactly at the placement factor `27`. An identity of
+  closed forms; Lean only.

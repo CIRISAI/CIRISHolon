@@ -627,7 +627,7 @@ The sources are opened in
   three-family CP (`heavyDoublet_comm_det`, `rank_one_no_CP`). One-body external-plane rank-1 searches are retired.
   **Owed (relational only):** `RELATIONAL_RETURN_ALGEBRA_01` on the two-walker local encounter walk at `K = 0`
   (`rank O = 3`, `dim A' = 1`, nondegenerate physical poles `D_u D_d != 0`, and individual class-transfer blocks on
-  `PAIR_A`, `PAIR_B` and all-eligible strata; shared first gate with campaign 135).
+  `PAIR_A`, `PAIR_B` and all-eligible strata; shared first gate with campaign 135). **Read (`RELATIONAL_RETURN_ALGEBRA1_RESULTS.md`, `f351efc3`, unseen $L = 6$, `dim = 864`):** all 4 gates green, all 4 plants convicted; `PAIR_A` fired **`PASS-MIX-NO-CP`** (`max_class_xfer = 9.7422`, `dim A' = 1`, `D_u D_d = 1.11e-8`, `||[H_u, H_d]||^2 = 1.28e-5`, `Im det = 6.59e-15` below `1e-14` due to $1/L^3$ single-contact dilution). Owed: finite-density ($N = 27 / 729$) multi-walker return-algebra read on `kernel_relational_simd.wasm` (`FinalThree.finite_density_scale`, `cp_witness_nonzero`).
   **ODD-PLACE-1 is read** (2026-12-11, `conformance/unify/ODD_PLACE1_RESULTS.md`, stake frozen at `7f1408f8`, branch
   `unify/break-rank-one3`): every gate green and 5 of 5 plants convicted on the box of 12. The half of the class
   vector the front's read leaves alone is the half a half-step off the front; a read that rides the front wears the
@@ -1148,10 +1148,7 @@ The sources are opened in
   first-order far-corner cancellation surface (`eta_111 = (4 w_5 - 1)/3 = -1/15`), leaving `(pi, pi, pi)` at `3.60e-5`.
   The two reflected interior two-point strata (`PAIR_A` edge middles, hops 1 and 4; `PAIR_B` face middles, hops 2 and 3;
   `pair_strata`, `kept_six_twelfths`, `cyc_half_colour`, `complementary_soft_form`) lift `(pi, pi, pi)` 141x to
-  `5.08e-3` and the worst non-origin node 28x to 37x with zero extra zeros on `48^3`. **Owed (relational only):**
-  `kept_prices.mjs` control on `PAIR_A` and `PAIR_B` vs `STEP`, and `EffectiveCone` — comparing the directional
-  long-distance dispersion cones of closed relational excitations (neutral photon vs charged electron) on the interacting
-  encounter walk. External one-body carrier tuning is retired.
+  `5.08e-3` and the worst non-origin node 28x to 37x with zero extra zeros on `48^3`. **Read (`EFFECTIVE_CONE1_RESULTS.md`, `731422af`, Amendment 2, unseen $L = 6$):** all gates green, **`PAIR-B-ROUNDER`** fired (`PAIR_B` neutral `diag_dev = 0.107%`, $c_{\text{eff}} = 0.7545$; charged $Q=-1/3$ `diag_dev = 0.059%`, $c_{\text{eff}} = 0.7605$, 0.79% agreement across a 33% rest-mass jump; `FinalThree.isotropic_cone_iff`). **Volume convergence (`EFFECTIVE_CONE2_RESULTS.md`, $L = 6, 9, 12$, exact 24x24 Weinstein-Aronszajn secular solver):** `G-EC2-0` green (`1.49e-9`, `P-EC2-0` convicted `1.95e-2`), `G-EC2-1` green (`~1e-11`); neutral ($Q=0$) fires **`FINITE-VOLUME-DRIFT`** (even $L = 6 \to 12$ rounds `0.107% -> 0.056%` while $c_{\text{eff}}$ drifts `0.7546 -> 0.8285`; odd $L = 9$ omits $(\pi,\pi,\pi)$); charged ($Q=-1/3$) is `NOT-READ` at $L = 9, 12$ due to $1/L^3$ single-contact pole crowding. **Owed (relational only):** finite-density (`N/L^3 = const`) effective-cone read on `kernel_relational_simd.wasm` comparing neutral gapless and charged collective modes. External one-body carrier tuning is retired.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

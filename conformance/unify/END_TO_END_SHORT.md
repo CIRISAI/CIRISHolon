@@ -71,8 +71,10 @@ as a count of frames, and the first frame's fill.**
 - One top speed: on the read once a frame light's speed rises toward long scale, `W(1) = -32/9`, and one speed is not a
   fixed point (`KeptLeak.kept_W_one`, `kept_fixed`, `kept_repels`); owed is the sign of the two prices' difference at full
   strength on the banked carrier (HAND-9, 44).
-- The mixing: the identity on a kept reader and on a reader that walks (`KeptMixing.kept_no_difference`,
-  `ReaderWalks.difference_commutes_turn`); owed is the six-spin form's next order in the turn (135).
+- The mixing: the identity at every order on a kept reader and on a reader that walks (`KeptMixing.kept_no_difference`,
+  `ReaderWalks.difference_commutes_turn`, `NextOrderMixing.joint_one_step`); the read's strength changing from beat to beat
+  separates the two words at first order in the families' turn, `V - 1 = eps dc K`, `dc / c = 9.2e-5` a beat
+  (`NextOrderMixing.ratio_change`); owed is the families' turn `eps` (131, 135).
 - The neutrino rule's rows on the beat, where the carried speeds give gap ratios `2.26` to `8.70`
   (`kept_read1/BEAT_ROWS.md`), and the take with the reader turned at every hop (118).
 - The act's chance at one loop: at the derived matching constant `-8/pi` (`1/alpha_U = 22.586`) the run finds no partner

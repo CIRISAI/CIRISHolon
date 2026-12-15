@@ -1,6 +1,7 @@
 # TURN-ONE-2: the six copies' ratios at the hand's size, each line reading one level's rate from a start on the form's own vector
 
-**DRAFT 2026-12-15.** Campaign 131, with 44 and 135 beside it. The stake is on branch `unify/turn-one2`, made from
+**DRAFT 2026-12-15, revised after one adversarial review (`turn_one2_prefreeze/REVIEW.md`, every finding answered in
+`turn_one2_prefreeze/REVIEW_RESPONSE.md` and applied in this one pass); the draft as reviewed is `3a3c3707`.** Campaign 131, with 44 and 135 beside it. The stake is on branch `unify/turn-one2`, made from
 `origin/main` at `d230efc8`. No code for this stake exists, and nothing has been built or run for it. Records will be
 `conformance/unify/turn_one2_runs/`.
 
@@ -65,9 +66,14 @@ witness: `CIRISHolon.ForcedThree.kick_proportional_is_turn`
   two levels are closed (`CarrierSpectrum.W_levels`). A level is a root `z_k` of `det(z - H(z)) = 0`. Its right vector
   `x_k` solves `H(z_k) x_k = z_k x_k`, a vector on the six copies.
 - **The derived statement this stake tests.** In the form, a start `s = sum_J x_kJ |J, u_J>` on level `k`'s right vector
-  carries amplitude `z_k^t` and nothing on the other five levels. Its fidelity is `|z_k|^(2t)`: one rate,
-  `g_k = -2 ln |z_k|`. The parts outside the form are the regular part's other momenta, which the start excites only
-  through the read. They decay off the window. `LightFamilies.compressed_eigvec` writes the same vector in closed form
+  carries no-click amplitude `z_k^t` and nothing on the other five levels. Its no-click fidelity is `|z_k|^(2t)`: one
+  rate, `g_k = -2 ln |z_k|`. The kernel's series also carries the read's click branch. A click leaves weight on `b`,
+  which holds part of every level, so the click returns weight to `s_k` in proportion to the level's weight on `b`,
+  `w_b`. The form's vector differs from the full eigenvector by a leak onto the regular part's other momenta, of order
+  `c / sqrt(2L)`, which dephases. The review's model, off the staked point, gives the size: `G_k / g_k` from `0.9993`
+  to `1.0000` on the light levels (`w_b` near 0); `0.973` to `0.993` at `w_b` near `1/6`; `0.959` to `0.976` at `w_b`
+  near `1/3` (boxes 15 and 21); independent of `t` at fixed `t T`, shrinking as `1 / L`. So the statement read here is
+  that each eigen-start is one rate and its rate is the form's within the one-rate width, the click's return included. `LightFamilies.compressed_eigvec` writes the same vector in closed form
   on the light block. Hypotheses constructed: `z_k` simple; `Gamma != 0`; the form's regular part and poles, mode by mode.
 - **What no theorem fixes, and this stake reads:** the kernel's rate of each eigen-start against the form's level, and
   the three ratios of the six levels at the hand's size.
@@ -111,11 +117,14 @@ New here:
   requests a mode. The start is normalised.
 - **The kernel's level rate `G_k`.** Minus the least-squares slope of `ln F` over beats 512 to 4,096 for start `s_k`, the
   one-rate test applied to it.
-- **A start's level.** Start `k` carries level `k`'s rank (by the form's rate), its label and its weight on `b`. The heavy
-  start is the one whose level has the largest weight on `b`.
+- **A start's level.** Start `k` carries level `k`'s rank (by the form's rate), its label and its weight on `b`, `w_b`.
+  At the turn the weight on `b` lies on four levels, near `1/6, 1/6, 1/3, 1/3`, and the top two (`g_5`, `g_6`) carry
+  nearly equal `w_b`. So no single heavy start is picked: `H` reads the top pair.
 - **The ratios on the kernel, at a mode.**
   - `P_K = G_(p2o) / G_(p1o)`, the starts whose levels are labelled pair 2 odd and pair 1 odd.
-  - `H_K = G_(rank 5) / G_(heavy)`.
+  - `H_K = G_(rank 5) / G_(rank 6)`, the top pair's splitting, the two levels that carry the heavy copy. For H, the
+    crossed rule's heavy clause reads: a mode is crossed when a level of rank 1 to 4 carries more `w_b` than both `g_5` and
+    `g_6` at one of the three scales (TURN-ONE-1's clause, "the heavy level is not `g_6`", taken on the pair).
   - `N_K = G_(rank 1) / G_(rank 2)`.
 
   A mode enters a ratio when both of its starts are one rate and the mode is not crossed (TURN-ONE-1's rule, read on the
@@ -125,7 +134,8 @@ New here:
 
 ## 3. Instrument and kernel tier
 
-- **Kernel tier: no change.** Lane R's certified kernel `kernel.wasm` `6e83934a..0481` and runner `mr1_run.mjs`
+- **Kernel tier: no change.** (Lane R is CPU only. The same read on a GPU-native tier is owed as that tier's own
+  certification, as for TURN-ONE-1.) Lane R's certified kernel `kernel.wasm` `6e83934a..0481` and runner `mr1_run.mjs`
   `ce93adce..a5be`, bound by digest. Request `B` already takes any start vector `psi` (`2n` words), any vectors `v_i` and
   a group `g` whose fidelities it sums every beat (`mr1_run.mjs`, kind `B`). A start on the form's vector is a request it
   answers as written. The box limit `L <= 32` holds on 15, 21, 27. No tier and no fork are needed. CPU only, no device
@@ -156,6 +166,7 @@ New here:
 
 ## 4. Gates (a red gate means no line is read)
 
+- **G-COUNT.** The rule gives 72, 108, 108 mirror modes on 15, 21, 27. EXACT.
 - **G-REPLAY.** The extended `br3ref`, with no `xvec`, writes TURN-ONE-1's standing-read requests `S/SO.req` and
   `S/SF.req` on the box of 21 with the same digests as TURN-ONE-1's data root. EXACT.
 - **G-FORM-PIN.** The extended form with no `vec` reproduces `six_spin/sixspin.txt` (`340bcadb..0bd0e`) and
@@ -163,12 +174,19 @@ New here:
   columns (rates, convergence, weights) equal the rows without it, byte for byte, at the 12 kernel cells. EXACT.
 - **G-ZERO, G-HEAVY.** As TURN-ONE-1, on 15, 21, 27.
 - **G-TURN.** Every request's 15 sizes equal the turn vector's, as TURN-ONE-1. 0 requests differ. EXACT.
-- **G-RAY.** At every mode of the 12 kernel cells, `max_J (1 - |<u_br,J | u_J>|) <= 64 x 2^-52 = 1.42e-14`. Both
-  spinors are unit vectors of one beat's axis. Each is built from the beat's quaternion in under 32 rounded operations,
-  and each operation's error is at most `2^-52` of a unit vector, twice over.
+- **G-RAY.** At every mode of the 12 kernel cells, `max_J (1 - |<u_br,J | u_J>|) <= b_R = 256 x 2^-52 / min_J |v_J|`, with
+  `|v_J|` the norm of copy `J`'s beat axis before normalising, printed per box. Both spinors are built from one beat
+  quaternion: 15 rotations, about 30 sine and cosine calls each within 1 ulp, in different orders in Rust and V8, so the
+  axis carries at most `64` ulp in each code. Normalising divides by `|v|` (off the cone, `min |v|` is `0.257` or more
+  on these boxes), and the overlap's modulus adds the two codes' errors, twice. A fault in the convention gives an
+  error near 1.
 - **G-EMBED.** At every mode and level, br3ref's start in the copy basis is projected back with the form's spinors,
-  `y_J = <J, u_J | s_k>`. It equals the normalised `x_kJ` within `64 x 2^-52`, componentwise. This holds the vector to
+  `y_J = <J, u_J | s_k>`. It equals the normalised `x_kJ` within `2 b_R + 16 x 2^-52`, componentwise. This holds the vector to
   the form's, the phase included.
+- **G-VEC.** At every mode and level of the 12 kernel cells, `||(H(z_k) - z_k) x_k|| / ||x_k|| <= 2 b_P`, with
+  `b_P = 16 L x 2^-52 + 2 x 216 x 2^-52 x 10^-3 x 30` (TURN-ONE-1's G-PLACE bar: the rounding of a level from the block's
+  `2L`-term sum, and the root search's bar at a root of magnitude `30`). A vector is an eigenvector to the rounding its
+  level carries. The gap between each level and its nearest is printed beside.
 - **G-BITS.** On each box, 96 T-ONE and 96 T-FRAME eigen-start requests at `lambda = 1` (6 starts on the first 16 mirror
   modes), answered by the referee in kernel mode, equal lane R's bit for bit: 192 of 192.
 - **G-ONE-P.** At each of the 12 kernel cells, each of the six eigen-starts is one rate at more than half of the box's
@@ -177,11 +195,15 @@ New here:
   of `G_k / g_k` lies in `[0.875, 1.125]`. A start is matched to its own level, not to a sorted rank. The band is the
   one-rate condition's width (TURN-SPREAD-1's ruling 3).
 - **G-CONV.** Every form level at the 36 form cells has converged under TURN-SPREAD-1's amendment 1.
+- **G-PLACE.** TURN-ONE-1's G-PLACE, on the box of 21 at `sigma = 1`, `lambda = 1`, the standing read: the form's six rates
+  at place `p = 1, 2` against place 0 at the image mode, within `b_P`, for T-ONE and T-FRAME.
+- **G-SECOND.** The lane tables of the 12 kernel cells, made a second time in order, equal the first on their canonical
+  digests (rows sorted bytewise): 4 of 4 a box, 12 in all. EXACT.
 
 ## 5. Plants
 
 Each plant is nonzero in the sector it acts on. A plant fails when its gate or line stays as it was with the fault
-planted. None of the 13 is left so.
+planted. None of them is left so. Line plants are read with the gates taken as green.
 
 | plant | the fault | gate or line | the sector | it fails when |
 |---|---|---|---|---|
@@ -190,16 +212,22 @@ planted. None of the 13 is left so.
 | P-ZERO, P-HEAVY | as TURN-ONE-1 | G-ZERO, G-HEAVY | as TURN-ONE-1 | as TURN-ONE-1 |
 | P-TURN | T-FRAME's factor at all 15 positions | G-TURN | the carrier | 1 request or more passes |
 | P-RAY | the form's spinor of copy `J + 1` taken for copy `J` | G-RAY | the copy spinors | G-RAY passes at 1 mode or more, box 21 |
-| P-EMBED | the overlap phase `<u_br,J | u_J>` dropped (its modulus kept) | G-EMBED | the vector's phases | G-EMBED passes at more than half of the modes, box 21 |
+| P-COUNT | the cone exclusion dropped | G-COUNT | the mode set | box 27 gives 108 (it must give 144) |
+| P-EMBED | `conj(x_k)` embedded in place of `x_k` | G-EMBED | the vector's phases | G-EMBED passes at more than half of the modes, box 21 |
+| P-VEC | level `k + 1`'s vector taken for level `k` (level 1's for level 6) | G-VEC | the eigenvector | G-VEC passes at more than half of the modes, box 21 |
+| P-PLACE | T-ONE at place 1 with the turn left on direction 0 | G-PLACE | the read's first direction | passes at more than half of the modes |
+| P-SECOND | one hex digit of one row of one second table changed before the digest | G-SECOND | the comparison | the digests still equal |
 | P-BITS | the turn moved by `1e-9` | G-BITS | the turn's bits | 1 series of 192 or more equal, on any box |
 | P-ONE | each start's series replaced by `exp(-G t^2 / 2048)`, `G` its own rate (half-window slopes unequal by more than `0.125`) | G-ONE-P | the start's rate | G-ONE-P passes for one start at 1 cell or more |
 | P-START | the starts built from TURN-ONE-1's own vectors (`own=1`) in place of the eigen-starts, box 21, T-ONE, `lambda = 1` | G-ONE-P | the start | G-ONE-P passes at that cell |
-| P-FORM | a plus for the minus in `cluster_form` at one kernel cell | G-FORM-P | the form's pole term | G-FORM-P passes at every cell |
+| P-FORM | a plus for the minus in `cluster_form` at one kernel cell, acting only on the `g_k` G-FORM-P compares against; the starts are the unplanted form's | G-FORM-P | the form's pole term | G-FORM-P passes at every cell |
 | P-BOX | box 27's value set to (the mean of the other two) times `phi^3` on every line, the crossed counts held at the unplanted | every line not CROSSED | the box | a line fires other than BOX |
 | P-HIT | H lines set to `m_s/m_b`, N lines to `m_d/m_s`, with their three box values; read from HIT down | every `H` and `N` line | the sector bands | down, reading A, is not among the sectors named |
 | P-CROSS | at `sigma = 2` the labels of levels ranked 1 and 2, 3 and 4, 5 and 6 swapped at every mode | every line | the labels | a line fires other than CROSSED |
 
-P-START is TURN-ONE-1's start at one cell. It convicts G-ONE-P when the gate tells a mixed start from an eigen-start.
+P-START is TURN-ONE-1's start at one cell. It convicts G-ONE-P when the gate tells a mixed start from an eigen-start. On
+the record (TURN-ONE-1's `S/SO.tab`, box 21, read for this revision with the one-rate test), TURN-ONE-1's starts `b`, the
+third and the fifth light vector were one rate at 0 of 108 modes, and the first, second and fourth at 108 of 108.
 
 ## 6. The lines (exactly one branch fires on each)
 
@@ -210,8 +238,9 @@ Twelve lines: `P`, `H`, `N` on T-ONE and T-FRAME at `lambda = 1` and `lambda* = 
 
 | branch | fires when | what it states |
 |---|---|---|
-| **NOT-READ** | a gate red; or a level at a line cell not finite or at or under `4L x 2^-52`; or at some box the modes that enter are not more than half of the box's modes less its crossed modes | the line takes no read; the gate, box or count is printed |
+| **NOT-READ** | a gate red; or a level at a line cell not finite or at or under `4L x 2^-52` | the line takes no read; the gate or cell is printed |
 | **CROSSED** | the line's crossed modes exceed half of some box's modes | the levels the ratio names change identity as the turn halves or doubles; the boxes and counts are printed |
+| **FEW** | at some box the modes that enter are not more than half of the box's modes less its crossed modes | the kernel's starts are one rate at too few of the modes the ratio reads; the box and counts are printed |
 | **BOX** | the ratio is not free of the box | the ratio depends on the box at the hand's size; the box's scale is owed (MOVING-READ-1's T5) |
 | **HIT** | the line's value lies within a factor `phi` of a measured ratio, reading A or B | the ratio stands on that sector's measured value; every sector and reading met is named |
 | **ONE-SCALE** | the value is at or over `0.5` | the two levels are one scale |
@@ -222,7 +251,7 @@ Twelve lines: `P`, `H`, `N` on T-ONE and T-FRAME at `lambda = 1` and `lambda* = 
 
 | branch | fires when | what it states |
 |---|---|---|
-| **NOT-READ**, **CROSSED**, **BOX** | as for H and N | as for H and N |
+| **NOT-READ**, **CROSSED**, **FEW**, **BOX** | as for H and N | as for H and N |
 | **FOUR** | the value lies within a factor `phi` of `4` | the second pair is worn at 4 times the first at the hand's size |
 | **P-OFF** | none of the above | the value and its factor from `4` are printed |
 
@@ -241,12 +270,19 @@ A value falls in exactly one row: the rows are taken in order and the last row t
 
 The counts tried: 12 lines (8 of H and N against 8 targets in 2 readings, 4 of P against 1).
 
+**What the run decides.** The form's values are seen above. With G-ONE-P and G-FORM-P green, each `G_k` lies within the
+one-rate width of `g_k`. Then `N_K` lies near `[0.199, 0.329]` around the form's `0.2559`, inside the neutrino HIT window
+`[0.1946, 0.3216]`, and `P_K` lies inside FOUR's window `[3.11, 5.14]`. So the run decides whether the kernel holds the
+form level by level at the hand's size: G-ONE-P, G-FORM-P, G-VEC, FEW and BOX. A HIT read here puts on the kernel a value
+the form gave before the stake. The HIT and ORDER windows together cover up to about 60 % of `(1e-6, 0.5)`, printed
+beside. `H` reads the top pair's splitting, so its ONE-SCALE is the pair's structure.
+
 **Forecast,** from the form's values seen above, the kernel holding the form:
 - N-ONE at both `lambda`: HIT, neutrinos, reading A;
 - P-ONE: FOUR;
 - H-ONE: ONE-SCALE;
 - all six T-FRAME lines: CROSSED;
-- every gate green.
+- every gate green, with `G_k / g_k` below 1 on the levels that carry `b` by the click's return.
 
 It counts zero.
 

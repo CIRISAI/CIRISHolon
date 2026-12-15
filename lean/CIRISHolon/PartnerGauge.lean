@@ -1,7 +1,8 @@
 /-
 CIRISHolon.PartnerGauge: the selectrons' gauging on the four-band carrier (PARTNER-SPEED-1, item 4).
 
-The selectron doublet's frame in a static field `A` is `K[A] = (1/2)(tr_spin W[A] + tr_spin W[A]†)`, `W[A]` the word's
+(The spatial links only: a static scalar potential cannot enter through `K[A]`, see `PARTNER_SPEED1_DERIVATIONS.md`
+item 4; it enters as time links in LORENTZ2 T1''s pencil.) The selectron doublet's frame in a static field `A` is `K[A] = (1/2)(tr_spin W[A] + tr_spin W[A]†)`, `W[A]` the word's
 gauged carrier (HAND-5's `W = E D E` with its link vertices), an operator on momentum and the mirror index. Its vacuum
 energy is `E_S[A] = Σ_k tr_mirror arccos(K[A]/2)` (per frame), the word's `E_F[A] = -Σ` of its filled phases.
 

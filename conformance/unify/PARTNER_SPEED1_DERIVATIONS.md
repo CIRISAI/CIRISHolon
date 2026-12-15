@@ -35,7 +35,16 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
    `K_1(k±q ← k) = (1/2)(tr_spin OUT_± + (tr_spin BACK_±)†)`, with `V2`, `OUT`, `BACK` HAND-5's section 3.5 on HAND-8's
    F3 mass. Owed: the numbers host, a port of the HAND-5/HAND-8 light point's vertex matrices (`holon_kernel_ref::hand5`
    with HAND-8's F3 functions) carrying the three gates pointwise (the cancellation at `A = 0`, a pure-gauge link, light
-   massless at `q -> 0`) with their plants. Earlier wording of this item, kept for the record: At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
+   massless at `q -> 0`) with their plants.
+   **The statement that does not close (2026-12-14).** `K[A]` carries the spatial links and not the scalar potential:
+   a uniform potential `V` puts `e^{-iV}` on the word's frame, so `K = 2 cos Phi cos V` and the selectron's phase is
+   `arccos(cos Phi cos V)`, which moves only at second order (`1.00003210` at `Phi = 1`, `V = 0.01`), where a charge in a
+   potential moves to `Phi + V` and `Phi - V` (`1.01`, `0.99`; `partner_scale/TIME_COMPONENT.txt`). The selectron's
+   scalar potential must enter as time links in LORENTZ2 T1''s pencil `L(zeta) = Phi_V zeta + Phi_V* / zeta - K`, whose
+   zeros are `V +- omega`, with the vacuum energy taken over the positive-Krein-norm modes. Owed before item 4 closes:
+   the second-order static energy of that pencil (a quadratic-eigenvalue perturbation with the Krein norm) on the
+   carrier, in the normalisation `vacuum_cancels` fixes, and its gate against the word's scalar response at `q -> 0`
+   (G-W9's uniform-potential charge). Earlier wording of this item, kept for the record: At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
    (tr_spin W[A] + h.c.)` is not proportional to `1` on the mirror index; the time component enters LORENTZ2 T1''s
    pencil with the Krein norm and the charge `e^{-3 i phi}` a beat. To write: `K[A]` to second order in `A`, the
    seagull, the Ward identity (a G-W3-type gate) and light massless with the seagull in (a G-Z5-type gate).

@@ -21,7 +21,10 @@ hand is steady: at `X_0` the place moves every `24` frames, and at the hand lane
 (`wt-normalgap/conformance/omega/HAND_EPOCH_NOTE.md`, `hand_steady`) every `128` frames, from the cell to the meeting
 scale and on below it with the running coupling; that hand is `334` times the asked `1.198e-5`. Of the two epochs the
 record names beside the size, the meeting scale gives `2.15` times the measured size and RANK-JOIN-1's join `0.145`
-times, and neither is on the record a frame at which the place stops (section "The record's epochs"). The one object
+times, and neither is on the record a frame at which the place stops (section "The record's epochs"). The write whole at
+the heavy state's temperature gives `2.064e-9` (`-1.2` sigma) at the measured width's `T* = 6.43e15` GeV, and `4.034e-8`,
+`19.2` times, at the derived cell's `T* = 1.3513e16` GeV, and no theorem puts it there (section "The heavy state's
+temperature"). The one object
 owed is the frame at which the hand falls below `1.198e-5` (campaigns 44, 133, with 117).
 
 misfits: M-SCREEN-SCOPE-UNSTATED (the prior-art screen is `PRIOR_ART.md` read for the rows named below).
@@ -73,6 +76,73 @@ second.
   `3.05e-10`, `0.145` times the measured: the stop at the join does not meet the size either.
 
 The size asks a stop between the two, at `1.118e16` GeV. Neither epoch the record names is that frame.
+
+## The heavy state's temperature `T*`, read
+
+**What `T*` is in each record.** In every record that states it, `T*` is one number with three names: the heavy state's
+mass `M = T*`, the temperature of the origin of matter, and the join's epoch, `T* = M_Pl / sqrt(1.66 sqrt(g*) n')` with
+`n'` the Planck times per Hubble time where the heavy state's rate meets the expansion.
+
+| record | `T*` | regime |
+|---|---|---|
+| `CELL_WIDTH1_RESULTS.md` lines 10, 45 (table) | `6.4268e15` GeV | measured width `a = 3.53`, tan beta 50, the loop open (lane W's fixed point) |
+| same table | `1.8767e16` at `a = 1`, `1.0210e16` at `a = 2` | the same, other widths |
+| `FIRST_HEAT1_STAKE.md` 13, 254; `ERRATA_2026-12-07.md` row 5 | `M = 6.43e15` to `1.88e16` GeV | the two rows above |
+| `FIRST_HEAT3_CELL_RESULTS.md` (as `ripples_size1_prefreeze/REVIEW.md` B1 quotes it) | `M = 1.7078e16` GeV | lane W at the cell, `n' = 20356.383`, the loop open |
+| `THIRD_JOIN1_RESULTS.md` (wt-tj4) | `1.60671e16` at `a = 1.08333`, `1.38755e16` at `1.23667`; `1.564e16` at `1.110` by the line in `ln a` | the loop closed on `K`, the horizon free (`1.41` and `1.05` of the measured) |
+| `TABLE_ROWS2_RESULTS.md` line 22; `join_rate1_runs/READ_C.txt` line 11; `JOIN_PRODUCT1_STAKE.md` R-T | **`1.3513e16` GeV**, the same at every cell from `0.9559` to `1.26919` (`1.35135e16` to `1.35149e16`) | the loop closed on the measured horizon: the join's closing point |
+
+At the derived cell the join's closing point is **`T* = 1.3513e16` GeV** (R-T: `n' = 3.251362e4`). It is fixed by the
+measured horizon, so it does not move with tan beta: the join lane's `53.04` and the top's `48.93` both sit on the closed
+loop, and `ONE_TAN_BETA` (`one_tan_beta/RUN.txt`) prints `M_U`, not `T*`. The engine command that prints `T*` at each tan
+beta is the THIRD-JOIN-1 loop host (`third_join1.mjs`, its R-T line) at `y_H = 1 / sqrt 3`, `m_c = 1.17630`; with the
+horizon closed it returns the R-T value, so no run is owed for this note. `6.43e15` is the open loop at the measured width,
+a regime the derived cell replaces.
+
+**The size with the write whole at `T = T*`.** Whole frame `n = (1.6353e18 GeV / T)^2`, radius `2 n` cells, `A = 133.975 / S`;
+the measured `2.099e-9`, error `0.014` in `ln` (`2.9e-11`).
+
+| `T*` | `S` (nats) | `A` | ratio | sigma |
+|---|---|---|---|---|
+| `6.4268e15` (measured width, open loop) | `6.491e10` | `2.064e-9` | `0.983` | `-1.2` |
+| **`1.3513e16` (the derived cell, the join's closing point)** | `3.321e9` | **`4.034e-8`** | **`19.2`** | `+211` |
+| `1.564e16` (THIRD-JOIN-1 at `1.110`, horizon free) | `1.851e9` | `7.24e-8` | `34.5` | `+253` |
+| `1.7078e16` (lane W at the cell) | `1.302e9` | `1.029e-7` | `49.0` | `+278` |
+| `5.3e15` (window low) | `1.404e11` | `9.55e-10` | `0.455` | `-56` |
+| `1.0e16` (window high) | `1.107e10` | `1.210e-8` | `5.76` | `+125` |
+| `6.903e15` (RANK-JOIN-1's bound, read as the whole frame) | `4.877e10` | `2.747e-9` | `1.309` | `+19` |
+
+The lead's arithmetic checks: `6.49e10` nats and `2.064e-9`, `1.2` sigma under. That `T*` is the measured width's. At the
+derived cell the join's `T*` gives `19.2` times the measured size. The size asks the write whole at `6.454e15` GeV, that
+is `T* / 2.094` at the closing point, the change at `T* / 1.209`.
+
+**What ties the three events.** Step 5 in Lean (`StraightLine.step5_no_change_no_matter`) states the constant read: a read
+the same at every frame leaves the two sectors with the same count at every frame, and reads one frame apart give the same
+walk. The rate form, "the excess is proportional to how fast the read changes", is the straight line's sentence with the
+fixed-duration law's record (`CONST_TAU_WALK.md`), not a Lean statement. `WriteWhere.record_at_the_change` and this file
+give: the ripples' record is the write at the last change of the read's axis. Together they give one consequence: **if the
+place's moves are the read's only change, the excess stops being made at the place's last move, and the matter record and
+the ripples' record close at the same frame.** The record's excess is made by a different change of the read: the heavy
+states' reads, whose widths change with the bath through `z = M / T` (FRAME-DERIVE-1, the two-sector walk on lane W). No
+theorem or run identifies that change with the place's moves, and none puts the place's last move, or its whole frame, at
+`T = T*`. "The write is whole where the bath is at the heavy state's mass" is not a theorem of the record and not a
+consequence of its theorems; at the derived cell it gives `4.034e-8`, `19.2` times the measured.
+
+**RIPPLES-SIZE-1's review, against the three derivations since.**
+
+| review item | met now? |
+|---|---|
+| B5: one write frame for every tier (P-WRITE), without re-opening CLOCK-KILLED | **met**: the write in thirds, one write frame for every tier (`RipplesWrite.write_frame_flat`), and one holder for every tier (`RipplesJoin.join_flat`); the size's law `1 / S` replaces P-CLOCK's `u = 1 / n_H` |
+| B5: P-SURVIVE, the write survives | **met as a theorem with its condition**: an older record keeps `c^2`, `c = 0` for a move (the angle), and the last move's write is whole with no move for `2 t` after it (`kept_is_last`, `whole_before_next`) |
+| B5: the pivot's cone closed by the write frame | **met**: the change acts at every site of the holder (`WriteWhere.every_site_changes`) |
+| B1, S4: one regime for `n*`, `M`, `K`, `g*`, the width | **met in part**: the cell is derived (`1.110`) and the closed loop fixes `T* = 1.3513e16` GeV at every cell; the open-loop `1.7078e16` stays beside it |
+| B2, B3, B4, S5: `z_99`'s gate, definition and order against DL2-WASH-1 | not met: they are line B's instrument, and the size's law no longer reads `z_99` |
+| the write frame at the matter record's freeze (the hypothesis) | not a theorem: the statement this section names |
+
+**The one sentence, as the ruling it would ask.** "The ripples' last write is whole where the bath's temperature is the
+heavy state's mass, `T = T*`." At the derived cell (`T* = 1.3513e16` GeV) it gives `A_s = 4.034e-8`, `19.2` times the
+measured `2.099e-9`. The numbers do not meet: the size asks the whole frame at `T* / 2.094`. This note does not ask for the
+ruling.
 
 ## RIPPLES-2's turned history, read
 

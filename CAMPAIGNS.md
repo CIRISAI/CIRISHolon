@@ -1152,6 +1152,7 @@ The sources are opened in
   **RCA-GAUGE-CONE-1 (`unify/rca-gauge-cone1`):** `NOT-READ`. The six-component walk retains a zero inside `|k| < 1/4` for total pulse angle at most `pi/4`. C4–C6 need charged and transverse poles on the same finite-density state. See `conformance/unify/RCA_KERNEL_BRIDGES.md`.
   **Contact tier (`RCA_CONTACT_TIER_RESULTS.md`, same branch):** two-walker full and reduced beats agree to `1.44e-17` at `L=6`; local gauge covariance error `4.74e-17` at `L=3`.
   **Shared-memory N-walker tier (`RCA_N_WALKER_RESULTS.md`):** labelled equal-charge walkers, simultaneous pair-sum contact, full and common-parity sectors. Finite-density pole identification remains open.
+  **Tagged cluster tier (`RCA_CLUSTER_RESULTS.md`):** full-box response replay to `1.14e-13`; third order within budget at `L=6` only at density `1/72`.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

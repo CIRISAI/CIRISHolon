@@ -5,19 +5,21 @@ import {createHash} from 'node:crypto';
 import {basis} from './collective_spin.mjs';
 
 const control=0xa00000, scratch=control+4096, tables=control+16384, groups=0xe00000;
-const page=65536, maxPages=16384;
+const page=65536;
 
 // A generation counter prevents missed wakeups when a worker reaches the
 // next phase before the previous phase's waiters have resumed.
 function run(w,mem,id,workers,count,commands) {
   const sync=new Int32Array(mem.buffer,control,2);
   const first=Math.floor(id*count/workers), last=Math.floor((id+1)*count/workers);
-  for(const [op,src,...args] of commands) {
+  for(const [op,src,size,fields,...args] of commands) {
     if(op==='shift') {
-      const [dst,...params]=args;
-      w.nw_shift(src,dst,first,last,...params);
+      const [dst,weight,...params]=args;
+      for(let f=0;f<fields;f++) w.nw_shift(src+f*size,dst+f*size,first,last,...params);
+      // The derivative update is tuple-local, so it needs no extra barrier.
+      if(fields===3 && weight) w.nw_jet(dst,first,last,size,params[6],params[2],weight);
     } else {
-      w.nw_collide(src,first,last,...args,scratch+1024*id);
+      for(let f=0;f<fields;f++) w.nw_collide(src+f*size,first,last,...args,scratch+1024*id);
     }
     if(workers===1) continue;
     const generation=Atomics.load(sync,1);
@@ -103,15 +105,19 @@ function prepare(w,memory,N,V,count,theta,q) {
   }
 }
 
-export function layout(N,L,evenSector=false) {
+export function layout(N,L,evenSector=false,{relative=false,jet=false,memoryMiB=1024}={}) {
   if(!Number.isInteger(N)||N<1||N>6||!Number.isInteger(L)||L<2) throw new RangeError('require 1..6 walkers and integer L >= 2');
   if(evenSector && L%2) throw new RangeError('even sector requires even L');
   const side=evenSector?L/2:L;
-  const V=side**3, count=V**N, bytes=16*2**N;
+  // In the translation-invariant sector store x_j - x_last and keep
+  // the last walker at the origin for the collision table.
+  if(L>65535) throw new RangeError('unsupported lattice side');
+  const V=side**3, count=V**(N-(relative?1:0)), bytes=16*2**N, fields=jet?3:1;
   const start=Math.ceil((groups+4*count)/64)*64, size=bytes*count;
-  const pages=Math.ceil((start+2*size)/page);
-  if(!Number.isSafeInteger(pages)||pages>maxPages) throw new RangeError(`exact tensor exceeds 1 GiB: N=${N}, L=${L}`);
-  return {side,V,count,bytes,start,size,pages};
+  const pages=Math.ceil((start+2*size*fields)/page);
+  if(!Number.isInteger(memoryMiB)||memoryMiB<1||memoryMiB>3072) throw new RangeError('memory budget must be 1..3072 MiB');
+  if(!Number.isSafeInteger(pages)||pages>memoryMiB*16) throw new RangeError(`exact tensor exceeds ${memoryMiB} MiB: N=${N}, L=${L}`);
+  return {side,V,count,bytes,start,size,pages,fields};
 }
 
 function wait(worker) {
@@ -124,18 +130,21 @@ function wait(worker) {
   });
 }
 
-export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=false}) {
-  const {side,V,count,bytes,start,size,pages}=layout(N,L,evenSector);
+export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=false,
+    relative=false,jet=false,axis=0,source=0,memoryMiB=1024}) {
+  const {side,V,count,bytes,start,size,pages,fields}=layout(N,L,evenSector,{relative,jet,memoryMiB});
+  if(!Number.isInteger(axis)||axis<0||axis>2||!Number.isFinite(source)||Math.abs(source)>524288)
+    throw new RangeError('invalid tagged source');
   if(!Number.isInteger(workers)||workers<1||workers>4) throw new RangeError('workers must be 1..4');
   if(!Number.isFinite(q)||!Number.isFinite(theta)) throw new RangeError('nonfinite contact');
   const binary=readFileSync(new URL('./kernel_walkers_simd.wasm',import.meta.url));
-  if(createHash('sha256').update(binary).digest('hex')!=='3e2e048b546dbaa383dcbdbc1154a1fc37af9af275ac28c4838305f2e61bde24') throw new Error('walker kernel digest mismatch');
+  if(createHash('sha256').update(binary).digest('hex')!=='f0929c725d8cc9f5462dfb01e6664aea7ca9fb8cf289e514ed596e6c9cd9d6f6') throw new Error('walker kernel digest mismatch');
   const module=new WebAssembly.Module(binary);
-  const memory=new WebAssembly.Memory({initial:pages,maximum:maxPages,shared:true});
+  const memory=new WebAssembly.Memory({initial:pages,maximum:pages,shared:true});
   const w=new WebAssembly.Instance(module,{env:{memory}}).exports;
   if(theta!==0) prepare(w,memory,N,V,count,theta,q);
   const pool=[];
-  let src=start, dst=start+size, busy=false, closed=false;
+  let src=start, dst=start+size*fields, busy=false, closed=false;
   async function close() {
     closed=true;
     await Promise.all(pool.map(worker=>worker.terminate()));
@@ -151,7 +160,7 @@ export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=
     busy=true;
     try {
       const plan=[], parity=[0,0,0];
-      const collide=()=>{ if(theta!==0 && N>1) plan.push(['collide',src,bytes,groups,tables+(inv?256:0)]); };
+      const collide=()=>{ if(theta!==0 && N>1) plan.push(['collide',src,size,fields,bytes,groups,tables+(inv?256:0)]); };
       if(contactOnly) collide();
       else for(let h=0;h<15;h++) {
         const step=inv?14-h:h, f=Math.floor(step/5), r=step%5;
@@ -166,7 +175,10 @@ export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=
         if(inv&&hit) collide();
         for(let t=0;t<N;t++) {
           const j=inv?N-1-t:t;
-          plan.push(['shift',src,dst,V**j*side**a,side,a,lo,hi,inv?1:0,bytes,16<<(N-1-j)]);
+          const anchor=relative && j===N-1;
+          const tag=j===0 && a===axis ? (inv?-weight:weight) : 0;
+          plan.push(['shift',src,size,fields,dst,tag,(anchor?1:V**j)*side**a,side,a,lo,hi,
+            inv?1:0,bytes,16<<(N-1-j),anchor?N:0,tag*source]);
           [src,dst]=[dst,src];
         }
         if(!inv&&hit) collide();
@@ -176,11 +188,15 @@ export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=
     } catch(e) { await close(); throw e; }
     finally { busy=false; }
   }
+  function field(i) {
+    if(closed||busy) throw new Error('walker pool is closed or busy');
+    if(i>=fields) throw new Error('enable jet to access derivatives');
+    return new Float64Array(memory.buffer,src+i*size,size/8);
+  }
   return {
-    get state() {
-      if(closed||busy) throw new Error('walker pool is closed or busy');
-      return new Float64Array(memory.buffer,src,size/8);
-    },
+    get state() { return field(0); },
+    get tangent() { return field(1); },
+    get hessian() { return field(2); },
     beat:(inverse=false)=>execute(false,inverse),
     collide:(inverse=false)=>execute(true,inverse),
     close,

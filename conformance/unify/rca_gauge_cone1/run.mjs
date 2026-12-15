@@ -3,9 +3,12 @@
 const mode = process.argv[2] ?? 'contact';
 if (['contact', '--bench'].includes(mode)) {
   await import('./contact.mjs');
+} else if (mode === 'clusters') {
+  await import('./projector_check.mjs');
+  await import('./clusters.mjs');
 } else if (['all', 'gates', 'census'].includes(mode)) {
   console.error('Historical six-band replay: NOT-READ. No physical speed measurement.');
   await import('./legacy.mjs');
 } else {
-  throw new Error('Use contact or --bench; historical replay: gates, census or all');
+  throw new Error('Use contact, clusters [--bench] or --bench; historical replay: gates, census or all');
 }

@@ -85,7 +85,7 @@ done
 
     for f in "${frags[@]}"; do
         if [[ $tier == walkers_simd ]]; then
-            sed 's/^(memory (export "memory") 48 48)/(import "env" "memory" (memory 160 16384 shared)) (export "memory" (memory 0))/' "$f"
+            sed 's/^(memory (export "memory") 48 48)/(import "env" "memory" (memory 160 49152 shared)) (export "memory" (memory 0))/' "$f"
         else
             sed "s/^(memory (export \"memory\") 48 48)/(memory (export \"memory\") $pages $pages)/" "$f"
         fi
@@ -135,7 +135,7 @@ printf 'kernel=%s\n' "$tier"
 printf 'size_bytes=%s\n' "$size"
 printf 'imports=%s\n' "$imports"
 if [[ $tier == walkers_simd ]]; then
-    printf 'min_pages=160\nmax_pages=16384\nmax_exact_walkers=6\n'
+    printf 'min_pages=160\nmax_pages=49152\nmax_exact_walkers=6\n'
 else
     printf 'pages=%s\n' "$pages"
 fi

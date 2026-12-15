@@ -35,7 +35,9 @@ engine/kernel/build_relational_simd.sh --walkers
 node conformance/unify/rca_gauge_cone1/walkers.mjs --bench
 ```
 
-The WASM imports one shared memory and no host functions. The Node host
+The figures and digest above are for the original `c54f3b28` replay.
+The [cluster extension](RCA_CLUSTER_RESULTS.md) gives the current digest and
+adds translation reduction and response fields. The WASM imports one shared memory and no host functions. The Node host
 checks the digest before instantiating the module in persistent workers.
 Use it from an ES module in the repository root:
 
@@ -55,8 +57,8 @@ each beat; do not use a retained view during an operation. For side S the
 complex index is `2^N * sum_j site_j (S³)^j + spin`, `site=x+S(y+Sz)`,
 walker zero in the high spin bit. `collide()` applies a single local pulse.
 `theta` defaults to `pi/24`, `q` to `-1/3`. Workers default to one; the
-host accepts one through four. `layout(N,L,evenSector)` checks the 1 GiB
-shared-memory ceiling before allocation. Worker overhead and host copies
+host accepts one through four. `layout(N,L,evenSector)` checks the default
+1 GiB shared-memory budget before allocation. Worker overhead and host copies
 are additional. The tier accepts 1–6 walkers subject to that ceiling.
 
 ## Exact reductions

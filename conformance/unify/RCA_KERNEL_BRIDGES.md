@@ -4,7 +4,9 @@
 restriction and local gauge covariance checks.** The joint speed test requires
 extending that interaction to a finite-density state. The [N-walker tier](RCA_N_WALKER_RESULTS.md)
 now evolves up to six labelled same-charge walkers under an explicit
-pair-additive extension. The original
+pair-additive extension. The [cluster response tier](RCA_CLUSTER_RESULTS.md)
+computes analytic tagged-spin derivatives at fixed population density and
+rejects truncations outside the error budget. The original
 10,870-byte WASM at `0fd14532` verifies transport of a spinor with three
 copies. It does not evolve the interacting state needed by the five bridges.
 The score is **15/18**. The [first joint run](RCA_GAUGE_CONE1_RESULTS.md)

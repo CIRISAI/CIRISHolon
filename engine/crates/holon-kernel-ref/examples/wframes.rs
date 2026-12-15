@@ -11,6 +11,8 @@
 //!        wframes ffcell <dir> <prefix> <K> <z_ext> <z0> <start> <G> <z_first> <z_y> <G12|-> <P|S|noforce|euler> <n,n,...> [step_mult]
 //!        wframes ffx <dir> <name> <K> <z_ext> <z0> <start> <G> <z_first> <z_y> <G12|-> <P|S|noforce|euler|late> <z,z,...>
 //!        wframes ffarith <K> <M> <a> <z_first> <z_s>                SPEC_S1X amendment 8, amendment 3: FIRST-FILL-1 (crate 4 x_fill1)
+//!        wframes fwcell <dir> <prefix> <K> <z_ext> <z0> <z_first> <prof> <n,n,...>   SPEC_S1X amendment 8, amendment 4: FILL-WRITE-1
+//!        wframes fwx <dir> <name> <K> <z_ext> <z0> <z_first> <prof>          its x, g, w, wc tables and indices (crate 4 x_write1)
 //!        (start: empty | filled | twice | x0=<v> | <N_i>; the added rate D_X = G / z_first, row 12's G12 / z_first)
 //! Each line printed: name, K, m, decays (bits), FNV-1a 64 of the file, sha256 is the caller's.
 use holon_kernel_ref::two_sector_scripts::{fnv, Table};
@@ -21,6 +23,7 @@ use walkw_frozen::x_heat;
 use walkw_frozen::x_heat2;
 use ts_baryo::walk::{geomspace, NZ};
 use walkw_frozen::x_fill1;
+use walkw_frozen::x_write1;
 
 fn tau(k: f64, n: f64) -> Table {
     let t = Ticks::new(&source(k), &edges_tau(n, Z0, Z1));
@@ -179,6 +182,43 @@ fn main() {
             println!(
                 "{{\"n\":{},\"i_s\":{},\"z_s\":\"{:016x}\",\"fnv\":{{\"grid\":\"{}\",\"x\":\"{}\",\"g\":\"{}\",\"w\":\"{}\",\"wc\":\"{}\"}},\"views\":[{}]}}",
                 s.z.len(), i_s, z_s.to_bits(), dz, dx, dg, dw, dc, views.join(",")
+            );
+        }
+        "fwcell" => {
+            let (pre, k, z_ext, z0, zf) = (&a[3], a[4].parse::<f64>().unwrap(), a[5].parse::<f64>().unwrap(), a[6].parse::<f64>().unwrap(), a[7].parse::<f64>().unwrap());
+            let p = x_write1::prof_pub(&a[8]);
+            let (g, _) = x_heat2::ext_grid_pub(z_ext, 1.0);
+            let (s, _x, i_s, z_s, i_w) = x_write1::write_on_pub(g, k, z0, zf, p);
+            for n in rungs(&a[9]) {
+                let t = x_heat::ticks_abs_pub(&s, &edges_tau(n, z_s, Z1));
+                print!("i_s={} z_s={:016x} z_s_fmt={:.8} i_w={} ", i_s, z_s.to_bits(), z_s, i_w);
+                put(&dir, &format!("{}_t{}", pre, n), k, &Table { decays: t.decays, om: t.om, sv: t.sv, h: t.h });
+            }
+        }
+        "fwx" => {
+            let (nm, k, z_ext, z0, zf) = (&a[3], a[4].parse::<f64>().unwrap(), a[5].parse::<f64>().unwrap(), a[6].parse::<f64>().unwrap(), a[7].parse::<f64>().unwrap());
+            let p = x_write1::prof_pub(&a[8]);
+            let (g, _) = x_heat2::ext_grid_pub(z_ext, 1.0);
+            let (s, x, i_s, z_s, i_w) = x_write1::write_on_pub(g, k, z0, zf, p);
+            let dz = fput(&dir, &format!("{}_grid", nm), &s.z);
+            let dx = fput(&dir, &format!("{}_x", nm), &x);
+            let dg = fput(&dir, &format!("{}_g", nm), &s.g);
+            let dw = fput(&dir, &format!("{}_w", nm), &s.w);
+            let dc = fput(&dir, &format!("{}_wc", nm), &s.wc);
+            let mut idx = Vec::new();
+            for kk in 1..4 {
+                let t = 3.0 * kk as f64;
+                let ii = s.z.partition_point(|&q| x_write1::frame_pub(q, zf) < t);
+                let ip = s.z.partition_point(|&q| q < zf * t.sqrt());
+                let mut mn = f64::INFINITY;
+                for j in i_s..s.z.len() {
+                    mn = mn.min((x_write1::frame_pub(s.z[j], zf) - t).abs());
+                }
+                idx.push(format!("{{\"k\":{},\"i\":{},\"i_pp\":{},\"min\":{:e}}}", kk, ii, ip, mn));
+            }
+            println!(
+                "{{\"n\":{},\"i_s\":{},\"i_w\":{},\"z_s\":\"{:016x}\",\"fnv\":{{\"grid\":\"{}\",\"x\":\"{}\",\"g\":\"{}\",\"w\":\"{}\",\"wc\":\"{}\"}},\"idx\":[{}]}}",
+                s.z.len(), i_s, i_w, z_s.to_bits(), dz, dx, dg, dw, dc, idx.join(",")
             );
         }
         "ffarith" => {

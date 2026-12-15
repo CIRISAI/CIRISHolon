@@ -7,6 +7,11 @@ LORENTZ2 section 1 (the free selectron and photino of the walk, degenerate with 
 mode: `det(zeta - U) = zeta (zeta + 1/zeta - 2 cos omega)`). Campaigns 88 and 136. The one run owed by
 `PARTNER_SCALE_NOTE.md`. Drafted 2026-12-14; one adversarial review before freeze; no code before freeze.
 
+misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR. M-LOOP-BLIND: "loop" appears only in "No loop" (no loop value is
+read). M-PLANT-OBS and M-PLANT-SECTOR: each plant is nonzero in the sector its gate reads: P-WORD in the word's
+half-gap (the read's strength), P-FREE in the partner's free dispersion (the traced frame), P-BIT in the referee's
+printed numbers.
+
 ## The question
 
 Every mass in the frame is what the read takes (`StrongCP.lean`; `CompoundKeep.lean`). The read keeps `1 - lambda

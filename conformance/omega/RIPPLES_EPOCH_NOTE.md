@@ -1,7 +1,8 @@
 # RIPPLES-EPOCH note: the sky keeps the last move's write
 
 Campaign 117. Written 2026-12-14 on `omega/ripples-epoch`, on the research lead's word ("please just get it done, no more
-moving goalposts"). The algebra is `lean/CIRISHolon/RipplesEpoch.lean` (11 theorems, zero errors, no `sorry`, no `axiom`).
+moving goalposts"). The algebra is `lean/CIRISHolon/RipplesEpoch.lean` (11 theorems, zero errors, no `sorry`, no `axiom`; a copy
+with `epoch_window`'s lower edge set to `42860` and the namespace renamed fails the checker, exit 1).
 No new run: the cycle's numbers are PLACE-MOVE-1's answered tables (`conformance/unify/PLACE_MOVE1_RESULTS.md`,
 `place_move1_run/logs/CYCLE_CHECK.txt`).
 

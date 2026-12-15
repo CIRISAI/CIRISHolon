@@ -365,8 +365,24 @@ function volume(L, ward) {
   return r;
 }
 
+// ---------- the sea's census: where the gaps at 0 and pi close ----------
+function census(N) {
+  const srt = k => Array.from(bands(chain(k).U).om).sort((a, b) => a - b).map(x => x.toFixed(6)).join(" ");
+  log("bands k=0        ", srt([0, 0, 0]));
+  for (const t of [0.01, 0.05]) { log(`bands k=${t} x    `, srt([t, 0, 0])); log(`bands k=${t} y    `, srt([0, t, 0])); log(`bands k=${t} z    `, srt([0, 0, t])); }
+  log("bands k_y=pi/288 ", srt([0, Math.PI / 288, 0]));
+  const cnt = {}; let g0 = 9, gp = 9, at0, atp;
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) {
+    const om = bands(chain([x, y, z].map(i => 2 * Math.PI * i / N)).U).om;
+    const n = Array.from(om).filter(o => o < 0).length; cnt[n] = (cnt[n] || 0) + 1;
+    for (const o of om) { if (Math.abs(o) < g0) { g0 = Math.abs(o); at0 = [x, y, z]; } if (Math.PI - Math.abs(o) < gp) { gp = Math.PI - Math.abs(o); atp = [x, y, z]; } }
+  }
+  log(`census ${N}^3: sea sizes ${JSON.stringify(cnt)}; least |omega| ${fmt(g0, 3)} at n=${at0}; least pi-|omega| ${fmt(gp, 3)} at n=${atp} (k = 2 pi n / ${N})`);
+}
+
 const mode = process.argv[2] || "all";
 let ok = true;
+if (mode === "census") { census(48); process.exit(0); }
 if (mode !== "read") {
   ok = await gateKernel();
   ok = gateWhole() && ok;
@@ -375,8 +391,10 @@ if (mode !== "read") {
 if (mode !== "gates") {
   if (!ok) { log("NOT-READ: a gate is red; no staked read taken."); process.exit(1); }
   for (const L of [6, 12, 18, 24]) {
-    const t0 = Date.now(), r = volume(L, L <= 12);
-    log(JSON.stringify(r));
-    log(`# L=${L} ${(Date.now() - t0) / 1000}s`);
+    try {
+      const t0 = Date.now(), r = volume(L, L <= 12);
+      log(JSON.stringify(r));
+      log(`# L=${L} ${(Date.now() - t0) / 1000}s`);
+    } catch (e) { log(`# L=${L} NOT-READ: ${e.message}`); }
   }
 }

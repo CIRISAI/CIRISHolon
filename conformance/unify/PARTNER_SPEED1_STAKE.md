@@ -59,3 +59,12 @@ quadratures as HAND-6's and LORENTZ2's rules. Processor only.
 
 LIGHT-FASTER: by `slope_positive` the electron's partner part is one-signed, and on the free walk it is `0.0885`, seven
 times HAND-6's `d`; the selectron does not move light at `lambda = 0`.
+
+## Prior art and convergent findings (abstracts opened; `conformance/sources/SOURCES2.md` holds Groot Nibbelink and Pospelov as read)
+
+| result here | match | relation |
+|---|---|---|
+| the partner's pole stays at its word's at tree level and one loop (`PartnerTrace`, `PartnerLoop`, PARTNER-READ-1) | Groot Nibbelink and Pospelov, "Lorentz Violation in Supersymmetric Field Theories", hep-ph/0404271, PRL 94, 081601 (2005): with exact supersymmetry the lowest Lorentz-violating operator has dimension five, stable under radiative corrections | **Convergent finding** on the protection at the pole: credited |
+| the protection does not reach the residue on the walk (`PartnerSpeed.slope_positive`); LORENTZ2's partners add to the slowing | Bolokhov, Groot Nibbelink and Pospelov, hep-ph/0505029, PRD 72, 015013 (2005): dimension-five operators mix into dimension three through the soft masses | **Close relative**: protection broken by the soft scale there, by the walk's own breaking here |
+| one limiting speed for a supersymmetric theory | Redigolo, arXiv:1106.2035, PRD 85, 085009 (2012): the Lorentz-violating constant in the algebra does not renormalize | **Close relative**: one constant for the whole multiplet structure; the walk keeps the free multiplets only |
+| the fine-tuning the partners were to remove | Jain and Ralston, hep-ph/0502106, PLB 621, 213 (2005); Collins, Perez, Sudarsky, Urrutia and Vucetich, gr-qc/0403053, PRL 93, 191301 (2004) | credited (already on `PRIOR_ART.md`'s LORENTZ2 row) |

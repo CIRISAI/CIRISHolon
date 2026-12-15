@@ -18,3 +18,6 @@ probe fe depth 5: value 1.032172745e-3  panels 312416604  seconds 335.99
 At a0d54cd4:
 fecheck G = 0.2: rule 1.032180704e-3 [panels 78736908, budget hits 82764, zeroed 740074]; tightened 1.032180706e-3 [panels 221037924, budget hits 112712, zeroed 740074]; difference 2.34e-9 relative; fit (60) 1.011488581e-3
 probe inner (single k0 integrals, G = 0.2): 160 to 206 panels, 1 to 2 ms each, at relative 1e-5 and 1e-7
+After amendment 1's gates (7b2a5e5d), for the diagnosis, off the gate points, level 4:
+probe fe 0.001: value 9.986596499e-6  panels 141400918  seconds 147.78
+probe fe 0.0001: value 1.212756448e-6  panels 181534722  seconds 267.56

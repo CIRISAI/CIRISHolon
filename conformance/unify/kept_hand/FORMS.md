@@ -126,3 +126,33 @@ sin^2(theta)` at the frame's turn `theta = pi/12`; three frames make the quarter
 
 Printed after this commit: each corner's `M_c` and its eigenvalues; the soft direction's order `p` from `L(t n)` at
 `t = 0.02 .. 0.2`; the three corner orbits' logarithms in `delta`; the beat's `U` at the corners.
+
+## K11. Which way it runs, and whether one speed is a fixed point (added alone, before any number)
+
+**The cone at a different speed.** HAND1_AMEND1's derivation: a cone of sign `s` and velocity matrix `V` (per frame,
+`G = V^t V`) gives light's `D0` the logarithm `s (<G_jj> - <G_jj G_aa - G_ja^2>) / (12 pi^2 |det V|)` per unit `e^2` and
+per factor of `e` in `1/q` (averages over the six pairs `(j, a)`), light at speed one. With light at speed `c`, rescaling
+time by `c` (`V -> V / c`) gives the cone's weight `w(c) = s [c e - b / c]`, `e = <G_jj> / |det V|`,
+`b = <G_jj G_aa - G_ja^2> / |det V|`. A cone with `V = v 1` gives `s (c/v - v/c)`: zero exactly at `v = c`.
+
+**The kept carrier, once a frame.** The massless cones are the origin and the seven corners, with HAND1_AMEND1's table:
+origin `s = +1`, `e = b = 1`; `pi e_a` (three) `s = -1`, `e = 11/3`, `b = 19/27`; `(pi, pi, 0)` (three) `s = +1`, `e = 3`,
+`b = 1/3`; `(pi, pi, pi)` `s = -1`, `e = 3`, `b = 1/3`. So
+`W(c) = sum s e c - sum s b / c = -4 c + 4/(9 c)`, `W(1) = -32/9` (the share `-3.5556`).
+
+**The flow.** Light's slowing grows as `d delta_gamma / d ln(1/q) = e^2 W / (24 pi^2)` (`(3/2)` of it with the partners),
+so light's speed runs as `d c / d ln(1/q) = -c e^2 W(c) / (24 pi^2) = e^2 (4 c^2 - 4/9) / (24 pi^2)`.
+- **Which way:** `W(1) < 0`: toward long scale light's speed rises above one, the electron's price has no logarithm, so
+  light is the faster at long scale and the two run apart.
+- **The fixed point:** `W(c*) = 0` at `c* = 1/3`, the slow corners' speed; `d/dc` of the flow at `c*` is
+  `8 c* e^2/(24 pi^2) > 0`: repelling toward long scale. One speed (light and the electron at one) has `W = -32/9 != 0`:
+  not a fixed point.
+- **Each cone's pull:** near `v = c` a cone contributes `2 s (c - v)/v` to `W`: a cone of sign `+1` pulls light's speed to
+  its own toward long scale (attracting), a cone of sign `-1` pushes it away (repelling). On the kept carrier the cones
+  of sign `-1` (`pi e_a`, `(pi, pi, pi)`) carry `W`.
+
+**The charge each corner carries (task 3).** The record's light loop gives every mode of the word field the link's one
+unit (the link on every hop, `LinkRead.turnOp_dress`); `W` above is that loop. The forced reading gives the word at a
+corner with `|n|` `pi`s and beat bit `b` the charge `b + |n|/3 - 1` (`Forced.forced_charge`). Printed beside, as a
+statement the record does not hold: each corner's weight times `Q_0^2 + Q_1^2` (its two words), `1, 5/9, 5/9, 1` at
+`|n| = 0, 1, 2, 3`: `W_Q(c) = (17/9) c - (4/81)/c`, `W_Q(1) = 149/81`, zero at `c = 2/sqrt 153`.

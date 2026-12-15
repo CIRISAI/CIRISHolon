@@ -2,10 +2,10 @@
 
 Written 2026-12-14 on `lean/end-to-end`, recounted on `lean/end-to-end-2` with the seven files landed that day chained in
 (`GaugeCarryPaid`, `NuMember`, `FirstFillRate`, `RipplesEpoch`, `HandEpoch`, `LightFamilies`, `PartnerScale`):
-`lean/CIRISHolon/EndToEnd.lean`, 95 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
+`lean/CIRISHolon/EndToEnd.lean`, 100 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
 and `end_to_end` depend on `propext`, `Classical.choice` and `Quot.sound` only. Plants, each a copy with the namespace
 renamed: `end_to_end_forced` with `9.75 < walkDeficit` turned to `9.76 <`, `end_to_end_ruled` with `fillDeficit 1 = 2/3`
-turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, and `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M` each fail the checker, exit 1.
+turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M`, and `end_to_end` with `weakRead thirdAgainst = false` turned to `true` each fail the checker, exit 1.
 The earlier plants (`frame_third_of_beat` at `1/4`; `massive_iff_turns` turned) stand as recorded.
 
 witness: end_to_end_forced
@@ -21,22 +21,24 @@ witness: pairs_differ
 witness: three_changes
 witness: excess_is_delay
 witness: link_partner_scale
+witness: neutrino_owed
+witness: weak_read_not_parity
 
 misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof's word and no charged pair is read; "one-loop" names `ForceWholeCarry`'s running and no loop observable is staked; this ledger stakes no gate, no carrier and no read)
 
 ## The count
 
-The theorems the chain uses carry **75** named hypotheses. **31** are discharged by the chain, each from an earlier
+The theorems the chain uses carry **77** named hypotheses. **31** are discharged by the chain, each from an earlier
 link or a definition. **18** are carried: **9** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at
 every scale, `force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for four hypotheses; its
 extension to a state's occupation, `fill_is_record`, ruled 2026-12-14; the soft terms held, `soft_hold`, ruled 2026-12-14,
 "Dont hold, rule and proceed, split spectrum is owed"; the write rule's holder, `holder_span`, ruled 2026-12-14), **7** by
-`Measured`, **2** by `Owed m` (`third_with`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **22** are
+`Measured`, **2** by `Owed m` (`weak_light`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **24** are
 premises of theorems the chain states for every value. **4** stay with theorems the chain does not use, each with its
 campaign.
 
-Before the seven: 38 hypotheses, 14 discharged, 6 carried, 11 stated for every value, 7 unused. The seven and the read's
-three changes add rows 39 to 75 (17 discharged, 11 carried, 11 stated for every value) and move rows 22 to 24 off the
+Before the seven: 38 hypotheses, 14 discharged, 6 carried, 11 stated for every value, 7 unused. The seven, the read's
+three changes and the neutrino rows add rows 39 to 77 (17 discharged, 11 carried, 13 stated for every value) and move rows 22 to 24 off the
 unused list (22 and 24 discharged, 23 carried by `Ruled`).
 
 The link that discharged the most is still the walk's own turns, `Drive.walk_adds` and `Drive.walk_period32` (links 7
@@ -136,7 +138,7 @@ ladder is flat (`end_to_end_ruled`).
 | 44 | `NuMember`, `lightest_needs_unit` | `hlo`, `hhi`, `h` | a component in `[-1, 1]` with the lightest mass | stated for every component in `link_nu_member` |
 | 45 | `NuMember`, `rule_line_middle` | `ht : t ≠ 0`, `hU` | the read moves; it is its own CPT image (step 4's hypothesis on the read) | stated for every axis, frame and read in `link_nu_member` and `end_to_end_forced` |
 | 46 | `NuMember`, `third_rule_iff` | `hs : s = 1 ∨ s = -1` | the third orbit's two members | stated for every sign |
-| 47 | `NuMember`, the step the record does not give | `s = 1` | the third neutrino's light member rides with the read | carried as `Owed.third_with` on `Owed.thirdRow : NuOrbits.Row` (118); `end_to_end` gives `nuMass m thirdRow.v = (12 + 6 sqrt 3) m1` from it |
+| 47 | `Locks.ruleMass` on `NuOrbits.Row`, the neutrino rows | the rows are the neutrinos, read by the weak force off the corners; `thirdAgainst` (`12 - 6 sqrt 3`) is not a light weak-read state | which rows the end theorem's three masses are | carried as `Owed.weakRead` and `Owed.weak_light` (118), rebound 2026-12-14 after NU-DOSE-1's premise was withdrawn (NU-DOSE-1's per-frame take at `h = 2/512` is not the rule's mass and is a premise of nothing); `neutrino_owed` |
 | 48 | `FirstFillRate`, `walkDeficit` | the deficit profile `1, 2/3, 1/3` (a definition) | the write's deficit on tier one's three frames | discharged in `link_first_fill` by `write_rule` (link 2): the profile is `1 - written k t`, `t = 0, 1, 2`, at every carrier that turns, so at every massive one |
 | 49 | `FirstFillRate`, its premise (a) | the occupation is a record | the heaviest state's occupation is the record its write leaves | carried as `Ruled.fill_is_record` (holonomics extended to a state's occupation, ruled 2026-12-14); `fill_ruled` |
 | 50 | `FirstFillRate`, `expansion_per_frame` | `ha : 0 < a`; `hh`, `hn`, `hM` | the cell's width; positive count, frame, mass | `ha` discharged at the cell (`cellA_bounds`) in `expansion_at_cell`; the rest stated for every value |
@@ -165,10 +167,12 @@ ladder is flat (`end_to_end_ruled`).
 | 73 | `StraightLine`, `step5_no_change_no_matter`, first clause | `h0`, `htr` | the read keeps the start and the count | stated for every steady schedule in `steady_no_excess` |
 | 74 | `EndToEnd`, `axis_change_changes` | `hn`, `hn'`, `he`, `hc` | unit axes, width under one, `(n . n')^2 < 1` | stated for every such change |
 | 75 | `EndToEnd`, `width_change_changes` | `e ≠ e'` | two widths | stated for every pair |
+| 76 | `NuWords`, `rows_off_corners` | `hs : s = 1 ∨ s = -1` | the row's sign | stated for every sign in `link_nu_rows` |
+| 77 | `NuWeak`, `rows_parity` | `hs` | the row's sign | stated for every sign in `link_nu_rows` |
 
 Discharged (31): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 62 to 65, 70, 71. Carried (18): rows 11,
-12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66, 68. Stated for every value (22): rows 13, 17 to 21, 31, 34 to
-36, 38, 43 to 46, 57, 67, 69, 72 to 75. With theorems the chain does not use (4): rows 25, 27, 28, 33.
+12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66, 68. Stated for every value (24): rows 13, 17 to 21, 31, 34 to
+36, 38, 43 to 46, 57, 67, 69, 72 to 77. With theorems the chain does not use (4): rows 25, 27, 28, 33.
 
 Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
 every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
@@ -208,7 +212,8 @@ deficit `1, 2/3, 1/3` with weight `FirstFillRate.walkDeficit`.
 `0.9679` to `0.9681`; `M*` in `(1.3528e16, 1.3530e16)` GeV below the cell, `8 pi` on `[M*, cell]` and the one-loop
 coefficient zero; light's `3/16` and `16/3` at `M*`; the last move at `21330 < t < 21480` frames and its whole frame
 `3 t` below `M*`; with `Owed`, the hand at the last move under `1.21e-5` and more than `333` times under the steady
-hand, and the third neutrino's mass `(12 + 6 sqrt 3) m1`; `4 m1 = 8.9616` meV and the sum `61.36` to `61.38` meV.
+hand, and the light weak-read rows' masses `m1`, `4 m1`, `(12 + 6 sqrt 3) m1` with that weak read no function of the frame's
+cosine; `4 m1 = 8.9616` meV and the sum `61.36` to `61.38` meV.
 
 ## On the lead's list
 
@@ -305,10 +310,24 @@ The research lead's question: with the math tied end to end, what else is forced
    them.
    (M3) The operator form `D` of the width's change at the join. With M1 and M2 the measured excess fixes one scalar
    `delta`; the mixing's three angles and phase follow from it only when the walk fixes `D`.
-10. **The read's strength (v).** NU-DOSE-1 finds the third orbit's member follows the rule at the record's
-    `h = 2/512` and turns over at `h/2`. The chain does not fix `h`: `ReadWidth.one_bit_iff` fixes the width of a whole
-    write (one bit exactly at `cos 2 theta = 0`), and `CompoundKeep`'s strength is stated for every value in `(0, 1]`.
-    The strength is a premise of `Owed.third_with`, named in `Owed`'s docstring.
+10. **The neutrino link (118), rebound.** It stands on `Locks.ruleMass`, `Locks.gapRatio` and `Measured.m1`
+    (`neutrino_gaps`, `link_nu_member`, `link_nu_rows`), and on `Owed.weak_light` for which rows are the three masses.
+    It hangs off no other link and no other link uses it: the neutrino files (`NuOrbits`, `NuOrbitMember`, `NuMember`,
+    `NuPass`, `NuOrder`, `NuCount`, `NuWords`, `NuWeak`) import only `Locks`, `TravelCPT`, `Forced`, `StraightLine` and each
+    other, and only `EndToEnd` imports them; in `EndToEnd` the neutrino objects (`nuMass`, `ruleMass`, `gapRatio`,
+    `weakRead`, `rowCos`) are cited by the neutrino theorems, by `two_reads` and `pairs_differ` (which state relations and
+    are cited by no neutrino theorem), and by the end theorems. The rule gives four light rows, `1`, `4`,
+    `12 - 6 sqrt 3`, `12 + 6 sqrt 3` (`NuCount.four_light`); no row sits at a corner, so no row carries a word on the record
+    (`NuWords.rows_off_corners`); step 4's order does not pick an orbit's member (`NuOrder.order_blind`). For the end
+    theorem's three masses `Owed` carries `weakRead` with `weak_light`: the rows are the neutrinos, read by the weak force
+    off the corners, and `thirdAgainst` is not a light weak-read state (`neutrino_owed`).
+    **On the record's own weak bit extended off the corners, no reading gives the table's three.** Weak isospin extends
+    through the parity alone (`NuWeak.isospin_from_parity`), read from the frame's cosine; the third orbit's two members
+    share the cosine `1/2` (`rows_same_cosine`), so every reading of the parity reads `thirdAgainst` as it reads
+    `thirdWith` (`parity_reads_both`, `weak_read_not_parity`). Under NuWeak's three readings that agree at the corners the
+    weak force reads four light rows or three, `thirdAgainst` among them, never `1`, `4`, `22.392`. The weak read
+    `Owed.weak_light` asks is no function of the frame's cosine (`neutrino_owed`). NU-DOSE-1's per-frame take at
+    `h = 2/512` is a different quantity from the rule's mass and is a premise of nothing in the chain.
 11. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
     `Ruled`. `Owed` gains two fields bound to Lean objects (`NuOrbits.Row`, the measured epoch); the electron's term
     stays without an object. PartnerScale moves from conditional to ruled (row 68).

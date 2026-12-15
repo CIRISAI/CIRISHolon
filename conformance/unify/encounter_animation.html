@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relational Closure Architecture — Closed 15-Hop Encounter</title>
+<style>
+  :root {
+    --bg: #07090e;
+    --panel: rgba(11, 14, 21, 0.80);
+    --panel-border: rgba(237, 233, 223, 0.13);
+    --bone: #ede9df;
+    --bone-dim: rgba(237, 233, 223, 0.64);
+    --bone-faint: rgba(237, 233, 223, 0.35);
+    --red: #e07a5f;
+    --green: #82b366;
+    --blue: #6a9bcc;
+    --sage: #8fc3ab;
+    --amber: #d49a36;
+    --amber-glow: rgba(212, 154, 54, 0.35);
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--bone);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  canvas#scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  canvas#scene:active { cursor: grabbing; }
+
+  /* HUD Layout */
+  .hud-top-left {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    max-width: 445px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 5px;
+  }
+
+  .title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--bone);
+    line-height: 1.22;
+    margin-bottom: 6px;
+  }
+
+  .phase-desc {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--bone-dim);
+  }
+
+  .phase-formula {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 9px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--amber);
+    background: rgba(212, 154, 54, 0.09);
+    border: 1px solid rgba(212, 154, 54, 0.28);
+    border-radius: 5px;
+  }
+
+  /* Telemetry Panel */
+  .hud-top-right {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    width: 286px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .telem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid rgba(237, 233, 223, 0.08);
+  }
+
+  .telem-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+
+  .telem-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+  }
+
+  .telem-val {
+    font-family: var(--mono);
+    font-size: 11.8px;
+    color: var(--bone);
+    text-align: right;
+  }
+
+  .turn-bar-wrap {
+    margin: 4px 0 9px;
+    height: 5px;
+    background: rgba(237, 233, 223, 0.09);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .turn-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sage), var(--amber));
+    border-radius: 3px;
+    transition: width 90ms linear;
+  }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(237, 233, 223, 0.16);
+    background: rgba(237, 233, 223, 0.05);
+    color: var(--bone-dim);
+  }
+  .status-pill.witness {
+    border-color: rgba(212, 154, 54, 0.55);
+    background: rgba(212, 154, 54, 0.14);
+    color: #f4c66a;
+  }
+  .status-pill.closed {
+    border-color: rgba(143, 195, 171, 0.55);
+    background: rgba(143, 195, 171, 0.14);
+    color: var(--sage);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  /* Legend bottom-left */
+  .hud-legend {
+    position: fixed;
+    left: 20px;
+    bottom: 92px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 12px;
+    background: rgba(11, 14, 21, 0.68);
+    border: 1px solid rgba(237, 233, 223, 0.10);
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--bone-dim);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .leg-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  /* Bottom Control Dock */
+  .hud-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(990px, calc(100vw - 32px));
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 10px 14px 11px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(237, 233, 223, 0.04);
+    border: 1px solid rgba(237, 233, 223, 0.10);
+    border-radius: 7px;
+    padding: 2px;
+  }
+
+  button.ctrl {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--bone-dim);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 140ms, color 140ms, border-color 140ms;
+    white-space: nowrap;
+  }
+  button.ctrl:hover {
+    color: var(--bone);
+    background: rgba(237, 233, 223, 0.08);
+  }
+  button.ctrl.active {
+    color: var(--bone);
+    background: rgba(212, 154, 54, 0.20);
+    border-color: rgba(212, 154, 54, 0.50);
+  }
+  button.ctrl.active-sage {
+    color: var(--bone);
+    background: rgba(143, 195, 171, 0.18);
+    border-color: rgba(143, 195, 171, 0.48);
+  }
+  button.ctrl.standalone {
+    border: 1px solid rgba(237, 233, 223, 0.13);
+    background: rgba(237, 233, 223, 0.04);
+  }
+  button.ctrl.standalone.active {
+    background: rgba(212, 154, 54, 0.20);
+    border-color: rgba(212, 154, 54, 0.55);
+    color: #f4c66a;
+  }
+
+  /* Scrubber */
+  .scrub-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scrub-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  input[type="range"].scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    background: rgba(237, 233, 223, 0.12);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--bone);
+    box-shadow: 0 0 10px var(--amber-glow);
+    cursor: pointer;
+  }
+  input[type="range"].scrubber::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--bone);
+    box-shadow: 0 0 10px var(--amber-glow);
+    cursor: pointer;
+  }
+  .scrub-tick {
+    position: absolute;
+    top: -3px;
+    width: 1px;
+    height: 11px;
+    background: rgba(237, 233, 223, 0.32);
+    pointer-events: none;
+  }
+  .hint-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--bone-faint);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 780px) {
+    .hud-top-right { width: 228px; padding: 10px 12px; }
+    .hud-legend { display: none; }
+    .hint-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+
+<!-- Top-Left Narrative Header -->
+<div class="hud-top-left">
+  <div class="eyebrow" id="hudEyebrow">RELATIONAL CLOSURE ARCHITECTURE · PHASE 1 OF 3</div>
+  <div class="title" id="hudTitle">Separate — Two Closed 15-Hop Bare Holons</div>
+  <div class="phase-desc" id="hudDesc">
+    Each bare holon closes over 15 hops (3 frames × 5 palindromic hops) as a 3-lobe RGB torus braid. The 3 strands cycle x→y→z once around the closed loop and return to their starting slots at hop 15 = hop 0, untwisting to ±I at the 3 frame-end vertices.
+  </div>
+  <div class="phase-formula" id="hudFormula">U_total = U_A ⊗ U_B · 15-hop closed loops · copy classes locked (0 | 1)</div>
+</div>
+
+<!-- Top-Right Live Telemetry -->
+<div class="hud-top-right">
+  <div class="telem-header">
+    <span>15-HOP / 3-FRAME BEAT</span>
+    <span id="telemPairBadge">PAIR_A</span>
+  </div>
+  <div class="telem-row">
+    <span class="telem-label">Frame</span>
+    <span class="telem-val" id="valFrame">0 / 3 · (x, y, z)</span>
+  </div>
+  <div class="telem-row">
+    <span class="telem-label">Hop</span>
+    <span class="telem-val" id="valHop">1 / 15 · h1 (x/2)</span>
+  </div>
+  <div class="telem-row">
+    <span class="telem-label">Stratum</span>
+    <span class="telem-val" id="valStratum">edge middle</span>
+  </div>
+  <div class="telem-row" style="margin-bottom:2px;">
+    <span class="telem-label">Accum. Turn</span>
+    <span class="telem-val" id="valTurn">0 (0/6 · π/24)</span>
+  </div>
+  <div class="turn-bar-wrap">
+    <div class="turn-bar-fill" id="turnBar"></div>
+  </div>
+  <div class="status-pill" id="statusPill">
+    <span class="status-dot"></span>
+    <span id="valStatus">product state</span>
+  </div>
+</div>
+
+<!-- Bottom-Left Legend -->
+<div class="hud-legend">
+  <div class="leg-item"><span class="leg-swatch" style="background:#e07a5f;"></span>x · Red</div>
+  <div class="leg-item"><span class="leg-swatch" style="background:#82b366;"></span>y · Green</div>
+  <div class="leg-item"><span class="leg-swatch" style="background:#6a9bcc;"></span>z · Blue</div>
+  <div class="leg-item"><span class="leg-swatch" style="background:#ede9df;border:1px solid #8fc3ab;"></span>Frame-End (±I)</div>
+  <div class="leg-item"><span class="leg-swatch" style="background:#d49a36;box-shadow:0 0 6px #d49a36;"></span>Encounter Read Ring</div>
+  <div class="leg-item"><span class="leg-swatch" style="background:#8fc3ab;"></span>Return Channels / L_yx</div>
+</div>
+
+<!-- Bottom Interactive Control Dock -->
+<div class="hud-dock">
+  <div class="dock-row">
+    <div class="btn-group" role="group" aria-label="Story Phases">
+      <button class="ctrl active" id="btnP1">1 · Separate (15-Hop Loops)</button>
+      <button class="ctrl" id="btnP2">2 · Interlocking Encounter</button>
+      <button class="ctrl" id="btnP3">3 · Closed Object (RCA)</button>
+    </div>
+
+    <div class="btn-group" role="group" aria-label="Encounter Stratum Pair">
+      <button class="ctrl active-sage" id="btnPairA" title="Edge middles: hops 1 & 4 per frame = 6 contacts, θ = π/24 × 6 = π/4">PAIR_A (hops 1, 4)</button>
+      <button class="ctrl" id="btnPairB" title="Face middles: hops 2 & 3 per frame = 6 contacts, θ = π/24 × 6 = π/4">PAIR_B (hops 2, 3)</button>
+    </div>
+
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="ctrl standalone" id="btnOldRing" title="Overlay the old static external ring/rod for comparison">Compare: Old External Ring</button>
+      <button class="ctrl standalone" id="btnPlay">Pause</button>
+      <button class="ctrl standalone" id="btnReset" title="Reset 3D camera">Reset View</button>
+    </div>
+  </div>
+
+  <div class="scrub-row">
+    <span class="hint-text" id="timeReadout">00%</span>
+    <div class="scrub-wrap">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="1000" value="0" />
+      <div class="scrub-tick" style="left:33.33%;"></div>
+      <div class="scrub-tick" style="left:66.66%;"></div>
+    </div>
+    <span class="hint-text">Drag to orbit · Scroll to zoom</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. Exact holon-draw-ladder palette (from beat.rs & grid.rs)
+  // =========================================================================
+  const PHASE_RGB = [
+    [224, 122, 95],   // x — Sienna-red
+    [130, 179, 102],  // y — Verdigris-green
+    [106, 155, 204],  // z — Lapis-blue
+  ];
+  const BONE  = [237, 233, 223];
+  const SAGE  = [143, 195, 171];
+  const AMBER = [212, 154, 54];
+
+  const AXIS_NAMES = ['x', 'y', 'z'];
+  const TAU = Math.PI * 2;
+
+  function rgba(c, a) {
+    return `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function smoothstep(t) {
+    const x = clamp(t, 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+  function mixRGB(c1, c2, t) {
+    return [
+      Math.round(lerp(c1[0], c2[0], t)),
+      Math.round(lerp(c1[1], c2[1], t)),
+      Math.round(lerp(c1[2], c2[2], t)),
+    ];
+  }
+  function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function vScale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+  function vCross(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0],
+    ];
+  }
+  function vNorm(a) {
+    const l = Math.hypot(a[0], a[1], a[2]) || 1;
+    return [a[0] / l, a[1] / l, a[2] / l];
+  }
+
+  // =========================================================================
+  // 2. Sixteen even-parity 5-bit words (bit-for-bit from beat.rs)
+  // =========================================================================
+  function buildSixteenWords() {
+    const out = [];
+    for (let m = 0; m < 32; m++) {
+      const b = [m & 1, (m >> 1) & 1, (m >> 2) & 1, (m >> 3) & 1, (m >> 4) & 1];
+      const ones = b[0] + b[1] + b[2] + b[3] + b[4];
+      if (ones % 2 !== 0) continue;
+      const sg = (v) => (v === 1 ? -1 : 1);
+      const q6 = 3 * sg(b[3]) + sg(b[0]) + sg(b[1]) + sg(b[2]);
+      const k = b[0] + b[1] + b[2];
+      out.push({ bits: b, q6, k, beat: b[3] });
+    }
+    out.sort((a, b) => (b.q6 - a.q6) || (a.k - b.k));
+    return out;
+  }
+  const WORDS_16 = buildSixteenWords();
+
+  function wordRole(w) {
+    if (w.k === 3 && w.q6 === -6) return 'e⁻ (electron)';
+    if (w.k === 3 && w.q6 === 0)  return 'ν (neutrino)';
+    if (w.k === 0 && w.q6 === 6)  return 'e⁺ (positron)';
+    if (w.k === 0 && w.q6 === 0)  return 'ν̄ (neutral)';
+    if (w.k === 1) {
+      if (w.bits[0]) return 'u/d · red';
+      if (w.bits[1]) return 'u/d · green';
+      return 'u/d · blue';
+    }
+    if (w.k === 2) return 'q̄ · mirror';
+    return 'word';
+  }
+
+  function wordColor(w) {
+    if (w.k === 3) return w.q6 < 0 ? AMBER : SAGE;
+    if (w.k === 0) return BONE;
+    if (w.k === 1) {
+      if (w.bits[0]) return PHASE_RGB[0];
+      if (w.bits[1]) return PHASE_RGB[1];
+      return PHASE_RGB[2];
+    }
+    const active = [];
+    for (let i = 0; i < 3; i++) if (w.bits[i]) active.push(PHASE_RGB[i]);
+    return mixRGB(active[0], active[1], 0.5);
+  }
+
+  // =========================================================================
+  // 3. 3-Frame / 15-Hop Palindromic Beat Structure (from grid.rs)
+  // =========================================================================
+  function frameAxes(frameIdx) {
+    const f = ((frameIdx % 3) + 3) % 3;
+    return [f, (f + 1) % 3, (f + 2) % 3]; // [outer, middle, centre]
+  }
+
+  function hopInfo(frameIdx, hop1to5) {
+    const [o, m, c] = frameAxes(frameIdx);
+    const map = [
+      { axis: o, label: `${AXIS_NAMES[o]}/2`, stratum: 'edge middle' },
+      { axis: m, label: `${AXIS_NAMES[m]}/2`, stratum: 'face middle' },
+      { axis: c, label: `${AXIS_NAMES[c]}`,   stratum: 'face middle' },
+      { axis: m, label: `${AXIS_NAMES[m]}/2`, stratum: 'edge middle' },
+      { axis: o, label: `${AXIS_NAMES[o]}/2`, stratum: 'frame end (±I)' },
+    ];
+    return map[clamp(hop1to5 - 1, 0, 4)];
+  }
+
+  // =========================================================================
+  // 4. Ambient Vacuum Motes
+  // =========================================================================
+  const MOTES = [];
+  for (let i = 0; i < 110; i++) {
+    const s1 = Math.sin(i * 12.9898 + 4.1414) * 43758.5453;
+    const s2 = Math.sin(i * 78.233 + 1.618) * 24634.6345;
+    const s3 = Math.sin(i * 39.425 + 2.718) * 19531.1234;
+    const r = 1.75 + (s1 - Math.floor(s1)) * 2.9;
+    const th = (s2 - Math.floor(s2)) * TAU;
+    const ph = Math.acos(2 * (s3 - Math.floor(s3)) - 1);
+    MOTES.push({
+      x: r * Math.sin(ph) * Math.cos(th),
+      y: r * Math.sin(ph) * Math.sin(th),
+      z: r * Math.cos(ph) * 0.75,
+      size: 0.7 + ((i * 7) % 10) * 0.14,
+      color: i % 5 === 0 ? SAGE : (i % 7 === 0 ? AMBER : BONE),
+      phase: (i * 0.73) % TAU,
+    });
+  }
+
+  // =========================================================================
+  // 5. Application State & Camera
+  // =========================================================================
+  const CYCLE_DURATION = 30.0; // 10s per phase, 1 full 15-hop beat per phase
+
+  const state = {
+    playing: true,
+    storyTime: 0,
+    wallTime: 0,
+    pairMode: 'PAIR_A',
+    showOldRing: false,
+    // 3D orbit camera (slightly elevated to showcase closed 3-lobe torus loops)
+    yaw: 0.36,
+    pitch: 0.54,
+    zoom: 1.0,
+    targetYaw: 0.36,
+    targetPitch: 0.54,
+    targetZoom: 1.0,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+  };
+
+  // =========================================================================
+  // 6. DOM Elements & Controls
+  // =========================================================================
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+
+  const elEyebrow    = document.getElementById('hudEyebrow');
+  const elTitle      = document.getElementById('hudTitle');
+  const elDesc       = document.getElementById('hudDesc');
+  const elFormula    = document.getElementById('hudFormula');
+  const elPairBadge  = document.getElementById('telemPairBadge');
+  const elFrame      = document.getElementById('valFrame');
+  const elHop        = document.getElementById('valHop');
+  const elStratum    = document.getElementById('valStratum');
+  const elTurn       = document.getElementById('valTurn');
+  const elTurnBar    = document.getElementById('turnBar');
+  const elStatusPill = document.getElementById('statusPill');
+  const elStatus     = document.getElementById('valStatus');
+
+  const btnP1       = document.getElementById('btnP1');
+  const btnP2       = document.getElementById('btnP2');
+  const btnP3       = document.getElementById('btnP3');
+  const btnPairA    = document.getElementById('btnPairA');
+  const btnPairB    = document.getElementById('btnPairB');
+  const btnOldRing  = document.getElementById('btnOldRing');
+  const btnPlay     = document.getElementById('btnPlay');
+  const btnReset    = document.getElementById('btnReset');
+  const scrubber    = document.getElementById('scrubber');
+  const timeReadout = document.getElementById('timeReadout');
+
+  function jumpToPhase(phaseIdx) {
+    state.storyTime = (phaseIdx * (CYCLE_DURATION / 3)) + 0.05;
+    updatePhaseButtons(phaseIdx);
+  }
+  function updatePhaseButtons(activePhase) {
+    btnP1.classList.toggle('active', activePhase === 0);
+    btnP2.classList.toggle('active', activePhase === 1);
+    btnP3.classList.toggle('active', activePhase === 2);
+  }
+
+  btnP1.addEventListener('click', () => jumpToPhase(0));
+  btnP2.addEventListener('click', () => jumpToPhase(1));
+  btnP3.addEventListener('click', () => jumpToPhase(2));
+
+  btnPairA.addEventListener('click', () => {
+    state.pairMode = 'PAIR_A';
+    btnPairA.classList.add('active-sage');
+    btnPairB.classList.remove('active-sage');
+    elPairBadge.textContent = 'PAIR_A';
+  });
+  btnPairB.addEventListener('click', () => {
+    state.pairMode = 'PAIR_B';
+    btnPairB.classList.add('active-sage');
+    btnPairA.classList.remove('active-sage');
+    elPairBadge.textContent = 'PAIR_B';
+  });
+
+  btnOldRing.addEventListener('click', () => {
+    state.showOldRing = !state.showOldRing;
+    btnOldRing.classList.toggle('active', state.showOldRing);
+  });
+
+  btnPlay.addEventListener('click', () => {
+    state.playing = !state.playing;
+    btnPlay.textContent = state.playing ? 'Pause' : 'Play';
+  });
+
+  btnReset.addEventListener('click', () => {
+    state.targetYaw = 0.36;
+    state.targetPitch = 0.54;
+    state.targetZoom = 1.0;
+  });
+
+  scrubber.addEventListener('input', () => {
+    const frac = parseFloat(scrubber.value) / 1000;
+    state.storyTime = frac * CYCLE_DURATION;
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? 'Pause' : 'Play';
+    } else if (e.key === '1') jumpToPhase(0);
+    else if (e.key === '2') jumpToPhase(1);
+    else if (e.key === '3') jumpToPhase(2);
+  });
+
+  // Pointer orbit & wheel zoom
+  canvas.addEventListener('pointerdown', (e) => {
+    state.dragging = true;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!state.dragging) return;
+    const dx = e.clientX - state.lastX;
+    const dy = e.clientY - state.lastY;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    state.targetYaw += dx * 0.0065;
+    state.targetPitch = clamp(state.targetPitch + dy * 0.0055, -1.35, 1.35);
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    state.dragging = false;
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+  });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = Math.exp(-e.deltaY * 0.0011);
+    state.targetZoom = clamp(state.targetZoom * factor, 0.52, 2.35);
+  }, { passive: false });
+
+  // Resize handler
+  let W = 1, H = 1, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // =========================================================================
+  // 7. 3D Projection Engine (Z-up world coordinates)
+  // =========================================================================
+  let camCosY = 1, camSinY = 0, camCosP = 1, camSinP = 0;
+  let camDist = 4.7, fovScale = 700;
+
+  function updateCameraMatrices() {
+    state.yaw   = lerp(state.yaw,   state.targetYaw,   0.14);
+    state.pitch = lerp(state.pitch, state.targetPitch, 0.14);
+    state.zoom  = lerp(state.zoom,  state.targetZoom,  0.14);
+
+    camCosY = Math.cos(state.yaw);
+    camSinY = Math.sin(state.yaw);
+    camCosP = Math.cos(state.pitch);
+    camSinP = Math.sin(state.pitch);
+    camDist = 4.75 / state.zoom;
+    fovScale = Math.min(W, H) * 0.88;
+  }
+
+  function project(x, y, z) {
+    const x1 = x * camCosY - y * camSinY;
+    const y1 = x * camSinY + y * camCosY;
+    const y2 = y1 * camCosP - z * camSinP;
+    const z2 = y1 * camSinP + z * camCosP;
+    const depth = camDist - y2;
+    if (depth < 0.25) return null;
+    const s = fovScale / depth;
+    return {
+      sx: W * 0.5 + x1 * s,
+      sy: H * 0.505 - z2 * s,
+      depth,
+      scale: s,
+    };
+  }
+
+  // Depth-sorted 3D draw queue
+  const drawQueue = [];
+
+  function pushSegment(p0, p1, color, alpha, width, glow = 0) {
+    const a = project(p0[0], p0[1], p0[2]);
+    const b = project(p1[0], p1[1], p1[2]);
+    if (!a || !b) return;
+    const depth = (a.depth + b.depth) * 0.5;
+    const w = Math.max(0.6, width * ((a.scale + b.scale) * 0.5) * 0.0042);
+    drawQueue.push({
+      kind: 'seg',
+      depth,
+      x0: a.sx, y0: a.sy,
+      x1: b.sx, y1: b.sy,
+      color, alpha, width: w, glow,
+    });
+  }
+
+  function pushBead(pos, color, alpha, radiusWorld, glow = 1.0, ringOutline = false) {
+    const p = project(pos[0], pos[1], pos[2]);
+    if (!p) return;
+    const r = Math.max(1.2, radiusWorld * p.scale);
+    drawQueue.push({
+      kind: 'bead',
+      depth: p.depth,
+      x: p.sx, y: p.sy,
+      r, color, alpha, glow, ringOutline,
+    });
+  }
+
+  function pushDiamondVertex(pos, color, alpha, radiusWorld, labelText = '') {
+    const p = project(pos[0], pos[1], pos[2]);
+    if (!p) return;
+    const r = Math.max(3.5, radiusWorld * p.scale);
+    drawQueue.push({
+      kind: 'vertex',
+      depth: p.depth - 0.04,
+      x: p.sx, y: p.sy,
+      r, color, alpha, labelText,
+    });
+  }
+
+  function pushCallout(worldPos, text, subtext, color, offsetX = 28, offsetY = -18, alpha = 1.0) {
+    if (alpha <= 0.03) return;
+    const p = project(worldPos[0], worldPos[1], worldPos[2]);
+    if (!p) return;
+    drawQueue.push({
+      kind: 'label',
+      depth: p.depth - 0.8,
+      ax: p.sx, ay: p.sy,
+      ox: offsetX, oy: offsetY,
+      text, subtext, color, alpha,
+    });
+  }
+
+  function flushDrawQueue() {
+    drawQueue.sort((a, b) => b.depth - a.depth);
+    for (let i = 0; i < drawQueue.length; i++) {
+      const item = drawQueue[i];
+      if (item.kind === 'seg') {
+        if (item.glow > 0) {
+          ctx.beginPath();
+          ctx.moveTo(item.x0, item.y0);
+          ctx.lineTo(item.x1, item.y1);
+          ctx.strokeStyle = rgba(item.color, item.alpha * 0.23 * item.glow);
+          ctx.lineWidth = item.width * (2.6 + item.glow * 1.4);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(item.x0, item.y0);
+        ctx.lineTo(item.x1, item.y1);
+        ctx.strokeStyle = rgba(item.color, item.alpha);
+        ctx.lineWidth = item.width;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      } else if (item.kind === 'bead') {
+        if (item.glow > 0) {
+          const gr = item.r * (2.6 + item.glow * 1.3);
+          const grad = ctx.createRadialGradient(item.x, item.y, item.r * 0.2, item.x, item.y, gr);
+          grad.addColorStop(0, rgba(item.color, clamp(item.alpha * 0.55 * item.glow, 0, 1)));
+          grad.addColorStop(0.45, rgba(item.color, clamp(item.alpha * 0.16 * item.glow, 0, 1)));
+          grad.addColorStop(1, rgba(item.color, 0));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(item.x, item.y, gr, 0, TAU);
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, item.r, 0, TAU);
+        ctx.fillStyle = rgba(item.color, item.alpha);
+        ctx.fill();
+        if (item.r > 2.4) {
+          ctx.beginPath();
+          ctx.arc(item.x - item.r * 0.22, item.y - item.r * 0.22, item.r * 0.42, 0, TAU);
+          ctx.fillStyle = rgba(BONE, item.alpha * 0.65);
+          ctx.fill();
+        }
+        if (item.ringOutline) {
+          ctx.beginPath();
+          ctx.arc(item.x, item.y, item.r * 1.65, 0, TAU);
+          ctx.strokeStyle = rgba(BONE, item.alpha * 0.78);
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+        }
+      } else if (item.kind === 'vertex') {
+        // Crisp diamond marker for the 3 frame-end (±I) vertices
+        const r = item.r;
+        ctx.beginPath();
+        ctx.moveTo(item.x, item.y - r);
+        ctx.lineTo(item.x + r, item.y);
+        ctx.lineTo(item.x, item.y + r);
+        ctx.lineTo(item.x - r, item.y);
+        ctx.closePath();
+        ctx.fillStyle = rgba(item.color, item.alpha * 0.22);
+        ctx.fill();
+        ctx.strokeStyle = rgba(item.color, item.alpha * 0.92);
+        ctx.lineWidth = 1.35;
+        ctx.stroke();
+        if (item.labelText) {
+          ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = rgba(item.color, item.alpha * 0.85);
+          ctx.fillText(item.labelText, item.x, item.y - r - 3);
+        }
+      } else if (item.kind === 'label') {
+        const lx = item.ax + item.ox;
+        const ly = item.ay + item.oy;
+        const alignRight = item.ox < 0;
+
+        ctx.beginPath();
+        ctx.moveTo(item.ax, item.ay);
+        ctx.lineTo(lx, ly);
+        ctx.strokeStyle = rgba(item.color, 0.48 * item.alpha);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(item.ax, item.ay, 2.3, 0, TAU);
+        ctx.fillStyle = rgba(item.color, 0.9 * item.alpha);
+        ctx.fill();
+
+        ctx.textAlign = alignRight ? 'right' : 'left';
+        ctx.textBaseline = 'middle';
+        const tx = lx + (alignRight ? -6 : 6);
+
+        ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        ctx.fillStyle = rgba(item.color, 0.96 * item.alpha);
+        ctx.fillText(item.text, tx, ly - (item.subtext ? 6 : 0));
+
+        if (item.subtext) {
+          ctx.font = '400 10px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillStyle = rgba(BONE, 0.68 * item.alpha);
+          ctx.fillText(item.subtext, tx, ly + 7);
+        }
+      }
+    }
+    drawQueue.length = 0;
+  }
+
+  // =========================================================================
+  // 8. Closed 15-Hop, 3-Frame Torus Braid Geometry
+  // =========================================================================
+
+  // Periodic vertical wave that crosses 0 EXACTLY at the 2 encounter hops
+  // per frame (u1, u2) so Walker A (+zWave) and Walker B (-zWave) literally
+  // weave over/under and kiss at r = 0 at all 6 encounter points per beat!
+  function pairZProfile(uFrame, pairMode) {
+    // Hop centers inside each frame (1..5): 0.1, 0.3, 0.5, 0.7, 0.9
+    // PAIR_A: hops 1 & 4 -> u1 = 0.10, u2 = 0.70
+    // PAIR_B: hops 2 & 3 -> u1 = 0.30, u2 = 0.50
+    const u1 = pairMode === 'PAIR_A' ? 0.10 : 0.30;
+    const u2 = pairMode === 'PAIR_A' ? 0.70 : 0.50;
+    const uMid = (u1 + u2) * 0.5;
+    const halfSpan = (u2 - u1) * 0.5;
+    const cSpan = Math.cos(TAU * halfSpan);
+    const raw = Math.cos(TAU * (uFrame - uMid)) - cSpan;
+    if (raw >= 0) {
+      return (raw / (1 - cSpan)) * 0.20;
+    }
+    return (raw / (1 + cSpan)) * 0.24;
+  }
+
+  // Evaluate closed 3-lobe backbone curve C(s) for s in [0, 1) (15 hops = 3 frames)
+  // Returns { pos, T, N, B } orthonormal frame along the closed loop.
+  function evalLoopFrame(s, opts) {
+    const {
+      center, majorR, lobeAmp,
+      zAmp, zSign, pairMode,
+      tiltX = 0, rotZ = 0,
+    } = opts;
+
+    const sWrap = ((s % 1) + 1) % 1;
+    const phi = sWrap * TAU + rotZ;
+    const uFrame = (sWrap * 3) % 1;
+
+    function rawPos(sv) {
+      const sw = ((sv % 1) + 1) % 1;
+      const ph = sw * TAU + rotZ;
+      const uf = (sw * 3) % 1;
+      // 3-lobe modulation: gentle pinch at the 3 frame-end vertices (sw = 0, 1/3, 2/3)
+      // and smooth outward bulge across the 3 frame interiors
+      const r = majorR * (1 - lobeAmp * Math.cos(3 * (sw * TAU)));
+      let x = r * Math.cos(ph);
+      let y = r * Math.sin(ph);
+      let z = zAmp * zSign * pairZProfile(uf, pairMode);
+
+      if (tiltX !== 0) {
+        const cT = Math.cos(tiltX), sT = Math.sin(tiltX);
+        const y1 = y * cT - z * sT;
+        const z1 = y * sT + z * cT;
+        y = y1; z = z1;
+      }
+      return [center[0] + x, center[1] + y, center[2] + z];
+    }
+
+    const eps = 1e-4;
+    const pos = rawPos(sWrap);
+    const pFwd = rawPos(sWrap + eps);
+    const pBwd = rawPos(sWrap - eps);
+    const T = vNorm(vSub(pFwd, pBwd));
+
+    // Radial outward hint (smoothly periodic, zero Frenet flip)
+    let rad = [Math.cos(phi), Math.sin(phi), 0];
+    if (tiltX !== 0) {
+      const cT = Math.cos(tiltX), sT = Math.sin(tiltX);
+      rad = [rad[0], rad[1] * cT, rad[1] * sT];
+    }
+    const B = vNorm(vCross(T, rad));
+    const N = vNorm(vCross(B, T));
+    return { pos, T, N, B, uFrame };
+  }
+
+  // Draw a complete closed 15-hop, 3-frame RGB torus braid!
+  // Each strand cycles x -> y -> z once per frame and closes smoothly onto
+  // its exact starting slot after 15 hops (3 frames).
+  function addClosed15HopLoop(opts) {
+    const {
+      center, majorR, minorR,
+      lobeAmp = 0.13,
+      zAmp = 0.16,
+      zSign = 1,
+      pairMode = 'PAIR_A',
+      tiltX = 0,
+      rotZ = 0,
+      beatFrac = 0,        // 0..1 progress around the 15-hop loop
+      strandTwistPhase = 0,
+      highlightHops = [],  // within-frame hops [1,4] or [2,3]
+      showFrameVertices = true,
+      alpha = 0.96,
+      strandScale = 1.0,
+      glowBoost = 0.72,
+    } = opts;
+
+    const loopOpts = { center, majorR, lobeAmp, zAmp, zSign, pairMode, tiltX, rotZ };
+    const totalSegs = 150; // 10 segments per hop, exact multiple of 15
+
+    // Subtle centerline guide inside the braid
+    let prevC = null;
+    for (let i = 0; i <= totalSegs; i++) {
+      const s = i / totalSegs;
+      const fr = evalLoopFrame(s, loopOpts);
+      if (prevC) {
+        pushSegment(prevC, fr.pos, BONE, alpha * 0.14, 0.7, 0);
+      }
+      prevC = fr.pos;
+    }
+
+    // 3 RGB strands closing smoothly onto themselves after 15 hops:
+    // Total twist over 1 full beat (s: 0 -> 1) = 4 * TAU = 3 * (8*PI/3),
+    // which advances each strand by +2*PI/3 (mod 2*PI) per frame (x -> y -> z)
+    // and returns every strand to its exact starting slot at s = 1 (= s = 0)!
+    // Palindromic twist relaxation slows the twist right at the 3 frame-end vertices (±I).
+    for (let p = 0; p < 3; p++) {
+      let prev = null;
+      for (let i = 0; i <= totalSegs; i++) {
+        const s = i / totalSegs;
+        const fr = evalLoopFrame(s, loopOpts);
+        const framePos = s * 3; // 0..3
+        const uFrame = framePos - Math.floor(framePos);
+
+        // Smooth periodic twist angle: exact integer multiple of TAU at s = 1
+        const twistAngle = s * (4 * TAU)
+          - 0.28 * Math.sin(3 * s * TAU) // relaxes/untwists at frame ends (s = 0, 1/3, 2/3)
+          + p * (TAU / 3)
+          + strandTwistPhase;
+
+        // Slight pinch at the 3 frame-end vertices to make untwist (±I) unmistakable
+        const vertexNear = Math.pow(0.5 * (1 + Math.cos(3 * s * TAU)), 3);
+        const r = minorR * (1 - 0.24 * vertexNear);
+
+        const offset = vAdd(
+          vScale(fr.N, r * Math.cos(twistAngle)),
+          vScale(fr.B, r * Math.sin(twistAngle))
+        );
+        const pt = vAdd(fr.pos, offset);
+
+        if (prev) {
+          pushSegment(prev, pt, PHASE_RGB[p], alpha * 0.92, 1.75 * strandScale, glowBoost);
+        }
+        prev = pt;
+      }
+    }
+
+    // 15 discrete hop beads around the closed loop (3 frames × 5 hops)
+    for (let f = 0; f < 3; f++) {
+      for (let h = 1; h <= 5; h++) {
+        const globalHop = f * 5 + h; // 1..15
+        const s = (f + (h - 0.5) / 5) / 3;
+        const fr = evalLoopFrame(s, loopOpts);
+        const info = hopInfo(f, h);
+
+        // Distance from current beat cursor (wrapped around 1.0)
+        let ds = Math.abs(beatFrac - s);
+        if (ds > 0.5) ds = 1 - ds;
+        const isCurrent = ds < (0.5 / 15);
+        const isTarget = highlightHops.includes(h);
+
+        const beadR = (isCurrent ? 0.042 : (isTarget ? 0.030 : 0.021)) * strandScale;
+        const beadCol = isCurrent ? BONE : (isTarget ? AMBER : PHASE_RGB[info.axis]);
+        const beadGlow = isCurrent ? 1.9 : (isTarget ? 1.2 : 0.45);
+        pushBead(fr.pos, beadCol, alpha, beadR, beadGlow, isCurrent);
+      }
+    }
+
+    // 3 Frame-End Vertices (untwisted ±I) at s = 0, 1/3, 2/3
+    if (showFrameVertices) {
+      for (let f = 0; f < 3; f++) {
+        const sVert = f / 3;
+        const fr = evalLoopFrame(sVert, loopOpts);
+        pushDiamondVertex(fr.pos, BONE, alpha * 0.92, 0.046 * strandScale, f === 0 ? '±I (0/15)' : `±I (f${f})`);
+      }
+    }
+  }
+
+  // Glowing 3D Ring oriented perpendicular to an arbitrary axis (default Z-up)
+  function addOrientedRing3D(center, normal, radius, color, alpha, width, glow, segments = 44, dashed = false) {
+    const n = vNorm(normal);
+    const ref = Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    const u = vNorm(vCross(n, ref));
+    const v = vNorm(vCross(n, u));
+
+    let prev = null;
+    for (let i = 0; i <= segments; i++) {
+      const a = (i / segments) * TAU;
+      const pt = vAdd(
+        center,
+        vAdd(vScale(u, radius * Math.cos(a)), vScale(v, radius * Math.sin(a)))
+      );
+      if (prev && (!dashed || i % 2 === 1)) {
+        pushSegment(prev, pt, color, alpha, width, glow);
+      }
+      prev = pt;
+    }
+  }
+
+  // Faint 1-cell/frame reach box wireframe (from grid.rs)
+  function addReachBox(center, halfSize, alpha, pulse) {
+    const [cx, cy, cz] = center;
+    const h = halfSize * (1 + pulse * 0.03);
+    const corners = [
+      [cx - h, cy - h, cz - h], [cx + h, cy - h, cz - h],
+      [cx + h, cy + h, cz - h], [cx - h, cy + h, cz - h],
+      [cx - h, cy - h, cz + h], [cx + h, cy - h, cz + h],
+      [cx + h, cy + h, cz + h], [cx - h, cy + h, cz + h],
+    ];
+    const edges = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7],
+    ];
+    for (let i = 0; i < edges.length; i++) {
+      const [a, b] = edges[i];
+      pushSegment(corners[a], corners[b], SAGE, alpha, 0.55, 0);
+    }
+  }
+
+  // Old Static External Ring + Rod (optional comparison overlay)
+  function addOldExternalRing(center, radius, alpha) {
+    const metalCol = [165, 162, 155];
+    addOrientedRing3D(center, [0, 0, 1], radius, metalCol, alpha * 0.72, 2.2, 0.15, 44, true);
+    addOrientedRing3D(center, [0, 0, 1], radius * 1.12, AMBER, alpha * 0.36, 1.0, 0.1, 44, true);
+    const rodStart = [center[0] - radius * 1.12, center[1], center[2]];
+    const rodEnd   = [center[0] - radius * 1.12 - 0.45, center[1], center[2]];
+    pushSegment(rodStart, rodEnd, metalCol, alpha * 0.75, 2.4, 0.1);
+    pushBead(rodEnd, metalCol, alpha * 0.8, 0.034, 0.2);
+
+    pushCallout(
+      rodEnd,
+      'OLD: STATIC EXTERNAL RING',
+      'imposed from outside (not from encounter)',
+      metalCol, -16, -16, alpha
+    );
+  }
+
+  // 16 Even-Parity Words Orbiting Closed Core (Phase 3)
+  function addSixteenWordOrbit(center, orbitRadius, t, alpha) {
+    const activeIdx = (15 + Math.floor(t / 1.9)) % 16;
+
+    addOrientedRing3D(center, [0, 0, 1], orbitRadius, BONE, alpha * 0.15, 0.75, 0, 64, true);
+
+    for (let i = 0; i < 16; i++) {
+      const w = WORDS_16[i];
+      const ang = i * (TAU / 16) + t * 0.15;
+      const r = orbitRadius + (w.beat === 1 ? 0.05 : -0.03);
+      const z = center[2] + w.q6 * 0.042;
+      const pt = [center[0] + r * Math.cos(ang), center[1] + r * Math.sin(ang), z];
+
+      const isActive = (i === activeIdx);
+      const col = wordColor(w);
+
+      // Tether line from outer read ring rim to orbiting word
+      const rim = [
+        center[0] + 0.62 * Math.cos(ang),
+        center[1] + 0.62 * Math.sin(ang),
+        center[2],
+      ];
+      pushSegment(rim, pt, isActive ? AMBER : col, alpha * (isActive ? 0.65 : 0.18), isActive ? 1.3 : 0.65, isActive ? 0.8 : 0);
+      pushBead(pt, isActive ? BONE : col, alpha * (isActive ? 1.0 : 0.82), isActive ? 0.040 : 0.023, isActive ? 1.7 : 0.65, isActive);
+
+      if (isActive) {
+        const bitStr = w.bits.join('');
+        pushCallout(
+          pt,
+          `WORD ${bitStr} · ${wordRole(w)}`,
+          `16 even-parity words · q = ${w.q6 > 0 ? '+' : ''}${w.q6}/6`,
+          AMBER, 20, -16, alpha
+        );
+      }
+    }
+  }
+
+  // 3-Copy Return Algebra Channels: 0 <-> 1 <-> 2 (K_m = B† U0^-m P_enc U0^m B)
+  function addReturnAlgebraChannels(center, majorR, t, alpha) {
+    const rNode = majorR * 0.92;
+    const zNode = -0.34;
+    const nodes = [];
+    for (let m = 0; m < 3; m++) {
+      const ang = m * (TAU / 3) + t * 0.08;
+      nodes.push([
+        center[0] + rNode * Math.cos(ang),
+        center[1] + rNode * Math.sin(ang),
+        center[2] + zNode,
+      ]);
+    }
+
+    for (let m = 0; m < 3; m++) {
+      const a = nodes[m];
+      const b = nodes[(m + 1) % 3];
+      const segs = 16;
+      let prev = null;
+      for (let s = 0; s <= segs; s++) {
+        const u = s / segs;
+        const arch = Math.sin(u * Math.PI) * 0.12;
+        const pt = [
+          lerp(a[0], b[0], u),
+          lerp(a[1], b[1], u),
+          lerp(a[2], b[2], u) - arch,
+        ];
+        if (prev) {
+          pushSegment(prev, pt, SAGE, alpha * 0.68, 1.35, 0.65);
+        }
+        prev = pt;
+      }
+
+      const pu = (t * 0.62 + m * 0.33) % 1;
+      const archP = Math.sin(pu * Math.PI) * 0.12;
+      const pulsePt = [
+        lerp(a[0], b[0], pu),
+        lerp(a[1], b[1], pu),
+        lerp(a[2], b[2], pu) - archP,
+      ];
+      pushBead(pulsePt, AMBER, alpha * 0.95, 0.023, 1.3);
+      pushBead(a, SAGE, alpha * 0.95, 0.038, 1.1, true);
+    }
+
+    pushCallout(
+      nodes[1],
+      '3-COPY RETURN CHANNELS (0 ↔ 1 ↔ 2)',
+      'K_m = B† U₀⁻ᵐ P_enc U₀ᵐ B',
+      SAGE, -22, 22, alpha
+    );
+  }
+
+  // Neighbouring Closed 15-Hop Object + Polar Gauge Link L_yx (Phase 3)
+  function addNeighbourAndGaugeLink(coreCenter, neighCenter, t, beatFrac, pairMode, alpha) {
+    // Neighbouring closed 15-hop interlocked object (compact)
+    addClosed15HopLoop({
+      center: neighCenter,
+      majorR: 0.36,
+      minorR: 0.052,
+      lobeAmp: 0.11,
+      zAmp: 0.25,
+      zSign: 1,
+      pairMode,
+      tiltX: 0.22,
+      rotZ: t * 0.18,
+      beatFrac,
+      strandTwistPhase: -t * 0.7,
+      showFrameVertices: false,
+      alpha: alpha * 0.85,
+      strandScale: 0.76,
+      glowBoost: 0.65,
+    });
+    addClosed15HopLoop({
+      center: neighCenter,
+      majorR: 0.36,
+      minorR: 0.052,
+      lobeAmp: 0.11,
+      zAmp: 0.25,
+      zSign: -1,
+      pairMode,
+      tiltX: 0.22,
+      rotZ: t * 0.18,
+      beatFrac,
+      strandTwistPhase: -t * 0.7 + Math.PI,
+      showFrameVertices: false,
+      alpha: alpha * 0.78,
+      strandScale: 0.72,
+      glowBoost: 0.55,
+    });
+    addOrientedRing3D(neighCenter, [0, 0.22, 1], 0.42, AMBER, alpha * 0.78, 1.6, 1.0);
+
+    // Polar Gauge Link L_yx connecting coreCenter -> neighCenter
+    const segs = 28;
+    const pStart = [coreCenter[0] + 0.64, coreCenter[1], coreCenter[2]];
+    const pEnd   = [neighCenter[0] - 0.42, neighCenter[1], neighCenter[2]];
+
+    let prev = null;
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const env = Math.sin(u * Math.PI);
+      const helicalR = 0.055 * env;
+      const ang = u * TAU * 3.0 - t * 3.4;
+      const pt = [
+        lerp(pStart[0], pEnd[0], u),
+        lerp(pStart[1], pEnd[1], u) + helicalR * Math.cos(ang),
+        lerp(pStart[2], pEnd[2], u) + helicalR * Math.sin(ang),
+      ];
+      if (prev) {
+        const col = mixRGB(SAGE, AMBER, 0.45 + 0.45 * Math.sin(u * Math.PI));
+        pushSegment(prev, pt, col, alpha * 0.9, 1.65, 1.0);
+      }
+      prev = pt;
+    }
+
+    pushSegment(pStart, pEnd, BONE, alpha * 0.28, 0.85, 0.2);
+    for (let k = 0; k < 3; k++) {
+      const pu = (t * 0.55 + k / 3) % 1;
+      const pt = [
+        lerp(pStart[0], pEnd[0], pu),
+        lerp(pStart[1], pEnd[1], pu),
+        lerp(pStart[2], pEnd[2], pu),
+      ];
+      pushBead(pt, AMBER, alpha, 0.026, 1.5);
+    }
+
+    const midGauge = [
+      (pStart[0] + pEnd[0]) * 0.5,
+      (pStart[1] + pEnd[1]) * 0.5,
+      0.08,
+    ];
+    pushCallout(
+      midGauge,
+      'POLAR GAUGE LINK L_yx',
+      'holonomy transport to neighbour object',
+      AMBER, 0, -28, alpha
+    );
+    pushCallout(
+      [neighCenter[0], neighCenter[1], 0.42],
+      'NEIGHBOURING CLOSED OBJECT',
+      '15-hop core · v ∘ T = h ∘ v',
+      BONE, 14, -14, alpha * 0.9
+    );
+  }
+
+  // =========================================================================
+  // 9. Narrative HUD Update
+  // =========================================================================
+  let lastPhaseShown = -1;
+
+  function updateNarrativeHUD(phaseIdx, frameIdx, hop1to5, globalHop1to15, accumSteps, totalTurnsSmooth) {
+    if (phaseIdx !== lastPhaseShown) {
+      lastPhaseShown = phaseIdx;
+      updatePhaseButtons(phaseIdx);
+      if (phaseIdx === 0) {
+        elEyebrow.textContent = 'RELATIONAL CLOSURE ARCHITECTURE · PHASE 1 OF 3';
+        elTitle.textContent   = 'Separate — Two Closed 15-Hop Bare Holons';
+        elDesc.textContent    = 'Each bare holon closes over 15 hops (3 frames × 5 palindromic hops) as a 3-lobe RGB torus braid. The 3 strands cycle x→y→z once around the loop and return to their starting slots at hop 15 = hop 0, untwisting to ±I at the 3 frame-end vertices.';
+        elFormula.textContent = 'U_total = U_A ⊗ U_B · 15-hop closed loops · copy classes locked (0 | 1)';
+      } else if (phaseIdx === 1) {
+        elEyebrow.textContent = 'RELATIONAL CLOSURE ARCHITECTURE · PHASE 2 OF 3';
+        elTitle.textContent   = 'Seeing Each Other — Interlocking 15-Hop Loops';
+        elDesc.textContent    = 'The two closed 15-hop loops weave together and kiss locally (r = 0) at all 6 interior hop strata per beat (PAIR_A: hops 1,4 or PAIR_B: hops 2,3). Each contact ignites a glowing read ring right at the intersection, accumulating θ = π/24 × 6 = π/4.';
+        elFormula.textContent = 'U_enc = exp(−i θ G_AB) · 6 interior contacts · witness P T Q ≠ 0';
+      } else {
+        elEyebrow.textContent = 'RELATIONAL CLOSURE ARCHITECTURE · PHASE 3 OF 3';
+        elTitle.textContent   = 'Closed Relational Object — Fused 15-Hop Core (RCA)';
+        elDesc.textContent    = 'The two interlocked 15-hop loops fuse into a single persistent correlated core (v ∘ T = h ∘ v), surrounded by the 16 even-parity words, 3-copy return-algebra channels (0 ↔ 1 ↔ 2), and polar gauge link L_yx to a neighbouring closed object.';
+        elFormula.textContent = 'v ∘ T = h ∘ v · K_m = B† U₀⁻ᵐ P_enc U₀ᵐ B · L_yx';
+      }
+    }
+
+    const [o, m, c] = frameAxes(frameIdx);
+    const info = hopInfo(frameIdx, hop1to5);
+    elFrame.textContent   = `${frameIdx} / 3 · (${AXIS_NAMES[o]}, ${AXIS_NAMES[m]}, ${AXIS_NAMES[c]})`;
+    elHop.textContent     = `${globalHop1to15} / 15 · h${hop1to5} (${info.label})`;
+    elStratum.textContent = info.stratum;
+
+    const frac = clamp(totalTurnsSmooth / 6, 0, 1);
+    elTurnBar.style.width = `${(frac * 100).toFixed(1)}%`;
+    if (accumSteps === 0) {
+      elTurn.textContent = '0  (0/6 · π/24)';
+    } else if (accumSteps >= 6) {
+      elTurn.textContent = 'π/4  (6/6 · π/24)';
+    } else {
+      elTurn.textContent = `${accumSteps}π/24  (${accumSteps}/6 · π/24)`;
+    }
+
+    elStatusPill.classList.remove('witness', 'closed');
+    if (phaseIdx === 0) {
+      elStatus.textContent = 'product state';
+    } else if (phaseIdx === 1) {
+      elStatusPill.classList.add('witness');
+      elStatus.textContent = 'witness pair P T Q ≠ 0';
+    } else {
+      elStatusPill.classList.add('closed');
+      elStatus.textContent = 'closed excitation';
+    }
+  }
+
+  // =========================================================================
+  // 10. Main Frame Render Loop
+  // =========================================================================
+  let lastTimestamp = performance.now();
+
+  function render(now) {
+    const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
+    lastTimestamp = now;
+
+    state.wallTime += dt;
+    if (state.playing) {
+      state.storyTime = (state.storyTime + dt) % CYCLE_DURATION;
+    }
+
+    if (!state.dragging && state.playing) {
+      state.targetYaw += dt * 0.055;
+    }
+
+    updateCameraMatrices();
+
+    const storyFrac = state.storyTime / CYCLE_DURATION;
+    scrubber.value = Math.round(storyFrac * 1000);
+    timeReadout.textContent = `${String(Math.round(storyFrac * 100)).padStart(2, '0')}%`;
+
+    const phaseDuration = CYCLE_DURATION / 3;
+    const phaseIdx = Math.min(2, Math.floor(state.storyTime / phaseDuration));
+    const phaseU = (state.storyTime - phaseIdx * phaseDuration) / phaseDuration; // 0..1 = 1 full 15-hop beat
+
+    const beatPos = phaseU * 3.0;         // 0..3 frames
+    const frameIdx = Math.min(2, Math.floor(beatPos));
+    const frameFrac = beatPos - frameIdx; // 0..1 inside current frame
+    const hop1to5 = Math.min(5, Math.floor(frameFrac * 5.0) + 1);
+    const globalHop1to15 = frameIdx * 5 + hop1to5;
+
+    const pairHops = state.pairMode === 'PAIR_A' ? [1, 4] : [2, 3];
+
+    // Encounter contact positions along s in [0, 1) (6 contacts per 15-hop beat)
+    const contactSList = [];
+    for (let f = 0; f < 3; f++) {
+      for (let k = 0; k < pairHops.length; k++) {
+        contactSList.push((f + (pairHops[k] - 0.5) / 5.0) / 3.0);
+      }
+    }
+
+    let accumSteps = 0;
+    let totalTurnsSmooth = 0;
+    if (phaseIdx === 0) {
+      accumSteps = 0;
+      totalTurnsSmooth = 0;
+    } else if (phaseIdx === 1) {
+      for (let i = 0; i < contactSList.length; i++) {
+        const cs = contactSList[i];
+        if (phaseU >= cs) accumSteps++;
+        totalTurnsSmooth += smoothstep((phaseU - (cs - 0.02)) / 0.04);
+      }
+    } else {
+      accumSteps = 6;
+      totalTurnsSmooth = 6;
+    }
+
+    updateNarrativeHUD(phaseIdx, frameIdx, hop1to5, globalHop1to15, accumSteps, totalTurnsSmooth);
+
+    // Clear Background (Deep Obsidian Radial Vignette)
+    const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.48, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+    bgGrad.addColorStop(0, '#101520');
+    bgGrad.addColorStop(0.52, '#090c13');
+    bgGrad.addColorStop(1, '#05060a');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ambient Vacuum Motes
+    for (let i = 0; i < MOTES.length; i++) {
+      const m = MOTES[i];
+      const pulse = 0.20 + 0.16 * Math.sin(state.wallTime * 0.9 + m.phase);
+      const p = project(m.x, m.y, m.z);
+      if (!p) continue;
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, m.size, 0, TAU);
+      ctx.fillStyle = rgba(m.color, pulse * clamp(4.2 / p.depth, 0.25, 1));
+      ctx.fill();
+    }
+
+    const t = state.wallTime;
+    const frameEndPulse = Math.exp(-Math.pow((frameFrac - 0.95) / 0.08, 2));
+
+    if (phaseIdx === 0) {
+      // =====================================================================
+      // PHASE 1: SEPARATE — Two Closed 15-Hop Bare Holons
+      // =====================================================================
+      const sep = 0.92;
+      const centerA = [-sep, 0, 0];
+      const centerB = [ sep, 0, 0];
+
+      addReachBox(centerA, 0.68, 0.12, frameEndPulse);
+      addReachBox(centerB, 0.68, 0.12, frameEndPulse);
+
+      // Walker A (copy class 0) — closed 15-hop 3-lobe torus braid
+      addClosed15HopLoop({
+        center: centerA,
+        majorR: 0.54,
+        minorR: 0.075,
+        lobeAmp: 0.15,
+        zAmp: 0.55,
+        zSign: 1,
+        pairMode: state.pairMode,
+        tiltX: 0.28,
+        rotZ: 0,
+        beatFrac: phaseU,
+        strandTwistPhase: -t * 0.35,
+        showFrameVertices: true,
+        alpha: 0.96,
+        glowBoost: 0.72,
+      });
+
+      // Walker B (copy class 1) — closed 15-hop 3-lobe torus braid
+      addClosed15HopLoop({
+        center: centerB,
+        majorR: 0.54,
+        minorR: 0.075,
+        lobeAmp: 0.15,
+        zAmp: 0.55,
+        zSign: -1,
+        pairMode: state.pairMode,
+        tiltX: 0.28,
+        rotZ: 0,
+        beatFrac: phaseU,
+        strandTwistPhase: -t * 0.35 + Math.PI / 3,
+        showFrameVertices: true,
+        alpha: 0.96,
+        glowBoost: 0.72,
+      });
+
+      // Subtle separation axis showing no correlation
+      pushSegment([0, 0, -0.56], [0, 0, 0.56], BONE, 0.16, 0.8, 0);
+
+      if (state.showOldRing) {
+        addOldExternalRing(centerA, 0.66, 0.90);
+      }
+
+      pushCallout([centerA[0], 0, 0.42], 'WALKER A · COPY CLASS 0', 'closed 15-hop loop (3 frames × 5 hops)', BONE, -22, -22, 0.95);
+      pushCallout([centerB[0], 0, 0.42], 'WALKER B · COPY CLASS 1', 'strands cycle x→y→z & close at hop 15', BONE, 22, -22, 0.95);
+      pushCallout([0, 0, -0.52], '3 FRAME-END VERTICES (±I)', 'untwisted · no encounter · product state', SAGE, 14, 18, 0.88);
+
+    } else if (phaseIdx === 1) {
+      // =====================================================================
+      // PHASE 2: SEEING EACH OTHER — Two Closed 15-Hop Loops Interlocking
+      // =====================================================================
+      const converge = smoothstep(phaseU / 0.14);
+      const sep = lerp(0.86, 0.0, converge);
+
+      const centerA = [-sep, 0, 0];
+      const centerB = [ sep, 0, 0];
+      const loopShared = {
+        majorR: 0.74,
+        minorR: 0.070,
+        lobeAmp: 0.14,
+        zAmp: 1.05,
+        pairMode: state.pairMode,
+        tiltX: 0.18,
+        rotZ: 0,
+      };
+
+      // Find nearest active contact point & intensity
+      let activeContactIdx = -1;
+      let encIntensity = 0;
+      for (let i = 0; i < contactSList.length; i++) {
+        let d = Math.abs(phaseU - contactSList[i]);
+        if (d > 0.5) d = 1 - d;
+        const pulse = Math.exp(-Math.pow(d / 0.032, 2));
+        if (pulse > encIntensity) {
+          encIntensity = pulse;
+          activeContactIdx = i;
+        }
+      }
+
+      addReachBox([0, 0, 0], 0.94, 0.12 + encIntensity * 0.09, encIntensity);
+
+      // Walker A (+zWave) & Walker B (-zWave) interlocking and kissing at all 6 interior contacts!
+      addClosed15HopLoop({
+        ...loopShared,
+        center: centerA,
+        zSign: 1,
+        beatFrac: phaseU,
+        strandTwistPhase: -t * 0.45,
+        highlightHops: pairHops,
+        showFrameVertices: true,
+        alpha: 0.96,
+        glowBoost: 0.78 + encIntensity * 0.5,
+      });
+
+      addClosed15HopLoop({
+        ...loopShared,
+        center: centerB,
+        zSign: -1,
+        beatFrac: phaseU,
+        strandTwistPhase: -t * 0.45 + Math.PI,
+        highlightHops: pairHops,
+        showFrameVertices: false,
+        alpha: 0.94,
+        glowBoost: 0.78 + encIntensity * 0.5,
+      });
+
+      // Draw glowing encounter read rings at the 6 interior contact points (r = 0)
+      if (converge > 0.35) {
+        let lastActivePos = null;
+        for (let i = 0; i < contactSList.length; i++) {
+          const cs = contactSList[i];
+          const fr = evalLoopFrame(cs, { ...loopShared, center: [0, 0, 0], zSign: 1 });
+          const visited = phaseU >= cs - 0.015;
+          const isHot = (i === activeContactIdx) && encIntensity > 0.15;
+
+          if (isHot) {
+            lastActivePos = fr.pos;
+            const ringR = 0.21 + encIntensity * 0.07;
+            // Self-igniting AMBER/BONE read ring right around the contact tangent!
+            addOrientedRing3D(fr.pos, fr.T, ringR, AMBER, converge * (0.45 + 0.55 * encIntensity), 2.8, 1.9);
+            addOrientedRing3D(fr.pos, fr.T, ringR * 0.88, BONE, converge * encIntensity * 0.9, 1.2, 0.9);
+            // Expanding witness shockwave
+            addOrientedRing3D(fr.pos, fr.T, ringR + (1 - encIntensity) * 0.26, SAGE, converge * encIntensity * 0.7, 1.15, 1.0);
+            // Local r = 0 ignition core
+            pushBead(fr.pos, BONE, converge * encIntensity, 0.056, 2.3, true);
+          } else if (visited) {
+            // Persistent lit witness ring at already-visited contact points
+            addOrientedRing3D(fr.pos, fr.T, 0.17, AMBER, converge * 0.68, 1.65, 1.0);
+            pushBead(fr.pos, AMBER, converge * 0.85, 0.030, 1.2);
+          } else {
+            // Upcoming interior contact marker (subtle SAGE ring)
+            addOrientedRing3D(fr.pos, fr.T, 0.12, SAGE, converge * 0.25, 0.9, 0.2, 24, true);
+          }
+        }
+
+        // Cross-loop correlation filaments after first encounter
+        if (accumSteps > 0) {
+          const corrAlpha = clamp(accumSteps / 6, 0.2, 0.85);
+          for (let f = 0; f < 3; f++) {
+            const sMid = (f + 0.92) / 3;
+            const frA = evalLoopFrame(sMid, { ...loopShared, center: centerA, zSign: 1 });
+            const frB = evalLoopFrame(sMid, { ...loopShared, center: centerB, zSign: -1 });
+            pushSegment(frA.pos, frB.pos, SAGE, corrAlpha * 0.55, 1.1, 0.7);
+          }
+        }
+
+        if (lastActivePos) {
+          pushCallout(
+            lastActivePos,
+            'ENCOUNTER READ RING (r = 0)',
+            `contact ${Math.min(6, activeContactIdx + 1)}/6 · U_enc = exp(−i θ G_AB)`,
+            AMBER, 26, -18, 0.96
+          );
+        }
+      }
+
+      if (state.showOldRing) {
+        addOldExternalRing([-1.15, 0, 0], 0.34, 0.88);
+      }
+
+      const pairLabel = state.pairMode === 'PAIR_A'
+        ? 'PAIR_A · 6 EDGE-MIDDLE CONTACTS (HOPS 1, 4)'
+        : 'PAIR_B · 6 FACE-MIDDLE CONTACTS (HOPS 2, 3)';
+      pushCallout([0, 0, 0.56], pairLabel, `θ = π/24 × ${accumSteps} = ${accumSteps === 6 ? 'π/4' : accumSteps + 'π/24'}`, SAGE, -26, -16, 0.95);
+      if (accumSteps > 0) {
+        pushCallout([0, 0, -0.58], 'PRODUCT STATE BROKEN · P T Q ≠ 0', 'two 15-hop loops interlocked at interior strata', BONE, 18, 16, 0.92);
+      }
+
+    } else {
+      // =====================================================================
+      // PHASE 3: CLOSED RELATIONAL OBJECT (RCA) — Fused 15-Hop Core
+      // =====================================================================
+      const coreCenter  = [-0.48, 0, 0];
+      const neighCenter = [ 1.18, 0, 0];
+      const fadeIn = smoothstep(phaseU / 0.14);
+
+      addReachBox(coreCenter, 0.82, 0.11 * fadeIn, 0);
+
+      // Fused persistent correlated core: two tightly interlocked 15-hop closed loops
+      const coreLoop = {
+        center: coreCenter,
+        majorR: 0.52,
+        minorR: 0.062,
+        lobeAmp: 0.11,
+        zAmp: 0.42,
+        pairMode: state.pairMode,
+        tiltX: 0.18,
+        rotZ: t * 0.12,
+        beatFrac: phaseU,
+      };
+
+      addClosed15HopLoop({
+        ...coreLoop,
+        zSign: 1,
+        strandTwistPhase: -t * 0.65,
+        highlightHops: pairHops,
+        showFrameVertices: true,
+        alpha: 0.98,
+        strandScale: 1.0,
+        glowBoost: 0.95,
+      });
+
+      addClosed15HopLoop({
+        ...coreLoop,
+        zSign: -1,
+        strandTwistPhase: -t * 0.65 + Math.PI,
+        highlightHops: pairHops,
+        showFrameVertices: false,
+        alpha: 0.94,
+        strandScale: 0.94,
+        glowBoost: 0.85,
+      });
+
+      // Persistent glowing AMBER/BONE read ring wrapping the fused 15-hop core
+      addOrientedRing3D(coreCenter, [0, 0.18, 1], 0.60, AMBER, 0.95, 2.5, 1.6);
+      addOrientedRing3D(coreCenter, [0, 0.18, 1], 0.56, BONE,  0.80, 1.0, 0.8);
+      // Glowing local contact beads locked around the fused core
+      for (let i = 0; i < contactSList.length; i++) {
+        const fr = evalLoopFrame(contactSList[i], { ...coreLoop, zSign: 1 });
+        addOrientedRing3D(fr.pos, fr.T, 0.11, AMBER, 0.65 * fadeIn, 1.3, 0.9, 20);
+      }
+
+      // 16 Even-Parity Words orbiting the closed core
+      addSixteenWordOrbit(coreCenter, 0.92, t, fadeIn);
+
+      // 3-Copy Return-Algebra Channels (0 <-> 1 <-> 2)
+      addReturnAlgebraChannels(coreCenter, 0.52, t, fadeIn);
+
+      // Neighbouring closed 15-hop object + Polar Gauge Link L_yx
+      addNeighbourAndGaugeLink(coreCenter, neighCenter, t, phaseU, state.pairMode, fadeIn);
+
+      if (state.showOldRing) {
+        addOldExternalRing([coreCenter[0], coreCenter[1], 0.44], 0.56, 0.78);
+      }
+
+      pushCallout(
+        [coreCenter[0], coreCenter[1], 0.52],
+        'CLOSED RELATIONAL OBJECT (RCA)',
+        'fused 15-hop core · v ∘ T = h ∘ v',
+        BONE, -26, -18, 0.96
+      );
+    }
+
+    flushDrawQueue();
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

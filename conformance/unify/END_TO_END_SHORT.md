@@ -84,3 +84,12 @@ as a count of frames, and the first frame's fill.**
 - The act's chance at one loop: at the derived matching constant `-8/pi` (`1/alpha_U = 22.586`) the run finds no partner
   scale, the residual `-6.34` to `-9.22` (SPLIT-SPECTRUM-2, line E-D); 136.
 - One tan beta for the join and the top, and the excess's sign and size on the three-flavour walk; 136, 121.
+
+## Relational closure assembly (`RelationalEndToEnd.lean`)
+
+Proved in Lean (`RelationalEndToEnd.rca_end_to_end`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`; full steelman in `conformance/unify/STEELMAN_RCA_END_TO_END_2026-12-15.md`):
+
+- **Interior encounter strata:** `PAIR_A` (hops 1, 4 — edge middles) and `PAIR_B` (hops 2, 3 — face middles) spend the exact quarter-turn budget (`6 x pi/24 = pi/4`), share the cyclic far-corner reflection algebra and identical soft-colour form (`pair_strata`, `kept_six_twelfths`, `cyc_half_colour`, `complementary_soft_form`), and lift `(pi, pi, pi)` 141x from `3.60e-5` to `5.08e-3` with zero extra zeros on `48^3` (`ASTRA_SCREEN1_RESULTS_2026-12-15.md`).
+- **One-body obstructions:** any frame-boundary schedule stays in class 0 (`frame_boundary_schedule_one_class`), stationary mixing requires distinct word reductions (`stationary_mixing_requires_distinct_reductions`), and any heavy-doublet or rank-one form has zero commutator determinant (`heavyDoublet_comm_det`, `rank_one_no_CP`).
+- **Relational closure & covariant links:** `P T Q != 0` witnesses non-closure of a retained one-body projection (`relational_closure_witness`); the reversible cyclic correlation hull is the smallest `T`-invariant closed view (`cyclic_invariant`, `cyclic_minimal`, `cyclic_reversible`); projected transport between neighbouring closed subspaces transforms covariantly with covariant polar factor (`link_transform`, `polar_link_covariant`); the Cayley response of any unitary beat is Hermitian (`cayley_hermitian`).
+- **First decisive gate owed:** `RELATIONAL_RETURN_ALGEBRA_01` (`rank O = 3`, `dim A' = 1`, `D_u D_d != 0`, `||[H_u, H_d]||_F^2 > 0`, `Im det[H_u, H_d] != 0`) and `kept_prices.mjs` on `PAIR_A` / `PAIR_B`.

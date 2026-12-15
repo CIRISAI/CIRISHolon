@@ -76,14 +76,15 @@ export function firstContact(N,L,theta=Math.PI/24,q=-1/3) {
 // m other labels initially in the tag's parity class. Other classes never
 // meet the tag and cancel under partial trace. On a homogeneous product
 // state m ~ Binomial(N-1,1/8). f[m] is the response with m+1 occupants.
-export function linked(samples,N,beats,tolerance) {
+export function linked(samples,N,beats,tolerance,p=1/8) {
+  if(!Number.isFinite(p)||p<0||p>1) throw new RangeError('invalid thinning probability');
   if(!Number.isSafeInteger(N)||N<1||!samples.length||samples.length>Math.min(N,6) ||
       !Number.isSafeInteger(beats)||beats<1||!(tolerance>=0)||!Number.isFinite(tolerance))
     throw new RangeError('invalid linked expansion');
   const width=samples[0].length;
   if(![3,9].includes(width)||samples.some(v=>v.length!==width||!v.every(Number.isFinite)))
     throw new RangeError('inconsistent responses');
-  const m=N-1, p=1/8;
+  const m=N-1;
   let weight=1, mass=0, pmf=(1-p)**m, diff=samples;
   const sum=Array(width).fill(0), partial=Array(width).fill(0), orders=[];
   for(let k=0;k<samples.length;k++) {
@@ -101,7 +102,7 @@ export function linked(samples,N,beats,tolerance) {
       estimate:ok?sum.slice():null});
     diff=diff.slice(1).map((row,j)=>row.map((x,i)=>x-diff[j][i]));
     weight*=p*(m-k)/(k+1);
-    pmf*=p/(1-p)*(m-k)/(k+1);
+    pmf=p===1?Number(k+1===m):pmf*p/(1-p)*(m-k)/(k+1);
   }
   return orders;
 }
@@ -109,17 +110,23 @@ export function linked(samples,N,beats,tolerance) {
 // Cache the small conditional sectors once per box/probe and reuse for
 // each target population. Explicit memory preflight precedes every run.
 export async function cluster({L,populations,order=3,beats=1,tolerance=1e-6,workers=1,memoryMiB=1024,
-    axis=0,source=0,theta=Math.PI/24,q=-1/3,jet=true}) {
+    axis=0,source=0,theta=Math.PI/24,q=-1/3,jet=true,causal=true}) {
   if(!Array.isArray(populations)||!populations.length||populations.some(n=>!Number.isSafeInteger(n)||n<1)
     || !Number.isInteger(order)||order<1||order>6) throw new RangeError('invalid populations or order');
   const limit=Math.min(order,Math.max(...populations));
-  const {pages}=layout(limit,L,true,{relative:true,jet,memoryMiB});
+  if(!Number.isInteger(L)||L<2||L%2||L>65535||!Number.isSafeInteger(beats)||beats<1)
+    throw new RangeError('invalid even box or beat count');
+  // At the first pulse the state is still spatially constant. Each axis
+  // has at most 6t-1 remaining units (PAIR_B starts after X1 Y1 Z2).
+  const kernelL=causal?Math.min(L,12*beats):L;
+  const p=(kernelL/L)**3/8;
+  const {pages}=layout(limit,kernelL,true,{relative:true,jet,memoryMiB});
   const samples=[];
-  for(let N=1;N<=limit;N++) samples.push(await sample({N,L,beats,workers,axis,source,theta,q,jet,memoryMiB}));
+  for(let N=1;N<=limit;N++) samples.push(await sample({N,L:kernelL,beats,workers,axis,source,theta,q,jet,memoryMiB}));
   const runs=populations.map(N=>{
     let previous=null;
     const series=Array.from({length:beats},(_,t)=>{
-      const orders=linked(samples.slice(0,N).map(row=>row[t]),N,t+1,tolerance);
+      const orders=linked(samples.slice(0,N).map(row=>row[t]),N,t+1,tolerance,p);
       const last=orders.at(-1);
       const projector=last.ok?track(last.estimate.slice(0,3),previous,Math.hypot(...last.bound.slice(0,3))+1e-11):null;
       previous=projector;
@@ -127,5 +134,5 @@ export async function cluster({L,populations,order=3,beats=1,tolerance=1e-6,work
     });
     return {N,series};
   });
-  return {L,axis,source,jet,theta,q,tolerance,peakKernelMiB:pages/16,runs};
+  return {L,kernelL,p,axis,source,jet,theta,q,tolerance,peakKernelMiB:pages/16,runs};
 }

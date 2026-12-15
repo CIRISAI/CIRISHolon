@@ -57,7 +57,7 @@
       (br_if $lanes (i32.lt_u (local.get $k) (local.get $bytes))))
     (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $positions))))
 
-;; i sigma_a on the tagged (most significant) bit, one output component.
+;; i sigma_a on the selected spin bit, one output component.
 (func $isigma (param $p i32) (param $d i32) (param $a i32) (param $down i32) (result v128)
   (local $v v128)
   (if (i32.ne (local.get $a) (i32.const 2))
@@ -71,22 +71,21 @@
 ;; After shifting all three fields, apply the exact product rule for
 ;; exp(i w A sigma_a). Update the Hessian before overwriting the tangent.
 (func (export "nw_jet") (param $src i32) (param $first i32) (param $last i32)
-    (param $size i32) (param $bytes i32) (param $a i32) (param $weight f64)
-  (local $p i32) (local $end i32) (local $q i32) (local $r i32) (local $d i32)
+  (param $size i32) (param $bytes i32) (param $a i32) (param $weight f64) (param $d i32)
+  (local $p i32) (local $end i32) (local $q i32) (local $r i32)
   (local $down i32) (local $i i32) (local $w v128) (local $tw v128) (local $sq v128)
   (local.set $w (f64x2.splat (local.get $weight)))
   (local.set $tw (f64x2.add (local.get $w) (local.get $w)))
   (local.set $sq (f64x2.mul (local.get $w) (local.get $w)))
   (local.set $p (i32.add (local.get $src) (i32.mul (local.get $first) (local.get $bytes))))
   (local.set $end (i32.add (local.get $src) (i32.mul (local.get $last) (local.get $bytes))))
-  (local.set $d (i32.shr_u (local.get $bytes) (i32.const 1)))
   (block $done (loop $sites
     (br_if $done (i32.ge_u (local.get $p) (local.get $end)))
     (local.set $q (i32.add (local.get $p) (local.get $size)))
     (local.set $r (i32.add (local.get $q) (local.get $size)))
     (local.set $i (i32.const 0))
     (loop $hessian
-      (local.set $down (i32.ge_u (local.get $i) (local.get $d)))
+      (local.set $down (i32.ne (i32.and (local.get $i) (local.get $d)) (i32.const 0)))
       (v128.store (i32.add (local.get $r) (local.get $i))
         (f64x2.add (v128.load (i32.add (local.get $r) (local.get $i)))
           (f64x2.sub (f64x2.mul (local.get $tw) (call $isigma (i32.add (local.get $q) (local.get $i))
@@ -95,7 +94,7 @@
       (local.set $i (i32.add (local.get $i) (i32.const 16))) (br_if $hessian (i32.lt_u (local.get $i) (local.get $bytes))))
     (local.set $i (i32.const 0))
     (loop $tangent
-      (local.set $down (i32.ge_u (local.get $i) (local.get $d)))
+      (local.set $down (i32.ne (i32.and (local.get $i) (local.get $d)) (i32.const 0)))
       (v128.store (i32.add (local.get $q) (local.get $i))
         (f64x2.add (v128.load (i32.add (local.get $q) (local.get $i)))
           (f64x2.mul (local.get $w) (call $isigma (i32.add (local.get $p) (local.get $i))

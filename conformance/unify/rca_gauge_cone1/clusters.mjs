@@ -97,7 +97,8 @@ if(process.argv.includes('--bench')) {
   for(const L of [6,12,18,24]) {
     const order=3;
     const N=L**3/72, start=performance.now();
-    const result=await cluster({L,order,populations:[N],workers:4,memoryMiB:2560});
+    // Historical parity-only benchmark. The causal replay is in causal.mjs.
+    const result=await cluster({L,order,populations:[N],workers:4,memoryMiB:2560,causal:false});
     const last=result.runs[0].series[0].orders.at(-1);
     console.log(JSON.stringify({L,N,order,peakKernelMiB:result.peakKernelMiB,
       ms:performance.now()-start,firstPulse:firstContact(N,L),tail:last.tail,maxBound:Math.max(...last.bound),

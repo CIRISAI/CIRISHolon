@@ -121,6 +121,22 @@ theorem cone_iff_cross {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)
     rw [Real.sq_sqrt pos.le]
     fin_cases i <;> fin_cases j <;> simp [a, b, ← c, ← d, e, f, g, off, diag]
 
+/-- A matter response alone cannot select a speed if independent positive
+    electric and magnetic terms are allowed in the gauge action. For every
+    positive target squared speed, both total coefficients can be positive
+    with that ratio, keeping the matter contributions fixed. -/
+theorem independent_stiffness (E₀ B₀ v : ℝ) (hv : 0 < v) :
+    ∃ e b : ℝ, 0 < e ∧ 0 < b ∧ 0 < E₀ + e ∧ 0 < B₀ + b ∧
+      (B₀ + b) / (E₀ + e) = v := by
+  let t := max (max E₀ (B₀ / v)) 0 + 1
+  have ht : 0 < t := by unfold t; linarith [le_max_right (max E₀ (B₀ / v)) 0]
+  have h : max E₀ (B₀ / v) < t := by
+    unfold t; linarith [le_max_left (max E₀ (B₀ / v)) 0]
+  have hb := (div_lt_iff₀ hv).mp ((le_max_right _ _).trans_lt h)
+  refine ⟨t - E₀, t*v - B₀, sub_pos.mpr ((le_max_left _ _).trans_lt h), sub_pos.mpr hb, ?_⟩
+  rw [show E₀ + (t - E₀) = t by ring, show B₀ + (t*v - B₀) = t*v by ring]
+  exact ⟨ht, mul_pos ht hv, (div_eq_iff ht.ne').mpr (mul_comm _ _)⟩
+
 /-- Specialize the existing master theorem without accepting `EffectiveCone`
     as a premise. The kinetic identity and physical return data remain visible. -/
 theorem contact_end_to_end [FiniteDimensional ℂ E]
@@ -154,5 +170,6 @@ end CIRISHolon.ContactEndToEnd
 #print axioms CIRISHolon.ContactEndToEnd.pole_iff_ports
 #print axioms CIRISHolon.ContactEndToEnd.forced_solve
 #print axioms CIRISHolon.ContactEndToEnd.cone_iff_cross
+#print axioms CIRISHolon.ContactEndToEnd.independent_stiffness
 #print axioms CIRISHolon.ContactEndToEnd.shifted_zero
 #print axioms CIRISHolon.ContactEndToEnd.contact_end_to_end

@@ -14,10 +14,18 @@ function run(w,mem,id,workers,count,commands) {
   const first=Math.floor(id*count/workers), last=Math.floor((id+1)*count/workers);
   for(const [op,src,size,fields,...args] of commands) {
     if(op==='shift') {
-      const [dst,weight,...params]=args;
+      const [dst,weight,profile,...params]=args;
       for(let f=0;f<fields;f++) w.nw_shift(src+f*size,dst+f*size,first,last,...params);
       // The derivative update is tuple-local, so it needs no extra barrier.
-      if(fields===3 && weight) w.nw_jet(dst,first,last,size,params[6],params[2],weight);
+      if(fields===3 && weight) {
+        const apply=(i,end,t)=>w.nw_jet(dst,i,end,size,params[6],params[2],t,params[7]);
+        if(!profile) apply(first,last,weight);
+        else for(let i=first;i<last;) {
+          const block=Math.floor(i/profile.stride), end=Math.min(last,(block+1)*profile.stride);
+          apply(i,end,weight*profile.values[block%profile.values.length]);
+          i=end;
+        }
+      }
     } else {
       for(let f=0;f<fields;f++) w.nw_collide(src+f*size,first,last,...args,scratch+1024*id);
     }
@@ -131,14 +139,18 @@ function wait(worker) {
 }
 
 export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=false,
-    relative=false,jet=false,axis=0,source=0,memoryMiB=1024}) {
+    relative=false,jet=false,axis=0,source=0,memoryMiB=1024,transverse=null}) {
   const {side,V,count,bytes,start,size,pages,fields}=layout(N,L,evenSector,{relative,jet,memoryMiB});
+  if(transverse!==null && (!jet||relative||evenSector||source!==0||
+      ![0,1,2].includes(transverse)||axis===transverse))
+    throw new RangeError('collective transverse jet requires full coordinates and zero source');
+  const wave=transverse===null?null:Array.from({length:L},(_,i)=>Math.cos(2*Math.PI*i/L));
   if(!Number.isInteger(axis)||axis<0||axis>2||!Number.isFinite(source)||Math.abs(source)>524288)
     throw new RangeError('invalid tagged source');
   if(!Number.isInteger(workers)||workers<1||workers>4) throw new RangeError('workers must be 1..4');
   if(!Number.isFinite(q)||!Number.isFinite(theta)) throw new RangeError('nonfinite contact');
   const binary=readFileSync(new URL('./kernel_walkers_simd.wasm',import.meta.url));
-  if(createHash('sha256').update(binary).digest('hex')!=='f0929c725d8cc9f5462dfb01e6664aea7ca9fb8cf289e514ed596e6c9cd9d6f6') throw new Error('walker kernel digest mismatch');
+  if(createHash('sha256').update(binary).digest('hex')!=='474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583') throw new Error('walker kernel digest mismatch');
   const module=new WebAssembly.Module(binary);
   const memory=new WebAssembly.Memory({initial:pages,maximum:pages,shared:true});
   const w=new WebAssembly.Instance(module,{env:{memory}}).exports;
@@ -176,8 +188,10 @@ export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=
         for(let t=0;t<N;t++) {
           const j=inv?N-1-t:t;
           const anchor=relative && j===N-1;
-          const tag=j===0 && a===axis ? (inv?-weight:weight) : 0;
-          plan.push(['shift',src,size,fields,dst,tag,(anchor?1:V**j)*side**a,side,a,lo,hi,
+          const tag=(wave||j===0) && a===axis ? (inv?-weight:weight) : 0;
+          // Transverse links are constant along the hop, including weight two.
+          const profile=wave && tag ? {stride:V**j*side**transverse,values:wave} : null;
+          plan.push(['shift',src,size,fields,dst,tag,profile,(anchor?1:V**j)*side**a,side,a,lo,hi,
             inv?1:0,bytes,16<<(N-1-j),anchor?N:0,tag*source]);
           [src,dst]=[dst,src];
         }

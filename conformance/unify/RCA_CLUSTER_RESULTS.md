@@ -1,5 +1,8 @@
 # Tagged response at fixed density
 
+This is the parity-only replay (`causal:false`). The [causal tier](RCA_CAUSAL_RESULTS.md)
+gives the current digest, reduced box and source controls.
+
 The linked calculation reproduces the full three-walker spin response
 through two beats on `L=4` within `1.14e-13`. Third order runs on all four
 boxes. At the illustrative density `N/L³=1/72` only `L=6` is within the

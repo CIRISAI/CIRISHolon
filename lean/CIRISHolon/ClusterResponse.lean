@@ -21,6 +21,25 @@ theorem diff_average (p : ℝ) (f : ℕ → ℝ) (n i : ℕ) :
     simp only [average, ← ih]
     ring
 
+/-- A spectator first retained with probability q, then with p, is retained
+    with probability qp. The local observable inside the cone is arbitrary. -/
+theorem thinning (p q : ℝ) (f : ℕ → ℝ) (n j : ℕ) :
+    average q (fun k => average p f k j) n 0 = average (q*p) f n j := by
+  suffices h : ∀ i j, average q (fun k => average p f k j) n i =
+      average (q*p) (average p f i) n j by simpa [average] using h 0 j
+  induction n with
+  | zero => intros; rfl
+  | succ n ih =>
+    intro i j
+    have commute (g : ℕ → ℝ) (m l : ℕ) :
+        average (q*p) (fun x => (1-p)*g x + p*g (x+1)) m l =
+          (1-p)*average (q*p) g m l + p*average (q*p) g m (l+1) := by
+      induction m generalizing l with
+      | zero => rfl
+      | succ m step => simp only [average, step]; ring
+    simp only [average, ih, commute]
+    ring
+
 /-- Exact finite-population linked expansion for one component of the
     observable or either derivative. No thermodynamic limit is used. -/
 theorem linked (p : ℝ) (n : ℕ) (f : ℕ → ℝ) (i : ℕ) :
@@ -68,5 +87,6 @@ end
 end CIRISHolon.ClusterResponse
 
 #print axioms CIRISHolon.ClusterResponse.linked
+#print axioms CIRISHolon.ClusterResponse.thinning
 #print axioms CIRISHolon.ClusterResponse.tail_bound
 #print axioms CIRISHolon.ClusterResponse.first_pulse

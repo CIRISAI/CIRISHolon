@@ -8,7 +8,9 @@ pair-additive extension. The [cluster response tier](RCA_CLUSTER_RESULTS.md)
 computes analytic tagged-spin derivatives at fixed population density and
 rejects truncations outside the error budget. The [causal tier](RCA_CAUSAL_RESULTS.md)
 reduces the tagged box, measures added-label returns and differentiates
-collective transverse links on the aligned state. The original
+collective transverse links on the aligned state. The [occupation kernel](RCA_COLLECTIVE1_RESULTS.md)
+keeps the tag distinct, represents the uniform population by spin counts
+and resolves nonuniform spectators by momentum. The original
 10,870-byte WASM at `0fd14532` verifies transport of a spinor with three
 copies. It does not evolve the interacting state needed by the five bridges.
 The score is **15/18**. The [first joint run](RCA_GAUGE_CONE1_RESULTS.md)

@@ -1154,6 +1154,7 @@ The sources are opened in
   **Shared-memory N-walker tier (`RCA_N_WALKER_RESULTS.md`):** labelled equal-charge walkers, simultaneous pair-sum contact, full and common-parity sectors. Finite-density pole identification remains open.
   **Tagged cluster tier (`RCA_CLUSTER_RESULTS.md`):** full-box response replay to `1.14e-13`; third order within budget at `L=6` only at density `1/72`.
   **Causal replay (`RCA_CAUSAL_RESULTS.md`):** one-beat L=24 order three in 48.375 MiB; aligned-state addition and transverse controls passed; large-box response withheld.
+  **RCA-COLLECTIVE-1 (`RCA_COLLECTIVE1_RESULTS.md`):** exact through six labels; L=24 population tail `3.58e-11`, rank-one excitation bound above budget.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.

@@ -3,6 +3,8 @@
 const mode = process.argv[2] ?? 'contact';
 if (['contact', '--bench'].includes(mode)) {
   await import('./contact.mjs');
+} else if (mode === 'collective') {
+  await import('./collective.mjs');
 } else if (mode === 'channels') {
   await import('./channels.mjs');
   if(process.argv.includes('--bench')) await import('./causal.mjs');
@@ -13,5 +15,5 @@ if (['contact', '--bench'].includes(mode)) {
   console.error('Historical six-band replay: NOT-READ. No physical speed measurement.');
   await import('./legacy.mjs');
 } else {
-  throw new Error('Use contact, channels [--bench], clusters [--bench] or --bench; historical replay: gates, census or all');
+  throw new Error('Use contact, collective [--bench], channels [--bench], clusters [--bench] or --bench; historical replay: gates, census or all');
 }

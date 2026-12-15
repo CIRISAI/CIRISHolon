@@ -7,6 +7,7 @@
 #   ./build_relational_simd.sh src_relational_simd out.wasm
 #   ./build_relational_simd.sh --contact
 #   ./build_relational_simd.sh --walkers
+#   ./build_relational_simd.sh --collective
 #
 # No relaxed SIMD.
 # No bulk memory.
@@ -23,6 +24,16 @@ abs() {
 }
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ ${1:-} == --collective ]]; then
+    cd "$HERE"
+    out=kernel_collective_simd.wasm
+    wasm-tools parse src_collective_simd/collective.wat -o "$out"
+    wasm-tools validate --features=-relaxed-simd,-bulk-memory,-reference-types "$out"
+    wc -c "$out"
+    sha256sum "$out"
+    exit 0
+fi
 
 tier=relational_simd
 pages=48

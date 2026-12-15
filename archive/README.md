@@ -338,3 +338,12 @@ result as written on the day.
 | `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the straight line, steps 5, 6, 10 and 11, and the maximal |
 | `PRIOR_ART.md` | the prior art before C72 onward | `PRIOR_ART.md`: the rows of the hand, the ripples' epoch, the light families, the partners, the join's rate, the fill's run and the neutrino rows |
 | `GANTT3.md` | where the programme stood before that landing | `GANTT3.md`, rewritten whole |
+
+## 2026-12-15a
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the third landing of 2026-12-14's work and the hardening review's fixes | `STEELMAN.md`: the fair table's cells with their regimes, the proton cell and question 3 with the wall's symmetry, questions 4, 5, 9 and 10, "The partners", the owed edges and the chain's ledger |
+| `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "Derived", "In part", "Worked by hand" and "Owed" |
+| `PRIOR_ART.md` | the prior art before C95 | `PRIOR_ART.md`: C95, the step's face as the horizon's area quantum at `k = 16` |
+| `GANTT3.md` | where the programme stood on 2026-12-14 | `GANTT3.md`, rewritten whole |

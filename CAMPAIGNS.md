@@ -421,6 +421,14 @@ The sources are opened in
   benchmark; the finite boundary's root `110.0 +- 2.1` GeV (H-BELOW, the forecast); SPECTRUM-1's survivors `111.6` to
   `128.5` GeV, `772` within their own error (N-SOME, against the forecast N-NONE). Owed: the breaking of `Z_4^R` and its
   scale (87, 136), the spectrum campaign 136 fixes, read by this instrument.
+  The partner on the carrier (2026-12-15, `EndToEnd.link_partner_carrier`; `PartnerSpeed.lean`, `PartnerBeat.lean`,
+  `PartnerGauge.lean`, `PartnerTime.lean`, from `unify/partner-scale` at `c08f92f2`): at every strength in `(0, 1]` the
+  partner's frame is the word's beat, `2 cos omega cos K_b`; its one-loop pole shift at the origin is zero and the pair's
+  slope there is `w / (1 - cos theta) > 0`; a uniform potential moves its phases to `V +- omega` and a gauge phase passes
+  the spin trace. Light's two origin constants, the selectrons' `+1/(40 pi^2)` and the word's `-1/(40 pi^2)`, sum to zero
+  to `2.3e-6`, run on a host (`conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt`). PARTNER-SPEED-1 is staked as a
+  draft with its review (`PARTNER_SPEED1_STAKE.md`). The breaking that splits the partners carries R-charge `2`
+  (`wall_symmetry`, under 87).
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -1064,6 +1072,11 @@ The sources are opened in
   D-ZERO, below under 88), a convergent finding with Grisaru, Rocek and Siegel; every soft term on the record's boundary
   needs `Z_4^R` broken, and the wall's boundary conditions keep it (`PartnerBreak.lean`, `conformance/unify/PARTNER_BREAK.md`,
   branch `unify/partner-read1`). Owed: the breaking of `Z_4^R` and its scale.
+  The wall's symmetry (2026-12-15, `EndToEnd.wall_symmetry`, branch `lean/end-to-end-3`; `conformance/unify/END_TO_END.md`,
+  item 13): of the breakings of `Z_4^R` that lift the partners' soft terms, exactly those of R-charge `2` keep every
+  dimension-four breaker forbidden; a charge-`2` breaking opens the dimension-five proton operator and `10 10` at one power
+  of itself; an odd charge opens every dimension-four breaker. A convergent finding with Lee, Raby, Ratz, Ross, Schieren,
+  Schmidt-Hoberg and Vaudrevange (2011), credited (C84). Owed: the size of that breaking.
 
 - **113. The census of the weave (WORLDS-CENSUS-1).** The same beat cut into smaller steps, and each cut read from
   each of its steps: 2,048 worlds on the grid searched. BEAT-SURVEY-2 Part 1
@@ -1303,7 +1316,8 @@ about any sample of material.
   last move at frame `2.140e4` (`21330 < t < 21480`, `epoch_window`; `1.118e16` GeV, whole at `6.45e15` GeV), after the
   unified group breaks (`EndToEnd.order_of_events`), and asks the hand there at most `1.198e-5`
   (`hand_at_epoch_number`). With the hand read as the price difference, that ask is the read's strength within `1.96e-4`
-  of the one-price strength `0.946455` from the last move on (`EndToEnd.hand_at_last_move_diff`). FILL-WRITE-1 read (2026-12-14,
+  of the one-price strength `0.946455` at light's share `3/16`, and within `3.74e-4` at its measured floor `1 / 127.95`,
+  from the last move on (`EndToEnd.hand_at_last_move_diff`, `hand_at_last_move`). FILL-WRITE-1 read (2026-12-14,
   `conformance/omega/FILL_WRITE1_RESULTS.md`, amendment 1; instrument on `omega/fill-write1`, `58558a36`): line W fired
   W-INSIDE, `R_W = 0.9983161`, `|R_W - 1| + tol_R = 2.456e-3` inside `0.01`; line A fired A-AGREES with the derivation's
   `0.998384`; both the forecast. Owed: what holds the read's strength at the one-price strength from the last move on,
@@ -1357,6 +1371,11 @@ about any sample of material.
   `0.65072` for the packet (`(3 +- sqrt 3) / 2` with no spread), ratio `3.610` against `2 + sqrt 3`; read at the record's
   strength `2.3318` and `0.6532`, within `0.74 %` (line DL, G-LAW, met); the member is not selected. The rule's form is
   derived (`NuPass.lean`) and run.
+  NU-LOOP (2026-12-15, `lean/CIRISHolon/NuLoop.lean`, 10 theorems; `conformance/unify/NU_LOOP_NOTE.md`; branch
+  `unify/nu-dose1`): the looping's sign along the read does not give the table (`table_not_a_sign`); the 36 nodes'
+  handedness sums to zero, in each quasi-energy sector, run on a host (`node_sum_by_sector`, `nu_loop/nodes.txt`), a
+  convergent finding with Nielsen and Ninomiya; corner handedness and the record's weak bit are not functions of each
+  other (`corner_hand_vs_parity`).
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

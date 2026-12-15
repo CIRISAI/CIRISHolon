@@ -52,4 +52,5 @@ on three axes, `LightFamilies`); `c` the read's kept weight for the down word an
 ## The record
 
 - `lean/CIRISHolon/NextOrderMixing.lean`: 3 theorems (`joint_one_step`, `ratio_closed_form`, `ratio_change`), zero
-  errors, no `sorry`, no `axiom`.
+  errors, no `sorry`, no `axiom`. The plant (`ratio_change`'s `c' - c` made `c' + c`, namespace
+  renamed) is refused (exit 1).

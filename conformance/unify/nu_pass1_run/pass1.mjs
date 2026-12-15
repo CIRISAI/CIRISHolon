@@ -72,21 +72,40 @@ function band(w8, forceB = false) {
 }
 function vel1(k) { const c = k.map(Math.cos); const s = c[0] * c[1] * c[2]; return Math.sin(k[1]) * c[0] * c[2] / Math.sqrt(1 - s * s); }
 
-// the packet: 13 momenta m* + j, c_j = exp(-j^2/8) e^(-i q_j x0)
+// the packet: 13 momenta m* + j, c_j = exp(-j^2/8) e^(-i q_j x0); amendment 1: u_m follows the centre's band continuously
+function eigPlus(nh) { // +1 eigenvector of nhat . sigma
+  if (nh[2] > -0.5) { const nn = Math.hypot(1 + nh[2], nh[0], nh[1]); return [[(1 + nh[2]) / nn, 0], [nh[0] / nn, nh[1] / nn]]; }
+  const nn = Math.hypot(nh[0], nh[1], 1 - nh[2]); return [[nh[0] / nn, -nh[1] / nn], [(1 - nh[2]) / nn, 0]];
+}
 function packet(B, mb, opts = {}) {
-  const ms = [], cs = [], us = [], br = [];
+  const uc = band(B[mb.m]).u;
+  const ms = [], cs = [], us = [], ov = [], sg = [];
   let norm = 0;
   for (let j = -6; j <= 6; j++) {
     const m = (((mb.m + j) % NQ) + NQ) % NQ;
-    const bd = band(B[m], opts.plantBand && j === 0);
-    const amp = Math.exp(-j * j / 8), ph = -qm(j, L) * mb.x0;
-    ms.push(m); cs.push([amp * Math.cos(ph), amp * Math.sin(ph)]); us.push(bd.u); br.push(bd.branchA); norm += amp * amp;
+    const w8 = B[m]; const w = w8[0], z = -w8[1], y = w8[4], x = -w8[5]; const s = Math.hypot(x, y, z);
+    let u, sign = 1;
+    if (s < 1e-12) u = uc;
+    else {
+      const nh = [x / s, y / s, z / s];
+      const up = eigPlus(nh), um = eigPlus([-nh[0], -nh[1], -nh[2]]);
+      const dot = (p, q) => ca(cm(cj(p[0]), q[0]), cm(cj(p[1]), q[1]));
+      const op = Math.hypot(...dot(uc, up)), om = Math.hypot(...dot(uc, um));
+      let pickPlus = op >= om; if (opts.plantBand && j === 1) pickPlus = !pickPlus;
+      u = pickPlus ? up : um; sign = pickPlus ? 1 : -1;
+      const d = dot(uc, u); const r = Math.hypot(...d); const ph = [d[0] / r, -d[1] / r]; // multiply u by conj(d)/|d|
+      u = [cm(u[0], ph), cm(u[1], ph)];
+    }
+    const d2 = ca(cm(cj(uc[0]), u[0]), cm(cj(uc[1]), u[1]));
+    const amp = Math.exp(-j * j / 8), phs = -qm(j, L) * mb.x0;
+    ms.push(m); cs.push([amp * Math.cos(phs), amp * Math.sin(phs)]); us.push(u); ov.push(Math.hypot(...d2)); sg.push(sign); norm += amp * amp;
   }
   const sc = 1 / Math.sqrt(norm);
   const psi = Array.from({ length: N }, () => [0, 0]);
   ms.forEach((m, i) => { psi[2 * m] = cm([cs[i][0] * sc, cs[i][1] * sc], us[i][0]); psi[2 * m + 1] = cm([cs[i][0] * sc, cs[i][1] * sc], us[i][1]); });
-  const vbar = ms.reduce((acc, m, i) => acc + (cs[i][0] ** 2 + cs[i][1] ** 2) * sc * sc * vel1([mb.k[0], mb.k[1] + qm(m, L), mb.k[2]]), 0);
-  return { psi, br, vbar };
+  const vk = (m) => { const k = [mb.k[0], mb.k[1] + qm(m, L), mb.k[2]]; const c = k.map(Math.cos); const s = c[0] * c[1] * c[2]; return Math.abs(s) >= 1 ? 1 : vel1(k); };
+  const vbar = ms.reduce((acc, m, i) => acc + (cs[i][0] ** 2 + cs[i][1] ** 2) * sc * sc * sg[i] * vk(m), 0);
+  return { psi, ov, vbar };
 }
 // phi at sigma2, the kernel's phase reduced in integers
 function phi(s2) {
@@ -229,11 +248,11 @@ if (stage === 'ref32') {
   judge('G-ONE-PASS', green, cp >= 2);
 } else if (stage === 'band') {
   let green = true;
-  for (const [name, mb] of Object.entries(MEMBERS)) { const B = bq(block('fork', L, mb.k, FRAME, NREAD, MID), L); const pk = packet(B, mb); const one = pk.br.every((x) => x === pk.br[0]) && pk.br[0]; say(`  ${name}: 13 band vectors on branch A: ${one}; mean band speed ${pk.vbar.toFixed(6)} (v1 ${mb.v1.toFixed(6)})`); green = green && one; }
+  for (const [name, mb] of Object.entries(MEMBERS)) { const B = bq(block('fork', L, mb.k, FRAME, NREAD, MID), L); const pk = packet(B, mb); const mn = Math.min(...pk.ov); say(`  ${name}: least overlap with the centre's band vector ${mn.toFixed(6)} (bar ${Math.SQRT1_2.toFixed(6)}); mean band speed ${pk.vbar.toFixed(6)} (v1 ${mb.v1.toFixed(6)})`); green = green && mn >= Math.SQRT1_2; }
   const mb = MEMBERS.third_with; const B = bq(block('fork', L, mb.k, FRAME, NREAD, MID), L); const pk = packet(B, mb, { plantBand: true });
-  const mixed = !pk.br.every((x) => x === pk.br[0]);
-  say(`  plant (centre vector from branch B): mixed ${mixed}`);
-  judge('G-BAND', green, mixed);
+  const lo = Math.min(...pk.ov) < Math.SQRT1_2;
+  say(`  plant (j = +1 from the other band): least overlap ${Math.min(...pk.ov).toFixed(6)}`);
+  judge('G-BAND', green, lo);
 } else if (stage === 'trace') {
   let green = true, plant = false;
   for (const [name, mb] of Object.entries(MEMBERS)) {

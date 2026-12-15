@@ -8,6 +8,7 @@
 // <k|Theta h> = 1 before normalising (LightFamilies.lean, compressed_eigvec and overlap_is_one). So
 //     gamma_k Gamma_h = 4 / sum_J h_J^2 (theta_J - mu_k)^-2 ,   sum_k gamma_k Gamma_h = 4 Var_h(theta).
 //   node lf_closed.mjs <L> <turn: number or JSON [e0,e1,e2]> <file.flev> [tok]
+// f rises from -inf to +inf between neighbouring phases, so the bisection keeps the left end where f < 0.
 // The walk's beat is sixspin_axes.mjs's (place 0); the modes are the flev file's keys; Gamma_h is the flev file's rate_6.
 import { readFileSync } from 'node:fs';
 const L = Number(process.argv[2]), EPS = process.argv[3].startsWith('[') ? JSON.parse(process.argv[3]) : Number(process.argv[3]), F = process.argv[4];
@@ -32,7 +33,7 @@ for (const line of readFileSync(F, 'utf8').split('\n').filter(Boolean)) {
   // the five roots of f(mu) = sum_J 1 / (theta_J - mu), one between each pair of neighbouring phases (h_J^2 = 1/6 cancels)
   const ts = [...th].sort((a, b) => a - b), f = (mu) => th.reduce((s, x) => s + 1 / (x - mu), 0);
   const g = [];
-  for (let i = 0; i < 5; i++) { let a = ts[i], b = ts[i + 1]; const d = (b - a) * 1e-15; a += d; b -= d; for (let it = 0; it < 200; it++) { const m = (a + b) / 2; if (f(m) > 0) a = m; else b = m; } const mu = (a + b) / 2;
+  for (let i = 0; i < 5; i++) { let a = ts[i], b = ts[i + 1]; const d = (b - a) * 1e-15; a += d; b -= d; for (let it = 0; it < 200; it++) { const m = (a + b) / 2; if (f(m) < 0) a = m; else b = m; } const mu = (a + b) / 2;
     g.push(4 / (th.reduce((s, x) => s + 1 / (6 * (x - mu) ** 2), 0))); }
   const gs = [...g].sort((a, b) => a - b), lf = rates.slice(0, 5);
   ratio.push((lf.reduce((s, x) => s + x, 0) * Gh) / (4 * varh));

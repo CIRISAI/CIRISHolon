@@ -1,6 +1,6 @@
 # PARTNER-SCALE note: the partners' soft terms where nothing runs, the stop mixing they give, and the partner scale
 
-witness: `CIRISHolon.PartnerScale.finite_boundary` (`lean/CIRISHolon/PartnerScale.lean`: 4 definitions, 7 theorems,
+witness: `CIRISHolon.PartnerScale.finite_boundary` (`lean/CIRISHolon/PartnerScale.lean`: 4 definitions, 6 theorems,
 zero errors, no `sorry`, no `axiom`; the planted `A = M` refused, exit 1). Spine: `GaugeCarryPaid.carry_paid` and
 `b_zero_paid` (branch `unify/gauge-carry-paid`), `ForceWholeCarry.no_run_on`, `Whole.lean` (the family's third).
 Arithmetic: `conformance/unify/partner_scale/partner_scale.mjs` (`e094c586`, committed before it ran) and

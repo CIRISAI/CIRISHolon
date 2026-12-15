@@ -23,6 +23,7 @@ pub mod copies;
 pub mod line;
 // LANDSCAPE (kernel/SPEC_LANDSCAPE.md): the carrier's gap over a face of the zone, as the read's strength rises.
 pub mod landscape;
+pub mod partner_loop;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;
@@ -35,6 +36,8 @@ pub mod loop1;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
+pub mod hand5;
+pub mod mass8;
 pub mod nucleus3;
 pub mod read1r;
 

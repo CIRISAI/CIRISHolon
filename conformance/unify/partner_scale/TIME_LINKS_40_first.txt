@@ -1,0 +1,9 @@
+time_links: N = 40, lambda = 1 (beat walk, K_b F3); per V0^2, two selectrons, the zone mean
+G-SYM q = 1 steps (0.15708): pair form 1.4386409049e-4, per mode 1.4161028997e-4, |diff| 2.254e-6 (relative 1.567e-2); P-SYM (factor 2 dropped): per mode 1.117551e-2
+G-SYM q = 2 steps (0.31416): pair form 5.7785097680e-4, per mode 1.0353011673e-4, |diff| 4.743e-4 (relative 8.208e-1); P-SYM (factor 2 dropped): per mode 1.115647e-2
+G-W9 (i) E2sym(k; 0) at 2000 points: worst 0.000e+0
+G-W9 (ii) q = 0.2: zone mean 2.33523999e-4; P-SEAGULL: -2.197588e-2
+G-W9 (ii) q = 0.1: zone mean 6.21904654e-5  ratio 3.7550; P-SEAGULL: -2.214722e-2
+G-W9 (ii) q = 0.05: zone mean 1.74165818e-5  ratio 3.5708; P-SEAGULL: -2.219199e-2
+G-W9 (ii) q = 0.025: zone mean 4.53684152e-6  ratio 3.8389; P-SEAGULL: -2.220487e-2
+DONE

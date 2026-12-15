@@ -1,0 +1,8 @@
+partner_link: form F3, lambda = 1, zone grid N = 48 (shifted half a step)
+G-K0: K0 = kappa 1 at 500 points, worst residual 0.000e0; kappa = 2 s cos K_b worst 4.441e-16; GREEN
+  P-K0 (Hermitian part dropped): worst residual 3.285e0; convicts true
+G-CHARGE: W0^dagger OUT_0 = -i c 1 at 100 points, worst 2.006e-15; c in [2.999999999999996, 3.000000000000004]; GREEN
+G-MASSLESS: uniform link A_0, zone mean -2.198496e-4 (against a transverse link's at q = 0.1, -1.999966e-3)
+G-WARD staked: longitudinal 1.786033e-4 2.450451e-4 1.165305e-4 (ratios 0.73, 2.10); transverse -7.150694e-3 -1.780117e-3 -4.873812e-4 (ratios 4.02, 3.65)
+G-WARD P-WARD (mass undressed): longitudinal -5.025542e-4 6.637438e-5 7.117426e-5 (ratios -7.57, 0.93); transverse -7.648234e-3 -1.905538e-3 -5.186380e-4 (ratios 4.01, 3.67)
+DONE

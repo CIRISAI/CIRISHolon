@@ -1,0 +1,4 @@
+Phi 1 V 0.1: arccos(cos Phi cos V) = 1.00320450; Phi + V = 1.10000000, Phi - V = 0.90000000; first-order shift 0 (it is 3.2045e-3, second order) against +-0.1
+Phi 1 V 0.01: arccos(cos Phi cos V) = 1.00003210; Phi + V = 1.01000000, Phi - V = 0.99000000; first-order shift 0 (it is 3.2104e-5, second order) against +-0.01
+Phi 0.5 V 0.05: arccos(cos Phi cos V) = 0.50228287; Phi + V = 0.55000000, Phi - V = 0.45000000; first-order shift 0 (it is 2.2829e-3, second order) against +-0.05
+DONE

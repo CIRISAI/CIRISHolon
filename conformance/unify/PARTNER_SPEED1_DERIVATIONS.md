@@ -88,7 +88,24 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
    in HAND-6's normalisation of `S`, giving `C_O^phi` and `C_long^phi` as HAND-6's survey gave `-1/(40 pi^2)` and
    `1/(30 pi^2)`; its forms `Phi_E^phi`, `Phi_B^phi` and the origin's mean (the scalar cone is not covered by
    `ConeCount.origin_cancels`). Needs item 4's normalisation.
-6. **The Yukawa loop's Route R origin constant (B5).** The photino-selectron loop's constant on F, beside the electron's
+6. **The Yukawa loop's Route R origin constant: where it stops (2026-12-15).** The gauge loop's constant is derived on the
+   record from Route R's local form at the origin (`lorentz3c_runs/geometry/RESIDUE2.md` 1a, `RESIDUE3.md` section 2):
+   `Sigma_loc = -18 alpha + 18 beta n.sigma`, `alpha = -x/(2w(rho^2+x^2))`, `beta = -i rho/(2w(rho^2+x^2))`, `w = |l|` the
+   photon's phase a frame, `rho = 3(|l| + |l-p|)`, the block-summed Ward vertices `Phi = -3i`, `S_a = 3i sigma_a` (one
+   vertex in each of the beat's three frames), giving `(2/3 + ln[kappa^2/(xi^2 + (3p)^2)])/(16 pi^2)`. The same steps on
+   LORENTZ2's Yukawa loop give `Sigma_Y,loc = -2 n_V [ (1 - lhat.sigma)/2 c_u + (1 + lhat.sigma)/2 c_l ]` with
+   `c_u,l = 1/(2 Om (-x +- i rho))`, `Om = 3|l-p|` the selectron's phase, `lhat` the photino's axis, and `n_V` the square of
+   the block-summed Yukawa vertex. **The statement that stops it:** LORENTZ2's Yukawa vertex is defined on the single
+   frame ("one site, one frame", the first-order term of `exp(-i H_Y)`); on the beat the selectron is a beat object (its
+   frame is the beat's spin trace, `PartnerTrace`) while Route R's word and photon lines carry a vertex in each frame. The
+   record does not say whether the Yukawa step acts once a beat (with the selectron's beat frame, `n_V = 2`) or once in
+   each frame (`n_V = 2 x 9 = 18`, the gauge loop's count), and the constant scales with that choice by a factor `9`;
+   the photino's normalisation (a frame object paired with photon W, `Z = cos(w_B/6)`, or a beat object `U_beat(l/2)^2`)
+   moves it by the frame's `3` again. The ruling it asks, one sentence: where in the beat the Yukawa step acts and in
+   which time the photino is counted. With the ruling the local form, the bipolar integral and the gate against the
+   gauge loop's routing are arithmetic of RESIDUE3's kind.
+   Earlier wording of item 6:
+6-old. **The Yukawa loop's Route R origin constant (B5).** The photino-selectron loop's constant on F, beside the electron's
    `1 / (24 pi^2)` (in the continuum `Sigma_Y = Sigma_gauge` for a Weyl fermion, LORENTZ2 section 3: to be derived on
    F, not assumed), with the infrared gates G-IR(i), (ii) on the beat (F4).
 

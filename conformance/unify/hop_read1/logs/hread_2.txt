@@ -1,0 +1,11 @@
+grace-sched: 102028-8b29fd queued: holon:c118 hop-read1 hread_2, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102028-8b29fd running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs hread /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /home
+  M3H, third pair, the reader turned at every hop, placement (F) (by k1: + is k1 = +pi/4): G(+) 2.170505124e-3 G(-) 3.295478796e-3 Delta 1.124973672e-3 [3f526e7b485532ea] bar 2.8880e-12 F_min 0.570130 MINUS
+    by the direction on the beat: the k1 = +pi/4 member moves at -0.119136 (against the read), so the member moving with the read is taken more
+  C1H, first pair (+ is k1 = +pi/8, g = 0): G(+) 6.322217895e-5 G(-) 7.763314295e-3 Delta 7.700092116e-3 [3f7f8a21bd0f5041] bar 6.4324e-12 F_min 0.255979 MINUS
+  C1H: holds (the k1 = -pi/8 member taken more)
+  beside (i), placement (H), the plane held for the frame: G(+) 2.492053137e-3 G(-) 2.536800610e-3 Delta 4.474747269e-5 [3f0775e7744410c0] bar 2.5415e-12 F_min 0.647859 MINUS
+  beside (ii), shares by hop size, pi size / 72: G(+) 2.355459539e-3 G(-) 3.186566362e-3 Delta 8.311068233e-4 [3f4b3bd450146ca0] bar 2.8346e-12 F_min 0.580879 MINUS
+  beside (v), the CPT distance from the hop blocks: 1.983699e-15
+BRANCH: MINUS
+grace-sched: 102028-8b29fd done: rc 0, 12 s, need 0.02 GB (memory.peak 0.02, estimate 2)

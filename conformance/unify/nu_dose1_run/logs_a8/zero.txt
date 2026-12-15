@@ -1,0 +1,10 @@
+grace-sched: 085222-248f53 queued: holon:c118 nu-dose1 a8 zero, peak 0.5 GB (learned (3 runs, below the declared 2)), cap 3.5 GB, low, small (half the floor)
+grace-sched: 085222-248f53 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs zero /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+  first_with: max |F - 1| at h = 0: 9.992e-16 (bar 7.276e-12)
+  first_against: max |F - 1| at h = 0: 9.959e-14 (bar 7.276e-12)
+  third_with: max |F - 1| at h = 0: 7.949e-14 (bar 7.276e-12)
+  third_against: max |F - 1| at h = 0: 7.039e-14 (bar 7.276e-12)
+  rest: max |F - 1| at h = 0: 2.274e-13 (bar 7.276e-12)
+  plant (h = 2/512): max |F - 1| 5.749e-2
+G-ZERO GREEN; plant CONVICTED
+grace-sched: 085222-248f53 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)

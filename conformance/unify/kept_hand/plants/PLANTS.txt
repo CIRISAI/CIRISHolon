@@ -1,0 +1,7 @@
+Plants of lean/CIRISHolon/KeptLeak.lean (whole file, namespace renamed, one statement made false; lake env lean through grace-sched). KeptLeak.lean itself: rc 0, zero errors (095911-ad6c4a).
+K1_drops_P_plus.lean  done: rc 1  first error: lean:62:2: error: ring failed, ring expressions not equal
+K2_frame_sum.lean  done: rc 1  first error: lean:100:91: error: unsolved goals
+K3_cone_weight.lean  done: rc 1  first error: lean:121:6: error: linarith failed to find a contradiction
+K4_fixed_half.lean  done: rc 1  first error: lean:139:4: error: linarith failed to find a contradiction
+K5_repels_flipped.lean  done: rc 1  first error: lean:146:13: error: linarith failed to find a contradiction
+K6_WQ_old.lean  done: rc 1  first error: lean:159:42: error: unsolved goals

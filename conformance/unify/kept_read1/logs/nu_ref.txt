@@ -1,0 +1,7 @@
+grace-sched: 100049-6a19f6 queued: holon:c118 kept-read1 nu_ref, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 100049-6a19f6 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/../nu_dose1_run/nudose1.mjs ref /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/../nu_
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+grace-sched: 100049-6a19f6 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

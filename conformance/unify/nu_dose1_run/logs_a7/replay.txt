@@ -1,0 +1,7 @@
+grace-sched: 083734-df2b3e queued: holon:c118 nu-dose1 a7 replay, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 083734-df2b3e waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 4.5 GB projected free once running jobs reach their peaks
+grace-sched: 083734-df2b3e running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs replay /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+  L 12: 64 frames byte-equal (F(64) 9.898102598789e-1); plant differs
+  L 16: 64 frames byte-equal (F(64) 9.923203648655e-1); plant differs
+G-REPLAY GREEN; plant CONVICTED
+grace-sched: 083734-df2b3e done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

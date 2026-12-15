@@ -1,0 +1,39 @@
+3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel/fork.wasm
+410c2a81832b49ef716c0fb58add215638844825944e27db0d30f40fac8b946e  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel/plant_read.wasm
+e951003c9936ffa4d4e68a8b598eb75afa0c1305ffd1cb20d7a5e93505f8597c  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs
+71c47ae7a3eca8c9d055979befc0d9038caf43cef7e2a21bd63330540fb07782  /home/emoore/CIRISHolon/.claude/target-keptread/release/examples/kr1ref
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+G-FORK: NU-DOSE-1's fork 366 bodies, this fork 371; the first 366 byte-equal; new 5
+G-FORK GREEN; plant CONVICTED
+G-BEAT: B^r_m against certified sxr_block bit-equal (2 blocks x 3 frames x 32 modes); beat cosine -0.957106781186547 against -0.957106781186548; plant (frame 0 thrice) -1.000000000000000
+G-BEAT GREEN; plant CONVICTED
+G-SERIES: 6 beats, F kernel 0.994156516043194 0.988497147471346 0.982907531438801 0.977376129645707 0.971959028886827 0.966537448558868; referee bit-equal
+G-SERIES GREEN; plant CONVICTED
+G-PLACE: places at frames 0..17: 0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 0 2
+G-PLACE GREEN; plant CONVICTED
+G-KEPT: max word difference 2.776e-17 against 1.421e-13; plant 6.013e-3
+G-KEPT GREEN; plant CONVICTED
+G-MIX: max word difference 1.110e-16 against 1.421e-13; plant 1.535e-2
+G-MIX GREEN; plant CONVICTED
+G-FRESH: max word difference 5.551e-17 against 1.421e-13; plant (theta = pi/6, turn side) 3.101e-3
+G-FRESH GREEN; plant CONVICTED
+G-REPLAY-A8: Delta_3 -1.553700760e-6 [beba11180d57c800] against -1.553700760e-6 [beba11180d57c800]; plant (2 h_T) -4.865004176e-6
+G-REPLAY-A8 GREEN; plant CONVICTED
+G-MODE: largest eigen residual 2.238e-16 against 1.421e-14; plant 2.041e-1
+G-MODE GREEN; plant CONVICTED
+G-RANGE: least F over beats 1..171, four members 0.418780; plant (theta = pi/4) 0.195018
+G-RANGE GREEN; plant CONVICTED
+G-ZERO: largest |F - 1| at theta = 0 1.374e-13 against 1.462e-11; plant 5.495e-1
+G-ZERO GREEN; plant CONVICTED
+GATES-DONE

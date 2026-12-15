@@ -1,0 +1,8 @@
+grace-sched: 102308-cadfbe queued: holon:c118 kept-read1 a2 bit, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102308-cadfbe waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 3.0 GB projected free once running jobs reach their peaks
+grace-sched: 102308-cadfbe waits: the critical persist:persist-commit-hook-small is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 102308-cadfbe waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 4.8 GB projected free once running jobs reach their peaks
+grace-sched: 102308-cadfbe running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs bit /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRISH
+G-TURN: 32 drawn densities, sxr_turn and sxr_mixb against kr1ref: bit-equal on every word
+G-TURN GREEN; plant CONVICTED
+grace-sched: 102308-cadfbe done: rc 0, 3 s, need 0.05 GB (memory.peak 0.06, estimate 2)

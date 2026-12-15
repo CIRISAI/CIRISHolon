@@ -1,0 +1,6 @@
+grace-sched: 102824-c83694 queued: holon:c118 kept-read1 a2 zero, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102824-c83694 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 1.7 GB projected free once running jobs reach their peaks
+grace-sched: 102824-c83694 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs zero /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRIS
+G-ZERO: largest |F - 1| at theta = 0 1.374e-13 against 1.462e-11; plant 5.495e-1
+G-ZERO GREEN; plant CONVICTED
+grace-sched: 102824-c83694 done: rc 0, 2 s, need 0.02 GB (memory.peak 0.02, estimate 2)

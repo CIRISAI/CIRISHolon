@@ -1,0 +1,5 @@
+grace-sched: 101941-de360e queued: holon:c118 hop-read1 bit, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101941-de360e running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs bit /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /home/e
+G-TURN: 32 drawn densities, sxr_turn and sxr_mixb against kr1ref: bit-equal on every word
+G-TURN GREEN; plant CONVICTED
+grace-sched: 101941-de360e done: rc 0, 4 s, need 0.05 GB (memory.peak 0.06, estimate 2)

@@ -1,0 +1,5 @@
+grace-sched: 101950-0a40fb queued: holon:c118 hop-read1 hmix, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101950-0a40fb running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs hmix /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /home/
+G-MIX: max word difference 3.886e-16 against 1.421e-13; plant 1.535e-2
+G-MIX GREEN; plant CONVICTED
+grace-sched: 101950-0a40fb done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

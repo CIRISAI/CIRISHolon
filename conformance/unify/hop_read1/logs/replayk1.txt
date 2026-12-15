@@ -1,0 +1,5 @@
+grace-sched: 101951-0d5784 queued: holon:c118 hop-read1 replayk1, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101951-0d5784 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs replayk1 /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /h
+G-REPLAY-K1: Delta 1.594597168e-4 [3f24e6948982e840] against +1.594597168e-4 [3f24e6948982e840]; plant (theta = pi/6) -2.150872850e-3
+G-REPLAY-K1 GREEN; plant CONVICTED
+grace-sched: 101951-0d5784 done: rc 0, 1 s, need 0.02 GB (memory.peak 0.02, estimate 2)

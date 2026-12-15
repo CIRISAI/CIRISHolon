@@ -1,0 +1,12 @@
+NU-DOSE-1 amendment 5: adversarial review (one fresh reviewer, 2026-12-15), on the text committed at 6f4a8607. No BLOCKER.
+1 MAJOR  fallback pair ("the octave's own endpoints are the pair") interpolates outside the octave when j=0 is a TIE above zero.
+2 MAJOR  the edge by raw signs while k* is by classes; a sub-bar TIE can create or move the pair. Bracket by class, interpolate raw.
+3 MINOR  "last pair" is not the window's edge under several crossings; name the edge meant; print every sign change.
+4 MINOR  NO-EDGE-BELOW-HALF claims "the edge lies above 0.5"; a ladder can miss a dip; state what the rungs show.
+5 MINOR  EDGE and NO-EDGE do not require green gates and equal replays; say whether a refused rung above k* is NOT-READ; read all rungs or stop.
+6 MINOR  F_min over frames 64..512; the rounding bound needs F >= F_min over 1..t.
+7 MINOR  C1 printed against the third orbit's bar; give it the first orbit's own.
+8 MINOR  at large h G is the 64..512 slope after the first decay; name the regime.
+9 MINOR  replay wording "seven figures" vs the 5e-17 gate; h/2 is an added read.
+10 MINOR "what was seen" omits F_min 0.565889 (lambda*), 0.565410 and bar 9.673e-14 (ln 2).
+Checked: (2/512)*2**k equals (2/512)*2**(k-1)*2**(8/8) bit for bit, k = 1..7 (node). No Delta_3 computed at any staked point.

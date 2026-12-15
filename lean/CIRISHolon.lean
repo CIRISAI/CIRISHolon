@@ -132,3 +132,14 @@ import CIRISHolon.TurnBreak
 import CIRISHolon.OneSpeed
 import CIRISHolon.NuWeakRead
 import CIRISHolon.CarrierResponse
+import CIRISHolon.SchemeRead
+import CIRISHolon.SlowNodes
+import CIRISHolon.ReadStack
+import CIRISHolon.NuThirdRead
+import CIRISHolon.NuShareStrength
+import CIRISHolon.ReadTurnRule
+import CIRISHolon.KeptLeak
+import CIRISHolon.KeptMixing
+import CIRISHolon.ReaderWalks
+import CIRISHolon.NextOrderMixing
+import CIRISHolon.EndToEndShort

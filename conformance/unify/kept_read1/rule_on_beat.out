@@ -1,0 +1,16 @@
+record (frame): masses 1, 4, 12+6sqrt3 = 22.392305 gap 33.361021
+carried momenta, beat speeds along the line (band of arccos; the other band turns every sign):
+  fast k1>0: v=+1 heavy (g=0); fast k1<0: v=-1 mass 1.000000
+  third k1=+pi/4: v=-0.119136 mass 3.193701 ; k1=-pi/4: v=+0.119136 mass 5.155161
+  rest: v=-1/3 mass 2.250000 ; other band v=+1/3 mass 9.000000
+  triple lightest 1, third k1>0 3.193701, rest -1/3 2.250000: gap ratio 2.264548
+  triple lightest 1, third k1>0 3.193701, rest +1/3 9.000000: gap ratio 8.695911
+  triple lightest 1, third k1<0 5.155161, rest -1/3 2.250000: gap ratio 6.295554
+  triple lightest 1, third k1<0 5.155161, rest +1/3 9.000000: gap ratio 3.127970
+beat's own returning patterns (PERIOD-SPEEDS-1 Beat P, lattice 32), speed along one axis, mass with (v>0) and against (v<0):
+  period 3: |v| 0.17594 to 0.433013; with 5.8904 to 12.4427; against 2.8926 to 1.9479
+  period 4: |v| 0 to 1; with 4.0000 to inf; against 4.0000 to 1.0000
+  period 6: |v| 0.01651 to 0.560841; with 4.1354 to 20.7404; against 3.8711 to 1.6419
+  period 8: |v| 0 to 1; with 4.0000 to inf; against 4.0000 to 1.0000
+  period 16: |v| 0 to 1; with 4.0000 to inf; against 4.0000 to 1.0000
+  period 32: |v| 0 to 1; with 4.0000 to inf; against 4.0000 to 1.0000

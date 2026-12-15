@@ -1,0 +1,5 @@
+grace-sched: 102816-d11b4b queued: holon:c118 kept-read1 a2 kept, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102816-d11b4b running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs kept /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRIS
+G-KEPT: max word difference 2.776e-17 against 1.421e-13; plant 6.013e-3
+G-KEPT GREEN; plant CONVICTED
+grace-sched: 102816-d11b4b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

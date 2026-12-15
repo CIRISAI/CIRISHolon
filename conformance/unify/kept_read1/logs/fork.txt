@@ -1,0 +1,5 @@
+grace-sched: 100051-c6b6a0 queued: holon:c118 kept-read1 fork, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 100051-c6b6a0 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs fork /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRIS
+G-FORK: NU-DOSE-1's fork 366 bodies, this fork 371; the first 366 byte-equal; new 5
+G-FORK GREEN; plant CONVICTED
+grace-sched: 100051-c6b6a0 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

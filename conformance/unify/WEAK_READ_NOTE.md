@@ -140,6 +140,41 @@ side is a convention: **ties at quasi-energy `pi/2` go to the even side.** That 
 bit) and the frame's motion along a fixed axis; each beat adds the same turn (`beat_increment`), so it is one bit at
 every beat (`weakRead_every_beat`) and carries no part that breaks the copies' turn.
 
+## The read's strength: the kernel's window, the pass rule, and the record's strengths
+
+Read from `NU_DOSE1_RESULTS.md` and `NU_DOSE1_RESULTS_A4.md` (origin/main); nothing new run. Strength as
+`lambda = 2 (1 - e^-h)` (`NU_DOSE1_AMEND4.md`, line 14). `Delta_3 = G_against - G_with`: negative is the member with the
+read taken (the table, `33.361`), positive the member against (the mirror, `0.106`).
+
+**The window.** The member with the read is taken for `lambda` in `(lower, upper)`:
+- lower edge between `lambda = 0.0055166` (`h = 2.762136e-3`, `Delta_3 = +4.052e-12`) and `lambda = 0.0060152`
+  (`h = 3.012131e-3`, `-6.982e-12`); linear interpolation `lambda = 0.0056998` (`h = 2.853946e-3`);
+- upper edge between `lambda = 0.0077973` (`h = 2/512`, `-8.442e-11`) and `lambda* = 0.946455` (`h = 0.640986`,
+  `+1.028e-5`). Not bracketed closely: no read lies between. The grid point that halves the gap on the record's doubling
+  ladder is `h = 2 x 2/512 = 7.8125e-3` (`lambda = 0.015563`).
+
+**The pass rule carries no strength.** `passPhase` is the frame's quasi-energy times the dwell `1 / (1 - v)`; neither
+depends on `lambda`, so `pass_rows` gives the mirror (the member against) at every strength. Against the kernel's twelve
+reads it agrees at eight (`h/4` and the five grid points from `lambda = 0.0039024` to `0.0055166`, `lambda*`, `ln 2`) and
+fails at the four inside the window: `lambda = 0.0060152`, `0.0065587`, `0.0071513`, `0.0077973`, where the kernel takes
+the member with the read, `Delta_3 = -6.98e-12`, `-2.38e-11`, `-4.86e-11`, `-8.44e-11`. The direction term is therefore
+not derived as a function of strength by this rule: the window's sign is a term of higher order in the read's strength
+(`NU_DOSE1_RESULTS.md`, line 21), and the rule has none.
+
+**The record's strengths against the window.** Two strengths of the read are derived: `lambda = 1` (`h = ln 2`, one bit
+written whole, `ReadWidth.one_bit_iff`; `NU_DOSE1_AMEND4.md`, line 16) and `lambda* = 0.946455` (HAND-6's one-price
+strength; `end_to_end_hand/hand_diff.txt`, line 2). Both lie above the window's upper bracket, on the mirror's side. The
+record's `h = 2/512` (`lambda = 0.0077973`) lies inside the window and is the model's setting, not a derivation
+(`NU_DOSE1_RESULTS_A4.md`, line 10). No strength derived for the heavy state's read or for a read through the heavy state
+was found (search of `conformance/unify`, `conformance/omega`, `lean/CIRISHolon` on origin/main). The hand's values
+(`(3/16) d = 2.3957e-3`, under `1.21e-5` at the last move) are turns, not the read's strength. **Nothing derived lies in
+the window, `lambda` from `0.0057` to at most `0.946`.**
+
+**Proposed owed clause** (row "neutrino mass values"): owed, the strength of the read the third orbit sees: the walk takes
+the third pattern with the read in a window of weak strength (`lambda` from `0.0057` to at least `0.0078`; NU-DOSE-1) and
+against it at the derived strengths `1` and `0.946` (amendment 4), so the derivation owed is a strength in that window
+(campaign 118).
+
 ## What is owed
 
 - **The direction term from the walk (campaign 118).** `weakRead` is the corners' rule plus one term the corners cannot

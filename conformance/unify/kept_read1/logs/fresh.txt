@@ -1,0 +1,5 @@
+grace-sched: 100058-9c2459 queued: holon:c118 kept-read1 fresh, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 100058-9c2459 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs fresh /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRI
+G-FRESH: max word difference 5.551e-17 against 1.421e-13; plant (theta = pi/6, turn side) 3.101e-3
+G-FRESH GREEN; plant CONVICTED
+grace-sched: 100058-9c2459 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

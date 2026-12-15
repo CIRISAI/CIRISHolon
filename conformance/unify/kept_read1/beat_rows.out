@@ -1,0 +1,5 @@
+fast+ cos_b 0.382683 omega_b/pi 0.375000 v per frame 0.000000,1.000000,0.000000
+fast- cos_b 0.382683 omega_b/pi 0.375000 v per frame 0.000000,-1.000000,0.000000
+third+ cos_b -0.957107 omega_b/pi 0.906433 v per frame -0.119136,-0.119136,-0.143809
+third- cos_b -0.957107 omega_b/pi 0.906433 v per frame -0.119136,0.119136,0.143809
+rest cos_b 0.000000 omega_b/pi 0.500000 v per frame 0.000000,-0.333333,0.000000

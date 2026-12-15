@@ -1,0 +1,11 @@
+NU-DOSE-1 amendment 8: adversarial review (one fresh reviewer, 2026-12-15), on b70c9333.
+1 BLOCKER step 3: linearity of overlap and weight in lambda is right but does not pick the measure; thirds_make_beat is
+  1/3+1/3+1/3 = 1 and step3_thirds is a share of the beat's phase; channel A takes a fresh bath bit a frame, so three frames
+  at lambda 1/3 give e = 8/27, lambda 19/27, not whole; only the turn measure adds (three pi/12 make pi/4 on one kept bit).
+  Fix: cite the map, stake the measure that adds, or state the map owed.
+2 MAJOR what was seen: say the staked point was read (only NOT-READ open), and what overturns A7's "no theorem" verdict.
+3 MAJOR no amend8 stage; say it is added after the freeze with HOST_SHA256.
+4 MAJOR add a replay gate at ln(6/5) against A7's -5.579014276e-6.
+5 MINOR read twice: drop ^grace-sched lines, compare the amend8 logs, gates once or twice, print hex.
+6 MINOR F_min < 0.25: which points; beside points REFUSED-beside.
+Checked: one branch per outcome; bar as amendment 5; ln(6/5) = 0.1823216; 1 - sqrt3/2 = 0.1339746, h 0.0693365.

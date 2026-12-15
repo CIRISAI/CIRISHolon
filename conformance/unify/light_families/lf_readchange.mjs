@@ -72,7 +72,10 @@ const hOf = (tp) => -Math.log(1 - tp), tpOf = (h) => 1 - Math.exp(-h);
 const US = [], CB = [], UB = [], JJ = [], DIAG = [];
 for (const key of keys) {
   const dn = levels(key, TP0), upw = levels(key, tpOf(hOf(TP0) * (1 + DELTA)));
-  const V = upw.map((a) => dn.map((b) => a.x.reduce((q, y, J) => add(q, mulc(conj(y), b.x[J])), c(0))));
+  // the change of the overlaps from the down form's own (its right vectors are not orthogonal: the form is not normal)
+  const ov = (P, Q) => P.map((a) => Q.map((b) => a.x.reduce((q, y, J) => add(q, mulc(conj(y), b.x[J])), c(0))));
+  const V0 = ov(dn, dn), V1 = ov(upw, dn);
+  const V = V1.map((r, k) => r.map((y, l) => (k === l ? y : sub(y, V0[k][l]))));
   for (let k = 0; k < 6; k++) PIN.push(Math.abs(dn[k].rate / FL.get(key)[k] - 1));
   const A = V.map((r) => r.map((y) => Math.sqrt(abs2(y))));
   let us = 0; for (let k = 0; k < 5; k++) for (let l = 0; l < 5; l++) if (k !== l) us = Math.max(us, A[k][l]);

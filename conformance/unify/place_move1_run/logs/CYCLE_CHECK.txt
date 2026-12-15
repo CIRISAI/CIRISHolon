@@ -1,0 +1,20 @@
+CYCLE E1: 378 modes; moves of the leading class in 64 beats: 4 moves on 378
+  first return of class 0 (w_0 back above 1/2): on 378 modes, beat median 47 (range 47 to 47), w_0 median 0.991845 (smallest 0.991844)
+  second return: on 0 modes, beat median NaN, w_0 median NaN
+CYCLE E2: 378 modes; moves of the leading class in 64 beats: 8 moves on 378
+  first return of class 0 (w_0 back above 1/2): on 378 modes, beat median 23 (range 23 to 23), w_0 median 0.988585 (smallest 0.988584)
+  second return: on 378 modes, beat median 47, w_0 median 0.990671
+CYCLE E3: 378 modes; moves of the leading class in 64 beats: 14 moves on 90, 16 moves on 216, 17 moves on 72
+  first return of class 0 (w_0 back above 1/2): on 378 modes, beat median 12 (range 11 to 35), w_0 median 0.931423 (smallest 0.612266)
+  second return: on 378 modes, beat median 23, w_0 median 0.759997
+
+Beside-note, 2026-12-14, deciding nothing (the lead's question, read from the answered tables E1, E2, E3 with tools/cycle_check.mjs;
+no new request). The read's place cycles: under the steady turn the leading class goes 0 -> 1 -> 2 -> 0 (or 0 -> 2 -> 1 -> 0) and
+class 0 comes back. On the 378 deciding modes:
+  X_0/2: 4 moves in 64 beats; class 0 back at beat 47 (141 frames), w_0 = 0.9918.
+  X_0:   8 moves in 64 beats; class 0 back at beat 23 (69 frames), w_0 = 0.9886, and again at beat 47 (141 frames), w_0 = 0.9907.
+  2X_0:  14 to 17 moves; class 0 back at beat 12 (median; w_0 median 0.931, smallest 0.612) and 23 (w_0 median 0.760); the
+         folded modes (amendment 2) do not return whole.
+On the Fejér form the return is at |D| t = pi (t = 1 / (2 eps) beats: 46.8, 23.4, 11.7), with the weight on sector 3, class 0's
+odd-parity partner; the class tables do not separate the two sectors. The first move (48, 24, 12 frames) is one third of a
+cycle of 3 / (2 eps) frames (140, 70, 35). What stays short of 1 at each return is the read's take over the cycle.

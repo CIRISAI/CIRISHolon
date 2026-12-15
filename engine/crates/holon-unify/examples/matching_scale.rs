@@ -372,7 +372,17 @@ fn half_root() -> Option<f64> {
 }
 
 fn main() {
-    let deltas = [("record, 0", 0.0f64), ("candidate (a), -4/pi", -4.0 / PI), ("candidate (b), -56/(3 pi)", -56.0 / (3.0 * PI))];
+    // --schemes (SCHEME-READ, CARRIER_RESPONSE.md section 5): the readings of the cell's 8 pi, each as the engine's DR-bar start
+    // (1/alpha_MS = 1/alpha_DR + C_A/(12 pi), Martin and Vaughn hep-ph/9308222 Eq. (2.4))
+    let schemes = std::env::args().any(|a| a == "--schemes");
+    let deltas: Vec<(&str, f64)> = if schemes {
+        vec![("DR-bar, 0", 0.0f64), ("the bare vertex, -8/pi", -8.0 / PI),
+             ("8 pi in MS-bar, SU(5), -5/(12 pi)", -5.0 / (12.0 * PI)), ("8 pi in MS-bar, SO(10), -8/(12 pi)", -8.0 / (12.0 * PI)),
+             ("the record's MS-bar lines as DR-bar starts, SU(5), +5/(12 pi)", 5.0 / (12.0 * PI)),
+             ("the record's MS-bar lines as DR-bar starts, SO(10), +8/(12 pi)", 8.0 / (12.0 * PI))]
+    } else {
+        vec![("record, 0", 0.0f64), ("candidate (a), -4/pi", -4.0 / PI), ("candidate (b), -56/(3 pi)", -56.0 / (3.0 * PI))]
+    };
     println!("MATCHING-SCALE (MATCHING_CARRIER_OBJECT.md, 4ec26f94): the partner scale alpha_em asks with 1/alpha_U = 8 pi + Delta at M_h {M_H:e}");
     for (nm, d) in deltas {
         let inv = f64::from_bits(H2_BITS) + d;

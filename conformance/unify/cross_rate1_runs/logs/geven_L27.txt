@@ -1,0 +1,4 @@
+G-EVEN box 27, turn 6.9809988e-4: 108 of 108 (largest difference 1.221e-14); median angle 9.82422e-3 rad, largest 1.64870e-2
+G-EVEN box 27, turn 1.3956453e-3: 108 of 108 (largest difference 1.227e-14); median angle 1.96404e-2 rad, largest 3.29608e-2
+G-EVEN box 27, turn 2.7868405e-3: 108 of 108 (largest difference 1.205e-14); median angle 3.92166e-2 rad, largest 6.58154e-2
+G-EVEN box 27 GREEN

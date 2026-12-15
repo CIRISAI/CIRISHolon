@@ -3,7 +3,7 @@
 // the host holds what the stake gives the host: the carrier's sub-step lists, the members, the schedule, the fits, the bars and
 // the branch table. Each request runs on a fresh instance.
 //
-// usage: node nudose1.mjs <stage> <kernel dir>      stages: fork replay ref cpt mode zero range read amend4 time5 amend5a amend5b amend7
+// usage: node nudose1.mjs <stage> <kernel dir>      stages: fork replay ref cpt mode zero range read amend4 time5 amend5a amend5b amend7 amend8
 // exit 0: the gate green with its plant convicted, or the read printed; 1: red, or the plant not convicted; 2: a refusal
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -374,6 +374,29 @@ if (stage === 'fork') {
   });
   if (pts.some((r) => r.cls === 'REFUSED')) { say('BRANCH: NOT-READ (a point refused)'); process.exit(1); }
   say(`BRANCH: ${pts.every((r) => r.cls === 'WITH') ? 'ALL-WITH' : 'NOT-ALL-WITH (' + pts.map((r) => r.cls).join(' ') + ')'}`);
+} else if (stage === 'amend8') {
+  // amendment 8 (NU_DOSE1_AMEND8.md, frozen 2b5cc8f0): M3-THIRD at h_T (turn) and h_W (overlap), C1 beside; 3/16, 1/2 beside
+  const pt = (h) => {
+    const one = (mb) => { const s = series(mb, h); let f = 1; for (let t = 1; t <= T; t++) f = Math.min(f, s.Fs[t - 1]); return { g: G(s.Fs), f }; };
+    const tw = one(MEMBERS.third_with), ta = one(MEMBERS.third_against), fw = one(MEMBERS.first_with), fa = one(MEMBERS.first_against);
+    const fmin = Math.min(tw.f, ta.f), fmin1 = Math.min(fw.f, fa.f);
+    const zg = (1.9243 * N * EPS) / fmin, zg1 = (1.9243 * N * EPS) / fmin1;
+    const d3 = ta.g - tw.g, d1 = fa.g - fw.g;
+    const cls = fmin < 0.25 ? 'REFUSED' : d3 < -2 * zg ? 'WITH' : d3 > 2 * zg ? 'AGAINST' : 'TIE';
+    return { h, d3, d1, fmin, fmin1, zg, zg1, cls };
+  };
+  const line = (tag, r) => say(`  ${tag}: h ${e(r.h, 9)} lambda ${(2 * (1 - Math.exp(-r.h))).toFixed(7)}: Delta_3 ${e(r.d3, 9)} [${bitsOf(r.d3).toString(16)}] bar ${e(2 * r.zg, 4)} F_min ${r.fmin.toFixed(6)} ${r.cls}; Delta_1 ${e(r.d1, 9)} [${bitsOf(r.d1).toString(16)}] bar ${e(2 * r.zg1, 4)} F_min1 ${r.fmin1.toFixed(6)}`);
+  const r0 = pt(H), r2 = pt(H / 2);
+  const rep = Math.abs(r0.d3 - -8.442279e-11) <= 5e-17 && Math.abs(r2.d3 - 1.770637e-11) <= 5e-17;
+  say(`replay: Delta_3 at h ${e(r0.d3, 6)}, at h/2 ${e(r2.d3, 6)}: ${rep ? 'EQUAL' : 'DIFFERS'}`);
+  const rT = pt(-Math.log(0.5 + Math.sqrt(3) / 4)), rW = pt(Math.log(6 / 5));
+  line('T turn 1 - sqrt3/2', rT); line('W overlap 1/3', rW);
+  const repW = e(rW.d3, 9) === '-5.579014276e-6';
+  say(`replay at h_W against amendment 7 (-5.579014276e-6): ${repW ? 'EQUAL' : 'DIFFERS'}`);
+  for (const [tag, h] of [['beside 3/16', Math.log(32 / 29)], ['beside 1/2', Math.log(4 / 3)]]) { const r = pt(h); if (r.cls === 'REFUSED') r.cls = 'REFUSED-beside'; line(tag, r); }
+  if (!rep || !repW) { say('BRANCH: NOT-READ (a replay differs)'); process.exit(1); }
+  if (rT.cls === 'REFUSED' || rW.cls === 'REFUSED') { say('BRANCH: NOT-READ (F_min < 0.25)'); process.exit(1); }
+  say(`BRANCH: ${rT.cls === 'WITH' && rW.cls === 'WITH' ? 'WITH' : rT.cls === 'AGAINST' && rW.cls === 'AGAINST' ? 'AGAINST' : 'SPLIT (' + rT.cls + ', ' + rW.cls + ')'}`);
 } else {
   console.log('unknown stage'); process.exit(2);
 }

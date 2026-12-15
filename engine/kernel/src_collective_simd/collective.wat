@@ -42,7 +42,7 @@
       (local.set $row (i32.add (local.get $row) (i32.const 4))) (br $rows))))
 
   ;; Complex travel. Edges contain U and its tagged derivative; U''=-w²U.
-  (func (export "travel") (param $row i32) (param $end i32) (param $src i32)
+  (func $travel (export "travel") (param $row i32) (param $end i32) (param $src i32)
     (param $dst i32) (param $w2 f64)
     (local $e i32) (local $stop i32) (local $p i32) (local $u v128) (local $v v128)
     (local $a v128) (local $b v128) (local $c v128) (local $t v128)
@@ -70,6 +70,24 @@
         (f64x2.mul (f64x2.splat (local.get $w2)) (local.get $a))))
       (local.set $dst (i32.add (local.get $dst) (i32.const 48)))
       (local.set $row (i32.add (local.get $row) (i32.const 4))) (br $rows))))
+  ;; A free shift fixes both uniform spin counts. For each nonzero-mode
+  ;; multiset, replay its two tag rows with a 96-byte base displacement.
+  ;; Counts vary with the number of nonzero spectators in the orbit.
+  (func (export "travel_blocks") (param $row i32) (param $end i32) (param $src i32)
+    (param $dst i32) (param $w2 f64) (param $counts i32)
+    (local $left i32) (local $off i32)
+    (block $done (loop $blocks
+      (br_if $done (i32.ge_u (local.get $row) (local.get $end)))
+      (local.set $left (i32.load (local.get $counts)))
+      (local.set $off (i32.const 0))
+      (loop $copies
+        (call $travel (local.get $row) (i32.add (local.get $row) (i32.const 8))
+          (i32.add (local.get $src) (local.get $off)) (local.get $dst) (local.get $w2))
+        (local.set $off (i32.add (local.get $off) (i32.const 96)))
+        (local.set $dst (i32.add (local.get $dst) (i32.const 96)))
+        (br_if $copies (local.tee $left (i32.sub (local.get $left) (i32.const 1)))))
+      (local.set $counts (i32.add (local.get $counts) (i32.const 4)))
+      (local.set $row (i32.add (local.get $row) (i32.const 8))) (br $blocks))))
   ;; One transverse sideband. K=iwG sends total momentum zero to +/-q.
   ;; v <- v+Ku ; h <- h-K^dagger(v_old+v_new). The second term includes
   ;; the same-hop contact. The middle lane of the sideband saves v_old.

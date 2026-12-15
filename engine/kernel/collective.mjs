@@ -3,9 +3,10 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {response} from './clusters.mjs';
+import {pairBasis,returnBound} from './pair_depth.mjs';
 
 const binary=readFileSync(new URL('./kernel_collective_simd.wasm',import.meta.url));
-if(createHash('sha256').update(binary).digest('hex')!=='6b0f028036d246aaef926c59629ab04d4a71f83ceceabd02c93e2a61ff91a289')
+if(createHash('sha256').update(binary).digest('hex')!=='5c09dbb3b1619957961a4ea5439a5c115852f98f960de0141b0e3d492efb4bdd')
   throw new Error('collective kernel digest mismatch');
 const module=new WebAssembly.Module(binary);
 const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
@@ -97,11 +98,12 @@ function contacts(states,n,S,q,omitExchange,decoupled) {
 
 // Apply the one-particle rotation to each occupied creation operator.
 // sqrt((out+1)/in) is the normalized occupation ladder coefficient.
-function travelRows(states,ids,S,a,w,axis,source,unit=Math.PI/S,total=0) {
+function travelRows(states,ids,S,a,w,axis,source,unit=Math.PI/S,total=0,blocks=false) {
   const rows=Array.from({length:2*states.length},()=>[]), stride=S**a;
   const wave=k=>unit*(Math.floor(k/stride)%S);
   const rotations=new Map();
   for(const [i,{down,modes}] of states.entries()) {
+    if(blocks&&down) continue;
     let sum=0;
     const factors=modes.map((m,j)=>{
       const k=m>>1;
@@ -127,7 +129,7 @@ function travelRows(states,ids,S,a,w,axis,source,unit=Math.PI/S,total=0) {
     }
     emit(0,[1,0]);
   }
-  return rows;
+  return blocks?rows.filter(row=>row.length):rows;
 }
 
 function arena() {
@@ -209,22 +211,37 @@ export function crossingBound(n,V,cap,q,T) {
 
 export function collective(config) { return evolve(config); }
 
+export function pairReturn({depth,...cfg}) {
+  if(!Number.isInteger(depth)||depth<0||depth>191||cfg.rank!==undefined)
+    throw new RangeError('specify transfer depth instead of excitation rank');
+  return evolve({...cfg,rank:Math.min(191,2*depth)},{depth});
+}
+
 function evolve({N,L,rank,beats=1,axis=0,source=0,theta=Math.PI/24,q=-1/3,omitExchange=false},
-    {full=false,decoupled=false,transverse=null}={}) {
+    {full=false,decoupled=false,transverse=null,depth=null}={}) {
   if(!Number.isInteger(N)||N<1||N>192||!Number.isInteger(L)||L<2||L>48||L%2||
      !Number.isInteger(rank)||rank<0||rank>191||!Number.isInteger(beats)||beats<1||beats>256||
      ![0,1,2].includes(axis)||![source,theta,q].every(Number.isFinite)||Math.abs(source)>Math.PI||
      Math.abs(theta)>Math.PI/4||Math.abs(q)>1) throw new RangeError('invalid collective probe');
-  const S=full?L:L/2,V=S**3,n=N-1,cap=V===1?0:Math.min(n,rank), dim=dimensions(n,V,cap);
+  const S=full?L:L/2,V=S**3,n=N-1,cap=V===1?0:Math.min(n,rank);
+  const pairs=depth===null?null:pairBasis(n,S,depth,q);
+  const dim=pairs?2*pairs.states.length:dimensions(n,V,cap);
   const unit=full?2*Math.PI/L:Math.PI/S;
   if(transverse!==null&&(!full||![0,1,2].includes(transverse)||transverse===axis||L<4||cap!==n||dim>60000))
     throw new RangeError('transverse probe requires complete full-momentum sectors, 4 <= L and dimension <= 60000');
-  const {states,ids}=basis(n,V,cap);
+  const {states,ids}=pairs??basis(n,V,cap);
   const {wasm,memory,alloc,pack}=arena();
   const {take,put}=contacts(states,n,S,q,omitExchange,decoupled);
   const B=pack(take,16),D=pack(put,16),tmp=alloc(48*take.length);
   const tagged=transverse===null?axis:-1;
-  const hops=Array.from({length:6},(_,j)=>pack(travelRows(states,ids,S,j%3,1+Math.floor(j/3),tagged,source,unit),40));
+  const repeats=pairs?states.filter(x=>x.down===0).map(x=>n-x.modes.length+1):null;
+  const countsPtr=pairs?alloc(4*repeats.length):0;
+  if(pairs) new Uint32Array(memory.buffer,countsPtr,repeats.length).set(repeats);
+  const hops=Array.from({length:6},(_,j)=>{
+    const rows=travelRows(states,ids,S,j%3,1+Math.floor(j/3),tagged,source,unit,0,!!pairs);
+    if(pairs&&rows.length!==2*repeats.length) throw new Error('incomplete travel block');
+    return pack(rows,40);
+  });
   const sidebands=transverse===null?[]:[-1,1].map(sign=>({
     hops:hops.map((hop,j)=>j%3!==transverse?hop:pack(travelRows(states,ids,S,j%3,1+Math.floor(j/3),-1,0,unit,sign*unit),40)),
     ptr:alloc(48*dim),
@@ -258,7 +275,8 @@ function evolve({N,L,rank,beats=1,axis=0,source=0,theta=Math.PI/24,q=-1/3,omitEx
   for(let step=0;step<15*beats;step++) {
     const r=step%5, a=(Math.floor(step/5)+Math.min(r,4-r))%3, w=r===2?2:1;
     const index=a+3*(w-1);
-    wasm.travel(...hops[index],src,dst,a===tagged?w*w:0);
+    if(pairs) wasm.travel_blocks(...hops[index],src,dst,a===tagged?w*w:0,countsPtr);
+    else wasm.travel(...hops[index],src,dst,a===tagged?w*w:0);
     [src,dst]=[dst,src];
     for(const band of sidebands) {
       wasm.travel(...band.hops[index],band.ptr,dst,0);
@@ -300,10 +318,13 @@ function evolve({N,L,rank,beats=1,axis=0,source=0,theta=Math.PI/24,q=-1/3,omitEx
   }
   const [state,tangent,hessian]=fields;
   const values=response({state,tangent,hessian},1,true);
-  const steps=6*beats, error=crossingBound(n,V,cap,q,steps*Math.abs(theta));
+  const steps=6*beats,T=steps*Math.abs(theta);
+  const error=pairs?(pairs.norms.length<=depth?0:returnBound(pairs.norms,T)):crossingBound(n,V,cap,q,T);
   const trunc=Math.expm1(2*steps*slices*remainder);
   const bound=values.map((_,i)=>(error+trunc)*(12*beats)**Math.floor(i/3));
-  return {values,mass,bound,dim,degree,slices,MiB:memory.buffer.byteLength/2**20};
+  const result={values,mass,bound,dim,degree,slices,MiB:memory.buffer.byteLength/2**20};
+  if(pairs) Object.assign(result,{depth,levels:pairs.levels,norms:pairs.norms});
+  return result;
 }
 
 // A cosine carries total momentum +/- one grid step. Only those two

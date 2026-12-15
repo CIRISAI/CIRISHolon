@@ -1,5 +1,8 @@
 # RCA-COLLECTIVE-1 — uniform occupation and excitation return
 
+The digest below is the `ab3edb0a` replay. [Pair return](RCA_PAIR_RETURN1_RESULTS.md)
+adds a SIMD travel-block export, with the new digest and transfer-depth profile.
+
 The full symmetric-spectator calculation reproduced the labelled SIMD
 reference through six walkers with maximum error `3.41e-13` across the nine
 tagged components. At L=24 the 20 conditional populations leave probability

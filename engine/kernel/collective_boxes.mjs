@@ -1,14 +1,16 @@
 // Independent populations share the same causal cube. Schedule each once,
 // then reduce in increasing population order regardless of worker count.
 import {Worker,workerData,parentPort} from 'node:worker_threads';
-import {collective} from './collective.mjs';
+import {collective,pairReturn} from './collective.mjs';
+
+const compute=job=>job.depth===undefined?collective(job):pairReturn(job);
 
 if(workerData?.collective) {
-  parentPort.postMessage(workerData.collective.map(job=>collective(job)));
+  parentPort.postMessage(workerData.collective.map(compute));
 }
 
 async function batch(jobs,workers) {
-  if(workers===1) return jobs.map(job=>collective(job));
+  if(workers===1) return jobs.map(compute);
   const pool=[], rows=[];
   try {
     for(let i=0;i<Math.min(jobs.length,workers);i++) {
@@ -26,9 +28,12 @@ async function batch(jobs,workers) {
   } finally { await Promise.all(pool.map(w=>w.terminate())); }
 }
 
-export async function boxes({targets,workers=1,limit=20,rank=1,axis=0,beats=1,theta=Math.PI/24,q=-1/3}) {
+export async function boxes({targets,workers=1,limit=20,depth,rank,axis=0,beats=1,theta=Math.PI/24,q=-1/3}) {
+  if(rank!==undefined&&depth!==undefined) throw new RangeError('choose rank or depth');
+  const cut=depth===undefined?{rank:rank===undefined?1:rank}:{depth};
+  const order=depth===undefined?cut.rank:depth;
   if(!Array.isArray(targets)||!targets.length||!Number.isInteger(workers)||workers<1||workers>4||
-      !Number.isInteger(rank)||rank<0||rank>191||
+      !Number.isInteger(order)||order<0||order>191||
       !Number.isInteger(limit)||limit<1||limit>192||!Number.isInteger(beats)||beats<1||beats>256)
     throw new RangeError('invalid collective run');
   const jobs=[], index=new Map();
@@ -40,7 +45,7 @@ export async function boxes({targets,workers=1,limit=20,rank=1,axis=0,beats=1,th
       const key=`${side}/${i}`;
       if(!index.has(key)) {
         index.set(key,jobs.length);
-        jobs.push({L:side,N:i,rank,axis,beats,theta,q});
+        jobs.push({L:side,N:i,...cut,axis,beats,theta,q});
       }
       ids.push(index.get(key));
     }
@@ -66,7 +71,7 @@ export async function boxes({targets,workers=1,limit=20,rank=1,axis=0,beats=1,th
     }
     const bound=excitation.map((x,j)=>x+tail*(12*beats)**Math.floor(j/3));
     const ok=bound.every(x=>x<=1e-6);
-    return {L,N,side,rank,sampled:ids.length,maxDim,maxMiB,tail,excitation:excitation[8],
+    return {L,N,side,...cut,sampled:ids.length,maxDim,maxMiB,tail,excitation:excitation[8],
       bound,ok,estimate:ok?sum:null};
   });
 }

@@ -12,7 +12,7 @@ Before (exactly once on `origin/main` at c5c9e542):
 
 After:
 
-> the direction term read on the kernel: under a read moving at light's speed, taken once a frame on one frame repeated with a fresh reader each frame, the walk takes the third pattern moving with the read, the table's rows, at every strength from `0.0057` to `0.6242`, and the one moving against it above that (NU-DOSE-1, amendments 4 to 8); a frame's third of the bit is the strength `0.1340` as a third of the turn and `1/3` as a third of the weight, both inside the window and both read (`ReadStack.thirds_in_window`, `ReadStack.stack_table`), so there the rule's rows are `2.24`, `8.96`, `50.17` meV; three frames' reads make the beat's one whole bit only on one reader kept across the beat, three turns of `pi/12`, and on a fresh reader each frame they leave `8/27` unwritten (`ReadStack.kept_three_thirds`, `fresh_three_thirds`); owed: the same take on three stacked frames with one reader kept across the beat; the rest row's edge convention;
+> the direction term read on the kernel: under a read moving at light's speed, taken once a frame on one frame repeated with a fresh reader each frame, the walk takes the third pattern moving with the read, the table's rows, at every strength from `0.0057` to `0.6242`, and the one moving against it above that (NU-DOSE-1, amendments 4 to 8); a frame's third of the bit is the strength `0.1340` as a third of the turn and `1/3` as a third of the weight, both inside the window and both read (`NuThirdRead.both_in_window`, `NuThirdRead.third_read_table`), so there the rule's rows are `2.24`, `8.96`, `50.17` meV; three frames' reads make the beat's one whole bit only on one reader kept across the beat, three turns of `pi/12`, and on a fresh reader each frame they leave `8/27` unwritten (`ReadStack.kept_three_thirds`, `fresh_three_thirds`); owed: the same take on three stacked frames with one reader kept across the beat; the rest row's edge convention;
 
 ## 5. `CLAUDE.md`, "In part", the neutrino clause
 
@@ -23,6 +23,19 @@ Before (exactly once on `origin/main` at c5c9e542):
 After:
 
 > which gives exactly the table, `NuWeakRead.weakRead_table`; that term read on the kernel: on one frame repeated with a fresh reader each frame the walk takes the third pattern with the read at every strength from `0.0057` to `0.6242`, which holds a frame's third of the bit, NU-DOSE-1 and `ReadStack.lean`; the same take on three stacked frames with one kept reader is 118's);
+
+## 5b. `CLAUDE.md`, "Owed", the heavy spectrum's list (and the same phrase in `STEELMAN.md`, "The owed edges")
+
+Before (exactly once in each on `origin/main` at c5c9e542):
+
+> the neutrino rule's weak read off the corners
+
+After:
+
+> the neutrino rule's take on three stacked frames with one kept reader, its rest-row edge and its link
+
+The new sentence of item 4 follows "the weak read off the corners derived up to one term" in the cell, which stays as it
+is on main; the same in the `CLAUDE.md` clause of item 5.
 
 ## 6a. `CAMPAIGNS.md`, campaign 118, a line
 
@@ -42,9 +55,9 @@ After:
 New rows (tab-separated):
 
 ```
-SM594s	STEELMAN.md:594	(`ReadStack.thirds_in_window`, `ReadStack.stack_table`)	a frame's third of the bit, 0.1340 as a third of the turn and 1/3 as a third of the weight, lies inside NU-DOSE-1's window, and the walk takes the third pattern with the read there, so s = 1 and the table	derived	ReadStack.thirds_in_window, ReadStack.stack_table, NuThirdRead.third_read_table, NuThirdRead.takes_with	PROVED	the kernel's sign is the run's rows (NuThirdRead.Rows; NU-DOSE-1 amendment 8, NU_DOSE1_RESULTS_A8.md); the regime is one frame repeated with a fresh reader each frame	-
+SM594s	STEELMAN.md:594	(`NuThirdRead.both_in_window`, `NuThirdRead.third_read_table`)	a frame's third of the bit, 0.1340 as a third of the turn and 1/3 as a third of the weight, lies inside NU-DOSE-1's window, and the walk takes the third pattern with the read there, so s = 1 and the table	derived	NuThirdRead.both_in_window, NuThirdRead.third_read_table, NuThirdRead.takes_with, NuThirdRead.turn_third, NuThirdRead.weight_third, ReadStack.thirds_in_window, ReadStack.stack_table	PROVED	the kernel's sign is the run's rows (NuThirdRead.Rows; NU-DOSE-1 amendment 8, NU_DOSE1_RESULTS_A8.md); the regime is one frame repeated with a fresh reader each frame	-
 SM594k	STEELMAN.md:594	(`ReadStack.kept_three_thirds`, `fresh_three_thirds`)	three frames' reads make one bit whole on one kept reader (three turns of pi/12) and leave 8/27 on a fresh reader each frame	derived	ReadStack.kept_three_thirds, ReadStack.fresh_three_thirds, ReadStack.kept_stack, ReadStack.turn_step, ReadStack.fresh_two	PROVED	the take on three stacked frames with one kept reader is owed (118; READ_STACK.md)	-
-CL-nu3	CLAUDE.md	`ReadStack.lean`	the neutrino clause: the term read on the kernel, holding a frame's third of the bit	derived	ReadStack.stack_table, ReadStack.thirds_in_window	PROVED	-	-
+CL-nu3	CLAUDE.md	`ReadStack.lean`	the neutrino clause: the term read on the kernel, holding a frame's third of the bit	derived	NuThirdRead.third_read_table, ReadStack.kept_three_thirds, ReadStack.fresh_three_thirds	PROVED	the take on three stacked frames with one kept reader is owed (118)	-
 ```
 
 Changed row `SM594w`, note column: `the direction term read on the kernel in NU-DOSE-1's regime (SM594s); its take on three

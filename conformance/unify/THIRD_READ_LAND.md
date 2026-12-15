@@ -1,3 +1,5 @@
+**Superseded:** the proposed texts below are replaced by `conformance/unify/landing5/NU_TEXT.md`.
+
 # The third of a bit: the direction term, landed (campaign 118)
 
 ## The derivation, smallest piece first

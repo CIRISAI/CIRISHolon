@@ -156,3 +156,32 @@ unit (the link on every hop, `LinkRead.turnOp_dress`); `W` above is that loop. T
 corner with `|n|` `pi`s and beat bit `b` the charge `b + |n|/3 - 1` (`Forced.forced_charge`). Printed beside, as a
 statement the record does not hold: each corner's weight times `Q_0^2 + Q_1^2` (its two words), `1, 5/9, 5/9, 1` at
 `|n| = 0, 1, 2, 3`: `W_Q(c) = (17/9) c - (4/81)/c`, `W_Q(1) = 149/81`, zero at `c = 2/sqrt 153`.
+
+## K12. One coefficient on both sides? (added alone; what was seen before it is stated)
+
+**Light's side (a theorem).** On the kept carrier the corners' cone shares are `-80/9` (`pi e_a`), `+8` (`(pi, pi, 0)`),
+`-8/3` (`(pi, pi, pi)`), total `-32/9`, from HAND1_AMEND1's `e`, `b` (`KeptLeak.kept_sums`): light's price runs as
+`(32/9)/(24 pi^2) ln(1/q)` (words), `(3/2)(32/9)/(24 pi^2) = (32/9)/(16 pi^2) = 2/(9 pi^2)` with the partners. The links
+carry one unit on every mode; with the forced charges the total is `-256/81`, not `-32/9`.
+
+**The electron's side (the record).** Route R: `16 pi^2 X_F = A ln 3 - 2/3`, `A = -2 PV_F / (pi ln 3)`, the band
+integral over `F` rescaled; `A = 32/9` is campaign 128's hypothesis (PRICE-FORM-1: `3.5554758` at level 6, NOT-PINNED;
+PRICE-FORM-2 decides at `1e-6`). `LORENTZ3C_ROUTE_R.md`: the logarithm needs the photon soft and the word's matrix
+`+1`, which happens at the origin (no logarithm, the Ward limit) and the six axis points `l = +-(2 pi/3) e_a`; each axis
+point gives `G_A = (4 sqrt 3 - 9)(9 ln 3 - 4)/8` (irrational coefficient of `ln 3`); "the electron's cone there is three
+times as wide across as the photon's: the `ln 3`".
+
+**The 3, from the instrument's definition.** The photon is read from the beat at half its momentum (`w_B` from
+`U_beat(l/2)`), the word from the beat at `l`. At `l = (2 pi/3) e_a` the word's cone is the beat's node `(2 pi/3) e_a`
+and the photon's is the beat's node `(pi/3) e_a`. The host prints both cones' speeds from the beat (seen in scratch
+before this commit: `1` along and `1/2` across at `(2 pi/3) e_a`; `1` along and `1/6` across at `(pi/3) e_a`): the
+ratio across is `3`. Not band `F`'s end and not the three-cell step.
+
+**The forms.** (i) The two `32/9`s sit on different cones: light's on the seven corners `{0, pi}^3` of the kept
+carrier; the electron's `ln 3` on the axis points of band `F`, which holds no corner. (ii) Light's `32/9` is exact; the
+electron's is the whole band integral over `ln 3` with per-point coefficients irrational. (iii) The two are read on
+different carriers (light: the kept carrier with the partners; the electron's `0.0205`: the beat, words only).
+(iv) `d(q, lambda) = d_fin(lambda) - (2/(9 pi^2)) ln(1/q)` on the kept carrier with the partners, the logarithm's
+coefficient independent of the strength (the corners massless at every strength, their cones the beat's): zero at
+`q*(lambda) = exp(-(9 pi^2 / 2) d_fin(lambda))`, the same scale at every strength exactly when `d_fin` does not depend on
+it.

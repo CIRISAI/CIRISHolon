@@ -82,7 +82,8 @@ fn main() {
                 put(&format!("{}/{}_t{}.bin", a[2], a[3], n), &cols[q]);
                 ms.push(cols[q][0].len());
             }
-            println!("{{\"xe\":[\"{}\",\"{}\",\"{}\"],\"m\":{:?},\"cn\":\"{}\",\"c\":[\"{}\",\"{}\",\"{}\"]}}", hx(xe[0]), hx(xe[1]), hx(xe[2]), ms, hx(c.c_n()), hx(c.c_j(0)), hx(c.c_j(1)), hx(c.c_j(2)));
+            let dec = decays_1(c.k, &rungs);
+            println!("{{\"xe\":[\"{}\",\"{}\",\"{}\"],\"m\":{:?},\"cn\":\"{}\",\"c\":[\"{}\",\"{}\",\"{}\"],\"dec\":[{}]}}", hx(xe[0]), hx(xe[1]), hx(xe[2]), ms, hx(c.c_n()), hx(c.c_j(0)), hx(c.c_j(1)), hx(c.c_j(2)), dec.iter().map(|x| format!("\"{}\"", hx(*x))).collect::<Vec<_>>().join(","));
         }
         "dl2tables" => {
             let w = x_dl2::width_named("cell");

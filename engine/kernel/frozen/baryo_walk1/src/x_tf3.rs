@@ -558,6 +558,13 @@ pub fn window(c: &Cfg, rungs: &[f64], sv_scale: f64) -> (Vec<Vec<Vec<f64>>>, [f6
     (out, xe)
 }
 
+/// The heaviest state's decays on each rung's frames: its source summed with the washout off (`two_sector::decays_with`, the record's
+/// `TauLadder` normalisation of `A_phys`; TF3-WALK-1 amendment 2).
+pub fn decays_1(k: f64, rungs: &[f64]) -> Vec<f64> {
+    let s = source(k);
+    rungs.iter().map(|&n| holon_baryo::two_sector::decays_with(&s, &edges_tau(n, Z0, Z1))).collect()
+}
+
 /// G-DL2's tables: DL2-WASH-1's own (`x_dl2::dl_source`, `dl_ticks`) mapped to the pair, `perp` on `l2` (`O2`) or `l3` (`O3`), the
 /// record's normalisation (`SV` doubled, so a sector takes the whole `sv`).
 pub fn dl2_columns(w: x_dl2::Width, row: x_dl2::Row, line: x_dl2::Line, n: f64) -> Vec<Vec<f64>> {

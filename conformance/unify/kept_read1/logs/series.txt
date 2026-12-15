@@ -1,0 +1,7 @@
+grace-sched: 100054-6cbd8f queued: holon:c118 kept-read1 series, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 100054-6cbd8f running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs series /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIR
+G-SERIES: 6 beats, F kernel 0.994156516043194 0.988497147471346 0.982907531438801 0.977376129645707 0.971959028886827 0.966537448558868; referee bit-equal
+G-SERIES GREEN; plant CONVICTED
+G-PLACE: places at frames 0..17: 0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 0 2
+G-PLACE GREEN; plant CONVICTED
+grace-sched: 100054-6cbd8f done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

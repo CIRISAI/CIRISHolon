@@ -13,8 +13,9 @@ diagonal a frame:
                       cell's centre. The frame ends one cell along `(1, 1, 1)`; three frames cross three cells
                       on the body diagonal (the count is `ForcedThree.frame_spans_three_cells`).
   * `hexagon_six`     Seen along `(1, 1, 1)` each frame's path is two triangles of equal and opposite signed
-                      area, and the beat's six triangles are the hexagon's six sectors, each once, alternating
-                      in sense.
+                      area, and the beat's six triangles are the six sectors of the hexagon that outlines the cell's
+                      corner eighth (the half-cell cube at the frame's starting corner), each once, alternating in
+                      sense. That hexagon is half as wide as the whole cell's outline (`hexV_corner_eighth`).
 
 ON THE OCTAHEDRON (how the thing is turned). On a wave a sub-step is a turn about its axis
 (`StraightLine.rot`, `StraightLine.wave`), and the turn splits in two ways, onto `+a` and `-a`:
@@ -101,8 +102,20 @@ def proj (x : Site) : ℤ × ℤ := (x 0 - x 2, x 1 - x 2)
 /-- Twice the signed area of a triangle. -/
 def tri (p q r : ℤ × ℤ) : ℤ := (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)
 
-/-- The hexagon a cell shows along its diagonal, counterclockwise: `x`, `x + y`, `y`, `y + z`, `z`, `z + x`. -/
+/-- The hexagon the cell's corner eighth (the cube one half-cell wide at the frame's starting corner) shows along
+    its diagonal, counterclockwise: `x`, `x + y`, `y`, `y + z`, `z`, `z + x`, each one half-cell. -/
 def hexV : Fin 6 → ℤ × ℤ := ![(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)]
+
+/-- The corners of the corner eighth that make its outline, one half-cell along each axis. -/
+def eighthCorner : Fin 6 → Site :=
+  ![![1, 0, 0], ![1, 1, 0], ![0, 1, 0], ![0, 1, 1], ![0, 0, 1], ![1, 0, 1]]
+
+/-- **The corner eighth's outline.** `hexV` is the projection of the corner eighth's outline corners; the whole
+    cell (two half-cells wide) has its outline at twice those, so the six triangles fill a hexagon half as wide
+    as the cell's. -/
+theorem hexV_corner_eighth : ∀ j : Fin 6,
+    hexV j = proj (eighthCorner j) ∧ proj (2 • eighthCorner j) = (2 * (hexV j).1, 2 * (hexV j).2) := by
+  decide
 
 /-- Frame `r`'s two triangles: the first three points of the forward piece, and the last three. -/
 def triOf (r : Fin 3) (second : Bool) : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ) :=
@@ -333,9 +346,9 @@ theorem odd_eighths (s : Fin 15 → Bool) : ((prodM (pathList s)).trace) ^ 4 = -
 /-! ## 4. After one frame: fourteen places -/
 
 /-- **The frame's spread.** Each coefficient of `frame_fourteen` is a sum of waves: the unturned part and the
-    part about `a` over the four sign choices of `a ± b ± c` (eight places, the corners, at `1/8` each once
-    every cosine and sine is split into its two waves), the part about `b` over `b ± c` (four edge middles at
-    `1/4`), the part about `c` alone (two face middles at `1/2`). -/
+    part about `a` over the four sign choices of `a ± b ± c` (once every cosine and sine is split into its two
+    waves, a coefficient of size `1/8` at each of the eight corners), the part about `b` over `b ± c` (size `1/4`
+    at each of four edge middles), the part about `c` alone (size `1/2` at each of two face middles). -/
 theorem frame_spread (a b c : ℝ) :
     Real.cos a * Real.cos b * Real.cos c = (1/4) * (Real.cos (a + b + c) + Real.cos (a + b - c)
         + Real.cos (a - b + c) + Real.cos (a - b - c)) ∧
@@ -344,8 +357,9 @@ theorem frame_spread (a b c : ℝ) :
       Real.cos c * Real.sin b = (1/2) * (Real.sin (b + c) + Real.sin (b - c)) := by
   refine ⟨?_, ?_, ?_⟩ <;> simp only [Real.cos_add, Real.cos_sub, Real.sin_add, Real.sin_sub] <;> ring
 
-/-- **The shares.** Eight places at `1/8`, eight at `1/8`, four at `1/4`, two at `1/2`: shares `1/8`
-    unturned, `1/8` about `a`, `1/4` about `b`, `1/2` about `c`, and the whole. -/
+/-- **The shares.** Coefficients of size `1/8` at the 8 corners hold `8 (1/8)^2 = 1/8` together, unturned, and
+    `1/8` together turned about `a`; size `1/4` at the 4 edge middles hold `1/4` together, about `b`; size `1/2`
+    at the 2 face middles hold `1/2` together, about `c`; and the four make the whole. -/
 theorem frame_shares :
     (8 : ℚ) * (1/8) ^ 2 = 1/8 ∧ (8 : ℚ) * (1/8) ^ 2 = 1/8 ∧ (4 : ℚ) * (1/4) ^ 2 = 1/4 ∧
       (2 : ℚ) * (1/2) ^ 2 = 1/2 ∧ (1/8 : ℚ) + 1/8 + 1/4 + 1/2 = 1 := by

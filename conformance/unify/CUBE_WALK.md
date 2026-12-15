@@ -18,9 +18,11 @@ a corner to the centre: that is the cube's characteristic simplex (corner, edge 
 `(1, 1, 1)`, so the beat crosses three cells on the long diagonal. The count of six half-cells a frame is
 `ForcedThree.frame_spans_three_cells`.
 
-**Seen down the diagonal, a hexagon (`hexagon_six`, theorem).** Look along `(1, 1, 1)`: a cell is a hexagon.
-Each frame draws two triangles of equal and opposite signed area. The beat's six triangles are the hexagon's
-six slices, each slice once, the sense alternating around the hexagon.
+**Seen down the diagonal, a hexagon (`hexagon_six`, theorem).** Look along `(1, 1, 1)`: a cube is a hexagon.
+Each frame draws two triangles of equal and opposite signed area. The beat's six triangles are the six slices of the
+hexagon that outlines the cell's corner eighth (the cube half a cell wide at the frame's starting corner), each
+slice once, the sense alternating around it. That hexagon is half as wide as the whole cell's outline
+(`hexV_corner_eighth`: radius one half-cell against two, in the projection).
 
 **A step goes two ways (`substep_two_ways`, theorem).** On a wave, a step along an axis is a turn about that
 axis. It splits into a part that rides forward, `P(+a) = (1 + σ_a)/2`, with phase `e^{-iθ}`, and a part that
@@ -47,9 +49,9 @@ cycle of axes `x y z y x y z x z y z x y x z` has five `x y` neighbours: `(-1)^5
 **After one frame, fourteen places (`frame_fourteen`, `frame_fourteen_matrix`, `frame_spread`,
 `frame_shares`, theorems).** On a wave of `k` a cell, frame 0 is `C_a C_b C_c - i [C_b C_c S_a σ_a + C_c S_b σ_b +
 S_c σ_c]`, `C = cos k`, `S = sin k`: the record's closed form (`lorentz3c_runs/geometry/NODES.md`, finding 1),
-now proved from the spine's `wave`. Split into waves, the parts sit on 8 corners at `1/8` (unturned and about
-`a`), 4 edge middles at `1/4` (about `b`) and 2 face middles at `1/2` (about `c`): shares `1/8 + 1/8 + 1/4 + 1/2 =
-1`. The host reads 14 places holding something, `1/4` on the corners, `1/4` on the edge middles, `1/2` on the
+now proved from the spine's `wave`. Split into waves, the 8 corners together hold `1/8` unturned and `1/8` turned about `a`,
+the 4 edge middles together `1/4` turned about `b`, and the 2 face middles together `1/2` turned about `c`:
+`1/8 + 1/8 + 1/4 + 1/2 = 1` (coefficients of size `1/8`, `1/4`, `1/2` at each place). The host reads 14 places holding something, `1/4` on the corners, `1/4` on the edge middles, `1/2` on the
 face middles.
 
 **Home cancels (`home_cancels`, run).** After a beat, the amplitude to be back where it started is exactly zero:
@@ -57,12 +59,20 @@ the 512 histories that close cancel. The host enumerates them in exact Gaussian 
 line 1: the zero matrix, 343 places reached). A Lean proof needs the zone average of the beat's trigonometric
 polynomial, or the path sum evaluated in a computable ring; that is the one run owed to make it a theorem.
 
+**The nodes have the tetrahedron's symmetry, not the cube's.** The tetrahedron's group of 24 (the turns of the
+axes and the even sign changes) keeps the beat's sign at every one of the record's 36 nodes, and `k -> -k` changes
+it at 16 of them (`lorentz3c_runs/geometry/NODES.md`, finding 5; the loops page's self-test, line E). The beat
+run backward is the beat at `-k` inverted, so the reversed order gives the mirror node set.
+
+The loops page's self-test (`docs/loops/selftest.mjs`, on the loops lane) holds each fact above as an exact check,
+and ties the product of the fifteen turns to `OrderBlind.beat` to `1e-14`.
 ## Plants
 
-Seven copies in the scratch directory, each with one headline statement made false and the namespace renamed;
+Seven copies (and an eighth) in the scratch directory, each with one headline statement made false and the namespace renamed;
 Lean refuses every one: the odd-count list `[0, 1, 2, 3, 1, 0]` (Cell), a triangle's area `-1` (Hex), the
 forward part's phase put on `P(-a)` (Sub), `1/4` for back and forth (Back), the front's trace `(1 + i)/256`
-(Front), `t^4 = +(1/2)^30` (Odd), the last component of frame 0 a cosine (Four).
+(Front), `t^4 = +(1/2)^30` (Odd), the last component of frame 0 a cosine (Four); and an eighth plant for
+`hexV_corner_eighth`, one outline corner moved to two half-cells (Eighth).
 
 ## Prior art and convergent findings
 

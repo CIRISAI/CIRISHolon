@@ -23,6 +23,7 @@ pub mod copies;
 pub mod line;
 // LANDSCAPE (kernel/SPEC_LANDSCAPE.md): the carrier's gap over a face of the zone, as the read's strength rises.
 pub mod landscape;
+pub mod partner_loop;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;

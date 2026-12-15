@@ -129,7 +129,7 @@ let frameTick = 0;
 function loop() {
   requestAnimationFrame(loop);
   if (!dragging) yaw += 0.004;
-  if (playing && (++frameTick % 12 === 0)) {
+  if (playing && (++frameTick % 45 === 0)) {
     const t0 = performance.now();
     e.fd_beat(1);
     lastMs = performance.now() - t0;

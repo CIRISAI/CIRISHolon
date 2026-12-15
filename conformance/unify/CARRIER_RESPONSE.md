@@ -38,4 +38,64 @@ same. So the walk's polarisation is zero at two distinct scales, and
    `kappa_V = (8 c_f + 3 c_s)/11 - c_V^DR`, and the lane's `(C_A / 2 pi)[(8/3)(kappa_f - kappa_V) + (kappa_s - kappa_V)]`
    is the same sum (`matching_lane_form`).
 
-Lean: `CarrierResponse.lean`, zero errors.
+## 3. The number
+
+From the record's constants (the regime: the origin cone, the ball regulator, one zone remainder common to every field;
+DR-bar at one loop, SO(10), `C_A = 8`):
+
+- the walk: `c_f = ln 2`, `c_s = 1 + ln 2` (`partner_scale/ORIGIN_CONSTANTS.txt`, G-BALL);
+- DR-bar: `c_f^DR = 5/6`, `c_s^DR = 4/3`, `c_V^DR = 14/33` (`MATCHING_CARRIER_RESULTS.md`).
+
+| quantity | value | theorem |
+|---|---|---|
+| the carrier's walk constant `c_V` | `ln 2 + 3/11 = 0.965874` | `carrier_value` |
+| `kappa_f - kappa_V`, `kappa_s - kappa_V`, `kappa_s - kappa_f` | `-15/22`, `-2/11`, `1/2` | `kappa_differences` |
+| DR-bar's summed constant per `C_A` | `2` | `dr_bracket` |
+| **`Delta(1/alpha_U)` at `M*`** | **`-8/pi = -2.54648`** | `matching_so10` |
+| `1/alpha_U^DR(M*) = 8 pi - 8/pi` | `22.5863` | `coupling_dr` |
+
+`-8/pi` lies between the lane's two forms, `-4/pi` (the carrier with the word's form) and `-56/(3 pi)` (the selectron's).
+The lane's `kappa_s - kappa_f = 1/2` holds; the carrier's own constant is now the act's.
+
+Handed to the spectrum lane (`pay-higgs-instrument`) to run with `1/alpha_U = 8 pi - 8/pi` at `M*`, HALF-1's common
+scale and SPLIT-SPECTRUM-1's root. Not run here.
+
+## 4. The record behind each step
+
+| step | premise | kind |
+|---|---|---|
+| the cell's coupling is the one-hop vertex | `ForceWhole.chance_exact`, `chain_first_order` | theorem on the record; holonomics ruled 2026-12-13 |
+| the same coupling at `M*` | `GaugeCarryPaid.carry_paid` | theorem on the record |
+| the walk's polarisation `(b_i / 2 pi)(L + c_i)` | `MATCHING_AT_THE_CELL.md` section 2 | the lane's definition |
+| `c_f`, `c_s` | `ORIGIN_CONSTANTS.txt`, G-BALL `1e-8` | run |
+| `c^DR` | static potential's `a_1`; Martin and Vaughn's DR-bar shift; the lane's scalar | from sources, as the lane opened them |
+
+Lean: `CarrierResponse.lean`, 11 theorems, zero errors, no `sorry`, no `axiom`. Plant: `carrier_constant` with `/ 12`
+in place of `/ 11`, namespace renamed, refused (exit status `1`).
+
+## Prior art and convergent findings
+
+`PRIOR_ART.md` read for each result: C70 (Terazawa, Chikashige and Akama) and the matching method credited in
+`MATCHING_CARRIER_RESULTS.md`; no row for a carrier response fixed by the whole. Searched in generic terms: the
+static-potential coupling scheme and its relation to MS-bar; induced gauge theory with no gauge kinetic term; matching a
+lattice bare coupling to MS-bar as a sum of fermion and gluon finite parts. Each source below was opened (arXiv
+abstract).
+
+| result here | match | what they showed | relation |
+|---|---|---|---|
+| the walk's coupling has no polarisation from its reference, so the matching is DR-bar's own finite part of a static response (`matching_closed`) | Schroder, "The Two-Loop Static Potential", arXiv:hep-ph/9909520, Nucl. Phys. Proc. Suppl. 86, 525 (2000) | the static potential computed to two loops; the coupling defined by it carries `a_1 = (31/9) C_A - (20/9) T_F n_f` against MS-bar | **Convergent finding** on the form: a coupling defined by a static response converts to MS-bar by the static response's own finite part; credited |
+| the carrier carried by the matter's loops (`carrier_carried`) | Terazawa, Chikashige and Akama, Phys. Rev. D 15, 480 (1977) (`PRIOR_ART.md` C70) | gauge couplings induced by the matter's loops, the carrier composite | **Convergent finding**, already credited; confirmed in `GAUGE_CARRY_PAID.md` |
+| the same | Akama and Hattori, "Compositeness Condition for Dynamically Induced Gauge Theories", arXiv:hep-ph/9607331, Phys. Lett. B 392, 383 (1997) | the compositeness condition for the induced gauge boson holds beyond one loop | **Close relative**: the carrier's coupling fixed by the matter, at the next order |
+| the same | Suzuki, "Composite gauge-bosons made of fermions", arXiv:1603.07670, Phys. Rev. D 94, 025010 (2016) | Abelian and non-Abelian gauge theories of fermions alone; massless spin-one bound states with the correct gauge coupling at leading `1/N` | **Close relative**: the non-Abelian carrier and its coupling from matter alone |
+| the same | Kazakov, "D-dimensional Induced Gauge Theory as a Solvable Matrix Model", arXiv:hep-th/9212036 (1993) | a lattice gauge theory with no gauge kinetic term, its gauge terms induced by matter loops | **Close relative** on a lattice |
+| the matching as a sum of field-by-field finite parts (`matching_lane_form`) | Adams, "Relation between bare lattice coupling and MSbar coupling at one loop with general lattice fermions", arXiv:hep-lat/0602023, Phys. Rev. D 78, 014512 (2008) | the fermions' share of the one-loop constant between a lattice coupling and MS-bar from one integral | **Close relative**: the same decomposition; here the carrier's share is fixed by the whole instead of a lattice action |
+
+What the searches leave as ours: the carrier's walk constant fixed by the whole as `(8 c_f + 3 c_s)/11`, the walk's
+polarisation zero at every scale. No match was found.
+
+Proposed `PRIOR_ART.md` rows (not entered):
+
+| C | ours | theirs | relation |
+|---|---|---|---|
+| new | the matching at `M*` as DR-bar's own summed static constant, `-8/pi` for SO(10) (`CarrierResponse.lean`, `conformance/unify/CARRIER_RESPONSE.md`) | Schroder, hep-ph/9909520 (the static potential's coupling and its `a_1` against MS-bar) | CONVERGENT FINDING on the form |
+| new | the carrier's response carried by the matter's loops (`CarrierResponse.carrier_carried`) | Akama and Hattori, hep-ph/9607331; Suzuki, 1603.07670; Kazakov, hep-th/9212036; Adams, hep-lat/0602023 | CLOSE RELATIVES: induced gauge theory; field-by-field lattice matching |

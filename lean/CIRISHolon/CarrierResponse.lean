@@ -35,6 +35,7 @@ and Akama, Phys. Rev. D 15, 480 (1977) (`PRIOR_ART.md` C70); the scheme constant
 DR-bar as a sum of each field's finite part, the standard matching (`MATCHING_CARRIER_RESULTS.md`).
 -/
 import Mathlib.Tactic
+import Mathlib.Data.Real.Pi.Bounds
 
 namespace CIRISHolon.CarrierResponse
 
@@ -87,5 +88,50 @@ theorem matching_closed (CA cf cs cfD csD cVD z z' : ℝ) :
 theorem matching_lane_form (CA kV kf ks : ℝ) :
     CA / (2 * Real.pi) * (8 / 3 * (kf - kV) + (ks - kV))
       = CA / (2 * Real.pi) * (-(11 / 3) * kV + 8 / 3 * kf + 1 * ks) := by ring
+
+/-! ## The number, from the record's constants
+
+The walk's ball constants on the origin cone, `c_f = ln 2`, `c_s = 1 + ln 2` (`partner_scale/ORIGIN_CONSTANTS.txt`,
+gate G-BALL), and DR-bar's, `c_f^DR = 5/6`, `c_s^DR = 4/3`, `c_V^DR = 14/33` (`MATCHING_CARRIER_RESULTS.md`, from the
+static potential's one-loop term and Martin and Vaughn's DR-bar shift). -/
+
+/-- **The carrier's walk constant on the origin cone:** `c_V = ln 2 + 3/11`. -/
+theorem carrier_value : (8 * Real.log 2 + 3 * (1 + Real.log 2)) / 11 = Real.log 2 + 3 / 11 := by ring
+
+/-- **The lane's differences:** `kappa_f - kappa_V = -15/22`, `kappa_s - kappa_V = -2/11`, `kappa_s - kappa_f = 1/2`,
+    with any shift `z` common to the walk's constants and `z'` to DR-bar's. -/
+theorem kappa_differences (z z' : ℝ) :
+    let kV := (Real.log 2 + 3 / 11 + z) - (14 / 33 + z')
+    let kf := (Real.log 2 + z) - (5 / 6 + z')
+    let ks := (1 + Real.log 2 + z) - (4 / 3 + z')
+    kf - kV = -15 / 22 ∧ ks - kV = -2 / 11 ∧ ks - kf = 1 / 2 := by
+  intro kV kf ks
+  simp only [kV, kf, ks]
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- **DR-bar's summed constant per `C_A` is `2`.** -/
+theorem dr_bracket : -(11 / 3 : ℝ) * (14 / 33) + 8 / 3 * (5 / 6) + 4 / 3 = 2 := by norm_num
+
+/-- **The matching for SO(10), `C_A = 8`:** `Delta = -8 / pi`, between `-2.5465` and `-2.5464`. -/
+theorem matching_so10 :
+    -((8 : ℝ) / (2 * Real.pi)) * (-(11 / 3) * (14 / 33) + 8 / 3 * (5 / 6) + 4 / 3) = -8 / Real.pi ∧
+      -2.5465 < -8 / Real.pi ∧ -8 / Real.pi < -2.5464 := by
+  have hp0 := Real.pi_pos
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
+  refine ⟨by field_simp; ring, ?_, ?_⟩
+  · rw [neg_div, neg_lt_neg_iff, div_lt_iff₀ hp0]; nlinarith
+  · rw [neg_div, neg_lt_neg_iff, lt_div_iff₀ hp0]; nlinarith
+
+/-- **The DR-bar unified coupling at `M*`:** `8 pi - 8 / pi`, between `22.586` and `22.587`. -/
+theorem coupling_dr :
+    22.586 < 8 * Real.pi - 8 / Real.pi ∧ 8 * Real.pi - 8 / Real.pi < 22.587 := by
+  have hp0 := Real.pi_pos
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
+  have hm := matching_so10
+  have he : -8 / Real.pi = -(8 / Real.pi) := neg_div _ _
+  rw [he] at hm
+  constructor <;> linarith [hm.2.1, hm.2.2]
 
 end CIRISHolon.CarrierResponse

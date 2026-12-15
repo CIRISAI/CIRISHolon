@@ -76,9 +76,17 @@ THE CHAIN, in order.
       11d. the move   `move_keeps_fill`: a move of the place leaves an occupation held copy by copy as it was.
       11e. the sky    `link_ripples_epoch`: the place's move has `c = 0` (`PlaceMove.real_class_axes`), so the kept size
                   is the last move's write; the measured size puts the last move at `21330 < t < 21480`.
-      11f. the hand   `link_hand_epoch`: the hand `(3/16) X_0` at every scale above the breaking, a move every `128`.
+      11f. X_0's share `link_x0_share`: light's share of the electron's whole deficit, `(3/16) X_0`, a move every `128`;
+                  the record's hand, the price difference, is `link_hand` (12 iii').
       11g. families   `link_light_families`.
       11i. nu rows    `link_nu_rows`, `neutrino_owed`, `weak_read_not_parity`.
+      11j. partner    `link_partner_carrier`: a partner is the spin trace of its word's frame on the carrier, with its
+                  word's beat at every strength (the mixing angle at link 6's `K_b`), its one-loop pole shift zero, its
+                  slope one-signed, and a charge with its time links.
+      11k. the wall   `wall_symmetry`: the one `Z_4^R` keeps the proton and forbids the soft terms; of the breakings that
+                  lift them, exactly charge `2` keeps dimension four forbidden, and it opens `16^4` and `10 10`.
+      11l. rows       `link_third_family`, `link_seesaw`, `link_proton`.
+      11m. nu carrier `link_nu_carrier`: every row of the rule is a massive carrier; the nodes' handedness is run.
       11h. partners   `link_partner_scale`: the soft terms held at `A = -M` and `sigma = M^2` (ruled 2026-12-14); the
                   split spectrum owed (SPLIT-SPECTRUM-1).
  12. what the combination gives: `order_of_events` (i), `move_keeps_fill` (ii), `hand_two_rows` and
@@ -94,8 +102,10 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
 
   row                       | carried here by                                | open: field (campaign)
   --------------------------|------------------------------------------------|-----------------------------
-  one top speed             | `link_ground` (Step1), `link_carrier`,         | the electron's term (44, not
-                            | `link_carrier_mass`, `light_massless`          | yet bound); 0.0205 (44, 133)
+  one top speed             | `link_ground` (Step1), `link_carrier`,         | the hand, the price difference
+                            | `link_carrier_mass`, `light_massless`,         | at the read's strength (44,
+                            | `link_hand`, `diff_hand_numbers`,              | HAND-8); 0.0205 (44, 133)
+                            | `link_partner_carrier` (the partner's slope)   |
   three directions alike    | `link_ground` (Step2), `keystone`               | none
   gauge group               | none in Lean: GROUP-1's search, 4 of 132       | none
   one generation's          | `link_matter` (`Forced.reading_forced_sm`,     | none
@@ -109,25 +119,28 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
   gauge couplings           | `force_coupling`, `light_coupling`,            | `Ruled` (holonomics); the
                             | `link_whole_counts` (3/8, 2/3),                | partner scale (88, 131);
                             | `link_gauge_carry` (8 pi on [M*, cell], b = 0),| split spectrum
-                            | `counts_at_meeting`, `link_partner_scale`      | (SPLIT-SPECTRUM-1)
-  top and bottom masses     | `ThirdFamily.one_coupling`,                    | none (the running to the weak
-                            | `third_family_masses`, `tan_beta_from_tau`,    | scale is the engine's: MASSES-1,
-                            | `family_coupling`                              | THIRD-JOIN-1)
+                            | `counts_at_meeting`, `link_partner_scale`,     | (SPLIT-SPECTRUM-1); the
+                            | `link_partner_carrier`, `wall_symmetry`        | breaking of `Z_4^R`, charge 2
+  top and bottom masses     | `link_third_family` (`one_coupling`,           | none (the running to the weak
+                            | `family_coupling` at the colour axis)          | scale is the engine's: MASSES-1,
+                            |                                                | THIRD-JOIN-1)
   other masses, mixing,     | none in Lean                                   | 88, 131, 135
     Higgs                   |                                                |
   strong CP                 | `link_matter` (`StrongCP.two_sectors`)         | the mixing's phase (135)
-  neutrino masses exist     | `NeutrinoSeesaw.neutrinos_massive`,           | none
-                            | `charge_free_unique`, `majorana_allowed`      |
-  neutrino mass values      | `neutrino_gaps`, `link_nu_member` (the line    | the third pattern's sign,
-                            | across the middle axis), `link_nu_rows`        | `Owed.weak_light` (118);
+  neutrino masses exist     | `link_seesaw` (`neutrinos_massive`,            | none
+                            | `charge_free_unique`)                          |
+  neutrino mass values      | `neutrino_gaps`, `link_nu_member` (the line    | the rows as the neutrinos,
+                            | across the middle axis), `link_nu_rows`,       | `Owed.weak_light` (118);
+                            | `link_nu_carrier`                              |
                             |                                                | `Measured.m1`
   matter over antimatter    | `link_ground` (Step5), `link_first_fill`,      | size: 117, 121, 136
                             | `fill_ruled`, `move_keeps_fill`                |
   dark energy               | `link_ground` (Step11), `cell_from_one_word`   | none
   dark matter               | `dark_is_light_inverse`, `link_whole_counts`   | next order (139, 44)
                             | (`Locks.sixteen_balanced`, `WordCost`)         |
-  proton stability          | `ProtonWall.proton_tree_level`              | none (the 3,649 of 3,851 solve
-                            | (`z4r_unique`, `triplet_propagator_zero`)   | is the engine's, TRIPLET-C1)
+  proton stability          | `link_proton`, `wall_symmetry` (a breaking     | none (the 3,649 of 3,851 solve
+                            | that lifts the soft terms keeps dimension four | is the engine's, TRIPLET-C1)
+                            | forbidden exactly at charge 2)                 |
   early universe            | `ladder_whole_on_colour`, `ripples_tilt`,      | `Measured.lnK1`,
                             | `frame_nine_and_shift`, `link_write_where`     | `Measured.epoch`; the hand
                             | (`WriteWhere.record_at_the_change`),           | at the last move,
@@ -202,6 +215,20 @@ import CIRISHolon.NuOrder
 import CIRISHolon.NuCount
 import CIRISHolon.NuWords
 import CIRISHolon.NuWeak
+import CIRISHolon.PartnerTrace
+import CIRISHolon.PartnerTraceWord
+import CIRISHolon.PartnerLoop
+import CIRISHolon.PartnerBreak
+import CIRISHolon.PartnerSpeed
+import CIRISHolon.PartnerBeat
+import CIRISHolon.PartnerGauge
+import CIRISHolon.PartnerTime
+import CIRISHolon.ProtonWall
+import CIRISHolon.ThirdFamily
+import CIRISHolon.NeutrinoSeesaw
+import CIRISHolon.NuLoop
+import CIRISHolon.NuStep9
+import CIRISHolon.NuFourth
 
 namespace CIRISHolon.EndToEnd
 
@@ -328,7 +355,7 @@ structure Measured where
     * Campaigns 44 and 117, the hand at the place's last move: the sky keeps the last move's write whole only if the
       place stays for `2 t` after it (`RipplesEpoch.whole_before_next`), at PLACE-MOVE-1's gap `nu / eps`. Carried as
       `epochHand` and `last_write_whole`, on the measured epoch `m.epoch`; `end_to_end` gives `epochHand < 1.21e-5`, more
-      than `333` times under the steady hand `(3/16) X_0` from the cell to the meeting scale.
+      than `333` times under `(3/16) X_0` and more than `197` times under the record's hand `(3/16) d(1)`.
     * Campaign 44 (HAND-5), the electron's term, has no Lean object yet and carries no field: Lean has no definition of
       the price `X_F` nor of the electron's state on the carrier (`CompoundKeep.Kb` at the electron's mode and the
       hand's strength). A state-level field (`ClosedGroup`'s `hkept` for one state) is met by the zero state, so it does
@@ -1162,26 +1189,27 @@ theorem link_ripples_epoch (m : Measured) :
   rw [m.amplitude_value] at hs
   exact RipplesEpoch.epoch_window m.epoch _ _ m.epoch_pos cellA_sq c1 c2 hs
 
-/-! ### 11f. The hand against the frame (`HandEpoch`) -/
+/-! ### 11f. Light's share of the electron's whole deficit against the frame (`HandEpoch`) -/
 
-/-- The record's hand where the whole holds: light's share of the price, `(3/16) X_0`, `X_0 = 0.0213699295377` per
-    unit of `e^2` (HAND-5, run). -/
-def hand0 : ℝ := 3 / 16 * 0.0213699295377
+/-- Light's share of the electron's whole one-loop deficit, `(3/16) X_0`, `X_0 = 0.0213699295377` per unit of `e^2`
+    (HAND-5, run). It is not the record's hand: the record's hand is the difference of light's price and the electron's
+    (`link_hand`, `diff_hand_numbers`). It is kept because PLACE-MOVE-1 and HandEpoch read the turn at this size. -/
+def x0LightShare : ℝ := 3 / 16 * 0.0213699295377
 
-/-- **Link 11f.** `HandEpoch.hand_is_light_share`'s `hg` and `he` are discharged at every scale above the breaking scale
-    by holonomics there (`light_above`, the force's `1/2` from `Whole.isospin_sq`), and `hand_steady`'s `he` likewise: the
-    hand is `(3/16) X_0` at every scale at and above the breaking scale, the same at each. `(3/16) X_0` lies in
-    `(0.0040068, 0.0040069)`, the place moves every `128.00` to `128.01` frames, the hand meets `nu / (2 t)` at frame
-    `64.00` to `64.01` and never after, and at every frame past `21330` it is more than `333` times `nu / (2 t)`. -/
-theorem link_hand_epoch (r : Ruled) (v : ℝ) :
-    (∀ μ, v ≤ μ → (r.lightAt v μ : ℝ) * 0.0213699295377 = hand0) ∧
+/-- **Link 11f, at the electron's whole deficit.** `HandEpoch.hand_is_light_share`'s `hg` and `he` are discharged at every
+    scale above the breaking scale by holonomics there (`light_above`, the force's `1/2` from `Whole.isospin_sq`), and
+    `hand_steady`'s `he` likewise: light's share of `X_0` is `(3/16) X_0` at every scale at and above the breaking scale.
+    A turn of that size moves the place every `128.00` to `128.01` frames, meets `nu / (2 t)` at frame `64.00` to `64.01`,
+    and past `21330` is more than `333` times `nu / (2 t)`. The record's hand is `link_hand`. -/
+theorem link_x0_share (r : Ruled) (v : ℝ) :
+    (∀ μ, v ≤ μ → (r.lightAt v μ : ℝ) * 0.0213699295377 = x0LightShare) ∧
     (∀ μ ν, v ≤ μ → v ≤ ν →
       ((r.lightAt v μ : ℚ) : ℝ) * 0.0213699295377 = ((r.lightAt v ν : ℚ) : ℝ) * 0.0213699295377) ∧
-    ((0.0040068 : ℝ) < hand0 ∧ hand0 < 0.0040069) ∧
-    ((128.00 : ℝ) < 0.5129 / hand0 ∧ 0.5129 / hand0 < 128.01) ∧
-    ((64.00 : ℝ) < 0.5129 / (2 * hand0) ∧ 0.5129 / (2 * hand0) < 64.01) ∧
-    (∀ t : ℝ, 21330 < t → 333 * (0.5129 / (2 * t)) < hand0) := by
-  have hshare : ∀ μ, v ≤ μ → (r.lightAt v μ : ℝ) * 0.0213699295377 = hand0 := by
+    ((0.0040068 : ℝ) < x0LightShare ∧ x0LightShare < 0.0040069) ∧
+    ((128.00 : ℝ) < 0.5129 / x0LightShare ∧ 0.5129 / x0LightShare < 128.01) ∧
+    ((64.00 : ℝ) < 0.5129 / (2 * x0LightShare) ∧ 0.5129 / (2 * x0LightShare) < 64.01) ∧
+    (∀ t : ℝ, 21330 < t → 333 * (0.5129 / (2 * t)) < x0LightShare) := by
+  have hshare : ∀ μ, v ≤ μ → (r.lightAt v μ : ℝ) * 0.0213699295377 = x0LightShare := by
     intro μ hμ
     have hg : (1 / 2 : ℚ) * Whole.sumOver (fun _ t => t * t) = 1 := by rw [Whole.isospin_sq]; norm_num
     have he : r.lightAt v μ * Whole.sumOver (fun q _ => q * q) = 1 := by
@@ -1265,19 +1293,19 @@ theorem order_of_events (m : Measured) (h : ℝ) (hh : 25 ≤ h) :
   have he := (link_ripples_epoch m).2.2.1
   exact ⟨key, key _ he.1, key _ (by linarith [he.1])⟩
 
-/-- **(iii) One function read by two rows.** The record's hand where the whole holds, `(3/16) X_0`, is `21` to `22`
+/-- **(iii) One function read by two rows.** Light's share of the electron's whole deficit, `(3/16) X_0`, is `21` to `22`
     times the turn the measured charm-over-top asks of the six-spin form (`1.88e-4`, box of 21 at strength `1/2`,
     `LIGHT_FAMILIES_NOTE.md`); at every frame past `21330` the ripples allow a hand under `1.21e-5`, more than `15` times
     under that turn, so no frame past `21330` takes both; with that turn the place moves every `2728` frames, under the
     `34640` frames from the last move to the join's frame `56120`; and `36 pi^2 ((3/16) X_0)^2`, the light levels'
     numerator over `c_k / Gamma_h^2`, lies in `(5.70e-3, 5.71e-3)`. -/
 theorem hand_two_rows :
-    (21 * (1.88e-4 : ℝ) < hand0 ∧ hand0 < 22 * 1.88e-4) ∧
+    (21 * (1.88e-4 : ℝ) < x0LightShare ∧ x0LightShare < 22 * 1.88e-4) ∧
     (∀ t : ℝ, 21330 < t → 0.5129 / (2 * t) < (1.21e-5 : ℝ)) ∧
     15 * (1.21e-5 : ℝ) < 1.88e-4 ∧
     (∀ t eps : ℝ, 21330 < t → eps ≤ 0.5129 / (2 * t) → eps ≠ 1.88e-4) ∧
     (0.5129 / (1.88e-4 : ℝ) < 2729 ∧ (2729 : ℝ) < 56120 - 21480) ∧
-    (5.70e-3 < 36 * Real.pi ^ 2 * hand0 ^ 2 ∧ 36 * Real.pi ^ 2 * hand0 ^ 2 < 5.71e-3) := by
+    (5.70e-3 < 36 * Real.pi ^ 2 * x0LightShare ^ 2 ∧ 36 * Real.pi ^ 2 * x0LightShare ^ 2 < 5.71e-3) := by
   have hb : ∀ t : ℝ, 21330 < t → 0.5129 / (2 * t) < (1.21e-5 : ℝ) := by
     intro t ht
     have : 0.5129 / (2 * t) < 0.5129 / (2 * 21330) :=
@@ -1288,7 +1316,7 @@ theorem hand_two_rows :
   have p2 := Real.pi_lt_d6
   have hp1 : (3.141592 : ℝ) ^ 2 < Real.pi ^ 2 := by nlinarith
   have hp2 : Real.pi ^ 2 < (3.141593 : ℝ) ^ 2 := by nlinarith
-  refine ⟨⟨by unfold hand0; norm_num, by unfold hand0; norm_num⟩, hb, by norm_num, ?_, ?_, ?_⟩
+  refine ⟨⟨by unfold x0LightShare; norm_num, by unfold x0LightShare; norm_num⟩, hb, by norm_num, ?_, ?_, ?_⟩
   · intro t eps ht he h
     have := hb t ht
     rw [h] at he
@@ -1296,14 +1324,14 @@ theorem hand_two_rows :
   · constructor
     · rw [div_lt_iff₀ (by norm_num)]; norm_num
     · norm_num
-  · unfold hand0; constructor <;> nlinarith
+  · unfold x0LightShare; constructor <;> nlinarith
 
 /-- **(iii), the hand at the epoch, from `Owed`.** The hand at the place's last move is under `1.21e-5`
-    (`RipplesEpoch.hand_at_epoch_number`, its frame from the measured size), more than `333` times under the steady hand
-    `(3/16) X_0`, and with light's coupling anywhere down to the measured `1 / 127.95` and the price at `X_0` the hand
+    (`RipplesEpoch.hand_at_epoch_number`, its frame from the measured size), more than `333` times under light's share of
+    the electron's whole deficit, `(3/16) X_0` (the record's hand is in `hand_at_last_move_diff`), and with light's coupling anywhere down to the measured `1 / 127.95` and the price at `X_0` the hand
     is still more than `172` times over the bound: the price at the last move lies under `X_0 / 172`. -/
 theorem hand_at_last_move (m : Measured) (o : Owed m) :
-    o.epochHand < 1.21e-5 ∧ 333 * o.epochHand < hand0 ∧
+    o.epochHand < 1.21e-5 ∧ 333 * o.epochHand < x0LightShare ∧
     (∀ e2 : ℝ, 4 * Real.pi / m.alphaInvMZ ≤ e2 → 172 * o.epochHand < e2 * 0.0213699295377) := by
   have he := (link_ripples_epoch m).2.2.1
   have hw := RipplesEpoch.hand_at_epoch_number o.epochHand m.epoch o.epochHand_pos he.1 o.last_write_whole
@@ -1311,7 +1339,7 @@ theorem hand_at_last_move (m : Measured) (o : Owed m) :
     (RipplesEpoch.hand_at_epoch 0.5129 o.epochHand m.epoch o.epochHand_pos m.epoch_pos).1 o.last_write_whole
   refine ⟨hw, ?_, fun e2 he2 => ?_⟩
   · have := HandEpoch.fails_at_join_epoch m.epoch he.1
-    unfold hand0; linarith
+    unfold x0LightShare; linarith
   · rw [m.alphaInvMZ_value] at he2
     have := HandEpoch.fails_below_meeting e2 m.epoch he2 he.1
     linarith
@@ -1530,6 +1558,180 @@ theorem hand_at_last_move_diff (m : Measured) (o : Owed m) :
     rw [div_lt_iff₀ (mul_pos (by norm_num) (by linarith [hk.1]))]; nlinarith
   linarith
 
+/-- **Link 11f, the record's hand.** At every scale at and above the breaking scale light's coupling is `3/16`
+    (`light_above`), so the hand that gives the electron and light one speed is `(3/16) d` there; at the walk's strength
+    `(3/16) d(1) = 2.3957e-3`, a move every `214.0` to `214.1` frames, and past `21330` more than `197` times `nu / (2 t)`. -/
+theorem link_hand (r : Ruled) (v : ℝ) :
+    (∀ μ, v ≤ μ → (r.lightAt v μ : ℝ) * dOne = 3 / 16 * dOne) ∧
+    (214.0 < 0.5129 / (3 / 16 * dOne) ∧ 0.5129 / (3 / 16 * dOne) < 214.1) ∧
+    (∀ t : ℝ, 21330 < t → 197 * (0.5129 / (2 * t)) < 3 / 16 * dOne) := by
+  refine ⟨fun μ hμ => by rw [(light_above r v μ hμ).1]; norm_num, diff_hand_numbers.2.2.2.2.2.2.1, fun t ht => ?_⟩
+  have h1 : 0.5129 / (2 * t) < 0.5129 / (2 * 21330) :=
+    div_lt_div_of_pos_left (by norm_num) (by norm_num) (by linarith)
+  have h2 := diff_hand_numbers.2.2.2.2.2.2.2.2
+  have h3 : (197 : ℝ) * (0.5129 / (2 * 21330)) < 197 * 1.21e-5 := by norm_num
+  linarith
+
+/-! ### 11j. The partner on the carrier (beside link 6)
+
+A word's partner is the spin trace of its word's frame on the carrier (LORENTZ2, section 1). With the read's mix at the
+carrier's mass, `c = cos (K_b / 2)`, `s = sin (K_b / 2)` (`CompoundKeep.Kb`, link 6), the partner's frame is the word's. -/
+
+open Complex Matrix in
+/-- **Link 11j.** At every strength in `(0, 1]` and every mode, with the read's mix at the carrier's mass
+    `K_b = CompoundKeep.Kb lam k` (link 6, which discharges the mixing angle): the partner's frame is
+    `2 cos omega cos K_b`, the word's beat, so the partner is massive exactly where the word is (`massive_iff_turns`) and
+    light's partner, at the origin, is massless (`light_massless`); the partner's frame is twice the word's at every
+    mode and strength (`partner_eq_word`); its one-loop pole shift at the origin is zero (`partner_loop_zero`); the pair's
+    slope there is `w / (1 - cos theta) > 0`, one sign (`slope_positive`); with its time links a uniform potential moves
+    its phases to `V + omega` and `V - omega` and leaves the vacuum `omega` (`pencil_zero`, `vacuum_uniform`), the vacuum
+    cancels the word's filled pair (`vacuum_cancels`), and a gauge phase passes through the spin trace
+    (`spinTrace_phase`): it is a charge. The beat photino's weight is `cos (x / 2)` (`photino_Z_unique`). -/
+theorem link_partner_carrier :
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ (k : Axis → ℝ) (ω b1 b2 b3 : ℝ),
+      PartnerTraceWord.herm2 (PartnerTraceWord.trSpin (PartnerTraceWord.carrier
+          (Real.cos (CompoundKeep.Kb lam k / 2)) (Real.sin (CompoundKeep.Kb lam k / 2)) (Real.cos ω) b1 b2 b3))
+        = ((2 * Real.cos ω * Real.cos (CompoundKeep.Kb lam k) : ℝ) : ℂ) • (1 : PartnerTraceWord.M2) ∧
+      (CompoundKeep.Kb lam k ≠ 0 ↔ Phi k ≠ 0)) ∧
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → CompoundKeep.Kb lam (Forced.corner fun _ => false) = 0) ∧
+    (∀ c s a b1 b2 b3 : ℝ, ∃ h : ℝ,
+      PartnerTraceWord.herm4 (PartnerTraceWord.carrier c s a b1 b2 b3) = (h : ℂ) • (1 : PartnerTraceWord.M4) ∧
+      PartnerTraceWord.herm2 (PartnerTraceWord.trSpin (PartnerTraceWord.carrier c s a b1 b2 b3))
+        = ((2 * h : ℝ) : ℂ) • (1 : PartnerTraceWord.M2)) ∧
+    (∀ (θ : ℝ), exp (θ * I) ≠ 1 → ∀ (a m : Fin 3 → ℝ) (c : ℂ),
+      c * Matrix.trace (((1 / 2 : ℂ) • (1 + PartnerLoop.sig a)) * ((1 / 2 : ℂ) • (1 - PartnerLoop.sig m)))
+          * (exp (θ * I) - 1)⁻¹ +
+        c * Matrix.trace (((1 / 2 : ℂ) • (1 - PartnerLoop.sig a)) * ((1 / 2 : ℂ) • (1 + PartnerLoop.sig m)))
+          * (exp (-(θ * I)) - 1)⁻¹ +
+        c * Matrix.trace (((1 / 2 : ℂ) • (1 + PartnerLoop.sig a)) * ((1 / 2 : ℂ) • (1 - PartnerLoop.sig m))) = 0) ∧
+    (∀ (θ : ℝ), exp (θ * I) ≠ 1 → Real.cos θ ≠ 1 → ∀ w : ℝ, 0 < w → 0 < w / (1 - Real.cos θ)) ∧
+    (∀ (V ω s : ℝ), (s = 1 ∨ s = -1) →
+      exp (-(V * I)) * exp ((V + s * ω) * I) + exp (V * I) * (exp ((V + s * ω) * I))⁻¹ - 2 * (Real.cos ω : ℂ) = 0) ∧
+    (∀ V ω : ℝ, (1 / 2 : ℝ) * ((V + ω) - (V - ω)) = ω) ∧
+    (∀ Φ : ℝ, 0 ≤ Φ → Φ ≤ Real.pi → 2 * Real.arccos ((2 * Real.cos Φ) / 2) + (-(2 * Φ)) = 0) ∧
+    (∀ x Z : ℝ, Real.cos (x / 2) ≠ 0 → Real.sin (x / 2) ≠ 0 →
+      Z / (2 * Real.sin x) = 1 / (4 * Real.sin (x / 2)) → Z = Real.cos (x / 2)) :=
+  ⟨fun lam hl0 hl1 k ω b1 b2 b3 => ⟨PartnerTraceWord.partner_frame_cos _ ω b1 b2 b3, massive_iff_turns lam hl0 hl1 k⟩,
+    light_massless, PartnerTraceWord.partner_eq_word, PartnerLoop.partner_loop_zero,
+    fun θ h hc w hw => (PartnerSpeed.slope_positive θ h hc w hw).2,
+    fun V ω s hs => PartnerTime.pencil_zero V ω s hs, PartnerTime.vacuum_uniform,
+    PartnerGauge.vacuum_cancels, PartnerBeat.photino_Z_unique⟩
+
+/-! ### 11k. The wall's symmetry: the one `Z_4^R` that keeps the proton and forbids the soft terms -/
+
+/-- A term of `a` sixteens and `b` tens, the 16 at R-charge `q` and the 10 at `0`, allowed with some power of a breaking
+    of R-charge `s` (`k < 4` powers cover `ZMod 4`). At `s = 0` it is `ProtonWall.allowed`. -/
+def allowedWith (q s : ZMod 4) (a b : ℕ) : Prop := ∃ k : Fin 4, (a : ZMod 4) * q + (b : ZMod 4) * 0 + (k.val : ZMod 4) * s = 2
+
+instance (q s : ZMod 4) (a b : ℕ) : Decidable (allowedWith q s a b) := by unfold allowedWith; infer_instance
+
+/-- A soft term of R-charge `2` (the gaugino mass, the trilinear: `PartnerBreak`) is lifted by a breaking of charge `s`
+    when some power of it cancels the charge. -/
+def softLifted (s : ZMod 4) : Prop := ∃ k : Fin 4, 2 + (k.val : ZMod 4) * s = 0
+
+instance (s : ZMod 4) : Decidable (softLifted s) := by unfold softLifted; infer_instance
+
+/-- **Link 11k, the wall's symmetry (2).** The soft terms carry R-charge `2` and vanish while `Z_4^R` holds
+    (`PartnerBreak`); `Z_4^R` is the one symmetry the record's conditions allow (`ProtonWall.z4r_unique`) and it forbids
+    the proton operator `16^4`, the Higgsino mass `10 10` and the dimension-four breakers `16 10`, `16 16 16`, `16 10 10`
+    (`z4r_terms`). A breaking lifts the soft terms exactly when its charge is not zero. **The constraint:** of the
+    breakings that lift the soft terms, exactly those of charge `2` keep every dimension-four breaker forbidden; a charge-`2`
+    breaking opens `16^4` and `10 10` at one power of itself (so the dimension-five proton operator and the triplet's
+    `H H` block, the premise of `ProtonWall.triplet_propagator_zero`, come at the breaking's size); an odd charge opens
+    every dimension-four breaker. For the 16 at either charge `1` or `3`. -/
+theorem wall_symmetry :
+    (PartnerBreak.rGaugino + PartnerBreak.rGaugino = 2 ∧ PartnerBreak.r16 + PartnerBreak.r16 + PartnerBreak.r10 = 2) ∧
+    (∀ A M σ : ℝ, A = -M → σ = M ^ 2 → M = 0 → A = 0 ∧ σ = 0) ∧
+    (∀ q : ZMod 4, q = 1 ∨ q = 3 →
+      ¬ ProtonWall.allowed q 0 4 0 ∧ ¬ ProtonWall.allowed q 0 0 2 ∧ ¬ ProtonWall.allowed q 0 1 1 ∧
+      ¬ ProtonWall.allowed q 0 3 0 ∧ ¬ ProtonWall.allowed q 0 1 2) ∧
+    (∀ s : ZMod 4, softLifted s ↔ s ≠ 0) ∧
+    (∀ q : ZMod 4, q = 1 ∨ q = 3 → ∀ s : ZMod 4, softLifted s →
+      ((¬ allowedWith q s 1 1 ∧ ¬ allowedWith q s 3 0 ∧ ¬ allowedWith q s 1 2) ↔ s = 2)) ∧
+    (∀ q : ZMod 4, q = 1 ∨ q = 3 →
+      allowedWith q 2 4 0 ∧ allowedWith q 2 0 2 ∧ allowedWith q 2 2 1 ∧ allowedWith q 2 2 2) := by
+  obtain ⟨g1, _⟩ := PartnerBreak.gaugino_mass_charge
+  obtain ⟨t1, _⟩ := PartnerBreak.trilinear_charge
+  refine ⟨⟨g1, t1⟩, fun A M σ hA hσ hM => PartnerBreak.boundary_unbroken A M σ hA hσ hM, fun q hq => ?_,
+    by decide, by decide, by decide⟩
+  obtain ⟨_, _, h4, h02, h11, h30, h12⟩ := ProtonWall.z4r_terms q hq
+  exact ⟨h4, h02, h11, h30, h12⟩
+
+/-! ### 11l. The three rows: the third family, the seesaw, the proton -/
+
+/-- **Link 11l, the third family.** One coupling for the third family's four Yukawas under Pati-Salam
+    (`ThirdFamily.one_coupling`); the family's coupling `1 / sqrt 3` is the colour axis's component, `family_coupling`'s
+    `hw` discharged by the keystone's third (link 3); one copy holds its square; and its square over the force's `1/2` at
+    the meeting scale (`counts_at_meeting`) is the whole's `2/3`. -/
+theorem link_third_family :
+    (∀ T : ThirdFamily.Tensor, ThirdFamily.PatiSalamInvariant T →
+      ThirdFamily.yt T = ThirdFamily.yb T ∧ ThirdFamily.yb T = ThirdFamily.ytau T ∧
+        ThirdFamily.ytau T = ThirdFamily.ynu T) ∧
+    ClosedGroup.colour 0 = 1 / Real.sqrt 3 ∧
+    (∀ (l : ℕ) (a : Fin 3), (Locks.rate 1 l a a).re = ClosedGroup.colour 0 ^ 2) ∧
+    ClosedGroup.colour 0 ^ 2 / (1 / 2) = 2 / 3 := by
+  have hw : ∑ _a : Fin 3, ClosedGroup.colour 0 ^ 2 = 1 := by
+    rw [Fin.sum_univ_three, colour_third_from_turn]; norm_num
+  have hc : 0 ≤ ClosedGroup.colour 0 := by simp [ClosedGroup.colour]
+  obtain ⟨h1, h2⟩ := ThirdFamily.family_coupling _ hc hw
+  refine ⟨ThirdFamily.one_coupling, h1, h2, ?_⟩
+  rw [colour_third_from_turn]; norm_num
+
+/-- **Link 11l, the seesaw.** The charge-free word is the one word of the sixteen (link 7) with no charge, no weak
+    isospin and no hypercharge (`NeutrinoSeesaw.charge_free_unique`), allowed and a colour singlet; with the tau's coupling
+    at the family's colour component (`link_third_family`), the neutrino's Dirac mass is the top's and not zero, and every
+    heavy mass `M >= 0` on the charge-free word leaves a positive light mass (`neutrinos_massive`), for every Pati-Salam
+    coupling tensor and every measured weak scale. -/
+theorem link_seesaw :
+    Allowed NeutrinoSeesaw.nuc ∧
+    (∀ w : Word, Allowed w → ((charge6 w = 0 ∧ isospin4 w = 0 ∧ hyper12 w = 0) ↔ w = NeutrinoSeesaw.nuc)) ∧
+    (∀ (T : ThirdFamily.Tensor), ThirdFamily.PatiSalamInvariant T → ThirdFamily.ytau T = ClosedGroup.colour 0 →
+      ∀ (mm : NeutrinoSeesaw.Measured) (M : ℝ), 0 ≤ M →
+        ThirdFamily.ynu T * (mm.v * mm.sinBeta) ≠ 0 ∧
+        0 < NeutrinoSeesaw.mLight (ThirdFamily.ynu T * (mm.v * mm.sinBeta)) M) := by
+  refine ⟨NeutrinoSeesaw.nuc_allowed, NeutrinoSeesaw.charge_free_unique, fun T hT hy mm M hM => ?_⟩
+  have hy' : ThirdFamily.ytau T = 1 / Real.sqrt 3 := by rw [hy, link_third_family.2.1]
+  obtain ⟨_, h2, h3, _, _⟩ := NeutrinoSeesaw.neutrinos_massive T hT hy' mm M hM
+  exact ⟨h2, h3⟩
+
+/-- **Link 11l, the proton** (`ProtonWall.proton_tree_level`): dimension four and the direct dimension five forbidden by
+    `Z_4^R`, the only R symmetry the record's conditions allow; the triplet has no zero mode; its exchange gives zero at
+    every truncation while its `H H` block is forbidden; the 24 vectors that carry baryon number to leptons vanish on the
+    wall. -/
+theorem link_proton :
+    (¬ ProtonWall.allowed 1 0 4 0 ∧ ¬ ProtonWall.allowed 1 0 1 1 ∧ ¬ ProtonWall.allowed 1 0 3 0 ∧
+      ¬ ProtonWall.allowed 1 0 1 2) ∧
+    (∀ n, 1 ≤ ProtonWall.kkLevel true false n) ∧
+    (∀ (f : ℝ → ℝ) (a : ℝ), (∀ y, f (2 * a - y) = - f y) → f a = 0) :=
+  ⟨ProtonWall.proton_tree_level.1, ProtonWall.proton_tree_level.2.2.1,
+    ProtonWall.proton_tree_level.2.2.2.2.2⟩
+
+/-! ### 11m. The neutrino rows on the carrier (`NuStep9`, `NuLoop`, `NuFourth`) -/
+
+/-- **Link 11m.** Every row of the rule turns (`NuStep9`), so every row is a massive carrier at every strength in `(0, 1]`
+    (`massive_iff_turns`, link 6) and its closed group writes in thirds (`write_rule`, link 2): step 3's `Phi k ≠ 0` at the
+    rows is discharged by `NuStep9`. The looping's sign along the middle axis or colour's does not select the table's three
+    (`NuLoop.table_not_a_sign`, derived). At the neutrino's corner both words carry weak isospin (`NuFourth`). The 36
+    nodes' handedness summing to zero by sector (`NuLoop.node_sum_by_sector`, `corner_hand_vs_parity`) is decided over
+    a list a host wrote (`nu_loop/nodes.mjs`): run, not derived. -/
+theorem link_nu_carrier :
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ s : ℝ, (s = 1 ∨ s = -1) →
+      CompoundKeep.Kb lam (NuStep9.row 0 (s * (Real.pi / 8)) 0) ≠ 0 ∧
+      CompoundKeep.Kb lam (NuStep9.row (Real.pi / 4) (s * (Real.pi / 4)) 0) ≠ 0) ∧
+    (∀ s : ℝ, (s = 1 ∨ s = -1) →
+      written (NuStep9.row (Real.pi / 4) (s * (Real.pi / 4)) 0) 1 = 1 / 3 ∧
+      written (NuStep9.row (Real.pi / 4) (s * (Real.pi / 4)) 0) 3 = 1) ∧
+    (NuLoop.dot NuLoop.eMid (NuLoop.vF 0 (-1 * (Real.pi / 8)) 0) < 0 ∧
+      0 < NuLoop.dot NuLoop.eMid (NuLoop.vF (Real.pi / 4) (1 * (Real.pi / 4)) 0)) ∧
+    (∀ beat : Bool, isospin4 (Forced.wordOf (false, false, false, beat) (Forced.forcedBit (false, false, false, beat))) ≠ 0) ∧
+    (((NuLoop.nodes.filter (fun p => p.1 = 1)).map Prod.snd).sum = 0 ∧
+      ((NuLoop.nodes.filter (fun p => p.1 = -1)).map Prod.snd).sum = 0) := by
+  refine ⟨fun lam hl0 hl1 s hs => ⟨(massive_iff_turns lam hl0 hl1 _).mpr (NuStep9.fast_turn s hs),
+      (massive_iff_turns lam hl0 hl1 _).mpr (NuStep9.third_turn s hs)⟩,
+    fun s hs => ⟨(write_rule _ (NuStep9.third_turn s hs)).2.1, (write_rule _ (NuStep9.third_turn s hs)).2.2.2⟩,
+    ⟨NuLoop.table_not_a_sign.1, NuLoop.table_not_a_sign.2.1⟩,
+    fun beat => (NuFourth.fourth_weak_charged beat).1, NuLoop.node_sum_by_sector⟩
+
 /-! ### 12 (viii). The read's three changes
 
 Three rows name a change of the read. As Lean objects:
@@ -1715,7 +1917,24 @@ theorem end_to_end_forced :
       tr (matterRun (walkFrame S) Rd ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)
         = tr (antiRun (walkFrame S) (delay Rd) ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)) ∧
     -- 11i. no reading of the frame's cosine reads `thirdWith` and not `thirdAgainst`
-    (¬ ∃ P : ℝ → Bool, P (rowCos .thirdWith) = true ∧ P (rowCos .thirdAgainst) = false) :=
+    (¬ ∃ P : ℝ → Bool, P (rowCos .thirdWith) = true ∧ P (rowCos .thirdAgainst) = false) ∧
+    -- 11j. the partner has its word's beat on the carrier, at every strength and mode, and is massive where the word is
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ (k : Axis → ℝ) (ω b1 b2 b3 : ℝ),
+      PartnerTraceWord.herm2 (PartnerTraceWord.trSpin (PartnerTraceWord.carrier
+          (Real.cos (CompoundKeep.Kb lam k / 2)) (Real.sin (CompoundKeep.Kb lam k / 2)) (Real.cos ω) b1 b2 b3))
+        = ((2 * Real.cos ω * Real.cos (CompoundKeep.Kb lam k) : ℝ) : ℂ) • (1 : PartnerTraceWord.M2) ∧
+      (CompoundKeep.Kb lam k ≠ 0 ↔ Phi k ≠ 0)) ∧
+    -- 11k. the wall's symmetry: of the breakings that lift the soft terms, exactly charge 2 keeps dimension four
+    -- forbidden, and it opens the proton operator `16^4`
+    (∀ q : ZMod 4, q = 1 ∨ q = 3 → ∀ s : ZMod 4, softLifted s →
+      ((¬ allowedWith q s 1 1 ∧ ¬ allowedWith q s 3 0 ∧ ¬ allowedWith q s 1 2) ↔ s = 2)) ∧
+    (∀ q : ZMod 4, q = 1 ∨ q = 3 → allowedWith q 2 4 0) ∧
+    -- 11l. the family's coupling is the colour axis's component; the charge-free word is the sixteen's one
+    ClosedGroup.colour 0 = 1 / Real.sqrt 3 ∧
+    (∀ w : Word, Allowed w → ((charge6 w = 0 ∧ isospin4 w = 0 ∧ hyper12 w = 0) ↔ w = NeutrinoSeesaw.nuc)) ∧
+    -- 11m. the rule's period-3-or-6 rows are massive carriers at every strength
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ s : ℝ, (s = 1 ∨ s = -1) →
+      CompoundKeep.Kb lam (NuStep9.row (Real.pi / 4) (s * (Real.pi / 4)) 0) ≠ 0) :=
   ⟨straight_line,
     fun n hn => ⟨(write_rule_at_corners n hn).2.1, (write_rule_at_corners n hn).2.2.2⟩,
     turn_fixed_unit_is_colour, leak_is_colour_third,
@@ -1737,7 +1956,11 @@ theorem end_to_end_forced :
     pairs_differ.2.2.1,
     axis_change_changes, width_change_changes, width_keeps_axis,
     fun S _ _ tr ψ0 Rd htr n => excess_is_delay S tr ψ0 Rd htr n,
-    weak_read_not_parity⟩
+    weak_read_not_parity,
+    link_partner_carrier.1,
+    wall_symmetry.2.2.2.2.1, fun q hq => (wall_symmetry.2.2.2.2.2 q hq).1,
+    link_third_family.2.1, NeutrinoSeesaw.charge_free_unique,
+    fun lam hl0 hl1 s hs => (link_nu_carrier.1 lam hl0 hl1 s hs).2⟩
 
 /-- **End to end with the ruled principles.** What is forced, and with holonomics and the write rule: the unified
     coupling `8 pi` at the cell, light's `3/16` and the dark ratio `16/3`; and on the tilt's ladder the bit whole at
@@ -1757,8 +1980,9 @@ theorem end_to_end_ruled (r : Ruled) :
     (∀ v c : ℝ, v ≤ c →
       (∀ μ ∈ Set.Icc v c, r.forceAt v μ = 1 / 2 ∧ 4 * Real.pi / ((r.forceAt v μ : ℚ) : ℝ) = 8 * Real.pi) ∧
       GaugeCarryPaid.oneLoopCoeff (r.forceAt v) v c = 0) ∧
-    -- light's `3/16` at every scale above the breaking, and the hand `(3/16) X_0` there
-    (∀ v μ : ℝ, v ≤ μ → r.lightAt v μ = 3 / 16 ∧ (r.lightAt v μ : ℝ) * 0.0213699295377 = hand0) ∧
+    -- light's `3/16` at every scale above the breaking, and the record's hand there, light's share of the price
+    -- difference at the walk's strength (HAND-6)
+    (∀ v μ : ℝ, v ≤ μ → r.lightAt v μ = 3 / 16 ∧ (r.lightAt v μ : ℝ) * dOne = 3 / 16 * dOne) ∧
     -- the occupation's fill, the write's deficit, weight `9.754`
     (r.fillDeficit 0 = 1 ∧ r.fillDeficit 1 = 2 / 3 ∧ r.fillDeficit 2 = 1 / 3 ∧
       r.fillDeficit 0 * (∫ x in (1 : ℝ)..3, x ^ ((1 : ℝ) / 2))
@@ -1774,7 +1998,7 @@ theorem end_to_end_ruled (r : Ruled) :
     ⟨(force_coupling r).2.1, (light_coupling r).1, (dark_is_light_inverse r).1⟩,
     ⟨hw, hl, hf⟩,
     fun j q => (RipplesWrite.flat_keeps_tilt j q 1 1 one_pos).1, fun v c hvc => ?_,
-    fun v μ h => ⟨(light_above r v μ h).1, (link_hand_epoch r v).1 μ h⟩, fill_ruled r,
+    fun v μ h => ⟨(light_above r v μ h).1, (link_hand r v).1 μ h⟩, fill_ruled r,
     fun A M => (link_partner_scale r A M 0).1, fun M p sigma => (link_partner_scale r 0 M 0).2.1 p sigma⟩
   obtain ⟨hall, _, _, _, hb⟩ :=
     GaugeCarryPaid.carry_paid v c hvc (r.forceAt v) (r.brokenAt v) (r.force_whole_every_scale v)
@@ -1815,7 +2039,8 @@ theorem end_to_end (r : Ruled) (m : Measured) (o : Owed m) :
     (21330 < m.epoch ∧ m.epoch < 21480) ∧
     T0 m.planck 25.1067 cellA (3 * m.epoch) < meeting m ∧
     -- 12 (iii). the hand at the last move (Owed, 44 and 117)
-    (o.epochHand < 1.21e-5 ∧ 333 * o.epochHand < hand0) ∧
+    -- (with `x0LightShare` light's share of the electron's whole deficit, not the record's hand)
+    (o.epochHand < 1.21e-5 ∧ 333 * o.epochHand < x0LightShare) ∧
     -- 12 (iii'). the same with the hand as the record defines it, the difference of the two prices (HAND-6)
     (197 * o.epochHand < 3 / 16 * dOne ∧ (∀ l : ℝ, o.epochHand = 3 / 16 * |dLin l| → |l - lamStar| < 1.96e-4)) ∧
     -- 11b. the third neutrino's mass (Owed, 118), and the masses at the measured lightest

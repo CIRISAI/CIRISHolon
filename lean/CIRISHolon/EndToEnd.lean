@@ -77,9 +77,12 @@ THE CHAIN, in order.
       11e. the sky    `link_ripples_epoch`: the place's move has `c = 0` (`PlaceMove.real_class_axes`), so the kept size
                   is the last move's write; the measured size puts the last move at `21330 < t < 21480`.
       11f. the hand   `link_hand_epoch`: the hand `(3/16) X_0` at every scale above the breaking, a move every `128`.
-      11g. families   `link_light_families`; `link_partner_conditional` (on H-NORUN, not ruled; no end theorem uses it).
+      11g. families   `link_light_families`.
+      11h. partners   `link_partner_scale`: the soft terms held at `A = -M` and `sigma = M^2` (ruled 2026-12-14); the
+                  split spectrum owed (SPLIT-SPECTRUM-1).
  12. what the combination gives: `order_of_events` (i), `move_keeps_fill` (ii), `hand_two_rows` and
-                  `hand_at_last_move` (iii), `pairs_differ` (iv), `two_reads` (v), `counts_at_meeting` (vi).
+                  `hand_at_last_move` (iii), `pairs_differ` (iv), `two_reads` (v), `counts_at_meeting` (vi),
+                  `three_changes`, `excess_is_delay`, `steady_no_excess`, `steady_words_one_read` (viii).
  13. the end      `end_to_end_forced` (no argument), `end_to_end_ruled (r : Ruled)` (the ruled
                   principles only), and `end_to_end (r) (m) (o : Owed m)` (with the measured numbers and the
                   debts).
@@ -102,8 +105,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
                             | `link_light_families`                          | (`link_light_families`)
   gauge couplings           | `force_coupling`, `light_coupling`,            | `Ruled` (holonomics); the
                             | `link_whole_counts` (3/8, 2/3),                | partner scale (88, 131);
-                            | `link_gauge_carry` (8 pi on [M*, cell], b = 0),| `link_partner_conditional`
-                            | `counts_at_meeting`                            | on H-NORUN, not ruled
+                            | `link_gauge_carry` (8 pi on [M*, cell], b = 0),| split spectrum
+                            | `counts_at_meeting`, `link_partner_scale`      | (SPLIT-SPECTRUM-1)
   top and bottom masses     | none in Lean: from the tau on the record       | none
   other masses, mixing,     | none in Lean                                   | 88, 131, 135
     Higgs                   |                                                |
@@ -154,10 +157,10 @@ DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
 
 OPEN, carried as fields: `Measured` (`lnK1`, `m1`, `vu`, `planck`, `pivotY`, `amplitude`, `epoch`, `alphaInvMZ`); `Owed m`
 (`third_with`, 118; `last_write_whole`, 44 and 117). With no Lean object, named in `Owed`'s docstring: the electron's term
-(44: no Lean object for the price `X_F` or the electron's state on the carrier). Conditional, never in `Ruled`:
-PartnerScale's H-NORUN (`link_partner_conditional`).
+(44: no Lean object for the price `X_F` or the electron's state on the carrier).
 The ruled principles the chain uses are `Ruled` (holonomics, 2026-12-13, at the cell and at every scale; its extension
-to a state's occupation, 2026-12-14; the write rule's holder, 2026-12-14); they are neither owed nor measured.
+to a state's occupation, 2026-12-14; the write rule's holder, 2026-12-14; the soft terms held, 2026-12-14); they are
+neither owed nor measured.
 -/
 import Mathlib.Tactic
 import CIRISHolon.Tower
@@ -203,6 +206,13 @@ number a statement uses, with its source. `Owed m` binds each owed statement the
 neutrino pattern's row (118) and the hand at the place's last move (44, 117); the electron's term (44) has no object
 yet and is named in its docstring. -/
 
+/-- The gauge part `g^2 C_p` on the three legs of the `16 16 10` vertex: `g^2 = 1/2` (the whole, carried to the meeting
+    scale, link 11a) times SO(10)'s quadratic Casimirs `C(16) = 45/8`, `C(10) = 9/2`. The theorems use only that each
+    is positive. -/
+def legC : Fin 3 → ℝ := ![45 / 16, 45 / 16, 9 / 4]
+
+theorem legC_pos (p : Fin 3) : 0 < legC p := by fin_cases p <;> simp [legC]
+
 /-- The principles the research lead has ruled, as the chain uses them, each with its date and file.
     * Holonomics, ruled 2026-12-13 (`conformance/unify/FORCE_WHOLE.md`): a record is written whole into its
       cell, at every scale. Used twice, on the sixteen (`act_fills`, `light_whole`). Its reading on the tilt's
@@ -213,7 +223,10 @@ yet and is named in its docstring. -/
     * Holonomics at every scale (2026-12-13, its words "at every scale"), on the force's act and light's act in the
       forms ruled at the cell (`force_whole_every_scale`, `light_whole_every_scale`; `GaugeCarryPaid`).
     * Holonomics extended to a state's occupation, ruled 2026-12-14 ("Yes holonomics covers it",
-      `FIRST_FILL_RATE_NOTE.md`): `fill_is_record`. -/
+      `FIRST_FILL_RATE_NOTE.md`): `fill_is_record`.
+    * Holonomics holding the family's coupling and the partners' soft terms from the meeting scale to the cell, ruled
+      2026-12-14 ("Dont hold, rule and proceed, split spectrum is owed", `PARTNER_SCALE_NOTE.md`): `soft_hold`. The
+      split spectrum is owed; no number of SPLIT-SPECTRUM-1 is in the chain. -/
 structure Ruled where
   /-- The angle of the force's act on colour's axis, per unit of charge. -/
   actAngle : ℝ
@@ -250,6 +263,12 @@ structure Ruled where
       `massive_iff_turns`), has as its occupation the record its write leaves; its deficit is one less what the
       closed group has written. -/
   fill_is_record : ∃ k : Axis → ℝ, Phi k ≠ 0 ∧ ∀ t, fillDeficit t = 1 - orbitShare k (5 * t)
+  /-- The Yukawa sums on the three legs of the unified `16 16 10` vertex (`PartnerScale`). -/
+  legYukawa : Fin 3 → ℝ
+  /-- Ruled 2026-12-14, in the research lead's words "Dont hold, rule and proceed, split spectrum is owed": holonomics at
+      every scale holds the family's coupling and the partners' soft terms unchanged from the meeting scale to the cell;
+      each leg's one-loop anomalous dimension is zero (`PartnerScale.NoRun`), on the legs' gauge parts `legC`. -/
+  soft_hold : PartnerScale.NoRun legYukawa legC
 
 /-- The measured numbers the chain uses, each with its source. -/
 structure Measured where
@@ -290,6 +309,9 @@ structure Measured where
       member is the one riding with the read, `NuOrbits.Row.thirdWith`, is the debt (`NuMember.third_rule_iff`: the
       rule's third mass is reached exactly there; at the other member the gap ratio is `0.106`, `NuMember.against_gap`).
       Carried as `thirdRow` and `third_with`; `end_to_end` gives the third mass from it, and nothing else uses it.
+      Its premise is the read's strength: NU-DOSE-1 reads the member with the read at the record's `h = 2/512` and the
+      member against it at `h/2` and `h/4`. The chain does not fix `h`: `ReadWidth.one_bit_iff` fixes the width of a whole
+      write (one bit exactly at `cos 2 theta = 0`), and `CompoundKeep`'s strength is stated for every value in `(0, 1]`.
     * Campaigns 44 and 117, the hand at the place's last move: the sky keeps the last move's write whole only if the
       place stays for `2 t` after it (`RipplesEpoch.whole_before_next`), at PLACE-MOVE-1's gap `nu / eps`. Carried as
       `epochHand` and `last_write_whole`, on the measured epoch `m.epoch`; `end_to_end` gives `epochHand < 1.21e-5`, more
@@ -1158,7 +1180,7 @@ theorem link_hand_epoch (r : Ruled) (v : ℝ) :
   exact HandEpoch.hand_steady (Set.Ici v) (fun μ => ((r.lightAt v μ : ℚ) : ℝ)) (fun _ => 0.0213699295377)
     (fun t ht => by show ((r.lightAt v t : ℚ) : ℝ) = 3 / 16; rw [(light_above r v t ht).1]; norm_num) 0.0213699295377 (fun _ _ => rfl) μ ν hμ hν
 
-/-! ### 11g. The light families (`LightFamilies`) and the partners (`PartnerScale`, conditional) -/
+/-! ### 11g. The light families (`LightFamilies`), and 11h, the partners (`PartnerScale`, ruled 2026-12-14) -/
 
 /-- **Link 11g.** Stated for every value: a light level scales as the turn squared and the ratio of two does not move
     (one light scale); a tie of two copies' phases gives a light level no share; the even ladder's variance is `35/12`
@@ -1176,17 +1198,21 @@ theorem link_light_families :
     fun θ h μ₁ μ₂ Γ ε hε => LightFamilies.level_ratio_scale θ h μ₁ μ₂ Γ ε hε,
     LightFamilies.ladder_var.1, LightFamilies.ladder_pair⟩
 
-/-- **The partners' soft terms, conditional on H-NORUN (not ruled).** PartnerScale's one premise, that every leg's
-    one-loop anomalous dimension is zero above the meeting scale (`PartnerScale.NoRun`), rests on a ruling asked and not
-    given (holonomics holding the soft terms); it is carried here as that named hypothesis, never in `Ruled`, and no end
-    theorem uses it. Under it the trilinear holds exactly at `A = -M` and the scalar masses on the sum rule
-    `sigma = M^2`; with `b = 0` the gaugino mass holds. -/
-theorem link_partner_conditional (S c : Fin 3 → ℝ) (hNoRun : PartnerScale.NoRun S c)
-    (hc : (∑ p, c p) ≠ 0) (A M g2 : ℝ) :
-    (PartnerScale.betaTrilinear S c A M = 0 ↔ A = -M) ∧
-    (PartnerScale.betaGaugino 0 g2 M = 0 ∧ PartnerScale.betaTrilinear S c (-M) M = 0 ∧
-      ∀ p, PartnerScale.betaScalar S c p (M ^ 2) (-M) M = 0) :=
-  ⟨PartnerScale.finite_trilinear S c hNoRun hc A M, PartnerScale.finite_boundary S c hNoRun g2 M⟩
+/-- **Link 11h, the partners' soft terms (`PartnerScale`), ruled 2026-12-14.** With `Ruled.soft_hold` every leg's
+    one-loop anomalous dimension is zero above the meeting scale; the gauge parts are positive (`legC_pos`), which
+    discharges `finite_trilinear`'s `hc` and `sum_rule`'s `hp`. The trilinear does not run exactly at `A = -M`; with it, a
+    leg's scalar mass does not run exactly on the sum rule `sigma = M^2`; with `b = 0` the gaugino mass holds; and the sum
+    rule fixes the sum only, every split of the vertex meets it: the split spectrum is owed (SPLIT-SPECTRUM-1). -/
+theorem link_partner_scale (r : Ruled) (A M g2 : ℝ) :
+    (PartnerScale.betaTrilinear r.legYukawa legC A M = 0 ↔ A = -M) ∧
+    (∀ (p : Fin 3) (sigma : ℝ), PartnerScale.betaScalar r.legYukawa legC p sigma (-M) M = 0 ↔ sigma = M ^ 2) ∧
+    (PartnerScale.betaGaugino 0 g2 M = 0 ∧ PartnerScale.betaTrilinear r.legYukawa legC (-M) M = 0 ∧
+      ∀ p, PartnerScale.betaScalar r.legYukawa legC p (M ^ 2) (-M) M = 0) ∧
+    (∀ s : ℝ, s * M ^ 2 + s * M ^ 2 + (1 - 2 * s) * M ^ 2 = M ^ 2) := by
+  have hc : (∑ p, legC p) ≠ 0 := by simp [legC, Fin.sum_univ_three]; norm_num
+  exact ⟨PartnerScale.finite_trilinear _ _ r.soft_hold hc A M,
+    fun p sigma => PartnerScale.sum_rule _ _ r.soft_hold p (legC_pos p).ne' sigma M,
+    PartnerScale.finite_boundary _ _ r.soft_hold g2 M, fun s => PartnerScale.split_free s M⟩
 
 /-! ## 12. What the combination gives -/
 
@@ -1339,6 +1365,118 @@ theorem two_reads :
   · rw [hd]; exact Locks.rule_third
   · intro a; rw [NuMember.diagComponent_eq]; rfl
 
+/-! ### 12 (viii). The read's three changes
+
+Three rows name a change of the read. As Lean objects:
+  * the width's change over a frame: a read schedule `R : ℕ → ...` that is not `Steady`; the up and the down word of one
+    colour are read at one place with the width taken from frames apart (`R (k + 3 b)`, FRAME-SIXTEEN-1 S1);
+  * the axis's change: `Read.read n e` to `Read.read n' e` with `(n . n')^2 < 1` (`WriteWhere.record_at_the_change`);
+  * the place's move: the axis's change between class vectors, `c = 0` (`PlaceMove.real_class_axes`). -/
+
+/-- A read schedule is steady when it does not change from frame to frame. -/
+def Steady {Y : Type} (R : ℕ → Y → Y) : Prop := ∀ n, R (n + 1) = R n
+
+theorem steady_const {Y : Type} (R : ℕ → Y → Y) (h : Steady R) : ∀ n, R n = R 0 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [h n, ih]
+
+/-- A schedule delayed by one frame: nothing at the first frame, then `R n` at frame `n + 1`. -/
+def delay {Y : Type} (R : ℕ → Y → Y) : ℕ → Y → Y
+  | 0 => id
+  | n + 1 => R n
+
+/-- **The excess is the one-frame delay of the read** (Step 5's second clause, `step5_no_change_no_matter`). With reads
+    that keep the count, matter's count less antimatter's at frame `n` equals the antimatter run with its reads delayed by
+    one frame less the antimatter run with its own: the excess is the antimatter sector's response to a one-frame shift of
+    the read, for every schedule. -/
+theorem excess_is_delay {V : Type} [AddCommGroup V] (S : Spin V) {Z : Type} [AddCommGroup Z]
+    (tr : (Site → V) → Z) (ψ0 : Site → V) (Rd : ℕ → (Site → V) → (Site → V))
+    (htr : ∀ n ψ, tr (Rd n ψ) = tr ψ) (n : ℕ) :
+    tr (matterRun (walkFrame S) Rd ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)
+      = tr (antiRun (walkFrame S) (delay Rd) ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n) := by
+  rw [(step5_no_change_no_matter V S Z tr ψ0).2 Rd (delay Rd) rfl (fun _ => rfl)
+    (fun m ψ => by cases m with
+      | zero => rfl
+      | succ m => exact htr m ψ) n]
+
+/-- **A steady schedule makes no excess** (Step 5's first clause): the schedule is one read at every frame. -/
+theorem steady_no_excess {V : Type} [AddCommGroup V] (S : Spin V) {Z : Type} [AddCommGroup Z]
+    (tr : (Site → V) → Z) (ψ0 : Site → V) (Rd : ℕ → (Site → V) → (Site → V)) (hs : Steady Rd)
+    (h0 : Rd 0 ψ0 = ψ0) (htr : ∀ ψ, tr (Rd 0 ψ) = tr ψ) (n : ℕ) :
+    tr (matterRun (walkFrame S) Rd ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n) = 0 := by
+  have hR : Rd = fun _ => Rd 0 := funext (steady_const Rd hs)
+  rw [hR, (step5_no_change_no_matter V S Z tr ψ0).1 (Rd 0) h0 htr n, sub_self]
+
+/-- **A steady schedule gives the up and the down word one read** (FRAME-SIXTEEN-1 S1: the two read at one place, the
+    width from frames `b` apart): `R (k + 3 b) = R k`. One read is one form, and one form gives no mixing between levels
+    (`LightFamilies.word_blind_mixing_diagonal`). -/
+theorem steady_words_one_read {Y : Type} (R : ℕ → Y → Y) (hs : Steady R) (k b : ℕ) : R (k + 3 * b) = R k := by
+  rw [steady_const R hs, steady_const R hs k]
+
+/-- **An axis's change is a change of the read.** With `(n . n')^2 < 1` and width `e < 1`, the reads differ. -/
+theorem axis_change_changes (n n' : Read.Vec) (hn : Read.dot n n = 1) (hn' : Read.dot n' n' = 1) (e : ℝ)
+    (he : e < 1) (hc : Read.dot n n' ^ 2 < 1) : Read.read n e ≠ Read.read n' e := by
+  intro H
+  have hi : ∀ i, n i = Read.dot n' n * n' i := by
+    intro i
+    have h := congrFun (congrFun H n) i
+    simp only [Read.read, hn] at h
+    have h1 : (1 - e) * (n i - Read.dot n' n * n' i) = 0 := by linarith
+    rcases mul_eq_zero.mp h1 with h2 | h2
+    · linarith
+    · linarith
+  generalize hcd : Read.dot n' n = c at hi
+  have h1 : Read.dot n n = c ^ 2 * Read.dot n' n' := by simp only [Read.dot]; rw [hi 0, hi 1, hi 2]; ring
+  have h2 : Read.dot n n' = c * Read.dot n' n' := by simp only [Read.dot]; rw [hi 0, hi 1, hi 2]; ring
+  rw [hn, hn'] at h1
+  rw [hn'] at h2
+  rw [h2] at hc
+  nlinarith
+
+/-- **A width's change keeps every record along the axis.** At every width the read leaves a state along its axis as it
+    was: a change of width alone writes no record along the axis, so it is not the ripples' change. -/
+theorem width_keeps_axis (n : Read.Vec) (hn : Read.dot n n = 1) (e b : ℝ) : Read.read n e (b • n) = b • n := by
+  have hd : Read.dot n (b • n) = b := by
+    have : Read.dot n (b • n) = b * Read.dot n n := by
+      simp only [Read.dot, Pi.smul_apply, smul_eq_mul]; ring
+    rw [this, hn, mul_one]
+  funext i
+  simp only [Read.read, hd, Pi.smul_apply, smul_eq_mul]
+  ring
+
+/-- **A width's change is a change of the read** (on colour's axis): different widths give different reads. -/
+theorem width_change_changes (e e' : ℝ) (h : e ≠ e') :
+    Read.read ClosedGroup.colour e ≠ Read.read ClosedGroup.colour e' := by
+  intro H
+  have h0 := congrFun (congrFun H PlaceMove.classOneReal) 0
+  have hc0 := PlaceMove.real_class_axes.2.2
+  simp only [Read.read, hc0, mul_zero, zero_mul, add_zero] at h0
+  have hv : PlaceMove.classOneReal 0 ≠ 0 := by
+    simp only [PlaceMove.classOneReal, if_true, mul_one]
+    exact (Real.sqrt_pos.mpr (by norm_num)).ne'
+  exact h (mul_right_cancel₀ hv h0)
+
+/-- **The three changes, related (viii).** The place's move is an axis's change at `c = 0`; every axis's change is a
+    change of the read; a width's change is a change of the read that keeps every record along the axis, so it writes no
+    ripples' record, and it is not an axis's change (one axis, `c = 1`); a steady schedule makes no excess and reads the
+    up and the down word alike. So the excess (Step 5) needs any change; the ripples need an axis's change; the mixing, at
+    one place, needs a width's change. -/
+theorem three_changes :
+    (Read.dot ClosedGroup.colour PlaceMove.classOneReal ^ 2 = 0 ∧
+      Read.read ClosedGroup.colour 0 ≠ Read.read PlaceMove.classOneReal 0) ∧
+    (∀ (n n' : Read.Vec), Read.dot n n = 1 → Read.dot n' n' = 1 → ∀ e : ℝ, e < 1 →
+      Read.dot n n' ^ 2 < 1 → Read.read n e ≠ Read.read n' e) ∧
+    (∀ e e' : ℝ, e ≠ e' → Read.read ClosedGroup.colour e ≠ Read.read ClosedGroup.colour e') ∧
+    (∀ (n : Read.Vec), Read.dot n n = 1 → ∀ e b : ℝ, Read.read n e (b • n) = b • n) ∧
+    Read.dot ClosedGroup.colour ClosedGroup.colour ^ 2 = 1 ∧
+    (∀ {Y : Type} (R : ℕ → Y → Y), Steady R → ∀ k b : ℕ, R (k + 3 * b) = R k) := by
+  obtain ⟨hc1, hc2, hc0⟩ := PlaceMove.real_class_axes
+  refine ⟨⟨by rw [hc0]; norm_num, axis_change_changes _ _ hc1 hc2 0 (by norm_num) (by rw [hc0]; norm_num)⟩,
+    axis_change_changes, width_change_changes, width_keeps_axis, by rw [hc1]; norm_num,
+    fun R hs k b => steady_words_one_read R hs k b⟩
+
 /-! ## 10. The end -/
 
 /-- **Everything forced, with no argument.** -/
@@ -1400,7 +1538,17 @@ theorem end_to_end_forced :
       Locks.ruleMass (Read.dot ClosedGroup.colour middleAxis) = 12 + 6 * Real.sqrt 3) ∧
     -- 12 (iv). no function the rows' CPT keeps gives the rule's masses
     (¬ ∃ L : NuOrbits.Row → ℝ, (∀ r, L r.cpt = L r) ∧
-      (∀ r, r ≠ NuOrbits.Row.fastWith → Locks.ruleMass r.v = L r)) :=
+      (∀ r, r ≠ NuOrbits.Row.fastWith → Locks.ruleMass r.v = L r)) ∧
+    -- 12 (viii). the read's three changes: an axis's change is a change; a width's change is a change that writes no
+    -- record along the axis; a steady schedule makes no excess and reads the up and down word alike
+    (∀ (n n' : Read.Vec), Read.dot n n = 1 → Read.dot n' n' = 1 → ∀ e : ℝ, e < 1 →
+      Read.dot n n' ^ 2 < 1 → Read.read n e ≠ Read.read n' e) ∧
+    (∀ e e' : ℝ, e ≠ e' → Read.read ClosedGroup.colour e ≠ Read.read ClosedGroup.colour e') ∧
+    (∀ (n : Read.Vec), Read.dot n n = 1 → ∀ e b : ℝ, Read.read n e (b • n) = b • n) ∧
+    (∀ {V : Type} [AddCommGroup V] (S : Spin V) {Z : Type} [AddCommGroup Z] (tr : (Site → V) → Z)
+      (ψ0 : Site → V) (Rd : ℕ → (Site → V) → (Site → V)), (∀ n ψ, tr (Rd n ψ) = tr ψ) → ∀ n,
+      tr (matterRun (walkFrame S) Rd ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)
+        = tr (antiRun (walkFrame S) (delay Rd) ψ0 n) - tr (antiRun (walkFrame S) Rd ψ0 n)) :=
   ⟨straight_line,
     fun n hn => ⟨(write_rule_at_corners n hn).2.1, (write_rule_at_corners n hn).2.2.2⟩,
     turn_fixed_unit_is_colour, leak_is_colour_third,
@@ -1419,7 +1567,9 @@ theorem end_to_end_forced :
     RipplesEpoch.steady_never_whole,
     NuMember.rule_line_middle, NuMember.third_rule_iff,
     ⟨two_reads.1, two_reads.2.2.2.2.2.1⟩,
-    pairs_differ.2.2.1⟩
+    pairs_differ.2.2.1,
+    axis_change_changes, width_change_changes, width_keeps_axis,
+    fun S _ _ tr ψ0 Rd htr n => excess_is_delay S tr ψ0 Rd htr n⟩
 
 /-- **End to end with the ruled principles.** What is forced, and with holonomics and the write rule: the unified
     coupling `8 pi` at the cell, light's `3/16` and the dark ratio `16/3`; and on the tilt's ladder the bit whole at
@@ -1445,14 +1595,19 @@ theorem end_to_end_ruled (r : Ruled) :
     (r.fillDeficit 0 = 1 ∧ r.fillDeficit 1 = 2 / 3 ∧ r.fillDeficit 2 = 1 / 3 ∧
       r.fillDeficit 0 * (∫ x in (1 : ℝ)..3, x ^ ((1 : ℝ) / 2))
         + r.fillDeficit 1 * (∫ x in (3 : ℝ)..6, x ^ ((1 : ℝ) / 2))
-        + r.fillDeficit 2 * (∫ x in (6 : ℝ)..9, x ^ ((1 : ℝ) / 2)) = FirstFillRate.walkDeficit) := by
+        + r.fillDeficit 2 * (∫ x in (6 : ℝ)..9, x ^ ((1 : ℝ) / 2)) = FirstFillRate.walkDeficit) ∧
+    -- the partners' soft terms held (ruled 2026-12-14): `A = -M` and the sum rule `sigma = M^2`, the split owed
+    (∀ A M : ℝ, PartnerScale.betaTrilinear r.legYukawa legC A M = 0 ↔ A = -M) ∧
+    (∀ (M : ℝ) (p : Fin 3) (sigma : ℝ),
+      PartnerScale.betaScalar r.legYukawa legC p sigma (-M) M = 0 ↔ sigma = M ^ 2) := by
   obtain ⟨hw, hl, h9, hf⟩ := tilt_write_frame r.holderAcross r.holder_span
   rw [h9] at hw hl hf
   refine ⟨end_to_end_forced.1,
     ⟨(force_coupling r).2.1, (light_coupling r).1, (dark_is_light_inverse r).1⟩,
     ⟨hw, hl, hf⟩,
     fun j q => (RipplesWrite.flat_keeps_tilt j q 1 1 one_pos).1, fun v c hvc => ?_,
-    fun v μ h => ⟨(light_above r v μ h).1, (link_hand_epoch r v).1 μ h⟩, fill_ruled r⟩
+    fun v μ h => ⟨(light_above r v μ h).1, (link_hand_epoch r v).1 μ h⟩, fill_ruled r,
+    fun A M => (link_partner_scale r A M 0).1, fun M p sigma => (link_partner_scale r 0 M 0).2.1 p sigma⟩
   obtain ⟨hall, _, _, _, hb⟩ :=
     GaugeCarryPaid.carry_paid v c hvc (r.forceAt v) (r.brokenAt v) (r.force_whole_every_scale v)
   exact ⟨hall, hb⟩

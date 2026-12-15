@@ -57,7 +57,7 @@ pin)
   host gpin "$LG/pin_raw.txt" > "$LG/gpin.txt" 2>&1; need gpin "G-FORM-PIN GREEN; P-FORM-PIN CONVICTED"; echo "DONE G-FORM-PIN green" ;;
 form)
   # the 36 form cells at the standing read (TURN-ONE-1's FCELLS); the 12 at sigma = 1 with vec=1, on the mirror modes of Z34.req.ref
-  { for car in O F; do for sg in h 1 2; do for lam in 1 s; do v=""; [ "$sg" = 1 ] && v="vec=1"; echo "$car$sg$lam $(host vec $car $sg $lam) $v"; done; done; done; } > "$D/form_jobs.txt"
+  { for car in O F; do for sg in h 1 2; do for lam in 1 s; do v="vec=1"; echo "$car$sg$lam $(host vec $car $sg $lam) $v"; done; done; done; } > "$D/form_jobs.txt"
   sched "form L$L, 12 cells" 0.5 86400 bash -c "while read -r t j v; do node '$FORM' lev '$D/Z34.req.ref' \"\$t\" \"\$j\" $TS $L 54 '$D/'\"\$t\".flev \$v; done < '$D/form_jobs.txt'" > "$LG/form_L$L.txt" 2>&1
   grep -c "sixspin_one lev" "$LG/form_L$L.txt"; echo "DONE form L$L" ;;
 cells)
@@ -91,22 +91,25 @@ place)
   rm -f "$D"/GP*.req "$D"/PP1.req
   need gplace "G-PLACE GREEN; P-PLACE CONVICTED"; echo "DONE G-PLACE green" ;;
 conv)
-  D="$ROOT/L21"; sched "form P-CONV" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PC "$(host vec O 1 1)" "$TS" 21 54 "$D/PC.flev" convdiv=1048576 > "$LG/pconv_job.txt" 2>&1
-  host gconv "$ROOT" > "$LG/gconv.txt" 2>&1; need gconv "G-CONV GREEN"; need gconv "P-CONV CONVICTED"
-  host gpin2 "$ROOT" "$REC" > "$LG/gpin2.txt" 2>&1; need gpin2 "G-FORM-PIN vec GREEN"; echo "DONE G-CONV green, P-CONV convicted; G-FORM-PIN vec green" ;;
+  # amendment 3: G-CONV on the eigenpairs, each carrier apart; P-CONV with no level polished
+  D="$ROOT/L21"; sched "form P-CONV" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PC "$(host vec O 1 1)" "$TS" 21 54 "$D/PC.flev" vec=1 plant=nopolish > "$LG/pconv_job.txt" 2>&1
+  host gconv "$ROOT" > "$LG/gconv.txt" 2>&1; need gconv "P-CONV CONVICTED"; grep "^G-CONV:" "$LG/gconv.txt" | tail -1
+  host gpin2 "$ROOT" "$REC" > "$LG/gpin2.txt" 2>&1; need gpin2 "G-FORM-PIN vec GREEN"; echo "DONE G-CONV read, P-CONV convicted; G-FORM-PIN vec green" ;;
 gvec)
-  host gvec "$ROOT" > "$LG/gvec.txt" 2>&1; need gvec "G-VEC GREEN; P-VEC (box 21, O11) CONVICTED"; echo "DONE G-VEC green, P-VEC convicted" ;;
+  # amendment 3: G-VEC, G-DISTINCT, G-ASSIGN, each carrier apart; P-DISTINCT and P-ASSIGN from the dup plant
+  D="$ROOT/L21"; sched "form P-DISTINCT" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PD "$(host vec O 1 1)" "$TS" 21 54 "$D/PD.flev" vec=1 plant=dup > "$LG/pdist_job.txt" 2>&1
+  host gvec "$ROOT" > "$LG/gvec.txt" 2>&1; need gvec "gvec plants CONVICTED"; grep "^G-VEC, G-DISTINCT" "$LG/gvec.txt"; echo "DONE G-VEC, G-DISTINCT, G-ASSIGN read, P-VEC, P-DISTINCT, P-ASSIGN convicted" ;;
 gcells)
   host gcells "$ROOT" > "$LG/gcells.txt" 2>&1; need gcells "GCELLS GREEN"
   host gcells "$ROOT" --plant one > "$LG/plant_one.txt" 2>&1; need plant_one ": CONVICTED"
   host gcells "$ROOT" --plant start "$REC/L21/S/SO.tab" > "$LG/plant_start.txt" 2>&1; need plant_start ": CONVICTED"
-  D="$ROOT/L21"; sched "form P-FORM" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PFORM "$(host vec O 1 1)" "$TS" 21 54 "$D/PFORM.flev" plant=pole > "$LG/plant_form_job.txt" 2>&1
+  D="$ROOT/L21"; sched "form P-FORM" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PFORM "$(host vec O 1 1)" "$TS" 21 54 "$D/PFORM.flev" plant=pole vec=1 > "$LG/plant_form_job.txt" 2>&1
   host gcells "$ROOT" --plant form > "$LG/plant_form.txt" 2>&1; need plant_form ": CONVICTED"
   touch "$ROOT/GATES_GREEN"; echo "DONE G-ONE-P, G-FORM-P green; P-ONE, P-START, P-FORM convicted" ;;
 lines)
   [ -e "$ROOT/GATES_GREEN" ] || { echo "FAILED: the gates are not green"; exit 1; }
   host lines "$ROOT" > "$LG/lines.txt" 2>&1; cat "$LG/lines.txt"
-  for p in box hit cross; do host lines "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; tail -1 "$LG/plant_$p.txt"; done; echo "DONE lines" ;;
+  for p in box hit cross scope; do host lines "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; tail -1 "$LG/plant_$p.txt"; done; echo "DONE lines" ;;
 beside)
   host beside "$ROOT" > "$LG/beside.txt" 2>&1; cat "$LG/beside.txt"; echo "DONE beside" ;;
 second)

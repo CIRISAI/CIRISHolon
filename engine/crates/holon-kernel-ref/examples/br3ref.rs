@@ -475,10 +475,10 @@ fn main() {
                     let mut xs = [[Z(0.0, 0.0); NC]; NC];
                     for k in 0..NC {
                         for j in 0..NC {
-                            xs[k][j] = Z(fb(w[b + 15 * k + 2 * j]), fb(w[b + 15 * k + 2 * j + 1]));
+                            xs[k][j] = Z(fb(w[b + 22 * k + 2 * j]), fb(w[b + 22 * k + 2 * j + 1]));
                         }
                     }
-                    let ub = b + 15 * NC;
+                    let ub = b + 22 * NC;
                     let mut uf = [[C::ZERO; 2]; NC];
                     for j in 0..NC {
                         uf[j] = [C::new(fb(w[ub + 4 * j]), fb(w[ub + 4 * j + 1])), C::new(fb(w[ub + 4 * j + 2]), fb(w[ub + 4 * j + 3]))];

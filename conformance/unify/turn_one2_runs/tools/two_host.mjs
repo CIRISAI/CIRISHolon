@@ -77,7 +77,10 @@ const XCELLS = []; for (const car of ['O', 'F']) for (const lam of ['1', 's']) X
 const TS0 = 512, TS1 = 4096; // the standing read's window
 const bP = (L) => 16 * L * U + 2 * 216 * U * 1e-3 * 30;
 // the vec columns of a lev row written with vec=1: per level x (12), residual, plant residual; then 6 spinors (24)
-const fvec = (p) => new Map(lines(p).map((l) => { const w = l.split(' '); const b = 50; return [w[0], { res: [0, 1, 2, 3, 4, 5].map((k) => fx(w[b + 15 * k + 12])), steps: [0, 1, 2, 3, 4, 5].map((k) => Number(w[b + 15 * k + 13])), pres: [0, 1, 2, 3, 4, 5].map((k) => fx(w[b + 15 * k + 14])) }]; }));
+// amendment 3: the vec tail, 22 a level: x (12), residual, steps, z (re, im), the five other levels' residuals here, the assigned record index
+const fvec = (p) => new Map(lines(p).map((l) => { const w = l.split(' '); const b = 50, at = (k, i) => w[b + 22 * k + i]; return [w[0], { res: [0, 1, 2, 3, 4, 5].map((k) => fx(at(k, 12))), steps: [0, 1, 2, 3, 4, 5].map((k) => Number(at(k, 13))), cross: [0, 1, 2, 3, 4, 5].map((k) => [0, 1, 2, 3, 4].map((i) => fx(at(k, 16 + i)))), assign: [0, 1, 2, 3, 4, 5].map((k) => Number(at(k, 21))), dk: w[b + 22 * 6 + 24] }]; }));
+const crossAt = (v, k, j) => v.cross[k][j < k ? j : j - 1]; // the residual of level j's vector at level k
+const FORMS36 = (car) => FCELLS.filter((c) => c.car === car);
 // the kernel's level rates at one cell: key -> [{ one, G }] x 6 (start i = level i in rate order)
 const levelRates = (p, L, plantOne) => { const t = table(p), out = new Map();
   for (const [key, r] of t) { out.set(key, r.map((F0) => { let F = F0.slice(0, TS1); if (plantOne) { const g0 = G(F, TS0, TS1); F = Array.from({ length: TS1 }, (_, i) => Math.exp(-g0 * (i + 1) * (i + 1) / 2048)); } return { one: oneRate(F, 4 * L * U, TS0, TS1), G: G(F, TS0, TS1) }; })); }
@@ -95,11 +98,14 @@ if (cmd === 'gcount') {
   for (const [nm, a, b] of m) { if (nm.startsWith('P')) { conv &&= a !== b; say(`P-REPLAY ${nm}: ${a === b ? 'equal' : 'differs'}`); } else { n++; if (a === b) ok++; say(`G-REPLAY ${nm}: ${a === b ? 'equal' : 'DIFFERS'} (${a})`); } }
   const green = ok === n && n === 2; say(`G-REPLAY ${green ? 'GREEN' : 'RED'}: ${ok} of ${n} equal; P-REPLAY ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(green && conv);
 } else if (cmd === 'gpin2') {
-  // G-FORM-PIN, second part: the vec rows' leading columns (key, rates, convergence, weights) equal the record's rows byte for byte
-  const R = A[3], REC = A[4]; let ok = 0, n = 0;
-  for (const L of BOXES) for (const c of XCELLS) { const a = lines(`${R}/L${L}/${c.form}.flev`).map((l) => l.split(' ').slice(0, 50).join(' ')), b = lines(`${REC}/L${L}/${c.form}.flev`);
-    n++; const eq = a.length === b.length && a.every((x, i) => x === b[i]); if (eq) ok++; say(`G-FORM-PIN vec box ${L} ${c.form}: ${eq ? 'equal' : 'DIFFERS'} (${a.length} rows)`); }
-  say(`G-FORM-PIN vec ${ok === n ? 'GREEN' : 'RED'}: ${ok} of ${n} cells`); done(ok === n);
+  // amendment 3, G-FORM-PIN's vec clause: at every mode where all six levels took zero steps, the vec=1 row's rate and weight columns
+  // equal the record's row byte for byte (the convergence column excluded); beside, the largest relative difference of the rates
+  const R = A[3], REC = A[4]; let green = true;
+  for (const L of BOXES) for (const c of XCELLS) { const V = fvec(`${R}/L${L}/${c.form}.flev`); const a = new Map(lines(`${R}/L${L}/${c.form}.flev`).map((l) => { const w = l.split(' '); return [w[0], w]; })), b = new Map(lines(`${REC}/L${L}/${c.form}.flev`).map((l) => { const w = l.split(' '); return [w[0], w]; }));
+    let z = 0, eq = 0, md = 0; for (const [key, v] of V) { const wa = a.get(key), wb = b.get(key); for (let k = 1; k <= 6; k++) md = Math.max(md, Math.abs(fx(wa[k]) - fx(wb[k])) / Math.abs(fx(wa[k])));
+      if (v.steps.every((x) => x === 0)) { z++; if ([...wa.slice(1, 7), ...wa.slice(8, 50)].join(' ') === [...wb.slice(1, 7), ...wb.slice(8, 50)].join(' ')) eq++; } }
+    if (eq !== z) green = false; say(`G-FORM-PIN vec box ${L} ${c.form}: ${eq} of ${z} zero-step modes equal the record byte for byte; the rates' largest relative difference from the record ${e(md, 3)}`); }
+  say(`G-FORM-PIN vec ${green ? 'GREEN' : 'RED'}`); done(green);
 } else if (cmd === 'gturn') {
   const D = A[3], L = Number(A[4]);
   const subsOf = (v) => VC.map(([ax, s], i) => `${hx(ax)} ${hx(s * (1 + v[i]))}`).join(' ');
@@ -136,20 +142,35 @@ if (cmd === 'gcount') {
   say(`G-BITS box ${L}: ${same} of ${n} referee series equal lane R's bit for bit (T-ONE and T-FRAME eigen-starts); P-BITS (the turn moved by 1e-9): ${differ} of ${pn} differ`);
   say(`G-BITS box ${L} ${green ? 'GREEN' : 'RED'}; P-BITS ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(green && conv);
 } else if (cmd === 'gvec') {
-  const R = A[3]; let green = true, conv = true;
-  for (const L of BOXES) for (const c of XCELLS) { const V = fvec(`${R}/L${L}/${c.form}.flev`), F = flev(`${R}/L${L}/${c.form}.flev`); let bad = 0, worst = 0, ppass = 0, n = 0; const gaps = [];
-    for (const [key, v] of V) { n++; worst = Math.max(worst, ...v.res); if (v.res.some((x) => !(x <= 2 * bP(L)))) bad++; if (v.pres.every((x) => x <= 2 * bP(L))) ppass++; const r = F.get(key).rates; for (let k = 0; k < 5; k++) gaps.push((r[k + 1] - r[k]) / r[k + 1]); }
+  // amendment 3: G-VEC at the 12 kernel cells, G-DISTINCT and G-ASSIGN at the 36 form cells, each carrier apart; P-VEC, P-DISTINCT,
+  // P-ASSIGN on box 21 T-ONE (PD.flev: plant=dup); writes VEC_O and VEC_F, GREEN or RED
+  const R = A[3]; const bar = (L) => 2 * bP(L); const st = { O: true, F: true }; let pvec = false, pdist = false, passg = false;
+  for (const car of ['O', 'F']) for (const L of BOXES) for (const c of FORMS36(car)) { const V = fvec(`${R}/L${L}/${c.tag}.flev`), F = flev(`${R}/L${L}/${c.tag}.flev`); const kern = c.sg === '1';
+    let vbad = 0, dbad = 0, abad = 0, worst = 0, ppass = 0, n = 0; const gaps = [], badl = [];
+    for (const [key, v] of V) { n++; const r = F.get(key).rates; for (let k = 0; k < 5; k++) gaps.push((r[k + 1] - r[k]) / r[k + 1]);
+      if (kern) { worst = Math.max(worst, ...v.res); if (v.res.some((x) => !(x <= bar(L)))) { vbad++; v.res.forEach((x, k) => { if (!(x <= bar(L))) badl.push(`${key}:${k + 1}:${e(x, 2)}`); }); } if ([0, 1, 2, 3, 4, 5].every((k) => crossAt(v, k, (k + 1) % 6) <= bar(L))) ppass++; }
+      let dOk = true; for (let k = 0; k < 6; k++) for (let j = 0; j < 6; j++) if (j !== k && !(crossAt(v, k, j) > bar(L))) dOk = false; if (!dOk) dbad++;
+      if (v.assign.some((j, k) => j !== k)) abad++; }
     gaps.sort((a, b) => a - b);
-    say(`G-VEC box ${L} ${c.form}: ${n - bad} of ${n} modes every level within 2 b_P = ${e(2 * bP(L), 3)} (largest residual ${e(worst, 3)}); the smallest relative gap between neighbouring levels ${e(gaps[0], 3)}, median ${e(median(gaps), 3)}; P-VEC passes at ${ppass}`);
-    green &&= bad === 0 && n === NMODES[L]; if (L === 21 && c.form === 'O11') conv = ppass * 2 <= n; }
-  say(`G-VEC ${green ? 'GREEN' : 'RED'}; P-VEC (box 21, O11) ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(green && conv);
+    say(`box ${L} ${c.tag}: ${kern ? `G-VEC ${n - vbad} of ${n} modes within 2 b_P = ${e(bar(L), 3)} (largest ${e(worst, 3)})${badl.length ? ' [' + badl.join(' ') + ']' : ''}; ` : ''}G-DISTINCT ${n - dbad} of ${n}; G-ASSIGN ${n - abad} of ${n}; smallest neighbour gap ${e(gaps[0], 3)}`);
+    if (vbad || dbad || abad || n !== NMODES[L]) st[car] = false;
+    if (L === 21 && c.tag === 'O11') pvec = ppass * 2 <= n; }
+  { const V = fvec(`${R}/L21/PD.flev`); let dfail = 0, afail = 0, n = 0; for (const v of V.values()) { n++; let dOk = true; for (let k = 0; k < 6; k++) for (let j = 0; j < 6; j++) if (j !== k && !(crossAt(v, k, j) > bar(21))) dOk = false; if (!dOk) dfail++; if (v.assign.some((j, k) => j !== k)) afail++; }
+    pdist = dfail * 2 > n; passg = afail * 2 > n; say(`P-DISTINCT, P-ASSIGN (box 21 O11, the second level started from the first's root): G-DISTINCT fails at ${dfail} of ${n}, G-ASSIGN at ${afail} of ${n}: ${pdist ? 'CONVICTED' : 'NOT CONVICTED'}, ${passg ? 'CONVICTED' : 'NOT CONVICTED'}`); }
+  say(`P-VEC (box 21 O11) ${pvec ? 'CONVICTED' : 'NOT CONVICTED'}`);
+  for (const car of ['O', 'F']) writeFileSync(`${R}/VEC_${car}`, st[car] ? 'GREEN\n' : 'RED\n');
+  say(`G-VEC, G-DISTINCT, G-ASSIGN: T-ONE ${st.O ? 'GREEN' : 'RED'}, T-FRAME ${st.F ? 'GREEN' : 'RED'}`);
+  say(`gvec plants ${pvec && pdist && passg ? 'CONVICTED' : 'NOT CONVICTED'}`); done(pvec && pdist && passg);
 } else if (cmd === 'gconv') {
-  const R = A[3]; let bad = 0, tot = 0;
-  for (const L of BOXES) { const D = `${R}/L${L}`;
-    for (const c of FCELLS) { const F = flev(`${D}/${c.tag}.flev`); tot++; const nc = [...F.values()].filter((v) => !v.conv).length; if (nc > 0 || F.size !== NMODES[L]) { bad++; say(`G-CONV: L${L} ${c.tag} ${nc} of ${F.size} not converged`); } } }
-  const pc = flev(`${R}/L21/PC.flev`); const pn = [...pc.values()].filter((v) => v.conv).length; const conv = pn < pc.size;
-  say(`P-CONV (the bar over 2^20 at L21 O11): ${pn} of ${pc.size} converge: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`);
-  say(`G-CONV ${bad === 0 ? 'GREEN' : 'RED'}: ${tot - bad} of ${tot} cells every mode converged; P-CONV ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(bad === 0 && conv);
+  // amendment 3: every level at the 36 form cells a converged eigenpair (residual at or under 2 b_P), each carrier apart; P-CONV
+  // (PC.flev: box 21 T-ONE, plant=nopolish); writes CONV_O and CONV_F
+  const R = A[3]; const st = { O: true, F: true };
+  const bad = (p, L) => { const V = fvec(p); const out = []; for (const [key, v] of V) v.res.forEach((x, k) => { if (!(x <= 2 * bP(L))) out.push(`${key}:${k + 1}:${e(x, 2)}:${v.steps[k]}`); }); return { out, n: V.size }; };
+  for (const car of ['O', 'F']) for (const L of BOXES) for (const c of FORMS36(car)) { const r = bad(`${R}/L${L}/${c.tag}.flev`, L); if (r.out.length || r.n !== NMODES[L]) { st[car] = false; say(`G-CONV: L${L} ${c.tag} ${r.out.length} levels not converged (mode:level:residual:steps) ${r.out.join(' ')}`); } }
+  const p = bad(`${R}/L21/PC.flev`, 21); const conv = p.out.length > 0;
+  say(`P-CONV (box 21 O11, no level polished): ${p.out.length} levels not converged: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`);
+  for (const car of ['O', 'F']) writeFileSync(`${R}/CONV_${car}`, st[car] ? 'GREEN\n' : 'RED\n');
+  say(`G-CONV: T-ONE ${st.O ? 'GREEN' : 'RED'}, T-FRAME ${st.F ? 'GREEN' : 'RED'}; P-CONV ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(conv);
 } else if (cmd === 'gcells') {
   const R = A[3]; let gOne = true, gForm = true, nOneBad = 0, nFormBad = 0, fmin = Infinity, fmax = -Infinity;
   const read = (L, tab, Fv) => { const K = levelRates(tab, L, plant === 'one'); const one = [0, 0, 0, 0, 0, 0], q = [[], [], [], [], [], []];
@@ -171,12 +192,14 @@ if (cmd === 'gcount') {
 } else if (cmd === 'lines') {
   const R = A[3]; const out = [];
   const gatesGreen = existsSync(`${R}/GATES_GREEN`) || plant !== null; // line plants are read with the gates taken as green
+  // amendment 3: G-VEC, G-DISTINCT, G-ASSIGN and G-CONV gate their own carrier's lines; P-SCOPE reads T-ONE's G-CONV with P-CONV's planted cell
+  const carrierGreen = (car) => { if (plant === 'scope' && car === 'O') return false; if (plant !== null && plant !== 'scope') return true; return ['VEC', 'CONV'].every((g) => existsSync(`${R}/${g}_${car}`) && readFileSync(`${R}/${g}_${car}`, 'utf8').trim() === 'GREEN'); };
   const wb = (v, j) => v.w[j][6];
   for (const car of ['O', 'F']) for (const lam of ['1', 's']) {
     const Fs = {}, K = {}; for (const L of BOXES) { Fs[L] = Object.fromEntries(['h', '1', '2'].map((sg) => [sg, flev(`${R}/L${L}/${car}${sg}${lam}.flev`)])); K[L] = levelRates(`${R}/L${L}/S/X${car}${lam}.tab`, L, false); }
     if (plant === 'cross') for (const L of BOXES) for (const v of Fs[L]['2'].values()) { const sw = [1, 0, 3, 2, 5, 4]; const w = v.w.map((_, j) => v.w[sw[j]].slice(0, 6).concat([v.w[j][6]])); v.w = w; }
     for (const ratio of ['P', 'H', 'N']) {
-      let notRead = !gatesGreen; const box = {}, fbox = {}, crossedBy = {}, enter = {}, expo = {};
+      let notRead = !gatesGreen || !carrierGreen(car); const box = {}, fbox = {}, crossedBy = {}, enter = {}, expo = {};
       for (const L of BOXES) {
         const F1 = Fs[L]['1']; let crossed = 0, entered = 0; const vals = [], fvals = { h: [], 1: [], 2: [] };
         for (const key of F1.keys()) {
@@ -223,9 +246,11 @@ if (cmd === 'gcount') {
     if (plant === 'box') { const el = out.filter((o) => o.br !== 'CROSSED' && o.br !== 'NOT-READ'); conv = el.length > 0 && el.every((o) => o.br === 'BOX'); }
     if (plant === 'hit') conv = out.filter((o) => o.ratio !== 'P').every((o) => o.br === 'HIT' && o.why.includes('down (reading A)'));
     if (plant === 'cross') conv = out.every((o) => o.br === 'CROSSED');
+    if (plant === 'scope') { const un = JSON.parse(readFileSync(`${R}/lines_unplanted.json`, 'utf8')); conv = out.filter((o) => o.car === 'O').every((o) => o.br === 'NOT-READ') && out.filter((o) => o.car === 'F').every((o) => o.br === un[name(o)]); }
     for (const o of out) say(`  ${name(o)}: ${o.br} ${o.why}`);
     say(`plant ${plant}: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(conv);
   }
+  writeFileSync(`${R}/lines_unplanted.json`, JSON.stringify(Object.fromEntries(out.map((o) => [name(o), o.br]))));
   for (const o of out) {
     say(`line ${name(o)}: ${o.br}${o.why ? ` (${o.why})` : ''}; value ${e(o.value, 5)}; boxes ${BOXES.join(', ')}: ${BOXES.map((L) => e(o.box[L], 4)).join(', ')}; entered ${BOXES.map((L) => `${o.enter[L]}/${NMODES[L] - o.crossedBy[L]}`).join(', ')}; crossed ${BOXES.map((L) => `${o.crossedBy[L]}/${NMODES[L]}`).join(', ')}; the form's value ${e(o.fvalue, 5)} (boxes ${BOXES.map((L) => e(o.fbox[L], 4)).join(', ')}); exponent in the turn (form) ${BOXES.map((L) => f(o.expo[L], 3)).join(', ')}; nearest ${o.nearest[0]}${o.nearest[1] ? ` (reading ${o.nearest[1]})` : ''} at a factor ${f(o.nearest[2], 3)}`);
   }

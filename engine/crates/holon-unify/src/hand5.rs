@@ -252,13 +252,31 @@ enum Factor {
     Mix,
 }
 
+/// HAND-8's form of the mass (`conformance/unify/HAND8_STAKE.md` section 2, `engine/kernel/SPEC_HAND8_MASS.md`), supplied by the
+/// instrument's referee (`holon_kernel_ref::mass8`, the functions G-M0 pins bit for bit to the kernel) at its own strength: `m(k)`,
+/// `m1_a(l, p)`, `m2_a(l, p)`, and `m1_a` with each hop's term weighted by its Ward momentum `(1 / alpha_s) sin(alpha_s l_a)` (G-W3).
+pub trait FormMass {
+    fn m(&self, k: [f64; 3]) -> f64;
+    fn m1(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64;
+    fn m2(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64;
+    fn m1_ward(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64;
+}
+
 /// The carrier as a chain, with its strength and plants.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Carrier {
     pub lam: f64,
     pub plant: Plant5,
     fac: Vec<Factor>,
     turns: Vec<Sub>,
+    /// HAND-8's form; `None` is HAND-5's mass `lambda G / 3`, every bit as frozen.
+    form: Option<std::rc::Rc<dyn FormMass>>,
+}
+
+impl std::fmt::Debug for Carrier {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Carrier").field("lam", &self.lam).field("plant", &self.plant).field("form", &self.form.is_some()).finish()
+    }
 }
 
 impl Carrier {
@@ -286,11 +304,21 @@ impl Carrier {
             fac.push(Factor::Hop { block: 1, sub: *s, dag: !copy });
         }
         fac.push(Factor::Mix);
-        Carrier { lam, plant, fac, turns: beat_list() }
+        Carrier { lam, plant, fac, turns: beat_list(), form: None }
+    }
+
+    /// The carrier with HAND-8's form of the mass in place of `lambda G / 3`; the form carries its own strength, which must be `lam`.
+    pub fn with_form(mut self, form: std::rc::Rc<dyn FormMass>) -> Carrier {
+        self.form = Some(form);
+        self
     }
 
     pub fn m(&self, k: [f64; 3]) -> f64 {
-        mass(self.lam, k) + if self.plant.mass_offset { self.lam / 3.0 } else { 0.0 }
+        let base = match &self.form {
+            Some(f) => f.m(k),
+            None => mass(self.lam, k),
+        };
+        base + if self.plant.mass_offset { self.lam / 3.0 } else { 0.0 }
     }
 
     /// First vertex of `m` for the link on axis `a`, from `k` to `k + q`: `-lambda/3 sum_{s on a} g_s'(k_a + q_a/2)`, each turn
@@ -298,6 +326,9 @@ impl Carrier {
     fn m1(&self, a: usize, q: [f64; 3], k: [f64; 3], ward: bool) -> f64 {
         if self.plant.undressed_mass {
             return 0.0;
+        }
+        if let Some(f) = &self.form {
+            return if ward { f.m1_ward(a, q, k) } else { f.m1(a, q, k) };
         }
         let c = k[a] + 0.5 * q[a];
         -self.lam / 3.0
@@ -312,10 +343,14 @@ impl Carrier {
                 .sum::<f64>()
     }
 
-    /// Contact of `m` for the link on axis `a` at `k`: `lambda/3 sum_{s on a} g_s''(k_a)`.
-    fn m2(&self, a: usize, k: [f64; 3]) -> f64 {
+    /// Contact of `m` for the link on axis `a` at `k`: `lambda/3 sum_{s on a} g_s''(k_a)`; on HAND-8's form, `m2_a(q, k)` (stake
+    /// section 2: `E2` takes the `l`-dependent `m2`, equal on F0).
+    fn m2(&self, a: usize, q: [f64; 3], k: [f64; 3]) -> f64 {
         if self.plant.undressed_mass {
             return 0.0;
+        }
+        if let Some(f) = &self.form {
+            return f.m2(a, q, k);
         }
         self.lam / 3.0
             * self.turns.iter().filter(|s| s.axis == a).map(|s| 4.0 * s.alpha * s.alpha * (2.0 * s.alpha * k[a]).cos()).sum::<f64>()
@@ -361,7 +396,7 @@ impl Carrier {
             (Factor::Phase { block, .. }, FieldL::Phi) => Some(M4::emb_zero(block, M2::id().sc(C::new(-1.0, 0.0)))),
             (Factor::Mix, FieldL::A(a)) => {
                 let mk = self.m(k);
-                let mut t = f_der(mk).sc(C::new(self.m2(a, k), 0.0));
+                let mut t = f_der(mk).sc(C::new(self.m2(a, q, k), 0.0));
                 if !self.plant.no_e_pair {
                     for sg in [1.0f64, -1.0] {
                         let qs = [sg * q[0], sg * q[1], sg * q[2]];

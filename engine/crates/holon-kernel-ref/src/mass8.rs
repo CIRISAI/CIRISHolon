@@ -130,6 +130,24 @@ impl<'a> Mass8<'a> {
         }
         acc
     }
+    /// [`Self::f1_f5`] with each hop's term weighted by its Ward momentum `Delta_s(l) = (2 / tw) sin(tw l_a / 2)` (HAND-5's G-W3:
+    /// each turn of `m` with `(2 / (2 alpha_s)) sin(alpha_s l_a)`); used by the gates only, never by the instrument.
+    fn f1_f5_ward(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let mut acc = 0.0f64;
+        for &(ax, al) in self.list {
+            if ax != a {
+                continue;
+            }
+            let tw = 2.0 * al;
+            let (_, cs) = self.sc(tw * p[a]);
+            let (sc, _) = self.sc(tw * (p[a] + (0.5 * l[a])));
+            let (sh, _) = self.sc(tw * (0.5 * l[a]));
+            let d = (2.0 / tw) * sh;
+            let u = -((tw * d) * sc) / (2.0 + cs);
+            acc = acc + (d * ((-(tw * sc) / (2.0 + cs)) * psi1(u)));
+        }
+        acc
+    }
     fn f2_f5(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
         let mut acc = 0.0f64;
         for &(ax, al) in self.list {
@@ -168,6 +186,19 @@ impl<'a> Mass8<'a> {
                 let (pp, pl) = (self.prod(p), self.prod(Self::add(p, l)));
                 let dg = self.gamma(Self::add(p, l)) - self.gamma(p);
                 self.lam * ((pp * ph1(-dg, pl / pp)) * self.f1_f5(a, l, p))
+            }
+            _ => panic!("mass8: form {}", self.form),
+        }
+    }
+    /// `m1_a(l, p)` with each hop's term weighted by its Ward momentum (HAND-5's G-W3 on HAND-8's forms); F3's divided difference
+    /// `f[Gamma_p, Gamma_{p+l}]` as in [`Self::m1`]. The gates' function; the instrument does not call it.
+    pub fn m1_ward(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        match self.form {
+            FORM_F5 => self.lam * self.f1_f5_ward(a, l, p),
+            FORM_F3 => {
+                let (pp, pl) = (self.prod(p), self.prod(Self::add(p, l)));
+                let dg = self.gamma(Self::add(p, l)) - self.gamma(p);
+                self.lam * ((pp * ph1(-dg, pl / pp)) * self.f1_f5_ward(a, l, p))
             }
             _ => panic!("mass8: form {}", self.form),
         }

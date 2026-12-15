@@ -583,7 +583,12 @@ pub fn dl2_columns(w: x_dl2::Width, row: x_dl2::Row, line: x_dl2::Line, n: f64) 
 
 /// G-ODE's continuation on `[60, 120]`: the rates times `s`, the sources continued from `x_j(60)`.
 pub fn ode_columns(c: &Cfg, xe: [f64; 3], n: f64, s: f64, sv_scale: f64) -> Vec<Vec<f64>> {
-    let z = geomspace(60.0, 120.0, 2000);
+    ode_columns_n(c, xe, n, s, sv_scale, 2000)
+}
+
+/// `ode_columns` on a grid of `npts` points.
+pub fn ode_columns_n(c: &Cfg, xe: [f64; 3], n: f64, s: f64, sv_scale: f64, npts: usize) -> Vec<Vec<f64>> {
+    let z = geomspace(60.0, 120.0, npts);
     let mut g: [Vec<f64>; 3] = [vec![], vec![], vec![]];
     let mut w: [Vec<f64>; 3] = [vec![], vec![], vec![]];
     let mut qs: [Vec<f64>; 3] = [vec![], vec![], vec![]];

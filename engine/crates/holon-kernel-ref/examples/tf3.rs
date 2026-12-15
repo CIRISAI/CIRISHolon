@@ -99,7 +99,8 @@ fn main() {
             let svs: f64 = a[9].parse().unwrap();
             let xe = [ux(&a[10]), ux(&a[11]), ux(&a[12])];
             for n in list(&a[7]) {
-                put(&format!("{}/{}_t{}.bin", a[2], a[3], n), &ode_columns(&c, xe, n, s, svs));
+                let npts: usize = a.get(13).map(|x| x.parse().unwrap()).unwrap_or(2000);
+                put(&format!("{}/{}_t{}.bin", a[2], a[3], n), &ode_columns_n(&c, xe, n, s, svs, npts));
             }
             println!("ok");
         }

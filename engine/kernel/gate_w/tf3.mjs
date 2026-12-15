@@ -310,11 +310,17 @@ function gates() {
       const R = (v) => [2 * v[1] - v[0], 2 * v[2] - v[1]];
       const [wm, wtop] = R(inc);
       const ts = tailTab(`gos_${ln[0]}`, 'P', WID.cell, r.c.info.xe, r.hT / 4, s, 0.5);
-      const ode = (h, comm) => r.c.ends.map((e, q) => RUNGS[q] * (trDiff(tailRun(ts.sp, e, t, WID.cell.kappa, RUNGS[q], h, 120.0, comm).y) - trDiff(e)));
+      let nstE = [0, 0, 0];
+      const ode = (h, comm) => r.c.ends.map((e, q) => { const x = tailRun(ts.sp, e, t, WID.cell.kappa, RUNGS[q], h, 120.0, comm); if (h === r.hT && comm === 1) nstE[q] = x.nst; return RUNGS[q] * (trDiff(x.y) - trDiff(e)); });
       const [omid, otop] = R(ode(r.hT, 1)), [, o8top] = R(ode(r.hT / 2, 1)), [, ontop] = R(ode(r.hT, 0)), [, oftop] = R(ode(r.hT, -1));
       rmSync(ts.path);
       // amendment 2: the equation's own Richardson residual beside the walk's
-      const tolO = Math.abs(wtop - wm) + Math.abs(otop - omid) + Math.abs(o8top - otop) / 15;
+      // amendment 3: the rounding of the walk (16 u a frame on the states) and of the equation (48 N u), Richardson-weighted
+      const Mq = r.c.ends.map((e, q) => Math.max(...e.map(Math.abs), ...kw[q].ends.map(unbits).map(Math.abs)));
+      const cq = [0, 1, 2];
+      const rW = cq.reduce((acc, c, q) => acc + c * 16 * kw[q].m * U * RUNGS[q] * Mq[q], 0);
+      const rE = cq.reduce((acc, c, q) => acc + c * 48 * nstE[q] * U * RUNGS[q] * Mq[q], 0);
+      const tolO = Math.abs(wtop - wm) + Math.abs(otop - omid) + Math.abs(o8top - otop) / 15 + rW + rE;
       const comm = Math.abs(otop - ontop);
       const agree = Math.abs(wtop - otop) <= tolO;
       say(`G-ODE ${ln[0]} k = ${k}: walk ${wtop.toExponential(6)}, equation ${otop.toExponential(6)}, |diff| ${e4(Math.abs(wtop - otop))}, tolerance ${e4(tolO)}, order part ${e4(comm)} (${(comm / tolO).toFixed(1)} tolerances); kernel = referee: ${gk}`);
@@ -431,7 +437,7 @@ function read() {
   const w = WID.cell;
   say(`== the cell: a ${w.a}, K ${w.k}, M ${w.m}, kappa ${w.kappa}`);
   const off = rowRead('off', 'OFF', w, LINES[1]);
-  say(`  A_off ${e7(off.A)} (the window ${e7(off.win)}; e ${e4(off.eA)}, e_T ${e4(off.eT)}, e_rest ${e4(off.eRest)})`);
+  say(`  A_off ${e7(off.A)} (the window ${e7(off.win)}; e ${e4(off.eA)}, e_T ${e4(off.eT)}, e_rest ${e4(off.eRest)}); per decay ${e7(off.Adec)}, eta at the record's n' ${(w.a * LP.d * off.Adec / 20356.383029616172).toExponential(4)}`);
   const res = [];
   for (const ln of LINES) {
     const r = rowRead(`on_${ln[0]}`, 'P', w, ln, { plat: true });
@@ -439,7 +445,7 @@ function read() {
     const R3 = r.A / off.A, tol = r.eA + off.eA + r.eT + r.eRest;
     const b = branch(R3, tol);
     const eta = w.a * LP.d * r.Adec / 20356.383029616172;
-    say(`  ${ln[0]}: R3 ${e7(R3)}, tol ${e4(tol)} (e(A_on) ${e4(r.eA)}, e(A_off) ${e4(off.eA)}, e_T ${e4(r.eT)}, e_rest ${e4(r.eRest)}); A_on ${e7(r.A)}, the window ${e7(r.win)}; h_T ${r.hT}; ${b}; eta at the record's n' ${eta.toExponential(4)} against 6.1e-10; kernel = referee ${r.c.gk}, platform ${r.c.plat}, G-TAIL ${r.gt}; rung 128 at Z_T: Tr n_l ${e4((r.sig[0] + r.sig[1]) + r.sig[2])}, Tr n_b ${e4((r.sig[6] + r.sig[7]) + r.sig[8])}`);
+    say(`  ${ln[0]}: R3 ${e7(R3)}, tol ${e4(tol)} (e(A_on) ${e4(r.eA)}, e(A_off) ${e4(off.eA)}, e_T ${e4(r.eT)}, e_rest ${e4(r.eRest)}); A_on ${e7(r.A)} (per decay ${e7(r.Adec)}), the window ${e7(r.win)}; h_T ${r.hT}; ${b}; eta at the record's n' ${eta.toExponential(4)} against 6.1e-10; kernel = referee ${r.c.gk}, platform ${r.c.plat}, G-TAIL ${r.gt}; rung 128 at Z_T: Tr n_l ${e4((r.sig[0] + r.sig[1]) + r.sig[2])}, Tr n_b ${e4((r.sig[6] + r.sig[7]) + r.sig[8])}`);
     res.push({ ln: ln[0], b, R3 });
   }
   const one = (xs) => (xs.every((x) => x === xs[0]) ? xs[0] : null);

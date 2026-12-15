@@ -1,0 +1,28 @@
+== fork
+  block (0.0000, 0.0000, 0.0000) L 16: lane L bit-equal to the fork; plant differs
+  block (0.7854, 0.0000, 0.0000) L 16: lane L bit-equal to the fork; plant differs
+  block (1.5708, 0.0000, 1.5708) L 16: lane L bit-equal to the fork; plant differs
+  function bodies: fork 366, lane L 382; the fork's byte-equal at their indices; plant differs
+OL-FORK GREEN; plant CONVICTED
+== bit
+  ring32 h 0.003906: 3 dumps byte-equal (last da3bff41136a3e37); returns and refusals equal; plant equal
+  ring32 h 0.693147: 3 dumps byte-equal (last b92b229df17d2346); returns and refusals equal; plant equal
+  open128 h ln2: 2 dumps byte-equal (last 83a6ef3acf106459); returns and refusals equal; plant equal
+  open640 h 2/512: 1 dumps byte-equal (last 57c5f9e5aba2f293); returns and refusals equal; plant differs
+OL-BIT GREEN; plant CONVICTED
+== walk
+  192 starts (3 blocks x 32 momenta x 2 spins), one frame: largest entry deviation 5.031e-17 (bar 8 n eps = 1.137e-13); plant (P+ and P- exchanged: B at -q_m) 3.125e-2
+OL-WALK GREEN; plant CONVICTED
+== open
+  first orbit's member against the read, 24 cells from the left end, 64 frames at h = 0: open Tr 0.000e+0 (bar 1e-20); ring |Tr - 1| 0.000e+0 (bar n eps t = 3.638e-12)
+OL-OPEN GREEN; plant CONVICTED
+== refuse
+  np odd: kernel line 0 1; referee line 0 1
+  np 642: kernel line 0 1; referee line 0 1
+  axis 3: kernel line 0 1; referee line 0 1
+  size 1.5: kernel line 0 1; referee line 0 1
+  walk before a state: kernel walk 0 1; referee walk 0 1
+  h = -1: kernel read 0 1; referee read 0 1
+  sigma2 = np, open: kernel read 0 1; referee read 0 1
+OL-REFUSE GREEN; plant CONVICTED
+DONE

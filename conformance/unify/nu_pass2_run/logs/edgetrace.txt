@@ -1,0 +1,22 @@
+grace-sched: 225221-9d7af5 queued: holon:c118 nu-pass2 edgetrace, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 225221-9d7af5 running (cap 2.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-openlane/conformance/unify/nu_pass2_run/pass2.mjs edgetrace /home/emoore/CIRISHolon/.claude/wt-openlane/engine/kernel/openl/out
+  first_with h 0.0000e+0: edge right 2.820e-27, left 4.151e-28 (exempt); max |Tr - 1| / (n^2 eps t) 0.000002
+  first_with h 3.9063e-3: edge right 2.820e-27, left 1.717e-3 (exempt); max |Tr - 1| / (n^2 eps t) 33013.401196 (exempt)
+  first_with h 6.9315e-1: edge right 2.820e-27, left 1.039e-1 (exempt); max |Tr - 1| / (n^2 eps t) 1996319.402965 (exempt)
+  first_against h 0.0000e+0: edge right 4.129e-28, left 4.868e-28; max |Tr - 1| / (n^2 eps t) 0.000001
+  first_against h 3.9063e-3: edge right 4.129e-28, left 4.868e-28; max |Tr - 1| / (n^2 eps t) 0.000001
+  first_against h 6.9315e-1: edge right 4.129e-28, left 4.868e-28; max |Tr - 1| / (n^2 eps t) 0.000001
+  third_with h 0.0000e+0: edge right 3.664e-28, left 1.312e-27; max |Tr - 1| / (n^2 eps t) 0.000002
+  third_with h 3.9063e-3: edge right 3.664e-28, left 1.312e-27; max |Tr - 1| / (n^2 eps t) 0.000002
+  third_with h 6.9315e-1: edge right 3.664e-28, left 1.312e-27; max |Tr - 1| / (n^2 eps t) 0.000002
+  third_against h 0.0000e+0: edge right 8.952e-28, left 4.142e-28; max |Tr - 1| / (n^2 eps t) 0.000001
+  third_against h 3.9063e-3: edge right 8.952e-28, left 4.142e-28; max |Tr - 1| / (n^2 eps t) 0.000001
+  third_against h 6.9315e-1: edge right 8.952e-28, left 4.142e-28; max |Tr - 1| / (n^2 eps t) 0.000001
+  rest h 0.0000e+0: edge right 4.137e-28, left 3.738e-28; max |Tr - 1| / (n^2 eps t) 0.000000
+  rest h 3.9063e-3: edge right 4.137e-28, left 3.738e-28; max |Tr - 1| / (n^2 eps t) 0.000000
+  rest h 6.9315e-1: edge right 4.137e-28, left 3.738e-28; max |Tr - 1| / (n^2 eps t) 0.000000
+  G-EDGE plant (third with centred at cell 304, 8 frames): 5.462e-2
+G-EDGE GREEN; plant CONVICTED
+  G-TRACE plant (third with at ln 2, frame 8, the largest diagonal entry 4.957e-2 scaled by 1 + 1e-6): 1.703e+1 bars
+G-TRACE GREEN; plant CONVICTED
+grace-sched: 225221-9d7af5 done: rc 0, 314 s, need 0.12 GB (memory.peak 0.14, estimate 1)

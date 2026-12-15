@@ -1,0 +1,9 @@
+grace-sched: 225025-1488cf queued: holon:c118 nu-pass2 whole, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 225025-1488cf running (cap 2.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-openlane/conformance/unify/nu_pass2_run/pass2.mjs whole /home/emoore/CIRISHolon/.claude/wt-openlane/engine/kernel/openl/out
+  first_against: behind at t = 0 6.994e-20, ahead at T = 32 1.144e-26, sum 6.994e-20 (bar 1e-12)
+  third_with: behind at t = 0 8.251e-15, ahead at T = 144 1.033e-17, sum 8.261e-15 (bar 1e-12)
+  third_against: behind at t = 0 8.251e-15, ahead at T = 144 5.941e-27, sum 8.251e-15 (bar 1e-12)
+  rest: behind at t = 0 6.994e-20, ahead at T = 144 2.024e-27, sum 6.994e-20 (bar 1e-12)
+  plant (third with at T = 72): 3.739e-4
+G-WHOLE GREEN; plant CONVICTED
+grace-sched: 225025-1488cf done: rc 0, 6 s, need 0.06 GB (memory.peak 0.07, estimate 1)

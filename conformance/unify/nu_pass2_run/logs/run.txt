@@ -1,0 +1,22 @@
+module df62b7af84ad037168b6ee6295e9653a2e86ca21d353d38de01e249204a03f92
+== tier 2026-12-15T04:50:19Z
+grace-sched: 225019-0a983a done: rc 0, 3 s, need 0.16 GB (memory.peak 0.24, estimate 1)
+== ring 2026-12-15T04:50:22Z
+grace-sched: 225022-902f86 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.02, estimate 1)
+== band 2026-12-15T04:50:24Z
+grace-sched: 225024-62dd10 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 1)
+== whole 2026-12-15T04:50:25Z
+grace-sched: 225025-1488cf done: rc 0, 6 s, need 0.06 GB (memory.peak 0.07, estimate 1)
+== free 2026-12-15T04:50:31Z
+grace-sched: 225031-16830a done: rc 0, 110 s, need 0.15 GB (memory.peak 0.15, estimate 1)
+== edgetrace 2026-12-15T04:52:21Z
+grace-sched: 225221-9d7af5 done: rc 0, 314 s, need 0.12 GB (memory.peak 0.14, estimate 1)
+== read1 2026-12-15T04:57:36Z
+grace-sched: 225736-815c6e done: rc 0, 318 s, need 0.19 GB (memory.peak 0.22, estimate 1)
+== read2 2026-12-15T05:02:54Z
+grace-sched: 230254-284d2a done: rc 0, 295 s, need 0.19 GB (memory.peak 0.22, estimate 1)
+read twice: DIFFER
+FAILED replay
+== compare (amendment 1) 2026-12-15T05:08:26Z
+read twice: byte-equal (eae95679021b69e7)
+DONE

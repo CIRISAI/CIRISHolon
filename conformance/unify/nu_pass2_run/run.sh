@@ -16,5 +16,6 @@ stage tier bash -c "bash '$REPO/engine/kernel/openl/run_gates.sh' '$REF' '$REFP'
 for st in ring band whole free edgetrace; do stage "$st" node "$HERE/pass2.mjs" "$st" "$KD"; done
 stage read1 node "$HERE/pass2.mjs" read "$KD"
 stage read2 node "$HERE/pass2.mjs" read "$KD"
-if cmp -s "$L/read1.txt" "$L/read2.txt"; then echo "read twice: byte-equal ($(sha256sum "$L/read1.txt" | cut -c1-16))" >> "$RUN"; else echo "read twice: DIFFER" >> "$RUN"; echo "FAILED replay" >> "$RUN"; exit 1; fi
+host() { grep -v "^grace-sched:" "$1"; }   # amendment 1: the host's lines
+if cmp -s <(host "$L/read1.txt") <(host "$L/read2.txt"); then echo "read twice: byte-equal ($(host "$L/read1.txt" | sha256sum | cut -c1-16))" >> "$RUN"; else echo "read twice: DIFFER" >> "$RUN"; echo "FAILED replay" >> "$RUN"; exit 1; fi
 echo DONE >> "$RUN"

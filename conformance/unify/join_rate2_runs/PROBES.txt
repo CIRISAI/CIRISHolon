@@ -21,3 +21,8 @@ probe inner (single k0 integrals, G = 0.2): 160 to 206 panels, 1 to 2 ms each, a
 After amendment 1's gates (7b2a5e5d), for the diagnosis, off the gate points, level 4:
 probe fe 0.001: value 9.986596499e-6  panels 141400918  seconds 147.78
 probe fe 0.0001: value 1.212756448e-6  panels 181534722  seconds 267.56
+Referee timing off the gate points (94343b2f, probe reftime, G = 0.01):
+reftime G = 0.01 order 8 levels 6: 7.7146790999e-5  seconds 13.9
+reftime G = 0.01 order 12 levels 8: 7.8597175129e-5  change 1.88e-2  seconds 86.5
+reftime G = 0.01 order 16 levels 10: 7.8593319570e-5  change -4.91e-5  seconds 358.9
+Instrument at G = 0.01, level 4: probe fe depth 4: value 7.859304426e-5  panels 98883604  seconds 158.55

@@ -83,7 +83,9 @@ THE CHAIN, in order.
                   split spectrum owed (SPLIT-SPECTRUM-1).
  12. what the combination gives: `order_of_events` (i), `move_keeps_fill` (ii), `hand_two_rows` and
                   `hand_at_last_move` (iii), `pairs_differ` (iv), `two_reads` (v), `counts_at_meeting` (vi),
-                  `three_changes`, `excess_is_delay`, `steady_no_excess`, `steady_words_one_read` (viii).
+                  `three_changes`, `excess_is_delay`, `steady_no_excess`, `steady_words_one_read` (viii),
+                  `diff_hand_numbers`, `diff_hand_window`, `hand_at_last_move_diff` (iii', the hand as the record
+                  defines it: the difference of light's price and the electron's, HAND-6).
  13. the end      `end_to_end_forced` (no argument), `end_to_end_ruled (r : Ruled)` (the ruled
                   principles only), and `end_to_end (r) (m) (o : Owed m)` (with the measured numbers and the
                   debts).
@@ -1454,6 +1456,76 @@ theorem weak_read_not_parity :
   rw [h1] at h2
   exact Bool.noConfusion h2
 
+/-! ### 12 (iii'). The hand as the record defines it: the difference of the two prices
+
+The record defines the hand as the contact "that gives the electron and light one speed" (`STEELMAN.md`, the owed edges,
+the hand; `CLAUDE.md`, the maximal): it makes up the difference between light's price and the electron's, `c_e - c_gamma =
+(delta_gamma - delta_f) e^2`. PLACE-MOVE-1 took the electron's whole deficit `X_0` and says the record does not derive the
+turn's size as `X_0` (`PLACE_MOVE1_STAKE.md`, lines 52 to 53); `X_0` is the difference only when light has no deficit of
+its own. HAND-6 read light's deficit (`HAND6_RESULTS.md`): on the first-order carrier, `d = delta_gamma - delta_f` at the
+ladder's strengths. Regime: the first-order carrier, `d` linear between the ladder's `0.90` and `0.95`, where it crosses
+zero; every window below lies inside that segment (`end_to_end_hand/hand_diff.mjs`). -/
+
+/-- HAND-6's `d` at `0.90`, `0.95` and the walk's `1`. -/
+def dLo : ℝ := 6.614754691e-3 - 0.021923451550
+def dHi : ℝ := 2.282753457e-2 - 0.021659187058
+def dOne : ℝ := 3.414723001e-2 - 0.0213699295377
+/-- Its slope on the segment, and the strength where light and the electron have one price. -/
+def slopeD : ℝ := (dHi - dLo) / (0.95 - 0.90)
+def lamStar : ℝ := 0.90 - dLo / slopeD
+/-- `d` on the segment. -/
+def dLin (l : ℝ) : ℝ := dLo + slopeD * (l - 0.90)
+
+theorem slopeD_pos : 0.3295 < slopeD ∧ slopeD < 0.3296 := by unfold slopeD dHi dLo; constructor <;> norm_num
+
+theorem dLin_root (l : ℝ) : dLin l = slopeD * (l - lamStar) := by
+  have hne : slopeD ≠ 0 := (by linarith [slopeD_pos.1] : (0 : ℝ) < slopeD).ne'
+  unfold dLin lamStar
+  rw [show slopeD * (l - (0.90 - dLo / slopeD)) = slopeD * (l - 0.90) + slopeD * (dLo / slopeD) by ring,
+    mul_div_cancel₀ dLo hne]
+  ring
+
+/-- **The difference hand within a bound is a window on the strength about `lambda*`.** -/
+theorem diff_hand_window (sh a l : ℝ) (hs : 0 < sh) :
+    sh * |dLin l| ≤ a ↔ |l - lamStar| ≤ a / (sh * slopeD) := by
+  have hk := slopeD_pos.1
+  rw [dLin_root, abs_mul, abs_of_pos (by linarith : (0 : ℝ) < slopeD), le_div_iff₀ (by positivity)]
+  constructor <;> intro h <;> nlinarith
+
+/-- **The numbers (iii').** `lambda* = 0.946455`; the hand meets charm-over-top's `1.88e-4` at `5.705e-4` from `lambda*`,
+    or `3.043e-3` with light's share `3/16`; it is within the ripples' `1.198e-5` inside `3.636e-5` of `lambda*`, or
+    `1.939e-4` with the share; at the walk's strength the hand is `d(1) = 0.0127773`, the place moving every `40.1`
+    frames, or `214.1` with the share, against `24` for `X_0` and `128` for `(3/16) X_0`; with the share it is `12` to `13`
+    times charm-over-top's turn and more than `197` times the ripples' bound. -/
+theorem diff_hand_numbers :
+    (0.94645 < lamStar ∧ lamStar < 0.94646) ∧
+    (5.704e-4 < 1.88e-4 / slopeD ∧ 1.88e-4 / slopeD < 5.706e-4) ∧
+    (3.042e-3 < 1.88e-4 / (3 / 16 * slopeD) ∧ 1.88e-4 / (3 / 16 * slopeD) < 3.043e-3) ∧
+    (3.635e-5 < 1.198e-5 / slopeD ∧ 1.198e-5 / slopeD < 3.636e-5) ∧
+    (1.938e-4 < 1.198e-5 / (3 / 16 * slopeD) ∧ 1.198e-5 / (3 / 16 * slopeD) < 1.939e-4) ∧
+    (40.1 < 0.5129 / dOne ∧ 0.5129 / dOne < 40.2) ∧
+    (214.0 < 0.5129 / (3 / 16 * dOne) ∧ 0.5129 / (3 / 16 * dOne) < 214.1) ∧
+    (12 * 1.88e-4 < 3 / 16 * dOne ∧ 3 / 16 * dOne < 13 * 1.88e-4) ∧
+    197 * 1.21e-5 < 3 / 16 * dOne := by
+  unfold lamStar slopeD dHi dLo dOne
+  norm_num
+
+/-- **`hand_at_last_move` for the difference hand.** The hand at the last move is more than `197` times under the
+    difference hand at the walk's strength with light's share, and more than `1055` times under it whole; if it is the
+    difference hand at a strength `l` (with the share), that strength lies within `1.96e-4` of `lambda*`: the ripples'
+    ask is a window on the strength, with no fall of the price. -/
+theorem hand_at_last_move_diff (m : Measured) (o : Owed m) :
+    197 * o.epochHand < 3 / 16 * dOne ∧ 1055 * o.epochHand < dOne ∧
+    (∀ l : ℝ, o.epochHand = 3 / 16 * |dLin l| → |l - lamStar| < 1.96e-4) := by
+  have h1 := (hand_at_last_move m o).1
+  have hk := slopeD_pos
+  have hd : (0.01277 : ℝ) < dOne := by unfold dOne; norm_num
+  refine ⟨by have := diff_hand_numbers.2.2.2.2.2.2.2.2; nlinarith, by nlinarith, fun l hl => ?_⟩
+  have hw := (diff_hand_window (3 / 16) o.epochHand l (by norm_num)).mp (le_of_eq hl.symm)
+  have : o.epochHand / (3 / 16 * slopeD) < 1.96e-4 := by
+    rw [div_lt_iff₀ (mul_pos (by norm_num) (by linarith [hk.1]))]; nlinarith
+  linarith
+
 /-! ### 12 (viii). The read's three changes
 
 Three rows name a change of the read. As Lean objects:
@@ -1740,6 +1812,8 @@ theorem end_to_end (r : Ruled) (m : Measured) (o : Owed m) :
     T0 m.planck 25.1067 cellA (3 * m.epoch) < meeting m ∧
     -- 12 (iii). the hand at the last move (Owed, 44 and 117)
     (o.epochHand < 1.21e-5 ∧ 333 * o.epochHand < hand0) ∧
+    -- 12 (iii'). the same with the hand as the record defines it, the difference of the two prices (HAND-6)
+    (197 * o.epochHand < 3 / 16 * dOne ∧ (∀ l : ℝ, o.epochHand = 3 / 16 * |dLin l| → |l - lamStar| < 1.96e-4)) ∧
     -- 11b. the third neutrino's mass (Owed, 118), and the masses at the measured lightest
     ((∀ r, r ≠ NuOrbits.Row.fastWith → o.weakRead r = true →
         nuMass m r.v = m.m1 ∨ nuMass m r.v = 4 * m.m1 ∨ nuMass m r.v = (12 + 6 * Real.sqrt 3) * m.m1) ∧
@@ -1759,7 +1833,8 @@ theorem end_to_end (r : Ruled) (m : Measured) (o : Owed m) :
     ⟨hcm.2.2.1, hcm.2.2.2.2.1⟩,
     (link_ripples_epoch m).2.2.1,
     (order_of_events m 25.1067 (by norm_num)).2.2,
-    ⟨hlm.1, hlm.2.1⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+    ⟨hlm.1, hlm.2.1⟩, ⟨(hand_at_last_move_diff m o).1, (hand_at_last_move_diff m o).2.2⟩,
+    ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
   · exact (neutrino_owed m o).1
   · exact (neutrino_owed m o).2.1
   · exact (neutrino_owed m o).2.2

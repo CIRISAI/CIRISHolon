@@ -2,10 +2,10 @@
 
 Written 2026-12-14 on `lean/end-to-end`, recounted on `lean/end-to-end-2` with the seven files landed that day chained in
 (`GaugeCarryPaid`, `NuMember`, `FirstFillRate`, `RipplesEpoch`, `HandEpoch`, `LightFamilies`, `PartnerScale`):
-`lean/CIRISHolon/EndToEnd.lean`, 100 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
+`lean/CIRISHolon/EndToEnd.lean`, 105 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
 and `end_to_end` depend on `propext`, `Classical.choice` and `Quot.sound` only. Plants, each a copy with the namespace
 renamed: `end_to_end_forced` with `9.75 < walkDeficit` turned to `9.76 <`, `end_to_end_ruled` with `fillDeficit 1 = 2/3`
-turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M`, and `end_to_end` with `weakRead thirdAgainst = false` turned to `true` each fail the checker, exit 1.
+turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M`, `end_to_end` with `weakRead thirdAgainst = false` turned to `true`, `diff_hand_numbers` with the gap's `40.1` turned to `40.3`, and `end_to_end` with the difference hand's `197` turned to `199` each fail the checker, exit 1.
 The earlier plants (`frame_third_of_beat` at `1/4`; `massive_iff_turns` turned) stand as recorded.
 
 witness: end_to_end_forced
@@ -23,22 +23,24 @@ witness: excess_is_delay
 witness: link_partner_scale
 witness: neutrino_owed
 witness: weak_read_not_parity
+witness: diff_hand_numbers
+witness: hand_at_last_move_diff
 
 misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof's word and no charged pair is read; "one-loop" names `ForceWholeCarry`'s running and no loop observable is staked; this ledger stakes no gate, no carrier and no read)
 
 ## The count
 
-The theorems the chain uses carry **77** named hypotheses. **31** are discharged by the chain, each from an earlier
+The theorems the chain uses carry **78** named hypotheses. **31** are discharged by the chain, each from an earlier
 link or a definition. **18** are carried: **9** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at
 every scale, `force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for four hypotheses; its
 extension to a state's occupation, `fill_is_record`, ruled 2026-12-14; the soft terms held, `soft_hold`, ruled 2026-12-14,
 "Dont hold, rule and proceed, split spectrum is owed"; the write rule's holder, `holder_span`, ruled 2026-12-14), **7** by
-`Measured`, **2** by `Owed m` (`weak_light`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **24** are
+`Measured`, **2** by `Owed m` (`weak_light`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **25** are
 premises of theorems the chain states for every value. **4** stay with theorems the chain does not use, each with its
 campaign.
 
 Before the seven: 38 hypotheses, 14 discharged, 6 carried, 11 stated for every value, 7 unused. The seven, the read's
-three changes and the neutrino rows add rows 39 to 77 (17 discharged, 11 carried, 13 stated for every value) and move rows 22 to 24 off the
+three changes and the neutrino rows and the difference hand add rows 39 to 78 (17 discharged, 11 carried, 14 stated for every value) and move rows 22 to 24 off the
 unused list (22 and 24 discharged, 23 carried by `Ruled`).
 
 The link that discharged the most is still the walk's own turns, `Drive.walk_adds` and `Drive.walk_period32` (links 7
@@ -169,10 +171,11 @@ ladder is flat (`end_to_end_ruled`).
 | 75 | `EndToEnd`, `width_change_changes` | `e ≠ e'` | two widths | stated for every pair |
 | 76 | `NuWords`, `rows_off_corners` | `hs : s = 1 ∨ s = -1` | the row's sign | stated for every sign in `link_nu_rows` |
 | 77 | `NuWeak`, `rows_parity` | `hs` | the row's sign | stated for every sign in `link_nu_rows` |
+| 78 | `EndToEnd`, `diff_hand_window` | `hs : 0 < sh` | the coupling share | stated for every share; the chain reads it at `1` and at light's `3/16` |
 
 Discharged (31): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 62 to 65, 70, 71. Carried (18): rows 11,
-12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66, 68. Stated for every value (24): rows 13, 17 to 21, 31, 34 to
-36, 38, 43 to 46, 57, 67, 69, 72 to 77. With theorems the chain does not use (4): rows 25, 27, 28, 33.
+12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66, 68. Stated for every value (25): rows 13, 17 to 21, 31, 34 to
+36, 38, 43 to 46, 57, 67, 69, 72 to 78. With theorems the chain does not use (4): rows 25, 27, 28, 33.
 
 Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
 every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
@@ -328,7 +331,43 @@ The research lead's question: with the math tied end to end, what else is forced
     weak force reads four light rows or three, `thirdAgainst` among them, never `1`, `4`, `22.392`. The weak read
     `Owed.weak_light` asks is no function of the frame's cosine (`neutrino_owed`). NU-DOSE-1's per-frame take at
     `h = 2/512` is a different quantity from the rule's mass and is a premise of nothing in the chain.
-11. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
+11. **Which hand the record defines.** The record defines the hand as the contact "that gives the electron and light one
+    speed" (`STEELMAN.md`, "The owed edges", the hand: "Owed is the contact whose kick is proportional to the mode, with
+    the size `0.0205` for each unit of coupling, alike on the three directions, that gives the electron and light one
+    speed"; `CLAUDE.md`, "The maximal", the same words). With `c_e - c_gamma = (delta_gamma - delta_f) e^2` that is the
+    **difference** of the two prices, `d`, not the electron's whole deficit. PLACE-MOVE-1 took `X_0`, the electron's whole
+    deficit, and its stake says the record does not derive the turn's size as `X_0` (`PLACE_MOVE1_STAKE.md` lines 52 to
+    53); `X_0` is `d` only with light at no deficit (LORENTZ-1's `kappa_gamma = 0`), which HAND-6 replaced by reading
+    `delta_gamma(1) = 0.034147230`. PLACE-MOVE-1's law `n eps = 0.5129` is a law of the turn's size and stands; its `eps`
+    is `d` times the record's coupling share.
+    **On HAND-6's ladder** (the first-order carrier; `d` linear between `0.90` and `0.95`; `end_to_end_hand/hand_diff.mjs`,
+    `hand_diff.txt`; `diff_hand_numbers`): `lambda* = 0.946455`. Charm-over-top's `1.88e-4` is met at `5.705e-4` from
+    `lambda*`, or `3.043e-3` with light's share `3/16`. The ripples' `1.198e-5` is met within `3.635e-5` of `lambda*`, or
+    `1.939e-4` with the share. At the walk's strength the hand is `d(1) = 0.0127773`: the place moves every `40.1` frames,
+    or `214.1` with the share (against `24` for `X_0`, `128` for `(3/16) X_0`).
+    **The three theorems, restated.** `link_hand_epoch` changes: its `(3/16) X_0` is not the record's hand; the steady
+    hand on the first-order carrier at the walk's strength is `(3/16) d(1) = 2.3957e-3`, gap `214.1`. `hand_at_last_move`
+    survives in its `Owed` part (the hand at the last move under `1.21e-5`) and changes in its comparison: more than `197`
+    times under `(3/16) d(1)` (`hand_at_last_move_diff`), and the ripples' ask is now a window on the strength, within
+    `1.96e-4` of `lambda*`, with no fall of the price asked. `hand_two_rows` survives in the parts that do not use `X_0`:
+    no one hand is both `1.88e-4` and under `1.21e-5`, and a hand of `1.88e-4` at the join (frame `56120`) moves the place
+    every `2728` frames after the last move. Its first clause changes: `(3/16) d(1)` is `12` to `13` times charm-over-top's
+    turn, not `21` to `22`. One strength cannot serve both asks; one path can only if the strength sits within `1.96e-4` of
+    `lambda*` for `2 t` after the last move and then leaves it by `3.04e-3` at the join, and that path moves the place again.
+    **What fixes the strength.** Nothing on the record yet: `ReadWidth.one_bit_iff` fixes a whole write's width
+    (`cos 2 theta = 0`), not the strength; `CompoundKeep` states every strength in `(0, 1]`; HAND-6 owes "what in the walk
+    gives that strength". For the strength to sit at `lambda*` from the last move on, the walk has to give a read whose
+    strength is the one-price strength, and then the hand is zero and the place does not move again: the ripples' ask is
+    met, and the light families need a turn other than this hand.
+    **What HAND-8 decides for the three rows at once.** HAND-8 reads `d` on the compounded carrier. If it finds one price
+    at `lambda*_c` in `(0, 1]`: one top speed holds at `lambda*_c`; the ripples' ask becomes a window on the strength about
+    `lambda*_c` set by `d_c`'s slope; the light families ask a strength off it by charm-over-top's turn, and the frame
+    argument says they cannot both be read from one hand after the last move. If it finds one price at the walk's own
+    strength `1`: one top speed holds with no hand, the place does not move at `1`, so the last move is where the strength
+    reaches `1`, and the light families need a turn that is not the hand. If it finds no price in `(0, 1]`: campaign 44
+    stays owed on the compounded carrier, the hand at the walk's strength is `d_c(1)`, and the ripples' ask is met only at
+    a frame where the hand's coupling share falls by `d_c(1) / 1.21e-5`.
+12. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
     `Ruled`. `Owed` gains two fields bound to Lean objects (`NuOrbits.Row`, the measured epoch); the electron's term
     stays without an object. PartnerScale moves from conditional to ruled (row 68).
 

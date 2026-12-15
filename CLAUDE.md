@@ -108,7 +108,7 @@ These were each ruled by the research lead on 2026-12-07 after a session scored 
 - Build every explanation in this order, from what can be observed up. Do not open with the wall, the extra direction or the weave; they are where the line arrives.
 - Numbers and records: `STEELMAN.md` and `conformance/`. If a newer run moves a number here, change it here in the same batch.
 
-Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as the tower: one walk and one read, ten forced floors in nine papers, each floor in plain words) and `GANTT3.md` (where the live fronts stand) next.
+Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, as the tower: one walk and one read, ten forced floors in nine papers, each floor in plain words) and `GANTT.md` (dependencies and parallel work) next.
 
 ## Where things are
 
@@ -123,7 +123,7 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength, a
 | `ietf/` | the Internet-Draft; submission is the research lead's |
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
-| `GANTT.md`, `GANTT2.md`, `GANTT3.md` | the graph, the log, where we stand (rewrite GANTT3, do not append) |
+| `GANTT.md` | the dependency graph and parallel work (rewrite, do not append); earlier plans and logs in `archive/2026-12-15e/` |
 | `papers/` | the nine papers of the tower, `papers/0` to `papers/8` (sources, PDFs, check scripts), assembled in `papers/tower/`, and the open drafts |
 | `papers/tower/NEW_TOWER.md` | the tower's task list |
 | `PHILOLOGY_BACKPASS.md` | the words of the tower |

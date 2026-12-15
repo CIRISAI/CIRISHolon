@@ -368,3 +368,16 @@ result as written on the day.
 |---|---|---|
 | `STEELMAN.md` | the steelman before the fifth landing | `STEELMAN.md`: the one-top-speed, early-universe, other-masses and gauge-couplings cells, the reads after every hop on fresh readers against one kept reader, the scheme of the `8 pi`, and the neutrino blocks |
 | `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "In part" and "Owed" |
+
+## 2026-12-15e
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [GANTT.md](2026-12-15e/GANTT.md) | Reality Workbench build graph | [GANTT.md](../GANTT.md) for live dependencies; this copy for historical node and line references |
+| [GANTT2.md](2026-12-15e/GANTT2.md) | plan and log by tier | [CAMPAIGNS.md](../CAMPAIGNS.md) and the archived log |
+| [GANTT3.md](2026-12-15e/GANTT3.md) | programme standings | [STEELMAN.md](../STEELMAN.md) and [GANTT.md](../GANTT.md) |
+| [GANTT4.md](2026-12-15e/GANTT4.md) | multi-track frontier campaign and audit | historical record here |
+| [GANTT5.md](2026-12-15e/GANTT5.md) | periodic-table and quantum frontier audit | historical record here |
+| [GANTT6.md](2026-12-15e/GANTT6.md) | complex magic, string breaking and blackbody audit | historical record here |
+| [GANTT7.md](2026-12-15e/GANTT7.md) | gauge cells, oracle checks and CI repair | historical record here |
+| [README.md](2026-12-15e/README.md), [CLAUDE.md](2026-12-15e/CLAUDE.md) | navigation before consolidation | [README.md](../README.md) and [CLAUDE.md](../CLAUDE.md) |

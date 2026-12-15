@@ -54,8 +54,8 @@ drawn by `holon-draw` on WebGL2 and WebGPU. See `engine/SCAFFOLD.md` and `engine
 
 Every campaign commits its prediction, its tolerance and its planted faults before any code
 runs, and its results after, including what missed. Amendments are dated and say whether they
-came before or after the run. The campaign list is `CAMPAIGNS.md`; the log is the `GANTT`
-files; the standings are in `STANCE.md`. Arriving at a published result is recorded as a
+came before or after the run. The campaign list is `CAMPAIGNS.md`; dependencies and parallel
+work are in [GANTT.md](GANTT.md); the standings are in `STANCE.md`. Arriving at a published result is recorded as a
 convergent finding and credited by name (`PRIOR_ART.md`).
 
 ### 5. A declaration standard for holons
@@ -214,7 +214,7 @@ Read next:
   layer: the workbench, the atom viewers, the ladder, and the water cube.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
-- `GANTT.md`, `GANTT2.md` and `GANTT3.md`: the build graph, the plan by tier and where things stand; `archive/` holds the earlier text of the root documents, whole
+- [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
   of campaigns. They are logs and keep their history.
 
 ## Running the checks

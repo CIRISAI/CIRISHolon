@@ -72,9 +72,10 @@ as a count of frames, and the first frame's fill.**
   fixed point (`KeptLeak.kept_W_one`, `kept_fixed`, `kept_repels`); owed is the sign of the two prices' difference at full
   strength on the banked carrier (HAND-9, 44).
 - The mixing: the identity at every order on a kept reader and on a reader that walks (`KeptMixing.kept_no_difference`,
-  `ReaderWalks.difference_commutes_turn`, `NextOrderMixing.joint_one_step`); the read's strength changing from beat to beat
-  separates the two words at first order in the families' turn, `V - 1 = eps dc K`, `dc / c = 9.2e-5` a beat
-  (`NextOrderMixing.ratio_change`); owed is the families' turn `eps` (131, 135).
+  `ReaderWalks.difference_commutes_turn`, `NextOrderMixing.joint_one_step`); the read's strength changing from beat to beat,
+  `9.2e-5` a beat, separates the two words at first order in the families' turn (`NextOrderMixing.ratio_change`) and gives
+  entries of `5e-9` at the turn charm over top asks (`MIXING_ASK_NOTE.md`); owed is a change of the read from one beat to the
+  next of order one that breaks the copies' turn (135).
 - The neutrino rule's rows on the beat, where the carried speeds give gap ratios `2.26` to `8.70`
   (`kept_read1/BEAT_ROWS.md`), and the take with the reader turned at every hop (118).
 - The act's chance at one loop: at the derived matching constant `-8/pi` (`1/alpha_U = 22.586`) the run finds no partner

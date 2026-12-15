@@ -1,13 +1,13 @@
 # SCAN-8PI-1 stake: `1 / alpha_U = 8 pi` at the meeting scale over SPECTRUM-1's survivors at their own masses
 
-witness: `CIRISHolon.GaugeCarryPaid.carry_paid` (`lean/CIRISHolon/GaugeCarryPaid.lean`, branch `unify/gauge-carry-paid`):
+witness: `CIRISHolon.ForceWholeCarry.no_run_on` (`lean/CIRISHolon/ForceWholeCarry.lean`), discharged by `GaugeCarryPaid.carry_paid` (branch `unify/gauge-carry-paid`):
 the unified coupling is `1/2`, `1 / alpha_U = 8 pi`, at every scale from the cell down to the meeting scale, where the
 group breaks. The object read is the record's spectra (SPECTRUM-1's 3,851 survivors) with that coupling held at the
 meeting scale. Campaigns 66, 88, 136; `STEELMAN.md`: "One run is owed on what it already has: the superpartners it
 shares with the smooth GUT against the colliders"; HALF-1's owed "a partner spectrum in place of one common scale".
 Draft 2026-12-14, committed alone before any code; one review by a fresh agent, then freeze.
 
-misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR. M-LOOP-BLIND: "loop" names the order of the running; no holonomy
+misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE. M-BARE-CHARGE: the word appears only inside "discharged"; no charge is read. M-LOOP-BLIND: "loop" names the order of the running; no holonomy
 is read. M-PLANT-OBS and M-PLANT-SECTOR: each plant is nonzero in the sector its gate reads and moves that gate's own
 observable (listed with each gate).
 

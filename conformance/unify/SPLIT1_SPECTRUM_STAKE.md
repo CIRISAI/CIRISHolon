@@ -5,6 +5,12 @@ soft terms hold at `A = -M` and `m_1^2 + m_2^2 + m_3^2 = M^2`; spine `GaugeCarry
 at `M* = 1.3529e16` GeV, `b = 0` above it). Campaigns 88, 136, with 73. Drafted 2026-12-14; one adversarial review
 before freeze; no code before freeze.
 
+misfits: M-LOOP-BLIND, M-PLANT-OBS, M-PLANT-SECTOR. M-LOOP-BLIND: "loop" names the order of the running and of the
+soft equations; no holonomy is read. M-PLANT-OBS and M-PLANT-SECTOR: each plant is nonzero in the sector its gate reads and
+moves that gate's observable: P-COMMON the gluino's threshold (the coupling lines), P-BOUND the trilinear at `M*`
+(the boundary), P-TACHYON the slepton masses (the mass-squared signs), P-TWIN the higgsino's weight (the coupling
+lines against the second implementation).
+
 ## Written with these numbers in view (all arithmetic, counting zero)
 
 `conformance/unify/partner_scale/SPLIT.txt` (`partner_split.mjs`, `2214ee32`): one loop, TRIPLET1's species

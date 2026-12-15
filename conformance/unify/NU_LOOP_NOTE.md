@@ -1,7 +1,7 @@
 # NU-LOOP: the nodes' handedness sums to zero; the looping's direction does not give the table
 
 witness: `NuLoop.v_mirror`, `NuLoop.dot_mirror_kept`, `NuLoop.rows_middle`, `NuLoop.rows_colour`, `NuLoop.table_not_a_sign`,
-`NuLoop.node_sum`, `NuLoop.node_sum_by_sector`, `NuLoop.corner_hand_vs_parity` (`lean/CIRISHolon/NuLoop.lean`: 11 theorems
+`NuLoop.node_sum`, `NuLoop.node_sum_by_sector`, `NuLoop.corner_hand_vs_parity` (`lean/CIRISHolon/NuLoop.lean`: 10 theorems
 and 6 definitions, zero errors, no `sorry`, no `axiom`; the planted "corner handedness follows the parity" refused by
 `decide`). Host arithmetic: `nu_loop/nodes.mjs`, output `nu_loop/nodes.txt`. Campaign 118. A derivation and an
 arithmetic record: no stake, no review.

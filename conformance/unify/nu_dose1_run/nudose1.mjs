@@ -91,6 +91,7 @@ function series(mb, h, frames = T, opts = {}) {
   const K = block(kname, l, mb.k, subs, nread, a);
   const B = bq(K, l);
   const bd = band(B[m]);
+  if (opts.scale) bd.u = bd.u.map((z) => [z[0] * opts.scale, z[1] * opts.scale]); // amendment 3: G-RANGE's plant
   const dv = new DataView(K.memory.buffer);
   for (let i = 0; i < 2 * 4 * l; i++) dv.setFloat64(HR + 0x3000 + 8 * i, 0, true);
   dv.setFloat64(HR + 0x3000 + 16 * (2 * m), bd.u[0][0], true); dv.setFloat64(HR + 0x3000 + 16 * (2 * m) + 8, bd.u[0][1], true);
@@ -244,8 +245,8 @@ if (stage === 'fork') {
     green = green && Fs[T - 1] >= 0.5;
     if (h === H) say(`  ${name}: F(512) at h = 2/512: ${Fs[T - 1].toFixed(9)}`);
   }
-  const Fp = series(MEMBERS.third_with, 1).Fs;
-  say(`  plant (h = 1): F(512) ${Fp[T - 1].toFixed(9)}`);
+  const Fp = series(MEMBERS.third_with, H, T, { scale: Math.SQRT1_2 }).Fs;
+  say(`  plant (start scaled by 2^(-1/2)): F(512) ${Fp[T - 1].toFixed(9)}`);
   judge('G-RANGE', green, Fp[T - 1] < 0.5);
 } else if (stage === 'read') {
   const r = {};

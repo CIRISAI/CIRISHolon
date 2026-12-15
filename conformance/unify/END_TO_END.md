@@ -256,8 +256,9 @@ cosine; `4 m1 = 8.9616` meV and the sum `61.36` to `61.38` meV.
 - Link 5 meets `RipplesWrite.lean`: `tierBeat` is its `beatEnd` (`tierBeat_is_beatEnd`), the write rule's three thirds
   are step 3's increments (`write_thirds_are_step_three`), and the bit is whole at frame `9` with the shift
   `1 / (1152 pi)` from the cell (`frame_nine_and_shift`).
-- Rows with no theorem in Lean: the gauge group (GROUP-1's search, 4 of 132), top and bottom from the tau, that
-  neutrinos have mass (the seesaw), and the proton's stability (the wall).
+- Every row of the fair table has a theorem in Lean: the gauge group's is `GaugeGroup.gauge_group_four_of_132` (GROUP-1's
+  4 of 132 in the kernel, branch `lean/gauge-group`); top and bottom, that neutrinos have mass and the proton's stability
+  are `ThirdFamily.lean`, `NeutrinoSeesaw.lean` and `ProtonWall.lean`.
 
 ## What the consolidation adds
 

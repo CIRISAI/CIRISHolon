@@ -46,6 +46,9 @@ Twelve rows are derived. Six are partly, each with its owed edge named (`STEELMA
 | the neutrino carrier | `NuLoop.lean`, 10 theorems; the nodes' handedness, run | `NU_LOOP_NOTE.md` |
 | the two paper drafts | "The whole" brought to the record of 2026-12-15, with the Bekenstein-Mukhanov credit (C95); "The carrier", the partner on the carrier and the hand as the difference of the two prices | `papers/drafts/9_whole`, `papers/drafts/8_carrier` |
 | the hardening review | the review, the response, the fixes the record decides, and the text for the research lead | `conformance/unify/harden_2026_12_14/` |
+| the gauge group in Lean | `GaugeGroup.gauge_group_four_of_132`: of 132 candidates exactly four are consistent, SO(10)'s 16 and 16bar and E6's 27 and 27bar, all computed by the kernel. With it every row of the fair table has a theorem in Lean | `lean/gauge-group`; `GAUGE_GROUP_LEAN.md` |
+| the partner's coupling placed | of four placements on the beat exactly one has the logarithm the record's continuum equality requires, factor `27`, forced (`PartnerYukawa.lean`); the electron's partner loop's origin constant `-1/(24 pi^2)` against the gauge loop's `+1/(24 pi^2)`, run | `PARTNER_YUKAWA_FORMS.md`; `partner_scale/YUKAWA_ORIGIN_REFINE.txt` |
+| the loops page | `docs/loops/` redrawn as four scenes (the cell, six ways, slow ways, the ball), self-test 40 of 40; not published | `docs/loops-explorer`; `docs/loops/NOTE.md` |
 
 ## Running, not in tonight's landing
 
@@ -53,13 +56,12 @@ Twelve rows are derived. Six are partly, each with its owed edge named (`STEELMA
 |---|---|---|---|
 | TURN-ONE-1 | 131 | frozen, amendment 1; gates green, each plant convicted; no line read | `unify/turn-spread1-run` |
 | CROSS-RATE-1 | 131 | frozen; gates through G-FORM-PIN green; stopped at stage G-CELLS; no line read | `unify/cross-rate1-run` |
-| the gauge group in Lean | 136 | the gauge group's row as a Lean statement | `lean/gauge-group` |
 | JOIN-RATE-2 | 136 | frozen after one review; the reader's rate at the join from its own diagrams | `unify/one-tan-beta` |
 | the three-flavour walk | 121, 131 | the size of the excess on the physical densities | |
 | HAND-8 | 44 | frozen; light's price against the electron's on the compounded carrier | `unify/lambda-star` |
 | PARTNER-SPEED-1 | 44, 87 | the stake drafted with its review; light's price against the electron's with the partner lines | `unify/partner-scale` |
 | MIXING-B-1 | 135 | the stake held at its review, with the review and the response | `unify/mixing-b1` |
-| the loops explorer, the cube walk | | the page redrawn on the cube and the octahedron; the walk as walks on a cube and an octahedron | `docs/loops-explorer`, `lean/cube-walk` |
+| the cube walk | | the walk as walks on a cube and an octahedron, the theorems behind the loops page | `lean/cube-walk` |
 
 ## Carried from 2026-12-13
 

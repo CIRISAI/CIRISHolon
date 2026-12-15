@@ -122,3 +122,5 @@ import CIRISHolon.NuLoop
 import CIRISHolon.ThirdFamily
 import CIRISHolon.NeutrinoSeesaw
 import CIRISHolon.ProtonWall
+import CIRISHolon.GaugeGroup
+import CIRISHolon.PartnerYukawa

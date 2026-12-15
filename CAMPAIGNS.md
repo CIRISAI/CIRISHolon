@@ -429,6 +429,13 @@ The sources are opened in
   to `2.3e-6`, run on a host (`conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt`). PARTNER-SPEED-1 is staked as a
   draft with its review (`PARTNER_SPEED1_STAKE.md`). The breaking that splits the partners carries R-charge `2`
   (`wall_symmetry`, under 87).
+  The partner's coupling placed (2026-12-15, PARTNER-SPEED-1 item 6; `lean/CIRISHolon/PartnerYukawa.lean`, `carry_to_beat`,
+  `factors`, `forced`; `conformance/unify/PARTNER_YUKAWA_FORMS.md`, committed alone before any number, `78f1274e`; branch
+  `unify/partner-scale`, `54a83aa6`): of the four placements of the Yukawa step on the beat exactly one has the logarithm the
+  record's continuum equality requires, the step in each frame and the selectron counted in frames, factor `27`, forced. With
+  it the electron's partner loop has origin constant `-1/(24 pi^2)` against the gauge loop's `+1/(24 pi^2)` (host
+  `yukawa_origin.mjs`, residuals `3.5e-4`, `8.7e-5`, `2.0e-5` over three quadrature orders: run). Owed: the partners' lines,
+  PARTNER-SPEED-1, its stake in redraft.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -1719,6 +1726,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | QED-C | QED-C issue #692 | `archive/2026-12-02/CAMPAIGNS.md` |
 | DARPA | DARPA QBI IV&V (DARPA-PA-26-02-01) | `archive/2026-12-02/CAMPAIGNS.md` |
 | GROUP1 | SO(10) is the smallest group that holds one generation | `conformance/unify/GROUP1_RESULTS.md` |
+| GROUP1-LEAN | GROUP-1's 4 of 132 in the Lean kernel: 132 candidates, complete; 52 complex; 4 complex and anomaly-free; each holds a generation (`gauge_group_four_of_132`) | `conformance/unify/GAUGE_GROUP_LEAN.md` (branch `lean/gauge-group`) |
 | CHARGES1 | The generation's charges are the unique answer of their size | `conformance/unify/CHARGES1_RESULTS.md` |
 | RUNNING1 | The three couplings meet | `conformance/unify/RUNNING1_RESULTS.md` |
 | MASSES1 | The top mass, the strong coupling and the proton mass | `conformance/unify/MASSES1_RESULTS.md` |

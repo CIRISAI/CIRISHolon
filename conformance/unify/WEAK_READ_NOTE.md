@@ -1,8 +1,8 @@
 # WEAK-READ: the record's weak bit carried off the corners to the neutrino rule's rows
 
 witness: `NuWeakRead.no_blind_read`, `NuWeakRead.weakRead_corner`, `NuWeakRead.weakRead_table`
-(`lean/CIRISHolon/NuWeakRead.lean`: 43 theorems and 14 definitions, zero errors, no `sorry`, no `native_decide`, axioms `propext`,
-`Classical.choice`, `Quot.sound` only; six planted false statements refused, listed below). Spine: `Forced.forced_iff`,
+(`lean/CIRISHolon/NuWeakRead.lean`: 45 theorems and 15 definitions, zero errors, no `sorry`, no `native_decide`, axioms `propext`,
+`Classical.choice`, `Quot.sound` only; seven planted false statements refused, listed below). Spine: `Forced.forced_iff`,
 `Forced.forced_iff_phase`, `Forced.odd` (the corners' weak bit), `StraightLine.frame`, `beat`, `wave`, `tmul`,
 `wave_frame_zero`. Record read first: `EndToEnd` (`Owed.weak_light`, `weak_read_not_parity`, `rowCos`), `NuWords`,
 `NuWeak`, `NuStep9`, `NuOrder`, `NuCount`, `NuPass`, `NuMember`, `NuLoop`, `NuFourth`, `CubeWalk`, `NU_ORBITS.md`,
@@ -79,21 +79,30 @@ moving row whose beat turns against the read (`beat_turn_form`).
 
 `T` read by the weak force, `F` not. Corners: whether the candidate restricted to the eight corners is `forced_iff`'s bit.
 
-| candidate | corners | `fastAgainst` | `rest` | `thirdWith` | `thirdAgainst` | table | the theorem that settles it |
-|---|---|---|---|---|---|---|---|
-| parity from the frame's cosine, `c = -1` / `c < 0` / `c <= 0` | yes | T | T / T / F | T | T | no | `EndToEnd.weak_read_not_parity`, `NuWeak.count_weak`, `no_blind_read` |
-| the period's parity (period 1 even, 2 odd at corners; paper 2: a function of the frame's cosine) | yes | F (16) | F (4) | F (6) | F (6) | no | `no_blind_read` (`blind_of_re`) |
-| step 9's share | not a parity | same share for both members | | | | no | `NuStep9.mirror_share` |
-| step 4's order | not a parity | the order picks no member | | | | no | `NuOrder.order_blind` |
-| (a) the beat's sign: parity from the beat's cosine, `c = -1` / `c < 0` / `c <= 0` | yes | T | T / T / F | T / F / F | T / F / F | no | `no_blind_read`, `beat_third` |
-| (c) eighths of a circle over the pattern's own period | frame: yes (period 1 odd count, 2 even) | function of the period, as row 2 | | | | no | `no_blind_read`; on the beat the period-3-or-6 rows never return (`2 s_b = -(1 + 2 sqrt 2)/2` is no algebraic integer, so no root of one); `CubeWalk.odd_eighths`: every history odd, a constant |
-| the looping's sign along the middle axis | zero at every corner | F | none | T | F | no | `NuLoop.table_not_a_sign` |
-| the looping's sign along colour's axis | zero at every corner | F | T | T | F | no | `NuLoop.table_not_a_sign` |
-| the nodes' handedness | not the parity | | | | | no | `NuLoop.corner_hand_vs_parity` |
-| (d) eighths counted about the read's point `+-e_1` | zero motion at corners | direction-odd: the half-turn sends `+e_1` to `-e_1` | | | | a read with the direction; the computed one is the next rows | `half_turn` |
-| (b) the frame's parity read against the direction | yes | T | T (or F at `c <= 0`) | F | T | no | `needs_split`, `frame_threshold_fails` |
-| (b) the beat's parity read against moving against the read | yes | F | T | F | T | no | `against_loses_lightest` |
-| **(b) the beat's parity read against moving with the read (`weakRead`)** | **yes** | **T** | **T** | **T** | **F** | **yes** | **`weakRead_corner`, `weakRead_table`** |
+| candidate | corners | `fastAgainst` | `rest` | `thirdWith` | `thirdAgainst` | table | the theorem that settles it | changes from one beat to the next by a part that breaks the copies' turn |
+|---|---|---|---|---|---|---|---|---|
+| parity from the frame's cosine, `c = -1` / `c < 0` / `c <= 0` | yes | T | T / T / F | T | T | no | `EndToEnd.weak_read_not_parity`, `NuWeak.count_weak`, `no_blind_read` | no (`beat_increment`) |
+| the period's parity (period 1 even, 2 odd at corners; paper 2: a function of the frame's cosine) | yes | F (16) | F (4) | F (6) | F (6) | no | `no_blind_read` (`blind_of_re`) | no (`beat_increment`) |
+| step 9's share | not a parity | same share for both members | | | | no | `NuStep9.mirror_share` | no (`beat_increment`) |
+| step 4's order | not a parity | the order picks no member | | | | no | `NuOrder.order_blind` | no (`beat_increment`) |
+| (a) the beat's sign: parity from the beat's cosine, `c = -1` / `c < 0` / `c <= 0` | yes | T | T / T / F | T / F / F | T / F / F | no | `no_blind_read`, `beat_third` | no (`beat_increment`) |
+| (c) eighths of a circle over the pattern's own period | frame: yes (period 1 odd count, 2 even) | function of the period, as row 2 | | | | no | `no_blind_read`; on the beat the period-3-or-6 rows never return (`2 s_b = -(1 + 2 sqrt 2)/2` is no algebraic integer, so no root of one); `CubeWalk.odd_eighths`: every history odd, a constant | no (`beat_increment`) |
+| the looping's sign along the middle axis | zero at every corner | F | none | T | F | no | `NuLoop.table_not_a_sign` | no (`beat_increment`) |
+| the looping's sign along colour's axis | zero at every corner | F | T | T | F | no | `NuLoop.table_not_a_sign` | no (`beat_increment`) |
+| the nodes' handedness | not the parity | | | | | no | `NuLoop.corner_hand_vs_parity` | no (`beat_increment`) |
+| (d) eighths counted about the read's point `+-e_1` | zero motion at corners | direction-odd: the half-turn sends `+e_1` to `-e_1` | | | | a read with the direction; the computed one is the next rows | `half_turn` | no (`beat_increment`) |
+| (b) the frame's parity read against the direction | yes | T | T (or F at `c <= 0`) | F | T | no | `needs_split`, `frame_threshold_fails` | no (`beat_increment`) |
+| (b) the beat's parity read against moving against the read | yes | F | T | F | T | no | `against_loses_lightest` | no (`beat_increment`) |
+| **(b) the beat's parity read against moving with the read (`weakRead`)** | **yes** | **T** | **T** | **T** | **F** | **yes** | **`weakRead_corner`, `weakRead_table`** | no (`beat_increment`) |
+
+**The column on the right: none.** The walk at a steady schedule adds the same turn every beat (`beat_increment`: the walk
+over `n + 1` beats is the one beat's turn after the walk over `n`), and every candidate above is a read of that turn, of
+the frame inside it, or of the read's fixed axis. So each candidate is one bit at every beat (`weakRead_every_beat`); the
+difference from one beat to the next is zero, and zero commutes with the copies' turn. What tells a member from its
+mirror here is the read's axis, a direction fixed for all beats, not a change of the read from beat to beat. This is the
+mixing lane's finding met from the neutrino side (`MixingAxis.common_mass_states`, `TurnBreak.beat_bit_is_a_beat`): no
+read on the record, these included, carries a beat-to-beat part that breaks the copies' turn; that part is the one owed
+statement for `V_us` (campaign 135).
 
 ## What is owed
 
@@ -138,8 +147,8 @@ on the record; `link_scaling` proves only that the `1.929^(1/2)` is the horizon'
 
 **CAMPAIGNS.md, campaign 118, a line:**
 
-> WEAK-READ (2026-12-15, `conformance/unify/WEAK_READ_NOTE.md`, `lean/CIRISHolon/NuWeakRead.lean`, 43 theorems, zero
-> errors, six plants refused): the walk's half-turn exchanges every orbit's members, so no read blind to the read's
+> WEAK-READ (2026-12-15, `conformance/unify/WEAK_READ_NOTE.md`, `lean/CIRISHolon/NuWeakRead.lean`, 45 theorems, zero
+> errors, seven plants refused): the walk's half-turn exchanges every orbit's members, so no read blind to the read's
 > direction gives the table (`no_blind_read`); the beat's parity read against moving with the read reduces to the
 > forced bit at every corner and gives exactly `fastAgainst`, `rest`, `thirdWith` (`weakRead_table`); the lightest fixes
 > the sign (NuMember's `s = 1`): the beat is even at the fast rows and odd at the period-3-or-6 rows. Owed: the direction
@@ -154,7 +163,7 @@ on the record; `link_scaling` proves only that the `1.929^(1/2)` is the horizon'
 Copies in the scratch directory, namespace renamed, one statement made false; Lean refuses each: `weakRead_table` with
 `thirdAgainst` for `thirdWith` (unsolved goals); `beat_third` with the cosine `+(1 + 2 sqrt 2)/4` (ring failed);
 `weakRead_corner` with `odd` for `!odd` (unsolved goals); `pair_third` with `fastWith` for `thirdWith` (unsolved goals);
-`against_loses_lightest` with `true` (unsolved goals); `link_scaling` with `* sqrt r` for `/ sqrt r` (rewrite failed).
+`against_loses_lightest` with `true` (unsolved goals); `link_scaling` with `* sqrt r` for `/ sqrt r` (rewrite failed); `beat_increment` with the frame's turn for the beat's (unsolved goals).
 
 ## Prior art and convergent findings
 

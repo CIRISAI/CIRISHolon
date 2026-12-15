@@ -582,4 +582,24 @@ theorem link_scaling (M N r : ℝ) (hr : 0 < r) :
   simp only [lightest]
   rw [Real.sqrt_mul (le_of_lt hr), div_div, mul_comm (Real.sqrt r)]
 
+/-! ## 7. From one beat to the next -/
+
+/-- The walk over `n` beats. -/
+def beats : ℕ → List SubStep
+  | 0 => []
+  | n + 1 => beats n ++ beat
+
+/-- **Each beat adds the same turn.** The walk over `n + 1` beats is the one beat's turn after the walk over `n`:
+    every read of a beat (its cosine, its parity, its odd part along the read's axis, the frame's motion inside it) is the
+    same at every beat, so it changes from one beat to the next by nothing, and nothing in it breaks the copies' turn. -/
+theorem beat_increment (k : Axis → ℝ) (n : ℕ) :
+    walkOf k (beats (n + 1)) = tmul (walkOf k beat) (walkOf k (beats n)) := by
+  simp only [walkOf, beats]; rw [wave_app]
+
+/-- So `weakRead`, read on the turn each beat adds, is one bit at every beat. -/
+theorem weakRead_every_beat (k : Axis → ℝ) (n m : ℕ) (R : Turn → Bool) :
+    (∃ D, walkOf k (beats (n + 1)) = tmul D (walkOf k (beats n)) ∧ R D = R (walkOf k beat)) ∧
+    (∃ D, walkOf k (beats (m + 1)) = tmul D (walkOf k (beats m)) ∧ R D = R (walkOf k beat)) :=
+  ⟨⟨_, beat_increment k n, rfl⟩, ⟨_, beat_increment k m, rfl⟩⟩
+
 end CIRISHolon.NuWeakRead

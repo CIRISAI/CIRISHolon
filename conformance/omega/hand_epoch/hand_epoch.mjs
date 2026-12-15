@@ -33,7 +33,7 @@ console.log(`frame met by X_0 hand, 64.0, against 116.55: off by ${f((tFF - nu /
 console.log("# the frame against the bath (H0)");
 const T = n => MPl / Math.sqrt(2 * h * a * n);
 const nStar = (MPl / Mstar) ** 2 / (2 * h * a);
-console.log(`a = ${f(a, 5)}; frame of M*: ${f(nStar, 5)}; T(116.55) = ${f(T(tFF), 4)} GeV; T(4.280e4) = ${f(T(tJoin), 4)} GeV; T(1e5) = ${f(T(1e5), 4)} GeV`);
+console.log(`a = ${f(a, 5)}; frame of M*: ${f(nStar, 5)}; T(116.55) = ${f(T(tFF), 4)} GeV; T(2.140e4) = ${f(T(tJoin), 4)} GeV; T(1e5) = ${f(T(1e5), 4)} GeV`);
 console.log(`below M*: e^2 in [${f(e2MZ, 4)}, ${f(e2light, 4)}]; eps in [${f(e2MZ * X0, 4)}, ${f(e2light * X0, 4)}]; ` +
   `ratio at 2.140e4 in [${f(e2MZ * X0 / (nu / (2 * tJoin)), 4)}, ${f(e2light * X0 / (nu / (2 * tJoin)), 4)}]`);
 

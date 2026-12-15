@@ -591,3 +591,93 @@
     (then (call $tier_marks)))
 
   (call $marks_end))
+
+;; Emit 52-byte holon-draw 3D marks directly from the live periodic L^3 field.
+;; Maps each active cell (x,y,z) into centered cube coordinates [-0.5, 0.5]^3,
+;; radius from local amplitude * scale, and color from dominant copy channel.
+
+(func (export "fd_scene_marks")
+      (param $cap i32)
+      (param $scale f64)
+      (result i32)
+
+  (local $L i32)
+  (local $L2 i32)
+  (local $V i32)
+  (local $i i32)
+  (local $p i32)
+  (local $c0 f64)
+  (local $c1 f64)
+  (local $c2 f64)
+  (local $rho f64)
+  (local $invL f64)
+  (local $x i32)
+  (local $y i32)
+  (local $z i32)
+  (local $rem i32)
+  (local $rgba i32)
+  (local $r f64)
+
+  (call $marks_begin (local.get $cap))
+
+  (local.set $L (global.get $L))
+  (local.set $L2 (global.get $L2))
+  (local.set $V (global.get $V))
+  (if (i32.eqz (local.get $V))
+    (then (return (call $marks_end))))
+
+  (local.set $invL (f64.div (f64.const 1) (f64.convert_i32_u (local.get $L))))
+  (local.set $p (global.get $SRC))
+  (local.set $i (i32.const 0))
+
+  (block $done
+    (loop $cells
+      (br_if $done (i32.ge_u (local.get $i) (local.get $V)))
+
+      (local.set $c0
+        (f64.add
+          (call $sqnorm (v128.load align=16 (local.get $p)))
+          (call $sqnorm (v128.load offset=48 align=16 (local.get $p)))))
+      (local.set $c1
+        (f64.add
+          (call $sqnorm (v128.load offset=16 align=16 (local.get $p)))
+          (call $sqnorm (v128.load offset=64 align=16 (local.get $p)))))
+      (local.set $c2
+        (f64.add
+          (call $sqnorm (v128.load offset=32 align=16 (local.get $p)))
+          (call $sqnorm (v128.load offset=80 align=16 (local.get $p)))))
+
+      (local.set $rho (f64.add (local.get $c0) (f64.add (local.get $c1) (local.get $c2))))
+
+      (if (f64.gt (local.get $rho) (f64.const 1e-8))
+        (then
+          (local.set $z (i32.div_u (local.get $i) (local.get $L2)))
+          (local.set $rem (i32.rem_u (local.get $i) (local.get $L2)))
+          (local.set $y (i32.div_u (local.get $rem) (local.get $L)))
+          (local.set $x (i32.rem_u (local.get $rem) (local.get $L)))
+
+          (local.set $rgba
+            (if (result i32)
+              (i32.and
+                (f64.ge (local.get $c0) (local.get $c1))
+                (f64.ge (local.get $c0) (local.get $c2)))
+              (then (i32.const 0xFF38BDF8))
+              (else
+                (select (i32.const 0xFFF59E0B) (i32.const 0xFF34D399)
+                  (f64.ge (local.get $c1) (local.get $c2))))))
+
+          (local.set $r (f64.mul (f64.sqrt (local.get $rho)) (local.get $scale)))
+
+          (drop
+            (call $sphere
+              (f64.sub (f64.mul (f64.add (f64.convert_i32_u (local.get $x)) (f64.const 0.5)) (local.get $invL)) (f64.const 0.5))
+              (f64.sub (f64.mul (f64.add (f64.convert_i32_u (local.get $y)) (f64.const 0.5)) (local.get $invL)) (f64.const 0.5))
+              (f64.sub (f64.mul (f64.add (f64.convert_i32_u (local.get $z)) (f64.const 0.5)) (local.get $invL)) (f64.const 0.5))
+              (local.get $r)
+              (local.get $rgba)))))
+
+      (local.set $p (i32.add (local.get $p) (i32.const 96)))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $cells)))
+
+  (call $marks_end))

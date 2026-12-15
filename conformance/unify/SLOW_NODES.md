@@ -46,3 +46,33 @@ From the runs held (HALF-1's common-scale root; `matching_carrier_runs/SCHEMES.t
 
 A start below `25.1559` puts the common-scale partners below the window; between the two, inside it; above `25.7797`,
 above it.
+
+## 3. The run's answer
+
+At the start the closed form gives, `8 pi - 8/pi = 22.5863` (`CarrierResponse.coupling_dr`), `2.570` under the lower
+edge's `25.1559`: below the window. The engine (`matching_scale --schemes`, instrument `430049a6`, through the
+scheduler), made twice: `matching_carrier_runs/SLOW_NODES_READ.txt` and `SLOW_NODES_READ_again.txt`, bytes equal, and
+equal to `SCHEMES.txt`: **no root on `[300, 5000]` GeV at one common scale; no root on SPLIT-1's grid (67 Ok, 30
+Err).**
+
+Lean: `SlowNodes.lean`, 6 theorems, zero errors, no `sorry`, no `axiom`. Plant: `slow_above_meeting` at `λ >= 1/50`
+(where `λ 3.5 / 135 = 0.00052` lies under `0.00123`), namespace renamed, refused (exit status `1`).
+
+## 4. Proposed owed clause (for the gauge-couplings row)
+
+The carry of `1 / alpha_U = 8 pi` to the meeting scale is derived; the beat's 35 slow nodes are lifted by the read
+above the meeting scale and drop out of its conversion (`SlowNodes.lean`). Owed: the act's chance at one loop in the
+light theory at `M*`, against the engine's DR-bar coupling; at the static electric response it is `8 pi - 8/pi`, where
+`alpha_em` sets no partner scale (136).
+
+## Prior art and convergent findings
+
+`PRIOR_ART.md` read: C70; the lattice-matching and static-potential credits in `CARRIER_RESPONSE.md`; NODES-READ-1
+records `G` as Wilson's term. Searched (generic terms, `CARRIER_RESPONSE.md`): matching a lattice bare coupling to
+MS-bar as a sum of fermion and gluon finite parts. Opened: Adams, arXiv:hep-lat/0602023, Phys. Rev. D 78, 014512
+(2008), the fermions' share of the one-loop constant between a lattice coupling and MS-bar from one integral over the
+zone. Relation: **close relative**. The doublers of a lattice fermion lifted to the cutoff by a Wilson-type term and
+entering the lattice-to-MS-bar constant as part of the lattice side is the standard lattice result (the same
+decomposition); here the lifted nodes' constants are fixed by the whole and cancel against the act's coupling at
+`M*`. Decoupling of heavy species from the light theory's coupling: the standard one-loop matching across thresholds
+(not opened here; no credit taken).

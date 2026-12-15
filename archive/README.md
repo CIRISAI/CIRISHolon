@@ -347,3 +347,10 @@ result as written on the day.
 | `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "Derived", "In part", "Worked by hand" and "Owed" |
 | `PRIOR_ART.md` | the prior art before C95 | `PRIOR_ART.md`: C95 to C97, the step's face as the horizon's area quantum at `k = 16` beside `k = 2` and `k = 3`; C98, the gauge group in Lean |
 | `GANTT3.md` | where the programme stood on 2026-12-14 | `GANTT3.md`, rewritten whole |
+
+## 2026-12-15b
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `PRIOR_ART.md` | the prior art before C99 | `PRIOR_ART.md`: C99 to C109, the cube walk, the second light scale, the mixing, the supercharge, the matching, the finite boundary's scale and the weak read |
+| `GANTT3.md` | where the programme stood after the third landing | `GANTT3.md`, rewritten whole |

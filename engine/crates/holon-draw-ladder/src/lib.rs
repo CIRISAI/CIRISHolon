@@ -213,6 +213,26 @@ pub trait Scene {
     }
 }
 
+/// Dispatch the two encounter-only picked handles.
+///
+/// Returns `true` when the handle has been consumed.
+pub fn encounter_story_action(scene: &mut dyn Scene, handle: u32) -> bool {
+    if !scene.story().contains(&crate::scenes::frame::encounter::SCENE) {
+        return false;
+    }
+    match handle {
+        story::ENCOUNTER_PAIR => {
+            scene.set_control(crate::scenes::frame::TOGGLE_PAIR);
+            true
+        }
+        story::ENCOUNTER_RING => {
+            scene.set_control(crate::scenes::frame::TOGGLE_RING);
+            true
+        }
+        _ => false,
+    }
+}
+
 /// On rails no number is written on the picture (Eric, 2026-12-14): the numbers are behind the
 /// page's "i". A label with a digit keeps its words before a colon, if they have none; else it is
 /// not drawn.

@@ -479,13 +479,21 @@ pub extern "C" fn hl_story_fine_open() -> u32 {
 /// of scene 11 answers the zoom to fly to (one cell), for the host to ease to.
 #[no_mangle]
 pub extern "C" fn hl_story_act(tag: u32) -> f64 {
-    with(f64::NAN, |s| match tag {
-        story::FINE => {
-            s.fine = !s.fine;
-            f64::NAN
+    with(f64::NAN, |s| {
+        let z = s.last.0;
+        if let Some(i) = s.ladder.dominant(z) {
+            if crate::encounter_story_action(s.ladder.scenes[i].as_mut(), tag) {
+                return f64::NAN;
+            }
         }
-        story::BUTTON => story::scene(1).home.0,
-        _ => f64::NAN,
+        match tag {
+            story::FINE => {
+                s.fine = !s.fine;
+                f64::NAN
+            }
+            story::BUTTON => story::scene(19).home.0,
+            _ => f64::NAN,
+        }
     })
 }
 

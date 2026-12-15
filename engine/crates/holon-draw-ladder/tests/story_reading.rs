@@ -58,6 +58,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("ripple", "scene 13: 'These clouds seed the ripples we see in the sky' (what the scene is about)"),
     ("electron", "scene 17: 'Read once a beat, light and electron slow differently' (HAND-6's read)"),
     ("fade", "FRAME.md scene 3: 'What lies across it fades a little'"),
+    ("pattern", "scene 19: 'Now bring two patterns together' (the two meeting walks)"),
 ];
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.

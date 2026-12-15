@@ -28,9 +28,9 @@ pub const MASS_HI: f64 = -21.25;
 /// band.
 pub const COPIES_LO: f64 = -36.9;
 pub const COPIES_HI: f64 = -36.2;
-/// Scene 15's span, up to why there is something and not nothing.
-pub const SHARED_LO: f64 = COPIES_HI; // -20.2
-pub const SHARED_HI: f64 = -35.45;
+/// Scene 15's span, up to the local relational encounter (scene 19).
+pub const SHARED_LO: f64 = COPIES_HI;
+pub const SHARED_HI: f64 = super::SHARED_TOP;
 /// `log10` of each scene's unit in metres: one unit is one cell of the walk.
 pub const MASS_UNIT: i32 = -20;
 pub const COPIES_UNIT: i32 = -35;

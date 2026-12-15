@@ -119,7 +119,7 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
     // something not nothing (5), the three-phase beat (6), atoms and molecules (9), the tiers between
     // (10), the record (11), the smallest and the biggest (12), and last the first frame (13) and its
     // shake (16)
-    assert_eq!(seen, [1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 9, 10, 11, 12, 13, 16]);
+    assert_eq!(seen, [1, 3, 18, 4, 17, 14, 15, 19, 2, 5, 6, 9, 10, 11, 12, 13, 16]);
     // and the zoom's order is the order told, but for exactly one step: the jump back down to the
     // cell after scene 12, to the first frame (ruled 2026-12-14)
     let homes: Vec<f64> = (0..l.story_len()).map(|i| l.story_home(i).1).collect();

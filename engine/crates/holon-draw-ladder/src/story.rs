@@ -29,6 +29,10 @@ pub const FINE: u32 = STORY + 1;
 pub const SLIDER: u32 = STORY + 2;
 /// The control, when it is a button.
 pub const BUTTON: u32 = STORY + 3;
+/// Encounter-only toggle: alternate reflected interior strata.
+pub const ENCOUNTER_PAIR: u32 = STORY + 4;
+/// Encounter-only toggle: show or hide the old imposed reader.
+pub const ENCOUNTER_RING: u32 = STORY + 5;
 
 /// What the page says on the fine-print tap, and after it was tapped.
 pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
@@ -160,7 +164,7 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// numbered last and told second, between one cell and the counted gap ([`TOLD`]). Scenes 14 and 15
 /// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]). Scene 17,
 /// why light keeps one speed, is told between scene 4 and scene 14.
-pub static SCENES: [StoryScene; 18] = [
+pub static SCENES: [StoryScene; 19] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -194,13 +198,13 @@ pub static SCENES: [StoryScene; 18] = [
     },
     StoryScene {
         n: 3,
-        name: "a check, once every frame",
+        name: "one side of a meeting",
         built: true,
         sentences: &[
-            "Once every frame, the world checks each thing.",
-            "Each check turns part of it around.",
+            "When two things meet, each checks the other.",
+            "Each meeting turns part of it around.",
             "The part that turns shows in white.",
-            "A check like this is called a read.",
+            "Seen from one side alone, a meeting is called a read.",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Kraus, Stinespring and Zurek",
@@ -254,10 +258,10 @@ pub static SCENES: [StoryScene; 18] = [
         built: true,
         sentences: &[
             "Three frames make one beat.",
-            "A thing's electric charge is where in the beat it is read.",
+            "A thing's electric charge is where in the beat it meets.",
             "That is why charge comes in thirds.",
             "No single thing holds a third.",
-            "Three read together hold it exactly.",
+            "Three together hold it exactly.",
             "The engine ran nature's three forces back, and they meet.",
             "Nature uses the smallest pattern that keeps the count steady.",
         ],
@@ -274,7 +278,7 @@ pub static SCENES: [StoryScene; 18] = [
         name: "why forces exist",
         built: false,
         sentences: &[
-            "Between reads, a thing has a hidden clock that nobody sees.",
+            "Between meetings, a closed thing has a hidden clock that nobody sees.",
             "Each cell can set that clock its own way.",
             "For neighbouring cells to agree, something must carry the setting between them.",
             "That something is called a handover.",
@@ -465,7 +469,7 @@ pub static SCENES: [StoryScene; 18] = [
             "Turn up the read, and they fill in.",
             "Some pits go dark for a moment on the way.",
             "At the full read, only light's fast way stays dark.",
-            "Read once a beat, light and electron slow differently; the run owed reads every frame.",
+            "Checked from outside, light and electron slow differently; closed meetings share one cone.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -483,7 +487,7 @@ pub static SCENES: [StoryScene; 18] = [
         name: "a read looks along one line",
         built: true,
         sentences: &[
-            "Each frame, things travel and are then read.",
+            "Each frame, things travel and meet.",
             "A read looks along one line.",
             "What lies along that line is kept whole.",
             "What lies across it fades a little.",
@@ -501,14 +505,72 @@ pub static SCENES: [StoryScene; 18] = [
         ],
         home: (crate::scenes::frame::mesh::LINE_HOME, crate::scenes::frame::mesh::POSE.0, crate::scenes::frame::mesh::POSE.1),
     },
+    StoryScene {
+        n: 19,
+        name: "when two patterns meet",
+        built: true,
+        sentences: &[
+            "Each pattern has its own beat.",
+            "Now bring two patterns together.",
+            "They meet twice inside each frame.",
+            "Each meeting adds a small turn.",
+            "All six turns together leave one whole mark.",
+            "What one pattern does next can depend on the other.",
+            "Keep both patterns and what they share.",
+            "That gives us a new whole.",
+        ],
+        chips: &[Chip::Drawing, Chip::OurClaim],
+        credit: "",
+        control: Some("Which part of the meeting"),
+        fine: &[
+            "PROVED. A frame has five hops. Three frames make one beat. \
+             The forward component ends at (6,6,6) in half-cells. \
+             CubeWalk.frame_in_cell; CubeWalk.beat_three_cells.",
+            "DERIVED. The cell edge is 4 sqrt(ln 2) / 3 Planck lengths. \
+             A beat spans 3.330 Planck lengths on each axis and \
+             5.77 along the body diagonal. ClosedGroup.lean.",
+            "PROVED. PAIR_A samples edge middles at hops \
+             1,4,6,9,11,14. PAIR_B samples face middles at hops \
+             2,3,7,8,12,13. Both schedules consist of reflected pairs. \
+             RelationalEndToEnd.six_pulse_geometry; pair_reflection; \
+             interior_strata; interior_exhaustive.",
+            "PROVED. On one kept reader, six turns of pi/24 make pi/4. \
+             The two records then have zero overlap. \
+             RelationalEndToEnd.kept_six_twelfths; ReadStack.kept_stack.",
+            "PROVED. If PQ = 0 and PTQ != 0, two states with the same \
+             retained view have different retained successors. \
+             The cyclic correlation hull is the smallest invariant \
+             extension. In finite dimension an injective step is \
+             reversible on that hull. \
+             RelationalEndToEnd.relational_closure_witness; \
+             cyclic_invariant; cyclic_minimal; cyclic_reversible.",
+            "PROVED. For M_yx = X_y^H U X_x, a change of local bases \
+             sends M_yx to g_y^H M_yx g_x. A supplied unitary polar \
+             factor transforms by the same rule. \
+             RelationalEndToEnd.link_transform; polar_link_covariant.",
+            "MEASURED IN THE ENGINE. ASTRA-SCREEN-1 reports a near-gap \
+             lift from 3.60e-5 to 5.08e-3 at (pi,pi,pi), with zero \
+             additional zeros on the 48 cubed grid.",
+            "STAKED. RELATIONAL_RETURN_ALGEBRA_01 tests accessibility, \
+             transfer between distinct copies, the scalar commutant, \
+             noncommuting reductions and nonzero CP determinant. \
+             The physical return matrices and effective cone remain \
+             separate obligations.",
+            "ILLUSTRATION. The closed braid shows the repeating order \
+             of the beat, not a return to the starting spatial site. \
+             CubeWalk.home_cancels gives zero home amplitude. \
+             The external ring is a comparison only.",
+        ],
+        home: (crate::scenes::frame::ENCOUNTER_HOME, -FLAT, 0.66),
+    },
 ];
 
 /// The order the story tells its scenes in: the opening on the mesh and the land, in the cell's own
 /// band (space and time 1, a check once every frame 3, a read along one line 18, what mass is 4, why light keeps one speed 17, three
-/// copies 14, one read shared 15); the counted gap (2); the rest by number; and last the first frame
+/// copies 14, one read shared 15, when two patterns meet 19); the counted gap (2); the rest by number; and last the first frame
 /// (13) and its shake (16), the story's one jump back down the zoom, to the cell, under "the
 /// smallest and the biggest are tied together". Every other step is the order of the zoom.
-pub const TOLD: [u8; 18] = [1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
+pub const TOLD: [u8; 19] = [19, 1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {
@@ -519,7 +581,12 @@ pub fn told_rank(n: u8) -> usize {
 /// of a second a word (about 240 words a minute), and never under six.
 pub fn reading_hold(n: u8) -> f64 {
     let words: usize = scene(n).sentences.iter().map(|s| s.split_whitespace().count()).sum();
-    (3.0 + 0.25 * words as f64).max(6.0)
+    let reading = (3.0 + 0.25 * words as f64).max(6.0);
+    if n == crate::scenes::frame::encounter::SCENE {
+        reading.max(crate::scenes::frame::ENCOUNTER_RUN_S)
+    } else {
+        reading
+    }
 }
 
 /// Which sentence of scene `n` is on the card `t` seconds into a hold of `hold` seconds: each is
@@ -851,6 +918,32 @@ pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) ->
             }
             geo.slider = Some([x0, x1, ty]);
         }
+    }
+
+    // Scene 19 retains the normal phase slider and adds
+    // two independent, picked button controls.
+    if v.story.is_some_and(|s| s.n == crate::scenes::frame::encounter::SCENE) {
+        let buttons = [
+            ("Switch edges or faces", ENCOUNTER_PAIR),
+            ("Show or hide old ring", ENCOUNTER_RING),
+        ];
+        let button_h = ui.line(4) + ui.px(10.0);
+        let gap = ui.px(5.0);
+        let first_w = ui.measure(buttons[0].0, 4) + ui.px(18.0);
+        let second_w = ui.measure(buttons[1].0, 4) + ui.px(18.0);
+        let stacked = first_w + second_w + gap > inner;
+        let mut bx = x + pad;
+        for (i, (label, tag)) in buttons.into_iter().enumerate() {
+            if stacked && i > 0 {
+                bx = x + pad;
+                cy += button_h + gap;
+            }
+            let bw = (ui.measure(label, 4) + ui.px(18.0)).min(inner);
+            ui.quad(bx, cy, bw, button_h, ui.px(6.0), [44, 72, 64, 255], tag);
+            ui.run(label, 4, PAPER, bx + ui.px(9.0), cy + ui.px(5.0));
+            bx += bw + gap;
+        }
+        cy += button_h + ui.px(8.0);
     }
 
     // 4. the fine print

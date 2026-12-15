@@ -7,6 +7,7 @@
 mod baryo;
 mod beat;
 pub mod copies3;
+pub mod encounter;
 pub mod first;
 mod grid;
 pub mod kscene;
@@ -20,6 +21,7 @@ pub mod meet;
 pub use baryo::{Baryo, BARYO_HI, BARYO_LO, BARYO_UNIT};
 pub use beat::{Beat, BEAT_HI, BEAT_LO, BEAT_UNIT};
 pub use copies3::Copies3;
+pub use encounter::{Encounter, ENCOUNTER_HI, ENCOUNTER_HOME, ENCOUNTER_LO, ENCOUNTER_RUN_S, ENCOUNTER_UNIT, TOGGLE_PAIR, TOGGLE_RING};
 pub use first::{First, FIRST_HI, FIRST_LO, FIRST_UNIT};
 pub use grid::{
     braid_place, braid_substeps, cell_units, decade_levels, ring_levels, scene1_marks, scene2_from, scene2_marks, Densities, Gap, Grid, Place, Scene1Params, Scene2Params, Sections, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RATE_HI, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG,
@@ -29,8 +31,12 @@ pub use meet::{Meet, C2, MEET_HI, MEET_LO, MEET_UNIT, PARTNER, THING};
 
 use crate::Scene;
 
+/// Where one read, shared (scene 15) ends and the local relational encounter (scene 19) begins.
+pub const SHARED_TOP: f64 = -35.65;
 /// The top of scene 1's span, where the first frame's rung (scene 13) begins, in `z`.
 pub const GRID_TOP: f64 = -35.45;
+/// Where the local relational encounter (scene 19) ends and the first frame (scene 13) begins.
+pub const ENCOUNTER_TOP: f64 = GRID_TOP;
 /// Where the first frame's rung ends and the first frame's shake (scene 16) begins.
 pub const FIRST_TOP: f64 = -33.9;
 /// Where the first frame's shake ends and the counted gap (scene 2) begins: 0.4 decades taken
@@ -49,9 +55,9 @@ pub const SHARED_HOME: f64 = -36.15;
 pub const MEET_HOME: f64 = -21.9;
 pub const MASS_HOME: f64 = -21.45;
 
-/// The story's rungs: the mesh (scenes 1, 3, 4), the land (17), three copies (14), one read shared
-/// (15), the first frame (13) and its shake (16), the counted gap (2), something not nothing (5),
-/// and the three-phase beat (6).
+/// The story's rungs: the mesh (scenes 1, 3, 18, 4), the land (17), three copies (14), one read
+/// shared (15), when two patterns meet (19), the first frame (13) and its shake (16), the counted
+/// gap (2), something not nothing (5), and the three-phase beat (6).
 pub fn story() -> Vec<Box<dyn Scene>> {
     let first = First::new();
     let shake = shake::Shake::new();
@@ -60,7 +66,8 @@ pub fn story() -> Vec<Box<dyn Scene>> {
     let onespeed = onespeed::OneSpeed::new();
     let copies = Copies3::new();
     let shared = Walk::shared();
+    let encounter = Encounter::new();
     let baryo = Baryo::new();
     let beat = Beat::new();
-    vec![Box::new(mesh), Box::new(onespeed), Box::new(copies), Box::new(shared), Box::new(first), Box::new(shake), Box::new(gap), Box::new(baryo), Box::new(beat)]
+    vec![Box::new(mesh), Box::new(onespeed), Box::new(copies), Box::new(shared), Box::new(encounter), Box::new(first), Box::new(shake), Box::new(gap), Box::new(baryo), Box::new(beat)]
 }

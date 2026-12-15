@@ -4,8 +4,9 @@ CIRISHolon.EndToEndShort: the chain in seven links (`conformance/unify/END_TO_EN
 One theorem, `short_chain`, states each link from the file that proves it. Its two hypotheses are named:
   * `rows : NuThirdRead.Rows`, NU-DOSE-1 amendment 8's read (link 6, read on the kernel);
   * `ruled : EndToEnd.Ruled`, the principles the research lead ruled (link 7, as the ledger carries them).
-Three small statements are arithmetic proved here, each named on the page: `coefficient` and `price_form` (link 5, on K10's
-corner shares written as fractions) and `rule_at_turns` (link 6). What links 5 and 6 owe is on the page.
+Three small statements are arithmetic proved here, each named on the page: `coefficient` and `price_form` (the match beside
+link 5, on the corners' exact weight `KeptLeak.kept_W_one`) and `rule_at_turns` (link 6). Link 5 itself is the price, a read;
+what links 5 and 6 owe is on the page.
 -/
 import CIRISHolon.EndToEnd
 import CIRISHolon.CubeWalk
@@ -14,13 +15,14 @@ import CIRISHolon.NuThirdRead
 import CIRISHolon.NuWeakRead
 import CIRISHolon.ConeCount
 import CIRISHolon.WalkCPT
+import CIRISHolon.KeptLeak
 
 namespace CIRISHolon.EndToEndShort
 
 open CIRISHolon CIRISHolon.StraightLine
 
-/-- **Link 5, the coefficient.** K10's three moving corner orbits at `-80/9`, `8`, `-8/3` (words) sum to `-32/9`; with the
-    partners, `3/2` of it over `24 pi^2` is `2 / (9 pi^2)`. -/
+/-- **The match beside link 5, the coefficient.** The seven corners' weight on the kept carrier, `-80/9 + 8 - 8/3 = -32/9`
+    (exact, `KeptLeak.kept_sums`, `kept_W_one`); with the partners, `3/2` of it over `24 pi^2` is `2 / (9 pi^2)`. -/
 theorem coefficient :
     (-80 / 9 + 8 - 8 / 3 : ℝ) = -32 / 9 ∧
     (3 / 2 : ℝ) * (32 / 9) = 16 / 3 ∧
@@ -29,15 +31,8 @@ theorem coefficient :
   refine ⟨by norm_num, by norm_num, ?_⟩
   field_simp; ring
 
-/-- **Link 5, the record's table.** `ConeCount`'s shares for the three orbits sum to `-35556` (units `1e-4`), within `1e-4`
-    of `-32/9`. -/
-theorem table_shares :
-    ConeCount.W 3 + ConeCount.W 4 + ConeCount.W 5 = -35556 ∧
-    |(-35556 : ℝ) / 10000 - (-32 / 9)| < 1e-4 := by
-  refine ⟨by decide, ?_⟩
-  rw [abs_lt]; constructor <;> norm_num
-
-/-- **Link 5, the price's form.** The coefficient times `ln 3`, less `1/(24 pi^2)`, is `(16 ln 3 - 3) / (72 pi^2)`. -/
+/-- **The match beside link 5, the price's form.** The coefficient times `ln 3`, less `1/(24 pi^2)`, is
+    `(16 ln 3 - 3) / (72 pi^2)`, campaign 128's form of the electron's price. -/
 theorem price_form :
     2 / (9 * Real.pi ^ 2) * Real.log 3 - 1 / (24 * Real.pi ^ 2) = (16 * Real.log 3 - 3) / (72 * Real.pi ^ 2) := by
   have hp : Real.pi ^ 2 ≠ 0 := by positivity
@@ -79,6 +74,10 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
       ReadWidth.overlap (ReadWidth.record ((3 : ℕ) * (Real.pi / 12)) 1)
         (ReadWidth.record ((3 : ℕ) * (Real.pi / 12)) (-1)) = 0) ∧
     Step3 ∧
+    -- 3b. the kept reader's leak: the quarter turn's own read drops out, and the leak is zero exactly when the turned
+    --     hops lie along the read's axis
+    (∀ (n x : Fin 3 → ℝ), KeptLeak.dot n n = 1 →
+      (KeptLeak.dot x x - KeptLeak.dot n x ^ 2 = 0 ↔ x = fun i => KeptLeak.dot n x * n i)) ∧
     (∀ θ : ℝ, WalkCPT.cpt (WalkCPT.readOp ClosedGroup.colour ClosedGroup.colour_unit θ * WalkCPT.travelOp)⁻¹
       = WalkCPT.travelOp * WalkCPT.readOp ClosedGroup.colour ClosedGroup.colour_unit θ) ∧
     -- 4. the eight corners where a frame turns nothing; the sixteen; their squared charge 16/3; the beat's 36
@@ -86,9 +85,10 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
     Fintype.card {w : Word // Allowed w} = 16 ∧
     Whole.sumOver (fun q _ => q * q) = 16 / 3 ∧
     ∑ i : Fin 10, ConeCount.count i = 36 ∧
-    -- 5. the coefficient and the price's form, arithmetic; the record's table within 1e-4 (owed: one object, 44, 128)
+    -- 5. the price is a read; beside it, the match: the corners' exact weight, the coefficient and the price's form
+    --    (one number on two sets of cones; the closed form owed to PRICE-FORM-2, 128)
+    (-4 * 1 + 4 / (9 * 1) : ℚ) = -32 / 9 ∧
     ((3 / 2 : ℝ) * (32 / 9) = 16 / 3 ∧ (16 / 3 : ℝ) / (24 * Real.pi ^ 2) = 2 / (9 * Real.pi ^ 2)) ∧
-    ConeCount.W 3 + ConeCount.W 4 + ConeCount.W 5 = -35556 ∧
     2 / (9 * Real.pi ^ 2) * Real.log 3 - 1 / (24 * Real.pi ^ 2) = (16 * Real.log 3 - 3) / (72 * Real.pi ^ 2) ∧
     -- 6. the rule at the reader's turns, the gap ratio, the kernel's read (owed: the speed is the tangent, 118)
     (Locks.ruleMass (Real.tan (Real.pi / 4 - Real.pi / 12)) = 12 + 6 * Real.sqrt 3 ∧
@@ -108,9 +108,10 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
   refine ⟨step1_one_cell_per_frame, fun r => (CubeWalk.frame_in_cell r).2.2.2, CubeWalk.beat_three_cells.1,
     step2_three_frames_one_beat,
     fun q₁ q₂ q₃ j => ForcedThree.three_copies Drive.walk_adds Drive.walk_period32 q₁ q₂ q₃ j,
-    ReadWidth.quarter_turn, ReadStack.kept_three_thirds, step3_thirds, WalkCPT.antiparticle_frame_walk,
+    ReadWidth.quarter_turn, ReadStack.kept_three_thirds, step3_thirds, KeptLeak.leak_zero_iff,
+    WalkCPT.antiparticle_frame_walk,
     NuWeakRead.corner_frame, Tower.sixteen, Whole.charge_sq, ConeCount.count_36,
-    ⟨c2, c3⟩, table_shares.1, price_form, ⟨r4, r5, r6⟩, Locks.gapRatio_bounds, NuThirdRead.takes_with rows,
+    KeptLeak.kept_W_one, ⟨c2, c3⟩, price_form, ⟨r4, r5, r6⟩, Locks.gapRatio_bounds, NuThirdRead.takes_with rows,
     ⟨(EndToEnd.force_coupling ruled).2.1, (EndToEnd.light_coupling ruled).1⟩,
     straight_line.2.2.2.2.2.2.2.2.2.2.1, ⟨f0, f1, f2⟩⟩
 

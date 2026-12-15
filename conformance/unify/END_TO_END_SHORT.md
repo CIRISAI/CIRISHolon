@@ -22,21 +22,29 @@ before travelling instead of after gives antimatter.**
 `RipplesWrite.thirds_make_beat`, `Locks.antiparticle_frame`, `WalkCPT.antiparticle_frame_walk`. **proved**
 The turn `pi/12` is a frame's third in the turn measure on a kept reader; the record also carries the weight measure, `1/3`,
 and the read alone does not fix which (`NuShareStrength`; NU-DOSE-1 amendment 7).
+The read's reader as the steelman banks it is one reader kept across the beat and turned at every hop, a third of the
+quarter turn a frame; with the read inside the frame light is the only massless thing, and with one read a frame the seven
+other corners stay massless. Proved: the stacking (`ReadStack.kept_stack`, `kept_three_thirds`) and the leak's algebra, the
+quarter turn's own read dropping out and the leak zero exactly when the turned hops lie along the read's axis, with one read a
+frame the form `(4 + 2 sqrt 3)(1 - n n^t)` (`KeptLeak.leak_drops_P`, `leak_zero_iff`, `end_form`). Read on a host: the zero
+sets, the origin alone on a `48^3` grid at strengths `0.3`, `0.6`, `1` with the read at every hop, and the eight corners
+`{0, pi}^3` with one read a frame (`KEPT_HAND_NOTE.md`, the finding).
 
 **4. A frame has eight still points, the cell's corners, where it turns nothing; they carry the colour bits of the sixteen
 words of one generation, whose squared charge is sixteen thirds of the proton's; the beat has thirty-six.**
 `NuWeakRead.corner_frame`, `Forced.reading_forced_sm`, `Whole.charge_sq`, `ConeCount.count_36`. **proved**
 The thirty-six are counted over the ten orbits of `NODES.md`, whose algebra is outside Lean.
 
-**5. Light's loop over the seven moving corners runs with one coefficient, and the electron's price is that coefficient
-times `ln 3`, less `1/(24 pi^2)`.**
-**owed**
-Proved: the arithmetic. With K10's three corner shares at `-80/9`, `8`, `-8/3` (sum `-32/9`, words), times `3/2` with the
-partners, the coefficient is `(16/3)/(24 pi^2) = 2/(9 pi^2)`, and `(2/(9 pi^2)) ln 3 - 1/(24 pi^2) = (16 ln 3 - 3)/(72 pi^2) =
-0.0205144` (`EndToEndShort.coefficient`, `price_form`). Read: K10's shares are computed, `-8.8890`, `8.0001`, `-2.6667`, sum
-`-3.5556` (`KEPT_HAND_NOTE.md`; `ConeCount.W`), equal to those fractions to the table's four decimals; the electron's price is
-computed at `0.0205139`. Owed: that the two logarithms are one object (the one-speed lane, 44) and the closed form at `1e-6`
-(PRICE-FORM-2, 128).
+**5. An interacting particle on the beat slows by `0.0205139` per unit of coupling, alike on the three directions to seven
+figures.**
+**read**
+Owed: the closed form `(16 ln 3 - 3)/(72 pi^2) = 0.0205144`, decided at `1e-6` by PRICE-FORM-2 (128).
+Recorded as a match, one number on two sets of cones: light's running on the kept carrier with one read a frame has the
+seven corners' exact weight `-80/9 + 8 - 8/3 = -32/9` (`KeptLeak.kept_sums`, `kept_W_one`), with the partners' `3/2` the
+coefficient `(16/3)/(24 pi^2) = 2/(9 pi^2)`, and that coefficient times `ln 3`, less `1/(24 pi^2)`, is the closed form
+(`EndToEndShort.coefficient`, `price_form`, arithmetic). The electron's `ln 3` comes from the six axis points where its
+photon is soft; the corners never enter its loop; the `16/3` is the partners' `3/2` on the corners' weight, not the
+sixteen's charge (`KEPT_HAND_NOTE.md`, section 7).
 
 **6. The neutrino rule `4/(1 - v)^2`, with `v` the tangent of the quarter turn less the reader's turn, gives `12 + 6 sqrt 3`,
 `4` and `1` after one frame, one beat and two beats, gap ratio `33.361`, and the walk takes the third pattern with the read
@@ -45,8 +53,11 @@ at a frame's third.**
 Proved: `tan (pi/4 - pi/12) = 1/sqrt 3`, `tan (pi/4 - pi/4) = 0`, `tan (pi/4 - pi/2) = -1`, and the rule there
 (`EndToEndShort.rule_at_turns`; `Locks.rule_third`, `rule_second`, `rule_lightest`, `Locks.gapRatio_bounds`). Read: NU-DOSE-1
 amendment 8, WITH at both measures of a third, `Delta_3 = -1.5537e-6` and `-5.5790e-6` against bars near `1e-13`
-(`NuThirdRead.takes_with`, `third_read_table`). Owed: that a pattern's speed along the read is the tangent of the turn left
-over (the weak-read lane, 118).
+(`NuThirdRead.takes_with`, `third_read_table`). Read: on three stacked frames with one reader kept across the beat the walk
+takes more from the member that moves with the read there, `1.594597e-4` a beat against a bar of `7.9e-13`, read twice
+(KEPT-READ-1); the staked branch was named by the label and its forecast was not met; the kept reader turns the side and the
+stacked frames alone keep it (`KEPT_READ1_RESULTS.md`). Owed: that a pattern's speed along the read is the tangent of the
+turn left over (the weak-read lane, 118).
 
 **7. From there the ledger's chain carries on: the unified coupling `8 pi` as the share of one act, the horizon, dark energy
 as a count of frames, and the first frame's fill.**
@@ -54,11 +65,13 @@ as a count of frames, and the first frame's fill.**
 
 ## Owed
 
-- Which way light's price runs and where it stops: on the kept carrier it falls without bound as the probe's momentum
-  falls, at every strength, `-(3/2)(3.5556 / 24 pi^2) ln(1/q)` with the partners (`kept_hand/FORMS.md` K10.4); 44.
-- The mixing from a reader that itself walks: on a kept reader the read is the same operator every beat and the mixing stays
-  the identity (`KeptMixing.kept_no_difference`); 135.
-- The rule on the beat: the carried rows give gap ratios `2.26` to `8.70` (`kept_read1/BEAT_ROWS.md`); KEPT-READ-1, 118.
+- One top speed: on the read once a frame light's speed rises toward long scale, `W(1) = -32/9`, and one speed is not a
+  fixed point (`KeptLeak.kept_W_one`, `kept_fixed`, `kept_repels`); owed is the sign of the two prices' difference at full
+  strength on the banked carrier (HAND-9, 44).
+- The mixing: the identity on a kept reader and on a reader that walks (`KeptMixing.kept_no_difference`,
+  `ReaderWalks.difference_commutes_turn`); owed is the six-spin form's next order in the turn (135).
+- The neutrino rule's rows on the beat, where the carried speeds give gap ratios `2.26` to `8.70`
+  (`kept_read1/BEAT_ROWS.md`), and the take with the reader turned at every hop (118).
 - The act's chance at one loop: at the derived matching constant `-8/pi` (`1/alpha_U = 22.586`) the run finds no partner
   scale, the residual `-6.34` to `-9.22` (SPLIT-SPECTRUM-2, line E-D); 136.
 - One tan beta for the join and the top, and the excess's sign and size on the three-flavour walk; 136, 121.

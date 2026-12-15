@@ -118,7 +118,7 @@ const e = (x, p = 6) => x.toExponential(p);
 // splitmix64, seed 0x118, fixed before any run
 let SM = 0x118n;
 function draw() { SM = (SM + 0x9e3779b97f4a7c15n) & 0xffffffffffffffffn; let z = SM; z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & 0xffffffffffffffffn; z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & 0xffffffffffffffffn; return z ^ (z >> 31n); }
-const drawK = (l) => [0, 1, 2].map(() => (TWO_PI * Number(draw() % BigInt(2 * l))) / l);
+const drawK = (l) => [0, 1, 2].map(() => (TWO_PI * Number(draw() % BigInt(l))) / l); // amendment 1: the box classes
 
 // the code section's function bodies, for G-FORK's byte check
 function bodies(path) {

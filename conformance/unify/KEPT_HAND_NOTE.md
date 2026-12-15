@@ -175,6 +175,31 @@ weights `W_Q(c) = -(28/9) c - (4/81)/c`, `W_Q(1) = -256/81`, negative at every s
 again the faster at long scale, and no fixed point. (K11 printed `17/9` and `149/81` for these: slips, corrected by the
 host and in Lean.) Which charge light's link gives a corner's mode is the one statement the record does not hold.
 
+## 7. One coefficient on both sides? (forms K12, 10b9e2bf; host `kept_hand/kept_axis.mjs`, `KEPT_AXIS.txt`)
+
+**The number is one; the object is not, on the record.** With the partners light's running on the kept carrier is
+`(3/2)(32/9)/(24 pi^2) ln(1/q) = 2/(9 pi^2) ln(1/q) = 0.022515819 ln(1/q)`, and campaign 128's form of the electron's
+price is `(2/(9 pi^2)) ln 3 - 1/(24 pi^2) = 0.020514439`: the same `32/9`, in units the partners' `3/2` makes equal.
+- **Different cones.** Light's `32/9` is the seven corners `{0, pi}^3`, exactly (`kept_sums`). The electron's `ln 3`
+  comes from the six axis points of Route R, where the photon is soft and the word's matrix is `+1`
+  (`LORENTZ3C_ROUTE_R.md`); band `F` holds no corner.
+- **The 3.** The photon is read from the beat at half its momentum, the word at its own. At `l = (2 pi/3) e_a` the
+  word's cone is the beat's node `(2 pi/3) e_a`, speeds `1` along and `1/2` across, and the photon's is the beat's node
+  `(pi/3) e_a`, `1` along and `1/6` across: the word's cone is three times as wide across (host, to `1e-9`). The `3` is
+  that ratio: not band `F`'s end and not the three-cell step.
+- **Different status.** Light's `32/9` is exact. The electron's is the whole band integral over `ln 3` (`A =
+  -2 PV_F / (pi ln 3)`), measured `3.5554758` at level 6; the axis points' own coefficient of `ln 3` is irrational,
+  `(4 sqrt 3 - 9) 9/8` per point in `G_A`. Campaign 128's form stays a match, decided by PRICE-FORM-2 at `1e-6`.
+- **Not the sixteen's charge.** Light's `32/9` comes with one unit of charge on every corner; with the forced charges
+  the corners give `-256/81` (`kept_WQ`). The `16/3 = (3/2)(32/9)` here is the partners' `3/2` times the corners'
+  geometry.
+
+**`d` against the probe's scale.** On the kept carrier with the partners `d(q, lambda) = d_fin(lambda) -
+(2/(9 pi^2)) ln(1/q)`. The logarithm's coefficient does not depend on the strength (the corners are massless at every
+strength and their cones are the beat's), so `d` is zero at `q*(lambda) = exp(-(9 pi^2/2) d_fin(lambda))`, one scale at
+every strength exactly when `d_fin` does not depend on it: a read of light's and the electron's finite parts on the
+kept carrier at two strengths decides it.
+
 ## Proposed text (not entered)
 
 **One top speed** (frame column), a clause after the partners': "with one reader kept across the beat, read once a

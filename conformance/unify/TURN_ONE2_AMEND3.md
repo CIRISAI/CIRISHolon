@@ -1,6 +1,6 @@
 # TURN-ONE-2, amendment 3: the form's levels as converged eigenpairs; G-VEC and G-CONV gate their own carrier
 
-**DRAFT 2026-12-15, revised after one adversarial review (`turn_one2_amend3_prefreeze/REVIEW.md`, ten findings, every one
+**FROZEN 2026-12-15 on the lead's ruling of the same day. Revised after one adversarial review (`turn_one2_amend3_prefreeze/REVIEW.md`, ten findings, every one
 answered in `REVIEW_RESPONSE.md` there and applied in this one pass); the draft as reviewed is `d663775c`.** Written on the
 lead's ruling of 2026-12-15 after G-VEC went red. The host change it reads is `c1bf1178`, committed alone
 before this amendment.

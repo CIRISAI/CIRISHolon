@@ -15,13 +15,13 @@ const E_M: f64 = 2.53e-4;
 const F_HALF: f64 = 0.5; // JOIN-RATE-1 line H, H-HALF
 const F_COUP: f64 = 1.53446; // JOIN-RATE-1 line C
 
-/// tan beta at m_S where the unified coupling y_u equals `y`, on [35, 60], 45 halvings (third_top.rs's root, y in place of y_H)
+/// tan beta at m_S where the unified coupling y_u equals `y`, on [40, 57], third_top.rs's bracket and G-MONO-T's range, 45 halvings (third_top.rs's root, y in place of y_H)
 fn root_y(ms: f64, y: f64) -> Result<(f64, Pred), String> {
     let f = |tb: f64| -> Result<f64, String> { predict(&Point::new(ms, tb)).map(|p| p.y_u - y).map_err(|e| format!("Err at tan beta {tb}: {e:?}")) };
-    let (mut lo, mut hi) = (35.0f64, 60.0f64);
+    let (mut lo, mut hi) = (40.0f64, 57.0f64);
     let (flo, fhi) = (f(lo)?, f(hi)?);
     if !(flo < 0.0 && fhi > 0.0) {
-        return Err(format!("no bracket for y = {y}: {flo:e} at 35, {fhi:e} at 60"));
+        return Err(format!("no bracket for y = {y}: {flo:e} at 40, {fhi:e} at 57"));
     }
     for _ in 0..45 {
         let mid = 0.5 * (lo + hi);
@@ -39,7 +39,7 @@ fn root_y(ms: f64, y: f64) -> Result<(f64, Pred), String> {
 fn root_mt(mt: f64) -> (f64, Pred) {
     let ms = 1000.0;
     let f = |tb: f64| predict(&Point::new(ms, tb)).unwrap().m_t_pole - mt;
-    let (mut lo, mut hi) = (35.0f64, 60.0f64);
+    let (mut lo, mut hi) = (40.0f64, 57.0f64);
     for _ in 0..50 {
         let mid = 0.5 * (lo + hi);
         if f(mid) < 0.0 { lo = mid } else { hi = mid }

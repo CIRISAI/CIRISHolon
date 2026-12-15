@@ -1,0 +1,16 @@
+# the hand eps = e^2 X (a slowing per unit of e^2; LORENTZ3C_ROUTE_R.md, SURVEY_LAST_COUPLING.md)
+X_0 (lambda=1): eps = 0.00400686; gap nu/eps = 128.005 frames; meets nu/(2t) at t = nu/(2 eps) = 64.0027; ratio to nu/(2 t) at 4.280e4: 668.72; at 116.55: 1.8210
+X* (lambda*): eps = 0.00406556; gap nu/eps = 126.157 frames; meets nu/(2t) at t = nu/(2 eps) = 63.0786; ratio to nu/(2 t) at 4.280e4: 678.52; at 116.55: 1.8477
+X_F (lambda=0): eps = 0.00384636; gap nu/eps = 133.347 frames; meets nu/(2t) at t = nu/(2 eps) = 66.6735; ratio to nu/(2 t) at 4.280e4: 641.93; at 116.55: 1.7481
+force's coupling 1/2: eps = X_0/2 = 0.0106850, gap 48.002 (PLACE-MOVE-1 read 48)
+# the bound nu/(2t)
+at 4.280e4: 0.0000059918 (window 0.0000059695 .. 0.0000060115)
+at 116.55 +- 0.41: 0.0022003 (0.0021926 .. 0.0022081)
+frame met by X_0 hand, 64.0, against 116.55: off by 128.2 of the error
+# the frame against the bath (H0)
+a = 1.1101; frame of M*: 14610; T(116.55) = 1.515e+17 GeV; T(4.280e4) = 7.904e+15 GeV; T(1e5) = 5.171e+15 GeV
+below M*: e^2 in [0.09821, 0.1875]; eps in [0.002099, 0.004007]; ratio at 4.280e4 in [350.3, 668.7]
+# the move at the beat, unread Fejer form (PLACE_MOVE1_STAKE.md section 2): w0 = sin^2(3Dt)/(9 sin^2(Dt)), D = 2 pi eps
+eps = 0.010685: n* = 1/(2 eps) = 46.795 frames; at the beat t_m = 16, n = 48, c = 0.000939, n eps = 0.5129
+eps = 0.021370: n* = 1/(2 eps) = 23.397 frames; at the beat t_m = 8, n = 24, c = 0.000939, n eps = 0.5129
+eps = 0.0040069: n* = 1/(2 eps) = 124.79 frames; at the beat t_m = 42, n = 126, c = 0.000137, n eps = 0.5049

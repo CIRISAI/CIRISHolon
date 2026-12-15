@@ -82,3 +82,14 @@ error of about `0.5`. Its read against `[1.1663, 2.0290]` is decisive only when 
 one side of an edge. No provable bracket exists to stake in place of either.
 
 misfits: M-OWED
+
+## Ruled 2026-12-14
+
+The research lead's decision, through the lead: route 2 now, as JOIN-RATE-2 (`JOIN_RATE2_STAKE.md`); route 1 recorded
+as the campaign owed. Proposed `CAMPAIGNS.md` line for route 1:
+
+> **JOIN-LATTICE-1 (campaign 136, owed).** The tau's flavour relaxation rate at the join from its Kubo correlator: the
+> soft part on a lattice of the three-dimensional theory reduced from the MSSM with SO(10)'s heavy states at
+> `T* = 1.351e16` GeV, the hard part by perturbation theory to next order. Reads the product `F_y F_susy F_U` with the
+> calculation's own error against `1.588` and `[1.1663, 2.0290]`. Needs: the reduced theory derived; a lattice code on
+> the processor; its light-cone correlator (`JOIN_RATE2_CALCULATION.md`, route 1).

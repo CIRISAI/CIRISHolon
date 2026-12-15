@@ -6,7 +6,8 @@ import Mathlib
 `GaugeCarryPaid.carry_paid` (branch `unify/gauge-carry-paid`): from the cell down to the meeting scale
 `M* = 1.3529e16` GeV the sixteen are one multiplet and the unified coupling does not run, `b = 0`.
 Holonomics at every scale (ruled 2026-12-13, `FORCE_WHOLE.md`) holds every coupling of the multiplet
-at its whole on that interval, so the Yukawa does not run either: each leg's one-loop anomalous
+at its whole on that interval (read onto the family's coupling and the partners' soft terms by the research lead's
+ruling of 2026-12-14, verbatim: "Dont hold, rule and proceed, split spectrum is owed"), so the Yukawa does not run either: each leg's one-loop anomalous
 dimension is zero, `S_p / 2 = 2 g^2 C_p`, with `S_p` the Yukawa sum on leg `p` and `C_p` its Casimir.
 
 This file is the one-loop algebra of the soft terms on one trilinear vertex with three legs (the

@@ -2,7 +2,7 @@
 
 Written 2026-12-14 on `lean/end-to-end`, recounted on `lean/end-to-end-2` with the seven files landed that day chained in
 (`GaugeCarryPaid`, `NuMember`, `FirstFillRate`, `RipplesEpoch`, `HandEpoch`, `LightFamilies`, `PartnerScale`):
-`lean/CIRISHolon/EndToEnd.lean`, 124 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
+`lean/CIRISHolon/EndToEnd.lean`, 125 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
 and `end_to_end` depend on `propext`, `Classical.choice` and `Quot.sound` only. Plants, each a copy with the namespace
 renamed: `end_to_end_forced` with `9.75 < walkDeficit` turned to `9.76 <`, `end_to_end_ruled` with `fillDeficit 1 = 2/3`
 turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M`, `end_to_end` with `weakRead thirdAgainst = false` turned to `true`, `diff_hand_numbers` with the gap's `40.1` turned to `40.3`, `end_to_end` with the difference hand's `197` turned to `199`, `end_to_end_forced` with the wall's `s = 2` turned to `s = 1` and with the partner's `K_b ≠ 0` turned to `K_b = 0`, `end_to_end_ruled` with the record's hand `3/16 d(1)` turned to `1/16 d(1)`, `end_to_end` with the proton operator's `1.017e-13` turned to `1.019e-13` and with the strength window `3.74e-4` turned to `1.9e-4`, and `end_to_end_forced` with the antiparticle axis `n_y = 0` turned to `n_x = 0` each fail the checker, exit 1 (thirteen plants, re-made on 2026-12-15 after the hardening).
@@ -35,18 +35,19 @@ witness: link_hand
 witness: antiparticle_walk
 witness: proton_suppression
 witness: window_every_share
+witness: link_walk_cpt
 
 misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof's word and no charged pair is read; "one-loop" names `ForceWholeCarry`'s running and no loop observable is staked; this ledger stakes no gate, no carrier and no read)
 
 ## The count
 
-The theorems the chain uses carry **99** named hypotheses. **35** are discharged by the chain, each from an earlier
+The theorems the chain uses carry **101** named hypotheses. **35** are discharged by the chain, each from an earlier
 link or a definition. **20** are carried: **10** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at
 every scale at and above the breaking, `force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for
 five hypotheses; its extension to a state's occupation, `fill_is_record`, ruled 2026-12-14; the soft terms held,
 `soft_hold`, ruled 2026-12-14, "Dont hold, rule and proceed, split spectrum is owed"; the write rule's holder, `holder_span`,
 ruled 2026-12-14), **7** by `Measured`, **3** by `Owed m e` (`weak_light` and `m1_link`, 118; `last_write_whole`, 44 and
-117). **39** are premises of theorems the chain states for every value. **1** is decided over data a host wrote (run, not
+117). **41** are premises of theorems the chain states for every value. **1** is decided over data a host wrote (run, not
 derived). The engine's numbers enter through `EngineRead`, twelve fields, each with its record (section "Run").
 **4** stay with theorems the chain does not use, each with its campaign.
 
@@ -202,13 +203,15 @@ ladder is flat (`end_to_end_ruled`).
 | 94 | `RipplesEpoch`, `hand_at_epoch_number` | `heps : 0 < eps` | the hand is positive | discharged by `epochHand_pos`: with no difference the gap would be zero, against the measured epoch |
 | 95 | `FirstFillRate`, `expansion_per_frame` | `hh`, `hn`, `hM` | positive count, frame, mass | stated for every value in `expansion_at_cell` |
 | 96 | `EndToEnd`, `antiparticle_walk` | `hn`, `hny : n 1 = 0` | a unit read axis in the real plane | stated for every such axis |
-| 97 | `Locks`, `antiparticle_frame` | `hF` | the travel's generator CPT-invariant | discharged for the walk's travel on the plane `k_2 = 0` by `TravelCPT.travel_zero_middle_symmetric` and `travel_unit` (`antiparticle_walk`); off the plane owed: the lattice operator with conjugation and the half-turn (`antiparticle_missing`) |
-| 98 | `Locks`, `antiparticle_frame` | `hU` | the read's generator CPT-invariant | discharged at `n_y = 0` by `Antiparticle.readUnitaryGrp_cpt`; the copies' read on colour's axis is not kept by conjugation alone (`antiparticle_missing`) |
+| 97 | `Locks`, `antiparticle_frame` | `hF` | the travel's generator CPT-invariant | discharged at every wave number by the walk's own CPT map, `W K(X(-k)) W†` with `W = (i sigma_y) ⊗ sigma_z` (`WalkCPT.cpt_travel`, `link_walk_cpt`); on the plane `k_2 = 0` also by conjugation alone (`antiparticle_walk`) |
+| 98 | `Locks`, `antiparticle_frame` | `hU` | the read's generator CPT-invariant | discharged for every read axis and width, colour's included, by the same map (`WalkCPT.cpt_read`); conjugation alone keeps only the axes with `n_y = 0` (`antiparticle_missing`) |
 | 99 | `EndToEnd`, `window_every_share` | `h1`, `h2`, `hh` | the share between the floor and `3/16`; the hand under `1.21e-5` | stated for every share and strength |
+| 100 | `WalkCPT`, `spin_only_obstruction` | `hs`, `hdet` | a sign matrix of determinant one | stated for every such matrix: no product of the point inversion, the half-turns and conjugation on the spin alone keeps the colour read |
+| 101 | `WalkCPT`, `cpt_read` | `hn` | a unit read axis | stated for every unit axis |
 
 Discharged (35): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 64, 65, 70, 71, 79, 88, 91, 94, 97, 98.
-Carried (20): rows 11, 12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 62, 66, 68, 93. Stated for every value (39):
-rows 13, 17 to 21, 31, 34 to 36, 38, 43 to 46, 57, 63, 67, 69, 72 to 78, 80 to 87, 89, 90, 95, 96, 99. Run (1): row 92.
+Carried (20): rows 11, 12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 62, 66, 68, 93. Stated for every value (41):
+rows 13, 17 to 21, 31, 34 to 36, 38, 43 to 46, 57, 63, 67, 69, 72 to 78, 80 to 87, 89, 90, 95, 96, 99 to 101. Run (1): row 92.
 With theorems the chain does not use (4): rows 25, 27, 28, 33.
 
 ## Run: the engine reads the chain carries (`EngineRead`)
@@ -461,7 +464,17 @@ The research lead's question: with the math tied end to end, what else is forced
     at the partner scale over the wall's scale gives the dimension-five operator `1.017e-13` of its unsuppressed value and
     the rate `1.035e-26` (`proton_suppression`); TRIPLET-1's four-dimensional `6.6e26` yr over that factor is past
     `6e52` yr, a product across two regimes; the read owed is the dimension-five rate at the breaking (87, 88, 136).
-18. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
+18. **The walk's own CPT (`link_walk_cpt`, `WalkCPT.lean`).** On the spin alone no candidate works: the cell's point
+    inversion leaves the spin alone, and a product of the half-turns about the three axes with or without conjugation that
+    keeps every frame turns the frame's axes into themselves in order, a sign matrix of determinant one; the colour read
+    asks one of determinant minus one (`spin_only_obstruction`). The step is written with a bath (step 4), and the map on
+    the whole step works: `Theta X (k) = W K(X(-k)) W†`, `W = (i sigma_y) ⊗ sigma_z`, time reversal on the spin, the wave
+    number reversed, and the bath's phase flip. It is a group homomorphism; it keeps every frame at every wave number
+    (`cpt_travel`) and the read on every axis at every width (`cpt_read`); so `antiparticle_frame` holds for the walk at
+    every wave number with the read on colour's axis (`antiparticle_frame_walk`), the row's `hF` and `hU` discharged
+    (rows 97, 98). The same map with the unitary inversion in place of time reversal (`W = 1 ⊗ sigma_z`, `X(-k)`) keeps both
+    as well, by hand; the antiunitary one is the one proved.
+19. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
     `Ruled`. `Owed` gains two fields bound to Lean objects (`NuOrbits.Row`, the measured epoch); the electron's term
     stays without an object. PartnerScale moves from conditional to ruled (row 68).
 

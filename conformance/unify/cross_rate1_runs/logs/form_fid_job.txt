@@ -1,0 +1,14 @@
+grace-sched: 003248-81c0b0 queued: holon:c131 cross-rate1 form fidelity at 1/8, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 003248-81c0b0 running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/form_fid.mjs /home/emoore/CIRISHolon/.claude/data-xrate logs/form_fid.txt 21/C1 21/C0x18 21/C18 21/C2x18 27/C0x18 27/C18 27/C2x18 15/C18
+box 21 C1 (t = 0.5): 108 modes (no start 0); walk half-rates 1.8267e-6, 1.8282e-6, gap 0.0014, one rate at 108; form half-rates 1.8266e-6, 1.8282e-6, gap 0.0014, one rate at 108; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 21 C0x18 (t = 0.125): 108 modes (no start 0); walk half-rates 4.2766e-7, 5.2422e-7, gap 0.1859, one rate at 0; form half-rates 4.2779e-7, 5.2424e-7, gap 0.1859, one rate at 0; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 21 C18 (t = 0.125): 108 modes (no start 0); walk half-rates 6.7451e-6, 8.2929e-6, gap 0.1867, one rate at 0; form half-rates 6.7462e-6, 8.2936e-6, gap 0.1867, one rate at 0; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 21 C2x18 (t = 0.125): 108 modes (no start 0); walk half-rates 1.0691e-4, 1.2959e-4, gap 0.1749, one rate at 0; form half-rates 1.0695e-4, 1.2971e-4, gap 0.1755, one rate at 0; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 27 C0x18 (t = 0.125): 108 modes (no start 0); walk half-rates 3.5232e-8, 4.6551e-8, gap 0.2437, one rate at 36; form half-rates 3.5221e-8, 4.6549e-8, gap 0.2437, one rate at 36; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 27 C18 (t = 0.125): 108 modes (no start 0); walk half-rates 5.5552e-7, 7.3738e-7, gap 0.2468, one rate at 18; form half-rates 5.5543e-7, 7.3737e-7, gap 0.2468, one rate at 18; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 27 C2x18 (t = 0.125): 108 modes (no start 0); walk half-rates 8.7948e-6, 1.1671e-5, gap 0.2310, one rate at 0; form half-rates 8.7942e-6, 1.1672e-5, gap 0.2316, one rate at 0; both form half-rates within ln 1.125 of the walk's at 108 of 108
+box 15 C18 (t = 0.125): 72 modes (no start 0); walk half-rates 6.9486e-7, 7.8097e-7, gap 0.1119, one rate at 72; form half-rates 6.9485e-7, 7.8098e-7, gap 0.1121, one rate at 72; both form half-rates within ln 1.125 of the walk's at 72 of 72
+development check: form_fid's levels equal form_core's rates to the bit at every mode: yes
+DONE form_fid
+grace-sched: 003248-81c0b0 done: rc 0, 419 s, need 0.07 GB (memory.peak 0.1, estimate 0.5)
+EXIT 0

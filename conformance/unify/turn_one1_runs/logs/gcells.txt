@@ -1,0 +1,64 @@
+  box 15 KOhx34: one-rate counts 72 72 72 72 72; all five at 72; g_i / G_(i) 1.0073 1.0197 0.9847 0.9975 1.0099
+  box 15 KOhx12: one-rate counts 72 72 72 72 72; all five at 72; g_i / G_(i) 0.9651 1.0097 1.0204 1.0038 1.0162
+  box 15 KOhx14: one-rate counts 72 72 72 72 45; all five at 45; g_i / G_(i) 1.0021 1.0024 1.0967 1.0378 1.0271
+  box 15 KO1x34: one-rate counts 36 54 0 72 36; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KO1x12: one-rate counts 36 72 0 72 36; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KO1x14: one-rate counts 36 36 0 36 36; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KO2x34: one-rate counts 0 45 9 45 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KO2x12: one-rate counts 0 36 0 54 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KO2x14: one-rate counts 0 18 9 36 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KFhx34: one-rate counts 0 0 0 0 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KFhx12: one-rate counts 0 0 0 0 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KFhx14: one-rate counts 2 0 0 0 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KF1x34: one-rate counts 0 0 0 0 5; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KF1x12: one-rate counts 0 0 0 0 3; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KF1x14: one-rate counts 1 2 6 0 4; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KF2x34: one-rate counts 0 1 1 1 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KF2x12: one-rate counts 0 0 0 3 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 15 KF2x14: one-rate counts 5 1 0 3 4; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+G-FORM-S box 15 T-ONE: all five one rate at 0 of 72; g_i / G_(i) NaN NaN NaN NaN NaN: RED
+G-FORM-S box 15 T-FRAME: all five one rate at 2 of 72; g_i / G_(i) 1.1148 1.1044 1.0807 1.0350 0.9826: RED
+  box 21 KOhx34: one-rate counts 108 108 108 99 108; all five at 99; g_i / G_(i) 1.0013 0.9793 1.0023 1.0073 1.0186
+  box 21 KOhx12: one-rate counts 99 108 108 108 72; all five at 63; g_i / G_(i) 1.0002 1.0043 1.0264 1.0197 1.0227
+  box 21 KOhx14: one-rate counts 36 90 63 108 63; all five at 36; g_i / G_(i) 1.0005 0.9719 1.0509 1.0600 1.0421
+  box 21 KO1x34: one-rate counts 36 81 18 81 99; all five at 18; g_i / G_(i) 0.9804 0.9960 1.0102 1.0146 0.9963
+  box 21 KO1x12: one-rate counts 36 90 18 72 99; all five at 18; g_i / G_(i) 0.9722 0.9544 1.0239 1.0113 1.0132
+  box 21 KO1x14: one-rate counts 0 63 0 72 18; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KO2x34: one-rate counts 9 27 27 54 36; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KO2x12: one-rate counts 9 27 27 36 45; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KO2x14: one-rate counts 9 45 18 36 72; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KFhx34: one-rate counts 4 0 0 0 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KFhx12: one-rate counts 4 0 0 0 0; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KFhx14: one-rate counts 9 8 0 0 2; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KF1x34: one-rate counts 1 0 0 1 4; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KF1x12: one-rate counts 1 0 0 0 1; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KF1x14: one-rate counts 5 23 11 19 15; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KF2x34: one-rate counts 2 2 0 3 7; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KF2x12: one-rate counts 1 0 1 0 5; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 21 KF2x14: one-rate counts 8 10 8 9 11; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+G-FORM-S box 21 T-ONE: all five one rate at 0 of 108; g_i / G_(i) NaN NaN NaN NaN NaN: RED
+G-FORM-S box 21 T-FRAME: all five one rate at 2 of 108; g_i / G_(i) 1.2696 1.1007 1.0769 1.0554 1.0310: RED
+  box 27 KOhx34: one-rate counts 72 81 81 90 99; all five at 72; g_i / G_(i) 0.9875 1.0018 0.9884 0.9965 1.0160
+  box 27 KOhx12: one-rate counts 72 81 72 90 108; all five at 72; g_i / G_(i) 0.9838 0.9981 1.0080 1.0078 1.0151
+  box 27 KOhx14: one-rate counts 99 81 54 90 54; all five at 54; g_i / G_(i) 1.0154 0.9866 1.0102 1.0435 1.0128
+  box 27 KO1x34: one-rate counts 36 63 45 90 36; all five at 18; g_i / G_(i) 1.0011 1.0155 0.9969 0.9873 1.0015
+  box 27 KO1x12: one-rate counts 72 63 45 81 36; all five at 36; g_i / G_(i) 1.0104 1.0154 1.0083 1.1181 1.0639
+  box 27 KO1x14: one-rate counts 63 81 36 72 45; all five at 36; g_i / G_(i) 0.9933 1.0922 0.9934 1.0855 1.0448
+  box 27 KO2x34: one-rate counts 18 63 27 27 18; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KO2x12: one-rate counts 0 45 27 36 18; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KO2x14: one-rate counts 27 54 9 36 54; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KFhx34: one-rate counts 3 1 2 0 2; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KFhx12: one-rate counts 6 5 0 0 3; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KFhx14: one-rate counts 25 11 5 20 52; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KF1x34: one-rate counts 6 1 2 2 3; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KF1x12: one-rate counts 6 2 5 4 10; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KF1x14: one-rate counts 40 16 11 31 61; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KF2x34: one-rate counts 11 8 1 4 1; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KF2x12: one-rate counts 13 6 1 4 2; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+  box 27 KF2x14: one-rate counts 34 17 13 25 55; all five at 0; g_i / G_(i) NaN NaN NaN NaN NaN
+G-FORM-S box 27 T-ONE: all five one rate at 0 of 108; g_i / G_(i) NaN NaN NaN NaN NaN: RED
+G-FORM-S box 27 T-FRAME: all five one rate at 0 of 108; g_i / G_(i) NaN NaN NaN NaN NaN: RED
+G-ONE RED: 47 of 72 holding cells with a light start one rate at not more than half of the modes
+G-FORM RED: the rank medians from NaN to NaN; 40 of 72 cells outside [0.875, 1.125]
+G-FORM-S RED
+GCELLS RED

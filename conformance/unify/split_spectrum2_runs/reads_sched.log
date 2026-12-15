@@ -1,0 +1,3 @@
+grace-sched: 012214-e17a39 queued: holon:split2 reads, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 012214-e17a39 running (cap 2.5 GB, KSM merge on): conformance/unify/split_spectrum2_runs/reads.sh
+grace-sched: 012214-e17a39 done: rc 0, 335 s, need 0 GB (memory.peak 0, estimate 1)

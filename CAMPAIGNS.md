@@ -1214,6 +1214,11 @@ about any sample of material.
   the walk's light cone, and the ladder read under it (`RIPPLES2_STAKE.md`, frozen; the turn's local process stays
   step 10's campaign, now with its number: at least `91` frames of a doubling turn, ending near `6.4e27` cells per
   frame).
+  The fill and the size, derived 2026-12-14 (`lean/CIRISHolon/FirstFillRate.lean`; `conformance/omega/FIRST_FILL_RATE_NOTE.md`;
+  branch `omega/first-fill-rate`): the first frame's write fills the heaviest state at line G's `G = 1.012` against FIRST-FILL-1's
+  `G* = 1`, `R_fill = 0.99838` inside the read's bar (`eta = 0.99838` of the loop's filled value, `6.090e-10` on the cell's fixed
+  point, which is set from the measured `6.1e-10`); the occupation read as a record of the write is holonomics, extended by the
+  research lead 2026-12-14; owed: one tan beta (136), DL2-WASH-1 (121), the write on lane W's instrument.
 - **118. The heavy spectrum, and the neutrino masses with it.** The three light masses and the three heavy states are
   one spectrum through the seesaw. Records so far: `conformance/omega/NU_GAPS1_STAKE.md` (frozen: the ratio of the
   gaps `33.3610`, read against the first result at 0.5 % precision). Deliverable: the light masses derived from the
@@ -1256,6 +1261,9 @@ about any sample of material.
   `428` times the published one (G-MORE). The same branches hold at `a = 1` and `3.53`. Owed: the walk's own filling
   rate at the first frame (the gauge class above `M_U`, the superpartners, the unified plasma), the bath's own
   thermalisation, the first frame's state (122).
+  FIRST-FILL-1's asked rate is met by the walk's own write (FIRST-FILL-RATE, 2026-12-14): whole at frame 9, `G = 1.012` in the
+  bar's measure against `G* = 1`. Owed: the write on lane W's instrument, one run; the bath's own thermalisation at the first
+  frame, 119's second read.
 - **120. Gravitinos in a bath that hot.** A supersymmetric bath at `1e15` GeV and above makes gravitinos; the
   published bounds on the reheating temperature are `1e5` to `1e10` GeV by gravitino mass (Khlopov and Linde 1984;
   Kawasaki, Kohri and Moroi 2005). Deliverable: the gravitino yield of the walk's history for the surviving spectra,

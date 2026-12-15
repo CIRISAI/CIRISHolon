@@ -326,6 +326,6 @@ result as written on the day.
 
 | file | what it was | where its subject is stated now |
 |---|---|---|
-| `STEELMAN.md` | the steelman with the gauge couplings' carry to the meeting scale owed and the neutrino rule's choice of patterns owed | `STEELMAN.md`: the gauge-couplings and neutrino-mass rows, "All three neutrino masses" and the owed edges, the carry derived and the rule's line derived |
-| `CLAUDE.md` | the stance with the carry and the neutrino rule's choice of patterns owed | `CLAUDE.md`: the maximal, "In part" and "Owed" |
-| `PRIOR_ART.md` | the prior art before C68 to C70 | `PRIOR_ART.md`: C68 to C70, the value `8 pi`, finite unification and `3/8` from a condition; the searches under "Unification" |
+| `STEELMAN.md` | the steelman with the gauge couplings' carry to the meeting scale, the neutrino rule's choice of patterns and the first frame's fill owed | `STEELMAN.md`: the gauge-couplings, neutrino-mass and matter-over-antimatter rows, "All three neutrino masses", "Where it starts matters" and the owed edges, the carry, the rule's line and the fill derived |
+| `CLAUDE.md` | the stance with the carry, the neutrino rule's choice of patterns and the first frame's fill owed | `CLAUDE.md`: step 5, the maximal, "In part" and "Owed" |
+| `PRIOR_ART.md` | the prior art before C68 to C71 | `PRIOR_ART.md`: C68 to C71, the value `8 pi`, finite unification, `3/8` from a condition and the heavy state's start; the searches under "Unification" |

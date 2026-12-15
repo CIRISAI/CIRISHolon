@@ -214,6 +214,12 @@ nat per Planck area, one word for every square of the step (Jacobson's route, th
 turn per hop. The row stays partly: carrying the coupling from the cell to the meeting scale is owed (campaign 136),
 and so is the field the spectrum feels whose turn is `w A`.
 
+**Extended, 2026-12-14.** The research lead ruled that holonomics covers a state's occupation, in his words: "Yes
+holonomics covers it". The heaviest state's occupation is a record, written by the first frame in thirds and whole at
+frame 9 (`conformance/omega/FIRST_FILL_RATE_NOTE.md`, ledger (a); `lean/CIRISHolon/FirstFillRate.lean`). The same day
+the carry was derived: the sixteen are one multiplet from the cell down to the meeting scale, so `1 / alpha_U = 8 pi`
+holds there and `b_U = 0` on the interval (`lean/CIRISHolon/GaugeCarryPaid.lean`, `conformance/unify/GAUGE_CARRY_PAID.md`).
+
 ## Planted false statements
 
 Each was placed in a scratch copy of the file, after the true theorems, with the namespace renamed, and checked with

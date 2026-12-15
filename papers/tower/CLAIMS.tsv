@@ -8,7 +8,7 @@
 # when it does (the gate prints a note when a candidate resolves); a stale entry fails the gate.
 #
 # notlean: tokens in backticks that look like Lean names and are not (physics symbols, engine functions)
-# notlean: Gamma_1 M_U X_F alpha_em alpha_s theta_QCD theta_W read_matrix read_vec N_eff alpha_U n_s
+# notlean: Gamma_1 M_U X_F alpha_em alpha_s theta_QCD theta_W read_matrix read_vec N_eff alpha_U n_s R_fill
 # notlean: FormalGen's reconstruction of paper 3 (conformance/formalgen/paper3/), its own Lean names, not this repository's: repair_sine_sum_pos shares_are_thirds
 #
 # allow: SM383 F5 rank one is proved on every class (rate_rank_one); the copies-are-classes step is owed

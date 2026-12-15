@@ -93,18 +93,60 @@ GeV, as the instrument holds it, while `y` moves in the reader; `g* = 228.75`, `
 the unified coupling held flat at tan beta 50 (JOIN-RATE-1). The masses engine at tree-level matching at one partner
 scale, `Delta_b = 0`, two-loop QCD pole mass, its budget `3 %`.
 
+## The product, read (JOIN-PRODUCT-1)
+
+`JOIN_PRODUCT1_RESULTS.md`: with the join's content in the reader's rate (the tau's own Yukawa in the exchanged masses,
+the MSSM's `H_d`, mirror and doubled masses, SO(10)'s heavy vectors and the colour triplets at `T* = 1.351e16` GeV),
+the product is `X_B = 7.823` at the join's coupling, against `1.588` asked and the interval `[1.1663, 2.0290]`. The loop
+closes at `y_J = 0.256`, below tan beta 40: **P-LOW**, and **B-ROBUST** across eight alternatives (the smallest,
+`2.764`, still above `2.0290`).
+
 ## Owed, once
 
-The product `F_y F_susy F_U` at the join's temperature, on its own instrument (campaign 136, JOIN-RATE-1 section 5):
-asked `1.588` at the top's tan beta, and inside `[1.1663, 2.0290]` for one tan beta under MASSES-1's bar. Staked as
-JOIN-PRODUCT-1 (`JOIN_PRODUCT1_STAKE.md`).
+The flavour relaxation rate in the supersymmetric unified plasma at the join's `G ~ 6`, from its own diagrams beyond
+the fit of Eq. (97) and beyond leading order (campaign 136), against the `1.588` the top asks.
+
+## Prior art and convergent findings
+
+`PRIOR_ART.md` on main was read through its convergent tables and its notes on leptogenesis and unification (rows C16,
+C25, C51, C68 to C71; the leptogenesis block; "Leptogenesis at `M ~ 1e16 GeV`"). Web searches, generic physics terms
+only, on 2026-12-14: "lepton flavour equilibration rate MSSM high temperature tau Yukawa supersymmetric plasma";
+"Yukawa interaction rate thermal equilibrium supersymmetric chemical equilibration superequilibration rates MSSM";
+"superequilibration broken high temperature leptogenesis MSSM gaugino interactions soft masses"; "tan beta determined
+by top mass tau mass and leptogenesis Yukawa unification SO(10) baryon asymmetry large tan beta"; "leptogenesis in
+Yukawa unified SO(10) supersymmetric large tan beta flavour effects tau Yukawa equilibrium right-handed neutrino near
+GUT scale". Each paper below was opened at its arXiv record and its abstract read; the status says so.
+
+| what | who | relation | status |
+|---|---|---|---|
+| The Standard Model's flavour relaxation rate, `5.19e-3 T` at `1e7` GeV and `4.83e-3 T` at `1e13` GeV, and its leading linear and logarithmic dependence on the gauge and top couplings, "such that the results ... can readily be applied to extensions of the Standard Model" | Garbrecht, Glowna and Schwaller, "Scattering Rates For Leptogenesis: Damping of Lepton Flavour Coherence and Production of Singlet Neutrinos", Nucl. Phys. B 877 (2013) 1, arXiv:1303.5498 | **Convergent finding** on the Standard Model's rate (G-SM-PIN reproduces both numbers, `5.19329e-3` and `4.83225e-3`); **method used** for every class of `F_y`, `F_susy`, `F_U` | read in part (JOIN-RATE-1 transcribed Eqs. 21, 58, 60, 96, 97, 104, 105); abstract read again |
+| Leading-order equilibration of the right-handed electron in the Standard Model, 2 to 2 dominant, LPM-resummed decays | Bödeker and Schröder, "Equilibration of right-handed electrons", arXiv:1902.07220 (2019) | **Close relative**: the same class of rate for the singlet; the Kubo form JOIN-RATE-1 names for `F_susy` | abstract |
+| Fermion and scalar lepton asymmetries do not equilibrate in supersymmetric leptogenesis; a gaugino chemical potential links them | Fong, Gonzalez-Garcia, Nardi and Racker, "Supersymmetric Leptogenesis", arXiv:1009.0003 (2010) | **Context** for R-CHI and its alternative (c) | abstract |
+| The effective theory above `1e7` GeV where soft-mass rates are slow | Fong, Gonzalez-Garcia and Nardi, "Early Universe effective theories: The Soft Leptogenesis and R-Genesis Cases", arXiv:1012.1597 (2010) | **Context** for R-CHI | abstract |
+| Flavour-dependent Boltzmann equations in the MSSM, the tau's Yukawa enhanced by `1 + tan^2 beta` | Antusch, King and Riotto, "Flavour-Dependent Leptogenesis with Sequential Dominance", arXiv:hep-ph/0609038 (2006) | **Close relative**: the MSSM's flavour regime by the Standard Model's coefficient times `1 + tan^2 beta`; the record's `y` is the MSSM coupling itself, so that factor is inside `y` | abstract |
+| Bottom and tau Yukawa interactions enhanced by tan beta in supersymmetric transport, their equilibration time | Chung, Garbrecht, Ramsey-Musolf and Tulin, "Yukawa Interactions and Supersymmetric Electroweak Baryogenesis", arXiv:0808.1144 (2008) | **Close relative**: the `3 y_b^2 + y_tau^2` channels of `H_d` at large tan beta | abstract |
+| Lepton flavour equilibration by soft slepton masses | Aristizabal Sierra, Losada and Nardi, "Lepton Flavor Equilibration and Leptogenesis", arXiv:0905.0662 (2009) | **Context**: a different flavour-violating source; no Yukawa-rate coefficient | abstract |
+| Third-family Yukawa unification at tan beta near 50 from the top-bottom hierarchy | Rattazzi, Sarid and Hall, "Yukawa Unification: The Good, The Bad and The Ugly", arXiv:hep-ph/9405313 (1994); Raby, "Higgs and SUSY Particle Predictions from SO(10) Yukawa Unification", arXiv:hep-ph/0211025 (2002); Murayama, Olechowski and Pokorski, arXiv:hep-ph/9510327 (1995) | **Convergent finding** on the region of tan beta from the top and the tau (`PRIOR_ART.md` C25 already credits Hall, Rattazzi and Sarid and Blazek, Dermisek and Raby) | abstract |
+| SO(10) Yukawa unification with non-thermal leptogenesis | Baer and Summy, arXiv:0803.0510 (2008) | **No match**: their asymmetry is non-thermal, at a low reheat temperature; no joint tan beta | abstract |
+| Thermal flavoured leptogenesis in a SUSY SO(10) GUT | Maekawa, Shibata and Yamanaka, arXiv:2511.11100 (2025) | **No match** for a joint tan beta: their tan beta is small; the tau's equilibration threshold `(1 + tan^2 beta) 1e12` GeV is the same as above | abstract |
+
+**Searched and not found:** a flavour relaxation coefficient computed in the MSSM or in a unified plasma, and a tan
+beta fixed jointly by the top, the tau and a leptogenesis condition. Both are **new on these searches**; the closest
+relatives are above. The closure of the join with the top at one tan beta, and the product `7.82` it meets, are ours.
+
+**Proposed `PRIOR_ART.md` rows** (not edited there):
+
+- `| C72 | The Standard Model's flavour relaxation rate at the join's couplings and its split into channel classes (conformance/unify/JOIN_RATE1_RESULTS.md, JOIN_PRODUCT1_RESULTS.md) | Garbrecht, Glowna and Schwaller, Nucl. Phys. B 877 (2013) 1, arXiv:1303.5498 | **Convergent finding, credited**: both Standard Model numbers reproduced; the forms are theirs, carried to the join's content by the stake's rulings | part read (JOIN-RATE-1); abstract re-read 2026-12-14 |`
+- `| C73 | Third-family unification puts tan beta near 50 from the top and the tau (conformance/unify/THIRD_JOIN1_RESULTS.md, ONE_TAN_BETA_NOTE.md) | Rattazzi, Sarid and Hall, hep-ph/9405313; Raby, hep-ph/0211025; Murayama, Olechowski and Pokorski, hep-ph/9510327 | **Convergent finding, credited**, beside C25 | abstract |`
+- Under the notes, "Leptogenesis": "**The reader's product at the join, `7.82`** (`JOIN_PRODUCT1_RESULTS.md`). NEW on five searches: no supersymmetric or unified flavour relaxation coefficient was found. Context: Fong, Gonzalez-Garcia, Nardi and Racker, arXiv:1009.0003; Fong, Gonzalez-Garcia and Nardi, arXiv:1012.1597; close relatives: Bödeker and Schröder, arXiv:1902.07220; Antusch, King and Riotto, hep-ph/0609038; Chung, Garbrecht, Ramsey-Musolf and Tulin, arXiv:0808.1144."
 
 ## Proposed text (for the research lead; root documents untouched)
 
 **STEELMAN.md, row "matter over antimatter"**, the owed clause:
 > owed: the size from the first frame (campaign 117). At the cell `4 sqrt(ln 2) / 3`, with the reader at leading
-> order, the join closes at tan beta `53.04`, top `180.60` GeV; the top's own tan beta is `48.93`; one tan beta serves
-> both under MASSES-1's bar when the reader's product `F_y F_susy F_U` lies in `[1.17, 2.03]`, asked `1.588` at the top
+> order, the join closes at tan beta `53.04`, top `180.60` GeV; the top's own tan beta is `48.93`, where the reader's
+> product is asked `1.588`. With the join's content in the rate (MSSM and SO(10) at `T*`) the product is `7.82`
+> (JOIN-PRODUCT-1, robust across eight rulings); owed is the rate at the join's `G ~ 6` from its own diagrams
 > (campaign 136, `ONE_TAN_BETA_NOTE.md`)
 
 **STEELMAN.md, row "dark energy"**, the clause on the count from the join:
@@ -113,14 +155,15 @@ JOIN-PRODUCT-1 (`JOIN_PRODUCT1_STAKE.md`).
 
 **STEELMAN.md, owed edge "the heavy spectrum"**, the last clause:
 > The join's factor is the three copies' `sqrt 3` (ruled 2026-12-14). With it and the cell, one tan beta for the join
-> and the top asks the reader's product `F_y F_susy F_U` in `[1.17, 2.03]`, `1.588` at the top's own tan beta, owed as
-> campaign 136's rate at the join
+> and the top asks the reader's product in `[1.17, 2.03]`, `1.588` at the top's tan beta; carried to the join's content
+> at leading order it is `7.82`; owed as campaign 136's rate at the join's `G ~ 6`
 
 **CAMPAIGNS.md, campaign 136:**
-> ONE-TAN-BETA (`unify/one-tan-beta`, `ONE_TAN_BETA_NOTE.md`): at the cell `4 sqrt(ln 2) / 3`, reader at leading order,
-> the join closes at tan beta `53.04`, top `180.60` GeV; the top's own `48.93`; one tan beta under MASSES-1's bar for
-> `F_y F_susy F_U` in `[1.1663, 2.0290]`, asked `1.588`. Owed: that product on its own instrument (JOIN-PRODUCT-1).
+> ONE-TAN-BETA and JOIN-PRODUCT-1 (`unify/one-tan-beta`; `ONE_TAN_BETA_NOTE.md`, `JOIN_PRODUCT1_RESULTS.md`): at the
+> cell, reader at leading order, the join at tan beta `53.04`, top `180.60` GeV; the top's own `48.93` asks the product
+> `1.588`, one tan beta for `[1.1663, 2.0290]`; the product with the join's content, `7.823`: P-LOW, B-ROBUST. Owed:
+> the rate at the join's `G ~ 6` beyond the fit.
 
 **CAMPAIGNS.md, campaign 130:**
 > The join's factor `sqrt 3` (ruled 2026-12-14) stands in the join's Dirac coupling; with the cell, one tan beta for
-> the join and the top waits on campaign 136's reader product (`ONE_TAN_BETA_NOTE.md`).
+> the join and the top waits on campaign 136's rate at the join (`ONE_TAN_BETA_NOTE.md`, `JOIN_PRODUCT1_RESULTS.md`).

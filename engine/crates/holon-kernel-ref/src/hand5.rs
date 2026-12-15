@@ -205,6 +205,8 @@ struct Mass {
     form: i32,
     lam: f64,
     hops: Vec<(usize, f64)>,
+    /// HAND-9's referee switches (never in a kernel)
+    kplants: crate::kept9::KeptPlants,
 }
 
 fn sincos_l1(x: f64) -> (f64, f64) {
@@ -219,7 +221,7 @@ impl Mass {
     fn k9(&self) -> Option<crate::kept9::Kept9<'_>> {
         let f = self.form & 0xff;
         if f >= 9 {
-            Some(crate::kept9::Kept9 { form: f, lam: self.lam, plant_pk0: self.form & FORM_PM0 != 0, plants: crate::kept9::KeptPlants::default(), list: &self.hops, sincos: sincos_l1 })
+            Some(crate::kept9::Kept9 { form: f, lam: self.lam, plant_pk0: self.form & FORM_PM0 != 0, plants: self.kplants, list: &self.hops, sincos: sincos_l1 })
         } else {
             None
         }
@@ -327,14 +329,43 @@ pub fn form_ok(form: i32) -> bool {
 
 /// HAND-8 (`SPEC_HAND8_MASS.md`): the integrand with the form `form` in `{0, 3, 5}`; `form = 0` is [`pol_integrand5`] bit for bit.
 pub fn pol_integrand5f(form: i32, field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3]) -> [f64; 2] {
+    pol_integrand5f_g(form, field, plants, lam, q, k, [0, 1, 2], crate::kept9::KeptPlants::default())
+}
+
+/// The forward and reversed lists with the beat's frames in the time order `frames` (base time frames; `[0, 1, 2]` is
+/// `build_list(0)` and `build_list(1)` exactly; `[r, r + 1, r + 2] mod 3` the beat started `r` frames later).
+pub fn lists_frames(frames: [usize; 3]) -> ((Vec<hand1::Sub>, Vec<usize>), (Vec<hand1::Sub>, Vec<usize>)) {
+    if frames == [0, 1, 2] {
+        return (hand1::build_list(0), hand1::build_list(1));
+    }
+    let base = hand1::build_list(0).0;
+    // matrix frame j of the base is time frame 2 - j
+    let tf = |i: usize| -> Vec<hand1::Sub> { base[5 * (2 - i)..5 * (2 - i) + 5].to_vec() };
+    let mut fw = Vec::with_capacity(15);
+    let mut rv = Vec::with_capacity(15);
+    for j in 0..3 {
+        for s in tf(frames[2 - j]) {
+            fw.push(hand1::Sub { axis: s.axis, alpha: s.alpha, frame: j });
+        }
+    }
+    for j in 0..3 {
+        for s in tf(frames[j]) {
+            rv.push(hand1::Sub { axis: s.axis, alpha: s.alpha, frame: 2 - j });
+        }
+    }
+    ((fw, vec![0, 5, 10]), (rv, vec![0, 5, 10]))
+}
+
+/// HAND-9's referee gates (G-K3, P-K3, and the referee's switches): [`pol_integrand5f`] on the beat with its frames in time
+/// order `frames` and the kept form's switches `kp`.
+pub fn pol_integrand5f_g(form: i32, field: usize, plants: u32, lam: f64, q: [f64; 3], k: [f64; 3], frames: [usize; 3], kp: crate::kept9::KeptPlants) -> [f64; 2] {
     assert!(field <= 3 && (plants & !PLANT_MASK5) == 0 && form_ok(form));
     let rev = plants & (CARRIER_REV | PLANT_PW10) != 0;
-    let (lt, lp) = if rev { (1, 0) } else { (0, 1) };
-    let (lf, sf) = hand1::build_list(lt);
-    let (lr, sr) = hand1::build_list(lp);
-    let beat0 = hand1::build_list(0).0;
+    let (fwd, bwd) = lists_frames(frames);
+    let ((lf, sf), (lr, sr)) = if rev { (bwd, fwd.clone()) } else { (fwd.clone(), bwd) };
+    let beat0 = fwd.0;
     let hops: Vec<(usize, f64)> = beat0.iter().map(|s| (s.axis, s.alpha)).collect();
-    let mass = Mass { mlam: lam / 3.0, plants, beat: beat0, form, lam, hops };
+    let mass = Mass { mlam: lam / 3.0, plants, beat: beat0, form, lam, hops, kplants: kp };
     let sgs = [1.0f64, -1.0];
     let qs: Vec<[f64; 3]> = sgs.iter().map(|&sg| scl3(sg, q)).collect();
     let kq: Vec<[f64; 3]> = (0..2).map(|g| add3(k, qs[g])).collect();

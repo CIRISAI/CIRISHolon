@@ -15,15 +15,15 @@ misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof
 
 ## The count
 
-The theorems the chain uses carry **36** named hypotheses. **13** are discharged by the chain, each from an earlier
+The theorems the chain uses carry **38** named hypotheses. **14** are discharged by the chain, each from an earlier
 link. **6** are carried: **3** by `Ruled` (`act_fills` and `light_whole`, holonomics, ruled 2026-12-13;
 `holder_span`, H0's holder of four cells, the write rule, ruled 2026-12-14), **3** by `Measured` (`ln K1`); `Owed`
-carries none (its two debts have no Lean object yet, named in its docstring). **10**
+carries none (its two debts have no Lean object yet, named in its docstring). **11**
 are premises of theorems the chain states for every value, so they ask nothing. **7** stay with theorems the chain
 does not use, each with its campaign.
 
 The link that discharged the most is the walk's own turns, `Drive.walk_adds` and `Drive.walk_period32` (links 7 and
-9): **5** of the 13. The keystone (link 3, `keystone`) discharged **2**, `RipplesGroup`'s `hn` and `hoff`, through its
+9): **5** of the 14. The keystone (link 3, `keystone`) discharged **2**, `RipplesGroup`'s `hn` and `hoff`, through its
 fixed unit axis; the turning corners (link 2) **2**, the cell from one
 word **2**, the carrier's mass (link 6) **1**, and the form of light's act **1**. The carrier's mass discharges the
 widest one: step 3's `Phi k ≠ 0` holds for every carrier with mass, at every strength in `(0, 1]`
@@ -110,9 +110,11 @@ ladder is flat (`end_to_end_ruled`).
 | 34 | `WriteWhere`, `still_read_writes_nothing` | `hn`, `h0` | the read's axis is unit; the state lies along it at every site | stated for every unit axis and every such state in `link_write_where` (link 9b) |
 | 35 | `WriteWhere`, `record_at_the_change` | `hn`, `hn'`, `he0`, `he1`, `hc` | unit axes; width in `[0, 1)`; `(n . n')^2 < 1` | stated for every such change in `link_write_where` (link 9b) |
 | 36 | `PlaceMove`, `place_move_is_c_zero` | `hS`, `hy1`, `hy2`, `hm` | the holder's capacity is positive; `64.02 ≤ y ≤ 64.05`; at least one read | stated for every such holder, window and count in `link_place_move` (link 9c); inside `PlaceMove`, `RipplesJoin.join_size`'s `hM`, `hu`, `hq` are met by their definitions |
+| 37 | `OwedPay`, `ripples_angle` | `hR : Commutes R` | the read commutes with the copies' turn | discharged in `link_place_move` (link 9c) at the record's read `Locks.rate Γ l` by `OwedPay.rate_commutes` |
+| 38 | `OwedPay`, `ripples_angle` | `hv`, `hv0`, `hrank` | the axis spans the read's range and is not zero | stated for every such axis in `link_place_move` (link 9c) |
 
-Discharged (13): rows 1 to 10, 26, 29, 30. Carried (6): rows 11, 12, 14 to 16, 32. Stated for every value (10):
-rows 13, 17 to 21, 31, 34 to 36. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
+Discharged (14): rows 1 to 10, 26, 29, 30, 37. Carried (6): rows 11, 12, 14 to 16, 32. Stated for every value (11):
+rows 13, 17 to 21, 31, 34 to 36, 38. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
 
 Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
 every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
@@ -123,6 +125,11 @@ the axis, and `Owed.nu_rule` by its own free fields, so neither carried its debt
 the two debts with their missing objects (44: the price `X_F` and the electron's state on the carrier; 118: a neutrino
 state for a row of the rule). Row 13 moves from carried to stated for every state: carried 7 to 6, stated for every
 value 9 to 10. The neutrino masses are the rule times `Measured.m1`, the lightest from the dark energy, `2.2404` meV.
+
+Recounted 2026-12-14 with OwedPay chained into link 9c: rows 37 and 38 (`OwedPay.ripples_angle`); `hR` is discharged
+by `OwedPay.rate_commutes` at the record's read, the rest stated for every axis: 36 to 38 hypotheses, 13 to 14
+discharged, 10 to 11 stated for every value; 6 carried and 7 unused unchanged; the walk's own turns still discharge
+the most, 5.
 
 ## The three end theorems
 

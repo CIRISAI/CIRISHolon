@@ -63,7 +63,9 @@ THE CHAIN, in order.
                   (`WriteWhere.record_at_the_change`).
   9c. the place   `link_place_move`: a move of the read's place by one class is a change with
                   `c = 0`; the class vectors are orthogonal, and the size has no term from the
-                  older record (`PlaceMove.place_move_is_c_zero`).
+                  older record (`PlaceMove.place_move_is_c_zero`); the read on the copies, `Locks.rate`,
+                  commutes with their turn (`OwedPay.rate_commutes`), so its axis is a class vector and every
+                  change of the axis has `c = 0` or `c = 1`: no drift (`OwedPay.ripples_angle`).
  10. the end      `end_to_end_forced` (no argument), `end_to_end_ruled (r : Ruled)` (the ruled
                   principles only), and `end_to_end (r) (o) (m)` (with the debts and the measured
                   number).
@@ -101,7 +103,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
                             | `frame_nine_and_shift`, `link_write_where`     | at which the read's place
                             | (`WriteWhere.record_at_the_change`),           | moves (117, 131)
                             | `link_place_move`                              |
-                            | (`PlaceMove.place_move_is_c_zero`)             |
+                            | (`PlaceMove.place_move_is_c_zero`,             |
+                            | `OwedPay.ripples_angle`)                       |
 
 DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
 
@@ -144,6 +147,7 @@ import CIRISHolon.CompoundKeep
 import CIRISHolon.RipplesWrite
 import CIRISHolon.WriteWhere
 import CIRISHolon.PlaceMove
+import CIRISHolon.OwedPay
 
 namespace CIRISHolon.EndToEnd
 
@@ -820,9 +824,18 @@ theorem link_place_move (Γ : ℂ) (l : ℕ) (y S : ℝ) (hS : 0 < S) (hy1 : 64.
     (m : ℕ) (hm : 1 ≤ m) :
     ∑ a : Fin 3, (starRingEnd ℂ) (Locks.omega ^ (l * a.val)) * Locks.omega ^ ((l + 1) * a.val) = 0 ∧
     (Locks.rate Γ (l + 1)).mulVec (fun a => Locks.omega ^ (l * a.val)) = 0 ∧
-    Read.dot ClosedGroup.colour ((Read.read PlaceMove.classOneReal 0)^[m] ClosedGroup.colour) = 0 :=
+    Read.dot ClosedGroup.colour ((Read.read PlaceMove.classOneReal 0)^[m] ClosedGroup.colour) = 0 ∧
+    -- the ripples' angle: the read commutes with the copies' turn, its axis is a class vector, and a change of the
+    -- axis has `c = 0` or `c = 1`
+    OwedPay.Commutes (Locks.rate Γ l) ∧
+    (∀ u v : Fin 3 → ℂ, v = (Locks.rate Γ l).mulVec u → v ≠ 0 →
+      (∀ x, ∃ s : ℂ, (Locks.rate Γ l).mulVec x = s • v) → ∃ l' < 3, v = v 0 • OwedPay.classVec l') ∧
+    (∀ l₁ l₂ : ℕ, ∑ a : Fin 3, (starRingEnd ℂ) (OwedPay.classVec l₁ a) * OwedPay.classVec l₂ a = 0 ∨
+      ∑ a : Fin 3, (starRingEnd ℂ) (OwedPay.classVec l₁ a) * OwedPay.classVec l₂ a = 3) :=
   let h := PlaceMove.place_move_is_c_zero Γ l y S hS hy1 hy2 m hm
-  ⟨h.1, h.2.1, h.2.2.1⟩
+  ⟨h.1, h.2.1, h.2.2.1, OwedPay.rate_commutes Γ l,
+    fun u v hv hv0 hrank => (OwedPay.ripples_angle _ (OwedPay.rate_commutes Γ l) u v hv hv0 hrank).1,
+    OwedPay.overlap_zero_or_three⟩
 
 /-! ## 10. The end -/
 

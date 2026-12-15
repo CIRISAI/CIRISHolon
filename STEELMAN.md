@@ -43,36 +43,35 @@ read, two say which beat. The sixteen words allowed by one parity are one genera
 
 The chain is one theorem, `EndToEndShort.short_chain`, on one page (`conformance/unify/END_TO_END_SHORT.md`), with its relational closure assembly `RelationalEndToEnd.rca_end_to_end` (`conformance/unify/STEELMAN_RCA_END_TO_END_2026-12-15.md`); every hypothesis is counted in `conformance/unify/END_TO_END.md`.
 
-## The tower
+## The relational closure architecture (replacing the tower)
 
-| floor | the read, relative to | what falls out | paper | proof |
-|---|---|---|---|---|
-| 0 | itself | the class and its algebra: a damping about an axis, reversible underneath | 0, The read | proved in Lean (`Read.lean`) |
-| 1 | nothing: the travel alone | steps in the order 1, 2, 3, 2, 1 give one top speed in every direction; patterns return only after 1, 2, 3, 4, 6, 8, 16 or 32 frames, and the period sets the speed | 1, The walk and its top speed; 2, What comes back | by hand, exact arithmetic and Lean (`StraightLine.lean` steps 1, 7, 8; `OffsetWalk.lean`; the frame on the cube and the step two ways onto the octahedron, forced by the walk's own steps and proved in Lean, `CubeWalk.lean`, a convergent finding with Foster and Jacobson's spin on a checkerboard, credited from its abstract, introduction and excerpts) |
-| 2 | the beat | three frames make a beat; a read after one or two frames holds a third or two thirds; charge is when you are read | 3, The beat and the thirds | exact arithmetic and Lean (steps 3, 9; the beat as three cells, the front's eighth and the odd count of eighths, `CubeWalk.lean`), read on the walk |
-| 3 | the closed group | colour; thirds are never seen alone | 3, The beat and the thirds | Lean (`Forced.corner_thirds`, `corner_alone`), read on the kernel |
-| 4 | the node it meets | a five-bit word under one parity is one generation of matter, its weak charge and its parity forced by the walk | 5, The sixteen | finite search and Lean (`Forced.reading_forced`, 1 of 65,536) |
-| 5 | the travel's order | antimatter is the frame read backward | 6, Matter over antimatter | exact identity and Lean (`Read.read_order`, `Locks.antiparticle_frame`), run to `1.6e-9` |
-| 6 | the other sector | a changing read leaves an excess: matter over antimatter exists | 6, Matter over antimatter | Lean (step 5) and runs |
-| 7 | the three copies | three families, one heavy | 7, Three copies and one read | Lean for every read on one class of sites (`OneClass.one_class_read`, `plane_in_one_class`; the all-ones algebra `Locks.J_sq`); read on 1,296 of 1,296 modes, a hit under amendment 1 |
-| 8 | the cut it reads from | our world among 2,048; an interacting particle slows by `0.0205`, alike in three directions, the price of light's speed | 4, The interacting walk | Lean (step 12); computed, converged over six resolutions on the GPU kernel; the closed form `32/9` within the error, decided by PRICE-FORM-2 |
-| 9 | the momentum it leaves alone | the one momentum that costs nothing to hold | 8, What the read leaves alone | Lean (`Read.read_fixes_iff`, `Forced.origin_no_turn`), read three ways |
+The old floor-by-floor Tower (`archive/2026-12-07/`) was organised around what one external reader does to one walker. Under `RelationalEndToEnd.lean` and `FinalThree.lean`, the reader is no longer an independent physical primitive: **the world is one walk, walkers meet, and what lasts is what closes under their joint motion.** Every valid theorem and banked record of the old floors survives inside a three-part, six-paper architecture (`conformance/unify/ASTRA_PAPER_ARCHITECTURE_2026-12-15.md`) and a strict three-layer proof chain (`conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md`):
 
-**The sized floors.** What exists is forced; how much is set by the first frame, through the read's axis and
-strength, the pump's strength and the turn's scale.
+### Six-paper structure (replacing Papers 0–8)
 
-| floor | the size | campaign |
-|---|---|---|
-| 10 | how much matter over antimatter | 117, 119 to 122 |
-| 11 | the masses, the mixing, and what breaks rank one | 131, 135, 136, 87, 88 |
-| 12 | a closed set's mass past first order in the contact; one sixteen for each baryon | 139, 44, 136 |
-| 13 | the early universe's ripples | 117, 44, 133 |
-| 14 | the horizon and dark energy; the forces meet where matter was made; the proton is safe behind a wall at the horizon | 12, 38 |
+| Paper | Part | Subject | Core Lean & Conformance Records |
+|---|---|---|---|
+| **I. The Reversible Cubic Walk** | Part 1: Microscopic Geometry | One cell per frame, 5-hop palindrome, 3-frame beat, returning periods `1,2,3,4,6,8,16,32`, `CubeWalk` octahedron | `StraightLine.lean`, `OffsetWalk.lean`, `CubeWalk.lean` (**proved**) |
+| **II. Beats, Thirds, and the Sixteen** | Part 1: Microscopic Geometry | Quarter-turn budget (`6 x pi/24 = pi/4`), charge in thirds, colour closure, 16-word generation (`1 of 65,536`), three translation copies | `ReadWidth.lean`, `ReadStack.lean`, `Forced.lean`, `ForcedThree.lean`, `ClosedGroup*.lean` (**proved**) |
+| **III. Relational Closure** *(central paper)* | Part 2: Interacting Dynamics | One-body obstructions (`frame_boundary_schedule_one_class`, `heavyDoublet_comm_det`, `rank_one_no_CP`), closure witness (`P T Q != 0`), minimal reversible cyclic hull, covariant polar links & Wilson plaquette trace, `PAIR_A`/`PAIR_B` interior strata (141× corner lift) | `Read.lean`, `Locks.lean`, `WalkCPT.lean`, `RelationalEndToEnd.lean`, `FinalThree.lean` (**proved**); `ASTRA_SCREEN1_RESULTS_2026-12-15.md` (**read**) |
+| **IV. Flavor, Mixing, and CP** | Part 2: Interacting Dynamics | Three-copy return algebra, projected resolvent Schur complements `Sigma_u, Sigma_d`, scale-invariant Jarlskog `J`, light-family hierarchy | `OneClass.lean`, `LightFamilies.lean`, `FinalThree.cp_witness_nonzero` (**proved**); `RELATIONAL_RETURN_ALGEBRA1_RESULTS.md` (**read**: `PAIR_A` `PASS-MIX-NO-CP` at `L=6`) |
+| **V. The Universal Effective Cone and Gauge Dynamics** | Part 2: Interacting Dynamics | Cyclic + reflection isotropy (`FinalThree.isotropic_cone_iff`, `cyclic_reflection_forces_isotropy`), neutral vs charged cones, background-connection Hessian `K_{mu nu}^{ab}(q)` (`c_gamma^2 = Z_B/Z_E`, `alpha_R^{-1} = 4 pi Z_kin`) | `KeptLeak.lean`, `NormalGap.lean`, `CarrierSpectrum.lean`, `FinalThree.lean` (**proved**); `EFFECTIVE_CONE1_RESULTS.md` Amend 2 (`PAIR-B-ROUNDER`: `0.107%`/`0.059%`, `c_eff = 0.7545` vs `0.7605`), `EFFECTIVE_CONE2_RESULTS.md` (`0.056%` at `L=12`) (**read**) |
+| **VI. Unification, Baryogenesis, and Cosmology** | Part 3: Physical Identification | CPT charge-weighted baryogenesis, neutrino gap ratio `33.361`, first frame (`1.110 l_P`, `r = 4.8e-73`), horizon and dark energy | `FirstFillRate.lean`, `RipplesEpoch.lean`, `NuPass.lean`, `NuThirdRead.lean` (**proved**); `ITEM3_BARYO_GATE_RESULTS.md`, `FIRST_HEAT3_CELL_RESULTS.md`, `NU_DOSE1` / `KEPT_READ1` / `HOP_READ1` (**read**) |
 
-Floors 0 to 3 are mathematics of the walk and the read and can be checked with pencil, a short program or Lean.
-Floor 8 is the first number a physicist can argue with. Floors 4 to 7 and 9 are where the walk meets the
-measured world, and floors 10 to 14 are where the first frame sets how much. A floor is stated as a result; what is
-still being run is a campaign, named with what it will read (`CAMPAIGNS.md`).
+### Master proof chain (`I1–I7` $\to$ `A1–A4` $\to$ `C1–C12`)
+
+- **Layer A — Proved in Lean 4 (zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`):**
+  `EndToEndShort.short_chain`, `RelationalEndToEnd.rca_end_to_end` (`A1` closure obstruction, `A2` minimal reversible cyclic hull, `A3` covariant polar links, `A4` one-body no-gos), and `FinalThree` (`finite_density_scale`, `cp_witness_nonzero`, `isotropic_cone_iff`, `cyclic_reflection_forces_isotropy`, `wilson_trace_invariant`).
+- **Layer B — Numerically Gated (staked before unseen runs):**
+  `PAIR_A`/`PAIR_B` 141× corner lift (`ASTRA_SCREEN1_RESULTS`), `RELATIONAL-RETURN-ALGEBRA-1` (`PAIR_A` `PASS-MIX-NO-CP`), `EFFECTIVE-CONE-1` Amend 2 (`PAIR-B-ROUNDER`: `0.059%` spherical, `0.79%` speed match across 33% mass jump), `EFFECTIVE-CONE-2` (`0.056%` neutral at `L=12`, `FINITE-VOLUME-DRIFT`), `ITEM3_BARYO_GATE_RESULTS` (`Delta Q(N) = +0.2327`, equilibrium `1.39e-17`), and all banked floor/cosmology runs.
+- **Layer C — Owed Dynamical & Analytic Bridges (the exact remainder from `15/18` to `18/18`):**
+  1. **`C1–C3` (Unified microscopic operator & continuum control):** one spin-dependent, copy-coupled conditional-shift Floquet field operator on even $L = 6m$ (`src_relational_simd/`).
+  2. **`C4–C6` (Debts 1 & 3 — Rows 1 & 8, `RCA-GAUGE-CONE-1`):** background-connection Hessian $K_{\mu\nu}^{ab}(q)$ giving gapless $c_\gamma^2 = Z_B/Z_E = c_e^2$ and $\alpha_R^{-1} = 4\pi Z_{\text{kin}}$ + running.
+  3. **`C7` (Debt 2 & Row 13 — Rows 10 & 13, `RCA-FLAVOR-FD-1`):** projected resolvent Schur complements $\Sigma_u(z), \Sigma_d(z)$ in a shared weak-current basis for CKM, scale-invariant $J$, light-family/Higgs hierarchy, and neutrino masses.
+  4. **`C8–C9` (Debt 4 — Row 14):** physical baryon-number commutator `[U, B] != 0`, CP-paired few-body reaction asymmetry, washout and freeze-out $\to \eta_B \simeq 6.1 \times 10^{-10}$.
+  5. **`C10–C12` (Row 18):** emergent gravitational dynamics, cosmological background & perturbations, and observable transfer.
+
+*(Historical floor details below are preserved verbatim for provenance; every open run is named in `CAMPAIGNS.md`.)*
 
 Two questions are open, and they turn out to be one: the spectrum of the heavy states. The heavy
 states make the matter (floors 6 and 10), and through the seesaw the same states set the light neutrino

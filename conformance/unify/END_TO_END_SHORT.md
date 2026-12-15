@@ -1,5 +1,7 @@
 # End to end, short
 
+The chain is assembled in two Lean 4 entry points — `EndToEndShort.short_chain` (the seven classical links) and `RelationalEndToEnd.rca_end_to_end` + `FinalThree` (the relational closure architecture replacing the external one-body reader) — with every proved theorem (`Layer A`), banked numerical gate (`Layer B`), and owed dynamical bridge (`Layer C`, `C1–C12` in `ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md`) separated explicitly.
+
 The ledger is `END_TO_END.md`. This page is the chain in seven links, one sentence each, with the theorems and one word:
 **proved** (a theorem in Lean), **read** (a run on the kernel), **owed** (a run or a derivation the record does not hold). The Lean file is
 `lean/CIRISHolon/EndToEndShort.lean`: one theorem, `short_chain`, that states the links from the files that prove them; its two

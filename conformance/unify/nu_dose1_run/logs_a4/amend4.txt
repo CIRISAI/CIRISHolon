@@ -1,0 +1,19 @@
+grace-sched: 204436-ead55d queued: holon:c118 nu-dose1 a4 amend4, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 204436-ead55d running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_dose1_run/nudose1.mjs amend4 /home/emoore/CIRISHolon/.claude/wt-nu118/conformance/unify/nu_dose1_run/kernel
+replay: Delta_3 at h -8.442279e-11 (results -8.442279e-11), at h/2 1.770637e-11 (results 1.770637e-11): EQUAL
+  h 3.906250e-3 (lambda 0.0077973): Delta_3 -8.442279e-11  Delta_1 4.186681e-5
+  h 3.582047e-3 (lambda 0.0071513): Delta_3 -4.857732e-11  Delta_1 3.605905e-5
+  h 3.284752e-3 (lambda 0.0065587): Delta_3 -2.377619e-11  Delta_1 3.099906e-5
+  h 3.012131e-3 (lambda 0.0060152): Delta_3 -6.981595e-12  Delta_1 2.660297e-5
+  h 2.762136e-3 (lambda 0.0055166): Delta_3 4.052087e-12  Delta_1 2.279365e-5
+  h 2.532890e-3 (lambda 0.0050594): Delta_3 1.097925e-11  Delta_1 1.950074e-5
+  h 2.322670e-3 (lambda 0.0046399): Delta_3 1.501369e-11  Delta_1 1.666058e-5
+  h 2.129898e-3 (lambda 0.0042553): Delta_3 1.704165e-11  Delta_1 1.421596e-5
+  h 1.953125e-3 (lambda 0.0039024): Delta_3 1.770637e-11  Delta_1 1.211578e-5
+crossover of Delta_3 at h 2.853946e-3 (lambda 0.0056998); margin h / h_cross = 1.3687
+Delta_1 on the grid: positive at every h (no crossover)
+lambda* = 0.946455 (h 6.409865e-1): Delta_3 1.027813e-5  Delta_1 3.417493e-5  F_min 0.565889
+M3-ONE: h1 = ln 2: G_with 1.473561249e-5  G_against 2.651737450e-5  Delta_3 1.178176e-5  F_min 0.565410  bar 2 z_G 9.6730e-14
+M3-ONE BRANCH: DOSE-AGAINST
+C1 at h1: Delta_1 2.600795e-5 (WITH-STANDS)
+grace-sched: 204436-ead55d done: rc 0, 5 s, need 0.01 GB (memory.peak 0.01, estimate 2)

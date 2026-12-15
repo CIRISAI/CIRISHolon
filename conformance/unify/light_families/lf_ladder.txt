@@ -1,0 +1,13 @@
+grace-sched: 195017-171bb3 queued: holon:light-families ladder, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 195017-171bb3 running (cap 2.0 GB, KSM merge on): nice -n 19 bash /tmp/claude-1000/s/315028387226/scratchpad/lfl.sh
+critical points y_k: -2.16344653e+0 -1.07370036e+0 0.00000000e+0 1.07370036e+0 2.16344653e+0; sum_J 1/(a_J - y_k): -2.22e-15 1.67e-15 2.22e-16 -1.78e-15 2.22e-15
+c_k = gamma_k Gamma_h / Delta^2: 2.04719680e+0 2.48304773e+0 2.60617761e+0 2.48304773e+0 2.04719680e+0; by -24 P / P'': 2.04719680e+0 2.48304773e+0 2.60617761e+0 2.48304773e+0 2.04719680e+0
+sum c_k 1.16666667e+1 against 35/3 = 1.16666667e+1
+ascending: 2.04719680e+0 2.04719680e+0 2.48304773e+0 2.48304773e+0 2.60617761e+0; lowest / highest 7.85516996e-1; middle pair / highest 9.52754609e-1; r = lowest / median(other four) 8.24469373e-1
+L 15 turn 0.0000213623046875: |Delta| / turn median 1.88495524e+1 (1.88466271e+1 to 1.88524698e+1) against 6 pi = 1.88495559e+1; largest step's departure from the mean step, over the mean: median 4.02326673e-4, largest 6.20582222e-4
+L 15 turn 0.00008544921875: |Delta| / turn median 1.88494993e+1 (1.88377206e+1 to 1.88611520e+1) against 6 pi = 1.88495559e+1; largest step's departure from the mean step, over the mean: median 1.60665330e-3, largest 2.49669340e-3
+L 21 turn 0.0000152587890625: |Delta| / turn median 1.88495537e+1 (1.88475020e+1 to 1.88515967e+1) against 6 pi = 1.88495559e+1; largest step's departure from the mean step, over the mean: median 2.63076680e-4, largest 4.35052482e-4
+L 21 turn 0.00006103515625: |Delta| / turn median 1.88495199e+1 (1.88412650e+1 to 1.88576363e+1) against 6 pi = 1.88495559e+1; largest step's departure from the mean step, over the mean: median 1.05265626e-3, largest 1.74662499e-3
+L 27 turn 0.000011867947048611111: |Delta| / turn median 1.88495548e+1 (1.88479045e+1 to 1.88512036e+1) against 6 pi = 1.88495559e+1; largest step's departure from the mean step, over the mean: median 1.56984513e-4, largest 3.50184786e-4
+L 27 turn 0.000047471788194444445: |Delta| / turn median 1.88495375e+1 (1.88429187e+1 to 1.88561337e+1) against 6 pi = 1.88495559e+1; largest step's departure from the mean step, over the mean: median 6.27449753e-4, largest 1.40439532e-3
+grace-sched: 195017-171bb3 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)

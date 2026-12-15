@@ -27,7 +27,7 @@ After:
 ## 6a. `CAMPAIGNS.md`, campaign 118, a line
 
 > READ-STACK (2026-12-15, `conformance/unify/READ_STACK.md`, `NU_DOSE1_RESULTS_A5.md`, `_A7.md`, `_A8.md`;
-> `lean/CIRISHolon/ReadStack.lean`, 8 theorems, `NuThirdRead.lean`, 7, `NuShareStrength.lean`, 7, zero errors): NU-DOSE-1's
+> `lean/CIRISHolon/ReadStack.lean`, 7 theorems, `NuThirdRead.lean`, 7, `NuShareStrength.lean`, 7, zero errors): NU-DOSE-1's
 > window, the walk taking the third pattern with the read, is `lambda` from `0.0056998` to `0.6242268` (amendments 4, 5:
 > EDGE at `h = 0.3741313`); at `3/16`, `1/3`, `1/2` (amendment 7) and at a frame's third in both measures, `0.1339746` and
 > `1/3` (amendment 8, read twice, byte-equal), WITH; so on one frame repeated with a fresh reader each frame, `s = 1` and

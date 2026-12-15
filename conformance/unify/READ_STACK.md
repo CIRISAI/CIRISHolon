@@ -1,6 +1,6 @@
 # READ-STACK: how three frames' reads stack, and the regime NU-DOSE-1 reads
 
-`lean/CIRISHolon/ReadStack.lean` (8 theorems, zero errors, no `sorry`; the plant `cos (pi/6)^3 = 0` refused). Records:
+`lean/CIRISHolon/ReadStack.lean` (7 theorems, zero errors, no `sorry`; the plant `cos (pi/6)^3 = 0` refused). Records:
 `NU_DOSE1_RESULTS_A4.md`, `_A5.md`, `_A7.md`, `_A8.md`. Campaign 118. Findings only.
 
 ## The read, smallest piece first

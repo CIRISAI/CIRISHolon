@@ -162,14 +162,29 @@ origin constants uncancelled (`-1/(72 pi^2)` against `+1/(24 pi^2)` at factor `9
 
 ## 5c. What the derivation forecasts for PARTNER-SPEED-1 line D (before it is read)
 
-- **Not ONE-SPEED by identity.** `|d_tot| <= b` at strength one would need an isolated zero of `d_tot` to land within
-  `b = 2e-5` of strength one; nothing in the walk puts it there.
-- **The sign is not forced by the derivation.** An estimate from the derivation's shares, on the first-order carrier
-  (HAND-6's numbers): light's selectron line at half the word's zone part plus `C_O^sel / 2`, `0.0189734`; the
-  electron's partner loop at its gauge loop's principal value with the origin constant turned, `0.0298133`. The
-  partners move `d` by `-0.0108399`, giving `d_tot = +0.0019374`: LIGHT-SLOWER. The estimate's own error is of the size
-  of its parts (the electron's two loops sit `14 %` apart on LORENTZ2's split single frame, `0.0885` against `0.0776`;
-  line D's carrier is the compounded one), so the forecast branch is LIGHT-SLOWER with LIGHT-FASTER not excluded.
+Host `one_speed/one_speed_hold.mjs` (forms F6, 3b3a3a1d), output `one_speed/RUN_HOLD.txt`; inputs HAND-6's ladder and
+weights only.
+
+**What is fixed.** On the first-order carrier write the words' difference `d_w = a_w + L`, `L = (w / 24 pi^2)
+ln(1 / (lambda - 0.794481))`. The words' regular part is flat across the window: `a_w = 0.0751, 0.0794, 0.0800,
+0.0800, 0.0798` at `0.82, 0.86, 0.90, 0.95, 1`. The partners add `L / 2` (fixed by the weights) and a regular part `c`
+(free): `d_tot = a_w + (3/2) L + c`.
+
+- **The partners' weights move the zero up in strength, and alone they move it out of the window.** `L / 2 < 0`
+  throughout `(0.794481, 1]` (`-0.0335279` at strength one); with `c = 0`, `d_tot < 0` at every ladder strength
+  (`-0.158, -0.094, -0.063, -0.038, -0.0208`): no zero in the window.
+- **The sign at strength one is the free part's.** `d_tot(1) > 0` exactly when `c(1) > c* = 0.0207506`; then the zero
+  sits at `lambda_z(c)`, for `c` constant over the window: `0.99984, 0.99595, 0.98654, 0.97185, 0.94583, 0.92383,
+  0.90503, 0.87564, 0.85450` at `c = 0.0208, 0.022, 0.025, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10`. The zero returns to the
+  words' `0.946455` at `c = 0.039736` (the words' own zero by this interpolation: `0.945783`).
+- **Not ONE-SPEED by identity:** that branch needs `lambda_z` within reach of `b = 2e-5` of strength one, a band of
+  `c` about `5e-6` wide at `c*`.
+- **The estimate from the shares** (light's selectron line at half the word's zone part plus `C_O^sel / 2`, the
+  electron's partner loop at its gauge loop's principal value with the origin constant turned) gives `c(1) = 0.0226886`,
+  above `c*` by `0.0019`: LIGHT-SLOWER, with the zero at about `0.994`. Its error is of the size of its parts (the
+  electron's two loops sit `14 %` apart on LORENTZ2's split single frame), so LIGHT-FASTER is not excluded. Line D reads
+  on the compounded carrier, where no node closes in `(0, 1]` (`CompoundKeep.no_closing`): there `d_tot(1) > 0` exactly
+  when `delta_gamma^phi(1) - delta_f^Y(1) > -d_H8`, and the logarithm is the one at `lambda -> 0`.
 
 ## 6. What this answers for the two rows
 
@@ -179,6 +194,33 @@ origin constants uncancelled (`-1/(72 pi^2)` against `+1/(24 pi^2)` at factor `9
   delta_f^Y` on the compounded carrier at strength one; its sign decides whether the window holds the zero.
 - **The early universe.** The answer "nothing has to hold it" does not stand: with the partners in, one price is a
   property of one strength. The owed clause stays as it is named.
+
+## 7. Does a price difference move the read's strength? (the first way of paying the row)
+
+**No: the walk gives no flow of the strength.** The read is a reversible step with a bath: the unitary `U(n, theta)` on
+the thing and a fresh bath `|0>`, traced to `cos^2 theta rho + sin^2 theta (n.sigma) rho (n.sigma)`
+(`Antiparticle.dilatedRead_eq_kraus`), the read of keep `cos 2 theta` (`Read.read_mixture`). The weights depend on
+`theta` alone and the bath is fresh every frame, so the keep a frame applies is `cos 2 theta` on every state
+(`Read.read_across`): what the thing carries, a mismatch of light's and the electron's speeds included, enters the
+frame's output and never its keep. The strength is a constant of the frame on every definition the record holds; a
+speed difference changes phases, and the strength over one frame is unchanged. The fixed points and their stability are
+then not defined; the owed clause stands as named: what holds the read's strength at the one-price strength from the
+last move on, the ripples asking the hand under `1.21e-5` from frame `2.140e4` (117, 44, 133). What any such hold has
+to give, from the signs on the record: `d_tot` crosses its zero in the window upward, so a mechanism that lowers the
+strength where light is slower (`d_tot > 0`) holds it there stably, and one that raises it there drives it away.
+
+**Is `0.946455` a stationary point of a quantity the record defines? No match** (host F6; bar `1e-3`):
+- `K_b(lambda, k)` and the held state's upkeep a beat (the same function at its mode) rise strictly with the strength:
+  `dK_b/dlambda = sum_s p_s prod_{t != s} (1 - lambda p_t)`, least `4.5e-5` over the 35 nodes and a `48^3` grid in the
+  window; zone mean `0.0534` at `0.946455`. No stationary point.
+- The first-order carrier's half-gaps peak at `0.883573` (`(pi, pi, 0)`, `G/3 = 16/3`), `0.970031` (the orbit at
+  `theta`, `G/3 = 1.6193`), `0.981748` (`(pi, pi, pi)`, `8`) and `0.993102` (the orbit at `pi - theta`, `7.9085`); the
+  carrier's least node half-gap peaks at `0.89128`. Nearest to `0.946455`: `0.0236` away.
+- The compounded carrier's node half-gap is `K_b` itself: no stationary point.
+- The fill's kept share and the write's share do not depend on the strength.
+
+So the words-only one-price strength is not singled out by the hold, the leak, the gaps, the fill or the write, and
+with the partners in it moves (section 5c).
 
 ## Proposed text (not entered; the research lead's to rule)
 

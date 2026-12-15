@@ -60,6 +60,11 @@ The lane's `kappa_s - kappa_f = 1/2` holds; the carrier's own constant is now th
 Handed to the spectrum lane (`pay-higgs-instrument`) to run with `1/alpha_U = 8 pi - 8/pi` at `M*`, HALF-1's common
 scale and SPLIT-SPECTRUM-1's root. Not run here.
 
+**The read** (the lane's SPLIT-SPECTRUM-2 amendment 1, line E-D, `1f407392`, `bef7f457` on `unify/split-spectrum-2`;
+gates green, made twice with equal bytes): NO-ROOT. On SPLIT-1's grid (67 Ok, 30 Err) `1/alpha_em(M_Z) - 127.951` runs
+`-6.34` to `-9.22`; at one common scale no root on `[300, 5000]` GeV. At `1/alpha_U^DR(M*) = 22.5863` no partner
+scale gives the measured `alpha_em`.
+
 ## 4. The record behind each step
 
 | step | premise | kind |

@@ -1,0 +1,54 @@
+grace-sched: 004654-e27614 queued: holon:c131 lf_turnone, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 004654-e27614 running (cap 2.0 GB, KSM merge on): nice -n 19 bash /tmp/claude-1000/s/315028387226/scratchpad/lft.sh
+quadratic ladder J^2 - 6J on J = 0..5: distinct values 0, -5 (x2), -8 (x2), -9
+three even levels, gamma Gamma_h in units of ((2 pi^2/9) eps^2 d2)^2: 1.489147e+0 1.209033e+1 2.297608e+1; sum 3.655556e+1 against 4 Var = 3.655556e+1
+ratios: lowest/highest 6.481293e-2, middle/highest 5.262136e-1, lowest/middle 1.231685e-1
+lf_turnone modes L15/T0s0x12.flev L 15 eps 0.001 t 0.5: 72 modes; Gamma_h 1.132350e-1
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.999935e+0 (-5.999946e+0 to -5.999925e+0); largest residual over 9 beta: median 4.213064e-5
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 1.482865e-6, the lowest 9.615394e-8
+  three even levels, over the highest: lowest 6.484349e-2, middle 5.263785e-1 (72 modes with three)
+lf_turnone modes L15/T0s0x12.flev L 15 eps 0.001 t 0.0038986: 72 modes; Gamma_h 7.286132e-4
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.999935e+0 (-5.999946e+0 to -5.999925e+0); largest residual over 9 beta: median 4.213064e-5
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 3.581530e-2, the lowest 2.322384e-3
+  three even levels, over the highest: lowest 6.484349e-2, middle 5.263785e-1 (72 modes with three)
+lf_turnone modes L15/T0s0x12.flev L 15 eps 0.021411882388725895 t 0.5: 72 modes; Gamma_h 1.132350e-1
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.972286e+0 (-5.978765e+0 to -5.965807e+0); largest residual over 9 beta: median 1.806409e-2
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 2.477433e-1, the lowest 1.963232e-2
+  three even levels, over the highest: lowest 7.951748e-2, middle 6.014753e-1 (72 modes with three)
+lf_turnone modes L15/T0s0x12.flev L 15 eps 0.021411882388725895 t 0.0038986: 72 modes; Gamma_h 7.286132e-4
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.972286e+0 (-5.978765e+0 to -5.965807e+0); largest residual over 9 beta: median 1.806409e-2
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 5.983687e+3, the lowest 4.741749e+2
+  three even levels, over the highest: lowest 7.951748e-2, middle 6.014753e-1 (72 modes with three)
+lf_turnone modes L21/T0s0x12.flev L 21 eps 0.001 t 0.5: 108 modes; Gamma_h 8.178687e-2
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.999910e+0 (-5.999926e+0 to -5.999889e+0); largest residual over 9 beta: median 5.879855e-5
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 3.153475e-6, the lowest 2.044959e-7
+  three even levels, over the highest: lowest 6.485558e-2, middle 5.264437e-1 (108 modes with three)
+lf_turnone modes L21/T0s0x12.flev L 21 eps 0.001 t 0.0038986: 108 modes; Gamma_h 5.310289e-4
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.999910e+0 (-5.999926e+0 to -5.999889e+0); largest residual over 9 beta: median 5.879855e-5
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 7.480321e-2, the lowest 4.850824e-3
+  three even levels, over the highest: lowest 6.485558e-2, middle 5.264437e-1 (108 modes with three)
+lf_turnone modes L21/T0s0x12.flev L 21 eps 0.021411882388725895 t 0.5: 108 modes; Gamma_h 8.178687e-2
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.942665e+0 (-5.968986e+0 to -5.932965e+0); largest residual over 9 beta: median 3.742284e-2
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 5.104983e-1, the lowest 4.157954e-2
+  three even levels, over the highest: lowest 9.715733e-2, middle 6.935164e-1 (108 modes with three)
+lf_turnone modes L21/T0s0x12.flev L 21 eps 0.021411882388725895 t 0.0038986: 108 modes; Gamma_h 5.310289e-4
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.942665e+0 (-5.968986e+0 to -5.932965e+0); largest residual over 9 beta: median 3.742284e-2
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 1.210947e+4, the lowest 9.863033e+2
+  three even levels, over the highest: lowest 9.715733e-2, middle 6.935164e-1 (108 modes with three)
+lf_turnone modes L27/T0s0x12.flev L 27 eps 0.001 t 0.5: 108 modes; Gamma_h 6.397407e-2
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.999968e+0 (-6.000436e+0 to -5.999943e+0); largest residual over 9 beta: median 3.691956e-5
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 1.409454e-6, the lowest 9.137227e-8
+  three even levels, over the highest: lowest 6.482814e-2, middle 5.262957e-1 (108 modes with three)
+lf_turnone modes L27/T0s0x12.flev L 27 eps 0.001 t 0.0038986: 108 modes; Gamma_h 4.175974e-4
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.999968e+0 (-6.000436e+0 to -5.999943e+0); largest residual over 9 beta: median 3.691956e-5
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 3.307831e-2, the lowest 2.144405e-3
+  three even levels, over the highest: lowest 6.482814e-2, middle 5.262957e-1 (108 modes with three)
+lf_turnone modes L27/T0s0x12.flev L 27 eps 0.021411882388725895 t 0.5: 108 modes; Gamma_h 6.397407e-2
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.985581e+0 (-6.114934e+0 to -5.975107e+0); largest residual over 9 beta: median 1.623472e-2
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 2.628016e-1, the lowest 1.892645e-2
+  three even levels, over the highest: lowest 7.201803e-2, middle 5.641821e-1 (108 modes with three)
+lf_turnone modes L27/T0s0x12.flev L 27 eps 0.021411882388725895 t 0.0038986: 108 modes; Gamma_h 4.175974e-4
+  alpha/beta of the phases' fit (the ladder J^2 - 6J has -6): median -5.985581e+0 (-6.114934e+0 to -5.975107e+0); largest residual over 9 beta: median 1.623472e-2
+  light levels through the heavy copy: 2 of 5 take nothing (median); the highest over Gamma_h median 6.167660e+3, the lowest 4.441827e+2
+  three even levels, over the highest: lowest 7.201803e-2, middle 5.641821e-1 (108 modes with three)
+grace-sched: 004654-e27614 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)

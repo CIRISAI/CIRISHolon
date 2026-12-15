@@ -58,7 +58,8 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
    `E2_sym(k; q) = -V0^2 [cot omega_k - (1/2) sum_+- cot((omega_k + omega_{k+-q}) / 2)]`, zero at `q = 0` pointwise
    (`pair_form_uniform`), the charged scalar's pair creation in the continuum (`pair_form_continuum`). On the carrier
    `kappa_k = 2 cos Phi_k`, `cos Phi = s cos K_b` (`s` the beat's half trace, `K_b` HAND-8's F3 at strength one), two
-   selectrons: `I_phi^sel(k; q) = 2 E2_sym(k; q) / V0^2`.
+   selectrons: per unit of the word's `phi` (`V = 3 phi`), `I_phi^sel(k; q) = 18 E2_sym(k; q) / V0^2` (the second review's
+   F1; `2 E2_sym / V0^2` is per unit of `V`).
    Earlier wording of this item, kept for the record: At `q != 0`, `E[A]` and `U[A]` do not commute, so `K[A] = (1/2)
    (tr_spin W[A] + h.c.)` is not proportional to `1` on the mirror index; the time component enters LORENTZ2 T1''s
    pencil with the Krein norm and the charge `e^{-3 i phi}` a beat. To write: `K[A]` to second order in `A`, the

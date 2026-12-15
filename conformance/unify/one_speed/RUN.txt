@@ -1,0 +1,22 @@
+grace-sched: 005929-55b195 queued: holon:one-speed host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 005929-55b195 running (cap 2.5 GB, KSM merge on): nice -n 19 node one_speed.mjs
+ONE-SPEED host (forms 4c09770e). Strengths 0.31, 0.67, 0.88, 1.13 ; points per strength 250 ; LCG seed 20261215
+F1  carrier unitary check |U U^dag - 1|         1.78e-15
+F1  |W + W^dag - 2 S 1|  (4 by 4)                4.44e-16
+F1  |W^2 - 2 S W + 1|    (4 by 4)                2.00e-15
+F2  2 by 2: |W Q - Q B|, |R W - B R|, |R Q - (alpha + beta B)|, |Q R - (alpha + beta U)|, |P^2 - (1 - S^2)|
+     2.25e-15  2.39e-15  3.14e-15  2.72e-15  1.78e-15
+F2  4 by 4: |W Q - Q B|, |R W - B R|, |R Q - (alpha + beta B)|, |P^2 - (1 - S^2)|
+     2.01e-15  4.58e-15  3.95e-15  2.00e-15
+P-F1 (mirror V = U): |W + W^dag - 2 S 1| = 1.68e+0 |W^2 - 2SW + 1| = 1.42e+0 CONVICTED
+P-F2 (Q with X + 2S): |W Q - Q B| = 8.35e+0 (2x2) 6.86e+0 (4x4) CONVICTED
+F3  c_E      word       raw 0.1666800023 0.1666700001 0.1666675000 0.1666668750  extrapolated 0.166666666667  (last step 1.8e-13)
+F3  c_B      word       raw 0.1666933402 0.1666733338 0.1666683334 0.1666670833  extrapolated 0.166666666667  (last step 1.7e-13)
+F3  c_E^sel  selectrons raw 0.0833533390 0.0833383337 0.0833345834 0.0833336458  extrapolated 0.083333333334  (last step 4.7e-13)
+F3  c_B^sel  selectrons raw 0.0833400011 0.0833350001 0.0833337500 0.0833334375  extrapolated 0.083333333333  (last step 2.2e-14)
+F3  ratios: c_E^sel / c_E = 0.5000000000   c_B^sel / c_B = 0.5000000000   c_E - c_B = -4.19e-15   c_E^sel - c_B^sel = 7.38e-13
+F3  as multiples of 1/(4 pi): c_E 2.09439510  c_E^sel 1.04719755
+P-F3 (pair sum halved in Phi_E^sel): tail 2.625e+4  ratio 1.575e+5 CONVICTED
+F5  |(Phi_E^sel - Phi_B^sel) + (Phi_E - Phi_B)| over 1e5 points: max 1.82e-12  relative 3.12e-8
+P-F5 (selectrons' pair sum halved): max residual 1.00e+0 CONVICTED
+grace-sched: 005929-55b195 done: rc 0, 1 s, need 0.02 GB (memory.peak 0.03, estimate 1)

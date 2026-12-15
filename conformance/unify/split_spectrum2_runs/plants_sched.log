@@ -1,0 +1,3 @@
+grace-sched: 011115-4c1260 queued: holon:split2 plants, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 011115-4c1260 running (cap 2.5 GB, KSM merge on): ./plants.sh
+grace-sched: 011115-4c1260 done: rc 0, 634 s, need 0 GB (memory.peak 0, estimate 1)

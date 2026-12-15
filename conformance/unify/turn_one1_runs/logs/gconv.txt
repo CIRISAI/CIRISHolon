@@ -1,0 +1,2 @@
+P-CONV (the bar over 2^20 at L21 O11): 0 of 108 converge: CONVICTED
+G-CONV GREEN: 96 of 96 cells every mode converged; P-CONV CONVICTED

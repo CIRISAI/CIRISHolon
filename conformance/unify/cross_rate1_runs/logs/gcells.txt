@@ -1,15 +1,30 @@
-G-ONE box 21, C0x18: one rate at 54, 54, 0 of 108 (o_1, o_2, e_2) RED
-G-ONE box 21, C18: one rate at 54, 54, 0 of 108 (o_1, o_2, e_2) RED
-G-ONE box 21, C2x18: one rate at 72, 72, 0 of 108 (o_1, o_2, e_2) RED
-G-ONE box 27, C0x18: one rate at 54, 54, 36 of 108 (o_1, o_2, e_2) RED
-G-ONE box 27, C18: one rate at 54, 54, 18 of 108 (o_1, o_2, e_2) RED
-G-ONE box 27, C2x18: one rate at 54, 54, 0 of 108 (o_1, o_2, e_2) RED
+amendment 1: box 15 C18 o_1: form one rate at 72, walk at 72 of 72
+amendment 1: box 15 C18 o_2: form one rate at 72, walk at 72 of 72
+amendment 1: box 15 C18 e_2: form one rate at 72, walk at 72 of 72
+amendment 1: box 21 C0x18 o_1: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 21 C0x18 o_2: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 21 C0x18 e_2: form one rate at 0, walk at 0 of 108; TWO-LEVEL: the amended test adds 108, one rate now at 108
+amendment 1: box 21 C18 o_1: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 21 C18 o_2: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 21 C18 e_2: form one rate at 0, walk at 0 of 108; TWO-LEVEL: the amended test adds 108, one rate now at 108
+amendment 1: box 21 C2x18 e_2: form one rate at 0, walk at 0 of 108; TWO-LEVEL: the amended test adds 36, one rate now at 36
+amendment 1: box 27 C0x18 o_1: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 27 C0x18 o_2: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 27 C0x18 e_2: form one rate at 36, walk at 36 of 108; TWO-LEVEL: the amended test adds 72, one rate now at 108
+amendment 1: box 27 C18 o_1: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 27 C18 o_2: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 27 C18 e_2: form one rate at 18, walk at 18 of 108; TWO-LEVEL: the amended test adds 90, one rate now at 108
+amendment 1: box 27 C2x18 o_1: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 27 C2x18 o_2: form one rate at 54, walk at 54 of 108; TWO-LEVEL: the amended test adds 54, one rate now at 108
+amendment 1: box 27 C2x18 e_2: form one rate at 0, walk at 0 of 108; TWO-LEVEL: the amended test adds 90, one rate now at 90
+amendment 1: two-level cells 21|C0x18|1, 21|C0x18|2, 21|C0x18|4, 21|C18|1, 21|C18|2, 21|C18|4, 21|C2x18|4, 27|C0x18|1, 27|C0x18|2, 27|C0x18|4, 27|C18|1, 27|C18|2, 27|C18|4, 27|C2x18|1, 27|C2x18|2, 27|C2x18|4
+G-START GREEN (135 of 135 cell-starts)
+G-ONE box 21, C2x18: one rate at 72, 72, 36 of 108 (o_1, o_2, e_2) RED
 G-SAME o_1: law box 15 72 of 72 (median p 1.999); box 21 108 of 108 (median p 1.998); box 27 108 of 108 (median p 1.998); names by cell p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o p1o/p1o/p1o: GREEN
 G-SAME o_2: law box 15 72 of 72 (median p 1.998); box 21 108 of 108 (median p 1.997); box 27 108 of 108 (median p 1.998); names by cell p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o p2o/p2o/p2o: GREEN
-G-SAME e_2: law box 15 54 of 72 (median p 3.695); box 21 90 of 108 (median p 3.837); box 27 72 of 108 (median p 3.845); names by cell p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/-/p2e p2e/-/p2e p2e/-/-: RED
-G-FORM box 21, C0x18: medians 1.00013, 1.00011, NaN RED
-G-FORM box 21, C18: medians 1.00048, 1.00037, NaN RED
-G-FORM box 21, C2x18: medians 1.00075, 1.00106, NaN RED
-G-FORM box 27, C2x18: medians 1.00013, 1.00085, NaN RED
-G-FORM medians NaN to NaN over 45 cells
-G-ONE RED; G-SAME o_1 GREEN, o_2 GREEN, e_2 RED; G-FORM RED
+G-SAME e_2: law box 15 54 of 72 (median p 3.695); box 21 90 of 108 (median p 3.837); box 27 72 of 108 (median p 3.845); names by cell p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e p2e/p2e/p2e: GREEN
+G-FORM box 27, C0x18: medians 0.92336, 0.93317, 1.17585 RED
+G-FORM box 27, C18: medians 0.92354, 0.96824, 1.17936 RED
+G-FORM box 27, C2x18: medians 0.99969, 0.93312, 1.18226 RED
+G-FORM medians 0.92336 to 1.18226 over 45 cells
+G-ONE RED; G-SAME o_1 GREEN, o_2 GREEN, e_2 GREEN; G-FORM RED

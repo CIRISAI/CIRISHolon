@@ -63,7 +63,28 @@ the lead, 2026-12-14. Three are landed; three are owed, and the stake does not f
    (tr_spin W[A] + h.c.)` is not proportional to `1` on the mirror index; the time component enters LORENTZ2 T1''s
    pencil with the Krein norm and the charge `e^{-3 i phi}` a beat. To write: `K[A]` to second order in `A`, the
    seagull, the Ward identity (a G-W3-type gate) and light massless with the seagull in (a G-Z5-type gate).
-5. **The scalar cone's origin constant (B5).** The continuum massless complex scalar's static responses on the sphere,
+4b. **The link half, closed (2026-12-14; `holon-kernel-ref/examples/partner_link.rs`, on HAND-5's and HAND-8's referee
+   from ca3eb207 with `vertices5f` added).** G-K0: `K0 = kappa 1` at 500 points (residual 0; `kappa = 2 s cos K_b` to
+   4.4e-16; P-K0 convicts at 3.3). G-CHARGE: a uniform scalar is the phase `-i c` on the word's frame with `c = 3` a beat to
+   1e-15 (the selectrons' time links carry `V = 3 phi` a beat). G-WARD pointwise: `K1(q=0) = -d_a kappa`,
+   `K2(q=0) = d_a^2 kappa` to 2.3e-7 at 600 checks (P-WARD, the mass undressed, convicts at 2.7). G-MASSLESS: with these the
+   `q -> 0` integrand is `(arccos(kappa/2))''`, zero on the zone; the grid's zone mean falls as the origin cone's error
+   (-2.22e-3, -1.12e-3, -4.92e-4, -2.20e-4 at N = 16, 24, 32, 48).
+
+5. **The scalar cone's origin constants (formula committed before its host).** Near the origin the selectron is the
+   continuum complex scalar with `omega = 3|k|` a beat, `kappa = 2 - omega^2`, `f'(kappa) = -1/(2 omega)`,
+   `f'[kappa, kappa'] = -1/(2 omega omega' (omega + omega'))`, the time link `V = 3 phi`, the link vertex
+   `K1 = 9 (2k + q)_a`, `K2 = -18`, two selectrons. In HAND-6's normalisation (`-q (I_phi,even - I_phi,0)/6 -> Phi_E`,
+   `q (I_A,even - I_A,0)/6 -> Phi_B`, `u = k/q`, `u' = u +- e`):
+   `Phi_E^sel(u; e_a) = 1/|u| - sum_+- 1/(|u| + |u'|)`;
+   `Phi_B^sel(u; a, e_j) = u_a^2/|u|^3 ... ` written exactly as `n_a^2/|u| - sum_+- u_a^2 / (|u| |u'| (|u| + |u'|))`
+   (`j` orthogonal to `a`); the longitudinal `Phi_L^sel(u; a) = n_a^2/|u| - sum_+- (u_a +- 1/2)^2 / (|u| |u'| (|u| + |u'|))`,
+   `u' = u +- e_a`. The electric log's coefficient is half the word's (mean `1/12` against `1/6` on the sphere): the
+   complex scalar's share of the running against a two-component fermion's, `1/3` against `2/3`.
+   `C_O^sel = lim_U (2 pi)^-3 int_{|u|<U} [Phi_E^sel - Phi_B^sel] d^3u`, `C_long^sel = lim_U (2 pi)^-3 int Phi_L^sel`; the
+   host reproduces the word's `C_O = -1/(40 pi^2)` and `C_long = 1/(30 pi^2)` from HAND-6's forms as its gate.
+   Earlier wording of item 5:
+5-old. **The scalar cone's origin constant (B5).** The continuum massless complex scalar's static responses on the sphere,
    in HAND-6's normalisation of `S`, giving `C_O^phi` and `C_long^phi` as HAND-6's survey gave `-1/(40 pi^2)` and
    `1/(30 pi^2)`; its forms `Phi_E^phi`, `Phi_B^phi` and the origin's mean (the scalar cone is not covered by
    `ConeCount.origin_cancels`). Needs item 4's normalisation.

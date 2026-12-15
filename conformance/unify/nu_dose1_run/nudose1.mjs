@@ -205,19 +205,24 @@ if (stage === 'fork') {
     const Bm = bq(block('fork', L, mb.k, FRAME, NREAD, MID), L);
     const U = m2(Bm[mb.m]);
     const P = mb.P;
-    const ret = offId(mpow(U, P)) <= 64 * EPS;
+    // amendment 2: the bar at d frames is d (ulp(k1 + q_m) + 40 eps)
+    const k1 = Math.abs(momentum(mb)[1]);
+    const ulp = 2 ** (Math.floor(Math.log2(k1 || 1)) - 52);
+    const bar = (d) => d * (ulp + 40 * EPS);
+    const dev = offId(mpow(U, P));
+    const ret = dev <= bar(P);
     const divs = []; for (let d = 1; d < P; d++) if (P % d === 0) divs.push(d);
-    const early = divs.filter((d) => offId(mpow(U, d)) <= 64 * EPS);
+    const early = divs.filter((d) => offId(mpow(U, d)) <= bar(d));
     const v = vel(momentum(mb));
     const vok = Math.abs(v[1] - mb.v1) <= 1e-12;
     const bd = band(Bm[mb.m]);
-    say(`  ${name}: k (${momentum(mb).map((x) => x.toFixed(6)).join(', ')}) returns at ${P}: ${ret}; earlier at [${early}]; v1 ${v[1].toFixed(12)} (table ${mb.v1.toFixed(12)}); cos omega ${bd.cosw.toFixed(12)}`);
+    say(`  ${name}: k (${momentum(mb).map((x) => x.toFixed(6)).join(', ')}) returns at ${P}: ${ret} (deviation ${e(dev, 3)}, bar ${e(bar(P), 3)}); earlier at [${early}]; v1 ${v[1].toFixed(12)} (table ${mb.v1.toFixed(12)}); cos omega ${bd.cosw.toFixed(12)}`);
     green = green && ret && early.length === 0 && vok;
     B[name] = Bm;
   }
   // the plant: the third orbit's with member at m = 3
   const Up = m2(B.third_with[3]);
-  const plant = offId(mpow(Up, 6)) > 64 * EPS;
+  const plant = offId(mpow(Up, 6)) > 6 * (2 ** (Math.floor(Math.log2(Math.abs(momentum(MEMBERS.third_with, 3)[1]))) - 52) + 40 * EPS);
   say(`  plant (third with at m = 3): returns at 6: ${!plant}`);
   judge('G-MODE', green, plant);
 } else if (stage === 'zero') {

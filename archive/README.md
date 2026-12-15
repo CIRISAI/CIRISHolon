@@ -307,3 +307,10 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | `PRIOR_ART.md` | the prior art before C67 | `PRIOR_ART.md`: C67, the eight corners as the lattice doublers |
+
+## 2026-12-14i
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman with the ripples' angle owed | `STEELMAN.md`: the early-universe row and the paragraph under the score, the angle derived |
+| `CLAUDE.md` | the stance with the ripples' angle owed | `CLAUDE.md`: the maximal, "In part" |

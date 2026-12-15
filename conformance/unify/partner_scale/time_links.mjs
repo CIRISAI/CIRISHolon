@@ -31,23 +31,36 @@ const cot = (x) => Math.cos(x) / Math.sin(x);
 
 const g = Array.from({ length: N }, (_, j) => -PI + (j + 0.5) * 2 * PI / N);
 const h = 2 * PI / N;
-function zone(q, opts = {}) { // q along axis 0, as a vector length
+// the phase on the grid, and shifts by whole grid steps with the zone's period (the beat walk and K_b are 2 pi periodic)
+const NN = N * N * N, at = (i, j, k) => ((i % N + N) % N) * N * N + j * N + k;
+const PH = new Float64Array(NN);
+for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) PH[at(i, j, k)] = phase([g[i], g[j], g[k]]);
+function zoneSteps(m, opts = {}) { // q = m grid steps along axis 0
   let sym = 0, mode = 0;
-  for (const x of g) for (const y of g) for (const z of g) {
-    const w = phase([x, y, z]), wp = phase([x + q, y, z]), wm = phase([x - q, y, z]);
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) {
+    const w = PH[at(i, j, k)], wp = PH[at(i + m, j, k)], wm = PH[at(i - m, j, k)];
     const kap = 2 * Math.cos(w), kp = 2 * Math.cos(wp), km = 2 * Math.cos(wm);
     const sw = opts.seagull === false ? 0 : cot(w);
     sym += -2 * (sw - 0.5 * (cot((w + wp) / 2) + cot((w + wm) / 2)));
     const two = opts.dropTwo ? 1 : 2;
     mode += -2 * (cot(w) + two * Math.sin(w) * (1 / (kap - kp) + 1 / (kap - km)));
   }
-  return { sym: sym / (N * N * N), mode: mode / (N * N * N) };
+  return { sym: sym / NN, mode: mode / NN };
+}
+function zone(q, opts = {}) { // off-grid q (G-W9 ii): pair form only
+  let sym = 0;
+  for (const x of g) for (const y of g) for (const z of g) {
+    const w = phase([x, y, z]), wp = phase([x + q, y, z]), wm = phase([x - q, y, z]);
+    const sw = opts.seagull === false ? 0 : cot(w);
+    sym += -2 * (sw - 0.5 * (cot((w + wp) / 2) + cot((w + wm) / 2)));
+  }
+  return { sym: sym / NN };
 }
 
 console.log(`time_links: N = ${N}, lambda = 1 (beat walk, K_b F3); per V0^2, two selectrons, the zone mean`);
 // G-SYM on a grid step
 for (const m of [1, 2]) {
-  const q = m * h, r = zone(q), p = zone(q, { dropTwo: true });
+  const q = m * h, r = zoneSteps(m), p = zoneSteps(m, { dropTwo: true });
   console.log(`G-SYM q = ${m} steps (${q.toFixed(5)}): pair form ${r.sym.toExponential(10)}, per mode ${r.mode.toExponential(10)}, |diff| ${Math.abs(r.sym - r.mode).toExponential(3)} (relative ${(Math.abs(r.sym - r.mode) / Math.abs(r.sym)).toExponential(3)}); P-SYM (factor 2 dropped): per mode ${p.mode.toExponential(6)}`);
 }
 // G-W9

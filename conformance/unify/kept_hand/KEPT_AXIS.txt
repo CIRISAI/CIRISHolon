@@ -1,0 +1,8 @@
+grace-sched: 095835-817f71 queued: holon:kept axis host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 095835-817f71 running (cap 2.5 GB, KSM merge on): nice -n 19 node kept_axis.mjs
+KEPT-HAND K12: the word at l and the photon at l/2, l = (2 pi/3) e_a
+word's cone, beat node (2pi/3) e_a: U 1.000000000, speeds 1.000000000, 0.500000000, 0.500000000
+photon's cone, beat node (pi/3) e_a: U -1.000000000, speeds 1.000000000, 0.166666667, 0.166666667
+ratio across, word over photon: 3.000000000; along: 1.000000000
+light's corner coefficient with the partners (3/2)(32/9)/(24 pi^2) = 0.022515819; 2/(9 pi^2) = 0.022515819; the electron's (16 ln 3 - 3)/(72 pi^2) = 0.020514439 = (2/(9 pi^2)) ln 3 - 1/(24 pi^2) = 0.020514439
+grace-sched: 095835-817f71 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1)

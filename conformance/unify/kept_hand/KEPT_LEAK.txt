@@ -1,0 +1,26 @@
+grace-sched: 093120-3b647b queued: holon:kept leak host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 093120-3b647b running (cap 2.5 GB, KSM merge on): nice -n 19 node kept_leak.mjs
+KEPT-HAND task 1 (forms b108edc8)
+K4 start 0: exact M (orientation -, |exact - FD| 3.08e-5): 4.87225531 -2.45300787 -2.41571556 | -2.45300787 4.94001370 -2.43244396 | -2.41571556 -2.43244396 4.79106886
+    along x, y, z: 4.87225531, 4.94001370, 4.79106886; along n: 3.343643e-4; trace across n: 14.60300350; eigenvalues 0.000048693875, 7.2370444, 7.3662448; record 4/3 = 1.33333333
+K4 start 1: exact M (orientation -, |exact - FD| 3.08e-5): 4.79106886 -2.41571556 -2.43244396 | -2.41571556 4.87225531 -2.45300787 | -2.43244396 -2.45300787 4.94001370
+    along x, y, z: 4.79106886, 4.87225531, 4.94001370; along n: 3.343643e-4; trace across n: 14.60300350; eigenvalues 0.000048693875, 7.2370444, 7.3662448; record 4/3 = 1.33333333
+K4 start 2: exact M (orientation -, |exact - FD| 3.08e-5): 4.94001370 -2.43244396 -2.45300787 | -2.43244396 4.79106886 -2.41571556 | -2.45300787 -2.41571556 4.87225531
+    along x, y, z: 4.94001370, 4.79106886, 4.87225531; along n: 3.343643e-4; trace across n: 14.60300350; eigenvalues 0.000048693875, 7.2370444, 7.3662448; record 4/3 = 1.33333333
+K5  max |L(Tk, start 0) - L(k, start 1)| = 8.88e-16; against start 2: 9.53e-1; max |L(k,0) - L(k,1)| = 8.475e-1
+K2  48^3 grid (with the origin): points with L < 1e-12: 1; least L off the origin 5.8990e-5 at k/pi = -0.0417,-0.0417,-0.0417
+K6  origin            1 nodes: L 1.5407440e-33 to 1.5407440e-33; record K_b(1) 0.00000 to 0.00000
+K6  (pi/3) e_a        6 nodes: L 0.093815055 to 0.14173116; record K_b(1) 0.758873 to 0.758873
+K6  (2pi/3) e_a       6 nodes: L 0.070936484 to 0.23343030; record K_b(1) 0.968750 to 0.968750
+K6  pi e_a            3 nodes: L 0.096324125 to 0.10423837; record K_b(1) 0.987654 to 0.987654
+K6  (pi,pi,0)         3 nodes: L 0.0063961033 to 0.0069014779; record K_b(1) 0.999848 to 0.999848
+K6  (pi,pi,pi)        1 nodes: L 0.00011881300 to 0.00011881300; record K_b(1) 0.999998 to 0.999998
+K6  (pi/2)^3 prod+    4 nodes: L 0.0052994319 to 0.059535762; record K_b(1) 0.999715 to 0.999715
+K6  (pi/2)^3 prod-    4 nodes: L 0.011853766 to 0.057380045; record K_b(1) 0.999715 to 0.999715
+K6  theta eps         4 nodes: L 0.018929026 to 0.038573548; record K_b(1) 0.829512 to 0.829512
+K6  (pi-theta) eps    4 nodes: L 0.0090034440 to 0.015153943; record K_b(1) 0.999992 to 0.999992
+K6  36 nodes; the 35 off the origin: L from 0.000118813 to 0.233430
+K4  cosine form against the exact Z form: 1.78e-15; C_ab = 29.2335318627 29.4360944552 28.9885866731 | 29.4360944552 29.6400821780 29.1893275086 | 28.9885866731 29.1893275086 28.7464131545
+K5  M averaged over the three starts: diagonal 4.86777929, off-diagonal -2.43372246; across n 7.30150175, along n 3.343643e-4
+K3  exact: L = (1/2) sum |x_perp|^2, X = P_15^-1 W, at 500 modes: max difference 4.44e-16
+grace-sched: 093120-3b647b done: rc 0, 1 s, need 0.01 GB (memory.peak 0.02, estimate 1)

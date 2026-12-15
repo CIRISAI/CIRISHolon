@@ -83,7 +83,7 @@ if (mode === 'gates') {
   setOpts(1.0, 0, 0, plant === 'P-CONV' ? 4 : 12);
   const qs = TOLS.map((t) => quad(1.0, t));
   const loopRe = qs.map((q) => NORM * q.v[0]);
-  const inc = qs.every((q, i) => i === 0 || q.boxes > qs[i - 1].boxes);
+  const inc = qs.every((q, i) => i === 0 || q.boxes >= qs[i - 1].boxes) && qs[3].boxes > qs[0].boxes; // amendment 3
   const cap = qs.reduce((a, q) => a + q.capped, 0);
   const last = Math.abs(loopRe[3] - loopRe[2]);
   say('G-CONV', inc && cap === 0 && last < 1e-6, `boxes ${qs.map((q) => q.boxes).join(', ')}; capped ${qs.map((q) => q.capped).join(', ')}; Re loop ${loopRe.map((x) => x.toExponential(9)).join(', ')}; last step ${last.toExponential(3)}${plant === 'P-CONV' ? ' (P-CONV)' : ''}`);

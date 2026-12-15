@@ -588,6 +588,20 @@ fn main() {
     let green = gates2(p);
     if mode == "gates" { return; }
     if !green { println!("a gate is red: no line is read"); return; }
+    if mode == "ed" {
+        // amendment 1 (1f407392): line E-D at the derived matching constant
+        let d = -8.0 / PI;
+        set_inv(d);
+        println!("\n== line E-D (amendment 1): Delta = -8/pi = {d:.16}, 1/alpha_U {:.14} ==", h2());
+        let (rs, ok, err) = roots(1.0 / 3.0, 1.0, M_H, Choice::A, true);
+        let br = match rs.len() { 0 => "NO-ROOT", 1 => "ROOT-IN", _ => "ROOT-MANY" };
+        println!("E-D: Ok {ok} Err {err} roots {:?}: {br}; outputs {}", rs, if rs.is_empty() { "NOT-READ" } else { "read" });
+        for m in &rs { if let Ok(e) = eval_std(1.0 / 3.0, *m, 1.0, M_H, Choice::A) { branches(&format!("E-D outputs at {m:.4}"), &e, 1.0, false); } }
+        println!("beside: HALF-1's common-scale root at the same Delta: {}", half_root().map(|m| format!("{m:.16e} GeV")).unwrap_or("no root on [300, 5000]".into()));
+        set_inv(0.0);
+        println!("DONE");
+        return;
+    }
     let full = mode == "read";
     set_inv(0.0);
     println!("\n== line H (B = -M, mu > 0, s = 1/3, 8 pi) ==");

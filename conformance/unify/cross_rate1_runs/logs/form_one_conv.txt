@@ -1,0 +1,58 @@
+grace-sched: 081522-e4e305 queued: holon:c131 cross-rate1 converged form_one L15, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 081522-e4e305 running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/form_one_conv.mjs /home/emoore/CIRISHolon/.claude/data-xrate-conv 15
+form_one box 15 C0x78 (t = 0.875, eps 5.986401255e-4): 72 modes, e_2 start missing at 0; levels not converged 18 of 432
+form_one box 15 C0x34 (t = 0.75, eps 5.986401255e-4): 72 modes, e_2 start missing at 0; levels not converged 9 of 432
+form_one box 15 C0 (t = 0.5, eps 5.986401255e-4): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C0x14 (t = 0.25, eps 5.986401255e-4): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C0x18 (t = 0.125, eps 5.986401255e-4): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C78 (t = 0.875, eps 1.196738754e-3): 72 modes, e_2 start missing at 0; levels not converged 18 of 432
+form_one box 15 C34 (t = 0.75, eps 1.196738754e-3): 72 modes, e_2 start missing at 0; levels not converged 9 of 432
+form_one box 15 C1 (t = 0.5, eps 1.196738754e-3): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C14 (t = 0.25, eps 1.196738754e-3): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C18 (t = 0.125, eps 1.196738754e-3): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C2x78 (t = 0.875, eps 2.389136025e-3): 72 modes, e_2 start missing at 0; levels not converged 18 of 432
+form_one box 15 C2x34 (t = 0.75, eps 2.389136025e-3): 72 modes, e_2 start missing at 0; levels not converged 9 of 432
+form_one box 15 C2 (t = 0.5, eps 2.389136025e-3): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C2x14 (t = 0.25, eps 2.389136025e-3): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+form_one box 15 C2x18 (t = 0.125, eps 2.389136025e-3): 72 modes, e_2 start missing at 0; levels not converged 0 of 432
+DONE form_one_conv L15
+grace-sched: 081522-e4e305 done: rc 0, 501 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+grace-sched: 082345-69340c queued: holon:c131 cross-rate1 converged form_one L21, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 082345-69340c running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/form_one_conv.mjs /home/emoore/CIRISHolon/.claude/data-xrate-conv 21
+form_one box 21 C0x78 (t = 0.875, eps 9.765625000e-4): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 21 C0x34 (t = 0.75, eps 9.765625000e-4): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 21 C0 (t = 0.5, eps 9.765625000e-4): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C0x14 (t = 0.25, eps 9.765625000e-4): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C0x18 (t = 0.125, eps 9.765625000e-4): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C78 (t = 0.875, eps 1.953125000e-3): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 21 C34 (t = 0.75, eps 1.953125000e-3): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 21 C1 (t = 0.5, eps 1.953125000e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C14 (t = 0.25, eps 1.953125000e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C18 (t = 0.125, eps 1.953125000e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C2x78 (t = 0.875, eps 3.906250000e-3): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 21 C2x34 (t = 0.75, eps 3.906250000e-3): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 21 C2 (t = 0.5, eps 3.906250000e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C2x14 (t = 0.25, eps 3.906250000e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 21 C2x18 (t = 0.125, eps 3.906250000e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+DONE form_one_conv L21
+grace-sched: 082345-69340c done: rc 0, 799 s, need 0.05 GB (memory.peak 0.06, estimate 0.5)
+grace-sched: 083705-5a711f queued: holon:c131 cross-rate1 converged form_one L27, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 083705-5a711f running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/form_one_conv.mjs /home/emoore/CIRISHolon/.claude/data-xrate-conv 27
+form_one box 27 C0x78 (t = 0.875, eps 6.980998830e-4): 108 modes, e_2 start missing at 0; levels not converged 9 of 648
+form_one box 27 C0x34 (t = 0.75, eps 6.980998830e-4): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 27 C0 (t = 0.5, eps 6.980998830e-4): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C0x14 (t = 0.25, eps 6.980998830e-4): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C0x18 (t = 0.125, eps 6.980998830e-4): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C78 (t = 0.875, eps 1.395645313e-3): 108 modes, e_2 start missing at 0; levels not converged 9 of 648
+form_one box 27 C34 (t = 0.75, eps 1.395645313e-3): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 27 C1 (t = 0.5, eps 1.395645313e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C14 (t = 0.25, eps 1.395645313e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C18 (t = 0.125, eps 1.395645313e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C2x78 (t = 0.875, eps 2.786840497e-3): 108 modes, e_2 start missing at 0; levels not converged 9 of 648
+form_one box 27 C2x34 (t = 0.75, eps 2.786840497e-3): 108 modes, e_2 start missing at 0; levels not converged 18 of 648
+form_one box 27 C2 (t = 0.5, eps 2.786840497e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C2x14 (t = 0.25, eps 2.786840497e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+form_one box 27 C2x18 (t = 0.125, eps 2.786840497e-3): 108 modes, e_2 start missing at 0; levels not converged 0 of 648
+DONE form_one_conv L27
+grace-sched: 083705-5a711f done: rc 0, 617 s, need 0.05 GB (memory.peak 0.05, estimate 0.5)
+FINISHED

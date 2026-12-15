@@ -78,7 +78,11 @@ const h0 = -Math.log(1 - TP);
 const US = [], CB = [], UB = [], JJ = [];
 for (const key of keys) {
   const dn = vectors(key, h0), upw = vectors(key, h0 * (1 + DN));
-  const V = upw.map((p) => dn.map((q) => p.reduce((s, y, J) => add(s, mulc(conj(y), q[J])), c(0))));
+  // the change from the down word's own overlaps: the form is not normal, so its right vectors overlap at d = 0, by a part
+  // first order in eps and zero order in d (the first run, before this fix, read that part: K_us d constant over d_num)
+  const ov = (P2, Q2) => P2.map((p) => Q2.map((q) => p.reduce((s, y, J) => add(s, mulc(conj(y), q[J])), c(0))));
+  const V0 = ov(dn, dn), V1 = ov(upw, dn);
+  const V = V1.map((r, k) => r.map((y, l) => (k === l ? y : sub(y, V0[k][l]))));
   const A = V.map((r, k) => r.map((y, l) => (k === l ? Math.abs(cabs(y) - 1) : cabs(y))));
   let us = 0; for (let k = 0; k < 5; k++) for (let l = 0; l < 5; l++) if (k !== l) us = Math.max(us, A[k][l]);
   const hl = [0, 1, 2, 3, 4].map((l) => Math.max(A[5][l], A[l][5])).sort((p, q) => q - p);

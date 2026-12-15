@@ -590,6 +590,58 @@ fn main() {
             }
             println!("br3ref cw: tag {}, eps {:.9e}, start B_{}, {} beats; {} requests, {} modes skipped", tag, eps, st, beats, count, skipped);
         }
+        "site" => {
+            // PLACE-MOVE-1, a check off the deciding view: from the start B_0 (band + at the six copies), the weight on each SITE
+            // class (the sites' sum n1 + n2 + n3 in half-cells, the sector s = sum mod 6, the class s mod 3, both spin states)
+            // and on each band-+ sector class, beat by beat. The site sector vector with spin sigma is
+            // 6^(-1/2) sum_j e^(-2 pi i s j / 6) |j, sigma>, the same spin at every copy.
+            //   br3ref site <L> <schedules> <h-bits> <eps-bits> <beats> <tag> <out> [draw=<i,j,..>]
+            //   keys <tag>|<mode>|S|<l> (site class l: g = the four site vectors of sectors l, l + 3) and <tag>|<mode>|B|<l>
+            //   (band-+ sector class l: g = B_l, B_{l+3}); vectors: B_0 .. B_5, then the site vectors (s, sigma), s = 0 .. 5
+            let l: usize = a[2].parse().unwrap();
+            let h = fb(&a[4]);
+            let eps = fb(&a[5]);
+            let beats: usize = a[6].parse().unwrap();
+            let tag = &a[7];
+            let toks: String = as1_tokens(&a[3]).split(' ').take(beats).collect::<Vec<_>>().join(" ");
+            let draw: Option<Vec<usize>> = a.iter().skip(9).find_map(|o| o.strip_prefix("draw=").map(|v| v.split(',').map(|x| x.parse().unwrap()).collect()));
+            let subs = turned(eps, &[0]);
+            let modes = vc_modes(l);
+            let mut f = std::fs::File::create(&a[8]).unwrap();
+            let mut count = 0;
+            for (mi, k) in modes.iter().enumerate() {
+                if let Some(d) = &draw {
+                    if !d.contains(&mi) {
+                        continue;
+                    }
+                }
+                let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
+                let t = match six(&blk) {
+                    Some(t) => t,
+                    None => continue,
+                };
+                let mut vs: Vec<String> = (0..NC).map(|s| cvec(&embed(&blk, &t, &sector(s)))).collect();
+                for sct in 0..NC {
+                    for sg in 0..2 {
+                        let mut v = vec![C::ZERO; blk.dim()];
+                        for j in 0..NC {
+                            let ph = -2.0 * PI * (sct * j) as f64 / NC as f64;
+                            v[2 * t.qi[j] + sg] = C::new(ph.cos() / (NC as f64).sqrt(), ph.sin() / (NC as f64).sqrt());
+                        }
+                        vs.push(cvec(&v));
+                    }
+                }
+                let psi = vs[0].clone();
+                let sp = spec(l, *k, 0, mr::diag(), &subs);
+                for lc in 0..3 {
+                    let gs = [NC + 2 * lc, NC + 2 * lc + 1, NC + 2 * (lc + 3), NC + 2 * (lc + 3) + 1];
+                    writeln!(f, "{}|{}|S|{} B {} 0 {} {} {} {} {} 4 {} {} {} {} {}", tag, mi, lc, sp, hx(h), beats, psi, vs.len(), vs.join(" "), gs[0], gs[1], gs[2], gs[3], toks).unwrap();
+                    writeln!(f, "{}|{}|B|{} B {} 0 {} {} {} {} {} 2 {} {} {}", tag, mi, lc, sp, hx(h), beats, psi, vs.len(), vs.join(" "), lc, lc + 3, toks).unwrap();
+                    count += 2;
+                }
+            }
+            println!("br3ref site: tag {}, eps {:.9e}, {} requests", tag, eps, count);
+        }
         "zero" | "pin" => {
             let l: usize = a[2].parse().unwrap();
             let pin = a[1] == "pin";

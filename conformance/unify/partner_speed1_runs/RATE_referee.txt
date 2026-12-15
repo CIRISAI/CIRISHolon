@@ -1,0 +1,1 @@
+rate: level 3, ndir 146016, nrad 414, 1242 points in 0.169 s: 7340.0 points a second a thread

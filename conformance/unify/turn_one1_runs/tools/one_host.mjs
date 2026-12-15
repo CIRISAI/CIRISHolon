@@ -14,7 +14,8 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const U = 2 ** -52;
-const BOXES = [15, 21, 27, 33];
+const COUNT_BOXES = [15, 21, 27, 33]; // G-COUNT, read on four boxes before amendment 1
+const BOXES = [15, 21, 27]; // amendment 1: lane R refuses L > 32
 const NMODES = { 15: 72, 21: 108, 27: 108, 33: 180 };
 const STR = [['3/4', '34', 0.75], ['1/2', '12', 0.5], ['1/4', '14', 0.25]];
 const SIG = { h: 0.5, 1: 1, 2: 2 };
@@ -87,7 +88,7 @@ if (cmd === 'vec') {
   for (const key of keys) { const n2 = Math.floor(key / L) % L, n3 = key % L; const m = [0, 0, 0]; m[p % 3] = 0; m[(p + 1) % 3] = n2; m[(p + 2) % 3] = n3; say(m.join(' ')); }
 } else if (cmd === 'gcount') {
   const got = new Map(); for (const l of lines(A[3])) { const w = l.split(' '); if (w[0] === 'count') got.set(`${w[1]} ${w[2]}`, Number(w[3])); }
-  let green = true; for (const L of BOXES) { const n = got.get(`${L} rule`); say(`G-COUNT box ${L}: ${n} mirror modes, against ${NMODES[L]}`); green &&= n === NMODES[L]; }
+  let green = true; for (const L of COUNT_BOXES) { const n = got.get(`${L} rule`); say(`G-COUNT box ${L}: ${n} mirror modes, against ${NMODES[L]}`); green &&= n === NMODES[L]; }
   const p = got.get('27 nocone'); const conv = p !== undefined && p !== 108;
   say(`P-COUNT (the cone exclusion dropped): box 27 gives ${p} (it must give 144): ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`);
   say(`G-COUNT ${green ? 'GREEN' : 'RED'}; P-COUNT ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(green && conv);
@@ -203,7 +204,7 @@ if (cmd === 'vec') {
         crossedBy[L] = crossed; box[L] = median(vals['1']);
         expo[L] = lsq(['h', '1', '2'].map((sg) => Math.log(SIG[sg])), ['h', '1', '2'].map((sg) => Math.log(median(vals[sg]))));
       }
-      if (plant === 'box') { const o = [15, 21, 27].map((L) => box[L]).sort((x, y) => x - y)[1]; box[33] = o * PHI ** 3; }
+      if (plant === 'box') { box[27] = 0.5 * (box[15] + box[21]) * PHI ** 3; } // amendment 1
       let value = median(BOXES.map((L) => box[L]));
       const targets = ratio === 'H' ? QH : ratio === 'N' ? QN : [['four', 4]];
       if (plant === 'hit' && ratio !== 'P') { value = ratio === 'H' ? 2.13e-2 : 0.65e-5 / 1.29e-4; for (const L of BOXES) box[L] = value; }
@@ -233,7 +234,7 @@ if (cmd === 'vec') {
     say(`plant ${plant}: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(conv);
   }
   for (const o of out) {
-    say(`line ${name(o)}: ${o.br}${o.why ? ` (${o.why})` : ''}; value ${e(o.value, 5)}; boxes 15, 21, 27, 33: ${BOXES.map((L) => e(o.box[L], 4)).join(', ')}; crossed ${BOXES.map((L) => `${o.crossedBy[L]}/${NMODES[L]}`).join(', ')}; exponent in the turn ${BOXES.map((L) => f(o.expo[L], 3)).join(', ')}; nearest ${o.nearest[0]}${o.nearest[1] ? ` (reading ${o.nearest[1]})` : ''} at a factor ${f(o.nearest[2], 3)}`);
+    say(`line ${name(o)}: ${o.br}${o.why ? ` (${o.why})` : ''}; value ${e(o.value, 5)}; boxes ${BOXES.join(", ")}: ${BOXES.map((L) => e(o.box[L], 4)).join(', ')}; crossed ${BOXES.map((L) => `${o.crossedBy[L]}/${NMODES[L]}`).join(', ')}; exponent in the turn ${BOXES.map((L) => f(o.expo[L], 3)).join(', ')}; nearest ${o.nearest[0]}${o.nearest[1] ? ` (reading ${o.nearest[1]})` : ''} at a factor ${f(o.nearest[2], 3)}`);
   }
   done(true);
 } else if (cmd === 'beside') {

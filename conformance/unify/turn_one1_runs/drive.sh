@@ -16,7 +16,7 @@ TS=$(node -e 'console.log(1 - Math.exp(-2 / 512))')
 hof() { case "$1" in 34) echo "$H34";; 12) echo "$H12";; 14) echo "$H14";; esac; }
 tof() { case "$1" in 34) echo 0.75;; 12) echo 0.5;; 14) echo 0.25;; esac; }
 host() { node "$HOST" "$@"; }
-lane() { local D="$1" t="$2"; rm -f "${D:?}/$t.tab"; local s0; s0=$(date +%s.%N); sched "lane R: L$L $t" 1.5 36000 node "$TL/mr1_run.mjs" "$D/$t.req" "$D/$t.tab" "$TH" "$TL/kernel.wasm" 2>&1 | grep "mr1_run" | sed "s|$D/||g; s| on .*||"; local n; n=$(wc -l < "$D/$t.req"); echo "lane L$L $t: $n requests, elapsed $(node -e "console.log((Number(process.argv[2]) - Number(process.argv[1])).toFixed(1))" "$s0" "$(date +%s.%N)") s at $TH threads"; }
+lane() { local D="$1" t="$2"; rm -f "${D:?}/$t.tab"; local s0; s0=$(date +%s.%N); sched "lane R: L$L $t" 1.5 36000 node "$TL/mr1_run.mjs" "$D/$t.req" "$D/$t.tab" "$TH" "$TL/kernel.wasm" 2>&1 | grep "mr1_run" | sed "s|$D/||g; s| on [^;]*||"; local n; n=$(wc -l < "$D/$t.req"); echo "lane L$L $t: $n requests, elapsed $(node -e "console.log((Number(process.argv[2]) - Number(process.argv[1])).toFixed(1))" "$s0" "$(date +%s.%N)") s at $TH threads"; }
 schedfile() { mkdir -p "$1"; node -e 'const L = Number(process.argv[1]), T = Number(process.argv[2]); console.log("AS1 " + Array.from({ length: T }, (_, b) => (54 * b) % (2 * L)).join(" "));' "$2" "$3" > "$1/sched.txt"; }
 mir() { local DD="$1"; shift; "$BIN/br3ref" mirror "$L" "$DD/sched.txt" "$@" | sed "s|$DD/||g"; }
 D="$ROOT/L$L"
@@ -102,7 +102,7 @@ beside)
   host beside "$ROOT" > "$LG/beside.txt" 2>&1; tail -4 "$LG/beside.txt"; echo "DONE beside" ;;
 second)
   R2="${ROOT}_2"; : > "$LG/second.txt"
-  for LL in 15 21 27 33; do L=$LL; D2="$R2/L$L"; mkdir -p "$D2/S"; cp "$ROOT/L$L/"*.req "$D2/"; cp "$ROOT/L$L/S/"*.req "$D2/S/"
+  for LL in 15 21 27; do L=$LL; D2="$R2/L$L"; mkdir -p "$D2/S"; cp "$ROOT/L$L/"*.req "$D2/"; cp "$ROOT/L$L/S/"*.req "$D2/S/"
     { for t in Z34 Z12 Z14 $(host kcells | awk '{ print $4 }'); do lane "$D2" "$t"; done; lane "$D2/S" SO; lane "$D2/S" SF; } >> "$LG/second_lanes.txt" 2>&1
     for sub in "" "/S"; do host canon "$ROOT/L$L$sub" | grep -v -E '^(BT|BF|PB|PF)\.ref\.tab|^PZ\.tab' > "$LG/canon1_L$L${sub:+_S}.txt"; host canon "$D2$sub" | grep -v -E '^PZ\.tab|^PT\.tab' > "$LG/canon2_L$L${sub:+_S}.txt"
       join "$LG/canon1_L$L${sub:+_S}.txt" "$LG/canon2_L$L${sub:+_S}.txt" | awk -v L="$L$sub" '{ n++; if ($2 == $3) s++ } END { print "second read box " L ": " s " of " n " tables equal on their canonical digests" }' >> "$LG/second.txt"; done; done

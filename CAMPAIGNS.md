@@ -621,8 +621,13 @@ The sources are opened in
   goes as one over the read's rate (`q = -1.0820`, 378 of 378 modes) and is second order in the turn (`p = 1.9762`);
   the five light copies lie within `0.791` of one another (1,674 of 1,674 mode-rungs within `3f` of the form). One
   turn gives one heavy and one light scale. On the box of 12 a turn along one direction splits 432 of the 1,296
-  modes and leaves 864 exactly unsplit (amendment 2). Owed: the second light scale, 131's next stake; the heavy
-  copy's half on the unread sector against KEYSTONE-1's count, the research lead's.
+  modes and leaves 864 exactly unsplit (amendment 2). **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`,
+  `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** every external one-body frame-boundary read schedule on the existing moving
+  plane stays in class 0 (`frame_boundary_schedule_one_class`), and any rank-one or heavy-doublet form gives zero
+  three-family CP (`heavyDoublet_comm_det`, `rank_one_no_CP`). One-body external-plane rank-1 searches are retired.
+  **Owed (relational only):** `RELATIONAL_RETURN_ALGEBRA_01` on the two-walker local encounter walk at `K = 0`
+  (`rank O = 3`, `dim A' = 1`, nondegenerate physical poles `D_u D_d != 0`, and individual class-transfer blocks on
+  `PAIR_A`, `PAIR_B` and all-eligible strata; shared first gate with campaign 135).
   **ODD-PLACE-1 is read** (2026-12-11, `conformance/unify/ODD_PLACE1_RESULTS.md`, stake frozen at `7f1408f8`, branch
   `unify/break-rank-one3`): every gate green and 5 of 5 plants convicted on the box of 12. The half of the class
   vector the front's read leaves alone is the half a half-step off the front; a read that rides the front wears the
@@ -722,8 +727,12 @@ The sources are opened in
   the mixing is the identity on a kept reader and on a reader that walks, at every order
   (`NextOrderMixing.joint_one_step`); the read's strength changing from beat to beat gives `V - 1 = eps dc K`
   (`NextOrderMixing.ratio_change`); at `dc = 9.23e-5` a beat the measured entries ask a turn `5e5` to `5e7` times
-  charm over top's `1.88e-4`. Owed: a change of the read from one beat to the next of order one that breaks the
-  copies' turn. Branch `unify/kept-mixing`.
+  charm over top's `1.88e-4`. **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`,
+  `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** one-body stationary-beat mixing searches are retired
+  (`stationary_mixing_requires_distinct_reductions`, `heavyDoublet_comm_det`, `rank_one_no_CP`). **Owed (relational
+  only):** `RELATIONAL_RETURN_ALGEBRA_01` — word-resolved Hermitian Cayley responses `H_u(phi)`, `H_d(phi)`
+  (`cayley_hermitian`) from the two-walker local encounter walk, testing `D_u D_d != 0`, `||[H_u, H_d]||_F^2 > 0`, and
+  `Im det[H_u, H_d] != 0` with zero fitted family matrices (shared first gate with campaign 131).
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
@@ -1134,7 +1143,15 @@ The sources are opened in
   `lean/CIRISHolon/KeptLeak.lean`): on one kept reader turned once a frame the seven other corners stay massless and
   light's speed runs from the electron's, `W(1) = -32/9`; the forced reader is turned at every hop, light alone massless.
   HAND-9 frozen (`conformance/unify/HAND9_STAKE.md`, on `unify/one-speed`); its instrument on branch `hand1/hand9`.
-  Owed: HAND-9, the difference of the two prices at full strength on the forced reader's carrier.
+  **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `ASTRA_SCREEN1_RESULTS_2026-12-15.md`,
+  `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** HAND-9's uniform 15-hop schedule (`STEP`) sits next to the exact
+  first-order far-corner cancellation surface (`eta_111 = (4 w_5 - 1)/3 = -1/15`), leaving `(pi, pi, pi)` at `3.60e-5`.
+  The two reflected interior two-point strata (`PAIR_A` edge middles, hops 1 and 4; `PAIR_B` face middles, hops 2 and 3;
+  `pair_strata`, `kept_six_twelfths`, `cyc_half_colour`, `complementary_soft_form`) lift `(pi, pi, pi)` 141x to
+  `5.08e-3` and the worst non-origin node 28x to 37x with zero extra zeros on `48^3`. **Owed (relational only):**
+  `kept_prices.mjs` control on `PAIR_A` and `PAIR_B` vs `STEP`, and `EffectiveCone` — comparing the directional
+  long-distance dispersion cones of closed relational excitations (neutral photon vs charged electron) on the interacting
+  encounter walk. External one-body carrier tuning is retired.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -1490,8 +1507,11 @@ about any sample of material.
   across the beat, the plane moving with the front, the walk takes more from the member moving with the read: MINUS,
   `Delta = +1.124974e-3` a beat against `2.9e-12` (forecast MINUS, met), read twice; the same side with the plane held
   (`+4.47e-5`), with shares by hop size (`+8.31e-4`) and once a frame (`+1.59e-4`, replayed bit for bit). The rule
-  written in the reader's turn, `v = tan (pi/4 - theta)`, is a coincidence of the angles (`READ_TURN_RULE.md`). Owed:
-  the rule's rows on the beat. Branch `unify/weak-read`.
+  written in the reader's turn, `v = tan (pi/4 - theta)`, is a coincidence of the angles (`READ_TURN_RULE.md`).
+  **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** a
+  three-frame Floquet clock lift alone cannot recover the `33.361` ratio from beat-carried speeds (`clock_cube`,
+  `lift_velocity`). One-body beat-velocity searches are retired. **Owed (relational only):** interacting neutrino
+  response phase-splitting ratios on `PAIR_A`, `PAIR_B` and all-eligible encounter strata, with the clock-lift control.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

@@ -89,3 +89,40 @@ one axis. At `l != 0` the one statement the instrument needs is where each hop's
 routing (the factors before the vertex at one line's momentum, those after at the other's, the hop at its midpoint)
 gives `m1_a(l, p) = -sum_t D_t(l) d_t m [p_{<t} = p, p_t = p + l/2, p_{>t} = p + l]`, `D_t(l) = (2/tw_t) sin(tw_t l_a / 2)`.
 Check: `-sum tw_t d_t m` and `sum tw_t tw_s d_t d_s m` against finite differences of `m` in `p_a` at 200 modes.
+
+## K10. Task 3 on the once-a-frame carrier: the seven corners and the soft direction (added alone, before any number)
+
+**Normalisation.** HAND-6 writes light's price `delta = D0 / 2` and a cone's logarithm in `delta` as
+`(w / 24 pi^2) ln(1 / gap)` (section 5), `w` the cone's `ConeCount` share. K8's `-0.0300215` is the `D0` coefficient;
+in `delta` it is half.
+
+**K10.1 The seven corners.** At `{0, pi}^3` the beat is `U = s 1` (`NODES.md`; `s = (-1)^{#pi}`) and the kept leak is
+`0` at every strength; near a corner `c` the leak is `delta^t M_c delta + O(delta^3)` (a smooth non-negative function at
+its zero), so the carrier there is the beat's massless cone with the beat's velocity matrix and sign, and the mass is an
+irrelevant term at the cone. Each corner orbit's logarithm in light's price is its `ConeCount` share: `pi e_a`
+`W_3 = -8.8890`, `(pi, pi, 0)` `W_4 = +8.0001`, `(pi, pi, pi)` `W_5 = -2.6667`, sum `-3.5556` (units `1`):
+`delta_gamma(q) = delta_gamma^fin + (-3.5556 / 24 pi^2) ln(1/q)` with the words, `(3/2)` that with the partners
+(`OneSpeed.cone_share`; `PartnerTrace.partner_degenerate` holds for every mixing angle, so the selectrons are massless at
+the corners too). The origin's own share is `0` (`origin_cancels`).
+
+**K10.2 The soft direction.** Along colour the leak's quadratic form is `0`; the leak is positive on the line `t n`
+for `0 < |t| < pi` (zero again only at the corner `(pi, pi, pi)`) and vanishes at the origin at an order `p > 2` in `t`.
+The origin's cone is massless with or without it, and a mass of order `|k|^p`, `p >= 2`, enters the origin's integrand
+at `|k| ~ q` as `O(q^{p-1})`: no logarithm and no change to `C_O`, `C_long`; the soft direction moves only the finite
+part.
+
+**K10.3 The electron.** Route R holds the photon in band `F` (the origin and `+-(pi/3) e_a`); no corner is in `F`, so an
+internal word or selectron at a corner meets a hard photon or photino: integrable, no logarithm. `delta_f` and
+`delta_f^Y` are finite.
+
+**K10.4 The difference.** `d(q) = d^fin - (3/2)(3.5556 / 24 pi^2) ln(1/q)` with the partners: light's price falls
+without bound as the probe's momentum falls, at every strength (LIGHT-FASTER in the infrared); one price at no
+strength.
+
+**K10.5 Where `4 + 2 sqrt 3` comes from.** `M`'s coefficient is `|sum_{f=0}^{2} e^{2 i theta f}|^2 = sin^2(3 theta) /
+sin^2(theta)` at the frame's turn `theta = pi/12`; three frames make the quarter turn, `sin^2(3 theta) = 1/2`, so it is
+`1 / (2 sin^2 theta) = 1 / (1 - cos 2 theta)`: the inverse of one frame's fresh-read strength `1 - cos(pi/6) =
+0.1339746`, which equals `2 cot(pi/12)`.
+
+Printed after this commit: each corner's `M_c` and its eigenvalues; the soft direction's order `p` from `L(t n)` at
+`t = 0.02 .. 0.2`; the three corner orbits' logarithms in `delta`; the beat's `U` at the corners.

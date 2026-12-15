@@ -41,7 +41,7 @@ sub-steps, so `sxr_blockm` on a one-hop list gives that hop's `B_m` (the same `b
 stores the fifteen hop blocks as it stores the three frame blocks now, and `sxr_turn` takes any `c`, `s` and place. What the
 stake must fix, and the fork does not: the plane's place within a frame (held for the frame's five hops, or advanced with
 the hops' sizes along the middle axis, which are not whole cells), and the order of turn and hop at each hop; the referee
-`kr1ref` gains the same hop schedule. G-BEAT's analogue (the five hop blocks' product bit-equal to the frame block's) and a
+`kr1ref` gains the same hop schedule. G-BEAT's analogue (the five hop blocks' product equal to the frame block's within `40 eps`) and a
 plant (the turns all placed at the frame's start) would carry the per-hop line.
 
 ## The gates (all green, each plant convicted; `logs/gates.out`)

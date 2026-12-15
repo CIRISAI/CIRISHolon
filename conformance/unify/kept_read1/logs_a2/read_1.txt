@@ -1,0 +1,11 @@
+grace-sched: 102829-4297c5 queued: holon:c118 kept-read1 a2 read, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102829-4297c5 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs read /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRIS
+  M3K, third pair, beat, kept reader (by k1: + is k1 = +pi/4): G(+) 4.676357934e-3 G(-) 4.835817651e-3 Delta 1.594597168e-4 [3f24e6948982e840] bar 7.8799e-13 F_min 0.418780 MINUS
+    by the direction on the beat: the k1 = +pi/4 member moves at -0.119136 (against the read), so the member moving with the read is taken more
+  C1K, first pair, beat, kept reader (+ is k1 = +pi/8, g = 0): G(+) 1.571763037e-5 G(-) 1.584971422e-3 Delta 1.569253792e-3 [3f59b5ed6dc3a6a5] bar 5.9311e-13 F_min 0.556380 MINUS
+  C1K: holds (the k1 = -pi/8 member taken more)
+  beside (i), third pair, beat, fresh reader each frame (sxr_read at h_T): G(+) 4.542155898e-3 G(-) 4.451820711e-3 Delta -9.033518790e-5 [bf17ae4ab5f77940] bar 7.3759e-13 F_min 0.447394 PLUS
+  beside (ii), third pair, frame 0 repeated, kept reader: G(+) 2.499550786e-3 G(-) 3.147675259e-3 Delta 6.481244725e-4 [3f453cdcb4dd0be0] bar 6.0560e-13 F_min 0.544907 MINUS
+  beside (iv), the CPT distance: max |B(-k1) - (B0 B1 B2)^T (+k1)| = 1.735112e-15
+BRANCH: MINUS
+grace-sched: 102829-4297c5 done: rc 0, 3 s, need 0.02 GB (memory.peak 0.02, estimate 2)

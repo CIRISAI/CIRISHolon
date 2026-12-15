@@ -1,0 +1,5 @@
+grace-sched: 102820-379fc4 queued: holon:c118 kept-read1 a2 mode, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102820-379fc4 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs mode /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRIS
+G-MODE: largest eigen residual 2.238e-16 against 1.421e-14; plant 2.041e-1
+G-MODE GREEN; plant CONVICTED
+grace-sched: 102820-379fc4 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

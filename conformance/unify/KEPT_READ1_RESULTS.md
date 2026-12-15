@@ -33,6 +33,26 @@ reader.
 **The CPT distance** (beside (iv)): `max |B(-k1) - (B0 B1 B2)^T (+k1)| = 1.7e-15`: on the beat the `k1 -> -k1` partner is the
 walk's CPT image of the member to rounding.
 
+## Amendment 2: G-PLACE read again, and the read replayed
+
+**The fault.** G-PLACE as first run was circular on both sides: its green side checked the host's place formula against
+itself, and its plant (every place shifted one cell) was convicted only through the rounding of the phases, since a common
+shift of every place leaves `F` unchanged in exact arithmetic (HOP-READ-1's review, item 2). Amendment 2
+(`KEPT_READ1_AMEND2.md`, committed alone at 0b3544df, reviewed `kept_read1/REVIEW_A2.md`, frozen 13a0efd0 and bcfa8a4e)
+makes G-PLACE read the place actually passed to `sxr_turn`.
+
+**The amended gate.** On G-SERIES's carrier (6 beats, kept reader), the 36 places passed to `sxr_turn` (18 frames, two signs)
+are `0 2 4 0 2 4 6 8 10 ...` = `2b mod 32` at every call, with G-SERIES bit-equal: GREEN. The plant, the same series with
+every place shifted one cell, passed `2 4 6 ...`: convicted by the place read itself.
+
+**The replay (G-REPLAY-K).** On the new host (sha256 `a3b27f4d...`, from `e951003c...`; fork `3b92a917...`; referee binary
+`37e78f3f...`, `kr1ref` at 4c08d0fe with the hop schedule added), every gate stage reran green with its plant convicted, and
+the read ran twice: the two new reads equal each other and the recorded `logs/read_1.txt` byte for byte, M3K
+`3f24e6948982e840` among them, with C1K, both beside lines and the CPT distance; the series log equals the recorded one apart
+from its G-PLACE lines. Logs `kept_read1/logs_a2/`, `kept_read1/run_a2.out`.
+
+**The read stands as recorded, read under amendments 1 and 2: MINUS**, `Delta = +1.594597168e-4` a beat.
+
 ## The placement read here, and the per-hop placement as the next line
 
 The frozen read turns the reader once a frame, before the frame (`pi/12` a frame): this note reports that placement. The

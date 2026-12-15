@@ -1,0 +1,6 @@
+grace-sched: 102809-64e03f queued: holon:c118 kept-read1 a2 beat, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102809-64e03f waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 1.5 GB projected free once running jobs reach their peaks
+grace-sched: 102809-64e03f running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs beat /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIRIS
+G-BEAT: B^r_m against certified sxr_block bit-equal (2 blocks x 3 frames x 32 modes); beat cosine -0.957106781186547 against -0.957106781186548; plant (frame 0 thrice) -1.000000000000000
+G-BEAT GREEN; plant CONVICTED
+grace-sched: 102809-64e03f done: rc 0, 1 s, need 0.01 GB (memory.peak 0.01, estimate 2)

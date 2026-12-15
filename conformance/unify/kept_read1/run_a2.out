@@ -1,0 +1,41 @@
+host before amendment 2: e951003c9936ffa4d4e68a8b598eb75afa0c1305ffd1cb20d7a5e93505f8597c
+3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel/fork.wasm
+a3b27f4d9740be21217af4c00d37cdbd9251087b38c18a611244f46b229ec2e1  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs
+37e78f3f0927118fa1327032da0f6fd75a9d390e4db5865215b1df059d936975  /home/emoore/CIRISHolon/.claude/target-keptread/release/examples/kr1ref
+G-TURN: 32 drawn densities, sxr_turn and sxr_mixb against kr1ref: bit-equal on every word
+G-TURN GREEN; plant CONVICTED
+G-FORK: NU-DOSE-1's fork 366 bodies, this fork 371; the first 366 byte-equal; new 5
+G-FORK GREEN; plant CONVICTED
+G-BEAT: B^r_m against certified sxr_block bit-equal (2 blocks x 3 frames x 32 modes); beat cosine -0.957106781186547 against -0.957106781186548; plant (frame 0 thrice) -1.000000000000000
+G-BEAT GREEN; plant CONVICTED
+G-SERIES: 6 beats, F kernel 0.994156516043194 0.988497147471346 0.982907531438801 0.977376129645707 0.971959028886827 0.966537448558868; referee bit-equal
+G-SERIES GREEN; plant CONVICTED
+G-PLACE: places at frames 0..17: 0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 0 2
+G-PLACE GREEN; plant CONVICTED
+G-PLACE (amendment 2): 36 sxr_turn places 0 2 4 0 2 4 6 8 10 6 8 10 12 14 16 12 14 16 18 20 22 18 20 22 24 26 28 24 26 28 30 0 2 30 0 2; G-SERIES bit-equal
+  plant (shift one cell): 2 4 6 2 4 6 8 10 12 8 10 12 14 16 18 14 16 18 20 22 24 20 22 24 26 28 30 26 28 30 0 2 4 0 2 4
+G-PLACE GREEN; plant CONVICTED
+G-KEPT: max word difference 2.776e-17 against 1.421e-13; plant 6.013e-3
+G-KEPT GREEN; plant CONVICTED
+G-MIX: max word difference 1.110e-16 against 1.421e-13; plant 1.535e-2
+G-MIX GREEN; plant CONVICTED
+G-FRESH: max word difference 5.551e-17 against 1.421e-13; plant (theta = pi/6, turn side) 3.101e-3
+G-FRESH GREEN; plant CONVICTED
+G-REPLAY-A8: Delta_3 -1.553700760e-6 [beba11180d57c800] against -1.553700760e-6 [beba11180d57c800]; plant (2 h_T) -4.865004176e-6
+G-REPLAY-A8 GREEN; plant CONVICTED
+G-MODE: largest eigen residual 2.238e-16 against 1.421e-14; plant 2.041e-1
+G-MODE GREEN; plant CONVICTED
+G-RANGE: least F over beats 1..171, four members 0.418780; plant (theta = pi/4) 0.195018
+G-RANGE GREEN; plant CONVICTED
+G-ZERO: largest |F - 1| at theta = 0 1.374e-13 against 1.462e-11; plant 5.495e-1
+G-ZERO GREEN; plant CONVICTED
+G-REPLAY-K: the two new reads equal each other and the recorded read byte for byte; the series log equal without its G-PLACE lines
+  M3K, third pair, beat, kept reader (by k1: + is k1 = +pi/4): G(+) 4.676357934e-3 G(-) 4.835817651e-3 Delta 1.594597168e-4 [3f24e6948982e840] bar 7.8799e-13 F_min 0.418780 MINUS
+    by the direction on the beat: the k1 = +pi/4 member moves at -0.119136 (against the read), so the member moving with the read is taken more
+  C1K, first pair, beat, kept reader (+ is k1 = +pi/8, g = 0): G(+) 1.571763037e-5 G(-) 1.584971422e-3 Delta 1.569253792e-3 [3f59b5ed6dc3a6a5] bar 5.9311e-13 F_min 0.556380 MINUS
+  C1K: holds (the k1 = -pi/8 member taken more)
+  beside (i), third pair, beat, fresh reader each frame (sxr_read at h_T): G(+) 4.542155898e-3 G(-) 4.451820711e-3 Delta -9.033518790e-5 [bf17ae4ab5f77940] bar 7.3759e-13 F_min 0.447394 PLUS
+  beside (ii), third pair, frame 0 repeated, kept reader: G(+) 2.499550786e-3 G(-) 3.147675259e-3 Delta 6.481244725e-4 [3f453cdcb4dd0be0] bar 6.0560e-13 F_min 0.544907 MINUS
+  beside (iv), the CPT distance: max |B(-k1) - (B0 B1 B2)^T (+k1)| = 1.735112e-15
+BRANCH: MINUS
+DONE

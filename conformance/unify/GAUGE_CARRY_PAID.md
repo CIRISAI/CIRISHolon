@@ -118,10 +118,48 @@ to `g Mstar = 1 / 3`: refused, exit status `1`, two errors (the planted conclusi
 `#print axioms` for `carry_paid`, `carry_meets_cell`, `b_zero_paid` and `three_sixteens_off` gives only `propext`,
 `Classical.choice`, `Quot.sound`.
 
-## Prior art
+## Prior art and convergent findings
 
-- Finite unification, `b_U = 0` above the unification scale: Kapetanakis, Mondragon and Zoupanos; Jones and Raby;
-  Heinemeyer, Mondragon, Tracas and Zoupanos (above). Convergent finding.
-- `sin^2 theta_W = 3/8` and the couplings from a condition on composite vector fields: Terazawa, Chikashige and Akama
-  (1977), credited on the record (`FORCE_WHOLE.md`).
-- `PRIOR_ART.md` C9 and C23.
+`PRIOR_ART.md` on main was read line by line for each result here. It holds C9 (the 16 of SO(10), `sin^2 theta_W =
+3/8`, Georgi and Glashow 1972) and C23 (two-loop supersymmetric unification, `1/alpha_G = 23.297`, Langacker and
+Polonsky), and no row for a unified coupling that does not run, for the value `8 pi`, or for a coupling fixed by a
+counting condition. The web was searched with generic physics terms only. Every work below was opened (arXiv
+abstract, INSPIRE or OSTI record, and for Pronin and Stepanyantz and for Kapetanakis, Mondragon and Zoupanos the full
+text) and is cited for what it shows.
+
+### By result
+
+| result here | match | what they showed | relation |
+|---|---|---|---|
+| `1/alpha_U = 8 pi` at the unification scale (`carry_paid`, `carry_meets_cell`) | Pronin and Stepanyantz, "On the value of coupling constant", arXiv:hep-th/9803256 (1998) | From an analogy between the Bogomol'nyi bound and the harmonic oscillator, `alpha_GUT = 1/8 pi` at the unification scale, `1/alpha_GUT = 25.13`, agreeing with the MSSM's indirect `~1/25`; they note the value is scheme-dependent beyond one loop and that above the unification scale their argument gives `1/4 pi` | **Convergent finding** on the value at the meeting scale, reached another way: a hit, credited by name. Ours holds `8 pi` above the meeting too (`b_U = 0`); theirs changes to `4 pi` there |
+| `b_U = 0` on `[M*, cell]`, the unified coupling does not run above the meeting (`b_zero_paid`) | Kapetanakis, Mondragon and Zoupanos, "Finite Unified Models", arXiv:hep-ph/9210218, Z. Phys. C 60, 181 (1993) | SU(5) models "finite to all orders before the spontaneous symmetry breaking"; the one-loop condition `sum l(R_i) = 3 C_2(G)`, which ensures two-loop finiteness; three-family content with three `(5bar + 10)`, four `(5 + 5bar)` and one `24` (full text, lines quoted in `FORCE_WHOLE_CARRY.md`, confirmed) | **Convergent finding**: the same statement, no running of the unified coupling above the breaking scale, reached from finiteness. Credited |
+| the same | Jones and Raby, "A Two Loop Finite Supersymmetric SU(5) Theory: Towards a Theory of Fermion Masses", Phys. Lett. B 143, 137 (1984) (INSPIRE record) | A realistic two-loop finite supersymmetric SU(5) with three families and the minimal Higgs doublets; `sin^2 theta_W = 0.21`, `m_b/m_tau = 1.8`, top `155` GeV | **Convergent finding** (the finite unified theory, earliest realistic case). Credited |
+| the same | Heinemeyer, Mondragon, Tracas and Zoupanos, "Reduction of Couplings and its application in Particle Physics", arXiv:1904.00410 (2019) | Reduction of couplings builds theories with beta functions vanishing to all orders; its use in supersymmetric unified models | **Convergent finding** (the programme's review). Credited |
+| the same | Babu, Enkhbat and Gogoladze, "Finite Grand Unified Theories and the Quark Mixing Matrix", arXiv:hep-ph/0204246, Phys. Lett. B 555, 238 (2003) | In N = 1 super Yang-Mills, beta functions vanish to all orders under conditions on the spectrum and Yukawas; realistic mixing in finite SU(5) | **Convergent finding** on the condition. Credited |
+| the same | Frampton, "Conformality and Gauge Coupling Unification", arXiv:hep-th/9905042, Phys. Rev. D 60, 085004 (1999); Frampton, Mohapatra and Suh, arXiv:hep-ph/0104211, Phys. Lett. B 520, 331 (2001) | Couplings that stop running above a conformal scale, keeping `sin^2 theta_W ~ 0.231` (`0.227`) with three chiral families | **Close relative**: no running above a scale, on a conformal theory at TeV scales in place of a unified group at `M*` |
+| the coupling fixed at the Planck end and carried down (`carry_meets_cell`) | Eichhorn, Held and Wetterich, "Quantum-gravity predictions for the fine-structure constant", arXiv:1711.02949 (2017) | Asymptotically safe gravity fluctuations give the unified gauge coupling a fixed point in the transplanckian regime, so its value at the Planck scale is uniquely predicted, and with it the fine-structure constant | **Close relative**: the unified coupling fixed at the Planck end by a condition and carried to low energy; the condition there is a gravitational fixed point, here the whole on the sixteen |
+| the same | Fabbrichesi, Nieto, Tonero and Ugolotti, "An asymptotically safe SU(5) GUT", arXiv:2012.03987, Phys. Rev. D 103, 095026 (2021) | An SU(5) with an interacting ultraviolet fixed point for the gauge coupling, matched at the unification scale to the Standard Model's couplings | **Close relative**: the unified coupling held by a fixed point above the unification scale |
+| a coupling fixed by a count over the multiplet (`writes_whole_iff`, `cell_form`) | Akabane and Akama, "A Scale Invariance due to Compositeness Condition in the Induced Gauge Theory", arXiv:hep-th/0312151, Prog. Theor. Phys. 112, 757 (2004) | The compositeness condition fixes the induced gauge coupling, and it is scale-invariant along the flow at leading order in `1/N`, `N` the number of fermion species | **Close relative**: a coupling fixed by a condition counted over the matter, with no running; the count there is the species number at the cutoff, here the multiplet's whole |
+| the same | Hattori, "Compositeness of gauge boson and asymptotic freedom in non-abelian gauge theory", arXiv:hep-th/0010147 (2000) | The compositeness condition `Z_3 = 0` gives `g` proportional to `1/sqrt(4 N_f T(R) - 11 C_2(G))` | **Close relative**: the coupling set by the multiplet's index `T(R)`, the same quantity whose sum gives `2` on the sixteen (`Whole.isospin_sq`) |
+| `sin^2 theta_W = 3/8` and the gluon coupling from a condition (`Whole.weak_angle`, the record's row) | Terazawa, Chikashige and Akama, "Unified model of the Nambu--Jona-Lasinio type for all elementary-particle forces", Phys. Rev. D 15, 480 (1977) (OSTI record 7130462) | From a Nambu-Jona-Lasinio Lagrangian with Bjorken's massless conditions on composite vector fields, `sin^2 theta_W = 3/8` and the gluon coupling `8/3` of the fine-structure constant | **Convergent finding**, already credited on the record (`FORCE_WHOLE.md`); confirmed |
+
+Searches made (generic terms): finite unified theory with a vanishing gauge beta function above the unification scale
+and its one-loop condition; composite gauge bosons with `sin^2 theta_W = 3/8`; unification at an ultraviolet fixed point
+and asymptotic safety; `1/alpha_GUT = 8 pi`, `g^2 = 1/2` at the unification scale; a gauge coupling from a
+compositeness condition counted over fermion species; a gauge coupling fixed by an entropy or holographic bound (weak
+gravity conjecture: bounds on couplings and cutoffs, no fixed value found); conformal unification with couplings that
+stop running.
+
+**What the searches leave as ours:** the unified coupling fixed by the act written whole on the complete sixteen, and
+carried unchanged from the cell to a meeting scale set by the horizon and the Higgs value. No match was found for that
+mechanism. Its value converges with Pronin and Stepanyantz; its no-running converges with finite unification.
+
+### Proposed `PRIOR_ART.md` rows (for the research lead; not entered)
+
+| C | ours | theirs | relation |
+|---|---|---|---|
+| new | `1/alpha_U = 8 pi` at the meeting scale, from the whole on the sixteen at the cell carried without running (`lean/CIRISHolon/GaugeCarryPaid.lean`, `conformance/unify/GAUGE_CARRY_PAID.md`) | Pronin and Stepanyantz, arXiv:hep-th/9803256 (1998): `alpha_GUT = 1/8 pi` at the unification scale | CONVERGENT FINDING on the value |
+| new | `b_U = 0` from the meeting scale to the cell (`GaugeCarryPaid.b_zero_paid`; `ForceWholeCarry.b_zero`) | Kapetanakis, Mondragon and Zoupanos, hep-ph/9210218, Z. Phys. C 60, 181 (1993); Jones and Raby, Phys. Lett. B 143, 137 (1984); Heinemeyer, Mondragon, Tracas and Zoupanos, arXiv:1904.00410; Babu, Enkhbat and Gogoladze, hep-ph/0204246 | CONVERGENT FINDING: finite unification, the unified beta function zero above the breaking scale |
+| new | the unified coupling fixed at the cell by a condition and carried down | Eichhorn, Held and Wetterich, arXiv:1711.02949; Fabbrichesi, Nieto, Tonero and Ugolotti, arXiv:2012.03987; Frampton, hep-th/9905042 | CLOSE RELATIVE: a coupling fixed by an ultraviolet condition (gravitational or gauge fixed point, conformality) |
+| new | the coupling fixed by a count over the multiplet (`GaugeCarryPaid.writes_whole_iff`, `ForceWhole.force_whole`) | Akabane and Akama, hep-th/0312151, PTP 112, 757 (2004); Hattori, hep-th/0010147 | CLOSE RELATIVE: the compositeness condition fixes the coupling from the matter count, scale-invariant |
+| new | `sin^2 theta_W = 3/8` and the couplings from the whole (`Whole.weak_angle`, `ForceWhole.lean`) | Terazawa, Chikashige and Akama, Phys. Rev. D 15, 480 (1977) | CONVERGENT FINDING (credited in `FORCE_WHOLE.md`; no row yet) |

@@ -47,7 +47,9 @@ PROVED.
 
 Credit: a unified coupling that does not run above the unification scale is the finite-unification
 condition, Kapetanakis, Mondragon and Zoupanos, hep-ph/9210218; Jones and Raby, Phys. Lett. B 143, 137
-(1984); Heinemeyer, Mondragon, Tracas and Zoupanos, arXiv:1904.00410. Convergent findings.
+(1984); Heinemeyer, Mondragon, Tracas and Zoupanos, arXiv:1904.00410. The value `alpha_GUT = 1/8 pi` at the
+unification scale: Pronin and Stepanyantz, arXiv:hep-th/9803256. Convergent findings; the close relatives are in
+`conformance/unify/GAUGE_CARRY_PAID.md`, "Prior art and convergent findings".
 -/
 import CIRISHolon.ForceWholeCarry
 

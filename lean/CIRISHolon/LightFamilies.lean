@@ -75,6 +75,22 @@ theorem overlap_is_one (θ h : n → K) (μ : K) (hne : ∀ J, θ J ≠ μ)
     ring
   rw [sum_congr rfl (fun J _ => key J), sum_add_distrib, ← mul_sum, hsec, mul_zero, add_zero]
 
+/-- Two distinct roots of the secular sum give orthogonal light vectors: `sum_J k_J(mu1) k_J(mu2) = 0`. So at this order the
+light vectors are one orthogonal set fixed by the phases and the heavy weights, whatever the read's strength. -/
+theorem kvec_orth (θ h : n → K) (μ₁ μ₂ : K) (h12 : μ₁ ≠ μ₂) (hne₁ : ∀ J, θ J ≠ μ₁) (hne₂ : ∀ J, θ J ≠ μ₂)
+    (hs₁ : ∑ J, h J ^ 2 / (θ J - μ₁) = 0) (hs₂ : ∑ J, h J ^ 2 / (θ J - μ₂) = 0) :
+    ∑ J, kvec θ h μ₁ J * kvec θ h μ₂ J = 0 := by
+  have hd : μ₁ - μ₂ ≠ 0 := sub_ne_zero.mpr h12
+  have key : ∀ J, kvec θ h μ₁ J * kvec θ h μ₂ J =
+      (h J ^ 2 / (θ J - μ₁) - h J ^ 2 / (θ J - μ₂)) / (μ₁ - μ₂) := by
+    intro J
+    unfold kvec
+    have a1 : θ J - μ₁ ≠ 0 := sub_ne_zero.mpr (hne₁ J)
+    have a2 : θ J - μ₂ ≠ 0 := sub_ne_zero.mpr (hne₂ J)
+    field_simp
+    ring
+  rw [sum_congr rfl (fun J _ => key J), ← sum_div, sum_sub_distrib, hs₁, hs₂, sub_self, zero_div]
+
 end Secular
 
 section Tie
@@ -139,6 +155,12 @@ theorem level_scale (θ h : n → K) (μ Γ ε : K) (hε : ε ≠ 0) :
     rw [mul_div_assoc']
     field_simp
     ring
+
+/-- A change of the read changes the heavy rate and so every light level by one factor; the vectors do not enter. -/
+theorem level_read_change (θ h : n → K) (μ Γ s : K) :
+    level θ h μ (s * Γ) = level θ h μ Γ / s := by
+  unfold level
+  rw [div_div, mul_comm (Γ * knorm θ h μ) s, mul_assoc]
 
 /-- The ratio of two light levels does not depend on the size of the turn. -/
 theorem level_ratio_scale (θ h : n → K) (μ₁ μ₂ Γ ε : K) (hε : ε ≠ 0) :

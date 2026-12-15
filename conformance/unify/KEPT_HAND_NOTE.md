@@ -9,18 +9,34 @@ Campaign 44. A derivation: no stake, no read.
 
 ## The finding
 
-**The kept reader reads once a frame, and on that carrier light and the electron have one price at no strength.** The
-record places the kept read once a frame (step 4, "a frame is a travel and then a read"; KEPT-READ-1 at each frame's
-start; the two agree to `1.4e-15`), a third of the quarter turn each (`ReadStack.kept_three_thirds`). Its leak per beat
-has the exact form at the origin `M = (4 + 2 sqrt 3)(1 - n n^t)`: `7.4641016` across colour in every direction, `0`
-along it, alike on the three axes at every start. It is zero exactly at the eight corners `{0, pi}^3`, at every
-strength, so the carrier keeps seven massless cones beside the origin, and light's price carries their logarithm
-(`CompoundKeep.frame_read_count_log`,
-share `-35556`), `-0.0150107 ln(1/q)` in the price with the words alone and `-0.0225161 ln(1/q)` with the partners.
-The electron's price is finite. Their difference runs with the probe's scale.
+**Ruled by the research lead, 2026-12-15: the read is one reader kept across the beat and turned at every hop, a third
+of the quarter turn a frame; banked as forced until a read proves otherwise.** The read that tests it is HAND-9
+(`HAND9_STAKE.md`). On that carrier (equal shares, `pi/60` a hop, as `CompoundKeep`'s one strength at every hop; by size
+beside) the leak per beat is zero at the origin alone, its quadratic form at the origin `4.89026635, 4.87966006,
+4.88765127` along `x, y, z` and `6.62e-5` along colour, alike on the three axes on the mean over the beat's three starts
+(`7.32875575` across colour), and the prices are one at isolated strengths, the sign at full strength a read.
 
-Shared among the hops (by size, the lead's arithmetic, or equally, as `CompoundKeep`'s one strength at every hop) the
-carrier is massless at the origin alone, and one price holds at isolated strengths, its sign at strength one a read.
+**One read a frame keeps eight massless corners, and on it light and the electron have one price at no strength.**
+Read once a frame, a third of the quarter turn each, the leak's form at the origin is exactly
+`M = (4 + 2 sqrt 3)(1 - n n^t)` and it is zero exactly at the eight corners `{0, pi}^3` at every strength; light's price
+carries the seven corners' logarithm, `-0.0150107 ln(1/q)` with the words and `-0.0225161 ln(1/q)` with the partners,
+the electron's is finite, and toward long scale light is the faster: `W(c) = -4 c + 4/(9 c)`, `W(1) = -32/9`, the
+fixed point `c* = 1/3` repelling (section 6).
+
+| the read | zero set of the leak | one price |
+|---|---|---|
+| a fresh reader after every hop (`CompoundKeep.Kb`; the record's carrier) | the origin alone (`CompoundKeep.Kb_zero_iff`) | at isolated strengths (HAND-6: `0.946455` on the first order; HAND-8 on the compounded forms) |
+| one reader kept across the beat, turned at every hop, equal or by size (**ruled**) | the origin alone (`48^3` grid at `0.3, 0.6, 1`) | at isolated strengths; the sign at full strength is HAND-9's |
+| one reader kept across the beat, once a frame | the eight corners `{0, pi}^3`, at every strength | at no strength: the difference runs with the scale |
+
+`KeptLeak.cone_weight_zero_iff` is what one speed needs: a massless cone's weight in light's running vanishes only when
+the cone moves at light's speed, so one price needs every massless cone at light's speed, which on the beat only the
+origin's does. **What the record states about the place of the read:** step 4, "each frame is a travel and then a read"
+(`StraightLine.lean`, the matter sector); HAND-5, "one read along colour after each hop, where floor 4 takes one a beat"
+(section 7, owed as its own run), and `ReadLeak.beat_leak`, "a width-zero read along the colour axis after each hop";
+`CompoundKeep`, one strength `lambda` at every hop; `ReadStack.kept_three_thirds`, three turns of `pi/12` on one reader
+kept across the beat. Step 4 with the kept reader gives once a frame; the read after each hop with one strength gives the
+equal share; the ruling takes the second.
 
 ## 1. The leak per beat (task 1)
 
@@ -58,12 +74,10 @@ turn's read and `X` the fifteen hops, each with its axis turned about `n` by the
 
 ## 2. How the quarter turn is shared (task 2)
 
-The record fixes a frame's third (`ReadStack.kept_three_thirds`; the write in thirds, `RipplesWrite`) and puts the read
-at the frame's end (step 4) or start (KEPT-READ-1's `W = F2 V2 F1 V1 F0 V0`); the two give one leak to `1.4e-15`. No
-statement on the record places a kept read between the hops of a frame. The record's per-hop reads (`CompoundKeep`) are
-on a fresh reader, one strength at every hop: carried to a kept reader that is the equal share, `pi/60` a hop, not the
-share by size. **Derived: once a frame.** The one statement that would make another share the carrier is a read
-between hops on a kept reader, which the record does not hold.
+The record fixes a frame's third (`ReadStack.kept_three_thirds`; the write in thirds, `RipplesWrite`). Step 4 puts a
+read at each frame's end, KEPT-READ-1 at each frame's start (the two give one leak to `1.4e-15`); HAND-5 and
+`ReadLeak.beat_leak` put one after each hop, and `CompoundKeep` gives every hop one strength, which on a kept reader is
+the equal share, `pi/60` a hop. The ruling of 2026-12-15 takes the reader kept and turned at every hop.
 
 ## 3. The prices (task 3)
 
@@ -202,16 +216,18 @@ kept carrier at two strengths decides it.
 
 ## Proposed text (not entered)
 
-**One top speed** (frame column), a clause after the partners': "with one reader kept across the beat, read once a
-frame as step 4 places it, the carrier's leak is `(4 + 2 sqrt 3)|k_perp|^2` at the origin, alike on the three axes, and
-zero at the eight corners at every strength, so light's price carries the seven corner cones' logarithm,
-`-0.0225161 ln(1/q)` with the partners, and light and the electron share one price at no strength (`KeptLeak.end_form`, `CompoundKeep.frame_read_count_log`); the hand's
-carrier is the fresh reader's (44)".
+**One top speed** (frame column), a clause after the partners': "the read is one reader kept across the beat and
+turned at every hop, a third of the quarter turn a frame (ruled 2026-12-15, `KEPT_HAND_NOTE.md`): its leak is zero at
+the origin alone, alike on the three axes over the beat's three starts, and one price holds at isolated strengths;
+HAND-9 reads the sign at full strength. A massless cone moves light's speed unless it moves at light's speed
+(`KeptLeak.cone_weight_zero_iff`): read once a frame the leak keeps eight massless corners and light runs faster than
+the electron toward long scale, `W(1) = -32/9`, the fixed point `1/3` repelling (`KeptLeak.kept_fixed`,
+`kept_repels`) (44)".
 
 **CAMPAIGNS.md, 44** (a line): "KEPT-HAND (2026-12-15, `lean/CIRISHolon/KeptLeak.lean`, `conformance/unify/KEPT_HAND_NOTE.md`,
-branch `unify/one-speed`): the kept reader's leak in closed form; once a frame the corners stay massless and light's
-price runs with the scale; shared among hops, one price at isolated strengths; `(pi/4) cos(pi/12)` against `0.946455`
-decided by HAND-6's owed reads between `0.90` and `0.95`."
+branch `unify/one-speed`): the kept reader's leak in closed form; ruled, the reader kept and turned at every hop; once a
+frame the corners stay massless and light runs faster toward long scale (`W = -4c + 4/(9c)`, `c* = 1/3` repelling);
+the `(pi/4) cos(pi/12)` lead killed; HAND-9 (`HAND9_STAKE.md`) reads `d` at full strength on the ruled carrier."
 
 ## Prior art and convergent findings
 

@@ -72,8 +72,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
 
   row                       | carried here by                                | open: field (campaign)
   --------------------------|------------------------------------------------|-----------------------------
-  one top speed             | `link_ground` (Step1), `link_carrier`,         | `Owed.electron_kept` (44)
-                            | `link_carrier_mass`, `light_massless`          | the size 0.0205 (44, 133)
+  one top speed             | `link_ground` (Step1), `link_carrier`,         | the electron's term (44, not
+                            | `link_carrier_mass`, `light_massless`          | yet bound); 0.0205 (44, 133)
   three directions alike    | `link_ground` (Step2), `keystone`               | none
   gauge group               | none in Lean: GROUP-1's search, 4 of 132       | none
   one generation's          | `link_matter` (`Forced.reading_forced_sm`,     | none
@@ -90,7 +90,8 @@ THE FAIR TABLE, one line a row (`STEELMAN.md`).
     Higgs                   |                                                |
   strong CP                 | `link_matter` (`StrongCP.two_sectors`)         | the mixing's phase (135)
   neutrino masses exist     | none in Lean: the seesaw on the record         | none
-  neutrino mass values      | `neutrino_gaps`                                | `Owed.nu_rule` (118)
+  neutrino mass values      | `neutrino_gaps` (`Measured.m1`)                | the pattern choice (118, not
+                            |                                                | yet bound); `Measured.m1`
   matter over antimatter    | `link_ground` (Step5)                          | size: first frame (117), 136
   dark energy               | `link_ground` (Step11), `cell_from_one_word`   | none
   dark matter               | `dark_is_light_inverse`, `link_whole_counts`   | next order (139, 44)
@@ -119,7 +120,9 @@ DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
   * `RipplesWrite.held_iff`'s `hdiam`: carried by `Ruled.holder_span`, the write rule, ruled
     2026-12-14.
 
-OPEN, carried as fields: `Owed.electron_kept` (44), `Owed.nu_rule` (118), `Measured.lnK1`.
+OPEN, carried as fields: `Measured.lnK1`, `Measured.m1`. Not yet bound, named in `Owed`'s docstring: the electron's
+term (44: no Lean object for the price `X_F` or the electron's state on the carrier) and the neutrino pattern choice
+(118: no Lean neutrino state).
 The ruled principles the chain uses are `Ruled` (holonomics, 2026-12-13; the write rule's holder,
 2026-12-14); they are neither owed nor measured.
 -/
@@ -152,8 +155,8 @@ noncomputable section
 /-! ## The three structures
 
 `Ruled` is the principle the research lead ruled (holonomics, 2026-12-13), as the chain uses it.
-`Owed` is one field for each owed statement the chain uses, with its campaign. `Measured` is one
-field for each measured number a statement uses, with its source. -/
+`Owed` binds each owed statement the chain uses to Lean's objects; the two it names have no object yet and are
+listed in its docstring. `Measured` is one field for each measured number a statement uses, with its source. -/
 
 /-- The principles the research lead has ruled, as the chain uses them, each with its date and file.
     * Holonomics, ruled 2026-12-13 (`conformance/unify/FORCE_WHOLE.md`): a record is written whole into its
@@ -178,26 +181,19 @@ structure Ruled where
   /-- The write rule, 2026-12-14: H0, the first frame's holder is the horizon of radius two cells. -/
   holder_span : holderAcross = 2 * 2
 
-/-- The owed statements the chain uses. Each field names its campaign. -/
-structure Owed where
-  /-- The spin rule of the electron's walk. -/
-  spin : Spin Read.Vec
-  /-- The electron's state. -/
-  electron : Site → Read.Vec
-  /-- Campaign 44 (HAND-5): the electron is kept by the read on colour's axis at every frame:
-      after each frame's travel it lies along the axis at every site (`ClosedGroup`'s `hkept`). -/
-  electron_kept : ∀ r : Fin 3, ∀ x i,
-    run spin (frame r) electron x i
-      = Read.dot ClosedGroup.colour (run spin (frame r) electron x) * ClosedGroup.colour i
-  /-- The three neutrino masses. -/
-  nu : Fin 3 → ℝ
-  /-- Their scale. -/
-  nuScale : ℝ
-  nuScale_pos : 0 < nuScale
-  /-- Campaign 118: which pattern takes which mass. The rule `1 / g^2` with `g = 1 - v`
-      (`Locks.ruleMass`) at `v = -1, 0, 1/sqrt 3`. -/
-  nu_rule : nu 0 = nuScale * Locks.ruleMass (-1) ∧ nu 1 = nuScale * Locks.ruleMass 0 ∧
-    nu 2 = nuScale * Locks.ruleMass (1 / Real.sqrt 3)
+/-- The owed statements the chain uses, each bound to the objects Lean holds. Two debts the chain names have no Lean
+    object to bind to yet, and so carry no field here, since a field over free objects is inhabited with no physics:
+    * Campaign 44 (HAND-5), the electron's term: the contact whose kick is proportional to the mode, of size
+      `X_F = 0.0205139` per unit of coupling, that gives the electron and light one speed. Not yet bound: Lean has no
+      definition of the price `X_F` (the beat's one-loop slowing) nor of the electron's state on the carrier
+      (`CompoundKeep.Kb` at the electron's mode and the hand's strength). A state-level field (`ClosedGroup`'s `hkept`
+      for one state) is met by the zero state and by every uniform state along the axis, under every spin rule, so it
+      does not carry the debt; the kept-state implication is stated for every state in `link_carrier`.
+    * Campaign 118, which neutrino pattern takes which mass: the rule's `v = -1, 0, 1/sqrt 3`. Not yet bound: Lean has
+      no neutrino state to identify with a row of the rule (`NuOrbits` holds the rows, not the neutrinos). The masses
+      the record states are the rule times the lightest, measured through the dark energy (`Measured.m1`), and are
+      stated in `neutrino_gaps`. -/
+structure Owed : Type
 
 /-- The measured numbers the chain uses. -/
 structure Measured where
@@ -205,6 +201,10 @@ structure Measured where
       (`conformance/omega/FIRST_RIPPLES_NOTE.md`: `62.411`, from the pivot `0.05` per Mpc). -/
   lnK1 : ℝ
   lnK1_window : 62.40 ≤ lnK1 ∧ lnK1 ≤ 62.42
+  /-- The lightest neutrino, the dark-energy scale `rho_Lambda^(1/4) = 2.2404` meV
+      (`conformance/unify/TABLE_ROWS1_NOTE.md` line 9; `NU_GAPS1_STAKE.md`, R2), from the measured dark energy. -/
+  m1 : ℝ
+  m1_pos : 0 < m1
 
 /-! ## 1. Ground: the walk and the read -/
 
@@ -663,12 +663,14 @@ theorem link_carrier_mass :
       CompoundKeep.Kb_zero_iff lam hl0 hl1 k, massive_iff_turns lam hl0 hl1 k,
       CompoundKeep.Kb_turn lam k, Phi_sigma k, CompoundKeep.Kb_le_first_order lam hl0.le hl1 k⟩
 
-/-- **The electron walks one cell a frame** under campaign 44's read (`Owed.electron_kept`). -/
-theorem electron_one_cell (o : Owed) (r : Fin 3) (e : ℝ) :
-    travelThenRead o.spin r (siteRead ClosedGroup.colour e) o.electron
-        = run o.spin (frame r) o.electron ∧
-      Reach (run o.spin (frame r)) (fun _ => 2) :=
-  (link_carrier.2.2.2) o.spin r e o.electron (o.electron_kept r)
+/-- **A state the read keeps walks the bare walk, one cell a frame**, for every spin rule and every state
+    (`ClosedGroup.kept_frame_one_cell`). The electron's state on the carrier is campaign 44's (`Owed`, not yet bound). -/
+theorem kept_one_cell (S : Spin Read.Vec) (ψ : Site → Read.Vec)
+    (hk : ∀ r : Fin 3, ∀ x i, run S (frame r) ψ x i
+      = Read.dot ClosedGroup.colour (run S (frame r) ψ x) * ClosedGroup.colour i) (r : Fin 3) (e : ℝ) :
+    travelThenRead S r (siteRead ClosedGroup.colour e) ψ = run S (frame r) ψ ∧
+      Reach (run S (frame r)) (fun _ => 2) :=
+  (link_carrier.2.2.2) S r e ψ (hk r)
 
 /-! ## 7. Matter -/
 
@@ -706,18 +708,24 @@ theorem link_matter :
     fun Γ hΓ l => Locks.rate_rank_one Γ hΓ l,
     fun Mu Md hu hd => StrongCP.two_sectors Mu Md hu hd⟩
 
-/-- **The neutrino gaps under campaign 118's rule.** The ratio of the squared-mass gaps is
-    `((12 + 6 sqrt 3)^2 - 1) / 15`, between `33.36` and `33.362`. -/
-theorem neutrino_gaps (o : Owed) :
-    (o.nu 2 ^ 2 - o.nu 0 ^ 2) / (o.nu 1 ^ 2 - o.nu 0 ^ 2) = Locks.gapRatio ∧
+/-- The neutrino mass of the rule's pattern `v`: the lightest times `Locks.ruleMass v`. -/
+def nuMass (m : Measured) (v : ℝ) : ℝ := m.m1 * Locks.ruleMass v
+
+/-- **The neutrino masses and gaps under the rule.** At `v = -1, 0, 1/sqrt 3` the masses are `m1`, `4 m1` and
+    `(12 + 6 sqrt 3) m1`, and the ratio of the squared-mass gaps is `((12 + 6 sqrt 3)^2 - 1) / 15`, between `33.36` and
+    `33.362`. Which neutrino takes which pattern is campaign 118's (`Owed`, not yet bound). -/
+theorem neutrino_gaps (m : Measured) :
+    nuMass m (-1) = m.m1 ∧ nuMass m 0 = 4 * m.m1 ∧ nuMass m (1 / Real.sqrt 3) = (12 + 6 * Real.sqrt 3) * m.m1 ∧
+    (nuMass m (1 / Real.sqrt 3) ^ 2 - nuMass m (-1) ^ 2) / (nuMass m 0 ^ 2 - nuMass m (-1) ^ 2) = Locks.gapRatio ∧
       33.36 < Locks.gapRatio ∧ Locks.gapRatio < 33.362 := by
-  obtain ⟨h0, h1, h2⟩ := o.nu_rule
-  have hc := o.nuScale_pos
-  refine ⟨?_, Locks.gapRatio_bounds⟩
-  rw [h0, h1, h2, Locks.rule_lightest, Locks.rule_second, Locks.rule_third, Locks.gapRatio]
-  have hc2 : o.nuScale ^ 2 ≠ 0 := by positivity
-  rw [mul_pow, mul_pow, mul_pow, ← mul_sub, ← mul_sub, mul_div_mul_left _ _ hc2]
-  norm_num
+  have hc2 : m.m1 ^ 2 ≠ 0 := by have := m.m1_pos; positivity
+  refine ⟨?_, ?_, ?_, ?_, Locks.gapRatio_bounds⟩
+  · rw [nuMass, Locks.rule_lightest]; ring
+  · rw [nuMass, Locks.rule_second]; ring
+  · rw [nuMass, Locks.rule_third]; ring
+  · rw [nuMass, nuMass, nuMass, Locks.rule_lightest, Locks.rule_second, Locks.rule_third, Locks.gapRatio,
+      mul_pow, mul_pow, mul_pow, ← mul_sub, ← mul_sub, mul_div_mul_left _ _ hc2]
+    norm_num
 
 /-! ## 8. The couplings and the dark ratio, from the whole -/
 
@@ -889,25 +897,29 @@ theorem end_to_end_ruled (r : Ruled) :
     ⟨hw, hl, hf⟩,
     fun j q => (RipplesWrite.flat_keeps_tilt j q 1 1 one_pos).1⟩
 
-/-- **End to end.** The ruled chain, and with the owed statements and the measured number: the electron walking one
-    cell a frame (44), the neutrino gaps' ratio `33.361` (118), and the ripples' tilt `0.968`. -/
-theorem end_to_end (r : Ruled) (o : Owed) (m : Measured) :
+/-- **End to end.** The ruled chain, and with the measured numbers: a kept state walking one cell a frame, the
+    neutrino masses and their gaps' ratio `33.361` from the lightest, and the ripples' tilt `0.968`. `Owed` carries no
+    field: its two debts (44, 118) have no Lean object to bind to yet, and its docstring names the missing objects. -/
+theorem end_to_end (r : Ruled) (_o : Owed) (m : Measured) :
     (Step1 ∧ Step2 ∧ Step3 ∧ Step4 ∧ Step5 ∧ Step6 ∧ Step7 ∧ Step8 ∧ Step9 ∧ Step10 ∧
       Step11 ∧ Step12 ∧ Step12Least) ∧
     (4 * Real.pi / ForceWhole.coupling ClosedGroup.colour 0 r.actAngle = 8 * Real.pi ∧
       r.lightCoupling = 3 / 16 ∧ 1 / r.lightCoupling = 16 / 3) ∧
     (∀ j k : ℕ, RipplesWrite.writeFrame j = RipplesWrite.writeFrame k ∧ RipplesWrite.writeFrame j = 9) ∧
-    -- one top speed: the electron walks the bare walk (Owed, 44)
-    (∀ (rr : Fin 3) (e : ℝ), travelThenRead o.spin rr (siteRead ClosedGroup.colour e) o.electron
-        = run o.spin (frame rr) o.electron) ∧
-    -- the neutrino gaps (Owed, 118)
-    ((o.nu 2 ^ 2 - o.nu 0 ^ 2) / (o.nu 1 ^ 2 - o.nu 0 ^ 2) = Locks.gapRatio ∧
+    -- one top speed: a state the read keeps walks the bare walk (the electron's state is 44's)
+    (∀ (S : Spin Read.Vec) (ψ : Site → Read.Vec),
+      (∀ r : Fin 3, ∀ x i, run S (frame r) ψ x i
+        = Read.dot ClosedGroup.colour (run S (frame r) ψ x) * ClosedGroup.colour i) →
+      ∀ (rr : Fin 3) (e : ℝ), travelThenRead S rr (siteRead ClosedGroup.colour e) ψ = run S (frame rr) ψ) ∧
+    -- the neutrino masses and gaps from the lightest (Measured; the pattern choice is 118's)
+    (nuMass m (-1) = m.m1 ∧ nuMass m 0 = 4 * m.m1 ∧ nuMass m (1 / Real.sqrt 3) = (12 + 6 * Real.sqrt 3) * m.m1 ∧
+      (nuMass m (1 / Real.sqrt 3) ^ 2 - nuMass m (-1) ^ 2) / (nuMass m 0 ^ 2 - nuMass m (-1) ^ 2) = Locks.gapRatio ∧
       33.36 < Locks.gapRatio ∧ Locks.gapRatio < 33.362) ∧
     -- the ripples' tilt (Measured)
     (0.9679 < 1 - 2 / m.lnK1 ∧ 1 - 2 / m.lnK1 < 0.9681) :=
   ⟨(end_to_end_ruled r).1, (end_to_end_ruled r).2.1, (end_to_end_ruled r).2.2.1.2.2,
-    fun rr e => (electron_one_cell o rr e).1,
-    neutrino_gaps o,
+    fun S ψ hk rr e => (kept_one_cell S ψ hk rr e).1,
+    neutrino_gaps m,
     (ripples_tilt m).1⟩
 
 end

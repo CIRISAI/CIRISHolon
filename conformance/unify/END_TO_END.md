@@ -16,9 +16,9 @@ misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof
 ## The count
 
 The theorems the chain uses carry **36** named hypotheses. **13** are discharged by the chain, each from an earlier
-link. **7** are carried: **3** by `Ruled` (`act_fills` and `light_whole`, holonomics, ruled 2026-12-13;
-`holder_span`, H0's holder of four cells, the write rule, ruled 2026-12-14), **1** by `Owed` (campaign 44), **3** by
-`Measured` (`ln K1`). **9**
+link. **6** are carried: **3** by `Ruled` (`act_fills` and `light_whole`, holonomics, ruled 2026-12-13;
+`holder_span`, H0's holder of four cells, the write rule, ruled 2026-12-14), **3** by `Measured` (`ln K1`); `Owed`
+carries none (its two debts have no Lean object yet, named in its docstring). **10**
 are premises of theorems the chain states for every value, so they ask nothing. **7** stay with theorems the chain
 does not use, each with its campaign.
 
@@ -85,7 +85,7 @@ ladder is flat (`end_to_end_ruled`).
 | 10 | `ForceWhole`, `light_whole` | `hform` | light's chance on a word is `e^2 q^2` | discharged in `light_coupling` by its definition (`rfl`) |
 | 11 | `ForceWholeJoin`, `chain_first_order` | `hfill` | the force's act writes the step whole | carried as `Ruled.act_fills` (holonomics, ruled 2026-12-13) |
 | 12 | `ForceWhole`, `light_whole` | `hone` | light's act on the sixteen takes one whole | carried as `Ruled.light_whole` (holonomics) |
-| 13 | `ClosedGroup`, `kept_frame_one_cell` | `hkept` | after a frame's travel the state lies along the read's axis | carried as `Owed.electron_kept` (campaign 44, HAND-5); every other state: the implication is proved in `link_carrier` |
+| 13 | `ClosedGroup`, `kept_frame_one_cell` | `hkept` | after a frame's travel the state lies along the read's axis | stated for every state in `link_carrier` and `kept_one_cell`; the electron's state is campaign 44's (HAND-5), not yet bound: Lean has no object for the price `X_F` or the electron's state on the carrier |
 | 14 | `RipplesTilt`, `ns_window` | `h1`, `h2 : 62.40 ≤ x ≤ 62.42` | the count of scales to the pivot | carried as `Measured.lnK1_window` |
 | 15 | `RipplesTilt`, `running_window` | `h1`, `h2` | the same | carried as `Measured.lnK1_window` |
 | 16 | `RipplesGroup`, `group_gives_whole` | `hx : 0 < x` | the count is positive | carried by `Measured.lnK1_window` in `ripples_tilt` |
@@ -111,21 +111,27 @@ ladder is flat (`end_to_end_ruled`).
 | 35 | `WriteWhere`, `record_at_the_change` | `hn`, `hn'`, `he0`, `he1`, `hc` | unit axes; width in `[0, 1)`; `(n . n')^2 < 1` | stated for every such change in `link_write_where` (link 9b) |
 | 36 | `PlaceMove`, `place_move_is_c_zero` | `hS`, `hy1`, `hy2`, `hm` | the holder's capacity is positive; `64.02 ≤ y ≤ 64.05`; at least one read | stated for every such holder, window and count in `link_place_move` (link 9c); inside `PlaceMove`, `RipplesJoin.join_size`'s `hM`, `hu`, `hq` are met by their definitions |
 
-Discharged (13): rows 1 to 10, 26, 29, 30. Carried (7): rows 11 to 16, 32. Stated for every value (9): rows 17 to 21,
-31, 34 to 36. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
+Discharged (13): rows 1 to 10, 26, 29, 30. Carried (6): rows 11, 12, 14 to 16, 32. Stated for every value (10):
+rows 13, 17 to 21, 31, 34 to 36. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
 
 Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
 every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
 and 7 unused are unchanged, and the walk's own turns still discharge the most, 5.
 
+Rebound 2026-12-14 (EndToEnd `c66bb10c`): `Owed.electron_kept` was met by the zero state and by every uniform state along
+the axis, and `Owed.nu_rule` by its own free fields, so neither carried its debt. `Owed` now carries no field and names
+the two debts with their missing objects (44: the price `X_F` and the electron's state on the carrier; 118: a neutrino
+state for a row of the rule). Row 13 moves from carried to stated for every state: carried 7 to 6, stated for every
+value 9 to 10. The neutrino masses are the rule times `Measured.m1`, the lightest from the dark energy, `2.2404` meV.
+
 ## The three end theorems
 
 `end_to_end_forced` takes no argument. `end_to_end_ruled (r : Ruled)` adds what the ruled principles give:
 `1/alpha_U = 8 pi` at the cell, light's `3/16` and the dark ratio `16/3 = 1 / e^2` (holonomics), and the tilt's ladder
-flat with the bit whole at frame `9` for every tilt tier (the write rule's holder). `end_to_end (r : Ruled) (o : Owed)
-(m : Measured)` adds to that: the electron walking one cell a frame (from
-`Owed.electron_kept`, 44); the neutrino gaps' ratio `((12 + 6 sqrt 3)^2 - 1) / 15`, between `33.36` and `33.362` (from
-`Owed.nu_rule`, 118); the ripples' tilt `0.9679 < 1 - 2 / ln K1 < 0.9681` (from `Measured.lnK1`). That difference is
+flat with the bit whole at frame `9` for every tilt tier (the write rule's holder). `end_to_end (r : Ruled) (_o : Owed)
+(m : Measured)` adds to that: a kept state walking one cell a frame (for every state; the electron's is 44's); the
+neutrino masses `m1`, `4 m1`, `(12 + 6 sqrt 3) m1` and their gaps' ratio `((12 + 6 sqrt 3)^2 - 1) / 15`, between `33.36`
+and `33.362` (from `Measured.m1`; which neutrino takes which pattern is 118's); the ripples' tilt `0.9679 < 1 - 2 / ln K1 < 0.9681` (from `Measured.lnK1`). That difference is
 the formal statement of what the chain owes and what it measures.
 
 ## On the lead's list

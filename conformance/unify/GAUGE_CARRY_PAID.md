@@ -1,6 +1,6 @@
 # GAUGE-CARRY-PAID: `1 / alpha_U = 8 pi` carried from the cell to the meeting scale
 
-witness: `CIRISHolon.GaugeCarryPaid.carry_paid` (`lean/CIRISHolon/GaugeCarryPaid.lean`: 13 declarations, 11 theorems, zero
+witness: `CIRISHolon.GaugeCarryPaid.carry_paid` (`lean/CIRISHolon/GaugeCarryPaid.lean`: 13 declarations, 10 theorems, zero
 errors, no `sorry`, no `axiom`). Spine:
 `ForceWholeCarry.no_run_on`, `ForceWholeCarry.b_zero`, `ForceWholeJoin.chain_first_order`,
 `ForceWholeJoin.capacity_fill`, `ForceWhole.force_whole`, `Whole.isospin_sq`. Campaign 136, the gauge-couplings row.

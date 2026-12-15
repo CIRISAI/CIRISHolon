@@ -2,10 +2,10 @@
 
 Written 2026-12-14 on `lean/end-to-end`, recounted on `lean/end-to-end-2` with the seven files landed that day chained in
 (`GaugeCarryPaid`, `NuMember`, `FirstFillRate`, `RipplesEpoch`, `HandEpoch`, `LightFamilies`, `PartnerScale`):
-`lean/CIRISHolon/EndToEnd.lean`, 86 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
+`lean/CIRISHolon/EndToEnd.lean`, 95 theorems, zero errors, no `sorry`, no `axiom`; `end_to_end_forced`, `end_to_end_ruled`
 and `end_to_end` depend on `propext`, `Classical.choice` and `Quot.sound` only. Plants, each a copy with the namespace
 renamed: `end_to_end_forced` with `9.75 < walkDeficit` turned to `9.76 <`, `end_to_end_ruled` with `fillDeficit 1 = 2/3`
-turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand` each fail the checker, exit 1.
+turned to `1/3`, and `end_to_end` with `epochHand < 1.21e-5` turned to `1.21e-5 < epochHand`, and `end_to_end_ruled` with the trilinear's `A = -M` turned to `A = M` each fail the checker, exit 1.
 The earlier plants (`frame_third_of_beat` at `1/4`; `massive_iff_turns` turned) stand as recorded.
 
 witness: end_to_end_forced
@@ -18,23 +18,26 @@ witness: order_of_events
 witness: hand_at_last_move
 witness: two_reads
 witness: pairs_differ
+witness: three_changes
+witness: excess_is_delay
+witness: link_partner_scale
 
 misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof's word and no charged pair is read; "one-loop" names `ForceWholeCarry`'s running and no loop observable is staked; this ledger stakes no gate, no carrier and no read)
 
 ## The count
 
-The theorems the chain uses carry **69** named hypotheses. **29** are discharged by the chain, each from an earlier
-link. **17** are carried: **8** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at every scale,
-`force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for four hypotheses; its extension to a
-state's occupation, `fill_is_record`, ruled 2026-12-14; the write rule's holder, `holder_span`, ruled 2026-12-14),
-**7** by `Measured`, **2** by `Owed m` (`third_with`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **18**
-are premises of theorems the chain states for every value. **1** is conditional on a named hypothesis that is not
-ruled (PartnerScale's H-NORUN), and no end theorem uses it. **4** stay with theorems the chain does not use, each with
-its campaign.
+The theorems the chain uses carry **75** named hypotheses. **31** are discharged by the chain, each from an earlier
+link or a definition. **18** are carried: **9** by `Ruled` (holonomics at the cell, `act_fills` and `light_whole`, and at
+every scale, `force_whole_every_scale` and `light_whole_every_scale`, ruled 2026-12-13, used for four hypotheses; its
+extension to a state's occupation, `fill_is_record`, ruled 2026-12-14; the soft terms held, `soft_hold`, ruled 2026-12-14,
+"Dont hold, rule and proceed, split spectrum is owed"; the write rule's holder, `holder_span`, ruled 2026-12-14), **7** by
+`Measured`, **2** by `Owed m` (`third_with`, 118; `last_write_whole` with `epochHand_pos`, 44 and 117). **22** are
+premises of theorems the chain states for every value. **4** stay with theorems the chain does not use, each with its
+campaign.
 
-Before the seven: 38 hypotheses, 14 discharged, 6 carried, 11 stated for every value, 7 unused. The seven add rows 39 to
-69 (13 discharged, 10 carried, 7 stated for every value, 1 conditional) and move rows 22 to 24 off the unused list (22
-and 24 discharged, 23 carried by `Ruled`).
+Before the seven: 38 hypotheses, 14 discharged, 6 carried, 11 stated for every value, 7 unused. The seven and the read's
+three changes add rows 39 to 75 (17 discharged, 11 carried, 11 stated for every value) and move rows 22 to 24 off the
+unused list (22 and 24 discharged, 23 carried by `Ruled`).
 
 The link that discharged the most is still the walk's own turns, `Drive.walk_adds` and `Drive.walk_period32` (links 7
 and 9): **5**. The measured epoch (`link_ripples_epoch`, through `RipplesEpoch.epoch_window`) discharges **4**: the
@@ -154,13 +157,18 @@ ladder is flat (`end_to_end_ruled`).
 | 65 | `HandEpoch`, `fails_below_meeting` | `ht` | the frame | discharged likewise |
 | 66 | `HandEpoch`, `fails_below_meeting` | `he : 4 pi / 127.95 <= e2` | light's coupling above its measured floor | stated for every `e2` above the floor; the floor carried as `Measured.alphaInvMZ_value` |
 | 67 | `LightFamilies`, `level_scale`, `level_ratio_scale` | `hε : ε ≠ 0` | the turn is not zero | stated for every turn in `link_light_families` |
-| 68 | `PartnerScale`, `finite_trilinear`, `finite_boundary` | `h : NoRun S c`, `hc` | every leg's one-loop anomalous dimension zero (H-NORUN) | conditional: a named premise of `link_partner_conditional`; the ruling it rests on (holonomics holds the soft terms) was asked and not given; never in `Ruled`; no end theorem uses it |
+| 68 | `PartnerScale`, `finite_trilinear`, `sum_rule`, `finite_boundary` | `h : NoRun S c` | every leg's one-loop anomalous dimension zero | carried as `Ruled.soft_hold` (ruled 2026-12-14: "Dont hold, rule and proceed, split spectrum is owed") in `link_partner_scale` and `end_to_end_ruled` |
 | 69 | `EndToEnd`, `order_of_events` | `hh : 25 <= h` | H0's count | stated for every `h >= 25`; `end_to_end` takes H0's `h = 25.1067` |
+| 70 | `PartnerScale`, `finite_trilinear`, `sum_rule` | `hc : sum c ≠ 0`, `hp : c p ≠ 0` | the legs' gauge parts | discharged by `legC_pos`: `g^2 C_p` with SO(10)'s `C(16) = 45/8`, `C(10) = 9/2` at `g^2 = 1/2` |
+| 71 | `StraightLine`, `step5_no_change_no_matter`, second clause | `Rs 0 ψ0 = ψ0`, `Rs (n + 1) = Rd n` | the antimatter reads are matter's one frame late | discharged by the definition `delay` in `excess_is_delay` |
+| 72 | `StraightLine`, `step5_no_change_no_matter`, second clause | `htr` | the reads keep the count | stated for every schedule in `excess_is_delay` and `end_to_end_forced` |
+| 73 | `StraightLine`, `step5_no_change_no_matter`, first clause | `h0`, `htr` | the read keeps the start and the count | stated for every steady schedule in `steady_no_excess` |
+| 74 | `EndToEnd`, `axis_change_changes` | `hn`, `hn'`, `he`, `hc` | unit axes, width under one, `(n . n')^2 < 1` | stated for every such change |
+| 75 | `EndToEnd`, `width_change_changes` | `e ≠ e'` | two widths | stated for every pair |
 
-Discharged (29): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 62 to 65. Carried (17): rows 11, 12,
-14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66. Stated for every value (18): rows 13, 17 to 21, 31, 34 to 36, 38,
-43 to 46, 57, 67, 69. Conditional on a named hypothesis not ruled (1): row 68. With theorems the chain does not use (4):
-rows 25, 27, 28, 33.
+Discharged (31): rows 1 to 10, 22, 24, 26, 29, 30, 37, 39, 48, 50 to 54, 58, 60, 62 to 65, 70, 71. Carried (18): rows 11,
+12, 14 to 16, 23, 32, 40 to 42, 47, 49, 55, 56, 59, 61, 66, 68. Stated for every value (22): rows 13, 17 to 21, 31, 34 to
+36, 38, 43 to 46, 57, 67, 69, 72 to 75. With theorems the chain does not use (4): rows 25, 27, 28, 33.
 
 Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
 every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
@@ -185,7 +193,9 @@ the counts and the drive, it now holds: a move of the place leaves every occupat
 the write rule's at every corner that turns, weight `9.75` to `9.76`; a steady place keeps no whole write; the neutrino
 rule's read runs across the middle axis for every read that is its own CPT image, and its third mass is reached at one
 sign exactly; the copies' read and the neutrino read overlap by `1/3`, and the rule at that overlap's root is the third
-mass; and no function the rows' CPT keeps gives the rule's masses.
+mass; no function the rows' CPT keeps gives the rule's masses; an axis's change and a width's change are each a change of
+the read, a width's change keeps every record along the axis; and for every schedule the excess is the antimatter run's
+response to a one-frame delay of its reads.
 
 `end_to_end_ruled (r : Ruled)` adds what the ruled principles give: `1/alpha_U = 8 pi` at the cell, light's `3/16` and
 the dark ratio `16/3`, the tilt's ladder flat with the bit whole at frame `9` for every tilt tier; and now, from
@@ -270,9 +280,38 @@ The research lead's question: with the math tied end to end, what else is forced
    the two overlap by `(n . n')^2 = 1/3`, the keystone's third: a change between them has `c = 1/3`, neither of the
    place's `0` or `1`. The overlap `1/sqrt 3` is the rule's third row: `ruleMass (colour . middle) = 12 + 6 sqrt 3`
    (`two_reads`). *Forced*; what the identity means for the neutrinos is 118's.
-8. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
-   `Ruled`. `Owed` gains two fields bound to Lean objects (`NuOrbits.Row`, the measured epoch); the electron's term stays
-   without an object. PartnerScale stays conditional on H-NORUN and out of the end theorems.
+8. **The partners' soft terms (ruled 2026-12-14).** With `Ruled.soft_hold` the trilinear holds exactly at `A = -M`, a
+   leg's scalar mass exactly on `sigma = M^2`, the gaugino mass with `b = 0`; the sum rule fixes the sum only, so the
+   split spectrum is owed (`link_partner_scale`). The one-loop numbers on the record are no hit (`alpha_s` `4.08 %` high,
+   the Higgs at `116.78` GeV, the coloured partners under the collider cut); SPLIT-SPECTRUM-1 is being read, and no
+   number of it is in the chain. *Derived* from the ruling.
+9. **The read's three changes (viii).** As Lean objects: the width's change is a read schedule that is not `Steady`;
+   the axis's change is `Read.read n e` to `Read.read n' e` with `(n . n')^2 < 1`; the place's move is the axis's change
+   between class vectors, `c = 0`. Proved (`three_changes`): the place's move is an axis's change; every axis's change is
+   a change of the read; a width's change is a change of the read that leaves every record along its axis as it was
+   (`width_keeps_axis`), so it writes no ripples' record and is not an axis's change. For every schedule the excess is the
+   antimatter run's response to delaying its reads by one frame (`excess_is_delay`, Step 5's second clause), and a steady
+   schedule makes none (`steady_no_excess`). At a steady schedule the up and the down word, read at one place with the
+   width from frames apart, take one read (`steady_words_one_read`), so one form and no mixing
+   (`word_blind_mixing_diagonal`). What relates them: the excess and the mixing both vanish at a steady read, and both
+   are a read against itself shifted in frames. What does not: the ripples need an axis's change, the mixing (at one
+   place) a width's change, and neither change is the other.
+   **Does the measured excess fix the width's change at the join? No, and the missing statements are three:**
+   (M1) Step 5's rate form, which Lean does not state: for a schedule whose change over a frame is one operator times a
+   scalar, `Rd (n + 1) - Rd n = delta_n D`, the excess at first order is `kappa sum delta_n` with `kappa` given by the walk;
+   Lean has the exact identity (`excess_is_delay`) and the zero at a steady read, not the first-order size.
+   (M2) That the change that makes the record's excess, the heavy states' widths moving with the bath through
+   `z = M / T` (RIPPLES_EPOCH_NOTE), is the change the up and down words see at the join. No theorem or run identifies
+   them.
+   (M3) The operator form `D` of the width's change at the join. With M1 and M2 the measured excess fixes one scalar
+   `delta`; the mixing's three angles and phase follow from it only when the walk fixes `D`.
+10. **The read's strength (v).** NU-DOSE-1 finds the third orbit's member follows the rule at the record's
+    `h = 2/512` and turns over at `h/2`. The chain does not fix `h`: `ReadWidth.one_bit_iff` fixes the width of a whole
+    write (one bit exactly at `cos 2 theta = 0`), and `CompoundKeep`'s strength is stated for every value in `(0, 1]`.
+    The strength is a premise of `Owed.third_with`, named in `Owed`'s docstring.
+11. **Recount (vii).** Rows 22 to 24 (`ForceWholeCarry`) move from unused to used: 22 and 24 discharged, 23 carried by
+    `Ruled`. `Owed` gains two fields bound to Lean objects (`NuOrbits.Row`, the measured epoch); the electron's term
+    stays without an object. PartnerScale moves from conditional to ruled (row 68).
 
 ## Prior art and convergent findings
 
@@ -291,6 +330,11 @@ No row covers items 1, 3, 5, 6 or 7 as stated. Web searches, generic terms:
 - **Items 1 and 7, the class vectors.** The three class vectors are the columns of the trimaximal matrix, the C3
   character table over `sqrt 3` (search excerpt only: arXiv:hep-ph/0302025, Harrison and Scott, on permutation symmetry and
   the S3 group characters; the democratic matrix's heavy eigenvector is the trimaximal one). Convergent, credited.
+- **Item 9.** That no asymmetry is made in thermal equilibrium, by CPT, is Sakharov's third condition (search excerpt
+  only: D. B. Kaplan, lecture 09 notes, University of Washington; arXiv:hep-ph/0511213; "Baryon asymmetry", Wikipedia).
+  `steady_no_excess` is that statement on the walk with "steady read" for "equilibrium": a convergent finding, credited.
+  That equal up and down mass forms give no quark mixing is the textbook statement that the mixing matrix is the
+  misalignment of the two mass bases (convergent, credited; no search made).
 - **Items 3 and 5.** No search was made for the frame-ordering arithmetic or the hand's fall; they are arithmetic on the
   record's own laws (H0, PLACE-MOVE-1, RIPPLES-EPOCH), with HAND_EPOCH_NOTE's prior-art section standing for the hand.
 

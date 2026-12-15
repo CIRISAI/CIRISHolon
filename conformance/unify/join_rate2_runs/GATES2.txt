@@ -1,0 +1,14 @@
+grace-sched: 070009-873724 queued: holon:join_rate2 gates (amendment 1), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 070009-873724 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref gates
+G-FE: G = 0.05: fe_full 3.196894e-4 fit 3.104727e-4 rel +2.9686e-2 (58: 3.597509e-4); G = 0.1: fe_full 5.772812e-4 fit 5.633448e-4 rel +2.4739e-2 (58: 6.548312e-4); G = 0.3: fe_full 1.442367e-3 fit 1.416150e-3 rel +1.8513e-2 (58: 1.656992e-3); G = 0.6: fe_full 2.528433e-3 fit 2.486698e-3 rel +1.6783e-2 (58: 2.925960e-3); tolerance 5e-3 [panels 332969648, budget hits 370137, zeroed 2959356]: RED
+G-PHI: per unit a_B 7.717033e-4 against 7.71e-4; per unit h_t^2 1.315938e-3 against 1.32e-3; each +- half a unit of the third figure [panels 81868488, budget hits 56374, zeroed 1437056]: RED
+G-LPM: Gamma_N/(h^2 T^4) = 5.252469e-4 against [5.02e-4, 5.22e-4] [starts at the ceiling 0; beside, the start at b|sqrt Q| <= 40: 5.252469e-4, difference -1.23e-9 relative]: RED
+G-JP1: fit mode: y_J = 0.255593988 against 0.255593988, X_B = 7.822926 against 7.822926: GREEN
+G-MONO: y_u 0.371770 to 0.935164, 35 points, floor 1e-9: GREEN
+G-MT: m_t 151.201 to 186.911, 35 points, floor 1e-9: GREEN
+G-END: y_J = 0.577350269190, tan beta 49.2588, top 173.266: GREEN
+G-CM: m(y) y^2 at 30 points of [0.05, 1.5]: 1.492293e-2 .. 2.763688e1, floor 1e-4: GREEN
+P-CM on G-CM: convicts -- m(y) y^2 at 30 points of [0.05, 1.5]: 1.492293e-2 .. -2.763688e1, floor 1e-4
+GATES RED
+grace-sched: 070009-873724 done: rc 0, 6546 s, need 0 GB (memory.peak 0, estimate 1)
+DONE 0

@@ -421,6 +421,21 @@ The sources are opened in
   benchmark; the finite boundary's root `110.0 +- 2.1` GeV (H-BELOW, the forecast); SPECTRUM-1's survivors `111.6` to
   `128.5` GeV, `772` within their own error (N-SOME, against the forecast N-NONE). Owed: the breaking of `Z_4^R` and its
   scale (87, 136), the spectrum campaign 136 fixes, read by this instrument.
+  The partner on the carrier (2026-12-15, `EndToEnd.link_partner_carrier`; `PartnerSpeed.lean`, `PartnerBeat.lean`,
+  `PartnerGauge.lean`, `PartnerTime.lean`, from `unify/partner-scale` at `c08f92f2`): at every strength in `(0, 1]` the
+  partner's frame is the word's beat, `2 cos omega cos K_b`; its one-loop pole shift at the origin is zero and the pair's
+  slope there is `w / (1 - cos theta) > 0`; a uniform potential moves its phases to `V +- omega` and a gauge phase passes
+  the spin trace. Light's two origin constants, the selectrons' `+1/(40 pi^2)` and the word's `-1/(40 pi^2)`, sum to zero
+  to `2.3e-6`, run on a host (`conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt`). PARTNER-SPEED-1 is staked as a
+  draft with its review (`PARTNER_SPEED1_STAKE.md`). The breaking that splits the partners carries R-charge `2`
+  (`wall_symmetry`, under 87).
+  The partner's coupling placed (2026-12-15, PARTNER-SPEED-1 item 6; `lean/CIRISHolon/PartnerYukawa.lean`, `carry_to_beat`,
+  `factors`, `forced`; `conformance/unify/PARTNER_YUKAWA_FORMS.md`, committed alone before any number, `78f1274e`; branch
+  `unify/partner-scale`, `54a83aa6`): of the four placements of the Yukawa step on the beat exactly one has the logarithm the
+  record's continuum equality requires, the step in each frame and the selectron counted in frames, factor `27`, forced. With
+  it the electron's partner loop has origin constant `-1/(24 pi^2)` against the gauge loop's `+1/(24 pi^2)` (host
+  `yukawa_origin.mjs`, residuals `3.5e-4`, `8.7e-5`, `2.0e-5` over three quadrature orders: run). Owed: the partners' lines,
+  PARTNER-SPEED-1, its stake in redraft.
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
@@ -892,6 +907,12 @@ The sources are opened in
 - **145. The sixteen's interactions.** Deliverable, a run owed, staked before it is run: why the complete sixteen, with
   coloured and charged words, neither annihilates nor scatters, and its abundance through BBN and the CMB; with campaign
   136's one sixteen for each baryon. Opened 2026-12-14 on the research lead's ruling (tower review, item M8).
+- **146. The bound sixteen.** What keeps a complete sixteen from annihilating, what the strong force reads of it, and how
+  many are made for each baryon. Deliverable: each as a staked read or a derivation on the record, beside campaign 145.
+  Opened 2026-12-15, stake owed (hardening review of 2026-12-14, Part C; the research lead's word, 2026-12-15).
+- **147. Thirds never alone, as dynamics.** The cost of pulling one third from its group, as a read on the walk.
+  Deliverable: the cost against the group's separation, staked before it is read. Opened 2026-12-15, stake owed
+  (hardening review of 2026-12-14, Part C; the research lead's word, 2026-12-15).
 - **44. LORENTZ2: the term that sets `kappa = 0`.** No member of the photon family on its stable interval gives the
   electron and the photon one limiting speed at one loop; which term the frame's own rules allow does? Deliverable:
   a counterterm the frame allows, or a coupling of the fermion's hop to the record, staked with its `kappa` before
@@ -1064,6 +1085,11 @@ The sources are opened in
   D-ZERO, below under 88), a convergent finding with Grisaru, Rocek and Siegel; every soft term on the record's boundary
   needs `Z_4^R` broken, and the wall's boundary conditions keep it (`PartnerBreak.lean`, `conformance/unify/PARTNER_BREAK.md`,
   branch `unify/partner-read1`). Owed: the breaking of `Z_4^R` and its scale.
+  The wall's symmetry (2026-12-15, `EndToEnd.wall_symmetry`, branch `lean/end-to-end-3`; `conformance/unify/END_TO_END.md`,
+  item 13): of the breakings of `Z_4^R` that lift the partners' soft terms, exactly those of R-charge `2` keep every
+  dimension-four breaker forbidden; a charge-`2` breaking opens the dimension-five proton operator and `10 10` at one power
+  of itself; an odd charge opens every dimension-four breaker. A convergent finding with Lee, Raby, Ratz, Ross, Schieren,
+  Schmidt-Hoberg and Vaudrevange (2011), credited (C84). Owed: the size of that breaking.
 
 - **113. The census of the weave (WORLDS-CENSUS-1).** The same beat cut into smaller steps, and each cut read from
   each of its steps: 2,048 worlds on the grid searched. BEAT-SURVEY-2 Part 1
@@ -1303,7 +1329,8 @@ about any sample of material.
   last move at frame `2.140e4` (`21330 < t < 21480`, `epoch_window`; `1.118e16` GeV, whole at `6.45e15` GeV), after the
   unified group breaks (`EndToEnd.order_of_events`), and asks the hand there at most `1.198e-5`
   (`hand_at_epoch_number`). With the hand read as the price difference, that ask is the read's strength within `1.96e-4`
-  of the one-price strength `0.946455` from the last move on (`EndToEnd.hand_at_last_move_diff`). FILL-WRITE-1 read (2026-12-14,
+  of the one-price strength `0.946455` at light's share `3/16`, and within `3.74e-4` at its measured floor `1 / 127.95`,
+  from the last move on (`EndToEnd.hand_at_last_move_diff`, `hand_at_last_move`). FILL-WRITE-1 read (2026-12-14,
   `conformance/omega/FILL_WRITE1_RESULTS.md`, amendment 1; instrument on `omega/fill-write1`, `58558a36`): line W fired
   W-INSIDE, `R_W = 0.9983161`, `|R_W - 1| + tol_R = 2.456e-3` inside `0.01`; line A fired A-AGREES with the derivation's
   `0.998384`; both the forecast. Owed: what holds the read's strength at the one-price strength from the last move on,
@@ -1357,6 +1384,11 @@ about any sample of material.
   `0.65072` for the packet (`(3 +- sqrt 3) / 2` with no spread), ratio `3.610` against `2 + sqrt 3`; read at the record's
   strength `2.3318` and `0.6532`, within `0.74 %` (line DL, G-LAW, met); the member is not selected. The rule's form is
   derived (`NuPass.lean`) and run.
+  NU-LOOP (2026-12-15, `lean/CIRISHolon/NuLoop.lean`, 10 theorems; `conformance/unify/NU_LOOP_NOTE.md`; branch
+  `unify/nu-dose1`): the looping's sign along the read does not give the table (`table_not_a_sign`); the 36 nodes'
+  handedness sums to zero, in each quasi-energy sector, run on a host (`node_sum_by_sector`, `nu_loop/nodes.txt`), a
+  convergent finding with Nielsen and Ninomiya; corner handedness and the record's weak bit are not functions of each
+  other (`corner_hand_vs_parity`).
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:
@@ -1700,6 +1732,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | QED-C | QED-C issue #692 | `archive/2026-12-02/CAMPAIGNS.md` |
 | DARPA | DARPA QBI IV&V (DARPA-PA-26-02-01) | `archive/2026-12-02/CAMPAIGNS.md` |
 | GROUP1 | SO(10) is the smallest group that holds one generation | `conformance/unify/GROUP1_RESULTS.md` |
+| GROUP1-LEAN | GROUP-1's 4 of 132 in the Lean kernel: 132 candidates, complete; 52 complex; 4 complex and anomaly-free; each holds a generation (`gauge_group_four_of_132`) | `conformance/unify/GAUGE_GROUP_LEAN.md` (branch `lean/gauge-group`) |
 | CHARGES1 | The generation's charges are the unique answer of their size | `conformance/unify/CHARGES1_RESULTS.md` |
 | RUNNING1 | The three couplings meet | `conformance/unify/RUNNING1_RESULTS.md` |
 | MASSES1 | The top mass, the strong coupling and the proton mass | `conformance/unify/MASSES1_RESULTS.md` |

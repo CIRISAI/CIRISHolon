@@ -1,7 +1,9 @@
-# NU-PASS-2 results: in one pass the read takes more from the third pattern moving with it, at the derived width and at the record's strength; per frame of contact it takes more from the one against it
+# NU-PASS-2 results: one pass of the moving read carries the dose law 1 / g on the walk; each member's dose against its dwell
 
 Stake `NU_PASS2_STAKE.md`, frozen 2adec247 (review `nu_pass2_prefreeze/REVIEW.md`, ten findings applied in one pass);
-amendment 1 (d99b9958), committed alone before the comparison was made again. Instrument: lane L, the open line
+amendment 1 (d99b9958), committed alone before the comparison was made again; amendment 2 (a8cfadbd), the research lead's
+correction: the single pass reads the dose law, not the member (the record defines the rule's mass per pass and leaves the
+choice of member open, `NuPass.lean`, `NU_PASS_DEF_NOTE.md`). Instrument: lane L, the open line
 (`engine/kernel/SPEC_OPENL.md`, contract 29ba80f7; certified in `engine/kernel/OPENL_RESULTS.md`, 12b99da0), module sha256
 `df62b7af84ad0371...`, referee `holon-kernel-ref::openl`. Host `nu_pass2_run/pass2.mjs`, driver `run.sh`, comparison
 `compare.sh` (digests in `nu_pass2_run/HOST_SHA256`); logs `nu_pass2_run/logs/`. On the processor through the scheduler.
@@ -15,37 +17,42 @@ every part of the pattern once.
 
 ## The finding
 
-**One pass takes more from the member moving with the read, in the third orbit, at both strengths (P3-W, P3-R: DOSE-WITH,
-as forecast).** At the derived width (`h = ln 2`, `2p = 1/2`) the expected number of reads in one pass is
-`Q_with = 0.25814` against `Q_against = 0.21561` (difference `+4.253e-2`, bar `5.85e-9`); the weight the pass takes is
-`W_with = 0.35602` against `W_against = 0.16754` (P3W-W: WITH, `+0.1885`, bar `2.1e-7`). At the record's strength
-(`h = 2/512`) `Q_with = 4.5454e-3` against `Q_against = 1.2732e-3` (`+3.272e-3`, bar `4.6e-11`), `W` `4.5395e-3` against
-`1.2541e-3` (P3W-R: WITH). Under the reading fixed before the run, that is the rule's member: the third orbit carries the
-mass of the pattern moving with the read, `12 + 6 sqrt 3 = 22.392` times the lightest, `50.17` meV.
+**One pass carries the record's dose law, `1 / g`, on the walk.** The record's rule is `ruleMass v = (2 dwell v)^2` with
+`dwell v = 1 / (1 - v)`, the frames one pass spends on a pattern moving at `v` (`NuPass.rule_is_dwell_sq`). For the third
+orbit the dwells are `(3 + sqrt 3)/2 = 2.36603` (the member with the read) and `(3 - sqrt 3)/2 = 0.63397` (against), ratio
+`2 + sqrt 3 = 3.73205` (`NuPass.dwell_ratio`). Lane L reads them, as frames of contact per unit weight (the plane weight
+summed over the pass, counted on both half-cell sublattices):
 
-**Per frame of contact the read takes more from the member against it, at both strengths (P3N-W, P3N-R: AGAINST; no
-forecast).** `N = Q / D`, the take over the frames the pattern spends under the read: at `ln 2`, `N_with = 0.21976`,
-`N_against = 0.66268` (`N / 2p = 0.440` and `1.325`); at `2/512`, `3.8696e-3` against `3.9132e-3` (difference `-4.36e-5`,
-1.1 % of the rate, bar `9.0e-11`). The member moving with the read sits under it longer and is read less often in each of
-those frames: at `ln 2` the strong read saturates on the long dwell. Beside it, the weight taken per frame of contact,
-`-ln(1 - W) / D`: `0.3747` (with) against `0.5636` (against) at `ln 2`, the open line's counterpart of NU-DOSE-1 A4's
-periodic rate, where the against member's was also the larger.
+| | with the read | against the read | ratio |
+|---|---|---|---|
+| the record's dwell (plane wave, `v = +- 3^(-1/2)`) | `2.36603` | `0.63397` | `3.73205` |
+| the packet's dwell `<1 / (1 - v)>` over its momenta | `2.34928` | `0.65072` | `3.61030` |
+| the walk, free (`h = 0`), `2 sum_t w_t` | `2.34928` | `0.65072` | `3.61030` |
+| the walk, read at the record's strength, `2 Q / 2p` (`h = 2/512`) | `2.33179` | `0.65315` | `3.57004` |
 
-**One pass carries the record's dose law, `1 / g` (DL: G-LAW, the check met).** At `h = 2/512`, `N / 2p - 1` is `-0.0074`
-(third, with), `+0.0037` (third, against), `0.0000` (rest), against the scale `0.01833`. The free plane weight summed over
-the pass equals the packet's dwell law `D = (1/2) <1 / (1 - v)>` to nine figures (`1.174641351`, `0.325358649`, `0.5`,
-`0.25`). The ratio of the two takes at `2/512` is `3.570`, the packet's dwell ratio `3.610` (its speeds spread from `-0.707`
-to `+0.707`), `2 + 3^(1/2) = 3.732` in the limit of no spread. On the periodic block (NU-DOSE-1, line D) the first-order
-take had no `1 / g`; on the open line it is the whole of it.
+The free walk gives the packet's dwell to nine figures (`1.174641351`, `0.325358649` before the factor 2). The packet's
+speeds spread from `-0.707` to `+0.707` about `+- 0.577`, so its mean dwell sits `0.7 %` under the with member's
+`(3 + sqrt 3)/2` and `2.6 %` over the against member's `(3 - sqrt 3)/2`: each is `<1 / (1 - v)>`, the law taken
+component by component, and the plane-wave dwells are its limit of no spread. With the read on at the record's strength
+the dose follows the dwell to `0.74 %` and `0.37 %` (DL: G-LAW, `N / 2p - 1` = `-0.0074`, `+0.0037`, rest `0.0000`, scale
+`0.01833`). On the periodic block the first-order take had no `1 / g` (NU-DOSE-1, line D, FLAT); on the open line it is the
+whole of it.
+
+**At the derived width the strong read saturates on the long dwell.** At `h = ln 2` (`2p = 1/2`) the expected reads in one
+pass are `0.25814` (with) and `0.21561` (against), ratio `1.197` against the dwell ratio `3.61`; the weight taken is
+`0.35602` and `0.16754`. Per frame of contact (`N = Q / D`) the read takes `0.21976` from the member with it and `0.66268`
+from the member against it (`N / 2p = 0.440` and `1.325`); at the record's strength `3.8696e-3` and `3.9132e-3`. These are
+the doses each member takes; no line selects the member of the third orbit that is the light state (amendment 2), which
+stays owed (campaign 118).
 
 ## Every line
 
 | line | branch fired | numbers |
 |---|---|---|
-| P3-W, take of one pass, third, `ln 2` | **DOSE-WITH** (as forecast, met) | `0.258141` vs `0.215608`; `+4.253e-2`, bar `5.85e-9` |
+| P3-W, dose of one pass, third, `ln 2` | **DOSE-WITH** (as forecast, met) | `0.258141` vs `0.215608`; `+4.253e-2`, bar `5.85e-9` |
 | P3W-W, weight taken, third, `ln 2` | **WITH** (as forecast, met) | `0.356023` vs `0.167539`; `+0.18848`, bar `2.10e-7` |
 | P3N-W, per frame of contact, third, `ln 2` | **AGAINST** | `0.219762` vs `0.662678`; `-0.44292`, bar `1.15e-8` |
-| P3-R, take of one pass, third, `2/512` (check) | **DOSE-WITH** (met) | `4.54538e-3` vs `1.27320e-3`; `+3.272e-3`, bar `4.56e-11` |
+| P3-R, dose of one pass, third, `2/512` (check) | **DOSE-WITH** (met) | `4.54538e-3` vs `1.27320e-3`; `+3.272e-3`, bar `4.56e-11` |
 | P3W-R, weight taken, third, `2/512` | **WITH** (as forecast, met) | `4.53946e-3` vs `1.25411e-3`; `+3.285e-3`, bar `2.10e-7` |
 | P3N-R, per frame of contact, third, `2/512` | **AGAINST** | `3.86959e-3` vs `3.91323e-3`; `-4.364e-5`, bar `8.96e-11` |
 | P1-W, first orbit, `ln 2` (check) | **AGAINST** (met, as the review computed) | with `0.110778` (144 frames) vs against `0.250000` (32 frames) |
@@ -85,21 +92,18 @@ it spreads from about 40 cells to about 250 over 160 frames across speeds `-0.70
 
 ## What the neutrino row holds
 
-The walk, read once along the middle axis at the read's derived width, takes more from the third orbit's member moving
-with the read in one pass (`Q` `0.2581` against `0.2156`; the weight taken `0.3560` against `0.1675`), and the pass carries
-the dose law `1 / g` to `0.7 %` at the record's strength. The rule's assignment (`w = 1`, the third at `22.392` times the
-lightest, `50.17` meV, the gap ratio `33.361`) is the one the single pass gives. Per frame of contact the take goes the other
-way at both strengths.
+The single-pass dose law `1 / g`, owed by campaign 118, is read on the walk: one pass of the moving read gives each member of
+the third orbit a dose equal to its dwell, the packet's `2.34928` and `0.65072` against the record's `(3 + sqrt 3)/2` and
+`(3 - sqrt 3)/2` in the limit of no spread, ratio `3.610` against `2 + sqrt 3`, and the read at the record's strength keeps
+it to `0.74 %`. So the rule's form `ruleMass v = (2 dwell v)^2` stands on the walk's own single pass: both members of the
+third orbit dose as the rule writes them (`12 + 6 sqrt 3` and `12 - 6 sqrt 3`, `NuPass.both_members_massive`). Owed
+(campaign 118): what selects one member of the third orbit as the light state.
 
-**The one sentence to rule:** the rule's mass follows the take of one pass (the member moving with the read; P3-W, P3-R
-DOSE-WITH), as the reading fixed before NU-DOSE-1 and this stake has it, and not the take per frame of contact (P3N-W,
-P3N-R AGAINST).
-
-Proposed campaign line (118): "NU-PASS-2 on lane L (the open line, certified bit for bit with its referee): one pass at the
-derived width takes more from the third orbit's member moving with the read (`0.2581` against `0.2156` reads; weight
-`0.3560` against `0.1675`), and at the record's strength (`4.545e-3` against `1.273e-3`); the dose law `1 / g` carried to
-`0.7 %`; per frame of contact the against member's take is the larger (`0.220` against `0.663` at `ln 2`). Branch
-`unify/nu-pass2`."
+Proposed campaign line (118): "NU-PASS-2 on lane L (the open line, certified bit for bit with its referee): one pass carries
+the dose law `1 / g` on the walk. The third orbit's doses equal their dwells, `2.34928` and `0.65072` for the packet
+(`(3 +- sqrt 3)/2` in the limit of no spread), ratio `3.610` against `2 + sqrt 3`; read at the record's strength, `2.3318`
+and `0.6532` (DL G-LAW, within `0.74 %`). At the derived width the reads per pass are `0.2581` and `0.2156`. The member is
+not selected (owed). Branch `unify/nu-pass2`."
 
 ## Prior art
 
@@ -111,7 +115,7 @@ at `ln 2`. Searched in generic terms for this note (search excerpts only, no pap
   arXiv:1903.05907: a detector that moves before each detection attempt on a quantum walk, mapped to a stationary detector
   with a modified evolution; the motion selects a range of group velocities and changes the Zeno effect. **Close relative,
   credited**: a moving local read on a walk whose effect depends on the walker's velocity relative to it. Ours reads the
-  dose of one pass against `1 / g` and which CPT partner takes more.
+  dose of one pass against `1 / g` for both CPT partners of an orbit.
 - Molla and Goswami, "Quantum walker in presence of a moving detector", arXiv:2211.01942: a hopping detector on a
   discrete-time walk. Close relative.
 - "Quantum walk on a line with absorbing boundaries", arXiv:2508.13318: a two-state discrete-time walk on a finite line

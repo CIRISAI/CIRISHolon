@@ -1,0 +1,23 @@
+HAND-8, G-M0 on the electron's side (HAND8_STAKE section 3; SPEC_HAND8_MASS with amendments 1 and 2), collected 2026-12-14 from the lane's commits and its device gate logs, as they came.
+
+## G-M0 (i) and (iii), P-M0, kernel_h8e.wasm 46db2f11 (F5's run), commit 14f63d19
+HAND-8 electron to SPEC_HAND8_MASS_AMEND1: P-M0 is bit 0x100 of the form word, h5e_set's mask back at 0xff; the referee is lambda-star's (h5e.rs and mass8.rs from unify/hand8-referee dc1599fc), ph1 and ph2 by its Horner; kernel_h8e.wasm 46db2f11: G-M0 (i) 0 differing in 6,000 mass, 6,000 sigma, 1,578 point calls and 7 form refusals, P-M0 convicted on every part; G-M0 (iii) pins_h5e byte for byte, all 9 refusal rows included [skip ci]
+
+## G-M0 (i) and (iii), P-M0, kernel_h8e2.wasm 2e0149ed (F3's run), commit 1b2a7f68
+HAND-8 electron to SPEC_HAND8_MASS_AMEND2: ph1, ph2 on their series below |z| = 0.1 to z^10; mass8.rs from unify/hand8-referee 54fafa22; kernel_h8e2.wasm 2e0149ed: G-M0 (i) 0 differing (6,000 mass, 6,000 sigma, 1,578 point, 7 refusals), P-M0 convicted on every part, G-M0 (iii) pins_h5e byte for byte with its 9 refusal rows; pins_h8e remade: only F3 rows move (10 mass, 10 sigma, 79 point), F5 rows byte for byte. kernel_h8e.wasm stays for the F5 run in flight [skip ci]
+
+## G-M0 (ii), the device build build_h8e/h5egpu against kernel_h8e (gate_device.log, sha256 0b0fa5ba)
+gpurun: lock held, card 75 C, start 11:09:56
+H5E-G1 device sigma: 6000 calls, 0 differing, error flags 0, 0.2605 s: PASS
+H5E-G1 device point: 1578 calls, 0 differing, error flags 0, 0.4381 s: PASS
+H5E-G1 device PASS (build_h8e/h5egpu)
+gpurun: done rc 0, card 75 C, 11:10:06
+GATE rc 0
+
+## G-M0 (ii), the device build build_h8e2/h5egpu against kernel_h8e2 (gate_device.log, sha256 6fc10d4f)
+gpurun: lock held, card 75 C, start 12:07:50
+H5E-G1 device sigma: 6000 calls, 0 differing, error flags 0, 0.3076 s: PASS
+H5E-G1 device point: 1578 calls, 0 differing, error flags 0, 0.4687 s: PASS
+H5E-G1 device PASS (build_h8e2/h5egpu)
+gpurun: done rc 0, card 75 C, 12:08:00
+GATE rc 0

@@ -49,4 +49,5 @@ As in `MIXING_AXIS_NOTE.md` (Low and Volkas; Adler: one diagonalising matrix for
 
 ## The record
 
-- `lean/CIRISHolon/ReaderWalks.lean`: 4 theorems, zero errors, no `sorry`, no `axiom`.
+- `lean/CIRISHolon/ReaderWalks.lean`: 4 theorems, zero errors, no `sorry`, no `axiom`. The plant (`span_mul`'s `beta beta' + gamma gamma'`
+  made `beta beta' - gamma gamma'`, namespace renamed) is refused (exit 1).

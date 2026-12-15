@@ -6,12 +6,13 @@
 #   ./build_relational_simd.sh
 #   ./build_relational_simd.sh src_relational_simd out.wasm
 #   ./build_relational_simd.sh --contact
+#   ./build_relational_simd.sh --walkers
 #
 # No relaxed SIMD.
 # No bulk memory.
-# No threads.
+# Shared linear memory only for --walkers; barriers are in the host.
 # No reference types.
-# No host imports.
+# No host function imports.
 #
 set -euo pipefail
 
@@ -25,6 +26,15 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 tier=relational_simd
 pages=48
+features=-relaxed-simd,-bulk-memory,-threads,-reference-types
+expected=0
+if [[ ${1:-} == --walkers ]]; then
+    tier=walkers_simd
+    pages=160
+    features=-relaxed-simd,-bulk-memory,-reference-types
+    expected=1
+    set -- "$HERE/src_relational_simd" "$HERE/kernel_walkers_simd.wasm"
+fi
 if [[ ${1:-} == --contact ]]; then
     tier=contact_simd
     pages=160
@@ -56,8 +66,11 @@ frags=(
     "$SRC/20_encounter_simd.wat"
     "$SRC/50_marks_simd.wat"
 )
-if [[ $tier == contact_simd ]]; then
+if [[ $tier != relational_simd ]]; then
     frags+=("$HERE/src_contact_simd/contact.wat")
+fi
+if [[ $tier == walkers_simd ]]; then
+    frags+=("$HERE/src_contact_simd/walkers.wat")
 fi
 
 for f in "${frags[@]}"; do
@@ -71,7 +84,11 @@ done
     printf '(module\n'
 
     for f in "${frags[@]}"; do
-        sed "s/^(memory (export \"memory\") 48 48)/(memory (export \"memory\") $pages $pages)/" "$f"
+        if [[ $tier == walkers_simd ]]; then
+            sed 's/^(memory (export "memory") 48 48)/(import "env" "memory" (memory 160 16384 shared)) (export "memory" (memory 0))/' "$f"
+        else
+            sed "s/^(memory (export \"memory\") 48 48)/(memory (export \"memory\") $pages $pages)/" "$f"
+        fi
         printf '\n'
     done
 
@@ -81,15 +98,15 @@ done
 wasm-tools parse "$WAT" -o "$OUT"
 
 wasm-tools validate \
-    --features=-relaxed-simd,-bulk-memory,-threads,-reference-types \
+    --features="$features" \
     "$OUT"
 
 wasm-tools print "$OUT" > "$PRINT"
 
 imports="$(grep -c '(import' "$PRINT" || true)"
 
-if [[ "$imports" != 0 ]]; then
-    echo "FAIL: nonzero import count: $imports" >&2
+if [[ "$imports" != "$expected" ]]; then
+    echo "FAIL: unexpected import count: $imports" >&2
     exit 1
 fi
 
@@ -117,8 +134,12 @@ digest="$(sha256sum "$OUT" | cut -d' ' -f1)"
 printf 'kernel=%s\n' "$tier"
 printf 'size_bytes=%s\n' "$size"
 printf 'imports=%s\n' "$imports"
-printf 'pages=%s\n' "$pages"
-printf 'nmax=729\n'
+if [[ $tier == walkers_simd ]]; then
+    printf 'min_pages=160\nmax_pages=16384\nmax_exact_walkers=6\n'
+else
+    printf 'pages=%s\n' "$pages"
+fi
+printf 'nmax=729\n' # legacy rs_* trajectories, not the exact state
 printf 'mark_stride=52\n'
 printf 'max_marks=2048\n'
 printf 'sha256=%s\n' "$digest"

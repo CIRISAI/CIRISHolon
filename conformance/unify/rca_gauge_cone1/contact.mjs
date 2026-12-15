@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {factor} from './resolvent.mjs';
+import {checkLocal} from '../../../engine/kernel/collective_spin.mjs';
 const bytes = readFileSync(new URL('../../../engine/kernel/kernel_contact_simd.wasm', import.meta.url));
 assert.equal(createHash('sha256').update(bytes).digest('hex'),
-  'bd7342eb270ac633411dfd99b79ac2c83572fd6a8c8cd2597e2ba4148d2d40f4');
+  'a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1');
 const {instance: {exports: w}} = await WebAssembly.instantiate(bytes);
 const theta = Math.PI/24, q = -1/3;
 const view = () => new Float64Array(w.memory.buffer, w.pair_ptr(), 8*w.pair_count());
@@ -203,6 +204,7 @@ for(const L of [6,12,18,24]) {
     check('swap momentum',diff(z,lift(reduced(L,x,k.map(v=>-v)),L,k)),true);
   }
 }
+checkLocal(w);
 console.log('contact checks passed');
 if(process.argv.includes('--bench')) {
   for(const [L,rel,batch] of [[6,0,1],[6,1,100],[12,1,10],[18,1,5],[24,1,2]]) {

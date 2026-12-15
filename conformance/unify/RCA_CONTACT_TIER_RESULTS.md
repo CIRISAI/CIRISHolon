@@ -14,8 +14,8 @@ engine/kernel/build_relational_simd.sh --contact
 node conformance/unify/rca_gauge_cone1/run.mjs --bench
 ```
 
-`kernel_contact_simd.wasm`: 13,464 bytes, 160 fixed pages, no imports.
-SHA-256 `bd7342eb270ac633411dfd99b79ac2c83572fd6a8c8cd2597e2ba4148d2d40f4`.
+`kernel_contact_simd.wasm`: 13,807 bytes, 160 fixed pages, no imports.
+SHA-256 `a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1`.
 The default build still produces the original relational digest. Reference
 output: [contact.out](rca_gauge_cone1/contact.out), Node 20.20.2, wasm-tools
 1.263.0. Engineering checks under [71e852a4](RCA_CONTACT_TIER.md):
@@ -90,12 +90,13 @@ return algebra are obligations, not consequences of the numerical replay.
 ## Cost and scope
 
 Translation reduction uses `4 L³` complex amplitudes instead of `4 L⁶`.
-With unit links at `L=6` the median per beat was `0.16612 ms` reduced vs
-`47.11331 ms` full (nine batches of forward/inverse pairs after warmup).
-Reduced `L=24` took `10.87333 ms`. Local sources break translation symmetry;
+With unit links at `L=6` the median per beat was `0.16943 ms` reduced vs
+`46.55836 ms` full (nine batches of forward/inverse pairs after warmup).
+Reduced `L=24` took `10.56745 ms`. Local sources break translation symmetry;
 use the full sector for them.
 
-This is a two-particle restriction, independent of the old six-component
+The [shared-memory tier](RCA_N_WALKER_RESULTS.md) extends the local generator
+to equal-charge labelled walkers. The `pair_*` API is a two-particle restriction, independent of the old six-component
 field. Density is `2/L³`. The links are external probes. Neither a dynamical
 gauge field nor a many-body state follows from this restriction alone. The
 next comparison needs the same local collision extended to the physical

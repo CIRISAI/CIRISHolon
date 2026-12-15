@@ -42,9 +42,15 @@ record preserves dynamics 0
 missing last port 0.0008065442014671036
 resolvent L=24 2.321570433889481e-16
 resolvent L=24 1.928037366548147e-16
+local N=1 error=1.1102230246251565e-16 reverse=0
+local N=2 error=1.498303070619016e-16 reverse=1.1102230246251565e-16
+local N=3 error=3.342213888644167e-16 reverse=1.1443916996305594e-16
+local N=4 error=3.3335590258932494e-16 reverse=1.1102230246251565e-16
+local N=5 error=4.518280359883027e-16 reverse=1.1443916996305594e-16
+omitted overlapping pair 0.09419454358300793
 contact checks passed
-L=6 relative=0 median_ms_per_beat=47.11331
-L=6 relative=1 median_ms_per_beat=0.16612
-L=12 relative=1 median_ms_per_beat=1.37070
-L=18 relative=1 median_ms_per_beat=4.57444
-L=24 relative=1 median_ms_per_beat=10.87333
+L=6 relative=0 median_ms_per_beat=46.55836
+L=6 relative=1 median_ms_per_beat=0.16943
+L=12 relative=1 median_ms_per_beat=1.38201
+L=18 relative=1 median_ms_per_beat=4.51423
+L=24 relative=1 median_ms_per_beat=10.56745

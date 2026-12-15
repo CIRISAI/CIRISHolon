@@ -2,7 +2,9 @@
 
 **The [new contact tier](RCA_CONTACT_TIER_RESULTS.md) passes the two-particle
 restriction and local gauge covariance checks.** The joint speed test requires
-extending that interaction to a finite-density state. The original
+extending that interaction to a finite-density state. The [N-walker tier](RCA_N_WALKER_RESULTS.md)
+now evolves up to six labelled same-charge walkers under an explicit
+pair-additive extension. The original
 10,870-byte WASM at `0fd14532` verifies transport of a spinor with three
 copies. It does not evolve the interacting state needed by the five bridges.
 The score is **15/18**. The [first joint run](RCA_GAUGE_CONE1_RESULTS.md)

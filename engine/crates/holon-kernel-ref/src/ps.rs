@@ -66,6 +66,37 @@ fn proj(n: [f64; 3], sg: f64) -> M2 {
     M2::id().add(ns.sc(C::new(sg, 0.0))).sc(C::new(0.5, 0.0))
 }
 
+/// The frame-time sum of LORENTZ2's rule over `n = n0 + period m`, `m >= 0`: `x^n0 / (1 - x^period)` (closed form).
+pub fn frame_sum(x: C, n0: i32, period: i32) -> C {
+    let mut xn = C::ONE;
+    for _ in 0..n0 { xn = xn * x; }
+    let mut xp = C::ONE;
+    for _ in 0..period { xp = xp * x; }
+    xn * inv(C::ONE - xp)
+}
+
+/// The split arm (amendment 3): the same frame-time sum on LORENTZ2's single frame, one vertex a frame after the frame,
+/// period one; the split walk's lines from `holon_unify::lorentz2`. `coupling2` is `2` (P-SPLIT: `1`).
+pub fn split_sigma(z: f64, p: [f64; 3], l: [f64; 3], coupling2: f64) -> M2 {
+    use holon_unify::lorentz::{frame, omega};
+    use holon_unify::lorentz2::{band_vs, photino_vs, photon_z};
+    let k = [p[0] - l[0], p[1] - l[1], p[2] - l[2]];
+    let om = omega(k);
+    let zl = photon_z(l);
+    let (v, s) = photino_vs(l, false);
+    let bd = band_vs([-v[0], -v[1], -v[2]], s);
+    let th = om + bd.w;
+    let xu = C::new(th.cos() / z, -th.sin() / z);
+    let xl = C::new(th.cos() / z, th.sin() / z);
+    let (cu, cl) = (frame_sum(xu, 1, 1), frame_sum(xl, 1, 1));
+    let norm = 1.0 / (2.0 * om.sin());
+    let f = C::new(-coupling2 * zl * norm, 0.0);
+    let up = frame(p);
+    let lp = bd.pu.sc(cu * f).add(bd.pl.sc(cl * f)).mul(up);
+    let ct = up.sc(C::new(-0.5 * coupling2 * zl * norm, 0.0));
+    lp.add(ct)
+}
+
 /// The point's outputs: `v[0..2]` the speed channels, `v[3] = 1`, `v[4..6]` the `mu = 0` quadrupole (turned), `v[7] = A`.
 #[derive(Clone, Copy, Debug)]
 pub struct PointY {
@@ -203,13 +234,7 @@ impl Ps {
                 let n0 = if d >= 1 { d } else { d + 3 };
                 let xu = C::new(self.sincos(pr.theta).1 / zf, -self.sincos(pr.theta).0 / zf); // z_f^{-1} e^{-i theta}
                 let xl = C::new(xu.re, -xu.im);
-                let gs = |x: C| -> C {
-                    let mut xn = C::ONE;
-                    for _ in 0..n0 { xn = xn * x; }
-                    let x3 = x * x * x;
-                    xn * inv(C::ONE - x3)
-                };
-                let (cu, cl) = (gs(xu), gs(xl));
+                let (cu, cl) = (frame_sum(xu, n0, 3), frame_sum(xl, n0, 3));
                 let f = C::new(-2.0 * pr.zn * pr.norm, 0.0);
                 let ut = pr.xt[ro][ri];
                 let um = pr.xm[ro][ri];

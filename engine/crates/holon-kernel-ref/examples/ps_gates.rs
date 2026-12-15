@@ -108,5 +108,31 @@ fn main() {
         let em = exact_mean(pl, 1e-3, 8);
         println!("  {name}: A {wa:.3e}, v {wv:.3e}, exact mean {em:.3e}");
     }
+    // G-SPLIT (amendment 3): the split arm against lorentz2::sigma_y pointwise
+    let split = |c2: f64| -> f64 {
+        use holon_unify::lorentz::Closing;
+        use holon_unify::lorentz2::{sigma_y, YOpts};
+        let mut seed = 0x5917_2026u64;
+        let mut worst = 0.0f64;
+        for _ in 0..1000 {
+            let z = 0.9 + 0.2 * draw(&mut seed);
+            let p = [0.4 * draw(&mut seed) - 0.2, 0.4 * draw(&mut seed) - 0.2, 0.4 * draw(&mut seed) - 0.2];
+            let l = [6.0 * draw(&mut seed) - 3.0, 6.0 * draw(&mut seed) - 3.0, 6.0 * draw(&mut seed) - 3.0];
+            let a = split_sigma(z, p, l, c2);
+            let b = sigma_y(z, p, l, Closing::Inside, &YOpts::default());
+            let mut sc = 0.0f64;
+            let mut d = 0.0f64;
+            for i in 0..2 { for j in 0..2 {
+                sc = sc.max((b.m[i][j].re * b.m[i][j].re + b.m[i][j].im * b.m[i][j].im).sqrt());
+                let (dr, di) = (a.m[i][j].re - b.m[i][j].re, a.m[i][j].im - b.m[i][j].im);
+                d = d.max((dr * dr + di * di).sqrt());
+            } }
+            if sc > 0.0 { worst = worst.max(d / sc); }
+        }
+        worst
+    };
+    let sp = split(2.0);
+    let spp = split(1.0);
+    println!("G-SPLIT (pointwise, 1000 points): worst relative {sp:.3e} against 1e-12: {}; P-SPLIT (coupling without sqrt 2) {spp:.3e}: convicts {}", if sp <= 1e-12 { "GREEN" } else { "RED" }, spp > 1e-12);
     println!("DONE");
 }

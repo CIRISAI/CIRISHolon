@@ -6,10 +6,15 @@
 // turn per axis (the turn argument a number eps, read as (eps, 0, 0), or a JSON list [e0, e1, e2]), and a mode `lev` that writes
 // the form's six rates at any listed modes and any place in the beat; with a number for the turn, form, kept and zero print what
 // sixspin_box.mjs prints (gate G-FORM-PIN).
-// TURN-ONE-2 (conformance/unify/TURN_ONE2_STAKE.md, section 2): vec=1 appends to each lev row, after the columns above (which
-// stay byte for byte), for each level in rate order its right vector x_k (6 complex, 12 hex), the residual ||(H(z_k) - z_k) x_k||
-// and the residual of level k+1's vector at level k (P-VEC; level 1's at level 6), then the form's six copy spinors u_J (4 hex
-// each): 14 x 6 + 24 hex.
+// TURN-ONE-2 (conformance/unify/TURN_ONE2_STAKE.md, section 2; amendment 3): vec=1 returns each level as a converged eigenpair of
+// the form, H(z_k) x_k = z_k x_k. From the record's root (Durand-Kerner, one fixed-point step) each level is polished by the
+// two-sided Rayleigh quotient with H re-evaluated at every step: x and the left vector y by three inverse iterations of H(z) - z
+// and its adjoint, then z += y^H (H(z) - z) x / (y^H x); it stops when the residual ||(H(z) - z) x|| / ||x|| is at or under
+// 2 b_P (b_P = 16 L 2^-52 + 2 x 216 x 2^-52 x 1e-3 x 30) or after 40 steps. The row's rates, weights and labels are then the
+// polished levels' (sorted by rate), and its convergence column is 1 when every level's residual is at or under 2 b_P. After the
+// weights it appends, for each level in rate order, x_k (12 hex), the residual, the step count, and the residual of level k+1's
+// vector at level k (P-VEC; level 1's at level 6); then the six copy spinors u_J (4 hex each): 15 x 6 + 24 hex.
+// plant=onestep (G-CONV's plant): every level's polish stops after one step. With no vec the rows are the record's, byte for byte.
 //   node sixspin_one.mjs lev <ref-or-lev file> <tag> <turn> <t> <L> <tok> <out> [place=<p>] [plant=pole] [convdiv=<n>] [vec=1]
 //       the modes are the keys of the file's lines (key = n1 L^2 + n2 L + n3, branch C); place p: the beat started at frame p;
 //       rows `<key> rate_1 .. rate_6 (ascending, hex) <converged 0|1>`
@@ -181,14 +186,24 @@ if (MODE === 'form') {
       for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (abs2(M[r][i]) > abs2(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]]; if (abs2(M[i][i]) === 0) M[i][i] = c(1e-300);
         const iv = inv(M[i][i]); for (let r = 0; r < n; r++) if (r !== i) { const fct = mulc(M[r][i], iv); for (let k = i; k <= n; k++) M[r][k] = sub(M[r][k], mulc(fct, M[i][k])); } }
       return M.map((r, i) => mulc(r[n], inv(r[i]))); };
-    const lv = rt.map((r0) => { const Hm = Hof(r0).map((row, a) => row.map((x, b) => (a === b ? sub(x, r0) : x)));
+    const VEC = !!opt('vec'), BAR = 2 * (16 * L * 2 ** -52 + 2 * 216 * 2 ** -52 * 1e-3 * 30), NPOL = PLANT === 'onestep' ? 1 : 40;
+    const nrm = (v) => { const nn = Math.sqrt(v.reduce((q, y) => q + abs2(y), 0)); return v.map((y) => [y[0] / nn, y[1] / nn]); };
+    const resid = (M, x) => Math.sqrt(M.reduce((q, rw) => q + abs2(rw.reduce((acc, m, b) => add(acc, mulc(m, x[b])), c(0))), 0)) / Math.sqrt(x.reduce((q, y) => q + abs2(y), 0));
+    const lv = rt.map((r00) => { let r0 = r00, Hm = Hof(r0).map((row, a) => row.map((x, b) => (a === b ? sub(x, r0) : x)));
       let x = Array.from({ length: 6 }, () => c(1)); for (let it = 0; it < 3; it++) { x = solve(Hm, x); const nn = Math.sqrt(x.reduce((s, y) => s + abs2(y), 0)); x = x.map((y) => [y[0] / nn, y[1] / nn]); }
+      let steps = 0, res = resid(Hm, x);
+      if (VEC) { let y = Array.from({ length: 6 }, () => c(1));
+        while (!(res <= BAR) && steps < NPOL) { const HmH = Hm.map((row, a) => row.map((_, b) => conj(Hm[b][a])));
+          for (let it = 0; it < 3; it++) { x = nrm(solve(Hm, x)); y = nrm(solve(HmH, y)); }
+          let num = c(0), den = c(0); for (let a = 0; a < 6; a++) { let hxv = c(0); for (let b = 0; b < 6; b++) hxv = add(hxv, mulc(Hm[a][b], x[b])); num = add(num, mulc(conj(y[a]), hxv)); den = add(den, mulc(conj(y[a]), x[a])); }
+          r0 = add(r0, mulc(num, inv(den))); steps++;
+          Hm = Hof(r0).map((row, a) => row.map((v, b) => (a === b ? sub(v, r0) : v))); for (let it = 0; it < 2; it++) x = nrm(solve(Hm, x)); res = resid(Hm, x); } }
       const h = 0.5, w = [abs2(add(x[4], x[2])) * h, abs2(sub(x[4], x[2])) * h, abs2(add(x[5], x[1])) * h, abs2(sub(x[5], x[1])) * h, abs2(x[3]), abs2(x[0])];
       const sb = x.reduce((s, y) => add(s, y), c(0)); w.push(abs2(sb) / 6);
-      return { rate: -Math.log(abs2(r0)), w, x, Hm }; }).sort((p, q) => p.rate - q.rate);
-    let row = `${key} ${lv.map((l) => hx(l.rate)).join(' ')} ${allConv ? 1 : 0} ${lv.map((l) => l.w.map(hx).join(' ')).join(' ')}`;
-    if (opt('vec')) { const resid = (M, x) => Math.sqrt(M.reduce((q, rw) => q + abs2(rw.reduce((acc, m, b) => add(acc, mulc(m, x[b])), c(0))), 0)) / Math.sqrt(x.reduce((q, y) => q + abs2(y), 0));
-      row += ' ' + lv.map((l, k) => [...l.x.flatMap((y) => [hx(y[0]), hx(y[1])]), hx(resid(l.Hm, l.x)), hx(resid(l.Hm, lv[(k + 1) % 6].x))].join(' ')).join(' ') + ' ' + u.map((uu) => [uu[0][0], uu[0][1], uu[1][0], uu[1][1]].map(hx).join(' ')).join(' '); }
+      return { rate: -Math.log(abs2(r0)), w, x, Hm, res, steps }; }).sort((p, q) => p.rate - q.rate);
+    const convCol = VEC ? (lv.every((l) => l.res <= BAR) ? 1 : 0) : (allConv ? 1 : 0);
+    let row = `${key} ${lv.map((l) => hx(l.rate)).join(' ')} ${convCol} ${lv.map((l) => l.w.map(hx).join(' ')).join(' ')}`;
+    if (VEC) row += ' ' + lv.map((l, k) => [...l.x.flatMap((y) => [hx(y[0]), hx(y[1])]), hx(l.res), String(l.steps), hx(resid(l.Hm, lv[(k + 1) % 6].x))].join(' ')).join(' ') + ' ' + u.map((uu) => [uu[0][0], uu[0][1], uu[1][0], uu[1][1]].map(hx).join(' ')).join(' ');
     out.push(row);
   }
   writeFileSync(OUT, out.join('\n') + '\n');

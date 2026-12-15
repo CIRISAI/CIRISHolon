@@ -77,7 +77,7 @@ const XCELLS = []; for (const car of ['O', 'F']) for (const lam of ['1', 's']) X
 const TS0 = 512, TS1 = 4096; // the standing read's window
 const bP = (L) => 16 * L * U + 2 * 216 * U * 1e-3 * 30;
 // the vec columns of a lev row written with vec=1: per level x (12), residual, plant residual; then 6 spinors (24)
-const fvec = (p) => new Map(lines(p).map((l) => { const w = l.split(' '); const b = 50; return [w[0], { res: [0, 1, 2, 3, 4, 5].map((k) => fx(w[b + 14 * k + 12])), pres: [0, 1, 2, 3, 4, 5].map((k) => fx(w[b + 14 * k + 13])) }]; }));
+const fvec = (p) => new Map(lines(p).map((l) => { const w = l.split(' '); const b = 50; return [w[0], { res: [0, 1, 2, 3, 4, 5].map((k) => fx(w[b + 15 * k + 12])), steps: [0, 1, 2, 3, 4, 5].map((k) => Number(w[b + 15 * k + 13])), pres: [0, 1, 2, 3, 4, 5].map((k) => fx(w[b + 15 * k + 14])) }]; }));
 // the kernel's level rates at one cell: key -> [{ one, G }] x 6 (start i = level i in rate order)
 const levelRates = (p, L, plantOne) => { const t = table(p), out = new Map();
   for (const [key, r] of t) { out.set(key, r.map((F0) => { let F = F0.slice(0, TS1); if (plantOne) { const g0 = G(F, TS0, TS1); F = Array.from({ length: TS1 }, (_, i) => Math.exp(-g0 * (i + 1) * (i + 1) / 2048)); } return { one: oneRate(F, 4 * L * U, TS0, TS1), G: G(F, TS0, TS1) }; })); }

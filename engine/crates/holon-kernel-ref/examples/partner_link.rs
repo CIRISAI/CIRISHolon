@@ -55,7 +55,23 @@ fn zone_mean(field: usize, plants: u32, q: [f64; 3], n: usize) -> f64 {
     s / (n * n * n) as f64
 }
 
+fn diag() {
+    // at a few k: K1 at q = 0 against the derivative of kappa along axis 0, and K2 at q = 0 against its second derivative
+    let kap = |k: [f64; 3]| herm(&tr_s(&vertices5f(FORM, 1, 0, LAM, [0.0; 3], k).w0k))[0][0].re;
+    for k in [[0.7, -0.4, 1.1], [2.0, 0.3, -1.5], [-0.2, 0.9, 0.5]] {
+        let v = vertices5f(FORM, 1, 0, LAM, [0.0; 3], k);
+        let k1 = half(&add(&tr_s(&v.outs[0]), &adj(&tr_s(&v.backs[0]))));
+        let k2 = herm(&tr_s(&v.v2));
+        let h = 1e-4;
+        let d1 = (kap([k[0] + h, k[1], k[2]]) - kap([k[0] - h, k[1], k[2]])) / (2.0 * h);
+        let d2 = (kap([k[0] + h, k[1], k[2]]) + kap([k[0] - h, k[1], k[2]]) - 2.0 * kap(k)) / (h * h);
+        println!("diag k {:?}: K1(q=0) = [[{:.6e}{:+.6e}i, {:.3e}], [{:.3e}, {:.6e}{:+.6e}i]]; dkappa {:.6e}; K2(q=0) diag {:.6e} {:.6e}, off {:.3e}; d2kappa {:.6e}",
+            k, k1[0][0].re, k1[0][0].im, (k1[0][1].re.abs() + k1[0][1].im.abs()), (k1[1][0].re.abs() + k1[1][0].im.abs()), k1[1][1].re, k1[1][1].im, d1, k2[0][0].re, k2[1][1].re, (k2[0][1].re.abs() + k2[0][1].im.abs()), d2);
+    }
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("diag") { diag(); return; }
     let n: usize = std::env::args().nth(1).and_then(|s| s.parse().ok()).unwrap_or(16);
     println!("partner_link: form F3, lambda = 1, zone grid N = {n} (shifted half a step)");
     // G-K0

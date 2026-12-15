@@ -62,3 +62,25 @@ continuous on `(0, pi/3]`. No host: a consequence of F3 and the record's weights
 - The electron's side: the photino-selectron loop's local form (`PARTNER_YUKAWA_FORMS.md`) equals the gauge loop's
   (RESIDUE2 1a) with the two lines exchanged, `|l| <-> |l - p|`, exactly at the placement factor `27`. An identity of
   closed forms; Lean only.
+
+## F6. Line D's free part and the zero's place; stationary points against `0.946455` (added alone, before any number of them)
+
+**The zero as a function of the free part (first-order carrier, the window `(0.794481, 1]`).** Write
+`L(lambda) = (w / 24 pi^2) ln(1 / (lambda - 0.794481))`, `w = -10.0388`; the words' difference `d_w = a_w + L` with
+`a_w` bounded, read at HAND-6's ladder (`0.82, 0.86, 0.90, 0.95, 1`) and joined linearly between them; the partners'
+part `Delta = L / 2 + c(lambda)` with `c` bounded and free (`c` the partners' regular part). Then
+`d_tot = a_w + (3/2) L + c`. The host prints: the words-only zero from this interpolation (against HAND-6's linear
+`0.946455`); the threshold `c* = -(d_w(1) + L(1)/2)` with `d_tot(1) > 0` exactly when `c(1) > c*`; and the zero
+`lambda_z(c)` for `c` constant over the window, on a grid of `c`; with `c = 0` whether a zero lies in the window.
+
+**Stationary points.** For each quantity the record defines as a function of the strength, the host finds its
+stationary points in `(0.794481, 1]` and their distance from `0.946455`:
+- `K_b(lambda, k) = 1 - prod_s (1 - lambda p_s)` (CompoundKeep), at the 36 nodes, on a `48^3` zone grid and its zone
+  mean; the held state's upkeep a beat is `K_b` at its mode, so it is the same function. The form: `dK_b/dlambda =
+  sum_s p_s prod_{t != s} (1 - lambda p_t) > 0` off the origin for `0 <= lambda <= 1`, so no stationary point.
+- The first-order carrier's half-gap at each node, `dist(lambda G / 3, pi Z)`: stationary (a maximum) at
+  `lambda = (j + 1/2) pi / (G / 3)`; and the carrier's gap, the least half-gap over the 35 nodes, whose maxima sit where
+  two nodes' half-gaps cross.
+- The compounded carrier's half-gap at each node, `K_b` itself there (`K_b < 1 < pi/2`, `CompoundKeep.Kb_lt_one`).
+- The fill's kept share and the write's share (`FirstFillRate`, `RipplesWrite`): not functions of the strength.
+A match is a stationary point within `1e-3` of `0.946455` (the linear interpolation's own reach on the ladder).

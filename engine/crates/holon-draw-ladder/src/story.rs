@@ -39,7 +39,7 @@ pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
 
 /// The words the story teaches, and the scene that teaches each. A taught word is used
 /// only from its scene on, and its scene is the first to use it (`tests/story_reading.rs`).
-pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 1), ("travel", 18), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 8), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
+pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 19), ("travel", 18), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 8), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
 
 // ---------------------------------------------------------------------------------------
 // chips

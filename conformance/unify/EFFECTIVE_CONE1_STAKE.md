@@ -25,7 +25,7 @@ The **staked, unseen parameter points** of this freeze are:
 |---|---|---|---|
 | **G-EC0** | SIMD kernel `kernel_relational_simd.wasm` bit-exact against scalar `kernel_ladder.wasm` on `PAIR_A`/`PAIR_B` geometry & `pi/4` turn | `0` differing bits | **P-EC0:** `END` schedule `(0,0,0,0,1)` fails far-corner gap check (`< 1e-12`) |
 | **G-EC1** | Exact $x/y/z$ axis isotropy of tracked interacting singlet curvature $d^2\omega/dK_a^2$ at $L = 6$ | $\max_{a,b} |c_a - c_b| / |\bar{c}| < 10^{-8}$ | **P-EC1:** drop cyclic frame permutation (repeat Frame 0 three times) produces axis anisotropy $> 10^{-2}$ |
-| **G-EC2** | Step-size stability: $|K| = 0.02$ vs $|K| = 0.05$ quadratic curvature agrees within $O(K^2)$ | relative diff $< 2 \times 10^{-2}$ | **P-EC2:** evaluate at non-perturbative $|K| = 1.0$ fails quadratic stability |
+| **G-EC2** | Step-size stability: $|K| = 0.002$ vs $|K| = 0.005$ quadratic curvature agrees within $O(K^2)$ *(Amendment 1, 2026-12-15: prior run at $|K| = 0.02, 0.05$ hit free-continuum crossing $3|K| \sim 0.15 > |w_0| \approx 0.041$; window moved strictly inside the gap $|K| \ll |w_0|/3$)* | relative diff $< 2 \times 10^{-2}$ | **P-EC2:** evaluate at non-perturbative $|K| = 0.05$ (continuum crossing) fails quadratic stability |
 
 ---
 

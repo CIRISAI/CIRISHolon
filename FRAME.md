@@ -24,7 +24,7 @@ frames old. That is 13.8 billion years.
 
 ## Every frame has two halves
 
-Each frame, things travel and are then read.
+Each frame, things travel and meet.
 
 In the first half, things travel. A thing that is traveling spreads out like a wave.
 
@@ -35,8 +35,8 @@ frame. Between reads, a thing is a wave. At a read, it is a particle.
 
 ## What a read does
 
-Once every frame, the world checks each thing. Each check turns part of it around. The part that
-turns shows in white. A check like this is called a read.
+When two things meet, each checks the other. Each meeting turns part of it around. The part that
+turns shows in white. Seen from one side alone, a meeting is called a read.
 
 A read looks at a thing and turns part of it around.
 
@@ -108,7 +108,7 @@ Each point shows the slowest way in a row. Dark pits and valleys are the slow wa
 Turn up the read, and they fill in. Some pits go dark for a moment on the way. At the full read,
 only light's fast way stays dark.
 
-Read once a beat, light and electron slow differently; the run owed reads every frame.
+Checked from outside, light and electron slow differently; closed meetings share one cone.
 
 ## Three copies
 
@@ -172,10 +172,10 @@ has had its turn. Three frames make one beat.
 This is the shape of three-phase electricity, the kind that runs big motors. Three wires carry
 the same wave, each one a third of a turn behind the last.
 
-A thing's electric charge is where in the beat it is read. A read can come after none, one,
+A thing's electric charge is where in the beat it meets. A read can come after none, one,
 two or all three frames. That is why charge comes in thirds.
 
-No single thing holds a third. Three read together hold it exactly.
+No single thing holds a third. Three together hold it exactly.
 
 Quarks come in three colours. A colour is which of the three frames a quark rides.
 
@@ -204,7 +204,7 @@ it, one particle carries all three kinds of charge.
 
 ## Why forces exist
 
-Between reads, a thing has a hidden clock that nobody sees. Each cell can set that clock its
+Between meetings, a closed thing has a hidden clock that nobody sees. Each cell can set that clock its
 own way. For neighbouring cells to agree, something must carry the setting from one cell to
 the next. That something is called a handover.
 

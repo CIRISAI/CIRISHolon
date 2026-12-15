@@ -1,5 +1,8 @@
 # Amendment 2: measure the speed at the shifted zero
 
+**Superseded before implementation.** The requested read is the joint pole
+comparison after the kernel upgrade. See [the bridge assessment](RCA_KERNEL_BRIDGES.md).
+
 **Scope: a diagnostic after the original run.** The frozen speed comparison
 remains `NOT-READ`. The census and the exact node replay are already known.
 The replay found two zero modes at `k_y = pi/288`. Counting tiny negative

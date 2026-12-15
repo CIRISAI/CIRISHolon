@@ -248,14 +248,24 @@ fn gates(plant: Plant, all: &All) -> bool {
     }
     let printed = [0.6154, 0.5055, 0.4873, 0.3825, -0.0143];
     let names = ["g1", "g2", "g3", "y_t", "lambda"];
+    // amendment 3: u_j, half a unit of each printed input of S3 Eqs. (55), (57) to (60), carried to 1.2e19
+    let base = run(&s_ref, 173.34, 1.2e19, &rge);
+    let mut u = [0.0f64; 5];
+    for f in 0..5 {
+        let mut s = s_ref;
+        match f { 0 => s.lam += 5e-6, 1 => s.yt += 5e-6, 2 => s.g2 += 5e-6, 3 => s.g1 += (5.0f64 / 3.0).sqrt() * 5e-6, _ => s.g3 += 5e-5 }
+        let x = run(&s, 173.34, 1.2e19, &rge);
+        let d = [x.g1 - base.g1, x.g2 - base.g2, x.g3 - base.g3, x.yt - base.yt, x.lam - base.lam];
+        for j in 0..5 { u[j] += d[j].abs(); }
+    }
     let mut pk = true;
     let mut det = String::new();
     for j in 0..5 {
         let lo = vals.iter().map(|v| v[j]).fold(f64::INFINITY, f64::min);
         let hi = vals.iter().map(|v| v[j]).fold(f64::NEG_INFINITY, f64::max);
-        let inside = printed[j] >= lo - 5e-5 && printed[j] <= hi + 5e-5;
+        let inside = printed[j] >= lo - 5e-5 - u[j] && printed[j] <= hi + 5e-5 + u[j];
         pk &= inside;
-        det += &format!("{} [{:.6}, {:.6}] printed {} {}; ", names[j], lo, hi, printed[j], if inside { "in" } else { "OUT" });
+        det += &format!("{} [{:.6}, {:.6}] u {:.2e} printed {} {}; ", names[j], lo, hi, u[j], printed[j], if inside { "in" } else { "OUT" });
     }
     say("G-PLANCK", pk, det);
 
@@ -267,16 +277,16 @@ fn gates(plant: Plant, all: &All) -> bool {
     };
     let kb = Content { drop_reg: plant == Plant::Bench, ..Content::s1() };
     let r_std = Rge { plant_g: false, plant_l: false, ..rge };
-    let b0 = solve(&bench, 173.34, 0.1184, YT0_NNLO, &kb, &r_std, &Shift::default(), CAP);
-    let b1 = solve(&bench, 173.34, 0.1184, YT0_NNLO, &kb, &r_std, &Shift { no_btau: true, ..Shift::default() }, CAP);
-    let b2 = solve(&bench, 173.34, 0.1184, YT0_NNLO, &kb, &Rge { no_four_loop: true, ..r_std }, &Shift::default(), CAP);
+    let b0 = solve(&bench, 173.34, 0.1184, YT0_EQ57, &kb, &r_std, &Shift::default(), CAP);
+    let b1 = solve(&bench, 173.34, 0.1184, YT0_EQ57, &kb, &r_std, &Shift { no_btau: true, ..Shift::default() }, CAP);
+    let b2 = solve(&bench, 173.34, 0.1184, YT0_EQ57, &kb, &Rge { no_four_loop: true, ..r_std }, &Shift::default(), CAP);
     let e = (b1.mh - b0.mh).abs() + (b2.mh - b0.mh).abs();
     let bar = 0.05 + e;
     say("G-BENCH", (b0.mh - 123.6).abs() <= bar && b0.closed,
         format!("M_h {:.6} against S1's 123.6; bar 0.05 + e = {:.6} (y_b, y_tau off {:+.6}; four-loop off {:+.6})", b0.mh, bar, b1.mh - b0.mh, b2.mh - b0.mh));
     let rk = if plant == Plant::Rk { Rge { force_n: Some(3), ..r_std } } else { r_std };
-    let c1 = solve(&bench, 173.34, 0.1184, YT0_NNLO, &Content::s1(), &rk, &Shift::default(), CAP);
-    let c2 = solve(&bench, 173.34, 0.1184, YT0_NNLO, &Content::s1(), &Rge { step: 0.005, ..r_std }, &Shift::default(), CAP);
+    let c1 = solve(&bench, 173.34, 0.1184, YT0_EQ57, &Content::s1(), &rk, &Shift::default(), CAP);
+    let c2 = solve(&bench, 173.34, 0.1184, YT0_EQ57, &Content::s1(), &Rge { step: 0.005, ..r_std }, &Shift::default(), CAP);
     say("G-RK", (c1.mh - c2.mh).abs() <= 1e-6, format!("N against 2N: {:.3e} GeV (bar 1e-6)", (c1.mh - c2.mh).abs()));
 
     // G-SBOT
@@ -441,7 +451,7 @@ fn main() {
         println!("diag G-PLANCK summed input rounding: g1 {:.2e} g2 {:.2e} g3 {:.2e} y_t {:.2e} lambda {:.2e}", tot[0], tot[1], tot[2], tot[3], tot[4]);
         return;
     }
-    println!("HIGGS-2 (stake b0793e72, amendments 2cb32ce4, 763765a0): mode {mode}; plant {:?}", plant);
+    println!("HIGGS-2 (stake b0793e72, amendments 2cb32ce4, 763765a0, 14afb2d6): mode {mode}; plant {:?}", plant);
     // a planted run reads the root and the first five survivors (each plant acts there or on a cheap gate)
     let limit = if plant == Plant::None { None } else { Some(5) };
     let all = match compute(plant, limit) { Ok(a) => a, Err(e) => { println!("compute failed: {e}"); println!("gates: RED"); return; } };

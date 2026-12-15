@@ -169,3 +169,157 @@ Link 5's arithmetic: `(16/3)/(24 pi^2) ln 3 - 1/(24 pi^2) = (16 ln 3 - 3)/(72 pi
 **`STEELMAN.md`**, after the entry "One spectrum", a new entry:
 
 > - **The forced reader.** The read's reader is one reader, kept across the beat and turned at every hop. It ends if HAND-9 reads the two prices apart at full strength on its carrier beyond the bar (44), or if the take on three stacked frames with the reader turned at every hop reads the third pattern taken against the read (118).
+
+## The final change, applied at the spin-down of 2026-12-15
+
+Applied after the blocks above, in one commit, when three results had come in since they were written: the mixing's test (`MIXING_ASK_NOTE.md`), KEPT-READ-1's amendment 2 with its rerun, and HOP-READ-1's read. Where a block below replaces one above, the one below is what the documents now hold. Each before occurred exactly once. No cell's word and no score line changes.
+
+### F1. `STEELMAN.md`
+
+Before:
+> on three stacked frames with one reader kept across the beat the walk again takes more from the member that moves with the read, by `1.59e-4` a beat, and the kept reader is what turns the side (KEPT-READ-1, read twice); owed: the rule's rows on the beat,
+
+After:
+> on three stacked frames with one reader kept across the beat the walk again takes more from the member that moves with the read: by `1.59e-4` a beat with the reader turned once a frame (KEPT-READ-1, under its amendments 1 and 2) and by `1.12e-3` a beat with it turned at every hop, the forecast met (HOP-READ-1), each read twice, and the kept reader is what turns the side; owed: the rule's rows on the beat,
+
+### F2. `STEELMAN.md`
+
+Before:
+> owed: the difference of the two prices at one bit a beat on one kept reader, the sign of the difference at full strength, line D of PARTNER-SPEED-1,
+
+After:
+> on one kept reader turned once a frame the seven other corners of the zone stay massless, their weight in light's loop is exactly `-32/9`, light's speed rises toward long scale and one speed is not a point the running stops at (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`); with the reader turned at every hop light is the only massless thing; owed: the difference of the two prices at full strength on that carrier (HAND-9), line D of PARTNER-SPEED-1,
+
+### F3. `STEELMAN.md`
+
+Before:
+> a reader kept across beats and changed by each read is a read that changes from one beat to the next, and what it does to the copies' turn is the derivation owed (campaign 135)
+
+After:
+> on a reader kept across the beats, and on one that itself walks, the two words meet one joint step every beat and the mixing is the identity at every order (`KeptMixing.kept_no_difference`, `ReaderWalks.difference_commutes_turn`, `NextOrderMixing.joint_one_step`); the record's one change from beat to beat, the read's strength, `9.2e-5` a beat, separates the two words at first order in the families' turn (`NextOrderMixing.ratio_change`) and gives entries of `5e-9` at the turn charm over top asks, `1.88e-4` (`MIXING_ASK_NOTE.md`); owed: a change of the read from one beat to the next of order one that breaks the copies' turn (campaign 135)
+
+### F4. `CLAUDE.md`
+
+Before:
+> on three stacked frames with one kept reader the walk again takes the member that moves with the read, KEPT-READ-1; the rule's rows on the beat are 118's)
+
+After:
+> on three stacked frames with one kept reader the walk again takes the member that moves with the read, turned once a frame and turned at every hop, KEPT-READ-1 and HOP-READ-1; the rule's rows on the beat are 118's)
+
+### F5. `CLAUDE.md`
+
+Before:
+> the hand's reads take a whole read after every hop on a fresh reader, and the difference at one bit a beat on one kept reader is owed, `ReadStack.lean`, 44)
+
+After:
+> the hand's reads take a whole read after every hop on a fresh reader; the read's reader is forced, one reader kept across the beat and turned at every hop, `ReadStack.lean`, `KeptLeak.lean`, and the difference at full strength on its carrier is HAND-9's, 44)
+
+### F6. `CLAUDE.md`
+
+Before:
+> a reader kept across beats and changed by each read is such a change, and what it does to the copies' turn is 135's;
+
+After:
+> on a reader kept across the beats and on one that itself walks the mixing is still the identity at every order, `KeptMixing.lean`, `ReaderWalks.lean`, `NextOrderMixing.lean`; the read's strength changing from beat to beat separates the two words and gives `5e-9` at charm over top's turn, `MIXING_ASK_NOTE.md`; a change of the read of order one that breaks the copies' turn is 135's;
+
+### F7. `CLAUDE.md`
+
+Before:
+> HAND-8 on the compounded carrier; the same difference at one bit a beat on one kept reader, `ReadStack.lean`)
+
+After:
+> HAND-8 on the compounded carrier; HAND-9 on the forced reader's carrier, `KeptLeak.lean`)
+
+### F8. `STEELMAN.md`
+
+Before:
+> on three stacked frames with one kept reader (NU-DOSE-1, KEPT-READ-1, `NuThirdRead.lean`).
+
+After:
+> on three stacked frames with one kept reader, turned once a frame and turned at every hop (NU-DOSE-1, KEPT-READ-1, HOP-READ-1, `NuThirdRead.lean`).
+
+### F9. `STEELMAN.md`
+
+Before:
+> and light's price runs from the electron's (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`).
+
+After:
+> and light's price runs from the electron's (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`). On that reader the walk takes the third pattern that moves with the read, by `1.12e-3` a beat (HOP-READ-1).
+
+### F10. `STEELMAN.md`
+
+Before:
+> *The campaigns:* the price's closed form at `1e-6` (PRICE-FORM-2, 128); the sign of the two prices' difference at full strength on that reader's carrier (HAND-9, 44); the mixing from a reader that itself walks, at the six-spin form's next order in the turn (135); the neutrino rule's rows on the beat, and the take with the reader turned at every hop (118).
+
+After:
+> *The campaigns:* the price's closed form at `1e-6` (PRICE-FORM-2, 128); the sign of the two prices' difference at full strength on that reader's carrier (HAND-9, 44); a change of the read from one beat to the next, of order one, that breaks the copies' turn and sets the mixing (135); the neutrino rule's rows on the beat (118).
+>
+> The chain is one theorem, `EndToEndShort.short_chain`, on one page (`conformance/unify/END_TO_END_SHORT.md`); every hypothesis is counted in `conformance/unify/END_TO_END.md`.
+
+### F11. `CLAUDE.md`
+
+Before:
+> on three stacked frames with one kept reader (NU-DOSE-1, KEPT-READ-1, `NuThirdRead.lean`).
+
+After:
+> on three stacked frames with one kept reader, turned once a frame and turned at every hop (NU-DOSE-1, KEPT-READ-1, HOP-READ-1, `NuThirdRead.lean`).
+
+### F12. `CLAUDE.md`
+
+Before:
+> and light's price runs from the electron's (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`).
+
+After:
+> and light's price runs from the electron's (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`). On that reader the walk takes the third pattern that moves with the read, by `1.12e-3` a beat (HOP-READ-1).
+
+### F13. `CLAUDE.md`
+
+Before:
+> *The campaigns:* the price's closed form at `1e-6` (PRICE-FORM-2, 128); the sign of the two prices' difference at full strength on that reader's carrier (HAND-9, 44); the mixing from a reader that itself walks, at the six-spin form's next order in the turn (135); the neutrino rule's rows on the beat, and the take with the reader turned at every hop (118).
+
+After:
+> *The campaigns:* the price's closed form at `1e-6` (PRICE-FORM-2, 128); the sign of the two prices' difference at full strength on that reader's carrier (HAND-9, 44); a change of the read from one beat to the next, of order one, that breaks the copies' turn and sets the mixing (135); the neutrino rule's rows on the beat (118).
+>
+> The chain is one theorem, `EndToEndShort.short_chain`, on one page (`conformance/unify/END_TO_END_SHORT.md`); every hypothesis is counted in `conformance/unify/END_TO_END.md`.
+
+### F14. `STEELMAN.md`
+
+Before:
+> It ends if HAND-9 reads the two prices apart at full strength on its carrier beyond the bar (44), or if the take on three stacked frames with the reader turned at every hop reads the third pattern taken against the read (118).
+
+After:
+> It ends if HAND-9 reads the two prices apart at full strength on its carrier beyond the bar (44). Its neutrino test is read: on three stacked frames with the reader turned at every hop the walk takes the third pattern that moves with the read (HOP-READ-1, 118).
+
+### F15. `CAMPAIGNS.md`
+
+Before:
+> Owed: what a reader kept across beats and changed by each read does to the copies' turn.
+
+After:
+> KEPT-MIXING (2026-12-15, `lean/CIRISHolon/KeptMixing.lean`, `ReaderWalks.lean`, `NextOrderMixing.lean`, `conformance/unify/KEPT_MIXING_NOTE.md`, `READER_WALKS_NOTE.md`, `NEXT_ORDER_MIXING_NOTE.md`, `MIXING_ASK_NOTE.md`): the mixing is the identity on a kept reader and on a reader that walks, at every order (`NextOrderMixing.joint_one_step`); the read's strength changing from beat to beat gives `V - 1 = eps dc K` (`NextOrderMixing.ratio_change`); at `dc = 9.23e-5` a beat the measured entries ask a turn `5e5` to `5e7` times charm over top's `1.88e-4`. Owed: a change of the read from one beat to the next of order one that breaks the copies' turn. Branch `unify/kept-mixing`.
+
+### F16. `CAMPAIGNS.md`
+
+Before:
+> owed: the difference of the two prices at one bit a beat on one kept reader; the hand's reads so far take a whole read after every hop on a fresh reader.
+
+After:
+> the hand's reads take a whole read after every hop on a fresh reader. KEPT-HAND (`conformance/unify/KEPT_HAND_NOTE.md`, `lean/CIRISHolon/KeptLeak.lean`): on one kept reader turned once a frame the seven other corners stay massless and light's speed runs from the electron's, `W(1) = -32/9`; the forced reader is turned at every hop, light alone massless. HAND-9 frozen (`conformance/unify/HAND9_STAKE.md`, on `unify/one-speed`); its instrument on branch `hand1/hand9`. Owed: HAND-9, the difference of the two prices at full strength on the forced reader's carrier.
+
+### F17. `CAMPAIGNS.md`
+
+Before:
+> Owed, a run: the same take on three stacked frames, the beat's own carrier, with one reader kept across the beat, staked alone; the rest row's edge convention;
+
+After:
+> That take on three stacked frames is read below (KEPT-READ-1, HOP-READ-1). Owed: the rule's rows on the beat (`kept_read1/BEAT_ROWS.md`); the rest row's edge convention;
+
+### F18. `CAMPAIGNS.md`
+
+Before:
+> frame repeated with the kept reader turns it (`+6.48e-4`); the first pair's control holds. Branch `unify/weak-read`.
+
+After:
+> frame repeated with the kept reader turns it (`+6.48e-4`); the first pair's control holds. Branch `unify/weak-read`. KEPT-READ-1 stands under amendments 1 and 2 (`KEPT_READ1_AMEND2.md`): its gate on the plane's place was rerun on the places passed to the kernel, and the read replayed byte for byte. HOP-READ-1 (2026-12-15, `conformance/unify/HOP_READ1_STAKE.md` frozen 44a2e349, `HOP_READ1_RESULTS.md`; KEPT-READ-1's fork unchanged, the referee with the hop schedule): with the reader turned at every hop, `pi/60` a hop, the hop then the turn, kept across the beat, the plane moving with the front, the walk takes more from the member moving with the read: MINUS, `Delta = +1.124974e-3` a beat against `2.9e-12` (forecast MINUS, met), read twice; the same side with the plane held (`+4.47e-5`), with shares by hop size (`+8.31e-4`) and once a frame (`+1.59e-4`, replayed bit for bit). The rule written in the reader's turn, `v = tan (pi/4 - theta)`, is a coincidence of the angles (`READ_TURN_RULE.md`). Owed: the rule's rows on the beat. Branch `unify/weak-read`.
+
+Also in that commit: `lean/CIRISHolon.lean` imports `KeptMixing`, `ReaderWalks`, `NextOrderMixing` and `EndToEndShort`; four ledger rows in `papers/tower/CLAIMS.tsv` (`SM609m`, `SM609r`, `SLC`, `CL-sc`).

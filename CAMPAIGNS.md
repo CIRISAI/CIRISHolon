@@ -717,7 +717,13 @@ The sources are opened in
   (hep-ph/9711393). TURN-BREAK: no breaking of the copies' turn the walk holds rides the beat bit
   (`beat_bit_is_a_beat`). Owed: a change of the read from one beat to the next that breaks the copies' turn, whose size
   sets `V_us`.
-  Owed: what a reader kept across beats and changed by each read does to the copies' turn.
+  KEPT-MIXING (2026-12-15, `lean/CIRISHolon/KeptMixing.lean`, `ReaderWalks.lean`, `NextOrderMixing.lean`,
+  `conformance/unify/KEPT_MIXING_NOTE.md`, `READER_WALKS_NOTE.md`, `NEXT_ORDER_MIXING_NOTE.md`, `MIXING_ASK_NOTE.md`):
+  the mixing is the identity on a kept reader and on a reader that walks, at every order
+  (`NextOrderMixing.joint_one_step`); the read's strength changing from beat to beat gives `V - 1 = eps dc K`
+  (`NextOrderMixing.ratio_change`); at `dc = 9.23e-5` a beat the measured entries ask a turn `5e5` to `5e7` times
+  charm over top's `1.88e-4`. Owed: a change of the read from one beat to the next of order one that breaks the
+  copies' turn. Branch `unify/kept-mixing`.
 - **136. The remaining rows of the fair table.** Each row of `STEELMAN.md`'s comparison that is not yet derived for
   the frame is owed as a derivation with a record behind it: dark matter (what it is and its amount, against the
   measured dark-to-baryon ratio `5.36`), the size of the matter excess, the neutrino mass values, the two measured
@@ -1123,9 +1129,12 @@ The sources are opened in
   exactly when positive somewhere, and PARTNER-SPEED-1 line D reads its sign at strength one. PARTNER-SPEED-1 frozen
   (`PARTNER_SPEED1_STAKE.md`, `b7dc0d4c`, after two reviews), amendment 1 committed alone (every placement printed beside),
   branch `unify/partner-scale`, `36bebf87`; not run.
-  The reads after every hop (2026-12-15, `lean/CIRISHolon/ReadStack.lean`, `conformance/unify/READ_STACK.md`): owed: the
-  difference of the two prices at one bit a beat on one kept reader; the hand's reads so far take a whole read after every
-  hop on a fresh reader.
+  The reads after every hop (2026-12-15, `lean/CIRISHolon/ReadStack.lean`, `conformance/unify/READ_STACK.md`): the hand's reads take a
+  whole read after every hop on a fresh reader. KEPT-HAND (`conformance/unify/KEPT_HAND_NOTE.md`,
+  `lean/CIRISHolon/KeptLeak.lean`): on one kept reader turned once a frame the seven other corners stay massless and
+  light's speed runs from the electron's, `W(1) = -32/9`; the forced reader is turned at every hop, light alone massless.
+  HAND-9 frozen (`conformance/unify/HAND9_STAKE.md`, on `unify/one-speed`); its instrument on branch `hand1/hand9`.
+  Owed: HAND-9, the difference of the two prices at full strength on the forced reader's carrier.
 - **79. The step that treats the frame axis and the cell axes alike.** A route to the speed of light not yet
   priced; the band price (campaign 44) is the priced one, and this asks whether a symmetric step brings it to zero. Deliverable: the electron and photon on a step symmetric between the frame axis and a cell axis, through
   LORENTZ-2's readout, staked at `kappa = 0`, and what that step costs the rule of one cell per frame.
@@ -1465,8 +1474,8 @@ about any sample of material.
   `1/3` (amendment 8, read twice, byte-equal), WITH; so on one frame repeated with a fresh reader each frame, `s = 1` and
   the table. Three frames' reads make one bit whole only on a kept reader (three turns of `pi/12`); a fresh reader each
   frame leaves `8/27`. Amendment 6 (the other node orbits on the frame carrier) closed unread: the frame carrier does not
-  see the beat's nodes. Owed, a run: the same take on three stacked frames, the beat's own carrier, with one reader kept
-  across the beat, staked alone; the rest row's edge convention; the link's form `m1^4 = 3/(8 pi N^2)`. Branch
+  see the beat's nodes. That take on three stacked frames is read below (KEPT-READ-1,
+  HOP-READ-1). Owed: the rule's rows on the beat (`kept_read1/BEAT_ROWS.md`); the rest row's edge convention; the link's form `m1^4 = 3/(8 pi N^2)`. Branch
   `unify/weak-read`.
   KEPT-READ-1 (2026-12-15, `conformance/unify/KEPT_READ1_STAKE.md` frozen f520bbae, amendment 1, `KEPT_READ1_RESULTS.md`;
   fork with `sxr_turn` and `sxr_mixb`, bit for bit with `kr1ref` on branch `kernel/kept-read1`): on the beat with one
@@ -1474,6 +1483,15 @@ about any sample of material.
   `k1 = -pi/4` member, the member moving with the read on the beat: MINUS, `Delta = +1.59e-4` a beat against `7.9e-13`
   (forecast PLUS, not met). Beside: the beat with a fresh reader each frame keeps the dose run's side (`-9.03e-5`), one
   frame repeated with the kept reader turns it (`+6.48e-4`); the first pair's control holds. Branch `unify/weak-read`.
+  KEPT-READ-1 stands under amendments 1 and 2 (`KEPT_READ1_AMEND2.md`): its gate on the plane's place was rerun on the
+  places passed to the kernel, and the read replayed byte for byte. HOP-READ-1 (2026-12-15,
+  `conformance/unify/HOP_READ1_STAKE.md` frozen 44a2e349, `HOP_READ1_RESULTS.md`; KEPT-READ-1's fork unchanged, the
+  referee with the hop schedule): with the reader turned at every hop, `pi/60` a hop, the hop then the turn, kept
+  across the beat, the plane moving with the front, the walk takes more from the member moving with the read: MINUS,
+  `Delta = +1.124974e-3` a beat against `2.9e-12` (forecast MINUS, met), read twice; the same side with the plane held
+  (`+4.47e-5`), with shares by hop size (`+8.31e-4`) and once a frame (`+1.59e-4`, replayed bit for bit). The rule
+  written in the reader's turn, `v = tan (pi/4 - theta)`, is a coincidence of the angles (`READ_TURN_RULE.md`). Owed:
+  the rule's rows on the beat. Branch `unify/weak-read`.
 
 - **119. Thermalisation at the first frame.** Above about `1e15` GeV the gauge rates, of order `alpha^2 T`, are
   slower than the expansion, and at the first frame the expansion rate is near half the Planck mass. Deliverable:

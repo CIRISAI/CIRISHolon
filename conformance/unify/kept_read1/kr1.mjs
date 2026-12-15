@@ -115,6 +115,7 @@ function series(S, psi, mode, sched, c, s, h, T, opts = {}) {
         if (sign === -1) { t2View(S).set(rhoView(S)); rhoView(S).set(rho0); }
         for (let u = 0; u < span; u++) for (let r = 0; r < (mode === 'kept1' ? 1 : 3); r++) {
           const b = 3 * (t + u) + r; setBQ(S, fr(b));
+          if (opts.log) opts.log.push([b, pl(b)]);
           ok(S.K.sxr_turn(pl(b), sign, c, s), S.K, 'sxr_turn');
           if (!opts.noWalk) ok(S.K.sxr_walk(), S.K, 'sxr_walk');
         }
@@ -209,6 +210,18 @@ if (stage === 'bit') {
   const S3 = setup(mb.k); const ks = series(S3, psi, 'kept', 'beat', C12, S12, 0, 6, { shift: 2 });
   say(`G-PLACE: places at frames 0..17: ${places.join(' ')}`);
   judge('G-PLACE', g2 && g1, !same(ks, rf));
+} else if (stage === 'place2') {
+  // amendment 2: G-PLACE reads the place passed to sxr_turn on G-SERIES's carrier (36 calls), against 2b mod 32; plant: the
+  // same series with every place shifted one cell, its passed places read the same way
+  const mb = MEMBERS.third_plus; const S = setup(mb.k); const psi = start(S, mb);
+  const log = [], logp = [];
+  const kern = series(S, psi, 'kept', 'beat', C12, S12, 0, 6, { log });
+  const g1 = same(kern, refSeries(mb, psi, 'kept', 'beat', C12, S12, 0, 6));
+  const S2 = setup(mb.k); series(S2, psi, 'kept', 'beat', C12, S12, 0, 6, { shift: 2, log: logp });
+  const good = (lg) => lg.length === 36 && lg.every(([b, p]) => p === (2 * b) % (2 * L));
+  say(`G-PLACE (amendment 2): ${log.length} sxr_turn places ${log.map((x) => x[1]).join(' ')}; G-SERIES ${g1 ? 'bit-equal' : 'DIFFERS'}`);
+  say(`  plant (shift one cell): ${logp.map((x) => x[1]).join(' ')}`);
+  judge('G-PLACE', good(log) && g1, !good(logp));
 } else if (stage === 'fork') {
   const bc = bodies(join(kdir, 'nudose1_fork.wasm')), bf = bodies(join(kdir, 'fork.wasm')), bp = bodies(join(kdir, 'plant_read.wasm'));
   const eq = bc.every((x, i) => x === bf[i]);

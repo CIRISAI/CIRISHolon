@@ -1,6 +1,7 @@
-grace-sched: 094716-c4535e queued: holon:kept vertices host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
-grace-sched: 094716-c4535e running (cap 2.5 GB, KSM merge on): nice -n 19 node kept_vertices.mjs
+grace-sched: 102021-b836a6 queued: holon:kept vertices host, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 102021-b836a6 running (cap 2.5 GB, KSM merge on): nice -n 19 node kept_vertices.mjs
 KEPT-HAND task 5 (forms 764b9506)
 END: |m1_a(0,p) + d_a m| 6.01e-8 (finite-difference step 1e-4); |m2_a(0,p) - d_a^2 m| 2.42e-7, over 200 modes
 SIZE: |m1_a(0,p) + d_a m| 8.80e-8 (finite-difference step 1e-4); |m2_a(0,p) - d_a^2 m| 2.42e-7, over 200 modes
-grace-sched: 094716-c4535e done: rc 0, 1 s, need 0.01 GB (memory.peak 0.02, estimate 1)
+STEP: |m1_a(0,p) + d_a m| 6.79e-8 (finite-difference step 1e-4); |m2_a(0,p) - d_a^2 m| 4.06e-7, over 200 modes
+grace-sched: 102021-b836a6 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.02, estimate 1)

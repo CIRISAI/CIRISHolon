@@ -1,0 +1,6 @@
+grace-sched: 102815-a4e667 queued: holon:c118 kept-read1 a2 place2, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 102815-a4e667 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kr1.mjs place2 /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/kept_read1/kernel /home/emoore/CIR
+G-PLACE (amendment 2): 36 sxr_turn places 0 2 4 0 2 4 6 8 10 6 8 10 12 14 16 12 14 16 18 20 22 18 20 22 24 26 28 24 26 28 30 0 2 30 0 2; G-SERIES bit-equal
+  plant (shift one cell): 2 4 6 2 4 6 8 10 12 8 10 12 14 16 18 14 16 18 20 22 24 20 22 24 26 28 30 26 28 30 0 2 4 0 2 4
+G-PLACE GREEN; plant CONVICTED
+grace-sched: 102815-a4e667 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

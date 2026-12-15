@@ -212,7 +212,8 @@ price is `(2/(9 pi^2)) ln 3 - 1/(24 pi^2) = 0.020514439`: the same `32/9`, in un
 (2/(9 pi^2)) ln(1/q)`. The logarithm's coefficient does not depend on the strength (the corners are massless at every
 strength and their cones are the beat's), so `d` is zero at `q*(lambda) = exp(-(9 pi^2/2) d_fin(lambda))`, one scale at
 every strength exactly when `d_fin` does not depend on it: a read of light's and the electron's finite parts on the
-kept carrier at two strengths decides it.
+once-a-frame carrier at two strengths decides it. That carrier is not the banked position, and the read is named here,
+not made.
 
 ## Proposed text (not entered)
 

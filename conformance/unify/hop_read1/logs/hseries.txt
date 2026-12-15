@@ -1,0 +1,5 @@
+grace-sched: 101947-b7d282 queued: holon:c118 hop-read1 hseries, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101947-b7d282 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs hseries /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /ho
+G-SERIES-H: 2 beats, F kernel 0.997846830347439 0.995770690843190; referee bit-equal; plant (turns at the frame's start) 0.994156516043195 0.988497147471347
+G-SERIES-H GREEN; plant CONVICTED
+grace-sched: 101947-b7d282 done: rc 0, 0 s, need 0.01 GB (memory.peak 0.01, estimate 2)

@@ -1,0 +1,5 @@
+grace-sched: 101946-be36c1 queued: holon:c118 hop-read1 hop, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101946-be36c1 running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs hop /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel /home/e
+G-HOP: largest word difference, five hops' product against the frame block (2 blocks x 3 frames x 32 modes) 0.000e+0 against 8.882e-15; plant (hops 0 and 1 swapped, third pair, m = 2) 2.500e-1
+G-HOP GREEN; plant CONVICTED
+grace-sched: 101946-be36c1 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

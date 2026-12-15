@@ -1,0 +1,50 @@
+3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/../kept_read1/kernel/fork.wasm
+46f51229f2741f8e698f28c72c63801ca1b420d3cd9a079b8ad91d306dcf6b66  /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/hop_read1/hr1.mjs
+37e78f3f0927118fa1327032da0f6fd75a9d390e4db5865215b1df059d936975  /home/emoore/CIRISHolon/.claude/target-keptread/release/examples/kr1ref
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+G-FORK: fork.wasm 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd; KEPT-READ-1's 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd; plant_read.wasm 410c2a81832b49ef716c0fb58add215638844825944e27db0d30f40fac8b946e
+G-FORK GREEN; plant CONVICTED
+G-TURN: 32 drawn densities, sxr_turn and sxr_mixb against kr1ref: bit-equal on every word
+G-TURN GREEN; plant CONVICTED
+G-HOP: largest word difference, five hops' product against the frame block (2 blocks x 3 frames x 32 modes) 0.000e+0 against 8.882e-15; plant (hops 0 and 1 swapped, third pair, m = 2) 2.500e-1
+G-HOP GREEN; plant CONVICTED
+G-SERIES-H: 2 beats, F kernel 0.997846830347439 0.995770690843190; referee bit-equal; plant (turns at the frame's start) 0.994156516043195 0.988497147471347
+G-SERIES-H GREEN; plant CONVICTED
+G-PLACE-H: (F) 0 1 1 2 2 3 3 3 3 4 4 4 6 6 6 6 7 7 8 8 9 9 9 9 10 10 10 12 12 12; (H) 0 0 0 0 0 2 2 2 2 2 4 4 4 4 4 6 6 6 6 6 8 8 8 8 8 10 10 10 10 10
+G-PLACE-H GREEN; plant CONVICTED
+G-RESET: max word difference 2.220e-16 against 1.421e-13; plant 8.444e-3
+G-RESET GREEN; plant CONVICTED
+G-MIX: max word difference 3.886e-16 against 1.421e-13; plant 1.535e-2
+G-MIX GREEN; plant CONVICTED
+G-REPLAY-K1: Delta 1.594597168e-4 [3f24e6948982e840] against +1.594597168e-4 [3f24e6948982e840]; plant (theta = pi/6) -2.150872850e-3
+G-REPLAY-K1 GREEN; plant CONVICTED
+G-MODE: largest eigen residual 1.388e-16 against 1.421e-14; plant 2.041e-1
+G-MODE GREEN; plant CONVICTED
+G-RANGE: least F over beats 1..171, four members 0.255979; plant (theta_h = pi/20, pre-check) 0.151739
+G-RANGE GREEN; plant CONVICTED
+G-ZERO: largest |F - 1| at theta_h = 0 3.109e-14 against 7.294e-11; plant (pi/120) 8.781e-2
+G-ZERO GREEN; plant CONVICTED
+GATES-DONE
+hread 1 rc=0
+hread 2 rc=0
+read twice: byte-equal
+  M3H, third pair, the reader turned at every hop, placement (F) (by k1: + is k1 = +pi/4): G(+) 2.170505124e-3 G(-) 3.295478796e-3 Delta 1.124973672e-3 [3f526e7b485532ea] bar 2.8880e-12 F_min 0.570130 MINUS
+    by the direction on the beat: the k1 = +pi/4 member moves at -0.119136 (against the read), so the member moving with the read is taken more
+  C1H, first pair (+ is k1 = +pi/8, g = 0): G(+) 6.322217895e-5 G(-) 7.763314295e-3 Delta 7.700092116e-3 [3f7f8a21bd0f5041] bar 6.4324e-12 F_min 0.255979 MINUS
+  C1H: holds (the k1 = -pi/8 member taken more)
+  beside (i), placement (H), the plane held for the frame: G(+) 2.492053137e-3 G(-) 2.536800610e-3 Delta 4.474747269e-5 [3f0775e7744410c0] bar 2.5415e-12 F_min 0.647859 MINUS
+  beside (ii), shares by hop size, pi size / 72: G(+) 2.355459539e-3 G(-) 3.186566362e-3 Delta 8.311068233e-4 [3f4b3bd450146ca0] bar 2.8346e-12 F_min 0.580879 MINUS
+  beside (v), the CPT distance from the hop blocks: 1.983699e-15
+BRANCH: MINUS
+DONE

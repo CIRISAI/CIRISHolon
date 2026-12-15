@@ -1,0 +1,10 @@
+grace-sched: 085803-b33ceb queued: holon:c118 nu-dose1 a8 amend8 read 2, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 085803-b33ceb running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs amend8 /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+replay: Delta_3 at h -8.442279e-11, at h/2 1.770637e-11: EQUAL
+  T turn 1 - sqrt3/2: h 6.933646420e-2 lambda 0.1339746: Delta_3 -1.553700760e-6 [beba11180d57c800] bar 8.9978e-14 F_min 0.607838 WITH; Delta_1 7.881884531e-4 [3f49d3cdd085b807] bar 8.9531e-14 F_min1 0.610870
+  W overlap 1/3: h 1.823215568e-1 lambda 0.3333333: Delta_3 -5.579014276e-6 [bed7666bc4514380] bar 9.6389e-14 F_min 0.567406 WITH; Delta_1 4.879303908e-4 [3f3ffa1d122d898c] bar 9.5860e-14 F_min1 0.570542
+replay at h_W against amendment 7 (-5.579014276e-6): EQUAL
+  beside 3/16: h 9.844007281e-2 lambda 0.1875000: Delta_3 -3.119764315e-6 [beca2ba491ebdc00] bar 9.3885e-14 F_min 0.582540 WITH; Delta_1 7.523805595e-4 [3f48a76cf2d4214b] bar 9.3393e-14 F_min1 0.585613
+  beside 1/2: h 2.876820725e-1 lambda 0.5000000: Delta_3 -3.447455443e-6 [becceb5aac446580] bar 9.6557e-14 F_min 0.566419 WITH; Delta_1 2.538967846e-4 [3f30a3ae62e80d0a] bar 9.6038e-14 F_min1 0.569482
+BRANCH: WITH
+grace-sched: 085803-b33ceb done: rc 0, 4 s, need 0.01 GB (memory.peak 0.01, estimate 2)

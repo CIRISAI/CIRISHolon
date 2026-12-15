@@ -185,13 +185,20 @@ pub static DEPTH: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::n
 pub static PANELS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// Adaptive GK15 on `[a, b]` to absolute `eabs` or relative `erel`, at most `depth` levels.
 pub fn adapt(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, eabs: f64, erel: f64, depth: u32) -> f64 {
+    let mut budget: i64 = 4000;
+    adapt_b(f, a, b, eabs, erel, depth, &mut budget)
+}
+/// `adapt` with a panel budget shared by the recursion (4000 panels per interval): a subinterval left when the budget is
+/// spent keeps its GK15 value.
+fn adapt_b(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, eabs: f64, erel: f64, depth: u32, budget: &mut i64) -> f64 {
     PANELS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    *budget -= 1;
     let (r, e) = gk15(f, a, b);
-    if depth == 0 || e <= eabs.max(erel * r.abs()) || (b - a).abs() < 1e-13 {
+    if depth == 0 || *budget <= 0 || e <= eabs.max(erel * r.abs()) || (b - a).abs() < 1e-13 {
         return r;
     }
     let m = 0.5 * (a + b);
-    adapt(f, a, m, 0.5 * eabs, erel, depth - 1) + adapt(f, m, b, 0.5 * eabs, erel, depth - 1)
+    adapt_b(f, a, m, 0.5 * eabs, erel, depth - 1, budget) + adapt_b(f, m, b, 0.5 * eabs, erel, depth - 1, budget)
 }
 /// `adapt` over `[a, b]` split at the given interior points.
 fn adapt_split(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64, cuts: &[f64], eabs: f64, erel: f64) -> f64 {
@@ -226,7 +233,9 @@ pub fn tanh_sinh(a: f64, b: f64, level: u32) -> Vec<(f64, f64)> {
         // distance from the nearer end, kept exact for the endpoint behaviour
         let dx = 1.0 / (u.abs().exp() * u.abs().cosh()); // 1 - |x|
         let xx = if x >= 0.0 { b - r * dx } else { a + r * dx };
-        if xx > a && xx < b && w > 1e-300 {
+        // nodes within 1e-12 of an end are dropped: the integrands' end behaviour is integrable and those nodes carry
+        // weights below 1e-11 of the interval, while the kernel's cancellations there leave no finite-precision value
+        if xx > a && xx < b && dx >= 1e-12 {
             v.push((xx, r * w));
         }
     }

@@ -1,0 +1,45 @@
+grace-sched: 200544-cd714e running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x78.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C0x78: 432 requests, elapsed 126.1 s at 2 threads
+grace-sched: 200750-565d13 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x34.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C0x34: 432 requests, elapsed 99.0 s at 2 threads
+grace-sched: 200929-b983aa running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0.req /home/emo
+mr1_run: 432 of 432 records answered
+lane L15 C0: 432 requests, elapsed 20.7 s at 2 threads
+grace-sched: 200950-bdde8a running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x14.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C0x14: 432 requests, elapsed 22.6 s at 2 threads
+grace-sched: 201012-7c8309 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C0x18.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C0x18: 432 requests, elapsed 20.5 s at 2 threads
+grace-sched: 201033-0b50c2 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C78.req /home/em
+mr1_run: 432 of 432 records answered
+lane L15 C78: 432 requests, elapsed 33.1 s at 2 threads
+grace-sched: 201106-d10dd7 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C34.req /home/em
+mr1_run: 432 of 432 records answered
+lane L15 C34: 432 requests, elapsed 18.1 s at 2 threads
+grace-sched: 201124-87c5d3 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C1.req /home/emo
+mr1_run: 432 of 432 records answered
+lane L15 C1: 432 requests, elapsed 19.3 s at 2 threads
+grace-sched: 201143-743229 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C14.req /home/em
+mr1_run: 432 of 432 records answered
+lane L15 C14: 432 requests, elapsed 19.3 s at 2 threads
+grace-sched: 201202-defd16 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C18.req /home/em
+mr1_run: 432 of 432 records answered
+lane L15 C18: 432 requests, elapsed 28.0 s at 2 threads
+grace-sched: 201231-e4aa4f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x78.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C2x78: 432 requests, elapsed 28.5 s at 2 threads
+grace-sched: 201259-4fa33f running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x34.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C2x34: 432 requests, elapsed 24.5 s at 2 threads
+grace-sched: 201324-57d8d8 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2.req /home/emo
+mr1_run: 432 of 432 records answered
+lane L15 C2: 432 requests, elapsed 28.8 s at 2 threads
+grace-sched: 201352-19ceb9 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x14.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C2x14: 432 requests, elapsed 23.8 s at 2 threads
+grace-sched: 201416-2cf648 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../break_rank_one1_run/tools/mr1_run.mjs C2x18.req /home/
+mr1_run: 432 of 432 records answered
+lane L15 C2x18: 432 requests, elapsed 21.8 s at 2 threads

@@ -1,0 +1,4 @@
+G-EVEN box 15, turn 5.9864013e-4: 72 of 72 (largest difference 8.049e-15); median angle 5.82585e-3 rad, largest 1.59802e-2
+G-EVEN box 15, turn 1.1967388e-3: 72 of 72 (largest difference 8.160e-15); median angle 1.16459e-2 rad, largest 3.19455e-2
+G-EVEN box 15, turn 2.3891360e-3: 72 of 72 (largest difference 8.160e-15); median angle 2.32451e-2 rad, largest 6.37726e-2
+G-EVEN box 15 GREEN

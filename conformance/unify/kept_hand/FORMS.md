@@ -35,3 +35,14 @@ is the same for the three starts.
 **K6. The ten orbits.** `L` at each of the 36 nodes (`NODES.md`), grouped by orbit, against the record's `K_b(1, k)`.
 
 Checks: K4 against K1 by finite differences at `|k| = 1e-3` along 50 directions; the zero set on a `48^3` grid.
+
+## K7. Task 2: the share of the quarter turn within the beat (added alone, before any number of it)
+
+The forms K1 to K6 with the reads' turns `theta_i` (sum `pi/4` over the beat) placed four ways:
+- **SIZE:** `theta_i = (pi/4) w_i / 18` after hop `i` (the lead's arithmetic);
+- **STEP:** `theta_i = pi/60` after every hop, the read's strength the same at each hop (`CompoundKeep`'s carrier: one
+  `lambda` for all fifteen hops, the hop's size entering only through its turn `w k_a`; "a beat is fifteen steps");
+- **END:** `pi/12` after the fifth hop of each frame ("a frame is a travel and then a read", step 4), none between;
+- **START:** `pi/12` before the first hop of each frame (KEPT-READ-1's order `W = F2 V2 F1 V1 F0 V0`).
+For each: `M` (K4's cosine form with `Theta` the turns before each hop), its values along `x, y, z`, along `n`, its
+eigenvalues, its average over the three starts, and `L` over the ten orbits.

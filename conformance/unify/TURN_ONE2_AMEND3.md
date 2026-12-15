@@ -1,7 +1,8 @@
 # TURN-ONE-2, amendment 3: the form's levels as converged eigenpairs; G-VEC and G-CONV gate their own carrier
 
-**DRAFT 2026-12-15.** Written on the lead's ruling of 2026-12-15 after G-VEC went red. Committed alone, to be reviewed once by
-a fresh agent, fixed in one pass and frozen before the rerun. The host change it reads is `c1bf1178`, committed alone
+**DRAFT 2026-12-15, revised after one adversarial review (`turn_one2_amend3_prefreeze/REVIEW.md`, ten findings, every one
+answered in `REVIEW_RESPONSE.md` there and applied in this one pass); the draft as reviewed is `d663775c`.** Written on the
+lead's ruling of 2026-12-15 after G-VEC went red. The host change it reads is `c1bf1178`, committed alone
 before this amendment.
 
 ## What was seen
@@ -45,36 +46,60 @@ All of it, before this amendment was written.
   - TURN-SPREAD-1's light levels move at most `1.5e-7`, and its line is ONE-SCALE number for number. Its heavy level does
     not converge at strength `3/4` on 90 cells (residual `2.2e-12` to `1.9e-6`).
   - The T-ONE form values are unchanged to every printed digit: N `0.255919` and `0.256100`, P `3.90749` and `3.90473`,
-    H `0.991346` and `0.991587`. All 18 T-ONE form cells converge, the largest move `3.1e-3` (27 O1s).
+    H `0.991346` and `0.991587`. The polished line print equals the record's byte for byte, crossed counts
+    included (`one_lines_polished.txt` and `one_lines_record.txt`). All 18 T-ONE form cells converge. The largest moves are
+    27 Ohs level 6 at `3.2e-2` and level 2 at `6.5e-4`, 27 O1s levels 3 and 4 at `3.1e-3` (the largest at the kernel
+    cells), and 15 O2s at `9.5e-5`.
   - 12 T-FRAME levels in 7 of 18 T-FRAME form cells do not converge, residual `8.6e-9` to `4.8e-4`: 15 Fhs, F1s, F2s; 27
     Fh1, Fhs, F11, F1s, F2s. T-FRAME's crossed counts are unchanged.
+- **The neighbour gaps** (`gvec.txt`): the smallest relative gap between neighbouring levels is `2.5e-6` at 27 O1s and
+  `6.7e-10` to `8.2e-10` on T-FRAME.
 - **What was not seen:** no kernel answer to a polished start exists.
 
 ## The amendment
 
-1. **The starts and the form's levels.** At all 36 form cells the form is run with `vec=1` (`c1bf1178`). Each level is
-   returned as a converged eigenpair `H(z_k) x_k = z_k x_k`. From the record's root it is polished by the two-sided Rayleigh
-   quotient, with `H` re-evaluated at every step, until its residual is at or under `2 b_P` or for 40 steps. The level's
-   rate, content weights, label and `w_b` are the polished pair's. So are the ranks, the crossed rule, the eigen-starts
-   (section 2) and G-FORM-P's `g_k`, at all 36 form cells. The lines' values beside are the polished form's.
-2. **G-VEC** as written, bar `2 b_P`, read on the polished pair at the 12 kernel cells. P-VEC (level `k + 1`'s vector at
-   level `k`) stands and must convict.
-3. **G-FORM-PIN.** The first clause (no `vec`; `sixspin.txt` and `kept_branch.txt` byte for byte) stands. The `vec` clause
-   becomes a print that gates nothing: at each of the 12 kernel cells, the largest relative difference of the `vec=1` rows'
-   rates from the record's rows.
-4. **G-CONV** reads what its name says. Every level at the 36 form cells is a converged eigenpair, residual at or under
-   `2 b_P`. Plant **P-CONV**: at box 21, T-ONE, `lambda = 1`, `sigma = 1`, every level's polish is stopped after one step
-   (`plant=onestep`). It fails when G-CONV still passes at every mode of that cell.
-5. **Scope: the one change to how lines enter.**
-   - G-VEC and G-CONV gate the lines of their own carrier. T-ONE's 18 form cells (6 of them kernel cells) gate the six
-     T-ONE lines. T-FRAME's 18 gate the six T-FRAME lines.
-   - A level that does not converge is printed with its cell, mode and residual, and its carrier's lines fire NOT-READ.
-     No mode is crossed for failing to converge.
-   - Every other gate stays a gate of the whole read.
-6. **Known when this is written:** the T-FRAME cells fail to converge at 12 levels in 7 of 18 form cells (5 levels at the
-   kernel cells). Under item 5, the six T-FRAME lines fire NOT-READ. This amendment reads the T-ONE lines, whose form values
+1. **The starts and the form's levels.** At all 36 form cells the form is run with `vec=1`. Each level is returned as a
+   converged eigenpair `H(z_k) x_k = z_k x_k`. From the record's root it is polished by the two-sided Rayleigh quotient,
+   with `H` re-evaluated at every step, until its residual is at or under `2 b_P` or for 40 steps. The level's rate,
+   content weights, label and `w_b` are the polished pair's. So are the ranks, the crossed rule, the eigen-starts (section 2)
+   and G-FORM-P's `g_k`, at all 36 form cells; the P-FORM planted run also uses `vec=1`. The lines' values beside are the
+   polished form's. Each row also prints, for each level, the complex `z_k`, the step count and the Durand-Kerner flag of
+   TURN-SPREAD-1's amendment 1, beside.
+2. **G-VEC** as written, bar `2 b_P`, read on the polished pair at the 12 kernel cells. The polish stops on the same residual,
+   so at the kernel cells G-VEC and G-CONV are one test; G-VEC's independent content is P-VEC, G-DISTINCT and G-ASSIGN below,
+   and G-FORM-PIN's pin on `H`. P-VEC (level `k + 1`'s vector at level `k`) stands and must convict.
+3. **G-DISTINCT** (new, review finding 2). At every mode of the 36 form cells, for every `j != k`,
+   `||(H(z_k) - z_k) x_j|| / ||x_j|| > 2 b_P`: no level's vector is an eigenvector at another level's root to the rounding.
+   The bar is G-VEC's. Plant **P-DISTINCT**: at box 21, T-ONE, `lambda = 1`, `sigma = 1`, level 2's polish starts from level 1's
+   record root (`plant=dup`); it fails when G-DISTINCT fails at not more than half the modes of that cell.
+4. **G-ASSIGN** (new, review finding 2). At every mode and level of the 36 form cells, the polished `x_k` has its largest
+   overlap `|<x_rec,j | x_k>|` with the record's vectors (the unpolished inverse iteration at the record's roots, in the
+   record's rate order) at `j = k`. No tolerance. It is caught by the same planted run as P-DISTINCT, which must fail it at
+   more than half the modes.
+5. **G-FORM-PIN.** The first clause (no `vec`; `sixspin.txt` and `kept_branch.txt` byte for byte) stands. The `vec` clause
+   (review finding 4): at every mode of the 12 kernel cells where all six levels report zero steps, the `vec=1` row's rate and
+   weight columns equal the record's row (TURN-ONE-1's) byte for byte, the convergence column excluded. EXACT. Printed beside,
+   gating nothing: the largest relative difference of the `vec=1` rows' rates from the record's, per cell.
+6. **G-CONV** is redefined to read what its name says: every level at the 36 form cells is a converged eigenpair, residual at or
+   under `2 b_P`. (The Durand-Kerner flag it read before is printed beside.) Plant **P-CONV**: at box 21, T-ONE,
+   `lambda = 1`, `sigma = 1`, no level is polished (`plant=nopolish`, the record's root). It fails when G-CONV passes at every
+   mode of that cell. On the record, 36 of 108 modes there fail (`gvec.txt`).
+7. **Scope: the one change to how lines enter.**
+   - G-VEC, G-CONV, G-DISTINCT and G-ASSIGN gate the lines of their own carrier. T-ONE's 18 form cells (6 of them kernel
+     cells) gate the six T-ONE lines; T-FRAME's 18 gate the six T-FRAME lines.
+   - A level that fails one of them is printed with its cell, mode and residual, and its carrier's lines fire NOT-READ. No
+     mode is crossed for failing to converge.
+   - Every other gate stays a gate of the whole read: G-COUNT, G-REPLAY, G-FORM-PIN, G-ZERO, G-HEAVY, G-TURN, G-RAY,
+     G-EMBED, G-BITS, G-PLACE, G-SECOND, and G-ONE-P and G-FORM-P at all 12 kernel cells. A red G-ONE-P or G-FORM-P at a
+     T-FRAME kernel cell stops every line.
+   - The host and driver that make the per-carrier NOT-READ are committed alone before the rerun. Plant **P-SCOPE**: the
+     lines read with P-CONV's planted cell in place of box 21's T-ONE cell; the six T-ONE lines must fire NOT-READ and the six
+     T-FRAME lines must fire as unplanted.
+8. **Known when this is written:** the T-FRAME cells fail to converge at 12 levels in 7 of 18 form cells (5 levels at the
+   kernel cells). Under item 7, the six T-FRAME lines fire NOT-READ. This amendment reads the T-ONE lines, whose form values
    are known (above).
-7. **The rerun.** From stage `form`, in the stake's order: the 36 polished form cells, new starts, new kernel answers, every
+9. **The rerun.** From stage `form`, in the stake's order: the 36 polished form cells, new starts, new kernel answers, every
    gate, the lane tables twice, the lines. Every line that fires is reported as read under this amendment.
-8. **Owed, named and not worked here:** what the form holds at the four T-FRAME modes where the record's root is not a
-   root (box 15 F1s key 161, box 27 F11 key 263, box 27 F1s keys 10 and 270).
+10. **Owed, named and not worked here:** what the form holds at the four T-FRAME modes where the record's root is not a root
+    (box 15 F1s key 161, box 27 F11 key 263, box 27 F1s keys 10 and 270), and an independent recomputation of the residual
+    from the printed `x_k` and `z_k` (review finding 5).

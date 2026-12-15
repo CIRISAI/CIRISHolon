@@ -44,7 +44,7 @@ both `sqrt 3` and `1.588` lie inside it.
 
 The error on `m_c` moves tan beta by `+- 0.002` and the top by `+- 0.005` GeV.
 
-At the join's tan beta the horizon is the measured one, `1.026e61` cells, to the loop's margin `2.4e-4`: that is the
+At the join's tan beta the horizon is the measured one, `1.026e61` cells, to the loop's margin `2.1e-4`: that is the
 located point of step 2 carried by step 1.
 
 **The three tan betas side by side** (partners at 1 TeV): the join with `sqrt 3`, `48.08`; the top, `48.93`; the third's

@@ -76,6 +76,7 @@ bits)
   { for car in O F; do
       mir "$D/S" "$HS" "$GBB" "$(bits 0)" "X${car}1" "$D/S/B$car.req" draw=16 "xvec=$D/${car}11.flev" "subv=$(host vec $car 1 1 bits)"
       mir "$D/S" "$HS" "$GBB" "$(bits 0)" "X${car}1" "$D/S/P$car.req" draw=16 "xvec=$D/${car}11.flev" "subv=$(host vecplus $car 1 1)"
+      rm -f "${D:?}/S/B$car.ref.tab" "${D:?}/S/P$car.ref.tab"
       sched "referee kernel mode L$L G-BITS $car" 1.5 36000 "$BIN/br1ref" answer kernel "$D/S/B$car.req" "$D/S/B$car.ref.tab" "$TH"
       sched "referee kernel mode L$L P-BITS $car" 1.5 36000 "$BIN/br1ref" answer kernel "$D/S/P$car.req" "$D/S/P$car.ref.tab" "$TH"; done
     host gbits "$D" "$L"; } > "$LG/gbits_L$L.txt" 2>&1

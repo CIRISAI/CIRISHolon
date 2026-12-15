@@ -1,0 +1,16 @@
+== digests (done before)
+== count (done before)
+== zero 15 (done before)
+== zero 21 (done before)
+== zero 27 (done before)
+== replay (done before)
+== pin (done before)
+== form 21
+12
+DONE form L21
+== cells 21
+4
+DONE cells L21
+== bits 21
+FAILED at gbits_L21: 'GREEN; P-BITS CONVICTED' not found
+STOPPED at bits 21

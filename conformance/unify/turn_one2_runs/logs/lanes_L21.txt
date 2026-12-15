@@ -1,12 +1,12 @@
-grace-sched: 011828-6db0a0 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XO1.req /home/emoore/
+grace-sched: 101131-51119d running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XO1.req /home/emoore/
 mr1_run: 648 of 648 records answered
-lane L21 XO1: 648 requests, elapsed 336.6 s at 3 threads
-grace-sched: 012405-c08ae2 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XOs.req /home/emoore/
+lane L21 XO1: 648 requests, elapsed 392.9 s at 3 threads
+grace-sched: 101804-537db6 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XOs.req /home/emoore/
 mr1_run: 648 of 648 records answered
-lane L21 XOs: 648 requests, elapsed 280.7 s at 3 threads
-grace-sched: 012846-9a1033 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XF1.req /home/emoore/
+lane L21 XOs: 648 requests, elapsed 408.2 s at 3 threads
+grace-sched: 102452-de17c4 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XF1.req /home/emoore/
 mr1_run: 648 of 648 records answered
-lane L21 XF1: 648 requests, elapsed 326.0 s at 3 threads
-grace-sched: 013412-a8577d running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XFs.req /home/emoore/
+lane L21 XF1: 648 requests, elapsed 564.7 s at 3 threads
+grace-sched: 103417-df86ef running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs XFs.req /home/emoore/
 mr1_run: 648 of 648 records answered
-lane L21 XFs: 648 requests, elapsed 280.9 s at 3 threads
+lane L21 XFs: 648 requests, elapsed 443.0 s at 3 threads

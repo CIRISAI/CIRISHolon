@@ -354,3 +354,10 @@ result as written on the day.
 |---|---|---|
 | `PRIOR_ART.md` | the prior art before C99 | `PRIOR_ART.md`: C99 to C109, the cube walk, the second light scale, the mixing, the supercharge, the matching, the finite boundary's scale and the weak read |
 | `GANTT3.md` | where the programme stood after the third landing | `GANTT3.md`, rewritten whole |
+
+## 2026-12-15c
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| `STEELMAN.md` | the steelman before the fourth landing's text | `STEELMAN.md`: the antiparticle, gauge-group, gauge-couplings, other-masses, neutrino, one-top-speed and early-universe cells, the tower's floors 1 and 2, "The partners" and the chain's counts in "The owed edges" |
+| `CLAUDE.md` | the stance before that landing | `CLAUDE.md`: the maximal, "Derived" and "In part" |

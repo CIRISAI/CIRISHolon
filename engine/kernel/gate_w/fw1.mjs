@@ -192,8 +192,10 @@ function gates() {
   const wp = walkW('grwp', w0, 'W9', { built: '32,64,256', labels: RUNGS });
   const a2p = walkA2('gra2p', w0, 'filled', { built: '32,64,256', labels: RUNGS });
   const rc = ratio(wc, a2), rpl = ratio(wp, a2p);
-  ok('G-RICH (its plant)', richOk(wc) && richOk(a2), 'P-RICH (built 32, 64, 256, labelled 32, 64, 128)', !richOk(wp),
-    `W9 order ${wc.order.toFixed(4)} e ${e4(wc.err)}; A2 order ${a2.order.toFixed(4)} e ${e4(a2.err)}; under the plant W9 order ${wp.order.toFixed(4)}; tol_A ${e4(rc.tolA)}, under the plant ${e4(rpl.tolA)}`);
+  // amendment 1: the plant read on the pair by the whole G-RICH rule (tol_R ceiling included)
+  const ruleOk = (cw, c2, q) => richOk(cw) && richOk(c2) && q.tolR <= 0.02;
+  ok('G-RICH (its plant)', ruleOk(wc, a2, rc), 'P-RICH (a pair built 32, 64, 256, labelled 32, 64, 128; amendment 1)', !ruleOk(wp, a2p, rpl),
+    `W9 order ${wc.order.toFixed(4)} e ${e4(wc.err)}; A2 order ${a2.order.toFixed(4)} e ${e4(a2.err)}; tol_R ${e4(rc.tolR)}; under the plant W9 order ${wp.order.toFixed(4)} e ${e4(wp.err)}, A2 order ${a2p.order.toFixed(4)} e ${e4(a2p.err)}, tol_R ${e4(rpl.tolR)}; tol_A ${e4(rc.tolA)}, under the plant ${e4(rpl.tolA)}`);
   // G-K
   const nxt = (h) => { const b = BigInt('0x' + h) + 1n; return b.toString(16).padStart(16, '0'); };
   ok('G-K (every cell walked here)', allGk, "P-K (A's next f64)", nxt(wc.ahex) !== wc.refA, `${cellCount} cells, kernel = referee in every bit on each`);

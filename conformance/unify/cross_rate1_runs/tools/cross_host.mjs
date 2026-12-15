@@ -103,18 +103,45 @@ if (cmd === 'formlaws') {
   const CLS = ['p1e', 'p1o', 'p2e', 'p2o', 'mid', 'edge'];
   const nameOf = (w, m) => { const o = w.map((x, q) => [x, q]).sort((a, b) => b[0] - a[0]); return o[0][0] - o[1][0] > m ? CLS[o[0][1]] : null; };
   const box = {};
+  // amendment 1 (CROSS_RATE1_AMEND1.md): the form's side of "one rate", from form_one.mjs; the two-level cells it decides; G-START
+  const fitSe = (F, a, b) => { const n = b - a + 1; let st = 0, sy = 0; for (let t = a; t <= b; t++) { st += t; sy += Math.log(F[t - 1]); } const mt = st / n, my = sy / n; let stt = 0, sty = 0; for (let t = a; t <= b; t++) { const y = Math.log(F[t - 1]); stt += (t - mt) ** 2; sty += (t - mt) * (y - my); } const sl = sty / stt; let ssr = 0; for (let t = a; t <= b; t++) { const r = Math.log(F[t - 1]) - my - sl * (t - mt); ssr += r * r; } return [-sl, Math.sqrt(ssr / (n - 2) / stt)]; };
+  const A1 = cmd === 'gcells' || existsSync(`${ROOT}/form1/one_L15.txt`);
+  const formOne = {}; if (A1) for (const L of BOXES) for (const l of lines(`${ROOT}/form1/one_L${L}.txt`)) { const [a, b] = l.split(' | '); const w = a.split(' '); formOne[`${L}|${w[0]}|${w[1]}|${w[2]}`] = { v: w.slice(3).map(fx), lv: b.split(' ').map(fx) }; }
+  const byTag = {}, twoLevel = {}, a1log = [], startLog = [], pOneCells = []; let startOk = true, startPlantRed = true;
   for (const L of BOXES) {
     const D = `${ROOT}/L${L}`, zRate = 4 * L * U, gam = Object.fromEntries(lines(`${D}/gamma.txt`).map((l) => { const w = l.split(' '); return [w[0], fx(w[1])]; }));
     const theta = Object.fromEntries(lines(`${D}/angles.txt`).map((l) => { const w = l.split(' '); return [w[0], { med: Number(w[1]), max: Number(w[2]) }]; }));
     const cell = {};
     for (const [nm, sfx] of STR) for (const j of [0, 1, 2]) {
-      const tb = table(`${D}/${tag(j, sfx)}.tab`); const rows = existsSync(`${D}/${tag(j, sfx)}.rows`) ? new Map(lines(`${D}/${tag(j, sfx)}.rows`).map((l) => { const w = l.split(' '); return [w[0], w.slice(1).map(fx)]; })) : new Map();
+      const tg = tag(j, sfx), tb = table(`${D}/${tg}.tab`); const rows = existsSync(`${D}/${tg}.rows`) ? new Map(lines(`${D}/${tg}.rows`).map((l) => { const w = l.split(' '); return [w[0], w.slice(1).map(fx)]; })) : new Map();
       const g = {}, one = {};
       for (const [key, r] of tb) { const ser = [...r]; if (plant === 'same' && L === 27) [ser[4], ser[5]] = [ser[5], ser[4]]; if (plant === 'one') ser[1] = ser[0]; g[key] = ser.map((F) => G(F)); one[key] = ser.map((F) => oneRate(F, zRate)); }
-      cell[`${sfx}|${j}`] = { g, one, rows, keys: [...tb.keys()], nm };
+      if (A1) {
+        const keys = [...tb.keys()], tgP = tag(j < 2 ? j + 1 : 1, sfx);
+        for (const i of [1, 2, 4]) {
+          const fo = (k) => formOne[`${L}|${tg}|${k}|${i}`];
+          const fOne = keys.filter((k) => fo(k) && fo(k).v[4] > zRate && Math.abs(fo(k).v[0] - fo(k).v[2]) <= 0.125 * Math.max(Math.abs(fo(k).v[0]), Math.abs(fo(k).v[2]))).length;
+          const wOne = keys.filter((k) => one[k][i]).length; const two = 2 * fOne <= keys.length; twoLevel[`${L}|${tg}|${i}`] = two;
+          // G-START: the form's total decay at beat 512 against the walk's (P-START swaps the form's o_1 and o_2)
+          const iS = plant === 'start' && i !== 4 ? 3 - i : i; const sOk = keys.filter((k) => { const f = formOne[`${L}|${tg}|${k}|${iS}`]; const wD = -Math.log(tb.get(k)[i][T - 1]); return f && Math.abs(Math.log(f.v[5] / wD)) <= LN; }).length; const sGreen = 2 * sOk > keys.length; startOk &&= sGreen; if (i !== 4) startPlantRed &&= !sGreen;
+          startLog.push(`G-START box ${L} ${tg} ${['', 'o_1', 'o_2', '', 'e_2'][i]}: ${sOk} of ${keys.length}${sGreen ? '' : ' RED'}`);
+          let amended = 0, pFail = 0;
+          if (two) for (const k of keys) {
+            const ser = plant === 'one' && i === 1 ? tb.get(k)[0] : tb.get(k)[i]; const f = plant === 'two' ? formOne[`${L}|${tgP}|${k}|${i}`] : fo(k); if (!f) continue;
+            const [hA, sA] = fitSe(ser, 64, HALF), [hB, sB] = fitSe(ser, HALF, T); const [fA, fsA, fB, fsB] = plant === 'onelevel' ? f.lv : f.v.slice(0, 4);
+            const ok = g[k][i] > zRate && Math.abs(hA - fA) <= sA + fsA && Math.abs(hB - fB) <= sB + fsB; if (!ok) pFail++; if (ok && !one[k][i]) { one[k][i] = true; amended++; }
+          }
+          if (two && plant === 'one' && i === 1) pOneCells.push({ L, tg, fail: pFail, n: keys.length });
+          a1log.push(`box ${L} ${tg} ${['', 'o_1', 'o_2', '', 'e_2'][i]}: form one rate at ${fOne}, walk at ${wOne} of ${keys.length}${two ? `; TWO-LEVEL: the amended test adds ${amended}, one rate now at ${keys.filter((k) => one[k][i]).length}` : ''}`);
+        }
+      }
+      cell[`${sfx}|${j}`] = { g, one, rows, keys: [...tb.keys()], nm }; byTag[`${L}|${tg}`] = cell[`${sfx}|${j}`];
     }
     box[L] = { gam, theta, cell, NM: NMODES[L], keys: cell['12|0'].keys };
   }
+  if (A1 && cmd === 'gcells') { for (const s of a1log) if (s.includes('TWO-LEVEL') || s.startsWith('box 21 C18') || s.startsWith('box 15 C18')) say(`amendment 1: ${s}`); say(`amendment 1: two-level cells ${Object.entries(twoLevel).filter(([, v]) => v).map(([k]) => k).join(', ') || 'none'}`); for (const s of startLog) if (s.endsWith('RED')) say(s); }
+  if (A1 && cmd === 'gcells' && plant === 'start') { say(`P-START: G-START red at every cell and odd start: ${startPlantRed ? 'CONVICTED' : 'NOT CONVICTED'}`); }
+  if (A1 && cmd === 'gcells' && !plant) say(`G-START ${startOk ? 'GREEN' : 'RED'} (${startLog.filter((s) => !s.endsWith('RED')).length} of ${startLog.length} cell-starts)`);
   const wOf = (c, k, q) => c.rows.get(k).slice(6 + 6 * q, 12 + 6 * q);
   const nearest = (c, k, i) => { const lr = c.rows.get(k).slice(0, 5); const x = c.g[k][i]; let b = 0; for (let q = 1; q < 5; q++) if (Math.abs(Math.log(lr[q] / x)) < Math.abs(Math.log(lr[b] / x))) b = q; return b; };
   const marg = (L, j) => box[L].theta[String(j)].med ** 2;
@@ -133,11 +160,16 @@ if (cmd === 'formlaws') {
     let gform = true, gmin = Infinity, gmax = -Infinity;
     for (const L of BOXES) for (const [, sfx] of STR) for (const j of [0, 1, 2]) { const c = box[L].cell[`${sfx}|${j}`]; const meds = [1, 2, 4].map((i) => median(c.keys.filter((k) => c.one[k][i] && c.rows.has(k)).map((k) => { const lr = c.rows.get(k).slice(0, 5); const x = c.g[k][i]; return lr.reduce((b, r) => (Math.abs(Math.log(r / x)) < Math.abs(Math.log(b / x)) ? r : b), lr[0]) / x; }))); meds.forEach((m) => { gmin = Math.min(gmin, m); gmax = Math.max(gmax, m); }); const ok = meds.every((m) => m >= 0.875 && m <= 1.125); gform &&= ok; if (!ok) say(`G-FORM box ${L}, ${tag(j, sfx)}: medians ${meds.map((m) => f(m, 5)).join(', ')} RED`); }
     say(`G-FORM medians ${f(gmin, 5)} to ${f(gmax, 5)} over 45 cells`);
-    if (plant === 'one') { say(`P-ONE: ${goneOk ? 'G-ONE passes: NOT CONVICTED' : 'G-ONE fails: CONVICTED'}`); done(!goneOk); }
+    if (plant === 'one') { const pc = pOneCells.map((c) => `box ${c.L} ${c.tg}: planted o_1 fails the amended test at ${c.fail} of ${c.n}`); const cellOk = pOneCells.every((c) => 2 * c.fail > c.n);
+      for (const s of pc) say(`P-ONE (amendment 1, per cell) ${s}`); if (!pOneCells.length) say('P-ONE (amendment 1, per cell): no cell is two-level for o_1; this sector is empty');
+      const conv = !goneOk && cellOk; say(`P-ONE: ${goneOk ? 'G-ONE passes' : 'G-ONE fails'}; per cell ${cellOk ? 'every two-level cell fails' : 'a two-level cell passes'}: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(conv); }
+    if (plant === 'two' || plant === 'onelevel') { const tl = Object.entries(twoLevel).filter(([, v]) => v).map(([k]) => k); const red = tl.map((k) => { const [L, tg, i] = k.split('|'); const c = byTag[`${L}|${tg}`]; const n = c.keys.filter((k2) => c.one[k2][Number(i)]).length; return [k, n, 2 * n <= box[Number(L)].NM]; });
+      for (const [k, n, r] of red) say(`P-${plant === 'two' ? 'TWO' : 'ONELEVEL'} ${k}: one rate at ${n} of the cell's modes${r ? ' (red)' : ' (green)'}`); const conv = tl.length > 0 && red.every((x) => x[2]); say(`P-${plant === 'two' ? 'TWO' : 'ONELEVEL'}: the amended G-ONE red at ${red.filter((x) => x[2]).length} of ${tl.length} two-level cell-starts: ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(conv); }
+    if (plant === 'start') done(startPlantRed);
     if (plant === 'same') { say(`P-SAME: G-SAME for e_2 ${same[4] ? 'passes: NOT CONVICTED' : 'fails: CONVICTED'}`); done(!same[4]); }
     if (plant === 'label') { say(`P-LABEL: G-SAME for o_1 ${same[1] ? 'passes' : 'fails'}, o_2 ${same[2] ? 'passes' : 'fails'}: ${!same[1] && !same[2] ? 'CONVICTED' : 'NOT CONVICTED'}`); done(!same[1] && !same[2]); }
     writeFileSync(`${ROOT}/same.txt`, [1, 2, 4].map((i) => `${i} ${same[i] ? 1 : 0}`).join('\n') + '\n');
-    say(`G-ONE ${goneOk ? 'GREEN' : 'RED'}; G-SAME o_1 ${same[1] ? 'GREEN' : 'RED'}, o_2 ${same[2] ? 'GREEN' : 'RED'}, e_2 ${same[4] ? 'GREEN' : 'RED'}; G-FORM ${gform ? 'GREEN' : 'RED'}`); done(goneOk && gform);
+    say(`G-ONE ${goneOk ? 'GREEN' : 'RED'}; G-SAME o_1 ${same[1] ? 'GREEN' : 'RED'}, o_2 ${same[2] ? 'GREEN' : 'RED'}, e_2 ${same[4] ? 'GREEN' : 'RED'}; G-FORM ${gform ? 'GREEN' : 'RED'}`); done(goneOk && gform && (!A1 || startOk));
   }
   // the lines
   const same = Object.fromEntries(lines(`${ROOT}/same.txt`).map((l) => l.split(' ').map(Number)));

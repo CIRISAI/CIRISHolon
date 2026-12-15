@@ -60,7 +60,7 @@ X_B = Gamma_3(y_J) / Gamma_0(y_H) = F_y F_susy F_U at y_J,   m = F_half Gamma_3(
 
 ## 2. The rulings, each named
 
-- **R-MIRROR** (the mirror's two fermion lines `L` and `H~_d`, both at `G_l`). `E~` is a scalar; a soft scalar in the
+- **R-MIRROR** (the mirror's `2` fermion lines `L` and `H~_d`, both at `G_l`). `E~` is a scalar; a soft scalar in the
   t-channel does not give the fermion-exchange term, so the mirror's two exchanges are `fe(G_l')` each. The S term has
   the SM channel and two mirrors (`L E~ <-> Q D~` and `L E~ <-> Q~ D`): multiplicity `3`. The mirror's vertex term is
   the SM's `V` and its collinear term the SM's `1.7e-3 G_l`, each at the SM's couplings.

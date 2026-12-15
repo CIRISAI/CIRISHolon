@@ -1,0 +1,26 @@
+grace-sched: 200535-5f4417 queued: holon:c131 cross-rate1 form zero L15 78, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 200535-5f4417 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-xrate/L15 78 0.875 15 54 /home/emo
+sixspin_box zero: Z78, L 15, 72 modes
+grace-sched: 200535-5f4417 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 200535-471167 queued: holon:c131 cross-rate1 form zero L15 34, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 200535-471167 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-xrate/L15 34 0.75 15 54 /home/emoo
+sixspin_box zero: Z34, L 15, 72 modes
+grace-sched: 200535-471167 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 200536-9af96a queued: holon:c131 cross-rate1 form zero L15 12, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 200536-9af96a running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-xrate/L15 12 0.5 15 54 /home/emoor
+sixspin_box zero: Z12, L 15, 72 modes
+grace-sched: 200536-9af96a done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 200537-b31149 queued: holon:c131 cross-rate1 form zero L15 14, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 200537-b31149 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-xrate/L15 14 0.25 15 54 /home/emoo
+sixspin_box zero: Z14, L 15, 72 modes
+grace-sched: 200537-b31149 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+grace-sched: 200538-2c6936 queued: holon:c131 cross-rate1 form zero L15 18, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 200538-2c6936 running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-xrate-run/conformance/unify/cross_rate1_runs/../six_spin/sixspin_box.mjs zero /home/emoore/CIRISHolon/.claude/data-xrate/L15 18 0.125 15 54 /home/emo
+sixspin_box zero: Z18, L 15, 72 modes
+grace-sched: 200538-2c6936 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)
+G-HEAVY box 15, strength 7/8: within 1.332e-14 at 72 of 72 (largest 7.772e-16); spread 1.721e-15; closed form 2.616196646e-1 against 2.616196646e-1; P-HEAVY passes at 0
+G-HEAVY box 15, strength 3/4: within 1.332e-14 at 72 of 72 (largest 7.772e-16); spread 1.610e-15; closed form 1.984509387e-1 against 1.984509387e-1; P-HEAVY passes at 0
+G-HEAVY box 15, strength 1/2: within 1.332e-14 at 72 of 72 (largest 7.772e-16); spread 1.735e-15; closed form 1.132349527e-1 against 1.132349527e-1; P-HEAVY passes at 0
+G-HEAVY box 15, strength 1/4: within 1.332e-14 at 72 of 72 (largest 9.992e-16); spread 1.749e-15; closed form 5.080766228e-2 against 5.080766228e-2; P-HEAVY passes at 0
+G-HEAVY box 15, strength 1/8: within 1.332e-14 at 72 of 72 (largest 8.882e-16); spread 1.592e-15; closed form 2.429345322e-2 against 2.429345322e-2; P-HEAVY passes at 0
+G-HEAVY box 15 GREEN; P-HEAVY CONVICTED

@@ -1,0 +1,28 @@
+JOIN-RATE-1 line C, read (kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; stake c41d2a36, amendment 1)
+line H: H-HALF, F_half = 0.5
+the primary row (the Standard Model's diagrams at the unified coupling held flat): 1/alpha_U = 25.179 at M_U = 14938000000000000 GeV (RUNNING1, tan beta 50), g_U^2 = 0.49908140173792342, g1^2 = (3/5) g_U^2 = 0.29944884104275404, h_t = y_H = 0.5773502691896258
+  G_l = 0.89834652312826213, G_R = 0.59889768208550809 (Eq. (60) is fitted for G in [0.01, 0.6]); Fig. 7's ratio (g1^2 + 3 g2^2) / (Table 1 at 1e9) = 1.5568953532611782 (axis ticked 0.5 to 4.0)
+  gamma^fl / T (Eq. 97) = 0.0074114545835247733; with (58): 0.0084707208943341269
+  F_coup = 1.5344626466924995
+  band: d58 = 0.14292286336936344, dNLO = 0.59889768208550809, d12 = 0.030908691514744558, dmu = 0.010861713944350981 (secondary at T*_1: 0.0075223482235071788, 0.0076007202421978061, 0.0076832770912395962 at pi, 2 pi, 4 pi T*_1); e_C = 0.61658633014530462
+  X_1 = 1.34026 / (F_half F_coup) = 1.7468786260635289; e = 1.0771015512852535; lo = 0.66977707477827542; hi = 2.8239801773487825
+BRANCH: C-NONE, by the paper's leading-order formula carried to the join's couplings
+printed beside, deciding no branch:
+  T*_a (GeV): a = 1 1.35135314e+16, 0.9559 1.35145458e+16, 1.08333 1.35148618e+16, 1.23667 1.35136561e+16, 1.26919 1.35135023e+16
+  X_a at a1.08333 (m = 1.21224): primary 1.5800189110017850 +- 0.974218; secondary 1.5406725196287481
+  X_a at a1.23667 (m = 1.03155): primary 1.3445097568500390 +- 0.829006; secondary 1.3110299128321161
+  X_a at a1.26919 (m = 1): primary 1.3033878695652552 +- 0.803651; secondary 1.2709322287396736
+  X_a at a0.9559 (m = 1.41992): primary 1.8507065037530974 +- 1.14112; secondary 1.8046199636400155
+  the secondary row (MSSM one-loop above M_U) at T*_1: F_coup 1.5736480832707673, d58 0.144770, dNLO 0.612242, d12 0.0308106, e_C 0.629973, X_1 1.7033795729148298, e 1.07308, lo 0.630297, hi 2.77646: would fire C-NONE
+  row 1/alpha_U = 26.025 at 10437000000000000 (partners at 3 TeV): F_coup 1.4957949964849091, e_C 0.597585 (d58 0.1425, dNLO 0.5794, d12 0.03068, dmu 0.01071), X_1 1.7920370146304627, lo 0.721142, hi 2.86293: would fire C-NONE
+  row 1/alpha_U = 23.297 at 33100000000000000 (partners at M_Z, the pilot's): F_coup 1.6293917999340002, e_C 0.663909 (d58 0.1438, dNLO 0.6473, d12 0.03146, dmu 0.01122), X_1 1.6451046335869473, lo 0.552905, hi 2.73730: would fire C-NONE
+  row h_t = 0.61 at 1/alpha_U = 25.179 (the engine's top at M_U at 3 TeV): F_coup 1.5450572636697253, e_C 0.616348 (d58 0.1419, dNLO 0.5989, d12 0.03070, dmu 0.01078), X_1 1.7349000991933421, lo 0.665598, hi 2.80420: would fire C-NONE
+  T* a1: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075223482235071788, 0.0076007202421978061, 0.0076832770912395962; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047908662583806541
+  T* a0.9559: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075223564954016052, 0.0076007289492316327, 0.0076832862701584296; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047908662946278009
+  T* a1.08333: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075223590721562057, 0.0076007316615355654, 0.0076832891294582682; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047908663059210042
+  T* a1.23667: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075223492404739821, 0.0076007213126616426, 0.0076832782197180302; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047908662628364483
+  T* a1.26919: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075223479862177190, 0.0076007199924258643, 0.0076832768279310720; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047908662573410039
+  T* J0: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075529584943560693, 0.0076329501795204526, 0.0077172644549210207; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047910648210034226
+  T* J1: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075415442180138273, 0.0076209297357836816, 0.0077045860560459737; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047909758931436192
+  T* J2: the secondary row's gamma/T at pi, 2 pi, 4 pi T*: 0.0075252641485783166, 0.0076037896433101652, 0.0076865129376303722; the Standard Model's content carried to T* (the paper's running at 2 pi T*): 0.0047908796294182186
+  F_cont asked for: F_y F_susy F_U = X_1 = 1.7468786260635289 +- 1.0771015512852535

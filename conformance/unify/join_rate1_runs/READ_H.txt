@@ -1,0 +1,9 @@
+JOIN-RATE-1 line H, read (kernel.wasm 488faa8aaea2e4f77d7a1d5f323349764bf65ac4e775610dcfe15e13c33ebf35; stake c41d2a36, amendment 1)
+F_half = ((c / 2)(y^2 + h_o^2)) / (c y^2) at c = 0.00483, y = y_H = 0.5773502691896258, h_o = 0: 0.50000000000000011 (bits 3fe0000000000001)
+tol_H = 2^-50 = 8.881784e-16; |F_half - 1| = 5.000000e-1, |F_half - 1/2| = 1.110223e-16
+BRANCH: H-HALF
+printed beside, deciding nothing:
+  G-INT's fitted rate 0.49999999998437650 against the closed form (gamma/2)(h_tau^2 + h_o^2) = 0.50000000000000000 at gamma h_tau^2 = 1
+  the engine's off-diagonal per unit kappa: n_rel = 270; worst relative error over n <= n_rel / its bound 0.000169074
+  the secondary (amendment 1: m_mu = 105.6583755 MeV, m_tau = 1776.93 MeV): h_o / h_tau = 0.059461191774577503; (h_tau^2 + h_o^2) / h_tau^2 = 1.0035356333272532; F_half there 0.50176781666362658; the held feedback's coefficient 2 m_mu / m_tau = 0.11892238354915501
+  the two literatures' off-diagonal coefficients in units of c: lepto.py's Im Lambda_tau ~ 8e-3: 1.6563146997929608; Eq. (21) at h_o = 0: 0.50000000000000000

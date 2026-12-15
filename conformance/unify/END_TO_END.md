@@ -1,6 +1,7 @@
 # END-TO-END: the hypothesis ledger of the chain
 
-Written 2026-12-14 on `lean/end-to-end` with `lean/CIRISHolon/EndToEnd.lean`: 61 theorems,
+Written 2026-12-14 on `lean/end-to-end` with `lean/CIRISHolon/EndToEnd.lean`, recounted against the file on main
+(63 theorems, links 9b and 9c included),
 zero errors, no `sorry`, no `axiom`; `end_to_end_forced` and `end_to_end` depend on `propext`, `Classical.choice` and
 `Quot.sound` only. A copy with `frame_third_of_beat` set to `1/4` fails the checker, exit 1, and so does a copy with `massive_iff_turns` turned to `K_b = 0 ↔ Phi k ≠ 0`.
 
@@ -14,10 +15,10 @@ misfits: M-BARE-CHARGE, M-LOOP-BLIND (each by word only: "discharged" is a proof
 
 ## The count
 
-The theorems the chain uses carry **33** named hypotheses. **13** are discharged by the chain, each from an earlier
+The theorems the chain uses carry **36** named hypotheses. **13** are discharged by the chain, each from an earlier
 link. **7** are carried: **3** by `Ruled` (`act_fills` and `light_whole`, holonomics, ruled 2026-12-13;
 `holder_span`, H0's holder of four cells, the write rule, ruled 2026-12-14), **1** by `Owed` (campaign 44), **3** by
-`Measured` (`ln K1`). **6**
+`Measured` (`ln K1`). **9**
 are premises of theorems the chain states for every value, so they ask nothing. **7** stay with theorems the chain
 does not use, each with its campaign.
 
@@ -106,9 +107,16 @@ ladder is flat (`end_to_end_ruled`).
 | 31 | `CompoundKeep`, `Kb_zero_iff` and its siblings | `hl0 : 0 < λ`, `hl1 : λ ≤ 1` | the strength lies in `(0, 1]` | stated for every such strength in `link_carrier_mass` |
 | 32 | `RipplesWrite`, `held_iff` | `hdiam : d = 2 * 2` | the first frame's holder is four cells across (H0) | carried as `Ruled.holder_span` (the write rule, ruled 2026-12-14) in `end_to_end_ruled` through `tilt_write_frame` |
 | 33 | `RipplesWrite`, `size_at_nine_window` | `hy1`, `hy2` | the pivot's count of scales | the size is campaign 117's; not used by the chain |
+| 34 | `WriteWhere`, `still_read_writes_nothing` | `hn`, `h0` | the read's axis is unit; the state lies along it at every site | stated for every unit axis and every such state in `link_write_where` (link 9b) |
+| 35 | `WriteWhere`, `record_at_the_change` | `hn`, `hn'`, `he0`, `he1`, `hc` | unit axes; width in `[0, 1)`; `(n . n')^2 < 1` | stated for every such change in `link_write_where` (link 9b) |
+| 36 | `PlaceMove`, `place_move_is_c_zero` | `hS`, `hy1`, `hy2`, `hm` | the holder's capacity is positive; `64.02 ≤ y ≤ 64.05`; at least one read | stated for every such holder, window and count in `link_place_move` (link 9c); inside `PlaceMove`, `RipplesJoin.join_size`'s `hM`, `hu`, `hq` are met by their definitions |
 
-Discharged (13): rows 1 to 10, 26, 29, 30. Carried (7): rows 11 to 16, 32. Stated for every value (6): rows 17 to 21,
-31. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
+Discharged (13): rows 1 to 10, 26, 29, 30. Carried (7): rows 11 to 16, 32. Stated for every value (9): rows 17 to 21,
+31, 34 to 36. With theorems the chain does not use (7): rows 22 to 25, 27, 28, 33.
+
+Recounted 2026-12-14 against `EndToEnd.lean` on main (63 theorems): links 9b and 9c add rows 34 to 36, each stated for
+every value; the count goes from 33 to 36 hypotheses and from 6 to 9 stated for every value; 13 discharged, 7 carried
+and 7 unused are unchanged, and the walk's own turns still discharge the most, 5.
 
 ## The three end theorems
 

@@ -2,7 +2,7 @@
 //! each with its plant(s). F3 carrier, `lambda = 1`.
 //! usage: cargo run --release -p holon-kernel-ref --example ps_gates
 use holon_kernel_ref::ps::*;
-use holon_unify::lorentz::C;
+use holon_unify::lorentz::{gauss_legendre, C};
 
 fn draw(seed: &mut u64) -> f64 { *seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17; (*seed >> 11) as f64 / 9007199254740992.0 }
 fn dirn(seed: &mut u64) -> [f64; 3] {
@@ -64,6 +64,26 @@ fn origin(plants: u32, r: f64) -> (f64, f64, f64) {
     (wa, wv, mean.iter().fold(0.0f64, |a, &x| a.max(x.abs())) / 0.25)
 }
 
+/// G-IR (ii) by an exact spherical rule (amendment 2): Gauss-Legendre in cos(theta) with `n` nodes, the trapezoid in phi
+/// with `2n` points; the largest |mean of v_j r^3| over j, in units of 1/4.
+fn exact_mean(plants: u32, r: f64, n: usize) -> f64 {
+    let ps = Ps::new(1.0, 3, plants);
+    let (x, w) = gauss_legendre(n);
+    let m = 2 * n;
+    let mut mean = [0.0f64; 3];
+    for i in 0..n {
+        let ct = x[i];
+        let st = (1.0 - ct * ct).sqrt();
+        for k in 0..m {
+            let ph = 2.0 * std::f64::consts::PI * (k as f64 + 0.5) / m as f64;
+            let l = [r * st * ph.cos(), r * st * ph.sin(), r * ct];
+            let pt = ps.point(l);
+            for j in 0..3 { mean[j] += w[i] * (1.0 / m as f64) * 0.5 * pt.v[j] * r * r * r; }
+        }
+    }
+    mean.iter().fold(0.0f64, |a, &v| a.max(v.abs())) / 0.25
+}
+
 fn main() {
     println!("PARTNER-SPEED-1 line E gates on the referee (F3, lambda = 1)");
     let t = g_t2(0);
@@ -78,10 +98,15 @@ fn main() {
     }
     let (wa, wv, mn) = origin(0, 1e-3);
     println!("G-LOCAL (r = 1e-3): A {wa:.3e}, v {wv:.3e} against 3e-4: {}", if wa <= 3e-4 && wv <= 3e-4 { "GREEN" } else { "RED" });
-    println!("G-IR (r = 1e-3): (i) A {wa:.3e} against 1e-3: {}; (ii) mean {mn:.3e} against 1e-3: {}", if wa <= 1e-3 { "GREEN" } else { "RED" }, if mn <= 1e-3 { "GREEN" } else { "RED" });
+    let _ = mn;
+    let e8 = exact_mean(0, 1e-3, 8);
+    let e12 = exact_mean(0, 1e-3, 12);
+    println!("G-IR (r = 1e-3): (i) A {wa:.3e} against 1e-3: {}; (ii) exact mean (degree 15) {e8:.3e}, degree 23 {e12:.3e}, rule error {:.3e} against 1e-4: {}; against the bar 1e-3: {}",
+        if wa <= 1e-3 { "GREEN" } else { "RED" }, (e8 - e12).abs(), if (e8 - e12).abs() <= 1e-4 { "ok" } else { "NOT RESOLVED" }, if e8 <= 1e-3 && (e8 - e12).abs() <= 1e-4 { "GREEN" } else { "RED" });
     for (name, pl) in [("P-LOCAL (gauge routing)", P_LOCAL), ("P-LOCAL9 (selectron in beats)", P_LOCAL9), ("P-IR(i) (selectron sign)", P_SEL), ("P-IR(ii) (eps dropped)", P_EPS)] {
-        let (wa, wv, mn) = origin(pl, 1e-3);
-        println!("  {name}: A {wa:.3e}, v {wv:.3e}, mean {mn:.3e}");
+        let (wa, wv, _) = origin(pl, 1e-3);
+        let em = exact_mean(pl, 1e-3, 8);
+        println!("  {name}: A {wa:.3e}, v {wv:.3e}, exact mean {em:.3e}");
     }
     println!("DONE");
 }

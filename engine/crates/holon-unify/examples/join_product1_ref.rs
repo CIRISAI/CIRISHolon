@@ -82,7 +82,7 @@ fn gates(plant: &str) -> Gates {
     let c16 = casimir(t16, 1, 45, 16);
     let c5 = casimir(1, 2, 24, 5);
     let c10 = casimir(3, 2, 24, 10);
-    let sml = reduce(3 * 20 + 3 * 5, 100);
+    let sml = reduce(3 * 25 + 3 * 5, 100);
     let (dl, de) = dg(false, t16);
     let (dl5, de5) = dg(true, t16);
     put("G-CAS", c16 == (45, 8) && c5 == (12, 5) && c10 == (18, 5) && sml == (9, 10) && dl == (189, 20) && de == (201, 20) && dl5 == (3, 1) && de5 == (6, 1),

@@ -73,7 +73,7 @@ pub fn rsub(a: (i64, i64), b: (i64, i64)) -> (i64, i64) {
 }
 /// `dG = 2 (C2(rep) - C2_SM)` for `L` and `E`: SO(10) `(189/20, 201/20)`, SU(5) `(3, 6)`; `t16` is `T(16)` (2; plant P-CAS 1).
 pub fn dg(su5: bool, t16: i64) -> ((i64, i64), (i64, i64)) {
-    let sm_l = reduce(3 * 20 + 3 * 5, 100); // 3/4 + (3/5)(1/4) = 9/10
+    let sm_l = reduce(3 * 25 + 3 * 5, 100); // 3/4 + (3/5)(1/4) = 75/100 + 15/100 = 9/10
     let sm_e = (3, 5);
     let (cl, ce) = if su5 { (casimir(1, 2, 24, 5), casimir(3, 2, 24, 10)) } else { (casimir(t16, 1, 45, 16), casimir(t16, 1, 45, 16)) };
     let l = rsub(cl, sm_l);

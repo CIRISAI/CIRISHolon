@@ -1,0 +1,8 @@
+P-MIRROR on G-SM-PIN: convicts -- G-SM-PIN: decomposed Gamma_0 at the paper's running: 1.03866e-2 at 1e7 against 5.19e-3, 9.66450e-3 at 1e13 against 4.83e-3, each +- 0.005e-3: RED
+P-YB on G-COUP: convicts -- G-COUP: Gamma_0 / 4.83e-3 = 1.625560 against 1.53446 (six figures); decomposed against gamma97 relative 0.00e0 against 1.42e-14: RED
+P-W1 on G-REDUCE: convicts -- G-REDUCE: Gamma_y(y = 0) - Gamma_0 = 0e0; Gamma_3(w = 0) - Gamma_2 = 5.095697653076204e-2, EXACT: RED
+P-CAS on G-CAS: convicts -- G-CAS: C2(16) = 45/16, C2(5bar) = 12/5, C2(10) = 18/5, C2_SM(L) = 3/4, dG = 33/8, 177/40 (SO(10)), 33/10, 6/1 (SU(5)), EXACT: RED
+P-FERMI on G-W: convicts -- G-W: w_m(0) = 0.999999999999955, w_n(0) = 0.999999999999950; massless 2.467401100272 against pi^2/4 = 2.467401100272, 1.803085354739 against 2 zeta(3) = 2.404113806319; w_m at M_U/T* with 2^15 and 2^16: 0.461408602699495, 0.461408602699484: RED
+P-MONO on G-MONO: convicts -- G-MONO: y_u(40) = 0.371770, y_u(57) = -0.935164, 35 points: RED
+P-CLOSE on G-END: convicts -- G-END: X_c = 1.533175: y_J = 0.346494867132 against y_H, tan beta no bracket on [40, 57] for y = 0.34649486713220773 against 49.2588, top  against 173.266: RED
+PLANTS 7 of 7 convict

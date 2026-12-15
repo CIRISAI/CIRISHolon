@@ -54,26 +54,13 @@ Before:
 After:
 > the sign and size on the three-flavour walk
 
-## 2. M4: the ledger's count, 6 measured and 3 owed
+## 2. M4: the ledger's count
 
-This follows the Lean change on `lean/end-to-end-3` (`Measured.rhoLambdaQuarter`, `Owed.m1_link`). If the chain lands with it,
-the counts below are taken from `END_TO_END.md` as merged; the words are the research lead's.
-
-**`STEELMAN.md`, "The owed edges", the chain's ledger (line 736).**
-
-Before:
-> 7 measured and 2 owed (the weak read of the neutrino rows, 118; the place's last write whole, 44 and 117)
-
-After:
-> 6 measured and 3 owed (the weak read of the neutrino rows and the link `m1 = rho_Lambda^(1/4)`, 118; the place's last write whole, 44 and 117)
-
-**`GANTT3.md`, "In one paragraph".**
-
-Before:
-> 7 measured, 2 owed
-
-After:
-> 6 measured, 3 owed
+Applied with the chain's counts as `END_TO_END.md` states them after the hardening (`lean/end-to-end-3`, `63be0598`): 99
+hypotheses, 35 discharged, 20 carried (10 ruled, 7 measured, 3 owed: the weak read and the link `m1 = rho_Lambda^(1/4)`, 118;
+the place's last write whole, 44 and 117), 39 for every value, 1 run, 4 unused. The measured count stays 7: `rhoQ` replaces
+`m1` among the measured. `STEELMAN.md` ("The owed edges") and `GANTT3.md` carry these numbers; the words of the neutrino row
+(M11) and of the sum (M12) are below.
 
 ## 3. M11: the neutrino values' owed clause
 

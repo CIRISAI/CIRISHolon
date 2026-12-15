@@ -7,12 +7,14 @@ remaining row of the fair table owes, and what is running. It is rewritten, not 
 
 ## In one paragraph
 
-The chain from the walk to the end theorems is one Lean file, `lean/CIRISHolon/EndToEnd.lean`: 112 theorems, zero
-errors. The theorems it uses carry 92 named hypotheses: 34 discharged by the chain, 18 carried (9 by ruled principles,
-7 measured, 2 owed), 35 premises of theorems stated for every value, 1 decided over data a host wrote, and 4 with
-theorems the chain does not use (`conformance/unify/END_TO_END.md`). The two owed are the weak read of the neutrino rule's
-rows off the corners (118) and the place's last write whole, the read's strength held at the one-price strength from the
-last move on (44, 117). New in the chain: the wall's symmetry (`wall_symmetry`: a breaking that gives the partners their
+The chain from the walk to the end theorems is one Lean file, `lean/CIRISHolon/EndToEnd.lean`: 124 theorems, zero
+errors. The theorems it uses carry 99 named hypotheses: 35 discharged by the chain, 20 carried (10 by ruled principles,
+7 measured, 3 owed), 39 premises of theorems stated for every value, 1 decided over data a host wrote, and 4 with
+theorems the chain does not use; the engine's numbers enter through `EngineRead`, twelve fields, each with its record
+(`conformance/unify/END_TO_END.md`). The three owed are the weak read of the neutrino rule's rows off the corners and the
+link `m1 = rho_Lambda^(1/4)` (118), and the place's last write whole, the read's strength held at the one-price strength
+from the last move on (44, 117). Every row of the fair table has a theorem in Lean (`GaugeGroup.lean` for the gauge
+group). New in the chain: the wall's symmetry (`wall_symmetry`: a breaking that gives the partners their
 masses carries R-charge `2`, keeps every dimension-four term forbidden and opens the dimension-five term and `10 10` at
 its own size, a convergent finding with Lee, Raby, Ratz and co-authors, 2011); the partner on the carrier
 (`link_partner_carrier`: its frame is the word's beat at every strength, light's partner massless, a gauge phase passes
@@ -41,7 +43,7 @@ Twelve rows are derived. Six are partly, each with its owed edge named (`STEELMA
 
 | piece | what it holds | record |
 |---|---|---|
-| the chain | `EndToEnd.lean` with `wall_symmetry`, `link_partner_carrier`, the three rows' links and the neutrino carrier | `lean/end-to-end-3`; `END_TO_END.md` |
+| the chain | `EndToEnd.lean` with `wall_symmetry`, `link_partner_carrier`, the three rows' links and the neutrino carrier, hardened per the review (`EngineRead`, the link `m1` owed, the hand stated on HAND-6's difference) | `lean/end-to-end-3`; `END_TO_END.md` |
 | the partner on the carrier | `PartnerSpeed`, `PartnerBeat`, `PartnerGauge`, `PartnerTime`; the origin constants on a host; PARTNER-SPEED-1 staked as a draft with its review | `unify/partner-scale`; `PARTNER_SPEED1_STAKE.md` |
 | the neutrino carrier | `NuLoop.lean`, 10 theorems; the nodes' handedness, run | `NU_LOOP_NOTE.md` |
 | the two paper drafts | "The whole" brought to the record of 2026-12-15, with the Bekenstein-Mukhanov credit (C95); "The carrier", the partner on the carrier and the hand as the difference of the two prices | `papers/drafts/9_whole`, `papers/drafts/8_carrier` |

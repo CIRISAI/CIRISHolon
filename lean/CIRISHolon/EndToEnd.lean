@@ -109,7 +109,7 @@ by hand (computed, by hand), and what is owed, in one wording for each debt, the
     compounded carrier (44).
   * three directions alike. Lean: Step2 (the beat's lengths, equal hops per axis), `keystone`. Computed: the price alike on
     three axes. Owed: the price's closed form (128).
-  * gauge group. Lean: none. Computed: GROUP-1's search, 4 of 132.
+  * gauge group. Lean: `GaugeGroup.gauge_group_four_of_132` (GROUP-1's 4 of 132 in the kernel; not imported by the chain).
   * one generation's hypercharges. Lean: `link_matter` (`Forced.reading_forced_sm`). Computed: SIXTEEN-FORCED-1, 1 of 65,536.
   * charge in thirds. Lean: `write_rule`, `write_rule_at_corners`, `whole_colours`, `charge_is_written`. Computed: `0.333334`,
     `0.666666` on the walk.

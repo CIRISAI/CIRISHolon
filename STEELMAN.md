@@ -730,12 +730,14 @@ closed set's mass read at first order in the contact (`conformance/unify/CLOSED_
 the step's one word (`conformance/unify/CLOSED_GROUP.md`), what is owed comes to
 four edges. A campaign is a run owed; it does not weaken the row it follows.
 
-The chain from the walk to the end theorems is one Lean file, `EndToEnd.lean`, 112 theorems, zero errors. The
-theorems it uses carry 92 named hypotheses: 34 discharged by the chain, each from an earlier link or a definition;
-18 carried, 9 by ruled principles (holonomics at the cell and at every scale, its extension to a state's occupation,
-the soft terms held, the write rule's holder), 7 measured and 2 owed (the weak read of the neutrino rows, 118; the
-place's last write whole, 44 and 117); 35 premises of theorems the chain states for every value; 1 decided over data a
-host wrote (run); 4 with theorems the chain does not use, each with its campaign (`conformance/unify/END_TO_END.md`).
+The chain from the walk to the end theorems is one Lean file, `EndToEnd.lean`, 124 theorems, zero errors. The
+theorems it uses carry 99 named hypotheses: 35 discharged by the chain, each from an earlier link or a definition;
+20 carried, 10 by ruled principles (holonomics at the cell and at every scale at and above the breaking, its extension
+to a state's occupation, the soft terms held, the write rule's holder), 7 measured and 3 owed (the weak read of the
+neutrino rows and the link `m1 = rho_Lambda^(1/4)`, 118; the place's last write whole, 44 and 117); 39 premises of
+theorems the chain states for every value; 1 decided over data a host wrote (run); 4 with theorems the chain does not
+use, each with its campaign. The engine's numbers enter through `EngineRead`, twelve fields, each with its record
+(`conformance/unify/END_TO_END.md`, section "Run").
 
 | owed edge | what exactly is owed | rows and floors | campaigns |
 |---|---|---|---|

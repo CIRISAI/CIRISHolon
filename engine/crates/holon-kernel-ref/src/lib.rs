@@ -35,6 +35,9 @@ pub mod loop1;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
+// Lane L (kernel/SPEC_OPENL.md): the open line, uses loop1 and atom4.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod openl;
 pub mod nucleus3;
 pub mod read1r;
 

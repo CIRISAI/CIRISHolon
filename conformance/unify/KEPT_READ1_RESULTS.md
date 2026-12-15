@@ -33,6 +33,17 @@ reader.
 **The CPT distance** (beside (iv)): `max |B(-k1) - (B0 B1 B2)^T (+k1)| = 1.7e-15`: on the beat the `k1 -> -k1` partner is the
 walk's CPT image of the member to rounding.
 
+## The placement read here, and the per-hop placement as the next line
+
+The frozen read turns the reader once a frame, before the frame (`pi/12` a frame): this note reports that placement. The
+fork places a turn after each of the frame's five hops (`pi/60` each) with no new kernel code: `sxr_subs` takes any list of
+sub-steps, so `sxr_blockm` on a one-hop list gives that hop's `B_m` (the same `beat_from_n` on one sub-step), the host
+stores the fifteen hop blocks as it stores the three frame blocks now, and `sxr_turn` takes any `c`, `s` and place. What the
+stake must fix, and the fork does not: the plane's place within a frame (held for the frame's five hops, or advanced with
+the hops' sizes along the middle axis, which are not whole cells), and the order of turn and hop at each hop; the referee
+`kr1ref` gains the same hop schedule. G-BEAT's analogue (the five hop blocks' product bit-equal to the frame block's) and a
+plant (the turns all placed at the frame's start) would carry the per-hop line.
+
 ## The gates (all green, each plant convicted; `logs/gates.out`)
 
 NU-DOSE-1's G-FORK and G-REF rerun green; G-FORK (the first 366 bodies byte-equal, 5 new; plant: a byte of `sxr_read`);

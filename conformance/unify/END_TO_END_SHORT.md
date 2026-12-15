@@ -29,6 +29,7 @@ quarter turn's own read dropping out and the leak zero exactly when the turned h
 frame the form `(4 + 2 sqrt 3)(1 - n n^t)` (`KeptLeak.leak_drops_P`, `leak_zero_iff`, `end_form`). Read on a host: the zero
 sets, the origin alone on a `48^3` grid at strengths `0.3`, `0.6`, `1` with the read at every hop, and the eight corners
 `{0, pi}^3` with one read a frame (`KEPT_HAND_NOTE.md`, the finding).
+On that reader the walk takes the third pattern that moves with the read (HOP-READ-1).
 
 **4. A frame has eight still points, the cell's corners, where it turns nothing; they carry the colour bits of the sixteen
 words of one generation, whose squared charge is sixteen thirds of the proton's; the beat has thirty-six.**
@@ -56,6 +57,9 @@ Read: NU-DOSE-1 amendment 8, one frame repeated with a new reader each frame, WI
 across the beat, the member moving with the read taken more, `1.594597e-4` a beat against a bar of `7.9e-13`, read twice; the
 staked branch was named by the label and its forecast was not met; the kept reader turns the side and the stacked frames alone
 keep it (`KEPT_READ1_RESULTS.md`).
+HOP-READ-1, the reader turned at every hop, `pi/60` a hop, kept across the beat: the walk takes more from the member that moves
+with the read, `1.124974e-3` a beat against a bar of `2.9e-12`, read twice, the forecast met, the same side with the plane
+held, with shares by hop size and once a frame (`HOP_READ1_RESULTS.md`).
 Recorded as arithmetic, a coincidence of the angles: `tan (pi/4 - theta)` at `theta = pi/12, pi/4, pi/2` is `1/sqrt 3`, `0`,
 `-1`, the rows' three speeds (`EndToEndShort.rule_at_turns`, `ReadTurnRule.rule_turn`). The record's own relation turns the
 reader by `(pi/12)/(1 - v)` a pass, `0.197 pi`, `pi/12` and `pi/24` on the three rows (`ReadTurnRule.pass_turn`,
@@ -76,8 +80,7 @@ as a count of frames, and the first frame's fill.**
   `9.2e-5` a beat, separates the two words at first order in the families' turn (`NextOrderMixing.ratio_change`) and gives
   entries of `5e-9` at the turn charm over top asks (`MIXING_ASK_NOTE.md`); owed is a change of the read from one beat to the
   next of order one that breaks the copies' turn (135).
-- The neutrino rule's rows on the beat, where the carried speeds give gap ratios `2.26` to `8.70`
-  (`kept_read1/BEAT_ROWS.md`), and the take with the reader turned at every hop (118).
+- The neutrino rule's rows on the beat, where the carried speeds give gap ratios `2.26` to `8.70` (`kept_read1/BEAT_ROWS.md`); 118.
 - The act's chance at one loop: at the derived matching constant `-8/pi` (`1/alpha_U = 22.586`) the run finds no partner
   scale, the residual `-6.34` to `-9.22` (SPLIT-SPECTRUM-2, line E-D); 136.
 - One tan beta for the join and the top, and the excess's sign and size on the three-flavour walk; 136, 121.

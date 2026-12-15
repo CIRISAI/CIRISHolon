@@ -110,11 +110,13 @@ The Lean file's hypotheses are positivity of `h`, `a`, `n`, `M`. Two things stat
   factor. A prediction of the size asks one tan beta from the top (136): at the top's `48.93` the closed loop's horizon is
   `1.89` times the measured.
 
-## Owed, one run
+## Run (FILL-WRITE-1)
 
-The walk's write profile on lane W's instrument: line G's equation with `D_X` replaced by the write (deficit `1, 2/3, 1/3` on
-tier one's frames, the state handed to the record's `D` at frame 9), read at `n_M = 32, 64, 128` with Richardson, its own `R_fill`
-and `tol_R` against the arithmetic's `0.99838`.
+The write walked on lane W's certified kernel `488faa8a` (`FILL_WRITE1_STAKE.md`, `FILL_WRITE1_RESULTS.md` on branch
+`omega/fill-write1`, `58558a36`): **W-INSIDE**, `R_W = 0.9983161`, `|R_W - 1| + tol_R = 2.456e-3 <= 0.01`; **A-AGREES** with the
+arithmetic's `0.998384` (`-6.79e-5` against `3.386e-4`). The write phase alone `9.513e-4` (arithmetic `9.509e-4`), the handover
+alone `7.33e-4` (arithmetic `6.65e-4`; the record's second calibration gives `7.31e-4`). Read twice, byte-identical. The fill is
+derived and run.
 
 ## Prior art and convergent findings
 

@@ -206,11 +206,125 @@
   const ORBIT_REP = [[0, 0, 0], [PI / 3, 0, 0], [2 * PI / 3, 0, 0], [PI, 0, 0], [PI, PI, 0], [PI, PI, PI],
     [PI / 2, PI / 2, PI / 2], [PI / 2, PI / 2, -PI / 2], [thetaN, thetaN, -thetaN], [PI - thetaN, PI - thetaN, -(PI - thetaN)]];
 
+
+  // ===== The cell, the six ways and the slow ways (StraightLine.hop, Spin; OrderBlind.rot; NODES.md) =====
+  // A way: at each sub-step the piece goes with (+) or against (-) the step's axis. Bit i of mask: 1 = with.
+  const FWD = (1 << 15) - 1;
+  function wayList(list, mask) { return list.map((sub, i) => [sub[0], sub[1], ((mask >> i) & 1) ? 1 : -1]); }
+  // The places in half-cells after each step (StraightLine.hop: the forward part moves n half-cells ahead).
+  function wayPlaces(list, mask) {
+    const p = [0, 0, 0], out = [p.slice()];
+    wayList(list, mask).forEach(([a, n, sg]) => { p[a] += sg * n; out.push(p.slice()); });
+    return out;
+  }
+  // Kind of a place within its cell (side 2 half-cells): count of odd coordinates.
+  const placeKind = (q) => ['corner', 'edge middle', 'face middle', 'centre'][q.filter((c) => ((c % 2) + 2) % 2 === 1).length];
+  // The six points of the octahedron the arrow steps along: s e_a.
+  function wayVerts(list, mask) { return wayList(list, mask).map(([a, , sg]) => { const v = [0, 0, 0]; v[a] = sg; return v; }); }
+
+  // 2x2 complex matrices as [re00, im00, re01, im01, re10, im10, re11, im11].
+  const cI = [1, 0, 0, 0, 0, 0, 1, 0];
+  function cmm(A, B) {
+    const r = new Array(8);
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      let re = 0, im = 0;
+      for (let l = 0; l < 2; l++) {
+        const ar = A[(i * 2 + l) * 2], ai = A[(i * 2 + l) * 2 + 1], br = B[(l * 2 + j) * 2], bi = B[(l * 2 + j) * 2 + 1];
+        re += ar * br - ai * bi; im += ar * bi + ai * br;
+      }
+      r[(i * 2 + j) * 2] = re; r[(i * 2 + j) * 2 + 1] = im;
+    }
+    return r;
+  }
+  const cadd = (A, B) => A.map((x, i) => x + B[i]);
+  const cscale = (re, im, A) => { const r = new Array(8); for (let i = 0; i < 4; i++) { r[2 * i] = re * A[2 * i] - im * A[2 * i + 1]; r[2 * i + 1] = re * A[2 * i + 1] + im * A[2 * i]; } return r; };
+  // P(s a) = (1 + s sigma_a) / 2: the part of the arrow along s e_a.
+  function proj(a, sg) {
+    if (a === 0) return [0.5, 0, 0.5 * sg, 0, 0.5 * sg, 0, 0.5, 0];
+    if (a === 1) return [0.5, 0, 0, -0.5 * sg, 0, 0.5 * sg, 0.5, 0];
+    return sg > 0 ? [1, 0, 0, 0, 0, 0, 0, 0] : [0, 0, 0, 0, 0, 0, 1, 0];
+  }
+  // The sub-step as a 2x2 matrix: exp(-i n k_a sigma_a / 2) (OrderBlind.rot at half-angle n k_a / 2, i <-> -i sigma).
+  function stepU(a, n, k) {
+    const t = n * k[a] / 2, c = Math.cos(t), s = Math.sin(t);
+    if (a === 0) return [c, 0, 0, -s, 0, -s, c, 0];
+    if (a === 1) return [c, 0, -s, 0, s, 0, c, 0];
+    return [c, -s, 0, 0, 0, 0, c, s];
+  }
+  const ctr = (A) => [A[0] + A[6], A[1] + A[7]];
+  const cweight = (A) => A.reduce((acc, x) => acc + x * x, 0) / 2; // sum of squared entries over two
+  // Pauli parts: A = c0 + c . sigma; shares |c0|^2, |cx|^2, |cy|^2, |cz|^2.
+  function pauliShares(A) {
+    const c = (re, im) => re * re + im * im;
+    const c0 = [(A[0] + A[6]) / 2, (A[1] + A[7]) / 2];
+    const cx = [(A[2] + A[4]) / 2, (A[3] + A[5]) / 2];
+    const cy = [(A[5] - A[3]) / 2, (A[2] - A[4]) / 2]; // tr(sigma_y A)/2 = (i A01 - i A10)/2
+    const cz = [(A[0] - A[6]) / 2, (A[1] - A[7]) / 2];
+    return [c(...c0), c(...cx), c(...cy), c(...cz)];
+  }
+  // Every way at once: after each step, the places and the matrix summed over the ways that end there.
+  // With k given, each way carries its phase e^{-i s n k_a / 2} (the sum is then the walk itself).
+  function spread(list, k) {
+    let cur = new Map([['0,0,0', cI]]);
+    const out = [];
+    for (const [a, n] of list) {
+      const nx = new Map();
+      for (const [key, A] of cur) {
+        const q = key.split(',').map(Number);
+        for (const sg of [1, -1]) {
+          let M = cmm(proj(a, sg), A);
+          if (k) { const ph = -sg * n * k[a] / 2; M = cscale(Math.cos(ph), Math.sin(ph), M); }
+          const r = q.slice(); r[a] += sg * n; const rk = r.join(',');
+          nx.set(rk, nx.has(rk) ? cadd(nx.get(rk), M) : M);
+        }
+      }
+      cur = nx; out.push(cur);
+    }
+    return out;
+  }
+  // One way closed over a repeating beat: its trace (size and turn) and the solid angle it goes round on the octahedron.
+  const APEX = (() => { const v = [0.31, 0.52, 0.797]; const l = Math.hypot(...v); return v.map((x) => x / l); })();
+  function wayLoop(list, mask) {
+    let M = cI;
+    for (const [a, , sg] of wayList(list, mask)) M = cmm(proj(a, sg), M);
+    const t = ctr(M);
+    const V = wayVerts(list, mask);
+    let Om = 0;
+    for (let i = 0; i < V.length; i++) {
+      const u = V[i], v = V[(i + 1) % V.length];
+      Om += 2 * Math.atan2(dot(APEX, cross(u, v)), 1 + dot(APEX, u) + dot(u, v) + dot(v, APEX));
+    }
+    return { trace: t, size: Math.hypot(t[0], t[1]), turn: Math.atan2(t[1], t[0]), solid: Om, faces: Math.round(Om / (PI / 2)) };
+  }
+  // Seen down the corner line (1,1,1): the plane across it, with e_x at angle 0 (unit vectors at 0, 120, 240 degrees).
+  function downLine(q) {
+    return [q[0] + q[1] * Math.cos(2 * PI / 3) + q[2] * Math.cos(4 * PI / 3), q[1] * Math.sin(2 * PI / 3) + q[2] * Math.sin(4 * PI / 3)];
+  }
+  // The record's 36 nodes (conformance/unify/lorentz3c_runs/geometry/NODES.md; NoLogAtOne.rep), by solid.
+  function nodes36() {
+    const out = [], th = thetaN;
+    out.push({ cls: 'light', k: [0, 0, 0] });
+    for (let a = 0; a < 3; a++) for (const sg of [1, -1]) {
+      const k1 = [0, 0, 0]; k1[a] = sg * PI / 3; out.push({ cls: 'oct1', k: k1 });
+      const k2 = [0, 0, 0]; k2[a] = sg * 2 * PI / 3; out.push({ cls: 'oct2', k: k2 });
+    }
+    for (let m = 0; m < 8; m++) {
+      const e = [m & 1 ? 1 : -1, m & 2 ? 1 : -1, m & 4 ? 1 : -1], pr = e[0] * e[1] * e[2];
+      out.push({ cls: pr > 0 ? 'cubeP' : 'cubeN', k: e.map((x) => x * PI / 2) });
+      if (pr < 0) { out.push({ cls: 'tetT', k: e.map((x) => x * th) }); out.push({ cls: 'tetPT', k: e.map((x) => x * (PI - th)) }); }
+    }
+    for (const k of [[PI, 0, 0], [0, PI, 0], [0, 0, PI]]) out.push({ cls: 'zoneFace', k });
+    for (const k of [[PI, PI, 0], [0, PI, PI], [PI, 0, PI]]) out.push({ cls: 'zoneEdge', k });
+    out.push({ cls: 'zoneCorner', k: [PI, PI, PI] });
+    return out;
+  }
+
   const M = {
     PI, FRAMES, SUBS, COLOUR, MIDDLE, CENSUS, ORBIT_M, ORBIT_REP, gs, gc, thetaN,
     dot, cross, norm, unit, turnAbout, hopAngle, read, lossChance, leakColour, G, hopKeep, beatKeep, Kb,
     gturn, cum, Phi, share, sigma, orbitShare, qmul, rotQ, walkQ, beatQ, fourBand, frameCos, phase, vel, speed,
-    subList, returns, path, solidAngle, loopApex, turnZ, lineWeights, lineSum,
+    subList, returns, path, solidAngle, loopApex,
+    FWD, wayList, wayPlaces, placeKind, wayVerts, cI, cmm, cadd, cscale, proj, stepU, ctr, cweight, pauliShares, spread, APEX, wayLoop, downLine, nodes36, turnZ, lineWeights, lineSum,
   };
   root.LoopsMath = M;
   if (typeof module !== 'undefined' && module.exports) module.exports = M;

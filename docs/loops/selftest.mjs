@@ -196,5 +196,128 @@ function nelderMead(fn, x0, step, tol) {
   }
 }
 
+
+// ===== A. The cell: the forward piece's places (StraightLine.frame, hop; ForcedThree: three cells along colour's axis) =====
+{
+  const P = L.wayPlaces(L.SUBS, L.FWD);
+  const want = '000 100 110 112 122 222 232 233 433 434 444 445 545 565 665 666';
+  const got = P.map((q) => q.join('')).join(' ');
+  line(got === want, `A  forward piece, half-cells: ${got}`);
+  let kindsOk = true, reflOk = true, longOk = true;
+  for (let f = 0; f < 3; f++) {
+    const pts = P.slice(5 * f, 5 * f + 6);
+    const ks = pts.map(L.placeKind).join(' > ');
+    if (ks !== 'corner > edge middle > face middle > face middle > edge middle > corner') kindsOk = false;
+    const c = pts[0].map((x) => x + 1); // the cell's centre
+    for (let i = 0; i < 6; i++) if (pts[i].some((x, j) => x - c[j] !== -(pts[5 - i][j] - c[j]))) reflOk = false;
+    const mid = pts[2].map((x, j) => (x + pts[3][j]) / 2); if (mid.some((x, j) => x !== c[j])) longOk = false;
+  }
+  line(kindsOk && reflOk && longOk, `A  each frame: corner, edge middle, face middle, through the centre, face middle, edge middle, corner; second half = first half turned through the centre; cells centred at (1,1,1), (3,3,3), (5,5,5) half-cells`);
+}
+// ===== B. Down the corner line: the six triangles =====
+{
+  const P = L.wayPlaces(L.SUBS, L.FWD).map(L.downLine);
+  const area = (a, b, c) => ((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+  const wedges = []; let ok = true;
+  for (let f = 0; f < 3; f++) {
+    const Q = P.slice(5 * f, 5 * f + 6);
+    const A1 = area(Q[0], Q[1], Q[2]), A2 = area(Q[3], Q[4], Q[5]);
+    if (Math.abs(A1 + A2) > 1e-12 || Math.abs(Math.abs(A1) - Math.sqrt(3) / 4) > 1e-12) ok = false;
+    for (const [a, b, A] of [[Q[1], Q[2], A1], [Q[3], Q[4], A2]]) {
+      const ang = (x) => Math.round(((Math.atan2(x[1], x[0]) * 180 / PI) + 360) % 360);
+      const lo = A > 0 ? ang(a) : ang(b);
+      wedges.push({ lo, sign: Math.sign(A) });
+    }
+  }
+  wedges.sort((x, y) => x.lo - y.lo);
+  const covered = wedges.map((w) => w.lo).join(',') === '0,60,120,180,240,300';
+  const alt = wedges.every((w, i) => w.sign === (i % 2 === 0 ? 1 : -1));
+  const edge = Math.sqrt(1 - 1 / 3);
+  line(ok && covered && alt && Math.abs(edge - 0.816497) < 5e-7,
+    `B  each frame: two opposite triangles, signed areas +-${f(Math.sqrt(3) / 4, 6)} (sum 0); the beat: wedges at ${wedges.map((w) => w.lo + (w.sign > 0 ? '+' : '-')).join(' ')}, all six once, alternating; an edge down the line is sqrt(2/3) = ${f(edge, 6)}`);
+  // the triangles' hexagon: the forward piece's stops sit at radius one half-cell (scaled), the cell's corners at two
+  const r1 = Math.hypot(...L.downLine([1, 0, 0])), r2 = Math.hypot(...L.downLine([2, 0, 0]));
+  console.log(`     the six triangles fill the hexagon of the cell's corner eighth (radius ${f(r1, 3)}); the whole cell's outline has radius ${f(r2, 3)}`);
+}
+// ===== C. Every way: reach, shares after one frame, after one beat =====
+{
+  const sp = L.spread(L.SUBS);
+  const counts = sp.map((m) => m.size).join(' ');
+  line(counts === '2 4 8 12 18 24 48 80 100 125 150 180 252 294 343', `C  places reached after each step: ${counts}`);
+  const f0 = sp[4]; const cls = {}; let live = 0;
+  for (const [key, A] of f0) {
+    const w = L.pauliShares(A), tot = w.reduce((a, b) => a + b, 0); if (tot < 1e-24) continue; live++;
+    const nm = key.split(',').map((x) => Math.abs(+x) / 2).join('');
+    cls[nm] = cls[nm] || { n: 0, w: [0, 0, 0, 0] }; cls[nm].n++; w.forEach((x, i) => cls[nm].w[i] += x);
+  }
+  const c111 = cls['111'], c011 = cls['011'], c001 = cls['001'];
+  const ok0 = live === 14 && c111.n === 8 && c011.n === 4 && c001.n === 2
+    && Math.abs(c111.w[0] - 0.125) < 1e-15 && Math.abs(c111.w[1] - 0.125) < 1e-15 && Math.abs(c011.w[2] - 0.25) < 1e-15 && Math.abs(c001.w[3] - 0.5) < 1e-15;
+  line(ok0, `C  after frame 0: ${live} of ${f0.size} places hold the thing: 8 corners of a cube two cells wide (together 1/8 unturned + 1/8 turned about x), 4 edge middles (1/4, about y), 2 face middles (1/2, about z)`);
+  const b = sp[14]; let liveB = 0, tot = 0;
+  for (const [, A] of b) { const w = L.cweight(A); if (w > 1e-24) liveB++; tot += w; }
+  const home = L.cweight(b.get('0,0,0'));
+  // the ways that come home, and their turns
+  let closed = 0; const turns = {}; let R = [0, 0, 0, 0, 0, 0, 0, 0];
+  for (let m = 0; m < (1 << 15); m++) {
+    const P = L.wayPlaces(L.SUBS, m)[15]; if (P[0] || P[1] || P[2]) continue;
+    closed++; let M = L.cI; for (const [a, , sg] of L.wayList(L.SUBS, m)) M = L.cmm(L.proj(a, sg), M); R = L.cadd(R, M);
+    const t = L.ctr(M); const e = ((Math.round(Math.atan2(t[1], t[0]) / (PI / 4)) % 8) + 8) % 8; turns[e] = (turns[e] || 0) + 1;
+  }
+  const Rmax = Math.max(...R.map(Math.abs));
+  line(liveB === 336 && b.size === 343 && Math.abs(tot - 1) < 1e-12 && home === 0 && closed === 512 && Rmax < 1e-15
+    && turns[1] === 128 && turns[3] === 128 && turns[5] === 128 && turns[7] === 128,
+    `C  after one beat: ${liveB} of ${b.size} places, total share ${f(tot, 12)}, share at the start ${home}; ${closed} ways come home, ${turns[1]}/${turns[3]}/${turns[5]}/${turns[7]} at 1/3/5/7 eighths, and they add to ${Rmax.toExponential(1)}`);
+}
+// ===== D. The six ways: each way a walk on the octahedron (OrderBlind.rot = e^{-i t} P(+a) + e^{i t} P(-a)) =====
+{
+  const k = [0.7310, -1.2345, 2.0171];
+  let U = L.cI; for (const [a, n] of L.SUBS) U = L.cmm(L.stepU(a, n, k), U);
+  const sp = L.spread(L.SUBS, k); let S = [0, 0, 0, 0, 0, 0, 0, 0]; for (const [, A] of sp[14]) S = L.cadd(S, A);
+  const dSum = Math.max(...U.map((x, i) => Math.abs(x - S[i])));
+  const q = L.beatQ(k); // OrderBlind.beat as a quaternion; i, j, k <-> -i sigma_x, -i sigma_y, -i sigma_z
+  const Uq = [q[0], -q[3], -q[2], -q[1], q[2], -q[1], q[0], q[3]];
+  const dQ = Math.max(...U.map((x, i) => Math.abs(x - Uq[i])));
+  line(dSum < 1e-13 && dQ < 1e-14, `D  sum of the 32,768 ways with their phases against the product of the fifteen turns: ${dSum.toExponential(2)}; the product against OrderBlind.beat: ${dQ.toExponential(2)}`);
+  let adjOk = true, worstSize = 0, worstTurn = 0; const faces = {}; let allOdd = true;
+  for (let m = 0; m < (1 << 15); m++) {
+    const V = L.wayVerts(L.SUBS, m);
+    for (let i = 0; i < 15; i++) if (Math.abs(L.dot(V[i], V[(i + 1) % 15])) > 0) adjOk = false;
+    const w = L.wayLoop(L.SUBS, m);
+    worstSize = Math.max(worstSize, Math.abs(w.size - Math.pow(2, -7.5)));
+    const d = Math.atan2(Math.sin(w.turn + w.solid / 2), Math.cos(w.turn + w.solid / 2)); worstTurn = Math.max(worstTurn, Math.abs(d));
+    faces[w.faces] = (faces[w.faces] || 0) + 1; if (w.faces % 2 === 0) allOdd = false;
+  }
+  const fk = Object.keys(faces).map(Number).sort((a, b) => a - b);
+  line(adjOk && worstSize < 1e-15 && worstTurn < 1e-13 && allOdd && fk[0] === -17 && fk[fk.length - 1] === 25,
+    `D  every way steps along octahedron edges (${adjOk}); size 2^-7.5 to ${worstSize.toExponential(1)}; turn = minus half the solid angle to ${worstTurn.toExponential(1)}; faces gone round all odd, from ${fk[0]} to ${fk[fk.length - 1]}`);
+  const fw = L.wayLoop(L.SUBS, L.FWD);
+  const rv = L.wayLoop(L.SUBS.slice().reverse(), L.FWD);
+  const fVerts = L.wayVerts(L.SUBS, L.FWD).every((v) => v[0] + v[1] + v[2] === 1);
+  line(fw.faces === 1 && Math.abs(fw.trace[0] - 1 / 256) < 1e-16 && Math.abs(fw.trace[1] + 1 / 256) < 1e-16 && rv.faces === -1 && fVerts,
+    `D  forward piece: only the points +x, +y, +z, the face whose middle is colour's axis; faces ${fw.faces}, turn ${f(fw.turn / (PI / 4), 3)} eighths, trace (${f(fw.trace[0] * 256, 6)} ${fw.trace[1] < 0 ? '-' : '+'} ${f(Math.abs(fw.trace[1]) * 256, 6)} i)/256; the steps in reverse order: faces ${rv.faces}, turn ${f(rv.turn / (PI / 4), 3)}`);
+}
+// ===== E. The slow ways: the record's 36 nodes =====
+{
+  const N = L.nodes36(); let worst = 0; const by = {};
+  for (const nd of N) {
+    const q = L.beatQ(nd.k); worst = Math.max(worst, Math.hypot(q[1], q[2], q[3]), Math.abs(Math.abs(q[0]) - 1));
+    by[nd.cls] = by[nd.cls] || { n: 0, plus: 0 }; by[nd.cls].n++; if (q[0] > 0) by[nd.cls].plus++;
+  }
+  const plus = N.filter((nd) => L.beatQ(nd.k)[0] > 0).length;
+  const want = { light: [1, 1], oct1: [6, 0], oct2: [6, 6], cubeP: [4, 4], cubeN: [4, 0], tetT: [4, 0], tetPT: [4, 0], zoneFace: [3, 0], zoneEdge: [3, 3], zoneCorner: [1, 0] };
+  const clsOk = Object.entries(want).every(([c, [n, p]]) => by[c] && by[c].n === n && by[c].plus === p);
+  line(N.length === 36 && plus === 14 && clsOk && worst < 1e-14,
+    `E  36 nodes, the beat at +1 on ${plus} and -1 on ${36 - plus} to ${worst.toExponential(1)}: light +1; octahedra pi/3 -1, 2pi/3 +1; cube (pi/2)^3 = tetrahedron +1 and tetrahedron -1; tetrahedra theta, pi - theta -1 (sin theta = 1/phi = ${f(L.gs, 6)}); zone faces -1, edges +1, corner -1`);
+  const perms = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]], flips = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]];
+  let bad = 0, badInv = 0;
+  for (const nd of N) {
+    const s0 = Math.sign(L.beatQ(nd.k)[0]);
+    for (const p of perms) for (const fl of flips) { const g = [0, 1, 2].map((i) => fl[i] * nd.k[p[i]]); const q = L.beatQ(g); if (Math.hypot(q[1], q[2], q[3]) > 1e-9 || Math.sign(q[0]) !== s0) bad++; }
+    const qi = L.beatQ(nd.k.map((x) => -x)); if (Math.hypot(qi[1], qi[2], qi[3]) > 1e-9 || Math.sign(qi[0]) !== s0) badInv++;
+  }
+  line(bad === 0, `E  the 24 turns and even sign changes of the tetrahedron's group carry every node to a node of the same sign (${bad} off); k -> -k does not (${badInv} nodes change)`);
+}
+
 console.log(red === 0 ? 'ALL OK' : `${red} RED`);
 process.exit(red === 0 ? 0 : 1);

@@ -8,8 +8,12 @@ the half-turn about the middle axis), `StraightLine.step8_speeds` (the speeds of
 (the rule's five rows in three orbits for a read across the middle axis). The object read is the pair of members of an orbit
 under one read, never a lone pattern; the read is across the middle axis because `NuMember.rule_line_middle` puts it there.
 
-misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-HOMOG, M-VOLUME-SCALE, M-CONTROL-CANNOT-FAIL. Each gate's plant acts on the
-quantity the gate reads (listed with the gate). M-HOMOG: the read is local, one plane of sites, and the carrier is uniform
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-HOMOG, M-VOLUME-SCALE, M-CONTROL-CANNOT-FAIL, M-PROVENANCE-OVERREACH. The sector the
+plant acts on is the quantity its gate reads, and each plant's fault is nonzero in that sector: G-FORK and G-REF read the
+matrices `B_m` and each plant changes them; G-CPT reads the transpose relation and its plant drops the transpose; G-MODE
+reads the return at the period and its plant moves the momentum; G-ZERO reads `F` and its plant turns the read on.
+M-PROVENANCE-OVERREACH: the results record the sha256 of the kernel, the driver and the host for every read, and claim
+nothing about a file not hashed. M-HOMOG: the read is local, one plane of sites, and the carrier is uniform
 across it. M-VOLUME-SCALE: one box, `L = 16`; no number is extrapolated in `L`. M-CONTROL-CANNOT-FAIL: line D's branch
 FLAT is forecast from first-order arithmetic and can fail (branches G-LAW and NEITHER are live).
 

@@ -89,8 +89,10 @@ THE CHAIN, in order.
                   lift them, exactly charge `2` keeps dimension four forbidden, and it opens `16^4` and `10 10`.
       11l. rows       `link_third_family`, `link_seesaw`, `link_proton`.
       11m. nu carrier `link_nu_carrier`: every row of the rule is a massive carrier; the nodes' handedness is run.
-      11n. CPT        `antiparticle_walk`: `antiparticle_frame`'s hypotheses on the walk's travel at `k_2 = 0`;
-                  `antiparticle_missing`; `proton_suppression`: the dimension-five operator at `1.017e-13`.
+      11n. CPT        `link_walk_cpt`: the walk's CPT map (time reversal on the spin, the wave number reversed, the
+                  bath's phase flip) keeps every frame and the read on every axis, so `antiparticle_frame` holds at
+                  every wave number for the colour read; `antiparticle_walk`, `antiparticle_missing` (no map on the spin
+                  alone does); `proton_suppression`: the dimension-five operator at `1.017e-13`.
  12. what the combination gives: `order_of_events` (i), `move_keeps_fill` (ii), `hand_two_rows` and
                   `hand_at_last_move` (iii), `pairs_differ` (iv), `two_reads` (v), `counts_at_meeting` (vi),
                   `three_changes`, `excess_is_delay`, `steady_no_excess`, `steady_words_one_read` (viii),
@@ -113,10 +115,9 @@ by hand (computed, by hand), and what is owed, in one wording for each debt, the
   * one generation's hypercharges. Lean: `link_matter` (`Forced.reading_forced_sm`). Computed: SIXTEEN-FORCED-1, 1 of 65,536.
   * charge in thirds. Lean: `write_rule`, `write_rule_at_corners`, `whole_colours`, `charge_is_written`. Computed: `0.333334`,
     `0.666666` on the walk.
-  * antiparticles. Lean: `link_matter` (`Locks.antiparticle_frame` for every CPT-kept generator), `antiparticle_walk` (its
-    two hypotheses discharged for the walk's travel on the plane `k_2 = 0` and every read axis with `n_y = 0`). Computed: the
-    two-sector walk to `1.6e-9`. Owed: the lattice operator with conjugation and the half-turn as a group homomorphism
-    (`antiparticle_missing`, `TravelCPT.lean`).
+  * antiparticles. Lean: `link_matter` (`Locks.antiparticle_frame` for every CPT-kept generator), `link_walk_cpt` (its two
+    hypotheses discharged by the walk's own CPT map at every wave number and for every read axis, colour's included,
+    `WalkCPT.lean`), `antiparticle_walk`. Computed: the two-sector walk to `1.6e-9`. Owed: none.
   * three families. Lean: `link_matter` (`ForcedThree`, `Locks.rate_rank_one`), `link_light_families`. Computed:
     KEYSTONE-1, 1,296 of 1,296. Owed: the masses of the two light families and the ninefold (131).
   * gauge couplings. Lean: `force_coupling`, `light_coupling`, `link_whole_counts`, `link_gauge_carry`, `counts_at_meeting`,
@@ -171,8 +172,9 @@ DISCHARGED HERE (a hypothesis of an existing file proved from an earlier link):
     `ha` by `cell_from_one_word` and its `hC1`, `hC2` by `RipplesJoin.join_coeff_window`; `hand_at_epoch_number`'s,
     `fails_at_join_epoch`'s and `fails_below_meeting`'s `21330 < t` by `epoch_window` (`link_ripples_epoch`).
   * `HandEpoch.hand_is_light_share`'s `hg` by `Whole.isospin_sq`, and `hand_steady`'s `he` by `light_above` (link 11a).
-  * `Locks.antiparticle_frame`'s `hF` and `hU` for the walk's travel on the plane `k_2 = 0` and every read axis with
-    `n_y = 0` (`antiparticle_walk`, from `TravelCPT.travel_zero_middle_symmetric`, `travel_unit`, `Antiparticle`).
+  * `Locks.antiparticle_frame`'s `hF` and `hU` at every wave number and for every read axis, colour's included, by the
+    walk's own CPT map (`link_walk_cpt`, `WalkCPT.cpt_travel`, `WalkCPT.cpt_read`); on the plane `k_2 = 0` with `n_y = 0`
+    also by conjugation alone (`antiparticle_walk`).
   * `ThirdFamily.family_coupling`'s whole by the keystone's third (`link_third_family`); `PartnerTraceWord`'s mixing angle at
     link 6's `K_b` (`link_partner_carrier`); step 3's `Phi k ≠ 0` at the neutrino rule's rows by `NuStep9` (`link_nu_carrier`).
 
@@ -233,6 +235,7 @@ import CIRISHolon.NuStep9
 import CIRISHolon.NuFourth
 import CIRISHolon.Antiparticle
 import CIRISHolon.TravelCPT
+import CIRISHolon.WalkCPT
 
 namespace CIRISHolon.EndToEnd
 
@@ -1885,12 +1888,10 @@ theorem antiparticle_walk (k₁ k₃ : ℝ) (n : Read.Vec) (hn : Read.dot n n = 
     (Antiparticle.liftSysUnitary_cpt _
       ((Antiparticle.cpt_iff_symmetric _).mpr (TravelCPT.travel_zero_middle_symmetric k₁ k₃)))
 
-/-- **What the discharge does not reach, stated exactly.** Off the plane the travel is not kept by conjugation alone:
-    the block at `(k_1, -k_2, k_3)` transposed is the block at `k` (`TravelCPT.travel_transpose`), so CPT carries the
-    momentum, and the statement owed is the lattice operator assembled from the blocks with conjugation and the half-turn
-    about the middle axis as a group homomorphism (`TravelCPT.lean`, its OWED line). And the copies' read, on colour's axis,
-    is not kept by conjugation alone at any width with `sin theta ≠ 0` (`Antiparticle.cpt_readUnitary_iff`): its `hU`
-    also needs the half-turn. -/
+/-- **What conjugation alone does not reach.** Off the plane the travel is not kept by conjugation alone: the block at
+    `(k_1, -k_2, k_3)` transposed is the block at `k` (`TravelCPT.travel_transpose`), so CPT carries the wave number; and
+    the copies' read, on colour's axis, is not kept by conjugation alone at any width with `sin theta ≠ 0`
+    (`Antiparticle.cpt_readUnitary_iff`). The map that keeps both at every wave number is `link_walk_cpt`. -/
 theorem antiparticle_missing :
     (∀ k₁ k₂ k₃ : ℝ, Matrix.transpose (TravelCPT.travel k₁ (-k₂) k₃) = TravelCPT.travel k₁ k₂ k₃) ∧
     (∀ θ : ℝ, Real.sin θ ≠ 0 →
@@ -1900,6 +1901,25 @@ theorem antiparticle_missing :
   have := (Antiparticle.cpt_readUnitary_iff ClosedGroup.colour ClosedGroup.colour_unit θ hθ).mp h
   have hc : (0 : ℝ) < ClosedGroup.colour 1 := by simp [ClosedGroup.colour]
   linarith
+
+/-- **Link 11n, the walk's own CPT (the referee's objection answered).** On the spin alone no product of the cell's point
+    inversion, the half-turns about the three axes and conjugation keeps the colour read (`WalkCPT.spin_only_obstruction`:
+    each such product turns the frame's axes into themselves in order, a sign matrix of determinant one, and the colour read
+    needs one of determinant minus one). The walk's CPT map acts on the whole reversible step, spin and bath:
+    `Theta X (k) = W K(X(-k)) W†` with `W = (i sigma_y) ⊗ sigma_z`, time reversal on the spin, the wave number reversed, and
+    the bath's phase flip; it is a group homomorphism (`WalkCPT.cpt`). It keeps every frame at every wave number
+    (`cpt_travel`, `hF`) and the read on every axis at every width (`cpt_read`, `hU`), so antimatter's frame is the same
+    read taken before the travel, at every wave number, for the read on colour's axis (`antiparticle_frame_walk`). -/
+theorem link_walk_cpt :
+    (∀ (s : Fin 3 → ℝ), (∀ i, s i = 1 ∨ s i = -1) → s 0 * s 1 * s 2 = 1 →
+      ¬ (∀ i, s i * ClosedGroup.colour i = -ClosedGroup.colour i) ∧
+      ¬ (s 0 * ClosedGroup.colour 0 = ClosedGroup.colour 0 ∧ s 1 * (-ClosedGroup.colour 1) = ClosedGroup.colour 1 ∧
+          s 2 * ClosedGroup.colour 2 = ClosedGroup.colour 2)) ∧
+    WalkCPT.cpt WalkCPT.travelOp⁻¹ = WalkCPT.travelOp ∧
+    (∀ (n : Read.Vec) (hn : Read.dot n n = 1) (θ : ℝ), WalkCPT.cpt (WalkCPT.readOp n hn θ)⁻¹ = WalkCPT.readOp n hn θ) ∧
+    (∀ θ : ℝ, WalkCPT.cpt (WalkCPT.readOp ClosedGroup.colour ClosedGroup.colour_unit θ * WalkCPT.travelOp)⁻¹
+      = WalkCPT.travelOp * WalkCPT.readOp ClosedGroup.colour ClosedGroup.colour_unit θ) :=
+  ⟨WalkCPT.spin_only_obstruction, WalkCPT.cpt_travel, WalkCPT.cpt_read, WalkCPT.antiparticle_frame_walk⟩
 
 /-- **The proton's side as a number (item 12).** A breaking of R-charge `2` opens the proton operator `16^4` at one power
     of itself (`wall_symmetry`). With the breaking at the partner scale over the wall's scale, HALF-1's `796.62` GeV over
@@ -2121,7 +2141,10 @@ theorem end_to_end_forced :
     -- 11n. antiparticles from the walk's own travel on the plane `k_2 = 0`, for every read axis with `n_y = 0`
     (∀ (k₁ k₃ : ℝ) (n : Read.Vec) (hn : Read.dot n n = 1) (θ : ℝ), n 1 = 0 →
       Antiparticle.thetaGrp (Antiparticle.readUnitaryGrp n hn θ * Antiparticle.liftSysUnitary (travelPlane k₁ k₃))⁻¹
-        = Antiparticle.liftSysUnitary (travelPlane k₁ k₃) * Antiparticle.readUnitaryGrp n hn θ) :=
+        = Antiparticle.liftSysUnitary (travelPlane k₁ k₃) * Antiparticle.readUnitaryGrp n hn θ) ∧
+    -- 11n. antiparticles from the walk's own CPT map, at every wave number, for the read on colour's axis
+    (∀ θ : ℝ, WalkCPT.cpt (WalkCPT.readOp ClosedGroup.colour ClosedGroup.colour_unit θ * WalkCPT.travelOp)⁻¹
+      = WalkCPT.travelOp * WalkCPT.readOp ClosedGroup.colour ClosedGroup.colour_unit θ) :=
   ⟨straight_line,
     fun n hn => ⟨(write_rule_at_corners n hn).2.1, (write_rule_at_corners n hn).2.2.2⟩,
     turn_fixed_unit_is_colour, leak_is_colour_third,
@@ -2148,7 +2171,7 @@ theorem end_to_end_forced :
     wall_symmetry.2.2.2.2.1, fun q hq => (wall_symmetry.2.2.2.2.2 q hq).1,
     link_third_family.2.1, NeutrinoSeesaw.charge_free_unique,
     fun lam hl0 hl1 s hs => (link_nu_carrier.1 lam hl0 hl1 s hs).2,
-    fun k₁ k₃ n hn θ hny => antiparticle_walk k₁ k₃ n hn θ hny⟩
+    fun k₁ k₃ n hn θ hny => antiparticle_walk k₁ k₃ n hn θ hny, WalkCPT.antiparticle_frame_walk⟩
 
 /-- **End to end with the ruled principles.** What is forced, and with holonomics and the write rule: the unified
     coupling `8 pi` at the cell, light's `3/16` and the dark ratio `16/3`; and on the tilt's ladder the bit whole at

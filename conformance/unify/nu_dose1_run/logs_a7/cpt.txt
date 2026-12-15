@@ -1,0 +1,9 @@
+grace-sched: 083742-2f7f1b queued: holon:c118 nu-dose1 a7 cpt, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 083742-2f7f1b running (cap 3.5 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/nudose1.mjs cpt /home/emoore/CIRISHolon/.claude/wt-weakread/conformance/unify/nu_dose1_run/kernel
+  first_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  first_against: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 7.654e-1
+  third_with: |B(-k1) - B(k1)^T| = 0.000e+0 (bar 1.776e-14); without the transpose 1.414e+0
+  third_against: |B(-k1) - B(k1)^T| = 1.110e-16 (bar 1.776e-14); without the transpose 1.414e+0
+  rest: |B(-k1) - B(k1)^T| = 3.925e-17 (bar 1.776e-14); without the transpose 3.925e-17
+G-CPT GREEN; plant CONVICTED
+grace-sched: 083742-2f7f1b done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

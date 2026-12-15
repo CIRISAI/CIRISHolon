@@ -1,0 +1,13 @@
+== digests
+DONE digests bound
+== count
+DONE G-COUNT green, P-COUNT convicted
+== zero 15
+DONE G-ZERO and G-HEAVY green on L15
+== zero 21
+DONE G-ZERO and G-HEAVY green on L21
+== zero 27
+DONE G-ZERO and G-HEAVY green on L27
+== zero 33
+FAILED at gzero_L33: 'GREEN' not found
+STOPPED at zero 33

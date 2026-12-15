@@ -1,0 +1,31 @@
+br3ref mirror: tag Z34, L 33, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 180 mirror modes, 1080 requests, 0 skipped
+grace-sched: 110552-30332d running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/emoore/CI
+mr1_run: 0 of 1080 records answered
+lane L33 Z34: 1080 requests, elapsed 0.8 s at 3 threads
+br3ref mirror: tag Z12, L 33, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 180 mirror modes, 1080 requests, 0 skipped
+grace-sched: 110553-0e7dcd running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z12.req /home/emoore/CI
+mr1_run: 0 of 1080 records answered
+lane L33 Z12: 1080 requests, elapsed 0.8 s at 3 threads
+br3ref mirror: tag Z14, L 33, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 180 mirror modes, 1080 requests, 0 skipped
+grace-sched: 110555-096001 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/../break_rank_one1_run/tools/mr1_run.mjs Z14.req /home/emoore/CI
+mr1_run: 0 of 1080 records answered
+lane L33 Z14: 1080 requests, elapsed 0.8 s at 3 threads
+node:fs:448
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/home/emoore/CIRISHolon/.claude/data-tone/L33/Z34.tab'
+    at readFileSync (node:fs:448:20)
+    at lines (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/tools/one_host.mjs:54:22)
+    at table (file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/tools/one_host.mjs:56:64)
+    at file:///home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one1_runs/tools/one_host.mjs:96:44
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/emoore/CIRISHolon/.claude/data-tone/L33/Z34.tab'
+}
+
+Node.js v20.20.2

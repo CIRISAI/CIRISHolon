@@ -1,0 +1,6 @@
+G-COUNT box 15: 72 mirror modes, against 72
+G-COUNT box 21: 108 mirror modes, against 108
+G-COUNT box 27: 108 mirror modes, against 108
+G-COUNT box 33: 180 mirror modes, against 180
+P-COUNT (the cone exclusion dropped): box 27 gives 144 (it must give 144): CONVICTED
+G-COUNT GREEN; P-COUNT CONVICTED

@@ -1,0 +1,2 @@
+P-TURN (the spread one axis over, a_(j+1) on axis j, cell T2s1o0x12): G-TURN fails 648 of 648: CONVICTED
+G-TURN box 21 GREEN: 90 cells and the 3 G-ZERO tables, 0 of 60264 requests differ; P-TURN CONVICTED

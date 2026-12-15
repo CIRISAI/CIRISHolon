@@ -1,0 +1,4 @@
+grace-sched: 153546-38869e queued: holon:c131 turn-spread1 form P-CONV, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 153546-38869e running (cap 2.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_spread1_runs/../six_spin/sixspin_axes.mjs lev /home/emoore/CIRISHolon/.claude/data-tspread/L21/T2s1o0x12.req.ref T2s1o0x
+sixspin_axes lev: tag T2s1o0x12, L 21, turn [0.00006115497877039517,0.0000599586746266933,0.00006199181535291154], strength 0.5, place 0, 108 modes, 0 converged
+grace-sched: 153546-38869e done: rc 0, 31 s, need 0.03 GB (memory.peak 0.04, estimate 0.5)

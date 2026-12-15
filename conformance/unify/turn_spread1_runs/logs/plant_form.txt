@@ -1,0 +1,11 @@
+G-ONE: GREEN; cells where a light start is one rate at not more than half of the modes, by start: 0, 0, 0, 0, 0 of 270
+G-FORM: RED; the medians of g_i / G_(i) by rank lie from -12883.93075 to 1.06759; 1 of 270 cells outside [0.875, 1.125]
+G-AGREE: RED; r / r_k from 1.00144 to 12210.77378 at the 243 line cells; 1 outside [7/9, 9/7]
+the form's convergence (amendment 1): every mode of every cell converged
+G-SAME g_1: order in the turn 1.996, NaN, 1.994 on 15, 21, 27 (cells 2, NaN, 2): DIFFERS
+G-SAME g_2: order in the turn 2.005, NaN, 2.005 on 15, 21, 27 (cells 2, NaN, 2): DIFFERS
+G-SAME g_3: order in the turn 1.998, NaN, 1.998 on 15, 21, 27 (cells 2, NaN, 2): DIFFERS
+G-SAME g_4: order in the turn 2.003, NaN, 2.003 on 15, 21, 27 (cells 2, NaN, 2): DIFFERS
+G-SAME g_5: order in the turn 2.001, NaN, 2.000 on 15, 21, 27 (cells 2, NaN, 2): DIFFERS
+G-SAME: RED (g_1, g_2, g_3, g_4, g_5)
+plant form: CONVICTED

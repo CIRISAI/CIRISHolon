@@ -1,61 +1,66 @@
 # TF3-WALK-1: the three-flavour walk on the physical densities, with the full `Delta L = 2` rate, and the loop's root
 
-Campaigns 121 and 131. Draft for review; no instrument exists and no value of it has been computed. Records: `conformance/omega/tf3_walk1_runs/`.
+Campaigns 121 and 131. **FROZEN 2026-12-14** after one adversarial review (`tf3_walk1_prefreeze/REVIEW.md`, on the draft `760f2bed`: B 3,
+M 7, S 6, N 3), every finding applied in this one pass (`tf3_walk1_prefreeze/REVIEW_RESPONSE.md`). No instrument exists and no value
+of it has been computed. Records: `conformance/omega/tf3_walk1_runs/`.
 
 ## Seen
 
-DL2-WASH-1 (`DL2_WASH1_STAKE.md` with amendments 1 and 2; `DL2_WASH1_RESULTS.md`; `dl2_wash1_runs/READ1.txt`): at the cell, `A_off =
-+1.2540163e-3`; with the low-energy `Delta L = 2` term and the lighter states' on-shell washout of `perp`, W-ERASED on all three switch-on
-lines, `A_on = -1.2547087e-4` (`perp = l2`, L-zB) and `-8.8967966e-7` (`l3`); the window to `z = 60` already negative; S-R1 stands
-(`0.99979`). Its owed run is this one. The loop (`CELL_WIDTH1_STAKE.md`; `x_join.rs`): `n' = a (d / eta) A(kappa(n'))`, `kappa = c y^2
-sqrt(n' / h)`, `M = M_Pl / sqrt(h n')`, `r = J / (n' N_meas)`; at the cell `n' = 20356.383029616172`, `r = 1.597`
-(`FIRST_HEAT3_CELL_RESULTS.md`). BDP hep-ph/0401240 Appendix A, Eqs. (166) to (172), (185), (190), (193), (202), (212), (213), (215),
-opened at the PDF (`sha256 86e20748...`); Plümacher hep-ph/9604229 Eqs. (9), (10), (28) to (30). FIRST-HEAT-2 E1 (the lighter states,
-filled, short by `580` and `10.8` alone).
+DL2-WASH-1 (`DL2_WASH1_STAKE.md`, amendments 1 and 2, `DL2_WASH1_RESULTS.md`, `dl2_wash1_runs/READ1.txt`): at the cell `A_off =
++1.2540163e-3`; with the low-energy `Delta L = 2` term and the lighter states' on-shell washout, W-ERASED on all three switch-on lines,
+`A_on = -1.2547087e-4` (`perp = l2`, L-zB) and `-8.8967966e-7` (`l3`); the windows to `z = 60` `-1.6470473e-4` and `-1.0762124e-4`;
+S-R1 stands (`0.99979`). This is its owed run. The loop (`CELL_WIDTH1_STAKE.md`, `x_join.rs`): `n' = a (d / eta) A(kappa(n'))`, `kappa =
+c_k y_tau^2 sqrt(n' / h)`, `M = M_Pl / sqrt(h n')`, `r = J / (n' N_meas)`; at the cell `n' = 20356.383029616172`, `r = 1.597`
+(`FIRST_HEAT3_CELL_RESULTS.md`). BDP hep-ph/0401240 Appendix A, Eqs. (166) to (172), (185), (190), (193), (202), (205) to (216), opened at
+the PDF (`sha256 86e20748...`); Plümacher hep-ph/9604229 Eqs. (9), (10), (28) to (30). FIRST-HEAT-2 E1 (the lighter states alone, filled,
+short by `580` and `10.8`).
 
 ## 0. The spine
 
 `CIRISHolon.StraightLine.step5_no_change_no_matter`: with one travel per sector, a read unchanged from frame to frame leaves the sectors
-with one count; changing reads put them one frame apart. Here the travel is one map on the pair of sectors (the `Delta L = 2` processes
-turn leptons into antileptons). The first clause holds for it: with reads `R` keeping the trace and the start, the frame `(R x 1) E (1 x
-R)` iterated from a symmetric start leaves a sector-symmetric state before the last read, so the counts agree. G-SYM reads it with the
-read off. The case the run looks at is the second clause with the joint travel.
+with one count; changing reads put them one frame apart. Here the travel is one map on the pair (the `Delta L = 2` processes turn leptons
+into antileptons). The first clause carries over, argued here and read by G-SYM with the read off: with reads keeping the trace and the
+start, `(R x 1) E (1 x R)` iterated from a symmetric start leaves a sector-symmetric state before the last read, so the counts agree.
+The case the run looks at is the second clause with the joint travel.
 
 ## 1. The carrier
 
-Per sector `s` (lepton `l`, antilepton `b`) the excess `n_s` is a real symmetric `3 x 3` matrix in the lepton directions `(l1, l2, l3)`
-the three heavy states couple to (one Dirac mass, `first_heat2_prefreeze/REVIEW.md` M4): `M_j = M m1 / m_j`, `K_j = K m_j / m1`, `z_j =
-z m1 / m_j`, all three filled at `Z0` (the record's start). The record's grid, `edges_tau` rungs `32, 64, 128`, `p = 0.5`, the cell
-(`a = 1.1100728148769303`, `K = 2.8641865924810377`, `M = 1.7078e16` GeV, `kappa = 0.03936503864352331`), tan beta `50`. One frame is
-`R_b`, then `E` on the pair, then `R_l` (the lepton evolve-then-read, the antilepton read-then-evolve, as the record).
+Per sector (lepton `l`, antilepton `b`) the excess is a real symmetric `3 x 3` matrix in the directions `(l1, l2, l3)` the heavy states
+couple to (one Dirac mass, `first_heat2_prefreeze/REVIEW.md` M4): `M_j = M m1 / m_j`, `K_j = K m_j / m1`, `z_j = z m1 / m_j`, `r_j = m_j /
+m1`; all three filled at `Z0`. The record's grid (`geomspace(Z0, 60, 8000)` in `z`), `edges_tau` rungs `32, 64, 128`, `p = 0.5`, the
+cell (`a = 1.1100728148769303`, `K = 2.8641865924810377`, `M = 1.7078e16` GeV, `kappa = 0.03936503864352331`), tan beta `50`. A frame is
+`R_b`, then `E` on the pair, then `R_l` (lepton evolve-then-read, antilepton read-then-evolve, as the record).
 
-- **The read** on the direction `t = (sqrt p, sqrt(1 - p) cos phi, sqrt(1 - p) sin phi)`: `n += (exp(-kappa h) - 1)(t u^T + u t^T - 2
-  alpha t t^T)`, `u = n t`, `alpha = t . u`. At `p = 0.5`, `phi = 0` it is the record's read on `(l1, l2)` term for term (`c = (A - B)/2`).
-  `phi`, the direction of the read's `perp` part between `l2` and `l3`, is campaign 131's; **three lines read it: `phi = 0`, `pi/4`,
-  `pi/2`.**
-- **The travel `E`, exact over a frame.** Per element `ab`, with `e = exp(-(w_a + w_b)/2)`, `g = exp(-(q_a + q_b)/2)` over the frame and
-  `delta = n_l - n_b`: `n_l <- (n_l e + s) - (delta/2) e (1 - g)`, `n_b <- (n_b e + s) + (delta/2) e (1 - g)`, `s = sv_a / 2` on the
-  diagonal. This is `sigma = n_l + n_b` washed by `w` and fed by the whole source, `delta` washed by `w + q` (BDP Eqs. 205 to 213: the
-  `Delta L = 2` processes wash the net and keep the sum). One decay feeds one sector, `g/2` each, so `A = 2 f(128) - f(64)`, `f = n_M
-  Tr(n_l - n_b)` in units of `N_eq(0)` (the record's `A_phys`).
-- **`w_j`**, the inverse decays of state `j` on `l_j`: `(m1 / m_j) W(z_j; K_j)`, `W(z; K) = (K/4) z^3 K1(z)` (`w_1` is the record's `W`).
-  **`sv_j`**, the record's source `g_j = (m1 / m_j) D_j(z_j) x_j`, `x_j` by the record's exponential integrator in `z_j` on the record's
-  grid (at `j = 1` it is `walk::source(K)` in every bit), washed by `w_j`.
-- **`q_j = Delta W_j(z) F_j(z)`**, the `Delta L = 2` rate on `l_j` from `N_j` alone (orthogonal directions: no `N_i`-`N_j` interference),
-  at every `z` (no switch-on). `Delta W_j = c_j / z^2`, `c_j = omega_f (M / 1e10 GeV)(m_j / eV)^2` (DL2-WASH-1's, `F_susy = 2`).
-  `F_j(z) = (1/16) Int_0^inf dpsi psi^4 K1(psi) G(psi^2 / z_j^2)`, the thermal average (Plümacher Eqs. 9, 10; `sigma-hat = |M|^2_av /
-  (8 pi s)`) of `G(x) = (S + T)/(4 x^2)`, `x = s / M_j^2`, from the Born amplitudes with one Majorana state (derived here, `C = 3`, `C' =
-  3/2` fixed by BDP Eq. 202):
-  `S = (x^2/2)(B - (pi/c) delta(x - 1)) + (2/D)(x - (1 + x) ln(1 + x)) + x - ln(1 + x)` (s and u channels, `l phi-bar <-> l-bar phi`),
-  `T = x (x/(1 + x) + 2 ln(1 + x)/(x + 2))` (t and u channels, `l l <-> phi-bar phi-bar`; BDP Eq. 193), `B = 1/((x - 1)^2 + c^2 x^2)`,
-  `1/D = (x - 1) B`. The RIS subtraction is BDP's (Eq. 185, `(1/D^2 + 1/R^2) -> (1/D^2 + 1/R^2) - (pi/c) delta(x - 1)`). The width runs
-  with `s` (`c x`, two massless decay products), so `G(0) = 1` exactly and `q_j -> Delta W_j` at low temperature (`G = 1 - x/6 + O(x^2)`,
-  `F = 1 - 4/z_j^2 + ...`); `c = Gamma_j / M_j = y^2 / (4 pi)` (the supersymmetric width, doubled), `y^2 = m_j M_j / v_u^2 = m1 M /
-  v_u^2 = 1.2641` at the cell, one value for all three. With `1/D^2` in place of the subtracted `B`, `S` is Plümacher's Eq. (28) bracket (`a_j = 1`).
-- **The tail** past `Z1 = 60` to `Z_T = 60 x 2^15`: per rung, the frame's generator to second order, `Y' = L0 Y + S + (C Y + C_S)/(2 n_M
-  z)`, `L0 = L_Rl + L_E + L_Rb`, `C = [L_Rl, L_E] + [L_E, L_Rb]` (BCH of `R_l E R_b`; `h = 1/(n_M z)` on `edges_tau`), RK4 at step `1/4`,
-  `g_j` and `F_j` from tables on the step's points to `z_c = 1440` (`z_3 = 64.3`), past it `F_j = 1 - 4/z_j^2 + 1152 g2 / z_j^4` (`g2 = (71/12 - 3 (1 + c^2)/2)/4`) and `g_j =
-  0` with their remainders bounded and added to `tol` (`e_rest`). Richardson on the carried `f`.
+- **The read** on `t = (sqrt p, sqrt(1 - p) cos phi, sqrt(1 - p) sin phi)`: `n += (exp(-kappa h) - 1)(t u^T + u t^T - 2 alpha t t^T)`,
+  `u = n t`, `alpha = t . u`, the double commutator's exact frame. At `p = 0.5`, `phi = 0` it is the record's read on `(l1, l2)` term for
+  term. `phi` is campaign 131's; **three lines: `phi = 0`, `pi/4`, `pi/2`.** At `0` and `pi/2` the read leaves `l3`, `l2` untouched.
+- **The travel `E`, exact over a frame** (BDP Eqs. 205 to 213, linearised per sector): the inverse decays wash each sector's excess; the
+  s-channel `l phi <-> l-bar phi-bar` turns leptons into antileptons and washes `delta = n_l - n_b` only; the t-channel `l l <-> phi-bar
+  phi-bar` (and its conjugate) washes each sector, so the sum `sigma = n_l + n_b` too. Per element `ab`, with `e = exp(-(W_a + W_b)/2)`,
+  `g = exp(-(Q_a + Q_b)/2)` over the frame: `n_l <- (n_l e + s) - (delta/2) e (1 - g)`, `n_b <- (n_b e + s) + (delta/2) e (1 - g)`, `s
+  = SV_a / 2` on the diagonal. Tables: **`W_j = w_j + q_t,j`** (washes `sigma` and the source), **`Q_j = q_s,j`** (washes `delta` alone),
+  `SV_j` the source washed by `W_j`. One decay feeds one sector (`g/2` each), so `A = 2 f(128) - f(64)`, `f = n_M Tr(n_l - n_b)` in units
+  of `N_eq(0)` (the record's `A_phys`). The two-copy travel is the same unit with `W_j = w_j + q_j`, `Q_j = 0`.
+- **`w_j = (1/r_j) W(z_j; K_j)`**, `W(z; K) = (K/4) z^3 K1(z)`. **The source** `g_j = (1/r_j) D_j(z_j) x_j`, `x_j` by the record's
+  exponential integrator stepped between the grid's points in `z_j` (at `j = 1` it is `walk::source(K)` in every bit).
+- **`q_j = q_s,j + q_t,j`**, `q_{s,t},j = Delta W_j(z) F_{s,t}(z_j)`, from `N_j` alone (orthogonal directions: no interference), at every
+  `z`. `Delta W_j = c_j / z^2`, `c_j = omega_f (M / 1e10 GeV)(m_j / eV)^2` (DL2-WASH-1's, `F_susy = 2`). `F_{s,t}(z_j) = (1/16)
+  Int_0^inf dpsi psi^4 K1(psi) G_{s,t}(psi^2 / z_j^2)` (Plümacher Eqs. 9, 10, `sigma-hat = |M|^2_av / (8 pi s)`), `G_s = S / (3 x^2)`,
+  `G_t = T / (3 x^2)`, `x = s / M_j^2`, from the Born amplitudes of one Majorana state with the doublet contraction (weights `1 : 1 : 1`
+  for the direct, crossed and interference terms; `1/2` for the identical `phi-bar phi-bar`):
+  `S = (x^2/2)(B - (pi/c_N) delta(x - 1)) + (1/D)(x - (1 + x) ln(1 + x)) + x - ln(1 + x)`, `T = x^2/(1 + x) + x ln(1 + x)/(x + 2)`,
+  `B = 1/((x - 1)^2 + c_N^2 x^2)`, `1/D = (x - 1) B`. `2 S` and `2 T` are BDP Eqs. (190), (193) with `N_1` alone, and `T / x` is
+  Plümacher's Eq. (30) bracket; `S` and `T` each tend to `3 x^2 / 2` (BDP Eq. 202, `|M_+|^2 = |M_t|^2`), so `G_s(0) = G_t(0) = 1/2`. The
+  RIS subtraction is BDP's (Eq. 185). The width runs with `s` (`c_N x`, two massless products), keeping that limit exact; `c_N =
+  Gamma_j / M_j = y^2 / (4 pi)` (the supersymmetric width), `y^2 = m1 M / v_u^2 = 1.2641` at the cell, one value for all `j`. Series:
+  `G = G_s + G_t = 1 - x/6 + (55/36 - kappa_N/3) x^2 + (25/18 - 10 kappa_N/9) x^3 + ...`, `kappa_N = 1 + c_N^2`; the builder computes
+  `g_k` to `k = 21` by series arithmetic; `F = Sum g_k m_k / z_j^(2k)`, `m_k = 2^(2k - 1) Gamma(3 + k) Gamma(2 + k)` (`24`, `1152`,
+  `92160`, ...).
+- **The tail** past `Z1 = 60` to `Z_T = 60 x 2^15`, per rung: the frame's generator to second order, `Y' = L0 Y + S0 + (C Y + C_S)/(2 n_M
+  z)`, `L0 = L_Rl + L_E + L_Rb`, `C = [L_Rl, L_E] + [L_E, L_Rb]` (BCH of `R_l E R_b`, `[L_Rl, L_Rb] = 0`, `h = 1/(n_M z)`), RK4 at step
+  `h_T`: `1/4`, halved until every rate of the point times `h_T` is at most `0.35`. `g_j`, `F_{s,t}` from tables on the step's points and
+  midpoints to `z_c = 1440` (`z_3 = 64.3`); past `z_c`, `g_j = 0` and `F` the series to `k = 6`. `e_rest = max_j c_j / Z_T + Int_{z_c}^{Z_T}
+  Sum_j Delta W_j 2 |t_7(z_j)| dz + Sum_j N_j(z_c)` (the series' remainder bound of G-THERM; the undecayed count).
 
 ## 2. The read and the bar
 
@@ -64,57 +69,71 @@ e(A_on) + e(A_off) + e_T + e_rest`, `e = |r_top - r_mid| / |r_top|`. On each lin
 
 | branch | condition |
 |---|---|
-| W-NOT-READ | a gate red, or `tol > 0.02` |
+| W-NOT-READ | a gate red, or `tol` not finite, or `tol > 0.02` |
 | W-STANDS | `|R3 - 1| <= tol` |
 | W-RAISED | `R3 > 1 + tol` |
 | W-BAND | `R3 >= 1/1.15` |
-| W-REDUCED | `R3 > 0` |
-| W-ERASED | otherwise |
+| W-ZERO | `|R3| <= tol` |
+| W-REDUCED | `R3 > tol` |
+| W-ERASED | otherwise (`R3 < -tol`) |
 
-**The loop, on each line.** `f(n') = n' - a (d / eta) A_on(n')`, `A_on` walked directly at `kappa(n')`, `M(n')` (every rate and `c`
-moved with it), scanned at `n' = 2^k`, `k = 0..33`, each sign change with `A_on > 0` bisected to `2^-30` in `ln n'`; the largest root
-`n*`; scan points with `c >= 1` (BDP Eq. 216, `delta = 1`) are printed and carry no root. `r = J / (n* N_meas)`: L-MET `r` in `[1/2,
-2]`; L-LOW `r < 1/2`; L-HIGH `r > 2`; L-NO-ROOT no root with `A_on > 0`. The edges are FRAME-JOIN-1's J1. The read states a branch for
-`phi` only where the three lines fire one. **Forecast (counts zero):** W-ERASED and L-NO-ROOT on all three lines.
+**The loop, on each line.** `f(n') = n' - a (d / eta) A_on(n')`, `A_on` walked directly at `kappa(n')`, `M(n')` (every rate and `c_N`
+moved with it), at `n' = 2^(k/2)`, `k = 0..67`; a point's sign is resolved when its `e(A_on) + e_T + e_rest < 1`. Each sign change of
+`f` between resolved points with `A_on > 0` at both is bisected to `2^-30` in `ln n'`; around each interior minimum of `f / n'` between
+resolved points a golden-section search of twelve walks looks for a pair of roots. The largest root `n*`, `r = J / (n* N_meas)`: L-MET
+`r` in `[1/2, 2]`; L-LOW `r < 1/2`; L-HIGH `r > 2`; L-NO-ROOT no root with `A_on > 0`. Points with `c_N >= 1` (BDP Eq. 216: the
+subtraction needs `c_N < delta < 1`; their numerical check is at `delta = 0.1`) carry no root; a sign change across one is printed
+and not bisected. The maximum of `a (d / eta) A_on / n'` over the scan is printed. Edges: FRAME-JOIN-1's J1.
+
+**Each line takes one branch per table; the read states one for `phi` where the three lines agree, and W-SPLIT or L-SPLIT, with the
+three printed, where they do not. Forecast (counts zero):** W-ERASED and L-NO-ROOT on all three lines.
 
 ## 3. Gates (red means no read) and plants
 
 | gate | green when | plant, failing number |
 |---|---|---|
-| **G-DL2** (first) | in the record's normalisation (two-copy travel, `g` a sector, `A = (2 f(128) - f(64))/2`), lighter sources off, DL2-WASH-1's low-energy terms and switch-ons in `w`: `phi = 0` and `pi/2` give DL2-WASH-1's `A_on` for S-O2 and S-O3 on its three lines and its `A_off`, each within `e + e_DL2 + e_T + e_T,DL2` relative | the read on `t` with `sqrt(1 - p)` dropped: `A` moves by its own size |
-| G-PHYS | coupling off, lighter off: the physical walk's nets are the two-copy nets times `0.5` in every bit | P-PH: `s = sv` in place of `sv/2`: factor `2` |
-| G-SYM | read off: `Tr n_l = Tr n_b` in every bit, coupled and every source on | P-SYM: the lepton's `sv_1` raised one ulp: nonzero |
-| G-SRC | `j = 1` tables equal `walk::source(K)`'s in every bit; `w_j` equal DL2-WASH-1's on-shell term in every bit | P-SRC: `m1 / m_j` dropped: `sv_j` off by `m_j / m1` |
-| G-AMP | `S` and `T` against Simpson over `u` of `3 (s + u)(Re P_s + 1/(u - M^2))^2` and `(3/2) s (1/(t - M^2) + 1/(u - M^2))^2` (with `|P_s|^2` in closed form), relative `1e-10` at 12 points of `x` off the pole | P-AMP: `T`'s `2` on the log as `1`: off by `x/6` at small `x` |
-| G-THERM | `F_j` at `z_j = 60` against `1 - 4/z_j^2 + 1152 g2 / z_j^4` within `92160 |g3| / z_j^6` (`g3 = (83/15 - 14 (1 + c^2)/3)/4`); `F` at `c`, `c/2`, `c/4`, `c/8` at `z_j = 1` converges (`|F(c/4) - F(c/8)| <= 0.6 |F(c/2) - F(c/4)|`, first order `0.5`) | P-RIS: the subtraction dropped: `F` grows as `1/c`, ratio `2` |
-| G-TAIL, G-TAIL0, G-ODE, G-ARITH | DL2-WASH-1's bars, on this tail (G-ODE on the walk's frames over `[60, 120]` with the sources continued) | DL2-WASH-1 amendment 2's P-TAIL-NM; P-TAIL0; P-ODE-SIGN; P-ARITH |
-| G-K, G-PLAT, XD0 | kernel = referee (kernel mode) in every `OUT` bit; referee (platform) = the builder's general path in every bit; kept fragments by digest | P-K (last `OUT` word to its next `f64`); P-PLAT (`q` read one frame late); one byte |
-| G-LOOP | every term off but `w_1`, the loop reproduces `n' = 20356.383029616172` within `1e-5` relative (FIRST-HEAT-3 G-CELL's direct bar) | P-LOOP: `a = 1`: `n' = 1.68561e4` |
-| G-REC | each string at its file and line: the cell's row, DL2-WASH-1's `A` strings, `J`, `N_meas`, `eta`, `d`, the masses, BDP's `0.186` | P-REC: `2.24` read as `2.25` |
+| **G-DL2** (first) | two-copy travel in the record's normalisation (`g` a sector, `A = (2 f(128) - f(64))/2`), lighter sources off, DL2-WASH-1's low-energy terms and switch-ons in `W`: `phi = 0` and `pi/2` give DL2-WASH-1's windows to half a unit of their eighth printed figure, and its `A_on` (S-O2, S-O3, three lines) and `A_off` within `e + e_DL2 + e_T + e_T,DL2` relative | P-DL2: `phi = 0` read against S-O3's strings: `-1.2547e-4` against `-8.8968e-7` |
+| G-PHYS | the pair with `Q = 0`, lighter off: the nets are the two-copy nets times `0.5` in every bit | P-PH: `s = SV` in place of `SV/2`: factor `2` |
+| G-PAIR | one `E` on set states (`n_l`, `n_b` with every element nonzero, `e, g` in `(0, 1)`) against `sigma' = sigma e + SV`, `delta' = delta e g`, within `8 u` times the sum of the magnitudes of the terms | P-PAIR: `(1 - g)` as `(1 - g^2)`: `delta'` off by `delta e g (1 - g)` |
+| G-SYM | read off, every term and source on: `Tr n_l = Tr n_b` in every bit | P-SYM: the lepton's `SV_1 (1 + 2^-20)`: off by `2^-20 Sum SV_1 / 2` |
+| G-SRC | `j = 1` tables equal `walk::source(K)`'s and `w_j` DL2-WASH-1's on-shell term, in every bit | P-SRC: `1/r_j` dropped from `w_j`: off by `r_j` |
+| G-AMP | `S`, `T` against Simpson over `u` of `(s + u)(|P_s|^2 + 1/u'^2 + Re P_s / u')` (`|P_s|^2` in closed form) and `(s/2)(1/t'^2 + 1/u'^2 + 1/(t' u'))`, relative `1e-10` at 12 points of `x` off the pole | P-AMP: `T` without the `1/2`: `G_t(0) = 1` against `1/2` |
+| G-THERM | (i) `F` at `z_j = 60` and `200` against the series to `k = 6` within `2 |t_7| +` the quadrature's halving difference, the bound holding where the printed ratios `|t_(k+1) / t_k|` stay at most `1/2` for `k = 7..20`; (ii) `F(c_N)`, `F(c_N/2)`, `F(c_N/4)`, `F(c_N/8)` at `z_j = 1`: `|F(c_N/4) - F(c_N/8)| <= 0.6 |F(c_N/2) - F(c_N/4)|` (first order gives `0.5`) | P-RIS: the subtraction dropped: `F` grows as `1/c_N`, ratio `2` |
+| G-TAIL | at every point read, `h_T` and `h_T/2`: green when `|t_(h/2) - t_h|` is below G-TAIL0's bound, else the contraction from `2 h_T` over `h_T/2` at least `8`; `e_T = |t_(h/2) - t_h| / (15 |A|)` | P-TAIL-NM: `n_M` dropped from `1/(2 n_M z)` in the `h_T/2` run: `f` moves by its order part |
+| G-TAIL0 | the tail with every rate and source off: `f` moves at most `48 N_T u M_Y`, `M_Y = n_M max |Y(Z1)|` | P-TAIL0: the washout left on |
+| G-ODE | the walk's frames on `[60, 120]` (sources continued) against the tail, DL2-WASH-1's rule: every rate times `2^k`, `k` in `[floor(log2(1/I)) - 2, ceil(log2(1/I)) + 2]` and `0`, `I = max_j Int_60^120 (W_j + Q_j)`; the increment of the Richardson `f` within `e(walk) + e_T` at the smallest `k` whose order part (with `C` against without) exceeds `10` times that; red if none | P-ODE-SIGN: `C` with its sign flipped |
+| G-ARITH | the tail in the host against the Rust referee within `64 x 2^-52` times the step count; the closed forms within `64 x 2^-52` | P-ARITH: `omega_f`'s last bit |
+| G-K, G-PLAT, XD0 | kernel = referee (kernel mode) in every `OUT` bit; referee (platform) = the builder's general path in every bit; kept fragments by digest | P-K: last `OUT` word to its next `f64`; P-PLAT: `Q` read one frame late; one byte |
+| G-LOOP | every term but `w_1` off, the loop's root is `n' = 20356.383029616172` within `1e-5` relative (FIRST-HEAT-3 G-CELL's bar) | P-LOOP: `a = 1`: `n' = 1.68561e4` |
+| G-REC | each string at its file and line: the cell's row, DL2-WASH-1's strings, `J`, `N_meas`, `eta`, `d`, the masses, BDP's `0.186` | P-REC: `2.24` read as `2.25` |
 
 ## 4. Printed beside, deciding nothing
 
-`F_susy = 3`, `1`; the constant width (BDP Eq. 167); the two-copy travel; lighter sources off; `q` off (the lighter sources alone); each
-line at `a = 1` and `3.53`; `F_j(z)` at `z_j = 0.1, 1, 3, 10, 30`; each row's `sigma` at `Z_T` (the sum the coupling keeps).
+`F_susy = 3`, `1`; the constant width (BDP Eq. 167) against the running width at every point, the regime's measure; the two-copy travel;
+lighter sources off; `q` off; each line at `a = 1` and `3.53`; `F_s`, `F_t` at `z_j = 0.1, 1, 3, 10, 30`; `min_z (W_j + Q_j)`; each row's
+`sigma` at `Z_T`; `Sum SV_j` with `W_j = 0` against `N_j(Z0) - N_j(60)`.
 
 ## 5. Instrument
 
-A fork of lane W2 on pages of its own (`fork_tf3/`: every fragment kept by digest, the memory line raised, one unit `g0_tf3walk.wat`
-with ten tables `H, W1..3, Q1..3, SV1..3`, the pair of states, the read and `E` above, `$a_exp`), specified by `SPEC_S1X_AMEND8_A5.md`
-committed alone before the build; its referee `walkw_tf3.rs` (kernel and platform modes); the builder `x_tf3.rs` in crate 4 (sources,
-rates, `F_j`, tables, the tail's tables, the general path); one example `tf3` (tables, referee, tail); the host `gate_w/tf3.mjs` (gates,
-read, loop, tail). Processor only, through the scheduler, its own data root. The read is made twice in order and the bytes compared.
+Kernel tier: hand-written WebAssembly on the processor (the lead's brief: processor only). A fork of lane W2 on pages of its own
+(`fork_tf3/`: every fragment kept by digest, the memory line raised, one unit `g0_tf3walk.wat`: ten tables `H, W1..3, Q1..3, SV1..3`, the
+pair, the read and `E` above, `$a_exp`), specified by `SPEC_S1X_AMEND8_A5.md` committed alone before the build; its referee `walkw_tf3.rs`
+(kernel and platform modes); the builder `x_tf3.rs` in crate 4 (sources, rates, `F`, tables, the tail's tables, the general path); one
+example `tf3`; the host `gate_w/tf3.mjs` (gates, read, loop, tail). Through the scheduler, its own data root. Cost: a cell is `3 x 2 x 1800
+n_M` frames of the pair (`806,400` frame-steps), `24,000` thermal integrals and `3 x 4` tails; the read is `3` cells, the loop at most
+`3 x (68 + 30 k + 12 m)` cells for `k` roots and `m` minima, the beside rows about `30`, the gates about `40`. Made twice in order, bytes
+compared.
 
 ## 6. Owed beside every outcome
 
-The supersymmetric off-shell amplitudes (here `F_susy` times the Standard Model's propagator structure); the three heavy states' own
-CP-odd terms at `O(h^4)` (zero for one Dirac mass, FIRST-HEAT-2 R E2); the flavour structure that fixes `phi` (131).
+The supersymmetric off-shell amplitudes (here `F_susy` times the Standard Model's propagator structure); the flavour structure that fixes
+`phi` (131).
 
 ## 7. Prior art
 
-BDP hep-ph/0401240 (the subtracted rate, Eqs. 185 to 215); Plümacher hep-ph/9604229 (the reduced cross sections); Barbieri, Creminelli,
-Strumia, Tetradis hep-ph/9911315; Engelhard, Grossman, Nardi, Nir hep-ph/0612187 (`PRIOR_ART.md` C16). The results note carries the
-pass of `PRIOR_ART.md` and the searches.
+BDP hep-ph/0401240 (the subtracted rate); Plümacher hep-ph/9604229 (the reduced cross sections); Barbieri, Creminelli, Strumia,
+Tetradis hep-ph/9911315; Engelhard, Grossman, Nardi, Nir hep-ph/0612187 (`PRIOR_ART.md` C16). The results note carries the pass of
+`PRIOR_ART.md` and the searches.
 
 misfits: M-SOLVED-THEN-PREDICTED, M-BAR-FROM-THE-READ, M-CONTROL-CANNOT-FAIL, M-PLANT-OBS, M-PLANT-SECTOR, M-FIRST-VIOLATION-ONLY,
 M-IDLE-CALIBRATED-TIMEOUT, M-JOINT-PASS-REGION, M-HUGE-TIMES-TINY, M-LOOP-BLIND, M-PROVENANCE-OVERREACH
@@ -122,12 +141,12 @@ M-IDLE-CALIBRATED-TIMEOUT, M-JOINT-PASS-REGION, M-HUGE-TIMES-TINY, M-LOOP-BLIND,
 - **M-BAR-FROM-THE-READ.** Edges `0`, `1`, `1/1.15`, `0.02`, `1/2`, `2`, the measured errors; none from a value of this stake.
 - **M-CONTROL-CANNOT-FAIL, M-PLANT-OBS, M-PLANT-SECTOR.** Each plant is nonzero in the sector the plant acts on (tables, the pair, the
   rate, the tail, the records, the loop) and changes what its gate compares, with its failing number.
-- **The regime.** Boltzmann statistics with BDP's subtraction, the running width, `c < 1` for the loop; `F_susy` in the supersymmetric limit.
+- **The regime.** Boltzmann statistics with BDP's subtraction and the running width, `c_N < 1`; `F_susy` in the supersymmetric limit.
 - **M-FIRST-VIOLATION-ONLY.** Every gate prints every red row. **M-IDLE-CALIBRATED-TIMEOUT.** The scheduler's timeout senses nothing.
-- **M-JOINT-PASS-REGION.** Each line takes one branch per table; the read states one for `phi` only where the three agree.
+- **M-JOINT-PASS-REGION.** Each line takes one branch per table; the read states one for `phi` where the three agree, else SPLIT.
 - **M-LOOP-BLIND.** "Loop" names the record's closed iteration of the join (`n'` against the excess); no holonomy is read.
 - **M-PROVENANCE-OVERREACH.** A digest names the file it was taken of and nothing beside it.
-- **M-HUGE-TIMES-TINY.** `exp` of a complete washout underflows to the exact `0`; every rate of the tail times its step `1/4` stays
-  below `0.1` (`q_3(60) = 0.30`, `w_3` at its peak `0.21`, `kappa = 0.039`); the sources enter from tables, never through a stiff step.
+- **M-HUGE-TIMES-TINY.** `exp` of a complete washout underflows to the exact `0`; every rate of the tail times `h_T` is at most `0.35`
+  (at the cell `q_3(60) h = 0.076`, the third state's own washout at its peak `0.21`, `kappa h = 0.0098`); the sources enter from tables.
 
 witness: `CIRISHolon.StraightLine.step5_no_change_no_matter`

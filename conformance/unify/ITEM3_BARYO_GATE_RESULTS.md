@@ -13,12 +13,14 @@
 | **G-BG0 (Unitarity)** | $\|U^\dagger U - I\|_F < 10^{-14}$ | `3.93e-17` | **GREEN** |
 | **G-BG1 (Inclusive sum rule)** | $\max_i |\sum_j (P_{ij} - \bar{P}_{ij})| < 10^{-14}$ | `5.55e-17` | **GREEN** |
 | **G-BG2 (Equilibrium Sakharov zero)** | $|\Delta Q_{\text{eq}}| = |\frac{1}{3} \sum_{i,j} P_{ij} q_j| < 10^{-14}$ | `1.39e-17` | **GREEN** |
-| **G-BG3 (Nonequilibrium from $N$)** | $\Delta Q(N) = P(N \to L) - P(N \to \bar{L}) \neq 0$ | **`+0.46540168`** | **GREEN** |
+| **G-BG3 (Nonequilibrium from $N$)** | $\Delta Q(N) = P(N \to L) - P(N \to \bar{L}) \neq 0$ | **`+0.23270084`** (CP contrast `ΔQ(U) - ΔQ(U^T) = +0.46540168`) | **GREEN** |
 
 - Branching probabilities from neutral state $N$ ($i = 0$):
-  - $P(N \to L) = 0.339507$
-  - $P(N \to \bar{L}) = 0.106806$
-  - Charge-weighted directional asymmetry: $\Delta Q = +0.46540168$ (exact reversal under $H_u \to H_u^T$ / $C$-conjugation).
+  - $P(N \to N) = 0.553725$
+  - $P(N \to L) = 0.339488$
+  - $P(N \to \bar{L}) = 0.106787$
+  - Single-sector charge asymmetry: $\Delta Q(N) = P(N \to L) - P(N \to \bar{L}) = +0.23270084$.
+  - CP-conjugate contrast under $H_u \to H_u^T$: $\Delta Q(U) - \Delta Q(U^T) = 2 \Delta Q(N) = +0.46540168$.
 
 ---
 

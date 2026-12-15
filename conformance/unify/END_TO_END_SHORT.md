@@ -1,7 +1,7 @@
 # End to end, short
 
 The ledger is `END_TO_END.md`. This page is the chain in seven links, one sentence each, with the theorems and one word:
-**proved** (a theorem in Lean), **read** (a run on the kernel), **owed** (a run or derivation not yet made). The Lean file is
+**proved** (a theorem in Lean), **read** (a run on the kernel), **owed** (a run or a derivation the record does not hold). The Lean file is
 `lean/CIRISHolon/EndToEndShort.lean`: one theorem, `short_chain`, that states the links from the files that prove them; its two
 hypotheses are named, NU-DOSE-1's rows (`NuThirdRead.Rows`) and the ruled principles (`EndToEnd.Ruled`); zero errors, on
 `propext`, `Classical.choice` and `Quot.sound`; a copy with the gap ratio's `33.36` turned to `33.37` fails the checker.

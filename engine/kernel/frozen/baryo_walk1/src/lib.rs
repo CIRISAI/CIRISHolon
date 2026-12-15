@@ -3,6 +3,7 @@
 #![allow(dead_code, unused_imports)]
 pub mod x_heat;
 pub mod x_dl2;
+pub mod x_tf3;
 pub mod x_fill1;
 pub mod x_heat2;
 pub mod x_join;

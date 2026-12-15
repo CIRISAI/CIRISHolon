@@ -82,7 +82,7 @@ read is the walker's unitary `V^r_+- = P_off + P_on e^(-+ i theta s_n) = K0 -+ i
   at `eps`. Rounding moves `ln F(t)` by at most `(6 n + 1) eps t / F_min` after `t` beats; the slope over beats 22 to 171
   moves by at most `1.930086` times the per-beat bound (`sum |t - tbar| t / sum (t - tbar)^2` over that window).
   `z_G = 1.930086 (6 n + 1) eps / F_min`, `n = 64`, `eps = 2^-52`, `F_min` the smaller of the pair's two least `F` over
-  beats 1 to 171 (G-RANGE refuses below `0.25`). At `F_min = 0.5`, `2 z_G = 6.6343e-13`.
+  beats 1 to 171 (G-RANGE refuses below `0.25`). At `F_min = 0.5`, `2 z_G = 6.5999e-13` (corrected from a slip, `6.6343e-13`, in the freeze commit f520bbae, before any code or read).
 
 ## The staked line, M3K (exactly one branch fires)
 

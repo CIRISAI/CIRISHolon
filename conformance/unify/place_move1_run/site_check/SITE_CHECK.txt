@@ -1,0 +1,18 @@
+SITE CHECK SW1 (sw1.tab, h = 0, 64 beats): 1080 modes; sector weight moved (off class 0 over z_W) on 972, still on 108
+  on the 972 that moved: largest sector weight off class 0 2.222e-1; largest SITE weight off class 0 2.222e-1
+  on the 108 that stayed: largest sector weight off class 0 6.095e-17; largest SITE weight off class 0 6.589e-17
+  sector weight moved, in ninths (9 x largest, rounded to 1e-4): 2: 612, 1: 360
+  total weight on the three site classes, smallest over modes and beats: 0.500000000000
+  first beat with class 0 under 1/2: site classes on 612 modes (median 1), sector classes on 612 modes (median 1); same beat on 612
+SITE CHECK SWP (swp.tab, h = 0, 64 beats): 1296 modes; sector weight moved (off class 0 over z_W) on 1224, still on 72
+  on the 1224 that moved: largest sector weight off class 0 7.917e-1; largest SITE weight off class 0 7.917e-1
+  on the 72 that stayed: largest sector weight off class 0 1.511e-15; largest SITE weight off class 0 5.264e-5
+  sector weight moved, in ninths (9 x largest, rounded to 1e-4): 2: 504, 1: 288, 2.9567: 126, 2.6127: 126, 2.3063: 90, 3.3008: 36
+  total weight on the three site classes, smallest over modes and beats: 0.500000000000
+  first beat with class 0 under 1/2: site classes on 774 modes (median 1), sector classes on 774 modes (median 1); same beat on 774
+SITE CHECK SX0 (sx0.tab, h = 0, 64 beats): 432 modes; sector weight moved (off class 0 over z_W) on 432, still on 0
+  on the 432 that moved: largest sector weight off class 0 1.000e+0; largest SITE weight off class 0 1.000e+0
+  on the 0 that stayed: largest sector weight off class 0 0.000e+0; largest SITE weight off class 0 0.000e+0
+  sector weight moved, in ninths (9 x largest, rounded to 1e-4): 9: 378, 8: 18, 8.9997: 9, 8.953: 9, 7.9998: 9, 7.9995: 9
+  total weight on the three site classes, smallest over modes and beats: 1.000000000000
+  first beat with class 0 under 1/2: site classes on 432 modes (median 4), sector classes on 432 modes (median 4); same beat on 378

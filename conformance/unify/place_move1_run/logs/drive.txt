@@ -1,0 +1,8 @@
+digests bound
+G-ZERO green, plant P1 convicted
+G-LINE and G-BITS kept green (amendment 3 rerun)
+G-STILL (i), (ii) and G-COPIES green, plants G-COPIES (eps = 1) and P-HAND convicted
+BRANCH MOVE-AT-n n 48 c 1.153e-3
+BRANCH MOVE-AT-n n 24 c 1.044e-3
+BRANCH MOVE-AT-n n 13.5 c 5.030e-2
+READ-DONE

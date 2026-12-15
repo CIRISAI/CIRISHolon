@@ -1,0 +1,5 @@
+digests bound
+G-ZERO green, plant P1 convicted
+G-LINE green, plant P-LINE convicted
+G-BITS green, plant P-BITS convicted
+STOP at gstill

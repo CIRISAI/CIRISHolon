@@ -1,0 +1,5 @@
+G-LINE E1 (amendment 2, the folded line): split 432 (2 pi eps: 378, 6 pi eps: 54, off the line: 0; folded: 216), unsplit 864; largest departure 2.576e-14 against 6.39e-14: GREEN
+G-LINE E2 (amendment 2, the folded line): split 432 (2 pi eps: 378, 6 pi eps: 54, off the line: 0; folded: 243), unsplit 864; largest departure 1.954e-14 against 6.39e-14: GREEN
+G-LINE E3 (amendment 2, the folded line): split 432 (2 pi eps: 378, 6 pi eps: 54, off the line: 0; folded: 369), unsplit 864; largest departure 2.642e-14 against 6.39e-14: GREEN
+G-LINE E2 [P-LINE] (amendment 2, the folded line): split 432 (2 pi eps: 0, 6 pi eps: 0, off the line: 432; folded: 0), unsplit 864; largest departure 1.000e-6 against 6.39e-14: RED
+plant P-LINE CONVICTED

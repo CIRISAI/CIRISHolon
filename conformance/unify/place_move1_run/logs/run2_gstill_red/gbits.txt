@@ -1,0 +1,30 @@
+br3ref cw: tag BT1, eps 1.068496475e-2, start B_0, 64 beats; 96 requests, 0 modes skipped
+br3ref cw: tag BT1, eps 1.068496575e-2, start B_0, 64 beats; 96 requests, 0 modes skipped
+grace-sched: 141857-454702 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs BT1.req /home/emoore/C
+mr1_run: 96 of 96 records answered
+grace-sched: 141858-baba66 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 141859-e49367 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs BP1.req /home/emoore/C
+mr1_run: 96 of 96 records answered
+G-BITS BT1.tab against BT1.ref.tab: 96 series, 0 differ in some bit: GREEN
+G-BITS BP1.tab against BT1.ref.tab: 96 series, 96 differ in some bit: RED
+plant P-BITS CONVICTED
+br3ref cw: tag BT2, eps 2.136992950e-2, start B_0, 64 beats; 96 requests, 0 modes skipped
+br3ref cw: tag BT2, eps 2.136993050e-2, start B_0, 64 beats; 96 requests, 0 modes skipped
+grace-sched: 141900-415a9a running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs BT2.req /home/emoore/C
+mr1_run: 96 of 96 records answered
+grace-sched: 141902-711628 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 141903-608b8c running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs BP2.req /home/emoore/C
+mr1_run: 96 of 96 records answered
+G-BITS BT2.tab against BT2.ref.tab: 96 series, 0 differ in some bit: GREEN
+G-BITS BP2.tab against BT2.ref.tab: 96 series, 96 differ in some bit: RED
+plant P-BITS CONVICTED
+br3ref cw: tag BT3, eps 4.273985900e-2, start B_0, 64 beats; 96 requests, 0 modes skipped
+br3ref cw: tag BT3, eps 4.273986000e-2, start B_0, 64 beats; 96 requests, 0 modes skipped
+grace-sched: 141904-25ec52 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs BT3.req /home/emoore/C
+mr1_run: 96 of 96 records answered
+grace-sched: 141906-e6d24e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1.5)
+grace-sched: 141907-a06eeb running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs BP3.req /home/emoore/C
+mr1_run: 96 of 96 records answered
+G-BITS BT3.tab against BT3.ref.tab: 96 series, 0 differ in some bit: GREEN
+G-BITS BP3.tab against BT3.ref.tab: 96 series, 96 differ in some bit: RED
+plant P-BITS CONVICTED

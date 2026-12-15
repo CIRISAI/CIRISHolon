@@ -1,0 +1,9 @@
+br3ref pin: 1296 modes, 7776 requests, place 0, plane shifted 0 half-cells, second read 0 half-cells on
+grace-sched: 134558-4b6f63 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs pin.req /home/emoore/C
+mr1_run: 7776 of 7776 records answered
+G-ZERO pin.tab: (1.194707e-1 within 5e-8, <= z_R, <= z_R) on 1296 of 1296 modes; Gamma_1 in [1.1947071e-1, 1.1947071e-1]; other classes at most 4.579e-13 (z_R 1.364e-11): GREEN
+br3ref pin: 1296 modes, 7776 requests, place 0, plane shifted 0 half-cells, second read 0 half-cells on
+grace-sched: 135106-9edc41 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-lambdastar/conformance/unify/place_move1_run/../break_rank_one1_run/tools/mr1_run.mjs pinp.req /home/emoore/
+mr1_run: 192 of 192 records answered
+G-ZERO pinp.tab: (1.194707e-1 within 5e-8, <= z_R, <= z_R) on 0 of 32 modes; Gamma_1 in [1.3888451e-2, 1.3888451e-2]; other classes at most 1.389e-2 (z_R 1.364e-11): RED
+plant P1 CONVICTED

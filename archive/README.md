@@ -390,3 +390,9 @@ result as written on the day.
 | [papers/drafts](2026-12-15f/papers/drafts/) | carrier and whole drafts, draft ledgers and proposed prior art | [V](../papers/V.md) and [VI](../papers/VI.md) |
 | [papers/tower](2026-12-15f/papers/tower/) | collected edition, build, reviews, task list and original ledger | [Tower PDF](2026-12-15f/papers/tower/tower.pdf) and [live ledger](../papers/CLAIMS.tsv) |
 | [STEELMAN.md](2026-12-15f/STEELMAN.md), [README.md](2026-12-15f/README.md), [CLAUDE.md](2026-12-15f/CLAUDE.md) | steelman and navigation before the six-paper recast | [Steelman](../STEELMAN.md) and [series](../papers/README.md) |
+
+## 2026-12-15g
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [GANTT.md](2026-12-15g/GANTT.md) | Consolidated 112-task graph before publication milestones | [Publication lanes and full graph](../GANTT.md) |

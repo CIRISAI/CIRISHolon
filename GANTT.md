@@ -1,10 +1,54 @@
-# Dependencies and parallel work toward 18/18
+# Publication milestones and parallel work toward 18/18
 
-**Split the work by shared results, not by scorecard order.** The kernel, physical state,
-heavy spectrum and thermal history each serve several rows. Give each shared result one
-owner. Consumers can build their proofs and controls against the interface independently.
+**Draft Papers I–III in parallel. Target one charged excitation for the first physics result
+(M3) and the common effective cone for the flagship result (M4).** Start the kernel,
+microscopic rule and one-price work together. Each lane advances when its prerequisites hold.
 
-## Work that can start independently
+## Publication milestones
+
+Counts are cumulative research requirements. Read across for the evidence needed to accept
+each claim. A milestone gates the claim, not the start of work on later milestones.
+
+| Milestone | Total | Tasks added at this milestone | Evidence required |
+|---|---:|---|---|
+| M1 · Mathematical foundations | 3 | F8–F10 | [I](papers/I.md) walk and returns, [II](papers/II.md) beat and copies, [III](papers/III.md) predictive closure: audit the proofs and replay the computations each paper cites. |
+| M2 · Interacting theory | 8 | A9–A12, A14 | [IV](papers/IV.md): derive the sectors, stationary state and observables from one encounter rule and reproduce the interacting return. |
+| M3 · Charged excitation | 20 | A1–A8, A13, B5, B6, B17 | [V](papers/V.md): identify an isolated massive charged pole with nonzero residue, normalized charge, spin, statistics and controlled low-momentum dispersion across volumes. |
+| M4 · Common cone (Debt 1) | 35 | B1–B4, B7–B16, F3 | [V](papers/V.md): identify the independent transverse pole, prove `Zx(s) ZE = ZB Zt(s)` for every relevant species in the physical limit and relate the common speed to the causal bound. |
+| M5 · Full programme (18/18) | 112 | B18–B27, C1–C28, D1–D14, E1–E17, F1–F2, F4–F7, F11–F12 | Complete flavour in V and [unification and sky in VI](papers/VI.md). Assemble the cell-to-sky proof and reconcile every scorecard row with its evidence. |
+
+## Six parallel lanes through M4
+
+Each of the 35 tasks has one owner. **Common read = A8 + A13 + A14.** Both pole
+calculations use that same state, operator and limit order. B17 supplies both with one charge convention.
+
+| Lane | Count | Start independently | Handoffs and joins |
+|---|---:|---|---|
+| Kernel | 8 | A1, A2, A3, A5 | A1–A3 → A4. A4 and A5 release A6; add A12 for A7. A6 and A7 → A8. |
+| Microscopic foundations | 6 | A9, A10 | Together release A11 and A12, then A13 and A14 in parallel. A14 completes the microscopic derivation for M2. |
+| One-price mechanism | 5 | B1, B2, B3, F3 | All four → B4. Its first cone join is B13. |
+| Charged spectrum | 4 | Prepare charged sources and pole controls. | A9 and A10 release B6 and B17 in parallel. Both plus the common read → B5 (M3) → B9. |
+| Gauge dynamics and cone | 9 | Prepare transverse sources and Ward controls. | A9 and A10 → B7. B7, B17 and the common read release B8, B10 and B11 in parallel. Both poles (B5, B8) release B12 and B15. |
+| Verification | 3 | F8, F9, F10 on existing claims | Check implementation, replay and proof hypotheses alongside each new result. Count the three IDs once and extend coverage at every milestone. |
+
+**Final cone join:** B4, B9, B10, B11, B12 and B15 → B13 (residual) → B14 (limit)
+→ B16 (Lean theorem). The transverse lane can reach B8 without waiting for B5.
+
+## Manuscripts and review in parallel
+
+These publication tasks sit outside the 112 research IDs. Apply them per submission in the
+[six-paper series](papers/README.md).
+
+- Draft the common notation and the three foundation manuscripts together. Paper III’s abstract closure proof can proceed independently of the cubic examples.
+- State each theorem with its hypotheses and proof. Check attribution against [prior art](PRIOR_ART.md) and primary sources. Map claims, regimes and excluded mechanisms to the [ledger](papers/CLAIMS.tsv).
+- For each computational paper, supply the operator, kernel digest, replay commands, controls and error bounds. Obtain independent reproduction of a principal interacting result for IV.
+- Complete adversarial scientific review and resolve findings against the evidence before submission.
+
+## Full programme lanes
+
+The nine lanes below cover all 112 tasks, including the six-lane publication effort above.
+Start independent work on the spectrum, matter and sky alongside M1–M4. The A–F tables
+give the prerequisites for accepting each result.
 
 | Lane | Work to split across separate worktrees | Shared result |
 |---|---|---|

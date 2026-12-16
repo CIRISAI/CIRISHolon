@@ -27,3 +27,13 @@ the diagnostic. Otherwise report both signed slopes as `Y-CROSSING`.
 
 This measures propagation along y in one sector. It supplies neither the
 massive charged speed at rest nor a transverse gauge speed.
+
+---
+*Audit footer, added 2026-12-16 for `Audit/prereg_audit.py`; nothing above moved. This diagnostic was superseded before it was built, so none of it ran.*
+
+witness: `StraightLine.span_beat` (six half-cell steps on each axis in a beat)
+
+**misfits:** M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE.
+- **M-PLANT-OBS.** The plant was never run, so it has convicted nothing.
+- **M-PLANT-SECTOR.** The sector the plant acts on is nonzero in both normalized spinors `(1, ±i)` with equal copies, the only two waves the diagnostic reads.
+- **M-BARE-CHARGE.** The amendment says it supplies no massive charged speed. No bare charged pair is read.

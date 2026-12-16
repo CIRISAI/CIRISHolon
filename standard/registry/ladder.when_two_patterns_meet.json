@@ -1,0 +1,82 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "ladder.when_two_patterns_meet",
+  "name": "when two patterns meet",
+  "plain": "Two patterns drawn side by side through one beat, with the six turns they give each other at the edge middles or the face middles of the cell. The order of the hops and the places of the turns are proved (RelationalEndToEnd.lean); the closed braid, the return paths and the link between neighbours are diagrams, and no particle speed is read from them.",
+  "status": "illustration",
+  "standing": "rung",
+  "carrier": {
+    "state": "the beat's fifteen hops drawn as a closed braid of two strands, its six contacts on one kept reader, then twenty-seven smaller blocks, three along each direction",
+    "unit_log10_m": -35
+  },
+  "step": {
+    "kind": "generated"
+  },
+  "below": [
+    {
+      "id": "ladder.one_read_shared",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "lean/CIRISHolon/CubeWalk.lean",
+      "note": "a frame has five hops, and three frames carry the forward component three cells along each direction"
+    },
+    {
+      "path": "lean/CIRISHolon/RelationalEndToEnd.lean",
+      "note": "the two schedules of six contacts, each made of reflected pairs, and the zero overlap of the two records after six turns on one kept reader"
+    },
+    {
+      "path": "lean/CIRISHolon/ClosedGroup.lean",
+      "note": "the cell's length, from which the beat's length is drawn"
+    }
+  ],
+  "views": [
+    {
+      "id": "picture",
+      "reads": "the rung's marks at the zoom's metres per pixel"
+    }
+  ],
+  "reads": [
+    {
+      "id": "picture/holon_draw",
+      "readers": [
+        {
+          "id": "holon_draw",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "what drawing a tile coarse may move against drawing it fine: the draw allocator's tolerance (Acuity, eps_px). It is not a bound on the picture's faithfulness to the holon.",
+            "bound": 1.0,
+            "unit": "px"
+          },
+          "reads": [
+            "picture"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "rung": "when two patterns meet",
+    "marks": [
+      "rod",
+      "sphere"
+    ],
+    "span_z": [
+      -35.65,
+      -35.45
+    ],
+    "join_below": "cut",
+    "join_above": "cut",
+    "label": "illustration, not computed"
+  }
+}

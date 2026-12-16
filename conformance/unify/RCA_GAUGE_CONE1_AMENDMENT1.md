@@ -45,3 +45,14 @@ A quantity `x` converges when `|x(24) - x(18)| <= |x(18) - x(12)|` and `|x(24) -
 ## A7. Instrument
 
 Node host `conformance/unify/rca_gauge_cone1/run.mjs`: the referee's `6 x 6` algebra in double precision, and the kernel `engine/kernel/kernel_relational_simd.wasm` (sha256 `9bbe340a...d6cdd`) for G-GC0.
+
+---
+*Audit footer, added 2026-12-16 for `Audit/prereg_audit.py`, with the results in view; no definition, gate, bar, plant, branch or number above moved.*
+
+witness: none (this amendment fixes definitions, one bar and one branch; its gates are numeric and none is a Lean theorem)
+
+**misfits:** M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE, M-PROVENANCE-OVERREACH.
+- **M-PLANT-OBS.** P-GC0 and P-GC3 ran on this instrument and were convicted (`1.997e-2` against `1e-2`; `3.629` against `1e-3`). P-GC1 was not taken, because its gate is red.
+- **M-PLANT-SECTOR.** For P-GC0 the sector the plant acts on is nonzero in the 16 plane waves it steps, and for P-GC3 in the `72 x 72` operator's `x` hops: each plant moved its own read past its bar.
+- **M-BARE-CHARGE.** "Charged speed" names a one-body band of `U(k)`. No bare charged pair is read.
+- **M-PROVENANCE-OVERREACH.** The sha256 names the kernel's bytes and nothing else.

@@ -1301,6 +1301,20 @@ about any sample of material.
   strength on any definition the record holds; a hold of the strength at the one-price strength is what is owed (with 44
   and 117).
 
+- **148. Drive, skip, rent and echo with more than one walker.** Campaigns 104, 112 and 133 follow one walker, driven by
+  a schedule or held by a pump. This one asks what partners do in their place. Five deliverables (GANTT G5–G9), each run
+  staked before it is made:
+  (a) Lean: which walkers can meet inside a skip block, with its walls, and that the block is the plain walk on every
+  second cell.
+  (b) Lean: what a contact must do to be the turn of `ForcedThree.kick_proportional_is_turn` at every mode, and whether
+  one acting only where two things meet can do it. It feeds the contact owed in 44 and 133.
+  (c) A run: a tagged thing at mode `k` sent through partners carrying that contact, its frame against the driven frame
+  at mode `k`, the momentum of both read, the present contact as control. Waits on that contact and (b).
+  (d) A run: the leak out of the one-body view when partners supply the upkeep, at pump `0.01` and turn and read `0.02`,
+  against `7.873 %`. Waits on 104's pump in the kernel and a stationary state.
+  (e) A run: only the tagged walker reversed on the two-walker kernel, with both reversed as control.
+  Records so far: none.
+
 ### Cosmology and the horizon
 
   Amendments 9 to 12 (2026-12-09, branch `omega/array-drive1-run`, record

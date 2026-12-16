@@ -404,3 +404,9 @@ result as written on the day.
 | [README](2026-12-15h/README.md), [steelman](2026-12-15h/STEELMAN.md), [session guide](2026-12-15h/CLAUDE.md) | Opening case and research instructions before the discovery register | [Walk and worked example](../README.md), [case](../STEELMAN.md), [register](../CLAUDE.md) |
 | [Prior art](2026-12-15h/PRIOR_ART.md), [GANTT](2026-12-15h/GANTT.md) | Credits and publication graph before the per-paper checks | [Comparisons](../PRIOR_ART.md), [checks](../GANTT.md) |
 | [Series and ledger](2026-12-15h/papers/) | Six initial outlines and 246 claim rows | [Series](../papers/README.md), [claims](../papers/CLAIMS.tsv) |
+
+## 2026-12-16
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [GANTT.md](2026-12-16/GANTT.md) | Publication milestones and the 112-task graph before the drive, skip, rent and echo tasks | [Milestones, graph and section G](../GANTT.md) |

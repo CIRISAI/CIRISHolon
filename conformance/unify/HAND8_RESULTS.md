@@ -1,34 +1,6 @@
 # HAND-8 results: light and the electron at full strength under each form that maps the read's leak to a mass
 
-## State at spin-down, 2026-12-15
-
-- Both lines are read and committed: F3 `d = -0.0597278`, F5 `d = -0.1150757`, LIGHT-FASTER on both (`READ_F3_pass1.txt`
-  d4f44677, `READ_F5_pass1.txt` 10f13e07).
-- The replay: F5's read line, pass 2, equals pass 1 in every field but the thread count and the seconds (07:21). F5's
-  other four lines and F3's five are the chain's step 5; F5's `N'` line has waited on the card's heat since 08:06 (card
-  idle at 77 to 78 C, CPU package 97 C under other jobs).
-- HAND-5's electron matrix gates at each form were run by another lane after both reads were committed (F5's read at
-  about 05:50, F3's at 06:20 CST; the gates recorded at about 06:30): `unify/hand8-electron-gates` 3315c7ad (the form
-  word through `hand5_checks`; `mass8` gains `m1_ward`, used by the gate only) and fcbb2098
-  (`hand8_runs/GATES_ELECTRON_FORMS.txt`), all green at F3 and F5 with every plant convicted: G-W0 `8.7e-16` / `7.9e-16`,
-  G-W3 `9.5e-16` / `2.3e-15`, G-W8 `7.0e-16` / `8.9e-16`, G-W9 `1.24e-14` / `1.11e-14` against `1e-12`; P-W5, P-W2,
-  P-W1, P-W8 convicted; form 0 equals `hand5_runs/CHECKS_MATRIX.txt` figure for figure. Pass 2 of each line ends after
-  them. The `mass8` unit tests have not been run since `m1_ward` was added.
-- `engine/crates/holon-kernel-ref/examples/hand6_checks.rs` carries another agent's uncommitted change (HAND8_AMEND1's
-  seven-corner check line, `corners` and `cornerprobe`); it stays out of this lane's commits, as the brief directed.
-
-## RESUME
-
-- The chain's end: the last line of `engine/kernel/build/read/hand8_chain.log` is `HAND8 CHAIN DONE` or
-  `FAILED: <step>`. It runs detached (`hand8_chain.sh`); a light line stopped at 85 C resumes from its checkpoint.
-- The replay against pass 1: `run_hand8_read.sh` prints `<line>: the two passes equal, every field` or `DIFFER` into
-  the chain's log for each of main, np, npp, b34, half; by hand, for each line,
-  `diff <(tr ' ' '\n' < build/read/f5/main_p1.txt | grep -v -E '^threads=|^secs=') <(tr ' ' '\n' < build/read/f5/main_p2.txt | grep -v -E '^threads=|^secs=')`
-  in `engine/kernel`, and the same under `build/read/f3`. Then replace this section's replay line with the comparison.
-- Merge `unify/hand8-electron-gates` into this branch (or cite fcbb2098) and run the `mass8` unit tests once through the
-  scheduler in a target directory of that worktree's own.
-- The research lead has banked a different carrier for the hand: one reader kept across the beat, turned at every hop,
-  read by HAND-9, whose instrument is on branch `hand1/hand9`.
+For the research lead's review; not on main.
 
 **Outcome: LIGHT-FASTER on both read forms.** At `λ = 1`, with `d = delta_gamma - delta_f` and `b = 2e-5`:
 
@@ -106,10 +78,14 @@ The electron's side (`ELECTRON_F3_lam1.txt`, `ELECTRON_F5_lam1.txt`, `G_M0_ELECT
 G-M0 (i) and (iii) with 0 differing in 6,000 mass, 6,000 sigma and 1,578 point calls and the 7 refusals, P-M0 convicted
 on every part; G-M0 (ii) on each device build, 0 differing; G-W5 green (`1.069e-14`, `1.064e-14` against `6.67e-6`); the
 audits green (145 and 219 resampled directions equal in bits), flags 0; G-W7's electron clause reports the axes and
-does not bar the read (HAND-5 amendment 3). The electron's matrix gates G-W0, G-W3, G-W8 and G-W9 carry HAND-5's record
-(`hand5_runs/ELECTRON_referee_gates.txt`), whose checks (`hand5e_checks`) take no form word.
+does not bar the read (HAND-5 amendment 3); its line prints red, the axes `5.52e-4` (F3) and `7.62e-4` (F5) apart against `6.67e-6`. The electron's matrix gates at each form
+(`unify/hand8-electron-gates` fcbb2098, `hand8_runs/GATES_ELECTRON_FORMS.txt` there) are green at F3 and F5 with every plant
+convicted: G-W0 `8.7e-16` / `7.9e-16`, G-W3 `9.5e-16` / `2.3e-15`, G-W8 `7.0e-16` / `8.9e-16`, G-W9 `1.24e-14` / `1.11e-14` against
+`1e-12`; form 0 equals `hand5_runs/CHECKS_MATRIX.txt` figure for figure. The `mass8` unit tests at fcbb2098 pass, 3 of 3
+(2026-12-16): the transcendentals, the node masses, and the vertices against differences.
 
-**The replay.** Pass 2 makes the five lines of each form again in order on the device and compares every field but the thread count and the seconds. F5's read line equals pass 1 in every field; F5's other four lines and F3's five are the chain's step 5 (`engine/kernel/build/read/hand8_chain.sh`), on the card.
+**The replay.** Light's five lines of each form were made again in order on the device. All ten equal pass 1 in every field but the
+thread count and the seconds (`hand8_runs/REPLAY.txt`; the chain ended 2026-12-15 12:18). The electron was read once at each form.
 
 ## Departures
 
@@ -119,10 +95,21 @@ does not bar the read (HAND-5 amendment 3). The electron's matrix gates G-W0, G-
    from this tree's source compiled it. The same example carries G-M1's F3 clause on `m (p)`.
 2. **G-Z4 and P-Z4 at F5** were rerun from the repository root (`GATES_F5_LIGHT_GZ4.txt`); the first call, from
    `engine/kernel`, could not open the node table and stopped with exit 101 before any number.
+3. **The electron's matrix gates ran after the reads.** F5 was read at about 05:50 and F3 at 06:20 on 2026-12-15, and the gates at
+   each form were recorded at about 06:30. Pass 2 of light's lines ends after them and equals pass 1.
 
 ## What is owed
 
 - The strength of one speed, `λ* = 0.946455` on F0, derived from the walk (campaign 44).
+- The same difference on the forced reader's carrier, one reader kept across the beat and turned at every hop: HAND-9.
+
+## The proposed `CAMPAIGNS.md` text for campaign 44
+
+> HAND-8 read (2026-12-15, `hand1/hand6-run`, `conformance/unify/HAND8_RESULTS.md`; every barring gate green and every plant
+> convicting, the electron's axes reported apart under HAND-5 amendment 3 and its matrix gates taken after the reads; light's two passes
+> equal in every field): LIGHT-FASTER on both compounded forms at full
+> strength, `d = -0.0597278` on F3 and `-0.1150757` on F5, against `+0.0127773` on the first-order form (HAND-6). No form of 100b's
+> three gives one speed at full strength. Owed: HAND-9 on the forced reader's carrier, and `lambda* = 0.946455` derived.
 
 The regime of every number: the beat of `beat_list()`; HAND-5's four-band carrier read once a beat with the mass of
 form F3 or F5 at `λ = 1`; zero external momentum, `C_O = -1/(40 π^2)`; the electron by Route R at the readout

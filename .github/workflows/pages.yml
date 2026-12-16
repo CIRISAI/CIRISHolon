@@ -27,6 +27,7 @@ on:
       - "engine/crates/holon-draw-ladder/**"
       - "engine/kernel/kernel.wasm"
       - "engine/kernel/kernel_ladder.wasm"
+      - "engine/kernel/kernel_collective_simd.wasm"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:

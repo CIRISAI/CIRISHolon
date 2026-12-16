@@ -37,6 +37,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { contactSequence } from "./encounter.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const wasmPath = process.env.LADDER_WASM || join(here, "holon_draw_ladder.wasm");
@@ -85,6 +86,26 @@ const sentences = () => { const s = []; for (let k = 0; k < w.hl_sentences(); k+
 const pictureLabels = () => { const r = []; for (let k = 0; k < w.hl_picture_labels(); k++) r.push(str(w.hl_picture_label(k))); return r; };
 const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
 const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedGroup.lean, cell_of_sixteen); hl_frame_cells and hl_frame_frames count Planck lengths and times
+
+// Exercise the shipped kernel and the renderer's rejection of a damaged pulse.
+{
+  const samples = await contactSequence(readFileSync(join(here, "kernel_collective_simd.wasm")));
+  const bad = samples.slice(); bad[2] = 0;
+  check("a damaged exchange sample is rejected", w.hl_contact_sequence(...bad) === 0);
+  check("six SIMD probabilities agree with the opposite-spin solution", w.hl_contact_sequence(...samples) === 1);
+  const i = told.indexOf(19), hold = w.hl_story_hold(i);
+  const phases = ["Two paths", "Meeting", "Shared history", "One larger whole"];
+  for (const phase of [0, 1, 2, 3, 0]) {
+    if (!phase) w.hl_story_begin(i);
+    const t = (phase + 0.5) * hold / phases.length;
+    w.hl_story_say(i, t);
+    w.hl_advance(0.01);
+    view(w.hl_story_home(i, 0));
+    const line = str(w.hl_story_status());
+    check(`encounter: ${phases[phase]} follows its caption clock`, w.hl_story_beat(i, t) === phase && line.startsWith(phases[phase]) && line.includes("SIMD") && (phase === 1 || line.endsWith(phase ? "14.64%" : "0.00%")), line);
+  }
+  w.hl_story_say(0, NaN);
+}
 
 // ---- 2. the range -----------------------------------------------------------------------
 {
@@ -339,7 +360,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the story tells the opening on the mesh and the land (1, 3, 18, 4, 17, 14, 15), the gap (2), 5, 6, 9, 10, 11 and 12, and last the first frame (13) and its shake (16)", JSON.stringify(told) === "[1,3,18,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
+check("the encounter opens the walk, followed by the cell, the horizon and the return to the first frame and its shake", JSON.stringify(told) === "[19,1,3,18,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);
@@ -421,7 +442,7 @@ for (let i = 0; i < told.length; i++) {
   check("scene 12: the joining constant is the engine's", near(by("the joining constant").value, w.hl_frame_ends(5), 1e-12));
   check("scene 12: the age now is the engine's", near(by("the age now").value, w.hl_frame_ends(3), 1e-12));
   check("scene 12: no sentence or fine print says withdrawn or corrected", sentences().every((s) => !/withdrawn|corrected|not claimed/i.test(s)));
-  check("scene 12: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(0, 0));
+  check("scene 12: its control is a button that flies back to one cell", str(w.hl_control_label()) === "Go back to one cell" && w.hl_story_act(0x51000003) === w.hl_story_home(told.indexOf(1), 0));
 }
 
 // ---- chips ------------------------------------------------------------------------------

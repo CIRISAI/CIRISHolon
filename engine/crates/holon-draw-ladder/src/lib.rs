@@ -112,6 +112,11 @@ pub trait Scene {
     }
     /// Advance by `dt` seconds of wall time (a simulated scene steps; others may animate).
     fn advance(&mut self, _dt: f64) {}
+
+    /// A guided illustration can follow the caption clock instead of free-running.
+    fn advance_guided(&mut self, dt: f64, _elapsed: f64) {
+        self.advance(dt);
+    }
     /// The scene's tiles at zoom `z` (log10 metres per device pixel; marks in the scene's unit
     /// about its origin). A scene decides its detail by what a pixel resolves: a feature of
     /// size `s` metres spans `s / 10^z` pixels, and one under about a pixel is not drawn. `clock` is
@@ -213,7 +218,7 @@ pub trait Scene {
     }
 }
 
-/// Dispatch the two encounter-only picked handles.
+/// Switch between the two reflected contact schedules.
 ///
 /// Returns `true` when the handle has been consumed.
 pub fn encounter_story_action(scene: &mut dyn Scene, handle: u32) -> bool {
@@ -223,10 +228,6 @@ pub fn encounter_story_action(scene: &mut dyn Scene, handle: u32) -> bool {
     match handle {
         story::ENCOUNTER_PAIR => {
             scene.set_control(crate::scenes::frame::TOGGLE_PAIR);
-            true
-        }
-        story::ENCOUNTER_RING => {
-            scene.set_control(crate::scenes::frame::TOGGLE_RING);
             true
         }
         _ => false,
@@ -595,7 +596,14 @@ impl Ladder {
     pub fn advance(&mut self, dt: f64) {
         // a new tick of the kernel scenes' calls (`tier`): only the scene in view makes any
         tier::tick();
+        let guided = self.say.map(|(i, t)| (self.story_home(i).0, t));
         for s in self.scenes.iter_mut() {
+            if let Some((n, elapsed)) = guided {
+                if s.story().contains(&n) {
+                    s.advance_guided(dt, elapsed);
+                    continue;
+                }
+            }
             s.advance(dt);
         }
     }

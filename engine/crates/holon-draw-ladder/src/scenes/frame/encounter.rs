@@ -40,6 +40,21 @@ pub const HOPS: usize = 15;
 pub const CONTACTS: usize = 6;
 pub const CONTACT_TURN: f64 = PI / 24.0;
 
+// The two eigenvalues of the opposite-spin block differ by one. The common
+// phase cancels, so the exact exchange probability after n hits is sin²(nθ/2).
+thread_local! {
+    static EXCHANGE: std::cell::Cell<Option<[f64; CONTACTS]>> = const { std::cell::Cell::new(None) };
+}
+
+pub fn attach_exchange(values: [f64; CONTACTS]) -> bool {
+    let valid = values.iter().enumerate().all(|(i, &p)| {
+        let expected = (0.5 * CONTACT_TURN * (i + 1) as f64).sin().powi(2);
+        (p - expected).abs() < 1e-13
+    });
+    EXCHANGE.set(valid.then_some(values));
+    valid
+}
+
 const PHASE_SECONDS: f64 = 4.0;
 /// One complete four-phase automatic presentation cycle on rails.
 pub const ENCOUNTER_RUN_S: f64 = 4.0 * PHASE_SECONDS;
@@ -79,8 +94,8 @@ impl Pair {
 
     pub const fn label(self) -> &'static str {
         match self {
-            Self::A => "PAIR_A: Edge Middles (1,4)",
-            Self::B => "PAIR_B: Face Middles (2,3)",
+            Self::A => "meet on the edges",
+            Self::B => "meet on the faces",
         }
     }
 
@@ -221,10 +236,10 @@ pub enum EncounterPhase {
 impl EncounterPhase {
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Separate => "1: Separate",
-            Self::Encounter => "2: Encounter",
-            Self::Closed => "3: Closed Object",
-            Self::Scale => "4: 27-to-1 Scale",
+            Self::Separate => "Two paths",
+            Self::Encounter => "Meeting",
+            Self::Closed => "Shared history",
+            Self::Scale => "One larger whole",
         }
     }
 }
@@ -490,12 +505,11 @@ fn loops(state: &EncounterState) -> [Loop; 2] {
             0.84 * (1.0 - joined),
         ),
 
-        EncounterPhase::Closed => (
-            [-0.42, 0.0, 0.08],
-            0.52,
-            0.15,
-            0.0,
-        ),
+        EncounterPhase::Closed => {
+            // Make room for the neighbour without snapping the joined braid sideways.
+            let u = ease(state.orbit / (0.25 * TAU));
+            ([-0.42 * u, 0.0, 0.08 * u], 0.72 - 0.20 * u, 0.25 - 0.10 * u, 0.0)
+        }
 
         EncounterPhase::Scale => {
             let u = state.nesting.clamp(0.0, 1.0);
@@ -618,10 +632,12 @@ fn draw_contacts(
             && visited
             && (state.hop - h as f64) < 0.65;
 
+        // The growing amber marks encode the exchange amplitude at each hit.
+        let gain = EXCHANGE.get().filter(|_| visited).map_or(0.0, |p| p[i].sqrt());
         sphere(
             &mut out.solid,
             p,
-            lp.radius * if hot { 0.108 } else { 0.068 },
+            lp.radius * (if hot { 0.108 } else { 0.068 } + 0.12 * gain),
             if hot {
                 BONE
             } else if visited {
@@ -933,21 +949,6 @@ fn draw_blocks(out: &mut EncounterMarks, nesting: f64) {
         }
     }
 
-    for axis in 0..3 {
-        let mut p = [-1.5 * side; 3];
-        let a = p;
-
-        p[axis] += 3.0 * side;
-
-        line(
-            &mut out.thin,
-            a,
-            p,
-            0.007,
-            PHASE_RGB[axis],
-            (230.0 * u) as u8,
-        );
-    }
 }
 
 /// Explicitly non-fundamental comparison geometry.
@@ -1211,19 +1212,20 @@ impl Encounter {
         let s = self.state();
         let n = s.pulses();
 
-        let turn = match n {
-            0 => "0".to_string(),
-            6 => "pi/4".to_string(),
-            n => format!("{n} pi/24"),
+        let signal = match EXCHANGE.get() {
+            Some(p) => {
+                let probability = if n == 0 { 0.0 } else { p[n - 1] };
+                format!("SIMD · exchange {:.2}%", 100.0 * probability)
+            }
+            None => "geometry only".to_owned(),
         };
 
         format!(
-            "{} · {} · hop {}/15 · {}/6 contacts · {}",
+            "{} · {} · {}/6 contacts · {}",
             s.phase.label(),
-            s.pair.label(),
-            s.completed(),
+            if s.pair == Pair::A { "edges" } else { "faces" },
             n,
-            turn,
+            signal,
         )
     }
 }
@@ -1247,7 +1249,7 @@ impl Scene for Encounter {
          kept_six_twelfths, relational_closure_witness, \
          cyclic_minimal, polar_link_covariant. \
          DERIVED: cell and beat scale from ClosedGroup.lean. \
-         STAKED: physical two-walker return algebra and effective cone. \
+         The return diagram does not measure a particle speed. \
          The torus and transfer paths are diagrams."
     }
 
@@ -1280,6 +1282,19 @@ impl Scene for Encounter {
             self.elapsed =
                 (self.elapsed + dt.min(0.1)).rem_euclid(ENCOUNTER_RUN_S);
         }
+    }
+
+    fn advance_guided(&mut self, _dt: f64, elapsed: f64) {
+        // Camera travel and pauses must not consume any of the four opening phases.
+        let progress = elapsed / story::reading_hold(SCENE);
+        self.elapsed = progress.clamp(0.0, 1.0 - f64::EPSILON) * ENCOUNTER_RUN_S;
+    }
+
+    fn pose_at(&self, t: f64) -> Option<(f64, f64)> {
+        // Turn off-axis as the outer points appear so the three layers separate.
+        let (_, yaw, pitch) = story::scene(SCENE).home;
+        let reveal = ease((t / story::reading_hold(SCENE) - 0.73) / 0.24);
+        Some((yaw + 0.53 * reveal, pitch - 0.28 * reveal))
     }
 
     fn control(&self) -> Option<Control> {
@@ -1488,7 +1503,7 @@ impl Scene for Encounter {
 
                 put(
                     [0.0, 0.0, -0.67],
-                    "PROVED: if PTQ != 0, P alone fails",
+                    "six turns make one mark",
                     40.0,
                     BONE,
                     0,
@@ -1501,7 +1516,7 @@ impl Scene for Encounter {
 
                 put(
                     add(center, [0.0, 0.0, 0.60]),
-                    "closed relational view",
+                    "what the two share",
                     -28.0,
                     BONE,
                     1,
@@ -1517,9 +1532,9 @@ impl Scene for Encounter {
                     0,
                 );
 
-                put(nodes[1], "STAKED: 0 <-> 1 <-> 2", 22.0, SAGE, 1);
+                put(nodes[1], "three copies", 22.0, SAGE, 1);
 
-                put([0.50, 0.0, 0.08], "L_yx · polar link", -24.0, SAGE, 1);
+                put([0.50, 0.0, 0.08], "shared path", -24.0, SAGE, 1);
 
                 put(NEIGHBOUR, "neighbour", 40.0, BONE, 0);
             }
@@ -1533,15 +1548,8 @@ impl Scene for Encounter {
                     1,
                 );
 
-                put(ZERO, "the retained whole", 24.0, AMBER, 0);
+                put(ZERO, "one whole", 24.0, AMBER, 0);
 
-                put(
-                    [0.0, 0.0, -0.85],
-                    "tier j · side 3^j cells",
-                    20.0,
-                    SAGE,
-                    1,
-                );
             }
         }
 

@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0f0e" />
-    <title>CIRISHolon · one read, from one cell to the horizon</title>
+    <title>CIRISHolon · When two patterns meet</title>
+    <meta name="description" content="Follow two patterns through a reversible walk, from a single meeting to the horizon and back to the first frame.">
     <style>
       html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0f0e; }
       canvas { display: block; width: 100%; height: 100%; touch-action: none; }
@@ -28,8 +29,13 @@
       #info .where { font: 600 11px ui-monospace, monospace; color: #d49a36; margin: 0 0 6px; }
       #info .status { font: 12.5px/1.45 ui-monospace, monospace; color: #8fc3ab; }
       #end { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); z-index: 6; display: none; color: #ede9df; font: 16px/1.45 system-ui, sans-serif; background: rgba(17,24,22,.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid rgba(112,166,142,.42); border-radius: 18px; padding: 16px 18px; box-sizing: border-box; }
-      #end.open { display: block; }
-      #end .desc { margin: 0 0 12px; }
+      #end.open { display: block; animation: arrive .55s ease-out; }
+      #end .desc { margin: 0 0 18px; font: 400 clamp(20px, 4vw, 28px)/1.35 Georgia, serif; text-wrap: balance; }
+      #end .loop { margin-top: 14px; color: #b5d5c7; font-size: 13px; }
+      canvas, #end { transition: opacity .6s ease; }
+      body.returning canvas, body.returning #end { opacity: 0; }
+      @keyframes arrive { from { opacity: 0; transform: translate(-50%, -45%); } }
+      @media (prefers-reduced-motion: reduce) { #end.open { animation: none; } canvas, #end { transition: none; } }
       #end .row { display: flex; flex-wrap: wrap; gap: 8px; }
       #end button, #end a.btn { font: 600 14px system-ui, sans-serif; color: #ede9df; background: #2c3833; border: 1px solid rgba(112,166,142,.35); border-radius: 9px; padding: 0 12px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 1 1 40%; }
       #end button.go { background: #236957; }
@@ -37,7 +43,7 @@
     </style>
   </head>
   <body data-engine="loading">
-    <canvas id="c" aria-label="The story of the frame: one read, followed in one zoom from one cell to the horizon of the universe. The story plays itself and says each sentence in the picture; the small buttons at the top right pause it, go back, go on, leave it, and show the scene's numbers. Exit the story to zoom and turn freely: wheel or pinch to zoom, drag to turn."></canvas>
+    <canvas id="c" aria-label="When two patterns meet. Follow the walk from a cell to the horizon and back. The story repeats. Use the top right buttons to pause, go back or forward, leave the story or see the numbers. In free view, wheel or pinch to zoom and drag to turn."></canvas>
     <div id="err"></div>
     <div id="bar"><div class="fill" id="rail-fill"></div></div>
     <nav id="ctl" aria-label="The story's controls"></nav>
@@ -48,6 +54,7 @@
       import { createTextProvider } from "./text.js";
       import { loadKernel } from "./kernel.js";
       import { tierRelay } from "./tier.js";
+      import { contactSequence } from "./encounter.mjs";
       const q = new URLSearchParams(location.search);
       const canvas = document.getElementById("c");
       const fail = (m) => { const e = document.getElementById("err"); e.style.display = "grid"; e.textContent = m; document.body.dataset.engine = "failed: " + m; };
@@ -87,12 +94,23 @@
       let clamp = q.get("switch") === "on";
       const setBand = () => { clamp ? w.hl_band(BAND[0], BAND[1], 1) : hosted ? w.hl_band(BAND[0], BAND[1], 0) : w.hl_band(0, 0, 0); };
       // the zoom (log10 metres per device pixel) eases toward a target, so a wheel notch or a key is
-      // a smooth move; it opens on the story's first scene, one cell and one frame, unless ?z= or
+      // a smooth move; it opens on the first scene in the engine's telling order unless ?z= or
       // ?scene= says otherwise. The engine says where each scene is best seen.
       w.hl_band(0, 0, 0); // the ladder is built by hl_band; the story's homes read nothing before it (setBand below sets the real band)
+      try {
+        const response = await fetch("kernel_collective_simd.wasm");
+        if (!response.ok) throw new Error(`Collective kernel HTTP ${response.status}`);
+        const samples = await contactSequence(await response.arrayBuffer());
+        if (!w.hl_contact_sequence(...samples)) throw new Error("Contact sequence failed its analytic check");
+        document.body.dataset.encounter = "collective-simd";
+      } catch (err) {
+        document.body.dataset.encounter = "illustration";
+        console.warn("Showing the encounter geometry only:", err);
+      }
       const sceneAt = (n) => { for (let i = 0; i < w.hl_story_len(); i++) if (w.hl_story_scene(i) === n) return i; return -1; };
       const home = (i) => ({ z: w.hl_story_home(i, 0), yaw: w.hl_story_home(i, 1), pitch: w.hl_story_home(i, 2) });
-      const start = home(Math.max(0, sceneAt(Number(q.get("scene") || 1))));
+      const startIndex = q.has("scene") ? Math.max(0, sceneAt(Number(q.get("scene")))) : 0;
+      const start = home(startIndex);
       const view = { z: q.get("z") ? Number(q.get("z")) : start.z, yaw: q.get("z") ? 0.8 : start.yaw, pitch: q.get("z") ? 0.42 : start.pitch };
       let target = view.z;
       const NAV = 0x50000000;
@@ -197,7 +215,7 @@
       // engine's navigation control comes back.
       const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own time, the engine's
-      const rail = { on: !q.get("z"), paused: false, done: false, i: q.get("scene") ? Math.max(0, sceneAt(Number(q.get("scene")))) : 0, t: 0, arrived: false, aim: null, info: false };
+      const rail = { on: !q.get("z"), paused: false, done: false, i: startIndex, t: 0, arrived: false, aim: null, info: false, endTime: 0, loop: !matchMedia("(prefers-reduced-motion: reduce)").matches };
       const guided = () => rail.on && !rail.done && !rail.paused;
       window.holonRail = rail;
       const railEl = document.getElementById("ctl"), infoEl = document.getElementById("info"), endEl = document.getElementById("end"), railFill = document.getElementById("rail-fill");
@@ -210,28 +228,39 @@
         w.hl_overlay(0, rail.on && !rail.done ? 0 : 1);
         const info = icon("info", "i", rail.info ? "Hide this scene's numbers" : "Show this scene's numbers", rail.info ? 'class="on"' : "");
         if (!rail.on) railEl.innerHTML = icon("play", "▶", "Play the story", 'class="on"') + info;
-        else if (rail.done) railEl.innerHTML = icon("close", "✕", "Explore freely");
-        else railEl.innerHTML = icon("pause", rail.paused ? "▶" : "⏸", rail.paused ? "Resume the story" : "Pause the story") + icon("prev", "⏮", "Previous scene", rail.i === 0 ? "disabled" : "") + icon("next", "⏭", "Next scene") + icon("close", "✕", "Exit the story") + info;
+        else if (rail.done) railEl.innerHTML = icon("loop", rail.loop ? "⏸" : "↻", rail.loop ? "Hold the ending" : "Repeat the story") + icon("close", "✕", "Explore freely");
+        else railEl.innerHTML = icon("pause", rail.paused ? "▶" : "⏸", rail.paused ? "Resume the story" : "Pause the story") + icon("prev", "⏮", "Previous scene") + icon("next", "⏭", "Next scene") + icon("close", "✕", "Exit the story") + info;
         infoEl.className = rail.info && !rail.done ? "open" : "";
         endEl.className = rail.done ? "open" : "";
         if (rail.done) {
           endEl.innerHTML = `<div class="desc" id="rail-desc">${esc(str(w.hl_end_sentence()))}</div>
             <div class="row"><a class="btn" id="end-predictions" href="predictions.html">${esc(str(w.hl_end_label(0)))}</a><a class="btn" id="end-scientists" href="scientists.html">${esc(str(w.hl_end_label(1)))}</a><button type="button" class="go" data-r="replay">${esc(str(w.hl_end_label(2)))}</button><button type="button" data-r="close">Explore freely</button></div>`;
+          const notice = document.createElement("div");
+          notice.className = "loop";
+          notice.textContent = rail.loop ? "The story repeats. Pause to stay here." : "The story is paused here.";
+          endEl.append(notice);
           railFill.style.width = "100%";
         } else if (!rail.on) railFill.style.width = "0";
         railShown.status = railShown.title = railShown.where = null;
         w.hl_inset(0); // no card covers the foot: the scene stands in the middle of the window
       };
-      const railFinish = () => { rail.done = true; rail.paused = false; rail.aim = null; railDraw(); };
+      const railFinish = () => { rail.done = true; rail.paused = false; rail.aim = null; rail.endTime = 0; railDraw(); };
       const railStart = (i) => { rail.on = true; rail.done = false; rail.paused = false; railGo(i); };
+      const replay = () => {
+        // Reset the camera and the encounter together, before the first caption appears.
+        Object.assign(view, home(0));
+        railStart(0);
+        railFill.style.width = "0";
+      };
       const railClick = (e) => {
         const r = e.target.closest("[data-r]"); if (!r) return;
         const k = r.dataset.r, here = () => { const at = sceneAt(w.hl_story_at()); return at >= 0 ? at : rail.i; };
-        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused) railGo(here()); else { rail.aim = null; railDraw(); } }
-        else if (k === "prev") { rail.paused = false; railGo(rail.i - 1); }
+        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused && here() !== rail.i) railGo(here()); else railDraw(); }
+        else if (k === "prev") { rail.paused = false; railGo((rail.i + N - 1) % N); }
         else if (k === "next") { rail.paused = false; if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); }
         else if (k === "close") { rail.on = false; rail.done = false; rail.paused = false; rail.aim = null; railDraw(); }
-        else if (k === "replay") railStart(0);
+        else if (k === "replay") replay();
+        else if (k === "loop") { rail.loop = !rail.loop; rail.endTime = 0; railDraw(); railEl.querySelector('[data-r="loop"]').focus(); }
         else if (k === "play") railStart(here());
         else if (k === "info") { rail.info = !rail.info; railDraw(); }
       };
@@ -249,6 +278,13 @@
         put("rail-where", "where", rail.on ? `SCENE ${rail.i + 1} OF ${N}${rail.paused ? " · PAUSED" : ""}` : "EXPLORING FREELY");
       };
       const railStep = (dt) => {
+        // Use visible animation time, not a timer that can fire behind another tab.
+        const holdEnd = rail.done && (endEl.contains(document.activeElement) || endEl.querySelector("a:hover, button:hover"));
+        if (rail.done && rail.loop && !document.hidden && !holdEnd) {
+          rail.endTime += dt;
+          if (rail.endTime >= 12) replay();
+        }
+        document.body.classList.toggle("returning", rail.done && rail.loop && !holdEnd && rail.endTime >= 11.3);
         if (rail.aim) { // turn toward the scene's own angle while the zoom travels
           const k = Math.min(1, dt * 2);
           view.yaw += (rail.aim.yaw - view.yaw) * k; view.pitch += (rail.aim.pitch - view.pitch) * k;

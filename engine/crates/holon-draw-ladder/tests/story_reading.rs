@@ -58,7 +58,7 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("ripple", "scene 13: 'These clouds seed the ripples we see in the sky' (what the scene is about)"),
     ("electron", "scene 17: 'Read once a beat, light and electron slow differently' (HAND-6's read)"),
     ("fade", "FRAME.md scene 3: 'What lies across it fades a little'"),
-    ("pattern", "scene 19: 'Now bring two patterns together' (the two meeting walks)"),
+    ("pattern", "scene 19: the two meeting walks"),
 ];
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
@@ -302,6 +302,24 @@ fn the_end_sentence_is_framemds_last_and_the_end_labels_are_the_three_controls()
             let ok_in_frame = flat.contains(s) || flat.contains(&s.replace("traveling", "traveling").replace("left-over", "left-over"));
             let own = ["Each frame steps through the three directions in turn.", "Three frames make one beat, and the directions trade places like a braid."].contains(s);
             let cut = [
+                "In our walk, space is a stack of tiny cells.", "Five steps make a frame.",
+                "In a frame, a pattern moves at most one cell along each way.",
+                "Watch the front of the light move out one cell each frame.",
+                "This is how we picture mass in the walk.", "Watch the three ways take turns.",
+                "Count them together and each frame gets one third of the turn.",
+                "We ask if this is why electric charge comes in thirds.",
+                "We can also follow three of nature's forces back in time.",
+                "Here they meet in one group.", "The charges in one family keep the count steady.",
+                "We ask if this record can explain what scientists call dark energy.",
+                "Can the same count give us gravity too?",
+                "The small share of matter left over has a part in this count.",
+                "One line shows how far our horizon grows in the walk.",
+                "Compare it with the size we find from the sky.", "Follow one line of cells.",
+                "A step of three always lands on the same set of cells.",
+                "Start one cell over, and then one more, to see three copies.",
+                "Here the read falls on just one copy.", "The other two get none.",
+                "Could this give us three families of matter, with one heavy?",
+                "Here light slows more than the electron when we read once a beat.",
                 "Between reads, a thing is a wave.", "At a read, it is a particle.", "That is what mass is.", "Antimatter, its mirror twin, does them in the other order.",
                 "Matter does the two halves in one order.", "Most of the time the order makes no difference at all.", "That left-over matter is everything: the stars, the planets, and us.",
                 "The order matters only when the reads are changing from one frame to the next.", "When the universe was very young, every read was different from the last.", "So a little more matter was left over.",

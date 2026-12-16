@@ -51,6 +51,8 @@ else
 fi
 # the base kernel (tier S1P), the bus's slots 1 to 3
 cp "$workspace/kernel/kernel.wasm" "$out/"
+# Scene 19 runs the contact block of the same SIMD module as the collective host.
+cp "$workspace/kernel/kernel_collective_simd.wasm" "$out/"
 # the adapter a host calls (window.HOLON_LADDER), beside the files it imports
 cp "$here/web/holon-ladder.js" "$out/"
 printf 'Built %s (%s bytes)\n' "$out/holon_draw_ladder.wasm" "$(wc -c < "$out/holon_draw_ladder.wasm")"

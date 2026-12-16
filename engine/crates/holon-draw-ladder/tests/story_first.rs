@@ -181,14 +181,14 @@ fn marks_are_pure() {
     }
 }
 
-/// The story tells the first frame second; it holds at home through frame 4, pulls back three
+/// The story returns to the first frame before the shake; it holds through frame 4, pulls back three
 /// times wider a frame through frame 7, and ends at Z_END, all within its reading time.
 #[test]
 fn the_journey_runs_on_its_frames() {
     let l = Ladder::standard(Band { z_lo: 0.0, z_hi: 0.0, clamp: false });
     let told: Vec<u8> = (0..l.story_len()).map(|i| l.story_home(i).0).collect();
     // the opening on the mesh and the land, then the first frame and its shake told last
-    assert_eq!(told[..5], [1, 3, 18, 4, 17]);
+    assert_eq!(told[..6], [19, 1, 3, 18, 4, 17]);
     assert_eq!(told[told.len() - 2..], [13, 16]);
     let i = told.iter().position(|&n| n == 13).unwrap();
     let hold = l.story_hold(i);

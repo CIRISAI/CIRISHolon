@@ -41,12 +41,17 @@ const SOURCES = [
 const NUM = /(?<![A-Za-z_\d])\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z_])/g;
 const norm = t => t.replace(/,/g, "");
 const known = new Set();
+// Opposite spins after six coincident turns. Check the rounded final value
+// independently of both the SIMD module and the text on the page.
+const exchangePercent = (100 * Math.sin(6 * Math.PI / 48) ** 2).toFixed(2);
+known.add(exchangePercent);
 let allSrc = "";
 for (const s of SOURCES) { const t = rd(s); allSrc += t + "\n"; for (const m of t.matchAll(NUM)) known.add(norm(m[0])); }
 say(`sources (${SOURCES.length}): ${SOURCES.join(", ")}`);
 
 const PAGES = { plain: "docs/ladder/predictions.html", sci: "docs/ladder/scientists.html" };
 const html = {}; for (const [k, p] of Object.entries(PAGES)) { ok(fs.existsSync(path.join(root, p)), `${p} exists`); html[k] = rd(p); }
+ok(html.sci.includes(`sin²(<i>n</i>π/48), reaching ${exchangePercent}%`), "the encounter's final exchange matches the contact law");
 
 const decode = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 const stripSkip = (h, classes) => {

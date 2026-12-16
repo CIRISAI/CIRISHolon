@@ -39,6 +39,12 @@ fn with<R>(none: R, f: impl FnOnce(&mut State) -> R) -> R {
     S.with(|s| s.borrow_mut().as_mut().map(f).unwrap_or(none))
 }
 
+/// Install the verified six-pulse local exchange sequence for the encounter drawing.
+#[no_mangle]
+pub extern "C" fn hl_contact_sequence(a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) -> u32 {
+    crate::scenes::frame::encounter::attach_exchange([a, b, c, d, e, f]) as u32
+}
+
 /// Set the host's band and switch (`clamp` 1 = ON: the host's band only). Builds the ladder.
 #[no_mangle]
 pub extern "C" fn hl_band(z_lo: f64, z_hi: f64, clamp: u32) {
@@ -491,7 +497,7 @@ pub extern "C" fn hl_story_act(tag: u32) -> f64 {
                 s.fine = !s.fine;
                 f64::NAN
             }
-            story::BUTTON => story::scene(19).home.0,
+            story::BUTTON => story::scene(1).home.0,
             _ => f64::NAN,
         }
     })

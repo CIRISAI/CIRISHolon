@@ -31,8 +31,6 @@ pub const SLIDER: u32 = STORY + 2;
 pub const BUTTON: u32 = STORY + 3;
 /// Encounter-only toggle: alternate reflected interior strata.
 pub const ENCOUNTER_PAIR: u32 = STORY + 4;
-/// Encounter-only toggle: show or hide the old imposed reader.
-pub const ENCOUNTER_RING: u32 = STORY + 5;
 
 /// What the page says on the fine-print tap, and after it was tapped.
 pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
@@ -170,11 +168,11 @@ pub static SCENES: [StoryScene; 19] = [
         name: "space and time come in pieces",
         built: true,
         sentences: &[
-            "Space is made of tiny cells, stacked in three directions.",
-            "Time moves in tiny steps called frames.",
-            "Each frame, a thing moves one cell in each of the three directions.",
+            "In our walk, space is a stack of tiny cells.",
+            "Five steps make a frame.",
+            "In a frame, a pattern moves at most one cell along each way.",
             "Three frames make one beat, and the directions trade places like a braid.",
-            "Light moves one cell every frame, and nothing goes faster.",
+            "Watch the front of the light move out one cell each frame.",
         ],
         chips: &[Chip::OurClaim, Chip::Measured],
         credit: "",
@@ -224,7 +222,7 @@ pub static SCENES: [StoryScene; 19] = [
             "Matter turns around where it meets something.",
             "Its front still moves one cell a frame, but most of it falls behind.",
             "The more often a thing turns around, the heavier it is.",
-            "That is what mass is.",
+            "This is how we picture mass in the walk.",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Feynman",
@@ -258,12 +256,12 @@ pub static SCENES: [StoryScene; 19] = [
         built: true,
         sentences: &[
             "Three frames make one beat.",
-            "A thing's electric charge is where in the beat it meets.",
-            "That is why charge comes in thirds.",
-            "No single thing holds a third.",
-            "Three together hold it exactly.",
-            "The engine ran nature's three forces back, and they meet.",
-            "Nature uses the smallest pattern that keeps the count steady.",
+            "Watch the three ways take turns.",
+            "Count them together and each frame gets one third of the turn.",
+            "We ask if this is why electric charge comes in thirds.",
+            "We can also follow three of nature's forces back in time.",
+            "Here they meet in one group.",
+            "The charges in one family keep the count steady.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -345,9 +343,9 @@ pub static SCENES: [StoryScene; 19] = [
         sentences: &[
             "Everything that is read gets written down.",
             "It is written at the horizon, the edge of what we can ever see.",
-            "That writing is the record, and it is what scientists call dark energy.",
+            "We ask if this record can explain what scientists call dark energy.",
             "The horizon still grows toward a final size, and the record is never erased.",
-            "Gravity comes from the same counting.",
+            "Can the same count give us gravity too?",
         ],
         chips: &[Chip::OthersFirst, Chip::OurClaim],
         credit: "Friedmann; Bekenstein, Gibbons and Hawking",
@@ -363,9 +361,9 @@ pub static SCENES: [StoryScene; 19] = [
         name: "the smallest and the biggest are tied together",
         built: true,
         sentences: &[
-            "The little bit of left-over matter sets how big the horizon grows.",
-            "The engine worked out the final size of the horizon from left-over matter alone.",
-            "Its answer lands right on the size we measure in the sky.",
+            "The small share of matter left over has a part in this count.",
+            "One line shows how far our horizon grows in the walk.",
+            "Compare it with the size we find from the sky.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -406,12 +404,12 @@ pub static SCENES: [StoryScene; 19] = [
         name: "three copies",
         built: true,
         sentences: &[
-            "Each frame moves a thing one cell in each of three directions.",
-            "So a thing lands on every third cell.",
-            "The cells in between hold two more copies of it.",
-            "One read sits on one copy and gives it its mass.",
+            "Follow one line of cells.",
+            "A step of three always lands on the same set of cells.",
+            "Start one cell over, and then one more, to see three copies.",
+            "Here the read falls on just one copy.",
             "The other two get none.",
-            "That is why matter comes in three families, with one heavy.",
+            "Could this give us three families of matter, with one heavy?",
         ],
         chips: &[Chip::Measured, Chip::OthersFirst],
         credit: "Harari, Haut and Weyers",
@@ -461,7 +459,7 @@ pub static SCENES: [StoryScene; 19] = [
     },
     StoryScene {
         n: 17,
-        name: "why light keeps one speed",
+        name: "how light and the electron slow down",
         built: true,
         sentences: &[
             "Each point shows the slowest way in a row.",
@@ -469,7 +467,7 @@ pub static SCENES: [StoryScene; 19] = [
             "Turn up the read, and they fill in.",
             "Some pits go dark for a moment on the way.",
             "At the full read, only light's fast way stays dark.",
-            "Checked from outside, light and electron slow differently; closed meetings share one cone.",
+            "Here light slows more than the electron when we read once a beat.",
         ],
         chips: &[Chip::Measured, Chip::OurClaim],
         credit: "",
@@ -510,14 +508,10 @@ pub static SCENES: [StoryScene; 19] = [
         name: "when two patterns meet",
         built: true,
         sentences: &[
-            "Each pattern has its own beat.",
-            "Now bring two patterns together.",
-            "They meet twice inside each frame.",
-            "Each meeting adds a small turn.",
-            "All six turns together leave one whole mark.",
-            "What one pattern does next can depend on the other.",
-            "Keep both patterns and what they share.",
-            "That gives us a new whole.",
+            "Watch two patterns move side by side, one frame at a time.",
+            "Here they meet twice each frame. Each meeting adds a small turn.",
+            "To tell what comes next, keep both patterns and what they share.",
+            "Step back. A whole can be part of a larger whole.",
         ],
         chips: &[Chip::Drawing, Chip::OurClaim],
         credit: "",
@@ -551,25 +545,23 @@ pub static SCENES: [StoryScene; 19] = [
             "MEASURED IN THE ENGINE. ASTRA-SCREEN-1 reports a near-gap \
              lift from 3.60e-5 to 5.08e-3 at (pi,pi,pi), with zero \
              additional zeros on the 48 cubed grid.",
-            "STAKED. RELATIONAL_RETURN_ALGEBRA_01 tests accessibility, \
-             transfer between distinct copies, the scalar commutant, \
-             noncommuting reductions and nonzero CP determinant. \
-             The physical return matrices and effective cone remain \
-             separate obligations.",
+            "RETURN TEST. On the side-six grid, the edge schedule gives noncommuting \
+             returns. The imaginary determinant is below the CP threshold. \
+             These are tests of the return matrices, not a measurement of particle mixing.",
             "ILLUSTRATION. The closed braid shows the repeating order \
              of the beat, not a return to the starting spatial site. \
-             CubeWalk.home_cancels gives zero home amplitude. \
-             The external ring is a comparison only.",
+             CubeWalk.home_cancels gives zero home amplitude. The final group \
+             shows 27 smaller blocks, three along each direction.",
         ],
         home: (crate::scenes::frame::ENCOUNTER_HOME, -FLAT, 0.66),
     },
 ];
 
-/// The order the story tells its scenes in: the opening on the mesh and the land, in the cell's own
+/// The encounter (19) opens the story. Return to the mesh and the land in the cell's own
 /// band (space and time 1, a check once every frame 3, a read along one line 18, what mass is 4, why light keeps one speed 17, three
-/// copies 14, one read shared 15, when two patterns meet 19); the counted gap (2); the rest by number; and last the first frame
+/// copies 14, one read shared 15); the counted gap (2); the rest by number; and last the first frame
 /// (13) and its shake (16), the story's one jump back down the zoom, to the cell, under "the
-/// smallest and the biggest are tied together". Every other step is the order of the zoom.
+/// smallest and the biggest are tied together".
 pub const TOLD: [u8; 19] = [19, 1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
 
 /// Where scene `n` stands in [`TOLD`].
@@ -600,6 +592,12 @@ pub fn beat_at(n: u8, t: f64, hold: f64) -> usize {
 /// [`beat_at`], and how far through that sentence's own share of the hold `t` is (0 to 1).
 pub fn beat_and_part(n: u8, t: f64, hold: f64) -> (usize, f64) {
     let s = scene(n).sentences;
+    // The opening has one caption per equal-duration phase, independent of word count.
+    if n == crate::scenes::frame::encounter::SCENE {
+        let p = (t / hold).clamp(0.0, 1.0) * s.len() as f64;
+        let i = (p as usize).min(s.len() - 1);
+        return (i, p - i as f64);
+    }
     let weight = |x: &str| x.split_whitespace().count() as f64 + 4.0;
     let total: f64 = s.iter().map(|x| weight(x)).sum();
     let mut at = t.max(0.0) / hold.max(1e-9) * total;
@@ -920,29 +918,13 @@ pub fn tile(text: &mut dyn Text, v: &View, width: f32, height: f32, dpr: f32) ->
         }
     }
 
-    // Scene 19 retains the normal phase slider and adds
-    // two independent, picked button controls.
+    // The phase slider and contact schedule are independent.
     if v.story.is_some_and(|s| s.n == crate::scenes::frame::encounter::SCENE) {
-        let buttons = [
-            ("Switch edges or faces", ENCOUNTER_PAIR),
-            ("Show or hide old ring", ENCOUNTER_RING),
-        ];
+        let label = "Switch edges or faces";
         let button_h = ui.line(4) + ui.px(10.0);
-        let gap = ui.px(5.0);
-        let first_w = ui.measure(buttons[0].0, 4) + ui.px(18.0);
-        let second_w = ui.measure(buttons[1].0, 4) + ui.px(18.0);
-        let stacked = first_w + second_w + gap > inner;
-        let mut bx = x + pad;
-        for (i, (label, tag)) in buttons.into_iter().enumerate() {
-            if stacked && i > 0 {
-                bx = x + pad;
-                cy += button_h + gap;
-            }
-            let bw = (ui.measure(label, 4) + ui.px(18.0)).min(inner);
-            ui.quad(bx, cy, bw, button_h, ui.px(6.0), [44, 72, 64, 255], tag);
-            ui.run(label, 4, PAPER, bx + ui.px(9.0), cy + ui.px(5.0));
-            bx += bw + gap;
-        }
+        let bw = (ui.measure(label, 4) + ui.px(18.0)).min(inner);
+        ui.quad(x + pad, cy, bw, button_h, ui.px(6.0), [44, 72, 64, 255], ENCOUNTER_PAIR);
+        ui.run(label, 4, PAPER, x + pad + ui.px(9.0), cy + ui.px(5.0));
         cy += button_h + ui.px(8.0);
     }
 

@@ -39,6 +39,7 @@ docs/ladder/text.js
 docs/ladder/holon-ladder.js
 docs/ladder/kernel.js
 docs/ladder/kernel_ladder.wasm
+docs/ladder/kernel_collective_simd.wasm
 docs/ladder/kernel_copies.wasm
 docs/ladder/kernel_landscape.wasm
 docs/ladder/kernel_line.wasm

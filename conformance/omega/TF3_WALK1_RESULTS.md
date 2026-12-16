@@ -1,13 +1,29 @@
-# TF3-WALK-1 results: the matter excess on the three-flavour walk, and the loop at that excess
+# TF3-WALK-1 results: the three-flavour washout calculator, checked on stand-in inputs
 
 Campaigns 121 and 131. Stake `TF3_WALK1_STAKE.md` (frozen at `89e0fa49`), amendments 1 (`1245c529`), 2 (`3f831f0a`) and 3
 (`82f8a52a`). Records: `tf3_walk1_runs/GATES_run3.txt`, `READ1.txt`, `READ2.txt`, `CHAIN_END.txt`. For the research lead's review;
 not on main.
 
-## The finding
+## What this run is
 
-**At the cell, with every washout term on, the excess has the opposite sign to the measured one at `phi = 0` and `pi/4`, and is zero
-within the tolerance at `phi = pi/2`. The loop has no root at any of the three.** The measured value is `eta = +6.1e-10`.
+**The three-flavour washout calculator works: every gate is green, every plant is convicted, and two passes are byte-equal.** It was run
+on stand-in inputs, so its sign and size belong to those inputs. They are not the walk's prediction of the matter excess. That is GANTT
+task D9, which waits on D8 and, through it, on D6, D7, C25 and C26.
+
+| input | supplied by | what stood in for it here |
+|---|---|---|
+| the source: how much excess is made, and its sign | D5, D6 | the record's source from the earlier walk, not the particles' own amplitudes |
+| the thermal history and the departure from equilibrium | E7, D7 | the standard cooling history, the three heavy states filled at the start |
+| the light masses, which set the washout's strength | C25 | `2.24`, `8.94`, `50.18` meV from the neutrino rule, its rows on the beat owed (118) |
+| the mixing, which sets the washout's direction | C26 | `phi` put in at `0`, `pi/4`, `pi/2`, and `p = 0.5` |
+| the heavy states' masses | the heavy spectrum (B24 for the partners) | one Dirac mass for all three, so `M_j = M m1 / m_j` |
+
+The record's earlier match at the cell, `A_off`, uses the same stand-ins with only the heaviest state's washout on. Neither decides D9.
+
+## The staked outcomes, on these inputs
+
+With every washout term on, the excess at the cell has the opposite sign to the measured one at `phi = 0` and `pi/4`, and is zero within
+the tolerance at `phi = pi/2`. The loop has no root at any of the three. The measured value is `eta = +6.1e-10`.
 
 | `phi` | `R3 = A_on / A_off` | `tol` | `A_on` | eta at the record's `n'` | share of the measured | the cell | the loop |
 |---|---|---|---|---|---|---|---|
@@ -33,7 +49,7 @@ A root needs `a (d / eta) A / n' = 1`. The scan walks 52 points a line, from `n'
 
 The search around the interior minimum at `pi/4` and at `pi/2` found no sign change.
 
-## What turns the sign
+## What turns the sign on these inputs
 
 The rows printed beside decide nothing. They separate the terms:
 
@@ -80,15 +96,20 @@ This agrees with DL2-WASH-1 on two flavours: `-0.100` on `l2` and `-7.1e-4` on `
 The cell `a = 1.1100728`, `K = 2.8641866`, `M = 1.7078e16` GeV, `kappa = 0.039365`, tan beta `50`; the three heavy states filled at the
 start; `p = 0.5`; `F_susy = 2`; Boltzmann statistics with the running width.
 
+## What D8 and D9 take from this
+
+- The calculator, with its gates, plants and kernel, ready for derived inputs.
+- The lighter heavy states' on-shell washout changes the answer, so D9 includes it.
+
 ## Owed
 
+- The inputs of the table above, then the excess on them (GANTT D8, D9; campaign 121).
 - The flavour structure that fixes `phi` (campaign 131), and the supersymmetric off-shell amplitudes (stake, section 6).
-- What gives the measured sign and size once these washouts are on (121).
 
 ## The proposed `CAMPAIGNS.md` text for campaign 121
 
-> TF3-WALK-1 read (2026-12-16, `omega/tf3-walk1`, `conformance/omega/TF3_WALK1_RESULTS.md`; gates run 3 green with every plant
-> convicting, two passes byte-equal): on the three-flavour walk with every washout term on, the excess at the cell is `-6.8 %` and `-2.6 %`
-> of the measured one at `phi = 0` and `pi/4` (W-ERASED) and zero within the tolerance at `pi/2` (W-ZERO), so the cell reads W-SPLIT; the
-> loop has no root on any line (L-NO-ROOT). The lighter heavy states' on-shell washout turns the sign with the `Delta L = 2` term off.
-> Owed: what gives the measured sign and size with these washouts on, and the flavour structure that fixes `phi` (131).
+> TF3-WALK-1 (2026-12-16, `omega/tf3-walk1`, `conformance/omega/TF3_WALK1_RESULTS.md`): the three-flavour washout calculator, checked on
+> stand-in inputs; gates run 3 green with every plant convicting, two passes byte-equal. The staked outcomes on those inputs: W-SPLIT at
+> the cell (W-ERASED at `phi = 0` and `pi/4`, W-ZERO at `pi/2`) and L-NO-ROOT for the loop. They do not decide the sign or size of the
+> excess, which is GANTT D9 on the source, thermal history, masses and mixing of D6, D7, C25 and C26. The lighter heavy states' on-shell
+> washout changes the answer, so D9 includes it.

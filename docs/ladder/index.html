@@ -215,12 +215,36 @@
       // engine's navigation control comes back.
       const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const N = w.hl_story_len(), HOLD = (i) => w.hl_story_hold(i); // each scene held for its own time, the engine's
-      const rail = { on: !q.get("z"), paused: false, done: false, i: startIndex, t: 0, arrived: false, aim: null, info: false, endTime: 0, loop: !matchMedia("(prefers-reduced-motion: reduce)").matches };
+      const rail = { on: !q.get("z"), paused: false, done: false, i: startIndex, t: 0, info: false, endTime: 0, loop: !matchMedia("(prefers-reduced-motion: reduce)").matches };
       const guided = () => rail.on && !rail.done && !rail.paused;
       window.holonRail = rail;
       const railEl = document.getElementById("ctl"), infoEl = document.getElementById("info"), endEl = document.getElementById("end"), railFill = document.getElementById("rail-fill");
       const sceneName = (i) => { const t = str(w.hl_story_name(i)); return t.charAt(0).toUpperCase() + t.slice(1); };
-      const railGo = (i) => { rail.i = Math.max(0, Math.min(N - 1, i)); rail.t = 0; rail.arrived = false; w.hl_story_begin(rail.i); const h = home(rail.i); target = w.hl_clamp_z(w.hl_story_zoom(rail.i, 0)); rail.aim = h; w.hl_pan_reset(); railDraw(); };
+      const storyZoom = (i, t) => {
+        let z = w.hl_story_zoom(i, t);
+        // Three adjacent patterns need room for their full spread on a narrow phone.
+        // Stay inside the mass rung, even in a very small embedded preview.
+        if (w.hl_story_scene(i) === 4) {
+          const width = Math.max(1, canvas.clientWidth * DPR);
+          z += Math.min(0.41, Math.max(0, Math.log10(760 / width)));
+        }
+        return w.hl_clamp_z(z);
+      };
+      const railGo = (i) => {
+        // Story order is not zoom order. Never fly through unrelated rungs on a cut.
+        const changed = i !== rail.i;
+        rail.i = Math.max(0, Math.min(N - 1, i));
+        rail.t = 0;
+        w.hl_story_begin(rail.i);
+        target = storyZoom(rail.i, 0);
+        Object.assign(view, home(rail.i), { z: target });
+        held.clear();
+        w.hl_pan_reset();
+        railDraw();
+        if (changed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          canvas.animate([{opacity: 0}, {opacity: 1}], {duration: 450, easing: "ease-out"});
+        }
+      };
       const icon = (r, glyph, label, extra = "") => `<button type="button" data-r="${r}" aria-label="${label}" title="${label}" ${extra}>${glyph}</button>`;
       const railDraw = () => {
         // the engine's own overlay: never its caption panel on this page, and its navigation
@@ -244,11 +268,9 @@
         railShown.status = railShown.title = railShown.where = null;
         w.hl_inset(0); // no card covers the foot: the scene stands in the middle of the window
       };
-      const railFinish = () => { rail.done = true; rail.paused = false; rail.aim = null; rail.endTime = 0; railDraw(); };
+      const railFinish = () => { rail.done = true; rail.paused = false; rail.endTime = 0; railDraw(); };
       const railStart = (i) => { rail.on = true; rail.done = false; rail.paused = false; railGo(i); };
       const replay = () => {
-        // Reset the camera and the encounter together, before the first caption appears.
-        Object.assign(view, home(0));
         railStart(0);
         railFill.style.width = "0";
       };
@@ -258,7 +280,7 @@
         if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused && here() !== rail.i) railGo(here()); else railDraw(); }
         else if (k === "prev") { rail.paused = false; railGo((rail.i + N - 1) % N); }
         else if (k === "next") { rail.paused = false; if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); }
-        else if (k === "close") { rail.on = false; rail.done = false; rail.paused = false; rail.aim = null; railDraw(); }
+        else if (k === "close") { rail.on = false; rail.done = false; rail.paused = false; railDraw(); }
         else if (k === "replay") replay();
         else if (k === "loop") { rail.loop = !rail.loop; rail.endTime = 0; railDraw(); railEl.querySelector('[data-r="loop"]').focus(); }
         else if (k === "play") railStart(here());
@@ -285,26 +307,17 @@
           if (rail.endTime >= 12) replay();
         }
         document.body.classList.toggle("returning", rail.done && rail.loop && !holdEnd && rail.endTime >= 11.3);
-        if (rail.aim) { // turn toward the scene's own angle while the zoom travels
-          const k = Math.min(1, dt * 2);
-          view.yaw += (rail.aim.yaw - view.yaw) * k; view.pitch += (rail.aim.pitch - view.pitch) * k;
-          if (Math.abs(rail.aim.yaw - view.yaw) < 1e-3 && Math.abs(rail.aim.pitch - view.pitch) < 1e-3 && Math.abs(target - view.z) < 1e-3) rail.aim = null;
+        if (guided() && rail.t + dt >= HOLD(rail.i)) {
+          if (rail.i + 1 < N) railGo(rail.i + 1); else railFinish();
         }
         // the sentence in the picture: the scene told and the time into its hold, or none
         w.hl_story_say(rail.i, rail.on && !rail.done ? rail.t : NaN);
         if (!rail.on || rail.done) return;
         if (!rail.paused) {
-          if (!rail.arrived && Math.abs(target - view.z) < 1e-2) rail.arrived = true; // the hold starts when the view arrives
-          if (rail.arrived) {
-            rail.t += dt;
-            // a scene that is a journey moves the view itself, along the engine's own path
-            const z = w.hl_clamp_z(w.hl_story_zoom(rail.i, rail.t));
-            if (z !== target) { target = z; view.z = z; }
-            // a scene whose view turns while it is held (the three copies) says its pose too
-            const yw = w.hl_story_pose(rail.i, rail.t, 0);
-            if (!Number.isNaN(yw)) { view.yaw = yw; view.pitch = w.hl_story_pose(rail.i, rail.t, 1); rail.aim = null; }
-          }
-          if (rail.t >= HOLD(rail.i)) { if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); return; }
+          rail.t += dt;
+          target = view.z = storyZoom(rail.i, rail.t);
+          const yw = w.hl_story_pose(rail.i, rail.t, 0);
+          if (!Number.isNaN(yw)) { view.yaw = yw; view.pitch = w.hl_story_pose(rail.i, rail.t, 1); }
         }
         // the thin line at the top: the whole story's progress, scene by scene
         railFill.style.width = Math.min(1, (rail.i + Math.min(1, rail.t / HOLD(rail.i))) / N) * 100 + "%";
@@ -314,7 +327,8 @@
       let last = performance.now(), first = true;
       function frame(now) {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
-        fly(dt); railStep(dt);
+        if (!guided()) fly(dt);
+        railStep(dt);
         { const d = (target - view.z) * Math.min(1, dt * 10); view.z += Math.sign(d) * Math.min(Math.abs(d), 12 * dt); } // ease toward the target, at most a dozen decades a second
         if (Math.abs(target - view.z) < 1e-4) view.z = target;
         const W = canvas.clientWidth * DPR | 0, H = canvas.clientHeight * DPR | 0;

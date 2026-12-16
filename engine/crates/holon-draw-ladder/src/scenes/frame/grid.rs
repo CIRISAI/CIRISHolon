@@ -1069,55 +1069,32 @@ impl Scene for Gap {
             if empty {
                 continue;
             }
-            if matches!(m.kind, Kind::Box | Kind::Line) {
+            if m.kind == Kind::Box { continue; }
+            if m.kind == Kind::Line {
                 shell.push(m);
             } else {
                 solid.push(m);
             }
         }
-        // Nested 3D cubic lattice shells at every visible scale (10, 20, 50, 100, ... cells out)
-        let levels = faded_levels(z, view);
-        const GRID_STEPS: [f64; 5] = [-1.0, -0.5, 0.0, 0.5, 1.0];
-        for (cells, w) in &levels {
+        // Each scale is a view of the same beat. The six tips mark distances
+        // along the axes; the braid is a diagram of the turn, not a radial bound.
+        for (cells, weight) in faded_levels(z, view) {
             let r = cell * cells;
             if r / mpp < 4000.0 {
-                let rod_r = (1.35 * mpp) as f32;
-                let rod_col = [RING_RGB[0], RING_RGB[1], RING_RGB[2], (190.0 * w) as u8];
-                let axis_w = (1.1 * mpp) as f32;
-                let axis_col = [RING_RGB[0], RING_RGB[1], RING_RGB[2], (105.0 * w) as u8];
-                let line_w = (0.85 * mpp) as f32;
-                let line_col = [140, 185, 210, (55.0 * w) as u8];
-                for axis in 0..3u8 {
-                    for &u in &GRID_STEPS {
-                        for &v in &GRID_STEPS {
-                            let is_edge = u.abs() == 1.0 && v.abs() == 1.0;
-                            let is_axis = u == 0.0 && v == 0.0;
-                            let (p0, p1) = match axis {
-                                0 => ([(-r) as f32, (u * r) as f32, (v * r) as f32], [r as f32, (u * r) as f32, (v * r) as f32]),
-                                1 => ([(u * r) as f32, (-r) as f32, (v * r) as f32], [(u * r) as f32, r as f32, (v * r) as f32]),
-                                _ => ([(u * r) as f32, (v * r) as f32, (-r) as f32], [(u * r) as f32, (v * r) as f32, r as f32]),
-                            };
-                            if is_edge {
-                                let mut rod = Instance::new(Kind::Rod, p0, [rod_r, 0.0, 0.0]).colour(rod_col);
-                                rod.aux = p1;
-                                rod.variant = VARIANT_GLOW;
-                                solid.push(rod);
-                            } else {
-                                let (lw, lc) = if is_axis { (axis_w, axis_col) } else { (line_w, line_col) };
-                                let mut seg = Instance::new(Kind::Line, p0, [lw, 0.0, 0.0]).colour(lc);
-                                seg.aux = p1;
-                                shell.push(seg);
-                            }
-                        }
-                    }
+                super::encounter::turn_shell(&mut shell, [0.0; 3], r, 1.2 * mpp, RING_RGB, (180.0 * weight) as u8);
+                if r / mpp < 640.0 {
+                    super::encounter::braid_glyph(&mut solid, [0.0; 3], r * 0.7, _clock, (185.0 * weight) as u8);
                 }
             }
-            for corner in 0..8u8 {
-                let sg = |bit: u8| if corner & bit == 0 { -r } else { r };
-                let mut dot = Instance::new(Kind::Sphere, [sg(1) as f32, sg(2) as f32, sg(4) as f32], [(2.0 * mpp) as f32, 0.0, 0.0])
-                    .colour([RING_RGB[0], RING_RGB[1], RING_RGB[2], (230.0 * w) as u8]);
-                dot.variant = VARIANT_GLOW;
-                solid.push(dot);
+            for axis in 0..3 {
+                for sign in [-1.0, 1.0] {
+                    let mut pos = [0.0; 3];
+                    pos[axis] = (sign * r) as f32;
+                    let mut dot = Instance::new(Kind::Sphere, pos, [(2.0 * mpp) as f32, 0.0, 0.0])
+                        .colour([RING_RGB[0], RING_RGB[1], RING_RGB[2], (230.0 * weight) as u8]);
+                    dot.variant = VARIANT_GLOW;
+                    solid.push(dot);
+                }
             }
         }
         let mut core = Instance::new(Kind::Sphere, [0.0; 3], [(0.5 * cell).max(3.5 * mpp) as f32, 0.0, 0.0])
@@ -1128,12 +1105,12 @@ impl Scene for Gap {
         let shift = centre_shift(cell);
         vec![thin_tile(0x5200_0200, 10, solid, alpha, shift), thin_tile(0x5200_0201, 11, shell, alpha, shift)]
     }
-    /// How many cells out each 3D grid cube is, written beside its corner.
+    /// How many cells out each turn shell is.
     fn overlay(&self, z: f64, view: &View) -> Overlay {
         let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
         let mut labels = Vec::new();
         let rt = view.right;
-        // one cube at a time: the largest 3D grid shell wholly inside the view, at its right-hand edge
+        // one scale at a time: the largest turn shell wholly inside the view, at its right-hand edge
         let levels = faded_levels(z, view);
         if let Some(i) = labelled(&levels) {
             let (cells, w) = levels[i];

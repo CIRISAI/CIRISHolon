@@ -774,7 +774,16 @@ impl Ladder {
                 }
             }
             let mut tiles = self.scenes[i].tiles_in(z, clock, weight, &view);
+            // Keep the kernel records and their byte comparison intact. Only the
+            // display geometry changes, after the tiers have supplied their marks.
+            let scene = self.scenes[i].story_at(z);
+            let time = self.say.map_or(clock, |(_, t)| t);
             for t in tiles.iter_mut() {
+                if !t.screen && matches!(scene, Some(1 | 3 | 4 | 14 | 15 | 18)) {
+                    let whole = (0x5300_0120..=0x5300_0122).contains(&t.id)
+                        || (0x5300_1420..=0x5300_1422).contains(&t.id);
+                    scenes::frame::encounter::pattern_marks(&mut t.marks, time, whole);
+                }
                 t.params[PARAM_DIM + 3] *= weight as f32;
             }
             // the pixel is the acuity: a tile whose detail spans under a pixel is drawn coarse

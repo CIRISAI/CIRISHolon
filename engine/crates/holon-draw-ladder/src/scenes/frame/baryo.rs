@@ -40,30 +40,6 @@ fn push_tetra(out: &mut Vec<Instance>, verts: &[[f32; 3]; 4], width: f32, rgba: 
     }
 }
 
-fn push_cube(out: &mut Vec<Instance>, h: f32, width: f32, rgba: [u8; 4]) {
-    let s = [-h, h];
-    for &y in &s {
-        for &z in &s {
-            let mut l = Instance::new(Kind::Line, [-h, y, z], [width, 0.0, 0.0]).colour(rgba);
-            l.aux = [h, y, z];
-            out.push(l);
-        }
-    }
-    for &x in &s {
-        for &z in &s {
-            let mut l = Instance::new(Kind::Line, [x, -h, z], [width, 0.0, 0.0]).colour(rgba);
-            l.aux = [x, h, z];
-            out.push(l);
-        }
-    }
-    for &x in &s {
-        for &y in &s {
-            let mut l = Instance::new(Kind::Line, [x, y, -h], [width, 0.0, 0.0]).colour(rgba);
-            l.aux = [x, y, h];
-            out.push(l);
-        }
-    }
-}
 
 /// Story scene 5: why there is something and not nothing.
 pub struct Baryo {
@@ -237,8 +213,8 @@ impl Scene for Baryo {
         let mut solid = Vec::with_capacity(320);
         let mut glow = Vec::with_capacity(500);
 
-        // 1. Fixed outer cubic zone frame.
-        push_cube(&mut glow, CUBE_HALF, 0.0014, [138, 178, 214, 64]);
+        // The six turn directions surround the two sets of wells.
+        super::encounter::turn_shell(&mut glow, [0.0; 3], CUBE_HALF as f64 * 1.45, 0.0014, [138, 178, 214], 80);
 
         // 2. Interlocked dual golden tetrahedra (stella octangula):
         //    Matter: prod eps = -1 (`beat_list`), Antimatter: prod eps = +1 (`beat_rev_list`, k -> -k).

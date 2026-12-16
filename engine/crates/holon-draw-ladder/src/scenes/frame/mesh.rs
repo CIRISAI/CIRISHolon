@@ -533,9 +533,9 @@ impl Scene for Mesh {
                 Some(s) if s < SWEEP => {
                     let k = s / SWEEP;
                     let zz = -reach + 2.0 * reach * k;
-                    let mut m = Instance::new(Kind::Box, [0.0, 0.0, zz as f32], [(2.0 * reach) as f32, (2.0 * reach) as f32, 0.35]).colour([212, 154, 54, (200.0 * (1.0 - k)) as u8]);
-                    m.aux = [0.0; 3];
-                    (Some(m), 1.0 - k)
+                    let mut wave = Vec::new();
+                    super::encounter::turn_shell(&mut wave, [0.0, 0.0, zz], reach, 0.10, [212, 154, 54], (200.0 * (1.0 - k)) as u8);
+                    (Some(wave), 1.0 - k)
                 }
                 _ => (None, 0.0),
             }
@@ -562,7 +562,7 @@ impl Scene for Mesh {
                 out.push(tile_of(mirror, 0x5300_0130 + r as u64, 2, MIRROR_FADE * (1.0 + 1.5 * pulse), mirrors[r]));
             }
             if let (0, Some(m)) = (r, sweep.clone()) {
-                out.push(tile_of(vec![m], 0x5300_0140, 3, 1.0, origins[0]));
+                out.push(tile_of(m, 0x5300_0140, 3, 1.0, origins[0]));
             }
         }
         out

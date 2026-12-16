@@ -387,21 +387,22 @@ fn the_gaps_shells_count_cells_in_powers_of_ten_and_the_walk_below_shrinks_to_a_
             assert!((14.0..=30000.0).contains(&px) && *w > 0.0 && *w <= 1.0, "z = {z}: rings of {cells} cells are {px} px wide");
         }
         let t = gap.tiles(z, 0.0, 1.0);
-        // a dot at each of the eight corners of each shell's cube, on a power of ten cells
+        // Each scale has exactly the six signed turn directions.
         let dots: Vec<_> = t[0].marks.iter().filter(|m| m.kind == Kind::Sphere).filter(sage).collect();
-        assert_eq!(dots.len(), 8 * levels.len(), "z = {z}: eight corners to a shell");
-        for m in &dots {
-            assert!(m.pos[0].abs() == m.pos[1].abs() && m.pos[1].abs() == m.pos[2].abs());
-            let n = m.pos[0].abs() as f64 / cell;
-            assert!(levels.iter().any(|(c, _)| (c - n).abs() < 1e-3 * c), "z = {z}: a corner at {n} cells is on no ring");
+        assert_eq!(dots.len(), 6 * levels.len());
+        for (cells, _) in &levels {
+            for axis in 0..3 {
+                for sign in [-1.0, 1.0] {
+                    let mut point = [0.0; 3];
+                    point[axis] = (sign * cell * cells) as f32;
+                    assert!(dots.iter().any(|m| m.pos == point), "missing signed axis at {point:?}");
+                }
+            }
         }
-        // 3D cubic lattice shells: 12 glowing outer cube edges (rods) + 3 centre axes (sage lines) per visible level
         let vis = levels.iter().filter(|(c, _)| cell * *c / mpp < 4000.0).count();
-        let edges = t[0].marks.iter().filter(|m| m.kind == Kind::Rod).filter(sage).count();
-        assert_eq!(edges, 12 * vis, "z = {z}: 12 outer cube edges per visible 3D grid shell");
-        let axes = t[1].marks.iter().filter(|m| m.kind == Kind::Line).filter(sage).count();
-        assert_eq!(axes, 3 * vis, "z = {z}: 3 centre axes per visible 3D grid shell");
-        assert!(t.iter().flat_map(|t| t.marks.iter()).all(|m| m.kind != Kind::Quad), "no flat grid");
+        let edges = t[1].marks.iter().filter(|m| m.kind == Kind::Line).filter(sage).count();
+        assert_eq!(edges, 12 * vis, "z = {z}: twelve edges per turn shell");
+        assert!(t.iter().flat_map(|t| &t.marks).all(|m| !matches!(m.kind, Kind::Box | Kind::Quad)));
         // the front of the walk's light: twelve cells out, and how wide that is on the screen
         let front = find(&t, WALL_TAG).pos[0] as f64;
         close(front, 13.0 * cell, 1e-5, "the light is as many cells out as the walk has frames");

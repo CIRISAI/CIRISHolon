@@ -385,23 +385,6 @@ fn line(
     out.push(m);
 }
 
-fn cube(
-    out: &mut Vec<Instance>,
-    center: P,
-    side: f64,
-    c: Rgb,
-    alpha: u8,
-) {
-    out.push(
-        Instance::new(
-            Kind::Box,
-            p32(center),
-            [side as f32; 3],
-        )
-        .colour(rgba(c, alpha)),
-    );
-}
-
 /// Reflected separation profile.
 ///
 /// Within a frame u is measured from 0 to 5 hops.
@@ -489,6 +472,63 @@ impl Loop {
                 vertical,
             ],
         )
+    }
+}
+
+/// Six signed turn axes, with edges only between different axes (CubeWalk.lean).
+pub(super) fn turn_shell(out: &mut Vec<Instance>, center: P, radius: f64, width: f64, c: Rgb, alpha: u8) {
+    let vertex = |i: usize| {
+        let mut p = center;
+        p[i / 2] += if i % 2 == 0 { radius } else { -radius };
+        p
+    };
+    for i in 0..6 {
+        for j in i+1..6 {
+            if i / 2 != j / 2 {
+                line(out, vertex(i), vertex(j), width, c, alpha);
+            }
+        }
+    }
+}
+
+/// A compact version of the encounter braid for the later views. The moving
+/// bead carries the beat order; the shell is a diagram, not a spatial bound.
+pub(super) fn braid_glyph(out: &mut Vec<Instance>, center: P, radius: f64, time: f64, alpha: u8) {
+    let path = Loop { center, radius: 0.73 * radius, height: 0.28 * radius, sign: 1.0, pair: Pair::A };
+    let hop = (time / PHASE_SECONDS).rem_euclid(1.0) * HOPS as f64;
+    turn_shell(out, center, radius, 0.018 * radius, SAGE, alpha / 2);
+    for (phase, colour) in PHASE_RGB.into_iter().enumerate() {
+        let mut start = path.strand(0.0, phase);
+        for i in 1..=60 {
+            let end = path.strand(i as f64 / 4.0, phase);
+            rod(out, start, end, 0.026 * radius, colour, alpha, VARIANT_GLOW);
+            start = end;
+        }
+        sphere(out, path.strand(hop, phase), radius * 0.075, BONE, alpha);
+    }
+    for h in PAIR_A {
+        let pulse = (1.0 - (hop - h as f64).abs() / 0.7).max(0.0);
+        sphere(out, path.backbone(h as f64), radius * (0.05 + 0.05 * pulse), AMBER, alpha);
+    }
+}
+
+/// Apply the visual vocabulary after the kernel/referee comparison. A dense
+/// cloud retains every site's position, colour, opacity and tag. Only the
+/// whole gets a full braid, never hundreds of strands per individual site.
+pub(crate) fn pattern_marks(marks: &mut Vec<Instance>, time: f64, whole: bool) {
+    let mut reach = 0.0_f64;
+    let mut spacing = 0.0_f64;
+    for m in marks.iter_mut().filter(|m| m.kind == Kind::Box) {
+        let side = m.size[0];
+        reach = reach.max(m.pos.map(f64::from).into_iter().map(f64::abs).fold(0.0, f64::max));
+        spacing = spacing.max(side as f64);
+        m.kind = Kind::Sphere;
+        m.size = [side * 0.43, 0.0, 0.0];
+        m.variant = VARIANT_GLOW;
+    }
+    if whole && spacing > 0.0 {
+        let radius = (reach * 1.55 + spacing).max(4.0 * spacing);
+        braid_glyph(marks, ZERO, radius, time, 150);
     }
 }
 
@@ -924,31 +964,7 @@ fn draw_blocks(out: &mut EncounterMarks, nesting: f64) {
         }
     }
 
-    // Regular octahedron shell (dual momentum front of CubeWalk) at 3:1 radius — no cubes.
-    let rad = 1.5 * side;
-    let verts = [
-        [rad, 0.0, 0.0],
-        [-rad, 0.0, 0.0],
-        [0.0, rad, 0.0],
-        [0.0, -rad, 0.0],
-        [0.0, 0.0, rad],
-        [0.0, 0.0, -rad],
-    ];
-    for i in 0..6 {
-        for j in (i + 1)..6 {
-            if (i / 2) != (j / 2) {
-                line(
-                    &mut out.thin,
-                    verts[i],
-                    verts[j],
-                    0.007,
-                    BONE,
-                    (175.0 * u) as u8,
-                );
-            }
-        }
-    }
-
+    turn_shell(&mut out.thin, ZERO, 1.5 * side, 0.007, BONE, (175.0 * u) as u8);
 }
 
 /// Explicitly non-fundamental comparison geometry.

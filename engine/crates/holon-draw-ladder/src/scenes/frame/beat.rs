@@ -97,34 +97,6 @@ fn push_octa(out: &mut Vec<Instance>, verts: &[[f32; 3]; 6], width: f32, rgba: [
     }
 }
 
-/// Push a wireframe cube of half-width `h` centered at the origin.
-fn push_cube(out: &mut Vec<Instance>, h: f32, width: f32, rgba: [u8; 4]) {
-    if rgba[3] < 4 {
-        return;
-    }
-    let s = [-h, h];
-    for &y in &s {
-        for &z in &s {
-            let mut l = Instance::new(Kind::Line, [-h, y, z], [width, 0.0, 0.0]).colour(rgba);
-            l.aux = [h, y, z];
-            out.push(l);
-        }
-    }
-    for &x in &s {
-        for &z in &s {
-            let mut l = Instance::new(Kind::Line, [x, -h, z], [width, 0.0, 0.0]).colour(rgba);
-            l.aux = [x, h, z];
-            out.push(l);
-        }
-    }
-    for &x in &s {
-        for &y in &s {
-            let mut l = Instance::new(Kind::Line, [x, y, -h], [width, 0.0, 0.0]).colour(rgba);
-            l.aux = [x, y, h];
-            out.push(l);
-        }
-    }
-}
 
 /// Push a CIRISGame-style layered glass marble for one well.
 fn push_well(
@@ -377,8 +349,8 @@ impl Scene for Beat {
         let mut solid = Vec::with_capacity(600);
         let mut glow = Vec::with_capacity(900);
 
-        // 1. Outer cubic zone [-pi, pi]^3 frame (always visible as the fixed cubic cell).
-        push_cube(&mut glow, CUBE_HALF, 0.0014, [138, 178, 214, 72]);
+        // The six turn directions surround the two sets of wells.
+        super::encounter::turn_shell(&mut glow, [0.0; 3], CUBE_HALF as f64 * 1.45, 0.0014, [138, 178, 214], 80);
 
         // 2. Shell 7: Outer zone boundary wells {0, pi}^3 (7 distinct torus points: 3 faces, 3 edges, 1 corner).
         let outer_w = share;

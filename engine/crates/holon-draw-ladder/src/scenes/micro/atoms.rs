@@ -91,6 +91,8 @@ impl Default for Atoms {
     }
 }
 
+// #TODO Holon: Group the nucleus and electron cloud by their joint state. Check the retained
+// charge and dipole response against the resolved hydrogen pair.
 impl Scene for Atoms {
     /// Story scene 9, atoms and molecules.
     fn story(&self) -> &'static [u8] {

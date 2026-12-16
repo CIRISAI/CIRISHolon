@@ -256,6 +256,8 @@ impl Default for Copies3 {
     }
 }
 
+// #TODO Holon: Colour the three translation classes by residue and light only transfers measured
+// in the joint return. Check against the class projectors.
 impl Scene for Copies3 {
     fn name(&self) -> &'static str {
         "three copies"

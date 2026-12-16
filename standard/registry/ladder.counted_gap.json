@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "ladder.counted_gap",
   "name": "the counted gap",
-  "plain": "Computed live and drawn in 3D: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The thread of light is the walk of one cell, one frame, still running (its cloud, its braid and its reach, one cell per frame in every direction), seen from further and further away until it is a point. The faint rings and the dots at their corners are ten, a hundred, a thousand cells out and so ten, a hundred, a thousand frames of light, each drawn while it is wide enough to see. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. The first frame's rung, below, takes the start of this stretch.",
+  "plain": "The engine counts cells across the view as the camera pulls back. Light crosses one cell per frame. In the story, nested braids illustrate how a whole can become part of a larger whole. Their sizes do not mark measured transitions. In free exploration, the outlines mark distances in cells at one, two and five times each power of ten.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {

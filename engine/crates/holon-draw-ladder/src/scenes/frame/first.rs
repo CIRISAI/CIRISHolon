@@ -1105,6 +1105,8 @@ pub fn cell_units() -> f64 {
     PLANCK_LENGTH_M / 10f64.powi(FIRST_UNIT)
 }
 
+// #TODO Holon: Build each parent from the retained state of its 27 children. Compare its next
+// write with the fine evolution before merging their marks.
 impl Scene for First {
     fn name(&self) -> &'static str {
         "the first frame"

@@ -203,6 +203,8 @@ fn gyr(x: f64) -> String {
     }
 }
 
+// #TODO Holon: Use the web’s expansion history for both radii and the retained area fraction.
+// Compare the resulting curve with independent sky data (M5).
 impl Scene for Horizon {
     fn name(&self) -> &'static str {
         "the horizon"

@@ -37,7 +37,7 @@ pub const UI_LABELS: [&str; 2] = ["the fine print", "hide the fine print"];
 
 /// The words the story teaches, and the scene that teaches each. A taught word is used
 /// only from its scene on, and its scene is the first to use it (`tests/story_reading.rs`).
-pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 19), ("travel", 18), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 8), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
+pub const TAUGHT: [(&str, u8); 13] = [("cell", 1), ("frame", 19), ("travel", 18), ("read", 3), ("matter", 4), ("antimatter", 5), ("handover", 7), ("holon", 2), ("atom", 8), ("molecule", 9), ("record", 11), ("horizon", 11), ("dark energy", 11)];
 
 // ---------------------------------------------------------------------------------------
 // chips
@@ -185,13 +185,19 @@ pub static SCENES: [StoryScene; 19] = [
     },
     StoryScene {
         n: 2,
-        name: "the counted gap",
+        name: "how small wholes make larger ones",
         built: true,
-        sentences: &["Now step back from the whole.", "Here we count how many cells fit across the view.", "The three lines of the braid draw together into one point."],
-        chips: &[Chip::Measured],
+        sentences: &[
+            "Can we tell what comes next without following every part?",
+            "If so, we call the whole a holon.",
+            "Step back. That whole becomes one point.",
+            "Many such parts can make a larger holon.",
+            "The same test works at each size.",
+        ],
+        chips: &[Chip::Drawing, Chip::Measured],
         credit: "",
         control: None,
-        fine: &["No rung lives between these scales. The view pulls back from the cells toward the size of an atom, and the walk from its one cell shrinks to a point. The faint shells, with a dot at each corner, are ten, a hundred, a thousand cells out: that many cells, and that many frames of light, from the start cell. The counts of cells and frames are arithmetic (`holon_closure::frame::cells`, `frames`)."],
+        fine: &["The nested braids illustrate how a whole can be a part at the next scale. At each scale the same test applies: states that look alike must still look alike after a step. The live count uses the width of the view in cells. The picture shows a few levels to explain the rule, not a simulation of the matter between a cell and a hadron."],
         home: (-27.0, 0.72, 0.5),
     },
     StoryScene {
@@ -313,11 +319,11 @@ pub static SCENES: [StoryScene; 19] = [
         name: "atoms and molecules",
         built: true,
         sentences: &[
-            "Atoms stick together and make molecules.",
-            "Step back. Which parts of the pattern do we need to keep?",
-            "Keep enough to tell what the whole will do next.",
-            "Each ball here stands for one atom.",
-            "The way they fit together gives the whole its shape.",
+            "Here is a way to see that same idea in water.",
+            "Each ball stands for an atom.",
+            "Atoms join to make a molecule.",
+            "Many water molecules together make a drop.",
+            "We can follow the drop without following every atom.",
         ],
         chips: &[],
         credit: "",

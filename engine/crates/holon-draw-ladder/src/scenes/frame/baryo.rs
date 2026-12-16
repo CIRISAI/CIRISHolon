@@ -83,6 +83,8 @@ impl Default for Baryo {
     }
 }
 
+// #TODO Holon: Evolve both encounter orders on the same bath, track the signed baryon change and
+// show the steady-read null control before displaying a surviving excess.
 impl Scene for Baryo {
     fn name(&self) -> &'static str {
         "matter and antimatter"

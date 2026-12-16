@@ -144,6 +144,8 @@ impl Default for Drop {
     }
 }
 
+// #TODO Holon: Group molecules into moving parcels with mass, momentum and heat. Compare parcel
+// fluxes with the molecular run before drawing a continuous drop.
 impl Scene for Drop {
     fn name(&self) -> &'static str {
         "a drop of water"

@@ -280,6 +280,8 @@ const BONE: [u8; 3] = [237, 233, 223];
 const AMBER: [u8; 3] = [212, 154, 54];
 const CLASS: [[u8; 3]; 3] = [[224, 122, 95], [130, 179, 102], [106, 155, 204]];
 
+// #TODO Holon: Carry the occupied class weights through a local encounter; compare the shared read
+// with the one-class limit and check the total weight.
 impl Scene for Walk {
     fn name(&self) -> &'static str {
         match self.kind {

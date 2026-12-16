@@ -195,6 +195,8 @@ impl Default for Hadron {
     }
 }
 
+// #TODO Holon: Follow the colour-neutral group and its connecting flux as one object. Check that
+// the projected return and gap survive a larger chain.
 impl Scene for Hadron {
     fn name(&self) -> &'static str {
         "below the nucleus: a baryon on a chain"
@@ -268,6 +270,8 @@ impl Default for Sea {
     }
 }
 
+// #TODO Holon: Retain gauge-invariant loop correlations across a block boundary. Compare a coarse
+// plaquette step with the fine link evolution in two gauges.
 impl Scene for Sea {
     fn name(&self) -> &'static str {
         "the gauge vacuum: the sea"

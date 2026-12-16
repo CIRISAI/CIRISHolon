@@ -260,6 +260,8 @@ fn cell_at(i: i32, j: i32, z: f64) -> [f64; 3] {
     [coord(i as usize), coord(j as usize), z]
 }
 
+// #TODO Holon: Track charged and transverse poles on the same state; compare their slopes along
+// axes and diagonals before drawing a common cone (M4).
 impl Scene for OneSpeed {
     fn name(&self) -> &'static str {
         "why light keeps one speed"

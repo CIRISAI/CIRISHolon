@@ -1246,6 +1246,8 @@ impl Encounter {
     }
 }
 
+// #TODO Holon: Drive the braid from the spatial two-walker return, including separation and
+// overlap. Compare all 24 contact amplitudes with the full walk (M2).
 impl Scene for Encounter {
     fn name(&self) -> &'static str {
         "when two patterns meet"

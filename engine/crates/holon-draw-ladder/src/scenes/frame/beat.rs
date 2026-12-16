@@ -189,6 +189,8 @@ impl Default for Beat {
     }
 }
 
+// #TODO Holon: Group the three cyclic paths before taking the turn fraction. Show one-axis
+// reweighting and verify the three changes add to zero.
 impl Scene for Beat {
     fn name(&self) -> &'static str {
         "the three phase beat"

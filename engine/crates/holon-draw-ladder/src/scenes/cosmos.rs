@@ -894,6 +894,8 @@ fn sea(c: f64, lift: f64) -> [u8; 4] {
     rgba(mix_rgb(night, day, smooth(-0.14, 0.07, c)), 1.0)
 }
 
+// #TODO Holon: Keep the barycentre and relative orbit of the pair. Blend into one solar-system
+// mark and compare the next acceleration with both bodies resolved.
 impl Scene for EarthMoon {
     /// Story scene 10, the tiers between: the engine integrates gravity here.
     fn story(&self) -> &'static [u8] {
@@ -1120,6 +1122,8 @@ impl Default for SolarSystem {
     }
 }
 
+// #TODO Holon: Collapse the planetary orbits into a moving barycentre with total mass and angular
+// momentum. Check the far field against the resolved orbits.
 impl Scene for SolarSystem {
     /// Story scene 10, the tiers between: the engine integrates gravity here.
     fn story(&self) -> &'static [u8] {
@@ -1405,6 +1409,8 @@ impl Default for Neighbourhood {
     }
 }
 
+// #TODO Holon: Track stellar systems as moving groups rather than isolated dots. Preserve measured
+// positions and compare their tidal field with a grouped step.
 impl Scene for Neighbourhood {
     /// Story scene 10, the tiers between: the engine integrates gravity here.
     fn story(&self) -> &'static [u8] {
@@ -1553,6 +1559,8 @@ impl Default for MilkyWay {
     }
 }
 
+// #TODO Holon: Collect stars into phase-space cells, retaining velocity dispersion. Check the
+// rotation curve before blending the galaxy into a single Local Group member.
 impl Scene for MilkyWay {
     /// Story scene 10, the tiers between: the engine integrates gravity here.
     fn story(&self) -> &'static [u8] {
@@ -1739,6 +1747,8 @@ impl Default for LocalGroup {
     }
 }
 
+// #TODO Holon: Carry galaxy masses, relative velocities and tidal correlations into one group.
+// Check the resulting centre of mass against the separate galaxy tracks.
 impl Scene for LocalGroup {
     /// Story scene 10, the tiers between: the engine integrates gravity here.
     fn story(&self) -> &'static [u8] {
@@ -1912,6 +1922,8 @@ impl Default for CosmicWeb {
     }
 }
 
+// #TODO Holon: Join groups into density and flow cells on the same expansion history. Check
+// conserved mass and large-scale power across the change of resolution.
 impl Scene for CosmicWeb {
     /// Story scene 10, the tiers between: the engine integrates gravity here.
     fn story(&self) -> &'static [u8] {

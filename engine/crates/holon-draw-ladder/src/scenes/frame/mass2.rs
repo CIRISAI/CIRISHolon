@@ -131,6 +131,8 @@ impl Default for Mass2 {
     }
 }
 
+// #TODO Holon: Replace the turning-rate proxy with the charged pole and residue. Verify a rest
+// minimum survives a momentum scan and volume change (M3).
 impl Scene for Mass2 {
     fn name(&self) -> &'static str {
         "what mass is"

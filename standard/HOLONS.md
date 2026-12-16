@@ -13,7 +13,7 @@
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `b5e6ce8c5084f27c…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `4f02d75b8cec14ef…` |
 | `ladder.cosmic_web` | the cosmic web | simulated | rung | computed | ladder.local_group (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `52141c78d115ad7a…` |
-| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.first_frame_shake (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `d72a9c2fb5b710ad…` |
+| `ladder.counted_gap` | the counted gap | simulated | rung | computed | ladder.first_frame_shake (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `cfa7ebf067d90de4…` |
 | `ladder.drop` | a drop of water | simulated | rung | computed | ladder.water (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `5391ab703a4ab021…` |
 | `ladder.earth_moon` | the Earth and the Moon | simulated | input | computed | ladder.ground (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `74805bcb79112697…` |
 | `ladder.first_frame_shake` | the first frame's shake | simulated | rung | computed | ladder.the_first_frame (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `077ba441e6fd4399…` |

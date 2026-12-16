@@ -139,6 +139,8 @@ const BONE: [u8; 3] = [237, 233, 223];
 const AMBER: [u8; 3] = [212, 154, 54];
 const SAGE: [u8; 3] = [143, 195, 171];
 
+// #TODO Holon: Retain the joint record when the paths separate. Show two equal single views whose
+// next readings differ after the partner returns.
 impl Scene for Meet {
     fn name(&self) -> &'static str {
         "what a read does"

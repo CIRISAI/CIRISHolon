@@ -348,6 +348,8 @@ impl Mesh {
     }
 }
 
+// #TODO Holon: Follow both walkers through the read. Project one out and replay the next step to
+// show exactly when the partner changes the prediction.
 impl Scene for Mesh {
     fn name(&self) -> &'static str {
         "the walk on the mesh"

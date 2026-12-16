@@ -41,9 +41,8 @@
 //!
 //! # Scene 2
 //!
-//! The same picture from further and further away: cloud, braid and reach shrink to a thread
-//! of light, and the cells are counted by nested faint rings and cube corners at ten, a
-//! hundred, a thousand cells ([`decade_levels`]). No flat grid.
+//! Guided playback illustrates nesting while the view counts cells. Free exploration
+//! marks distances directly, with a shell at each 1, 2 and 5 times a power of ten.
 use holon_closure::frame::PLANCK_LENGTH_M;
 use holon_closure::walk3::{Walk3, C, L, N};
 use std::cell::{Ref, RefCell};
@@ -723,6 +722,8 @@ impl Grid {
     }
 }
 
+// #TODO Holon: Use the encounter braid for the isolated cell preview. Compare each endpoint with
+// the exact forward path while keeping the spatial grid separate.
 impl Scene for Grid {
     fn name(&self) -> &'static str {
         "one cell, one frame"
@@ -943,14 +944,10 @@ fn faded_levels(z: f64, view: &View) -> Vec<(f64, f64)> {
     let mpp = 10f64.powf(z - GAP_UNIT as f64);
     let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
     let mn = view.width.min((view.height - view.inset_bottom).max(1.0));
-    let mut v: Vec<(f64, f64)> = ring_levels(z).into_iter().map(|(c, w)| (c, w * ((0.45 * mn - cell * c / mpp) / (0.15 * mn)).clamp(0.0, 1.0))).collect();
-    // the labelled ring (the largest still drawn) is held at near full strength once it is big enough to read
-    if let Some(i) = labelled(&v) {
-        if cell * v[i].0 / mpp >= 40.0 {
-            v[i].1 = v[i].1.max(0.85);
-        }
-    }
-    v
+    ring_levels(z).into_iter().map(|(c, w)| {
+        let u = ((0.45 * mn - cell * c / mpp) / (0.15 * mn)).clamp(0.0, 1.0);
+        (c, w * u * u * (3.0 - 2.0 * u))
+    }).collect()
 }
 
 /// The index of the ring the gap labels: the largest still drawn.
@@ -979,7 +976,49 @@ impl Default for Gap {
 }
 
 /// The seconds the story takes to pull the view back across the gap.
-pub const GAP_RUN_S: f64 = 10.0;
+pub const GAP_RUN_S: f64 = 14.0;
+
+// The live readout follows physical zoom. Show four illustrative changes of
+// scale across that span, so the eye can follow a whole into the next one.
+// Level numbers never wrap: a departing braid keeps its identity and phase.
+fn nested_wholes(z: f64, view: &View, alpha: f64) -> Vec<Tile> {
+    let span = super::GAP_TOP - 0.1 - super::SHAKE_TOP;
+    let u = ((z - super::SHAKE_TOP) / span).clamp(0.0, 1.0);
+    // Ease the illustrative handoff without disturbing the log-scale ruler.
+    let tau = std::f64::consts::TAU;
+    let progress = u - 0.65 * (tau * u).sin() / tau;
+    let extent = view.width.min(view.height - view.inset_bottom).max(1.0);
+    let unit = extent * view.px;
+    let smooth = |x: f64| {
+        let u = x.clamp(0.0, 1.0);
+        u * u * (3.0 - 2.0 * u)
+    };
+    let mut marks = Vec::with_capacity(700);
+    for level in 0..=4 {
+        let size = 0.31 * 3.0_f64.powf(level as f64 - 4.0 * progress);
+        let weight = smooth((0.49 - size) / 0.18) * smooth((size - 0.018) / 0.095);
+        let opacity = (235.0 * weight).round() as u8;
+        if opacity == 0 { continue; }
+        let radius = size * unit;
+        super::encounter::braid_glyph(&mut marks, [0.0; 3], radius, progress * GAP_RUN_S, opacity);
+        // The centre of the next pattern is the whole we just followed.
+        for axis in 0..3 {
+            for sign in [-1.0, 1.0] {
+                let mut pos = [0.0; 3];
+                pos[axis] = (sign * radius) as f32;
+                let mut dot = Instance::new(Kind::Sphere, pos, [(radius * 0.064) as f32, 0.0, 0.0])
+                    .colour([SAGE[0], SAGE[1], SAGE[2], opacity]);
+                dot.variant = VARIANT_GLOW;
+                marks.push(dot);
+            }
+        }
+    }
+    let mut core = Instance::new(Kind::Sphere, [0.0; 3], [(unit * 0.012) as f32, 0.0, 0.0])
+        .colour([BONE[0], BONE[1], BONE[2], 255]).tagged(CELL_TAG);
+    core.variant = VARIANT_GLOW;
+    marks.push(core);
+    vec![thin_tile(0x5200_0202, 10, marks, alpha, [0.0; 3])]
+}
 
 impl Gap {
     /// A gap with no walk below it: the walk stands at its start.
@@ -999,6 +1038,8 @@ impl Gap {
 /// log10 of scene 2's unit in metres.
 pub const GAP_UNIT: i32 = -27;
 
+// #TODO Holon: Replace each illustrative nesting with a measured closure map when available. Match
+// the parent prediction to one fine step and show its error beside the scale.
 impl Scene for Gap {
     fn name(&self) -> &'static str {
         "the counted gap"
@@ -1010,7 +1051,7 @@ impl Scene for Gap {
         Status::Simulated
     }
     fn source(&self) -> &'static str {
-        "Computed live and drawn in 3D: nothing on this record is worked out between one cell and the first rung that is (the one-space-dimension chain, at about 1e-18 m), so this rung only counts. The thread of light is the walk of one cell, one frame, still running (its cloud, its braid and its reach, one cell per frame in every direction), seen from further and further away until it is a point. The faint rings and the dots at their corners are ten, a hundred, a thousand cells out and so ten, a hundred, a thousand frames of light, each drawn while it is wide enough to see. The counts of cells and of frames across the view are the engine's (holon-closure, frame::cells and frame::frames). Nothing is drawn of the vacuum between that the record does not have. The first frame's rung, below, takes the start of this stretch."
+        "The engine counts cells across the view as the camera pulls back. Light crosses one cell per frame. In the story, nested braids illustrate how a whole can become part of a larger whole. Their sizes do not mark measured transitions. In free exploration, the outlines mark distances in cells at one, two and five times each power of ten."
     }
     fn span(&self) -> (f64, f64) {
         (super::SHAKE_TOP, super::GAP_TOP)
@@ -1039,13 +1080,16 @@ impl Scene for Gap {
     fn travel(&self) -> Option<(f64, f64, f64)> {
         Some((super::SHAKE_TOP, super::GAP_TOP - 0.1, GAP_RUN_S))
     }
+    fn say_at(&self, _z: f64, view: &View, _beat: usize) -> Option<[f32; 2]> {
+        Some([(0.5 * view.width) as f32, (0.1 * view.height).max(60.0 * view.dpr) as f32])
+    }
     fn tiles(&mut self, z: f64, clock: f64, alpha: f64) -> Vec<Tile> {
         let home = story::scene(2).home;
         self.tiles_in(z, clock, alpha, &View::posed(z, GAP_UNIT, home.1, home.2))
     }
-    /// The 3D cubic grid zooming out across powers of ten cells, with the walk at the centre
-    /// shrinking smoothly into a glowing origin point.
+    /// In free exploration each outline has a definite distance in cells.
     fn tiles_in(&mut self, z: f64, _clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
+        if view.rails { return nested_wholes(z, view, alpha); }
         let mpp = 10f64.powf(z - GAP_UNIT as f64); // units per device pixel
         let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
         let frames = {
@@ -1107,6 +1151,7 @@ impl Scene for Gap {
     }
     /// How many cells out each turn shell is.
     fn overlay(&self, z: f64, view: &View) -> Overlay {
+        if view.rails { return Overlay::default(); }
         let cell = PLANCK_LENGTH_M / 10f64.powi(GAP_UNIT);
         let mut labels = Vec::new();
         let rt = view.right;

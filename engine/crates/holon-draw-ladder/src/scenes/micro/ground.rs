@@ -174,6 +174,8 @@ impl Default for Ground {
     }
 }
 
+// #TODO Holon: Pass water and heat between neighbouring soil and plant patches. Show a patch as
+// one unit only when its balance matches the finer exchange.
 impl Scene for Ground {
     fn name(&self) -> &'static str {
         "the ground underfoot"

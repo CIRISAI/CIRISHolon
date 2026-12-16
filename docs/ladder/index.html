@@ -32,8 +32,11 @@
       #end.open { display: block; animation: arrive .55s ease-out; }
       #end .desc { margin: 0 0 18px; font: 400 clamp(20px, 4vw, 28px)/1.35 Georgia, serif; text-wrap: balance; }
       #end .loop { margin-top: 14px; color: #b5d5c7; font-size: 13px; }
-      canvas, #end { transition: opacity .6s ease; }
-      body.returning canvas, body.returning #end { opacity: 0; }
+      #handoff { position: fixed; inset: 0; pointer-events: none; opacity: 0; }
+      #passing { position: fixed; left: 50%; top: calc(52px + env(safe-area-inset-top)); transform: translateX(-50%); pointer-events: none; color: #ede9df; font: 500 16px/1.3 system-ui, sans-serif; background: rgba(11,15,14,.82); border-radius: 16px; text-align: center; width: max-content; max-width: 84vw; padding: 7px 14px; }
+      #passing:empty { display: none; }
+      #end { transition: opacity .6s ease; }
+      body.returning #end { opacity: 0; }
       @keyframes arrive { from { opacity: 0; transform: translate(-50%, -45%); } }
       @media (prefers-reduced-motion: reduce) { #end.open { animation: none; } canvas, #end { transition: none; } }
       #end .row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -44,6 +47,8 @@
   </head>
   <body data-engine="loading">
     <canvas id="c" aria-label="When two patterns meet. Follow the walk from a cell to the horizon and back. The story repeats. Use the top right buttons to pause, go back or forward, leave the story or see the numbers. In free view, wheel or pinch to zoom and drag to turn."></canvas>
+    <canvas id="handoff" aria-hidden="true"></canvas>
+    <div id="passing"></div>
     <div id="err"></div>
     <div id="bar"><div class="fill" id="rail-fill"></div></div>
     <nav id="ctl" aria-label="The story's controls"></nav>
@@ -230,19 +235,56 @@
         }
         return w.hl_clamp_z(z);
       };
-      const railGo = (i) => {
-        // Story order is not zoom order. Never fly through unrelated rungs on a cut.
-        const changed = i !== rail.i;
-        rail.i = Math.max(0, Math.min(N - 1, i));
-        rail.t = 0;
+      const handoff = document.getElementById("handoff"), passing = document.getElementById("passing");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const smooth = (u) => u * u * (3 - 2 * u);
+      const clearFlight = () => {
+        rail.flight = null;
+        handoff.style.opacity = "0";
+        passing.textContent = "";
+      };
+      const arrive = () => {
+        clearFlight();
         w.hl_story_begin(rail.i);
         target = storyZoom(rail.i, 0);
         Object.assign(view, home(rail.i), { z: target });
+      };
+      const railGo = (i) => {
+        const previous = rail.i, previousTime = rail.t;
+        rail.i = Math.max(0, Math.min(N - 1, i));
+        rail.t = 0;
         held.clear();
         w.hl_pan_reset();
+        clearFlight();
+        if (previous === rail.i || reducedMotion.matches) arrive();
+        else {
+          const from = { ...view }, to = { ...home(rail.i), z: storyZoom(rail.i, 0) };
+          const pair = [previous, rail.i].sort((a,b) => a-b).map(k => w.hl_story_scene(k)).join(":");
+          // These neighbours span the live scales between the story's stopping places.
+          // Elsewhere the engine changes diagrams or revisits a different part of the walk.
+          const travel = ["6:9", "9:10", "10:11", "11:12"].includes(pair);
+          const duration = travel ? Math.max(1.6, 1.5 + Math.abs(to.z - from.z) * 1.1) : 1.35;
+          rail.flight = { previous, previousTime, from, to, travel, duration, elapsed: 0, capture: !travel };
+        }
         railDraw();
-        if (changed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          canvas.animate([{opacity: 0}, {opacity: 1}], {duration: 450, easing: "ease-out"});
+      };
+      const flyBetween = (dt) => {
+        const f = rail.flight;
+        if (f.capture || rail.paused) return;
+        // Bound motion per rendered frame even on slow GPUs. No tiers are skipped
+        // to catch up after a long frame or a background tab.
+        f.elapsed += Math.min(dt, 1 / 24);
+        const u = smooth(Math.min(1, f.elapsed / f.duration));
+        if (f.travel) {
+          for (const axis of ["z", "yaw", "pitch"]) view[axis] = f.from[axis] + u * (f.to[axis] - f.from[axis]);
+          target = view.z;
+        } else {
+          // The outgoing shape stays visible until the destination is fully drawn.
+          handoff.style.opacity = String(1 - u);
+          handoff.style.transform = `scale(${1 + (f.to.z < f.from.z ? 0.24 : -0.24) * u})`;
+        }
+        if (f.elapsed >= f.duration) {
+          if (f.travel) arrive(); else clearFlight();
         }
       };
       const icon = (r, glyph, label, extra = "") => `<button type="button" data-r="${r}" aria-label="${label}" title="${label}" ${extra}>${glyph}</button>`;
@@ -268,7 +310,7 @@
         railShown.status = railShown.title = railShown.where = null;
         w.hl_inset(0); // no card covers the foot: the scene stands in the middle of the window
       };
-      const railFinish = () => { rail.done = true; rail.paused = false; rail.endTime = 0; railDraw(); };
+      const railFinish = () => { clearFlight(); rail.done = true; rail.paused = false; rail.endTime = 0; railDraw(); };
       const railStart = (i) => { rail.on = true; rail.done = false; rail.paused = false; railGo(i); };
       const replay = () => {
         railStart(0);
@@ -277,10 +319,10 @@
       const railClick = (e) => {
         const r = e.target.closest("[data-r]"); if (!r) return;
         const k = r.dataset.r, here = () => { const at = sceneAt(w.hl_story_at()); return at >= 0 ? at : rail.i; };
-        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused && here() !== rail.i) railGo(here()); else railDraw(); }
+        if (k === "pause") { rail.paused = !rail.paused; if (!rail.paused && !rail.flight && here() !== rail.i) railGo(here()); else railDraw(); }
         else if (k === "prev") { rail.paused = false; railGo((rail.i + N - 1) % N); }
         else if (k === "next") { rail.paused = false; if (rail.i < N - 1) railGo(rail.i + 1); else railFinish(); }
-        else if (k === "close") { rail.on = false; rail.done = false; rail.paused = false; railDraw(); }
+        else if (k === "close") { clearFlight(); rail.on = false; rail.done = false; rail.paused = false; railDraw(); }
         else if (k === "replay") replay();
         else if (k === "loop") { rail.loop = !rail.loop; rail.endTime = 0; railDraw(); railEl.querySelector('[data-r="loop"]').focus(); }
         else if (k === "play") railStart(here());
@@ -296,7 +338,10 @@
         if (now - railShown.at < 200 && railShown.status !== null) return;
         railShown.at = now;
         put("rail-status", "status", str(w.hl_story_status()));
-        put("rail-title", "title", rail.on ? sceneName(rail.i) : str(w.hl_rung_name()));
+        const travelling = rail.flight?.travel;
+        const title = rail.on && !travelling ? sceneName(rail.i) : str(w.hl_rung_name());
+        put("rail-title", "title", title);
+        if (travelling && passing.textContent !== title) passing.textContent = title;
         put("rail-where", "where", rail.on ? `SCENE ${rail.i + 1} OF ${N}${rail.paused ? " · PAUSED" : ""}` : "EXPLORING FREELY");
       };
       const railStep = (dt) => {
@@ -307,14 +352,25 @@
           if (rail.endTime >= 12) replay();
         }
         document.body.classList.toggle("returning", rail.done && rail.loop && !holdEnd && rail.endTime >= 11.3);
-        if (guided() && rail.t + dt >= HOLD(rail.i)) {
+        const step = w.hl_story_scene(rail.i) === 2 ? Math.min(dt, 1 / 24) : dt;
+        if (guided() && !rail.flight && rail.t + step >= HOLD(rail.i)) {
           if (rail.i + 1 < N) railGo(rail.i + 1); else railFinish();
+        }
+        if (rail.flight) {
+          if (rail.flight.capture) {
+            w.hl_story_say(rail.flight.previous, rail.flight.previousTime);
+          } else {
+            flyBetween(dt);
+            w.hl_story_say(rail.i, 0);
+          }
+          railFill.style.width = 100 * rail.i / N + "%";
+          return;
         }
         // the sentence in the picture: the scene told and the time into its hold, or none
         w.hl_story_say(rail.i, rail.on && !rail.done ? rail.t : NaN);
         if (!rail.on || rail.done) return;
         if (!rail.paused) {
-          rail.t += dt;
+          rail.t += step;
           target = view.z = storyZoom(rail.i, rail.t);
           const yw = w.hl_story_pose(rail.i, rail.t, 0);
           if (!Number.isNaN(yw)) { view.yaw = yw; view.pitch = w.hl_story_pose(rail.i, rail.t, 1); }
@@ -326,9 +382,10 @@
       const batches = []; const pool = [];
       let last = performance.now(), first = true;
       function frame(now) {
-        const dt = Math.min(0.1, (now - last) / 1000); last = now;
+        let dt = Math.min(0.1, (now - last) / 1000); last = now;
         if (!guided()) fly(dt);
         railStep(dt);
+        if (rail.paused || (rail.flight && !rail.flight.travel)) dt = 0;
         { const d = (target - view.z) * Math.min(1, dt * 10); view.z += Math.sign(d) * Math.min(Math.abs(d), 12 * dt); } // ease toward the target, at most a dozen decades a second
         if (Math.abs(target - view.z) < 1e-4) view.z = target;
         const W = canvas.clientWidth * DPR | 0, H = canvas.clientHeight * DPR | 0;
@@ -354,6 +411,18 @@
           }
           gl.clear(gl.DEPTH_BUFFER_BIT);
           drawer.draw(batches, new Float32Array(w.memory.buffer, w.hl_pass_vp(p), 16), { viewport: [0, 0, W, H] });
+        }
+        if (rail.flight?.capture) {
+          // Copy before WebGL discards its drawing buffer. Only diagram changes
+          // need a still frame; scale journeys render the simulation throughout.
+          handoff.width = W; handoff.height = H;
+          handoff.getContext("2d").drawImage(canvas, 0, 0);
+          handoff.style.transform = "none";
+          handoff.style.opacity = "1";
+          rail.flight.capture = false;
+          Object.assign(view, rail.flight.to);
+          target = view.z;
+          w.hl_story_begin(rail.i);
         }
         if (first) { first = false; document.body.dataset.engine = "holon-draw ladder on " + (typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext ? "webgl2" : "webgl1"); document.body.dataset.ready = "1"; }
         window.holonLadderView = view; window.holonLadderTarget = (z) => { if (z !== undefined) target = w.hl_clamp_z(z); return target; };

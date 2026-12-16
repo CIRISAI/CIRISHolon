@@ -44,6 +44,8 @@ impl Default for Nucleus {
     }
 }
 
+// #TODO Holon: Carry the bound nucleons and their shared energy into one centre of mass. Compare
+// the next momentum and binding energy with the resolved state.
 impl Scene for Nucleus {
     fn name(&self) -> &'static str {
         "inside the atom: the nucleus"

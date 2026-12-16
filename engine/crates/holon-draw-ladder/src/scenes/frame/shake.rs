@@ -111,6 +111,8 @@ impl Default for Shake {
     }
 }
 
+// #TODO Holon: Carry the two transverse correlations from the first write. Propagate each with the
+// same expansion history and check power at the displayed scale.
 impl Scene for Shake {
     fn name(&self) -> &'static str {
         "the first frame's shake"

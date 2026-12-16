@@ -28,10 +28,11 @@ ourselves.
    handed a table in 18 minutes that should have taken 195 hours of computer time. Nothing had been computed.*
 8. **Score** (the computer). Open the envelope. Exactly one answer came true, and it's too late to change what counts.
    *We've written a headline that left out a test we'd failed.*
-9. **Conclude** (the AI). Say only what you earned. "These beans, on this shelf, grew the same with music" is a fair
-   **conclusion**. "Music never helps plants" isn't. *We've quoted numbers without saying what conditions they came
-   from.*
-10. **Rule** (you). Decide what happens next: tell people, try again or stop. You can't decide that the beans grew
+9. **Conclude** (the AI, then an AI that hasn't seen the work). Say only what you earned. "These beans, on this shelf, grew the same with music" is a fair
+   **conclusion**. "Music never helps plants" isn't. Then a fresh AI gets the sealed answers, the facts and the
+   conclusion, and tries to knock the conclusion down. If the two disagree, a third sets out both sides fairly, without
+   picking a winner, and brings them to you. *We've quoted numbers without saying what conditions they came from.*
+10. **Rule** (you). If there was a disagreement, talk it through first. Then decide what happens next: tell people, try again or stop. You can't decide that the beans grew
     taller, because nobody gets to vote on a fact. *We've ruled on something only the code could settle.*
 11. **Learn** (the AI, then you). If something went wrong, guess why and test the guess. If you were right, it becomes
     a lesson, and you can change the **steps** so it doesn't happen again. *We've let a status page go stale for two

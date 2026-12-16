@@ -189,6 +189,25 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 | F8, F9, F10 | Per result | Prove implementation equivalence; certify numerical and limit errors with replay; audit each [master-chain hypothesis](conformance/unify/END_TO_END.md) against its derivation. |
 | F11 → F12 | B16, E17, F1, F2, F7, F8, F9, F10 | Assemble the cell-to-sky theorem → reconcile the [scorecard](STEELMAN.md), [campaigns](CAMPAIGNS.md) and evidence. |
 
+## G · Drive, skip, rent and echo
+
+These nine tasks sit outside the 112 research IDs and add no prerequisite to them. G1–G4 are owed in
+[CAMPAIGNS.md](CAMPAIGNS.md) under the number given. G5–G9 are new here. Each run is staked before it is made.
+
+| Task | Campaign | Requires | Deliverable |
+|---|---|---|---|
+| G1 | 133 | — | Restake three chip reads, each alone on fresh captures: the chip-time ratio at four steps a tick, the echo against the fired share, and the transmitted weight with the rotated control. |
+| G2 | 133 | — | Complete the chip-clock reads of amendments 9–12 and run line BUILD in its own protocol. Repeat amendment 14's read ahead of the front with the median as its statistic. |
+| G3 | 112 | — | Run a region backward and read what returns against distance from the walls and the number of ticks, with the cost of one disturbance at the turning point. |
+| G4 | 104 | — | Put the pump in the kernel's read tier with the rent as a ledger column, and add noise. |
+| G5 | new | — | Prove in Lean which walkers can meet inside a skip block, with its walls, and that the block is the plain walk on every second cell. |
+| G6 | new, for 44 and 133 | — | Prove in Lean what a contact must do to be F3's turn at every mode, and whether a contact acting only where two things meet can do it. |
+| G7 | new, for 44 and 133 | F3, G6 | Send a tagged thing at mode `k` through partners carrying F3's contact. Compare its frame with the driven frame at mode `k` and read the momentum of both. The present contact is the control. |
+| G8 | new, for 104 | A11, G4 | Read the leak out of the one-body view when partners supply the upkeep, at RENT-CUT-1's pump, turn and read, and compare it with `7.873 %`. |
+| G9 | new, for 112 | — | Reverse only the tagged walker on the two-walker kernel and read what returns. Reversing both is the control. |
+
+G6 feeds F3. G7 needs a box longer than one beat's travel, with partners in one region of it.
+
 ## Parallel execution rules
 
 - Split independent population jobs across workers. Reuse the same causal cube for compatible targets. Reduce in a fixed order.

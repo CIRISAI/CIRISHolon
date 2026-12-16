@@ -1,0 +1,56 @@
+link_id,from_id,to_id,relation,source,note
+LNK-001,ONT-017,ONT-018,led_to,CIRISOntology/Stance.lean:1427@16273e2,parsed from led_to_note
+LNK-002,ONT-019,ONT-021,led_to,CIRISOntology/Stance.lean:1034@16273e2,parsed from led_to_note
+LNK-003,ONT-021,ONT-022,led_to,scratchpad/DALITZ_RESULTS.md:1@16273e2,parsed from led_to_note
+LNK-004,ONT-029,ONT-030,led_to,scratchpad/TRANSITION_MAP/REG_HYDRO_NOTE.md:13@16273e2,parsed from led_to_note
+LNK-005,ONT-031,ONT-030,led_to,scratchpad/TRANSITION_MAP/regplus_hydro/W_RESULTS.md:17@16273e2,parsed from led_to_note
+LNK-006,ONT-059,ONT-061,led_to,CIRISOntology/Core/DiagonalLift.lean:144@16273e2,parsed from led_to_note
+LNK-007,ONT-067,ONT-068,led_to,scratchpad/erasure/ERASURE_RESULTS.md:3@16273e2,parsed from led_to_note
+LNK-008,ONT-118,ONT-119,led_to,scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md:17@16273e2,parsed from led_to_note
+LNK-009,ONT-119,ONT-125,led_to,scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_RESULT.md:14@16273e2,parsed from led_to_note
+LNK-010,ONT-122,ONT-118,led_to,scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_FINITE_SIZE_RESULT.md:7@16273e2,parsed from led_to_note
+LNK-011,ONT-122,ONT-119,led_to,scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_FINITE_SIZE_RESULT.md:7@16273e2,parsed from led_to_note
+LNK-012,ONT-124,ONT-123,led_to,scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_PREREG_ERRATUM.md:14@16273e2,parsed from led_to_note
+LNK-013,ONT-138,ONT-026,led_to,scratchpad/TRANSITION_MAP/LEGB_RESULTS.md:3@16273e2,parsed from led_to_note
+LNK-014,ONT-143,ONT-144,led_to,scratchpad/plane_corpus/BABEL_RESULTS.md:9@16273e2,parsed from led_to_note
+LNK-015,ONT-147,ONT-148,led_to,scratchpad/EIGEN_ALIGNMENT_RESULTS.md:13@16273e2,parsed from led_to_note
+LNK-016,ONT-161,ONT-162,led_to,scratchpad/RENT_ISLANDS_RESULTS.md:26@16273e2,parsed from led_to_note
+LNK-017,ONT-168,ONT-057,led_to,scratchpad/omega/OMEGA_TIER2_RESULTS.md:1@16273e2,parsed from led_to_note
+LNK-018,ONT-171,ONT-074,led_to,sim_engine/Q7_SEAM_RESULTS.md:3@16273e2,parsed from led_to_note
+LNK-019,ONT-182,ONT-052,led_to,OBJECT_INVARIANT_HUNT.md:115@16273e2,parsed from led_to_note
+LNK-020,ONT-182,ONT-053,led_to,OBJECT_INVARIANT_HUNT.md:115@16273e2,parsed from led_to_note
+LNK-021,ONT-197,ONT-129,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-022,ONT-197,ONT-130,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-023,ONT-197,ONT-131,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-024,ONT-197,ONT-132,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-025,ONT-197,ONT-133,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-026,ONT-197,ONT-134,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-027,ONT-197,ONT-135,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-028,ONT-197,ONT-136,led_to,README.md:27@16273e2,parsed from led_to_note
+LNK-029,ONT-199,ONT-092,led_to,epistemology.md:97@16273e2,parsed from led_to_note
+LNK-030,ONT-202,ONT-085,led_to,epistemology.md:154@16273e2,parsed from led_to_note
+LNK-031,ONT-202,ONT-086,led_to,epistemology.md:154@16273e2,parsed from led_to_note
+LNK-032,ONT-202,ONT-087,led_to,epistemology.md:154@16273e2,parsed from led_to_note
+LNK-033,ONT-202,ONT-088,led_to,epistemology.md:154@16273e2,parsed from led_to_note
+LNK-034,ONT-202,ONT-089,led_to,epistemology.md:154@16273e2,parsed from led_to_note
+LNK-035,ONT-209,ONT-093,led_to,CIRISOntology/Stance.lean:1147@16273e2,parsed from led_to_note
+LNK-036,ONT-228,ONT-156,led_to,CIRISOntology/Stance.lean:3396@16273e2,parsed from led_to_note
+LNK-037,ONT-152,ONT-153,corrected_by,scratchpad/HABIT_DYNAMICS_RESULTS.md:3@16273e2,no-tail half is a binarisation artifact
+LNK-038,ONT-123,ONT-124,scoped_by,scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_PREREG_ERRATUM.md:14@16273e2,148 to 144 placements before execution
+LNK-039,ONT-052,ONT-166,followed_by,scratchpad/omega/OMEGA_KILL2_RESULTS.md:1@16273e2,Omega-KILL series
+LNK-040,ONT-166,ONT-167,followed_by,scratchpad/omega/OMEGA_KILL3_RESULTS.md:1@16273e2,Omega-KILL series
+LNK-041,ONT-167,ONT-053,followed_by,scratchpad/omega/OMEGA_KILL4_RESULTS.md:1@16273e2,Omega-KILL series
+LNK-042,ONT-168,ONT-057,followed_by,scratchpad/omega/OMEGA_TIER3_RESULTS.md:1@16273e2,TIER-2 then TIER-3
+LNK-043,ONT-147,ONT-148,followed_by,scratchpad/EIGEN2_RESULTS.md:9@16273e2,EIGEN then EIGEN-2
+LNK-044,ONT-143,ONT-144,followed_by,scratchpad/plane_corpus/BABEL2_RESULTS.md:1@16273e2,Babel stage 0 then stage 1
+LNK-045,ONT-161,ONT-162,followed_by,scratchpad/RENT_SCALING_RESULTS.md:76@16273e2,rent islands then rent scaling
+LNK-046,ONT-159,ONT-160,scoped_by,scratchpad/SKY_PILOT_RESULTS.md:482@16273e2,share is not negentropy
+LNK-047,ONT-228,ONT-156,tested_by,scratchpad/A0_RESULTS.md:17@16273e2,A0 gave no kill and no verdict
+LNK-048,ONT-026,ONT-138,supersedes,scratchpad/TRANSITION_MAP/FLAVOUR_DEFECT_RESULTS.md:44@16273e2,FDA-1 replaces the Leg B magnitude reading
+LNK-049,ONT-121,ONT-122,followed_by,scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_FINITE_SIZE_RESULT.md:7@16273e2,density ladder then finite size
+LNK-050,ONT-122,ONT-118,followed_by,scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md:17@16273e2,"exact route capped, truncation tried"
+LNK-051,ONT-118,ONT-119,followed_by,scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_RESULT.md:14@16273e2,"truncation uncontrolled, path MC tried"
+LNK-052,ONT-119,ONT-125,followed_by,scratchpad/TRANSITION_MAP/GPU_MC_BUILD/HELD_OUT_RESULTS.md:20@16273e2,path MC then GPU held-out
+LNK-053,ONT-030,ONT-126,credited_in,scratchpad/TRANSITION_MAP/regplus_hydro/CREDITS.md:22@16273e2,missed credits named after the result
+LNK-054,ONT-165,ONT-053,replicated_by,scratchpad/omega/OMEGA_KILL4_RESULTS.md:1@16273e2,common-driver signature
+LNK-055,ONT-171,ONT-074,followed_by,sim_engine/Q7B_SEAM_RESULTS.md:3@16273e2,"Q7 void, Q7b redesigned family"

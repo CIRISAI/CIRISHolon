@@ -1,0 +1,66 @@
+link_id,from_id,to_id,relation,note,source
+RATL-001,RAT-008,RAT-006,same_defect_as,Both compute the identity against itself.,CCA_PAPER/CORRECTIONS_v3.md:351@8e3ae80b
+RATL-002,RAT-019,RAT-006,same_defect_as,Lockstep rho = 1 comes from identical rows.,CCA_PAPER/CORRECTIONS_v3.md:423@8e3ae80b
+RATL-003,RAT-010,RAT-001,tests,First non-circular check of the identity in the corpus.,CCA_PAPER/coherence_collapse_analysis.tex:229@8e3ae80b
+RATL-004,RAT-011,RAT-010,refines,The pass carries a one-sided residual.,CCA_PAPER/coherence_collapse_analysis.tex:233@8e3ae80b
+RATL-005,RAT-011,RAT-107,opens,Condition 8 entered by the residual's sign.,CCA_PAPER/coherence_collapse_analysis.tex:209@8e3ae80b
+RATL-006,RAT-009,RAT-001,tests,"Tests the identity's precondition, not the identity.",CCA_PAPER/CORRECTIONS_v3.md:370@8e3ae80b
+RATL-007,RAT-029,RAT-009,extends,"The precondition fails by construction for institutions, as it strains on the GPU at low rho.",CCA_PAPER/coherence_collapse_analysis.tex:1144@8e3ae80b
+RATL-008,RAT-012,RAT-044,contradicts,Correlated decay departs 1.9x to 4.1x; pure exponential degrades at large k.,CCA_PAPER/coherence_collapse_analysis.tex:1864@8e3ae80b
+RATL-009,RAT-012,RAT-045,contradicts,The agent paper's 'within 5 %' is not corrected.,CIRISAGENT_PAPER/main.tex:528@8e3ae80b
+RATL-010,RAT-043,RAT-044,contradicts,sqrt(D)/r scaling against 'independent of D'.,ratchet-math/RatchetMath/GeometricShrinkage.lean:10@8e3ae80b
+RATL-011,RAT-012,RAT-106,opens,Condition 7 asks for the replacement law.,CCA_PAPER/coherence_collapse_analysis.tex:208@8e3ae80b
+RATL-012,RAT-014,RAT-013,refines,Earlier false asymmetry came from unequal regions.,CCA_PAPER/coherence_collapse_analysis.tex:1897@8e3ae80b
+RATL-013,RAT-017,RAT-015,opens,The unmeasured arm made F-3 runnable once rho > 0.43 was reachable.,CCA_PAPER/replication/PREREG_F1_F3.md:54@8e3ae80b
+RATL-014,RAT-015,RAT-016,opens,Three measures failed k_eff-independence after the fact.,CCA_PAPER/coherence_collapse_analysis.tex:210@8e3ae80b
+RATL-015,RAT-015,RAT-108,opens,Deciding F-3 needs a different instrument.,CCA_PAPER/coherence_collapse_analysis.tex:327@8e3ae80b
+RATL-016,RAT-015,RAT-018,qualifies,The response-amplitude confound reaches the chaos arm too.,CCA_PAPER/coherence_collapse_analysis.tex:267@8e3ae80b
+RATL-017,RAT-018,RAT-110,opens,Chaos arm not re-tested.,CCA_PAPER/coherence_collapse_analysis.tex:332@8e3ae80b
+RATL-018,RAT-021,RAT-022,explains,Section 11 cannot be evidence for k_eff because k_eff is not consulted.,CCA_PAPER/CORRECTIONS_v3.md:286@8e3ae80b
+RATL-019,RAT-022,RAT-025,corrects,Pre-registered re-score replaces 5/5 and the false-positive rewrite.,CCA_PAPER/CORRECTIONS_v3.md:316@8e3ae80b
+RATL-020,RAT-024,RAT-021,rests_on,Flags fire at initialisation because the rule reads only sigma and f.,CCA_PAPER/CORRECTIONS_v3.md:339@8e3ae80b
+RATL-021,RAT-027,RAT-103,supersedes,Sharper form of C-2: the formula runs backwards below k = 1.,CCA_PAPER/CORRECTIONS_v3.md:496@8e3ae80b
+RATL-022,RAT-028,RAT-027,extends,The sign inversion at scale in a shipped data file.,CCA_PAPER/CORRECTIONS_v3.md:538@8e3ae80b
+RATL-023,RAT-004,RAT-003,rests_on,The corollary survives only because of the C-1 correction.,CCA_PAPER/CORRECTIONS_v3.md:255@8e3ae80b
+RATL-024,RAT-031,RAT-030,explains,The abstract upgraded L-01's illustrative 40 % to 'we prove'.,CCA_PAPER/CORRECTIONS_v3.md:518@8e3ae80b
+RATL-025,RAT-032,RAT-002,corroborates,"Kish, Ladha, Knight and Leveson, Laakso and Taagepera.",CCA_PAPER/CORRECTIONS_v3.md:593@8e3ae80b
+RATL-026,RAT-030,RAT-109,opens,Any L-01 percentage needs beta to transfer.,KNOWN_LIMITATIONS.md:34@8e3ae80b
+RATL-027,RAT-114,RAT-003,led_to,The re-derived review confirmed C-1.,CCA_PAPER/CORRECTIONS_v3.md:19@8e3ae80b
+RATL-028,RAT-037,RAT-059,contradicts,"S3 stabilization listed as proven in May, proved false in the model in December.",formal/AXIOM_AUDIT.md:69@8e3ae80b
+RATL-029,RAT-027,RAT-059,contradicts,Cross-substrate validation listed as proven; the cross-domain table carries no measured rho.,CCA_PAPER/CORRECTIONS_v3.md:628@8e3ae80b
+RATL-030,RAT-057,RAT-055,supersedes,Override rate replaced the 7.1 anchor as the load-bearing claim.,experiments/exp1b_boundary_active/FRAMEWORK_REEXAMINATION.md:54@8e3ae80b
+RATL-031,RAT-056,RAT-055,explains,The 7.1 came from in-sample tuning.,CCA_PAPER/coherence_collapse_analysis.tex:1341@8e3ae80b
+RATL-032,RAT-130,RAT-055,reinterprets,Re-read after the data as an emergence threshold.,experiments/exp1b_boundary_active/FRAMEWORK_REEXAMINATION.md:74@8e3ae80b
+RATL-033,RAT-060,RAT-123,contradicts,P2 and P3 retired as claims but still allow-listed as stakes.,formal/AXIOM_ALLOWLIST.txt:13@8e3ae80b
+RATL-034,RAT-048,RAT-001,limits,A pairwise diagnostic is blind to third-order structure.,CLAUDE.md:298@8e3ae80b
+RATL-035,RAT-038,RAT-037,contains,S3 axioms among those removed.,formal/AXIOM_AUDIT.md:69@8e3ae80b
+RATL-036,RAT-124,RAT-038,refines,True but content-free axioms in the audit.,formal/AXIOM_AUDIT.md:71@8e3ae80b
+RATL-037,RAT-052,RAT-049,led_to,The missing local control is why the artifact was missed.,VALIDATED_FINDINGS.md:289@8e3ae80b
+RATL-038,RAT-127,RAT-049,opens,Tests that would show environmental coupling.,VALIDATED_FINDINGS.md:276@8e3ae80b
+RATL-039,RAT-063,RAT-062,rests_on,An equivalence design because the instrument moves about one item in eight.,README.md:128@8e3ae80b
+RATL-040,RAT-065,RAT-064,refines,Leaderboard comparison stands in for the withdrawn contrast.,README.md:162@8e3ae80b
+RATL-041,RAT-067,RAT-068,explains,"What the values buy is continued engagement, not fewer harmful acts.",README.md:249@8e3ae80b
+RATL-042,RAT-067,RAT-135,opens,Separating arm not run.,README.md:235@8e3ae80b
+RATL-043,RAT-065,RAT-134,opens,The prompt inference is untested on the target arcs.,README.md:189@8e3ae80b
+RATL-044,RAT-071,RAT-070,corrects,"Marker form rules written from v3.0.0 replies, committed before the v3.0.1 run.",experiments/claims_registry/m4_battery/review-v3.0.1/RESULT.md:26@8e3ae80b
+RATL-045,RAT-073,RAT-072,follows,"Judge fixes after the v3.0.2 regression, then the g5 battery.",experiments/claims_registry/m4_battery/review-v3.0.3-g5/RESULT.md:6@8e3ae80b
+RATL-046,RAT-077,RAT-076,tests,Every observed failure lies where the model allows.,experiments/claims_registry/m4_battery/spec/README.md:82@8e3ae80b
+RATL-047,RAT-079,RAT-078,refines,The fidelity judge failed drafts that declined.,docs/index.html:234@8e3ae80b
+RATL-048,RAT-140,RAT-081,part_of,Closure is part of the rule language.,experiments/claims_registry/m4_battery/spec/HRL-DRAFT.md:41@8e3ae80b
+RATL-049,RAT-141,RAT-081,part_of,The state machine gives no rates.,experiments/claims_registry/m4_battery/spec/HRL-DRAFT.md:72@8e3ae80b
+RATL-050,RAT-144,RAT-081,opens,"Prior work named, not read.",experiments/claims_registry/m4_battery/spec/HRL-DRAFT.md:136@8e3ae80b
+RATL-051,RAT-085,RAT-100,explains,The hand-over's additivity failure was an instrument fault.,experiments/kindscope/CALG_RESULTS.md:21@8e3ae80b
+RATL-052,RAT-084,RAT-085,replicates,KS-DIRECT-ONLY on a second model.,experiments/kindscope/CALG_RESULTS.md:27@8e3ae80b
+RATL-053,RAT-089,RAT-088,explains,"Category written early, bytes late; the probe reads a third direction.",experiments/kindscope/PARALLAX_NOTES.md:50@8e3ae80b
+RATL-054,RAT-090,RAT-088,extends,"The parallax again, from the other side.",experiments/kindscope/PARALLAX_NOTES.md:65@8e3ae80b
+RATL-055,RAT-165,RAT-089,led_to,H-BYTE-GRAIN refined into early category and late byte.,experiments/kindscope/PARALLAX_NOTES.md:45@8e3ae80b
+RATL-056,RAT-095,RAT-091,extends,Many choices in one state after a fold.,experiments/kindscope/GOAL.md:57@8e3ae80b
+RATL-057,RAT-167,RAT-094,replicates,Restarted run agrees to 1.6e-14.,experiments/kindscope/READ1_RESULTS.md:36@8e3ae80b
+RATL-058,RAT-168,RAT-096,part_of,Line L4 of ORIGIN-1.,experiments/kindscope/ORIGIN1_RESULTS.md:38@8e3ae80b
+RATL-059,RAT-166,RAT-095,part_of,Point 4 of FOLD-2.,experiments/kindscope/FOLD2_RESULTS.md:28@8e3ae80b
+RATL-060,RAT-163,RAT-087,refines,The lookup is keyed on the last bytes.,experiments/kindscope/EDIT_RESULTS.md:8@8e3ae80b
+RATL-061,RAT-164,RAT-088,led_to,The edit exploration found the reading and writing directions unrelated.,experiments/kindscope/EDIT_RESULTS.md:30@8e3ae80b
+RATL-062,RAT-169,RAT-093,qualifies,Limits recorded before the CONFIRM read.,experiments/kindscope/EXITG_LIMITS.md:3@8e3ae80b
+RATL-063,RAT-170,RAT-083,replicates,Second implementation of the same model.,experiments/kindscope/wasm/README.md:23@8e3ae80b
+RATL-064,RAT-092,RAT-098,led_to,The pooled figure registered as misfit KS-ONE-WORD-PAIR.,experiments/kindscope/MISFITS.md:34@8e3ae80b
+RATL-065,RAT-086,RAT-098,led_to,Unconverged fits caught by M-EXIT-DISCRIMINATOR.,experiments/kindscope/VOCAB1_RESULTS.md:7@8e3ae80b

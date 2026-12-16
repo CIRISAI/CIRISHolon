@@ -1,0 +1,12 @@
+carry_id,finding_id,direction,what,source
+RATC-001,RAT-001,ratchet_to_holon,"The effective number of checks, k_eff, as the first quantity in Holon's lineage.",CIRISHolon:docs/history/LINEAGE.md:80@2ddf27fd
+RATC-002,RAT-055,ratchet_to_holon,"The 7.1 threshold tested on other families and retired, recorded in Holon's lineage.",CIRISHolon:docs/history/LINEAGE.md:93@2ddf27fd
+RATC-003,RAT-114,ratchet_to_holon,The CCA review and correction; the lesson taken was to stake a claim with its referee and kill before the instrument exists.,CIRISHolon:docs/history/LINEAGE.md:158@2ddf27fd
+RATC-004,RAT-063,ratchet_to_holon,"TORQUE's bounded null on swapping values, in Holon's lineage.",CIRISHolon:docs/history/LINEAGE.md:154@2ddf27fd
+RATC-005,RAT-081,ratchet_to_holon,HRL named by the research lead; CIRISHolon is to own it.,experiments/claims_registry/m4_battery/spec/HRL-DRAFT.md:3@8e3ae80b
+RATC-006,RAT-083,ratchet_to_holon,Holon's engine reads a language model as a scene using kindscope results.,CIRISHolon:docs/history/LINEAGE.md:198@2ddf27fd
+RATC-007,RAT-098,holon_to_ratchet,Method misfits adopted from CIRISHolon conformance/gravity/MISFITS.md.,experiments/kindscope/loop/registry.ks:6@8e3ae80b
+RATC-008,RAT-090,holon_to_ratchet,Holon's removability gate (admit_file at 028228b) tested against realised removal costs.,experiments/kindscope/PARALLAX_NOTES.md:57@8e3ae80b
+RATC-009,RAT-094,holon_to_ratchet,The read v -> e v + (1-e)(d.v)d from CIRISHolon Read.lean built into the engine; P2 to P4 came from the CIRISHolon session.,experiments/kindscope/wasm/README.md:9@8e3ae80b
+RATC-010,RAT-038,holon_to_ratchet,The axiom audit was written from Holon's FormalGen review of RATCHET.,formal/AXIOM_AUDIT.md:3@8e3ae80b
+RATC-011,RAT-048,ontology_to_ratchet,The theorem that pairs see nothing of a parity bit is CIRISOntology's Core/Third.lean.,experiments/claims_registry/hsl/registry/agent3.stakes/pairwise_blind_spot.md:19@8e3ae80b

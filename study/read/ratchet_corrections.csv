@@ -1,0 +1,19 @@
+correction_id,defect,location_as_published,defect_text,severity,finding_id,source
+RATX-001,C-1,"Thm 2.3, Eq. (6), p. 8",Stability criterion does not follow from its own derivation; too permissive by the design effect,Critical,RAT-003,CCA_PAPER/CORRECTIONS_v3.md:42@8e3ae80b
+RATX-002,C-2,"Table 8, Venezuela row",Arithmetic wrong; inputs outside the formula's domain,Major,RAT-103,CCA_PAPER/CORRECTIONS_v3.md:43@8e3ae80b
+RATX-003,C-3,"Table 8 vs §11, Turkey",Table and text contradict; row is degenerate and carries no information,Major,RAT-104,CCA_PAPER/CORRECTIONS_v3.md:44@8e3ae80b
+RATX-004,C-4,"§11, §14",Validation scoring counts two backsliding cases as successes; false positives rewritten as successes,Critical,RAT-025,CCA_PAPER/CORRECTIONS_v3.md:45@8e3ae80b
+RATX-005,C-5,§10.2,"""Kish formula validation, r = 1.000"" tests an identity against itself",Major,RAT-006,CCA_PAPER/CORRECTIONS_v3.md:46@8e3ae80b
+RATX-006,C-6,"Defense Function, Eq. (4), p. 8",Defense function J carries a withdrawn (1−ρ) factor; conflicts with CC 6.2.2,Major,RAT-005,CCA_PAPER/CORRECTIONS_v3.md:47@8e3ae80b
+RATX-007,C-7,Cor. 2.4,Invalid under the paper's own criterion; rescued by the C-1 correction,Moderate,RAT-004,CCA_PAPER/CORRECTIONS_v3.md:48@8e3ae80b
+RATX-008,C-8,§11 / institutional.py:292,The institutional classifier never consults k_eff. Collapse rule is σ<0.2 or f>0.8,Critical,RAT-021,CCA_PAPER/CORRECTIONS_v3.md:49@8e3ae80b
+RATX-009,C-9,§11 scoring,"Honest re-score is 2/5, not 5/5; MCC −0.15, permutation p=0.87 — below chance",Critical,RAT-022,CCA_PAPER/CORRECTIONS_v3.md:50@8e3ae80b
+RATX-010,C-10,§11 timing,"""7.6 years early"" is an initialization artifact; the one non-artifact flag is 6 years *late*",Major,RAT-024,CCA_PAPER/CORRECTIONS_v3.md:51@8e3ae80b
+RATX-011,C-11,"§10.2, C1",Both GPU Kish results are identity checks — r=1.000 and R²=0.798 alike,Critical,RAT-008,CCA_PAPER/CORRECTIONS_v3.md:52@8e3ae80b
+RATX-012,C-12,§8.6,"""Three CCA invariants validated across all domains"" is a hardcoded print()",Critical,RAT-026,CCA_PAPER/CORRECTIONS_v3.md:53@8e3ae80b
+RATX-013,C-13,Exp 103 vs F2 / exp117 / F3,"Flagship ""software induces collapse"" — replicated and withdrawn: lockstep is a code artifact, barrier is real but unstable by 3×",Critical — resolved,RAT-019,CCA_PAPER/CORRECTIONS_v3.md:54@8e3ae80b
+RATX-014,C-14,F3 / §10.10,"""Corridor validated"" — the rigidity arm was never measured (max ρ = 0.171 vs edge 0.43)",Major,RAT-017,CCA_PAPER/CORRECTIONS_v3.md:55@8e3ae80b
+RATX-015,C-15,Table 8 (all rows),No row contains a measured correlation; formula inverts below k=1,Major,RAT-027,CCA_PAPER/CORRECTIONS_v3.md:56@8e3ae80b
+RATX-016,C-16,Abstract vs §5,"L-01's 40%/60% stated as proven; theorem gives existence only, body calls it illustrative",Major,RAT-031,CCA_PAPER/CORRECTIONS_v3.md:57@8e3ae80b
+RATX-017,C-17,Abstract,"""Monte Carlo suite reproduces the corridor regime structure"" — artifact does not exist",Major,RAT-115,CCA_PAPER/CORRECTIONS_v3.md:58@8e3ae80b
+RATX-018,C-18,wgi_processed.csv,4933/4933 analyzable rows have k<1 and k_eff>k — defect beyond the paper,Critical,RAT-028,CCA_PAPER/CORRECTIONS_v3.md:59@8e3ae80b

@@ -16,27 +16,36 @@ ourselves.
    it, that's a **proof**, so don't test it again. What went wrong last time is a **lesson**. *We've tested something a
    proof had already settled.*
 3. **Stake** (the AI). Say exactly what **thing** you're studying: beans from this packet, on this shelf. Then write
-   down every possible answer before you look. That's your **stake**: "2 cm taller or more, music helps. 2 cm shorter
-   or more, it hurts. Anything in between, no difference." *We've set the bar after seeing the number it had to judge.*
+   down every possible answer before you look. That's your **stake**: "2 cm taller or more, music helps. 2 cm shorter or
+   more, it hurts. Anything in between, no difference." Say who's going to look, what each of them will and won't be
+   shown, and what you expect them to see, alone and together. *We've set the bar after seeing the number it had to
+   judge.*
 4. **Attack, then freeze** (someone who hasn't seen it). Let them look for holes, once. "What if the music plants get
-   more sun?" Fix them, then seal the paper in an envelope. *We've run the review after the result had already gone in.*
+   more sun?" Use a different kind of AI from the one that wrote it, because two of the same kind miss the same things.
+   Ask what's missing, as well as what's wrong. Fix the holes, then seal the paper in an envelope. *We've run the review
+   after the result had already gone in.*
 5. **Build** (the AI). Make your **instrument**, a height chart. A second one is made separately, and the two have to
    agree. *We've measured something other than what we'd named.*
 6. **Check** (the computer). Try to trick the chart: sneak in a plant you know is 2 cm taller. That's a **check**. If
-   the chart misses it, fix it, and write down what you changed before you go on. *We've used a check that couldn't fail.*
-7. **Run** (the computer). Grow the beans and measure them, twice. If both match, you have a **fact**. *We've been
-   handed a table in 18 minutes that should have taken 195 hours of computer time. Nothing had been computed.*
+   the chart misses it, fix it, and write down what you changed before you go on. *We've used a check that couldn't
+   fail.*
+7. **Run** (the computer). Do it three times, changing something that shouldn't matter each time: who measures, which
+   day, which plant goes first. Then look at all three together. If they agree, you have a **fact**. If they don't,
+   that's a clue, so write it down. Do fewer only if you can show that fewer is enough. *We've been handed a table in 18
+   minutes that should have taken 195 hours of computer time. Nothing had been computed.*
 8. **Score** (the computer). Open the envelope. Exactly one answer came true, and it's too late to change what counts.
    *We've written a headline that left out a test we'd failed.*
-9. **Conclude** (the AI, then an AI that hasn't seen the work). Say only what you earned. "These beans, on this shelf, grew the same with music" is a fair
-   **conclusion**. "Music never helps plants" isn't. Then a fresh AI gets the sealed answers, the facts and the
-   conclusion, and tries to knock the conclusion down. If the two disagree, a third sets out both sides fairly, without
-   picking a winner, and brings them to you. *We've quoted numbers without saying what conditions they came from.*
-10. **Rule** (you). If there was a disagreement, talk it through first. Then decide what happens next: tell people, try again or stop. You can't decide that the beans grew
-    taller, because nobody gets to vote on a fact. *We've ruled on something only the code could settle.*
-11. **Learn** (the AI, then you). If something went wrong, guess why and test the guess. If you were right, it becomes
-    a lesson, and you can change the **steps** so it doesn't happen again. *We've let a status page go stale for two
-    months. It hid two runs that had died.*
+9. **Conclude** (the AI, then a different kind of AI that hasn't seen the work). Say only what you earned. "These beans,
+   on this shelf, grew the same with music" is a fair **conclusion**. "Music never helps plants" isn't. Then a fresh AI
+   of a different kind gets the sealed answers, the facts and the conclusion, and tries to knock the conclusion down. It
+   looks for what was left out, too. If the two disagree, a third sets out both sides fairly, without picking a winner,
+   and brings them to you. *We've quoted numbers without saying what conditions they came from.*
+10. **Rule** (you). If there was a disagreement, talk it through first. Then decide what happens next: tell people, try
+   again or stop. You can't decide that the beans grew taller, because nobody gets to vote on a fact. *We've ruled on
+   something only the code could settle.*
+11. **Learn** (the AI, then you). If something went wrong, guess why and test the guess. If you were right, it becomes a
+   lesson, and you can change the **steps** so it doesn't happen again. *We've let a status page go stale for two
+   months. It hid two runs that had died.*
 
 Then you go round again, a bit harder to fool than last time.
 
@@ -56,7 +65,7 @@ isn't one of the answers you wrote down, or if anything would go public.
 | **Stake** | every possible answer, and what would prove you wrong | was it sealed before the run? |
 | **Instrument** | what you measure with | does a second one, made separately, agree? |
 | **Check** | a trick to test the instrument | did it catch the mistake we planted? |
-| **Fact** | what you measured, and under what conditions | did the second run match? |
+| **Fact** | what you measured, and under what conditions | did all three agree, and what did they show together? |
 | **Proof** | what maths has already settled, and what it assumes | does the proof checker accept it? |
 | **Conclusion** | what you can fairly say, how sure you are, and what's left to do | does everything under it still stand? |
 | **Credit** | who got there first | did we look, and write down where? |

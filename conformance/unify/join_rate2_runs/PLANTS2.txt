@@ -1,0 +1,25 @@
+grace-sched: 084822-02f23b queued: holon:join_rate2 plants (amendment 1), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 084822-02f23b running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref plants
+G-FE: G = 0.05: fe_full 1.598447e-4 fit 3.104727e-4 rel -4.8516e-1 (58: 3.597509e-4); G = 0.1: fe_full 2.886406e-4 fit 5.633448e-4 rel -4.8763e-1 (58: 6.548312e-4); G = 0.3: fe_full 7.211835e-4 fit 1.416150e-3 rel -4.9074e-1 (58: 1.656992e-3); G = 0.6: fe_full 1.264216e-3 fit 2.486698e-3 rel -4.9161e-1 (58: 2.925960e-3); tolerance 5e-3 [panels 325790330, budget hits 344918, zeroed 2957878]: RED
+P-FE2 on G-FE: convicts
+G-FE: G = 0.05: fe_full 2.354237e-4 fit 3.104727e-4 rel -2.4172e-1 (58: 3.597509e-4); G = 0.1: fe_full 4.122909e-4 fit 5.633448e-4 rel -2.6814e-1 (58: 6.548312e-4); G = 0.3: fe_full 9.744192e-4 fit 1.416150e-3 rel -3.1192e-1 (58: 1.656992e-3); G = 0.6: fe_full 1.645137e-3 fit 2.486698e-3 rel -3.3842e-1 (58: 2.925960e-3); tolerance 5e-3 [panels 238463690, budget hits 74537, zeroed 2863464]: RED
+P-I0 on G-FE: convicts
+G-FE: G = 0.05: fe_full 3.129845e-4 fit 3.104727e-4 rel +8.0904e-3 (58: 3.597509e-4); G = 0.1: fe_full 5.627924e-4 fit 5.633448e-4 rel -9.8063e-4 (58: 6.548312e-4); G = 0.3: fe_full 1.391759e-3 fit 1.416150e-3 rel -1.7224e-2 (58: 1.656992e-3); G = 0.6: fe_full 2.416143e-3 fit 2.486698e-3 rel -2.8373e-2 (58: 2.925960e-3); tolerance 5e-3 [panels 1168937146, budget hits 925832, zeroed 2939447]: RED
+P-SH on G-FE: convicts
+G-PHI: per unit a_B 7.717033e-4 against 7.71e-4; per unit h_t^2 4.386459e-4 against 1.32e-3; each +- half a unit of the third figure [panels 81501620, budget hits 55154, zeroed 1437056]: RED
+P-PHI41 on G-PHI: convicts
+G-LPM: Gamma_N/(h^2 T^4) = 2.626235e-4 against [5.02e-4, 5.22e-4] [starts at the ceiling 0; beside, the start at b|sqrt Q| <= 40: 5.252469e-4, difference 1.00e0 relative]: RED
+P-LPM on G-LPM: convicts
+G-JP1: fit mode: y_J = 0.253837229 against 0.255593988, X_B = 7.933439 against 7.822926: RED
+P-JP1 on G-JP1: convicts
+G-MONO: y_u 0.371770 to -0.935164, 35 points, floor 1e-9: RED
+G-MT: m_t 151.201 to 186.911, 35 points, floor 1e-9: GREEN
+P-MONO on G-MONO: convicts
+G-MONO: y_u 0.371770 to 0.935164, 35 points, floor 1e-9: GREEN
+G-MT: m_t 151.201 to -186.911, 35 points, floor 1e-9: RED
+P-MT on G-MT: convicts
+G-END: y_J = 0.346494867132, tan beta no bracket on [40, 57] for y = 0.34649486713220773, top : RED
+P-CLOSE on G-END: convicts
+PLANTS 9 of 9 convict (P-CM is read on the gate run's own G-CM values)
+grace-sched: 084822-02f23b done: rc 0, 2316 s, need 0 GB (memory.peak 0, estimate 1)
+DONE 0

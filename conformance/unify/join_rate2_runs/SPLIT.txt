@@ -1,0 +1,21 @@
+grace-sched: 094237-71fd8c queued: holon:join_rate2 split $g, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 094237-71fd8c running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref probe split 0.001 4
+split G = 0.001: direct 9.986596499e-6  HTL-only 9.159451161e-6  C-bar -7.459019050e-8  HTL+C-bar 9.084860971e-6  Sigma^H=0 9.876891056e-6  I0=0 8.233952781e-6
+split G = 0.001: semi-analytic C~ k* 3.1623e-1 pmin 0.001: gamma_> 3.541315402e-6  gamma_< 5.663954048e-6  sum 9.205269450e-6  sum + C-bar 9.130679260e-6
+split G = 0.001: semi-analytic C~ k* 3.1623e-1 pmin 0.01: gamma_> 3.541195787e-6  gamma_< 5.643286172e-6  sum 9.184481959e-6  sum + C-bar 9.109891769e-6
+split G = 0.001: semi-analytic C~ k* 6.3246e-1 pmin 0.001: gamma_> 2.333454041e-6  gamma_< 6.952711517e-6  sum 9.286165559e-6  sum + C-bar 9.211575368e-6
+split G = 0.001: semi-analytic C~ k* 6.3246e-1 pmin 0.01: gamma_> 2.332396773e-6  gamma_< 6.927340941e-6  sum 9.259737714e-6  sum + C-bar 9.185147523e-6
+split G = 0.001: per G, with b = 3/(2^10 pi) = 9.325485e-4: a(direct) 3.544780e-3  a(HTL-only) 2.717634e-3  a(C-bar) -7.459019e-5; Eq. (58) a = 4.40e-3, b = 9.33e-4
+probe split depth 4: value 9.986596499e-6  panels 843507138  seconds 1332.25
+grace-sched: 094237-71fd8c done: rc 0, 1332 s, need 0 GB (memory.peak 0, estimate 1)
+grace-sched: 100450-11876c queued: holon:join_rate2 split $g, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 100450-11876c running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref probe split 0.0001 4
+split G = 0.0001: direct 1.212756448e-6  HTL-only 1.129939703e-6  C-bar -7.459019084e-9  HTL+C-bar 1.122480684e-6  Sigma^H=0 1.202061662e-6  I0=0 1.036858287e-6
+split G = 0.0001: semi-analytic C~ k* 1.0000e-1 pmin 0.001: gamma_> 5.638751873e-7  gamma_< 5.663954048e-7  sum 1.130270592e-6  sum + C-bar 1.122811573e-6
+split G = 0.0001: semi-analytic C~ k* 1.0000e-1 pmin 0.01: gamma_> 5.638673057e-7  gamma_< 5.643286172e-7  sum 1.128195923e-6  sum + C-bar 1.120736904e-6
+split G = 0.0001: semi-analytic C~ k* 2.0000e-1 pmin 0.001: gamma_> 4.367881057e-7  gamma_< 6.952711517e-7  sum 1.132059257e-6  sum + C-bar 1.124600238e-6
+split G = 0.0001: semi-analytic C~ k* 2.0000e-1 pmin 0.01: gamma_> 4.367882381e-7  gamma_< 6.927340941e-7  sum 1.129522332e-6  sum + C-bar 1.122063313e-6
+split G = 0.0001: per G, with b = 3/(2^10 pi) = 9.325485e-4: a(direct) 3.538475e-3  a(HTL-only) 2.710308e-3  a(C-bar) -7.459019e-5; Eq. (58) a = 4.40e-3, b = 9.33e-4
+probe split depth 4: value 1.212756448e-6  panels 904151704  seconds 1335.81
+grace-sched: 100450-11876c done: rc 0, 1336 s, need 0 GB (memory.peak 0, estimate 1)
+SPLITDONE

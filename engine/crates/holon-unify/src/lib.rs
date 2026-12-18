@@ -34,6 +34,11 @@ pub mod price_form2;
 pub mod proton;
 pub mod rcharges;
 pub mod running;
+// JOIN-RATE-1 (conformance/unify/JOIN_RATE1_STAKE.md): the referee of the join's reader rate, its half and its couplings.
+pub mod join_rate1;
+pub mod join_product1;
+pub mod join_rate2;
+pub mod join_rate2_gl;
 pub mod units;
 pub mod weak;
 

@@ -1,0 +1,5 @@
+grace-sched: 211450-ac28e5 queued: holon:join_rate2 gates, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 211450-ac28e5 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref gates
+grace-sched: 211450-ac28e5 over its 14400 s timeout: killing its own scope only
+grace-sched: 211450-ac28e5 done: rc -9, 14400 s, need 0 GB (memory.peak 0, estimate 1)
+DONE 124

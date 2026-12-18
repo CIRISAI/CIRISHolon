@@ -84,10 +84,10 @@
 //! calls to last about 50 ms and reports the per-call time. The machine is shared, so the
 //! load average is printed at the start and end.
 //!
-//! Run: cargo run --release -p holon-render --example species_md_bench
+//! Run: cargo run --release -p holon-matter --example species_md_bench (the MwSim reference sections moved with the probe: the numbers stay in the comments above, and the freeze is holon-render/examples/mwsim_freeze.rs)
 
-use holon_render::mw_water::MwSim;
-use holon_render::species_md::{Ensemble, Potential, SpeciesSim};
+
+use holon_matter::md::{Ensemble, Potential, SpeciesSim};
 use std::time::Instant;
 
 const REPS: usize = 5;
@@ -307,7 +307,7 @@ fn layout_measurement() {
         let mut core = SpeciesSim::diamond(Potential::mw_water(), 18.01528, cells, 6.21, 300.0, 11).unwrap();
         core.displace_random(0.1, 5);
         let n = core.n;
-        let k = Sw { eps: eps_kcal / holon_render::species_md::KCAL_PER_EV, sigma: sigma_ang, lambda, asig: a_cut * sigma_ang, big_a, big_b, gamma, cos0: cos_theta0, l: core.box_ang };
+        let k = Sw { eps: eps_kcal / holon_matter::md::KCAL_PER_EV, sigma: sigma_ang, lambda, asig: a_cut * sigma_ang, big_a, big_b, gamma, cos0: cos_theta0, l: core.box_ang };
         let rc2 = k.asig * k.asig;
         let mut full: Vec<Vec<u32>> = vec![Vec::new(); n];
         for i in 0..n {
@@ -387,44 +387,6 @@ fn main() {
                 s.state_bytes() as f64 / n as f64
             );
         }
-    }
-    println!();
-    println!("reference: mw_water::MwSim, its own force-plus-step call (step(1), 5 fs, liquid start)");
-    println!("{:<11} {:>6} {:>12} {:>12}", "MwSim", "N", "ms/step(1)", "calls/s");
-    for req in [128usize, 512] {
-        let mut m = MwSim::new(req, 300.0);
-        let n = m.n;
-        let t = best(|k| {
-            for _ in 0..k {
-                m.step(1);
-            }
-        })
-        .unwrap();
-        println!("{:<11} {:>6} {:>12.4} {:>12.1}", "MwSim", n, t * 1e3, 1.0 / t);
-    }
-    println!();
-    println!("like for like: the new core's mW water on MwSim's own configuration (positions and box from MwSim::new), 5 fs");
-    println!("{:<11} {:>6} {:>12} {:>12} {:>12}", "new core", "N", "ms/force", "ms/NVE step", "MwSim step(1)/NVE step");
-    for req in [128usize, 512] {
-        let mut m = MwSim::new(req, 300.0);
-        let mt = best(|k| {
-            for _ in 0..k {
-                m.step(1);
-            }
-        })
-        .unwrap();
-        let mut s = SpeciesSim::from_positions(Potential::mw_water(), 18.01528, m.box_ang, m.x.clone(), m.y.clone(), m.z.clone()).unwrap();
-        s.vx = m.vx.clone();
-        s.vy = m.vy.clone();
-        s.vz = m.vz.clone();
-        let f = best(|k| {
-            for _ in 0..k {
-                s.compute_forces();
-            }
-        })
-        .unwrap();
-        let st = best(|k| s.step(2.0, k, Ensemble::Nve).unwrap()).unwrap();
-        println!("{:<11} {:>6} {:>12.4} {:>12.4} {:>12.2}", "mW water", s.n, f * 1e3, st * 1e3, mt / st);
     }
     layout_measurement();
     println!();

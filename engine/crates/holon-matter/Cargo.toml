@@ -1,0 +1,15 @@
+[package]
+name = "holon-matter"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "Matter on one engine: the molecular-dynamics core (Stillinger-Weber, Sutton-Chen) and the committed property table it generates"
+
+# std and `holon-closure` ONLY, and the direction is the point: `holon-render` depends on this
+# crate, never the reverse, so the old probe `holon-render::mw_water` can never be a
+# dependency of the core that replaces it. `holon-closure` is std-only itself. The crate must
+# build for wasm32-unknown-unknown (the page links it): no thread, no clock, no file in the
+# library; the generator's files are written by `examples/props_gen.rs`.
+[dependencies]
+holon-closure = { path = "../holon-closure" }

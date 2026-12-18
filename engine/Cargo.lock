@@ -984,6 +984,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-matter"
+version = "0.1.0"
+dependencies = [
+ "holon-closure",
+]
+
+[[package]]
 name = "holon-md"
 version = "0.1.0"
 dependencies = [
@@ -1018,6 +1025,7 @@ dependencies = [
  "holon-draw",
  "holon-lattice",
  "holon-lens",
+ "holon-matter",
  "holon-md",
  "holon-runtime",
 ]

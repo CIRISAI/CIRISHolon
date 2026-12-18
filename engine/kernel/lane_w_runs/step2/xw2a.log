@@ -1,0 +1,9 @@
+grace-sched: 090057-0c4972 queued: holon:lane W step 2 XW2(a), peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 090057-0c4972 running (cap 3.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/tgt-lane-w/release/examples/gatew_ref a /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables .
+XW2(a) w-net: net 176/176 equal
+XW2(a) w-aphys: aphys 40/40 equal; aphys/rich_on 8/8 equal
+XW2(a) w-grid: grid 12/12 equal
+XW2(a) w-solve: grid 8/8 equal; solve (bound, FSCAN) 173/173 equal; solve_with roots 173/173 equal; verbatim solve 8/8 equal; rhs 11072/11072 equal
+XW2(a) w-refuse: net 1/1 equal; grid 2/2 equal; solve (bound, FSCAN) 2/2 equal; solve_with roots 1/1 equal; rhs 1/1 equal
+XW2(a) GREEN
+grace-sched: 090057-0c4972 done: rc 0, 7 s, need 0.03 GB (memory.peak 0.04, estimate 2)

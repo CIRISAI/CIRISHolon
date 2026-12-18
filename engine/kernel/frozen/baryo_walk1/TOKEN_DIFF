@@ -1,0 +1,5 @@
+# SPEC_S1X amendment 8 section 1: the only token changes from frame_join.rs (2e497157) to x_join.rs's solve_with (lines 70 to 94,
+# from source lines 37 to 61) and rhs_with (lines 96 to 113, from source lines 38 to 52, the signature and the final `rhs(n)` added).
+# Applied as sed expressions to the source lines; the result must equal the local lines byte for byte (XW2 (0)).
+solve_with  37,61  70,94  s/^fn solve(row: &Row, p: f64, grid_lnk: &\[f64\], grid_a: &\[f64\], l: &TauLadder) -> Vec<Solved> {$/fn solve_with(row: \&Row, p: f64, grid_lnk: \&[f64], grid_a: \&[f64], l: \&TauLadder, nlo: f64, nhi: f64, npts: usize, eta: f64, h_arg: f64) -> Vec<Solved> {/;s/let h = hh(row.g);/let h = h_arg;/;s/\/ ETA_OBS \*/\/ eta */;s/fixed_points(&rhs, 1.0, 1.0e9, 1200)/fixed_points(\&rhs, nlo, nhi, npts)/
+rhs_with  38,52  97,111  s/let h = hh(row.g);/let h = h_arg;/;s/\/ ETA_OBS \*/\/ eta */

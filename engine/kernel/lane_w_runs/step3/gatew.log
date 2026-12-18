@@ -1,0 +1,15 @@
+grace-sched: 094046-284e14 queued: holon:lane W step 3 gatew, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 094046-284e14 running (cap 3.5 GB, KSM merge on): nice -n 19 node gatew.mjs /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables --ref /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wrecs
+XW1 tables: 16/16 table files match their pinned m and digest
+XW1 w-net: 209 calls, digest 3b94c362b0f3bcf3 equal to the pin (0.9 s)
+XW1 w-aphys: 71 calls, digest 1471849afb133c46 equal to the pin (0.2 s)
+XW1 w-grid: 37 calls, digest 1eb5f33ce40c7b4a equal to the pin (9.5 s)
+XW1 w-solve: 11451 calls, digest 286068a572bf7729 equal to the pin (12.3 s)
+XW1 w-refuse: 402 calls, digest 7b8f8c42d79ae212 equal to the pin (1.1 s)
+XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784)
+XW5 (i, ii) a read that does not change: net exactly +-0 at kappa = 0, p = 0, p = 1: 48/48
+XW5 (iii) sxw_aphys equals 0.5 ((2 (n2 net2)) - (n1 net1)) from two sxw_net returns: 40/40
+XW5 (iv) sxw_grid's A[i] equals sxw_aphys(p, KAP[i]): 4140/4140
+XW5 printed: the roots' own residual |rhs(n*) - n*| / n* over 172 roots of w-solve, largest 2.206e-13
+GATEW GREEN
+grace-sched: 094046-284e14 done: rc 0, 41 s, need 0.08 GB (memory.peak 0.09, estimate 2)

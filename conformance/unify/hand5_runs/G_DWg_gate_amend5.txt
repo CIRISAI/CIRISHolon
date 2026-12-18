@@ -39,3 +39,22 @@ P-DWr: CAUGHT (line moved: yes; digest moved: yes)
 GATE G-DWg PASS
 
 Against amendment 5's derivation: it expected neither plant to move the line's bits except through a flipped accept-or-split decision; both moved the line (and the digest) on case (ii).
+
+-- on the register layout's second form (gpu/build_h5reg2/hand5_rules), 2026-12-13
+G-DWg digest (i): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (ii): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (iii): the CPU driver's line with --box-digest equals its line without it, the field set aside
+G-DWg digest (iv): the CPU driver's line with --box-digest equals its line without it, the field set aside
+device: 1 session(s), 4.0 s on the card, 872.4 s wall
+G-DWg (i): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 2.5 s on the card, 78.5 s wall
+G-DWg (ii): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 14.7 s on the card, 426.2 s wall
+G-DWg (iii): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 2.7 s on the card, 153.3 s wall
+G-DWg (iv): match (CPU driver, batched device driver; every bit pattern, count and the box digest)
+device: 1 session(s), 2.5 s on the card, 82.8 s wall
+P-DWg: CAUGHT (line moved: yes; digest moved: yes)
+device: 1 session(s), 2.6 s on the card, 72.9 s wall
+P-DWr: CAUGHT (line moved: yes; digest moved: yes)
+GATE G-DWg PASS

@@ -1,0 +1,9 @@
+GPU_RUN start at 72 C
+WB4: PASS (lane pins 1142601 bytes against kernel/pinswcb.json 1142601 bytes; equal byte for byte: true)
+GPU_RUN rc 0, max temperature 75 C, pauses 0
+GPU_RUN start at 75 C
+WCG7: PASS (lane pins 376577 bytes against kernel/pinswc.json 376577 bytes; equal byte for byte: true)
+GPU_RUN rc 0, max temperature 75 C, pauses 0
+GPU_RUN start at 75 C
+WA5: PASS (lane pins 1156876 bytes against kernel/pinswca.json 1156876 bytes; equal byte for byte: true)
+GPU_RUN rc 0, max temperature 78 C, pauses 0

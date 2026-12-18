@@ -411,7 +411,7 @@ pub fn solve_yu(p: &Point, g: &Gut) -> R<f64> {
 }
 
 /// `(m_t pole, m_t(m_t))` from the run.
-fn top_mass(p: &Point, g: &Gut, yu: f64) -> R<(f64, f64)> {
+pub fn top_mass(p: &Point, g: &Gut, yu: f64) -> R<(f64, f64)> {
     let f = |mu: f64| -> R<(f64, S)> {
         let s = flow(p, g, [yu; 3], mu)?;
         Ok((s[3] * V_EW / SQRT2 - mu, s))

@@ -1,0 +1,19 @@
+grace-sched: 080517-273970 queued: holon:WC-A3 WB-P8c, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 080517-273970 running (cap 5.5 GB, KSM merge on): nice -n 19 ./wb5full.sh --p8c
+== WB-P8c: stage a3 with plant 38 writes its pins into pinswcb.json
+pinwc a3: wrote /home/emoore/CIRISHolon/.claude/wt-wc/engine/crates/holon-kernel-ref/../../kernel/pinswcb.json (plant 38)
+== (i) every earlier *.sha256 against its blob at b3e62c57
+  11 files; every one byte-identical
+== (ii) every file they name, on disk, against its line
+  pinswcb.sha256: pinswcb.json 7b031e5491863defdb04fd11031b15325975ff115f42a427113ce92460b0a98f recorded b8be724660af52d04d15cd3e86b431039e086a703b6bc06fe80666ae6c4a13e6
+  31 lines; NOT every file has its sha256
+== (iii) every earlier pin file regenerated
+  every earlier pins*.json, wca_rows.json, bmats_a2.json and generated table byte-identical (git status clean)
+== (iv) the kernel, the lane's source and PTX, and gatewcb.mjs against their blobs at b3e62c57
+  27 files; every one byte-identical
+== (v) gatewcb.mjs's lines against the record
+  the same 5 lines as at b3e62c57
+WB-P8c: named WB5 (full) (ii); RED (caught); pinswcb.json restored from git
+{"WB5full_i":true,"WB5full_ii":false,"WB5full_iii":true,"WB5full_iv":true,"WB5full_v":true}
+WB5 (full): FAIL
+grace-sched: 080517-273970 done: rc 1, 67 s, need 0.1 GB (memory.peak 0.12, estimate 4)

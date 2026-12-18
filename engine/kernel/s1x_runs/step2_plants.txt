@@ -1,0 +1,4 @@
+PLANT XP15: CAUGHT (XG2(a) RED: mode fn 1; mode fn 2; mode fn 3; mode fn 4; mode fn 5; mode fn 6; mode fn 7; mode fn 8; mode fn 9; mode fn 10; mode fn 11; mode fn 12; mode fn 13; e; plant line: XG2(a) referee plant: XP15)
+PLANT XP16: CAUGHT (DIGEST src/drift.rs 7dab57d419d2d4a941d056bdb9d26ffb4f1bb6be17971a6f1cb9f9fcba5d1230 DIFFERS / XG2(a) RED: digest src/drift.rs)
+PLANT XP19b: CAUGHT (cmp of the banked modes_L32 VALUES/BRANCH lines against the edited reproduction)
+plants step 2: 3 caught, 0 missed

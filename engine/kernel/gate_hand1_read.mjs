@@ -203,6 +203,6 @@ for (const [bit, name] of [[1, 'P-R1'], [2, 'P-R1b'], [4, 'P-R2'], [8, 'P-R2b']]
 }
 
 const pagesAfter = X.memory.buffer.byteLength / 65536;
-say('A2G1 regime', imports === 0 && pagesBefore === 500 && pagesAfter === 500, `${imports} imports, ${pagesBefore} pages before and ${pagesAfter} after`);
+say('A2G1 regime', imports === 0 && pagesBefore === 1786 && pagesAfter === 1786, `${imports} imports, ${pagesBefore} pages before and ${pagesAfter} after`);
 console.log(red === 0 ? 'STAGE A2 GATE: GREEN' : `STAGE A2 GATE: RED (${red} failing)`);
 process.exit(red === 0 ? 0 : 1);

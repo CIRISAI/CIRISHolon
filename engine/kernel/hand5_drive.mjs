@@ -4,7 +4,7 @@
 // usage:
 //   node hand5_drive.mjs <lam> <field> <axis_q> <q> <tol> <plants> <threads> [max_evals]
 //        [--i0 | --i0 <re_bits> <im_bits>] [--wasm path] [--cost-only] [--amax <f64>] [--abig <f64>]
-//        [--drop-cube <p>] [--drop-shell <m>] [--centres]
+//        [--drop-cube <p>] [--drop-shell <m>] [--centres] [--box-digest]
 // HAND-1 (stage B) integral driver, third form: the difference from q = 0, added up as an exterior, one small cube
 // for each singular centre and, when the run is nested, one shell of octaves for each node
 // (engine/kernel/SPEC_HAND1_DRIVE_AMEND4.md and SPEC_HAND1_DRIVE_AMEND5.md, on SPEC_HAND1_DRIVE_AMEND3.md).
@@ -43,6 +43,18 @@ const CULL_MARGIN = 1e-9;
 const bb = new BigUint64Array(1);
 const ff = new Float64Array(bb.buffer);
 const hex = (x) => { ff[0] = x; return '0x' + bb[0].toString(16).padStart(16, '0'); };
+// SPEC_HAND5_DRIVE_AMEND5 section 4: the digest of the accepted boxes (64-bit FNV-1a over the little-endian bytes of
+// each accepted box's two sums, in the order they enter the task's accumulator; the tasks' digests folded in task
+// order). It only reads values already formed.
+const FNV_OFF = 0xcbf29ce484222325n;
+const FNV_P = 0x100000001b3n;
+const M64 = (1n << 64n) - 1n;
+const foldBits = (h, b) => {
+  for (let i = 0; i < 8; i++) { h ^= b & 0xffn; h = (h * FNV_P) & M64; b >>= 8n; }
+  return h;
+};
+const foldF64 = (h, x) => { ff[0] = x; return foldBits(h, bb[0]); };
+
 const parseF64 = (s) => {
   if (/^0x[0-9a-fA-F]{16}$/.test(s)) {
     bb[0] = BigInt(s);
@@ -202,7 +214,7 @@ function geometry(nodeList, qVec, amax, abig, i0Mode) {
 if (!isMainThread) {
   const {
     wasmBytes, lam, field, plants, q0, q1, q2, i0Mode, single, extBoxTol, cubeBoxTol, shellBoxTol, maxEvalsStr,
-    nextBuf, evalBuf, flagBuf, cenC, cenA, nC, nodeC, big, noct, nN, nested, shellOff, nTasks,
+    nextBuf, evalBuf, flagBuf, cenC, cenA, nC, nodeC, big, noct, nN, nested, shellOff, nTasks, boxDigest,
   } = workerData;
   const maxEvals = BigInt(maxEvalsStr);
   const hasCap = maxEvals > 0n;
@@ -490,9 +502,10 @@ if (!isMainThread) {
     let evals = 0n;
     let capped = 0n;
     let hitCap = false;
+    let dig = FNV_OFF;
 
     if (!claimEvals(64n)) {
-      return { task, acc0, acc1, evals, boxes, capped, hitCap: true };
+      return { task, acc0, acc1, evals, boxes, capped, hitCap: true, dig };
     }
     rule(c00, c01, c02, h00, h01, h02);
     boxes += 1n;
@@ -557,6 +570,7 @@ if (!isMainThread) {
         if (err > limit) capped += 1n;
         acc0 = acc0 + sum0;
         acc1 = acc1 + sum1;
+        if (boxDigest) dig = foldF64(foldF64(dig, sum0), sum1);
       } else {
         const nd = d + 1;
         for (let k = 0; k < 8; k++) {
@@ -568,7 +582,7 @@ if (!isMainThread) {
         }
       }
     }
-    return { task, acc0, acc1, evals, boxes, capped, hitCap };
+    return { task, acc0, acc1, evals, boxes, capped, hitCap, dig };
   }
 
   const results = [];
@@ -653,6 +667,7 @@ if (!isMainThread) {
   let abigStr = '0.3';
   let dropCube = -1;
   let dropShell = -1;
+  let boxDigest = false;
   const isBits = (s) => typeof s === 'string' && /^0[xX][0-9a-fA-F]{16}$/.test(s);
   const pos = [];
   for (let i = 0; i < rawArgs.length; i++) {
@@ -660,6 +675,8 @@ if (!isMainThread) {
       wasmPath = rawArgs[++i];
     } else if (rawArgs[i] === '--cost-only') {
       costOnly = true;
+    } else if (rawArgs[i] === '--box-digest') {
+      boxDigest = true;
     } else if (rawArgs[i] === '--centres') {
       centresOnly = true;
     } else if (rawArgs[i] === '--i0') {
@@ -780,7 +797,7 @@ if (!isMainThread) {
           maxEvalsStr: maxEvals.toString(),
           nextBuf, evalBuf, flagBuf,
           cenC: geo.c, cenA: geo.a, nC, nodeC: geo.node, big: geo.big, noct: geo.noct, nN, nested: geo.nested,
-          shellOff, nTasks,
+          shellOff, nTasks, boxDigest,
         },
       });
       worker.once('message', resolve);
@@ -877,5 +894,11 @@ if (!isMainThread) {
     ? 're_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN'
     : `re_bits=${hex(re)} im_bits=${hex(im)} re=${re.toExponential(16)} im=${im.toExponential(16)} ` +
       `d_re_bits=${hex(dRe)} d_im_bits=${hex(dIm)} i0_re_bits=${hex(i0Re)} i0_im_bits=${hex(i0Im)}`;
-  console.log(`OK ${head} ${value} ${counts()} secs=${secs.toFixed(3)}`);
+  let digStr = '';
+  if (boxDigest) {
+    let h = FNV_OFF;
+    for (let t = 0; t < nTasks; t++) h = foldBits(h, get(t).dig);
+    digStr = ` box_digest=0x${h.toString(16).padStart(16, '0')}`;
+  }
+  console.log(`OK ${head} ${value} ${counts()}${digStr} secs=${secs.toFixed(3)}`);
 }

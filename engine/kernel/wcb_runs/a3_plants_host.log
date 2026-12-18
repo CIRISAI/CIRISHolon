@@ -1,0 +1,9 @@
+grace-sched: 080232-434e11 queued: holon:WC-A3 host plants, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 080232-434e11 waits: memory: needs 5.5 GB for its cap and 4.0 GB plus the 6 GB floor for its expected peak, 9.7 GB projected free once running jobs reach their peaks
+grace-sched: 080232-434e11 running (cap 5.5 GB, KSM merge on): env CARGO_TARGET_DIR=/home/emoore/CIRISHolon/.claude/target-wc nice -n 19 node plantswcc.mjs WB-P3b WB-P13full
+WB-P3b: named WB2full_ii; RED (caught); red gates: WB2full_ii
+    WB2full_i: PASS  3078 of 3078 matrices equal bloch(n, e) re-formed from the file's axis bits, h and s (platform mode, the kernel's ht schedule); 0 differ | WB2full_ii: FAIL  0 of 3078 matrices with nine nonzero entries; 6 lists end with BM1 = I (bar: 3072 of 3078, the 6 BM1 = I excepted) | WB2full_iii: PASS  6 moving lists: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I
+WB-P13full: named WB2full_iii; RED (caught); red gates: WB2full_i,WB2full_ii,WB2full_iii
+    WB2full_i: FAIL  6 of 3078 matrices equal bloch(n, e) re-formed from the file's axis bits, h and s (platform mode, the kernel's ht schedule); 3072 differ | WB2full_ii: FAIL  3078 of 3078 matrices with nine nonzero entries; 0 lists end with BM1 = I (bar: 3072 of 3078, the 6 BM1 = I excepted) | WB2full_iii: FAIL  6 moving lists: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I; fails at axis 0 s 0.7, axis 0 s 1.3, axis 1 s 0.7, axis 1 s 1.3, axis 2 s 0.7, axis 2 s 1.3
+WC amendment 3 plants: 2 of 2 caught
+grace-sched: 080232-434e11 done: rc 0, 10 s, need 0.01 GB (memory.peak 0.01, estimate 4)

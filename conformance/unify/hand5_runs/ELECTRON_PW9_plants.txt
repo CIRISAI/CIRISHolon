@@ -1,0 +1,5 @@
+HAND-5 plants P-W9a and P-W9b at lambda = 0, level 3, on the device: each must turn the G-W1 electron clause red (|delta_f(0) - 0.0205139| > b / 3 = 6.667e-6)
+P-W9a (plants 0x01): X_j = [0.1969575029296899,0.19695750171687937,0.19695750149901145], delta_f = 0.1969575020485269; |delta_f - 0.0205139| = 1.7644e-1 = 26466.5 b/3: CAUGHT; 60450624 points, flags 0, audit green, device seconds 1526.4
+P-W9b (plants 0x02): X_j = [0.49103125831982,0.49103126317666457,0.49103126413933584], delta_f = 0.4910312618786068; |delta_f - 0.0205139| = 4.7052e-1 = 70577.6 b/3: CAUGHT; 60450624 points, flags 0, audit green, device seconds 1310.7
+  P-W9b against its expected number: X(P-W9b) - X(lambda = 0) = [0.470518,0.470518,0.470518], expected magnitude [0.470518,0.470518,0.470518]
+Both plants CAUGHT.

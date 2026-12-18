@@ -8,10 +8,6 @@
 // the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
-// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine; brought from hand1/kernel-lane for the
-// HAND-5 electron fork (kernel/SPEC_HAND5_ELECTRON.md).
-#[cfg(not(target_arch = "wasm32"))]
-pub mod beat2;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;
@@ -23,6 +19,10 @@ pub mod barrington5k;
 /// The CELL tier's referee (`kernel/SPEC_CELL.md`): the entropy of a cut of a walk's filled band.
 pub mod cell;
 pub mod cell_on;
+// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine; the HAND-5 electron fork uses it too
+// (kernel/SPEC_HAND5_ELECTRON.md).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod beat2;
 pub mod coarse;
 // COPIES (kernel/SPEC_COPIES.md): three copies as lanes, the read at the beat's two ends.
 pub mod copies;
@@ -48,6 +48,34 @@ pub mod hand5;
 pub mod h5e;
 pub mod nucleus3;
 pub mod read1r;
+// S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkx;
+// S1X amendment 2 (lane R): the block lane referee.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkr;
+// SPEC_TS: the two-sector tier referee (platform and kernel modes); its kernel mode reads atom4's exponential, so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector_scripts;
+// SPEC_S1X amendment 8 (lane W): the baryo walk's lane, its referee in two modes and its scripts.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_scripts;
+// S1X amendment 7 (lanes C and D, RIPPLES-1 and RIPPLES-2): the two modes of the referee in holon-unify.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkc;
+// WC (kernel/SPEC_WC.md) uses L1's sincos and S4's exp in kernel mode, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins_a1;
+pub mod words_pins_a2;
+pub mod words_pins_a3;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

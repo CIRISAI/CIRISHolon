@@ -8,7 +8,7 @@ Exact integer arithmetic; matter = rho2 spinor pair with joint Gauss."""
 import sys
 import numpy as np
 
-sys.path.insert(0, "/home/emoore/CIRISHolon/conformance/gravity")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from bridge1 import MUL, INV, CLASS, KAPPA, R2, rho2, base_graph, refined_graph
 
 # matter index: m = (channel_bit, s1, s2) is NOT used; we keep the full

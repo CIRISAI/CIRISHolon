@@ -1,0 +1,9 @@
+# ties1/review_synthetic.py, rerun 2026-12-09, python3 3.12.3 numpy 2.4.0
+household share of ties 0.162
+ 'several times a day' =  1 a day: household share of electronic contact 0.251
+ 'several times a day' =  3 a day: household share of electronic contact 0.345
+ 'several times a day' = 10 a day: household share of electronic contact 0.415
+ 'several times a day' = 30 a day: household share of electronic contact 0.443
+S3-like (kin against friends at 5-50 miles, no true difference): gap (2 SE) = 0.052 of the mean; ties in band 2091
+S4-like (urban minus rural share far, true 0.04): read +0.056, gap (2 SE) = 0.041
+# exit 0

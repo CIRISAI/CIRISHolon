@@ -39,6 +39,11 @@ against 38.4, France 56 against 53.3.
 | India 2023 (fiscal year) | 716 | 714.2 | level |
 | Germany 2025 (per kWh consumed, a near kind) | 344 | 334.1 | **lower** |
 | South Africa 2024 | 994 | 717.4 | **lower, by 277 g** |
+| India 2022, beside 2023 (printed 2026-12-09 as `GRID1_REVIEW.md` F3 asked; enters no verdict) | 716 | 706.6 | 9.4 g and 1.3 % below: lower on the 3 g reading, level on the 2 % reading |
+
+The India fiscal year 2022-23 spans the file's 2022 and 2023; the review asked for both
+(`GRID1_REVIEW.md:63`). The 2022 value is the table's row `ember-data-india-2022`
+(`706.638`), from the same file digest. On either reading S2 stays KILLED.
 
 The file is lower in two of the five places in doubt. Across sources the two kinds are not
 ordered, and a legend must not say life-cycle is the higher. South Africa is the large

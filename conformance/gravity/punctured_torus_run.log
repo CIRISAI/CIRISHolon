@@ -1,0 +1,7 @@
+# punctured_torus.py (instrument at 656edcc4, sys.path fixed at f8d4843e), rerun 2026-12-09 from the worktree through grace-sched
+GATES: B3=PASS  D1=PASS (mass spectrum = classes [0, 1], others empty)  D2=PASS (mass conserved exactly)  D3=PASS (bijective lift; refined spectrum and conservation identical; refined B3 held)  D4g=BRANCH(b): not refuted at depth 8 (28 consistent collisions)  G0=PASS
+[plant i] class(r) sector empty=True, class(r2) twin nonzero=True -> FIRES
+[plant ii] broken twist -> B3 FIRES
+
+VERDICT: no gate fired; D4g=BRANCH(b): not refuted at depth 8 (28 co; plants both FIRE
+exit 0

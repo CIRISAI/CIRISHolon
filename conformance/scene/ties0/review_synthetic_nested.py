@@ -1,3 +1,6 @@
+# Needs the reviewer's scratch base script t2_nest.py, which was not kept: this file does
+# not run as committed (rerun 2026-12-09: FileNotFoundError). Its outputs are recorded in
+# TIES0_REVIEW.md, finding 2.
 import numpy as np, importlib.util,sys
 src=open('t2_nest.py').read().split("for conv in 'AB':")[0]
 exec(src)

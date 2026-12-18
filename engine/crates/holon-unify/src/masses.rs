@@ -427,6 +427,61 @@ pub fn top_mass(p: &Point, g: &Gut, yu: f64) -> R<(f64, f64)> {
     Ok((mu * (1.0 + 4.0 / 3.0 * a + 8.236 * a * a), mu))
 }
 
+/// SCAN-8PI-1 (`conformance/unify/SCAN_EIGHT_PI1_STAKE.md`): `flow` with species offsets `off` subtracted from
+/// `1/alpha_i` at `m_S` on the DR-bar side, after the MSSM stage and before the DR-bar to MS-bar step (the inverse of
+/// `triplet::unify`'s `st0.inv[i] + s.offsets[i]`). At `off = [0; 3]` it is `flow` operation for operation.
+pub fn flow_off(p: &Point, g: &Gut, y3: [f64; 3], mu_end: f64, off: [f64; 3]) -> R<S> {
+    let mut s: S = [g.inv_u, g.inv_u, g.inv_u, y3[0], y3[1], y3[2], 0.0, 0.0, 0.0, 0.0];
+    let (tu, ts, te) = (g.m_u.ln(), p.m_s.ln(), mu_end.ln());
+    if te >= ts { return integrate(s, true, p, tu, te); }
+    s = integrate(s, true, p, tu, ts)?;
+    for i in 0..3 { s[i] -= off[i]; }
+    for (i, c) in [0.0, 2.0, 3.0].iter().enumerate() { s[i] += c / (12.0 * PI); }
+    let beta = p.tan_beta.atan();
+    let (sb, cb) = (beta.sin(), beta.cos());
+    s[3] *= sb;
+    s[4] *= cb / (1.0 + p.delta);
+    s[5] *= cb;
+    s[7] += cb.ln() - (1.0 + p.delta).ln();
+    s[8] += cb.ln();
+    integrate(s, false, p, ts, te)
+}
+
+/// `solve_yu` on `flow_off`.
+pub fn solve_yu_off(p: &Point, g: &Gut, off: [f64; 3]) -> R<f64> {
+    let target = lepton_mz(M_TAU_POLE);
+    let f = |y: f64| -> f64 {
+        match flow_off(p, g, [y; 3], M_Z_GEV, off) {
+            Ok(s) => s[5] * V_EW / SQRT2 - target,
+            Err(_) => 1.0,
+        }
+    };
+    let (mut lo, mut hi) = (0.05, 1.5);
+    if f(lo) > 0.0 { return Err(Refuse::OutOfRange("m_tau too small at the lower bracket")); }
+    for _ in 0..70 {
+        let mid = 0.5 * (lo + hi);
+        if f(mid) < 0.0 { lo = mid } else { hi = mid }
+    }
+    Ok(0.5 * (lo + hi))
+}
+
+/// `top_mass` on `flow_off`: `(m_t pole, m_t(m_t))`.
+pub fn top_mass_off(p: &Point, g: &Gut, yu: f64, off: [f64; 3]) -> R<(f64, f64)> {
+    let f = |mu: f64| -> R<(f64, S)> {
+        let s = flow_off(p, g, [yu; 3], mu, off)?;
+        Ok((s[3] * V_EW / SQRT2 - mu, s))
+    };
+    let (mut lo, mut hi) = (60.0, 300.0);
+    for _ in 0..60 {
+        let mid = 0.5 * (lo + hi);
+        if f(mid)?.0 > 0.0 { lo = mid } else { hi = mid }
+    }
+    let mu = 0.5 * (lo + hi);
+    let s = f(mu)?.1;
+    let a = 4.0 * PI / s[2] / (4.0 * PI * PI);
+    Ok((mu * (1.0 + 4.0 / 3.0 * a + 8.236 * a * a), mu))
+}
+
 /// Everything the stake predicts at one configuration.
 #[derive(Debug, Clone, Copy)]
 pub struct Pred {

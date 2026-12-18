@@ -971,6 +971,7 @@ dependencies = [
  "holon-ts-closure-frozen",
  "holon-ts-spans-frozen",
  "holon-unify",
+ "holon-walkw-frozen",
  "trace_engine",
 ]
 
@@ -1095,6 +1096,14 @@ name = "holon-unify"
 version = "0.1.0"
 dependencies = [
  "holon-closure",
+]
+
+[[package]]
+name = "holon-walkw-frozen"
+version = "0.1.0"
+dependencies = [
+ "holon-ts-baryo-frozen",
+ "holon-ts-closure-frozen",
 ]
 
 [[package]]

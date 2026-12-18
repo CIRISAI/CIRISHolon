@@ -1,0 +1,28 @@
+grace-sched: 093654-bca323 queued: holon:lane W step 3 plants, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 093654-bca323 running (cap 4.5 GB, KSM merge on): nice -n 19 node plantsw.mjs /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/wtables /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/plants3
+WP1 (the rungs exchanged in section 2.2) on w-aphys,w-grid,w-solve: XW1 w-aphys: 71 calls, digest fc3ce6ca2cd1192a DIFFERS from 1471849afb133c46 (0.1 s) | XW1 w-grid: 37 calls, digest fc697b85fb6cdd56 DIFFERS from 1eb5f33ce40c7b4a (9.4 s) | XW1 w-solve: 11451 calls, digest b938f1a29e98b8b8 DIFFERS from 286068a572bf7729 (13.1 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-aphys; XW1 w-grid; XW1 w-solve
+WP1 CAUGHT
+WP2 (der(0) as the forward difference) on w-solve: XW1 w-solve: 11451 calls, digest 96d877c45938befc DIFFERS from 286068a572bf7729 (10.4 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-solve
+WP2 CAUGHT
+WP3 (the lower extension constant) on w-solve: XW1 w-solve: 11451 calls, digest 5f4d9277323a9939 DIFFERS from 286068a572bf7729 (10.5 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-solve
+WP3 CAUGHT
+WP4 (the bisection midpoint 0.5 (a + b)) on w-solve: XW1 w-solve: 11451 calls, digest eed8a1295eff1d8c DIFFERS from 286068a572bf7729 (12.9 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-solve
+WP4 CAUGHT
+WP5 (geomspace without its two end assignments) on w-grid,w-solve: XW1 w-grid: 37 calls, digest 908f36d78d387476 DIFFERS from 1eb5f33ce40c7b4a (9.4 s) | XW1 w-solve: 11451 calls, digest d8511ef31c3fa8f1 DIFFERS from 286068a572bf7729 (12.2 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-grid; XW1 w-solve
+WP5 CAUGHT
+WP6 (kappa_of_n as c (y y)) on w-solve: XW1 w-solve: 11451 calls, digest 2203e6cf21551c51 DIFFERS from 286068a572bf7729 (10.8 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-solve
+WP6 CAUGHT
+WP10a (an import) on w-net: XW4 module: imports 1 (Math.exp), want none | GATEW RED: XW4 module
+WP10a CAUGHT
+WP10b (a memory.grow in a dead function) on w-net: XW1 w-net: 209 calls, digest 3b94c362b0f3bcf3 equal to the pin (0.9 s) | XW4 module: imports 0, memory.grow 1, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW4 module
+WP10b CAUGHT
+WP11 (sxw_frames not checking SV's 1e300 bound) on w-refuse: XW1 w-refuse: 402 calls, digest 6ff9f0a8728d0157 DIFFERS from 7b8f8c42d79ae212 (0.8 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-refuse
+WP11 CAUGHT
+WP12 (a refused f64 export returning +0.0) on w-refuse: XW1 w-refuse: 402 calls, digest feb03bb181eea6e2 DIFFERS from 7b8f8c42d79ae212 (0.8 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-refuse
+WP12 CAUGHT
+WP16 (sxw_frames leaving ok[t] set when refused) on w-refuse: XW1 w-refuse: 402 calls, digest 859545042a613430 DIFFERS from 7b8f8c42d79ae212 (0.7 s) | XW1 RED w-refuse call 401 (A): trap float unrepresentable in integer range | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-refuse; XW1 traps
+WP16 CAUGHT
+WP17 (GRID's strictly increasing check dropped) on w-refuse: XW1 w-refuse: 402 calls, digest ecdceaaaadfe9c85 DIFFERS from 7b8f8c42d79ae212 (3.2 s) | XW4 module: imports 0, memory.grow 0, (memory (export "memory") 1784 1784), memory 1784 -> 1784 pages (want 1784) | GATEW RED: XW1 w-refuse
+WP17 CAUGHT
+PLANTSW: every plant caught
+grace-sched: 093654-bca323 done: rc 0, 100 s, need 0.08 GB (memory.peak 0.11, estimate 3)

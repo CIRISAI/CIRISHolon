@@ -410,3 +410,9 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | [GANTT.md](2026-12-16/GANTT.md) | Publication milestones and the 112-task graph before the drive, skip, rent and echo tasks | [Milestones, graph and section G](../GANTT.md) |
+
+## 2026-12-18
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [GANTT.md](2026-12-18/GANTT.md) | The milestones and 112-task graph before the M4 tasks were read against the record of `fd430a56` | [M4 parts, prerequisites and first runs](../GANTT.md) |

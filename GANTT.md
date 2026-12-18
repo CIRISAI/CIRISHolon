@@ -13,26 +13,35 @@ each claim. A milestone gates the claim, not the start of work on later mileston
 |---|---:|---|---|
 | M1 · Mathematical foundations | 3 | F8–F10 | [I](papers/I.md) walk and returns, [II](papers/II.md) beat and copies, [III](papers/III.md) predictive closure: audit the proofs and replay the computations each paper cites. |
 | M2 · Interacting theory | 8 | A9–A12, A14 | [IV](papers/IV.md): derive the sectors, stationary state and observables from one encounter rule and reproduce the interacting return. |
-| M3 · Charged excitation | 20 | A1–A8, A13, B5, B6, B17 | [V](papers/V.md): identify an isolated massive charged pole with nonzero residue, normalized charge, spin, statistics and controlled low-momentum dispersion across volumes. |
-| M4 · Common cone (Debt 1) | 35 | B1–B4, B7–B16, F3 | [V](papers/V.md): identify the independent transverse pole, prove `Zx(s) ZE = ZB Zt(s)` for every relevant species in the physical limit and relate the common speed to the causal bound. |
+| M3 · Charged excitation | 20 | A1–A8, A13, B5, B6, B17 | [V](papers/V.md): identify an isolated massive charged pole with nonzero residue, normalized charge, spin, statistics and controlled low-momentum dispersion across volumes. M3 takes the charged parts A7a, A8a and B17a. |
+| M4 · Common cone (Debt 1) | 35 | B1–B4, B7–B16, F3 | [V](papers/V.md): identify the independent transverse pole, prove `Zx(s) ZE = ZB Zt(s)` for every relevant species in the physical limit and relate the common speed to the causal bound. M4 adds the transverse parts A7b, A8b and B17b. |
+
+A lettered part (A9a, B7b) is a step inside its task. It keeps the task's ID and adds nothing to the
+count. Every stake names the task or part it serves by ID in its header, so the harvest ties its result by code.
 | M5 · Full programme (18/18) | 112 | B18–B27, C1–C28, D1–D14, E1–E17, F1–F2, F4–F7, F11–F12 | Complete flavour in V and [unification and sky in VI](papers/VI.md). Assemble the cell-to-sky proof and reconcile every scorecard row with its evidence. |
 
 ## Six parallel lanes through M4
 
-Each of the 35 tasks has one owner. **Common read = A8 + A13 + A14.** Both pole
-calculations use that same state, operator and limit order. B17 supplies both with one charge convention.
+Each of the 35 tasks has one owner. **One operator, one state, one limit order.** A14 fixes the
+operator and A11 the stationary state on it. Every charged and transverse read is taken on that state, with A13's limit order.
+**Common read = A14 → A11 → A8 + A13a.** B17a gives both poles one charge convention, and B17b gives the gauge lane its generators.
 
 | Lane | Count | Start independently | Handoffs and joins |
 |---|---:|---|---|
-| Kernel | 8 | A1, A2, A3, A5 | A1–A3 → A4. A4 and A5 release A6; add A12 for A7. A6 and A7 → A8. |
-| Microscopic foundations | 6 | A9, A10 | Together release A11 and A12, then A13 and A14 in parallel. A14 completes the microscopic derivation for M2. |
-| One-price mechanism | 5 | B1, B2, B3, F3 | All four → B4. Its first cone join is B13. |
-| Charged spectrum | 4 | Prepare charged sources and pole controls. | A9 and A10 release B6 and B17 in parallel. Both plus the common read → B5 (M3) → B9. |
-| Gauge dynamics and cone | 9 | Prepare transverse sources and Ward controls. | A9 and A10 → B7. B7, B17 and the common read release B8, B10 and B11 in parallel. Both poles (B5, B8) release B12 and B15. |
-| Verification | 3 | F8, F9, F10 on existing claims | Check implementation, replay and proof hypotheses alongside each new result. Count the three IDs once and extend coverage at every milestone. |
+| Kernel | 8 | A4a, A5, A1, A2, A3 | A4a and A5 set the depth A4 contracts to. A1–A3, A4a and A5 → A4. A4, A5 and A11 → A6. A7a (charged) and A7b (transverse) take A4, A5, A11 and A14. A6 and A7 → A8. |
+| Microscopic foundations | 6 | A9a | A9a → A9b → A10 → A14. A14 → A11 → A12. A6, A11 and A14 → A13a → A13b. A14 completes the microscopic derivation for M2. |
+| One-price mechanism | 5 | B1 (land), F3a (G6) | B1 → B1b and B3. B1's instrument → B2. F3a → F3b. The ruled carrier, B1b, B3 and F3 → B4. Its first cone join is B13. |
+| Charged spectrum | 4 | B17a's current derivation from A14 | A11 and A14 → B6. B17a, B6 and the common read → B5 (M3) → B9. |
+| Gauge dynamics and cone | 9 | B15a, B16a, B14a | A14 → B7a → B11 (gate). B7a and A13a → B7b. B6, B7b, B11, B17b and the common read → B8 and B10. B6 and B7b → B12a. Both poles (B5, B8) and B12a → B12b. |
+| Verification | 3 | F8 (CONTACT-EQUIV-1), F9 (REPLAY-M4-0), F10a, F10b | F8 and F9 audit A8's replays at every milestone. F9's enclosures take A6 and A13. F10c takes B14 and B16. Count the three IDs once and extend coverage at every milestone. |
 
-**Final cone join:** B4, B9, B10, B11, B12 and B15 → B13 (residual) → B14 (limit)
-→ B16 (Lean theorem). The transverse lane can reach B8 without waiting for B5.
+**Final cone join:** B4, B9, B10, B11, B12b and B15a → B13 (residual) → B14 (limit, on the B14a species list)
+→ B15b (cone against the signal bound) → B16 (Lean theorem through B16a). The transverse lane reaches B8 without waiting for B5.
+
+**First runs, each startable now:** A4a (the depth `1e-6` asks), A5 (a pair-depth bound that builds no omitted layer),
+A9a (statistics and the local state), B1 (HAND-8 landed with its replay), F3a (G6 in Lean), B14a (the species list, a
+ruling), B15a (common units and the interacting signal bound), B16a (the quantitative cone theorem),
+F8's CONTACT-EQUIV-1, F9's REPLAY-M4-0, F10a and F10b.
 
 ## Manuscripts and review in parallel
 
@@ -108,17 +117,26 @@ use a separate C1–C12 numbering.
 
 | Tasks | Requires | Deliverable |
 |---|---|---|
-| A1, A2, A3, A5 | — | Factor spin rotations; stream occupation tiles; reuse contact factors; bound the omitted graph without storing it. |
-| A4 | A1, A2, A3 | Contract deeper opposite-pair returns including re-scattering. |
-| A6 | A4, A5 | Certify the tagged response and both derivatives within `1e-6` across the four boxes. |
-| A9, A10 | — | Derive multiple occupancy and collisions; construct word, copy, charge and interaction sectors. |
-| A11, A12 | A9, A10 | Select a stationary reference state; prove the retained observables represent physical measurements. |
-| A7 | A4, A5, A12 | Derive separate controlled reductions for charged insertion and transverse links. |
-| A8 | A6, A7 | Replay exact references, planted faults and independent kernel checks. |
-| A13 | A11, A12 | Control volume, momentum, long-time and continuum limits and their order. |
-| A14 | A9, A10, A11, A12 | Prove the common microscopic rule induces the sector operators. |
+| A4a | — | Without a state, compute the pair-transfer bound layer by layer at L = 12, 18, 24, density 1/72, one beat, and the smallest depth `d*` that brings all nine components within `1e-6`, with the layer sizes at `d*`. Its answer sets how much A1–A3 buy. |
+| A5 | — | Bound the omitted pair-transfer layers' return and both source derivatives at a cost that does not grow with the omitted layer, from closed-form or streamed counts and never by building layer `d+1`. Prove it at least the enumerated `h_d` wherever that is enumerable, convict a planted under-bound and report its looseness on held-out boxes. The excitation-rank bound is on record (`RCA_COLLECTIVE1_RESULTS.md`). |
+| A1 | — | On the pair-return kernel, apply each hop's spin rotation in turn to each momentum block in place of the stored spin products; equal to the present `travel_blocks` path within `1e-13` per component; report bytes per stored edge. |
+| A2 | — | Stream the momentum blocks of each layer through a fixed arena tile in a fixed reduction order, so depth two at 20 labels on L = 24 fits the 1 GiB arena, byte-identical on 1, 2 and 4 workers. |
+| A3 | — | Build the collective contact factors once per box, charge and layer and reuse them across pulses, layers and population jobs, bit-identical, with the memory and time saved. The travel-block reuse on record is A1's and A2's precursor. |
+| A4 | A1, A2, A3, A4a, A5 | Contract the opposite-pair returns with re-scattering and connected triples to depth `d*` on L = 12, 18, 24 at density 1/72 inside the arena. A component is released when its A5 bound is within `1e-6`. Depth two on the small cells is on record (`RCA_PAIR_RETURN1_RESULTS.md`). |
+| A6 | A4, A5, A11 | Certify the uniform-source tagged response and its first and second derivatives, nine components, at density 1/72 on L = 6, 12, 18, 24 and one beat, on A11's stationary state. The certificate sums truncation, population tail, polynomial remainder and a measured roundoff, each component within `1e-6`, with kernel and host digests. L = 6 is on record on the product state. |
+| A9a | — | Fix the local state space: the statistics (labelled, fermionic or bosonic) and the modes per cell (spin × copy × word), with the largest occupancy each choice allows, in Lean. |
+| A9b | A9a | Derive the encounter from one relational rule at every occupancy: the pair generator with its charge dependence, the lone-walker and off-site restrictions, and the term at occupancy three and above that `triple_invisible` leaves open. Specify the finite-density state and its evolution. |
+| A10 | A9a, A9b | Construct the word, copy, charge and statistics sectors of A9b's operator with mixed word charges and three copies: projectors, commutant and conserved charges. Decide whether an encounter acts on the copy index or changes a charge. |
+| A14 | A9b, A10 | Fix one microscopic rule `U_RCA` by kernel digest. Prove in Lean, with bit-equal replay, that every operator the B, C and D reads use is a restriction or sector of it: the contact tier, the RRA1 return algebra, the effective-cone operator, the six-component field and the collective kernel. |
+| A11 | A9b, A10, A14 | Select the stationary reference state of the interacting beat inside A10's sectors and its vacuum density, prove it stationary, and show it carries a connected charged and a connected transverse response. Results read on the product state are read again on it. |
+| A12 | A11, A14 | Construct the map from physical observables (normalized charge, word, copy, interaction) to RCA observables on `U_RCA` and prove `⟨O⟩_phys = ⟨ι(O)⟩_RCA` in A11's state, exactly or within a bound. |
+| A7a | A4, A5, A11, A14, B17a | Derive the controlled reduction for the charged insertion on A11's state at density 1/72: a coherent bound on discarded amplitudes, their return and both derivatives, within `1e-6` on the four boxes. |
+| A7b | A4, A5, A11, A14, B7a | Derive the controlled reduction for transverse links: the local current from differentiating every charged travel, site-phase pure gauges at allowed momenta, and a bounded two-derivative link response within `1e-6` on the four boxes. |
+| A8a, A8b | A6, A7a; A7b | Replay the certified tagged response and each reduction on an implementation that shares no code with the producing host: exact labelled references on small boxes, planted omissions (thinning, opposite pair, second transfer, tag exchange, link, tangent product) and a commit-and-command replay of every published number. A8a serves M3, A8b M4. |
+| A13a | A6, A11, A14 | Track the charged and transverse branches at fixed density on even L = 6, 12, 18, 24, with volume and momentum errors bounded apart, after a full-zone search for band minima. |
+| A13b | A13a, A12 | Prove the long-time, infinite-volume and continuum limits of the physical correlators exist, and their interchange or one justified joint sequence. |
 
-**Common read = A8 + A13 + A14.** Reuse it for physical correlators in B, C and D.
+**Common read = A14 → A11 → A8 + A13a.** Reuse it for physical correlators in B, C and D.
 The [pair-return record](conformance/unify/RCA_PAIR_RETURN1_RESULTS.md) defines the kernel
 boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define the two probes.
 
@@ -126,13 +144,28 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 
 | Tasks | Requires | Deliverable |
 |---|---|---|
-| B1, B2, B3 | — | HAND-8 compounded carrier; HAND-9 kept reader; PARTNER-SPEED-1 line D. |
-| B4 | B1, B2, B3, F3 | Derive how the walk selects and holds the one-price strength. |
-| B6, B7, B17 | A9, A10 | Resolve the shifted node and winding obstruction; derive gauge constraints and dynamics; normalize generators and charges. |
-| B5 → B9 | Common read, B6, B17 | Identify the massive charged pole, spin, statistics and residue → extract temporal and spatial coefficients. |
-| B8, B10, B11 | Common read, B7, B17 | Track an independent gapless transverse pole and damping; extract electric and magnetic stiffnesses; verify Ward identities including contact terms. |
-| B12, B15 | B5, B8 | Test axes, diagonals and reflections; relate the physical cone to the microscopic signal bound in common units. |
-| B13 → B14 → B16 | B4, B9, B10, B11, B12, B15 | Evaluate `Zx ZE − ZB Zt` across volumes → establish equality for all relevant species in the limit → discharge [the cone theorem](lean/CIRISHolon/ContactEndToEnd.lean). |
+| B1 | — | HAND-8: light's price against the electron's at λ = 1 on the compounded carrier, forms F3 and F5. Both lines are read on `hand1/hand6-run` (LIGHT-FASTER, `d` = −0.0597 and −0.1151). Complete the replay pass and land the stake, amendments, results and runs on main with the freeze commit cited in full. |
+| B1b | B1 | Locate λ* on the ruled carrier by a ladder below λ = 1, staked before any line, with strengths chosen so `d` changes sign. |
+| B2 | B1's instrument | HAND-9: light's price against the electron's at λ = 1 on one reader kept across the beat and turned at every hop, on forks of HAND-8's kernels. |
+| B3 | B1 | PARTNER-SPEED-1 line D, `d_tot = d_H8 + δγ^φ − δf^Y`. Line E is read on `unify/partner-scale`; line L, light's selectron part, is owed on the card. |
+| F3a, F3b | —; F3a | F3a is G6: prove in Lean what a contact must do to be the turn of `kick_proportional_is_turn` at every mode, and whether a contact acting only where two things meet does it. F3b constructs that contact on the multi-walker kernel with its rate in units of the hop's turn. |
+| B4 | B1b, B3, F3, the ruled carrier | Derive the strength at which light and the electron share one price on the carrier the research lead rules is the hand's, and the mechanism that holds the read there from the last move on, staked with its λ* before B1b reads it. Read it against the neutrino rows' strengths (NU-DOSE-1, `0.0057` to `0.6242`). |
+| B17a | A9, A10, A14 | Derive the local conserved current by differentiating every charged travel in the beat, normalize it to SIXTEEN-FORCED-1's word charges, and build the normalized charged source `B_w`, with lattice continuity at roundoff on L = 6 to 24. One convention document serves B5, B9 and C5. |
+| B17b | B17a | Fix `Tr_R(T^a T^b)`, the spatial and temporal link normalization and the induced measure, reproducing `sin²θ_W = 3/8` at the embedding. |
+| B6 | A11, A14; A13a for the nodal branch | Decide on A11's state whether the charged carrier is gapped or nodal. Gapped: derive from the contact the partner states and mixing law that cancel the boundary winding 3 and lift the shifted minimum at `k_y = π/288`. Nodal: derive the occupations and limit order at the zero and π cuts. Prove the winding-3 obstruction in Lean. |
+| B7a | A9, A10, A14 | Derive from the encounter rule, contact included, the local gauge transformation on sites and links and the Gauss constraint the beat commutes with, in Lean, extending `LinkRead`. |
+| B7b | B7a, A13a | Derive whether the link has dynamics of its own or an action induced by matter, and give the quadratic action `K_μν(Ω, q)` with its transverse part that B8 and B10 read. |
+| B11 | B7a, A8 | Verify Ward identities with periodic site-phase pure gauges at allowed momenta and the contact term, on the instrument B8, B9 and B10 use, with the dropped-contact plant convicted. B11 green gates every B8, B9 and B10 read. |
+| B5 → B9 | Common read, B6, B17a → B11, B17b | On the common read's state, find the charged pole of `G_w(z, K)` by a full-zone search, isolated with nonzero residue and a stable projector overlap on L = 6 to 24; spin from the projector under rotations, statistics from exchange, residue with its bound → extract `Z_t,s` and `Z_x,s` at allowed nonzero momenta with the contact term and a twist average, checked against the pole's half-Hessian. |
+| B8, B10 | Common read, B6, B7b, B11, B17b | Locate a gapless pole of the transverse propagator from B7b on the same state by a full-zone search, with residue, damping and projector overlap, independent of `Z_B/Z_E`; extract `Z_E` and `Z_B` from the transverse response at allowed momenta `q = 2πn/L` with the contact term, positive and converged on L = 12, 18, 24. |
+| B12a | A14, B6, B7b | Prove in Lean or by exact replay that the axis cycle and the reflection `k₀ → −k₀` are symmetries of the chosen `U(k)`, or bound how far they break, and link `D` to the pole's half-Hessian in Lean. |
+| B12b | B5, B8, B12a | Read each pole's `D_s` on three axes, three face diagonals, the body diagonal and reflected momenta at allowed momenta on even L, with cycle and reflection residuals as functions of L. |
+| B14a | — | Declare M4's relevant species and make `S` that type in Lean (a ruling of the research lead). Species beyond the electron and light place B14 after their C-lane poles. |
+| B15a | A14 | Fix common units (cells or half-cells, frames or beats) for every coefficient of B9, B10 and B13, and state the signal bound of `U_RCA`, extending `Tower.never_faster_than_one`. |
+| B16a | — | Prove the quantitative cone theorem: `|R_s| ≤ ε` with symmetry residuals within `δ` gives `‖D_s − c² I‖ ≤ f(ε, δ)`. |
+| B13 → B14 | B4, B9, B10, B11, B12b, B15a → A13b, B14a | Compute `R_s(L) = (Z_x(s) Z_E − Z_B Z_t(s)) / (Z_B Z_t(s))` for each species and the transverse pole on even L = 6 to 24 at fixed density, volume, momentum and truncation errors apart, with the transverse pole's own dispersion against `Z_B/Z_E` → extrapolate on a limit form staked before the run and establish `R_s = 0` within B16a's `ε` for every species of B14a, or derive it from a symmetry. |
+| B15b | B13, B15a | Prove `sqrt(Z_B/Z_E) ≤ v_max` in common units, naming the speed (pole coefficient, group velocity or front) and whether saturation is claimed. |
+| B16 | B12a, B12b, B14, B15b, B16a | Instantiate `cone_iff_cross` with Lean-defined `S`, `D`, `t`, `x`, `ZE`, `ZB` from the walk, discharge `he`, `hb`, `ht`, `axis`, `symm`, `cyc`, `refl` and `cross` through B16a, and add B15b's conjunct. The return-algebra hypotheses of `contact_end_to_end` are C11's, C12's and F11's. |
 | B18 → B19 | B8, B10, B11, B17 | Establish positive transverse stiffness → derive the normalized kinetic coupling. |
 | B20 | B7, B17 | Establish anomaly consistency and the interaction correspondence. |
 | B21 → B22 | B19, B20 | Derive the conversion from `8π` at the cell → resolve the SPLIT-SPECTRUM-2 matching discrepancy. |
@@ -182,16 +215,20 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 
 | Tasks | Requires | Deliverable |
 |---|---|---|
-| F1, F2, F3 | — | Decide PRICE-FORM-2 at `1e-6`; complete the 2,048-cut census; derive the local speed-turning contact. |
+| F1, F2 | — | Decide PRICE-FORM-2 at `1e-6`; complete the 2,048-cut census. |
+| F3 | G6 (as F3a) | Derive the local speed-turning contact: F3a and F3b in section B. |
 | F4 | F3, B19 | Calculate the next-order closed-set mass. |
 | F5, F6 | B24, C15 | Establish one sixteen per baryon; derive the proton-decay rate. |
 | F7 | B27, C18, C28, D14, F4, F5, F6 | Check one spectrum across the horizon, particle masses, gauge couplings, dark matter and baryogenesis. |
-| F8, F9, F10 | Per result | Prove implementation equivalence; certify numerical and limit errors with replay; audit each [master-chain hypothesis](conformance/unify/END_TO_END.md) against its derivation. |
+| F8 | Per result; for M4, A8 and B5, B8, B9–B13 | Prove implementation equivalence: for each kernel tier an M4 number passes through, the map `E` with `F_impl ∘ E = E ∘ F_spec` or a floating-point error theorem accumulated over the beats used, backed by a second implementation in another language that shares no code, with planted faults. A float comparison is a check; the diagram or the error theorem is the proof. First run: CONTACT-EQUIV-1, a non-JS referee for `pair_beat` and `pair_ports` on L = 6 to 24. |
+| F9 | Per result; for M4, A6, A13 and B9, B10, B11, B13 | Certify each M4 number (`Z_x(s)`, `Z_t(s)`, `Z_E`, `Z_B`, the B13 residual, each pole's residue) as an enclosure with every error term named and the limit terms from A13, replayed twice from a digest-pinned kernel with byte-equal logs. First run: REPLAY-M4-0, a manifest of every M4 number on record with its kernel digest, host script, command and output, each rerun twice. |
+| F10a → F10b | — | Generate by code the ledger of every binder of every chain entry point (`end_to_end*`, `short_chain`, `rca_end_to_end`, `contact_end_to_end`, `link_gauge_group`) and diff it against [END_TO_END.md](conformance/unify/END_TO_END.md) at each merge → give each carried, owed, run, record and engine-number row one verdict: derived with hypotheses matching, a ruling, a derivation owed (its campaign), or its record's gate unmet. |
+| F10c | F10a, B14, B16 | Audit `cross` and `EffectiveCone` against B14's limit and B16's theorem; `contact_end_to_end` is restated with `cross` proved. |
 | F11 → F12 | B16, E17, F1, F2, F7, F8, F9, F10 | Assemble the cell-to-sky theorem → reconcile the [scorecard](STEELMAN.md), [campaigns](CAMPAIGNS.md) and evidence. |
 
 ## G · Drive, skip, rent and echo
 
-These nine tasks sit outside the 112 research IDs and add no prerequisite to them. G1–G4 are owed in
+These nine tasks sit outside the 112 research IDs. G6 is F3a and so a prerequisite of F3; the others add none. G1–G4 are owed in
 [CAMPAIGNS.md](CAMPAIGNS.md) under the number given. G5–G9 are campaign 148. Each run is staked before it is made.
 
 | Task | Campaign | Requires | Deliverable |
@@ -206,11 +243,12 @@ These nine tasks sit outside the 112 research IDs and add no prerequisite to the
 | G8 | 148, for 104 | A11, G4 | Read the leak out of the one-body view when partners supply the upkeep, at RENT-CUT-1's pump, turn and read, and compare it with `7.873 %`. |
 | G9 | 148, for 112 | — | Reverse only the tagged walker on the two-walker kernel and read what returns. Reversing both is the control. |
 
-G6 feeds F3. G7 needs a box longer than one beat's travel, with partners in one region of it.
+G6 is F3a. G7 needs a box longer than one beat's travel, with partners in one region of it.
 
 ## Parallel execution rules
 
 - Split independent population jobs across workers. Reuse the same causal cube for compatible targets. Reduce in a fixed order.
 - Develop charged and transverse probes separately against one state definition. Share the weak-current basis between quark and lepton calculations, and the expansion history between washout and sky transfer.
 - Write Lean statements, reference calculations and planted faults alongside each instrument. Run gates before the corresponding read. Keep the [repository resource limits](CLAUDE.md#building-and-running): one GPU job under the device lock, one long job at a time and one Lean file per check.
+- Bank each run the day it ends, with seven things: the plan frozen before the result, on a kept branch or with its freeze commit in full in the report; the GANTT ID in the plan's header; every rule listing every outcome with a chance for each and the number of runs; the report giving each rule's whole result in one place; every number in a kept file; the full commit and the command; the start and end times. A rule that favours no outcome is scored by the outcome that came. A rule amended after its result keeps its first comparison and owes a run under the amendment.
 - Keep run logs in [conformance](conformance/) and campaign status in [CAMPAIGNS.md](CAMPAIGNS.md). The [archived plans](archive/2026-12-15e/) preserve the earlier graph, tier log, standings and frontier records.

@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadTable } from './tshost.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -54,9 +55,9 @@ const isZero = (b) => b === ZERO || b === NZERO;
 const tabCache = new Map();
 function table(name) {
   if (tabCache.has(name)) return tabCache.get(name);
-  const buf = readFileSync(join(tdir, name + '.bin'));
+  const L = loadTable(join(tdir, name + '.bin'));
+  const buf = L.buf, m = L.m;
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-  const m = Number(dv.getBigUint64(0, true));
   const words = [];
   for (let i = 0; i < buf.byteLength; i += 8) words.push(dv.getBigUint64(i, true));
   const t = { m, decays: dv.getFloat64(8, true), bytes: buf.subarray(16), fnv: fnv(words) };

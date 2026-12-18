@@ -1,0 +1,9 @@
+HAND-5, the electron's deficit delta_f at lambda = 1 on the four-band carrier (Route R, readout Q, SPEC_HAND5_ELECTRON with amendments 1 and 2), on the device (run tag _F3: HAND-8's mass form, SPEC_HAND8_MASS)
+level 3: form 3, kernel file kernel_h8e2.wasm
+level 3: X_j = [0.018784212539133687,0.018414100353108934,0.0189662236171917], delta_f = 0.018721512169811442; 60450624 points, 146016 directions, flags 0, audit GREEN (145 resampled directions equal in bits), device seconds 3042.0; kernel 2e0149ed, device 6fc10d4f
+  G-W7 (electron): the three axes, max - min = 5.521e-4 against b / 3 = 6.667e-6: RED; quadrupole [-1.42e-15,-1.45e-15,-1.44e-15]; volume of F 4.95968318080011
+level 4: form 3, kernel file kernel_h8e2.wasm
+level 4: X_j = [0.018784212539133656,0.018414100353096617,0.018966223617171984], delta_f = 0.018721512169800753; 95551488 points, 221184 directions, flags 0, audit GREEN (219 resampled directions equal in bits), device seconds 4915.3; kernel 2e0149ed, device 6fc10d4f
+  G-W7 (electron): the three axes, max - min = 5.521e-4 against b / 3 = 6.667e-6: RED; quadrupole [-1.44e-15,-1.47e-15,-1.46e-15]; volume of F 4.959683180800109
+G-W5 (electron): |X_4 - X_3| = 1.069e-14 (axes [-3.123e-17,-1.232e-14,-1.972e-14]) against b / 3 = 6.667e-6: GREEN
+delta_f(1) = 0.018721512169800753 (level 4), its error the level step 1.069e-14

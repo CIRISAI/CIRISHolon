@@ -12,6 +12,11 @@
 //!     only, a read written `<sigma2>x` is taken with spin axis e_1 (G-ORDER's plant, BREAK-RANK-ONE-1 amendment 2)
 //!   D <spec> <ch> <sigma2> <psi: 2n>        answer: fidelity_vec(read_deriv(pure_vec(psi), ch, sigma2/2), psi)
 //!   R <spec> <ch> <sigma2> <h> <rho: 2n^2>  answer: read(rho, ch, sigma2/2, h)
+//!   O <spec> <ch> <h> <beats> <psi: 2n> <reads X: one token a beat> <reads Y: one token a beat>    (answer kernel only)
+//!     two states from pure_vec(psi), each beat its token's reads then the walk; answer: per beat ||RHO_X - RHO_Y||_F
+//!     (G-ORDER on the states, BREAK-RANK-ONE-1 amendment 3)
+//!   br1ref emito <L> <pairs> <h> <out>       pairs: lines `<name> <tokens X x beats> | <tokens Y x beats>`; one O request per mode and
+//!       class start psi_l, keyed `<name>|0|<mode>|<l>`
 //!
 //! usage:
 //!   br1ref answer <frozen|kernel> <requests> <table> <threads>
@@ -234,10 +239,52 @@ fn answer_kernel(line: &str) -> String {
             blk.read(&mut rho, ch, s2, h);
             rho.iter().flat_map(|c| [c.re, c.im]).collect()
         }
+        "O" => {
+            // G-ORDER on the states (BREAK-RANK-ONE-1 amendment 3): two schedules X and Y from one pure start, each beat each read
+            // of the token (an `x` read with spin axis e_1, as in B), then the walk; answer per beat ||RHO_X - RHO_Y||_F, the sum of
+            // (d.re d.re + d.im d.im) over the entries in row-major order, then its square root (the lane runner sums the same way)
+            let ch = wch_of(r.w().parse().unwrap());
+            let h = r.f();
+            let beats = r.u();
+            let psi = cc(r.cv(n));
+            let tx: Vec<&str> = (0..beats).map(|_| r.w()).collect();
+            let ty: Vec<&str> = (0..beats).map(|_| r.w()).collect();
+            let mut rx = blk.pure_vec(&psi);
+            let mut ry = blk.pure_vec(&psi);
+            let mut o = Vec::with_capacity(beats);
+            for b in 0..beats {
+                read_token(&mut blk, &mut rx, ch, h, tx[b], ax);
+                blk.walk(&mut rx);
+                read_token(&mut blk, &mut ry, ch, h, ty[b], ax);
+                blk.walk(&mut ry);
+                let mut acc = 0.0f64;
+                for (p, q) in rx.iter().zip(ry.iter()) {
+                    let (dr, di) = (p.re - q.re, p.im - q.im);
+                    acc += dr * dr + di * di;
+                }
+                o.push(acc.sqrt());
+            }
+            o
+        }
         _ => panic!("request {}", kind),
     };
     assert!(r.i == r.t.len(), "words left over in {}", key);
     format!("{} {}", key, out.iter().map(|x| format!("{:x}", x.to_bits())).collect::<Vec<_>>().join(" "))
+}
+
+/// one beat's reads of a token on walkr's block (kernel mode): `<sigma2>` a read on the block's axis; `<sigma2>x` G-ORDER's plant
+/// read, with spin axis e_1 set in place before it and the base axis `ax` set back after it (amendment 2)
+fn read_token(blk: &mut holon_kernel_ref::walkr::Block, rho: &mut [holon_kernel_ref::walkr::C], ch: holon_kernel_ref::walkr::Channel, h: f64, tok: &str, ax: [f64; 3]) {
+    for s2 in tok.split(',') {
+        match s2.strip_suffix('x') {
+            Some(p) => {
+                blk.set_axis([1.0, 0.0, 0.0]);
+                blk.read(rho, ch, p.parse().unwrap(), h);
+                blk.set_axis(ax);
+            }
+            None => blk.read(rho, ch, s2.parse().unwrap(), h),
+        }
+    }
 }
 
 fn main() {
@@ -296,6 +343,33 @@ fn main() {
                 }
             }
             println!("br1ref emit: {} modes, {} requests", modes.len(), count);
+        }
+        "emito" => {
+            // amendment 3: one O request per mode and class start, V-C at L, place 0, the diagonal axis
+            let l: usize = a[2].parse().unwrap();
+            let pairs = std::fs::read_to_string(&a[3]).unwrap();
+            let h: f64 = a[4].parse().unwrap();
+            let subs = Carrier::Vc { start: 0 }.subs();
+            let modes = vc_modes(l);
+            let mut f = std::fs::File::create(&a[5]).unwrap();
+            let mut count = 0;
+            for line in pairs.lines().filter(|x| !x.is_empty()) {
+                let (name, rest) = line.split_once(' ').unwrap();
+                let (tx, ty) = rest.split_once(" | ").unwrap();
+                let beats = tx.split(' ').count();
+                assert_eq!(beats, ty.split(' ').count(), "schedule {}: X and Y differ in length", name);
+                for (mi, k) in modes.iter().enumerate() {
+                    let blk = Block::new(l, *k, subs.clone(), 0, mr::diag());
+                    if blk.band_plus().is_none() {
+                        continue;
+                    }
+                    for lc in 0..3 {
+                        writeln!(f, "{}|0|{}|{} O {} 0 {} {} {} {} {}", name, mi, lc, spec(l, *k, 0, mr::diag(), &subs), hx(h), beats, cvec(&class_vec(&blk, lc)), tx, ty).unwrap();
+                        count += 1;
+                    }
+                }
+            }
+            println!("br1ref emito: L {}, {} modes, {} requests", l, modes.len(), count);
         }
         "emitd" => {
             let l: usize = a[2].parse().unwrap();

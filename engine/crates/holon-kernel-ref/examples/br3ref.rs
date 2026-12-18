@@ -409,7 +409,7 @@ fn main() {
         }
         "mirror" => {
             // MIRROR-1 (`conformance/unify/MIRROR1_STAKE.md`): the walk's mirror modes, the six copies counted from the middle.
-            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1] [nocone=1]
+            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1] [nocone=1] [refonly=1]
             // base modes (0, n2, n3) with exactly one of n2, n3 a multiple of L/3, off V-C's cone, keyed n2 L + n3; the block is
             // built on the base moved back <mid> copies, so index j is copy j - mid; starts: b, the odd pair o_1, o_2, the even three
             // (sect=1: the six sector starts; own=1: b and the walk's own five light vectors; sum=1: the odd pair built as sums); `<out>.ref`, one line a mode:
@@ -461,6 +461,8 @@ fn main() {
                 (None, Some(e)) => Carrier::Vc { start: 0 }.subs().into_iter().map(|(ax, s)| (ax, s * (1.0 + e[ax]))).collect(),
                 (None, None) => turned(eps, &axes),
             };
+            // CROSS-RATE-1's turn bisection: refonly=1 writes the .ref and no request (the default writes both)
+            let refonly = opt("refonly=").is_some();
             let vc = Carrier::Vc { start: 0 }.subs();
             let third = l / 3;
             let mut gl = if lev { Some(std::fs::File::create(format!("{}.lev", a[8])).unwrap()) } else { None };
@@ -563,10 +565,12 @@ fn main() {
                     let v: Vec<Vec<C>> = cs.iter().map(|c| embed(&blk, &t, c)).collect();
                     let sv: Vec<String> = (0..NC).map(|s| cvec(&embed(&blk, &t, &sector(s)))).collect();
                     let sp = spec(l, k, rplace, mr::diag(), &subs);
-                    for (i, vi) in v.iter().enumerate() {
-                        let me = cvec(vi);
-                        writeln!(f, "{}|{}|{} B {} {} {} {} {} {} {} {} 1 0 {}", tag, key, i, sp, ch, hx(h), beats, me, NC + 1, me, sv.join(" "), toks).unwrap();
-                        count += 1;
+                    if !refonly {
+                        for (i, vi) in v.iter().enumerate() {
+                            let me = cvec(vi);
+                            writeln!(f, "{}|{}|{} B {} {} {} {} {} {} {} {} 1 0 {}", tag, key, i, sp, ch, hx(h), beats, me, NC + 1, me, sv.join(" "), toks).unwrap();
+                            count += 1;
+                        }
                     }
                     let dm: Vec<String> = (0..NC).map(|j| hx(t.de[j] - t.de[m0])).collect();
                     let ev: Vec<String> = pairs.iter().map(|(pa, pb)| hx((t.de[*pa] - t.de[*pb]).abs())).collect();

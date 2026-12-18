@@ -1,0 +1,17 @@
+grace-sched: 081007-c3add8 queued: holon:c131 cross-rate1 amendment 2 departure, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 081007-c3add8 running (cap 2.0 GB, KSM merge on): nice -n 19 node tools/cross_host.mjs departure /home/emoore/CIRISHolon/.claude/data-xrate
+d box 15 j 0 eps 5.986401e-4: 2.6892e-6 (2160 values from 15 one-rate cell-starts; 0 two-level left out)
+d box 15 j 1 eps 1.196739e-3: 8.6044e-6 (2160 values from 15 one-rate cell-starts; 0 two-level left out)
+d box 15 j 2 eps 2.389136e-3: 2.3471e-6 (2160 values from 15 one-rate cell-starts; 0 two-level left out)
+slope box 15: -0.0977 OUTSIDE [1.5, 2.5]
+d box 21 j 0 eps 9.765625e-4: 2.0278e-5 (2592 values from 12 one-rate cell-starts; 3 two-level left out)
+d box 21 j 1 eps 1.953125e-3: 5.2648e-5 (2592 values from 12 one-rate cell-starts; 3 two-level left out)
+d box 21 j 2 eps 3.906250e-3: 1.4468e-4 (2880 values from 14 one-rate cell-starts; 1 two-level left out)
+slope box 21: 1.4174 OUTSIDE [1.5, 2.5]
+d box 27 j 0 eps 6.980999e-4: 9.4986e-6 (2592 values from 12 one-rate cell-starts; 3 two-level left out)
+d box 27 j 1 eps 1.395645e-3: 1.6690e-5 (2592 values from 12 one-rate cell-starts; 3 two-level left out)
+d box 27 j 2 eps 2.786840e-3: 4.6094e-5 (2592 values from 12 one-rate cell-starts; 3 two-level left out)
+slope box 27: 1.1409 OUTSIDE [1.5, 2.5]
+departure: the order check FAILS: the read stops and the nine numbers go to the research lead
+grace-sched: 081007-c3add8 done: rc 1, 4 s, need 0.07 GB (memory.peak 0.28, estimate 0.5)
+EXIT 1

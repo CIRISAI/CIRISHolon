@@ -4,7 +4,6 @@
  "names": {
   "077ba441e6fd4399d47b54a07c98599d0dcd396b3c7fb81da74882065958d2fc": "standard/registry/ladder.first_frame_shake.json",
   "0971a75a351812b834aa0bfb37efc29d58bcd714cc72310ed28f388b6cb11891": "standard/registry/sandbox.crystal.json",
-  "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98": "standard/registry/ours.cut.json",
   "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9": "conformance/water_observatory/SLOW2_RESULTS.md",
   "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6": "conformance/replace1/REPLACE1_RESULTS.md",
@@ -21,6 +20,7 @@
   "31fdae7105001fa015bb92f71de37b11c53d9852e0c76c50fccacffe98572c49": "standard/registry/qvm.dense.json",
   "3520ae4dc9c58f91876e45b5118b48368a744ec9842d9e54d9ec9d805ca62276": "standard/registry/ladder.nucleus.json",
   "35f73de01e68cc124039dd286c704684ddfdec595ece55407336048dee2d68e9": "standard/registry/tiers.fold.json",
+  "377aa95ced49ec380b539ec3b1a6432d73cbf80442bd193166b57a46d4ff391d": "conformance/replace1/OBJECTIVE1_RESULTS.md",
   "380da60213f871c964b87a859e217531aa1dc6c4eb28a688ab2270380d7a0274": "standard/registry/reasoning.chains.json",
   "39c1c457f07ddb3aed9278418564fdef31f0e8ba272ae4d81d8e6e24a6153a13": "standard/registry/cosmos.frame.json",
   "3ad402408cd17c62f9329d004ebb60aa028892361d3441db82d26f06c4ddf842": "standard/registry/sandbox.landscape.json",
@@ -32,6 +32,7 @@
   "4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4": "engine/crates/holon-closure/src/frame.rs",
   "4ceb73ba3ea257aabe5aba501ecc32a90ab4ce22a82e391e1e4f0712487cee07": "standard/registry/twin.wm_household.json",
   "4f02d75b8cec14efb367447fdeb94a42fb77bd9cb3f13ca1a013540d93594f7c": "standard/registry/ladder.baryon.json",
+  "4f35bd59bce241690d7cf8095edfb230c36b91f26e669d1e7058caf862def6cf": "engine/ci-gates.sh",
   "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f": "engine/crates/holon-baryo/src/two_sector.rs",
   "52141c78d115ad7a708c7768d2c0797bda42365b850572f2ae8aacd92104dcdd": "standard/registry/ladder.cosmic_web.json",
   "5391ab703a4ab021145c272dcaaea9aac2f382ecd478fb714fe2954d6af3a1e5": "standard/registry/ladder.drop.json",
@@ -64,11 +65,11 @@
   "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404": "conformance/baryo/overshoot1/FRAME_COEFF.md",
   "c038c6f624aa53f69b01ce578deb77aafdb8e023ed80a5d4bd038eac9d7d3373": "standard/registry/qvm.tableau.json",
   "c2d0027e09e3cdded423276c248d611fc6e5b4067aeba3051d57dd14c50c9190": "standard/registry/ladder.the_first_frame.json",
-  "c44d83d26839b5ed491a0eed2f00ab294e24a89dc24e764da4a705c7326e93d0": "engine/ci-gates.sh",
   "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6": "conformance/omega/FRAME_JOIN1_STAKE.md",
   "c5fee50ca56ea138e22d07e18331ae54a3ed7df83f3605342bc39d220e4b4c1b": "standard/registry/ladder.neighbourhood.json",
   "c84372ac7826a490a6434dcd51037683216e3a826188923320197be9960ff2cd": "standard/registry/sectors.slow_shell_coordinate.json",
   "cc328e7180f211f8a1106cfc84d6405098e8493a9f162490cf57440ac2c989de": "standard/registry/ladder.why_light_keeps_one_speed.json",
+  "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e": "standard/registry/tiers.fluid_element.json",
   "cfa7ebf067d90de4629215a455b1fa3fef26d387d27a0f1bddb7d3ef3f62ec7d": "standard/registry/ladder.counted_gap.json",
   "d26195bdf86761987b93f7603a20b2151f033ce984c86841d27b31f9a9efb14f": "standard/registry/ladder.solar_system.json",
   "d33011602512f1de3d698e0dc8b3e0a3ff0da152c1bfe507355897d9f907ce54": "standard/registry/qvm.dispatch.json",
@@ -85,8 +86,7 @@
   "f6f0565a18fbcbd4ae988e937e5eac6eca8862fec2c85ef1f3afb41333f0ce1f": "standard/registry/cosmos.frame_walk.json",
   "f8b0c99ba0352b41e1d63d64e7f804e43b348084425c34052dd5d996b3f86b50": "standard/registry/sandbox.sandbox.json",
   "fb4a8500efe3e2526640afebcdcac97bd183e21ec8b18d739e6b58f8bc79f307": "standard/registry/tiers.molecule.json",
-  "fbb8caadbb49911eecb9b91cea38c6c9c94d25a4e1583359a0d445c71daf809f": "standard/registry/sandbox.gauge.json",
-  "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0": "standard/registry/tiers.fluid_element.json"
+  "fbb8caadbb49911eecb9b91cea38c6c9c94d25a4e1583359a0d445c71daf809f": "standard/registry/sandbox.gauge.json"
  },
  "claims": [
   {
@@ -106,11 +106,11 @@
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "3ec1563364f954b425ba969c46352803e5abb424736c1459010b160997d16305",
+    "4f35bd59bce241690d7cf8095edfb230c36b91f26e669d1e7058caf862def6cf",
     "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86",
     "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013",
     "9b747d03f1e23e8906f3a1e1e7458f7aa427e00deb67f3a3756bc65c2062056c",
     "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404",
-    "c44d83d26839b5ed491a0eed2f00ab294e24a89dc24e764da4a705c7326e93d0",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
    "body": {
@@ -144,10 +144,10 @@
     "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4",
+    "4f35bd59bce241690d7cf8095edfb230c36b91f26e669d1e7058caf862def6cf",
     "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
     "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d",
     "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51",
-    "c44d83d26839b5ed491a0eed2f00ab294e24a89dc24e764da4a705c7326e93d0",
     "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
@@ -182,10 +182,10 @@
     "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8",
+    "4f35bd59bce241690d7cf8095edfb230c36b91f26e669d1e7058caf862def6cf",
     "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
     "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073",
     "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4",
-    "c44d83d26839b5ed491a0eed2f00ab294e24a89dc24e764da4a705c7326e93d0",
     "ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
@@ -330,9 +330,9 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "closure",
    "score": 1000000,
-   "declaration": "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
+   "declaration": "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
    "evidence_refs": [
-    "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
+    "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
@@ -363,13 +363,13 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "price",
    "score": 1000000,
-   "declaration": "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
+   "declaration": "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
    "evidence_refs": [
-    "fcad59f2e67eb8deb06377d56285ae7b6bdb1c6f3880ff1f46e414d5882414b0",
-    "0c8b65e9b600748b6363bf7296723236fa6817daccc7c9eee73ed828cec2db18",
+    "cd699def308f2fd39fcc182ca834bf2530d601d0eff9afd8e09c66cf6b58439e",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1beacfab3d76cf70518e8ab1fe1a8a439e27db351b54d6157bf3ddd29682f9b6",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
+    "377aa95ced49ec380b539ec3b1a6432d73cbf80442bd193166b57a46d4ff391d",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
    "body": {

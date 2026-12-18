@@ -37,6 +37,12 @@ pub mod loop1;
 pub mod hand1;
 pub mod nucleus3;
 pub mod read1r;
+// S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkx;
+// S1X amendment 2 (lane R): the block lane referee.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkr;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

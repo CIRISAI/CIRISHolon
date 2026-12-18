@@ -15,12 +15,15 @@ Section 5's line for this pair: no form of 100b's three gives one speed at full 
 stays HAND-6's `λ* = 0.946455` on F0, owed. Light's price falls below the electron's under both compounded forms, by
 `2986` and `5754` times the bar; under the first-order form it lies above, by `639` times the bar.
 
-The stake is `HAND8_STAKE.md` (frozen at 1f8173c6 on `unify/lambda-star`), with `HAND8_AMEND1.md` (the forms at the
+The stake is `HAND8_STAKE.md` (frozen at 1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff on `unify/lambda-star`), with `HAND8_AMEND1.md` (the forms at the
 frame's cadence) and `HAND8_AMEND2.md` (the surveys of F3 and F5 and the bars they give), each committed alone before the
 reads they govern; the instruments follow `engine/kernel/SPEC_HAND8_MASS.md` with amendments 1 and 2. The electron's
 read is taken as its axis mean by HAND-5 amendment 3, and light's as its axis mean by HAND-6 amendment 4. Records are in
 `hand8_runs/` here (light, `hand1/hand6-run`), on `hand1/h5-electron` (the electron) and on `unify/hand8-referee` (the
-referee's surveys, G-M1 and G-Z1).
+referee's surveys, G-M1 and G-Z1). The electron's raw runs (levels 3 and 4 at F3 and F5, and the campaign logs; 498
+files) are the asset `hand8-electron-runs.tar` of the draft GitHub release `oldbox-backup-2026-12-18`, sha256
+`c7a53ad830adec237696129e5524ddc29fc22d1101de309f6aec756f0d8ea09d`; `hand8_runs/hand8-electron-runs.MANIFEST.sha256`
+holds the sha256 of every file in it.
 
 ## The reads
 

@@ -16,8 +16,11 @@ pub mod bk_trig;
 pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
+// CELL uses L1 (loop1) and CELL's read-on fragment uses CELL, so both are under L1's cfg.
 /// The CELL tier's referee (`kernel/SPEC_CELL.md`): the entropy of a cut of a walk's filled band.
+#[cfg(not(target_arch = "wasm32"))]
 pub mod cell;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod cell_on;
 // L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine; the HAND-5 electron fork uses it too
 // (kernel/SPEC_HAND5_ELECTRON.md).
@@ -40,10 +43,15 @@ pub mod links2;
 // L1 (kernel/SPEC_L1.md) uses atom4's exponential, so it is under the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod loop1;
+// PS (kernel/SPEC_PARTNER_SPEED.md) uses L1 (loop1), L2's trig (beat2), the HAND-5 electron fork (h5e) and HAND-5's
+// 4 by 4 algebra (hand5), so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
 pub mod ps;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
+// HAND-5 (kernel/SPEC_HAND5.md) with HAND-8's form word uses HAND-1's routines and L1's sincos, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
 pub mod hand5;
 pub mod kept9;
 // HAND-5 electron (kernel/SPEC_HAND5_ELECTRON.md) uses L2's point set and trig, L1's sincos and HAND-5's 4 by 4 algebra.
@@ -81,7 +89,10 @@ pub mod words;
 pub mod words_pins;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod words_pins_a1;
+// WC amendments 2 and 3 (kernel/SPEC_WC_AMEND2.md, SPEC_WC_AMEND3.md) read WC's words and pins, so they are under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
 pub mod words_pins_a2;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod words_pins_a3;
 
 use holon_closure::walk::Walk;

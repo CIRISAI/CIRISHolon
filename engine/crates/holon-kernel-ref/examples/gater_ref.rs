@@ -107,6 +107,11 @@ fn run_frozen(calls: &[Call], accepted: &[bool]) -> Vec<Option<Res>> {
             Call::Exp(x) => Res::F(x.exp().to_bits()),
             Call::Sin(x) => Res::F(x.sin().to_bits()),
             Call::Cos(x) => Res::F(x.cos().to_bits()),
+            Call::Kread(..) => unreachable!("gater_ref: Call::Kread is not a gater case"),
+            Call::PinScr => unreachable!("gater_ref: Call::PinScr is not a gater case"),
+            Call::PinRhoFull => unreachable!("gater_ref: Call::PinRhoFull is not a gater case"),
+            Call::Axis(..) => unreachable!("gater_ref: Call::Axis is not a gater case"),
+            Call::PinAx => unreachable!("gater_ref: Call::PinAx is not a gater case"),
         };
         res.push(Some(r));
     }

@@ -1,0 +1,44 @@
+grace-sched: 213739-2033a0 queued: holon:ONE-READ records sector, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 213739-2033a0 running (cap 4.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-oneread/release/examples/one_read1_baryo records
+=== G2, FRAME-SIXTEEN-1's eight read moments (P = 0.5, KAPPA = 0.0358, K = 2.8642, rungs 32, 64, 128): excess over the unit
+  b = 0, j = 2 (offset 0.3333): banked 0.33330; carrier 0.333297510; operator 0.333297511; |op - carrier| 5.49e-10 (derived bound 2.70e-3); plant - carrier 1.71e-10; |op/offset - 1| 0.011 % (bar 0.2 %)
+  b = 0, j = 1 (offset 0.6667): banked 0.66664; carrier 0.666636446; operator 0.666636449; |op - carrier| 3.44e-9 (derived bound 3.37e-3); plant - carrier 3.19e-9; |op/offset - 1| 0.005 % (bar 0.2 %)
+  b = 0, j = 0 (offset 1.0000): banked 1.00000; carrier 1.000000000; operator 1.000000000; |op - carrier| 0.00e0 (derived bound 4.04e-3); plant - carrier 0.00e0; |op/offset - 1| 0.000 % (bar 0.2 %)
+  b = 1, j = 3 (offset 1.0000): banked 1.00000; carrier 1.000000000; operator 1.000000000; |op - carrier| 0.00e0 (derived bound 4.04e-3); plant - carrier 0.00e0; |op/offset - 1| 0.000 % (bar 0.2 %)
+  b = 1, j = 2 (offset 1.3333): banked 1.33330; carrier 1.333298481; operator 1.333298487; |op - carrier| 5.35e-9 (derived bound 4.72e-3); plant - carrier 1.32e-10; |op/offset - 1| 0.003 % (bar 0.2 %)
+  b = 1, j = 1 (offset 1.6667): banked 1.66650; carrier 1.666497569; operator 1.666497582; |op - carrier| 1.28e-8 (derived bound 5.39e-3); plant - carrier 1.86e-9; |op/offset - 1| 0.010 % (bar 0.2 %)
+  b = 1, j = 0 (offset 2.0000): banked 1.99960; carrier 1.999604746; operator 1.999604754; |op - carrier| 8.35e-9 (derived bound 6.07e-3); plant - carrier 7.16e-10; |op/offset - 1| 0.020 % (bar 0.2 %)
+=== G2, FRAME-WORDS-1 (P = 0.5, KAPPA = 0.0358, rungs 32, 64, 128 at edges_tau(n)): A_phys(10|01) banked +1.152116e-3; the printed ratios
+  carrier: A_phys(10|01) +1.152115974e-3 (|over banked - 1| 2.22e-8, bar 1e-4; derived bound on A 2.33e-6); A over 10|01: 10|01 +1.000000 (+1.000000) 01|10 -1.000000 (-1.000000) 10|11 +0.500000 (+0.500000) 11|01 +0.500000 (+0.500000) 11|10 -0.500000 (-0.500000) 01|11 -0.500000 (-0.500000)
+    B over X' (X' -1.152116e-3, bound 2.33e-6): 0100 1.00000 (1.00000) 0010 1.99960 (1.99960) 0001 2.99806 (2.99806) 1100 0.50000 (0.50000) 1001 1.49902 (1.49902) 0110 1.49980 (1.49980) 1111 1.49941 (1.49941)
+  operator: A_phys(10|01) +1.152115975e-3 (|over banked - 1| 2.16e-8, bar 1e-4; derived bound on A 2.33e-6); A over 10|01: 10|01 +1.000000 (+1.000000) 01|10 -1.000000 (-1.000000) 10|11 +0.500000 (+0.500000) 11|01 +0.500000 (+0.500000) 11|10 -0.500000 (-0.500000) 01|11 -0.500000 (-0.500000)
+    B over X' (X' -1.152116e-3, bound 2.33e-6): 0100 1.00000 (1.00000) 0010 1.99960 (1.99960) 0001 2.99806 (2.99806) 1100 0.50000 (0.50000) 1001 1.49902 (1.49902) 0110 1.49980 (1.49980) 1111 1.49941 (1.49941)
+  plant: A_phys(10|01) +1.152115978e-3 (|over banked - 1| 1.89e-8, bar 1e-4; derived bound on A 2.33e-6); A over 10|01: 10|01 +1.000000 (+1.000000) 01|10 -1.000000 (-1.000000) 10|11 +0.500000 (+0.500000) 11|01 +0.500000 (+0.500000) 11|10 -0.500000 (-0.500000) 01|11 -0.500000 (-0.500000)
+    B over X' (X' -1.152116e-3, bound 2.33e-6): 0100 1.00000 (1.00000) 0010 1.99960 (1.99960) 0001 2.99806 (2.99806) 1100 0.50000 (0.50000) 1001 1.49902 (1.49902) 0110 1.49980 (1.49980) 1111 1.49941 (1.49941)
+=== G3, the two-sector walk's three banked points at every frame rate (dilated_read.txt: toy net per decay, ER against RE)
+  K 10 p 0.5 kappa 1 n 16: banked -2.7511823428e-4; instrument = carrier -2.7511823428e-4; operator -2.7511823428e-4 (|op - carrier| 0.00e0, derived bound 7.55e-12); plant - carrier 9.44e-13; dilated -2.7511823428e-4
+  K 10 p 0.5 kappa 1 n 32: banked -1.3327358473e-4; instrument = carrier -1.3327358473e-4; operator -1.3327358473e-4 (|op - carrier| 1.33e-15, derived bound 1.51e-11); plant - carrier 4.80e-13; dilated -1.3327358473e-4
+  K 10 p 0.5 kappa 1 n 64: banked -6.6097238800e-5; instrument = carrier -6.6097238800e-5; operator -6.6097238801e-5 (|op - carrier| 4.44e-16, derived bound 3.01e-11); plant - carrier 2.41e-13; dilated -6.6097238801e-5
+  K 10 p 0.5 kappa 1 n 128: banked -3.2981054302e-5; instrument = carrier -3.2981054302e-5; operator -3.2981054304e-5 (|op - carrier| 1.78e-15, derived bound 6.01e-11); plant - carrier 1.16e-13; dilated -3.2981054304e-5
+  K 10 p 0.5 kappa 1 n 256: banked -1.6482077429e-5; instrument = carrier -1.6482077429e-5; operator -1.6482077429e-5 (|op - carrier| 2.22e-16, derived bound 1.20e-10); plant - carrier 6.46e-14; dilated -1.6482077429e-5
+  K 10 p 0.5 kappa 1 n 512: banked -8.2399820698e-6; instrument = carrier -8.2399820698e-6; operator -8.2399820732e-6 (|op - carrier| 3.33e-15, derived bound 2.40e-10); plant - carrier 2.64e-14; dilated -8.2399820660e-6
+  K 30 p 0.3 kappa 3 n 16: banked +1.0693355483e-4; instrument = carrier +1.0693355483e-4; operator +1.0693355483e-4 (|op - carrier| 8.88e-16, derived bound 6.73e-12); plant - carrier 1.01e-13; dilated +1.0693355483e-4
+  K 30 p 0.3 kappa 3 n 32: banked +5.6606161044e-5; instrument = carrier +5.6606161044e-5; operator +5.6606161045e-5 (|op - carrier| 1.55e-15, derived bound 1.35e-11); plant - carrier 4.91e-14; dilated +5.6606161045e-5
+  K 30 p 0.3 kappa 3 n 64: banked +2.8698945013e-5; instrument = carrier +2.8698945013e-5; operator +2.8698945011e-5 (|op - carrier| 1.33e-15, derived bound 2.68e-11); plant - carrier 2.53e-14; dilated +2.8698945012e-5
+  K 30 p 0.3 kappa 3 n 128: banked +1.4399044041e-5; instrument = carrier +1.4399044041e-5; operator +1.4399044042e-5 (|op - carrier| 8.88e-16, derived bound 5.36e-11); plant - carrier 1.33e-14; dilated +1.4399044039e-5
+  K 30 p 0.3 kappa 3 n 256: banked +7.2057030401e-6; instrument = carrier +7.2057030401e-6; operator +7.2057030390e-6 (|op - carrier| 1.11e-15, derived bound 1.07e-10); plant - carrier 2.22e-16; dilated +7.2057030412e-6
+  K 30 p 0.3 kappa 3 n 512: banked +3.6036054811e-6; instrument = carrier +3.6036054811e-6; operator +3.6036054822e-6 (|op - carrier| 1.11e-15, derived bound 2.14e-10); plant - carrier 1.11e-15; dilated +3.6036054869e-6
+  K 100 p 0.15 kappa 0.5 n 16: banked -7.9279687240e-5; instrument = carrier -7.9279687240e-5; operator -7.9279687240e-5 (|op - carrier| 0.00e0, derived bound 6.36e-12); plant - carrier 7.50e-14; dilated -7.9279687240e-5
+  K 100 p 0.15 kappa 0.5 n 32: banked -3.9131228359e-5; instrument = carrier -3.9131228359e-5; operator -3.9131228358e-5 (|op - carrier| 8.88e-16, derived bound 1.27e-11); plant - carrier 3.86e-14; dilated -3.9131228358e-5
+  K 100 p 0.15 kappa 0.5 n 64: banked -1.9496951560e-5; instrument = carrier -1.9496951560e-5; operator -1.9496951559e-5 (|op - carrier| 8.88e-16, derived bound 2.54e-11); plant - carrier 2.04e-14; dilated -1.9496951560e-5
+  K 100 p 0.15 kappa 0.5 n 128: banked -9.7396220392e-6; instrument = carrier -9.7396220392e-6; operator -9.7396220405e-6 (|op - carrier| 1.33e-15, derived bound 5.07e-11); plant - carrier 9.77e-15; dilated -9.7396220392e-6
+  K 100 p 0.15 kappa 0.5 n 256: banked -4.8686244744e-6; instrument = carrier -4.8686244744e-6; operator -4.8686244769e-6 (|op - carrier| 2.44e-15, derived bound 1.01e-10); plant - carrier 2.00e-15; dilated -4.8686244729e-6
+  K 100 p 0.15 kappa 0.5 n 512: banked -2.4340902080e-6; instrument = carrier -2.4340902080e-6; operator -2.4340902056e-6 (|op - carrier| 2.44e-15, derived bound 2.02e-10); plant - carrier 2.00e-15; dilated -2.4340902096e-6
+  worst: instrument against banked 2.72e-11 relative (printed to 11 figures); operator against carrier 1.320e-4 of the derived bound (largest bound 8.32e-5 relative); plant against carrier at least 2.073e-6 of the bound; dilated against the instrument 1.60e-9 relative (stake G3 bar 1.6e-8); dilated against the banked dilated 3.55e-11
+  the plant at 1e-3: against carrier at least 1.215e1 of the derived bound over the 18 cases
+=== G3, FRAME-DERIVE-1's A4 and A5 (p = 0.5, kappa = 0.0358, edges_tau(64)): banked A4 0.0; A5 -4.390388e-9 against +3.602721e-5
+  carrier: forward +3.602721e-5 (bound 8.09e-9); A4 +0e0 (bound 8.13e-9); A5 -4.390388e-9 (bound 8.13e-9)
+  operator: forward +3.602721e-5 (bound 8.09e-9); A4 +0e0 (bound 8.13e-9); A5 -4.390391e-9 (bound 8.13e-9)
+  plant: forward +3.602721e-5 (bound 8.09e-9); A4 +0e0 (bound 8.13e-9); A5 -4.390403e-9 (bound 8.13e-9)
+  plant at 1e-3: forward +3.605955e-5 (bound 8.09e-9); A4 +0e0 (bound 8.13e-9); A5 -4.394774e-9 (bound 8.13e-9)
+grace-sched: 213739-2033a0 done: rc 0, 46 s, need 0.05 GB (memory.peak 0.06, estimate 3)

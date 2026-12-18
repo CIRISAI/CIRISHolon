@@ -39,6 +39,8 @@ holon-chem = { path = "../holon-chem" }
 holon-resource = { path = "../holon-resource" }
 holon-device = { path = "../holon-device" }
 q8-mps = { path = "../q8-mps" }
+# the WC lane (kernel/SPEC_WC.md section 7) reads the kernel's tables and runs the pin scripts of words_pins
+holon-kernel-ref = { path = "../holon-kernel-ref" }
 
 # dynamic-loading: libcuda.so is dlopen'd at RUN time, so a build needs no CUDA
 # stub libraries and no toolkit — only running does. cuda-13000 matches the
@@ -54,6 +56,10 @@ features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-13000"]
 
 [profile.release]
 debug = true
+
+[[bin]]
+name = "wcgpu"
+path = "src/bin/wcgpu.rs"
 
 [[bin]]
 name = "gpu-bench"

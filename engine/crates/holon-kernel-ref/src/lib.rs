@@ -23,6 +23,12 @@ pub mod copies;
 pub mod line;
 // LANDSCAPE (kernel/SPEC_LANDSCAPE.md): the carrier's gap over a face of the zone, as the read's strength rises.
 pub mod landscape;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod acuity;
+// D1 (kernel/SPEC_D1.md) drives the ladder's real scene 1 object (`holon-draw-ladder`), so it is not built for wasm32 (nothing there needs it).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod d1;
+pub mod draw;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;

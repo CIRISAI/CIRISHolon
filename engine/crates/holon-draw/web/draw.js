@@ -11,7 +11,8 @@
 //   f32 pos[3] @0   f32 size[3] @12   f32 aux[3] @24   f32 angle @36
 //   u8 rgba[4] @40 (straight alpha)   u32 tag @44 (not read here)
 //   u8 kind @48   u8 detail @49   u8 flags @50 (bit 0 pinned, bit 1 coarse)   u8 variant @51
-// Only bytes 0..43 reach a shader. Bytes 44..51 are uploaded and never pointed at.
+// Bytes 0..43 and 48..51 reach a shader (I_META at at + 48: kind, detail, flags, variant; the shader reads
+// i_meta.w for the variant). Only tag @44 is uploaded and never pointed at.
 //
 // KINDS (world z is up):
 //   1 quad, 9 patch   flat rectangle in the plane z = pos.z, size[0] by size[1], turned by angle about z

@@ -29,7 +29,7 @@ Companion document to the Rust referee `engine/crates/holon-closure/src/b2_bridg
   `g_S1R(T, t) = (1/2) arccos(e(T, t)) = arctan(sqrt(h(T, t) / 2))`.
   At `t = 0`: `g_S1R(T, 0) = arctan(sqrt(3 / (2 T)))`, measured directly from `kernel.wasm` via `r1_init(T, 15, 2)` (unread) vs `r1_init(T, 15, 0)` (read) by transverse projection least squares:
   `e_meas(T) = (sum_i f_read_perp(i) . f_unread_perp(i)) / (sum_i ||f_unread_perp(i)||^2)`, `g_S1R_meas(T) = (1/2) arccos(e_meas(T))`.
-- **Single-beat coupling gap (Kill K-COUP):** Over S1R's entire admitted domain (`T >= 16`, `t >= 0`), `h <= 3/16 = 0.1875 < 2`, so `g_S1R <= arctan(sqrt(3/32)) = 0.297129 rad < pi/4 = 0.785398 rad`. The single-beat gap is `Delta_g = pi/4 - arctan(sqrt(3/32)) = 0.488269 rad` (`h_needed / h_max = 32/3 = 10.667x`; `r1_init(2, 15, 0) == 0` refused).
+- **Single-beat coupling gap (Kill K-COUP):** Over S1R's entire admitted domain (`T >= 16`, `t >= 0`), `h <= 3/16 = 0.1875 < 2`, so `g_S1R <= arctan(sqrt(3/32)) = 0.297123 rad < pi/4 = 0.785398 rad`. The single-beat gap is `Delta_g = pi/4 - arctan(sqrt(3/32)) = 0.488276 rad` (`h_needed / h_max = 32/3 = 10.667x`; `r1_init(2, 15, 0) == 0` refused).
 
 ### 1.3 Two-thing and `NAND_d` encoding (`E_2`: B2 <-> QVM, S0–S4 audit)
 
@@ -60,4 +60,4 @@ Companion document to the Rust referee `engine/crates/holon-closure/src/b2_bridg
 **Smallest explicit extension set required on S0–S4 to realize full B2:**
 1. **`E-SHIFT`:** On-site momentum-shift / gauge-kick transition `M(Delta k): psi(x) -> exp(i Delta k . x) psi(x)` on S1's lattice (plus arbitrary spinor initialization and full-lattice sweep beyond `$w3_box` and `t3 <= 13`) to compose single-thing frames `U(k_2) U(k_1)` at distinct modes `k_1 != k_2`.
 2. **`E-BATH`:** Retaining the read's bath qubit `B` coherently coupled to S1's spinor on `(C^2) (x) (C^2)` under `U_read(n, g) = exp(-i g (n . s_A) (x) s_{1,B})` (with `R_y(-pi/3)` axis alignment from `n_S1R` to `e_3` and `y_B` conjugation to `K(g)`), or equivalently a 2-walker local contact `K_occ(2 g)` in position space.
-3. **`E-COUP`:** Extending S1R's read width from `h_max = 3/16` to `h = 2` (`e = 0`, single-beat `g = pi/4`, closing `Delta_g = 0.488269 rad`), OR replacing single-contact `pi/4` by `m(g_S1R) = round((pi/4) / g_S1R)` repeated coherent contacts under `E-BATH + E-SHIFT` (which already achieves universal BQP gates and `max_f ||W_S(f) - C(f)||_2 <= g_S1R / 2` for every admitted `T`).
+3. **`E-COUP`:** Extending S1R's read width from `h_max = 3/16` to `h = 2` (`e = 0`, single-beat `g = pi/4`, closing `Delta_g = 0.488276 rad`), OR replacing single-contact `pi/4` by `m(g_S1R) = round((pi/4) / g_S1R)` repeated coherent contacts under `E-BATH + E-SHIFT` (which already achieves universal BQP gates and `max_f ||W_S(f) - C(f)||_2 <= g_S1R / 2` for every admitted `T`).

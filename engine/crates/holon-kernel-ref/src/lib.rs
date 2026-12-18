@@ -35,6 +35,11 @@ pub mod loop1;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
+// HAND-5 (kernel/SPEC_HAND5.md) with HAND-8's form word uses HAND-1's routines and L1's sincos, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod hand5;
+// HAND-8 (kernel/SPEC_HAND8_MASS.md with amendments 1 and 2): the forms of the mass, bit for bit with the kernels.
+pub mod mass8;
 pub mod nucleus3;
 pub mod read1r;
 

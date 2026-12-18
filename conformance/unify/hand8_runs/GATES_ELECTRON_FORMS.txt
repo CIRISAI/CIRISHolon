@@ -1,0 +1,121 @@
+HAND-8: HAND-5's carrier gates G-W0, G-W3, G-W8, G-W9 (with P-W5, P-W2, P-W1, P-W8) on the forms F3 and F5 at lambda = 1
+(HAND8_STAKE section 3: HAND-5's gates on each read form). Bars are HAND5_STAKE section 3's, unchanged.
+
+Result, lambda = 1, HAND-5's point sets (points_gw3.txt, 20 (k, q); points_gw8.txt, 1,000 k; 200 of them for G-W9; the 36 nodes):
+  gate   bar                   F3                    F5                    plant  must exceed  F3          F5
+  G-W0   nodes 1e-12; origin   nodes 8.69e-16,       nodes 7.90e-16,       P-W5   1e-3         1.295e3     1.295e3
+         speed 1 within 1e-8;  gap 1.5177, speed     gap 0.6483, speed                         convicted   convicted
+         q* >= 0.280           1 to 1e-10, q* 0.9877 1 to 1e-10, q* 0.5904
+                               green                 green
+  G-W3   1e-12, beat_list      9.49e-16 green        2.05e-15 green        P-W2   1e-3         1.21e-2     4.38e-1
+         beat_rev_list         8.40e-16 green        2.31e-15 green               1e-3         6.08e-3     4.50e-1
+  G-W8   1e-12, 1,000 k        7.02e-16 green        8.90e-16 green        P-W1   1e-3         1.724       1.996
+  G-W9   1e-12, 200 k          1.24e-14 green        1.11e-14 green        P-W8   |mean| 1e-3  -3.276e-2   9.301e-1
+Every gate green and every plant convicted on both forms. The program's other lines (G-W1 light, P-W4, G-W6's identities,
+P-W10, the factored form against the chain) are green and convicted on both forms too.
+
+Which gates read the form. The gates G-W0, G-W3, G-W8, G-W9 are computed by holon-unify's example hand5_checks (record
+hand5_runs/CHECKS_MATRIX.txt), on hand5::Carrier, whose mass was lambda G / 3 with no form word: all four were blind to the
+form until commit 3315c7ad. (hand5e_checks, the electron's H5E gates, is a different program; it does not compute these four.)
+G-W1's light clause and G-W6's identities run there too; G-W1 is at lambda = 0, where every form's mass is zero.
+
+The form in the gates (commit 3315c7ad). hand5::Carrier takes the form through hand5::FormMass. The form's m, m1_a(l, p) and
+m2_a(l, p) are holon_kernel_ref::mass8::Mass8's (the functions G-M0 pins bit for bit to the kernel), with the instrument's hop
+list hand1::build_list(0) and loop1::sincos. G-W3 weights each hop's term of m1 by its Ward momentum
+(2 / (2 alpha_s)) sin(alpha_s q_a) (HAND5_STAKE G-W3), Mass8::m1_ward: F5 lam sum_s Delta_s(q) term_s, F3 the same times
+F3's divided difference f[Gamma_k, Gamma_{k+q}] of Mass8::m1. P-W5 adds lambda / 3 to the form's mass; P-W2 sets m1 and m2 to 0.
+
+Control at form 0: both binaries print, for G-W0, P-W5, G-W1, P-W4, G-W3, P-W2, G-W8, P-W1, G-W9, P-W8, G-W6's identity, P-W10
+and the factored form, the lines of hand5_runs/CHECKS_MATRIX.txt figure for figure at the record's four strengths (1, 0.25,
+1/16, 1/64). The one line not in that record is G-W6's identity on the integrand (SPEC_HAND5_AMEND1 section 4, added to the
+program after the record): 1.51e-14, P-W10 822.926 convicted.
+
+Labels: at lambda = 1 alone, the G-W6 lines' text "4 lambdas" is the program's fixed text; they ran on the one strength.
+
+Build (target directory /home/emoore/CIRISHolon/.claude/target-h8eg, source 3315c7ad):
+  ~/.local/bin/grace-sched run --owner holon --kind "HAND-8 electron gates build" --peak 6 --priority low --wait 86400 --timeout 3600 -- nice -n 19 env RUSTC_WRAPPER= CARGO_TARGET_DIR=/home/emoore/CIRISHolon/.claude/target-h8eg CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 cargo build --release -p holon-unify --example hand5_checks -p holon-kernel-ref --example hand5_checks_forms
+Binaries:
+42144ffb0c7f1953bf5be40520e7b8c022afe06d3d965b8d908e1c74b26188f5    hand5_checks
+16f031dd4f76cdc05b0a3c7a513e4963c022087e1ae1184d0e86655bdb445e2a    hand5_checks_forms
+
+=== F0 control: grace-sched run --owner holon --kind "HAND-8 electron gate ..." --peak 2 --priority low --wait 86400 --timeout 7200 -- nice -n 19 hand5_checks conformance/unify/hand5_runs --form 0
+form F0 (HAND-8's form word 0; 0 is HAND-5's mass lambda G / 3)
+bands: |W - sum lambda P| max 6.06e-15 over 1000 modes at lambda = 1; modes without two filled bands 0
+G-W0 lambda 1: nodes against s mix(m) 8.08e-16; smallest node gap 0.5664; origin speed 1.0000000000 .. 1.0000000000; q* 0.2832 at (1.571,1.571,-1.571), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.25: nodes against s mix(m) 8.92e-16; smallest node gap 0.5833; origin speed 1.0000000000 .. 1.0000000000; q* 0.6667 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.0625: nodes against s mix(m) 8.88e-16; smallest node gap 0.1458; origin speed 1.0000000000 .. 1.0000000000; q* 0.1667 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause NOT met; green
+G-W0 lambda 0.015625: nodes against s mix(m) 9.30e-16; smallest node gap 0.0365; origin speed 1.0000000000 .. 1.0000000000; q* 0.0417 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause NOT met; green
+P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by 1.295e3: convicted
+G-W1 light (lambda = 0, 20 points x 4 fields): thing block 8.43e-15, partner block 6.57e-15 against 1e-12: green
+P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): 9.84e-3: convicted
+G-W3 beat_list (lambda = 1, 20 points): 1.40e-15 against 1e-12: green; P-W2 (mass undressed): 2.94e-1: convicted
+G-W3 beat_rev_list (lambda = 1, 20 points): 1.60e-15 against 1e-12: green; P-W2 (mass undressed): 3.80e-1: convicted
+G-W8 lambda 1: 9.99e-16 against 1e-12: green; P-W1 (partner copied): 1.999: convicted
+G-W8 lambda 0.25: 1.00e-15 against 1e-12: green; P-W1 (partner copied): 1.999: convicted
+G-W8 lambda 0.0625: 7.71e-16 against 1e-12: green; P-W1 (partner copied): 1.976: convicted
+G-W8 lambda 0.015625: 7.78e-16 against 1e-12: green; P-W1 (partner copied): 1.998: convicted
+G-W9 lambda 1 (pointwise, 200 modes): max |shift| 1.26e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.430e1, mean -9.523e-1: convicted
+G-W9 lambda 0.25 (pointwise, 200 modes): max |shift| 1.74e-14 against 1e-12: green; P-W8 (adjoint's charge): max 4.846e1, mean 4.499e-1: convicted
+G-W9 lambda 0.0625 (pointwise, 200 modes): max |shift| 1.42e-14 against 1e-12: green; P-W8 (adjoint's charge): max 4.407e1, mean 2.208e-2: convicted
+G-W9 lambda 0.015625 (pointwise, 200 modes): max |shift| 1.43e-14 against 1e-12: green; P-W8 (adjoint's charge): max 1.077e1, mean 1.880e-3: convicted
+G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 0.00e0; P-W10 (beat_rev_list's matrix in both blocks): 1.999: convicted
+G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): 1.51e-14; P-W10: 822.926: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 2.00e-14
+ALL GREEN: every gate above green and every plant above convicted
+
+=== F0 control: grace-sched run --owner holon --kind "HAND-8 electron gate ..." --peak 2 --priority low --wait 86400 --timeout 7200 -- nice -n 19 hand5_checks_forms conformance/unify/hand5_runs --form 0
+form F0 (HAND-8's form word 0; 0 is HAND-5's mass lambda G / 3)
+bands: |W - sum lambda P| max 6.06e-15 over 1000 modes at lambda = 1; modes without two filled bands 0
+G-W0 lambda 1: nodes against s mix(m) 8.08e-16; smallest node gap 0.5664; origin speed 1.0000000000 .. 1.0000000000; q* 0.2832 at (1.571,1.571,-1.571), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.25: nodes against s mix(m) 8.92e-16; smallest node gap 0.5833; origin speed 1.0000000000 .. 1.0000000000; q* 0.6667 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause met; green
+G-W0 lambda 0.0625: nodes against s mix(m) 8.88e-16; smallest node gap 0.1458; origin speed 1.0000000000 .. 1.0000000000; q* 0.1667 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause NOT met; green
+G-W0 lambda 0.015625: nodes against s mix(m) 9.30e-16; smallest node gap 0.0365; origin speed 1.0000000000 .. 1.0000000000; q* 0.0417 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause NOT met; green
+P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by 1.295e3: convicted
+G-W1 light (lambda = 0, 20 points x 4 fields): thing block 8.43e-15, partner block 6.57e-15 against 1e-12: green
+P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): 9.84e-3: convicted
+G-W3 beat_list (lambda = 1, 20 points): 1.40e-15 against 1e-12: green; P-W2 (mass undressed): 2.94e-1: convicted
+G-W3 beat_rev_list (lambda = 1, 20 points): 1.60e-15 against 1e-12: green; P-W2 (mass undressed): 3.80e-1: convicted
+G-W8 lambda 1: 9.99e-16 against 1e-12: green; P-W1 (partner copied): 1.999: convicted
+G-W8 lambda 0.25: 1.00e-15 against 1e-12: green; P-W1 (partner copied): 1.999: convicted
+G-W8 lambda 0.0625: 7.71e-16 against 1e-12: green; P-W1 (partner copied): 1.976: convicted
+G-W8 lambda 0.015625: 7.78e-16 against 1e-12: green; P-W1 (partner copied): 1.998: convicted
+G-W9 lambda 1 (pointwise, 200 modes): max |shift| 1.26e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.430e1, mean -9.523e-1: convicted
+G-W9 lambda 0.25 (pointwise, 200 modes): max |shift| 1.74e-14 against 1e-12: green; P-W8 (adjoint's charge): max 4.846e1, mean 4.499e-1: convicted
+G-W9 lambda 0.0625 (pointwise, 200 modes): max |shift| 1.42e-14 against 1e-12: green; P-W8 (adjoint's charge): max 4.407e1, mean 2.208e-2: convicted
+G-W9 lambda 0.015625 (pointwise, 200 modes): max |shift| 1.43e-14 against 1e-12: green; P-W8 (adjoint's charge): max 1.077e1, mean 1.880e-3: convicted
+G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 0.00e0; P-W10 (beat_rev_list's matrix in both blocks): 1.999: convicted
+G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): 1.51e-14; P-W10: 822.926: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 2.00e-14
+ALL GREEN: every gate above green and every plant above convicted
+
+=== F3, lambda = 1: grace-sched run --owner holon --kind "HAND-8 electron gate ..." --peak 2 --priority low --wait 86400 --timeout 7200 -- nice -n 19 hand5_checks_forms conformance/unify/hand5_runs --form 3 1
+form F3 (HAND-8's form word 3; 0 is HAND-5's mass lambda G / 3)
+bands: |W - sum lambda P| max 7.81e-15 over 1000 modes at lambda = 1; modes without two filled bands 0
+G-W0 lambda 1: nodes against s mix(m) 8.69e-16; smallest node gap 1.5177; origin speed 1.0000000000 .. 1.0000000000; q* 0.9877 at (0.000,3.142,0.000), 8 q_max(0.035) = 0.280: q* clause met; green
+P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by 1.295e3: convicted
+G-W1 light (lambda = 0, 20 points x 4 fields): thing block 8.43e-15, partner block 6.57e-15 against 1e-12: green
+P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): 9.84e-3: convicted
+G-W3 beat_list (lambda = 1, 20 points): 9.49e-16 against 1e-12: green; P-W2 (mass undressed): 1.21e-2: convicted
+G-W3 beat_rev_list (lambda = 1, 20 points): 8.40e-16 against 1e-12: green; P-W2 (mass undressed): 6.08e-3: convicted
+G-W8 lambda 1: 7.02e-16 against 1e-12: green; P-W1 (partner copied): 1.724: convicted
+G-W9 lambda 1 (pointwise, 200 modes): max |shift| 1.24e-14 against 1e-12: green; P-W8 (adjoint's charge): max 1.848e1, mean -3.276e-2: convicted
+G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 0.00e0; P-W10 (beat_rev_list's matrix in both blocks): 1.574: convicted
+G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): 1.13e-14; P-W10: 8.361: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 1.86e-14
+ALL GREEN: every gate above green and every plant above convicted
+
+=== F5, lambda = 1: grace-sched run --owner holon --kind "HAND-8 electron gate ..." --peak 2 --priority low --wait 86400 --timeout 7200 -- nice -n 19 hand5_checks_forms conformance/unify/hand5_runs --form 5 1
+form F5 (HAND-8's form word 5; 0 is HAND-5's mass lambda G / 3)
+bands: |W - sum lambda P| max 5.99e-15 over 1000 modes at lambda = 1; modes without two filled bands 0
+G-W0 lambda 1: nodes against s mix(m) 7.90e-16; smallest node gap 0.6483; origin speed 1.0000000000 .. 1.0000000000; q* 0.5904 at (0.000,2.094,0.000), 8 q_max(0.035) = 0.280: q* clause met; green
+P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by 1.295e3: convicted
+G-W1 light (lambda = 0, 20 points x 4 fields): thing block 8.43e-15, partner block 6.57e-15 against 1e-12: green
+P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): 9.84e-3: convicted
+G-W3 beat_list (lambda = 1, 20 points): 2.05e-15 against 1e-12: green; P-W2 (mass undressed): 4.38e-1: convicted
+G-W3 beat_rev_list (lambda = 1, 20 points): 2.31e-15 against 1e-12: green; P-W2 (mass undressed): 4.50e-1: convicted
+G-W8 lambda 1: 8.90e-16 against 1e-12: green; P-W1 (partner copied): 1.996: convicted
+G-W9 lambda 1 (pointwise, 200 modes): max |shift| 1.11e-14 against 1e-12: green; P-W8 (adjoint's charge): max 2.225e1, mean 9.301e-1: convicted
+G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 0.00e0; P-W10 (beat_rev_list's matrix in both blocks): 1.998: convicted
+G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): 9.85e-15; P-W10: 23.154: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 1.83e-14
+ALL GREEN: every gate above green and every plant above convicted

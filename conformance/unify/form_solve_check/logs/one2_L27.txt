@@ -1,0 +1,12 @@
+cell L27 Oh1: move by level 0.00e+0 0.00e+0 0.00e+0 1.78e-10 3.29e-8 0.00e+0; not converged 0 of 648; largest residual 6.70e-14; most steps 1
+cell L27 Ohs: move by level 0.00e+0 6.46e-4 0.00e+0 2.02e-9 0.00e+0 3.20e-2; not converged 0 of 648; largest residual 1.55e-13; most steps 10
+cell L27 O11: move by level 0.00e+0 5.88e-8 1.29e-8 3.51e-8 3.94e-6 3.48e-9; not converged 0 of 648; largest residual 1.17e-13; most steps 2
+cell L27 O1s: move by level 0.00e+0 1.11e-7 2.92e-3 3.09e-3 4.70e-6 1.64e-6; not converged 0 of 648; largest residual 1.85e-13; most steps 5
+cell L27 O21: move by level 1.11e-7 2.15e-9 0.00e+0 5.73e-10 1.98e-7 3.17e-8; not converged 0 of 648; largest residual 1.89e-13; most steps 1
+cell L27 O2s: move by level 0.00e+0 0.00e+0 1.07e-7 2.34e-8 4.25e-8 2.23e-9; not converged 0 of 648; largest residual 1.84e-13; most steps 1
+cell L27 Fh1: move by level 1.32e-1 2.82e-5 8.10e-7 1.50e-6 3.27e-6 1.05e-1; not converged 2 of 648; largest residual 3.13e-5; most steps 40; not converged: 262:1:5.65e-6 497:6:3.13e-5
+cell L27 Fhs: move by level 4.84e-4 1.06e-6 1.60e-6 2.18e-7 4.22e-7 6.94e-2; not converged 1 of 648; largest residual 1.84e-6; most steps 40; not converged: 603:6:1.84e-6
+cell L27 F11: move by level 5.89e-3 1.90e-7 1.69e-8 1.99e-8 3.74e-8 7.47e-2; not converged 2 of 648; largest residual 9.68e-5; most steps 40; not converged: 263:1:9.68e-5 488:6:8.64e-9
+cell L27 F1s: move by level 1.16e+0 8.71e-5 3.77e-6 1.31e-6 4.31e-6 7.03e-4; not converged 2 of 648; largest residual 1.85e-5; most steps 40; not converged: 10:1:1.85e-5 270:1:1.65e-5
+cell L27 F21: move by level 4.91e-3 1.96e-6 2.35e-7 3.26e-7 7.67e-6 2.70e-4; not converged 0 of 648; largest residual 1.97e-13; most steps 10
+cell L27 F2s: move by level 7.54e-3 1.27e-6 2.06e-8 6.28e-8 5.80e-7 1.23e-1; not converged 1 of 648; largest residual 7.64e-5; most steps 40; not converged: 488:6:7.64e-5

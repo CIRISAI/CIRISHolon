@@ -1,0 +1,22 @@
+br3ref mirror: tag XO1, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag XO1, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 022938-34438e queued: holon:c131 turn-one2 referee kernel mode L27 G-BITS O, peak 0.5 GB (learned (5 runs, below the declared 1.5)), cap 3 GB, low, small (half the floor)
+grace-sched: 022938-34438e running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-ttwo/L27/S/BO.req /home/emoore/CIRISHolon/.claude/data-
+br1ref answer kernel: 96 requests
+grace-sched: 022938-34438e done: rc 0, 13 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)
+grace-sched: 022951-b1ed8c queued: holon:c131 turn-one2 referee kernel mode L27 P-BITS O, peak 0.5 GB (learned (5 runs, below the declared 1.5)), cap 3 GB, low, small (half the floor)
+grace-sched: 022951-b1ed8c running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-ttwo/L27/S/PO.req /home/emoore/CIRISHolon/.claude/data-
+br1ref answer kernel: 96 requests
+grace-sched: 022951-b1ed8c done: rc 0, 14 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)
+br3ref mirror: tag XF1, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag XF1, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+grace-sched: 023006-fd8d42 queued: holon:c131 turn-one2 referee kernel mode L27 G-BITS F, peak 0.5 GB (learned (5 runs, below the declared 1.5)), cap 3 GB, low, small (half the floor)
+grace-sched: 023006-fd8d42 running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-ttwo/L27/S/BF.req /home/emoore/CIRISHolon/.claude/data-
+br1ref answer kernel: 96 requests
+grace-sched: 023006-fd8d42 done: rc 0, 14 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)
+grace-sched: 023021-ce2fff queued: holon:c131 turn-one2 referee kernel mode L27 P-BITS F, peak 0.5 GB (learned (5 runs, below the declared 1.5)), cap 3 GB, low, small (half the floor)
+grace-sched: 023021-ce2fff running (cap 3.0 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/wt-tsrun/engine/target-one/release/examples/br1ref answer kernel /home/emoore/CIRISHolon/.claude/data-ttwo/L27/S/PF.req /home/emoore/CIRISHolon/.claude/data-
+br1ref answer kernel: 96 requests
+grace-sched: 023021-ce2fff done: rc 0, 15 s, need 0.01 GB (memory.peak 0.01, estimate 0.5)
+G-BITS box 27: 192 of 192 referee series equal lane R's bit for bit (T-ONE and T-FRAME eigen-starts); P-BITS (the turn moved by 1e-9): 192 of 192 differ
+G-BITS box 27 GREEN; P-BITS CONVICTED

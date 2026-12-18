@@ -1,0 +1,13 @@
+G-VEC box 15 O11: 45 of 72 modes every level within 2 b_P = 1.123e-13 (largest residual 1.018e-10); the smallest relative gap between neighbouring levels 6.734e-5, median 4.953e-1; P-VEC passes at 0
+G-VEC box 15 O1s: 45 of 72 modes every level within 2 b_P = 1.123e-13 (largest residual 7.116e-11); the smallest relative gap between neighbouring levels 6.249e-5, median 4.951e-1; P-VEC passes at 0
+G-VEC box 15 F11: 7 of 72 modes every level within 2 b_P = 1.123e-13 (largest residual 2.351e-8); the smallest relative gap between neighbouring levels 8.954e-11, median 1.749e-6; P-VEC passes at 0
+G-VEC box 15 F1s: 8 of 72 modes every level within 2 b_P = 1.123e-13 (largest residual 4.719e-5); the smallest relative gap between neighbouring levels 8.050e-10, median 1.816e-6; P-VEC passes at 0
+G-VEC box 21 O11: 72 of 108 modes every level within 2 b_P = 1.550e-13 (largest residual 5.572e-11); the smallest relative gap between neighbouring levels 2.588e-5, median 4.701e-1; P-VEC passes at 0
+G-VEC box 21 O1s: 72 of 108 modes every level within 2 b_P = 1.550e-13 (largest residual 2.454e-10); the smallest relative gap between neighbouring levels 2.446e-5, median 4.691e-1; P-VEC passes at 0
+G-VEC box 21 F11: 39 of 108 modes every level within 2 b_P = 1.550e-13 (largest residual 2.853e-8); the smallest relative gap between neighbouring levels 6.244e-10, median 6.276e-7; P-VEC passes at 0
+G-VEC box 21 F1s: 38 of 108 modes every level within 2 b_P = 1.550e-13 (largest residual 3.345e-7); the smallest relative gap between neighbouring levels 1.015e-10, median 6.391e-7; P-VEC passes at 0
+G-VEC box 27 O11: 36 of 108 modes every level within 2 b_P = 1.976e-13 (largest residual 3.971e-9); the smallest relative gap between neighbouring levels 6.155e-6, median 4.877e-1; P-VEC passes at 0
+G-VEC box 27 O1s: 36 of 108 modes every level within 2 b_P = 1.976e-13 (largest residual 1.163e-7); the smallest relative gap between neighbouring levels 2.506e-6, median 4.867e-1; P-VEC passes at 0
+G-VEC box 27 F11: 7 of 108 modes every level within 2 b_P = 1.976e-13 (largest residual 1.995e-4); the smallest relative gap between neighbouring levels 8.227e-10, median 2.161e-6; P-VEC passes at 0
+G-VEC box 27 F1s: 6 of 108 modes every level within 2 b_P = 1.976e-13 (largest residual 1.864e-5); the smallest relative gap between neighbouring levels 6.692e-10, median 2.133e-6; P-VEC passes at 0
+G-VEC RED; P-VEC (box 21, O11) CONVICTED

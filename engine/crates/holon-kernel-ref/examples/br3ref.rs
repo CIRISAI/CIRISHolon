@@ -98,6 +98,8 @@ struct Six {
     // TURN-SPREAD-1's G-PLACE: each copy's eigenvalue on band + and the unit axis of its beat
     lam: [C; NC],
     vd: [[f64; 3]; NC],
+    // TURN-ONE-2's G-RAY: each copy's beat axis norm before normalising
+    vn: [f64; NC],
 }
 
 fn six(blk: &Block) -> Option<Six> {
@@ -106,6 +108,7 @@ fn six(blk: &Block) -> Option<Six> {
     let mut qi = [0usize; NC];
     let mut lam = [C::ZERO; NC];
     let mut vd = [[0.0f64; 3]; NC];
+    let mut vns = [0.0f64; NC];
     for j in 0..NC {
         qi[j] = (j * step) % blk.qs.len();
         let q = blk.qs[qi[j]];
@@ -116,6 +119,7 @@ fn six(blk: &Block) -> Option<Six> {
             return None;
         }
         vd[j] = [v[0] / vn, v[1] / vn, v[2] / vn];
+        vns[j] = vn;
         u[j] = mr::up_along([v[0] / vn, v[1] / vn, v[2] / vn]);
         // the period's eigenvalue on band +: <u| B_q |u>
         let b = blk.bq[qi[j]];
@@ -129,7 +133,7 @@ fn six(blk: &Block) -> Option<Six> {
         de[j] = -w.im.atan2(w.re);
     }
     let d = de[NC - 1] / (NC - 1) as f64;
-    Some(Six { u, qi, de, d, lam, vd })
+    Some(Six { u, qi, de, d, lam, vd, vn: vns })
 }
 
 /// The walk's own light vectors: the eigenvectors of `P diag(de) P` off `b`, the largest eigenvalue first (real, by Jacobi).
@@ -456,6 +460,36 @@ fn main() {
             // TURN-ONE-1 (`conformance/unify/TURN_ONE1_STAKE.md`): subv=<15 bits> one turn per sub-step position (operator order),
             // each sub-step at its size times 1 + e_i; it takes precedence over epsv
             let subv: Option<Vec<f64>> = opt("subv=").map(|v| v.split(',').map(fb).collect());
+            // TURN-ONE-2 (`conformance/unify/TURN_ONE2_STAKE.md`): xvec=<file> the form's lev rows written with vec=1; for each
+            // mode the six starts are the six levels' right vectors x_k (rate order), carried onto br3ref's band + spinor of each
+            // copy by the overlap <u_br,J | u_J> with the form's spinor u_J; one request a level (start s_k, series <s_k|rho|s_k>).
+            // <out>.ray gets one line a mode: `<tag> <key> min_J |v_J| max_J (1 - |<u_br,J|u_J>|) max_k,J |y_kJ - x_kJ|`, y the start
+            // projected back on the form's spinors (G-RAY, G-EMBED). Plants: xconj=1 embeds conj(x_k) (P-EMBED); xshift=1 takes the
+            // form's spinor of copy J + 1 for copy J (P-RAY).
+            let xvec: Option<std::collections::HashMap<usize, ([[Z; NC]; NC], [[C; 2]; NC])>> = opt("xvec=").map(|p| {
+                let mut m = std::collections::HashMap::new();
+                for line in std::fs::read_to_string(p).unwrap().lines().filter(|x| !x.trim().is_empty()) {
+                    let w: Vec<&str> = line.split_whitespace().collect();
+                    let key: usize = w[0].parse().unwrap();
+                    let b = 1 + 6 + 1 + 42;
+                    let mut xs = [[Z(0.0, 0.0); NC]; NC];
+                    for k in 0..NC {
+                        for j in 0..NC {
+                            xs[k][j] = Z(fb(w[b + 22 * k + 2 * j]), fb(w[b + 22 * k + 2 * j + 1]));
+                        }
+                    }
+                    let ub = b + 22 * NC;
+                    let mut uf = [[C::ZERO; 2]; NC];
+                    for j in 0..NC {
+                        uf[j] = [C::new(fb(w[ub + 4 * j]), fb(w[ub + 4 * j + 1])), C::new(fb(w[ub + 4 * j + 2]), fb(w[ub + 4 * j + 3]))];
+                    }
+                    m.insert(key, (xs, uf));
+                }
+                m
+            });
+            let xconj = opt("xconj=").is_some();
+            let xshift = opt("xshift=").is_some();
+            let mut gray = if xvec.is_some() { Some(std::fs::File::create(format!("{}.ray", a[8])).unwrap()) } else { None };
             let subs: Vec<(usize, f64)> = match (&subv, epsv) {
                 (Some(ev), _) => Carrier::Vc { start: 0 }.subs().into_iter().enumerate().map(|(i, (ax, s))| (ax, s * (1.0 + ev[i]))).collect(),
                 (None, Some(e)) => Carrier::Vc { start: 0 }.subs().into_iter().map(|(ax, s)| (ax, s * (1.0 + e[ax]))).collect(),
@@ -516,7 +550,31 @@ fn main() {
                         writeln!(gf, "{} {} {} {}", tag, key, es.join(" "), vs.join(" ")).unwrap();
                     }
                     let mut cs: Vec<[Z; NC]> = Vec::new();
-                    if sect {
+                    if let Some(xm) = &xvec {
+                        let (xs, uf0) = xm.get(&key).expect("xvec: a mode with no form row");
+                        let uf: [[C; 2]; NC] = std::array::from_fn(|j| if xshift { uf0[(j + 1) % NC] } else { uf0[j] });
+                        let ov: [C; NC] = std::array::from_fn(|j| t.u[j][0].conj() * uf[j][0] + t.u[j][1].conj() * uf[j][1]);
+                        let ray = (0..NC).map(|j| 1.0 - (ov[j].re * ov[j].re + ov[j].im * ov[j].im).sqrt()).fold(0.0f64, |m, x| m.max(x.abs()));
+                        let mut emb = 0.0f64;
+                        for xk in xs.iter() {
+                            let mut c = [Z(0.0, 0.0); NC];
+                            for j in 0..NC {
+                                let x = if xconj { Z(xk[j].0, -xk[j].1) } else { xk[j] };
+                                let p = C::new(x.0, x.1) * ov[j];
+                                c[j] = Z(p.re, p.im);
+                            }
+                            let psi = embed(&blk, &t, &c);
+                            for j in 0..NC {
+                                let y = uf[j][0].conj() * psi[2 * t.qi[j]] + uf[j][1].conj() * psi[2 * t.qi[j] + 1];
+                                emb = emb.max((y.re - xk[j].0).abs()).max((y.im - xk[j].1).abs());
+                            }
+                            cs.push(c);
+                        }
+                        let vmin = t.vn.iter().cloned().fold(f64::INFINITY, f64::min);
+                        if let Some(gr) = gray.as_mut() {
+                            writeln!(gr, "{} {} {} {} {}", tag, key, hx(vmin), hx(ray), hx(emb)).unwrap();
+                        }
+                    } else if sect {
                         for s in 0..NC {
                             cs.push(sector(s));
                         }

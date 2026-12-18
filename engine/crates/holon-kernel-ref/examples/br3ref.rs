@@ -95,6 +95,9 @@ struct Six {
     qi: [usize; NC],
     de: [f64; NC],
     d: f64,
+    // TURN-SPREAD-1's G-PLACE: each copy's eigenvalue on band + and the unit axis of its beat
+    lam: [C; NC],
+    vd: [[f64; 3]; NC],
 }
 
 fn six(blk: &Block) -> Option<Six> {
@@ -102,6 +105,7 @@ fn six(blk: &Block) -> Option<Six> {
     let mut u = [[C::ZERO; 2]; NC];
     let mut qi = [0usize; NC];
     let mut lam = [C::ZERO; NC];
+    let mut vd = [[0.0f64; 3]; NC];
     for j in 0..NC {
         qi[j] = (j * step) % blk.qs.len();
         let q = blk.qs[qi[j]];
@@ -111,6 +115,7 @@ fn six(blk: &Block) -> Option<Six> {
         if vn < held_reads::CONE_BAR {
             return None;
         }
+        vd[j] = [v[0] / vn, v[1] / vn, v[2] / vn];
         u[j] = mr::up_along([v[0] / vn, v[1] / vn, v[2] / vn]);
         // the period's eigenvalue on band +: <u| B_q |u>
         let b = blk.bq[qi[j]];
@@ -124,7 +129,7 @@ fn six(blk: &Block) -> Option<Six> {
         de[j] = -w.im.atan2(w.re);
     }
     let d = de[NC - 1] / (NC - 1) as f64;
-    Some(Six { u, qi, de, d })
+    Some(Six { u, qi, de, d, lam, vd })
 }
 
 /// The walk's own light vectors: the eigenvectors of `P diag(de) P` off `b`, the largest eigenvalue first (real, by Jacobi).
@@ -404,7 +409,7 @@ fn main() {
         }
         "mirror" => {
             // MIRROR-1 (`conformance/unify/MIRROR1_STAKE.md`): the walk's mirror modes, the six copies counted from the middle.
-            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1]
+            //   br3ref mirror <L> <schedules> <h-bits> <gamma-bits> <eps-bits> <tag> <out> [mid=3] [ch=0] [axes=0] [draw=<n>] [sect=1] [sum=1] [own=1] [nocone=1]
             // base modes (0, n2, n3) with exactly one of n2, n3 a multiple of L/3, off V-C's cone, keyed n2 L + n3; the block is
             // built on the base moved back <mid> copies, so index j is copy j - mid; starts: b, the odd pair o_1, o_2, the even three
             // (sect=1: the six sector starts; own=1: b and the walk's own five light vectors; sum=1: the odd pair built as sums); `<out>.ref`, one line a mode:
@@ -424,32 +429,78 @@ fn main() {
             let sect = opt("sect=").is_some();
             let sum = opt("sum=").is_some();
             let own = opt("own=").is_some();
-            let subs = turned(eps, &axes);
+            // RANK-RATIO-1's plant P-COUNT: nocone=1 drops the cone exclusion (the default keeps it)
+            let nocone = opt("nocone=").is_some();
+            // TURN-SPREAD-1 (`conformance/unify/TURN_SPREAD1_STAKE.md`): epsv=<bits>,<bits>,<bits> one size of turn per axis (in place
+            // of eps and axes); place=<p> the beat started at frame p (request place 5p); modes=<file> lines `n1 n2 n3`, the modes in
+            // place of the mirror set (key n1 L^2 + n2 L + n3; the cone exclusion kept); lev=1 writes `<out>.lev`, one line a mode:
+            // `<tag> <key> E_0 .. E_5 (each -arg of the copy's band + eigenvalue) v_0 .. v_5 (each copy's unit beat axis, 3 numbers)`
+            let epsv: Option<[f64; 3]> = opt("epsv=").map(|v| {
+                let w: Vec<f64> = v.split(',').map(fb).collect();
+                [w[0], w[1], w[2]]
+            });
+            let pframe: usize = opt("place=").map_or(0, |v| v.parse().unwrap());
+            let rplace = 5 * pframe;
+            let mlist: Option<Vec<[usize; 3]>> = opt("modes=").map(|p| {
+                std::fs::read_to_string(p)
+                    .unwrap()
+                    .lines()
+                    .filter(|x| !x.trim().is_empty())
+                    .map(|x| {
+                        let w: Vec<usize> = x.split_whitespace().map(|y| y.parse().unwrap()).collect();
+                        [w[0], w[1], w[2]]
+                    })
+                    .collect()
+            });
+            let lev = opt("lev=").is_some();
+            // TURN-ONE-1 (`conformance/unify/TURN_ONE1_STAKE.md`): subv=<15 bits> one turn per sub-step position (operator order),
+            // each sub-step at its size times 1 + e_i; it takes precedence over epsv
+            let subv: Option<Vec<f64>> = opt("subv=").map(|v| v.split(',').map(fb).collect());
+            let subs: Vec<(usize, f64)> = match (&subv, epsv) {
+                (Some(ev), _) => Carrier::Vc { start: 0 }.subs().into_iter().enumerate().map(|(i, (ax, s))| (ax, s * (1.0 + ev[i]))).collect(),
+                (None, Some(e)) => Carrier::Vc { start: 0 }.subs().into_iter().map(|(ax, s)| (ax, s * (1.0 + e[ax]))).collect(),
+                (None, None) => turned(eps, &axes),
+            };
             let vc = Carrier::Vc { start: 0 }.subs();
             let third = l / 3;
+            let mut gl = if lev { Some(std::fs::File::create(format!("{}.lev", a[8])).unwrap()) } else { None };
+            // the modes: the mirror set by its rule, or the listed modes, in the order the rule has always taken them
+            let mut cand: Vec<(usize, [f64; 3])> = Vec::new();
+            match &mlist {
+                Some(ms) => {
+                    for m in ms {
+                        cand.push((m[0] * l * l + m[1] * l + m[2], [2.0 * PI * m[0] as f64 / l as f64, 2.0 * PI * m[1] as f64 / l as f64, 2.0 * PI * m[2] as f64 / l as f64]));
+                    }
+                }
+                None => {
+                    for n2 in 0..l {
+                        for n3 in 0..l {
+                            if (n2 % third == 0) == (n3 % third == 0) {
+                                continue;
+                            }
+                            cand.push((n2 * l + n3, [0.0, 2.0 * PI * n2 as f64 / l as f64, 2.0 * PI * n3 as f64 / l as f64]));
+                        }
+                    }
+                }
+            }
             let (m0, m3) = (mid % NC, (mid + 3) % NC);
             let pairs = [((mid + 1) % NC, (mid + NC - 1) % NC), ((mid + 2) % NC, (mid + NC - 2) % NC)];
             let mut f = std::fs::File::create(&a[8]).unwrap();
             let mut g = std::fs::File::create(format!("{}.ref", a[8])).unwrap();
             let (mut count, mut nm, mut skipped) = (0, 0usize, 0);
-            'modes: for n2 in 0..l {
-                for n3 in 0..l {
-                    if (n2 % third == 0) == (n3 % third == 0) {
-                        continue;
-                    }
-                    let k0 = [0.0, 2.0 * PI * n2 as f64 / l as f64, 2.0 * PI * n3 as f64 / l as f64];
+            'modes: for (key, k0) in cand.iter().copied() {
+                {
                     let q = beat_from_n(&vc, k0, 0.0);
-                    if dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() <= held_reads::CONE_BAR {
+                    if !nocone && dot3([q[1], q[2], q[3]], [q[1], q[2], q[3]]).sqrt() <= held_reads::CONE_BAR {
                         continue;
                     }
                     if nm >= draw {
                         break 'modes;
                     }
                     nm += 1;
-                    let key = n2 * l + n3;
                     let sh = mid as f64 * 2.0 * PI / 3.0;
                     let k = [k0[0] - sh, k0[1] - sh, k0[2] - sh];
-                    let blk = Block::new(l, k, subs.clone(), 0, mr::diag());
+                    let blk = Block::new(l, k, subs.clone(), rplace, mr::diag());
                     let t = match six(&blk) {
                         Some(t) => t,
                         None => {
@@ -457,6 +508,11 @@ fn main() {
                             continue;
                         }
                     };
+                    if let Some(gf) = gl.as_mut() {
+                        let es: Vec<String> = (0..NC).map(|j| hx(-t.lam[j].im.atan2(t.lam[j].re))).collect();
+                        let vs: Vec<String> = (0..NC).flat_map(|j| t.vd[j].iter().map(|x| hx(*x)).collect::<Vec<_>>()).collect();
+                        writeln!(gf, "{} {} {} {}", tag, key, es.join(" "), vs.join(" ")).unwrap();
+                    }
                     let mut cs: Vec<[Z; NC]> = Vec::new();
                     if sect {
                         for s in 0..NC {
@@ -506,7 +562,7 @@ fn main() {
                     }
                     let v: Vec<Vec<C>> = cs.iter().map(|c| embed(&blk, &t, c)).collect();
                     let sv: Vec<String> = (0..NC).map(|s| cvec(&embed(&blk, &t, &sector(s)))).collect();
-                    let sp = spec(l, k, 0, mr::diag(), &subs);
+                    let sp = spec(l, k, rplace, mr::diag(), &subs);
                     for (i, vi) in v.iter().enumerate() {
                         let me = cvec(vi);
                         writeln!(f, "{}|{}|{} B {} {} {} {} {} {} {} {} 1 0 {}", tag, key, i, sp, ch, hx(h), beats, me, NC + 1, me, sv.join(" "), toks).unwrap();

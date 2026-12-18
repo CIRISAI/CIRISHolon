@@ -33,7 +33,16 @@
 //   named read-only tables join EXP4: SC_POW3 (81 f64) and SD_KTAB (864 f64), both data segments. A table is emitted only when a
 //   translated leaf reads it, so with neither argument given the output is byte for byte what it was (gate XC0t). --slot-base and
 //   --slot-bytes need --slot, and --slot-base is refused together with --ts.
-// usage: node translate.mjs <kernel.wasm> <out.cuh> <root>[,<root>...] [--slot [--slot-base <a>] [--slot-bytes <n>]] [--plant XP26|XR-P17|XR-P18|XR-P20]
+// SPEC_GOLDWORM section 10 (lane GW), with --gw: a fourth mode, refused together with --slot, --slot-base or --ts.
+//   f32 add/sub/mul/div/sqrt -> __fadd_rn, __fsub_rn, __fmul_rn, __fdiv_rn, __fsqrt_rn (never merged into a fused multiply-add)
+//   f32.neg -> unary minus; f32.floor -> floorf; f32.const -> __int_as_float of the same bits; f32 comparisons -> C (ne true
+//   on NaN); reinterpret -> __int_as_float, __float_as_int; i32.trunc_f32_s -> a cast, guarded (NaN or out of [-2^31, 2^31)
+//   sets the flag and returns); i64.rem_u and rem_s take --slot's guarded rows.
+//   The core table row, f32.load only, tested at run time: d = addr + offset - CORE (CORE = $HEADGW + 0x250000), uint32; if
+//   d < 4 len it reads tb[d >> 2], guarded by d & 3 == 0. The GW slot row: every other load or store (f32.load, f32.store,
+//   i32.load, i32.store) -> sl[e] with e = addr + offset - $HEADGW, uint32, guarded by e < 0x250000 and alignment 4.
+//   Hidden parameters after fl: sl, tb, len, passed down every call.
+// usage: node translate.mjs <kernel.wasm> <out.cuh> <root>[,<root>...] [--slot [--slot-base <a>] [--slot-bytes <n>]] [--gw] [--plant XP26|XR-P17|XR-P18|XR-P20|GWP5|GWP8|GWP11]
 // A root is a function name ($ omitted) or `export:<name>`.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -41,6 +50,8 @@ import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
 const plant = args.includes('--plant') ? args[args.indexOf('--plant') + 1] : '';
 const SLOT = args.includes('--slot');
+const GW = args.includes('--gw');
+if (GW && (SLOT || args.includes('--slot-base') || args.includes('--slot-bytes') || args.includes('--ts'))) { console.error('refused: --gw with --slot, --slot-base, --slot-bytes or --ts'); process.exit(2); }
 const [wasmPath, outPath, rootList] = args;
 const argOf = (k, d) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
 if ((args.includes('--slot-base') || args.includes('--slot-bytes')) && !SLOT) { console.error('refused: --slot-base and --slot-bytes need --slot'); process.exit(2); }
@@ -164,11 +175,12 @@ while (st.length) {
 }
 
 // ---- emission
-const CT = { i32: 'uint32_t', i64: 'uint64_t', f64: 'double' };
+const CT = { i32: 'uint32_t', i64: 'uint64_t', f64: 'double', ...(GW ? { f32: 'float' } : {}) };
+const GW_SLOT_BYTES = plant === 'GWP8' ? 0x7D0000 : 0x250000; // GWP8: the slot guard reaching into CORE
 const cname = (n) => 'sx_' + n.replace(/[^A-Za-z0-9_]/g, '_');
 const vname = (n) => 'v_' + n.replace(/[^A-Za-z0-9_]/g, '_');
 function signature(f) {
-  const ps = ['uint32_t &fl', ...(SLOT ? ['uint8_t *sl'] : []), ...f.params.map((p) => `${CT[p.type] || refuse('param type ' + p.type)} ${vname(p.name)}`)];
+  const ps = ['uint32_t &fl', ...(SLOT ? ['uint8_t *sl'] : []), ...(GW ? ['uint8_t *sl', 'const float *tb', 'uint32_t len'] : []), ...f.params.map((p) => `${CT[p.type] || refuse('param type ' + p.type)} ${vname(p.name)}`)];
   let rt = 'void';
   if (f.results.length === 1) rt = CT[f.results[0]];
   else f.results.forEach((t, i) => ps.push(`${CT[t]} *o${i}`));
@@ -176,7 +188,15 @@ function signature(f) {
   return `__device__ ${process.env.SX_INLINE === 'all' ? '__forceinline__' : '__noinline__'} ${rt} ${cname(f.name)}(${ps.join(', ')})`;
 }
 function refuse(what) { throw new Error('translator refused: ' + what); }
-const zeroOf = (t) => (t === 'f64' ? '0.0' : '0u');
+const zeroOf = (t) => (t === 'f64' ? '0.0' : t === 'f32' ? '0.0f' : '0u');
+// ---- a printed f32 constant -> its 32 bits (exact; refused if the value is not an f32)
+function f32bits(s0) {
+  const b = f64bits(s0);
+  const d = new Float64Array(new BigUint64Array([b]).buffer)[0];
+  if (Math.fround(d) !== d) throw new Error('refused: f32 constant not exact ' + s0);
+  return new Uint32Array(new Float32Array([d]).buffer)[0];
+}
+const hidden = () => (SLOT ? ['sl'] : GW ? ['sl', 'tb', 'len'] : []);
 
 function translate(f) {
   const out = [];
@@ -350,7 +370,65 @@ function translate(f) {
       }
       case 'return': doReturn(); dead = true; break;
       case 'unreachable': emit(`fl = 1u; ${retStmt()}`); dead = true; break;
-      case 'f64.load': case 'i32.load': case 'f64.store': case 'i32.store': {
+      case 'f32.const': {
+        if (!GW) refuse(`${ins} (in ${f.name})`);
+        const bb = f32bits(rest); fresh('f32', `__int_as_float(0x${bb.toString(16).padStart(8, '0')})`, bb === 0x3f800000 ? 'ONE' : undefined); break;
+      }
+      case 'f32.add': case 'f32.sub': case 'f32.mul': case 'f32.div': {
+        if (!GW) refuse(`${ins} (in ${f.name})`);
+        const o = op.slice(4);
+        if (o === 'div' && (stack[stack.length - 2] || {}).tag === 'ONE') divOne++;
+        const b = pop('f32'); const a = pop('f32');
+        if (plant === 'GWP5' && (o === 'add' || o === 'mul')) fresh('f32', o === 'add' ? `${a} + ${b}` : `${a} * ${b}`);
+        else fresh('f32', `__f${o}_rn(${a}, ${b})`);
+        break;
+      }
+      case 'f32.sqrt': if (!GW) refuse(ins); fresh('f32', `__fsqrt_rn(${pop('f32')})`); break;
+      case 'f32.neg': if (!GW) refuse(ins); fresh('f32', `-${pop('f32')}`); break;
+      case 'f32.floor': if (!GW) refuse(ins); fresh('f32', `floorf(${pop('f32')})`); break;
+      case 'f32.eq': case 'f32.ne': case 'f32.lt': case 'f32.le': case 'f32.gt': case 'f32.ge': {
+        if (!GW) refuse(ins);
+        bin('f32', { eq: '==', ne: '!=', lt: '<', le: '<=', gt: '>', ge: '>=' }[op.slice(4)], 'i32'); break;
+      }
+      case 'f32.reinterpret_i32': if (!GW) refuse(ins); fresh('f32', `__int_as_float((int)${pop('i32')})`); break;
+      case 'i32.reinterpret_f32': if (!GW) refuse(ins); fresh('i32', `(uint32_t)__float_as_int(${pop('f32')})`); break;
+      case 'i32.trunc_f32_s': {
+        if (!GW) refuse(ins);
+        const a = pop('f32');
+        emit(`if (!(${a} >= -0x1p+31f && ${a} < 0x1p+31f)) { fl = 1u; ${retStmt()} }`);
+        fresh('i32', `(uint32_t)(int32_t)${a}`);
+        break;
+      }
+      case 'f32.load': case 'f32.store': case 'i32.load': case 'i32.store':
+        if (GW) {
+          const om = rest.match(/offset=(\d+)/); const off = om ? Number(om[1]) : 0;
+          if (!/^(offset=\d+)?\s*(align=4)?$/.test(rest.trim())) refuse('load/store form ' + ins);
+          const isF = op.startsWith('f32'); const st = op.endsWith('store');
+          const val = st ? pop(isF ? 'f32' : 'i32') : null;
+          const a = pop('i32');
+          const head = Number(BigInt.asUintN(32, BigInt((globals.HEADGW || refuse('no $HEADGW')).val)));
+          const e = 't' + (tn++); declare('i32', e);
+          emit(`${e} = (uint32_t)(${a} + ${off}u - ${head}u);`);
+          if (isF && !st) {
+            // the core table row, tested at run time
+            const d = 't' + (tn++); declare('i32', d);
+            const r = 't' + (tn++); declare('f32', r);
+            emit(`${d} = (uint32_t)(${a} + ${off}u - ${head + 0x250000}u);`);
+            emit(`if (${plant === 'GWP11' ? '1' : `${d} < 4u * len`}) { if ((${d} & 3u) != 0u) { fl = 1u; ${retStmt()} } ${r} = tb[${d} >> 2]; } else {`);
+            emit(`if (!(${e} < ${GW_SLOT_BYTES}u && (${e} & 3u) == 0u)) { fl = 1u; ${retStmt()} }`);
+            emit(`${r} = ((const float *)sl)[${e} >> 2]; }`);
+            fresh('f32', r);
+            break;
+          }
+          emit(`if (!(${e} < ${GW_SLOT_BYTES}u && (${e} & 3u) == 0u)) { fl = 1u; ${retStmt()} }`);
+          if (st) emit(isF ? `((float *)sl)[${e} >> 2] = ${val};` : `((uint32_t *)sl)[${e} >> 2] = ${val};`);
+          else fresh('i32', `((const uint32_t *)sl)[${e} >> 2]`);
+          break;
+        }
+        if (op.startsWith('f32')) refuse(`${ins} (in ${f.name})`);
+        // fall through: lane R's i32 rows
+      // eslint-disable-next-line no-fallthrough
+      case 'f64.load': case 'f64.store': {
         if (!SLOT) refuse(`${ins} (in ${f.name})`);
         const om = rest.match(/offset=(\d+)/); const off = om ? Number(om[1]) : 0;
         if (/align=/.test(rest) && !/^(offset=\d+\s*)?(align=(8|4))?$/.test(rest.trim())) refuse('load/store form ' + ins);
@@ -384,10 +462,10 @@ function translate(f) {
         const a = callee.params.map(() => null);
         for (let i = callee.params.length - 1; i >= 0; i--) a[i] = pop(callee.params[i].type);
         if (callee.results.length === 1) {
-          const n = fresh(callee.results[0], `${cname(callee.name)}(${['fl', ...(SLOT ? ['sl'] : []), ...a].join(', ')})`); void n;
+          const n = fresh(callee.results[0], `${cname(callee.name)}(${['fl', ...hidden(), ...a].join(', ')})`); void n;
         } else {
           const outs = callee.results.map((t) => { const n = 't' + (tn++); declare(t, n); return { n, t }; });
-          emit(`${cname(callee.name)}(${['fl', ...(SLOT ? ['sl'] : []), ...a, ...outs.map((o) => '&' + o.n)].join(', ')});`);
+          emit(`${cname(callee.name)}(${['fl', ...hidden(), ...a, ...outs.map((o) => '&' + o.n)].join(', ')});`);
           outs.forEach((o) => stack.push(o));
         }
         emit(`if (fl) ${retStmt()}`);
@@ -412,7 +490,7 @@ function translate(f) {
           }
           break;
         }
-        if (SLOT && (m = op.match(/^(i32|i64)\.(rem|div)_([su])$/))) {
+        if ((SLOT || GW) && (m = op.match(/^(i32|i64)\.(rem|div)_([su])$/))) {
           const t = m[1]; const b = pop(t); const a = pop(t); const S = sgn[t]; const U = CT[t];
           emit(`if (${b} == 0) { fl = 1u; ${retStmt()} }`);
           const minv = t === 'i32' ? '0x80000000u' : '0x8000000000000000ull'; const m1 = t === 'i32' ? '0xffffffffu' : '0xffffffffffffffffull';

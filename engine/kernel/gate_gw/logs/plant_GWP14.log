@@ -1,0 +1,35 @@
+GW0t baseline translate.mjs sha256 112cfc20087662ad9482114d467170e772d4f54a91b6ea8e790522860992f60d (want 112cfc20...)
+GW0t amended  translate.mjs sha256 758ef13c9f6ca24bb17ef12f3d03ba64a3879b9b10fecb6652727dc965541d87 [PLANT GWP14]
+GW0t lanes M and R certified kernel.wasm sha256 9bd72640a6f7299a6cc4356953eb3626b2741e9323f253fecf7af67dbc57cbbd
+GW0t lanes C and D certified kernel.wasm sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9 (want 60a46681...)
+  RED laneM default: base 8af0e9d4b5c7e75f != new 513a21c9b9485229
+  RED laneM XP26: base 185704ec616f3623 != new 83286e7faea6e23f
+  RED laneR_a2 default: base 84007207f44a2fa2 != new 04956931157a5424
+  RED laneR_a2 XP26: base c513fc1d988003fc != new 71dfe2f7dce853e6
+  RED laneR_a2 XR-P18: base 4502723e66c6e6c4 != new f18e34177f35f6e0
+  RED laneR_a2 XR-P20: base 2476a363efb89532 != new 60aadcdef51a6938
+  RED laneR_a6 default: base 758e44217c474e4e != new a6382abbda975ccd
+  RED laneR_a6 XP26: base 7980fe7dd9719eaf != new 599ad142672f15f4
+  RED laneR_a6 XR-P18: base 230e0613e3ad1134 != new 34db2d42acddafc3
+  RED laneR_a6 XR-P20: base 2b5e3bd699e44de4 != new 3ddc427fea470efa
+  RED laneR_xr0 default: base e1ba9f1410adc22f != new 75d7e28197651419
+  RED laneR_xr0 XR-P17: base 412ec58c23aa2d16 != new d90526862ef51a7d
+  RED laneR_xr0 XR-P18: base 552fd5836c826df3 != new 9962282c8e812c31
+  RED laneR_xr0 XR-P20: base c3f42632b57cb092 != new f913b7b5b6b5f9ca
+  RED laneR_xr0 XR-P21: base 648bce4e74b03b80 != new 3cd1bd9d3be6c4c9
+  RED laneR_xr0 XR-P22: base 8c6b36789a2cf35f != new d010eabd92a01feb
+  RED laneC sxc_rec: base 550eeead97161ff2 != new 835fd27b1d1af85d
+  RED laneC sxc_line: base 8f1f422c25f0016b != new 31cf914d6dc60faa
+  RED laneC sxc_pairsum: base 982e790d12d5206d != new 9660a7f0e9f637c8
+  RED laneC sxc_chain: base 767412a4d1f7cc72 != new 50de0d7c5f4bcd95
+  RED laneD sxd_rec: base 941d7ff7d696c243 != new 73017dd259be8a79
+  RED laneC sxc_rec XP26: base 6630ad83cb4bdd45 != new a70868439bdf6b89
+  GREEN refuse --gw with --slot: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --gw with --slot-base: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --gw with --ts: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --gw with --slot-bytes: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --slot-base with --ts: rc 2 (refused: --slot-base with --ts)
+  GREEN refuse --slot-base without --slot: rc 2 (refused: --slot-base and --slot-bytes need --slot)
+  GREEN refuse --slot-bytes without --slot: rc 2 (refused: --slot-base and --slot-bytes need --slot)
+GW0t summary: 0/22 .cuh sha256-equal, 7/7 refusals
+GW0t RED: laneM default; laneM XP26; laneR_a2 default; laneR_a2 XP26; laneR_a2 XR-P18; laneR_a2 XR-P20; laneR_a6 default; laneR_a6 XP26; laneR_a6 XR-P18; laneR_a6 XR-P20; laneR_xr0 default; laneR_xr0 XR-P17; laneR_xr0 XR-P18; laneR_xr0 XR-P20; laneR_xr0 XR-P21; laneR_xr0 XR-P22; laneC sxc_rec; laneC sxc_line; laneC sxc_pairsum; laneC sxc_chain; laneD sxd_rec; laneC sxc_rec XP26

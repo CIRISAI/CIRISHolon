@@ -1,0 +1,35 @@
+GW0t baseline translate.mjs sha256 112cfc20087662ad9482114d467170e772d4f54a91b6ea8e790522860992f60d (want 112cfc20...)
+GW0t amended  translate.mjs sha256 46cb4d62ac6979ee26d608e5950ec4b0346373da2852d7c14f2e54a4b824e595
+GW0t lanes M and R certified kernel.wasm sha256 9bd72640a6f7299a6cc4356953eb3626b2741e9323f253fecf7af67dbc57cbbd
+GW0t lanes C and D certified kernel.wasm sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9 (want 60a46681...)
+  GREEN laneM default: 8af0e9d4b5c7e75f
+  GREEN laneM XP26: 185704ec616f3623
+  GREEN laneR_a2 default: 84007207f44a2fa2
+  GREEN laneR_a2 XP26: c513fc1d988003fc
+  GREEN laneR_a2 XR-P18: 4502723e66c6e6c4
+  GREEN laneR_a2 XR-P20: 2476a363efb89532
+  GREEN laneR_a6 default: 758e44217c474e4e
+  GREEN laneR_a6 XP26: 7980fe7dd9719eaf
+  GREEN laneR_a6 XR-P18: 230e0613e3ad1134
+  GREEN laneR_a6 XR-P20: 2b5e3bd699e44de4
+  GREEN laneR_xr0 default: e1ba9f1410adc22f
+  GREEN laneR_xr0 XR-P17: 412ec58c23aa2d16
+  GREEN laneR_xr0 XR-P18: 552fd5836c826df3
+  GREEN laneR_xr0 XR-P20: c3f42632b57cb092
+  GREEN laneR_xr0 XR-P21: 648bce4e74b03b80
+  GREEN laneR_xr0 XR-P22: 8c6b36789a2cf35f
+  GREEN laneC sxc_rec: 550eeead97161ff2
+  GREEN laneC sxc_line: 8f1f422c25f0016b
+  GREEN laneC sxc_pairsum: 982e790d12d5206d
+  GREEN laneC sxc_chain: 767412a4d1f7cc72
+  GREEN laneD sxd_rec: 941d7ff7d696c243
+  GREEN laneC sxc_rec XP26: 6630ad83cb4bdd45
+  GREEN refuse --gw with --slot: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --gw with --slot-base: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --gw with --ts: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --gw with --slot-bytes: rc 2 (refused: --gw with --slot, --slot-base, --slot-bytes or --ts)
+  GREEN refuse --slot-base with --ts: rc 2 (refused: --slot-base with --ts)
+  GREEN refuse --slot-base without --slot: rc 2 (refused: --slot-base and --slot-bytes need --slot)
+  GREEN refuse --slot-bytes without --slot: rc 2 (refused: --slot-base and --slot-bytes need --slot)
+GW0t summary: 22/22 .cuh sha256-equal, 7/7 refusals
+GW0t EXACT

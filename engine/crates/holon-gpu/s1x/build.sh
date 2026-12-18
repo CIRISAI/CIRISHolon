@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPEC_S1X section 5: build a device lane. Translate the kernel's leaves, compile with the one compiler and its flags,
 # gate the emitted PTX (rule 1), log digests and versions.
-# usage: build.sh <unit: step1|sxm|sxr|sxc|sxd> <kernel.wasm> <roots> <outdir> [--plant XP22|XP26|XR-P13|...|XC-P7|XC-P8|XD-P3]
+# usage: build.sh <unit: step1|sxm|sxr|sxc|sxd|gw> <kernel.wasm> <roots> <outdir> [--plant XP22|XP26|XR-P13|...|XC-P7|XC-P8|XD-P3|GWP5|GWP6|GWP8|GWP11]
+# unit gw (SPEC_GOLDWORM section 10, lane GW): translated with --gw; f32 flags -ftz=false; the PTX gate's f32 clause.
 # unit sxr (SPEC_S1X amendment 2, lane R): the leaves are translated with --slot (the slot row); roots with x0_op make XR0's gate build.
 # units sxc, sxd (SPEC_S1X amendment 7, lanes C and D): translated with --slot --slot-base and each export's section-5 --slot-bytes.
 set -euo pipefail
@@ -20,6 +21,9 @@ case ",$ROOTS," in *,sxm_r20,*) DEFS="$DEFS -DSXM_AMEND2";; esac
 case ",$ROOTS," in *,sxm_r22_init,*) DEFS="$DEFS -DSXM_A22";; esac
 mkdir -p "$OUT/keep"
 TPLANT=""; case "$PLANT" in XP26) TPLANT=XP26;; XR-P15) TPLANT=XP26;; XR-P17|XR-P18|XR-P20|XR-P21|XR-P22) TPLANT=$PLANT;; esac
+if [ "$UNIT" = gw ]; then
+  exec bash "$HERE/build_gw_unit.sh" "$WASM" "$ROOTS" "$OUT" "$PLANT"
+fi
 if [ "$UNIT" = sxc ]; then
   {
     node "$HERE/translate.mjs" "$WASM" "$OUT/sxc_rec_leaves.cuh"   sxc_rec     --slot --slot-base 0x38E0000 --slot-bytes 0x1000  ${TPLANT:+--plant $TPLANT}

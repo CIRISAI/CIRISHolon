@@ -1,0 +1,29 @@
+grace-sched: 124211-3c9ed7 queued: holon:GOLDWORM lane step4 GW6 S32 shape 0, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 124211-3c9ed7 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node /home/emoore/CIRISHolon/.claude/wt-goldworm/engine/kernel/gate_gw/gw6.mjs --bin /tmp/claude-1000/s/194484402520/scratc
+GW6 row: logits S32 32x1/1L: rc 0, the core read back after each launch equal to the upload (0 launches differ), 304817 ms
+GW3 row: logits S32 32x1/1L: 32 of 32 jobs equal the pins (gw-logits, and gw-state on the 8 T2 jobs)
+GW6 (H-G): 2 rows, 0 red
+GW6 EXACT
+GPU_RUN mode bit attempt 1: rc 0, samples 1524, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 124211-3c9ed7 done: rc 0, 305 s, need 0.15 GB (memory.peak 0.22, estimate 6)
+grace-sched: 124732-3dd2d3 queued: holon:GOLDWORM lane step4 GW6 S32 shape 1, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 124732-3dd2d3 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node /home/emoore/CIRISHolon/.claude/wt-goldworm/engine/kernel/gate_gw/gw6.mjs --bin /tmp/claude-1000/s/194484402520/scratc
+GW6 row: logits S32 128x7/1L: rc 0, the core read back after each launch equal to the upload (0 launches differ), 481493 ms
+GW3 row: logits S32 128x7/1L: 32 of 32 jobs equal the pins (gw-logits, and gw-state on the 8 T2 jobs)
+GW6 (H-G): 2 rows, 0 red
+GW6 EXACT
+GPU_RUN mode bit attempt 1: rc 0, samples 2406, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 124732-3dd2d3 done: rc 0, 482 s, need 0.15 GB (memory.peak 0.22, estimate 6)
+grace-sched: 125549-dde88f queued: holon:GOLDWORM lane step4 GW6 S32 shape 2, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 125549-dde88f running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node /home/emoore/CIRISHolon/.claude/wt-goldworm/engine/kernel/gate_gw/gw6.mjs --bin /tmp/claude-1000/s/194484402520/scratc
+GW6 row: logits S32 32xlargest/1L: rc 0, the core read back after each launch equal to the upload (0 launches differ), 813382 ms
+GW3 row: logits S32 32xlargest/1L: 32 of 32 jobs equal the pins (gw-logits, and gw-state on the 8 T2 jobs)
+GW6 (H-G): 2 rows, 0 red
+GW6 EXACT
+GPU_RUN mode bit attempt 1: rc 0, samples 4064, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 125549-dde88f done: rc 0, 814 s, need 0.15 GB (memory.peak 0.22, estimate 6)
+grace-sched: 130938-b630fc queued: holon:GOLDWORM lane step4 GW6 S32 shape 3, peak 0.5 GB (learned (3 runs, below the declared 6)), cap 7.5 GB, low, small (half the floor)
+grace-sched: 130938-b630fc running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node /home/emoore/CIRISHolon/.claude/wt-goldworm/engine/kernel/gate_gw/gw6.mjs --bin /tmp/claude-1000/s/194484402520/scratc
+GPU_RUN: processes left by the run were ended
+GPU_RUN mode bit attempt 1: rc 143, samples 11401, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 130938-b630fc done: rc 143, 2571 s, need 0.15 GB (memory.peak 0.17, estimate 0.5)

@@ -1,0 +1,20 @@
+# XC6 re-run on the rebuilt device unit sxc (RIPPLES1_AMEND3.md item 9), xc6.mjs unchanged
+build: ptx_gate=GREEN; ptx_f64_arith=902 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=8 rcp_rn_f64=4 div_one_sites=4 (amendment 3); ptx 4e9f690f0aa8dcb3f730c7b24e0b5002bd5a95483692b5274b1e5ad74165373c; leaves 5b5faeb14406415dbd9da2b8c3d1dbdfa5c9f65247f5979b080b04e3490efd54; wasm 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+build: ptx_forms: mad.lo.s32 8; rcp.rn.f64 4; 
+device at start: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 63, 0x0000000000000001
+XC6 c-band: 5152 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 c-term: 116452 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 c-scalar: 512 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 c-r6: 12841 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 c-ladder: 348 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 c-mellin: 534 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 c-ln: 8201 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 refuse: 12 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 export pairsum: 14 tasks (up to n=65536); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 export line: 128 lines (N=729, fwd+inv); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 export chain: 147 chains (up to L=144, R=64, n=128); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 cube (3-pass sxc_line, 27^3): fwd diff=0, inv diff=0, flags=0
+XC6 kernel-only note (section 5): sxc_slab (8 pins) runs on kernel only (certified in XC1).
+device at end: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 73, 0x0000000000000024
+XC6 GREEN (144052 records + 14 pairsum + 128 lines + 147 chains + 27^3 cube)
+GPU_RUN mode bit attempt 1: rc 0, samples 894, max temperature 74 C, thermal/power throttle flags during the run 0x24

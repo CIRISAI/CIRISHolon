@@ -1,0 +1,32 @@
+prep slope: 37641 profile points
+ripples_run: kernel 4134a5bc22149e92..., 295 calls, 37641 records, 0 refused, 63.8 s
+replay: 295 calls (295 batches, 0 exports), 37641 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+slope log sha256 a41f1aff788c040d53e8cb2682679c621c41db312bd3003de8149702ee072cc4
+  G-SLOPE the kernel log: 0 records refused  ok
+  G-SLOPE W-SHARP: 37641 profile points from lane C (C-7's profile, the 100 x 200 rule, on amendment 2's range t in [-10, 10]; no tier outside it)
+  G-SLOPE printed beside, not gated: factor 2, constant Q, W-SHARP, a = 1: s_* = 1.032292e-3 against the printed 1.035e-3 (4 figures, last place 1e-6): C-7's route against the stake's scratch figure, off by 2.708e-6; the bound on s_* from the tiers dropped outside t in [-10, 10] (Porod's 12 pi / x past 10, x^3 below -10) 3.901e-5
+  G-SLOPE printed beside, not gated: factor 2, constant Q, W-SHARP, a = 3.53: s_* = 1.935997e-3 against the printed 1.968e-3 (4 figures, last place 1e-6): C-7's route against the stake's scratch figure, off by 3.200e-5; the bound on s_* from the tiers dropped outside t in [-10, 10] (Porod's 12 pi / x past 10, x^3 below -10) 3.857e-5
+  G-SLOPE factor 2, constant Q, W-GAUSS, a = 1: s_* = -2.210637e-5 against the printed -2.18e-5 (3 figures, last place 1e-7): held to 1e-6 absolute: off by 3.064e-7  ok
+  G-SLOPE factor 2, constant Q, W-GAUSS, a = 3.53: s_* = -1.717019e-4 against the printed -1.716e-4 (4 figures, last place 1e-7): held to 1e-6 absolute: off by 1.019e-7  ok
+  G-SLOPE factor 2, constant Q, W-POISSON, a = 1: s_* = 5.605021e-6 against the printed 5.6e-6 (2 figures, last place 1e-7): held to 1e-6 absolute: off by 5.021e-9 (below the bar's own scale: printed, not claimed in G-SLOPE-P's sector)  ok
+  G-SLOPE factor 2, constant Q, W-POISSON, a = 3.53: s_* = 5.332537e-6 against the printed 5.3e-6 (2 figures, last place 1e-7): held to 1e-6 absolute: off by 3.254e-8 (below the bar's own scale: printed, not claimed in G-SLOPE-P's sector)  ok
+  G-SLOPE factor 2, constant Q, W-ROOT, a = 1: s_* = -1.605840e-9 against the printed -1.6e-9 (2 figures, last place 1e-10): held to 1e-6 absolute: off by 5.840e-12 (below the bar's own scale: printed, not claimed in G-SLOPE-P's sector)  ok
+  G-SLOPE factor 2, constant Q, W-ROOT, a = 3.53: s_* = -2.173672e-9 against the printed -2.2e-9 (2 figures, last place 1e-10): held to 1e-6 absolute: off by 2.633e-11 (below the bar's own scale: printed, not claimed in G-SLOPE-P's sector)  ok
+  G-SLOPE printed beside, not gated: factor 3, constant Q, W-SHARP, a = 1: s_* = -1.261320e-3 against the printed -1.257e-3 (4 figures, last place 1e-6): C-7's route against the stake's scratch figure, off by 4.320e-6; the bound on s_* from the tiers dropped outside t in [-10, 10] (Porod's 12 pi / x past 10, x^3 below -10) 3.726e-5
+  G-SLOPE printed beside, not gated: factor 3, constant Q, W-SHARP, a = 3.53: s_* = -2.616821e-3 against the printed -2.659e-3 (4 figures, last place 1e-6): C-7's route against the stake's scratch figure, off by 4.218e-5; the bound on s_* from the tiers dropped outside t in [-10, 10] (Porod's 12 pi / x past 10, x^3 below -10) 3.861e-5
+  G-SLOPE factor 3, constant Q, W-GAUSS, a = 1: s_* = 2.809160e-4 against the printed 2.785e-4 (4 figures, last place 1e-7): held to 1e-6 absolute: off by 2.416e-6  RED
+  G-SLOPE factor 3, constant Q, W-GAUSS, a = 3.53: s_* = -5.790310e-4 against the printed -5.772e-4 (4 figures, last place 1e-7): held to 1e-6 absolute: off by 1.831e-6  RED
+  G-SLOPE factor 3, constant Q, W-POISSON, a = 1: s_* = 6.055417e-5 against the printed 6.03e-5 (3 figures, last place 1e-7): held to 1e-6 absolute: off by 2.542e-7  ok
+  G-SLOPE factor 3, constant Q, W-POISSON, a = 3.53: s_* = -4.033920e-5 against the printed -4.01e-5 (3 figures, last place 1e-7): held to 1e-6 absolute: off by 2.392e-7  ok
+  G-SLOPE factor 3, constant Q, W-ROOT, a = 1: s_* = -1.534151e-6 against the printed -1.53e-6 (3 figures, last place 1e-8): held to 1e-6 absolute: off by 4.151e-9 (below the bar's own scale: printed, not claimed in G-SLOPE-P's sector)  ok
+  G-SLOPE factor 3, constant Q, W-ROOT, a = 3.53: s_* = 1.252640e-6 against the printed 1.25e-6 (3 figures, last place 1e-8): held to 1e-6 absolute: off by 2.640e-9 (below the bar's own scale: printed, not claimed in G-SLOPE-P's sector)  ok
+  G-SLOPE printed beside, not gated: factor 3, sawtooth D = 0.7, W-SHARP, a = 1: s_* = -6.442960e-3 against the printed -6.2e-3 (2 figures, last place 1e-4): C-7's route against the stake's scratch figure, off by 2.430e-4; the bound on s_* from the tiers dropped outside t in [-10, 10] (Porod's 12 pi / x past 10, x^3 below -10) 3.964e-5
+  G-SLOPE printed beside, not gated: factor 3, sawtooth D = 0.7, W-SHARP, a = 3.53: s_* = -2.103393e-2 against the printed -2.13e-2 (3 figures, last place 1e-4): C-7's route against the stake's scratch figure, off by 2.661e-4; the bound on s_* from the tiers dropped outside t in [-10, 10] (Porod's 12 pi / x past 10, x^3 below -10) 4.083e-5
+  G-SLOPE factor 3, sawtooth D = 0.7, W-GAUSS, a = 1: s_* = -3.010758e-2 against the printed -3.01e-2 (3 figures, last place 1e-4): held to its printed figures: equal -> -3.01e-2  ok
+  G-SLOPE factor 3, sawtooth D = 0.7, W-GAUSS, a = 3.53: s_* = -1.638096e-2 against the printed -1.64e-2 (3 figures, last place 1e-4): held to its printed figures: equal -> -1.64e-2  ok
+  G-SLOPE factor 3, sawtooth D = 0.7, W-POISSON, a = 1: s_* = -1.034396e-2 against the printed -1.03e-2 (3 figures, last place 1e-4): held to its printed figures: equal -> -1.03e-2  ok
+  G-SLOPE factor 3, sawtooth D = 0.7, W-POISSON, a = 3.53: s_* = -2.238885e-2 against the printed -2.24e-2 (3 figures, last place 1e-4): held to its printed figures: equal -> -2.24e-2  ok
+  G-SLOPE factor 3, sawtooth D = 0.7, W-ROOT, a = 1: s_* = -3.304707e-3 against the printed -3.3e-3 (2 figures, last place 1e-4): held to its printed figures: equal -> -3.3e-3  ok
+  G-SLOPE factor 3, sawtooth D = 0.7, W-ROOT, a = 3.53: s_* = -3.652136e-3 against the printed -3.7e-3 (2 figures, last place 1e-4): held to its printed figures: equal -> -3.7e-3  ok
+G-SLOPE RED (18 gated cells)
+g-slope RED: stopped there, no plant run

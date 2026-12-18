@@ -1,0 +1,8 @@
+ripples_run: kernel 60a466815a693614..., 3250 calls, 333450 records, 0 refused, 1.0 s
+plant run: not replayed (a plant is not a read)
+log sha256 47c8a3ec3e46c7eb310b174527383e751654a8e7d1ff5eae9be4be35f424d66a, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-LADDER W-SHARP (planted: tier 3 at side 3^4) RED: largest relative difference from the referee's unplanted spectrum 9.483e-1; the plant convicts when RED
+G-LADDER W-GAUSS (planted: tier 3 at side 3^4) RED: largest relative difference from the referee's unplanted spectrum 9.003e-1; the plant convicts when RED
+G-LADDER W-POISSON (planted: tier 3 at side 3^4) RED: largest relative difference from the referee's unplanted spectrum 6.859e-1; the plant convicts when RED
+G-LADDER W-ROOT (planted: tier 3 at side 3^4) RED: largest relative difference from the referee's unplanted spectrum 1.732e-1; the plant convicts when RED
+G-LADDER W-TOPHAT (planted: tier 3 at side 3^4) RED: largest relative difference from the referee's unplanted spectrum 9.630e-1; the plant convicts when RED

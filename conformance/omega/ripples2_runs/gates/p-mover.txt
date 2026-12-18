@@ -1,0 +1,4 @@
+ripples_run: kernel ce19c68f3caddf47..., 20 calls, 6 records, 0 refused, 0.5 s
+plant run: not replayed (a plant is not a read)
+log sha256 387caccba89c0a40242d302797c5e57862a98a285984b82754331e299a362949, kernel sha256 ce19c68f3caddf4729d1b6d81aef70f6c44bddca9c649e376d8d7d8b92a78288
+G-MOVER (planted: the overlap (l - |D| + 1)/l) RED: largest difference 7.037e-1; the plant convicts when RED

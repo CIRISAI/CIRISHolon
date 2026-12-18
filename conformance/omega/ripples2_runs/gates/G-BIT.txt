@@ -1,0 +1,14 @@
+# G-BIT (RIPPLES-2), the device sxd (leaves 87b1f32b..., PTX b5a66e70..., built from the certified kernel) against the kernel on the stake's pins
+G-BIT lane D: 757 records, 0 differ from the kernel in bits, 0 guard flags; by fn {"2":[112,0],"3":[640,0],"4":[5,0]}; device /tmp/claude-1000/s/194484402520/scratchpad/sub-ripples/dev_sxd/sxd
+G-BIT GREEN
+
+# G-BIT-P (ruling 1 item 2), the device built from a planted copy of d7_digitx.wat (kernel_p_bitd: $sd_dsum's component-0 push, j = 3, s0 = 0, k < 1024, combined (s0 + (s1 + s2)) + s3; leaves f2ed85f2...)
+G-BIT lane D: 757 records, 0 differ from the kernel in bits, 0 guard flags; by fn {"2":[112,0],"3":[640,0],"4":[5,0]}; device /tmp/claude-1000/s/194484402520/scratchpad/sub-ripples/dev_sxd_pbit/sxd
+G-BIT GREEN
+G-BIT-P MISSED: the planted device equals the kernel on every pin.
+
+# Why (scratch, gbitp_check.mjs and gbitp_probe.mjs): the j = 3 tree's first 1024 strings, each term by dsum with b = 0 on the certified kernel
+j = 3, first 1024 terms: 419 nonzero terms; 139 of 256 groups nonzero; 28 groups round differently under (s0 + (s1 + s2)) + s3
+block 0 (b = 10): certified 0.019571933902352286, planted 0.019571933902352286
+certified b=2 block 0 0.000018233334285932028 planted 0.00001823333428593203
+Every group difference is below one ulp of the block's running sums and vanishes in the 2^10 block sum: the plant cannot convict on pins at b = 10 (M-CONTROL-CANNOT-FAIL). At b = 2 (one aligned group of four per record) it is visible.

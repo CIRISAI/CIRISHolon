@@ -1,0 +1,18 @@
+  G-A1 A_s ln 3: 2.305987e-9 -> 2.306e-9 against the printed 2.306e-9  ok
+  G-A1 c_P at p = 7/8: 2.635414e-9 -> 2.64e-9 against the printed 2.64e-9  ok
+  G-A1 c_P at p = 1/6: 1.383592e-8 -> 1.38e-8 against the printed 1.38e-8  ok
+  G-A1 u, smallest: 9.604139e-5 -> 9.6e-5 against the printed 9.6e-5  ok
+  G-A1 u, largest: 1.452009e-4 -> 1.452e-4 against the printed 1.452e-4  ok
+  G-A1 n_r, largest: 1.041218e4 -> 1.041e4 against the printed 5.206e3  RED
+  G-A1 n_r, smallest: 6.887008e3 -> 6.887e3 against the printed 3.444e3  RED
+  G-A1 the read frame log2(K1 / 2) (a = 1): 8.911502e1 -> 8.91e1 against the printed 8.91e1  ok
+  G-A1 the read frame (a = 3.53): 8.820518e1 -> 8.82e1 against the printed 8.82e1  ok
+  G-A1 A_s at n_r = 89.1, smallest: 1.253637e-5 -> 1.3e-5 against the printed 3.1e-6  RED
+  G-A1 A_s at n_r = 89.1, largest: 2.865456e-5 -> 2.9e-5 against the printed 7.2e-6  RED
+  G-A1 P-CLOCK carrier term j = 1: 1.261860e0 -> 1.26e0 against the printed 1.26e0  ok
+  G-A1 P-CLOCK carrier term j = 2: 7.381405e-1 -> 7.4e-1 against the printed 7.4e-1  ok
+  G-A1 P-CLOCK carrier term j = 3: 5.237190e-1 -> 5.2e-1 against the printed 5.2e-1  ok
+  G-A1 P-CLOCK carrier term j = 4: 4.062280e-1 -> 4.1e-1 against the printed 4.1e-1  ok
+  G-A1 pivot tilt 2 / ln K1 (a = 1): 3.201897e-2 -> 3.2e-2 against the printed 3.2e-2  ok
+  G-A1 pivot tilt (a = 3.53): 3.234554e-2 -> 3.23e-2 against the printed 3.23e-2  ok
+G-A1 (planted: H t_frame = 1/n) RED: the plant convicts when RED

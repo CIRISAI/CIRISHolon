@@ -46,6 +46,9 @@ pub mod hand5;
 // HAND-5 electron (kernel/SPEC_HAND5_ELECTRON.md) uses L2's point set and trig, L1's sincos and HAND-5's 4 by 4 algebra.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod h5e;
+// Lane L (kernel/SPEC_OPENL.md): the open line, uses loop1 and atom4.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod openl;
 pub mod nucleus3;
 pub mod read1r;
 // S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.

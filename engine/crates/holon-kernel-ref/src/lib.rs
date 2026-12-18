@@ -50,6 +50,7 @@ pub mod h5e;
 // Lane L (kernel/SPEC_OPENL.md): the open line, uses loop1 and atom4.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod openl;
+pub mod mass8;
 pub mod nucleus3;
 pub mod read1r;
 // S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.

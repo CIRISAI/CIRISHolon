@@ -54,6 +54,8 @@ pub mod masses;
 pub mod generations;
 pub mod group;
 pub mod spectrum;
+/// HIGGS-2: the EFT Higgs with multi-TeV stops, and the B_s and heavy-Higgs limits (`HIGGS2_STAKE.md`).
+pub mod higgs2;
 pub mod split;
 
 pub mod triplet;

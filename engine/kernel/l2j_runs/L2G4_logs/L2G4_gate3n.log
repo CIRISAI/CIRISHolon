@@ -1,0 +1,9 @@
+N1 bits: PASS
+N2 the declared table: PASS  (kernel half; the referee half is run by pin3n)
+N3 the sum rule: PASS
+N4 the fence: PASS
+N5 the ledger: PASS
+N6 declared, and one holon: PASS
+N7 regime: PASS  (imports=0 pages=499->499; S0's, S1's and S2's gates (gate.mjs, gate3.mjs, gate2.mjs) are run separately)
+S3 kernel gates: 7/7
+N8 cost: wasm_bytes=138603

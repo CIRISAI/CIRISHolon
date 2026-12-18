@@ -30,6 +30,7 @@ pub mod bandprice_dial;
 pub mod route_r;
 pub mod order_limit;
 pub mod price_form1;
+pub mod price_form2;
 pub mod proton;
 pub mod rcharges;
 pub mod running;

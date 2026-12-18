@@ -1,0 +1,12 @@
+1a79f3223fec90affcb58b007554afff2ab07952b20e08edd3b5f022be78b2a3  kernel.wasm
+L2G1 trig   PASS  8205 calls
+L2G1 list   PASS  44 calls
+L2G1 sigma  PASS  1408 calls
+L2G1 point  PASS  1584 calls
+L2G1 fold   PASS  836 calls
+L2G1 dir    PASS  1848 calls
+L2G1 rule   PASS  21 calls
+L2G1 refuse PASS  11 calls
+GATE L2G1 PASS
+L2G4 regime (kernel side): PASS imports 0, pages 499 before, 499 after
+rc 0

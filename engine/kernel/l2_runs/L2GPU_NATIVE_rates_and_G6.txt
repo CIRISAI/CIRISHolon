@@ -1,0 +1,22 @@
+== build_port world 0 0 0
+{"layout":"port","world":[0,0,0],"level":2,"directions":38,"reps":64,"dirs":2432,"points":462080,"secs_run":2.1398,"pts_per_s":215945.6,"partials_bit_equal_to_wasm":"2432 of 2432","error_flags":0}
+rc=0
+== build_port world 0 85 0
+{"layout":"port","world":[0,85,0],"level":2,"directions":38,"reps":64,"dirs":2432,"points":462080,"secs_run":5.2702,"pts_per_s":87678.4,"partials_bit_equal_to_wasm":"2432 of 2432","error_flags":0}
+rc=0
+== build_native world 0 0 0
+{"layout":"native","world":[0,0,0],"level":2,"directions":38,"reps":64,"dirs":2432,"points":462080,"secs_run":0.6312,"pts_per_s":732022,"partials_bit_equal_to_wasm":"2432 of 2432","error_flags":0}
+rc=0
+== build_native world 0 85 0
+{"layout":"native","world":[0,85,0],"level":2,"directions":38,"reps":64,"dirs":2432,"points":462080,"secs_run":1.6094,"pts_per_s":287113.7,"partials_bit_equal_to_wasm":"2432 of 2432","error_flags":0}
+rc=0
+== gate6 bits, native
+L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+L2G6 sigma  PASS  1408 calls, 1408 bit-equal to the referee's pin, 1408 to the WASM kernel, error flags 0
+L2G6 point  PASS  1562 calls, 1562 bit-equal to the referee's pin, 1562 to the WASM kernel, error flags 0
+L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+L2G6 dir    PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
+GATE L2G6 (scripts) PASS
+rc=0

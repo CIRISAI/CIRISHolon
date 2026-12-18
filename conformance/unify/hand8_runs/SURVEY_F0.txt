@@ -1,0 +1,27 @@
+HAND-8 survey, form F0, lam 1
+  node orbit 0: m = 0.0000000000, half-gap dist(m, pi Z) = 0.000000
+  node orbit 1: m = 1.1666666667, half-gap dist(m, pi Z) = 1.166667
+  node orbit 2: m = 2.5000000000, half-gap dist(m, pi Z) = 0.641593
+  node orbit 3: m = 2.6666666667, half-gap dist(m, pi Z) = 0.474926
+  node orbit 4: m = 5.3333333333, half-gap dist(m, pi Z) = 0.949852
+  node orbit 5: m = 8.0000000000, half-gap dist(m, pi Z) = 1.424778
+  node orbit 6: m = 6.0000000000, half-gap dist(m, pi Z) = 0.283185
+  node orbit 7: m = 6.0000000000, half-gap dist(m, pi Z) = 0.283185
+  node orbit 8: m = 1.6193265115, half-gap dist(m, pi Z) = 1.522266
+  node orbit 9: m = 7.9085375335, half-gap dist(m, pi Z) = 1.516240
+G-Z0: 53 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.11104 x 4 at (0.5197, -0.5197, 0.5197) pi
+  half-gap 0.11178 x 4 at (-0.5196, 0.5196, -0.5196) pi
+  half-gap 0.34744 x 12 at (-0.6665, -0.1475, 0.1475) pi
+  half-gap 0.45680 x 12 at (0.9926, 0.0718, -0.0718) pi
+  half-gap 0.69519 x 4 at (-0.3008, 0.3008, 0.3008) pi
+  half-gap 0.76239 x 6 at (-1.0000, 0.1985, -1.0000) pi
+  half-gap 0.97525 x 6 at (-0.2738, -0.0000, -0.0000) pi
+  half-gap 1.19015 x 4 at (0.2583, 0.2583, 0.2583) pi
+  strips: through the minima 0.06864; the 3 x 48^2 family smallest 0.06873, 1 % 0.1316, median 0.5006; through the 20 ridge points 1.21687 (52 not converged); delta 0.06864
+  grid: N = 288, N' = 256, N'' = 224; Newton runs not converged 122 (smallest half-gap at their seeds 1.2879)
+  points: exterior N^3 = 2.3888e7, N'^3 = 1.6777e7, N''^3 = 1.1239e7
+  G-Z3 forecast: 1.98e-6 at N'' = 224, 2.35e-7 at N' = 256, 2.77e-8 at N = 288
+G-Z8: g_f = 0.11104; r_c = max(0.1, 2 g / 3) = 0.1000; bar 0.99 g = 0.10993; denominator bound 1 / (2 sin(0.99 g)) = 4.5574
+ridges: 20 points; smallest half-gap 1.2583; smallest half-gap minus the bound 3.454e-6 (>= -1e-12); smallest bound 1.2578 (>= 0.95, else held by the strip); half-gap >= g_f: true
+G-Z0 bar g_f >= 0.05: green

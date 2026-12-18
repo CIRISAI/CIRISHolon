@@ -1,0 +1,26 @@
+HAND-8 survey, form F3, lam 1
+  node orbit 0: m = 0.0000000000, half-gap dist(m, pi Z) = 0.000000
+  node orbit 1: m = 0.7588734568, half-gap dist(m, pi Z) = 0.758873
+  node orbit 2: m = 0.9687500000, half-gap dist(m, pi Z) = 0.968750
+  node orbit 3: m = 0.9876543210, half-gap dist(m, pi Z) = 0.987654
+  node orbit 4: m = 0.9998475842, half-gap dist(m, pi Z) = 0.999848
+  node orbit 5: m = 0.9999981183, half-gap dist(m, pi Z) = 0.999998
+  node orbit 6: m = 0.9997145427, half-gap dist(m, pi Z) = 0.999715
+  node orbit 7: m = 0.9997145427, half-gap dist(m, pi Z) = 0.999715
+  node orbit 8: m = 0.8295124410, half-gap dist(m, pi Z) = 0.829512
+  node orbit 9: m = 0.9999920272, half-gap dist(m, pi Z) = 0.999992
+G-Z0: 31 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.73792 x 6 at (-0.3123, -0.0000, -0.0000) pi
+  half-gap 0.96864 x 6 at (0.0000, -0.0000, -0.6648) pi
+  half-gap 0.98765 x 3 at (-1.0000, -0.0000, -0.0000) pi
+  half-gap 0.99971 x 8 at (-0.4997, 0.4997, 0.4997) pi
+  half-gap 0.99985 x 3 at (-1.0000, -1.0000, 0.0000) pi
+  half-gap 0.99999 x 4 at (-0.7879, -0.7879, -0.7879) pi
+  half-gap 1.00000 x 1 at (-1.0000, -1.0000, -1.0000) pi
+  strips: through the minima 0.26806; the 3 x 48^2 family smallest 0.27049, 1 % 0.3018, median 1.1961; through the 20 ridge points 0.30345 (0 not converged); delta 0.26806
+  grid: N = 128, N' = 96, N'' = 64; Newton runs not converged 672 (smallest half-gap at their seeds 1.2003)
+  points: exterior N^3 = 2.0972e6, N'^3 = 8.8474e5, N''^3 = 2.6214e5
+  G-Z3 forecast: 3.52e-7 at N'' = 64, 8.12e-11 at N' = 96, 1.76e-14 at N = 128
+G-Z8: g_f = 0.73792; r_c = max(0.1, 2 g / 3) = 0.4919; bar 0.99 g = 0.73054; denominator bound 1 / (2 sin(0.99 g)) = 0.7493
+ridges: 20 points; smallest half-gap 0.7754; smallest half-gap minus the bound 1.053e-4 (>= -1e-12); smallest bound 0.7737 (>= 0.95, else held by the strip); half-gap >= g_f: true
+G-Z0 bar g_f >= 0.05: green

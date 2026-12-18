@@ -1,0 +1,45 @@
+G-Z1 on HAND-8's forms, host, 2026-12-14 10:15, RED on F3, before SPEC_HAND8_MASS amendment 2 (7979a1e7). Binary hand6_checks sha256 572d49fe418d110b06bfcadf3df5038d803fee5639676fb0976a9ec23563e346, built from this commit's source (dc1599fc plus the jet's form, ph1/ph2 at the 1e-3 / 1e-2 switches); rebuilt 11:30 to the same digest. The output below is as it came.
+
+grace-sched: 101550-27dec0 queued: holon:hand8 G-Z1 host, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 101550-27dec0 running (cap 3.5 GB, KSM merge on): nice -n 19 bash -c for f in 0 3 5; do echo "## gz1 1.0 --form $f"; /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz1 1.0 --form $f; echo exit $?; done; echo '## gz1 1.0 --for
+## gz1 1.0 --form 0
+G-Z1 lam 1: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.346e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.838e-6
+  uniform: on the mode's scale largest 5.396e-9, modes above 1e-7: 0; per combination largest 1.022e-8
+  |k| = 0.01: on the mode's scale largest 1.277e-8, modes above 1e-7: 0; per combination largest 2.838e-6
+  |k| = 0.003: on the mode's scale largest 1.346e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.522e-6
+  near-closings: on the mode's scale largest 8.420e-9, modes above 1e-7: 0; per combination largest 8.025e-7
+exit 0
+## gz1 1.0 --form 3
+G-Z1 lam 1: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.213e-7 (mode 476) against 1e-7: RED; per combination (beside) 2.832e-6
+  uniform: on the mode's scale largest 2.213e-7, modes above 1e-7: 16; per combination largest 2.213e-7
+  |k| = 0.01: on the mode's scale largest 1.275e-8, modes above 1e-7: 0; per combination largest 2.832e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.094e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.525e-6
+  near-closings: on the mode's scale largest 7.959e-8, modes above 1e-7: 0; per combination largest 7.959e-8
+exit 1
+## gz1 1.0 --form 5
+G-Z1 lam 1: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.344e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.843e-6
+  uniform: on the mode's scale largest 6.061e-9, modes above 1e-7: 0; per combination largest 1.175e-8
+  |k| = 0.01: on the mode's scale largest 1.278e-8, modes above 1e-7: 0; per combination largest 2.843e-6
+  |k| = 0.003: on the mode's scale largest 1.344e-8, modes above 1e-7: 0; per combination largest 1.094e-6
+  |k| = 0.001: on the mode's scale largest 1.305e-8, modes above 1e-7: 0; per combination largest 2.520e-6
+  near-closings: on the mode's scale largest 3.444e-9, modes above 1e-7: 0; per combination largest 9.354e-8
+exit 0
+## gz1 1.0 --form 5 --plant-phi1
+G-Z1 lam 1 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.583e-1 (mode 606) against 1e-7: RED; per combination (beside) 1.152e0
+  uniform: on the mode's scale largest 2.583e-1, modes above 1e-7: 1000; per combination largest 1.152e0
+  |k| = 0.01: on the mode's scale largest 1.278e-8, modes above 1e-7: 0; per combination largest 2.843e-6
+  |k| = 0.003: on the mode's scale largest 1.344e-8, modes above 1e-7: 0; per combination largest 1.094e-6
+  |k| = 0.001: on the mode's scale largest 1.305e-8, modes above 1e-7: 0; per combination largest 2.520e-6
+  near-closings: on the mode's scale largest 2.507e-3, modes above 1e-7: 200; per combination largest 5.359e-2
+exit 1
+## gz1 1.0 --form 3 --plant-phi1
+G-Z1 lam 1 [P-Z1b: phi1 without z^2]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 9.771e-3 (mode 469) against 1e-7: RED; per combination (beside) 4.141e-2
+  uniform: on the mode's scale largest 9.771e-3, modes above 1e-7: 149; per combination largest 4.141e-2
+  |k| = 0.01: on the mode's scale largest 1.275e-8, modes above 1e-7: 0; per combination largest 2.832e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.094e-6
+  |k| = 0.001: on the mode's scale largest 1.307e-8, modes above 1e-7: 0; per combination largest 2.525e-6
+  near-closings: on the mode's scale largest 2.321e-3, modes above 1e-7: 163; per combination largest 2.321e-3
+exit 1
+grace-sched: 101550-27dec0 done: rc 0, 96 s, need 0 GB (memory.peak 0, estimate 2)

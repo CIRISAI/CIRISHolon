@@ -1,0 +1,520 @@
+//! HAND-5 electron: the referee's gates on its matrices (`engine/kernel/SPEC_HAND5_ELECTRON.md` section 7: H5E-G2, G3, G4, G5,
+//! G6, G9, and the referee's plants). Usage: `hand5e_checks [g2|g3|g4|g5|g6|g9|carrier|all]`. Reads the fixed point files of
+//! `conformance/unify/hand5_runs/`. Prints `GATE <tag> PASS|FAIL <numbers>` lines.
+
+use holon_unify::hand5::{Carrier, Plant5, M4};
+use holon_unify::hand5e::{route_r_abs, route_r_g, sigma_closed_c, sigma_ref_w, Elec, PlantE, G2B_ROUNDINGS};
+use holon_unify::lorentz::{C, M2};
+use holon_unify::lorentz3::{beat_list, beat_rev_list, sigma_total_band, vs_of, walk_matrix, PlantOpts};
+
+fn runs_dir() -> std::path::PathBuf {
+    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../conformance/unify/hand5_runs")
+}
+
+fn read_pts(name: &str) -> Vec<Vec<f64>> {
+    let t = std::fs::read_to_string(runs_dir().join(name)).expect(name);
+    t.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).map(|l| l.split_whitespace().map(|x| x.parse().unwrap()).collect()).collect()
+}
+
+struct Lcg(u64);
+impl Lcg {
+    fn u(&mut self) -> f64 {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((self.0 >> 11) as f64) / (1u64 << 53) as f64
+    }
+    fn s(&mut self, h: f64) -> f64 {
+        (2.0 * self.u() - 1.0) * h
+    }
+    fn dir(&mut self) -> [f64; 3] {
+        loop {
+            let v = [self.s(1.0), self.s(1.0), self.s(1.0)];
+            let n = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+            if n > 0.2 && n <= 1.0 {
+                return [v[0] / n, v[1] / n, v[2] / n];
+            }
+        }
+    }
+}
+
+/// `s(l) = (1/2) Re tr U(l/2)`; the first band `F` is `s > 0` around the origin.
+fn sval(l: [f64; 3]) -> f64 {
+    vs_of(walk_matrix(&beat_list(), [0.5 * l[0], 0.5 * l[1], 0.5 * l[2]])).1
+}
+fn fold(n: [f64; 3]) -> f64 {
+    let mut r = 0.0;
+    while sval([r * n[0], r * n[1], r * n[2]]) > 0.0 {
+        r += 0.01;
+    }
+    let (mut a, mut b) = (r - 0.01, r);
+    for _ in 0..60 {
+        let m = 0.5 * (a + b);
+        if sval([m * n[0], m * n[1], m * n[2]]) > 0.0 { a = m } else { b = m }
+    }
+    a
+}
+fn pts_in_f(seed: u64, n: usize) -> Vec<[f64; 3]> {
+    let mut g = Lcg(seed);
+    (0..n)
+        .map(|_| {
+            let d = g.dir();
+            let r = g.u() * fold(d);
+            [r * d[0], r * d[1], r * d[2]]
+        })
+        .collect()
+}
+
+fn rel(a: &M4, b: &M4) -> f64 {
+    a.sub(b).maxnorm() / b.maxnorm().max(1.0)
+}
+
+fn block(m: &M4, b: usize) -> M2 {
+    let mut r = M2::ZERO;
+    for i in 0..2 {
+        for j in 0..2 {
+            r.m[i][j] = m.m[2 * b + i][2 * b + j];
+        }
+    }
+    r
+}
+fn rel2(a: &M2, b: &M2) -> f64 {
+    let d = a.sub(*b);
+    let mx = |x: &M2| (0..2).flat_map(|i| (0..2).map(move |j| (i, j))).map(|(i, j)| x.m[i][j].norm2().sqrt()).fold(0.0, f64::max);
+    mx(&d) / mx(b).max(1.0)
+}
+
+/// Amendment 1 section 3: (a) the thing block against Route R on P, and g at the scaled bar; (b) the mirror block against Route R
+/// on the reversed list at (-p, -l).
+fn g2_with(pl: PlantE, quiet: bool) -> (f64, f64, f64) {
+    let e = Elec::new(0.0, pl, false);
+    let po = PlantOpts::default();
+    let (f, r) = (beat_list(), beat_rev_list());
+    let mut pts: Vec<[f64; 3]> = read_pts("points_gw1.txt").iter().map(|v| [v[0], v[1], v[2]]).collect();
+    pts.extend(pts_in_f(0x4835_2029, 256));
+    let (mut wa, mut wb, mut wg) = (0.0f64, 0.0f64, 0.0f64);
+    for l in &pts {
+        let mut cases: Vec<(f64, [f64; 3])> = vec![(1.0, [0.0; 3]), (1.0 + 1e-3, [0.0; 3]), (1.0 - 1e-3, [0.0; 3])];
+        for j in 0..3 {
+            let mut p = [0.0; 3];
+            p[j] = 1e-3;
+            cases.push((1.0, p));
+        }
+        for (z, p) in cases {
+            let s4 = e.sigma(z, p, *l);
+            wa = wa.max(rel2(&block(&s4, 0), &sigma_total_band(&f, z, p, *l, &po)));
+            let (pm, lm) = ([-p[0], -p[1], -p[2]], [-l[0], -l[1], -l[2]]);
+            let rb = sigma_total_band(&r, z, pm, lm, &po);
+            // amendment 2 section 3: per entry, |difference| / max(n 2^-52 S + 2 dw S_w, 1e-12 max(1, |Sigma|))
+            let ab = route_r_abs(&r, z, pm, lm);
+            let mb = block(&s4, 1);
+            let mx = (0..2).flat_map(|i| (0..2).map(move |j| (i, j))).map(|(i, j)| rb.m[i][j].norm2().sqrt()).fold(0.0, f64::max);
+            let floor = 1e-12 * mx.max(1.0);
+            let mut x = 0.0f64;
+            for i in 0..2 {
+                for j in 0..2 {
+                    let bar = (G2B_ROUNDINGS * f64::EPSILON * ab.s[i][j] + 2.0 * ab.dw * ab.sw[i][j]).max(floor);
+                    x = x.max((mb.m[i][j] - rb.m[i][j]).norm2().sqrt() / bar);
+                }
+            }
+            if x > wb && std::env::var("H5E_WHERE").is_ok() {
+                println!("  G2(b) new worst {:.3e} of the bar at z={} p={:?} |l|={:.3e} |Sigma|={:.3e} S00={:.3e} dw={:.3e} Sw00={:.3e} absdiff={:.3e}",
+                    x, z, p, (l[0]*l[0]+l[1]*l[1]+l[2]*l[2]).sqrt(), mx, ab.s[0][0], ab.dw, ab.sw[0][0], rel2(&mb, &rb) * mx.max(1.0));
+            }
+            wb = wb.max(x);
+        }
+        if !quiet {
+            let (a, b, sa, sb) = e.derivative(*l, 1.0);
+            let (hz, hp) = e.steps(*l, 1.0);
+            let rr = route_r_g(*l);
+            for j in 0..3 {
+                wg = wg.max((a + b[j] - rr[j]).abs() / (1e-12 * (sa / hz + sb[j] / (3.0 * hp))));
+            }
+        }
+    }
+    (wa, wb, wg)
+}
+
+/// G2(b) at one point for the unplanted and the MIRORD electron: |difference| and bar per entry (amendment 2's table).
+fn g2_at() {
+    let l = [-0.0007554055628220929, -0.0036451118089283236, 0.0018236134291767985];
+    let po = PlantOpts::default();
+    let r = beat_rev_list();
+    for (z, p) in [(1.0, [0.0, 0.001, 0.0]), (1.0, [0.0, 0.0, 0.0])] {
+        let (pm, lm) = ([-p[0], -p[1], -p[2]], [-l[0], -l[1], -l[2]]);
+        let rb = sigma_total_band(&r, z, pm, lm, &po);
+        let ab = route_r_abs(&r, z, pm, lm);
+        let mx = (0..2).flat_map(|i| (0..2).map(move |j| (i, j))).map(|(i, j)| rb.m[i][j].norm2().sqrt()).fold(0.0, f64::max);
+        for (name, pl) in [("staked", PlantE::default()), ("MIRORD", PlantE { mirord: true, ..PlantE::default() })] {
+            let mb = block(&Elec::new(0.0, pl, false).sigma(z, p, l), 1);
+            let (mut wd, mut wbar, mut wr) = (0.0f64, 0.0f64, 0.0f64);
+            for i in 0..2 {
+                for j in 0..2 {
+                    let bar = (G2B_ROUNDINGS * f64::EPSILON * ab.s[i][j] + 2.0 * ab.dw * ab.sw[i][j]).max(1e-12 * mx.max(1.0));
+                    let d = (mb.m[i][j] - rb.m[i][j]).norm2().sqrt();
+                    if d / bar > wr {
+                        wr = d / bar;
+                        wd = d;
+                        wbar = bar;
+                    }
+                }
+            }
+            println!("  G2(b) at |l|=4.145e-3, z={}, p={:?}, |Sigma|={:.4e}: {} |difference| {:.4e}, bar {:.4e} (n 2^-52 S part {:.4e}, w part {:.4e}), ratio {:.4e}",
+                z, p, mx, name, wd, wbar, G2B_ROUNDINGS * f64::EPSILON * ab.s[0][0], 2.0 * ab.dw * ab.sw[0][0], wr);
+        }
+    }
+}
+
+fn g2() -> bool {
+    let (wa, wb, wg) = g2_with(PlantE::default(), false);
+    let pa = wa <= 1e-12 && wg <= 1.0;
+    let pb = wb <= 1.0;
+    println!("GATE H5E-G2(a) {} lambda=0, 276 points x 6 (Z, p): thing block vs Route R on P worst {:.3e} (bar 1e-12 max(1,|v|)); g vs g_all worst {:.3e} of the scaled bar 1e-12 (SA/hz + SB/(3hp))",
+        if pa { "PASS" } else { "FAIL" }, wa, wg);
+    println!("GATE H5E-G2(b) {} lambda=0: mirror block vs Route R on beat_rev_list at (-p, -l): worst |difference| = {:.3e} of its bar max(n 2^-52 S + 2 dw S_w, 1e-12 max(1,|Sigma|)), n = {}", if pb { "PASS" } else { "FAIL" }, wb, G2B_ROUNDINGS);
+    let (_, mb, _) = g2_with(PlantE { mirord: true, ..PlantE::default() }, true);
+    let caught = mb > 1.0;
+    println!("PLANT MIRORD {} H5E-G2(b) worst {:.3e} of the bar (must exceed 1)", if caught { "CAUGHT" } else { "MISSED" }, mb);
+    let (_, w8, _) = g2_with(PlantE { pw8: true, ..PlantE::default() }, true);
+    println!("  (reported) P-W8 on H5E-G2(b): {:.3e}", w8);
+    pa && pb && caught
+}
+
+fn g3() -> bool {
+    let pts = read_pts("points_gw3.txt");
+    let mut g = Lcg(0x4835_3003);
+    let mut ok = true;
+    for rev in [false, true] {
+        let e = Elec::new(1.0, PlantE::default(), rev);
+        let mut worst = 0.0f64;
+        for v in &pts {
+            let c = [g.s(1.0), g.s(1.0), g.s(1.0)];
+            worst = worst.max(e.ward_frames([v[3], v[4], v[5]], [v[0], v[1], v[2]], c));
+        }
+        let pass = worst < 1e-12;
+        ok &= pass;
+        println!("GATE H5E-G3 {} frame Ward, four runs, lambda=1, {} list: worst {:.3e} (bar 1e-12)", if pass { "PASS" } else { "FAIL" }, if rev { "reversed" } else { "P" }, worst);
+    }
+    for (name, pl) in [
+        ("NOE", PlantE { noe: true, ..PlantE::default() }),
+        ("P-W2", PlantE { undressed: true, ..PlantE::default() }),
+    ] {
+        // amendment 2 section 4: MIRORD's gate is G2(b) alone (a gauge-invariant chain; G3 cannot see it)
+        let e = Elec::new(1.0, pl, false);
+        let mut worst = 0.0f64;
+        for v in &pts {
+            worst = worst.max(e.ward_frames([v[3], v[4], v[5]], [v[0], v[1], v[2]], [0.3, -0.7, 0.4]));
+        }
+        let caught = worst > 1e-3;
+        ok &= caught;
+        println!("PLANT {} {} H5E-G3 residual {:.3e} (must exceed 1e-3)", name, if caught { "CAUGHT" } else { "MISSED" }, worst);
+    }
+    ok
+}
+
+fn g4() -> bool {
+    let mut g = Lcg(0x4835_3004);
+    let mut ok = true;
+    let mut cases = Vec::new();
+    for i in 0..100 {
+        let lam = [0.0, 0.25, 1.0][i % 3];
+        let l = [g.s(1.3), g.s(1.3), g.s(1.3)];
+        let p = if i % 2 == 0 { [0.0; 3] } else { [g.s(0.02), g.s(0.02), g.s(0.02)] };
+        let zb = if i % 4 < 2 { C::new(0.7, 0.0) } else { C::new(0.8, 0.15) };
+        cases.push((lam, l, p, zb));
+    }
+    let mut worst = 0.0f64;
+    for &(lam, l, p, zb) in &cases {
+        let e = Elec::new(lam, PlantE::default(), false);
+        worst = worst.max(rel(&sigma_closed_c(&e, zb, p, l), &sigma_ref_w(&e, zb, p, l, 1200)));
+    }
+    let pass = worst <= 1e-10;
+    ok &= pass;
+    println!("GATE H5E-G4 {} closed form vs time domain at 100 points: worst {:.3e} (bar 1e-10)", if pass { "PASS" } else { "FAIL" }, worst);
+    for (name, pl) in [
+        ("LEFTE0", PlantE { lefte0: true, ..PlantE::default() }),
+        ("SWAPB", PlantE { swapb: true, ..PlantE::default() }),
+        ("NOEPAIR", PlantE { noepair: true, ..PlantE::default() }),
+    ] {
+        let mut w = 0.0f64;
+        for &(lam, l, p, zb) in cases.iter().filter(|c| c.0 > 0.0).take(20) {
+            let e = Elec::new(lam, pl, false);
+            w = w.max(rel(&sigma_closed_c(&e, zb, p, l), &sigma_ref_w(&e, zb, p, l, 1200)));
+        }
+        let caught = w > 1e-6;
+        ok &= caught;
+        println!("PLANT {} {} H5E-G4 worst {:.3e} (must exceed 1e-6)", name, if caught { "CAUGHT" } else { "MISSED" }, w);
+    }
+    ok
+}
+
+fn dirs26() -> Vec<[f64; 3]> {
+    let mut v = Vec::new();
+    for a in -1i32..=1 {
+        for b in -1i32..=1 {
+            for c in -1i32..=1 {
+                if (a, b, c) != (0, 0, 0) {
+                    let n = ((a * a + b * b + c * c) as f64).sqrt();
+                    v.push([a as f64 / n, b as f64 / n, c as f64 / n]);
+                }
+            }
+        }
+    }
+    v
+}
+
+fn g5() -> bool {
+    let e1 = Elec::new(1.0, PlantE::default(), false);
+    let e0 = Elec::new(0.0, PlantE::default(), false);
+    let mut worst = f64::INFINITY;
+    let mut dmax = [0.0f64; 2];
+    for d in dirs26() {
+        let dd = |r: f64| {
+            let l = [r * d[0], r * d[1], r * d[2]];
+            let (a, b) = (e1.g_all(l), e0.g_all(l));
+            (0..3).map(|j| (a[j] - b[j]).abs()).fold(0.0, f64::max)
+        };
+        let (d3, d4) = (dd(1e-3), dd(1e-4));
+        dmax[0] = dmax[0].max(d3);
+        dmax[1] = dmax[1].max(d4);
+        worst = worst.min((d3 / d4).ln() / 10f64.ln());
+    }
+    let pass = worst >= -1.5;
+    println!("GATE H5E-G5 {} origin: slope of max_j |g(lam=1) - g(lam=0)| from r = 1e-3 to 1e-4, smallest over 26 directions = {:.4} (green at >= -1.5); max D(1e-3) = {:.3e}, D(1e-4) = {:.3e}",
+        if pass { "PASS" } else { "FAIL" }, worst, dmax[0], dmax[1]);
+    pass
+}
+
+/// The scalar's relation at several q and both signs (reported; the amendment's form under test).
+fn g6_scan() {
+    let pts = read_pts("points_gw8.txt");
+    let e = Elec::new(1.0, PlantE::default(), false);
+    let mut tz = M4::id();
+    tz.m[2][2] = C::new(-1.0, 0.0);
+    tz.m[3][3] = C::new(-1.0, 0.0);
+    let mut tx = M4::ZERO;
+    for s in 0..2 {
+        tx.m[s][2 + s] = C::ONE;
+        tx.m[2 + s][s] = C::ONE;
+    }
+    let a = tx.mul(&tz);
+    let ai = tz.mul(&tx);
+    for qm in [0.05, 0.005, 0.0005] {
+        let (mut wm, mut wp, mut vmax) = (0.0f64, 0.0f64, 0.0f64);
+        for (i, v) in pts.iter().take(200).enumerate() {
+            let k = [v[0], v[1], v[2]];
+            let mut q = [0.0; 3];
+            q[i % 3] = qm;
+            let kq = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+            let vf = e.run_vertices(q, k, false);
+            let vb = e.run_vertices([-q[0], -q[1], -q[2]], kq, false);
+            let mut x = M4::ZERO;
+            let mut y = M4::ZERO;
+            for r in 0..4 {
+                x = x.add(&vf[r][0]);
+                y = y.add(&vb[r][0]);
+            }
+            let rhs = a.mul(&y).mul(&ai);
+            wm = wm.max(x.adj().add(&rhs).maxnorm());
+            wp = wp.max(x.adj().sub(&rhs).maxnorm());
+            vmax = vmax.max(x.maxnorm());
+        }
+        println!("  G6 scalar scan q={:.0e}: |V^+ + A V A^-1| {:.3e}, |V^+ - A V A^-1| {:.3e}, max |V| {:.3e}", qm, wm, wp, vmax);
+    }
+}
+
+fn g6_with(pl: PlantE) -> (f64, f64, f64) {
+    let pts = read_pts("points_gw8.txt");
+    let e = Elec::new(1.0, pl, false);
+    let mut tz = M4::id();
+    tz.m[2][2] = C::new(-1.0, 0.0);
+    tz.m[3][3] = C::new(-1.0, 0.0);
+    let mut tx = M4::ZERO;
+    for s in 0..2 {
+        tx.m[s][2 + s] = C::ONE;
+        tx.m[2 + s][s] = C::ONE;
+    }
+    let a = tx.mul(&tz);
+    let ai = tz.mul(&tx);
+    let mut worst = 0.0f64;
+    let mut worst_s = 0.0f64;
+    let mut worst_w = 0.0f64;
+    for (i, v) in pts.iter().enumerate() {
+        let k = [v[0], v[1], v[2]];
+        let w = e.w(k);
+        worst_w = worst_w.max(tz.mul(&w).mul(&tz).sub(&tx.mul(&w.adj()).mul(&tx)).maxnorm());
+        let mut q = [0.0; 3];
+        q[i % 3] = 0.05;
+        let kq = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+        let vf = e.run_vertices(q, k, false);
+        let vb = e.run_vertices([-q[0], -q[1], -q[2]], kq, false);
+        for f in 0..4 {
+            let mut x = M4::ZERO;
+            let mut y = M4::ZERO;
+            for r in 0..4 {
+                x = x.add(&vf[r][f]);
+                y = y.add(&vb[r][f]);
+            }
+            // amendment 1 section 2: the scalar with the minus sign, the links with the plus sign
+            let rhs = a.mul(&y).mul(&ai);
+            if f == 0 {
+                worst_s = worst_s.max(x.adj().add(&rhs).maxnorm());
+            } else {
+                worst = worst.max(x.adj().sub(&rhs).maxnorm());
+            }
+        }
+    }
+    (worst_w, worst_s, worst)
+}
+
+/// Amendment 2 section 2: at q = 5e-3 and 5e-4, the scalar's minus-sign residual at most K q (K = 3, derived), the plus-sign
+/// residual above |V| at every point, the links within 1e-12 (also at q = 0.05). Returns (minus worst / (K q), plus worst
+/// margin min(plus / |V|), links worst) over the points and both q.
+fn g6_amend2(pl: PlantE) -> (f64, f64, f64, Vec<(f64, f64)>) {
+    let pts = read_pts("points_gw8.txt");
+    let e = Elec::new(1.0, pl, false);
+    let mut tz = M4::id();
+    tz.m[2][2] = C::new(-1.0, 0.0);
+    tz.m[3][3] = C::new(-1.0, 0.0);
+    let mut tx = M4::ZERO;
+    for s in 0..2 {
+        tx.m[s][2 + s] = C::ONE;
+        tx.m[2 + s][s] = C::ONE;
+    }
+    let a = tx.mul(&tz);
+    let ai = tz.mul(&tx);
+    const K: f64 = 3.0;
+    let (mut wm, mut wp, mut wl) = (0.0f64, f64::INFINITY, 0.0f64);
+    let mut per_q = Vec::new();
+    for qm in [5e-3, 5e-4, 5e-2] {
+        let mut wmq = 0.0f64;
+        for (i, v) in pts.iter().enumerate() {
+            let k = [v[0], v[1], v[2]];
+            let mut q = [0.0; 3];
+            q[i % 3] = qm;
+            let kq = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+            let vf = e.run_vertices(q, k, false);
+            let vb = e.run_vertices([-q[0], -q[1], -q[2]], kq, false);
+            for f in 0..4 {
+                let mut x = M4::ZERO;
+                let mut y = M4::ZERO;
+                for r in 0..4 {
+                    x = x.add(&vf[r][f]);
+                    y = y.add(&vb[r][f]);
+                }
+                let rhs = a.mul(&y).mul(&ai);
+                if f == 0 {
+                    if qm < 0.01 {
+                        let m = x.adj().add(&rhs).maxnorm() / (K * qm);
+                        wm = wm.max(m);
+                        wmq = wmq.max(m * K * qm);
+                        wp = wp.min(x.adj().sub(&rhs).maxnorm() / x.maxnorm());
+                    }
+                } else {
+                    wl = wl.max(x.adj().sub(&rhs).maxnorm());
+                }
+            }
+        }
+        if qm < 0.01 {
+            per_q.push((qm, wmq));
+        }
+    }
+    (wm, wp, wl, per_q)
+}
+
+fn g6() -> bool {
+    let (wm, wp, wl, pq) = g6_amend2(PlantE::default());
+    let pass = wm <= 1.0 && wp > 1.0 && wl <= 1e-12;
+    println!("GATE H5E-G6 {} (amendment 2) scalar minus-sign residual worst {:.4} of K q (K = 3) over q = 5e-3, 5e-4 [{:.4e} at {:e}, {:.4e} at {:e}]; plus-sign residual at least {:.4} |V|; links worst {:.3e} (bar 1e-12), 1000 points",
+        if pass { "PASS" } else { "FAIL" }, wm, pq[0].1, pq[0].0, pq[1].1, pq[1].0, wp, wl);
+    let (m8, _, _, pq8) = g6_amend2(PlantE { pw8: true, ..PlantE::default() });
+    let caught = pq8.iter().all(|&(q, r)| r > 3.0 * q);
+    println!("PLANT P-W8 {} H5E-G6 scalar minus-sign residual {:.4e} at {:e}, {:.4e} at {:e} ({:.1} of K q at worst; must exceed K q at both)",
+        if caught { "CAUGHT" } else { "MISSED" }, pq8[0].1, pq8[0].0, pq8[1].1, pq8[1].0, m8);
+    pass && caught
+}
+
+fn g7w() -> bool {
+    let pts = read_pts("points_gw3.txt");
+    let run = |pl: PlantE| {
+        let e = Elec::new(1.0, pl, false);
+        let mut w = 0.0f64;
+        for v in &pts {
+            for f in 0..4 {
+                w = w.max(e.ward2([v[3], v[4], v[5]], [v[0], v[1], v[2]], f));
+            }
+        }
+        w
+    };
+    let w = run(PlantE::default());
+    let pass = w < 1e-12;
+    println!("GATE H5E-G7w {} second-order Ward identity, lambda=1, 20 points x 4 fields: worst {:.3e} (bar 1e-12)", if pass { "PASS" } else { "FAIL" }, w);
+    let w2 = run(PlantE { noe2: true, ..PlantE::default() });
+    let caught = w2 > 1e-3;
+    println!("PLANT NOE2 {} H5E-G7w worst {:.3e} (must exceed 1e-3)", if caught { "CAUGHT" } else { "MISSED" }, w2);
+    pass && caught
+}
+
+fn g9() {
+    let e = Elec::new(1.0, PlantE::default(), false);
+    let mut g = Lcg(0x5e1f);
+    println!("H5E-G9 the steps' self-check at 10 points of [-0.55, 0.55]^3, lambda = 1 (h against h/2), reported:");
+    for _ in 0..10 {
+        let l = [g.s(0.55), g.s(0.55), g.s(0.55)];
+        let (a1, b1, _, _) = e.derivative(l, 1.0);
+        let (a2, b2, _, _) = e.derivative(l, 0.5);
+        let r = |x: f64, y: f64| (x - y).abs() / x.abs().max(y.abs()).max(1e-300);
+        println!("  l=({:+.4},{:+.4},{:+.4}) A={:+.12e} relA={:.1e} B=({:+.6e},{:+.6e},{:+.6e}) relB={:.1e},{:.1e},{:.1e}",
+            l[0], l[1], l[2], a1, r(a1, a2), b1[0], b1[1], b1[2], r(b1[0], b2[0]), r(b1[1], b2[1]), r(b1[2], b2[2]));
+    }
+}
+
+fn carrier() -> bool {
+    let pts = read_pts("points_gw8.txt");
+    let mut worst = 0.0f64;
+    for lam in [0.0, 0.25, 1.0] {
+        let e = Elec::new(lam, PlantE::default(), false);
+        let c = Carrier::new(lam, Plant5::default(), false, false);
+        for v in pts.iter().take(200) {
+            let k = [v[0], v[1], v[2]];
+            worst = worst.max(e.w(k).sub(&c.w(k)).maxnorm());
+        }
+    }
+    let pass = worst <= 1e-13;
+    println!("CHECK carrier {} the electron's chain W against hand5::Carrier's at 600 points: worst {:.3e}", if pass { "PASS" } else { "FAIL" }, worst);
+    pass
+}
+
+fn main() {
+    let what = std::env::args().nth(1).unwrap_or_else(|| "all".into());
+    let mut ok = true;
+    if what == "carrier" || what == "all" {
+        ok &= carrier();
+    }
+    if what == "g2" || what == "all" {
+        ok &= g2();
+    }
+    if what == "g3" || what == "all" {
+        ok &= g3();
+    }
+    if what == "g4" || what == "all" {
+        ok &= g4();
+    }
+    if what == "g6" || what == "all" {
+        ok &= g6();
+    }
+    if what == "g2at" {
+        g2_at();
+    }
+    if what == "g6scan" {
+        g6_scan();
+    }
+    if what == "g7w" || what == "all" {
+        ok &= g7w();
+    }
+    if what == "g5" || what == "all" {
+        ok &= g5();
+    }
+    if what == "g9" || what == "all" {
+        g9();
+    }
+    println!("ALL {}", if ok { "PASS" } else { "FAIL" });
+}

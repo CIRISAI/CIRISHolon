@@ -36,6 +36,8 @@ pub mod loop1;
 pub mod beat2;
 pub mod h5e;
 pub mod ps;
+// PARTNER-SPEED-1 line L (kernel/SPEC_PARTNER_SPEED_L.md): the selectron point, bit referee of tier PSL.
+pub mod psl;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;

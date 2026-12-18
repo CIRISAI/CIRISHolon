@@ -1,0 +1,85 @@
+HAND-6 amendment 6, the host gates at 0.9400, 0.9450, 0.9475 (hand6_checks through grace-sched), 2026-12-14.
+
+## gz0 0.9400, exit 0
+G-Z0 lam 0.94: 65 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.25563 x 4 at (0.5507, -0.5507, 0.5507) pi
+  half-gap 0.26706 x 4 at (-0.5487, -0.5487, 0.5487) pi
+  half-gap 0.39282 x 12 at (-0.6647, -0.1740, 0.1740) pi
+  half-gap 0.56482 x 12 at (-0.9810, 0.1126, 0.1126) pi
+  half-gap 0.72570 x 4 at (0.3170, -0.3170, 0.3170) pi
+  half-gap 0.93508 x 6 at (-0.2788, 0.0000, -0.0000) pi
+  strips: through the minima 0.15404; the 3 x 48^2 family smallest 0.16044, 1 % 0.1875, median 0.5086; delta 0.15404; N = 160, N' = 128, N'' = 96; Newton runs not converged 296 (smallest half-gap at their seeds 1.2203)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 7.522e-6 (>= -1e-12); smallest bound 1.1823 (>= 0.95)
+  g_lam 0.25563 (2.556e-1) >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1704; 0.99 g = 0.25308
+
+## gz0 0.9450, exit 0
+G-Z0 lam 0.945: 65 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.24375 x 4 at (-0.5478, -0.5478, -0.5478) pi
+  half-gap 0.25339 x 4 at (-0.5461, -0.5461, 0.5461) pi
+  half-gap 0.38923 x 12 at (0.1718, 0.6649, 0.1718) pi
+  half-gap 0.55668 x 12 at (0.1095, 0.1095, -0.9821) pi
+  half-gap 0.72376 x 4 at (0.3154, 0.3154, -0.3154) pi
+  half-gap 0.92783 x 6 at (-1.0000, -0.2467, -1.0000) pi
+  strips: through the minima 0.15189; the 3 x 48^2 family smallest 0.15697, 1 % 0.1808, median 0.4979; delta 0.15189; N = 160, N' = 128, N'' = 96; Newton runs not converged 314 (smallest half-gap at their seeds 1.2218)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 6.604e-6 (>= -1e-12); smallest bound 1.1886 (>= 0.95)
+  g_lam 0.24375 (2.437e-1) >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1625; 0.99 g = 0.24131
+
+## gz0 0.9475, exit 0
+G-Z0 lam 0.9475: 65 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  half-gap 0.23777 x 4 at (-0.5463, -0.5463, -0.5463) pi
+  half-gap 0.24662 x 4 at (-0.5448, -0.5448, 0.5448) pi
+  half-gap 0.38741 x 12 at (-0.6650, -0.1706, 0.1706) pi
+  half-gap 0.55256 x 12 at (0.1079, 0.1079, -0.9827) pi
+  half-gap 0.72274 x 4 at (-0.3147, -0.3147, -0.3147) pi
+  half-gap 0.92049 x 6 at (1.0000, -0.2446, -1.0000) pi
+  strips: through the minima 0.15082; the 3 x 48^2 family smallest 0.15528, 1 % 0.1756, median 0.5019; delta 0.15082; N = 160, N' = 128, N'' = 96; Newton runs not converged 266 (smallest half-gap at their seeds 1.2227)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 6.146e-6 (>= -1e-12); smallest bound 1.1917 (>= 0.95)
+  g_lam 0.23777 (2.378e-1) >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.11104 and 0.0687 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1585; 0.99 g = 0.23540
+
+## gz1 0.9400 exit 0
+G-Z1 lam 0.94: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.345e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.841e-6
+  uniform: on the mode's scale largest 5.675e-9, modes above 1e-7: 0; per combination largest 1.183e-8
+  |k| = 0.01: on the mode's scale largest 1.275e-8, modes above 1e-7: 0; per combination largest 2.841e-6
+  |k| = 0.003: on the mode's scale largest 1.345e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.306e-8, modes above 1e-7: 0; per combination largest 2.514e-6
+  near-closings: on the mode's scale largest 9.961e-10, modes above 1e-7: 0; per combination largest 1.457e-8
+## gz2 0.9400 exit 0
+G-Z2 (i) lam 0.94: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.046e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.94: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.864e-1 (<= 1): green
+## gz8ii 0.9400 exit 0
+G-Z8 (ii) lam 0.94: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 941.821 (>= 500, or both below 1e-12): green
+## gz8i 0.9400 0.25563 160 128 96 exit 0
+G-Z8 (i) lam 0.94: 140596960 points with |k|_T >= r_c = 0.1704 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.25595 against 0.99 g = 0.25307: green
+## gz1 0.9450 exit 0
+G-Z1 lam 0.945: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.344e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.847e-6
+  uniform: on the mode's scale largest 5.316e-9, modes above 1e-7: 0; per combination largest 8.587e-9
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.847e-6
+  |k| = 0.003: on the mode's scale largest 1.344e-8, modes above 1e-7: 0; per combination largest 1.091e-6
+  |k| = 0.001: on the mode's scale largest 1.306e-8, modes above 1e-7: 0; per combination largest 2.518e-6
+  near-closings: on the mode's scale largest 9.088e-10, modes above 1e-7: 0; per combination largest 1.706e-8
+## gz2 0.9450 exit 0
+G-Z2 (i) lam 0.945: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.061e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.945: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.872e-1 (<= 1): green
+## gz8ii 0.9450 exit 0
+G-Z8 (ii) lam 0.945: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 891.410 (>= 500, or both below 1e-12): green
+## gz8i 0.9450 0.24375 160 128 96 exit 0
+G-Z8 (i) lam 0.945: 140686184 points with |k|_T >= r_c = 0.1625 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.24664 against 0.99 g = 0.24131: green
+## gz1 0.9475 exit 0
+G-Z1 lam 0.9475: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 1.346e-8 (mode 1132) against 1e-7: green; per combination (beside) 2.843e-6
+  uniform: on the mode's scale largest 6.492e-9, modes above 1e-7: 0; per combination largest 9.594e-9
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.843e-6
+  |k| = 0.003: on the mode's scale largest 1.346e-8, modes above 1e-7: 0; per combination largest 1.093e-6
+  |k| = 0.001: on the mode's scale largest 1.305e-8, modes above 1e-7: 0; per combination largest 2.518e-6
+  near-closings: on the mode's scale largest 9.878e-10, modes above 1e-7: 0; per combination largest 1.737e-8
+## gz2 0.9475 exit 0
+G-Z2 (i) lam 0.9475: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.065e-9 (<= 1e-6): green
+G-Z2 (ii) lam 0.9475: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.876e-1 (<= 1): green
+## gz8ii 0.9475 exit 0
+G-Z8 (ii) lam 0.9475: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 830.012 (>= 500, or both below 1e-12): green
+## gz8i 0.9475 0.23777 160 128 96 exit 0
+G-Z8 (i) lam 0.9475: 140687096 points with |k|_T >= r_c = 0.1585 (grids [160, 128, 96], the ball, every step's points); smallest half-gap 0.23922 against 0.99 g = 0.23539: green
+
+Every host gate green at the three strengths; the grids N = 160, N' = 128, N'' = 96 at each.

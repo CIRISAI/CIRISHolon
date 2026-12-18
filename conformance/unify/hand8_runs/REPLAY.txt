@@ -1,0 +1,12 @@
+# HAND-8, pass 2 against pass 1, field by field without threads= and secs=; compared 2026-12-16 from engine/kernel/build/read
+F3 main: 0 of 94 fields differ
+F3 np: 0 of 95 fields differ
+F3 npp: 0 of 95 fields differ
+F3 b34: 0 of 95 fields differ
+F3 half: 0 of 94 fields differ
+F5 main: 0 of 94 fields differ
+F5 np: 0 of 95 fields differ
+F5 npp: 0 of 95 fields differ
+F5 b34: 0 of 95 fields differ
+F5 half: 0 of 94 fields differ
+the chain's last line: 2026-12-15 12:18:05 HAND8 CHAIN DONE

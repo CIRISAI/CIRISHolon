@@ -1,0 +1,5 @@
+HAND-8, G-M0 (i) and P-M0 at F3 on the WebAssembly kernel after SPEC_HAND8_MASS_AMEND2: kernel_h8.wasm 91e5f2a6 against the referee at unify/hand8-referee 54fafa22 (mass8 with amendment 2), 2026-12-14. The F3 captures made against dc1599fc are void.
+G-M0 (i) pins_3_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_3_1.txt [kernel word + P-M0 0x100]: 16800 points, output differs at 16800, masses differ at 16800, refused 0

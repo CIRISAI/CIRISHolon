@@ -14,6 +14,9 @@
 //!        wframes fwcell <dir> <prefix> <K> <z_ext> <z0> <z_first> <prof> <n,n,...>   SPEC_S1X amendment 8, amendment 4: FILL-WRITE-1
 //!        wframes fwx <dir> <name> <K> <z_ext> <z0> <z_first> <prof>          its x, g, w, wc tables and indices (crate 4 x_write1)
 //!        (start: empty | filled | twice | x0=<v> | <N_i>; the added rate D_X = G / z_first, row 12's G12 / z_first)
+//!        wframes dlcell <dir> <prefix> <width> <row> <line> <variant> <n,n,...>       SPEC_S1X amendment 8, amendment 4 (DL2-WASH-1)
+//!        wframes dlode <dir> <prefix> <width> <row> <line> <variant> <s> <n,n,...>   G-ODE's continuation on [60, 120]
+//!        (tables: m (u64), decays 1.0, OM_P, SV, H, OM_PERP)
 //! Each line printed: name, K, m, decays (bits), FNV-1a 64 of the file, sha256 is the caller's.
 use holon_kernel_ref::two_sector_scripts::{fnv, Table};
 use holon_kernel_ref::walkw_scripts::{tables, WTab};
@@ -24,6 +27,7 @@ use walkw_frozen::x_heat2;
 use ts_baryo::walk::{geomspace, NZ};
 use walkw_frozen::x_fill1;
 use walkw_frozen::x_write1;
+use walkw_frozen::x_dl2;
 
 fn tau(k: f64, n: f64) -> Table {
     let t = Ticks::new(&source(k), &edges_tau(n, Z0, Z1));
@@ -66,6 +70,21 @@ fn fput(dir: &str, name: &str, v: &[f64]) -> String {
     let b: Vec<u8> = v.iter().flat_map(|x| x.to_le_bytes()).collect();
     std::fs::write(format!("{}/{}.bin", dir, name), &b).unwrap();
     format!("{:016x}", fnv(v.iter().map(|x| x.to_bits())))
+}
+/// SPEC_S1X amendment 8, amendment 4: one DL2 table file.
+fn dlput(dir: &str, name: &str, t: &(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)) {
+    let m = t.2.len();
+    let mut b: Vec<u8> = Vec::with_capacity(16 + 32 * m);
+    b.extend_from_slice(&(m as u64).to_le_bytes());
+    b.extend_from_slice(&1.0f64.to_le_bytes());
+    for a in [&t.0, &t.1, &t.2, &t.3] {
+        for x in a.iter() {
+            b.extend_from_slice(&x.to_le_bytes());
+        }
+    }
+    std::fs::write(format!("{}/{}.bin", dir, name), &b).unwrap();
+    let d = fnv(b.chunks(8).map(|c| u64::from_le_bytes(c.try_into().unwrap())));
+    println!("{} m={} fnv={:016x}", name, m, d);
 }
 fn put(dir: &str, name: &str, k: f64, t: &Table) {
     let b = t.to_bytes();
@@ -229,6 +248,23 @@ fn main() {
             let g12 = x_fill1::g_of(x_fill1::gamma_12(y2), aw);
             for (n, val) in [("y2", y2), ("eq29", x_fill1::eq29()), ("n_eq_fd", x_fill1::n_eq_fd()), ("gamma_y", x_fill1::gamma_y(y2)), ("G_Y", gy), ("D_Y", gy / zf), ("gamma_12", x_fill1::gamma_12(y2)), ("G_12", g12), ("G_gauge", x_fill1::g_gauge(aw)), ("g_U", x_fill1::g_u()), ("D_2zs", x_fill1::d_rec(k, 2.0 * zs)), ("T_1", 1.220890e19 / (2.0 * (1.66 * 228.75f64.sqrt()) * aw).sqrt())] {
                 println!("{} {:.16e}", n, val);
+            }
+        }
+        "dlcell" | "dlode" => {
+            let pre = &a[3];
+            let w = x_dl2::width_named(&a[4]);
+            let (row, line, v) = (x_dl2::row_named(&a[5]), x_dl2::line_named(&a[6]), x_dl2::Var::named(&a[7]));
+            let (sp, sq, zlo, zhi, rr) = if a[1] == "dlcell" {
+                let (sp, sq) = x_dl2::dl_source(w, row, line, v);
+                (sp, sq, Z0, Z1, &a[8])
+            } else {
+                let s: f64 = a[8].parse().unwrap();
+                let (sp, sq) = x_dl2::dl_ode_source(w, row, line, v, s);
+                (sp, sq, 60.0, 120.0, &a[9])
+            };
+            for n in rungs(rr) {
+                let t = x_dl2::dl_ticks(&sp, &sq, &edges_tau(n, zlo, zhi));
+                dlput(&dir, &format!("{}_t{}", pre, n), &t);
             }
         }
         m => panic!("unknown mode {}", m),

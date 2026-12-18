@@ -1,0 +1,84 @@
+XD0 (a) the kept fragments: GREEN (33 fragments, 0 differ); plant one byte of a scratch copy: convicts
+XD0 (b) the base and lane W2 rebuilt: GREEN (base 2275b5d1ebd2d637a8fe9082e047aee9f4f8874181ae5d512f6f98edd5af367d; lane W2 48932bc1e14660888a017bc59f02ea179a8e7119d14a06c6169b5e44650686fd; the fork e985b7f97ee27055eded9f53caba5b2ab4d64fcf91c628d89f72ec31733c8a27); plant (none: digest identities): convicts
+G-DL2 A_off LzB: window +1.2540163e-3 against +1.2540163e-3 (half a unit 5.0000e-11): true; A +1.2540163e-3 against +1.2540163e-3, relative 2.4215e-9 against 1.0435e-3: true; kernel = referee true; h_T 0.25
+G-DL2 S-O2 LzB: window -1.6470472e-4 against -1.6470473e-4 (half a unit 5.0000e-12): false; A -1.2547087e-4 against -1.2547087e-4, relative 1.2274e-8 against 8.6621e-5: true; kernel = referee true; h_T 0.25
+G-DL2 S-O2 L1: window -1.6462197e-4 against -1.6462196e-4 (half a unit 5.0000e-12): false; A -1.2540805e-4 against -1.2540805e-4, relative 2.6323e-8 against 8.6167e-5: true; kernel = referee true; h_T 0.25
+G-DL2 S-O2 L3: window -1.5613305e-4 against -1.5613305e-4 (half a unit 5.0000e-12): true; A -1.1896520e-4 against -1.1896520e-4, relative 2.8120e-8 against 6.1338e-5: true; kernel = referee true; h_T 0.25
+G-DL2 S-O3 LzB: window -1.0762124e-4 against -1.0762124e-4 (half a unit 5.0000e-12): true; A -8.8967966e-7 against -8.8967966e-7, relative 8.2995e-10 against 7.6043e-5: true; kernel = referee true; h_T 0.25
+G-DL2 S-O3 L1: window -4.0055896e-5 against -4.0055897e-5 (half a unit 5.0000e-13): false; A -3.5471480e-7 against -3.5471481e-7, relative 1.6793e-8 against 9.9314e-4: true; kernel = referee true; h_T 0.25
+G-DL2 S-O3 L3: window -3.9785029e-5 against -3.9785032e-5 (half a unit 5.0000e-13): false; A -3.5155619e-7 against -3.5155622e-7, relative 7.8951e-8 against 1.0227e-3: true; kernel = referee true; h_T 0.25
+G-DL2: RED; plant P-DL2 (phi = 0 against S-O3's strings): convicts
+G-PHYS: GREEN (nets bed078aaf0809000 bec0788979bd0000 beb078808f61c000 against half of bee078aaf0809000 bed0788979bd0000 bec078808f61c000); plant P-PH (s = SV in place of SV/2): convicts
+G-PAIR max error / scale 3.736978755878455e-17 against 8u 8.881784197001252e-16: true; plant P-PAIR 9.720802178757115e-2: convicts
+G-PAIR: GREEN; plant P-PAIR ((1 - g) as (1 - g^2)): convicts
+G-SYM: GREEN (nets 0000000000000000 0000000000000000 0000000000000000; under the plant 3e6fe2e892000000 3e6fe2c7b2a00000 3e6fe2b4d0e00000); plant P-SYM (the lepton's SV_1 (1 + 2^-20)): convicts
+G-SRC: GREEN (j = 1 equals walk::source(K) in every bit: true; w_j equal DL2-WASH-1's on-shell term in every bit: true); plant P-SRC (1/r_j dropped from w_j): convicts
+K1 against the record's bessel_k_scaled at 8 points: max relative 1.1102230246251565e-15
+G-AMP x 1e-3: S 1.501002158685e-6 against 1.501002158685e-6; T 1.498501415335e-6 against 1.498501415335e-6
+G-AMP x 1e-2: S 1.510217818030e-4 against 1.510217818030e-4; T 1.485140345880e-4 against 1.485140345880e-4
+G-AMP x 1e-1: S 1.624032555047e-2 against 1.624032555047e-2; T 1.362948908159e-2 against 1.362948908159e-2
+G-AMP x 3e-1: S 1.878697679113e-1 against 1.878697679113e-1; T 1.034521950309e-1 against 1.034521950309e-1
+G-AMP x 6e-1: S 1.601511433526e0 against 1.601511433526e0; T 3.334623759798e-1 against 3.334623759798e-1
+G-AMP x 8.5e-1: S 1.380279518059e1 against 1.380279518059e1; T 5.740169592166e-1 against 5.740169592166e-1
+G-AMP x 1.2e0: S 1.164630960614e1 against 1.164630960614e1; T 9.502169646821e-1 against 9.502169646821e-1
+G-AMP x 1.6e0: S 2.586438775016e0 against 2.586438775016e0; T 1.409287137961e0 against 1.409287137961e0
+G-AMP x 2.5e0: S 1.376058431681e0 against 1.376058431681e0; T 2.481693712656e0 against 2.481693712656e0
+G-AMP x 5e0: S 2.562066831086e0 against 2.562066831086e0; T 5.446494858972e0 against 5.446494858972e0
+G-AMP x 2e1: S 1.521662154507e1 against 1.521662154507e1; T 2.181536671828e1 against 2.181536671828e1
+G-AMP x 1e2: S 9.222935280961e1 against 9.222935280968e1; T 1.035345289478e2 against 1.035345289479e2
+G-AMP max relative 7.879252805764736e-13; plant P-AMP (T without the 1/2): G_t(0) 1 against 0.5, max relative 1.0000000000000124e0
+series c_N 1.0058778634044285e-1: g_s [0.5, 0.3333333333333334, 0.7188495879685987, 0.7109801080434769]
+series g_t [0.5, -0.5, 0.47222222222222215, -0.4444444444444444]
+G-THERM (i) z_j 60: F 9.989953841068125e-1 (F_s 5.022875934221421e-1, F_t 4.967077906846704e-1), halving 4.440892098500626e-16, nodes 1312, rounding floor 5.820597088526727e-13; series to k = 6 9.989953840896618e-1; |diff| 1.7150725284409418e-11 against 2|t_7| + halving + floor 2.8630762880439534e-11; max ratio over the resolved k >= 7 4.143412399357163e-1: true
+G-THERM (i) z_j 200: F 9.999008579616504e-1 (F_s 5.002005185998355e-1, F_t 4.997003393618148e-1), halving 1.5543122344752192e-15, nodes 1120, rounding floor 4.973306037734597e-13; series to k = 6 9.999008579616557e-1; |diff| 5.329070518200751e-15 against 2|t_7| + halving + floor 4.988862575474719e-13; max ratio over the resolved k >= 7 0e0: true
+G-THERM (ii) ris true: F(c), F(c/2), F(c/4), F(c/8) 5.004992907694e-2 4.966926033816e-2 4.948743464696e-2 4.939907640262e-2; |F(c/4) - F(c/8)| / |F(c/2) - F(c/4)| 0.485950: true
+G-THERM (ii) ris false: F(c), F(c/2), F(c/4), F(c/8) 1.479612598847e-1 2.454919219536e-1 4.411327578778e-1 8.326897228643e-1; |F(c/4) - F(c/8)| / |F(c/2) - F(c/4)| 2.001407: false
+F at z_j 0.1: F_s 3.9128938666e-4, F_t 4.2476856343e-4; constant width F_s 3.9121899307e-4, F_t 4.2476856343e-4
+F at z_j 1: F_s 1.1583065994e-2, F_t 3.8466863083e-2; constant width F_s 1.1399688274e-2, F_t 3.8466863083e-2
+F at z_j 3: F_s -1.0038030690e-2, F_t 1.8540167413e-1; constant width F_s -2.5104636421e-2, F_t 1.8540167413e-1
+F at z_j 10: F_s 6.2740223284e-1, F_t 4.1337331937e-1; constant width F_s 6.0805824062e-1, F_t 4.1337331937e-1
+F at z_j 30: F_s 5.1002275306e-1, F_t 4.8728816367e-1; constant width F_s 5.0635247247e-1, F_t 4.8728816367e-1
+G-AMP: GREEN (max relative 7.8793e-13 against 1e-10); plant P-AMP (T without the 1/2): convicts
+G-THERM: GREEN; plant P-RIS (the subtraction dropped): convicts
+G-TAIL phi0: h_T 0.25; |t_h/2 - t_h| 8.1002e-13 against G-TAIL0's bound 4.3431e-7: true
+P-TAIL-NM phi0: |t_h/2 - t_h| under the plant 7.8846e-5 against 4.3431e-7: convicts
+G-TAIL0 phi0: the net moves 3.1086e-15, 1.7764e-15, 0.0000e+0 against 5.4290e-8, 1.0858e-7, 2.1716e-7: true; under the plant 1.2442e-5, 1.2440e-5, 1.2440e-5
+G-ODE phi0 k = -8: walk 5.362074e-8, equation 5.350742e-8, |diff| 1.1332e-10, tolerance 1.0194e-10, order part 2.2265e-9 (21.8 tolerances); kernel = referee: true
+G-ODE phi0 k = -7: walk 1.069528e-7, equation 1.069733e-7, |diff| 2.0467e-11, tolerance 1.1347e-11, order part 4.4500e-9 (392.2 tolerances); kernel = referee: true
+G-ODE phi0 k = -6: walk 2.138430e-7, equation 2.137805e-7, |diff| 6.2558e-11, tolerance 7.6073e-11, order part 8.8875e-9 (116.8 tolerances); kernel = referee: true
+G-ODE phi0 k = -5: walk 4.268815e-7, equation 4.268976e-7, |diff| 1.6097e-11, tolerance 6.7415e-12, order part 1.7725e-8 (2629.3 tolerances); kernel = referee: true
+G-ODE phi0 k = -4: walk 8.511442e-7, equation 8.511517e-7, |diff| 7.5326e-12, tolerance 3.8690e-11, order part 3.5253e-8 (911.1 tolerances); kernel = referee: true
+G-ODE phi0 k = -3: walk 1.691813e-6, equation 1.691806e-6, |diff| 6.5929e-12, tolerance 9.4931e-11, order part 6.9721e-8 (734.4 tolerances); kernel = referee: true
+G-ODE phi0 k = 0: walk 1.243946e-5, equation 1.243946e-5, |diff| 2.8200e-12, tolerance 6.3288e-10, order part 4.7754e-7 (754.6 tolerances); kernel = referee: true
+G-ODE phi0: I = 3.6596e+1; window -8, -7, -6, -5, -4, -3, 0; read at k = -8: false; P-ODE-SIGN convicts
+G-TAIL phi45: h_T 0.25; |t_h/2 - t_h| 1.4588e-13 against G-TAIL0's bound 3.7950e-7: true
+P-TAIL-NM phi45: |t_h/2 - t_h| under the plant 4.7105e-5 against 3.7950e-7: convicts
+G-TAIL0 phi45: the net moves 3.7748e-15, 8.8818e-16, 2.3981e-14 against 4.7438e-8, 9.4875e-8, 1.8975e-7: true; under the plant 4.0176e-5, 4.0174e-5, 4.0174e-5
+G-ODE phi45 k = -8: walk 1.954735e-6, equation 1.954533e-6, |diff| 2.0132e-10, tolerance 2.5013e-10, order part 4.1948e-7 (1677.1 tolerances); kernel = referee: true
+G-ODE phi45 k = -7: walk 3.744669e-6, equation 3.744755e-6, |diff| 8.5473e-11, tolerance 8.9922e-12, order part 7.7767e-7 (86482.4 tolerances); kernel = referee: true
+G-ODE phi45 k = -6: walk 6.896873e-6, equation 6.896931e-6, |diff| 5.7481e-11, tolerance 8.7416e-11, order part 1.3422e-6 (15354.6 tolerances); kernel = referee: true
+G-ODE phi45 k = -5: walk 1.184986e-5, equation 1.184994e-5, |diff| 7.7264e-11, tolerance 1.6300e-10, order part 2.0344e-6 (12480.7 tolerances); kernel = referee: true
+G-ODE phi45 k = -4: walk 1.829297e-5, equation 1.829305e-5, |diff| 8.0047e-11, tolerance 2.8992e-10, order part 2.5006e-6 (8625.0 tolerances); kernel = referee: true
+G-ODE phi45 k = -3: walk 2.485031e-5, equation 2.485036e-5, |diff| 5.2997e-11, tolerance 4.2723e-10, order part 2.3851e-6 (5582.7 tolerances); kernel = referee: true
+G-ODE phi45 k = 0: walk 4.035030e-5, equation 4.035031e-5, |diff| 1.0544e-11, tolerance 7.0336e-10, order part 1.3101e-6 (1862.7 tolerances); kernel = referee: true
+G-ODE phi45: I = 3.6596e+1; window -8, -7, -6, -5, -4, -3, 0; read at k = -8: true; P-ODE-SIGN convicts
+G-ARITH: GREEN (tail 0.0000e+0, 0.0000e+0, 0.0000e+0 against 1.1176e-7, 1.1176e-7, 1.1176e-7; c_j host 2.1793e+0, 3.4714e+1, 1.0937e+3 referee 2.1793e+0, 3.4714e+1, 1.0937e+3); plant P-ARITH (omega_f's last bit): convicts
+G-TAIL phi90: h_T 0.25; |t_h/2 - t_h| 1.1657e-13 against G-TAIL0's bound 3.4725e-7: true
+P-TAIL-NM phi90: |t_h/2 - t_h| under the plant 3.0926e-6 against 3.4725e-7: convicts
+G-TAIL0 phi90: the net moves 2.2204e-16, 8.8818e-16, 2.6645e-15 against 4.3408e-8, 8.6815e-8, 1.7363e-7: true; under the plant 5.7533e-5, 5.7536e-5, 5.7537e-5
+G-ODE phi90 k = -8: walk 3.561331e-6, equation 3.561590e-6, |diff| 2.5929e-10, tolerance 2.9059e-10, order part 6.3208e-7 (2175.2 tolerances); kernel = referee: true
+G-ODE phi90 k = -7: walk 6.822473e-6, equation 6.822318e-6, |diff| 1.5502e-10, tolerance 4.9821e-11, order part 1.1714e-6 (23511.9 tolerances); kernel = referee: true
+G-ODE phi90 k = -6: walk 1.255531e-5, equation 1.255538e-5, |diff| 6.4853e-11, tolerance 3.0635e-10, order part 2.0190e-6 (6590.6 tolerances); kernel = referee: true
+G-ODE phi90 k = -5: walk 2.151240e-5, equation 2.151244e-5, |diff| 4.1277e-11, tolerance 4.6620e-10, order part 3.0446e-6 (6530.6 tolerances); kernel = referee: true
+G-ODE phi90 k = -4: walk 3.290651e-5, equation 3.290660e-5, |diff| 8.8237e-11, tolerance 7.7514e-10, order part 3.6721e-6 (4737.3 tolerances); kernel = referee: true
+G-ODE phi90 k = -3: walk 4.360693e-5, equation 4.360702e-5, |diff| 8.4423e-11, tolerance 1.0496e-9, order part 3.3051e-6 (3149.0 tolerances); kernel = referee: true
+G-ODE phi90 k = 0: walk 5.772529e-5, equation 5.772531e-5, |diff| 1.3598e-11, tolerance 1.4196e-9, order part 1.3431e-6 (946.1 tolerances); kernel = referee: true
+G-ODE phi90: I = 3.6596e+1; window -8, -7, -6, -5, -4, -3, 0; read at k = -8: true; P-ODE-SIGN convicts
+G-TAIL: GREEN (10 rows); plant P-TAIL-NM: convicts
+G-TAIL0: GREEN; plant P-TAIL0 (the washout left on): convicts
+G-ODE: RED; plant P-ODE-SIGN: convicts
+G-K (XD1) on every cell walked here: GREEN (35 cells); plant P-K (the last OUT word to its next f64): convicts
+G-PLAT (XD2) on every cell checked here: GREEN (3 cells; under the plant net becb30b163cd0000 against becb311948e38000); plant P-PLAT (Q read one frame late): convicts
+G-LOOP: RED (at n' = 20356.383029616172: kappa 0.03936503864352331, M 1.70778e+16; A +1.2540163e-3; |a (d/eta) A / n' - 1| = 2.5201e-5 against 1e-5; under the plant 9.9181e-2); plant P-LOOP (a = 1): convicts
+G-REC: GREEN (17 strings, 0 not found); plant P-REC (2.24 read as 2.25): convicts
+TF3 GATES RED

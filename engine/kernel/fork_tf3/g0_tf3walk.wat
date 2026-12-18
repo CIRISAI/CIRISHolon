@@ -1,0 +1,175 @@
+;; g0_tf3walk.wat -- SPEC_S1X amendment 8, amendment 5: lane W3, TF3-WALK-1's walk, on pages of its own (2176 to 3139).
+;; The pair of sectors as real symmetric 3 x 3 excesses (n11, n22, n33, n12, n13, n23) in the directions the heavy states couple to.
+;; A frame: the read on the antilepton, the travel E on the pair, the read on the lepton (the lepton evolve-then-read, the
+;; antilepton read-then-evolve). exp is S4's $a_exp. The referee is holon-kernel-ref's walkw_tf3 in kernel mode. No fused
+;; multiply-add, no SIMD, no imports.
+;;
+;; Region (offsets from $HEADW3): header 0x0 (i32 m 0, refusals 4; f64 decays 8); the start states at 0x100 (lepton six, antilepton
+;; six); OUT at 0x200 (lepton six, antilepton six, Tr n_l, Tr n_b); tables at 0x10000 + i 0x600000, i = 0..9: H, W1, W2, W3, Q1, Q2,
+;; Q3, SV1, SV2, SV3.
+
+(global $HEADW3 i32 (i32.const 0x8800000))
+(global $T3_MAXM i32 (i32.const 786432))
+
+(func $tf_tab (param $i i32) (result i32)
+  (i32.add (i32.add (global.get $HEADW3) (i32.const 0x10000)) (i32.mul (local.get $i) (i32.const 0x600000))))
+
+(func $tf_at (param $i i32) (param $k i32) (result f64)
+  (f64.load (i32.add (call $tf_tab (local.get $i)) (i32.shl (local.get $k) (i32.const 3)))))
+
+;; the read: n += f ((t_a u_b + u_a t_b) - (2 alpha)(t_a t_b)), u = n t, alpha = t . u
+(func $tf_read (param $a11 f64) (param $a22 f64) (param $a33 f64) (param $a12 f64) (param $a13 f64) (param $a23 f64)
+               (param $t1 f64) (param $t2 f64) (param $t3 f64) (param $f f64) (result f64 f64 f64 f64 f64 f64)
+  (local $u1 f64) (local $u2 f64) (local $u3 f64) (local $al f64)
+  (local.set $u1 (f64.add (f64.add (f64.mul (local.get $a11) (local.get $t1)) (f64.mul (local.get $a12) (local.get $t2))) (f64.mul (local.get $a13) (local.get $t3))))
+  (local.set $u2 (f64.add (f64.add (f64.mul (local.get $a12) (local.get $t1)) (f64.mul (local.get $a22) (local.get $t2))) (f64.mul (local.get $a23) (local.get $t3))))
+  (local.set $u3 (f64.add (f64.add (f64.mul (local.get $a13) (local.get $t1)) (f64.mul (local.get $a23) (local.get $t2))) (f64.mul (local.get $a33) (local.get $t3))))
+  (local.set $al (f64.mul (f64.const 2.0) (f64.add (f64.add (f64.mul (local.get $t1) (local.get $u1)) (f64.mul (local.get $t2) (local.get $u2))) (f64.mul (local.get $t3) (local.get $u3)))))
+  (f64.add (local.get $a11) (f64.mul (local.get $f) (f64.sub (f64.add (f64.mul (local.get $t1) (local.get $u1)) (f64.mul (local.get $u1) (local.get $t1))) (f64.mul (local.get $al) (f64.mul (local.get $t1) (local.get $t1))))))
+  (f64.add (local.get $a22) (f64.mul (local.get $f) (f64.sub (f64.add (f64.mul (local.get $t2) (local.get $u2)) (f64.mul (local.get $u2) (local.get $t2))) (f64.mul (local.get $al) (f64.mul (local.get $t2) (local.get $t2))))))
+  (f64.add (local.get $a33) (f64.mul (local.get $f) (f64.sub (f64.add (f64.mul (local.get $t3) (local.get $u3)) (f64.mul (local.get $u3) (local.get $t3))) (f64.mul (local.get $al) (f64.mul (local.get $t3) (local.get $t3))))))
+  (f64.add (local.get $a12) (f64.mul (local.get $f) (f64.sub (f64.add (f64.mul (local.get $t1) (local.get $u2)) (f64.mul (local.get $u1) (local.get $t2))) (f64.mul (local.get $al) (f64.mul (local.get $t1) (local.get $t2))))))
+  (f64.add (local.get $a13) (f64.mul (local.get $f) (f64.sub (f64.add (f64.mul (local.get $t1) (local.get $u3)) (f64.mul (local.get $u1) (local.get $t3))) (f64.mul (local.get $al) (f64.mul (local.get $t1) (local.get $t3))))))
+  (f64.add (local.get $a23) (f64.mul (local.get $f) (f64.sub (f64.add (f64.mul (local.get $t2) (local.get $u3)) (f64.mul (local.get $u2) (local.get $t3))) (f64.mul (local.get $al) (f64.mul (local.get $t2) (local.get $t3)))))))
+
+;; the travel of one element: d = ((nl - nb) 0.5)(e (1 - g)); nl = ((nl e) + s) - d; nb = ((nb e) + s) + d (diagonal)
+(func $tf_ed (param $nl f64) (param $nb f64) (param $e f64) (param $g f64) (param $s f64) (result f64 f64)
+  (local $d f64)
+  (local.set $d (f64.mul (f64.mul (f64.sub (local.get $nl) (local.get $nb)) (f64.const 0.5)) (f64.mul (local.get $e) (f64.sub (f64.const 1.0) (local.get $g)))))
+  (f64.sub (f64.add (f64.mul (local.get $nl) (local.get $e)) (local.get $s)) (local.get $d))
+  (f64.add (f64.add (f64.mul (local.get $nb) (local.get $e)) (local.get $s)) (local.get $d)))
+
+;; off the diagonal: no source term
+(func $tf_eo (param $nl f64) (param $nb f64) (param $e f64) (param $g f64) (result f64 f64)
+  (local $d f64)
+  (local.set $d (f64.mul (f64.mul (f64.sub (local.get $nl) (local.get $nb)) (f64.const 0.5)) (f64.mul (local.get $e) (f64.sub (f64.const 1.0) (local.get $g)))))
+  (f64.sub (f64.mul (local.get $nl) (local.get $e)) (local.get $d))
+  (f64.add (f64.mul (local.get $nb) (local.get $e)) (local.get $d)))
+
+(func $tf_refuse_f (result f64)
+  (i32.store offset=4 (global.get $HEADW3) (i32.add (i32.load offset=4 (global.get $HEADW3)) (i32.const 1)))
+  (f64.const -inf))
+
+(func (export "tf_init")
+  (local $q i32)
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $q) (i32.const 12)))
+    (f64.store offset=0x100 (i32.add (global.get $HEADW3) (i32.shl (local.get $q) (i32.const 3))) (f64.const 0.0))
+    (local.set $q (i32.add (local.get $q) (i32.const 1)))
+    (br $l)))
+  (i32.store offset=0 (global.get $HEADW3) (i32.const 0))
+  (i32.store offset=4 (global.get $HEADW3) (i32.const 0)))
+
+(func (export "tf_base") (param $i i32) (result i32)
+  (if (result i32) (i32.lt_u (local.get $i) (i32.const 10)) (then (call $tf_tab (local.get $i))) (else (global.get $HEADW3))))
+
+(func (export "tf_start") (param $s i32) (param $a f64) (param $b f64) (param $c f64) (param $x f64) (param $y f64) (param $z f64)
+  (local $p i32)
+  (local.set $p (i32.add (i32.add (global.get $HEADW3) (i32.const 0x100)) (i32.mul (i32.and (local.get $s) (i32.const 1)) (i32.const 48))))
+  (f64.store offset=0 (local.get $p) (local.get $a)) (f64.store offset=8 (local.get $p) (local.get $b)) (f64.store offset=16 (local.get $p) (local.get $c))
+  (f64.store offset=24 (local.get $p) (local.get $x)) (f64.store offset=32 (local.get $p) (local.get $y)) (f64.store offset=40 (local.get $p) (local.get $z)))
+
+;; the tables checked: H, W in [0, 1e300]; Q finite with |Q| <= 1e300 and W + Q >= 0 (the net's washout, w + q_s + q_t); |SV| <= 1e300
+(func (export "tf_frames") (param $m i32) (param $decays f64) (result i32)
+  (local $k i32) (local $i i32) (local $v f64) (local $u f64)
+  (if (i32.or (i32.lt_s (local.get $m) (i32.const 1)) (i32.gt_s (local.get $m) (global.get $T3_MAXM)))
+    (then (drop (call $tf_refuse_f)) (return (i32.const 0))))
+  (if (i32.eqz (i32.and (f64.gt (local.get $decays) (f64.const 0.0)) (f64.lt (local.get $decays) (f64.const inf))))
+    (then (drop (call $tf_refuse_f)) (return (i32.const 0))))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $k) (local.get $m)))
+    (local.set $i (i32.const 0))
+    (block $di (loop $li
+      (br_if $di (i32.ge_u (local.get $i) (i32.const 10)))
+      (local.set $v (call $tf_at (local.get $i) (local.get $k)))
+      (if (i32.lt_u (local.get $i) (i32.const 4))
+        (then (if (i32.eqz (i32.and (f64.ge (local.get $v) (f64.const 0.0)) (f64.le (local.get $v) (f64.const 1e300))))
+          (then (drop (call $tf_refuse_f)) (return (i32.const 0)))))
+        (else (if (i32.lt_u (local.get $i) (i32.const 7))
+          (then
+            (local.set $u (f64.add (call $tf_at (i32.sub (local.get $i) (i32.const 3)) (local.get $k)) (local.get $v)))
+            (if (i32.eqz (i32.and (f64.le (f64.abs (local.get $v)) (f64.const 1e300)) (f64.ge (local.get $u) (f64.const 0.0))))
+              (then (drop (call $tf_refuse_f)) (return (i32.const 0)))))
+          (else (if (i32.eqz (f64.le (f64.abs (local.get $v)) (f64.const 1e300)))
+            (then (drop (call $tf_refuse_f)) (return (i32.const 0))))))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $li)))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br $l)))
+  (i32.store offset=0 (global.get $HEADW3) (local.get $m))
+  (f64.store offset=8 (global.get $HEADW3) (local.get $decays))
+  (i32.const 1))
+
+;; both sectors through every frame; returns (Tr n_l - Tr n_b) / decays
+(func (export "tf_net") (param $p f64) (param $pc f64) (param $ps f64) (param $kappa f64) (param $read i32) (result f64)
+  (local $m i32) (local $k i32) (local $t1 f64) (local $t2 f64) (local $t3 f64) (local $sq f64) (local $f f64)
+  (local $e1 f64) (local $e2 f64) (local $e3 f64) (local $g1 f64) (local $g2 f64) (local $g3 f64)
+  (local $l11 f64) (local $l22 f64) (local $l33 f64) (local $l12 f64) (local $l13 f64) (local $l23 f64)
+  (local $b11 f64) (local $b22 f64) (local $b33 f64) (local $b12 f64) (local $b13 f64) (local $b23 f64)
+  (local $st i32) (local $o i32) (local $trl f64) (local $trb f64)
+  (local.set $m (i32.load offset=0 (global.get $HEADW3)))
+  (if (i32.eqz (local.get $m)) (then (return (call $tf_refuse_f))))
+  (if (i32.eqz (i32.and (i32.and (f64.ge (local.get $p) (f64.const 0.0)) (f64.le (local.get $p) (f64.const 1.0)))
+                        (i32.and (f64.ge (local.get $kappa) (f64.const 0.0)) (f64.le (local.get $kappa) (f64.const 1e300)))))
+    (then (return (call $tf_refuse_f))))
+  (local.set $t1 (f64.sqrt (local.get $p)))
+  (local.set $sq (f64.sqrt (f64.sub (f64.const 1.0) (local.get $p))))
+  (local.set $t2 (f64.mul (local.get $sq) (local.get $pc)))
+  (local.set $t3 (f64.mul (local.get $sq) (local.get $ps)))
+  (local.set $st (i32.add (global.get $HEADW3) (i32.const 0x100)))
+  (local.set $l11 (f64.load offset=0 (local.get $st))) (local.set $l22 (f64.load offset=8 (local.get $st))) (local.set $l33 (f64.load offset=16 (local.get $st)))
+  (local.set $l12 (f64.load offset=24 (local.get $st))) (local.set $l13 (f64.load offset=32 (local.get $st))) (local.set $l23 (f64.load offset=40 (local.get $st)))
+  (local.set $b11 (f64.load offset=48 (local.get $st))) (local.set $b22 (f64.load offset=56 (local.get $st))) (local.set $b33 (f64.load offset=64 (local.get $st)))
+  (local.set $b12 (f64.load offset=72 (local.get $st))) (local.set $b13 (f64.load offset=80 (local.get $st))) (local.set $b23 (f64.load offset=88 (local.get $st)))
+  (block $done (loop $frames
+    (br_if $done (i32.ge_u (local.get $k) (local.get $m)))
+    (local.set $f (f64.sub (call $a_exp (f64.neg (f64.mul (local.get $kappa) (call $tf_at (i32.const 0) (local.get $k))))) (f64.const 1.0)))
+    (local.set $e1 (call $a_exp (f64.mul (f64.const -0.5) (call $tf_at (i32.const 1) (local.get $k)))))
+    (local.set $e2 (call $a_exp (f64.mul (f64.const -0.5) (call $tf_at (i32.const 2) (local.get $k)))))
+    (local.set $e3 (call $a_exp (f64.mul (f64.const -0.5) (call $tf_at (i32.const 3) (local.get $k)))))
+    (local.set $g1 (call $a_exp (f64.mul (f64.const -0.5) (call $tf_at (i32.const 4) (local.get $k)))))
+    (local.set $g2 (call $a_exp (f64.mul (f64.const -0.5) (call $tf_at (i32.const 5) (local.get $k)))))
+    (local.set $g3 (call $a_exp (f64.mul (f64.const -0.5) (call $tf_at (i32.const 6) (local.get $k)))))
+    (if (local.get $read)
+      (then
+        (call $tf_read (local.get $b11) (local.get $b22) (local.get $b33) (local.get $b12) (local.get $b13) (local.get $b23)
+                       (local.get $t1) (local.get $t2) (local.get $t3) (local.get $f))
+        (local.set $b23) (local.set $b13) (local.set $b12) (local.set $b33) (local.set $b22) (local.set $b11)))
+    (call $tf_ed (local.get $l11) (local.get $b11) (f64.mul (local.get $e1) (local.get $e1)) (f64.mul (local.get $g1) (local.get $g1))
+                 (f64.mul (call $tf_at (i32.const 7) (local.get $k)) (f64.const 0.5)))
+    (local.set $b11) (local.set $l11)
+    (call $tf_ed (local.get $l22) (local.get $b22) (f64.mul (local.get $e2) (local.get $e2)) (f64.mul (local.get $g2) (local.get $g2))
+                 (f64.mul (call $tf_at (i32.const 8) (local.get $k)) (f64.const 0.5)))
+    (local.set $b22) (local.set $l22)
+    (call $tf_ed (local.get $l33) (local.get $b33) (f64.mul (local.get $e3) (local.get $e3)) (f64.mul (local.get $g3) (local.get $g3))
+                 (f64.mul (call $tf_at (i32.const 9) (local.get $k)) (f64.const 0.5)))
+    (local.set $b33) (local.set $l33)
+    (call $tf_eo (local.get $l12) (local.get $b12) (f64.mul (local.get $e1) (local.get $e2)) (f64.mul (local.get $g1) (local.get $g2)))
+    (local.set $b12) (local.set $l12)
+    (call $tf_eo (local.get $l13) (local.get $b13) (f64.mul (local.get $e1) (local.get $e3)) (f64.mul (local.get $g1) (local.get $g3)))
+    (local.set $b13) (local.set $l13)
+    (call $tf_eo (local.get $l23) (local.get $b23) (f64.mul (local.get $e2) (local.get $e3)) (f64.mul (local.get $g2) (local.get $g3)))
+    (local.set $b23) (local.set $l23)
+    (if (local.get $read)
+      (then
+        (call $tf_read (local.get $l11) (local.get $l22) (local.get $l33) (local.get $l12) (local.get $l13) (local.get $l23)
+                       (local.get $t1) (local.get $t2) (local.get $t3) (local.get $f))
+        (local.set $l23) (local.set $l13) (local.set $l12) (local.set $l33) (local.set $l22) (local.set $l11)))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br $frames)))
+  (local.set $o (i32.add (global.get $HEADW3) (i32.const 0x200)))
+  (f64.store offset=0 (local.get $o) (local.get $l11)) (f64.store offset=8 (local.get $o) (local.get $l22)) (f64.store offset=16 (local.get $o) (local.get $l33))
+  (f64.store offset=24 (local.get $o) (local.get $l12)) (f64.store offset=32 (local.get $o) (local.get $l13)) (f64.store offset=40 (local.get $o) (local.get $l23))
+  (f64.store offset=48 (local.get $o) (local.get $b11)) (f64.store offset=56 (local.get $o) (local.get $b22)) (f64.store offset=64 (local.get $o) (local.get $b33))
+  (f64.store offset=72 (local.get $o) (local.get $b12)) (f64.store offset=80 (local.get $o) (local.get $b13)) (f64.store offset=88 (local.get $o) (local.get $b23))
+  (local.set $trl (f64.add (f64.add (local.get $l11) (local.get $l22)) (local.get $l33)))
+  (local.set $trb (f64.add (f64.add (local.get $b11) (local.get $b22)) (local.get $b33)))
+  (f64.store offset=96 (local.get $o) (local.get $trl))
+  (f64.store offset=104 (local.get $o) (local.get $trb))
+  (f64.div (f64.sub (local.get $trl) (local.get $trb)) (f64.load offset=8 (global.get $HEADW3))))
+
+(func (export "tf_exp") (param $x f64) (result f64)
+  (call $a_exp (local.get $x)))
+
+(func (export "tf_refusals") (result i32)
+  (i32.load offset=4 (global.get $HEADW3)))

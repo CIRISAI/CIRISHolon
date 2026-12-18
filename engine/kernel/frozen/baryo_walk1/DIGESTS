@@ -20,3 +20,5 @@ ba654b09547f7d9e8a26b859732b43e9a5d0f8073457cf99936a2ff2ea621f5f  baryo_walk1/sr
 771661fc1db84d6850f80f109ce5b8cb34b2e499b9190cdbf3b0eaf3007d641a  baryo_walk1/src/x_fill1.rs  engine/crates/holon-baryo/examples/first_fill1.rs  e50356cd  11,14  2,5
 0e3f187489f8045fbe606b08773baf6149ed58dedc94a7296710c5f5b8899872  baryo_walk1/src/x_fill1.rs  engine/crates/holon-baryo/examples/first_fill1.rs  e50356cd  16,173  6,163
 3006b31587e0248b8430906c21bdb0700b9341d202d17e4b9659b52e0d8219a9  baryo_walk1/src/x_write1.rs  engine/crates/holon-baryo/examples/first_write1.rs  90fed199  15,146  5,136
+d2233dce459bf58e69dd457762fcf7afd26459e4f5831a25d03f09af29980518  baryo_walk1/src/x_dl2.rs  engine/crates/holon-baryo/examples/dl2_wash1.rs  c5fa6ba9  11,13  2,4
+ea3cc2bbe5e3521fa1d9b3ec38daf8b2e64735f5f61c0655ea370eda3d90a087  baryo_walk1/src/x_dl2.rs  engine/crates/holon-baryo/examples/dl2_wash1.rs  c5fa6ba9  15,294  5,284

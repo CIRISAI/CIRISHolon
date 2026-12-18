@@ -75,6 +75,12 @@ pub mod two_sector_scripts;
 pub mod walkw;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod walkw_scripts;
+// SPEC_S1X amendment 8, amendment 4 (lane W2, DL2-WASH-1): the fork's referee in two modes.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_dl2;
+// SPEC_S1X amendment 8, amendment 5 (lane W3, TF3-WALK-1): the fork's referee in two modes and the tail.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_tf3;
 // S1X amendment 7 (lanes C and D, RIPPLES-1 and RIPPLES-2): the two modes of the referee in holon-unify.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod walkc;

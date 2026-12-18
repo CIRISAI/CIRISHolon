@@ -1,15 +1,15 @@
 # HAND-CARRIER-1: the hand's carrier, five carriers read as hypotheses
 
-Draft 2026-12-18 (ce738a05), revised after its one adversarial review (freeze after these fixes: 3 blocking, 6 major,
-7 minor); every fix is applied in this one pass. The freeze is the research lead's word.
+Frozen at the research lead's word, 2026-12-18: the one review's fixes (a0b324ec), the chances removed and the working
+assumption's wording, with nothing else changed.
 
 GANTT task **B4a**, campaign **44**: the first owed edge of `STEELMAN.md` ("the hand", line 805; "one top speed", line
 643). B4a is row 151 of the draft `GANTT.md` on `docs/gantt-m4-review` at 782a971424d44deb9f259f661e47504edd104d5d, at
 which every `GANTT.md` line cited here is read; main's `GANTT.md` holds B1 to B4 only. The lead's direction: read the
-candidate carriers as hypotheses, and do not rule which one is the hand's. The record's position, the research lead's
-ruling of 2026-12-15, whole: "the read is one reader kept across the beat and turned at every hop, a third of the
-quarter turn a frame; banked as forced until a read proves otherwise" (`KEPT_HAND_NOTE.md` lines 12 to 13;
-`HAND9_STAKE.md` lines 6 to 7).
+candidate carriers as hypotheses, and do not rule which one is the hand's. The record's working assumption, which
+HAND-9 tests: "the read is one reader kept across the beat and turned at every hop, a third of the quarter turn a frame;
+banked as forced until a read proves otherwise" (`KEPT_HAND_NOTE.md` lines 12 to 13, of 2026-12-15; `HAND9_STAKE.md`
+lines 6 to 7). This stake reads it as one hypothesis of five, H-K15, and rules no carrier the hand's.
 No code for this stake exists. Used by reference where named, every clause not changed here standing: `HAND9_STAKE.md`
 (frozen at a8826ed86fe3f46301ff7d5cf1da62f46d0b1b86), `HAND8_STAKE.md` (frozen at
 1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff, amendments 1 and 2), `HAND6_STAKE.md` (amendments 1 to 6; amendment 6 is
@@ -66,7 +66,7 @@ the beat of `beat_list()` from its own start. They differ in the mass `m(lambda,
 | **H-F3** | the same | `K_b = 1 - prod_s (1 - lambda p_s)` | HAND-8, form F3 |
 | **H-F5** | the same | `Gamma = -sum_s ln(1 - lambda p_s)` | HAND-8, form F5 |
 | **H-K3** | one reader kept across the beat, turned `lambda pi/12` once a frame | the kept leak per beat | KEPT-READ-1's reader |
-| **H-K15** | one reader kept across the beat, turned `lambda pi/60` after every hop | `L_lambda = (1/2) sum_+- |n x v_+-|^2` | HAND-9's form 9, the ruled reader |
+| **H-K15** | one reader kept across the beat, turned `lambda pi/60` after every hop | `L_lambda = (1/2) sum_+- |n x v_+-|^2` | HAND-9's form 9, the record's working assumption |
 
 **The strength is the read's, within the read, on all five.** `lambda` multiplies each read's own leak, as `CompoundKeep`
 defines `Kb lam k` and `Gamma lam k`, and sits in each turn, as HAND-9 places it (`theta_t = lambda pi/60`).
@@ -184,10 +184,10 @@ reading `+`. After TWO, a rung counts only where TWO does not fire. Once HAND-9 
 the ladder reads rungs at `0.9`, `0.8`, `0.6`, `0.4`, `0.2`; after LIGHT-SLOWER it stops at the first rung reading `-`
 and locates the zero by halving.
 
-**The record's ending condition.** `STEELMAN.md` lines 915 to 916: the forced reader "ends if HAND-9 reads the two
-prices apart at full strength on its carrier beyond the bar". This stake keeps it. A `lambda*` below 1 on H-K15 holds
-the hypothesis H-K15, the kept reader turned at every hop, at less than the whole bit a beat; section 8 states each
-case.
+**The record's ending condition.** `STEELMAN.md` lines 915 to 916, its item "The forced reader": it "ends if HAND-9
+reads the two prices apart at full strength on its carrier beyond the bar". This stake keeps it. A `lambda*` below 1 on
+H-K15 holds the hypothesis H-K15, the kept reader turned at every hop, at less than the whole bit a beat; section 8
+states each case.
 
 **Line B's branches, exactly one per line, in this order:**
 
@@ -258,35 +258,36 @@ before line W's stake.
 
 ## 8. The decision: outcomes, exactly one, in this order
 
-| order | name | reading | chance of the decision as taken |
-|---|---|---|---|
-| 1 | **WAITING** | a line of sections 5 and 6 that the decision rests on reads NOT-READ | (0.51 on the first pass; it resolves to one of the three below) |
-| 2 | **ONE** | exactly one carrier holds | 0.16: H-K15 0.09 (0.01 at `lambda* = 1`), H-F0 0.036, H-F5 0.036, H-F3 below 0.01 |
-| 3 | **NONE** | no carrier holds | 0.23 |
-| 4 | **MANY** | two or more carriers hold | 0.61 |
+| order | name | reading |
+|---|---|---|
+| 1 | **WAITING** | a line of sections 5 and 6 that the decision rests on reads NOT-READ |
+| 2 | **ONE** | exactly one carrier holds |
+| 3 | **NONE** | no carrier holds |
+| 4 | **MANY** | two or more carriers hold |
 
 What each states:
 
 - **WAITING:** the gate and its number. The fault is fixed by an amendment committed alone, saying what was already
   seen; the read is made again; the decision is taken when no line it rests on reads NOT-READ.
-- **ONE, H-K15 at `lambda* = 1`:** the ruled reader gives the hand at the whole bit; the ruling stands as read.
-- **ONE, H-K15 at `lambda*` below 1:** HAND-9 read the two prices apart at full strength, which ends the forced reader as
-  banked (`STEELMAN.md` lines 915 to 916); the kept reader turned at every hop gives the hand below the whole bit.
-  Owed: what holds the read at `lambda*` from the last move on (B4).
-- **ONE, an F carrier:** a fresh reader after every hop holds at `lambda*`, a read against the ruling of 2026-12-15;
-  the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's. Owed: what
-  holds the read at `lambda*` (B4).
-- **NONE:** the five carriers give no hand; the ruling and this record go to the research lead. The run that opens is
-  HAND-CARRIER-2: the kept reader's other forms and placements the record holds, each on lines A to C: the share by size
-  (form 10), the rate `-ln(1 - L)` (form 11), and the relational closure's interior placements PAIR_A and PAIR_B
-  (`RelationalEndToEnd.rca_end_to_end`; `ASTRA_SCREEN1_RESULTS_2026-12-15.md`: the `(pi, pi, pi)` gap `5.08e-3`, 141
-  times HAND-9's `3.6e-5`, and no zero off the origin on `48^3`). The kept reader read MINUS at every placement and share
-  read (HOP-READ-1), and the interior placements lift the sign `-1` cone whose near-logarithm carries HAND-9's forecast.
+- **ONE, H-K15 at `lambda* = 1`:** the record's working assumption gives the hand at the whole bit and stands as read.
+- **ONE, H-K15 at `lambda*` below 1:** HAND-9 read the two prices apart at full strength, which ends the record's
+  working assumption as banked (`STEELMAN.md` lines 915 to 916); the kept reader turned at every hop gives the hand
+  below the whole bit. Owed: what holds the read at `lambda*` from the last move on (B4).
+- **ONE, an F carrier:** a fresh reader after every hop holds at `lambda*`, a read against the record's working
+  assumption; the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's.
+  Owed: what holds the read at `lambda*` (B4).
+- **NONE:** the five carriers give no hand; the record's working assumption and this record go to the research lead.
+  The run that opens is HAND-CARRIER-2: the kept reader's other forms and placements the record holds, each on lines A
+  to C: the share by size (form 10), the rate `-ln(1 - L)` (form 11), and the relational closure's interior placements
+  PAIR_A and PAIR_B (`RelationalEndToEnd.rca_end_to_end`; `ASTRA_SCREEN1_RESULTS_2026-12-15.md`: the `(pi, pi, pi)`
+  gap `5.08e-3`, 141 times HAND-9's `3.6e-5`, and no zero off the origin on `48^3`). The kept reader read MINUS at
+  every placement and share read (HOP-READ-1), and the interior placements lift the sign `-1` cone whose
+  near-logarithm carries HAND-9's forecast.
 - **MANY:** line R, then line W.
 - No outcome moves a row of the fair table by itself; a row moves with a derivation and its record.
-- In every outcome HAND-9's branch states the forced reader's standing: ONE-SPEED, it stands as read; LIGHT-FASTER or
-  LIGHT-SLOWER, it ends as banked (`STEELMAN.md` lines 915 to 916); TWO, a read against it (`HAND9_STAKE.md` section
-  5); each goes to the research lead with this record.
+- In every outcome HAND-9's branch states the working assumption's standing: ONE-SPEED, it stands as read;
+  LIGHT-FASTER or LIGHT-SLOWER, it ends as banked (`STEELMAN.md` lines 915 to 916); TWO, a read against it
+  (`HAND9_STAKE.md` section 5); each goes to the research lead with this record.
 
 **Line R, the whole bit** (from the record of sections 5 and 6; no new run). The ripples ask the hand under `1.21e-5` at
 the last move. At light's share `3/16` that holds the strength within `w = 1.21e-5 / ((3/16) |d'(lambda*)|)` of
@@ -294,10 +295,10 @@ the last move. At light's share `3/16` that holds the strength within `w = 1.21e
 `lambda*`. The whole bit, `lambda = 1`, is the strength the record derives (`ReadWidth.one_bit_iff`;
 `NU_DOSE1_RESULTS_A5.md` line 51) and needs no hold.
 
-| order | name | reading | chance, given MANY |
-|---|---|---|---|
-| 1 | **THE WHOLE BIT** | exactly one carrier holds at a `lambda*` with `|1 - lambda*| <= w` | 0.03 |
-| 2 | **NOT BY THE WHOLE BIT** | none does, or more than one | 0.97 |
+| order | name | reading |
+|---|---|---|
+| 1 | **THE WHOLE BIT** | exactly one carrier holds at a `lambda*` with `|1 - lambda*| <= w` |
+| 2 | **NOT BY THE WHOLE BIT** | none does, or more than one |
 
 THE WHOLE BIT: the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's.
 NOT BY THE WHOLE BIT passes to line W.
@@ -308,12 +309,12 @@ set's mass, `0.072` under the count at a contact rate of half the read's turn (`
 The bar is the measurement's: the ratio of the sixteen to the proton within `0.065` of `5.364` (`CLOSED_SET_MASS.md`
 line 65).
 
-| order | name | reading | chance, given line W |
-|---|---|---|---|
-| 1 | **NOT-READ** | a gate of W red, or W's stake not frozen before its read | 0.10 |
-| 2 | **ONE PASSES** | exactly one surviving carrier with `|ratio - 5.364| <= 0.065` | 0.25 |
-| 3 | **NONE PASSES** | none | 0.40 |
-| 4 | **MORE THAN ONE** | two or more | 0.25 |
+| order | name | reading |
+|---|---|---|
+| 1 | **NOT-READ** | a gate of W red, or W's stake not frozen before its read |
+| 2 | **ONE PASSES** | exactly one surviving carrier with `|ratio - 5.364| <= 0.065` |
+| 3 | **NONE PASSES** | none |
+| 4 | **MORE THAN ONE** | two or more |
 
 ONE PASSES: the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's.
 NONE PASSES and MORE THAN ONE go to the research lead with the survivors and their
@@ -403,49 +404,13 @@ under `nice -n 19`, through the machine's scheduler where it has one.
    `3.57`; `HAND6_STAKE.md` section 5), above G-Z0's `0.05`. Line C at each located `lambda*`.
 7. **Line W's stake** (B4a; only under MANY with NOT BY THE WHOLE BIT).
 
-## 10. Chances and runs
-
-Chances given before any owed read. Each line's chances are for its first pass and sum to one; a settled line carries
-its derived branch at 1.
-
-| line | branches and chances |
-|---|---|
-| A-F0, A-F3, A-F5 | holds 1, settled |
-| A-K15 | holds 0.99, FAILS 0.01 |
-| A-K3 | fails 1, settled |
-| HAND-9 at `lambda = 1` | NOT-READ 0.12, TWO 0.04, LIGHT-FASTER 0.60, ONE-SPEED 0.02, LIGHT-SLOWER 0.22 |
-| B-F0, B-F5 | FOUND 1, settled |
-| L-F0 | NOT-READ 0.10, STOPPED 0.47, LOCATED 0.35, PART IN REACH 0.08 |
-| L-F5 | NOT-READ 0.15, STOPPED 0.43, LOCATED 0.34, PART IN REACH 0.08 |
-| B-F3 | NOT-READ 0.12, FOUND 0.08, NONE ON THE LADDER 0.80 |
-| L-F3 | NOT-READ 0.10, STOPPED 0.20, LOCATED 0.62, PART IN REACH 0.08 |
-| B-K15 | NOT-READ 0.15, FOUND 0.26 (at `lambda = 1` 0.02, below 1 0.24), NONE ON THE LADDER 0.59 |
-| L-K15, after LIGHT-SLOWER | NOT-READ 0.08, LOCATED 0.87, PART IN REACH 0.05 |
-| L-K15, after a rung reads `+` or `0` | NOT-READ 0.08, STOPPED 0.75, LOCATED 0.12, PART IN REACH 0.05 |
-| C, F carriers, `lambda*` at or above `0.8` (`lambda_3`, `mu_4`) | NOT-READ 0.05, PLUS 0.45, MINUS 0.45, TIE 0.05 |
-| C, F carriers, `lambda*` below `0.8` | NOT-READ 0.05, PLUS 0.65, MINUS 0.25, TIE 0.05 |
-| C, H-K15 at `lambda* = 1` | MINUS 1, read (sealed `after`) |
-| C, H-K15 below 1 | NOT-READ 0.05, PLUS 0.05, MINUS 0.85, TIE 0.05 |
-| the decision, as taken | ONE 0.16 (H-K15 0.09, of it 0.01 at `lambda* = 1`; H-F0 0.036; H-F5 0.036; H-F3 below 0.01), NONE 0.23, MANY 0.61; WAITING on the first pass 0.51 |
-| R, given MANY | THE WHOLE BIT 0.03, NOT BY THE WHOLE BIT 0.97 |
-| W, given line W | NOT-READ 0.10, ONE PASSES 0.25, NONE PASSES 0.40, MORE THAN ONE 0.25 |
-
-**Each hypothesis's chance to hold**, once its lines are read: H-F0 0.63, H-F5 0.63, H-F3 0.03, H-K3 0 (settled),
-H-K15 0.28. F0 and F5 have their `lambda*` by derivation, so each holds when line C reads MINUS at one of them: not
-MINUS at its high zero 0.53, nor at any lower one 0.70, so it holds with `1 - 0.53 x 0.70 = 0.63`. The two share one
-reader and their high zeros sit together (`0.946` and `(0.8161, 0.9736)`), so they agree with chance 0.90: both hold
-0.58, one alone 0.10, neither 0.32. H-K15 holds with `0.024 + 0.282 x 0.895 = 0.28` (B-K15 and its line C once read),
-`0.024 x 0.32 = 0.01` of it alone at `lambda* = 1`. Hence ONE `0.28 x 0.32 + 0.10 x 0.72 = 0.16`, MANY
-`0.58 + 0.10 x 0.28 = 0.61`, NONE `0.32 x 0.72 = 0.23`. WAITING on the first pass is the union of the first pass's
-NOT-READ chances on the lines the decision rests on, taken as independent: `1 - 0.85 x 0.88 x 0.90 x 0.85 x 0.95^3 =
-0.51`. **This stake favours MANY.**
+## 10. Runs
 
 **Runs.** Each staked read is two runs, the pass and its replay in order, compared byte for byte in every field but the
 thread count and the seconds. A line C read is three stages: `lambda*`, staked, and its bracket's two ends, one run each.
 Its staked stage takes three runs on the F carriers, the third from a fresh build of the frozen commit with another
-thread count: it is the open question here, with no read on its own reader. A read whose branch had a chance of 0.10 or
-less above (3.3 bits of surprise or more) takes a third run before its line is judged. A third run that differs from
-the first two in a byte makes the line NOT-READ until an amendment.
+thread count: it is the open question here, with no read on its own reader. A third run that differs from the first two
+in a byte makes the line NOT-READ until an amendment.
 
 | read (section 9) | reads, fewest to most | runs, fewest to most |
 |---|---|---|
@@ -456,25 +421,23 @@ the first two in a byte makes the line NOT-READ until an amendment.
 | 4, B1b on F3: 5 to 15 rungs, line C at 0 to 2 zeros | 5 to 17 | 10 to 40 |
 | 5, the H-K15 ladder: 0 to 15 rungs, line C at 0 to 2 zeros | 0 to 17 | 0 to 38 |
 | 6, F0 located: 0 to 11 rungs, line C at 0 to 2 zeros | 0 to 13 | 0 to 32 |
-| all | 13 to 80 | 33 to 196, before third runs on surprise |
+| all | 13 to 80 | 33 to 196 |
 
-## 11. The record's position, and forecasts written with a result in view
+## 11. The record's working assumption, and forecasts written with a result in view
 
-- **The record's position favours ONE: H-K15 at `lambda* = 1`.** The reader is ruled forced (2026-12-15): one reader kept
-  and turned at every hop, a whole bit a beat. On it line A holds at every strength, line C reads MINUS at full strength
-  (HOP-READ-1, `1.12e-3` a beat), and kept readers take that member at every placement and share read; fresh readers took
-  the other member on the beat (KEPT-READ-1 beside (i), `-9.03e-5`, PLUS).
-- **This stake gives that outcome 0.024 (section 10): 0.01 as ONE, 0.016 under MANY by THE WHOLE BIT (ONE by H-K15 at
-  any strength 0.09), and favours MANY at 0.61**, for three reasons on the record. F0 and F5 have their
-  `lambda*` by derivation, so each falls to line C alone. HAND-9's own forecast, LIGHT-FASTER at 0.60 here, leaves H-K15
-  no forced `lambda*` (no closing, `d(0+) = -infinity`). And NU-DOSE-1's AGAINST at `0.946455` and 1, on one frame with a
-  fresh reader each frame, took the `k1 = -pi/4` member, the member that moves with the read on the beat; the F carriers'
-  own reader has no read.
+- **The record's working assumption favours ONE: H-K15 at `lambda* = 1`.** It banks the reader as forced (2026-12-15):
+  one reader kept and turned at every hop, a whole bit a beat. On it line A holds at every strength, line C reads MINUS
+  at full strength (HOP-READ-1, `1.12e-3` a beat), and kept readers take that member at every placement and share read;
+  fresh readers took the other member on the beat (KEPT-READ-1 beside (i), `-9.03e-5`, PLUS).
+- **What else the record holds.** F0 and F5 have their `lambda*` by derivation, so each falls to line C alone. HAND-9's
+  own forecast, LIGHT-FASTER, leaves H-K15 no forced `lambda*` (no closing, `d(0+) = -infinity`). And NU-DOSE-1's
+  AGAINST at `0.946455` and 1, on one frame with a fresh reader each frame, took the `k1 = -pi/4` member, the member
+  that moves with the read on the beat; the F carriers' own reader has no read.
 - **Written with a result in view.** HAND-9's forecast, LIGHT-FASTER, was written after HAND-8's first pass read light
-  faster on F3 and F5 (`HAND9_STAKE.md` section 6 cites it); it counts zero, and this stake's 0.60 on it leans on the same
-  pass. Every chance here was written with section 12 in view: line C on the F carriers after NU-DOSE-1's amendments 4
-  to 8 and KEPT-READ-1's beside lines, B-F3 and B-F5 after HAND-8's `d(1)`, B-K15 after HAND-9's forecast. Each
-  comparison of a seen line is sealed `after` and counted apart (CIRISStudy `format/FORMAT.md` lines 103 to 127).
+  faster on F3 and F5 (`HAND9_STAKE.md` section 6 cites it); it counts zero. This stake was written with section 12 in
+  view: line C on the F carriers after NU-DOSE-1's amendments 4 to 8 and KEPT-READ-1's beside lines, B-F3 and B-F5
+  after HAND-8's `d(1)`, B-K15 after HAND-9's forecast. Each comparison of a seen line is sealed `after` and counted
+  apart (CIRISStudy `format/FORMAT.md` lines 103 to 127).
 
 ## 12. Seen when this was written (each sealed `after`)
 
@@ -485,9 +448,9 @@ the first two in a byte makes the line NOT-READ until an amendment.
 - **HAND-8 at `lambda = 1`**, on `hand1/hand6-run` at 5d040e5d8436778204eca50a40b267c9129517d5 (`HAND8_RESULTS.md`
   lines 33 to 40): F3 `d = -0.0597277900`, F5 `d = -0.1150757298`, LIGHT-FASTER on both. All ten of light's lines
   replayed equal to pass 1 (`HAND8_RESULTS.md` lines 87 to 88 at fd4c442e, `hand8_runs/REPLAY.txt`), and the
-  cross-machine replay on the processor path gives F3 equal (`GANTT.md` line 146). HAND-5's electron gates G-W0, G-W3, G-W8 and G-W9
-  ran after both reads (`unify/hand8-electron-gates` at fcbb2098871bee142aac426af47d1f1066874048), green with every
-  plant convicted.
+  cross-machine replay on the processor path gives F3 equal (`GANTT.md` line 146). HAND-5's electron gates G-W0, G-W3,
+  G-W8 and G-W9 ran after both reads (`unify/hand8-electron-gates` at fcbb2098871bee142aac426af47d1f1066874048), green
+  with every plant convicted.
 - **HOP-READ-1** (`HOP_READ1_RESULTS.md`): M3H MINUS, `Delta = +1.124974e-3` a beat (`3f526e7b485532ea`), bar
   `2.888e-12`; beside, placement (H) `+4.47e-5`, by size `+8.31e-4`, once a frame `+1.594597e-4`, all MINUS; C1H holds.
 - **KEPT-READ-1** (`KEPT_READ1_RESULTS.md`): M3K MINUS, `Delta = +1.594597168e-4` (`3f24e6948982e840`) at `pi/12` a
@@ -504,8 +467,8 @@ the first two in a byte makes the line NOT-READ until an amendment.
   705f9852ac2d6a975f8ef4b1d8d530fa138edb5d: `SPEC_HAND9_MASS.md`, the referee `kept9`, the referee gates G-K3, G-K4
   (the least corner `3.6036e-5`) and G-K5 (the largest `0.150508`) green with plants caught, and G-K2 red on its
   twelve-digit clause alone (`3.705e-14` against `1e-14`, `hand9_runs/gk2.txt`; read 2).
-- `KEPT_HAND_NOTE.md` (the ruling, the zero sets, the once-a-frame prices); `kept_hand/KEPT_NODES.txt`;
-  `FRAME_CADENCE_NOTE.md`;
+- `KEPT_HAND_NOTE.md` (the record's working assumption, the zero sets, the once-a-frame prices);
+  `kept_hand/KEPT_NODES.txt`; `FRAME_CADENCE_NOTE.md`;
   `COMPOUND_KEEP_NOTE.md` (F3's least half-gaps `0.530`, `0.645`, `0.714`, `0.738` at `0.6`, `0.8`, `0.9457`, 1);
   `ONE_SPEED_NOTE.md` (section 5c: with the partners, `c* = 0.0207506`, `c(1) = 0.0226886`, the zero at about `0.994`);
   `PARTNER_SPEED1_STAKE.md` (forecast `delta_f^Y` near `+0.023`, `delta_gamma^phi` near `+0.017`);
@@ -518,7 +481,7 @@ For every read of section 9 the results bank the seven things CIRISStudy's `harn
 1. **Sealed:** the plan frozen before the result. This stake and the read's amendment are frozen and committed before
    its first integral, and the results cite the freeze commit in full, forty hex digits.
 2. **Serves:** the GANTT task in the plan. B4a here; B2 in HAND-9; B1b in B1b's stake; B1 in HAND-8's landing.
-3. **Rules:** every outcome with its chance and its count of runs: section 10.
+3. **Rules:** every outcome, sections 4 to 8, and its count of runs, section 10.
 4. **Answer:** each rule's whole result in one place. The results open with one table, a row for every line of sections
    4 to 8 (A, HAND-9, B, L, C, R, W and the decision), each with the branch that fired in this stake's word.
 5. **Numbers:** every number in a kept file. The runs go under `conformance/unify/hand_carrier1_runs/` with a
@@ -547,9 +510,9 @@ M-CHEAPER-THAN-ITS-PRICE
   `leak_zero_iff`: the unit axis `n = (1, 1, 1)/sqrt 3` by the read's axis, which P-K2 moves.
 - M-BAR-FROM-THE-READ: `b = 2e-5` is HAND-6's; the rungs and the brackets' `0.01` and `0.001` are set here before any
   read; line W's `0.065` is the measurement's error.
-- M-RETRODICTION-AS-PREDICTION: HAND-9's forecast and this stake's chances were written with section 12 in view; those
+- M-RETRODICTION-AS-PREDICTION: HAND-9's forecast and this stake were written with section 12 in view; those
   comparisons are sealed `after` and counted apart.
-- M-UNTESTED-GAP: line C on the F carriers has no read on its own reader; its chances rest on reads of other readers
+- M-UNTESTED-GAP: line C on the F carriers has no read on its own reader; the record's reads are of other readers
   (NU-DOSE-1 on one frame, KEPT-READ-1 beside (i)), stated as such, and it takes three runs.
 - M-VERDICT-DROPS-A-STAKE: the results give every line's branch in one table (section 13, item 4), the lines that decide
   and those printed beside alike.

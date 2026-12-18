@@ -1,0 +1,7 @@
+line E, level 3: points 60450624, directions 146016, threads 8, seconds 917.5
+  PV parts -2.39722698420265701e0 -2.40137239674381675e0 -2.39932862144878634e0; volume 4.9596831808e0
+  axes delta_f^Y 1.388599706325e-2 1.390270905266e-2 1.389446969150e-2; axis mean 1.389439193580e-2 (hex 3f8c74a9b7b257b3)
+  beside, no branch: placement factor 1/27: axis mean 5.146071087335e-4
+  beside, no branch: placement factor 3/27: axis mean 1.543821326200e-3
+  beside, no branch: placement factor 9/27: axis mean 4.631463978601e-3
+DONE

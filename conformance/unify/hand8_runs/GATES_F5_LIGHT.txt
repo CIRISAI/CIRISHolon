@@ -1,0 +1,59 @@
+HAND-8, light's gates at F5 (form word 5, lam = 1), 2026-12-14: the fork kernel_h8.wasm 91e5f2a6 (SPEC_HAND8_MASS with amendments 1 and 2), the device server gpu/build_h8/hand8_points built from it, the referee unify/hand8-referee (mass8; F5's pins are the same bits before and after amendment 2), the checks hand6_checks --form 5, through grace-sched; the device under the GPU lock.
+
+## G-M0 (i), the WebAssembly kernel against the referee (gate_hand8_mass.mjs)
+G-M0 (i) pins_5_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0
+G-M0 (i) pins_5_1.txt [kernel word + P-M0 0x100]: 16800 points, output differs at 16800, masses differ at 16800, refused 0
+
+## G-M0 (ii) and P-M0 on the device, G-ZT at F5 (gate_hand8_dev.mjs, gate_hand8_zt.sh)
+device: 1 session(s), 0.5 s on the card, 1718.8 s wall
+G-M0 (ii) pins_5_1.txt: 16800 points (1400 modes), device differs at 0
+## G-M0 ii F5 1 exit 0
+device: 1 session(s), 0.4 s on the card, 362.0 s wall
+G-M0 (ii) pins_5_0.txt: 16800 points (1400 modes), device differs at 0
+## G-M0 ii F5 0 exit 0
+device: 1 session(s), 0.4 s on the card, 40.6 s wall
+G-M0 (ii) pins_5_0.25.txt: 16800 points (1400 modes), device differs at 0
+## G-M0 ii F5 0.25 exit 0
+device: 1 session(s), 0.4 s on the card, 10.5 s wall
+G-M0 (ii) pins_5_1.txt [device word + P-M0]: 16800 points (1400 modes), device differs at 16800
+  first: k=1.1241768825308367,-1.2292386025107411,-0.04922916784522799 j=1 got bee1f459b0aa85ee want bee1f45bc01396d0
+## P-M0 F5 exit 1
+G-ZT: match (driver 1 and 2 CPU threads, twin; every bit pattern and count)
+device: 1 session(s), 2.9 s on the card, 515.2 s wall
+G-ZT device: match (the device server against the twin)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+GATE G-ZT PASS
+## G-ZT F5 exit 0
+
+## the host gates (hand6_checks --form 5)
+## gz0 1 --form 5 exit 0
+(form word 5)
+G-Z0 lam 1: 61 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  strips: through the minima 0.09440; the 3 x 48^2 family smallest 0.09917, 1 % 0.1751, median 0.3772; delta 0.09440; N = 224, N' = 192, N'' = 160; Newton runs not converged 3 (smallest half-gap at their seeds inf)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 1.836e-5 (>= -1e-12); smallest bound 1.3942 (>= 0.95)
+  g_lam 0.24369 (2.437e-1) >= 0.05: green; ridge clause: green; at lam = 1 the survey's 0.24369 and 0.0944 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1625; 0.99 g = 0.24126
+## gz0 0.953200 --form 5 exit 1
+(form word 5)
+G-Z0 lam 0.9532: 62 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished
+  strips: through the minima 0.00000; the 3 x 48^2 family smallest 0.05334, 1 % 0.1370, median 0.4115; delta 0.00000; N = 4591328, N' = 4591296, N'' = 4591264; Newton runs not converged 12 (smallest half-gap at their seeds inf)
+  ridges: 20 points, G 3.773 to 4.803; smallest half-gap minus the bound 1.085e-5 (>= -1e-12); smallest bound 1.4162 (>= 0.95)
+  g_lam 0.00000 (3.812e-6) >= 0.05: NOT READ; ridge clause: green; at lam = 1 the survey's 0.24369 and 0.0944 within 1e-4: green
+  r_c = max(0.1, 2 g / 3) = 0.1000; 0.99 g = 0.00000
+## gz2 1 --form 5 exit 0
+(form word 5)
+G-Z2 (i) lam 1: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.075e-9 (<= 1e-6): green
+G-Z2 (ii) lam 1: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.959e-1 (<= 1): green
+## gz8ii 1 --form 5 exit 0
+(form word 5)
+G-Z8 (ii) lam 1: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 972.677 (>= 500, or both below 1e-12): green
+## gz8i 1 0.24369 224 192 160 --form 5 exit 0
+(form word 5)
+G-Z8 (i) lam 1: 432038264 points with |k|_T >= r_c = 0.1625 (grids [224, 192, 160], the ball, every step's points); smallest half-gap 0.24447 against 0.99 g = 0.24125: green
+## gz8i 0.953200 0.24369 224 192 160 --form 5 exit 1
+(form word 5)
+G-Z8 (i) lam 0.9532: 432038264 points with |k|_T >= r_c = 0.1625 (grids [224, 192, 160], the ball, every step's points); smallest half-gap 0.02332 against 0.99 g = 0.24125: RED
+
+F5's gates on light's side green at lam = 1: G-M0 (i) and (ii) bit for bit (16,800 points at each of lam 0, 0.25, 1), P-M0 caught on every point, G-ZT (driver on 1 and 2 threads, twin, device) equal in every bit, G-Z0 (g_f 0.24369, delta_f 0.09440, N 224 / 192 / 160, the ridge bound 1.3942), G-Z2 (i) and (ii), G-Z8 (i) (0.24447 against 0.24125) and (ii) (fall 973); P-Z0 at F5's closing 0.9532: G-Z0 NOT READ (3.8e-6) and G-Z8 (i) red (0.02332), caught. G-Z1 at F5 and G-M1 are lambda-star's (unify/hand8-referee).

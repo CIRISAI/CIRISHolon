@@ -1,0 +1,144 @@
+HAND-8, light's host gates and plants at F3 (form word 3, lam = 1), 2026-12-15 05:48:52: hand6_checks bd11fb08 (target-h8, built from 54fafa22), hand6_read a4dd617f (ef957de4), the driver on the CPU (kernel_h8.wasm 91e5f2a6), 2 threads, through grace-sched. G-Z0 and P-Z0's G-Z0 clause, G-Z1 with P-Z1b and P-M0, G-M0 (i) and P-M0, G-M1 with P-M1 to P-M3, and G-M2 with P-M1 are on the record already (G_Z0_F3.txt, G_Z1_forms_amend2.txt, G_M0_F3_AMEND2.txt, G_M1.txt, GATES_F5_LIGHT_HOST.txt).
+## G-Z2 (i), (ii): gz2 1 --form 3
+grace-sched: 054852-dffafd queued: holon:HAND-8 F3 host: G-Z2 (i), (ii): gz2 1 --form 3, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054852-dffafd running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz2 1 --form 3
+(form word 3)
+G-Z2 (i) lam 1: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.099e-9 (<= 1e-6): green
+G-Z2 (ii) lam 1: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.959e-1 (<= 1): green
+grace-sched: 054852-dffafd done: rc 0, 1 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## P-Z2a: gz2 1 --form 3 --plant-hball
+grace-sched: 054854-4a6683 queued: holon:HAND-8 F3 host: P-Z2a: gz2 1 --form 3 --plant-hball, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054854-4a6683 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz2 1 --form 3 --plant-hball
+(form word 3)
+G-Z2 (i) lam 1 [P-Z2a: h = r/2]: 98 directions x 6 pairs; smallest fall at a halving 0.137 (>= 3); largest |extrapolated - f| 6.759e-3 (<= 1e-6): RED
+G-Z2 (ii) lam 1: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 7.959e-1 (<= 1): green
+grace-sched: 054854-4a6683 done: rc 1, 1 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## P-Z2d: gz2 1 --form 3 --plant-shift
+grace-sched: 054855-b1d783 queued: holon:HAND-8 F3 host: P-Z2d: gz2 1 --form 3 --plant-shift, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054855-b1d783 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz2 1 --form 3 --plant-shift
+(form word 3)
+G-Z2 (i) lam 1: 98 directions x 6 pairs; smallest fall at a halving 3.997 (>= 3); largest |extrapolated - f| 8.099e-9 (<= 1e-6): green
+G-Z2 (ii) lam 1 [P-Z2d: the link's q = 0 term at k + q e_j / 2]: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = 4.161e6 (<= 1): RED
+grace-sched: 054855-b1d783 done: rc 1, 1 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## G-Z2 (iv): gz2iv --form 3
+grace-sched: 054857-f9387e queued: holon:HAND-8 F3 host: G-Z2 (iv): gz2iv --form 3, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054857-f9387e running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz2iv --form 3
+(form word 3)
+  U = 24: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025326631, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 48: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025329380, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 96: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025330067, (2 pi)^-3 int Phi_long = 0.0033773728
+G-Z2 (iv): the steps fall by 4.001; extrapolated in U^-2 -0.002533029593 against C_O -0.002533029591 (|d| 1.508e-12), 0.003377372788 against C_long 0.003377372788 (|d| 2.279e-13), bars 1e-9: green
+grace-sched: 054857-f9387e done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## P-Z2c: gz2iv --form 3 --plant-co
+grace-sched: 054858-00756f queued: holon:HAND-8 F3 host: P-Z2c: gz2iv --form 3 --plant-co, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054858-00756f running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz2iv --form 3 --plant-co
+(form word 3)
+  U = 24: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025326631, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 48: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025329380, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 96: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025330067, (2 pi)^-3 int Phi_long = 0.0033773728
+G-Z2 (iv) [P-Z2c: C_O = +1/(40 pi^2)]: the steps fall by 4.001; extrapolated in U^-2 -0.002533029593 against C_O 0.002533029591 (|d| 5.066e-3), 0.003377372788 against C_long 0.003377372788 (|d| 2.279e-13), bars 1e-9: RED
+grace-sched: 054858-00756f done: rc 1, 0 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## P-Z1: gz1 1 --form 3 --plant-onesided
+grace-sched: 054858-d02a3f queued: holon:HAND-8 F3 host: P-Z1: gz1 1 --form 3 --plant-onesided, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054858-d02a3f running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz1 1 --form 3 --plant-onesided
+(form word 3)
+G-Z1 lam 1 [P-Z1: one-sided]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 2.974e-4 (mode 1161) against 1e-7: RED; per combination (beside) 6.029e-2
+  uniform: on the mode's scale largest 1.698e-5, modes above 1e-7: 390; per combination largest 8.259e-5
+  |k| = 0.01: on the mode's scale largest 2.548e-4, modes above 1e-7: 67; per combination largest 5.510e-2
+  |k| = 0.003: on the mode's scale largest 2.971e-4, modes above 1e-7: 67; per combination largest 2.023e-2
+  |k| = 0.001: on the mode's scale largest 2.974e-4, modes above 1e-7: 66; per combination largest 6.029e-2
+  near-closings: on the mode's scale largest 9.244e-6, modes above 1e-7: 200; per combination largest 1.431e-5
+grace-sched: 054858-d02a3f done: rc 1, 7 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## P-Z1c: gz1 1 --form 3 --plant-coef
+grace-sched: 054906-24b55a queued: holon:HAND-8 F3 host: P-Z1c: gz1 1 --form 3 --plant-coef, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054906-24b55a running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz1 1 --form 3 --plant-coef
+(form word 3)
+G-Z1 lam 1 [P-Z1c: T[0][0] x (1 + 1e-6)]: 1400 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 7.691e-7 (mode 1264) against 1e-7: RED; per combination (beside) 2.832e-6
+  uniform: on the mode's scale largest 7.478e-7, modes above 1e-7: 191; per combination largest 9.018e-7
+  |k| = 0.01: on the mode's scale largest 6.630e-7, modes above 1e-7: 56; per combination largest 2.832e-6
+  |k| = 0.003: on the mode's scale largest 6.224e-7, modes above 1e-7: 62; per combination largest 1.094e-6
+  |k| = 0.001: on the mode's scale largest 6.759e-7, modes above 1e-7: 61; per combination largest 2.525e-6
+  near-closings: on the mode's scale largest 7.691e-7, modes above 1e-7: 50; per combination largest 9.169e-7
+grace-sched: 054906-24b55a done: rc 1, 9 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## G-Z4: gz4 --form 3 (lam = 0)
+grace-sched: 054916-e19e6c queued: holon:HAND-8 F3 host: G-Z4: gz4 --form 3 (lam = 0), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 054916-e19e6c running (cap 2.5 GB, KSM merge on): nice -n 19 env -C /home/emoore/CIRISHolon/.claude/wt-h6run /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz4 --form 3
+(form word 3)
+G-Z4: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 6.627e-7 (<= 3e-6); the sum over the nodes on each pair [-1.845477, -1.845476, -1.845476, -1.845476, -1.845476, -1.845477], largest |sum + 1.845477| 7.594e-7 (<= 1e-5): green
+grace-sched: 054916-e19e6c done: rc 0, 111 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## P-Z4: gz4 --form 3 --plant-nf
+grace-sched: 055107-bf89a3 queued: holon:HAND-8 F3 host: P-Z4: gz4 --form 3 --plant-nf, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 055107-bf89a3 running (cap 2.5 GB, KSM merge on): nice -n 19 env -C /home/emoore/CIRISHolon/.claude/wt-h6run /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz4 --form 3 --plant-nf
+(form word 3)
+G-Z4 [P-Z4: N_f in place of 2 N_f]: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 2.026e-1 (<= 3e-6); the sum over the nodes on each pair [-3.690953, -3.690953, -3.690953, -3.690953, -3.690952, -3.690953], largest |sum + 1.845477| 1.845e0 (<= 1e-5): RED
+grace-sched: 055107-bf89a3 done: rc 1, 86 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## G-Z8 (ii): gz8ii 1 --form 3
+grace-sched: 055234-b65957 queued: holon:HAND-8 F3 host: G-Z8 (ii): gz8ii 1 --form 3, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 055234-b65957 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz8ii 1 --form 3
+(form word 3)
+G-Z8 (ii) lam 1: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 972.033 (>= 500, or both below 1e-12): green
+grace-sched: 055234-b65957 done: rc 0, 163 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## P-Z8: gz8ii 0 --form 3
+grace-sched: 055517-a1145f queued: holon:HAND-8 F3 host: P-Z8: gz8ii 0 --form 3, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 055517-a1145f running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz8ii 0 --form 3
+(form word 3)
+G-Z8 (ii) lam 0: 35 nodes x 6 pairs; smallest fall of the mean from rho = 1e-2 to 1e-3 0.870 (>= 500, or both below 1e-12): RED
+grace-sched: 055517-a1145f done: rc 1, 127 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## G-Z8 (i): gz8i 1 0.73792 128 96 64 --form 3
+grace-sched: 055725-b1d4b0 queued: holon:HAND-8 F3 host: G-Z8 (i): gz8i 1 0.73792 128 96 64 --form 3, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 055725-b1d4b0 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz8i 1 0.73792 128 96 64 --form 3
+(form word 3)
+G-Z8 (i) lam 1: 64139440 points with |k|_T >= r_c = 0.4919 (grids [128, 96, 64], the ball, every step's points); smallest half-gap 0.74067 against 0.99 g = 0.73054: green
+grace-sched: 055725-b1d4b0 done: rc 0, 41 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## P-Z0's G-Z8 (i) clause: gz8i 3.141599 0.73792 128 96 64 --form 3
+grace-sched: 055807-6cb54a queued: holon:HAND-8 F3 host: P-Z0's G-Z8 (i) clause: gz8i 3.141599 0.73792 128 96 64 --form 3, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 055807-6cb54a running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz8i 3.141599 0.73792 128 96 64 --form 3
+(form word 3)
+G-Z8 (i) lam 3.141599: 64139440 points with |k|_T >= r_c = 0.4919 (grids [128, 96, 64], the ball, every step's points); smallest half-gap 0.00418 against 0.99 g = 0.73054: RED
+grace-sched: 055807-6cb54a done: rc 1, 45 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## G-Z7: gz7 plants 16 against 0 (N = 64)
+grace-sched: 062039-2f379a queued: holon:HAND-8 F3 host: G-Z7: gz7 plants 16 against 0 (N = 64), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 062039-2f379a running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h6/release/examples/hand6_read gz7 /home/emoore/CIRISHolon/.claude/wt-h6run/engine/kernel/build/read/f3host/n64_p0.txt /home/emoore/CIRISHolon/.claude
+G-Z7: plants 16 against 0 on N = 64, nr = 24: |delta_gamma difference| 2.983e-13 against 1e-10: green
+grace-sched: 062039-2f379a done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## P-Z7: gz7 plants 32 against 0 (N = 64)
+grace-sched: 062040-7499f6 queued: holon:HAND-8 F3 host: P-Z7: gz7 plants 32 against 0 (N = 64), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 062040-7499f6 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h6/release/examples/hand6_read gz7 /home/emoore/CIRISHolon/.claude/wt-h6run/engine/kernel/build/read/f3host/n64_p0.txt /home/emoore/CIRISHolon/.claude
+G-Z7: plants 32 against 0 on N = 64, nr = 24: |delta_gamma difference| 8.427e-3 against 1e-10: RED
+grace-sched: 062040-7499f6 done: rc 1, 0 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## P-Z5b: gz5 plants 8 (N = 64)
+grace-sched: 062041-65cb05 queued: holon:HAND-8 F3 host: P-Z5b: gz5 plants 8 (N = 64), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 062041-65cb05 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h6/release/examples/hand6_read gz5 /home/emoore/CIRISHolon/.claude/wt-h6run/engine/kernel/build/read/f3host/n64_p8.txt
+file: plants 8 N 64 nr 24
+G-Z5: |m0_a| = 2.922e-6 2.922e-6 2.922e-6 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 2.959e-2 against 1e-12: RED
+grace-sched: 062041-65cb05 done: rc 1, 0 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+## P-Z3: the read with N' = 32 in place of N' = 96
+grace-sched: 062042-a5a7f1 queued: holon:HAND-8 F3 host: P-Z3: the read with N' = 32 in place of N' = 96, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 062042-a5a7f1 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h6/release/examples/hand6_read read /home/emoore/CIRISHolon/.claude/wt-h6run/engine/kernel/build/read/f3/main_p1.txt /home/emoore/CIRISHolon/.claude/w
+HAND-6 read at lam = 1: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii): |Z_long,a(0)| = 8.897e-10 8.888e-10 8.900e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 6.680e-5, |D0(N) - D0(N'')| 1.514e-6, |D0(ball) - D0(ball 3/4)| 1.207e-12, |D0(h) - D0(h/2)| 6.675e-5 (N' = 32, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 1.002e-4 against b / 3 = 6.667e-6: RED
+G-Z5: |m0_a| = 2.986e-10 2.986e-10 2.986e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 1.043e-18 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -4.179149741e-2 -3.892821874e-2 -4.229911724e-2, spread 3.371e-3; delta_minus,j = -3.922781498e-2 -4.333893635e-2 -4.045208202e-2, spread 4.111e-3; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.427e-12, |mu_O| ln (0.9 / r_1) = 1.212e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -4.100627780e-2, delta_minus = -4.100627778e-2, delta_gamma = -4.100627779e-2; N_gamma = 1.002e-4
+outcome: NOT READ
+grace-sched: 062042-a5a7f1 done: rc 1, 0 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+F3 HOST GATES DONE 2026-12-15 06:20:43

@@ -1,0 +1,16 @@
+HAND-8, G-Z4 and P-Z4 at F5 (form word 5; lam = 0, where every form's mass is zero), from the repository root (the first try from engine/kernel could not open the node table, GATES_F5_LIGHT_HOST.txt), hand6_checks bd11fb08, 2026-12-14 19:55:57
+## gz4 --form 5 
+grace-sched: 195557-476e2d queued: holon:HAND-8 F5 host: gz4 , peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 195557-476e2d running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz4 --form 5
+(form word 5)
+G-Z4: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 6.627e-7 (<= 3e-6); the sum over the nodes on each pair [-1.845477, -1.845476, -1.845476, -1.845476, -1.845476, -1.845477], largest |sum + 1.845477| 7.594e-7 (<= 1e-5): green
+grace-sched: 195557-476e2d done: rc 0, 73 s, need 0 GB (memory.peak 0, estimate 1)
+exit 0
+## gz4 --form 5 --plant-nf
+grace-sched: 195711-10e521 queued: holon:HAND-8 F5 host: gz4 --plant-nf, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 195711-10e521 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-h8/release/examples/hand6_checks gz4 --form 5 --plant-nf
+(form word 5)
+G-Z4 [P-Z4: N_f in place of 2 N_f]: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 2.026e-1 (<= 3e-6); the sum over the nodes on each pair [-3.690953, -3.690953, -3.690953, -3.690953, -3.690952, -3.690953], largest |sum + 1.845477| 1.845e0 (<= 1e-5): RED
+grace-sched: 195711-10e521 done: rc 1, 75 s, need 0 GB (memory.peak 0, estimate 1)
+exit 1
+GZ4 DONE

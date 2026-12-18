@@ -2341,4 +2341,4 @@ $L__BB7_28:
 
 }
 
-	.file	1 "/home/emoore/CIRISHolon/engine/crates/holon-gpu/kernels/vec.cu"
+	.file	1 "/home/emoore/CIRISHolon/.claude/wt-fix/engine/crates/holon-gpu/kernels/vec.cu"

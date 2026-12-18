@@ -5,9 +5,9 @@
 //! the time link's charge `ct` a beat, and the link's `I^sel_{A_a}` from the certified four-band point's `V2`, `OUT[g]`,
 //! `BACK[g]` (`hand5::vertices5f`, the certified point's operations through its section 3.5), the selectron's frame
 //! `kappa = 2 c` and `sin omega = sn` as the certified point's filled band forms `cos Phi` and `sin Phi`. Every operation in
-//! the contract's order, the kernel's own `sincos` (`loop1`) and `atan2` (`bk_trig::atan2_k`), `f64::sqrt`, no `mul_add`.
+//! the contract's order, the kernel's own `sincos` (`loop1`) and `atan2` (`beat2::atan2_k`, fdlibm on the whole plane: amendment 1), `f64::sqrt`, no `mul_add`.
 
-use crate::{bk_trig, hand1, hand5, loop1, mass8};
+use crate::{beat2, hand1, hand5, loop1, mass8};
 use hand5::M4;
 use holon_unify::lorentz::{C, M2};
 
@@ -246,5 +246,5 @@ pub fn psl_pencil(selp: u32, form: i32, lam: f64, phi: f64, k: [f64; 3], plant_b
     let (sx, cx) = loop1::sincos(ct * phi);
     let zp = cmul(cx, sx, c, sn);
     let zm = cmul(cx, sx, c, -sn);
-    Pen { thp: bk_trig::atan2_k(zp.1, zp.0), thm: bk_trig::atan2_k(zm.1, zm.0), c, sn, ct }
+    Pen { thp: beat2::atan2_k(zp.1, zp.0), thm: beat2::atan2_k(zm.1, zm.0), c, sn, ct }
 }

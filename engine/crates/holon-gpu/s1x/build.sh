@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # SPEC_S1X section 5: build a device lane. Translate the kernel's leaves, compile with the one compiler and its flags,
 # gate the emitted PTX (rule 1), log digests and versions.
-# usage: build.sh <unit: step1|sxm|sxr|sxc|sxd> <kernel.wasm> <roots> <outdir> [--plant XP22|XP26|XR-P13|...|XC-P7|XC-P8|XD-P3]
+# usage: build.sh <unit: step1|sxm|sxr|sxc|sxd|sxdw> <kernel.wasm> <roots> <outdir> [--plant XP22|XP26|XR-P13|...|XC-P7|XC-P8|XD-P3|XW-P4|XW-P5]
 # unit sxr (SPEC_S1X amendment 2, lane R): the leaves are translated with --slot (the slot row); roots with x0_op make XR0's gate build.
 # units sxc, sxd (SPEC_S1X amendment 7, lanes C and D): translated with --slot --slot-base and each export's section-5 --slot-bytes.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UNIT="$1"; WASM="$(realpath "$2")"; ROOTS="$3"; OUT="$(realpath -m "$4")"; shift 4
 PLANT=""; [ "${1:-}" = "--plant" ] && PLANT="$2"
-FMAD=false; { [ "$PLANT" = "XP22" ] || [ "$PLANT" = "XR-P13" ] || [ "$PLANT" = "XK-P9" ] || [ "$PLANT" = "XC-P7" ] || [ "$PLANT" = "XD-P3" ]; } && FMAD=true
-DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"; [ "$PLANT" = "XR-P16" ] && DEFS="-DPLANT_XRP16"; [ "$PLANT" = "XC-P8" ] && DEFS="-DPLANT_XCP8"
+FMAD=false; { [ "$PLANT" = "XW-P4" ] || [ "$PLANT" = "XP22" ] || [ "$PLANT" = "XR-P13" ] || [ "$PLANT" = "XK-P9" ] || [ "$PLANT" = "XC-P7" ] || [ "$PLANT" = "XD-P3" ]; } && FMAD=true
+DEFS=""; [ "$PLANT" = "XP25" ] && DEFS="-DPLANT_XP25"; [ "$PLANT" = "XR-P16" ] && DEFS="-DPLANT_XRP16"; [ "$PLANT" = "XC-P8" ] && DEFS="-DPLANT_XCP8"; [ "$PLANT" = "XW-P5" ] && DEFS="-DPLANT_XWP5"
 case ",$ROOTS," in *,x0_op,*) DEFS="$DEFS -DSXR_X0";; esac
 case ",$ROOTS," in *,xr_div,*) DEFS="$DEFS -DSXR_DIV";; esac
 case ",$ROOTS," in *,sxr_kread_s,*) DEFS="$DEFS -DSXR_KREAD";; esac
@@ -28,6 +28,10 @@ if [ "$UNIT" = sxc ]; then
     node "$HERE/translate.mjs" "$WASM" "$OUT/sxc_chain_leaves.cuh" sxc_chain   --slot --slot-base 0x38E0000 --slot-bytes 0xCF000 ${TPLANT:+--plant $TPLANT}
   } > "$OUT/translate.log"
   LEAVES_SHA=$(cat "$OUT/sxc_rec_leaves.cuh" "$OUT/sxc_line_leaves.cuh" "$OUT/sxc_pair_leaves.cuh" "$OUT/sxc_chain_leaves.cuh" | sha256sum | cut -d' ' -f1)
+elif [ "$UNIT" = sxdw ]; then
+  # SPEC_S1X amendment 9 (lane D-W): the leaves the hand-written loops call, translated with the slot row at D-W's base
+  node "$HERE/translate.mjs" "$WASM" "$OUT/sxdw_leaves.cuh" sdw_site,sdw_terms,sdw_end,sd_disp --slot --slot-base 0x6F90000 --slot-bytes 0x4000 ${TPLANT:+--plant $TPLANT} > "$OUT/translate.log"
+  LEAVES_SHA=$(sha256sum "$OUT/sxdw_leaves.cuh" | cut -d' ' -f1)
 elif [ "$UNIT" = sxd ]; then
   node "$HERE/translate.mjs" "$WASM" "$OUT/sxd_leaves.cuh" "$ROOTS" --slot --slot-base 0x3AE0000 --slot-bytes 0x1000 ${TPLANT:+--plant $TPLANT} > "$OUT/translate.log"
   LEAVES_SHA=$(sha256sum "$OUT/sxd_leaves.cuh" | cut -d' ' -f1)

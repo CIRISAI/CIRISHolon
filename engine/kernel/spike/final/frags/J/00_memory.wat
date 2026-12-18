@@ -1,0 +1,96 @@
+;; 00_memory.wat -- SPEC section 3: the memory and the constants as globals.
+;; Header fields (byte offsets): regime 0 i32, t 8 i64, a 16 f64, b 24 f64, cpp 32 f64,
+;; view_w 40 i32, state 44 i32, bank_t 48 i64, mark_count 56 i32, ledger_count 60 i32,
+;; budget_marks 64 i32, budget_work 68 i32, exact_t 72 i32.
+
+(memory (export "memory") 501 501)
+
+(global $WIDTH   i32 (i32.const 601))
+(global $HALF    i32 (i32.const 300))
+(global $XWIDTH  i32 (i32.const 121))
+(global $XHALF   i32 (i32.const 60))
+
+(global $CELLS    i32 (i32.const 0x1000))
+(global $SCRATCH  i32 (i32.const 0x6000))
+(global $BANK     i32 (i32.const 0xB000))
+(global $LEDGER   i32 (i32.const 0x10000))
+(global $MARKS    i32 (i32.const 0x12000))
+(global $XCELLS   i32 (i32.const 0x20000))
+(global $XSCRATCH i32 (i32.const 0x21000))
+
+;; $H = 1/sqrt(2), bits 0x3FE6A09E667F3BCD
+(global $H f64 (f64.const 0x1.6a09e667f3bcdp-1))
+;; $INV_PI = 1/pi, bits 0x3FD45F306DC9C883
+(global $INV_PI f64 (f64.const 0x1.45f306dc9c883p-2))
+
+;; SPEC_S1 section 3: the S1 tier. Header fields (byte offsets): t3 128 i64, state3 136 i32,
+;; bank_t3 144 i64, cpp3 152 f64, mark_count3 160 i32, budget_marks3 164 i32,
+;; budget_work3 168 i32, x3_t 172 i32.
+(global $L3       i32 (i32.const 64))
+(global $N3       i32 (i32.const 262144))
+(global $C3       i32 (i32.const 32))
+(global $CELLS3   i32 (i32.const 0x0100000))
+(global $SCRATCH3 i32 (i32.const 0x0900000))
+(global $BANK3    i32 (i32.const 0x1100000))
+(global $MARKS3   i32 (i32.const 0x1900000))
+(global $XL3      i32 (i32.const 32))
+(global $XN3      i32 (i32.const 32768))
+(global $XC3      i32 (i32.const 0x1D00000))
+(global $XS3      i32 (i32.const 0x1D80000))
+
+;; SPEC_S2 section 3: the S2 tier (the links chain). Header fields (byte offsets): t2 192 i64,
+;; state2 200 i32, refusals2 204 i32, bank_t2 208 i64, cpp2 216 f64, mark_count2 224 i32,
+;; init_kind2 228 i32, bank_e2 232 f64.
+(global $STATE2 i32 (i32.const 0x1E00000))
+(global $SCR2   i32 (i32.const 0x1E00400))
+(global $BANK2  i32 (i32.const 0x1E00800))
+(global $MARKS2 i32 (i32.const 0x1E00C00))
+(global $INIT2  i32 (i32.const 0x1E01000))
+(global $OPS2   i32 (i32.const 0x1E02000))
+(global $PROP2  i32 (i32.const 0x1E10000))
+
+;; SPEC_S3 section 2: the S3 tier (the nucleus, DECLARED). Header fields (byte offsets):
+;; row3 256 i32, refusals3 260 i32, mark_count3n 264 i32, cpp3n 272 f64, t3n 280 i64,
+;; binding3 288 f64. The table segment lives at NUC3 (generated fragment 96_table3n.wat).
+(global $NUC3    i32 (i32.const 0x1E20000))
+(global $MARKS3N i32 (i32.const 0x1E20400))
+
+;; SPEC_S4 section 2: the S4 tier (the atom). Header fields (byte offsets): n4 320 i32, curve4 324 i32,
+;; dt4 328 f64, m4 336, L4 344, steps4 352 i64, frame4 360 i64, framed4 368 i32, mark_count4 372,
+;; live4 376, fcx..fhalf 384..408, e_kin4 416, e_pair4 424, work4 432, fine4 440 i64, skip4 448 i64,
+;; trans4 456 i64, refusals4 464 i32, init_refusals4 468 i32, p0 472..488, mom_peak4 496, l0_4 504,
+;; drift_peak4 512, ref_peak4 520, lo_a 528, lo_b 536, hi_a 544, hi_b 552, lo_lin 560 i32, hi_lin 564 i32,
+;; dt_ref4 568, e_rel_max4 576, k_env4 584. CURVE4 and EXP4 are data (generated fragment 98_table4.wat).
+(global $CURVE4 i32 (i32.const 0x1E30000))
+(global $EXP4   i32 (i32.const 0x1E34000))
+(global $ATOMS4 i32 (i32.const 0x1E35000))
+(global $APAIR4 i32 (i32.const 0x1E35C00))
+(global $RELV4  i32 (i32.const 0x1E36200))
+(global $FLAGS4 i32 (i32.const 0x1E36800))
+(global $POS0   i32 (i32.const 0x1E36C00))
+(global $REF4   i32 (i32.const 0x1E37200))
+(global $TAKEN4 i32 (i32.const 0x1E37800))
+(global $READ4  i32 (i32.const 0x1E38000))
+(global $CAND4  i32 (i32.const 0x1E40000))
+(global $ROWS4  i32 (i32.const 0x1E50000))
+(global $ELIG4  i32 (i32.const 0x1E51000))
+(global $MARKS4 i32 (i32.const 0x1E54000))
+
+;; SPEC_S1R section 3: the S1R tier (the read). Header fields (byte offsets): t1r 0 i64, T1r 8 i32,
+;; place1r 12 i32, state1r 16 i32, mark_count1r 20 i32, bank_t1r 24 i64, cpp1r 32 f64,
+;; p_coarse1r 40 f64, flags1r 48 i32. TABLE1R is data (generated fragment a1_table1r.wat).
+(global $HEAD1R  i32 (i32.const 0x1E90000))
+(global $TABLE1R i32 (i32.const 0x1E90100))
+(global $FLAV1R  i32 (i32.const 0x1E91000))
+(global $BANK1R  i32 (i32.const 0x1EA9000))
+(global $MARKS1R i32 (i32.const 0x1EC1000))
+
+;; SPEC_L1 section 4: the L1 tier (the one-loop integrand). Header fields from $HEADL1: z 0, p 8/16/24,
+;; images 32 i32, mode 36 i32, t0 40, t1 48, tol 56, nslab 64, mind 68, maxd 72, refusals 76, boxes 80 i64,
+;; capped 88 i64, OUT 0x100 (8 f64), WORK 0x200..0x2000, STACK 0x2000..0x10000 (128-byte records).
+(global $HEADL1 i32 (i32.const 0x1F00000))
+;; SPEC_L2 section 4: the L2 tier (the band price on the beat). The region is 0x20000 bytes from $HEADL2 (pages 497
+;; and 498). Header fields: kind 0, mask 4, offset 8, n 12, runs 16, wrapped 20, N 24, refusals 28, J 32 f64, R_IN 40 f64,
+;; scan_steps 48, m_dir 52, ng_dir 56, ng_in 60, panel 64 f64, m_w 72, ng_w 76, npan 80, ndir 84, nrad 88, fold 96 f64;
+;; OUT 0x100, PART 0x200, LIST 0x300, UW 0x1000, RIN 0x3000, ED/ED_W 0x7000, WORK 0x8000..0x20000.
+(global $HEADL2 i32 (i32.const 0x1F10000))

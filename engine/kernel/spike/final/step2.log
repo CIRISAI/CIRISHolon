@@ -1,0 +1,139 @@
+grace-sched: 094005-34d155 queued: holon:spike-final join J, relocation R, memory, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 094005-34d155 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 6.6 GB projected free once running jobs reach their peaks
+grace-sched: 094005-34d155 waits: the critical persist:persist-commit-hook-small is waiting for memory; nothing lower takes memory until it starts (a light job passes once its kind has 3 measured runs that end before it could start)
+grace-sched: 094005-34d155 waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 6.6 GB projected free once running jobs reach their peaks
+grace-sched: 094005-34d155 running (cap 3.5 GB, KSM merge on): nice -n 19 bash /home/emoore/CIRISHolon/.claude/wt-spike/engine/kernel/spike/final/step2.sh
+== build R
+size_bytes=144471 imports=0 26a41d0041b5aadd
+#### J
+--- gate2.mjs rc=1 secs=.074531324
+G1 bits: PASS
+G2 conservation: PASS
+G3 derived tables: PASS  (kernel half; the referee half is run by pin2)
+G4 fine meets coarse: PASS
+G5 acuity: PASS
+G6 closure: PASS
+G7 one holon: PASS
+G8 regime: FAIL (memory pages before=501 after=501, want 500)
+S2 kernel gates: 7/8
+G9 cost: wasm_bytes=163815 us_per_g_frame1=3.3 (straight2(1), best of 5)
+--- gate3.mjs rc=1 secs=1.300435846
+J1 bits: PASS
+J2 conservation: PASS
+J3 derived table: PASS
+J4 fine meets coarse: PASS  (fine/coarse m2 at frame 13: 1.0052, 1.0109, 1.0227)
+J5 acuity: PASS
+J6 one holon: PASS
+J7 regime: FAIL (memory pages before=501 after=501, want 500 (480 through S1; SPEC_S2 fixes 482))
+Y1 exact: PASS
+Y2 tie: PASS  (131072 values compared)
+Y3 device: run gpu/check.mjs on gpu/exact3.html
+S1 kernel gates: 8/9
+J8 cost: wasm_bytes=163815 us_per_w3_frame1=5255.6 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=4719.6 (w3_set_budget(1, 262144))
+--- gate3n.mjs rc=1 secs=.064331210
+N1 bits: PASS
+N2 the declared table: PASS  (kernel half; the referee half is run by pin3n)
+N3 the sum rule: PASS
+N4 the fence: PASS
+N5 the ledger: PASS
+N6 declared, and one holon: PASS
+N7 regime: FAIL (memory pages before=501 after=501, want 500)
+S3 kernel gates: 6/7
+N8 cost: wasm_bytes=163815
+--- gate4.mjs rc=1 secs=1.698959230
+A0 the record: run by `cargo test` (holon-kernel-ref tests/kernel4_ref.rs), not here
+A1 bits: PASS  (acuity4(0), acuity4(1) and fence4 against the Mirror(exp_k) pins)
+A2 the tables: PASS  (kernel half; every knot against PotentialTable is the referee's; exp_k differs from the host's exp at 3 of 4101 arguments, max 1 ulp)
+A3 ACUITY-B held: PASS
+A4 conservation: PASS
+A5 fine meets coarse: PASS
+A6 closure, the fence: PASS
+A7 one holon per composite: PASS
+A8 regime: FAIL (memory pages before=501 after=501, want 500)
+S4 kernel gates: 7/8
+A9 cost: wasm_bytes=163815 acuity4_run_ms=518
+--- gatel1.mjs rc=1 secs=6.014384922
+LG1 point PASS
+LG1 special PASS
+LG1 corner PASS
+LG1 tests PASS
+LG1 base PASS
+LG1 base2 PASS
+LG1 refuse PASS
+LG1 PASS
+LG4 regime: FAIL (imports 0, memory 501 -> 501 pages; memory 501 pages at start, now 501, want 500; memory 501 pages before the scripts, want 500)
+LG5 speed: FAIL (mode 0, one image 1535 ns per l1_point, bar 1000 ns; four images 6271 ns)
+LG8 corner phase: PASS (product form: 16/16 within the bar, worst error/bar 6.891e-5; original sum form, reported: 16/16 fail the bar, 4/4 at d = 1e-5, staked at least 1)
+L1 kernel gates: FAIL
+--- gate_hand1.mjs rc=1 secs=.790194506
+HAND1G1 points  PASS  65536 calls, 0 differ
+HAND1G1 special PASS  40 calls, 0 differ
+HAND1G1 refuse  PASS  12 calls, 0 differ
+GATE HAND1G1 PASS
+HAND1G4 regime (kernel side): FAIL imports 0, pages 501 before, 501 after
+--- gate_hand1_read.mjs rc=1 secs=1.841274721
+P-R3 weight 1: PASS  the same against 10 beats: 7.044e+0 (must exceed 1e-2)
+P-R1b weight 0: PASS  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 moves by 9.627e-3 (must exceed 1e-4)
+P-R1b weight 1: PASS  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 moves by 4.099e-3 (must exceed 1e-4)
+P-R2b weight 0: PASS  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 move by more than 1e-4, smallest 2.002e-8, largest 5.894e-1 (must exceed 1e-4)
+P-R2b weight 1: PASS  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 move by more than 1e-4, smallest 9.754e-9, largest 3.186e-1 (must exceed 1e-4)
+A2G4 P-R1 bit: PASS  240 of 240 points change under the bit
+A2G4 P-R1b bit: PASS  226 of 240 points change under the bit
+A2G4 P-R2 bit: PASS  240 of 240 points change under the bit
+A2G4 P-R2b bit: PASS  240 of 240 points change under the bit
+P-A2: PASS  a pinned output with its lowest bit changed: 1 differing (must be 1)
+A2G1 regime: FAIL  0 imports, 501 pages before and 501 after
+STAGE A2 GATE: RED (1 failing)
+--- gate_hand5.mjs rc=0 secs=1.426092928
+HAND5 box64   PASS  64 calls, 0 differ
+HAND5 points  PASS  16384 calls, 0 differ
+HAND5 special PASS  72 calls, 0 differ
+HAND5 refuse  PASS  14 calls, 0 differ
+GATE HAND5 PASS
+HAND5 regime (kernel side): PASS imports 0, pages 501 before, 501 after
+--- gatel2.mjs rc=1 secs=69.526608811
+L2G1 trig   PASS  8205 calls
+L2G1 list   PASS  44 calls
+L2G1 sigma  PASS  1408 calls
+L2G1 point  PASS  1584 calls
+L2G1 fold   PASS  836 calls
+L2G1 dir    PASS  1848 calls
+L2G1 rule   PASS  21 calls
+L2G1 refuse PASS  11 calls
+GATE L2G1 PASS
+L2G4 regime (kernel side): FAIL imports 0, pages 501 before, 501 after
+#### R
+--- gate_hand1.mjs rc=1 secs=.790499544
+HAND1G1 points  PASS  65536 calls, 0 differ
+HAND1G1 special PASS  40 calls, 0 differ
+HAND1G1 refuse  PASS  12 calls, 0 differ
+GATE HAND1G1 PASS
+HAND1G4 regime (kernel side): FAIL imports 0, pages 5790 before, 5790 after
+--- gate_hand1_read.mjs rc=1 secs=1.387987816
+P-R3 weight 1: PASS  the same against 10 beats: 7.044e+0 (must exceed 1e-2)
+P-R1b weight 0: PASS  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 moves by 9.627e-3 (must exceed 1e-4)
+P-R1b weight 1: PASS  S at k = (0.3, -0.7, 1.1), q = (0.4, 0, 0), h = 0.02, delta = 0.03 moves by 4.099e-3 (must exceed 1e-4)
+P-R2b weight 0: PASS  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 move by more than 1e-4, smallest 2.002e-8, largest 5.894e-1 (must exceed 1e-4)
+P-R2b weight 1: PASS  the read's axis along z at 20 points with h = 0.02, delta = 0.03: 17 of 20 move by more than 1e-4, smallest 9.754e-9, largest 3.186e-1 (must exceed 1e-4)
+A2G4 P-R1 bit: PASS  240 of 240 points change under the bit
+A2G4 P-R1b bit: PASS  226 of 240 points change under the bit
+A2G4 P-R2 bit: PASS  240 of 240 points change under the bit
+A2G4 P-R2b bit: PASS  240 of 240 points change under the bit
+P-A2: PASS  a pinned output with its lowest bit changed: 1 differing (must be 1)
+A2G1 regime: FAIL  0 imports, 5790 pages before and 5790 after
+STAGE A2 GATE: RED (1 failing)
+--- gate_hand5.mjs rc=1 secs=1.221189587
+HAND5 box64   PASS  64 calls, 0 differ
+HAND5 points  PASS  16384 calls, 0 differ
+HAND5 special PASS  72 calls, 0 differ
+HAND5 refuse  PASS  14 calls, 0 differ
+GATE HAND5 PASS
+HAND5 regime (kernel side): FAIL imports 0, pages 5790 before, 5790 after
+#### MEM
+{"file":"kernel/b2/b2.wasm","bytes":15451,"pages":16,"declared_MiB":1,"compile_ms":0.3,"rss_compile_MiB":1.1,"inst_ms_first":0.1,"inst_ms_median":0.05,"rss_per_instance_MiB":0,"touch_all_ms":0.5,"rss_touch_all_MiB":1,"workers":4,"rss_per_worker_MiB":7.7,"worker_inst_ms_median":0.13}
+{"file":"engine/kernel/kernel_h5.wasm","bytes":144370,"pages":501,"declared_MiB":31.3125,"compile_ms":0.6,"rss_compile_MiB":1.1,"inst_ms_first":0.33,"inst_ms_median":0.94,"rss_per_instance_MiB":0.13,"touch_all_ms":13.3,"rss_touch_all_MiB":31.5,"workers":4,"rss_per_worker_MiB":7.9,"worker_inst_ms_median":0.47}
+{"file":"engine/kernel/kernel.wasm","bytes":184869,"pages":525,"declared_MiB":32.8125,"compile_ms":0.7,"rss_compile_MiB":1.1,"inst_ms_first":0.53,"inst_ms_median":1.07,"rss_per_instance_MiB":0.16,"touch_all_ms":13.7,"rss_touch_all_MiB":32.8,"workers":4,"rss_per_worker_MiB":8,"worker_inst_ms_median":1.07}
+{"file":"engine/kernel/kernel.wasm","bytes":233201,"pages":1206,"declared_MiB":75.375,"compile_ms":1.4,"rss_compile_MiB":0.8,"inst_ms_first":1.92,"inst_ms_median":1.75,"rss_per_instance_MiB":0.19,"touch_all_ms":30.5,"rss_touch_all_MiB":75.3,"workers":4,"rss_per_worker_MiB":8.4,"worker_inst_ms_median":2.4}
+{"file":"engine/kernel/kernel.wasm","bytes":233166,"pages":1784,"declared_MiB":111.5,"compile_ms":1.4,"rss_compile_MiB":1.3,"inst_ms_first":1.94,"inst_ms_median":1.56,"rss_per_instance_MiB":0.16,"touch_all_ms":64.5,"rss_touch_all_MiB":111.3,"workers":4,"rss_per_worker_MiB":8.2,"worker_inst_ms_median":2.54}
+{"file":"engine/kernel/kernel.wasm","bytes":231795,"pages":5788,"declared_MiB":361.75,"compile_ms":1.3,"rss_compile_MiB":1.3,"inst_ms_first":1.8,"inst_ms_median":1.8,"rss_per_instance_MiB":0.16,"touch_all_ms":208.4,"rss_touch_all_MiB":365.4,"workers":4,"rss_per_worker_MiB":8.1,"worker_inst_ms_median":2.55}
+grace-sched: 094005-34d155 done: rc 0, 88 s, need 0.24 GB (memory.peak 0.28, estimate 2)

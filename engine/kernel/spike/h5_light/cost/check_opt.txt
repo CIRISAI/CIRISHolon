@@ -1,0 +1,3 @@
+OK lam=1 field=0 axis=0 q=0.035 tol=1e-4 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=21825536 kcalls=21274432 boxes=341024 capped=0 ext_evals=5472256 ext_boxes=85504 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=4243456 shell_boxes=66304 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=8 drop=none secs=126.302
+grace-sched: 091847-e5c070 done: rc 0, 127 s, need 0.06 GB (memory.peak 0.06, estimate 1)
+rc_end q=0.035 tol=1e-4 field=0 

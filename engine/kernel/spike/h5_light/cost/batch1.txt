@@ -1,0 +1,36 @@
+OK lam=1 field=0 axis=0 q=0.035 tol=1e-5 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=30918656 kcalls=29489896 boxes=483104 capped=0 ext_evals=13533184 ext_boxes=211456 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=5275648 shell_boxes=82432 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=8 drop=none secs=118.199
+grace-sched: 092709-969f06 done: rc 0, 119 s, need 0.07 GB (memory.peak 0.08, estimate 1)
+rc_end q=0.035 tol=1e-5 field=0 
+OK lam=1 field=0 axis=0 q=0.035 tol=1e-6 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=54167552 kcalls=51567276 boxes=846368 capped=0 ext_evals=30490624 ext_boxes=476416 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=11567104 shell_boxes=180736 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=8 drop=none secs=222.696
+grace-sched: 092909-539137 done: rc 0, 223 s, need 0.07 GB (memory.peak 0.07, estimate 0.5)
+rc_end q=0.035 tol=1e-6 field=0 
+OK lam=1 field=0 axis=0 q=0.00625 tol=1e-4 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=18446336 kcalls=18379612 boxes=288224 capped=0 ext_evals=1359872 ext_boxes=21248 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=4976640 shell_boxes=77760 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=10 drop=none secs=82.645
+grace-sched: 093253-800b63 done: rc 0, 83 s, need 0.07 GB (memory.peak 0.07, estimate 0.5)
+rc_end q=0.00625 tol=1e-4 field=0 
+OK lam=1 field=0 axis=0 q=0.00625 tol=1e-5 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=20903936 kcalls=20512708 boxes=326624 capped=0 ext_evals=3784704 ext_boxes=59136 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=5009408 shell_boxes=78272 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=10 drop=none secs=80.190
+grace-sched: 093416-0ff197 done: rc 0, 80 s, need 0.07 GB (memory.peak 0.08, estimate 0.5)
+rc_end q=0.00625 tol=1e-5 field=0 
+OK lam=1 field=0 axis=0 q=0.00625 tol=1e-6 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=26785792 kcalls=25878384 boxes=418528 capped=0 ext_evals=9125888 ext_boxes=142592 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=5550080 shell_boxes=86720 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=10 drop=none secs=106.378
+grace-sched: 093537-aa0a2a done: rc 0, 107 s, need 0.07 GB (memory.peak 0.07, estimate 0.5)
+rc_end q=0.00625 tol=1e-6 field=0 
+OK lam=1 field=0 axis=0 q=0.0125 tol=1e-5 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=22994944 kcalls=22425648 boxes=359296 capped=0 ext_evals=6176768 ext_boxes=96512 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=4708352 shell_boxes=73568 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=9 drop=none secs=79.504
+grace-sched: 093725-2cc415 done: rc 0, 80 s, need 0.07 GB (memory.peak 0.07, estimate 0.5)
+rc_end q=0.0125 tol=1e-5 field=0 
+OK lam=1 field=2 axis=0 q=0.035 tol=1e-4 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=21137408 kcalls=61828080 boxes=330272 capped=0 ext_evals=4980736 ext_boxes=77824 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=4046848 shell_boxes=63232 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=8 drop=none secs=462.032
+grace-sched: 093845-9877f5 done: rc 0, 462 s, need 0.06 GB (memory.peak 0.06, estimate 0.5)
+rc_end q=0.035 tol=1e-4 field=2 
+OK lam=1 field=2 axis=0 q=0.035 tol=1e-5 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=30394368 kcalls=87199044 boxes=474912 capped=0 ext_evals=13385728 ext_boxes=209152 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=4898816 shell_boxes=76544 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=8 drop=none secs=495.961
+grace-sched: 094627-7cc4a6 done: rc 0, 496 s, need 0.06 GB (memory.peak 0.06, estimate 0.5)
+rc_end q=0.035 tol=1e-5 field=2 
+OK lam=1 field=2 axis=0 q=0.00625 tol=1e-5 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=19920896 kcalls=59067516 boxes=311264 capped=0 ext_evals=2801664 ext_boxes=43776 ext_capped=0 cube_evals=12109824 cube_boxes=189216 cube_capped=0 shell_evals=5009408 shell_boxes=78272 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=10 drop=none secs=418.859
+grace-sched: 095444-154a4e done: rc 0, 419 s, need 0.06 GB (memory.peak 0.06, estimate 0.5)
+rc_end q=0.00625 tol=1e-5 field=2 
+OK lam=1 field=2 axis=0 q=0.035 tol=1e-5 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=40900608 kcalls=40900608 boxes=639072 capped=0 ext_evals=30982144 ext_boxes=484096 ext_capped=0 cube_evals=9918464 cube_boxes=154976 cube_capped=0 shell_evals=0 shell_boxes=0 shell_capped=0 centres=36 nested=0 i0_mode=1 amax=0.25 abig=0.3 octaves=0 drop=none secs=331.801
+grace-sched: 100144-3ed83f done: rc 0, 332 s, need 0.05 GB (memory.peak 0.06, estimate 1)
+rc_end q=0.035 tol=1e-5 field=2 --i0
+OK lam=1 field=2 axis=0 q=0.035 tol=1e-6 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=112252928 kcalls=112252928 boxes=1753952 capped=0 ext_evals=81985536 ext_boxes=1281024 ext_capped=0 cube_evals=30267392 cube_boxes=472928 cube_capped=0 shell_evals=0 shell_boxes=0 shell_capped=0 centres=36 nested=0 i0_mode=1 amax=0.25 abig=0.3 octaves=0 drop=none secs=772.050
+grace-sched: 100716-adb357 done: rc 0, 772 s, need 0.05 GB (memory.peak 0.06, estimate 1)
+rc_end q=0.035 tol=1e-6 field=2 --i0
+OK lam=1 field=0 axis=0 q=0.035 tol=1e-7 plants=0 threads=4 re_bits=HIDDEN im_bits=HIDDEN d_re_bits=HIDDEN d_im_bits=HIDDEN i0_re_bits=HIDDEN i0_im_bits=HIDDEN evals=170412032 kcalls=159733924 boxes=2662688 capped=0 ext_evals=132218880 ext_boxes=2065920 ext_capped=0 cube_evals=12634112 cube_boxes=197408 cube_capped=0 shell_evals=25559040 shell_boxes=399360 shell_capped=0 centres=108 nested=1 i0_mode=0 amax=0.25 abig=0.3 octaves=8 drop=none secs=446.299
+grace-sched: 102009-34a34b done: rc 0, 447 s, need 0.07 GB (memory.peak 0.07, estimate 0.5)
+rc_end q=0.035 tol=1e-7 field=0 

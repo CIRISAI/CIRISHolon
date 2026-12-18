@@ -1,0 +1,3 @@
+xr5_inst L 32 blocks 4096 threads 16 passes 201 seconds 10.035 rate 8.2045e4 block-periods/s (checksum 5.493018e5)
+xr5_inst L 12 blocks 1296 threads 16 passes 4230 seconds 10.001 rate 5.4816e5 block-periods/s (checksum 3.028564e6)
+xr5_inst L 12 blocks 12960 threads 16 passes 422 seconds 10.012 rate 5.4624e5 block-periods/s (checksum 3.573558e6)

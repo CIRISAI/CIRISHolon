@@ -1,0 +1,6 @@
+control: GREEN (XR1 GREEN)
+PLANT XR-P3 (the phase reduced mod L in place of 2L): CAUGHT -- XR1 trig: 1928 calls, 1674 as pinned (first: call 9 ["pinphi"]: kernel 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0 referee 3fd6a09e667f3bcd 0 3fd0000000000001 bfd0; refusals 0/0) | XR1 RED: trig
+PLANT XR-P7 (B_q at k - q (1,1,1)): CAUGHT -- XR1 block: 792 calls, 408 as pinned (first: call 2 ["pinbq"]: kernel e18b1b2a0738d51 referee e8137402384f98d5; refusals 0/0) | XR1 RED: block
+PLANT XR-P12a (an import): CAUGHT -- Node.js v20.20.2
+PLANT XR-P12b (a memory.grow in a dead function): CAUGHT -- XG1 RED: regime
+plants: 0 missed

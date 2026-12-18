@@ -1,0 +1,28 @@
+# B2-BRIDGE gate B0 after amendment 2 (f8bd76ce), on branch kernel/b2x
+
+## On the lanes kernel as forked (kernel/ripples-lanes 4978dce7), B0b from the files at that commit
+B0b engine/kernel/kernel.wasm: 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+B0b engine/kernel/pins3.sha256: b8c64ebc45c353aa65fe9927c6599e53a10f6da4798bf25f8a75468ce6c57b38
+B0b engine/kernel/pins1r.sha256: 9257ac6e64d896f6e0845d6368be1eb2021f6e4a1beb93773de7ba91116908f6
+B0b engine/kernel/pins3p.sha256: c6a258de98db7a4acb2a3d20eaeedeeeba45ebe50e31bf39dba75fab5778bb45
+B0b engine/kernel/pins2.sha256: c099fffaedfaa3a0ad9487e0e4efd65d6fd6d7e5a323d9fbbf25519dd7d2f2ef
+B0b engine/kernel/pins4.sha256: 69f6d3abfd65acd22e7681c25c530f2a1ed5675b8c46777ec2bc2fc4bfd14c56
+B0b engine/kernel/pinsl1.sha256: f3811d550847d23580e72724317091e44fe7b3c838edc0d101fffcdfdbb0083b
+
+## On the kernel with X2 built in (d08ca92b), node engine/kernel/gate_b2_bridge.mjs --b0-only
+B0b engine/kernel/kernel.wasm: 889e70220bd08b8998a05e8ca3a7f2b8928ed5d0101e5f012b69bc241feee40d
+B0b engine/kernel/pins3.sha256: b8c64ebc45c353aa65fe9927c6599e53a10f6da4798bf25f8a75468ce6c57b38
+B0b engine/kernel/pins1r.sha256: 9257ac6e64d896f6e0845d6368be1eb2021f6e4a1beb93773de7ba91116908f6
+B0b engine/kernel/pins3p.sha256: c6a258de98db7a4acb2a3d20eaeedeeeba45ebe50e31bf39dba75fab5778bb45
+B0b engine/kernel/pins2.sha256: c099fffaedfaa3a0ad9487e0e4efd65d6fd6d7e5a323d9fbbf25519dd7d2f2ef
+B0b engine/kernel/pins4.sha256: 69f6d3abfd65acd22e7681c25c530f2a1ed5675b8c46777ec2bc2fc4bfd14c56
+B0b engine/kernel/pinsl1.sha256: f3811d550847d23580e72724317091e44fe7b3c838edc0d101fffcdfdbb0083b
+B0b engine/kernel/pins3.sha256 content lines (pins json, table source): 2/2 verify on disk -> PASS
+B0b engine/kernel/pins1r.sha256 content lines (pins json, table source): 2/2 verify on disk -> PASS
+B0b engine/kernel/pins3p.sha256 content lines (pins json, table source): 2/2 verify on disk -> PASS
+B0b engine/kernel/pins2.sha256 content lines (pins json, table source): 2/2 verify on disk -> PASS
+B0b engine/kernel/pins4.sha256 content lines (pins json, table source): 2/2 verify on disk -> PASS
+B0b engine/kernel/pinsl1.sha256 content lines (pins json, table source): 2/2 verify on disk -> PASS
+P-B0b (pins3.sha256 copy, pins3.json line one hex digit changed): 1/2 verify -> CONVICTED
+GATE B0 (B0a: 18/18 invariant SHA-256 EXACT, B2 isolated, S1/S1R/S1P/S2/S3/S4/L1 gates; B0b: 7 per-kernel digests printed, 12/12 sums content lines verify): GREEN | P-B0a=CONVICTED P-B0b=CONVICTED
+rc=0

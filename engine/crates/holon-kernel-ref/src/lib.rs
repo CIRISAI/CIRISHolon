@@ -32,6 +32,9 @@ pub mod acuity;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod d1;
 pub mod draw;
+// SPEC_B2X: tier X2's referee (uses loop1 and exact3).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod x2;
 pub mod exact;
 pub mod exact3;
 pub mod kernel3;
@@ -55,6 +58,20 @@ pub mod words_pins;
 pub mod words_pins_a1;
 pub mod words_pins_a2;
 pub mod words_pins_a3;
+// S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkx;
+// S1X amendment 2 (lane R): the block lane referee.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkr;
+// SPEC_TS: the two-sector tier referee (platform and kernel modes); its kernel mode reads atom4's exponential, so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector_scripts;
+// S1X amendment 7 (lanes C and D, RIPPLES-1 and RIPPLES-2): the two modes of the referee in holon-unify.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkc;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

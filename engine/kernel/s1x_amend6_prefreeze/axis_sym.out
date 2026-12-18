@@ -1,0 +1,12 @@
+grace-sched: 001429-468686 queued: holon:S1X-A6 review axis symmetry, peak 1 GB (declared), cap 2.5 GB, low
+grace-sched: 001429-468686 running (cap 2.5 GB, KSM merge on): node /home/emoore/CIRISHolon/.claude/drafts/s1x_lane_r/review6/axis_sym.mjs
+draft (0,1,-1)/sqrt2 eps=0.0073: wd = 0 (bits 0); n1 == n2 in every bit at 200 of 200 beats; n0 == n1 at 1 of 200
+draft (0,1,-1)/sqrt2 eps=0.137: wd = 0 (bits 0); n1 == n2 in every bit at 200 of 200 beats; n0 == n1 at 1 of 200
+draft (0,1,-1)/sqrt2 eps=1.9: wd = 0 (bits 0); n1 == n2 in every bit at 200 of 200 beats; n0 == n1 at 1 of 200
+review (1,2,-3)/sqrt14 eps=0.0073: wd = 0 (bits 0); n1 == n2 in every bit at 1 of 200 beats; n0 == n1 at 1 of 200
+review (1,2,-3)/sqrt14 eps=0.137: wd = 0 (bits 0); n1 == n2 in every bit at 1 of 200 beats; n0 == n1 at 1 of 200
+review (1,2,-3)/sqrt14 eps=1.9: wd = 0 (bits 0); n1 == n2 in every bit at 1 of 200 beats; n0 == n1 at 1 of 200
+review (2,1,0)/sqrt5 eps=0.0073: wd = 0.7745966692414834 (bits 3fe8c97ef43f7248); n1 == n2 in every bit at 1 of 200 beats; n0 == n1 at 1 of 200
+review (2,1,0)/sqrt5 eps=0.137: wd = 0.7745966692414834 (bits 3fe8c97ef43f7248); n1 == n2 in every bit at 1 of 200 beats; n0 == n1 at 1 of 200
+review (2,1,0)/sqrt5 eps=1.9: wd = 0.7745966692414834 (bits 3fe8c97ef43f7248); n1 == n2 in every bit at 1 of 200 beats; n0 == n1 at 1 of 200
+grace-sched: 001429-468686 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 1)

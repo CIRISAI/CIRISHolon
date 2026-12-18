@@ -1,0 +1,6 @@
+XG2(b) referee plant: XP17
+XG2(b) RED: mode fn 2
+PLANT XP17: CAUGHT by XG2(b)
+pinx: fns [1, 2]; wrote /home/emoore/CIRISHolon/.claude/tgt-s1x/xp17/src/d4_table_s1x.wat and /home/emoore/CIRISHolon/.claude/tgt-s1x/xp17/pinsx.json (504168 bytes)
+PLANT XP17k (L1's C1 moved by 1e-12 relative in the fragment (the kernel half of XP17; XG1 against the planted referee's pins)): XG1 against the planted referee's pins GREEN (invisible to XG1, as the contract says)
+plants: 0 missed

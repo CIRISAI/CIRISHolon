@@ -1,0 +1,12 @@
+unit=sxm
+plant=none
+nvcc_flags=-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off
+wasm_sha256=b083eb503d8825822fbff8f9a271e521d1e6e3159e2ec4c5674ed4eabcd25596
+leaves_sha256=b835d178a5d177158386ca50bf9fd55d0c4ce5536f48a24de7427d9ff01b2cf1
+ptx_sha256=face0b97ecd7d48228bc8926a78094c98e1123078889eeec0080ee0a4af05661
+bin_sha256=bf258069fffd84cb258911ce49b549ef15aa454c222303eb1ae234ea0c1294a6
+nvcc=Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 
+driver=580.142
+ptx_f64_arith=144 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0
+ptx_gate=GREEN
+translated 25 functions (sx_atan2, sx_atan2p, atan, sx_acos, sxm_r2, sxm_f2, sx_omega_of, sx_beat_driven, sx_beat3, sx_mul, sx_frame_d, sx_frame, sx_rot, sx_sc, l1_sincos, sx_pick, sxm_a, sx_int_in, sxm_k, sxm_valid, sx_finite, sxm_r1, sxm_f1, sx_beat, sx_frame_k), 2859 statements

@@ -1,0 +1,478 @@
+== build
+build: ptx_gate=GREEN; ptx_f64_arith=1624 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=31 rcp_rn_f64=6 div_one_sites=3 (amendment 3); ptx a4dffc60846c75d7cf0dc2d1e73f87c05f4b815a21ddf67e21fd2e4dc4b6b43e; leaves f1d78d9ad2608a279a4a4f50c861a9f6aee1c3a37514760742227af7b5d37bcf; wasm c2e47b50e4a8f8f1c08c69c3264b9803445fe1c45b1aa3f4a334fd6d08bb1502; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant none
+XK4 build GREEN
+== XA-P6d build
+build: ptx_gate=GREEN; ptx_f64_arith=1624 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0; ptx_allowed: int_mad_lo_hi=31 rcp_rn_f64=6 div_one_sites=3 (amendment 3); ptx 124e6c852db5df3320352ed9e58e92c6e5687531ca8d5c88b7a9578b564a97a2; leaves f1d78d9ad2608a279a4a4f50c861a9f6aee1c3a37514760742227af7b5d37bcf; wasm c2e47b50e4a8f8f1c08c69c3264b9803445fe1c45b1aa3f4a334fd6d08bb1502; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XA-P6d
+XK4 build GREEN
+== XA-P6d on the device (turn records 0 and 1, shape 0)
+[S1X-A6 XA-P6d try 1]   shape (block 64, grid 1, 1 launch): turn 465/658; 193 differ (first: segment 0 (turn, L 9) call 12 ["pinrho"]: device 274b19cb2b74e46c	0 kernel 53aa92b8803a3325	0)
+[S1X-A6 XA-P6d try 1] XK4 RED: XK4 bits
+[S1X-A6 XA-P6d try 1] GPU_RUN mode bit attempt 1: rc 1, samples 5, max temperature 69 C, thermal/power throttle flags during the run 0x24
+== XA4 stage a
+[S1X-A6 XA4 0:10 s0 try 1]   shape (block 64, grid 1, 1 launch): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 71 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 0:10 s1 try 1]   shape (block 128, grid largest, 1 launch): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 71 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 0:10 s2 try 1]   shape (block 256, grid 127, 1 launch): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 71 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 0:10 s3 try 1]   shape (block 1024, grid largest, 1 launch): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 71 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 0:10 s4 try 1]   shape (block 256, grid largest, 2 launches): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 10, max temperature 71 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 0:10 s5 try 1]   shape (block 128, grid largest, 5 launches): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 14, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 0:10 s6 try 1]   shape (block 64, grid 1, 1 launch): turn 3290/3290; 0 differ
+[S1X-A6 XA4 0:10 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 0:10 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[0:10] twice: byte-identical
+[S1X-A6 XA4 10:20 s0 try 1]   shape (block 64, grid 1, 1 launch): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 72 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 10:20 s1 try 1]   shape (block 128, grid largest, 1 launch): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 10:20 s2 try 1]   shape (block 256, grid 127, 1 launch): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 10:20 s3 try 1]   shape (block 1024, grid largest, 1 launch): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 10:20 s4 try 1]   shape (block 256, grid largest, 2 launches): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 10, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 10:20 s5 try 1]   shape (block 128, grid largest, 5 launches): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 14, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 10:20 s6 try 1]   shape (block 64, grid 1, 1 launch): turn 2632/2632, akread 432/432; 0 differ
+[S1X-A6 XA4 10:20 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 10:20 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[10:20] twice: byte-identical
+[S1X-A6 XA4 20:30 s0 try 1]   shape (block 64, grid 1, 1 launch): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 20:30 s1 try 1]   shape (block 128, grid largest, 1 launch): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 73 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 20:30 s2 try 1]   shape (block 256, grid 127, 1 launch): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 20:30 s3 try 1]   shape (block 1024, grid largest, 1 launch): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 20:30 s4 try 1]   shape (block 256, grid largest, 2 launches): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 10, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 20:30 s5 try 1]   shape (block 128, grid largest, 5 launches): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 14, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 20:30 s6 try 1]   shape (block 64, grid 1, 1 launch): eps0axis 3290/3290; 0 differ
+[S1X-A6 XA4 20:30 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 20:30 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[20:30] twice: byte-identical
+[S1X-A6 XA4 30:40 s0 try 1]   shape (block 64, grid 1, 1 launch): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 10, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 30:40 s1 try 1]   shape (block 128, grid largest, 1 launch): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 30:40 s2 try 1]   shape (block 256, grid 127, 1 launch): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 30:40 s3 try 1]   shape (block 1024, grid largest, 1 launch): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 30:40 s4 try 1]   shape (block 256, grid largest, 2 launches): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 11, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 30:40 s5 try 1]   shape (block 128, grid largest, 5 launches): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 14, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 30:40 s6 try 1]   shape (block 64, grid 1, 1 launch): eps0axis 2632/2632, eps0plain 530/530; 0 differ
+[S1X-A6 XA4 30:40 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 30:40 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[30:40] twice: byte-identical
+[S1X-A6 XA4 40:50 s0 try 1]   shape (block 64, grid 1, 1 launch): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 40:50 s1 try 1]   shape (block 128, grid largest, 1 launch): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 40:50 s2 try 1]   shape (block 256, grid 127, 1 launch): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 40:50 s3 try 1]   shape (block 1024, grid largest, 1 launch): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 40:50 s4 try 1]   shape (block 256, grid largest, 2 launches): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 40:50 s5 try 1]   shape (block 128, grid largest, 5 launches): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 14, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 40:50 s6 try 1]   shape (block 64, grid 1, 1 launch): eps0plain 2650/2650; 0 differ
+[S1X-A6 XA4 40:50 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 40:50 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[40:50] twice: byte-identical
+[S1X-A6 XA4 50:57 s0 try 1]   shape (block 64, grid 1, 1 launch): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 50:57 s1 try 1]   shape (block 128, grid largest, 1 launch): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 50:57 s2 try 1]   shape (block 256, grid 127, 1 launch): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 50:57 s3 try 1]   shape (block 1024, grid largest, 1 launch): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 50:57 s4 try 1]   shape (block 256, grid largest, 2 launches): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 50:57 s5 try 1]   shape (block 128, grid largest, 5 launches): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 13, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 50:57 s6 try 1]   shape (block 64, grid 1, 1 launch): eps0plain 1590/1590, arefuse 17/17; 0 differ
+[S1X-A6 XA4 50:57 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 50:57 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[50:57] twice: byte-identical
+== XA4 amendment 5's stage k on the same build
+[S1X-A6 XA4 stage k 0:4 s0 try 1]   shape (block 64, grid 1, 1 launch): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 112, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 0:4 s1 try 1]   shape (block 128, grid largest, 1 launch): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 113, max temperature 76 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 0:4 s2 try 1]   shape (block 256, grid 127, 1 launch): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 115, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 0:4 s3 try 1]   shape (block 1024, grid largest, 1 launch): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 113, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 0:4 s4 try 1]   shape (block 256, grid largest, 2 launches): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 113, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 0:4 s5 try 1]   shape (block 128, grid largest, 5 launches): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 208, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 0:4 s6 try 1]   shape (block 64, grid 1, 1 launch): kread 5380/5380; 0 differ
+[S1X-A6 XA4 stage k 0:4 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 0:4 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 113, max temperature 77 C, thermal/power throttle flags during the run 0x0
+[k 0:4] twice: byte-identical
+[S1X-A6 XA4 stage k 4:5 s0 try 1]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 4:5 s1 try 1]   shape (block 128, grid largest, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 4:5 s2 try 1]   shape (block 256, grid 127, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 4:5 s3 try 1]   shape (block 1024, grid largest, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 4:5 s4 try 1]   shape (block 256, grid largest, 2 launches): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 4:5 s5 try 1]   shape (block 128, grid largest, 5 launches): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 81 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 4:5 s6 try 1]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 4:5 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 4:5 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 278, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[k 4:5] twice: byte-identical
+[S1X-A6 XA4 stage k 5:6 s0 try 1]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 273, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s1 try 1]   shape (block 128, grid largest, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s2 try 1]   shape (block 256, grid 127, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 82 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 5:6 s3 try 1]   shape (block 1024, grid largest, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 273, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s4 try 1]   shape (block 256, grid largest, 2 launches): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 273, max temperature 81 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s5 try 1]   shape (block 128, grid largest, 5 launches): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 274, max temperature 82 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s6 try 1] GPU_RUN STOP at 83 C: the run is stopped
+[S1X-A6 XA4 stage k 5:6 s6 try 1] GPU_RUN mode bit attempt 1: rc 143, samples 246, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s6 try 2] GPU_RUN STOP at 83 C: the run is stopped
+[S1X-A6 XA4 stage k 5:6 s6 try 2] GPU_RUN mode bit attempt 1: rc 143, samples 215, max temperature 83 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 5:6 s6 try 3]   shape (block 64, grid 1, 1 launch): kread 661/661; 0 differ
+[S1X-A6 XA4 stage k 5:6 s6 try 3] XK4 GREEN
+[S1X-A6 XA4 stage k 5:6 s6 try 3] GPU_RUN mode bit attempt 1: rc 0, samples 273, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[k 5:6] twice: byte-identical
+[S1X-A6 XA4 stage k 6:10 s0 try 1]   shape (block 64, grid 1, 1 launch): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 78 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 6:10 s1 try 1]   shape (block 128, grid largest, 1 launch): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 10, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 6:10 s2 try 1]   shape (block 256, grid 127, 1 launch): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 6:10 s3 try 1]   shape (block 1024, grid largest, 1 launch): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 76 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 6:10 s4 try 1]   shape (block 256, grid largest, 2 launches): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 11, max temperature 77 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 6:10 s5 try 1]   shape (block 128, grid largest, 5 launches): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 13, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 6:10 s6 try 1]   shape (block 64, grid 1, 1 launch): beside 5284/5284; 0 differ
+[S1X-A6 XA4 stage k 6:10 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 6:10 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[k 6:10] twice: byte-identical
+[S1X-A6 XA4 stage k 10:11 s0 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 10, max temperature 77 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 10:11 s1 try 1]   shape (block 128, grid largest, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 10:11 s2 try 1]   shape (block 256, grid 127, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 10:11 s3 try 1]   shape (block 1024, grid largest, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 10:11 s4 try 1]   shape (block 256, grid largest, 2 launches): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 10:11 s5 try 1]   shape (block 128, grid largest, 5 launches): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 10:11 s6 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 10:11 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 10:11 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[k 10:11] twice: byte-identical
+[S1X-A6 XA4 stage k 11:12 s0 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 11:12 s1 try 1]   shape (block 128, grid largest, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 11:12 s2 try 1]   shape (block 256, grid 127, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 11:12 s3 try 1]   shape (block 1024, grid largest, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 11:12 s4 try 1]   shape (block 256, grid largest, 2 launches): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 11:12 s5 try 1]   shape (block 128, grid largest, 5 launches): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 11:12 s6 try 1]   shape (block 64, grid 1, 1 launch): beside 649/649; 0 differ
+[S1X-A6 XA4 stage k 11:12 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 11:12 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 77 C, thermal/power throttle flags during the run 0x0
+[k 11:12] twice: byte-identical
+[S1X-A6 XA4 stage k 12:13 s0 try 1]   shape (block 64, grid 1, 1 launch): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s0 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s0 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 12:13 s1 try 1]   shape (block 128, grid largest, 1 launch): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s1 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s1 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 12:13 s2 try 1]   shape (block 256, grid 127, 1 launch): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s2 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s2 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 XA4 stage k 12:13 s3 try 1]   shape (block 1024, grid largest, 1 launch): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s3 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s3 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 12:13 s4 try 1]   shape (block 256, grid largest, 2 launches): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s4 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s4 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 12:13 s5 try 1]   shape (block 128, grid largest, 5 launches): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s5 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s5 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XA4 stage k 12:13 s6 try 1]   shape (block 64, grid 1, 1 launch): krefuse 28/28; 0 differ
+[S1X-A6 XA4 stage k 12:13 s6 try 1] XK4 GREEN
+[S1X-A6 XA4 stage k 12:13 s6 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 77 C, thermal/power throttle flags during the run 0x24
+[k 12:13] twice: byte-identical
+== XA4 XR6 on the regenerated leaves, one script a job
+[S1X-A6 XR6 trig try 1] grace-sched: 085731-4dde18 queued: holon:S1X-A6 XR6 trig, peak 6 GB (declared), cap 7.5 GB, low
+[S1X-A6 XR6 trig try 1] XR6: 4 segments (trig), 1928 calls; L per segment 4, 5, 10, 14
+[S1X-A6 XR6 trig try 1]   shape (block 64, grid 1, 1 launch): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1]   shape (block 128, grid largest, 1 launch): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1]   shape (block 256, grid 127, 1 launch): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1]   shape (block 1024, grid largest, 1 launch): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1]   shape (block 256, grid largest, 2 launches): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1]   shape (block 128, grid largest, 5 launches): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1]   shape (block 64, grid 1, 1 launch): trig 1928/1928; 0 differ
+[S1X-A6 XR6 trig try 1] XR6 GREEN
+[S1X-A6 XR6 trig try 1] GPU_RUN mode bit attempt 1: rc 0, samples 63, max temperature 80 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XR6 block try 1] grace-sched: 090048-dc19c1 queued: holon:S1X-A6 XR6 block, peak 6 GB (declared), cap 7.5 GB, low
+[S1X-A6 XR6 block try 1] XR6: 24 segments (block), 792 calls; L per segment 4, 5, 10, 14
+[S1X-A6 XR6 block try 1]   shape (block 64, grid 1, 1 launch): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1]   shape (block 128, grid largest, 1 launch): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1]   shape (block 256, grid 127, 1 launch): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1]   shape (block 1024, grid largest, 1 launch): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1]   shape (block 256, grid largest, 2 launches): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1]   shape (block 128, grid largest, 5 launches): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1]   shape (block 64, grid 1, 1 launch): block 792/792; 0 differ
+[S1X-A6 XR6 block try 1] XR6 GREEN
+[S1X-A6 XR6 block try 1] GPU_RUN mode bit attempt 1: rc 0, samples 30, max temperature 74 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XR6 read try 1] grace-sched: 090928-1acb40 queued: holon:S1X-A6 XR6 read, peak 6 GB (declared), cap 7.5 GB, low
+[S1X-A6 XR6 read try 1] XR6: 4 segments (read), 2792 calls; L per segment 4, 5, 10, 14
+[S1X-A6 XR6 read try 1]   shape (block 64, grid 1, 1 launch): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1]   shape (block 128, grid largest, 1 launch): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1]   shape (block 256, grid 127, 1 launch): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1]   shape (block 1024, grid largest, 1 launch): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1]   shape (block 256, grid largest, 2 launches): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1]   shape (block 128, grid largest, 5 launches): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1]   shape (block 64, grid 1, 1 launch): read 2792/2792; 0 differ
+[S1X-A6 XR6 read try 1] XR6 GREEN
+[S1X-A6 XR6 read try 1] GPU_RUN mode bit attempt 1: rc 0, samples 146, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 XR6 refuse try 1] grace-sched: 090957-addbd2 queued: holon:S1X-A6 XR6 refuse, peak 6 GB (declared), cap 7.5 GB, low
+[S1X-A6 XR6 refuse try 1] XR6: 1 segments (refuse), 28 calls; L per segment 33
+[S1X-A6 XR6 refuse try 1]   shape (block 64, grid 1, 1 launch): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1]   shape (block 128, grid largest, 1 launch): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1]   shape (block 256, grid 127, 1 launch): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1]   shape (block 1024, grid largest, 1 launch): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1]   shape (block 256, grid largest, 2 launches): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1]   shape (block 128, grid largest, 5 launches): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1]   shape (block 64, grid 1, 1 launch): refuse 28/28; 0 differ
+[S1X-A6 XR6 refuse try 1] XR6 GREEN
+[S1X-A6 XR6 refuse try 1] GPU_RUN mode bit attempt 1: rc 0, samples 28, max temperature 76 C, thermal/power throttle flags during the run 0x24
+== XA4 R6's records on the new build, slices of 98
+[S1X-A6 R6 s000 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s000 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s001 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s001 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 6, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s002 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s002 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 6, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s003 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s003 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s004 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s004 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 6, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s005 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s005 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 6, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s006 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s006 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 6, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s007 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s007 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 6, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s008 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s008 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s009 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s009 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s010 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s010 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s011 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s011 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s012 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s012 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 5, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s013 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s013 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s014 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s014 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s015 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s015 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s016 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s016 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 13, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s017 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s017 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s018 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s018 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s019 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s019 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s020 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s020 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s021 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s021 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s022 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s022 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s023 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s023 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s024 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s024 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s025 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s025 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 11, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s026 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s026 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s027 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s027 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s028 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s028 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s029 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s029 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s030 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s030 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s031 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s031 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s032 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s032 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 12, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s033 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s033 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s034 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s034 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 9, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s035 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s035 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 75 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s036 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s036 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 7, max temperature 75 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s037 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s037 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s038 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s038 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 8, max temperature 76 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s039 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s039 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 26, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s040 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s040 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 78 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s041 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s041 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s042 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s042 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s043 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s043 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s044 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s044 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s045 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s045 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s046 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s046 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s047 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s047 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s048 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s048 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s049 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s049 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 37, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s050 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s050 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s051 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s051 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s052 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s052 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s053 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s053 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s054 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s054 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s055 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s055 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s056 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s056 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s057 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s057 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s058 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s058 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s059 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s059 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x0
+[S1X-A6 R6 s060 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s060 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 39, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s061 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s061 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s062 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s062 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s063 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s063 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 37, max temperature 79 C, thermal/power throttle flags during the run 0x24
+[S1X-A6 R6 s064 try 1] XR3 (1) device: 98 records; 98 equal to the kernel bit for bit (RHO by digest), 0 not
+[S1X-A6 R6 s064 try 1] GPU_RUN mode bit attempt 1: rc 0, samples 38, max temperature 79 C, thermal/power throttle flags during the run 0x24

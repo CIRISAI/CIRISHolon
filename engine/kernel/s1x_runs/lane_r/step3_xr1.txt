@@ -1,0 +1,4 @@
+XR1 read: 2792 calls, 2792 as pinned
+XR1 refuse: 28 calls, 28 as pinned
+XR4 regime (this lane): memory 525 pages (want 525)
+XR1 GREEN

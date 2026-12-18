@@ -1,0 +1,4 @@
+grace-sched: 105404-4461a1 queued: holon:join_rate2 gates (amendment 2), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 105404-4461a1 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref gates
+grace-sched: 105404-4461a1 done: rc -15, 61 s, need 0 GB (memory.peak 0, estimate 1)
+DONE 143

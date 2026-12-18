@@ -1,0 +1,5 @@
+grace-sched: 105404-7f6db8 queued: holon:join_rate2 plants (amendment 2), peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 105404-7f6db8 waits: memory: needs 2.5 GB for its cap and 1.0 GB plus the 6 GB floor for its expected peak, 3.5 GB projected free once running jobs reach their peaks
+grace-sched: 105404-7f6db8 running (cap 2.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-third/release/examples/join_rate2_ref plants
+grace-sched: 105404-7f6db8 done: rc -15, 58 s, need 0 GB (memory.peak 0, estimate 1)
+DONE 143

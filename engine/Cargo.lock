@@ -940,8 +940,13 @@ dependencies = [
  "holon-closure",
  "holon-draw",
  "holon-draw-atoms",
+ "holon-gauge4",
  "holon-render",
 ]
+
+[[package]]
+name = "holon-gauge4"
+version = "0.1.0"
 
 [[package]]
 name = "holon-kernel-cmp"

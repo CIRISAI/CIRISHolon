@@ -1,0 +1,28 @@
+id,release,date,finding_id,what_the_release_carried,source
+REL-001,3.0.11,2026-12-15,AGT-077,launcher waits 15 s for the consented shutdown,CHANGELOG.md:15@2b909727a
+REL-002,3.0.10,2026-12-14,AGT-042,context policy v8: judges see tool results,CHANGELOG.md:44@2b909727a
+REL-003,3.0.10,2026-12-14,AGT-064,an empty reply becomes another round of thought,CHANGELOG.md:41@2b909727a
+REL-004,3.0.3,2026-12-09,AGT-053,MISSING lines removed,CHANGELOG.md:163@2b909727a
+REL-005,3.0.3,2026-12-09,AGT-054,record judge needs a matching action for a 'done' claim,CHANGELOG.md:164@2b909727a
+REL-006,3.0.3,2026-12-09,AGT-057,notes-field gap still open,CHANGELOG.md:165@2b909727a
+REL-007,3.0.2,2026-12-08,AGT-053,MISSING lines added,CHANGELOG.md:181@2b909727a
+REL-008,3.0.1,2026-12-08,AGT-058,prompt overrides kept across restart,CHANGELOG.md:192@2b909727a
+REL-009,3.0.1,2026-12-08,AGT-056,fidelity shown what a rule requires on acts,CHANGELOG.md:193@2b909727a
+REL-010,3.0.1,2026-12-08,AGT-057,known limit: detail in free-text ticket field,CHANGELOG.md:216@2b909727a
+REL-011,3.0.0,unreleased,AGT-055,fidelity judges act drafts by whether they are what was asked,CHANGELOG.md:277@2b909727a
+REL-012,3.0.0,unreleased,AGT-078,"release gate asserts admission, not reach",CHANGELOG.md:232@2b909727a
+REL-013,3.0.0,unreleased,AGT-079,reasoning manifest does not cover prompt text in Python,CHANGELOG.md:236@2b909727a
+REL-014,3.0.0,unreleased,AGT-076,owner emergency stop and resume,CHANGELOG.md:267@2b909727a
+REL-015,3.0.0,unreleased,AGT-099,orphan age raised to an hour,CHANGELOG.md:292@2b909727a
+REL-016,3.0.0,unreleased,AGT-108,second look after a veto,CHANGELOG.md:283@2b909727a
+REL-017,2.24.2-stable,2026-11-30,AGT-059,tool grant primed after restart,CHANGELOG.md:300@2b909727a
+REL-018,2.24.2-stable,2026-11-30,AGT-049,"judged, could not see, did not run",CHANGELOG.md:304@2b909727a
+REL-019,2.24.2-stable,2026-11-30,AGT-050,a verified rule is binding on the judges,CHANGELOG.md:305@2b909727a
+REL-020,2.24.2-stable,2026-11-30,AGT-129,approval signs the justification,CHANGELOG.md:306@2b909727a
+REL-021,2.24.2-stable,2026-11-30,AGT-051,verified ids masked in the leak probe,CHANGELOG.md:309@2b909727a
+REL-022,2.24.2-stable,2026-11-30,AGT-052,action record always present with failure class,CHANGELOG.md:310@2b909727a
+REL-023,2.24.1-stable,2026-11-29,AGT-014,E1/E2 soft checks; deferral notice exempt,CHANGELOG.md:332@2b909727a
+REL-024,2.24.0-stable,2026-11-29,AGT-060,DEFER never blocked,CHANGELOG.md:371@2b909727a
+REL-025,2.24.0-stable,2026-11-29,AGT-126,guidance task drops inherited vetoes,CHANGELOG.md:377@2b909727a
+REL-026,2.24.0-stable,2026-11-29,AGT-061,unclassifiable objection is justification,CHANGELOG.md:378@2b909727a
+REL-027,1.0.6-RC1,2025-08 (discovery),AGT-030,WA checked by numeric id only,docs/releases/1.0.6-RC1-patch6.md:19@2b909727a

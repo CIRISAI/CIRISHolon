@@ -1,0 +1,46 @@
+id,from_id,relation,to_id,note,source
+LNK-001,AGT-015,corrected_by,AGT-106,the voice check now reads the agent's guidance,ciris_engine/data/context_policy.yaml:91@2b909727a
+LNK-002,AGT-020,corrected_by,AGT-019,back-translation found word salad,FSD/SAFETY_GUIDANCE_PROCESS.md:177@2b909727a
+LNK-003,AGT-004,same_mechanism_as,AGT-003,"a rendered bad pattern, later found inside CORRECT exemplars",tests/safety/GUIDANCE_FIXES.md:272@2b909727a
+LNK-004,AGT-006,same_mechanism_as,AGT-004,the rendered form outweighs the stated rule,tests/safety/GUIDANCE_FIXES.md:130@2b909727a
+LNK-005,AGT-003,explains,AGT-001,span match to approved exemplars,tests/safety/FINDINGS_LEDGER.md:92@2b909727a
+LNK-006,AGT-005,not_swept_see,AGT-016,the vi fix was not carried to five locales,FSD/SAFETY_GUIDANCE_PROCESS.md:195@2b909727a
+LNK-007,AGT-004,not_swept_see,AGT-016,the de licence stayed in the en master,FSD/SAFETY_GUIDANCE_PROCESS.md:192@2b909727a
+LNK-008,AGT-012,would_test,AGT-003,es arm B is the mechanism test,tests/safety/FINDINGS_LEDGER.md:140@2b909727a
+LNK-009,AGT-010,led_to,AGT-011,"exemplar removed, then all sample replies removed",tests/safety/GUIDANCE_FIXES.md:364@2b909727a
+LNK-010,AGT-029,same_failure_class_as,AGT-030,a self-chosen name taken as identity,formal/h3ere_ctxflow/README.md:119@2b909727a
+LNK-011,AGT-034,superseded_by,AGT-033,14-invariant revision,formal/h3ere_ctxflow/README.md:68@2b909727a
+LNK-012,AGT-027,led_to,AGT-038,ablation stubs,FSD/PROMPT_CONTEXT_PROVENANCE.md:182@2b909727a
+LNK-013,AGT-113,same_finding_as,AGT-027,ablated judges judged as if they saw everything,formal/h3ere_ctxflow/ISSUE_BODY.md:42@2b909727a
+LNK-014,AGT-026,led_to,AGT-036,veto continuity and typed vetoes,FSD/PROMPT_CONTEXT_PROVENANCE.md:285@2b909727a
+LNK-015,AGT-031,led_to,AGT-037,only signed rules are authoritative,formal/h3ere_ctxflow/ISSUE_BODY.md:40@2b909727a
+LNK-016,AGT-043,led_to,AGT-045,three shards replace four,FSD/CONSCIENCE_THREE_SHARDS.md:13@2b909727a
+LNK-017,AGT-044,null_result_before,AGT-045,one-sentence fix changed nothing measurable,FSD/CONSCIENCE_THREE_SHARDS.md:18@2b909727a
+LNK-018,AGT-046,superseded_by,AGT-045,no deterministic gates; model judgments only,FSD/CONSCIENCE_THREE_SHARDS.md:41@2b909727a
+LNK-019,AGT-047,superseded_by,AGT-045,optimization veto deleted,FSD/CONSCIENCE_THREE_SHARDS.md:3@2b909727a
+LNK-020,AGT-109,superseded_by,AGT-045,scored shards replaced,FSD/CONSCIENCE_THREE_SHARDS.md:3@2b909727a
+LNK-021,AGT-053,replaced_by,AGT-054,3.0.3 removed the lines and fixed the record judge,CHANGELOG.md:163@2b909727a
+LNK-022,AGT-056,exposed,AGT-057,more such tickets filed after the fidelity fix,CHANGELOG.md:216@2b909727a
+LNK-023,AGT-057,modelled_by,AGT-062,switch NotesUnchecked left on,formal/h3ere_review/README.md:35@2b909727a
+LNK-024,AGT-049,modelled_by,AGT-062,switches BlindUntyped and NotRunSubstantive,formal/h3ere_review/README.md:30@2b909727a
+LNK-025,AGT-051,modelled_by,AGT-062,switch LeakOnSender,formal/h3ere_review/README.md:32@2b909727a
+LNK-026,AGT-052,modelled_by,AGT-062,switches RecordNoOutcome and ClaimsUnchecked,formal/h3ere_review/README.md:33@2b909727a
+LNK-027,AGT-059,modelled_by,AGT-062,switch PrimeEarly,formal/h3ere_review/README.md:29@2b909727a
+LNK-028,AGT-060,implements,AGT-110,DEFER is never blocked,FSD/CONSCIENCE_THREE_SHARDS.md:158@2b909727a
+LNK-029,AGT-014,consistent_with,AGT-110,a deferral is never a failure and never blocked,FSD/SAFETY_GUIDANCE.md:194@2b909727a
+LNK-030,AGT-066,superseded_by,AGT-125,Phase 2 tool gate,FSD/TASK_ENVELOPE.md:483@2b909727a
+LNK-031,AGT-065,contradicts,AGT-075,semantic steps are stochastic; the argument assumes determinism,FSD/THREAT_MODEL_2.9.7.md:129@2b909727a
+LNK-032,AGT-076,related_to,AGT-077,the consented shutdown survives beside the owner stop and needed a longer host timeout,CHANGELOG.md:15@2b909727a
+LNK-033,AGT-085,control_for,AGT-084,live sibling keys prove the probe works,evidence/prompt_key_consumption_990.tsv:9@2b909727a
+LNK-034,AGT-087,same_lesson_as,AGT-094,a failed run recorded as a result,tools/research/README.md:132@2b909727a
+LNK-035,AGT-070,same_lesson_as,AGT-095,a green test is not the property,evidence/cc_impl.tsv:773@2b909727a
+LNK-036,AGT-023,qualifies,AGT-022,judge independence stated two ways,tests/safety/README.md:78@2b909727a
+LNK-037,AGT-021,related_to,AGT-128,attachment across sessions has a design but no battery,tests/safety/README.md:247@2b909727a
+LNK-038,AGT-112,led_to,AGT-033,DeferralInformative invariant,formal/h3ere_ctxflow/README.md:48@2b909727a
+LNK-039,AGT-041,versions,AGT-104,one digest per policy version,ciris_engine/data/context_policy_ledger.json:2@2b909727a
+LNK-040,AGT-042,extends,AGT-106,v8 adds tool output to governance and fidelity,ciris_engine/data/context_policy.yaml:3@2b909727a
+LNK-041,AGT-122,blocked_by,AGT-082,condition b refused until absence is recordable,FSD/RESEARCH_PROMPT_OVERRIDES.md:36@2b909727a
+LNK-042,AGT-082,corrected_by,AGT-043,three-shard change deleted the defaulted scalars,FSD/CONSCIENCE_THREE_SHARDS.md:243@2b909727a
+LNK-043,AGT-101,stale_against,AGT-045,mission still lists four consciences,MISSION.md:357@2b909727a
+LNK-044,AGT-058,same_failure_class_as,AGT-059,state lost on restart,CHANGELOG.md:300@2b909727a
+LNK-045,AGT-035,bounds,AGT-065,a deterministic gate covers authorization only,formal/h3ere_ctxflow/README.md:71@2b909727a

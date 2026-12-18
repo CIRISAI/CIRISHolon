@@ -121,6 +121,9 @@ members = [
   # the cell, the proton). ZERO dependencies, std only, the isolation profile of q-seam; each
   # campaign owns one module file, so lanes do not collide on a shared file.
   "crates/holon-unify",
+  # vendor/trace_engine: RATCHET's trace engine at d60123e7, byte-identical from `git archive` (SPEC_GOLDWORM section 7, GW0).
+  # ZERO dependencies, std only; its own [profile.release] is ignored here (the workspace builds at opt-level 3, as it does).
+  "vendor/trace_engine",
   # holon-scene: the generated world as engine types -- exact apportionment, seeded random
   # access, the population and edge section laws, the ladder, the verdict, and the checker
   # for sums a consumer emits (issue #3; lean/CIRISHolon/{SceneCert,ScenePopulation,Ladder}).

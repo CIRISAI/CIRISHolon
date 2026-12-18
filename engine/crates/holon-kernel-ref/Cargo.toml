@@ -20,6 +20,8 @@ holon-render = { path = "../holon-render" }
 # SPEC_TS section 1: the frozen holon-closure (frame, held_reads, one_read at 8f96b5c4), its own workspace. The referee's kind 1, 2
 # and 4 reads call its one_read directly; renamed so it never meets the workspace's holon-closure by name.
 ts_closure = { package = "holon-ts-closure-frozen", path = "../../kernel/frozen/two_sector1/closure" }
+# SPEC_GOLDWORM section 7: RATCHET's trace engine at d60123e7, vendored byte-identical; the referee imports its public leaves.
+trace_engine = { path = "../../vendor/trace_engine" }
 
 # D1 (kernel/SPEC_D1.md section 9, open choice 4): the referee calls the very object the page calls, `holon_draw_ladder::scenes::frame::Grid`.
 # Cycle check: holon-draw-ladder depends on holon-draw, holon-draw-atoms, holon-closure, holon-render and ciris-sim-core; none of them depends on

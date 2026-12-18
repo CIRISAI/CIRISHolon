@@ -1,0 +1,14 @@
+GW4 row: imports 0
+GW4 row: memory.grow 0
+GW4 row: memory line 126 126 (want 126 126)
+GW4 row: GW function $osum_dot_f32 present
+GW4 row: GW function $read_axis_f32 present
+GW4 row: GW function $exp_f32 present
+GW4 row: GW function $tanh_f32 present
+GW4 row: GW function $gelu_f32 present
+GW4 row: GW function $trace_term_f32 present
+GW4 row: GW function $sm64_mix present
+GW4 row: GW function $sm64_at present
+GW4 row: 38 GW functions, 1866 instructions, 0 outside section 6's list
+GW4 row: section 3's 13 f32 constants printed with their bits
+GW4 module EXACT

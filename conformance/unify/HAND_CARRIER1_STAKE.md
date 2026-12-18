@@ -1,15 +1,20 @@
 # HAND-CARRIER-1: the hand's carrier, five carriers read as hypotheses
 
-Draft, before its one review. 2026-12-18.
+Draft 2026-12-18 (ce738a05), revised after its one adversarial review (freeze after these fixes: 3 blocking, 6 major,
+7 minor); every fix is applied in this one pass. The freeze is the research lead's word.
 
 GANTT task **B4a**, campaign **44**: the first owed edge of `STEELMAN.md` ("the hand", line 805; "one top speed", line
-643). B4a is row 151 of the draft `GANTT.md` on `docs/gantt-m4-review` at 4b42305dc2a68e1a8edfd8c880bf7a2a3a72eb7e;
-main's `GANTT.md` holds B1 to B4 only. The lead's direction: read the candidate carriers as hypotheses, and do not rule
-which one is the hand's. The record's position: the ruling of 2026-12-15, the read is one reader kept across the beat
-and turned at every hop, banked as forced until a read proves otherwise (`KEPT_HAND_NOTE.md`, `HAND9_STAKE.md` header).
+643). B4a is row 151 of the draft `GANTT.md` on `docs/gantt-m4-review` at 782a971424d44deb9f259f661e47504edd104d5d, at
+which every `GANTT.md` line cited here is read; main's `GANTT.md` holds B1 to B4 only. The lead's direction: read the
+candidate carriers as hypotheses, and do not rule which one is the hand's. The record's position, the research lead's
+ruling of 2026-12-15, whole: "the read is one reader kept across the beat and turned at every hop, a third of the
+quarter turn a frame; banked as forced until a read proves otherwise" (`KEPT_HAND_NOTE.md` lines 12 to 13;
+`HAND9_STAKE.md` lines 6 to 7).
 No code for this stake exists. Used by reference where named, every clause not changed here standing: `HAND9_STAKE.md`
 (frozen at a8826ed86fe3f46301ff7d5cf1da62f46d0b1b86), `HAND8_STAKE.md` (frozen at
-1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff, amendments 1 and 2), `HAND6_STAKE.md` (amendments 1 to 5), `HAND5_STAKE.md`
+1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff, amendments 1 and 2), `HAND6_STAKE.md` (amendments 1 to 6; amendment 6 is
+`HAND6_AMEND6.md` on `hand1/hand6-run`, committed alone at 43a20a695eefd97d06f2c4f7d8157c0962b7bee0, its host gates
+green at 36a180d5f25e0ee66529bbf1e752f50e0a60494f, `hand6_runs/A6_HOST_GATES.txt`), `HAND5_STAKE.md`
 (amendments 1 to 3), `HOP_READ1_STAKE.md` (frozen at 44a2e34932a7d27b902248d2c07f031fc5e2270e),
 `PARTNER_SPEED1_STAKE.md` (frozen on 2026-12-15). Records will be `conformance/unify/hand_carrier1_runs/` (new).
 
@@ -94,7 +99,7 @@ bracket's ends beside (section 6).
 Exactly one branch fires on each line, and every bar is the edge of its table's cells: `<=` on the inner cell, `<` and
 `>` on the outer ones.
 
-## 4. Line A: light the only massless thing, settled by derivation
+## 4. Line A: light the only massless thing, derived on the F carriers, run on H-K15
 
 | line | branch | by |
 |---|---|---|
@@ -102,7 +107,7 @@ Exactly one branch fires on each line, and every bar is the edge of its table's 
 | A-F3 | **holds** at every `lambda` in `(0, 1]` | `Kb_zero_iff`, `Kb_lt_one`, `no_closing` |
 | A-F5 | **holds** at every `lambda` in `(0, 1]` off the closings of section 5's table | `Gamma_zero_iff`; a node closes where `Gamma` is a nonzero multiple of `pi` (`gap_iff`) |
 | A-K3 | **fails** at every strength: the eight corners `{0, pi}^3` are massless | at a corner each frame's hops compose to `+-1` (`FRAME_CADENCE_NOTE.md` section 2, item 1), so the beat is its reads alone, along `n`, and the leak is zero (`leak_zero_iff`; `1e-31` at `0.3`, `0.6`, `0.946455`, `1`, `KEPT_HAND_NOTE.md` section 3); the seven corner cones are slower than light (`pi e_a` at `1` along its own axis and `1/3` across, the others at `1/3`; `KEPT_HAND_NOTE.md` section 6, `kept_sums`), so their weight is nonzero (`cone_weight_zero_iff`) and light's logarithm returns (`frame_read_count_log`) |
-| A-K15 | **holds** at every `lambda` in `(0, 1]` | the leak lies in `[0, 1)`, so `sin m != 0` wherever `m != 0` (`gap_iff`), and it is zero exactly where both branches' turned hops lie along `n` (`leak_zero_iff`): at the origin alone on the `48^3` grid at `0.3`, `0.6`, `1` (`KEPT_HAND_NOTE.md` sections 1 and 3); every node of the 36 but the origin is gapped, the least `3.604e-5` at `lambda = 1`, and the masses close only as `lambda -> 0`, `(pi, pi, pi)` as `lambda^4` and the other corners as `lambda^2` (`kept_hand/KEPT_NODES.txt`; `HAND9_STAKE.md` section 2: no closing in `(0, 4]`) |
+| A-K15 | **holds** at every rung read, or **FAILS** at a rung where G-Z0 or G-K4 finds a zero of the leak off the origin | run at every rung by G-Z0 and G-K4. The leak lies in `[0, 1)`, so `sin m != 0` wherever `m != 0` (`gap_iff`), and it is zero exactly where both branches' turned hops lie along `n` (`leak_zero_iff`): at the origin alone on the `48^3` grid at `0.3`, `0.6`, `1` (`KEPT_HAND_NOTE.md` sections 1 and 3); every node of the 36 but the origin is gapped, the least `3.604e-5` at `lambda = 1`, and the masses close only as `lambda -> 0`, `(pi, pi, pi)` as `lambda^4` and the other corners as `lambda^2` (`kept_hand/KEPT_NODES.txt`; `HAND9_STAKE.md` section 2: no closing in `(0, 4]`) |
 
 At every strength read, the survey's gap minimum (G-Z0) and, on H-K15, G-K4 check line A again; a strength on a closing
 is not read. H-K3 fails line B at every strength as well: with its corners massless,
@@ -116,8 +121,8 @@ sign when TWO fires there (`|delta_plus - delta_minus| > b` on light's side). Th
 (`N_gamma` with the balls at most `b/3`, `e_f <= b/3`), so no sign is read within its own error. A rung reads NOT-READ
 when a gate is red, a plant is not caught, HAND-6's outcome 2 (RUNS) fires, its replay differs, or its survey's amendment
 is not committed before its integral. A rung whose survey finds the exterior's least half-gap below G-Z0's `0.05` is not
-read at that strength, as G-Z0 states: it is out of reach, recorded, counts toward no sign, and does not make its line
-NOT-READ.
+read at that strength: G-Z0 reads NOT READ there; this stake counts that rung out of reach: it is recorded, counts
+toward no sign, and does not make its line NOT-READ.
 
 **A located zero** lies within a closing-free bracket at most `0.01` wide whose ends are a rung reading `-` and either a
 rung reading `+` or a closing whose weight is positive (or the same with the signs reversed), or it is a rung reading
@@ -130,16 +135,16 @@ sides, `w` the node's `ConeCount` share times `(-1)^n`, since `W = s (-1)^n` at 
 At `(pi, pi, pi)`, `(pi, pi, 0)` and `pi e_a` the mass has no gradient and `w` is exact. As `lambda -> 0` every node
 closes and `D0 ~ -1.845477 ln(1/lambda)`, so `d -> -infinity` on every carrier whose mass is `lambda G/3` at first order
 (F0, F3, F5). On H-K15 all 36 cones close as `lambda -> 0` and `d_tot` rises from `-infinity` (`KEPT_HAND_NOTE.md`
-section 3); the words carry the same cones at `2/3` of the partners' weight (`OneSpeed.cone_share`), so `d` rises from
-`-infinity` too. On an interval free of closings `d` is continuous, and where it runs from `-infinity` to `+infinity` it
-vanishes (`zero_between`).
+section 3); the words carry the same cones at `2/3` of the weight with the partners (`OneSpeed.cone_share`), so `d`
+rises from `-infinity` too. On an interval free of closings `d` is continuous, and where it runs from `-infinity` to
+`+infinity` it vanishes (`zero_between`).
 
 **H-F0: FOUND, settled.** Zeros in `(0, pi/8)` and `(0.397241, 0.589049)` are derived (`HAND6_STAKE.md` section 5; the
 same two with the partners, `ONE_SPEED_NOTE.md` line 18). HAND-6 read the third, `lambda* = 0.946455`, by linear
 interpolation between `0.90` (`d = -1.5309e-2`) and `0.95` (`+1.1683e-3`) in `(0.794481, 1]` (`HAND6_RESULTS.md`;
 sealed `after`). Call them `lambda_1`, `lambda_2`, `lambda_3`. Owed: `lambda_1` and `lambda_2` located (read 6 of
-section 9). `lambda_3` counts as located at HAND-6's interpolate in HAND-6's bracket `(0.90, 0.95)`, which line C narrows
-as section 6 states.
+section 9). `lambda_3` is located by HAND-6 amendment 6 when its lines change sign within `0.9400` to `0.95` (a bracket
+at most `0.01` wide), its light lines on the processor path by an amendment (`GANTT.md` line 253).
 
 **H-F5: FOUND, settled here.** At a node each hop's leak `p_s` is `0`, `1/6`, `1/3`, `1/2` or `2/3`, or on the two
 `theta` orbits `(1 -+ cos theta)/3` and `2 sin^2 theta / 3` (`sin theta = (sqrt 5 - 1)/2`), so `Gamma` at each node is a
@@ -164,9 +169,10 @@ sum of logarithms in closed form. Its closings within the read in `(0, 1]` (`n` 
 forced: `mu_1` in `(0, 0.3455)`, `mu_2` in `(0.3455, 0.4872)`, `mu_3` in `(0.6114, 0.8161)`, `mu_4` in
 `(0.8161, 0.9736)`. Each interval runs from one infinity to the other, and every closing inside it brings the same
 infinity on both its sides, or none at weight `0`, so one closing-free piece of it changes sign whatever the inner
-weights are. With the signs HAND-6 uses at `(pi - theta) eps`, the pieces are `(0.356, 0.4872)`, `(0.639, 0.8161)` and
-`(0.865, 0.9736)`, where the locating starts. HAND-8's `d(1) = -0.1150757` (sealed `after`) forces none in
-`(0.9736, 1]`.
+weights are. With the signs HAND-6 uses at `(pi - theta) eps`, the pieces are `(0.356, 0.4872)` across the weight-0
+closing `0.466`, `(0.639, 0.8161)`, and `(0.865, 0.9330)` if `(2 pi/3) e_a`'s weight is negative or `(0.9330, 0.9736)`
+if positive; B1b's stake derives that sign before its first F5 rung. The locating starts there. HAND-8's
+`d(1) = -0.1150757` (sealed `after`) forces none in `(0.9736, 1]`.
 
 **H-F3: owed (B1b).** No closing (`no_closing`), `d(0+) = -infinity`, and HAND-8's `d(1) = -0.0597278` (sealed `after`):
 no zero is forced; a zero needs a rung reading `+`. The ladder: rungs at `0.9`, `0.8`, `0.6`, `0.4`, `0.2`; a rung reading
@@ -189,16 +195,18 @@ case.
 |---|---|---|---|
 | B-F0 | | settled: `lambda_1`, `lambda_2` derived, `lambda_3` read | |
 | B-F5 | | settled: `mu_1` to `mu_4` derived | |
-| B-F3 | a rung reads NOT-READ | a rung reads `0`, or two rungs with no closing between read `+` and `-` | every rung in reach reads `-` or counts toward no sign |
-| B-K15 | HAND-9 reads NOT-READ, or a rung as on B-F3 | HAND-9 reads ONE-SPEED, or below 1 as on B-F3 | HAND-9 reads LIGHT-FASTER or TWO, and every rung in reach reads `-` or counts toward no sign |
+| B-F3 | a rung reads NOT-READ | a rung reads `0` or `+` (`d(0+) = -infinity` and HAND-8's `d(1) < 0` force a zero on each side of a `+`) | every rung in reach reads `-` or counts toward no sign |
+| B-K15 | HAND-9 reads NOT-READ, or after LIGHT-FASTER or TWO a rung reads NOT-READ | HAND-9 reads ONE-SPEED or LIGHT-SLOWER (`zero_between`), or a rung reads `0` or `+` | HAND-9 reads LIGHT-FASTER or TWO, and every rung in reach reads `-` or counts toward no sign |
 
-**The locating lines**, for each carrier with a derived zero, exactly one branch in this order:
+**The locating lines**, for each carrier with a zero derived or bracketed by a rung, exactly one branch in this order:
 
 | line | 1 NOT-READ | 2 STOPPED | 3 LOCATED | 4 PART IN REACH |
 |---|---|---|---|---|
-| L-F0 | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of F0 | `lambda_1` and `lambda_2` located | a zero lies below the lowest rung in reach, the rest located |
-| L-F5 | a rung reads NOT-READ | line C read MINUS at an earlier `mu` | `mu_1` to `mu_4` located | as on L-F0 |
+| L-F0 | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of F0 | `lambda_1` and `lambda_2` located | a zero below the lowest rung in reach or within `0.02` of a weight-0 closing (`pi/6`; `0.466`, `0.828`), the rest located |
+| L-F5 | a rung reads NOT-READ | line C read MINUS at an earlier `mu` | `mu_1` to `mu_4` and any zero the `0.99` rung brackets located | as on L-F0 |
+| L-F3 | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of F3 | every zero about a `+` rung located, a `0` rung counting as one | a zero below the lowest rung in reach, the rest located |
 | L-K15, after LIGHT-SLOWER | a rung reads NOT-READ | (none) | the zero located | the zero below the lowest rung in reach |
+| L-K15, after a rung reads `+` or `0` | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of H-K15 | every zero about a `+` rung located, a `0` rung counting as one | a zero below the lowest rung in reach, the rest located |
 
 A zero out of reach takes no line C, is recorded with its bracket, and gives its carrier no hold.
 
@@ -206,14 +214,16 @@ A zero out of reach takes no line C, is recorded with its bracket, and gives its
 
 **The read.** HOP-READ-1's line M3H as frozen (`HOP_READ1_STAKE.md`): the beat's fifteen hops on the hop blocks at
 `L = 16`, the plane across the middle axis, a turn of the reader after every hop at placement (F), the third pair's
-members at `k1 = +-pi/4`, `G` the slope of `-ln F`, `Delta = G(k1 = -pi/4) - G(k1 = +pi/4)`,
-`z_G = 1.930086 (30 n + 1) eps / F_min`, the control C1H, each stage read twice and compared byte for byte. By reader:
+members at `k1 = +-pi/4`, `G` the slope of `-ln F`, `Delta = G(k1 = -pi/4) - G(k1 = +pi/4)`, the bar `z_G` by reader,
+the control C1H, each stage read twice and compared byte for byte. By reader:
 
 - **The F carriers** (H-F0, H-F3, H-F5): a fresh reader at every hop, its average taken after every hop (the schedule
   G-RESET's plant builds), the turn `theta_h = (1/2) arccos(1 - lambda*)` after every hop. One read serves every F
-  carrier at a strength.
-- **H-K15:** HOP-READ-1 as frozen with `theta_h = lambda* pi/60`. At `lambda* = 1` it is HOP-READ-1's M3H, read MINUS
-  (sealed `after`).
+  carrier at a strength. The schedule mixes after every hop, fifteen times a beat:
+  `z_G = c_T (30 n + 15) eps / F_min`, `c_T` over `ceil(T/8)..T` printed at the `T` G-RANGE-F sets
+  (`c_T = sum_t |t - t_m| t / sum_t (t - t_m)^2`, `t_m` the window's mean beat; `1.930086` over beats 22 to 171).
+- **H-K15:** HOP-READ-1 as frozen with `theta_h = lambda* pi/60`, its bar `z_G = 1.930086 (30 n + 1) eps / F_min`, one
+  mixture a beat, over beats 22 to 171. At `lambda* = 1` it is HOP-READ-1's M3H, read MINUS (sealed `after`).
 
 | order | name | reading |
 |---|---|---|
@@ -239,7 +249,8 @@ before line W's stake.
 - Line D is staked on F3 at `lambda = 1` only (`PARTNER_SPEED1_STAKE.md`, "The carrier (B1)"). Taking it into `d` there
   would read F3 on another quantity than the other four carriers.
 - The partners multiply every closing's weight by `3/2` and keep its sign (`OneSpeed.cone_share`, `closing_weight`), so
-  every zero section 5 forces is forced with the partners too (`ONE_SPEED_NOTE.md` line 18). They move where it lies: on
+  every zero section 5 forces is forced with the partners too (F0's two, `ONE_SPEED_NOTE.md` line 18; F5's four,
+  `closing_weight`). They move where it lies: on
   F0 the window's zero to about `0.994` (`ONE_SPEED_NOTE.md` section 5c).
 
 **How.** Line D's branch, when B3 reads it, is printed beside B-F3 at `lambda = 1`, and HAND-9's `d_tot` beside B-K15 at
@@ -262,8 +273,9 @@ What each states:
 - **ONE, H-K15 at `lambda*` below 1:** HAND-9 read the two prices apart at full strength, which ends the forced reader as
   banked (`STEELMAN.md` lines 915 to 916); the kept reader turned at every hop gives the hand below the whole bit.
   Owed: what holds the read at `lambda*` from the last move on (B4).
-- **ONE, an F carrier:** the hand's carrier is a fresh reader after every hop at `lambda*`, a read against the ruling of
-  2026-12-15, which goes to the research lead with this record. Owed: what holds the read at `lambda*` (B4).
+- **ONE, an F carrier:** a fresh reader after every hop holds at `lambda*`, a read against the ruling of 2026-12-15;
+  the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's. Owed: what
+  holds the read at `lambda*` (B4).
 - **NONE:** the five carriers give no hand; the ruling and this record go to the research lead. The run that opens is
   HAND-CARRIER-2: the kept reader's other forms and placements the record holds, each on lines A to C: the share by size
   (form 10), the rate `-ln(1 - L)` (form 11), and the relational closure's interior placements PAIR_A and PAIR_B
@@ -272,6 +284,9 @@ What each states:
   read (HOP-READ-1), and the interior placements lift the sign `-1` cone whose near-logarithm carries HAND-9's forecast.
 - **MANY:** line R, then line W.
 - No outcome moves a row of the fair table by itself; a row moves with a derivation and its record.
+- In every outcome HAND-9's branch states the forced reader's standing: ONE-SPEED, it stands as read; LIGHT-FASTER or
+  LIGHT-SLOWER, it ends as banked (`STEELMAN.md` lines 915 to 916); TWO, a read against it (`HAND9_STAKE.md` section
+  5); each goes to the research lead with this record.
 
 **Line R, the whole bit** (from the record of sections 5 and 6; no new run). The ripples ask the hand under `1.21e-5` at
 the last move. At light's share `3/16` that holds the strength within `w = 1.21e-5 / ((3/16) |d'(lambda*)|)` of
@@ -284,7 +299,8 @@ the last move. At light's share `3/16` that holds the strength within `w = 1.21e
 | 1 | **THE WHOLE BIT** | exactly one carrier holds at a `lambda*` with `|1 - lambda*| <= w` | 0.03 |
 | 2 | **NOT BY THE WHOLE BIT** | none does, or more than one | 0.97 |
 
-THE WHOLE BIT names the carrier. NOT BY THE WHOLE BIT passes to line W.
+THE WHOLE BIT: the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's.
+NOT BY THE WHOLE BIT passes to line W.
 
 **Line W, the next order of a closed set's mass.** The contact that turns the hand also sizes the next order of a closed
 set's mass, `0.072` under the count at a contact rate of half the read's turn (`STEELMAN.md` line 805; WORD-COST-4,
@@ -299,7 +315,8 @@ line 65).
 | 3 | **NONE PASSES** | none | 0.40 |
 | 4 | **MORE THAN ONE** | two or more | 0.25 |
 
-ONE PASSES names the carrier. NONE PASSES and MORE THAN ONE go to the research lead with the survivors and their
+ONE PASSES: the carrier that holds and its `lambda*` go to the research lead; this stake rules no carrier the hand's.
+NONE PASSES and MORE THAN ONE go to the research lead with the survivors and their
 `lambda*`; where the survivors share one reader (F0 and F5), what decides between them is which map from leak to mass is
 the walk's, campaign 100b's question (`HAND9_STAKE.md` section 2).
 
@@ -310,63 +327,75 @@ amendment to this stake, committed alone before that read. A gate fails if its p
 no staked read is taken: the line reads NOT-READ, the fault or an underived bar is fixed by an amendment committed alone
 that says what was already seen, and the read is made again. Kernel tiers: line C on KEPT-READ-1's hand-written
 WebAssembly fork (`fork.wasm`) with its Rust referee `kr1ref`; light and the electron on HAND-9's forks of HAND-8's
-certified WebAssembly kernels (light `kernel_h8.wasm` 91e5f2a6; the electron `kernel_h8e2` 2e0149ed on F3 and
-`kernel_h8e` 46db2f11 on F5; `HAND8_RESULTS.md` on `hand1/hand6-run`), bit for bit with their Rust referees. Light runs
-on the card under the GPU lock, one job at a time; the electron and line C on the processor; every job through the
-machine's scheduler.
+certified WebAssembly kernels (light `kernel_h8.wasm` 91e5f2a6; the electron `kernel_h8e2` 2e0149ed alone,
+`SPEC_HAND9_MASS.md` line 15, its F5 rows equal to `kernel_h8e`'s 46db2f11 by 1b2a7f68 on `hand1/h5-electron`;
+`HAND8_RESULTS.md` on `hand1/hand6-run`), bit for bit with their Rust referees. Light runs on the processor path, which
+gives the card's bits (GANTT B1, the cross-machine replay); the electron and line C on the processor; one job at a time
+under `nice -n 19`, through the machine's scheduler where it has one.
 
-1. **Line C at `lambda_3 = 0.946455`, the F carriers' reader** (B4a). It waits on nothing. Instrument: HOP-READ-1's
-   fork unchanged (KEPT-READ-1's `kept_read1/kernel/fork.wasm`, sha256 `3b92a917...`; host `hop_read1/hr1.mjs`;
-   referee `kr1ref`, branch `kernel/kept-read1` at 4c08d0fe) on the fresh schedule, `theta_h = 0.758613`; the bracket's
-   ends `0.90` and `0.95` and `0.9457` (`LAMBDA_STAR_PREDICTIONS.md`'s interpolants) printed beside. The referee gains
-   the fresh schedule, the same operations in the same order, committed after this stake freezes and before any read, as
-   HOP-READ-1's referee gained the hop schedule. Gates and plants: HOP-READ-1's G-FORK, G-TURN, G-HOP, G-SERIES-H (on the
-   fresh schedule), G-PLACE-H, G-REPLAY-K1, G-MODE and G-ZERO (its bar `(30 n + 1) eps T` at the `T` G-RANGE-F sets) with
-   their plants, and in place of G-RESET, G-MIX and G-RANGE:
-   - **G-RESET-F (within `10 n eps = 1.42e-13`).** With the hops replaced by the identity, two beats of thirty fresh
-     reads at `theta_h` equal thirty applications of the one-read channel within `1.42e-13` a word. Plant: the reader
-     kept across the beat: convicted.
-   - **G-RANGE-F (`F >= 0.25`).** Before the third pair is read, `T` is set from C1's series at the same `theta_h`: the
-     last beat, at most 171, with `F >= 0.25` on both C1 members; the slope's window runs from beat `ceil(T/8)` to `T`
-     (HOP-READ-1's 22 to 171 at `T = 171`). Every staked series then has `F >= 0.25` over it. Plant: `T` doubled,
+1. **Line C at `lambda_3 = 0.946455`, the F carriers' reader** (B4a). Its staked stage waits on nothing; where its
+   three stages differ, the halving starts from amendment 6's lines. Instrument: HOP-READ-1's fork unchanged
+   (KEPT-READ-1's `kept_read1/kernel/fork.wasm`, sha256 `3b92a917...`; host `hop_read1/hr1.mjs`, sha256 `46f51229...`;
+   referee `kr1ref`, branch `kernel/kept-read1` at 4c08d0fe) on the fresh schedule, its f64s stated: `lambda_3` the
+   literal `0.946455`, `c = sqrt(1 - lambda/2)`, `s = sqrt(lambda/2)` (`theta_h = 0.758613`); the bracket's ends `0.90`
+   and `0.95` and `0.9457` (`LAMBDA_STAR_PREDICTIONS.md`'s interpolants) printed beside. The referee and the host's stage
+   gain the fresh schedule, the same operations in the same order, committed together after this stake freezes and
+   before any read, as HOP-READ-1's referee gained the hop schedule. Gates and plants: HOP-READ-1's G-FORK, G-TURN,
+   G-HOP, G-SERIES-H (on the fresh schedule), G-PLACE-H, G-REPLAY-K1, G-MODE and G-ZERO (its bar `(30 n + 15) eps T` at
+   the `T` G-RANGE-F sets) with their plants, and in place of G-RESET, G-MIX and G-RANGE:
+   - **G-RESET-F (within `(30 n + 30) eps = 4.33e-13`).** With the hops replaced by the identity, two beats of thirty
+     fresh reads at `theta_h` equal the closed form within `(30 n + 30) eps = 4.33e-13` a word: the diagonal kept, the
+     coherence times `(1 - lambda)^30`. Plant: the reader kept across the beat: convicted.
+   - **G-RANGE-F (`F >= 0.25`, `T >= 2`).** Before the third pair is read, `T` is set from C1's series at the same
+     `theta_h`: the last beat, at most 171, with `F >= 0.25` on both C1 members, and `T >= 2`; the slope's window runs
+     from beat `ceil(T/8)` to `T` (HOP-READ-1's 22 to 171 at `T = 171`). It reads `F >= 0.25` on every staked series
+     over beats 1 to `T`; `T < 2` or a failed pre-check makes line C NOT-READ until an amendment. Plant: `T` doubled,
      pre-checked to fire.
    - **G-REPLAY-H1 (EXACT).** HOP-READ-1's M3H replayed bit for bit, `+1.124974e-3` (`3f526e7b485532ea`). Plant:
      `theta_h = pi/30`: convicted.
 2. **HAND-9 at `lambda = 1`** (B2), as frozen. Instrument: forks of HAND-8's light and electron kernels with forms 9, 10
    and 11 (`engine/kernel/SPEC_HAND9_MASS.md`, committed alone at 51f688d2f7dab4a14caa0503ab35b66c2c85eb73); referees
    `holon_kernel_ref::kept9` (64909753f19b0bcef6d7917a2880bb4cd0f22d22), `hand5`, `h5e`, `holon_unify::hand6`. Built on
-   `hand1/hand9` to 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d: the referee and its gates G-K2 to G-K5. Gates and plants:
-   `HAND9_STAKE.md` section 3. First owed: G-K2's twelve-digit clause is red (`3.7e-14` against `1e-14` at starts 1 and 2,
-   where the record prints twelve decimals, half a unit `5e-14` at values in `[0.1, 1)`), an underived bar, fixed by an
-   amendment committed alone before the rerun. Then the kernel forks, G-K0, G-K1, the survey's amendment, the read.
-3. **B1 lands** (B1; no new read). HAND-8's F3 read line made again in order (pass 2 against `READ_F3_pass1.txt`
-   d4f44677, every field but the thread count and the seconds), the electron gates' record merged
+   `hand1/hand9` to 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d: the referee and its gates G-K2 to G-K5; its tip is now
+   753a9637 (G-K1's example committed, unrun). Gates and plants: `HAND9_STAKE.md` section 3. First owed, each committed
+   alone before the rerun: HAND-9's amendment moving light's lines from the card to the processor path (GANTT B2);
+   G-K2's twelve-digit clause, red (`3.7e-14` against `1e-14` at starts 1 and 2, where the record prints twelve
+   decimals, half a unit `5e-14` at values in `[0.1, 1)`), an underived bar, fixed by an amendment. Then the kernel
+   forks, G-K0, G-K1, the survey's amendment, the read.
+3. **B1 lands** (B1; no new read): the landing alone. HAND-8's replay is done: all ten of light's lines equal pass 1
+   (`HAND8_RESULTS.md` lines 87 to 88 at fd4c442e, `hand8_runs/REPLAY.txt`), and the cross-machine replay on the
+   processor path gives F3 equal (`GANTT.md` line 146). The landing: the electron gates' record merged
    (`unify/hand8-electron-gates` at fcbb2098871bee142aac426af47d1f1066874048), and the stake, amendments, results and
-   runs landed on main with the freeze commit cited in full. B-F3 and B-F5 are judged only after it; if the replay
-   differs, HAND-8's lines read NOT-READ and B1b waits.
+   runs landed on main with the freeze commit cited in full. B-F3 and B-F5 are judged only after it.
 4. **B1b, ladders on F5 and F3** (B1b; its own stake, committed alone before any rung, carries this rule). Instrument:
    HAND-9's forks, which carry HAND-8's forms 0, 3 and 5 bit for bit (G-K0) and the node balls, with forms 3 and 5
-   gaining the strength within the read (`K_b(lambda, k)`, `Gamma(lambda, k)`; form codes and vertices in an amendment
-   of `SPEC_HAND9_MASS.md`, committed alone before code), and a ball at every node whose half-gap at the rung is below
-   `0.1`. Gates at every rung: HAND-8's G-M0 to G-M2 with P-M0 to P-M4; HAND-9's G-BALL with P-BALL; HAND-6's G-ZT and
-   G-Z0 to G-Z8, P-Z0 restated at the closing nearest the rung; HAND-5's G-W0 to G-W9; the survey's amendment before the
-   rung's integral. New:
+   gaining the strength within the read (`K_b(lambda, k)`, `Gamma(lambda, k)`: the hop's keep
+   `r_t = ((3.0 - lam) + lam * cs_t)/3.0`, each `(2.0 + cs_t)` of HAND-8's functions written
+   `((3.0 - lam) + lam * cs_t)`; form codes and vertices in an amendment of `SPEC_HAND9_MASS.md`, committed alone before
+   code, which derives G-IN1's bar). The new codes refuse `lambda > 1`, since `ln_k` holds on `[1/3, 3]`
+   (`SPEC_HAND8_MASS.md` section 3). A ball at every node whose half-gap at the rung is below `0.1`. Gates at every rung:
+   HAND-8's G-M0 to G-M2 with P-M0 to P-M4, G-M0 (i) at `lam = 0.25` restated on the new codes and G-M0 (ii) restated on
+   the processor path; HAND-9's G-BALL with P-BALL; HAND-6's G-ZT and G-Z0 to G-Z8, P-Z0 restated at the closing nearest
+   the rung on F5, and on F3, HAND-8's P-Z0, form 3 as a multiplier at `3.141599`; HAND-5's G-W0 to G-W9; the survey's
+   amendment before the rung's integral. New:
    - **G-IN0 (EXACT).** At `lambda = 1` the forms within the read equal HAND-8's forms 3 and 5 in every bit at HAND-6's
      1,400 modes and HAND-5's 1,000 loop points. Plant P-IN0: each hop's leak scaled by `1 + 1e-6` in the kernel alone:
      bits differ.
-   - **G-IN1 (within `1e-14`).** At `lambda = 0.5` and `0.8`, at 1,000 LCG modes, the mass equals the referee's
+   - **G-IN1 (within the bar the `SPEC_HAND9_MASS.md` amendment derives).** At `lambda = 0.5` and `0.8`, at 1,000 LCG
+     modes, the mass equals the referee's
      `CompoundKeep` forms. Plant P-IN1: the strength applied as a multiplier, `0.6070988` against `0.6614993` at
      `(pi/3) e_a` on form 3 at `lambda = 0.8`: G-IN1 fails by `0.054`.
 
    Rungs: F5 first, its forced zeros from the highest down (`mu_4`, `mu_3`, `mu_2`, `mu_1`), each piece of section 5
-   halved from its middle until located, then one rung at `0.99`; then F3 at `0.9`, `0.8`, `0.6`, `0.4`, `0.2`, and
+   halved from its middle until located, every F5 rung at least `0.02` from `0.466` and `0.828`, then one rung at
+   `0.99`; then F3 at `0.9`, `0.8`, `0.6`, `0.4`, `0.2`, and
    halving about any `+`. Line C follows each located `lambda*` on read 1's instrument.
 5. **The ladder on H-K15** (B4a; once HAND-9 is read, unless it reads ONE-SPEED). Instrument: HAND-9's forks at form 9
    with `theta_t = lambda pi/60`. Gates and plants: HAND-9's at every rung, with G-K4's bar restated as `1e-6 lambda^4`
-   (P-K4, the read once a frame, gave `1.6e-32` at `lambda = 1`, `hand9_runs/gk4_plantpk4.txt`), G-K5's as half of
-   `K_b(lambda, (pi/3) e_a)` (P-K5, form 3, gives `K_b` itself; G-K5 read `0.150508` at `lambda = 1`), P-Z0 restated at
-   the rung's least node, and the survey's amendment per rung. Rungs as section 5. Line C at each located `lambda*` on
-   HOP-READ-1's fork with `theta_h = lambda* pi/60`.
+   (P-K4, the read once a frame, gave `1.6e-32` at `lambda = 1`, `hand9_runs/gk4_plantpk4.txt`), G-K5's as
+   `0.658871 K_b(lambda, (pi/3) e_a)` (P-K5, form 3, gives `K_b` itself; G-K5 read `0.150508` at `lambda = 1`), P-Z0
+   restated at the rung's least node, and the survey's amendment per rung. Rungs as section 5. Line C at each located
+   `lambda*` on HOP-READ-1's fork with `theta_h = lambda* pi/60`.
 6. **The F0 locating reads** (B4a; only while line C has read no MINUS on F0). Instrument: HAND-9's forks at form 0, bit
    for bit HAND-8's and HAND-6's (G-K0), with the balls; gates as read 4. `lambda_2` in `(0.397241, 0.589049)` with every
    rung at least `0.02` from `pi/6`; `lambda_1` in `(0, pi/8)`, with rungs down to `0.05`, where every node's half-gap
@@ -381,15 +410,18 @@ its derived branch at 1.
 
 | line | branches and chances |
 |---|---|
-| A-F0, A-F3, A-F5, A-K15 | holds 1, settled |
+| A-F0, A-F3, A-F5 | holds 1, settled |
+| A-K15 | holds 0.99, FAILS 0.01 |
 | A-K3 | fails 1, settled |
 | HAND-9 at `lambda = 1` | NOT-READ 0.12, TWO 0.04, LIGHT-FASTER 0.60, ONE-SPEED 0.02, LIGHT-SLOWER 0.22 |
 | B-F0, B-F5 | FOUND 1, settled |
 | L-F0 | NOT-READ 0.10, STOPPED 0.47, LOCATED 0.35, PART IN REACH 0.08 |
 | L-F5 | NOT-READ 0.15, STOPPED 0.43, LOCATED 0.34, PART IN REACH 0.08 |
 | B-F3 | NOT-READ 0.12, FOUND 0.08, NONE ON THE LADDER 0.80 |
+| L-F3 | NOT-READ 0.10, STOPPED 0.20, LOCATED 0.62, PART IN REACH 0.08 |
 | B-K15 | NOT-READ 0.15, FOUND 0.26 (at `lambda = 1` 0.02, below 1 0.24), NONE ON THE LADDER 0.59 |
 | L-K15, after LIGHT-SLOWER | NOT-READ 0.08, LOCATED 0.87, PART IN REACH 0.05 |
+| L-K15, after a rung reads `+` or `0` | NOT-READ 0.08, STOPPED 0.75, LOCATED 0.12, PART IN REACH 0.05 |
 | C, F carriers, `lambda*` at or above `0.8` (`lambda_3`, `mu_4`) | NOT-READ 0.05, PLUS 0.45, MINUS 0.45, TIE 0.05 |
 | C, F carriers, `lambda*` below `0.8` | NOT-READ 0.05, PLUS 0.65, MINUS 0.25, TIE 0.05 |
 | C, H-K15 at `lambda* = 1` | MINUS 1, read (sealed `after`) |
@@ -419,12 +451,12 @@ the first two in a byte makes the line NOT-READ until an amendment.
 |---|---|---|
 | 1, line C at `lambda_3`, with `0.9457` and the ends; up to 6 F0 rungs and one more line C when the ends differ | 1 to 8 | 6 to 23 |
 | 2, HAND-9 | 1 | 2 to 3 |
-| 3, B1 lands: F3's replay | 0 | 1 |
+| 3, B1 lands: the landing alone | 0 | 0 |
 | 4, B1b on F5: 5 to 20 rungs, line C at 1 to 4 zeros | 6 to 24 | 15 to 60 |
 | 4, B1b on F3: 5 to 15 rungs, line C at 0 to 2 zeros | 5 to 17 | 10 to 40 |
 | 5, the H-K15 ladder: 0 to 15 rungs, line C at 0 to 2 zeros | 0 to 17 | 0 to 38 |
 | 6, F0 located: 0 to 11 rungs, line C at 0 to 2 zeros | 0 to 13 | 0 to 32 |
-| all | 13 to 80 | 34 to 197, before third runs on surprise |
+| all | 13 to 80 | 33 to 196, before third runs on surprise |
 
 ## 11. The record's position, and forecasts written with a result in view
 
@@ -432,8 +464,8 @@ the first two in a byte makes the line NOT-READ until an amendment.
   and turned at every hop, a whole bit a beat. On it line A holds at every strength, line C reads MINUS at full strength
   (HOP-READ-1, `1.12e-3` a beat), and kept readers take that member at every placement and share read; fresh readers took
   the other member on the beat (KEPT-READ-1 beside (i), `-9.03e-5`, PLUS).
-- **This stake gives that outcome 0.01 (ONE by H-K15 at any strength 0.09) and favours MANY at 0.61**, for three
-  reasons on the record. F0 and F5 have their
+- **This stake gives that outcome 0.024 (section 10): 0.01 as ONE, 0.016 under MANY by THE WHOLE BIT (ONE by H-K15 at
+  any strength 0.09), and favours MANY at 0.61**, for three reasons on the record. F0 and F5 have their
   `lambda*` by derivation, so each falls to line C alone. HAND-9's own forecast, LIGHT-FASTER at 0.60 here, leaves H-K15
   no forced `lambda*` (no closing, `d(0+) = -infinity`). And NU-DOSE-1's AGAINST at `0.946455` and 1, on one frame with a
   fresh reader each frame, took the `k1 = -pi/4` member, the member that moves with the read on the beat; the F carriers'
@@ -451,9 +483,11 @@ the first two in a byte makes the line NOT-READ until an amendment.
   IN THE WINDOW (1), `lambda* = 0.946455` by linear interpolation in `(0.79448, 1]`. `LAMBDA_STAR_PREDICTIONS.md`
   (a214afbe1c2c73bccb5b2a9f3880a60e167f5d13): the interpolants give `0.9457 +- 6e-4`.
 - **HAND-8 at `lambda = 1`**, on `hand1/hand6-run` at 5d040e5d8436778204eca50a40b267c9129517d5 (`HAND8_RESULTS.md`
-  lines 33 to 40): F3 `d = -0.0597277900`, F5 `d = -0.1150757298`, LIGHT-FASTER on both. F5's read line replayed equal;
-  F3's replay unfinished (read 3). HAND-5's electron gates G-W0, G-W3, G-W8 and G-W9 ran after both reads
-  (`unify/hand8-electron-gates` at fcbb2098871bee142aac426af47d1f1066874048), green with every plant convicted.
+  lines 33 to 40): F3 `d = -0.0597277900`, F5 `d = -0.1150757298`, LIGHT-FASTER on both. All ten of light's lines
+  replayed equal to pass 1 (`HAND8_RESULTS.md` lines 87 to 88 at fd4c442e, `hand8_runs/REPLAY.txt`), and the
+  cross-machine replay on the processor path gives F3 equal (`GANTT.md` line 146). HAND-5's electron gates G-W0, G-W3, G-W8 and G-W9
+  ran after both reads (`unify/hand8-electron-gates` at fcbb2098871bee142aac426af47d1f1066874048), green with every
+  plant convicted.
 - **HOP-READ-1** (`HOP_READ1_RESULTS.md`): M3H MINUS, `Delta = +1.124974e-3` a beat (`3f526e7b485532ea`), bar
   `2.888e-12`; beside, placement (H) `+4.47e-5`, by size `+8.31e-4`, once a frame `+1.594597e-4`, all MINUS; C1H holds.
 - **KEPT-READ-1** (`KEPT_READ1_RESULTS.md`): M3K MINUS, `Delta = +1.594597168e-4` (`3f24e6948982e840`) at `pi/12` a
@@ -465,7 +499,7 @@ the first two in a byte makes the line NOT-READ until an amendment.
   82aaf7233e84aa40d6e15fad2aa671f9f6d2359d); AGAINST at `lambda* = 0.946455` (`Delta_3 = +1.027813e-5`) and at 1
   (`+1.178176e-5`) (A4 lines 15 to 16 and 37 to 38); WITH at `3/16`, `1/3`, `1/2` (`NU_DOSE1_RESULTS_A7.md` lines 13 to
   15) and at `0.1339746` (`-1.553700760e-6`) and `1/3` (`-5.579014276e-6`) (`NU_DOSE1_RESULTS_A8.md` lines 11 to 12);
-  nothing the record derives lies within the window (A5 line 57).
+  A5 line 57 is superseded: `thirds_in_window` puts `1 - sqrt 3 / 2` and `1/3` in the window, and A8 reads both WITH.
 - **HAND-9:** frozen, unread, forecast LIGHT-FASTER. Its instrument on `hand1/hand9` to
   705f9852ac2d6a975f8ef4b1d8d530fa138edb5d: `SPEC_HAND9_MASS.md`, the referee `kept9`, the referee gates G-K3, G-K4
   (the least corner `3.6036e-5`) and G-K5 (the largest `0.150508`) green with plants caught, and G-K2 red on its
@@ -489,8 +523,8 @@ For every read of section 9 the results bank the seven things CIRISStudy's `harn
    4 to 8 (A, HAND-9, B, L, C, R, W and the decision), each with the branch that fired in this stake's word.
 5. **Numbers:** every number in a kept file. The runs go under `conformance/unify/hand_carrier1_runs/` with a
    `SHA256SUMS`, and the results name each file by its digest.
-6. **Rerun:** the full commit of the stake and of the instrument, and the literal command, the scheduler's call
-   included (`grace-sched run --peak <GB> -- ...`, and within it `flock` on the GPU lock for the card).
+6. **Rerun:** the full commit of the stake and of the instrument, and the literal command as run, with the machine's
+   scheduler call where it has one.
 7. **Times:** the start and the end of every run, as date, time of day and zone (ISO 8601).
 
 The regime of every number read: the beat of `beat_list()` from its own start; HAND-5's four-band carrier with each
@@ -525,10 +559,11 @@ M-CHEAPER-THAN-ITS-PRICE
   P-IN0 the kernel's mass bits; P-IN1 the strength's place in the mass (`0.054` at `(pi/3) e_a`); G-RESET-F's plant the
   reader's density over a beat; G-RANGE-F's the series' `F`; G-REPLAY-H1's the take `Delta`. Every plant of HAND-9,
   HAND-8, HAND-6, HAND-5 and HOP-READ-1 stands at each rung, as restated in section 9.
-- M-CONTROL-CANNOT-FAIL: C1H fails when `Delta_1H <= 2 z_G1`; every line read has at least three live branches.
+- M-CONTROL-CANNOT-FAIL: C1H fails when `Delta_1H <= 2 z_G1`; every line read has at least three live branches, but
+  A-K15, which has two, holds and FAILS, each live.
 - M-LOOP-BLIND: "loop" is the one-loop self-energy of light and of the electron, a sum over the zone, as HAND-6 states it.
 - M-VOLUME-SCALE, M-DEVICE-CLASS: as HAND-6, HAND-8 and HOP-READ-1 state them: one box, `L = 16`, for line C; light on the
-  card and its referee on the processor, bit for bit.
+  processor path, bit for bit with the card's files and its referee.
 - M-PROVENANCE-OVERREACH: the results record the sha256 of every kernel, referee binary and host for every read.
 - M-STALE-INSTRUMENT: every instrument named is cited by its commit or digest; the files this stake creates are declared
   new.

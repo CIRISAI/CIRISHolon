@@ -30,17 +30,16 @@ operator and A11 the stationary state on it. Every charged and transverse read i
 |---|---:|---|---|
 | Kernel | 8 | A4a, A5, A1, A2, A3 | A4a and A5 set the depth A4 contracts to. A1–A3, A4a and A5 → A4. A4, A5 and A11 → A6. A7a (charged) and A7b (transverse) take A4, A5, A11 and A14. A6 and A7 → A8. |
 | Microscopic foundations | 6 | A9a | A9a → A9b → A10 → A14. A14 → A11 → A12. A6, A11 and A14 → A13a → A13b. A14 completes the microscopic derivation for M2. |
-| One-price mechanism | 5 | B1 (land), F3a (G6) | B1 → B1b and B3. B1's instrument → B2. F3a → F3b. The ruled carrier, B1b, B3 and F3 → B4. Its first cone join is B13. |
+| One-price mechanism | 5 | B1 (land), F3a (G6), B4a's stake | B1 → B1b and B3. B1's instrument → B2. B1, B1b, B2 and B3 → B4a, the carrier test. F3a → F3b. B4a and F3 → B4. Its first cone join is B13. |
 | Charged spectrum | 4 | B17a's current derivation from A14 | A11 and A14 → B6. B17a, B6 and the common read → B5 (M3) → B9. |
 | Gauge dynamics and cone | 9 | B15a, B16a, B14a | A14 → B7a → B11 (gate). B7a and A13a → B7b. B6, B7b, B11, B17b and the common read → B8 and B10. B6 and B7b → B12a. Both poles (B5, B8) and B12a → B12b. |
 | Verification | 3 | F8 (CONTACT-EQUIV-1), F9 (REPLAY-M4-0), F10a, F10b | F8 and F9 audit A8's replays at every milestone. F9's enclosures take A6 and A13. F10c takes B14 and B16. Count the three IDs once and extend coverage at every milestone. |
 
-**Final cone join:** B4, B9, B10, B11, B12b and B15a → B13 (residual) → B14 (limit, on the B14a species list)
+**Final cone join:** B4, B9, B10, B11, B12b and B15a → B13 (residual) → B14 (limit, on the species of B14a)
 → B15b (cone against the signal bound) → B16 (Lean theorem through B16a). The transverse lane reaches B8 without waiting for B5.
 
 **First runs, each startable now:** A4a (the depth `1e-6` asks), A5 (a pair-depth bound that builds no omitted layer),
-A9a (statistics and the local state), B1 (HAND-8 landed with its replay), F3a (G6 in Lean), B14a (the species list, a
-ruling), B15a (common units and the interacting signal bound), B16a (the quantitative cone theorem),
+A9a (statistics and the local state), B1 (HAND-8 landed with its replay), F3a (G6 in Lean), B4a's stake (the carriers as hypotheses), B14a (`S` from the identified poles), B15a (common units and the interacting signal bound), B16a (the quantitative cone theorem),
 F8's CONTACT-EQUIV-1, F9's REPLAY-M4-0, F10a and F10b.
 
 ## Manuscripts and review in parallel
@@ -145,11 +144,12 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 | Tasks | Requires | Deliverable |
 |---|---|---|
 | B1 | — | HAND-8: light's price against the electron's at λ = 1 on the compounded carrier, forms F3 and F5. Both lines are read on `hand1/hand6-run` (LIGHT-FASTER, `d` = −0.0597 and −0.1151). Complete the replay pass and land the stake, amendments, results and runs on main with the freeze commit cited in full. |
-| B1b | B1 | Locate λ* on the ruled carrier by a ladder below λ = 1, staked before any line, with strengths chosen so `d` changes sign. |
+| B1b | B1 | Locate λ* on each compounded form, F3 and F5, by a ladder below λ = 1, staked before any line, with strengths chosen so `d` changes sign. |
 | B2 | B1's instrument | HAND-9: light's price against the electron's at λ = 1 on one reader kept across the beat and turned at every hop, on forks of HAND-8's kernels. |
 | B3 | B1 | PARTNER-SPEED-1 line D, `d_tot = d_H8 + δγ^φ − δf^Y`. Line E is read on `unify/partner-scale`; line L, light's selectron part, is owed on the card. |
 | F3a, F3b | —; F3a | F3a is G6: prove in Lean what a contact must do to be the turn of `kick_proportional_is_turn` at every mode, and whether a contact acting only where two things meet does it. F3b constructs that contact on the multi-walker kernel with its rate in units of the hop's turn. |
-| B4 | B1b, B3, F3, the ruled carrier | Derive the strength at which light and the electron share one price on the carrier the research lead rules is the hand's, and the mechanism that holds the read there from the last move on, staked with its λ* before B1b reads it. Read it against the neutrino rows' strengths (NU-DOSE-1, `0.0057` to `0.6242`). |
+| B4a | B1, B1b, B2, B3 | Test the carriers as hypotheses, each with its chance staked before the reads it waits on: the first-order carrier (F0), the compounded forms on a fresh reader each hop (F3, F5), one reader kept across the beat and turned once a frame, and one kept and turned at every hop (HAND-9's, banked as forced). A carrier holds when light is its only massless thing, it has a strength `λ*` in `(0, 1]` where light and the electron share one price, and at that same strength the walk takes the neutrino member that moves with the read. The ladder on HAND-9's carrier runs if HAND-9 reads other than ONE-SPEED, and the neutrino member is read at each surviving `λ*`. |
+| B4 | B4a, F3 | Derive the strength B4a finds and the mechanism (F3's contact) that holds the read there from the last move on, staked with its `λ*` before the locating read. |
 | B17a | A9, A10, A14 | Derive the local conserved current by differentiating every charged travel in the beat, normalize it to SIXTEEN-FORCED-1's word charges, and build the normalized charged source `B_w`, with lattice continuity at roundoff on L = 6 to 24. One convention document serves B5, B9 and C5. |
 | B17b | B17a | Fix `Tr_R(T^a T^b)`, the spatial and temporal link normalization and the induced measure, reproducing `sin²θ_W = 3/8` at the embedding. |
 | B6 | A11, A14; A13a for the nodal branch | Decide on A11's state whether the charged carrier is gapped or nodal. Gapped: derive from the contact the partner states and mixing law that cancel the boundary winding 3 and lift the shifted minimum at `k_y = π/288`. Nodal: derive the occupations and limit order at the zero and π cuts. Prove the winding-3 obstruction in Lean. |
@@ -160,7 +160,7 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 | B8, B10 | Common read, B6, B7b, B11, B17b | Locate a gapless pole of the transverse propagator from B7b on the same state by a full-zone search, with residue, damping and projector overlap, independent of `Z_B/Z_E`; extract `Z_E` and `Z_B` from the transverse response at allowed momenta `q = 2πn/L` with the contact term, positive and converged on L = 12, 18, 24. |
 | B12a | A14, B6, B7b | Prove in Lean or by exact replay that the axis cycle and the reflection `k₀ → −k₀` are symmetries of the chosen `U(k)`, or bound how far they break, and link `D` to the pole's half-Hessian in Lean. |
 | B12b | B5, B8, B12a | Read each pole's `D_s` on three axes, three face diagonals, the body diagonal and reflected momenta at allowed momenta on even L, with cycle and reflection residuals as functions of L. |
-| B14a | — | Declare M4's relevant species and make `S` that type in Lean (a ruling of the research lead). Species beyond the electron and light place B14 after their C-lane poles. |
+| B14a | — | Define `S` in Lean as the species whose poles are identified: the charged pole of B5 and the transverse pole of B8, so `S` is never empty. "Every relevant species" is tested species by species: each pole identified later, C-lane ones included, adds its own B13 and B14 line. |
 | B15a | A14 | Fix common units (cells or half-cells, frames or beats) for every coefficient of B9, B10 and B13, and state the signal bound of `U_RCA`, extending `Tower.never_faster_than_one`. |
 | B16a | — | Prove the quantitative cone theorem: `|R_s| ≤ ε` with symmetry residuals within `δ` gives `‖D_s − c² I‖ ≤ f(ε, δ)`. |
 | B13 → B14 | B4, B9, B10, B11, B12b, B15a → A13b, B14a | Compute `R_s(L) = (Z_x(s) Z_E − Z_B Z_t(s)) / (Z_B Z_t(s))` for each species and the transverse pole on even L = 6 to 24 at fixed density, volume, momentum and truncation errors apart, with the transverse pole's own dispersion against `Z_B/Z_E` → extrapolate on a limit form staked before the run and establish `R_s = 0` within B16a's `ε` for every species of B14a, or derive it from a symmetry. |
@@ -222,7 +222,7 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 | F7 | B27, C18, C28, D14, F4, F5, F6 | Check one spectrum across the horizon, particle masses, gauge couplings, dark matter and baryogenesis. |
 | F8 | Per result; for M4, A8 and B5, B8, B9–B13 | Prove implementation equivalence: for each kernel tier an M4 number passes through, the map `E` with `F_impl ∘ E = E ∘ F_spec` or a floating-point error theorem accumulated over the beats used, backed by a second implementation in another language that shares no code, with planted faults. A float comparison is a check; the diagram or the error theorem is the proof. First run: CONTACT-EQUIV-1, a non-JS referee for `pair_beat` and `pair_ports` on L = 6 to 24. |
 | F9 | Per result; for M4, A6, A13 and B9, B10, B11, B13 | Certify each M4 number (`Z_x(s)`, `Z_t(s)`, `Z_E`, `Z_B`, the B13 residual, each pole's residue) as an enclosure with every error term named and the limit terms from A13, replayed twice from a digest-pinned kernel with byte-equal logs. First run: REPLAY-M4-0, a manifest of every M4 number on record with its kernel digest, host script, command and output, each rerun twice. |
-| F10a → F10b | — | Generate by code the ledger of every binder of every chain entry point (`end_to_end*`, `short_chain`, `rca_end_to_end`, `contact_end_to_end`, `link_gauge_group`) and diff it against [END_TO_END.md](conformance/unify/END_TO_END.md) at each merge → give each carried, owed, run, record and engine-number row one verdict: derived with hypotheses matching, a ruling, a derivation owed (its campaign), or its record's gate unmet. |
+| F10a → F10b | — | Generate by code the ledger of every binder of every chain entry point (`end_to_end*`, `short_chain`, `rca_end_to_end`, `contact_end_to_end`, `link_gauge_group`) and diff it against [END_TO_END.md](conformance/unify/END_TO_END.md) at each merge → give each carried, owed, run, record and engine-number row one verdict: derived with hypotheses matching, a derivation owed (its campaign), or its record's gate unmet. A row that rests on a ruling is a hypothesis: it is counted apart and given the run or derivation that would test it. |
 | F10c | F10a, B14, B16 | Audit `cross` and `EffectiveCone` against B14's limit and B16's theorem; `contact_end_to_end` is restated with `cross` proved. |
 | F11 → F12 | B16, E17, F1, F2, F7, F8, F9, F10 | Assemble the cell-to-sky theorem → reconcile the [scorecard](STEELMAN.md), [campaigns](CAMPAIGNS.md) and evidence. |
 

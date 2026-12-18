@@ -13,6 +13,9 @@
 //!       per beat, each branch sign +1 then -1: for h = 0 .. 14 the hop's block, then sxr_turn at the hop's place with
 //!       (c_h, s_h); the mixture at the beat's end; F at each beat's end. placement: F (6t + c_h mod 2L) | H (2b, b = 3t + h/5);
 //!       plant: none | start (each frame's five turns first, at 2b, then its five hops)
+//!            | fresh (HAND-CARRIER-1 read 1, `HAND_CARRIER1_STAKE.md` frozen 6845c609: a fresh reader at every hop; for
+//!              h = 0 .. 14 the hop's block, then sxr_turn with sign +1 on a copy and with sign -1 on the density, then
+//!              the mixture; F at each beat's end)
 use holon_kernel_ref::walkr::{beat_from_n, m2_dag, m2_mul, pauli_dot, su2, Block, Channel, Mode, C, M2, TWO_PI_BITS};
 
 const FRAMES: [[(usize, f64); 5]; 3] = [
@@ -263,6 +266,20 @@ fn main() {
             };
             let mut rho = hops[0].pure_vec(&psi);
             for t in 0..t_beats {
+                if plant == "fresh" {
+                    // HAND-CARRIER-1 read 1: a fresh reader at every hop, its average after every hop (the host's
+                    // `hopSeries` with plant `fresh`, G-RESET's plant): hop h's block, the turn with sign +1 on a copy
+                    // and with sign -1 on the density, then the mixture 0.5 (minus + plus).
+                    for h in 0..15 {
+                        hops[h].walk(&mut rho);
+                        let mut plus = rho.clone();
+                        turn(&hops[h], &mut plus, place(t, h), 1, cs[h], ss[h]);
+                        turn(&hops[h], &mut rho, place(t, h), -1, cs[h], ss[h]);
+                        mixb(&mut rho, &plus);
+                    }
+                    out.push(hx(hops[0].fidelity_vec(&rho, &psi)));
+                    continue;
+                }
                 let rho0 = rho.clone();
                 let mut br = [rho0.clone(), rho0];
                 for (bi, sign) in [1i32, -1].iter().enumerate() {

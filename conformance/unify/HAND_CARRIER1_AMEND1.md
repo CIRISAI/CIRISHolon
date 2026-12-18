@@ -10,7 +10,8 @@ stays as it is. Every clause of the stake not named here stands.
 main at fd430a56. Of read 1's output, `HAND_CARRIER1_RESULTS.md` alone was opened after them, for section 6. The read-1
 logs (`hand_carrier1_runs/read1/logs/`: `TIMES.txt`, `bit.txt`, `frange_0.946455.txt`, `freset.txt`, `fseries.txt`,
 `hfork.txt`, `hmode.txt`, `hop.txt`, `hplace.txt`, `nu_fork.txt`, `nu_ref.txt`, `replayh1.txt`, `replayk1.txt`) and the
-gate output `hand_carrier1_runs/read1/run_gates.out` were seen by name in e5c77981's list of files and not opened. The
+gate output `hand_carrier1_runs/read1/run_gates.out` were seen by name in e5c77981's list of files and not opened.
+a0036c05's header says they were opened; it was wrong. The
 brief that ordered this amendment had already said: read 1 ran its gates after the freeze; G-RANGE-F at
 `lambda* = 0.946455` read red, so line C read NOT-READ and no staked read was taken; on the fresh schedule C1's two
 members level off above `0.25`, the same `F` at beats 171 and 172, so `T` sat at its cap of 171 and did not follow the
@@ -85,7 +86,8 @@ KEPT-READ-1's G-FRESH). With `Pi_+- = P_on (1 +- s_n)/2`, the plane's two halves
 | `Pi_+ rho Pi_+`, `Pi_- rho Pi_-`: each half of the plane | kept (`c^2 + s^2 = 1`) | kept |
 | `Pi_+ rho Pi_-`, `Pi_- rho Pi_+`: between the halves | times `c^2 - s^2 = 1 - lambda` | times `(1 - lambda)^30` |
 
-At `lambda_3`: `c^30 = 6.673389e-5` and `(1 - lambda_3)^30 = 7.270557e-39`. The frozen clause holds the last two rows
+At `lambda_3`, computed from its literal: `c^30 = 6.673389e-5` and `(1 - lambda_3)^30 = 7.270557e-39`.
+The frozen clause holds the last two rows
 and states neither of the first two. Read as written, it parts from the channel in the plane-with-rest block by
 `1 - c^30` times that block, far over `4.33e-13` wherever the block is not zero. The bar is unchanged.
 
@@ -104,8 +106,8 @@ sigma_x`". That factor is the record's derivation, with no Lean theorem under it
 ## 5. Line C at a fixed point
 
 `Delta_L = L(T; k1 = -pi/4) - L(T; k1 = +pi/4)` and `Delta_1L = L(T; m = 31) - L(T; m = 1)` are printed beside every
-stage with `2 z_L`, `z_L = (30 n + 15) eps T / F_min`, deciding nothing, as NU-DOSE-1's amendment 3 printed `F(512)`
-beside M3. H-K15's line C stands as frozen.
+stage on the F carriers with `2 z_L`, `z_L = (30 n + 15) eps T / F_min`, deciding nothing, as NU-DOSE-1's amendment 3
+printed `F(512)` beside M3. H-K15's line C stands as frozen.
 
 G-RANGE-F's plant and the printed `Delta_L` and `Delta_1L` are a change to read 1's host and referee, the same
 operations in the same order, committed alone after the lead's word on this amendment and before the rerun. G-RESET-F's
@@ -125,7 +127,7 @@ campaign 44). Instrument 5cfc2160f1bc8efcb7a87297328b489a212aa412 (`kr1ref` from
 and its referee twin, committed together after the freeze and before any read). Fork
 `3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd`, its plant `410c2a81...`; host `hc1.mjs`
 `77130890a2b0939ade8e6cd510c29993e98860010adbe0fed526910fc4d99c66` (HOP-READ-1's `hr1.mjs` `46f51229...` unchanged);
-referee binary `kr1ref` `5366db066bb9a693f9c518434819e5fac0e583043be276f9bb9d6327aa15a375`.
+referee binary `kr1ref` `5366db066bb9a693f9c518434819e5fac0e583043be276f9bb9d6327aa15a375`; every log in `SHA256SUMS`.
 
 **Its finding**, as it states it: "G-RANGE-F reads red at `lambda* = 0.946455` (`theta_h = 0.758613`). C1's two members
 hold at `F = 0.938534` and `0.264706`, the same at beats 171 and 172, so `T = 171`. Over beats 1 to 171 the third pair's
@@ -206,6 +208,18 @@ place with sign `+1` on a copy and `-1` on the density, and their average), `c =
 - The run: Mac mini, arm64, macOS 26.5.1, Node v26.3.0, rustc 1.96.0, no job scheduler, each job under `nice -n 19` with
   a pool of 3; the gate run from 2026-12-18T16:22:01-0600 to 2026-12-18T16:22:16-0600, G-RANGE-F from 16:22:09 to
   16:22:16.
+- The rerun, as the results state it: "On this machine (Mac mini, arm64, macOS 26.5.1, Node v26.3.0, rustc 1.96.0),
+  which has no job scheduler; each job ran as `nice -n 19 node --v8-pool-size=3 ...`, its literal command and its start
+  and end in `hand_carrier1_runs/read1/logs/TIMES.txt`."
+
+  ```
+  cd engine
+  RUSTC_WRAPPER= CARGO_TARGET_DIR=<target> CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 nice -n 19 \
+    cargo build --release -p holon-kernel-ref --example kr1ref
+  cd ../conformance/unify/hand_carrier1_runs/read1
+  POOL=3 bash ./run_read1.sh gates <this directory>/logs <target>/release/examples/kr1ref <scratch directory>
+  ```
+
 - Its notes: `kr1ref` does not compile against main as it stands (main's `holon-kernel-ref` holds no `walkr` or `walkx`,
   main's `holon-closure` no `one_read`; 5cfc2160 brings the three over unchanged from 4c08d0fe); section 10 counts a
   line C read's three stages as "one run each", where section 6 takes HOP-READ-1's "each stage read twice", and
@@ -220,7 +234,8 @@ A forecast written with the result in view, deciding nothing.
   the decision WAITING.
 - The floor's role at `lambda_3` is the lead's ruling. The `0.25` was set by hand in NU-DOSE-1's amendment 4 and used as
   a refusal. A floor changed now is set with `0.249302` in view (M-BAR-FROM-THE-READ).
-- The record's remedy for M-FIXED-POINT-TRAJECTORY is a carrier that provably moves.
+- The record's remedies for M-FIXED-POINT-TRAJECTORY are a stake made universal or a carrier that provably moves
+  (`MISFITS.md:28`).
 
 ## 8. Misfits and witness
 
@@ -233,7 +248,8 @@ M-CONTROL-CANNOT-FAIL, M-SPINE-UNREAD, M-STALE-INSTRUMENT, M-PROVENANCE-OVERREAC
 - M-BAR-FROM-THE-READ: `T` and the floor stand as frozen, set before any read; `z_L` is the frozen per-beat bound taken
   over `T` beats and decides nothing; a floor changed now is set with `0.249302` in view (section 7).
 - M-FIXED-POINT-TRAJECTORY: on a pair level over its window `G` reads TIE; line C reads `G` as frozen, the level take is
-  printed beside and decides nothing, and the record's remedy is a carrier that provably moves (section 7).
+  printed beside and decides nothing, and the record's remedies are a stake made universal or a carrier that provably
+  moves (section 7).
 - M-PLANT-OBS, M-PLANT-SECTOR: G-RANGE-F's plant is nonzero in `F` at every beat after the first take and lands at a
   quarter of G-SERIES-H's beat 1 (section 3); G-RESET-F's plant is nonzero in both coherence blocks. Each is pre-checked
   or convicted on this schedule before its gate is judged.

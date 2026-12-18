@@ -20,6 +20,9 @@ pub mod bk_trig;
 pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
+/// The CELL tier's referee (`kernel/SPEC_CELL.md`): the entropy of a cut of a walk's filled band.
+pub mod cell;
+pub mod cell_on;
 pub mod coarse;
 // COPIES (kernel/SPEC_COPIES.md): three copies as lanes, the read at the beat's two ends.
 pub mod copies;

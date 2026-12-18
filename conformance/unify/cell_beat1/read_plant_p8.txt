@@ -1,0 +1,29 @@
+G6 steps: lcap 96 to 192 at g 64: 1.21e-4, 8.12e-5, 1.18e-4; at g 128 on axis 0: 1.61e-4; lfac 16 to 32: 4.78e-9, 3.21e-9, 4.65e-9
+PASS G6 convergence: largest step 5.05e-4 (bar 1e-3); stated precision p = 1.61e-4
+PASS G7 the screw: largest difference 1.65e-14 (bar 1e-9 k_B = 8.57e-10; three links, three grids)
+the nine values (nats for each boundary cell), g 256, lfac 16, lcap 96:
+  B0: 0.731001  1.088167  0.751481   mean 0.856883
+  B5: 0.751481  0.731001  1.088167   mean 0.856883
+  B10: 1.088167  0.751481  0.731001   mean 0.856883
+line A: A2 NOT ALIKE: largest spread across the axes at one start 3.499e-1 against 8.569e-4
+line B: B3 NARROWER: k_B = 0.856883, N_B = 36, w_B = 0.023802 (3/64 = 0.046875), k_W = 1.142511 against 9/4, cell 0.7126 Planck lengths
+line C: C3: k_lo = 1.2627, k_hi = 1.9819, cell 0.7491 to 0.9385 Planck lengths
+line D: D2 WIDER: 3 k_B = 2.570650 against 1/4, fine cell 3.2066 Planck lengths
+line E: E3 NARROWER: k_B = 0.856883 against 9/4, cell 0.6171 Planck lengths
+the frame: 0.193870  0.388739  0.720300   mean 0.434303, a cone's share 0.054288
+the beat from each sub-step start, g 64, lfac 16, lcap 96:
+  start 0: 0.731104  1.088206  0.751588   mean 0.856966
+  start 1: 0.937929  1.088206  0.751588   mean 0.925908
+  start 2: 0.937929  0.920743  0.751588   mean 0.870086
+  start 3: 0.937929  0.920743  1.088206   mean 0.982292
+  start 4: 0.937929  0.731104  1.088206   mean 0.919079
+  start 5: 0.751588  0.731104  1.088206   mean 0.856966
+  start 6: 0.751588  0.937929  1.088206   mean 0.925908
+  start 7: 0.751588  0.937929  0.920743   mean 0.870086
+  start 8: 1.088206  0.937929  0.920743   mean 0.982292
+  start 9: 1.088206  0.937929  0.731104   mean 0.919079
+  start 10: 1.088206  0.751588  0.731104   mean 0.856966
+  start 11: 1.088206  0.751588  0.937929   mean 0.925908
+  start 12: 0.920743  0.751588  0.937929   mean 0.870086
+  start 13: 0.920743  1.088206  0.937929   mean 0.982292
+  start 14: 0.731104  1.088206  0.937929   mean 0.919079

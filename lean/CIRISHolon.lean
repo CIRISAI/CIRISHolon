@@ -64,6 +64,8 @@ import CIRISHolon.Contact
 import CIRISHolon.ReadLaw
 import CIRISHolon.ReadLeak
 import CIRISHolon.MirrorCarrier
+import CIRISHolon.ReadEntropy
+import CIRISHolon.HeldRatio
 import CIRISHolon.WordCost
 import CIRISHolon.ThirdShare
 import CIRISHolon.Whole

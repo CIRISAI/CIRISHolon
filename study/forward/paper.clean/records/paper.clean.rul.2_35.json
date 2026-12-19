@@ -12,14 +12,14 @@
   "what": "model",
   "name": "Ruling 2.35 (Light's coupling)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72ed53a5, line 703, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 93af5dd3, line 703, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 703, {#rul:2.35}"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "lean/CIRISHolon/ForceWhole.lean",
      "at": "light_whole, line 214 (theorem)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "conformance/unify/FORCE_WHOLE.md",
      "at": "the document"
     }

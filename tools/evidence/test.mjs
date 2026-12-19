@@ -14,7 +14,7 @@ import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
-import { cutWords, fitWords, buildBrief, renderBrief } from "./brief.mjs";
+import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief } from "./brief.mjs";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
@@ -675,6 +675,18 @@ test("--chain2: the Lean file maps each conjunct's Prop to the theorems its proo
   assert.equal(identificationOf(page, { claim: "steelman.l235.x", line: 235, tasks: [], theorems: ["StraightLine.step1_one_cell_per_frame"] }).field, "topSpeedIsLight");
   assert.equal(identificationOf(page, { claim: "steelman.l75.y", line: 75, tasks: [], theorems: [] }).field, "readerIsForced");
   assert.equal(identificationOf(page, { claim: "steelman.l9.top_speed_is_light", line: 9, tasks: [], theorems: [] }), null);
+});
+
+test("labels: a theorem leads with what it concludes, keeps its short name, and a long label is cut at a clause", () => {
+  assert.equal(conclusionLabel("For 0 <= lam <= 1 and every momentum k, the compounded leak is below one.", "CIRISHolon.CompoundKeep.Kb_lt_one"), "The compounded leak is below one (for 0 <= lam <= 1 and every momentum k) [CompoundKeep.Kb_lt_one]");
+  assert.equal(conclusionLabel("On the compounded carrier, for 0 <= lam <= 1, the keep is at most one.", "CompoundKeep.keep_le_one"), "The keep is at most one (on the compounded carrier, for 0 <= lam <= 1) [CompoundKeep.keep_le_one]");
+  assert.match(conclusionLabel("Taking dLo, dHi and dOne as the literal values: 0.94645 < lamStar < 0.94646, all by norm_num.", "EndToEnd.diff_hand_numbers"), /^0\.94645 < lamStar < 0\.94646.*\[EndToEnd\.diff_hand_numbers\]$/);
+  assert.match(conclusionLabel("All by norm_num.", "X.y"), /^X\.y: its record says only/);
+  assert.equal(conclusionLabel("The beat has 36 wells.", "ConeCount.count_36"), "The beat has 36 wells. [ConeCount.count_36]");
+  const long = "The walk takes the third pattern that moves with the read at every strength from 0.0057 to 0.6242, which holds a frame's third of the bit, on one frame repeated with a fresh reader";
+  const c = cutClause(long, 110);
+  assert.ok(c.length <= 111 && c.endsWith("…"));
+  assert.ok(/(0\.6242|bit)…$/.test(c));
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

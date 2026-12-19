@@ -16,6 +16,8 @@ export const INK = { black: "#111111", text: "#1d1d1d", soft: "#555555", rule: "
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const chars = (w, font) => Math.floor(w / (font * 0.56));
+// up to two lines of at most n characters, broken at a word; an overflow is cut at a word with "…"
+const twoLines = (t, n) => { const w = String(t).split(" "); let a = ""; while (w.length && (a + " " + w[0]).trim().length <= n) a = (a + " " + w.shift()).trim(); if (!w.length) return [a]; let b = w.join(" "); if (b.length > n) b = fitWords(b, 1e9, n); return [a, b]; };
 const wrapText = (t, n) => { const out = []; let cur = ""; for (const w of String(t).split(" ")) { if ((cur + " " + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); } if (cur) out.push(cur); return out; };
 
 // standing -> border: solid met, double part done, dashed planned or not started, dotted blocked
@@ -67,7 +69,7 @@ function keySvg(o, x, y, w, drawn, extra = []) {
     ["line", null, "line: the right needs the left"],
     ...extra,
   ];
-  const cols = 3, cw = (w - 40) / cols, rowH = 30, rows = Math.ceil(items.length / cols);
+  const cols = 4, cw = (w - 40) / cols, rowH = 30, rows = Math.ceil(items.length / cols);
   const dl = wrapText(drawn, chars(w - 36, 16));
   const h = 56 + rows * rowH + 12 + dl.length * 22;
   o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffffff" stroke="${INK.rule}" stroke-width="1.5"/>`);
@@ -112,22 +114,23 @@ export function taskPicture(B, { drawn = "" } = {}) {
   let cy = head + 50;
   body.push(`<text x="${cx}" y="${head + 30}" font-size="20" font-weight="bold" fill="${INK.text}">THE TASK AND THE CLAIMS TIED TO IT</text>`);
   const bd = borderOf(B.standing);
-  body.push(`<rect x="${cx}" y="${cy}" width="${cw}" height="118" rx="8" fill="${INK.blueFill}" stroke="${INK.black}" stroke-width="${B.critical ? 5 : 2.5}"${bd.dash ? ` stroke-dasharray="${bd.dash}"` : ""}/>`);
-  if (bd.double) body.push(`<rect x="${cx + 6}" y="${cy + 6}" width="${cw - 12}" height="106" rx="6" fill="none" stroke="${INK.black}" stroke-width="1.5"/>`);
+  body.push(`<rect x="${cx}" y="${cy}" width="${cw}" height="118" rx="8" fill="${INK.blueFill}" stroke="${B.critical ? INK.black : INK.blue}" stroke-width="${B.critical ? 5 : 2}"${bd.dash ? ` stroke-dasharray="${bd.dash}"` : ""}/>`);
+  if (bd.double) body.push(`<rect x="${cx + 6}" y="${cy + 6}" width="${cw - 12}" height="106" rx="6" fill="none" stroke="${B.critical ? INK.black : INK.blue}" stroke-width="1.2"/>`);
   body.push(`<text x="${cx + 16}" y="${cy + 38}" font-size="30" font-weight="bold" fill="${INK.blue}">${esc(B.task)}</text>`);
   body.push(`<text x="${cx + cw - 16}" y="${cy + 36}" font-size="17" text-anchor="end" fill="${INK.text}">${esc(`${bd.word}${B.critical ? " · critical chain" : ""} · layer ${B.layer}`)}</text>`);
   body.push(`<text x="${cx + 16}" y="${cy + 72}" font-size="19" fill="${INK.text}">${esc(fitWords(B.title, 10, chars(cw - 32, 19)))}</text>`);
   body.push(`<text x="${cx + 16}" y="${cy + 102}" font-size="16" fill="${INK.soft}">${esc(`${B.counts.statements} statements tied · ${B.legs.length} claims (legs)`)}</text>`);
   const taskMidY = cy + 59;
   cy += 136;
-  const shown = B.legs.slice(0, 7);
+  const shown = B.legs.slice(0, 5);
   if (!shown.length) { body.push(`<text x="${cx}" y="${cy + 24}" font-size="17" fill="${INK.soft}">no steelman claim is tied to this task</text>`); cy += 40; }
   for (const l of shown) {
     badge(body, cx, cy, l.rag, l.identified);
     const tx = cx + (l.identified ? 84 : 46);
-    body.push(`<text x="${tx}" y="${cy + 17}" font-size="17" fill="${INK.text}">${esc(fitWords(l.label, 8, chars(cx + cw - tx, 17)))}</text>`);
-    body.push(`<text x="${tx}" y="${cy + 38}" font-size="16" fill="${INK.soft}">${esc(fitWords(l.carrier ? `carried by ${l.carrier}` : "nothing on record carries it", 12, chars(cx + cw - tx, 16)))}</text>`);
-    cy += 52;
+    const ln = twoLines(l.label, chars(cx + cw - tx, 17));
+    ln.forEach((t, i) => body.push(`<text x="${tx}" y="${cy + 17 + i * 21}" font-size="17" fill="${INK.text}">${esc(t)}</text>`));
+    body.push(`<text x="${tx}" y="${cy + 17 + ln.length * 21}" font-size="16" fill="${INK.soft}">${esc(fitWords(l.carrier ? `carried by ${l.carrier}` : "nothing on record carries it", 12, chars(cx + cw - tx, 16)))}</text>`);
+    cy += 28 + ln.length * 21 + 8;
   }
   if (B.legs.length > shown.length) {
     const rest = B.legs.slice(shown.length), c = { G: 0, A: 0, R: 0, grey: 0 }; for (const l of rest) c[l.rag]++;
@@ -140,7 +143,11 @@ export function taskPicture(B, { drawn = "" } = {}) {
   for (const b of B.dependents.slice(0, 6)) { boxSvg(body, { x: rx, y: ry, w: 370, h: 66, ...b }); rightBoxes.push(ry + 33); ry += 78; }
   if (!B.dependents.length) { body.push(`<text x="${rx}" y="${ry + 22}" font-size="17" fill="${INK.soft}">nothing waits on it</text>`); ry += 40; }
   if (B.dependents.length > 6) { body.push(`<text x="${rx}" y="${ry + 18}" font-size="16" fill="${INK.soft}">+${B.dependents.length - 6} more: ${esc(B.dependents.slice(6).map((b) => b.id).join(", "))}</text>`); ry += 30; }
-  body.push(`<text x="${rx}" y="${ry + 26}" font-size="18" font-weight="bold" fill="${INK.text}">${B.behind} task${B.behind === 1 ? "" : "s"} behind it in all</text>`); ry += 44;
+  body.push(`<text x="${rx}" y="${ry + 26}" font-size="18" font-weight="bold" fill="${INK.text}">${B.behind} task${B.behind === 1 ? "" : "s"} behind it in all</text>`); ry += 56;
+  // lessons, in the right column: the misfits its stake and its neighbours' stakes register, the relational three always
+  body.push(`<text x="${rx}" y="${ry + 20}" font-size="20" font-weight="bold" fill="${INK.text}">LESSONS TO GUARD</text>`); ry += 30;
+  for (const l of B.lessons.slice(0, 6)) { body.push(`<text x="${rx}" y="${ry + 20}" font-size="16" fill="${INK.text}">${esc(fitWords(`${l.id}${l.from.includes("always") ? " (always)" : ` (${l.from.join(", ")})`}`, 1e9, chars(380, 16)))}</text>`); ry += 26; }
+  if (B.lessons.length > 6) { body.push(`<text x="${rx}" y="${ry + 20}" font-size="16" fill="${INK.soft}">+${B.lessons.length - 6} more (--brief)</text>`); ry += 26; }
   // requires lines
   for (const y of leftBoxes) o.push(`<path d="M400,${y} C420,${y} 420,${taskMidY} ${cx},${taskMidY}" fill="none" stroke="${INK.soft}" stroke-width="2.5"/>`);
   for (const y of rightBoxes) o.push(`<path d="M${cx + cw},${taskMidY} C${cx + cw + 15},${taskMidY} ${rx - 15},${y} ${rx},${y}" fill="none" stroke="${INK.soft}" stroke-width="2.5"/>`);
@@ -149,28 +156,28 @@ export function taskPicture(B, { drawn = "" } = {}) {
   let y = Math.max(ly, cy, ry) + 24;
   o.push(`<rect x="12" y="${y}" width="${W - 24}" height="2" fill="${INK.faint}"/>`); y += 34;
   o.push(`<text x="20" y="${y}" font-size="20" font-weight="bold" fill="${INK.text}">ALREADY ON RECORD THAT BEARS ON ${esc(B.task)}  (strongest first; ${B.onRecord.length} in all)</text>`); y += 12;
-  const recs = B.onRecord.slice(0, 8);
+  const recs = B.onRecord.slice(0, 6);
   if (!recs.length) { o.push(`<text x="20" y="${y + 26}" font-size="17" fill="${INK.soft}">nothing tied yet: ask for --task ${esc(B.task)} after the plan's records land</text>`); y += 40; }
   else { y += 8; o.push(`<text x="20" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">what it says</text><text x="760" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">kind</text><text x="980" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">where</text>`); y += 26; }
   recs.forEach((r, i) => {
-    if (i % 2 === 0) o.push(`<rect x="14" y="${y + 2}" width="${W - 28}" height="28" fill="${INK.panel}"/>`);
-    o.push(`<text x="20" y="${y + 22}" font-size="17" fill="${INK.text}">${esc(fitWords(r.label, 9, chars(720, 17)))}</text>`);
+    const ln = twoLines(r.label, chars(720, 17)), rh = 8 + ln.length * 21;
+    if (i % 2 === 0) o.push(`<rect x="14" y="${y + 2}" width="${W - 28}" height="${rh}" fill="${INK.panel}"/>`);
+    ln.forEach((t, k) => o.push(`<text x="20" y="${y + 20 + k * 21}" font-size="17" fill="${INK.text}">${esc(t)}</text>`));
+    if (r.more) o.push(`<text x="980" y="${y + 41}" font-size="16" fill="${INK.purple}">${esc(fitWords(r.more, 1e9, chars(500, 16)))}</text>`);
     o.push(`<text x="760" y="${y + 22}" font-size="16" fill="${INK.text}">${esc(fitWords(`${r.kind}${r.kind === "theorem" ? (r.checked ? ", checked" : ", tree lacks it") : r.rules ? `, ${r.rules}` : ""}`, 8, chars(210, 16)))}</text>`);
-    o.push(`<text x="980" y="${y + 22}" font-size="16" fill="${INK.soft}">${esc(fitWords(r.where, 1, chars(500, 16)))}</text>`);
-    y += 30;
+    o.push(`<text x="980" y="${y + 20}" font-size="16" fill="${INK.soft}">${esc(fitWords(r.where, 1, chars(500, 16)))}</text>`);
+    y += Math.max(rh, r.more ? 50 : 0) + 2;
   });
-  if (B.onRecord.length > 8) { o.push(`<text x="20" y="${y + 22}" font-size="16" fill="${INK.soft}">+${B.onRecord.length - 8} more, with the commands to request each: --task ${esc(B.task)} --brief</text>`); y += 30; }
+  if (B.onRecord.length > 6) { o.push(`<text x="20" y="${y + 22}" font-size="16" fill="${INK.soft}">+${B.onRecord.length - 6} more, with the commands to request each: --task ${esc(B.task)} --brief</text>`); y += 30; }
   // against and lessons, side by side
   y += 20;
-  o.push(`<text x="20" y="${y + 20}" font-size="20" font-weight="bold" fill="${INK.text}">AGAINST</text><text x="780" y="${y + 20}" font-size="20" font-weight="bold" fill="${INK.text}">LESSONS (misfits to guard against)</text>`);
-  let ay = y + 30, sy = y + 30;
-  const ag = B.against.slice(0, 3);
+  o.push(`<text x="20" y="${y + 20}" font-size="20" font-weight="bold" fill="${INK.text}">AGAINST</text>`);
+  let ay = y + 30;
+  const ag = B.against.slice(0, 2);
   if (!ag.length) { o.push(`<text x="20" y="${ay + 22}" font-size="17" fill="${INK.soft}">nothing on record</text>`); ay += 30; }
-  for (const a of ag) { o.push(`<text x="20" y="${ay + 22}" font-size="16" fill="${INK.text}">${esc(fitWords(a, 14, chars(740, 16)))}</text>`); ay += 28; }
-  if (B.against.length > 3) { o.push(`<text x="20" y="${ay + 22}" font-size="16" fill="${INK.soft}">+${B.against.length - 3} more (--task ${esc(B.task)} --brief)</text>`); ay += 28; }
-  for (const l of B.lessons.slice(0, 4)) { o.push(`<text x="780" y="${sy + 22}" font-size="16" fill="${INK.text}">${esc(`${l.id}${l.from.includes("always") ? " (always)" : ` (${l.from.join(", ")})`}`)}</text>`); sy += 28; }
-  if (B.lessons.length > 4) { o.push(`<text x="780" y="${sy + 22}" font-size="16" fill="${INK.soft}">+${B.lessons.length - 4} more (--task ${esc(B.task)} --brief)</text>`); sy += 28; }
-  y = Math.max(ay, sy) + 24;
+  for (const a of ag) { const ln = twoLines(a, chars(W - 50, 16)); ln.forEach((t, k) => o.push(`<text x="${20 + (k ? 18 : 0)}" y="${ay + 22 + k * 21}" font-size="16" fill="${INK.text}">${esc(t)}</text>`)); ay += 8 + ln.length * 21; }
+  if (B.against.length > 2) { o.push(`<text x="20" y="${ay + 22}" font-size="16" fill="${INK.soft}">+${B.against.length - 2} more (--task ${esc(B.task)} --brief)</text>`); ay += 28; }
+  y = ay + 24;
   const kh = keySvg(o, 12, y, W - 24, drawn); y += kh + 12;
   const H = Math.ceil(y);
   const out = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`,

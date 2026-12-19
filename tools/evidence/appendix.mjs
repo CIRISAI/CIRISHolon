@@ -14,6 +14,7 @@
 //   stake: a frozen stake the result cites (a preregistration)
 //   uses:  labels of results this one uses, beside those the view finds itself
 //   test:  for an open result, the run or task that decides it (words)
+//   source: a record the result is read from that is neither a run nor a stake (a note, a ruling, a table); listed in C
 // Nothing after a heading "## Appendix" is read as a result. Nothing here opens a sealed stake past its head.
 import fs from "node:fs";
 import path from "node:path";
@@ -52,7 +53,7 @@ export function parsePaper(text) {
   let cur = null;
   body.forEach((l, i) => {
     const h = HEAD.exec(l);
-    if (h) { cur = { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], test: null }; results.push(cur); }
+    if (h) { cur = { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], test: null }; results.push(cur); }
     const mm = MARK.exec(l);
     if (!mm) return;
     if (!cur) { notes.push(`line ${i + 1}: marker {#${mm[1]}:${mm[2]}} before any numbered result`); return; }
@@ -60,7 +61,7 @@ export function parsePaper(text) {
     if (mm[2] !== cur.number) notes.push(`line ${i + 1}: marker {#${mm[1]}:${mm[2]}} under ${cur.kind} ${cur.number}`);
     cur.label = `${mm[1]}:${mm[2]}`;
     for (const part of mm[3].split(";")) {
-      const k = /^\s*(lean|run|stake|uses|test)\s*:\s*([\s\S]*)$/.exec(part);
+      const k = /^\s*(lean|run|stake|uses|test|source)\s*:\s*([\s\S]*)$/.exec(part);
       if (!k) { if (part.trim()) notes.push(`line ${i + 1}: field not read: ${part.trim()}`); continue; }
       const v = k[2].trim();
       if (k[1] === "test") cur.test = v;
@@ -162,10 +163,13 @@ export function reproductionOf(text) {
 function witnessNames(text) { return uniq(text.split("\n").filter((l) => /^witness:/.test(l)).flatMap((l) => [...l.matchAll(/`([A-Za-z_][\w.'!?]*\.[\w'!?]+)`/g)].map((m) => m[1].replace(/^CIRISHolon\./, "")))); }
 
 function stakeEntry(tree, rel) {
-  const text = read(path.join(tree, rel));
-  if (text == null) return { stake: rel, missing: true };
-  const head = text.split("\n").slice(0, 15);
+  // the head first, from the file's first bytes; the rest is read only when the head says it is not sealed
+  const abs = path.join(tree, rel);
+  if (!fs.existsSync(abs)) return { stake: rel, missing: true };
+  const fd = fs.openSync(abs, "r"), buf = Buffer.alloc(8192), got = fs.readSync(fd, buf, 0, buf.length, 0); fs.closeSync(fd);
+  const head = buf.subarray(0, got).toString("utf8").split("\n").slice(0, 15);
   const blind = isBlindHead(head.join(" "));
+  const text = blind ? null : read(abs);
   const title = (head.find((l) => /^#\s/.test(l)) || rel).replace(/^#\s*/, "").replace(/`/g, "").trim();
   const fr = freezeOf(tree, rel, head);
   const readers = blind ? [] : readersOf(tree, path.join(tree, rel));
@@ -216,6 +220,9 @@ export function buildAppendix({ tree, paper, cfg = {}, ix = null }) {
     }
     for (const s of r.stake) addStake(s);
   }
+  // a stake whose results a run row found is read, whatever the results file is called
+  for (const c of C) if (c.stake && c.results && stakes.has(c.stake)) { const e = stakes.get(c.stake); if (!e.blind && !e.read) { e.read = true; e.readers = [c.results]; } }
+  const S = P.results.flatMap((r) => r.source.map((f) => { const t = read(path.join(tree, f)); if (t == null) notes.push(`${r.kind} ${r.number}: no file ${f}`); return { result: r, file: f, digest: t == null ? null : sha(t).slice(0, 12) }; }));
   // dependencies
   const byDecl = new Map(); // Module.last -> label of the result that names it
   for (const r of P.results) for (const d of r.decls) if (d._d) byDecl.set(`${d.module}.${d.name.split(".").pop()}`, r);
@@ -243,7 +250,7 @@ export function buildAppendix({ tree, paper, cfg = {}, ix = null }) {
     return { result: r, uses: [...uses].map(([ref, how]) => ({ ref, how: [...how] })) };
   });
   const cited = [...stakes.values()].sort((a, b) => a.stake.localeCompare(b.stake));
-  return { paper: path.relative(tree, paper) || paper, tree, commit, dirty, rules: APPENDIX_RULES, results: P.results, F, C, P: cited, D, notes, audit: { file: A.file, present: A.present, pinned: A.pinned.size, swept: A.swept } };
+  return { paper: path.relative(tree, paper) || paper, tree, commit, dirty, rules: APPENDIX_RULES, results: P.results, F, C, S, P: cited, D, notes, audit: { file: A.file, present: A.present, pinned: A.pinned.size, swept: A.swept } };
 }
 
 const fNum = (X) => { const m = new Map(); X.F.forEach((f, i) => m.set(f.result.ref, `F.${i + 1}`)); return m; };
@@ -272,6 +279,10 @@ export function renderAppendix(X, { command = null } = {}) {
     if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | | no such file | |`); continue; }
     const ins = c.instrument ? `${c.instrument.file ? `\`${c.instrument.file}\`` : cell(c.instrument.words.slice(0, 80))}${c.instrument.digest ? ` (\`${c.instrument.digest}\`)` : ""}` : "not recorded in the results' head";
     L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "not found"} | ${ins} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} | ${c.reproduce ? `\`${cell(c.reproduce.split("\n")[0]).replace(/`/g, "")}\`${c.reproduce.includes("\n") ? " (and following lines)" : ""}` : "not given in the results"} |`);
+  }
+  if ((X.S || []).length) {
+    L.push("", "Records the results are read from that are neither a run nor a stake, with their SHA-256 at the snapshot:", "", "| result | record (sha-256) |", "|---|---|");
+    for (const s of X.S) L.push(`| ${cell(s.result.ref)}${s.result.name ? ` (${cell(s.result.name)})` : ""} | \`${s.file}\`${s.digest ? ` (\`${s.digest}\`)` : " (no such file)"} |`);
   }
   L.push("");
   // P

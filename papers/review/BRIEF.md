@@ -1,6 +1,6 @@
 # Review brief: the clean paper
 
-For an outside reviewer (agy, or any reader). Read `papers/drafts/CLEAN_PAPER.md` first, as a referee would: the body,
+For an outside reviewer (agy, or any reader). Read `papers/ONE_WALK.md` first, as a referee would: the body,
 then the appendices. Six sections: define, derive, identify, prove, predict, explain. Every numbered result carries a
 mark: ✓ proved and machine-checked in Lean (Appendix F names the declaration; the repository at the commit named there
 builds it), ◇ computed (Appendix C names the run and its replay), △ proved on paper and not yet formal, ⚑ ruled, ○ open
@@ -20,5 +20,5 @@ What we want back, in this order, each point with the result number and one line
 
 Write the review to `papers/review/REVIEW_<reviewer>_<date>.md` on a branch, or send it however you work; we fold
 each point into the paper or answer it in `papers/review/RESPONSE.md`. The tool that colours the evidence:
-`node tools/evidence/graph.mjs --no-write --paper papers/drafts/CLEAN_PAPER.md`; regenerate with
+`node tools/evidence/graph.mjs --no-write --paper papers/ONE_WALK.md`; regenerate with
 `tools/evidence/paper_statements.sh`.

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.23 (The frame's cosmology as one point)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 751, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 750, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
-     "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 751, {#pred:5.23}"
+     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "path": "papers/ONE_WALK.md",
+     "at": "line 750, {#pred:5.23}"
     }
    },
    "how": "the paper states it (Prediction 5.23, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
+     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
      "path": "conformance/unify/COSMO_POINT1_RESULTS.md",
      "at": "the results document"
     }

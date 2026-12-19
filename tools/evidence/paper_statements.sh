@@ -15,4 +15,4 @@ if [ -n "$study" ] && [ -f "$study/format/study.py" ]; then
 else
   echo "no CIRISStudy checkout found (set STUDY); records not checked" >&2
 fi
-node tools/evidence/graph.mjs --paper papers/drafts/CLEAN_PAPER.md --no-write --tree .
+node tools/evidence/graph.mjs --paper papers/ONE_WALK.md --no-write --tree .

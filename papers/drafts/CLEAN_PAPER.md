@@ -12,14 +12,16 @@ of one cell a frame, a frame that repeats every 32 cells, three copies of every 
 on one kept reader, sixteen allowed words with squared charge $16/3$, 36 wells, 4 consistent gauge groups of 132, the
 locks $1$, $4$ and $12 + 6\sqrt 3$, the cell and its two portions, the factor 27 and the kept reader's leak. Beside the
 chain, the local state of a cell of up to three walkers is proved: on a three-site ring model the kept reader is needed.
+At the engine's own cadence two walkers that meet hold a joint that no product holds, and their readers record it
+(computed, three runs agreeing).
 One link is read on the kernel. Three values are ruled. Twelve physical readings name these objects as light's speed,
 electric charge, antimatter, one generation, the price's coefficient, the three families, the neutrino masses, the
 nodes, the unified coupling, the forced reader, the lepton doublet and light's band. Five legs of the record are proved
 and identified today, on top speed, one generation and antimatter's step order. SO(10) is checked: the sixteen is the
-known code, the charges leave 2,592 matchings, and the parity is the frame's cosine sign. Every other reading is open,
-each with its test and its owner task. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no
+known code, the charges leave 2,592 matchings, and the parity is the frame's cosine sign. The nodes reading is proved: the 36 are exactly the beat's nodes. Every other
+reading is open, each with its test and its owner task. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no
 input, frozen before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no
-primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Sixteen predictions are open and
+primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Eighteen predictions are open and
 twelve are compared with a measurement. The last section tells, in the record's words, what the universe is and why;
 what each word meant before and what it names here is Appendix W.
 

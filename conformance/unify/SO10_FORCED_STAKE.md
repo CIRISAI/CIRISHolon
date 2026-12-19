@@ -1,6 +1,8 @@
 # A12: how much of one generation's Spin(10) sixteen the walk forces, and how much is chosen or inherited (SO10-FORCED-1)
 
-DRAFT 3. Not frozen. Draft 1 (f04956aa) was attacked by three readers; draft 2 mended their holes (section 18). A
+DRAFT 4. Not frozen. A fifth reader, independent, read draft 3, recomputed its counts and agreed with all of them, and
+said FREEZE, with notes to carry. Draft 4 carries them (section 20) and changes no statement, rule answer, bar, gate or
+plant. What follows down to the next paragraph is draft 3's account. Draft 1 (f04956aa) was attacked by three readers; draft 2 mended their holes (section 18). A
 fourth reader, independent, read draft 2 and said FIX FIRST: the proved core stands, and one hole blocks, that the map
 from the walk's states to the code's four-bit prefixes was never asked. Draft 3 asks it, and is smaller: everything
 the research lead's question does not need is moved to a second stake (section 16). Section 17 lists each of the fourth
@@ -28,7 +30,7 @@ is deferred.
 The house rule is "do not run `lake build`" (`CLAUDE.md`, "Building and running"), so the files are checked with
 `lake env lean`. CI's Lean job and `Audit/AxiomAudit.lean` do not see them until the frozen file is imported by the root.
 
-`python3 -B Audit/prereg_audit.py conformance/unify/SO10_FORCED_STAKE.md`: ADMITTED on draft 3 (section 15).
+`python3 -B Audit/prereg_audit.py conformance/unify/SO10_FORCED_STAKE.md`: ADMITTED on draft 3 and on draft 4 (section 15).
 
 ## WHY THIS WORK, top down
 
@@ -49,11 +51,11 @@ the inherited Spin(10) code gives, so that holon-unify's answer on the matter co
 task: A12
 experiment: words.so10.forced
 campaign: none yet (the research lead's SO(10) question; tie to GANTT A12 to be ruled)
-status: draft 3, mended after a fourth (independent) reader, smaller, not reviewed, not frozen
+status: draft 4, draft 3 (mended after a fourth reader, smaller) with the notes of a fifth reader who said freeze carried; no statement, answer, bar, gate or plant changed; not frozen
 frozen_at: at freeze
 evidence: every answer here is a proof check of work already seen; none is forward evidence
 rule.INPUT.kind: open (decided by the dependency walk of G6, not yet written)
-rule.INPUT.quantity: for each input row of section 2, the class the dependency walk gives it: PROVED from the walk if its named theorem has no hypothesis and its statement's constant closure contains no member of the inherited set I (section 2); otherwise the class written in section 2. The readQ6 row rests on a kept reader read off the code (M-READER-LEFT-OUT, not discharged: owed to B17a's current); the State row is the product State (M-JOINT-NOT-MEASURED, not discharged: owed to campaign 90's joint run)
+rule.INPUT.quantity: for each input row of section 2, the class the dependency walk gives it: PROVED from the walk if its named theorem has no hypothesis and its statement's constant closure contains no member of the inherited set I (section 2); otherwise the class written in section 2. The readQ6 row: readQ6 is the code's charge6 on the record's own labels (readQ6_is_code_charge, proved); that it is what the walk reads rests on FRAME-SIXTEEN-1's read moment, on one kept reader read off the code: M-READER-LEFT-OUT not discharged, the kept reader is assumed, owed to B17a's current; the State row is the product State (M-JOINT-NOT-MEASURED, not discharged: owed to campaign 90's joint run)
 rule.INPUT.answers: NOT-READ | NOT-DECIDED | INPUT-AS-SORTED | INPUT-MORE-PROVED | INPUT-FEWER-PROVED | INPUT-MIXED | INPUT-ADDED-HYPOTHESIS
 rule.INPUT.expected: INPUT-AS-SORTED (section 2's table; seen, written from the files)
 rule.INPUT.chance: missing: the research lead rules no chances on this lane
@@ -105,6 +107,7 @@ rule.GROUP.chance: missing: the research lead rules no chances on this lane
 runs: 3
 varied: run 1 lake env lean on the frozen SO10Forced.lean here, against the draft olean of step 3; run 2 the same with the draft olean rebuilt from source into a fresh scratch folder; run 3 the second instrument, forward and reversed state order, Node v26.3.0 (the only Node major on this machine); CI (G1-CI) is reported separately and gates nothing
 rerun: (from lean/) lake env lean CIRISHolon/SO10Forced.lean; lake env lean on the scratch copy of Audit/AxiomAudit.lean (G2); bash conformance/unify/so10_forced_runs/plants.sh (G3); lake env lean conformance/unify/so10_forced_runs/inputs.lean (G6); (from the repository root) node conformance/unify/so10_forced_runs/sigcheck.mjs; node conformance/unify/so10_forced_runs/second.mjs; python3 -B Audit/prereg_audit.py conformance/unify/SO10_FORCED_STAKE.md
+answer_to_the_lead: Inherited from the known code: the five-bit words, the one rule that allows sixteen of them, and the charges written on them; and, by a proof still owed, that code alone fixes the fifth bit for every one-to-one way of matching the walk's sixteen states to the code's first four bits. What the walk adds, proved: on the record's own matching, the rule's parity is the walk's quasi-energy at the node read against the beat, and the walk's labels keep only 6 of the 1,920 symmetries of SO(10)'s Weyl group, the colour swaps. The matching is chosen, not forced: the charges, if they are the walk's, allow 2,592 matchings of the 16! (about one in eight billion), namely every reshuffling of states that carry the same charge, and that each of these also puts the fifth bit at the walk's quasi-energy, with the record's orientation, comes from how the code's charge formula sits on the labels, and is the walk's only through the parity fact of sentence 2 and a reader that is assumed. What would pick one matching is something that tells states of equal charge apart, such as the corner bits taken as the walk's own momenta and the beat sector, and using them is the identification still to be paid for, by B17a's current and campaign 90's joint run; the run of this stake will check the owed proofs and a separate program, and will settle none of that.
 cost: the draft elaborates in about 146 s when the machine is unloaded; the owed file with its sorry in seconds; the owed walks (af_two_sums, code plants, plant2_count) are 4 walks of 65,536 by decide!, each of the order of the draft's own; the prefix, parity-class and map counts go by structure (section 9), not by enumeration; no run is staked past one hour, and a route that needs one returns to the research lead
 ```
 
@@ -172,6 +175,9 @@ word. The fifth bit is the walk's quasi-energy (or its complement) exactly for t
 fifth bit is the code's, and what the walk adds to it is K1, that the parity the code needs is its quasi-energy at the
 node. Whether the walk puts the map in that class, and which map in it, is rule MAP: the walk's read charges, if they
 are the walk's, force the class with its orientation (`per_state_match_in_class`, proved), and select 2,592 maps in it.
+(Draft 4: that forcing is a property of the code's charge formula on the labels, the walk's only through K1 and the
+undischarged read, and the orientation is relative to the record's identity labelling; the 2,592 are the relabellings
+of states of equal charge. Section 19 and rule MAP in section 5 say both exactly.)
 
 Outside the edges:
 
@@ -309,6 +315,24 @@ for MAP. No rule has a default: each answer below names the proved or refuted st
     them with `orbit_iff_per_state`. For C96 the per-state cell reads `map96_per_state_axis_orders`, the orbit cell
     `orbit_six_of_96`. `per_state_match_in_class` is reported with every CALL cell: every per-state match is in the
     parity class with the forced orientation.
+  - MAP-INCONSISTENT cannot fire in any cell: the identity map is in all four classes (it is one of the 96, it is
+    affine, it is in the parity class, it is one to one) and reproduces `readQ6` on every state and so on every orbit
+    (`readQ6_is_code_charge`; `map96_per_state_axis_orders`, the identity being an axis order).
+
+  What the 2,592 is, so that a reader can weigh it (draft 4; seen, by the level argument and scratch orb.py at draft 3;
+  the counts owed in Lean). It is 2,592 of 16! = 20,922,789,888,000 maps, about 1.2e-10 of all maps, and 2,592 of the
+  parity class's 3,251,404,800, about 8e-7. It is the full stabiliser of the charge FUNCTION: `readQ6` takes seven
+  values (-6, -4, -2, 0, 2, 4, 6) on level sets of sizes 1, 3, 3, 2, 3, 3, 1, and a map reproduces it on every state
+  exactly when it permutes each level set within itself, so the 2,592 are the product of the symmetric groups on the
+  seven level sets, 1·6·6·2·6·6·1 = 2,592. Level 0 merges two kinds of state: (beat 0, three pis) and (beat 1, no pi).
+  So the 2,592 are all the freedom the charges cannot see. They contain the six colour relabellings (6 of 2,592), and
+  also maps that no structure of the walk on record rules out: the exchange at level 0 of the state with beat 0 and
+  three pis for the state with beat 1 and none (a swap across colour and beat), and colour relabellings chosen
+  differently at different levels. So MAP-UNDERDETERMINED (2,592) means: the charges fix the map up to relabelling
+  states of equal charge. What would cut 2,592 down to 6 is something that tells states of equal charge apart. The
+  record offers two candidates: the corner bits taken as the walk's own momenta (which would tie the level-by-level
+  relabellings to one axis order), and the beat sector (which would tell the two states of level 0 apart). Using them
+  is the identification itself (`wordOf`), owed to B17a's current and campaign 90's joint run; MAP does not use them.
 
   What MAP does NOT decide, written into the rule: (a) any class beyond the four; in particular, whether some structure
   the walk supplies (other than the affine or identification structure, which the walk does not supply) cuts 2,592 to 6;
@@ -622,6 +646,7 @@ Typecheck (from `lean/`, `PATH` with `/Users/macmini/.elan/bin`, Mathlib prebuil
   23 warnings that a declaration uses `sorry` (the deferred statements), 13 s.
 
 `python3 -B Audit/prereg_audit.py conformance/unify/SO10_FORCED_STAKE.md`, run 2026-12-19 on draft 3: ADMITTED.
+On draft 4, the same day: ADMITTED. No Lean was run at draft 4: no Lean file changed.
 
 ## 16. Deferred to a second stake
 
@@ -697,7 +722,15 @@ say so.
 ## 19. The answer to the research lead
 
 The research lead asked how much of one generation's Spin(10) sixteen the walk forces, and how much is inherited from
-the known code or chosen. In plain words, as this stake stands before its run:
+the known code or chosen. In plain words, as this stake stands before its run, in four sentences (the same four as the
+block's `answer_to_the_lead:` line):
+
+1. Inherited from the known code: the five-bit words, the one rule that allows sixteen of them, and the charges written on them; and, by a proof still owed, that code alone fixes the fifth bit for every one-to-one way of matching the walk's sixteen states to the code's first four bits.
+2. What the walk adds, proved: on the record's own matching, the rule's parity is the walk's quasi-energy at the node read against the beat, and the walk's labels keep only 6 of the 1,920 symmetries of SO(10)'s Weyl group, the colour swaps.
+3. The matching is chosen, not forced: the charges, if they are the walk's, allow 2,592 matchings of the 16! (about one in eight billion), namely every reshuffling of states that carry the same charge, and that each of these also puts the fifth bit at the walk's quasi-energy, with the record's orientation, comes from how the code's charge formula sits on the labels, and is the walk's only through the parity fact of sentence 2 and a reader that is assumed.
+4. What would pick one matching is something that tells states of equal charge apart, such as the corner bits taken as the walk's own momenta and the beat sector, and using them is the identification still to be paid for, by B17a's current and campaign 90's joint run; the run of this stake will check the owed proofs and a separate program, and will settle none of that.
+
+The same answer, with its theorems:
 
 **Inherited from the lineage.** The five-bit code and its one parity rule, and the charges written on it: `Allowed`,
 `charge6`, `isospin4`, `hyper12` (Baez and Huerta's code; Wilczek and Zee's spinor; Georgi's and Fritzsch and
@@ -709,15 +742,33 @@ anomaly-free chiral readings are the two parity completions and one reading give
 `prefix_generation_one`, owed, a reindexing of the code's own theorem). That the Standard Model and Pati-Salam algebras
 sit in the corner parity's commutant is the code's 3+2 bit split read back.
 
-**What the walk adds, proved.** The parity the code needs is the walk's quasi-energy at the node, at the corner momenta
-(`input_parity_is_quasi_energy`, `parityL_is_quasi_energy`). If the walk's read charges are the code's charges, any map
-that reproduces them on every state puts the fifth bit at the walk's quasi-energy with the sixteen's orientation, not the
-conjugate's (`per_state_match_in_class`). The walk's labels keep 6 of the 1,920 elements of SO(10)'s Weyl group, the
+**What the walk adds, proved.** On the record's own labelling (`wordOf`, the identity map), the parity the code needs
+is the walk's quasi-energy at the node read against the beat, at the corner momenta: the code's parity completion is
+`forcedBit` on every prefix (`parityBit_eq_forcedBit`), and the corner parity inside `forcedBit` is the quasi-energy
+(K1: `input_parity_is_quasi_energy`, `parityL_is_quasi_energy`). The walk's labels keep 6 of the 1,920 elements of SO(10)'s Weyl group, the
 colour permutations (`walk_compatible_six`, `ty_preserving_six`). No lone word is anomaly-free and chiral; only the set
 is (`lone_word_not_afc`, `whole_sum_96`).
 
+**What follows from the charge formula, and is the walk's only through K1 and the undischarged read.** Any map, one to
+one or not, that reproduces `readQ6` on every state puts the fifth bit at `forcedBit`, not at its complement
+(`per_state_match_in_class`, proved). The theorem takes `matchesPerState e`, a statement about `charge6`, `readQ6` and the
+labels; its proof is `charge_level_parity`, a fact about the code (a level of `charge6` fixes the parity completion of
+its prefixes), with `readQ6` the code's `charge6` on the record's labels (`readQ6_is_code_charge`). So "the read charges
+put any matching map in the parity class" is a property of the charge formula on the labels. It becomes the walk's only
+through K1 (`parityBit_eq_forcedBit` with the corner parity being the quasi-energy) and through the undischarged read:
+that `readQ6` is the walk's charge, under a kept reader that is assumed (M-READER-LEFT-OUT, owed to B17a's current).
+"The forced orientation" means `forcedBit` and not its complement, and is relative to the record's identity labelling:
+it is the orientation `wordOf` gives, the sixteen's and not the conjugate's, on that labelling.
+
 **Identifications still to be paid for.** The map: colour as the corner bits and the first weak bit as the beat
-(`wordOf`). The walk's read charges select it only up to 2,592 maps of the 16! (owed; seen), all in the parity class; they
+(`wordOf`). The read charges select it only up to 2,592 maps of the 16! (owed; seen), all in the parity class: about
+1.2e-10 of all maps and about 8e-7 of the parity class. The 2,592 are the full stabiliser of the charge function, the
+product of the symmetric groups on its seven level sets (sizes 1, 3, 3, 2, 3, 3, 1; 1·6·6·2·6·6·1), level 0 merging
+(beat 0, three pis) with (beat 1, no pi): all the freedom the charges cannot see. They contain the six colour
+relabellings (6 of 2,592) and also swaps across colour and beat that no structure of the walk on record rules out. So
+the charges fix the map up to relabelling states of equal charge; what would cut 2,592 to 6 is something that tells
+states of equal charge apart, and what the record offers for that, the corner bits as the walk's own momenta and the
+beat sector, is the identification itself, owed to B17a's current and campaign 90's joint run (rule MAP, section 5). They
 pick the record's map up to the six colour relabellings only inside the 96 identifications (proved) or the affine maps
 (an instrument figure), structures the walk does not supply. The read charge itself is the code's charge on the record's
 labels (`readQ6_is_code_charge`), measured on one kept reader that no statement contains: paid by B17a's current. The
@@ -730,3 +781,20 @@ orbit selects no more than the lone state; two sums suffice; the plants land), w
 what they must, and whether a separately written instrument agrees on the affine maps. It will not settle whether the
 read charge is the walk's, whether nodes and sectors are one walk's states, or whether the step carries a group; and none
 of its answers is forward evidence, because every one was seen before the freeze.
+
+## 20. What the fifth reader's notes changed (draft 3 to draft 4)
+
+A fifth reader, independent, read draft 3, recomputed its counts (the parity class 2·(8!)^2 = 3,251,404,800 of 16!, 2
+in 12,870; 2,592 maps matching the read charges per state and the same 2,592 per closed orbit; 6 of 322,560 affine maps)
+and agreed with all of them, and said FREEZE with notes to carry. Draft 4 carries them. No statement, rule answer, bar,
+gate or plant changed; no Lean file changed, and no Lean was run.
+
+| note | the reader's finding | done at draft 4 |
+|---|---|---|
+| 1 | section 19's "what the walk adds, proved" overclaimed in one sentence: `per_state_match_in_class` is proved by `charge_level_parity`, a fact about the code's charge formula on the labels; the only walk content is K1; "the forced orientation" is relative to the record's identity labelling | the sentence moved out of "what the walk adds" into its own paragraph, "What follows from the charge formula, and is the walk's only through K1 and the undischarged read", saying exactly that, with the orientation said to be relative to the identity labelling; "what the walk adds" now states K1 on the record's labelling; section 2's sentence carries a pointer to it |
+| 2 | the 2,592 not weighable as written | in rule MAP (section 5) and section 19: 2,592 of 16! (about 1.2e-10) and about 8e-7 of the parity class; the full stabiliser of the charge function, the product of the symmetric groups on the seven level sets (1, 3, 3, 2, 3, 3, 1; 2,592), level 0 merging (beat 0, three pis) with (beat 1, no pi); it holds the six colour relabellings and swaps across colour and beat that nothing on record rules out; "underdetermined" said to mean "up to relabelling states of equal charge"; what would cut it to 6 named (the corner bits as the walk's momenta, the beat sector), and using them named as the identification itself, owed to B17a and the joint run |
+| 3 | rule MAP did not say that MAP-INCONSISTENT cannot fire | said in rule MAP: the identity is in all four classes and matches |
+| 4 | INPUT's quantity said only "readQ6 row" | INPUT's quantity line names the reader condition in the words of MAP's |
+| 5 | (cut off in transit; its subject was whether the smaller stake is the right size) | no statement moved; what this draft's writer found is reported to the lead, not written here |
+| closing | the answer to the lead must be exactly true after 1 and 2 | section 19 opens with a four-sentence plain answer, the same four as the block's new `answer_to_the_lead:` line (the audit admits the key) |
+

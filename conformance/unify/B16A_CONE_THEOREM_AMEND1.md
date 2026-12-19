@@ -189,3 +189,24 @@ The theorem `cone_within`, its statement and its proof; every statement, proof t
 answer of every rule (MAIN PROVED-AS-STATED, ZERO ZERO-RECOVERED, JOINT JOINT-AS-STATED (11 of 11), NEED ALL-NEEDED
 (5 of 5), TIGHT TIGHT-BUT-REFL, each 1 of 3, runs 1 and 3 owed); every gate (G0 to G7, G4b) and its plant; every bar
 and every underived bar of section 7. The frozen stake's text is unchanged.
+
+## Audit form (added to bring this file to `Audit/prereg_audit.py`; no content changed)
+
+The lines below restate, in the form the repository's audit reads, what the text above and the stake already say.
+
+witness: `CIRISHolon.ConeQuant.cone_within` (the theorem sections 1 and 2 read; unchanged)
+witness: `CIRISHolon.ConeQuant.own_pair_cross_zero` (section 3, docstring item (c))
+witness: `CIRISHolon.ConeQuant.cross_pair_shift` (J9; section 3, docstring item (d))
+witness: `CIRISHolon.ConeQuant.doubled_g_false` (G7's plant on J7; section 1's table)
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-BARE-CHARGE, M-LONE-READ-FOR-A-JOINT, M-JOINT-NOT-MEASURED, M-READER-LEFT-OUT.
+- M-PLANT-OBS: the only plant on any J is `doubled_g_false` (G7), checked in the instrument that ran (section 1's table).
+- M-PLANT-SECTOR: see the plants line below.
+- M-BARE-CHARGE: not contacted; the keyword matches only the word "discharged" (section 4), and no charged pair is read.
+- M-LONE-READ-FOR-A-JOINT, M-JOINT-NOT-MEASURED, M-READER-LEFT-OUT: the three rows of the stake's section 12 that sections
+  1 to 4 of this amendment read (section 1: the lone read; section 2: "fewer suffice"; section 4: the reader).
+
+plants: G7's `doubled_g_false`, the only plant on any J, is nonzero in the sector it acts on: J7 at `x₁/t₁ = 1`,
+`x₂/t₂ = 1/9`, `ZB/ZE = 5/9`, where both residuals are `4/5` in size, `g = 4/5` and `2g = 8/5` (the stake's G7 and
+section 1's J11 row); it changes one term, `g` doubled. G7 fails if `doubled_g_false` is not checked (the stake's G7).
+No plant is added, moved or changed by this amendment.

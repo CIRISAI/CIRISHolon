@@ -1146,3 +1146,78 @@ test("brief: a run task that needed nothing first does not say it can start now"
   const L = renderBrief({ task: "D1", title: "First.", standing: "proved, 4 of 4 staked statements (frozen stake D1_STAKE.md at abcdef12, gates 2 of 2 green; fwd)", critical: true, layer: 1, target: "M1", standsOn: { direct: [], further: [] }, against: [], behind: [], dependents: [], drawnFrom: { lean: "x", plan: "y" }, legs: [], lessons: [], onRecord: [], request: [] }, {}).join("\n");
   assert.doesNotMatch(L, /can start now/);
 });
+
+// ------------------------------------------------------------------ MET, JSON gate lines, the close-out
+import { metOf, renderMet, checkLean } from "./met.mjs";
+import { readCloseout, closeoutLine } from "./closeout.mjs";
+import { jsonGateRows } from "./runs.mjs";
+
+function metTree(dir, { sorry = false, ind = true } = {}) {
+  runTree(dir, { withInd: false });
+  const rf = path.join(dir, "conformance/u/D1_RESULTS.md");
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8") + (ind ? "\n## Finding after the independent read: none\n" : ""));
+  w(path.join(dir, "lean/CIRISHolon.lean"), "import CIRISHolon.Cell\n");
+  w(path.join(dir, "lean/CIRISHolon/Cell.lean"), `/-! a cell; the word sorry in a comment is not code -/\ntheorem cell_count : 2 = 2 := ${sorry ? "sorry" : "rfl"}\ntheorem other : 1 = 1 := rfl\n`);
+  w(path.join(dir, "GANTT.md"), ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Interacting | 2 | D1–D2 | [IV](papers/IV.md): derive. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|", "| D1 | — | Fix the cell, and its count, in Lean. |", "| D2 | D1 | Second. |", ""].join("\n"));
+  return dir;
+}
+const MET = { tasks: { D1: [
+  { clause: "Fix the cell", by: ["lean/CIRISHolon/Cell.lean#cell_count", "rule:MAIN", "gate:G1"] },
+  { clause: "and its count", by: ["lean/CIRISHolon/Cell.lean#other", "rule:DEPTH"] },
+  { clause: "in Lean", by: ["root:lean/CIRISHolon/Cell.lean"] },
+] } };
+
+test("MET: RUN, the independent read, and every clause of the plan row tied and checked by code; else the clause prints OWED in its words", () => {
+  const gt = metTree(path.join(root, "met1"));
+  const row = "Fix the cell, and its count, in Lean, and no more.";
+  const R = readRuns([{ label: "t", dir: gt }], { met: MET, rowOf: (id) => (id === "D1" ? row : null) });
+  assert.equal(R.isMet("D1"), true);
+  assert.match(R.words("D1"), /^met, run \(/);
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null, runs: R });
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null, runs: R });
+  const M = buildMilestones({ G, v });
+  assert.deepEqual([M[0].met, M[0].startable], [["D1"], ["D2"]]);
+  assert.match(renderTaskRuns("D1", R).join("\n"), /MET: 3 of 3 clauses of the plan row covered/);
+  // a tie that fails (sorry in the code), a clause not in the row, a rule with no answer: OWED, the task stays RUN
+  const bad = { tasks: { D1: [...MET.tasks.D1, { clause: "with every word", by: ["rule:MAIN"] }, { clause: "and no more", by: [] , note: "the stake gives none" }] } };
+  const R2 = readRuns([{ label: "t", dir: gt }], { met: bad, rowOf: () => row });
+  const x = R2.met("D1");
+  assert.equal(x.met, false);
+  assert.deepEqual(x.owed.map((c) => c.clause), ["with every word", "and no more"]);
+  const t = renderMet(x).join("\n");
+  assert.match(t, /OWED: "with every word" \(these words are not in the plan row\)/);
+  assert.match(t, /OWED: "and no more" \[the stake gives none\]/);
+  assert.match(R2.words("D1"), /MET not: 2 clauses owed, owed "with every word", "and no more"/);
+  const gs = metTree(path.join(root, "met2"), { sorry: true });
+  assert.equal(checkLean([{ label: "t", dir: gs }], "lean/CIRISHolon/Cell.lean", "cell_count").ok, false);
+  assert.equal(checkLean([{ label: "t", dir: gs }], "lean/CIRISHolon/Cell.lean", "other").ok, true);
+  assert.equal(readRuns([{ label: "t", dir: gs }], { met: MET, rowOf: () => row }).isMet("D1"), false);
+  // no independent read in the results: not met, and it says so
+  const gi = metTree(path.join(root, "met3"), { ind: false });
+  const xi = readRuns([{ label: "t", dir: gi }], { met: MET, rowOf: () => row }).met("D1");
+  assert.equal(xi.met, false);
+  assert.match(xi.why, /no independent read/);
+  void metOf;
+});
+
+test("gates: JSON gate lines in a log the results name follow the table, so a later run of a gate stands", () => {
+  assert.deepEqual(jsonGateRows('{"gate":"G-X","green":true}\n{"gate":"G-X","L":12}\nnot json\n{"gate":"G-Y","green":false,"note":"gates nothing"}\n').map((r) => [r.id, r.status, r.gating]), [["G-X", "green", true], ["G-Y", "not green", false]]);
+  const gt = runTree(path.join(root, "jsongates"), { secondGate: "no" });
+  w(path.join(gt, "conformance/u/d1_runs/logs/amend_gates.log"), '{"gate":"G1","green":true,"plant":{"convicted":true}}\n{"gate":"G-NEW","green":true}\n');
+  const rf = path.join(gt, "conformance/u/D1_RESULTS.md");
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8") + "\nAmendment gates: `amend_gates.log`.\n");
+  const [r] = runsInTree(gt, "x");
+  assert.deepEqual([r.gates.green, r.gates.gating, r.run], [3, 3, true]);
+  assert.match(r.gates.source, /JSON gate lines in 1 log it names \(amend_gates\.log\)/);
+});
+
+test("close-out: a milestone's replay printed from its folder; a CI log line says reproduced on Linux, else the page's own words", () => {
+  const t = path.join(root, "closeout");
+  w(path.join(t, "conformance/m1/M1_STANDING.md"), "# M1\n\nComputations: 42 manifest lines, 38 run twice, 2 modules. All 38 reruns equal their first pass.\n\n**III-rate NOT REPRODUCED on arm64 macOS** (1184 of 1296).\n");
+  const c = { milestone: "M1", dir: "conformance/m1", page: "M1_STANDING.md" };
+  assert.equal(closeoutLine(readCloseout([{ label: "main", dir: t }], c)), "close-out replay (conformance/m1/M1_STANDING.md, main; not a stake): 42 manifest lines, 38 rerun equal; III-rate not reproduced on arm64 macOS; no CI result recorded under conformance/m1/");
+  w(path.join(t, "conformance/m1/iii_rate/ci.log"), "modes passing 1296 of 1296\nIII-rate (default): REPRODUCED (byte-equal to the record)\n");
+  assert.match(closeoutLine(readCloseout([{ label: "main", dir: t }], c)), /38 rerun equal; III-rate \(default\) reproduced on Linux CI \(conformance\/m1\/iii_rate\/ci\.log\)$/);
+});

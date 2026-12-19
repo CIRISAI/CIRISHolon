@@ -13,6 +13,7 @@ import { taskIndex } from "./task.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
 import { marks, STAGES } from "./stages.mjs";
 import { renderTaskRuns } from "./runs.mjs";
+import { closeoutLine } from "./closeout.mjs";
 
 // a task's exit: its plan row's deliverable, in its own words, with the place
 export function exitOf(v, id) { const t = v && v.all.find((x) => x.id === id); return t && t.title ? { at: `${v.planFile}:${t.line}`, text: cut(t.title, 400) } : null; }
@@ -192,6 +193,7 @@ function renderMilestone(L, G, ms, { down, standing, indent = "    " }) {
   if (!ms.why.startsWith("beyond")) {
     L.push(`${indent}  STARTABLE: ${ms.startable.length ? ms.startable.join(", ") : "none today"}. ${ms.why.replace(/^(not )?ready to go: /, "")}`);
     if (G._runs) L.push(`${indent}  RUN (frozen stake run, every gating gate green; in ${G._runs.trees.map((t) => t.label).join(" + ")}): ${ms.run.length ? ms.run.map((id) => `${id} (${G._runs.words(id)})`).join("; ") : "none"}`);
+    for (const c of (G._runs && G._runs.closeouts || []).filter((x) => x.milestone === ms.id)) L.push(`${indent}  ${closeoutLine(c)}`);
     L.push(`${indent}  TO MEET: ${ms.meet.replace(/^to meet it: /, "")}${ms.chain && (ms.chain.core + ms.chain.identified) ? `; ${ms.chain.core} rows in the short chain's core, ${ms.chain.identified} proved and identified` : ""}`);
   } else L.push(`${indent}  ${ms.why}`);
   if (down === ms.id || down === "all") {

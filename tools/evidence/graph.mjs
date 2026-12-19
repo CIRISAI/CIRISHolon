@@ -50,7 +50,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { build } from "./chains.mjs";
 import { buildShort, renderShort, renderStep } from "./short.mjs";
-import { buildPath, renderPath } from "./path.mjs";
+import { buildPath, renderPath, parsePlan, buildPlan, setIdLetters } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
 import { buildLegs, renderWeak } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
@@ -58,6 +58,8 @@ import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
 import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
 import { readRuns, renderTaskRuns } from "./runs.mjs";
+import { readMet } from "./met.mjs";
+import { readCloseout } from "./closeout.mjs";
 import { exitOf } from "./goals.mjs";
 import { setLeanTrees } from "./clusters.mjs";
 import { buildMilestones, renderMilestones } from "./milestones.mjs";
@@ -528,7 +530,10 @@ function main(argv) {
   const ownFwd = o.trees && o.trees.length ? path.join(tree, config.forward_in_tree || "study/forward") : null;
   const forward = o.forward ? path.resolve(o.forward) : ownFwd && fs.existsSync(ownFwd) ? ownFwd : config.forward_default ? path.resolve(root, config.forward_default) : null;
   let runsMemo = null;
-  const runsOf = () => runsMemo || (runsMemo = readRuns(trees));
+  // the plan row of a task (its deliverable, from GANTT.md in the plan tree), for MET's clauses
+  const rowOf = (() => { let P = null; return (id) => { if (!P) { const f = path.join(o.planTree || tree, (config.path || {}).plan || "GANTT.md"); setIdLetters((config.path || {}).id_letters); P = fs.existsSync(f) ? buildPlan(parsePlan(fs.readFileSync(f, "utf8"), config.path || {}), config.path || {}) : { node: new Map() }; } const n = P.node.get(id); return n && n.title ? n.title : null; }; })();
+  const metData = readMet(path.join(HERE, (config.met || {}).file || "met.json"));
+  const runsOf = () => { if (!runsMemo) { runsMemo = readRuns(trees, { met: metData, rowOf }); runsMemo.closeouts = (config.closeouts || []).map((c) => readCloseout(trees, c)); } return runsMemo; };
   if (!fs.existsSync(path.join(store, "store", "records"))) { process.stderr.write(`no store at ${store} (give --store)\n`); return 2; }
   if (forward && !fs.existsSync(forward)) { process.stderr.write(`no forward store at ${forward} (give --forward)\n`); return 2; }
   // with several trees, each tree's forward store is read too (chains.mjs loadForwards), and its Lean files

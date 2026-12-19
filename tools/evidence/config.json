@@ -152,5 +152,16 @@
   "about": "--goals: the Study mission this repository is, and the Study study that holds the papers (the milestones hang under it)",
   "study_mission": "holon",
   "papers_study": "holon-papers"
+ },
+ "closeouts": [
+  {
+   "milestone": "M1",
+   "dir": "conformance/m1",
+   "page": "M1_STANDING.md"
+  }
+ ],
+ "met": {
+  "file": "met.json",
+  "about": "MET ties, clause by clause, checked by met.mjs"
  }
 }

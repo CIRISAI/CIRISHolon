@@ -4,10 +4,12 @@
 import { STATUSES, exitOf } from "./goals.mjs";
 import { renderTaskRuns, RUN_RULES } from "./runs.mjs";
 import { layers, chains } from "./path.mjs";
+import { closeoutLine, CLOSEOUT_RULE } from "./closeout.mjs";
+import { MET_RULES } from "./met.mjs";
 
 export const MILESTONE_RULES = {
   tasks: "the tasks the plan's milestone table adds at the milestone, as the path reads them (lettered parts and per-result parts included)",
-  met: "the re-evaluation record (or the plan row) says met or done",
+  met: "the re-evaluation record (or the plan row) says met or done, or MET by met.mjs",
   get run() { return RUN_RULES.run; },
   startable: "not met, not run, and every requirement met or run (a per-result check starts on what exists)",
   blocked: "not met, not run, not startable: the requirements that are neither met nor run",
@@ -45,6 +47,8 @@ export function renderMilestones(M, { G, v, trees, planLine }) {
   const L = [`MILESTONES, by code. ${planLine}`, `Trees read for runs: ${trees.map((t) => `${t.label} = ${t.dir}${t.commit ? ` at ${t.commit}` : ""}`).join("; ")}. Lean and the ledger from ${trees[0].label}.`, "RULES:"];
   for (const [k, x] of Object.entries(MILESTONE_RULES)) L.push(`  ${k}: ${x}`);
   for (const [k, x] of Object.entries(RUN_RULES)) if (k !== "run") L.push(`  ${k}: ${x}`);
+  for (const [k, x] of Object.entries(MET_RULES)) L.push(`  ${k === "met" ? "MET" : `met.${k}`}: ${x}`);
+  L.push(`  close-out: ${CLOSEOUT_RULE}`);
   L.push("", "milestone | tasks | run | met | startable now | blocked | ledger rows (" + STATUSES.join(", ") + ") | next three on the critical chain");
   for (const m of M) L.push(`${m.id} | ${m.tasks.length} | ${m.run.length} | ${m.met.length} | ${m.startable.length} | ${m.blocked.length} | ${m.ledger.rows}: ${STATUSES.map((s) => m.ledger[s]).join(", ")} | ${m.next.join(", ") || "none"}`);
   for (const m of M) {
@@ -54,6 +58,7 @@ export function renderMilestones(M, { G, v, trees, planLine }) {
     L.push(`  met (${m.met.length}): ${m.met.join(", ") || "none"}`);
     L.push(`  startable now (${m.startable.length}): ${m.startable.join(", ") || "none"}`);
     L.push(`  blocked (${m.blocked.length}): ${m.blocked.map((b) => `${b.id} by ${b.by.join(", ")}`).join("; ") || "none"}`);
+    for (const c of (R && R.closeouts || []).filter((x) => x.milestone === m.id)) L.push(`  ${closeoutLine(c)}`);
     L.push(`  ledger rows (${m.ledger.rows}): ${STATUSES.map((s) => `${s} ${m.ledger[s]}`).join(", ")}`);
     L.push(`  critical chain to ${m.id} (${m.chain.length}): ${m.chain.join(" → ") || "none"}; next three neither met nor run: ${m.next.join(", ") || "none"}`);
     const withRuns = m.tasks.filter((id) => R && R.byTask.has(id));

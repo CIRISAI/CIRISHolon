@@ -8,6 +8,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { idsIn } from "./path.mjs";
 import { cells } from "./path.mjs";
+import { metOf, renderMet } from "./met.mjs";
 
 const uniq = (a) => [...new Set(a)];
 const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
@@ -23,7 +24,7 @@ export const RUN_RULES = {
   run: "RUN: a frozen stake tied to the task, a results document for it, a gate table with at least one gating gate, and every gating gate green",
   proved: "PROVED: a RUN whose results document's lead (the first bold passage of its result section) counts its staked Lean statements as all holding ('all N ... statements ... proved as stated' or 'build as staked' or 'in the file', 'every one of the N staked declarations', 'staked declaration ..., N in all') and no rule answer names REFUTED, ADDED, NOT-DECIDED or NOT-READ",
   answers: "each rule of the stake block (rule.NAME.answers) with the answer words of the stake found in the results document's rule table (each answer column), else in the document's first sentence that names the rule and one of its answer words",
-  independent: "a heading in the results document 'Corrections after the ... independent read'",
+  independent: "a heading in the results document that says 'after the independent read' (or 'after the second independent read'): Corrections, Finding or Added after it",
   owes: "the plan row's deliverable (the task's exit, its own words), the runs the stake asks against the runs the answers are marked with ('k of n'), and the results document's headings that say Owed, Awaiting, Open, What this does not show or What a tighter result needs",
 };
 
@@ -129,7 +130,8 @@ function sectionBodies(lines, re) {
 function namedPaths(text, docDir, tree, doc = "") {
   const out = [];
   const stem = path.basename(doc).split("_")[0].toLowerCase();
-  const runDirs = stem ? fs.readdirSync(docDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name.toLowerCase().startsWith(stem)).map((d) => path.join(docDir, d.name)) : [];
+  const runDirs0 = stem ? fs.readdirSync(docDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name.toLowerCase().startsWith(stem)).map((d) => path.join(docDir, d.name)) : [];
+  const runDirs = [...runDirs0, ...runDirs0.flatMap((d) => fs.readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => path.join(d, x.name)))];
   for (const m of text.matchAll(/`([^`\s]+\/[^`\s]*|[^`\s]+\.(?:tsv|txt|log|md))`/g)) {
     const p = m[1].replace(/^kept\./, "");
     for (const c of [path.join(docDir, p), path.join(tree, p), ...runDirs.map((d) => path.join(d, p))]) if (fs.existsSync(c)) { out.push(c); break; }
@@ -137,7 +139,28 @@ function namedPaths(text, docDir, tree, doc = "") {
   return uniq(out);
 }
 
+// gate lines a log writes as JSON, one object a line with "gate" and a boolean "green" (and "plant" with "convicted")
+export function jsonGateRows(text) {
+  const rows = [];
+  for (const l of String(text).split("\n")) {
+    if (!/^\s*\{.*"gate"/.test(l)) continue;
+    let o; try { o = JSON.parse(l); } catch { continue; }
+    if (!o || typeof o.gate !== "string" || typeof o.green !== "boolean" || !/^G(\d|-)/.test(o.gate)) continue;
+    rows.push({ id: o.gate, status: o.green ? "green" : "not green", gating: !NONGATING.test(l), text: clean(l).slice(0, 160) });
+  }
+  return rows;
+}
 export function gatesOf(doc, docText, tree) {
+  const base = gatesOf0(doc, docText, tree);
+  // logs the document names that write gate lines as JSON: their rows follow the table's, so a later run of a gate stands
+  const logs = namedPaths(docText, path.dirname(doc), tree, doc).filter((p) => fs.statSync(p).isFile() && /\.(log|jsonl)$/.test(p));
+  const extra = []; const from = [];
+  for (const f of logs) { const r = jsonGateRows(read(f) || ""); if (r.length) { extra.push(...r); from.push(path.basename(f)); } }
+  if (!extra.length) return base;
+  const T = gateTally([...base.gates, ...extra]);
+  return { source: `${base.source ? base.source + " + " : ""}JSON gate lines in ${from.length} log${from.length === 1 ? "" : "s"} it names (${from.slice(0, 3).join(", ")}${from.length > 3 ? ", ..." : ""})`, ...T };
+}
+function gatesOf0(doc, docText, tree) {
   const lines = docText.split("\n"), docDir = path.dirname(doc);
   for (const s of sectionBodies(lines, /\bgates?\b/i)) {
     const rows = gateRows(s.body, { tablesOnly: true });
@@ -241,7 +264,7 @@ export function runsInTree(tree, label = null, { roots = ["conformance", "engine
     const frozenAt = (/frozen at\s*`?([0-9a-f]{7,40})\b/i.exec(head) || [])[1] || st.frozenAt;
     const gates = gatesOf(doc, text, tree);
     const answers = answersOf(text, st.rules);
-    const ind = lines.map((l, i) => ({ l, i })).filter(({ l }) => /^#{2,4}\s+Corrections after the .*independent read/i.test(l)).map(({ l, i }) => ({ heading: l.replace(/^#+\s*/, ""), line: i + 1 }));
+    const ind = lines.map((l, i) => ({ l, i })).filter(({ l }) => /^#{2,4}\s+.*\bafter the (?:\w+ )?independent read/i.test(l)).map(({ l, i }) => ({ heading: l.replace(/^#+\s*/, ""), line: i + 1 }));
     const marked = uniq([...text.matchAll(/\((\d) of (\d)\)/g)].filter((m) => st.runs && Number(m[2]) === st.runs).map((m) => `${m[1]} of ${m[2]}`));
     const owes = lines.map((l, i) => ({ l, i })).filter(({ l }) => /^#{2,3}\s+(Owed|Awaiting|Open questions|What this does not show|What a tighter result needs)/i.test(l)).map(({ l, i }) => `${clean(l.replace(/^#+\s*/, ""))} (:${i + 1})`);
     const run = st.frozen && gates.gating > 0 && gates.green === gates.gating;
@@ -256,7 +279,7 @@ export function runsInTree(tree, label = null, { roots = ["conformance", "engine
 }
 
 // trees: [{ label, dir }]. The same results document (same path, same bytes) in several trees is one entry with every label.
-export function readRuns(trees) {
+export function readRuns(trees, { met = null, rowOf = null } = {}) {
   const all = new Map();
   for (const t of trees) for (const r of runsInTree(t.dir, t.label)) {
     const k = `${r.results}\t${r.digest}`;
@@ -267,8 +290,13 @@ export function readRuns(trees) {
   for (const list of byTask.values()) list.sort((a, b) => Number(b.run) - Number(a.run) || a.results.localeCompare(b.results));
   const isRun = (id) => (byTask.get(id) || []).some((r) => r.run);
   const best = (id) => (byTask.get(id) || []).filter((r) => r.run).sort((a, b) => Number(b.proved) - Number(a.proved))[0] || null;
-  const words = (id) => { const r = best(id); return r ? runWords(r) : null; };
-  return { trees, entries: [...all.values()], byTask, isRun, best, words, rules: RUN_RULES };
+  // MET (met.mjs): RUN, the independent read, every clause of the plan row tied and checked
+  const metBy = new Map();
+  for (const id of byTask.keys()) if (best(id)) metBy.set(id, metOf(id, { M: met, run: best(id), row: rowOf ? rowOf(id) : null, trees }));
+  const isMet = (id) => !!(metBy.get(id) && metBy.get(id).met);
+  const owedWords = (id) => { const x = metBy.get(id); if (!x || !x.tied || x.met) return ""; return `; MET not: ${x.why}${x.owed.length ? `, owed ${x.owed.map((c) => `"${c.clause}"`).join(", ")}` : ""}`; };
+  const words = (id) => { const r = best(id); return r ? `${isMet(id) ? "met, " : ""}${runWords(r)}${owedWords(id)}` : null; };
+  return { trees, entries: [...all.values()], byTask, isRun, isMet, met: (id) => metBy.get(id) || null, best, words, rules: RUN_RULES };
 }
 
 // a task's runs in lines; exit: the plan row's words
@@ -280,12 +308,13 @@ export function renderTaskRuns(id, R, { exit = null, indent = "    " } = {}) {
     if (r.run && !r.proved) L.push(`${indent}  not PROVED by the rule: ${r.lean ? `rule answers ${r.notProvedBy.join(", ")} name REFUTED, ADDED, NOT-DECIDED or NOT-READ` : "the result's lead gives no count of staked Lean statements holding"}`);
     L.push(`${indent}  gates: ${g.source ? `${g.green} of ${g.gating} gating gates green${g.notGreen.length ? ` (not green: ${g.notGreen.join(", ")})` : ""}, from ${g.source}` : "no gate table found"}`);
     L.push(`${indent}  rules (the stake's answer words): ${r.answers.length ? r.answers.map((a) => `${a.rule} ${a.answer || "(no answer word found)"}`).join("; ") : "the stake block names no rule"}`);
-    L.push(`${indent}  independent read: ${r.independent.length ? r.independent.map((x) => `"${x.heading}" (:${x.line})`).join(", ") : "no 'Corrections after the independent read' section"}`);
+    L.push(`${indent}  independent read: ${r.independent.length ? r.independent.map((x) => `"${x.heading}" (:${x.line})`).join(", ") : "no heading 'after the independent read' in the results"}`);
     const parts = [];
     if (exit) parts.push(`the plan row (${exit.at}): "${exit.text}"`);
     if (r.runsStaked) parts.push(`the stake asks ${r.runsStaked} runs; answers marked ${r.runsMarked.length ? r.runsMarked.join(", ") : "with no 'k of n'"}`);
     if (r.owes.length) parts.push(`the results document's headings: ${r.owes.join("; ")}`);
     L.push(`${indent}  exit still owes: ${parts.length ? parts.join(" | ") : "nothing named"}`);
+    if (r.run && R.best(id) === r && R.met) L.push(...renderMet(R.met(id), { indent: indent + "  " }));
   }
   return L;
 }

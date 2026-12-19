@@ -292,7 +292,7 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
       addedLayer: Math.max(0, ...x.own.map(layerOf)), addedExits: x.own.filter((t) => layerOf(t) === Math.max(0, ...x.own.map(layerOf))).sort(byId), exitsAll: x.cumulative.filter((t) => layerOf(t) === LA).sort(byId) };
   });
   // startable and under way, computed, against the plan's own lists
-  const met = (id) => { const s = standingOf(id); return s.reeval && !s.reeval.inherited && /^(met|done)$/.test(s.reeval.standing); };
+  const met = (id) => { if (runs && runs.isMet && runs.isMet(id)) return true; const s = standingOf(id); return s.reeval && !s.reeval.inherited && /^(met|done)$/.test(s.reeval.standing); };
   const going = (id) => { const s = standingOf(id); const w = s.reeval && !s.reeval.inherited ? s.reeval.standing : s.row; return w && /part done|planned|under way/.test(w); };
   const isRun = (id) => !!(runs && runs.isRun(id));
   const startable = [...Ly.closure].filter((id) => !met(id) && !isRun(id) && P.node.get(id).req.every((r) => met(r) || isRun(r))).sort(byId);

@@ -1,24 +1,25 @@
 # A9a: the local state of a cell, the state of the set of occupants with its reader (LOCAL-STATE-2)
 
-DRAFT 2, MEND 1. Not frozen. No run has been made. Written 2026-12-19 by the forward study of GANTT task A9a
+DRAFT 2, MEND 2. Not frozen. No run has been made. Written 2026-12-19 by the forward study of GANTT task A9a
 (`GANTT.md:126`). Draft 2 (b07610b1, Lean at 77a0d760) was attacked at step 4 by three readers who had not seen the
-plan; all three said "fix first". This text is draft 2 with every hole mended or answered (section 15 maps each hole
-to its mend). No one has reviewed the mend. It replaces draft 1 (`conformance/unify/A9A_LOCAL_STATE_STAKE.md` at
+plan; all three said "fix first". Mend 1 (3599a31c) mended or answered every hole (section 15). A fourth, independent
+reader read mend 1 and said "fix first" again, with six holes; this text is mend 2, and section 16 maps each of
+those holes to its mend. No one has reviewed mend 2. It replaces draft 1 (`conformance/unify/A9A_LOCAL_STATE_STAKE.md` at
 658e11b1), which all three readers refused because it repeated the relational misfits in its own types. Draft 1 stays
 on file unchanged, as the history.
 
 The intended definitions and statements are in `lean/CIRISHolon/LocalStateDraft.lean`. The root `lean/CIRISHolon.lean`
 does not import that file. The mended file was elaborated on this machine with `lake env lean
 CIRISHolon/LocalStateDraft.lean`, run from `lean/` (Lean 4.14.0, Mathlib at the revision `lakefile.toml` pins):
-exit 0, 0 errors, and 19 warnings that a declaration uses `sorry`. Each of the 19 is a statement this stake stakes, to
-be proved or refuted after the freeze (section 3, OWED). A `sorry` is allowed in that draft file and nowhere else.
+exit 0, 0 errors, and 26 warnings that a declaration uses `sorry` (mend 2, 2026-12-19, 13.4 s wall). Each of the 26
+is a statement this stake stakes, to be proved or refuted after the freeze (section 3, OWED). A `sorry` is allowed in that draft file and nowhere else.
 
 The house rule is "do not run `lake build`" (`CLAUDE.md`, "Building and running"). So the file was checked with
 `lake env lean`. Because the root does not import the file, neither CI's Lean job nor `Audit/AxiomAudit.lean` sees
 it. The axioms are printed instead by `conformance/unify/a9a_local_state/print_axioms.sh`, which copies the file to a
-temporary file, appends `#print axioms` for each of its 63 theorems and lemmas, and elaborates the copy. Result on the
-mended draft: 43 declarations use only `propext`, `Classical.choice` and `Quot.sound` (or a subset); 20 print
-`sorryAx`: the 19 owed statements and `sector_closed_of_relabel`, which is proved from the owed `sectorProj_idem`.
+temporary file, appends `#print axioms` for each of its 77 theorems and lemmas, and elaborates the copy. Result on
+mend 2: 50 declarations use only `propext`, `Classical.choice` and `Quot.sound` (or a subset); 27 print `sorryAx`: the
+26 owed statements and `sector_closed_of_relabel`, which is proved from the owed `sectorProj_idem`.
 
 ## WHY THIS WORK, top down
 
@@ -40,28 +41,32 @@ which part of the history that state must carry.
 task: A9a
 experiment: found.a9a.local_state_2
 campaign: none yet (GANTT A9a; first of the chain A9a, A9b, A10, A14, A11)
-status: draft 2 mend 1, not reviewed, not frozen
+status: draft 2 mend 2, not reviewed, not frozen
 frozen_at: at freeze
 supersedes: draft 1, conformance/unify/A9A_LOCAL_STATE_STAKE.md at 658e11b1 (refused: found.a9a.local_state.choice.redraft)
 structural.SIGN: not a rule. sector_closed_of_relabel (proved from the owed sectorProj_idem): every operator that commutes with every relabelling closes BOTH sectors; R1..R3 are such commutations, so they select no sign by a theorem. active_exchange_eq_swap (proved): the record's permutation travel imprints no exchange phase. Read as owed theorems, PROVED / REFUTED / NOT DECIDED.
-rule.READER.quantity: on ONE retained view R (the set's modes, the reader traced), for each kept placement (perWalker, perSite): whether the kept reader leaves R different from the fresh reader's channel on some sector state (walker_kept_not_divisible, site_kept_not_divisible), with the reader-free control (theta = 0) required to leave them equal (walker_noread_divisible, site_noread_divisible); N = 1, 2, 3
-rule.READER.answers: NOT-READ | NOT-DECIDED | CONTROL-BROKEN | KEPT-NEEDED-BOTH | KEPT-NEEDED-WALKER-ONLY | KEPT-NEEDED-SITE-ONLY | KEPT-NOT-NEEDED
-rule.READER.expected: KEPT-NEEDED-BOTH; forecast from the paper arithmetic at N = 1 (kept: cos(pi/2) = 0; fresh: (sqrt 3/2)^3 = 3 sqrt 3/8, ReadStack's kept_three_thirds and fresh_three_thirds on R), not from a proof at N = 2, 3
+rule.READER.quantity: on ONE retained view R (the set's modes, the reader traced), for each kept placement (perWalker, perSite) and each regime: whether the kept reader leaves R different from the fresh reader's channel on some sector state. Still regime (no travel; any modes, N + 1 <= card M; N = 1, 2, 3): walker_kept_not_divisible, site_kept_not_divisible (one fine site). Walk regime (the walk's cell, 3 fine sites, 6 modes, the walk's travel walkTravel between the reads, so occupants meet and separate within the beat; N = 2, 3): walker_kept_not_divisible_walk, site_kept_not_divisible_walk (3 site readers). Reader-free controls (theta = 0, every travel, so both regimes): walker_noread_divisible, site_noread_divisible. Each statement read per instance (N, sign), section 5.
+rule.READER.answers: NOT-READ | CONTROL-BROKEN | NOT-DECIDED | KEPT-NEEDED-BOTH | KEPT-NEEDED-WALKER-ONLY | KEPT-NEEDED-SITE-ONLY | KEPT-NEEDED-PARTIAL | KEPT-NOT-NEEDED; every answer is on one A for every occupant (Q3)
+rule.READER.expected: KEPT-NEEDED-BOTH; forecast from the paper arithmetic at N = 1 (kept: cos(pi/2) = 0; fresh: (sqrt 3/2)^3 = 3 sqrt 3/8, ReadStack's kept_three_thirds and fresh_three_thirds on R), and in the still regime at N = 2, 3 from the witness coherence (walker_coherence_still, owed; plants P-H, P-HS proved on its arithmetic); in the walk regime forecast on paper per walker only (the per-walker beat is a product over occupants, section 2), and NOT worked per site
 rule.READER.chance: missing: the research lead rules no chances on this lane
-rule.CONTENT.quantity: what the kept reader holds on states of the SET (sector states), per placement: walker_sector_record (per walker: R's coherence between two sector states is erased exactly when their eigenvalue multisets differ) and site_sector_record (per site, one fine site, any theta: the factor cos(3 theta (sum a.f - sum a.g)))
-rule.CONTENT.answers: NOT-READ | NOT-DECIDED | CONTENT-REFUTED | CONTENT-DIFFERS
+rule.CONTENT.quantity: what the kept reader holds on states of the SET (sector states), per placement, still regime: walker_sector_record (per walker: R's coherence between two sector states is erased exactly when their eigenvalue multisets differ) and site_sector_record (per site, one fine site, any theta: the factor cos(3 theta (sum a.f - sum a.g))); each read per instance (N, sign)
+rule.CONTENT.answers: NOT-READ | CONTROL-BROKEN | NOT-DECIDED | CONTENT-DIFFERS | CONTENT-PARTIAL | CONTENT-REFUTED
 rule.CONTENT.expected: CONTENT-DIFFERS (the witness pair (+,+) against (-,-) at N = 2: erased per walker, kept with sign -1 per site at pi/12); forecast on paper
 rule.CONTENT.chance: missing: the research lead rules no chances on this lane
+rule.JOINT.quantity: on the walk's cell with the walk's travel, N = 3, for each placement: are there two states of the set of three occupants in one sector (positive, trace 1) whose pair marginals (pairMargR: one occupant traced out of the set's own state) are equal for every pair, and, per walker, also after the kept beat with the readers in (pairMargW), while the triple's kept reader record (readersW per walker, readersS per site) differs? walker_joint_triple_sees, site_joint_triple_sees; control joint_noread_blind (theta = 0: no record tells any two states apart); each read per sign
+rule.JOINT.answers: NOT-READ | CONTROL-BROKEN | NOT-DECIDED | JOINT-TRIPLE-SEES-BOTH | JOINT-TRIPLE-SEES-WALKER-ONLY | JOINT-TRIPLE-SEES-SITE-ONLY | JOINT-PARTIAL | JOINT-PAIRS-SUFFICE
+rule.JOINT.expected: no single answer is forecast. Per walker TRIPLE-SEES is forecast on paper, for A the spin sign only (the even- and odd-parity mixtures of symmetrized eigenvalue patterns have equal pair marginals; the kept readers at pi/12 record the pattern); per site no forecast is made
+rule.JOINT.chance: missing: the research lead rules no chances on this lane
 rule.OCC3.quantity: the joint table of section 5 at N = 3, one word, at the fine cell and at the walk's cell, for each index rule and each reader, read once under Q1 reading (a) and once under reading (b)
 rule.OCC3.answers: NOT-READ | NOT-DECIDED | OCC3-VOID | OCC3-LIVE | OCC3-SPLIT-BOTH | OCC3-SPLIT-BY-READER-ONLY | OCC3-SPLIT-BY-CELL-ONLY | OCC3-SPLIT-BY-RULE-ONLY
-rule.OCC3.expected: under (a) OCC3-SPLIT-BOTH; under (b) OCC3-SPLIT-BY-CELL-ONLY. Both SEEN: the counts are proved in the draft (table_fine, table_walk, table_readingB)
-rule.OCC3.chance: missing: the research lead rules no chances on this lane
+rule.OCC3.seen: under (a) OCC3-SPLIT-BOTH; under (b) OCC3-SPLIT-BY-CELL-ONLY. A count already SEEN, not a prediction: the entries are proved in the draft (table_fine, table_walk, table_readingB) and the answer is read off them
+rule.OCC3.chance: missing: a count already seen carries no chance
 structural.MODES: not a rule. The copy is the site modulo 3 (ForcedThree.classPlace) and is not a field; the word is a field of Mode. Whether an encounter changes a word is A10's.
 questions_for_the_research_lead: Q1 the reading of U1; Q2 the quantifier U1 and U2 share; Q3 whether the walk's read uses one A for every occupant (section 6). Not decided here.
 runs: 3
 varied: run 1 lake env lean on the frozen LocalState.lean here (G1-local, gates the read); run 2 CI's Lean job on the pushed commit with full=true (G1-CI, confirming only; needs a push, the research lead's word); run 3 the second instrument, three orders (forward, reversed, a second Node major)
-rerun: (from lean/) lake env lean CIRISHolon/LocalState.lean; sh ../conformance/unify/a9a_local_state/print_axioms.sh CIRISHolon/LocalState.lean; node ../conformance/unify/a9a_local_state/sigcheck.mjs; node ../conformance/unify/a9a_local_state/enumerate.mjs
-cost: lake env lean on the mended draft took 6.24 s to 142.8 s wall here on 2026-12-19 over six runs (the spread is machine load; logs in the study's scratch, mend/elab*.out); the enumerator's largest box is 12^3 = 1,728 labelled index points a matrix side, untimed: a pilot rank at side 1,728 is timed before the freeze, and the freeze waits on it.
+rerun: (from lean/) lake env lean CIRISHolon/LocalState.lean; sh ../conformance/unify/a9a_local_state/print_axioms.sh CIRISHolon/LocalState.lean; node ../conformance/unify/a9a_local_state/sigcheck.mjs; node ../conformance/unify/a9a_local_state/enumerate.mjs; node ../conformance/unify/a9a_local_state/pilot_rank.mjs 3 12
+cost: lake env lean on mend 1 took 6.24 s to 142.8 s wall here over six runs (machine load); on mend 2, 13.4 s (one run, 2026-12-19). The enumerator's largest box is 12^3 = 1,728 labelled index points a side, now on sparse matrices (section 8): the pilot (pilot_rank.mjs, sparse, both sector projectors at side 1,728, exact idempotence, trace, and elimination over two primes) took 24 ms in all here on 2026-12-19, Node 26.3.0. A run of G5 that passes one hour is stopped, and G5 is then red.
 ```
 
 ## 0. What draft 1's refusal asked, and where this draft answers it
@@ -69,13 +74,13 @@ cost: lake env lean on the mended draft took 6.24 s to 142.8 s wall here on 2026
 | # | the refusal asked | where it is answered | standing |
 |---|---|---|---|
 | 1 | a typed occupant reader that is part of the state and counted in `N`, with a per-site kept reader as a listed choice | `Carried .perWalker M = M × Bool`, `SiteReaders .perSite V = V → Bool`, `CellIdx` holds both fields. `card_carried_perWalker`: `|M| × 2` per occupant, so `2^N` reader values on the labelled index. `card_siteReaders_perSite`: `2^|V|`. Plant P-D convicts a reader of size 1 in either place. | proved in the draft |
-| 2 | the reader theorem on the cell's index over a beat of 3 frames at N = 1, 2, 3, with P not the identity | One retained view R for every description. `walker_kept_not_divisible` and `site_kept_not_divisible`: the kept reader leaves R different from the fresh channel on a sector state, N = 1, 2, 3. Reader-free controls `walker_noread_divisible`, `site_noread_divisible` must come out the other way. `beat_sector_closed` and `siteBeat_sector_closed` are symmetry lemmas and decide nothing (section 3). | OWED, can fail |
+| 2 | the reader theorem on the cell's index over a beat of 3 frames at N = 1, 2, 3, with P not the identity | One retained view R for every description. `walker_kept_not_divisible` and `site_kept_not_divisible`: the kept reader leaves R different from the fresh channel on a sector state, N = 1, 2, 3, no travel; `walker_kept_not_divisible_walk` and `site_kept_not_divisible_walk` (mend 2): the same on the walk's cell with the walk's travel between the reads, N = 2, 3. Reader-free controls `walker_noread_divisible`, `site_noread_divisible` must come out the other way. `beat_sector_closed` and `siteBeat_sector_closed` are symmetry lemmas and decide nothing (section 3). | OWED, can fail |
 | 3 | ONE joint table, statistics x reader x word, with the rules as its projections | `jointCount`, `table_fine`, `table_walk`, `table_readingB`, `table_pair_ports`; types behind the one-word entries: `card_cell_oneWord` (site, walker), `card_cellNone_oneWord` (none), `card_exclMode_oneWord` (Q1 reading (b)). The multi-word rows are the formula only. | proved in the draft; multi-word rows formula-only |
 | 4 | a set-level requirement that can fail, or the statistics renamed to what an index decides | The statistics are renamed: `IndexRule` = labelled, multiset, exclusion, what an index decides, with no sign. The sign is shown structurally open (`sector_closed_of_relabel`), not forecast. The requirements that can fail are R2 and R3 (each with a failing labelled variant) and the reader theorem. | renamed; structural lemma proved modulo `sectorProj_idem` |
 | 5 | do not use `Ripples.pauli_cap` to force fermi | It is not used. U1 is a question to the research lead (Q1). | answered |
 | 6 | the pair theorem on `ContactEndToEnd`'s space; the triple at both cells | `table_walk`, `table_fine`. `table_pair_ports` is six times each N = 2 count: COUNTED, NOT TIED TO `Ports`. R4, the tie to `Ports`, stays owed. | triple proved; pair counted only |
 | 7 | cite the walk's `A` where the read's exchange is used | `readOne` is the dilation for `A^3 = A`, covering `ONE_READ1_STAKE.md:92` (`A^2 = 1`) and `:124` (`A^2 = P_on`), and ReaderWalks' `A^2 = P`. One `A` for every occupant is a question (Q3). | cited, taken as generated |
-| 8 | gates that can fail, a signature check that compares bodies, a second instrument | Section 7. Four `#guard_msgs` blocks pass, five conviction theorems are proved. sigcheck compares bodies; its body list is in G4. The enumerator's author gets the definitions in words (section 8). | plants in the draft; sigcheck and enumerator OWED |
+| 8 | gates that can fail, a signature check that compares bodies, a second instrument | Section 7. Five `#guard_msgs` blocks pass; the conviction theorems of P-A..D, P-P, and (mend 2) P-H, P-H2, P-HS, P-JT are proved. sigcheck compares bodies; its body list is in G4. The enumerator's author gets the definitions in words (section 8). | plants in the draft; sigcheck and enumerator OWED |
 
 ## 1. The question
 
@@ -115,14 +120,39 @@ The thing studied is the index of the state of a cell, its amplitudes, and one r
   out (`traceW`, `traceS`). The SAME R for the kept reader per walker, per site, the fresh reader and the reader-free
   control.
 - **The beat.** Three frames. Each frame is a travel `e_k : M ≃ M` on the modes only (lifted as `e_k × id_Bool`, so
-  the travel cannot write the reader) and then the read, at `θ` a frame. The reader theorem and the content are
-  stated with no travel (`e_k = refl`, regime) and with `A` diagonal with eigenvalues `±1`; the closure lemmas for
-  any travels.
+  the travel cannot write the reader) and then the read, at `θ` a frame. `A` is diagonal with eigenvalues `±1` in
+  every reader and content theorem; the closure lemmas and the controls hold for any travels. Two regimes are staked:
+  - **still**: no travel (`e_k = refl`). The beat is one rotation by `3θ` per eigenvalue. Reader theorems N = 1, 2, 3;
+    content theorems.
+  - **walk** (mend 2): the walk's cell, `WalkMode = Fin 3 × Fin 2` (three fine sites, two spins, 6 modes), and the
+    walk's travel `walkTravel`, the conditional shift written as a permutation of the modes: spin 0 one site forward,
+    spin 1 one site back, cyclically. `walk_meets_and_separates` (proved): every mode changes site every frame, and
+    two occupants of opposite spin started at sites 0 and 2 are at one site after one frame and apart after the
+    next. Per site, occupants that meet share a site reader for a frame and then leave it. Reader theorems N = 2, 3
+    (`*_kept_not_divisible_walk`) and JOINT (N = 3).
+  - **What the walk regime cannot change per walker, said plainly.** The per-walker beat is a product over occupants
+    for every travel: `readOne A θ i` acts on occupant `i` alone, and the lifted travel moves every occupant by the
+    same `e`. So a per-walker reader never registers a meeting; per walker at N = 2, 3 the reader theorem is the
+    one-occupant arithmetic applied to a state of the set (a sector state, entangled across labels). That is a reading
+    of the definitions, not a staked theorem. What per walker decides about the SET is therefore read in CONTENT (the
+    multiset) and JOINT (a three-body record), not in READER. The meeting enters through the per-site placement.
 - **The turn.** `θ = π/12` per occupant per frame is ReadStack's one-walker regime, assigned there and not derived
   here (M-REGIME). Per site, `site_sector_record` is stated at every `θ`, so the shared normalisation `π/(12 N)` is
   covered by the same statement.
 - **Cells.** The fine cell is one fine site. The walk's cell is 3 fine sites, one of each copy. Every count carries
-  its cell. The per-site reader theorem and content are stated at one fine site (`V = Unit`).
+  its cell. The still-regime per-site reader theorem and the per-site content are stated at one fine site
+  (`V = Unit`); the walk-regime reader theorems and JOINT on the walk's cell (`V = Fin 3`, `site = Prod.fst`).
+- **What the cells leave out (named limits, mend 2).**
+  - L-FINE-EXCL: the still-regime reader theorems carry `N + 1 ≤ card M`. At the fine cell without a per-walker bit
+    (2 modes) that excludes N = 2, 3, and the exclusion is forced, not chosen: there the minus sector has dimension 1
+    at N = 2 and 0 at N = 3, so R in the sector is one state or none, and kept and fresh agree trivially (the theorem
+    would be false, not unproved). The walk's cell (6 modes) carries no such bound and is covered by the walk regime.
+    A9b may assume the reader results at the walk's cell for both signs, and at the fine cell only where
+    `N + 1 ≤ card M`.
+  - L-SITE-CONTENT: `site_sector_record` and `site_fresh_record` are at one fine site, no travel. Their content on the
+    walk's cell with travel (the record of sums along the occupants' paths through the three site readers) is NOT
+    staked. A9b may assume the per-site sum record at one fine site and the per-site READER and JOINT results on the
+    walk's cell; nothing about the per-site record's form on the walk's cell.
 - **Outside the edges:**
   - the encounter's form and the term at occupancy 3 and above (A9b);
   - the sum over occupancies (A9b);
@@ -135,7 +165,7 @@ The thing studied is the index of the state of a cell, its amplitudes, and one r
 The file is the stake's statement of record. At the freeze it is committed with this stake. Gate G4 then compares every
 statement AND every definition body with the frozen file, token for token. No definition is added at the freeze.
 
-**PROVED in the draft (no `sorry`).** 43 declarations; the ones the rules and the gates use:
+**PROVED in the draft (no `sorry`).** 50 declarations; the ones the rules and the gates use:
 
 - Counts. `card_carried_perWalker`, `card_siteReaders_perSite`, `card_labelled`, `card_multiset`, `card_exclusion`;
   `card_cell_oneWord` (site, walker), `card_cellNone_oneWord` (none), `card_exclMode`, `card_exclMode_oneWord`
@@ -144,21 +174,31 @@ statement AND every definition body with the frozen file, token for token. No de
 - `comm_sectorProj`: an operator commuting with every relabelling commutes with both sector projectors.
 - `active_exchange_eq_swap`: the travel `swap m1 m2` moves the labelled amplitude at `(m1, m2)` exactly as the
   relabelling `swap 0 1` does, with factor `+1`.
-- `site_pairs_blind_triple_sees` (per site, one fine site): under the global flip `(+,+,+)` against `(-,-,-)` each
-  pair's own record is the same ray up to `-1` and the triple's records are orthogonal.
-- `walker_pairs_see`: the count of `+` among three occupants is fixed by the pair marginal counts. Arithmetic; it
-  stands on `walker_sector_record`.
+- `walk_meets_and_separates` (mend 2): the walk's travel on the walk's cell moves every mode's site every frame, and
+  two occupants of opposite spin meet at one site and separate within two frames.
+- Plants written now (mend 2): `plant_H_convicted` (N = 1, 2, 3), `plant_H_convicted_N2_N3`, `plant_H2_convicted`,
+  `plant_HS_convicted`, `plant_JT_convicted`, and the P-JT `#guard_msgs` block (section 7).
+- LABELLED CONTROLS ON THE JOINT, no longer the discharge of M-JOINT-NOT-MEASURED (mend 2; the rule is JOINT):
+  `site_pairs_blind_triple_sees` (per site, one fine site, two separate lists: under the global flip `(+,+,+)`
+  against `(-,-,-)` a pair's own record is the same ray up to `-1` and the triple's records are orthogonal; its
+  "pair" is a separate two-occupant walk, not a marginal of the triple's state) and `walker_pairs_see` (the count of
+  `+` in ONE symmetrized pattern is fixed by its pair counts; arithmetic on pure patterns, and silent on mixtures,
+  where JOINT asks).
 - LABELLED CONTROLS, kept and so named: `walker_N1..N3`, `site_N1..N3`, `siteBeat_eq`, `site_overlap`,
   `turnBy_record`, `overlap_record`. They are labelled product eigenstates, not states of the set. `walker_N2/N3`
   are N copies of `walker_N1` through `fresh_two`/`fresh_three` and carry no joint.
 - `fresh_beat_N`: ARITHMETIC ONLY, `(3 sqrt 3/8)^N ≠ 0`. Not cell content.
-- `closed_of_comm`, `lift_relabel` (R1), plants `plant_A..D_convicted`, `plant_P_convicted`, four `#guard_msgs` blocks.
+- `closed_of_comm`, `lift_relabel` (R1), plants `plant_A..D_convicted`, `plant_P_convicted`, five `#guard_msgs` blocks.
 
 **PROVED FROM AN OWED LEMMA.** `sector_closed_of_relabel`: every operator commuting with every relabelling leaves both
 sectors closed, `P T (1 - P) = 0`. Its proof is `closed_of_comm` with `comm_sectorProj` and `sectorProj_idem`.
 
-**OWED (stated with `sorry`; each read PROVED AS STATED, PROVED WITH AN ADDED HYPOTHESIS (named), REFUTED (with a
-counterexample proved in Lean) or NOT DECIDED).**
+**OWED (stated with `sorry`).** Each is read PROVED AS STATED, PROVED WITH AN ADDED HYPOTHESIS (named), REFUTED (with a
+counterexample proved in Lean) or NOT DECIDED, and the rules read it PER INSTANCE: a statement with `N` and a sign
+`ε` free has one instance for each `N` in its range and each sign. A proof of the statement decides every instance;
+a counterexample refutes the instance it is at, and every other instance must then be decided on its own. For a
+rule, an instance PROVED WITH AN ADDED HYPOTHESIS counts as NOT DECIDED, and the report names the hypothesis and the
+instances it was needed for.
 
 | theorem | says | role |
 |---|---|---|
@@ -173,19 +213,30 @@ counterexample proved in Lean) or NOT DECIDED).**
 | `walker_noread_divisible`, `site_noread_divisible` | at `θ = 0` (reader inert) kept and fresh leave R equal, every state, every travel, every `A` | reader-free controls |
 | `walker_sector_record` | per walker, on sector states: R's coherence between `f`'s and `g`'s sector states is erased iff their eigenvalue multisets differ | CONTENT on the set |
 | `site_sector_record` | per site, one fine site, any `θ`: R's coherence multiplied by `cos (3θ(Σa∘f − Σa∘g))` | CONTENT on the set |
+| `walker_coherence_still` | per walker, still, any `θ`: on the witness (all `+1` against all `-1`) the kept beat multiplies R's sector coherence by `cos(6θ)^N`, the fresh by `cos(2θ)^(3N)` | the link from plants P-H, P-H2 to the operator |
+| `site_fresh_record` | per site, one fine site, any `θ`: the fresh channel multiplies the sector coherence by `cos(θ(Σa∘f − Σa∘g))^3` | with `site_sector_record`, the link from plant P-HS |
+| `walker_kept_not_divisible_walk` | per walker, the walk's cell, the walk's travel between the reads: on some sector state kept and fresh differ on R (N = 2, 3) | THE READER THEOREM, per walker, walk regime |
+| `site_kept_not_divisible_walk` | the same per site, three site readers that occupants meet at and leave | THE READER THEOREM, per site, walk regime |
+| `walker_joint_triple_sees` | per walker, walk's cell, N = 3: two sector states with equal pair marginals (before, and after the kept beat with readers) and different triple reader record | JOINT, per walker |
+| `site_joint_triple_sees` | per site, walk's cell, N = 3: two sector states with equal pair marginals and different site-reader record | JOINT, per site |
+| `joint_noread_blind` | at `θ = 0` no reader record tells two trace-one states apart, both placements | JOINT's control |
 | `pairEnc_relabel`, `pairEncW_relabel` | R3, one-body form (one `s`) and two-body form (one `W` on `M × M`) | requirement |
 | `labelCharge_not_relabel`, `labelPair_not_relabel` | R3 fails for a charge on the label (N = 2) and for a `W` depending on the pair's labels (N = 3) | the requirement can fail |
 
 **Which statements hold by construction, said here so no rule is read on them.** `beat_sector_closed`,
 `siteBeat_sector_closed`, `sector_closed_of_relabel`, `frameRead_relabel`, `pairEnc_relabel`, `pairEncW_relabel`,
 `active_exchange_eq_swap` hold for any label-blind operator: they are symmetry facts. `freshBeatW` is divisible by
-definition. The statements that can come out either way are the reader theorems, the content theorems, the
-controls (which fail only if a definition is wrong) and the failing variants.
+definition. `walk_meets_and_separates` is a fact about the travel. The statements that can come out either way are
+the reader theorems (both regimes), the content theorems, the JOINT theorems, the coherence links, the controls
+(which fail only if a definition is wrong) and the failing variants.
 
 **What the statements must NOT assume.** The only hypotheses allowed in a staked signature are those written in the
-draft: instances, `N`, `2 ≤ N`, `2 ≤ card C`, `1 ≤ N ∧ N ≤ 3`, `N + 1 ≤ card M`, `∃ m m', a m ≠ a m'`,
-`∀ m, a m = 1 ∨ a m = -1`, and the non-vanishing of a sector state (`walker_sector_record`'s `hfg`). No hypothesis may
-state an occupation bound, a symmetry of the state, a closure or a count.
+draft: instances, `N`, `2 ≤ N`, `2 ≤ card C`, `1 ≤ N ∧ N ≤ 3`, `2 ≤ N ∧ N ≤ 3`, `N + 1 ≤ card M` (still regime
+only; L-FINE-EXCL says why it is forced), `∃ m m', a m ≠ a m'`, `∀ m, a m = 1 ∨ a m = -1`, the witness's eigenvalues
+(`walker_coherence_still`'s `hf`, `hg`), trace one (`joint_noread_blind`), and the non-vanishing of a sector state
+(`walker_sector_record`'s `hfg`). Positivity, trace one and sector membership appear within the JOINT statements'
+existentials, as properties of the witnesses, not as hypotheses. No hypothesis may state an occupation bound, a
+symmetry of the state, a closure or a count.
 
 The cited theorems' hypotheses that the file does NOT construct:
 
@@ -250,27 +301,55 @@ The ports on the six PAIR_B pulses at coincidence (`table_pair_ports`): six time
 tied to `ContactEndToEnd.Ports`; `port_count`'s 24 equals the "labelled, none" entry, and that equality is
 arithmetic, not a theorem on `Ports`.
 
-The rules read the owed theorems and this table, in this order: NOT-READ first, then NOT-DECIDED, then the rest, in
-the order written. Exactly one answer a rule (per Q1 reading for OCC3).
+The rules read the owed theorems and this table. Within each rule the answers are read in the order written, and
+the first that holds is the answer: NOT-READ first, then CONTROL-BROKEN (so a broken control is read before anything
+can hide it), then NOT-DECIDED, then the rest. Exactly one answer a rule (per Q1 reading for OCC3). "Instance" is as
+in section 3: one `N` and one sign.
 
-- Rule **READER**, read EXACT on proved or refuted statements:
+- Rule **READER**, read EXACT on proved or refuted instances, on one `A` for every occupant (Q3). Its reader
+  instances: `walker_kept_not_divisible` and `site_kept_not_divisible` (still; N = 1, 2, 3; two signs; 6 each),
+  `walker_kept_not_divisible_walk` and `site_kept_not_divisible_walk` (walk; N = 2, 3; two signs; 4 each). The
+  per-walker instances are the 10 of the two walker statements, the per-site instances the 10 of the two site ones.
   - NOT-READ if a gate of section 7 is red.
-  - NOT-DECIDED if any of `walker_kept_not_divisible`, `site_kept_not_divisible`, `walker_noread_divisible`,
-    `site_noread_divisible` is NOT DECIDED.
-  - CONTROL-BROKEN if `walker_noread_divisible` or `site_noread_divisible` is REFUTED: the definitions of the
-    channels are at fault, and the read stops.
-  - KEPT-NEEDED-BOTH if both reader theorems are PROVED: for both placements, the set's description without its
-    kept reader does not close frame to frame; the reader is needed in the state.
-  - KEPT-NEEDED-WALKER-ONLY if the per-walker one is PROVED and the per-site one REFUTED.
-  - KEPT-NEEDED-SITE-ONLY if the per-site one is PROVED and the per-walker one REFUTED.
-  - KEPT-NOT-NEEDED if both are REFUTED: on R the kept reader can be traced frame by frame without loss.
-- Rule **CONTENT**, read EXACT on proved or refuted statements:
-  - NOT-READ, NOT-DECIDED as above, on `walker_sector_record` and `site_sector_record`.
-  - CONTENT-REFUTED if either is REFUTED; the counterexample is reported as the content found.
-  - CONTENT-DIFFERS otherwise (both PROVED). The pair `(+,+)` against `(-,-)` at N = 2 is then erased per walker
+  - CONTROL-BROKEN if any instance of `walker_noread_divisible` or `site_noread_divisible` is REFUTED: the definitions
+    of the channels are at fault, and the read stops.
+  - NOT-DECIDED if any reader or control instance is NOT DECIDED or PROVED only WITH AN ADDED HYPOTHESIS (the
+    hypothesis named in the report).
+  - KEPT-NEEDED-BOTH if every reader instance is PROVED: for both placements and both regimes, the set's description
+    without its kept reader does not close frame to frame; the reader is needed in the state.
+  - KEPT-NEEDED-WALKER-ONLY if every per-walker instance is PROVED and every per-site instance REFUTED.
+  - KEPT-NEEDED-SITE-ONLY if every per-site instance is PROVED and every per-walker instance REFUTED.
+  - KEPT-NOT-NEEDED if every reader instance is REFUTED: on R the kept reader can be traced frame by frame without
+    loss, in both regimes.
+  - KEPT-NEEDED-PARTIAL otherwise: some instances PROVED and some REFUTED, not split by placement (at some `N` only,
+    in one sector only, or in one regime only). The report lists every instance each way. This answer goes to the
+    research lead before A9b uses either placement.
+- Rule **CONTENT**, read EXACT on proved or refuted instances of `walker_sector_record` (N = 1, 2, 3, two signs) and
+  `site_sector_record` (N = 1, 2, 3, two signs; it is stated at every `θ`, and an instance is read at every `θ`):
+  - NOT-READ as above. CONTROL-BROKEN if READER's controls are broken (the content uses the same operators).
+  - NOT-DECIDED if any instance is NOT DECIDED or PROVED only WITH AN ADDED HYPOTHESIS (named).
+  - CONTENT-DIFFERS if every instance is PROVED. The pair `(+,+)` against `(-,-)` at N = 2 is then erased per walker
     (multisets differ) and kept with factor `cos π = -1` per site at `π/12`: a phase imprinted between the branches.
+  - CONTENT-REFUTED if every instance of at least one of the two statements is REFUTED; the counterexamples are
+    reported as the content found.
+  - CONTENT-PARTIAL otherwise (some instances of a statement PROVED and some REFUTED); the instances are listed.
+- Rule **JOINT**, read EXACT on proved or refuted instances of `walker_joint_triple_sees` and
+  `site_joint_triple_sees` (N = 3, two signs each), on the walk's cell with the walk's travel:
+  - NOT-READ as above.
+  - CONTROL-BROKEN if `joint_noread_blind` is REFUTED: a record map tells states apart with the reader inert, so the
+    record maps are at fault.
+  - NOT-DECIDED if any instance or the control is NOT DECIDED or PROVED only WITH AN ADDED HYPOTHESIS (named).
+  - JOINT-TRIPLE-SEES-BOTH if all four instances are PROVED: per walker and per site, the kept reader holds a record
+    of the set of three that its pair marginals do not fix. The joint is measured, and it is not the pairs.
+  - JOINT-TRIPLE-SEES-WALKER-ONLY if both per-walker instances are PROVED and both per-site REFUTED.
+  - JOINT-TRIPLE-SEES-SITE-ONLY if both per-site instances are PROVED and both per-walker REFUTED.
+  - JOINT-PAIRS-SUFFICE if all four are REFUTED: on this cell the pairs of the set fix the triple's reader record, in
+    both placements.
+  - JOINT-PARTIAL otherwise (one sector only, or one placement proved and the other split); the instances are listed.
 - Rule **OCC3**, read EXACT on proved statements, on the N = 3 one-word rows, once with the walker (a) column and
-  once with the walker (b) column in place of the walker column:
+  once with the walker (b) column in place of the walker column. Its answer is a count already SEEN (every entry is
+  proved in the draft), not a prediction; it is staked so the record holds the reading, and no comparison rests on
+  it as a forecast.
   - OCC3-VOID if every entry is 0.
   - OCC3-LIVE if no entry is 0.
   - OCC3-SPLIT-BOTH if, within some cell and rule, the entries differ between 0 and non-zero across readers, AND,
@@ -300,17 +379,20 @@ plant failing.
 
 - **G1 BUILD**, split in two:
   - G1-local, which GATES the read: the frozen `lean/CIRISHolon/LocalState.lean` elaborates here with `lake env lean`,
-    0 errors and 0 `sorry`. Plant P-G1: the draft file, which carries 19 `sorry`; G1-local must report 19. The plant
+    0 errors and 0 `sorry`. Plant P-G1: the draft file, which carries 26 `sorry`; G1-local must report 26. The plant
     fails if G1-local passes the draft.
   - G1-CI, CONFIRMING only: the root imports the file and CI's Lean job passes with `full=true`. It needs a push, the
     research lead's word. If the push is withheld, the read stands on G1-local and says "CI not run".
 - **G2 AXIOM.** `print_axioms.sh` on the frozen file prints only `propext`, `Classical.choice`, `Quot.sound` for every
   theorem of section 3; after the root imports it, `Audit/AxiomAudit.lean` pins the same.
-  - Plant P-G2: `print_axioms.sh` run on the draft must print `sorryAx` for 20 declarations (seen 2026-12-19: 20 of
-    63). The plant fails if it prints fewer than 20.
+  - Plant P-G2: `print_axioms.sh` run on the draft must print `sorryAx` for 27 declarations (seen 2026-12-19 on
+    mend 2: 27 of 77). The plant fails if it prints fewer than 27.
 - **G3 PLANTS.** One false variant a block, each convicted two ways where both are written: its negation is a theorem
   in the file, and the false statement fails in its own `#guard_msgs` block, which expects the failure text
-  exactly. A plant fails if its false form checks, or if its negation does not.
+  exactly. A plant fails if its false form checks, or if its negation does not. P-H, P-H2 and P-HS are convicted on
+  the witness's coherence arithmetic; that this arithmetic is what the operator gives is the owed link
+  (`walker_coherence_still`, `site_sector_record`, `site_fresh_record`), and if a link is REFUTED its plant is void
+  and G3 is red.
 
   | plant | false claim | nonzero in | draft |
   |---|---|---|---|
@@ -324,8 +406,11 @@ plant failing.
   | P-F | a label charge commutes with the swap | the commutator at N = 2 | owed, with `labelCharge_not_relabel` |
   | P-F2 | a label-dependent pair `W` commutes with the swap | the commutator at N = 3 | owed, with `labelPair_not_relabel` |
   | P-G | a sector projector is the identity at N = 2 | `sectorProj .minus` on a constant labelling | owed, with `sectorProj_ne_one` |
-  | P-H | the kept per-walker reader is divisible on R | R's coherence at N = 1 between the `±1` modes: 0 against `3 sqrt 3/8` | owed, with `walker_kept_not_divisible` |
-  | P-H2 | the reader-free control computed with the reader active (`θ = π/12`) leaves kept and fresh equal | the same coherence, 0 against `3 sqrt 3/8` | owed, with `walker_kept_not_divisible`; it shows the control can fail |
+  | P-H | the kept per-walker reader is divisible on R (still) | the witness coherence, all `+1` against all `-1`: kept `cos(π/2)^N = 0` against fresh `(sqrt 3/2)^(3N)`, N = 1, 2, 3 | passing (`plant_H_convicted`, `plant_H_convicted_N2_N3`); link to the operator owed (`walker_coherence_still`) |
+  | P-H2 | the reader-free control computed with the reader active (`θ = π/12`) leaves kept and fresh equal | at `θ = 0` both are 1 (the control holds); at `π/12`, 0 against `(sqrt 3/2)^6` and `(sqrt 3/2)^9` (N = 2, 3) | passing (`plant_H2_convicted`); link owed as P-H |
+  | P-HS | the kept per-site reader is divisible on R (one fine site, still) | N = 2, `(+,+)` against `(-,-)`: kept `cos π = -1` against fresh `cos(π/3)^3 = 1/8`; N = 3, `(+,+,+)` against `(+,+,-)`: kept 0 against `(sqrt 3/2)^3` | passing (`plant_HS_convicted`); link owed (`site_sector_record`, `site_fresh_record`) |
+  | P-JT | the triple's reader record is fixed by its pair marginals | the even- and odd-parity records of three reader bits: equal pair marginals for every pair and pattern, 1 against 0 at the pattern 0 | passing (`plant_JT_convicted`, guard block 5) |
+  | P-HW | the kept reader is divisible on R in the walk regime | owed: no closed form is staked for the walk regime; G5 computes it at rational turns (section 8) and must find kept minus fresh nonzero there per walker | owed to G5, with `*_kept_not_divisible_walk` |
 
 - **G4 SIGNATURE AND BODY.** `conformance/unify/a9a_local_state/sigcheck.mjs` compares the frozen file with the draft
   at the frozen commit, token for token. It covers every theorem statement and the BODIES of `Carried`,
@@ -333,7 +418,9 @@ plant failing.
   `jointCount`, `exclModeCount`, `relabel`, `relabelMat`, `signC`, `sectorProj`, `liftIdx`, `liftMat`, `readOne`,
   `frameRead`, `labelRead`, `frameW`, `beat`, `attach0`, `traceW`, `keptW`, `freshBeatW`, `siteReadOne`,
   `siteFrameRead`, `siteLift`, `siteBeatMat`, `relabelS`, `sectorProjS`, `attach0S`, `traceS`, `keptS`,
-  `freshBeatS`, `onOne`, `pairEnc`, `onTwo`, `pairEncW`, `pairEncLab`, `siteFrame`, `siteBeat`. Gate condition: 0
+  `freshBeatS`, `onOne`, `pairEnc`, `onTwo`, `pairEncW`, `pairEncLab`, `siteFrame`, `siteBeat`, and (mend 2)
+  `WalkMode`, `walkTravel`, `walkBeatW`, `walkBeatS`, `keptStateW`, `keptStateS`, `pairMargW`, `pairMargR`,
+  `readersW`, `readersS`, `bit3`, `ones3`, `evenRec`, `oddRec`, `pairMarg8`. Gate condition: 0
   differences, apart from proofs that replace a `sorry`.
   - Plant P-K: `SiteReaders .perSite` with body `Unit`.
   - Plant P-L: `Carried .perWalker` with body `M`.
@@ -344,17 +431,36 @@ plant failing.
   written by an agent that has not seen the Lean file and is given section 8 (definitions in words, no counts). It:
   - builds the labelled amplitude space for N = 1, 2, 3 on the box: one word at 1 and 3 sites; 2 and 3 words at 1
     site only; readers none / site / walker; and the symmetrizer and antisymmetrizer, and the reading-(b) index;
-  - computes their ranks by exact Gaussian elimination, with no binomial formula;
+  - computes each sector projector's rank with no binomial formula, on SPARSE matrices (mend 2): exact, by checking
+    `Q Q = N! Q` entry by entry in integers for `Q = N! P` (so `P` is a projector) and reading rank `P` = trace `Q / N!`;
+    and independently, by sparse Gaussian elimination of `Q` over GF(p) for two primes `p > N!`
+    (`2^31 − 1`, `10^9 + 7`), which must agree with each other and with the exact rank. The dense BigInt Bareiss
+    elimination of mend 1 is dropped: timed at 4.1 s at side 300, 18.9 s at 450, 74.3 s at 600 (about `N^4.3`), it
+    extrapolated to about two hours and 5 to 8 GB at side 1,728;
   - builds the per-walker and per-site frame reads at rational turns `(cos, sin) = (4/5, 3/5)` and `(12/13, 5/13)`,
     with `A = σ_z` and `A = σ_x`;
   - checks the commutators with every relabelling;
   - computes `P T (1 - P)` for both sector projectors;
-  - computes R after the kept beat and after the fresh channel, and at `θ = 0`, on sector states, per placement.
+  - computes R after the kept beat and after the fresh channel, and at `θ = 0`, on sector states, per placement, in
+    the still regime and in the walk regime (the walk's cell, `walkTravel`, N = 2, 3);
+  - computes, on the walk's cell at N = 3, the pair marginals and the triple's reader record of the parity witnesses
+    (section 8) after the kept beat, per placement.
+
+  Every operator is kept sparse: at side 1,728 a frame's read has at most 8 nonzeros a column for diagonal `A`
+  (2 per occupant), the travel 1, and `K = U · attach0` at most 8 a column after the beat, so R costs at most
+  `1,728 × 8 × nnz(ρ)` exact products a frame. Measured on the projectors with this method by
+  `pilot_rank.mjs` (its author has seen the Lean, so it is a timing pilot, not G5): side 1,728, both sectors,
+  idempotence, trace and both primes, 24 ms in all; ranks 364 and 220, the table's entries. Box: unchanged, the
+  largest side stays 1,728 (walk's cell, one word, per walker, N = 3), and every entry of section 5 and every owed
+  theorem's instance in the box is then covered. The R and JOINT computations were not timed; their bound is the
+  count above. A run that passes one hour on this machine is stopped, and G5 is then red.
 
   Controls expected to give zero: (c1) the antisymmetrizer on two occupants in one carried mode; (c2) the commutator
   of the one-`A` read with each swap; (c3) `P T (1 - P)` for the sector projector; (c4) kept minus fresh on R at
-  `θ = 0`. Expected nonzero: the label-read commutator, the label-charge and label-pair commutators, kept minus fresh
-  on R at the rational turns.
+  `θ = 0`, both regimes; (c5) the reader records of the two parity witnesses at `θ = 0`. Expected nonzero: the
+  label-read commutator, the label-charge and label-pair commutators, kept minus fresh on R at the rational turns in
+  the still regime and per walker in the walk regime. Not forecast: kept minus fresh in the walk regime per site,
+  and the per-site parity witnesses' records; the instrument reports them.
 
   The gate is EXACT agreement with every integer of section 5 and with the truth of every owed theorem on the box.
   The rational turns are not `π/12`; the instrument checks the algebra and Lean's theorems cover the turn.
@@ -382,9 +488,19 @@ Its author receives this section and nothing else of the stake: no count, no Lea
 - R: readers start at bit 0, the beat acts, readers are traced out. Fresh channel: one frame with readers at 0, trace,
   repeat three times.
 - Multi-word labelled entries: occupants of word 1 take the first labels, word 2 the next, and so on.
+- The walk regime: three sites in a ring and two spins (6 modes). The travel moves spin 0 one site forward and spin
+  1 one site back, around the ring, every frame, before the read. Per site there are three site readers, one a site;
+  an occupant reads the reader of the site it is at after the travel.
+- Pair marginal of a three-occupant state: sum out one occupant (per walker, with its own reader bit); the other two
+  keep their order. Reader record: sum out every mode, keep the readers' bits (per walker the three walkers' bits;
+  per site the three sites' bits).
+- Parity witnesses (to be built and reported, not compared with a forecast): for a two-valued `A`, the uniform
+  mixtures, in a sector, of the symmetrized patterns of three eigenvalues with an even number of `-1`, and of those
+  with an odd number.
 
-The largest matrix side is `12^3 = 1,728` (walk's cell, one word, per walker, N = 3). A pilot rank at that side is
-timed before the freeze.
+The largest matrix side is `12^3 = 1,728` (walk's cell, one word, per walker, N = 3). Every matrix is kept sparse;
+ranks are read exactly from idempotence and the trace and checked by sparse elimination over two primes. A run that
+passes one hour is stopped.
 
 ## 9. Runs, surprises, cost
 
@@ -392,17 +508,18 @@ Three runs, as in the block. A proof check is deterministic, so what is varied i
 enumerator, the order and the Node version. A run that differs from another in any answer is itself a finding and
 stops the read.
 
-Surprises large enough to return to the research lead before anything is built on them: CONTROL-BROKEN;
-KEPT-NOT-NEEDED; either KEPT-NEEDED-*-ONLY; CONTENT-REFUTED; any of R2, R3 REFUTED; the enumerator differing from
+Surprises large enough to return to the research lead before anything is built on them: CONTROL-BROKEN (any
+rule); KEPT-NOT-NEEDED; either KEPT-NEEDED-*-ONLY; KEPT-NEEDED-PARTIAL; CONTENT-REFUTED; CONTENT-PARTIAL;
+JOINT-PAIRS-SUFFICE; JOINT-PARTIAL; any of R2, R3 REFUTED; the enumerator differing from
 Lean on any integer.
 
 Tasks, not durations:
 
 - the review of this mend;
-- the pilot rank at side 1,728;
+- the pilot rank at side 1,728: done in mend 2 (`pilot_rank.mjs`, 24 ms, sparse);
 - the freeze;
-- prove the 19 owed statements in `LocalState.lean`;
-- write the owed plants as `#guard_msgs` blocks;
+- prove the 26 owed statements in `LocalState.lean`;
+- write P-E, P-F, P-F2, P-G with their owed statements (P-H, P-H2, P-HS, P-JT are written);
 - write `sigcheck.mjs`;
 - have `enumerate.mjs` written separately;
 - add the verify.yml steps (sigcheck, enumerator);
@@ -420,7 +537,12 @@ Everything below was in view of the author before any freeze, and every comparis
   `θ = π/12`), which is ReadStack's kept and fresh results on R; at N = 2, 3 the forecast is the same arithmetic
   applied to one coherence of a sector state, done on paper and not proved.
 - CONTENT-DIFFERS is forecast from the same paper arithmetic (multisets per walker, `cos(3θΔΣ)` per site).
-- `site_pairs_blind_triple_sees` and `walker_pairs_see` were proved before staking.
+- `site_pairs_blind_triple_sees` and `walker_pairs_see` were proved before staking; mend 2 moves them to labelled
+  controls.
+- Mend 2: the JOINT forecast per walker (parity mixtures, equal pair marginals; worked on paper for `A` the spin sign
+  only); the plant arithmetic of P-H, P-H2, P-HS, P-JT (proved); `walk_meets_and_separates` (proved); the pilot's
+  ranks 364 and 220 at side 1,728 (equal to `table_walk`'s entries, already proved). No reader, content or JOINT
+  statement of the walk regime was computed.
 - The structural results (`sector_closed_of_relabel`, `active_exchange_eq_swap`) were proved before staking.
 - From the record, taken as generated: the labelled tiers (RCA-N-WALKER, RCA-CONTACT-TIER, RCA-COLLECTIVE-1,
   RCA-CLUSTER), RRA-1, EFFECTIVE-CONE-1 (a lesson only). None of their numbers enters a rule or a gate.
@@ -437,9 +559,9 @@ The three required rows come first. Each application to A9a is the study's own r
 | misfit | the lesson (MISFITS.md) | what went wrong in draft 2 (the readers) | what in THIS mend stops it |
 |---|---|---|---|
 | M-READER-LEFT-OUT (:97) | name the reader, say kept or fresh, say what is dropped | the reader was in the type but not in the closure statement: `beat_sector_closed` holds with the reader deleted; `freshProj` was not a fresh reader | The reader theorem is on R with the reader traced, kept against fresh as its own channel, and a reader-free control that must come out the other way. What is dropped with the fresh reader is said on R: the coherence the kept reader erases at the beat. |
-| M-LONE-READ-FOR-A-JOINT (:96) | show one thing alone cannot hold the quantity | content proved on labelled product eigenstates; per walker N = 2, 3 was N copies of N = 1 | Content on sector states (`walker_sector_record`: the multiset of the set; `site_sector_record`: the sum). The labelled theorems are named controls. |
-| M-JOINT-NOT-MEASURED (:98) | measure the joint, not reads one at a time | the joint of the readers was assumed to factor; no pairs-against-triple question | `site_pairs_blind_triple_sees` (per site: pairs blind to the global flip, the triple sees it), `walker_pairs_see` (per walker: pairs see the count). The analogue is CIRISOntology `Core/Third.lean` `pairwise_blind_to_parity` (:157) and `third_sees_parity` (:164), checked to exist there; not on the witness line because the audit resolves witnesses in this repository only. |
-| M-CONTROL-CANNOT-FAIL | a control with no failing outcome cannot fail | SIGN's branches and READER's closure branches could not fire | SIGN is now a structural theorem, not a rule. READER's branches turn on statements that can fail, beside a control (P-H2 shows the control fails with the reader active). |
+| M-LONE-READ-FOR-A-JOINT (:96) | show one thing alone cannot hold the quantity | content proved on labelled product eigenstates; per walker N = 2, 3 was N copies of N = 1; (fourth reader) the reader theorems themselves had no travel, so the beat was one rotation by `3θ` | Content on sector states (`walker_sector_record`: the multiset of the set; `site_sector_record`: the sum). The labelled theorems are named controls. Mend 2: the reader theorems are staked again on the walk's cell with the walk's travel between the reads (`*_kept_not_divisible_walk`, N = 2, 3), where occupants meet at a site reader and leave it (`walk_meets_and_separates`). The stake says plainly that the per-walker beat is a product over occupants for every travel, so per walker READER cannot see a meeting, and the set is read per walker in CONTENT and JOINT. |
+| M-JOINT-NOT-MEASURED (:98) | measure the joint, not reads one at a time | the joint of the readers was assumed to factor; (fourth reader) mend 1's joint theorem was already proved, read by no rule, with no failing branch and no plant, and its "pair" was a separate walk, not a marginal | Mend 2: the rule JOINT. On the walk's cell with the walk's travel, N = 3, per walker and per site: two sector states whose pair marginals (of the triple's own state) agree, and whose triple reader record after the kept beat differs (`walker_joint_triple_sees`, `site_joint_triple_sees`). Each answer can come true (TRIPLE-SEES per placement, PAIRS-SUFFICE, PARTIAL), with a control (`joint_noread_blind`) and a plant the gate convicts (P-JT). `site_pairs_blind_triple_sees` and `walker_pairs_see` are labelled controls, no longer the discharge. The analogue is CIRISOntology `Core/Third.lean` `pairwise_blind_to_parity` (:157) and `third_sees_parity` (:164), checked to exist there; not on the witness line because the audit resolves witnesses in this repository only. |
+| M-CONTROL-CANNOT-FAIL | a control with no failing outcome cannot fail | SIGN's branches and READER's closure branches could not fire; (fourth reader) NOT-DECIDED was read before CONTROL-BROKEN and could hide it | SIGN is now a structural theorem, not a rule. READER's branches turn on statements that can fail, beside a control (`plant_H2_convicted`, proved: the control's claim fails with the reader active). CONTROL-BROKEN is read before NOT-DECIDED in every rule. |
 | M-VACUOUS-SUCCESS | true of nothing reads as true | closure by symmetry read as a reader result | Symmetry lemmas are labelled STRUCTURAL and decide no branch. |
 | M-BOUND-HYPOTHESIS-UNMET | citing a theorem is not meeting its hypotheses | `fresh_not_closed` assumed `A² = 1` against `:124`'s `A² = P_on` | `readOne` is the dilation for `A³ = A`; the reader theorems state `A` diagonal `±1` as their regime. |
 | M-REGIME | every number carries its regime | the per-site content rested on `π/12` per occupant unsaid | `site_sector_record` at every `θ`; the reader theorems state their regime in the signature. |
@@ -497,9 +619,18 @@ Taken as generated, not re-checked, each with its limit:
 - Not claimed: that the multi-word rows of the table are sizes of a typed state space; they are the formula.
 - Not claimed: that `table_pair_ports` is a theorem on `ContactEndToEnd.Ports`; it is counted.
 - Not claimed: that `fresh_beat_N` is cell content; it is arithmetic.
-- Not claimed: that the per-site content holds at the walk's cell; it is stated at one fine site.
-- Not claimed: that per walker the triple holds something no pair holds; `walker_pairs_see` says the reverse, on
-  orthogonal records, resting on `walker_sector_record`.
+- Not claimed: that the per-site content holds at the walk's cell; it is stated at one fine site (L-SITE-CONTENT).
+- Not claimed: anything at the fine cell under exclusion at N = 2, 3 from the still-regime reader theorems
+  (L-FINE-EXCL: R there is one state or none).
+- Not claimed: that the per-walker READER registers a meeting of two occupants; the per-walker beat is a product over
+  occupants for every travel (section 2). Not decided about the set by READER per walker: anything that needs the
+  occupants to act on each other's readers. What the per-walker readers hold of the set is CONTENT's and JOINT's.
+- Not claimed: that the triple holds something no pair holds, per walker or per site; that is JOINT's owed read.
+  `walker_pairs_see` (pure patterns) and `site_pairs_blind_triple_sees` (separate walks) are labelled controls and
+  decide no branch.
+- Not claimed: that the walk's travel is the walk's whole step. `walkTravel` is the conditional shift on three sites
+  in a ring, a permutation of modes; the free step's other parts (`StraightLine.Step1`, `Drive.shiftFn`) are taken
+  as generated.
 - Not claimed: anything about a variable number of occupants in a cell; `N` is fixed.
 - Nothing about the encounter's form, its charge dependence, or the term at occupancy 3 and above (A9b's).
 - Not claimed: that any kernel runs this space.
@@ -528,7 +659,9 @@ over occupancies (or show the occupancy conserved by its encounter), and the tab
 | minus, per site | 2 for one word, 8 for two | 4 | one word: void at the fine cell, 160 at the walk's cell; the site record holds the sum (`site_sector_record`) |
 | plus (multiset) | 3 / 6 / 10 for one word under none / site / walker | as above | live at every cell: 4 / 8 / 20 (fine), 56 / 448 / 364 (walk's) |
 | labelled (no sign) | 4 / 8 / 16 | as above | live: 8 / 16 / 64 (fine), 216 / 1728 / 1728 (walk's); `pauli_cap`'s hypothesis is false of it |
-| READER answer | if KEPT-NEEDED for a placement, A9b's encounter must act on the state with that reader in it, and R alone is not a closed description for it | | |
+| READER answer | if KEPT-NEEDED for a placement, A9b's encounter must act on the state with that reader in it, and R alone is not a closed description for it; under KEPT-NEEDED-PARTIAL, only in the instances proved | | |
+| JOINT answer | if TRIPLE-SEES for a placement, A9b's occupancy-3 term must act on the triple's state and cannot be written from pair terms alone for that placement; under PAIRS-SUFFICE, A9b may write it from pairs on this cell | | |
+| named limits | L-FINE-EXCL: reader results at the fine cell only where `N + 1 ≤ card M`; L-SITE-CONTENT: the per-site sum record only at one fine site, no travel | | |
 | Q1, Q2, Q3 unruled | A9b is written for every survivor, or waits on the research lead's ruling | | |
 
 A9b's encounter must commute with relabelling (R3, in the two-body form `pairEncW` at least) on whatever space is
@@ -568,3 +701,22 @@ changed; every new statement elaborated before it was staked.
 | section 14 sign-to-count unconditional; one travel (3) | Section 14 marked conditional on `sector_rank_*`; the beat has `e1 e2 e3`. |
 | red leg steelman.l83 not addressed (3) | Section 13: outside A9a's edges, not stood on. |
 | reader 3's check of the numbers | Kept: no number was wrong; the "seen" marks stay. |
+
+## 16. What the fourth reader's holes changed (mend 1 to mend 2)
+
+A fourth reader, independent of the first three, read mend 1 (3599a31c) and said "fix first". Each hole and its mend.
+Every new statement elaborated before it was staked: `lake env lean CIRISHolon/LocalStateDraft.lean` exit 0, 0
+errors, 26 `sorry` (19 of mend 1 and 7 new owed statements); `print_axioms.sh`: 27 of 77 print `sorryAx`.
+
+| hole (fourth reader) | mend |
+|---|---|
+| 1. The reader theorems have no travel, so the beat is one rotation by `3θ` and per walker at N = 2, 3 is N copies of N = 1 | Both taken. New owed `walker_kept_not_divisible_walk` and `site_kept_not_divisible_walk`, N = 2, 3, on the walk's cell with the walk's travel `walkTravel` (the conditional shift on three sites, a permutation of modes) between the reads; `walk_meets_and_separates` (proved) shows occupants meet at one site and separate within the beat. READER reads both regimes. The stake also says plainly (section 2) that the per-walker beat is a product over occupants for every travel, so per walker READER cannot see a meeting; what that leaves undecided about the set is named in section 13, and the set is read per walker in CONTENT and JOINT. |
+| 2. `N + 1 ≤ card M` excludes the fine cell under exclusion at N = 2, 3; the per-site theorem is at `V = Unit` | The walk-regime theorems are on the walk's cell, 6 modes and three site readers (`V = Fin 3`), with no bound on the modes. The bound stays on the still-regime theorems, with its reason: at the fine cell under exclusion R in the sector is one state (N = 2) or none (N = 3), so the theorem would be false, not unproved. Named limits L-FINE-EXCL and L-SITE-CONTENT (section 2), in section 13 and in section 14 with what A9b may assume. |
+| 3. The joint is in name only: proved already, read by no rule, no failing branch, no plant, its pair a separate walk, per site only | The rule JOINT (stake block, section 5): `walker_joint_triple_sees`, `site_joint_triple_sees` (owed), on the walk's cell with travel, N = 3, both signs; the pairs are marginals of the triple's own state (`pairMargR`; per walker also after the kept beat, `pairMargW`), the record is the triple's reader record (`readersW`, `readersS`). Answers TRIPLE-SEES per placement or both, PARTIAL, PAIRS-SUFFICE, each reachable; control `joint_noread_blind`; plant P-JT convicted by `plant_JT_convicted` and guard block 5. The mend-1 theorems are labelled controls and no longer discharge M-JOINT-NOT-MEASURED. |
+| 4. Form: no branch for an added hypothesis; none for a result at some N or one sector; NOT-DECIDED before CONTROL-BROKEN; OCC3's line said `expected:`; Q3 not on READER's answer line | Every rule reads per instance (one `N`, one sign); an instance proved only with an added hypothesis counts NOT DECIDED with the hypothesis named; KEPT-NEEDED-PARTIAL, CONTENT-PARTIAL and JOINT-PARTIAL added; CONTROL-BROKEN read before NOT-DECIDED in READER, CONTENT and JOINT; `rule.OCC3.seen:`, and section 5 says OCC3 is a count already seen; READER's answer line carries "on one A for every occupant (Q3)". |
+| 5. P-H and P-H2 only owed | Written now as negation theorems: `plant_H_convicted` (N = 1, 2, 3), `plant_H_convicted_N2_N3`, `plant_H2_convicted` (N = 2, 3, holding at `θ = 0` and failing at `π/12`), and the per-site `plant_HS_convicted` (N = 2, 3). They convict on the witness's coherence; the link to the operator is staked as owed statements (`walker_coherence_still`, `site_fresh_record`, with `site_sector_record`), and a refuted link makes G3 red. Not written: a plant on the walk regime in Lean, since no closed form is staked there; P-HW is owed to G5. |
+| 6. A dense exact rank at side 1,728 extrapolated to about two hours and 5 to 8 GB | Method changed, box kept: sparse matrices; exact rank from `Q Q = N! Q` and the trace; sparse elimination over GF(2^31 − 1) and GF(10^9 + 7) as a check. Pilot `pilot_rank.mjs`: side 1,728, both sectors, 24 ms, ranks 364 and 220. R and JOINT are bounded by the sparsity count (section 7, G5), not timed. A G5 run past one hour is stopped and G5 is red. |
+
+Kept from mend 1, with the reason: the still-regime theorems (they carry the N = 1 tie to ReadStack and the closed
+forms the plants convict on); the content rule's theorems (the fourth reader raised nothing against them); OCC3's
+answers (proved counts; only the label changed to `seen:`).

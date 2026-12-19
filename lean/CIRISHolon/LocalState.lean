@@ -782,15 +782,218 @@ theorem sector_closed_of_relabel (ε : Sign) (T : Matrix (Fin N → C) (Fin N �
     sectorProj ε * T * (1 - sectorProj ε) = 0 :=
   closed_of_comm _ _ (sectorProj_idem ε) (comm_sectorProj ε T hT)
 
+/-! Second pass (2026-12-19): the rank of a sector projector is its trace; the trace counts the labelled lists that
+each relabelling fixes, with the sign; Burnside's lemma (plus) and the vanishing of the signed sum over a stabiliser
+that holds a transposition (minus) give the two counts. -/
+
+lemma rank_eq_trace_of_idem {ι : Type} [Fintype ι] [DecidableEq ι] (P : Matrix ι ι ℂ) (h : P * P = P) :
+    ((P.rank : ℕ) : ℂ) = P.trace := by
+  have hf : LinearMap.IsProj (LinearMap.range (Matrix.toLin' P)) (Matrix.toLin' P) := by
+    refine ⟨fun x => LinearMap.mem_range_self _ x, ?_⟩
+    rintro x ⟨y, rfl⟩
+    rw [← Matrix.toLin'_mul_apply, h]
+  have ht := hf.trace
+  rw [LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ ι), LinearMap.toMatrix_eq_toMatrix',
+    LinearMap.toMatrix'_toLin'] at ht
+  rw [ht, Matrix.rank]
+  rfl
+
+lemma trace_sectorProj (ε : Sign) :
+    (sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ).trace =
+      ((N.factorial : ℂ)⁻¹) * ∑ π : Equiv.Perm (Fin N),
+        signC ε π * ((Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card : ℂ) := by
+  unfold sectorProj
+  rw [Matrix.trace_smul, Matrix.trace_sum, smul_eq_mul]
+  congr 1
+  refine Finset.sum_congr rfl (fun π _ => ?_)
+  rw [Matrix.trace_smul, smul_eq_mul]
+  congr 1
+  simp only [Matrix.trace, Matrix.diag, relabelMat]
+  rw [Finset.sum_boole]
+
+omit [Fintype C] in
+lemma exists_perm_of_map {β : Type} [DecidableEq β] (u v : Fin N → β)
+    (h : Finset.univ.val.map u = Finset.univ.val.map v) : ∃ τ : Equiv.Perm (Fin N), ∀ i, v (τ i) = u i := by
+  have hc : ∀ c, Fintype.card {i // u i = c} = Fintype.card {i // v i = c} := by
+    intro c
+    have := congrArg (Multiset.count c) h
+    rw [Multiset.count_map, Multiset.count_map] at this
+    rw [Fintype.card_subtype, Fintype.card_subtype, Finset.card, Finset.card, Finset.filter_val,
+      Finset.filter_val]
+    have e1 : Multiset.filter (fun i : Fin N => u i = c) Finset.univ.val =
+        Multiset.filter (fun i : Fin N => c = u i) Finset.univ.val := Multiset.filter_congr (fun _ _ => eq_comm)
+    have e2 : Multiset.filter (fun i : Fin N => v i = c) Finset.univ.val =
+        Multiset.filter (fun i : Fin N => c = v i) Finset.univ.val := Multiset.filter_congr (fun _ _ => eq_comm)
+    rw [e1, e2]
+    convert this
+  exact ⟨Equiv.ofFiberEquiv (fun c => Fintype.equivOfCardEq (hc c)), fun i => Equiv.ofFiberEquiv_map _ i⟩
+
+/-- The multiset of a labelled list. -/
+def symOf (x : Fin N → C) : Sym C N := ⟨Finset.univ.val.map x, by simp⟩
+
+omit [Fintype C] [DecidableEq C] in
+lemma symOf_relabel (x : Fin N → C) (π : Equiv.Perm (Fin N)) : symOf (relabel π x) = symOf x := by
+  apply Subtype.ext
+  show Finset.univ.val.map (x ∘ π.symm) = Finset.univ.val.map x
+  rw [← Multiset.map_map]
+  simp
+
+omit [Fintype C] in
+lemma symOf_surj : Function.Surjective (symOf : (Fin N → C) → Sym C N) := by
+  rintro ⟨s, hs⟩
+  obtain ⟨l, rfl⟩ := Quot.exists_rep s
+  have hl : l.length = N := by simpa using hs
+  refine ⟨fun i => l.get (Fin.cast hl.symm i), Subtype.ext ?_⟩
+  have : List.ofFn (fun i : Fin N => l.get (Fin.cast hl.symm i)) = l := by
+    rw [← List.ofFn_congr hl, List.ofFn_get]
+  show Finset.univ.val.map (fun i : Fin N => l.get (Fin.cast hl.symm i)) = Quot.mk _ l
+  rw [Fin.univ_val_map, this]
+  rfl
+
+omit [Fintype C] in
+lemma symOf_eq_iff (x y : Fin N → C) : symOf x = symOf y ↔ ∃ π : Equiv.Perm (Fin N), x = relabel π y := by
+  constructor
+  · intro h
+    obtain ⟨τ, hτ⟩ := exists_perm_of_map x y (congrArg Subtype.val h)
+    refine ⟨τ.symm, funext fun i => ?_⟩
+    simp [relabel, ← hτ]
+  · rintro ⟨π, rfl⟩
+    exact symOf_relabel y π
+
+/-- **Burnside, for the relabelling**: the fixed lists of the relabellings, summed, are `N!` times the multisets. -/
+lemma sum_card_fixed_relabel :
+    ∑ π : Equiv.Perm (Fin N), (Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card =
+      Fintype.card (Sym C N) * N.factorial := by
+  classical
+  letI : MulAction (Equiv.Perm (Fin N)) (Fin N → C) := arrowAction
+  have hsm : ∀ (π : Equiv.Perm (Fin N)) (x : Fin N → C), π • x = relabel π x := fun _ _ => rfl
+  have hfix : ∀ π : Equiv.Perm (Fin N),
+      (Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card =
+        Fintype.card (MulAction.fixedBy (Fin N → C) π) := by
+    intro π
+    rw [Fintype.card_subtype]
+    congr 1
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, MulAction.mem_fixedBy, hsm]
+    exact eq_comm
+  simp_rw [hfix]
+  rw [MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group, Fintype.card_perm, Fintype.card_fin]
+  congr 1
+  apply Fintype.card_congr
+  refine Equiv.ofBijective (Quotient.lift symOf (fun a b hab => ?_)) ⟨?_, ?_⟩
+  · obtain ⟨π, hπ⟩ := hab
+    rw [← hπ]; exact symOf_relabel b π
+  · intro p q hpq
+    induction p using Quotient.inductionOn
+    induction q using Quotient.inductionOn
+    apply Quotient.sound
+    obtain ⟨π, hπ⟩ := (symOf_eq_iff _ _).1 hpq
+    exact ⟨π, hπ.symm⟩
+  · intro s
+    obtain ⟨x, rfl⟩ := symOf_surj s
+    exact ⟨Quotient.mk _ x, rfl⟩
+
+/-- On a list with a repeated mode the signed count over its stabiliser is zero; on an injective list it is one. -/
+lemma sum_sign_stab (x : Fin N → C) :
+    ∑ π : Equiv.Perm (Fin N), (if x = relabel π x then ((Equiv.Perm.sign π : ℤ) : ℂ) else 0) =
+      if Function.Injective x then 1 else 0 := by
+  by_cases hx : Function.Injective x
+  · rw [if_pos hx, Finset.sum_eq_single 1]
+    · simp [relabel]
+    · intro π _ hπ
+      rw [if_neg]
+      intro h
+      apply hπ
+      ext i
+      have := congrFun h (π i)
+      simp only [relabel, Function.comp, Equiv.symm_apply_apply] at this
+      simpa using congrArg Fin.val (hx this)
+    · intro h; exact absurd (Finset.mem_univ _) h
+  · rw [if_neg hx]
+    obtain ⟨i, j, hij, hne⟩ : ∃ i j, x i = x j ∧ i ≠ j := by
+      unfold Function.Injective at hx; push_neg at hx; exact hx
+    let t := Equiv.swap i j
+    have ht : relabel t x = x := by
+      funext k
+      simp only [relabel, Function.comp, Equiv.symm_swap, t]
+      by_cases hki : k = i
+      · subst hki; rw [Equiv.swap_apply_left, hij]
+      · by_cases hkj : k = j
+        · subst hkj; rw [Equiv.swap_apply_right, hij]
+        · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
+    have key : ∑ π : Equiv.Perm (Fin N), (if x = relabel π x then ((Equiv.Perm.sign π : ℤ) : ℂ) else 0) =
+        - ∑ π : Equiv.Perm (Fin N), (if x = relabel π x then ((Equiv.Perm.sign π : ℤ) : ℂ) else 0) := by
+      have e1 := Equiv.sum_comp (Equiv.mulRight t)
+        (fun π : Equiv.Perm (Fin N) => if x = relabel π x then ((Equiv.Perm.sign π : ℤ) : ℂ) else 0)
+      have e2 : ∑ π : Equiv.Perm (Fin N), (if x = relabel (π * t) x then ((Equiv.Perm.sign (π * t) : ℤ) : ℂ) else 0) =
+          - ∑ π : Equiv.Perm (Fin N), (if x = relabel π x then ((Equiv.Perm.sign π : ℤ) : ℂ) else 0) := by
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl (fun π _ => ?_)
+        have hrel : relabel (π * t) x = relabel π x := by rw [← relabel_mul, ht]
+        rw [hrel, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hne]
+        split_ifs <;> simp
+      simp only [Equiv.coe_mulRight] at e1
+      exact e1.symm.trans e2
+    linear_combination key / 2
+
+lemma sum_card_fixed_relabel_sign :
+    ∑ π : Equiv.Perm (Fin N), ((Equiv.Perm.sign π : ℤ) : ℂ) *
+        ((Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card : ℂ) =
+      ((Fintype.card {s : Finset C // s.card = N} * N.factorial : ℕ) : ℂ) := by
+  have h1 : ∀ π : Equiv.Perm (Fin N), ((Equiv.Perm.sign π : ℤ) : ℂ) *
+      ((Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card : ℂ) =
+      ∑ x : Fin N → C, (if x = relabel π x then ((Equiv.Perm.sign π : ℤ) : ℂ) else 0) := by
+    intro π
+    rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_comm]
+  simp_rw [h1]
+  rw [Finset.sum_comm]
+  simp_rw [sum_sign_stab]
+  rw [Finset.sum_boole]
+  congr 1
+  have hcard : (Finset.univ.filter (fun x : Fin N → C => Function.Injective x)).card = Fintype.card (Fin N ↪ C) := by
+    rw [← Fintype.card_subtype]
+    exact Fintype.card_congr (Equiv.subtypeInjectiveEquivEmbedding (Fin N) C)
+  rw [hcard, Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_finset_len, Nat.descFactorial_eq_factorial_mul_choose,
+    mul_comm]
+
 /-- OWED. **A space that carries the exchange sign**: the plus sector of the labelled amplitudes has the size of the
     multiset index, the minus sector that of the exclusion index. -/
 theorem sector_rank_plus :
     (sectorProj .plus : Matrix (Fin N → C) (Fin N → C) ℂ).rank = Fintype.card (SetIdx C N .multiset) := by
-  sorry
+  have h := rank_eq_trace_of_idem _ (sectorProj_idem (C := C) (N := N) .plus)
+  rw [trace_sectorProj] at h
+  have hs : (∑ π : Equiv.Perm (Fin N), signC Sign.plus π *
+      ((Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card : ℂ)) =
+      ((Fintype.card (Sym C N) * N.factorial : ℕ) : ℂ) := by
+    simp only [signC, one_mul]
+    rw [← Nat.cast_sum, sum_card_fixed_relabel]
+  rw [hs] at h
+  have hc : Fintype.card (SetIdx C N .multiset) = Fintype.card (Sym C N) := Fintype.card_congr (Equiv.refl _)
+  rw [hc]
+  apply Nat.cast_injective (R := ℂ)
+  rw [h]
+  have hfac : (N.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero N
+  push_cast
+  field_simp
 
 theorem sector_rank_minus :
     (sectorProj .minus : Matrix (Fin N → C) (Fin N → C) ℂ).rank = Fintype.card (SetIdx C N .exclusion) := by
-  sorry
+  have h := rank_eq_trace_of_idem _ (sectorProj_idem (C := C) (N := N) .minus)
+  rw [trace_sectorProj] at h
+  have hs : (∑ π : Equiv.Perm (Fin N), signC Sign.minus π *
+      ((Finset.univ.filter (fun x : Fin N → C => x = relabel π x)).card : ℂ)) =
+      ((Fintype.card {s : Finset C // s.card = N} * N.factorial : ℕ) : ℂ) := by
+    simp only [signC]
+    exact sum_card_fixed_relabel_sign
+  rw [hs] at h
+  have hc : Fintype.card (SetIdx C N .exclusion) = Fintype.card {s : Finset C // s.card = N} :=
+    Fintype.card_congr (Equiv.refl _)
+  rw [hc]
+  apply Nat.cast_injective (R := ℂ)
+  rw [h]
+  have hfac : (N.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero N
+  push_cast
+  field_simp
 
 /-- OWED. At two or more occupants and two or more carried modes neither sector projector is the identity. -/
 theorem sectorProj_ne_one (ε : Sign) (hN : 2 ≤ N) (hC : 2 ≤ Fintype.card C) :

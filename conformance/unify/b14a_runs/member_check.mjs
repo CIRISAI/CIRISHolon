@@ -1,5 +1,5 @@
 // B14a rule MEMBER's instrument, member_check (B14A_SPECIES_STAKE.md, frozen at 19c80c22,
-// section 4.4; gate G6 in section 8).
+// section 4.4; gate G6 in section 8; amendment 2 for the joint run).
 //
 // From the repository root:
 //   node conformance/unify/b14a_runs/member_check.mjs
@@ -217,13 +217,15 @@ const c = result.charged.answer, t = result.transverse.answer;
 let set;
 if ((c === "NO-CANDIDATE" && t !== "FILLED-BY-WORDS") || (t === "NO-CANDIDATE" && c !== "FILLED-BY-WORDS")) set = "NO-CANDIDATE";
 else if (c === "FILLED-BY-WORDS" && t === "FILLED-BY-WORDS") {
-  const places = (r) => (r.grounds || []).filter((g) => g.role === "run" && g.ref && g.ref.place)
-    .map((g) => [g.ref.place.repo, g.ref.place.commit, g.ref.place.path].join(" @ "));
+  // amendment 2: a run is named by a pinned ref, the same file digest or the same place
+  const places = (r) => (r.grounds || []).filter((g) => g.role === "run" && g.ref && (g.ref.place || g.ref.file))
+    .map((g) => g.ref.file ? `file ${g.ref.file.alg}:${g.ref.file.value}`
+      : "place " + [g.ref.place.repo, g.ref.place.commit, g.ref.place.path].join(" @ "));
   let joint = null;
   for (const a of result.charged.fillers) for (const b of result.transverse.fillers) {
     const pb = new Set(places(b));
     const shared = places(a).find((p) => pb.has(p));
-    say(`run places compared: ${a.id} [${places(a).join("; ") || "none"}] with ${b.id} [${places(b).join("; ") || "none"}]; reader lines R.1 to R.3 met by both`);
+    say(`run refs compared: ${a.id} [${places(a).join("; ") || "none"}] with ${b.id} [${places(b).join("; ") || "none"}]; reader lines R.1 to R.3 met by both`);
     if (shared && !joint) joint = shared;
   }
   set = joint ? "BOTH-FILLED" : "BOTH-FILLED-APART";

@@ -1,5 +1,5 @@
 // B14a gate G6, the planted records for member_check (B14A_SPECIES_STAKE.md, frozen at
-// 19c80c22, section 8 G6). From the repository root:
+// 19c80c22, section 8 G6; amendment 2 for R-apart and R-joint). From the repository root:
 //   node conformance/unify/b14a_runs/member_plants.mjs [--forward study/forward]
 // For each scenario it copies the forward folder to a temporary folder, adds the scenario's
 // planted records (each held asserted, kind fact, strength measured, each tied by a use
@@ -18,7 +18,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const FORWARD = arg("--forward", "study/forward");
 const AUTHOR = "CIRISHolon forward study, Claude Fable 5.2 (B14a G6 plant)";
-const FREEZE = "19c80c220138ff042dc935a9619c63285b2a9d71";
 
 const B5_SAYS = "On the common read's state a full-zone search found the charged pole isolated with nonzero residue and a stable projector overlap on L = 6 to 24; spin from the projector under rotations, statistics from exchange, residue with its bound.";
 const B8_SAYS = "On the same state a full-zone search found a gapless pole of the transverse propagator, with residue, damping and projector overlap, independent of Z_B/Z_E.";
@@ -41,8 +40,6 @@ function fileGround(dir, name) {
   fs.writeFileSync(path.join(dir, name), body);
   return { role: "run", ref: { file: { alg: "sha-256", value: crypto.createHash("sha256").update(body).digest("hex") } }, how: "planted" };
 }
-// a run ground as the stake's joint condition names it: a place
-const placeGround = (p) => ({ role: "run", ref: { place: { repo: "CIRISAI/CIRISHolon", commit: FREEZE, path: p } }, how: "planted" });
 
 const scenarios = [];
 B5_SPELLINGS.forEach((t, i) => scenarios.push({ name: `R+ B5 spelling ${i + 1}`, member: "charged", want: "FILLED-BY-WORDS",
@@ -55,12 +52,13 @@ scenarios.push({ name: "R-neg (statistics not from exchange)", member: "charged"
   recs: (d) => [[statement("b14a.g6.plant.rneg", B5_SAYS.replace("statistics from exchange", "statistics not from exchange"), READER_WHEN, fileGround(d, "run_b5.txt")), "B5"]] });
 scenarios.push({ name: "R-reader (a fresh reader each frame)", member: "charged", want: "OWED-READER",
   recs: (d) => [[statement("b14a.g6.plant.rreader", B5_SAYS, "PLANTED record for gate G6, not a finding. Read by a fresh reader each frame.", fileGround(d, "run_b5.txt")), "B5"]] });
-scenarios.push({ name: "R-apart (B5 R+ and B8 R+, run grounds at different places)", member: "set", want: "BOTH-FILLED-APART",
-  recs: () => [[statement("b14a.g6.plant.apart.b5", B5_SAYS, READER_WHEN, placeGround("conformance/unify/b14a_runs/plants/run_A.txt")), "B5"],
-    [statement("b14a.g6.plant.apart.b8", B8_SAYS, READER_WHEN, placeGround("conformance/unify/b14a_runs/plants/run_B.txt")), "B8"]] });
-scenarios.push({ name: "R-joint (B5 R+ and B8 R+, one run place)", member: "set", want: "BOTH-FILLED",
-  recs: () => [[statement("b14a.g6.plant.joint.b5", B5_SAYS, READER_WHEN, placeGround("conformance/unify/b14a_runs/plants/run_J.txt")), "B5"],
-    [statement("b14a.g6.plant.joint.b8", B8_SAYS, READER_WHEN, placeGround("conformance/unify/b14a_runs/plants/run_J.txt")), "B8"]] });
+// amendment 2: the joint plants name their runs by file digest (a place ground cannot hold)
+scenarios.push({ name: "R-apart (B5 R+ and B8 R+, run grounds on files of different digests)", member: "set", want: "BOTH-FILLED-APART",
+  recs: (d) => [[statement("b14a.g6.plant.apart.b5", B5_SAYS, READER_WHEN, fileGround(d, "run_A.txt")), "B5"],
+    [statement("b14a.g6.plant.apart.b8", B8_SAYS, READER_WHEN, fileGround(d, "run_B.txt")), "B8"]] });
+scenarios.push({ name: "R-joint (B5 R+ and B8 R+, one run file)", member: "set", want: "BOTH-FILLED",
+  recs: (d) => [[statement("b14a.g6.plant.joint.b5", B5_SAYS, READER_WHEN, fileGround(d, "run_J.txt")), "B5"],
+    [statement("b14a.g6.plant.joint.b8", B8_SAYS, READER_WHEN, fileGround(d, "run_J.txt")), "B8"]] });
 
 let convicted = 0;
 for (const sc of scenarios) {
@@ -76,7 +74,7 @@ for (const sc of scenarios) {
   const res = spawnSync("node", [path.join(here, "member_check.mjs"), "--forward", fwd], { encoding: "utf8", maxBuffer: 1 << 28 });
   fs.rmSync(tmp, { recursive: true, force: true });
   const lines = (res.stdout || "").split("\n");
-  const plantLines = lines.filter((l) => l.includes("b14a.g6.plant"));
+  const plantLines = lines.filter((l) => l.includes("b14a.g6.plant") || l.startsWith("one joint run"));
   const pick = sc.member === "set" ? lines.find((l) => l.startsWith("SET: ")) : lines.find((l) => l.startsWith(`MEMBER ${sc.member}: `));
   const got = pick ? pick.replace(/^(SET|MEMBER \w+): /, "").split(" ")[0] : `NO ANSWER (exit ${res.status})`;
   const ok = got === sc.want;

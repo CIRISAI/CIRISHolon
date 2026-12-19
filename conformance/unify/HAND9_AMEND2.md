@@ -1,36 +1,39 @@
-# HAND-9 amendment 2 (draft for the research lead): the survey on `f = 9`, and what the stake's rules give
+# HAND-9 amendment 2, as ruled by the research lead: the survey on `f = 9`, G-Z0 removed, the balls' interiors left to the balls, the stencil's step
 
-Committed alone, before any integral of the carrier on `f = 9`. It records the survey that `HAND9_STAKE.md` section 3
-("The survey, before any carrier integral"; "The node balls") requires, and applies the stake's rules to it. It changes
-no rule, gate, bar, plant or branch of the stake (frozen at `a8826ed8`) or of amendment 1 (`a823b253`). Referee:
-`holon_unify::hand6` with `Form::K9`, through `engine/crates/holon-kernel-ref/examples/hand9_survey.rs` (dd0bba5d);
-records `conformance/unify/hand9_runs/SURVEY_K9.txt` and `SURVEY_F0_check.txt` at dd0bba5d; `lam = 1`, the record's
-start.
+2026-12-18. Committed alone, before any integral of the carrier on `f = 9`. It records the survey that
+`HAND9_STAKE.md` section 3 ("The survey, before any carrier integral"; "The node balls") requires and the research
+lead's rulings on it. It amends the stake (frozen at `a8826ed8`) and amendment 1 (`a823b253`) in section 4 below and
+nowhere else. Referee: `holon_unify::hand6` with `Form::K9`, through
+`engine/crates/holon-kernel-ref/examples/hand9_survey.rs` at 11dc70b8; records in `conformance/unify/hand9_runs/`:
+`SURVEY_K9.txt` (`lam = 1`, the record's start), `SURVEY_K9_ownball.txt` (beside), `SURVEY_K9_lam0082.txt`,
+`SURVEY_F0_check.txt`, all at 11dc70b8, and `PZ0_PRECHECK_K9.txt` (8b9cd521).
 
 ## 1. Seen when this was written
 
 The stake and amendment 1; G-K0 green on the WebAssembly forks; G-K2 green under amendment 1 (`gk2_amend1.txt`);
-G-K3, G-K4, G-K5 green with their plants convicted; G-K1 green at 200 pairs (`hand9_runs/gk1_200/gk1.txt`); two
-surveys, below. No integral of the carrier, no value of the point, of `S` or of the electron's integrand on
-`f = 9, 10, 11`.
+G-K3, G-K4, G-K5 green with their plants convicted; G-K1 green at 200 pairs with P-K1a and P-K1b convicted
+(`hand9_runs/gk1_200/`, be5dc357); three surveys, below. No integral of the carrier, no value of the point, of `S` or
+of the electron's integrand on `f = 9, 10, 11` has been taken.
 
-**Two surveys were seen, and the search changed between them.**
-- **The first** (`SURVEY_K9.txt` at dcdd55f3) searched the half-gap's minima with HAND-6's procedure over the whole
-  zone and then dropped the minima that fell in a ball's core. It read: 30 minima, 4 outside the cores (least
-  `0.16811`); the cores' spheres `0.03849`, so `g_f = 0.03849`; strips through the minima `0.05301`, the family
-  `0.02703`, the ridge points `0.02488`, so `delta = 0.02488`; `N = 736, 704, 672`, `3.99e8` exterior points at
-  `N`; the ridge clause on all 20 points: least half-gap `0.0365`, "half-gap >= g_f: false".
-- **The second** (9bec479f) searched the exterior itself, with the cores' points left out of the grid and every step
-  into a core refused, as `HAND9_STAKE.md` section 3 ("G-Z0's minima and strip search excludes `r_n < R_n/2`")
-  writes it. Its minima lie on the cores' spheres, and the strips through them reach the balled nodes' own complex
-  zeros: `delta = 0.00299`. It also left out of the ridge clause the 2 of HAND-1's points that fall in a core, which
-  turned the clause true. That exclusion is not the stake's (the stake leaves the cores out of the minima and strip
-  search only) and is withdrawn here: the ridge clause is read below on all 20 points, as staked (dd0bba5d prints
-  both; the 18-point reading is beside and decides nothing).
+**Three surveys were seen, and the search changed between them.**
+- **The first** (`SURVEY_K9.txt` at dcdd55f3) searched the half-gap's minima over the whole zone with HAND-6's
+  procedure and then dropped the minima in a ball's core: `g_f = 0.03849`; strips through the minima `0.05301`, the
+  family `0.02703`, the ridge points `0.02488`; `delta = 0.02488`; `N = 736, 704, 672`; the ridge clause on all 20
+  points read false (least half-gap `0.0365`).
+- **The second** (9bec479f, with dd0bba5d printing the ridge clause on all 20 points) searched the exterior itself,
+  the cores' points left out and every step into a core refused: 74 minima, 67 on the cores' spheres; the strips
+  through them reach the balled nodes' own complex zeros, `delta = 0.00299`, `N = 5920, 5888, 5856`, `2.07e11`
+  exterior points at `N`; the ridge clause RED on all 20 points; G-Z0's `0.05` NOT READ.
+- **The third** (11dc70b8) applies the rulings below: each strip's complex zero is placed by its real part, and a zero
+  in a ball's core is the ball's. `delta = 0.02888`, `N = 640, 608, 576`.
 
-**The referee's check on F0**, through the same code with no node left out: `g = 0.11104`, `delta = 0.06864`,
-`N = 288, 256, 224`, G-Z3's forecast `1.98e-6, 2.35e-7, 2.77e-8`, the denominator bound `4.5574`, the ridges' smallest
-bound `1.2578`: HAND-8 amendment 2's numbers.
+**Disclosure.** The research lead made rulings 1 and 2 with the first two surveys seen, knowing which way each moves
+the grid (`N = 5920` against about `350`). The lead's first ruling set `delta = 0.05301`, the strip through the minima
+off the cores' spheres alone; the third survey showed the rule gives `0.02888`, and the lead ruled that the rule
+stands with no further change (section 3). No integral on `f = 9` had been taken at any ruling.
+
+**The referee's check on F0** (no node balled): `g = 0.11104`, `delta = 0.06864`, `N = 288, 256, 224`, G-Z3's
+forecast `1.98e-6, 2.35e-7, 2.77e-8`, the denominator bound `4.5574`: HAND-8 amendment 2's numbers.
 
 ## 2. The node balls
 
@@ -53,76 +56,81 @@ At `(pi, pi, pi)`, `r_0 = 3.378e-6` and the ball takes 17 shells (33 step-halved
 points under the rule and `91,029,504` under the step-halved rule. G-Z8 (i)'s ball bounds `1 / (2 sin(0.99 g_n))` run
 `5.24` to `1.40e4` (`SURVEY_K9.txt`, one line a ball).
 
-## 3. The exterior, the balls' cores `r_n < R_n / 2` left out
+## 3. The exterior (`SURVEY_K9.txt`, 11dc70b8)
 
 - **The minima.** The `60^3` grid with the cores' points left out, each grid minimum polished with every step into a
-  core refused: 74 minima, 67 of them on a core's sphere. The least is `0.03850`, on the sphere of the `theta eps`
-  node 26; the cores' spheres sampled `48 x 96` give `0.03849`. The 7 minima off the spheres are at least `0.16811`
-  (dd0bba5d).
-  **`g_f = 0.03849`.**
-- **The strips.** Through all the exterior's minima `0.00299`, 3 not converged (the axis lines through the minima on
-  a sphere reach the node's own complex zero); through the 7 off the spheres `0.05301`; the `3 x 48^2` family
-  `0.02703` (1 % `0.0407`, median `0.4700`, 353 of 6,912 lines not converged); through HAND-1's ridge points
-  `0.02488`. **`delta = 0.00299`.**
-- **The grid** from `delta` by the stake's rule: `N = 5920, 5888, 5856`, `2.07e11` exterior points at `N`.
+  core refused: 74 minima, 67 on a core's sphere, least `0.03850` (the `theta eps` node 26); the spheres sampled
+  `48 x 96` give `0.03849`; the 7 off the spheres are at least `0.16811`. **`g_f = 0.03849`.**
+- **The strips, a balled node's own zero left to its ball.** Through the minima `0.03822` (193 zeros in a core left
+  out, 3 not converged); the `3 x 48^2` family `0.02888` (174 left out, 353 not converged; 1 % `0.0432`, median
+  `0.4767`); through the 18 ridge points outside the cores `0.04789`. **`delta = 0.02888`**, the family's line whose
+  zero lies at `(-0.2500, 0.1875, 0.1875) pi`, `r_n / R_n = 0.647` from node 26: in that ball, outside its core.
+- **Why `0.05301` is not the rule's value.** `0.05301` is the strip through the 7 minima off the spheres alone. The
+  rule leaves out only the zeros in a ball's core; the family's and the minima's other zeros count. Beside, deciding
+  nothing (`SURVEY_K9_ownball.txt`): with a zero anywhere in a ball counted as the ball's, the family gives `0.02987`
+  at `(0.1042, -0.3131, 0.1042) pi`, `r_n / R_n = 2.300` from node 23, outside every ball; the grid is `N = 640` there
+  too.
+- **The grid** by the stake's rule, `N' = 32 ceil(17.5 / (32 delta))`, `N = N' + 32`, `N'' = N - 64`:
+  **`N = 640, N' = 608, N'' = 576`**, `2.62e8` exterior points at `N`; G-Z3's forecast `9.66e-8` at `N`, `2.37e-7`
+  at `N'`, `5.82e-7` at `N''`.
 - **G-Z8 (i), the exterior:** `r_c = 0.1`, bar `0.99 g_f = 0.03810`, denominator bound `13.1249`.
-- **The ridges, as staked, on all 20 of HAND-1's points.** The half-gap minus the bound is at least `3.139e-3`
-  (`>= -1e-12`). The smallest bound is `0.0333`, below `0.95`, so the ridges are held by the strip, as HAND-8
-  amendment 2 rules for F3: the ridge strip `0.02488` is above `delta` (true), and the ridges' least half-gap must be
-  above `g_f`: `0.0365` against `0.03849`, **false**. 2 of the 20 points (the polished off-axis ends) lie in a
-  ball's core; beside, deciding nothing, the other 18 read least half-gap `0.1064`, bound `0.0773`.
-- **`max |d_j m|`** on a `64^3` grid is `2.16026`, at `(-0.0156, -0.7344, 0.1094) pi`; the series-side stencil bound
-  `0.5 max |d_j m| 2^-10 = 1.055e-3`, against HAND-6's `< 1e-3`. The `64^3` sample gives a lower
-  estimate of the maximum.
-- **The origin's gap law.** At `|k| = 0.1` the half-gap over 4,000 directions is `0.29983` to `0.30793`; the least over
-  directions is within `4.12e-3` of `3 |k|` out to `|k| = 0.27`, and every direction within `9.703e-2` (F0, the same
-  code: `1.42e-3` and `5.369e-3`). Owed: the stake's "origin's gap-law window re-derived with this form's quadratic
-  form" (`HAND9_STAKE.md` section 3, the survey); this survey prints the numbers and does not derive the window.
+- **The ridges, the 18 of HAND-1's 20 points outside the cores** (the 2 in a core are the ball's): least half-gap
+  `0.1064`, the half-gap minus the bound at least `1.199e-2`, smallest bound `0.0773`, ridge strip `0.04789`.
+- **`max |d_j m|`** (central differences at `1e-5`): the `128^3` grid `2.17229`; the 40 largest polished by a
+  pattern search to **`2.18200`** at `(0.0091, -0.7324, 0.0954) pi`; the largest `|grad d_j m|` sampled `12.0998`;
+  over the continuum, the grid's value plus `(sqrt 3 / 2)` of the spacing times twice that, **`3.2010`**. F0, the same
+  code: polished `1.73205`, bound `1.9584`.
+- **The origin's gap law.** At `|k| = 0.1` the half-gap over 4,000 directions is `0.29983` to `0.30793`; the least
+  over directions is within `4.12e-3` of `3 |k|` out to `|k| = 0.27`, every direction within `9.703e-2` (F0:
+  `1.42e-3` and `5.369e-3`). Owed: the window re-derived with this form's quadratic form (`HAND9_STAKE.md` section 3,
+  the survey); this survey prints the numbers.
 
-## 4. The stake's rules applied
+## 4. The amendment, as ruled
 
-1. **G-Z0's bar `g_f >= 0.05` reads NOT READ** at `lam = 1`: `g_f = 0.03849`, on the cores' spheres about the four
-   `theta eps` nodes (14, 19, 23, 26).
-2. **G-Z0's ridge clause reads RED**: on all 20 points the ridges' least half-gap `0.0365` is below `g_f = 0.03849`.
-   G-Z0 is red; under the stake a red or NOT READ gate means no staked read is taken.
-3. **The series-side stencil bound fails**: `1.055e-3` against `1e-3`.
-4. **`delta = 0.00299` gives `N = 5920`**, `2.07e11` exterior points a line, about 18,000 times HAND-8 F5's
-   `N = 224` (`1.12e7`). Its price before any read (M-CHEAPER-THAN-ITS-PRICE) is beyond this machine.
+1. **G-Z0 is removed.** The research lead dropped its bar `g_f >= 0.05` as underived (it is bare in HAND-6's draft,
+   8d81ba9c, and the integral takes `g_f` through G-Z8 (i)), and P-Z0's G-Z0 clause goes with it. What G-Z0 kept is
+   the ridge clause, and with the balls' interiors left to the balls no plant convicts it: P-Z0b, the ridge clause
+   read at `lam = 0.082`, reads green on `f = 9` (`SURVEY_K9_lam0082.txt`: 18 points, the half-gap minus the bound
+   `4.940e-5`, ridge strip `0.02095 >= delta 0.00450`, half-gap `0.0589 >= g_f 0.01344`). A gate no plant convicts
+   is no gate (M-CONTROL-CANNOT-FAIL), so G-Z0 and P-Z0b go.
+2. **HAND-5's matrix gates G-W0, G-W3, G-W8 and G-W9** move to G-Z8, each at its own bar and with its own HAND-5
+   plant, read before G-Z8's own clauses.
+3. **The survey's reproduction** (the referee's `g_f` and `delta` against this record within `1e-4`) is printed
+   beside, deciding nothing. It has no plant, so it is no gate.
+4. **A node left in the exterior by mistake** is guarded by G-Z8 (i) with **P-Z0** restated: at `lam = 1` with the
+   ball at `(pi, pi, pi)` removed, the exterior's G-Z8 (i) must fail; the plant fails if that gate stays green, a
+   smallest half-gap at or above `0.99 x 0.03849 = 0.03811`. Pre-checked on `f = 9` (`PZ0_PRECHECK_K9.txt`,
+   the exterior grid's points within `R_35 = 0.25` of the node and every step's points): the smallest half-gap is
+   `9.109e-3`, `8.619e-3`, `8.178e-3` at `N = 576, 608, 640` against `0.03811`. RED at each grid: the
+   plant convicts.
+5. **The exterior's checks leave the balls' interiors to the balls.** The strips leave out a zero whose real place
+   lies in a ball's core (`r_n < R_n / 2`), and the ridge points in a core are the ball's. The partition gives those
+   neighbourhoods to the balls, which have their own rule and gates (G-Z8 (i) and (ii) per ball, G-Z1's spheres,
+   P-BALL). Everything else counts. So `delta = 0.02888` and `N = 640, 608, 576`.
+6. **The stencil's step.** HAND-6's `1e-3` stands: it is the place of `phi1`'s series branch, `|z| < 1e-3`
+   (`SPEC_HAND5.md`), and no stencil may straddle it (`SPEC_HAND8_MASS_AMEND2.md`, "Seen"); `|z| <= 0.5 max |d_j m|
+   h_max`. On `f = 9` at `h_max = 2^-10`, the polished maximum gives `0.5 x 2.18200 x 2^-10 = 1.065e-3`, above
+   `1e-3`. The instrument changes: on `f = 9, 10, 11`, **`h_max = 2^-11`**, in the exterior
+   (`h = min(|k|_T / 64, 2^-11)`) and in the balls (`h = min(r_n / 64, g_n / 64, 2^-11)`). Then
+   `0.5 x 2.18200 x 2^-11 = 5.327e-4` and `0.5 x 3.2010 x 2^-11 = 7.815e-4`, margins **`1.88`** against the polished
+   maximum and **`1.28`** against the continuum bound. The step-halved line halves it as before. `f = 0, 3, 5` keep
+   `2^-10` (F0's polished `1.73205` gives `8.457e-4`, its bound `9.563e-4`). The driver's change is
+   `SPEC_HAND6_DRIVE_AMEND5.md`, committed alone before its code.
+7. **The `17.5`** in `N'` and **the balls' `0.1`** stand as they are, flagged as underived; no change.
 
-## 5. Where each bar comes from, as the record gives it
+misfits: M-BAR-FROM-THE-READ, M-STALE-INSTRUMENT, M-CHEAPER-THAN-ITS-PRICE, M-CONTROL-CANNOT-FAIL, M-PLANT-OBS,
+M-PLANT-SECTOR
 
-- **G-Z0's `0.05`** has no derivation in the record. It is bare in HAND-6's draft (8d81ba9c), frozen at
-  `HAND6_STAKE.md` (G-Z0) and carried here by reference (`HAND9_STAKE.md` section 3). The integral's error terms take
-  `g_f` through G-Z8 (i), not through `0.05`. If the `0.05` goes, P-Z0's G-Z0 clause (NOT READ at the half-gap
-  `3.604e-5`) goes with it, and P-Z0 stands on G-Z8 (i).
-- **The stencil's `1e-3`** is derived: it is the place of `phi1`'s series branch, `|z| < 1e-3` (`SPEC_HAND5.md`), and
-  the condition is that no stencil straddles the branch (`SPEC_HAND8_MASS_AMEND2.md`, "Seen"). It is not a tolerance;
-  its failure stands, and a ruling on it is a ruling on the instrument: the step or the branch's place.
-- **`delta` and `N`** follow the stake's rule. The `17.5` in `N' = 32 ceil(17.5 / (32 delta))` has no derivation in
-  the text.
-- **The balls' `0.1`** (`HAND9_STAKE.md` section 3, "The node balls") is stated without derivation.
-
-## 6. Rulings for the research lead
-
-1. G-Z0's `0.05` at `g_f = 0.03849` (item 1), with P-Z0's G-Z0 clause if it goes.
-2. The ridge clause read RED on all 20 points (item 2): whether HAND-1's 2 points in a ball's core belong to the
-   ridge clause, or the ball takes them as it takes the minima and the strips.
-3. Whether the exterior's strip sees a balled node's own complex zero (`delta = 0.00299` against `0.05301` through the
-   minima off the cores' spheres), since the partition already gives that neighbourhood to the ball.
-4. The stencil (item 3): the step or the branch's place in the instrument.
-5. The grid's price at `N = 5920` (item 4), and the `17.5` and the balls' `0.1`, which the record does not derive.
-
-Each item is the stake's rule applied as written. Nothing here sets or moves a bar.
-
-misfits: M-BAR-FROM-THE-READ, M-STALE-INSTRUMENT, M-CHEAPER-THAN-ITS-PRICE, M-PLANT-OBS, M-PLANT-SECTOR
-
-- M-BAR-FROM-THE-READ: every number here is the stake's rule applied to a band-structure survey; no value of the read
-  exists, and no bar moves. The survey's search changed after a first survey was seen (section 1); both are
-  disclosed with their numbers.
-- M-STALE-INSTRUMENT: the survey program changed twice after a record was written (9bec479f, dd0bba5d); this amendment
-  names the commit each record was taken at.
-- M-CHEAPER-THAN-ITS-PRICE: the grid's count follows from `delta` before the read (section 4, item 4).
-- M-PLANT-OBS, M-PLANT-SECTOR: no plant changes; each stays nonzero in the sector it acts on, as the stake states it.
+- M-BAR-FROM-THE-READ: no value of the read exists. The rulings were made with the surveys seen and the grid's
+  direction known; section 1 discloses it. G-Z0's bar is dropped, none is set, and the `1e-3` stands.
+- M-STALE-INSTRUMENT: the survey program changed three times after a record was written (9bec479f, dd0bba5d,
+  11dc70b8); each record names its commit.
+- M-CHEAPER-THAN-ITS-PRICE: the grid's count, `2.62e8` exterior points at `N = 640` and `1.78e7` in the balls, follows
+  from `delta` before the read.
+- M-CONTROL-CANNOT-FAIL: G-Z0 and the reproduction go because no plant convicts them; P-Z0 is pre-checked RED on the
+  gate it keeps.
+- M-PLANT-OBS, M-PLANT-SECTOR: P-Z0 stays nonzero in the sector it acts on, the exterior's grid about
+  `(pi, pi, pi)`; HAND-5's plants move with their gates.
 
 witness: `CIRISHolon.WilsonRead.gap_iff` (every node but the origin is gapped: the `g_n` of section 2),
 `CIRISHolon.MirrorCarrier.node_carrier` (the node's cone, its velocity matrix)

@@ -25,7 +25,7 @@ export const LEG_RULES = [
   ["thick green", "a checked theorem in the tree states it, with no measured, ruled or owed input; restatements folded in"],
   ["medium green", "derived and checked given inputs, each input evidenced by 2+ experiments under rules sealed before, met at most, nothing against"],
   ["amber", "one experiment, a rule sealed after, an unchecked derivation, a disagreeing near duplicate, or a wait for a person"],
-  ["red", "owed (its class, or a debt: its own sentence says owed, or its id ends _owed, with no proof or run of its own; never a credit to prior art), whatever it rests on, or nothing on record under it (no theorem named, no record, no derivation document)"],
+  ["red", "owed (its class, or a debt: its id's slug carries the token owed, with no proof or run of its own; never a credit to prior art), whatever it rests on, or nothing on record under it (no theorem named, no record, no derivation document)"],
   ["grey", "an identification or a ruling with nothing proved under it: it is the claim, neither weak nor strong"],
   ["proved and identified", "the proved half carries the weight (drawn thick green, tagged id); the reading is named and owned by a task"],
   ["against", "corrects and contradicts count against; qualifies from a record grounding on a Lean proof or a run is support with scope; a link from a record of a superseded draft (its plan stake not frozen, and a frozen stake's head says it replaces or supersedes it) or from a choice with no proof or run behind it weighs nothing"],
@@ -98,10 +98,13 @@ export function weighLeg(D, opts = {}) {
   let identified = false;
   // the lead's ruling, 2026-12-18: "proven and identified is still strong". An identification resting on a checked
   // theorem with no measured, ruled or owed input is drawn by the theorem rule, marked as identified.
-  // a DEBT: the claim's own sentence states that something is owed ("owed", "is owed", "still owed", "remains owed"), or
-  // its id's slug ends in _owed, and no Lean proof or run is among its own grounds; a credit to prior art never is.
-  // A debt is red whatever it rests on (its rests_on shows what the debt is tied to). "Open" alone is no debt.
-  const debtWords = (() => { const m = /\b(?:(?:is|still|remains)\s+)?owed\b/i.exec(String(D.claim.says || "")); if (m) return `"${m[0]}" in its sentence`; const id = String(D.claim.id || ""); return /_owed$/.test(id) ? `id ${id.split(".").slice(-1)[0]}` : null; })();
+  // a DEBT: the id's slug (its last part) carries the token "owed", which the author chose, and no Lean proof or run is
+  // among its own grounds; a credit to prior art never is. A debt is red whatever it rests on (its rests_on shows what
+  // the debt is tied to). The claim's words are not matched: a result that names a remaining debt keeps its colour,
+  // and the owed clause of its sentence prints beside it as scope. "Open" alone is no debt.
+  const slug = String(D.claim.id || "").split(".").slice(-1)[0];
+  const debtWords = /(^|_)owed(_|$)/.test(slug) ? `its id ${slug} names it owed` : null;
+  const owedClause = (/[^.;]*\bowed\b[^.;]*/i.exec(String(D.claim.says || "")) || [])[0];
   const credit = /credit|prior[ _]art/i.test(`${D.claim.id || ""} ${D.claim.label || ""}`);
   const debt = !!debtWords && !credit && !D.claim.ownProofOrRun;
   if (debt) { colour = "red"; why = `a debt: ${debtWords} (what it rests on shows what the debt is tied to)`; }
@@ -134,6 +137,7 @@ export function weighLeg(D, opts = {}) {
       why = r.join("; ") || `class ${cls}`;
     }
   }
+  if (!debt && owedClause) why = `${why}; owed, as its sentence says (scope): "${owedClause.trim().slice(0, 120)}"`;
   if (scoped.length) why = `${why}; ${scoped.length} qualif${scoped.length === 1 ? "ies" : "y"} from a proved or run result: support with scope`;
   return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), scoped, setAside: aside, qualifiesAgainst: uniq(against0.filter((a) => / qualifies /.test(a))), untiedTheorems: [...ownThm, ...tieThm].filter((t) => !t.at).map((t) => t.theorem), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
 }

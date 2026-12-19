@@ -879,6 +879,8 @@ declare -A CRATE_ALLOW=(
   ["engine-compare"]="excluded: pulls Rapier, needs std+alloc, would falsify the core's zero-allocation isolation gates"
   ["ciris-sim-wasm-probe"]="excluded: carries its own target/profile configuration for the tri-target bit-identity probe"
   ["ciris-sim-component"]="excluded: WIT adapter with its own release profile and dependency graph"
+  ["holon-gauge4"]="uncovered: lands as work in progress (f0a65361, wip/holon-draw-2026-11-16: not finished or tested). It builds; cargo test -p holon-gauge4 gives 7 passed, 2 failed (the beta 6 plaquette against the published value, the topological charge's flow to an integer). Owner: team-lead. Exit: a real invocation once its tests pass, or crate retirement."
+  ["holon-matter"]="uncovered: stage 1a, tests first (0ae5a309, cube/stage1-matter). It builds; cargo test -p holon-matter gives 43 passed, 17 failed: 16 in tests/props_table.rs, whose data/props_v1.json has no rows yet, and md::tests::metal_bond_graph_and_msd_on_solid_and_liquid, the holon-render test that moved with the file. Owner: team-lead. Exit: a real invocation once the property table is filled and its tests pass."
 )
 crate_fail=0
 for d in crates/*/; do

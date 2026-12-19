@@ -650,17 +650,18 @@ cone leaves $Z_B/Z_E$ free, so the gauge measurement is needed unless task B7b s
 > 0$, and $(B_0 + b)/(E_0 + e) = v$. ∎
 
 **The open programme.** Each remaining reading is open with its test (section 3). The owner tasks sit on the plan's
-critical chain to M4: A9a, A9b, A10, A14, A11, A6, A13a, B7b, B8, B12b, B13, B14, B16, F10c, and the next three neither
-met nor run are A9b, A10, A14.
+critical chain to M4: A9a, A9b, A10, A14, A11, A6, A13a, B7b, B8, B12b, B13, B14, B16, F10c. A9a and A9b are run, and the
+next three neither met nor run are A10, A14, A11.
 
-**The milestones, as the evidence tool prints them** (plan at `782a9714`, tree at `78154b6f`):
+**The milestones, as the evidence tool prints them** (`node tools/evidence/graph.mjs --no-write --milestones --tree
+main=<checkout> --plan-tree <plan checkout>`; plan at `782a9714`, tree at `18ffb991`):
 
 | milestone | tasks | run | met | startable now | blocked | ledger rows (PROVED, NARROWER, RUN, ABSENT, OWED) | next three on the critical chain |
 |---|---|---|---|---|---|---|---|
-| M1 | 5 | 0 | 0 | 3 | 2 | 28: 21, 0, 1, 6, 0 | F10a, F10b |
-| M2 | 6 | 2 | 0 | 1 | 3 | 14: 6, 0, 8, 0, 0 | A9b, A10, A14 |
-| M3 | 14 | 2 | 0 | 3 | 9 | 10: 8, 0, 1, 0, 1 | A9b, A10, A14 |
-| M4 | 29 | 3 | 2 | 2 | 24 | 10: 8, 0, 1, 0, 1 | A9b, A10, A14 |
+| M1 | 5 | 0 | 0 | 3 | 2 | 43: 40, 2, 1, 0, 0 | F10a, F10b |
+| M2 | 6 | 3 | 0 | 1 | 2 | 21: 12, 0, 9, 0, 0 | A10, A14, A11 |
+| M3 | 14 | 2 | 0 | 3 | 9 | 15: 13, 0, 1, 0, 1 | A10, A14, A11 |
+| M4 | 29 | 3 | 2 | 2 | 24 | 15: 13, 0, 1, 0, 1 | A10, A14, A11 |
 
 **The stages, as the evidence tool counts them** along the route to M4:
 

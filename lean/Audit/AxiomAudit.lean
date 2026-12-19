@@ -448,6 +448,39 @@ assert_standard_axioms CIRISHolon.ContactTurn.g5_pairing_grid
 
 end Gate
 
+-- The paper's object (CLEAN_PAPER.md section 1, Definitions 1.1 to 1.12): one structure, its fields pinned to the
+-- existing definitions (CIRISHolon.WalkObject).
+assert_no_sorry CIRISHolon.WalkObject.the
+assert_standard_axioms CIRISHolon.WalkObject.the
+assert_no_sorry CIRISHolon.WalkObject.odd_eq
+assert_standard_axioms CIRISHolon.WalkObject.odd_eq
+assert_no_sorry CIRISHolon.WalkObject.step_eq
+assert_standard_axioms CIRISHolon.WalkObject.step_eq
+assert_no_sorry CIRISHolon.WalkObject.frame_eq
+assert_standard_axioms CIRISHolon.WalkObject.frame_eq
+assert_no_sorry CIRISHolon.WalkObject.beat_eq
+assert_standard_axioms CIRISHolon.WalkObject.beat_eq
+assert_no_sorry CIRISHolon.WalkObject.record_eq
+assert_standard_axioms CIRISHolon.WalkObject.record_eq
+assert_no_sorry CIRISHolon.WalkObject.turn_eq
+assert_standard_axioms CIRISHolon.WalkObject.turn_eq
+assert_no_sorry CIRISHolon.WalkObject.allowed_eq
+assert_standard_axioms CIRISHolon.WalkObject.allowed_eq
+assert_no_sorry CIRISHolon.WalkObject.stepCount_eq
+assert_standard_axioms CIRISHolon.WalkObject.stepCount_eq
+assert_no_sorry CIRISHolon.WalkObject.unique
+assert_standard_axioms CIRISHolon.WalkObject.unique
+assert_no_sorry CIRISHolon.WalkObject.fifteen_hops
+assert_standard_axioms CIRISHolon.WalkObject.fifteen_hops
+assert_no_sorry CIRISHolon.WalkObject.beat_turned
+assert_standard_axioms CIRISHolon.WalkObject.beat_turned
+assert_no_sorry CIRISHolon.WalkObject.steps_add
+assert_standard_axioms CIRISHolon.WalkObject.steps_add
+assert_no_sorry CIRISHolon.WalkObject.reads_stack
+assert_standard_axioms CIRISHolon.WalkObject.reads_stack
+assert_no_sorry CIRISHolon.WalkObject.sixteen
+assert_standard_axioms CIRISHolon.WalkObject.sixteen
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

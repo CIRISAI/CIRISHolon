@@ -338,3 +338,10 @@ RRA1	STEELMAN.md:83	`RELATIONAL_RETURN_ALGEBRA1_RESULTS.md`	unseen L=6 two-walke
 EC1-A2	STEELMAN.md:83	`EFFECTIVE_CONE1_RESULTS.md`	Amendment 2 L=6 PAIR_B fires PAIR-B-ROUNDER: 0.107% neutral / 0.059% charged cone, c_eff=0.7545 vs 0.7605 (0.79% across 33% mass jump)	run	conformance/unify/EFFECTIVE_CONE1_RESULTS.md	RUN	-	-
 EC2	STEELMAN.md:83	`EFFECTIVE_CONE2_RESULTS.md`	L=6,9,12 exact 24x24 secular solver: neutral even L=12 rounds to 0.056% (FINITE-VOLUME-DRIFT); odd L=9 omits (pi,pi,pi); charged L=9,12 NOT-READ	run	conformance/unify/EFFECTIVE_CONE2_RESULTS.md	RUN	-	-
 BG3	STEELMAN.md:83	`ITEM3_BARYO_GATE_RESULTS.md`	minimal 3-channel CPT charge-weighted baryogenesis gate on Hu_witness: equilibrium 1.39e-17, nonequilibrium Delta Q(N)=+0.23270084 (CP contrast +0.46540168)	run	conformance/unify/ITEM3_BARYO_GATE_RESULTS.md	RUN	-	-
+WO1	papers/drafts/CLEAN_PAPER.md:36	**Definition 1.1 (Grid).**	the grid's kind of place, a field of the one object	derived	WalkObject.odd_eq, WalkObject.unique	PROVED	-	-
+WO2	papers/drafts/CLEAN_PAPER.md:47	**Definition 1.3 (Step).**	the step for every spin rule, a field of the one object	derived	WalkObject.step_eq, WalkObject.steps_add	PROVED	-	-
+WO3	papers/drafts/CLEAN_PAPER.md:57	**Definition 1.5 (Frame).**	the frame, a field of the one object	derived	WalkObject.frame_eq	PROVED	-	-
+WO4	papers/drafts/CLEAN_PAPER.md:65	**Definition 1.6 (Beat).**	the beat of three turned frames, fifteen hops	derived	WalkObject.beat_eq, WalkObject.beat_turned, WalkObject.fifteen_hops	PROVED	-	-
+WO5	papers/drafts/CLEAN_PAPER.md:69	**Definition 1.7 (Read and reader).**	the reader's record and its further read, fields of the one object	derived	WalkObject.record_eq, WalkObject.turn_eq, WalkObject.reads_stack	PROVED	-	-
+WO6	papers/drafts/CLEAN_PAPER.md:98	**Definition 1.11 (Words).**	the step count of a word, a field of the one object	derived	WalkObject.stepCount_eq	PROVED	-	-
+WO7	papers/drafts/CLEAN_PAPER.md:103	**Definition 1.12 (The one parity and the charges).**	the one parity, a field of the one object; sixteen words	derived	WalkObject.allowed_eq, WalkObject.sixteen	PROVED	-	-

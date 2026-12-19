@@ -182,3 +182,4 @@ import CIRISHolon.PeriodsAllL
 import CIRISHolon.OneRule
 import CIRISHolon.BeatNodes
 import CIRISHolon.GaugeCandidates
+import CIRISHolon.WalkObject

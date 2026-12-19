@@ -99,6 +99,7 @@ import CIRISHolon.NuOrbitMember
 import CIRISHolon.CompoundKeep
 import CIRISHolon.WalkCPT
 import CIRISHolon.EndToEnd
+import CIRISHolon.DerivedBars
 import CIRISHolon.EndToEndGroup
 import CIRISHolon.WriteWhere
 import CIRISHolon.PlaceMove

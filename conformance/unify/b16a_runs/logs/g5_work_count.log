@@ -1,0 +1,7 @@
+== WorkCheck
+CIRISHolon.ConeQuant.work_all_positive: S = Fin 2, members = 2
+CIRISHolon.ConeQuant.work_two_members: S = Fin 2, members = 2
+work_count exit 0
+== plants/EmptyInstance
+B16aPlant.empty_instance: S = Empty, members = 0, VACUOUS
+work_count exit 3

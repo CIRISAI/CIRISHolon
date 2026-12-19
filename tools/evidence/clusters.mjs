@@ -260,7 +260,10 @@ export function writeLinks(dir, links, author) {
 
 export const LEVELS = ["claim", "proof", "evidence", "experiments"];
 
-function leanIndex(tree, cfg) {
+const memo = new Map();
+const once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); };
+function leanIndex(tree, cfg) { return once(`lean|${tree}|${cfg.lean_dir}`, () => leanIndex0(tree, cfg)); }
+function leanIndex0(tree, cfg) {
   const dir = path.join(tree, cfg.lean_dir || "lean/CIRISHolon");
   const where = new Map();
   if (!fs.existsSync(dir)) return { where, dir: null };
@@ -282,7 +285,8 @@ function binders(tree, at) {
   }
   return out;
 }
-function duplicatesOf(tree, cfg) {
+function duplicatesOf(tree, cfg) { return once(`dups|${tree}`, () => duplicatesOf0(tree, cfg)); }
+function duplicatesOf0(tree, cfg) {
   const d = cfg.lean_duplicates; if (!d) return null;
   const txt = git(tree, ["show", `${d.branch}:${d.json}`]);
   if (!txt) return null;
@@ -301,11 +305,12 @@ export function drill(C, m, { claim, tree, forward, cfg }) {
   const { byId, exactOf, nearOf, cmpBy, linkBy, restsOn, theoremsOf, expOf, evidenceOf } = C._c;
   const s = byId.get(claim);
   const lineNo = Number((/\bl(\d+)\./.exec(claim) || [])[1]) || null;
-  const rd = (f) => { const p = path.resolve(forward || ".", f || ""); return f && fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; };
+  const rd = (f) => once(`json|${forward}|${f}`, () => { const p = path.resolve(forward || ".", f || ""); return f && fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; });
   const evals = rd(cfg.evaluation) || [], delta = rd(cfg.delta);
   const ev = evals.find((x) => x.line === lineNo && norm(x.claim) === norm(s.says)) || evals.find((x) => x.line === lineNo) || null;
   const tie = delta ? (delta.ties.find((t) => t.line === lineNo && norm(t.claim) === norm(s.says)) || delta.ties.find((t) => t.line === lineNo)) : null;
-  const uses = [...m._g.rec.values()].filter((r) => r.type === "use" && r.statement && r.statement.record === claim).map((u) => ({ task: String(u.task).replace(/^.*GANTT\.md\s+/, "").split(":")[0], role: u.role }));
+  const usesAll = once("uses", () => { const u = new Map(); for (const r of m._g.rec.values()) if (r.type === "use" && r.statement) { if (!u.has(r.statement.record)) u.set(r.statement.record, []); u.get(r.statement.record).push(r); } return u; });
+  const uses = (usesAll.get(claim) || []).map((u) => ({ task: String(u.task).replace(/^.*GANTT\.md\s+/, "").split(":")[0], role: u.role }));
   const siblings = [...byId.keys()].filter((id) => lineNo && id.startsWith(`${cfg.claim_prefix || ""}l${lineNo}.`) && id !== claim);
   // PROOF
   const lx = leanIndex(tree, cfg), dups = duplicatesOf(tree, cfg);
@@ -339,22 +344,23 @@ export function drill(C, m, { claim, tree, forward, cfg }) {
   });
   // EXPERIMENTS
   const expIds = uniq(evidence.flatMap((e) => (e.exact ? e.exact.experiments : [])));
-  const sealedRows = readSealed(m, cfg);
+  const sealedRows = once("sealed", () => readSealed(m, cfg));
   const experiments = expIds.map((id) => {
     const e = m._g.exps.get(id);
     if (!e) return { id, missing: "no experiment record in the stores (a forward experiment, or a cited copy)" };
     const plans = (e.expected || []).map((p) => ({ plan: p.plan, sha256: p.sha256, first_on_record: p.first_on_record, before_the_report: p.before_the_report }));
     const stem = path.basename(e.report || "", ".md").replace(/_RESULTS?$/i, "").toLowerCase();
     const dir = path.dirname(e.report || "");
-    const kept = [...m._g.fileByDigest.values()].filter((f) => f.at && (f.at.startsWith(`${dir}/${stem}/`) || f.at.startsWith(`${dir}/${stem}_`)));
+    const kept = once(`kept|${id}`, () => [...m._g.fileByDigest.values()].filter((f) => f.at && (f.at.startsWith(`${dir}/${stem}/`) || f.at.startsWith(`${dir}/${stem}_`))));
     const checks = kept.slice(0, cfg.files_checked || 40).map((f) => ({ at: f.at, digest: hexOf(f.digest), state: m._g.checkFile(hexOf(f.digest), `${f.at} ${f.commit ? "" : ""}`.trim()).state }));
     const states = {}; for (const c of checks) states[c.state] = (states[c.state] || 0) + 1;
-    const mine = [...byId.values()].filter((x) => expOf(x) === id);
+    const byExp = once("byExp", () => { const b = new Map(); for (const x of byId.values()) { const e = expOf(x); if (!e) continue; if (!b.has(e)) b.set(e, []); b.get(e).push(x); } return b; });
+    const mine = byExp.get(id) || [];
     const ks = mine.flatMap((x) => cmpBy.get(x.id) || []);
     const runs = { statements: mine.length, before: ks.filter((k) => k.sealed === "before").length, after: ks.filter((k) => k.sealed === "after").length, met: ks.filter((k) => k.match === "met").length, missed: ks.filter((k) => k.match === "missed").length, planned: ks.reduce((a, k) => a + ((k.runs && Number(k.runs.planned)) || 0), 0), finished: ks.reduce((a, k) => a + ((k.runs && Number(k.runs.finished)) || 0), 0) };
     const rowsSealed = sealedRows.get(id) || null;
     const again = uniq(n2(e.rerun) ? [n2(e.rerun)] : []);
-    return { id, asked: e.asked, report: e.report, report_sha256: e.report_sha256, stake: plans[0] || null, amendments: plans.slice(1), freeze: rowsSealed ? { plan_commit: rowsSealed.plan_commit, plan_first_on_record: rowsSealed.plan_first_on_record } : null, comparisons: runs.length, kept: { count: kept.length, checked: checks.length, states, sample: checks.slice(0, 5) }, runAgain: again.length ? again : ["not run again here"] };
+    return { id, asked: e.asked, report: e.report, report_sha256: e.report_sha256, stake: plans[0] || null, amendments: plans.slice(1), freeze: rowsSealed ? { plan_commit: rowsSealed.plan_commit, plan_first_on_record: rowsSealed.plan_first_on_record } : null, comparisons: runs, kept: { count: kept.length, checked: checks.length, states, sample: checks.slice(0, 5) }, runAgain: again.length ? again : ["not run again here"] };
   });
   return {
     claim: { id: claim, says: s.says, line: lineNo, class: cls, verdict: tie ? tie.verdict : null, tasks: uniq([...(tie ? tie.tasks : []), ...uses.map((u) => u.task)]), uses, mismatch: ev ? ev.mismatch || null : null, load_bearing: ev ? ev.load_bearing : null, siblings, against: uniq(evidence.flatMap((e) => (e.against || []).concat(e.near && e.near.disagree ? e.near.disagree.map((d) => `disagree: ${d}`) : []))) },

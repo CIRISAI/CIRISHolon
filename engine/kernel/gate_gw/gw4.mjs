@@ -1,5 +1,5 @@
 // SPEC_GOLDWORM GW4, the module half: on the printed module (wasm-tools print), no import, no memory.grow anywhere, the memory
-// line (1206 1206 joined, 126 126 standalone), and every instruction of GW's functions (g0_goldworm.wat's, and the
+// line (1786 1786 joined, 126 126 standalone), and every instruction of GW's functions (g0_goldworm.wat's, and the
 // 01_splitmix.wat functions they call) in section 6's admitted list. Prints every row and every red row; f32 constants of
 // section 3's table checked by their bits.
 //   node gw4.mjs <module.wasm> [--standalone]
@@ -7,7 +7,7 @@ import { execFileSync } from 'child_process';
 import fs from 'fs';
 const [wasm] = process.argv.slice(2);
 const standalone = process.argv.includes('--standalone');
-const pages = standalone ? 126 : 1206;
+const pages = standalone ? 126 : 1786;
 const txt = execFileSync('wasm-tools', ['print', wasm], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const red = [];
 const row = (ok, w) => { console.log(`GW4 ${ok ? 'row' : 'RED row'}: ${w}`); if (!ok) red.push(w); };

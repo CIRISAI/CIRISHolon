@@ -20,7 +20,7 @@ const only = opt('--only', null);
 const want = (k) => !only || only.split(',').includes(k);
 if (!data) { console.error('gategw.mjs: --data <dir> is required'); process.exit(2); }
 if (outDir) fs.mkdirSync(outDir, { recursive: true });
-const PAGES = standalone ? 126 : 1206;
+const PAGES = standalone ? 126 : 1786;
 const producer = standalone ? 'H-S' : 'H-W';
 
 const red = [];

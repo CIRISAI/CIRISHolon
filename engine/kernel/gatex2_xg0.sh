@@ -3,7 +3,7 @@
 # gate_s1x/xa0.sh (xk0.sh, xr4.sh, xg4.sh: S0..L1's pins and gates, lane M, lane R and amendment 5), gatek.mjs and
 # gatea.mjs in full (lane R amendments 5 and 6, pinsra.json regenerated), TS (tables, pinsts.json, gatets.mjs), lanes C and D
 # (pinsc.json, pinsd.json, gatec.mjs, gated.mjs), S1R's r1_init(2, 15, 0) == 0, no earlier pin or table changed in git, and the
-# regime (no import, memory 1785 1785 before and after).
+# regime (no import, memory 1786 1786 before and after).
 # usage: gatex2_xg0.sh <target_dir> <scratch_dir>
 set -uo pipefail
 T="$1"; S="$2"
@@ -29,8 +29,8 @@ node "$K/gatec.mjs" "$K/kernel.wasm" "$K/pinsc.json" | sed 's/^/XG0 (gatec) /'; 
 node "$K/gated.mjs" "$K/kernel.wasm" "$K/pinsd.json" | sed 's/^/XG0 (gated) /'; [ "${PIPESTATUS[0]}" = 0 ] || red=1
 r1=$(node -e 'const m=new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));const i=new WebAssembly.Instance(m,{});const a=i.exports.memory.buffer.byteLength/65536;const r=i.exports.r1_init(2,15,0);console.log(r, a, i.exports.memory.buffer.byteLength/65536, WebAssembly.Module.imports(m).length)' "$K/kernel.wasm")
 echo "XG0 r1_init(2, 15, 0), pages before/after, imports: $r1"
-[ "$r1" = "0 1785 1785 0" ] || red=1
+[ "$r1" = "0 1786 1786 0" ] || red=1
 ch=$(git status --porcelain -- 'pins*.json' 'pins*.sha256' 'src/*table*.wat' ts_calls | wc -l)
 echo "XG0 earlier pins, sha256 files, tables and TS calls changed in git: $ch"; [ "$ch" = 0 ] || red=1
-grep -q '(memory (export "memory") 1785 1785)' src/00_memory.wat || red=1
+grep -q '(memory (export "memory") 1786 1786)' src/00_memory.wat || red=1
 if [ $red = 0 ]; then echo "XG0 GREEN"; else echo "XG0 RED"; exit 1; fi

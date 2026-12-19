@@ -61,7 +61,7 @@ const PLANTS = {
   GWP4: ["a dropped sign bit: $trace_term_f32's negation removed", 'g0_goldworm.wat',
     one('      (if (local.get $neg) (then (local.set $r (f32.neg (local.get $r)))))\n', ''), 'gategw', ['gw-codes', 'gw-logits']],
   GWP7a: ['an import', '00_memory.wat',
-    one('(memory (export "memory") 1206 1206)', '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n(memory (export "memory") 1206 1206)'),
+    one('(memory (export "memory") 1786 1786)', '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n(memory (export "memory") 1786 1786)'),
     'gw4', ['imports']],
   GWP7b: ['a memory.grow in a dead function', 'g0_goldworm.wat',
     one('(func $gw_pos (export "gw_pos")', '(func $gw_plant_grow (result i32) (memory.grow (i32.const 1)))\n(func $gw_pos (export "gw_pos")'),

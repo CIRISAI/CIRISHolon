@@ -186,3 +186,10 @@
 ;; scan_steps 48, m_dir 52, ng_dir 56, ng_in 60, panel 64 f64, m_w 72, ng_w 76, npan 80, ndir 84, nrad 88, fold 96 f64;
 ;; OUT 0x100, PART 0x200, LIST 0x300, UW 0x1000, RIN 0x3000, ED/ED_W 0x7000, WORK 0x8000..0x20000.
 (global $HEADL2 i32 (i32.const 0x1F10000))
+
+;; SPEC_GOLDWORM section 5: lane GW at pages 1078 to 1205 (SPEC_TRACE's reservation is 950 to 1077). Every GW address is
+;; $HEADGW plus a constant; the standalone gw.wasm carries 00_memory_gw.wat in place of this file, with $HEADGW = 0x10000.
+(global $HEADGW i32 (i32.const 0x4360000))
+
+;; SPEC_B2X: tier X2 on page 1784, its base $BASE2X = 0x6F80000 and its regions kept in c0_x2.wat (byte-identical to
+;; kernel/b2x 487de2db). Page 1785 is HAND-1's (above).

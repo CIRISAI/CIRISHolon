@@ -170,6 +170,20 @@ assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_channel
 assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
+
+-- A5 (A5_OMITTED_BOUND_STAKE.md): the Schur step, the count majorant, the depth product's monotonicity, the release over r, the ordering against the first trial.
+assert_no_sorry CIRISHolon.A5OmittedBound.row_col_norm
+assert_standard_axioms CIRISHolon.A5OmittedBound.row_col_norm
+assert_no_sorry CIRISHolon.A5OmittedBound.dominate
+assert_standard_axioms CIRISHolon.A5OmittedBound.dominate
+assert_no_sorry CIRISHolon.A5OmittedBound.product_mono
+assert_standard_axioms CIRISHolon.A5OmittedBound.product_mono
+assert_no_sorry CIRISHolon.A5OmittedBound.return_bound_mono
+assert_standard_axioms CIRISHolon.A5OmittedBound.return_bound_mono
+assert_no_sorry CIRISHolon.A5OmittedBound.nine_from_one
+assert_standard_axioms CIRISHolon.A5OmittedBound.nine_from_one
+assert_no_sorry CIRISHolon.A5OmittedBound.first_trial_le
+assert_standard_axioms CIRISHolon.A5OmittedBound.first_trial_le
 assert_no_sorry CIRISHolon.OrderBlind.N_L12
 assert_standard_axioms CIRISHolon.OrderBlind.N_L12
 

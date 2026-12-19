@@ -1,6 +1,6 @@
-# A9b-1: the lone beat at the engine's cadence, and two walkers under one meeting rule (ENCOUNTER-1). DRAFT 3 (mend 2), not frozen
+# A9b-1: the lone beat at the engine's cadence, and two walkers under one meeting rule (ENCOUNTER-1). DRAFT 4 (mend 2 and N1), not frozen
 
-DRAFT 3, the second mend. Not frozen. No run has been made. Draft 1 (bdca9cf3) was written 2026-12-19 by the
+DRAFT 4: draft 3 (the second mend, 44e62ab4) with the one defect its reader found (N1, section 16) fixed. Not frozen. No run has been made. Draft 1 (bdca9cf3) was written 2026-12-19 by the
 forward study of GANTT task A9b (`GANTT.md:127`), step 3 (stake). Three readers who had not seen it attacked it
 (step 4; their reviews verbatim in `study/forward/found.a9b.encounter/reviews/R1.md`, `R2.md`, `R3.md`); draft 2
 (13617baf, a5fd6225) mended every hole they named (section 15). An independent reader of that mend said MEND AGAIN
@@ -13,7 +13,7 @@ The intended definitions and statements are in `lean/CIRISHolon/EncounterDraft.l
 draft is in section 3 (run from `lean/` with `lake env lean CIRISHolon/EncounterDraft.lean`, Lean 4.14.0, Mathlib at
 the revision `lakefile.toml` pins).
 
-Prereg audit on draft 3, 2026-12-19 10:20 -0600: `python3 -B Audit/prereg_audit.py conformance/unify/A9B_ENCOUNTER1_STAKE.md`
+Prereg audit on draft 4, 2026-12-19 10:23 -0600:20 -0600: `python3 -B Audit/prereg_audit.py conformance/unify/A9B_ENCOUNTER1_STAKE.md`
 reports ADMITTED, and ADMITTED again with `--survey` (draft 2 was admitted at 09:47 -0600).
 
 ## WHY THIS WORK, top down
@@ -37,12 +37,12 @@ of the smallest case: two walkers, one beat, one rule for what happens when they
 task: A9b
 experiment: found.a9b.encounter
 part: A9b-1 (first). A9b-2 follows: the term at occupancy three by exact enumeration on Z_3^3, the occupancy-graded space and the lone restriction derived on it, the word charge, the record's full pair contact, and the finite-density state written down (section 12)
-status: DRAFT 3 (mend 2), not frozen; mend 2 unread
+status: DRAFT 4 (mend 2 and N1), not frozen; draft 3 read (one defect, N1, fixed here)
 frozen_at: at freeze (the commit that carries the frozen text, committed alone)
 model: walkers on the box Z_3^3 (periodic), spin one half, one word, labelled; the beat is the fifteen hops of OrderBlind.subs (axis, weight) in time order; the hop on axis a of weight w is the spin-conditioned shift as a unitary (spin +1 along a moves +w cells along a, spin -1 moves -w); after each hop the read exp(-i theta A (x) sigma_x), A the spin along n = (1,1,1)/sqrt 3, on the walker's own reader bit, kept across the beat, started at false, traced at the beat's end (HAND9_STAKE.md:36-44); theta = pi/60 at every hop (the lead's word of 2026-12-15: equal shares); lambda = 1
 meeting_rule: MEET-READ, stated before anything is computed: when two walkers are at one site after a hop, each is read by the other, the other's colour spin in the reader's place: exp(-i kappa A (x) A) on the two spins; the identity when they are at different sites; kappa = theta = pi/60 at every hop where they share a site; order within a hop: both hop together, then the meeting, then the reads. "Meet" is: the same site after the same hop, both walkers having hopped. a crossing (two walkers exchanging positions within one hop) is not a meeting, nor is lying on the hop's line after the hop (CROSS's set, which holds every crossing and also pairs that did not cross); two visits to one site at different hops are not a meeting; a meeting between one walker's hop and the other's is not the rule (it is MEET-WHEN's SEQ)
 inputs: the seventeen product starts, in staked order (EncounterDraft.pairInputs): indices 0-15 nest k1 in {0, (1,0,0)}, s1 in {+z, -z}, k2 in {0, (1,0,0)}, s2 in {+z, -z}, outermost first; index 16 the generic input, walker 1 at k = (1,1,2) with spin +x, walker 2 at k = (1,2,2) with spin +y; k an integer triple mod 3 meaning the momentum (2 pi/3) k; both readers at false
-precedence: per rule exactly one answer fires, the first that holds in the order NOT-READ, CONTROL-BROKEN, INSTRUMENT-COULD-NOT-ANSWER, then the substantive answers. NOT-READ fires for every rule when any gate of section 7 (G1 to G8) is red, a gate NOT RUNNABLE counting red; a gate's failure gives NOT-READ and no other answer
+precedence: per rule exactly one answer fires, the first that holds in the order NOT-READ, CONTROL-BROKEN, INSTRUMENT-COULD-NOT-ANSWER, then the substantive answers. NOT-READ fires for every rule when any gate of section 7 (G1 to G8) is red, a gate NOT RUNNABLE counting red; a gate's failure gives NOT-READ and no other answer. G6 is red only when a count is wrong or a plant is not convicted; a control failing is not a gate failing: it is read by the rule as CONTROL-BROKEN
 zero: a quantity is NONZERO when its residue is nonzero at either prime (exact); it is Z2 ("zero at two primes and below its eps") when both residues are 0 and its double is below its eps; an exact zero is claimed only with a Lean proof. A max over starts or inputs takes its class from its members: NONZERO when some member is NONZERO; Z2 when every member is Z2; otherwise (no member NONZERO, some member with both residues 0 and its double at or above its eps) INSTRUMENT-COULD-NOT-ANSWER fires for the rule that reads it
 rule.LONE-BEAT.quantity: one walker on the box with its reader, on the 52 staked lone starts with k != 0 (k one of the 26 nonzero box momenta, s in {+z, -z}; EncounterDraft.loneStart): F = max over those starts of HS2(R_kept - R_fresh), R_fresh a new reader after every hop traced after it; K = max over those starts of HS2(R_kept - R_frame), R_frame the read 5 theta after hops 5, 10, 15 only (HAND-9's P-K4 placement); HS2(X) = tr(X X^dagger). Each class by residue (section 6); each size exact in Q(zeta_120), printed with its double. The two k = 0 starts are the spine's case (every hop is the identity on the spin block there, so the beat is the scalar kept-versus-fresh law Paid0 proves) and are printed apart, read by no answer
 rule.LONE-BEAT.answers: NOT-READ | CONTROL-BROKEN (C-INERT broken) | INSTRUMENT-COULD-NOT-ANSWER | KEPT-NEEDED-BOTH (F NONZERO and K NONZERO) | KEPT-NEEDED-FRESH-ONLY (F NONZERO, K Z2) | KEPT-NEEDED-FRAME-ONLY (F Z2, K NONZERO) | KEPT-NOT-NEEDED (F Z2 and K Z2)
@@ -416,9 +416,11 @@ it).
   the second instrument's rows offered to the comparison with two named rows offset by a fixed amount: `pair,0,FREE,J1`
   with `20 eps_P` added, and `lone,100,0,IKF` with `20 eps_L` added (both true values 0 by C-FREE and C-INERT). G5
   must report both rows as differences. The plant fails if G5 reports either row as agreeing.
-- **G6 CONTROLS.** C-FREE, C-PRODUCT-ENCOUNTER, C-COMMUTE, C-INERT and C-WHEN hold as in section 5, count asserted:
-  C-FREE 34 (J1, J2 on 17), C-PRODUCT-ENCOUNTER 17 (J1), C-COMMUTE 17 (J2), C-INERT 108 (IKF, IKM on 54), C-WHEN 85
-  (five D_X on 17): 261. Each control's path has a planted fault that must make that control fail by a nonzero
+- **G6 CONTROLS.** C-FREE, C-PRODUCT-ENCOUNTER, C-COMMUTE, C-INERT and C-WHEN are evaluated as in section 5, count
+  asserted: C-FREE 34 (J1, J2 on 17), C-PRODUCT-ENCOUNTER 17 (J1), C-COMMUTE 17 (J2), C-INERT 108 (IKF, IKM on 54),
+  C-WHEN 85 (five D_X on 17): 261. G6 is red only when that count is wrong or one of the four plants below is not
+  convicted. Whether each control holds is not G6's condition: the rules read it, a failed control giving
+  CONTROL-BROKEN for the rules section 5 names (block line `precedence`). Each control's path has a planted fault that must make that control fail by a nonzero
   residue or a double at or above its eps, decided on a named row, with no rule's answer involved:
   - P-SWAP (the J1 path of C-FREE and C-PRODUCT-ENCOUNTER): the C-FREE branch with the meeting replaced by the swap of
     the two spins at a shared site (label-blind and entangling); its J1 must be NONZERO at some input, nonzero in the
@@ -728,3 +730,9 @@ where; "stands" says why.
 Also changed, beyond the list: the G4 citation `kept9.rs:47-69` corrected to `kept9.rs:49-72` (the product) and
 `76-78` (`w`); the cost line counts the five `κ = 0` maps of C-WHEN; "above its eps" made "at or above" wherever a
 class or a control fails, so the edge belongs to one side.
+
+Draft 4. The reader of draft 3 (the same file, heading "Draft 3") found every item above closed and one new defect.
+
+| item | the reader's point | checked | what was done |
+|---|---|---|---|
+| N1 | CONTROL-BROKEN can never fire: `precedence` sends any red gate to NOT-READ, and G6's condition was that the controls hold, so a failed control was G6 red, hence NOT-READ (the S3 fault, mended at G8 but alive at G6) | right: block line `precedence` and draft 3's G6 | fixed as the reader proposed: G6 keeps its count (261) and its four plants and is red only when the count is wrong or a plant is not convicted; whether each control holds is read by the rules as CONTROL-BROKEN; `precedence` says so. The optional note (section 3's `propext` alone for `theHops_length`) is left: G2 admits any subset of the three axioms |

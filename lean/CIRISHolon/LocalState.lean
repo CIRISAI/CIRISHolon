@@ -2854,6 +2854,356 @@ theorem site_walk_not_lone {N : ℕ} (ε : Sign) (c : AClass) (hN : 2 ≤ N ∧ 
       keptS (walkBeatS (classA c)) ρ ≠ loneCarriedS (classA c) ρ := by
   sorry
 
+/-! Second pass (2026-12-19): the three walk reader statements at the class `spin`, at N = 1, 2, 3 and both signs.
+The class `spin` commutes with the travel: per walker the walk's beat is the still beat, and per site each occupant
+meets each site reader once a beat with its own spin. These are the `spin` instances of
+`walker_kept_not_divisible_walk`, `site_kept_not_divisible_walk` and `site_walk_not_lone`; the classes `walkOn` and
+`walkAll` are not covered by them, so those three statements stay owed. -/
+
+lemma spin_pm (m : WalkMode) : spinSign m = 1 ∨ spinSign m = -1 := by
+  unfold spinSign; split_ifs <;> simp
+
+lemma spin_travel_symm (m : WalkMode) : spinSign (walkTravel.symm m) = spinSign m := by
+  unfold spinSign; rfl
+
+lemma walk_cube_symm : ∀ m : WalkMode, walkTravel.symm (walkTravel.symm (walkTravel.symm m)) = m := by
+  decide
+
+lemma walk_cube_symm_comp {N : ℕ} (h : Fin N → WalkMode) :
+    walkTravel.symm ∘ (walkTravel.symm ∘ (walkTravel.symm ∘ h)) = h := by
+  funext i; exact walk_cube_symm (h i)
+
+lemma walkBeatW_spinN {N : ℕ} :
+    (walkBeatW (classA .spin) : Matrix (Fin N → WalkMode × Bool) (Fin N → WalkMode × Bool) ℂ) =
+      RotW (fun f j => 3 * (Real.pi / 12 * spinSign (f j))) * Lw (Equiv.refl WalkMode) := by
+  have hcomm : (RotW (fun f j => Real.pi / 12 * spinSign (f j)) * Lw walkTravel :
+      Matrix (Fin N → WalkMode × Bool) (Fin N → WalkMode × Bool) ℂ) =
+      Lw walkTravel * RotW (fun f j => Real.pi / 12 * spinSign (f j)) := by
+    rw [RotW_mul_lift]; rfl
+  have hc2 : ∀ X : Matrix (Fin N → WalkMode × Bool) (Fin N → WalkMode × Bool) ℂ,
+      Lw walkTravel * (RotW (fun f j => Real.pi / 12 * spinSign (f j)) * X) =
+      RotW (fun f j => Real.pi / 12 * spinSign (f j)) * (Lw walkTravel * X) := by
+    intro X; rw [← Matrix.mul_assoc, ← hcomm, Matrix.mul_assoc]
+  show beat walkTravel walkTravel walkTravel (diagonal (fun m => (spinSign m : ℂ))) (Real.pi / 12) = _
+  rw [beat, frameW_diag _ spinSign spin_pm]
+  simp only [Matrix.mul_assoc, hc2]
+  rw [Lw_mulN, Lw_mulN]
+  simp only [walk_cube, walk_cube', Lw_refl, Matrix.mul_one, RotW_mul]
+  apply congrArg RotW; funext f j; ring
+
+/-- At the class `spin` the walk's per-walker beat leaves R as the still beat does, kept and fresh. -/
+lemma keptW_walk_spin {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    keptW (walkBeatW (classA .spin)) ρ =
+      keptW (beat (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) (diagonal fun m => (spinSign m : ℂ))
+        (Real.pi / 12)) ρ := by
+  rw [walkBeatW_spinN, keptW_RotW, keptW_still spinSign spin_pm]
+  funext f g
+  simp only [Equiv.refl_symm, Equiv.coe_refl, Function.id_comp]
+  congr 1
+  refine Finset.prod_congr rfl (fun j _ => ?_)
+  congr 2; ring
+
+lemma freshW_walk_spin {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    freshBeatW walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) ρ =
+      freshBeatW (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) (diagonal fun m => (spinSign m : ℂ))
+        (Real.pi / 12) ρ := by
+  show freshBeatW _ _ _ (diagonal fun m => (spinSign m : ℂ)) _ ρ = _
+  rw [freshW_still spinSign spin_pm, freshBeatW, frameW_diag _ spinSign spin_pm, keptW_RotW, keptW_RotW,
+    keptW_RotW]
+  funext f g
+  simp only [Function.comp_apply, spin_travel_symm, walk_cube_symm_comp]
+  ring
+
+/-- **`walker_kept_not_divisible_walk` at the class `spin`** (N = 1, 2, 3, both signs). -/
+theorem walker_kept_not_divisible_walk_spin {N : ℕ} (ε : Sign) (hN : 1 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptW (walkBeatW (classA .spin)) ρ ≠
+      freshBeatW walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) ρ := by
+  have hboth : ∃ m m' : WalkMode, spinSign m ≠ spinSign m' := ⟨(0, 0), (0, 1), by norm_num [spinSign]⟩
+  have hcard : ε = Sign.minus → N + 1 ≤ Fintype.card WalkMode := fun _ => by
+    simp only [Fintype.card_prod, Fintype.card_fin]; omega
+  obtain ⟨ρ, hρ, hne⟩ := walker_kept_not_divisible ε spinSign spin_pm hboth hcard hN
+  exact ⟨ρ, hρ, by rw [keptW_walk_spin, freshW_walk_spin]; exact hne⟩
+
+/-- A witness from one entry: if two maps act on the entry `(f, g)` by different factors, the sector state of
+    `(f, g)` separates them. -/
+lemma witness_of_factors {N : ℕ} (ε : Sign)
+    (K F : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ → Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ)
+    (f g : Fin N → WalkMode) (hf : (sectorProj ε : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) f f ≠ 0)
+    (hg : (sectorProj ε : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) g g ≠ 0) (kf ff : ℂ)
+    (hK : ∀ ρ, K ρ f g = ρ f g * kf) (hF : ∀ ρ, F ρ f g = ρ f g * ff) (hne : kf ≠ ff) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧ K ρ ≠ F ρ := by
+  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => hne ?_⟩
+  have e := congrFun (congrFun h f) g
+  rw [hK, hF, PEP_apply] at e
+  exact mul_left_cancel₀ (mul_ne_zero hf hg) e
+
+lemma spin_cover_site (θ : ℝ) (m : WalkMode) (v : Fin 3) :
+    (if v = m.1 then θ * spinSign m else 0) +
+      (if v = (walkTravel.symm m).1 then θ * spinSign (walkTravel.symm m) else 0) +
+      (if v = (walkTravel.symm (walkTravel.symm m)).1 then θ * spinSign (walkTravel.symm (walkTravel.symm m))
+        else 0) = θ * spinSign m := by
+  simp only [spin_travel_symm]
+  have hp : ∀ m : WalkMode,
+      (m.1 = 0 ∧ (walkTravel.symm m).1 = 1 ∧ (walkTravel.symm (walkTravel.symm m)).1 = 2) ∨
+      (m.1 = 0 ∧ (walkTravel.symm m).1 = 2 ∧ (walkTravel.symm (walkTravel.symm m)).1 = 1) ∨
+      (m.1 = 1 ∧ (walkTravel.symm m).1 = 0 ∧ (walkTravel.symm (walkTravel.symm m)).1 = 2) ∨
+      (m.1 = 1 ∧ (walkTravel.symm m).1 = 2 ∧ (walkTravel.symm (walkTravel.symm m)).1 = 0) ∨
+      (m.1 = 2 ∧ (walkTravel.symm m).1 = 0 ∧ (walkTravel.symm (walkTravel.symm m)).1 = 1) ∨
+      (m.1 = 2 ∧ (walkTravel.symm m).1 = 1 ∧ (walkTravel.symm (walkTravel.symm m)).1 = 0) := by decide
+  rcases hp m with ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ <;>
+    rw [h0, h1, h2] <;> fin_cases v <;> simp
+
+lemma walkBeatS_spin {N : ℕ} :
+    (walkBeatS (classA .spin) :
+      Matrix ((Fin N → WalkMode) × (Fin 3 → Bool)) ((Fin N → WalkMode) × (Fin 3 → Bool)) ℂ) =
+      RotS (fun f _ => ∑ i : Fin N, Real.pi / 12 * spinSign (f i)) * siteLift (Equiv.refl WalkMode) := by
+  show siteBeatMat walkTravel walkTravel walkTravel (diagonal fun m => (spinSign m : ℂ)) _ _ = _
+  rw [siteBeatMat, siteFrameRead_diag spinSign spin_pm]
+  simp only [Matrix.mul_assoc, siteLift_mul_RotS]
+  rw [siteLift_mul, siteLift_mul, walk_cube']
+  simp only [← Matrix.mul_assoc, RotS_mul]
+  refine congrArg (fun X => X * siteLift (Equiv.refl WalkMode)) (congrArg RotS ?_)
+  funext f v
+  simp only [Function.comp_apply]
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl (fun i _ => by rw [← add_assoc]; exact spin_cover_site _ (f i) v)
+
+/-- The per-frame phase of the site readers at the class `spin`. -/
+def spinPhase {N : ℕ} (f : Fin N → WalkMode) (v : Fin 3) : ℝ :=
+  ∑ i, if v = (f i).1 then Real.pi / 12 * spinSign (f i) else 0
+
+lemma keptS_walk_spin {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) (f g : Fin N → WalkMode) :
+    keptS (walkBeatS (classA .spin)) ρ f g =
+      ρ f g * ∏ _v : Fin 3, (Real.cos (∑ i, Real.pi / 12 * spinSign (f i) - ∑ i, Real.pi / 12 * spinSign (g i)) : ℂ) := by
+  rw [walkBeatS_spin, keptS_RotS]
+  simp only [Equiv.refl_symm, Equiv.coe_refl, Function.id_comp]
+
+lemma freshS_walk_spin {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) (f g : Fin N → WalkMode) :
+    freshBeatS walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) Prod.fst ρ f g =
+      ρ f g * ((∏ v : Fin 3, (Real.cos (spinPhase (walkTravel.symm ∘ (walkTravel.symm ∘ f)) v -
+          spinPhase (walkTravel.symm ∘ (walkTravel.symm ∘ g)) v) : ℂ)) *
+        (∏ v : Fin 3, (Real.cos (spinPhase (walkTravel.symm ∘ f) v - spinPhase (walkTravel.symm ∘ g) v) : ℂ)) *
+        (∏ v : Fin 3, (Real.cos (spinPhase f v - spinPhase g v) : ℂ))) := by
+  show freshBeatS _ _ _ (diagonal fun m => (spinSign m : ℂ)) _ _ ρ f g = _
+  rw [freshBeatS, siteFrameRead_diag spinSign spin_pm, keptS_RotS, keptS_RotS, keptS_RotS]
+  simp only [walk_cube_symm_comp, spinPhase]
+  ring
+
+lemma loneKS_spin (x : WalkMode) (b : Fin 3 → Bool) (m : WalkMode) :
+    loneKS (classA .spin) (x, b) m = if x = m then ∏ v, rot (Real.pi / 12 * spinSign x) (b v) false else 0 := by
+  unfold loneKS
+  rw [walkBeatS_spin, KS_RotS]
+  by_cases h : x = m
+  · subst h; simp
+  · have h' : ¬ ((fun _ : Fin 1 => x) = (Equiv.refl WalkMode) ∘ fun _ => m) := fun e => h (congrFun e 0)
+    rw [if_neg h', if_neg h]
+
+lemma prod_ite_eq_fun {N : ℕ} (f f' : Fin N → WalkMode) (X : Fin N → ℂ) :
+    ∏ i, (if f i = f' i then X i else 0) = if f = f' then ∏ i, X i else 0 := by
+  by_cases h : f = f'
+  · subst h; simp
+  · rw [if_neg h]
+    obtain ⟨j, hj⟩ : ∃ j, f j ≠ f' j := by by_contra hc; push_neg at hc; exact h (funext hc)
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (by rw [if_neg hj])
+
+lemma loneCarriedS_spin {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) (f g : Fin N → WalkMode) :
+    loneCarriedS (classA .spin) ρ f g =
+      ρ f g * ∏ i, ∏ _v : Fin 3, (Real.cos (Real.pi / 12 * spinSign (f i) - Real.pi / 12 * spinSign (g i)) : ℂ) := by
+  unfold loneCarriedS
+  simp only [loneKS_spin, prod_ite_eq_fun, ite_mul, zero_mul, star_ite0, mul_ite, mul_zero]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp_rw [show ∀ (A B : ℂ), A * ρ f g * B = ρ f g * (A * B) from fun A B => by ring]
+  rw [← Finset.mul_sum]
+  congr 1
+  simp_rw [star_prod_C, ← Finset.prod_mul_distrib]
+  rw [sum_prod_pi (fun i (β : Fin 3 → Bool) => ∏ v, rot (Real.pi / 12 * spinSign (f i)) (β v) false *
+    star (rot (Real.pi / 12 * spinSign (g i)) (β v) false))]
+  refine Finset.prod_congr rfl (fun i _ => ?_)
+  rw [sum_prod_pi (fun v (c : Bool) => rot (Real.pi / 12 * spinSign (f i)) c false *
+    star (rot (Real.pi / 12 * spinSign (g i)) c false))]
+  simp_rw [rot_kept]
+
+lemma cos_pi12_pos : 0 < Real.cos (Real.pi / 12) :=
+  Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+
+lemma cos_pi12_lt_one : Real.cos (Real.pi / 12) < 1 := by
+  rw [← Real.cos_zero]
+  exact Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+lemma cos_pi6_pos : 0 < Real.cos (Real.pi / 6) :=
+  Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+
+lemma cos_pi6_lt_one : Real.cos (Real.pi / 6) < 1 := by
+  rw [← Real.cos_zero]
+  exact Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+
+lemma diag_ne_of_inj {N : ℕ} (ε : Sign) (f : Fin N → WalkMode) (hf : Function.Injective f) :
+    (sectorProj ε : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) f f ≠ 0 := by
+  cases ε
+  · exact sectorProj_plus_diag f
+  · exact sectorProj_minus_diag f hf
+
+
+lemma spinSign_s0 (s : Fin 3) : spinSign (s, 0) = 1 := by simp [spinSign]
+lemma spinSign_s1 (s : Fin 3) : spinSign (s, 1) = -1 := by simp [spinSign]
+
+lemma norm_cos_prod_le {ι : Type} [Fintype ι] [DecidableEq ι] (x : ι → ℝ) (j : ι) :
+    ‖∏ i, (Real.cos (x i) : ℂ)‖ ≤ |Real.cos (x j)| := by
+  rw [norm_prod]
+  simp only [Complex.norm_real, Real.norm_eq_abs]
+  rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j)]
+  exact mul_le_of_le_one_right (abs_nonneg _)
+    (Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => Real.abs_cos_le_one _))
+
+lemma norm_cos_prod_le_one {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (x : ι → ℝ) :
+    ‖∏ i, (Real.cos (x i) : ℂ)‖ ≤ 1 :=
+  (norm_cos_prod_le x (Classical.arbitrary ι)).trans (Real.abs_cos_le_one _)
+
+lemma abs_cos_pi12_lt : |Real.cos (Real.pi / 12)| < 1 := by
+  rw [abs_of_pos cos_pi12_pos]; exact cos_pi12_lt_one
+
+lemma abs_cos_pi6_lt : |Real.cos (Real.pi / 6)| < 1 := by
+  rw [abs_of_pos cos_pi6_pos]; exact cos_pi6_lt_one
+
+/-- The kept factor is one and the other factor has norm below one: they differ. -/
+lemma one_ne_of_norm_lt (z : ℂ) (h : ‖z‖ < 1) : (1 : ℂ) ≠ z := by
+  rintro rfl; simp at h
+
+lemma kept_one {N : ℕ} (f g : Fin N → WalkMode) (h : ∑ i, Real.pi / 12 * spinSign (f i) - ∑ i, Real.pi / 12 * spinSign (g i) = 0) :
+    ∏ _v : Fin 3, (Real.cos (∑ i, Real.pi / 12 * spinSign (f i) - ∑ i, Real.pi / 12 * spinSign (g i)) : ℂ) = 1 := by
+  rw [h]; simp
+
+/-- **`site_walk_not_lone` at the class `spin`** (N = 2, 3, both signs): two occupants of opposite spin that swap
+    spins leave the shared site readers turned by the sum of their spins, zero, so the kept factor is one, while the
+    private readers each record a spin and damp the coherence. -/
+theorem site_walk_not_lone_spin {N : ℕ} (ε : Sign) (hN : 2 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA .spin)) ρ ≠ loneCarriedS (classA .spin) ρ := by
+  have key : ∀ f g : Fin N → WalkMode, Function.Injective f → Function.Injective g →
+      ∑ i, Real.pi / 12 * spinSign (f i) - ∑ i, Real.pi / 12 * spinSign (g i) = 0 →
+      ∀ i0 : Fin N, |Real.cos (Real.pi / 12 * spinSign (f i0) - Real.pi / 12 * spinSign (g i0))| < 1 →
+      ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+        keptS (walkBeatS (classA .spin)) ρ ≠ loneCarriedS (classA .spin) ρ := by
+    intro f g hf hg h0 i0 hlt
+    refine witness_of_factors ε _ _ f g (diag_ne_of_inj ε f hf) (diag_ne_of_inj ε g hg) _ _
+      (fun ρ => keptS_walk_spin ρ f g) (fun ρ => loneCarriedS_spin ρ f g) ?_
+    rw [kept_one f g h0]
+    apply one_ne_of_norm_lt
+    rw [norm_prod]
+    calc ∏ i, ‖∏ _v : Fin 3, (Real.cos (Real.pi / 12 * spinSign (f i) - Real.pi / 12 * spinSign (g i)) : ℂ)‖
+        ≤ ‖∏ _v : Fin 3, (Real.cos (Real.pi / 12 * spinSign (f i0) - Real.pi / 12 * spinSign (g i0)) : ℂ)‖ := by
+          rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i0)]
+          exact mul_le_of_le_one_right (norm_nonneg _)
+            (Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => norm_cos_prod_le_one
+              (fun _ : Fin 3 => Real.pi / 12 * spinSign (f i) - Real.pi / 12 * spinSign (g i))))
+      _ ≤ |Real.cos (Real.pi / 12 * spinSign (f i0) - Real.pi / 12 * spinSign (g i0))| :=
+          norm_cos_prod_le (fun _ : Fin 3 => _) 0
+      _ < 1 := hlt
+  have h6 : |Real.cos (Real.pi / 12 * 1 - Real.pi / 12 * -1)| < 1 := by
+    rw [show Real.pi / 12 * 1 - Real.pi / 12 * -1 = Real.pi / 6 by ring]; exact abs_cos_pi6_lt
+  obtain ⟨h1, h3⟩ := hN
+  interval_cases N
+  · refine key ![(0, 0), (1, 1)] ![(0, 1), (1, 0)] (by decide) (by decide) ?_ 0 ?_
+    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, spinSign_s0,
+        spinSign_s1]; ring
+    · simpa only [Matrix.cons_val_zero, spinSign_s0, spinSign_s1] using h6
+  · refine key ![(0, 0), (1, 1), (2, 0)] ![(0, 1), (1, 0), (2, 0)] (by decide) (by decide) ?_ 0 ?_
+    · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+        Matrix.head_cons, Matrix.tail_cons, spinSign_s0, spinSign_s1]; ring
+    · simpa only [Matrix.cons_val_zero, spinSign_s0, spinSign_s1] using h6
+
+lemma wts00 : walkTravel.symm (0, 0) = (2, 0) := by decide
+lemma wts10 : walkTravel.symm (1, 0) = (0, 0) := by decide
+lemma wts20 : walkTravel.symm (2, 0) = (1, 0) := by decide
+lemma wts01 : walkTravel.symm (0, 1) = (1, 1) := by decide
+lemma wts11 : walkTravel.symm (1, 1) = (2, 1) := by decide
+lemma wts21 : walkTravel.symm (2, 1) = (0, 1) := by decide
+
+lemma site_kept_spin_key {N : ℕ} (ε : Sign) (f g : Fin N → WalkMode) (hf : Function.Injective f)
+    (hg : Function.Injective g)
+    (h0 : ∑ i, Real.pi / 12 * spinSign (f i) - ∑ i, Real.pi / 12 * spinSign (g i) = 0)
+    (hlt : |Real.cos (spinPhase f 0 - spinPhase g 0)| < 1) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA .spin)) ρ ≠
+      freshBeatS walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) Prod.fst ρ := by
+  refine witness_of_factors ε _ _ f g (diag_ne_of_inj ε f hf) (diag_ne_of_inj ε g hg) _ _
+    (fun ρ => keptS_walk_spin ρ f g) (fun ρ => freshS_walk_spin ρ f g) ?_
+  rw [kept_one f g h0]
+  apply one_ne_of_norm_lt
+  rw [norm_mul, norm_mul]
+  set A := ∏ v : Fin 3, (Real.cos (spinPhase (walkTravel.symm ∘ (walkTravel.symm ∘ f)) v -
+    spinPhase (walkTravel.symm ∘ (walkTravel.symm ∘ g)) v) : ℂ) with hA
+  set B := ∏ v : Fin 3, (Real.cos (spinPhase (walkTravel.symm ∘ f) v - spinPhase (walkTravel.symm ∘ g) v) : ℂ)
+    with hB
+  set C := ∏ v : Fin 3, (Real.cos (spinPhase f v - spinPhase g v) : ℂ) with hC
+  have a1 : ‖A‖ ≤ 1 := norm_cos_prod_le_one _
+  have a2 : ‖B‖ ≤ 1 := norm_cos_prod_le_one _
+  have a3 : ‖C‖ ≤ |Real.cos (spinPhase f 0 - spinPhase g 0)| := norm_cos_prod_le (fun v : Fin 3 => _) 0
+  have n1 := norm_nonneg A
+  have n2 := norm_nonneg B
+  have n3 := norm_nonneg C
+  have : ‖A‖ * ‖B‖ ≤ 1 := mul_le_one₀ a1 n2 a2
+  calc ‖A‖ * ‖B‖ * ‖C‖ ≤ 1 * ‖C‖ := mul_le_mul_of_nonneg_right this n3
+    _ < 1 := by rw [one_mul]; exact lt_of_le_of_lt a3 hlt
+
+lemma site_kept_spin_N1 (ε : Sign) :
+    ∃ ρ : Matrix (Fin 1 → WalkMode) (Fin 1 → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA .spin)) ρ ≠
+      freshBeatS walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) Prod.fst ρ := by
+  refine site_kept_spin_key ε ![(0, 0)] ![(1, 0)] (fun i j _ => Subsingleton.elim i j)
+    (fun i j _ => Subsingleton.elim i j) ?_ ?_
+  · simp only [Fin.sum_univ_one, Matrix.cons_val_zero, spinSign_s0]; ring
+  · rw [show spinPhase ![((0 : Fin 3), (0 : Fin 2))] 0 - spinPhase ![((1 : Fin 3), (0 : Fin 2))] 0 =
+        Real.pi / 12 by
+      simp only [spinPhase, Fin.sum_univ_one, Matrix.cons_val_zero, spinSign_s0]
+      norm_num]
+    exact abs_cos_pi12_lt
+
+lemma site_kept_spin_N2 (ε : Sign) :
+    ∃ ρ : Matrix (Fin 2 → WalkMode) (Fin 2 → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA .spin)) ρ ≠
+      freshBeatS walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) Prod.fst ρ := by
+  refine site_kept_spin_key ε ![(0, 0), (1, 0)] ![(1, 0), (2, 0)] (by decide) (by decide) ?_ ?_
+  · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, spinSign_s0]; ring
+  · rw [show spinPhase ![((0 : Fin 3), (0 : Fin 2)), (1, 0)] 0 - spinPhase ![((1 : Fin 3), (0 : Fin 2)), (2, 0)] 0 =
+        Real.pi / 12 by
+      simp only [spinPhase, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        spinSign_s0, show ((0 : Fin 3) = 1) ↔ False from by decide, show ((0 : Fin 3) = 2) ↔ False from by decide,
+        if_false]
+      norm_num]
+    exact abs_cos_pi12_lt
+
+lemma site_kept_spin_N3 (ε : Sign) :
+    ∃ ρ : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA .spin)) ρ ≠
+      freshBeatS walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) Prod.fst ρ := by
+  refine site_kept_spin_key ε ![(0, 0), (1, 0), (2, 1)] ![(1, 0), (2, 0), (0, 1)] (by decide) (by decide) ?_ ?_
+  · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.head_cons, Matrix.tail_cons, spinSign_s0, spinSign_s1]; ring
+  · rw [show spinPhase ![((0 : Fin 3), (0 : Fin 2)), (1, 0), (2, 1)] 0 -
+        spinPhase ![((1 : Fin 3), (0 : Fin 2)), (2, 0), (0, 1)] 0 = Real.pi / 6 by
+      simp only [spinPhase, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+        Matrix.head_cons, Matrix.tail_cons, spinSign_s0, spinSign_s1, show ((0 : Fin 3) = 1) ↔ False from by decide,
+        show ((0 : Fin 3) = 2) ↔ False from by decide, if_false]
+      norm_num
+      ring]
+    exact abs_cos_pi6_lt
+
+/-- **`site_kept_not_divisible_walk` at the class `spin`** (N = 1, 2, 3, both signs): the same spins shifted one site
+    on. Kept factor one (every site reader is turned once a beat by each occupant, the same spins in both
+    branches); the fresh factor has a factor `cos (π/12)` or `cos (π/6)` at site 0 in the last frame, so its norm is
+    below one. -/
+theorem site_kept_not_divisible_walk_spin {N : ℕ} (ε : Sign) (hN : 1 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA .spin)) ρ ≠
+      freshBeatS walkTravel walkTravel walkTravel (classA .spin) (Real.pi / 12) Prod.fst ρ := by
+  obtain ⟨h1, h3⟩ := hN
+  interval_cases N
+  · exact site_kept_spin_N1 ε
+  · exact site_kept_spin_N2 ε
+  · exact site_kept_spin_N3 ε
+
 /-- OWED, THE FIFTH READER'S FINDING, kept (the site-degenerate class, part 1). For every `a` that is a function of
     the site only, the kept beat on the walk's cell leaves R unchanged, per walker and per site, every `N`: each
     occupant's read sum is `Σ_v a(v)` whatever its mode, so the readers end in one state and the modes return.

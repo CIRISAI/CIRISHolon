@@ -135,6 +135,34 @@
     "at": "CIRISAI/CIRISHolon 11c67d12fca1115a1c271fed068b087a5d21b76d conformance/unify/b16a_runs/logs/second/plant_halved.txt"
    },
    "how": "G6 second instrument plant"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.residuals"
+   },
+   "how": "coneBound and the five residuals, as the theorem built states them"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.norm"
+   },
+   "how": "the entrywise maximum, the norm EffectiveConeWithin is stated in"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.refl_form"
+   },
+   "how": "refl on quad (D s), the form of the hypothesis built"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.second_instrument"
+   },
+   "how": "read S comes from the blind second instrument; its outputs are taken as generated, not re-checked"
   }
  ],
  "wrong_if": "CI's Lean job on the commit (run 1 or 3) fails to build ConeQuant.lean or the audit, or a checked rational counterexample to cone_within's staked form is found.",

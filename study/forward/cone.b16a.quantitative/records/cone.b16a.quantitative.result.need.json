@@ -69,6 +69,13 @@
     "at": "CIRISAI/CIRISHolon 11c67d12fca1115a1c271fed068b087a5d21b76d conformance/unify/b16a_runs/logs/GATES.tsv"
    },
    "how": "G0 to G7, each green with its plant convicted (gate commit 7448771c)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.residuals"
+   },
+   "how": "the five hypotheses each counterexample deletes"
   }
  ],
  "wrong_if": "CI's run fails on one of need_cross to need_refl, or a checked proof of the conclusion without one of the five is found.",

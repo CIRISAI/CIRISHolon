@@ -80,6 +80,13 @@
     "at": "CIRISAI/CIRISHolon 11c67d12fca1115a1c271fed068b087a5d21b76d conformance/unify/b16a_runs/logs/g2_g4b_audit.log"
    },
    "how": "G2 and G4b audit"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.contact_end_to_end"
+   },
+   "how": "cross_gives_cone_again is stated on contact_end_to_end's cone binders word for word; that theorem is taken as generated, not re-checked"
   }
  ],
  "wrong_if": "CI's run fails on the three theorems or their pins, or the walk on CI reports cone_iff_cross or contact_end_to_end under either theorem.",

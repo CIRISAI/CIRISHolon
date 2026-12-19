@@ -113,6 +113,13 @@
     "at": "CIRISAI/CIRISHolon 11c67d12fca1115a1c271fed068b087a5d21b76d conformance/unify/b16a_runs/logs/GATES.tsv"
    },
    "how": "G0 to G7, each green with its plant convicted (gate commit 7448771c)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.residuals"
+   },
+   "how": "coneBound with the dr coefficient 1/2, the denominator of every ratio"
   }
  ],
  "wrong_if": "CI's run fails on a tight_* theorem or dr_term_sharp, or a checked dr witness above 1/sqrt 2 or a checked ratio below its stated value is found.",

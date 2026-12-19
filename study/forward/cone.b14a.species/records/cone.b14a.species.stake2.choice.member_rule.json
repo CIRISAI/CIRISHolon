@@ -49,6 +49,13 @@
     }
    },
    "how": "criteria quoted verbatim; a draft plan no person has reviewed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_contact_tier.s3_4"
+   },
+   "how": "pole identification remains an obligation, so membership in content is read apart from the type; taken as generated, not re-checked"
   }
  ]
 }

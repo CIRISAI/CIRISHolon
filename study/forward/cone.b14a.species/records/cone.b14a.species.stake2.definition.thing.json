@@ -68,6 +68,13 @@
     "record": "cone.b14a.species.thing"
    },
    "how": "the earlier step's definition from SpeciesDraft at 34d65b46"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.thing"
+   },
+   "how": "Species is put in as the type S of this object, with ZE, ZB carrying no index s; taken as generated, not re-checked"
   }
  ],
  "numbers": [

@@ -38,6 +38,13 @@
     }
    },
    "how": "the staked type LEAN grades this theorem against"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.cone_iff_cross"
+   },
+   "how": "L6 is this theorem instantiated at S = Species; taken as generated, not re-checked"
   }
  ],
  "native": {

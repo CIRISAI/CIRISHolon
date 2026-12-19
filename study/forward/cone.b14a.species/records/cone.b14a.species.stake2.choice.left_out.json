@@ -61,6 +61,20 @@
     }
    },
    "how": "the project's wording of the reader; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.kept_fixed"
+   },
+   "how": "the slow corners' speed c = 1/3, the corners named in LeftOut; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.set_or_member"
+   },
+   "how": "a member at a third of the speed needs eps >= 8/9, the cost of admitting one; taken as generated, not re-checked"
   }
  ]
 }

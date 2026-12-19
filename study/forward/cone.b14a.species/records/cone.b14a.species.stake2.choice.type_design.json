@@ -49,6 +49,20 @@
     }
    },
    "how": "the audit's proposal, refused here; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.effective_cone2.s2_4"
+   },
+   "how": "no charged pole identified today, so the subtype of identified poles would be empty; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1.s4_2"
+   },
+   "how": "no transverse pole inferred today, so the subtype of identified poles would be empty; taken as generated, not re-checked"
   }
  ]
 }

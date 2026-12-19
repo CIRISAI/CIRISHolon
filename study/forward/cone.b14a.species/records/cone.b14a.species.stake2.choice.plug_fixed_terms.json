@@ -48,6 +48,13 @@
     }
    },
    "how": "the PLUG signature draft, proofs owed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.thing"
+   },
+   "how": "the object cone_within is stated over, into which the PLUG terms put Species; taken as generated, not re-checked"
   }
  ]
 }

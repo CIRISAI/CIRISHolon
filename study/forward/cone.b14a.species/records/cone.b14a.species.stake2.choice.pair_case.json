@@ -49,6 +49,27 @@
     }
    },
    "how": "the frozen stake's cases and obligations; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.set_or_member"
+   },
+   "how": "the case split (free pair or pair measured apart) that the choice decides; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.independent_stiffness"
+   },
+   "how": "the matter response does not select ZB/ZE, so the pair is read apart; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "papers.v.s3"
+   },
+   "how": "the M4 test needs an independent transverse pole, from which the pair is read; taken as generated, not re-checked"
   }
  ]
 }

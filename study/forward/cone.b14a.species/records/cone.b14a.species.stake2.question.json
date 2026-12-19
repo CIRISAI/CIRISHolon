@@ -57,6 +57,13 @@
     "record": "cone.b14a.species.question"
    },
    "how": "the same question as written at the earlier draft step from SpeciesDraft at 34d65b46; this record is the stake's form of it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.thing"
+   },
+   "how": "the question asks how S enters the B16a statement whose object this record defines; taken as generated, not re-checked"
   }
  ]
 }

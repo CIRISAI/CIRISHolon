@@ -38,6 +38,13 @@
     }
    },
    "how": "the staked type LEAN grades this theorem against"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.thing"
+   },
+   "how": "the object whose crossResidual the draft copies; taken as generated, not re-checked"
   }
  ],
  "native": {

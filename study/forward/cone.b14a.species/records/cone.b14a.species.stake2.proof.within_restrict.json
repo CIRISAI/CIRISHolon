@@ -38,6 +38,20 @@
     }
    },
    "how": "the staked type LEAN grades this theorem against"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.choice.norm"
+   },
+   "how": "the entrywise bound form of EffectiveConeWithin that the draft copies; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.thing"
+   },
+   "how": "the object the copied definition is over; taken as generated, not re-checked"
   }
  ],
  "native": {

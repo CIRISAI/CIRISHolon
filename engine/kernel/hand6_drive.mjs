@@ -171,9 +171,11 @@ if (!isMainThread) {
   // amendment 2: the checkpoint, keyed without the device options
   const done = new Uint8Array(nUnits);
   let resumed = 0;
-  if (![0, 3, 5, 0x103, 0x105].includes(o.form ?? 0)) throw new Error('--form must be a form word: 0, 3, 5, 259 or 261 (SPEC_HAND8_MASS_AMEND1)');
+  if (![0, 3, 5, 0x103, 0x105, 9, 10, 11].includes(o.form ?? 0)) throw new Error('--form must be a form word: 0, 3, 5, 259, 261 (SPEC_HAND8_MASS_AMEND1) or 9, 10, 11 (SPEC_HAND6_DRIVE_AMEND4)');
   const form = o.form ?? 0;
-  if (form && !o.wasmSet) o.wasm = join(here, 'kernel_h8.wasm');
+  // amendment 4: HAND-9's kept forms on kernel_h9.wasm, on the processor path only (HAND9_AMEND1)
+  if (form >= 9 && o.rules) throw new Error('--form 9, 10, 11 run on the processor path only (SPEC_HAND6_DRIVE_AMEND4): no --rules');
+  if (form && !o.wasmSet) o.wasm = join(here, form >= 9 ? 'kernel_h9.wasm' : 'kernel_h8.wasm');
   const fstr = form ? ` form=${form}` : '';
   const key = `key lam=${pos[0]} N=${N} plants=${plants}${fstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale} onesided=${+o.onesided} hball=${+o.hball} no_ext=${+o.noExt} no_ball=${+o.noBall}`;
   if (o.checkpoint) {

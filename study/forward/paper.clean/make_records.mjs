@@ -8,6 +8,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { buildAppendix } from "../../../tools/evidence/appendix.mjs";
 import { theoremOf } from "../../../tools/evidence/graph.mjs";
+import { texFields } from "../../../tools/evidence/owed.mjs";
 
 const TREE = process.cwd();
 
@@ -217,6 +218,143 @@ function rec_wrong(r, kind, ruling) {
   if (r.kind === "Identification") return { wrong_if: `Its test fails: ${r.test || "the test the paper names"}.` };
   return { wrong_if: `The measurement or run that decides it falls outside the stated value or branch${r.test ? ` (${r.test})` : ""}.` };
 }
+// ------------------------------------------------------------------ owed tests
+// One record for the test of every identification, every prediction not yet compared with a measurement, Conjecture 2.32,
+// the owed parts of Computations C.6 and C.7, and every registered check of Remark 2.33 not yet read: a question held
+// open (kind question, strength open; FORMAT.md: "a question is open"; a comparison needs a statement of what was found,
+// and none is), with a `tests` link to the result it decides. A test a proof already meets is a proof. The WHAT of an
+// identification's test is the paper's "The test that would confirm it"; CONFIRMS and KILLS are read from it by hand
+// (the paper names no kill for a reading), GROUP likewise. A prediction's are its own fields: Number, Decided by,
+// Killed by. `done` lists what is on record toward the test: [paper label, how] (a rests_on ground) or
+// [path, at, how] (a proof ground on a Lean place); `reg` the stakes that decide the whole test.
+const TESTS = {
+  "id:3.1": { group: ["computation"], confirms: "Z_x Z_E = Z_B Z_t on every member of the species set within the residual bound of Theorem 4.1, with the charged and the transverse pole each identified on the walk, and the common speed at the causal bound of one cell a frame", kills: "a species whose cone differs from the others beyond its residual bound (two cones), or a common speed above the causal bound",
+    done: [["thm:4.1", "the cone within residuals (ConeQuant.cone_within, B16a frozen 2026-12-18 and read): the proved half of \"one cone for every species\""], ["prop:4.2", "the species set declared (B14a frozen 2026-12-19 and read): no member filled, neither pole yet identified on the walk"], ["prop:4.3", "independent stiffness: the cone leaves Z_B/Z_E free, so the gauge measurement is needed unless the gauge action is induced by the walk"]] },
+  "id:3.2": { group: ["math", "computation"], confirms: "a local current conserved by the interacting walk whose charge on each of the sixteen words is the word's charge in thirds, and a pole of the walk that carries it", kills: "no conserved current of the interacting walk normalised to the word charges (a word whose conserved charge is off its third), or no charged pole",
+    done: [["thm:4.4", "no lone third: every group of three holds exact thirds and no lone held pattern does (0 of 108)"], ["prop:4.5", "the origin does not turn"]], slot: "lean/CIRISHolon/WalkCurrent.lean" },
+  "id:3.3": { group: ["math"], confirms: "on the interacting walk the CPT map carries the frame run backward to the frame read first, and its discarded-state witness shows it", kills: "on the interacting walk the CPT image of the frame run backward differs from the frame read first",
+    done: [["thm:4.6", "the adjoint order is antimatter's step order (Read.read_order_adj, WalkCPT.cpt_travel), on the free walk"], ["thm:4.7", "the antiparticle's frame takes the shares in the opposite step order (Locks.antiparticle_frame)"]] },
+  "id:3.4": { group: ["computation"], confirms: "the interacting rule's sectors are the sixteen under the forced reading, and the physical observables of one generation map one to one onto them", kills: "a sector of the interacting rule outside the sixteen, or an observable of a generation that no word carries",
+    done: [["thm:4.8", "the forced reading gives one Standard Model generation"], ["thm:4.9", "of 65,536 assignments only the forced one gives a generation"], ["comp:C.4", "SO10-FORCED-1, frozen 2026-12-19 and read: the ten registered statements hold (a proof check, not forward evidence)"]] },
+  "id:3.5": { group: ["computation"], confirms: "the coefficient read at 1e-6 lies within twice its error of 32/9 (Conjecture 2.32 holds)", kills: "the coefficient read there lies more than twice its error from 32/9", reg: ["conj:2.32"],
+    done: [["comp:C.3", "the price computed, 0.0205139, converged over six resolutions, within the sixth resolution's error of the closed form 0.0205144"]] },
+  "id:3.6": { group: ["computation"], confirms: "something in the walk breaks rank one and gives the second light scale, the three light levels in the ratios 0.064813 : 0.52621 : 1 (Prediction 5.13)", kills: "nothing in the walk breaks rank one (two families stay massless)", reg: ["pred:5.13"],
+    done: [["lemma:2.20", "a kick proportional to the mode is a turn"], ["thm:4.14", "a contact applied once does not turn (F3a G6, frozen 2026-12-19 and read)"]] },
+  "id:3.7": { group: ["computation", "measurement"], confirms: "the rule's three rows, read on the beat where the three patterns move at 1, 0.119 and 1/3 along the read, give the masses 1, 4 and 12 + 6√3 over the lightest, and m_1 = ρ_Λ^(1/4) (Predictions 5.1 to 5.4)", kills: "rows on the beat that do not give the rule's masses, or a measurement that kills Prediction 5.1 or 5.4",
+    done: [["comp:C.2", "at a frame's third of the bit the walk takes the third pattern that moves with the read (NU-DOSE-1 amendment 8)"], ["comp:C.5", "on the engine's reader it does again, by 1.12e-3 a beat (HOP-READ-1)"], ["pred:5.15", "the gap ratio compared after the measurement: consistent, no hit scored below 0.5 % precision"]],
+    regNote: "the rows are not registered; NU-GAPS-1 (frozen 2026-12-06, not read) registers the gap ratio, Prediction 5.1" },
+  "id:3.9": { group: ["computation"], confirms: "the 8π at the cell, carried with the sixteen one multiplet, gives at the meeting scale the 1/α_U the measured couplings meet at", kills: "the carried value disagrees with the measured unified coupling beyond the conversion's error",
+    done: [["rul:2.34", "8π at the cell is a ruling from the adopted principle, carried without running (not a proof)"], ["pred:5.20", "one coupling: the engine's two-loop run from α_em at the meeting scale, compared after the measurement"]] },
+  "id:3.10": { group: ["computation"], confirms: "the difference of light's price and the electron's, computed on the kept reader's carrier with the carriers as hypotheses, is the one the reading requires", kills: "the difference on that carrier does not come out as required, or only a fresh reader or one read a frame gives it",
+    done: [["thm:2.6", "thirds make the whole only on one kept reader"], ["thm:2.27", "the kept reader is needed per walker and per site at every class"], ["comp:C.5", "the take on the engine's reader (HOP-READ-1)"], ["comp:C.6", "A9b ENCOUNTER-1 (frozen 2026-12-19 and read): the kept reader differs from a fresh one and from one read a frame at 52 of 52, and two readers record a meeting at 17 of 17; six of its eight owed Lean statements are not decided (paper.clean.test.comp_c_6.*)"]] },
+  "id:3.11": { group: ["computation"], confirms: "the carriers' reads at the origin give the two origin words the lepton doublet's charges and no colour", kills: "a carrier's read at the origin gives an origin word colour, or charges other than the doublet's",
+    done: [["prop:4.5", "the origin does not turn, and the compounded leak vanishes there alone"]] },
+  "id:3.12": { group: ["computation"], confirms: "a gapless transverse pole in the beat's first band", kills: "no gapless transverse pole in the first band (light's pole gapped, or outside the band)",
+    done: [["thm:2.3", "the three directions are alike on the beat"], ["prop:4.2", "the species set (B14a, read): the transverse pole not yet identified on the walk"]] },
+  "conj:2.32": { group: ["computation"], confirms: "the coefficient read at 1e-6 within twice its error of 32/9", kills: "the coefficient read at 1e-6 more than twice its error from 32/9",
+    done: [["comp:C.3", "the price computed, 0.0205139, within the sixth resolution's error of 0.0205144"], ["lemma:2.15", "the corners' weight -32/9 and its arithmetic to the closed form, proved"]] },
+};
+// predictions: group (default measurement), what is on record toward the test
+const PRED = {
+  "pred:5.1": { done: [["pred:5.15", "compared after the measurement: 33.45 ± 0.64 (JUNO), consistent; the registration scores no hit below 0.5 % precision"]] },
+  "pred:5.2": { done: [["pred:5.16", "compared after the measurement: the rule was found after these data, both fits count as zero"]] },
+  "pred:5.10": { done: [["pred:5.17", "the ratio today: 16/3 against 5.364 ± 0.065, pull -0.47"]] },
+  "pred:5.13": { group: ["computation"] },
+  "pred:5.14": { what: "each sealed registration's own reading, by question only: the state at the walk's first frame that carries the large-scale scalar spectrum and its slope; the ladder of ripples a tripling turn gives; the ladder under the doubling history the walk can carry", confirms: "each registration's own outcomes, sealed and not opened here", kills: "each registration's own outcomes, sealed and not opened here", decided: "each sealed registration's own reading" },
+};
+const stakeGround = (p, c0) => {
+  const e = stakeOf.get(p) || {}; const c = c0 || e.commit;
+  if (e.blind) return { role: "source", ref: place(p, "head only: sealed, not opened past its first lines", c || COMMIT), how: `registered: ${path.basename(p, ".md")}, sealed, by its question only (${e.title}); frozen ${e.date} at ${String(c).slice(0, 8)}; not read` };
+  return { role: "source", ref: place(p, `head: frozen ${e.date || "?"}`, c || COMMIT), how: `registered: ${path.basename(p, ".md")}${e.frozen ? `, frozen ${e.date} at ${String(c).slice(0, 8)}` : ", not frozen"}; ${e.read ? `read by ${(e.readers || []).join(", ")}` : "not read"}` };
+};
+const regState = (ps) => { const es = ps.map((p) => stakeOf.get(p) || {}); if (!es.length) return "open"; return es.every((e) => e.frozen && !e.read) ? "registered" : es.some((e) => e.read) ? "registered, partly read" : "open"; };
+const resultOf = new Map(X.results.map((r) => [r.label, r]));
+const testRecs = [], testLinks = [];
+const testId = (label, part) => `paper.clean.test.${label.replace(":", "_").toLowerCase().replace(/\./g, "_")}${part ? `.${part}` : ""}`;
+function pushTest({ id, tested, says, about, what, confirms, kills, decided, regs = [], regNote = null, done = [], groups, state, kind = "question", extraGrounds = [], line, why }) {
+  const r = resultOf.get(tested);
+  const grounds = [{ role: "source", ref: place(PAPER, `line ${line || r.line}, {#${tested}}`), how: why || `the paper states the result and the test that decides it (${r.kind} ${r.number})` }];
+  for (const p of regs) grounds.push(stakeGround(p));
+  for (const d of done) {
+    if (d.length === 2) { if (idOfLabel.has(d[0])) grounds.push({ role: "rests_on", ref: { record: idOfLabel.get(d[0]) }, how: `done: ${resultOf.get(d[0]).kind} ${resultOf.get(d[0]).number}, ${d[1]}` }); }
+    else grounds.push({ role: "proof", ref: place(d[0], d[1]), how: `done: ${d[2]}` });
+  }
+  grounds.push(...extraGrounds);
+  const regText = regs.length ? regs.map((p) => { const e = stakeOf.get(p) || {}; return `${path.basename(p, ".md")} (${e.blind ? "sealed, by its question only; " : ""}frozen ${e.date} at ${String(e.commit).slice(0, 8)}, ${e.read ? "read" : "not read"})`; }).join("; ") : regNote || "not registered";
+  testRecs.push({ spec: "ciris/study/0", type: "statement", id, author: AUTHOR, held: "reported", kind, field: "nature", found: FOUND,
+    says, about: { what: about, name: `the test of ${r.kind} ${r.number}${r.name ? ` (${r.name})` : ""}` },
+    when: `WHAT: ${what}. CONFIRMS: ${confirms}. KILLS: ${kills}. DECIDED BY: ${decided || what}. REGISTERED: ${regText}. Stated in ${PAPER} on main at ${COMMIT.slice(0, 8)}, line ${line || r.line}; written ${FOUND} by code (make_records.mjs) from the paper's words${r.kind === "Identification" && kind !== "proof" ? "; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading)" : ""}.`,
+    strength: kind === "proof" ? "proved" : "open", grounds,
+    native: { id: `${path.basename(PAPER)} ${r.kind} ${r.number}, its test`, label: `owed test; group: ${groups.join(", ")}; state: ${state}` } });
+  testLinks.push({ spec: "ciris/study/0", type: "link", id: `${id}.tests`, author: AUTHOR, from: { record: id }, relation: "tests", to: { record: idOfLabel.get(tested) }, because: `The paper names this as the test that decides ${r.kind} ${r.number}; the link says what it would decide, not that it has.` });
+}
+const texLines = lines;
+for (const r of X.results) {
+  if (!["Identification", "Prediction", "Conjecture"].includes(r.kind)) continue;
+  const F = texFields(texLines, r.line);
+  if (r.kind === "Prediction" && (F.Measured || r.mark === "✓" || r.mark === "◇")) continue; // compared: the paper reads it
+  const id = testId(r.label);
+  if (r.kind === "Identification" && r.mark === "✓") {
+    const lean = r.decls.filter((d) => d.status === "proved");
+    pushTest({ id, tested: r.label, kind: "proof", state: "read: met", groups: ["math"], about: "model",
+      says: `The test of ${r.kind} ${r.number} is met by proof: ${F["The test that would confirm it"] || "proved"}.`,
+      what: F["The test that would confirm it"] || "proved", confirms: "the Lean statements named by its marker, checked", kills: "a named declaration missing, with sorry, or out of the root import list",
+      done: [...r.uses.map((u) => [u, "the object it names, proved"]), ...lean.map((d) => [d.file, `${d.name.split(".").pop()}, line ${d.line}`, `${d.name}, proved, module ${d.inRoot ? "in" : "NOT in"} the root import list`])] });
+    continue;
+  }
+  const T = TESTS[r.label] || {};
+  const P = PRED[r.label] || {};
+  const what = r.kind === "Identification" ? F["The test that would confirm it"] : r.kind === "Conjecture" ? "the registered computation of the price at 1e-6" : (P.what || `the value ${F.Number}${F.Freedom && F.Freedom !== "none" ? ` (freedom: ${F.Freedom})` : ""}`);
+  const regs = T.reg ? [...new Set(T.reg.flatMap((l) => resultOf.get(l).stake))] : r.stake;
+  const slotGrounds = [];
+  if (T.slot) {
+    const f = path.join(TREE, T.slot);
+    if (fs.existsSync(f)) {
+      const code = fs.readFileSync(f, "utf8").split("\n");
+      code.forEach((l, i) => { const m = /^\s*theorem\s+([A-Za-z_][\w.'!?]*)/.exec(l); if (!m) return; const body = code.slice(i, i + 200).join("\n").split(/\n(?=\s*(theorem|def|lemma|end)\b)/)[0]; if (/\bsorry\b/.test(body)) return; slotGrounds.push({ role: "proof", ref: place(T.slot, `${m[1]}, line ${i + 1} (theorem)`), how: `done: ${path.basename(T.slot, ".lean")}.${m[1]}, a local conserved current: the proved half of the test` }); });
+    } else slotGrounds.push({ role: "mentions", ref: place(PAPER, `line ${r.line}`), how: `slot: ${T.slot} (the local conserved current, the proved half of this test) is not in this tree; the generator fills it when the file exists` });
+  }
+  pushTest({ id, tested: r.label, about: r.kind === "Conjecture" ? "model" : "world",
+    says: r.kind === "Prediction" ? `Owed: does the measurement that decides Prediction ${r.number} (${r.name}) find ${F.Number || what}?` : `Owed: ${what}, the test that decides ${r.kind} ${r.number} (${r.name}).`,
+    what, confirms: P.confirms || T.confirms || `the deciding result agrees with ${F.Number}, short of every kill below`, kills: P.kills || T.kills || F["Killed by"], decided: P.decided || F["Decided by"] || r.test || what,
+    regs, regNote: T.regNote, done: [...(T.done || []), ...(P.done || [])], groups: T.group || P.group || ["measurement"], state: regState(regs), extraGrounds: slotGrounds });
+}
+// the owed parts of the computations: C.6's Lean statements not decided, C.7's general-L period set and first run
+{
+  const dec = fs.readFileSync(path.join(TREE, "conformance/unify/a9b_encounter/DECIDED.md"), "utf8").split("\n");
+  const DL = dec.findIndex((l) => /^\| `/.test(l));
+  for (let i = DL; i >= 0 && i < dec.length && /^\|/.test(dec[i]); i++) {
+    const c = dec[i].split("|").map((x) => x.trim()); const name = c[1].replace(/`/g, "");
+    if (!/NOT DECIDED/.test(c[2])) continue;
+    const draft = fs.readFileSync(path.join(TREE, "lean/CIRISHolon/EncounterDraft.lean"), "utf8").split("\n");
+    const at = draft.findIndex((l) => new RegExp(`^theorem ${name}\\b`).test(l)) + 1;
+    pushTest({ id: testId("comp:C.6", name), tested: "comp:C.6", about: "model", groups: ["math"], state: "open",
+      says: `Owed: a Lean proof of EncounterDraft.${name}, a statement ENCOUNTER-1 owes (its section 3).`,
+      what: `prove EncounterDraft.${name} as stated (lean/CIRISHolon/EncounterDraft.lean line ${at}, sorry there)`, confirms: "proved as stated, or with an added hypothesis named", kills: "refuted: the statement false as stated", decided: "a Lean proof or refutation (the stake: proved as stated, proved with an added hypothesis, refuted, not decided)",
+      regs: ["conformance/unify/A9B_ENCOUNTER1_STAKE.md"], why: "Computation C.6 rests on the certificate; DECIDED.md records the statement not decided",
+      done: [], extraGrounds: [{ role: "source", ref: place("conformance/unify/a9b_encounter/DECIDED.md", `line ${i + 1}`), how: `the outcome: ${c[2]}; ${c[3]}` }, { role: "mentions", ref: place("lean/CIRISHolon/EncounterDraft.lean", `${name}, line ${at} (theorem, sorry)`), how: "the owed statement, with sorry, outside the root import list" }] });
+  }
+  pushTest({ id: testId("comp:C.7", "disc_02"), tested: "comp:C.7", about: "model", groups: ["math"], state: "open",
+    says: "Owed: DISC-02 for general L, the period set's exclusion and the count of periods on every grid, in Lean.",
+    what: "the exclusion (no first return time but the divisors of L, and 3 and 6 when 8 divides L) and the count of periods for general L, in Lean", confirms: "both proved for every L", kills: "a grid with a first return time outside that set, or a count that differs", decided: "a Lean proof (the paper's own proof is by hand: cyclotomic valuations and the referee's axis argument)",
+    done: [["lean/CIRISHolon/PeriodsAllL.lean", "divisor_occurs, three_six_occur, period_set_32, table_32", "every divisor occurs and 3, 6 occur when 8 divides L, for every L; the exclusion and the table at L = 32 (PeriodsAllL)"], ["lean/CIRISHolon/PeriodsExclusion.lean", "exclusion_two_pow, period_set_two_pow", "the exclusion for L a power of two (PeriodsExclusion)"]],
+    why: "Computation C.7 says: \"Owed: the period set's exclusion and the count of periods for general L\"", extraGrounds: [{ role: "source", ref: place("conformance/m1/M1_STANDING.md", "lines 75-80"), how: "M1's standing: DISC-02 and DISC-02-count NARROWER, the exclusion and the count for general L owed" }] });
+  pushTest({ id: testId("comp:C.7", "first_run"), tested: "comp:C.7", about: "model", groups: ["computation"], state: "open",
+    says: "Owed: the first run of one of the series' computations, F8's CONTACT-EQUIV-1, scoped and not built.",
+    what: "F8's first run, CONTACT-EQUIV-1, on the kernel", confirms: "the run made and its record equal to the paper's numbers", kills: "the run's record differs from the numbers the paper quotes", decided: "the run, made and replayed",
+    why: "Computation C.7 says: \"Owed: ... the first run of one of the papers' computations\"", extraGrounds: [{ role: "source", ref: place("conformance/m1/M1_STANDING.md", "line 82"), how: "M1's standing: F8's first run, CONTACT-EQUIV-1, scoped, not built" }] });
+}
+// the registered checks of the walk and its engine not yet read (Remark 2.33): each its own stake's outcomes
+for (const p of (resultOf.get("rem:2.33") || { stake: [] }).stake) {
+  const e = stakeOf.get(p) || {};
+  if (e.read || !e.frozen) continue;
+  const slug = path.basename(p, ".md").toLowerCase().replace(/_stake$/, "").replace(/[^a-z0-9]+/g, "_");
+  pushTest({ id: testId("rem:2.33", slug), tested: "rem:2.33", about: "instrument", groups: ["computation"], state: "registered",
+    says: `Owed: the read of ${path.basename(p, ".md")}, a registered check of the walk and its engine${e.blind ? " (sealed; by its question only)" : ""}.`,
+    what: e.blind ? `${e.title} (sealed, by its question only)` : e.title, confirms: "the stake's own outcomes, written before the run (not restated here)", kills: "the stake's own kill lines, written before the run (not restated here)", decided: "the stake's run and read",
+    regs: [p], why: "Remark 2.33 lists it among the registered checks that wait to be read" });
+}
+out.push(...testRecs); links.push(...testLinks);
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const r of [...out, ...links]) fs.writeFileSync(path.join(OUT, `${r.id}.json`), JSON.stringify(r, null, 1) + "\n");

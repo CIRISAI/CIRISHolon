@@ -176,7 +176,7 @@ export function weighLeg(D, opts = {}) {
 // what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
 // against, and statements a use ties to one of the claim's tasks when weak_links.json or a re-tie names them for it
 // towardOnly: a supporting link counts only when it points at the claim (its "to"); off for legs, on for --paper PAPER.md
-export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties, towardOnly = false }) {
+export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties, towardOnly = false, notTie = null }) {
   const { byId, linkBy, cmpBy, exactOf, nearOf, expOf } = C._c;
   const FOR = new Set(cfg.tie_relations || ["supports", "tests", "repeats", "same_evidence", "case_of"]);
   const AGAINST = new Set(cfg.against_relations || ["qualifies", "corrects", "contradicts"]);
@@ -185,7 +185,7 @@ export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties, towardOnly
   const tied = [];
   for (const l of linkBy.get(claim) || []) {
     const other = l.from.record === claim ? l.to && l.to.record : l.from.record;
-    if (!other || !byId.has(other)) continue;
+    if (!other || !byId.has(other) || (notTie && notTie(other))) continue;
     // a link counts against its target only; for its source it is the source's own content
     if (AGAINST.has(l.relation)) { if (l.to && l.to.record === claim) out.against.push(`${other} ${l.relation} ${claim}`); continue; }
     if (FOR.has(l.relation) && !seen.has(other) && (!towardOnly || (l.to && l.to.record === claim))) { seen.add(other); tied.push({ id: other, by: `${l.relation} link ${l.id}` }); }
@@ -279,7 +279,7 @@ export function prepareLeg(id, X, edit = null, D0pre = null) {
     derivations: uniq((s.grounds || []).filter((g) => g.ref && g.ref.place && /\.md$/.test(g.ref.place.path) && !(cfg.claim_source && g.ref.place.path === cfg.claim_source)).map((g) => g.ref.place.path)).length,
     observations: D0.evidence.filter((e) => !e.lean && byId.get(e.record) && obsRe.has((byId.get(e.record).about || {}).what)).length,
     waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
-  D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties, towardOnly: !!X.towardOnly });
+  D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties, towardOnly: !!X.towardOnly, notTie: X.notTie || null });
   D.replayed = replayOf(s, tree, cfg);
   D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
   return { D, D0, s };

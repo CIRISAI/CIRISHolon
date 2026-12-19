@@ -1614,3 +1614,87 @@ test("replayed: a run ground marked replay on a file showing equal outputs, or t
   assert.ok(ORDER2.indexOf("replayed") > ORDER2.indexOf("amber") && ORDER2.indexOf("replayed") < ORDER2.indexOf("thick green"));
   assert.equal(LEG_STYLE2.replayed.rag, "P"); assert.ok(RAG.P && RAG_TINT.P);
 });
+
+// ------------------------------------------------------------------ owed tests: --paper's test line and tag, --owed
+import { texFields, whenFields, comparedRead, collectTests, buildOwed, renderOwed, draftOwed, tagOf } from "./owed.mjs";
+
+test("owed tests: the fields of a LaTeX result, the labelled sentences of a test's when, a compared prediction's read, the tags", () => {
+  const tex = ["\\begin{prediction}[5.1 (Ratio)] \\mkopen{}", "% {#pred:5.1} test: x", "\\emph{Number:} $33.3610$ \\\\", "\\emph{Decided by:} the first result at 0.5 \\% \\\\", "\\emph{Killed by:} that result more than three sigma from $33.3610$; or \\mbox{$4.8 \\times 10^{-73}$}", "\\end{prediction}"];
+  const F = texFields(tex, 1);
+  assert.equal(F.Number, "33.3610"); assert.equal(F["Decided by"], "the first result at 0.5 %"); assert.equal(F["Killed by"], "that result more than three sigma from 33.3610; or 4.8 × 10^-73");
+  assert.deepEqual(whenFields("WHAT: a. CONFIRMS: b, c. KILLS: d. DECIDED BY: e. REGISTERED: not registered. Stated in x."), { WHAT: "a", CONFIRMS: "b, c", KILLS: "d", "DECIDED BY": "e", REGISTERED: "not registered" });
+  assert.equal(comparedRead({ "As registered or reported": "missed, on the high side", Measured: "1" }).tag, "test read: missed");
+  assert.equal(comparedRead({ "As registered or reported": "worked by hand after the measurement" }).tag, "test read: met (after the data)");
+  assert.equal(comparedRead({ "As registered or reported": "inside the range" }).tag, "test read: met");
+  assert.equal(comparedRead({}), null);
+  assert.equal(tagOf("open"), "test open"); assert.equal(tagOf("registered"), "test registered"); assert.equal(tagOf("read: met"), "test read: met");
+});
+
+test("owed tests: --paper keeps every colour (an owed test is never a tie) and prints the test line and tag; --owed groups math, computation, measurement with what rests on each; a draft's sorry outside the root is owed unless proved under its name", () => {
+  const dir = path.join(root, "owed-tree"), fwd = path.join(dir, "study", "forward");
+  const W = (p, t) => w(path.join(dir, p), t);
+  W("lean/CIRISHolon.lean", "import CIRISHolon.Walk\nimport CIRISHolon.Done\n");
+  W("lean/CIRISHolon/Walk.lean", "namespace CIRISHolon.Walk\n\ntheorem top_speed : 1 = 1 := rfl\n\nend CIRISHolon.Walk\n");
+  W("lean/CIRISHolon/Done.lean", "namespace CIRISHolon.Done\n\ntheorem settled : 1 = 1 := rfl\n\nend CIRISHolon.Done\n");
+  W("lean/CIRISHolon/Draft.lean", "namespace CIRISHolon.Draft\n\ntheorem owed_one : 1 = 2 := by\n  sorry\n\ntheorem settled : 1 = 1 := by\n  sorry\n\ndef helper : Nat := sorry\n\nend CIRISHolon.Draft\n");
+  W("paper.md", [
+    "**Theorem 2.1 (Top speed).** ✓ One cell a frame.", "<!-- {#thm:2.1} lean: Walk.top_speed -->", "",
+    "**Identification 3.1 (Speed is light).** ○ The top speed is light's.", "<!-- {#id:3.1} uses: thm:2.1; test: the cone -->", "",
+    "**Identification 3.2 (Thirds).** ○ Thirds are charge.", "<!-- {#id:3.2} uses: thm:2.1; test: the current -->", "",
+    "**Prediction 5.1 (Ratio).** ○ The ratio is 33.", "<!-- {#pred:5.1} uses: id:3.1; test: a measurement -->", "",
+    "**Computation C.1 (Run).** ◇ A run.", "<!-- {#comp:C.1} run: r/RUN_RESULTS.md -->", "",
+  ].join("\n"));
+  W("r/RUN_RESULTS.md", "# run\n");
+  const P = (p, at) => ({ place: { repo: "R/T", commit: "f".repeat(40), path: p, at } });
+  const S = (id, kind, label, grounds, extra = {}) => ({ spec: "ciris/study/0", type: "statement", id, author: "t", held: "reported", kind, says: id, about: { what: "model", name: id }, when: "fixture", grounds: [{ role: "source", ref: P("paper.md", "line 1") }, ...grounds], native: { id, label }, ...extra });
+  const on = (id, how) => ({ role: "rests_on", ref: { record: id }, ...(how ? { how } : {}) });
+  const T = (id, label, when, grounds = []) => S(id, "question", label, grounds, { strength: "open", when });
+  const L1 = (from, to) => ({ spec: "ciris/study/0", type: "link", id: `${from}.tests`, author: "t", from: { record: from }, relation: "tests", to: { record: to }, because: "b" });
+  const base = [
+    S("paper.clean.thm.2_1", "proof", "proved and checked; class: derived and checked", [{ role: "proof", ref: P("lean/CIRISHolon/Walk.lean", "top_speed, line 3") }], { strength: "proved" }),
+    S("paper.clean.id.3_1", "conclusion", "open; class: identification", [on("paper.clean.thm.2_1")], { strength: "wager" }),
+    S("paper.clean.id.3_2", "conclusion", "open; class: identification", [on("paper.clean.thm.2_1")], { strength: "wager" }),
+    S("paper.clean.pred.5_1", "conclusion", "open; class: prediction", [on("paper.clean.id.3_1")], { strength: "open" }),
+    S("paper.clean.comp.c_1", "fact", "computed; class: computed", [{ role: "run", ref: P("r/RUN_RESULTS.md", "the results document") }], { strength: "measured" }),
+  ];
+  const tests = [
+    T("paper.clean.test.id_3_1", "owed test; group: computation; state: registered", "WHAT: the cone on every species. CONFIRMS: one cone. KILLS: two cones. DECIDED BY: a run. REGISTERED: CONE (frozen). Stated in paper.md.", [on("paper.clean.thm.2_1", "done: Theorem 2.1, the proved half"), { role: "source", ref: P("CONE_STAKE.md", "head"), how: "registered: CONE_STAKE, frozen 2026-12-01 at ffffffff; not read" }]),
+    T("paper.clean.test.id_3_2", "owed test; group: math, computation; state: open", "WHAT: the current. CONFIRMS: conserved. KILLS: not conserved. DECIDED BY: a proof. REGISTERED: not registered.", [{ role: "mentions", ref: P("paper.md", "line 4"), how: "slot: lean/CIRISHolon/Current.lean is not in this tree" }]),
+    T("paper.clean.test.pred_5_1", "owed test; group: measurement; state: open", "WHAT: the value 33. CONFIRMS: 33 found. KILLS: three sigma off. DECIDED BY: the first result at 0.5 %. REGISTERED: not registered."),
+    // an owed part of a computation whose done half is a proof: tied, it would lend the computation a checked theorem
+    T("paper.clean.test.comp_c_1.owed", "owed test; group: math; state: open", "WHAT: prove the rest. CONFIRMS: proved. KILLS: refuted. DECIDED BY: a proof. REGISTERED: not registered.", [{ role: "proof", ref: P("lean/CIRISHolon/Walk.lean", "top_speed, line 3"), how: "done: the half proved" }]),
+    L1("paper.clean.test.comp_c_1.owed", "paper.clean.comp.c_1"),
+    L1("paper.clean.test.id_3_1", "paper.clean.id.3_1"), L1("paper.clean.test.id_3_2", "paper.clean.id.3_2"), L1("paper.clean.test.pred_5_1", "paper.clean.pred.5_1"),
+  ];
+  const colours = (recs) => {
+    fs.rmSync(path.join(fwd, "paper.clean"), { recursive: true, force: true });
+    for (const r of recs) w(path.join(fwd, "paper.clean", "records", r.id + ".json"), JSON.stringify(r));
+    const L = load({ store: field, tree: dir, config, forward: fwd });
+    return { L, V: buildPaperColours({ C: buildClusters3(L.m, config.clusters || {}), m: L.m, tree: dir, forward: fwd, config, paper: path.join(dir, "paper.md") }) };
+  };
+  const before = colours(base).V, { V, L } = colours([...base, ...tests]);
+  for (const r of before.rows) { const a = V.rows.find((x) => x.label === r.label); assert.equal(`${a.colour} ${a.identified}`, `${r.colour} ${r.identified}`, r.label); }
+  const row = (l) => V.rows.find((r) => r.label === l);
+  assert.equal(row("id:3.1").colour, "thick green"); assert.equal(row("id:3.1").identified, true);
+  assert.equal(row("id:3.1").testTag, "test registered"); assert.equal(row("id:3.2").testTag, "test open"); assert.equal(row("pred:5.1").testTag, "test open");
+  assert.equal(row("thm:2.1").testTag, null);
+  const out = renderPaperColours(V).join("\n");
+  assert.match(out, /thick green, id \[test registered\] paper\.clean\.id\.3_1/);
+  assert.match(out, /test owed: the cone on every species; decided by a run; confirmed by one cone; killed by two cones; registered: CONE_STAKE, frozen 2026-12-01 at ffffffff; not read; done so far: Theorem 2\.1, the proved half/);
+  assert.match(out, /waiting: lean\/CIRISHolon\/Current\.lean is not in this tree/);
+  assert.equal(row("comp:C.1").colour, "amber"); // tied, the owed test's proof would have made it thick green
+  assert.equal(collectTests(L.m._g.rec).length, 4);
+  const O = buildOwed({ recs: L.m._g.rec, paper: path.join(dir, "paper.md"), tree: dir });
+  const ids = (g) => O.groups.find((x) => x.group === g).tests.map((t) => t.id);
+  assert.deepEqual(ids("math"), ["paper.clean.test.comp_c_1.owed", "paper.clean.test.id_3_2"]);
+  assert.deepEqual(ids("computation"), ["paper.clean.test.id_3_1", "paper.clean.test.id_3_2"]);
+  assert.deepEqual(ids("measurement"), ["paper.clean.test.pred_5_1"]);
+  assert.deepEqual(O.tests.find((t) => t.id === "paper.clean.test.id_3_1").restsOn, ["pred:5.1"]);
+  assert.deepEqual(O.drafts.map((d) => `${d.name} ${d.provedIn.join(",")}`), ["owed_one ", "settled Done"]);
+  const txt = renderOwed(O).join("\n");
+  assert.match(txt, /owed: 2 math, 2 computation, 1 measurement/);
+  assert.match(txt, /COMPUTATION \(a run on the engine, registered or not\): 2; 1 registered, 1 not registered/);
+  assert.match(txt, /rests on it: id:3\.1, pred:5\.1/);
+  assert.match(txt, /lean\/CIRISHolon\/Draft\.lean: 2 with sorry; 1 owed: owed_one; proved elsewhere: settled \(Done\)/);
+  assert.equal(draftOwed(dir).length, 2);
+});

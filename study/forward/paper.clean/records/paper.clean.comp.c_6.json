@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.6 (The meeting at the engine's cadence)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 93af5dd3, line 1038, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 1038, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
+     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1038, {#comp:C.6}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
+     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
      "path": "conformance/unify/A9B_ENCOUNTER1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
+     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
      "path": "conformance/unify/a9b_encounter/logs/compare.txt",
      "at": "the whole file"
     }

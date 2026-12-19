@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.10 (The walk's reader)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 93af5dd3, line 802, draft for the research lead of 2026-12-19, not posted. The test that decides it: the difference of the two prices on the reader's carrier. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 802, draft for the research lead of 2026-12-19, not posted. The test that decides it: the difference of the two prices on the reader's carrier. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
+     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 802, {#id:3.10}"
     }

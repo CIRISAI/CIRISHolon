@@ -1474,6 +1474,95 @@ theorem walker_noread_divisible (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (ρ : 
   funext f g
   simp [Function.comp_def]
 
+/-! Second pass (2026-12-19): the minus sector projector vanishes on a list with a repeated mode, so a nonzero entry
+of a sector projector gives a nonzero diagonal; the multiset of a list's eigenvalues is blind to relabelling. -/
+
+lemma sectorProj_minus_zero_right (x f : Fin N → M) (i j : Fin N) (hij : i ≠ j) (hf : f i = f j) :
+    (sectorProj .minus : Matrix (Fin N → M) (Fin N → M) ℂ) x f = 0 := by
+  have hrel : relabel (Equiv.swap i j) f = f := by
+    funext k
+    simp only [relabel, Function.comp, Equiv.symm_swap]
+    by_cases hki : k = i
+    · subst hki; rw [Equiv.swap_apply_left, hf]
+    · by_cases hkj : k = j
+      · subst hkj; rw [Equiv.swap_apply_right, hf]
+      · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
+  have e := congrFun (congrFun (sectorProj_relabelR (C := M) (N := N) .minus (Equiv.swap i j)) x) f
+  rw [mul_relabelMat_apply, hrel, Matrix.smul_apply] at e
+  have e2 : (sectorProj .minus : Matrix (Fin N → M) (Fin N → M) ℂ) x f =
+      - (sectorProj .minus : Matrix (Fin N → M) (Fin N → M) ℂ) x f := by
+    simpa [signC, Equiv.Perm.sign_swap hij] using e
+  linear_combination e2 / 2
+
+lemma sectorProj_minus_zero_left (g y : Fin N → M) (i j : Fin N) (hij : i ≠ j) (hg : g i = g j) :
+    (sectorProj .minus : Matrix (Fin N → M) (Fin N → M) ℂ) g y = 0 := by
+  have hrel : g ∘ (Equiv.swap i j) = g := by
+    funext k
+    simp only [Function.comp]
+    by_cases hki : k = i
+    · subst hki; rw [Equiv.swap_apply_left, hg]
+    · by_cases hkj : k = j
+      · subst hkj; rw [Equiv.swap_apply_right, hg]
+      · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
+  have e := congrFun (congrFun (relabel_sectorProj (C := M) (N := N) .minus (Equiv.swap i j)) g) y
+  rw [relabelMat_mul_apply, hrel, Matrix.smul_apply] at e
+  have e2 : (sectorProj .minus : Matrix (Fin N → M) (Fin N → M) ℂ) g y =
+      - (sectorProj .minus : Matrix (Fin N → M) (Fin N → M) ℂ) g y := by
+    simpa [signC, Equiv.Perm.sign_swap hij] using e
+  linear_combination e2 / 2
+
+lemma sectorProj_diag_of_right (ε : Sign) (x f : Fin N → M)
+    (h : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x f ≠ 0) :
+    (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) f f ≠ 0 := by
+  cases ε
+  · exact sectorProj_plus_diag f
+  · apply sectorProj_minus_diag
+    intro i j hij
+    by_contra hne
+    exact h (sectorProj_minus_zero_right x f i j hne hij)
+
+lemma sectorProj_diag_of_left (ε : Sign) (g y : Fin N → M)
+    (h : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) g y ≠ 0) :
+    (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) g g ≠ 0 := by
+  cases ε
+  · exact sectorProj_plus_diag g
+  · apply sectorProj_minus_diag
+    intro i j hij
+    by_contra hne
+    exact h (sectorProj_minus_zero_left g y i j hne hij)
+
+omit [Fintype M] [DecidableEq M] in
+lemma multiset_relabel (h : M → ℝ) (f : Fin N → M) (π : Equiv.Perm (Fin N)) :
+    Finset.univ.val.map (fun i => h (relabel π f i)) = Finset.univ.val.map (fun i => h (f i)) := by
+  have : (fun i => h (relabel π f i)) = (fun i => h (f i)) ∘ π.symm := rfl
+  rw [this, ← Multiset.map_map]
+  simp
+
+lemma exists_perm_of_multiset (u v : Fin N → ℝ) (h : Finset.univ.val.map u = Finset.univ.val.map v) :
+    ∃ τ : Equiv.Perm (Fin N), ∀ i, v (τ i) = u i := by
+  classical
+  have hc : ∀ c, Fintype.card {i // u i = c} = Fintype.card {i // v i = c} := by
+    intro c
+    have := congrArg (Multiset.count c) h
+    rw [Multiset.count_map, Multiset.count_map] at this
+    rw [Fintype.card_subtype, Fintype.card_subtype, Finset.card, Finset.card, Finset.filter_val,
+      Finset.filter_val]
+    have e1 : Multiset.filter (fun i : Fin N => u i = c) Finset.univ.val =
+        Multiset.filter (fun i : Fin N => c = u i) Finset.univ.val := Multiset.filter_congr (fun _ _ => eq_comm)
+    have e2 : Multiset.filter (fun i : Fin N => v i = c) Finset.univ.val =
+        Multiset.filter (fun i : Fin N => c = v i) Finset.univ.val := Multiset.filter_congr (fun _ _ => eq_comm)
+    rw [e1, e2]
+    convert this
+  exact ⟨Equiv.ofFiberEquiv (fun c => Fintype.equivOfCardEq (hc c)), fun i => Equiv.ofFiberEquiv_map _ i⟩
+
+lemma cos_quarter_ite (a b : ℝ) (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1) :
+    (Real.cos (3 * (Real.pi / 12) * a - 3 * (Real.pi / 12) * b) : ℂ) = if a = b then 1 else 0 := by
+  by_cases hab : a = b
+  · rw [if_pos hab, hab]; simp
+  · rw [if_neg hab, show 3 * (Real.pi / 12) * a - 3 * (Real.pi / 12) * b = Real.pi / 4 * (a - b) by ring,
+      cos_quarter_diff a b ha hb hab]
+    simp
+
 /-- OWED. **The per-walker record on states of the SET (N = 1, 2, 3).** For two labelled mode lists `f`, `g` whose
     sector states are not zero, the kept beat erases R's coherence between the sector states of `f` and of `g` exactly
     when the MULTISETS of their eigenvalues differ. So in a sector state the per-walker readers record the multiset of
@@ -1485,7 +1574,54 @@ theorem walker_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 �
     keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12))
         (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) = 0 ↔
       Finset.univ.val.map (fun i => a (f i)) ≠ Finset.univ.val.map (fun i => a (g i)) := by
-  sorry
+  rw [keptW_still a ha]
+  have hfac : ∀ x y : Fin N → M,
+      (∏ j, (Real.cos (3 * (Real.pi / 12) * a (x j) - 3 * (Real.pi / 12) * a (y j)) : ℂ)) =
+        if ∀ j, a (x j) = a (y j) then 1 else 0 := by
+    intro x y
+    simp_rw [cos_quarter_ite _ _ (ha _) (ha _)]
+    rw [Fintype.prod_boole]; congr 1
+  simp_rw [hfac]
+  obtain ⟨x0, y0, hxy⟩ : ∃ x y, (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε :
+      Matrix (Fin N → M) (Fin N → M) ℂ) x y ≠ 0 := by
+    by_contra hc
+    push_neg at hc
+    exact hfg (Matrix.ext hc)
+  rw [PEP_apply] at hxy
+  have hPf := sectorProj_diag_of_right ε x0 f (left_ne_zero_of_mul hxy)
+  have hPg := sectorProj_diag_of_left ε g y0 (right_ne_zero_of_mul hxy)
+  constructor
+  · intro h hms
+    obtain ⟨τ, hτ⟩ := exists_perm_of_multiset (fun i => a (f i)) (fun i => a (g i)) hms
+    have e := congrFun (congrFun h f) (g ∘ τ)
+    simp only [PEP_apply, Matrix.zero_apply] at e
+    rw [if_pos (show ∀ j, a (f j) = a ((g ∘ τ) j) from fun j => (hτ j).symm)] at e
+    have hg : g ∘ τ = relabel τ.symm g := by funext i; simp [relabel]
+    have hP2 := mul_relabelMat_apply τ.symm (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) g g
+    rw [sectorProj_relabelR, Matrix.smul_apply, smul_eq_mul] at hP2
+    rw [hg, ← hP2] at e
+    have hs : signC ε τ.symm ≠ 0 := fun h0 => by
+      have := signC_sq ε τ.symm
+      rw [h0, zero_mul] at this
+      exact zero_ne_one this
+    exact mul_ne_zero (mul_ne_zero hPf (mul_ne_zero hs hPg)) one_ne_zero e
+  · intro hms
+    funext x y
+    simp only [PEP_apply, Matrix.zero_apply]
+    by_cases hx : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x f = 0
+    · simp [hx]
+    by_cases hy : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) g y = 0
+    · simp [hy]
+    rw [if_neg]
+    · simp
+    intro hall
+    obtain ⟨π, hπ⟩ := sectorProj_ne_zero_rel ε x f hx
+    obtain ⟨σ, hσ⟩ := sectorProj_ne_zero_rel ε g y hy
+    apply hms
+    rw [← multiset_relabel a f π, ← hπ, hσ, multiset_relabel a y σ]
+    congr 1
+    funext j
+    exact hall j
 
 end Read
 

@@ -77,8 +77,11 @@ export const node = {
 export function theoremOf(place) {
   if (!place || !/\.lean$/.test(place.path || "")) return null;
   const file = path.basename(place.path, ".lean");
-  const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(String(place.at || "").split(",")[0]);
-  return m && !/^line$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
+  const at = String(place.at || "");
+  const named = /\b(?:theorem|lemma|def|abbrev|structure|instance)\s+([A-Za-z_][\w.'!?]*)/.exec(at);
+  if (named) return `theorem:${file}.${named[1].split(".").pop()}`;
+  const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(at.split(",")[0]);
+  return m && !/^(line|lines|the|at|in)$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
 }
 // a ref of any form as a node: a record, a file digest, a Lean theorem or a place
 export function refNode(ref) {

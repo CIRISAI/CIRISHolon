@@ -12,7 +12,8 @@ import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
-import { buildTask, renderTask } from "./task.mjs";
+import { leanIndex } from "./clusters.mjs";
+import { buildTask, renderTask, resolveTheorem, refLabel, lessonsOf, misfitRegistry } from "./task.mjs";
 import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
 import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief } from "./brief.mjs";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
@@ -577,7 +578,8 @@ test("--task: a task with no claim shows its forward plan by level, planned not 
   const t = renderTask(q).join("\n");
   assert.match(t, /no steelman claim is tied/);
   assert.match(t, /planned, not run/);
-  assert.match(t, /ties to 2 lessons registered/);
+  assert.match(t, /lessons the stake names \(registry rows, read from the tree\): 2/);
+  assert.match(t, /M-LONE-READ-FOR-A-JOINT named, no gate or rule beside it/);
 });
 
 test("legs: proved and identified is strong; a pure identification stays grey", () => {
@@ -687,6 +689,29 @@ test("labels: a theorem leads with what it concludes, keeps its short name, and 
   const c = cutClause(long, 110);
   assert.ok(c.length <= 111 && c.endsWith("…"));
   assert.ok(/(0\.6242|bit)…$/.test(c));
+});
+
+test("--task: a theorem resolves from its place by name in at, then by line, then by record id; a link's missing end is named", () => {
+  const lt = path.join(root, "lt2"); w(path.join(lt, "lean/CIRISHolon/Ripples.lean"), "import X\n\n/-- doc -/\ntheorem pauli_cap (w : Nat) :\n  w = w := rfl\n\ntheorem other : True := trivial\n");
+  const lx = leanIndex(lt, { lean_dir: "lean/CIRISHolon" });
+  assert.equal(resolveTheorem({ path: "lean/CIRISHolon/Ripples.lean", at: "line 4, theorem pauli_cap, through line 5" }, lt, lx).at, "lean/CIRISHolon/Ripples.lean:4");
+  const byLine = resolveTheorem({ path: "lean/CIRISHolon/Ripples.lean", at: "line 5" }, lt, lx);
+  assert.equal(byLine.theorem, "Ripples.pauli_cap"); assert.equal(byLine.by, "line number");
+  assert.equal(resolveTheorem({ path: "lean/CIRISHolon/Ripples.lean", at: "somewhere" }, lt, lx, "x.proof.other").at, "lean/CIRISHolon/Ripples.lean:7");
+  const none = resolveTheorem({ path: "lean/CIRISHolon/Gone.lean", at: "line 9" }, lt, lx, "x.proof.gone");
+  assert.equal(none.at, null); assert.equal(none.tried.length, 2);
+  assert.equal(refLabel({ record: "a.b" }, new Map()), "a.b (not in the stores loaded)");
+  assert.equal(refLabel({ place: { path: "conformance/gravity/MISFITS.md", at: "line 98" } }, new Map()), "conformance/gravity/MISFITS.md (line 98)");
+});
+
+test("--task: lessons by content under any heading; the relational three answered or not", () => {
+  const lt = path.join(root, "lt3");
+  w(path.join(lt, "conformance/gravity/MISFITS.md"), "| id | lesson | from |\n|---|---|---|\n| **M-LONE-READ-FOR-A-JOINT** | one alone | X |\n| **M-READER-LEFT-OUT** | reader | Y |\n| **M-JOINT-NOT-MEASURED** | joint | Z |\n| **M-SPINE-UNREAD** | spine | W |\n");
+  w(path.join(lt, "STAKE.md"), "# Stake\n\n## 2. Edges\n\nM-SPINE-UNREAD is why we read the spine.\n\n## 11. Lessons\n\n| M-LONE-READ-FOR-A-JOINT | gate G3 stakes the set |\n| M-READER-LEFT-OUT | named only |\n| M-NOT-A-ROW | x |\n");
+  const reg = misfitRegistry(lt, {});
+  const L = lessonsOf(path.join(lt, "STAKE.md"), null, reg);
+  assert.deepEqual(L.groups.map((g) => [g.heading, g.ids]), [["2. Edges", ["M-SPINE-UNREAD"]], ["11. Lessons", ["M-LONE-READ-FOR-A-JOINT", "M-READER-LEFT-OUT"]]]);
+  assert.deepEqual(L.relational.map((r) => [r.id, r.answered, r.named]), [["M-LONE-READ-FOR-A-JOINT", true, true], ["M-READER-LEFT-OUT", false, true], ["M-JOINT-NOT-MEASURED", false, false]]);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

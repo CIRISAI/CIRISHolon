@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l390.walk_enters_by_count",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The walk enters the selection of 4 of 132 representations through its count of sixteen words; the filter is the standard chiral, anomaly-free one (EndToEndGroup.link_gauge_group).",
+ "about": {
+  "what": "model",
+  "name": "how the walk enters the gauge-group selection"
+ },
+ "when": "Written on 2026-12-19 from STEELMAN.md at c6420b9a (branch docs/steelman-2026-12-19, local, not pushed), the passage added that day; the claim is the steelman's, taken as it states it and not re-checked against the record here.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 390"
+    }
+   },
+   "how": "the claim as the steelman states it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "56e30dee5cf568a3daed5e3617c8894feeaed044",
+     "path": "study/forward/words.so10.forced",
+     "at": "link proof_link_gauge_group qualifies l645"
+    }
+   },
+   "how": "the record the steelman's change cites"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 390",
+  "label": "added 2026-12-19"
+ }
+}

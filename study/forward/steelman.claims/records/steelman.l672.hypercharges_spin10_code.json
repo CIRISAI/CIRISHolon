@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l672.hypercharges_spin10_code",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "One generation's hypercharges: derived on the Spin(10) lineage's code, which the walk builds on (1 reading of 65,536 gives a generation, 2 are chiral and anomaly-free); the walk's part is that the code's parity is the node's quasi-energy, the sign of the frame's cosine product (SO10Forced.lean); the charges leave 2,592 matchings of states to words, and the colour bits as the node's corners are the identification owed to B17a and campaign 90.",
+ "about": {
+  "what": "model",
+  "name": "the score table's row: one generation's hypercharges"
+ },
+ "when": "Written on 2026-12-19 from STEELMAN.md at c6420b9a (branch docs/steelman-2026-12-19, local, not pushed), the passage added that day; the claim is the steelman's, taken as it states it and not re-checked against the record here. The row's label 'derived' is kept: the smooth GUT column has 'derived' for the same code.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 672"
+    }
+   },
+   "how": "the claim as the steelman states it"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 672",
+  "label": "added 2026-12-19"
+ }
+}

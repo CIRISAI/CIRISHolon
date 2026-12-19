@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "conclusion",
  "field": "nature",
- "says": "The thirds of the read are charge in thirds, and a frame run as a read and then a travel is antimatter.",
+ "says": "Over a group of three patterns the shares of a turn come in thirds, and the walk's CPT map reverses read and travel (proved); no single pattern's charge is a third (HELD-CHARGE-1, 0 of 108); reading the share as electric charge and the reversed frame as antimatter is the identification, and the charge operator is owed (B17a).",
  "about": {
   "what": "world",
   "name": "turn shares as electric charge, reversed order as antimatter"
  },
- "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: theory). It carries: The identification of the turn share with electric charge and of the reversed order with antiparticles. Evidence as the evaluation read it: short_chain's link 3 holds Step3 (shares of a turn score) and WalkCPT.antiparticle_frame_walk (operator order under the walk's CPT map, colour read) (lean/CIRISHolon/EndToEndShort.lean:80-88). Neither statement mentions charge or antimatter as physical quantities; papers/II.md:34 leaves the physical charge operator to paper V.",
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: theory). It carries: The identification of the turn share with electric charge and of the reversed order with antiparticles. Evidence as the evaluation read it: short_chain's link 3 holds Step3 (shares of a turn score) and WalkCPT.antiparticle_frame_walk (operator order under the walk's CPT map, colour read) (lean/CIRISHolon/EndToEndShort.lean:80-88). Neither statement mentions charge or antimatter as physical quantities; papers/II.md:34 leaves the physical charge operator to paper V. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "wager",
  "grounds": [
   {
@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 69"
+     "at": "line 72"
     }
    },
    "how": "the steelman says so; its own label: proved (a link of 'one theorem')"
@@ -52,7 +52,7 @@
   }
  ],
  "native": {
-  "id": "STEELMAN.md line 69",
+  "id": "STEELMAN.md line 72",
   "label": "proved (a link of 'one theorem')"
  }
 }

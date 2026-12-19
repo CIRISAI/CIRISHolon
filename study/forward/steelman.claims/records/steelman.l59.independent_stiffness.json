@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "proof",
  "field": "nature",
- "says": "Independent transverse stiffnesses make the gauge measurement essential (the equivalence does not fix the speed).",
+ "says": "The cone equivalence leaves the ratio Z_B/Z_E free when the gauge action is allowed its own positive electric and magnetic terms (proved); whether the walk's link carries such terms or only what matter induces is B7b's question, so the gauge measurement is needed unless B7b shows the action is induced.",
  "about": {
   "what": "model",
   "name": "the transverse stiffnesses"
  },
- "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: derived, checked). It carries: That the stiffnesses are independent in the physical theory (theory). The measurement is owed. Evidence as the evaluation read it: lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness. The measurement itself (RCA_GAUGE_CONE1) is NOT-READ.",
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: derived, checked). It carries: That the stiffnesses are independent in the physical theory (theory). The measurement is owed. Evidence as the evaluation read it: lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness. The measurement itself (RCA_GAUGE_CONE1) is NOT-READ. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "proved",
  "grounds": [
   {
@@ -19,7 +19,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
      "at": "line 59"
     }

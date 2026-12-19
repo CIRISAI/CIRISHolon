@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "conclusion",
  "field": "nature",
- "says": "The size of a cell is derived, with nothing owed: the step holds one word counted whole, 4 sqrt(ln 2) = 3.330 Planck lengths, and the cell is a third of it, 1.110, inside the measured 1.08 to 1.24.",
+ "says": "The size of a cell is ruled (2026-12-13): the step holds one word counted whole; given the ruling it is 4 sqrt(ln 2) = 3.330 Planck lengths and the cell a third of it, 1.110, checked arithmetic, inside 1.08 to 1.24 computed under CELL1's staked species rule; owed: which fields count on the wall (campaign 38).",
  "about": {
   "what": "model",
   "name": "the size of a cell"
  },
- "when": "The evaluation's class: theory. The step holds one word counted whole by a ruling of 2026-12-13 (CLOSED_GROUP.md:297); l = 2 sqrt k is a definition; a third is a choice; the band 3.25 to 3.71 is CELL-1's model value under its species rule, in a run whose O2 read FAILS. Carries: the ruling k = ln 16; the definition l = 2 sqrt k (an entropy-area identification); the choice of a third; CELL1's species rule for the comparison band.",
+ "when": "The evaluation's class: theory. The step holds one word counted whole by a ruling of 2026-12-13 (CLOSED_GROUP.md:297); l = 2 sqrt k is a definition; a third is a choice; the band 3.25 to 3.71 is CELL-1's model value under its species rule, in a run whose O2 read FAILS. Carries: the ruling k = ln 16; the definition l = 2 sqrt k (an entropy-area identification); the choice of a third; CELL1's species rule for the comparison band. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "wager",
  "grounds": [
   {
@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 935"
+     "at": "line 968"
     }
    },
    "how": "the steelman's claim as steelman_evaluation.json takes it down"

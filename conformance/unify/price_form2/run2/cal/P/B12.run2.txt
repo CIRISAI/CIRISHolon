@@ -1,0 +1,1 @@
+B12.json cal 12,8,0.25,12,12,8,5,1 points 173402112 2.2s BIT-EQUAL

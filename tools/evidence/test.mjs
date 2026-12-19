@@ -29,7 +29,7 @@ import { laneOf } from "./picture.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
-import { checkLanded, regionOf, bodyOf, spliceAppendix, stampOf } from "./paper_land.mjs";
+import { checkLanded, land, regionOf, bodyOf, spliceAppendix, stampOf } from "./paper_land.mjs";
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "evidence-fixture-"));
@@ -1759,5 +1759,48 @@ test("paper_land: a paper is landed only when its appendices and its records nam
   put("p/paper.tex", tex("body one", hs.slice(0, 12))); const h7 = commit("names a commit outside the history");
   assert.match(at(h7, ["p/paper.tex", "p/outline.md"]).text, /FAIL p\/paper\.tex: it is not in the history of [0-9a-f]+ \(merged by squash, or never merged\)/);
   assert.match(at("nope").text, /FAIL no commit nope/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("paper_land: landing commits the records alone, then the appendices at the records' commit; it refuses a tree with changes, failing records and a result that is not solid", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "paper-land-fixture-"));
+  const gg = (...a) => execFileSync("git", a, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  gg("init", "-q"); gg("config", "user.email", "t@example.invalid"); gg("config", "user.name", "t"); gg("config", "commit.gpgsign", "false");
+  const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); };
+  // a stand-in generator: the appendices of any paper, stamped as the real one stamps them
+  put("tools/evidence/graph.mjs", `import { execFileSync as x } from "node:child_process";
+const g = (...a) => x("git", a, { encoding: "utf8" }).trim();
+console.log("## Appendix F. Formal verification\\n\\n*Appendices F, C, P and D are generated at repository commit \\\`" + g("rev-parse", "HEAD").slice(0, 12) + "\\\`" + (g("status", "--porcelain", "--untracked-files=no") ? " (with changes not committed)" : "") + ", the archived snapshot this paper cites.*\\n\\n| a row |");
+`);
+  // stand-in statements steps: each writes one record citing HEAD, and reports
+  const statements = (name, report) => { put(name, `c=$(git rev-parse HEAD)\nmkdir -p recs\nprintf '{"id":"r1","grounds":[{"ref":{"place":{"commit":"%s","path":"p/outline.md"}}}]}' "$c" > recs/r1.json\necho "${report}"\n`); return path.join(dir, name); };
+  const good = statements("ok.sh", "1 records: 1 hold, 0 pending, 0 fail\nPAPER p/outline.md: 1 numbered results. 1 thick green.");
+  const failing = statements("fail.sh", "1 records: 0 hold, 0 pending, 1 fail\nPAPER p/outline.md: 1 numbered results. 1 thick green.");
+  const amber = statements("amber.sh", "1 records: 1 hold, 0 pending, 0 fail\nPAPER p/outline.md: 1 numbered results. 1 amber.");
+  put("p/outline.md", "the body\n\n## Appendix F. Formal verification\n\nold rows\n");
+  gg("add", "-A"); gg("commit", "-q", "-m", "the body");
+  const h0 = gg("rev-parse", "HEAD"), said = [];
+  const go = (script) => land({ cwd: dir, papers: ["p/outline.md"], records: "recs", statements: script, trailers: ["Signed-By: the test"], log: (l) => said.push(l) });
+
+  assert.throws(() => go(failing), /1 records fail Study's checker/);
+  assert.throws(() => go(amber), /results that are not solid: 1 numbered results\. 1 amber\./);
+  assert.equal(gg("rev-parse", "HEAD"), h0); assert.equal(gg("status", "--porcelain"), ""); // refused: nothing committed, the records put back
+  put("p/outline.md", "the body, moved\n\n## Appendix F. Formal verification\n\nold rows\n");
+  assert.throws(() => go(good), /the tree holds changes not committed/);
+  gg("checkout", "--", "p/outline.md");
+
+  const R = go(good);
+  assert.equal(R.ok, true, R.lines.join("\n"));
+  const [second, first] = gg("log", "-2", "--format=%H").split("\n"), n1 = first.slice(0, 12);
+  assert.equal(gg("rev-parse", `${first}^`), h0);
+  assert.equal(gg("log", "-1", "--format=%s", first), `outline: Study records rebuilt at ${h0.slice(0, 12)} (1 records: 1 hold, 0 pending, 0 fail)`);
+  assert.equal(gg("log", "-1", "--format=%s", second), `outline: appendices regenerated at ${n1}, pasted unedited`);
+  assert.match(gg("log", "-1", "--format=%B", first), /\n\nSigned-By: the test$/); assert.match(gg("log", "-1", "--format=%B", second), /\n\nSigned-By: the test$/);
+  assert.deepEqual(gg("diff", "--name-only", h0, first).split("\n"), ["recs/r1.json"]);      // the records alone
+  assert.deepEqual(gg("diff", "--name-only", first, second).split("\n"), ["p/outline.md"]); // then the paper alone
+  assert.equal(fs.readFileSync(path.join(dir, "p/outline.md"), "utf8"), `the body\n\n## Appendix F. Formal verification\n\n*Appendices F, C, P and D are generated at repository commit \`${n1}\`, the archived snapshot this paper cites.*\n\n| a row |\n`);
+  assert.deepEqual(R.commits, { "p/outline.md": n1 });
+  assert.equal(gg("status", "--porcelain"), "");
+  assert.deepEqual(said.slice(-4), ["records: 1 records: 1 hold, 0 pending, 0 fail", "colours: 1 numbered results. 1 thick green.", `committed the records at ${n1}`, `committed the paper at ${second.slice(0, 12)}`]);
   fs.rmSync(dir, { recursive: true, force: true });
 });

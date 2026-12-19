@@ -166,7 +166,7 @@ export function land({ cwd, papers, records = RECORDS, statements = null, traile
     log(`records: ${counted[0]}`); if (colours) log(`colours: ${colours}`);
     g(["add", "-A", "--", records]);
     if (g(["diff", "--cached", "--name-only"])) {
-      run(top, "git", ["commit", "-q", "-m", msg(`${who}: Study records rebuilt at ${at0} (${counted[1]} hold, ${counted[3]} pending, 0 fail)`, `Written by ${path.relative(top, script)} on a clean tree, so every record cites a commit\nat which its statement stands on the line it names.`)]);
+      run(top, "git", ["commit", "-q", "-m", msg(`${who}: Study records rebuilt at ${at0} (${counted[1]} records: ${counted[2]} hold, ${counted[3]} pending, 0 fail)`, `Written by ${path.relative(top, script)} on a clean tree, so every record cites a commit\nat which its statement stands on the line it names.`)]);
       log(`committed the records at ${short()}`);
     } else log("the records already cite a commit with this body: nothing to commit");
     if (dirty()) throw new Error("the statements step changed files outside the records folder");

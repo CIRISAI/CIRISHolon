@@ -1,0 +1,9 @@
+G5 run 5 (amendment 3), by the forward study (gate runner), 2026-12-19 06:03:02 -0600
+node v26.3.0; cwd conformance/unify/so10_forced_runs; second.mjs sha256 58854ee2a2f50f12267f6d5f1dd9cb9a3a4fb2e3eb31e1265e474eadcf1f158c; g5check.mjs sha256 d879f9157fdb4a9050430f08793242c25b22ddc98980a51020ce159d5bd93561
+COMMAND: nice -n 19 node second.mjs --order forward > logs/G5_run5_forward.tsv; exit=0; wall_s=4; sha256 b11e830ad4cb1056d10c42f99cb7c4a79e2c1b12402baecc0303b5ba742638e1
+COMMAND: nice -n 19 node second.mjs --order reversed > logs/G5_run5_reversed.tsv; exit=0; wall_s=4; sha256 b11e830ad4cb1056d10c42f99cb7c4a79e2c1b12402baecc0303b5ba742638e1
+COMMAND: nice -n 19 node second.mjs --order forward --plant drop-chirality > logs/G5_run5_forward_plant.tsv; exit=0; wall_s=2; sha256 3e53eb462aa078a4493193adb66b93c9d99e6c8a3037b82f8510a9772a7f37ed
+RERUN vs AUTHOR: logs/G5_run5_forward.tsv byte-identical to second_forward.tsv
+RERUN vs AUTHOR: logs/G5_run5_reversed.tsv byte-identical to second_reversed.tsv
+RERUN vs AUTHOR: logs/G5_run5_forward_plant.tsv byte-identical to second_plant.tsv
+finished 06:03:12 -0600

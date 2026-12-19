@@ -1,0 +1,37 @@
+afc_readings	expected=0110100110010110,1001011001101001	instrument_line=afc_reading_0 + afc_reading_1 (sorted)	instrument_value=0110100110010110,1001011001101001
+compare_generation_count	expected=1	instrument_line=compare_readings_census_equals_generation_table	instrument_value=1
+compare_generation_readings	expected=1001011001101001	instrument_line=(none: the instrument prints the count of compare readings, not the reading)	instrument_value=(no such line)
+compare_negation_readings	expected=0110100110010110	instrument_line=(none: count only) compare_readings_census_equals_negated_generation_table = 1	instrument_value=(no such line)
+af_count	expected=1602	instrument_line=anomaly_free_count	instrument_value=1602
+chiral_zero_subset[y1+y3]	expected=2	instrument_line=chiral_zero_subset_{y1,y3}	instrument_value=2
+chiral_zero_subset[y1+y3+yd+yc]	expected=2	instrument_line=chiral_zero_subset_{y1,y3,yd,yc}	instrument_value=2
+plant_afc[a=1,2,3,4,5]	expected=12	instrument_line=plant_code_a=(1,2,3,4,5)_afc_count	instrument_value=12
+plant_afc[a=0,0,0,3,3]	expected=0	instrument_line=plant_code_a=(0,0,0,3,3)_afc_count	instrument_value=0
+plant_a22233_equals_hyper12_on_all_32	expected=true	instrument_line=plant_code_a=(2,2,2,3,3)_equals_hyper12_on_all_32_words	instrument_value=true
+reachable_F1_census_afc	expected=0	instrument_line=reachable_F1_census_readings_afc	instrument_value=0
+BE_generation_census_rules	expected=1	instrument_line=classBE_generation_census	instrument_value=1
+BE_anomaly_free_rules	expected=6	instrument_line=classBE_anomaly_free	instrument_value=6
+BE_afc_rules	expected=2	instrument_line=classBE_afc	instrument_value=2
+BN_generation_census_rules	expected=1	instrument_line=classBN_generation_census	instrument_value=1
+BN_anomaly_free_rules	expected=18	instrument_line=classBN_anomaly_free	instrument_value=18
+BN_afc_rules	expected=2	instrument_line=classBN_afc	instrument_value=2
+map96_count	expected=96	instrument_line=number of prefix96_map_* lines	instrument_value=96
+map96_maps_with_generation	expected=96	instrument_line=prefix96_map_* lines with generation>=1	instrument_value=96
+map96_total_generation_readings	expected=96	instrument_line=sum of generation= over prefix96_map_*	instrument_value=96
+map96_total_afc_readings	expected=192	instrument_line=sum of afc= over prefix96_map_*	instrument_value=192
+map96_maps_all_or_none_property_true	expected=96	instrument_line=prefix96_map_* lines with afc_all_or_none_allowed=true	instrument_value=96
+maprand_maps_with_generation	expected=1000	instrument_line=prefix_random_map_* lines with generation>=1	instrument_value=1000
+maprand_total_generation_readings	expected=1000	instrument_line=prefix_random_total_generation_readings	instrument_value=1000
+maprand_total_afc_readings	expected=2000	instrument_line=prefix_random_total_afc_readings	instrument_value=2000
+maprand_maps_all_or_none_property_true	expected=1000	instrument_line=prefix_random_map_* lines with afc_all_or_none_allowed=true	instrument_value=1000
+charge96_match_every_state	expected=6	instrument_line=charge96_match_readQ6_every_state	instrument_value=6
+charge96_match_class_sums	expected=6	instrument_line=charge96_match_readQ6_sum_every_class	instrument_value=6
+charge96_match_total_sum	expected=96	instrument_line=charge96_match_readQ6_sum_all_16_states	instrument_value=96
+affine_match_every_state	expected=6	instrument_line=affine_match_readQ6_every_state	instrument_value=6
+affine_match_every_state_in_parity_class	expected=6	instrument_line=affine_match_readQ6_every_state_in_parity_class	instrument_value=6
+affine_match_class_sums	expected=6	instrument_line=affine_match_readQ6_sum_every_class	instrument_value=6
+affine_match_class_sums_in_parity_class	expected=6	instrument_line=affine_match_readQ6_sum_every_class_in_parity_class	instrument_value=6
+affine_parity_class	expected=21504	instrument_line=affine_maps_parity_class	instrument_value=21504
+map96[*]_each	expected=96 maps, each generation=1,afc=2,all_or_none=true	instrument_line=prefix96_map_* (fields separated by ";")	instrument_value=maps=96, not(1,2,true)=0
+maprand[*]_each	expected=1000 maps, each generation=1,afc=2,all_or_none=true	instrument_line=prefix_random_map_* (fields separated by ";")	instrument_value=maps=1000, not(1,2,true)=0
+affine_match_every_state_are_axis_orders	expected=6 entries, the six permutations of the corner bits with beat fixed, c=0000, parity_class=true	instrument_line=affine_match_every_state_0..5 ("A_rows(col0..col3)=...;c=...;parity_class=...")	instrument_value=A_rows(col0..col3)=0010/0100/1000/0001;c=0000;parity_class=true | A_rows(col0..col3)=0100/0010/1000/0001;c=0000;parity_class=true | A_rows(col0..col3)=0010/1000/0100/0001;c=0000;parity_class=true | A_rows(col0..col3)=1000/0010/0100/0001;c=0000;parity_class=true | A_rows(col0..col3)=0100/1000/0010/0001;c=0000;parity_class=true | A_rows(col0..col3)=1000/0100/0010/0001;c=0000;parity_class=true

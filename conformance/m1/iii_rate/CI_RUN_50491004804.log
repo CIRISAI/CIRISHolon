@@ -1,0 +1,54 @@
+# III-rate replay on Linux x86-64, GitHub Actions run 50491004804 (https://github.com/CIRISAI/CIRISHolon/actions/runs/50491004804), job 'III-rate replay (Linux x86-64)', head 5f394743, conclusion success. Lines 453 to 505 of the job log, as printed, timestamps and job prefix removed.
+record: conformance/omega/moving_read1_runs/read-a_L12.txt sha256 6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908
+
+-- build: default
+g0 floor: pass 1 3.543173e-15, pass 2 3.543173e-15 (record 3.543173e-15)
+g0 log: byte-equal to the record
+read-a pass 1: sha256 6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908, 31 s
+read-a pass 2: sha256 6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908, 32 s
+pass 1 and pass 2: equal
+modes passing 1296 of 1296; largest zero-class value 3.248e-13  (record: modes passing 1296 of 1296; largest zero-class value 3.248e-13)
+III-rate (default): REPRODUCED (byte-equal to the record)
+
+-- build: fma
+g0 floor: pass 1 2.876172e-15, pass 2 2.876172e-15 (record 3.543173e-15)
+g0 log: differs from the record
+read-a pass 1: sha256 888649b440303ec8d655da17061f85fa6006b3b5be021c9a6c823229bbe5b81f, 25 s
+read-a pass 2: sha256 888649b440303ec8d655da17061f85fa6006b3b5be021c9a6c823229bbe5b81f, 25 s
+pass 1 and pass 2: equal
+modes passing 1285 of 1296; largest zero-class value 3.275e-13  (record: modes passing 1296 of 1296; largest zero-class value 3.248e-13)
+with the record's floor 3.543173e-15: modes passing 1296 of 1296; largest zero-class value 3.275e-13
+first differing lines (record <, this run >):
+3,5c3,5
+< AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = 1.555e-18 (zero bar 3.543e-13) -> true
+< AS1 (ii): smallest copy-basis off-diagonal |<copy|P_on|copy'>| = 4.166667e-2 (f = 4.166667e-2; distinct bar 3.543e-13) -> true
+< AS1 (iii): modes with class rates (Gamma, 0, 0): 1296 of 1296; read class Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |Gamma_1| of the other two classes 3.248e-13
+---
+> AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = 1.552e-18 (zero bar 2.876e-13) -> true
+> AS1 (ii): smallest copy-basis off-diagonal |<copy|P_on|copy'>| = 4.166667e-2 (f = 4.166667e-2; distinct bar 2.876e-13) -> true
+> AS1 (iii): modes with class rates (Gamma, 0, 0): 1285 of 1296; read class Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |Gamma_1| of the other two classes 3.275e-13
+III-rate (fma): NOT REPRODUCED
+
+-- build: libm
+g0 floor: pass 1 3.219647e-15, pass 2 3.219647e-15 (record 3.543173e-15)
+g0 log: differs from the record
+read-a pass 1: sha256 c63bf495cbd87b16d9645d261158783ddfb05428ea73a694792cf3eaefceb515, 32 s
+read-a pass 2: sha256 c63bf495cbd87b16d9645d261158783ddfb05428ea73a694792cf3eaefceb515, 31 s
+pass 1 and pass 2: equal
+modes passing 1288 of 1296; largest zero-class value 4.580e-13  (record: modes passing 1296 of 1296; largest zero-class value 3.248e-13)
+with the record's floor 3.543173e-15: modes passing 1289 of 1296; largest zero-class value 4.580e-13
+first differing lines (record <, this run >):
+3,5c3,5
+< AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = 1.555e-18 (zero bar 3.543e-13) -> true
+< AS1 (ii): smallest copy-basis off-diagonal |<copy|P_on|copy'>| = 4.166667e-2 (f = 4.166667e-2; distinct bar 3.543e-13) -> true
+< AS1 (iii): modes with class rates (Gamma, 0, 0): 1296 of 1296; read class Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |Gamma_1| of the other two classes 3.248e-13
+---
+> AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = 1.555e-18 (zero bar 3.220e-13) -> true
+> AS1 (ii): smallest copy-basis off-diagonal |<copy|P_on|copy'>| = 4.166667e-2 (f = 4.166667e-2; distinct bar 3.220e-13) -> true
+> AS1 (iii): modes with class rates (Gamma, 0, 0): 1288 of 1296; read class Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |Gamma_1| of the other two classes 4.580e-13
+III-rate (libm): NOT REPRODUCED
+
+glibc's sine at the three disputed arguments:
+sin(fl(11 pi/4)) glibc 3fe6a09e667f3bd4 | macOS arm64 3fe6a09e667f3bd5  libm crate 3fe6a09e667f3bd4  correctly rounded 3fe6a09e667f3bd4 | glibc = libm-crate correctly-rounded
+sin(fl(25 pi/4)) glibc 3fe6a09e667f3bcd | macOS arm64 3fe6a09e667f3bce  libm crate 3fe6a09e667f3bcd  correctly rounded 3fe6a09e667f3bcd | glibc = libm-crate correctly-rounded
+sin(fl(-4 pi/3)) glibc 3febb67ae8584ca8 | macOS arm64 3febb67ae8584ca8  libm crate 3febb67ae8584ca9  correctly rounded 3febb67ae8584ca8 | glibc = macOS correctly-rounded

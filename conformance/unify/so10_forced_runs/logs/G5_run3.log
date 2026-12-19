@@ -1,0 +1,6 @@
+G5 run 3, by the forward study (gate runner), 2026-12-19 05:38:10 -0600
+node v26.3.0; cwd conformance/unify/so10_forced_runs; second.mjs sha256 674bd230731a81e4e6aa0b2839ea304dcfa507a5eb62ba1e7a1e05d891124d18
+(a first attempt at 05:38:03 passed each command's arguments as one word, the runner's own quoting error in zsh; second.mjs threw 'bad arg' at its argument check, before reading itself, exit 1, wrote no output and appended nothing to opened.log; the three empty outputs were deleted and the three commands rerun below)
+COMMAND: nice -n 19 node second.mjs --order forward > logs/G5_run3_forward.tsv; exit=0; wall_s=11; sha256 fa2fa8bfed6dfcc61f6425fed552e2437a14a098f7bfdcd00d8a53ad0c10b677
+COMMAND: nice -n 19 node second.mjs --order reversed > logs/G5_run3_reversed.tsv; exit=0; wall_s=10; sha256 fa2fa8bfed6dfcc61f6425fed552e2437a14a098f7bfdcd00d8a53ad0c10b677
+COMMAND: nice -n 19 node second.mjs --order forward --plant drop-parity > logs/G5_run3_forward_plant.tsv; exit=0; wall_s=10; sha256 5fd4231c0b29648ab4f5506f0c019a5139ad57239667858e77d939e48e26f8d4

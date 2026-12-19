@@ -70,6 +70,15 @@ over every permutation `p` of `{0,1,2}`, every `c` in `{0,1}^3` and every `f` in
 from all one-to-one maps with a seed you print, output for each map the number of generation readings, the number of AFC
 readings, and whether every AFC reading is all-allowed or all-not-allowed.
 
+**Affine prefix maps** (added 2026-12-19 at draft 3 of the stake; still definitions only). An affine prefix map is
+`prefix(s) = A s + c` over GF(2), with `s` the state's four bits as a column `(n0, n1, n2, beat)`, `A` an invertible 4x4
+matrix over GF(2) and `c` in `{0,1}^4`. A map is in the PARITY CLASS when `parity(prefix(s)) xor parity(s)` is the same
+for all 16 states, where here `parity` of four bits is the xor of all four. With `charge6` and `readQ6` as in the next
+paragraph (the charge of state `s` under a map is `charge6` of its prefix with any fifth bit), output: the number of affine
+prefix maps; the number of them in the parity class; the number that match `readQ6` on every state, and how many of those
+are in the parity class; the number that match its sum over every class (same beat, same number of pis), and how many of
+those are in the parity class; and, for each map that matches on every state, its `A` and `c`.
+
 **Charge under the 96 maps.** `charge6(w) = 3 sg(b3) + stepSum(w)`. For map (a) with parameters `(p, c, f)`, the
 charge of state `s` is `charge6` of its word (fifth bit irrelevant). The reference is `readQ6(s) = 6 beat + 2 (n0+n1+n2) - 6`.
 Output the number of maps that match `readQ6` on every state; that match its sum over every class (same beat, same number of

@@ -9,6 +9,24 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
+import { picture } from "./picture.mjs";
+import { buildClusters, numberKey } from "./clusters.mjs";
+import { weighLeg, tiesOf } from "./legs.mjs";
+import { leanIndex } from "./clusters.mjs";
+import { leanLint, hypothesesView, leanStanding, misfitView, proseTheorems } from "./leanviews.mjs";
+import { buildTask, renderTask, resolveTheorem, refLabel, lessonsOf, misfitRegistry } from "./task.mjs";
+import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
+import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief } from "./brief.mjs";
+import { parseLedger, tally, parseMilestoneTable, parseMission, buildGoals, renderGoals } from "./goals.mjs";
+import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } from "./study.mjs";
+import { buildWhy, renderWhy } from "./why.mjs";
+import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
+import { predictions, renderPredictions, kindOf } from "./predictions.mjs";
+import { execFileSync as xfs } from "node:child_process";
+import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
+import { laneOf } from "./picture.mjs";
+import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
+import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -290,4 +308,1048 @@ test("no edge of the graph says a record stands or ranks a task", () => {
   for (const e of G.E) assert.doesNotMatch(`${e.kind} ${e.role}`, /stands|falls|true|rank|score/i);
 });
 
+// ------------------------------------------------------------------ the short chain
+
+const shortTree = path.join(root, "short");
+w(path.join(shortTree, "doc", "SHORT.md"), [
+  "# Short", "", "The chain in three links. Its hypotheses are named, the rows (`Spine.Rows`).", "",
+  "**1. One cell a frame.**", "`Spine.step_one`. **proved**", "",
+  "**2. The rows are read.**", "`Spine.rows_read`, `other_name`. **read**", "Owed: a second read (X-RUN-2).", "",
+  "**3. A step nothing touches.**", "`Spine.lonely_step`. **proved**", "",
+  "## Owed", "", "- one thing", "",
+].join("\n"));
+w(path.join(shortTree, "lean", "P", "Spine.lean"), [
+  "namespace P", "structure Rows where", "  x : ℝ", "  x_value : x = 1", "  bar_value : x < 2", "",
+  "theorem step_one : True := trivial", "",
+  "theorem chain (rows : Spine.Rows) :", "    -- 1. one cell", "    True ∧", "    -- 2. rows", "    (rows.x = 1 ∧ True) := by",
+  "  refine ⟨step_one, rows_read rows⟩", "end P", ""].join("\n"));
+w(path.join(shortTree, "doc", "AUDIT.md"), "| # | hypothesis | class | evidence |\n|---|---|---|---|\n| N1 | `x_value` | run, gate met | `A_RESULTS.md:2` |\n");
+w(path.join(forward, "eval.json"), JSON.stringify([
+  { line: 1, claim: "One cell a frame.", class: "derived, checked", evidence: "Spine.step_one", steelman_calls_it: "proved" },
+  { line: 2, claim: "One cell a frame is light.", class: "theory", evidence: "step_one does not say light", steelman_calls_it: "proved" }]));
+const sconfig = { ...gconfig, short_chain: { page: "doc/SHORT.md", lean: "lean/P/Spine.lean", theorem: "chain", entry_points: [], audit: "doc/AUDIT.md", evaluation: "eval.json", gantt: "GANTT.md" } };
+const V = buildShort({ tree: shortTree, ix, config: sconfig, forward });
+
+test("--short: the page's steps in its own order, the theorem's conclusions, binders and Prop fields", () => {
+  assert.deepEqual(V.steps.map((s) => [s.n, s.word]), [[1, "proved"], [2, "read"], [3, "proved"]]);
+  assert.equal(V.counts.conclusions, 2);
+  assert.equal(V.counts.proofTerms, 2);
+  assert.deepEqual(V.counts.theoremBinders, ["rows : Spine.Rows"]);
+  assert.deepEqual(V.hypotheses.map((h) => h.name), ["x_value", "bar_value"]);
+  assert.deepEqual(V.steps[1].lean.uses, ["rows"]);
+  assert.deepEqual(V.hypotheses[0].audit.classes, ["run"]);
+  assert.equal(V.hypotheses[1].audit.rows.length, 0);
+  const text = renderShort(V);
+  assert.ok(text.length <= 60, `${text.length} lines`);
+  assert.match(text.join("\n"), /Owed: |page owes: a second read/);
+});
+
+test("--short: a step with nothing on record says so", () => {
+  const s3 = V.steps.find((s) => s.n === 3);
+  assert.equal(s3.graph.statements, 0);
+  assert.ok(s3.disagree.noConclusion);
+  const t = renderShort(V).join("\n");
+  assert.match(t, /3\. A step nothing touches\.\n[^\n]*no conclusion in the theorem[\s\S]*?Graph:\s+nothing on record/);
+  assert.match(t, /the theorem's link|no conclusion in the theorem/);
+  // and the step a record grounds on shows it
+  assert.equal(V.steps[0].graph.statements, 1);
+});
+
+test("--short: a count mismatch between page and theorem is printed with both counts", () => {
+  assert.ok(V.mismatch.includes("the page states 3 steps; the theorem marks 2 links"));
+  assert.ok(!V.mismatch.some((x) => /names the hypotheses/.test(x)));
+  assert.match(renderShort(V).join("\n"), /PAGE AND THEOREM DIFFER: the page states 3 steps; the theorem marks 2 links\./);
+  assert.deepEqual(V.steps[1].disagree.notInTheorem.map((n) => n.split(".").pop()), ["other_name"]);
+});
+
+test("--short: two sources' classes that disagree are both shown", () => {
+  assert.deepEqual(V.steps[0].evaluation.classes, { "derived, checked": 1, theory: 1 });
+  const t = renderShort(V).join("\n");
+  assert.match(t, /Evaluation: derived, checked 1, theory 1/);
+  assert.match(t, /page "proved", evaluation also theory/);
+  assert.deepEqual(V.foot.checked, []);
+  assert.match(renderStep(V, 1, G.m).join("\n"), /\[theory\]: One cell a frame is light/);
+});
+
+test("--short: a tree with no page says so", () => {
+  const v = buildShort({ tree: path.join(root, "tree"), ix, config: sconfig, forward });
+  assert.match(renderShort(v)[0], /^No short chain/);
+});
+
+// ------------------------------------------------------------------ the path to a milestone
+
+const planText = (extra = "") => [
+  "# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+  "| M1 · First | 2 | C1, C2 | the first. |", "| M2 · Second | 4 | D1–D3 | the second. M2 takes the part D2b. |", "",
+  "**Common read = C1 → D1.** Shared.", "",
+  "**Startable now:** C1 and D2a; under way, D3. Under way ahead of a prerequisite: D2b before D2a.", "",
+  "| Tasks | Requires | Deliverable |", "|---|---|---|",
+  "| C1 | — | Start. |", "| C2 | C1 | Second. |",
+  "| D2a, D2b | —; D2a | A part with its own requirement, and one after it. |",
+  "| D1 | C2, D2 | Needs both parts of D2. |",
+  "| D3 | Common read | Through the common read. **Part done:** something. |",
+  ...extra.split("\n").filter(Boolean), ""].join("\n");
+
+test("--path: layers, the critical chain, milestones, and a lettered part with its own requirement", () => {
+  const ptree = path.join(root, "plan1"); w(path.join(ptree, "GANTT.md"), planText());
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  assert.deepEqual(v.layersOut.map((l) => l.tasks), [["C1", "D2a"], ["C2", "D2b"], ["D1"], ["D3"]]);
+  assert.equal(v.layers, 4);
+  assert.deepEqual(v.critical.map((t) => t.id).slice(-2), ["D1", "D3"]);
+  assert.equal(v.chainsOfMaxLength, 2); // C1 → C2 → D1 → D3 and D2a → D2b → D1 → D3
+  assert.deepEqual(v.milestones.map((m) => [m.id, m.layer]), [["M1", 2], ["M2", 4]]);
+  assert.deepEqual(v.all.find((t) => t.id === "D2b").requires, ["D2a"]);
+  assert.deepEqual(v.all.find((t) => t.id === "D1").requires, ["C2", "D2a", "D2b"]);
+  assert.deepEqual(v.startable.computed, ["C1", "D2a"]);
+  assert.deepEqual(v.startable.plan, ["C1", "D2a"]);
+  assert.deepEqual(v.ahead.computed, ["D3"]);
+  assert.deepEqual(v.ahead.plan, ["D2b"]);
+  assert.deepEqual(v.warnings, []);
+  assert.equal(v.commonRead.check.notInTable.length, 0);
+  const t = renderPath(v);
+  assert.ok(t.length <= 50);
+  assert.match(t.join("\n"), /4 LAYERS/);
+});
+
+test("--path: a cycle and a missing id are warned about", () => {
+  const P = buildPlan(parsePlan(planText("| E1 | E2, G9 | One way. |\n| E2 | E1 | The other way. |")));
+  assert.ok(P.warnings.some((x) => /E1 requires G9, which has no row/.test(x)));
+  const L = planLayers(P, ["E1"]);
+  assert.equal(L.cycles.length, 1);
+  assert.match(L.cycles[0], /E1 → E2 → E1|E2 → E1 → E2/);
+});
+
+test("--picture: one self-contained SVG, a node per task, x by layer, milestone rules, the longest chain heavy", () => {
+  const ptree = path.join(root, "plan2"); w(path.join(ptree, "GANTT.md"), planText());
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  const claims = { items: [{ line: 7, claim: "a", class: "derived", verdict: "covered", tasks: ["D1"] }, { line: 8, claim: "b", class: "theory", verdict: "covered", tasks: ["D1", "C1"] }, { line: 9, claim: "c", class: "owed", verdict: "missing", tasks: [] }] };
+  for (const c of [null, claims]) {
+    const { svg } = picture(v, { claims: c });
+    assert.doesNotMatch(svg, /<script|href=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/);
+    for (const id of ["C1", "C2", "D1", "D2a", "D2b", "D3"]) assert.match(svg, new RegExp(`>${id}</text>`));
+    assert.equal((svg.match(/stroke="#7a3e9d"/g) || []).length, 2 + 1); // M1, M2 and the legend
+    assert.ok((svg.match(/stroke-width="3.6"/g) || []).length >= 3 + 1);
+    const x = (id) => Number(svg.match(new RegExp(`<rect x="([0-9.]+)"[^>]*/>\\n<text[^>]*>${id}</text>`))[1]);
+    assert.ok(x("C1") < x("C2") && x("C2") < x("D1") && x("D1") < x("D3") && x("D2a") === x("C1"));
+  }
+  const { svg } = picture(v, { claims });
+  assert.match(svg, /2 claims \(covered\) → D1/);
+  assert.match(svg, /MISSING: no task covers these \(1\)/);
+});
+
+const fakeModel = (records) => {
+  const rec = new Map(records.map((r) => [r.id, { spec: "ciris/study/0", ...r }]));
+  const m = {};
+  Object.defineProperty(m, "_g", { enumerable: false, value: { rec, exps: new Map(), fileByDigest: new Map(), expOf: (s) => ({ id: s._experiment || null }) } });
+  return m;
+};
+const stmt = (id, o = {}) => ({ type: "statement", id, says: o.says || id, about: { what: o.what || "model", name: o.name || id }, when: o.when || id, strength: "measured", grounds: o.run ? [{ role: "run", ref: { file: { alg: "sha-256", value: o.run } } }] : [], numbers: o.numbers, _experiment: o.exp, found: o.found || "2026-12-01" });
+const lnk = (from, relation, to) => ({ type: "link", id: `${from}.${relation}.${to}`, from: { record: from }, relation, to: { record: to }, because: "fixture" });
+
+test("--clusters: exact by a repeats link and by one number in one run; a supports link and wording never merge", () => {
+  const C = buildClusters(fakeModel([
+    stmt("a1", { run: "aa", exp: "e.price1", numbers: [{ name: "price", value: "0.0205139", unit: "per coupling" }] }),
+    stmt("a2", { run: "aa", exp: "e.price1", numbers: [{ name: "the price", value: "0.0205139", unit: "per coupling" }] }),
+    stmt("a3", { run: "bb", exp: "e.price2", numbers: [{ name: "price", value: "0.0205139", unit: "per coupling" }] }), // another run: not exact
+    stmt("a4", { run: "aa", exp: "e.price1", numbers: [{ name: "bar", value: "0.000006667", unit: "1" }] }),
+    stmt("a5", { run: "aa", exp: "e.price1", numbers: [{ name: "bar", value: "0.0000006667", unit: "1" }] }), // other magnitude
+    stmt("b1", { says: "the same words" }), stmt("b2", { says: "the same words" }),
+    stmt("c1"), stmt("c2"), stmt("c3"),
+    lnk("c2", "repeats", "c1"), lnk("c3", "supports", "c1"),
+  ]), {});
+  const of = (id) => C.exact.find((c) => c.ids.includes(id));
+  assert.deepEqual(of("a1").ids, ["a1", "a2"]);
+  assert.match(of("a1").how.join(), /same number/);
+  assert.equal(of("a3").members, 1);
+  assert.notEqual(of("a4"), of("a5"));
+  assert.notEqual(of("b1"), of("b2"));
+  assert.deepEqual(of("c1").ids, ["c1", "c2"]);
+  assert.equal(of("c3").members, 1);
+  assert.equal(C.links.length, 1);
+  assert.equal(C.links[0].relation, "same_evidence");
+  assert.notEqual(numberKey("0.000006667"), numberKey("0.0000006667"));
+});
+
+test("--clusters near: one claim under other conditions, with its spread and a disagreeing member kept", () => {
+  const C = buildClusters(fakeModel([
+    stmt("p1", { exp: "e.price1", name: "the band price on the beat", when: "N = 128, amendment 1", numbers: [{ name: "price", value: "0.02051" }] }),
+    stmt("p2", { exp: "e.price2", name: "the band price on the beat", when: "N = 160, second pass", numbers: [{ name: "price", value: "0.020512" }] }),
+    stmt("p3", { exp: "e.price3", name: "other", numbers: [{ name: "price", value: "0.02060" }] }),
+    stmt("q1", { name: "plants" }), stmt("q2", { name: "plants" }),
+    stmt("r1"), stmt("r2"), lnk("r2", "supports", "r1"),
+    { type: "comparison", id: "p1.vs.x", statement: { record: "p1" }, sealed: "before", match: "met", clause: "x" },
+    { type: "comparison", id: "p3.vs.y", statement: { record: "p3" }, sealed: "before", match: "missed", clause: "y" },
+    stmt("steelman.l5.claim"), stmt("u1", { exp: "e.alpha1", numbers: [{ name: "gap", value: "1.5" }] }), stmt("u2", { exp: "e.beta1", numbers: [{ name: "width", value: "2.5" }] }),
+    lnk("u1", "supports", "steelman.l5.claim"), lnk("u2", "supports", "steelman.l5.claim"),
+  ]), { generic_names: ["plants"], claim_prefix: "steelman." });
+  assert.notEqual(C.near.find((c) => c.ids.includes("u1")), C.near.find((c) => c.ids.includes("u2"))); // no chaining through a claim
+  assert.equal(C.near.find((c) => c.ids.includes("steelman.l5.claim")).members, 1);
+  const of = (id) => C.near.find((c) => c.ids.includes(id));
+  assert.deepEqual(of("p1").ids, ["p1", "p2", "p3"]);
+  assert.deepEqual(of("p1").conditions.grid, ["N = 128", "N = 160"]);
+  assert.ok(of("p1").disagree.some((d) => /1 met and 1 missed/.test(d)));
+  assert.equal(of("p1").canonical, "p1");
+  assert.notEqual(of("q1"), of("q2"));
+  assert.notEqual(of("r1"), of("r2")); // a supports link is an edge, not a join
+  assert.ok(of("r2").edges.includes("supports → r1"));
+  assert.ok(of("p1").how.includes("the same campaign family and quantity name"));
+});
+
+test("--requires-overrides: proposed edges beside the table, labelled, with what could not apply", () => {
+  const ptree = path.join(root, "plan3"); w(path.join(ptree, "GANTT.md"), planText());
+  const ov = { source: "AUDIT.md", nodes: [{ id: "C2a", requires: ["C1"] }], changes: [
+    { why: "D1 needs only C2a", narrow: { from: "C2", to: "C2a", for: ["D1"] } },
+    { why: "D2b stands alone", remove: [["D2a", "D2b"]] },
+    { why: "no such edge", remove: [["D3", "C1"]] }] };
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null, overrides: ov });
+  assert.equal(v.proposal.treeLayers, 4);
+  assert.equal(v.layers, 4); // C1 → C2a → D1 → D3 holds the length
+  assert.deepEqual(v.all.find((t) => t.id === "D1").requires, ["C2a", "D2a", "D2b"]);
+  assert.deepEqual(v.all.find((t) => t.id === "D2b").requires, []);
+  assert.deepEqual(v.proposal.removed, [["C2", "D1"], ["D2a", "D2b"]]);
+  assert.equal(v.proposal.failed.length, 1);
+  assert.match(renderPath(v).join("\n"), /A PROPOSAL, NOT THE TREE'S PLAN/);
+  assert.match(picture(v, {}).svg, /an edge the proposal adds/);
+});
+
+test("legs: the five weights follow the printed rules", () => {
+  const D = (o) => ({ claim: { class: o.cls, against: o.against || [] }, proof: { theorems: o.thms || [], ruled: [] }, evidence: o.ev || [], derivations: o.der || 0, waits: o.waits || 0 });
+  const thm = (inputs = []) => ({ theorem: "F.t", at: "lean/F.lean:3", corollaries: ["G.lean:9 x (restates it)"], inputs });
+  const ev = (exps, cmps, against = []) => ({ record: "r", near: { experiments: exps, how: [], conditions: {}, disagree: [] }, comparisons: cmps, against });
+  const met = { sealed: "before", match: "met" };
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()] })).colour, "thick green");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm([{ kind: "ruled", type: "Ruled" }])] })).colour, "medium green");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2"], [met])] })).colour, "medium green");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1"], [met])] })).colour, "amber");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2"], [met, { sealed: "after", match: "met" }])] })).colour, "amber");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm([{ kind: "measured", type: "Rows" }])] })).colour, "amber");
+  assert.equal(weighLeg(D({ cls: "measured", ev: [ev(["e1"], [met])], against: ["x contradicts r"] })).colour, "amber, against");
+  assert.equal(weighLeg(D({ cls: "owed", der: 1 })).colour, "red");
+  assert.equal(weighLeg(D({ cls: "measured, tentative" })).colour, "red");
+  assert.equal(weighLeg(D({ cls: "theory" })).colour, "grey");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2", "e3"], [met])] })).width, 3);
+});
+
+test("legs: what is tied to a claim counts, against links count against, background adds nothing", () => {
+  const ltree = path.join(root, "leantree"); w(path.join(ltree, "lean/CIRISHolon/Keep.lean"), "theorem kb_lt_one (lam : Real) : lam < 1 := sorry\n");
+  const thm = { type: "statement", id: "t.thm", says: "kb < 1", about: { what: "model", name: "Keep.kb_lt_one" }, when: "x", strength: "proved", grounds: [{ role: "proof", ref: { place: { repo: "r", commit: "c", path: "lean/CIRISHolon/Keep.lean", at: "kb_lt_one, line 1" } } }] };
+  const runS = stmt("t.run", { run: "aa", exp: "e.one1" });
+  const doc = { type: "statement", id: "t.doc", says: "a note", about: { what: "record", name: "n" }, when: "x", strength: "reported", grounds: [{ role: "source", ref: { place: { repo: "r", commit: "c", path: "NOTE.md", at: "line 3" } } }] };
+  const bg = stmt("t.bg");
+  const claim = { type: "statement", id: "steelman.l9.c", says: "the leak is below one", about: { what: "model", name: "c" }, when: "x", strength: "measured", grounds: [] };
+  const m = fakeModel([claim, thm, runS, doc, bg,
+    { ...lnk("t.thm", "supports", "steelman.l9.c"), native: "re-tie 1 of W.md, for the leg steelman.l9.c" },
+    lnk("steelman.l9.c", "tests", "t.run"), lnk("t.doc", "supports", "steelman.l9.c"), lnk("t.q", "qualifies", "steelman.l9.c"),
+    { type: "use", id: "weak.reties.r1.use.f3a.bg", statement: { record: "t.bg" }, task: "GANTT.md F3a: x", role: "background", why: "context" }]);
+  m._g.rec.set("t.q", { type: "statement", id: "t.q", says: "q", about: { what: "x", name: "q" }, when: "x", grounds: [] });
+  const C = buildClusters(m, {});
+  const reties = new Map([["steelman.l9.c", [m._g.rec.get("weak.reties.r1.use.f3a.bg")]]]);
+  const T = tiesOf({ claim: "steelman.l9.c", tasks: ["F3a"], C, m, tree: ltree, cfg: { lean_dir: "lean/CIRISHolon" }, reties });
+  assert.deepEqual(T.theorems.map((t) => [t.theorem, t.at]), [["Keep.kb_lt_one", "lean/CIRISHolon/Keep.lean:1"]]);
+  assert.deepEqual(T.records.map((r) => r.record), ["t.run"]);
+  assert.deepEqual(T.derivations, ["NOTE.md"]);
+  assert.equal(T.against.length, 1);
+  assert.equal(T.background, 1);
+  const D = { claim: { class: "derived, unchecked", against: [] }, proof: { theorems: [], ruled: [] }, evidence: [], derivations: 0, waits: 0 };
+  assert.equal(weighLeg({ ...D, ties: T }).colour, "amber, against");
+  assert.equal(weighLeg({ ...D, ties: { ...T, against: [] } }).colour, "thick green");
+  assert.equal(weighLeg(D).colour, "red");
+  assert.match(weighLeg({ ...D, ties: T }).has.ties.theorems + "", /1/);
+});
+
+test("--task: a task with no claim shows its forward plan by level, planned not run, and the lessons its stake registers", () => {
+  const ttree = path.join(root, "tasktree");
+  w(path.join(ttree, "conformance/x/LOCAL_STATE_STAKE.md"), "# Local state stake\n\n## LESSONS REGISTERED\n\n| M-LONE-READ-FOR-A-JOINT | ... |\n| M-READER-LEFT-OUT | ... |\n\nJudged not to apply: M-PLANT-SECTOR (no plant).\n\n## Gates\n");
+  w(path.join(ttree, "lean/CIRISHolon/Loc.lean"), "theorem fixed (x : Nat) : x = x := rfl\n");
+  const place = (p, at = "line 1") => ({ place: { repo: "r", commit: "c", path: p, at } });
+  const E = "found.a9a.local_state";
+  const recs = [
+    { type: "statement", id: `${E}.goal`, kind: "question", says: "What fixes the local state?", about: { what: "model", name: "q" }, when: "x", strength: "open", grounds: [{ role: "source", ref: place("conformance/x/LOCAL_STATE_STAKE.md") }], _experiment: E },
+    { type: "statement", id: `${E}.choice1`, kind: "choice", says: "L = 6", about: { what: "method", name: "c" }, when: "x", grounds: [{ role: "source", ref: place("conformance/x/LOCAL_STATE_STAKE.md") }], _experiment: E },
+    { type: "statement", id: `${E}.thm`, kind: "proof", says: "fixed", about: { what: "model", name: "Loc.fixed" }, when: "x", strength: "proved", grounds: [{ role: "proof", ref: place("lean/CIRISHolon/Loc.lean", "fixed, line 1") }], _experiment: E },
+    { type: "statement", id: "old.s1", kind: "fact", says: "an old run", about: { what: "model", name: "o" }, when: "x", strength: "measured", grounds: [{ role: "run", ref: { file: { alg: "sha-256", value: "ab" } } }] },
+    { type: "use", id: `${E}.use1`, statement: { record: "old.s1" }, task: "CIRISHolon GANTT.md A9a: fix the local state", role: "premise", why: "x", _experiment: E },
+    { type: "comparison", id: "old.s1.vs.r", statement: { record: "old.s1" }, sealed: "before", match: "met", clause: "r" },
+  ];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const q = buildTask({ m, t: "A9a", tree: ttree, config: { clusters: { lean_dir: "lean/CIRISHolon" } } });
+  assert.equal(q.statements, 4);
+  assert.equal(q.viaExperiment, 3);
+  assert.deepEqual(q.level.claim.map((x) => x.id), [`${E}.goal`]);
+  assert.equal(q.level.proof[0].theorems[0].at, "lean/CIRISHolon/Loc.lean:1");
+  assert.equal(q.level.evidence[0].comparisons[0].match, "met");
+  assert.equal(q.experiments[0].state, "planned, not run");
+  assert.deepEqual(q.experiments[0].lessons.ids, ["M-LONE-READ-FOR-A-JOINT", "M-READER-LEFT-OUT"]);
+  assert.deepEqual(q.experiments[0].lessons.notApplying, ["M-PLANT-SECTOR"]);
+  const t = renderTask(q).join("\n");
+  assert.match(t, /no steelman claim is tied/);
+  assert.match(t, /planned, not run/);
+  assert.match(t, /lessons the stake names \(registry rows, read from the tree\): 2/);
+  assert.match(t, /M-LONE-READ-FOR-A-JOINT: named in the stake, no discharge beside it; reviewers: no objection on record/);
+});
+
+test("legs: proved and identified is strong; a pure identification stays grey", () => {
+  const D = (o) => ({ claim: { class: o.cls, against: o.against || [] }, proof: { theorems: o.thms || [], ruled: [] }, evidence: [], derivations: 0, waits: 0 });
+  const thm = (inputs = []) => ({ theorem: "StraightLine.step1", at: "lean/S.lean:3", corollaries: [], inputs });
+  const a = weighLeg(D({ cls: "theory", thms: [thm()] }));
+  assert.equal(a.colour, "thick green"); assert.equal(a.identified, true);
+  assert.equal(weighLeg(D({ cls: "theory" })).colour, "grey");
+  assert.equal(weighLeg(D({ cls: "theory", thms: [thm([{ kind: "ruled", type: "Ruled" }])] })).colour, "grey");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()] })).identified, false);
+});
+
+const PAGE2 = ["# End to end, short", "", "## 1. Proved, with no input (`chain_core`)", "", "1. A pattern moves one cell (`Step1`, `StraightLine.step1`). **proved**",
+  "2. The beat has 36 wells (`ConeCount.count_36`). **proved**", "", "## 2. Identified", "", "| field | the reading | what would test it | GANTT |", "|---|---|---|---|",
+  "| `topSpeedIsLight` | one cell a frame is light | the common cone | B13, B16 (M4) |", "| `sixteenIsGeneration` | the sixteen are a generation | the sectors | A10, A12 |", "",
+  "## 3. Read (`chain_measured`)", "", "**The walk takes the third pattern.** **read** (`NuThirdRead.takes_with`)", "", "## 4. Ruled", "", "- **`8 pi` as the share:** `Ruled.actAngle`. **ruled**", ""].join("\n");
+
+test("--chain2: the page by its groups, identifications matched to legs, links with no leg and green legs with no link", () => {
+  const P = parsePage2(PAGE2);
+  assert.deepEqual(P.proved.map((l) => [l.n, l.theorems]), [[1, ["Step1", "StraightLine.step1"]], [2, ["ConeCount.count_36"]]]);
+  assert.deepEqual(P.identified.map((r) => [r.field, r.tasks]), [["topSpeedIsLight", ["B13", "B16"]], ["sixteenIsGeneration", ["A10", "A12"]]]);
+  assert.equal(P.read[0].theorems[0], "NuThirdRead.takes_with");
+  assert.equal(P.ruled.length, 1);
+  assert.equal(identificationOf(P, { claim: "steelman.l67.top_speed_is_light", tasks: ["B14"] }).field, "topSpeedIsLight");
+  assert.equal(identificationOf(P, { claim: "steelman.l23.one_generation", tasks: ["A12"] }).field, "sixteenIsGeneration");
+  const W = { legs: [
+    { claim: "steelman.l67.top_speed_is_light", colour: "thick green", identified: true, tasks: ["B14"], theorems: ["StraightLine.step1"] },
+    { claim: "steelman.l9.other", colour: "thick green", identified: false, tasks: ["A1"], theorems: ["Other.thing"] }] };
+  const R = compareChain({ page: "P.md", lean: null, ...P }, W);
+  assert.deepEqual(R.links[0].legs.map((g) => g.claim), ["steelman.l67.top_speed_is_light"]);
+  assert.ok(R.noLeg.some((x) => /36 wells/.test(x)));
+  assert.deepEqual(R.greenNoLink.map((g) => g.claim), ["steelman.l9.other"]);
+});
+
+test("labels: cut at a word with an ellipsis, marks dropped, a fallback for empty text, held under a width", () => {
+  assert.equal(cutWords("The **walk** takes the `third` pattern that moves with the read", 8), "The walk takes the third pattern that moves…");
+  assert.equal(cutWords("short and plain", 8), "short and plain");
+  assert.equal(cutWords("Prove the quantitative cone theorem: `", 8), "Prove the quantitative cone theorem");
+  assert.equal(cutWords("", 8, "", "the fallback name"), "the fallback name");
+  assert.equal(cutWords("Derive the encounter, at every occupancy", 3), "Derive the encounter…");
+  const f = fitWords("Derive the encounter rule at every occupancy of the lattice", 6, 24);
+  assert.ok(f.length <= 24 && f.endsWith("…") && !/\s…$/.test(f));
+  assert.ok(!fitWords("one two three", 6, 40).endsWith("…"));
+});
+
+// every element that uses a strength hue carries data-s; no other element does
+const ragLeaks = (svg) => { const hues = [...Object.values(RAG), ...Object.values(RAG_TINT)].map((h) => h.toLowerCase()); return (svg.match(/<[^>]+>/g) || []).filter((tag) => hues.some((h) => tag.toLowerCase().includes(h)) && !/data-s="[GAR]"/.test(tag)); };
+
+test("pictures: red, amber and green are used for strength marks only, each doubled by a letter", () => {
+  const ptree = path.join(root, "plan4"); w(path.join(ptree, "GANTT.md"), planText());
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  const W = { legs: [
+    { claim: "steelman.l1.a", says: "A proved thing about the walk and its beat", colour: "thick green", identified: true, tasks: ["D1"], theorems: ["F.t"], tied: [], against: [] },
+    { claim: "steelman.l2.b", says: "A thin thing", colour: "amber, against", tasks: ["D1"], theorems: [], tied: [{ id: "r.x" }], against: ["x qualifies y"] },
+    { claim: "steelman.l3.c", says: "An owed thing", colour: "red", tasks: ["D1"], theorems: [], tied: [], against: [] },
+    { claim: "steelman.l4.d", says: "A reading", colour: "grey", tasks: ["D1"], theorems: [], tied: [], against: [] }] };
+  const m = fakeModel([]);
+  const B = buildBrief({ m, v, W, t: "D1", tree: ptree, config: {} });
+  assert.deepEqual(B.legs.map((l) => l.rag), ["G", "A", "R", "grey"]);
+  assert.deepEqual(B.standsOn.direct.map((b) => b.id), ["C2", "D2a", "D2b"]);
+  assert.deepEqual(B.standsOn.further.map((b) => b.id), ["C1"]);
+  assert.ok(B.legs.every((l) => l.label && !/^steelman\./.test(l.label)));
+  const { svg } = taskPicture(B, { drawn: "fixture" });
+  assert.deepEqual(ragLeaks(svg), []);
+  for (const L of ["G", "A", "R"]) assert.match(svg, new RegExp(`data-s="${L}"[^>]*>(?:<[^>]+>)*?<text[^>]*>${L}</text>|>${L}</text>`));
+  assert.match(svg, />KEY</);
+  assert.match(svg, /G green: proved, or proved and identified/);
+  assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(svg)); // nothing below 16 px
+  const lane = lanePicture(v, v.lanes.length ? v.lanes[0].name : "x", laneOf(v), { drawn: "fixture" });
+  if (!lane.missing) assert.deepEqual(ragLeaks(lane.svg), []);
+  const over = picture(v, { claims: { legs: true, rules: [["thick green", "x"], ["amber", "y"], ["red", "z"], ["grey", "w"]], items: W.legs.map((l) => ({ line: 1, claim: l.claim, class: "c", verdict: l.colour, tasks: l.tasks, identified: l.identified, width: 1 })), counts: {}, provedIdentified: 1 } }).svg;
+  assert.deepEqual(ragLeaks(over), []);
+  assert.match(renderBrief(B).join("\n"), /TO REQUEST/);
+  const lm = laneOf(v), byTask = new Map([["D1", W.legs]]);
+  const big = bigPicture(v, lm, byTask, "D1", { drawn: "fixture" }).svg;
+  assert.deepEqual(ragLeaks(big), []);
+  assert.match(big, /you are here: D1/);
+  assert.match(big, />KEY</);
+  assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(big));
+  assert.match(whereLine(v, lm, "D3"), /layer 4 of 4/);
+  assert.match(whereLine(v, lm, "D3"), /position 4 of 4 on the critical chain/);
+});
+
+test("--chain2: the Lean file maps each conjunct's Prop to the theorems its proof term cites, and each identification to its citations", () => {
+  const lean = ["def CoreProp : Prop :=", "    -- 1. the top speed", "    Step1 ∧", "    (∀ r : Fin 3, A.pos r = A.pos r) ∧", "    Step3", "",
+    "theorem chain_core : CoreProp := by", "  unfold CoreProp", "  have gg := Grp.link_gauge", "  exact ⟨step1_one_cell_per_frame, fun r => (CubeWalk.frame_in_cell r).2.2, ⟨gg.1, step3_thirds⟩⟩", "",
+    "structure Identifications where", "  /-- The top speed (`Step1`, `OffsetWalk.speed_bound`) is light. Tested by the cone (GANTT B13, B16). -/", "  topSpeedIsLight : Prop",
+    "  /-- The reader is one (STEELMAN line 75). Tested by HAND-9 (GANTT B2). -/", "  readerIsForced : Prop", ""].join("\n");
+  const L = parseLean2(lean);
+  assert.equal(L.conjuncts.length, 3);
+  assert.deepEqual(L.conjuncts[0].proof, ["step1_one_cell_per_frame"]);
+  assert.deepEqual(L.conjuncts[1].proof, ["CubeWalk.frame_in_cell"]);
+  assert.deepEqual(L.conjuncts[2].proof, ["Grp.link_gauge", "step3_thirds"]);
+  assert.deepEqual(L.ids.map((x) => [x.field, x.theorems, x.line]), [["topSpeedIsLight", ["step1_one_cell_per_frame", "OffsetWalk.speed_bound"], null], ["readerIsForced", [], 75]]);
+  const page = { leanParse: {}, identified: [{ field: "topSpeedIsLight", theorems: L.ids[0].theorems }, { field: "readerIsForced", theorems: [], line: 75 }] };
+  assert.equal(identificationOf(page, { claim: "steelman.l235.x", line: 235, tasks: [], theorems: ["StraightLine.step1_one_cell_per_frame"] }).field, "topSpeedIsLight");
+  assert.equal(identificationOf(page, { claim: "steelman.l75.y", line: 75, tasks: [], theorems: [] }).field, "readerIsForced");
+  assert.equal(identificationOf(page, { claim: "steelman.l9.top_speed_is_light", line: 9, tasks: [], theorems: [] }), null);
+});
+
+test("labels: a theorem leads with what it concludes, keeps its short name, and a long label is cut at a clause", () => {
+  assert.equal(conclusionLabel("For 0 <= lam <= 1 and every momentum k, the compounded leak is below one.", "CIRISHolon.CompoundKeep.Kb_lt_one"), "The compounded leak is below one (for 0 <= lam <= 1 and every momentum k) [CompoundKeep.Kb_lt_one]");
+  assert.equal(conclusionLabel("On the compounded carrier, for 0 <= lam <= 1, the keep is at most one.", "CompoundKeep.keep_le_one"), "The keep is at most one (on the compounded carrier, for 0 <= lam <= 1) [CompoundKeep.keep_le_one]");
+  assert.match(conclusionLabel("Taking dLo, dHi and dOne as the literal values: 0.94645 < lamStar < 0.94646, all by norm_num.", "EndToEnd.diff_hand_numbers"), /^0\.94645 < lamStar < 0\.94646.*\[EndToEnd\.diff_hand_numbers\]$/);
+  assert.match(conclusionLabel("All by norm_num.", "X.y"), /^X\.y: its record says only/);
+  assert.equal(conclusionLabel("The beat has 36 wells.", "ConeCount.count_36"), "The beat has 36 wells. [ConeCount.count_36]");
+  const long = "The walk takes the third pattern that moves with the read at every strength from 0.0057 to 0.6242, which holds a frame's third of the bit, on one frame repeated with a fresh reader";
+  const c = cutClause(long, 110);
+  assert.ok(c.length <= 111 && c.endsWith("…"));
+  assert.ok(/(0\.6242|bit)…$/.test(c));
+});
+
+test("--task: a theorem resolves from its place by name in at, then by line, then by record id; a link's missing end is named", () => {
+  const lt = path.join(root, "lt2"); w(path.join(lt, "lean/CIRISHolon/Ripples.lean"), "import X\n\n/-- doc -/\ntheorem pauli_cap (w : Nat) :\n  w = w := rfl\n\ntheorem other : True := trivial\n");
+  const lx = leanIndex(lt, { lean_dir: "lean/CIRISHolon" });
+  assert.equal(resolveTheorem({ path: "lean/CIRISHolon/Ripples.lean", at: "line 4, theorem pauli_cap, through line 5" }, lt, lx).at, "lean/CIRISHolon/Ripples.lean:4");
+  const byLine = resolveTheorem({ path: "lean/CIRISHolon/Ripples.lean", at: "line 5" }, lt, lx);
+  assert.equal(byLine.theorem, "Ripples.pauli_cap"); assert.equal(byLine.by, "line number");
+  assert.equal(resolveTheorem({ path: "lean/CIRISHolon/Ripples.lean", at: "somewhere" }, lt, lx, "x.proof.other").at, "lean/CIRISHolon/Ripples.lean:7");
+  const none = resolveTheorem({ path: "lean/CIRISHolon/Gone.lean", at: "line 9" }, lt, lx, "x.proof.gone");
+  assert.equal(none.at, null); assert.equal(none.tried.length, 2);
+  assert.equal(refLabel({ record: "a.b" }, new Map()), "a.b (not in the stores loaded)");
+  assert.equal(refLabel({ place: { path: "conformance/gravity/MISFITS.md", at: "line 98" } }, new Map()), "conformance/gravity/MISFITS.md (line 98)");
+});
+
+test("--task: lessons by content under any heading; the relational three answered or not", () => {
+  const lt = path.join(root, "lt3");
+  w(path.join(lt, "conformance/gravity/MISFITS.md"), "| id | lesson | from |\n|---|---|---|\n| **M-LONE-READ-FOR-A-JOINT** | one alone | X |\n| **M-READER-LEFT-OUT** | reader | Y |\n| **M-JOINT-NOT-MEASURED** | joint | Z |\n| **M-SPINE-UNREAD** | spine | W |\n");
+  w(path.join(lt, "STAKE.md"), "# Stake\n\n## 2. Edges\n\nM-SPINE-UNREAD is why we read the spine.\n\n## 11. Lessons\n\n| M-LONE-READ-FOR-A-JOINT | gate G3 stakes the set |\n| M-READER-LEFT-OUT | named only |\n| M-NOT-A-ROW | x |\n");
+  const reg = misfitRegistry(lt, {});
+  const L = lessonsOf(path.join(lt, "STAKE.md"), null, reg);
+  assert.deepEqual(L.groups.map((g) => [g.heading, g.ids]), [["2. Edges", ["M-SPINE-UNREAD"]], ["11. Lessons", ["M-LONE-READ-FOR-A-JOINT", "M-READER-LEFT-OUT"]]]);
+  assert.deepEqual(L.relational.map((r) => [r.id, r.answered, r.named]), [["M-LONE-READ-FOR-A-JOINT", true, true], ["M-READER-LEFT-OUT", false, true], ["M-JOINT-NOT-MEASURED", false, false]]);
+});
+
+test("lean views: lint for cases that ignore the case, hypotheses beside citations, standing, misfits, theorems in prose", () => {
+  const lt = path.join(root, "lt4");
+  w(path.join(lt, "lean/CIRISHolon/Reader.lean"), ["def ReaderBits : Stat → Type", "  | .labelled => PUnit", "  | .fermi => PUnit", "  | .bose => PUnit", "",
+    "def Good : Stat → Nat", "  | .labelled => 1", "  | .fermi => 2", "", "theorem cap (ι : Type) (w d : ι → Nat) (hd : ∀ a, d a ≤ 1) : w = w := rfl", "", "theorem bad : True := sorry", ""].join("\n"));
+  w(path.join(lt, "lean/CIRISHolon.lean"), "import CIRISHolon.Reader\n");
+  w(path.join(lt, "conformance/gravity/MISFITS.md"), "| id | lesson | from |\n|---|---|---|\n| **M-READER-LEFT-OUT** | the reader left out | X |\n");
+  w(path.join(lt, "conformance/x/A_STAKE.md"), "# A stake\n\nM-READER-LEFT-OUT: gate G4 reads the reader. Uses Reader.cap for fermi.\n");
+  const L = leanLint(lt, "Reader");
+  assert.deepEqual(L.warnings.map((x) => [x.def, x.arms]), [["ReaderBits", 3]]);
+  const m = fakeModel([{ type: "statement", id: "p.u1", kind: "choice", says: "U1 takes Reader.cap to force fermi statistics.", about: { what: "method", name: "u1" }, when: "x", grounds: [] },
+    { type: "statement", id: "p.l1", kind: "lesson", says: "M-READER-LEFT-OUT again", about: { what: "x", name: "l" }, when: "x", grounds: [] }]);
+  const H = hypothesesView({ m, tree: lt, name: "cap", cfg: { lean_dir: "lean/CIRISHolon" } });
+  assert.equal(H.statement, "w = w");
+  assert.deepEqual(H.binders.map((b) => [b.names, b.prop]), [["ι", false], ["w d", false], ["hd", true]]);
+  assert.deepEqual(H.cites.map((c) => c.id), ["p.u1"]);
+  assert.equal(H.stakes.length, 1);
+  const S = leanStanding({ tree: lt, target: "Reader", cacheFile: path.join(lt, "cache.json") });
+  assert.equal(S.imported, true); assert.equal(S.sorry, 1); assert.equal(S.built, null);
+  const M = misfitView({ m, tree: lt, id: "M-READER-LEFT-OUT", cfg: {} });
+  assert.equal(M.row.lesson, "the reader left out");
+  assert.deepEqual(M.stakes.map((x) => [x.stake, x.against]), [["conformance/x/A_STAKE.md", ["G4"]]]);
+  assert.deepEqual(M.records.map((r) => r.id), ["p.l1"]);
+  assert.deepEqual(proseTheorems(m, lt, { lean_dir: "lean/CIRISHolon" }).idx.get("Reader.cap"), ["p.u1"]);
+});
+
+test("--task: the relational three as the stake names them and as the reviewers' records find them; a later plan supersedes", () => {
+  const tt = path.join(root, "tt5");
+  w(path.join(tt, "S1_STAKE.md"), "# S1\n\n## 11. Lessons\n\n| M-READER-LEFT-OUT | gate G5 reads the reader |\n");
+  w(path.join(tt, "S2_STAKE.md"), "# S2\n\nnothing\n");
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const mk = (E, stake, extra = []) => [
+    { type: "statement", id: `${E}.c`, kind: "choice", says: "The reader is typed. M-READER-LEFT-OUT is not discharged: the type is empty.", about: { what: "m", name: "c" }, when: "x", found: E.endsWith("_2") ? "2026-12-19" : "2026-12-18", grounds: [{ role: "source", ref: place(stake) }], _experiment: E },
+    { type: "use", id: `${E}.u`, statement: { record: "old.s" }, task: "GANTT.md A9a: x", role: "premise", why: "x", _experiment: E }, ...extra];
+  const vac = { type: "statement", id: "found.a9a.local_state_2.v", kind: "fact", says: "The gate answering M-JOINT-NOT-MEASURED is vacuous: it reads one reader.", about: { what: "m", name: "v" }, when: "x", grounds: [], _experiment: "found.a9a.local_state_2" };
+  const recs = [...mk("found.a9a.local_state", "S1_STAKE.md"), ...mk("found.a9a.local_state_2", "S2_STAKE.md", [vac]), { type: "statement", id: "old.s", says: "old", about: { what: "m", name: "o" }, when: "x", grounds: [] }];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const q = buildTask({ m, t: "A9a", tree: tt, config: {} });
+  assert.deepEqual(q.experiments.map((e) => [e.id, e.supersededBy || null]), [["found.a9a.local_state_2", null], ["found.a9a.local_state", "found.a9a.local_state_2"]]);
+  const t = renderTask(q).join("\n");
+  assert.match(t, /M-READER-LEFT-OUT: named in the stake, with a discharge; reviewers: not discharged \(1 record/);
+  assert.match(t, /M-JOINT-NOT-MEASURED: not named; reviewers: vacuous \(1 record: found\.a9a\.local_state_2\.v\)/);
+  assert.doesNotMatch(t, /M-JOINT-NOT-MEASURED: not named; reviewers: not discharged/);
+  assert.doesNotMatch(t, /answered/);
+});
+
+test("goals: the ledger table by code reproduces Study's M1 line at fd430a56", () => {
+  let text = null;
+  try { text = xfs("git", ["-C", path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.."), "show", "fd430a56:papers/CLAIMS.tsv"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { text = null; }
+  const fixture = ["# ledger", "id\tsource\tanchor\tclaim\tkind\tlean\tstatus\tnote\tfinding",
+    "a\tpapers/I.md:1\tx\tc\tderived\tA.b\tPROVED\t-\t-", "b\tpapers/I.md:2\tx\tc\tderived\t-\tABSENT\t-\t-", "c\tpapers/III.md:3\tx\tc\trun\tconformance/X.md\tRUN\t-\t-", "d\tSTEELMAN.md:4\tx\tc\tderived\tA.c\tPROVED\t-\t-"].join("\n");
+  const f = parseLedger(fixture);
+  assert.deepEqual(tally(f.filter((r) => ["I", "II", "III"].includes(r.paper))), { rows: 3, PROVED: 1, NARROWER: 0, RUN: 1, ABSENT: 1, OWED: 0 });
+  if (text) assert.deepEqual(tally(parseLedger(text).filter((r) => ["I", "II", "III"].includes(r.paper))), { rows: 28, PROVED: 21, NARROWER: 0, RUN: 1, ABSENT: 6, OWED: 0 });
+});
+
+test("goals: a per-result requirement starts on what exists; its later part sits where its words put it; no signed goal", () => {
+  const gt = path.join(root, "goaltree");
+  const plan = ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 2 | C1, C2 | [I](papers/I.md): audit the proofs. |", "| M2 · Interacting | 3 | D1 | [IV](papers/IV.md): derive. |", "",
+    "| Lane | Count | Start independently | Handoffs |", "|---|---|---|---|", "| One | 3 | C1 | C1 → D1 |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|",
+    "| C1 | Per result; for M2, D1 | Audit each result. |", "| C2 | — | Second check. |", "| D1 | — | Derive. |", ""].join("\n");
+  w(path.join(gt, "GANTT.md"), plan);
+  w(path.join(gt, "engine/MISSION.md"), "# Mission\n\n## Mission inheritance\n\nCIRISHolon serves CIRIS Meta-Goal M-1: sustainable adaptive coherence.\n\n- **Autonomy:** no hidden engine.\n- **Justice:** compute by declared error.\n\n## Structural refusals\n\n- not a renderer;\n- not a benchmark.\n");
+  w(path.join(gt, "papers/CLAIMS.tsv"), "id\tsource\tanchor\tclaim\tkind\tlean\tstatus\tnote\tfinding\na\tpapers/I.md:1\tx\tc\tderived\t-\tPROVED\t-\t-\n");
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  assert.equal(v.all.find((t) => t.id === "C1").layer, 1);
+  assert.deepEqual(v.all.find((t) => t.id === "C1·M2").requires, ["D1"]);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null });
+  assert.equal(G.mission.statement, "sustainable adaptive coherence.");
+  assert.deepEqual(G.mission.commitments.map((c) => c.name), ["Autonomy", "Justice"]);
+  assert.equal(G.mission.refusals.length, 2);
+  assert.equal(G.milestones[0].ready, true);
+  assert.match(G.milestones[0].meet, /C1·M2/);
+  const t = renderGoals(G).join("\n");
+  assert.match(t, /GOAL, APPROACH, METHOD: none is signed/);
+  assert.match(t, /M1 Foundations \[I\]: READY TO GO \(C1, C2\)/);
+});
+
+test("goals: readiness prints STARTABLE and TO MEET apart; READY only with its list; a milestone blocked from outside is not ready", () => {
+  const gt = path.join(root, "goaltree2");
+  const plan = ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 1 | C1 | [I](papers/I.md): audit. |", "| M2 · Interacting | 3 | D1–D3 | [IV](papers/IV.md): derive. |", "| M3 · Charged | 1 | E1 | [V](papers/V.md): identify. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|",
+    "| C1 | — | Audit. |", "| D1 | — | First. **Not started.** |", "| D2 | D1 | Second, `|x|` kept in the cell. |", "| D3 | D2 | Third. |", "| E1 | D3 | Charged. |", ""].join("\n");
+  w(path.join(gt, "GANTT.md"), plan);
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M3" } }, forward: null });
+  assert.match(v.all.find((x) => x.id === "D2").title, /`\|x\|` kept in the cell/);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null });
+  const [m1, m2, m3] = G.milestones;
+  assert.deepEqual([m1.ready, m2.ready, m3.ready], [true, true, false]);
+  assert.deepEqual(m2.startable, ["D1"]);            // only its first task: D2 and D3 wait on D1
+  assert.deepEqual(m2.remaining, ["D1", "D2", "D3"]);  // nothing in it is started, and the view says so
+  assert.deepEqual(m3.startable, []);
+  assert.match(m3.why, /E1 needs D3/);
+  const t = renderGoals(G).join("\n");
+  assert.match(t, /M2 Interacting \[IV\]: READY TO GO \(D1\)/);
+  assert.match(t, /STARTABLE: D1\./);
+  assert.match(t, /TO MEET: 3 of its 3 tasks not met/);
+  assert.match(t, /M3 Charged \[V\]: not ready to go/);
+  assert.doesNotMatch(t, /READY(?! TO GO \()/);
+});
+
+// a fake CIRISStudy harness: M-1, one mission, two studies (unify, kernel), the page data and its words
+function fakeStudy(dir) {
+  w(path.join(dir, "harness/studies.json"), JSON.stringify({ meta: { name: "Meta-Goal M-1", says: "Promote coherence.", at: "https://x" },
+    missions: [{ id: "holon", name: "CIRISHolon", repo: "R/H", why: "what do two walkers share?", how: "one cell a tick." }],
+    studies: [{ id: "h-papers", mission: "holon", field: "nature", asks: "What do the papers claim?", from: ["papers"] },
+      { id: "h-unify", mission: "holon", field: "nature", asks: "Does one rule give the masses?", from: ["conformance.unify"] },
+      { id: "h-kernel", mission: "holon", field: "nature", asks: "Does the kernel compute what it should?", from: ["engine"] }] }));
+  w(path.join(dir, "docs/data/index.json"), JSON.stringify({ built: "2026-12-18T00:00:00+00:00", meta: {}, missions: [{ id: "holon", at: "f".repeat(40) }],
+    topics: [{ id: "h-papers", conf: "drawn", reports: ["papers.i"] }, { id: "h-unify", conf: "drawn", reports: ["conformance.unify.a1"] }, { id: "h-kernel", conf: "medium", reports: ["engine.k1"] }],
+    studies: [{ id: "papers.i", says: [] , read: true }, { id: "conformance.unify.a1", says: [{ id: "conformance.unify.a1.s1", conf: "medium" }, { id: "conformance.unify.a1.s2", conf: "low" }] }, { id: "engine.k1", says: [{ id: "engine.k1.s1", conf: "medium" }] }] }));
+  w(path.join(dir, "harness/conclusions.json"), JSON.stringify({ "h-kernel": { answer: "Yes, on every case tried.", status: "yes" } }));
+  w(path.join(dir, "docs/data/history.json"), "{}");
+  w(path.join(dir, "docs/app.js"), 'const CONF = { medium: ["medium confidence", "eval"], drawn: ["no answer yet", "unk"], unread: ["not read yet", "unk"] };\n');
+  return dir;
+}
+
+test("study: Study's M-1, mission and studies are read with its own words; experiments and tasks attach by the printed rule", () => {
+  const sd = fakeStudy(path.join(root, "fakestudy"));
+  fs.mkdirSync(path.join(sd, "fields/nature/holon"), { recursive: true });
+  assert.equal(studyRootOf(path.join(sd, "fields/nature/holon")), sd);
+  const S = readStudy(sd, "holon");
+  assert.equal(S.meta.says, "Promote coherence.");
+  assert.equal(S.mission.why, "what do two walkers share?");
+  const u = S.studies.find((x) => x.id === "h-unify"), k = S.studies.find((x) => x.id === "h-kernel");
+  assert.equal(u.answer, "The reports have been read. The answer hasn't been drawn yet.");
+  assert.equal(u.confWords, "no answer yet");
+  assert.deepEqual(u.byConf, { medium: 1, low: 1 });
+  assert.equal(k.answer, "Yes, on every case tried.");
+  assert.equal(k.confWords, "medium confidence");
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const recs = [
+    { type: "statement", id: "conformance.unify.a1.s1", says: "old", about: { what: "m", name: "o" }, when: "x", grounds: [] },
+    { type: "statement", id: "e1.s", says: "x", about: { what: "m", name: "x" }, when: "x", found: "2026-12-19", grounds: [{ role: "source", ref: place("conformance/unify/A_STAKE.md") }, { role: "rests_on", ref: { record: "conformance.unify.a1.s1" } }], _experiment: "e1" },
+    { type: "use", id: "e1.u", statement: { record: "e1.s" }, task: "GANTT.md D1: x", role: "premise", why: "x", _experiment: "e1" },
+    { type: "statement", id: "e2.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "run", ref: { file: { alg: "sha-256", value: "0" }, at: "R/H abc engine/kernel/runs/r.txt" } }], _experiment: "e2" },
+    { type: "use", id: "e2.u", statement: { record: "e2.s" }, task: "GANTT.md D2: x", role: "premise", why: "x", _experiment: "e2" },
+    { type: "statement", id: "unify.x.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [], _experiment: "unify.x" },
+    { type: "statement", id: "misc.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [], _experiment: "misc" }];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const E = attachExperiments(m, S);
+  assert.deepEqual(Object.fromEntries(E.map((e) => [e.id, e.study])), { e1: "h-unify", e2: "h-kernel", misc: null, "unify.x": "h-unify" });
+  assert.equal(studyOfTask(m, "D1", E, S).id, "h-unify");
+  assert.equal(studyOfTask(m, "D2", E, S).id, "h-kernel");
+  assert.equal(studyOfTask(m, "D3", E, S, { papersStudy: "h-papers" }).by, "its milestone's paper");
+  const H = sinceHarvest(E, { ...S, mission: { ...S.mission, atTime: "2026-12-18T00:00:00Z" } });
+  assert.deepEqual(H.experiments.map((x) => x.id), ["e1"]);
+  return { S, m };
+});
+
+test("why: a brief for a task under each of two studies opens with that study's question; the strip leads both pictures", () => {
+  const sd = fakeStudy(path.join(root, "fakestudy2"));
+  const gt = path.join(root, "whytree");
+  const plan = ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 3 | D1–D3 | [I](papers/I.md): audit the proofs. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|",
+    "| D1 | — | Fix the state. Then more words. |", "| D2 | D1 | Check the kernel. |", "| D3 | D2 | Join. |", ""].join("\n");
+  w(path.join(gt, "GANTT.md"), plan);
+  w(path.join(gt, "conformance/gravity/MISFITS.md"), ["| id | lesson | from |", "|---|---|---|",
+    "| **M-LONE-READ-FOR-A-JOINT** | one alone. DISCHARGE: before a freeze, show one thing alone can hold it, or stake the set | x |",
+    "| **M-READER-LEFT-OUT** | reader. DISCHARGE: name the reader, kept or fresh | x |",
+    "| **M-JOINT-NOT-MEASURED** | joint. DISCHARGE: take three reads and measure the joint; or say so | x |", ""].join("\n"));
+  const S = readStudy(sd, "holon");
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const recs = [
+    { type: "statement", id: "e1.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "source", ref: place("conformance/unify/A_STAKE.md") }], _experiment: "e1" },
+    { type: "use", id: "e1.u", statement: { record: "e1.s" }, task: "GANTT.md D1: x", role: "premise", why: "x", _experiment: "e1" },
+    { type: "statement", id: "e2.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "source", ref: place("engine/kernel/K_STAKE.md") }], _experiment: "e2" },
+    { type: "use", id: "e2.u", statement: { record: "e2.s" }, task: "GANTT.md D2: x", role: "premise", why: "x", _experiment: "e2" }];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const v = buildPath({ tree: gt, ix: null, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null });
+  const config = { path: { plan: "GANTT.md" }, goals: { papers_study: "h-papers" } };
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config, legsByTask: null, m, S });
+  const stagesD2 = Object.fromEntries(STAGES.map((k) => [k, { on: k === "prove" || k === "predict", why: [] }]));
+  const open = (t) => { const Y = buildWhy({ S, G, v, t, m, exps: G._exps, tree: gt, config, stages: t === "D2" ? stagesD2 : null }); const B = buildBrief({ m, v, W: null, t, tree: gt, config }); B.why = Y; return { Y, B, text: renderBrief(B).join("\n") }; };
+  const a = open("D1"), b = open("D2");
+  assert.match(a.text.split("\n").slice(0, 5).join("\n"), /^WHY THIS WORK\n  1\. M-1: "Promote coherence\."[^\n]*\n  2\. Mission CIRISHolon[^\n]*\n  3\. Study h-unify: "Does one rule give the masses\?"/);
+  assert.match(b.text.split("\n").slice(0, 5).join("\n"), /  3\. Study h-kernel: "Does the kernel compute what it should\?" Study's answer so far: "Yes, on every case tried\."/);
+  assert.match(a.text, /  4\. Milestone M1 · Foundations, which it serves, requires: "I: audit the proofs\." \[GANTT\.md:5\]/);
+  assert.match(a.text, /  5\. Task D1: "Fix the state\." \[GANTT\.md:9\]/);
+  assert.match(a.text, /  6\. Its result lets D2 \(Check the kernel\.\) start; 2 tasks stand behind it in all/);
+  assert.match(a.text, /WHAT COUNTS: M-LONE-READ-FOR-A-JOINT: before a freeze, show one thing alone can hold it, or stake the set; M-READER-LEFT-OUT: name the reader, kept or fresh; M-JOINT-NOT-MEASURED: take three reads and measure the joint; and statements on record are taken as generated/);
+  assert.ok(a.text.indexOf("WHY THIS WORK") < a.text.indexOf("BRIEF FOR D1"));
+  assert.match(b.text, /  7\. WHERE THIS STANDS: define – · derive – · identify – · prove ✓ · predict ✓ · explain – \[/);
+  assert.deepEqual(renderGoals(G, { down: "D2", stagesByTask: new Map([["D2", stagesD2]]) }), renderWhy(b.Y));
+  // the pictures: the strip at the top, the study's question in it, no red, amber or green, nothing under 16 px
+  const tp = taskPicture(b.B, { drawn: "fixture" }).svg;
+  const big = bigPicture(v, laneOf(v), new Map(), "D2", { drawn: "fixture", goals: G, why: b.Y }).svg;
+  assert.match(tp, /WHERE THIS STANDS <\/tspan>.*prove ✓.*explain –/);
+  for (const svg of [tp, big]) {
+    assert.match(svg, /WHY THIS WORK/);
+    assert.match(svg, /Does the kernel compute what it should\?/);
+    assert.match(svg, /WHAT COUNTS/);
+    assert.deepEqual(ragLeaks(svg), []);
+    assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(svg));
+    assert.ok(svg.indexOf("WHY THIS WORK") < svg.indexOf("D2:") || svg.indexOf("WHY THIS WORK") < svg.indexOf("The route"));
+  }
+});
+
+// a tree for the stage rules: a definition, a checked and an unchecked theorem, a derivation note, a frozen stake, the backpass
+function stageTree(dir) {
+  w(path.join(dir, "lean/CIRISHolon.lean"), "import CIRISHolon.Checked\n");
+  w(path.join(dir, "lean/CIRISHolon/Checked.lean"), "namespace Checked\n\nstructure State where\n  n : Nat\n\ntheorem ok : 1 = 1 := rfl\n\nend Checked\n");
+  w(path.join(dir, "lean/CIRISHolon/Loose.lean"), "namespace Loose\n\ntheorem open1 : 1 = 1 := rfl\n\nend Loose\n");
+  w(path.join(dir, "conformance/c/WALK_NOTE.md"), "a derivation\n");
+  w(path.join(dir, "conformance/c/X_STAKE.md"), "# X stake: does it hold?\n\n**FROZEN 2026-12-10**, committed alone.\n\n## The question\n\nDoes the walk hold its speed?\n\n## Prediction\n\nThe speed is 1 to 1e-9.\n\n## Branches\n\n- B1, hit: the speed is 1 within 1e-9.\n- B2, miss: it is not.\n");
+  w(path.join(dir, "conformance/c/Y_STAKE.md"), "# Y stake\n\n**FROZEN 2026-12-11**\n\n## Prediction\n\nY is 2.\n");
+  w(path.join(dir, "conformance/c/Y_RESULTS.md"), "read\n");
+  w(path.join(dir, "conformance/c/Z_STAKE.md"), "# Z stake (FROZEN 2026-12-12, blind: sealed values)\n\n## Prediction\n\nSECRET 42\n");
+  w(path.join(dir, "conformance/c/draft_prefreeze/W_STAKE.md"), "# W (FROZEN 2026-12-01)\n");
+  w(path.join(dir, "PHILOLOGY_BACKPASS.md"), "# words\n\n**WALK.** Old English. **KEEP.**\n\n**BEAT, PULSE.** A stroke. **AMEND:** say frames.\n\n**FORCED.** no verdict here.\n");
+  return dir;
+}
+
+test("stages: each of the six rules, from what is on record; a node can hold several; marks are ticks and dashes", () => {
+  const st = stageTree(path.join(root, "stagetree"));
+  assert.deepEqual(parseBackpass(fs.readFileSync(path.join(st, "PHILOLOGY_BACKPASS.md"), "utf8")).map((b) => `${b.word}:${b.verdict}`), ["walk:KEEP", "beat:AMEND", "pulse:AMEND"]);
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const recs = [
+    { type: "statement", id: "d.def", kind: "definition", says: "the state", about: { what: "m", name: "x" }, when: "x", grounds: [] },
+    { type: "statement", id: "d.doc", kind: "conclusion", says: "derived", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "source", ref: place("conformance/c/WALK_NOTE.md") }] },
+    { type: "statement", id: "p.fact", kind: "fact", says: "ran", about: { what: "m", name: "x" }, when: "x", grounds: [] },
+    { type: "comparison", id: "p.fact.vs.b1", statement: { record: "p.fact" }, sealed: "before", match: "met", expected: "1" },
+    { type: "comparison", id: "p.fact.vs.b2", statement: { record: "p.fact" }, sealed: "after", match: "missed", expected: "2" }];
+  const m = fakeModel(recs);
+  const ctx = stageContext({ tree: st, m, cacheFile: path.join(st, "no_cache.json") });
+  const at = (n) => stagesOf(n, ctx);
+  const only = (S) => STAGES.filter((k) => S[k].on);
+  const lx = { get: (n) => ctx.where(n) };
+  assert.deepEqual(only(at({ theorems: [{ theorem: "Checked.State", at: lx.get("Checked.State") }] })), ["define"]);
+  assert.deepEqual(only(at({ records: [m._g.rec.get("d.def")] })), ["define"]);
+  assert.deepEqual(only(at({ records: [{ id: "s", grounds: [{ ref: place("engine/kernel/SPEC_WGSL.md") }] }] })), ["define"]);
+  assert.deepEqual(only(at({ theorems: [{ theorem: "Loose.open1", at: lx.get("Loose.open1") }] })), ["derive"]);  // not in the root import list, not built
+  assert.deepEqual(only(at({ records: [m._g.rec.get("d.doc")] })), ["derive"]);
+  assert.deepEqual(only(at({ legs: [{ claim: "steelman.l1", identified: true }] })), ["identify"]);
+  assert.match(at({ legs: [{ claim: "l", identification: { field: "readFirst", test: "the CPT map", owner: "M1" } }] }).identify.why[0], /readFirst; test: the CPT map; owner: M1/);
+  assert.deepEqual(only(at({ legs: [{ claim: "l", class: "identification" }] })), ["identify"]);
+  const P = at({ theorems: [{ theorem: "Checked.ok", at: lx.get("Checked.ok") }] });
+  assert.deepEqual(only(P), ["prove"]); assert.match(P.prove.why[0], /in the root import list/);
+  const Q = at({ records: [m._g.rec.get("p.fact")] });
+  assert.deepEqual(only(Q), ["predict"]); assert.deepEqual(Q.predict.why, ["p.fact.vs.b1: met"]); // sealed after is no prediction
+  assert.deepEqual(only(at({ stakes: ["conformance/c/X_STAKE.md"] })), ["predict"]);
+  assert.deepEqual(only(at({ records: [], own: [], stakes: ["conformance/c/WALK_NOTE.md"] })), []); // not frozen
+  const E = at({ text: "The walk keeps its beats." });
+  assert.deepEqual(only(E), ["explain"]); assert.deepEqual(E.explain.why, ['"walk" KEEP', '"beat" AMEND']);
+  assert.deepEqual(only(at({ text: "forced" })), []); // a headword with no verdict does not count
+  // several at once, and the marks
+  const many = at({ theorems: [{ theorem: "Checked.ok", at: lx.get("Checked.ok") }], records: [m._g.rec.get("d.def")], text: "a walk" });
+  assert.equal(marks(many), "define ✓ · derive – · identify – · prove ✓ · predict – · explain ✓");
+  // a task's own plans count for predict, older statements tied to it for reading do not
+  assert.deepEqual(only(at({ records: [m._g.rec.get("p.fact")], own: [] })), []);
+});
+
+test("--predictions: frozen stakes not read, with what they predict and their branches; a blind stake is never opened", () => {
+  const st = stageTree(path.join(root, "stagetree2"));
+  const P = predictions({ tree: st });
+  assert.deepEqual(P.list.map((p) => p.file), ["conformance/c/X_STAKE.md", "conformance/c/Z_STAKE.md"]); // Y is read; W is a pre-freeze copy
+  const x = P.list[0];
+  assert.equal(x.frozen, "2026-12-10");
+  assert.equal(x.question, "Does the walk hold its speed?");
+  assert.equal(x.predicts, "The speed is 1 to 1e-9.");
+  assert.deepEqual(x.branches, ["B1, hit: the speed is 1 within 1e-9.", "B2, miss: it is not."]);
+  const t = renderPredictions(P).join("\n");
+  assert.match(t, /Z_STAKE\.md \(frozen 2026-12-12\) SEALED/);
+  assert.doesNotMatch(t, /SECRET|42/);
+});
+
+test("--predictions: a head saying DRAFT or not frozen is no freeze unless an act of freezing stands; NATURE when the deciding sections name a measurement", () => {
+  const st = path.join(root, "predkind");
+  w(path.join(st, "conformance/c/N_STAKE.md"), "# N stake: a ratio, frozen before the next measurement\n\nWritten and reviewed.\n\n## The prediction\n\nThe ratio is 33.361.\n\n## The test\n\n- Read: the first result posted on arXiv with 0.5 % precision.\n");
+  w(path.join(st, "conformance/c/I_STAKE.md"), "# I stake\n\nFROZEN 2026-12-10.\n\n## Branches\n\n- ONE: the cell is one Planck length within the margin.\n- OFF: it is not; the sphere measurement is reported.\n");
+  w(path.join(st, "conformance/c/D_STAKE.md"), "# D stake. DRAFT, not frozen\n\nDRAFT 1. It changes nothing frozen.\n\n## Branches\n\n- K: the PDG value is missed.\n");
+  w(path.join(st, "conformance/c/F_STAKE.md"), "# F stake. FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 2)\n\nDRAFT 2. Not frozen. No run has been made.\n\n## Branches\n\n- A: the run proves it.\n");
+  w(path.join(st, "conformance/c/T_STAKE.md"), "# T stake\n\n**DRAFT 2026-12-14, revised after one review; frozen on the research lead's standing word of 2026-12-14**\n\n## Outcomes\n\n- HIT: within a factor of a measured ratio.\n");
+  const P = predictions({ tree: st });
+  assert.deepEqual(P.list.map((p) => `${path.basename(p.file)}:${p.kind}`), ["F_STAKE.md:INSTRUMENT", "I_STAKE.md:INSTRUMENT", "N_STAKE.md:NATURE", "T_STAKE.md:NATURE"]);
+  assert.deepEqual(P.drafts.map((d) => path.basename(d.file)), ["D_STAKE.md"]);
+  assert.equal(P.list.find((p) => p.file.endsWith("N_STAKE.md")).kindWord, "arXiv");
+  const t = renderPredictions(P).join("\n");
+  assert.match(t, /NATURE: 2 predictions about nature/);
+  assert.match(t, /INSTRUMENT: 2 stakes on the instrument/);
+  assert.match(t, /NOT FROZEN: 1 stakes[^\n]*\n  conformance\/c\/D_STAKE\.md: head says "DRAFT"/);
+  assert.equal(kindOf(["# x", "## Gates", "- arXiv check"]).kind, "INSTRUMENT"); // a measurement word outside the deciding sections does not count
+});
+
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));
+
+// ------------------------------------------------------------------ runs and --milestones
+import { readRuns, runsInTree, gateRows, gateTally, stakeFacts, answersOf, renderTaskRuns } from "./runs.mjs";
+import { buildMilestones, renderMilestones, chainTo } from "./milestones.mjs";
+
+function runTree(dir, { secondGate = "yes", withInd = false, frozen = true } = {}) {
+  w(path.join(dir, "conformance/u/D1_STAKE.md"), [`# D1: a stake. ${frozen ? "FROZEN 2026-12-19" : "Not frozen"}`, "", "```", "task: D1", frozen ? "status: Frozen 2026-12-19" : "status: draft", "rule.MAIN.answers: NOT-DECIDED | PROVED-AS-STATED | PROVED-ADDED (kind named)", "rule.DEPTH.answers (per L): NOT-READ | DEPTH-d (the depth)", "runs: 3", "```", ""].join("\n"));
+  w(path.join(dir, "conformance/u/d1_runs/logs/GATES.tsv"), ["gate\tgreen\tnote", "G0\tno\tfirst try", "G0\tyes\trerun", `G1\t${secondGate}\t-`, "G2-CI\tnot run\tgates nothing", "column-K\tnot a gate\t-", ""].join("\n"));
+  w(path.join(dir, "conformance/u/D1_RESULTS.md"), ["# D1 results", "", "Stake `D1_STAKE.md`, frozen at `abcdef1234567`. Gates in `d1_runs/logs/GATES.tsv`.", "", "## The result", "",
+    "| rule | answer (1 of 3) | expected |", "|---|---|---|", "| MAIN | PROVED-AS-STATED (1 of 3) | PROVED-ADDED |", "", "DEPTH reads DEPTH-15 at L = 12 and DEPTH-17 at L = 18.", "",
+    "## Owed", "", "Run 3.", ...(withInd ? ["", "## Corrections after the independent read", "", "none"] : []), ""].join("\n"));
+  // a results document whose stake ties no task is not a run of any task
+  w(path.join(dir, "conformance/u/OLD_STAKE.md"), "# OLD. FROZEN 2026-01-01\n");
+  w(path.join(dir, "conformance/u/OLD_RESULTS.md"), "# old\n\nStake `OLD_STAKE.md`.\n");
+  return dir;
+}
+
+test("runs: a frozen stake tied to its task, a results document, every gating gate green; last row stands; answers in the stake's words", () => {
+  const rows = gateRows("gate\tresult\nG1 a\tRED (x)\nG2\tGREEN\nG1 b\tGREEN after amendment\nG3\tNOT RUN; confirming only\n");
+  const T = gateTally(rows);
+  assert.deepEqual([T.gating, T.green], [2, 2]);
+  // a mid-cell GREEN in a table is not a status; a text line's is
+  assert.equal(gateRows("| gate | result |\n|---|---|\n| G1 | (a) 12 of 12 GREEN |\n", { tablesOnly: true }).length, 0);
+  assert.equal(gateTally(gateRows("G0  spine   GREEN  ok\nG1  walk    RED  no\nNot run here: G2\n")).green, 1);
+  const st = stakeFacts("# A5 with A4a. FROZEN\n```\ntask: A5, A4a\nrule.X.answers: NONE | X-ONE (a) | X-d\n```\n");
+  assert.deepEqual(st.tasks, ["A5", "A4a"]);
+  assert.deepEqual(answersOf("X reads X-12 and X-14.", st.rules)[0].answer, "X-12, X-14");
+  const t1 = runTree(path.join(root, "runs1"));
+  const [r] = runsInTree(t1, "main");
+  assert.equal(r.run, true);
+  assert.deepEqual(r.tasks, ["D1"]);
+  assert.equal(r.frozenAt, "abcdef1234567");
+  assert.deepEqual([r.gates.green, r.gates.gating], [2, 2]);
+  assert.deepEqual(r.answers.map((a) => `${a.rule} ${a.answer}`), ["MAIN PROVED-AS-STATED", "DEPTH DEPTH-15, DEPTH-17"]);
+  assert.deepEqual(r.runsMarked, ["1 of 3"]);
+  assert.equal(r.independent.length, 0);
+  // a red gating gate, or a stake not frozen: not run
+  assert.equal(runsInTree(runTree(path.join(root, "runs2"), { secondGate: "no" }), "x")[0].run, false);
+  assert.equal(runsInTree(runTree(path.join(root, "runs3"), { frozen: false }), "x")[0].run, false);
+});
+
+test("runs: several trees, labelled; the same document in two trees is one entry; an independent read is found", () => {
+  const a = runTree(path.join(root, "runsA")), b = runTree(path.join(root, "runsB")), c = runTree(path.join(root, "runsC"), { withInd: true });
+  const R = readRuns([{ label: "main", dir: a }, { label: "forward/x", dir: b }]);
+  assert.equal(R.byTask.get("D1").length, 1);
+  assert.deepEqual(R.byTask.get("D1")[0].trees, ["main", "forward/x"]);
+  const R2 = readRuns([{ label: "main", dir: a }, { label: "fwd", dir: c }]);
+  assert.equal(R2.byTask.get("D1").length, 2);
+  const t = renderTaskRuns("D1", R2, { exit: { at: "GANTT.md:9", text: "First." } }).join("\n");
+  assert.match(t, /D1 RUN \[fwd\]: stake conformance\/u\/D1_STAKE\.md, frozen at abcdef12/);
+  assert.match(t, /independent read: "Corrections after the independent read"/);
+  assert.match(t, /gates: 2 of 2 gating gates green, from conformance\/u\/d1_runs\/logs\/GATES\.tsv/);
+  assert.match(t, /exit still owes: the plan row \(GANTT\.md:9\): "First\." \| the stake asks 3 runs; answers marked 1 of 3 \| the results document's headings: Owed/);
+});
+
+test("--milestones: a run counts as out of the way for what needs it, never as met; blocked by what; the chain's next three", () => {
+  const gt = path.join(root, "goaltree3");
+  w(path.join(gt, "GANTT.md"), ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 1 | C1 | [I](papers/I.md): audit. |", "| M2 · Interacting | 3 | D1–D3 | [IV](papers/IV.md): derive. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|", "| C1 | — | Audit. |", "| D1 | — | First. |", "| D2 | D1 | Second. |", "| D3 | D2 | Third. |", ""].join("\n"));
+  w(path.join(gt, "papers/CLAIMS.tsv"), "id\tsource\tanchor\tclaim\tkind\tlean\tstatus\tnote\tfinding\na\tpapers/IV.md:1\tx\tc\tderived\t-\tRUN\t-\t-\n");
+  runTree(gt);
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  const R = readRuns([{ label: "main", dir: gt }]);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null, runs: R });
+  assert.deepEqual(G.milestones[1].run, ["D1"]);
+  assert.deepEqual(G.milestones[1].startable, ["D2"]);
+  assert.deepEqual(G.milestones[1].remaining, ["D1", "D2", "D3"]);
+  assert.deepEqual(chainTo(v, "M2"), ["D1", "D2", "D3"]);
+  const M = buildMilestones({ G, v });
+  const m2 = M.find((x) => x.id === "M2");
+  assert.deepEqual([m2.tasks.length, m2.run, m2.met, m2.startable, m2.next], [3, ["D1"], [], ["D2"], ["D2", "D3"]]);
+  assert.deepEqual(m2.blocked, [{ id: "D3", by: ["D2"] }]);
+  const t = renderMilestones(M, { G, v, trees: [{ label: "main", dir: gt }], planLine: "Plan GANTT.md." }).join("\n");
+  assert.match(t, /^M2 \| 3 \| 1 \| 0 \| 1 \| 1 \| 1: 0, 0, 1, 0, 0 \| D2, D3$/m);
+  assert.match(t, /blocked \(1\): D3 by D2/);
+  assert.match(t, /D1 RUN \[main\]/);
+  assert.match(renderGoals(G).join("\n"), /TO MEET: 3 of its 3 tasks not met \(1 of them run: D1; a run is not met\)/);
+});
+
+// a run stake with green gates is never shown as not started: the path's standing, startable, the views
+import { leanCount, runWords } from "./runs.mjs";
+import { loadForwards } from "./chains.mjs";
+import { setLeanTrees, leanIndex as leanIndex2 } from "./clusters.mjs";
+
+test("runs: a run with green gates is the task's standing on the path (proved when its lead counts every staked Lean statement), never 'not started'; what needs it starts", () => {
+  assert.deepEqual(leanCount("## The result\n\n**Every gate is green; all 31 owed statements are proved as stated in `X.lean`.**\n"), { n: 31, noun: "owed statements", text: "all 31 owed statements are proved as stated" });
+  assert.equal(leanCount("## The result\n\n**Every one of the\n35 staked declarations is in the file.**").n, 35);
+  assert.equal(leanCount("## The result\n\n**Every staked declaration of the eight rules, 28 in all, is in the file.**").n, 28);
+  assert.equal(leanCount("## The result\n\n**K2 reads.**"), null);
+  const gt = path.join(root, "goaltree4");
+  w(path.join(gt, "GANTT.md"), ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Interacting | 3 | D1–D3 | [IV](papers/IV.md): derive. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|", "| D1 | — | First. **Not started.** |", "| D2 | D1 | Second. |", "| D3 | D2 | Third. |", ""].join("\n"));
+  runTree(gt);
+  // the results lead counts the staked Lean statements: proved
+  const rf = path.join(gt, "conformance/u/D1_RESULTS.md");
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8").replace("## The result\n", "## The result\n\n**All 4 staked statements are proved as stated.**\n"));
+  const R = readRuns([{ label: "fwd", dir: gt }]);
+  assert.equal(R.best("D1").proved, true);
+  assert.match(R.words("D1"), /^proved, 4 of 4 staked statements \(frozen stake D1_STAKE\.md at abcdef12, gates 2 of 2 green; fwd\)$/);
+  const v0 = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null });
+  assert.match(v0.all.find((t) => t.id === "D1").standing.words, /not started/);   // without runs: the plan row
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null, runs: R });
+  const d1 = v.all.find((t) => t.id === "D1");
+  assert.doesNotMatch(d1.standing.words, /not started|planned/);
+  assert.match(d1.standing.words, /^proved, 4 of 4/);
+  assert.deepEqual(v.startable.computed, ["D2"]);
+  const p = renderPath(v).join("\n");
+  assert.doesNotMatch(p, /D1 not started/);
+  assert.match(p, /STARTABLE NOW \(computed: not met and not run, requirements all met or run, or none\): D2/);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null, runs: R });
+  const g = renderGoals(G).join("\n");
+  assert.doesNotMatch(g, /D1 can start today/);
+  assert.match(g, /D2 can start today/);
+  assert.match(g, /RUN \(frozen stake run[^)]*\): D1 \(proved, 4 of 4/);
+  const M = buildMilestones({ G, v });
+  assert.deepEqual([M[0].run, M[0].startable, M[0].next], [["D1"], ["D2"], ["D2", "D3"]]);
+  assert.match(renderTaskRuns("D1", R).join("\n"), /D1 PROVED \(4 of 4 staked statements\), RUN \[fwd\]/);
+  // a rule answer naming NOT-DECIDED keeps it RUN, not PROVED, and says why
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8").replace("| MAIN | PROVED-AS-STATED (1 of 3)", "| MAIN | NOT-DECIDED (1 of 3)"));
+  const R2 = readRuns([{ label: "fwd", dir: gt }]);
+  assert.equal(R2.best("D1").proved, false);
+  assert.match(R2.words("D1"), /^run \(/);
+  assert.match(renderTaskRuns("D1", R2).join("\n"), /not PROVED by the rule: rule answers MAIN name/);
+  void runWords;
+});
+
+test("several trees: forward stores merge by record id (latest found, then the later store); Lean names resolve in the first tree holding them", () => {
+  const fa = path.join(root, "fwdA"), fb = path.join(root, "fwdB");
+  w(path.join(fa, "e1/records/r1.json"), JSON.stringify({ id: "r1", type: "statement", found: "2026-12-18", says: "old" }));
+  w(path.join(fa, "e2/records/r2.json"), JSON.stringify({ id: "r2", type: "statement", found: "2026-12-19", says: "only A" }));
+  w(path.join(fb, "e1/records/r1.json"), JSON.stringify({ id: "r1", type: "statement", found: "2026-12-19", says: "new" }));
+  w(path.join(fb, "e1/records/r3.json"), JSON.stringify({ id: "r3", type: "statement", found: "2026-12-19", says: "only B" }));
+  const F = loadForwards([fa, fb]);
+  assert.deepEqual(F.records.map((r) => `${r.id} ${r.says}`).sort(), ["r1 new", "r2 only A", "r3 only B"]);
+  assert.deepEqual(F.experiments, ["e1", "e2"]);
+  const la = path.join(root, "leanA"), lb = path.join(root, "leanB");
+  w(path.join(la, "lean/CIRISHolon/One.lean"), "theorem one_eq : 1 = 1 := rfl\n");
+  w(path.join(lb, "lean/CIRISHolon/Two.lean"), "theorem two_eq : 2 = 2 := rfl\n");
+  setLeanTrees(la, [lb]);
+  const lx = leanIndex2(la, {});
+  assert.ok([...lx.where.keys()].some((k) => /two_eq/.test(k)), "a theorem only the second tree holds resolves");
+  assert.ok([...lx.where.keys()].some((k) => /one_eq/.test(k)));
+  setLeanTrees(la, []);
+});
+
+test("brief: a run task that needed nothing first does not say it can start now", () => {
+  const L = renderBrief({ task: "D1", title: "First.", standing: "proved, 4 of 4 staked statements (frozen stake D1_STAKE.md at abcdef12, gates 2 of 2 green; fwd)", critical: true, layer: 1, target: "M1", standsOn: { direct: [], further: [] }, against: [], behind: [], dependents: [], drawnFrom: { lean: "x", plan: "y" }, legs: [], lessons: [], onRecord: [], request: [] }, {}).join("\n");
+  assert.doesNotMatch(L, /can start now/);
+});
+
+// ------------------------------------------------------------------ MET, JSON gate lines, the close-out
+import { metOf, renderMet, checkLean } from "./met.mjs";
+import { readCloseout, closeoutLine } from "./closeout.mjs";
+import { jsonGateRows } from "./runs.mjs";
+
+function metTree(dir, { sorry = false, ind = true } = {}) {
+  runTree(dir, { withInd: false });
+  const rf = path.join(dir, "conformance/u/D1_RESULTS.md");
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8") + (ind ? "\n## Finding after the independent read: none\n" : ""));
+  w(path.join(dir, "lean/CIRISHolon.lean"), "import CIRISHolon.Cell\n");
+  w(path.join(dir, "lean/CIRISHolon/Cell.lean"), `/-! a cell; the word sorry in a comment is not code -/\ntheorem cell_count : 2 = 2 := ${sorry ? "sorry" : "rfl"}\ntheorem other : 1 = 1 := rfl\n`);
+  w(path.join(dir, "GANTT.md"), ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Interacting | 2 | D1–D2 | [IV](papers/IV.md): derive. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|", "| D1 | — | Fix the cell, and its count, in Lean. |", "| D2 | D1 | Second. |", ""].join("\n"));
+  return dir;
+}
+const MET = { tasks: { D1: [
+  { clause: "Fix the cell", by: ["lean/CIRISHolon/Cell.lean#cell_count", "rule:MAIN", "gate:G1"] },
+  { clause: "and its count", by: ["lean/CIRISHolon/Cell.lean#other", "rule:DEPTH"] },
+  { clause: "in Lean", by: ["root:lean/CIRISHolon/Cell.lean"] },
+] } };
+
+test("MET: RUN, the independent read, and every clause of the plan row tied and checked by code; else the clause prints OWED in its words", () => {
+  const gt = metTree(path.join(root, "met1"));
+  const row = "Fix the cell, and its count, in Lean, and no more.";
+  const R = readRuns([{ label: "t", dir: gt }], { met: MET, rowOf: (id) => (id === "D1" ? row : null) });
+  assert.equal(R.isMet("D1"), true);
+  assert.match(R.words("D1"), /^met, run \(/);
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null, runs: R });
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null, runs: R });
+  const M = buildMilestones({ G, v });
+  assert.deepEqual([M[0].met, M[0].startable], [["D1"], ["D2"]]);
+  assert.match(renderTaskRuns("D1", R).join("\n"), /MET: 3 of 3 clauses of the plan row covered/);
+  // a tie that fails (sorry in the code), a clause not in the row, a rule with no answer: OWED, the task stays RUN
+  const bad = { tasks: { D1: [...MET.tasks.D1, { clause: "with every word", by: ["rule:MAIN"] }, { clause: "and no more", by: [] , note: "the stake gives none" }] } };
+  const R2 = readRuns([{ label: "t", dir: gt }], { met: bad, rowOf: () => row });
+  const x = R2.met("D1");
+  assert.equal(x.met, false);
+  assert.deepEqual(x.owed.map((c) => c.clause), ["with every word", "and no more"]);
+  const t = renderMet(x).join("\n");
+  assert.match(t, /OWED: "with every word" \(these words are not in the plan row\)/);
+  assert.match(t, /OWED: "and no more" \[the stake gives none\]/);
+  assert.match(R2.words("D1"), /MET not: 2 clauses owed, owed "with every word", "and no more"/);
+  const gs = metTree(path.join(root, "met2"), { sorry: true });
+  assert.equal(checkLean([{ label: "t", dir: gs }], "lean/CIRISHolon/Cell.lean", "cell_count").ok, false);
+  assert.equal(checkLean([{ label: "t", dir: gs }], "lean/CIRISHolon/Cell.lean", "other").ok, true);
+  assert.equal(readRuns([{ label: "t", dir: gs }], { met: MET, rowOf: () => row }).isMet("D1"), false);
+  // no independent read in the results: not met, and it says so
+  const gi = metTree(path.join(root, "met3"), { ind: false });
+  const xi = readRuns([{ label: "t", dir: gi }], { met: MET, rowOf: () => row }).met("D1");
+  assert.equal(xi.met, false);
+  assert.match(xi.why, /no independent read/);
+  void metOf;
+});
+
+test("gates: JSON gate lines in a log the results name follow the table, so a later run of a gate stands", () => {
+  assert.deepEqual(jsonGateRows('{"gate":"G-X","green":true}\n{"gate":"G-X","L":12}\nnot json\n{"gate":"G-Y","green":false,"note":"gates nothing"}\n').map((r) => [r.id, r.status, r.gating]), [["G-X", "green", true], ["G-Y", "not green", false]]);
+  const gt = runTree(path.join(root, "jsongates"), { secondGate: "no" });
+  w(path.join(gt, "conformance/u/d1_runs/logs/amend_gates.log"), '{"gate":"G1","green":true,"plant":{"convicted":true}}\n{"gate":"G-NEW","green":true}\n');
+  const rf = path.join(gt, "conformance/u/D1_RESULTS.md");
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8") + "\nAmendment gates: `amend_gates.log`.\n");
+  const [r] = runsInTree(gt, "x");
+  assert.deepEqual([r.gates.green, r.gates.gating, r.run], [3, 3, true]);
+  assert.match(r.gates.source, /JSON gate lines in 1 log it names \(amend_gates\.log\)/);
+});
+
+test("close-out: a milestone's replay printed from its folder; a CI log line says reproduced on Linux, else the page's own words", () => {
+  const t = path.join(root, "closeout");
+  w(path.join(t, "conformance/m1/M1_STANDING.md"), "# M1\n\nComputations: 42 manifest lines, 38 run twice, 2 modules. All 38 reruns equal their first pass.\n\n**III-rate NOT REPRODUCED on arm64 macOS** (1184 of 1296).\n");
+  const c = { milestone: "M1", dir: "conformance/m1", page: "M1_STANDING.md" };
+  assert.equal(closeoutLine(readCloseout([{ label: "main", dir: t }], c)), "close-out replay (conformance/m1/M1_STANDING.md, main; not a stake): 42 manifest lines, 38 rerun equal; III-rate not reproduced on arm64 macOS; no CI result recorded under conformance/m1/");
+  w(path.join(t, "conformance/m1/iii_rate/ci.log"), "modes passing 1296 of 1296\nIII-rate (default): REPRODUCED (byte-equal to the record)\n");
+  assert.match(closeoutLine(readCloseout([{ label: "main", dir: t }], c)), /38 rerun equal; III-rate \(default\) reproduced on Linux CI \(conformance\/m1\/iii_rate\/ci\.log\)$/);
+});
+
+// ------------------------------------------------------------------ the operative answer, a list of theorems, "qualifies" as a proposal
+import { operative } from "./runs.mjs";
+import { theoremOf as theoremOf2 } from "./graph.mjs";
+
+test("answers: a literal reading kept as history beside an amendment's answer is not the answer; the amendment is printed", () => {
+  const cell = "ALL-AS-STATED (1 of 3) under amendment 3 (literal reading: L2 NOT-DECIDED); the literal word of 4.1 gives the tuple (AS-STATED, NOT-DECIDED, AS-STATED x 11); the ruling is open";
+  const op = operative(cell);
+  assert.equal(op.amendment, 3);
+  assert.doesNotMatch(op.text, /NOT-DECIDED/);
+  assert.match(op.text, /ALL-AS-STATED \(1 of 3\) under amendment 3/);
+  assert.equal(operative("NOT-DECIDED (literal reading)").text, "NOT-DECIDED (literal reading)");   // no amendment: untouched
+  const rules = new Map([["LEAN", ["ALL-AS-STATED", "AS-STATED", "NOT-DECIDED"]]]);
+  const a = answersOf(`| rule | answer | expected |\n|---|---|---|\n| LEAN | ${cell} | ALL-AS-STATED |\n`, rules)[0];
+  assert.equal(a.answer, "ALL-AS-STATED, standing under amendment 3 (the literal reading kept as history)");
+});
+
+test("places: 'theorems X (line 190), Y' names X, never a theorem called 'theorems'", () => {
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/Cell.lean", at: "theorems card_cell_oneWord (line 190), table_fine (200)" }), "theorem:Cell.card_cell_oneWord");
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/Cell.lean", at: "section 5" }), null);
+});
+
+test("legs, a proposal: 'qualifies' from a proved or run result is support with scope only when asked; 'corrects' stays against", () => {
+  const D = { claim: { class: "derived", against: ["r.proof qualifies c", "r.note corrects c"] }, proof: { theorems: [{ theorem: "F.t", at: "F.lean:1", inputs: [] }], ruled: [] }, evidence: [], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } };
+  const before = weighLeg(D, {});
+  assert.equal(before.colour, "amber, against");
+  assert.deepEqual(before.qualifiesAgainst, ["r.proof qualifies c"]);
+  const after = weighLeg(D, { qualifiesSupport: true, isResult: (id) => id === "r.proof" });
+  assert.deepEqual(after.scoped, ["r.proof qualifies c"]);
+  assert.equal(after.colour, "amber, against");   // "corrects" still counts
+  const D2 = { ...D, claim: { ...D.claim, against: ["r.proof qualifies c"] } };
+  assert.equal(weighLeg(D2, { qualifiesSupport: true, isResult: () => true }).colour, "thick green");
+  assert.equal(weighLeg(D2, { qualifiesSupport: true, isResult: () => false }).colour, "amber, against");
+});
+
+// ------------------------------------------------------------------ the against rule applied; superseded drafts; a read recorded in an amendment
+import { supersession } from "./legs.mjs";
+
+test("legs: qualifies from a proof or run is support with scope; corrects counts against; a superseded draft's or a bare choice's link weighs nothing", () => {
+  const D = { claim: { class: "derived", against: ["r.proof qualifies c", "old.choice corrects c"] }, proof: { theorems: [{ theorem: "F.t", at: "F.lean:1", inputs: [] }], ruled: [] }, evidence: [], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } };
+  const w0 = weighLeg(D, { qualifiesSupport: true, isResult: (id) => id === "r.proof" });
+  assert.equal(w0.colour, "amber, against");                 // corrects still counts
+  const w1 = weighLeg(D, { qualifiesSupport: true, isResult: (id) => id === "r.proof", setAside: (id) => id === "old.choice" });
+  assert.equal(w1.colour, "thick green");
+  assert.deepEqual([w1.scoped, w1.setAside], [["r.proof qualifies c"], ["old.choice corrects c"]]);
+  assert.match(w1.why, /1 qualifies from a proved or run result: support with scope/);
+  // supersession: draft 1 not frozen, the frozen stake 2's head says it replaces draft 1 by name
+  const st = path.join(root, "supersede");
+  w(path.join(st, "c/X_STAKE.md"), "# X: draft 1\n\nDRAFT 1. Not frozen.\n");
+  w(path.join(st, "c/X_STAKE_2.md"), "# X: draft 2. FROZEN 2026-12-19\n\nNo one has reviewed it. It replaces draft 1 (`c/X_STAKE.md` at 658e11b1), which the readers refused.\n");
+  w(path.join(st, "c/Y_STAKE.md"), "# Y. Frozen 2026-12-02, before any run.\n");
+  w(path.join(st, "c/Z_STAKE.md"), "# Z\n\nWritten before any instrument. The keystone under `c/Y_STAKE.md`.\n");
+  const rec = (e, kind, stake) => ({ _experiment: e, kind, grounds: [{ role: "source", ref: { place: { path: stake } } }] });
+  const S = supersession([rec("e1", "choice", "c/X_STAKE.md"), rec("e1", "question", "c/X_STAKE.md"), rec("e2", "choice", "c/X_STAKE_2.md"), rec("e3", "choice", "c/Z_STAKE.md"), rec("e4", "choice", "c/Y_STAKE.md")], st);
+  assert.deepEqual([...S.supersededExp], ["e1"]);            // Z is named by no frozen stake as replaced
+});
+
+test("runs: an independent read recorded in an amendment beside the stake counts; one before any read does not", () => {
+  const gt = runTree(path.join(root, "amendread"));
+  w(path.join(gt, "conformance/u/D1_AMEND1.md"), "# D1, amendment 1: gate faults found by an independent reader, before any read\n");
+  assert.equal(runsInTree(gt, "x")[0].independent.length, 0);
+  w(path.join(gt, "conformance/u/D1_AMEND2.md"), "# D1, amendment 2: what the result holds (wording after an independent reading; no answer changed)\n");
+  const r = runsInTree(gt, "x")[0];
+  assert.equal(r.independent.length, 1);
+  assert.match(r.independent[0].heading, /^D1_AMEND2\.md:1: D1, amendment 2: what the result holds \(wording after an independent reading/);
+});
+
+// ------------------------------------------------------------------ evaluation rows keyed to their records; a link against its target only
+import { assignRows } from "./clusters.mjs";
+import { tiesOf as tiesOf2 } from "./legs.mjs";
+
+test("evaluation rows belong to the records they were written for, never to a bare line; a record added later gets none", () => {
+  const rows = [{ line: 56, claim: "Causal folding lets larger systems be checked against smaller ones.", class: "measured, tentative" }, { line: 412, claim: "The engine's antimatter frame equals the adjoint.", class: "measured" }, { line: 412, claim: "The two sectors are one walk with reads one frame apart.", class: "derived, checked" }];
+  const recs = [
+    { id: "s.l56.larger", says: "Causal folding lets larger systems be checked against smaller exact ones, reworded." },
+    { id: "s.l56.reader_new", says: "With the reader in the state the six contacts give 48." },
+    { id: "s.l412.adjoint", says: "The engine's antimatter frame equals the adjoint of its matter frame." },
+    { id: "s.l412.sectors", says: "The two sectors are one walk with reads one frame apart." },
+    { id: "s.l412.so10_new", says: "SO10Forced proves ten owed statements." },
+  ];
+  const M = assignRows(rows, recs, new Set(["s.l56.larger", "s.l412.adjoint", "s.l412.sectors"]));
+  assert.equal(M.get("s.l56.larger").class, "measured, tentative");
+  assert.equal(M.get("s.l412.adjoint").class, "measured");
+  assert.equal(M.get("s.l412.sectors").class, "derived, checked");
+  assert.equal(M.has("s.l56.reader_new"), false);
+  assert.equal(M.has("s.l412.so10_new"), false);
+});
+
+test("a corrects link counts against its target only, not against the record that corrects", () => {
+  const link = { id: "k", type: "link", relation: "corrects", from: { record: "new.claim" }, to: { record: "old.claim" } };
+  const byId = new Map([["new.claim", { id: "new.claim", grounds: [] }], ["old.claim", { id: "old.claim", grounds: [] }]]);
+  const C = { _c: { byId, linkBy: new Map([["new.claim", [link]], ["old.claim", [link]]]), cmpBy: new Map(), exactOf: new Map(), nearOf: new Map(), expOf: new Map() } };
+  const t = (claim) => tiesOf2({ claim, tasks: [], C, m: { _g: { rec: byId } }, tree: root, cfg: {}, help: null, reties: null }).against;
+  assert.deepEqual(t("old.claim"), ["new.claim corrects old.claim"]);
+  assert.deepEqual(t("new.claim"), []);
+});
+
+test("places: 'file header' or 'file' names no theorem", () => {
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/A5OmittedBound.lean", at: "file header" }), null);
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/SO10Forced.lean", at: "file, SO10-FORCED-1's owed statements" }), null);
+});
+
+test("legs: a debt is a record whose id slug carries owed, with no proof or run of its own: red; a result naming a debt is not", () => {
+  const D = (id, says, label = null, own = false) => ({ claim: { id, says, label, class: "", against: [], strength: "open", ownProofOrRun: own }, proof: { theorems: [], ruled: [] }, evidence: [{ record: "paid.thm", experiment: "e1" }], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } });
+  const l88 = weighLeg(D("steelman.l88.rca_takes_owed_hypotheses", "The relational chain takes the return algebra and the effective cone, both owed (F10c, B14, B16), as hypotheses."));
+  assert.equal(l88.colour, "red"); assert.match(l88.why, /a debt: its id rca_takes_owed_hypotheses names it owed/);
+  assert.equal(weighLeg(D("steelman.l836.turning_contact_owed", "Owed is the contact that turns the walk.")).colour, "red");
+  assert.notEqual(weighLeg(D("steelman.l387.five_bit_code_credit", "The walk builds on that code, a convergent finding credited to them.", "prior art")).colour, "red");
+  assert.notEqual(weighLeg(D("steelman.l739.stop_mixing", "The stop mixing follows from a ruling.")).colour, "red");
+  const l64 = weighLeg(D("steelman.l64.m1_audited_replayed", "M1 is audited and replayed; owed for M1 are Lean statements for six rows."));
+  assert.notEqual(l64.colour, "red");
+  assert.match(l64.why, /owed, as its sentence says \(scope\): "owed for M1 are Lean statements for six rows"/);
+  assert.notEqual(weighLeg(D("steelman.lx.y_owed", "Owed.", null, true)).colour, "red");
+});

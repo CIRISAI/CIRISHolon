@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l381.colour_six_of_96",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "says": "The three colour bits are the node's corner bits: of 96 ways to assign colour and beat, only the six colour relabellings give the walk's measured read-moment charges.",
+ "about": {
+  "what": "model",
+  "name": "assignments of colour and beat bits against the charge formula 6b + 2|n| - 6"
+ },
+ "when": "Carries: Charge formula Q = b + |n|/3 - 1 with |n| = pis at the node (assumed transfer from read moment to corner bits); the identification colour = corner bits is theory. Theorem excludes only complements and flips. The steelman's wording is stronger than the evidence: Derived GIVEN a charge formula written on corner bits; the measurement behind it is by read moment on another instrument. 'Colour bits are corner bits' is an identification (theory), and 'the walk's measured charges' attributes to nodes what was read at read moments.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 381"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "colour_bits_six_of_96"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.sixteen_forced1.s1_2"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.frame_sixteen1.s1"
+   }
+  }
+ ],
+ "field": "nature",
+ "native": {
+  "id": "STEELMAN.md:381",
+  "label": "derived, checked"
+ }
+}

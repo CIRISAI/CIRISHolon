@@ -1,0 +1,5 @@
+# 2026-12-19 04:17:48 -0600 g2.sh plant; check file sha256 a345cd2b0ea97583db7140adb92fc8e201f8af65c0059bf8f3806103bb33affc; AxiomAudit.lean lines 1-111 copied
+'CIRISHolon.SO10ForcedOwed.prefix_independent' depends on axioms: [propext, sorryAx]
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/G2Plant.lean:113:0: error: AUDIT FAILURE: CIRISHolon.SO10ForcedOwed.prefix_independent transitively depends on sorryAx
+# exit 1, errors 1, AUDIT FAILURE lines 1, lines naming sorryAx 2
+P-G2: CONVICTED (sorryAx shown)

@@ -1,0 +1,80 @@
+G5 SECOND INSTRUMENT, run 2: A9a LOCAL-STATE-2 (stake frozen 2082dcf2; amendment 1 at 18811d81; amendment 2 at e2868459)
+Instrument: enumerate2.mjs (blind; brief second/BRIEF2.md), copied unchanged (sha256 51bbeac7...3c4d).
+Comparator: g5_compare2.mjs (it has seen the Lean; no Lean build; values read as text from LocalState.lean at HEAD b1dad6d1,
+the stake and amendments 1 and 2). Full line-by-line output: logs/g5_compare_run2.log. Run hashes: logs/g5_run2_sha256.log.
+No rule is read here.
+
+VERDICT: RED. Not a gap in the brief, not a disagreement with Lean or the stake: a gap in the instrument.
+Every comparison with Lean and the stake holds (659 HOLD, 0 DIFF, 0 MISSING), and every plant owed to G5 is convicted
+(23 of 23 numeric, and P-M). The gate is red on 8 places where the instrument reports a box quantity of C8 that its own
+exact outputs contradict. Amendment 2's section 5, item 1, asks that every item be computed and reported. A verdict or an
+HS^2 that contradicts the instrument's own exact entries is read here as not computed. That reading is the comparator's. It
+is stated so that the person who rules can reverse it. Under the other reading (only items 2 to 6 count) the gate is green.
+
+1. Presence (item 1): C1..C15 and D1..D12, every sub-item the brief names, are present, including D at T2 and TX under
+   extras: 0 missing. Every brief point that asked for more than one reading is held: the three witness families E (on
+   spin, walkAll, siteDegenerate, as the brief says), Z and N (on all four reads), each sector, each placement, T1, T2 and T0.
+   Family E patterns with trace 0 are left out and flagged, as the brief says. The pattern is siteDegenerate minus "+++".
+   E is no plant's witness, and its siteDegenerate-minus pair marginals are unequal (INFO).
+2. Exact values (item 2), all hold:
+   - section 5: all 7 rows x 3 columns, labelled / plus rank / minus rank; walker (b) column (C2) at its 4 staked cells;
+   - sector_rank_plus, sector_rank_minus, card_labelled on the 6 one-word rows, columns none and walker; sectorProj_ne_one;
+   - C3: Q Q = |G| Q exact, trace Q/|G|, GF(2^31 - 1), GF(10^9 + 7), agreeing with C1 on all 54 ranks;
+   - c1 (C4, 8 cases); c2 and the encounters (C5: frameRead_relabel, relabelS_siteFrameRead, pairEnc_relabel,
+     pairEncW_relabel, every permutation); c3 (C7, beat_sector_closed, siteBeat_sector_closed, 48 cases. The instrument
+     computes T(P - P^2) after it verifies the beat commutes with every relabelling. Commutation was verified true in
+     all 48);
+   - c4 (C8, C9, C10 at T0); c5 (C12 (d) at T0, every family, sector, read, placement); c6 (C10 (ii), C15);
+     c7 (C9 at N = 1 on all 36 units, C10 (iii), C13 (i), C12 (d) and C13 (ii) records equal);
+   - expected nonzero: C6 (label read at T1, T2; label charge; label pair); kept against fresh in the still regime at T1
+     and T2, at every instance of walker_kept_not_divisible / site_kept_not_divisible (plus N = 1, 2, 3; minus N = 1;
+     sigma_z and sigma_x); per walker at spin in the walk regime (C9, C10); per site at siteDegenerate (C9, C10);
+   - proved for every theta, at T1, T2, T0: walker_coherence_still (cos(6 theta)^N, cos(2 theta)^(3N)), site_sector_record
+     (cos(3 theta d)), site_fresh_record (cos(theta d)^3), on every matrix unit of C8 at N = 1, 2, 3, both sectors;
+   - D1, D2, D3 at T1 equal the stake's values. At T2 they also equal the stake's closed forms (INFO).
+   Not compared, reported only: walk N = 1, 2 site column and walker (b) (not section 5 rows); everything the stake leaves
+   "Not forecast"; the rational-turn instances of statements staked at pi/12 only.
+3. Runs (item 3): the author's forward, ORDER=reversed and repeat, and this pass's forward and ORDER=reversed runs are
+   byte-equal, sha256 ba5053be...3582. No second Node major is installed (only 26.3.0).
+4. Time (item 4): 66.3 s here under nice -n 19.
+5. Plants (item 5): 23 of 23 numeric plants are CONVICTED at T1, at amendment 2's D-key and family. The instrument's value
+   differs from the false value and equals the true value. The other side (fresh, lone, odd record) equals its stated
+   value in all 23. For the JOINT plants' Z and N witnesses, both sectors: trace 1, P rho P = rho, and pairMargR equal for
+   k = 0, 1, 2, both as the instrument's flag and as its own lists compared here. P-SWL's rho_2 is in its sector.
+   P-HW, P-HSW, P-HW-ON, P-HW-ALL, P-HSW-SPIN, -ON, -ALL, P-SWL-{SPIN,ON,ALL}-{P,M}, P-JTS-{SPIN,ON,ALL}-{P,M},
+   P-JTW-{ON,ALL}-{P,M}: each CONVICTED (values in g5_compare_run2.log, section 4).
+6. P-M (item 6): CONVICTED. The copy plants_g5/enumerate2_PM.mjs changes one line: permSign returns +1. At the fine cell,
+   N = 2, one word, reader none, it reports minus rank 3 against Lean's 1, and it fails 12 section-5 cells. The honest
+   program reports 1.
+
+THE RED: 8 INCONSISTENT lines, all C8 per walker (still regime, fine cell). Each is a quantity the brief asks for, with
+values from the instrument's own output, in g5_compare_run2.log:
+   - C8 sigma_z, per walker, N = 2, minus, at T1 and at T2. The instrument reports "kept equals fresh on every sector
+     operator" (certificate: "every input P|f><g|P checked exactly"). Its own C8 outputs on every matrix unit, applied
+     to P|0,1><0,1|P, differ. At T1 the HS^2 is 95241197979648/2384185791015625. The kept map sends |01><10| to
+     cos(6 theta)^2 |01><10| and the fresh map sends it to cos(2 theta)^6 |01><10| (the instrument's own entries,
+     138133009/244140625 against 117649/244140625 at T1).
+     This instance is outside walker_kept_not_divisible's hypothesis hcard (the minus sector needs N + 1 <= card M = 2),
+     so Lean has no value there and it is not compared with Lean. It is a wrong report of a box item.
+   - C8 sigma_x, per walker, at T1 and T2: N = 2 plus, N = 2 minus, N = 3 plus. The verdict "differs" is right. The HS^2
+     reported at the first input does not equal the HS^2 that the instrument's own maps give there. Example, N = 2 minus
+     at T1: reported 5841855515649024/59604644775390625, own maps 95241197979648/2384185791015625. The own-map value
+     equals the sigma_z value, as it must: the singlet is invariant under H (x) H.
+   The cause (the author's RETURN2, "Outputs are read at the representative positions, which determine them because
+   every map commutes with relabelling"): per walker, the kept and fresh maps commute with relabelling, but their outputs
+   on a sector operator leave the sector, because the walker bits move with the labels and are traced. So reading the
+   output only at sorted-mode positions misses entries such as (01, 10). Per site the outputs stay in the sector
+   (the site bits do not move). Every per-site check of this kind agrees with the instrument's own maps.
+   CAVEAT, not counted: 20 per-walker verdicts in C10 (siteDegenerate, kept leaves rho unchanged; N = 2, 3) and C13 (i)
+   rest on the same certificate. Their values agree with the control they serve (c7). The certificate cannot see a
+   difference off the sorted positions. At N = 1 (C9, full maps) c7 holds on all 36 units. At N = 2, 3 no full map is
+   reported, so these cannot be checked from the output.
+
+What a corrected instrument must report (quantities only, no values). The brief needs no change; it already asks for
+these:
+   - C8, C10, C13 (i), C15: each verdict "equal on every operator P rho P" decided on every entry of the output
+     operator, not on the sorted-mode positions;
+   - C8, C10: the HS^2 at the first failing input computed on every entry of the difference;
+   - C10, C13 (i) at N = 2, 3: either the full output operators at the first failing input, or the per-walker maps as
+     matrix units on a sector basis, so that the comparator can check each verdict against the instrument's own
+     entries, as C8 allows at the fine cell.

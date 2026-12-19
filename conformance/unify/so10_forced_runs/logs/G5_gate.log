@@ -1,0 +1,79 @@
+G5 SECOND INSTRUMENT, SO10-FORCED-1 (stake conformance/unify/SO10_FORCED_STAKE.md, frozen at 7c4b7330d43687e7a51b32f2f1f8db4d73230e8e,
+unchanged since: git diff 7c4b7330 HEAD on the stake is empty and no commit after 7c4b7330 touches it). Run 3 of the stake's block.
+Read by the forward study of A12 (the gate runner), 2026-12-19 (shell clock 05:38 to 05:42 -0600). No rule is read here.
+
+VERDICT: G5 RED. P-G5 NOT CONVICTED. The plant fails by the stake's letter ("The plant fails if G5 passes with it"), and
+opened.log holds a path the sheet lists as forbidden ("a forbidden path in it is a red G5"). Every staked integer agrees
+and forward equals reversed. Fixed only by an amendment committed alone (SO10_FORCED_AMEND2.md); nothing is rerun before it,
+and the blind author is re-briefed under it. Every rule stays NOT-READ (section 7: "A red gate means no rule is read").
+
+WHAT HAPPENED (the record of how the instrument was made)
+- The brief was written by the forward study inside its own scratch folder (study-fwd/words.so10.forced/second/BRIEF.md). The
+  sheet forbids "any scratch folder of the forward study", so the session lead moved a copy to
+  scratchpad/so10-second/BRIEF.md, outside the forward study's scratch folders, and the author worked from that copy. The two
+  copies differ in one line only, the RETURN.md path (diff in this pass). Copy committed: logs/G5_second_author_BRIEF.md.
+  The brief holds no integer from the stake.
+- The author's RETURN.md (copy: logs/G5_second_author_RETURN.md) reports: second.mjs sha256 674bd230...; SECOND_SPEC.md as read
+  b917ef27c5e565adbc26330ae16d656c011070fe7ed449235c32bd4347cc4fd9 (equal to the stake's pin b917ef27...c4fd9, and to the file
+  now); node v26.3.0; three runs of 10-11 s; forward and reversed byte-identical; WIDE (W1, W2) not computed (optional).
+- Author's process notes, in its words: "I ran `ls` in so10_forced_runs, which showed its file names; I opened none of them.
+  The harness auto-loaded CLAUDE.md (named in the sheet's no-read list) into my context at start; I did not open it myself and
+  used nothing from it." CLAUDE.md is on the sheet's list; it holds, in step 6, "Of 65,536 ways to set that bit, the walk's is
+  the only one that gives a generation, and the walk's charges pick the colour bits, 6 of 96": two integers this stake stakes
+  (count_gen 1; MAP C96 6). opened.log does not show it (it lists files opened, not files a harness loads).
+- Five readings of ambiguous definitions, from RETURN.md: (1) H_k sign: the literal check with qubit |0> as true prints false,
+  |1> adopted as true; (2) subspace dimension over the real span; (3) reading bit order; (4) what drop-parity covers: "ALLOWED
+  is true for all 32 words in F (picks fifth bit 0 for every state), the all/none test, and the group part (basis = all 32
+  words, so c2 is trivial). Gamma checks still use the true parity."; (5) roots as 40 signed vectors; plus seed 20261219
+  (mulberry32) and the affine A printing order. Readings 1, 2 and 5 touch only the group part, which gates nothing.
+
+THE RUNS (logs/G5_run3.log)
+- The gate runner reran the delivered second.mjs (sha256 674bd230...) three times under nice -n 19: --order forward, --order
+  reversed, --order forward --plant drop-parity. Outputs logs/G5_run3_forward.tsv, _reversed.tsv, _forward_plant.tsv, each
+  byte-identical to the author's second_forward.tsv, second_reversed.tsv, second_plant.tsv (sha256 fa2fa8bf...b677 twice,
+  5fd4231c...f8d4). A first attempt passed the arguments as one word (the runner's quoting error); second.mjs refused at its
+  argument check, wrote nothing and appended nothing; rerun at once.
+- opened.log after the gate's runs: logs/G5_opened_at_gate.log (8 lines: the brief, SECOND_SPEC.md, and six self-reads of
+  second.mjs, three the author's runs, three the gate's).
+
+CHECK 1, opened.log against the sheet's list (g5check.mjs, literal; logs/G5_gate_compare.log)
+- 6 of 8 lines FORBIDDEN: each is conformance/unify/so10_forced_runs/second.mjs, read by itself at run. The sheet forbids
+  "conformance/unify/SO10_FORCED_STAKE.md and every other file in conformance/unify/ except this one"; the stake places the
+  instrument at so10_forced_runs/second.mjs and the brief tells the author it "should read none but itself". A gap in the
+  sheet: the list does not exempt the instrument's own file. By the letter, red.
+- The brief line (scratchpad/so10-second/BRIEF.md) is outside the forward study's scratch folders: allowed.
+- Not checkable from opened.log: CLAUDE.md in the author's context (above). The stake's G5 also says the instrument is
+  "Written by an agent that gets only SECOND_SPEC.md ... and none of the paths it lists as forbidden"; the author got CLAUDE.md.
+
+CHECK 2, forward against reversed: HOLDS (byte-identical, gate's runs and author's runs).
+
+CHECK 3, each output against Lean's or the stake's exact value (g5check.mjs; logs/G5_gate_compare.log)
+- 41 checks, 41 HOLD, 0 DIFFER. Gating ones (rules AFC, PREFIX on the 96 and the 1,000 sampled maps, MAP C96 and CAFF, SUMS,
+  PLANTS, CLASS, and TARGET's integers): afc_count 2 and afc_readings {fA, cA} (count_af_chiral, af_chiral_iff);
+  compare_generation_count 1 (count_gen); chiral_zero_subset[y1+y3] 2 (af_two_sums); plant_afc 12 and 0 (code_plant_generic,
+  code_plant_weak); reachable_F1 3 readings, 0 AFC (plant2_count, plant2_no_afc); BE 1, 6, 2 and BN 1, 18, 2 (be_counts,
+  bn_counts); every one of 96 + 1,000 prefix maps with 1 generation reading and 2 AFC readings, both parity completions
+  (prefix_generation_one, prefix_independent); charge96 6 per state and 6 per orbit (map96_per_state_axis_orders,
+  orbit_six_of_96); affine 322,560 maps, 6 per state and 6 per orbit, all in the parity class, the six being the axis orders
+  (A a permutation of the corner bits with the beat fixed, c = 0) (stake rule.MAP). Reported, gating nothing, all HOLD: af_count
+  1,602 (count_af), compare_negation = cA, hyper12 = weight (2,2,2,3,3), whole-sum 96 (whole_sum_96), affine parity class 21,504
+  (stake section 10). No output differs, so no definition is read differently by the two instruments on a staked value.
+- Outputs the stake does not stake (group part, censuses, other sum subsets): reported in the tsv, gate nothing.
+
+CHECK 4, plant P-G5 (--plant drop-parity; logs/PG5_plant_compare.log)
+- The stake: "Plant P-G5: the instrument with the parity rule dropped (all 32 words), nonzero in the AFC count. The plant fails
+  if G5 passes with it."
+- The plant's output differs from the forward output in 2 lines only: the echo "plant drop-parity" and group_basis_size 16 -> 32
+  (group part, gates nothing). afc_count is 2, as unplanted. The comparator PASSES on the plant output (41 of 41 HOLD). So G5
+  passes with the plant: P-G5 NOT CONVICTED.
+- Which definitions are read differently, quoted: the stake reads the parity rule as entering the AFC count ("nonzero in the
+  AFC count"). The sheet defines the AFC count without it: "Readings. A reading gives each of the 16 states (in order) a fifth
+  bit. There are `2^16` readings. A reading's sixteen words are the base words with those fifth bits." and "Outputs, over the
+  `2^16` readings of the base words: 1. the number of AFC readings"; ALLOWED enters only F (the reachable plant), the
+  all-or-none test of the prefix maps, and the group part. The author read the plant as "every one of the 32 words counts as
+  allowed wherever 'allowed' enters" (the brief's words), which leaves every staked integer unchanged. Lean's count_af_chiral
+  (cnt isAFC sts Acc.zero, SO10Forced.lean:220) likewise does not read Allowed. A gap in the stake's plant (a gate fault), not
+  a disagreement about a staked value.
+
+DECISION by the stake's letter: G5 RED; P-G5 NOT CONVICTED. Amendment 2 (committed alone, audited) fixes the plant, the
+self-read gap and the author's context, and the blind author is re-briefed under it before anything is rerun. No rule read.

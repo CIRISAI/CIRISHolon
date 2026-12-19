@@ -1,0 +1,53 @@
+# 2026-12-19 03:49:59 -0600 G1-local: lake env lean -o <scratch>/CIRISHolon/SO10Forced.olean CIRISHolon/SO10Forced.lean (LEAN_PATH prefix: none)
+# sha256 c802578a3910968a252446c2844bbb423b9cfb744d914768f7b6088aae4c1627  CIRISHolon/SO10Forced.lean
+# lean Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+'CIRISHolon.SO10ForcedDraft.count_af_chiral' depends on axioms: [propext]
+'CIRISHolon.SO10ForcedDraft.af_chiral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.compare_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.plant_no_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.plant_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.bn_counts' depends on axioms: [propext]
+'CIRISHolon.SO10ForcedDraft.tables_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.walk_compatible_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.weyl_count_and_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.lone_word_hypercharge' depends on axioms: [propext, Quot.sound]
+CIRISHolon/SO10Forced.lean:1013:4: error: (kernel) deterministic timeout
+CIRISHolon/SO10Forced.lean:1030:55: error: expected type must not contain free or meta variables
+  ↑(qnList fA) ≠ plant2
+CIRISHolon/SO10Forced.lean:1030:55: error: expected type must not contain free or meta variables
+  ↑(qnList cA) ≠ plant2
+CIRISHolon/SO10Forced.lean:1029:47: error: unsolved goals
+case inl
+plant2 : Multiset (ℤ × ℤ)
+hl : fA.length = 16
+h : isAFC (accOf sts fA) = true
+⊢ ↑(qnList fA) ≠ plant2
+
+case inr
+plant2 : Multiset (ℤ × ℤ)
+hl : cA.length = 16
+h : isAFC (accOf sts cA) = true
+⊢ ↑(qnList cA) ≠ plant2
+CIRISHolon/SO10Forced.lean:1028:8: error: (kernel) deterministic timeout
+CIRISHolon/SO10Forced.lean:1035:8: error: (kernel) deterministic timeout
+CIRISHolon/SO10Forced.lean:1038:8: error: (kernel) deterministic timeout
+      302.60 real       225.59 user        62.87 sys
+          6251266048  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            20151640  page reclaims
+                 205  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               23740  voluntary context switches
+              831508  involuntary context switches
+       2807911366541  instructions retired
+       1133981457510  cycles elapsed
+          7919355264  peak memory footprint
+# exit 1
+# end 2026-12-19 03:55:02 -0600

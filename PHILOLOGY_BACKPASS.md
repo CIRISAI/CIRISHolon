@@ -101,6 +101,19 @@ proves twenty-two theorems for every read at once (`lean/CIRISHolon/Read.lean`).
 of the read, and nothing else, that leaves matter. **GLOSS:** "things read each other"; "the
 reader" is "the read".
 
+**READER.** Old English *rǣdere*, one who reads or counsels, from *rǣdan* above. The reader is the
+one that reads and also the one being read: a read is a meeting, and each party to it is turned by
+it. In the walk the reader is a two-state bit that starts in `|0>`; a read about the axis with
+eigenvalue `a` leaves it at `record theta a = (cos theta, -i a sin theta)`, and a further read turns
+it further (`ReadStack.turn_step`). The same read turns the thing read: the read is
+`exp(-i theta A (x) sigma_x)`, one operator on both, and neither leaves it as it came. One reader
+kept across the beat takes three turns of `pi/12` to one whole bit; a fresh reader each frame leaves
+`8/27` unwritten (`ReadStack.kept_three_thirds`, `fresh_three_thirds`). So the reader is an object
+of its own, kept or renewed, and the chain counts it: one reader kept across the beat and turned at
+every hop (`STEELMAN.md`, "The read's reader is forced"; `conformance/unify/HAND9_STAKE.md`, section
+2). **KEEP**, with **READ**'s gloss "things read each other": the reader reads and is read in the
+same act. Say "the reader" for the kept bit, "the read" for the meeting.
+
 **THE KEEP.** Late Old English *cēpan*: to seize, to hold, to watch over. A *keep* is also the
 innermost tower of a castle, the part that holds when the rest falls (English from the 1580s). A
 read keeps what lies along its axis whole and keeps the share `e` of what lies across. **AMEND:**
@@ -509,9 +522,72 @@ another, and it has two senses and no third. Matter is one; antimatter the other
 "the same three frames, read in the other order". **AMEND:** "two frames" or "two sectors",
 where it can be heard as two more frames, becomes "the two orders of reading".
 
+**ANTIMATTER.** Greek *anti*, against, and *matter* above. Schuster used the word in 1898 for a
+guess at matter of opposite kind; Dirac's equation (1928) made the opposite real, and the positron
+was found in 1932. In the record antimatter is the same frame read in the other order: a read
+before its travel, where matter is a travel and then a read. The step order of the adjoint is the
+reverse, `(R T)' = T' R` for every travel (`Read.read_order_adj`), and the walk's CPT map takes the
+frame to it (`WalkCPT.antiparticle_frame_walk`, `Locks.antiparticle_frame`). That the reversed
+order is what nature calls antimatter is the reading `readFirstIsAntimatter`
+(`ShortChain2.Identifications`); the Lean statement is the order. **GLOSS:** "the same three
+frames, read in the other order", with **SEQUENCE**. Never "negative matter" and never "the mirror
+image": antimatter reverses the order of the steps, and the mirror reverses their left and right.
+**KEEP**, with that sentence.
+
 **WORD.** A word is five bits: three say which phases come before the read, two say which beat.
 The five-bit code of one generation is Baez and Huerta's and Wilczek and Zee's; the frame's part is
 reading the bits as timing. **KEEP**, with the credit.
+
+**PARITY.** Latin *paritas*, equality, from *par*, equal. In arithmetic the parity of a whole
+number is whether it is even or odd; in physics, since Wigner (1927), parity is the exchange of
+left and right. The record uses the first sense and not the second. One parity allows a word when
+its five bits, read as signs, have an even number of minus signs (`StraightLine.Allowed`): sixteen
+of the 32 words, `1, 3, 3, 1` by step count on each beat (`StraightLine.step6_sixteen`). On the
+record's labelling the parity is the frame's cosine sign, an identity from the definitions of
+`corner` and `frameCos` (`Forced.forced_iff_phase`, `Forced.odd_iff_phase`). **GLOSS:** "the even
+number of minus signs", and never the left and right exchange, for which the word is **MIRROR**.
+The ban on "parity" on plain pages stands for the mirror; this entry fixes the sense the papers
+keep it for.
+
+**GENERATION.** Latin *generatio*, a begetting, from *generare*, from *genus*, kind. A generation
+was first the act of begetting, then one step of descent in a line, a span of about thirty years.
+Physics took it for each repeat of the same set of fermions. In the record one generation is the
+sixteen allowed words: read as the forced reading, they give exactly the five fields `Q, u^c, d^c,
+L, e^c` with their weak isospins and hypercharges, with multiplicity (`Forced.forced_is_generation`,
+`Forced.reading_forced_sm`; the same test in `GaugeGroup`: the five fields, or the conjugate five).
+The count of such sets is another word, **FAMILY**. **GLOSS:** "one set of sixteen"; never a step of
+descent in time, and never the three copies, which are the families. The identification is
+`sixteenIsGeneration`. **KEEP**, with the gloss.
+
+**COPY.** Latin *copia*, plenty, abundance; medieval *copiare*, to transcribe at length; a copy was
+first plenty and then the text made from another. The record's copy is the second sense, exact: on
+the walk whose hop is three cells, each of the three classes of sites carries the walk itself
+(`ForcedThree.step_three_is_the_walk_on_a_class`), the placings are one to one and cover every site
+once (`ForcedThree.classPlace_injective`, `every_site_in_a_class`), and a mode moved a third of the
+way round the fine grid carries the same frame, three copies of every word along colour's axis
+(`ForcedThree.three_copies`). **KEEP:** a copy is the whole walk placed again, and the three are
+told apart only by where they sit.
+
+**FAMILY.** Latin *familia*, the household, from *famulus*, servant: first the people of one house,
+then the line of descent, then any set of like kinds. Physics calls each repeat of a generation a
+family. The record's three families are the three copies, read as the three families of nature
+(`copiesAreFamilies`, `ShortChain2.Identifications`). The Lean statement is `three_copies`; the
+reading is not proved, and it is staked on the C lane (TURN-ONE-2, frozen, not read). Nothing in
+the walk breaks rank one, so two of the three stay massless there. **GLOSS:** "the three copies",
+until the identification is read; "family" for the three, "generation" for the one set of sixteen.
+
+**GAUGE.** Old North French *gauge*, a standard measure, a measuring rod; the gauge of a railway is
+the width between its rails. Weyl (1918) used it for a freedom to rescale lengths from place to
+place, and the physics word *gauge* keeps the sense of a freedom of the measure. The record's
+*gauge group* is the group of that freedom for a set of fields: of 132 candidate groups (every
+irreducible representation of dimension 2 to 32 of the thirty compact simple Lie algebras of rank
+at most 8), 4 are complex, anomaly-free and hold one generation: SO(10) on the 16 and its
+conjugate, E6 on the 27 and its conjugate (`GaugeGroup.candidates_count`,
+`EndToEndGroup.link_gauge_group`). The lattice's "gauge action" and "gauge measurement" are the
+same word for the action and the measurement of that group's field on the grid. The word is
+already in the record in the *timing strain gauge* of the chip, in its measuring-rod sense, and
+this is another sense. **GLOSS:** "the group of the rules" on plain pages, once, then "the group";
+say which sense the line is in, the measuring rod's or Weyl's.
 
 ## The standing words
 
@@ -528,6 +604,14 @@ and is read; light is what goes on unread. **KEEP.**
 **NODE.** Latin *nodus*, a knot. A momentum where the walk's gap closes. The single frame has
 eight and the beat thirty-six; the word names the grid's unwanted copies and carries no other
 meaning. **KEEP**, off the plain pages.
+
+**WELL.** Old English *wella*, *wylle*, a spring, from *weallan*, to boil up; a shaft sunk to
+reach water; hence a hollow a thing falls into, as in a potential well. (The adverb *well*, in
+**SPEED** above, is another word.) The record's well is the node: a momentum where the walk's gap
+closes and a pattern settles. A frame has eight wells, the corners of its zone, and the beat has
+36, light's and 35 slower ones (`Forced.corner`, `ConeCount.count_36`; the identification is
+`orbitsAreNodes`). **GLOSS:** "a well is a node": the plain-page word for the same thing, "a low
+place a pattern settles in", with the number each time. **KEEP** both words, *node* in the papers.
 
 **BIT.** A piece bitten off, before it was Tukey's *binary digit* (1947) and Shannon's unit
 (1948). A bit is one difference. **GLOSS:** "a bit is a difference, not a thing stored".
@@ -570,6 +654,9 @@ In this pass:
 - *Faster* carries its second term and its place everywhere. `CLAUDE.md` step 10 keeps its
   sentence and gains the drive as the hand that picks the frames, with the chip's numbers; its
   rules name the three places an experiment is made.
+- *Reader* is the one that reads and the one being read: the kept bit, turned by the same read
+  that turns the thing it reads. Eight words gain headwords: reader, antimatter, parity,
+  generation, copy, family, gauge, well.
 - "No reread" (`ONE_READ1_RULING_ORDER.md`) is replaced by the reread and its comparison
   (`one_read1/TS_REREAD.md`).
 - "The chip reads the walk" was struck in review before any run; the chip's waits choose

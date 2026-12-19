@@ -1,0 +1,869 @@
+input run_here.json
+input sha256 ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)
+== 1. presence (amendment 2, section 5, item 1)
+presence: 0 missing
+== 2. section 5 (every row, every column, both Q1 columns), sector_rank_plus / sector_rank_minus, C3
+HOLD section 5, fine_oneWord_N1, none: labelled / plus rank / minus rank :: instrument 2 / 2 / 2; stake 2 / 2 / 2
+HOLD section 5, fine_oneWord_N1, site: labelled / plus rank / minus rank :: instrument 4 / 4 / 4; stake 4 / 4 / 4
+HOLD section 5, fine_oneWord_N1, walker: labelled / plus rank / minus rank :: instrument 4 / 4 / 4; stake 4 / 4 / 4
+HOLD section 5, fine_oneWord_N1, walker (b) exclusion (C2) :: instrument 4; stake 4
+HOLD section 5, fine_oneWord_N2, none: labelled / plus rank / minus rank :: instrument 4 / 3 / 1; stake 4 / 3 / 1
+HOLD section 5, fine_oneWord_N2, site: labelled / plus rank / minus rank :: instrument 8 / 6 / 2; stake 8 / 6 / 2
+HOLD section 5, fine_oneWord_N2, walker: labelled / plus rank / minus rank :: instrument 16 / 10 / 6; stake 16 / 10 / 6
+HOLD section 5, fine_oneWord_N2, walker (b) exclusion (C2) :: instrument 4; stake 4
+HOLD section 5, fine_twoWords_N2, none: labelled / plus rank / minus rank :: instrument 4 / 4 / 4; stake 4 / 4 / 4
+HOLD section 5, fine_twoWords_N2, site: labelled / plus rank / minus rank :: instrument 8 / 8 / 8; stake 8 / 8 / 8
+HOLD section 5, fine_twoWords_N2, walker: labelled / plus rank / minus rank :: instrument 16 / 16 / 16; stake 16 / 16 / 16
+HOLD section 5, fine_oneWord_N3, none: labelled / plus rank / minus rank :: instrument 8 / 4 / 0; stake 8 / 4 / 0
+HOLD section 5, fine_oneWord_N3, site: labelled / plus rank / minus rank :: instrument 16 / 8 / 0; stake 16 / 8 / 0
+HOLD section 5, fine_oneWord_N3, walker: labelled / plus rank / minus rank :: instrument 64 / 20 / 4; stake 64 / 20 / 4
+HOLD section 5, fine_oneWord_N3, walker (b) exclusion (C2) :: instrument 0; stake 0
+HOLD section 5, fine_words2+1_N3, none: labelled / plus rank / minus rank :: instrument 8 / 6 / 2; stake 8 / 6 / 2
+HOLD section 5, fine_words2+1_N3, site: labelled / plus rank / minus rank :: instrument 16 / 12 / 4; stake 16 / 12 / 4
+HOLD section 5, fine_words2+1_N3, walker: labelled / plus rank / minus rank :: instrument 64 / 40 / 24; stake 64 / 40 / 24
+HOLD section 5, fine_threeWords_N3, none: labelled / plus rank / minus rank :: instrument 8 / 8 / 8; stake 8 / 8 / 8
+HOLD section 5, fine_threeWords_N3, site: labelled / plus rank / minus rank :: instrument 16 / 16 / 16; stake 16 / 16 / 16
+HOLD section 5, fine_threeWords_N3, walker: labelled / plus rank / minus rank :: instrument 64 / 64 / 64; stake 64 / 64 / 64
+HOLD section 5, walk_oneWord_N3, none: labelled / plus rank / minus rank :: instrument 216 / 56 / 20; stake 216 / 56 / 20
+HOLD section 5, walk_oneWord_N3, site: labelled / plus rank / minus rank :: instrument 1728 / 448 / 160; stake 1728 / 448 / 160
+HOLD section 5, walk_oneWord_N3, walker: labelled / plus rank / minus rank :: instrument 1728 / 364 / 220; stake 1728 / 364 / 220
+HOLD section 5, walk_oneWord_N3, walker (b) exclusion (C2) :: instrument 160; stake 160
+HOLD sector_rank_plus (LocalState.lean, proved), fine_oneWord_N1, none (card C = 2) :: instrument 2; Lean card (SetIdx C N .multiset) = C(2,1) = 2
+HOLD sector_rank_minus (LocalState.lean, proved), fine_oneWord_N1, none (card C = 2) :: instrument 2; Lean card (SetIdx C N .exclusion) = C(2,1) = 2
+HOLD card_labelled (proved), fine_oneWord_N1, none :: instrument 2; Lean 2^1 = 2
+HOLD sector_rank_plus (LocalState.lean, proved), fine_oneWord_N1, walker (card C = 4) :: instrument 4; Lean card (SetIdx C N .multiset) = C(4,1) = 4
+HOLD sector_rank_minus (LocalState.lean, proved), fine_oneWord_N1, walker (card C = 4) :: instrument 4; Lean card (SetIdx C N .exclusion) = C(4,1) = 4
+HOLD card_labelled (proved), fine_oneWord_N1, walker :: instrument 4; Lean 4^1 = 4
+HOLD sector_rank_plus (LocalState.lean, proved), fine_oneWord_N2, none (card C = 2) :: instrument 3; Lean card (SetIdx C N .multiset) = C(3,2) = 3
+HOLD sector_rank_minus (LocalState.lean, proved), fine_oneWord_N2, none (card C = 2) :: instrument 1; Lean card (SetIdx C N .exclusion) = C(2,2) = 1
+HOLD card_labelled (proved), fine_oneWord_N2, none :: instrument 4; Lean 2^2 = 4
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), fine_oneWord_N2, none: neither projector is the identity :: ranks 3, 1 against size 4
+HOLD sector_rank_plus (LocalState.lean, proved), fine_oneWord_N2, walker (card C = 4) :: instrument 10; Lean card (SetIdx C N .multiset) = C(5,2) = 10
+HOLD sector_rank_minus (LocalState.lean, proved), fine_oneWord_N2, walker (card C = 4) :: instrument 6; Lean card (SetIdx C N .exclusion) = C(4,2) = 6
+HOLD card_labelled (proved), fine_oneWord_N2, walker :: instrument 16; Lean 4^2 = 16
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), fine_oneWord_N2, walker: neither projector is the identity :: ranks 10, 6 against size 16
+HOLD sector_rank_plus (LocalState.lean, proved), fine_oneWord_N3, none (card C = 2) :: instrument 4; Lean card (SetIdx C N .multiset) = C(4,3) = 4
+HOLD sector_rank_minus (LocalState.lean, proved), fine_oneWord_N3, none (card C = 2) :: instrument 0; Lean card (SetIdx C N .exclusion) = C(2,3) = 0
+HOLD card_labelled (proved), fine_oneWord_N3, none :: instrument 8; Lean 2^3 = 8
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), fine_oneWord_N3, none: neither projector is the identity :: ranks 4, 0 against size 8
+HOLD sector_rank_plus (LocalState.lean, proved), fine_oneWord_N3, walker (card C = 4) :: instrument 20; Lean card (SetIdx C N .multiset) = C(6,3) = 20
+HOLD sector_rank_minus (LocalState.lean, proved), fine_oneWord_N3, walker (card C = 4) :: instrument 4; Lean card (SetIdx C N .exclusion) = C(4,3) = 4
+HOLD card_labelled (proved), fine_oneWord_N3, walker :: instrument 64; Lean 4^3 = 64
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), fine_oneWord_N3, walker: neither projector is the identity :: ranks 20, 4 against size 64
+HOLD sector_rank_plus (LocalState.lean, proved), walk_oneWord_N1, none (card C = 6) :: instrument 6; Lean card (SetIdx C N .multiset) = C(6,1) = 6
+HOLD sector_rank_minus (LocalState.lean, proved), walk_oneWord_N1, none (card C = 6) :: instrument 6; Lean card (SetIdx C N .exclusion) = C(6,1) = 6
+HOLD card_labelled (proved), walk_oneWord_N1, none :: instrument 6; Lean 6^1 = 6
+HOLD sector_rank_plus (LocalState.lean, proved), walk_oneWord_N1, walker (card C = 12) :: instrument 12; Lean card (SetIdx C N .multiset) = C(12,1) = 12
+HOLD sector_rank_minus (LocalState.lean, proved), walk_oneWord_N1, walker (card C = 12) :: instrument 12; Lean card (SetIdx C N .exclusion) = C(12,1) = 12
+HOLD card_labelled (proved), walk_oneWord_N1, walker :: instrument 12; Lean 12^1 = 12
+INFO walk_oneWord_N1, site: instrument 48 / 48 / 48; not a row of section 5 (jointCount's formula gives 48 / 48 / 48; no Lean statement ties the per-site projector's rank to it); reported, not compared
+INFO walk_oneWord_N1, walker (b) (C2): instrument 12; not staked (exclModeCount formula 12)
+HOLD sector_rank_plus (LocalState.lean, proved), walk_oneWord_N2, none (card C = 6) :: instrument 21; Lean card (SetIdx C N .multiset) = C(7,2) = 21
+HOLD sector_rank_minus (LocalState.lean, proved), walk_oneWord_N2, none (card C = 6) :: instrument 15; Lean card (SetIdx C N .exclusion) = C(6,2) = 15
+HOLD card_labelled (proved), walk_oneWord_N2, none :: instrument 36; Lean 6^2 = 36
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), walk_oneWord_N2, none: neither projector is the identity :: ranks 21, 15 against size 36
+HOLD sector_rank_plus (LocalState.lean, proved), walk_oneWord_N2, walker (card C = 12) :: instrument 78; Lean card (SetIdx C N .multiset) = C(13,2) = 78
+HOLD sector_rank_minus (LocalState.lean, proved), walk_oneWord_N2, walker (card C = 12) :: instrument 66; Lean card (SetIdx C N .exclusion) = C(12,2) = 66
+HOLD card_labelled (proved), walk_oneWord_N2, walker :: instrument 144; Lean 12^2 = 144
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), walk_oneWord_N2, walker: neither projector is the identity :: ranks 78, 66 against size 144
+INFO walk_oneWord_N2, site: instrument 288 / 168 / 120; not a row of section 5 (jointCount's formula gives 288 / 168 / 120; no Lean statement ties the per-site projector's rank to it); reported, not compared
+INFO walk_oneWord_N2, walker (b) (C2): instrument 60; not staked (exclModeCount formula 60)
+HOLD sector_rank_plus (LocalState.lean, proved), walk_oneWord_N3, none (card C = 6) :: instrument 56; Lean card (SetIdx C N .multiset) = C(8,3) = 56
+HOLD sector_rank_minus (LocalState.lean, proved), walk_oneWord_N3, none (card C = 6) :: instrument 20; Lean card (SetIdx C N .exclusion) = C(6,3) = 20
+HOLD card_labelled (proved), walk_oneWord_N3, none :: instrument 216; Lean 6^3 = 216
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), walk_oneWord_N3, none: neither projector is the identity :: ranks 56, 20 against size 216
+HOLD sector_rank_plus (LocalState.lean, proved), walk_oneWord_N3, walker (card C = 12) :: instrument 364; Lean card (SetIdx C N .multiset) = C(14,3) = 364
+HOLD sector_rank_minus (LocalState.lean, proved), walk_oneWord_N3, walker (card C = 12) :: instrument 220; Lean card (SetIdx C N .exclusion) = C(12,3) = 220
+HOLD card_labelled (proved), walk_oneWord_N3, walker :: instrument 1728; Lean 12^3 = 1728
+HOLD sectorProj_ne_one (proved; N >= 2, card C >= 2), walk_oneWord_N3, walker: neither projector is the identity :: ranks 364, 220 against size 1728
+HOLD C3 rank method, fine_oneWord_N1, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 2, p1 2, p2 2, |G| 1, C1 2
+HOLD C3 rank method, fine_oneWord_N1, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 2, p1 2, p2 2, |G| 1, C1 2
+HOLD C3 rank method, fine_oneWord_N1, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 1, C1 4
+HOLD C3 rank method, fine_oneWord_N1, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 1, C1 4
+HOLD C3 rank method, fine_oneWord_N1, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 1, C1 4
+HOLD C3 rank method, fine_oneWord_N1, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 1, C1 4
+HOLD C3 rank method, fine_oneWord_N2, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 3, p1 3, p2 3, |G| 2, C1 3
+HOLD C3 rank method, fine_oneWord_N2, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 1, p1 1, p2 1, |G| 2, C1 1
+HOLD C3 rank method, fine_oneWord_N2, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 6, p1 6, p2 6, |G| 2, C1 6
+HOLD C3 rank method, fine_oneWord_N2, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 2, p1 2, p2 2, |G| 2, C1 2
+HOLD C3 rank method, fine_oneWord_N2, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 10, p1 10, p2 10, |G| 2, C1 10
+HOLD C3 rank method, fine_oneWord_N2, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 6, p1 6, p2 6, |G| 2, C1 6
+HOLD C3 rank method, fine_oneWord_N3, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 6, C1 4
+HOLD C3 rank method, fine_oneWord_N3, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 0, p1 0, p2 0, |G| 6, C1 0
+HOLD C3 rank method, fine_oneWord_N3, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 8, p1 8, p2 8, |G| 6, C1 8
+HOLD C3 rank method, fine_oneWord_N3, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 0, p1 0, p2 0, |G| 6, C1 0
+HOLD C3 rank method, fine_oneWord_N3, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 20, p1 20, p2 20, |G| 6, C1 20
+HOLD C3 rank method, fine_oneWord_N3, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 6, C1 4
+HOLD C3 rank method, walk_oneWord_N1, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 6, p1 6, p2 6, |G| 1, C1 6
+HOLD C3 rank method, walk_oneWord_N1, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 6, p1 6, p2 6, |G| 1, C1 6
+HOLD C3 rank method, walk_oneWord_N1, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 48, p1 48, p2 48, |G| 1, C1 48
+HOLD C3 rank method, walk_oneWord_N1, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 48, p1 48, p2 48, |G| 1, C1 48
+HOLD C3 rank method, walk_oneWord_N1, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 12, p1 12, p2 12, |G| 1, C1 12
+HOLD C3 rank method, walk_oneWord_N1, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 12, p1 12, p2 12, |G| 1, C1 12
+HOLD C3 rank method, walk_oneWord_N2, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 21, p1 21, p2 21, |G| 2, C1 21
+HOLD C3 rank method, walk_oneWord_N2, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 15, p1 15, p2 15, |G| 2, C1 15
+HOLD C3 rank method, walk_oneWord_N2, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 168, p1 168, p2 168, |G| 2, C1 168
+HOLD C3 rank method, walk_oneWord_N2, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 120, p1 120, p2 120, |G| 2, C1 120
+HOLD C3 rank method, walk_oneWord_N2, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 78, p1 78, p2 78, |G| 2, C1 78
+HOLD C3 rank method, walk_oneWord_N2, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 66, p1 66, p2 66, |G| 2, C1 66
+HOLD C3 rank method, walk_oneWord_N3, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 56, p1 56, p2 56, |G| 6, C1 56
+HOLD C3 rank method, walk_oneWord_N3, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 20, p1 20, p2 20, |G| 6, C1 20
+HOLD C3 rank method, walk_oneWord_N3, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 448, p1 448, p2 448, |G| 6, C1 448
+HOLD C3 rank method, walk_oneWord_N3, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 160, p1 160, p2 160, |G| 6, C1 160
+HOLD C3 rank method, walk_oneWord_N3, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 364, p1 364, p2 364, |G| 6, C1 364
+HOLD C3 rank method, walk_oneWord_N3, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 220, p1 220, p2 220, |G| 6, C1 220
+HOLD C3 rank method, fine_twoWords_N2, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 1, C1 4
+HOLD C3 rank method, fine_twoWords_N2, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 1, C1 4
+HOLD C3 rank method, fine_twoWords_N2, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 8, p1 8, p2 8, |G| 1, C1 8
+HOLD C3 rank method, fine_twoWords_N2, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 8, p1 8, p2 8, |G| 1, C1 8
+HOLD C3 rank method, fine_twoWords_N2, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 16, p1 16, p2 16, |G| 1, C1 16
+HOLD C3 rank method, fine_twoWords_N2, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 16, p1 16, p2 16, |G| 1, C1 16
+HOLD C3 rank method, fine_words2+1_N3, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 6, p1 6, p2 6, |G| 2, C1 6
+HOLD C3 rank method, fine_words2+1_N3, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 2, p1 2, p2 2, |G| 2, C1 2
+HOLD C3 rank method, fine_words2+1_N3, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 12, p1 12, p2 12, |G| 2, C1 12
+HOLD C3 rank method, fine_words2+1_N3, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 4, p1 4, p2 4, |G| 2, C1 4
+HOLD C3 rank method, fine_words2+1_N3, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 40, p1 40, p2 40, |G| 2, C1 40
+HOLD C3 rank method, fine_words2+1_N3, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 24, p1 24, p2 24, |G| 2, C1 24
+HOLD C3 rank method, fine_threeWords_N3, none, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 8, p1 8, p2 8, |G| 1, C1 8
+HOLD C3 rank method, fine_threeWords_N3, none, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 8, p1 8, p2 8, |G| 1, C1 8
+HOLD C3 rank method, fine_threeWords_N3, site, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 16, p1 16, p2 16, |G| 1, C1 16
+HOLD C3 rank method, fine_threeWords_N3, site, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 16, p1 16, p2 16, |G| 1, C1 16
+HOLD C3 rank method, fine_threeWords_N3, walker, plus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 64, p1 64, p2 64, |G| 1, C1 64
+HOLD C3 rank method, fine_threeWords_N3, walker, minus: Q Q = |G| Q exact, trace Q / |G|, GF(2^31 - 1), GF(10^9 + 7) agree with C1 :: QQ=|G|Q true, trace/|G| 64, p1 64, p2 64, |G| 1, C1 64
+== 3. controls c1..c7 (expected zero) and the stake's expected nonzero
+HOLD c1 (C4), fine_N2_none: P_minus |f> on every point with a repeated carried mode :: 2 points, maximum nonzero entries 0
+HOLD c1 (C4), fine_N2_walker: P_minus |f> on every point with a repeated carried mode :: 4 points, maximum nonzero entries 0
+HOLD c1 (C4), fine_N3_none: P_minus |f> on every point with a repeated carried mode :: 8 points, maximum nonzero entries 0
+HOLD c1 (C4), fine_N3_walker: P_minus |f> on every point with a repeated carried mode :: 40 points, maximum nonzero entries 0
+HOLD c1 (C4), walk_N2_none: P_minus |f> on every point with a repeated carried mode :: 6 points, maximum nonzero entries 0
+HOLD c1 (C4), walk_N2_walker: P_minus |f> on every point with a repeated carried mode :: 12 points, maximum nonzero entries 0
+HOLD c1 (C4), walk_N3_none: P_minus |f> on every point with a repeated carried mode :: 96 points, maximum nonzero entries 0
+HOLD c1 (C4), walk_N3_walker: P_minus |f> on every point with a repeated carried mode :: 408 points, maximum nonzero entries 0
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sz, T1, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sz, T1, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sz, T1, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sz, T1, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sz, T2, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sz, T2, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sz, T2, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sz, T2, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sx, T1, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sx, T1, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sx, T1, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sx, T1, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sx, T2, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read fine/sx, T2, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sx, T2, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read fine/sx, T2, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/spin, T1, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/spin, T1, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/spin, T1, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/spin, T1, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/spin, T2, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/spin, T2, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/spin, T2, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/spin, T2, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkOn, T1, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkOn, T1, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkOn, T1, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkOn, T1, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkOn, T2, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkOn, T2, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkOn, T2, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkOn, T2, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkAll, T1, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkAll, T1, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkAll, T1, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkAll, T1, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkAll, T2, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/walkAll, T2, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkAll, T2, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/walkAll, T2, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/siteDegenerate, T1, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/siteDegenerate, T1, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/siteDegenerate, T1, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/siteDegenerate, T1, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/siteDegenerate, T2, perWalker, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (proved, every theta), one-A read walk/siteDegenerate, T2, perWalker, N = 3: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/siteDegenerate, T2, perSite, N = 2: [relabelling, read] = 0 for every permutation
+HOLD c2 (C5) / frameRead_relabel (per site: relabelS_siteFrameRead) (proved, every theta), one-A read walk/siteDegenerate, T2, perSite, N = 3: [relabelling, read] = 0 for every permutation
+HOLD C5 / pairEnc_relabel (proved), one-body encounter s = sz, N = 2: commutator 0 for every permutation
+HOLD C5 / pairEnc_relabel (proved), one-body encounter s = sz, N = 3: commutator 0 for every permutation
+HOLD C5 / pairEnc_relabel (proved), one-body encounter s = sx, N = 2: commutator 0 for every permutation
+HOLD C5 / pairEnc_relabel (proved), one-body encounter s = sx, N = 3: commutator 0 for every permutation
+HOLD C5 / pairEncW_relabel (proved), two-body encounter W = sigma_z (x) sigma_x, N = 2: commutator 0 for every permutation
+HOLD C5 / pairEncW_relabel (proved), two-body encounter W = sigma_z (x) sigma_x, N = 3: commutator 0 for every permutation
+HOLD expected nonzero (stake: the label-read, label-charge, label-pair commutators; C6), labelRead/T1 :: nonzero entries 96, HS^2 11808/625
+HOLD expected nonzero (stake: the label-read, label-charge, label-pair commutators; C6), labelRead/T2 :: nonzero entries 96, HS^2 250400/28561
+HOLD expected nonzero (stake: the label-read, label-charge, label-pair commutators; C6), labelCharge :: nonzero entries 2, HS^2 2
+HOLD expected nonzero (stake: the label-read, label-charge, label-pair commutators; C6), labelPair :: nonzero entries 4, HS^2 16
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sz, T1, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sz, T1, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sz, T1, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sz, T1, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sz, T2, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sz, T2, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sz, T2, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sz, T2, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sx, T1, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sx, T1, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sx, T1, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sx, T1, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sx, T2, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), fine_sx, T2, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sx, T2, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), fine_sx, T2, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_spin, T1, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_spin, T1, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_spin, T1, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_spin, T1, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_spin, T2, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_spin, T2, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_spin, T2, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_spin, T2, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkOn, T1, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkOn, T1, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkOn, T1, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkOn, T1, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkOn, T2, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkOn, T2, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkOn, T2, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkOn, T2, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkAll, T1, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkAll, T1, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkAll, T1, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkAll, T1, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkAll, T2, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_walkAll, T2, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkAll, T2, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_walkAll, T2, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_siteDegenerate, T1, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_siteDegenerate, T1, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_siteDegenerate, T1, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_siteDegenerate, T1, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_siteDegenerate, T2, perWalker, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / beat_sector_closed (proved, every theta), walk_siteDegenerate, T2, perWalker, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_siteDegenerate, T2, perSite, N = 2: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD c3 (C7) / siteBeat_sector_closed (proved, every theta), walk_siteDegenerate, T2, perSite, N = 3: P T (1 - P) = 0, both sectors :: the instrument's method: commutation with every relabelling verified (true), then T (P - P^2)
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T1, N = 1, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -11753/15625, cos(2 theta)^(3N) = 343/15625
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T1, N = 1, minus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -11753/15625, cos(2 theta)^(3N) = 343/15625
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T1, N = 1, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 4 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T1, N = 1, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 4 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T1, N = 1, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 4 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T1, N = 1, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 4 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T1, N = 2, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 138133009/244140625, cos(2 theta)^(3N) = 117649/244140625
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T1, N = 2, minus (P E P = 0 here): kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 138133009/244140625, cos(2 theta)^(3N) = 117649/244140625
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T1, N = 2, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 16 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T1, N = 2, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 16 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T1, N = 2, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 16 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T1, N = 2, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 16 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T1, N = 3, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -1623477254777/3814697265625, cos(2 theta)^(3N) = 40353607/3814697265625
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T1, N = 3, minus (P E P = 0 here): kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -1623477254777/3814697265625, cos(2 theta)^(3N) = 40353607/3814697265625
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T1, N = 3, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 64 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T1, N = 3, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 64 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T1, N = 3, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 64 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T1, N = 3, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 64 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T2, N = 1, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -3455641/4826809, cos(2 theta)^(3N) = 1685159/4826809
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T2, N = 1, minus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -3455641/4826809, cos(2 theta)^(3N) = 1685159/4826809
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T2, N = 1, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 4 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T2, N = 1, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 4 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T2, N = 1, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 4 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T2, N = 1, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 4 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T2, N = 2, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 11941454720881/23298085122481, cos(2 theta)^(3N) = 2839760855281/23298085122481
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T2, N = 2, minus (P E P = 0 here): kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 11941454720881/23298085122481, cos(2 theta)^(3N) = 2839760855281/23298085122481
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T2, N = 2, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 16 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T2, N = 2, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 16 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T2, N = 2, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 16 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T2, N = 2, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 16 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T2, N = 3, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -41265380533119939721/112455406951957393129, cos(2 theta)^(3N) = 4785448563124474679/112455406951957393129
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T2, N = 3, minus (P E P = 0 here): kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = -41265380533119939721/112455406951957393129, cos(2 theta)^(3N) = 4785448563124474679/112455406951957393129
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T2, N = 3, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 64 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T2, N = 3, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 64 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T2, N = 3, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 64 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T2, N = 3, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 64 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T0, N = 1, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 1, cos(2 theta)^(3N) = 1
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T0, N = 1, minus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 1, cos(2 theta)^(3N) = 1
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T0, N = 1, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 4 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T0, N = 1, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 4 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T0, N = 1, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 4 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T0, N = 1, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 4 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T0, N = 2, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 1, cos(2 theta)^(3N) = 1
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T0, N = 2, minus (P E P = 0 here): kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 1, cos(2 theta)^(3N) = 1
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T0, N = 2, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 16 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T0, N = 2, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 16 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T0, N = 2, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 16 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T0, N = 2, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 16 matrix units
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T0, N = 3, plus: kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 1, cos(2 theta)^(3N) = 1
+HOLD walker_coherence_still (proved, every theta), A = sigma_z, T0, N = 3, minus (P E P = 0 here): kept = cos(6 theta)^N P E P, fresh = cos(2 theta)^(3N) P E P :: cos(6 theta)^N = 1, cos(2 theta)^(3N) = 1
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T0, N = 3, plus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 64 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T0, N = 3, plus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 64 matrix units
+HOLD site_sector_record (proved, every theta), A = sigma_z, one site, T0, N = 3, minus: kept S(P E_fg P) = cos(3 theta (sum a f - sum a g)) P E_fg P on all 64 matrix units
+HOLD site_fresh_record (proved, every theta), A = sigma_z, one site, T0, N = 3, minus: fresh S(P E_fg P) = cos(theta (sum a f - sum a g))^3 P E_fg P on all 64 matrix units
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T1, N = 1, plus :: instrument "differs", HS^2 146313216/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T1, N = 1, minus :: instrument "differs", HS^2 146313216/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T1, N = 2, plus :: instrument "differs", HS^2 73156608/244140625
+INCONSISTENT C8 sz perWalker T1 N = 2 minus: the instrument's verdict "equal" (every input P|f><g|P checked exactly) against its own matrix-unit outputs applied to P E_fg P: differ, first at P|0,1><0,1|P, HS^2 95241197979648/2384185791015625
+INFO not staked (outside walker/site_kept_not_divisible's hcard: minus needs N + 1 <= card M = 2), sz, perWalker, T1, N = 2, minus: instrument "equal" (every input P|f><g|P checked exactly); its own C8 matrix-unit outputs on P E_fg P: differ, first at P|0,1><0,1|P, HS^2 95241197979648/2384185791015625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T1, N = 3, plus :: instrument "differs", HS^2 48771072/244140625
+INFO C8 sz perWalker T1 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T2, N = 1, plus :: instrument "differs", HS^2 26427824640000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T2, N = 1, minus :: instrument "differs", HS^2 26427824640000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T2, N = 2, plus :: instrument "differs", HS^2 13213912320000/23298085122481
+INCONSISTENT C8 sz perWalker T2 N = 2 minus: the instrument's verdict "equal" (every input P|f><g|P checked exactly) against its own matrix-unit outputs applied to P E_fg P: differ, first at P|0,1><0,1|P, HS^2 10355103902887583857920000/542800770374370512771595361
+INFO not staked (outside walker/site_kept_not_divisible's hcard: minus needs N + 1 <= card M = 2), sz, perWalker, T2, N = 2, minus: instrument "equal" (every input P|f><g|P checked exactly); its own C8 matrix-unit outputs on P E_fg P: differ, first at P|0,1><0,1|P, HS^2 10355103902887583857920000/542800770374370512771595361
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perWalker, T2, N = 3, plus :: instrument "differs", HS^2 8809274880000/23298085122481
+INFO C8 sz perWalker T2 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sz, N = 1, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sz, N = 1, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sz, N = 2, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sz, N = 2, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sz, N = 3, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+INFO C8 sz perWalker T0 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T1, N = 1, plus :: instrument "differs", HS^2 146313216/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T1, N = 1, minus :: instrument "differs", HS^2 146313216/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T1, N = 2, plus :: instrument "differs", HS^2 73156608/244140625
+INFO not staked (outside walker/site_kept_not_divisible's hcard: minus needs N + 1 <= card M = 2), sz, perSite, T1, N = 2, minus: instrument "equal" (identical single Kraus matrices); its own C8 matrix-unit outputs on P E_fg P: equal
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T1, N = 3, plus :: instrument "differs", HS^2 48771072/244140625
+INFO C8 sz perSite T1 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T2, N = 1, plus :: instrument "differs", HS^2 26427824640000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T2, N = 1, minus :: instrument "differs", HS^2 26427824640000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T2, N = 2, plus :: instrument "differs", HS^2 13213912320000/23298085122481
+INFO not staked (outside walker/site_kept_not_divisible's hcard: minus needs N + 1 <= card M = 2), sz, perSite, T2, N = 2, minus: instrument "equal" (identical single Kraus matrices); its own C8 matrix-unit outputs on P E_fg P: equal
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sz, perSite, T2, N = 3, plus :: instrument "differs", HS^2 8809274880000/23298085122481
+INFO C8 sz perSite T2 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sz, N = 1, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sz, N = 1, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sz, N = 2, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sz, N = 2, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sz, N = 3, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+INFO C8 sz perSite T0 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T1, N = 1, plus :: instrument "differs", HS^2 73156608/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T1, N = 1, minus :: instrument "differs", HS^2 73156608/244140625
+INCONSISTENT C8 sx perWalker T1 N = 2 plus: verdict "differs" agrees with its own maps, but its HS^2 at P|0,0><0,0|P is 28519536417251328/59604644775390625; its own maps give 904902395959296/2384185791015625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T1, N = 2, plus :: instrument "differs", HS^2 28519536417251328/59604644775390625
+INCONSISTENT C8 sx perWalker T1 N = 2 minus: verdict "differs" agrees with its own maps, but its HS^2 at P|0,1><0,1|P is 5841855515649024/59604644775390625; its own maps give 95241197979648/2384185791015625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T1, N = 2, minus (outside walker/site_kept_not_divisible's hcard) :: instrument "differs", HS^2 5841855515649024/59604644775390625
+INCONSISTENT C8 sx perWalker T1 N = 3 plus: verdict "differs" agrees with its own maps, but its HS^2 at P|0,0,0><0,0,0|P is 7835380558776024942348288/14551915228366851806640625; its own maps give 5343749822738487898386432/14551915228366851806640625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T1, N = 3, plus :: instrument "differs", HS^2 7835380558776024942348288/14551915228366851806640625
+INFO C8 sx perWalker T1 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T2, N = 1, plus :: instrument "differs", HS^2 13213912320000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T2, N = 1, minus :: instrument "differs", HS^2 13213912320000/23298085122481
+INCONSISTENT C8 sx perWalker T2 N = 2 plus: verdict "differs" agrees with its own maps, but its HS^2 at P|0,0><0,0|P is 344442216098830045639680000/542800770374370512771595361; its own maps give 328569061838135562581760000/542800770374370512771595361
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T2, N = 2, plus :: instrument "differs", HS^2 344442216098830045639680000/542800770374370512771595361
+INCONSISTENT C8 sx perWalker T2 N = 2 minus: verdict "differs" agrees with its own maps, but its HS^2 at P|0,1><0,1|P is 15495676600287854136960000/542800770374370512771595361; its own maps give 10355103902887583857920000/542800770374370512771595361
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T2, N = 2, minus (outside walker/site_kept_not_divisible's hcard) :: instrument "differs", HS^2 15495676600287854136960000/542800770374370512771595361
+INCONSISTENT C8 sx perWalker T2 N = 3 plus: verdict "differs" agrees with its own maps, but its HS^2 at P|0,0,0><0,0,0|P is 7965458323104632380830661698533479680000/12646218552730347184269489080961456410641; its own maps give 6368238474317808507698800503085125120000/12646218552730347184269489080961456410641
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perWalker, T2, N = 3, plus :: instrument "differs", HS^2 7965458323104632380830661698533479680000/12646218552730347184269489080961456410641
+INFO C8 sx perWalker T2 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sx, N = 1, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sx, N = 1, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sx, N = 2, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sx, N = 2, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / walker_noread_divisible (proved), sx, N = 3, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+INFO C8 sx perWalker T0 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T1, N = 1, plus :: instrument "differs", HS^2 73156608/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T1, N = 1, minus :: instrument "differs", HS^2 73156608/244140625
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T1, N = 2, plus :: instrument "differs", HS^2 21842771470313472/59604644775390625
+INFO not staked (outside walker/site_kept_not_divisible's hcard: minus needs N + 1 <= card M = 2), sx, perSite, T1, N = 2, minus: instrument "equal" (identical single Kraus matrices); its own C8 matrix-unit outputs on P E_fg P: equal
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T1, N = 3, plus :: instrument "differs", HS^2 5982875703356191660597248/14551915228366851806640625
+INFO C8 sx perSite T1 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T2, N = 1, plus :: instrument "differs", HS^2 13213912320000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T2, N = 1, minus :: instrument "differs", HS^2 13213912320000/23298085122481
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T2, N = 2, plus :: instrument "differs", HS^2 307901608463930061369600000/542800770374370512771595361
+INFO not staked (outside walker/site_kept_not_divisible's hcard: minus needs N + 1 <= card M = 2), sx, perSite, T2, N = 2, minus: instrument "equal" (identical single Kraus matrices); its own C8 matrix-unit outputs on P E_fg P: equal
+HOLD expected nonzero (stake section 7: kept minus fresh on R at the rational turns in the still regime), sx, perSite, T2, N = 3, plus :: instrument "differs", HS^2 7158893725144601999707238378468490240000/12646218552730347184269489080961456410641
+INFO C8 sx perSite T2 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sx, N = 1, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sx, N = 1, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sx, N = 2, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sx, N = 2, minus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+HOLD c4 still (C8, C14) / site_noread_divisible (proved), sx, N = 3, plus: kept = fresh at theta = 0 :: instrument "equal" (identical single Kraus matrices)
+INFO C8 sx perSite T0 N = 3 minus: projector zero, as C1 (rank 0)
+HOLD c4 walk (C9, C14), N = 1, perWalker, spin: kept = fresh at theta = 0 on all 36 matrix units
+HOLD expected nonzero (stake: per walker in the walk regime at the class spin (P-HW)), C9, N = 1, T1: kept differs from fresh
+HOLD expected nonzero (stake: per walker in the walk regime at the class spin (P-HW)), C9, N = 1, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perWalker, walkOn: kept = fresh at theta = 0 on all 36 matrix units
+INFO not forecast: C9, N = 1, perWalker, walkOn, T1: kept differs from fresh
+INFO not forecast: C9, N = 1, perWalker, walkOn, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perWalker, walkAll: kept = fresh at theta = 0 on all 36 matrix units
+INFO not forecast: C9, N = 1, perWalker, walkAll, T1: kept differs from fresh
+INFO not forecast: C9, N = 1, perWalker, walkAll, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perWalker, siteDegenerate: kept = fresh at theta = 0 on all 36 matrix units
+HOLD c7 (C9, C13 (i) at N = 1) / siteOnly_kept_fixes_R, perWalker, T1: the site-degenerate read's kept R = rho on all 36 matrix units
+INFO not forecast: C9, N = 1, perWalker, siteDegenerate, T1: kept differs from fresh
+HOLD c7 (C9, C13 (i) at N = 1) / siteOnly_kept_fixes_R, perWalker, T2: the site-degenerate read's kept R = rho on all 36 matrix units
+INFO not forecast: C9, N = 1, perWalker, siteDegenerate, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perSite, spin: kept = fresh at theta = 0 on all 36 matrix units
+INFO not forecast: C9, N = 1, perSite, spin, T1: kept differs from fresh
+INFO not forecast: C9, N = 1, perSite, spin, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perSite, walkOn: kept = fresh at theta = 0 on all 36 matrix units
+INFO not forecast: C9, N = 1, perSite, walkOn, T1: kept differs from fresh
+INFO not forecast: C9, N = 1, perSite, walkOn, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perSite, walkAll: kept = fresh at theta = 0 on all 36 matrix units
+INFO not forecast: C9, N = 1, perSite, walkAll, T1: kept differs from fresh
+INFO not forecast: C9, N = 1, perSite, walkAll, T2: kept differs from fresh
+HOLD c4 walk (C9, C14), N = 1, perSite, siteDegenerate: kept = fresh at theta = 0 on all 36 matrix units
+HOLD c7 (C9, C13 (i) at N = 1) / siteOnly_kept_fixes_R, perSite, T1: the site-degenerate read's kept R = rho on all 36 matrix units
+HOLD expected nonzero (stake: per site at the site-degenerate read (P-HSW)), C9, N = 1, T1: kept differs from fresh
+HOLD c7 (C9, C13 (i) at N = 1) / siteOnly_kept_fixes_R, perSite, T2: the site-degenerate read's kept R = rho on all 36 matrix units
+HOLD expected nonzero (stake: per site at the site-degenerate read (P-HSW)), C9, N = 1, T2: kept differs from fresh
+HOLD c4 walk (C10, C14), N = 2, plus, spin, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, spin, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, spin, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, spin, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 2, plus, T1: kept differs from fresh :: differs at P|(0,0),(0,0)><(0,0),(0,1)|P
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, spin, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 2, plus, T2: kept differs from fresh :: differs at P|(0,0),(0,0)><(0,0),(0,1)|P
+HOLD c4 walk (C10, C14), N = 2, plus, spin, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, spin, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, spin, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 2, plus, spin, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 2, plus, spin, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, plus, walkOn, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkOn, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkOn, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, walkOn, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, plus, walkOn, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, walkOn, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, plus, walkOn, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, plus, walkOn, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkOn, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkOn, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 2, plus, walkOn, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 2, plus, walkOn, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, plus, walkAll, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkAll, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkAll, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, walkAll, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, plus, walkAll, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, walkAll, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, plus, walkAll, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, plus, walkAll, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkAll, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, walkAll, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 2, plus, walkAll, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 2, plus, walkAll, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, plus, siteDegenerate, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, siteDegenerate, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, siteDegenerate, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, siteDegenerate, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, plus, perWalker, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 2, plus, siteDegenerate, perWalker, T1: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, plus, siteDegenerate, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, plus, perWalker, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 2, plus, siteDegenerate, perWalker, T2: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c4 walk (C10, C14), N = 2, plus, siteDegenerate, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, siteDegenerate, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, plus, siteDegenerate, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, plus, perSite, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 2, plus, T1: kept differs from fresh :: differs at P|(0,0),(0,0)><(0,0),(0,1)|P
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, plus, perSite, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 2, plus, T2: kept differs from fresh :: differs at P|(0,0),(0,0)><(0,0),(0,1)|P
+HOLD c4 walk (C10, C14), N = 2, minus, spin, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, spin, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, spin, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, spin, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 2, minus, T1: kept differs from fresh :: differs at P|(0,0),(0,1)><(0,0),(1,0)|P
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, spin, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 2, minus, T2: kept differs from fresh :: differs at P|(0,0),(0,1)><(0,0),(1,0)|P
+HOLD c4 walk (C10, C14), N = 2, minus, spin, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, spin, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, spin, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 2, minus, spin, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 2, minus, spin, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, minus, walkOn, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkOn, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkOn, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, walkOn, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, minus, walkOn, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, walkOn, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, minus, walkOn, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, minus, walkOn, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkOn, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkOn, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 2, minus, walkOn, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 2, minus, walkOn, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, minus, walkAll, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkAll, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkAll, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, walkAll, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, minus, walkAll, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, walkAll, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 2, minus, walkAll, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, minus, walkAll, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkAll, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, walkAll, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 2, minus, walkAll, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 2, minus, walkAll, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 2, minus, siteDegenerate, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, siteDegenerate, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, siteDegenerate, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, siteDegenerate, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, minus, perWalker, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 2, minus, siteDegenerate, perWalker, T1: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 2, minus, siteDegenerate, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, minus, perWalker, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 2, minus, siteDegenerate, perWalker, T2: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c4 walk (C10, C14), N = 2, minus, siteDegenerate, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, siteDegenerate, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 2, minus, siteDegenerate, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, minus, perSite, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 2, minus, T1: kept differs from fresh :: differs at P|(0,0),(0,1)><(0,0),(1,0)|P
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 2, minus, perSite, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 2, minus, T2: kept differs from fresh :: differs at P|(0,0),(0,1)><(0,0),(1,0)|P
+HOLD c4 walk (C10, C14), N = 3, plus, spin, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, spin, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, spin, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, spin, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 3, plus, T1: kept differs from fresh :: differs at P|(0,0),(0,0),(0,0)><(0,0),(0,0),(0,1)|P
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, spin, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 3, plus, T2: kept differs from fresh :: differs at P|(0,0),(0,0),(0,0)><(0,0),(0,0),(0,1)|P
+HOLD c4 walk (C10, C14), N = 3, plus, spin, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, spin, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, spin, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 3, plus, spin, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 3, plus, spin, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, plus, walkOn, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkOn, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkOn, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, walkOn, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, plus, walkOn, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, walkOn, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, plus, walkOn, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, plus, walkOn, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkOn, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkOn, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 3, plus, walkOn, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 3, plus, walkOn, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, plus, walkAll, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkAll, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkAll, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, walkAll, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, plus, walkAll, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, walkAll, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, plus, walkAll, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, plus, walkAll, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkAll, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, walkAll, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 3, plus, walkAll, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 3, plus, walkAll, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, plus, siteDegenerate, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, siteDegenerate, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, siteDegenerate, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, siteDegenerate, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, plus, perWalker, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 3, plus, siteDegenerate, perWalker, T1: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, plus, siteDegenerate, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, plus, perWalker, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 3, plus, siteDegenerate, perWalker, T2: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c4 walk (C10, C14), N = 3, plus, siteDegenerate, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, siteDegenerate, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, plus, siteDegenerate, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, plus, perSite, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 3, plus, T1: kept differs from fresh :: differs at P|(0,0),(0,0),(0,0)><(0,0),(0,0),(0,1)|P
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, plus, perSite, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 3, plus, T2: kept differs from fresh :: differs at P|(0,0),(0,0),(0,0)><(0,0),(0,0),(0,1)|P
+HOLD c4 walk (C10, C14), N = 3, minus, spin, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, spin, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, spin, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, spin, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 3, minus, T1: kept differs from fresh :: differs at P|(0,0),(0,1),(1,0)><(0,0),(0,1),(1,1)|P
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, spin, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD expected nonzero (stake: per walker, walk regime, class spin), C10, N = 3, minus, T2: kept differs from fresh :: differs at P|(0,0),(0,1),(1,0)><(0,0),(0,1),(1,1)|P
+HOLD c4 walk (C10, C14), N = 3, minus, spin, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, spin, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, spin, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 3, minus, spin, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 3, minus, spin, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, minus, walkOn, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkOn, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkOn, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, walkOn, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, minus, walkOn, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, walkOn, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, minus, walkOn, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, minus, walkOn, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkOn, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkOn, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 3, minus, walkOn, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 3, minus, walkOn, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, minus, walkAll, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkAll, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkAll, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, walkAll, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, minus, walkAll, perWalker, T1: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, walkAll, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+INFO not forecast: C10, N = 3, minus, walkAll, perWalker, T2: kept differs from fresh; kept equals lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, minus, walkAll, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkAll, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, walkAll, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+INFO not forecast: C10, N = 3, minus, walkAll, perSite, T1: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+INFO not forecast: C10, N = 3, minus, walkAll, perSite, T2: kept differs from fresh; kept differs from lone carried; kept does not leave rho unchanged
+HOLD c4 walk (C10, C14), N = 3, minus, siteDegenerate, perWalker, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, siteDegenerate, perWalker, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, siteDegenerate, perWalker, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, siteDegenerate, T1: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, minus, perWalker, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 3, minus, siteDegenerate, perWalker, T1: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c6 (C10 (ii)) / walker_walk_is_lone (proved), N = 3, minus, siteDegenerate, T2: per-walker kept = lone walker carried :: equal (identical Kraus lists)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, minus, perWalker, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+INFO not forecast: C10, N = 3, minus, siteDegenerate, perWalker, T2: kept differs from fresh; kept equals lone carried; kept leaves rho unchanged
+HOLD c4 walk (C10, C14), N = 3, minus, siteDegenerate, perSite, theta = 0: keptEqualsFresh (walker_noread_divisible / site_noread_divisible, proved) :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, siteDegenerate, perSite, theta = 0: keptEqualsLoneWalkerCarried :: equal (identical single Kraus matrices)
+HOLD c4 walk (C10, C14), N = 3, minus, siteDegenerate, perSite, theta = 0: keptLeavesRhoUnchanged :: equal (identical single Kraus matrices)
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, minus, perSite, T1: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 3, minus, T1: kept differs from fresh :: differs at P|(0,0),(0,1),(1,0)><(0,0),(0,1),(1,1)|P
+HOLD c7 (C10 (iii)) / siteOnly_kept_fixes_R, N = 3, minus, perSite, T2: kept R = rho :: equal (every input P|f><g|P checked exactly)
+HOLD expected nonzero (stake: per site at the site-degenerate read), C10, N = 3, minus, T2: kept differs from fresh :: differs at P|(0,0),(0,1),(1,0)><(0,0),(0,1),(1,1)|P
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, spin, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, spin, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, walkOn, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, walkOn, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, walkAll, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, walkAll, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, siteDegenerate, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, plus, siteDegenerate, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, spin, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, spin, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, walkOn, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, walkOn, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, walkAll, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, walkAll, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, siteDegenerate, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 2, minus, siteDegenerate, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, spin, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, spin, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, walkOn, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, walkOn, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, walkAll, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, walkAll, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, siteDegenerate, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, plus, siteDegenerate, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, spin, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, spin, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, walkOn, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, walkOn, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, walkAll, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, walkAll, T2 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, siteDegenerate, T1 :: equal (identical Kraus lists)
+HOLD c6 (C15) / walker_walk_is_lone (proved), N = 3, minus, siteDegenerate, T2 :: equal (identical Kraus lists)
+HOLD C11, plus: rho_2 = P rho_2 P (P-SWL's witness in its sector)
+HOLD C11, minus: rho_2 = P rho_2 P (P-SWL's witness in its sector)
+INFO C12 family E (spin), plus: pattern traces +++ 10, ++- 6, +-+ 6, +-- 6, -++ 6, -+- 6, --+ 6, --- 10
+INFO holds: C12 family E (spin), plus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (spin), plus, run with spin, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), plus, spin, perWalker, T1: even and odd records differ, HS^2 595636369286770381160448/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), plus, spin, perWalker, T2: even and odd records differ, HS^2 732349653467804652976131444738048000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (spin), plus, run with spin, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), plus, spin, perSite, T1: even and odd records differ, HS^2 21769804491033692595290112/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), plus, spin, perSite, T2: even and odd records differ, HS^2 12704748524737963677767556616310784000000/12646218552730347184269489080961456410641
+INFO C12 family E (walkAll), plus: pattern traces +++ 10, ++- 6, +-+ 6, +-- 6, -++ 6, -+- 6, --+ 6, --- 10
+INFO holds: C12 family E (walkAll), plus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (walkAll), plus, run with walkAll, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), plus, walkAll, perWalker, T1: even and odd records differ, HS^2 3776465709898094740635648/363797880709171295166015625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), plus, walkAll, perWalker, T2: even and odd records differ, HS^2 449788186550451717468893591087431680000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (walkAll), plus, run with walkAll, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), plus, walkAll, perSite, T1: even and odd records differ, HS^2 2321523332078467468065984/363797880709171295166015625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), plus, walkAll, perSite, T2: even and odd records differ, HS^2 42355841697842977305899572367868285640000/2127483074986251483999797893850977320774759
+INFO C12 family E (siteDegenerate), plus: pattern traces +++ 4, ++- 4, +-+ 4, +-- 20/3, -++ 4, -+- 20/3, --+ 20/3, --- 20
+INFO holds: C12 family E (siteDegenerate), plus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (siteDegenerate), plus, run with siteDegenerate, perWalker: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), plus, perWalker, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), plus, perWalker, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (siteDegenerate), plus, run with siteDegenerate, perSite: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), plus, perSite, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), plus, perSite, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+INFO C12 family E (spin), minus: pattern traces +++ 1, ++- 3, +-+ 3, +-- 3, -++ 3, -+- 3, --+ 3, --- 1
+INFO holds: C12 family E (spin), minus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (spin), minus, run with spin, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), minus, spin, perWalker, T1: even and odd records differ, HS^2 595636369286770381160448/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), minus, spin, perWalker, T2: even and odd records differ, HS^2 732349653467804652976131444738048000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (spin), minus, run with spin, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), minus, spin, perSite, T1: even and odd records differ, HS^2 21769804491033692595290112/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (spin), minus, spin, perSite, T2: even and odd records differ, HS^2 12704748524737963677767556616310784000000/12646218552730347184269489080961456410641
+INFO C12 family E (walkAll), minus: pattern traces +++ 1, ++- 3, +-+ 3, +-- 3, -++ 3, -+- 3, --+ 3, --- 1
+INFO holds: C12 family E (walkAll), minus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (walkAll), minus, run with walkAll, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), minus, walkAll, perWalker, T1: even and odd records differ, HS^2 268678335936362086268928/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), minus, walkAll, perWalker, T2: even and odd records differ, HS^2 1260960487138563668581535281612800000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (walkAll), minus, run with walkAll, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), minus, walkAll, perSite, T1: even and odd records differ, HS^2 565973531606887854011136/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family E (walkAll), minus, walkAll, perSite, T2: even and odd records differ, HS^2 2504610740222119102138965296484843524000000/27657279974821269291997372620062705170071867
+INFO C12 family E (siteDegenerate), minus: pattern traces +++ 0, ++- 4/3, +-+ 4/3, +-- 4, -++ 4/3, -+- 4, --+ 4, --- 4; left out (trace 0): +++
+INFO does not hold: C12 family E (siteDegenerate), minus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) false,false,false, (its lists, compared here) false,false,false
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (siteDegenerate), minus, run with siteDegenerate, perWalker: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), minus, perWalker, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), minus, perWalker, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family E (siteDegenerate), minus, run with siteDegenerate, perSite: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), minus, perSite, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family E (siteDegenerate), minus, perSite, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+INFO C12 family Z, plus: pattern traces +++ 1/6, ++- 1/6, +-+ 1/6, +-- 1/6, -++ 1/6, -+- 1/6, --+ 1/6, --- 1/6
+HOLD C12 family Z, plus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with spin, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, spin, perWalker, T1: even and odd records differ, HS^2 595636369286770381160448/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, spin, perWalker, T2: even and odd records differ, HS^2 732349653467804652976131444738048000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with spin, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, spin, perSite, T1: even and odd records differ, HS^2 21769804491033692595290112/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, spin, perSite, T2: even and odd records differ, HS^2 12704748524737963677767556616310784000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with walkOn, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkOn, perWalker, T1: even and odd records equal, HS^2 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkOn, perWalker, T2: even and odd records equal, HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with walkOn, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkOn, perSite, T1: even and odd records equal, HS^2 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkOn, perSite, T2: even and odd records equal, HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with walkAll, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkAll, perWalker, T1: even and odd records differ, HS^2 72324948721076987756544/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkAll, perWalker, T2: even and odd records differ, HS^2 3269572883476484275160717914284032000000/37938655658191041552808467242884369231923
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with walkAll, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkAll, perSite, T1: even and odd records differ, HS^2 40885627144068295720704/2910383045673370361328125
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, plus, walkAll, perSite, T2: even and odd records differ, HS^2 4784108403344731924181175204692030084000000/248915519773391423627976353580564346530646803
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with siteDegenerate, perWalker: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, plus, perWalker, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, plus, perWalker, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, plus, run with siteDegenerate, perSite: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, plus, perSite, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, plus, perSite, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+INFO C12 family Z, minus: pattern traces +++ 1/6, ++- 1/6, +-+ 1/6, +-- 1/6, -++ 1/6, -+- 1/6, --+ 1/6, --- 1/6
+HOLD C12 family Z, minus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with spin, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, spin, perWalker, T1: even and odd records differ, HS^2 595636369286770381160448/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, spin, perWalker, T2: even and odd records differ, HS^2 732349653467804652976131444738048000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with spin, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, spin, perSite, T1: even and odd records differ, HS^2 21769804491033692595290112/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, spin, perSite, T2: even and odd records differ, HS^2 12704748524737963677767556616310784000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with walkOn, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkOn, perWalker, T1: even and odd records differ, HS^2 14155776/244140625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkOn, perWalker, T2: even and odd records differ, HS^2 221184000000/23298085122481
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with walkOn, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkOn, perSite, T1: even and odd records differ, HS^2 56623104/244140625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkOn, perSite, T2: even and odd records differ, HS^2 884736000000/23298085122481
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with walkAll, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkAll, perWalker, T1: even and odd records differ, HS^2 119601725855176744501248/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkAll, perWalker, T2: even and odd records differ, HS^2 1001279568834762121386755945496576000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with walkAll, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkAll, perSite, T1: even and odd records differ, HS^2 870996287999136023200512/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family Z, minus, walkAll, perSite, T2: even and odd records differ, HS^2 1384942046228531428417987127059987436000000/9219093324940423097332457540020901723357289
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with siteDegenerate, perWalker: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, minus, perWalker, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, minus, perWalker, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family Z, minus, run with siteDegenerate, perSite: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, minus, perSite, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family Z, minus, perSite, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+INFO C12 family N, plus: pattern traces +++ 1/6, ++- 1/6, +-+ 1/6, +-- 1/6, -++ 1/6, -+- 1/6, --+ 1/6, --- 1/6
+HOLD C12 family N, plus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with spin, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, spin, perWalker, T1: even and odd records differ, HS^2 22060606269880384487424/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, spin, perWalker, T2: even and odd records differ, HS^2 27124061239548320480597460916224000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with spin, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, spin, perSite, T1: even and odd records differ, HS^2 806289055223470096121856/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, spin, perSite, T2: even and odd records differ, HS^2 470546241656961617695094689492992000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with walkOn, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkOn, perWalker, T1: even and odd records differ, HS^2 4718592/244140625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkOn, perWalker, T2: even and odd records differ, HS^2 73728000000/23298085122481
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with walkOn, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkOn, perSite, T1: even and odd records differ, HS^2 18874368/244140625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkOn, perSite, T2: even and odd records differ, HS^2 294912000000/23298085122481
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with walkAll, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkAll, perWalker, T1: even and odd records differ, HS^2 214361642082308192206848/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkAll, perWalker, T2: even and odd records differ, HS^2 628037401861246826989356897042432000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with walkAll, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkAll, perSite, T1: even and odd records differ, HS^2 322234800352327480557312/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, plus, walkAll, perSite, T2: even and odd records differ, HS^2 501535425742542687175946444324588865268000000/20162157101644705313866084640025712068982391043
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with siteDegenerate, perWalker: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, plus, perWalker, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, plus, perWalker, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, plus, run with siteDegenerate, perSite: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, plus, perSite, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, plus, perSite, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+INFO C12 family N, minus: pattern traces +++ 1/6, ++- 1/6, +-+ 1/6, +-- 1/6, -++ 1/6, -+- 1/6, --+ 1/6, --- 1/6
+HOLD C12 family N, minus: even and odd states of trace 1, in the sector, pairMargR k equal for k = 0, 1, 2 (amendment 1, section 5: a JOINT witness that fails these fails its plant) :: traces 1, 1; P rho P = rho true, true; pair marginals equal (instrument) true,true,true, (its lists, compared here) true,true,true
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with spin, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, spin, perWalker, T1: even and odd records differ, HS^2 22060606269880384487424/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, spin, perWalker, T2: even and odd records differ, HS^2 27124061239548320480597460916224000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with spin, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, spin, perSite, T1: even and odd records differ, HS^2 806289055223470096121856/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, spin, perSite, T2: even and odd records differ, HS^2 470546241656961617695094689492992000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with walkOn, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkOn, perWalker, T1: even and odd records equal, HS^2 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkOn, perWalker, T2: even and odd records equal, HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with walkOn, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkOn, perSite, T1: even and odd records equal, HS^2 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkOn, perSite, T2: even and odd records equal, HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with walkAll, perWalker: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkAll, perWalker, T1: even and odd records differ, HS^2 256922733352107366678528/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkAll, perWalker, T2: even and odd records differ, HS^2 1043737803867399912243831891566592000000/12646218552730347184269489080961456410641
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with walkAll, perSite: even and odd records equal at theta = 0
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkAll, perSite, T1: even and odd records differ, HS^2 506443227835492431726336/14551915228366851806640625
+INFO not forecast at a rational turn (JOINT is staked at pi/12): family N, minus, walkAll, perSite, T2: even and odd records differ, HS^2 1850058679098905115401744867763210868000000/27657279974821269291997372620062705170071867
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with siteDegenerate, perWalker: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, minus, perWalker, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, minus, perWalker, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c5 (C12 (d) at T0, C14) / joint_noread_blind (proved), family N, minus, run with siteDegenerate, perSite: even and odd records equal at theta = 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, minus, perSite, T1: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C12 (d), C13 (ii)) / joint_siteOnly_blind, family N, minus, perSite, T2: the site-degenerate read's records of the two trace-one states equal :: HS^2 0
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T1, N = 1, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 36 of 36)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T1, N = 1, minus: kept R = rho on every sector operator :: same operators as plus at N = 1
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T1, N = 2, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 441 of 441)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T1, N = 2, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 225 of 225)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T1, N = 3, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 3136 of 3136)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T1, N = 3, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 400 of 400)
+HOLD c7 (C13 (ii)) / joint_siteOnly_blind, perWalker, T1: one reader record over 16 trace-one states (records compared here entry by entry)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T2, N = 1, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 36 of 36)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T2, N = 1, minus: kept R = rho on every sector operator :: same operators as plus at N = 1
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T2, N = 2, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 441 of 441)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T2, N = 2, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 225 of 225)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T2, N = 3, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 3136 of 3136)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perWalker, T2, N = 3, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 400 of 400)
+HOLD c7 (C13 (ii)) / joint_siteOnly_blind, perWalker, T2: one reader record over 16 trace-one states (records compared here entry by entry)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T1, N = 1, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 36 of 36)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T1, N = 1, minus: kept R = rho on every sector operator :: same operators as plus at N = 1
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T1, N = 2, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 441 of 441)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T1, N = 2, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 225 of 225)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T1, N = 3, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 3136 of 3136)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T1, N = 3, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 400 of 400)
+HOLD c7 (C13 (ii)) / joint_siteOnly_blind, perSite, T1: one reader record over 16 trace-one states (records compared here entry by entry)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T2, N = 1, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 36 of 36)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T2, N = 1, minus: kept R = rho on every sector operator :: same operators as plus at N = 1
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T2, N = 2, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 441 of 441)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T2, N = 2, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 225 of 225)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T2, N = 3, plus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 3136 of 3136)
+HOLD c7 (C13 (i)) / siteOnly_kept_fixes_R, perSite, T2, N = 3, minus: kept R = rho on every sector operator :: equal (every input P|f><g|P checked exactly, 400 of 400)
+HOLD c7 (C13 (ii)) / joint_siteOnly_blind, perSite, T2: one reader record over 16 trace-one states (records compared here entry by entry)
+CAVEAT 20 per-walker verdicts rest on the sorted-position certificate (values agree with the control they serve; the certificate cannot fail off those positions): box/C8/sz/perWalker/T1/N2/sectors/minus/keptEqualsFreshOnEverySectorOperator (equal); box/C8/sz/perWalker/T2/N2/sectors/minus/keptEqualsFreshOnEverySectorOperator (equal); box/C10/N2/plus/siteDegenerate/perWalker/T1/keptLeavesRhoUnchanged (equal); box/C10/N2/plus/siteDegenerate/perWalker/T2/keptLeavesRhoUnchanged (equal); box/C10/N2/minus/siteDegenerate/perWalker/T1/keptLeavesRhoUnchanged (equal); box/C10/N2/minus/siteDegenerate/perWalker/T2/keptLeavesRhoUnchanged (equal); box/C10/N3/plus/siteDegenerate/perWalker/T1/keptLeavesRhoUnchanged (equal); box/C10/N3/plus/siteDegenerate/perWalker/T2/keptLeavesRhoUnchanged (equal); box/C10/N3/minus/siteDegenerate/perWalker/T1/keptLeavesRhoUnchanged (equal); box/C10/N3/minus/siteDegenerate/perWalker/T2/keptLeavesRhoUnchanged (equal); box/C13/perWalker/T1/kept_leaves_rho_unchanged/N1/plus (equal); box/C13/perWalker/T1/kept_leaves_rho_unchanged/N2/plus (equal); box/C13/perWalker/T1/kept_leaves_rho_unchanged/N2/minus (equal); box/C13/perWalker/T1/kept_leaves_rho_unchanged/N3/plus (equal); box/C13/perWalker/T1/kept_leaves_rho_unchanged/N3/minus (equal); box/C13/perWalker/T2/kept_leaves_rho_unchanged/N1/plus (equal); box/C13/perWalker/T2/kept_leaves_rho_unchanged/N2/plus (equal); box/C13/perWalker/T2/kept_leaves_rho_unchanged/N2/minus (equal); box/C13/perWalker/T2/kept_leaves_rho_unchanged/N3/plus (equal); box/C13/perWalker/T2/kept_leaves_rho_unchanged/N3/minus (equal)
+== 4. stated values D1..D3, and the plants (amendment 2, section 3 item 5 and section 5 items 5, 6)
+HOLD D1 (stake P-HW): per walker, spin, |(0,0)><(0,1)|, entry [(0,0),(0,1)], T1 :: kept -11753/15625 (stake -11753/15625), fresh 343/15625 (stake 343/15625)
+HOLD D2 (stake P-HSW): per site, siteDegenerate, |(0,0)><(1,0)|, entry [(0,0),(1,0)], T1 :: kept 1 (stake 1), fresh 4096/15625 (stake 4096/15625)
+HOLD D3 (stake, the per-walker contrast at aDeg): per walker, siteDegenerate, entry [(0,0),(1,0)], T1 :: kept 1 (stake 1), fresh 49/625 (stake 49/625)
+INFO D1 at T2: kept -3455641/4826809 against the stake's cos 6 theta = -3455641/4826809 (equal); fresh 1685159/4826809 against cos(2 theta)^3 = 1685159/4826809 (equal)
+INFO D2 at T2: kept 1 against 1; fresh 2985984/4826809 against the stake's cos^6 theta = 2985984/4826809 (equal)
+INFO D3 at T2: kept 1 against 1; fresh 14161/28561 against the stake's cos(2 theta)^2 = 14161/28561 (equal)
+PLANT P-HW: CONVICTED :: stake instrument -11753/15625; false (asserted) 343/15625; true -11753/15625; the other side (fresh) instrument 343/15625 equals the stated 343/15625
+PLANT P-HSW: CONVICTED :: stake instrument 1; false (asserted) 4096/15625; true 1; the other side (fresh) instrument 4096/15625 equals the stated 4096/15625
+PLANT P-HW-ON: CONVICTED ::  instrument 3/25 sqrt2; false (asserted) 0; true 3/25 sqrt2; the other side (fresh) instrument 0 equals the stated 0
+PLANT P-HW-ALL: CONVICTED ::  instrument 936/15625; false (asserted) -216/15625; true 936/15625; the other side (fresh) instrument -216/15625 equals the stated -216/15625
+PLANT P-HSW-SPIN: CONVICTED ::  instrument 343/15625; false (asserted) 1792/15625; true 343/15625; the other side (fresh) instrument 1792/15625 equals the stated 1792/15625
+PLANT P-HSW-ON: CONVICTED ::  instrument 3/25 sqrt2; false (asserted) 0; true 3/25 sqrt2; the other side (fresh) instrument 0 equals the stated 0
+PLANT P-HSW-ALL: CONVICTED ::  instrument 576/15625; false (asserted) 0; true 576/15625; the other side (fresh) instrument 0 equals the stated 0
+PLANT P-SWL-SPIN-P: CONVICTED ::  instrument -146363183/976562500; false (asserted) 117649/976562500; true -146363183/976562500; the other side (lone) instrument 117649/976562500 equals the stated 117649/976562500
+PLANT P-SWL-SPIN-M: CONVICTED ::  instrument -146363183/976562500; false (asserted) 117649/976562500; true -146363183/976562500; the other side (lone) instrument 117649/976562500 equals the stated 117649/976562500
+PLANT P-SWL-ON-P: CONVICTED ::  instrument 27/500 sqrt2; false (asserted) 39/2500 sqrt2; true 27/500 sqrt2; the other side (lone) instrument 39/2500 sqrt2 equals the stated 39/2500 sqrt2
+PLANT P-SWL-ON-M: CONVICTED ::  instrument 27/500 sqrt2; false (asserted) 39/2500 sqrt2; true 27/500 sqrt2; the other side (lone) instrument 39/2500 sqrt2 equals the stated 39/2500 sqrt2
+PLANT P-SWL-ALL-P: CONVICTED ::  instrument 3097152/244140625; false (asserted) -213408/244140625; true 3097152/244140625; the other side (lone) instrument -213408/244140625 equals the stated -213408/244140625
+PLANT P-SWL-ALL-M: CONVICTED ::  instrument 0; false (asserted) 213408/244140625; true 0; the other side (lone) instrument 213408/244140625 equals the stated 213408/244140625
+PLANT P-JTS-SPIN-P: CONVICTED :: D12 perSite|spin|family Z|plus rec[000,100] instrument i -567323799552/3814697265625; false (asserted) i 567323799552/3814697265625; true -i 567323799552/3814697265625; the other side (odd record) instrument i 567323799552/3814697265625 equals the stated i 567323799552/3814697265625
+PLANT P-JTS-SPIN-M: CONVICTED :: D12 perSite|spin|family Z|minus rec[000,100] instrument i -567323799552/3814697265625; false (asserted) i 567323799552/3814697265625; true -i 567323799552/3814697265625; the other side (odd record) instrument i 567323799552/3814697265625 equals the stated i 567323799552/3814697265625
+PLANT P-JTS-ON-P: CONVICTED :: D12 perSite|walkOn|family N|plus rec[000,100] instrument i -1536/15625; false (asserted) i 1536/15625; true -i 1536/15625; the other side (odd record) instrument i 1536/15625 equals the stated i 1536/15625
+PLANT P-JTS-ON-M: CONVICTED :: D12 perSite|walkOn|family Z|minus rec[000,100] instrument i -1536/15625 sqrt3; false (asserted) i 1536/15625 sqrt3; true -i 1536/15625 sqrt3; the other side (odd record) instrument i 1536/15625 sqrt3 equals the stated i 1536/15625 sqrt3
+PLANT P-JTS-ALL-P: CONVICTED :: D12 perSite|walkAll|family N|plus rec[000,100] instrument i -25605087176/3814697265625; false (asserted) i 25605087176/3814697265625; true -i 25605087176/3814697265625; the other side (odd record) instrument i 25605087176/3814697265625 equals the stated i 25605087176/3814697265625
+PLANT P-JTS-ALL-M: CONVICTED :: D12 perSite|walkAll|family N|minus rec[000,100] instrument i -22312838928/3814697265625; false (asserted) i 22312838928/3814697265625; true -i 22312838928/3814697265625; the other side (odd record) instrument i 22312838928/3814697265625 equals the stated i 22312838928/3814697265625
+PLANT P-JTW-ON-P: CONVICTED :: D12 perWalker|walkOn|family N|plus rec[000,111] instrument i -384/15625; false (asserted) i 384/15625; true -i 384/15625; the other side (odd record) instrument i 384/15625 equals the stated i 384/15625
+PLANT P-JTW-ON-M: CONVICTED :: D12 perWalker|walkOn|family Z|minus rec[000,111] instrument i -384/15625 sqrt3; false (asserted) i 384/15625 sqrt3; true -i 384/15625 sqrt3; the other side (odd record) instrument i 384/15625 sqrt3 equals the stated i 384/15625 sqrt3
+PLANT P-JTW-ALL-P: CONVICTED :: D12 perWalker|walkAll|family N|plus rec[000,100] instrument i -1893943296/3814697265625; false (asserted) i 1893943296/3814697265625; true -i 1893943296/3814697265625; the other side (odd record) instrument i 1893943296/3814697265625 equals the stated i 1893943296/3814697265625
+PLANT P-JTW-ALL-M: CONVICTED :: D12 perWalker|walkAll|family N|minus rec[000,100] instrument i -24385536/6103515625; false (asserted) i 24385536/6103515625; true -i 24385536/6103515625; the other side (odd record) instrument i 24385536/6103515625 equals the stated i 24385536/6103515625
+numeric plants convicted: 23 of 23 (P-HW, P-HSW and amendment 1's 21)
+P-M copy output run_PM.json, sha256 05491600386201caa8791bfbac19f3654fa4e248d2a732d9fa1ad8793307886a
+PLANT P-M: CONVICTED :: the copy (permSign returning +1) reports at the fine cell, N = 2, one word, reader none, minus rank 3 (Lean 1, section 5); the honest program 1; section-5 cells the copy fails: 12, so G5 with the copy is not green
+== summary
+HOLD 658, DIFF 0, MISSING 0, INCONSISTENT (the instrument against its own exact outputs) 8
+G5 comparisons with Lean and the stake: all hold, nothing missing
+G5 (amendment 2, section 5; a box quantity the instrument reports against its own exact outputs counts as not computed, item 1): RED

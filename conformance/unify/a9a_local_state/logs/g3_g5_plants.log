@@ -1,0 +1,4 @@
+# stake G3 plants owed to G5 (P-HW, P-HSW), 2026-12-19 04:03:08 -0600
+P-HW (walk regime, class spin, N = 1, witness (0,0) against (0,1), kept cos 6θ = -11753/15625 against fresh 343/15625 at (cos, sin) = (4/5, 3/5)): NOT CONVICTED: G5 (enumerate.mjs) computes no coherence of a single walker (it reports record probabilities and mode-to-mode probabilities, diagonal), and its turn is (cos, sin) = (3/5, 4/5), not (4/5, 3/5).
+P-HSW (per site, site-degenerate read aDeg, N = 1, coherence between (0,0) and (1,0), kept 1 against fresh 4096/15625): NOT CONVICTED for the same reason.
+P-M (G5's own plant): CONVICTED at the walk's cell (logs/g5_PM_compare.log: 8 comparisons fail, minus ranks 56/364/21/15... in place of 20/220/15/...); its named locus, the fine cell's one-word pair (3 against 1), is not computed by the instrument.

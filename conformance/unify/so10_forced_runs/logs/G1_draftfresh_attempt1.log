@@ -1,0 +1,7 @@
+# 2026-12-19 04:08:49 -0600 g1.sh draftfresh
+# source sha256 8ee4cc63677caa2ca1543f0b291550217cea409a05b8ab66f3607eb16a5c8652  (/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/fresh/SO10ForcedDraft.lean relative to lean/ when not a scratch copy)
+# Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+input file '/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/fresh/SO10ForcedDraft.lean' must be contained in root directory (/Users/macmini/CIRISHolon-wt/fwd-base/lean/)
+# exit 1, wall 0 s, errors 0, sorry warnings 0
+# olean sha256 none
+draft olean rebuild: FAILED

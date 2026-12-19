@@ -1,0 +1,4 @@
+node --version: v26.3.0
+nice -n 19 node /Users/macmini/CIRISHolon-wt/fwd-base/conformance/unify/so10_forced_runs/second.mjs --order forward  > /Users/macmini/CIRISHolon-wt/fwd-base/conformance/unify/so10_forced_runs/second_forward.tsv  # rc=0 wall=4s
+nice -n 19 node /Users/macmini/CIRISHolon-wt/fwd-base/conformance/unify/so10_forced_runs/second.mjs --order reversed  > /Users/macmini/CIRISHolon-wt/fwd-base/conformance/unify/so10_forced_runs/second_reversed.tsv  # rc=0 wall=5s
+nice -n 19 node /Users/macmini/CIRISHolon-wt/fwd-base/conformance/unify/so10_forced_runs/second.mjs --order forward --plant drop-chirality > /Users/macmini/CIRISHolon-wt/fwd-base/conformance/unify/so10_forced_runs/second_plant.tsv  # rc=0 wall=1s

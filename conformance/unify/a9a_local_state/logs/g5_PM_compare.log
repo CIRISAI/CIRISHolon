@@ -1,0 +1,134 @@
+FAIL section 5, N=3 one word walk's cell, none: 216/56/56 against 216/56/20
+FAIL section 5, N=3 one word walk's cell, walker (a): 1728/364/364 against 1728/364/220
+OK   section 5, N=3 one word walk's cell, walker (b): 160 against 160
+OK   projectors N=1 words [1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 12, minus 12)
+OK   sector_rank_plus on the box, N=1, 12 carried modes: 12 against card Sym = 12
+OK   sector_rank_minus on the box, N=1, 12 carried modes: 12 against card exclusion = 12
+OK   projectors N=1 words [1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 6, minus 6)
+OK   sector_rank_plus on the box, N=1, 6 carried modes: 6 against card Sym = 6
+OK   sector_rank_minus on the box, N=1, 6 carried modes: 6 against card exclusion = 6
+OK   projectors N=2 words [2] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 78, minus 78)
+OK   sector_rank_plus on the box, N=2, 12 carried modes: 78 against card Sym = 78
+FAIL sector_rank_minus on the box, N=2, 12 carried modes: 78 against card exclusion = 66
+OK   projectors N=2 words [2] labelledModesOnly: idempotent, integral rank, two primes agree (plus 21, minus 21)
+OK   sector_rank_plus on the box, N=2, 6 carried modes: 21 against card Sym = 21
+FAIL sector_rank_minus on the box, N=2, 6 carried modes: 21 against card exclusion = 15
+OK   projectors N=2 words [1,1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 144, minus 144)
+OK   projectors N=2 words [1,1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 36, minus 36)
+OK   projectors N=3 words [3] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 364, minus 364)
+OK   sector_rank_plus on the box, N=3, 12 carried modes: 364 against card Sym = 364
+FAIL sector_rank_minus on the box, N=3, 12 carried modes: 364 against card exclusion = 220
+OK   projectors N=3 words [3] labelledModesOnly: idempotent, integral rank, two primes agree (plus 56, minus 56)
+OK   sector_rank_plus on the box, N=3, 6 carried modes: 56 against card Sym = 56
+FAIL sector_rank_minus on the box, N=3, 6 carried modes: 56 against card exclusion = 20
+OK   projectors N=3 words [2,1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 936, minus 936)
+OK   projectors N=3 words [2,1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 126, minus 126)
+OK   projectors N=3 words [1,1,1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 1728, minus 1728)
+OK   projectors N=3 words [1,1,1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 216, minus 216)
+OK   projectors N=4 words [4] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 1365, minus 1365)
+OK   sector_rank_plus on the box, N=4, 12 carried modes: 1365 against card Sym = 1365
+FAIL sector_rank_minus on the box, N=4, 12 carried modes: 1365 against card exclusion = 495
+OK   projectors N=4 words [4] labelledModesOnly: idempotent, integral rank, two primes agree (plus 126, minus 126)
+OK   sector_rank_plus on the box, N=4, 6 carried modes: 126 against card Sym = 126
+FAIL sector_rank_minus on the box, N=4, 6 carried modes: 126 against card exclusion = 15
+OK   projectors N=4 words [3,1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 4368, minus 4368)
+OK   projectors N=4 words [3,1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 336, minus 336)
+OK   projectors N=4 words [2,2] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 6084, minus 6084)
+OK   projectors N=4 words [2,2] labelledModesOnly: idempotent, integral rank, two primes agree (plus 441, minus 441)
+OK   projectors N=4 words [2,1,1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 11232, minus 11232)
+OK   projectors N=4 words [2,1,1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 756, minus 756)
+OK   projectors N=4 words [1,1,1,1] labelledWithReaderBit: idempotent, integral rank, two primes agree (plus 20736, minus 20736)
+OK   projectors N=4 words [1,1,1,1] labelledModesOnly: idempotent, integral rank, two primes agree (plus 1296, minus 1296)
+OK   spin witness_even_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, spin witness_even_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   spin witness_odd_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, spin witness_odd_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   spin seed_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, spin seed_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   spin witness_even_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, spin witness_even_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   spin witness_odd_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, spin witness_odd_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   spin seed_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, spin seed_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkOn seed_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkOn seed_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkOn seed_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkOn seed_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkAll witness_even_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkAll witness_even_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkAll witness_odd_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkAll witness_odd_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkAll seed_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkAll seed_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkAll witness_even_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkAll witness_even_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkAll witness_odd_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkAll witness_odd_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   walkAll seed_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, walkAll seed_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   siteDegenerate witness_even_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, siteDegenerate witness_even_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   siteDegenerate witness_odd_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, siteDegenerate witness_odd_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   siteDegenerate seed_plus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, siteDegenerate seed_plus: per-walker beat minus lone carried, HS^2 = 0
+OK   siteDegenerate witness_even_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, siteDegenerate witness_even_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   siteDegenerate witness_odd_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, siteDegenerate witness_odd_minus: per-walker beat minus lone carried, HS^2 = 0
+OK   siteDegenerate seed_minus: state and outputs of trace 1
+OK   control c6 / walker_walk_is_lone, siteDegenerate seed_minus: per-walker beat minus lone carried, HS^2 = 0
+INFO witness among the instrument's states: site_walk_not_lone instance on the box (N=3, spin, plus, rational turn): some state with shared minus private readers nonzero
+INFO witness among the instrument's states: walker_kept_not_divisible_walk instance on the box (N=3, spin, plus, rational turn): some state with kept minus fresh nonzero
+INFO no witness among the instrument's states (an existence statement is not refuted by this): site_kept_not_divisible_walk instance on the box (N=3, spin, plus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_walk_not_lone instance on the box (N=3, spin, minus, rational turn): some state with shared minus private readers nonzero
+INFO witness among the instrument's states: walker_kept_not_divisible_walk instance on the box (N=3, spin, minus, rational turn): some state with kept minus fresh nonzero
+INFO no witness among the instrument's states (an existence statement is not refuted by this): site_kept_not_divisible_walk instance on the box (N=3, spin, minus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_walk_not_lone instance on the box (N=3, walkOn, plus, rational turn): some state with shared minus private readers nonzero
+INFO witness among the instrument's states: walker_kept_not_divisible_walk instance on the box (N=3, walkOn, plus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_kept_not_divisible_walk instance on the box (N=3, walkOn, plus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_walk_not_lone instance on the box (N=3, walkOn, minus, rational turn): some state with shared minus private readers nonzero
+INFO witness among the instrument's states: walker_kept_not_divisible_walk instance on the box (N=3, walkOn, minus, rational turn): some state with kept minus fresh nonzero
+INFO no witness among the instrument's states (an existence statement is not refuted by this): site_kept_not_divisible_walk instance on the box (N=3, walkOn, minus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_walk_not_lone instance on the box (N=3, walkAll, plus, rational turn): some state with shared minus private readers nonzero
+INFO witness among the instrument's states: walker_kept_not_divisible_walk instance on the box (N=3, walkAll, plus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_kept_not_divisible_walk instance on the box (N=3, walkAll, plus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_walk_not_lone instance on the box (N=3, walkAll, minus, rational turn): some state with shared minus private readers nonzero
+INFO witness among the instrument's states: walker_kept_not_divisible_walk instance on the box (N=3, walkAll, minus, rational turn): some state with kept minus fresh nonzero
+INFO witness among the instrument's states: site_kept_not_divisible_walk instance on the box (N=3, walkAll, minus, rational turn): some state with kept minus fresh nonzero
+OK   control c7 / joint_siteOnly_blind, perWalker: one reader record over 6 trace-one states
+OK   control c7 / joint_siteOnly_blind, perSite: one reader record over 6 trace-one states
+OK   single walker cos3/5 sin4/5 spin perWalker: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 spin perSite: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 walkOn perWalker: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 walkOn perSite: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 walkAll perWalker: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 walkAll perSite: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 siteDegenerate perWalker: read unitary, beat and frame trace preserving
+OK   single walker cos3/5 sin4/5 siteDegenerate perSite: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 spin perWalker: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 spin perSite: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 walkOn perWalker: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 walkOn perSite: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 walkAll perWalker: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 walkAll perSite: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 siteDegenerate perWalker: read unitary, beat and frame trace preserving
+OK   single walker theta=pi/2 siteDegenerate perSite: read unitary, beat and frame trace preserving
+MISSING section 5, every fine-cell row (one site; N = 1, 2, 3; one, two and three words): not computed (the instrument builds the walk's cell only)
+MISSING section 5, the "site" column (modes with site readers, e.g. 1728/448/160): not computed
+MISSING section 5, N = 1 and N = 2 rows: not computed for the fine cell; the walk's cell N = 1, 2 one-word rows are not in section 5
+MISSING still regime (no travel, one fine site): per-walker and per-site kept against fresh, A = sigma_z and A = sigma_x: not computed
+MISSING second rational turn (12/13, 5/13): not computed (turns used: (3/5, 4/5) and pi/2)
+MISSING control c1 (antisymmetrizer on two occupants in one carried mode) as an explicit check: not reported
+MISSING control c2 (commutator of the one-A read with each swap) and the label-read, label-charge, label-pair commutators: not computed
+MISSING control c3 (P T (1 - P) for both sector projectors): not computed
+MISSING control c4 (kept minus fresh on R at theta = 0, both regimes): not computed (no theta = 0 run)
+MISSING control c5 (reader records of the two parity witnesses at theta = 0): not computed
+MISSING control c7, first part (the site-degenerate read leaves R equal to rho): not computed (R is compared with the lone product, not with rho)
+MISSING walk regime at N = 1 and N = 2, per class and placement (kept against fresh; the sharing at N = 2): not computed (N = 3 only)
+MISSING JOINT: equality of pairMargR between the even and the odd parity witness (the pair marginals of the states themselves): not computed; the instrument compares a marginal after the beat with the beat of the marginal
+MISSING the entries named by amendment 1's plants (P-HW-ON .. P-JTW-ALL-M) on their witnesses: not computed (the instrument reports HS distances, record diagonals and hashes)
+checks 99, failed 8, box items missing 14
+G5: NOT GREEN (comparisons failed) (instrument does not cover the box of section 7)
+# exit 0

@@ -1,0 +1,27 @@
+I added the addendum-3 output names and formats to `second.mjs`, reran all three runs and wrote `RETURN3.md`. The forward and reversed outputs are byte-identical.
+
+**sha256**
+- `second.mjs`: `58854ee2a2f50f12267f6d5f1dd9cb9a3a4fb2e3eb31e1265e474eadcf1f158c`
+- Forward and reversed: `b11e830ad4cb1056d10c42f99cb7c4a79e2c1b12402baecc0303b5ba742638e1` (identical)
+- Plant (`--plant drop-chirality`): `3e53eb462aa078a4493193adb66b93c9d99e6c8a3037b82f8510a9772a7f37ed`
+
+**Runs:** node v26.3.0. The three runs took 4s, 5s and 1s; `second_run.log` is overwritten. I appended `SECOND_SPEC_AMEND3.md` to `opened.log`.
+
+**Renamed:**
+- The AFC, anomaly-free, compare, subset, plant, reachable, rule-class, charge and affine lines now carry the addendum names.
+- `prefix96_map_*` became `map96[p=,c=,f=]`, and `prefix_random_map_i` became `maprand[i]`.
+- The per-map value format is now comma-separated, as the addendum fixes.
+- The affine map entries are now one `affine_match_every_state_list` line.
+
+**Added:**
+- `compare_generation_readings` and `compare_negation_readings`.
+- The `map96` and `maprand` aggregate lines, and `map96_count`.
+
+**Dropped:** `charge96_maps`, `classBE_rules`, `classBN_rules` and the negation count line (the new lists replace it).
+
+**Newly computed:** only the generation and negation reading lists (collected in the existing scan) and the per-map aggregates (sums of printed values). No quantity changed.
+
+**Ambiguities:**
+- In the `map96` names I wrote `C` as c0 c1 c2, left to right.
+- I took `maprand[K]` as the draw order, 0 to 999.
+- The addendum names no negation count, so I dropped that line.

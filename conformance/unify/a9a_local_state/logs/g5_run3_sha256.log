@@ -1,0 +1,10 @@
+# the second instrument's corrected program (enumerate3.mjs, written blind after a defect report with no outside value), its author's three runs: sha256 of each output (its RETURN3.md, copied unchanged to logs/enumerate3_RETURN.md)
+enumerate3.mjs f6df75e1f0ebfd378eb001073ec26ce96d13e90cefd77e701d1a2acd105cbdeb
+run3A 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd (46893006 bytes)
+run3B 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd (46893006 bytes)
+run3C 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd (46893006 bytes)
+this pass, run 1 (as written, Node v26.3.0, nice -n 19, real 148.4 s): 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd, byte-equal to run3A (cmp)
+this pass, run 2 (ORDER=reversed, Node v26.3.0, nice -n 19): 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd, byte-equal to run 1 (cmp)
+this pass, P-M copy plants_g5/enumerate3_PM.mjs (permSign returning +1; the only line changed): 8b654fa359fdfbd737c5013ef265a7d749e312749d1c94f5a801549458faf3ca
+compact extract logs/g5_run3_extract.json.gz (g5_extract3.mjs on run 1: extras.TX dropped, the C10 and C13 difference blocks replaced by their count and sha256; gzip -9 -n): bc8c87bb8a515cf1252d0cec0ea50c78e710dd2d9866bdceaab4b1e2ebbd9e50; uncompressed 19c28aaab476b12feb2d1f48768e8f8fab8a5b337fe5f0d78bb0a742ffe6f8f4; g5_compare3.mjs on it gives the same log but the printed-entries check (36 of 172 blocks carry entries there)
+second Node major: not available (only Node 26.3.0 installed), recorded

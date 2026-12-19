@@ -1,0 +1,16 @@
+# 2026-12-19 04:12:33 -0600 g1.sh plant
+# source sha256 3e0d0b752db6a58ec10e379e17083cf96f8f2955c8a36833f1671a373572dc50  (/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean relative to lean/ when not a scratch copy)
+# Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:91:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:98:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:125:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:242:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:249:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:257:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:268:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:292:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:295:8: warning: declaration uses 'sorry'
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plantG1_src/CIRISHolon/SO10ForcedOwed.lean:303:8: warning: declaration uses 'sorry'
+# exit 0, wall 13 s, errors 0, sorry warnings 10
+# olean sha256 a88d829ad081c4dec5b333d00def6ac9c5b2bd7b2314dc675e755e830633a378
+P-G1: CONVICTED (G1-local reports 10 sorry on the draft-3 owed file)

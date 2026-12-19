@@ -33,7 +33,7 @@ holding `lean/CIRISHolon/ConeQuant.lean` (B16a), was merged into this branch at 
 
 | rule | answer | expected (section) | reads |
 |---|---|---|---|
-| LEAN | ALL-AS-STATED (1 of 3) under amendment 3 (literal reading: L2 NOT-DECIDED); the literal word of 4.1 gives the tuple (AS-STATED, NOT-DECIDED, AS-STATED x 11); the ruling is open, the research lead's | ALL-AS-STATED | `local_route_gen0.log`: Species, SpeciesCopies exit 0, no `sorry`; G4 13 of 13 SAME; AxiomAudit exit 0 (5651 declarations); `read_axioms.log`: L1, L3 to L13 list the three; L2 lists none |
+| LEAN | ALL-AS-STATED (1 of 3) under amendment 3 (literal reading: L2 NOT-DECIDED); the literal word of 4.1 gives the tuple (AS-STATED, NOT-DECIDED, AS-STATED x 11); amendment 3's reading stands (decided 2026-12-19 under the research lead's standing approval: it is the reading of the repository's own axiom audit) | ALL-AS-STATED | `local_route_gen0.log`: Species, SpeciesCopies exit 0, no `sorry`; G4 13 of 13 SAME; AxiomAudit exit 0 (5651 declarations); `read_axioms.log`: L1, L3 to L13 list the three; L2 lists none |
 | EXTEND | EXTEND-NO-EDIT (1 of 3); generic lemmas on a placeholder, close to a property of `Sum` (stake :723) | EXTEND-NO-EDIT | `blob_check_real.log`: BLOBS EQUAL, `1a818cac2e3d` at `825e74db` and `ad140736`; `local_route_gen1.log`: SpeciesGen1 exit 0, E1 to E5 SAME (5 of 5), L1 to L10 SAME (0 differences) |
 | PLUG | PLUG-AS-IS (1 of 3), present branch (ConeQuant arrived between the passes); binder-freeness only: no hypothesis of the plug is met (OBLIG item 2) | NOT-DECIDED with ConeQuant absent; PLUG-AS-IS when present | `local_route_plug.log`: `cone_within` 0 instance binders, `cone_within_uniform` 0; SpeciesPlug exit 0 (fixed terms at `Species`), PLUG1, PLUG2 SAME; BinderCheck exit 0 (fixed terms at `Bare`) |
 | MEMBER | by script: charged OWED, transverse OWED; set NONE-FILLED (read twice, bytes equal); each member read alone, the pair never read as a pair; the by-hand second reading is owed | NONE-FILLED | `MEMBER_read_A.txt` = `MEMBER_read_B.txt` (sha256 `575b0727...0f39`); ties 18 and 9, premise or test 6 and 2, examined 6 and 2, left out 0 |
@@ -208,7 +208,7 @@ set's NONE-FILLED in two scenarios; section 4.5 grades OBLIG's items from the re
 Amendment 2 (MEMBER's joint run) and amendment 3 (the axiom word) changed rules after a look; the comparisons to the
 rules as sealed stay beside those to the rules as amended. Amendment 2 is inert for this answer: the set condition is
 reached only when both members are FILLED. Amendment 3 was written after the second instrument's axiom lists were
-seen, and it moves L2's grade under the literal reading: the ruling is open, the research lead's.
+seen, and it moves L2's grade under the literal reading. Amendment 3's reading stands, decided 2026-12-19 under the research lead's standing approval: "no axiom beyond the three" is the reading of the repository's own axiom audit, and a proof on fewer axioms is not a weaker proof.
 
 ## Which later task takes which outcome (section 6)
 
@@ -227,7 +227,7 @@ and 2 to B5, B8, B9, B10; item 4 to the research lead.
 2. A blind second account of the PLUG pair (the four fixed terms at `Species` and `Bare`).
 3. The planned removal of `SpeciesCopies.lean`, with L11 to L13 restated on ConeQuant (section 3.1; amendment 4
    item 6).
-4. The research lead's ruling on amendment 3 (L2's grade under the literal word).
+4. Amendment 3's reading stands (decided 2026-12-19; see the amendments section). CI ran the Lean job on pull request 480 and passed.
 5. Runs 1 and 3 (CI), on the research lead's push.
 6. `CAMPAIGNS.md` in the same batch (section 13): a root document, left to the research lead.
 

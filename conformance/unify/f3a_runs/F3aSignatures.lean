@@ -8,6 +8,10 @@ no person has reviewed it. See conformance/unify/F3A_G6_STAKE.md, section 3.
 Draft 2 (mended after three readers): adds affine_kick_iff (rule AFFL), pairing_zmod, the general meeting contact
 (meetGenPos, meetGenKernel, meetGen_kernel_eq, meetGen_one_to_one_iff), the tagged-reader turn on the pair
 (meet_frame_turn_iff), and G5's seven named instances (g5_*). The draft-1 declarations are unchanged.
+Draft 3 (after a fourth reader): adds MEMBER's spread form local_contact_frame_turn_spread_iff (no `hone`; closed
+here from local_contact_frame_turn_iff, with its helpers pointKick, pointKick_hone, pointKick_iff and
+signKicks_kick_unique), rule LONE (lonePos, loneKernel, lone_kernel_eq, lone_frame_turn_iff: the lone control at
+one place), and G5(f) g5_member_spread_supp and G5(g) g5_lone_undriven. The draft-2 declarations are unchanged.
 -/
 import CIRISHolon.ForcedThree
 import Mathlib.Data.ZMod.Basic
@@ -93,6 +97,59 @@ theorem local_contact_frame_turn_iff {α : Type*} [Zero α] (g : Z3 → α)
       ∃ s : Z3, (s, ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32))) ∈ signKicks ∧
         ∀ k k' : Z3, g (k' - k) ≠ 0 ↔ k' = k + s := by
   sorry
+
+/-- The point contact at `t`: one kick, `t`. A helper for the spread form below. -/
+def pointKick (t : Z3) : Z3 → ℕ := fun u => if u = t then 1 else 0
+
+theorem pointKick_hone (t : Z3) : ∀ k : Z3, ∃! k' : Z3, pointKick t (k' - k) ≠ 0 := by
+  intro k
+  refine ⟨k + t, by simp [pointKick], fun y hy => ?_⟩
+  have h : y - k = t := by simpa [pointKick] using hy
+  rw [← h]; abel
+
+theorem pointKick_iff (t : Z3) (k k' : Z3) : pointKick t (k' - k) ≠ 0 ↔ k' = k + t := by
+  simp only [pointKick, ne_eq, ite_eq_right_iff, one_ne_zero, imp_false, not_not]
+  constructor
+  · intro h; rw [← h]; abel
+  · intro h; rw [h]; abel
+
+/-- In `signKicks` each setting has one kick. -/
+theorem signKicks_kick_unique (s t e : Z3) (hs : (s, e) ∈ signKicks) (ht : (t, e) ∈ signKicks) : s = t := by
+  simp only [signKicks, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hs ht
+  rcases hs with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+    rcases ht with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ <;> first | rfl | (exfalso; revert h; decide)
+
+/-- **MEMBER, the spread form (draft 3).** The same as `local_contact_frame_turn_iff` with `hone` replaced by
+`hsupp`, that the contact does something somewhere: a contact local in position that spreads a mode over
+several modes is allowed on the left, and the right side then says it does not spread. Closed here FROM
+`local_contact_frame_turn_iff` (so it rests on that `sorry` until MEMBER is proved): every kick `t` in the
+support is a constant kick, so `(t, m)` is a sign kick, and a setting has one sign kick. -/
+theorem local_contact_frame_turn_spread_iff {α : Type*} [Zero α] (g : Z3 → α)
+    (hsupp : ∃ t : Z3, g t ≠ 0) (m : ℤ × ℤ × ℤ) :
+    (∀ k k' : Z3, g (k' - k) ≠ 0 → frameZ k' = drivenZ m k) ↔
+      ∃ s : Z3, (s, ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32))) ∈ signKicks ∧
+        ∀ k k' : Z3, g (k' - k) ≠ 0 ↔ k' = k + s := by
+  -- every kick in the support is a sign kick at `m`
+  have kick_sign : (∀ k k' : Z3, g (k' - k) ≠ 0 → frameZ k' = drivenZ m k) → ∀ t : Z3, g t ≠ 0 →
+      (t, ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32))) ∈ signKicks := by
+    intro H t ht
+    obtain ⟨s, hs, hiff⟩ := (local_contact_frame_turn_iff (pointKick t) (pointKick_hone t) m).mp
+      (fun k k' hk => H k k' (by rw [(pointKick_iff t k k').mp hk, add_sub_cancel_left]; exact ht))
+    have hts : t = s := by
+      have := (hiff 0 t).mp ((pointKick_iff t 0 t).mpr (by simp))
+      simpa using this
+    exact hts ▸ hs
+  constructor
+  · intro H
+    obtain ⟨t, ht⟩ := hsupp
+    refine ⟨t, kick_sign H t ht, fun k k' => ⟨fun hk => ?_, fun hk => ?_⟩⟩
+    · have hu := kick_sign H (k' - k) hk
+      have := signKicks_kick_unique _ _ _ hu (kick_sign H t ht)
+      rw [← this]; abel
+    · rw [hk, add_sub_cancel_left]; exact ht
+  · rintro ⟨s, hs, hiff⟩ k k' hk
+    exact (local_contact_frame_turn_iff (pointKick s) (pointKick_hone s) m).mpr
+      ⟨s, hs, fun k k' => pointKick_iff s k k'⟩ k k' ((pointKick_iff s k k').mpr ((hiff k k').mp hk))
 
 /-! ## Rule MEET: the pair, a contact acting only where the two meet -/
 
@@ -180,6 +237,31 @@ theorem meet_frame_turn_iff [Nonempty ι] (P : Pairing Z3) (A : Z3 → Z3 → Ma
       A = 0 ∧ ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1) := by
   sorry
 
+/-! ## Rule LONE (draft 3): the lone control, one walker's contact at ONE place, read like TAG -/
+
+/-- One walker's contact acting at one place `x₀` only: the identity everywhere, plus `A` at `x₀` (on the inner
+space). The like-for-like control of the meeting contact: the identity off one subspace, no `hone`. -/
+noncomputable def lonePos (x₀ : X) (A : Matrix ι ι ℂ) (x y : X) : Matrix ι ι ℂ :=
+  (if x = y then 1 else 0) + (if x = x₀ ∧ y = x₀ then A else 0)
+
+/-- Its kernel between one walker's modes, by the plane waves. -/
+noncomputable def loneKernel (P : Pairing X) (x₀ : X) (A : Matrix ι ι ℂ) (k' k : X) : Matrix ι ι ℂ :=
+  ∑ x : X, ∑ y : X, (P.χ (-k') x * P.χ k y) • lonePos x₀ A x y
+
+/-- **LONE, part 1 (the Fourier fact).** -/
+theorem lone_kernel_eq (P : Pairing X) (x₀ : X) (A : Matrix ι ι ℂ) (k' k : X) :
+    loneKernel P x₀ A k' k =
+      (if k' = k then (Fintype.card X : ℂ) • (1 : Matrix ι ι ℂ) else 0) + (P.χ (-k') x₀ * P.χ k x₀) • A := by
+  sorry
+
+/-- **LONE, the turn read by the walker alone, on the walk's grid.** Every mode the one-place contact reaches from
+`k` is in the frame's fibre of `m k` exactly when the contact is zero and `m` is the undriven setting modulo 32.
+TAG's statement with the pair replaced by one walker and the meeting subspace by one place. -/
+theorem lone_frame_turn_iff [Nonempty ι] (P : Pairing Z3) (x₀ : Z3) (A : Matrix ι ι ℂ) (m : ℤ × ℤ × ℤ) :
+    (∀ k k' : Z3, loneKernel P x₀ A k' k ≠ 0 → frameZ k' = drivenZ m k) ↔
+      A = 0 ∧ ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1) := by
+  sorry
+
 /-! ## G5: named instances (not vacuous) -/
 
 /-- G5(a): a member of `signKicks`, the right side of CONST met. -/
@@ -215,5 +297,13 @@ theorem g5_frame_undriven (P : Pairing Z3) :
     ∀ k b : Z3, ∀ p' : Z3 × Z3,
       meetGenKernel P (fun _ _ => (0 : Matrix Unit Unit ℂ)) p' (k, b) ≠ 0 →
         frameZ p'.1 = drivenZ (1, 1, 1) k := by sorry
+
+/-- G5(f) (draft 3): the staggered contact meets the spread form's `hsupp`. -/
+theorem g5_member_spread_supp : ∃ t : Z3, stag t ≠ 0 := ⟨(0, 16, 16), by decide⟩
+
+/-- G5(g) (draft 3): the zero one-place contact meets LONE's left side at the undriven setting. -/
+theorem g5_lone_undriven (P : Pairing Z3) (x₀ : Z3) :
+    ∀ k k' : Z3, loneKernel P x₀ (0 : Matrix Unit Unit ℂ) k' k ≠ 0 → frameZ k' = drivenZ (1, 1, 1) k := by
+  sorry
 
 end CIRISHolon.ContactTurnStake

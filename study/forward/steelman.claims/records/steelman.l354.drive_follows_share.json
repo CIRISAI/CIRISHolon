@@ -1,0 +1,51 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l354.drive_follows_share",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "says": "A swinging drive along one direction moves each pattern's share in step with the share itself, for every pattern read.",
+ "about": {
+  "what": "instrument",
+  "name": "HELD-CHARGE-1 drive response, MS-1"
+ },
+ "when": "Carries: The run's drive strengths; 10 pairs unread.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 354"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.held_charge1.s3"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.held_charge1.s3_2"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.held_charge1.s3_3"
+   }
+  }
+ ],
+ "field": "nature",
+ "native": {
+  "id": "STEELMAN.md:354",
+  "label": "measured"
+ }
+}

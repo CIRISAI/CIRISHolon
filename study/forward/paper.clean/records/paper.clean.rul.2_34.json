@@ -7,31 +7,31 @@
  "kind": "choice",
  "field": "nature",
  "found": "2026-12-19",
- "says": "$1, 2/3, 1/3$. Holonomics extended to a state's occupation, ruled 2026-12-14, \"Yes holonomics covers it\". The fill's values are Theorem 2.7's thirds.",
+ "says": "⚑ $1, 2/3, 1/3$. Holonomics extended to a state's occupation, ruled 2026-12-14, \"Yes holonomics covers it\". The fill's values are Theorem 2.7's thirds.",
  "about": {
   "what": "model",
   "name": "Ruling 2.34 (The first frame's fill)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 386, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 393, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 386, {#rul:2.34}"
+     "at": "line 393, {#rul:2.34}"
     }
    },
-   "how": "the paper states it (Ruling 2.34, mark none)"
+   "how": "the paper states it (Ruling 2.34, mark ⚑)"
   },
   {
    "role": "mentions",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "fill_ruled, line 1249 (theorem)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "conformance/omega/FIRST_FILL_RATE_NOTE.md",
      "at": "the document"
     }

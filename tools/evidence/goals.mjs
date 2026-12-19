@@ -167,7 +167,7 @@ export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model =
   const taskStudy = new Map();
   if (model && S && S.studies) for (const x of v.all) taskStudy.set(x.id, studyOfTask(model, x.id.replace(/·.*$/, ""), exps, S, { papersStudy: cfg.papers_study || null, TI }));
   const since = sinceHarvest(exps, S);
-  const rag = (c) => (/green/.test(c) ? "G" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
+  const rag = (c) => (/green/.test(c) ? "G" : c === "replayed" ? "P" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
   const strengthOf = (ids) => { const c = { G: 0, A: 0, R: 0, grey: 0 }, seen = new Set(); if (legsByTask) for (const id of ids) for (const l of legsByTask.get(id) || []) if (!seen.has(l.claim)) { seen.add(l.claim); c[rag(l.colour)]++; } return c; };
   const studies = S && S.studies ? S.studies.map((st) => {
     const tasks = v.all.filter((x) => (taskStudy.get(x.id) || {}).id === st.id).map((x) => x.id);

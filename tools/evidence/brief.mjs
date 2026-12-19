@@ -79,12 +79,12 @@ export function buildBrief({ m, v, W, t, tree, config }) {
   const further = uniq(direct.flatMap((r) => (byTask.get(r) ? byTask.get(r).requires : []))).filter((x) => !direct.includes(x));
   const dependents = (succ.get(t) || []).slice();
   const behind = new Set(); { const st = [...dependents]; while (st.length) { const x = st.pop(); if (behind.has(x)) continue; behind.add(x); st.push(...(succ.get(x) || [])); } }
-  const rag = (c) => (/green/.test(c) ? "G" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
+  const rag = (c) => (/green/.test(c) ? "G" : c === "replayed" ? "P" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
   const legs = (W ? W.legs.filter((l) => l.tasks.includes(t)) : []).map((l) => ({
     claim: l.claim, label: cutClause(l.says || l.claim, 110), colour: l.colour, rag: rag(l.colour), identified: !!l.identified,
     grey: l.colour === "grey", carrier: (l.theorems && l.theorems[0]) || (l.tied && l.tied[0] && l.tied[0].id) || null, why: l.why, against: l.against || [],
     test: l.identification ? l.identification.test : null, owner: l.identification ? l.identification.owner : null,
-  })).sort((a, b) => ["G", "A", "R", "grey"].indexOf(a.rag) - ["G", "A", "R", "grey"].indexOf(b.rag) || (b.identified - a.identified));
+  })).sort((a, b) => ["G", "P", "A", "R", "grey"].indexOf(a.rag) - ["G", "P", "A", "R", "grey"].indexOf(b.rag) || (b.identified - a.identified));
   // on record: the task's statements by level, strongest first
   const q = buildTask({ m, t, tree, config, legs: W });
   const rec = [];

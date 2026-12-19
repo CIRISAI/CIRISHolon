@@ -634,7 +634,7 @@ test("labels: cut at a word with an ellipsis, marks dropped, a fallback for empt
 });
 
 // every element that uses a strength hue carries data-s; no other element does
-const ragLeaks = (svg) => { const hues = [...Object.values(RAG), ...Object.values(RAG_TINT)].map((h) => h.toLowerCase()); return (svg.match(/<[^>]+>/g) || []).filter((tag) => hues.some((h) => tag.toLowerCase().includes(h)) && !/data-s="[GAR]"/.test(tag)); };
+const ragLeaks = (svg) => { const hues = [...Object.values(RAG), ...Object.values(RAG_TINT)].map((h) => h.toLowerCase()); return (svg.match(/<[^>]+>/g) || []).filter((tag) => hues.some((h) => tag.toLowerCase().includes(h)) && !/data-s="[GPAR]"/.test(tag)); };
 
 test("pictures: red, amber and green are used for strength marks only, each doubled by a letter", () => {
   const ptree = path.join(root, "plan4"); w(path.join(ptree, "GANTT.md"), planText());
@@ -1517,4 +1517,31 @@ test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside 
   const out = renderPaperColours(V).join("\n");
   assert.match(out, /Proved and checked in Lean \(mark ✓ and a lean: field\): 2 of 5 thick green\./);
   assert.match(out, /part: amber +paper\.clean\.thm\.2_1\.part/);
+});
+
+import { replayOf, ORDER as ORDER2 } from "./legs.mjs";
+import { LEG_STYLE as LEG_STYLE2 } from "./picture.mjs";
+test("replayed: a run ground marked replay on a file showing equal outputs, or two such files equal with the scheduler's lines removed; amber becomes replayed, a run made once stays amber", () => {
+  const dir = path.join(root, "replay-tree");
+  w(path.join(dir, "r/twice.log"), "header\norder forward: sha256 " + "a".repeat(64) + "\norder reversed: sha256 " + "a".repeat(64) + "\n");
+  w(path.join(dir, "r/read_1.txt"), "grace-sched: 1 queued\nvalue 1.5\ngrace-sched: 1 done 3 s\n");
+  w(path.join(dir, "r/read_2.txt"), "grace-sched: 2 queued\ngrace-sched: 2 waits\nvalue 1.5\ngrace-sched: 2 done 4 s\n");
+  w(path.join(dir, "r/read_3.txt"), "grace-sched: 3 queued\nvalue 1.6\n");
+  w(path.join(dir, "r/ci.log"), "III-rate (fma): NOT REPRODUCED\nIII-rate (default): REPRODUCED (byte-equal to the record)\n");
+  const pl = (p, at = null) => ({ place: { repo: "R/T", commit: "f".repeat(40), path: p, ...(at ? { at } : {}) } });
+  const S = (...gs) => ({ grounds: gs });
+  const rep = (p, at, how = "replay: x") => ({ role: "run", ref: pl(p, at), how });
+  assert.equal(replayOf(S(rep("r/twice.log")), dir).length, 1);
+  assert.equal(replayOf(S(rep("r/twice.log", "line 1")), dir).length, 0); // the lines named hold no digest twice
+  assert.equal(replayOf(S(rep("r/twice.log", null, "the run's results")), dir).length, 0); // not marked replay
+  assert.equal(replayOf(S(rep("r/read_1.txt"), rep("r/read_2.txt")), dir).length, 1);
+  assert.equal(replayOf(S(rep("r/read_1.txt"), rep("r/read_3.txt")), dir).length, 0);
+  assert.equal(replayOf(S(rep("r/ci.log", "line 1")), dir).length, 0); // NOT REPRODUCED is no replay
+  assert.equal(replayOf(S(rep("r/ci.log", "line 2")), dir).length, 1);
+  const D = (replayed) => ({ claim: { id: "p.comp.c_1", says: "A run.", class: "computed", against: [], strength: "measured", ownProofOrRun: true }, proof: { theorems: [], ruled: [] }, evidence: [], derivations: 2, ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 }, replayed });
+  assert.equal(weighLeg(D([])).colour, "amber");
+  const r = weighLeg(D(replayOf(S(rep("r/read_1.txt"), rep("r/read_2.txt")), dir)));
+  assert.equal(r.colour, "replayed"); assert.match(r.why, /^replayed, outputs equal: r\/read_1\.txt = r\/read_2\.txt; otherwise amber/);
+  assert.ok(ORDER2.indexOf("replayed") > ORDER2.indexOf("amber") && ORDER2.indexOf("replayed") < ORDER2.indexOf("thick green"));
+  assert.equal(LEG_STYLE2.replayed.rag, "P"); assert.ok(RAG.P && RAG_TINT.P);
 });

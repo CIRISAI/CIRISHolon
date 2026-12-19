@@ -21,6 +21,7 @@ export const STYLE = {
 export const LEG_STYLE = {
   "thick green": { stroke: RAG.G, fill: RAG_TINT.G, dash: "", base: 5, per: 0.8, rag: "G" },
   "medium green": { stroke: RAG.G, fill: RAG_TINT.G, dash: "", base: 2, per: 0.6, rag: "G" },
+  "replayed": { stroke: RAG.P, fill: RAG_TINT.P, dash: "", base: 1.8, per: 0.5, rag: "P" },
   "amber, against": { stroke: RAG.A, fill: RAG_TINT.A, dash: "", base: 1.8, per: 0.4, rag: "A" },
   "amber": { stroke: RAG.A, fill: RAG_TINT.A, dash: "", base: 1.2, per: 0.4, rag: "A" },
   "red": { stroke: RAG.R, fill: RAG_TINT.R, dash: "6 4", base: 1.4, per: 0, rag: "R" },

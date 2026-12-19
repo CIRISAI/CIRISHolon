@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.1 (The local state, A9a)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 348, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 355, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 348, {#comp:C.1}"
+     "at": "line 355, {#comp:C.1}"
     }
    },
    "how": "the paper states it (Computation C.1, mark ◇)"
@@ -32,12 +32,36 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "conformance/unify/A9A_LOCAL_STATE_RESULTS.md",
      "at": "the results document"
     }
    },
    "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "path": "conformance/unify/a9a_local_state/read/run3_second.log",
+     "at": "lines 2-4"
+    }
+   },
+   "how": "replay: the second instrument run forward and reversed, both outputs sha-256 748fd64d, byte-equal (cmp), and equal to G5 run 3's"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "path": "conformance/unify/a9a_local_state/logs/g5_runs_sha256.log",
+     "at": "lines 2-5"
+    }
+   },
+   "how": "replay: the second instrument's runs A, B, C and this pass's run 1, one sha-256"
   },
   {
    "role": "rests_on",

@@ -103,6 +103,29 @@ const SAME = {
 const SPLIT = {
   "thm:2.25": { part: ["ShortChain2.short_chain_of_2", "EndToEndShort.short_chain"], at: "and it gives the earlier chain", suffix: "restates", clause: "that it gives the earlier chain's statement word for word", why: "the earlier chain's statement takes the measured rows and the ruled value as hypotheses (short_chain_of_2 and short_chain take NuThirdRead.Rows and EndToEnd.Ruled), while the core, chain_core and CoreProp, takes none" },
 };
+// computations run again: each replay on record, a run ground whose "how" starts with "replay" (the tool checks the
+// file shows the outputs equal, or that two such files are equal with the scheduler's lines removed)
+const REPLAY = {
+  "comp:C.1": [
+    ["conformance/unify/a9a_local_state/read/run3_second.log", "lines 2-4", "replay: the second instrument run forward and reversed, both outputs sha-256 748fd64d, byte-equal (cmp), and equal to G5 run 3's"],
+    ["conformance/unify/a9a_local_state/logs/g5_runs_sha256.log", "lines 2-5", "replay: the second instrument's runs A, B, C and this pass's run 1, one sha-256"],
+  ],
+  "comp:C.2": [
+    ["conformance/unify/nu_dose1_run/logs_a8/amend8_1.txt", null, "replay: the amendment 8 stage read, read 1"],
+    ["conformance/unify/nu_dose1_run/logs_a8/amend8_2.txt", null, "replay: the amendment 8 stage read, read 2 (the stake compares the two logs byte for byte, scheduler lines removed)"],
+  ],
+  "comp:C.4": [
+    ["conformance/unify/so10_forced_runs/logs/G5_run3.log", "lines 4-5", "replay: the second instrument forward and reversed, one sha-256 (fa2fa8bf)"],
+  ],
+  "comp:C.5": [
+    ["conformance/unify/hop_read1/logs/hread_1.txt", null, "replay: the staked stage read, read 1"],
+    ["conformance/unify/hop_read1/logs/hread_2.txt", null, "replay: the staked stage read, read 2 (the stake compares the two logs byte for byte, lines starting grace-sched removed)"],
+  ],
+  "comp:C.6": [
+    ["conformance/m1/PASS_EQUALITY.tsv", null, "replay: M1's two passes on this Mac, line by line (27 byte-equal, 11 equal apart from elapsed times)"],
+    ["conformance/m1/iii_rate/CI_RUN_50491004804.log", "line 11", "replay: the III-rate replay on Linux CI, REPRODUCED (byte-equal to the record)"],
+  ],
+};
 const stakeOf = new Map(X.P.map((p) => [p.stake, p]));
 const out = [];
 const links = [];
@@ -120,6 +143,7 @@ for (const r of X.results) {
     grounds.push({ role: ruling ? "mentions" : "proof", ref: place(d.file, `${d.name.split(".").pop()}, line ${d.line} (${kw})`), how: ruling ? `the ruled value as Lean states it (${d.name}); a ruling, not a proof` : `${d.name}: ${d.status}, no sorry in its code; module CIRISHolon.${d.module} ${d.inRoot ? "in" : "NOT in"} the root import list lean/CIRISHolon.lean; axioms ${d.axioms}` });
   }
   for (const p of r.run) grounds.push({ role: "run", ref: place(p, "the results document"), how: "the run's results, as the paper's Appendix C reads them" });
+  for (const [p, at, how] of REPLAY[r.label] || []) grounds.push({ role: "run", ref: place(p, at || "the whole file"), how });
   const stakes = [...new Set([...r.stake, ...X.C.filter((c) => c.ref === r.ref && c.stake).map((c) => c.stake)])];
   for (const p of stakes) {
     const e = stakeOf.get(p) || {};

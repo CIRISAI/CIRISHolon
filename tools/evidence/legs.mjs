@@ -20,10 +20,11 @@ import { theoremOf } from "./graph.mjs";
 import { loadPage2, identificationOf } from "./chain2.mjs";
 
 const uniq = (a) => [...new Set(a)];
-export const ORDER = ["red", "amber, against", "amber", "grey", "medium green", "thick green"];
+export const ORDER = ["red", "amber, against", "amber", "grey", "replayed", "medium green", "thick green"];
 export const LEG_RULES = [
   ["thick green", "a checked theorem in the tree states it, with no measured, ruled or owed input; restatements folded in"],
   ["medium green", "derived and checked given inputs, each input evidenced by 2+ experiments under rules sealed before, met at most, nothing against"],
+  ["replayed", "would be amber, nothing against: run grounds marked replay: one file in the tree that shows the outputs equal (byte-equal, byte for byte, bit for bit, byte-identical, REPRODUCED, or one sha-256 digest twice), or two files equal byte for byte with the scheduler's lines removed; a computation run once stays amber"],
   ["amber", "one experiment, a rule sealed after, an unchecked derivation, a disagreeing near duplicate, or a wait for a person"],
   ["red", "owed (its class, or a debt: its id's slug carries the token owed, with no proof or run of its own; never a credit to prior art), whatever it rests on, or nothing on record under it (no theorem named, no record, no derivation document)"],
   ["grey", "an identification or a ruling with nothing proved under it: it is the claim, neither weak nor strong"],
@@ -47,6 +48,33 @@ export function supersession(records, tree) {
   const supersededStake = (p) => { const hs = headsOf(p); if (!hs.length || hs.some(isFrozen)) return false; return frozenStakes.some((q) => q !== p && replaces(q, p)); };
   const supersededExp = new Set([...stakeOfExp].filter(([, p]) => supersededStake(p)).map(([e]) => e));
   return { supersededExp, stakeOfExp };
+}
+
+// replayed: run grounds whose "how" starts with "replay", on files in the tree. One such file (its lines, when its
+// place's "at" says "line N" or "lines N-M") shows the outputs equal: words of equality, or one sha-256 digest twice;
+// or two such files are equal, byte for byte, once lines matching config legs.replay_ignore (a scheduler's own lines,
+// which carry job ids and times) are removed
+const EQUAL_WORDS = /byte-equal|byte for byte|bit for bit|bit-for-bit|byte-identical|bit-equal|\bREPRODUCED\b/;
+export function replayOf(s, tree, cfg = {}) {
+  const out = [], files = [];
+  const ignore = new RegExp(cfg.replay_ignore || "^grace-sched:");
+  for (const g of (s && s.grounds) || []) {
+    const pl = g.ref && g.ref.place;
+    if (g.role !== "run" || !pl || !/^replay\b/i.test(g.how || "")) continue;
+    const f = path.join(tree, pl.path || "");
+    if (!pl.path || !fs.existsSync(f) || !fs.statSync(f).isFile()) continue;
+    const text = fs.readFileSync(f, "utf8");
+    let lines = text.split("\n");
+    const m = /\blines?\s+(\d+)(?:\s*[-–]\s*(\d+))?/.exec(String(pl.at || ""));
+    if (m) lines = lines.slice(Number(m[1]) - 1, Number(m[2] || m[1]));
+    const words = lines.find((l) => EQUAL_WORDS.test(l) && !/\bNOT REPRODUCED\b/.test(l) && !/\bnot (?:byte-equal|reproduced)\b/i.test(l));
+    const digs = lines.flatMap((l) => l.match(/\b[0-9a-f]{64}\b/g) || []);
+    const twice = digs.find((d, i) => digs.indexOf(d) !== i);
+    if (words || twice) out.push({ file: pl.path, at: pl.at || null, shows: words ? words.trim().slice(0, 100) : `sha-256 ${twice.slice(0, 12)} twice` });
+    files.push({ file: pl.path, body: text.split("\n").filter((l) => !ignore.test(l)).join("\n") });
+  }
+  for (let i = 0; i < files.length; i++) for (let j = i + 1; j < files.length; j++) if (files[i].body.length && files[i].body === files[j].body) out.push({ file: `${files[i].file} = ${files[j].file}`, at: null, shows: `equal byte for byte, lines matching ${ignore.source} removed` });
+  return out;
 }
 
 // D: the claim drilled (its own grounds) plus D.ties, what is tied to it (tiesOf below)
@@ -138,9 +166,11 @@ export function weighLeg(D, opts = {}) {
       why = r.join("; ") || `class ${cls}`;
     }
   }
+  // replayed: what would be plain amber, with a replay on record showing the outputs equal
+  if (colour === "amber" && (D.replayed || []).length) { colour = "replayed"; why = `replayed, outputs equal: ${D.replayed.map((r) => `${r.file}${r.at ? ` (${r.at})` : ""}`).join(", ")}; otherwise amber: ${why}`; }
   if (!debt && owedClause) why = `${why}; owed, as its sentence says (scope): "${owedClause.trim().slice(0, 120)}"`;
   if (scoped.length) why = `${why}; ${scoped.length} qualif${scoped.length === 1 ? "ies" : "y"} from a proved or run result: support with scope`;
-  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), scoped, setAside: aside, qualifiesAgainst: uniq(against0.filter((a) => / qualifies /.test(a))), untiedTheorems: [...ownThm, ...tieThm].filter((t) => !t.at).map((t) => t.theorem), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
+  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), scoped, setAside: aside, qualifiesAgainst: uniq(against0.filter((a) => / qualifies /.test(a))), untiedTheorems: [...ownThm, ...tieThm].filter((t) => !t.at).map((t) => t.theorem), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, replayed: D.replayed || [], statementNotCompared: /green/.test(colour) };
 }
 
 // what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
@@ -250,6 +280,7 @@ export function prepareLeg(id, X, edit = null, D0pre = null) {
     observations: D0.evidence.filter((e) => !e.lean && byId.get(e.record) && obsRe.has((byId.get(e.record).about || {}).what)).length,
     waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
   D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties, towardOnly: !!X.towardOnly });
+  D.replayed = replayOf(s, tree, cfg);
   D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
   return { D, D0, s };
 }

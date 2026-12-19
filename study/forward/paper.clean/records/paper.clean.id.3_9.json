@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.9 (The share is the unified coupling)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 404, draft for the research lead of 2026-12-19, not posted. The test that decides it: B21, B22. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 411, draft for the research lead of 2026-12-19, not posted. The test that decides it: B21, B22. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 404, {#id:3.9}"
+     "at": "line 411, {#id:3.9}"
     }
    },
    "how": "the paper states it (Identification 3.9, mark ○)"

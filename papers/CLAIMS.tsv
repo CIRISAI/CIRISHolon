@@ -19,8 +19,8 @@ id	source	anchor	claim	kind	lean	status	note	finding
 DISC-01	papers/I.md:28	every nonzero inner displacement	every nonzero inner offset violates the unit group-speed bound	derived	OffsetRigidity.inner_offset_rigidity,OffsetRigidity.innerFrame_re	PROVED	every real d≠0, explicit momentum; speed as |∇F|²/(1-F²); the O(|k|²) expansion not stated	-
 DISC-01-outer	papers/I.md:22	conjugates the whole product	outer displacement preserves the spectrum	derived	OffsetRigidity.outerFrame_conj,OffsetRigidity.outer_offset_conjugate	PROVED	conjugation by the axis-0 turn; half-trace unchanged	-
 DISC-01-equality	papers/I.md:29	equality at a regular point	regular equality set on the symmetric frame	derived	OffsetWalk.speed_eq_one_iff	PROVED	-	-
-DISC-02	papers/I.md:39	The only extra periods	period set for every L	derived	-	ABSENT	Analytic: original 2, t:periods; see P2c	-
-DISC-02-count	papers/I.md:44	Counting primitive residues	axis classification and multiplicities	derived	-	ABSENT	Analytic: original 2, t:axis; referee argument, see P2d	-
+DISC-02	papers/I.md:39	The only extra periods	period set for every L	derived	PeriodsAllL.divisor_occurs,PeriodsAllL.three_six_occur,PeriodsAllL.period_set_32	NARROWER	every L: divisors occur, 3 and 6 occur when 8|L; that nothing else occurs is proved at L=32 only (general exclusion analytic, owed)	-
+DISC-02-count	papers/I.md:44	Counting primitive residues	axis classification and multiplicities	derived	PeriodsAllL.table_32	NARROWER	the table equals the census at L=32 for every r; general L analytic, owed	-
 DISC-02-grid	papers/I.md:67	6,208 of 32,768 modes	exact finite census	derived	Periods.periods_32	PROVED	L=32 only	-
 DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	BeatTrace.beat_half_trace,BeatTrace.symmetry_iff_even,BeatTrace.symmetries_24	PROVED	closed form, (a) 24 of 48, (b) axis; (c) and the 384-map search not stated	-
 DISC-04	papers/II.md:27	cumulative	closed-orbit shares at 5 and 10 hops	derived	StraightLine.step3_thirds	PROVED	nonzero turn	-

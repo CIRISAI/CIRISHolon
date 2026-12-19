@@ -6,13 +6,13 @@
   "held": "asserted",
   "kind": "fact",
   "field": "nature",
-  "found": "2026-12-19T00:45:00-06:00",
-  "says": "III.check_first_heat (the two late-start rows and the zero-start ratio) ran twice on this Mac; the two logs are byte-equal, sha256 92b679d63ffcc2da; no record exists, so the digits the paper or its source quotes decide; all 1 quoted strings are in the output.",
+  "found": "2026-12-19T01:37:00-06:00",
+  "says": "III.check_first_heat (the two late-start rows and the zero-start ratio) ran twice on this Mac; the two logs are equal once their elapsed-time fields are removed; no record exists, so the digits the paper or its source quotes decide; all 1 quoted strings are in the output.",
   "about": {
     "what": "instrument",
     "name": "archive/2026-12-15f/papers/6/checks/check_first_heat.py (manifest line III.check_first_heat, tier B)"
   },
-  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; Python 3.12.13 with numpy 2.5.5, sympy 1.14.0, scipy 1.18.1, OMP_NUM_THREADS=1, the script run in a fresh copy of its archived checks/ folder; command `cp -R \"$R/archive/2026-12-15f/papers/6/checks/.\" . && $PY -s check_first_heat.py` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 00:45 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; Python 3.12.13 (/Users/macmini/CIRISHolon-wt/venv-m1) with numpy 2.5.5, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0, -I (runpy with the copy first on sys.path for the five scripts that import a sibling), OMP_NUM_THREADS=1, the script run in a fresh copy of its archived checks/ folder; command `cp -R \"$R/archive/2026-12-15f/papers/6/checks/.\" . && $PY -I -c \"import sys,runpy; sys.path.insert(0,\\\"\\\"); sys.argv=[\\\"check_first_heat.py\\\"]; runpy.run_path(\\\"check_first_heat.py\\\", run_name=\\\"__main__\\\")\"` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
   "strength": "measured",
   "grounds": [
     {
@@ -20,7 +20,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "35db95ce6874de48cb4a77d6d2b8f44c83cc5a11bd8d30145b946a4be8886248"
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
         },
         "at": "conformance/m1/replay_results.tsv"
       },
@@ -31,7 +31,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "3be740252ff4e14ce1de4cc5135cf1966f380f4a8a0fa9b0ad7a514b3ddaa48a"
+          "value": "921fc55491c71299893d458d5eae2da0ffe501811358de3c51290fb5aa576adf"
         },
         "at": "conformance/m1/REPLAY_RESULTS.md"
       },
@@ -42,7 +42,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "4dc984b7f17ea55b46f6bfcd4da24a4456c65d7856a4c13e24231b1dda55b1cf"
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
         },
         "at": "conformance/m1/PASS_EQUALITY.tsv"
       },
@@ -53,17 +53,17 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "7b4d7954cfde12bd231eb269438fbbe65b7fe7cabb6438813ab81c62d7db33f1"
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
         },
         "at": "conformance/m1/MANIFEST.tsv"
       },
       "how": "manifest line III.check_first_heat: what it computes, where the paper cites it (III.md Sources: read_order.tex:222 (check_first_heat.py: the late-start rows, ratio -2.359)), the command and the quoted strings"
     }
   ],
-  "wrong_if": "a third pass on this Mac gives a log whose sha256 is not 92b679d63ffcc2da..., or the comparison with the quoted strings comes out otherwise.",
+  "wrong_if": "a third pass on this Mac gives a log that differs from pass 1 beyond its elapsed-time fields, or the comparison with the quoted strings comes out otherwise.",
   "numbers": [
     {
-      "name": "passes with a log byte-equal to pass 1",
+      "name": "passes with a log equal to pass 1 apart from elapsed times",
       "value": "2",
       "unit": "passes",
       "out_of": "2"

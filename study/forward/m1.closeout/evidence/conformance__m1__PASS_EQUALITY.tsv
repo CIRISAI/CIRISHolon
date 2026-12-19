@@ -1,4 +1,6 @@
 id	passes
+I.PERIODS32_CENSUS	byte-equal
+II.SIXTEEN_FORCED1	byte-equal
 III.rate.g0	byte-equal
 III.rate.L6	byte-equal
 I.check_sup_speed	byte-equal
@@ -18,7 +20,7 @@ II.c5_identities	byte-equal
 III.check_algebra	byte-equal
 III.check_shift	byte-equal
 III.check_tau	byte-equal
-III.check_first_heat	byte-equal
+III.check_first_heat	equal apart from elapsed times
 III.check_ladders	equal apart from elapsed times
 I.float_frame_and_beat	byte-equal
 III.rate	byte-equal

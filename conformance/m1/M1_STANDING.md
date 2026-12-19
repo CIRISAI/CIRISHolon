@@ -13,9 +13,9 @@ papers I to III. F10a is the ledger of the chain theorems' hypotheses generated 
 
 | paper | ledger rows | proofs cited, checked | rows with no Lean statement | computations cited (manifest lines) | ran twice, reruns equal | reproduced (record or quoted digits) |
 |---|---:|---|---|---:|---|---|
-| I | 8 | 4 names (`OffsetWalk.speed_bound`, `speed_eq_one_iff`, `StraightLine.walk_speed_le_one`, `Periods.periods_32`): 4 of 4 | DISC-01, DISC-01-outer, DISC-02, DISC-02-count | 11 | 11 of 11 | 11 of 11 quoted; 6 logs equal to their record (two once elapsed times are removed), 2 differ in floating-point digits only |
-| II | 10 | 11 names (`Forced`, `ForcedThree`, `StraightLine.step3_thirds`): 11 of 11 | DISC-03, DISC-04-weight | 17 (one a module) | 16 of 16 | 16 of 16 quoted; 1 log equal to its record, 8 differ in floating-point digits only, every verdict the record's |
-| III | 10 | 9 rows, 10 names (`RelationalEndToEnd`, `WalkCPT.antiparticle_frame_walk`, `FinalThree`): 10 of 10 | none | 12 (one a module) | 9 of 9 run | **III-rate does not reproduce** (1184 of 1296 modes here, 1296 of 1296 recorded); `check_tau`'s `2.8e-11` prints `2.6e-11`; THREE-FAMILIES-1 not run (over the hour) |
+| I | 8 | 4 names (`OffsetWalk.speed_bound`, `speed_eq_one_iff`, `StraightLine.walk_speed_le_one`, `Periods.periods_32`): 4 of 4 | DISC-01, DISC-01-outer, DISC-02, DISC-02-count | 12 | 12 of 12 | 12 of 12 quoted; 9 logs equal to their record (two once elapsed times are removed, one once its # header is removed), 2 differ in floating-point digits only, 1 a first run |
+| II | 10 | 11 names (`Forced`, `ForcedThree`, `StraightLine.step3_thirds`): 11 of 11 | DISC-03, DISC-04-weight | 19 (one a module) | 18 of 18 | 18 of 18 quoted; 2 logs equal to their record, 8 differ in floating-point digits only (every verdict the record's), 8 first runs |
+| III | 10 | 9 rows, 10 names (`RelationalEndToEnd`, `WalkCPT.antiparticle_frame_walk`, `FinalThree`): 10 of 10 | none | 11 (one a module) | 8 of 8 run (2 not run) | **III-rate NOT REPRODUCED on arm64 macOS** (1184 of 1296 modes here, 1296 of 1296 recorded; the sine, one ulp at two arguments); `check_tau`'s `2.8e-11` prints `2.6e-11` (a first run); THREE-FAMILIES-1 not run (over the hour) |
 
 Proofs: every one of the 23 names resolves (`lean/CIRISHolon/<File>.lean:<line>` in `LEAN_NAMES.tsv`), sits in the
 root's import closure, built here on 2026-12-18 by one `lake build` of the eight cited modules (Periods compiled, the
@@ -25,8 +25,9 @@ job at b8779ad7, as stated on record. No cited name fails to resolve. This audit
 theorem exists and is proved, not that it says what its row claims (the 2026-12-08 FormalGen review in
 `papers/CLAIMS.tsv` is that reading).
 
-Computations: 40 manifest lines, 36 run twice, 2 modules, 2 not run. All 36 reruns equal their first pass (26 byte for
-byte, 10 apart from elapsed-time fields). 34 of 36 reproduce every digit their paper or source quotes. The papers cite
+Computations: 42 manifest lines, 38 run twice, 2 modules, 2 not run. All 38 reruns equal their first pass (27 byte for
+byte, 11 apart from elapsed-time fields). 36 of 38 reproduce every digit their paper or source quotes; 14 of them have no
+output on record, so those runs are first runs. The papers cite
 more than the evidence tool's one computation owed for M1: the tool counts ledger RUN rows (III-rate); I.md and II.md
 link checks folders whose scripts compute what they quote, and III.md's sources carry more. The three relational
 misfits (`conformance/gravity/MISFITS.md:96-98`) where they apply: **M-LONE-READ-FOR-A-JOINT** is III-rate's own
@@ -47,12 +48,33 @@ show as a difference.
 
 ## Still open for M1, and who has it
 
-1. **III-rate on the record's platform.** The paper's one RUN row reads 1184 of 1296 here: the zero classes' roundoff
-   crosses a bar the record cleared by 8 %. A replay of `moving_read1 g0` then `read-a 4 12` (with `MR1_PHI` from g0) on
-   Linux x86-64, CI's runner or a Linux box, byte for byte against `read-a_L12.txt`. Owner: the lead's call (CI's
-   `gh workflow run` is the lead's). The bar's margin itself is a question for the stake's owner.
+1. **III-rate on Linux.** III-rate is NOT REPRODUCED on arm64 macOS: 1184 of 1296 modes against the record's 1296 of
+   1296 (`REPLAY_RESULTS.md`, "III-rate does not reproduce on arm64 macOS"). The difference is the sine: one ulp at
+   `sin(2.75 pi)` and `sin(6.25 pi)` moves 105 modes across the zero bar; musl (the `libm` crate and wasm32-wasip1) and a
+   correctly rounded sine each give a third answer, 1289 of 1296. A Linux x86-64 replay settles whether the record is
+   glibc's arithmetic: if it gives `read-a_L12.txt` byte for byte, the record reproduces on its platform and the count
+   1296 is a property of glibc's sine; if not, the record's machine is a fifth arithmetic and the count 1296 reproduces
+   nowhere known. Either way the bar `100 phi` sits inside the arithmetic's own noise on this read (zero-class
+   residues up to `6.9e-13` over four arithmetics, `4.8e-13` from one ulp in one sine), which is for the stake's owner
+   and the research lead; nothing is amended. The exact command, from the repository root (the lead arranges it
+   through CI):
+
+   ```
+   cd engine
+   RUSTC_WRAPPER= CARGO_TARGET_DIR=target-m1 CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 cargo build --release -p holon-closure --bin moving_read1
+   ./target-m1/release/moving_read1 g0 4 > g0.txt
+   cmp g0.txt ../conformance/omega/moving_read1_runs/g0.txt
+   MR1_PHI=3.543173e-15 ./target-m1/release/moving_read1 read-a 4 12 > read-a_L12.txt
+   cmp read-a_L12.txt ../conformance/omega/moving_read1_runs/read-a_L12.txt
+   sed -n 5p read-a_L12.txt
+   uname -m; ldd --version | head -1
+   ```
+
+   and, for the per-mode residues on glibc, `conformance/m1/iii_rate/arith.sh <workdir>` (it builds with `--offline`:
+   drop that flag where the `libm` crate 0.2.16 is not in the cargo cache; node is needed for the wasm row).
 2. **The Lean statements for the six rows with none**: DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03,
-   DISC-04-weight. Another job is writing them; once they land, `conformance/m1/lean_check.sh` checks them as it checked
+   DISC-04-weight. Another job is writing them (PAPERS_REEVALUATION.md section 6 reports DISC-04-weight proved in the
+   untracked `pay/lean/CIRISHolon/Paid4.lean:63-83`, outside the tree and CI); once they land, `conformance/m1/lean_check.sh` checks them as it checked
    the 23.
 3. **THREE-FAMILIES-1's gates and read**: over an hour each on this Mac (arm B on grids of 256). Tier C: III quotes none of
    its numbers. A run of `three_families1 gates --out DIR` then `read --out DIR` on a quieter machine or with the lead's
@@ -75,6 +97,7 @@ show as a difference.
 ## Is M1 met
 
 No: M1's proofs check (23 of 23 cited names) and its computations replay twice with equal logs, but III-rate, paper
-III's own number, gives 1184 of 1296 here against the recorded 1296 of 1296, and M1 still lacks a replay of III-rate on
-the record's platform, the Lean statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03,
-DISC-04-weight), and F8's CONTACT-EQUIV-1.
+III's one RUN row, is NOT REPRODUCED on arm64 macOS (1184 of 1296 against the recorded 1296 of 1296, decided by one ulp
+in two sines against a bar inside the arithmetic's noise), so M1 still lacks the Linux replay of III-rate, the Lean
+statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03, DISC-04-weight), and F8's
+CONTACT-EQUIV-1.

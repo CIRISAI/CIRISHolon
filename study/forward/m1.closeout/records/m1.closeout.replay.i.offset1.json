@@ -6,13 +6,13 @@
   "held": "asserted",
   "kind": "fact",
   "field": "nature",
-  "found": "2026-12-19T00:45:00-06:00",
+  "found": "2026-12-19T01:37:00-06:00",
   "says": "I.OFFSET1 (OFFSET-1: every staked identity of the offset family in exact arithmetic on all 32768 modes) ran twice on this Mac; the two logs are byte-equal, sha256 2236ce08d1805db9; the log equals the committed record conformance/omega/OFFSET1_RUN.txt byte for byte; all 1 quoted strings are in the output.",
   "about": {
     "what": "instrument",
     "name": "engine/crates/holon-closure/examples/offset1.rs engine/crates/holon-closure/src/frames_exact.rs (manifest line I.OFFSET1, tier C)"
   },
-  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; rustc 1.95.0 release build of the engine tree as of 34ec4904 (binary digests in REPLAY_RESULTS.md); command `OFFSET1_THREADS=4 $EX/offset1` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 00:45 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; rustc 1.95.0 release build of the engine tree as of 34ec4904 (binary digests in REPLAY_RESULTS.md); command `OFFSET1_THREADS=4 $EX/offset1` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
   "strength": "measured",
   "grounds": [
     {
@@ -20,7 +20,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "35db95ce6874de48cb4a77d6d2b8f44c83cc5a11bd8d30145b946a4be8886248"
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
         },
         "at": "conformance/m1/replay_results.tsv"
       },
@@ -31,7 +31,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "3be740252ff4e14ce1de4cc5135cf1966f380f4a8a0fa9b0ad7a514b3ddaa48a"
+          "value": "921fc55491c71299893d458d5eae2da0ffe501811358de3c51290fb5aa576adf"
         },
         "at": "conformance/m1/REPLAY_RESULTS.md"
       },
@@ -42,7 +42,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "4dc984b7f17ea55b46f6bfcd4da24a4456c65d7856a4c13e24231b1dda55b1cf"
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
         },
         "at": "conformance/m1/PASS_EQUALITY.tsv"
       },
@@ -64,7 +64,7 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "7b4d7954cfde12bd231eb269438fbbe65b7fe7cabb6438813ab81c62d7db33f1"
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
         },
         "at": "conformance/m1/MANIFEST.tsv"
       },

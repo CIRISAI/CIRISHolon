@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.5 (Corners are the price's coefficient): the mathematical object: $-32/9$ with $3/2$, Theorem 2.15; named as: the coefficient of the electron's price; the test that would confirm it: PRICE-FORM-2 at $10^{-6}$; owner: F1 (campaign 128).",
+ "says": "Identification 3.5 (Corners are the price's coefficient): the mathematical object: $-32/9$ with $3/2$, Theorem 2.15; named as: the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004); the test that would confirm it: PRICE-FORM-2 at $10^{-6}$; owner: F1 (campaign 128).",
  "about": {
   "what": "world",
   "name": "Identification 3.5 (Corners are the price's coefficient)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 426, draft for the research lead of 2026-12-19, not posted. The test that decides it: PRICE-FORM-2. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 492, draft for the research lead of 2026-12-19, not posted. The test that decides it: PRICE-FORM-2. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 426, {#id:3.5}"
+     "at": "line 492, {#id:3.5}"
     }
    },
    "how": "the paper states it (Identification 3.5, mark ○)"

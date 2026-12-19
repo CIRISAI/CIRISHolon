@@ -12,16 +12,16 @@
   "what": "model",
   "name": "Ruling 2.34 (The first frame's fill)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 412, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 478, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 412, {#rul:2.34}"
+     "at": "line 478, {#rul:2.34}"
     }
    },
    "how": "the paper states it (Ruling 2.34, mark ⚑)"
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "fill_ruled, line 1249 (theorem)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
      "path": "conformance/omega/FIRST_FILL_RATE_NOTE.md",
      "at": "the document"
     }

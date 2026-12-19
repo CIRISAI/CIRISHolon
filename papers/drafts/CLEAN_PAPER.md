@@ -3,7 +3,7 @@
 Eric Moore, Independent researcher · 19 December 2026
 
 *Draft for the research lead. Not posted, not registered, no DOI. Archived snapshot: repository
-github.com/CIRISAI/CIRISHolon at commit `b5a28bbba22e`, the commit the generated appendices name.*
+github.com/CIRISAI/CIRISHolon at commit `cb27eaddd0c2`, the commit the generated appendices name.*
 
 **Abstract.** We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to
 a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and
@@ -895,7 +895,7 @@ Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29 and Computat
 
 ## Appendix F. Formal verification
 
-*Appendices F, C, P and D are generated at repository commit `b5a28bbba22e`, the archived snapshot this paper cites. They are pasted unedited.*
+*Appendices F, C, P and D are generated at repository commit `cb27eaddd0c2`, the archived snapshot this paper cites. They are pasted unedited.*
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -1111,7 +1111,8 @@ Each row is a computation of the body: the frozen stake it was run under, the co
 | Proposition 4.10 (The species set) | `conformance/unify/B14A_SPECIES_STAKE.md` | `19c80c22` | not recorded in the results' head | `conformance/unify/B14A_SPECIES_RESULTS.md` (`98d0a05f3ad9`) | not given in the results |
 | Theorem 4.11 (A contact applied once does not turn) | `conformance/unify/F3A_G6_STAKE.md` | `4036538e` | not recorded in the results' head | `conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md` (`8eb4a9cb4f45`) | not given in the results |
 | Computation C.5 (HOP-READ-1) | `conformance/unify/HOP_READ1_STAKE.md` | `44a2e349` | `kept_read1/kernel/fork.wasm` (`3b92a917`) | `conformance/unify/HOP_READ1_RESULTS.md` (`70a1855a6370`) | not given in the results |
-| Computation C.6 (M1) | none named | not found | not recorded in the results' head | `conformance/m1/REPLAY_RESULTS.md` (`e5ea510e86c6`) | not given in the results |
+| Computation C.6 (The meeting at the engine's cadence, A9b-1) | `conformance/unify/A9B_ENCOUNTER1_STAKE.md` | `0b819434` | not recorded in the results' head | `conformance/unify/A9B_ENCOUNTER1_RESULTS.md` (`1a6f017ec9f0`) | not given in the results |
+| Computation C.7 (M1) | none named | not found | not recorded in the results' head | `conformance/m1/REPLAY_RESULTS.md` (`e5ea510e86c6`) | not given in the results |
 | Prediction 5.21 (Dark matter over baryons) | `conformance/unify/WORD_COST1_STAKE.md` | `c4e9643c` | not recorded in the results' head | `conformance/unify/WORD_COST_RESULTS.md` (`b7369e69e39d`) | not given in the results |
 | Prediction 5.23 (The frame's cosmology as one point) | `conformance/unify/COSMO_POINT1_STAKE.md` | `85f375c5` | not recorded in the results' head | `conformance/unify/COSMO_POINT1_RESULTS.md` (`1bbcc24ed0a6`) | not given in the results |
 | Prediction 5.24 (One coupling) | none named | not found | not recorded in the results' head | `conformance/unify/TABLE_ROWS2_RESULTS.md` (`113e995c85e0`) | not given in the results |
@@ -1130,8 +1131,8 @@ Records the results are read from that are neither a run nor a stake, with their
 | Ruling 2.32 (The share of one act) | `conformance/unify/FORCE_WHOLE.md` (`626dfd04103d`) |
 | Ruling 2.33 (Light's coupling) | `conformance/unify/FORCE_WHOLE.md` (`626dfd04103d`) |
 | Ruling 2.34 (The first frame's fill) | `conformance/omega/FIRST_FILL_RATE_NOTE.md` (`ee2817cf2b0b`) |
-| Computation C.6 (M1) | `conformance/m1/M1_STANDING.md` (`a081a83ad2f9`) |
-| Computation C.6 (M1) | `conformance/m1/iii_rate/CI_RUN_50491004804.log` (`b1923dd9a673`) |
+| Computation C.7 (M1) | `conformance/m1/M1_STANDING.md` (`a081a83ad2f9`) |
+| Computation C.7 (M1) | `conformance/m1/iii_rate/CI_RUN_50491004804.log` (`b1923dd9a673`) |
 | Prediction 5.4 (The three neutrino masses and their sum) | `STEELMAN.md` (`2035c59dc8a0`) |
 | Prediction 5.4 (The three neutrino masses and their sum) | `papers/VI.md` (`860dca2c7a09`) |
 | Prediction 5.5 (The neutrino is its own antiparticle) | `STEELMAN.md` (`2035c59dc8a0`) |
@@ -1169,6 +1170,7 @@ Each frozen stake the paper cites, with its freeze commit and date, and whether 
 | `conformance/omega/RIPPLES2_STAKE.md` | RIPPLES-2 stake: the ladder of ripples a tripling turn gives (sealed) | 2026-12-08 | `f623eba8` | sealed, not opened |
 | `conformance/omega/RIPPLES3_STAKE.md` | RIPPLES-3 stake: the ladder under the doubling history the walk can carry (sealed) | 2026-12-08 | `3b60525e` | sealed, not opened |
 | `conformance/unify/A9A_LOCAL_STATE_STAKE_2.md` | A9a: the local state of a cell, the state of the set of occupants with its reader (LOCAL-STATE-2). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 2, mend 4) | 2026-12-19 | `2082dcf2` | read (`A9A_LOCAL_STATE_RESULTS.md`) |
+| `conformance/unify/A9B_ENCOUNTER1_STAKE.md` | A9b-1: the lone beat at the engine's cadence, and two walkers under one meeting rule (ENCOUNTER-1). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 4, mend 2 and N1) | 2026-12-19 | `0b819434` | read (`A9B_ENCOUNTER1_RESULTS.md`) |
 | `conformance/unify/B14A_SPECIES_STAKE.md` | B14a: the species set S, its membership, its extension and its plug into B16a. FROZEN 2026-12-19 under the research lead's standing approval | 2026-12-19 | `19c80c22` | read (`B14A_SPECIES_RESULTS.md`) |
 | `conformance/unify/B16A_CONE_THEOREM_STAKE.md` | B16a: the cone theorem with residuals (CONE-WITHIN). FROZEN 2026-12-18 by the research lead's word | 2026-12-18 | `530c4e2b` | read (`B16A_CONE_WITHIN_RESULTS.md`) |
 | `conformance/unify/BANDPRICE_DIAL1_STAKE.md` | BANDPRICE-DIAL-1 stake: the band price under a one-direction drive, uniform (arm H), electron only (arm E) and windowed (arm W) | 2026-12-03 | `06a944a0` | unread |
@@ -1195,7 +1197,7 @@ Each frozen stake the paper cites, with its freeze commit and date, and whether 
 | `conformance/unify/WORLDS_CENSUS1_STAKE.md` | WORLDS-CENSUS-1 stake | 2026-12-04 | `7618568d` | unread |
 | `engine/kernel/KBENCH1_STAKE.md` | KBENCH-1: the kernel against the Rust ladder, side by side, tier by tier (stake) | 2026-12-04 | `3c0b45f2` | unread |
 
-35 stakes: 34 frozen, 12 read, 16 frozen and unread, 7 sealed.
+36 stakes: 35 frozen, 13 read, 16 frozen and unread, 7 sealed.
 
 ## Appendix D. Dependencies
 
@@ -1279,10 +1281,11 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Proposition 4.10 (The species set) | Theorem 4.9 (stated); Proposition 4.14 (witness); Theorem 2.6 (witness); Theorem 2.18 (witness) |
 | Theorem 4.11 (A contact applied once does not turn) | Theorem 2.20 (stated, witness); Theorem 2.18 (witness); Theorem 2.6 (witness) |
 | Computation C.5 (HOP-READ-1) | Definition 1.10 (stated); Theorem 2.6 (stated) |
+| Computation C.6 (The meeting at the engine's cadence, A9b-1) | Definition 1.10 (stated); Theorem 2.27 (stated); Theorem 2.29 (stated); Theorem 2.6 (witness); Theorem 2.18 (witness) |
 | Theorem 4.12 (No lone third) | Theorem 2.7 (stated); Definition 1.1 (Lean) |
 | Proposition 4.13 (The origin does not turn) | Theorem 2.7 (stated); Theorem 2.23 (stated); Definition 1.13 (Lean) |
 | Proposition 4.14 (Independent stiffness) | Theorem 4.9 (stated) |
-| Computation C.6 (M1) | none |
+| Computation C.7 (M1) | none |
 | Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering) | Theorem 2.16 (stated); Identification 3.7 (stated) |
 | Prediction 5.2 (The two gaps) | Theorem 2.16 (stated) |
 | Prediction 5.3 (The neutrino ordering) | Theorem 2.16 (stated) |

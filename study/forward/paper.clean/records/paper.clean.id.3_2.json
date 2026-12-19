@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.2 (Thirds are charge): the mathematical object: the orbit's shares $1/3, 2/3$, Theorem 2.7; named as: electric charge in units of the proton's; the test that would confirm it: the conserved current normalised to the word charges, and its charged pole; owner: B17a, B5, B9; A12.",
+ "says": "Identification 3.2 (Thirds are charge): the mathematical object: the orbit's shares $1/3, 2/3$, Theorem 2.7; named as: electric charge in units of the proton's (charge as a count over three: Harari 1979, Shupe 1979, a convergent finding); the test that would confirm it: the conserved current normalised to the word charges, and its charged pole; owner: B17a, B5, B9; A12.",
  "about": {
   "what": "world",
   "name": "Identification 3.2 (Thirds are charge)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 423, draft for the research lead of 2026-12-19, not posted. The test that decides it: conserved current and charged pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 489, draft for the research lead of 2026-12-19, not posted. The test that decides it: conserved current and charged pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 423, {#id:3.2}"
+     "at": "line 489, {#id:3.2}"
     }
    },
    "how": "the paper states it (Identification 3.2, mark ○)"

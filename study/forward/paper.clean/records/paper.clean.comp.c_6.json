@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Every one of the 23 formal names papers I to III cite resolves, builds and prints the standard axioms or fewer. Of 42 computations, 38 ran twice with every rerun equal to its first pass. III-rate's default build reproduces its record byte for byte on Linux CI, sha256 `6a828143...`; the builds with fused multiply-add and with the platform maths library do not. On arm64 macOS it gives 1184 of 1296 modes, one ulp of the platform's sine at two arguments. Owed for M1: formal statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03, DISC-04-weight) and F8's first run, CONTACT-EQUIV-1.",
+ "says": "On the box $\\mathbb Z_3^3$ with the engine's reader, fifteen steps at $\\pi/60$ a step, the kept reader's state differs from a fresh reader after every step and from one read a frame at 52 of the 52 lone starts with $k \\neq 0$. Two walkers under one meeting rule, fixed before computing, hold a joint at 17 of 17 product starts, and their two readers record it: exactly, in $\\mathbb Q(\\zeta_{120})$, the joint of the pair's state $J_1 = 1.52418135833546504030 \\times 10^{-2}$ at input 5 and the joint of the two readers' record $J_2 = 5.46785637931058549809 \\times 10^{-5}$ at input 10; every product description holds both at zero. With the step blind to spin, $J_2$ is zero at 17 of 17 while $J_1$ is not. Each of four other meeting times, at the crossing, once a frame, at the beat's end and in sequence, gives a different outcome at 17 of 17. Every gate is green and every plant convicted; three runs agree, the staked order, the reversed order and a blind second instrument.",
  "about": {
   "what": "model",
-  "name": "Computation C.6 (M1)"
+  "name": "Computation C.6 (The meeting at the engine's cadence, A9b-1)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 586, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 612, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 586, {#comp:C.6}"
+     "at": "line 612, {#comp:C.6}"
     }
    },
    "how": "the paper states it (Computation C.6, mark ◇)"
@@ -32,8 +32,8 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
-     "path": "conformance/m1/REPLAY_RESULTS.md",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "path": "conformance/unify/A9B_ENCOUNTER1_RESULTS.md",
      "at": "the results document"
     }
    },
@@ -44,48 +44,45 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
-     "path": "conformance/m1/PASS_EQUALITY.tsv",
+     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "path": "conformance/unify/a9b_encounter/logs/compare.txt",
      "at": "the whole file"
     }
    },
-   "how": "replay: M1's two passes on this Mac, line by line (27 byte-equal, 11 equal apart from elapsed times)"
-  },
-  {
-   "role": "run",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
-     "path": "conformance/m1/iii_rate/CI_RUN_50491004804.log",
-     "at": "line 11"
-    }
-   },
-   "how": "replay: the III-rate replay on Linux CI, REPRODUCED (byte-equal to the record)"
+   "how": "replay: run 1 (staked order), run 2 (reversed) and the blind second instrument compared: 726 of 726 certificate residues identical, 607 of 607 rows within 2 eps"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
-     "path": "conformance/m1/M1_STANDING.md",
-     "at": "the document"
+     "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+     "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+     "at": "head: frozen 2026-12-19"
     }
    },
-   "how": "the paper reads the result from it"
+   "how": "the stake, frozen 2026-12-19 at 0b819434; read by conformance/unify/A9B_ENCOUNTER1_RESULTS.md"
   },
   {
-   "role": "source",
+   "role": "rests_on",
    "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
-     "path": "conformance/m1/iii_rate/CI_RUN_50491004804.log",
-     "at": "the document"
-    }
+    "record": "paper.clean.def.1_10"
    },
-   "how": "the paper reads the result from it"
+   "how": "the paper's marker: uses def:1.10"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_27"
+   },
+   "how": "the paper's marker: uses thm:2.27"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_29"
+   },
+   "how": "the paper's marker: uses thm:2.29"
   }
  ],
  "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",

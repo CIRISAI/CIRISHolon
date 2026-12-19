@@ -164,10 +164,16 @@ theorem within_of_entries (C : Matrix (Fin 3) (Fin 3) ℝ) (c2 f : ℝ)
         and one read of the pair `ZE`, `ZB` used for every `s`;
     (b) the reader of an instantiation is the forced reader, one reader kept across the
         beat and turned at every hop, at a fixed start;
-    (c) no member's `x`, `t` or `D` may be DEFINED from `ZB / ZE` (`own_pair_cross_zero`:
-        such a member's cross conjunct is empty);
-    (d) `c²` is the read ratio `ZB / ZE`, not a true speed, and its error is common to
-        every `R_s` (`cross_pair_shift`);
+    (c) a member whose `(x, t)` is literally the pair's own `(ZB, ZE)` has cross residual
+        0, so its cross conjunct is empty (`own_pair_cross_zero`, which states that literal
+        case only); the wider ban, that no member's `x`, `t` or `D` be defined from
+        `ZB / ZE` in any way, is an obligation on the instantiation, stated by no theorem
+        here (B16a amendment 1);
+    (d) `c²` is the read ratio `ZB / ZE`, not a true speed. Replacing the read pair by one
+        whose ratio is `(1 + κ)` times it divides one member's `1 + R` by `1 + κ`
+        (`cross_pair_shift`: one member, two pairs). `κ` names neither `x` nor `t`, so the
+        same `κ` acts on every member when the statement is applied to each; no statement
+        here has two members and a common error (B16a amendment 1);
     (e) no residual is assumed small: for large residuals the theorem holds and says
         nothing useful. -/
 theorem cone_within {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)

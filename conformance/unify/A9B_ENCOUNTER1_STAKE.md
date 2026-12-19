@@ -1,4 +1,4 @@
-# A9b-1: the lone beat at the engine's cadence, and two walkers under one meeting rule (ENCOUNTER-1). DRAFT 4 (mend 2 and N1), not frozen
+# A9b-1: the lone beat at the engine's cadence, and two walkers under one meeting rule (ENCOUNTER-1). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 4, mend 2 and N1)
 
 DRAFT 4: draft 3 (the second mend, 44e62ab4) with the one defect its reader found (N1, section 16) fixed. Not frozen. No run has been made. Draft 1 (bdca9cf3) was written 2026-12-19 by the
 forward study of GANTT task A9b (`GANTT.md:127`), step 3 (stake). Three readers who had not seen it attacked it
@@ -37,8 +37,8 @@ of the smallest case: two walkers, one beat, one rule for what happens when they
 task: A9b
 experiment: found.a9b.encounter
 part: A9b-1 (first). A9b-2 follows: the term at occupancy three by exact enumeration on Z_3^3, the occupancy-graded space and the lone restriction derived on it, the word charge, the record's full pair contact, and the finite-density state written down (section 12)
-status: DRAFT 4 (mend 2 and N1), not frozen; draft 3 read (one defect, N1, fixed here)
-frozen_at: at freeze (the commit that carries the frozen text, committed alone)
+status: FROZEN 2026-12-19 (the text is draft 4, mend 2 and N1); draft 3 read (one defect, N1, fixed in draft 4; the fix checked by the session lead)
+frozen_at: the commit that carries this line, committed alone
 model: walkers on the box Z_3^3 (periodic), spin one half, one word, labelled; the beat is the fifteen hops of OrderBlind.subs (axis, weight) in time order; the hop on axis a of weight w is the spin-conditioned shift as a unitary (spin +1 along a moves +w cells along a, spin -1 moves -w); after each hop the read exp(-i theta A (x) sigma_x), A the spin along n = (1,1,1)/sqrt 3, on the walker's own reader bit, kept across the beat, started at false, traced at the beat's end (HAND9_STAKE.md:36-44); theta = pi/60 at every hop (the lead's word of 2026-12-15: equal shares); lambda = 1
 meeting_rule: MEET-READ, stated before anything is computed: when two walkers are at one site after a hop, each is read by the other, the other's colour spin in the reader's place: exp(-i kappa A (x) A) on the two spins; the identity when they are at different sites; kappa = theta = pi/60 at every hop where they share a site; order within a hop: both hop together, then the meeting, then the reads. "Meet" is: the same site after the same hop, both walkers having hopped. a crossing (two walkers exchanging positions within one hop) is not a meeting, nor is lying on the hop's line after the hop (CROSS's set, which holds every crossing and also pairs that did not cross); two visits to one site at different hops are not a meeting; a meeting between one walker's hop and the other's is not the rule (it is MEET-WHEN's SEQ)
 inputs: the seventeen product starts, in staked order (EncounterDraft.pairInputs): indices 0-15 nest k1 in {0, (1,0,0)}, s1 in {+z, -z}, k2 in {0, (1,0,0)}, s2 in {+z, -z}, outermost first; index 16 the generic input, walker 1 at k = (1,1,2) with spin +x, walker 2 at k = (1,2,2) with spin +y; k an integer triple mod 3 meaning the momentum (2 pi/3) k; both readers at false

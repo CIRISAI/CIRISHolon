@@ -2,6 +2,7 @@
 # Former overview rows SM29–SM38 cite the archived table they describe. Gate: Audit/claims_audit.py.
 # notlean: PAIR_A PAIR_B diag_dev ASTRA_SCREEN1_RESULTS ITEM3_BARYO_GATE_RESULTS
 # notlean: arguments of the commands Appendix C of papers/one_walk/one_walk.tex lists: GATES_GREEN yu_scan frame_derive
+# notlean: arguments of the commands Appendix C of papers/I.md lists: period_speeds1 mass_period1
 # The method is FormalGen's source review (Marom and Buehler, arXiv 2611.41809), applied by hand on 2026-12-08:
 # a claim is PROVED only where its theorem says what the claim says. Findings F1 to F12 are that review's;
 # F13 is added here. Status: PROVED, NARROWER (what is missing in `note`), ABSENT (candidate in `note`), RUN, OWED.

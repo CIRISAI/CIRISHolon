@@ -26,7 +26,7 @@ These parts read only Study's formats or file shapes that any project using the 
 | Study's chain of goals | `study.mjs`, `goals.mjs` | reads Study's `harness/studies.json`, `docs/data/index.json`, `harness/conclusions.json`, read only; hangs the project's milestones under Study's studies, never merged with Study's own answer | the project's mission id in Study |
 | Pictures | `taskpic.mjs`, `picture.mjs` | self-contained SVG, PNG by headless Chrome; red, amber and green kept for strength alone (a test fails on any other use) | the Chrome path |
 | Owed tests | `owed.mjs` (on main) | reads the owed-test records back: a test line and tag under each identification and prediction in `--paper`, and `--owed` grouping every owed test as math, computation, measurement; it weighs no leg | the record prefix |
-| Landing a paper | `paper_land.mjs` | lands papers in the one order that keeps every citation true (the records rebuilt at a clean commit and committed alone, then every appendix generated at the records' commit, pasted, the PDF rebuilt, the papers committed together) and checks landed papers at a commit or a tag: the appendices name one clean commit in the history, only the papers differ since, the body is the same there, every commit a record cites holds the same body, the PDF names the same commit | the records folder (`--records`), the statements command (`--statements`), the two marker lines of a paper |
+| Landing a paper | `paper_land.mjs` | lands papers in the one order that keeps every citation true (a rehearsal that commits nothing unless the papers, their PDFs and the project's gates pass; the records rebuilt at a clean commit and committed alone; then every appendix generated at the records' commit, pasted, the PDF rebuilt, the papers committed together) and checks landed papers at a commit or a tag: the appendices name one clean commit in the history, only the papers differ since, the body is the same there, every commit a record cites holds the same body, the PDF names the same commit | `paper_land.records`, `paper_land.statements`, `paper_land.gates`; the two marker lines of a paper |
 | Tests | `test.mjs` | 81 tests on fixtures in a temporary folder | none |
 | The registration audit | `Audit/prereg_audit.py` (ported from CIRISOntology's) | refuses a freeze: every named proof resolves, every mistake touched is cited, every gate row has a numeric criterion or EXACT, every plant names where it acts | the mistake register's path, the Lean folder |
 | The pre-review check | `Audit/prereview_check.py` | checks a draft's own arithmetic before readers are asked: regions, plants landing where they must, branches covering every outcome | none beyond the convention |
@@ -71,6 +71,7 @@ Every key below is in `tools/evidence/config.json` today.
 | `goals.study_mission`, `goals.papers_study` | its place in Study's chain of goals | its mission id |
 | `predictions.nature_words` | words that mark a prediction decided by nature | its own (data sets, benchmarks, releases) |
 | `paper_statements.prefix`, `paper_statements.paper` | the paper and its record prefix | its paper |
+| `paper_land.records`, `paper_land.statements`, `paper_land.gates` | the folder of the paper's records, the step that rebuilds and checks them, and the commands that must pass on the papers as they would land | its records folder, its own step, its audits |
 | `appendix.questions` | a plain question per registration | its own |
 | `picture.chrome` | the Chrome path | its machine's |
 | `luck` | the chance below which a traced number counts as found | default works |
@@ -89,7 +90,7 @@ without editing it.
 | `legs.mjs` line 198, `clusters.mjs` line 371 | a task is read after `GANTT.md` | use `task_pattern` |
 | `brief.mjs`, `clusters.mjs`, `chain2.mjs` | the word "steelman" in printed text | `labels.claims` |
 | `Audit/prereg_audit.py` | `conformance/gravity/MISFITS.md`, `lean/CIRISHolon/` | `--register`, `--lean` arguments |
-| `paper_land.mjs` (its `RECORDS` default), `paper_statements.sh` | the records folder `study/forward/paper.clean/records`, the generator `study/forward/paper.clean/make_records.mjs` and the paper `papers/one_walk/one_walk.tex` | `paper.records`, `paper.generator`, `paper.path`; today the first two are the options `--records` and `--statements` |
+| `paper_statements.sh` | the generator `study/forward/paper.clean/make_records.mjs`, the records folder beside it and the paper `papers/one_walk/one_walk.tex` | read `paper_statements.paper`, and a `paper_statements.generator` key |
 
 ## CIRISOntology
 

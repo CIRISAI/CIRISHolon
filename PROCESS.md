@@ -145,11 +145,13 @@ criterion, a bar changed after a look, a ruling on a sealed stake, a DOI, or any
   uses. Code reads it.
 - **Generated appendices.** F (formal declarations), C (computations), P (registrations), D (dependencies), made by
   `--appendix` at a named commit and pasted unedited; their first line names the commit.
-- **Landing, in this order.** The body is final and committed. The records are rebuilt at that commit and committed
-  alone. The appendices are generated at the records' commit, pasted, the PDF rebuilt, and the papers committed
-  together. `paper_land.mjs` does the three steps and refuses a tree with changes not committed. Appendices or records
-  made while the tree holds changes name a commit at which the paper's text is not the text they were made from: on
-  2026-12-19 the appendices said so in the paper and 168 citations in the records named lines that did not resolve.
+- **Landing, in this order.** The body is final and committed. The landing is rehearsed: the appendices generated
+  and pasted, the PDF rebuilt, the gates run (the claims audit), and every file put back, so a refusal commits
+  nothing. The records are rebuilt at that commit and committed alone. The appendices are generated at the records'
+  commit, pasted, the PDF rebuilt, and the papers committed together. `paper_land.mjs` does these steps and refuses a
+  tree with changes not committed. Appendices or records made while the tree holds changes name a commit at which the
+  paper's text is not the text they were made from: on 2026-12-19 the appendices said so in the paper and 168
+  citations in the records named lines that did not resolve.
 - **The tag.** The paper cites an archived snapshot: the git tag (`one-walk` for `papers/one_walk/one_walk.tex`). The
   branch is merged with a merge commit, never a squash, and the tag sits on the merge. Between the commit the
   appendices name and the tag only the papers differ, so its Lean, code and records are the tag's;

@@ -216,6 +216,104 @@
     "at": "CIRISAI/CIRISHolon 0b8194346062e55f405bee1e14f44e1060a8cf94 conformance/unify/A9B_ENCOUNTER1_STAKE.md, the stake block, rule.MEET-WHEN; section 5 (C-WHEN) and section 6"
    },
    "how": "the frozen text (unchanged since the freeze)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.model_read"
+   },
+   "how": "the read: one kept reader per walker at pi/60 a hop"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.starts"
+   },
+   "how": "the starts the rule is read over"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.class_rule"
+   },
+   "how": "NONZERO and Z2 as read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.bars"
+   },
+   "how": "the eps each class uses"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.controls"
+   },
+   "how": "the controls that must hold before the rule is read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g1"
+   },
+   "how": "gate G1 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g2"
+   },
+   "how": "gate G2 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g3"
+   },
+   "how": "gate G3 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g4"
+   },
+   "how": "gate G4 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g6"
+   },
+   "how": "gate G6 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g7"
+   },
+   "how": "gate G7 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g8"
+   },
+   "how": "gate G8 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.meet_rule"
+   },
+   "how": "MEET-READ, the rule each alternative is compared with"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.meet_when"
+   },
+   "how": "the four alternatives CROSS, FRAME, END, SEQ"
   }
  ]
 }

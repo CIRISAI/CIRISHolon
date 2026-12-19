@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.3 (Read first is antimatter)"
  },
- "when": "WHAT: the CPT map and its discarded-state witness on the interacting walk. CONFIRMS: on the interacting walk the CPT map carries the frame run backward to the frame read first, and its discarded-state witness shows it. KILLS: on the interacting walk the CPT image of the frame run backward differs from the frame read first. DECIDED BY: CPT on the interacting walk. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 753; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
+ "when": "WHAT: the CPT map and its discarded-state witness on the interacting walk. CONFIRMS: on the interacting walk the CPT map carries the frame run backward to the frame read first, and its discarded-state witness shows it. KILLS: on the interacting walk the CPT image of the frame run backward differs from the frame read first. DECIDED BY: CPT on the interacting walk. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 753; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 753, {#id:3.3}"
     }
@@ -40,6 +40,30 @@
     "record": "paper.clean.thm.4_7"
    },
    "how": "done: Theorem 4.7, the antiparticle's frame takes the shares in the opposite step order (Locks.antiparticle_frame)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "antiRun_local_law, line 280 (theorem)"
+    }
+   },
+   "how": "done: WalkCurrent.antiRun_local_law, the local conservation law holds in the read-first order (antiRun), the order of the antiparticle's frame: the proved part of the test where the read-first order is used (ledger OW-WalkCurrent-read: derived, NARROWER; scope: on-site isometric reads commuting with Q only; the reader-dilated read (a channel on V) and the contact are not covered; the interacting walk's current is owed)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 753"
+    }
+   },
+   "how": "owed: the CPT map and its discarded-state witness on the interacting walk (the reader-dilated read and the contact)"
   }
  ],
  "native": {

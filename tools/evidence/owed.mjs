@@ -12,7 +12,7 @@ export const OWED_RULES = [
   ["owed test", "a statement whose native label starts \"owed test\" (make_records.mjs writes them as PREFIX.test.<kind>_<number>[.<part>]): kind question, strength open, or kind proof when a proof already meets it; its `tests` link names the result it decides"],
   ["fields", "its `when` holds WHAT, CONFIRMS, KILLS, DECIDED BY and REGISTERED, each a labelled sentence; its native label holds the group (math: a Lean statement not yet proved; computation: a run on the engine; measurement: an experiment on nature) and the state"],
   ["state", "open: no registration decides it; registered: a frozen stake decides it and is not read (a sealed one by its question only); read: met or missed, from a proof or a read registration"],
-  ["done so far", "its grounds whose how starts \"done:\": a proved or run part of the test, on record already"],
+  ["done so far", "its grounds whose how starts \"done:\": a proved or run part of the test, on record already; \"owed:\" names the part still owed, \"slot:\" a file the generator waits for"],
   ["rests on it", "the tested result and every result of the paper whose marker uses it, at any depth"],
   ["leg rule", "unchanged: no colour is computed here, and the --paper colours are the leg rules' alone"],
 ];
@@ -63,16 +63,25 @@ export function collectTests(recs) {
   return all.filter(isOwedTest).map((s) => {
     const F = whenFields(s.when);
     const { groups, state } = testState(s);
-    const done = (s.grounds || []).filter((g) => /^done:/.test(g.how || "")).map((g) => g.how.replace(/^done:\s*/, ""));
+    // done grounds that differ only in the Lean name they lead with print once, the names joined
+    const done = [], byTail = new Map();
+    for (const g of (s.grounds || []).filter((x) => /^done:/.test(x.how || ""))) {
+      const h = g.how.replace(/^done:\s*/, ""), m = /^([A-Z][\w']*\.[\w'.!?]+), ([\s\S]*)$/.exec(h);
+      if (!m) { done.push(h); continue; }
+      if (!byTail.has(m[2])) { byTail.set(m[2], []); done.push({ tail: m[2] }); }
+      byTail.get(m[2]).push(m[1]);
+    }
+    for (let k = 0; k < done.length; k++) if (typeof done[k] === "object") done[k] = `${byTail.get(done[k].tail).join(", ")}: ${done[k].tail}`;
     const slots = (s.grounds || []).filter((g) => /^slot:/.test(g.how || "")).map((g) => g.how.replace(/^slot:\s*/, ""));
+    const owedHalf = (s.grounds || []).filter((g) => /^owed:/.test(g.how || "")).map((g) => g.how.replace(/^owed:\s*/, ""));
     const reg = (s.grounds || []).filter((g) => /^registered:/.test(g.how || "")).map((g) => g.how.replace(/^registered:\s*/, ""));
-    return { id: s.id, says: s.says, kind: s.kind, about: s.about && s.about.name, groups, state, tag: tagOf(state), F, done, slots, reg, tests: testsOf.get(s.id) || [] };
+    return { id: s.id, says: s.says, kind: s.kind, about: s.about && s.about.name, groups, state, tag: tagOf(state), F, done, slots, owedHalf, reg, tests: testsOf.get(s.id) || [] };
   }).sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
 }
 
 export function testLine(t) {
   const F = t.F;
-  return `test owed: ${F.WHAT || t.says}; decided by ${F["DECIDED BY"] || "-"}; confirmed by ${F.CONFIRMS || "-"}; killed by ${F.KILLS || "-"}; registered: ${t.reg.length ? t.reg.join("; ") : "not registered"}; done so far: ${t.done.length ? t.done.join("; ") : "nothing on record"}${t.slots.length ? `; waiting: ${t.slots.join("; ")}` : ""}`;
+  return `test owed: ${F.WHAT || t.says}; decided by ${F["DECIDED BY"] || "-"}; confirmed by ${F.CONFIRMS || "-"}; killed by ${F.KILLS || "-"}; registered: ${t.reg.length ? t.reg.join("; ") : "not registered"}; done so far: ${t.done.length ? t.done.join("; ") : "nothing on record"}${t.owedHalf.length ? `; still owed: ${t.owedHalf.join("; ")}` : ""}${t.slots.length ? `; waiting: ${t.slots.join("; ")}` : ""}`;
 }
 
 // a compared prediction's read, from the paper's own words (no record: the paper reads it)
@@ -146,6 +155,7 @@ export function renderOwed(V) {
       L.push(`      settles: confirmed by ${t.F.CONFIRMS || "-"}; killed by ${t.F.KILLS || "-"}`);
       L.push(`      registered: ${t.reg.length ? t.reg.join("; ") : "not registered"}`);
       if (t.done.length) L.push(`      done so far: ${t.done.join("; ")}`);
+      if (t.owedHalf.length) L.push(`      still owed: ${t.owedHalf.join("; ")}`);
       if (t.slots.length) L.push(`      waiting: ${t.slots.join("; ")}`);
       L.push(`      rests on it: ${[...t.testedLabels, ...t.restsOn].join(", ") || "-"}`);
     }

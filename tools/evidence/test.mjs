@@ -1659,7 +1659,10 @@ test("owed tests: --paper keeps every colour (an owed test is never a tie) and p
   ];
   const tests = [
     T("paper.clean.test.id_3_1", "owed test; group: computation; state: registered", "WHAT: the cone on every species. CONFIRMS: one cone. KILLS: two cones. DECIDED BY: a run. REGISTERED: CONE (frozen). Stated in paper.md.", [on("paper.clean.thm.2_1", "done: Theorem 2.1, the proved half"), { role: "source", ref: P("CONE_STAKE.md", "head"), how: "registered: CONE_STAKE, frozen 2026-12-01 at ffffffff; not read" }]),
-    T("paper.clean.test.id_3_2", "owed test; group: math, computation; state: open", "WHAT: the current. CONFIRMS: conserved. KILLS: not conserved. DECIDED BY: a proof. REGISTERED: not registered.", [{ role: "mentions", ref: P("paper.md", "line 4"), how: "slot: lean/CIRISHolon/Current.lean is not in this tree" }]),
+    T("paper.clean.test.id_3_2", "owed test; group: math, computation; state: open", "WHAT: the current. CONFIRMS: conserved. KILLS: not conserved. DECIDED BY: a proof. REGISTERED: not registered.", [{ role: "mentions", ref: P("paper.md", "line 4"), how: "slot: lean/CIRISHolon/Current.lean is not in this tree" },
+      { role: "proof", ref: P("lean/CIRISHolon/Walk.lean", "top_speed, line 3"), how: "done: Walk.law_a, the local law (ledger X: derived, NARROWER)" },
+      { role: "proof", ref: P("lean/CIRISHolon/Walk.lean", "top_speed, line 3"), how: "done: Walk.law_b, the local law (ledger X: derived, NARROWER)" },
+      { role: "mentions", ref: P("paper.md", "line 4"), how: "owed: the interacting walk's current" }]),
     T("paper.clean.test.pred_5_1", "owed test; group: measurement; state: open", "WHAT: the value 33. CONFIRMS: 33 found. KILLS: three sigma off. DECIDED BY: the first result at 0.5 %. REGISTERED: not registered."),
     // an owed part of a computation whose done half is a proof: tied, it would lend the computation a checked theorem
     T("paper.clean.test.comp_c_1.owed", "owed test; group: math; state: open", "WHAT: prove the rest. CONFIRMS: proved. KILLS: refuted. DECIDED BY: a proof. REGISTERED: not registered.", [{ role: "proof", ref: P("lean/CIRISHolon/Walk.lean", "top_speed, line 3"), how: "done: the half proved" }]),
@@ -1681,7 +1684,8 @@ test("owed tests: --paper keeps every colour (an owed test is never a tie) and p
   const out = renderPaperColours(V).join("\n");
   assert.match(out, /thick green, id \[test registered\] paper\.clean\.id\.3_1/);
   assert.match(out, /test owed: the cone on every species; decided by a run; confirmed by one cone; killed by two cones; registered: CONE_STAKE, frozen 2026-12-01 at ffffffff; not read; done so far: Theorem 2\.1, the proved half/);
-  assert.match(out, /waiting: lean\/CIRISHolon\/Current\.lean is not in this tree/);
+  assert.match(out, /done so far: Walk\.law_a, Walk\.law_b: the local law \(ledger X: derived, NARROWER\); still owed: the interacting walk's current; waiting: lean\/CIRISHolon\/Current\.lean is not in this tree/);
+  assert.equal(row("id:3.2").colour, before.rows.find((r) => r.label === "id:3.2").colour); // a test's done proofs lend the reading nothing
   assert.equal(row("comp:C.1").colour, "amber"); // tied, the owed test's proof would have made it thick green
   assert.equal(collectTests(L.m._g.rec).length, 4);
   const O = buildOwed({ recs: L.m._g.rec, paper: path.join(dir, "paper.md"), tree: dir });

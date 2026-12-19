@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.4 (The three neutrino masses and their sum)"
  },
- "when": "WHAT: the value 2.24, 8.96, 50.17 meV; sum 61.37 meV (freedom: given m_1 = ρ_Λ^1/4, the measured horizon (Identification 3.7)). CONFIRMS: the deciding result agrees with 2.24, 8.96, 50.17 meV; sum 61.37 meV, short of every kill below. KILLS: the sum outside 60.6 to 62.1 meV at 5 sigma in each of two independent combinations of data. DECIDED BY: a fit with the measured gaps held that resolves the 2.6 meV between 61.37 and 58.75 meV. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 1107; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value 2.24, 8.96, 50.17 meV; sum 61.37 meV (freedom: given m_1 = ρ_Λ^1/4, the measured horizon (Identification 3.7)). CONFIRMS: the deciding result agrees with 2.24, 8.96, 50.17 meV; sum 61.37 meV, short of every kill below. KILLS: the sum outside 60.6 to 62.1 meV at 5 sigma in each of two independent combinations of data. DECIDED BY: a fit with the measured gaps held that resolves the 2.6 meV between 61.37 and 58.75 meV. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1107; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1107, {#pred:5.4}"
     }

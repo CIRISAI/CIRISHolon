@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildAppendix } from "../../../tools/evidence/appendix.mjs";
+import { buildAppendix, leanDecls, resolveDecl } from "../../../tools/evidence/appendix.mjs";
 import { theoremOf } from "../../../tools/evidence/graph.mjs";
 import { texFields } from "../../../tools/evidence/owed.mjs";
 
@@ -25,6 +25,9 @@ const PAPER = (cfg.paper_statements || {}).paper || "papers/one_walk/one_walk.te
 const TEX = /\.tex$/.test(PAPER);
 const X = buildAppendix({ tree: TREE, paper: path.join(TREE, PAPER), cfg: cfg.appendix || {} });
 const lines = fs.readFileSync(path.join(TREE, PAPER), "utf8").split("\n");
+const LD = leanDecls(TREE, cfg.appendix || {});
+const ROOTTEXT = fs.readFileSync(path.join(TREE, (cfg.appendix || {}).lean_root || "lean/CIRISHolon.lean"), "utf8");
+const rootHas = (mod) => !!mod && new RegExp(`^import CIRISHolon\\.${mod.replace(/\./g, "\\.")}\\s*$`, "m").test(ROOTTEXT);
 
 const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Remark: "rem", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
 const idOf = (kind, number) => `paper.clean.${KIND[kind]}.${number.toLowerCase().replace(/\./g, "_")}`;
@@ -231,9 +234,11 @@ const TESTS = {
   "id:3.1": { group: ["computation"], confirms: "Z_x Z_E = Z_B Z_t on every member of the species set within the residual bound of Theorem 4.1, with the charged and the transverse pole each identified on the walk, and the common speed at the causal bound of one cell a frame", kills: "a species whose cone differs from the others beyond its residual bound (two cones), or a common speed above the causal bound",
     done: [["thm:4.1", "the cone within residuals (ConeQuant.cone_within, B16a frozen 2026-12-18 and read): the proved half of \"one cone for every species\""], ["prop:4.2", "the species set declared (B14a frozen 2026-12-19 and read): no member filled, neither pole yet identified on the walk"], ["prop:4.3", "independent stiffness: the cone leaves Z_B/Z_E free, so the gauge measurement is needed unless the gauge action is induced by the walk"]] },
   "id:3.2": { group: ["math", "computation"], confirms: "a local current conserved by the interacting walk whose charge on each of the sixteen words is the word's charge in thirds, and a pole of the walk that carries it", kills: "no conserved current of the interacting walk normalised to the word charges (a word whose conserved charge is off its third), or no charged pole",
-    done: [["thm:4.4", "no lone third: every group of three holds exact thirds and no lone held pattern does (0 of 108)"], ["prop:4.5", "the origin does not turn"]], slot: "lean/CIRISHolon/WalkCurrent.lean" },
+    done: [["thm:4.4", "no lone third: every group of three holds exact thirds and no lone held pattern does (0 of 108)"], ["prop:4.5", "the origin does not turn"]],
+    slot: { file: "lean/CIRISHolon/WalkCurrent.lean", rows: ["OW-WalkCurrent-local_law", "OW-WalkCurrent-read"], what: "an exact local continuity equation for the walk's step, frame and beat, conservation of the total, the same for every additive charge commuting with the spin rule, surviving an on-site read that commutes with the charge in both step orders: the proved half of the test", owed: "the reader-dilated read as a channel, the contact, and the interacting walk's current normalised to the word charges with its charged pole" } },
   "id:3.3": { group: ["math"], confirms: "on the interacting walk the CPT map carries the frame run backward to the frame read first, and its discarded-state witness shows it", kills: "on the interacting walk the CPT image of the frame run backward differs from the frame read first",
-    done: [["thm:4.6", "the adjoint order is antimatter's step order (Read.read_order_adj, WalkCPT.cpt_travel), on the free walk"], ["thm:4.7", "the antiparticle's frame takes the shares in the opposite step order (Locks.antiparticle_frame)"]] },
+    done: [["thm:4.6", "the adjoint order is antimatter's step order (Read.read_order_adj, WalkCPT.cpt_travel), on the free walk"], ["thm:4.7", "the antiparticle's frame takes the shares in the opposite step order (Locks.antiparticle_frame)"]],
+    slot: { file: "lean/CIRISHolon/WalkCurrent.lean", rows: ["OW-WalkCurrent-read"], only: ["antiRun_local_law"], what: "the local conservation law holds in the read-first order (antiRun), the order of the antiparticle's frame: the proved part of the test where the read-first order is used", owed: "the CPT map and its discarded-state witness on the interacting walk (the reader-dilated read and the contact)" } },
   "id:3.4": { group: ["computation"], confirms: "the interacting rule's sectors are the sixteen under the forced reading, and the physical observables of one generation map one to one onto them", kills: "a sector of the interacting rule outside the sixteen, or an observable of a generation that no word carries",
     done: [["thm:4.8", "the forced reading gives one Standard Model generation"], ["thm:4.9", "of 65,536 assignments only the forced one gives a generation"], ["comp:C.4", "SO10-FORCED-1, frozen 2026-12-19 and read: the ten registered statements hold (a proof check, not forward evidence)"]] },
   "id:3.5": { group: ["computation"], confirms: "the coefficient read at 1e-6 lies within twice its error of 32/9 (Conjecture 2.32 holds)", kills: "the coefficient read there lies more than twice its error from 32/9", reg: ["conj:2.32"],
@@ -308,11 +313,21 @@ for (const r of X.results) {
   const regs = T.reg ? [...new Set(T.reg.flatMap((l) => resultOf.get(l).stake))] : r.stake;
   const slotGrounds = [];
   if (T.slot) {
-    const f = path.join(TREE, T.slot);
+    const f = path.join(TREE, T.slot.file);
     if (fs.existsSync(f)) {
-      const code = fs.readFileSync(f, "utf8").split("\n");
-      code.forEach((l, i) => { const m = /^\s*theorem\s+([A-Za-z_][\w.'!?]*)/.exec(l); if (!m) return; const body = code.slice(i, i + 200).join("\n").split(/\n(?=\s*(theorem|def|lemma|end)\b)/)[0]; if (/\bsorry\b/.test(body)) return; slotGrounds.push({ role: "proof", ref: place(T.slot, `${m[1]}, line ${i + 1} (theorem)`), how: `done: ${path.basename(T.slot, ".lean")}.${m[1]}, a local conserved current: the proved half of the test` }); });
-    } else slotGrounds.push({ role: "mentions", ref: place(PAPER, `line ${r.line}`), how: `slot: ${T.slot} (the local conserved current, the proved half of this test) is not in this tree; the generator fills it when the file exists` });
+      // the ledger rows that hold the file's theorems (papers/CLAIMS.tsv: key, where, claim, statement, standing, Lean names,
+      // status, scope): each named theorem a proof ground, checked by Appendix F's rule; the row's status and scope beside it
+      const rows = fs.readFileSync(path.join(TREE, "papers/CLAIMS.tsv"), "utf8").split("\n").map((l) => l.split("\t")).filter((c) => T.slot.rows.includes(c[0]));
+      for (const c of rows) {
+        const names = c[5].split(",").map((x) => x.trim()).filter((x) => x && (!T.slot.only || T.slot.only.includes(x.split(".").pop())));
+        for (const n of names) {
+          const d = resolveDecl(LD, n);
+          const ok = d.decl && !/\bsorry\b/.test(d.decl.body) && rootHas(d.module);
+          slotGrounds.push({ role: ok ? "proof" : "mentions", ref: place(T.slot.file, `${n.split(".").pop()}, line ${d.decl ? d.decl.line : "?"} (theorem)`), how: ok ? `done: ${n}, ${T.slot.what} (ledger ${c[0]}: ${c[4]}, ${c[6]}; scope: ${c[7]})` : `slot: ${n} named by ledger ${c[0]} is ${d.decl ? "not checked here (sorry, or module outside the root)" : "not declared in this tree"}` });
+        }
+      }
+    } else slotGrounds.push({ role: "mentions", ref: place(PAPER, `line ${r.line}`), how: `slot: ${T.slot.file} (${T.slot.what}) is not in this tree; the generator fills it when the file exists` });
+    if (T.slot.owed) slotGrounds.push({ role: "mentions", ref: place(PAPER, `line ${r.line}`), how: `owed: ${T.slot.owed}` });
   }
   pushTest({ id, tested: r.label, about: r.kind === "Conjecture" ? "model" : "world",
     says: r.kind === "Prediction" ? `Owed: does the measurement that decides Prediction ${r.number} (${r.name}) find ${F.Number || what}?` : `Owed: ${what}, the test that decides ${r.kind} ${r.number} (${r.name}).`,

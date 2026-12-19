@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.13 (The three families)"
  },
- "when": "WHAT: the value three copies, one heavy; second light scale in the ratios 0.064813 : 0.52621 : 1 (freedom: none (Identification 3.6)). CONFIRMS: the deciding result agrees with three copies, one heavy; second light scale in the ratios 0.064813 : 0.52621 : 1, short of every kill below. KILLS: nothing in the walk breaks rank one (two families stay massless). DECIDED BY: the registered reading of the three light levels' ratios. REGISTERED: TURN_ONE2_STAKE (frozen 2026-12-15 at be0fad90, not read). Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 1179; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value three copies, one heavy; second light scale in the ratios 0.064813 : 0.52621 : 1 (freedom: none (Identification 3.6)). CONFIRMS: the deciding result agrees with three copies, one heavy; second light scale in the ratios 0.064813 : 0.52621 : 1, short of every kill below. KILLS: nothing in the walk breaks rank one (two families stay massless). DECIDED BY: the registered reading of the three light levels' ratios. REGISTERED: TURN_ONE2_STAKE (frozen 2026-12-15 at be0fad90, not read). Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1179; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1179, {#pred:5.13}"
     }

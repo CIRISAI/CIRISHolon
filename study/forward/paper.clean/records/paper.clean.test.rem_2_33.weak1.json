@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "the test of Remark 2.33 (Registered checks of the instrument)"
  },
- "when": "WHAT: WEAK-1 stake: the reversal amplitude carries SU(2) x U(1) charge. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: WEAK1_STAKE (frozen 2026-11-30 at e12be0fc, not read). Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 675; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: WEAK-1 stake: the reversal amplitude carries SU(2) x U(1) charge. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: WEAK1_STAKE (frozen 2026-11-30 at e12be0fc, not read). Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 675; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 675, {#rem:2.33}"
     }

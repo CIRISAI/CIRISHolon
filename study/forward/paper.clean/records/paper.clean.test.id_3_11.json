@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.11 (Origin words are leptons)"
  },
- "when": "WHAT: the carriers' reads at the origin. CONFIRMS: the carriers' reads at the origin give the two origin words the lepton doublet's charges and no colour. KILLS: a carrier's read at the origin gives an origin word colour, or charges other than the doublet's. DECIDED BY: the carriers' reads at the origin. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 809; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
+ "when": "WHAT: the carriers' reads at the origin. CONFIRMS: the carriers' reads at the origin give the two origin words the lepton doublet's charges and no colour. KILLS: a carrier's read at the origin gives an origin word colour, or charges other than the doublet's. DECIDED BY: the carriers' reads at the origin. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 809; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 809, {#id:3.11}"
     }

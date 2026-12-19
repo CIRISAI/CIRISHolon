@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.14 (The sealed questions about the early sky)"
  },
- "when": "WHAT: each sealed registration's own reading, by question only: the state at the walk's first frame that carries the large-scale scalar spectrum and its slope; the ladder of ripples a tripling turn gives; the ladder under the doubling history the walk can carry. CONFIRMS: each registration's own outcomes, sealed and not opened here. KILLS: each registration's own outcomes, sealed and not opened here. DECIDED BY: each sealed registration's own reading. REGISTERED: RIPPLES1_STAKE (sealed, by its question only; frozen 2026-12-08 at 0eaaf168, not read); RIPPLES2_STAKE (sealed, by its question only; frozen 2026-12-08 at f623eba8, not read); RIPPLES3_STAKE (sealed, by its question only; frozen 2026-12-08 at 3b60525e, not read). Stated in papers/one_walk/one_walk.tex on main at 6dcb090d, line 1189; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: each sealed registration's own reading, by question only: the state at the walk's first frame that carries the large-scale scalar spectrum and its slope; the ladder of ripples a tripling turn gives; the ladder under the doubling history the walk can carry. CONFIRMS: each registration's own outcomes, sealed and not opened here. KILLS: each registration's own outcomes, sealed and not opened here. DECIDED BY: each sealed registration's own reading. REGISTERED: RIPPLES1_STAKE (sealed, by its question only; frozen 2026-12-08 at 0eaaf168, not read); RIPPLES2_STAKE (sealed, by its question only; frozen 2026-12-08 at f623eba8, not read); RIPPLES3_STAKE (sealed, by its question only; frozen 2026-12-08 at 3b60525e, not read). Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1189; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6dcb090d96dbbb8b65e92b4bbde9a161a4b86638",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1189, {#pred:5.14}"
     }

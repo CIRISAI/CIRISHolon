@@ -3,3 +3,7 @@ enumerate2.mjs 51bbeac77db23bfa02d622b9c8015551def69656f1927bdc3321c366cd3a3c4d
 run2A ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)
 run2B ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)
 run2C ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)
+this pass, run 1 (as written, Node v26.3.0, nice -n 19, real 66.3 s): ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582, byte-equal to run2A (cmp)
+this pass, run 2 (ORDER=reversed, Node v26.3.0, nice -n 19): ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582, byte-equal to run 1 (cmp)
+this pass, P-M copy plants_g5/enumerate2_PM.mjs (permSign returning +1; the only line changed): 05491600386201caa8791bfbac19f3654fa4e248d2a732d9fa1ad8793307886a
+second Node major: not available (only Node 26.3.0 installed), recorded

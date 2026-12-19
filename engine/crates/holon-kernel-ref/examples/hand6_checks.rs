@@ -118,7 +118,7 @@ fn gz0(lam: f64) -> bool {
             sr, delta, rp.iter().map(|k| half_gap_f(form(), lam, *k)).fold(f64::INFINITY, f64::min), g);
         worst_excess >= -1e-12 && sr >= delta
     } else { worst_excess >= -1e-12 && bmin >= 0.95 };
-    let (rg, rd) = match form() { Form::F0 => (0.11104, 0.0687), Form::F3 => (0.73792, 0.26806), Form::F5 => (0.24369, 0.09440) };
+    let (rg, rd) = match form() { Form::F0 => (0.11104, 0.0687), Form::F3 => (0.73792, 0.26806), Form::F5 => (0.24369, 0.09440), Form::K9 | Form::K10 | Form::K11 => unreachable!() };
     let ok_ref = if lam == 1.0 { (g - rg).abs() <= 1e-4 && (delta - rd).abs() <= 1e-4 } else { true };
     println!("  g_lam {:.5} ({:.3e}) >= 0.05: {}; ridge clause: {}; at lam = 1 the survey's {} and {} within 1e-4: {}",
         g, g, if ok_g { "green" } else { "NOT READ" }, if ok_r { "green" } else { "RED" }, rg, rd, if ok_ref { "green" } else { "RED" });

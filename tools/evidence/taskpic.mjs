@@ -69,8 +69,8 @@ function keySvg(o, x, y, w, drawn, extra = []) {
     ["line", null, "line: the right needs the left"],
     ...extra,
   ];
-  // columns as wide as their longest label (about 8.3 px a character at 16 px); four if they fit, else three
-  const widthOf = (c) => { const ws = []; items.forEach((it, i) => { const k = i % c; ws[k] = Math.max(ws[k] || 0, 52 + it[2].length * 8.3 + 18); }); return ws; };
+  // columns as wide as their longest label (about 8 px a character at 16 px); four if they fit, else three
+  const widthOf = (c) => { const ws = []; items.forEach((it, i) => { const k = i % c; ws[k] = Math.max(ws[k] || 0, 52 + it[2].length * 8 + 14); }); return ws; };
   let cols = 4, cws = widthOf(4); if (cws.reduce((a, b) => a + b, 0) > w - 40) { cols = 3; cws = widthOf(3); }
   const spare = Math.max(0, (w - 40 - cws.reduce((a, b) => a + b, 0)) / cols); cws = cws.map((x) => x + spare);
   const colX = cws.map((_, k) => cws.slice(0, k).reduce((a, b) => a + b, 0));
@@ -102,7 +102,7 @@ function keySvg(o, x, y, w, drawn, extra = []) {
 // each held to its line budget (a cut is marked "…"; the brief carries every line whole). Returns the SVG and height.
 export function whyStrip(Y, W = 1500, top = 0) {
   if (!Y || Y.missing) return { svg: [], height: 0 };
-  const font = 16, lh = 20, n = chars(W - 56, font) + 8;
+  const font = 16, lh = 20, n = Math.floor((W - 56) / (font * 0.5)) - 4; // Helvetica runs about half an em a character
   const o = [`<rect x="12" y="${top + 8}" width="${W - 24}" height="HEIGHT" rx="8" fill="${INK.panel}" stroke="${INK.rule}" stroke-width="1.2"/>`];
   let y = top + 32;
   o.push(`<text x="24" y="${y}" font-size="18" font-weight="bold" fill="${INK.blue}">WHY THIS WORK</text><text x="${W - 24}" y="${y}" font-size="16" text-anchor="end" fill="${INK.soft}">each line with its source; the brief has them whole</text>`);
@@ -123,7 +123,8 @@ export function whyStrip(Y, W = 1500, top = 0) {
       o.push(`<text x="24" y="${y}" font-size="${font}" fill="${INK.text}">${runs.map((r) => r.k === "b" ? `<tspan font-weight="bold">${esc(r.w)}</tspan>` : r.k === "s" ? `<tspan fill="${INK.soft}">${esc(r.w)}</tspan>` : esc(r.w)).join("")}</text>`);
     }
   };
-  for (const l of Y.lines) item(`${l.n}.`, l.text, l.source, budget[l.n] || 1);
+  const short = (src) => src.replace(/harness\/studies\.json/g, "studies.json").replace(/ Requires columns, by code/, " Requires, by code");
+  for (const l of Y.lines) item(`${l.n}.`, l.text, short(l.source), budget[l.n] || 1);
   item("WHAT COUNTS:", Y.counts.text, Y.counts.source.replace(/; the generated rule is the research lead's/, "; generated: the lead's rule"), 3);
   const h = y - top + 14;
   o[0] = o[0].replace("HEIGHT", String(h - 8));
@@ -182,10 +183,14 @@ export function taskPicture(B, { drawn = "" } = {}) {
   if (!B.dependents.length) { body.push(`<text x="${rx}" y="${ry + 22}" font-size="17" fill="${INK.soft}">nothing waits on it</text>`); ry += 40; }
   if (B.dependents.length > 6) { body.push(`<text x="${rx}" y="${ry + 18}" font-size="16" fill="${INK.soft}">+${B.dependents.length - 6} more: ${esc(B.dependents.slice(6).map((b) => b.id).join(", "))}</text>`); ry += 30; }
   body.push(`<text x="${rx}" y="${ry + 26}" font-size="18" font-weight="bold" fill="${INK.text}">${B.behind} task${B.behind === 1 ? "" : "s"} behind it in all</text>`); ry += 56;
-  // lessons, in the right column: the misfits its stake and its neighbours' stakes register, the relational three always
-  body.push(`<text x="${rx}" y="${ry + 20}" font-size="20" font-weight="bold" fill="${INK.text}">LESSONS TO GUARD</text>`); ry += 30;
-  for (const l of B.lessons.slice(0, 6)) { body.push(`<text x="${rx}" y="${ry + 20}" font-size="16" fill="${INK.text}">${esc(fitWords(`${l.id}${l.from.includes("always") ? " (always)" : ` (${l.from.join(", ")})`}`, 1e9, chars(380, 16)))}</text>`); ry += 26; }
-  if (B.lessons.length > 6) { body.push(`<text x="${rx}" y="${ry + 20}" font-size="16" fill="${INK.soft}">+${B.lessons.length - 6} more (--brief)</text>`); ry += 26; }
+  // lessons: in whichever side column is shorter (the misfits its stake and its neighbours' register, the relational
+  // three always)
+  const leftSide = ly + 40 <= ry;
+  let lx0 = leftSide ? 20 : rx, lyy = leftSide ? ly + 20 : ry;
+  body.push(`<text x="${lx0}" y="${lyy + 20}" font-size="20" font-weight="bold" fill="${INK.text}">LESSONS TO GUARD</text>`); lyy += 30;
+  for (const l of B.lessons.slice(0, 6)) { body.push(`<text x="${lx0}" y="${lyy + 20}" font-size="16" fill="${INK.text}">${esc(fitWords(`${l.id}${l.from.includes("always") ? " (always)" : ` (${l.from.join(", ")})`}`, 1e9, chars(380, 16)))}</text>`); lyy += 26; }
+  if (B.lessons.length > 6) { body.push(`<text x="${lx0}" y="${lyy + 20}" font-size="16" fill="${INK.soft}">+${B.lessons.length - 6} more (--brief)</text>`); lyy += 26; }
+  if (leftSide) ly = lyy; else ry = lyy;
   // requires lines
   for (const y of leftBoxes) o.push(`<path d="M400,${y} C420,${y} 420,${taskMidY} ${cx},${taskMidY}" fill="none" stroke="${INK.soft}" stroke-width="2.5"/>`);
   for (const y of rightBoxes) o.push(`<path d="M${cx + cw},${taskMidY} C${cx + cw + 15},${taskMidY} ${rx - 15},${y} ${rx},${y}" fill="none" stroke="${INK.soft}" stroke-width="2.5"/>`);
@@ -194,27 +199,27 @@ export function taskPicture(B, { drawn = "" } = {}) {
   let y = Math.max(ly, cy, ry) + 24;
   o.push(`<rect x="12" y="${y}" width="${W - 24}" height="2" fill="${INK.faint}"/>`); y += 34;
   o.push(`<text x="20" y="${y}" font-size="20" font-weight="bold" fill="${INK.text}">ALREADY ON RECORD THAT BEARS ON ${esc(B.task)}  (strongest first; ${B.onRecord.length} in all)</text>`); y += 12;
-  const recs = B.onRecord.slice(0, 6);
+  const recs = B.onRecord.slice(0, 4);
   if (!recs.length) { o.push(`<text x="20" y="${y + 26}" font-size="17" fill="${INK.soft}">nothing tied yet: ask for --task ${esc(B.task)} after the plan's records land</text>`); y += 40; }
-  else { y += 8; o.push(`<text x="20" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">what it says</text><text x="760" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">kind</text><text x="980" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">where</text>`); y += 26; }
+  else { y += 8; o.push(`<text x="20" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">what it says</text><text x="760" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">kind</text><text x="1010" y="${y + 18}" font-size="16" font-weight="bold" fill="${INK.soft}">where</text>`); y += 26; }
   recs.forEach((r, i) => {
-    const ln = twoLines(r.label, chars(720, 17)), rh = 8 + ln.length * 21;
+    const ln = [fitWords(r.label, 1e9, Math.floor(730 / (17 * 0.5))).replace(/…+/g, "…")], rh = 8 + ln.length * 21;
     if (i % 2 === 0) o.push(`<rect x="14" y="${y + 2}" width="${W - 28}" height="${rh}" fill="${INK.panel}"/>`);
     ln.forEach((t, k) => o.push(`<text x="20" y="${y + 20 + k * 21}" font-size="17" fill="${INK.text}">${esc(t)}</text>`));
-    if (r.more) o.push(`<text x="980" y="${y + 41}" font-size="16" fill="${INK.purple}">${esc(fitWords(r.more, 1e9, chars(500, 16)))}</text>`);
-    o.push(`<text x="760" y="${y + 22}" font-size="16" fill="${INK.text}">${esc(fitWords(`${r.kind}${r.kind === "theorem" ? (r.checked ? ", checked" : ", tree lacks it") : r.rules ? `, ${r.rules}` : ""}`, 8, chars(210, 16)))}</text>`);
-    o.push(`<text x="980" y="${y + 20}" font-size="16" fill="${INK.soft}">${esc(fitWords(r.where, 1, chars(500, 16)))}</text>`);
-    y += Math.max(rh, r.more ? 50 : 0) + 2;
+    if (r.more) o.push(`<text x="${W - 24}" y="${y + 20}" font-size="16" text-anchor="end" fill="${INK.purple}">${esc(fitWords(r.more.replace(/ more in .*/, " more"), 1e9, 12))}</text>`);
+    o.push(`<text x="760" y="${y + 22}" font-size="16" fill="${INK.text}">${esc(fitWords(`${r.kind}${r.kind === "theorem" ? (r.checked ? ", checked" : ", tree lacks it") : r.rules ? `, ${r.rules}` : ""}`, 8, 30))}</text>`);
+    o.push(`<text x="1010" y="${y + 20}" font-size="16" fill="${INK.soft}">${esc(fitWords(r.where, 1, 46))}</text>`);
+    y += rh + 4;
   });
-  if (B.onRecord.length > 6) { o.push(`<text x="20" y="${y + 22}" font-size="16" fill="${INK.soft}">+${B.onRecord.length - 6} more, with the commands to request each: --task ${esc(B.task)} --brief</text>`); y += 30; }
+  if (B.onRecord.length > 4) { o.push(`<text x="20" y="${y + 22}" font-size="16" fill="${INK.soft}">+${B.onRecord.length - 4} more, with the commands to request each: --task ${esc(B.task)} --brief</text>`); y += 30; }
   // against and lessons, side by side
   y += 20;
   o.push(`<text x="20" y="${y + 20}" font-size="20" font-weight="bold" fill="${INK.text}">AGAINST</text>`);
   let ay = y + 30;
-  const ag = B.against.slice(0, 2);
+  const ag = B.against.slice(0, 1);
   if (!ag.length) { o.push(`<text x="20" y="${ay + 22}" font-size="17" fill="${INK.soft}">nothing on record</text>`); ay += 30; }
   for (const a of ag) { const ln = twoLines(a, chars(W - 50, 16)); ln.forEach((t, k) => o.push(`<text x="${20 + (k ? 18 : 0)}" y="${ay + 22 + k * 21}" font-size="16" fill="${INK.text}">${esc(t)}</text>`)); ay += 8 + ln.length * 21; }
-  if (B.against.length > 2) { o.push(`<text x="20" y="${ay + 22}" font-size="16" fill="${INK.soft}">+${B.against.length - 2} more (--task ${esc(B.task)} --brief)</text>`); ay += 28; }
+  if (B.against.length > 1) { o.push(`<text x="20" y="${ay + 22}" font-size="16" fill="${INK.soft}">+${B.against.length - 1} more (--task ${esc(B.task)} --brief)</text>`); ay += 28; }
   y = ay + 24;
   const kh = keySvg(o, 12, y, W - 24, drawn); y += kh + 12;
   const H = Math.ceil(y + SH);
@@ -298,7 +303,7 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
   for (let b = 0; b < lanesN; b++) {
     const mine = me && laneIdx(here) === b;
     o.push(`<rect x="14" y="${rowTop[b]}" width="${W - 28}" height="${rowH[b] - 4}" rx="6" fill="${b % 2 ? INK.panel : "#ffffff"}" stroke="${mine ? INK.blue : INK.faint}" stroke-width="${mine ? 2.5 : 1}"/>`);
-    o.push(`<text x="24" y="${rowTop[b] + 24}" font-size="17" font-weight="bold" fill="${INK.text}">${esc(fitWords(laneName(b), 4, 22))}</text>`);
+    o.push(`<text x="24" y="${rowTop[b] + 24}" font-size="17" font-weight="bold" fill="${INK.text}">${esc(fitWords(laneName(b), 4, 24))}</text>`);
     const cnt = { G: 0, A: 0, R: 0 }; const seen = new Set();
     for (const t of v.all) if (laneIdx(t.id) === b) for (const l of legsByTask.get(t.id) || []) if (!seen.has(l.claim)) { seen.add(l.claim); const r = rag(l.colour); if (cnt[r] != null) cnt[r]++; }
     let cx = 24; for (const r of ["G", "A", "R"]) { o.push(`<rect data-s="${r}" x="${cx}" y="${rowTop[b] + 34}" width="56" height="24" rx="4" fill="${RAG[r]}"/><text x="${cx + 28}" y="${rowTop[b] + 52}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${r} ${cnt[r]}</text>`); cx += 64; }
@@ -319,16 +324,16 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
     o.push(`<text x="${p.x + chipW / 2}" y="${p.y + 18}" font-size="16" font-weight="bold" text-anchor="middle" fill="${faded ? INK.soft : isMe ? INK.blue : INK.text}">${esc(t.id)}</text>`);
   }
   // "you are here" in the lane's own label column, with a blue arrow to the chip
-  if (me) { const p = pos.get(here), b = laneIdx(here), ly = rowTop[b] + 82; o.push(`<text x="24" y="${ly}" font-size="17" font-weight="bold" fill="${INK.blue}">you are here: ${esc(here)}</text>`); o.push(`<path d="M${24 + 9.5 * (14 + here.length)},${ly - 6} L${p.x - 6},${p.y + chipH / 2}" fill="none" stroke="${INK.blue}" stroke-width="2" stroke-dasharray="4 3"/>`); }
+  if (me) { const p = pos.get(here), b = laneIdx(here), ly = rowTop[b] + 82; o.push(`<text x="24" y="${ly}" font-size="17" font-weight="bold" fill="${INK.blue}">you are here: ${esc(here)}</text>`); o.push(`<path d="M${24 + 9.5 * (14 + here.length)},${ly - 6} L${p.x + chipW / 2},${p.y + chipH + 3}" fill="none" stroke="${INK.blue}" stroke-width="2" stroke-dasharray="4 3"/>`); } // to the chip's lower edge, under the row
   // the expanded lane
   let ey = gridBottom + 30;
   if (me) {
     const li = laneIdx(here), lane = v.all.filter((t) => laneIdx(t.id) === li).sort((a, b) => a.layer - b.layer || a.id.localeCompare(b.id));
-    o.push(`<text x="20" y="${ey}" font-size="20" font-weight="bold" fill="${INK.text}">${esc(`Your lane, opened: ${laneName(li)} (${lane.length} tasks, by layer)`)}</text>`); ey += 16;
-    const per = lane.length > 10 ? 6 : 5, bw = (W - 40 - (per - 1) * 14) / per, bh = 112;
+    o.push(`<text x="20" y="${ey}" font-size="20" font-weight="bold" fill="${INK.text}">${esc(`Your lane, opened: ${laneName(li)} (${lane.length} tasks, by layer; ${here} filled blue)`)}</text>`); ey += 16;
+    const per = lane.length <= 7 ? Math.max(5, lane.length) : 7, bw = (W - 40 - (per - 1) * 14) / per, bh = 112;
     lane.forEach((t, i) => {
       const x = 20 + (i % per) * (bw + 14), yy = ey + Math.floor(i / per) * (bh + 14), isMe = t.id === here;
-      boxSvg(o, { x, y: yy, w: bw, h: bh, id: `${t.id} · layer ${t.layer}`, title: t.title, standing: t.standing.words, critical: critSet.has(t.id), fill: isMe ? INK.blueFill : "#ffffff", font: 18, sub: 16, lines: 2 });
+      boxSvg(o, { x, y: yy, w: bw, h: bh, id: bw >= 250 ? `${t.id} · layer ${t.layer}` : t.id, title: t.title, standing: t.standing.words, critical: critSet.has(t.id), fill: isMe ? INK.blueFill : "#ffffff", font: 18, sub: 16, lines: 2 });
       if (near.has(t.id) || isMe) o.push(`<rect x="${x - 3}" y="${yy - 3}" width="${bw + 6}" height="${bh + 6}" rx="8" fill="none" stroke="${INK.blue}" stroke-width="2.5"/>`);
       const ls = (legsByTask.get(t.id) || []).map((l) => rag(l.colour));
       const order = ["G", "A", "R"], present = order.filter((r) => ls.includes(r));
@@ -340,7 +345,7 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
         for (const r of pick) { const n = ls.filter((q) => q === r).length; o.push(`<rect data-s="${r}" x="${cx}" y="${chipsAt}" width="54" height="24" rx="4" fill="${RAG[r]}"/><text x="${cx + 27}" y="${chipsAt + 18}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${r} ${n}</text>`); cx += 62; }
         const g = ls.filter((q) => q === "grey").length; if (g) o.push(`<text x="${cx + 4}" y="${chipsAt + 18}" font-size="16" fill="${INK.soft}">– ${g}</text>`);
       }
-      if (isMe) o.push(`<text x="${x + bw - 12}" y="${chipsAt + 18}" font-size="16" font-weight="bold" text-anchor="end" fill="${INK.blue}">you are here</text>`);
+      if (isMe && bw >= 250) o.push(`<text x="${x + bw - 12}" y="${chipsAt + 18}" font-size="16" font-weight="bold" text-anchor="end" fill="${INK.blue}">you are here</text>`);
     });
     ey += Math.ceil(lane.length / per) * (bh + 14) + 10;
   }

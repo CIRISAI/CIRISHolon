@@ -546,7 +546,7 @@ function main(argv) {
       const task = taskPicture(B, { drawn: drawnLine(v) });
       const files = {};
       for (const [name, pic] of [[`big-${id}`, big], [`task-${id}`, task]]) { const sv = path.join(dir, `${name}.svg`); fs.writeFileSync(sv, pic.svg); const r = renderPng(sv, path.join(dir, `${name}.png`), pic.width, pic.height, chrome); files[name] = { svg: sv, png: r.png, size: `${pic.width} x ${pic.height}`, why: r.why || null }; }
-      const bf = path.join(dir, `task-${id}.brief.txt`); fs.writeFileSync(bf, [B.where, ...renderBrief(B, { forward })].join("\n") + "\n"); files.brief = bf;
+      const bf = path.join(dir, `task-${id}.brief.txt`); fs.writeFileSync(bf, renderBrief(B, { forward }).join("\n") + "\n"); files.brief = bf;
       q = files; t = (_ix, x) => [`Wrote, for ${id}:`, ...Object.entries(x).map(([k, f]) => typeof f === "string" ? `  ${f}` : `  ${f.png || f.svg} (${f.size})${f.why ? `; no PNG: ${f.why}` : ""}`)];
     }
   }

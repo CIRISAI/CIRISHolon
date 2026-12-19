@@ -147,6 +147,7 @@ export function renderBrief(B, { forward = null, date = new Date().toISOString()
   if (B.missing) return [B.missing];
   const L = [];
   if (B.why) L.push(...renderWhy(B.why), "");
+  if (B.where) L.push(B.where);
   const st = (b) => `${b.id} ${b.title} [${b.standing || "?"}]${b.critical ? " (critical chain)" : ""}`;
   L.push(`BRIEF FOR ${B.task}: ${B.title}${B.title.endsWith("…") ? "" : "."} Standing: ${B.standing}.${B.critical ? " On the critical chain." : ""} Layer ${B.layer} of the route to ${B.target}.`);
   L.push(`Drawn from ${B.drawnFrom.plan}; Lean files from ${B.drawnFrom.lean}${forward ? `; forward store ${forward}` : ""}; ${date}. A tie is where to read, not a finding; met is at most.`);

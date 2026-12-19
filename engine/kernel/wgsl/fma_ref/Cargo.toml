@@ -1,0 +1,12 @@
+# G-W-ARITH's second fma referee (SPEC_WGSL.md section 5): the CPU's fused multiply-add, f64::mul_add.
+# Standalone (its own empty workspace); no dependencies.
+[package]
+name = "wgsl-fma-ref"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[profile.release]
+opt-level = 3

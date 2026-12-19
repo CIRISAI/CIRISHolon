@@ -383,6 +383,7 @@ GLOSS or AMEND.
 | bound | Old French *bodne*, a boundary stone | nothing passes one cell per frame | KEEP |
 | read | Old English *rǣdan*, to counsel, to solve; Latin *legere*, to gather | a meeting between a thing and what it sits in | GLOSS: "things read each other" |
 | keep | Late Old English *cēpan*, to seize, to hold; the innermost tower of a castle | what a read leaves whole along its axis | AMEND: `e` is the read's keep, not its strength |
+| reader | Old English *rǣdere*, one who reads | the two-state bit the read turns, kept across the beat; the read is what it undergoes | AMEND: "the reader is the read" is withdrawn |
 | axis | Latin *axis*, the axle a wheel turns on | the one direction a read leaves alone | KEEP |
 | travel | Old French *travailler*, to toil | the half of the frame in which a thing works its way outward | KEEP |
 | third | Old English *þridda*, one part of three alike | one frame of the three before the read | KEEP |
@@ -390,6 +391,13 @@ GLOSS or AMEND.
 | colour | Latin *color*, the surface a thing shows | which phase of the beat a quark rides | GLOSS |
 | phase | Greek *phasis*, a showing; a face of the Moon | one of the three faces the beat shows in turn | GLOSS: "a phase of the beat" |
 | sequence | Latin *sequi*, to follow | the order of the three phases; matter one order, antimatter the other | GLOSS: "the same three frames, read in the other order" |
+| antimatter | Greek *anti*, against, and matter; Schuster (1898), Dirac (1928) | the frame read before its travel, `(R T)' = T' R` | GLOSS: the other order, never "negative matter" or "the mirror image" |
+| parity | Latin *paritas*, equality; evenness of a number; Wigner's left-right exchange (1927) | an even number of minus signs among a word's five bits | GLOSS: the count's evenness, never the mirror |
+| generation | Latin *generatio*, a begetting; one step of descent | the sixteen allowed words, one Standard Model set | GLOSS: "one set of sixteen" |
+| copy | Latin *copia*, plenty; a transcript | the walk placed again on each of three classes of sites | KEEP |
+| family | Latin *familia*, the household | the three copies, read as nature's three families | GLOSS: "the three copies" until the reading is read |
+| gauge | Old North French *gauge*, a measuring rod; Weyl (1918) | the group of the rules: 4 of 132 candidates are consistent | GLOSS: say which sense |
+| well | Old English *wella*, a spring; a hollow a thing falls into | a node: eight on a frame, 36 on the beat | GLOSS: "a well is a node" |
 | word | five bits | three say which phases come before the read, two which beat; the code is Baez and Huerta's and Wilczek and Zee's | KEEP, with the credit |
 | bit | a piece bitten off; Tukey's binary digit (1947), Shannon's unit (1948) | one difference | GLOSS: "a difference, not a thing stored" |
 | cell | Latin *cella*, a small room; Hooke's rooms in cork (1665) | the smallest place | KEEP |
@@ -402,8 +410,8 @@ GLOSS or AMEND.
 | class | Latin *classis*, the divisions of the Roman people | every read over all axes and keeps, one kind of operation | GLOSS |
 | holon | Koestler (1967), Greek *holos*, whole | a whole that is also a part | KEEP |
 
-Source: `PHILOLOGY_BACKPASS.md`, "The words of the ground", "The words of the walk", "The words of the beat", "The
-standing words". The three-phase picture is the backpass's: three phases a third of a turn apart are three frames with
+Source: `PHILOLOGY_BACKPASS.md`, "The words of the ground" (read, reader), "The words of the walk", "The words of the
+beat" (antimatter, parity, generation, copy, family, gauge), "The standing words" (well). The three-phase picture is the backpass's: three phases a third of a turn apart are three frames with
 the directions turned, a balanced load is one of each colour, and swapping two wires is the beat read backward
 (`PHILOLOGY_BACKPASS.md`, "The picture at the centre: three phases"). The picture says nothing about the speed of light
 (the same section).

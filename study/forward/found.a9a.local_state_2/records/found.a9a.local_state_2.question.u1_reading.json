@@ -38,6 +38,13 @@
     }
    },
    "how": "hypotheses hd0, hd1; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.pauli_cap"
+   },
+   "how": "the question is about the modes pauli_cap's hypotheses 0 <= d a <= 1 range over; taken as generated, not re-checked"
   }
  ]
 }

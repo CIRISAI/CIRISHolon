@@ -37,6 +37,13 @@
     }
    },
    "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l45.copies_mod_three"
+   },
+   "how": "the copy is the site modulo 3 and is not carried (ForcedThree.three_copies, classPlace); taken as generated, not re-checked"
   }
  ],
  "native": {

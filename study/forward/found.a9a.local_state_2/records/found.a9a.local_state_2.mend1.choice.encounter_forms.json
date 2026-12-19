@@ -37,6 +37,13 @@
     }
    },
    "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.collective_contact"
+   },
+   "how": "pairEnc is the record's pair-additive form (ContactDensity.collective_contact); one s for every occupant is a choice it does not make; taken as generated, not re-checked"
   }
  ]
 }

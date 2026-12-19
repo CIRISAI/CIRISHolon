@@ -37,6 +37,20 @@
     }
    },
    "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.fresh_reader_kraus"
+   },
+   "how": "freshBeatW / freshBeatS are built in the Kraus form of Antiparticle.dilatedRead_eq_kraus; that the two are one channel; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l50.closure_iff"
+   },
+   "how": "the closure read on R is closure_iff's condition P T (1 - P) = 0, with P not the identity; taken as generated, not re-checked"
   }
  ]
 }

@@ -37,6 +37,13 @@
     }
    },
    "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l75.thirds_whole_kept_reader"
+   },
+   "how": "the N = 1 forecast is ReadStack's kept_three_thirds (0) against fresh_three_thirds (3 sqrt 3 / 8); taken as generated, not re-checked"
   }
  ]
 }

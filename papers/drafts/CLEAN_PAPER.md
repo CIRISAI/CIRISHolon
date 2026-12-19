@@ -609,6 +609,17 @@ walker and per site at every class (Theorem 2.27).
 $1.12 \times 10^{-3}$ a beat against a bar of $2.9 \times 10^{-12}$.
 <!-- {#comp:C.5} run: conformance/unify/HOP_READ1_RESULTS.md; uses: def:1.10, thm:2.6 -->
 
+**Computation C.6 (The meeting at the engine's cadence, A9b-1).** ◇ On the box $\mathbb Z_3^3$ with the engine's reader,
+fifteen steps at $\pi/60$ a step, the kept reader's state differs from a fresh reader after every step and from one read
+a frame at 52 of the 52 lone starts with $k \neq 0$. Two walkers under one meeting rule, fixed before computing, hold a
+joint at 17 of 17 product starts, and their two readers record it: exactly, in $\mathbb Q(\zeta_{120})$, the joint of
+the pair's state $J_1 = 1.52418135833546504030 \times 10^{-2}$ at input 5 and the joint of the two readers' record
+$J_2 = 5.46785637931058549809 \times 10^{-5}$ at input 10; every product description holds both at zero. With the
+step blind to spin, $J_2$ is zero at 17 of 17 while $J_1$ is not. Each of four other meeting times, at the crossing,
+once a frame, at the beat's end and in sequence, gives a different outcome at 17 of 17. Every gate is green and every
+plant convicted; three runs agree, the staked order, the reversed order and a blind second instrument.
+<!-- {#comp:C.6} run: conformance/unify/A9B_ENCOUNTER1_RESULTS.md; stake: conformance/unify/A9B_ENCOUNTER1_STAKE.md; uses: def:1.10, thm:2.27, thm:2.29 -->
+
 With one read a frame the seven other corners stay massless at a third of light's speed; with the read inside the frame
 light is the only massless thing (Theorems 2.8 and 2.23). The carriers' stake is not frozen (task B4a).
 
@@ -658,13 +669,13 @@ met nor run are A9b, A10, A14.
 | identify | 9 of 54 | 10 of 91 | 0 of 42 |
 | prove | 24 of 54 | 40 of 91 | 10 of 42 |
 
-**Computation C.6 (M1).** ◇ Every one of the 23 formal names papers I to III cite resolves, builds and prints the
+**Computation C.7 (M1).** ◇ Every one of the 23 formal names papers I to III cite resolves, builds and prints the
 standard axioms or fewer. Of 42 computations, 38 ran twice with every rerun equal to its first pass. III-rate's default
 build reproduces its record byte for byte on Linux CI, sha256 `6a828143...`; the builds with fused multiply-add and with
 the platform maths library do not. On arm64 macOS it gives 1184 of 1296 modes, one ulp of the platform's sine at two
 arguments. Owed for M1: formal statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03,
 DISC-04-weight) and F8's first run, CONTACT-EQUIV-1.
-<!-- {#comp:C.6} run: conformance/m1/REPLAY_RESULTS.md; source: conformance/m1/M1_STANDING.md, conformance/m1/iii_rate/CI_RUN_50491004804.log -->
+<!-- {#comp:C.7} run: conformance/m1/REPLAY_RESULTS.md; source: conformance/m1/M1_STANDING.md, conformance/m1/iii_rate/CI_RUN_50491004804.log -->
 
 ## 5. Predict: what the walk says before it is measured
 
@@ -840,7 +851,7 @@ the price is staked, and one run decides it.
 ### VIII. The Meeting
 
 When walkers share a cell, each read turns its reader. A reader kept across the beat leaves what a fresh reader cannot:
-the history it keeps changes what is left. Readers shared at a place keep what private readers do not.
+the history it keeps changes what is left. Readers shared at a place keep what private readers do not. At the engine's own cadence, two walkers that meet write a joint that no product holds, and their readers record it.
 
 Three walkers hold what no two of them hold. Two states whose every pair looks the same, differing only in what all
 three share, leave their readers different records.
@@ -879,7 +890,7 @@ The telling ends here; the record begins.
 II, Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.7, Proposition 1.8, Theorems
 2.6, 2.7 and 4.12 with Identification 3.2; V, Theorems 2.9 and 4.2 with Identification 3.3; VI, Theorems 2.11, 2.14,
 2.4, 4.1, 4.4 and 4.7 with Identifications 3.4 and 3.6; VII, Theorems 2.10, 2.13 and 2.15, Computation C.3,
-Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29; IX, Theorem 2.17 and Predictions 5.27, 5.28 and
+Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29 and Computation C.6; IX, Theorem 2.17 and Predictions 5.27, 5.28 and
 5.10; X voices the programme's stance, and the words are Appendix W.*
 
 ## Appendix F. Formal verification

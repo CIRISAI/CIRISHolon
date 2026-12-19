@@ -4,8 +4,7 @@
 //   node tools/evidence/graph.mjs [--forward DIR] [--store DIR] [--tree DIR] [--config FILE] [--no-write] [--json] QUERY
 //
 // QUERY is one of:
-//   --task ID          what is on record for a task: statements by role, comparisons, what is against,
-//                      what waits for a person, the experiments
+//   --task ID          everything tied to a task by level (claim, proof, evidence, experiments); a forward plan whose every use names the task brings all its records; a stake not frozen is "planned, not run"
 //   --record ID        what it rests on and what rests on it (any depth), its links, the tasks it serves
 //   --file PATH        every record that names the file, and whether its bytes still match
 //   --digest HEX       the same, by digest
@@ -13,7 +12,37 @@
 //   --falls ID         everything that needs another look if ID is taken back (rests_on closure), and its tasks
 //   --orphans          statements tied to no task, tasks with no statement, rests_on naming a record no store holds
 //   --since REF        what was added since a commit or a date
-//   --counts           nodes and edges by kind for each store (the default)
+//   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
+//   --milestone M3     with --path, stop at an earlier milestone
+//   --against-compare  the legs under the against rule of 2026-12-19 beside the rule before it (qualifies against, drafts weighed)
+//   --milestones       M1 to M4 by code: tasks, run, met, startable now, blocked and by what, ledger rows, next three on the critical chain
+//   --tree [LABEL=]DIR repeatable (LABEL may hold a slash): the first is the tree for Lean, the ledger and the stores; every one is read for runs (results of frozen stakes)
+//   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
+//   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
+//   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
+//   --predictions      every frozen stake not yet read, NATURE then INSTRUMENT: what it predicts, when frozen, what a hit or a miss means; drafts under NOT FROZEN
+//   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
+//   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
+//   --lean-standing F  imported by the root, sorry or axiom, and (with --build) whether it builds here, cached by digest
+//   --lean-lint F      definitions by cases whose branches are all the same
+//   --picture-pair ID --out DIR       the pair an agent gets: big-ID (the route, you are here) and task-ID, with the brief
+//   --picture OUT.svg --you-are-here ID  the big picture: lanes as rows, chips by layer, the task's lane opened
+//   --picture-task ID --png OUT.png   one task for an agent: what it stands on, its claims, what waits, what is on record
+//   --picture-lane NAME --png OUT.png one lane of the plan, titled boxes, readable at 1,500 px
+//   --task ID --brief  the picture's content as text, ending with the commands to request each item
+//   --plan-tree DIR    read GANTT.md from DIR, and the Lean files and pages from --tree
+//   --chain2           the short chain's page (END_TO_END_SHORT_2.md) by its groups, beside the legs citing each link
+//   --requires-overrides F.json   draw the path and picture with proposed Requires edges, labelled a proposal
+//   --picture OUT.svg  the path as one SVG (and OUT.html): x layer, y lane, the longest chains heavy
+//   --picture-claims OUT.svg   the same with the claims that need work joined to their tasks
+//   --picture-legs OUT.svg     the same with every leg (claim on the route) drawn by its weight
+//   --clusters [--near]  statements that are one finding (exact) or one claim under other conditions (near)
+//   --cluster ID       one cluster's members; --write-links writes the link records the format allows
+//   --weak [--all]     the legs (claims on the route to the target) that are not green, weakest first
+//   --claim ID|LINE    a claim at the claim level; --down LEVEL (proof, evidence, experiments) or --down for all
+//   --chain            the chain theorem's page, step by step, with what the records say of each (also --short)
+//   --step N           one step of the chain, expanded to its records
+//   --counts           nodes and edges by kind for each store
 // Lists are strongest first by the order of chains.mjs. Nothing here judges a standing or ranks tasks.
 import fs from "node:fs";
 import path from "node:path";
@@ -21,11 +50,34 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { build } from "./chains.mjs";
+import { buildShort, renderShort, renderStep } from "./short.mjs";
+import { buildPath, renderPath, parsePlan, buildPlan, setIdLetters } from "./path.mjs";
+import { picture, claimsFrom, writePicture } from "./picture.mjs";
+import { buildLegs, renderWeak, ORDER, LEG_RULES } from "./legs.mjs";
+import { buildTask, renderTask } from "./task.mjs";
+import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
+import { buildBrief, renderBrief } from "./brief.mjs";
+import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
+import { readRuns, renderTaskRuns } from "./runs.mjs";
+import { readMet } from "./met.mjs";
+import { readCloseout } from "./closeout.mjs";
+import { exitOf } from "./goals.mjs";
+import { setLeanTrees } from "./clusters.mjs";
+import { buildMilestones, renderMilestones } from "./milestones.mjs";
+import { readStudy, studyRootOf } from "./study.mjs";
+import { buildWhy, renderWhy } from "./why.mjs";
+import { stageContext, stagesOf, taskNode, stageView, renderStage, STAGES } from "./stages.mjs";
+import { predictions, renderPredictions } from "./predictions.mjs";
+import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
+import { laneOf } from "./picture.mjs";
+import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
+import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const hexOf = (d) => (typeof d === "string" ? d.replace(/^sha-256:/, "") : d && d.value ? d.value : null);
 const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 }).trim(); } catch { return null; } };
+const uniq = (a) => [...new Set(a)];
 const W = 100;
 const wrap = (text, indent = "", hang = indent + "  ") => {
   const words = String(text).split(/\s+/); const out = []; let line = indent;
@@ -49,8 +101,12 @@ export const node = {
 export function theoremOf(place) {
   if (!place || !/\.lean$/.test(place.path || "")) return null;
   const file = path.basename(place.path, ".lean");
-  const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(String(place.at || "").split(",")[0]);
-  return m && !/^line$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
+  const at = String(place.at || "");
+  // "theorem X" or a list "theorems X (line 190), Y": the first name
+  const named = /\b(?:theorems?|lemmas?|defs?|abbrev|structure|instance)\s+([A-Za-z_][\w.'!?]*)/.exec(at);
+  if (named) return `theorem:${file}.${named[1].split(".").pop()}`;
+  const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(at.split(",")[0]);
+  return m && !/^(line|lines|the|at|in|theorems?|lemmas?|section|sections|file|files|header|module)$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
 }
 // a ref of any form as a node: a record, a file digest, a Lean theorem or a place
 export function refNode(ref) {
@@ -398,8 +454,8 @@ export function tSince(ix, q) {
 
 // ------------------------------------------------------------------ command line
 
-export function load({ store, forward, tree, config }) {
-  const m = build({ store, tree, config, forward });
+export function load({ store, forward, tree, config, forwardMore = [] }) {
+  const m = build({ store, tree, config, forward, forwardMore });
   const E = buildGraph(m);
   return { m, E, ix: index(m, E) };
 }
@@ -416,7 +472,7 @@ export function taskListOf(m, config, forward) {
 }
 
 function main(argv) {
-  const o = { json: false, write: true, config: path.join(HERE, "config.json"), q: "counts", arg: null };
+  const o = { json: false, write: true, config: path.join(HERE, "config.json"), q: "path", arg: null, milestone: null };
   const Q = { "--task": "task", "--record": "record", "--file": "file", "--digest": "digest", "--theorem": "theorem", "--falls": "falls", "--since": "since" };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -424,9 +480,48 @@ function main(argv) {
     else if (a === "--no-write") o.write = false;
     else if (a === "--orphans") o.q = "orphans";
     else if (a === "--counts") o.q = "counts";
+    else if (a === "--short" || a === "--chain") o.q = "short";
+    else if (a === "--path") o.q = "path";
+    else if (a === "--milestone") o.milestone = argv[++i];
+    else if (a === "--requires-overrides") o.overrides = argv[++i];
+    else if (a === "--plan-tree") o.planTree = path.resolve(argv[++i]);
+    else if (a === "--brief") o.brief = true;
+    else if (a === "--misfit") { o.q = "misfit"; o.arg = argv[++i]; }
+    else if (a === "--hypotheses") { o.q = "hypotheses"; o.arg = argv[++i]; }
+    else if (a === "--lean-standing") { o.q = "lean-standing"; o.arg = argv[++i]; }
+    else if (a === "--lean-lint") { o.q = "lean-lint"; o.arg = argv[++i]; }
+    else if (a === "--build") o.build = true;
+    else if (a === "--you-are-here") o.here = argv[++i];
+    else if (a === "--picture-pair") { o.q = "picture-pair"; o.arg = argv[++i]; }
+    else if (a === "--out") o.out = path.resolve(argv[++i]);
+    else if (a === "--png") o.png = path.resolve(argv[++i]);
+    else if (a === "--picture-task") { o.q = "picture-task"; o.arg = argv[++i]; }
+    else if (a === "--picture-lane") { o.q = "picture-lane"; o.arg = argv[++i]; }
+    else if (a === "--chain2") o.q = "chain2";
+    else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
+    else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
+    else if (a === "--picture-legs") { o.q = "picture"; o.arg = argv[++i]; o.legs = true; }
+    else if (a === "--clusters") o.q = "clusters";
+    else if (a === "--weak") o.q = "weak";
+    else if (a === "--all") o.all = true;
+    else if (a === "--near") o.near = true;
+    else if (a === "--write-links") o.writeLinks = true;
+    else if (a === "--cluster") { o.q = "cluster"; o.arg = argv[++i]; }
+    else if (a === "--claim") { o.q = "claim"; o.arg = argv[++i]; }
+    else if (a === "--down") { if (argv[i + 1] && LEVELS.includes(argv[i + 1])) o.level = argv[++i]; else if (argv[i + 1] && !argv[i + 1].startsWith("--")) o.downNode = argv[++i]; else o.level = "experiments"; }
+    else if (a === "--goals") o.q = "goals";
+    else if (a === "--milestones") o.q = "milestones";
+    else if (a === "--qualifies-proposal" || a === "--against-compare") { o.q = "weak"; o.qualifiesProposal = true; }
+    else if (a === "--tree") { const x = argv[++i]; const k = x.indexOf("="); (o.trees = o.trees || []).push(k > 0 && fs.existsSync(x.slice(k + 1)) ? { label: x.slice(0, k), dir: path.resolve(x.slice(k + 1)) } : { label: null, dir: path.resolve(x) }); }
+    else if (a === "--papers") o.q = "papers";
+    else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
+    else if (a === "--predictions") o.q = "predictions";
+    else if (a === "--paper") { o.q = "paper"; o.arg = argv[++i]; }
+    else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
+    else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
-    else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
-    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 19).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
+    else if (["--forward", "--store", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
+    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 25).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
     else { process.stderr.write(`unknown argument: ${a}\n`); return 2; }
   }
   const config = JSON.parse(fs.readFileSync(o.config, "utf8"));
@@ -434,19 +529,213 @@ function main(argv) {
   const common = git(process.cwd(), ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
   const firstOf = (...ps) => ps.find((p) => p && fs.existsSync(p)) || ps[0];
   const store = path.resolve(o.store || process.env.STUDY_STORE || firstOf(path.resolve(root, config.store_default), common && path.resolve(path.dirname(common), config.store_default)));
-  const forward = o.forward ? path.resolve(o.forward) : config.forward_default ? path.resolve(root, config.forward_default) : null;
-  const tree = path.resolve(o.tree || root);
+  const trees = (o.trees && o.trees.length ? o.trees : [{ label: null, dir: path.resolve(root) }]).map((t) => ({ ...t, label: t.label || git(t.dir, ["branch", "--show-current"]) || path.basename(t.dir), commit: git(t.dir, ["rev-parse", "--short", "HEAD"]) }));
+  const tree = trees[0].dir;
+  const ownFwd = o.trees && o.trees.length ? path.join(tree, config.forward_in_tree || "study/forward") : null;
+  const forward = o.forward ? path.resolve(o.forward) : ownFwd && fs.existsSync(ownFwd) ? ownFwd : config.forward_default ? path.resolve(root, config.forward_default) : null;
+  let runsMemo = null;
+  // the plan row of a task (its deliverable, from GANTT.md in the plan tree), for MET's clauses
+  const rowOf = (() => { let P = null; return (id) => { if (!P) { const f = path.join(o.planTree || tree, (config.path || {}).plan || "GANTT.md"); setIdLetters((config.path || {}).id_letters); P = fs.existsSync(f) ? buildPlan(parsePlan(fs.readFileSync(f, "utf8"), config.path || {}), config.path || {}) : { node: new Map() }; } const n = P.node.get(id); return n && n.title ? n.title : null; }; })();
+  const metData = readMet(path.join(HERE, (config.met || {}).file || "met.json"));
+  const runsOf = () => { if (!runsMemo) { runsMemo = readRuns(trees, { met: metData, rowOf }); runsMemo.closeouts = (config.closeouts || []).map((c) => readCloseout(trees, c)); } return runsMemo; };
   if (!fs.existsSync(path.join(store, "store", "records"))) { process.stderr.write(`no store at ${store} (give --store)\n`); return 2; }
   if (forward && !fs.existsSync(forward)) { process.stderr.write(`no forward store at ${forward} (give --forward)\n`); return 2; }
-  const { m, E, ix } = load({ store, forward, tree, config });
+  // with several trees, each tree's forward store is read too (chains.mjs loadForwards), and its Lean files
+  const forwardMore = trees.slice(1).map((t) => path.join(t.dir, config.forward_in_tree || "study/forward")).filter((d) => fs.existsSync(d) && path.resolve(d) !== forward);
+  setLeanTrees(tree, trees.slice(1).map((t) => t.dir));
+  const { m, E, ix } = load({ store, forward, tree, config, forwardMore });
   if (o.write && forward) writeGraph(path.join(forward, config.graph_file || "graph.jsonl"), E);
   let q, t;
-  if (o.q === "task") { q = qTask(ix, o.arg); t = tTask; }
+  // a task's runs (runs.mjs), put after the view's first line (or the line matching at)
+  const withRuns = (L, id, vv, at = null) => {
+    const R = runsOf(); if (!R.byTask.has(id)) return L;
+    const block = [`RUNS OF FROZEN STAKES FOR ${id} (trees ${R.trees.map((x) => x.label).join(" + ")}; ${R.isRun(id) ? `standing: ${R.words(id)}` : "none run"}):`, ...renderTaskRuns(id, R, { exit: vv && !vv.missing ? exitOf(vv, id) : null, indent: "  " })];
+    const k = at ? Math.max(0, L.findIndex((l) => at.test(l))) : 0;
+    return [...L.slice(0, k + 1), ...block, ...L.slice(k + 1)];
+  };
+  const pathOf = () => buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+  const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}${forwardMore.length ? ` + ${forwardMore.join(" + ")}` : ""}; ${new Date().toISOString().slice(0, 10)}.`;
+  const pngOut = (svgFile, pic) => { fs.writeFileSync(svgFile, pic.svg); const r = o.png ? renderPng(svgFile, o.png, pic.width, pic.height, (config.picture || {}).chrome) : { png: null }; return r; };
+  const studyOf = () => readStudy(studyRootOf(store), (config.goals || {}).study_mission || "holon", { treeForHarvest: tree });
+  const stagesFor = (v, W, ids) => { const ctx = stageContext({ tree, m, forward, config }); return new Map(ids.map((id) => [id, stagesOf(taskNode({ m, t: id.replace(/·.*$/, ""), tree, config, W, v, ctx }), ctx)])); };
+  const legsByTaskOf = (W) => { const M = new Map(); for (const l of W.legs) for (const tk of l.tasks) { if (!M.has(tk)) M.set(tk, []); M.get(tk).push(l); } return M; };
+  if (o.q === "misfit") { let v = null; try { v = pathOf(); if (v.missing) v = null; } catch { v = null; } q = misfitView({ m, tree, id: o.arg, cfg: { ...(config.task || {}), ...(config.clusters || {}) }, v }); t = (_ix, x) => renderMisfit(x); }
+  else if (o.q === "hypotheses") { q = hypothesesView({ m, tree, name: o.arg, cfg: config.clusters || {} }); t = (_ix, x) => renderHypotheses(x); }
+  else if (o.q === "lean-standing") { q = leanStanding({ tree, target: o.arg, build: !!o.build, cacheFile: path.join(HERE, (config.lean || {}).build_cache || "lean_builds.json"), cfg: config.lean || {} }); t = (_ix, x) => renderStanding(x); }
+  else if (o.q === "lean-lint") { q = leanLint(tree, o.arg); t = (_ix, x) => renderLint(x); }
+  else if (o.q === "picture-pair" || (o.q === "picture" && o.here)) {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const id = o.q === "picture-pair" ? o.arg : o.here;
+    if (!v.all.some((x) => x.id === id)) { process.stderr.write(`${id} is not on the route to ${v.target}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    const lanes = laneOf(v);
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
+    const why = buildWhy({ S: G.S, G, v, t: id, m, exps: G._exps, tree, config, stages: stagesFor(v, W, [id]).get(id) });
+    const big = bigPicture(v, lanes, legsByTaskOf(W), id, { drawn: drawnLine(v), goals: G, why });
+    const chrome = (config.picture || {}).chrome;
+    if (o.q === "picture") {
+      const svgFile = path.resolve(o.arg); fs.writeFileSync(svgFile, big.svg);
+      const r = o.png ? renderPng(svgFile, o.png, big.width, big.height, chrome) : { png: null };
+      q = { svg: svgFile, png: r.png, width: big.width, height: big.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height}).`];
+    } else {
+      const dir = o.out || process.cwd(); fs.mkdirSync(dir, { recursive: true });
+      const B = buildBrief({ m, v, W, t: id, tree, config }); B.where = whereLine(v, lanes, id); B.why = why;
+      const task = taskPicture(B, { drawn: drawnLine(v) });
+      const files = {};
+      for (const [name, pic] of [[`big-${id}`, big], [`task-${id}`, task]]) { const sv = path.join(dir, `${name}.svg`); fs.writeFileSync(sv, pic.svg); const r = renderPng(sv, path.join(dir, `${name}.png`), pic.width, pic.height, chrome); files[name] = { svg: sv, png: r.png, size: `${pic.width} x ${pic.height}`, why: r.why || null }; }
+      const bf = path.join(dir, `task-${id}.brief.txt`); fs.writeFileSync(bf, renderBrief(B, { forward }).join("\n") + "\n"); files.brief = bf;
+      q = files; t = (_ix, x) => [`Wrote, for ${id}:`, ...Object.entries(x).map(([k, f]) => typeof f === "string" ? `  ${f}` : `  ${f.png || f.svg} (${f.size})${f.why ? `; no PNG: ${f.why}` : ""}`)];
+    }
+  }
+  else if ((o.q === "task" && o.brief) || o.q === "picture-task") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    const B = buildBrief({ m, v, W, t: o.arg, tree, config });
+    if (B.missing) { process.stderr.write(`${B.missing}\n`); return 2; }
+    B.where = whereLine(v, laneOf(v), o.arg);
+    { const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() }); B.why = buildWhy({ S: G.S, G, v, t: o.arg, m, exps: G._exps, tree, config, stages: stagesFor(v, W, [o.arg]).get(o.arg) }); }
+    if (o.q === "picture-task") {
+      const pic = taskPicture(B, { drawn: drawnLine(v) });
+      const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`${o.arg}.svg`);
+      const r = pngOut(svgFile, pic);
+      q = { svg: svgFile, png: r.png, why: r.why || null, width: pic.width, height: pic.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height})${x.why ? `; no PNG: ${x.why}` : ""}.`];
+    } else { q = B; let vv = null; try { vv = pathOf(); } catch { vv = null; } t = () => withRuns(renderBrief(B, { forward }), o.arg, vv, /^BRIEF FOR /); }
+  }
+  else if (o.q === "picture-lane") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const pic = lanePicture(v, o.arg, laneOf(v), { drawn: drawnLine(v) });
+    if (pic.missing) { process.stderr.write(`${pic.missing}\n`); return 2; }
+    const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`lane.svg`);
+    const r = pngOut(svgFile, pic);
+    q = { svg: svgFile, png: r.png, width: pic.width, height: pic.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height}).`];
+  }
+  else if (o.q === "stage") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
+    q = stageView({ name: o.arg, v, W, m, tree, config, exps: G._exps, ctx: stageContext({ tree, m, forward, config }) }); t = (_ix, x) => renderStage(x);
+  }
+  else if (o.q === "predictions") { q = predictions({ tree, m, natureWords: (config.predictions || {}).nature_words || undefined }); t = (_ix, x) => renderPredictions(x); }
+  else if (o.q === "task") {
+    let legs = null;
+    try { const v = pathOf(); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }
+    q = { ...buildTask({ m, t: o.arg, tree, config, legs }), ties: qTask(ix, o.arg) };
+    let vv = null; try { vv = pathOf(); } catch { vv = null; }
+    t = (_ix, x) => withRuns(renderTask(x), o.arg, vv);
+  }
   else if (o.q === "record") { q = qRecord(ix, o.arg); t = tRecord; }
   else if (o.q === "file") { q = qFile(ix, { file: o.arg }); t = tFile; }
   else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }
-  else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
+  else if (o.q === "theorem") {
+    q = qTheorem(ix, o.arg);
+    const P = proseTheorems(m, tree, config.clusters || {});
+    const keys = [...P.idx.keys()].filter((k) => k === o.arg || k.endsWith(`.${o.arg}`));
+    q.prose = keys.map((k) => ({ theorem: k, at: P.where.get(k), records: P.idx.get(k) }));
+    t = (_ix, x) => [...tTheorem(ix, x), ...(x.prose.length ? x.prose.flatMap((p) => [`NAMED IN WORDS: ${p.theorem} at ${p.at}, by ${p.records.length} statement(s)`, ...p.records.slice(0, 6).map((r) => `  ${r}`)]) : ["Named in no statement's words."])];
+  }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
+  else if (o.q === "milestones") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const G = buildGoals({ tree, forward, v, W: null, config, legsByTask: null, m, S: null, runs: runsOf() });
+    q = buildMilestones({ G, v });
+    t = () => renderMilestones(q, { G, v, trees, planLine: `Plan ${v.planFile} in ${v.tree} at ${v.commit ? v.commit.slice(0, 8) : "?"}; standings from ${v.standingsSource}, a run's from its results; forward store ${forward || "none"}${forwardMore.length ? ` + ${forwardMore.join(" + ")}` : ""}.` });
+  }
+  else if (["goals", "papers", "paper"].includes(o.q) || (o.q === "path" && !o.json && !o.noGoals)) {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    let W = null; try { W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { W = null; }
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null, m, S: studyOf(), runs: runsOf() });
+    const standing = (id) => { const x = v.all.find((y) => y.id === id); return x ? x.standing.words : "?"; };
+    const stagesByTask = o.q === "goals" && W ? stagesFor(v, W, v.all.map((x) => x.id)) : null;
+    if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing, legsByTask: W ? legsByTaskOf(W) : null, stagesByTask }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }
+    else if (o.q === "papers") { q = G.papers.map(({ rows_, ...p }) => p); t = () => renderPapers(G); }
+    else if (o.q === "paper") {
+      const lbt = new Map(); if (W) for (const l of W.legs) for (const th of l.theorems || []) { const k = th.split(".").pop(); if (!lbt.has(k)) lbt.set(k, []); lbt.get(k).push(`${l.claim.replace(/^steelman\./, "")} ${l.colour}`); }
+      const rf = forward ? path.join(forward, "papers_reevaluation.json") : null;
+      const readers = rf && fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : null;
+      q = G.papers.find((x) => x.paper === o.arg) || null; t = () => renderPaper(G, o.arg, lbt, readers ? (Array.isArray(readers) ? readers : readers.rows || []) : null);
+    }
+    else { q = v; t = () => [...renderGoals(G, { standing, legsByTask: W ? legsByTaskOf(W) : null }), "", ...renderPath(v)]; }
+  }
+  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
+  else if (o.q === "picture") {
+    const v = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    let claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
+    if (o.legs) { const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); claims = { legs: true, rules: W.rules, source: "the legs (legs.mjs)", items: W.legs.map((l) => ({ line: l.line, claim: `${l.claim}: ${l.says} [${l.why}]${l.identification ? ` [identified as ${l.identification.field}; test: ${l.identification.test}; owner: ${l.identification.owner}]` : ""}`, class: l.class, verdict: l.colour, identified: l.identified, tasks: l.tasks, width: l.width })), counts: W.counts, provedIdentified: W.provedIdentified }; }
+    const label = `${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "no commit"}${v.branch ? ` (${v.branch})` : ""}`;
+    const pic = picture(v, { claims, title: `The plan to ${v.target}: ${v.layers} layers, ${v.all.length} tasks and parts (${label})${v.proposal ? ", WITH A PROPOSAL" : ""}`,
+      subtitle: `x: dependency layer, computed from the Requires columns; y: lane, from the lanes table. Heavy: the longest chains. Hover a node for its row.`,
+      foot: `Drawn by tools/evidence/graph.mjs from ${v.tree}${v.leanTree ? ` (plan) and ${v.leanTree} (Lean files and pages)` : ""}${claims ? `; ${claims.legs ? `legs: ${claims.items.length} claims on the route, weighed by legs.mjs (${Object.entries(claims.counts).map(([k, n]) => `${n} ${k}`).join(", ")}; ${claims.provedIdentified} of the thick green proved and identified)` : `claims that need work from ${claims.source} (${claims.items.length}, load-bearing or unmarked)`}` : ""}. Standings: ${v.standingsSource}.` });
+    const html = writePicture(path.resolve(o.arg), pic.svg, `The plan to ${v.target}`);
+    const pr = o.png ? renderPng(path.resolve(o.arg), o.png, pic.width, pic.height, (config.picture || {}).chrome) : null;
+    q = { svg: path.resolve(o.arg), html, png: pr ? pr.png : null, readableAt1500: false, note: "too many boxes to read at 1,500 px; use --picture-lane NAME for each lane", height: pic.height, width: pic.width, layers: v.layers, nodes: v.all.length, claims: claims ? claims.items.length : null, lanes: pic.lanes };
+    t = (_ix, r) => [`Wrote ${r.svg} and ${r.html}: ${r.nodes} nodes on ${r.layers} layers, ${r.width} x ${r.height}${r.claims != null ? `, ${r.claims} claims` : ""}.`];
+  }
+  else if (o.q === "clusters" || o.q === "cluster") {
+    const cc = config.clusters || {};
+    const C = buildClusters(m, cc);
+    if (o.writeLinks && forward) { const fs2 = writeLinks(path.join(forward, cc.links_dir || "graph.clusters/records"), C.links, cc.author || "by code"); process.stderr.write(`wrote ${fs2.length} link records\n`); }
+    if (o.q === "cluster") { q = [...C.exact, ...C.near].find((x) => x.id === o.arg) || null; t = () => renderCluster(C, o.arg); }
+    else { q = o.json ? { stats: C.stats, exact: C.exact.filter((x) => x.members > 1), near: C.near.filter((x) => x.members > 1), links: C.links } : C; t = () => renderClusters(C, { near: o.near }); }
+  }
+  else if (o.q === "chain2") {
+    const page = loadPage2(tree, config.chain2 || {});
+    if (!page) { process.stderr.write(`no short chain page in ${tree}\n`); return 2; }
+    const v = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    q = compareChain(page, W); t = (_ix, R) => renderChain2(R);
+  }
+  else if (o.q === "weak") {
+    const v = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const C = buildClusters(m, config.clusters || {});
+    q = buildLegs({ C, m, v, tree, forward, config });
+    if (o.json) q = { ...q, legs: q.legs.map(({ downstreamTasks, ...l }) => l) };
+    t = (_ix, W) => renderWeak(W, { all: o.all, runs: runsOf() });
+    if (o.qualifiesProposal) {
+      // the rule of 2026-12-19 against the rule before it: qualifies counted against, drafts and bare choices weighed
+      const W0 = buildLegs({ C, m, v, tree, forward, config: { ...config, legs: { ...(config.legs || {}), qualifies_support: false, set_aside_drafts: false } } });
+      const W1 = q; const after = new Map(W1.legs.map((l) => [l.claim, l]));
+      const linkOf = (from, to) => [...m._g.rec.values()].find((r) => r.type === "link" && ["qualifies", "corrects", "contradicts"].includes(r.relation) && r.from && r.from.record === from && r.to && r.to.record === to);
+      const qa = W0.legs.filter((l) => l.qualifiesAgainst.length || (after.get(l.claim) || {}).setAside && after.get(l.claim).setAside.length);
+      t = () => {
+        const L = [`AGAINST, THE RULE OF 2026-12-19 BESIDE THE RULE BEFORE IT: ${LEG_RULES.find((r) => r[0] === "against")[1]}. Legs on the route to ${v.target}: ${W1.legs.length}. Superseded experiments: ${W1.supersededExperiments.join(", ") || "none"}.`,
+          `${W0.legs.filter((l) => l.qualifiesAgainst.length).length} legs counted a "qualifies" link against before (${W0.legs.reduce((n, l) => n + l.qualifiesAgainst.length, 0)} links); links set aside now: ${W1.legs.reduce((n, l) => n + l.setAside.length, 0)}; qualifies now support with scope: ${W1.legs.reduce((n, l) => n + l.scoped.length, 0)}.`];
+        for (const l of qa) {
+          const a = after.get(l.claim);
+          L.push(`  ${l.claim} → ${l.tasks.join(", ")}: ${l.colour} → ${a ? a.colour : "?"}${a && a.colour !== l.colour ? ` [${a.why}]` : " (unchanged)"}`);
+          for (const x of uniq([...l.qualifiesAgainst, ...(a ? a.setAside : [])])) {
+            const mm = /(?:^|: )(\S+) (qualifies|corrects|contradicts) (\S+)/.exec(x); const lk = mm ? linkOf(mm[1], mm[3]) : null;
+            const how = a && a.setAside.includes(x) ? "set aside (superseded draft or bare choice)" : a && a.scoped.includes(x) ? "support with scope" : "against";
+            L.push(`    ${how}: ${x}${lk && lk.because ? ` | scope: ${cut(lk.because, 200)}` : ""}`);
+          }
+        }
+        const counts = (W) => { const c = {}; for (const l of W.legs) c[l.colour] = (c[l.colour] || 0) + 1; return ORDER.map((k) => `${c[k] || 0} ${k}`).join(", "); };
+        L.push(`COLOURS BEFORE: ${counts(W0)}`, `COLOURS AFTER:  ${counts(W1)}`);
+        return L;
+      };
+    }
+  }
+  else if (o.q === "claim") {
+    const cc = { ...(config.clusters || {}), ...(config.picture || {}) };
+    const C = buildClusters(m, cc);
+    const ids = findClaim(C, o.arg, cc);
+    if (!ids.length) { process.stderr.write(`no claim ${o.arg}\n`); return 2; }
+    const Ds = ids.map((id) => drill(C, m, { claim: id, tree, forward, cfg: cc }));
+    const upTo = LEVELS.indexOf(o.level || "claim");
+    const cutD = (D) => Object.fromEntries(LEVELS.filter((_, i) => i <= upTo).map((k) => [k, D[k]]));
+    q = Ds.length === 1 ? cutD(Ds[0]) : Ds.map(cutD);
+    t = () => Ds.flatMap((D, i) => [...(i ? [""] : []), ...renderDrill(D, o.level || "claim")]);
+  }
+  else if (o.q === "short") { q = buildShort({ tree, ix, config, forward }); t = (_ix, v) => renderShort(v); }
+  else if (o.q === "step") { const v = buildShort({ tree, ix, config, forward }); q = v.steps.find((x) => x.n === Number(o.arg)) || null; t = () => renderStep(v, o.arg, m); }
   else if (o.q === "orphans") { q = qOrphans(ix, taskListOf(m, config, forward)); t = tOrphans; }
   else if (o.q === "since") { q = qSince(ix, o.arg, [...m._g.fields.map((f) => ({ tag: f.tag, dir: f.dir })), ...(forward ? [{ tag: "forward", dir: forward }] : [])]); t = tSince; }
   else {

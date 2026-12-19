@@ -25,6 +25,13 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.gravity.closure4.s0"
+   },
+   "how": "the lesson behind plant P4: a triple plant must be pair-equal first; another field; taken as generated, not re-checked"
   }
  ],
  "native": {

@@ -25,6 +25,27 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.u1_pauli_modes"
+   },
+   "how": "requirement U1"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.u2_some_pair"
+   },
+   "how": "requirement U2"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.config_types"
+   },
+   "how": "the three statistics the rule reads"
   }
  ],
  "native": {

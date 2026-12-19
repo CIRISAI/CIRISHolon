@@ -50,6 +50,20 @@
     }
    },
    "how": "the three relational misfit rows the question is asked under; exist where named; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.triple_invisible"
+   },
+   "how": "the term the question names as left open"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l83.finite_density_owed"
+   },
+   "how": "the owed leg this question is the first precondition of; taken as generated, not re-checked"
   }
  ],
  "native": {

@@ -25,6 +25,27 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l50.closure_iff"
+   },
+   "how": "closure over a beat is read by this theorem (W5); taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l75.thirds_whole_kept_reader"
+   },
+   "how": "the beat of 3 frames on a kept or a fresh reader; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.reader_types"
+   },
+   "how": "the placements the rule reads"
   }
  ],
  "native": {

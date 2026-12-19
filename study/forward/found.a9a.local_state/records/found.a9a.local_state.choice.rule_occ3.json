@@ -25,6 +25,20 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_n_walker.s4_2"
+   },
+   "how": "pair tests cannot fix the extension; unsealed; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.triple_invisible"
+   },
+   "how": "the term a test at occupancy 0, 1, 2 cannot see"
   }
  ],
  "native": {

@@ -25,6 +25,27 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.word_cost.s7"
+   },
+   "how": "no operator on record acts across the word index: the ground for WORD-OPEN; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.sixteen_words"
+   },
+   "how": "d = 32 is 2 spins by 16 words"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.copy_not_a_mode"
+   },
+   "how": "the copy is left out of the modes"
   }
  ],
  "native": {

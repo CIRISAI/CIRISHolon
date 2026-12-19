@@ -25,6 +25,20 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l55.contacts_24_amplitudes"
+   },
+   "how": "U2 is taken from SpinPair and port_count; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.relational_return_algebra1.s2_2"
+   },
+   "how": "the stake's reason for 'some pair': the one before-sealed read is of two different word charges; taken as generated, not re-checked"
   }
  ],
  "native": {

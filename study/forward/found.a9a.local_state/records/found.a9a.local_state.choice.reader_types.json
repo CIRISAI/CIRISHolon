@@ -37,6 +37,34 @@
     }
    },
    "how": "the misfit row; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l75.thirds_whole_kept_reader"
+   },
+   "how": "the source of the placement factorKept; one reader bit against one walker; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.fresh_reader_kraus"
+   },
+   "how": "cited by the draft for the placement outsideFresh"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.reader_walks_span"
+   },
+   "how": "cited by the draft for the placement occupant"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.meeting_pair"
+   },
+   "how": "cited by the draft for the placement occupant"
   }
  ],
  "native": {

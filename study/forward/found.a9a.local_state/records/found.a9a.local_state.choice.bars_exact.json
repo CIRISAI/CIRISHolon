@@ -25,6 +25,20 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.config_types"
+   },
+   "how": "the counts are sizes of these three index types"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l55.contacts_24_amplitudes"
+   },
+   "how": "the pair space of the PAIR_B residuals, on which the one-site counts are not; taken as generated, not re-checked"
   }
  ],
  "native": {

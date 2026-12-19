@@ -280,6 +280,11 @@ its `README.md`.
   `Phi > 0` there, and both of its reviews against the paper found no discrepancy; accepted on the
   first attempt (`conformance/formalgen/paper3/`; paper 3, Section 8). Read: the tool's README,
   workflow and verification pages and the code of the stages run; the arXiv paper not opened.
+- **Projection and closure.** Exact lumpability: Kemeny and Snell, *Finite Markov Chains* (Van Nostrand,
+  Princeton, 1960). The projection operator: Zwanzig, "Ensemble method in the theory of irreversibility",
+  J. Chem. Phys. 33, 1338 (1960); Mori, "Transport, collective motion, and Brownian motion", Prog. Theor.
+  Phys. 33, 423 (1965). The general methods behind the relational closure (the clean paper, Theorem 2.18;
+  DISC-09). Not read.
 - **The simulator's machinery** is credited row by row in "The exact simulator" below.
 
 ## Bounds and data tested against
@@ -362,6 +367,27 @@ its `README.md`.
 - **Peirce**, the laws of nature as habits the universe has taken on: "The Architecture of Theories", *The Monist* 1,
   161 (1891), and "The Law of Mind", *The Monist* 2, 533 (1892); and Thirdness, pattern beyond any dyadic account. The
   stance the same section voices. Not read here; cited through CIRISOntology's `epistemology.md`.
+- **The commutator criterion for CP.** Jarlskog, "Commutator of the quark mass matrices in the standard
+  electroweak model and a measure of maximal CP nonconservation", Phys. Rev. Lett. 55, 1039 (1985). The
+  criterion DISC-07 applies (the clean paper, Theorem 2.18). Not read.
+- **Memory in a channel.** Rivas, Huelga and Plenio, "Entanglement and non-Markovianity of quantum
+  evolutions", Phys. Rev. Lett. 105, 050403 (2010), divisibility of a channel; Breuer, Laine and Piilo,
+  "Measure for the degree of non-Markovian behavior of quantum processes in open systems", Phys. Rev.
+  Lett. 103, 210401 (2009). Close relatives of the kept reader against the fresh one: the fresh channel is
+  divisible, the kept beat is not (the clean paper, Theorem 2.27). Not read.
+- **Three parties beyond their pairs.** Greenberger, Horne and Zeilinger, "Going beyond Bell's theorem", in
+  *Bell's Theorem, Quantum Theory and Conceptions of the Universe*, ed. M. Kafatos (Kluwer, Dordrecht,
+  1989), p. 69; Linden, Popescu and Wootters, "Almost every pure state of three qubits is completely
+  determined by its two-particle reduced density matrices", Phys. Rev. Lett. 89, 207901 (2002).
+  Convergent finding in form, credited: the third class's pair of the clean paper's Theorem 2.29 is of the
+  GHZ form, the family whose members share every two-party marginal (row C110 for the classical case).
+  Not read.
+- **The Majorana neutrino and the seesaw.** Majorana, "Teoria simmetrica dell'elettrone e del positrone",
+  Nuovo Cimento 14, 171 (1937); Minkowski, "mu -> e gamma at a rate of one out of 10^9 muon decays?",
+  Phys. Lett. B 67, 421 (1977); Mohapatra and Senjanovic, "Neutrino mass and spontaneous parity
+  nonconservation", Phys. Rev. Lett. 44, 912 (1980). Convergent finding, credited: the seesaw on the one
+  charge-free word (`NeutrinoSeesaw.lean`) and the Majorana neutrino of the clean paper's Prediction 5.5
+  are theirs in form. Not read.
 - The close relatives of each result are named with it in the entries below.
 
 ## People

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.10 (The reader is forced)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 431, draft for the research lead of 2026-12-19, not posted. The test that decides it: HAND-9. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 499, draft for the research lead of 2026-12-19, not posted. The test that decides it: HAND-9. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 431, {#id:3.10}"
+     "at": "line 499, {#id:3.10}"
     }
    },
    "how": "the paper states it (Identification 3.10, mark ○)"

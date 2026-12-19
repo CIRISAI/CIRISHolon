@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.9 (The share is the unified coupling): the mathematical object: $4\\pi/g^2 = 8\\pi$ at the cell, Ruling 2.32; named as: $1/\\alpha_U$; the test that would confirm it: the conversion from the cell to the meeting scale; owner: B21, B22.",
+ "says": "Identification 3.9 (The share is the unified coupling): the mathematical object: $4\\pi/g^2 = 8\\pi$ at the cell, Ruling 2.32; named as: $1/\\alpha_U$ (Pronin and Stepanyantz 1998, a convergent finding); the test that would confirm it: the conversion from the cell to the meeting scale; owner: B21, B22.",
  "about": {
   "what": "world",
   "name": "Identification 3.9 (The share is the unified coupling)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 430, draft for the research lead of 2026-12-19, not posted. The test that decides it: B21, B22. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 498, draft for the research lead of 2026-12-19, not posted. The test that decides it: B21, B22. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 430, {#id:3.9}"
+     "at": "line 498, {#id:3.9}"
     }
    },
    "how": "the paper states it (Identification 3.9, mark ○)"

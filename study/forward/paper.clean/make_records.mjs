@@ -122,6 +122,9 @@ const REPLAY = {
     ["conformance/unify/hop_read1/logs/hread_2.txt", null, "replay: the staked stage read, read 2 (the stake compares the two logs byte for byte, lines starting grace-sched removed)"],
   ],
   "comp:C.6": [
+    ["conformance/unify/a9b_encounter/logs/compare.txt", null, "replay: run 1 (staked order), run 2 (reversed) and the blind second instrument compared: 726 of 726 certificate residues identical, 607 of 607 rows within 2 eps"],
+  ],
+  "comp:C.7": [
     ["conformance/m1/PASS_EQUALITY.tsv", null, "replay: M1's two passes on this Mac, line by line (27 byte-equal, 11 equal apart from elapsed times)"],
     ["conformance/m1/iii_rate/CI_RUN_50491004804.log", "line 11", "replay: the III-rate replay on Linux CI, REPRODUCED (byte-equal to the record)"],
   ],

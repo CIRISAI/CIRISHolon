@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 69"
+     "at": "line 72"
     }
    },
    "how": "the steelman says so; its own label: proved (cites ReadWidth.lean, ReadStack.lean)"
@@ -59,7 +59,7 @@
   }
  ],
  "native": {
-  "id": "STEELMAN.md line 69",
+  "id": "STEELMAN.md line 72",
   "label": "proved (cites ReadWidth.lean, ReadStack.lean)"
  }
 }

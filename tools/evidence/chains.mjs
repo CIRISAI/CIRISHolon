@@ -118,7 +118,7 @@ function gitInfo(dir) {
 }
 
 function treeFiles(tree) {
-  try { return execFileSync("git", ["-C", tree, "ls-files"], { encoding: "utf8", maxBuffer: 1 << 28 }).split("\n").filter(Boolean); }
+  try { return execFileSync("git", ["-C", tree, "ls-files"], { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean); }
   catch {
     const out = [];
     const walk = (d, rel) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === ".git") continue; const r = rel ? rel + "/" + e.name : e.name; if (e.isDirectory()) walk(path.join(d, e.name), r); else out.push(r); } };
@@ -182,7 +182,21 @@ export function loadForward(root) {
 
 const repoTop = (dir) => { try { return execFileSync("git", ["-C", dir, "rev-parse", "--show-toplevel"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
 
-export function build({ store, tree, config, forward = null, studyGit = { commit: null }, treeGit = { commit: null } }) {
+// several forward stores (one per tree): one record id held by several is taken from the copy with the latest
+// "found", on a tie from the store given later; experiments are the union
+export function loadForwards(roots) {
+  const outs = roots.filter(Boolean).map((r) => loadForward(r));
+  if (outs.length <= 1) return outs[0] || loadForward(null);
+  const byId = new Map(), cited = new Map();
+  for (const o of outs) {
+    for (const r of o.records) { const h = byId.get(r.id); if (!h || String(r.found || "") >= String(h.found || "")) byId.set(r.id, { ...r, _store: o.root }); }
+    for (const r of o.cited) cited.set(`${r._citedIn}\t${r.id}`, r);
+  }
+  const records = [...byId.values()];
+  return { root: outs[0].root, roots: outs.map((o) => o.root), experiments: [...new Set(records.map((r) => r._experiment))].sort(), records, cited: [...cited.values()] };
+}
+
+export function build({ store, tree, config, forward = null, forwardMore = [], studyGit = { commit: null }, treeGit = { commit: null } }) {
   const fields = [loadField(store, path.basename(store))];
   for (const a of config.also || []) { const d = path.resolve(store, a); if (exists(path.join(d, "store"))) fields.push(loadField(d, path.basename(d))); }
   const studyRoot = findStudyRoot(store);
@@ -194,8 +208,9 @@ export function build({ store, tree, config, forward = null, studyGit = { commit
     for (const [id, e] of f.experiments) exps.set(id, e);
     for (const x of f.files) fileByDigest.set(hexOf(x.digest), { ...x, _field: f });
   }
-  const fwd = loadForward(forward);
+  const fwd = forwardMore.length ? loadForwards([forward, ...forwardMore]) : loadForward(forward);
   const fwdRepo = forward ? repoTop(forward) : null;
+  const fwdRepos = [...new Set([forward, ...forwardMore].filter(Boolean).map(repoTop).filter(Boolean))];
   const dupes = [];
   for (const r of fwd.records) { if (rec.has(r.id)) dupes.push(r.id); else rec.set(r.id, r); }
   const citedCount = { copies: fwd.cited.length, heldByAStore: 0, onlyAsCopy: 0, differ: 0 };
@@ -262,10 +277,10 @@ export function build({ store, tree, config, forward = null, studyGit = { commit
   // a file named by digest with an "at" (either "<repo> <commit> <path>" or a path): where its bytes are today
   const fwdHash = new Map();
   const inFwd = (p) => {
-    if (!fwdRepo || !p) return null;
+    if (!fwdRepos.length || !p) return null;
     if (fwdHash.has(p)) return fwdHash.get(p);
-    const abs = path.join(fwdRepo, p);
-    const h = exists(abs) && fs.statSync(abs).isFile() ? sha256(fs.readFileSync(abs)) : null;
+    let h = null;
+    for (const repo of fwdRepos) { const abs = path.join(repo, p); if (exists(abs) && fs.statSync(abs).isFile()) { h = sha256(fs.readFileSync(abs)); break; } }
     fwdHash.set(p, h);
     return h;
   };
@@ -276,7 +291,7 @@ export function build({ store, tree, config, forward = null, studyGit = { commit
     const k = commit + ":" + p;
     if (atHash.has(k)) return atHash.get(k);
     let h = null;
-    for (const dir of [tree, fwdRepo]) {
+    for (const dir of [tree, ...fwdRepos]) {
       if (!dir || h) continue;
       try { h = sha256(execFileSync("git", ["-C", dir, "show", `${commit}:${p}`], { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 30 })); } catch { /* not there */ }
     }

@@ -1,0 +1,120 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_17",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Sealed, by question only: BELL-1, how non-local is the walk, in correlation and in reach; RIPPLES-1, which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope; RIPPLES-2, the ladder of ripples a tripling turn gives; RIPPLES-3, the ladder under the doubling history the walk can carry; WORD-COST-1, -2, -3, the cost of a word and of a closed set.",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.17 (The sealed questions)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 623, draft for the research lead of 2026-12-19, not posted. The test that decides it: the research lead's ruling on each sealed stake. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 623, {#pred:5.17}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.17, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "98bb83ab90145832fa7b4ed14f828a28c0da91ec",
+     "path": "conformance/omega/BELL1_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: BELL-1 stake: how non-local is the walk, in correlation and in reach?; frozen 2026-12-04 at 98bb83ab; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0eaaf1684f17d56d6d98562e204f7da841054794",
+     "path": "conformance/omega/RIPPLES1_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: RIPPLES-1 stake: which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope; frozen 2026-12-08 at 0eaaf168; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "f623eba8a5bc95ae97717f3edd0ed34bec6858ac",
+     "path": "conformance/omega/RIPPLES2_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: RIPPLES-2 stake: the ladder of ripples a tripling turn gives; frozen 2026-12-08 at f623eba8; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3b60525ea251a18e50cacb63b1a4d067e6aadc9d",
+     "path": "conformance/omega/RIPPLES3_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: RIPPLES-3 stake: the ladder under the doubling history the walk can carry; frozen 2026-12-08 at 3b60525e; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4e9643c09b825afa54481dcc93fab339b02e7cc",
+     "path": "conformance/unify/WORD_COST1_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: WORD-COST-1 stake: does a closed set of words cost the same per word to hold?; frozen 2026-12-07 at c4e9643c; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a70bc459786cf3456d9fb2c56eefceff50742578",
+     "path": "conformance/unify/WORD_COST2_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: WORD-COST-2 stake: the cost of a word as its held squared charge, on the same carrier; frozen 2026-12-07 at a70bc459; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "522c365fcbaa09b1e9041f90b4713ff5a0a75064",
+     "path": "conformance/unify/WORD_COST3_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
+   },
+   "how": "sealed stake, by its question only: WORD-COST-3 stake: the cost of a closed set, read as one group; frozen 2026-12-07 at 522c365f; not read"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch (the research lead's ruling on each sealed stake).",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.17",
+  "label": "open; class: prediction"
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_18",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The other 12 unread frozen stakes are, besides the four in the table above (FRAME-ORIENT-1, NU-GAPS-1, PRICE-FORM-2, TURN-ONE-2) and the 7 sealed, predictions about the walk and the kernel, each with its own branches: HELD-READS-2, READ-1, BANDPRICE-DIAL-1, CELL1B, CELL-BEAT-3, HAND-3, JOIN-RATE-2, LORENTZ-3D, WEAK-1, WEAK-1B, WORLDS-CENSUS-1 and KBENCH-1. Not frozen, so not counted: nine stakes whose heads say draft or not frozen with no act of freezing (A9a, A9b-1, CARRY-CONTENT-1, HAND-7, HAND-CARRIER-1 LINE-C2, HAND-LADDER-1, LORENTZ-3B, RIPPLES-SIZE-1, TRACE-FRAME-1); they are drafts, not predictions.",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.18 (Stakes on the walk and the kernel)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 629, draft for the research lead of 2026-12-19, not posted. The test that decides it: each stake's own branches. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 629, {#pred:5.18}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.18, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "31f9c6b2973a00d03d2a4352e2ff236683656942",
+     "path": "conformance/omega/HELD_READS2_STAKE.md",
+     "at": "head: frozen 2026-12-03"
+    }
+   },
+   "how": "the stake, frozen 2026-12-03 at 31f9c6b2; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "f266b48e054ce2c534ae6d5d8b3f35e2485b54b6",
+     "path": "conformance/omega/READ1_STAKE.md",
+     "at": "head: frozen 2026-12-04"
+    }
+   },
+   "how": "the stake, frozen 2026-12-04 at f266b48e; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "06a944a09aed51c929b5163aa60da9c01fff7261",
+     "path": "conformance/unify/BANDPRICE_DIAL1_STAKE.md",
+     "at": "head: frozen 2026-12-03"
+    }
+   },
+   "how": "the stake, frozen 2026-12-03 at 06a944a0; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f9886877a390d60862dbac65e9bd816d29fdb24",
+     "path": "conformance/unify/CELL1B_STAKE.md",
+     "at": "head: frozen 2026-11-30"
+    }
+   },
+   "how": "the stake, frozen 2026-11-30 at 1f988687; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a89f1a00fa087778536712ac1ab3f5d0d4b5e6d8",
+     "path": "conformance/unify/CELL_BEAT3_STAKE.md",
+     "at": "head: frozen 2026-12-13"
+    }
+   },
+   "how": "the stake, frozen 2026-12-13 at a89f1a00; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0a2ae3be80908d1fd2494d31bebe09547d5f2585",
+     "path": "conformance/unify/HAND3_STAKE.md",
+     "at": "head: frozen 2026-12-09"
+    }
+   },
+   "how": "the stake, frozen 2026-12-09 at 0a2ae3be; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e386291c37663f8b132c2385750314ac8b7019eb",
+     "path": "conformance/unify/JOIN_RATE2_STAKE.md",
+     "at": "head: frozen 2026-12-14"
+    }
+   },
+   "how": "the stake, frozen 2026-12-14 at e386291c; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2b77110343078cc1c7ad85926e44d9260919f94c",
+     "path": "conformance/unify/LORENTZ3D_STAKE.md",
+     "at": "head: frozen 2026-12-03"
+    }
+   },
+   "how": "the stake, frozen 2026-12-03 at 2b771103; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e12be0fc6d55792efc0d093fd33135e67fd96108",
+     "path": "conformance/unify/WEAK1_STAKE.md",
+     "at": "head: frozen 2026-11-30"
+    }
+   },
+   "how": "the stake, frozen 2026-11-30 at e12be0fc; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b19b4cd2877f49e126df11905bbb197a70e459d3",
+     "path": "conformance/unify/WEAK1B_STAKE.md",
+     "at": "head: frozen 2026-11-30"
+    }
+   },
+   "how": "the stake, frozen 2026-11-30 at b19b4cd2; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7618568d86dbef31f144221ae56f1025a25fb780",
+     "path": "conformance/unify/WORLDS_CENSUS1_STAKE.md",
+     "at": "head: frozen 2026-12-04"
+    }
+   },
+   "how": "the stake, frozen 2026-12-04 at 7618568d; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3c0b45f2b602f274073e12671ba810934ff5c169",
+     "path": "engine/kernel/KBENCH1_STAKE.md",
+     "at": "head: frozen 2026-12-04"
+    }
+   },
+   "how": "the stake, frozen 2026-12-04 at 3c0b45f2; not read"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch (each stake's own branches).",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.18",
+  "label": "open; class: prediction"
+ }
+}

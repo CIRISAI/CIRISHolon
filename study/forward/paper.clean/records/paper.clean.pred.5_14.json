@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_14",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Prediction 5.14 (The three families): number: three copies, one heavy; second light scale in the ratios $0.064813 : 0.52621 : 1$; freedom: none (Identification 3.6); decided by: TURN-ONE-2's read (campaign 131); the record names no measurement of nature; killed by: nothing in the walk breaks rank one (two families stay massless).",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.14 (The three families)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 619, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 619, {#pred:5.14}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.14, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "be0fad908ecd25676ca014d1f790ffb15b2452b6",
+     "path": "conformance/unify/TURN_ONE2_STAKE.md",
+     "at": "head: frozen 2026-12-15"
+    }
+   },
+   "how": "the stake, frozen 2026-12-15 at be0fad90; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "STEELMAN.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_4"
+   },
+   "how": "the paper's marker: uses thm:2.4"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.id.3_6"
+   },
+   "how": "the paper's marker: uses id:3.6"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.14",
+  "label": "open; class: prediction"
+ }
+}

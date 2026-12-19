@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.id.3_3",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Identification 3.3 (Read first is antimatter): the mathematical object: the frame read before its travel, the CPT image of the frame run backward, Theorem 2.9; named as: antimatter, the particle run backward in time; the order of read and travel is the direction of time (Stueckelberg 1941, Feynman 1949: a convergent finding); the test that would confirm it: the CPT map and its discarded-state witness on the interacting walk; owner: M1 (paper III, DISC-08); A12.",
+ "about": {
+  "what": "world",
+  "name": "Identification 3.3 (Read first is antimatter)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 424, draft for the research lead of 2026-12-19, not posted. The test that decides it: CPT on the interacting walk. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "wager",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 424, {#id:3.3}"
+    }
+   },
+   "how": "the paper states it (Identification 3.3, mark ○)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_9"
+   },
+   "how": "the paper's marker: uses thm:2.9"
+  }
+ ],
+ "wrong_if": "Its test fails: CPT on the interacting walk.",
+ "native": {
+  "id": "CLEAN_PAPER.md Identification 3.3",
+  "label": "open; class: identification"
+ }
+}

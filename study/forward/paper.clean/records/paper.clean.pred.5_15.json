@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_15",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Prediction 5.15 (The price of light's speed, from the beat alone): number: $(16\\ln 3 - 3)/(72\\pi^2) = 0.0205144$; read $0.0205139$; freedom: none (Identification 3.12); decided by: PRICE-FORM-2 at $10^{-6}$; killed by: NOT-32/9: the coefficient more than twice its error from $32/9$ (branches 3, 4).",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.15 (The price of light's speed, from the beat alone)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 620, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 620, {#pred:5.15}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.15, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78fc675b7bedb41ce9ce1bc97e7f2a60e50aea90",
+     "path": "conformance/unify/PRICE_FORM2_STAKE.md",
+     "at": "head: frozen 2026-12-07"
+    }
+   },
+   "how": "the stake, frozen 2026-12-07 at 78fc675b; not read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_15"
+   },
+   "how": "the paper's marker: uses thm:2.15"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.comp.c_3"
+   },
+   "how": "the paper's marker: uses comp:C.3"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.id.3_12"
+   },
+   "how": "the paper's marker: uses id:3.12"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.15",
+  "label": "open; class: prediction"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.id.3_7",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Identification 3.7 (The rule is the neutrino masses): the mathematical object: $1, 4, 12 + 6\\sqrt 3$, Theorem 2.16; named as: the neutrino masses over the lightest; the test that would confirm it: the rule's rows on the beat, the link $m_1 = \\rho_\\Lambda^{1/4}$; owner: C1, C19 to C21 (campaign 118).",
+ "about": {
+  "what": "world",
+  "name": "Identification 3.7 (The rule is the neutrino masses)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 428, draft for the research lead of 2026-12-19, not posted. The test that decides it: campaign 118. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "wager",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 428, {#id:3.7}"
+    }
+   },
+   "how": "the paper states it (Identification 3.7, mark ○)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_16"
+   },
+   "how": "the paper's marker: uses thm:2.16"
+  }
+ ],
+ "wrong_if": "Its test fails: campaign 118.",
+ "native": {
+  "id": "CLEAN_PAPER.md Identification 3.7",
+  "label": "open; class: identification"
+ }
+}

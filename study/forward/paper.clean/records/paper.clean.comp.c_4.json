@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_4",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The ten owed statements, their gates and plants.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.4 (SO10-FORCED-1)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 474, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 474, {#comp:C.4}"
+    }
+   },
+   "how": "the paper states it (Computation C.4, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "conformance/unify/SO10_FORCED1_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "conformance/unify/so10_forced_runs/logs/G5_run3.log",
+     "at": "lines 4-5"
+    }
+   },
+   "how": "replay: the second instrument forward and reversed, one sha-256 (fa2fa8bf)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_5"
+   },
+   "how": "the paper's marker: uses thm:4.5"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_6"
+   },
+   "how": "the paper's marker: uses thm:4.6"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_7"
+   },
+   "how": "the paper's marker: uses thm:4.7"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_8"
+   },
+   "how": "the paper's marker: uses thm:4.8"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.4",
+  "label": "computed; class: computed"
+ }
+}

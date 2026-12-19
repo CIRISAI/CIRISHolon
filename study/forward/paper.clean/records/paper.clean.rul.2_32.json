@@ -1,0 +1,70 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.rul.2_32",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "⚑ $4\\pi/g^2 = 8\\pi$. Holonomics, ruled 2026-12-13: a record is written whole into its cell.",
+ "about": {
+  "what": "model",
+  "name": "Ruling 2.32 (The share of one act)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 405, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 405, {#rul:2.32}"
+    }
+   },
+   "how": "the paper states it (Ruling 2.32, mark ⚑)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/EndToEnd.lean",
+     "at": "Ruled, line 277 (structure)"
+    }
+   },
+   "how": "the ruled value as Lean states it (EndToEnd.Ruled); a ruling, not a proof"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/ShortChain2.lean",
+     "at": "chain_ruled, line 200 (theorem)"
+    }
+   },
+   "how": "the ruled value as Lean states it (ShortChain2.chain_ruled); a ruling, not a proof"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "conformance/unify/FORCE_WHOLE.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Ruling 2.32",
+  "label": "ruling; class: ruling"
+ }
+}

@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "conclusion",
  "field": "nature",
- "says": "That adjoint order, (R T)' = T' R, is the step order of antimatter.",
+ "says": "The adjoint of travel-then-read reverses the order, (R T)' = T' R; taking that reversed order for the step order of antimatter is the identification.",
  "about": {
   "what": "model",
   "name": "the antiparticle's frame"
  },
- "when": "read_order_adj proves the operator identity only and does not mention antimatter. The identification of the reversed frame with the antiparticle's is carried by other work: Locks.antiparticle_frame for every group and CPT map, WalkCPT.lean for the walk's own map, and the ANTIPARTICLE-FRAME-1 run (two-sector walk to 1.6e-9).",
+ "when": "read_order_adj proves the operator identity only and does not mention antimatter. The identification of the reversed frame with the antiparticle's is carried by other work: Locks.antiparticle_frame for every group and CPT map, WalkCPT.lean for the walk's own map, and the ANTIPARTICLE-FRAME-1 run (two-sector walk to 1.6e-9). Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "open",
  "grounds": [
   {
@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 197"
+     "at": "line 202"
     }
    },
    "how": "the steelman's own sentence"

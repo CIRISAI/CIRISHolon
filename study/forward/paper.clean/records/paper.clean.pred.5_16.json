@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_16",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Prediction 5.16 (Superpartners): number: near $0.8$ to $2.8$ TeV, $\\tan\\beta$ near 49; freedom: given $\\alpha_{em}$; decided by: collider searches (the record names none); killed by: shared with a smooth SO(10); not a test between frames.",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.16 (Superpartners)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 621, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 621, {#pred:5.16}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.16, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "STEELMAN.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.16",
+  "label": "open; class: prediction"
+ }
+}

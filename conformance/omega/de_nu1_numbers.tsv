@@ -1,0 +1,308 @@
+combination	field	value	unit	source
+DESI+CMB/sum_fixed	Pc_w0	-0.54	dimensionless	arXiv:2607.27410; v3; Table 3; line 7 (data row 7 of the table, block w0waCDM, row label 'DESI+CMB')
+DESI+CMB/sum_fixed	Pc_w0_err_plus	+0.19	dimensionless	arXiv:2607.27410; v3; Table 3; line 7 (data row 7 of the table, block w0waCDM, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_fixed	Pc_w0_err_minus	-0.21	dimensionless	arXiv:2607.27410; v3; Table 3; line 7 (data row 7 of the table, block w0waCDM, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_fixed	Pc_wa	-1.39	dimensionless	arXiv:2607.27410; v3; Table 3; line 7 (data row 7 of the table, block w0waCDM, row label 'DESI+CMB')
+DESI+CMB/sum_fixed	Pc_wa_err_plus	+0.61	dimensionless	arXiv:2607.27410; v3; Table 3; line 7 (data row 7 of the table, block w0waCDM, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_fixed	Pc_wa_err_minus	-0.50	dimensionless	arXiv:2607.27410; v3; Table 3; line 7 (data row 7 of the table, block w0waCDM, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_fixed	cov_w0wa	not printed	dimensionless	arXiv:2607.27410; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB/sum_fixed	sum_setting	fixed	-	arXiv:2607.27410; v3; Table 3 caption: 'The unreported sum mnu values here corresponds to a fixed 0.06 eV value.'
+DESI+CMB/sum_fixed	sum_value	0.06	eV	arXiv:2607.27410; v3; Table 3 caption
+DESI+CMB/sum_fixed	sum_states	not printed in 2607.27410v3	-	arXiv:2607.27410; v3; Sec. VI.1: priors 'identical to the ones used in [5]' ([5] = arXiv:2503.14738; one reader); arXiv:2503.14738; v3; Sec. V: 'fixed to a default value of 0.06 eV assuming a single non-zero mass eigenstate'
+DESI+CMB/sum_fixed	cmb_likelihood	Planck PR4 + ACT DR6 + SPT-3G D1 + lensing	-	arXiv:2607.27410; v3; Sec. VI.1
+DESI+CMB+DES-Dovekie/sum_fixed	Pc_w0	-0.821	dimensionless	arXiv:2607.27410; v3; Table 3; line 8 (data row 8 of the table, block w0waCDM, row label 'DESI+CMB+DES-Dovekie')
+DESI+CMB+DES-Dovekie/sum_fixed	Pc_w0_err_plus	+0.054	dimensionless	arXiv:2607.27410; v3; Table 3; line 8 (data row 8 of the table, block w0waCDM, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed as +-
+DESI+CMB+DES-Dovekie/sum_fixed	Pc_w0_err_minus	-0.054	dimensionless	arXiv:2607.27410; v3; Table 3; line 8 (data row 8 of the table, block w0waCDM, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed as +-
+DESI+CMB+DES-Dovekie/sum_fixed	Pc_wa	-0.65	dimensionless	arXiv:2607.27410; v3; Table 3; line 8 (data row 8 of the table, block w0waCDM, row label 'DESI+CMB+DES-Dovekie')
+DESI+CMB+DES-Dovekie/sum_fixed	Pc_wa_err_plus	+0.20	dimensionless	arXiv:2607.27410; v3; Table 3; line 8 (data row 8 of the table, block w0waCDM, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed as +-
+DESI+CMB+DES-Dovekie/sum_fixed	Pc_wa_err_minus	-0.20	dimensionless	arXiv:2607.27410; v3; Table 3; line 8 (data row 8 of the table, block w0waCDM, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed as +-
+DESI+CMB+DES-Dovekie/sum_fixed	cov_w0wa	not printed	dimensionless	arXiv:2607.27410; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+DES-Dovekie/sum_fixed	sum_setting	fixed	-	arXiv:2607.27410; v3; Table 3 caption: 'The unreported sum mnu values here corresponds to a fixed 0.06 eV value.'
+DESI+CMB+DES-Dovekie/sum_fixed	sum_value	0.06	eV	arXiv:2607.27410; v3; Table 3 caption
+DESI+CMB+DES-Dovekie/sum_fixed	sum_states	not printed in 2607.27410v3	-	arXiv:2607.27410; v3; Sec. VI.1: priors 'identical to the ones used in [5]' ([5] = arXiv:2503.14738; one reader); arXiv:2503.14738; v3; Sec. V: 'fixed to a default value of 0.06 eV assuming a single non-zero mass eigenstate'
+DESI+CMB+DES-Dovekie/sum_fixed	cmb_likelihood	Planck PR4 + ACT DR6 + SPT-3G D1 + lensing	-	arXiv:2607.27410; v3; Sec. VI.1
+DESI+CMB+Pantheon+/sum_fixed	Pc_w0	-0.838	dimensionless	arXiv:2503.14738; v3; Table 5; line 26 (data row 26 of the table, block w0waCDM, row label 'DESI+CMB+Pantheon+')
+DESI+CMB+Pantheon+/sum_fixed	Pc_w0_err_plus	+0.055	dimensionless	arXiv:2503.14738; v3; Table 5; line 26 (data row 26 of the table, block w0waCDM, row label 'DESI+CMB+Pantheon+'); 68% credible interval, printed as +-
+DESI+CMB+Pantheon+/sum_fixed	Pc_w0_err_minus	-0.055	dimensionless	arXiv:2503.14738; v3; Table 5; line 26 (data row 26 of the table, block w0waCDM, row label 'DESI+CMB+Pantheon+'); 68% credible interval, printed as +-
+DESI+CMB+Pantheon+/sum_fixed	Pc_wa	-0.62	dimensionless	arXiv:2503.14738; v3; Table 5; line 26 (data row 26 of the table, block w0waCDM, row label 'DESI+CMB+Pantheon+')
+DESI+CMB+Pantheon+/sum_fixed	Pc_wa_err_plus	+0.22	dimensionless	arXiv:2503.14738; v3; Table 5; line 26 (data row 26 of the table, block w0waCDM, row label 'DESI+CMB+Pantheon+'); 68% credible interval, printed asymmetric
+DESI+CMB+Pantheon+/sum_fixed	Pc_wa_err_minus	-0.19	dimensionless	arXiv:2503.14738; v3; Table 5; line 26 (data row 26 of the table, block w0waCDM, row label 'DESI+CMB+Pantheon+'); 68% credible interval, printed asymmetric
+DESI+CMB+Pantheon+/sum_fixed	cov_w0wa	not printed	dimensionless	arXiv:2503.14738; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+Pantheon+/sum_fixed	sum_setting	fixed	-	arXiv:2503.14738; v3; Sec. V: 'when it is not varied, it is fixed to a default value of 0.06 eV assuming a single non-zero mass eigenstate'; Sec. VII.3 'we have fixed sum mnu=0.06 eV for our fiducial analysis'
+DESI+CMB+Pantheon+/sum_fixed	sum_value	0.06	eV	arXiv:2503.14738; v3; Sec. V; Sec. VIII
+DESI+CMB+Pantheon+/sum_fixed	sum_states	one massive, two massless	-	arXiv:2503.14738; v3; Sec. VIII: 'modeled as a single massive and two massless states'
+DESI+CMB+Pantheon+/sum_fixed	cmb_likelihood	baseline CamSpec	-	arXiv:2503.14738; v3; Table 7 caption: 'CMB' refers to the baseline CamSpec likelihood
+DESI+CMB+Union3/sum_fixed	Pc_w0	-0.667	dimensionless	arXiv:2503.14738; v3; Table 5; line 27 (data row 27 of the table, block w0waCDM, row label 'DESI+CMB+Union3')
+DESI+CMB+Union3/sum_fixed	Pc_w0_err_plus	+0.088	dimensionless	arXiv:2503.14738; v3; Table 5; line 27 (data row 27 of the table, block w0waCDM, row label 'DESI+CMB+Union3'); 68% credible interval, printed as +-
+DESI+CMB+Union3/sum_fixed	Pc_w0_err_minus	-0.088	dimensionless	arXiv:2503.14738; v3; Table 5; line 27 (data row 27 of the table, block w0waCDM, row label 'DESI+CMB+Union3'); 68% credible interval, printed as +-
+DESI+CMB+Union3/sum_fixed	Pc_wa	-1.09	dimensionless	arXiv:2503.14738; v3; Table 5; line 27 (data row 27 of the table, block w0waCDM, row label 'DESI+CMB+Union3')
+DESI+CMB+Union3/sum_fixed	Pc_wa_err_plus	+0.31	dimensionless	arXiv:2503.14738; v3; Table 5; line 27 (data row 27 of the table, block w0waCDM, row label 'DESI+CMB+Union3'); 68% credible interval, printed asymmetric
+DESI+CMB+Union3/sum_fixed	Pc_wa_err_minus	-0.27	dimensionless	arXiv:2503.14738; v3; Table 5; line 27 (data row 27 of the table, block w0waCDM, row label 'DESI+CMB+Union3'); 68% credible interval, printed asymmetric
+DESI+CMB+Union3/sum_fixed	cov_w0wa	not printed	dimensionless	arXiv:2503.14738; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+Union3/sum_fixed	sum_setting	fixed	-	arXiv:2503.14738; v3; Sec. V: 'when it is not varied, it is fixed to a default value of 0.06 eV assuming a single non-zero mass eigenstate'; Sec. VII.3 'we have fixed sum mnu=0.06 eV for our fiducial analysis'
+DESI+CMB+Union3/sum_fixed	sum_value	0.06	eV	arXiv:2503.14738; v3; Sec. V; Sec. VIII
+DESI+CMB+Union3/sum_fixed	sum_states	one massive, two massless	-	arXiv:2503.14738; v3; Sec. VIII: 'modeled as a single massive and two massless states'
+DESI+CMB+Union3/sum_fixed	cmb_likelihood	baseline CamSpec	-	arXiv:2503.14738; v3; Table 7 caption: 'CMB' refers to the baseline CamSpec likelihood
+DESI+CMB+DESY5/sum_fixed	Pc_w0	-0.752	dimensionless	arXiv:2503.14738; v3; Table 5; line 28 (data row 28 of the table, block w0waCDM, row label 'DESI+CMB+DESY5')
+DESI+CMB+DESY5/sum_fixed	Pc_w0_err_plus	+0.057	dimensionless	arXiv:2503.14738; v3; Table 5; line 28 (data row 28 of the table, block w0waCDM, row label 'DESI+CMB+DESY5'); 68% credible interval, printed as +-
+DESI+CMB+DESY5/sum_fixed	Pc_w0_err_minus	-0.057	dimensionless	arXiv:2503.14738; v3; Table 5; line 28 (data row 28 of the table, block w0waCDM, row label 'DESI+CMB+DESY5'); 68% credible interval, printed as +-
+DESI+CMB+DESY5/sum_fixed	Pc_wa	-0.86	dimensionless	arXiv:2503.14738; v3; Table 5; line 28 (data row 28 of the table, block w0waCDM, row label 'DESI+CMB+DESY5')
+DESI+CMB+DESY5/sum_fixed	Pc_wa_err_plus	+0.23	dimensionless	arXiv:2503.14738; v3; Table 5; line 28 (data row 28 of the table, block w0waCDM, row label 'DESI+CMB+DESY5'); 68% credible interval, printed asymmetric
+DESI+CMB+DESY5/sum_fixed	Pc_wa_err_minus	-0.20	dimensionless	arXiv:2503.14738; v3; Table 5; line 28 (data row 28 of the table, block w0waCDM, row label 'DESI+CMB+DESY5'); 68% credible interval, printed asymmetric
+DESI+CMB+DESY5/sum_fixed	cov_w0wa	not printed	dimensionless	arXiv:2503.14738; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+DESY5/sum_fixed	sum_setting	fixed	-	arXiv:2503.14738; v3; Sec. V: 'when it is not varied, it is fixed to a default value of 0.06 eV assuming a single non-zero mass eigenstate'; Sec. VII.3 'we have fixed sum mnu=0.06 eV for our fiducial analysis'
+DESI+CMB+DESY5/sum_fixed	sum_value	0.06	eV	arXiv:2503.14738; v3; Sec. V; Sec. VIII
+DESI+CMB+DESY5/sum_fixed	sum_states	one massive, two massless	-	arXiv:2503.14738; v3; Sec. VIII: 'modeled as a single massive and two massless states'
+DESI+CMB+DESY5/sum_fixed	cmb_likelihood	baseline CamSpec	-	arXiv:2503.14738; v3; Table 7 caption: 'CMB' refers to the baseline CamSpec likelihood
+DESI+CMB/sum_free	Pc_w0	-0.53	dimensionless	arXiv:2607.27410; v3; Table 3; line 14 (data row 14 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB')
+DESI+CMB/sum_free	Pc_w0_err_plus	+0.21	dimensionless	arXiv:2607.27410; v3; Table 3; line 14 (data row 14 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_free	Pc_w0_err_minus	-0.25	dimensionless	arXiv:2607.27410; v3; Table 3; line 14 (data row 14 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_free	Pc_wa	-1.42	dimensionless	arXiv:2607.27410; v3; Table 3; line 14 (data row 14 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB')
+DESI+CMB/sum_free	Pc_wa_err_plus	+0.78	dimensionless	arXiv:2607.27410; v3; Table 3; line 14 (data row 14 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_free	Pc_wa_err_minus	-0.58	dimensionless	arXiv:2607.27410; v3; Table 3; line 14 (data row 14 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB'); 68% credible interval, printed asymmetric
+DESI+CMB/sum_free	cov_w0wa	not printed	dimensionless	arXiv:2607.27410; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB/sum_free	sum_setting	varied	-	arXiv:2607.27410; v3; Table 3 block w0waCDM+sum_mnu
+DESI+CMB/sum_free	sum_prior	not printed in 2607.27410v3	-	arXiv:2607.27410; v3; Sec. VI.1: priors 'identical to the ones used in [5]' (one reader); arXiv:2503.14738; v3; Table 7 caption 'sum mnu>0 prior'
+DESI+CMB/sum_free	sum_states	not printed in 2607.27410v3	-	arXiv:2503.14738; v3; Sec. V: 'When sum mnu is varied, we assume three degenerate mass eigenstates'
+DESI+CMB/sum_free	cmb_likelihood	Planck PR4 + ACT DR6 + SPT-3G D1 + lensing	-	arXiv:2607.27410; v3; Sec. VI.1
+DESI+CMB+DES-Dovekie/sum_free	Pc_w0	-0.827	dimensionless	arXiv:2607.27410; v3; Table 3; line 15 (data row 15 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB+DES-Dovekie')
+DESI+CMB+DES-Dovekie/sum_free	Pc_w0_err_plus	+0.056	dimensionless	arXiv:2607.27410; v3; Table 3; line 15 (data row 15 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed as +-
+DESI+CMB+DES-Dovekie/sum_free	Pc_w0_err_minus	-0.056	dimensionless	arXiv:2607.27410; v3; Table 3; line 15 (data row 15 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed as +-
+DESI+CMB+DES-Dovekie/sum_free	Pc_wa	-0.62	dimensionless	arXiv:2607.27410; v3; Table 3; line 15 (data row 15 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB+DES-Dovekie')
+DESI+CMB+DES-Dovekie/sum_free	Pc_wa_err_plus	+0.25	dimensionless	arXiv:2607.27410; v3; Table 3; line 15 (data row 15 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed asymmetric
+DESI+CMB+DES-Dovekie/sum_free	Pc_wa_err_minus	-0.20	dimensionless	arXiv:2607.27410; v3; Table 3; line 15 (data row 15 of the table, block w0waCDM+sum_mnu, row label 'DESI+CMB+DES-Dovekie'); 68% credible interval, printed asymmetric
+DESI+CMB+DES-Dovekie/sum_free	cov_w0wa	not printed	dimensionless	arXiv:2607.27410; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+DES-Dovekie/sum_free	sum_setting	varied	-	arXiv:2607.27410; v3; Table 3 block w0waCDM+sum_mnu
+DESI+CMB+DES-Dovekie/sum_free	sum_prior	not printed in 2607.27410v3	-	arXiv:2607.27410; v3; Sec. VI.1: priors 'identical to the ones used in [5]' (one reader); arXiv:2503.14738; v3; Table 7 caption 'sum mnu>0 prior'
+DESI+CMB+DES-Dovekie/sum_free	sum_states	not printed in 2607.27410v3	-	arXiv:2503.14738; v3; Sec. V: 'When sum mnu is varied, we assume three degenerate mass eigenstates'
+DESI+CMB+DES-Dovekie/sum_free	cmb_likelihood	Planck PR4 + ACT DR6 + SPT-3G D1 + lensing	-	arXiv:2607.27410; v3; Sec. VI.1
+DESI+CMB+Pantheon+/sum_free	Pc_w0	-0.845	dimensionless	arXiv:2503.14738; v3; Table 7; line 9 (data row 9 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Pantheon+')
+DESI+CMB+Pantheon+/sum_free	Pc_w0_err_plus	+0.055	dimensionless	arXiv:2503.14738; v3; Table 7; line 9 (data row 9 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Pantheon+'); 68% credible interval, printed as +-
+DESI+CMB+Pantheon+/sum_free	Pc_w0_err_minus	-0.055	dimensionless	arXiv:2503.14738; v3; Table 7; line 9 (data row 9 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Pantheon+'); 68% credible interval, printed as +-
+DESI+CMB+Pantheon+/sum_free	Pc_wa	-0.57	dimensionless	arXiv:2503.14738; v3; Table 7; line 9 (data row 9 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Pantheon+')
+DESI+CMB+Pantheon+/sum_free	Pc_wa_err_plus	+0.23	dimensionless	arXiv:2503.14738; v3; Table 7; line 9 (data row 9 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Pantheon+'); 68% credible interval, printed asymmetric
+DESI+CMB+Pantheon+/sum_free	Pc_wa_err_minus	-0.19	dimensionless	arXiv:2503.14738; v3; Table 7; line 9 (data row 9 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Pantheon+'); 68% credible interval, printed asymmetric
+DESI+CMB+Pantheon+/sum_free	cov_w0wa	not printed	dimensionless	arXiv:2503.14738; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+Pantheon+/sum_free	sum_setting	varied	-	arXiv:2503.14738; v3; Table 7 caption: 'allowed to vary assuming a sum mnu>0 prior'
+DESI+CMB+Pantheon+/sum_free	sum_prior	>0	eV	arXiv:2503.14738; v3; Table 7 caption
+DESI+CMB+Pantheon+/sum_free	sum_states	three degenerate	-	arXiv:2503.14738; v3; Sec. V: 'When sum mnu is varied, we assume three degenerate mass eigenstates'
+DESI+CMB+Pantheon+/sum_free	cmb_likelihood	baseline CamSpec	-	arXiv:2503.14738; v3; Table 7 caption: 'CMB' refers to the baseline CamSpec likelihood
+DESI+CMB+Union3/sum_free	Pc_w0	-0.674	dimensionless	arXiv:2503.14738; v3; Table 7; line 10 (data row 10 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Union3')
+DESI+CMB+Union3/sum_free	Pc_w0_err_plus	+0.090	dimensionless	arXiv:2503.14738; v3; Table 7; line 10 (data row 10 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Union3'); 68% credible interval, printed as +-
+DESI+CMB+Union3/sum_free	Pc_w0_err_minus	-0.090	dimensionless	arXiv:2503.14738; v3; Table 7; line 10 (data row 10 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Union3'); 68% credible interval, printed as +-
+DESI+CMB+Union3/sum_free	Pc_wa	-1.06	dimensionless	arXiv:2503.14738; v3; Table 7; line 10 (data row 10 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Union3')
+DESI+CMB+Union3/sum_free	Pc_wa_err_plus	+0.34	dimensionless	arXiv:2503.14738; v3; Table 7; line 10 (data row 10 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Union3'); 68% credible interval, printed asymmetric
+DESI+CMB+Union3/sum_free	Pc_wa_err_minus	-0.28	dimensionless	arXiv:2503.14738; v3; Table 7; line 10 (data row 10 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+Union3'); 68% credible interval, printed asymmetric
+DESI+CMB+Union3/sum_free	cov_w0wa	not printed	dimensionless	arXiv:2503.14738; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+Union3/sum_free	sum_setting	varied	-	arXiv:2503.14738; v3; Table 7 caption: 'allowed to vary assuming a sum mnu>0 prior'
+DESI+CMB+Union3/sum_free	sum_prior	>0	eV	arXiv:2503.14738; v3; Table 7 caption
+DESI+CMB+Union3/sum_free	sum_states	three degenerate	-	arXiv:2503.14738; v3; Sec. V: 'When sum mnu is varied, we assume three degenerate mass eigenstates'
+DESI+CMB+Union3/sum_free	cmb_likelihood	baseline CamSpec	-	arXiv:2503.14738; v3; Table 7 caption: 'CMB' refers to the baseline CamSpec likelihood
+DESI+CMB+DESY5/sum_free	Pc_w0	-0.758	dimensionless	arXiv:2503.14738; v3; Table 7; line 11 (data row 11 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+DESY5')
+DESI+CMB+DESY5/sum_free	Pc_w0_err_plus	+0.058	dimensionless	arXiv:2503.14738; v3; Table 7; line 11 (data row 11 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+DESY5'); 68% credible interval, printed as +-
+DESI+CMB+DESY5/sum_free	Pc_w0_err_minus	-0.058	dimensionless	arXiv:2503.14738; v3; Table 7; line 11 (data row 11 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+DESY5'); 68% credible interval, printed as +-
+DESI+CMB+DESY5/sum_free	Pc_wa	-0.82	dimensionless	arXiv:2503.14738; v3; Table 7; line 11 (data row 11 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+DESY5')
+DESI+CMB+DESY5/sum_free	Pc_wa_err_plus	+0.26	dimensionless	arXiv:2503.14738; v3; Table 7; line 11 (data row 11 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+DESY5'); 68% credible interval, printed asymmetric
+DESI+CMB+DESY5/sum_free	Pc_wa_err_minus	-0.21	dimensionless	arXiv:2503.14738; v3; Table 7; line 11 (data row 11 of the table, block w0waCDM+sum_mnu, row label 'DESI BAO+CMB+DESY5'); 68% credible interval, printed asymmetric
+DESI+CMB+DESY5/sum_free	cov_w0wa	not printed	dimensionless	arXiv:2503.14738; v3; no (w0, wa) correlation or covariance printed in tables, equations or text read by either reader
+DESI+CMB+DESY5/sum_free	sum_setting	varied	-	arXiv:2503.14738; v3; Table 7 caption: 'allowed to vary assuming a sum mnu>0 prior'
+DESI+CMB+DESY5/sum_free	sum_prior	>0	eV	arXiv:2503.14738; v3; Table 7 caption
+DESI+CMB+DESY5/sum_free	sum_states	three degenerate	-	arXiv:2503.14738; v3; Sec. V: 'When sum mnu is varied, we assume three degenerate mass eigenstates'
+DESI+CMB+DESY5/sum_free	cmb_likelihood	baseline CamSpec	-	arXiv:2503.14738; v3; Table 7 caption: 'CMB' refers to the baseline CamSpec likelihood
+PREFREEZE	listing	L1	-	https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=DESI+Collaboration&terms-0-field=author&classification-physics_archives=astro-ph&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2025-03-01&date-to_date=2026-12-19&date-date_type=submitted_date_first&abstracts=hide&size=200&order=-announced_date_first; fetched 2026-12-19; results shown: 8; abstracts hidden, no abstract or body opened
+PREFREEZE	listing	L2	-	https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=DESI&terms-0-field=title&classification-physics_archives=astro-ph&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-07-01&date-to_date=2026-12-19&date-date_type=submitted_date_first&abstracts=hide&size=200&order=-announced_date_first; fetched 2026-12-19; results shown: 187; abstracts hidden, no abstract or body opened
+PREFREEZE	listing	L3	-	https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=DR3&terms-0-field=title&classification-physics_archives=astro-ph&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-07-01&date-to_date=2026-12-19&date-date_type=submitted_date_first&abstracts=hide&size=200&order=-announced_date_first; fetched 2026-12-19; results shown: 58; no DESI title; abstracts hidden, no abstract or body opened
+PREFREEZE	listing	L4	-	https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=%22Data+Release+3%22&terms-0-field=title&classification-physics_archives=astro-ph&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-07-01&date-to_date=2026-12-19&date-date_type=submitted_date_first&abstracts=hide&size=200&order=-announced_date_first; fetched 2026-12-19; results shown: 4; no DESI title; abstracts hidden, no abstract or body opened
+PREFREEZE	past_DR2_found	none	-	titles of L1 to L4: no DESI title names DR3, Data Release 3, Y5 or a final release
+PREFREEZE	desi_id	arXiv:2612.28183	-	L2; 2026-12-17 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.27368	-	L2; 2026-12-16 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.27141	-	L2; 2026-12-16 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.26549	-	L2; 2026-12-16 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.25325	-	L2; 2026-12-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.24699	-	L2; 2026-12-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.18978	-	L2; 2026-12-11 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.16156	-	L2; 2026-12-10 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.13687	-	L2; 2026-12-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.09251	-	L2; 2026-12-05 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.09140	-	L2; 2026-12-05 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.09011	-	L2; 2026-12-05 listing 'Submitted' date (v1 not shown separately); tagged cs.CL in the listing
+PREFREEZE	desi_id	arXiv:2612.07674	-	L2; 2026-12-04 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.04947	-	L2; 2026-12-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.04496	-	L2; 2026-12-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.04453	-	L2; 2026-12-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.04297	-	L2; 2026-12-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.02595	-	L2; 2026-12-01 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.01044	-	L2; 2026-12-01 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2612.00171	-	L2; 2026-11-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.40843	-	L2; 2026-11-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.38853	-	L2; 2026-11-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.38373	-	L2; 2026-11-27 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.38296	-	L2; 2026-11-27 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.38207	-	L2; 2026-11-27 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.37935	-	L2; 2026-11-27 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.35579	-	L2; 2026-11-26 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.34350	-	L2; 2026-11-25 v1 date
+PREFREEZE	desi_id	arXiv:2611.31805	-	L2; 2026-11-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.31374	-	L2; 2026-11-23 v1 date
+PREFREEZE	desi_id	arXiv:2611.31041	-	L2; 2026-11-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.28475	-	L2; 2026-11-20 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.23906	-	L2; 2026-11-18 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.23340	-	L2; 2026-11-17 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.23104	-	L2; 2026-11-17 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.21896	-	L2; 2026-11-16 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.21721	-	L2; 2026-11-16 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.15884	-	L2; 2026-11-11 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.14556	-	L2; 2026-11-03 v1 date
+PREFREEZE	desi_id	arXiv:2611.13829	-	L2; 2026-11-10 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.13567	-	L2; 2026-11-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.10084	-	L2; 2026-11-06 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.09743	-	L2; 2026-11-06 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.07524	-	L2; 2026-11-05 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.05521	-	L2; 2026-11-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.05520	-	L2; 2026-11-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.05519	-	L2; 2026-11-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.05518	-	L1,L2; 2026-11-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.04830	-	L2; 2026-11-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.04316	-	L2; 2026-11-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.02580	-	L2; 2026-11-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.02409	-	L2; 2026-11-01 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2611.00121	-	L2; 2026-10-29 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.41681	-	L2; 2026-10-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.40785	-	L2; 2026-10-29 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.40411	-	L2; 2026-10-29 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.39629	-	L2; 2026-10-29 v1 date
+PREFREEZE	desi_id	arXiv:2610.38684	-	L2; 2026-10-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.38083	-	L2; 2026-10-27 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.33729	-	L2; 2026-10-24 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.32960	-	L2; 2026-10-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.31416	-	L2; 2026-10-22 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.30784	-	L2; 2026-10-22 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.28659	-	L2; 2026-10-12 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.26883	-	L2; 2026-10-09 v1 date
+PREFREEZE	desi_id	arXiv:2610.26877	-	L2; 2026-10-07 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.26654	-	L2; 2026-10-19 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.26375	-	L2; 2026-10-19 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.23957	-	L2; 2026-10-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.23657	-	L2; 2026-10-16 v1 date
+PREFREEZE	desi_id	arXiv:2610.23497	-	L2; 2026-10-16 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.21235	-	L2; 2026-10-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.20919	-	L2; 2026-10-14 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.20720	-	L2; 2026-10-14 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.20716	-	L2; 2026-10-14 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.20002	-	L2; 2026-10-14 v1 date
+PREFREEZE	desi_id	arXiv:2610.18348	-	L2; 2026-10-13 v1 date
+PREFREEZE	desi_id	arXiv:2610.16496	-	L2; 2026-10-12 v1 date
+PREFREEZE	desi_id	arXiv:2610.16265	-	L2; 2026-10-12 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.15536	-	L2; 2026-10-11 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.15031	-	L2; 2026-10-10 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.14166	-	L2; 2026-10-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.11102	-	L2; 2026-10-07 v1 date
+PREFREEZE	desi_id	arXiv:2610.10530	-	L2; 2026-10-07 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.10215	-	L2; 2026-10-07 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.08836	-	L2; 2026-09-29 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.04294	-	L2; 2026-10-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.02583	-	L2; 2026-10-01 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.01836	-	L2; 2026-10-01 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2610.00194	-	L2; 2026-09-18 v1 date
+PREFREEZE	desi_id	arXiv:2609.40176	-	L2; 2026-09-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.39036	-	L2; 2026-09-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.36355	-	L2; 2026-09-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.35343	-	L2; 2026-09-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.34508	-	L2; 2026-09-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.31565	-	L2; 2026-09-25 v1 date
+PREFREEZE	desi_id	arXiv:2609.28951	-	L2; 2026-09-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.28720	-	L2; 2026-09-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.26931	-	L2; 2026-09-22 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.26887	-	L2; 2026-09-22 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.26794	-	L2; 2026-09-22 v1 date
+PREFREEZE	desi_id	arXiv:2609.26517	-	L2; 2026-09-22 v1 date
+PREFREEZE	desi_id	arXiv:2609.25090	-	L2; 2026-09-19 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.22581	-	L2; 2026-09-18 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.22470	-	L2; 2026-09-18 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.22434	-	L2; 2026-09-18 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.21839	-	L2; 2026-09-18 v1 date
+PREFREEZE	desi_id	arXiv:2609.21010	-	L2; 2026-09-17 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.18000	-	L2; 2026-09-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.17643	-	L2; 2026-09-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.17423	-	L2; 2026-09-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.16547	-	L2; 2026-09-14 v1 date
+PREFREEZE	desi_id	arXiv:2609.16333	-	L2; 2026-09-14 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.14862	-	L2; 2026-09-13 v1 date
+PREFREEZE	desi_id	arXiv:2609.11798	-	L2; 2026-09-10 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.10991	-	L2; 2026-09-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.10794	-	L2; 2026-09-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.10574	-	L2; 2026-09-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.10567	-	L2; 2026-09-01 v1 date
+PREFREEZE	desi_id	arXiv:2609.09340	-	L2; 2026-09-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.09171	-	L2; 2026-07-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.09151	-	L2; 2026-09-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.09045	-	L2; 2026-09-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.08939	-	L2; 2026-09-08 v1 date
+PREFREEZE	desi_id	arXiv:2609.06493	-	L2; 2026-09-06 v1 date
+PREFREEZE	desi_id	arXiv:2609.05660	-	L2; 2026-09-04 v1 date
+PREFREEZE	desi_id	arXiv:2609.05410	-	L2; 2026-09-04 v1 date
+PREFREEZE	desi_id	arXiv:2609.04351	-	L2; 2026-09-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.04314	-	L2; 2026-09-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.03062	-	L2; 2026-09-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.02910	-	L2; 2026-07-13 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2609.00022	-	L2; 2026-08-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.30914	-	L2; 2026-08-31 v1 date
+PREFREEZE	desi_id	arXiv:2608.30063	-	L2; 2026-08-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.28740	-	L2; 2026-08-28 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.27830	-	L2; 2026-08-27 v1 date
+PREFREEZE	desi_id	arXiv:2608.26668	-	L2; 2026-08-27 v1 date
+PREFREEZE	desi_id	arXiv:2608.26459	-	L2; 2026-08-26 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.26262	-	L2; 2026-08-26 v1 date
+PREFREEZE	desi_id	arXiv:2608.24676	-	L2; 2026-08-25 v1 date
+PREFREEZE	desi_id	arXiv:2608.24517	-	L2; 2026-08-11 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.23633	-	L2; 2026-08-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.23585	-	L2; 2026-08-11 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.21938	-	L2; 2026-08-22 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.21405	-	L2; 2026-08-08 v1 date
+PREFREEZE	desi_id	arXiv:2608.19883	-	L2; 2026-08-20 v1 date
+PREFREEZE	desi_id	arXiv:2608.19432	-	L2; 2026-08-19 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.15334	-	L2; 2026-08-15 v1 date
+PREFREEZE	desi_id	arXiv:2608.15167	-	L2; 2026-08-15 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.13178	-	L2; 2026-08-13 v1 date
+PREFREEZE	desi_id	arXiv:2608.09379	-	L2; 2026-08-10 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.07313	-	L2; 2026-08-07 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.06000	-	L2; 2026-08-06 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.04353	-	L2; 2026-08-04 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.01940	-	L2; 2026-08-03 v1 date
+PREFREEZE	desi_id	arXiv:2608.01844	-	L2; 2026-08-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2608.01215	-	L2; 2026-08-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.28918	-	L2; 2026-07-30 v1 date
+PREFREEZE	desi_id	arXiv:2607.28735	-	L2; 2026-07-30 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.27412	-	L2; 2026-07-29 v1 date
+PREFREEZE	desi_id	arXiv:2607.27411	-	L2; 2026-07-29 v1 date
+PREFREEZE	desi_id	arXiv:2607.27410	-	L1,L2; 2026-07-29 v1 date
+PREFREEZE	desi_id	arXiv:2607.27390	-	L1,L2; 2026-07-29 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.27175	-	L2; 2026-07-29 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.24071	-	L2; 2026-07-27 v1 date
+PREFREEZE	desi_id	arXiv:2607.23593	-	L2; 2026-07-26 v1 date
+PREFREEZE	desi_id	arXiv:2607.22836	-	L2; 2026-07-24 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.21869	-	L2; 2026-07-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.21749	-	L2; 2026-07-23 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.20797	-	L2; 2026-07-22 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.19619	-	L2; 2026-07-21 v1 date
+PREFREEZE	desi_id	arXiv:2607.19162	-	L2; 2026-07-21 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.18234	-	L2; 2026-07-20 v1 date
+PREFREEZE	desi_id	arXiv:2607.14251	-	L2; 2026-07-15 v1 date
+PREFREEZE	desi_id	arXiv:2607.11876	-	L2; 2026-07-13 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.09732	-	L2; 2026-07-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.09731	-	L2; 2026-07-01 v1 date
+PREFREEZE	desi_id	arXiv:2607.09240	-	L2; 2026-07-10 v1 date
+PREFREEZE	desi_id	arXiv:2607.08562	-	L2; 2026-07-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.07818	-	L2; 2026-07-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.07348	-	L2; 2026-07-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.07329	-	L2; 2026-07-08 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.06891	-	L2; 2026-07-07 v1 date
+PREFREEZE	desi_id	arXiv:2607.05044	-	L2; 2026-07-06 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.03183	-	L2; 2026-07-03 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.02655	-	L2; 2026-07-02 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2607.02498	-	L2; 2026-07-02 v1 date
+PREFREEZE	desi_id	arXiv:2512.08818	-	L1; 2025-12-09 listing 'Submitted' date (v1 not shown separately)
+PREFREEZE	desi_id	arXiv:2512.04275	-	L1; 2025-12-03 v1 date
+PREFREEZE	desi_id	arXiv:2503.14745	-	L1; 2025-03-18 v1 date
+PREFREEZE	desi_id	arXiv:2503.14739	-	L1; 2025-03-18 v1 date
+PREFREEZE	desi_id	arXiv:2503.14738	-	L1; 2025-03-18 v1 date

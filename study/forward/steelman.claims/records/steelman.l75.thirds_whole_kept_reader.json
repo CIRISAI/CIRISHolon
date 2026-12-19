@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "proof",
  "field": "nature",
- "says": "Three thirds make the whole only on one kept reader.",
+ "says": "Three thirds make the whole only on one kept reader, one walker on its own reader: a reader kept at a site and shared by two occupants leaves neither occupant's bit whole.",
  "about": {
   "what": "model",
   "name": "the read model: kept against fresh reader"
  },
- "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: derived, checked). It carries: The read model. 'Only' compares just two alternatives, one kept reader and a fresh reader each frame. 'The read's reader is forced' goes beyond this two-way comparison. Evidence as the evaluation read it: ReadStack.lean:55 kept_three_thirds against :71 fresh_three_thirds.",
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: derived, checked). It carries: The read model. 'Only' compares just two alternatives, one kept reader and a fresh reader each frame. 'The read's reader is forced' goes beyond this two-way comparison. Evidence as the evaluation read it: ReadStack.lean:55 kept_three_thirds against :71 fresh_three_thirds. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "proved",
  "grounds": [
   {
@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 75"
+     "at": "line 78"
     }
    },
    "how": "the steelman says so; its own label: proved (cites ReadStack.lean)"
@@ -52,7 +52,7 @@
   }
  ],
  "native": {
-  "id": "STEELMAN.md line 75",
+  "id": "STEELMAN.md line 78",
   "label": "proved (cites ReadStack.lean)"
  }
 }

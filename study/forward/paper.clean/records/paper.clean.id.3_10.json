@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.id.3_10",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Identification 3.10 (The reader is forced): the mathematical object: one reader kept across the beat, turned at every step, Definition 1.10; named as: the read's reader; the test that would confirm it: HAND-9's read on that carrier; the carriers as hypotheses; owner: B2, B4a.",
+ "about": {
+  "what": "world",
+  "name": "Identification 3.10 (The reader is forced)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 431, draft for the research lead of 2026-12-19, not posted. The test that decides it: HAND-9. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "wager",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 431, {#id:3.10}"
+    }
+   },
+   "how": "the paper states it (Identification 3.10, mark ○)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_10"
+   },
+   "how": "the paper's marker: uses def:1.10"
+  }
+ ],
+ "wrong_if": "Its test fails: HAND-9.",
+ "native": {
+  "id": "CLEAN_PAPER.md Identification 3.10",
+  "label": "open; class: identification"
+ }
+}

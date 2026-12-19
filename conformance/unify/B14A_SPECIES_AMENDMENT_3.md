@@ -59,3 +59,8 @@ plants: unchanged. G1's plant (`axiom planted : False`, `species_card_planted`) 
 outside the three; the gate fails (BLOCKS LEAN) if AxiomAudit.lean does not exit 0 on its `#guard_msgs` refusing
 `planted` by name. G7's plant (the G0 plant's statement, L6 cut to the first member's equation) is nonzero in the
 transverse conjunct; G7 fails if the second instrument does not refute it with a checked counterexample.
+
+## Audit form, added (no content changed)
+
+misfits, added: M-HOMOG, judged not to apply, as the stake (section 12) judges it: the word "local" above names the
+local route of section 8 (this Mac's build route), not a grid or a field.

@@ -32,3 +32,19 @@ elaborated with exit 0. That is a look at the outcomes before the run, said here
 3. The G4 plant (L8 with `[Nonempty P]`) is checked by the same `#stmt_check`, in `b14a_runs/plants/StatementsNonempty.lean`.
 
 Nothing else in the stake changes.
+
+## Audit form (added to bring this file to `Audit/prereg_audit.py`; no content changed)
+
+The lines below restate, in the form the repository's audit reads, what the text above already says.
+
+witness: none (item 1, G4's statement files: an elaboration check, `#stmt_check` in `b14a_runs/B14aCheck.lean`, of each staked type against a named constant; the instrument is a command, not a theorem)
+witness: none (item 2, G4's work-count bar read at two commits: a count of `#stmt_check` lines elaborated; no theorem)
+witness: none (item 3, G4's plant moved to `b14a_runs/plants/StatementsNonempty.lean`; a file location; no theorem)
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-HOMOG, M-VOLUME-SCALE.
+- M-PLANT-OBS: G4's plant is made for this instrument: it is checked by the same `#stmt_check` command the real lines use (item 3), not by a different tool.
+- M-PLANT-SECTOR: see the plants line below.
+- M-HOMOG: judged not to apply, as the stake (section 12) judges it: the word "local" here names the local route of section 8 (this Mac's build route), not a grid, a lattice or a field.
+- M-VOLUME-SCALE: judged not to apply, as the stake (section 12) judges it: no grid, no lattice, no volume enters (the word "lattice" occurs only in the line above).
+
+plants: G4's plant (L8 with `[Nonempty P]` added) is nonzero in the binder list of the statement it copies: it differs from L8's staked type by one instance binder and by nothing else. The gate fails (BLOCKS LEAN, EXTEND, PLUG) if `#stmt_check` does not print DIFFERENCE for it, or if fewer than 13 lines are elaborated at the generation-0 commit or fewer than 18 over the two files at the generation-1 commit (item 2). No plant is added or moved beyond item 3's file location.

@@ -17,6 +17,9 @@
 //   --milestone M3     with --path, stop at an earlier milestone
 //   --picture OUT.svg  the path as one SVG (and OUT.html): x layer, y lane, the longest chains heavy
 //   --picture-claims OUT.svg   the same with the claims that need work joined to their tasks
+//   --clusters [--near]  statements that are one finding (exact) or one claim under other conditions (near)
+//   --cluster ID       one cluster's members; --write-links writes the link records the format allows
+//   --claim ID|LINE    a claim at the claim level; --down LEVEL (proof, evidence, experiments) or --down for all
 //   --chain            the chain theorem's page, step by step, with what the records say of each (also --short)
 //   --step N           one step of the chain, expanded to its records
 //   --counts           nodes and edges by kind for each store
@@ -30,6 +33,7 @@ import { build } from "./chains.mjs";
 import { buildShort, renderShort, renderStep } from "./short.mjs";
 import { buildPath, renderPath } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
+import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const hexOf = (d) => (typeof d === "string" ? d.replace(/^sha-256:/, "") : d && d.value ? d.value : null);
@@ -438,6 +442,13 @@ function main(argv) {
     else if (a === "--milestone") o.milestone = argv[++i];
     else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
     else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
+    else if (a === "--clusters") o.q = "clusters";
+    else if (a === "--near") o.near = true;
+    else if (a === "--write-links") o.writeLinks = true;
+    else if (a === "--cluster") { o.q = "cluster"; o.arg = argv[++i]; }
+    else if (a === "--claim") { o.q = "claim"; o.arg = argv[++i]; }
+    else if (a === "--down") { o.level = argv[i + 1] && LEVELS.includes(argv[i + 1]) ? argv[++i] : "experiments"; }
+    else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
     else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
@@ -474,6 +485,24 @@ function main(argv) {
     const html = writePicture(path.resolve(o.arg), pic.svg, `The plan to ${v.target}`);
     q = { svg: path.resolve(o.arg), html, height: pic.height, width: pic.width, layers: v.layers, nodes: v.all.length, claims: claims ? claims.items.length : null, lanes: pic.lanes };
     t = (_ix, r) => [`Wrote ${r.svg} and ${r.html}: ${r.nodes} nodes on ${r.layers} layers, ${r.width} x ${r.height}${r.claims != null ? `, ${r.claims} claims` : ""}.`];
+  }
+  else if (o.q === "clusters" || o.q === "cluster") {
+    const cc = config.clusters || {};
+    const C = buildClusters(m, cc);
+    if (o.writeLinks && forward) { const fs2 = writeLinks(path.join(forward, cc.links_dir || "graph.clusters/records"), C.links, cc.author || "by code"); process.stderr.write(`wrote ${fs2.length} link records\n`); }
+    if (o.q === "cluster") { q = [...C.exact, ...C.near].find((x) => x.id === o.arg) || null; t = () => renderCluster(C, o.arg); }
+    else { q = o.json ? { stats: C.stats, exact: C.exact.filter((x) => x.members > 1), near: C.near.filter((x) => x.members > 1), links: C.links } : C; t = () => renderClusters(C, { near: o.near }); }
+  }
+  else if (o.q === "claim") {
+    const cc = { ...(config.clusters || {}), ...(config.picture || {}) };
+    const C = buildClusters(m, cc);
+    const ids = findClaim(C, o.arg, cc);
+    if (!ids.length) { process.stderr.write(`no claim ${o.arg}\n`); return 2; }
+    const Ds = ids.map((id) => drill(C, m, { claim: id, tree, forward, cfg: cc }));
+    const upTo = LEVELS.indexOf(o.level || "claim");
+    const cutD = (D) => Object.fromEntries(LEVELS.filter((_, i) => i <= upTo).map((k) => [k, D[k]]));
+    q = Ds.length === 1 ? cutD(Ds[0]) : Ds.map(cutD);
+    t = () => Ds.flatMap((D, i) => [...(i ? [""] : []), ...renderDrill(D, o.level || "claim")]);
   }
   else if (o.q === "short") { q = buildShort({ tree, ix, config, forward }); t = (_ix, v) => renderShort(v); }
   else if (o.q === "step") { const v = buildShort({ tree, ix, config, forward }); q = v.steps.find((x) => x.n === Number(o.arg)) || null; t = () => renderStep(v, o.arg, m); }

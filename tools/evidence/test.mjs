@@ -10,6 +10,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 import { picture } from "./picture.mjs";
+import { buildClusters, numberKey } from "./clusters.mjs";
 import { parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -420,6 +421,59 @@ test("--picture: one self-contained SVG, a node per task, x by layer, milestone 
   const { svg } = picture(v, { claims });
   assert.match(svg, /2 claims \(covered\) → D1/);
   assert.match(svg, /MISSING: no task covers these \(1\)/);
+});
+
+const fakeModel = (records) => {
+  const rec = new Map(records.map((r) => [r.id, { spec: "ciris/study/0", ...r }]));
+  const m = {};
+  Object.defineProperty(m, "_g", { enumerable: false, value: { rec, exps: new Map(), fileByDigest: new Map(), expOf: (s) => ({ id: s._experiment || null }) } });
+  return m;
+};
+const stmt = (id, o = {}) => ({ type: "statement", id, says: o.says || id, about: { what: o.what || "model", name: o.name || id }, when: o.when || id, strength: "measured", grounds: o.run ? [{ role: "run", ref: { file: { alg: "sha-256", value: o.run } } }] : [], numbers: o.numbers, _experiment: o.exp, found: o.found || "2026-12-01" });
+const lnk = (from, relation, to) => ({ type: "link", id: `${from}.${relation}.${to}`, from: { record: from }, relation, to: { record: to }, because: "fixture" });
+
+test("--clusters: exact by a repeats link and by one number in one run; a supports link and wording never merge", () => {
+  const C = buildClusters(fakeModel([
+    stmt("a1", { run: "aa", exp: "e.price1", numbers: [{ name: "price", value: "0.0205139", unit: "per coupling" }] }),
+    stmt("a2", { run: "aa", exp: "e.price1", numbers: [{ name: "the price", value: "0.0205139", unit: "per coupling" }] }),
+    stmt("a3", { run: "bb", exp: "e.price2", numbers: [{ name: "price", value: "0.0205139", unit: "per coupling" }] }), // another run: not exact
+    stmt("a4", { run: "aa", exp: "e.price1", numbers: [{ name: "bar", value: "0.000006667", unit: "1" }] }),
+    stmt("a5", { run: "aa", exp: "e.price1", numbers: [{ name: "bar", value: "0.0000006667", unit: "1" }] }), // other magnitude
+    stmt("b1", { says: "the same words" }), stmt("b2", { says: "the same words" }),
+    stmt("c1"), stmt("c2"), stmt("c3"),
+    lnk("c2", "repeats", "c1"), lnk("c3", "supports", "c1"),
+  ]), {});
+  const of = (id) => C.exact.find((c) => c.ids.includes(id));
+  assert.deepEqual(of("a1").ids, ["a1", "a2"]);
+  assert.match(of("a1").how.join(), /same number/);
+  assert.equal(of("a3").members, 1);
+  assert.notEqual(of("a4"), of("a5"));
+  assert.notEqual(of("b1"), of("b2"));
+  assert.deepEqual(of("c1").ids, ["c1", "c2"]);
+  assert.equal(of("c3").members, 1);
+  assert.equal(C.links.length, 1);
+  assert.equal(C.links[0].relation, "same_evidence");
+  assert.notEqual(numberKey("0.000006667"), numberKey("0.0000006667"));
+});
+
+test("--clusters near: one claim under other conditions, with its spread and a disagreeing member kept", () => {
+  const C = buildClusters(fakeModel([
+    stmt("p1", { exp: "e.price1", name: "the band price on the beat", when: "N = 128, amendment 1", numbers: [{ name: "price", value: "0.02051" }] }),
+    stmt("p2", { exp: "e.price2", name: "the band price on the beat", when: "N = 160, second pass" }),
+    stmt("p3", { exp: "e.price3", name: "other", numbers: [{ name: "price", value: "0.02060" }] }),
+    stmt("q1", { name: "plants" }), stmt("q2", { name: "plants" }),
+    stmt("r1"), stmt("r2"), lnk("r2", "supports", "r1"),
+    { type: "comparison", id: "p1.vs.x", statement: { record: "p1" }, sealed: "before", match: "met", clause: "x" },
+    { type: "comparison", id: "p3.vs.y", statement: { record: "p3" }, sealed: "before", match: "missed", clause: "y" },
+  ]), { generic_names: ["plants"] });
+  const of = (id) => C.near.find((c) => c.ids.includes(id));
+  assert.deepEqual(of("p1").ids, ["p1", "p2", "p3"]);
+  assert.deepEqual(of("p1").conditions.grid, ["N = 128", "N = 160"]);
+  assert.ok(of("p1").disagree.some((d) => /1 met and 1 missed/.test(d)));
+  assert.equal(of("p1").canonical, "p1");
+  assert.notEqual(of("q1"), of("q2"));
+  assert.deepEqual(of("r1").ids, ["r1", "r2"]);
+  assert.ok(of("p1").how.includes("the same subject (about.what and about.name)"));
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-19",
- "says": "A quarter turn of the reader writes one bit: $\\langle r_1(\\pi/4), r_{-1}(\\pi/4) \\rangle = 0$. Three turns of $\\pi/12$ are the quarter turn, on one kept reader. On a fresh reader each frame, three thirds leave $\\cos^3(\\pi/6) = 3\\sqrt 3/8 \\neq 0$, and $(2/3)^3 = 8/27$ unwritten.",
+ "says": "A quarter turn of the reader writes one bit: $\\langle r_1(\\pi/4), r_{-1}(\\pi/4) \\rangle = 0$. Three turns of $\\pi/12$ are the quarter turn, on one kept reader. On a fresh reader each frame, three thirds leave $\\cos^3(\\pi/6) = 3\\sqrt 3/8 \\neq 0$, and $(2/3)^3 = 8/27$ unwritten. On the engine's reader, read at every step: fifteen turns of $\\pi/60$ on one kept reader leave the branches' records at $r_{\\pm1}(\\pi/4)$, overlap $0$, one bit whole at the beat's end; a fresh reader after each step leaves the joint records overlapping by $\\cos^{15}(\\pi/30) > 0$, and the bit is not whole.",
  "about": {
   "what": "model",
   "name": "Theorem 2.6 (Thirds make the whole only on one kept reader)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 159, draft for the research lead of 2026-12-19, not posted. 4 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 167, draft for the research lead of 2026-12-19, not posted. 7 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 159, {#thm:2.6}"
+     "at": "line 167, {#thm:2.6}"
     }
    },
    "how": "the paper states it (Theorem 2.6, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "lean/CIRISHolon/ReadWidth.lean",
      "at": "quarter_turn, line 54 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "lean/CIRISHolon/ReadStack.lean",
      "at": "kept_three_thirds, line 55 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "lean/CIRISHolon/ReadStack.lean",
      "at": "fresh_three_thirds, line 71 (theorem)"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "lean/CIRISHolon/ReadStack.lean",
      "at": "fresh_two, line 66 (theorem)"
     }
@@ -76,11 +76,54 @@
    "how": "ReadStack.fresh_two: proved, no sorry in its code; module CIRISHolon.ReadStack in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
   },
   {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/HandNineReader.lean",
+     "at": "kept_fifteen, line 246 (theorem)"
+    }
+   },
+   "how": "HandNineReader.kept_fifteen: proved, no sorry in its code; module CIRISHolon.HandNineReader in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/HandNineReader.lean",
+     "at": "fresh_fifteen, line 271 (theorem)"
+    }
+   },
+   "how": "HandNineReader.fresh_fifteen: proved, no sorry in its code; module CIRISHolon.HandNineReader in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/HandNineReader.lean",
+     "at": "overlapN_eq, line 262 (theorem)"
+    }
+   },
+   "how": "HandNineReader.overlapN_eq: proved, no sorry in its code; module CIRISHolon.HandNineReader in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
    "role": "rests_on",
    "ref": {
     "record": "paper.clean.prop.1_8"
    },
    "how": "the paper's marker: uses prop:1.8"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_10"
+   },
+   "how": "the paper's marker: uses def:1.10"
   },
   {
    "role": "rests_on",

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 587, draft for the research lead of 2026-12-19, not posted. The test that decides it: the first result at 0.5 %. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 606, draft for the research lead of 2026-12-19, not posted. The test that decides it: the first result at 0.5 %. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 587, {#pred:5.1}"
+     "at": "line 606, {#pred:5.1}"
     }
    },
    "how": "the paper states it (Prediction 5.1, mark ○)"

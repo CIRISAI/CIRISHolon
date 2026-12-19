@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Write $\\epsilon_{\\text{rip}} = 0.5129/(2t)$ for the strength the ripples ask at frame $t$, and $x_0 = \\tfrac{3}{16} \\cdot 0.0213699295377$. Then $21 \\cdot 1.88\\times10^{-4} < x_0 < 22 \\cdot 1.88 \\times 10^{-4}$; for every $t > 21{,}330$, $\\epsilon_{\\text{rip}} < 1.21 \\times 10^{-5}$ and $15 \\cdot 1.21 \\times 10^{-5} < 1.88 \\times 10^{-4}$, so no strength at most $\\epsilon_{\\text{rip}}$ equals $1.88 \\times 10^{-4}$: one strength cannot serve both the ripples and charm over top.",
+ "says": "Let three measured numbers be named premises: $\\nu = 0.5129$, the place's move rate (PLACE-MOVE-1); $c_t = 1.88\\times10^{-4}$, the turn charm over top asks; $X_0 = 0.0213699295377$, the electron's one-loop price on the first-order carrier (HAND-5). For any reals with these values, the following holds; at the measured values it reads: write $\\epsilon_{\\text{rip}} = 0.5129/(2t)$ for the strength the ripples ask at frame $t$, and $x_0 = \\tfrac{3}{16} \\cdot 0.0213699295377$. Then $21 \\cdot 1.88\\times10^{-4} < x_0 < 22 \\cdot 1.88 \\times 10^{-4}$; for every $t > 21{,}330$, $\\epsilon_{\\text{rip}} < 1.21 \\times 10^{-5}$ and $15 \\cdot 1.21 \\times 10^{-5} < 1.88 \\times 10^{-4}$, so no strength at most $\\epsilon_{\\text{rip}}$ equals $1.88 \\times 10^{-4}$: one strength cannot serve both the ripples and charm over top.",
  "about": {
   "what": "model",
   "name": "Theorem 2.22 (The light families' turn is not the hand)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 278, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 293, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 278, {#thm:2.22}"
+     "at": "line 293, {#thm:2.22}"
     }
    },
    "how": "the paper states it (Theorem 2.22, mark ✓)"
@@ -32,7 +32,31 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/HandTwoRowsPremised.lean",
+     "at": "hand_two_rows_of_measured, line 30 (theorem)"
+    }
+   },
+   "how": "HandTwoRowsPremised.hand_two_rows_of_measured: proved, no sorry in its code; module CIRISHolon.HandTwoRowsPremised in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "path": "lean/CIRISHolon/HandTwoRowsPremised.lean",
+     "at": "hand_two_rows_recovered, line 61 (theorem)"
+    }
+   },
+   "how": "HandTwoRowsPremised.hand_two_rows_recovered: proved, no sorry in its code; module CIRISHolon.HandTwoRowsPremised in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "hand_two_rows, line 1431 (theorem)"
     }

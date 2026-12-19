@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.4 (SO10-FORCED-1)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 455, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 474, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 455, {#comp:C.4}"
+     "at": "line 474, {#comp:C.4}"
     }
    },
    "how": "the paper states it (Computation C.4, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "conformance/unify/SO10_FORCED1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
      "path": "conformance/unify/so10_forced_runs/logs/G5_run3.log",
      "at": "lines 4-5"
     }

@@ -8,7 +8,12 @@
 // Amendment 2 (ad4f6462) item 3: G-COPY at the A4a samples (the copy's h_j against pairBasis(n, 6, j).norms bit
 // for bit at every step the profile uses; EXACT 26 compared at n = 7..19), and the label: an h_j is 'enum' only
 // where so compared, 'copy, unverified' where pairBasis refuses its preflight.
-import {readFileSync} from 'node:fs';
+// Amendment 3 (conformance/unify/A5_OMITTED_BOUND_AMEND3.md): a sample of n spectators is complete (base 0) at every
+// depth d >= n (stake lines 47, 70-71, 302; collective.mjs:322 with pair_depth.mjs:111), not only where the copy's
+// guard let walkLayers reach d = n; gate G-COMPLETE with its plant (the unfixed hFor); and
+//   --table FILE        write the gate table of G-SECOND (every d = 1..19, the format of a5_runs/PROFILE_SPEC.md)
+//                       to FILE, and the same table from the unfixed hFor to FILE.unfixed.jsonl (G-SECOND's plant)
+import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pairReturn} from '../../../engine/kernel/collective.mjs';
 import {pairSizes,pairBasis} from '../../../engine/kernel/pair_depth.mjs';
@@ -18,10 +23,11 @@ const out=x=>console.log(JSON.stringify(x));
 const args=process.argv.slice(2);
 const gatesOnly=args.includes('--gates-only'), reverse=args.includes('--reverse');
 const candidate=args.includes('--candidate')?args[args.indexOf('--candidate')+1]:null;
+const tableFile=args.includes('--table')?args[args.indexOf('--table')+1]:null;
 const beats=1, theta=Math.PI/24, q=-1/3, side=12, S=6, V=216, limit=20, m=12*beats;
 const kernel=createHash('sha256').update(readFileSync(new URL('../../../engine/kernel/kernel_collective_simd.wasm',import.meta.url))).digest('hex');
 out({instrument:'a4a_profile.mjs',started:new Date().toISOString(),node:process.version,kernel,
-  regime:{theta:'pi/24',Q:q,density:'1/72',beats,side,S,V,limit},gatesOnly,candidate,reverse});
+  regime:{theta:'pi/24',Q:q,density:'1/72',beats,side,S,V,limit},gatesOnly,candidate,reverse,table:tableFile});
 
 // log-domain depth product, capped at 2 (stake section 6). h: array of h_0..h_d.
 function logBase(h,T) {
@@ -112,14 +118,17 @@ const verified=new Set();
   out({gate:'G-COPY-A4A',steps,compared,comparedAtN7to19:compared7,refusedByPairBasisPreflight:refused,differ,
     green:differ.length===0&&compared7===26,note:'EXACT 26 compared at n = 7..19, every pair equal (amendment 2 item 3)'});
 }
-if(gatesOnly) { out({read:'not taken (--gates-only)',finished:new Date().toISOString()}); process.exit(0); }
+if(gatesOnly&&!candidate) { out({read:'not taken (--gates-only)',gComplete:'not run (needs --candidate)',finished:new Date().toISOString()}); process.exit(0); }
 
 // ---- The profile past depth 1 (rule DSTAR). Needs the candidate CLOSED admitted.
 if(!['K1','K2'].includes(candidate)) throw new Error('--candidate K1|K2 required for the profile');
 const truncMax=Math.expm1(12*beats*1e-18);
 // enumerated h_j per n by the copy (enumH above), labelled 'enum' only where G-COPY-A4A compared it equal
-function hFor(k,d,cand=candidate,minOver=null) {
+// unfixed=true is the instrument before amendment 3 (complete only where walkLayers set it): the plant of
+// G-COMPLETE and G-SECOND, never used for a row of DSTAR.
+function hFor(k,d,cand=candidate,minOver=null,unfixed=false) {
   const s=samples[k], e=enumH[k], hs=[], src=[];
+  if(!unfixed&&d>=s.n) return {complete:true};
   for(let j=0;j<=d;j++) {
     if(j<e.norms.length) { hs.push(e.norms[j]); src.push(verified.has(`${s.n}/${j}`)?'enum':'copy, unverified'); continue; }
     if(e.complete&&j>=e.norms.length) return {complete:true};
@@ -136,22 +145,76 @@ function hFor(k,d,cand=candidate,minOver=null) {
   return {hs,src};
 }
 const passing=args.includes('--passing')?args[args.indexOf('--passing')+1].split(','):null;
+// One row at depth d: per-sample bases and c(d), summed in the order of the run.
+function rowAt(L,N,d,minOver=null,unfixed=false) {
+  const {prob,tail}=weights(L,N);
+  let c=0, omitted=0, sources={}, unevaluable=null;
+  const bases=new Array(prob.length).fill(null);
+  const idx=[...prob.keys()];
+  if(reverse) idx.reverse();
+  for(const k of idx) {
+    const r=hFor(k,d,candidate,minOver,unfixed);
+    if(r.unevaluable) { unevaluable=r.at; break; }
+    const b=r.complete?0:capped(logBase(r.hs,T));
+    bases[k]=b;
+    if(!r.complete) for(const [j,s] of r.src.entries()) sources[`h${j}`]=(sources[`h${j}`]??new Set()).add(s);
+    c+=prob[k]*(b+(d===1?samples[k].trunc:truncMax));
+    omitted+=prob[k]*b;
+  }
+  c+=tail;
+  return {c,omitted,bases,tail,prob,sources,unevaluable};
+}
+// ---- G-COMPLETE (amendment 3 section 4): every sample n <= d has base exactly 0 at d = 1..19 (EXACT 627 checks
+// over the three targets) and the omitted part of the d = 19 row is exactly 0; its plant is the unfixed hFor.
+function completeCheck(unfixed) {
+  let checks=0, failed=[], rows19=[];
+  for(const {L,N} of targets) for(let d=1;d<=19;d++) {
+    const r=rowAt(L,N,d,null,unfixed);
+    for(const [k,b] of r.bases.entries()) if(samples[k].n<=d) { checks++; if(!Object.is(b,0)) failed.push({L,d,n:samples[k].n,base:b}); }
+    if(d===19) rows19.push({L,omitted:r.omitted,zero:Object.is(r.omitted,0)});
+  }
+  return {checks,failedCount:failed.length,firstFailed:failed.slice(0,5),rows19,
+    holds:checks===627&&failed.length===0&&rows19.every(x=>x.zero)};
+}
+{
+  const g=completeCheck(false), pl=completeCheck(true);
+  out({gate:'G-COMPLETE',candidate,checks:g.checks,exact:627,failedCount:g.failedCount,firstFailed:g.firstFailed,rows19:g.rows19,
+    green:g.holds&&!pl.holds,
+    plant:{what:'the unfixed hFor (complete only where walkLayers set it)',checks:pl.checks,failedCount:pl.failedCount,
+      firstFailed:pl.firstFailed,rows19:pl.rows19,convicted:!pl.holds}});
+}
+if(gatesOnly) { out({read:'not taken (--gates-only)',finished:new Date().toISOString()}); process.exit(0); }
+// ---- G-SECOND's table (amendment 3 section 4; format of a5_runs/PROFILE_SPEC.md section 7), every d = 1..19.
+function writeTable(file,unfixed) {
+  const lines=[{kind:'meta',instrument:'a4a_profile.mjs',node:process.version,started:new Date().toISOString(),unfixed,reverse,candidate}];
+  for(const [k,s] of samples.entries()) {
+    const e=enumH[k];
+    for(let j=0;j<s.n&&j<=18;j++) {
+      const enumd=j<e.norms.length;
+      const h=enumd?e.norms[j]:(candidate==='K2'?K2(s.n,S,j).hhat:null);
+      lines.push({kind:'h',n:s.n,j,h,source:enumd?(verified.has(`${s.n}/${j}`)?'enum':'copy, unverified'):candidate});
+    }
+  }
+  const rows=[];
+  for(const {L,N} of targets) for(let d=1;d<=19;d++) {
+    const r=rowAt(L,N,d,null,unfixed);
+    for(const [k,b] of r.bases.entries()) lines.push({kind:'sample',L,d,n:samples[k].n,base:b});
+    rows.push({kind:'row',L,N,d,omitted:r.omitted,c:r.c,r2:r.c*m*m,meets:r.c*m*m<=1e-6,tail:r.tail});
+  }
+  lines.push(...rows,{kind:'end',finished:new Date().toISOString()});
+  writeFileSync(file,lines.map(x=>JSON.stringify(x)).join('\n')+'\n');
+  return lines.length;
+}
+if(tableFile) {
+  const a=writeTable(tableFile,false), b=writeTable(tableFile.replace(/\.jsonl$/,'')+'.unfixed.jsonl',true);
+  out({table:tableFile,lines:a,unfixedTable:tableFile.replace(/\.jsonl$/,'')+'.unfixed.jsonl',unfixedLines:b});
+}
 function profileOf(L,N,minOver,label) {
   const {prob,tail}=weights(L,N);
   let found=null,last=null;
   for(let d=1;d<=19;d++) {
-    let c=0, sources={}, unevaluable=null;
-    const idx=[...prob.keys()];
-    if(reverse) idx.reverse();
-    for(const k of idx) {
-      const r=hFor(k,d,candidate,minOver);
-      if(r.unevaluable) { unevaluable=r.at; break; }
-      const b=r.complete?0:capped(logBase(r.hs,T));
-      if(!r.complete) for(const [j,s] of r.src.entries()) sources[`h${j}`]=(sources[`h${j}`]??new Set()).add(s);
-      c+=prob[k]*(b+(d===1?samples[k].trunc:truncMax));
-    }
+    const {c,sources,unevaluable}=rowAt(L,N,d,minOver,false);
     if(unevaluable!==null) { out({...(label?{report:label}:{}),L,N,d,unevaluableAt:unevaluable}); break; }
-    c+=tail;
     const row={...(label?{report:label}:{}),L,N,d,c,r2:c*m*m,meets:c*m*m<=1e-6,sources:Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,[...v]]))};
     out(row); last=row;
     if(row.meets) { found=row; break; }

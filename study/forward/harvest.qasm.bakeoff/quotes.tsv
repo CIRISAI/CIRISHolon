@@ -1,0 +1,43 @@
+record	quote	file	line	commit
+harvest.qasm.bakeoff.prior_single_readings	five repetitions of it — seven single readings. The harness now runs five independent	conformance/qasm/QASM_SUITE.md	42	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.local_venue	5 circuits per size, medians of 5 per circuit, engine-only timing both sides; load average 0.08	conformance/qasm/bakeoff_local_2026-09-19.log	1	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s1_local	S1 ahead on the WORST circuit at 7/7 sizes (on the mean at 7/7)	conformance/qasm/bakeoff_local_2026-09-19.log	10	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s2_local	S2 spread under the lead at 7/7	conformance/qasm/bakeoff_local_2026-09-19.log	10	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s2_local	7/7 sizes, worst ratio anywhere 0.808; S2 met at 7/7**, spreads 0.05–0.12 against leads	conformance/qasm/QASM_SUITE.md	46	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.local_lead_narrower	0.19–0.44. The lead is narrower on this host than on the CI runner (means 0.56–0.77	conformance/qasm/QASM_SUITE.md	47	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.ci_owed_at_local	same prereg is the citable run and is owed.	conformance/qasm/QASM_SUITE.md	49	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s1_ci	S1 7/7, worst ratio anywhere 0.758	conformance/qasm/QASM_SUITE.md	48	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.s2_ci	S1 7/7, worst ratio anywhere 0.758; S2 7/7.**	conformance/qasm/QASM_SUITE.md	48	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.ci_trend	lead WIDENS with size (means 0.61 → 0.44 from n = 64 to 4096) while the circuit-to-circuit	conformance/qasm/QASM_SUITE.md	49	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.ci_trend	scatter NARROWS (0.07 → 0.03)	conformance/qasm/QASM_SUITE.md	50	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.ci_trend_reading	the signature of a lead that is the algorithm's and not the	conformance/qasm/QASM_SUITE.md	50	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.local_host_reading	draw's. The local host's narrower lead (0.56–0.77) is the host, which is why the venue is	conformance/qasm/QASM_SUITE.md	51	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.ci_loadavg	1.56640625	conformance/qasm/bakeoff_results_ci_2026-09-19.json	6	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.stance_line	circuit at 7/7, worst ratio 0.76 on the quiet CI runner, scatter under	STANCE.md	26	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.stance_kill	size at which one circuit's ratio reaches 1.0.	STANCE.md	30	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.stance_current	| the quantum ladder ahead of single-threaded stim, single-shot, one core | 7 of 7 sizes; worst ratio `0.76` | `qasm/BAKEOFF_PREREG.md` |	STANCE.md	65	6cf13d01d353a178024a9ff74ae34ed628b64a20
+harvest.qasm.bakeoff.scope_no_many_shot	There is no many-shot sampler and GPU tableau baselines are not met.	STANCE.md	70	fffba8d4dbed328b58101ea5f2b367ffe5c5f314
+harvest.qasm.bakeoff.s2_local.r2	S2 spread under the lead at 7/7	conformance/qasm/bakeoff_local_2026-09-19.log	10	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s2_local.r2	7/7 sizes, worst ratio anywhere 0.808; S2 met at 7/7**	conformance/qasm/QASM_SUITE.md	46	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s2_local_ranges	spreads 0.05–0.12 against leads	conformance/qasm/QASM_SUITE.md	46	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.s2_local_ranges	0.19–0.44. The lead is narrower	conformance/qasm/QASM_SUITE.md	47	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.local_means	(means 0.56–0.77	conformance/qasm/QASM_SUITE.md	47	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.ci_reference_range	against 0.50–0.68), which is why the venue is in the record; the CI dispatch under the	conformance/qasm/QASM_SUITE.md	48	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.ci_reference_range	| 512 | 2.340 ms | 4.695 ms | 0.498 |	conformance/BENCHMARKS.md	264	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.ci_reference_range	| 64 | 0.083 ms | 0.123 ms | 0.677 |	conformance/BENCHMARKS.md	261	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.local_lead_narrower.r2	The lead is narrower on this host than on the CI runner	conformance/qasm/QASM_SUITE.md	47	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.stance_line.r2	circuit at 7/7, worst ratio 0.76 on the quiet CI runner, scatter under	STANCE.md	26	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.stance_line.r2	the lead at 7/7 and narrowing with size as the lead widens	STANCE.md	27	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.stance_trend	the lead at 7/7 and narrowing with size as the lead widens	STANCE.md	27	01095861a2c9eab24735ea86af6e125080e67e73
+harvest.qasm.bakeoff.scope_no_many_shot.r2	There is no many-shot sampler and GPU tableau baselines are not met.	STANCE.md	70	fffba8d4dbed328b58101ea5f2b367ffe5c5f314
+harvest.qasm.bakeoff.scope_no_many_shot.r2	many-shot sampling number at all** (no shots/s anywhere in `BENCHMARKS.md`, `bigqvm/` or	conformance/prior_art/QVM_FIELD_2026-11.md	78	fffba8d4dbed328b58101ea5f2b367ffe5c5f314
+harvest.qasm.bakeoff.scope_gpu_not_met	There is no many-shot sampler and GPU tableau baselines are not met.	STANCE.md	70	fffba8d4dbed328b58101ea5f2b367ffe5c5f314
+harvest.qasm.bakeoff.scope_gpu_not_met	## 2. The stabilizer tableau — BASELINES we have not met	conformance/prior_art/QVM_FIELD_2026-11.md	72	fffba8d4dbed328b58101ea5f2b367ffe5c5f314
+harvest.qasm.bakeoff.audit_red	*Audit footer, added 2026-09-21 for `Audit/prereg_audit.py` after CI read red since 2026-09-19;	conformance/qasm/BAKEOFF_PREREG.md	48	7a24c607c799caa0b24087096a5320380db3adf1
+harvest.qasm.bakeoff.footer_moved_nothing	no stake, gate, plant or number above moved.	conformance/qasm/BAKEOFF_PREREG.md	48	7a24c607c799caa0b24087096a5320380db3adf1
+harvest.qasm.bakeoff.pinned_core	Local reading on a pinned core at	conformance/qasm/QASM_SUITE.md	44	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.harness_loaded_host	load average 0.08 (a CI runner is ~0; a loaded host is not the citable venue)	conformance/qasm/bakeoff_local_2026-09-19.log	1	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.harness_loaded_host	0.8046875	conformance/qasm/bakeoff_results.json	8	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.stance_local_first	circuit at 7/7, worst ratio 0.81, scatter under the lead at 7/7	STANCE.md	26	05aacdff2a519d306e3bb96bc04d0a4744426c9a
+harvest.qasm.bakeoff.prereg_order_claim	*Written 2026-09-19, committed BEFORE the harness is changed and before any run under it.	conformance/qasm/BAKEOFF_PREREG.md	3	b831500200687139bc3215ad2cf43ca783390483
+harvest.qasm.bakeoff.local_venue.vs.load_rule	citable venue; a local run is admitted only with its load average printed in the record.	conformance/qasm/BAKEOFF_PREREG.md	18	b831500200687139bc3215ad2cf43ca783390483

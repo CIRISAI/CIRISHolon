@@ -1,0 +1,12 @@
+kind	path	sha256	first_commit	commit_time
+stake	conformance/baryo/overshoot1/ORDER_K400_STAKE.md	8a1d96bcfbf213a83f3311ae62480846030060d15d44d4e588ea151a9f13501b	9a08a3abbece8baa2b7cf0248eb9a7047b2b35a2	2026-12-02T15:25:20-06:00
+result (run text, the kept output)	conformance/baryo/overshoot1/ORDER_K400_RUN.txt	5305826321b95292980910fcfa3a7289629cec1dcc056055d628287b7b75273f	fbc54286c5494f86c97b2b7d46a880fec6580cbf	2026-12-02T15:27:07-06:00
+result (report shared with ORDER_K261)	conformance/baryo/overshoot1/ORDER_K261_RESULTS.md	b73ce14187a52181d6901c1afec3f95e903121181886ac4639af8acfc4e46ea5	fbc54286c5494f86c97b2b7d46a880fec6580cbf	2026-12-02T15:27:07-06:00
+result (report shared with ORDER_K261)	conformance/baryo/overshoot1/ORDER_K261_RESULTS.md	6f3058a09a65debd6acb243ad3e4b62f5010a467709642a40b204182837bf565	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00
+instrument	engine/crates/holon-baryo/examples/order_k261.rs	1a7f9b95cdfbe7be5afa7c4065d5c973ffc28fd2388da621472a8b6e56a14cee	e58b6acc36d79a8e78d3741cdd81031f8bfc7607	2026-12-02T15:24:16-06:00
+instrument	engine/crates/holon-baryo/examples/order_k261.rs	675d7a8a581bf210b3a2e504240ee9054b54403077fe75d019abb127768c54fe	ac7aec21d5412f076d9b67e853f645475c6c4784	2026-12-02T15:25:20-06:00
+source stake	conformance/baryo/overshoot1/ORDER_K261_STAKE.md	4dc9f4bb214e4c233b05e9392c6d6d56af9625813f1fa607f90d866b22547972	98af4009182266b6650661ca5d262e15bb334d61	2026-12-02T15:24:16-06:00
+source run	conformance/baryo/overshoot1/ORDER_K261_RUN.txt	bfacf838e9f8109f35f8225616391814aff82571b90e29f53a243bb6ed7c68ba	ac7aec21d5412f076d9b67e853f645475c6c4784	2026-12-02T15:25:20-06:00
+linked report	conformance/unify/ORDER_LIMIT1_RESULTS.md	403d9481de240048f49567623e5195b8b1e6f9ab8167b25d2f451de5b642b1b4	bbba937dd4e2c4fd3ce8fc2c726601d7ab9fb1ab	2026-11-30T14:43:38-06:00
+campaign list as changed with the result	CAMPAIGNS.md	2e935f2339ce5390834c6954379f23301f4c937baf35de50b531c0731b69cc43	fbc54286c5494f86c97b2b7d46a880fec6580cbf	2026-12-02T15:27:07-06:00
+ruling on the corrected K = 60 figure (figures corrected in the record)	conformance/ARITH1_RESULTS.md	7a5b13ff7bdc4f94b929779e5ed841703b73e048504ad3ccec2e70568ed52bf1	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00

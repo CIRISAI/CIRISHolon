@@ -1,12 +1,21 @@
 // G5 comparator for SO10-FORCED-1 (conformance/unify/SO10_FORCED_STAKE.md, section 7, G5).
 // Written by the forward study (the gate runner), not by the second instrument's author.
 // usage (from this folder): node g5check.mjs <forward.tsv> <reversed.tsv> [opened.log]
+//        P-G5 (amendment 2): node g5check.mjs --plant drop-chirality <plant.tsv>  (convicted when at least 1 gating
+//        comparison DIFFERS on the plant output; the plant fails, convicts nothing, when every gating comparison HOLDS)
 // Prints one line per check: HOLDS | DIFFERS | NOT-STAKED (reported, gates nothing), then the verdict.
 // Every expected value below is copied from the frozen Lean file or the stake, with its place; none is re-derived,
 // except fA and cA as bit strings, written from Forced.forcedBit and Forced.stateAt (definitions, not counts).
 import fs from 'node:fs';
 
-const [fwdPath, revPath, openedPath] = process.argv.slice(2);
+let argv = process.argv.slice(2);
+let plant = null;
+if (argv[0] === '--plant') {
+  if (argv[1] !== 'drop-chirality' || argv.length !== 3) throw new Error('P-G5 is --plant drop-chirality <plant.tsv> (amendment 2)');
+  plant = argv[1];
+  argv = [argv[2], argv[2]];
+}
+const [fwdPath, revPath, openedPath] = argv;
 const read = (p) => {
   const m = new Map();
   for (const line of fs.readFileSync(p, 'utf8').split('\n')) {
@@ -117,6 +126,9 @@ for (const pre of ['map96[', 'maprand[']) {
 
 // opened.log against SECOND_SPEC.md's list "What you may not read", literally
 if (openedPath) {
+  // amendment 2, fault 2: the author's own files by the brief's names and the addendum are not forbidden reads (seven paths)
+  const exempt = new Set(['second.mjs', 'opened.log', 'second_forward.tsv', 'second_reversed.tsv', 'second_plant.tsv',
+    'second_run.log', 'SECOND_SPEC_AMEND2.md'].map((f) => '/conformance/unify/so10_forced_runs/' + f));
   const forbidden = [
     [/\/conformance\/unify\/(?!so10_forced_runs\/SECOND_SPEC\.md$)/, 'every file in conformance/unify/ except SECOND_SPEC.md'],
     [/\/lean\//, 'lean/'],
@@ -130,8 +142,9 @@ if (openedPath) {
   const lines = fs.readFileSync(openedPath, 'utf8').split('\n').filter(Boolean);
   let hits = 0;
   for (const l of lines) {
-    const p = l.split('\t')[0];
-    const why = forbidden.filter(([re]) => re.test(p)).map(([, w]) => w);
+    const p = l.split('\t')[0].replace(/ +#.*$/, '');
+    const isExempt = [...exempt].some((e) => p.endsWith(e));
+    const why = isExempt ? [] : forbidden.filter(([re]) => re.test(p)).map(([, w]) => w);
     if (why.length) hits++;
     say(`opened\t${why.length ? 'FORBIDDEN (' + why.join('; ') + ')' : 'allowed'}\t${l}`);
   }
@@ -141,3 +154,4 @@ if (openedPath) {
 
 for (const s of out) console.log(s);
 console.log(`G5_comparator_verdict\t${red === 0 ? 'PASSES' : 'FAILS'}\tfailing_items=${red}`);
+if (plant) console.log(`P-G5_${plant}\t${red > 0 ? 'CONVICTED' : 'NOT CONVICTED'}\tgating_items_differing=${red}`);

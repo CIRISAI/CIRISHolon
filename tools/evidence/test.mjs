@@ -22,7 +22,7 @@ import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } 
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
 import { predictions, renderPredictions, kindOf } from "./predictions.mjs";
-import { buildAppendix, renderAppendix, parsePaper, bodyCounts, reproductionOf, questionOf } from "./appendix.mjs";
+import { buildAppendix, renderAppendix, parsePaper, bodyCounts, reproductionOf, questionOf, texCode } from "./appendix.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -1497,6 +1497,17 @@ test("--appendix: a LaTeX paper's environments and comment markers parse as the 
   assert.match(tex, /^\\section\*\{Appendix F\. Formal verification\}/);
   assert.match(tex, /\\begin\{longtable\}/);
   assert.match(tex, /\\texttt\{Walk\.\\allowbreak\{\}top\\_\\allowbreak\{\}speed\}/);
+  // every column ragged right, and the widths sum to the line
+  const specs = [...tex.matchAll(/\\begin\{longtable\}\{(.*)\}$/gm)].map((m) => m[1]);
+  assert.ok(specs.length >= 3);
+  for (const sp of specs) {
+    const fr = [...sp.matchAll(/>\{\\raggedright\\arraybackslash\}p\{\\dimexpr ([0-9.]+)\\linewidth-2\\tabcolsep\\relax\}/g)].map((m) => Number(m[1]));
+    assert.equal(fr.length, (sp.match(/p\{/g) || []).length, "every column is ragged right");
+    assert.ok(Math.abs(fr.reduce((a, b) => a + b, 0) - 1) < 0.002, `widths sum to the line: ${fr}`);
+  }
+  // a module name breaks between words, ".." never splits, and the marks print as macros
+  assert.equal(texCode("CIRISHolon.BeatNodesComplete"), "\\texttt{CIRISHolon.\\allowbreak{}Beat\\allowbreak{}Nodes\\allowbreak{}Complete}");
+  assert.equal(texCode("lean --root=../conformance/unify"), "\\texttt{lean -{}-root=../\\allowbreak{}conformance/\\allowbreak{}unify}");
   assert.match(tex, /\\path\{conformance\/RUN1_RESULTS\.md\}/);
   assert.ok(!/^\|/m.test(tex), "no markdown table is left");
   assert.match(tex, /\\textit\{Appendices F, C, P and D are generated at repository commit \\texttt\{[0-9a-f]{12}\}/, "emphasis across a code span");

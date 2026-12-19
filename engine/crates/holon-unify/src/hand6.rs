@@ -251,6 +251,12 @@ pub fn strip_at(lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
 
 /// [`strip_at`] with the form's mass.
 pub fn strip_at_f(form: Form, lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
+    match strip_zero_at_f(form, lam, p, d, t0) { Some(t) => t.im.abs(), None => f64::NAN }
+}
+
+/// The complex zero [`strip_at_f`] reaches (HAND-9: its real part places it, so the exterior can tell a balled node's own
+/// zero); `None` when Newton does not converge. [`strip_at_f`] is `|Im t|` of it, bit for bit.
+pub fn strip_zero_at_f(form: Form, lam: f64, p: [f64; 3], d: usize, t0: f64) -> Option<Z> {
     let fr = |t: f64| line_f(form, lam, p, d, Z::c(t)).re;
     let e = 1e-4;
     let (f0, fp, fm) = (fr(t0), fr(t0 + e), fr(t0 - e));
@@ -269,7 +275,7 @@ pub fn strip_at_f(form: Form, lam: f64, p: [f64; 3], d: usize, t0: f64) -> f64 {
         t = t - dt;
         if a < 1e-13 { conv = true; break; }
     }
-    if conv { t.im.abs() } else { f64::NAN }
+    if conv { Some(t) } else { None }
 }
 
 /// The smallest strip over the three axis lines through each minimum, and over the `3 x m^2` family of axis lines (`ns` samples a

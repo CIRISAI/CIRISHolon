@@ -1,4 +1,4 @@
-# hand9_survey F0 1 --no-balls (engine/crates/holon-kernel-ref/examples/hand9_survey.rs), run from engine/ under nice -n 19 on this Mac (Apple M4), one thread, 2026-12-18; under 5 s
+# hand9_survey F0 1 --no-balls (engine/crates/holon-kernel-ref/examples/hand9_survey.rs), run from engine/ under nice -n 19 on this Mac (Apple M4), one thread, 2026-12-18
 HAND-9 survey, form F0, lam 1, no node left out
 the nodes (record's start): mass, half-gap at the node, R_n, g_n (descent in r_n < R_n) and its place, v_max, r_0, shells and points
   node 0 origin: m 0.000000e0, half-gap 0.000000e0; the origin's own ball (HAND-6)
@@ -56,15 +56,16 @@ G-Z0: 53 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, pol
   half-gap 0.90306 x 6 at (0.0832, -0.0000, -0.0469) pi
   half-gap 0.90308 x 5 at (-0.0466, 0.0833, -0.0000) pi
   g_f = 0.11104 (the minima 0.11104, the spheres inf)
-  of the exterior's minima 0 lie on a core's sphere and 64 off them, the least of those off them 0.11104; the strip through those off them 0.06864
-  strips: through the minima 0.06864 (15 not converged); the 3 x 48^2 family smallest 0.06873, 1 % 0.1316, median 0.5006 (6792 lines, 120 not converged); through the 20 ridge points 1.21687 (52 not converged); delta 0.06864
+  of the exterior's minima 0 lie on a core's sphere and 64 off them, the least of those off them 0.11104
+  strips, a balled node's own zero left out: through the minima 0.06864 (0 own zeros left out, 15 not converged); the 3 x 48^2 family smallest 0.06873, 1 % 0.1316, median 0.5006 (6792 lines, 0 own zeros left out, 120 not converged); through the 20 ridge points outside the cores 1.21687 (0 left out, 52 not converged); delta 0.06864
+  the family's smallest strip 0.06873: its zero's real place (0.5181, 0.5208, -0.5208) pi, nearest ball node 0 at r_n / R_n = inf
+  beside, deciding nothing: every zero counted, delta 0.06864 (minima 0.06864, family 0.06873, ridges 1.21687)
   grid: N = 288, N' = 256, N'' = 224
   points: exterior N^3 = 2.3888e7, N'^3 = 1.6777e7, N''^3 = 1.1239e7
   G-Z3 forecast: 1.98e-6 at N'' = 224, 2.35e-7 at N' = 256, 2.77e-8 at N = 288
 G-Z8 (i), the exterior: g_f = 0.11104; r_c = max(0.1, 2 g / 3) = 0.1000; bar 0.99 g = 0.10993; denominator bound 1 / (2 sin(0.99 g)) = 4.5574
-ridges, as staked (all 20 points): smallest half-gap 1.2583; smallest half-gap minus the bound 3.454e-6 (>= -1e-12); smallest bound 1.2578 (>= 0.95, else held by the strip: ridge strip 1.21687 >= delta 0.06864: true; half-gap >= g_f 0.11104: true)
-ridges, beside (deciding nothing): 0 of HAND-1's 20 points lie in a ball's core; the other 20:
-ridges: 20 points; smallest half-gap 1.2583; smallest half-gap minus the bound 3.454e-6 (>= -1e-12); smallest bound 1.2578 (>= 0.95, else held by the strip); half-gap >= g_f: true
-max |d_j m| on a 64^3 grid: 1.73159 at (-0.9844, -0.3281, -0.5781) pi; the series-side stencil bound 0.5 max |d_j m| 2^-10 = 8.455e-4 (< 1e-3: true)
+G-Z0's ridge clause (HAND9_AMEND2: the 0 of HAND-1's 20 points in a ball's core are the ball's): 20 points; smallest half-gap 1.2583; smallest half-gap minus the bound 3.454e-6 (>= -1e-12); smallest bound 1.2578 (>= 0.95, else held by the strip: ridge strip 1.21687 >= delta 0.06864, half-gap >= g_f 0.11104); green
+max |d_j m|: the 128^3 grid 1.73194 at (-0.8203, -0.3359, -0.8359) pi; polished from the 40 largest 1.73205 at (-0.8149, -0.3333, 0.8323) pi; the largest |grad d_j m| sampled 2.6647; bound over the continuum grid + (sqrt 3 / 2) spacing x 2 x that = 1.9585
+  the series-side stencil bound 0.5 max |d_j m| h_max: at h_max = 2^-10, 8.457e-4 (polished), 9.563e-4 (bound); at h_max = 2^-11, 4.229e-4 (polished), 4.781e-4 (bound); at h_max = 2^-12, 2.114e-4 (polished), 2.391e-4 (bound); against 1e-3
 the origin's gap law: half-gap at |k| = 0.1 over 4,000 directions 0.30012 to 0.30029 (3 |k| = 0.30000); largest |half-gap - 3 |k|| / 3 |k| out to |k| = 0.27: the minimum over directions 1.415e-3, every direction 5.369e-3
-G-Z0 bar g_f >= 0.05: green
+G-Z0: no bar on g_f (HAND9_AMEND2: the 0.05 dropped as underived); g_f enters through G-Z8 (i)

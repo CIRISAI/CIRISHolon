@@ -10,7 +10,7 @@
 //!
 //!   cargo run --release -p holon-kernel-ref --example hand9_survey -- <K9|K10|K11|F0> [lam] [--no-balls]
 //! `--no-balls` runs the exterior with no node left out (the check on F0: HAND-6's `0.11104` and `0.0687`).
-use holon_unify::hand6::{GapMin, cos_omega, gap_minima_f, grids, half_gap_f, mass, node_velocity, ridge_bound_f, strip_at_f, torus_r, Form};
+use holon_unify::hand6::{GapMin, Z, strip_zero_at_f, cos_omega, gap_minima_f, grids, half_gap_f, mass, node_velocity, ridge_bound_f, torus_r, Form};
 use std::f64::consts::PI;
 
 fn add(a: [f64; 3], b: [f64; 3]) -> [f64; 3] { [a[0] + b[0], a[1] + b[1], a[2] + b[2]] }
@@ -216,38 +216,35 @@ fn main() {
     let g = g_min.min(g_sph);
     println!("  g_f = {g:.5} (the minima {g_min:.5}, the spheres {g_sph:.5})");
 
-    // strips through the minima
+    // strips (HAND9_AMEND2 as ruled): each strip's complex zero is placed by its real part; a zero whose place lies in a
+    // balled node's core is that node's own and is the ball's, so the exterior's strip leaves it out (counted)
+    // --own-ball: a zero anywhere in a ball (r_n < R_n) counts as the ball's, not only in its core (beside, for the ruling)
+    let own_ball = a.iter().any(|s| s == "--own-ball");
+    let in_ball = |k: [f64; 3]| balls.iter().any(|b| torus_r(sub(k, b.c)) < b.big_r);
+    let own = |p: [f64; 3], d: usize, t: Z| { let mut k = p; k[d] = t.re; if own_ball { in_ball(k) } else { in_core(k) } };
     let on_sphere = |k: [f64; 3]| balls.iter().any(|b| (torus_r(sub(k, b.c)) / b.big_r - 0.5).abs() < 1e-6);
-    let mut s_off = f64::INFINITY;
-    let mut n_off = 0usize;
-    for m in mins.iter().filter(|m| !on_sphere(m.k)) {
-        n_off += 1;
-        for d in 0..3 {
-            let mut p = m.k;
-            let t0 = p[d];
-            p[d] = 0.0;
-            let x = strip_at_f(form, lam, p, d, t0);
-            if x.is_finite() { s_off = s_off.min(x); }
-        }
-    }
     let g_off = mins.iter().filter(|m| !on_sphere(m.k)).map(|m| m.gap).fold(f64::INFINITY, f64::min);
-    println!("  of the exterior's minima {} lie on a core's sphere and {n_off} off them, the least of those off them {g_off:.5}; the strip through those off them {s_off:.5}", mins.len() - n_off);
-    let mut s_min = f64::INFINITY;
-    let mut failed = 0usize;
+    let n_off = mins.iter().filter(|m| !on_sphere(m.k)).count();
+    println!("  of the exterior's minima {} lie on a core's sphere and {n_off} off them, the least of those off them {g_off:.5}", mins.len() - n_off);
+    // through the minima
+    let (mut s_min, mut s_min_all, mut failed, mut own_min) = (f64::INFINITY, f64::INFINITY, 0usize, 0usize);
     for m in &mins {
         for d in 0..3 {
             let mut p = m.k;
             let t0 = p[d];
             p[d] = 0.0;
-            let x = strip_at_f(form, lam, p, d, t0);
-            if x.is_finite() { s_min = s_min.min(x); } else { failed += 1; }
+            match strip_zero_at_f(form, lam, p, d, t0) {
+                Some(t) => { s_min_all = s_min_all.min(t.im.abs()); if own(p, d, t) { own_min += 1; } else { s_min = s_min.min(t.im.abs()); } }
+                None => failed += 1,
+            }
         }
     }
     // the 3 x 48^2 family, 512 samples a line, the origin's ball (0.9) and the balls' cores left out
     let (mm, ns) = (48usize, 512usize);
     let (hm, hs) = (2.0 * PI / mm as f64, 2.0 * PI / ns as f64);
-    let mut fam: Vec<f64> = Vec::new();
-    let mut fam_failed = 0usize;
+    let (mut fam, mut fam_all): (Vec<f64>, Vec<f64>) = (Vec::new(), Vec::new());
+    let (mut fam_failed, mut own_fam) = (0usize, 0usize);
+    let mut fam_best = (f64::INFINITY, [0.0f64; 3]);
     for d in 0..3 {
         for i in 0..mm {
             for j in 0..mm {
@@ -265,30 +262,44 @@ fn main() {
                     if f < best.0 { best = (f, t); }
                 }
                 if best.0.is_finite() {
-                    let x = strip_at_f(form, lam, p, d, best.1);
-                    if x.is_finite() { fam.push(x); } else { fam_failed += 1; }
+                    match strip_zero_at_f(form, lam, p, d, best.1) {
+                        Some(t) => { fam_all.push(t.im.abs()); if own(p, d, t) { own_fam += 1; } else { fam.push(t.im.abs()); if t.im.abs() < fam_best.0 { let mut k = p; k[d] = t.re; fam_best = (t.im.abs(), k); } } }
+                        None => fam_failed += 1,
+                    }
                 }
             }
         }
     }
     fam.sort_by(|x, y| x.total_cmp(y));
+    fam_all.sort_by(|x, y| x.total_cmp(y));
     let q = |x: f64| fam[((fam.len() as f64 - 1.0) * x) as usize];
-    let rp = ridge_points();
-    let mut s_ridge = f64::INFINITY;
-    let mut ridge_failed = 0usize;
-    for k in &rp {
+    // HAND-1's ridge points: those in a ball's core are the ball's (as ruled); the rest carry the ridge clause
+    let rp_all = ridge_points();
+    let rp_in = rp_all.iter().filter(|k| in_core(**k)).count();
+    let rp: Vec<[f64; 3]> = rp_all.iter().copied().filter(|k| !in_core(*k)).collect();
+    let (mut s_ridge, mut s_ridge_all, mut ridge_failed, mut own_ridge) = (f64::INFINITY, f64::INFINITY, 0usize, 0usize);
+    for k in &rp_all {
         for d in 0..3 {
             let mut p = *k;
             let t0 = p[d];
             p[d] = 0.0;
-            let x = strip_at_f(form, lam, p, d, t0);
-            if x.is_finite() { s_ridge = s_ridge.min(x); } else { ridge_failed += 1; }
+            match strip_zero_at_f(form, lam, p, d, t0) {
+                Some(t) => {
+                    s_ridge_all = s_ridge_all.min(t.im.abs());
+                    if in_core(*k) || own(p, d, t) { own_ridge += 1; } else { s_ridge = s_ridge.min(t.im.abs()); }
+                }
+                None => ridge_failed += 1,
+            }
         }
     }
     let delta = s_min.min(fam[0]).min(s_ridge);
+    let delta_all = s_min_all.min(fam_all[0]).min(s_ridge_all);
     let (n, np, npp) = grids(delta);
-    println!("  strips: through the minima {:.5} ({failed} not converged); the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4} ({} lines, {fam_failed} not converged); through the 20 ridge points {:.5} ({ridge_failed} not converged); delta {:.5}",
-        s_min, fam[0], q(0.01), q(0.5), fam.len(), s_ridge, delta);
+    println!("  strips, a balled node's own zero left out: through the minima {:.5} ({own_min} own zeros left out, {failed} not converged); the 3 x 48^2 family smallest {:.5}, 1 % {:.4}, median {:.4} ({} lines, {own_fam} own zeros left out, {fam_failed} not converged); through the {} ridge points outside the cores {:.5} ({own_ridge} left out, {ridge_failed} not converged); delta {:.5}",
+        s_min, fam[0], q(0.01), q(0.5), fam.len(), rp.len(), s_ridge, delta);
+    { let k = fam_best.1; let near = balls.iter().map(|b| (torus_r(sub(k, b.c)) / b.big_r, b.i)).fold((f64::INFINITY, 0), |x, y| if y.0 < x.0 { y } else { x });
+      println!("  the family's smallest strip {:.5}: its zero's real place ({:.4}, {:.4}, {:.4}) pi, nearest ball node {} at r_n / R_n = {:.3}", fam_best.0, k[0] / PI, k[1] / PI, k[2] / PI, near.1, near.0); }
+    println!("  beside, deciding nothing: every zero counted, delta {delta_all:.5} (minima {s_min_all:.5}, family {:.5}, ridges {s_ridge_all:.5})", fam_all[0]);
     println!("  grid: N = {n}, N' = {np}, N'' = {npp}");
     let pts = |nn: usize| (nn * nn * nn) as f64;
     println!("  points: exterior N^3 = {:.4e}, N'^3 = {:.4e}, N''^3 = {:.4e}", pts(n), pts(np), pts(npp));
@@ -301,40 +312,56 @@ fn main() {
         println!("G-Z8 (i), ball of node {}: 0.99 g_n = {:.6e}; bound 1 / (2 sin(0.99 g_n)) = {:.4e}", b.i, 0.99 * b.g, 1.0 / (2.0 * (0.99 * b.g).sin()));
     }
     let (mut worst_excess, mut bmin, mut hgmin) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
-    // the ridge clause as the stake writes it: all 20 of HAND-1's points
-    {
-        let (mut we, mut bm, mut hm) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
-        for k in &rp { let h = hg(*k); let b = ridge_bound_f(form, lam, *k); we = we.min(h - b); bm = bm.min(b); hm = hm.min(h); }
-        println!("ridges, as staked (all 20 points): smallest half-gap {hm:.4}; smallest half-gap minus the bound {we:.3e} (>= -1e-12); smallest bound {bm:.4} (>= 0.95, else held by the strip: ridge strip {s_ridge:.5} >= delta {delta:.5}: {}; half-gap >= g_f {g:.5}: {})", s_ridge >= delta, hm >= g);
-    }
-    let rp_in = rp.iter().filter(|k| in_core(**k)).count();
-    println!("ridges, beside (deciding nothing): {rp_in} of HAND-1's 20 points lie in a ball's core; the other {}:", rp.len() - rp_in);
-    for k in rp.iter().filter(|k| !in_core(**k)) {
+    for k in &rp {
         let h = hg(*k);
         let b = ridge_bound_f(form, lam, *k);
         worst_excess = worst_excess.min(h - b);
         bmin = bmin.min(b);
         hgmin = hgmin.min(h);
     }
-    println!("ridges: {} points; smallest half-gap {:.4}; smallest half-gap minus the bound {:.3e} (>= -1e-12); smallest bound {:.4} (>= 0.95, else held by the strip); half-gap >= g_f: {}",
-        rp.len() - rp_in, hgmin, worst_excess, bmin, hgmin >= g);
+    let held = bmin >= 0.95 || (s_ridge >= delta && hgmin >= g);
+    let ridge_ok = worst_excess >= -1e-12 && held;
+    println!("G-Z0's ridge clause (HAND9_AMEND2: the {rp_in} of HAND-1's 20 points in a ball's core are the ball's): {} points; smallest half-gap {:.4}; smallest half-gap minus the bound {:.3e} (>= -1e-12); smallest bound {:.4} (>= 0.95, else held by the strip: ridge strip {s_ridge:.5} >= delta {delta:.5}, half-gap >= g_f {g:.5}); {}",
+        rp.len(), hgmin, worst_excess, bmin, if ridge_ok { "green" } else { "RED" });
 
-    // ---- max |d_j m| on a 64^3 grid (central differences at 1e-5) and the series-side stencil bound
-    let ng = 64usize;
+    // ---- max |d_j m|: a 128^3 grid (central differences at 1e-5), the 40 largest polished by a pattern search, and a bound
+    // over the continuum from the grid's spacing and the largest second derivative sampled (doubled)
+    let dm = |k: [f64; 3], d: usize| { let e = 1e-5; let mut kp = k; kp[d] += e; let mut km = k; km[d] -= e; (mass(form, lam, kp) - mass(form, lam, km)) / (2.0 * e) };
+    let ng = 128usize;
     let hgd = 2.0 * PI / ng as f64;
-    let (mut dmax, mut dmax_at) = (0.0f64, [0.0; 3]);
+    let mut cand: Vec<(f64, [f64; 3], usize)> = Vec::new();
+    let mut hmax = 0.0f64;
     for i in 0..ng { for j in 0..ng { for l in 0..ng {
         let k = [-PI + (i as f64 + 0.5) * hgd, -PI + (j as f64 + 0.5) * hgd, -PI + (l as f64 + 0.5) * hgd];
         for d in 0..3 {
-            let e = 1e-5;
-            let mut kp = k; kp[d] += e;
-            let mut km = k; km[d] -= e;
-            let g1 = ((mass(form, lam, kp) - mass(form, lam, km)) / (2.0 * e)).abs();
-            if g1 > dmax { dmax = g1; dmax_at = k; }
+            cand.push((dm(k, d).abs(), k, d));
+            // |grad (d_j m)|, central differences at 1e-4
+            let e = 1e-4;
+            let mut s2 = 0.0;
+            for c in 0..3 { let mut kp = k; kp[c] += e; let mut km = k; km[c] -= e; let x = (dm(kp, d) - dm(km, d)) / (2.0 * e); s2 += x * x; }
+            hmax = hmax.max(s2.sqrt());
         }
     } } }
-    println!("max |d_j m| on a 64^3 grid: {dmax:.5} at ({:.4}, {:.4}, {:.4}) pi; the series-side stencil bound 0.5 max |d_j m| 2^-10 = {:.3e} (< 1e-3: {})",
-        dmax_at[0] / PI, dmax_at[1] / PI, dmax_at[2] / PI, 0.5 * dmax * 2f64.powi(-10), 0.5 * dmax * 2f64.powi(-10) < 1e-3);
+    cand.sort_by(|a, b| b.0.total_cmp(&a.0));
+    let dmax = cand[0].0;
+    let dmax_at = cand[0].1;
+    let mut pol = 0.0f64;
+    let mut pol_at = [0.0; 3];
+    for &(v0, k0, d) in cand.iter().take(40) {
+        let (mut k, mut v, mut st) = (k0, v0, hgd / 2.0);
+        while st > 1e-9 {
+            let mut moved = false;
+            for c in 0..3 { for sg in [1.0, -1.0] { let mut kt = k; kt[c] += sg * st; let vt = dm(kt, d).abs(); if vt > v { k = kt; v = vt; moved = true; } } }
+            if !moved { st *= 0.5; }
+        }
+        if v > pol { pol = v; pol_at = k; }
+    }
+    let bound = dmax + 3f64.sqrt() / 2.0 * hgd * (2.0 * hmax);
+    let st = |m: f64, h: f64| 0.5 * m * h;
+    println!("max |d_j m|: the 128^3 grid {dmax:.5} at ({:.4}, {:.4}, {:.4}) pi; polished from the 40 largest {pol:.5} at ({:.4}, {:.4}, {:.4}) pi; the largest |grad d_j m| sampled {hmax:.4}; bound over the continuum grid + (sqrt 3 / 2) spacing x 2 x that = {bound:.4}",
+        dmax_at[0] / PI, dmax_at[1] / PI, dmax_at[2] / PI, pol_at[0] / PI, pol_at[1] / PI, pol_at[2] / PI);
+    println!("  the series-side stencil bound 0.5 max |d_j m| h_max: at h_max = 2^-10, {:.3e} (polished), {:.3e} (bound); at h_max = 2^-11, {:.3e} (polished), {:.3e} (bound); at h_max = 2^-12, {:.3e} (polished), {:.3e} (bound); against 1e-3",
+        st(pol, 2f64.powi(-10)), st(bound, 2f64.powi(-10)), st(pol, 2f64.powi(-11)), st(bound, 2f64.powi(-11)), st(pol, 2f64.powi(-12)), st(bound, 2f64.powi(-12)));
 
     // ---- the origin's gap law: 4,000 directions (a Fibonacci sphere)
     let dirs: Vec<[f64; 3]> = (0..4000).map(|i| {
@@ -360,6 +387,6 @@ fn main() {
         rr += 0.01;
     }
     println!("the origin's gap law: half-gap at |k| = 0.1 over 4,000 directions {lo:.5} to {hi:.5} (3 |k| = 0.30000); largest |half-gap - 3 |k|| / 3 |k| out to |k| = 0.27: the minimum over directions {rel_lo:.3e}, every direction {rel:.3e}");
-    println!("G-Z0 bar g_f >= 0.05: {}", if g >= 0.05 { "green" } else { "NOT READ" });
+    println!("G-Z0: no bar on g_f (HAND9_AMEND2: the 0.05 dropped as underived); g_f enters through G-Z8 (i)");
     let _ = wrap(0.0);
 }

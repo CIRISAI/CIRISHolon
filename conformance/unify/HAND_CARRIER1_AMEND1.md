@@ -42,31 +42,40 @@ carriers' reader is the fresh one, at `lambda*` a hop.
 **Where the take stops growing.** On a pair level over its window `G` reads TIE (M-FIXED-POINT-TRAJECTORY). The record
 reads that regime by `G` and states it (NU-DOSE-1's amendments 3 and 5); line C reads `G` as frozen.
 
-## 2. `T` and the floor (fault a)
+## 2. `T`, and the floor's refusal dropped (fault a)
 
-G-RANGE-F's `T` stands as frozen, from C1's series. The floor is the record's `0.25` and refuses, as NU-DOSE-1's
-amendment 4 and KEPT-READ-1's and HOP-READ-1's G-RANGE use it.
+At the research lead's word, G-RANGE-F no longer refuses a staked series below `0.25`: the refusal is an underived bar.
+NU-DOSE-1 derived its bar at a fixed `F_min = 0.5`, so its G-RANGE guarded the bar's validity
+(`NU_DOSE1_STAKE.md`:70-73). Its amendment 4 made `F_min` the series' own least `F`, which holds the bar at any `F`, and
+in the same sentence added "the read is refused if `F_min < 0.25`" with no derivation (`NU_DOSE1_AMEND4.md`:19-22);
+KEPT-READ-1 and HOP-READ-1 copied the refusal (`KEPT_READ1_STAKE.md`:85, :146; `HOP_READ1_STAKE.md`:62, :118). This
+stake's bar `z_G = c_T (30 n + 15) eps / F_min` (stake section 6) takes `F_min` as HOP-READ-1 does, "the smaller of the
+pair's two least `F` over beats 1 to 171", here over beats 1 to `T`; the rounding bound needs `F >= F_min` at every beat
+up to `t` (`NU_DOSE1_AMEND5.md`), which that `F_min` gives by its definition. The bar's validity is carried by `F_min`,
+as frozen, at any `F_min > 0`.
 
-## 3. G-RANGE-F's floor and plant (fault b)
+`T` stands as frozen: the last beat, at most 171, with `F >= 0.25` on both C1 members, and `T >= 2`. There `0.25` sets
+the window's end from the control and refuses nothing. The choice is made with C1's seen values in view: at `lambda_3`
+C1 holds at `0.938534` and `0.264706` and never crosses `0.25`, so `T = 171` and the window is HOP-READ-1's 22 to 171
+(section 6). No replacement for `T` is derived here.
 
-G-RANGE-F reads, at each stage, `T >= 2` and `F >= 0.25` on every staked series over beats 1 to `T`; either failing is
-red and makes line C NOT-READ until an amendment, as frozen.
+## 3. What G-RANGE-F checks, and its plants (fault b)
 
-Its plant, in place of "`T` doubled": the four staked series, C1's two members and the third pair's two, with the start
-vector scaled by `2^(-1/2)`, read over beats 1 to the `T` C1's unplanted series set. `F` scales by `1/4`, so the planted
-`F` is under `0.25` at every beat at which `F < 1`, every beat after the read has taken anything. It is NU-DOSE-1's
-amendment 3 plant, made there for the same fault: that read saturates, "so no strength of this read takes `F` far below
-one half. The plant was chosen, not derived", and the new plant was "a fault in the fidelity, the quantity the gate
-reads". It is nonzero in `F`, the sector the plant acts on, at every beat of a green gate, so it convicts on a green
-gate. It is pre-checked to fire on this schedule before the gate is judged (HOP-READ-1's G-RANGE; M-PLANT-OBS), and a
-plant that fails its pre-check makes line C NOT-READ until an amendment. Landing value: section 6's G-SERIES-H beat 1,
-`0.871367564336714`, planted to a quarter, under `0.25`.
+G-RANGE-F reads, at each stage: `T >= 2`, and `F_min > 0` on each staked pair, C1's two members and the third pair's
+two, over beats 1 to `T`, so every bar is finite. Either failing is red and makes line C NOT-READ until an amendment. In
+place of the frozen plant ("`T` doubled", which tests the floor and fires only where a staked series is already under
+it), two plants, each pre-checked to fire on this schedule before the gate is judged (HOP-READ-1's G-RANGE;
+M-PLANT-OBS), each convicting while the gate is green, since each acts on the planted series alone:
 
-Why "`T` doubled" goes: it fires only where a staked series is under the floor somewhere in beats 1 to `2T`. On a green
-gate every staked series is over the floor through `T`, and a level `F` reads past `T` what it read at `T`, so the plant
-convicts nothing. The record's other kind of plant, a stronger read (KEPT-READ-1's `theta = pi/4`, HOP-READ-1's
-`theta_h = pi/20`), fires only where the stronger read takes a staked series under `0.25`, which no derivation in the
-record gives on this schedule; NU-DOSE-1's amendment 3 met the same on one frame.
+- Plant on `F_min > 0`: the third pair's `k1 = +pi/4` member with its start vector set to zero. Its `F` is `0` at every
+  beat, exactly, so its pair's `F_min = 0` and the bar is infinite: red. It is nonzero in `F`, the sector the plant acts
+  on, at every beat.
+- Plant on `T >= 2`: C1's two members with the start vector scaled by `2^(-1/2)` (NU-DOSE-1 amendment 3's plant, "a
+  fault in the fidelity, the quantity the gate reads"). `F` scales by `1/4`, so the planted C1 is under `0.25` at beat 1
+  wherever the read has taken anything by then, `T = 0`, under `2`: red. It is nonzero in `F` at every beat after the
+  first take.
+
+A plant not convicted makes line C NOT-READ until an amendment, as frozen.
 
 ## 4. G-RESET-F's full closed form (fault c)
 
@@ -109,10 +118,10 @@ sigma_x`". That factor is the record's derivation, with no Lean theorem under it
 stage on the F carriers with `2 z_L`, `z_L = (30 n + 15) eps T / F_min`, deciding nothing, as NU-DOSE-1's amendment 3
 printed `F(512)` beside M3. H-K15's line C stands as frozen.
 
-G-RANGE-F's plant and the printed `Delta_L` and `Delta_1L` are a change to read 1's host and referee, the same
-operations in the same order, committed alone after the lead's word on this amendment and before the rerun. G-RESET-F's
-clause now names the channel the brief reports the instrument already runs. The rerun reads each stage twice and the
-staked stage a third time, as `run_read1.sh` does.
+G-RANGE-F's two plants, its `F_min > 0` check and the printed `Delta_L` and `Delta_1L` are a change to read 1's host and
+referee, the same operations in the same order, committed alone after the lead's word on this amendment and before the
+rerun. G-RESET-F's clause now names the channel the brief reports the instrument already runs. The rerun reads each
+stage twice and the staked stage a third time, as `run_read1.sh` does.
 
 ## 6. What was seen before this amendment
 
@@ -225,17 +234,16 @@ place with sign `+1` on a copy and `-1` on the density, and their average), `c =
   line C read's three stages as "one run each", where section 6 takes HOP-READ-1's "each stage read twice", and
   `run_read1.sh` reads each stage twice and the staked stage a third time.
 
-## 7. Left to the research lead
+## 7. The research lead's ruling on the floor
 
-A forecast written with the result in view, deciding nothing.
-
-- With `T` and the floor as frozen, the seen least `F` of the `k1 = +pi/4` member, `0.249302`, lies within beats 1 to
-  171, so this amendment leaves G-RANGE-F's reading at `lambda*` as seen: line C at `lambda_3` reads NOT-READ again, and
-  the decision WAITING.
-- The floor's role at `lambda_3` is the lead's ruling. The `0.25` was set by hand in NU-DOSE-1's amendment 4 and used as
-  a refusal. A floor changed now is set with `0.249302` in view (M-BAR-FROM-THE-READ).
+- Ruled: G-RANGE-F's `0.25` refusal is dropped as an underived bar (section 2). No number is chosen in its place; the
+  bar's validity rests on `F_min`, as frozen.
+- Disclosed: the ruling was made after `0.249302`, the third pair's `k1 = +pi/4` member's least `F` at `lambda_3`, was
+  seen (section 6), and before any line C read at a strength in `(0, 1]`. It removes a refusal and selects no branch: no
+  `Delta` at a staked strength has been computed or seen.
+- `T` stays as frozen, chosen with C1's seen values in view (C1 never crosses `0.25`; `T = 171`).
 - The record's remedies for M-FIXED-POINT-TRAJECTORY are a stake made universal or a carrier that provably moves
-  (`MISFITS.md:28`).
+  (`MISFITS.md:28`); line C reads `G` as frozen, and the level take is printed beside, deciding nothing (section 5).
 
 ## 8. Misfits and witness
 
@@ -245,15 +253,16 @@ M-CONTROL-CANNOT-FAIL, M-SPINE-UNREAD, M-STALE-INSTRUMENT, M-PROVENANCE-OVERREAC
 - M-RETRODICTION-AS-PREDICTION: every number of section 6, and the read-1 logs and `run_gates.out`
   (`hand_carrier1_runs/SHA256SUMS` at e5c77981), is SPENT: it bounds sections 2 to 5 and supports no branch of line C
   (MISFITS.md:67).
-- M-BAR-FROM-THE-READ: `T` and the floor stand as frozen, set before any read; `z_L` is the frozen per-beat bound taken
-  over `T` beats and decides nothing; a floor changed now is set with `0.249302` in view (section 7).
+- M-BAR-FROM-THE-READ: no number is chosen: the `0.25` refusal is dropped as underived, not moved, and the bar stays
+  `F_min`'s, as frozen; `T` stands as frozen, with C1's seen values in view (sections 2 and 7); `z_L` is the frozen
+  per-beat bound and decides nothing.
 - M-FIXED-POINT-TRAJECTORY: on a pair level over its window `G` reads TIE; line C reads `G` as frozen, the level take is
   printed beside and decides nothing, and the record's remedies are a stake made universal or a carrier that provably
   moves (section 7).
-- M-PLANT-OBS, M-PLANT-SECTOR: G-RANGE-F's plant is nonzero in `F` at every beat after the first take and lands at a
-  quarter of G-SERIES-H's beat 1 (section 3); G-RESET-F's plant is nonzero in both coherence blocks. Each is pre-checked
-  or convicted on this schedule before its gate is judged.
-- M-CONTROL-CANNOT-FAIL: G-RANGE-F's plant convicts on a green gate (section 3); C1H fails when `Delta_1H <= 2 z_G1`, as
+- M-PLANT-OBS, M-PLANT-SECTOR: G-RANGE-F's two plants are nonzero in `F`, the zeroed start at every beat and the scaled
+  C1 at every beat after the first take, and convict while the gate is green (section 3); G-RESET-F's plant is nonzero
+  in both coherence blocks. Each is pre-checked or convicted on this schedule before its gate is judged.
+- M-CONTROL-CANNOT-FAIL: G-RANGE-F's plants convict on a green gate (section 3); C1H fails when `Delta_1H <= 2 z_G1`, as
   frozen.
 - M-SPINE-UNREAD: each theorem is cited for what it states: `fresh_two` the product of two fresh readers' overlaps,
   `record_overlap` the overlap `cos 2 theta` of a reader turned about `a sigma_x` with `a^2 = 1`, `turn_step` and

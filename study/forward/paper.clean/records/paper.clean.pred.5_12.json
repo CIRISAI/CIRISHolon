@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $\\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components \\\\ Freedom. given the cell at the Planck length \\\\ Decided by. gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds \\\\ Killed by. registered beforehand: time of flight sets no bound at the Planck length ($\\ell_* = 5.2 \\times 10^7 \\ell_P$), and the cosmic-ray thresholds, when read, exclude or constrain the cell",
+ "says": "Number. $\\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components \\\\ Freedom. given the cell at the Planck length \\\\ Decided by. gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds \\\\ Killed by. registered beforehand: time of flight sets no bound at the Planck length ($\\ell_* = 5.2 {\\times} 10^7 \\ell_P$), and the cosmic-ray thresholds, when read, exclude or constrain the cell",
  "about": {
   "what": "world",
   "name": "Prediction 5.12 (The lattice's orientation)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 1103, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1106, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1103, {#pred:5.12}"
+     "at": "line 1106, {#pred:5.12}"
     }
    },
    "how": "the paper states it (Prediction 5.12, mark ○)"

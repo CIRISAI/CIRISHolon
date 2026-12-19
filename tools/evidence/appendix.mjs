@@ -296,12 +296,14 @@ export function renderAppendix(X, opts = {}) {
 // ------------------------------------------------------------------ LaTeX: the same appendices as longtables
 export const texEscape = (s) => String(s).replace(/\\/g, "\\textbackslash{}").replace(/([&%$#_{}])/g, "\\$1").replace(/~/g, "\\textasciitilde{}").replace(/\^/g, "\\textasciicircum{}");
 // code: a path breaks at its slashes (\path, url package); a name breaks after its dots
-const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/([./]|\\_)/g, "$1\\allowbreak{}")}}`);
+// code: a path breaks at its slashes (\path, xurl); a name breaks after a dot before a letter, after a slash or an
+// underscore, and between a lower-case letter and a capital ("BeatNodes|Complete"); ".." is never split
+export const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/--/g, "-{}-").replace(/(\.(?=[A-Za-z])|\/|\\_|[a-z](?=[A-Z]))/g, "$1\\allowbreak{}")}}`);
 export function texInline(s) {
   const out = [];
   for (const part of String(s).split(/(`[^`]*`)/)) {
     if (/^`[^`]*`$/.test(part)) { out.push(texCode(part.slice(1, -1))); continue; }
-    out.push(texEscape(part).replace(/✓/g, "\\mkproved{}").replace(/◇/g, "\\mkcomputed{}").replace(/○/g, "\\mkopen{}"));
+    out.push(texEscape(part).replace(/✓/g, "\\mkproved{}").replace(/◇/g, "\\mkcomputed{}").replace(/○/g, "\\mkopen{}").replace(/△/g, "\\mkpaper{}").replace(/⚑/g, "\\mkruled{}"));
   }
   // emphasis may span a code span, so it is read on the whole line
   return out.join("").replace(/\*([^*]+)\*/g, "\\textit{$1}");
@@ -316,18 +318,24 @@ export function mdToTex(lines) {
     if (/^\|/.test(l)) {
       const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); i--;
       const head = cells(rows[0]), body = rows.slice(2).map(cells);
-      // a column's weight: its longest cell (capped), and never less than its longest unbroken word
-      const word = (c) => Math.max(0, ...String(c || "").replace(/`/g, "").split(/\s+/).map((x) => x.length));
-      const w = head.map((_, k) => { const col = [head, ...body].map((r) => r[k] || ""); return Math.max(Math.min(50, Math.max(4, ...col.map((c) => c.length))), Math.min(26, Math.max(...col.map(word))) + 3); });
-      const tot = w.reduce((a, b) => a + b, 0);
-      const spec = w.map((x) => `p{${(0.98 * x / tot).toFixed(3)}\\linewidth}`).join("");
-      L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{@{}${spec}@{}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");
+      // a column's width: first room for its longest piece that cannot break (a typewriter letter counted wider than a
+      // text letter; about 125 text letters fill the line at this size), then the rest of the line shared by the
+      // columns' longest cells (capped)
+      const piece = (c) => Math.max(0, ...String(c || "").split(/\s+/).map((x) => { const code = /`/.test(x); const parts = code ? x.replace(/`/g, "").split(/[/_]|\.(?=[A-Za-z])|(?<=[a-z])(?=[A-Z])/) : [x]; return Math.max(0, ...parts.map((y) => y.length)) * (code ? 1.45 : 1); }));
+      const cols = head.map((_, k) => [head, ...body].map((r) => r[k] || ""));
+      const need = cols.map((col) => (Math.max(...col.map(piece)) + 2) / 125);
+      const want = cols.map((col) => Math.min(50, Math.max(4, ...col.map((c) => c.length))));
+      const free = Math.max(0, 1 - need.reduce((a, b) => a + b, 0)), wt = want.reduce((a, b) => a + b, 0);
+      const fr0 = need.map((n, k) => n + free * want[k] / wt), s0 = fr0.reduce((a, b) => a + b, 0), fr = fr0.map((x) => x / s0);
+      // the widths sum to the line: each column its share of \linewidth less its own two \tabcolsep, cells ragged right
+      const spec = fr.map((x) => `>{\\raggedright\\arraybackslash}p{\\dimexpr ${x.toFixed(4)}\\linewidth-2\\tabcolsep\\relax}`).join("");
+      L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{${spec}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");
       for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\`);
       L.push("\\bottomrule", "\\end{longtable}}");
       continue;
     }
     if (/^- /.test(l)) {
-      L.push("\\begin{itemize}"); while (i < lines.length && /^- /.test(lines[i])) L.push(`\\item ${texInline(lines[i++].slice(2))}`); i--; L.push("\\end{itemize}");
+      L.push("{\\small\\raggedright", "\\begin{itemize}"); while (i < lines.length && /^- /.test(lines[i])) L.push(`\\item ${texInline(lines[i++].slice(2))}`); i--; L.push("\\end{itemize}", "\\par}");
       continue;
     }
     L.push(l.trim() ? texInline(l) : "");

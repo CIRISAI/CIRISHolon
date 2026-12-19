@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike on the three directions to seven figures, converged over six resolutions. It enters no conjunct of the core.",
+ "says": "An interacting particle on the beat slows by \\mbox{$0.0205139$} per unit of coupling, alike on the three directions to seven figures, converged over six resolutions. It enters no conjunct of the core.",
  "about": {
   "what": "model",
   "name": "Computation C.3 (The price)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 603, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 605, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 603, {#comp:C.3}"
+     "at": "line 605, {#comp:C.3}"
     }
    },
    "how": "the paper states it (Computation C.3, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/PRICE_FORM1_RESULTS.md",
      "at": "line 9"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "engine/kernel/L2J_RESULTS.md",
      "at": "line 24"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/price_form2/RUN2.md",
      "at": "lines 3-6"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
      "at": "the document"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/END_TO_END_SHORT_2.md",
      "at": "the document"
     }

@@ -1,0 +1,5 @@
+# the second instrument's corrected program (enumerate3.mjs, written blind after a defect report with no outside value), its author's three runs: sha256 of each output (its RETURN3.md, copied unchanged to logs/enumerate3_RETURN.md)
+enumerate3.mjs f6df75e1f0ebfd378eb001073ec26ce96d13e90cefd77e701d1a2acd105cbdeb
+run3A 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd (46893006 bytes)
+run3B 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd (46893006 bytes)
+run3C 748fd64dfea1853123a18e91594dde7f49f12f85ef2d95e4a81e948b6a9629dd (46893006 bytes)

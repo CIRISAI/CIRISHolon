@@ -189,3 +189,4 @@ import CIRISHolon.HandTwoRowsPremised
 import CIRISHolon.ChainPremised
 import CIRISHolon.BeatNodesComplete
 import CIRISHolon.PeriodsExclusion
+import CIRISHolon.WalkCurrent

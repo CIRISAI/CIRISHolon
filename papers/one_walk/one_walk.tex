@@ -58,7 +58,7 @@ We define one object: a reversible walk on a grid of cells, built from steps of 
 \toprule
 kind & what it is \\
 \midrule
-Definition 1.1, Theorem 2.6, Lemma 2.15, Proposition 4.5 & the mathematics \\
+Definition 1.1, Theorem 2.6, Lemma 2.15, Proposition 4.6 & the mathematics \\
 Conjecture 2.33, Remark 2.34 & a proposed closed form; a note beside a result \\
 Computation C.3 & a run \\
 Ruling 2.35 & a value that follows from the adopted principle of Section 2.4 \\
@@ -112,8 +112,8 @@ Six groups of results are distinctive to the walk. They are set apart here from 
 \item \emph{The beat's nodes, classified} (Theorem 2.13, Identification 3.8). The beat of fifteen turned steps equals $\pm 1$ at exactly 36 momenta of the zone, in ten orbits of sizes $1, 6, 6, 3, 3, 1, 4, 4, 4, 4$, with half-trace $+1$ at 14 and $-1$ at 22, and nowhere else. The classification is complete and specific to this walk, and it is the one identification of Section 3 that is fully proved.
 \item \emph{Thirds held only by the trio} (Theorems 2.7 and 4.4). Wherever the beat turns, a cyclic group of three momenta read together holds exactly $0, 1/3, 2/3, 1$ of the beat after $0, 5, 10, 15$ steps. Exhaustively, no lone held pattern on the eight-site grid holds $1/3$ or $2/3$ at any step where it is held (0 of 108), and the 36 patterns held at exactly one place take exactly 27 distinct shares. Fractional charge is held by the trio alone, from the walk itself.
 \item \emph{The kept reader} (Theorems 2.6, 2.28, 2.30 and 2.32, with Computation C.6). Only a reader kept across the beat stacks three reads of a third into one whole bit; a fresh reader each frame leaves $8/27$ unwritten. The kept beat is not divisible: at each of the three classes of read and for $N = 1, 2, 3$ walkers it leaves the walkers' state different from the fresh channel, per walker and per site, the minus sector included. Three walkers have two states with equal marginals on every pair that the kept reader records differently. At the engine's own cadence two walkers that meet hold a joint no product holds, and their readers record it (Computation C.6, exact, three runs agreeing).
-\item \emph{Antimatter's step order} (Theorems 2.9, 4.6 and 4.7). The walk's own CPT map sends the frame run backward to the frame read first, $(R_\theta T)^{-1} \mapsto T R_\theta$, and the antiparticle's frame takes the shares in the opposite step order: Stueckelberg's and Feynman's antiparticle made an operation on a discrete walk.
-\item \emph{The exact SO(10) boundary} (Theorems 4.11, 4.12 and 4.13). The one parity is the sign of the frame's cosine product at the corners; the charges leave exactly 2,592 matchings of the sixteen to the code, the stabiliser of the charge levels, $1!\,3!\,3!\,2!\,3!\,3!\,1!$; and the walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
+\item \emph{Antimatter's step order} (Theorems 2.9, 4.7 and 4.8). The walk's own CPT map sends the frame run backward to the frame read first, $(R_\theta T)^{-1} \mapsto T R_\theta$, and the antiparticle's frame takes the shares in the opposite step order: Stueckelberg's and Feynman's antiparticle made an operation on a discrete walk.
+\item \emph{The exact SO(10) boundary} (Theorems 4.12, 4.13 and 4.14). The one parity is the sign of the frame's cosine product at the corners; the charges leave exactly 2,592 matchings of the sixteen to the code, the stabiliser of the charge levels, $1!\,3!\,3!\,2!\,3!\,3!\,1!$; and the walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 \item \emph{The cone within residuals} (Theorem 4.1). Five residual bounds, each necessary and four of them tight, put every species' matrix within $f_s$ of one $c^2 I$, $c^2 = Z_B/Z_E$.
 \end{enumerate}
 
@@ -1013,7 +1013,7 @@ taken as named hypotheses returns them beside Corollary 2.26 and uses none of th
 
 \section{Prove: what is proved toward each reading, and the test that decides it}
 
-Each reading of Section 3 in turn: what is proved toward it, then the test that decides it. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.8) and antimatter's step order (Theorems 4.6 and 4.7). Identification 3.8 is proved.
+Each reading of Section 3 in turn: what is proved toward it, then the test that decides it. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.9) and antimatter's step order (Theorems 4.7 and 4.8). Identification 3.8 is proved.
 
 \subsection{Top speed is light (Identification 3.1)}
 
@@ -1065,8 +1065,39 @@ a third: for every held pattern on the eight-grid, $\operatorname{sh}(\cdot, 5) 
 
 \emph{Proof:} formally verified (F.56).
 
-\begin{proposition}[4.5 (The origin does not turn)] \mkproved{}
-% {#prop:4.5} lean: Forced.origin_no_turn; uses: thm:2.7, thm:2.24
+\begin{theorem}[4.5 (The walk's conserved current)] \mkproved{}
+% {#thm:4.5} lean: WalkCurrent.current, WalkCurrent.divergence, WalkCurrent.rho_after, WalkCurrent.local_law, WalkCurrent.run_local_law, WalkCurrent.frame_local_law, WalkCurrent.beat_local_law, WalkCurrent.total_hop, WalkCurrent.total_beat, WalkCurrent.splits_normSq, WalkCurrent.splits_charge, WalkCurrent.normSq_local_law, WalkCurrent.normSq_total_beat, WalkCurrent.charge_local_law, WalkCurrent.charge_beat_local_law, WalkCurrent.charge_total_beat, WalkCurrent.keeps_charge, WalkCurrent.keeps_normSq, WalkCurrent.matterRun_local_law, WalkCurrent.antiRun_local_law, WalkCurrent.matterRun_total, WalkCurrent.orth_twoComp, WalkCurrent.commutes_upCount; uses: def:1.3, def:1.5, def:1.7
+Let $V$ be an inner product space over $\mathbb R$ or $\mathbb C$, with a spin rule whose $U_a, D_a$
+are complementary orthogonal projections, and $\psi : \mathbb Z^3 \to V$ a field on the half-cell grid. For the step along
+direction $a$ of $n$ half-cells (Definition 1.3), with the density $\rho(x) = |\psi(x)|^2$ and the current on the link
+from $x$ to $x + e_a$
+\[J_a(x) = \sum_{k < n} \Big( |U_a \psi(x - k e_a)|^2 - |D_a \psi(x + (k+1) e_a)|^2 \Big),\]
+the density after the step obeys, at every site and exactly,
+\[\rho_{\text{after}}(x) - \rho_{\text{before}}(x) = -\big(J_a(x) - J_a(x - e_a)\big).\]
+Over any list of steps, and so over a frame and over the beat, the change at $x$ is minus the sum of the steps'
+divergences, each taken on the field before its step; on a finitely supported field the total $\sum_x \rho(x)$ is
+conserved by a step, a frame and the beat. The same holds with $\rho(x) = \langle \psi(x), Q\psi(x) \rangle$ for every
+additive $Q$ that commutes with every $U_a$ and $D_a$. It survives the read: for an on-site read that preserves the
+inner product and commutes with $Q$, the local law holds with no source for the frames run as travel then read and as
+read then travel, and the total is conserved. The hypotheses are met: on $\mathbb C^2$ with the first component riding
+forward and the second back, the projections are orthogonal and the forward component's number commutes with them.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Write $u(y) = |U_a\psi(y)|^2$ and $d(y) = |D_a\psi(y)|^2$. Orthogonality splits the density: $\rho_{\text{before}}(x) =
+u(x) + d(x)$, and after the step $\rho_{\text{after}}(x) = u(x - n e_a) + d(x + n e_a)$. The divergence telescopes,
+$J_a(x) - J_a(x - e_a) = u(x) - u(x - n e_a) + d(x) - d(x + n e_a)$, which is the law. A list of steps adds the laws
+step by step; summed over a finitely supported field each divergence sums to zero. For the charge density the same
+splitting holds because $Q$ commutes with the projections, and a read that keeps the inner product and commutes with $Q$
+keeps the density at every site, so it adds no source. Formally verified (F.57).
+\end{proof}
+
+This is the part of Identification 3.2's test that is mathematics about the walk's own step: an exact local conservation
+law, with a current on the links, for the norm and for every charge that commutes with the spin rule, through the frame,
+the beat and every on-site read that keeps the inner product and the charge.
+
+\begin{proposition}[4.6 (The origin does not turn)] \mkproved{}
+% {#prop:4.6} lean: Forced.origin_no_turn; uses: thm:2.7, thm:2.24
 $\Phi(k(0,0,0)) = 0$. With Theorem 2.24, the compounded leak is zero
 at the origin and nowhere else.
 \end{proposition}
@@ -1075,14 +1106,14 @@ at the origin and nowhere else.
 At the origin every step's turn vanishes.
 \end{proof}
 
-Test: the conserved current of the interacting walk, normalised to the word charges, and its charged pole.
+Test: the conserved current of the interacting walk, where the read is the reader-dilated read taken as a channel on the walker and the walkers meet in the contact, normalised to the word charges, and its charged pole.
 
 \subsection{Read first is antimatter (Identification 3.3)}
 
 Proved: the walk's CPT map turns the frame run backward into the frame read first (Theorem 2.9), and:
 
-\begin{theorem}[4.6 (The adjoint order is antimatter's step order)] \mkproved{}
-% {#thm:4.6} lean: Read.read_order_adj, WalkCPT.cpt_travel; uses: thm:2.9
+\begin{theorem}[4.7 (The adjoint order is antimatter's step order)] \mkproved{}
+% {#thm:4.7} lean: Read.read_order_adj, WalkCPT.cpt_travel; uses: thm:2.9
 For every travel $T$ with adjoint $T^\dagger$ and every
 read $R$, $\langle R T v, w \rangle = \langle v, T^\dagger R w \rangle$: $(RT)^\dagger = T^\dagger R$. The walk's CPT map
 keeps the travel.
@@ -1094,14 +1125,14 @@ The read is symmetric, $\langle R u, w \rangle = \langle u, R w \rangle$; then m
 
 The time reverse of a channel, for a unital channel the adjoint, is Crooks's (2008), a convergent finding.
 
-\begin{theorem}[4.7 (Shares by step order)] \mkproved{}
-% {#thm:4.7} lean: Locks.antiparticle_frame; uses: thm:4.6
+\begin{theorem}[4.8 (Shares by step order)] \mkproved{}
+% {#thm:4.8} lean: Locks.antiparticle_frame; uses: thm:4.7
 The antiparticle's frame takes the shares in the opposite step order.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.59).
+\emph{Proof:} formally verified (F.60).
 
-With Theorem 4.6 this is Stueckelberg's (1941) and Feynman's (1949) antiparticle, a convergent finding.
+With Theorem 4.7 this is Stueckelberg's (1941) and Feynman's (1949) antiparticle, a convergent finding.
 
 Test: the CPT map and its discarded-state witness on the interacting walk.
 
@@ -1109,55 +1140,55 @@ Test: the CPT map and its discarded-state witness on the interacting walk.
 
 Proved: sixteen allowed words with every anomaly sum zero (Theorem 2.11), and 4 consistent groups of 132, each holding a generation (Theorem 2.14). The three directions are alike on the beat (Theorem 2.3).
 
-The \emph{forced reading} sets each word's second weak bit to the beat bit read against whether the frame's cosine product is $-1$ at the word's corner (Theorem 4.12).
+The \emph{forced reading} sets each word's second weak bit to the beat bit read against whether the frame's cosine product is $-1$ at the word's corner (Theorem 4.13).
 
-\begin{theorem}[4.8 (One generation)] \mkproved{}
-% {#thm:4.8} lean: Forced.forced_is_generation; uses: thm:2.11, def:1.13
+\begin{theorem}[4.9 (One generation)] \mkproved{}
+% {#thm:4.9} lean: Forced.forced_is_generation; uses: thm:2.11, def:1.13
 The forced reading gives the sixteen exactly one Standard Model generation's weak
 isospins and hypercharges, with multiplicity.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.60).
+\emph{Proof:} formally verified (F.61).
 
-\begin{theorem}[4.9 (The reading is forced)] \mkproved{}
-% {#thm:4.9} lean: Forced.reading_forced_sm; uses: thm:4.8, thm:2.14
+\begin{theorem}[4.10 (The reading is forced)] \mkproved{}
+% {#thm:4.10} lean: Forced.reading_forced_sm; uses: thm:4.9, thm:2.14
 Of the 65,536 assignments of the second weak bit, the only one giving a Standard
 Model generation is the forced one.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.61).
+\emph{Proof:} formally verified (F.62).
 
 It is a finite instance of the anomaly uniqueness of Geng and Marshak (1989) and Minahan, Ramond and Warner (1990), a convergent finding.
 
-Every registered statement about SO(10) holds as registered: the ten statements of Theorems 4.10 to 4.13. Their answers were known when they were registered, so this is a proof check, not forward evidence.
+Every registered statement about SO(10) holds as registered: the ten statements of Theorems 4.11 to 4.14. Their answers were known when they were registered, so this is a proof check, not forward evidence.
 
 \begin{computation}[C.4 (The registered check of the sixteen)] \mkcomputed{}
-% {#comp:C.4} run: conformance/unify/SO10_FORCED1_RESULTS.md; uses: thm:4.10, thm:4.11, thm:4.12, thm:4.13
+% {#comp:C.4} run: conformance/unify/SO10_FORCED1_RESULTS.md; uses: thm:4.11, thm:4.12, thm:4.13, thm:4.14
 The ten registered statements, each checked by the proof checker; each check
 was shown able to fail on a planted error, and a second program, run forward and reversed, agrees.
 \end{computation}
 
-\begin{theorem}[4.10 (The sixteen is the known code)] \mkproved{}
-% {#thm:4.10} lean: SO10Forced.prefix_independent, SO10Forced.prefix_generation_one; uses: def:1.13
+\begin{theorem}[4.11 (The sixteen is the known code)] \mkproved{}
+% {#thm:4.11} lean: SO10Forced.prefix_independent, SO10Forced.prefix_generation_one; uses: def:1.13
 The five-bit words, the one parity and the charges are inherited from
 Baez and Huerta's (2010) and Wilczek and Zee's (1982) code, after Mohapatra and Sakita (1980), and the code alone fixes
 the fifth bit up to complement for every one-to-one matching of the walk's sixteen states to the code's first four bits.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.62).
+\emph{Proof:} formally verified (F.63).
 
-\begin{theorem}[4.11 (2,592 matchings)] \mkproved{}
-% {#thm:4.11} lean: SO10Forced.all_maps_per_state, SO10Forced.orbit_iff_per_state, SO10Forced.per_state_match_in_class, SO10Stabiliser.matches_iff_mem_levelStab, SO10Stabiliser.levelStabEquiv, SO10Stabiliser.level_sizes, SO10Stabiliser.card_levelStab; uses: thm:4.10
+\begin{theorem}[4.12 (2,592 matchings)] \mkproved{}
+% {#thm:4.12} lean: SO10Forced.all_maps_per_state, SO10Forced.orbit_iff_per_state, SO10Forced.per_state_match_in_class, SO10Stabiliser.matches_iff_mem_levelStab, SO10Stabiliser.levelStabEquiv, SO10Stabiliser.level_sizes, SO10Stabiliser.card_levelStab; uses: thm:4.11
 The charges leave 2,592 matchings of the $16!$: every reshuffling of states of equal
 charge. Each puts the fifth bit at the walk's quasi-energy, in the orientation the walk's computed placement gives. The charges do not fix the
 matching. The 2,592 are exactly the stabiliser of the charge assignment, the product of the symmetric groups on the
 seven charge levels, of sizes $1, 3, 3, 2, 3, 3, 1$: $2{,}592 = 1!\,3!\,3!\,2!\,3!\,3!\,1!$.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.63).
+\emph{Proof:} formally verified (F.64).
 
-\begin{theorem}[4.12 (Parity is the frame's cosine sign)] \mkproved{}
-% {#thm:4.12} lean: Forced.forced_iff_phase, Forced.odd_iff_phase; uses: def:1.13, def:1.14
+\begin{theorem}[4.13 (Parity is the frame's cosine sign)] \mkproved{}
+% {#thm:4.13} lean: Forced.forced_iff_phase, Forced.odd_iff_phase; uses: def:1.13, def:1.14
 With the states at the corner momenta, a word is allowed exactly
 when its second weak bit is the beat read against whether $c(k(b)) = -1$ at its corner; a state is odd exactly when
 $c(k(b)) = -1$.
@@ -1168,12 +1199,12 @@ $c(k(b)) = (-1)^{b_1 + b_2 + b_3}$, so the condition is the parity of Definition
 \end{proof}
 That the walk's sixteen states sit at the corner momenta is a computed placement, which the theorem takes as its hypothesis.
 
-\begin{theorem}[4.13 (Six symmetries)] \mkproved{}
-% {#thm:4.13} lean: SO10Forced.walk_compatible_six; uses: thm:4.10
+\begin{theorem}[4.14 (Six symmetries)] \mkproved{}
+% {#thm:4.14} lean: SO10Forced.walk_compatible_six; uses: thm:4.11
 The walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.65).
+\emph{Proof:} formally verified (F.66).
 
 Test: the interacting rule's sectors, and the map from physical observables to the sixteen, which these theorems leave open.
 
@@ -1185,14 +1216,14 @@ Proved: the seven corners' weight $-32/9$ and its arithmetic to the closed form 
 
 Proved: a step of three cells gives three copies of every word (Lemma 2.4), and a kick proportional to the mode is a turn (Lemma 2.21). Toward what turns the walk:
 
-\begin{theorem}[4.14 (A contact applied once does not turn)] \mkproved{}
-% {#thm:4.14} lean: ContactTurn.meet_frame_turn_iff, ContactTurn.constant_kick_iff; run: conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md; uses: lemma:2.21
+\begin{theorem}[4.15 (A contact applied once does not turn)] \mkproved{}
+% {#thm:4.15} lean: ContactTurn.meet_frame_turn_iff, ContactTurn.constant_kick_iff; run: conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md; uses: lemma:2.21
 A contact that is the identity at every place but one, or at
 every pair of places but the meeting places, applied once, does not put every mode it reaches in the driven frame's
 fibre.
 \end{theorem}
 
-\emph{Proof:} formally verified (F.66).
+\emph{Proof:} formally verified (F.67).
 
 Test: what breaks rank one, and the second light scale (Prediction 5.13).
 
@@ -1239,7 +1270,7 @@ Test: the difference of light's price and the electron's on this reader's carrie
 
 \subsection{Origin words are leptons (Identification 3.11)}
 
-Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.5). Test: the carriers' reads at the origin.
+Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.6). Test: the carriers' reads at the origin.
 
 \subsection{Light is in the first band (Identification 3.12)}
 
@@ -1489,7 +1520,7 @@ The neutrino ratio is the one prediction registered before the measurement that 
 \section*{Appendix F. Formal verification}
 \addcontentsline{toc}{section}{Appendix F. Formal verification}
 
-\textit{Appendices F, C, P and D are generated at repository commit \texttt{6dcb090d96db} (with changes not committed), the archived snapshot this paper cites. They are pasted unedited.}
+\textit{Appendices F, C, P and D are generated at repository commit \texttt{9945813eea46} (with changes not committed), the archived snapshot this paper cites. They are pasted unedited.}
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no \texttt{sorry} in its code and its module is in the root import list that CI builds. Axioms are those the audit \path{lean/Audit/AxiomAudit.lean} pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}.
 
@@ -1716,28 +1747,51 @@ F.54 & Proposition 4.2 & The species set & \texttt{Species.\allowbreak{}species\
 F.55 & Proposition 4.3 & Independent stiffness & \texttt{Contact\allowbreak{}End\allowbreak{}To\allowbreak{}End.\allowbreak{}independent\_\allowbreak{}stiffness} & \texttt{CIRISHolon.\allowbreak{}Contact\allowbreak{}End\allowbreak{}To\allowbreak{}End} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
 F.56 & Theorem 4.4 & No lone third & \texttt{Held\allowbreak{}Patterns.\allowbreak{}held\_\allowbreak{}no\_\allowbreak{}lone\_\allowbreak{}third} & \texttt{CIRISHolon.\allowbreak{}Held\allowbreak{}Patterns} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{Paid7.\allowbreak{}one\_\allowbreak{}place\_\allowbreak{}shares\_\allowbreak{}27} & \texttt{CIRISHolon.\allowbreak{}Paid7} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
-F.57 & Proposition 4.5 & The origin does not turn & \texttt{Forced.\allowbreak{}origin\_\allowbreak{}no\_\allowbreak{}turn} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.58 & Theorem 4.6 & The adjoint order is antimatter's step order & \texttt{Read.\allowbreak{}read\_\allowbreak{}order\_\allowbreak{}adj} & \texttt{CIRISHolon.\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.57 & Theorem 4.5 & The walk's conserved current & \texttt{Walk\allowbreak{}Current.\allowbreak{}current} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}divergence} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}rho\_\allowbreak{}after} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}run\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}frame\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}beat\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}total\_\allowbreak{}hop} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}total\_\allowbreak{}beat} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}splits\_\allowbreak{}norm\allowbreak{}Sq} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}splits\_\allowbreak{}charge} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}norm\allowbreak{}Sq\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}norm\allowbreak{}Sq\_\allowbreak{}total\_\allowbreak{}beat} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}charge\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}charge\_\allowbreak{}beat\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}charge\_\allowbreak{}total\_\allowbreak{}beat} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}keeps\_\allowbreak{}charge} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}keeps\_\allowbreak{}norm\allowbreak{}Sq} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}matter\allowbreak{}Run\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}anti\allowbreak{}Run\_\allowbreak{}local\_\allowbreak{}law} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}matter\allowbreak{}Run\_\allowbreak{}total} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}orth\_\allowbreak{}two\allowbreak{}Comp} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Walk\allowbreak{}Current.\allowbreak{}commutes\_\allowbreak{}up\allowbreak{}Count} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}Current} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+F.58 & Proposition 4.6 & The origin does not turn & \texttt{Forced.\allowbreak{}origin\_\allowbreak{}no\_\allowbreak{}turn} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.59 & Theorem 4.7 & The adjoint order is antimatter's step order & \texttt{Read.\allowbreak{}read\_\allowbreak{}order\_\allowbreak{}adj} & \texttt{CIRISHolon.\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{Walk\allowbreak{}CPT.\allowbreak{}cpt\_\allowbreak{}travel} & \texttt{CIRISHolon.\allowbreak{}Walk\allowbreak{}CPT} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.59 & Theorem 4.7 & Shares by step order & \texttt{Locks.\allowbreak{}antiparticle\_\allowbreak{}frame} & \texttt{CIRISHolon.\allowbreak{}Locks} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.60 & Theorem 4.8 & One generation & \texttt{Forced.\allowbreak{}forced\_\allowbreak{}is\_\allowbreak{}generation} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & propext, Classical.choice, Quot.sound (printed, LEAN\_NAMES.tsv) \\ \addlinespace[6pt]
-F.61 & Theorem 4.9 & The reading is forced & \texttt{Forced.\allowbreak{}reading\_\allowbreak{}forced\_\allowbreak{}sm} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & propext, Classical.choice, Quot.sound (printed, LEAN\_NAMES.tsv) \\ \addlinespace[6pt]
-F.62 & Theorem 4.10 & The sixteen is the known code & \texttt{SO10Forced.\allowbreak{}prefix\_\allowbreak{}independent} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.60 & Theorem 4.8 & Shares by step order & \texttt{Locks.\allowbreak{}antiparticle\_\allowbreak{}frame} & \texttt{CIRISHolon.\allowbreak{}Locks} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.61 & Theorem 4.9 & One generation & \texttt{Forced.\allowbreak{}forced\_\allowbreak{}is\_\allowbreak{}generation} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & propext, Classical.choice, Quot.sound (printed, LEAN\_NAMES.tsv) \\ \addlinespace[6pt]
+F.62 & Theorem 4.10 & The reading is forced & \texttt{Forced.\allowbreak{}reading\_\allowbreak{}forced\_\allowbreak{}sm} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & propext, Classical.choice, Quot.sound (printed, LEAN\_NAMES.tsv) \\ \addlinespace[6pt]
+F.63 & Theorem 4.11 & The sixteen is the known code & \texttt{SO10Forced.\allowbreak{}prefix\_\allowbreak{}independent} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Forced.\allowbreak{}prefix\_\allowbreak{}generation\_\allowbreak{}one} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.63 & Theorem 4.11 & 2,592 matchings & \texttt{SO10Forced.\allowbreak{}all\_\allowbreak{}maps\_\allowbreak{}per\_\allowbreak{}state} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.64 & Theorem 4.12 & 2,592 matchings & \texttt{SO10Forced.\allowbreak{}all\_\allowbreak{}maps\_\allowbreak{}per\_\allowbreak{}state} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Forced.\allowbreak{}orbit\_\allowbreak{}iff\_\allowbreak{}per\_\allowbreak{}state} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Forced.\allowbreak{}per\_\allowbreak{}state\_\allowbreak{}match\_\allowbreak{}in\_\allowbreak{}class} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Stabiliser.\allowbreak{}matches\_\allowbreak{}iff\_\allowbreak{}mem\_\allowbreak{}level\allowbreak{}Stab} & \texttt{CIRISHolon.\allowbreak{}SO10Stabiliser} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Stabiliser.\allowbreak{}level\allowbreak{}Stab\allowbreak{}Equiv} & \texttt{CIRISHolon.\allowbreak{}SO10Stabiliser} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Stabiliser.\allowbreak{}level\_\allowbreak{}sizes} & \texttt{CIRISHolon.\allowbreak{}SO10Stabiliser} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{SO10Stabiliser.\allowbreak{}card\_\allowbreak{}level\allowbreak{}Stab} & \texttt{CIRISHolon.\allowbreak{}SO10Stabiliser} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
-F.64 & Theorem 4.12 & Parity is the frame's cosine sign & \texttt{Forced.\allowbreak{}forced\_\allowbreak{}iff\_\allowbreak{}phase} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.65 & Theorem 4.13 & Parity is the frame's cosine sign & \texttt{Forced.\allowbreak{}forced\_\allowbreak{}iff\_\allowbreak{}phase} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
  &  &  & \texttt{Forced.\allowbreak{}odd\_\allowbreak{}iff\_\allowbreak{}phase} & \texttt{CIRISHolon.\allowbreak{}Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.65 & Theorem 4.13 & Six symmetries & \texttt{SO10Forced.\allowbreak{}walk\_\allowbreak{}compatible\_\allowbreak{}six} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.66 & Theorem 4.14 & A contact applied once does not turn & \texttt{Contact\allowbreak{}Turn.\allowbreak{}meet\_\allowbreak{}frame\_\allowbreak{}turn\_\allowbreak{}iff} & \texttt{CIRISHolon.\allowbreak{}Contact\allowbreak{}Turn} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+F.66 & Theorem 4.14 & Six symmetries & \texttt{SO10Forced.\allowbreak{}walk\_\allowbreak{}compatible\_\allowbreak{}six} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.67 & Theorem 4.15 & A contact applied once does not turn & \texttt{Contact\allowbreak{}Turn.\allowbreak{}meet\_\allowbreak{}frame\_\allowbreak{}turn\_\allowbreak{}iff} & \texttt{CIRISHolon.\allowbreak{}Contact\allowbreak{}Turn} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{Contact\allowbreak{}Turn.\allowbreak{}constant\_\allowbreak{}kick\_\allowbreak{}iff} & \texttt{CIRISHolon.\allowbreak{}Contact\allowbreak{}Turn} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
-F.67 & Prediction 5.22 & The ripples' tilt & \texttt{Ripples\allowbreak{}Tilt.\allowbreak{}window\_\allowbreak{}ns} & \texttt{CIRISHolon.\allowbreak{}Ripples\allowbreak{}Tilt} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.68 & Prediction 5.23 & The cell & \texttt{Closed\allowbreak{}Group.\allowbreak{}cell\_\allowbreak{}of\_\allowbreak{}sixteen} & \texttt{CIRISHolon.\allowbreak{}Closed\allowbreak{}Group} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.68 & Prediction 5.22 & The ripples' tilt & \texttt{Ripples\allowbreak{}Tilt.\allowbreak{}window\_\allowbreak{}ns} & \texttt{CIRISHolon.\allowbreak{}Ripples\allowbreak{}Tilt} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.69 & Prediction 5.23 & The cell & \texttt{Closed\allowbreak{}Group.\allowbreak{}cell\_\allowbreak{}of\_\allowbreak{}sixteen} & \texttt{CIRISHolon.\allowbreak{}Closed\allowbreak{}Group} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
 \bottomrule
 \end{longtable}}
 
@@ -1754,12 +1808,12 @@ Theorem 2.30 & CIRISOntology & \texttt{Core.\allowbreak{}Third.\allowbreak{}thir
 \bottomrule
 \end{longtable}}
 
-68 results, 239 declarations; 68 proved, 0 owed.
+69 results, 262 declarations; 69 proved, 0 owed.
 
 \section*{Appendix C. Computations}
 \addcontentsline{toc}{section}{Appendix C. Computations}
 
-Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{6dcb090d96db}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
+Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{9945813eea46}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
 
 {\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2503\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2782\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1468\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3247\linewidth-2\tabcolsep\relax}}
@@ -1773,7 +1827,7 @@ Computation C.2 (The third pattern takes with the read) & none named & \texttt{2
 Theorem 4.1 (The cone within residuals) & \path{conformance/unify/B16A_CONE_THEOREM_STAKE.md} & \texttt{530c4e2b} & \path{conformance/unify/B16A_CONE_WITHIN_RESULTS.md} (\texttt{296a5b5e9405}) \\ \addlinespace[6pt]
 Proposition 4.2 (The species set) & \path{conformance/unify/B14A_SPECIES_STAKE.md} & \texttt{19c80c22} & \path{conformance/unify/B14A_SPECIES_RESULTS.md} (\texttt{98d0a05f3ad9}) \\ \addlinespace[6pt]
 Computation C.4 (The registered check of the sixteen) & \path{conformance/unify/SO10_FORCED_STAKE.md} & \texttt{7c4b7330} & \path{conformance/unify/SO10_FORCED1_RESULTS.md} (\texttt{ce8be168588a}) \\ \addlinespace[6pt]
-Theorem 4.14 (A contact applied once does not turn) & \path{conformance/unify/F3A_G6_STAKE.md} & \texttt{4036538e} & \path{conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md} (\texttt{8eb4a9cb4f45}) \\ \addlinespace[6pt]
+Theorem 4.15 (A contact applied once does not turn) & \path{conformance/unify/F3A_G6_STAKE.md} & \texttt{4036538e} & \path{conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md} (\texttt{8eb4a9cb4f45}) \\ \addlinespace[6pt]
 Computation C.5 (The take on the engine's reader) & \path{conformance/unify/HOP_READ1_STAKE.md} & \texttt{44a2e349} & \path{conformance/unify/HOP_READ1_RESULTS.md} (\texttt{70a1855a6370}) \\ \addlinespace[6pt]
 Computation C.5 (The take on the engine's reader) & \path{conformance/unify/KEPT_READ1_STAKE.md} & \texttt{f520bbae} & \path{conformance/unify/KEPT_READ1_RESULTS.md} (\texttt{01dfdfe6990e}) \\ \addlinespace[6pt]
 Computation C.6 (The meeting at the engine's cadence) & \path{conformance/unify/A9B_ENCOUNTER1_STAKE.md} & \texttt{0b819434} & \path{conformance/unify/A9B_ENCOUNTER1_RESULTS.md} (\texttt{1a6f017ec9f0}) \\ \addlinespace[6pt]
@@ -1798,7 +1852,7 @@ Commands the results files name:
 \item Theorem 4.1, \path{conformance/unify/B16A_CONE_WITHIN_RESULTS.md}: \path{conformance/unify/b16a_runs/run2/run2.sh}
 \item Proposition 4.2, \path{conformance/unify/B14A_SPECIES_RESULTS.md}: \texttt{(from lean/\allowbreak{}) bash ../\allowbreak{}conformance/\allowbreak{}unify/\allowbreak{}b14a\_\allowbreak{}runs/\allowbreak{}local\_\allowbreak{}route.\allowbreak{}sh; (root) node conformance/\allowbreak{}unify/\allowbreak{}b14a\_\allowbreak{}runs/\allowbreak{}blob\_\allowbreak{}check.\allowbreak{}mjs 825e74db ad140736; node conformance/\allowbreak{}unify/\allowbreak{}b14a\_\allowbreak{}runs/\allowbreak{}member\_\allowbreak{}check.\allowbreak{}mjs (twice, two checkouts); (from lean/\allowbreak{}) nice -n 19 lake env lean -{}-root=../\allowbreak{}conformance/\allowbreak{}unify ../\allowbreak{}conformance/\allowbreak{}unify/\allowbreak{}b14a\_\allowbreak{}runs/\allowbreak{}Read\allowbreak{}Axioms.\allowbreak{}lean}
 \item Computation C.4, \path{conformance/unify/SO10_FORCED1_RESULTS.md}: \texttt{node conformance/\allowbreak{}unify/\allowbreak{}so10\_\allowbreak{}forced\_\allowbreak{}runs/\allowbreak{}read/\allowbreak{}read.\allowbreak{}mjs > conformance/\allowbreak{}unify/\allowbreak{}so10\_\allowbreak{}forced\_\allowbreak{}runs/\allowbreak{}read/\allowbreak{}reads.\allowbreak{}txt}
-\item Theorem 4.14, \path{conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md}: \texttt{(from conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs) nice -n 19 node frame\_\allowbreak{}exact.\allowbreak{}mjs -{}-read -{}-order natural; nice -n 19 node frame\_\allowbreak{}exact.\allowbreak{}mjs -{}-read -{}-order reverse; (from lean/\allowbreak{}) nice -n 19 lake env lean CIRISHolon/\allowbreak{}Contact\allowbreak{}Turn.\allowbreak{}lean; nice -n 19 lake env lean ../\allowbreak{}conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs/\allowbreak{}Contact\allowbreak{}Turn\allowbreak{}Audit.\allowbreak{}lean; (from the root) node conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs/\allowbreak{}read/\allowbreak{}reads.\allowbreak{}mjs > conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs/\allowbreak{}read/\allowbreak{}READS.\allowbreak{}txt}
+\item Theorem 4.15, \path{conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md}: \texttt{(from conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs) nice -n 19 node frame\_\allowbreak{}exact.\allowbreak{}mjs -{}-read -{}-order natural; nice -n 19 node frame\_\allowbreak{}exact.\allowbreak{}mjs -{}-read -{}-order reverse; (from lean/\allowbreak{}) nice -n 19 lake env lean CIRISHolon/\allowbreak{}Contact\allowbreak{}Turn.\allowbreak{}lean; nice -n 19 lake env lean ../\allowbreak{}conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs/\allowbreak{}Contact\allowbreak{}Turn\allowbreak{}Audit.\allowbreak{}lean; (from the root) node conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs/\allowbreak{}read/\allowbreak{}reads.\allowbreak{}mjs > conformance/\allowbreak{}unify/\allowbreak{}f3a\_\allowbreak{}runs/\allowbreak{}read/\allowbreak{}READS.\allowbreak{}txt}
 \item Computation C.5, \path{conformance/unify/HOP_READ1_RESULTS.md}: \texttt{node hop\_\allowbreak{}read1/\allowbreak{}hr1.\allowbreak{}mjs}
 \item Computation C.5, \path{conformance/unify/KEPT_READ1_RESULTS.md}: \texttt{node kept\_\allowbreak{}read1/\allowbreak{}kr1.\allowbreak{}mjs}
 \item Computation C.6, \path{conformance/unify/A9B_ENCOUNTER1_RESULTS.md}: \texttt{(from conformance/\allowbreak{}unify/\allowbreak{}a9b\_\allowbreak{}encounter/\allowbreak{}) node read\_\allowbreak{}rules.\allowbreak{}mjs GATES\_\allowbreak{}GREEN}
@@ -1942,7 +1996,7 @@ Theorem 2.5 (Speed bound) & none \\ \addlinespace[6pt]
 Theorem 2.6 (Thirds make the whole only on one kept reader) & Proposition 1.9 (stated, Lean); Definition 1.11 (stated); Definition 1.8 (Lean) \\ \addlinespace[6pt]
 Theorem 2.7 (Thirds) & Theorem 2.3 (stated) \\ \addlinespace[6pt]
 Lemma 2.8 (The kept reader's leak) & none \\ \addlinespace[6pt]
-Theorem 2.9 (Antimatter's order) & Theorem 4.6 (Lean); Theorem 4.7 (Lean) \\ \addlinespace[6pt]
+Theorem 2.9 (Antimatter's order) & Theorem 4.7 (Lean); Theorem 4.8 (Lean) \\ \addlinespace[6pt]
 Theorem 2.10 (The corners are still) & Definition 1.14 (stated); Definition 1.5 (Lean) \\ \addlinespace[6pt]
 Theorem 2.11 (Sixteen) & Definition 1.13 (stated); Definition 1.12 (stated) \\ \addlinespace[6pt]
 Theorem 2.12 (Squared charge) & Definition 1.13 (stated, Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
@@ -1950,7 +2004,7 @@ Theorem 2.13 (Thirty-six wells) & Definition 1.1 (Lean); Identification 3.8 (Lea
 Theorem 2.14 (The gauge group) & Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
 Lemma 2.15 (The price's coefficient) & none \\ \addlinespace[6pt]
 Lemma 2.16 (The neutrino rule's values) & none \\ \addlinespace[6pt]
-Proposition 2.17 (The rule from one pass) & Lemma 2.16 (stated, Lean); Proposition 1.6 (stated); Theorem 2.9 (stated); Theorem 2.10 (Lean); Theorem 4.7 (witness) \\ \addlinespace[6pt]
+Proposition 2.17 (The rule from one pass) & Lemma 2.16 (stated, Lean); Proposition 1.6 (stated); Theorem 2.9 (stated); Theorem 2.10 (Lean); Theorem 4.8 (witness) \\ \addlinespace[6pt]
 Lemma 2.18 (The cell and its two portions) & Definition 1.7 (Lean) \\ \addlinespace[6pt]
 Theorem 2.19 (Relational closure) & none \\ \addlinespace[6pt]
 Theorem 2.20 (Interior strata) & Theorem 2.2 (stated); Definition 1.1 (Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
@@ -1967,10 +2021,10 @@ Theorem 2.30 (Three see what pairs do not) & Definition 1.10 (stated, Lean) \\ \
 Proposition 2.31 (The per-walker beat) & Definition 1.10 (stated, Lean) \\ \addlinespace[6pt]
 Theorem 2.32 (The minus sector) & Theorem 2.28 (stated); Definition 1.10 (Lean) \\ \addlinespace[6pt]
 Computation C.1 (The local state) & Theorem 2.28 (stated); Theorem 2.29 (stated); Theorem 2.30 (stated); Proposition 2.31 (stated); Proposition 2.27 (stated); Proposition 1.9 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
-Computation C.2 (The third pattern takes with the read) & Theorem 2.6 (stated); Theorem 4.7 (witness) \\ \addlinespace[6pt]
+Computation C.2 (The third pattern takes with the read) & Theorem 2.6 (stated); Theorem 4.8 (witness) \\ \addlinespace[6pt]
 Computation C.3 (The price) & Lemma 2.15 (stated) \\ \addlinespace[6pt]
 Conjecture 2.33 (The price's closed form) & Lemma 2.15 (stated); Computation C.3 (stated); Identification 3.12 (stated) \\ \addlinespace[6pt]
-Remark 2.34 (Registered checks of the instrument) & Proposition 4.5 (witness) \\ \addlinespace[6pt]
+Remark 2.34 (Registered checks of the instrument) & Proposition 4.6 (witness) \\ \addlinespace[6pt]
 Ruling 2.35 (The share of one act) & Definition 1.1 (Lean); Ruling 2.37 (Lean); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
 Ruling 2.36 (Light's coupling) & Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Ruling 2.37 (The first frame's fill) & Theorem 2.7 (stated, Lean); Theorem 2.24 (stated, Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
@@ -1993,17 +2047,18 @@ Theorem 4.1 (The cone within residuals) & Proposition 4.3 (witness); Theorem 2.6
 Proposition 4.2 (The species set) & Theorem 4.1 (stated); Proposition 4.3 (witness); Theorem 2.6 (witness); Theorem 2.19 (witness) \\ \addlinespace[6pt]
 Proposition 4.3 (Independent stiffness) & Theorem 4.1 (stated) \\ \addlinespace[6pt]
 Theorem 4.4 (No lone third) & Theorem 2.7 (stated); Definition 1.1 (Lean) \\ \addlinespace[6pt]
-Proposition 4.5 (The origin does not turn) & Theorem 2.7 (stated); Theorem 2.24 (stated); Definition 1.14 (Lean) \\ \addlinespace[6pt]
-Theorem 4.6 (The adjoint order is antimatter's step order) & Theorem 2.9 (stated) \\ \addlinespace[6pt]
-Theorem 4.7 (Shares by step order) & Theorem 4.6 (stated) \\ \addlinespace[6pt]
-Theorem 4.8 (One generation) & Theorem 2.11 (stated); Definition 1.13 (stated) \\ \addlinespace[6pt]
-Theorem 4.9 (The reading is forced) & Theorem 4.8 (stated, Lean); Theorem 2.14 (stated) \\ \addlinespace[6pt]
-Computation C.4 (The registered check of the sixteen) & Theorem 4.10 (stated); Theorem 4.11 (stated); Theorem 4.12 (stated, witness); Theorem 4.13 (stated) \\ \addlinespace[6pt]
-Theorem 4.10 (The sixteen is the known code) & Definition 1.13 (stated) \\ \addlinespace[6pt]
-Theorem 4.11 (2,592 matchings) & Theorem 4.10 (stated); Definition 1.13 (Lean) \\ \addlinespace[6pt]
-Theorem 4.12 (Parity is the frame's cosine sign) & Definition 1.13 (stated, Lean); Definition 1.14 (stated, Lean) \\ \addlinespace[6pt]
-Theorem 4.13 (Six symmetries) & Theorem 4.10 (stated); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
-Theorem 4.14 (A contact applied once does not turn) & Lemma 2.21 (stated, witness); Lemma 2.4 (witness); Theorem 2.19 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
+Theorem 4.5 (The walk's conserved current) & Definition 1.3 (stated, Lean); Definition 1.5 (stated, Lean); Definition 1.7 (stated, Lean); Definition 1.1 (Lean); Definition 1.2 (Lean) \\ \addlinespace[6pt]
+Proposition 4.6 (The origin does not turn) & Theorem 2.7 (stated); Theorem 2.24 (stated); Definition 1.14 (Lean) \\ \addlinespace[6pt]
+Theorem 4.7 (The adjoint order is antimatter's step order) & Theorem 2.9 (stated) \\ \addlinespace[6pt]
+Theorem 4.8 (Shares by step order) & Theorem 4.7 (stated) \\ \addlinespace[6pt]
+Theorem 4.9 (One generation) & Theorem 2.11 (stated); Definition 1.13 (stated) \\ \addlinespace[6pt]
+Theorem 4.10 (The reading is forced) & Theorem 4.9 (stated, Lean); Theorem 2.14 (stated) \\ \addlinespace[6pt]
+Computation C.4 (The registered check of the sixteen) & Theorem 4.11 (stated); Theorem 4.12 (stated); Theorem 4.13 (stated, witness); Theorem 4.14 (stated) \\ \addlinespace[6pt]
+Theorem 4.11 (The sixteen is the known code) & Definition 1.13 (stated) \\ \addlinespace[6pt]
+Theorem 4.12 (2,592 matchings) & Theorem 4.11 (stated); Definition 1.13 (Lean) \\ \addlinespace[6pt]
+Theorem 4.13 (Parity is the frame's cosine sign) & Definition 1.13 (stated, Lean); Definition 1.14 (stated, Lean) \\ \addlinespace[6pt]
+Theorem 4.14 (Six symmetries) & Theorem 4.11 (stated); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
+Theorem 4.15 (A contact applied once does not turn) & Lemma 2.21 (stated, witness); Lemma 2.4 (witness); Theorem 2.19 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
 Computation C.5 (The take on the engine's reader) & Definition 1.11 (stated); Theorem 2.6 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
 Computation C.6 (The meeting at the engine's cadence) & Definition 1.11 (stated); Theorem 2.28 (stated); Theorem 2.30 (stated); Theorem 2.6 (witness); Theorem 2.19 (witness) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & none \\ \addlinespace[6pt]
@@ -2173,7 +2228,7 @@ CIRIS sets one goal before all its rules, Meta-Goal M-1: ``promote sustainable a
 
 The telling ends here.
 
-\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.26; II, Proposition 1.6 and Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.8, Proposition 1.9, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.6 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.8, 4.9 and 4.12 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.33; VIII, Theorems 2.28 to 2.30 and Computation C.6; IX, Lemma 2.18 and Predictions 5.23, 5.24 and 5.9; X is the afterword's own voice. The words are Appendix W.}
+\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.26; II, Proposition 1.6 and Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.8, Proposition 1.9, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.7 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.9, 4.10 and 4.13 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.33; VIII, Theorems 2.28 to 2.30 and Computation C.6; IX, Lemma 2.18 and Predictions 5.23, 5.24 and 5.9; X is the afterword's own voice. The words are Appendix W.}
 
 
 \section*{Acknowledgements}

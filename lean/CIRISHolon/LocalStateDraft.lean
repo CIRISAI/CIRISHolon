@@ -70,8 +70,8 @@ MEND 3 (2026-12-19), after a fifth reader attacked mend 2:
     record's `A = P_on s_n` on one site (`walkOn`) or at every site (`walkAll`), `s_n` along the colour axis
     (`nAxis`). The still-regime statements keep "every diagonal `a`", which no travel can make degenerate.
   * The per-walker admission is a statement: `walker_walk_is_lone` (the set's kept per-walker beat is the lone walker's
-    carried to each occupant, `loneCarriedW`). The per-site meeting is read against the lone walker carried with
-    private readers: `site_walk_not_lone` (`loneCarriedS`); N = 1 is now an instance of each walk reader theorem.
+    carried to each occupant, `loneCarriedW`). The per-site sharing (MEND 4: shared readers, not a simultaneous meeting) is read against the
+    lone walker carried with private readers: `site_walk_not_lone` (`loneCarriedS`); N = 1 is now an instance of each walk reader theorem.
   * The still-regime bound `N + 1 ≤ card M` is for the minus sector only.
   * `pairMargW` is dropped (implied by `pairMargR`); JOINT is `JointSeesW`, `JointSeesS` at a class.
   * P-JT's link to the operator, class `spin` per walker: `walker_spin_record_patterns`.
@@ -997,7 +997,8 @@ noncomputable def loneKS (A : Matrix WalkMode WalkMode ℂ) : Matrix (WalkMode �
     (attach0S : Matrix ((Fin 1 → WalkMode) × (Fin 3 → Bool)) (Fin 1 → WalkMode) ℂ)) (fun _ => x.1, x.2) (fun _ => m)
 
 /-- **The lone walker's kept per-site beat carried to each of `N` occupants**: each occupant with its OWN three site
-    readers, so no two occupants ever share a reader. What the set's per-site beat adds to this is the meeting. -/
+    readers, so no two occupants ever share a reader. What the set's per-site beat adds to this is the
+    sharing of readers (MEND 4: not simultaneity; every mode visits every site once a beat and diagonal reads commute). -/
 noncomputable def loneCarriedS {N : ℕ} (A : Matrix WalkMode WalkMode ℂ)
     (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ :=
   fun f g => ∑ b : Fin N → Fin 3 → Bool, ∑ f' : Fin N → WalkMode, ∑ g' : Fin N → WalkMode,
@@ -1036,7 +1037,9 @@ theorem site_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 
       freshBeatS walkTravel walkTravel walkTravel (classA c) (Real.pi / 12) Prod.fst ρ := by
   sorry
 
-/-- OWED. **THE MEETING, per site, at the class `c` (N = 2, 3): what N = 2, 3 show that N = 1 does not.** On some
+/-- OWED. **THE SHARING, per site, at the class `c` (N = 2, 3): what N = 2, 3 show that N = 1 does not.** (MEND 4:
+    renamed from "the meeting"; it tests SHARED readers, not that occupants are at a site at once, and the theorem's
+    name stays.) On some
     sector state the set's kept per-site beat leaves R different from the lone walker's kept beat carried to each
     occupant with readers of its own. PROVED: occupants that share a site reader leave a record of the set that no
     lone walker's leaves. REFUTED: on this cell the shared readers act on R as private ones do. -/

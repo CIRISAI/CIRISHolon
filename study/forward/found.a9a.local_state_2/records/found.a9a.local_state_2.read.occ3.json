@@ -113,6 +113,59 @@
     "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/g6_plant_PN.log"
    },
    "how": "G6 plant P-N refused"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.mend1.proof.joint_table_b"
+   },
+   "how": "the N = 3 one-word entries read; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.freeze_check"
+   },
+   "how": "the frozen stake unchanged since 2082dcf2; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.owed_left"
+   },
+   "how": "none of the 31 owed statements left with sorry; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g1_local"
+   },
+   "how": "G1-local green; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g2"
+   },
+   "how": "G2 green; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g4"
+   },
+   "how": "G4 green; taken as generated, not re-checked"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6b865fb7ddbeb912fea0b69d85f3090d638689897470e3c5d0779b29bb6977e2"
+    },
+    "at": "CIRISAI/CIRISHolon 2082dcf2bc2f38e44e1b41c191664f66943bdc08 conformance/unify/A9A_LOCAL_STATE_STAKE_2.md, the stake block, rule.OCC3"
+   },
+   "how": "the rule's answers and order, frozen"
   }
  ],
  "wrong_if": "table_fine, table_walk or table_readingB fails to check by decide at the frozen file, or the report's table differs from them (G6).",

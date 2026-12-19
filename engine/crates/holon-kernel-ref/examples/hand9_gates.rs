@@ -27,6 +27,42 @@ fn hexf(s: &str) -> f64 {
     f64::from_bits(u64::from_str_radix(s, 16).unwrap())
 }
 
+/// ECMAScript's `Number.prototype.toExponential(12)` (HAND9_AMEND1 section 2): 13 significant digits rounded to
+/// nearest from the value's exact decimal expansion, an exact decimal tie to the larger magnitude, minus zero written
+/// `0.000000000000e+0`, the exponent written `e+N` or `e-N`. Rust's `{:.12e}` rounds a tie to even, so the expansion
+/// is taken exact (`{:.800e}` holds every digit of any f64) and rounded here.
+fn es_exp12(x: f64) -> String {
+    assert!(x.is_finite());
+    if x == 0.0 {
+        return "0.000000000000e+0".into();
+    }
+    let s = format!("{:.800e}", x.abs());
+    let (mant, ex) = s.split_once('e').unwrap();
+    let mut e: i32 = ex.parse().unwrap();
+    let digits: Vec<u8> = mant.bytes().filter(|b| b.is_ascii_digit()).map(|b| b - b'0').collect();
+    let mut d: Vec<u8> = digits[..13].to_vec();
+    if digits[13] >= 5 {
+        let mut i = 12;
+        loop {
+            if d[i] == 9 {
+                d[i] = 0;
+                if i == 0 {
+                    d.insert(0, 1);
+                    d.truncate(13);
+                    e += 1;
+                    break;
+                }
+                i -= 1;
+            } else {
+                d[i] += 1;
+                break;
+            }
+        }
+    }
+    let body: String = d[1..].iter().map(|v| char::from(b'0' + v)).collect();
+    format!("{}{}.{}e{}{}", if x < 0.0 { "-" } else { "" }, d[0], body, if e < 0 { "-" } else { "+" }, e.abs())
+}
+
 struct Lcg(u64);
 impl Lcg {
     fn u(&mut self) -> f64 {
@@ -78,6 +114,10 @@ fn gk2(pk2: bool) -> bool {
     let (mut e_hex, mut e_dig, mut e_size) = (0.0f64, 0.0f64, 0.0f64);
     let mut worst = String::new();
     let (mut agree, mut cmp) = (0, 0);
+    let (mut size_agree, mut size_cmp) = (0, 0);
+    let mut ratio = 0.0f64;
+    let mut first_miss = String::new();
+    let mut size_miss: Vec<String> = Vec::new();
     for (i, t) in rows.iter().enumerate() {
         let n = t.len();
         let (name, k) = &nd[i];
@@ -93,10 +133,18 @@ fn gk2(pk2: bool) -> bool {
             let m = kept(FORM_K9, &lists[r], pl).m(*k);
             let d = if r == 0 { (m - hx).abs() } else { (m - step[r]).abs() };
             if r > 0 {
-                // beside: the referee printed as the record prints (twelve decimals of the mantissa) against the record's text
-                let js = |x: f64| { let s = format!("{:.12e}", x); let (m, e) = s.split_once('e').unwrap(); format!("{m}e{}{}", if e.starts_with('-') { "" } else { "+" }, e) };
+                // HAND9_AMEND1: the referee printed by ECMAScript's toExponential(12), character for character
                 cmp += 1;
-                if js(m) == t[n - 7 + r] { agree += 1; }
+                if es_exp12(m) == t[n - 7 + r] {
+                    agree += 1;
+                } else if first_miss.is_empty() {
+                    first_miss = format!("node {i} {name} start {r}: referee prints {} record {}", es_exp12(m), t[n - 7 + r]);
+                }
+                if step[r] != 0.0 {
+                    let e = step[r].abs().log10().floor() as i32;
+                    let h = 0.5 * 10f64.powi(e - 12);
+                    ratio = ratio.max(d / h);
+                }
             }
             if r == 0 {
                 e_hex = e_hex.max(d);
@@ -106,6 +154,12 @@ fn gk2(pk2: bool) -> bool {
             }
             let ms = kept(FORM_K10, &lists[r], pl).m(*k);
             e_size = e_size.max((ms - size[r]).abs());
+            size_cmp += 1;
+            if es_exp12(ms) == t[n - 4 + r] {
+                size_agree += 1;
+            } else {
+                size_miss.push(format!("node {i} {name} start {r}: {} against {}", es_exp12(ms), t[n - 4 + r]));
+            }
         }
     }
     // 1,000 modes against kept_nodes.mjs
@@ -121,12 +175,16 @@ fn gk2(pk2: bool) -> bool {
         }
         nmodes += 1;
     }
-    let ok = e_hex <= 1e-14 && e_dig <= 1e-14 && e_modes <= 1e-14;
-    println!("G-K2{}: 36 nodes, start 0 against the 64-bit record: largest |diff| {e_hex:.3e}; starts 1, 2 against the twelve-digit record: {e_dig:.3e} ({worst})",
-        if pk2 { " with P-K2 (the read's axis (1,1,0)/sqrt 2)" } else { "" });
-    println!("  beside: the referee printed to the record's twelve decimals equals the record's text at {agree} of {cmp} (starts 1, 2)");
-    println!("  {nmodes} LCG modes, three starts, against kept_nodes.mjs's leak: {e_modes:.3e}; bar 1e-14: {}", if ok { "green" } else { "RED" });
-    println!("  beside (f = 10, by size): nodes {e_size:.3e} (twelve digits), modes {e_modes_size:.3e}");
+    // HAND9_AMEND1: start 0 and the modes within 1e-14; starts 1, 2 EXACT in the record's printed form
+    let ok = e_hex <= 1e-14 && agree == cmp && cmp == 72 && e_modes <= 1e-14;
+    println!("G-K2{}: 36 nodes, start 0 against the 64-bit record: largest |diff| {e_hex:.3e}; starts 1, 2 printed by toExponential(12) equal to the record's text at {agree} of {cmp}{}",
+        if pk2 { " with P-K2 (the read's axis (1,1,0)/sqrt 2)" } else { "" }, if first_miss.is_empty() { String::new() } else { format!(" (first differing: {first_miss})") });
+    println!("  beside: starts 1, 2, the staked number, largest |m - r| {e_dig:.3e} ({worst}); largest |m - r| / half unit {ratio:.4}");
+    println!("  {nmodes} LCG modes, three starts, against kept_nodes.mjs's leak: {e_modes:.3e} (bar 1e-14); G-K2 {}", if ok { "green" } else { "RED" });
+    println!("  beside (f = 10, by size): nodes printed equal at {size_agree} of {size_cmp}, largest |diff| {e_size:.3e}; modes {e_modes_size:.3e}");
+    for m in size_miss.iter().take(6) {
+        println!("    f = 10 differing: {m}");
+    }
     ok
 }
 

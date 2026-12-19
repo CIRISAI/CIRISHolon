@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l202.floors_reads_in_class",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "Every floor's read is a member of the class: the flavour carrier's read_matrix (axis at 60 degrees, keep exp(-h), once a beat), the two-sector readop (equal to the shared function to 3.3e-16 on the referee, on the real states the travel reaches) and the keystone's plane read (R_n(2 exp(-h) - 1), to 8.3e-17).",
+ "about": {
+  "what": "record",
+  "name": "ONE-READ-1's referee gates"
+ },
+ "when": "The CPU referee run of 2026-12-07 on the states its gates drew. Membership is equality to rounding, not a proved identity; the two-sector case only on the real states reached. The two numbers come from one_read1/REFEREE_GATES.md on branch origin/omega/one-read1-run, which is not an ancestor of main; main only quotes them.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 202"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.one_read1.s7"
+   },
+   "how": "the referee's G0 gates, harvested"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "the quoted referee numbers"
+    }
+   },
+   "how": "main quotes the branch's record"
+  }
+ ]
+}

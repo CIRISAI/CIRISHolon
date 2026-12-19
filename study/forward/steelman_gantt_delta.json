@@ -1,0 +1,3789 @@
+{
+ "compared": {
+  "steelman": "STEELMAN.md on main",
+  "plan": "GANTT.md draft on docs/gantt-from-evidence"
+ },
+ "applied": false,
+ "counts": {
+  "claims": 348,
+  "covered": 94,
+  "mislocated": 118,
+  "missing": 6,
+  "needs_no_task": 130,
+  "rows_held_here": 218,
+  "mislocated_relabel_only": 68,
+  "mislocated_edge_only": 1,
+  "mislocated_retie": 29,
+  "mislocated_new_task_rows": 20,
+  "mislocated_new_tasks_merged": 8,
+  "missing_pieces_of_work": 5,
+  "missing_load_bearing_pieces": 3
+ },
+ "summary": "The pass sorted 348 claims of the steelman: 94 are covered by a task that asks for what they lean on, 118 are mislocated, 6 are missing and 130 need no task (the 218 rows that have a verdict are in the json; the 130 were not passed to this step). The 6 missing rows are 5 pieces of work, and 3 of them bear on headline claims: the one walk carrying b and k together (two rows, under \"the sixteen are one generation\"), the Lean proof of the carrier's answer cum/Phi (under charge in thirds) and the colour read (why only one-of-each sets are seen); the rows mark the other two as not load-bearing. Of the 118 mislocated, 68 need only a wording change in the steelman and 50 need the plan to change: 29 are a re-tie of work already on record, 20 ask a task for work that sits outside the task IDs (8 tasks once merged), and 1 asks an edge alone. The comparison is STEELMAN.md on main against the GANTT draft on docs/gantt-from-evidence; a second model tried to overturn every missing and mislocated row, and nothing here is applied.",
+ "ties": [
+  {
+   "line": 23,
+   "claim": "The sixteen allowed words are one generation of matter.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "A12",
+    "B17a"
+   ],
+   "why": "Stands. Forced.lean proves reading_forced and colour_bits_six_of_96, which match the table to a generation under the encoding. Line 23 states the physical identification flatly. A12 and B17a ask for that identification, and the harvest ties sixteen_forced1 to B17. The fix is the label.",
+   "proposed": "relabel STEELMAN.md line 23"
+  },
+  {
+   "line": 31,
+   "claim": "Moving the outer split conjugates the walk and changes no eigenphase.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. CLAIMS.tsv lists DISC-01-outer as ABSENT, with candidate outer_offset_conjugate. git log -S over all branches finds no Lean theorem by that name, and the banked papers/tower-owed-lean snapshot holds only TeX build files. The check sits only in manuscript lane I · M1, which has no task ID. The M1 row assigns 'audit the proofs' to F8 to F10, but none of their rows asks for it.",
+   "proposed": "new task under Verification (M1), needs —, feeds F11: check independently, with hypotheses stated, the analytic proofs of papers I and II that have no Lean counterpart (DISC-01 outer conjugacy and inner offset, DISC-02 all-L census and the 3L-2 count, DISC-03's 24 of 48, DISC-04-weight's reweighting); or give manuscript lanes I and II task IDs so the check is held by ID"
+  },
+  {
+   "line": 32,
+   "claim": "Any nonzero inner offset gives regular momenta arbitrarily near zero with Euclidean group speed above one, so the unit bound selects the symmetric inner split within this family.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. DISC-01 is ABSENT in CLAIMS.tsv, with candidate inner_offset_rigidity, and no branch holds that theorem. Lean has only the symmetric member (OffsetWalk.speed_bound, speed_eq_one_iff). The check sits only in manuscript lane I · M1, outside the task IDs, and the rows of F8 to F10 do not ask for it.",
+   "proposed": "new task under Verification (M1), needs —, feeds F11: check independently, with hypotheses stated, the analytic proofs of papers I and II that have no Lean counterpart (DISC-01 outer conjugacy and inner offset, DISC-02 all-L census and the 3L-2 count, DISC-03's 24 of 48, DISC-04-weight's reweighting); or give manuscript lanes I and II task IDs so the check is held by ID"
+  },
+  {
+   "line": 36,
+   "claim": "On a periodic cube of side L every divisor of L occurs as a period, the only additions are 3 and 6 when 8 divides L, and for odd L exactly 3L-2 modes return.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. DISC-02 and DISC-02-count are ABSENT in CLAIMS.tsv. Periods.lean proves only periods_32, the L = 32 case. No branch has an all-L theorem. The check sits only in manuscript lane I · M1, outside the task IDs.",
+   "proposed": "new task under Verification (M1), needs —, feeds F11: check independently, with hypotheses stated, the analytic proofs of papers I and II that have no Lean counterpart (DISC-01 outer conjugacy and inner offset, DISC-02 all-L census and the 3L-2 count, DISC-03's 24 of 48, DISC-04-weight's reweighting); or give manuscript lanes I and II task IDs so the check is held by ID"
+  },
+  {
+   "line": 42,
+   "claim": "Exactly 24 of the frame's 48 signed permutations preserve the beat polynomial.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. DISC-03 is ABSENT in CLAIMS.tsv, with candidate beat_re. The only git hits for 'beat_re' are beat_reach and beat_rest, which are unrelated. The check sits only in manuscript lane II · M1 ('Derive the trace, 24 symmetries'), outside the task IDs.",
+   "proposed": "new task under Verification (M1), needs —, feeds F11: check independently, with hypotheses stated, the analytic proofs of papers I and II that have no Lean counterpart (DISC-01 outer conjugacy and inner offset, DISC-02 all-L census and the 3L-2 count, DISC-03's 24 of 48, DISC-04-weight's reweighting); or give manuscript lanes I and II task IDs so the check is held by ID"
+  },
+  {
+   "line": 43,
+   "claim": "Reweighting one axis changes the three shares by +z, +z, -2z.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. DISC-04-weight is ABSENT in CLAIMS.tsv, with candidate 'dial', and no Lean theorem exists on any branch. DIAL-2 measures the law and the harvest ties dial1 to B12 only as background. The analytic check sits only in manuscript lane II · M1.",
+   "proposed": "new task under Verification (M1), needs —, feeds F11: check independently, with hypotheses stated, the analytic proofs of papers I and II that have no Lean counterpart (DISC-01 outer conjugacy and inner offset, DISC-02 all-L census and the 3L-2 count, DISC-03's 24 of 48, DISC-04-weight's reweighting); or give manuscript lanes I and II task IDs so the check is held by ID"
+  },
+  {
+   "line": 56,
+   "claim": "Causal folding, symmetric occupations and pair returns let larger systems be checked against smaller exact calculations.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A6",
+    "A4",
+    "A5"
+   ],
+   "why": "The methods agree with exact calculations at small sizes and read NOT-READ at L = 12, 18 and 24, with no stake. A4, A5 and A6 ask for exactly the bounds and the certificate that would let the larger systems be checked; their rows cite the same records."
+  },
+  {
+   "line": 59,
+   "claim": "Independent transverse stiffnesses make the gauge measurement essential (the equivalence does not fix the speed).",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B7b",
+    "B10"
+   ],
+   "why": "The theorem is checked. It leans on the stiffnesses being independent in the physical theory, which is not derived, and the measurement it calls essential read NOT-READ. B7b asks for the first and B10 for the second."
+  },
+  {
+   "line": 60,
+   "claim": "Paper VI uses the same spectrum and units for the unified theory, the thermal history and the sky.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F7",
+    "D13",
+    "E7"
+   ],
+   "why": "Owed: no normalized spectrum is on record and paper VI is an outline. F7, D13 and E6 → E7 ask for the one spectrum and the one thermal history; all three are M5 tasks behind M3 and M4."
+  },
+  {
+   "line": 67,
+   "claim": "One cell a frame is the top speed of the world, the speed of light.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B15b",
+    "B14",
+    "B2"
+   ],
+   "why": "The support bound is proved; that it is light's speed, shared by light and the electron, is not, and line 67 cites it inside 'one theorem'. B15b, B14 and B2 ask for exactly what would settle it. STEELMAN.md line 67's 'proved' covers the support bound only, so a relabel of line 67 is also due."
+  },
+  {
+   "line": 69,
+   "claim": "A quarter turn of the reader writes one bit, and three turns of pi/12 on one kept reader make it whole.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. ReadWidth and ReadStack prove the theorems with pi/12 as an input of the statement. The frame's dose is assigned, not derived. The fix is the label.",
+   "proposed": "relabel STEELMAN.md line 69"
+  },
+  {
+   "line": 69,
+   "claim": "The thirds of the read are charge in thirds, and a frame run as a read and then a travel is antimatter.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B17a",
+    "A12"
+   ],
+   "why": "Stands. The theorems hold shares of a turn and an operator order. Identifying them with charge and antimatter is a reading. The physical charge operator belongs to B17a and A12, and the harvest ties held_charge1 to A12. The fix is the label.",
+   "proposed": "relabel STEELMAN.md line 69"
+  },
+  {
+   "line": 70,
+   "claim": "The beat has 36 wells: light's and 35 slower ones.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. ConeCount.count_36 sums a hand-entered table by decide. The nodes are solved in conformance/unify/lorentz3c_runs/geometry/NODES.md, and NODES-READ-1 is harvested (conformance.omega.nodes_read1.s0 and later) with no holon.use tie. GANTT.md names the 36 nodes in no row.",
+   "proposed": "relabel STEELMAN.md line 70"
+  },
+  {
+   "line": 71,
+   "claim": "An interacting particle on the beat slows by 0.0205139 per unit of coupling, alike on the three directions to seven figures.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F1"
+   ],
+   "why": "Overturned. F1 asks for PRICE-FORM-2's decision. That stake (conformance/unify/PRICE_FORM2_STAKE.md, frozen 2026-12-07) is itself a staked ladder that takes every point-rule setting to its limit except R_IN. It reads the price per axis: route R per-axis rows in the stake, and on origin/unify/price-form2-run the per-axis PVs agree to about eight figures (DIR10_18: -6.1356620785, -6.1356618344, -6.1356619714). So the staked read of the coefficient and its axis equality is F1's. It is not decided yet, so needs_work stays. LORENTZ3C's regulator ladder, which CAMPAIGNS.md still lists as owed, is a further check that could be tied to F1, not a missing read.",
+   "proposed": "tie LORENTZ3C_STAKE.md's owed regulator ladder to F1 as a cross-check; no new task"
+  },
+  {
+   "line": 71,
+   "claim": "The price's closed form is (16 ln 3 - 3)/(72 pi^2) = 0.0205144, decided at 1e-6 by PRICE-FORM-2.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F1"
+   ],
+   "why": "Owed, and F1 asks for exactly it. Line 71's 'is decided' reads as done: PRICE-FORM-1 read NOT-PINNED, PRICE-FORM-2's grid stopped at 75 records, and CAMPAIGNS.md says deciding takes a new staked design, which F1's one-line row does not say."
+  },
+  {
+   "line": 72,
+   "claim": "At a frame's third of the bit the walk takes the third pattern that moves with the read, on one frame with a fresh reader each frame and on three stacked frames with one kept reader, turned once a frame and at every hop.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4a",
+    "C19"
+   ],
+   "why": "Three reads at L = 16: NU-DOSE-1 under its eighth amendment, KEPT-READ-1 with its forecast not met and a gate amended after the read, HOP-READ-1 met under a frozen stake. B4a asks for the member read again on each carrier under rules sealed first, and C19 for the rows on the beat."
+  },
+  {
+   "line": 73,
+   "claim": "The rest is counted from the same cell: 8 pi as the share of one act, the horizon, dark energy as a count of frames, the first frame.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10b"
+   ],
+   "why": "Link 7 follows from the hypothesis Ruled, seven principles ruled by the research lead, and line 73 gives it as a link of one theorem. F10b asks for exactly this: the ruled rows counted apart, each with its test. A first audit on docs/f10-audit already counts ten such rows."
+  },
+  {
+   "line": 75,
+   "claim": "The read's reader is forced: one reader kept across the beat and turned at every hop.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B2",
+    "B4a"
+   ],
+   "why": "A derivation with no stake and no read, banked as forced by a ruling until a read proves otherwise. B2 holds that read and B4a tests the carrier as a hypothesis."
+  },
+  {
+   "line": 75,
+   "claim": "Light's price and the electron's can be one only if every massless thing moves at light's speed; with the read inside the frame light is the only massless thing, and with one read a frame seven other corners stay massless at a third of light's speed and light's price runs from the electron's.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4a",
+    "B2"
+   ],
+   "why": "KeptLeak.lean checks the algebra; the zero set on the every-hop reader is an unstaked host scan on 48^3 at three strengths and the running is a one-loop derivation in a note. B4a asks for 'light is its only massless thing' on every carrier and B2 for the read."
+  },
+  {
+   "line": 75,
+   "claim": "On the kept, every-hop reader the walk takes the third pattern that moves with the read by 1.12e-3 a beat.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B4a"
+   ],
+   "why": "Stands. HOP_READ1_STAKE.md and HOP_READ1_RESULTS.md are on main, and conformance.unify.hop_read1.s1 and s2 are harvested with no holon.use tie. B4a's row asks for the neutrino member on the every-hop reader but does not name HOP-READ-1. The regime (L = 16, placement F, pi/60 a hop, 171 beats) is missing from the steelman.",
+   "proposed": "tie conformance.unify.hop_read1.s1 (HOP-READ-1) to B4a"
+  },
+  {
+   "line": 77,
+   "claim": "The interior screen lifted the (pi, pi, pi) near-gap 141 times, from 3.60e-5 to 5.08e-3, with zero extra zeros on 48^3.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B4a"
+   ],
+   "why": "Stands. ASTRA_SCREEN1_RESULTS_2026-12-15.md calls itself a 'Banked screening check (not a staked kernel read; no score row moves)', and its next step asks for a staked kernel read on PAIR_A and PAIR_B against STEP. It is not harvested (0 records), and no GANTT row holds it.",
+   "proposed": "tie ASTRA_SCREEN1_RESULTS_2026-12-15.md to B4a: add the interior placements PAIR_A and PAIR_B to B4a's carriers, the zero-set scan staked as a kernel read before any price"
+  },
+  {
+   "line": 83,
+   "claim": "The effective-cone reads: PAIR_B at L = 6 has diagonal deviation 0.107% neutral and 0.059% charged with c_eff 0.7545 against 0.7605, and the even-volume neutral cone rounds to 0.056% at L = 12 under FINITE-VOLUME-DRIFT.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A13a",
+    "B12b",
+    "B5"
+   ],
+   "why": "Read under Amendment 2 after two looks, on a dilute two-body singlet, with c_eff drifting from 0.7546 to 0.8285 and the charged reads NOT-READ at L = 9 and 12. The steelman names the amendment and the drift. A13a and B12b ask for the reads on A11's state that would settle it; B5's unidentified charged pole bounds it."
+  },
+  {
+   "line": 83,
+   "claim": "The two-walker return-algebra gate reads PASS-MIX-NO-CP at L = 6.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "A14",
+    "C12"
+   ],
+   "why": "Stands. The RRA-1 record is on main and narrower than the line: PAIR_A fired PASS-MIX-NO-CP and PAIR_B read FAIL-SUPERSELECTION. A14's row replays the RRA1 operator, and the CP it did not find is owed by C11 → C12.",
+   "proposed": "relabel STEELMAN.md line 83"
+  },
+  {
+   "line": 83,
+   "claim": "The minimal three-channel baryogenesis gate gives Delta Q = +0.4654 out of equilibrium against 1.39e-17 at equilibrium.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "D3",
+    "D5"
+   ],
+   "why": "Stands. ITEM3_BARYO_GATE_RESULTS.md gives Delta Q(N) = +0.23270084. The figure +0.46540168 is the CP contrast, twice that, on the hand-built FinalThree.Hu_witness with no stake file. The walk's own source belongs to D3 and D5.",
+   "proposed": "relabel STEELMAN.md line 83"
+  },
+  {
+   "line": 83,
+   "claim": "Owed: the finite-density read on kernel_relational_simd.wasm (44), the finite-density CP read (131, 135), the finite-density baryon ensemble, and the neutrino rule's rows on the beat (118).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A11",
+    "A9b",
+    "C12",
+    "D5",
+    "C19"
+   ],
+   "why": "Owed and labelled owed. Each of the four has a task that asks for it: A9b and A11 the finite-density state and read, C11 → C12 the CP read, D5 → D6 the baryon source, C19 the beat rows."
+  },
+  {
+   "line": 85,
+   "claim": "The chain is one theorem, EndToEndShort.short_chain, with its relational assembly RelationalEndToEnd.rca_end_to_end.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10a",
+    "F10b",
+    "F10c"
+   ],
+   "why": "Both theorems are checked, and they take Rows (measured), Ruled (seven rulings), the return-algebra data and EffectiveCone (owed) as hypotheses, so 'one theorem' is one implication. F10a, F10b and F10c ask for exactly the count and the verdict on each hypothesis."
+  },
+  {
+   "line": 85,
+   "claim": "Every hypothesis of the chain is counted in conformance/unify/END_TO_END.md.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10a"
+   ],
+   "why": "Stated as done; the hand audit on docs/f10-audit finds END_TO_END.md holds 31 of 55 distinct binders and leaves out 24, the three newer entry points among them. F10a asks for exactly the generated ledger and its diff, and its row already holds the audit."
+  },
+  {
+   "line": 95,
+   "claim": "Six papers (I to VI) supply the listed principal results: offsets and period census, the fifteen-hop beat, predictive closure and the reversible hull, the return algebra and 24-port reduction, physical poles/flavour/gauge response/effective cone, unified coupling and the observable universe.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. Rows V and VI list results that lines 108 to 113 call owed. The manuscript lanes sit outside the task IDs.",
+   "proposed": "relabel STEELMAN.md line 95: rows V and VI supply a programme and conditional statements, with M3 to M5 owing the results"
+  },
+  {
+   "line": 105,
+   "claim": "EndToEndShort.short_chain proves the chain in seven links.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10a",
+    "F10b"
+   ],
+   "why": "The theorem is checked given NuThirdRead.Rows and the seven fields of Ruled. F10a's row asks for the ledger of every binder of short_chain and F10b's for one verdict on each, with a ruled row counted apart and given its test."
+  },
+  {
+   "line": 105,
+   "claim": "RelationalEndToEnd.rca_end_to_end proves A1 (closure obstruction), A2 (minimal reversible cyclic hull), A3 (covariant polar links) and A4 (one-body no-gos).",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10b",
+    "F10c",
+    "B16",
+    "C12",
+    "A14"
+   ],
+   "why": "A1, A2 and A4 are checked for arbitrary linear maps, and the CP and cone conjuncts are hypotheses stated again. F10b gives each binder a verdict, F10c audits EffectiveCone against B14 and B16, B16 discharges the cone from the walk, C11 to C12 the CP magnitude, and A14 shows the walk's operators are the ones the theorem speaks of."
+  },
+  {
+   "line": 106,
+   "claim": "Every Layer B number was staked before an unseen run.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. On main, the ASTRA screen calls itself an unstaked screening check, the ITEM3 gate has no stake file, and EFFECTIVE-CONE-1 was amended. Only RRA-1 and EFFECTIVE-CONE-2 were staked first.",
+   "proposed": "relabel STEELMAN.md line 106: 'staked before unseen runs' holds for RELATIONAL-RETURN-ALGEBRA-1 and EFFECTIVE-CONE-2 only; name the screen, the amended read and the unstaked gate as such"
+  },
+  {
+   "line": 107,
+   "claim": "On PAIR_A and PAIR_B the (pi,pi,pi) corner gap is lifted 141 times over the STEP schedule.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. The record's own status line reads 'Banked screening check (not a staked kernel read)'. The number is quoted without its regime.",
+   "proposed": "relabel STEELMAN.md line 107: list the 141 times lift as an unstaked screen, with its regime"
+  },
+  {
+   "line": 107,
+   "claim": "RELATIONAL-RETURN-ALGEBRA-1 reads PASS-MIX-NO-CP on PAIR_A.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "A14",
+    "C12"
+   ],
+   "why": "Stands. The read was sealed before the run and met (CAMPAIGNS.md 131: all 4 gates green, Im det 6.59e-15). The wording leaves out PAIR_B's branch and that the result means mixing without CP.",
+   "proposed": "relabel STEELMAN.md line 107: give both pairs' branches (PAIR_A PASS-MIX-NO-CP, PAIR_B FAIL-SUPERSELECTION) and the regime L = 6, K = 0"
+  },
+  {
+   "line": 107,
+   "claim": "EFFECTIVE-CONE-1 under Amendment 2 reads PAIR-B-ROUNDER: the cone is 0.059% from spherical and two poles' speeds agree to 0.79% across a 33% mass jump.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B12b",
+    "B13"
+   ],
+   "why": "The read is NOT-READ as frozen and a hit only under two amendments made after looks, at L = 6. B12b's row reads each pole's D_s on axes, diagonals and reflected momenta on even L, and B13's the residual between species, each under a stake sealed first."
+  },
+  {
+   "line": 107,
+   "claim": "EFFECTIVE-CONE-2 reads the neutral pole 0.056% from spherical at L = 12, with the branch FINITE-VOLUME-DRIFT.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A13a",
+    "B5",
+    "B12b"
+   ],
+   "why": "The instrument differs from the staked one, the charged pole is NOT-READ at L = 9 and 12 and c_eff drifts. A13a's row tracks both branches on even L with volume errors bounded apart, B5's finds the charged pole by a full-zone search and names this NOT-READ, and B12b's reads the cone's residuals as functions of L."
+  },
+  {
+   "line": 107,
+   "claim": "The baryogenesis gate gives Delta Q(N) = +0.2327 out of equilibrium and 1.39e-17 at equilibrium.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "D3",
+    "D5"
+   ],
+   "why": "Stands. The gate is unstaked and runs on the hand-written witness FinalThree.Hu_witness, not on the walk. ITEM3 is harvested (3 records) with no task tie.",
+   "proposed": "relabel STEELMAN.md line 107: the baryogenesis gate is an unstaked check on a hand-built witness, not a staked read of the walk"
+  },
+  {
+   "line": 107,
+   "claim": "All banked floor and cosmology runs are numerically gated and staked before their runs.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. FIRST-HEAT-1 (first_heat1_amend1 records), NU-PASS-2 and KEYSTONE-1 (KEYSTONE1_RULING_2026-12-07.md: 'as frozen... NOT READ') were each read under an amendment written after a look.",
+   "proposed": "relabel STEELMAN.md line 107: drop 'all'; say which runs had the plan first and which were read under an amendment"
+  },
+  {
+   "line": 108,
+   "claim": "The exact remainder from 15 of 18 to 18 of 18 is C1 to C12: the unified operator, the gauge Hessian with c_gamma = c_e and alpha_R, the flavour Schur complements, the baryon commutator and eta_B ≃ 6.1e-10, and emergent gravity and cosmology.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A14",
+    "B7b",
+    "B13",
+    "B14",
+    "B16",
+    "B19",
+    "C8",
+    "C12",
+    "C18",
+    "C28",
+    "D3",
+    "D12",
+    "E5",
+    "E17",
+    "F12"
+   ],
+   "why": "Each bridge has a row: the one operator is A14's, the gauge Hessian B7b's with the common cone B13 to B16, the coupling B19's, the Schur complements C5 to C8 with C12, C18 and C28, the baryon commutator D3's and eta_B D12's, gravity and the sky E2 to E17. That the twelve are the whole remainder is F12's reconciliation; the audit finds owed rows the list does not name one for one."
+  },
+  {
+   "line": 119,
+   "claim": "The keystone is read (campaign 129): three identical copies read at (Gamma, 0, 0), a Dirac mass of rank one.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "A10",
+    "C2"
+   ],
+   "why": "Overturned as missing. A sealed re-read exists. BREAK_RANK_ONE1_STAKE.md (frozen at 13ffec5b, after KEYSTONE-1) predicted that at N = 512 every mode reads AS1's 1.194707e-1 as (1, 0, 0), and that a second read gives a_0 = a_1 = 1.194707e-1 with class 2 at rounding. Both were met on all 1,296 modes: conformance.unify.break_rank_one1_d7.s4.vs.d7_prediction_at_n_512 and break_rank_one1_d8.s0_3.vs.d8_expected_branch, both sealed 'before'. The harvest ties d8.s4 to A10 as a limit. Two gaps remain. The stake gives no chance for any outcome, and the harvest notes that the N = 512 row checks a seen run, not a fresh prediction. KEYSTONE-1's own record (KEYSTONE1_RULING_2026-12-07.md) is not harvested under that name; its parts are in the moving_read1 records. Line 119 also lacks 'under amendment 1'.",
+   "proposed": "tie conformance.unify.break_rank_one1_d7 (N = 512 row) and break_rank_one1_d8 to C2 as the sealed re-read of the rank-one rates; relabel STEELMAN.md line 119: 'read under amendment 1 (ruled a hit 2026-12-07), reproduced under BREAK-RANK-ONE-1's sealed rule with no chance staked'"
+  },
+  {
+   "line": 120,
+   "claim": "The light levels are derived in closed form with one light scale (campaign 131, LightFamilies.lean).",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C3"
+   ],
+   "why": "Stands. SixSpin.lean is in the tree, but neither lean/CIRISHolon.lean nor any other file imports it, while LightFamilies.lean is imported at line 106. The second-order elimination appears only in LightFamilies' header ('Eliminating the heavy vector at second order gives...'); the file proves the algebra after that step.",
+   "proposed": "tie lean/CIRISHolon/SixSpin.lean to C3: import it at the root and prove the second-order elimination that LightFamilies.lean's header states"
+  },
+  {
+   "line": 122,
+   "claim": "The first frame's fill is derived and run (campaign 117).",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10b",
+    "D7",
+    "D8"
+   ],
+   "why": "The derivation rests on Ruled.fill_is_record and the run checks the arithmetic, not the premise. F10b's row counts a ruled row apart and gives it its test; the audit names that test as the heaviest state's occupation from the walk's own departure from equilibrium (D7) and the three-flavour densities with the heavy washout (D8 to D9)."
+  },
+  {
+   "line": 124,
+   "claim": "The measured matter excess is a measurement of the frame: its size is set by the frame duration and it vanishes if time is smooth.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "D3",
+    "D6",
+    "D12",
+    "D14"
+   ],
+   "why": "The theorems say a defined delay is zero on a steady schedule; that the universe's excess is that quantity is an identification stated as a result. D3's row exhibits the physical charge-changing transition, D5 to D6 the charge-weighted source, D12 eta_B and D14 the proof of production and survival."
+  },
+  {
+   "line": 128,
+   "claim": "If the three heavy states share one Dirac mass the textbook CP phase is exactly zero, and at rank one it has nothing to interfere with, so the step order is the frame's only source of matter.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C2",
+    "D5",
+    "D6"
+   ],
+   "why": "The conditional is textbook leptogenesis; 'the step order is the only source' is a claim about the world that rests on the tentative keystone read and on rank one holding beyond leading order. C2's row derives the rank-breaking contact and D5 to D6 calculate the CP-paired amplitudes and the source, which is where another source would show."
+  },
+  {
+   "line": 132,
+   "claim": "Rank one leaves two heavy copies uncoupled; what became of them (campaign 131), whether the first frame filled them (117), and the weaker washout K = 0.745 against the record's 2.864 are each a campaign's run still to make.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C2",
+    "D9"
+   ],
+   "why": "Stands. 0.745 appears in neither GANTT.md nor CAMPAIGNS.md; it appears only in STEELMAN.md, at lines 135 and 781. CAMPAIGNS.md 131 lists 'the fate of the two uncoupled heavy copies' as later work, under no GANTT row.",
+   "proposed": "tie the washout at rank one's K = 0.745 to D9 and the fate and fill of the two uncoupled copies to C2: add both to the rows' deliverables"
+  },
+  {
+   "line": 138,
+   "claim": "FIRST-HEAT-1: from an empty bath at the reheating ceiling a bath alone does not make the excess (all eight rows), an empty start gives the wrong sign (FH2), and at a 3.53 Planck-length cell filling the heavy states with one to two times equilibrium for under 1.5% of the radiation's energy makes it (FH4).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "D7",
+    "D11"
+   ],
+   "why": "Stands with one correction. The records are harvested as conformance.omega.first_heat1_amend1. Harvest ties first_heat1.s2 to A8, but only as a limit on plant convictions, not on this result. No row of D7 or D11 holds the result.",
+   "proposed": "relabel STEELMAN.md line 138: 'read under amendment 1, at the 3.53 cell since replaced'; tie conformance.omega.first_heat1_amend1 to D7 and D11"
+  },
+  {
+   "line": 145,
+   "claim": "At the cell's own length, 4 sqrt(ln 2)/3 = 1.110 Planck lengths, the bath fits inside the first frame's capacity (0.8794), its gravitational waves leave r = 4.8e-73, and the walk started there gives the record's excess to 7.0e-6 (FIRST-HEAT-3).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "E7",
+    "E10",
+    "D11"
+   ],
+   "why": "Stands. The record is harvested as conformance.omega.first_heat3_cell, a2 and b3 (63 records) with no holon.use tie. FIRST_HEAT3_STAKE.md derives r = 4.78e-73 under S-TH. The width came in by amendment 5.",
+   "proposed": "tie conformance.omega.first_heat3_cell to E7 (the thermal history it assumes), E10 (its r = 4.8e-73) and D11; relabel STEELMAN.md line 145: the width came by amendment after a look"
+  },
+  {
+   "line": 148,
+   "claim": "The heaviest state started empty at the first frame needs a filling rate equal to the expansion there, 428 times the published leading-order rate (FIRST-FILL-1).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "D7"
+   ],
+   "why": "Stands. conformance.omega.first_fill1 is harvested (20 records) with no holon.use tie, and D7's row does not name the filling rate.",
+   "proposed": "tie conformance.omega.first_fill1 to D7: add to its row the filling rate at the first frame against the expansion, with the gauge-class rates that have to supply 428 times the published rate"
+  },
+  {
+   "line": 150,
+   "claim": "The walk states its own initial condition: the first frame writes the heaviest state a third at each of tier one's frames and whole at frame 9, equal in the bar's measure to the asked rate (G = 1.012 against G* = 1), keeping the filled start's sign and 0.99838 of its size.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10b",
+    "D7",
+    "D8"
+   ],
+   "why": "Stands. The line cites FirstFillRate.lean together with the note, but 0.99838 and G = 1.012 are the note's arithmetic. FILL-WRITE-1 is harvested (13 records) with no tie.",
+   "proposed": "relabel STEELMAN.md line 150: cite FIRST_FILL_RATE_NOTE.md for G = 1.012 and 0.99838, FirstFillRate.lean for the deficit integral, and the premise as ruled"
+  },
+  {
+   "line": 155,
+   "claim": "A standard inflationary history cannot reach this start: it would make the CMB's gravitational waves about a billion times too large.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "E10",
+    "E11"
+   ],
+   "why": "Overturned as missing: the arithmetic exists. conformance/omega/FIRST_HEAT2_STAKE.md, lines 26 to 52 and arm B (lines 375 to 399), computes it with sources: T_max = 4.78e15 GeV from r < 0.036 (BICEP/Keck 2110.00483) and Planck 2018 A_s, then r_equiv = (T/T_max)^4 x 0.036. That gives r_equiv = 8.5e8 at the record's start (100 T*, a = 1), and S_req = 4.2e-11, a factor 2.4e10 over the bound. The 'about a billion' is that r_equiv. The sentence entered the steelman in a172ef7a (2026-12-06) along with that stake's work. Three things are wrong. The steelman cites no file. The figure is for the record's 100 T* start at a = 1, not the 1.110 cell the line calls 'this start'. And no GANTT row holds the comparison: campaigns 55 arm b and 122 have it, and E10 and E11 ask only for the walk's own tensor content.",
+   "proposed": "tie conformance/omega/FIRST_HEAT2_STAKE.md (lines 26-52, arm B) to E11; relabel STEELMAN.md line 155: cite it, give the start it is computed at (r_equiv 8.5e8 at 100 T*, a = 1), and mark it prior-art arithmetic, not a run"
+  },
+  {
+   "line": 156,
+   "claim": "The ripples the sky keeps are the last move's write of the read's place, and the measured size puts that move at frame 2.140e4, 1.118e16 GeV, after the unified group breaks (RipplesEpoch.lean, EndToEnd.order_of_events).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "E7",
+    "E9",
+    "E11"
+   ],
+   "why": "Lean checks the window for t given hA, the identification of the walk's size law with the sky's amplitude, and inputs the audit classes owed (ln K1). E6 to E7's row gives the walk's a(t), H(t) and T(t) that ln K1 owes, and E9 with E11 derive the primordial amplitude, which is hA."
+  },
+  {
+   "line": 158,
+   "claim": "Owed: what holds the read's strength at the one-price strength from the last move on, where the ripples ask a hand under 1.21e-5 (campaigns 117, 44).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4",
+    "E1",
+    "F3"
+   ],
+   "why": "Owed and labelled owed. B4's row asks for the strength and the mechanism that holds the read there from the last move on, F3's for the contact, and E1's for the strength bound after the last move."
+  },
+  {
+   "line": 159,
+   "claim": "NU-GAPS-1, frozen before the deciding measurement, predicts the ratio of the two neutrino mass gaps as 33.3610 with no input; today's value is 33.32 ± 0.90; the rule was found after the data and its fits count as zero.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C25",
+    "C19",
+    "C20"
+   ],
+   "why": "A prediction on the record, candidly labelled. The ratio is checked given the rule, and it has no input only once the rule and the choice of three of four rows are granted; that choice is owed. C25's row tests the gap ratio and C19 with C20 establish the rows."
+  },
+  {
+   "line": 162,
+   "claim": "The rule's form follows from the keystone's moving read and the seesaw: the mass a pattern takes in one pass is the square of its time in the plane (NuPass.lean), and the read runs across the middle axis (NuMember.lean).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C19",
+    "C24"
+   ],
+   "why": "The theorems restate the rule's definition and prove a symmetry fact; the physical step, mass as the square of the time under the read, is a written argument in a note. C19's row establishes the beat rows independently and C22 to C24 extract the neutral poles' masses from the walk."
+  },
+  {
+   "line": 163,
+   "claim": "NU-PASS-2 on the open line reads the third orbit's doses 2.3318 and 0.6532 against their dwells, within 0.74%.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C19"
+   ],
+   "why": "Stands. conformance.unify.nu_pass2 is harvested (34 records) with no holon.use tie. Amendment 2 came after the read.",
+   "proposed": "relabel STEELMAN.md line 163: 'run; its reading set by amendment 2 after the read'; tie conformance.unify.nu_pass2 to C19"
+  },
+  {
+   "line": 164,
+   "claim": "The rule's rows hold four finite masses (NuCount.lean); which three the weak force reads is owed, with the row at 12 - 6 sqrt 3 not a light weak-read state (campaign 118).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C19",
+    "C20",
+    "C23"
+   ],
+   "why": "The count is proved and the selection is owed and labelled so. The audit puts Owed.weakRead at C19 and C20, the beat rows and the rest edge, and C23's row identifies three distinct neutral poles."
+  },
+  {
+   "line": 171,
+   "claim": "Closure as the definition of a thing is proved.",
+   "class": "definition",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. A definition is chosen, not proved, and STANCE.md calls closure a working test.",
+   "proposed": "relabel STEELMAN.md line 171: 'A thing is defined as what closes; the theorems about closure are proved'"
+  },
+  {
+   "line": 173,
+   "claim": "The price of closure above the bottom is derived: W(b) = 1 - max(0, b-2)^2/b^2 across 4,608 laws, and a far-field defect of -C/R^9.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. No Lean file under lean/CIRISHolon mentions 4,608 or R^9, and neither GANTT.md nor CAMPAIGNS.md names W(b).",
+   "proposed": "relabel STEELMAN.md line 173: 'measured' for W(b) on the FHP family and 'a known law with a fitted constant' for -C/R^9"
+  },
+  {
+   "line": 174,
+   "claim": "Persistence is rent: 0.435 of design transport is held out to R = 4001.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "G4"
+   ],
+   "why": "Stands. HOLONOMY_RENT_PREREG.md, HOLONOMY_RENT_RESULTS.md, holonomy_rent_results.json and its scripts are in /Users/macmini/CIRISOntology/scratchpad. None is under conformance, and none is harvested.",
+   "proposed": "tie CIRISOntology scratchpad/HOLONOMY_RENT_PREREG.md and HOLONOMY_RENT_RESULTS.md to G4: bring them into conformance with the freeze order shown, then harvest"
+  },
+  {
+   "line": 175,
+   "claim": "The kernel, tiers S0 to S4, is a hand-written WebAssembly module refereed bit for bit.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F9",
+    "B1"
+   ],
+   "why": "The bit-for-bit record is against pins files that predate main's kernel.wasm, and pin1r and pin3p fail on this machine at main. F9's row asks for the pins refreshed and a digest-pinned replay, and B1's for the repository gate run once on Linux."
+  },
+  {
+   "line": 176,
+   "claim": "The L2 band-price tier runs on the GPU in a native layout returning the WebAssembly kernel's bits on 13,835 of 13,835 pinned calls, every plant caught, at three times the first port's pace (engine/kernel/L2GPU_NATIVE_RESULTS.md).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F1",
+    "F2"
+   ],
+   "why": "Stands, with a correction. engine/kernel/L2GPU_NATIVE_RESULTS.md is not on main. Commits 26fa88a5 and 67f277a6 are on pushed branches as well as the local landing: origin/kernel/l2-build, origin/hand1/kernel-lane, origin/land/tiers-b6 and origin/unify/price-form2-run, which is F1's own run branch, besides land/all-2026-12-18 and kernel/wgsl-port. The plan has no edge for it.",
+   "proposed": "tie engine/kernel/L2GPU_NATIVE_RESULTS.md (26fa88a5, 67f277a6, on origin/kernel/l2-build) to F1 and F2: land it on main before either read, or relabel STEELMAN.md line 176 with the branch that holds it"
+  },
+  {
+   "line": 197,
+   "claim": "That adjoint order, (R T)' = T' R, is the step order of antimatter.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10a",
+    "F10b"
+   ],
+   "why": "Stands. The antimatter order is carried by WalkCPT.antiparticle_frame_walk and Locks.antiparticle_frame, not by read_order_adj. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 197: cite WalkCPT.antiparticle_frame_walk and Locks.antiparticle_frame (DISC-08) for the antimatter order, and leave read_order_adj as the adjoint identity it proves"
+  },
+  {
+   "line": 198,
+   "claim": "A read keeps the count.",
+   "class": "definition",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. count_kept holds by rfl, a definitional unfolding listed among the checked theorems. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 198: say the count is kept by the definition of a state (count_kept, by rfl), not as a theorem about reads"
+  },
+  {
+   "line": 199,
+   "claim": "A read carried through a turn is the read about the turned axis, so on a walk whose turns do not commute a read's place and its axis are one coordinate.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. read_moved covers the first clause only; the 'one coordinate' clause is a reading.",
+   "proposed": "relabel STEELMAN.md line 199: keep read_moved for the first clause and mark the 'one coordinate' clause as a reading, naming KERNEL-READ-1 B3 as its run"
+  },
+  {
+   "line": 202,
+   "claim": "Every floor's read is a member of the class: the flavour carrier's read_matrix (axis at 60 degrees, keep exp(-h), once a beat), the two-sector readop (equal to the shared function to 3.3e-16 on the referee, on the real states the travel reaches) and the keystone's plane read (R_n(2 exp(-h) - 1), to 8.3e-17).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F9"
+   ],
+   "why": "Stands. conformance/omega/one_read1/REFEREE_GATES.md is not on main. It is on origin/omega/one-read1-run and the local land/all-2026-12-18 and land/all-b, under no task.",
+   "proposed": "tie origin/omega/one-read1-run (conformance/omega/one_read1/REFEREE_GATES.md) to F9: its row to name the M1 replays and the landing of the referee gate record on main"
+  },
+  {
+   "line": 210,
+   "claim": "ONE-READ-1 on the referee: every floor's inline copy equals the shared function within 4.4e-16, each banked number reproduces inside its bar (4.7e-7, 0.020 %, 1.6e-9, 1.2e-8 with 1,296 of 1,296 modes, 9.6e-6), and every referee gate is green with its plant convicted.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F9"
+   ],
+   "why": "Stands. G9 N4 passes only under a bar set after the look. The gate record is still on the unmerged branch.",
+   "proposed": "relabel STEELMAN.md line 210: 'every referee gate green, G9 under amendment 1's bar' (a hit under the amendment), with the record's branch named as now"
+  },
+  {
+   "line": 214,
+   "claim": "ONE-READ-1 on the certified kernel tiers, 2026-12-09: branch ONE fires; 4,307 sessions and 353,508,704 calls on five kernels, none differing from its referee in any bit, and read again in order byte for byte.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F8",
+    "F9"
+   ],
+   "why": "Stands. conformance.omega.one_read1.s1_2 and the other one_read1 records (30) are harvested with no holon.use tie, and the rows of F8 and F9 do not name ONE-READ-1.",
+   "proposed": "tie conformance.omega.one_read1.s1_2 to F8 and F9: F8's row to count ONE-READ-1's five kernels against the Rust referee among the checks on record, and the harvest to settle 'sealed' from the stake's freeze commit and amendments 5, 7 and 8"
+  },
+  {
+   "line": 235,
+   "claim": "That top speed, one cell per frame, is the speed of light.",
+   "class": "theory",
+   "needs_work": false,
+   "verdict": "covered",
+   "tasks": [
+    "B15b"
+   ],
+   "why": "Stated as the floor's identification, not as derived. B15b's row asks for exactly its test: sqrt(Z_B/Z_E) <= v_max in common units, naming the speed and whether saturation is claimed, which is M4's 'relate the common speed to the causal bound'."
+  },
+  {
+   "line": 237,
+   "claim": "Only at d = 0 is the top speed the same in every direction: every nonzero inner offset loses the unit bound (the palindrome is the one round, even-handed walk).",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. DISC-01 is ABSENT with candidate inner_offset_rigidity, and no branch holds it. Only manuscript lane I · M1, which has no ID, holds the check. OFFSET1_RESULTS.md is unstaked and covers three offsets.",
+   "proposed": "new task under Verification (M1), needs —, feeds manuscript lane I: check DISC-01's all-d proof independently or in Lean (CLAIMS.tsv's candidate inner_offset_rigidity); and relabel STEELMAN.md line 241 to cite papers/I.md's proof for the all-d statement"
+  },
+  {
+   "line": 240,
+   "claim": "The beat keeps the hand: 0.994 of full size at d = 1/2.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. OFFSET1_RESULTS.md marks it 'reported, not staked'. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 240: mark 0.994 as reported, not staked (OFFSET1_RESULTS.md line 37)"
+  },
+  {
+   "line": 241,
+   "claim": "Along each single direction nothing passes one cell per frame at any d.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. The hand proposition holds for |d| <= 1/2, not for any d. Its check belongs with DISC-01's.",
+   "proposed": "relabel STEELMAN.md line 241: 'at any d' to 'for every |d| <= 1/2' (Prop p:comp)"
+  },
+  {
+   "line": 243,
+   "claim": "An offset walk moves faster along a diagonal: 1.204 at d = 0.05.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. 1.204 is a maximum over the 32-grid's modes, reported and not staked.",
+   "proposed": "relabel STEELMAN.md line 243: '1.204 at d = 0.05' to 'at least 1.204 on the 32-grid's modes at d = 0.05, reported, not staked'"
+  },
+  {
+   "line": 243,
+   "claim": "At d = 1/2 the top speed is sqrt(3/2) = 1.2247, and that walk is the one-pass walk of the literature.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. OffsetWalk.three_cylinders and three_cylinders_sharp exist on main and the steelman does not cite them. PRIOR_ART.md's C1 and C3 credit the one-pass walk and its sqrt(3/2) to Cedzich, Joye, Werner and Werner, eqs 5.12 to 5.14.",
+   "proposed": "relabel STEELMAN.md line 243: cite OffsetWalk.three_cylinders and three_cylinders_sharp for sqrt(3/2), given the clock of OFFSET-1's P1, and P3 for the one-pass walk; add both theorems to the 'Checked in Lean' line"
+  },
+  {
+   "line": 246,
+   "claim": "The offset family, its clock and the loss of the bound at every other d are this record's own.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. PRIOR_ART.md line 35 marks Cedzich et al. as 'part read' (Sec 5.4), and its C1 row claims the family as ours. Only the unnumbered manuscript bullet holds the attribution check.",
+   "proposed": "new task under Verification (M1), needs —, feeds manuscript lane I: read Cedzich, Joye, Werner and Werner in full and record the search for the offset family; until then relabel STEELMAN.md line 246 with the read's status"
+  },
+  {
+   "line": 249,
+   "claim": "Nothing on the walk is ever more than one cell per frame from where it started, along any direction, the limit is reached, and this is model-checked as a state machine with its planted break caught.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. The checks are per axis, TLC checks six frames, and the planted break is in the beat's balance. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 249: 'along any direction' to 'along every axis', and say TLC checks six frames with the beat's balance as its planted break"
+  },
+  {
+   "line": 265,
+   "claim": "On any periodic cube the allowed return periods are the divisors of the side, plus 3 and 6 when eight divides the side (at side 15: 1, 3, 5, 15).",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. DISC-02 is ABSENT, and Periods.lean proves L = 32 only. The check sits only in manuscript lane I · M1.",
+   "proposed": "new task under Verification (M1), needs —, feeds manuscript lane I: check DISC-02's all-L period theorem and its multiplicities independently or in Lean, with the side-15 case as its small example"
+  },
+  {
+   "line": 267,
+   "claim": "On the 32-grid, 6,208 of 32,768 modes return, and only after 1, 2, 3, 4, 6, 8, 16 or 32 frames.",
+   "class": "derived, checked",
+   "needs_work": false,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. CLAIMS.tsv lists DISC-02-grid as Periods.periods_32, PROVED, but line 276's 'Checked in Lean' names only StraightLine steps 7 and 8. The fix is the citation.",
+   "proposed": "relabel STEELMAN.md line 276: add Periods.lean (periods_32) to the 'Checked in Lean' line as the theorem that excludes every other period"
+  },
+  {
+   "line": 303,
+   "claim": "Only a set with one of each colour has a charge that no uneven influence can move, and those are the sets that are seen.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "missing",
+   "tasks": [],
+   "why": "Stands. CAMPAIGNS.md 100 lists 'what in the walk makes one-of-each the only sets seen' as a deliverable, and COLOUR1_RESULTS.md has the single read (K3, 0.00003 against 0.011). The COLOUR1 records are harvested (9) with no holon.use tie. No Lean theorem covers it: the singlet theorems in BareCharge and Vacuum are about Gauss averages of D4 pairs, not colour. No branch matches colour. No GANTT row of A to G asks for it.",
+   "proposed": "new task under G (campaign 100), needs —, feeds A10: stake and read the one-of-each set against uneven drives over a grid of axes, shapes and strengths, and derive what in the walk makes one-of-each the only sets seen, or prove none does at a stated reach. Until then relabel STEELMAN.md line 303: 'moved 0.00003 against 0.011 under one drive at one strength; why only such sets are seen is owed (campaign 100)'."
+  },
+  {
+   "line": 306,
+   "claim": "A read after one or two of the beat's three frames leaves 0.333334 and 0.666666 of a whole-beat read.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. The quoted numbers are extrapolated values at Phi = 2. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 306: give the regime (Phi = 2, extrapolated in T; the run's own read 0.333129, 0.666519; 0.93 % off at Phi = 6)"
+  },
+  {
+   "line": 309,
+   "claim": "An influence alike on the three directions leaves the shares in place (0.000009); a one-direction influence moves the double-step frame's share by -2z and the other two by +z, the same z to 0.4 %, in proportion to its strength (ratio 2.0000).",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "manuscript lane II · M1 (DISC-04-weight)"
+   ],
+   "why": "Stands. DIAL2_RESULTS.md is on main, and the dial records (66) are tied by the harvest only to B12, as background. DISC-04-weight is ABSENT in Lean.",
+   "proposed": "relabel STEELMAN.md line 309: name the swinging drive and its strength range, and that DIAL-2 came out B2 with E1 missed at 0.06"
+  },
+  {
+   "line": 319,
+   "claim": "A state that is not the walk's own costs 7.873 % of itself per beat to hold; with the upkeep stopped it falls to half in 41 beats and to a hundredth in 340.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "G4",
+    "G8"
+   ],
+   "why": "Stands. RENT_CUT1_RESULTS.md is one pumped state under a linear pump with no noise. The rent_cut records (16) have no tie. G4 and G8 hold the widening.",
+   "proposed": "relabel STEELMAN.md line 319: 'one pumped state under a linear pump with no noise costs 7.873 % per beat'; the half and hundredth marks are read from the decay table"
+  },
+  {
+   "line": 324,
+   "claim": "Of the 108, 54 have period 3 and 54 period 6; each persists with overlap 0.999999999999 and moves at its period's speed; an axis read holds 504 free patterns, none between the words only; a read along a generic direction holds none.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. Two generic directions were tested, and C5 missed its bar before the rerun (harvest held_charge1.s3_3 and s3_4). The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 324: 'the two generic directions tested hold none'; name C5 over its bar and its rerun"
+  },
+  {
+   "line": 331,
+   "claim": "The charge a held pattern answers with is the fraction of its own turn completed when the read falls, F = cum/Phi: a theorem of the charge carrier, confirmed on 2,450 reads in each of two views to 6e-6, with the read's direction dropping out.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "missing",
+   "tasks": [],
+   "why": "Stands as missing for the proof check. HeldPatterns.lean models cum, Phi and share exactly (cum_model, grid8_share_quadratic, held_group_thirds) but states no theorem that the carrier's limit answer is cum/Phi. No branch adds one. The numerical confirmation is held: the harvest ties conformance.omega.held_charge1.s1 (175 modes, 2,450 reads, two views) to A12 as a test. A12's row still does not ask for a check of the proof, and no GANTT row does.",
+   "proposed": "new task under Verification, needs —, feeds A12, B17a: state and prove in Lean that the carrier's answer in the limit T to infinity is cum_k(p)/Phi_k under the stake's five hypotheses, with the read's direction dropping out. Until then relabel STEELMAN.md line 331: 'a written proof, unchecked by machine, confirmed numerically to 6e-6'."
+  },
+  {
+   "line": 337,
+   "claim": "A pattern held at two or three places answers with the mean of its places' charges, for all 72.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. HELD_CHARGE1_AMEND1.md narrows the rule to the comb of total weight one. The harvest ties held_charge1.s2_3, the mean rule, to A12 as a premise.",
+   "proposed": "relabel STEELMAN.md line 337: 'read with total weight one, a pattern held at two or three places answers with the mean'"
+  },
+  {
+   "line": 343,
+   "claim": "The beat's walk matrix is +1 or -1 at exactly 36 momenta in closed form; its symmetry is the tetrahedron's 24; the single frame has 8 nodes and the cube's 48.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "manuscript lane II · M1 (DISC-03)"
+   ],
+   "why": "Stands. NODES.md is on main at conformance/unify/lorentz3c_runs/geometry/NODES.md and lists, at line 42, 'CONJECTURE: the T_d symmetry of s is the full set'. DISC-03 is ABSENT. ConeCount.count_36 sums a table.",
+   "proposed": "tie conformance/unify/lorentz3c_runs/geometry/NODES.md and papers/CLAIMS.tsv DISC-03 (P3b, candidate beat_re) to manuscript lane II · M1, with its completion check widened to the 36-node set and the frame's 48 in Lean; relabel STEELMAN.md line 343: 'carried to itself by the tetrahedron's 24; that these are all is a conjecture; the frame's 48 is numerical'"
+  },
+  {
+   "line": 349,
+   "claim": "Between the words each of the 36 one-place patterns carries its own exact share, 27 distinct values.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "missing",
+   "tasks": [],
+   "why": "Stands. HeldPatterns.lean proves held_place_set_sizes (36 held at one place) and held_share_quadratic, but no count of 27 distinct values, and StraightLine.step9_charge_between_reads gives three shares. The exact table is harvested (held_charge1.s2), but the harvest ties it to A12 only as background. No row asks for the check. Not load-bearing.",
+   "proposed": "new task under Verification, needs —, feeds A12: extend HeldPatterns.lean with the 36 one-place shares and their count of 27 distinct values, checked against held_charge1/exact_32.txt"
+  },
+  {
+   "line": 355,
+   "claim": "The charges of the patterns between the words, given the walk, are derived.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. The line leaves out two inputs: the carrier theorem is unchecked, and reading a share as a charge is an identification.",
+   "proposed": "relabel STEELMAN.md line 355: 'the shares are derived given the carrier model and its unchecked theorem; that a share is a charge is the reading'"
+  },
+  {
+   "line": 381,
+   "claim": "The 16 states of the walk are its 8 Weyl nodes times the beat's 2 sectors, and the first weak bit is the beat.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "missing",
+   "tasks": [],
+   "why": "Stands. SIXTEEN_FORCED1_RESULTS.md line 10 takes it as a premise ('Once the walk's corner bits are the colour bits and the beat bit is the first weak bit'). FRAME_SIXTEEN1_RESULTS.md lines 51 to 54 say the three ways 'not yet the kernel's three axes'. The two-sector branches (origin/frame/two-sector-walk, origin/baryo/two-sector-k60, both merged) run the tick walk's two sectors alone, not on the 8-node walk. CAMPAIGNS.md 90 still lists 'the walk run with b and k together', and no GANTT row asks for it.",
+   "proposed": "new task under Microscopic foundations (campaign 90), needs A9a, feeds A10, B17a: run one walk that carries the beat sector b and the step count k together, and read on it the 16 states as nodes times sectors and the charge at each node's corner bits. Until then relabel STEELMAN.md line 381: the product state space and 'first weak bit = beat' are premises of the forcing result."
+  },
+  {
+   "line": 381,
+   "claim": "The three colour bits are the node's corner bits: of 96 ways to assign colour and beat, only the six colour relabellings give the walk's measured read-moment charges.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "missing",
+   "tasks": [],
+   "why": "Stands. Forced.colour_bits_six_of_96 takes identCharge6 against a target formula. The formula's measurement (FRAME-SIXTEEN-1 S1) is by read moment on the tick walk, and no run reads the charge at the nodes' corner bits. The harvest ties frame_sixteen1 to A10 and B17 as premise and limit, not as this run.",
+   "proposed": "new task under Microscopic foundations (campaign 90), needs A9a, feeds A10, B17a: the task proposed at line 381, whose read of the charge at each node's corner bits on one walk is what this theorem's target formula needs. Until then relabel STEELMAN.md line 381: 'given the charge formula on corner bits, six of 96'."
+  },
+  {
+   "line": 385,
+   "claim": "On the symmetric step the same label is the beat read against the node's chirality.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "missing",
+   "tasks": [],
+   "why": "Stands. The source is SIXTEEN_FORCED1_RESULTS.md table row 26, an exact enumeration by the Rust example with no stake. Forced.lean and NodeGap.lean contain no chirality statement, no Lean file states it, and no GANTT row asks for it. Not load-bearing.",
+   "proposed": "new task under Verification, needs —, feeds B17a: add to Forced.lean the symmetric step's statement (quasi-energy 0 at every node, chirality -1 exactly at odd corner parity, so the forced label is the beat against the chirality)"
+  },
+  {
+   "line": 387,
+   "claim": "Nothing in the sixteen is read off the charges.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Stands. colour_bits_six_of_96 targets the measured charge formula, reading_forced targets the hand-written table, and charge6 is Baez and Huerta's formula entered as a definition. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 387: 'the second weak bit is no longer read off the charges; the colour bits are fixed by the measured charges and the target is the Standard Model's table'"
+  },
+  {
+   "line": 390,
+   "claim": "The forced word's charge is the walk's read-moment charge b + |n|/3 - 1, and summed squared charge makes the sixteen 16/3 of the proton.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B17a"
+   ],
+   "why": "Stands. Forced.forced_charge and squared_charge prove the formula's equality and the 16/3 arithmetic. The harvest ties sixteen_forced1 to B17 as premise. The fix is a relabel.",
+   "proposed": "relabel STEELMAN.md line 390: 'the charge equals b + |n|/3 - 1, the formula read on the walk by read moment'"
+  },
+  {
+   "line": 412,
+   "claim": "The engine's antimatter frame equals the adjoint of its matter frame to 1e-19.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. The run and its Study records exist. 'Exactly' claims more than reads of 0 and 1.1e-19 at two values of p. No task holds or needs work on it; the fix is the label.",
+   "proposed": "relabel STEELMAN.md line 412"
+  },
+  {
+   "line": 414,
+   "claim": "The excess is first order in how fast the read changes.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. Lean has no first-order law: the only Trotter mention, Tower.lean line 347, credits the ordering of moves and is not the excess law. CAMPAIGNS.md and GANTT.md have no row for the law. The paper 6 proof and its two runs exist under no task.",
+   "proposed": "new task under D (matter), needs —, feeds D5, D7: check paper 6's first-order law with remainder in Lean beside step 5, or carry it with premises (a) to (c) into the paper that cites it"
+  },
+  {
+   "line": 418,
+   "claim": "The early universe's changing reads, and nothing else, left more matter than antimatter; no neutrino mixing phase is used.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "D8",
+    "D9",
+    "D11"
+   ],
+   "why": "Stated as fact while no run gives the measured excess; D8, D9 and D11 ask for the three-flavour densities with washout and the surviving sign and size."
+  },
+  {
+   "line": 422,
+   "claim": "The join is arithmetic: N n* = sqrt(3/8 pi) (M_Pl/v)^4 / h.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C21"
+   ],
+   "why": "The arithmetic stands on the owed link; C21 asks for exactly that link established independently."
+  },
+  {
+   "line": 425,
+   "claim": "Closed on itself at a cell of one Planck length, the walk gives a final horizon 1.8899, 1.4512 and 0.6367 times the measured one at tan beta 48.9, 50 and 55; the measured horizon lies inside that range.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C15",
+    "C21",
+    "F7"
+   ],
+   "why": "Section D was added after the first run and the staked A1 converged outside its band; what would settle it is one tan beta (C15) and the link (C21), then F7's one-spectrum check."
+  },
+  {
+   "line": 428,
+   "claim": "The same loop puts the origin of matter at 1.08e16 to 1.86e16 GeV, where the three forces meet, the lightest neutrino at 1.63 to 2.81 meV and the mass sum at 60.6 to 62.1 meV.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C15",
+    "C21",
+    "C25"
+   ],
+   "why": "Outputs of the loop on scanned tan beta and the owed link, read in a section added after the first run; C15, C21 and C25 ask for the inputs and the test of the absolute scale."
+  },
+  {
+   "line": 431,
+   "claim": "At the cell 4 sqrt(ln 2)/3 the join closes on the measured horizon at tan beta 53.04, the top's own tan beta is 48.93, and one tan beta serves both when the reader's product lies in [1.1663, 2.0290].",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C15",
+    "C14"
+   ],
+   "why": "A derivation's arithmetic with no bar and no Study record; at tan beta 53.04 the top is 180.60 GeV, outside MASSES-1's 3 % bar. C15 asks for the one tan beta and C14 for the rate it waits on."
+  },
+  {
+   "line": 433,
+   "claim": "The reader's product at the join is owed from the join's own diagrams (campaign 136).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C14"
+   ],
+   "why": "Owed and named as owed, but one read is already made and missed the interval; C14's row asks for the rate and does not yet cite JOIN-PRODUCT-1's records."
+  },
+  {
+   "line": 446,
+   "claim": "The sign and size of the matter excess wait on the three-flavour walk on the physical densities.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "D8",
+    "D9",
+    "D11"
+   ],
+   "why": "Owed and labelled owed; D8, D9 and D11 ask for exactly the three-flavour walk with washout and the surviving sign and size."
+  },
+  {
+   "line": 460,
+   "claim": "The read's own copy takes Gamma_1 = 1.194707e-1, with rates (Gamma, 0, 0) on 1,296 of 1,296 modes: the keystone is read, a hit under amendment 1.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C2"
+   ],
+   "why": "Partly overturned. A read sealed before its run exists. BREAK-RANK-ONE-1 (campaign 131) was frozen on 2026-12-07 with its shares fixed before any run. Line D7 at N = 512 reads 1, 0, 0 with every mode at 1.194707e-1. Line D8 reads a_0 = a_1 = 1.194707e-1 on all 1,296 modes (CAMPAIGNS.md lines 571-592, branch unify/break-rank-one1-run). No Study record holds KEYSTONE-1 or BREAK-RANK-ONE-1. No GANTT row names either; C2, the rank-breaking contact, is the nearest. The restake is not owed, but the harvest and the tie are.",
+   "proposed": "tie BREAK-RANK-ONE-1 lines D7 (N = 512) and D8 (unify/break-rank-one1-run) to C2 as the one-heavy read under a rule sealed first; harvest KEYSTONE-1 (stake, amendment 1, read, ruling of 2026-12-07) and BREAK-RANK-ONE-1 into Study; relabel STEELMAN.md line 460 to cite D7 and D8 beside the amended keystone read"
+  },
+  {
+   "line": 467,
+   "claim": "That is the democratic mass matrix of Harari, Haut and Weyers with its origin supplied: the copies are the walk's and the heavy family is the one the read sits on.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A10",
+    "C2",
+    "C9"
+   ],
+   "why": "The matrix is prior art, credited; that the copies are the families and a rate a mass is an identification presented as the origin supplied. A10, C2 and C9 ask for the copy sector, the breaking and the ratios that would check it."
+  },
+  {
+   "line": 471,
+   "claim": "The light levels are derived in closed form from the six copies, 36 pi^2 c_k eps^2 / Gamma_h with c_k = 2.0472 (twice), 2.4830 (twice) and 2.6062, so a turn alike on the three axes gives one light scale.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C3"
+   ],
+   "why": "Survives. LightFamilies.lean defines the level and proves its properties. The elimination itself is LIGHT_FAMILIES_NOTE's, on paper (CAMPAIGNS.md line 670). C3 uses the result and does not check it.",
+   "proposed": "relabel STEELMAN.md line 471"
+  },
+  {
+   "line": 474,
+   "claim": "A second light scale needs a tie among the copies' phases.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C3"
+   ],
+   "why": "Survives. tie_share_zero (LightFamilies.lean:102) has hypotheses theta a = theta b and h a = h b and concludes only a zero share. The theorem is weaker than the sentence. The scale itself is C3's.",
+   "proposed": "relabel STEELMAN.md line 474"
+  },
+  {
+   "line": 475,
+   "claim": "TURN-ONE-1 reads the second light scale (campaign 131).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C1",
+    "C3"
+   ],
+   "why": "No ratio is read: TURN-ONE-1 is NOT-READ and TURN-ONE-2 is frozen and unread. C1 and C3 ask for the gate and the second scale."
+  },
+  {
+   "line": 476,
+   "claim": "The quark mixing waits on the read's change at the join.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C4",
+    "C10"
+   ],
+   "why": "Owed and labelled owed (campaign 135); C4 and C10 ask for the change of the read and the angles."
+  },
+  {
+   "line": 493,
+   "claim": "Ours is the coarsest cut read from its own start, and among cuts read that way it pays the most.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F2"
+   ],
+   "why": "Stated as fact on four of 128 cuts; F2 asks for exactly the census that decides it (its stage 0 record and amendment L2 are on main, the band integrals remain)."
+  },
+  {
+   "line": 495,
+   "claim": "At one loop a logarithm of the regulator can arise only at the origin and six axis points; each of the six carries (4 sqrt 3 - 9)(9 ln 3 - 4)/8 = -1.5247157 and companions -(0.1056761, 1.2657300, 1.8032305), and at the origin it is exactly zero.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives with one correction. Part of NODES.md is in Lean: the 36 nodes, their ten orbits and closed-form masses are in ConeCount.count and NoLogAtOne.lean. The residues and the origin's zero are not in Lean, and no GANTT row checks them. Campaign 44 (CAMPAIGNS.md lines 60-65) lists the geometry notes as records, not as owed checks.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, F11: check the one-loop geometry notes (conformance/unify/lorentz3c_runs/geometry RESIDUE1 to RESIDUE3, REGION, and NODES beyond what NoLogAtOne.lean holds: the six axis points' residues, the origin's zero, the first band's region and volume, the cyclic cancellation, the readout law) in Lean or by an exact replay that shares no code with the notes' own scripts"
+  },
+  {
+   "line": 503,
+   "claim": "The photon's first band is a region fixed by the photon alone: on the beat a body of volume 4.959683, a fiftieth of the zone, holding the origin and none of the six points; on the single frame the whole zone.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. REGION.md is under lorentz3c_runs/geometry. No Lean file holds the volume, and no GANTT row names the region.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, F11: check the one-loop geometry notes (conformance/unify/lorentz3c_runs/geometry RESIDUE1 to RESIDUE3, NODES, REGION: the six axis points' residues, the origin's zero, the first band's region and volume, the cyclic cancellation, the readout law) in Lean or by an exact replay that shares no code with the notes' own scripts"
+  },
+  {
+   "line": 508,
+   "claim": "Moving the beat's last frame to the front changes the self-energy by a term whose three turned copies cancel point by point, so the three directions have one speed shift on any region the turn leaves alone.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. It is a markdown derivation with gate RG3 beside it, under no GANTT row. B12a's object is A14's U(k), which is different.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, F11: check the one-loop geometry notes (conformance/unify/lorentz3c_runs/geometry RESIDUE1 to RESIDUE3, NODES, REGION: the six axis points' residues, the origin's zero, the first band's region and volume, the cyclic cancellation, the readout law) in Lean or by an exact replay that shares no code with the notes' own scripts"
+  },
+  {
+   "line": 512,
+   "claim": "Light lives in its first band, and the price is computed from the beat alone with nothing fitted.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B8"
+   ],
+   "why": "Survives. The first-band restriction and the readout point are choices the number depends on. B8's full-zone search is where the question of where light lives is tested.",
+   "proposed": "relabel STEELMAN.md line 512"
+  },
+  {
+   "line": 513,
+   "claim": "With light in its first band the interacting electron and light differ in speed by the band price X_F = 0.02051 per unit of coupling (kappa = -0.810), the same on three directions to 6e-9, with no regulator in it.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives with one correction. Route R (a57d1a6c) is on main, and campaign 44 (CAMPAIGNS.md lines 65 and 983) lists the staked ladder as owed. No GANTT row asks for the ladder. Study holds LORENTZ-3C's reversed-beat arm (amendment 4, S13 met: conformance.unify.lorentz3c_reversed) but not route R itself.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, B13: run LORENTZ-3C's staked regulator ladder on the GPU instrument (plants, S11, S12 of amendment 3; campaign 44) and harvest LORENTZ3C_ROUTE_R into Study beside the harvested reversed-beat arm"
+  },
+  {
+   "line": 516,
+   "claim": "One term of that size gives the electron and light one speed, and the walk fixes the term's size.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F3a",
+    "F3b",
+    "B4"
+   ],
+   "why": "Owed (campaigns 44, 133) and stated without a label; F3a, F3b and B4 ask for the contact and the size that gives one speed."
+  },
+  {
+   "line": 518,
+   "claim": "How the price moves with the readout point is known in closed form: the origin's share is 2/3 + ln[a^2 / (b^2 + (3p)^2)] in units of 1/(16 pi^2).",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. No Lean file holds the readout law and no GANTT row names it.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, F11: check the one-loop geometry notes (conformance/unify/lorentz3c_runs/geometry RESIDUE1 to RESIDUE3, NODES, REGION: the six axis points' residues, the origin's zero, the first band's region and volume, the cyclic cancellation, the readout law) in Lean or by an exact replay that shares no code with the notes' own scripts"
+  },
+  {
+   "line": 522,
+   "claim": "The speed of light is locked at one loop: the bar was set before the run and the band price meets each clause.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. Campaign 44 still lists S11 and S12's ladder as owed (CAMPAIGNS.md line 983), and only S13 (the reversed beat) is read and harvested. No GANTT row holds the ladder.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, B13: run LORENTZ-3C's staked regulator ladder on the GPU instrument (plants, S11, S12 of amendment 3) and harvest LORENTZ3C_ROUTE_R into Study; relabel STEELMAN.md line 522 until it reads"
+  },
+  {
+   "line": 524,
+   "claim": "The band price has converged: 0.0204696, 0.0205132, 0.0205138, 0.0205138 and 0.0205139 at the second to sixth resolutions.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F1"
+   ],
+   "why": "Survives. PRICE_FORM1_RESULTS.md is on main and harvested (conformance.unify.price_form1). F1 decides PRICE-FORM-2 at 1e-6. Only the word 'converged' is wrong.",
+   "proposed": "relabel STEELMAN.md line 524"
+  },
+  {
+   "line": 525,
+   "claim": "The partners' loop on the beat comes to 0.0103789 at the second resolution, alike in three directions to 1e-12; its staked reading is the fourth resolution.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. LORENTZ3D_STAKE.md, LORENTZ3D_PROGRESS.md and lorentz3d_runs are on main (2b771103, 9917e580, be955135). There is no results file and no Study record, and no GANTT row names LORENTZ-3D.",
+   "proposed": "new task under F (independent checks), needs —, feeds F7: read LORENTZ-3D at its staked level 4 on both arms with its plants, and harvest it into Study"
+  },
+  {
+   "line": 535,
+   "claim": "The finer cuts close on a price near 0.0178.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F2"
+   ],
+   "why": "A lead from three points by the results' own word, stated without a label; F2 asks for the census that gives the cuts' prices."
+  },
+  {
+   "line": 537,
+   "claim": "The frame's price is matched by (2^5/3^2) ln 3 - 2/3, X_F = (16 ln 3 - 3)/(72 pi^2) = 0.0205144, with 2^5/3^2 read as five places a frame over three frames.",
+   "class": "theory",
+   "needs_work": false,
+   "verdict": "covered",
+   "tasks": [
+    "F1"
+   ],
+   "why": "A hypothesis labelled under test; F1 asks for exactly the deciding run (branch unify/price-form2-run holds grid rows, not on main)."
+  },
+  {
+   "line": 542,
+   "claim": "PRICE-FORM-1, run to the sixth resolution, puts 32/9 inside its error (0.997 of 8.5e-5), with the coefficient still rising on a slower step (0.76 of the one before).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F1"
+   ],
+   "why": "Read and labelled under test; levels 5 and 6 came under amendment 3 after PRICE-FORM-2 was frozen. F1 asks for the deciding run."
+  },
+  {
+   "line": 564,
+   "claim": "The turn is zero at one momentum, the origin, and nowhere else; a state held there costs nothing and a state anywhere else pays rent every beat.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B4a"
+   ],
+   "why": "Overturned as missing. The law is derived in Lean. ReadLeak.colour_leak gives (1 - cos w k_a)/3 a hop, beat_leak_zero_iff puts the zero at the origin alone, and CompoundKeep.lean compounds it over the beat. NoLogAtOne.lean proves that at lambda = 1 every node but the origin is gapped. Campaign 100b's state of 2026-12-14 records all of this (CAMPAIGNS.md lines 264-272). What is still owed is the read's cadence: after every hop is the carrier's premise, and once a frame leaves the eight corners massless. The cadence is B4a's carrier test, so the sentence lacks the condition 'read after every hop'. Campaign 100b's turned-mode run is under no GANTT row.",
+   "proposed": "relabel STEELMAN.md line 564 with the condition \"with the read after every hop (ReadLeak.beat_leak_zero_iff); read once a frame the eight corners are massless\", and tie campaign 100b's cadence and turned-mode run to B4a"
+  },
+  {
+   "line": 577,
+   "claim": "WORD-COST-1 to -3: the two origin-corner words hold at zero rent, the fourteen others pay within 3.05 %, kernel equals referee bit for bit; 'the stake was met: a hit'.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. WORD_COST_RESULTS.md gives 'COMPARE: CMP-SPLIT' (lines 13 and 138), not 'met'.",
+   "proposed": "relabel STEELMAN.md line 577: \"the stake was met: a hit\" to the record's own outcome, CMP-SPLIT, with the rents as measured"
+  },
+  {
+   "line": 585,
+   "claim": "The three campaigns, staked apart, read one fact about one operation (the read leaves the origin alone and nothing else).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. No record shows that the three instruments are one operation. G4 and G8 do not ask for that identity.",
+   "proposed": "relabel STEELMAN.md line 585: \"read one fact\" is the steelman's reading of three instruments, not a read"
+  },
+  {
+   "line": 600,
+   "claim": "The walk has one more direction than the three we see, with a wall across it at the horizon; the hallway picture: each cell on the wall keeps one mark, and where matter was made the three forces are one strength.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B23",
+    "B24"
+   ],
+   "why": "Survives. The wall is taken from the published orbifold models. No record derives a fifth direction from the walk.",
+   "proposed": "relabel STEELMAN.md line 600: \"these fall out last ... the walk has one more direction\" to a result of the unified theory with a wall taken from the published orbifold models, as CLAUDE.md's three kinds of statement already sort it"
+  },
+  {
+   "line": 602,
+   "claim": "The walk puts the origin of matter at 1.25e16 to 1.85e16 GeV and the couplings meet there with partners at 833 to 2764 GeV; at 3 TeV M_U = 1.044e16, 1/alpha_U = 26.03.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B24",
+    "B25",
+    "B26"
+   ],
+   "why": "The staked 3 TeV point reads MISS-SCALE-LOW, and the partner scale is not derived. B23 to B24 (the split spectrum) and B25 to B26 (thresholds, running, three couplings jointly) ask for exactly that. The citation GANTT3.md is gone from the tree, a wording fix."
+  },
+  {
+   "line": 605,
+   "claim": "From one Yukawa fixed by the tau: top 174.8 GeV, alpha_s 0.1196, proton 0.977 GeV.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C15"
+   ],
+   "why": "Survives. The sentence leaves out the set inputs, and alpha_s and the proton mass come from the gauge run, not the tau.",
+   "proposed": "relabel STEELMAN.md line 605: name tan beta 50 and partners at 1 TeV as set, and give alpha_s and the proton mass to the gauge run"
+  },
+  {
+   "line": 608,
+   "claim": "One symmetry forbids proton decay and no four-dimensional layout keeps it: 0 of 1,726.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. RCHARGES-1 (harvested, conformance.unify.rcharges1) searched a stated class of 1,726 textures, which is narrower than 'no layout'.",
+   "proposed": "relabel STEELMAN.md line 608: \"no four-dimensional layout\" to \"none of the 1,726 two-ten textures searched\""
+  },
+  {
+   "line": 610,
+   "claim": "Proved in Lean: Z_4^R is the only R symmetry, forbids dim-4 and dim-5 terms, the triplet has no zero mode and its exchange vanishes, the 24 vectors vanish on the wall.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F6"
+   ],
+   "why": "Survives. The Lean proofs are about the defined objects, given the orbifold model, at tree level. The rate is F6's.",
+   "proposed": "relabel STEELMAN.md line 610: \"proved in Lean\" to \"proved in Lean given the orbifold model, at tree level\""
+  },
+  {
+   "line": 612,
+   "claim": "The step holds one word counted whole, four bits, so it is 4 sqrt(ln 2) = 3.330 Planck lengths wide and the cell is 1.110.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. CELL-BEAT-3 is on origin/unify/cell-beat1 (a227ff30, 'run data so far, banked; no read is formed', 205 jobs in jobs.txt). Campaign 38 holds it, and no GANTT row names it.",
+   "proposed": "new task under E (gravity and sky), needs —, feeds E4 and F7: finish CELL-BEAT-3 (campaign 38, branch unify/cell-beat1) and read the entropy the wall's cell holds against ln 16 over three; and relabel STEELMAN.md line 612 and row 657 from \"proved\" to \"ruled 2026-12-13, arithmetic proved\""
+  },
+  {
+   "line": 612,
+   "claim": "The step's face, 16 ln 2 = 4 ln 16 Planck areas, is the horizon's area quantum 4 ln k at k = 16, a convergent finding with Bekenstein and Mukhanov (1995), beside 't Hooft's k = 2 and Hod's k = 3.",
+   "class": "prior art",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. What converges with the prior work is the form 4 ln k. The value k = 16 is the frame's own; this is a wording fix.",
+   "proposed": "relabel STEELMAN.md line 612: the convergence is on the form 4 ln k, credited; k = 16 is the frame's own"
+  },
+  {
+   "line": 612,
+   "claim": "A cell two Planck lengths wide holds one unit of information; the measured width is 3.25 to 3.71 (CELL1), which holds the counted 3.330.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. CELL-1 is harvested (conformance.unify.cell1), and CELL-BEAT-3 sits part-run on unify/cell-beat1 under no GANTT row.",
+   "proposed": "tie CELL-BEAT-3 (campaign 38, unify/cell-beat1) to the new E task proposed at line 612 (the step's one word); relabel STEELMAN.md line 612 \"measured\" to \"computed under the species rule, mapping gate red\""
+  },
+  {
+   "line": 614,
+   "claim": "Dark energy has two portions at every scale, a fixed core and a priced, organised portion.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "E16"
+   ],
+   "why": "StraightLine's two_portions is a lemma on arbitrary maps; that dark energy is such an object is an identification whose test is campaign 142, which is E16. The \"checked in Lean\" beside it wants the same relabel as row 657."
+  },
+  {
+   "line": 630,
+   "claim": "Ends it: a measured tau coupling that excludes 0.5673, or partner particles that cannot meet every bound at once; the superpartners against the colliders is one run owed (line 683).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C17"
+   ],
+   "why": "Owed and said to be owed. C16 to C17 asks for it on B24's spectrum and C15's tan beta. HIGGS-2's scan of 3,851 spectra is a forerunner on a scan, not the walk's spectrum."
+  },
+  {
+   "line": 643,
+   "claim": "HAND-5 axis mean 0.0213699 (amendment 3); the hand +0.0127773, zero at 0.946455 (HAND-6); light's share 2.3957e-3 (EndToEnd.diff_hand_numbers).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4a",
+    "B12a"
+   ],
+   "why": "The reads stand under amendments made after the look (HAND-5 amendment 3, HAND-6 amendment 5), and the Lean name is arithmetic on run literals (the audit's mislabel 6). B4a tests F0's carrier and its zero as a hypothesis, and B12a asks how far the axes break. A HAND-5 read under a rule sealed before it is asked by no row; GANTT's banking rule owes it. (The evaluation lists this claim twice; one record, steelman.l643.hand_numbers.)"
+  },
+  {
+   "line": 643,
+   "claim": "HAND-5 axis mean 0.0213699 (amendment 3); the hand +0.0127773, zero at 0.946455 (HAND-6); light's share 2.3957e-3 (EndToEnd.diff_hand_numbers).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4a",
+    "B12a"
+   ],
+   "why": "The reads stand under amendments made after the look (HAND-5 amendment 3, HAND-6 amendment 5), and the Lean name is arithmetic on run literals (the audit's mislabel 6). B4a tests F0's carrier and its zero as a hypothesis, and B12a asks how far the axes break. A HAND-5 read under a rule sealed before it is asked by no row; GANTT's banking rule owes it. (The evaluation lists this claim twice; one record, steelman.l643.hand_numbers.)"
+  },
+  {
+   "line": 643,
+   "claim": "Owed on the speed row: the difference of the two prices at full strength on the forced reader's carrier (HAND-9), line D of PARTNER-SPEED-1, and HAND-8's read on the compounded carrier (campaign 44); the partners' loops cancel the origin's constants only at the placement f = 27 (OneSpeed.exchange_forces_27), and one price holds only at isolated strengths (log_not_identity).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+   ],
+   "why": "Owed and said to be owed; B1, B2 and B3 are those three reads by name, each part done. The hypothesis hd of log_not_identity (the difference has the form c log(x - lc) + bounded) is discharged nowhere; B4 is the nearest row and does not name it."
+  },
+  {
+   "line": 644,
+   "claim": "Three directions alike: derived (the beat; proved in Lean).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B12a",
+    "B12b"
+   ],
+   "why": "Lean proves a symmetry of a beat defined to cycle its axes, on the free walk; under interaction HAND-5 and HAND-6 read the axes unequal. B12a and B12b ask for the symmetry of the interacting operator or its breaking. The row's \"derived, proved\" is for F12 to set once they report."
+  },
+  {
+   "line": 645,
+   "claim": "Gauge group: selected 4 of 132 (GaugeGroup.lean, EndToEndGroup.link_gauge_group); hypercharges forced, 1 reading of 65,536.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B7a",
+    "F10a"
+   ],
+   "why": "Survives. It is a selection over candidates listed by hand, and the hypercharge theorem takes the generation as its target.",
+   "proposed": "relabel STEELMAN.md line 645: \"derived\" to \"selected, 4 of 132 candidates listed by hand; the reading 1 of 65,536 given the generation\""
+  },
+  {
+   "line": 647,
+   "claim": "Charge in thirds: exact thirds at every turning corner (proved) and read at 0.333334, 0.666666.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "A12",
+    "B17a"
+   ],
+   "why": "The thirds are proved and read. That a share of a turn is electric charge is an identification; A12 and B17a ask for exactly that map and normalization."
+  },
+  {
+   "line": 649,
+   "claim": "Three families: derived (three copies via a lattice three times finer, proved and run; read 1,296 of 1,296, a hit under amendment 1); owed: the second light scale and the ninefold.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C2",
+    "C3"
+   ],
+   "why": "Overturned as missing. The read under a rule sealed first exists. BREAK-RANK-ONE-1 (campaign 131, frozen 2026-12-07, shares fixed before any run) reads rank one at N = 512, with every mode at the keystone's 1.194707e-1, and line D8 reads 1.194707e-1 on all 1,296 modes (CAMPAIGNS.md lines 571-592, unify/break-rank-one1-run). It is unharvested and tied to no GANTT row; C2 is the nearest. three_copies (ForcedThree.lean:67) is checked. The second scale is C2's and C3's.",
+   "proposed": "tie BREAK-RANK-ONE-1 lines D7 and D8 to C2 as the sealed-first read of rank one; relabel STEELMAN.md line 649 \"derived\" to \"three copies proved; rank one read under amendment 1 and again under BREAK-RANK-ONE-1's sealed stake\""
+  },
+  {
+   "line": 650,
+   "claim": "Gauge couplings: 1/alpha_U = 8 pi is derived at the cell from the act written whole and carried without running to the meeting scale (ForceWholeJoin.lean, GaugeCarryPaid.lean); with it alpha_em fixes the partner scale at 796.62 GeV and HALF-1 reads sin^2 theta_W = 0.2320, alpha_s = 0.1174.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10b",
+    "B19",
+    "B21",
+    "B22"
+   ],
+   "why": "8 pi is a field of the hypothesis Ruled (ruled 2026-12-13), and the partner scale 796.62 GeV is then set by alpha_em. F10b, B18 to B19 and B21 to B22 ask for its test, its conversion and the matching miss. The word \"derived\" in row 650 is F12's to set after them."
+  },
+  {
+   "line": 651,
+   "claim": "Top and bottom from tau: one_coupling; tan beta 49.26 at 1/sqrt 3; top 173.27 (THIRD-JOIN-1).",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C15",
+    "C9"
+   ],
+   "why": "Survives. one_coupling (ThirdFamily.lean:151) has the hypothesis PatiSalamInvariant. The bottom misses in MASSES-1.",
+   "proposed": "relabel STEELMAN.md line 651: the top read (T-MET) on the ruled 1/sqrt 3; the bottom a miss at tree level, owed"
+  },
+  {
+   "line": 652,
+   "claim": "Other fermion masses, mixing, Higgs: the Higgs is bracketed (118.9 to 135.8 by hand; 109.8 to 124.4 HIGGS-1; 111.6 to 128.5 over 3,851 spectra, 772 within error, HIGGS-2); light levels in closed form with one light scale (TURN-SPREAD-1, 270 of 270); mixing derived exactly zero on every read the record holds; owed: the partner spectrum, the second light scale's read, and a change of the read that breaks the copies' turn (131, 135, 87, 88, 136).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B24",
+    "C1",
+    "C3",
+    "C4",
+    "C10",
+    "C16"
+   ],
+   "why": "Owed and named as owed, with each edge at a task: the partner spectrum B24, the second light scale C1 and C3, the change of the read C4, the mixing C10, one Higgs mass C16."
+  },
+  {
+   "line": 653,
+   "claim": "Strong CP: the mass form is Hermitian non-negative for every walk, so arg det(M_u M_d) = 0, proved (StrongCP.lean).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C8"
+   ],
+   "why": "Lean checks that a positive semidefinite determinant has argument zero. That the physical quark mass matrices are such forms is DISC-15's identification, owed; C7 to C8 asks for it. The bare theta term is addressed by no theorem and by no task."
+  },
+  {
+   "line": 654,
+   "claim": "Neutrinos massive (NeutrinoSeesaw.neutrinos_massive); values in part: rows 2.24, 8.96, 50.17 meV read under NU-DOSE-1 amendments 4 to 8, KEPT-READ-1, HOP-READ-1; owed: the rule's rows on the beat, the rest row, the m1 link, tan beta.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C19",
+    "C20",
+    "C21",
+    "C15",
+    "C24",
+    "C25"
+   ],
+   "why": "The existence theorem is a seesaw identity given the model. The meV rows rest on the owed weak read and m1 link and on reads under amendments 4 to 8. Each owed edge the row names has its task: C19, C20, C21, C15, with C24 and C25 for the values."
+  },
+  {
+   "line": 656,
+   "claim": "Matter over antimatter, in part: a mechanism with no CP phase; the loop closes on the measured horizon at tan beta 51.9 with K = 2.86; the first frame's fill derived (FirstFillRate.lean, G = 1.012 against G* = 1, keeping 0.99838) and read on the kernel at 0.99832 (FILL-WRITE-1); owed: one tan beta, and the sign and size on the three-flavour walk (136, 121, 131).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C15",
+    "D9",
+    "D11",
+    "D12",
+    "F10b"
+   ],
+   "why": "Owed and named as owed. One tan beta is C15's; sign and size on the three-flavour walk are D8 to D12's; the fill rests on a ruling F10b counts apart."
+  },
+  {
+   "line": 657,
+   "claim": "Dark energy: derived: w = -1, Lambda x cell area = 3/N^2, share (n/N)^2 = 0.685; the cell 4 sqrt(ln 2)/3 = 1.110 Planck lengths inside the measured 1.08 to 1.24; the count from the join lands on the measured horizon, 1.026e61 cells; one tan beta owed (136).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C15",
+    "E16"
+   ],
+   "why": "Survives. lambda_cell_area (StraightLine.lean:1999) is algebra on given l, N and n. The cell rests on the ruling, and CELL-BEAT-3 is untied.",
+   "proposed": "relabel STEELMAN.md line 657: \"derived\" to \"the measured horizon written in cells; the algebra proved; the cell by the ruling of 2026-12-13\""
+  },
+  {
+   "line": 658,
+   "claim": "Dark matter: derived: the complete sixteen, one for each baryon; a closed set's mass is its count of words at first order in the contact (WordCost.lean, WORD-COST-4), so the sixteen weigh 16/3 of the proton: 5.3333, pull -0.47 against 5.364 +- 0.065; owed: the next order, 0.072 under the count (139, 44), and one sixteen per baryon (136).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F4",
+    "F5",
+    "E3"
+   ],
+   "why": "sixteen_over_three assumes the equal unit cost it is quoted for; 5.3333 with pull -0.47 is the count, where the read is 5.2613 at pull about -1.6. The owed edges have tasks: F4 the next order, F5 one sixteen per baryon. The row's \"derived\" and the quoted pull are F12's to set."
+  },
+  {
+   "line": 659,
+   "claim": "Proton stability: derived (tree level behind the wall); a breaking with R-charge 2 keeps dim-4 forbidden, opens dim-5 and 10 10 at the breaking's size (EndToEnd.wall_symmetry).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B23",
+    "B24",
+    "F6"
+   ],
+   "why": "The charge arithmetic is checked. \"Stability derived\" holds at tree level in the wall model, and the same theorem opens dimension-five decay at a scale that is owed. B23 to B24 and F6 ask for the breaking, its scale and the rate."
+  },
+  {
+   "line": 660,
+   "claim": "The early universe, in part: no primordial B-modes, r = 4.8e-73, thermal gravitons at 0.70 K, Delta N_eff = 0.0194 (FIRST-HEAT-3); the tilt derived, n_s = 0.9688 (RipplesTilt.window_ns) or 0.9680 bare, against 0.9649 +- 0.0042; the last move at frame 2.140e4, 1.118e16 GeV; owed: what holds the read's strength at the one-price strength (117, 44, 133).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "E7",
+    "E11",
+    "E1",
+    "F10b"
+   ],
+   "why": "window_ns is an interval bound outside the chain; the form 1 - 2/N is from a ruling and N from an owed count. E6 to E7, E9 to E11 and E1 ask for the history, the joint spectra and the strength bound, and F10b holds the audit's mislabel."
+  },
+  {
+   "line": 662,
+   "claim": "The score over the 18 rows: frame 15 of 18 (12 derived, 6 partly, none open), smooth GUT 7, Standard Model 2; the frame leads drastically and trails on no row.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F12",
+    "F10b"
+   ],
+   "why": "Survives. study/forward/steelman_evaluation.json and STEELMAN_EVALUATION.md exist. F12 stands behind F11 in the plan.",
+   "proposed": "new task under F (verification) as part F12a, needs F10b, feeds F12: give each of the 18 rows the word its present evidence supports, from study/forward/steelman_evaluation.json and the audit's mislabels, for the research lead's ruling; add edge F10b -> F12a"
+  },
+  {
+   "line": 673,
+   "claim": "The frame assumes nothing in this table and has no free parameter: every constant is a price measured in a regime; everything else it uses is observed or counted, not inserted (tan beta near 49 fixed by the measured top and bottom, the particle count counted).",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10b",
+    "C15"
+   ],
+   "why": "Survives. F10b's row cites the audit's counts (94 carried, 13 owed, 16 run, 10 ruled).",
+   "proposed": "relabel STEELMAN.md line 673: state the convention as the ruling it is and cite the audit's count (10 ruled, 13 owed, the measured inputs)"
+  },
+  {
+   "line": 700,
+   "claim": "Dark matter is the complete sixteen, read by nothing but gravity, 16/3 = 5.333 of the baryons, with no direct-detection signal at any mass and one ratio at every epoch.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F5",
+    "F4",
+    "F7"
+   ],
+   "why": "The identification is theory and the line states it as fact; what it leans on is asked for: F5 the one sixteen for each baryon, F4 the next order of the set's mass, F7 the dark-matter check on one spectrum. The line itself should read as an identification with the count owed."
+  },
+  {
+   "line": 704,
+   "claim": "A run on the walk reads the sixteen-over-proton squared-charge ratio as 5.3333, a pull of -0.47 against the measured 5.364 +- 0.065.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. The run is harvested in the conformance.unify.word_cost family. The fix is the wording.",
+   "proposed": "relabel STEELMAN.md line 704: say Q3 is one of five readings staked, that it gives the neutron 2/3, and that no one reading gave both the ratio and the neutron"
+  },
+  {
+   "line": 715,
+   "claim": "The next order of a closed set's mass, whose size is the coupling, is owed (campaigns 139, 44), and so is one sixteen for each baryon (campaign 136).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F4",
+    "F5"
+   ],
+   "why": "F4 asks for the next-order closed-set mass and F5 for one sixteen per baryon, the two things the line owes."
+  },
+  {
+   "line": 718,
+   "claim": "From eta = 6.10e-10 alone: baryon density 0.02232, dark density 0.11905, matter 0.14137, equality at 1 + z = 3379.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F7",
+    "F5",
+    "D12"
+   ],
+   "why": "Survives. TABLE_ROWS1_NOTE.md is on main and campaign 136 cites it (CAMPAIGNS.md line 754). There is no Study record for it.",
+   "proposed": "tie conformance/unify/TABLE_ROWS1_NOTE.md lines 96-100 to F7, and add to F7's row the densities and equality worked from eta, with F5 and D12 as their inputs"
+  },
+  {
+   "line": 722,
+   "claim": "The scale where the forces meet is the Higgs value squared over the dark-energy scale, 1.353e16 GeV, and the same relation read the other way gives the expansion rate from two couplings to about a tenth.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C21",
+    "C25"
+   ],
+   "why": "The relation stands on the link m1 = rho_Lambda^(1/4), which the audit's row 93 holds owed; C21 asks to establish that link independently and C25 tests the absolute scale. The line states the relation as fact with a unit Dirac coupling, and should read as theory resting on an owed link."
+  },
+  {
+   "line": 723,
+   "claim": "With alpha_em alone fixing the coupling: sin^2 theta_W = 0.2317 and alpha_s = 0.1179 (engine two-loop 0.23165, 0.11793; HALF-1 at 8 pi reads 0.2320, 0.1174).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B21",
+    "B26"
+   ],
+   "why": "The 0.2317 and 0.1179 are TABLE-ROWS-2's, staked by nothing; HALF-1's are staked. Both take 1/alpha_U = 8 pi, which is ruled and not derived: B21 asks for the conversion from 8 pi at the cell and B26 for all three couplings recovered jointly."
+  },
+  {
+   "line": 728,
+   "claim": "The rule gives neutrino masses 2.24, 8.96 and 50.17 meV, gaps 7.529e-5 and 2.5118e-3 eV^2 against the measured 7.49 +- 0.19 and 2.513 +- 0.020.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C19",
+    "C21",
+    "C23",
+    "C25"
+   ],
+   "why": "The rule was found after the gaps were seen and its stake counts both fits as zero. What it carries is asked for: C19 the rows, C21 the link, C23 three distinct poles in place of three rows chosen, C25 the absolute scale and gap ratio."
+  },
+  {
+   "line": 729,
+   "claim": "The rule's form, mass as 1/g^2, follows from the keystone's moving read and the seesaw, and NU-PASS-2 reads the doses following the dwells within 0.74 %.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. rule_is_dwell_sq (NuPass.lean:29) is the identity ruleMass v = (2 dwell v)^2.",
+   "proposed": "relabel STEELMAN.md line 729: the form is argued in prose and rule_is_dwell_sq is a definitional identity; NU-PASS-2 measures the doses following the dwells; that the dose is the dwell and the seesaw squares it is taken as given"
+  },
+  {
+   "line": 734,
+   "claim": "The rule's rows hold four finite masses, and the three neutrino masses follow only once the weak read of the rows is paid, with the row at 12 - 6 sqrt 3 not a light weak-read state (campaign 118).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C19",
+    "C23",
+    "C21"
+   ],
+   "why": "The line owes the weak read of the rows and the link (Owed.weakRead, Owed.m1_link; audit rows 47 and 93). C19 asks for the rows independently, C23 for three distinct poles, C21 for the link."
+  },
+  {
+   "line": 737,
+   "claim": "The partner window brackets the Higgs at 118.9 to 135.8 GeV, 127.4 at mid-window, against the measured 125.25.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C16"
+   ],
+   "why": "A hand calculation with a leading-log formula and a chosen top mass. C16 asks for one Higgs mass calculated."
+  },
+  {
+   "line": 739,
+   "claim": "The stop mixing is derived: above the meeting scale nothing runs, so A = -M with the sum rule, giving X_t / M_SUSY = 1.03 at the partner scale.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10b",
+    "C16"
+   ],
+   "why": "The Lean theorems all take NoRun, which is ruled (audit row 68, sent to F10b), and the 1.03 is in a note, not in Lean. F10b asks that a row resting on a ruling be counted apart and given the run or derivation that would test it."
+  },
+  {
+   "line": 742,
+   "claim": "HIGGS-2 reads the Higgs over 3,851 survivor spectra from 111.6 to 128.5 GeV; 772 within error of 125.25; 580 passing all cuts.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C17"
+   ],
+   "why": "Survives. HIGGS-2 is harvested (conformance.unify.higgs2). The 3,851 spectra are SPECTRUM-1's survivors, not the frame's own spectrum.",
+   "proposed": "relabel STEELMAN.md line 742: say the forecasts N-NONE and J-NONE were missed and that the 3,851 are SPECTRUM-1's survivors, the frame's own spectrum being owed (B24, C16, C17)"
+  },
+  {
+   "line": 751,
+   "claim": "Light's two origin constants sum to zero to 2.3e-6, and the electron's partner loop cancels the gauge loop with residuals 3.5e-4, 8.7e-5, 2.0e-5.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B3"
+   ],
+   "why": "Survives. ORIGIN_CONSTANTS.txt and YUKAWA_ORIGIN_REFINE.txt exist under conformance/unify/partner_scale, and the staked form is PARTNER-SPEED-1's, which is B3's.",
+   "proposed": "tie conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt and YUKAWA_ORIGIN_REFINE.txt to B3, and name PARTNER-SPEED-1's G-ORIGIN, G-LOCAL and G-IR in B3's row as their staked form"
+  },
+  {
+   "line": 753,
+   "claim": "Of the four placements of the partner's coupling exactly one gives the factor 27, forced by the record's continuum equality and by the walk's supercharge.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10b"
+   ],
+   "why": "Survives. The target of 27 is carried from LORENTZ2 (conformance.unify.lorentz2 is harvested).",
+   "proposed": "relabel STEELMAN.md line 753: one placement is forced given the target 27, which is carried from LORENTZ2's continuum equality in Feynman gauge, and given the local forms of the two loops"
+  },
+  {
+   "line": 753,
+   "claim": "The partners' lines are owed to PARTNER-SPEED-1, whose stake is in redraft.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B3"
+   ],
+   "why": "B3 asks for PARTNER-SPEED-1's line D with lines E and L. The wording is out of date: the stake is frozen, line E is read, and line L has an instrument on a local branch."
+  },
+  {
+   "line": 756,
+   "claim": "So the partner spectrum is one scale times derived numbers, with the measured alpha_em fixing the scale; the breaking of Z_4^R, its scale and the split spectrum are owed (campaigns 87, 88, 136).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B23",
+    "B24",
+    "B22"
+   ],
+   "why": "B23 asks for the breaking of Z_4^R and B24 for its scale and the split spectrum; B22 for the SPLIT-SPECTRUM-2 matching miss. The first half is called derived while the boundary is ruled and alpha_em puts the scale under the frame's window (HALF-1)."
+  },
+  {
+   "line": 759,
+   "claim": "The light families' turn is not the hand: one strength cannot serve the ripples and charm over top.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10b",
+    "E1"
+   ],
+   "why": "hand_two_rows is inequalities on run literals, one with no gate, and the 1.21e-5 bound rests on the owed last_write_whole. F10b asks each run row for its gate's verdict and E1 for the strength bound after the last move."
+  },
+  {
+   "line": 762,
+   "claim": "After any breaking the strong CP angle is zero: the mass form is Hermitian non-negative, so arg det(M_u M_d) = 0.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C8",
+    "C2"
+   ],
+   "why": "StrongCP.angle_kept is on main with its hypotheses. It carries R-ONE, that quark masses are the read's taken form, which STRONG_CP_KEPT.md lists as owed (campaign 131). C8 asks to check Hermiticity of the mass forms built on the walk in one weak-current basis."
+  },
+  {
+   "line": 768,
+   "claim": "With the horizon not an input, the loop closes at tan beta 51.9: K = 2.86, epoch 1.35e16 GeV, lightest neutrino 2.24 meV, sum 61.37 meV.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C15"
+   ],
+   "why": "Survives. The run is harvested (conformance.unify.table_rows2).",
+   "proposed": "relabel STEELMAN.md line 768: run on the engine with nothing staked before it, the tan beta found by interpolation"
+  },
+  {
+   "line": 772,
+   "claim": "The join closes at tan beta 53.04 and the top's own is 48.93; one tan beta serves both when the reader's product at the join lies in [1.1663, 2.0290], and that product from the join's own diagrams is owed (campaign 136).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C14",
+    "C15"
+   ],
+   "why": "Survives. conformance.unify.join_product1.s1 says X_B = 7.823 and P-LOW fires: under MASSES-1's rule one tan beta does not serve both at this order.",
+   "proposed": "tie conformance.unify.join_product1.s1 to C14, and relabel STEELMAN.md line 772: the product was read at 7.823 (P-LOW), outside the interval, so one tan beta is open against a miss, not only owed"
+  },
+  {
+   "line": 781,
+   "claim": "RANK-JOIN-1: at 104.6 GeV the join stays open at 37 of 37 grid points; 181.0 GeV, a factor 1.731, closes it at the band's edge.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. RANK-JOIN-1 is harvested (conformance.unify.rank_join1), and its report gives RJ-MISS-HIGH.",
+   "proposed": "relabel STEELMAN.md line 781: say gate G-MONO read red and the outcome was RJ-MISS-HIGH, so the 1.731 is a number set beside a missed read"
+  },
+  {
+   "line": 789,
+   "claim": "Everything in the tower is derived, forced or owed, and what is owed comes to four edges.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10a",
+    "F10b",
+    "F12"
+   ],
+   "why": "Survives. Branch docs/f10-audit exists locally, and F10b's row in GANTT.md cites the audit's counts.",
+   "proposed": "relabel STEELMAN.md line 789: give the audit's count (94 carried, 13 owed, 16 run, 10 ruled, 7 outside, by hand and unruled) in place of \"four edges\"; add edge F10b -> F12"
+  },
+  {
+   "line": 794,
+   "claim": "The chain from the walk to the end theorems is one Lean file, EndToEnd.lean, with 125 theorems and zero errors.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10a"
+   ],
+   "why": "The 125 theorems are on main, but three more entry points sit in other files and no build was run on this reading. F10a asks for the ledger of every entry point generated by code and diffed at each merge."
+  },
+  {
+   "line": 795,
+   "claim": "The chain's theorems carry 104 named hypotheses: 36 discharged, 20 carried (10 ruled, 7 measured, 3 owed), 42 for every value, 1 run, 1 record, 4 unused; twelve EngineRead fields, each with its record.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F10a",
+    "F10b"
+   ],
+   "why": "A hand-kept ledger the hand audit disagrees with (rows 14, 15, 55, 63 owed; R9 not a read; R10 without a gate; 36 binders not in it). F10a and F10b ask for exactly the generated ledger and the verdicts."
+  },
+  {
+   "line": 805,
+   "claim": "The whole hop, three, is forced; a contact turns the walk exactly when its kick is proportional to the mode; a contact reaches the drive's frames at 172,800 of 172,800.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F3a"
+   ],
+   "why": "kick_proportional_is_turn proves one direction only, and the line says \"exactly when\". F3a (G6) asks to prove in Lean what a contact must do to be that turn at every mode. The run is harvested."
+  },
+  {
+   "line": 805,
+   "claim": "Light's one-loop response on the beat carries a logarithm of -1.845477 from 35 of 36 slower cones; the read removes it, leaving -0.151 at the standing read.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B1"
+   ],
+   "why": "Survives. conformance.unify.hand1_stage1.s1 reads L = -1.92640, within 5 % of -1.845477 on all six pairs. The hit is called under amendments 5 and 6 (s1_2), and no GANTT row names HAND-1.",
+   "proposed": "tie conformance.unify.hand1_stage1.s1_2 to B1 as the read that checks the derived logarithm"
+  },
+  {
+   "line": 805,
+   "claim": "The instrument is on the silicon: light's integrand bit for bit on kernel and GPU at 65,536 points, driver bit for bit with Rust, single-frame zero at 8.8e-11 of bar over 108 integrals.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B1",
+    "F8"
+   ],
+   "why": "Survives. origin/hand1/kernel-lane exists, and study/forward/land.all_2026_12_18.wave_b is on record. B1's row names HAND-8 only.",
+   "proposed": "tie land.all_2026_12_18.wave_b.merges (origin/hand1/kernel-lane at f6db6910, merged at a9bbc5b4) to B1, and name the HAND-1 kernel lane's records in B1's landing"
+  },
+  {
+   "line": 805,
+   "claim": "On the first-order carrier light's price and the electron's are 0.034147230 and 0.0213699295, meeting at strength 0.946455; the one-speed contact and the compounded read are owed.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B1",
+    "B1b",
+    "B4a",
+    "F3b"
+   ],
+   "why": "HAND-6 is harvested with G-Z6 missed and the zero placed by linear interpolation. The two things owed are asked for: the compounded read is B1 (HAND-8, read off main as LIGHT-FASTER) with B1b, the carrier test B4a, the one-speed contact F3b."
+  },
+  {
+   "line": 805,
+   "claim": "Where the whole holds the hand is (3/16) d, 2.3957e-3 at full strength; the ripples ask under 1.21e-5, putting the strength within 1.96e-4 of the one-price strength, so what holds the strength is owed.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4",
+    "E1",
+    "B4a"
+   ],
+   "why": "The numbers are norm_num on HAND-6 literals and the theorems take Owed.last_write_whole (audit rows 59 and 63, owed to B4 and E1). B4 asks for the strength and the mechanism that holds the read there; E1 for the bound after the last move."
+  },
+  {
+   "line": 806,
+   "claim": "Owed on the heavy spectrum and the price: the second light scale, the mixing and its phase, the copies across colour's axis, the neutrino rows' weak read and link, the breaking of Z_4^R and the split spectrum, one tan beta for the join and the top, and 32/9 decided at 1e-6 (PRICE-FORM-2).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C3",
+    "C10",
+    "C12",
+    "C4",
+    "C23",
+    "C21",
+    "B23",
+    "B24",
+    "C15",
+    "F1"
+   ],
+   "why": "Each item has a task that asks for it: C3 the second light scale, C10 and C12 the mixing and its phase, C4 the copies across colour's axis, C23 and C21 the weak read and link, B23 and B24 the breaking and split spectrum, C15 one tan beta, F1 PRICE-FORM-2."
+  },
+  {
+   "line": 807,
+   "claim": "The write the sky keeps is the last move's, at frame 2.140e4, after the unified group breaks; sign, size, flavour walk, thermalisation and the strength's holder are owed.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "E7",
+    "E1",
+    "F10b"
+   ],
+   "why": "Saved as the derived half (steelman.l807.last_write). RipplesEpoch.lean is on main, but the frame 2.140e4 takes the measured A_s, the pivot count under H0 (audit rows 14 and 55, owed to E6 and E7) and the ruled holder. E7 asks for H(t) and T(t), E1 for the bound after the last move, F10b for the rows' verdicts."
+  },
+  {
+   "line": 807,
+   "claim": "The write the sky keeps is the last move's, at frame 2.140e4, after the unified group breaks; sign, size, flavour walk, thermalisation and the strength's holder are owed.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "D11",
+    "D8",
+    "D7",
+    "B4"
+   ],
+   "why": "The evaluation lists this claim twice; this copy is saved as the owed half (steelman.l807.excess_owed, a question). Each owed part has a task: D11 the surviving sign and magnitude, D8 the three-flavour evolution, D7 the departure from equilibrium, B4 what holds the strength."
+  },
+  {
+   "line": 816,
+   "claim": "The proton is stable at tree level behind the wall, where SUSY SO(10) gives p -> K+ nu-bar near 1e34 years.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F6",
+    "B23"
+   ],
+   "why": "ProtonWall.lean is on main, but it takes Z_4^R unbroken, which line 755 says the partners' masses break, and the rate is owed. F6 asks for the proton-decay rate and B23 for the breaking."
+  },
+  {
+   "line": 818,
+   "claim": "A charge off the thirds appears only on things in motion, at one of 27 exact shares; matter was made by step order with no CP phase, tested by campaign 117's candidate F.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "A12",
+    "D3",
+    "D5",
+    "D11"
+   ],
+   "why": "Overturned as missing. Work on the charges between words exists and is harvested: HELD-CHARGE-1 (conformance.omega.held_charge1, CAMPAIGNS.md line 1918). It finds 108 patterns in 36 groups of three, each pattern with its own exact charge, none a third alone, and every group read together leaving exact thirds. That is 36 classes, not the steelman's 27. A12's row already names this study. No task asks for the count of shares. The matter half is D3, D5 and D11.",
+   "proposed": "tie conformance.omega.held_charge1 to A12 and add to A12's row: count the exact shares a moving pattern carries (HELD-CHARGE-1 reads 36 classes of 108 patterns against the steelman's 27); relabel STEELMAN.md line 818 until the count is reconciled"
+  },
+  {
+   "line": 821,
+   "claim": "Shared with a smooth theory, so not tests: superpartners near 0.8 to 2.8 TeV with tan beta near 49, dark energy with w = -1, Majorana neutrinos.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B24",
+    "C17"
+   ],
+   "why": "Survives. HALF-1 and HIGGS-2 are harvested (conformance.unify.half1, conformance.unify.higgs2).",
+   "proposed": "relabel STEELMAN.md line 821: give the window as ONE-CONTENT-1's (833 to 2764 GeV) and say HALF-1 reads the scale under it and HIGGS-2's passing spectra have stops of 4.4 to 12.3 TeV"
+  },
+  {
+   "line": 830,
+   "claim": "The 4-grid cannot do this (its frames form a solvable group of 8); the 8-grid can.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. Study holds 48 conformance.omega.barrington4 records.",
+   "proposed": "relabel STEELMAN.md line 830: cite BARRINGTON-4 for the 8-grid half, and say the axis-only 8-grid stops at ACC^0[6]"
+  },
+  {
+   "line": 833,
+   "claim": "Two things in contact through the read's reversible form compute BQP, by Born's rule and inside the light cone.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. The BARRINGTON-3 and BARRINGTON-4 records are harvested.",
+   "proposed": "relabel STEELMAN.md line 833: state it as a placement by the cited theorems, with BARRINGTON-3 and -4 for the outside hand, Born's rule and the cone"
+  },
+  {
+   "line": 835,
+   "claim": "Turning the walk a fraction lambda further along one direction makes its speed limit there 1 + lambda; 300 patterns each move faster, 0.091683 to 0.666550 of light's speed per unit of turn, with momentum unchanged.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. conformance.omega.drift1_part1 is harvested, and driven_frame_scaled_mode is at DriveProgram.lean:110.",
+   "proposed": "relabel STEELMAN.md line 835: cite DRIFT1_RESULTS_PART1.md with its regime and the SER branch, and DriveProgram.driven_frame_scaled_mode for the momentum"
+  },
+  {
+   "line": 843,
+   "claim": "The walk's reflection against ramp time differs from the textbook's at 2,770 points; at the dip they differ by a large factor where they agree to a thousandth elsewhere, and that is the bench proposal.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives; not rechecked beyond the evaluation's reading. The read stands, but the sentence repeats a forecast that missed.",
+   "proposed": "relabel STEELMAN.md line 843 (text at 855-856): give the read, differs at 2,770 points with the depth ratio 0.005 to 119.6, in place of P14's wording"
+  },
+  {
+   "line": 844,
+   "claim": "On a chip the walk in lockstep crosses a driven slab in 128 ticks against 176, and ChipLimits.lean gives what one clock allows.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "G1"
+   ],
+   "why": "Survives. conformance/omega/array_drive1/discover/WALK_FIRST.md exists, and G1's row names three other reads.",
+   "proposed": "tie conformance/omega/array_drive1/discover/WALK_FIRST.md to G1: add the slab crossing in ticks (128 against 176) to G1's restaked reads, or say in G1's row that it is forced by the cone and needs none"
+  },
+  {
+   "line": 844,
+   "claim": "On the card, both ways: drive and skip are bit-equal to the twin on 38 processor pairs; paths run back within 1.04e-14; the skip crosses in 0.550 and the drive in 0.877 of the undriven cycles; a slower tick crosses the chain in order, rank correlation 1.0000 in 15 of 15 captures at 1.034 to 1.075 ticks a site.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "G1",
+    "G2"
+   ],
+   "why": "Survives. G1 and G2 restake campaign 133's chip reads.",
+   "proposed": "relabel STEELMAN.md line 844: '0.9999 or 1.0000', medians of discovery runs that count as zero until G1 and G2 restake them, Q-EARLY against Q-NOTHING"
+  },
+  {
+   "line": 857,
+   "claim": "The walk's own rules with a driven block from Drive.lean ran exactly on the card on 2026-12-09: bit-equal to the twin over 378 captures, the echo home within 8.9e-15, an extra step at 0.81 of a plain tick; the pilot's wall timer could not resolve a front.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "G1"
+   ],
+   "why": "G1 restakes, each alone on fresh captures, the chip-time ratio at four steps a tick and the echo, which are this line's cost of an extra step and its echo home."
+  },
+  {
+   "line": 859,
+   "claim": "A yes from ARRAY-DRIVE-1 would be the frame's drive seen in a physical medium; the staked response of the chip as a medium is not read and stays campaign 133's.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "G1",
+    "G2"
+   ],
+   "why": "G1 and G2 are campaign 133's staked chip reads: the three restaked reads, the chip-clock reads of amendments 9 to 12, line BUILD and the read ahead of the front."
+  },
+  {
+   "line": 869,
+   "claim": "The staked regulator ladder on the second instrument must read 0.02051 on the first band (LORENTZ3C_AMEND3, S11), and one term must still be enough at two loops.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Overturned as missing. A campaign asks for it: campaign 44 lists 'the staked ladder, arms N, K, V and F' (CAMPAIGNS.md line 65) and 'the regulator ladder on the GPU instrument (LORENTZ3C_STAKE.md, amendments 1 to 3) ... two loops' (line 983) as owed. LORENTZ-3C's amendment 4 arm, the reversed beat, was run (350a222f on origin/lorentz/3c) and harvested (conformance.unify.lorentz3c_reversed, S13 met). S11 and two loops are not run, and no GANTT row holds campaign 44's ladder.",
+   "proposed": "new task under F (independent checks), needs —, feeds F1, B13: campaign 44's staked regulator ladder (LORENTZ3C_AMEND3 S11, arms N, K, V, F) on the second instrument against 0.02051 on the first band, and a stake on whether one term is still enough at two loops"
+  },
+  {
+   "line": 870,
+   "claim": "The partners' loop on the beat adds 0.0103790, one number alike in the three directions at the second resolution; on the single frame the partners doubled the price.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. LORENTZ3D_PROGRESS.md and its runs are on main (9917e580). Campaign 44 lists the partners' loop as owed (CAMPAIGNS.md line 984). No GANTT row names it.",
+   "proposed": "new task under One-price mechanism, needs —, feeds B3, B13: take LORENTZ-3D's staked reading of the partners' loop on the beat, both arms, above level 2; and relabel STEELMAN.md lines 870 and 927 until it is read"
+  },
+  {
+   "line": 872,
+   "claim": "The frame's own cut has a band integral of -6.13565 at the fourth resolution, which must stay between -6.1360 and -6.1356 and close on -6.135808 = -(16/9) pi ln 3.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F1"
+   ],
+   "why": "F1 decides PRICE-FORM-2 at 1e-6, which is the run that closes the integral on -(16/9) pi ln 3 or does not."
+  },
+  {
+   "line": 875,
+   "claim": "One term cancels the slowing; without it the electron would trail light by 2.5e-3 at the record's coupling, which measurement excludes, so the term must hold to that precision and be derived from the walk.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B4",
+    "F3"
+   ],
+   "why": "B4 asks for the strength and the mechanism that holds the read at one price, and F3 (F3a in Lean, F3b on the kernel) for the contact that turns the walk: together the term derived from the walk."
+  },
+  {
+   "line": 887,
+   "claim": "The two neutral words are one moment of the walk, so the neutrino is its own antiparticle.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. NeutrinoSeesaw.majorana_allowed (line 82) states that the term is allowed. Nothing in it says the neutrino must be its own antiparticle.",
+   "proposed": "relabel STEELMAN.md line 887: the Majorana term is allowed (NeutrinoSeesaw.majorana_allowed); that the two neutral words are one moment is the reading"
+  },
+  {
+   "line": 888,
+   "claim": "The neutrino sum is 60.6 to 62.1 meV, 61.37 at the join, on a floor of 58.75 meV that every theory shares.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C21",
+    "C15",
+    "C19",
+    "C25"
+   ],
+   "why": "C21 asks for the link m1^4 = 3/(8 pi N^2) independently, C19 for the beat rows, C15 for the one tan beta that turns the band into a number, and C25 tests the absolute scale. Row 11 states the band without the owed link; that is a relabel beside the tasks."
+  },
+  {
+   "line": 890,
+   "claim": "A fit excludes the sum only when, with the gaps held, it puts it outside the range at 5 sigma in each of two independent combinations of data; a bound that also excludes 58.75 meV presses every theory alike.",
+   "class": "definition",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives; not rechecked beyond the evaluation's reading. It is a relabel for the research lead to rule on.",
+   "proposed": "relabel STEELMAN.md line 890: say the bar is ruling R4's of 2026-12-09, set after the bounds were seen, and that the clause as first staked read as met"
+  },
+  {
+   "line": 901,
+   "claim": "The hint of a changing w stands at 2.7 to 3.2 sigma, and the record's organised portion is 4 to 12 orders too small to make it.",
+   "class": "prior art",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "E16"
+   ],
+   "why": "E16 determines the organised dark-energy scaling and w(z), which is the size forced before it is read (campaign 142)."
+  },
+  {
+   "line": 905,
+   "claim": "The walk gives three copies and one heavy family (campaign 129); if nothing in the walk breaks rank one, two families stay massless (campaign 131).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C2",
+    "C3"
+   ],
+   "why": "C2 derives the rank-breaking contact and C3 determines the family turn and both light scales, which is what the line owes. No task reads K-RANK-ONE again under a rule sealed first."
+  },
+  {
+   "line": 907,
+   "claim": "RANK-JOIN-1: the one massive copy at 104.6 GeV leaves the join open and 181.0 GeV closes it at the band's edge; the three copies supply that factor as sqrt 3 = 1.732 against the 1.7307 asked.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10b",
+    "C15"
+   ],
+   "why": "Survives. The ruling of 2026-12-14 ('Just pay this') is recorded at CAMPAIGNS.md line 563. Campaign 130 holds the test, and no GANTT row does.",
+   "proposed": "tie the ruling of 2026-12-14 (ThirdShare.lean, OwedPay.lean) to F10b as a ruled row with campaign 130's read as its test; relabel STEELMAN.md line 907: the staked read missed and the factor is ruled"
+  },
+  {
+   "line": 913,
+   "claim": "The partners that give the right bottom mass must also meet the gravitino bound, the Higgs mass and the heavy-Higgs searches; the joint scan is owed (rows 8 and 13).",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "C16",
+    "C17",
+    "F7"
+   ],
+   "why": "C16 gives the Higgs mass, C17 tests the spectrum against collider, heavy-Higgs, rare-decay and relic constraints, and F7 checks one spectrum across the horizon, masses, couplings, dark matter and baryogenesis. The gravitino bound is named in no row; D13's check of the common spectrum and thermal history is where it would sit."
+  },
+  {
+   "line": 915,
+   "claim": "The read's reader is forced: one reader, kept across the beat and turned at every hop; it ends if HAND-9 reads the two prices apart at full strength beyond the bar.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B2",
+    "B4a"
+   ],
+   "why": "B2 is HAND-9's read at full strength, the run the line names, and B4a tests that carrier as one hypothesis among five with its chance staked. 'Forced' is stated ahead of both."
+  },
+  {
+   "line": 927,
+   "claim": "On the beat, with light in its first band, the interacting electron's slowing is one number, 0.0205138 per unit coupling, alike in the three directions with no regulator in it; on the single frame it was kappa = -3.063 and not alike.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F1"
+   ],
+   "why": "Survives. PRICE_FORM1_RESULTS.md is on main and harvested. The ladder is campaign 44's, now proposed under line 869.",
+   "proposed": "relabel STEELMAN.md line 927: cite PRICE_FORM1_RESULTS.md for the number and say the regulator ladder (S11) is owed; the ladder's task is proposed at line 869"
+  },
+  {
+   "line": 927,
+   "claim": "Which cut of the beat is ours is owed: the price is 0.0205 for five sub-steps and 0.0187 for six.",
+   "class": "owed",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "F2"
+   ],
+   "why": "F2 completes the 2,048-cut census (campaign 113), which prices every cut at every start. The six-sub-step price in the line should read 0.0186."
+  },
+  {
+   "line": 927,
+   "claim": "Light's own one-loop response on the beat carries a logarithm of -1.845 from 35 slow cones, and the read that leaves the origin alone takes it to -0.151 at the record's standing read.",
+   "class": "derived, unchecked",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "B4a"
+   ],
+   "why": "Survives. conformance.unify.hand1_stage1.s1 reads -1.92640, within 5 %, under amendments 5 and 6. It is under no GANTT row.",
+   "proposed": "tie conformance.unify.hand1_stage1.s1 to B4a as its premise for 'light is its only massless thing'; relabel STEELMAN.md line 927 to cite HAND-1's read (-1.926, within 5 %) in place of Contact.lean"
+  },
+  {
+   "line": 929,
+   "claim": "A breaking that gives the partners their masses carries R-charge 2, keeps every dimension-four term forbidden and opens the dimension-five term and 10 10 at the breaking's size (EndToEnd.wall_symmetry), converging with Lee, Raby, Ratz et al. (2011); the breaking's size is owed.",
+   "class": "derived, checked",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "B23",
+    "B24"
+   ],
+   "why": "B23 derives the breaking of Z_4^R and B24 determines its scale and the split spectrum: the size the line owes. The ruled boundary is F10b's row 68."
+  },
+  {
+   "line": 930,
+   "claim": "The origin of matter sits at 3.91 times the reheating bound for a cell of one Planck length and 1.34 times at the measured step of 3.53, and from an empty bath at that bound the excess reverses sign.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "E7",
+    "D11"
+   ],
+   "why": "E7 determines T(t) for both matter and sky, which places the origin against the bound, and D11 establishes the surviving sign and magnitude."
+  },
+  {
+   "line": 930,
+   "claim": "Derived and run: the first frame's write fills the heaviest state, 0.99838 of the filled excess, 0.99832 on the kernel (FirstFillRate.lean, FILL-WRITE-1); what holds the read's strength from the last move on, and the walk's own gravitational waves, are owed.",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "E1",
+    "B4",
+    "E9"
+   ],
+   "why": "Survives. conformance.omega.fill_write1 is harvested. E1, B4 and E9 hold the owed clauses.",
+   "proposed": "relabel STEELMAN.md line 930: 0.99838 is a written derivation on the ruled occupation rule, checked by FILL-WRITE-1's 0.99832; FirstFillRate.lean proves the deficit window"
+  },
+  {
+   "line": 933,
+   "claim": "The model's arithmetic agrees with the standard Boltzmann treatment to a ratio of 0.83 to 0.90 (BARYO_REPRO0_RESULTS.md).",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [],
+   "why": "Survives. conformance.baryo.baryo_repro0 is harvested, and a Study record ties it to F9 (holon.use.f9.conformance.baryo.baryo_repro0). D8 and D9 do not ask for the comparison.",
+   "proposed": "relabel STEELMAN.md line 933: 'reproduces the arithmetic 10 to 17 % below the paper's formula, after two amendments'"
+  },
+  {
+   "line": 935,
+   "claim": "The size of a cell is derived, with nothing owed: the step holds one word counted whole, 4 sqrt(ln 2) = 3.330 Planck lengths, and the cell is a third of it, 1.110, inside the measured 1.08 to 1.24.",
+   "class": "theory",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "F10b"
+   ],
+   "why": "Survives. cell_from_one_word (EndToEnd.lean:828) rests on the ruling. CELL-BEAT-3, which would test it, is untied.",
+   "proposed": "tie CLOSED_GROUP.md:297's ruling to F10b: count cell_from_one_word (audit rows 26, 29) as ruled and give it its test; relabel STEELMAN.md line 935"
+  },
+  {
+   "line": 938,
+   "claim": "One outside reader rebuilt the code on his own machines on 2 December 2026 and confirmed the proofs (1,257 declarations), the kernel's gates (32 of 32) and the engine's tests (306); no physics result has been reproduced outside.",
+   "class": "measured, tentative",
+   "needs_work": true,
+   "verdict": "covered",
+   "tasks": [
+    "IV · M2 (DISC-10–DISC-13)"
+   ],
+   "why": "Overturned. GANTT.md holds the work in the manuscript lane: row IV · M2, keyed DISC-10 to DISC-13 (line 63), has the completion check 'Reproduce a principal return independently', and line 69 repeats it. That lane sits outside the 112 research IDs, but it is a keyed row of the plan, not a missing task.",
+   "proposed": ""
+  },
+  {
+   "line": 939,
+   "claim": "Of 3,851 spectra, 3,440 pass the coloured-partner cut and 2,263 have a neutral lightest partner; the window is 833 to 2,764 GeV (ONE_CONTENT1_RESULTS.md).",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "C17"
+   ],
+   "why": "Survives. conformance.unify.spectrum1 and one_content1 are harvested.",
+   "proposed": "relabel STEELMAN.md line 939: cite SPECTRUM1_RESULTS.md and SCAN_EIGHT_PI1_RESULTS.md for the counts, name the window's regime, and give S5's miss"
+  },
+  {
+   "line": 941,
+   "claim": "The charge of a word is exact, and between the words the charge is derived (HELD_CHARGE1_RESULTS.md).",
+   "class": "measured",
+   "needs_work": true,
+   "verdict": "mislocated",
+   "tasks": [
+    "A12"
+   ],
+   "why": "Survives. conformance.omega.held_charge1 is harvested, and its rule MS-2 failed (988 of 4,251 pairs), as A12's row says.",
+   "proposed": "relabel STEELMAN.md line 941: a written derivation confirmed by a staked run; the Lean beside it is turn algebra"
+  }
+ ],
+ "tasks_with_no_claim_tied": [
+  {
+   "task": "A4a",
+   "kind": "infrastructure",
+   "why": "Kernel lane. Computes the depth d* that 1e-6 asks; it sets what A4 contracts to and so serves every common-read claim (A4, A6 and the B/C reads behind them; steelman line 83 'owed: finite-density read on kernel_relational_simd.wasm'). No steelman line names a depth or a pair-transfer bound."
+  },
+  {
+   "task": "A1",
+   "kind": "infrastructure",
+   "why": "Kernel lane. Spin rotations applied in place of stored products, equal to travel_blocks within 1e-13. A memory saving for A4; no steelman line names it. Serves the same finite-density reads as A4a."
+  },
+  {
+   "task": "A2",
+   "kind": "infrastructure",
+   "why": "Kernel lane. Streaming layers through a fixed arena tile, byte-identical on 1, 2 and 4 workers. Makes L = 24 fit; serves A4 and every claim read at L = 24. Steelman is silent on arena or tiling."
+  },
+  {
+   "task": "A3",
+   "kind": "infrastructure",
+   "why": "Kernel lane. Contact factors built once and reused, bit-identical. Cost saving for A4 and the population jobs; no steelman claim."
+  },
+  {
+   "task": "A9a",
+   "kind": "serves nothing the steelman says",
+   "line": 109,
+   "why": "Reading: the steelman is silent on something the plan thinks matters. No steelman line states the walkers' statistics (labelled, fermionic or bosonic) or the modes per cell; line 109 speaks of 'one ... Floquet field operator' and line 56 of 'symmetric occupations' as if this were settled. The plan puts it at the head of its longest chain (32 of M4's other 52 parts sit behind A9a). A9b, the next part, has one claim tied."
+  },
+  {
+   "task": "A7a",
+   "kind": "serves a claim the pass missed",
+   "line": 56,
+   "why": "Line 56: 'Causal folding, symmetric occupations and pair returns let us check larger systems against smaller exact calculations'; also line 98 (paper IV: 'causal folding and controlled many-body returns'). A7a is the controlled reduction with its error bound for the charged insertion. The row records evidence against the line: folding does not compress a nonuniform source (order 18 for one term at L = 24)."
+  },
+  {
+   "task": "A7b",
+   "kind": "infrastructure",
+   "line": 98,
+   "why": "Gauge and cone lane. The transverse-link reduction and local current that B8 and B10 read; it serves the claims tied to those (line 110, the Hessian K_mu_nu and Z_B/Z_E). Same line 98 phrase 'controlled many-body returns' covers it loosely, but no steelman line names a local current or a two-derivative link response."
+  },
+  {
+   "task": "A8a",
+   "kind": "infrastructure",
+   "line": 938,
+   "why": "Verification, serving every M3 charged-lane claim read on the common instrument. Independent-implementation replay with planted omissions and commit-and-command for each published number. Nearest steelman line is 938 (question 12, 'No outside check ... owed: a physics result reproduced by someone outside'), which is a person outside, not a second implementation."
+  },
+  {
+   "task": "A8b",
+   "kind": "infrastructure",
+   "line": 938,
+   "why": "Same check as A8a for the transverse reduction; serves the M4 gauge and cone claims (B8, B10, B11, B13). Not named by a steelman line."
+  },
+  {
+   "task": "A13b",
+   "kind": "serves a claim the pass missed",
+   "line": 109,
+   "why": "Line 109: 'C1-C3 (Unified microscopic operator & continuum control)'. A13b is the existence and interchange of the long-time, infinite-volume and continuum limits; A13a (the limit order) has two claims tied, the existence proof none. Also behind line 83's FINITE-VOLUME-DRIFT."
+  },
+  {
+   "task": "B17b",
+   "kind": "infrastructure",
+   "line": 110,
+   "why": "Gauge lane. Fixes Tr_R(T^a T^b), link normalization and measure, reproducing sin^2 theta_W = 3/8 at the embedding. It is the convention B19, B21 and B26 stand on (line 110 'alpha_R^-1 = 4 pi Z_kin'; line 650 the 8 pi and sin^2 theta_W = 0.2317). The steelman never states 3/8 itself; its only '3/8' (line 422) is sqrt(3/8 pi) in the join arithmetic."
+  },
+  {
+   "task": "B6",
+   "kind": "serves nothing the steelman says",
+   "line": 927,
+   "why": "Reading: the steelman is silent on something the plan thinks matters. The steelman speaks of 'the interacting electron' and a massive charged pole throughout (lines 72, 99, 927) and has no word on gapped versus nodal, the boundary winding 3, or the shifted minimum at k_y = pi/288. The row records that in the equal-copy sector the origin is not a massive rest point, so whether the charged carrier is gapped is an open decision the steelman does not carry."
+  },
+  {
+   "task": "B11",
+   "kind": "infrastructure",
+   "line": 110,
+   "why": "Gauge and cone lane gate: Ward identities green before any B8, B9 or B10 read counts. Serves the claims at line 110 (gapless c_gamma^2 = Z_B/Z_E) and line 59. The steelman has no mention of Ward identities, and is silent on the red static Ward zero on record (K_xx(0,0) = -136.23 at L = 6)."
+  },
+  {
+   "task": "B9",
+   "kind": "serves a claim the pass missed",
+   "line": 59,
+   "why": "Lines 58-59: 'a common cone is equivalent to Z_x,s Z_E = Z_B Z_t,s for each species'. B9 extracts Z_t,s and Z_x,s, two of the four quantities in that equality; the pass likely tied the line only to B13/B14 (residual and limit)."
+  },
+  {
+   "task": "B14a",
+   "kind": "infrastructure",
+   "line": 59,
+   "why": "Cone lane. The Lean definition of the species set S that 'for each species' (line 59) ranges over; B13, B14 and B16 take it. A definition, not a claim of its own."
+  },
+  {
+   "task": "B16a",
+   "kind": "infrastructure",
+   "line": 105,
+   "why": "Cone lane lemma that B16 goes through (B16 has two claims tied). Worth flagging: line 105 lists isotropic_cone_iff and cyclic_reflection_forces_isotropy as proved, with exact cyc and refl; the row says the record finds those symmetries broken on the walks read, so the quantitative version with a residual delta is needed. The steelman is silent on that gap."
+  },
+  {
+   "task": "B18",
+   "kind": "serves a claim the pass missed",
+   "line": 59,
+   "why": "Lines 59-60: 'Independent transverse stiffnesses make the gauge measurement essential'; line 110 'gapless c_gamma^2 = Z_B/Z_E'. B18 establishes positive transverse stiffness. B19, joined to it in one row, has two claims tied."
+  },
+  {
+   "task": "B20",
+   "kind": "serves a claim the pass missed",
+   "line": 386,
+   "why": "Lines 378 and 386 ('the parity rule that yields one anomaly-free generation is an identity of the walk'), line 618 ('the anomaly-free Z_4^R charges'). Those are statements at the level of the word table; B20 is anomaly consistency and the interaction correspondence for the dynamical gauge theory, which the steelman does not separately state. Weak tie: could also be read as work the steelman does not claim."
+  },
+  {
+   "task": "B27",
+   "kind": "serves a claim the pass missed",
+   "line": 110,
+   "why": "Line 110: 'alpha_R^-1 = 4 pi Z_kin + running'; line 650: 1/alpha_U = 8 pi 'derived at the cell ... and carried without running to the meeting scale'; line 626 concedes 'the running of the couplings is a numerical calculation and is not in Lean'. B27 is the proof of normalization, matching and running."
+  },
+  {
+   "task": "C5",
+   "kind": "serves a claim the pass missed",
+   "line": 111,
+   "why": "Line 111: 'projected resolvent Schur complements Sigma_u(z), Sigma_d(z) in a shared weak-current basis for CKM'. C5 is the shared weak-current basis."
+  },
+  {
+   "task": "C6",
+   "kind": "infrastructure",
+   "line": 111,
+   "why": "Flavour lane. Propagating three source columns is the computation between C5's basis and C7's Schur complements; it serves the line-111 claims tied to C8-C12. Not named by any line."
+  },
+  {
+   "task": "C7",
+   "kind": "serves a claim the pass missed",
+   "line": 111,
+   "why": "Line 111 names the Schur complements Sigma_u(z), Sigma_d(z) directly."
+  },
+  {
+   "task": "C13",
+   "kind": "infrastructure",
+   "line": 83,
+   "why": "Flavour lane controls (conjugate, equal-charge, zero-contact, copy-blind) that gate C11 and C12; they serve the CP and mixing claims (line 83 'owed: finite-density CP read', line 653 'owed: the size of that phase'). The steelman names no such controls."
+  },
+  {
+   "task": "C11",
+   "kind": "serves a claim the pass missed",
+   "line": 111,
+   "why": "Line 111: 'scale-invariant J'; line 653: 'the mixing keeps its phase ... owed: the size of that phase, campaign 135'. C11 compares the Jarlskog invariants from the commutator and the mixing quartet; C12 after it has six claims tied."
+  },
+  {
+   "task": "C22",
+   "kind": "serves a claim the pass missed",
+   "line": 165,
+   "why": "Lines 164-166: the rule's rows hold four finite masses; 'which three the weak force reads is owed: the weak read of the rows off the corners' (campaign 118). Constructing the neutral sources is that weak read. C23 and C24 after it are tied."
+  },
+  {
+   "task": "C27",
+   "kind": "infrastructure",
+   "line": 165,
+   "why": "Neutrino lane check: branch identity, degeneracy controls and convergence for C23-C25, serving the gap-ratio and absolute-scale claims (lines 72, 162-166, 655). No steelman line names it."
+  },
+  {
+   "task": "C26",
+   "kind": "serves nothing the steelman says",
+   "line": 419,
+   "why": "Reading: the plan carries work the steelman does not claim. The steelman has no PMNS or lepton mixing angles anywhere: line 111 lists CKM, J and neutrino masses; row 652 has only quark mixing (as measured); line 419 says only that no phase in the neutrino mixing is used. C28 takes C26 as a prerequisite, so the plan treats it as required for 18/18 while the scorecard has no row for it."
+  },
+  {
+   "task": "D1",
+   "kind": "serves a claim the pass missed",
+   "line": 112,
+   "why": "Line 112: 'physical baryon-number commutator [U, B] != 0'. D1 defines B; D3, which exhibits the commutator, has five claims tied."
+  },
+  {
+   "task": "D2",
+   "kind": "infrastructure",
+   "line": 112,
+   "why": "Matter lane definition: the charge-changing channels D3 and D5 run on. Serves the line-112 claims ('CP-paired few-body reaction asymmetry'). Not itself a steelman statement."
+  },
+  {
+   "task": "D4",
+   "kind": "serves a claim the pass missed",
+   "line": 112,
+   "why": "Line 112 'CP-paired few-body reaction asymmetry' needs physical CP defined; line 648 claims the walk's own CPT map 'at every wave number keeps the travel and every read' (WalkCPT.cpt_travel, cpt_read). D4 is that definition on the interacting walk."
+  },
+  {
+   "task": "E2",
+   "kind": "serves a claim the pass missed",
+   "line": 113,
+   "why": "Line 113: 'C10-C12 (Row 18): emergent gravitational dynamics'. E2 is the effective metric. Apart from line 113 the steelman has no metric and gravity appears only in passing (line 702)."
+  },
+  {
+   "task": "E4",
+   "kind": "serves a claim the pass missed",
+   "line": 113,
+   "why": "Line 113 'emergent gravitational dynamics': E4 derives the gravitational equations and their normalization. The steelman uses Planck lengths and the horizon throughout (lines 73, 657) without a line deriving the equations."
+  },
+  {
+   "task": "E6",
+   "kind": "serves a claim the pass missed",
+   "line": 113,
+   "why": "Line 113 'cosmological background'. Line 618 lists 'the standard expansion law' among published work reproduced, so a(t) is currently taken, not derived; E6 is the derivation. E7 after it has six claims tied."
+  },
+  {
+   "task": "E8",
+   "kind": "serves a claim the pass missed",
+   "line": 112,
+   "why": "Line 112: 'washout and freeze-out -> eta_B ~ 6.1e-10'. E8 connects the one thermal history to freeze-out."
+  },
+  {
+   "task": "D10",
+   "kind": "serves a claim the pass missed",
+   "line": 112,
+   "why": "Line 112 'washout and freeze-out'; line 932 (question 6) draws 'the dilution' within 15 % as an input. D10 propagates dilution, entropy and freeze-out; D11 after it has eight claims tied."
+  },
+  {
+   "task": "E12",
+   "kind": "serves a claim the pass missed",
+   "line": 113,
+   "why": "Line 113 'perturbations, and observable transfer'; line 937 owes 'the bound recomputed with the frame's own perturbations (campaign 58)'. E12 justifies the transfer equations."
+  },
+  {
+   "task": "E13",
+   "kind": "serves a claim the pass missed",
+   "line": 113,
+   "why": "Line 113 'observable transfer'; row 660 (the early universe and its ripples: n_s, r) is the scorecard row the spectra would bear on. The steelman states no temperature or polarization spectrum of its own."
+  },
+  {
+   "task": "E14",
+   "kind": "serves a claim the pass missed",
+   "line": 937,
+   "why": "Line 937: 'The frame's background as one point fits the survey's distances at p = 0.153 ... owed: the bound recomputed with the frame's own perturbations'. E14 is the comparison with covariance, nuisance terms and cosmic variance."
+  },
+  {
+   "task": "E15",
+   "kind": "infrastructure",
+   "line": 898,
+   "why": "Gravity and sky lane check against independent CMB and supernova data; it serves the sky claims at rows 657 (w = -1), 660 (ripples) and the end conditions at lines 898 and 928 (a changing w at 5 sigma in two independent combinations). No line names the test itself."
+  },
+  {
+   "task": "F11",
+   "kind": "serves a claim the pass missed",
+   "line": 85,
+   "why": "Line 85: 'The chain is one theorem, EndToEndShort.short_chain ... every hypothesis is counted in END_TO_END.md'; lines 794-800: EndToEnd.lean, 125 theorems, 104 named hypotheses, 36 discharged, 20 carried, 3 owed. F11 assembles the cell-to-sky theorem; F12 after it has three claims tied."
+  },
+  {
+   "task": "G3",
+   "kind": "serves a claim the pass missed",
+   "line": 853,
+   "why": "Lines 853-855: 'Five bench targets are named ... an echo'; line 838 names campaigns 110 to 112; line 846 'driven or skipped paths run back to the start within 1.04e-14'. G3 (campaign 112) is the echo read against distance from the walls and ticks, with the cost of one disturbance, which the steelman does not yet give."
+  },
+  {
+   "task": "G5",
+   "kind": "serves nothing the steelman says",
+   "line": 846,
+   "why": "Reading: the plan carries work the steelman does not claim. The steelman reports the skip as a card read (lines 845-847: crosses in 0.550 of the undriven cycles) and the four hop speeds Drive.lean proves (line 841). It makes no statement about which walkers can meet inside a skip block or that the block is the plain walk on every second cell, and campaign 148 is not named in it."
+  },
+  {
+   "task": "G6",
+   "kind": "serves a claim the pass missed",
+   "line": 805,
+   "why": "Not a separate task: the G table says G6 is F3a, which has two claims tied under that ID. The claim is the hand's owed edge, line 805: 'Owed is the contact whose kick is proportional to the mode' (ForcedThree.kick_proportional_is_turn). Count it with F3a, not as untied work."
+  },
+  {
+   "task": "G7",
+   "kind": "serves a claim the pass missed",
+   "line": 805,
+   "why": "Line 805, the hand: 'a contact reaches the drive's frames on the kernel (DRIVE-PROGRAM-1)' and 'Owed is the contact whose kick is proportional to the mode, with the size that gives the electron and light one speed'. G7 is the run that tests F3's contact against the driven frame at mode k."
+  },
+  {
+   "task": "G9",
+   "kind": "serves nothing the steelman says",
+   "line": 854,
+   "why": "Reading: the plan carries work the steelman does not claim. Reversing only the tagged walker on the two-walker kernel appears nowhere in the steelman; the nearest lines are the echo bench target (854) and the full-reversal returns (846, 862), which are G9's control, not its question. Campaign 148 is not named in the steelman."
+  }
+ ],
+ "proposed_forward_edges": [
+  {
+   "n": 1,
+   "kind": "NEW TASK",
+   "proposal": "Section A (microscopic foundations, campaign 90) · Requires A9a · feeds A10, B17a · Deliverable: run one walk that carries the beat sector b and the step count k together, and read on it the 16 states as nodes times sectors and the charge at each node's corner bits. Missing; load-bearing.",
+   "steelman_lines": [
+    381,
+    381
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "NEW TASK",
+   "proposal": "Verification · Requires — · feeds A12, B17a · Deliverable: state and prove in Lean that the charge carrier's answer in the limit T to infinity is cum_k(p)/Phi_k under the stake's five hypotheses, with the read's direction dropping out. Missing; load-bearing.",
+   "steelman_lines": [
+    331
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "NEW TASK",
+   "proposal": "Section G (campaign 100) · Requires — · feeds A10 · Deliverable: stake and read the one-of-each colour set against uneven drives over a grid of axes, shapes and strengths, and derive what in the walk makes one-of-each the only sets seen, or prove none does at a stated reach. Missing; load-bearing.",
+   "steelman_lines": [
+    303
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "NEW TASK",
+   "proposal": "Verification · Requires — · feeds A12 · Deliverable: extend HeldPatterns.lean with the 36 one-place shares and their count of 27 distinct values, checked against held_charge1/exact_32.txt. Missing; not load-bearing.",
+   "steelman_lines": [
+    349
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "NEW TASK",
+   "proposal": "Verification · Requires — · feeds B17a · Deliverable: add to Forced.lean the symmetric step's statement (quasi-energy 0 at every node, chirality -1 exactly at odd corner parity, so the forced label is the beat against the chirality). Missing; not load-bearing.",
+   "steelman_lines": [
+    385
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "NEW TASK",
+   "proposal": "Verification (M1) · Requires — · feeds F11 and manuscript lane I · Deliverable: check independently, with hypotheses stated, the analytic proofs of papers I and II that have no Lean counterpart (DISC-01 outer conjugacy and the inner offset at every d, DISC-02 all-L census with its multiplicities and the 3L-2 count, DISC-03's 24 of 48, DISC-04-weight's reweighting). Alternative: give manuscript lanes I and II task IDs so the check is held by ID.",
+   "steelman_lines": [
+    31,
+    32,
+    36,
+    42,
+    43,
+    237,
+    265
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "NEW TASK",
+   "proposal": "Section F (independent checks) · Requires — · feeds F1, B13 · Deliverable: campaign 44's staked regulator ladder for LORENTZ-3C on the GPU instrument (plants, S11 and S12 of amendment 3, arms N, K, V, F) against 0.02051 on the first band, a stake on whether one term is still enough at two loops, and LORENTZ3C_ROUTE_R harvested into Study. Alternative from the row at line 71: tie the owed ladder to F1 as a cross-check, with no new task.",
+   "steelman_lines": [
+    513,
+    522,
+    869,
+    71
+   ]
+  },
+  {
+   "n": 8,
+   "kind": "NEW TASK",
+   "proposal": "Section F (independent checks) · Requires — · feeds F1, F11 · Deliverable: check the one-loop geometry notes (conformance/unify/lorentz3c_runs/geometry RESIDUE1 to RESIDUE3, REGION, and NODES beyond what NoLogAtOne.lean holds: the six axis points' residues, the origin's zero, the first band's region and volume, the cyclic cancellation, the readout law) in Lean or by an exact replay that shares no code with the notes' own scripts.",
+   "steelman_lines": [
+    495,
+    503,
+    508,
+    518
+   ]
+  },
+  {
+   "n": 9,
+   "kind": "NEW TASK",
+   "proposal": "Section F, feeds F7 (row at line 525), or section B one-price mechanism, feeds B3, B13 (row at line 870); the two rows place it differently · Requires — · Deliverable: read LORENTZ-3D, the partners' loop on the beat, at its staked level 4 on both arms with its plants, and harvest it into Study.",
+   "steelman_lines": [
+    525,
+    870
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "NEW TASK",
+   "proposal": "Section E (gravity and sky) · Requires — · feeds E4, F7 · Deliverable: finish CELL-BEAT-3 (campaign 38, branch unify/cell-beat1) and read the entropy the wall's cell holds against ln 16 over three.",
+   "steelman_lines": [
+    612,
+    612
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "NEW TASK",
+   "proposal": "Section D (matter) · Requires — · feeds D5, D7 · Deliverable: check paper 6's first-order law with remainder in Lean beside step 5, or carry it with premises (a) to (c) into the paper that cites it.",
+   "steelman_lines": [
+    414
+   ]
+  },
+  {
+   "n": 12,
+   "kind": "NEW TASK",
+   "proposal": "F12a · Requires F10b · feeds F12 · Deliverable: give each of the 18 score rows the word its present evidence supports, from study/forward/steelman_evaluation.json and the audit's mislabels, for the research lead's ruling.",
+   "steelman_lines": [
+    662
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "NEW TASK",
+   "proposal": "Verification (M1) · Requires — · feeds manuscript lane I · Deliverable: read Cedzich, Joye, Werner and Werner in full and record the search for the offset family.",
+   "steelman_lines": [
+    246
+   ]
+  },
+  {
+   "n": 14,
+   "kind": "NEW EDGE",
+   "proposal": "F10b -> F12 (and F10b -> F12a -> F12 if 12 is taken): the score and \"what is owed\" are set from the audit's count.",
+   "steelman_lines": [
+    789,
+    662
+   ]
+  },
+  {
+   "n": 15,
+   "kind": "NEW EDGE",
+   "proposal": "Land engine/kernel/L2GPU_NATIVE_RESULTS.md (26fa88a5, 67f277a6, on origin/kernel/l2-build) on main -> F1, F2, before either read.",
+   "steelman_lines": [
+    176
+   ]
+  },
+  {
+   "n": 16,
+   "kind": "NEW EDGE",
+   "proposal": "Land conformance/omega/one_read1/REFEREE_GATES.md (origin/omega/one-read1-run) on main -> F9; F9's row to name the M1 replays.",
+   "steelman_lines": [
+    202
+   ]
+  },
+  {
+   "n": 17,
+   "kind": "RE-TIE",
+   "proposal": "conformance.unify.hop_read1.s1 (HOP-READ-1) to B4a.",
+   "steelman_lines": [
+    75
+   ]
+  },
+  {
+   "n": 18,
+   "kind": "RE-TIE",
+   "proposal": "ASTRA_SCREEN1_RESULTS_2026-12-15.md to B4a: add the interior placements PAIR_A and PAIR_B to B4a's carriers, the zero-set scan staked as a kernel read before any price.",
+   "steelman_lines": [
+    77
+   ]
+  },
+  {
+   "n": 19,
+   "kind": "RE-TIE",
+   "proposal": "conformance.unify.break_rank_one1_d7 (N = 512 row) and break_rank_one1_d8 (branch unify/break-rank-one1-run) to C2 as the sealed re-read of rank one; harvest KEYSTONE-1 (stake, amendment 1, read, ruling of 2026-12-07) into Study. The rows disagree on whether BREAK-RANK-ONE-1 is already harvested (line 119 says yes, lines 460 and 649 say no); settle that first.",
+   "steelman_lines": [
+    119,
+    460,
+    649
+   ]
+  },
+  {
+   "n": 20,
+   "kind": "RE-TIE",
+   "proposal": "lean/CIRISHolon/SixSpin.lean to C3: import it at the root and prove the second-order elimination that LightFamilies.lean's header states.",
+   "steelman_lines": [
+    120
+   ]
+  },
+  {
+   "n": 21,
+   "kind": "RE-TIE",
+   "proposal": "The washout at rank one, K = 0.745, to D9, and the fate and fill of the two uncoupled heavy copies to C2: add both to the rows' deliverables.",
+   "steelman_lines": [
+    132
+   ]
+  },
+  {
+   "n": 22,
+   "kind": "RE-TIE",
+   "proposal": "conformance.omega.first_heat1_amend1 to D7 and D11.",
+   "steelman_lines": [
+    138
+   ]
+  },
+  {
+   "n": 23,
+   "kind": "RE-TIE",
+   "proposal": "conformance.omega.first_heat3_cell to E7 (the thermal history it assumes), E10 (its r = 4.8e-73) and D11.",
+   "steelman_lines": [
+    145
+   ]
+  },
+  {
+   "n": 24,
+   "kind": "RE-TIE",
+   "proposal": "conformance.omega.first_fill1 to D7: add to its row the filling rate at the first frame against the expansion, with the gauge-class rates that have to supply 428 times the published rate.",
+   "steelman_lines": [
+    148
+   ]
+  },
+  {
+   "n": 25,
+   "kind": "RE-TIE",
+   "proposal": "conformance/omega/FIRST_HEAT2_STAKE.md (lines 26-52, arm B) to E11.",
+   "steelman_lines": [
+    155
+   ]
+  },
+  {
+   "n": 26,
+   "kind": "RE-TIE",
+   "proposal": "conformance.unify.nu_pass2 to C19.",
+   "steelman_lines": [
+    163
+   ]
+  },
+  {
+   "n": 27,
+   "kind": "RE-TIE",
+   "proposal": "CIRISOntology scratchpad/HOLONOMY_RENT_PREREG.md and HOLONOMY_RENT_RESULTS.md to G4: bring them into conformance with the freeze order shown, then harvest.",
+   "steelman_lines": [
+    174
+   ]
+  },
+  {
+   "n": 28,
+   "kind": "RE-TIE",
+   "proposal": "conformance.omega.one_read1.s1_2 to F8 and F9: F8's row to count ONE-READ-1's five kernels against the Rust referee, and the harvest to settle \"sealed\" from the stake's freeze commit and amendments 5, 7 and 8.",
+   "steelman_lines": [
+    214
+   ]
+  },
+  {
+   "n": 29,
+   "kind": "RE-TIE",
+   "proposal": "conformance/unify/lorentz3c_runs/geometry/NODES.md and papers/CLAIMS.tsv DISC-03 to manuscript lane II · M1, its completion check widened to the 36-node set and the frame's 48 in Lean.",
+   "steelman_lines": [
+    343
+   ]
+  },
+  {
+   "n": 30,
+   "kind": "RE-TIE",
+   "proposal": "Campaign 100b's cadence and turned-mode run to B4a.",
+   "steelman_lines": [
+    564
+   ]
+  },
+  {
+   "n": 31,
+   "kind": "RE-TIE",
+   "proposal": "conformance/unify/TABLE_ROWS1_NOTE.md lines 96-100 to F7: add to F7's row the densities and equality worked from eta, with F5 and D12 as inputs.",
+   "steelman_lines": [
+    718
+   ]
+  },
+  {
+   "n": 32,
+   "kind": "RE-TIE",
+   "proposal": "conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt and YUKAWA_ORIGIN_REFINE.txt to B3; name PARTNER-SPEED-1's G-ORIGIN, G-LOCAL and G-IR in B3's row as their staked form.",
+   "steelman_lines": [
+    751
+   ]
+  },
+  {
+   "n": 33,
+   "kind": "RE-TIE",
+   "proposal": "conformance.unify.join_product1.s1 (X_B = 7.823, P-LOW) to C14.",
+   "steelman_lines": [
+    772,
+    433
+   ]
+  },
+  {
+   "n": 34,
+   "kind": "RE-TIE",
+   "proposal": "conformance.unify.hand1_stage1.s1_2 to B1 as the read that checks the derived logarithm, and hand1_stage1.s1 to B4a as its premise for \"light is its only massless thing\".",
+   "steelman_lines": [
+    805,
+    927
+   ]
+  },
+  {
+   "n": 35,
+   "kind": "RE-TIE",
+   "proposal": "land.all_2026_12_18.wave_b.merges (origin/hand1/kernel-lane at f6db6910, merged at a9bbc5b4) to B1; name the HAND-1 kernel lane's records in B1's landing.",
+   "steelman_lines": [
+    805
+   ]
+  },
+  {
+   "n": 36,
+   "kind": "RE-TIE",
+   "proposal": "conformance.omega.held_charge1 to A12, adding to A12's row: count the exact shares a moving pattern carries (HELD-CHARGE-1 reads 36 classes of 108 patterns against the steelman's 27).",
+   "steelman_lines": [
+    818
+   ]
+  },
+  {
+   "n": 37,
+   "kind": "RE-TIE",
+   "proposal": "conformance/omega/array_drive1/discover/WALK_FIRST.md to G1: add the slab crossing in ticks (128 against 176) to G1's restaked reads, or say in G1's row that it is forced by the cone and needs none.",
+   "steelman_lines": [
+    844
+   ]
+  },
+  {
+   "n": 38,
+   "kind": "RE-TIE",
+   "proposal": "The ruling of 2026-12-14 (ThirdShare.lean, OwedPay.lean) to F10b as a ruled row with campaign 130's read as its test.",
+   "steelman_lines": [
+    907
+   ]
+  },
+  {
+   "n": 39,
+   "kind": "RE-TIE",
+   "proposal": "CLOSED_GROUP.md:297's ruling to F10b: count cell_from_one_word (audit rows 26, 29) as ruled and give it its test (CELL-BEAT-3, item 10).",
+   "steelman_lines": [
+    935,
+    612
+   ]
+  },
+  {
+   "n": 40,
+   "kind": "RELABEL",
+   "proposal": "An identification stated as a result: mark it as the reading it is. STEELMAN.md lines 23, 69, 199, 355, 381, 387, 390, 512, 585, 600, 729, 887, 941 (15 rows; each row's wording is in the json).",
+   "steelman_lines": [
+    23,
+    69,
+    69,
+    199,
+    355,
+    381,
+    381,
+    387,
+    390,
+    512,
+    585,
+    600,
+    729,
+    887,
+    941
+   ]
+  },
+  {
+   "n": 41,
+   "kind": "RELABEL",
+   "proposal": "\"Derived\" or \"proved\" that rests on a ruling, a given model or a hand-entered table: say which. STEELMAN.md lines 70, 150, 171, 198, 343, 471, 474, 610, 612, 645, 651, 657, 673, 753, 789, 907, 930, 935 (20 rows; each row's wording is in the json).",
+   "steelman_lines": [
+    70,
+    150,
+    171,
+    198,
+    343,
+    471,
+    474,
+    610,
+    612,
+    612,
+    612,
+    645,
+    651,
+    657,
+    673,
+    753,
+    789,
+    907,
+    930,
+    935
+   ]
+  },
+  {
+   "n": 42,
+   "kind": "RELABEL",
+   "proposal": "Stake status: name the run as unstaked, reported, or read under an amendment made after a look. STEELMAN.md lines 83, 106, 107, 119, 138, 145, 163, 210, 240, 243, 460, 522, 524, 649, 768, 844, 870, 890, 927, 933 (22 rows; each row's wording is in the json).",
+   "steelman_lines": [
+    83,
+    106,
+    107,
+    107,
+    107,
+    119,
+    138,
+    145,
+    163,
+    210,
+    240,
+    243,
+    460,
+    522,
+    524,
+    649,
+    768,
+    844,
+    870,
+    890,
+    927,
+    933
+   ]
+  },
+  {
+   "n": 43,
+   "kind": "RELABEL",
+   "proposal": "The record's outcome is narrower than the line or missed: give the outcome as recorded. STEELMAN.md lines 83, 107, 303, 309, 324, 564, 577, 704, 742, 772, 781, 818, 821, 843, 927, 939 (16 rows; each row's wording is in the json).",
+   "steelman_lines": [
+    83,
+    107,
+    303,
+    309,
+    324,
+    564,
+    577,
+    704,
+    742,
+    772,
+    781,
+    818,
+    821,
+    843,
+    927,
+    939
+   ]
+  },
+  {
+   "n": 44,
+   "kind": "RELABEL",
+   "proposal": "Regime or quantifier: narrow the sentence to what was checked. STEELMAN.md lines 95, 173, 241, 249, 306, 319, 331, 337, 412, 605, 608 (11 rows; each row's wording is in the json).",
+   "steelman_lines": [
+    95,
+    173,
+    241,
+    249,
+    306,
+    319,
+    331,
+    337,
+    412,
+    605,
+    608
+   ]
+  },
+  {
+   "n": 45,
+   "kind": "RELABEL",
+   "proposal": "Citation: cite the file or theorem that carries the statement. STEELMAN.md lines 155, 176, 197, 237, 243, 246, 267, 830, 833, 835 (10 rows; each row's wording is in the json).",
+   "steelman_lines": [
+    155,
+    176,
+    197,
+    237,
+    243,
+    246,
+    267,
+    830,
+    833,
+    835
+   ]
+  }
+ ],
+ "relabel_groups": {
+  "A": {
+   "kind": "An identification stated as a result: mark it as the reading it is",
+   "row_indices": [
+    0,
+    10,
+    11,
+    62,
+    85,
+    86,
+    87,
+    89,
+    90,
+    110,
+    122,
+    123,
+    159,
+    199,
+    217
+   ],
+   "lines": [
+    23,
+    69,
+    69,
+    199,
+    355,
+    381,
+    381,
+    387,
+    390,
+    512,
+    585,
+    600,
+    729,
+    887,
+    941
+   ]
+  },
+  "B": {
+   "kind": "\"Derived\" or \"proved\" that rests on a ruling, a given model or a hand-entered table: say which",
+   "row_indices": [
+    12,
+    47,
+    55,
+    61,
+    83,
+    102,
+    103,
+    127,
+    128,
+    129,
+    130,
+    137,
+    141,
+    146,
+    151,
+    165,
+    173,
+    204,
+    212,
+    214
+   ],
+   "lines": [
+    70,
+    150,
+    171,
+    198,
+    343,
+    471,
+    474,
+    610,
+    612,
+    612,
+    612,
+    645,
+    651,
+    657,
+    673,
+    753,
+    789,
+    907,
+    930,
+    935
+   ]
+  },
+  "C": {
+   "kind": "Stake status: name the run as unstaked, reported, or read under an amendment made after a look",
+   "row_indices": [
+    23,
+    30,
+    31,
+    35,
+    36,
+    38,
+    44,
+    45,
+    53,
+    64,
+    68,
+    70,
+    100,
+    114,
+    115,
+    139,
+    170,
+    192,
+    196,
+    201,
+    207,
+    213
+   ],
+   "lines": [
+    83,
+    106,
+    107,
+    107,
+    107,
+    119,
+    138,
+    145,
+    163,
+    210,
+    240,
+    243,
+    460,
+    522,
+    524,
+    649,
+    768,
+    844,
+    870,
+    890,
+    927,
+    933
+   ]
+  },
+  "D": {
+   "kind": "The record's outcome is narrower than the line or missed: give the outcome as recorded",
+   "row_indices": [
+    22,
+    32,
+    76,
+    78,
+    80,
+    120,
+    121,
+    153,
+    163,
+    171,
+    172,
+    185,
+    186,
+    190,
+    209,
+    216
+   ],
+   "lines": [
+    83,
+    107,
+    303,
+    309,
+    324,
+    564,
+    577,
+    704,
+    742,
+    772,
+    781,
+    818,
+    821,
+    843,
+    927,
+    939
+   ]
+  },
+  "E": {
+   "kind": "Regime or quantifier: narrow the sentence to what was checked",
+   "row_indices": [
+    27,
+    56,
+    69,
+    73,
+    77,
+    79,
+    81,
+    82,
+    91,
+    125,
+    126
+   ],
+   "lines": [
+    95,
+    173,
+    241,
+    249,
+    306,
+    319,
+    331,
+    337,
+    412,
+    605,
+    608
+   ]
+  },
+  "F": {
+   "kind": "Citation: cite the file or theorem that carries the statement",
+   "row_indices": [
+    48,
+    59,
+    60,
+    67,
+    71,
+    72,
+    75,
+    187,
+    188,
+    189
+   ],
+   "lines": [
+    155,
+    176,
+    197,
+    237,
+    243,
+    246,
+    267,
+    830,
+    833,
+    835
+   ]
+  }
+ },
+ "relabel_first_40": [
+  {
+   "line": 23,
+   "says": "The sixteen allowed words are one generation of matter.",
+   "evidence_gives": "Forced.lean matches the table to a generation under the encoding; the physical identification is A12's and B17a's."
+  },
+  {
+   "line": 69,
+   "says": "A quarter turn writes one bit; three turns of pi/12 make it whole (as derived).",
+   "evidence_gives": "The theorems take pi/12 as an input; the frame's dose is assigned."
+  },
+  {
+   "line": 69,
+   "says": "The thirds of the read are charge; read then travel is antimatter.",
+   "evidence_gives": "Shares of a turn and an operator order; charge and antimatter are a reading."
+  },
+  {
+   "line": 70,
+   "says": "The beat has 36 wells.",
+   "evidence_gives": "ConeCount.count_36 sums a hand-entered table; the nodes are solved in NODES.md."
+  },
+  {
+   "line": 83,
+   "says": "The return-algebra gate reads PASS-MIX-NO-CP at L = 6.",
+   "evidence_gives": "PAIR_A PASS-MIX-NO-CP, PAIR_B FAIL-SUPERSELECTION."
+  },
+  {
+   "line": 83,
+   "says": "The baryogenesis gate gives Delta Q = +0.4654.",
+   "evidence_gives": "Delta Q(N) = +0.2327; 0.4654 is the CP contrast, on a hand-built witness with no stake."
+  },
+  {
+   "line": 95,
+   "says": "Six papers supply the listed principal results.",
+   "evidence_gives": "Rows V and VI supply a programme and conditional statements; M3 to M5 owe the results."
+  },
+  {
+   "line": 106,
+   "says": "Every Layer B number was staked before an unseen run.",
+   "evidence_gives": "True of RELATIONAL-RETURN-ALGEBRA-1 and EFFECTIVE-CONE-2 only."
+  },
+  {
+   "line": 107,
+   "says": "The corner gap is lifted 141 times.",
+   "evidence_gives": "An unstaked screen; its regime is not given."
+  },
+  {
+   "line": 107,
+   "says": "RRA-1 reads PASS-MIX-NO-CP on PAIR_A.",
+   "evidence_gives": "Both pairs' branches, at L = 6, K = 0; mixing without CP."
+  },
+  {
+   "line": 107,
+   "says": "The baryogenesis gate gives +0.2327.",
+   "evidence_gives": "An unstaked check on a hand-built witness, not a staked read of the walk."
+  },
+  {
+   "line": 107,
+   "says": "All banked floor and cosmology runs were staked before their runs.",
+   "evidence_gives": "Not all: FIRST-HEAT-1, NU-PASS-2 and KEYSTONE-1 were read under amendments made after a look."
+  },
+  {
+   "line": 119,
+   "says": "The keystone is read.",
+   "evidence_gives": "Read under amendment 1 (ruled a hit 2026-12-07), reproduced under BREAK-RANK-ONE-1's sealed rule with no chance staked."
+  },
+  {
+   "line": 649,
+   "says": "Three families: derived.",
+   "evidence_gives": "Three copies proved; rank one read under amendment 1 and again under BREAK-RANK-ONE-1's sealed stake."
+  },
+  {
+   "line": 645,
+   "says": "Gauge group: derived.",
+   "evidence_gives": "Selected, 4 of 132 candidates listed by hand; the reading 1 of 65,536 given the generation."
+  },
+  {
+   "line": 651,
+   "says": "Top and bottom from the tau.",
+   "evidence_gives": "The top read (T-MET) on the ruled 1/sqrt 3; the bottom a miss at tree level, owed."
+  },
+  {
+   "line": 657,
+   "says": "Dark energy: derived.",
+   "evidence_gives": "The measured horizon written in cells; the algebra proved; the cell by the ruling of 2026-12-13."
+  },
+  {
+   "line": 673,
+   "says": "The frame assumes nothing and has no free parameter.",
+   "evidence_gives": "A convention that is a ruling; the audit counts 10 ruled, 13 owed and the measured inputs."
+  },
+  {
+   "line": 789,
+   "says": "What is owed comes to four edges.",
+   "evidence_gives": "The audit counts 94 carried, 13 owed, 16 run, 10 ruled, 7 outside, by hand and unruled."
+  },
+  {
+   "line": 935,
+   "says": "The size of a cell is derived, with nothing owed.",
+   "evidence_gives": "cell_from_one_word rests on the ruling; CELL-BEAT-3, its test, is not read."
+  },
+  {
+   "line": 612,
+   "says": "The step holds one word counted whole (proved).",
+   "evidence_gives": "Ruled 2026-12-13, arithmetic proved."
+  },
+  {
+   "line": 612,
+   "says": "The measured width is 3.25 to 3.71 (CELL1).",
+   "evidence_gives": "Computed under the species rule, mapping gate red."
+  },
+  {
+   "line": 522,
+   "says": "The speed of light is locked at one loop.",
+   "evidence_gives": "Only S13 (the reversed beat) is read; the ladder of S11 and S12 is owed."
+  },
+  {
+   "line": 524,
+   "says": "The band price has converged.",
+   "evidence_gives": "PRICE-FORM-1's values stand; F1 decides at 1e-6; \"converged\" is not supported."
+  },
+  {
+   "line": 512,
+   "says": "Light lives in its first band; nothing fitted.",
+   "evidence_gives": "The first-band restriction and the readout point are choices the number depends on."
+  },
+  {
+   "line": 564,
+   "says": "The turn is zero at the origin and nowhere else.",
+   "evidence_gives": "With the read after every hop (ReadLeak.beat_leak_zero_iff); read once a frame, the eight corners are massless."
+  },
+  {
+   "line": 577,
+   "says": "WORD-COST: the stake was met, a hit.",
+   "evidence_gives": "The record's own outcome is CMP-SPLIT."
+  },
+  {
+   "line": 704,
+   "says": "The run reads 5.3333, pull -0.47.",
+   "evidence_gives": "Q3 is one of five readings staked, gives the neutron 2/3; no one reading gave both the ratio and the neutron."
+  },
+  {
+   "line": 772,
+   "says": "One tan beta serves both when the product lies in [1.1663, 2.0290]; owed.",
+   "evidence_gives": "The product was read at 7.823 (P-LOW), outside the interval: open against a miss."
+  },
+  {
+   "line": 781,
+   "says": "RANK-JOIN-1: 181.0 GeV, a factor 1.731, closes the join.",
+   "evidence_gives": "Gate G-MONO read red and the outcome was RJ-MISS-HIGH."
+  },
+  {
+   "line": 907,
+   "says": "The three copies supply the factor as sqrt 3.",
+   "evidence_gives": "The staked read missed and the factor is ruled (2026-12-14)."
+  },
+  {
+   "line": 610,
+   "says": "Proved in Lean: Z_4^R and the wall.",
+   "evidence_gives": "Proved given the orbifold model, at tree level."
+  },
+  {
+   "line": 608,
+   "says": "No four-dimensional layout keeps the symmetry.",
+   "evidence_gives": "None of the 1,726 two-ten textures searched."
+  },
+  {
+   "line": 600,
+   "says": "The walk has one more direction, with a wall.",
+   "evidence_gives": "The wall is taken from the published orbifold models; no record derives a fifth direction."
+  },
+  {
+   "line": 605,
+   "says": "From one Yukawa: top, alpha_s, proton.",
+   "evidence_gives": "tan beta 50 and partners at 1 TeV are set; alpha_s and the proton mass come from the gauge run."
+  },
+  {
+   "line": 460,
+   "says": "The keystone is read, a hit under amendment 1.",
+   "evidence_gives": "Add BREAK-RANK-ONE-1 lines D7 and D8 beside the amended read."
+  },
+  {
+   "line": 138,
+   "says": "FIRST-HEAT-1's three results.",
+   "evidence_gives": "Read under amendment 1, at the 3.53 cell since replaced."
+  },
+  {
+   "line": 145,
+   "says": "FIRST-HEAT-3 at the 1.110 cell.",
+   "evidence_gives": "The width came by amendment 5 after a look."
+  },
+  {
+   "line": 155,
+   "says": "Inflation would make the gravitational waves a billion times too large.",
+   "evidence_gives": "FIRST_HEAT2_STAKE.md's arithmetic: r_equiv 8.5e8 at 100 T*, a = 1, not the 1.110 cell; prior-art arithmetic, not a run."
+  },
+  {
+   "line": 163,
+   "says": "NU-PASS-2 reads the doses within 0.74 %.",
+   "evidence_gives": "Run; its reading set by amendment 2 after the read."
+  }
+ ]
+}

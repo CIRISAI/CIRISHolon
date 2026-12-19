@@ -227,6 +227,12 @@ assert_no_sorry CIRISHolon.PeriodsAllL.period_set_32
 assert_standard_axioms CIRISHolon.PeriodsAllL.period_set_32
 assert_no_sorry CIRISHolon.PeriodsAllL.table_32
 assert_standard_axioms CIRISHolon.PeriodsAllL.table_32
+assert_no_sorry CIRISHolon.frame_oneRule
+assert_standard_axioms CIRISHolon.frame_oneRule
+assert_no_sorry CIRISHolon.walkFrame_oneRule
+assert_standard_axioms CIRISHolon.walkFrame_oneRule
+assert_no_sorry CIRISHolon.step1_iff_oneRule
+assert_standard_axioms CIRISHolon.step1_iff_oneRule
 -- M1PINS-END
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch

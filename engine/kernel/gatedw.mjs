@@ -1,14 +1,14 @@
 // SPEC_S1X amendment 9, XW1 (bits): every pin of lane D-W (pinsdw.json, written by holon-kernel-ref's pindw.rs from the referee) from
 // the kernel equals the referee's: per run the digest of every A_f, the moments where pinned, the drawn sites of A_F and A_(F+1),
 // mom_next where pinned; the contract's refusals (section 5); and the regime (no import, memory 5788 5788, the lane's exports).
-// usage: node gatedw.mjs [kernel.wasm] [pinsdw.json]      exit 0 green, 1 red; one line per check, every red row printed.
+// usage: node gatedw.mjs [kernel_dw.wasm] [pinsdw.json]      exit 0 green, 1 red; one line per check, every red row printed.
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const wasmPath = process.argv[2] || join(here, 'kernel.wasm');
+const wasmPath = process.argv[2] || join(here, 'kernel_dw.wasm');
 const pins = JSON.parse(readFileSync(process.argv[3] || join(here, 'pinsdw.json'), 'utf8'));
 const mod = new WebAssembly.Module(readFileSync(wasmPath));
 const imports = WebAssembly.Module.imports(mod);

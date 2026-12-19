@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
 const [jobsPath, logPath] = argv;
-const wasmPath = argv.includes('--kernel') ? argv[argv.indexOf('--kernel') + 1] : join(here, '..', 'kernel.wasm');
+const wasmPath = argv.includes('--kernel') ? argv[argv.indexOf('--kernel') + 1] : join(here, '..', 'kernel_dw.wasm');
 const wasm = readFileSync(wasmPath);
 const CERT = '4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed';
 const digest = createHash('sha256').update(wasm).digest('hex');

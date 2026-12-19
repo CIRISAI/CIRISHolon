@@ -5,7 +5,7 @@ set -uo pipefail
 S="${1:?scratch}"; K="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 plant() {
   local name="$1" file="$2" from="$3" to="$4" P="$S/plant_$1"
-  rm -rf "${P:?}"; mkdir -p "$P"; cp "$K"/src/*.wat "$P"/
+  rm -rf "${P:?}"; mkdir -p "$P"; cp "$K"/src_dw/*.wat "$P"/
   local n; n=$(grep -cF -- "$from" "$P/$file")
   [ "$n" -ge 1 ] || { echo "$name: anchor not found"; return; }
   node -e 'const fs=require("fs");const [p,a,b]=process.argv.slice(1);fs.writeFileSync(p,fs.readFileSync(p,"utf8").split(a).join(b))' "$P/$file" "$from" "$to"

@@ -1,0 +1,33 @@
+prep tone-a: C-7's profile on amendment 2's grid, 2,001 points on the 100 x 200 and the 200 x 400 rules; 1165 profile points t = m ln3/64, m = -582 .. 582, on the 100 x 200 rule
+ripples_run: kernel 4134a5bc22149e92..., 42 calls, 5167 records, 0 refused, 18.7 s
+replay: 42 calls (42 batches, 0 exports), 5167 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+tone-a log sha256 5deed6629091db93562a73220784d8223d0b6e05705eae6adec7f77013c5cc34
+prep tone-b: C-7's mel at Omega_(2,1) = 2.3736831859 and at factor 3's omega = 5.7192017348, n = 0 and 1, on both rules' profiles from tone-a
+ripples_run: kernel 4134a5bc22149e92..., 144 calls, 16008 records, 0 refused, 0.1 s
+replay: 144 calls (128 batches, 16 exports), 16008 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+tone-b log sha256 5095482c237d19cef07fa18a5f43e458dceb78ca12370ee9e67340eeb0f1e2ae
+host fault, fixed before this read, the same replayed logs re-read: the first evaluation (g-tone.host-fault-eval.txt) took the top tier jmax from the grid's last point (u = -12), so at most points the tier sum stopped near t = -138 and the tiers in [-10, 10] were missing, against amendment 1 item 4's 'every tier present'; its projections were off by 1.6e-1 to 2.0e-1 on every window. The fix takes jmax from the grid's first point and checks the top tier above t = 60 at every point. Check (a) is the same in both.
+  G-TONE RIPPLES-1's j-c7a log <scratch>/sub-ripples/r1j/j-c7a.log: sha256 55d4a383e454b52f63e3867ec193d0fce75b6ce085ec73ec62915974c22d1e9d, the record's 55d4a383e454b52f63e3867ec193d0fce75b6ce085ec73ec62915974c22d1e9d: true
+  G-TONE Omega_(2,1) = 2 (2 pi / ln 3) - 2 pi / ln 2 = 2.3736831859
+  G-TONE the kernel logs: 0 and 0 records refused  ok
+  G-TONE printed beside: C-7's profile on the joined kernel against RIPPLES-1's j-c7a log of record, in bits: 4002 of 4002 equal
+  G-TONE C-7 W-SHARP rule 100 x 200: M(0) = 1.9453645499e3 (the trapezoid's sum; M_W(0) = sum x 0.01 = 1.9453645499e1), A_W(Omega_(2,1)) = 6.9142726031e-1, A_1 at factor 3 = 2.8589708522e-1
+  G-TONE C-7 W-SHARP rule 200 x 400: M(0) = 1.9542008180e3 (the trapezoid's sum; M_W(0) = sum x 0.01 = 1.9542008180e1), A_W(Omega_(2,1)) = 6.9370324638e-1, A_1 at factor 3 = 2.8240090967e-1
+  G-TONE (a) C-7's W-SHARP M_W(0) on the 100 x 200 rule 1.9453645499e1 against 2 pi^2 = 1.9739208802e1: off by 2.855633e-1; bar 12 pi e^-10 = 1.711537e-3 plus the rules' difference 8.836268e-2 = 9.007422e-2  RED
+  G-TONE (b) C-7's W-SHARP A_1 at factor 3, 100 x 200 rule, on the joined kernel, against RIPPLES-2's G-WIN 2.858971e-1: 2.8589708522e-1 -> 2.858971e-1 against the printed 2.858971e-1 (7 figures)  ok
+  G-TONE (b) the factor-3, constant-Q W-SHARP tier sum over one period (64 points, spacing ln 3 / 64): A_1 = 2.8599514190e-1 against 2.858971e-1: off by 9.804e-5 (bar 1e-4, G-WIN's)  ok
+  G-TONE W-GAUSS: 0.05 A_W(Omega_(2,1)), the closed form: 5.6446923576e-2 -> 5.64e-2 against the printed 5.64e-2 (3 figures)  ok
+  G-TONE W-POISSON: 0.05 A_W(Omega_(2,1)), the closed form: 3.7092353529e-2 -> 3.71e-2 against the printed 3.71e-2 (3 figures)  ok
+  G-TONE W-ROOT: 0.05 A_W(Omega_(2,1)), the closed form: 1.5784148566e-2 -> 1.58e-2 against the printed 1.58e-2 (3 figures)  ok
+  G-TONE printed beside, not gated: W-SHARP 0.05 A_W(Omega_(2,1)) through C-7 = 3.457136e-2 (200 x 400 rule 3.468516e-2) against the stake's scratch 0.0350
+  G-TONE every tier present: u from -211.997840 to -11.998906 (11652 points, N h = 199.998934 e-folds); tiers j = 1 .. 249: the j = 1 tier sits at t <= -10.900294 (below -10) and the top tier at t >= 61.556620 (above 10 and 60) at every point  ok
+  G-TONE W-SHARP: the Hann projection of the tier sum onto Omega_(2,1) A = 3.456130e-2 against 0.05 A_W = 3.457136e-2 (C-7's): relative 2.911e-4 (bar 1e-2)  ok
+  G-TONE printed beside: W-SHARP the plain trapezoid over the same points 3.343368e-2, relative 3.291e-2
+  G-TONE W-GAUSS: the Hann projection of the tier sum onto Omega_(2,1) A = 5.644611e-2 against 0.05 A_W = 5.644692e-2: relative 1.435e-5 (bar 1e-2)  ok
+  G-TONE printed beside: W-GAUSS the plain trapezoid over the same points 6.199541e-2, relative 9.830e-2
+  G-TONE W-POISSON: the Hann projection of the tier sum onto Omega_(2,1) A = 3.709198e-2 against 0.05 A_W = 3.709235e-2: relative 9.950e-6 (bar 1e-2)  ok
+  G-TONE printed beside: W-POISSON the plain trapezoid over the same points 4.012440e-2, relative 8.174e-2
+  G-TONE W-ROOT: the Hann projection of the tier sum onto Omega_(2,1) A = 1.578350e-2 against 0.05 A_W = 1.578415e-2: relative 4.078e-5 (bar 1e-2)  ok
+  G-TONE printed beside: W-ROOT the plain trapezoid over the same points 2.080907e-2, relative 3.184e-1
+G-TONE RED
+g-tone RED: stopped there, no plant run

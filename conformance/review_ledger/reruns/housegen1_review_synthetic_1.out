@@ -1,0 +1,23 @@
+# housegen1/review_synthetic_1.py, rerun 2026-12-09, python3 3.12.3 numpy 2.4.0
+row | leaf people | scheme | households per leaf (n/mu) | mean size (row) | one-person share (row) | two-person (row) | sd of households per leaf
+small households |  15 | draw until used up              |   8.52 (  8.11) | 1.761 (1.850) -4.8% | 0.531 (0.50) | 0.293 (0.30) | 1.70
+small households |  15 | count first, systematic, repair |   8.10 (  8.11) | 1.851 (1.850) +0.0% | 0.502 (0.50) | 0.288 (0.30) | 0.31
+small households |  30 | draw until used up              |  16.60 ( 16.22) | 1.808 (1.850) -2.3% | 0.514 (0.50) | 0.299 (0.30) | 2.42
+small households |  30 | count first, systematic, repair |  16.22 ( 16.22) | 1.850 (1.850) -0.0% | 0.502 (0.50) | 0.294 (0.30) | 0.41
+small households |  60 | draw until used up              |  32.79 ( 32.43) | 1.830 (1.850) -1.1% | 0.507 (0.50) | 0.298 (0.30) | 3.52
+small households |  60 | count first, systematic, repair |  32.42 ( 32.43) | 1.851 (1.850) +0.0% | 0.501 (0.50) | 0.296 (0.30) | 0.49
+small households | 120 | draw until used up              |  65.18 ( 64.86) | 1.841 (1.850) -0.5% | 0.503 (0.50) | 0.299 (0.30) | 4.83
+small households | 120 | count first, systematic, repair |  64.86 ( 64.86) | 1.850 (1.850) -0.0% | 0.502 (0.50) | 0.297 (0.30) | 0.34
+small households | 300 | draw until used up              | 162.68 (162.16) | 1.844 (1.850) -0.3% | 0.502 (0.50) | 0.299 (0.30) | 8.10
+small households | 300 | count first, systematic, repair | 162.17 (162.16) | 1.850 (1.850) -0.0% | 0.501 (0.50) | 0.299 (0.30) | 0.37
+large households |  15 | draw until used up              |   6.07 (  5.60) | 2.470 (2.680) -7.8% | 0.285 (0.24) | 0.337 (0.33) | 1.36
+large households |  15 | count first, systematic, repair |   5.60 (  5.60) | 2.679 (2.680) -0.0% | 0.263 (0.24) | 0.286 (0.33) | 0.49
+large households |  30 | draw until used up              |  11.67 ( 11.19) | 2.570 (2.680) -4.1% | 0.264 (0.24) | 0.333 (0.33) | 1.94
+large households |  30 | count first, systematic, repair |  11.19 ( 11.19) | 2.680 (2.680) +0.0% | 0.257 (0.24) | 0.303 (0.33) | 0.40
+large households |  60 | draw until used up              |  22.86 ( 22.39) | 2.624 (2.680) -2.1% | 0.253 (0.24) | 0.332 (0.33) | 2.78
+large households |  60 | count first, systematic, repair |  22.39 ( 22.39) | 2.680 (2.680) +0.0% | 0.249 (0.24) | 0.315 (0.33) | 0.49
+large households | 120 | draw until used up              |  45.20 ( 44.78) | 2.655 (2.680) -0.9% | 0.246 (0.24) | 0.331 (0.33) | 3.87
+large households | 120 | count first, systematic, repair |  44.78 ( 44.78) | 2.680 (2.680) -0.0% | 0.243 (0.24) | 0.325 (0.33) | 0.42
+large households | 300 | draw until used up              | 112.56 (111.94) | 2.665 (2.680) -0.5% | 0.245 (0.24) | 0.329 (0.33) | 6.24
+large households | 300 | count first, systematic, repair | 111.93 (111.94) | 2.680 (2.680) +0.0% | 0.242 (0.24) | 0.327 (0.33) | 0.26
+# exit 0

@@ -29,7 +29,13 @@ this repository's own published rows already said so.
   consistent with the buildings they are put in. A relation between tiles is not a
   relation between households, and it must be labelled so.
 - **The spread estimator:** household-weighted, on residuals from the row, with the
-  shipped draw's own scatter removed by simulating it on the fitted tiles.
+  shipped draw's own scatter removed by simulating it on the fitted tiles. (The script's
+  second part, rerun 2026-12-09, `conformance/review_ledger/reruns/housegen2_review_synthetic.out`:
+  true spreads `0.04`, `0.07`, `0.11` read `0.0402`, `0.0699`, `0.1095` household-weighted
+  once the binomial scatter is removed, where the raw SD reads `0.0469`, `0.0741`, `0.1119`.
+  With a spread that falls with tile size, each tile once reads `0.0928` against a truth of
+  `0.0937` for that weighting, and household-weighting reads `0.0714` against `0.0715`: the
+  two weightings estimate different quantities, and the twin's grain is the household.)
 - **The 0.03 bars** need a bootstrap over 50 km blocks; the share in tolerance has a low
   ceiling, so the variance explained and an oracle ceiling go beside it. The kill on
   "finer bands of one variable" cannot fire.

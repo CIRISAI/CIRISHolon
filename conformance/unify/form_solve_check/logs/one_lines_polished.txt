@@ -1,0 +1,12 @@
+line P-ONE-1: NOT-READ; value 3.90749e+0; boxes 15, 21, 27: 3.5087e+0, 3.9075e+0, 3.9090e+0; crossed 9/72, 9/108, 0/108; exponent in the turn -0.285, -0.064, -0.025; nearest four at a factor 1.024
+line H-ONE-1: NOT-READ; value 9.91346e-1; boxes 15, 21, 27: 9.9465e-1, 9.5992e-1, 9.9135e-1; crossed 18/72, 27/108, 9/108; exponent in the turn -0.007, -0.094, -0.017; nearest neutrinos (reading A) at a factor 5.548
+line N-ONE-1: NOT-READ; value 2.55919e-1; boxes 15, 21, 27: 2.8501e-1, 2.5592e-1, 2.5582e-1; crossed 9/72, 9/108, 0/108; exponent in the turn 0.285, 0.064, 0.025; nearest neutrinos (reading A) at a factor 1.023
+line P-ONE-star: NOT-READ; value 3.90473e+0; boxes 15, 21, 27: 3.4963e+0, 3.9047e+0, 3.9072e+0; crossed 9/72, 9/108, 0/108; exponent in the turn -0.270, -0.066, -0.024; nearest four at a factor 1.024
+line H-ONE-star: NOT-READ; value 9.91587e-1; boxes 15, 21, 27: 9.9453e-1, 9.5885e-1, 9.9159e-1; crossed 27/72, 27/108, 27/108; exponent in the turn -0.007, -0.097, -0.017; nearest neutrinos (reading A) at a factor 5.549
+line N-ONE-star: NOT-READ; value 2.56100e-1; boxes 15, 21, 27: 2.8602e-1, 2.5610e-1, 2.5594e-1; crossed 9/72, 9/108, 0/108; exponent in the turn 0.270, 0.066, 0.024; nearest neutrinos (reading A) at a factor 1.024
+line P-FRAME-1: NOT-READ; value NaN; boxes 15, 21, 27: NaN, NaN, NaN; crossed 72/72, 108/108, 108/108; exponent in the turn NaN, NaN, NaN; nearest four at a factor NaN
+line H-FRAME-1: NOT-READ; value NaN; boxes 15, 21, 27: NaN, NaN, NaN; crossed 72/72, 108/108, 108/108; exponent in the turn NaN, NaN, NaN; nearest up (reading A) at a factor NaN
+line N-FRAME-1: NOT-READ; value 9.99955e-1; boxes 15, 21, 27: NaN, 1.0000e+0, 9.9991e-1; crossed 72/72, 107/108, 106/108; exponent in the turn NaN, -0.000, -0.000; nearest neutrinos (reading A) at a factor 3.998
+line P-FRAME-star: NOT-READ; value NaN; boxes 15, 21, 27: NaN, NaN, NaN; crossed 72/72, 108/108, 108/108; exponent in the turn NaN, NaN, NaN; nearest four at a factor NaN
+line H-FRAME-star: NOT-READ; value NaN; boxes 15, 21, 27: NaN, NaN, NaN; crossed 72/72, 108/108, 108/108; exponent in the turn NaN, NaN, NaN; nearest up (reading A) at a factor NaN
+line N-FRAME-star: NOT-READ; value 9.99944e-1; boxes 15, 21, 27: NaN, NaN, 9.9994e-1; crossed 72/72, 108/108, 107/108; exponent in the turn NaN, NaN, -0.000; nearest neutrinos (reading A) at a factor 3.998

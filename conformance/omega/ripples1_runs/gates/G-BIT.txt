@@ -1,0 +1,5 @@
+# G-BIT (RIPPLES-1), the device sxc rebuilt from the certified kernel against the kernel, the stake's pins (block 0 of every family at every read L and Delta; the first 2^10 alias terms of C-6)
+ripples1_host bitjobs: 1440 bsum pins, 288 absum pins
+G-BIT lane C: 1728 records, 0 differ from the kernel in bits, 0 guard flags; by fn {"3":[1440,0],"6":[288,0]}
+G-BIT GREEN
+G-BIT-P: waits on the ruling proposed on 2026-12-09 (pins at b = 2; see ../../ripples2_runs/gates/G-BIT.txt)

@@ -1,0 +1,5 @@
+# RIPPLES-3 G-KERNEL (amendment 1 item 6): RIPPLES-2's G-KERNEL, its jobs alone, on the joined kernel
+ripples_run: kernel 4134a5bc22149e92..., 4 calls, 384 records, 0 refused, 0.0 s
+plant run: not replayed (a plant is not a read)
+log sha256 b4781f6c8d4478980f3e2f400e44cc23d827697b54dcddfca1cf9f0453629850, kernel sha256 4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed
+G-KERNEL (planted: sxd_kernel(1), read through source 1) RED: largest |U_A - U| source 0 4.441e-16, source 1 1.990e0 (bar 1e-14); the plant convicts when RED

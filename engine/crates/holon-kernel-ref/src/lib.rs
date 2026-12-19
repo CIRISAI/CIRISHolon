@@ -34,8 +34,18 @@ pub mod line;
 // LANDSCAPE (kernel/SPEC_LANDSCAPE.md): the carrier's gap over a face of the zone, as the read's strength rises.
 pub mod landscape;
 pub mod partner_loop;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod acuity;
+// D1 (kernel/SPEC_D1.md) drives the ladder's real scene 1 object (`holon-draw-ladder`), so it is not built for wasm32 (nothing there needs it).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod d1;
+pub mod draw;
+// SPEC_B2X: tier X2's referee (uses loop1 and exact3).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod x2;
 pub mod exact;
 pub mod exact3;
+pub mod goldworm;
 pub mod kernel3;
 // LADDER (kernel/SPEC_LADDER.md): the walk on copies and the meeting.
 pub mod ladder;
@@ -79,6 +89,12 @@ pub mod two_sector_scripts;
 pub mod walkw;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod walkw_scripts;
+// SPEC_S1X amendment 8, amendment 4 (lane W2, DL2-WASH-1): the fork's referee in two modes.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_dl2;
+// SPEC_S1X amendment 8, amendment 5 (lane W3, TF3-WALK-1): the fork's referee in two modes and the tail.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_tf3;
 // S1X amendment 7 (lanes C and D, RIPPLES-1 and RIPPLES-2): the two modes of the referee in holon-unify.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod walkc;

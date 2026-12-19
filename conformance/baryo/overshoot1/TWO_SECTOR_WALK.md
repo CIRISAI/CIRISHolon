@@ -1,4 +1,4 @@
-# TWO_SECTOR_WALK: a net asymmetry from the frame alone, with no CP phase put in
+# TWO_SECTOR_WALK: a net asymmetry from the frame alone, with no CP phase in the decay
 
 Tables as printed by `engine/crates/holon-baryo/examples/two_sector_walk.rs` (`cargo run --release -p holon-baryo --example two_sector_walk -- 0|1|2|3`, each its own scheduler job; run times 5 s, 117 s, 5 s, 208 s; the longest queue wait about 7 minutes, table 3, on memory). Module `src/two_sector.rs` (derivation and modelling choices in its doc comment), tests `tests/two_sector.rs` (committed before the module; one tolerance amended once, see (e)).
 

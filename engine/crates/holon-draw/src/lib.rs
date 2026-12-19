@@ -47,6 +47,7 @@ pub mod alloc;
 pub mod digest;
 pub mod kernel;
 pub mod ladder;
+pub mod shade;
 pub mod twin;
 pub mod ui;
 

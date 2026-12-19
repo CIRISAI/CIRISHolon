@@ -1,0 +1,19 @@
+ripples_run: kernel 60a466815a693614..., 105 calls, 11648 records, 0 refused, 8.8 s
+replay: 105 calls (95 batches, 10 exports), 11648 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+log sha256 1c167e87aceb8ae64cf92998c7dc0c724c395f1ead939ab235138d5da993d38d, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-BOUND GREEN: p_1 0.481481481481 in [1/6, 7/8]: true; p_2 0.541152263374 in [1/6, 7/8]: true; p_3 0.548696844993 in [1/6, 7/8]: true; p_4 0.548675411523 in [1/6, 7/8]: true; p_5 0.548675411523 in [1/6, 7/8]: true; |p_2 - p_1| 5.967e-2 <= 3^-1: true; |p_3 - p_2| 7.545e-3 <= 3^-2: true; |p_4 - p_3| 2.143e-5 <= 3^-3: true; |p_5 - p_4| 1.110e-16 <= 3^-4: true; |s_3| 7.6715e-6 <= 0.2667: true; |s_4| 1.0106e-16 <= 0.0805: true; 
+G-CONE weight GREEN: the weight beyond the block at frame j is exactly 0.0 for j = 1 .. 5 ([0.0, 0.0, 0.0, 0.0, 0.0]); largest |D_a| [1.0, 4.0, 13.0, 40.0, 121.0] within (3^j - 1)/2
+G-DRAW J = 6 tier 1 GREEN: 442166531 of 918330048 outcomes o = 1, frequency 0.48148978 against p_j 0.48148148: 0.50 standard errors (bar 5); key collisions 0
+G-DRAW J = 6 tier 2 GREEN: 18404193 of 34012224 outcomes o = 1, frequency 0.54110525 against p_j 0.54115226: -0.55 standard errors (bar 5); key collisions 0
+G-DRAW J = 6 tier 3 GREEN: 691022 of 1259712 outcomes o = 1, frequency 0.54855554 against p_j 0.54869684: -0.32 standard errors (bar 5); key collisions 0
+G-DRAW J = 6 tier 4 GREEN: 25318 of 46656 outcomes o = 1, frequency 0.54265261 against p_j 0.54867541: -2.61 standard errors (bar 5); key collisions 0
+G-DRAW J = 6 tier 5 GREEN: 962 of 1728 outcomes o = 1, frequency 0.55671296 against p_j 0.54867541: 0.67 standard errors (bar 5); key collisions 0
+G-DRAW J = 5 tier 1 GREEN: 16373549 of 34012224 outcomes o = 1, frequency 0.48140189 against p_j 0.48148148: -0.93 standard errors (bar 5); key collisions 0
+G-DRAW J = 5 tier 2 GREEN: 681704 of 1259712 outcomes o = 1, frequency 0.54115861 against p_j 0.54115226: 0.01 standard errors (bar 5); key collisions 0
+G-DRAW J = 5 tier 3 GREEN: 25655 of 46656 outcomes o = 1, frequency 0.54987569 against p_j 0.54869684: 0.51 standard errors (bar 5); key collisions 0
+G-DRAW J = 5 tier 4 GREEN: 953 of 1728 outcomes o = 1, frequency 0.55150463 against p_j 0.54867541: 0.24 standard errors (bar 5); key collisions 0
+G-CAUSAL W-SHARP GREEN: tiers 3 .. 5 carry zero variance: true; Delta^2 at the period's ends 4.284783e-4, 1.077807e-2 against tiers 1 and 2 alone 4.284783e-4, 1.077807e-2 (relative 0.00e0, 0.00e0; bar 1e-10); the closed form's slope 2.9355 (edge 1.5)
+G-CAUSAL W-GAUSS GREEN: tiers 3 .. 5 carry zero variance: true; Delta^2 at the period's ends 1.730323e-2, 2.023789e-1 against tiers 1 and 2 alone 1.730323e-2, 2.023789e-1 (relative 0.00e0, 0.00e0; bar 1e-10); the closed form's slope 2.2385 (edge 1.5)
+G-CAUSAL W-POISSON GREEN: tiers 3 .. 5 carry zero variance: true; Delta^2 at the period's ends 3.087552e-3, 4.400155e-2 against tiers 1 and 2 alone 3.087552e-3, 4.400155e-2 (relative 0.00e0, 0.00e0; bar 1e-10); the closed form's slope 2.4184 (edge 1.5)
+G-CAUSAL W-ROOT GREEN: tiers 3 .. 5 carry zero variance: true; Delta^2 at the period's ends 2.018050e-5, 3.606489e-4 against tiers 1 and 2 alone 2.018050e-5, 3.606489e-4 (relative 0.00e0, 0.00e0; bar 1e-10); the closed form's slope 2.6244 (edge 1.5)
+G-CAUSAL W-TOPHAT GREEN: tiers 3 .. 5 carry zero variance: true; Delta^2 at the period's ends 4.322734e-4, 1.167138e-2 against tiers 1 and 2 alone 4.322734e-4, 1.167138e-2 (relative 0.00e0, 0.00e0; bar 1e-10); the closed form's slope 3.0000 (edge 1.5)

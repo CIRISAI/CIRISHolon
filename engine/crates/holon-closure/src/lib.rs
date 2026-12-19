@@ -84,6 +84,7 @@ pub mod grammar;
 pub mod phase;
 pub mod walk;
 pub mod removable;
+pub mod sincos;
 
 pub use closure::{
     Channel, Closure, ClosureId, ClosureRefusal, Ledger, LedgerRow, MergeRefusal,
@@ -109,4 +110,8 @@ pub mod barrington4_ref;
 pub mod barrington5_ref;
 pub mod b2_bridge_ref;
 pub mod drift2;
+pub mod read;
 pub mod one_read;
+
+#[cfg(test)]
+mod read_tests;

@@ -1,0 +1,1 @@
+paused run (60 s SIGSTOP mid-run): 24 totals equal certified lane: true ; equal unpaused chunked run: true ; per-direction lane digest equal unpaused: true ; audit ok true void false secs 72.5

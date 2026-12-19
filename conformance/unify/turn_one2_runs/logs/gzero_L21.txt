@@ -1,0 +1,21 @@
+br3ref mirror: tag Z34, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 010513-e4a691 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs Z34.req /home/emoore/CI
+mr1_run: 648 of 648 records answered
+lane L21 Z34: 648 requests, elapsed 35.7 s at 3 threads
+br3ref mirror: tag Z12, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 010549-ff70b1 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs Z12.req /home/emoore/CI
+mr1_run: 648 of 648 records answered
+lane L21 Z12: 648 requests, elapsed 33.5 s at 3 threads
+br3ref mirror: tag Z14, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 010622-59d514 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs Z14.req /home/emoore/CI
+mr1_run: 648 of 648 records answered
+lane L21 Z14: 648 requests, elapsed 32.5 s at 3 threads
+br3ref mirror: tag PZ, L 21, eps 0.000000000e0, axes [0], channel 2, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+grace-sched: 010655-cd8028 running (cap 3.0 GB, KSM merge on): nice -n 19 node /home/emoore/CIRISHolon/.claude/wt-tsrun/conformance/unify/turn_one2_runs/../break_rank_one1_run/tools/mr1_run.mjs PZ.req /home/emoore/CIR
+mr1_run: 648 of 648 records answered
+lane L21 PZ: 648 requests, elapsed 36.1 s at 3 threads
+G-ZERO box 21, strength 3/4: the 5 sector starts keep their weight at 108 of 108 modes (largest 1.185e-13 against 9.550e-12); Gamma_b = 1.423162222e-1
+G-ZERO box 21, strength 1/2: the 5 sector starts keep their weight at 108 of 108 modes (largest 1.104e-13 against 9.550e-12); Gamma_b = 8.178687320e-2
+G-ZERO box 21, strength 1/4: the 5 sector starts keep their weight at 108 of 108 modes (largest 1.105e-13 against 9.550e-12); Gamma_b = 3.688337124e-2
+P-ZERO (the diluted read, 1/2): G-ZERO fails at 108 of 108: CONVICTED
+G-ZERO box 21 GREEN; P-ZERO CONVICTED

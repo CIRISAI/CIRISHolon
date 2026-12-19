@@ -3,7 +3,7 @@
 One-plaquette D4 torus: 64 configs, exact integer amplitudes."""
 import sys
 import numpy as np
-sys.path.insert(0, "/home/emoore/CIRISHolon/conformance/gravity")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from bridge1 import MUL, INV, R2
 
 N = 64

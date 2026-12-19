@@ -1,0 +1,246 @@
+the fork e985b7f97ee27055eded9f53caba5b2ab4d64fcf91c628d89f72ec31733c8a27
+== the cell: a 1.1100728148769303, K 2.8641865924810377, M 17077799474866584, kappa 0.03936503864352331
+  A_off +1.2540163e-3 (the window +1.2540163e-3; e 5.2173e-4, e_T 1.3693e-12, e_rest 5.5627e-4); per decay +1.2540379e-3, eta at the record's n' 6.1000e-10
+  phi0: R3 -6.7723311e-2, tol 1.1265e-3 (e(A_on) 4.8458e-5, e(A_off) 5.2173e-4, e_T 6.3586e-10, e_rest 5.5627e-4); A_on -8.4926136e-5 (per decay -8.4927601e-5), the window -1.1117862e-4; h_T 0.25; W-ERASED; eta at the record's n' -4.1311e-11 against 6.1e-10; kernel = referee true, platform true, G-TAIL true; rung 128 at Z_T: Tr n_l 5.6871e-2, Tr n_b 5.6872e-2
+  phi45: R3 -2.5766483e-2, tol 1.0960e-3 (e(A_on) 1.8019e-5, e(A_off) 5.2173e-4, e_T 3.0099e-10, e_rest 5.5627e-4); A_on -3.2311590e-5 (per decay -3.2312147e-5), the window -1.0372259e-4; h_T 0.25; W-ERASED; eta at the record's n' -1.5717e-11 against 6.1e-10; kernel = referee true, platform true, G-TAIL true; rung 128 at Z_T: Tr n_l 2.3975e-2, Tr n_b 2.3975e-2
+  phi90: R3 -5.8946323e-4, tol 1.1002e-3 (e(A_on) 2.2232e-5, e(A_off) 5.2173e-4, e_T 1.0514e-8, e_rest 5.5627e-4); A_on -7.3919649e-7 (per decay -7.3920925e-7), the window -8.7484798e-5; h_T 0.25; W-ZERO; eta at the record's n' -3.5957e-13 against 6.1e-10; kernel = referee true, platform true, G-TAIL true; rung 128 at Z_T: Tr n_l 9.4352e-3, Tr n_b 9.4352e-3
+BRANCH W (the cell): W-SPLIT (phi0 W-ERASED, phi45 W-ERASED, phi90 W-ZERO)
+  loop phi0 n' 2^(0/2) = 1.0000e+0: c_N 1.4351e+1 >= 1, no root
+  loop phi0 n' 2^(1/2) = 1.4142e+0: c_N 1.2068e+1 >= 1, no root
+  loop phi0 n' 2^(2/2) = 2.0000e+0: c_N 1.0148e+1 >= 1, no root
+  loop phi0 n' 2^(3/2) = 2.8284e+0: c_N 8.5334e+0 >= 1, no root
+  loop phi0 n' 2^(4/2) = 4.0000e+0: c_N 7.1757e+0 >= 1, no root
+  loop phi0 n' 2^(5/2) = 5.6569e+0: c_N 6.0340e+0 >= 1, no root
+  loop phi0 n' 2^(6/2) = 8.0000e+0: c_N 5.0740e+0 >= 1, no root
+  loop phi0 n' 2^(7/2) = 1.1314e+1: c_N 4.2667e+0 >= 1, no root
+  loop phi0 n' 2^(8/2) = 1.6000e+1: c_N 3.5879e+0 >= 1, no root
+  loop phi0 n' 2^(9/2) = 2.2627e+1: c_N 3.0170e+0 >= 1, no root
+  loop phi0 n' 2^(10/2) = 3.2000e+1: c_N 2.5370e+0 >= 1, no root
+  loop phi0 n' 2^(11/2) = 4.5255e+1: c_N 2.1334e+0 >= 1, no root
+  loop phi0 n' 2^(12/2) = 6.4000e+1: c_N 1.7939e+0 >= 1, no root
+  loop phi0 n' 2^(13/2) = 9.0510e+1: c_N 1.5085e+0 >= 1, no root
+  loop phi0 n' 2^(14/2) = 1.2800e+2: c_N 1.2685e+0 >= 1, no root
+  loop phi0 n' 2^(15/2) = 1.8102e+2: c_N 1.0667e+0 >= 1, no root
+  loop phi0 n' 2^(16/2) = 2.5600e+2: A -7.8319562e-7, f 2.6871e+2, a (d/eta) A / n' -4.9661e-2, resolved true, c_N 8.9697e-1
+  loop phi0 n' 2^(17/2) = 3.6204e+2: A -1.4425304e-6, f 3.8545e+2, a (d/eta) A / n' -6.4678e-2, resolved true, c_N 7.5425e-1
+  loop phi0 n' 2^(18/2) = 5.1200e+2: A -2.5098631e-6, f 5.5274e+2, a (d/eta) A / n' -7.9573e-2, resolved true, c_N 6.3425e-1
+  loop phi0 n' 2^(19/2) = 7.2408e+2: A -4.1516043e-6, f 7.9147e+2, a (d/eta) A / n' -9.3072e-2, resolved true, c_N 5.3334e-1
+  loop phi0 n' 2^(20/2) = 1.0240e+3: A -6.5629651e-6, f 1.1305e+3, a (d/eta) A / n' -1.0404e-1, resolved true, c_N 4.4848e-1
+  loop phi0 n' 2^(21/2) = 1.4482e+3: A -9.9597861e-6, f 1.6098e+3, a (d/eta) A / n' -1.1164e-1, resolved true, c_N 3.7713e-1
+  loop phi0 n' 2^(22/2) = 2.0480e+3: A -1.4566471e-5, f 2.2845e+3, a (d/eta) A / n' -1.1545e-1, resolved true, c_N 3.1713e-1
+  loop phi0 n' 2^(23/2) = 2.8963e+3: A -2.0599436e-5, f 3.2307e+3, a (d/eta) A / n' -1.1545e-1, resolved true, c_N 2.6667e-1
+  loop phi0 n' 2^(24/2) = 4.0960e+3: A -2.8244592e-5, f 4.5545e+3, a (d/eta) A / n' -1.1193e-1, resolved true, c_N 2.2424e-1
+  loop phi0 n' 2^(25/2) = 5.7926e+3: A -3.7626853e-5, f 6.4034e+3, a (d/eta) A / n' -1.0544e-1, resolved true, c_N 1.8856e-1
+  loop phi0 n' 2^(26/2) = 8.1920e+3: A -4.8770688e-5, f 8.9837e+3, a (d/eta) A / n' -9.6640e-2, resolved true, c_N 1.5856e-1
+  loop phi0 n' 2^(27/2) = 1.1585e+4: A -6.1553389e-5, f 1.2584e+4, a (d/eta) A / n' -8.6245e-2, resolved true, c_N 1.3333e-1
+  loop phi0 n' 2^(28/2) = 1.6384e+4: A -7.5656805e-5, f 1.7612e+4, a (d/eta) A / n' -7.4957e-2, resolved true, c_N 1.1212e-1
+  loop phi0 n' 2^(29/2) = 2.3170e+4: A -9.0527798e-5, f 2.4640e+4, a (d/eta) A / n' -6.3421e-2, resolved true, c_N 9.4282e-2
+  loop phi0 n' 2^(30/2) = 3.2768e+4: A -1.0536160e-4, f 3.4478e+4, a (d/eta) A / n' -5.2194e-2, resolved true, c_N 7.9281e-2
+  loop phi0 n' 2^(31/2) = 4.6341e+4: A -1.1912389e-4, f 4.8275e+4, a (d/eta) A / n' -4.1727e-2, resolved true, c_N 6.6667e-2
+  loop phi0 n' 2^(32/2) = 6.5536e+4: A -1.3062519e-4, f 6.7656e+4, a (d/eta) A / n' -3.2354e-2, resolved true, c_N 5.6060e-2
+  loop phi0 n' 2^(33/2) = 9.2682e+4: A -1.3865334e-4, f 9.4933e+4, a (d/eta) A / n' -2.4284e-2, resolved true, c_N 4.7141e-2
+  loop phi0 n' 2^(34/2) = 1.3107e+5: A -1.4215571e-4, f 1.3338e+5, a (d/eta) A / n' -1.7605e-2, resolved true, c_N 3.9641e-2
+  loop phi0 n' 2^(35/2) = 1.8536e+5: A -1.4044370e-4, f 1.8764e+5, a (d/eta) A / n' -1.2299e-2, resolved true, c_N 3.3334e-2
+  loop phi0 n' 2^(36/2) = 2.6214e+5: A -1.3337372e-4, f 2.6431e+5, a (d/eta) A / n' -8.2588e-3, resolved true, c_N 2.8030e-2
+  loop phi0 n' 2^(37/2) = 3.7073e+5: A -1.2144877e-4, f 3.7270e+5, a (d/eta) A / n' -5.3177e-3, resolved true, c_N 2.3570e-2
+  loop phi0 n' 2^(38/2) = 5.2429e+5: A -1.0579289e-4, f 5.2601e+5, a (d/eta) A / n' -3.2755e-3, resolved true, c_N 1.9820e-2
+  loop phi0 n' 2^(39/2) = 7.4146e+5: A -8.7981217e-5, f 7.4288e+5, a (d/eta) A / n' -1.9262e-3, resolved true, c_N 1.6667e-2
+  loop phi0 n' 2^(40/2) = 1.0486e+6: A -6.9755093e-5, f 1.0497e+6, a (d/eta) A / n' -1.0798e-3, resolved true, c_N 1.4015e-2
+  loop phi0 n' 2^(41/2) = 1.4829e+6: A -5.2697240e-5, f 1.4838e+6, a (d/eta) A / n' -5.7685e-4, resolved true, c_N 1.1785e-2
+  loop phi0 n' 2^(42/2) = 2.0972e+6: A -3.7962747e-5, f 2.0978e+6, a (d/eta) A / n' -2.9384e-4, resolved true, c_N 9.9102e-3
+  loop phi0 n' 2^(43/2) = 2.9658e+6: A -2.6143549e-5, f 2.9662e+6, a (d/eta) A / n' -1.4309e-4, resolved true, c_N 8.3334e-3
+  loop phi0 n' 2^(44/2) = 4.1943e+6: A -1.7291109e-5, f 4.1946e+6, a (d/eta) A / n' -6.6919e-5, resolved true, c_N 7.0075e-3
+  loop phi0 n' 2^(45/2) = 5.9316e+6: A -1.1061876e-5, f 5.9318e+6, a (d/eta) A / n' -3.0272e-5, resolved true, c_N 5.8926e-3
+  loop phi0 n' 2^(46/2) = 8.3886e+6: A -6.9121083e-6, f 8.3887e+6, a (d/eta) A / n' -1.3375e-5, resolved true, c_N 4.9551e-3
+  loop phi0 n' 2^(47/2) = 1.1863e+7: A -4.2700437e-6, f 1.1863e+7, a (d/eta) A / n' -5.8427e-6, resolved true, c_N 4.1667e-3
+  loop phi0 n' 2^(48/2) = 1.6777e+7: A -2.6444512e-6, f 1.6777e+7, a (d/eta) A / n' -2.5586e-6, resolved true, c_N 3.5038e-3
+  loop phi0 n' 2^(49/2) = 2.3727e+7: A -1.6662428e-6, f 2.3727e+7, a (d/eta) A / n' -1.1400e-6, resolved true, c_N 2.9463e-3
+  loop phi0 n' 2^(50/2) = 3.3554e+7: A -1.0836234e-6, f 3.3554e+7, a (d/eta) A / n' -5.2422e-7, resolved true, c_N 2.4775e-3
+  loop phi0 n' 2^(51/2) = 4.7453e+7: A -7.3643807e-7, f 4.7453e+7, a (d/eta) A / n' -2.5192e-7, resolved true, c_N 2.0834e-3
+  loop phi0 n' 2^(52/2) = 6.7109e+7: A -5.2715457e-7, f 6.7109e+7, a (d/eta) A / n' -1.2751e-7, resolved true, c_N 1.7519e-3
+  loop phi0 n' 2^(53/2) = 9.4906e+7: A -3.9804431e-7, f 9.4906e+7, a (d/eta) A / n' -6.8081e-8, resolved true, c_N 1.4732e-3
+  loop phi0 n' 2^(54/2) = 1.3422e+8: A -3.1539378e-7, f 1.3422e+8, a (d/eta) A / n' -3.8144e-8, resolved true, c_N 1.2388e-3
+  loop phi0 n' 2^(55/2) = 1.8981e+8: A -2.5971592e-7, f 1.8981e+8, a (d/eta) A / n' -2.2211e-8, resolved true, c_N 1.0417e-3
+  loop phi0 n' 2^(56/2) = 2.6844e+8: A -2.1967856e-7, f 2.6844e+8, a (d/eta) A / n' -1.3284e-8, resolved true, c_N 8.7594e-4
+  loop phi0 n' 2^(57/2) = 3.7963e+8: A -1.8893883e-7, f 3.7963e+8, a (d/eta) A / n' -8.0789e-9, resolved true, c_N 7.3658e-4
+  loop phi0 n' 2^(58/2) = 5.3687e+8: A -1.6398080e-7, f 5.3687e+8, a (d/eta) A / n' -4.9580e-9, resolved true, c_N 6.1938e-4
+  loop phi0 n' 2^(59/2) = 7.5925e+8: A -1.4278965e-7, f 7.5925e+8, a (d/eta) A / n' -3.0528e-9, resolved true, c_N 5.2084e-4
+  loop phi0 n' 2^(60/2) = 1.0737e+9: A -1.2431595e-7, f 1.0737e+9, a (d/eta) A / n' -1.8794e-9, resolved true, c_N 4.3797e-4
+  loop phi0 n' 2^(61/2) = 1.5185e+9: A -1.0798077e-7, f 1.5185e+9, a (d/eta) A / n' -1.1543e-9, resolved true, c_N 3.6829e-4
+  loop phi0 n' 2^(62/2) = 2.1475e+9: A -9.3483360e-8, f 2.1475e+9, a (d/eta) A / n' -7.0663e-10, resolved true, c_N 3.0969e-4
+  loop phi0 n' 2^(63/2) = 3.0370e+9: A -8.0644222e-8, f 3.0370e+9, a (d/eta) A / n' -4.3104e-10, resolved true, c_N 2.6042e-4
+  loop phi0 n' 2^(64/2) = 4.2950e+9: A -6.9219565e-8, f 4.2950e+9, a (d/eta) A / n' -2.6161e-10, resolved true, c_N 2.1899e-4
+  loop phi0 n' 2^(65/2) = 6.0740e+9: A -5.9159479e-8, f 6.0740e+9, a (d/eta) A / n' -1.5810e-10, resolved true, c_N 1.8414e-4
+  loop phi0 n' 2^(66/2) = 8.5899e+9: A -5.0328521e-8, f 8.5899e+9, a (d/eta) A / n' -9.5107e-11, resolved true, c_N 1.5485e-4
+  loop phi0 n' 2^(67/2) = 1.2148e+10: A -4.2587155e-8, f 1.2148e+10, a (d/eta) A / n' -5.6906e-11, resolved true, c_N 1.3021e-4
+  loop phi0: a c_N >= 1 point beside 1.8102e+2 .. 2.5600e+2
+  loop phi0: the maximum of a (d/eta) A / n' over the scan -5.6906e-11
+  loop phi45 n' 2^(0/2) = 1.0000e+0: c_N 1.4351e+1 >= 1, no root
+  loop phi45 n' 2^(1/2) = 1.4142e+0: c_N 1.2068e+1 >= 1, no root
+  loop phi45 n' 2^(2/2) = 2.0000e+0: c_N 1.0148e+1 >= 1, no root
+  loop phi45 n' 2^(3/2) = 2.8284e+0: c_N 8.5334e+0 >= 1, no root
+  loop phi45 n' 2^(4/2) = 4.0000e+0: c_N 7.1757e+0 >= 1, no root
+  loop phi45 n' 2^(5/2) = 5.6569e+0: c_N 6.0340e+0 >= 1, no root
+  loop phi45 n' 2^(6/2) = 8.0000e+0: c_N 5.0740e+0 >= 1, no root
+  loop phi45 n' 2^(7/2) = 1.1314e+1: c_N 4.2667e+0 >= 1, no root
+  loop phi45 n' 2^(8/2) = 1.6000e+1: c_N 3.5879e+0 >= 1, no root
+  loop phi45 n' 2^(9/2) = 2.2627e+1: c_N 3.0170e+0 >= 1, no root
+  loop phi45 n' 2^(10/2) = 3.2000e+1: c_N 2.5370e+0 >= 1, no root
+  loop phi45 n' 2^(11/2) = 4.5255e+1: c_N 2.1334e+0 >= 1, no root
+  loop phi45 n' 2^(12/2) = 6.4000e+1: c_N 1.7939e+0 >= 1, no root
+  loop phi45 n' 2^(13/2) = 9.0510e+1: c_N 1.5085e+0 >= 1, no root
+  loop phi45 n' 2^(14/2) = 1.2800e+2: c_N 1.2685e+0 >= 1, no root
+  loop phi45 n' 2^(15/2) = 1.8102e+2: c_N 1.0667e+0 >= 1, no root
+  loop phi45 n' 2^(16/2) = 2.5600e+2: A -3.4688610e-7, f 2.6163e+2, a (d/eta) A / n' -2.1995e-2, resolved true, c_N 8.9697e-1
+  loop phi45 n' 2^(17/2) = 3.6204e+2: A -6.3569853e-7, f 3.7236e+2, a (d/eta) A / n' -2.8502e-2, resolved true, c_N 7.5425e-1
+  loop phi45 n' 2^(18/2) = 5.1200e+2: A -1.1009440e-6, f 5.2987e+2, a (d/eta) A / n' -3.4905e-2, resolved true, c_N 6.3425e-1
+  loop phi45 n' 2^(19/2) = 7.2408e+2: A -1.8131753e-6, f 7.5351e+2, a (d/eta) A / n' -4.0648e-2, resolved true, c_N 5.3334e-1
+  loop phi45 n' 2^(20/2) = 1.0240e+3: A -2.8539826e-6, f 1.0703e+3, a (d/eta) A / n' -4.5242e-2, resolved true, c_N 4.4848e-1
+  loop phi45 n' 2^(21/2) = 1.4482e+3: A -4.3112194e-6, f 1.5181e+3, a (d/eta) A / n' -4.8325e-2, resolved true, c_N 3.7713e-1
+  loop phi45 n' 2^(22/2) = 2.0480e+3: A -6.2713540e-6, f 2.1498e+3, a (d/eta) A / n' -4.9707e-2, resolved true, c_N 3.1713e-1
+  loop phi45 n' 2^(23/2) = 2.8963e+3: A -8.8080451e-6, f 3.0393e+3, a (d/eta) A / n' -4.9365e-2, resolved true, c_N 2.6667e-1
+  loop phi45 n' 2^(24/2) = 4.0960e+3: A -1.1965866e-5, f 4.2902e+3, a (d/eta) A / n' -4.7421e-2, resolved true, c_N 2.2424e-1
+  loop phi45 n' 2^(25/2) = 5.7926e+3: A -1.5739050e-5, f 6.0481e+3, a (d/eta) A / n' -4.4105e-2, resolved true, c_N 1.8856e-1
+  loop phi45 n' 2^(26/2) = 8.1920e+3: A -2.0047620e-5, f 8.5174e+3, a (d/eta) A / n' -3.9725e-2, resolved true, c_N 1.5856e-1
+  loop phi45 n' 2^(27/2) = 1.1585e+4: A -2.4716415e-5, f 1.1986e+4, a (d/eta) A / n' -3.4631e-2, resolved true, c_N 1.3333e-1
+  loop phi45 n' 2^(28/2) = 1.6384e+4: A -2.9464369e-5, f 1.6862e+4, a (d/eta) A / n' -2.9192e-2, resolved true, c_N 1.1212e-1
+  loop phi45 n' 2^(29/2) = 2.3170e+4: A -3.3909751e-5, f 2.3721e+4, a (d/eta) A / n' -2.3756e-2, resolved true, c_N 9.4282e-2
+  loop phi45 n' 2^(30/2) = 3.2768e+4: A -3.7592460e-5, f 3.3378e+4, a (d/eta) A / n' -1.8622e-2, resolved true, c_N 7.9281e-2
+  loop phi45 n' 2^(31/2) = 4.6341e+4: A -4.0010657e-5, f 4.6990e+4, a (d/eta) A / n' -1.4015e-2, resolved true, c_N 6.6667e-2
+  loop phi45 n' 2^(32/2) = 6.5536e+4: A -4.0669574e-5, f 6.6196e+4, a (d/eta) A / n' -1.0073e-2, resolved true, c_N 5.6060e-2
+  loop phi45 n' 2^(33/2) = 9.2682e+4: A -3.9144588e-5, f 9.3317e+4, a (d/eta) A / n' -6.8559e-3, resolved true, c_N 4.7141e-2
+  loop phi45 n' 2^(34/2) = 1.3107e+5: A -3.5161348e-5, f 1.3164e+5, a (d/eta) A / n' -4.3545e-3, resolved true, c_N 3.9641e-2
+  loop phi45 n' 2^(35/2) = 1.8536e+5: A -2.8685640e-5, f 1.8583e+5, a (d/eta) A / n' -2.5120e-3, resolved true, c_N 3.3334e-2
+  loop phi45 n' 2^(36/2) = 2.6214e+5: A -1.9997130e-5, f 2.6247e+5, a (d/eta) A / n' -1.2383e-3, resolved true, c_N 2.8030e-2
+  loop phi45 n' 2^(37/2) = 3.7073e+5: A -9.7081096e-6, f 3.7089e+5, a (d/eta) A / n' -4.2508e-4, resolved true, c_N 2.3570e-2
+  loop phi45 n' 2^(38/2) = 5.2429e+5: A +1.3031426e-6, f 5.2427e+5, a (d/eta) A / n' 4.0347e-5, resolved true, c_N 1.9820e-2
+  loop phi45 n' 2^(39/2) = 7.4146e+5: A +1.2042737e-5, f 7.4126e+5, a (d/eta) A / n' 2.6365e-4, resolved true, c_N 1.6667e-2
+  loop phi45 n' 2^(40/2) = 1.0486e+6: A +2.1593712e-5, f 1.0482e+6, a (d/eta) A / n' 3.3428e-4, resolved true, c_N 1.4015e-2
+  loop phi45 n' 2^(41/2) = 1.4829e+6: A +2.9285937e-5, f 1.4824e+6, a (d/eta) A / n' 3.2058e-4, resolved true, c_N 1.1785e-2
+  loop phi45 n' 2^(42/2) = 2.0972e+6: A +3.4786858e-5, f 2.0966e+6, a (d/eta) A / n' 2.6926e-4, resolved true, c_N 9.9102e-3
+  loop phi45 n' 2^(43/2) = 2.9658e+6: A +3.8092779e-5, f 2.9652e+6, a (d/eta) A / n' 2.0849e-4, resolved true, c_N 8.3334e-3
+  loop phi45 n' 2^(44/2) = 4.1943e+6: A +3.9443062e-5, f 4.1937e+6, a (d/eta) A / n' 1.5265e-4, resolved true, c_N 7.0075e-3
+  loop phi45 n' 2^(45/2) = 5.9316e+6: A +3.9204766e-5, f 5.9310e+6, a (d/eta) A / n' 1.0729e-4, resolved true, c_N 5.8926e-3
+  loop phi45 n' 2^(46/2) = 8.3886e+6: A +3.7772664e-5, f 8.3880e+6, a (d/eta) A / n' 7.3093e-5, resolved true, c_N 4.9551e-3
+  loop phi45 n' 2^(47/2) = 1.1863e+7: A +3.5507412e-5, f 1.1863e+7, a (d/eta) A / n' 4.8585e-5, resolved true, c_N 4.1667e-3
+  loop phi45 n' 2^(48/2) = 1.6777e+7: A +3.2710874e-5, f 1.6777e+7, a (d/eta) A / n' 3.1649e-5, resolved true, c_N 3.5038e-3
+  loop phi45 n' 2^(49/2) = 2.3727e+7: A +2.9624749e-5, f 2.3726e+7, a (d/eta) A / n' 2.0268e-5, resolved true, c_N 2.9463e-3
+  loop phi45 n' 2^(50/2) = 3.3554e+7: A +2.6438147e-5, f 3.3554e+7, a (d/eta) A / n' 1.2790e-5, resolved true, c_N 2.4775e-3
+  loop phi45 n' 2^(51/2) = 4.7453e+7: A +2.3295559e-5, f 4.7453e+7, a (d/eta) A / n' 7.9688e-6, resolved true, c_N 2.0834e-3
+  loop phi45 n' 2^(52/2) = 6.7109e+7: A +2.0302738e-5, f 6.7109e+7, a (d/eta) A / n' 4.9109e-6, resolved true, c_N 1.7519e-3
+  loop phi45 n' 2^(53/2) = 9.4906e+7: A +1.7531192e-5, f 9.4906e+7, a (d/eta) A / n' 2.9985e-6, resolved true, c_N 1.4732e-3
+  loop phi45 n' 2^(54/2) = 1.3422e+8: A +1.5022674e-5, f 1.3422e+8, a (d/eta) A / n' 1.8169e-6, resolved true, c_N 1.2388e-3
+  loop phi45 n' 2^(55/2) = 1.8981e+8: A +1.2794413e-5, f 1.8981e+8, a (d/eta) A / n' 1.0942e-6, resolved true, c_N 1.0417e-3
+  loop phi45 n' 2^(56/2) = 2.6844e+8: A +1.0844907e-5, f 2.6844e+8, a (d/eta) A / n' 6.5580e-7, resolved true, c_N 8.7594e-4
+  loop phi45 n' 2^(57/2) = 3.7963e+8: A +9.1596899e-6, f 3.7962e+8, a (d/eta) A / n' 3.9166e-7, resolved true, c_N 7.3658e-4
+  loop phi45 n' 2^(58/2) = 5.3687e+8: A +7.7164575e-6, f 5.3687e+8, a (d/eta) A / n' 2.3331e-7, resolved true, c_N 6.1938e-4
+  loop phi45 n' 2^(59/2) = 7.5925e+8: A +6.4891409e-6, f 7.5925e+8, a (d/eta) A / n' 1.3874e-7, resolved true, c_N 5.2084e-4
+  loop phi45 n' 2^(60/2) = 1.0737e+9: A +5.4508138e-6, f 1.0737e+9, a (d/eta) A / n' 8.2404e-8, resolved true, c_N 4.3797e-4
+  loop phi45 n' 2^(61/2) = 1.5185e+9: A +4.5756073e-6, f 1.5185e+9, a (d/eta) A / n' 4.8913e-8, resolved true, c_N 3.6829e-4
+  loop phi45 n' 2^(62/2) = 2.1475e+9: A +3.8397892e-6, f 2.1475e+9, a (d/eta) A / n' 2.9024e-8, resolved true, c_N 3.0969e-4
+  loop phi45 n' 2^(63/2) = 3.0370e+9: A +3.2221985e-6, f 3.0370e+9, a (d/eta) A / n' 1.7222e-8, resolved true, c_N 2.6042e-4
+  loop phi45 n' 2^(64/2) = 4.2950e+9: A +2.7044067e-6, f 4.2950e+9, a (d/eta) A / n' 1.0221e-8, resolved true, c_N 2.1899e-4
+  loop phi45 n' 2^(65/2) = 6.0740e+9: A +2.2705852e-6, f 6.0740e+9, a (d/eta) A / n' 6.0681e-9, resolved true, c_N 1.8414e-4
+  loop phi45 n' 2^(66/2) = 8.5899e+9: A +1.9072703e-6, f 8.5899e+9, a (d/eta) A / n' 3.6042e-9, resolved true, c_N 1.5485e-4
+  loop phi45 n' 2^(67/2) = 1.2148e+10: A +1.6031036e-6, f 1.2148e+10, a (d/eta) A / n' 2.1421e-9, resolved true, c_N 1.3021e-4
+  loop phi45: a c_N >= 1 point beside 1.8102e+2 .. 2.5600e+2
+  loop phi45: interior minimum of f / n' near 1.0486e+6 searched: no sign change
+  loop phi45: the maximum of a (d/eta) A / n' over the scan 3.3428e-4
+  loop phi90 n' 2^(0/2) = 1.0000e+0: c_N 1.4351e+1 >= 1, no root
+  loop phi90 n' 2^(1/2) = 1.4142e+0: c_N 1.2068e+1 >= 1, no root
+  loop phi90 n' 2^(2/2) = 2.0000e+0: c_N 1.0148e+1 >= 1, no root
+  loop phi90 n' 2^(3/2) = 2.8284e+0: c_N 8.5334e+0 >= 1, no root
+  loop phi90 n' 2^(4/2) = 4.0000e+0: c_N 7.1757e+0 >= 1, no root
+  loop phi90 n' 2^(5/2) = 5.6569e+0: c_N 6.0340e+0 >= 1, no root
+  loop phi90 n' 2^(6/2) = 8.0000e+0: c_N 5.0740e+0 >= 1, no root
+  loop phi90 n' 2^(7/2) = 1.1314e+1: c_N 4.2667e+0 >= 1, no root
+  loop phi90 n' 2^(8/2) = 1.6000e+1: c_N 3.5879e+0 >= 1, no root
+  loop phi90 n' 2^(9/2) = 2.2627e+1: c_N 3.0170e+0 >= 1, no root
+  loop phi90 n' 2^(10/2) = 3.2000e+1: c_N 2.5370e+0 >= 1, no root
+  loop phi90 n' 2^(11/2) = 4.5255e+1: c_N 2.1334e+0 >= 1, no root
+  loop phi90 n' 2^(12/2) = 6.4000e+1: c_N 1.7939e+0 >= 1, no root
+  loop phi90 n' 2^(13/2) = 9.0510e+1: c_N 1.5085e+0 >= 1, no root
+  loop phi90 n' 2^(14/2) = 1.2800e+2: c_N 1.2685e+0 >= 1, no root
+  loop phi90 n' 2^(15/2) = 1.8102e+2: c_N 1.0667e+0 >= 1, no root
+  loop phi90 n' 2^(16/2) = 2.5600e+2: A -1.4139029e-8, f 2.5623e+2, a (d/eta) A / n' -8.9653e-4, resolved true, c_N 8.9697e-1
+  loop phi90 n' 2^(17/2) = 3.6204e+2: A -2.5887741e-8, f 3.6246e+2, a (d/eta) A / n' -1.1607e-3, resolved true, c_N 7.5425e-1
+  loop phi90 n' 2^(18/2) = 5.1200e+2: A -4.4837822e-8, f 5.1273e+2, a (d/eta) A / n' -1.4215e-3, resolved true, c_N 6.3425e-1
+  loop phi90 n' 2^(19/2) = 7.2408e+2: A -7.3892695e-8, f 7.2528e+2, a (d/eta) A / n' -1.6565e-3, resolved true, c_N 5.3334e-1
+  loop phi90 n' 2^(20/2) = 1.0240e+3: A -1.1637129e-7, f 1.0259e+3, a (d/eta) A / n' -1.8447e-3, resolved true, c_N 4.4848e-1
+  loop phi90 n' 2^(21/2) = 1.4482e+3: A -1.7566303e-7, f 1.4510e+3, a (d/eta) A / n' -1.9690e-3, resolved true, c_N 3.7713e-1
+  loop phi90 n' 2^(22/2) = 2.0480e+3: A -2.5452937e-7, f 2.0521e+3, a (d/eta) A / n' -2.0174e-3, resolved true, c_N 3.1713e-1
+  loop phi90 n' 2^(23/2) = 2.8963e+3: A -3.5380195e-7, f 2.9021e+3, a (d/eta) A / n' -1.9829e-3, resolved true, c_N 2.6667e-1
+  loop phi90 n' 2^(24/2) = 4.0960e+3: A -4.7022272e-7, f 4.1036e+3, a (d/eta) A / n' -1.8635e-3, resolved true, c_N 2.2424e-1
+  loop phi90 n' 2^(25/2) = 5.7926e+3: A -5.9356462e-7, f 5.8023e+3, a (d/eta) A / n' -1.6633e-3, resolved true, c_N 1.8856e-1
+  loop phi90 n' 2^(26/2) = 8.1920e+3: A -7.0434909e-7, f 8.2034e+3, a (d/eta) A / n' -1.3957e-3, resolved true, c_N 1.5856e-1
+  loop phi90 n' 2^(27/2) = 1.1585e+4: A -7.7512976e-7, f 1.1598e+4, a (d/eta) A / n' -1.0861e-3, resolved true, c_N 1.3333e-1
+  loop phi90 n' 2^(28/2) = 1.6384e+4: A -7.7848187e-7, f 1.6397e+4, a (d/eta) A / n' -7.7129e-4, resolved true, c_N 1.1212e-1
+  loop phi90 n' 2^(29/2) = 2.3170e+4: A -7.0091426e-7, f 2.3182e+4, a (d/eta) A / n' -4.9104e-4, resolved true, c_N 9.4282e-2
+  loop phi90 n' 2^(30/2) = 3.2768e+4: A -5.5483609e-7, f 3.2777e+4, a (d/eta) A / n' -2.7485e-4, resolved true, c_N 7.9281e-2
+  loop phi90 n' 2^(31/2) = 4.6341e+4: A -3.7765525e-7, f 4.6347e+4, a (d/eta) A / n' -1.3229e-4, resolved true, c_N 6.6667e-2
+  loop phi90 n' 2^(32/2) = 6.5536e+4: A -2.1486412e-7, f 6.5539e+4, a (d/eta) A / n' -5.3219e-5, resolved true, c_N 5.6060e-2
+  loop phi90 n' 2^(33/2) = 9.2682e+4: A -9.7888120e-8, f 9.2683e+4, a (d/eta) A / n' -1.7144e-5, resolved true, c_N 4.7141e-2
+  loop phi90 n' 2^(34/2) = 1.3107e+5: A -3.2872421e-8, f 1.3107e+5, a (d/eta) A / n' -4.0711e-6, resolved true, c_N 3.9641e-2
+  loop phi90 n' 2^(35/2) = 1.8536e+5: A -6.4701015e-9, f 1.8536e+5, a (d/eta) A / n' -5.6659e-7, resolved true, c_N 3.3334e-2
+  loop phi90 n' 2^(36/2) = 2.6214e+5: A -1.1481048e-10, f 2.6214e+5, a (d/eta) A / n' -7.1093e-9, resolved true, c_N 2.8030e-2
+  loop phi90 n' 2^(37/2) = 3.7073e+5: A -4.7980393e-10, f 3.7073e+5, a (d/eta) A / n' -2.1009e-8, resolved true, c_N 2.3570e-2
+  loop phi90 n' 2^(38/2) = 5.2429e+5: A -1.5836874e-9, f 5.2429e+5, a (d/eta) A / n' -4.9033e-8, resolved true, c_N 1.9820e-2
+  loop phi90 n' 2^(39/2) = 7.4146e+5: A -2.0146499e-9, f 7.4146e+5, a (d/eta) A / n' -4.4106e-8, resolved true, c_N 1.6667e-2
+  loop phi90 n' 2^(40/2) = 1.0486e+6: A -1.9447808e-9, f 1.0486e+6, a (d/eta) A / n' -3.0106e-8, resolved true, c_N 1.4015e-2
+  loop phi90 n' 2^(41/2) = 1.4829e+6: A -1.6977595e-9, f 1.4829e+6, a (d/eta) A / n' -1.8584e-8, resolved true, c_N 1.1785e-2
+  loop phi90 n' 2^(42/2) = 2.0972e+6: A -1.4343867e-9, f 2.0972e+6, a (d/eta) A / n' -1.1103e-8, resolved true, c_N 9.9102e-3
+  loop phi90 n' 2^(43/2) = 2.9658e+6: A -1.2021578e-9, f 2.9658e+6, a (d/eta) A / n' -6.5797e-9, resolved true, c_N 8.3334e-3
+  loop phi90 n' 2^(44/2) = 4.1943e+6: A -1.0068966e-9, f 4.1943e+6, a (d/eta) A / n' -3.8968e-9, resolved true, c_N 7.0075e-3
+  loop phi90 n' 2^(45/2) = 5.9316e+6: A -8.4419262e-10, f 5.9316e+6, a (d/eta) A / n' -2.3102e-9, resolved true, c_N 5.8926e-3
+  loop phi90 n' 2^(46/2) = 8.3886e+6: A -7.0839935e-10, f 8.3886e+6, a (d/eta) A / n' -1.3708e-9, resolved true, c_N 4.9551e-3
+  loop phi90 n' 2^(47/2) = 1.1863e+7: A -5.9483046e-10, f 1.1863e+7, a (d/eta) A / n' -8.1391e-10, resolved true, c_N 4.1667e-3
+  loop phi90 n' 2^(48/2) = 1.6777e+7: A -4.9989409e-10, f 1.6777e+7, a (d/eta) A / n' -4.8366e-10, resolved true, c_N 3.5038e-3
+  loop phi90 n' 2^(49/2) = 2.3727e+7: A -4.2005968e-10, f 2.3727e+7, a (d/eta) A / n' -2.8738e-10, resolved true, c_N 2.9463e-3
+  loop phi90 n' 2^(50/2) = 3.3554e+7: A -3.5315116e-10, f 3.3554e+7, a (d/eta) A / n' -1.7084e-10, resolved true, c_N 2.4775e-3
+  loop phi90 n' 2^(51/2) = 4.7453e+7: A -2.9680237e-10, f 4.7453e+7, a (d/eta) A / n' -1.0153e-10, resolved true, c_N 2.0834e-3
+  loop phi90 n' 2^(52/2) = 6.7109e+7: A -2.4965039e-10, f 6.7109e+7, a (d/eta) A / n' -6.0386e-11, resolved true, c_N 1.7519e-3
+  loop phi90 n' 2^(53/2) = 9.4906e+7: A -2.0986086e-10, f 9.4906e+7, a (d/eta) A / n' -3.5894e-11, resolved true, c_N 1.4732e-3
+  loop phi90 n' 2^(54/2) = 1.3422e+8: A -1.7651718e-10, f 1.3422e+8, a (d/eta) A / n' -2.1348e-11, resolved true, c_N 1.2388e-3
+  loop phi90 n' 2^(55/2) = 1.8981e+8: A -1.4833391e-10, f 1.8981e+8, a (d/eta) A / n' -1.2685e-11, resolved true, c_N 1.0417e-3
+  loop phi90 n' 2^(56/2) = 2.6844e+8: A -1.2465155e-10, f 2.6844e+8, a (d/eta) A / n' -7.5378e-12, resolved true, c_N 8.7594e-4
+  loop phi90 n' 2^(57/2) = 3.7963e+8: A -1.0498894e-10, f 3.7963e+8, a (d/eta) A / n' -4.4893e-12, resolved true, c_N 7.3658e-4
+  loop phi90 n' 2^(58/2) = 5.3687e+8: A -8.8207409e-11, f 5.3687e+8, a (d/eta) A / n' -2.6670e-12, resolved true, c_N 6.1938e-4
+  loop phi90 n' 2^(59/2) = 7.5925e+8: A -7.4447955e-11, f 7.5925e+8, a (d/eta) A / n' -1.5917e-12, resolved true, c_N 5.2084e-4
+  loop phi90 n' 2^(60/2) = 1.0737e+9: A -6.2533280e-11, f 1.0737e+9, a (d/eta) A / n' -9.4536e-13, resolved true, c_N 4.3797e-4
+  loop phi90 n' 2^(61/2) = 1.5185e+9: A -5.2369679e-11, f 1.5185e+9, a (d/eta) A / n' -5.5982e-13, resolved true, c_N 3.6829e-4
+  loop phi90 n' 2^(62/2) = 2.1475e+9: A -4.4143673e-11, f 2.1475e+9, a (d/eta) A / n' -3.3368e-13, resolved true, c_N 3.0969e-4
+  loop phi90 n' 2^(63/2) = 3.0370e+9: A -3.7178014e-11, f 3.0370e+9, a (d/eta) A / n' -1.9871e-13, resolved true, c_N 2.6042e-4
+  loop phi90 n' 2^(64/2) = 4.2950e+9: A -3.1125639e-11, f 4.2950e+9, a (d/eta) A / n' -1.1764e-13, resolved true, c_N 2.1899e-4
+  loop phi90 n' 2^(65/2) = 6.0740e+9: A -2.6267220e-11, f 6.0740e+9, a (d/eta) A / n' -7.0198e-14, resolved true, c_N 1.8414e-4
+  loop phi90 n' 2^(66/2) = 8.5899e+9: A -2.1949266e-11, f 8.5899e+9, a (d/eta) A / n' -4.1478e-14, resolved true, c_N 1.5485e-4
+  loop phi90 n' 2^(67/2) = 1.2148e+10: A -1.8100722e-11, f 1.2148e+10, a (d/eta) A / n' -2.4187e-14, resolved true, c_N 1.3021e-4
+  loop phi90: a c_N >= 1 point beside 1.8102e+2 .. 2.5600e+2
+  loop phi90: interior minimum of f / n' near 2.6214e+5 searched: no sign change
+  loop phi90: the maximum of a (d/eta) A / n' over the scan -2.4187e-14
+BRANCH L (the loop): L-NO-ROOT
+  beside F3 phi0: R3 -4.7978472e-2, tol 1.4007e-3; A -6.0165786e-5; the branch it would fire W-ERASED
+  beside F3 phi45: R3 -1.7780382e-2, tol 1.3810e-3; A -2.2296889e-5; the branch it would fire W-ERASED
+  beside F3 phi90: R3 -1.9322822e-4, tol 1.3584e-3; A -2.4231133e-7; the branch it would fire W-ZERO
+  beside F1 phi0: R3 -9.6847843e-2, tol 8.5172e-4; A -1.2144877e-4; the branch it would fire W-ERASED
+  beside F1 phi45: R3 -3.7994735e-2, tol 7.9996e-4; A -4.7646017e-5; the branch it would fire W-ERASED
+  beside F1 phi90: R3 -1.8871526e-3, tol 8.8714e-4; A -2.3665202e-6; the branch it would fire W-ERASED
+  beside CW phi0: R3 -6.8460095e-2, tol 1.1272e-3; A -8.5850075e-5; the branch it would fire W-ERASED
+  beside CW phi45: R3 -2.6067378e-2, tol 1.0968e-3; A -3.2688917e-5; the branch it would fire W-ERASED
+  beside CW phi90: R3 -6.0331208e-4, tol 1.0994e-3; A -7.5656318e-7; the branch it would fire W-ZERO
+  beside TC phi0: R3 -6.2164960e-2, tol 1.1306e-3; A -7.7955873e-5; the branch it would fire W-ERASED
+  beside TC phi45: R3 -2.4004762e-2, tol 1.0973e-3; A -3.0102363e-5; the branch it would fire W-ERASED
+  beside TC phi90: R3 -5.4645574e-4, tol 1.1017e-3; A -6.8526441e-7; the branch it would fire W-ZERO
+  beside NL phi0: R3 -1.0624581e-1, tol 1.1093e-3; A -1.3323398e-4; the branch it would fire W-ERASED
+  beside NL phi45: R3 -3.3403845e-2, tol 1.0921e-3; A -4.1888966e-5; the branch it would fire W-ERASED
+  beside NL phi90: R3 -6.2984243e-4, tol 1.0988e-3; A -7.8983267e-7; the branch it would fire W-ZERO
+  beside NQ phi0: R3 -1.4050978e-1, tol 1.1324e-3; A -1.7620155e-4; the branch it would fire W-ERASED
+  beside NQ phi45: R3 -5.7579307e-2, tol 1.1233e-3; A -7.2205390e-5; the branch it would fire W-ERASED
+  beside NQ phi90: R3 -5.8205533e-3, tol 1.3844e-3; A -7.2990687e-6; the branch it would fire W-ERASED
+  beside a = 1 phi0: A_off +1.1526611e-3, R3 -6.6685513e-2, tol 1.1834e-3; the branch it would fire W-ERASED
+  beside a = 1 phi45: A_off +1.1526611e-3, R3 -2.5896459e-2, tol 1.1573e-3; the branch it would fire W-ERASED
+  beside a = 1 phi90: A_off +1.1526611e-3, R3 -6.7269646e-4, tol 1.1436e-3; the branch it would fire W-ZERO
+  beside a = 3.53 phi0: A_off +2.7844839e-3, R3 -5.1085486e-2, tol 7.1417e-4; the branch it would fire W-ERASED
+  beside a = 3.53 phi45: A_off +2.7844839e-3, R3 -1.2096618e-2, tol 9.3966e-4; the branch it would fire W-ERASED
+  beside a = 3.53 phi90: A_off +2.7844839e-3, R3 -8.2157278e-6, tol 1.9648e-3; the branch it would fire W-ZERO
+cells walked: 210; kernel = referee in kernel mode on every cell (G-K): true; platform = general path on every cell checked (G-PLAT): true; G-TAIL on every row: true
+SUMMARY W W-SPLIT; L L-NO-ROOT; phi0 R3 -6.7723311e-2; phi45 R3 -2.5766483e-2; phi90 R3 -5.8946323e-4; phi0 L-NO-ROOT; phi45 L-NO-ROOT; phi90 L-NO-ROOT

@@ -31,11 +31,19 @@ pub mod hand6_jet;
 pub mod kept9;
 pub mod lorentz3d;
 pub mod lorentz3_ref;
+pub mod bandprice_dial;
+pub mod route_r;
 pub mod order_limit;
 pub mod price_form1;
+pub mod price_form2;
 pub mod proton;
 pub mod rcharges;
 pub mod running;
+// JOIN-RATE-1 (conformance/unify/JOIN_RATE1_STAKE.md): the referee of the join's reader rate, its half and its couplings.
+pub mod join_rate1;
+pub mod join_product1;
+pub mod join_rate2;
+pub mod join_rate2_gl;
 pub mod units;
 pub mod weak;
 
@@ -68,6 +76,7 @@ pub mod boundary;
 // SPEC_S1X amendment 7: lanes C and D (RIPPLES-1, RIPPLES-2), the bound referee.
 pub mod ripples_c;
 pub mod ripples_d;
+pub mod ripples_dw;
 
 // RIPPLES lanes ruling 2: the one SplitMix64 (lane D, lane GW, the ladder's trace).
 pub mod splitmix;

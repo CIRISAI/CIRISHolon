@@ -67,3 +67,18 @@ carrier asserted nonzero in the sector the plant acts on).
 misfits: contacts M-NONBIJECTIVE-STEP (registered here),
 M-FIXED-POINT-TRAJECTORY, M-PLANT-OBS, M-PLANT-SECTOR, M-GAUGE-LAUNDER,
 M-STALE-INSTRUMENT (instrument and re-adjudication committed together).
+
+## PT-1B, run: the refined leg on valid dynamics, ALL GATES PASS, both plants fire
+
+The instrument with amendment PT-1B was committed at `656edcc4` with this re-adjudication;
+its run is recorded here (rerun 2026-12-09, `punctured_torus_run.log`):
+
+```
+GATES: B3=PASS  D1=PASS (mass spectrum = classes [0, 1], others empty)  D2=PASS (mass conserved exactly)  D3=PASS (bijective lift; refined spectrum and conservation identical; refined B3 held)  D4g=BRANCH(b): not refuted at depth 8 (28 consistent collisions)  G0=PASS
+[plant i] class(r) sector empty=True, class(r2) twin nonzero=True -> FIRES
+[plant ii] broken twist -> B3 FIRES
+```
+
+D3 passes on the bijective lift of both edges. Requirement 2's "under refinement" clause is
+earned on valid dynamics, and the 2T and 2O/2I successors carry the same lift
+(`PT2T_RESULTS.md`, `PT2OI_RESULTS.md`).

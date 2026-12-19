@@ -7,4 +7,5 @@ pub mod drift;
 pub mod quat;
 pub mod record;
 pub mod scripts;
+pub mod tensor;
 pub mod trig;

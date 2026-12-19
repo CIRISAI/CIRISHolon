@@ -1,0 +1,9 @@
+ripples_run: kernel 60a466815a693614..., 270 calls, 30015 records, 0 refused, 0.1 s
+replay: 270 calls (240 batches, 30 exports), 30015 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+log sha256 73bb0258955c539caea59f9964235c35e8aa0f4b8295d29f3340b0f0e2191715, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+C-7 W-SHARP at factor 3, s = 0: M(0) 1.9453645499e3, A_1 2.858971e-1, A_2 1.174789e-1
+G-WIN W-SHARP GREEN: the long flat ladder's A_1 2.859951e-1 against C-7's 2.858971e-1: 9.806e-5, bar 1e-4 absolute
+C-7 W-GAUSS at factor 3, s = 0: A_1 1.839220e-1 (closed form 1.839220e-1, relative 4.22e-13), A_2 4.073727e-3
+C-7 W-POISSON at factor 3, s = 0: A_1 2.645138e-2 (closed form 2.645138e-2, relative 5.64e-13), A_2 1.778494e-5
+C-7 W-ROOT at factor 3, s = 0: A_1 5.302316e-4 (closed form 5.302316e-4, relative 3.08e-13), A_2 3.264139e-10
+C-7 W-TOPHAT at factor 3, s = 0: A_1 9.291678e-1 (closed form 9.290412e-1, relative 1.36e-4), A_2 5.076646e-1

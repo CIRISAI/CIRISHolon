@@ -1,0 +1,18 @@
+grace-sched: 103202-746e93 queued: holon:ripples3 D-W XW0 gatets, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 103202-746e93 running (cap 3.5 GB, KSM merge on): nice -n 19 node engine/kernel/gatets.mjs <ts_tables> --wasm engine/kernel/kernel.wasm --pins engine/kernel/pinsts.json
+TSG1 tables: 19/19 table files match their pinned m and digest
+TSG1 sector: 8399 calls, digest 5d899c01476155e5 equals the pin 5d899c01476155e5 (120.8 s)
+TSG1 net: 9653 calls, digest 11711fca63e6fcea equals the pin 11711fca63e6fcea (460.6 s)
+TSG1 sixteen: 991 calls, digest 1c4795b1fda0ac95 equals the pin 1c4795b1fda0ac95 (18.2 s)
+TSG1 words: 1963 calls, digest f0d7c7222426d092 equals the pin f0d7c7222426d092 (112.3 s)
+TSG1 refuse: 100 calls, digest ba02ac106b2b0835 equals the pin ba02ac106b2b0835 (0.0 s)
+TSG5 the same order in both sectors gives net +-0: 3971/3971 hold
+TSG5 net(ER, RE) + net(RE, ER) == 0: 1881/1881 hold
+TSG5 kind 0 at kappa = 0: net +-0: 95/95 hold
+TSG5 kind 0 with read = 0: net +-0: 627/627 hold
+TSG5 kind 0 at p = 0 and p = 1: A and B equal in both sectors, net +-0: 190/190 hold
+TSG5 ts_sixteen(0, 0) == ts_sixteen(3, 1): 36/36 hold
+TSG5 kinds 3 and 4 at t_odd = 0: worst = 0: 2508/2508 hold
+TSG6 module: imports 0, memory.grow 0, (memory (;0;) 5788 5788), memory 5788 -> 5788 pages (want 5788)
+GATETS GREEN (sector net sixteen words refuse)
+grace-sched: 103202-746e93 done: rc 0, 714 s, need 0.16 GB (memory.peak 0.19, estimate 2)

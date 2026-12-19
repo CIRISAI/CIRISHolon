@@ -1,0 +1,13 @@
+G-FORM-PIN vec box 15 O11: equal (72 rows)
+G-FORM-PIN vec box 15 O1s: equal (72 rows)
+G-FORM-PIN vec box 15 F11: equal (72 rows)
+G-FORM-PIN vec box 15 F1s: equal (72 rows)
+G-FORM-PIN vec box 21 O11: equal (108 rows)
+G-FORM-PIN vec box 21 O1s: equal (108 rows)
+G-FORM-PIN vec box 21 F11: equal (108 rows)
+G-FORM-PIN vec box 21 F1s: equal (108 rows)
+G-FORM-PIN vec box 27 O11: equal (108 rows)
+G-FORM-PIN vec box 27 O1s: equal (108 rows)
+G-FORM-PIN vec box 27 F11: equal (108 rows)
+G-FORM-PIN vec box 27 F1s: equal (108 rows)
+G-FORM-PIN vec GREEN: 12 of 12 cells

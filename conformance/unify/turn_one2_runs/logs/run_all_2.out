@@ -1,0 +1,40 @@
+== digests (done before)
+== count (done before)
+== zero 15 (done before)
+== zero 21 (done before)
+== zero 27 (done before)
+== replay
+DONE G-REPLAY green, P-REPLAY convicted
+== pin
+DONE G-FORM-PIN green
+== form 21
+12
+DONE form L21
+== cells 21
+4
+DONE cells L21
+== bits 21
+DONE G-BITS green on L21
+== form 15
+12
+DONE form L15
+== cells 15
+4
+DONE cells L15
+== bits 15
+DONE G-BITS green on L15
+== form 27
+12
+DONE form L27
+== cells 27
+4
+DONE cells L27
+== bits 27
+DONE G-BITS green on L27
+== place
+DONE G-PLACE green
+== conv
+DONE G-CONV green, P-CONV convicted; G-FORM-PIN vec green
+== gvec
+FAILED at gvec: 'G-VEC GREEN; P-VEC (box 21, O11) CONVICTED' not found
+STOPPED at gvec

@@ -1,0 +1,11 @@
+=== amendment 2, section 5: G4 at AS1's point (L = 12, place 0, d = +3), dim 48, 24 sites; E_R = 256 u = 2.842e-14
+  modes off the cone 1296; the read's class 0
+  instrument (Block::read, Channel::A): (Gamma, 0, 0) on 1296 of 1296; Gamma_1 in [1.194707120e-1, 1.194707120e-1]; untouched classes at most 3.248e-13 (0.917 of the zero bar)
+  operator (kraus):                     (Gamma, 0, 0) on 1296 of 1296; Gamma_1 in [1.194707120e-1, 1.194707120e-1]; untouched classes at most 3.341e-13 (0.943 of the zero bar)
+  Gamma_1 against banked 1.194707e-1: instrument 1.197e-8, operator 1.197e-8
+  read class: largest |op - instrument| 8.976e-14; largest derived bound e_first 7.751e-11 (ratio 1.16e-3)
+  untouched classes: largest |op - instrument| 1.403e-13; largest derived bound 7.000e-11
+  plant A2-P2 (operator width h (1 + 1e-6)): Gamma_1 moves at least 1.189e-7 on every mode, at least 1533.7 x its bound; against banked + bound: red
+  plant A2-P3 (an untouched class + 2 x 3.543e-13, on the instrument's rates): (Gamma, 0, 0) on 0 of 1296
+REFEREE GATES (g4amend2): PASS
+grace-sched: 220131-a25bd2 done: rc 0, 673 s, need 0.19 GB (memory.peak 0.21, estimate 4)

@@ -262,7 +262,19 @@ export const LEVELS = ["claim", "proof", "evidence", "experiments"];
 
 const memo = new Map();
 const once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); };
-export function leanIndex(tree, cfg) { return once(`lean|${tree}|${cfg.lean_dir}`, () => leanIndex0(tree, cfg)); }
+// more trees whose Lean files count with a primary tree's (the trees given after it); a name the primary holds is its
+const leanMore = new Map();
+export function setLeanTrees(primary, more) { leanMore.set(path.resolve(primary), (more || []).map((d) => path.resolve(d))); memo.clear(); }
+export const leanTreesOf = (tree) => [path.resolve(tree), ...(leanMore.get(path.resolve(tree)) || [])];
+// a file a Lean index names, in the first of the trees that holds it
+export function leanFile(tree, rel) { for (const t of leanTreesOf(tree)) { const p = path.join(t, rel); if (fs.existsSync(p)) return p; } return path.join(tree, rel); }
+export function leanIndex(tree, cfg) {
+  return once(`lean|${tree}|${cfg.lean_dir}|${leanTreesOf(tree).join(",")}`, () => {
+    const [first, ...more] = leanTreesOf(tree).map((t) => leanIndex0(t, cfg));
+    for (const x of more) for (const [k, at] of x.where) if (!first.where.has(k)) first.where.set(k, at);
+    return first;
+  });
+}
 function leanIndex0(tree, cfg) {
   const dir = path.join(tree, cfg.lean_dir || "lean/CIRISHolon");
   const where = new Map();
@@ -274,7 +286,7 @@ function leanIndex0(tree, cfg) {
 // a theorem's binders, read from its header up to the colon at depth zero
 export function binders(tree, at) {
   const [f, ln] = at.split(":");
-  const lines = fs.readFileSync(path.join(tree, f), "utf8").split("\n").slice(Number(ln) - 1, Number(ln) + 40).join("\n");
+  const lines = fs.readFileSync(leanFile(tree, f), "utf8").split("\n").slice(Number(ln) - 1, Number(ln) + 40).join("\n");
   let depth = 0, end = lines.length;
   const start = lines.search(/\s[(\[{]/);
   for (let i = Math.max(0, start); i < lines.length; i++) { const c = lines[i]; if ("([{⦃".includes(c)) depth++; else if (")]}⦄".includes(c)) depth--; else if (c === ":" && depth === 0 && lines[i + 1] !== "=") { end = i; break; } }

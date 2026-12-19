@@ -213,7 +213,7 @@ export function applyOverrides(P, ov) {
   return { source: ov.source || null, about: ov.about || null, applied, failed, added, removed };
 }
 
-export function buildPath({ tree, ix, config, forward, milestone, overrides = null, planTree = null }) {
+export function buildPath({ tree, ix, config, forward, milestone, overrides = null, planTree = null, runs = null }) {
   const cfg = config.path || {};
   setIdLetters(cfg.id_letters);
   const file = path.join(planTree || tree, cfg.plan || "GANTT.md");
@@ -249,6 +249,9 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
     const own = rmap.get(id) || (base !== id ? rmap.get(base) : null), parent = rmap.get(base.replace(/[a-z]$/, ""));
     const row = P.node.get(id) && P.node.get(id).standingRow;
     const r = own ? { standing: own.standing, source: `${cfg.reevaluation} ${reevalDate || ""}`.trim() } : parent && parent.task !== id ? { standing: parent.standing, source: `${cfg.reevaluation}, task ${parent.task}`, inherited: true } : null;
+    // a run of a frozen stake (runs.mjs) is the task's standing in every view; it is not met
+    const rw = runs && runs.words(id);
+    if (rw) return { reeval: r, row, run: true, words: rw, differ: null };
     return { reeval: r, row, words: r ? r.standing + (r.inherited ? ` (${parent.task}'s)` : "") : row ? `${row} (plan row)` : "not re-evaluated", differ: r && row && r.standing !== row && !r.inherited ? `re-evaluation ${r.standing}, plan row ${row}` : null };
   };
   const TI = m ? taskIndex(m) : null;
@@ -268,7 +271,7 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
   const task = (id) => ({ id, layer: Ly.layer.get(id), perResult: P.node.get(id).perResult || null, perResultOf: P.node.get(id).perResultOf || null, requires: P.node.get(id).req.slice().sort(byId), conditional: P.node.get(id).conditional, title: P.node.get(id).title, line: P.node.get(id).line, standing: standingOf(id), graph: graphOf([id]) });
   const layersOut = Ly.byLayer.map((ids, i) => {
     const sc = {};
-    for (const id of ids) { const s = standingOf(id).words.replace(/ \(.*\)$/, ""); sc[s] = (sc[s] || 0) + 1; }
+    for (const id of ids) { const st = standingOf(id); const s = st.run ? (/^proved/.test(st.words) ? "proved" : "run") : st.words.replace(/ \(.*\)$/, ""); sc[s] = (sc[s] || 0) + 1; }
     return { layer: i + 1, tasks: ids, standings: sc, graph: graphOf(ids) };
   });
   // milestones: the layer each is reached at, and its exits. A task added at one milestone that needs a task
@@ -291,7 +294,8 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
   // startable and under way, computed, against the plan's own lists
   const met = (id) => { const s = standingOf(id); return s.reeval && !s.reeval.inherited && /^(met|done)$/.test(s.reeval.standing); };
   const going = (id) => { const s = standingOf(id); const w = s.reeval && !s.reeval.inherited ? s.reeval.standing : s.row; return w && /part done|planned|under way/.test(w); };
-  const startable = [...Ly.closure].filter((id) => !met(id) && P.node.get(id).req.every(met)).sort(byId);
+  const isRun = (id) => !!(runs && runs.isRun(id));
+  const startable = [...Ly.closure].filter((id) => !met(id) && !isRun(id) && P.node.get(id).req.every((r) => met(r) || isRun(r))).sort(byId);
   const ahead = [...Ly.closure].filter((id) => going(id) && !P.node.get(id).req.every(met)).sort(byId);
   const said = { startable: [], underWay: [], ahead: [] };
   if (plan.special.startable) {
@@ -354,7 +358,7 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
     nodes: Ly.closure.size, layers: Ly.n, layersOut, milestones: msOut,
     critical: critical.map(task), chainsOfMaxLength: chainsAll.length, chains: chainsAll,
     nearChains: chains(P, Ly, [...Ly.closure].filter((x) => Ly.layer.get(x) === Ly.n - 1 && tm.cumulative.includes(x)), 200),
-    startable: { computed: startable, plan: said.startable, ...diff(startable, said.startable) },
+    startable: { computed: startable, plan: said.startable, ...diff(startable, said.startable), runSince: said.startable.filter(isRun) },
     ahead: { computed: ahead, plan: said.ahead, ...diff(ahead, said.ahead) },
     underWayPlan: said.underWay,
     commonRead: { members: P.commonRead, check: checkLine(plan.special.commonRead) },
@@ -403,8 +407,8 @@ export function renderPath(v) {
   for (const t of v.critical) L.push(...wrap(`${t.layer.toString().padStart(2)} ${t.id.padEnd(5)} ${t.standing.words}${t.standing.differ ? ` [${t.standing.differ}]` : ""} | ${gtext(t.graph)} | needs ${list(t.requires)}`, "  ", "          "));
   if (v.chainsOfMaxLength > 1) L.push(...wrap(`Other chains of this length differ at: ${uniq(v.chains.slice(1).flatMap((c) => c.filter((x, i) => x !== v.chains[0][i]))).join(", ")}`, "  "));
   L.push("");
-  L.push(...wrap(`STARTABLE NOW (computed: requirements all met, or none): ${list(v.startable.computed)}`));
-  L.push(...wrap(`  the plan says: ${list(v.startable.plan)}${v.startable.onlyPlan.length ? `; the plan lists, the table does not allow: ${v.startable.onlyPlan.join(", ")}` : ""}${v.startable.onlyComputed.length ? `; the table allows, the plan does not list: ${v.startable.onlyComputed.join(", ")}` : ""}`, "", "     "));
+  L.push(...wrap(`STARTABLE NOW (computed: not met and not run, requirements all met or run, or none): ${list(v.startable.computed)}`));
+  L.push(...wrap(`  the plan says: ${list(v.startable.plan)}${(v.startable.runSince || []).length ? `; the plan lists, run since: ${v.startable.runSince.join(", ")}` : ""}${v.startable.onlyPlan.filter((x) => !(v.startable.runSince || []).includes(x)).length ? `; the plan lists, the table does not allow: ${v.startable.onlyPlan.filter((x) => !(v.startable.runSince || []).includes(x)).join(", ")}` : ""}${v.startable.onlyComputed.length ? `; the table allows, the plan does not list: ${v.startable.onlyComputed.join(", ")}` : ""}`, "", "     "));
   L.push(...wrap(`UNDER WAY AHEAD OF A REQUIREMENT (computed from standings): ${list(v.ahead.computed)}`));
   L.push(...wrap(`  the plan says: ${list(v.ahead.plan)}${v.ahead.onlyPlan.length ? `; plan only: ${v.ahead.onlyPlan.join(", ")}` : ""}${v.ahead.onlyComputed.length ? `; computed only: ${v.ahead.onlyComputed.join(", ")}` : ""}${v.underWayPlan.length ? `; under way (plan): ${v.underWayPlan.join(", ")}` : ""}`, "", "     "));
   const ck = (name, c) => c ? `${name} (line ${c.line}): ${c.pairs.length} steps, ${c.pairs.filter((p) => p.direct).length} a direct requirement, ${c.pairs.filter((p) => p.through).length} through others${c.notInTable.length ? `, not in the table: ${c.notInTable.map((p) => `${p.from} → ${p.to}`).join(", ")}` : ""}` : `${name}: no such line`;

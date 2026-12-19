@@ -1074,3 +1074,75 @@ test("--milestones: a run counts as out of the way for what needs it, never as m
   assert.match(t, /D1 RUN \[main\]/);
   assert.match(renderGoals(G).join("\n"), /TO MEET: 3 of its 3 tasks not met \(1 of them run: D1; a run is not met\)/);
 });
+
+// a run stake with green gates is never shown as not started: the path's standing, startable, the views
+import { leanCount, runWords } from "./runs.mjs";
+import { loadForwards } from "./chains.mjs";
+import { setLeanTrees, leanIndex as leanIndex2 } from "./clusters.mjs";
+
+test("runs: a run with green gates is the task's standing on the path (proved when its lead counts every staked Lean statement), never 'not started'; what needs it starts", () => {
+  assert.deepEqual(leanCount("## The result\n\n**Every gate is green; all 31 owed statements are proved as stated in `X.lean`.**\n"), { n: 31, noun: "owed statements", text: "all 31 owed statements are proved as stated" });
+  assert.equal(leanCount("## The result\n\n**Every one of the\n35 staked declarations is in the file.**").n, 35);
+  assert.equal(leanCount("## The result\n\n**Every staked declaration of the eight rules, 28 in all, is in the file.**").n, 28);
+  assert.equal(leanCount("## The result\n\n**K2 reads.**"), null);
+  const gt = path.join(root, "goaltree4");
+  w(path.join(gt, "GANTT.md"), ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Interacting | 3 | D1–D3 | [IV](papers/IV.md): derive. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|", "| D1 | — | First. **Not started.** |", "| D2 | D1 | Second. |", "| D3 | D2 | Third. |", ""].join("\n"));
+  runTree(gt);
+  // the results lead counts the staked Lean statements: proved
+  const rf = path.join(gt, "conformance/u/D1_RESULTS.md");
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8").replace("## The result\n", "## The result\n\n**All 4 staked statements are proved as stated.**\n"));
+  const R = readRuns([{ label: "fwd", dir: gt }]);
+  assert.equal(R.best("D1").proved, true);
+  assert.match(R.words("D1"), /^proved, 4 of 4 staked statements \(frozen stake D1_STAKE\.md at abcdef12, gates 2 of 2 green; fwd\)$/);
+  const v0 = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null });
+  assert.match(v0.all.find((t) => t.id === "D1").standing.words, /not started/);   // without runs: the plan row
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null, runs: R });
+  const d1 = v.all.find((t) => t.id === "D1");
+  assert.doesNotMatch(d1.standing.words, /not started|planned/);
+  assert.match(d1.standing.words, /^proved, 4 of 4/);
+  assert.deepEqual(v.startable.computed, ["D2"]);
+  const p = renderPath(v).join("\n");
+  assert.doesNotMatch(p, /D1 not started/);
+  assert.match(p, /STARTABLE NOW \(computed: not met and not run, requirements all met or run, or none\): D2/);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null, runs: R });
+  const g = renderGoals(G).join("\n");
+  assert.doesNotMatch(g, /D1 can start today/);
+  assert.match(g, /D2 can start today/);
+  assert.match(g, /RUN \(frozen stake run[^)]*\): D1 \(proved, 4 of 4/);
+  const M = buildMilestones({ G, v });
+  assert.deepEqual([M[0].run, M[0].startable, M[0].next], [["D1"], ["D2"], ["D2", "D3"]]);
+  assert.match(renderTaskRuns("D1", R).join("\n"), /D1 PROVED \(4 of 4 staked statements\), RUN \[fwd\]/);
+  // a rule answer naming NOT-DECIDED keeps it RUN, not PROVED, and says why
+  fs.writeFileSync(rf, fs.readFileSync(rf, "utf8").replace("| MAIN | PROVED-AS-STATED (1 of 3)", "| MAIN | NOT-DECIDED (1 of 3)"));
+  const R2 = readRuns([{ label: "fwd", dir: gt }]);
+  assert.equal(R2.best("D1").proved, false);
+  assert.match(R2.words("D1"), /^run \(/);
+  assert.match(renderTaskRuns("D1", R2).join("\n"), /not PROVED by the rule: rule answers MAIN name/);
+  void runWords;
+});
+
+test("several trees: forward stores merge by record id (latest found, then the later store); Lean names resolve in the first tree holding them", () => {
+  const fa = path.join(root, "fwdA"), fb = path.join(root, "fwdB");
+  w(path.join(fa, "e1/records/r1.json"), JSON.stringify({ id: "r1", type: "statement", found: "2026-12-18", says: "old" }));
+  w(path.join(fa, "e2/records/r2.json"), JSON.stringify({ id: "r2", type: "statement", found: "2026-12-19", says: "only A" }));
+  w(path.join(fb, "e1/records/r1.json"), JSON.stringify({ id: "r1", type: "statement", found: "2026-12-19", says: "new" }));
+  w(path.join(fb, "e1/records/r3.json"), JSON.stringify({ id: "r3", type: "statement", found: "2026-12-19", says: "only B" }));
+  const F = loadForwards([fa, fb]);
+  assert.deepEqual(F.records.map((r) => `${r.id} ${r.says}`).sort(), ["r1 new", "r2 only A", "r3 only B"]);
+  assert.deepEqual(F.experiments, ["e1", "e2"]);
+  const la = path.join(root, "leanA"), lb = path.join(root, "leanB");
+  w(path.join(la, "lean/CIRISHolon/One.lean"), "theorem one_eq : 1 = 1 := rfl\n");
+  w(path.join(lb, "lean/CIRISHolon/Two.lean"), "theorem two_eq : 2 = 2 := rfl\n");
+  setLeanTrees(la, [lb]);
+  const lx = leanIndex2(la, {});
+  assert.ok([...lx.where.keys()].some((k) => /two_eq/.test(k)), "a theorem only the second tree holds resolves");
+  assert.ok([...lx.where.keys()].some((k) => /one_eq/.test(k)));
+  setLeanTrees(la, []);
+});
+
+test("brief: a run task that needed nothing first does not say it can start now", () => {
+  const L = renderBrief({ task: "D1", title: "First.", standing: "proved, 4 of 4 staked statements (frozen stake D1_STAKE.md at abcdef12, gates 2 of 2 green; fwd)", critical: true, layer: 1, target: "M1", standsOn: { direct: [], further: [] }, against: [], behind: [], dependents: [], drawnFrom: { lean: "x", plan: "y" }, legs: [], lessons: [], onRecord: [], request: [] }, {}).join("\n");
+  assert.doesNotMatch(L, /can start now/);
+});

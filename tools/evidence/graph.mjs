@@ -57,7 +57,9 @@ import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
 import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
-import { readRuns } from "./runs.mjs";
+import { readRuns, renderTaskRuns } from "./runs.mjs";
+import { exitOf } from "./goals.mjs";
+import { setLeanTrees } from "./clusters.mjs";
 import { buildMilestones, renderMilestones } from "./milestones.mjs";
 import { readStudy, studyRootOf } from "./study.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
@@ -447,8 +449,8 @@ export function tSince(ix, q) {
 
 // ------------------------------------------------------------------ command line
 
-export function load({ store, forward, tree, config }) {
-  const m = build({ store, tree, config, forward });
+export function load({ store, forward, tree, config, forwardMore = [] }) {
+  const m = build({ store, tree, config, forward, forwardMore });
   const E = buildGraph(m);
   return { m, E, ix: index(m, E) };
 }
@@ -521,17 +523,29 @@ function main(argv) {
   const common = git(process.cwd(), ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
   const firstOf = (...ps) => ps.find((p) => p && fs.existsSync(p)) || ps[0];
   const store = path.resolve(o.store || process.env.STUDY_STORE || firstOf(path.resolve(root, config.store_default), common && path.resolve(path.dirname(common), config.store_default)));
-  const forward = o.forward ? path.resolve(o.forward) : config.forward_default ? path.resolve(root, config.forward_default) : null;
   const trees = (o.trees && o.trees.length ? o.trees : [{ label: null, dir: path.resolve(root) }]).map((t) => ({ ...t, label: t.label || git(t.dir, ["branch", "--show-current"]) || path.basename(t.dir), commit: git(t.dir, ["rev-parse", "--short", "HEAD"]) }));
   const tree = trees[0].dir;
-  const runsOf = () => readRuns(trees);
+  const ownFwd = o.trees && o.trees.length ? path.join(tree, config.forward_in_tree || "study/forward") : null;
+  const forward = o.forward ? path.resolve(o.forward) : ownFwd && fs.existsSync(ownFwd) ? ownFwd : config.forward_default ? path.resolve(root, config.forward_default) : null;
+  let runsMemo = null;
+  const runsOf = () => runsMemo || (runsMemo = readRuns(trees));
   if (!fs.existsSync(path.join(store, "store", "records"))) { process.stderr.write(`no store at ${store} (give --store)\n`); return 2; }
   if (forward && !fs.existsSync(forward)) { process.stderr.write(`no forward store at ${forward} (give --forward)\n`); return 2; }
-  const { m, E, ix } = load({ store, forward, tree, config });
+  // with several trees, each tree's forward store is read too (chains.mjs loadForwards), and its Lean files
+  const forwardMore = trees.slice(1).map((t) => path.join(t.dir, config.forward_in_tree || "study/forward")).filter((d) => fs.existsSync(d) && path.resolve(d) !== forward);
+  setLeanTrees(tree, trees.slice(1).map((t) => t.dir));
+  const { m, E, ix } = load({ store, forward, tree, config, forwardMore });
   if (o.write && forward) writeGraph(path.join(forward, config.graph_file || "graph.jsonl"), E);
   let q, t;
-  const pathOf = () => buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
-  const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}; ${new Date().toISOString().slice(0, 10)}.`;
+  // a task's runs (runs.mjs), put after the view's first line (or the line matching at)
+  const withRuns = (L, id, vv, at = null) => {
+    const R = runsOf(); if (!R.byTask.has(id)) return L;
+    const block = [`RUNS OF FROZEN STAKES FOR ${id} (trees ${R.trees.map((x) => x.label).join(" + ")}; ${R.isRun(id) ? `standing: ${R.words(id)}` : "none run"}):`, ...renderTaskRuns(id, R, { exit: vv && !vv.missing ? exitOf(vv, id) : null, indent: "  " })];
+    const k = at ? Math.max(0, L.findIndex((l) => at.test(l))) : 0;
+    return [...L.slice(0, k + 1), ...block, ...L.slice(k + 1)];
+  };
+  const pathOf = () => buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+  const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}${forwardMore.length ? ` + ${forwardMore.join(" + ")}` : ""}; ${new Date().toISOString().slice(0, 10)}.`;
   const pngOut = (svgFile, pic) => { fs.writeFileSync(svgFile, pic.svg); const r = o.png ? renderPng(svgFile, o.png, pic.width, pic.height, (config.picture || {}).chrome) : { png: null }; return r; };
   const studyOf = () => readStudy(studyRootOf(store), (config.goals || {}).study_mission || "holon", { treeForHarvest: tree });
   const stagesFor = (v, W, ids) => { const ctx = stageContext({ tree, m, forward, config }); return new Map(ids.map((id) => [id, stagesOf(taskNode({ m, t: id.replace(/·.*$/, ""), tree, config, W, v, ctx }), ctx)])); };
@@ -578,7 +592,7 @@ function main(argv) {
       const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`${o.arg}.svg`);
       const r = pngOut(svgFile, pic);
       q = { svg: svgFile, png: r.png, why: r.why || null, width: pic.width, height: pic.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height})${x.why ? `; no PNG: ${x.why}` : ""}.`];
-    } else { q = B; t = () => renderBrief(B, { forward }); }
+    } else { q = B; let vv = null; try { vv = pathOf(); } catch { vv = null; } t = () => withRuns(renderBrief(B, { forward }), o.arg, vv, /^BRIEF FOR /); }
   }
   else if (o.q === "picture-lane") {
     const v = pathOf();
@@ -600,7 +614,9 @@ function main(argv) {
   else if (o.q === "task") {
     let legs = null;
     try { const v = pathOf(); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }
-    q = { ...buildTask({ m, t: o.arg, tree, config, legs }), ties: qTask(ix, o.arg) }; t = (_ix, x) => renderTask(x);
+    q = { ...buildTask({ m, t: o.arg, tree, config, legs }), ties: qTask(ix, o.arg) };
+    let vv = null; try { vv = pathOf(); } catch { vv = null; }
+    t = (_ix, x) => withRuns(renderTask(x), o.arg, vv);
   }
   else if (o.q === "record") { q = qRecord(ix, o.arg); t = tRecord; }
   else if (o.q === "file") { q = qFile(ix, { file: o.arg }); t = tFile; }
@@ -618,7 +634,7 @@ function main(argv) {
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     const G = buildGoals({ tree, forward, v, W: null, config, legsByTask: null, m, S: null, runs: runsOf() });
     q = buildMilestones({ G, v });
-    t = () => renderMilestones(q, { G, v, trees, planLine: `Plan ${v.planFile} in ${v.tree} at ${v.commit ? v.commit.slice(0, 8) : "?"}; standings from ${v.standingsSource}; forward store ${forward || "none"}.` });
+    t = () => renderMilestones(q, { G, v, trees, planLine: `Plan ${v.planFile} in ${v.tree} at ${v.commit ? v.commit.slice(0, 8) : "?"}; standings from ${v.standingsSource}, a run's from its results; forward store ${forward || "none"}${forwardMore.length ? ` + ${forwardMore.join(" + ")}` : ""}.` });
   }
   else if (["goals", "papers", "paper"].includes(o.q) || (o.q === "path" && !o.json && !o.noGoals)) {
     const v = pathOf();
@@ -637,9 +653,9 @@ function main(argv) {
     }
     else { q = v; t = () => [...renderGoals(G, { standing, legsByTask: W ? legsByTaskOf(W) : null }), "", ...renderPath(v)]; }
   }
-  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
+  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
   else if (o.q === "picture") {
-    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    const v = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     let claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
     if (o.legs) { const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); claims = { legs: true, rules: W.rules, source: "the legs (legs.mjs)", items: W.legs.map((l) => ({ line: l.line, claim: `${l.claim}: ${l.says} [${l.why}]${l.identification ? ` [identified as ${l.identification.field}; test: ${l.identification.test}; owner: ${l.identification.owner}]` : ""}`, class: l.class, verdict: l.colour, identified: l.identified, tasks: l.tasks, width: l.width })), counts: W.counts, provedIdentified: W.provedIdentified }; }
@@ -662,18 +678,18 @@ function main(argv) {
   else if (o.q === "chain2") {
     const page = loadPage2(tree, config.chain2 || {});
     if (!page) { process.stderr.write(`no short chain page in ${tree}\n`); return 2; }
-    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    const v = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
     q = compareChain(page, W); t = (_ix, R) => renderChain2(R);
   }
   else if (o.q === "weak") {
-    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    const v = buildPath({ tree, ix, config, forward, runs: runsOf(), milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     const C = buildClusters(m, config.clusters || {});
     q = buildLegs({ C, m, v, tree, forward, config });
     if (o.json) q = { ...q, legs: q.legs.map(({ downstreamTasks, ...l }) => l) };
-    t = (_ix, W) => renderWeak(W, { all: o.all });
+    t = (_ix, W) => renderWeak(W, { all: o.all, runs: runsOf() });
   }
   else if (o.q === "claim") {
     const cc = { ...(config.clusters || {}), ...(config.picture || {}) };

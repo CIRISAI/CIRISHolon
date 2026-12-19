@@ -8,7 +8,7 @@ import { layers, chains } from "./path.mjs";
 export const MILESTONE_RULES = {
   tasks: "the tasks the plan's milestone table adds at the milestone, as the path reads them (lettered parts and per-result parts included)",
   met: "the re-evaluation record (or the plan row) says met or done",
-  run: RUN_RULES.run,
+  get run() { return RUN_RULES.run; },
   startable: "not met, not run, and every requirement met or run (a per-result check starts on what exists)",
   blocked: "not met, not run, not startable: the requirements that are neither met nor run",
   chain: "the critical chain to the milestone: the longest chain of requirements ending at a task of the milestone (its tasks and the earlier milestones', less a part that needs a later milestone's task, as the path's 'reaches past'), in order; the first three tasks on it neither met nor run",

@@ -152,7 +152,7 @@ export function renderBrief(B, { forward = null, date = new Date().toISOString()
   L.push(`BRIEF FOR ${B.task}: ${B.title}${B.title.endsWith("…") ? "" : "."} Standing: ${B.standing}.${B.critical ? " On the critical chain." : ""} Layer ${B.layer} of the route to ${B.target}.`);
   L.push(`Drawn from ${B.drawnFrom.plan}; Lean files from ${B.drawnFrom.lean}${forward ? `; forward store ${forward}` : ""}; ${date}. A tie is where to read, not a finding; met is at most.`);
   L.push("", "STANDS ON", ...B.standsOn.direct.map((b) => `  ${st(b)}`), ...(B.standsOn.further.length ? ["  one step further back:", ...B.standsOn.further.map((b) => `    ${st(b)}`)] : []));
-  if (!B.standsOn.direct.length) L.push("  nothing: it can start now");
+  if (!B.standsOn.direct.length) L.push(/^(proved|run)\b/.test(B.standing || "") ? "  nothing: it needed nothing first, and it is run" : "  nothing: it can start now");
   L.push("", `LEGS (claims tied to ${B.task}; G proved, A thin, amended or with something against, R owed or nothing on record, grey an identification or ruling with nothing proved)`);
   if (!B.legs.length) L.push("  no steelman claim is tied to this task");
   for (const l of B.legs) L.push(`  ${l.rag}${l.identified ? " id" : ""}  ${l.label} | ${l.carrier || "nothing carries it"} | ${l.claim}${l.test ? ` | test: ${l.test}; owner: ${l.owner}` : ""}`);

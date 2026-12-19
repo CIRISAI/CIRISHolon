@@ -147,7 +147,7 @@ export function taskPicture(B, { drawn = "" } = {}) {
   body.push(`<text x="20" y="${head + 30}" font-size="20" font-weight="bold" fill="${INK.text}">WHAT ${esc(B.task)} STANDS ON</text>`);
   const leftBoxes = [];
   const dl = B.standsOn.direct.slice(0, 6);
-  if (!dl.length) body.push(`<text x="20" y="${ly + 22}" font-size="17" fill="${INK.soft}">nothing: it can start now</text>`), ly += 40;
+  if (!dl.length) body.push(`<text x="20" y="${ly + 22}" font-size="17" fill="${INK.soft}">${/^(proved|run)\b/.test(B.standing || "") ? "nothing: it needed nothing first, and it is run" : "nothing: it can start now"}</text>`), ly += 40;
   for (const b of dl) { boxSvg(body, { x: 20, y: ly, w: 380, h: 66, ...b }); leftBoxes.push(ly + 33); ly += 78; }
   if (B.standsOn.direct.length > 6) { body.push(`<text x="20" y="${ly + 18}" font-size="16" fill="${INK.soft}">+${B.standsOn.direct.length - 6} more it requires</text>`); ly += 30; }
   if (B.standsOn.further.length) {

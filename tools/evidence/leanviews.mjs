@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { leanIndex, binders } from "./clusters.mjs";
+import { leanIndex, binders, leanFile, leanTreesOf } from "./clusters.mjs";
 import { misfitRegistry, lessonsOf, resolveTheorem, taskOfUse } from "./task.mjs";
 
 const uniq = (a) => [...new Set(a)];
@@ -79,7 +79,7 @@ export function renderMisfit(q) {
 // --hypotheses Theorem: binders and statement from the Lean file, beside every record and stake that cites it
 export function statementOf(tree, at) {
   const [f, ln] = at.split(":");
-  const lines = fs.readFileSync(path.join(tree, f), "utf8").split("\n").slice(Number(ln) - 1, Number(ln) + 40).join("\n");
+  const lines = fs.readFileSync(leanFile(tree, f), "utf8").split("\n").slice(Number(ln) - 1, Number(ln) + 40).join("\n");
   const end = lines.indexOf(":=");
   const head = end < 0 ? lines : lines.slice(0, end);
   let d = 0, colon = -1;
@@ -119,6 +119,9 @@ export function renderHypotheses(q) {
 
 // --lean-standing FILE|MODULE [--build]
 export function leanStanding({ tree, target, build = false, cacheFile, cfg = {} }) {
+  // a file only another tree given holds is read there, root import list included
+  { const mod0 = target.endsWith(".lean") ? path.basename(target, ".lean") : target.replace(/^CIRISHolon\./, ""); const rel = path.join("lean", "CIRISHolon", `${mod0}.lean`);
+    if (!fs.existsSync(path.join(tree, rel))) { const other = leanTreesOf(tree).find((t) => fs.existsSync(path.join(t, rel))); if (other && other !== path.resolve(tree)) return { ...leanStanding({ tree: other, target, build, cacheFile, cfg }), tree: other }; } }
   const leanDir = path.join(tree, "lean");
   const mod = target.endsWith(".lean") ? path.basename(target, ".lean") : target.replace(/^CIRISHolon\./, "");
   const file = path.join(leanDir, "CIRISHolon", `${mod}.lean`);

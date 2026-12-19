@@ -21,6 +21,7 @@ export const RUN_RULES = {
   frozenAt: "the commit after 'frozen at' in the results document's first 15 lines, else in the stake's",
   gates: "the gate table is the results document's own (a section whose heading says gate or gates, holding a table with a column whose cells start with green, yes, red, no, not run, void or fail); else a file named GATES* that the document names; else the most recently committed GATES* file in a folder the document names (a tie: the shortest name). A gate is a row whose first word starts G and a digit or a hyphen; the last row of a gate stands; a row saying 'gates nothing', 'not a gate' or 'confirming only' does not gate; a gating gate is green when its status reads green or yes",
   run: "RUN: a frozen stake tied to the task, a results document for it, a gate table with at least one gating gate, and every gating gate green",
+  proved: "PROVED: a RUN whose results document's lead (the first bold passage of its result section) counts its staked Lean statements as all holding ('all N ... statements ... proved as stated' or 'build as staked' or 'in the file', 'every one of the N staked declarations', 'staked declaration ..., N in all') and no rule answer names REFUTED, ADDED, NOT-DECIDED or NOT-READ",
   answers: "each rule of the stake block (rule.NAME.answers) with the answer words of the stake found in the results document's rule table (each answer column), else in the document's first sentence that names the rule and one of its answer words",
   independent: "a heading in the results document 'Corrections after the ... independent read'",
   owes: "the plan row's deliverable (the task's exit, its own words), the runs the stake asks against the runs the answers are marked with ('k of n'), and the results document's headings that say Owed, Awaiting, Open, What this does not show or What a tighter result needs",
@@ -200,6 +201,29 @@ export function answersOf(docText, rules) {
   return out;
 }
 
+// the count of staked Lean statements the result's lead says hold, as written there
+export function leanCount(docText) {
+  const lines = docText.split("\n");
+  const i = lines.findIndex((l) => /^#{2,3}\s+The result\b/i.test(l));
+  const rest = (i >= 0 ? lines.slice(i + 1) : lines).join("\n");
+  const b = /\*\*([\s\S]+?)\*\*/.exec(rest);
+  if (!b) return null;
+  const t = b[1].replace(/\s+/g, " ");
+  let m = /\ball (\d+) ((?:owed |staked )?(?:Lean )?(?:statements|declarations))\b[^.;]*?(?:proved as stated|build as staked|in the file)/i.exec(t);
+  if (m) return { n: Number(m[1]), noun: m[2], text: cut0(m[0]) };
+  m = /\bevery one of the (\d+) (staked (?:Lean )?(?:statements|declarations))\b/i.exec(t);
+  if (m) return { n: Number(m[1]), noun: m[2], text: cut0(m[0]) };
+  m = /\b(staked declarations?)\b[^.]*?, (\d+) in all\b/i.exec(t);
+  if (m) return { n: Number(m[2]), noun: "staked declarations", text: cut0(m[0]) };
+  return null;
+}
+const cut0 = (s) => (s.length > 160 ? s.slice(0, 157) + "..." : s);
+
+// a run's standing in words, for the path and every view that prints a standing
+export function runWords(r) {
+  return `${r.proved ? `proved, ${r.lean.n} of ${r.lean.n} ${r.lean.noun}` : "run"} (frozen stake ${path.basename(r.stake)} at ${r.frozenAt ? r.frozenAt.slice(0, 8) : "?"}, gates ${r.gates.green} of ${r.gates.gating} green; ${r.trees.join(", ")})`;
+}
+
 // ------------------------------------------------------------------ one tree, then several
 
 export function runsInTree(tree, label = null, { roots = ["conformance", "engine"] } = {}) {
@@ -221,9 +245,12 @@ export function runsInTree(tree, label = null, { roots = ["conformance", "engine
     const marked = uniq([...text.matchAll(/\((\d) of (\d)\)/g)].filter((m) => st.runs && Number(m[2]) === st.runs).map((m) => `${m[1]} of ${m[2]}`));
     const owes = lines.map((l, i) => ({ l, i })).filter(({ l }) => /^#{2,3}\s+(Owed|Awaiting|Open questions|What this does not show|What a tighter result needs)/i.test(l)).map(({ l, i }) => `${clean(l.replace(/^#+\s*/, ""))} (:${i + 1})`);
     const run = st.frozen && gates.gating > 0 && gates.green === gates.gating;
+    const lean = leanCount(text);
+    const bad = answers.filter((a) => a.answer && /\b(REFUTED|NOT-DECIDED|NOT-READ)\b|-ADDED\b|\bADDED\b/.test(a.answer)).map((a) => a.rule);
+    const proved = run && !!lean && !bad.length;
     out.push({ tree: label || tree, treeDir: tree, tasks: st.tasks, results: path.relative(tree, doc), digest: crypto.createHash("sha256").update(text).digest("hex").slice(0, 12),
       title: clean((lines.find((l) => /^#\s/.test(l)) || "").replace(/^#\s*/, "")), stake: path.relative(tree, stakePath), frozen: st.frozen, frozenAt,
-      gates, answers, independent: ind, runsStaked: st.runs, runsMarked: marked, owes, run });
+      gates, answers, independent: ind, runsStaked: st.runs, runsMarked: marked, owes, run, proved, lean, notProvedBy: bad });
   }
   return out;
 }
@@ -239,7 +266,9 @@ export function readRuns(trees) {
   for (const r of all.values()) for (const id of r.tasks) { if (!byTask.has(id)) byTask.set(id, []); byTask.get(id).push(r); }
   for (const list of byTask.values()) list.sort((a, b) => Number(b.run) - Number(a.run) || a.results.localeCompare(b.results));
   const isRun = (id) => (byTask.get(id) || []).some((r) => r.run);
-  return { trees, entries: [...all.values()], byTask, isRun, rules: RUN_RULES };
+  const best = (id) => (byTask.get(id) || []).filter((r) => r.run).sort((a, b) => Number(b.proved) - Number(a.proved))[0] || null;
+  const words = (id) => { const r = best(id); return r ? runWords(r) : null; };
+  return { trees, entries: [...all.values()], byTask, isRun, best, words, rules: RUN_RULES };
 }
 
 // a task's runs in lines; exit: the plan row's words
@@ -247,7 +276,8 @@ export function renderTaskRuns(id, R, { exit = null, indent = "    " } = {}) {
   const L = [];
   for (const r of R.byTask.get(id) || []) {
     const g = r.gates;
-    L.push(`${indent}${id} ${r.run ? "RUN" : "NOT RUN"} [${r.trees.join(", ")}]: stake ${r.stake}${r.frozen ? "" : " (not frozen)"}, frozen at ${r.frozenAt ? r.frozenAt.slice(0, 8) : "no commit named"}; results ${r.results}`);
+    L.push(`${indent}${id} ${r.proved ? `PROVED (${r.lean.n} of ${r.lean.n} ${r.lean.noun}), RUN` : r.run ? "RUN" : "NOT RUN"} [${r.trees.join(", ")}]: stake ${r.stake}${r.frozen ? "" : " (not frozen)"}, frozen at ${r.frozenAt ? r.frozenAt.slice(0, 8) : "no commit named"}; results ${r.results}`);
+    if (r.run && !r.proved) L.push(`${indent}  not PROVED by the rule: ${r.lean ? `rule answers ${r.notProvedBy.join(", ")} name REFUTED, ADDED, NOT-DECIDED or NOT-READ` : "the result's lead gives no count of staked Lean statements holding"}`);
     L.push(`${indent}  gates: ${g.source ? `${g.green} of ${g.gating} gating gates green${g.notGreen.length ? ` (not green: ${g.notGreen.join(", ")})` : ""}, from ${g.source}` : "no gate table found"}`);
     L.push(`${indent}  rules (the stake's answer words): ${r.answers.length ? r.answers.map((a) => `${a.rule} ${a.answer || "(no answer word found)"}`).join("; ") : "the stake block names no rule"}`);
     L.push(`${indent}  independent read: ${r.independent.length ? r.independent.map((x) => `"${x.heading}" (:${x.line})`).join(", ") : "no 'Corrections after the independent read' section"}`);

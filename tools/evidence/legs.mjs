@@ -220,17 +220,28 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   return { target: v.target, legs, counts, provedIdentified, page: page ? page.page : null, helpFile: help ? cfg.weak_links || "weak_links.json" : null, rules: LEG_RULES };
 }
 
-export function renderWeak(W, { all = false, top = 40 } = {}) {
+export function renderWeak(W, { all = false, top = 40, runs = null } = {}) {
   const L = [];
+  const tk = (ids) => ids.map((id) => (runs && runs.isRun(id) ? `${id} [${runs.best(id).proved ? "proved" : "run"}]` : id)).join(", ");
   L.push(`LEGS on the route to ${W.target}: ${W.legs.length} claims tied to a task it needs. ${Object.entries(W.counts).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([k, n]) => `${n} ${k}`).join(", ")}; of the thick green, ${W.provedIdentified} proved and identified.`);
   L.push("Rules (fixed, computed, not a judgment):", ...W.rules.map(([k, r]) => `  ${k}: ${r}`));
   L.push(W.helpFile ? `"What would help" is read from ${W.helpFile}: a reader's proposal, not a record.` : `"What would help": no weak_links.json; the slot is left for a reader's proposal (a derivation, a theorem, an experiment, an observation; the class it would move to; the downstream legs that move with it).`);
   const weak = W.legs.filter((l) => all || !/green/.test(l.colour));
+  // tasks on the route with a run of a frozen stake (runs.mjs), each with its legs by colour as the rules weigh them
+  const runIds = runs ? [...runs.byTask.keys()].filter((id) => runs.isRun(id)).sort() : [];
+  if (runIds.length) {
+    L.push("", `RUN ON THE ROUTE (${runIds.length}), each with its legs as the rules above weigh them:`);
+    for (const id of runIds) {
+      const ls = W.legs.filter((l) => l.tasks.includes(id));
+      L.push(`  ${id}: ${runs.words(id)}`);
+      L.push(`    legs: ${ls.map((l) => `${l.colour} ${l.claim}`).join("; ") || "no claim tied to it on the route"}`);
+    }
+  }
   const pid = W.legs.filter((l) => l.identified);
-  if (pid.length) { L.push("", `PROVED AND IDENTIFIED (${pid.length}): the proved half carries the weight; the reading is named and owned by a task`); for (const l of pid) L.push(`  ${l.claim} → ${l.tasks.join(", ")} | ${(l.theorems || []).slice(0, 3).join(", ")}${l.identification ? ` | test: ${l.identification.test} | owner: ${l.identification.owner}` : ""}`); }
+  if (pid.length) { L.push("", `PROVED AND IDENTIFIED (${pid.length}): the proved half carries the weight; the reading is named and owned by a task`); for (const l of pid) L.push(`  ${l.claim} → ${tk(l.tasks)} | ${(l.theorems || []).slice(0, 3).join(", ")}${l.identification ? ` | test: ${l.identification.test} | owner: ${l.identification.owner}` : ""}`); }
   L.push("", `WEAK LEGS, weakest first (red, amber with something against, amber, grey): ${weak.length}`);
   for (const l of weak.slice(0, top)) {
-    L.push(`${l.colour.toUpperCase()}  ${l.claim}${l.line ? ` (line ${l.line})` : ""} → ${l.tasks.join(", ")} | ${l.why} | downstream: ${l.downstream.legs} legs, ${l.downstream.tasks} tasks`);
+    L.push(`${l.colour.toUpperCase()}  ${l.claim}${l.line ? ` (line ${l.line})` : ""} → ${tk(l.tasks)} | ${l.why} | downstream: ${l.downstream.legs} legs, ${l.downstream.tasks} tasks`);
     L.push(`    ${l.says.length > 110 ? l.says.slice(0, 109) + "…" : l.says}`);
     L.push(`    has: ${hasLine(l.has)}`);
     if (l.identification) L.push(`    identified as ${l.identification.field} (${l.identification.page}): tested by ${l.identification.test}; owned by ${l.identification.owner}`);

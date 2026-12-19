@@ -25,7 +25,10 @@ CIRISHolon.Paid2: two owed items paid in Lean (label pay2; branch `lean/pay-owed
                               statement written out: a field added, removed, reordered or restated fails here.
       - `ruled_eta` ... `cone_fields`
                               each structure rebuilt from its own projections, by name: a renamed field fails here.
-      - `*_binders`           each entry point applied to exactly its binders.
+      - `rca_binders`, `contact_binders`
+                              each of the two entry points applied to exactly its binders. (The four controls for
+                              the other entry points, which concluded `True`, were removed: `Paid3`'s generated
+                              ledger makes that check with content.)
       - `distinct_binders_55` the count, each entry required to be a proof of a proposition (`counted`).
 
 The research lead's three relational misfits (`conformance/gravity/MISFITS.md`) are answered in each docstring: whether
@@ -470,36 +473,7 @@ theorem cone_fields {Species : Type*} {D : Species → Fin 3 → Fin 3 → ℝ} 
     (h : RelationalEndToEnd.EffectiveCone D c) : RelationalEndToEnd.EffectiveCone D c :=
   ⟨h.positive, h.common⟩
 
-/-! ### Each entry point applied to exactly its binders -/
-
-/-- `end_to_end_forced` and `link_gauge_group` take no binder. -/
-theorem forced_binders : True := by
-  have _h : _ ∧ _ := EndToEnd.end_to_end_forced
-  have _g : _ ∧ _ := EndToEndGroup.link_gauge_group
-  trivial
-
-/-- `end_to_end_ruled` takes `Ruled` alone. -/
-theorem end_to_end_ruled_binders (r : EndToEnd.Ruled) : True := by
-  have _h : _ ∧ _ := EndToEnd.end_to_end_ruled r
-  trivial
-
-/-- `end_to_end` takes `Ruled`, `Measured`, `EngineRead` and `Owed`, and no more. -/
-theorem end_to_end_binders (r : EndToEnd.Ruled) (m : EndToEnd.Measured) (e : EndToEnd.EngineRead)
-    (o : EndToEnd.Owed m e) : True := by
-  have _h : _ ∧ _ := EndToEnd.end_to_end r m e o
-  trivial
-
-/- PLANTED FALSE VARIANT (must fail): one binder left out, `Owed`.
-theorem end_to_end_binders_planted (r : EndToEnd.Ruled) (m : EndToEnd.Measured) (e : EndToEnd.EngineRead) :
-    True := by
-  have _h : _ ∧ _ := EndToEnd.end_to_end r m e
-  trivial
--/
-
-/-- `short_chain` takes `Rows` and `Ruled`, and no more. -/
-theorem short_chain_binders (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) : True := by
-  have _h : _ ∧ _ := EndToEndShort.short_chain rows ruled
-  trivial
+/-! ### `rca_end_to_end` and `contact_end_to_end` applied to exactly their binders -/
 
 /-- `rca_end_to_end` takes exactly these: three propositions on the maps, the return algebra and the cone. -/
 theorem rca_binders {E : Type*} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]

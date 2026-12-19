@@ -27,3 +27,24 @@ so the commands could not elaborate. It is a fault in the generator, not in the 
 `audit_local.mjs` copies lines 29 to 74 of AxiomAudit.lean at fd430a56: the `open Lean Elab Command` line and the
 three `elab` commands, verbatim, with nothing else changed. The 53 pins, the G2 plant, G3's walk and its plant are
 unchanged. G2 and G3 are then rerun in full (run 1 again), and the red log stays committed beside the new one.
+
+## Audit form (added to bring this file to `Audit/prereg_audit.py`; no content changed)
+
+The lines below restate, in the form the repository's audit reads, what the text above already says.
+
+witness: none (G2's generator `audit_local.mjs` copies lines 29 to 74 of AxiomAudit.lean; an instrument fault, no theorem)
+witness: none (G3 read red only because the generated file's exit was nonzero; its walk is unchanged; no theorem)
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-HOMOG.
+- M-PLANT-OBS: the G2 plant and G3's plant are unchanged, and are rerun with the fixed generator in run 1 again; no
+  plant is rebuilt here. No pin was evaluated in the red run, so no plant was seen to fire or fail in it.
+- M-PLANT-SECTOR: see the plants line below.
+- M-HOMOG: contacted only by the word "local" in the file name `audit_local.mjs` and in `audit_local`'s log name; no
+  graph, no homogeneity and no locality of any contact is assumed or read.
+
+plants: no plant is added, moved or changed. The stake's G2 plant (section 8) is a generated copy with one proof
+(`g5_member_hone`'s) replaced by `sorry`; it is nonzero in the sector it acts on, the one pin that declaration
+carries, where the audit must fail on `sorryAx`. G3's plant (stake section 8) is a self-contained proof of the
+statement of `constant_kick_iff` through `kick_turn_iff_of_inj` with `FrameInjMod32 walkTurn` given by `sorry`; it is
+nonzero in the sector it acts on, the walk of that proof's constants, where the walk must name `FrameInjMod32`. A gate
+fails if its plant is not convicted (stake section 8).

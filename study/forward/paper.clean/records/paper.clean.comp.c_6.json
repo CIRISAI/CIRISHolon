@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "On the box $\\mathbb Z_3^3$ with the engine's reader, fifteen steps at $\\pi/60$ a step, the kept reader's state differs from a fresh reader after every step and from one read a frame at 52 of the 52 lone starts with $k \\neq 0$. Two walkers under one meeting rule, fixed before computing, hold a joint at 17 of 17 product starts, and their two readers record it: exactly, in $\\mathbb Q(\\zeta_{120})$, the joint of the pair's state $J_1 = 1.52418135833546504030 \\times 10^{-2}$ at input 5 and the joint of the two readers' record $J_2 = 5.46785637931058549809 \\times 10^{-5}$ at input 10; every product description holds both at zero. With the step blind to spin, $J_2$ is zero at 17 of 17 while $J_1$ is not. Each of four other meeting times, at the crossing, once a frame, at the beat's end and in sequence, gives a different outcome at 17 of 17. Each check was shown able to fail on a planted error; three runs agree: the registered order, the reversed order, and a second program written blind from the registration.",
+ "says": "On the box $\\mathbb Z_3^3$ with the engine's reader, fifteen steps at $\\pi/60$ a step, the kept reader's state differs from a fresh reader after every step and from one read a frame at 52 of the 52 lone starts with $k \\neq 0$. Two walkers under one meeting rule, fixed before computing, hold a joint at 17 of 17 product starts, and their two readers record it: exactly, in $\\mathbb Q(\\zeta_{120})$, the joint of the pair's state $J_1 = 1.52418135833546504030 {\\times} 10^{-2}$ at input 5 and the joint of the two readers' record $J_2 = 5.46785637931058549809 {\\times} 10^{-5}$ at input 10; every product description holds both at zero. With the step blind to spin, $J_2$ is zero at 17 of 17 while $J_1$ is not. Each of four other meeting times, at the crossing, once a frame, at the beat's end and in sequence, gives a different outcome at 17 of 17. Each check was shown able to fail on a planted error; three runs agree: the registered order, the reversed order, and a second program written blind from the registration.",
  "about": {
   "what": "model",
   "name": "Computation C.6 (The meeting at the engine's cadence)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 973, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 976, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 973, {#comp:C.6}"
+     "at": "line 976, {#comp:C.6}"
     }
    },
    "how": "the paper states it (Computation C.6, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/A9B_ENCOUNTER1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/a9b_encounter/logs/compare.txt",
      "at": "the whole file"
     }

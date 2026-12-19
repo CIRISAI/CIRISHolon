@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. three copies, one heavy; second light scale in the ratios $0.064813 : 0.52621 : 1$ \\\\ Freedom. none (Identification 3.6) \\\\ Decided by. the registered reading of the three light levels' ratios \\\\ Killed by. nothing in the walk breaks rank one (two families stay massless)",
+ "says": "Number. three copies, one heavy; second light scale in the ratios \\mbox{$0.064813 : 0.52621 : 1$} \\\\ Freedom. none (Identification 3.6) \\\\ Decided by. the registered reading of the three light levels' ratios \\\\ Killed by. nothing in the walk breaks rank one (two families stay massless)",
  "about": {
   "what": "world",
   "name": "Prediction 5.13 (The three families)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 1111, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1114, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1111, {#pred:5.13}"
+     "at": "line 1114, {#pred:5.13}"
     }
    },
    "how": "the paper states it (Prediction 5.13, mark ○)"
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "STEELMAN.md",
      "at": "the document"
     }

@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The price of Computation C.3 is $(16\\ln 3 - 3)/(72\\pi^2) = 0.0205144$, the coefficient $32/9$ of Lemma 2.15 with $\\ln 3$. The computed $0.0205139$ lies within the sixth resolution's error of it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its error from $32/9$.",
+ "says": "The price of Computation C.3 is \\[\\frac{16\\ln 3 - 3}{72\\pi^2} = 0.0205144,\\] the coefficient $32/9$ of Lemma 2.15 with $\\ln 3$. The computed \\mbox{$0.0205139$} lies within the sixth resolution's error of it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its error from $32/9$.",
  "about": {
   "what": "model",
   "name": "Conjecture 2.32 (The price's closed form)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 611, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 613, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 611, {#conj:2.32}"
+     "at": "line 613, {#conj:2.32}"
     }
    },
    "how": "the paper states it (Conjecture 2.32, mark ○)"

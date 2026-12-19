@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $\\Delta m^2_{31}/\\Delta m^2_{21} = ((12 + 6\\sqrt 3)^2 - 1)/15 = 33.3610$ \\\\ Freedom. none \\\\ Decided by. the first result stating the ratio at 0.5 \\% or better \\\\ Killed by. that result more than three sigma from $33.3610$; or an established inverted ordering",
+ "says": "Number. \\[\\Delta m^2_{31}/\\Delta m^2_{21} = \\big((12 + 6\\sqrt 3)^2 - 1\\big)/15 = 33.3610\\] Freedom. none \\\\ Decided by. the first result stating the ratio at 0.5 \\% or better \\\\ Killed by. that result more than three sigma from $33.3610$; or an established inverted ordering",
  "about": {
   "what": "world",
   "name": "Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 1015, draft for the research lead of 2026-12-19, not posted. The test that decides it: the first result at 0.5 %. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1018, draft for the research lead of 2026-12-19, not posted. The test that decides it: the first result at 0.5 %. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1015, {#pred:5.1}"
+     "at": "line 1018, {#pred:5.1}"
     }
    },
    "how": "the paper states it (Prediction 5.1, mark ○)"

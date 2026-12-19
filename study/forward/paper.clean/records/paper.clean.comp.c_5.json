@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "On the engine's reader the walk takes the third pattern that moves with the read by $1.12 \\times 10^{-3}$ a beat, against a bar of $2.9 \\times 10^{-12}$, as registered beforehand; read twice, byte for byte equal.",
+ "says": "On the engine's reader the walk takes the third pattern that moves with the read by \\mbox{$1.12 \\times 10^{-3}$} a beat, against a bar of \\mbox{$2.9 \\times 10^{-12}$}, as registered beforehand; read twice, byte for byte equal.",
  "about": {
   "what": "model",
   "name": "Computation C.5 (The take on the engine's reader)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 966, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 969, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 966, {#comp:C.5}"
+     "at": "line 969, {#comp:C.5}"
     }
    },
    "how": "the paper states it (Computation C.5, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/HOP_READ1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/hop_read1/logs/hread_1.txt",
      "at": "the whole file"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "conformance/unify/hop_read1/logs/hread_2.txt",
      "at": "the whole file"
     }

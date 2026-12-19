@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.2 (Thirds are charge)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 681, draft for the research lead of 2026-12-19, not posted. The test that decides it: conserved current and charged pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 684, draft for the research lead of 2026-12-19, not posted. The test that decides it: conserved current and charged pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 681, {#id:3.2}"
+     "at": "line 684, {#id:3.2}"
     }
    },
    "how": "the paper states it (Identification 3.2, mark ○)"

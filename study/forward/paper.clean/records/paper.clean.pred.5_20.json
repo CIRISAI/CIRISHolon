@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.20 (The two gaps)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 748, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 89bb55b9, line 749, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 748, {#pred:5.20}"
+     "at": "line 749, {#pred:5.20}"
     }
    },
    "how": "the paper states it (Prediction 5.20, mark ◇)"

@@ -3,7 +3,7 @@
 Eric Moore, Independent researcher · 19 December 2026
 
 *Draft for the research lead. Not posted, not registered, no DOI. Archived snapshot: repository
-github.com/CIRISAI/CIRISHolon at commit `439e319fe3ee`, the commit the generated appendices name.*
+github.com/CIRISAI/CIRISHolon at commit `89bb55b9146e`, the commit the generated appendices name.*
 
 **Abstract.** We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to
 a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and
@@ -898,7 +898,7 @@ Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29 and Computat
 
 ## Appendix F. Formal verification
 
-*Appendices F, C, P and D are generated at repository commit `439e319fe3ee`, the archived snapshot this paper cites. They are pasted unedited.*
+*Appendices F, C, P and D are generated at repository commit `89bb55b9146e` (with changes not committed), the archived snapshot this paper cites. They are pasted unedited.*
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 

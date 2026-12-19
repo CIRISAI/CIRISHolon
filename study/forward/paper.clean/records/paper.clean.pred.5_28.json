@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.28 (Dark energy's share today)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 756, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 89bb55b9, line 757, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 756, {#pred:5.28}"
+     "at": "line 757, {#pred:5.28}"
     }
    },
    "how": "the paper states it (Prediction 5.28, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "conformance/omega/FRAME_DERIVE1_RESULTS.md",
      "at": "the results document"
     }

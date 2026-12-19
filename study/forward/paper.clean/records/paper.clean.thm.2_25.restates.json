@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.25 (The core), restates"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 376, as the last clause of Theorem 2.25. the earlier chain's statement takes the measured rows and the ruled value as hypotheses (short_chain_of_2 and short_chain take NuThirdRead.Rows and EndToEnd.Ruled), while the core, chain_core and CoreProp, takes none. Written 2026-12-19 by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 89bb55b9, line 376, as the last clause of Theorem 2.25. the earlier chain's statement takes the measured rows and the ruled value as hypotheses (short_chain_of_2 and short_chain take NuThirdRead.Rows and EndToEnd.Ruled), while the core, chain_core and CoreProp, takes none. Written 2026-12-19 by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 376, {#thm:2.25}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "lean/CIRISHolon/ShortChain2.lean",
      "at": "short_chain_of_2, line 215 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "lean/CIRISHolon/EndToEndShort.lean",
      "at": "short_chain, line 65 (theorem)"
     }

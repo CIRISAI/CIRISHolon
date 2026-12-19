@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.5 (HOP-READ-1)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 610, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 89bb55b9, line 610, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 610, {#comp:C.5}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "conformance/unify/HOP_READ1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "conformance/unify/hop_read1/logs/hread_1.txt",
      "at": "the whole file"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "89bb55b9146e6bfacf4092ff2dc45a063a0db769",
      "path": "conformance/unify/hop_read1/logs/hread_2.txt",
      "at": "the whole file"
     }

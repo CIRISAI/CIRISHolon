@@ -48,7 +48,7 @@ show as a difference.
 
 ## Still open for M1, and who has it
 
-1. **III-rate on Linux.** III-rate is NOT REPRODUCED on arm64 macOS: 1184 of 1296 modes against the record's 1296 of
+1. **III-rate on Linux: REPRODUCED.** On Linux x86-64 (GitHub Actions run 50491004804, glibc 2.43) the default build gives `read-a_L12.txt` byte for byte, both passes (sha256 `6a828143...`), and the g0 floor `3.543173e-15` (`iii_rate/CI_RUN_50491004804.log`). The FMA and `libm` builds do not. So the record reproduces on its platform and the count 1296 is a property of glibc's sine. On arm64 macOS III-rate is NOT REPRODUCED: 1184 of 1296 modes against the record's 1296 of
    1296 (`REPLAY_RESULTS.md`, "III-rate does not reproduce on arm64 macOS"). The difference is the sine: one ulp at
    `sin(2.75 pi)` and `sin(6.25 pi)` moves 105 modes across the zero bar; musl (the `libm` crate and wasm32-wasip1) and a
    correctly rounded sine each give a third answer, 1289 of 1296. A Linux x86-64 replay settles whether the record is
@@ -98,6 +98,6 @@ show as a difference.
 
 No: M1's proofs check (23 of 23 cited names) and its computations replay twice with equal logs, but III-rate, paper
 III's one RUN row, is NOT REPRODUCED on arm64 macOS (1184 of 1296 against the recorded 1296 of 1296, decided by one ulp
-in two sines against a bar inside the arithmetic's noise), so M1 still lacks the Linux replay of III-rate, the Lean
+in two sines against a bar inside the arithmetic's noise), III-rate reproduces byte for byte on Linux x86-64 (`iii_rate/CI_RUN_50491004804.log`), so M1 still lacks the Lean
 statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03, DISC-04-weight), and F8's
 CONTACT-EQUIV-1.

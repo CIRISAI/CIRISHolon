@@ -1,4 +1,4 @@
-# A9a: the local state of a cell, the state of the set of occupants with its reader (LOCAL-STATE-2)
+# A9a: the local state of a cell, the state of the set of occupants with its reader (LOCAL-STATE-2). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 2, mend 4)
 
 DRAFT 2, MEND 4. Not frozen. No run has been made. Written 2026-12-19 by the forward study of GANTT task A9a
 (`GANTT.md:126`). Draft 2 (b07610b1, Lean at 77a0d760) was attacked at step 4 by three readers who had not seen the
@@ -45,8 +45,8 @@ which part of the history that state must carry.
 task: A9a
 experiment: found.a9a.local_state_2
 campaign: none yet (GANTT A9a; first of the chain A9a, A9b, A10, A14, A11)
-status: draft 2 mend 4, not reviewed, not frozen
-frozen_at: at freeze
+status: FROZEN 2026-12-19 under the research lead's standing approval of that date ("You have the approval to autonomously freeze and run the program from here"); the text is draft 2, mend 4; not reviewed by a person
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 supersedes: draft 1, conformance/unify/A9A_LOCAL_STATE_STAKE.md at 658e11b1 (refused: found.a9a.local_state.choice.redraft)
 structural.SIGN: not a rule. sector_closed_of_relabel (proved from the owed sectorProj_idem): every operator that commutes with every relabelling closes BOTH sectors; R1..R3 are such commutations, so they select no sign by a theorem. active_exchange_eq_swap (proved): the record's permutation travel imprints no exchange phase. Read as owed theorems, PROVED / REFUTED / NOT DECIDED.
 read_operator_classes: the walk statements are staked at named classes of the read operator A on the walk's cell (section 2): spin (the spin sign, diagonal, commutes with the travel; the paper forecast's A), walkOn (the record's A = P_on s_n, s_n the spin along the colour axis, P_on on one fine site of the cell; ReaderWalks, ONE_READ1_STAKE.md:124, floor 4), walkAll (A = s_n at every site, A^2 = 1; ONE_READ1_STAKE.md:92, ReadStack's read every frame). Every walk instance carries its class, and READER-W, READER-S and JOINT are answered once per class. Which class is the walk's is not fixed by the record (section 6, Q3): the research lead's ruling selects the class whose answers count. A site-degenerate read (a function of the site only) is not a class: the fifth reader's counterexample holds there (computed exactly, degenerate_joint.mjs; SEEN), it is kept as owed theorems (siteOnly_kept_fixes_R, joint_siteOnly_blind) and used as controls. The still-regime statements keep "every diagonal +-1 a with both values": with no travel no such a gives every mode one record.

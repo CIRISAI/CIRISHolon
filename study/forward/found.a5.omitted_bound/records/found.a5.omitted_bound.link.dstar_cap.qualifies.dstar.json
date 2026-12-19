@@ -10,5 +10,5 @@
  "to": {
   "record": "found.a5.omitted_bound.result.dstar"
  },
- "because": "The DSTAR depths are where 288 times the binomial weight of samples with more than d spectators falls below 1e-6: from depth 4 on every incomplete sample carries the trivial cap 2, so the depths use no hhat_j of K2 past depth 3 and say nothing of how fast the omitted history decays."
+ "because": "The DSTAR record says the component \"first meets 1e-6 at d = 15 at L = 12 ... at d = 17 at L = 18 ... and at d = 17 at L = 24\"; the cap record says \"each row equals 144 (2 w(d) + trunc_max sum_{n<=19} prob_n + tail) ... so the DSTAR depth is the first d where 288 w(d) + 144 tail falls below 1e-6; the bound does no work from depth 4 on\". The depths are where samples of more than d spectators become rarer than the bar; they say nothing of how fast the omitted history decays. The new records are written by the forward study from its own runs and a results document no person has reviewed; the old record is taken as generated, not re-checked."
 }

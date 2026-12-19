@@ -10,5 +10,5 @@
  "to": {
   "record": "kernel.a5.omitted_bound.result.dstar.vs.stake"
  },
- "because": "The first comparison scored COMPLETE-ONLY with effect none from the defective profile; this one scores DSTAR-15, 17, 17 with effect found from the fixed profile, under the same rule, sealed after (amendment 3 section 2)."
+ "because": "The old comparison's verdict is \"COMPLETE-ONLY at L = 12, 18 and 24 (no d below the complete depth 19 meets 1e-6)\", effect none, sealed before; the new one's is \"DSTAR-15 at L = 12, DSTAR-17 at L = 18, DSTAR-17 at L = 24\", effect found, sealed after, under the same rule.DSTAR. The old verdict was scored on the defective profile amendment 3 withdrew. The new records are written by the forward study from its own runs and a results document no person has reviewed; the old record is taken as generated, not re-checked."
 }

@@ -71,6 +71,34 @@
    "how": "the blind second program's table"
   },
   {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.result.closed"
+   },
+   "how": "CLOSED reads K2, whose min(2, ...) gives the cap 2 the incomplete samples sit at. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "the row c(d) 144 as the probability-weighted sum of per-sample bases; the base 0 at d >= n. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.choice.a4a_profile"
+   },
+   "how": "the profile regime: L = 12, 18, 24, side 12, density 1/72, at most 20 labels with the binomial tail, which sets w(d). Taken as generated, not re-checked."
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "the 1e-6 bar in \"the first d where 288 w(d) + 144 tail falls below 1e-6\". Not rests_on: an open rule cannot carry a measured fact under study.py; the rows themselves do not depend on the bar."
+  },
+  {
    "role": "mentions",
    "ref": {
     "record": "found.a5.omitted_bound.result.dstar"

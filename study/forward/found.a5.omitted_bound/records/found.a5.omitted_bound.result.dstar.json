@@ -139,7 +139,7 @@
    "ref": {
     "record": "conformance.unify.rca_collective1_check.s0_2"
    },
-   "how": "the 1e-6 release bar, inherited from RCA_COLLECTIVE1_CHECK.md:20-21, chosen, not derived; for the research lead. Named, not relied on."
+   "how": "the 1e-6 release bar the depths are read against, inherited from RCA_COLLECTIVE1_CHECK.md:20-21, chosen, not derived; for the research lead. A different bar moves the depths. Not rests_on: that record is a rule of strength open, and study.py refuses a measured fact resting on an open one; the tie is carried by the link rca_collective1_check_s0_2.led_to.dstar and by the comparison's clause."
   }
  ],
  "wrong_if": "A replay of a4a_profile.mjs --candidate K2 at 6007cd9e finds a different first depth meeting 1e-6 at any L in {12, 18, 24}, or G-COMPLETE or G-SECOND red on a replay.",

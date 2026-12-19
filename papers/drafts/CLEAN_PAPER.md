@@ -14,7 +14,10 @@ generation, the price's coefficient, the three families, the neutrino masses, th
 forced reader, the lepton doublet and light's band. Five legs of the record are proved and identified today, on top
 speed, one generation and antimatter's step order. SO(10) is checked: the sixteen is the known code, the charges
 leave 2,592 matchings, and the parity is the frame's cosine sign. Every other reading is open, each with its test and
-its owner task. The words are
+its owner task. The walk predicts: the ratio of the two neutrino mass gaps is `33.3610` with no input, frozen
+before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial
+B-modes are seen; charge off the thirds appears only in motion; `w = -1`. Sixteen predictions are open and twelve are
+compared with a measurement. The words are
 the record's words, and the philological backpass says what each meant before and what it names here.
 
 **How to read the citations.** `File.name` is the declaration `name` in `lean/CIRISHolon/File.lean`. Every file cited
@@ -296,7 +299,70 @@ file). III-rate reproduces its record byte for byte on Linux CI and not on arm64
 `docs/steelman-2026-12-19`, the M1 paragraph). Owed for M1: Lean statements for six rows (DISC-01, DISC-01-outer,
 DISC-02, DISC-02-count, DISC-03, DISC-04-weight) and F8's first run, CONTACT-EQUIV-1 (the same paragraph).
 
-## 5. Explain: why these words
+## 5. Predict: what the walk says before it is measured
+
+A prediction here is a number the walk gives that no measurement has decided, or one frozen before its
+measurement. Each row gives the number, its freedom (none, or the one measured value it takes), the measurement
+that decides it and the result that kills it. Sources: the frozen stakes the tool lists as unread
+(`--predictions`: 31, of which 10 are sealed), `STEELMAN.md` on `docs/steelman-2026-12-19` ("Where the frame and a
+smooth universe disagree", "What would end the frame", "What the locks give"), paper VI's table of results
+(`papers/VI.md`), and the chain's identified rows. A sealed stake stays sealed: it is listed by its question only.
+
+### 5.1 Open: no measurement has decided it
+
+| prediction | number | freedom | decided by | killed by | source |
+|---|---|---|---|---|---|
+| ratio of the two neutrino mass gaps, normal ordering | `Dm2_31 / Dm2_21 = ((12 + 6 sqrt 3)² - 1)/15 = 33.3610` | none | the first result stating the ratio at 0.5 % or better | that result more than three sigma from `33.3610`; or an established inverted ordering | `conformance/omega/NU_GAPS1_STAKE.md`, R1, branches K, H |
+| the two gaps | `Dm2_21 = 15 m1² = 7.5291e-5 eV²`, `Dm2_31 = 500.415 m1² = 2.5118e-3 eV²` | given `m1 = 2.2404` meV | each gap at the same standard, read only after R1 survives | either gap beyond three sigma | `NU_GAPS1_STAKE.md`, R2 |
+| the neutrino ordering | normal | none | the ordering established | inverted | `NU_GAPS1_STAKE.md`, "Ordering" |
+| the three neutrino masses and their sum | `2.24`, `8.96`, `50.17` meV; sum `61.37` meV | given `m1 = rho_Lambda^(1/4)`, the measured horizon (identification `ruleIsNeutrinoMasses`) | a fit with the measured gaps held that resolves the `2.6` meV between `61.37` and `58.75` meV | the sum outside `60.6` to `62.1` meV at 5 sigma in each of two independent combinations of data | `STEELMAN.md`, "What would end the frame", the neutrino; `papers/VI.md`, results table |
+| the neutrino is its own antiparticle | Majorana | none | a measurement that tells the neutrino from its antiparticle (the record names no experiment) | a neutrino shown to differ from its antiparticle | `STEELMAN.md`, "What would end the frame", the neutrino |
+| the proton | stable at tree level behind the wall | none | Hyper-Kamiokande, DUNE | a sighting of proton decay | `STEELMAN.md`, "Where the frame and a smooth universe disagree" |
+| primordial gravitational waves | `r = 4.8e-73`: no primordial B-modes at any reachable level | none (a hot first frame, read on the kernel, FIRST-HEAT-3) | LiteBIRD, CMB-S4 | a detection, against the frame's start as written | the same table |
+| thermal gravitons and extra radiation | `0.70` K; `Delta N_eff = 0.0194` | none | the record names no measurement | the record names no kill | `END_TO_END_SHORT_2.md`, leg `l660.early_universe_row` |
+| charge off the thirds | only on things in motion, at one of 27 exact shares or the mean of two or three of them | none | fractional-charge searches | a fractional charge at rest; a free particle of one colour at rest; a charge off the thirds in motion not among the shares | `STEELMAN.md`, "What would end the frame", a fractional charge |
+| dark energy | `w = -1` | none | the equation of state over redshift | an evolving `w` at 5 sigma in each of two independent combinations of data (today `2.7` to `3.2` sigma) | `STEELMAN.md`, "What would end the frame", dark energy |
+| dark matter | the complete sixteen, `16/3` of the baryons at every epoch; no direct-detection signal at any mass | given `eta` | direct-detection searches; the ratio at other epochs | a direct-detection signal; a ratio that changes with epoch | `STEELMAN.md`, "What the locks give" |
+| the tau coupling at unification | `0.5673` or above, at tan beta near 49 | given the engine's running | a measured tau coupling at unification | a measured value that excludes `0.5673` | `STEELMAN.md`, "What would end the frame", the reader |
+| the lattice's orientation | `ω(rn) = r - (S/6) r³ + O(r⁵)`, direction-dependent, `S` from the direction's components | given the cell at the Planck length | gamma-ray time of flight; lab sidereal tests; ultra-high-energy cosmic-ray thresholds | the stake expects time of flight UNCONSTRAINED at the Planck length (`ℓ* = 5.2e7 ℓ_P`) and the cosmic-ray line, not read in it, EXCLUDED or CONSTRAINED when read | `conformance/omega/FRAME_ORIENT1_STAKE.md`, sections 1, 4 |
+| the three families | three copies, one heavy; second light scale in the ratios `0.064813 : 0.52621 : 1` | none (identification `copiesAreFamilies`) | TURN-ONE-2's read (campaign 131); the record names no measurement of nature | nothing in the walk breaks rank one (two families stay massless) | `STEELMAN.md`, "What would end the frame", three families; `conformance/unify/TURN_ONE2_STAKE.md` (frozen, not read) |
+| the price of light's speed, from the beat alone | `(16 ln 3 - 3)/(72 pi²) = 0.0205144`; read `0.0205139` | none (identification `lightInFirstBand`) | PRICE-FORM-2 at `1e-6` | NOT-32/9: the coefficient more than twice its error from `32/9` | `conformance/unify/PRICE_FORM2_STAKE.md`, branches 3, 4 |
+| superpartners | near `0.8` to `2.8` TeV, tan beta near 49 | given `alpha_em` | collider searches (the record names none) | shared with a smooth SO(10); not a test between frames | `STEELMAN.md`, "Where the frame and a smooth universe disagree" |
+
+Sealed, by question only (`--predictions`): BELL-1, how non-local is the walk, in correlation and in reach;
+RIPPLES-1, which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope;
+RIPPLES-2, the ladder of ripples a tripling turn gives; RIPPLES-3, the ladder under the doubling history the walk can
+carry; RIPPLES-SIZE-1, the tiers' records are written at the frame the matter record is written; TRACE-FRAME-1,
+attention written as the walk's frame at a model's scale; HAND-CARRIER-1 LINE-C2, line C on the F carriers' reader
+read without a window; WORD-COST-1, -2, -3, the cost of a word and of a closed set.
+
+The tool's other 21 unread frozen stakes (`--predictions`) are, besides the four in the table above (FRAME-ORIENT-1,
+NU-GAPS-1, PRICE-FORM-2, TURN-ONE-2), predictions about the walk and the kernel, each with its own branches: HELD-READS-2, READ-1, A9b-1,
+BANDPRICE-DIAL-1, CARRY-CONTENT-1, CELL1B, CELL-BEAT-3, HAND-3, HAND-7, HAND-LADDER-1, JOIN-RATE-2, LORENTZ-3B,
+LORENTZ-3D, WEAK-1, WEAK-1B, WORLDS-CENSUS-1 and KBENCH-1. The heads of A9b-1 and HAND-LADDER-1 say DRAFT, not
+frozen; the tool counts them frozen.
+
+### 5.2 Compared with a measurement
+
+| prediction | number | freedom | measured | as the record scores it | source |
+|---|---|---|---|---|---|
+| ratio of the neutrino gaps | `33.3610` | none | `33.32 +- 0.90` (NuFIT 6.1) | branch C: consistent, earns nothing below 0.5 % precision | `NU_GAPS1_STAKE.md`, R1 |
+| the two gaps | `7.529e-5`, `2.5118e-3 eV²` | given `m1` | `7.49 +- 0.19`, `2.513 +- 0.020` | found after the data: both fits count as zero | `NU_GAPS1_STAKE.md`, "What was already seen" |
+| dark matter over baryons | `16/3 = 5.333` | none | `5.364 +- 0.065` | pull `-0.47` (run on the walk, `5.3333`) | `conformance/unify/WORD_COST_RESULTS.md`; `STEELMAN.md`, locks |
+| the background universe from `eta` alone | baryons `0.02232`, dark `0.11905`, matter `0.14137`, equality `1 + z = 3379` | given `eta = 6.10e-10` | `0.02237(15)`, `0.1200(12)`, `0.1430(11)`, `3402(26)` | worked by hand after the measurement | `conformance/unify/TABLE_ROWS1_NOTE.md`; `STEELMAN.md`, locks |
+| the frame's cosmology as one point | 13 survey distances | none | the survey's distances | `p = 0.153` | `conformance/unify/COSMO_POINT1_RESULTS.md` |
+| one coupling | `sin² theta_W = 0.23165`, `alpha_s = 0.11793` | given `alpha_em` at the meeting scale | `0.2312`; `0.1180 +- 0.0009` | engine two-loop run, after the measurement | `conformance/unify/TABLE_ROWS2_RESULTS.md` |
+| the Higgs | `111.6` to `128.5` GeV over 3,851 spectra; 772 within error | given the partner spectrum | `125.25` GeV | inside the range | `conformance/unify/HIGGS2_RESULTS.md` |
+| the ripples' tilt | `n_s = 0.9688` (`0.9680` bare) | none | `0.9649 +- 0.0042` | inside the measured range | `RipplesTilt.window_ns`; `papers/VI.md`, results table |
+| the cell | `4 sqrt(ln 2)/3 = 1.110` Planck lengths | none | `1.08` to `1.24` | inside the measured range (proved, `ClosedGroup.lean`) | `conformance/unify/CLOSED_GROUP.md` |
+| dark energy's share today | `(n/N)² = 0.685` | given the horizon `N` in cells | `0.6849` | equal at the quoted digits | `StraightLine.Step11`, docstring; `conformance/omega/FRAME_DERIVE1_RESULTS.md` |
+| the join at rank one | `104.6` GeV Dirac mass | none (staked) | the join, on the walk's fixed point | missed: RJ-MISS-HIGH; `181.0` GeV closes it, a factor `1.731`, paid as `sqrt 3` by ruling | `conformance/unify/RANK_JOIN1_RESULTS.md`; `STEELMAN.md`, three families |
+| the top at the join | THIRD-JOIN-1's top line, `y_U = 1/sqrt 3` | given the ruled coupling | the top mass | T-MET; its join line read J-WIDE | `conformance/unify/THIRD_JOIN1_RESULTS.md` |
+
+The neutrino ratio is the one prediction on the record frozen before the measurement that decides it
+(`NU_GAPS1_STAKE.md`, title). Every other row of 5.2 was compared after the measurement was known.
+
+## 6. Explain: why these words
 
 The words are the record's. `PHILOLOGY_BACKPASS.md` gives each its old sense, what it names here, and a verdict: KEEP,
 GLOSS or AMEND.

@@ -70,7 +70,8 @@ show as a difference.
    uname -m; ldd --version | head -1
    ```
 
-   and, for the per-mode residues on glibc, `conformance/m1/iii_rate/arith.sh <workdir>` (it builds with `--offline`:
+   `.github/workflows/m1-replay.yml` (commit `50af1321`, written by another agent of this session) runs the same
+   replay twice on ubuntu-latest, default and with fused multiply-add forced. And, for the per-mode residues on glibc, `conformance/m1/iii_rate/arith.sh <workdir>` (it builds with `--offline`:
    drop that flag where the `libm` crate 0.2.16 is not in the cargo cache; node is needed for the wasm row).
 2. **The Lean statements for the six rows with none**: DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03,
    DISC-04-weight. Another job is writing them (PAPERS_REEVALUATION.md section 6 reports DISC-04-weight proved in the

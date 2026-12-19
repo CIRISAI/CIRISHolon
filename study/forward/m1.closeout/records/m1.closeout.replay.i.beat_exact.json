@@ -1,0 +1,94 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.replay.i.beat_exact",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T00:45:00-06:00",
+  "says": "I.beat_exact (exact census of the frame U and the beat P at L = 32 in Z[zeta_64]) ran twice on this Mac; the two logs are byte-equal, sha256 fcfc1584a724876a; the log equals the committed record archive/2026-12-15f/papers/2/checks/beat_exact.txt byte for byte; all 2 quoted strings are in the output.",
+  "about": {
+    "what": "instrument",
+    "name": "archive/2026-12-15f/papers/2/checks/beat_exact.py (manifest line I.beat_exact, tier A)"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; Python 3.12.13 with numpy 2.5.5, sympy 1.14.0, scipy 1.18.1, OMP_NUM_THREADS=1, the script run in a fresh copy of its archived checks/ folder; command `cp -R \"$R/archive/2026-12-15f/papers/2/checks/.\" . && $PY -s beat_exact.py` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 00:45 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "35db95ce6874de48cb4a77d6d2b8f44c83cc5a11bd8d30145b946a4be8886248"
+        },
+        "at": "conformance/m1/replay_results.tsv"
+      },
+      "how": "replay.sh results: one row per line and pass (exit, seconds, log sha256, comparison with the record, quoted strings found)"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3be740252ff4e14ce1de4cc5135cf1966f380f4a8a0fa9b0ad7a514b3ddaa48a"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "the results table and the plain list of what did not reproduce"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4dc984b7f17ea55b46f6bfcd4da24a4456c65d7856a4c13e24231b1dda55b1cf"
+        },
+        "at": "conformance/m1/PASS_EQUALITY.tsv"
+      },
+      "how": "pass 1 against pass 2, byte for byte or apart from elapsed times"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fcfc1584a724876a78441af0dc155ee9faf7c09ca0b13df8ec4cd75ddb7b1639"
+        },
+        "at": "archive/2026-12-15f/papers/2/checks/beat_exact.txt"
+      },
+      "how": "the committed record the log is compared with"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7b4d7954cfde12bd231eb269438fbbe65b7fe7cabb6438813ab81c62d7db33f1"
+        },
+        "at": "conformance/m1/MANIFEST.tsv"
+      },
+      "how": "manifest line I.beat_exact: what it computes, where the paper cites it (papers/I.md census scripts (three-frame census, returning_modes.tex:283)), the command and the quoted strings"
+    }
+  ],
+  "wrong_if": "a third pass on this Mac gives a log whose sha256 is not fcfc1584a724876a..., or the comparison with archive/2026-12-15f/papers/2/checks/beat_exact.txt comes out otherwise.",
+  "numbers": [
+    {
+      "name": "passes with a log byte-equal to pass 1",
+      "value": "2",
+      "unit": "passes",
+      "out_of": "2"
+    },
+    {
+      "name": "quoted strings found",
+      "value": "2",
+      "unit": "strings",
+      "out_of": "2"
+    },
+    {
+      "name": "seconds, pass 1",
+      "value": "5",
+      "unit": "s"
+    }
+  ]
+}

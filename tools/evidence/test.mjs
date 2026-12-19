@@ -15,7 +15,7 @@ import { weighLeg, tiesOf } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
 import { cutWords, fitWords, buildBrief, renderBrief } from "./brief.mjs";
-import { taskPicture, lanePicture, RAG, RAG_TINT } from "./taskpic.mjs";
+import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
@@ -650,6 +650,14 @@ test("pictures: red, amber and green are used for strength marks only, each doub
   const over = picture(v, { claims: { legs: true, rules: [["thick green", "x"], ["amber", "y"], ["red", "z"], ["grey", "w"]], items: W.legs.map((l) => ({ line: 1, claim: l.claim, class: "c", verdict: l.colour, tasks: l.tasks, identified: l.identified, width: 1 })), counts: {}, provedIdentified: 1 } }).svg;
   assert.deepEqual(ragLeaks(over), []);
   assert.match(renderBrief(B).join("\n"), /TO REQUEST/);
+  const lm = laneOf(v), byTask = new Map([["D1", W.legs]]);
+  const big = bigPicture(v, lm, byTask, "D1", { drawn: "fixture" }).svg;
+  assert.deepEqual(ragLeaks(big), []);
+  assert.match(big, /you are here: D1/);
+  assert.match(big, />KEY</);
+  assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(big));
+  assert.match(whereLine(v, lm, "D3"), /layer 4 of 4/);
+  assert.match(whereLine(v, lm, "D3"), /position 4 of 4 on the critical chain/);
 });
 
 test("--chain2: the Lean file maps each conjunct's Prop to the theorems its proof term cites, and each identification to its citations", () => {

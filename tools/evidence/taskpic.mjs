@@ -81,6 +81,9 @@ function keySvg(o, x, y, w, drawn, extra = []) {
     else if (k === "thick") o.push(`<rect x="${cx}" y="${cy}" width="40" height="22" rx="4" fill="#fff" stroke="${INK.black}" stroke-width="4.5"/>`);
     else if (k === "fill") o.push(`<rect x="${cx}" y="${cy}" width="40" height="22" rx="4" fill="${INK.blueFill}" stroke="${INK.blue}" stroke-width="2"/>`);
     else if (k === "line") o.push(`<line x1="${cx}" y1="${cy + 11}" x2="${cx + 40}" y2="${cy + 11}" stroke="${INK.soft}" stroke-width="2.5"/>`);
+    else if (k === "blueline") o.push(`<rect x="${cx}" y="${cy}" width="40" height="22" rx="4" fill="#fff" stroke="${INK.blue}" stroke-width="3"/>`);
+    else if (k === "milestone") o.push(`<line x1="${cx + 20}" y1="${cy - 2}" x2="${cx + 20}" y2="${cy + 24}" stroke="${INK.purple}" stroke-width="2" stroke-dasharray="7 5"/>`);
+    else if (k === "faded") o.push(`<rect x="${cx}" y="${cy}" width="40" height="22" rx="4" fill="#fff" stroke="${INK.rule}" stroke-width="1.6"/>`);
     else if (k === "purple") o.push(`<line x1="${cx}" y1="${cy + 11}" x2="${cx + 40}" y2="${cy + 11}" stroke="${INK.purple}" stroke-width="2.5" stroke-dasharray="7 4"/>`);
     o.push(`<text x="${cx + 52}" y="${cy + 17}" font-size="16" fill="${INK.text}">${esc(label)}</text>`);
   });
@@ -172,7 +175,7 @@ export function taskPicture(B, { drawn = "" } = {}) {
   const H = Math.ceil(y);
   const out = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
     `<text x="20" y="40" font-size="28" font-weight="bold" fill="${INK.text}">${esc(`${B.task}: ${fitWords(B.title, 10, 70)}`)}</text>`,
-    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(`What is proven relative to this task, and what to request. Red, amber and green mean strength of evidence only.`)}</text>`, ...o, `</svg>`];
+    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(B.where || `What is proven relative to this task, and what to request. Red, amber and green mean strength of evidence only.`)}</text>`, ...o, `</svg>`];
   return { svg: out.join("\n"), width: W, height: H };
 }
 
@@ -217,4 +220,98 @@ export function renderPng(svgFile, pngFile, width, height, chrome) {
   } catch { /* Chrome exits non-zero on some builds after writing */ }
   fs.rmSync(prof, { recursive: true, force: true });
   return fs.existsSync(pngFile) ? { png: path.resolve(pngFile) } : { png: null, why: "Chrome wrote nothing" };
+}
+
+// The big picture with "you are here": the whole route as six lane rows of task chips placed by layer (52 titled boxes
+// cannot be read at 1,500 px: a layer column is under 90 px wide), each lane with its legs counted by strength, the
+// milestone rules, the critical chain in thick black, the task in hand filled blue, what it needs and what waits on
+// it outlined blue, and the task's own lane expanded below into titled boxes with their strongest and weakest legs.
+export function bigPicture(v, laneMap, legsByTask, here, { drawn = "" } = {}) {
+  const W = 1500, o = [];
+  const names = v.lanes.map((l) => l.name);
+  const lanesN = names.length + (v.all.some((t) => !laneMap.has(t.id)) ? 1 : 0);
+  const laneName = (i) => names[i] || "Other";
+  const laneIdx = (id) => (laneMap.has(id) ? laneMap.get(id) : names.length);
+  const nL = v.layers, left = 250, colW = (W - left - 20) / nL, chipW = Math.min(78, colW - 8), chipH = 30, rowGap = 6;
+  const byId = new Map(v.all.map((t) => [t.id, t]));
+  const me = here ? byId.get(here) : null;
+  const near = new Set(me ? [...me.requires, ...v.all.filter((t) => t.requires.includes(here)).map((t) => t.id)] : []);
+  const crit = v.critical.map((c) => c.id), critSet = new Set(crit);
+  const rag = (c) => (/green/.test(c) ? "G" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
+  // rows
+  const cell = new Map(); for (const t of v.all) { const k = `${laneIdx(t.id)}:${t.layer}`; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(t.id); }
+  const rowH = [...Array(lanesN).keys()].map((b) => Math.max(b === (here && laneMap.has(here) ? laneMap.get(here) : -1) ? 100 : 70, Math.max(1, ...[...Array(nL).keys()].map((l) => (cell.get(`${b}:${l + 1}`) || []).length)) * (chipH + rowGap) + 22));
+  const top = 162; const rowTop = []; let y = top; for (let b = 0; b < lanesN; b++) { rowTop.push(y); y += rowH[b]; }
+  const gridBottom = y;
+  const pos = new Map();
+  for (const [k, ids] of cell) { const [b, l] = k.split(":").map(Number); ids.sort(); ids.forEach((id, i) => pos.set(id, { x: left + (l - 1) * colW + (colW - chipW) / 2, y: rowTop[b] + 11 + i * (chipH + rowGap) })); }
+  // header row: layers and milestones
+  for (let l = 1; l <= nL; l++) o.push(`<text x="${left + (l - 0.5) * colW}" y="${top - 12}" font-size="16" text-anchor="middle" fill="${INK.soft}">${l}</text>`);
+  o.push(`<text x="${left - 12}" y="${top - 12}" font-size="16" text-anchor="end" fill="${INK.soft}">layer</text>`);
+  // lane bands with names and leg counts
+  for (let b = 0; b < lanesN; b++) {
+    const mine = me && laneIdx(here) === b;
+    o.push(`<rect x="14" y="${rowTop[b]}" width="${W - 28}" height="${rowH[b] - 4}" rx="6" fill="${b % 2 ? INK.panel : "#ffffff"}" stroke="${mine ? INK.blue : INK.faint}" stroke-width="${mine ? 2.5 : 1}"/>`);
+    o.push(`<text x="24" y="${rowTop[b] + 24}" font-size="17" font-weight="bold" fill="${INK.text}">${esc(fitWords(laneName(b), 4, 22))}</text>`);
+    const cnt = { G: 0, A: 0, R: 0 }; const seen = new Set();
+    for (const t of v.all) if (laneIdx(t.id) === b) for (const l of legsByTask.get(t.id) || []) if (!seen.has(l.claim)) { seen.add(l.claim); const r = rag(l.colour); if (cnt[r] != null) cnt[r]++; }
+    let cx = 24; for (const r of ["G", "A", "R"]) { o.push(`<rect data-s="${r}" x="${cx}" y="${rowTop[b] + 34}" width="56" height="24" rx="4" fill="${RAG[r]}"/><text x="${cx + 28}" y="${rowTop[b] + 52}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${r} ${cnt[r]}</text>`); cx += 64; }
+  }
+  for (const m of v.milestones.filter((m) => !m.shownOnly)) { const x = left + m.layer * colW; o.push(`<line x1="${x}" y1="${top - 34}" x2="${x}" y2="${gridBottom}" stroke="${INK.purple}" stroke-width="2" stroke-dasharray="7 5"/><text x="${x - 6}" y="${top - 36}" font-size="17" font-weight="bold" text-anchor="end" fill="${INK.purple}">${esc(m.id)}</text>`); }
+  // edges: the critical chain, and the task's own requirements and dependents
+  const edge = (a, b, col, wd) => { const p = pos.get(a), q = pos.get(b); if (!p || !q) return; const x1 = p.x + chipW, y1 = p.y + chipH / 2, x2 = q.x, y2 = q.y + chipH / 2, mx = (x1 + x2) / 2; o.push(`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${col}" stroke-width="${wd}"/>`); };
+  for (let i = 1; i < crit.length; i++) edge(crit[i - 1], crit[i], INK.black, 3.5);
+  if (me) { for (const r of me.requires) edge(r, here, INK.blue, 3); for (const t of v.all) if (t.requires.includes(here)) edge(here, t.id, INK.blue, 3); }
+  // chips
+  for (const t of v.all) {
+    const p = pos.get(t.id), b = borderOf(t.standing.words), isMe = t.id === here, isNear = near.has(t.id), faded = me && !isMe && !isNear && !critSet.has(t.id);
+    const stroke = isMe || isNear ? INK.blue : faded ? INK.rule : INK.black;
+    const sw = critSet.has(t.id) ? 4 : isMe || isNear ? 3 : 1.6;
+    o.push(`<rect x="${p.x}" y="${p.y}" width="${chipW}" height="${chipH}" rx="5" fill="${isMe ? INK.blueFill : "#ffffff"}" stroke="${stroke}" stroke-width="${sw}"${b.dash ? ` stroke-dasharray="${b.dash}"` : ""}/>`);
+    if (critSet.has(t.id) && (isMe || isNear)) o.push(`<rect x="${p.x - 4}" y="${p.y - 4}" width="${chipW + 8}" height="${chipH + 8}" rx="7" fill="none" stroke="${INK.black}" stroke-width="2"/>`);
+    if (b.double) o.push(`<rect x="${p.x + 4}" y="${p.y + 4}" width="${chipW - 8}" height="${chipH - 8}" rx="3" fill="none" stroke="${stroke}" stroke-width="1.2"/>`);
+    o.push(`<text x="${p.x + chipW / 2}" y="${p.y + 21}" font-size="17" font-weight="bold" text-anchor="middle" fill="${faded ? INK.soft : isMe ? INK.blue : INK.text}">${esc(t.id)}</text>`);
+  }
+  // "you are here" in the lane's own label column, with a blue arrow to the chip
+  if (me) { const p = pos.get(here), b = laneIdx(here), ly = rowTop[b] + 82; o.push(`<text x="24" y="${ly}" font-size="17" font-weight="bold" fill="${INK.blue}">you are here: ${esc(here)}</text>`); o.push(`<path d="M${24 + 9.5 * (14 + here.length)},${ly - 6} L${p.x - 6},${p.y + chipH / 2}" fill="none" stroke="${INK.blue}" stroke-width="2" stroke-dasharray="4 3"/>`); }
+  // the expanded lane
+  let ey = gridBottom + 30;
+  if (me) {
+    const li = laneIdx(here), lane = v.all.filter((t) => laneIdx(t.id) === li).sort((a, b) => a.layer - b.layer || a.id.localeCompare(b.id));
+    o.push(`<text x="20" y="${ey}" font-size="20" font-weight="bold" fill="${INK.text}">${esc(`Your lane, opened: ${laneName(li)} (${lane.length} tasks, by layer)`)}</text>`); ey += 16;
+    const per = lane.length > 10 ? 6 : 5, bw = (W - 40 - (per - 1) * 14) / per, bh = 112;
+    lane.forEach((t, i) => {
+      const x = 20 + (i % per) * (bw + 14), yy = ey + Math.floor(i / per) * (bh + 14), isMe = t.id === here;
+      boxSvg(o, { x, y: yy, w: bw, h: bh, id: `${t.id} · layer ${t.layer}`, title: t.title, standing: t.standing.words, critical: critSet.has(t.id), fill: isMe ? INK.blueFill : "#ffffff", font: 18, sub: 16, lines: 2 });
+      if (near.has(t.id) || isMe) o.push(`<rect x="${x - 3}" y="${yy - 3}" width="${bw + 6}" height="${bh + 6}" rx="8" fill="none" stroke="${INK.blue}" stroke-width="2.5"/>`);
+      const ls = (legsByTask.get(t.id) || []).map((l) => rag(l.colour));
+      const order = ["G", "A", "R"], present = order.filter((r) => ls.includes(r));
+      const chipsAt = yy + bh - 30;
+      if (!ls.length) o.push(`<text x="${x + 12}" y="${chipsAt + 18}" font-size="16" fill="${INK.soft}">no claim tied</text>`);
+      else {
+        const pick = present.length ? uniqArr([present[0], present[present.length - 1]]) : [];
+        let cx = x + 12;
+        for (const r of pick) { const n = ls.filter((q) => q === r).length; o.push(`<rect data-s="${r}" x="${cx}" y="${chipsAt}" width="54" height="24" rx="4" fill="${RAG[r]}"/><text x="${cx + 27}" y="${chipsAt + 18}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${r} ${n}</text>`); cx += 62; }
+        const g = ls.filter((q) => q === "grey").length; if (g) o.push(`<text x="${cx + 4}" y="${chipsAt + 18}" font-size="16" fill="${INK.soft}">– ${g}</text>`);
+      }
+      if (isMe) o.push(`<text x="${x + bw - 12}" y="${chipsAt + 18}" font-size="16" font-weight="bold" text-anchor="end" fill="${INK.blue}">you are here</text>`);
+    });
+    ey += Math.ceil(lane.length / per) * (bh + 14) + 10;
+  }
+  const kh = keySvg(o, 12, ey, W - 24, drawn, [["blueline", null, "blue outline: what it needs, what waits"], ["milestone", null, "purple dashes: milestone reached"], ["faded", null, "grey border: elsewhere on the route"]]);
+  const H = Math.ceil(ey + kh + 12);
+  const head = [
+    `<text x="20" y="40" font-size="28" font-weight="bold" fill="${INK.text}">${esc(`The route to ${v.target}: ${v.all.length} tasks on ${v.layers} layers${me ? ` · you are at ${here}` : ""}`)}</text>`,
+    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(`Lanes as rows, tasks as chips by layer; 52 titled boxes cannot be read at 1,500 px, so your lane is opened below.`)}</text>`,
+    `<text x="20" y="98" font-size="17" fill="${INK.soft}">${esc(me ? whereLine(v, laneMap, here) : "Red, amber and green mean strength of evidence only.")}</text>`];
+  return { svg: [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`, ...head, ...o, `</svg>`].join("\n"), width: W, height: H };
+}
+const uniqArr = (a) => [...new Set(a)];
+
+// where a task sits on the big picture, in one line, the same on both images
+export function whereLine(v, laneMap, id) {
+  const t = v.all.find((x) => x.id === id); if (!t) return "";
+  const li = laneMap.has(id) ? laneMap.get(id) : -1, lane = li >= 0 ? v.lanes[li].name : "no lane";
+  const k = v.critical.findIndex((c) => c.id === id);
+  return `Where ${id} sits: layer ${t.layer} of ${v.layers}; lane ${lane}; ${k >= 0 ? `position ${k + 1} of ${v.critical.length} on the critical chain` : "not on the critical chain"}.`;
 }

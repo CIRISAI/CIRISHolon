@@ -426,7 +426,8 @@ export function qSince(ix, ref, dirs) {
   for (const { tag, dir } of dirs) {
     const top = git(dir, ["rev-parse", "--show-toplevel"]);
     if (!top) { notes.push(`${tag}: not in a git repository`); continue; }
-    const rel = path.relative(top, dir) || ".";
+    const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };
+    const rel = path.relative(real(top), real(dir)) || "."; // a temp folder behind a symlink (/var -> /private/var) is the same folder
     let names;
     if (git(top, ["rev-parse", "--verify", "--quiet", ref + "^{commit}"])) names = git(top, ["diff", "--name-only", "--diff-filter=A", ref, "--", rel]);
     else if (/^\d{4}-\d\d-\d\d/.test(ref)) names = git(top, ["log", `--since=${/^\d{4}-\d\d-\d\d$/.test(ref) ? ref + " 00:00:00" : ref}`, "--diff-filter=A", "--name-only", "--format=", "--", rel]);

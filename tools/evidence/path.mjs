@@ -182,7 +182,23 @@ export function chains(P, Ly, ends, limit = 50) {
 
 // ------------------------------------------------------------------ the view
 
-export function buildPath({ tree, ix, config, forward, milestone }) {
+// proposed Requires edges beside the tree's own: nodes to add, and per change edges to add, remove or narrow
+export function applyOverrides(P, ov) {
+  const applied = [], failed = [], added = [], removed = [];
+  for (const n of ov.nodes || []) if (!P.node.has(n.id)) P.node.set(n.id, { id: n.id, req: (n.requires || []).slice(), requires: new Set(), conditional: [], notes: [], title: n.title || "", own: true, proposed: true });
+  const has = (r, x) => P.node.has(x) && P.node.get(x).req.includes(r);
+  const rm = (r, x, why) => { if (!has(r, x)) { failed.push(`${r} → ${x} is not in the table (${why})`); return; } P.node.get(x).req = P.node.get(x).req.filter((q) => q !== r); removed.push([r, x]); };
+  const add = (r, x, why) => { if (!P.node.has(x) || !P.node.has(r)) { failed.push(`${r} → ${x}: no row for ${P.node.has(x) ? r : x} (${why})`); return; } if (!has(r, x)) { P.node.get(x).req.push(r); added.push([r, x]); } };
+  for (const c of ov.changes || []) {
+    for (const [r, x] of c.remove || []) rm(r, x, c.why);
+    if (c.narrow) for (const x of c.narrow.for) if (has(c.narrow.from, x)) { rm(c.narrow.from, x, c.why); add(c.narrow.to, x, c.why); }
+    for (const [r, x] of c.add || []) add(r, x, c.why);
+    applied.push(c.why);
+  }
+  return { source: ov.source || null, about: ov.about || null, applied, failed, added, removed };
+}
+
+export function buildPath({ tree, ix, config, forward, milestone, overrides = null }) {
   const cfg = config.path || {};
   setIdLetters(cfg.id_letters);
   const file = path.join(tree, cfg.plan || "GANTT.md");
@@ -190,6 +206,17 @@ export function buildPath({ tree, ix, config, forward, milestone }) {
   const plan = parsePlan(fs.readFileSync(file, "utf8"), cfg);
   const P = buildPlan(plan, cfg);
   const target = milestone || cfg.target || "M4";
+  let proposal = null;
+  if (overrides) {
+    const tm0 = P.milestones.find((m) => m.id === target);
+    const before = tm0 ? layers(P, tm0.cumulative) : null;
+    const baseReq = new Map([...P.node].map(([k, n]) => [k, n.req.slice()]));
+    proposal = applyOverrides(P, overrides);
+    proposal.treeLayers = before ? before.n : null;
+    proposal.treeReq = baseReq;
+    // a node the proposal adds enters every milestone that needs a node requiring it
+    if (tm0) for (const n of P.node.values()) if (n.proposed) for (const m of P.milestones) if (!m.cumulative.includes(n.id) && [...P.node.values()].some((x) => x.req.includes(n.id) && m.cumulative.includes(x.id))) m.cumulative.push(n.id);
+  }
   const tm = P.milestones.find((m) => m.id === target);
   if (!tm) return { tree, missing: `milestone ${target}` };
   const Ly = layers(P, tm.cumulative);
@@ -304,6 +331,7 @@ export function buildPath({ tree, ix, config, forward, milestone }) {
   const blobCommit = git(tree, ["log", "-1", "--format=%h %cs", "--", cfg.plan || "GANTT.md"]);
   return {
     merged, reachesWithout: (a, b) => !transverseCheck(a, b),
+    proposal: proposal ? { source: proposal.source, about: proposal.about, applied: proposal.applied, failed: proposal.failed, added: proposal.added, removed: proposal.removed, treeLayers: proposal.treeLayers } : null,
     tree, commit, branch, planFile: cfg.plan || "GANTT.md", planCommit: blobCommit, target,
     nodes: Ly.closure.size, layers: Ly.n, layersOut, milestones: msOut,
     critical: critical.map(task), chainsOfMaxLength: chainsAll.length, chains: chainsAll,
@@ -339,6 +367,7 @@ export function renderPath(v) {
   if (v.missing) return [`No path: ${v.missing} not found in ${v.tree}.`];
   const L = [];
   L.push(...wrap(`PATH TO ${v.target}: ${v.planFile} in ${v.tree} at ${v.commit ? v.commit.slice(0, 8) : "no commit"}${v.branch ? ` (${v.branch})` : ""}; the file last changed ${v.planCommit || "?"}. Computed from its Requires columns; standings from ${v.standingsSource} and the plan's rows. Nothing is ranked or judged.`));
+  if (v.proposal) L.push(...wrap(`A PROPOSAL, NOT THE TREE'S PLAN: ${v.proposal.removed.length} edges removed and ${v.proposal.added.length} added from ${v.proposal.source || "the overrides file"} (${v.proposal.applied.length} changes${v.proposal.failed.length ? `; ${v.proposal.failed.length} could not apply: ${v.proposal.failed.join("; ")}` : ""}). The tree's own table gives ${v.proposal.treeLayers} layers; with the proposal, ${v.layers}.`));
   L.push(...wrap(`${v.target} needs ${v.nodes} tasks and lettered parts. ${v.layers} LAYERS: the shortest route to ${v.target}'s exit is ${v.layers} sequential steps.`));
   L.push(...wrap(`Milestones: ${v.milestones.map((m) => m.shownOnly ? `${m.id} ${m.total ?? m.nodes} tasks (not drawn)` : `${m.id} at layer ${m.layer} (exit ${m.exits.join(", ")}${m.addedLayer !== m.layer ? `; its own tasks end at layer ${m.addedLayer}, ${m.addedExits.join(", ")}` : ""})`).join("; ")}.`));
   const past = v.milestones.filter((m) => !m.shownOnly && m.past.length);

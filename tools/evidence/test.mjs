@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
-import { parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
+import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
 
@@ -474,6 +474,23 @@ test("--clusters near: one claim under other conditions, with its spread and a d
   assert.notEqual(of("q1"), of("q2"));
   assert.deepEqual(of("r1").ids, ["r1", "r2"]);
   assert.ok(of("p1").how.includes("the same subject (about.what and about.name)"));
+});
+
+test("--requires-overrides: proposed edges beside the table, labelled, with what could not apply", () => {
+  const ptree = path.join(root, "plan3"); w(path.join(ptree, "GANTT.md"), planText());
+  const ov = { source: "AUDIT.md", nodes: [{ id: "C2a", requires: ["C1"] }], changes: [
+    { why: "D1 needs only C2a", narrow: { from: "C2", to: "C2a", for: ["D1"] } },
+    { why: "D2b stands alone", remove: [["D2a", "D2b"]] },
+    { why: "no such edge", remove: [["D3", "C1"]] }] };
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null, overrides: ov });
+  assert.equal(v.proposal.treeLayers, 4);
+  assert.equal(v.layers, 4); // C1 → C2a → D1 → D3 holds the length
+  assert.deepEqual(v.all.find((t) => t.id === "D1").requires, ["C2a", "D2a", "D2b"]);
+  assert.deepEqual(v.all.find((t) => t.id === "D2b").requires, []);
+  assert.deepEqual(v.proposal.removed, [["C2", "D1"], ["D2a", "D2b"]]);
+  assert.equal(v.proposal.failed.length, 1);
+  assert.match(renderPath(v).join("\n"), /A PROPOSAL, NOT THE TREE'S PLAN/);
+  assert.match(picture(v, {}).svg, /an edge the proposal adds/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

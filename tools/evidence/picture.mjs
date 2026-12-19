@@ -28,6 +28,8 @@ export function laneOf(v) {
   lanes.forEach((l, i) => { for (const x of l.start.flatMap(expand)) if (!lane.has(x)) lane.set(x, i); });
   lanes.forEach((l, i) => { for (const seg of l.handoffs.split("→").slice(1)) for (const x of idsIn(seg.split(/\.\s/)[0]).flatMap(expand)) if (!lane.has(x)) lane.set(x, i); });
   lanes.forEach((l, i) => { for (const x of idsIn(l.handoffs).flatMap(expand)) if (!lane.has(x)) lane.set(x, i); });
+  // a part no lane names goes with its task, or with a sibling part
+  for (const x of ids) if (!lane.has(x)) { const b = x.replace(/[a-z]$/, ""); const sib = ids.find((y) => y !== x && y.replace(/[a-z]$/, "") === b && lane.has(y)); if (lane.has(b)) lane.set(x, lane.get(b)); else if (sib) lane.set(x, lane.get(sib)); }
   return lane;
 }
 
@@ -88,7 +90,7 @@ export function picture(v, opts = {}) {
     claimTop = cy + 20;
     for (const k of ["missing", "beyond", "none"]) if (groups.has(k)) { claimNodes.push({ ...groups.get(k), x: 14, y: claimTop, apart: true }); claimTop += 50; }
   }
-  const H = Math.max(H0, claimTop) + 150;
+  const H = Math.max(H0, claimTop) + 150 + (v.proposal ? 24 : 0);
   const o = [];
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`);
   o.push(`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b7c4d1" stroke-width="2.5"/></pattern>`);
@@ -115,13 +117,20 @@ export function picture(v, opts = {}) {
   for (const t of tasks) for (const r of t.requires) if (pos.has(r)) edges.push([r, t.id]);
   const heavy = (a, b) => edgeLen(a, b) >= nL - 1 && byId.get(b).layer === byId.get(a).layer + 1;
   edges.sort((p, q) => (heavy(...p) ? 1 : 0) - (heavy(...q) ? 1 : 0));
+  const addedSet = new Set(v.proposal ? v.proposal.added.map(([r, x]) => `${r}>${x}`) : []);
+  // edges the proposal removes, drawn faint red and dotted where both ends are drawn
+  if (v.proposal) for (const [a, b] of v.proposal.removed) if (pos.has(a) && pos.has(b)) {
+    const pa = pos.get(a), pb = pos.get(b), x1 = pa.x + boxW, y1 = pa.y + boxH / 2, x2 = pb.x, y2 = pb.y + boxH / 2, mx = (x1 + x2) / 2;
+    o.push(`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 2},${y2}" fill="none" stroke="#b2182b" stroke-width="1.6" stroke-opacity="0.6" stroke-dasharray="2 4"/>`);
+  }
   for (const [a, b] of edges) {
     const pa = pos.get(a), pb = pos.get(b);
     const x1 = pa.x + boxW, y1 = pa.y + boxH / 2, x2 = pb.x, y2 = pb.y + boxH / 2, mx = (x1 + x2) / 2;
     const span = byId.get(b).layer - byId.get(a).layer;
     const crit = heavy(a, b) && edgeLen(a, b) === nL, near = heavy(a, b) && !crit;
     const sw = crit ? 3.6 : near ? 2.2 : 1, op = crit ? 0.95 : near ? 0.75 : span > 1 ? 0.18 : 0.45, col = crit ? "#111111" : near ? "#333333" : "#5b6b7b";
-    o.push(`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 2},${y2}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-opacity="${op}"${crit || near ? ' marker-end="url(#arr)"' : ""}/>`);
+    const prop = addedSet.has(`${a}>${b}`);
+    o.push(`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 2},${y2}" fill="none" stroke="${prop ? "#2166ac" : col}" stroke-width="${prop ? Math.max(sw, 1.8) : sw}" stroke-opacity="${prop ? 0.9 : op}"${prop ? ' stroke-dasharray="7 3"' : ""}${crit || near ? ' marker-end="url(#arr)"' : ""}/>`);
   }
   // nodes
   for (const t of tasks) {
@@ -162,6 +171,12 @@ export function picture(v, opts = {}) {
   o.push(`<line x1="${lx + 440}" y1="${ly}" x2="${lx + 480}" y2="${ly}" stroke="#5b6b7b" stroke-width="1" stroke-opacity="0.45"/><text x="${lx + 488}" y="${ly + 4}" font-size="12" fill="#222">requires (faint: skips layers)</text>`);
   o.push(`<circle cx="${lx + 720}" cy="${ly}" r="2.6" fill="#333"/><text x="${lx + 728}" y="${ly + 4}" font-size="12" fill="#222">1–9 statements tied</text><circle cx="${lx + 870}" cy="${ly}" r="2.6" fill="#333"/><circle cx="${lx + 878}" cy="${ly}" r="2.6" fill="#333"/><text x="${lx + 886}" y="${ly + 4}" font-size="12" fill="#222">10 or more</text>`);
   o.push(`<line x1="${lx + 1000}" y1="${ly}" x2="${lx + 1030}" y2="${ly}" stroke="#7a3e9d" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${lx + 1036}" y="${ly + 4}" font-size="12" fill="#222">layer a milestone is reached at</text>`);
+  if (v.proposal) {
+    ly += 24;
+    o.push(`<line x1="${lx}" y1="${ly}" x2="${lx + 40}" y2="${ly}" stroke="#2166ac" stroke-width="1.8" stroke-dasharray="7 3"/><text x="${lx + 48}" y="${ly + 4}" font-size="12" fill="#222">an edge the proposal adds (${v.proposal.added.length})</text>`);
+    o.push(`<line x1="${lx + 300}" y1="${ly}" x2="${lx + 340}" y2="${ly}" stroke="#b2182b" stroke-width="1.6" stroke-dasharray="2 4"/><text x="${lx + 348}" y="${ly + 4}" font-size="12" fill="#222">an edge of the tree's table the proposal removes (${v.proposal.removed.length})</text>`);
+    o.push(`<text x="${lx + 720}" y="${ly + 4}" font-size="12" font-weight="bold" fill="#2166ac">${esc(`A proposal from ${v.proposal.source || "an overrides file"}, not the tree's plan: ${v.proposal.treeLayers} layers as the tree has it, ${v.layers} with it.`)}</text>`);
+  }
   o.push(`<text x="${lx}" y="${ly + 30}" font-size="11" fill="#555">${esc(opts.foot || "")}</text>`);
   o.push(`</svg>`);
   return { svg: o.join("\n"), lanes: Object.fromEntries(tasks.map((t) => [t.id, bands[laneIdx(t.id)]])), height: H, width: W };

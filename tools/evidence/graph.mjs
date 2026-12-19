@@ -15,6 +15,7 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --requires-overrides F.json   draw the path and picture with proposed Requires edges, labelled a proposal
 //   --picture OUT.svg  the path as one SVG (and OUT.html): x layer, y lane, the longest chains heavy
 //   --picture-claims OUT.svg   the same with the claims that need work joined to their tasks
 //   --clusters [--near]  statements that are one finding (exact) or one claim under other conditions (near)
@@ -440,6 +441,7 @@ function main(argv) {
     else if (a === "--short" || a === "--chain") o.q = "short";
     else if (a === "--path") o.q = "path";
     else if (a === "--milestone") o.milestone = argv[++i];
+    else if (a === "--requires-overrides") o.overrides = argv[++i];
     else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
     else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
     else if (a === "--clusters") o.q = "clusters";
@@ -473,13 +475,13 @@ function main(argv) {
   else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }
   else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
-  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
+  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
   else if (o.q === "picture") {
-    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone });
+    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     const claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
     const label = `${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "no commit"}${v.branch ? ` (${v.branch})` : ""}`;
-    const pic = picture(v, { claims, title: `The plan to ${v.target}: ${v.layers} layers, ${v.all.length} tasks and parts (${label})`,
+    const pic = picture(v, { claims, title: `The plan to ${v.target}: ${v.layers} layers, ${v.all.length} tasks and parts (${label})${v.proposal ? ", WITH A PROPOSAL" : ""}`,
       subtitle: `x: dependency layer, computed from the Requires columns; y: lane, from the lanes table. Heavy: the longest chains. Hover a node for its row.`,
       foot: `Drawn by tools/evidence/graph.mjs from ${v.tree}${claims ? `; claims that need work from ${claims.source} (${claims.items.length}, load-bearing or unmarked)` : ""}. Standings: ${v.standingsSource}.` });
     const html = writePicture(path.resolve(o.arg), pic.svg, `The plan to ${v.target}`);

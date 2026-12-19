@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.2 (A frame crosses its cell)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at d53f28bb, line 221, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 221, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 221, {#thm:2.2}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "lean/CIRISHolon/CubeWalk.lean",
      "at": "frame_in_cell, line 83 (theorem)"
     }

@@ -12,14 +12,14 @@
   "what": "model",
   "name": "Ruling 2.34 (The share of one act)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at d53f28bb, line 637, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 637, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 637, {#rul:2.34}"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "Ruled, line 277 (structure)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "lean/CIRISHolon/ShortChain2.lean",
      "at": "chain_ruled, line 200 (theorem)"
     }
@@ -55,7 +55,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "conformance/unify/FORCE_WHOLE.md",
      "at": "the document"
     }

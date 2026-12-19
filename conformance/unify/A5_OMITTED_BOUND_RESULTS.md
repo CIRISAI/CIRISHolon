@@ -3,6 +3,14 @@ amendment 3 says so (`A5_OMITTED_BOUND_AMEND3.md` section 2); this read confirms
 
 # A5 with A4a (OMITTED-BOUND): results of the read runs, DSTAR read under amendment 3
 
+## The headline
+
+A5's omitted-history bound meets `1e-6` at depths 15, 17 and 17 for L = 12, 18 and 24. That depth is where the
+binomial chance of more than d neighbours in the 216-site window falls below the bar, using the trivial cap of 2. The
+bound shows no decay of omitted history from depth 4 on.
+
+Not to be said from this: that 15 to 17 steps of shared history are needed, or that omitted history decays.
+
 Stake `conformance/unify/A5_OMITTED_BOUND_STAKE.md`, frozen at d8136186 (unchanged since). Amendment 1
 `A5_OMITTED_BOUND_AMEND1.md` (203a88c2), amendment 2 `A5_OMITTED_BOUND_AMEND2.md` (ad4f6462) and amendment 3
 `A5_OMITTED_BOUND_AMEND3.md` (83484f90), each committed alone before the runs it governs. Amendment 3 came after the
@@ -31,8 +39,9 @@ L = 12, DSTAR-17 at L = 18 and DSTAR-17 at L = 24.** Read from runs 1 and 2, "2 
   and 24 (d = 17) 4.015e27, 4.204e33, 4.229e39, 4.143e39. The 1 GiB arena holds 2^30 bytes. The run gives these upper
   counts and no lower count, so it does not decide whether layer d* fits the arena; the stake leaves affordability
   to A4 (section 16). Run 1 against run 2: 1,387 table keys within 6.2e-16 relative
-  (`amend3_compare_precheck.log`). d* does not fall as L grows, and K2's `hhat_j` falls in j for no n: neither of the
-  stake's surprises (section 10) fired.
+  (`amend3_compare_precheck.log`). d* rises from 15 to 17 as L grows, because the binomial weights approach
+  Poisson(3), and K2's `hhat_j` falls in j for no n: neither of the stake's surprises (section 10) fired. Each surprise
+  checks the instrument (the weights, K2's growth in j), not the walk.
 - **What the DSTAR number is.** Amendment 3 records that from depth 4 on K2's base sits at its cap 2 for every
   incomplete sample, so each row is set by the binomial weight of the samples with more than d spectators. Checked on
   the fixed tables (`a5_runs/cap_check.mjs`, log `a5_runs/logs/amend3_cap_check.log`): at every L and every
@@ -44,9 +53,11 @@ L = 12, DSTAR-17 at L = 18 and DSTAR-17 at L = 24.** Read from runs 1 and 2, "2 
   1.5e-13, 1.4e-9 and 5.2e-9 at L = 12, 18, 24. At L = 12, `288 w(d)` is 1.484e-6 at d = 14 and 1.046e-7 at d = 15;
   at L = 18, 1.450e-6 at d = 16 and 1.908e-7 at d = 17; at L = 24, 3.487e-6 at d = 16 and 5.209e-7 at d = 17.
   **This depth is the first at which 288 times the binomial weight of samples with more than d spectators (the cap 2
-  times the r = 2 multiplier 144) falls below the bar; the bound does no work from depth 4 on, and the read says
-  nothing of how fast the omitted history decays.** The DSTAR depths use no `hhat_j` of K2 past depth 3: every
-  incomplete sample there carries the trivial bound 2.
+  times the r = 2 multiplier 144) falls below the bar. The density, the window and L fix it; no walk dynamics enters
+  it. It is not a depth of history needed. The bound shows no decay of omitted history from depth 4 on.** K2's
+  `hhat_j` at j ≥ 2 enter the rows from depth 4 on only by being large enough that `min(2, ·) = 2`. A larger `hhat_j`
+  gives the same rows; a smaller one could only lower them. The depths 15, 17, 17 are the depths of the trivial bound 2,
+  and no count function gives rows above them.
 - **ENUM.** K2 was compared on 55 (box, j) pairs (54 of them against `h_j`). None falls below `lam_lo_j − 1e-9` or
   below `h_j − 1e-9`. The smallest `hhat − h` is 1.503585096418907. The candidate-formula variants (n = 1, no pair
   term, P3 half) were convicted on 0 of 55 pairs for each of K1 and K2 (`run1_a5_gates.log`, "reportedNotGated"), so
@@ -65,10 +76,51 @@ L = 12, DSTAR-17 at L = 18 and DSTAR-17 at L = 24.** Read from runs 1 and 2, "2 
   `[propext, Classical.choice, Quot.sound]` and nothing else. `nine_from_one` is true by construction: for
   `c ≥ 0`, `m ≥ 1` the r = 2 component is the largest of the three; it joins over r only.
 
-What A4 takes (stake section 13): DSTAR-d at each L (15, 17, 17), the four sizes at d* for n = 19 (upper counts) and
-the arena question as stated above, and K2's `hhat_j` as its release bound printed with its source. At d* every
-incomplete sample's base is the cap, so A4's release at these depths rests on the binomial weight and the cap, not on
-`hhat_j`.
+What A4 takes (stake section 13): DSTAR-d at each L (15, 17, 17), as an upper bound from the trivial cap 2; the four
+sizes at d* for n = 19 (upper counts) and the arena question as stated above; and K2's `hhat_j` as its release bound
+printed with its source. At d* every incomplete sample's base is the cap, so A4's release at these depths rests on the
+binomial weight and the cap, not on `hhat_j`. Between d = 1 and d = 4 the row rises from 0.11 to 44-52, so no tighter
+depth was shown.
+
+## What the depth is
+
+The weight of the samples with more than d spectators is `w(d) = P(Bin(N − 1, p) > d)` over the labelled samples,
+`w(d) = sum_{n=d+1..19} prob_n`, with `prob_n = C(N − 1, n) p^n (1 − p)^(N − 1 − n)` and `p = 216 / L^3`, the chance
+that one of the other N − 1 walkers sits in the tag's 216-site window (side 12, S = 6). Samples of 20 or more
+spectators are the tail, added whole. The depth is the first d with
+`144 (2 w(d) + trunc_max sum_{n≤19} prob_n + tail) ≤ 1e-6`. The cap 2 is trivial: an omitted part is the difference of
+two unit vectors. Four things fix the depth: the 216-site window, the density 1/72 (N = L^3/72, mean
+`(N − 1) p = 3 − 216/L^3` spectators), the box size L and the 20-label limit. theta, T and the `h_j` enter only through
+`min(2, ·)`, which they saturate. The depth is not a property of the dynamics.
+
+How it moves (recomputed here in node, exact binomial weights, the staked rule with the tail):
+
+- At density 1/72, L = 12, 18, 24, 48, 96 give depths 15, 17, 17, 17, 18. The Poisson(3) limit gives 18. The depth
+  rises with the box and stops at 18.
+- At half the density (N = 12, 41, 96; N rounded at L = 18), L = 12, 18, 24 give 10, 12, 13.
+- At twice the density (N = 48, 162, 384) no depth meets the bar at L = 12, 18, 24. The tail of 20 or more
+  spectators alone gives `144 tail` = 4.0e-5, 3.7e-4 and 5.6e-4, over `1e-6`.
+
+## Every L is one depth from flipping
+
+| L | row at d* − 1 | row at d* | above the bar at d* − 1 | below the bar at d* |
+|---|---|---|---|---|
+| 12 | 1.484e-6 (d = 14) | 1.046e-7 (d = 15) | 1.48x | 9.56x |
+| 18 | 1.451e-6 (d = 16) | 1.922e-7 (d = 17) | 1.45x | 5.20x |
+| 24 | 3.492e-6 (d = 16) | 5.261e-7 (d = 17) | 3.49x | 1.90x |
+
+A bar at or above 1.484e-6, 1.451e-6 and 3.492e-6 moves L = 12, 18, 24 to 14, 16 and 16. A bar below 1.046e-7,
+1.922e-7 and 5.261e-7 moves them to 16, 18 and 18 (for bars down to 6.1e-9, 2.3e-8 and 7.1e-8, the rows at d* + 1).
+A bar 1.5 times looser moves L = 12 and 18; a bar 1.91 times tighter moves L = 24.
+
+## Depths 1 to 4
+
+The bound gets worse with depth here. The r = 2 row at d = 1, 2, 3, 4 is 0.111, 2.09, 23.4, 43.6 at L = 12; 0.121,
+2.65, 28.7, 50.5 at L = 18; 0.124, 2.80, 30.0, 52.1 at L = 24 (`a5_runs/logs/amend3_run1_table.jsonl`). From d = 2
+on, K2's `hhat_j` enters for every sample with n ≥ 3. On run 1's table K2's 153 steps (j ≥ 2, n ≥ 3) are 7.5 to 160;
+the 37 enumerated steps are 0.091 to 0.845, and at N = 3, L = 12 the enumerated `h_0`, `h_1` are 0.130 and 0.241
+(stake line 88). ENUM's smallest `hhat − h` is 1.50. The rise from 0.11 to 44-52 is K2's looseness against the
+enumerated `h`, not the walk. Decay of omitted history is shown nowhere in this stake.
 
 ## What is gated, and what is not
 
@@ -76,18 +128,42 @@ The word "sound" applies to this bound only with this list beside it.
 
 - **Gated:** the Schur step `row_col_norm` (Lean); the row and column hypotheses on 55 enumerable (box, j) pairs and at
   n = 19 for j = 0, 1 (G-ENUM, G-NORM, G-SET19); the enumerated `h_j` against `pairBasis` (G-COPY, G-COPY-A4A); that
-  a sample of n spectators omits nothing at d ≥ n (G-COMPLETE, 627 exact zero checks); the profile's arithmetic
-  against a blind second program (G-SECOND, 1,387 keys within 1.2e-14).
+  the profile gives base exactly 0 for every sample with n ≤ d, as the stake's "0 at complete depth" and
+  `collective.mjs:322` read (G-COMPLETE, 627 exact zero checks); the profile's arithmetic against a second program
+  written separately from a sheet that states the rule (G-SECOND, 1,387 keys within 1.2e-14). G-SECOND checks the
+  arithmetic of the fixed instrument, not the fix.
 - **Not gated:** K2's counts at j ≥ 2 for n ≥ 3 (amendment 2 lines 131-132, amendment 3 section 5 item 1). They enter
-  the DSTAR rows only at d = 2 and 3, where they bring a base below the cap.
+  the DSTAR rows at d = 2 and 3, where they bring a base below the cap, and from d = 4 on only through the saturation
+  to 2. The DSTAR answer uses only the trivial cap, so these counts do not change it.
+- **Not gated:** the cap pattern (from d = 4 on, every incomplete base exactly 2 and every complete base exactly 0).
+  `a5_runs/cap_check.mjs` checks it on the three tables. It is not a gate and has no plant.
 - **Prose, not Lean:** the Duhamel step and the majorant's domination of the kernel's block (stake section 16). Column
   E tests them on three boxes with n ≤ 3.
+
+## The fix and the second program
+
+The stake never writes "d ≥ n". What supports the zeroing rule is the stake's lines 70-71, "`error = returnBound(norms,
+T)` (0 at complete depth)", with the two code lines it cites: `engine/kernel/collective.mjs:322`,
+`error=pairs?(pairs.norms.length<=depth?0:returnBound(pairs.norms,T)):...`, and `engine/kernel/pair_depth.mjs:111`,
+`if(d===n) break`, which holds `norms` to at most n steps. Stake line 302 ("complete depth N − 1 has zero omitted
+part") and line 48 ("the complete depth 19") agree. Amendment 3 section 1 derives "d ≥ n" from these lines. Gate
+G-COMPLETE checks that the fixed profile applies the rule (627 of 627 exact zeros; its plant, the unfixed `hFor`, fails
+459 of 627).
+
+The second program does not support the fix. Its sheet, `a5_runs/PROFILE_SPEC.md`, gives it the zeroing rule (lines
+58-59: "if `d >= n`, ... `base = 0` exactly"), K2's formula (lines 32-41) and the weights (lines 43-52), and hands it
+`pairBasis`. G-SECOND's agreement checks the arithmetic of the fixed instrument against that sheet, not the fix.
 
 ## The bars
 
 The release bar `1e-6` is inherited from `RCA_COLLECTIVE1_CHECK.md:20-21` ("Release a response only if every
-component's truncation bound is ≤1e-6"); it is chosen, not derived. The run-to-run bar `1e-12` relative (stake
-section 7, also G-SECOND's) is underived. Both go to the research lead.
+component's truncation bound is ≤1e-6"); it is chosen, not derived. The factor 144 is derived:
+`engine/kernel/collective.mjs:324` multiplies component i by `(12*beats)**Math.floor(i/3)`, which is `12^2 = 144` for
+the r = 2 components at one beat, and the r = 2 component is the largest (`nine_from_one`). The bar is applied per
+component, so the effective bar on the base c is `1e-6 / 144 = 6.9e-9`. Applied to c without the 144, the depths are
+13, 14, 14; the 144 costs two depths at L = 12 and three at L = 18 and 24. The run-to-run bar `1e-12` relative (stake
+section 7, also G-SECOND's) is underived. The release bar, its per-component use and the 144's cost go to the research
+lead, with the run-to-run bar.
 
 ## Defect to fix on a later commit
 
@@ -98,7 +174,10 @@ edit Lean (the file's sha256 is a kept file below).
 
 ## What this does not show
 
-- It does not show how fast the omitted history decays: past depth 3 the rows are the cap times a binomial weight.
+- It does not show that 15 to 17 steps of shared history are needed, or that any depth is needed: the depths are where
+  the trivial bound meets the bar.
+- It does not show that omitted history decays: from depth 4 on the rows are the cap times a binomial weight, and from
+  depth 1 to 4 the bound rises. Decay of omitted history is shown nowhere in this stake.
 - It does not show that a tighter bound gives a smaller d*: K1 and the "tighter, not staked" report were not rerun
   under the fix.
 - It does not show that the omitted vector's norm was measured: LOOSE measures components and the readers' joint.
@@ -106,10 +185,12 @@ edit Lean (the file's sha256 is a kept file below).
 - It does not show that layer d* fits the 1 GiB arena.
 - It does not show agreement across machines: run 3 was not made.
 
-**M-LONE-READ-FOR-A-JOINT.** The set is staked: the majorant sums every label pair of the sampled set of at most 20
-labels, and the plants P1 (lone pair) and P2 (set without pair edges) are convicted in G-ENUM. The held-out boxes
-read the set at n ≤ 3, and DSTAR bounds sets of up to n = 19. Past depth 3 the DSTAR rows carry the trivial cap for
-every incomplete set, so the depth read does not rest on the n ≤ 3 boxes or on any count of the set beyond j = 1.
+**M-LONE-READ-FOR-A-JOINT.** The row reads one tag with n spectators, weighted by the count n alone. The set is
+staked: the majorant sums every label pair of the sampled set of at most 20 labels, and the plants P1 (lone pair) and
+P2 (set without pair edges) are convicted in G-ENUM on boxes with n ≤ 3. Past depth 3 the DSTAR rows carry the trivial
+cap for every incomplete set, so the set enters the depth read only through its size n. No pair or set structure is
+read past depth 3. The mission asks about two walkers' shared history; the quantity read counts a tag's neighbours in a
+window.
 
 **M-READER-LEFT-OUT.** The readers are named: `sigma_x`, `sigma_y`, `sigma_z` on the tag spin, outside the many-walker
 state, inserted once at the end of one beat (stake section 12). The forced reader inside the system, kept across the
@@ -120,6 +201,12 @@ transfer with that reader in the state.
 joint is measured on the held-out boxes (LOOSE: 12 informative joint comparisons, 5088.18 to 3.813e6). The quantity
 bounded, the omitted vector's norm, is not measured. At the DSTAR boxes no joint is read: the depth read is on the
 bound alone.
+
+## What a tighter result needs
+
+A bound on the transfer steps that stays below the cap past depth 3. On run 1's table the 37 enumerated steps are
+0.091 to 0.845 (at N = 3, L = 12, `h_0` = 0.130 and `h_1` = 0.241); K2's 153 steps at j ≥ 2, n ≥ 3 are 7.5 to 160.
+With steps of K2's size every incomplete sample sits at the cap from depth 4 on (`cap_check.mjs`).
 
 ## Gates (every plant convicted)
 
@@ -135,7 +222,8 @@ Amendment 3 gates, on the fixed profile (6007cd9e):
 Logs: `amend3_gates_a4a_profile.log` (gates only, 06:33:59-06:34:10), `amend3_run{1,2}_a4a_profile.log` (each run
 carries G-REPRO, G-COPY-A4A and G-COMPLETE with their plants), `amend3_count_plants.log`, `amend3_G_SECOND.log`. The
 second program `a5_runs/profile_second.mjs` was written by a separate session started outside the repository from
-`a5_runs/PROFILE_SPEC.md` alone (`amend3_second_OPENED.log`, `amend3_second_RETURN.md`).
+`a5_runs/PROFILE_SPEC.md` alone (`amend3_second_OPENED.log`, `amend3_second_RETURN.md`). The sheet states the zeroing
+rule, K2's formula and the weights; G-SECOND checks the arithmetic of the fixed instrument, not the fix.
 
 First read gates (both runs; every plant convicted), which LEAN, CLOSED, ENUM and LOOSE rest on:
 
@@ -157,8 +245,8 @@ d521b31a) read DSTAR as COMPLETE-ONLY at L = 12, 18 and 24. It is withdrawn. **R
 sample only where the copy's size guard let its layer walk reach d = n, which held for n = 0, 1, 2 only; samples of 3
 to 19 spectators kept K2's capped bound at every depth d ≥ n, where the stake makes the omitted part zero (stake lines
 47, 70-71, 302; amendment 3 section 1). Its d = 19 rows (43.64, 50.47, 52.06) were not complete-depth rows. An
-independent reader found the fault; amendment 3 fixed it with a gate and its plant (G-COMPLETE) and a blind second
-program (G-SECOND).
+independent reader found the fault; amendment 3 fixed it with a gate and its plant (G-COMPLETE) and a second program
+written separately from a sheet that states the rule (G-SECOND), whose agreement checks arithmetic, not the fix.
 
 What the first read said, kept as written: "DSTAR reads COMPLETE-ONLY at L = 12, 18 and 24: with K2 past the
 enumerated depths, no depth below the complete depth 19 brings the second-derivative component within `1e-6`." Its
@@ -259,3 +347,82 @@ kept:
   - lean/CIRISHolon/A5OmittedBound.lean sha256:5fe8e1984005bc5902ca22640130940159d066cefcaa6f52feb0e25f3da13b44
   - engine/kernel/kernel_collective_simd.wasm sha256:5c09dbb3b1619957961a4ea5439a5c115852f98f960de0141b0e3d492efb4bdd
 ```
+
+## Corrections after the second independent read
+
+The second independent read (verdict AMEND WORDING: the depths and the cap claim hold; the wording let "depth" read as
+a property of the walk) gave eleven replacements. Each was checked against the stake, amendment 3,
+`a5_runs/PROFILE_SPEC.md`, `cap_check.mjs`, the `amend3_*` logs, `collective.mjs`, `pair_depth.mjs` and
+`RCA_COLLECTIVE1_CHECK.md` before it was applied. No number, no rule's answer and no gate result changed. Added: the
+headline and the sections "What the depth is", "Every L is one depth from flipping", "Depths 1 to 4", "The fix and the
+second program" and "What a tighter result needs"; their numbers were recomputed in node from the definitions.
+
+1. Old: "d* does not fall as L grows, and K2's `hhat_j` falls in j for no n: neither of the stake's surprises
+   (section 10) fired." New: "d* rises from 15 to 17 as L grows, because the binomial weights approach Poisson(3), and
+   K2's `hhat_j` falls in j for no n: neither of the stake's surprises (section 10) fired. Each surprise checks the
+   instrument (the weights, K2's growth in j), not the walk."
+2. Old: "This depth is the first at which 288 times the binomial weight of samples with more than d spectators (the
+   cap 2 times the r = 2 multiplier 144) falls below the bar; the bound does no work from depth 4 on, and the read says
+   nothing of how fast the omitted history decays." New: "This depth is the first at which 288 times the binomial
+   weight of samples with more than d spectators (the cap 2 times the r = 2 multiplier 144) falls below the bar. The
+   density, the window and L fix it; no walk dynamics enters it. It is not a depth of history needed. The bound shows
+   no decay of omitted history from depth 4 on."
+3. Old: "The DSTAR depths use no `hhat_j` of K2 past depth 3: every incomplete sample there carries the trivial bound
+   2." New: "K2's `hhat_j` at j ≥ 2 enter the rows from depth 4 on only by being large enough that `min(2, ·) = 2`. A
+   larger `hhat_j` gives the same rows; a smaller one could only lower them. The depths 15, 17, 17 are the depths of
+   the trivial bound 2, and no count function gives rows above them."
+4. Old: "What A4 takes (stake section 13): DSTAR-d at each L (15, 17, 17), the four sizes at d* for n = 19 (upper
+   counts) and the arena question as stated above, and K2's `hhat_j` as its release bound printed with its source."
+   New: "What A4 takes (stake section 13): DSTAR-d at each L (15, 17, 17), as an upper bound from the trivial cap 2;
+   the four sizes at d* for n = 19 (upper counts) and the arena question as stated above; and K2's `hhat_j` as its
+   release bound printed with its source." Added after it: "Between d = 1 and d = 4 the row rises from 0.11 to 44-52,
+   so no tighter depth was shown."
+5. Old: "that a sample of n spectators omits nothing at d ≥ n (G-COMPLETE, 627 exact zero checks)". New: "that the
+   profile gives base exactly 0 for every sample with n ≤ d, as the stake's "0 at complete depth" and
+   `collective.mjs:322` read (G-COMPLETE, 627 exact zero checks)".
+6. Old: "the profile's arithmetic against a blind second program (G-SECOND, 1,387 keys within 1.2e-14)." New: "the
+   profile's arithmetic against a second program written separately from a sheet that states the rule (G-SECOND,
+   1,387 keys within 1.2e-14). G-SECOND checks the arithmetic of the fixed instrument, not the fix." The same
+   replacement in the withdrawn-read section: old "and a blind second program (G-SECOND)", new "and a second program
+   written separately from a sheet that states the rule (G-SECOND), whose agreement checks arithmetic, not the fix";
+   and after "written by a separate session ... from `a5_runs/PROFILE_SPEC.md` alone" the sentence "The sheet states
+   the zeroing rule, K2's formula and the weights; G-SECOND checks the arithmetic of the fixed instrument, not the
+   fix." is added.
+7. Old: "They enter the DSTAR rows only at d = 2 and 3, where they bring a base below the cap." New: "They enter the
+   DSTAR rows at d = 2 and 3, where they bring a base below the cap, and from d = 4 on only through the saturation to
+   2. The DSTAR answer uses only the trivial cap, so these counts do not change it." Added: "Not gated: the cap pattern
+   (from d = 4 on, every incomplete base exactly 2 and every complete base exactly 0). `a5_runs/cap_check.mjs` checks it
+   on the three tables. It is not a gate and has no plant."
+8. Old: "Past depth 3 the DSTAR rows carry the trivial cap for every incomplete set, so the depth read does not rest on
+   the n ≤ 3 boxes or on any count of the set beyond j = 1." New: "Past depth 3 the DSTAR rows carry the trivial cap
+   for every incomplete set, so the set enters the depth read only through its size n. No pair or set structure is
+   read past depth 3. The mission asks about two walkers' shared history; the quantity read counts a tag's neighbours
+   in a window." Added before it: "The row reads one tag with n spectators, weighted by the count n alone." Old "are
+   convicted in G-ENUM. The held-out boxes read the set at n ≤ 3, and DSTAR bounds sets of up to n = 19." New "are
+   convicted in G-ENUM on boxes with n ≤ 3."
+9. Old: "Both go to the research lead." New: the 144 derived from `collective.mjs:324`, applied per component, the
+   effective bar on c `1e-6 / 144 = 6.9e-9`, the depths 13, 14, 14 without the 144 (a cost of two depths at L = 12 and
+   three at L = 18 and 24), and "The release bar, its per-component use and the 144's cost go to the research lead,
+   with the run-to-run bar."
+10. Old: "It does not show how fast the omitted history decays: past depth 3 the rows are the cap times a binomial
+    weight." New: "It does not show that 15 to 17 steps of shared history are needed, or that any depth is needed: the
+    depths are where the trivial bound meets the bar." and "It does not show that omitted history decays: from depth 4
+    on the rows are the cap times a binomial weight, and from depth 1 to 4 the bound rises. Decay of omitted history is
+    shown nowhere in this stake."
+
+Not applied, with the line:
+
+- The read's replacement for the surprise sentence said the surprise tests "carry no information here". Refused:
+  stake section 10 stakes them as checks on the weights and on K2's growth in j, and both checks ran. Item 1 says what
+  they check.
+- The read's twice-density depths 22, 24, 25 drop the 20-label limit (its `w2.mjs` sums the binomial past n = 19 and
+  omits the tail). Under the staked rule no depth meets the bar at twice the density; that is written instead.
+- The read's L = 24 margin 1.88x uses `288 w(d)` without the tail and trunc terms; the staked row gives 1.90x, written
+  instead.
+- The read's "costs two depths" for the 144. The staked rows give 13, 14, 14 against 15, 17, 17: two depths at L = 12
+  and three at L = 18 and 24, written instead.
+- The read's citation of the multiplier at `collective.mjs:323`. The multiplier is on line 324; line 323 is `trunc`.
+- The read's illustration with a constant `h = 0.25` and its sentence that "the true depth is likely far below 15".
+  Refused: it is no staked quantity, and the sentence is a guess about an unmeasured number.
+- The read's "the independent evidence for the fix is the earlier reader". Refused: a reader is no evidence for the
+  fix; the stake's lines 70-71, the two code lines it cites and G-COMPLETE are.

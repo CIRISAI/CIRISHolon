@@ -1,6 +1,8 @@
 # A5 with A4a: the omitted pair-transfer layer, bounded from counts, and the depth 1e-6 asks
 
-DRAFT 2, mended 2026-12-19 by the forward study of GANTT tasks A5 and A4a after three adversarial readings of draft 1
+DRAFT 3 (2026-12-19: draft 2's text brought to the form `Audit/prereg_audit.py` admits; G-JOINT's criterion written
+ as the EXACT count it already was, and M-COND-PROBE cited with its reason in section 12; no rule, answer, bar, gate or
+ plant changed). Draft 2 was mended 2026-12-19 by the forward study of GANTT tasks A5 and A4a after three adversarial readings of draft 1
 (commit 6015d729). Task clock 02:00 -0600 for draft 1; the shell clock read 2026-12-19 00:11 CST for this mend, and the
 two are not reconciled here. Not frozen. No person has reviewed it; the three readers were agents. Nothing is run
 except the Lean checks named here. The Lean draft `lean/CIRISHolon/A5OmittedBoundDraft.lean` is NOT imported by the
@@ -24,7 +26,7 @@ floor is derived. Section 19 lists every hole and its mend.
 ```
 task: A5, A4a
 experiment: kernel.a5.omitted_bound
-status: draft 2, not frozen, unreviewed by a person
+status: draft 3, not frozen, unreviewed by a person
 frozen_at: at freeze
 rule.LEAN.quantity: which of four things is true of the six theorems of section 3.1 (row_col_norm, dominate, product_mono, return_bound_mono, nine_from_one, first_trial_le) with their signatures as written there: checked by lake env lean on this machine with #print axioms giving exactly propext, Classical.choice, Quot.sound; a checked counterexample to one; a theorem differing by one named added hypothesis checked; none of these
 rule.LEAN.answers: NOT-DECIDED | REFUTED (the theorem and its counterexample named) | PROVED-AS-STATED | PROVED-ADDED (the added hypothesis and its kind named: positivity, nonemptiness, finiteness, other)
@@ -409,8 +411,9 @@ Gates are on the instrument; the rules read the outcome. A red gate means no sta
   N = 20, L = 12 (front 326 orbits: `326 · 216 · 9 = 6.3e5`, under the 4e6 guard, so it runs), counted with the same
   counter; the gate fails if the plant's destinations-stored count is 0 (layer 2 has 60,971 orbits, pair_return.out:26).
   witness: none (a count, not a theorem)
-- **G-JOINT** Provenance only: each held-out record reports all nine components from ONE process, one start, one beat,
-  with one run identifier. Plant: components 7-9 taken from a second run with the order of the two branches swapped;
+- **G-JOINT** Provenance only, EXACT: each held-out record reports all nine components from ONE process, one start, one beat,
+  with one run identifier; the gate is green when the count of distinct run identifiers in every held-out record is
+  exactly 1, and red otherwise. Plant: components 7-9 taken from a second run with the order of the two branches swapped;
   the gate fails if the joint record does not flag two run identifiers. It checks where the numbers came from, not
   their values.
   witness: none
@@ -485,7 +488,9 @@ M-GAUGE-LAUNDER (no parity, holonomy or conjugacy is read); M-DEVICE-CLASS (host
 cover this kernel, `engine/kernel/WGSL_RESULTS.md:4`); M-STALE-INSTRUMENT (kernel digest 5c09dbb3… pinned and identical
 today; Lean toolchain pinned by `lean/lean-toolchain`, v4.14.0); M-EXIT-DISCRIMINATOR (the power iteration has a fixed
 count and its Rayleigh value is a lower bound at any count); M-PROVENANCE-OVERREACH (digests are quoted, not claimed as
-more).
+more); M-COND-PROBE (the three Pauli readers are external observables inserted once at the end of the beat, as
+M-READER-LEFT-OUT's row says, so what is bounded is that conditioned read; the stake claims no reciprocity and no
+endogenous dynamics, and a reader inside the state is not claimed, section 16).
 
 ## 13. Which later task takes which outcome
 
@@ -608,7 +613,7 @@ M-INEQUALITY-READ-AS-EQUALITY, M-TRUNCATION-AS-ERRORBAR, M-FLOOR-UNSTAKED, M-PLA
 M-CONTROL-CANNOT-FAIL, M-VACUOUS-SUCCESS, M-CHEAPER-THAN-ITS-PRICE, M-HUGE-TIMES-TINY, M-VALIDATED-NOT-WIRED,
 M-UNTESTED-GAP, M-MAX-OVER-SUCCESSES, M-WORD-NAMES-THE-WRONG-QUANTITY, M-REGIME, M-BAR-FROM-THE-READ,
 M-SCREEN-SCOPE-UNSTATED, M-BARE-CHARGE, M-HOMOG, M-VOLUME-SCALE, M-PARITY-PROTECT, M-LOOP-BLIND, M-GAUGE-LAUNDER,
-M-DEVICE-CLASS, M-STALE-INSTRUMENT, M-EXIT-DISCRIMINATOR, M-PROVENANCE-OVERREACH (section 12 gives each its row or its
+M-DEVICE-CLASS, M-STALE-INSTRUMENT, M-EXIT-DISCRIMINATOR, M-PROVENANCE-OVERREACH, M-COND-PROBE (section 12 gives each its row or its
 reason)
 
 plants: G0's `RowColHalved.lean` (with twin `RowColTwin.lean`); G-REPRO's theta doubled; G-COPY's halved pair weight;

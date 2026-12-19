@@ -1,0 +1,34 @@
+Sat Dec 19 00:15:34 CST 2026
+G5: LEAN_NUM_THREADS=4 nice -n 19 lake env lean ../conformance/unify/b16a_runs/WorkCheck.lean
+CIRISHolon.ConeQuant.work_all_positive :
+  ∃ (D : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (t : Fin 2 → ℝ) (x : Fin 2 → ℝ) (ZE : ℝ) (ZB : ℝ) (eps : Fin 2 → ℝ) (da :
+    Fin 2 → ℝ) (ds : Fin 2 → ℝ) (dc : Fin 2 → ℝ) (dr : Fin 2 → ℝ),
+    0 < ZE ∧
+      0 < ZB ∧
+        (∀ (s : Fin 2), 0 < t s) ∧
+          (∀ (s : Fin 2), 0 < eps s ∧ 0 < da s ∧ 0 < ds s ∧ 0 < dc s ∧ 0 < dr s) ∧
+            (∀ (s : Fin 2), |CIRISHolon.ConeQuant.crossResidual (x s) (t s) ZE ZB| ≤ eps s) ∧
+              (∀ (s : Fin 2), |D s 0 0 - x s / t s| ≤ da s) ∧
+                (∀ (s : Fin 2) (i j : Fin 3), |D s i j - D s j i| ≤ ds s) ∧
+                  (∀ (s : Fin 2) (i j : Fin 3), |D s (i + 1) (j + 1) - D s i j| ≤ dc s) ∧
+                    (∀ (s : Fin 2) (k : Fin 3 → ℝ),
+                        |CIRISHolon.ConeQuant.quad (D s) ![-k 0, k 1, k 2] - CIRISHolon.ConeQuant.quad (D s) k| ≤
+                          dr s * (k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2)) ∧
+                      D 0 1 1 - ZB / ZE = CIRISHolon.ConeQuant.coneBound (ZB / ZE) (eps 0) (da 0) (ds 0) (dc 0) (dr 0) ∧
+                        CIRISHolon.ConeQuant.coneBound (ZB / ZE) (eps 0) (da 0) (ds 0) (dc 0) (dr 0) = 3 / 10
+CIRISHolon.ConeQuant.work_two_members :
+  ∃ (D : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (t : Fin 2 → ℝ) (x : Fin 2 → ℝ) (ZE : ℝ) (ZB : ℝ) (eps : Fin 2 → ℝ) (da :
+    Fin 2 → ℝ) (ds : Fin 2 → ℝ) (dc : Fin 2 → ℝ) (dr : Fin 2 → ℝ),
+    0 < ZE ∧
+      0 < ZB ∧
+        (∀ (s : Fin 2), 0 < t s) ∧
+          (∀ (s : Fin 2), |CIRISHolon.ConeQuant.crossResidual (x s) (t s) ZE ZB| ≤ eps s) ∧
+            (∀ (s : Fin 2), |D s 0 0 - x s / t s| ≤ da s) ∧
+              (∀ (s : Fin 2) (i j : Fin 3), |D s i j - D s j i| ≤ ds s) ∧
+                (∀ (s : Fin 2) (i j : Fin 3), |D s (i + 1) (j + 1) - D s i j| ≤ dc s) ∧
+                  (∀ (s : Fin 2) (k : Fin 3 → ℝ),
+                      |CIRISHolon.ConeQuant.quad (D s) ![-k 0, k 1, k 2] - CIRISHolon.ConeQuant.quad (D s) k| ≤
+                        dr s * (k 0 ^ 2 + k 1 ^ 2 + k 2 ^ 2)) ∧
+                    D 0 0 0 - ZB / ZE = CIRISHolon.ConeQuant.coneBound (ZB / ZE) (eps 0) (da 0) (ds 0) (dc 0) (dr 0) ∧
+                      D 1 1 1 - ZB / ZE = CIRISHolon.ConeQuant.coneBound (ZB / ZE) (eps 1) (da 1) (ds 1) (dc 1) (dr 1)
+exit 0

@@ -54,7 +54,7 @@ extension of the seed channels; finite dimension and injectivity make its restri
 
 **What can we measure together?** [IV](papers/IV.md) resolves six two-body contacts through
 24 amplitudes away from free poles. Causal folding, symmetric occupations and pair returns
-reproduce direct calculations to `1e-13` at two and three labels; at density `1/72` on $L = 12, 18, 24$ the truncation is not yet bounded (NOT-READ). [V](papers/V.md) asks which
+reproduce direct calculations at small sizes (`2.85e-14` at two and three labels, `3.41e-13` through six walkers, `2.27e-14` at three labels); at density `1/72` on $L = 12, 18$ and $24$ their `1e-6` truncation gate reads NOT-READ. [V](papers/V.md) asks which
 returns carry physical weight. Under its symmetry and normalization hypotheses, a common cone
 is equivalent to $Z_{x,s}Z_E=Z_BZ_{t,s}$ for each species. The cone equivalence leaves the ratio $Z_B/Z_E$ free when the gauge action is allowed its own positive
 electric and magnetic terms (proved); whether the walk's link carries such terms or only what matter
@@ -70,7 +70,7 @@ the unified theory, thermal history and sky. The [milestones](GANTT.md) say what
 3. A read turns a reader. A quarter turn is one bit, one frame's read is a third of it, and one reader kept across the beat makes the bit whole (`ReadWidth.lean`, `ReadStack.lean`). Over a group of three patterns the shares of a turn come in thirds, and the walk's CPT map reverses read and travel (proved); no single pattern's charge is a third (HELD-CHARGE-1, 0 of 108). Reading the share as electric charge and the reversed frame as antimatter is the identification; the charge operator is owed (B17a).
 4. One frame has eight wells, the corners of its zone. They carry the sixteen's colour bits, and the sixteen's squared charge is `16/3` (`Forced.lean`). The beat has 36 wells: light's and 35 slower ones.
 5. An interacting particle on the beat slows by `0.0205139` per unit of coupling, alike on the three directions to seven figures. That price is what the speed of light rests on; its closed form, `(16 ln 3 - 3) / (72 pi^2) = 0.0205144`, is decided at `1e-6` by PRICE-FORM-2.
-6. The neutrino rule gives `1`, `4` and `12 + 6 sqrt 3`, the gap ratio `33.361`. At a frame's third of the bit the walk takes the third pattern that moves with the read, read on the kernel by schedule: a fresh reader on one frame (NU-DOSE-1, forecast met), a kept reader turned at every hop (HOP-READ-1, forecast met), a fresh reader at every hop (HAND-CARRIER-1 line C, met), and a kept reader turned once a frame (KEPT-READ-1: forecast missed, side named by direction of motion after the read); beside it, three stacked frames with a fresh reader each frame read PLUS, the member moving against the read on the beat (KEPT-READ-1, line (i)) (`NuThirdRead.lean`).
+6. The neutrino rule gives `1`, `4` and `12 + 6 sqrt 3`, the gap ratio `33.361`. At a frame's third of the bit the walk takes the third pattern that moves with the read, read on the kernel on one frame repeated with a new reader each frame and on three stacked frames with one kept reader, turned once a frame and turned at every hop (NU-DOSE-1, KEPT-READ-1, HOP-READ-1, `NuThirdRead.lean`).
 7. The rest is ruled, then counted from the same cell. Given seven principles the research lead ruled (the act writes the step whole, light's act takes one whole, the first frame's holder is two cells in radius, holonomics at every scale and on occupation), the `8 pi` as the share of one act, light's `3/16` and the first frame's fill follow in Lean; the cell and horizon identities need no input; dark energy as a count of frames is the identification.
 
 **The read's reader is ruled.** It is one reader, kept across the beat and turned at every hop, banked until HAND-9 reads: a third of the quarter turn a frame, one whole bit a beat. Three thirds make the whole only on one kept reader (`ReadStack.lean`). Light's price and the electron's can be one only if every massless thing moves at light's speed. With the read inside the frame light is the only massless thing; with one read a frame the seven other corners stay massless at a third of light's speed, and light's price runs from the electron's (`KeptLeak.lean`, `KEPT_HAND_NOTE.md`). On that reader the walk takes the third pattern that moves with the read, by `1.12e-3` a beat against a bar of `2.9e-12` (HOP-READ-1: `L = 16`, placement (F), equal shares of `pi/60` a hop, 171 beats, the slope over beats 22 to 171); three other settings read the same side, between `4.47e-5` and `8.31e-4`.
@@ -175,7 +175,7 @@ read's strength after the last move of its place** (campaign 117: given the rule
   passed a closure test staked before the instrument existed (`893.8` fs against `834` fs, 0 of
   111). The price of closure above the bottom is derived (`W(b)` across 4,608 laws; `-C/R^9`).
   Persistence is rent (`0.435` of design transport held to `R = 4001`).
-- **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit against pins taken at kernel.wasm a16d6d74; the source has changed since and is not re-pinned. The band-price tier L2
+- **The kernel.** Tiers S0 to S4, a hand-written WebAssembly module refereed bit for bit against pins taken at kernel 35fa0825; kernel.wasm has been rebuilt since (a16d6d74 and after) and is not re-pinned. The band-price tier L2
   runs on the GPU in a native layout that returns the WebAssembly kernel's bits on 13,835 of 13,835 pinned calls,
   with every plant caught, at three times the first port's pace (`engine/kernel/L2GPU_NATIVE_RESULTS.md`).
 
@@ -209,13 +209,15 @@ The read taken relative to itself: the one operation every floor uses, defined o
   of the read's plane is `R_n(2 exp(-h) - 1)`, to `8.3e-17`. The copies were written apart, in five files between
   29 November and the morning of 7 December, before the class was written down that evening
   (`conformance/omega/ONE_READ1_PRIOR_RECORDS.md`). Read against the class afterwards, each record is a retrodiction
-  by code written apart. The keystone's equality was read at $L = 2$ to 4 only; G9's node law missed its frozen bar and passed under a bar set with the number seen.
+  by code written apart. The keystone's equality was read at $L = 2$ to 4, and at $L = 12$ under amendment 4's bound; G9's node law missed its frozen bar and passed under a bar set with the number seen.
 - **One read on every floor, run (ONE-READ-1, campaign 75).** Run on the referee, every floor's banked number
   reproduces through one shared function for the read: every floor's inline copy equals the shared function within
   `4.4e-16`, and each banked number reproduces inside its bar (`4.7e-7`, `0.020 %`, `1.6e-9`, `1.2e-8` with 1,296 of
-  1,296 modes, `9.6e-6`), G0 to G8 green as frozen; G9's 35 nodes green as frozen; G9's N4 red as frozen (`5.8e-12` against `1e-12`) and green under
-  amendment 1's bar, set after the look, at `0.226` of it; plants P1 to P3 and P5 to P10 land on the referee
-  (`conformance/omega/ONE_READ1_STAKE.md`, `conformance/omega/one_read1/REFEREE_GATES.md`). Read on the certified kernel tiers on 2026-12-09: branch ONE, 4,307 sessions and 353,508,704 calls on five
+  1,296 modes, `9.6e-6`), G9's 35 nodes green as frozen; G9's N4 red as frozen (`5.8e-12` against `1e-12`) and green under amendment 1's bar,
+  set after the look, at `0.226` of it; G0 (iii) at $L = 12$ under amendment 4's bound, G1-op, G2-op and G7-op under
+  amendments 1 and 2, G5 under amendment 5; plants P1 to P3 and P5 to P10 land on the referee, P4 being lane R's
+  (`conformance/omega/ONE_READ1_STAKE.md`,
+  `one_read1/REFEREE_GATES.md` on branch `omega/one-read1-run`). Read on the certified kernel tiers on 2026-12-09: branch ONE, 4,307 sessions and 353,508,704 calls on five
   kernels, none differing from its referee in any bit. TS's rows were first read under amendment 5's older rule, before amendment 7's
   binding existed, and read twice more after the binding's check passed, the first of the two byte for byte and the second but for
   its lead word; amendment 8, written after those two reads, admits them. On the referee G9 passed on its second read, under
@@ -357,7 +359,7 @@ the words each of the 36 patterns held at one place carries its own exact share,
 values: `1/8`, `(4 - sqrt 2)/32` and `(4 + sqrt 2)/32` at the second place of the first frame,
 `(6 -+ sqrt 2)/32` at the third, `(8 -+ sqrt 2)/32` at the fourth, and so on through the beat.
 These are charges off the thirds, on things that are never at rest and move at `0.27` to `0.62` of
-light's speed. At first order in the drive, at strength `0.0125` on lattices 32 and 16, a swinging drive along one
+light's speed. At first order in the drive, at strength `0.0125` on lattice 32, a swinging drive along one
 direction moves each read pattern's response profile in step with its share profile (10 pattern-axis pairs
 unread); the constant of proportionality is not a function of the pattern's total turn alone (MS-2 missed), and
 1,922 reads lie outside the linear bound at that strength. Their charges, given the walk, are derived.
@@ -395,7 +397,7 @@ quasi-energy. It rests on `Forced.forced_iff` and `Forced.reading_forced`, one r
   an identity of the walk. Nothing in the sixteen is read off the charges. The code is Baez and Huerta's and the
   spinor construction Wilczek and Zee's: a convergent finding, now reached from the walk.
 
-*Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish). `Forced.lean`: the reading forced (a word is allowed exactly when its fifth bit is the beat read against the corner's parity; all 65,536 assignments of that bit walked, one gives a generation), the forced word's charge equals `b + |n|/3 - 1`; measured on the walk (FRAME-SIXTEEN-1, ONE-READ-1): the read-moment excess less one follows that formula; taking the read moment's j for the corner count |n| is an identification. Summed squared charge makes the sixteen `16/3` of the proton: arithmetic on charges with a proton defined as two ups and a down.
+*Checked in Lean:* `StraightLine.lean`, step 6 (sixteen words, grouped 1, 3, 3, 1; the charge sums vanish). `Forced.lean`: the reading forced (a word is allowed exactly when its fifth bit is the beat read against the corner's parity; all 65,536 assignments of that bit walked, one gives a generation), the forced word's charge equals `b + |n|/3 - 1`; measured on the walk (FRAME-SIXTEEN-1, ONE-READ-1): the read-moment excess less one follows that formula; taking the read moment's `3 - j` for the corner count |n| is an identification. Summed squared charge makes the sixteen `16/3` of the proton: arithmetic on charges with a proton defined as two ups and a down.
 
 *Run:* `engine/crates/holon-unify/examples/sixteen_forced.rs` (exact).
 
@@ -573,7 +575,7 @@ The read taken relative to the momentum it leaves alone. It rests on two theorem
 one fixes exactly the vectors along its axis (`Read.read_fixes_iff`), and the origin of the momentum zone does not
 turn over a beat (`Forced.origin_no_turn`).
 
-**In plain words.** A beat turns each pattern's flavour by an amount set by its momentum, and the read is tilted to that turn. A pattern whose turn over a beat is a whole number of revolutions stands along the read's axis every beat, and the read leaves it alone. With a read after every hop, fifteen a beat, the turn is zero at one momentum, the origin, and nowhere else. On one kept reader turned once a frame the record has seven other massless corners. A state held there costs nothing; a state anywhere else pays rent every beat. Two words of the sixteen sit at the origin: the lepton doublet's two words, charges `-1` and `0`; which family is light is campaign 131's.
+**In plain words.** A beat turns each pattern's flavour by an amount set by its momentum, and the read is tilted to that turn. A pattern whose turn over a beat is a whole number of revolutions stands along the read's axis every beat, and the read leaves it alone. The turn is zero at one momentum, the origin, and nowhere else. A state held there costs nothing; a state anywhere else pays rent every beat. Two words of the sixteen sit at the origin: the lepton doublet's two words, charges `-1` and `0`; which family is light is campaign 131's.
 
 - **The thirty-six nodes (NODES-READ-1, campaign 100).** On the beat's 36 nodes, at `delta = 3/512`,
   `h = 2/512` and again at ten times `delta`, the turn vanishes at the origin and at no other node, the smallest
@@ -807,14 +809,14 @@ closed set's mass read at first order in the contact (`conformance/unify/CLOSED_
 the step's one word (`conformance/unify/CLOSED_GROUP.md`), what is owed comes to
 four edges; the chain's hypothesis audit counts 13 owed hypotheses on seven runs owed. A campaign is a run owed; it does not weaken the row it follows.
 
-The chain from the walk to the end theorems is five Lean files with six entry points (end_to_end and its variants and link_gauge_group, short_chain, rca_end_to_end, contact_end_to_end); `EndToEnd.lean` has 125 theorems, zero errors, 18 of them cited by no entry point; the entry points carry 140 hypotheses, of which 13 are owed and 10 ruled. The
-theorems of `EndToEnd.lean` carry 104 named hypotheses in a ledger kept by hand: 82 carried; 10 ruled, by principles
-(holonomics at the cell and at every scale at and above the breaking, its extension to a state's occupation, the soft
-terms held, the write rule's holder); 7 owed of 104 (13 of 140 over all entry points), among them the weak read of the
-neutrino rows and the link `m1 = rho_Lambda^(1/4)`, 118, and the place's last write whole, 44 and 117; 1 run; 4 with
-theorems the chain does not use, each with its campaign. The ledger leaves out 24 of the 55 distinct binders. The
-engine's numbers enter through `EngineRead`, twelve fields, eleven with a record and R9 without one; R10 and row 92
-have no gate (`conformance/unify/END_TO_END.md`, section "Run"; `conformance/unify/END_TO_END_AUDIT_M4.md`).
+The chain from the walk to the end theorems is five Lean files with seven entry points (end_to_end_forced, end_to_end_ruled, end_to_end, link_gauge_group, short_chain, rca_end_to_end, contact_end_to_end); `EndToEnd.lean` has 125 theorems, zero errors, 18 of them cited by no entry point; the entry points carry 140 hypotheses, of which 13 are owed and 10 ruled. The
+theorems it uses carry 104 named hypotheses: 36 discharged by the chain, each from an earlier link or a definition;
+20 carried, 10 by ruled principles (holonomics at the cell and at every scale at and above the breaking, its extension
+to a state's occupation, the soft terms held, the write rule's holder), 7 measured and 3 owed (the weak read of the
+neutrino rows and the link `m1 = rho_Lambda^(1/4)`, 118; the place's last write whole, 44 and 117); 42 premises of
+theorems the chain states for every value; 1 decided over data a host wrote (run); 1 a record; 4 with theorems the chain does not
+use, each with its campaign. The engine's numbers enter through `EngineRead`, twelve fields, each with its record
+(`conformance/unify/END_TO_END.md`, section "Run").
 
 | owed edge | what exactly is owed | rows and floors | campaigns |
 |---|---|---|---|
@@ -921,9 +923,9 @@ energy with `w = -1`; Majorana neutrinos.
 - **Three families.** The walk gives three copies and one heavy family (campaign 129). If nothing in
   the walk breaks rank one, two families stay massless and the tower does not close (campaign 131).
   RANK-JOIN-1's staked read missed (RJ-MISS-HIGH): `104.6` GeV leaves the join open and `181.0` GeV closes
-  it at the band's edge. The factor it lacks is `1.731`. The research lead ruled on 2026-12-14 that the three copies pay it as
-  `sqrt 3 = 1.732`. THIRD-JOIN-1, staked afterwards with y_U = 1/sqrt 3, met its top line (T-MET); its join line, at the unit
-  Dirac coupling, read J-WIDE. If the join's
+  it at the band's edge, a factor `1.731`. THIRD-JOIN-1, staked and read on 2026-12-13 with y_U = 1/sqrt 3, the coupling
+  ruled that day, met its top line (T-MET); its join line, at the unit Dirac coupling, read J-WIDE. The research lead ruled
+  on 2026-12-14 that the three copies pay the factor as `sqrt 3 = 1.732`; if the join's
   own error excludes `sqrt 3` from the `1.7307` it asks, the horizon join or the keystone's map is wrong (campaign 130).
 - **The reader.** The frame needs a tau Yukawa at unification of about `0.5673` or above, the value
   the engine's running gives at tan beta of about 49. A measured value that excludes it ends the

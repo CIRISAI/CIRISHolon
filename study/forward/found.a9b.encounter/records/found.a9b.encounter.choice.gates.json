@@ -25,6 +25,27 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.proof.plant_l1_false"
+   },
+   "how": "G3's plant P-L1 is refuted by this proof"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.proof.plant_l2_false"
+   },
+   "how": "G3's plant P-L2 is refuted by this proof"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.proof.plant_l3_false"
+   },
+   "how": "G3's plant P-L3 is refuted by this proof"
   }
  ]
 }

@@ -37,6 +37,13 @@
     }
    },
    "how": "the read and its cadence; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l75.thirds_whole_kept_reader"
+   },
+   "how": "the forced reader, kept across the beat, which the plan takes as its read; amber with four against; taken as generated, not re-checked"
   }
  ]
 }

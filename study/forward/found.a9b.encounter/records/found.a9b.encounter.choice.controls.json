@@ -25,6 +25,13 @@
     }
    },
    "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.proof.product_keeps_product"
+   },
+   "how": "C-PRODUCT-ENCOUNTER is a tautology control by this proof"
   }
  ]
 }

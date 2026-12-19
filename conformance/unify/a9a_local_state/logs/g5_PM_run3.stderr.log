@@ -1,0 +1,169 @@
+C1/C3 fine_oneWord_N1 none
+C1/C3 fine_oneWord_N1 site
+C1/C3 fine_oneWord_N1 walker
+C1/C3 fine_oneWord_N2 none
+C1/C3 fine_oneWord_N2 site
+C1/C3 fine_oneWord_N2 walker
+C1/C3 fine_oneWord_N3 none
+C1/C3 fine_oneWord_N3 site
+C1/C3 fine_oneWord_N3 walker
+C1/C3 walk_oneWord_N1 none
+C1/C3 walk_oneWord_N1 site
+C1/C3 walk_oneWord_N1 walker
+C1/C3 walk_oneWord_N2 none
+C1/C3 walk_oneWord_N2 site
+C1/C3 walk_oneWord_N2 walker
+C1/C3 walk_oneWord_N3 none
+C1/C3 walk_oneWord_N3 site
+C1/C3 walk_oneWord_N3 walker
+C1/C3 fine_twoWords_N2 none
+C1/C3 fine_twoWords_N2 site
+C1/C3 fine_twoWords_N2 walker
+C1/C3 fine_words2+1_N3 none
+C1/C3 fine_words2+1_N3 site
+C1/C3 fine_words2+1_N3 walker
+C1/C3 fine_threeWords_N3 none
+C1/C3 fine_threeWords_N3 site
+C1/C3 fine_threeWords_N3 walker
+C5 read fine sz T1
+C5 read fine sz T2
+C5 read fine sx T1
+C5 read fine sx T2
+C5 read walk spin T1
+C5 read walk spin T2
+C5 read walk walkOn T1
+C5 read walk walkOn T2
+C5 read walk walkAll T1
+C5 read walk walkAll T2
+C5 read walk siteDegenerate T1
+C5 read walk siteDegenerate T2
+C7 fine sz T1
+C7 fine sz T2
+C7 fine sx T1
+C7 fine sx T2
+C7 walk spin T1
+C7 walk spin T2
+C7 walk walkOn T1
+C7 walk walkOn T2
+C7 walk walkAll T1
+C7 walk walkAll T2
+C7 walk siteDegenerate T1
+C7 walk siteDegenerate T2
+C8 sz perWalker T1
+C8 sz perWalker T2
+C8 sz perWalker T0
+C8 sz perSite T1
+C8 sz perSite T2
+C8 sz perSite T0
+C8 sx perWalker T1
+C8 sx perWalker T2
+C8 sx perWalker T0
+C8 sx perSite T1
+C8 sx perSite T2
+C8 sx perSite T0
+C9 perWalker
+C9 perSite
+C10 2 plus spin perWalker
+C10 2 plus spin perSite
+C10 2 plus walkOn perWalker
+C10 2 plus walkOn perSite
+C10 2 plus walkAll perWalker
+C10 2 plus walkAll perSite
+C10 2 plus siteDegenerate perWalker
+C10 2 plus siteDegenerate perSite
+C10 2 minus spin perWalker
+C10 2 minus spin perSite
+C10 2 minus walkOn perWalker
+C10 2 minus walkOn perSite
+C10 2 minus walkAll perWalker
+C10 2 minus walkAll perSite
+C10 2 minus siteDegenerate perWalker
+C10 2 minus siteDegenerate perSite
+C10 3 plus spin perWalker
+C10 3 plus spin perSite
+C10 3 plus walkOn perWalker
+C10 3 plus walkOn perSite
+C10 3 plus walkAll perWalker
+C10 3 plus walkAll perSite
+C10 3 plus siteDegenerate perWalker
+C10 3 plus siteDegenerate perSite
+C10 3 minus spin perWalker
+C10 3 minus spin perSite
+C10 3 minus walkOn perWalker
+C10 3 minus walkOn perSite
+C10 3 minus walkAll perWalker
+C10 3 minus walkAll perSite
+C10 3 minus siteDegenerate perWalker
+C10 3 minus siteDegenerate perSite
+C11 plus
+C11 minus
+C12 E plus
+C12 E minus
+C12 Z plus
+C12 Z minus
+C12 N plus
+C12 N minus
+C13 perWalker T1
+C13 perWalker T2
+C13 perSite T1
+C13 perSite T2
+C5 read fine sz TX
+C5 read fine sx TX
+C5 read walk spin TX
+C5 read walk walkOn TX
+C5 read walk walkAll TX
+C5 read walk siteDegenerate TX
+C7 fine sz TX
+C7 fine sx TX
+C7 walk spin TX
+C7 walk walkOn TX
+C7 walk walkAll TX
+C7 walk siteDegenerate TX
+C8 sz perWalker TX
+C8 sz perSite TX
+C8 sx perWalker TX
+C8 sx perSite TX
+C9 perWalker
+C9 perSite
+C10 2 plus spin perWalker
+C10 2 plus spin perSite
+C10 2 plus walkOn perWalker
+C10 2 plus walkOn perSite
+C10 2 plus walkAll perWalker
+C10 2 plus walkAll perSite
+C10 2 plus siteDegenerate perWalker
+C10 2 plus siteDegenerate perSite
+C10 2 minus spin perWalker
+C10 2 minus spin perSite
+C10 2 minus walkOn perWalker
+C10 2 minus walkOn perSite
+C10 2 minus walkAll perWalker
+C10 2 minus walkAll perSite
+C10 2 minus siteDegenerate perWalker
+C10 2 minus siteDegenerate perSite
+C10 3 plus spin perWalker
+C10 3 plus spin perSite
+C10 3 plus walkOn perWalker
+C10 3 plus walkOn perSite
+C10 3 plus walkAll perWalker
+C10 3 plus walkAll perSite
+C10 3 plus siteDegenerate perWalker
+C10 3 plus siteDegenerate perSite
+C10 3 minus spin perWalker
+C10 3 minus spin perSite
+C10 3 minus walkOn perWalker
+C10 3 minus walkOn perSite
+C10 3 minus walkAll perWalker
+C10 3 minus walkAll perSite
+C10 3 minus siteDegenerate perWalker
+C10 3 minus siteDegenerate perSite
+C11 plus
+C11 minus
+C12 E plus
+C12 E minus
+C12 Z plus
+C12 Z minus
+C12 N plus
+C12 N minus
+C13 perWalker TX
+C13 perSite TX

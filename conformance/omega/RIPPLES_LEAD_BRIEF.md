@@ -23,10 +23,11 @@ G-BIT compares the device with the kernel. RIPPLES-2's every read is a kernel ou
 `p_j` are committed (`5768bf2f`); "the device enters through G-BIT and G-BIT-P as staked". Two texts meet here:
 - for the reads not waiting: a red G-BIT gives letter (c), at which the arms "can be read on the certified WebAssembly kernel" at
   the lead's decision (`SPEC_S1X_AMEND7.md:744-746`), and "bits are what certify a read; the device is for throughput"
-  (`SPEC_S1X.md:500-505`);
+  (`SPEC_S1X.md:500-505`). G-BIT under ruling 5 has not run: letter (c) applies only after it reads red, so this text does not
+  reach the reads today;
 - for the reads waiting: "the stakes' gates (section 7) are read after the letter ... a red one stops that stake's reads"
   (`SPEC_S1X_AMEND7.md:750`); each stake lists G-BIT among the gates run before any read (`RIPPLES1_STAKE.md:616`,
-  `RIPPLES2_STAKE.md:522`).
+  `RIPPLES2_STAKE.md:522`). Until the lead rules, these and `RIPPLES3_AMEND1.md:137-138` ("waiting is not RED ... no line is read") hold the reads.
 
 **The question, in two parts.** (i) Ruling 5 kept as committed? (ii) Do the kernel reads of RIPPLES-1 and RIPPLES-2 wait for G-BIT
 and G-BIT-P on a card, or do those two run when a card is back and decide only whether a device output may be read?
@@ -65,7 +66,7 @@ certifies it on its off-point list. One joined-kernel instance is 379 MB (`SPIKE
 amends a frozen stake's tier sentence. Its time on the kernel is not on the record (no D-W site rate).
 
 **The question.** (a) Commit, review and freeze amendment 2 from the bank? (b) Does `f = 7` move to the kernel by
-`sxdw_mom_next` (`RIPPLES_VENUE.md`, part C), with XW6, G-BIT and G-BIT-P left to a card and gating no kernel read; or does
+`sxdw_mom_next` (`SPEC_S1X_AMEND11.md`; `RIPPLES_VENUE.md`, part C), with XW6, G-BIT and G-BIT-P left to a card and gating no kernel read; or does
 RIPPLES-3 wait for the card?
 
 **What each answer unblocks.** (a) yes: the four gates and their plants rerun, closing step 5 (i). (b) kernel: step 4's G-UNITAL

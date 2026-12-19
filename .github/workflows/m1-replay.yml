@@ -1,0 +1,129 @@
+name: m1-replay
+# M1's one owed replay: paper III's RUN row III-rate (papers/III.md:48, CLAIMS.tsv III-rate), MOVING-READ-1's
+# `read-a 4 12`, on Linux x86-64, against the committed record conformance/omega/moving_read1_runs/read-a_L12.txt.
+# On the arm64 Mac it gives 1184 of 1296 against the record's 1296 of 1296 (conformance/m1/REPLAY_RESULTS.md, point 1;
+# conformance/m1/iii_rate/III_RATE_REPLAY.md says why and how to read this job).
+#
+# The job REPORTS. It exits 0 whether or not the replay reproduces the record, and prints one line
+# "III-rate (<build>): REPRODUCED" or "III-rate (<build>): NOT REPRODUCED" for each build. No secrets. Actions:
+# actions/checkout@v5 (as verify.yml) and GitHub's own actions/upload-artifact@v4 for the logs; nothing third-party. The Rust toolchain is engine/rust-toolchain.toml's
+# (1.95.0), installed by the runner's rustup on the first cargo call, as in verify.yml.
+on:
+  pull_request:
+    paths:
+      - 'conformance/m1/**'
+      - '.github/workflows/m1-replay.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iii-rate:
+    name: III-rate replay (Linux x86-64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: engine
+    env:
+      RECORD: conformance/omega/moving_read1_runs/read-a_L12.txt
+      RECORD_G0: conformance/omega/moving_read1_runs/g0.txt
+      # the manifest's floor (conformance/m1/MANIFEST.tsv, line III.rate), printed by the record's g0
+      RECORD_PHI: '3.543173e-15'
+      OUT: ${{ github.workspace }}/m1-replay-logs
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - name: Platform
+        run: |
+          mkdir -p "$OUT"
+          {
+            uname -a
+            ldd --version | head -1
+            grep -m1 'model name' /proc/cpuinfo
+            printf 'cpu has fma: '; grep -qw fma /proc/cpuinfo && echo yes || echo no
+            rustc -vV
+          } | tee "$OUT/platform.txt"
+      - name: Build moving_read1 (release, default flags)
+        run: CARGO_TARGET_DIR="$OUT/target-default" nice -n 19 cargo build --release -p holon-closure --bin moving_read1
+      # Rust never contracts a * b + c into a fused multiply-add on its own (not on arm64 either); `+fma` only makes the
+      # instruction available. -fp-contract=fast asks LLVM to fuse wherever it can: the arithmetic of a C compiler
+      # that contracts by default.
+      - name: Build moving_read1 (release, fused multiply-add forced)
+        run: |
+          RUSTFLAGS="-C target-feature=+fma -C llvm-args=-fp-contract=fast" CARGO_TARGET_DIR="$OUT/target-fma" \
+            nice -n 19 cargo build --release -p holon-closure --bin moving_read1
+      - name: Replay g0 then read-a 4 12, twice per build
+        run: |
+          # report, never fail: the runner's bash runs with -e and pipefail; cmp, diff and grep return 1 on a difference
+          set +e +o pipefail
+          R="$GITHUB_WORKSPACE"
+          digest() { sha256sum "$1" | cut -c1-64; }
+          read_line() { grep '^AS1 (iii)' "$1" | sed -E 's/.*\(Gamma, 0, 0\): ([0-9]+ of [0-9]+).*other two classes (.*)$/modes passing \1; largest zero-class value \2/'; }
+          for build in default fma; do
+            BIN="$OUT/target-$build/release/moving_read1"
+            sha256sum "$BIN" | tee "$OUT/$build.binary.sha256"
+            for pass in 1 2; do
+              D="$OUT/$build/pass$pass"; mkdir -p "$D"
+              ( cd "$D" && nice -n 19 "$BIN" g0 4 > g0.txt )
+              PHI=$(sed -n 's/^FLOOR phi = \([0-9.e+-]*\).*/\1/p' "$D/g0.txt")
+              t0=$(date +%s)
+              ( cd "$D" && MR1_PHI="$PHI" nice -n 19 "$BIN" read-a 4 12 > read-a_L12.txt )
+              echo "$(( $(date +%s) - t0 ))" > "$D/seconds"
+              echo "$PHI" > "$D/phi"
+              # the manifest runs read-a with the record's floor; if this g0 printed another, run that too
+              if [ "$PHI" != "$RECORD_PHI" ]; then
+                ( cd "$D" && MR1_PHI="$RECORD_PHI" nice -n 19 "$BIN" read-a 4 12 > read-a_L12.record-phi.txt )
+              fi
+            done
+          done
+          {
+          echo "== III-rate replay on $(uname -m), $(ldd --version | head -1)"
+          echo "record: $RECORD sha256 $(digest "$R/$RECORD")"
+          for build in default fma; do
+            P1="$OUT/$build/pass1"; P2="$OUT/$build/pass2"
+            echo
+            echo "-- build: $build"
+            echo "g0 floor: pass 1 $(cat "$P1/phi"), pass 2 $(cat "$P2/phi") (record $RECORD_PHI)"
+            cmp -s "$P1/g0.txt" "$R/$RECORD_G0" && echo "g0 log: byte-equal to the record" || echo "g0 log: differs from the record"
+            for p in 1 2; do echo "read-a pass $p: sha256 $(digest "$OUT/$build/pass$p/read-a_L12.txt"), $(cat "$OUT/$build/pass$p/seconds") s"; done
+            cmp -s "$P1/read-a_L12.txt" "$P2/read-a_L12.txt" && echo "pass 1 and pass 2: equal" || echo "pass 1 and pass 2: DIFFER"
+            echo "$(read_line "$P1/read-a_L12.txt")  (record: $(read_line "$R/$RECORD"))"
+            if [ -f "$P1/read-a_L12.record-phi.txt" ]; then
+              echo "with the record's floor $RECORD_PHI: $(read_line "$P1/read-a_L12.record-phi.txt")"
+            fi
+            if cmp -s "$P1/read-a_L12.txt" "$R/$RECORD"; then
+              echo "III-rate ($build): REPRODUCED (byte-equal to the record)"
+            else
+              echo "first differing lines (record <, this run >):"
+              diff "$R/$RECORD" "$P1/read-a_L12.txt" | head -8
+              echo "III-rate ($build): NOT REPRODUCED"
+            fi
+          done
+          echo
+          echo "Known logs of the same read (conformance/m1/iii_rate/III_RATE_REPLAY.md):"
+          echo "  6a82814301f11516...  the record, 1296 of 1296, 3.248e-13"
+          echo "  29c4c7556bee4f39...  macOS arm64 libm, 1184 of 1296, 6.863e-13"
+          echo "  6b942f8efa7f1bf7...  macOS x86-64 libm (Rosetta), 1236 of 1296, 5.465e-13"
+          echo "  c63bf495cbd87b16...  the libm crate / wasm32-wasip1 (musl), any machine, 1288 of 1296, 4.580e-13"
+          echo "  858c6c2c96ddf761...  macOS arm64 libm with fused multiply-add forced, 1077 of 1296, 7.802e-13 (own floor 2.656e-15)"
+          echo "  77ed01d8c87c53e3...  macOS x86-64 libm with fused multiply-add forced, 1174 of 1296, 6.426e-13 (own floor 2.876e-15)"
+          } | tee "$OUT/summary.txt"
+          echo "### III-rate replay" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' "$OUT/summary.txt" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-replay-iii-rate
+          path: |
+            m1-replay-logs/platform.txt
+            m1-replay-logs/summary.txt
+            m1-replay-logs/*.binary.sha256
+            m1-replay-logs/default/
+            m1-replay-logs/fma/
+          retention-days: 30

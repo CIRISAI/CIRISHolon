@@ -1,0 +1,76 @@
+2026-12-19T02:27:10-0600 G2 and G3 run 1 at 22fdd9a4: node audit_local.mjs (writes ContactTurnAudit.lean, nice -n 19 lake env lean)
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1404:13: error: unknown identifier 'liftCoreM'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1405:12: error: unknown identifier 'liftCoreM'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1406:5: error: invalid field notation, type is not of the form (C ...) where C is a constant
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1413:13: error: unknown identifier 'liftCoreM'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1414:12: error: unknown identifier 'liftCoreM'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1415:2: error: failed to synthesize instance for 'for_in%' notation
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1424:12: error: unknown identifier 'getEnv'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1442:2: error: unknown identifier 'logInfo'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1427:16: error: invalid field notation, type is not of the form (C ...) where C is a constant
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1427:2: error: failed to construct 'ForIn' instance for collection
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1445:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1446:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1447:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1448:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1449:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1450:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1451:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1452:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1453:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1454:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1455:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1456:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1457:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1458:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1459:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1460:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1461:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1462:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1463:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1464:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1465:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1466:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1467:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1468:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1469:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1470:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1471:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1472:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1473:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1474:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1475:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1476:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1477:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1478:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1479:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1480:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1481:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1482:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1483:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1484:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1485:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1486:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1487:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1488:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1489:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1490:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1491:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1492:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1493:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1494:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1495:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1496:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/ContactTurnAudit.lean:1497:0: error: elaboration function for 'commandAssert_standard_axioms_' has not been implemented
+DEPWALK: CIRISHolon.ContactTurn.constant_kick_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (45 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.affine_kick_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (43 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.local_contact_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (46 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.local_contact_frame_turn_spread_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (51 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.delocal_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (47 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.meet_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (68 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.lone_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (67 declarations walked)
+checked ContactTurnAudit.lean: exit 1; errors 63; 'sorry' warnings none
+G2 (53 pins, assert_standard_axioms): RED
+G3 (dependency walk, 7 declarations): 7 walked clean, no failure: RED
+wall 16 s
+exit 1

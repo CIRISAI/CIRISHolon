@@ -1,0 +1,19 @@
+B5.1  full-zone search | full zone search | full-zone scan | whole zone
+B5.1s common read's state | common read state | common-read state
+B5.2  isolated
+B5.3  nonzero residue | non-zero residue | residue nonzero | residue non-zero
+B5.4  projector overlap
+B5.4L L = 6 to 24 | L=6..24 | L = 6..24 | L = 6-24 | L from 6 to 24
+B5.5  spin from the projector | spin from projector
+B5.6  statistics from exchange | exchange statistics
+B5.7  residue bound | residue with its bound | bound on the residue
+B8.1  full-zone search | full zone search | full-zone scan | whole zone
+B8.1s same state | common read's state | common read state
+B8.2  gapless
+B8.3  residue
+B8.4  damping
+B8.5  projector overlap
+B8.6  independent of Z_B/Z_E | independent of ZB/ZE | independent of the pair
+R.1   forced reader | kept reader | one reader kept
+R.2   turned at every hop | every hop
+R.3   frame's own start | frame's start | fixed start

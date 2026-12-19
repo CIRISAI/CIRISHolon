@@ -1,0 +1,307 @@
+# prebuild of root imports missing from lean/.lake/build at 2026-12-19 00:36:42 -0600; mathlib 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84
+== CIRISHolon.Carrier 00:36:42
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Tiers 00:36:45
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Transport 00:36:47
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Tier 00:36:50
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Mixing 00:36:52
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Budget 00:36:57
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.StatClosure 00:36:59
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Stabilizer 00:37:02
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.MergeLaw 00:37:09
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Boundaries 00:37:10
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Limits 00:37:12
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Tune 00:37:14
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Closure 00:37:15
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ClosureDerives 00:37:17
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ClosureLadder 00:37:19
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [2504/2504] Built CIRISHolon.ClosureLadder
+warning: ././././CIRISHolon/ClosureLadder.lean:57:30: unused variable `f`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.Omega 00:37:22
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2505/2505] Built CIRISHolon.Omega
+warning: ././././CIRISHolon/Omega.lean:89:5: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.Probe 00:37:24
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2505/2506] Replayed CIRISHolon.Omega
+warning: ././././CIRISHolon/Omega.lean:89:5: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.ProbeConverse 00:37:26
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2505/2507] Replayed CIRISHolon.Omega
+warning: ././././CIRISHolon/Omega.lean:89:5: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.Identity 00:37:28
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2505/2507] Replayed CIRISHolon.Omega
+warning: ././././CIRISHolon/Omega.lean:89:5: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.Break 00:37:31
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2505/2509] Replayed CIRISHolon.Omega
+warning: ././././CIRISHolon/Omega.lean:89:5: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.GiniRent 00:37:33
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Grain 00:37:41
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.BareCharge 00:37:43
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.RingMixing 00:37:47
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.AdmDescent 00:38:05
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.CosetRandomizer 00:38:39
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SectionHolonomy 00:38:42
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.FrobOrient 00:38:54
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Vacuum 00:38:59
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SceneCert 00:39:01
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ScenePopulation 00:39:04
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.Ladder 00:39:06
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SceneCharge 00:39:08
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SceneRhythm 00:39:11
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ChipLimits 00:39:13
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ChipClosure 00:39:15
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ReadAny 00:39:18
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SixCopies 00:39:23
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully.
+exit 0
+== CIRISHolon.HeldPatterns 00:39:26
+warning: ././././CIRISHolon/HeldPatterns.lean:943:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/HeldPatterns.lean:944:94: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.ReadEntropy 00:41:21
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.HeldRatio 00:41:24
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.MixingMirror 00:41:27
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ClosedGroupLead 00:41:32
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.AxisCopies 00:42:11
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.WilsonRead 00:42:15
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.HandFit 00:42:19
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.NoLogAtOne 00:42:24
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.GappedNoLog 00:43:02
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.NodeGap 00:43:09
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.NodeVertex 00:43:17
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.NormalGap 00:43:24
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.CarrierSpectrum 00:43:39
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.DerivedBars 00:43:50
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [5764/5775] Replayed CIRISHolon.PartnerTime
+info: ././././CIRISHolon/PartnerTime.lean:62:37: Try this: ring_nf
+info: ././././CIRISHolon/PartnerTime.lean:65:37: Try this: ring_nf
+Build completed successfully.
+exit 0
+== CIRISHolon.EndToEndGroup 00:43:56
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [5764/5776] Replayed CIRISHolon.PartnerTime
+info: ././././CIRISHolon/PartnerTime.lean:62:37: Try this: ring_nf
+info: ././././CIRISHolon/PartnerTime.lean:65:37: Try this: ring_nf
+Build completed successfully.
+exit 0
+== CIRISHolon.GaugeGroup 00:50:15
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.MixingAxis 00:50:16
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+exit 0
+== CIRISHolon.TurnBreak 00:50:20
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.CarrierResponse 00:50:23
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SchemeRead 00:50:28
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.SlowNodes 00:50:35
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully.
+exit 0
+== CIRISHolon.ReadTurnRule 00:50:38
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [2509/2509] Built CIRISHolon.ReadTurnRule
+warning: ././././CIRISHolon/ReadTurnRule.lean:70:32: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+exit 0
+== CIRISHolon.A5OmittedBound 00:50:44
+info: ././././CIRISHolon/A5OmittedBound.lean:134:0: 'CIRISHolon.A5OmittedBound.product_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/A5OmittedBound.lean:135:0: 'CIRISHolon.A5OmittedBound.return_bound_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/A5OmittedBound.lean:136:0: 'CIRISHolon.A5OmittedBound.nine_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/A5OmittedBound.lean:137:0: 'CIRISHolon.A5OmittedBound.first_trial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+exit 0
+# done 2026-12-19 00:50:49 -0600

@@ -1,0 +1,77 @@
+# command (from conformance/m1/iii_rate): node zero_classes.mjs apple-arm64=dumps/apple-arm64.dump.gz:3.543173e-15 apple-x86-rosetta=dumps/apple-x86-rosetta.dump.gz:3.543173e-15 libm-crate=dumps/libm-crate.dump.gz:3.219647e-15 arm64-fused=dumps/arm64-fused.dump.gz:2.655862e-15 libm-fused=dumps/libm-fused.dump.gz:2.442491e-15 x86-fma-fused=dumps/x86-fma-fused.dump.gz:2.876172e-15 --qnorm apple-arm64=dumps/apple-arm64.dump.gz:dumps/apple-arm64.qnorm.gz apple-x86-rosetta=dumps/apple-x86-rosetta.dump.gz:dumps/apple-x86-rosetta.qnorm.gz libm-crate=dumps/libm-crate.dump.gz:dumps/libm-crate.qnorm.gz
+build	bar	pass@own	pass@record	fail_by_size	fail_by_diff_only	min|z|	median|z|	p90|z|	max|z|	mean z	z>0	in[bar/2,2bar]	max|z1-z2|	Gamma1 range
+apple-arm64	3.543e-13	1184	1184	112	0	0.000e+0	9.326e-14	3.187e-13	6.863e-13	-1.277e-13	588/2592	1054	2.526e-14	[0.1194707120, 0.1194707120]
+apple-x86-rosetta	3.543e-13	1236	1236	60	0	4.521e-20	9.175e-14	2.901e-13	5.465e-13	-7.810e-14	950/2592	824	1.305e-14	[0.1194707120, 0.1194707120]
+libm-crate	3.220e-13	1288	1289	8	0	0.000e+0	9.049e-14	2.261e-13	4.580e-13	-4.867e-14	984/2592	526	1.306e-14	[0.1194707120, 0.1194707120]
+arm64-fused	2.656e-13	1077	1193	219	0	2.035e-19	9.647e-14	3.226e-13	7.802e-13	-1.230e-13	588/2592	1024	1.159e-14	[0.1194707120, 0.1194707120]
+libm-fused	2.442e-13	1260	1295	36	0	2.562e-19	8.824e-14	1.903e-13	3.654e-13	-5.552e-15	1308/2592	486	1.163e-14	[0.1194707120, 0.1194707120]
+x86-fma-fused	2.876e-13	1174	1224	122	0	3.843e-19	9.192e-14	2.399e-13	6.426e-13	-7.144e-14	977/2592	806	1.334e-14	[0.1194707120, 0.1194707120]
+
+per-mode comparison with apple-arm64 (values r1, r2 over all modes)
+build	corr(r)	median|r - r_base|	max|r - r_base|	failing modes shared with base (at record bar)	max|Gamma1 - Gamma1_base|
+apple-x86-rosetta	0.388	9.194e-14	6.857e-13	3 of 60 (base fails 112)	6.861e-13
+libm-crate	0.694	1.175e-16	4.839e-13	7 of 7 (base fails 112)	4.679e-13
+arm64-fused	0.792	6.396e-14	4.961e-13	62 of 103 (base fails 112)	5.076e-13
+libm-fused	0.398	9.231e-14	7.775e-13	0 of 1 (base fails 112)	7.785e-13
+x86-fma-fused	0.373	9.427e-14	7.355e-13	5 of 72 (base fails 112)	7.782e-13
+
+apple-arm64: failing modes at the record bar by pattern of k (in units of 2 pi / 12): sorted |m| triple -> failing / modes
+  (1,1,6)	5 / 12	max |z| 6.620e-13
+  (1,5,6)	8 / 24	max |z| 6.615e-13
+  (0,1,5)	7 / 24	max |z| 5.512e-13
+  (1,1,2)	7 / 24	max |z| 6.135e-13
+  (1,1,4)	7 / 24	max |z| 6.863e-13
+  (1,4,5)	11 / 48	max |z| 6.857e-13
+  (1,2,5)	10 / 48	max |z| 6.603e-13
+  (0,0,1)	1 / 6	max |z| 4.614e-13
+  (0,1,1)	2 / 12	max |z| 5.511e-13
+  (0,1,2)	4 / 24	max |z| 4.527e-13
+  (0,1,4)	4 / 24	max |z| 4.614e-13
+  (0,1,6)	2 / 12	max |z| 4.527e-13
+  (1,2,2)	4 / 24	max |z| 4.527e-13
+  (1,2,4)	8 / 48	max |z| 4.527e-13
+  (1,2,6)	4 / 24	max |z| 4.527e-13
+  (1,4,4)	4 / 24	max |z| 4.614e-13
+  (1,4,6)	4 / 24	max |z| 4.527e-13
+  (1,6,6)	1 / 6	max |z| 4.527e-13
+  (3,3,4)	3 / 24	max |z| 4.839e-13
+  (0,3,3)	1 / 12	max |z| 3.667e-13
+  (1,3,6)	2 / 24	max |z| 5.465e-13
+  (2,3,3)	2 / 24	max |z| 4.628e-13
+  (3,3,6)	1 / 12	max |z| 4.622e-13
+  (5,5,6)	1 / 12	max |z| 4.337e-13
+  (1,2,3)	3 / 48	max |z| 4.536e-13
+  (0,3,5)	1 / 24	max |z| 3.608e-13
+  (2,3,5)	2 / 48	max |z| 4.538e-13
+  (2,5,5)	1 / 24	max |z| 4.577e-13
+  (1,3,4)	1 / 48	max |z| 4.533e-13
+  (3,4,5)	1 / 48	max |z| 4.533e-13
+  (0,0,3)	0 / 6	max |z| 2.261e-13
+  (0,0,5)	0 / 6	max |z| 2.281e-13
+  (0,1,3)	0 / 24	max |z| 3.182e-13
+  (0,2,3)	0 / 24	max |z| 2.274e-13
+  (0,2,5)	0 / 24	max |z| 2.283e-13
+  (0,3,4)	0 / 24	max |z| 2.261e-13
+  (0,3,6)	0 / 12	max |z| 2.274e-13
+  (0,4,5)	0 / 24	max |z| 2.281e-13
+  (0,5,5)	0 / 12	max |z| 3.182e-13
+  (0,5,6)	0 / 12	max |z| 2.283e-13
+  (2,2,3)	0 / 24	max |z| 2.274e-13
+  (2,2,5)	0 / 24	max |z| 2.284e-13
+  (2,3,4)	0 / 48	max |z| 2.274e-13
+  (2,3,6)	0 / 24	max |z| 2.274e-13
+  (2,4,5)	0 / 48	max |z| 2.283e-13
+  (2,5,6)	0 / 24	max |z| 2.284e-13
+  (3,4,4)	0 / 24	max |z| 2.260e-13
+  (3,4,6)	0 / 24	max |z| 2.274e-13
+  (3,5,6)	0 / 24	max |z| 3.198e-13
+  (3,6,6)	0 / 6	max |z| 2.274e-13
+  (4,4,5)	0 / 24	max |z| 2.281e-13
+  (4,5,5)	0 / 24	max |z| 3.183e-13
+  (4,5,6)	0 / 24	max |z| 2.283e-13
+  (5,6,6)	0 / 6	max |z| 2.270e-13
+
+zero classes against -(3/h) * mean_r (|q_r|^2 - 1): build, corr, mean |z - pred|, max |z - pred|, mean delta range in eps
+apple-arm64	0.9922	1.735e-14	1.061e-13	[-1.67, 4.00]
+apple-x86-rosetta	0.9913	1.235e-14	1.171e-13	[-2.00, 3.33]
+libm-crate	0.9845	1.405e-14	1.171e-13	[-1.67, 2.67]

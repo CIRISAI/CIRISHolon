@@ -1,0 +1,37 @@
+# 2026-12-19 00:38:14 -0600 HEAD 203a88c2 (instruments uncommitted at run time; amendment 1 at 203a88c2): nice -n 19 node conformance/unify/a5_runs/a5_gates.mjs 
+{"instrument":"a5_gates.mjs","started":"2026-12-19T06:38:14.143Z","node":"v26.3.0","stake":"conformance/unify/A5_OMITTED_BOUND_STAKE.md@d8136186"}
+{"gate":"G-COPY","box":{"N":2,"L":4},"steps":1,"pairBasisDepth":0,"orbits":[1,7],"orbitsOk":true,"ms":1}
+{"gate":"G-COPY","box":{"N":2,"L":6},"steps":1,"pairBasisDepth":0,"orbits":[1,26],"orbitsOk":true,"ms":0}
+{"gate":"G-COPY","box":{"N":2,"L":8},"steps":1,"pairBasisDepth":0,"orbits":[1,63],"orbitsOk":true,"ms":1}
+{"gate":"G-COPY","box":{"N":2,"L":12},"steps":1,"pairBasisDepth":0,"orbits":[1,215],"orbitsOk":true,"ms":1}
+{"gate":"G-COPY","box":{"N":3,"L":4},"steps":2,"pairBasisDepth":1,"orbits":[1,14,21],"orbitsOk":true,"ms":1}
+{"gate":"G-COPY","box":{"N":3,"L":6},"steps":2,"pairBasisDepth":1,"orbits":[1,39,338],"orbitsOk":true,"ms":8}
+{"gate":"G-COPY","box":{"N":3,"L":8},"steps":2,"pairBasisDepth":1,"orbits":[1,98,1981],"orbitsOk":true,"ms":21}
+{"gate":"G-COPY","box":{"N":3,"L":12},"steps":2,"pairBasisDepth":1,"orbits":[1,326,23109],"orbitsOk":true,"ms":226}
+{"gate":"G-COPY","box":{"N":4,"L":4},"steps":3,"pairBasisDepth":2,"orbits":[1,14,77,28],"orbitsOk":true,"ms":2}
+{"gate":"G-COPY","box":{"N":4,"L":6},"steps":3,"pairBasisDepth":2,"orbits":[1,39,806,2808],"orbitsOk":true,"ms":104}
+{"gate":"G-COPY","box":{"N":4,"L":8},"steps":2,"pairBasisDepth":1,"orbits":[1,98,4865],"orbitsOk":true,"ms":27}
+{"gate":"G-COPY","box":{"N":4,"L":12},"steps":2,"pairBasisDepth":1,"orbits":[1,326,54755],"orbitsOk":true,"ms":345}
+{"gate":"G-COPY","box":{"N":5,"L":4},"steps":3,"pairBasisDepth":2,"orbits":[1,14,105,210],"orbitsOk":true,"ms":6}
+{"gate":"G-COPY","box":{"N":5,"L":6},"steps":3,"pairBasisDepth":2,"orbits":[1,39,897,11024],"orbitsOk":true,"ms":188}
+{"gate":"G-COPY","box":{"N":5,"L":8},"steps":2,"pairBasisDepth":1,"orbits":[1,98,5495],"orbitsOk":true,"ms":26}
+{"gate":"G-COPY","box":{"N":5,"L":12},"steps":2,"pairBasisDepth":1,"orbits":[1,326,60971],"orbitsOk":true,"ms":359}
+{"gate":"G-COPY","box":{"N":6,"L":4},"steps":4,"pairBasisDepth":3,"orbits":[1,14,105,455,217],"orbitsOk":true,"ms":34}
+{"gate":"G-COPY","box":{"N":6,"L":6},"steps":3,"pairBasisDepth":2,"orbits":[1,39,897,15080],"orbitsOk":true,"ms":205}
+{"gate":"G-COPY","box":{"N":6,"L":8},"steps":2,"pairBasisDepth":1,"orbits":[1,98,5495],"orbitsOk":true,"ms":26}
+{"gate":"G-COPY","box":{"N":6,"L":12},"steps":2,"pairBasisDepth":1,"orbits":[1,326,60971],"orbitsOk":true,"ms":340}
+{"gate":"G-COPY","box":{"N":7,"L":4},"steps":5,"pairBasisDepth":3,"orbits":[1,14,105,539,1050,7],"orbitsOk":true,"ms":98}
+{"gate":"G-COPY","box":{"N":7,"L":6},"steps":3,"pairBasisDepth":2,"orbits":[1,39,897,15535],"orbitsOk":true,"ms":213}
+{"gate":"G-COPY","box":{"N":7,"L":8},"steps":2,"pairBasisDepth":1,"orbits":[1,98,5495],"orbitsOk":true,"ms":26}
+{"gate":"G-COPY","box":{"N":7,"L":12},"steps":2,"pairBasisDepth":1,"orbits":[1,326,60971],"orbitsOk":true,"ms":344}
+{"gate":"G-COPY","pairs":55,"comparedBitForBit":54,"equal":54,"refusedByPairBasisPreflight":[{"N":7,"L":4,"j":4,"reason":"pairBasis preflight refuses depth j (amendment 1)"}],"failures":[],"green":true,"plant":{"what":"pair-edge weight |Q|/2, N=3 L=12 j=0","plantH":0.12850176225842497,"copyH":0.12998738111876146,"pairBasisH":0.12998738111876146,"convicted":true}}
+{"gate":"G-ENUM","candidate":"K1","pairs":55,"comparedToH":54,"belowH":[],"belowLamLo":[],"sumsNotBounded":[],"minHhatMinusH":1.0652400593313467}
+{"gate":"G-ENUM","candidate":"K2","pairs":55,"comparedToH":54,"belowH":[],"belowLamLo":[],"sumsNotBounded":[],"minHhatMinusH":1.503585096418907}
+{"check":"lam_lo <= h + 1e-9 on every pair","violations":[]}
+{"gate":"G-ENUM","plants":[{"id":"P1","value":0.090512,"h0":0.12998738111876146,"convicted":true},{"id":"P2","value":0.128003,"h0":0.12998738111876146,"convicted":true},{"id":"P4","value":0.116989,"h0":0.12998738111876146,"convicted":true}],"h0":0.12998738111876146}
+{"gate":"G-ENUM","reportedNotGated":"candidate-formula plants","candidate":"K1","rows":[{"variant":"n=1","convictedOn":0,"of":55},{"variant":"no pair term","convictedOn":0,"of":55},{"variant":"P3 half","convictedOn":0,"of":55}]}
+{"gate":"G-ENUM","reportedNotGated":"candidate-formula plants","candidate":"K2","rows":[{"variant":"n=1","convictedOn":0,"of":55},{"variant":"no pair term","convictedOn":0,"of":55},{"variant":"P3 half","convictedOn":0,"of":55}]}
+{"gate":"G-ENUM","instrumentGreen":true,"note":"the gate fails as an instrument if any of P1, P2, P4 passes; the per-candidate comparisons above are what rule ENUM reads (not read here)"}
+{"gate":"G-COST","K2termsPerD":[2,2,2,2,2,2,2,2,2],"K2equal":true,"K2stored":0,"K1":[{"d":0,"orbits":1,"emit":430,"bar":430,"withinBar":true,"stored":0},{"d":1,"orbits":326,"emit":348945,"bar":630810,"withinBar":true,"stored":0},{"d":2,"orbits":60971,"emit":128824345,"bar":262175300,"withinBar":true,"stored":0}],"K1ok":true,"plant":{"what":"evaluator calling the copy nextLayer for hhat_1 at N=20 L=12","emit":348945,"destinationsStored":60971,"convicted":true},"green":true}
+{"finished":"2026-12-19T06:38:24.533Z"}
+exit=0

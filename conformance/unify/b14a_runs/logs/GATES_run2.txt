@@ -1,0 +1,15 @@
+# B14a SPECIES, run 2 (this Mac, local route): the gates G0 to G7 with their plants
+# written 2026-12-19 02:12:06 -0600; stake frozen at 19c80c22 (unchanged); amendments 1 (06cc3421) and 2 (34be13cb)
+# generation-0 commit 825e74db, generation-1 commit ad140736; Lean 4.14.0; Mathlib loaded 4bbdccd9 (= lake-manifest pin)
+# gates only: no rule is scored here (outcomes are in the logs and are not read in this file)
+
+G0 build instrument   GREEN  plant SpeciesLoneCross exit 1 (type mismatch in the transverse conjunct) at gen-0 and gen-1; every file of the route yielded an exit code; lake env lean -o accepted on this Mac   logs: local_route_gen0.log, local_route_gen1.log
+G1 axiom instrument   GREEN  AxiomAudit.lean exit 0 with the #guard_msgs on "AUDIT FAILURE: CIRISHolon.AuditSelfTest.species_card_planted depends on non-standard axiom CIRISHolon.AuditSelfTest.planted" (refused by name); sweep 5651 declarations   logs: local_route_gen0.log, local_route_gen1.log
+G2 plant set          GREEN  plant EmptyCanFail exit 1 (Species.charged is not Empty) at gen-0 and gen-1   logs: local_route_gen*.log
+G3 blob instrument    GREEN  one-byte plant commit 80c3a765 (refs/heads/scratch/b14a-g3-plant, 8622 -> 8623 bytes): BLOBS DIFFER; c0 c0 REFUSED; c1' c0 REFUSED (not an ancestor)   log: G3_plant.log (real commits: blob_check_real.log)
+G4 statement instr.   GREEN  plant (L8 with [Nonempty P]) reported DIFFERENCE, exit 1; count 13 at gen-0 (bar 13, amendment 1), 13 + 5 = 18 at gen-1 (bar 18)   logs: local_route_gen*.log
+G5 binder instrument  GREEN  plant (cone_within signature from fwd-base 11ef6b31 with [Nonempty S]) lists [Nonempty S], mentions S; finite_uniform lists [Fintype S] (known positive); cone_sum_iff lists none (known negative). ConeQuant not on this branch: cone_within, cone_within_uniform ABSENT; Bare fixed terms not written (PLUG branch NOT-DECIDED)   logs: local_route_gen*.log
+G6 member_check       GREEN after amendment 2  first run 8 of 10 (R-apart, R-joint left out: ground_not_pinned) -> amendment 2 committed alone -> rerun 10 of 10; real-store work count charged 18, transverse 9 (both runs)   logs: G6_plants.log, G6_place_ground_check.log, G6_plants_a2.log, G6_real_count.log, G6_real_count_a2.log
+G7 second instrument  NOT RUN  blind brief written (scratch second/BRIEF.md, given to the session lead for another agent); waits on RETURN.md
+
+notes: the gen-1 local route took 59 min 04 s wall at 20 % CPU share (the machine shared with other Lean jobs), under the stake's one-hour cap; gen-0 took 12 min 32 s. Runs 1 and 3 (CI) not made: they wait on the research lead's push.

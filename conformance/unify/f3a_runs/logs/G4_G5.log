@@ -1,0 +1,66 @@
+2026-12-19T02:27:06-0600 G4 and G5 at 22fdd9a4: node statement_check.mjs --gate
+unplanted candidate lean/CIRISHolon/ContactTurn.lean:
+theorem frame_walk_closed: SAME
+theorem kick_c1: SAME
+theorem kick_c2: SAME
+theorem kick_c3: SAME
+theorem frame_eq_one_iff: SAME
+theorem constant_kick_iff: SAME
+theorem affine_kick_iff: SAME
+theorem local_contact_frame_turn_iff: SAME
+theorem local_contact_frame_turn_spread_iff: SAME
+theorem pairing_zmod: SAME
+theorem pairing_exists: SAME
+theorem meetGen_kernel_eq: SAME
+theorem meetGen_one_to_one_iff: SAME
+theorem meet_kernel_eq: SAME
+theorem meet_one_to_one_iff: SAME
+theorem meet_transfer_only_identity: SAME
+theorem meet_frame_turn_iff: SAME
+theorem lone_kernel_eq: SAME
+theorem lone_frame_turn_iff: SAME
+theorem frameZ_axis1_re: SAME
+theorem frameZ_three_distinct: SAME
+theorem frame_undriven_iff: SAME
+theorem delocal_frame_turn_iff: SAME
+theorem lone_reach_dichotomy: SAME
+theorem meet_reach_dichotomy: SAME
+theorem pointKick_hone: SAME
+theorem pointKick_iff: SAME
+theorem signKicks_kick_unique: SAME
+theorem g5_const: SAME
+theorem g5_member_hone: SAME
+theorem g5_member_turn: SAME
+theorem g5_meet_undriven: SAME
+theorem g5_meet_spreads: SAME
+theorem g5_meet_swap_two: SAME
+theorem g5_frame_undriven: SAME
+theorem g5_member_spread_supp: SAME
+theorem g5_lone_undriven: SAME
+theorem g5_deloc_both: SAME
+theorem g5_pairing_grid: SAME
+def     phi: SAME
+def     idFibre: SAME
+def     signKicks: SAME
+def     Z3: SAME
+def     frameZ: SAME
+def     drivenZ: SAME
+def     pointKick: SAME
+def     meetKernel: SAME
+def     meetGenPos: SAME
+def     meetGenKernel: SAME
+def     meetReach: SAME
+def     lonePos: SAME
+def     loneKernel: SAME
+def     stag: SAME
+def     Pairing: SAME
+summary: 54 compared (39 theorem signatures, 15 definitions); SAME 54, ONE-K 0, OTHER 0, ABSENT 0; forbidden binders 0; section 5 item 8 words in code: none
+G5 presence: all 11 instances present
+plant G4-P1 forbidden binder (conformance/unify/f3a_runs/plants/g4g5/G4_P1_forbidden_binder.lean): want "constant_kick_iff reports 1 forbidden binder"; reported "constant_kick_iff: OTHER, forbidden binders 1": CONVICTED
+plant G4-P2 K-CARD (conformance/unify/f3a_runs/plants/g4g5/G4_P2_K_CARD.lean): want "meetGen_one_to_one_iff reports ONE-K (K-CARD)"; reported "meetGen_one_to_one_iff: ONE-K (K-CARD)": CONVICTED
+plant G4-P3 K-NONDEG (conformance/unify/f3a_runs/plants/g4g5/G4_P3_K_NONDEG.lean): want "frame_walk_closed reports ONE-K (K-NONDEG)"; reported "frame_walk_closed: ONE-K (K-NONDEG)": CONVICTED
+plant G4-P4 K-INNER (conformance/unify/f3a_runs/plants/g4g5/G4_P4_K_INNER.lean): want "meet_one_to_one_iff reports ONE-K (K-INNER)"; reported "meet_one_to_one_iff: ONE-K (K-INNER)": CONVICTED
+plant G4-P5 OTHER (conformance/unify/f3a_runs/plants/g4g5/G4_P5_OTHER.lean): want "meetKernel reports OTHER"; reported "meetKernel: OTHER": CONVICTED
+plant G5-P deleted instance (conformance/unify/f3a_runs/plants/g4g5/G5_P_deleted_instance.lean): want "g5_member_turn reported missing"; reported "G5 presence: missing g5_member_turn": CONVICTED
+G4 and G5 plants: all convicted as named
+exit 0

@@ -2,7 +2,7 @@
 
 2026-12-19. Stake `F3A_G6_STAKE.md`, frozen at `4036538e44329b7196c8393e62d96c332064c143` (committed alone; an
 ancestor of every commit named here; the stake's blob is the same at the run's commits). Proofs `cebe8bf5`
-(`lean/CIRISHolon/ContactTurn.lean`), instruments `22fdd9a4`, amendment 1 `bbfbf283` (committed alone), gates rerun
+(`lean/CIRISHolon/ContactTurn.lean`), instruments `22fdd9a4`, amendment 1 `bbfbf283` (committed alone), amendment 2 `59511dc7` (wording; committed alone), gates rerun
 `9f317214`, gate logs `09136d1d`. Written by the forward study (Claude); no person has reviewed this result.
 
 ## The result
@@ -12,10 +12,20 @@ ancestor of every commit named here; the stake's blob is the same at the run's c
 `Z[zeta]/(zeta^32 + 1)`, finds exactly the 131,072 staked affine triples `(m, eps m, c_eps)` and no other, and the
 fibre histogram 7,200 x 4, 30 x 64, 2 x 1,024 (7,232 frames), the same in both orders and both frame keys.**
 
-In the stake's quotable words, which these reads fill: a nonzero localised contact (the identity at every place but one
-place of one walker, or at every pair of places but the meeting places of a pair), applied once, is never the turn: it
-spreads over modes. The zero contact is the turn only at the undriven setting. The pair adds nothing to this. The
-repeated contact is untouched and is F3b's.
+In the words of amendment 2 (`F3A_G6_AMEND2.md`, THE SENTENCE, which governs over the stake's quotable sentence
+wherever the two differ): on the walk's 32-grid, at every setting m in Z^3, a contact that is the identity at every
+place but one place of one walker, or at every pair of places but the meeting places of a pair, with its deviation
+from the identity nonzero, applied once, does not put every mode it reaches in the driven frame's fibre: from every
+mode it reaches every mode but at most one. With zero deviation it does so exactly at m ≡ (1,1,1) mod 32. For the pair
+this is read on the tagged walker alone, the partner's incoming mode ranging over all and its outgoing mode not read.
+The repeated contact is untouched and is F3b's. "Reaches" means the contact's kernel is nonzero; amplitudes are not
+read.
+
+The "expected" column below is the stake's, and the stake marks every entry "a CHECK, not a prediction" (its
+`rule.*.expected` lines). For the eight Lean rules, PROVED-AS-STATED against PROVED-AS-STATED is a check of work whose
+statements had already typechecked in the signatures file before the freeze, several of them closed there and the
+rest checked by pencil (stake sections 19 and 20); they are not forward predictions. AFFINE's and FIBRES's are checks
+too, decided by pencil after the float slice and the float histogram were seen.
 
 | rule | answer | expected | reads (all in `f3a_runs/read/READS.txt`) |
 |---|---|---|---|
@@ -44,7 +54,8 @@ repeated contact is untouched and is F3b's.
   "1 of 2" without it.
 - **What the Lean answers say, and no more.** MEET is structural and is not a turn statement; it does not discharge
   M-JOINT-NOT-MEASURED (G7's). A PROVED on TAG is not a result about the pair: the turn is read on the tagged
-  coordinate alone. MEMBER's turning contacts are plane-wave phases, local in position and not localised, and stand
+  walker alone, the partner's incoming mode ranging over all and its outgoing mode not read; the pair as a pair is not
+  tested for the turn. MEMBER's turning contacts are plane-wave phases, local in position and not localised, and stand
   beside DELOC. Every statement is one application; the repeated contact on the kept reader is F3b's.
 - **AFFINE and FIBRES.** Runs 1 and 3 print the same histogram, triple count, set digest and histogram digest; the
   enumeration took 6.6 s and 6.1 s, inside the hour. The triple set is exactly the staked 131,072: SIGN-ONLY. The
@@ -82,7 +93,7 @@ runs_planned: 3
 runs_made: 2 (run 1, run 3)
 runs_owed: run 2 (CI Lean job)
 gates: G0 G1 G2 G3 G4 G5 G6 green, every plant convicted
-amendments: conformance/unify/F3A_G6_AMEND1.md (bbfbf283)
+amendments: conformance/unify/F3A_G6_AMEND1.md (bbfbf283), conformance/unify/F3A_G6_AMEND2.md (59511dc7)
 rule.CLOSED: PROVED-AS-STATED (1 of 2)
 rule.CONST: PROVED-AS-STATED (1 of 2)
 rule.AFFL: PROVED-AS-STATED (1 of 2)
@@ -116,8 +127,8 @@ gate log, and amendment 1.
 ## Which later task takes which outcome (section 13, as it stands there)
 
 CLOSED, CONST and AFFL PROVED-AS-STATED: the corrected words go to the research lead for the ForcedThree docstring and
-STEELMAN line 805. DELOC, LONE and TAG PROVED-AS-STATED: a localised contact applied once does not turn; F3b takes the
-repeated contact and the set. MEET PROVED-AS-STATED: F3b's and G7's model of a meeting contact. No root document is
+STEELMAN line 805. DELOC, LONE and TAG PROVED-AS-STATED: on the 32-grid, a contact of either localised class applied once does not turn,
+the pair read on the tagged walker (amendment 2); F3b takes the repeated contact and the set. MEET PROVED-AS-STATED: F3b's and G7's model of a meeting contact. No root document is
 changed here.
 
 ## Taken as generated, not re-checked

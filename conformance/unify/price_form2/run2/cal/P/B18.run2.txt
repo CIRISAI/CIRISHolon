@@ -1,0 +1,1 @@
+B18.json cal 18,8,0.25,12,18,8,5,1 points 397019136 5.3s BIT-EQUAL

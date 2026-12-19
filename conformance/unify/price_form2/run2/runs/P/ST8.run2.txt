@@ -1,0 +1,1 @@
+ST8.json run 12,6,0.25,6,12,6,5,3 points 52565760 595.0s BIT-EQUAL

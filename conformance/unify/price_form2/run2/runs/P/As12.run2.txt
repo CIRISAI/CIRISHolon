@@ -1,0 +1,1 @@
+As12.json run 12,6,0.25,6,12,6,5,0 points 52565760 673.2s BIT-EQUAL

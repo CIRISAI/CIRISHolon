@@ -1,0 +1,1 @@
+A15.json cal 15,6,0.25,6,15,6,6,0 points 95551488 1.8s BIT-EQUAL

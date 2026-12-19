@@ -1,0 +1,1 @@
+ST4.json run 12,6,0.25,6,12,6,5,2 points 52565760 592.9s BIT-EQUAL

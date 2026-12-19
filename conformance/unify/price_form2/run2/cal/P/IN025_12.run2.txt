@@ -1,0 +1,1 @@
+IN025_12.json cal 12,6,0.25,12,12,6,5,0 points 93742272 1.6s BIT-EQUAL

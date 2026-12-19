@@ -1,0 +1,1 @@
+ST2.json run 12,6,0.25,6,12,6,5,1 points 52565760 714.6s BIT-EQUAL

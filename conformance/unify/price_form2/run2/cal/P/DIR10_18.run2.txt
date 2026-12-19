@@ -1,0 +1,1 @@
+DIR10_18.json cal 18,10,0.25,6,18,6,5,0 points 343094400 6.1s BIT-EQUAL

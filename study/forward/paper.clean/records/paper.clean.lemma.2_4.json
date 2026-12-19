@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Let $G$ be a group and $\\operatorname{turn}_a : \\mathbb Z \\to G$ ($a = 1, 2, 3$) three families of turns whose angles add, $\\operatorname{turn}_a(i + j) = \\operatorname{turn}_a(i)\\,\\operatorname{turn}_a(j)$, and let the frame at mode $t$ be the palindrome $U(t)$ written after Definition 1.5. Say the family has *period 32* when there is a central $z \\in G$ with $z^2 = 1$, $\\operatorname{turn}_1(32) = \\operatorname{turn}_2(32) = z$ and $\\operatorname{turn}_3(64) = 1$. For such a family, $U(q_1 + 32j,\\, q_2 + 32j,\\, q_3 + 32j) = U(q_1, q_2, q_3)$ for $j = 0, 1, 2$. The walk's turns, $\\operatorname{turn}_a(j) = \\cos(\\pi j/32) + \\sin(\\pi j/32)\\,e_a$ in the unit quaternions, add their angles and have period 32 with $z = -1$. On a grid three times finer, a step of three cells therefore gives three copies of every word.",
+ "says": "Let $G$ be a group and $\\operatorname{turn}_a : \\mathbb Z \\to G$ ($a = 1, 2, 3$) three families of turns whose angles add, $\\operatorname{turn}_a(i + j) = \\operatorname{turn}_a(i)\\,\\operatorname{turn}_a(j)$, and let the frame at mode $t$ be the palindrome $U(t)$ written after Definition 1.5. Say the family has period 32 when there is a central $z \\in G$ with $z^2 = 1$, $\\operatorname{turn}_1(32) = \\operatorname{turn}_2(32) = z$ and $\\operatorname{turn}_3(64) = 1$. For such a family, $U(q_1 + 32j,\\, q_2 + 32j,\\, q_3 + 32j) = U(q_1, q_2, q_3)$ for $j = 0, 1, 2$. The walk's turns, $\\operatorname{turn}_a(j) = \\cos(\\pi j/32) + \\sin(\\pi j/32)\\,e_a$ in the unit quaternions, add their angles and have period 32 with $z = -1$. On a grid three times finer, a step of three cells therefore gives three copies of every word.",
  "about": {
   "what": "model",
   "name": "Lemma 2.4 (Three copies)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 219, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 247, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 219, {#lemma:2.4}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 247, {#lemma:2.4}"
     }
    },
    "how": "the paper states it (Lemma 2.4, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "lean/CIRISHolon/ForcedThree.lean",
      "at": "three_copies, line 67 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "lean/CIRISHolon/DriveProgram.lean",
      "at": "walk_adds, line 293 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "lean/CIRISHolon/DriveProgram.lean",
      "at": "walk_period32, line 303 (theorem)"
     }

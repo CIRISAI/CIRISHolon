@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.18 (The two gaps): number: $7.529 \\times 10^{-5}$, $2.5118 \\times 10^{-3}$ eV²; freedom: given $m_1$; measured: $7.49 \\pm 0.19$, $2.513 \\pm 0.020$; as registered or reported: the rule was found after these data: both fits count as zero.",
+ "says": "Number. $16/3 = 5.333$ \\\\ Freedom. none \\\\ Measured. $5.364 \\pm 0.065$ \\\\ As registered or reported. pull $-0.47$ (computed on the walk, $5.3333$)",
  "about": {
   "what": "world",
-  "name": "Prediction 5.18 (The two gaps)"
+  "name": "Prediction 5.18 (Dark matter over baryons)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 905, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1155, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,31 +20,43 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 905, {#pred:5.18}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1155, {#pred:5.18}"
     }
    },
    "how": "the paper states it (Prediction 5.18, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/WORD_COST_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
-     "path": "conformance/omega/NU_GAPS1_STAKE.md",
-     "at": "head: frozen 2026-12-06"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "STEELMAN.md",
+     "at": "the document"
     }
    },
-   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
+   "how": "the paper reads the result from it"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.lemma.2_16"
+    "record": "paper.clean.thm.2_12"
    },
-   "how": "the paper's marker: uses lemma:2.16"
+   "how": "the paper's marker: uses thm:2.12"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

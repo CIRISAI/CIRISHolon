@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.3 (The neutrino ordering): number: normal; freedom: none; decided by: the ordering established; killed by: inverted.",
+ "says": "Number. normal \\\\ Freedom. none \\\\ Decided by. the ordering established \\\\ Killed by. inverted",
  "about": {
   "what": "world",
   "name": "Prediction 5.3 (The neutrino ordering)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 867, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1031, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 867, {#pred:5.3}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1031, {#pred:5.3}"
     }
    },
    "how": "the paper states it (Prediction 5.3, mark ○)"

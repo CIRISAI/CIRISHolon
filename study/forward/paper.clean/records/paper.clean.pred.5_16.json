@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Sealed, by question only: which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope; the ladder of ripples a tripling turn gives; the ladder under the doubling history the walk can carry.",
+ "says": "Number. $33.3610$ \\\\ Freedom. none \\\\ Measured. $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$) \\\\ As registered or reported. consistent; the registration scores no hit below 0.5 \\% precision",
  "about": {
   "what": "world",
-  "name": "Prediction 5.16 (The sealed questions about the early sky)"
+  "name": "Prediction 5.16 (Ratio of the neutrino gaps)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 895, draft for the research lead of 2026-12-19, not posted. The test that decides it: each sealed registration's own reading. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1139, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,53 +20,48 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 895, {#pred:5.16}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1139, {#pred:5.16}"
     }
    },
-   "how": "the paper states it (Prediction 5.16, mark ○)"
+   "how": "the paper states it (Prediction 5.16, mark ◇)"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "0eaaf1684f17d56d6d98562e204f7da841054794",
-     "path": "conformance/omega/RIPPLES1_STAKE.md",
-     "at": "head only: sealed, not opened past its first lines"
+     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
+     "path": "conformance/omega/NU_GAPS1_STAKE.md",
+     "at": "head: frozen 2026-12-06"
     }
    },
-   "how": "sealed stake, by its question only: RIPPLES-1 stake: which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope; frozen 2026-12-08 at 0eaaf168; not read"
+   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "f623eba8a5bc95ae97717f3edd0ed34bec6858ac",
-     "path": "conformance/omega/RIPPLES2_STAKE.md",
-     "at": "head only: sealed, not opened past its first lines"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
+     "at": "the document"
     }
    },
-   "how": "sealed stake, by its question only: RIPPLES-2 stake: the ladder of ripples a tripling turn gives; frozen 2026-12-08 at f623eba8; not read"
+   "how": "the paper reads the result from it"
   },
   {
-   "role": "source",
+   "role": "rests_on",
    "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "3b60525ea251a18e50cacb63b1a4d067e6aadc9d",
-     "path": "conformance/omega/RIPPLES3_STAKE.md",
-     "at": "head only: sealed, not opened past its first lines"
-    }
+    "record": "paper.clean.lemma.2_16"
    },
-   "how": "sealed stake, by its question only: RIPPLES-3 stake: the ladder under the doubling history the walk can carry; frozen 2026-12-08 at 3b60525e; not read"
+   "how": "the paper's marker: uses lemma:2.16"
   }
  ],
- "wrong_if": "The measurement or run that decides it falls outside the stated value or branch (each sealed registration's own reading).",
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
  "native": {
   "id": "CLEAN_PAPER.md Prediction 5.16",
-  "label": "open; class: prediction"
+  "label": "computed; class: prediction"
  }
 }

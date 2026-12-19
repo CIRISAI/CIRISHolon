@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.17 (Ratio of the neutrino gaps): number: $33.3610$; freedom: none; measured: $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$); as registered or reported: consistent; the registration scores no hit below 0.5 % precision.",
+ "says": "Number. $7.529 \\times 10^{-5}$, $2.5118 \\times 10^{-3}$ eV\\textsuperscript{2} \\\\ Freedom. given $m_1$ \\\\ Measured. $7.49 \\pm 0.19$, $2.513 \\pm 0.020$ \\\\ As registered or reported. the rule was found after these data: both fits count as zero",
  "about": {
   "what": "world",
-  "name": "Prediction 5.17 (Ratio of the neutrino gaps)"
+  "name": "Prediction 5.17 (The two gaps)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 904, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1147, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 904, {#pred:5.17}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1147, {#pred:5.17}"
     }
    },
    "how": "the paper states it (Prediction 5.17, mark ◇)"
@@ -38,18 +38,6 @@
     }
    },
    "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
-  },
-  {
-   "role": "source",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
-     "at": "the document"
-    }
-   },
-   "how": "the paper reads the result from it"
   },
   {
    "role": "rests_on",

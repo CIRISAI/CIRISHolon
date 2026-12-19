@@ -1,14 +1,14 @@
 {
  "spec": "ciris/study/0",
  "type": "link",
- "id": "paper.clean.pred.5_22.supports.steelman_l723_couplings_alpha_em",
+ "id": "paper.clean.pred.5_22.supports.steelman_l742_higgs2_read",
  "author": "CIRISHolon forward study, Claude Opus 5.5",
  "from": {
   "record": "paper.clean.pred.5_22"
  },
  "relation": "supports",
  "to": {
-  "record": "steelman.l723.couplings_alpha_em"
+  "record": "steelman.l742.higgs2_read"
  },
  "because": "The steelman line states the same value as the paper's Prediction 5.22; matched by hand from both texts."
 }

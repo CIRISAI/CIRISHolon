@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.9 (Charge off the thirds): number: only on things in motion, at one of 27 exact shares or the mean of two or three of them; freedom: none; decided by: fractional-charge searches; killed by: a fractional charge at rest; a free particle of one colour at rest; a charge off the thirds in motion not among the shares.",
+ "says": "Number. $w = -1$ \\\\ Freedom. none \\\\ Decided by. the equation of state over redshift \\\\ Killed by. an evolving $w$ at 5 sigma in each of two independent combinations of data (today $2.7$ to $3.2$ sigma)",
  "about": {
   "what": "world",
-  "name": "Prediction 5.9 (Charge off the thirds)"
+  "name": "Prediction 5.9 (Dark energy)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 873, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1079, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 873, {#pred:5.9}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1079, {#pred:5.9}"
     }
    },
    "how": "the paper states it (Prediction 5.9, mark ○)"
@@ -32,26 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "STEELMAN.md",
      "at": "the document"
     }
    },
    "how": "the paper reads the result from it"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.2_7"
-   },
-   "how": "the paper's marker: uses thm:2.7"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.4_4"
-   },
-   "how": "the paper's marker: uses thm:4.4"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

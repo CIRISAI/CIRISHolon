@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Beside the conjecture, twelve registered checks of the walk and its engine wait to be read, each with its own outcomes written before the run: a held state on the spinor and the momentum the read exchanges with it; which traced rule yields the read; the band price under a drive along one direction; the boson weights of the species total; the wall held by a pump equal to the turn; light's response on the beat with the read in the loop; the reader's rate at the join (Prediction 5.27) and the one $\\tan\\beta$ it gives; the partners on the beat with light on its first band; that the reversal amplitude carries $SU(2) \\times U(1)$ charge, and the two readings of it that need a different setting of the instrument; the census of the 2,048 cuts of the beat; and the hand-written kernel against its reference, tier by tier. Four more are sealed: how non-local the walk is, in correlation and in reach; the cost of a word, of a word as its squared charge, and of a closed set read as one group. These test the walk and its engine, not nature, and are not predictions. Appendix P lists each with its date and commit.",
+ "says": "Beside the conjecture, twelve registered checks of the walk and its engine wait to be read, each with its own outcomes written before the run: a held state on the spinor and the momentum the read exchanges with it; which traced rule yields the read; the band price under a drive along one direction; the boson weights of the species total; the wall held by a pump equal to the turn; light's response on the beat with the read in the loop; the reader's rate at the join (Prediction 5.26) and the one $\\tan\\beta$ it gives; the partners on the beat with light on its first band; that the reversal amplitude carries $SU(2) \\times U(1)$ charge, and the two readings of it that need a different setting of the instrument; the census of the 2,048 cuts of the beat; and the hand-written kernel against its reference, tier by tier. Four more are sealed: how non-local the walk is, in correlation and in reach; the cost of a word, of a word as its squared charge, and of a closed set read as one group. These test the walk and its engine, not nature, and are not predictions. Appendix P lists each with its date and commit.",
  "about": {
   "what": "model",
   "name": "Remark 2.33 (Registered checks of the instrument)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 565, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 619, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 565, {#rem:2.33}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 619, {#rem:2.33}"
     }
    },
    "how": "the paper states it (Remark 2.33, mark none)"

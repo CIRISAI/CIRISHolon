@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "paper.clean.pred.5_24.supports.steelman_l612_step_one_word",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "from": {
+  "record": "paper.clean.pred.5_24"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "steelman.l612.step_one_word"
+ },
+ "because": "Both ground on ClosedGroup.cell_of_sixteen (lean/CIRISHolon/ClosedGroup.lean); the paper's Prediction 5.24 states it, checked in this tree."
+}

@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.14 (The three families): number: three copies, one heavy; second light scale in the ratios $0.064813 : 0.52621 : 1$; freedom: none (Identification 3.6); decided by: the registered reading of the three light levels' ratios; killed by: nothing in the walk breaks rank one (two families stay massless).",
+ "says": "Number. near $0.8$ to $2.8$ TeV, $\\tan\\beta$ near 49 \\\\ Freedom. given $\\alpha_{em}$ \\\\ Decided by. collider searches \\\\ Killed by. shared with a smooth SO(10); not a test between frames",
  "about": {
   "what": "world",
-  "name": "Prediction 5.14 (The three families)"
+  "name": "Prediction 5.14 (Superpartners)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 878, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1119, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 878, {#pred:5.14}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1119, {#pred:5.14}"
     }
    },
    "how": "the paper states it (Prediction 5.14, mark ○)"
@@ -32,38 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "be0fad908ecd25676ca014d1f790ffb15b2452b6",
-     "path": "conformance/unify/TURN_ONE2_STAKE.md",
-     "at": "head: frozen 2026-12-15"
-    }
-   },
-   "how": "the stake, frozen 2026-12-15 at be0fad90; not read"
-  },
-  {
-   "role": "source",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "STEELMAN.md",
      "at": "the document"
     }
    },
    "how": "the paper reads the result from it"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.lemma.2_4"
-   },
-   "how": "the paper's marker: uses lemma:2.4"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.id.3_6"
-   },
-   "how": "the paper's marker: uses id:3.6"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

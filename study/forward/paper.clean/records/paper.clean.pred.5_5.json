@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.5 (The neutrino is its own antiparticle): number: Majorana; freedom: none; decided by: a measurement that tells the neutrino from its antiparticle; killed by: a neutrino shown to differ from its antiparticle.",
+ "says": "Number. Majorana \\\\ Freedom. none \\\\ Decided by. a measurement that tells the neutrino from its antiparticle \\\\ Killed by. a neutrino shown to differ from its antiparticle",
  "about": {
   "what": "world",
   "name": "Prediction 5.5 (The neutrino is its own antiparticle)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 869, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1047, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 869, {#pred:5.5}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1047, {#pred:5.5}"
     }
    },
    "how": "the paper states it (Prediction 5.5, mark ○)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "STEELMAN.md",
      "at": "the document"
     }

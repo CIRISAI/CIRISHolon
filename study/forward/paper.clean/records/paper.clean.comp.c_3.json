@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_3",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike on the three directions to seven figures. It enters no conjunct of the chain; its closed form is decided by PRICE-FORM-2 (Prediction 5.14).",
+ "about": {
+  "what": "model",
+  "name": "Computation C.3 (The price)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 369, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 369, {#comp:C.3}"
+    }
+   },
+   "how": "the paper states it (Computation C.3, mark ◇)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "conformance/unify/END_TO_END_SHORT_2.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_15"
+   },
+   "how": "the paper's marker: uses thm:2.15"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.3",
+  "label": "computed; class: computed"
+ }
+}

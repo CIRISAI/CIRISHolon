@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_2",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Prediction 5.2 (The two gaps): number: $\\Delta m^2_{21} = 15\\, m_1^2 = 7.5291 \\times 10^{-5}$ eV², $\\Delta m^2_{31} = 500.415\\, m_1^2 = 2.5118 \\times 10^{-3}$ eV²; freedom: given $m_1 = 2.2404$ meV; decided by: each gap at the same standard, read only after 5.1 survives; killed by: either gap beyond three sigma.",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.2 (The two gaps)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 579, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 579, {#pred:5.2}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.2, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
+     "path": "conformance/omega/NU_GAPS1_STAKE.md",
+     "at": "head: frozen 2026-12-06"
+    }
+   },
+   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_16"
+   },
+   "how": "the paper's marker: uses thm:2.16"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.2",
+  "label": "open; class: prediction"
+ }
+}

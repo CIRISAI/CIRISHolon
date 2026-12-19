@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.id.3_12",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Identification 3.12 (Light is in the first band): the mathematical object: the first band of the beat; named as: light's band; the price from the beat alone; the test that would confirm it: the gapless transverse pole; owner: B8.",
+ "about": {
+  "what": "world",
+  "name": "Identification 3.12 (Light is in the first band)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 407, draft for the research lead of 2026-12-19, not posted. The test that decides it: B8. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "wager",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 407, {#id:3.12}"
+    }
+   },
+   "how": "the paper states it (Identification 3.12, mark ○)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_3"
+   },
+   "how": "the paper's marker: uses thm:2.3"
+  }
+ ],
+ "wrong_if": "Its test fails: B8.",
+ "native": {
+  "id": "CLEAN_PAPER.md Identification 3.12",
+  "label": "open; class: identification"
+ }
+}

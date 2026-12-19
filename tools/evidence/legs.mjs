@@ -56,7 +56,8 @@ export function weighLeg(D, opts = {}) {
   const cls = D.claim.class || "";
   const T = D.ties || { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 };
   const ownThm = D.proof.theorems, tieThm = T.theorems;
-  const thms = [...ownThm, ...tieThm].filter((t) => t.at);
+  // one theorem counted once, whether the claim names it or a tied record does
+  const thms = [...ownThm, ...tieThm].filter((t) => t.at).filter((t, i, a) => a.findIndex((x) => x.theorem === t.theorem) === i);
   const named = ownThm.length + tieThm.length;
   const unchecked = [...ownThm, ...tieThm].filter((t) => !t.at).length + (/unchecked/.test(cls) && !thms.length ? 1 : 0);
   const leanIn = thms.flatMap((t) => (t.inputs || []).filter((b) => !["hypothesis", "structure"].includes(b.kind)));
@@ -144,7 +145,8 @@ export function weighLeg(D, opts = {}) {
 
 // what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
 // against, and statements a use ties to one of the claim's tasks when weak_links.json or a re-tie names them for it
-export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties }) {
+// towardOnly: a supporting link counts only when it points at the claim (its "to"); off for legs, on for --paper PAPER.md
+export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties, towardOnly = false }) {
   const { byId, linkBy, cmpBy, exactOf, nearOf, expOf } = C._c;
   const FOR = new Set(cfg.tie_relations || ["supports", "tests", "repeats", "same_evidence", "case_of"]);
   const AGAINST = new Set(cfg.against_relations || ["qualifies", "corrects", "contradicts"]);
@@ -156,7 +158,7 @@ export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties }) {
     if (!other || !byId.has(other)) continue;
     // a link counts against its target only; for its source it is the source's own content
     if (AGAINST.has(l.relation)) { if (l.to && l.to.record === claim) out.against.push(`${other} ${l.relation} ${claim}`); continue; }
-    if (FOR.has(l.relation) && !seen.has(other)) { seen.add(other); tied.push({ id: other, by: `${l.relation} link ${l.id}` }); }
+    if (FOR.has(l.relation) && !seen.has(other) && (!towardOnly || (l.to && l.to.record === claim))) { seen.add(other); tied.push({ id: other, by: `${l.relation} link ${l.id}` }); }
   }
   const named = new Set(); const entry = help ? JSON.stringify(help) : "";
   const fromRetie = (reties && reties.get(claim)) || [];
@@ -211,15 +213,9 @@ export function hasLine(h) {
 }
 
 // the legs on the route to the path's target: claims tied to a task it needs
-export function buildLegs({ C, m, v, tree, forward, config }) {
+// what weighing one claim needs, built once: the config, the disputed rows, the help file, re-ties, results and drafts
+export function legContext({ C, m, tree, forward, config }) {
   const cfg = { ...(config.clusters || {}), ...(config.picture || {}), ...(config.legs || {}) };
-  const pre = cfg.claim_prefix || "";
-  const onRoute = new Set(v.all.map((t) => t.id));
-  const succ = new Map();
-  for (const t of v.all) for (const r of t.requires) { if (!succ.has(r)) succ.set(r, []); succ.get(r).push(t.id); }
-  const down = (ids) => { const s = new Set(), st = [...ids]; while (st.length) { const x = st.pop(); for (const y of succ.get(x) || []) if (!s.has(y)) { s.add(y); st.push(y); } } return s; };
-  const { byId } = C._c;
-  const claims = [...byId.keys()].filter((id) => id.startsWith(pre));
   const disputed = m._g.disputed || { byStatement: new Map() };
   const obsRe = cfg.observation_what ? new Set(cfg.observation_what) : new Set(["value"]);
   const rd = (f) => { const p = path.resolve(forward || ".", f || ""); return f && fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; };
@@ -232,25 +228,51 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   for (const r of m._g.rec.values()) if (r.type === "link" && r.native) { const k = rx.exec(r.native); if (k) { if (!legOfRetie.has(k[1])) legOfRetie.set(k[1], new Set()); legOfRetie.get(k[1]).add(k[2].replace(/[.,;]$/, "")); } }
   for (const r of m._g.rec.values()) if (r.type === "use" && r.id.startsWith(pfx)) { const k = new RegExp(`^${pfx.replace(/\./g, "\\.")}r(\\d+)\\.`).exec(r.id); if (!k) continue; for (const leg of legOfRetie.get(k[1]) || []) { if (!reties.has(leg)) reties.set(leg, []); reties.get(leg).push(r); } }
   // a record is a proved or run result when it grounds on a Lean proof or a run
-  const isResult = (rid) => { const r = m._g.rec.get(rid); return !!(r && (r.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || "")))); };
+  // (a proof ground names its Lean file by a place, or by a file digest whose "at" names the .lean file)
+  const isResult = (rid) => { const r = m._g.rec.get(rid); return !!(r && (r.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && ((g.ref.place && /\.lean$/.test(g.ref.place.path || "")) || (g.ref.file && /\.lean\b/.test(String(g.ref.at || ""))))))); };
   // superseded drafts: an experiment whose plan stake (the stake its own choice, question and definition records name as
   // source, for at least half of them) is not frozen, while a frozen stake's head says in one sentence that it replaces
   // or supersedes that stake by name; and choice records with no proof or run behind them
   const { supersededExp } = supersession(m._g.rec.values(), tree);
   const setAside = (rid) => { const r = m._g.rec.get(rid); if (!r) return false; if (r._experiment && supersededExp.has(r._experiment)) return true; return r.kind === "choice" && !isResult(rid); };
+  return { C, m, tree, forward, cfg, disputed, obsRe, help, helpOf, reties, isResult, supersededExp, setAside };
+}
+
+// one claim drilled and tied, ready for weighLeg; edit(D0) may change the drilled claim before the ties are read
+export function prepareLeg(id, X, edit = null, D0pre = null) {
+  const { C, m, tree, forward, cfg, disputed, obsRe, helpOf, reties } = X;
+  const { byId } = C._c;
+  let D0 = D0pre || drill(C, m, { claim: id, tree, forward, cfg });
+  if (edit) D0 = edit(D0);
+  const s = byId.get(id);
+  const D = { ...D0, claim: { ...D0.claim, label: (s.native || {}).label || null, strength: s.strength || null, status: s.status || null, ownProofOrRun: (s.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || ""))) },
+    derivations: uniq((s.grounds || []).filter((g) => g.ref && g.ref.place && /\.md$/.test(g.ref.place.path) && !(cfg.claim_source && g.ref.place.path === cfg.claim_source)).map((g) => g.ref.place.path)).length,
+    observations: D0.evidence.filter((e) => !e.lean && byId.get(e.record) && obsRe.has((byId.get(e.record).about || {}).what)).length,
+    waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
+  D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties, towardOnly: !!X.towardOnly });
+  D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
+  return { D, D0, s };
+}
+export const weighOpts = (X) => ({ cfg: X.cfg, cap: X.cfg.width_cap || 6, qualifiesSupport: X.cfg.qualifies_support !== false, isResult: X.isResult, setAside: X.cfg.set_aside_drafts === false ? null : X.setAside });
+
+export function buildLegs({ C, m, v, tree, forward, config }) {
+  const X = legContext({ C, m, tree, forward, config });
+  const { cfg, helpOf, supersededExp } = X;
+  const pre = cfg.claim_prefix || "";
+  const onRoute = new Set(v.all.map((t) => t.id));
+  const succ = new Map();
+  for (const t of v.all) for (const r of t.requires) { if (!succ.has(r)) succ.set(r, []); succ.get(r).push(t.id); }
+  const down = (ids) => { const s = new Set(), st = [...ids]; while (st.length) { const x = st.pop(); for (const y of succ.get(x) || []) if (!s.has(y)) { s.add(y); st.push(y); } } return s; };
+  const { byId } = C._c;
+  const claims = [...byId.keys()].filter((id) => id.startsWith(pre));
+  const help = X.help;
   const legs = [];
   for (const id of claims) {
     const D0 = drill(C, m, { claim: id, tree, forward, cfg });
     const tasks = D0.claim.tasks.filter((t) => onRoute.has(t));
     if (!tasks.length) continue;
-    const s = byId.get(id);
-    const D = { ...D0, claim: { ...D0.claim, label: (s.native || {}).label || null, strength: s.strength || null, status: s.status || null, ownProofOrRun: (s.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || ""))) },
-      derivations: uniq((s.grounds || []).filter((g) => g.ref && g.ref.place && /\.md$/.test(g.ref.place.path) && !(cfg.claim_source && g.ref.place.path === cfg.claim_source)).map((g) => g.ref.place.path)).length,
-      observations: D0.evidence.filter((e) => !e.lean && byId.get(e.record) && obsRe.has((byId.get(e.record).about || {}).what)).length,
-      waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
-    D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties });
-    D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
-    const w = weighLeg(D, { cfg, cap: cfg.width_cap || 6, qualifiesSupport: cfg.qualifies_support !== false, isResult, setAside: cfg.set_aside_drafts === false ? null : setAside });
+    const { D, s } = prepareLeg(id, X, null, D0);
+    const w = weighLeg(D, weighOpts(X));
     const dt = down(tasks);
     const downstreamLegs = claims.filter((c) => c !== id && (byId.get(c).grounds || []).some((g) => g.role === "rests_on" && g.ref && g.ref.record === id)).length;
     legs.push({ claim: id, says: s.says, line: D0.claim.line, class: D0.claim.class, tasks, next: uniq(tasks.flatMap((t) => succ.get(t) || [])), ...w, tied: D.ties.statements, downstream: { tasks: dt.size, legs: downstreamLegs }, downstreamTasks: [...dt], help: helpOf(id, D0.claim.line) });

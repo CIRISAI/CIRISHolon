@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.2_14",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Of 132 candidate groups and representations, exactly 4 are consistent: SO(10) on the $16$ and its conjugate, $E_6$ on the $27$ and its conjugate. Each holds a generation.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 2.14 (The gauge group)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 217, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 217, {#thm:2.14}"
+    }
+   },
+   "how": "the paper states it (Theorem 2.14, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "lean/CIRISHolon/EndToEndGroup.lean",
+     "at": "link_gauge_group, line 20 (theorem)"
+    }
+   },
+   "how": "EndToEndGroup.link_gauge_group: proved, no sorry in its code; module CIRISHolon.EndToEndGroup in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.so10.forced.proof.link_gauge_group"
+   },
+   "how": "holds the same checked declaration EndToEndGroup.link_gauge_group"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 2.14",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

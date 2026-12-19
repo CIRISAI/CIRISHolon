@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "paper.clean.thm.2_25.restates.supports.steelman_l105_short_chain",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "from": {
+  "record": "paper.clean.thm.2_25.restates"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "steelman.l105.short_chain"
+ },
+ "because": "Both ground on EndToEndShort.short_chain (lean/CIRISHolon/EndToEndShort.lean); the paper's Theorem 2.25 states it, checked in this tree."
+}

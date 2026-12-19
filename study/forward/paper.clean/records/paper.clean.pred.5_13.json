@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_13",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Prediction 5.13 (The lattice's orientation): number: $\\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components; freedom: given the cell at the Planck length; decided by: gamma-ray time of flight; lab sidereal tests; ultra-high-energy cosmic-ray thresholds; killed by: the stake expects time of flight UNCONSTRAINED at the Planck length ($\\ell_* = 5.2 \\times 10^7 \\ell_P$) and the cosmic-ray line, not read in it, EXCLUDED or CONSTRAINED when read.",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.13 (The lattice's orientation)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 590, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 590, {#pred:5.13}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.13, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f56a5be4c1fa3aef60feed9cbc427209007be91",
+     "path": "conformance/omega/FRAME_ORIENT1_STAKE.md",
+     "at": "head: frozen 2026-12-06"
+    }
+   },
+   "how": "the stake, frozen 2026-12-06 at 1f56a5be; not read"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.13",
+  "label": "open; class: prediction"
+ }
+}

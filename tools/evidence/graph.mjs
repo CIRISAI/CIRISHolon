@@ -19,6 +19,7 @@
 //   --tree [LABEL=]DIR repeatable (LABEL may hold a slash): the first is the tree for Lean, the ledger and the stores; every one is read for runs (results of frozen stakes)
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
+//   --paper PAPER.md     each numbered result of a paper with result markers, coloured by the leg rules from its Study record
 //   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
 //   --appendix PAPER.md  the blueprint appendices of a paper with result markers: F (formal verification), C (computations), P (preregistration), D (dependencies), as markdown, headed by the tree's commit
 //   --predictions      every frozen stake not yet read, NATURE then INSTRUMENT: what it predicts, when frozen, what a hit or a miss means; drafts under NOT FROZEN
@@ -70,6 +71,7 @@ import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, taskNode, stageView, renderStage, STAGES } from "./stages.mjs";
 import { predictions, renderPredictions } from "./predictions.mjs";
 import { buildAppendix, renderAppendix } from "./appendix.mjs";
+import { buildPaperColours, renderPaperColours } from "./paperview.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
@@ -521,7 +523,7 @@ function main(argv) {
     else if (a === "--predictions") o.q = "predictions";
     else if (a === "--appendix") { o.q = "appendix"; o.arg = path.resolve(argv[++i]); }
     else if (a === "--as-command") o.command = argv[++i];
-    else if (a === "--paper") { o.q = "paper"; o.arg = argv[++i]; }
+    else if (a === "--paper") { const x = argv[++i]; if (/\.md$/i.test(x) && fs.existsSync(x)) { o.q = "paper-colours"; o.arg = path.resolve(x); } else { o.q = "paper"; o.arg = x; } }
     else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
@@ -628,6 +630,7 @@ function main(argv) {
     q = stageView({ name: o.arg, v, W, m, tree, config, exps: G._exps, ctx: stageContext({ tree, m, forward, config }) }); t = (_ix, x) => renderStage(x);
   }
   else if (o.q === "appendix") return appendixOut(ix);
+  else if (o.q === "paper-colours") { q = buildPaperColours({ C: buildClusters(m, config.clusters || {}), m, tree, forward, config, paper: o.arg }); t = (_ix, x) => renderPaperColours(x); if (o.json) q = { ...q, rows: q.rows.map(({ has, ...r }) => r) }; }
   else if (o.q === "predictions") { q = predictions({ tree, m, natureWords: (config.predictions || {}).nature_words || undefined }); t = (_ix, x) => renderPredictions(x); }
   else if (o.q === "task") {
     let legs = null;

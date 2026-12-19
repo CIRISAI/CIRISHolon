@@ -1,5 +1,8 @@
 # The kernel on WebGPU: WGSL, emulated binary64, and the minimum viable unit
 
+**Review.** One adversarial review by a fresh agent (17 findings: 2 blocking, 8 major, 7 minor) is applied in
+full in the commit after the first; the first commit holds the text it read. Frozen with that commit.
+
 **Task.** Port CIRISHolon's GPU work from NVIDIA CUDA to WebGPU (WGSL), so that it runs on Macs, on any vendor's
 card and in browsers. The research lead's direction, 2026-12-18: "we need to move to wgpl and certify minimum
 viable, that way our .io consumers pick up the enhancement also. Holon-draw should be moved to using the new GPU
@@ -37,18 +40,19 @@ everything these units need.
 
 ### 0.2 The hand-written device units
 
-There are 41 of them, in `crates/holon-gpu/kernels/` and under `conformance/`. None is generated.
+37 tracked `.cu` files lie outside the translated tiers: in `crates/holon-gpu/kernels/`, under `conformance/`, and
+`kernel/opcount/dp.cu`. Some are include stubs of shared `.cuh` headers. None is generated.
 
 - **f64 and certified bit for bit against a CPU or kernel reference:** `lanes_sigma`, `vec`, `mps_blocks` (add and
   mul only; `-fmad=false`); `wc` (WCG7 against the kernel; it takes its sincos and exp as host-supplied constants);
   `array_walk`, `array_walk2`, `array_walk3` (G-W-BITS, G-D-BITS; they use `atomicCAS` to claim SMs and shared
   memory); `workloads_mtick_line`.
-- **Integer only, exact by construction:** `fold` (u64, popcount, `__ffsll`); `stabfid*` except `complex_6q`;
-  `rm2_n9_*`.
+- **Integer only, exact by construction:** `fold` (u64, popcount, `__ffsll`, gated against the CPU); `stabfid*`
+  except `complex_6q` (gated against exact CPU values or Fractions).
 - **Certified to a tolerance:** `atomworld/s3_mesh/gpu/sigma.cu` (cuBLAS, 1e-12 relative); `unify/lorentz1q_runs`
   `l1gpu` (1e-10, 1e-9, 1e-6).
 - **No gate against a reference on the device:** `freeze1_mw` (f64 `atomicAdd`), `stabfid_complex_6q`,
-  `stabfid_mult`, `rm2_n9_*`, `array_drive` and `array_medium` (f32 timing instruments), and the benchmarks
+  `stabfid_mult`, `rm2_n9_*` (integer, exact by construction, no device gate found), `array_drive` and `array_medium` (f32 timing instruments), and the benchmarks
   `gemm`, `probe`, `dp.cu`, `workloads_record_cadence`, `workloads_xg6_split`, `workloads_box_halo`. (The last two
   check only that their bits agree across splits.)
 
@@ -67,6 +71,9 @@ There are 41 of them, in `crates/holon-gpu/kernels/` and under `conformance/`. N
 - The ladder page also runs Rust-compiled WASM physics on the CPU (`holon_draw_ladder.wasm`), and
   `fluid3d.js` runs a WebGL2 fluid in f32 (RGBA16F storage).
 - So today the GPU only draws. All kernel arithmetic in the pages runs on the CPU.
+- WGSL already in the repository: `engine/kernel/gpu/exact.wgsl` and `exact3.wgsl` (with `exact.html`,
+  `exact3.html`), S0's and S1's exact arm, an i32 Hadamard walk checked against `kernel.wasm`'s exports in a
+  browser. They use no float. They are the precedent for this contract's no-float rule.
 
 ### 0.4 The ".io consumers"
 
@@ -115,14 +122,19 @@ inputs and outputs kept (no flush), and no exception flags.
 | comparisons | `eq`, `ne`, `lt`, `le`, `gt`, `ge` | IEEE: `+0 == -0`; any NaN makes `ne` true and the others false. |
 | conversions to f64 | `convert_i32_s`, `convert_i32_u` (exact); `convert_i64_s`, `convert_i64_u` (rounded, ties to even) | as WebAssembly |
 | conversions from f64 | `trunc_f64_s` and `trunc_f64_u`, to i32 and to i64 | as WebAssembly, including its traps: a NaN, or a value whose truncation is out of range, sets the invocation's trap flag and returns 0 |
-| i64 | `add`, `sub`, `mul`, `and`, `or`, `xor`, `shl`, `shr_u`, `shr_s` (count mod 64), `eq`, `ne`, `lt/le/gt/ge` `_s` and `_u`, `eqz`, `extend_i32_s/u`, `wrap` | as WebAssembly |
+| i64 | `add`, `sub`, `mul`, `and`, `or`, `xor`, `shl`, `shr_u`, `shr_s` (count mod 64), `eq`, `ne`, `lt/le/gt/ge` `_s` and `_u`, `eqz`, `extend_i32_s/u`, `wrap` | as WebAssembly. In WGSL a runtime shift count of 32 or more is taken mod 32, so every 64-bit shift branches on `count < 32` and never shifts a word by 32 or more |
+| i32 | `add`, `sub`, `mul`, `and`, `or`, `xor`, `shl`, `shr_u`, `shr_s` (count mod 32), `eq`, `ne`, `lt/le/gt/ge` `_s` and `_u`, `eqz` | native WGSL `u32` (wrapping), signed forms through `bitcast<i32>`; the translator writes them inline. `div` and `rem` are refused (no unit in section 4 has one) until an amendment adds them with WebAssembly's traps |
+| values and control | `const`, `global.get` of an immutable global (its bits), `local.get/set/tee`, `drop`, `nop`, `select`, `block`, `loop`, `if`, `else`, `br`, `br_if`, `br_table`, `return`, `unreachable`, `call` | section 2. `select` evaluates both operands; WGSL's `select(f, t, c)` takes the false value first, and the translator writes it in that order. A mutable global, any load or store, `call_indirect` and `memory.*` are refused (section 6) |
 
-**NaN.** WebAssembly does not fix the bits of a NaN that arithmetic produces (core spec, section 4.3.3: the sign
-and payload are nondeterministic). In this library, every arithmetic operation that returns a NaN returns the
-canonical `0x7FF8000000000000`. The bit operations pass NaN bits through exactly. Every gate compares a NaN that
-arithmetic produced **by class** (NaN against NaN), and compares every other result by its 64 bits. That bar is
-not set by hand: it is exactly what the WebAssembly spec leaves undefined. The units' certification inputs hold no
-argument whose kernel result is a NaN (S1X section 10), so G-W-UNIT compares every result by its bits.
+**NaN.** WebAssembly fixes only part of a NaN that arithmetic produces (core spec, section 4.3.3, NaN
+propagation): the sign is free; when every NaN operand is canonical (or there is none) the payload is the
+canonical one; otherwise the result is an arithmetic NaN (quiet bit set, payload free). In this library every
+arithmetic operation that returns a NaN returns exactly `0x7FF8000000000000`, which meets WebAssembly's rule in
+every case. The gate for a NaN result is therefore two checks, both exact: the referee's result is a NaN, and the
+device's bits are `0x7FF8000000000000`. Nothing is compared loosely; the only freedom used is the one WebAssembly
+leaves (the referee's own NaN bits are not compared). The bit operations (`abs`, `neg`, `copysign`, `reinterpret`)
+pass NaN bits through exactly and are compared by all 64 bits, NaN included. The units' certification inputs hold
+no argument whose kernel result is a NaN (S1X section 10), so G-W-UNIT compares every result by its bits.
 
 ### 1.3 The algorithms
 
@@ -146,7 +158,8 @@ against the same bits.
 - Vulkan only guarantees single-precision accuracy for double-precision division and square root, and SPIR-V may
   contract a multiply and an add unless they carry `NoContraction`. So in mode N, `div`, `sqrt` and every
   multiply-add pair stay emulated unless G-W-ARITH passes them natively on that adapter, and the build's SPIR-V
-  carries `NoContraction` on every f64 multiply and add (the analogue of the PTX gate).
+  carries `NoContraction` on every f64 multiply and add, and the execution modes `DenormPreserve` and
+  `RoundingModeRTE` for 64-bit floats (the analogue of the PTX gate).
 - This Mac has no f64. Mode N is specified here and is not run here.
 
 ### 1.5 What the minimum viable unit needs
@@ -190,7 +203,9 @@ writes WGSL:
   the translator writes no other arithmetic on f64 words.
 - Constants are `vec2<u32>` of the literal's bits.
 - Multi-value results return a struct.
-- The trap flag is a module-scope `var<private> fl: u32`, tested after every call, as in the CUDA lanes.
+- The trap flag is a module-scope `var<private> fl: u32`. It is tested after every call and after every library
+  operation that can trap (the truncations), and a set flag returns at once, as the CUDA lanes' guard does, so no
+  loop runs on a trapped value.
 - **Control flow.** WGSL has no `goto`. WebAssembly's control flow is structured, so the translator maps it onto
   WGSL `loop` statements:
   - Every `block`, `loop` and `if` with frame number `k` (per function, from 1) becomes a WGSL `loop { …; break; }`
@@ -198,9 +213,13 @@ writes WGSL:
   - A branch `br` to frame `k` assigns the frame's result variables, sets the function's `var br: u32 = k`, and
     `break`s.
   - After each wrapper closes:
-    - for a `block` or an `if`: `if (br == k) { br = 0u; } else if (br != 0u) { break; }`
+    - for a `block` or an `if`: `if (br == k) { br = 0u; }`, then, only when the frame has an enclosing wrapper,
+      `if (br != 0u) { break; }` (outward propagation). A frame at the top of a function emits no propagation: a
+      `break` outside a loop is a WGSL error, and no branch can leave the function's top level except `return`.
     - for a `loop`: a second, outer wrapper does `if (br == k) { br = 0u; continue; }` (back to the loop's
-      head), and then the same outward propagation.
+      head), then `break;`, and after it the same outward propagation rule.
+  - A function with results always ends with a `return` statement (of its results, or of zeros where the
+    translator knows the end is unreachable), because WGSL rejects a function whose end it can reach without one.
   - A branch to the function frame is a `return`.
   - `br_table` becomes an `if`/`else if` chain, never a `switch`: in WGSL, `break` inside a `switch` leaves the
     switch, not the loop.
@@ -223,9 +242,10 @@ each against its own existing gate.
   JavaScript. Dawn's Node binding (npm `webgpu` 0.6.2, in `engine/kernel/wgsl/node_modules`, not committed) puts
   the device in the same process as the referee, so the kernel's bits and the device's bits are compared in
   memory.
-- Chrome's WebGPU is Dawn. Its WGSL compiler (Tint) is the one the Node binding runs, so a shader certified in Node
-  has gone through the browser's own compiler path on this device. G-W-DET then runs the identical shader text in
-  headless Chrome as a separate check.
+- Chrome's WebGPU is Dawn, and its WGSL compiler is Tint, as in the Node binding. The two are not the same
+  revision (npm `webgpu` 0.6.2 against Chrome 159's), so G-W-DET runs the identical shader text in headless Chrome
+  as its own check, and each record names both versions. The lockfile (`package-lock.json`), not `package.json`'s
+  range, pins the binding.
 - The shader is one text file: the library, the translated leaves and the unit's entry point, concatenated by the
   build into `build/<unit>.wgsl`. Its sha256 is in every record. The same bytes are what a page loads.
 
@@ -260,7 +280,8 @@ makes (`src/*.wat` plus `gate_s1x/step1_exports.wat`, exports and nothing else).
 
 - It reads `fn`, `n` and a record offset from a uniform.
 - Invocation `i` handles records `i, i + T, i + 2T, …` (with `T` invocations in the dispatch), so it gathers only.
-- For each record it clears `fl`, calls the export, and writes `out[i]` (the f64's two words) and `flag[i]`.
+- For each record `r` it clears `fl`, calls the export, and writes `out[r]` (the f64's two words) and `flag[r]`,
+  indexed by the record, never by the invocation.
 - The workgroup size is a pipeline-overridable constant.
 
 A record whose flag is set is a trap. It matches the kernel only where the kernel traps.
@@ -270,11 +291,14 @@ A record whose flag is set is a trap. It matches the kernel only where the kerne
 All three gates run on this Mac's GPU through Dawn in Node. Every bar is EXACT, and the one exception (NaN by
 class) is derived in section 1.2. A red gate stops the work and is reported. A bar is never moved.
 
-**The source gate (the analogue of the PTX gate, rule 1)** runs on every build. The emitted shader must contain:
+**The source gate (the analogue of the PTX gate, rule 1)** runs on every build, on the shader's lexical tokens
+with comments removed. The emitted shader must contain:
 
-- no `f32`, `f16` or `f64` token, no float literal, and no float builtin;
+- no `f32`, `f16` or `f64` token (whole tokens: `f64e_add` is one identifier and does not match), no float
+  literal, and no float builtin;
 - no `f64e_fma` call outside `f64e.wgsl` itself;
-- in the translated leaves, every f64 operation as an `f64e_` call.
+- in the translated leaves, exactly as many `f64e_` arithmetic calls of each kind as the translator counted f64
+  instructions of that kind (the translator prints its counts; the gate counts the text).
 
 Its plant is XP22-W, below: the build must turn red.
 
@@ -283,22 +307,29 @@ Its plant is XP22-W, below: the build must turn red.
 - **Referee.**
   - For every operation WebAssembly has, the referee is WebAssembly itself in V8: a committed module of
     one-instruction exports (`wgsl/arith_ref.wat`, built by `build.sh`'s `wasm-tools`), the same engine that runs
-    the kernel.
-  - For `fma`, WebAssembly has no instruction. The referee is exact rational arithmetic in BigInt (`a*b + c`
-    exactly, rounded once to binary64 by an independent rounder), written in the gate.
-  - The BigInt rounder is cross-checked against V8's `add`, `mul` and `div` on the first 2^16 cases of each.
+    the kernel. Each export takes and returns i64 and reinterprets inside WebAssembly, so no value crosses a
+    JavaScript Number and no NaN's bits can be changed on the way.
+  - For `fma`, WebAssembly has no instruction. There are two referees, and both must agree with the device:
+    exact rational arithmetic in BigInt (`a*b + c` exactly, rounded once to binary64), written in the gate; and
+    the M4 CPU's fused multiply-add through Rust's `f64::mul_add` (`wgsl/fma_ref/`, a dependency-free binary that
+    reads and writes the bits). A case where the two referees disagree stops the gate.
 - **Test sets.** Every set is derived, and generated from a fixed seed. Per operation:
-  - (a) **Edges.** Every pair (or single) from the edge list: ±0; ±2^-1074; the largest subnormal; ±2^-1022 and
-    its neighbours; ±1 and its neighbours; ±2^52, ±(2^52 + 0.5), ±(2^53 - 1), ±(2^53 + 2), ±0.5, ±1.5, ±2.5
-    (rounding to integer); ±2^31 and ±2^63 and their neighbours (conversions); the largest finite value; ±inf;
-    NaN.
+  - (a) **Edges.** Every pair (or single, or triple for `fma` over a reduced list) from the edge list: ±0;
+    ±2^-1074; the largest subnormal; ±2^-1022 and its neighbours; ±1 and its neighbours; ±(1 - 2^-53); ±2^52,
+    ±(2^52 - 0.5), ±(2^52 - 1.5), ±(2^53 - 1), ±(2^53 + 2), ±0.5, ±1.5, ±2.5 (rounding to integer); for the
+    conversions ±2^31, ±(2^31 + 1), -2^31 - 2^-21, 2^32, ±2^63, -2^63 - 2048, 2^64, each with its float
+    neighbours, and -1; the largest finite value; ±inf; NaN (canonical, negative, a payload, and signalling).
+  - (a') **Integer edges** for the i32 and i64 operations and the conversions from integers: 0, ±1, the minimum and
+    maximum of each width, 2^31 ± 1, 2^32 ± 1, 2^53 ± 1, 2^63 - 1; shift counts 0, 1, 31, 32, 33, 63, 64, 65; all
+    pairs, plus 2^20 random pairs of bit patterns.
   - (b) **Ties and near-ties.** Operands with short mantissas (1 to 27 significant bits, random) at random
     exponents. Their exact results put bits at the rounding position, so ties, half-ulp neighbours and exact
     results occur by construction.
   - (c) **Cancellation.** `add` and `sub` (and `fma` with `c ≈ -a*b`) with operands within 2^0 to 2^60 ulp of
     each other's negation.
   - (d) **Overflow and underflow.** Operands whose exact result lies within ±64 binary orders of `2^1024`, of
-    `2^-1022` and of `2^-1074`, including the ties at the subnormal boundary.
+    `2^-1022` and of `2^-1074`, including the ties at the subnormal boundary. For `div` this is the set where exact
+    ties exist (a quotient of two doubles is a tie only when it is subnormal).
   - (e) **2^20 uniform random 64-bit patterns per operand**, so at least 1,048,576 per operation (1e6 or more,
     as the brief asks).
   - (f) **2^20 random finite values** whose exponents are drawn near each other (for `add`, `sub`, `fma`) or
@@ -307,7 +338,8 @@ Its plant is XP22-W, below: the build must turn red.
   trap flag equals the referee's trap; a NaN from arithmetic is compared by class.
 - **Plants.** Each is a constant switched on in a copy of `f64e.wgsl`. Each must turn G-W-ARITH red on the
   operations named:
-  - PA-TIE: `round_pack` rounds ties away from zero (add, sub, mul, div, sqrt, fma, convert_i64);
+  - PA-TIE: `round_pack` rounds ties away from zero (add, sub, mul, div by set (d), fma, convert_i64; not sqrt,
+    whose exact result is never a tie);
   - PA-FTZ: subnormal results flushed to zero (add, mul, div, fma);
   - PA-STICKY: `add` drops the sticky bit on alignment (add, sub);
   - PA-DIV: `div`'s last quotient bit is not corrected by the remainder test (div);
@@ -316,13 +348,23 @@ Its plant is XP22-W, below: the build must turn red.
   - PA-NEAR: `nearest` rounds half away from zero (nearest);
   - PA-FMA: `fma` rounds the product before adding (fma);
   - PA-TRUNC: `trunc_f64_s` to i32 accepts `-2^31 - 1` (trunc_f64_s);
-  - PA-I64: `i64.mul` drops the high partial product (i64.mul).
+  - PA-I64: `i64.mul` drops the high partial product (i64.mul);
+  - PA-SHIFT: the 64-bit shifts write `lo << (32 - s)` without the `s == 0` branch (i64.shl, shr_u, shr_s, and
+    through the library's own alignment, add);
+  - PA-CMP: `lt` orders `-0` before `+0` (lt; and, in G-W-UNIT, `$atan(-0)`).
 
 ### G-W-UNIT: the minimum viable unit against the WebAssembly kernel
 
-- **Inputs.** `gate_s1x/step1.mjs`'s five scripts, generated by its own code (the seed `0x53582026`, `pinsl1.json`'s
-  trig pins, the half-integer and near-half arguments, edges, traps, the drawn rest): 2^22 arguments per function,
-  20,971,520 in all. The kernel's bits come from the gate build instantiated in V8 in the same process.
+- **Inputs.** `gate_s1x/step1.mjs`'s five scripts. That file cannot be imported (loading it runs the CUDA build),
+  so its `gen`, `logUniform`, `EDGES` and `script()` are copied verbatim into the WGSL gate, and each function's
+  input file must have the sha256 the CUDA run recorded in `s1x_runs/step1_record.json` (`l1_sin` and `l1_cos`
+  `ca3d79aa…`, `g_atan` `fe81df6b…`, `g_sqrt` `1363179e…`, `g_div` `72d63a53…`) before any comparison. That is
+  2^22 arguments per function, 20,971,520 in all. The kernel's bits come from the gate build instantiated in V8 in
+  the same process.
+- **The kernel.** The CUDA certificate was on gate build `1ffaf3fd…` (from `kernel.wasm` `fcb2b1be…`). Here the
+  gate build is made from this base (`kernel.wasm` `9c0fd57e…`). The record names its digest, and shows that the
+  printed text of the six reached functions equals that of the gate build made from `fcb2b1be…`'s sources
+  (`git show`), so both certificates are on the same functions.
 - **Bar.** EXACT. For every argument, the device's 64 bits equal the kernel's, and the flag is set exactly where
   the kernel traps. The check runs at three dispatch shapes: workgroup 64 with 1,024 workgroups (grid-stride);
   workgroup 256 with 127 workgroups (grid-stride); and workgroup 256 with one invocation per record.
@@ -342,8 +384,13 @@ Its plant is XP22-W, below: the build must turn red.
     - Dawn in Node on Metal;
     - headless Chrome's WebGPU on Metal. The page fetches the shader and the inputs from a local server, runs the
       five functions at the third shape, and returns the sha256 digests.
-- **Plant.** PD1: the record loop flips the lowest bit of the output when `local_invocation_id.x == 0`. Repeats of
-  one shape stay equal, so checks across shapes must convict it.
+- **Plants.** One for each kind of check:
+  - PD1 (convicted by the checks across shapes and splits): the record loop flips the lowest bit of the output
+    when `local_invocation_id.x == 0`. Repeats of one shape stay equal.
+  - PD2 (convicted by (a), the repeat): each invocation writes its records to the slot an `atomicAdd` on a
+    counter hands it, not to the record's own index, so the output's order follows the device's scheduling.
+  - PD3 (convicted by (c), across adapters): the shader the Chrome page loads has one constant changed by one
+    bit (`L1_S1`'s lowest bit).
 
 **Measured beside the gates, deciding nothing:**
 
@@ -397,7 +444,7 @@ Units with tolerance certificates or no device gate (section 0.2) move only with
 | `engine/kernel/wgsl/translate_wgsl.mjs` | the translator's WGSL backend |
 | `engine/kernel/wgsl/step1_main.wgsl` | the unit's record loop and entry point (hand-written) |
 | `engine/kernel/wgsl/host.mjs` | Dawn in Node: device, build, dispatch, readback |
-| `engine/kernel/wgsl/arith_ref.wat`, `gate_arith.mjs` | G-W-ARITH and its plants |
+| `engine/kernel/wgsl/arith_ref.wat`, `gate_arith.mjs`, `fma_ref/` | G-W-ARITH, its plants, the fma referee in Rust |
 | `engine/kernel/wgsl/gate_unit_step1.mjs` | the source gate, G-W-UNIT, its plants and the throughput |
 | `engine/kernel/wgsl/gate_det.mjs`, `wgsl/browser/` | G-W-DET, the Chrome page and PD1 |
 | `engine/kernel/wgsl/package.json`, `package-lock.json` | Dawn's pinned version (`node_modules/` ignored) |

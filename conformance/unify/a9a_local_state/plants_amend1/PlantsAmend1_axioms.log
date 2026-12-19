@@ -1,0 +1,7 @@
+# #print axioms for the six declarations of PlantsAmend1.lean (a copy with the lines appended, elaborated with lake env lean)  2026-12-19 03:04:48 -0600
+'CIRISHolon.LocalStateAmend1.amend1_spin_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateAmend1.amend1_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateAmend1.plant_HSW_spin_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateAmend1.plant_SWL_spin_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateAmend1.jointX_pi_div_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateAmend1.plant_JTS_spin_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]

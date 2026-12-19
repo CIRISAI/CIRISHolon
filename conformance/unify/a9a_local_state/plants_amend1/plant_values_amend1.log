@@ -1,0 +1,188 @@
+== 1. reproduce the stake's P-HW and P-HSW (plant_values.mjs, mend 4) with this script's operators
+OK  P-HW kept  spin, per walker, N = 1, ((0,0)) vs ((0,1)): -11753/15625 (stated -11753/15625)
+OK  P-HW fresh spin, per walker, N = 1: 343/15625 (stated 343/15625)
+OK  P-HSW kept  aDeg, per site, N = 1, ((0,0)) vs ((1,0)): 1 (stated 1)
+OK  P-HSW fresh aDeg, per site, N = 1: 4096/15625 (stated 4096/15625)
+OK  per-walker contrast kept 1 (stated 1), fresh 49/625 (stated 49/625)
+OK  class spin: A A = 1 exactly
+OK  class walkOn: A A = P_0 exactly
+OK  class walkAll: A A = 1 exactly
+
+== 2a. READER-W, walker_kept_not_divisible_walk, N = 1 (both sectors are the whole space at N = 1)
+PLANT P-HW-ON  walker_kept_not_divisible_walk  class walkOn  N = 1  sector plus = minus
+  witness rho = |((1,0))><((2,0))|
+  entry <((1,0))| . |((1,1))>
+  asserted (freshBeatW ... rho, claimed equal) 0
+  true     (keptW (walkBeatW (classA c)) rho) 3/25 sqrt2
+  difference 3/25 sqrt2   NONZERO
+PLANT P-HW-ALL  walker_kept_not_divisible_walk  class walkAll  N = 1  sector plus = minus
+  witness rho = |((1,0))><((2,0))|
+  entry <((0,0))| . |((0,0))>
+  asserted (freshBeatW ... rho, claimed equal) -216/15625
+  true     (keptW (walkBeatW (classA c)) rho) 936/15625
+  difference 1152/15625   NONZERO
+
+== 2b. READER-S kept, site_kept_not_divisible_walk, N = 1 (P-HSW is at aDeg, which is no class)
+PLANT P-HSW-SPIN  site_kept_not_divisible_walk  class spin  N = 1  sector plus = minus
+  witness rho = |((0,0))><((0,1))|
+  entry <((0,0))| . |((0,1))>
+  asserted (freshBeatS ... rho, claimed equal) 1792/15625
+  true     (keptS (walkBeatS (classA c)) rho) 343/15625
+  difference -1449/15625   NONZERO
+PLANT P-HSW-ON  site_kept_not_divisible_walk  class walkOn  N = 1  sector plus = minus
+  witness rho = |((1,0))><((2,0))|
+  entry <((1,0))| . |((1,1))>
+  asserted (freshBeatS ... rho, claimed equal) 0
+  true     (keptS (walkBeatS (classA c)) rho) 3/25 sqrt2
+  difference 3/25 sqrt2   NONZERO
+PLANT P-HSW-ALL  site_kept_not_divisible_walk  class walkAll  N = 1  sector plus = minus
+  witness rho = |((1,0))><((2,0))|
+  entry <((0,0))| . |((0,0))>
+  asserted (freshBeatS ... rho, claimed equal) 0
+  true     (keptS (walkBeatS (classA c)) rho) 576/15625
+  difference 576/15625   NONZERO
+OK  closed form, spin, per site, N = 1: kept cos(2t)^3 = 343/15625, fresh cos(t)^4 cos(2t) = 1792/15625, equal to the operator's
+
+== 2c. READER-S sharing, site_walk_not_lone, N = 2, both sectors
+OK  P rho P = rho for the witness, spin, plus
+PLANT P-SWL-SPIN-P  site_walk_not_lone  class spin  N = 2  sector plus
+  witness rho = P_plus |((0,0),(1,0))><((0,1),(1,1))| P_plus
+  entry <((0,0),(1,0))| . |((0,1),(1,1))>
+  asserted (loneCarriedS (classA c) rho, claimed equal) 117649/976562500
+  true     (keptS (walkBeatS (classA c)) rho) -146363183/976562500
+  difference -36620208/244140625   NONZERO
+OK  P rho P = rho for the witness, spin, minus
+PLANT P-SWL-SPIN-M  site_walk_not_lone  class spin  N = 2  sector minus
+  witness rho = P_minus |((0,0),(1,0))><((0,1),(1,1))| P_minus
+  entry <((0,0),(1,0))| . |((0,1),(1,1))>
+  asserted (loneCarriedS (classA c) rho, claimed equal) 117649/976562500
+  true     (keptS (walkBeatS (classA c)) rho) -146363183/976562500
+  difference -36620208/244140625   NONZERO
+OK  P rho P = rho for the witness, walkOn, plus
+PLANT P-SWL-ON-P  site_walk_not_lone  class walkOn  N = 2  sector plus
+  witness rho = P_plus |((0,0),(1,0))><((0,1),(1,1))| P_plus
+  entry <((0,0),(1,0))| . |((0,0),(1,1))>
+  asserted (loneCarriedS (classA c) rho, claimed equal) 39/2500 sqrt2
+  true     (keptS (walkBeatS (classA c)) rho) 27/500 sqrt2
+  difference 24/625 sqrt2   NONZERO
+OK  P rho P = rho for the witness, walkOn, minus
+PLANT P-SWL-ON-M  site_walk_not_lone  class walkOn  N = 2  sector minus
+  witness rho = P_minus |((0,0),(1,0))><((0,1),(1,1))| P_minus
+  entry <((0,0),(1,0))| . |((0,0),(1,1))>
+  asserted (loneCarriedS (classA c) rho, claimed equal) 39/2500 sqrt2
+  true     (keptS (walkBeatS (classA c)) rho) 27/500 sqrt2
+  difference 24/625 sqrt2   NONZERO
+OK  P rho P = rho for the witness, walkAll, plus
+PLANT P-SWL-ALL-P  site_walk_not_lone  class walkAll  N = 2  sector plus
+  witness rho = P_plus |((0,0),(1,0))><((0,1),(1,1))| P_plus
+  entry <((0,0),(0,0))| . |((0,0),(0,0))>
+  asserted (loneCarriedS (classA c) rho, claimed equal) -213408/244140625
+  true     (keptS (walkBeatS (classA c)) rho) 3097152/244140625
+  difference 662112/48828125   NONZERO
+OK  P rho P = rho for the witness, walkAll, minus
+PLANT P-SWL-ALL-M  site_walk_not_lone  class walkAll  N = 2  sector minus
+  witness rho = P_minus |((0,0),(1,0))><((0,1),(1,1))| P_minus
+  entry <((0,0),(0,0))| . |((0,0),(0,0))>
+  asserted (loneCarriedS (classA c) rho, claimed equal) 213408/244140625
+  true     (keptS (walkBeatS (classA c)) rho) 0
+  difference -213408/244140625   NONZERO
+OK  closed form, spin, sharing, N = 2: kept = cos(4t)^3 rho = -146363183/244140625 rho, lone = cos(2t)^6 rho = 117649/244140625 rho, both sectors
+
+== 2d. JOINT, N = 3, both sectors: the parity witnesses (section 8), occupant i at site i
+OK  site spin plus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTS-SPIN-P  site_joint_triple_sees  class spin  N = 3  sector plus
+  witness even/odd parity mixtures, plus sector, spin-sign spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersS (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (567323799552/3814697265625) (odd)
+  true (even) i (-567323799552/3814697265625)
+  difference i (-1134647599104/3814697265625)   NONZERO
+OK  site spin minus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTS-SPIN-M  site_joint_triple_sees  class spin  N = 3  sector minus
+  witness even/odd parity mixtures, minus sector, spin-sign spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersS (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (567323799552/3814697265625) (odd)
+  true (even) i (-567323799552/3814697265625)
+  difference i (-1134647599104/3814697265625)   NONZERO
+OK  site walkOn plus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTS-ON-P  site_joint_triple_sees  class walkOn  N = 3  sector plus
+  witness even/odd parity mixtures, plus sector, n-axis ((1 +- nAxis)/2) spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersS (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (1536/15625) (odd)
+  true (even) i (-1536/15625)
+  difference i (-3072/15625)   NONZERO
+  site walkOn minus: the parity witnesses on walkOn's spin projectors give EQUAL records (seen); the spin sign's projectors are used
+OK  site walkOn minus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTS-ON-M  site_joint_triple_sees  class walkOn  N = 3  sector minus
+  witness even/odd parity mixtures, minus sector, spin-sign (|0><0|, |1><1|) spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersS (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (1536/15625 sqrt3) (odd)
+  true (even) i (-1536/15625 sqrt3)
+  difference i (-3072/15625 sqrt3)   NONZERO
+OK  site walkAll plus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTS-ALL-P  site_joint_triple_sees  class walkAll  N = 3  sector plus
+  witness even/odd parity mixtures, plus sector, n-axis ((1 +- nAxis)/2) spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersS (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (25605087176/3814697265625) (odd)
+  true (even) i (-25605087176/3814697265625)
+  difference i (-51210174352/3814697265625)   NONZERO
+OK  site walkAll minus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTS-ALL-M  site_joint_triple_sees  class walkAll  N = 3  sector minus
+  witness even/odd parity mixtures, minus sector, n-axis ((1 +- nAxis)/2) spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersS (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (22312838928/3814697265625) (odd)
+  true (even) i (-22312838928/3814697265625)
+  difference i (-44625677856/3814697265625)   NONZERO
+OK  walker walkOn plus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTW-ON-P  walker_joint_triple_sees  class walkOn  N = 3  sector plus
+  witness even/odd parity mixtures, plus sector, n-axis ((1 +- nAxis)/2) spin projectors, occupant i at site i
+  entry <000| . |111> (reader i's bit at place i) of readersW (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (384/15625) (odd)
+  true (even) i (-384/15625)
+  difference i (-768/15625)   NONZERO
+  walker walkOn minus: the parity witnesses on walkOn's spin projectors give EQUAL records (seen); the spin sign's projectors are used
+OK  walker walkOn minus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTW-ON-M  walker_joint_triple_sees  class walkOn  N = 3  sector minus
+  witness even/odd parity mixtures, minus sector, spin-sign (|0><0|, |1><1|) spin projectors, occupant i at site i
+  entry <000| . |111> (reader i's bit at place i) of readersW (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (384/15625 sqrt3) (odd)
+  true (even) i (-384/15625 sqrt3)
+  difference i (-768/15625 sqrt3)   NONZERO
+OK  walker walkAll plus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTW-ALL-P  walker_joint_triple_sees  class walkAll  N = 3  sector plus
+  witness even/odd parity mixtures, plus sector, n-axis ((1 +- nAxis)/2) spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersW (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (1893943296/3814697265625) (odd)
+  true (even) i (-1893943296/3814697265625)
+  difference i (-3787886592/3814697265625)   NONZERO
+OK  walker walkAll minus: both witnesses in the sector, trace 1, equal pairMargR for k = 0, 1, 2
+PLANT P-JTW-ALL-M  walker_joint_triple_sees  class walkAll  N = 3  sector minus
+  witness even/odd parity mixtures, minus sector, n-axis ((1 +- nAxis)/2) spin projectors, occupant i at site i
+  entry <000| . |100> (reader i's bit at place i) of readersW (keptState (walkBeat (classA c)) rho)
+  asserted (the record fixed by the pairs: the even record equals the odd) i (24385536/6103515625) (odd)
+  true (even) i (-24385536/6103515625)
+  difference i (-48771072/6103515625)   NONZERO
+OK  closed form, spin, per site, JOINT: record <000|.|111> even = -i X, odd = +i X, X = (1/4)(cs(3t))^3 - (3/4)(cs(t))^3 = -350514200448/3814697265625, both sectors
+
+== 3. summary
+P-HW-ON	walker_kept_not_divisible_walk	walkOn	N=1	plus = minus	asserted 0	true 3/25 sqrt2	diff 3/25 sqrt2
+P-HW-ALL	walker_kept_not_divisible_walk	walkAll	N=1	plus = minus	asserted -216/15625	true 936/15625	diff 1152/15625
+P-HSW-SPIN	site_kept_not_divisible_walk	spin	N=1	plus = minus	asserted 1792/15625	true 343/15625	diff -1449/15625
+P-HSW-ON	site_kept_not_divisible_walk	walkOn	N=1	plus = minus	asserted 0	true 3/25 sqrt2	diff 3/25 sqrt2
+P-HSW-ALL	site_kept_not_divisible_walk	walkAll	N=1	plus = minus	asserted 0	true 576/15625	diff 576/15625
+P-SWL-SPIN-P	site_walk_not_lone	spin	N=2	plus	asserted 117649/976562500	true -146363183/976562500	diff -36620208/244140625
+P-SWL-SPIN-M	site_walk_not_lone	spin	N=2	minus	asserted 117649/976562500	true -146363183/976562500	diff -36620208/244140625
+P-SWL-ON-P	site_walk_not_lone	walkOn	N=2	plus	asserted 39/2500 sqrt2	true 27/500 sqrt2	diff 24/625 sqrt2
+P-SWL-ON-M	site_walk_not_lone	walkOn	N=2	minus	asserted 39/2500 sqrt2	true 27/500 sqrt2	diff 24/625 sqrt2
+P-SWL-ALL-P	site_walk_not_lone	walkAll	N=2	plus	asserted -213408/244140625	true 3097152/244140625	diff 662112/48828125
+P-SWL-ALL-M	site_walk_not_lone	walkAll	N=2	minus	asserted 213408/244140625	true 0	diff -213408/244140625
+P-JTS-SPIN-P	site_joint_triple_sees	spin	N=3	plus	asserted i (567323799552/3814697265625)	true i (-567323799552/3814697265625)	diff i (-1134647599104/3814697265625)
+P-JTS-SPIN-M	site_joint_triple_sees	spin	N=3	minus	asserted i (567323799552/3814697265625)	true i (-567323799552/3814697265625)	diff i (-1134647599104/3814697265625)
+P-JTS-ON-P	site_joint_triple_sees	walkOn	N=3	plus	asserted i (1536/15625)	true i (-1536/15625)	diff i (-3072/15625)
+P-JTS-ON-M	site_joint_triple_sees	walkOn	N=3	minus	asserted i (1536/15625 sqrt3)	true i (-1536/15625 sqrt3)	diff i (-3072/15625 sqrt3)
+P-JTS-ALL-P	site_joint_triple_sees	walkAll	N=3	plus	asserted i (25605087176/3814697265625)	true i (-25605087176/3814697265625)	diff i (-51210174352/3814697265625)
+P-JTS-ALL-M	site_joint_triple_sees	walkAll	N=3	minus	asserted i (22312838928/3814697265625)	true i (-22312838928/3814697265625)	diff i (-44625677856/3814697265625)
+P-JTW-ON-P	walker_joint_triple_sees	walkOn	N=3	plus	asserted i (384/15625)	true i (-384/15625)	diff i (-768/15625)
+P-JTW-ON-M	walker_joint_triple_sees	walkOn	N=3	minus	asserted i (384/15625 sqrt3)	true i (-384/15625 sqrt3)	diff i (-768/15625 sqrt3)
+P-JTW-ALL-P	walker_joint_triple_sees	walkAll	N=3	plus	asserted i (1893943296/3814697265625)	true i (-1893943296/3814697265625)	diff i (-3787886592/3814697265625)
+P-JTW-ALL-M	walker_joint_triple_sees	walkAll	N=3	minus	asserted i (24385536/6103515625)	true i (-24385536/6103515625)	diff i (-48771072/6103515625)
+all 21 plants nonzero where planted; P-HW and P-HSW reproduced

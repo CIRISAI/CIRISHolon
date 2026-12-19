@@ -1,4 +1,4 @@
-# B14a SPECIES results: LEAN ALL-AS-STATED, EXTEND-NO-EDIT, PLUG-AS-IS, MEMBER NONE-FILLED, OBLIG as expected (run 2 of 3)
+# B14a SPECIES results: LEAN ALL-AS-STATED under amendment 3 (literal reading: L2 NOT-DECIDED), EXTEND-NO-EDIT, PLUG-AS-IS, MEMBER NONE-FILLED by script (by-hand second reading owed), OBLIG as expected (run 2 of 3)
 
 2026-12-19 (shell clock). Stake `B14A_SPECIES_STAKE.md`, frozen at `19c80c220138ff042dc935a9619c63285b2a9d71`
 (committed alone; its sha256 `ea578f6c...0e9d5d` is the same blob as in the freeze commit). Amendments 1 (`06cc3421`),
@@ -7,15 +7,25 @@
 (alone), PLUG commit `2f5910ec`, gate tally `dd807c17`. Written by the forward study (Claude) from the run; no person
 has reviewed this result.
 
+**A proof check of answers seen before the freeze, not forward evidence.** Every expected answer was set after a look
+before the freeze (stake section 11): the draft built, the probe's E3 to E5 built, the source text of `cone_within`
+was read, and MEMBER's ties were counted (its 8 premise or test records were not read against the phrase list). Each
+answer equals its expected answer. Only an instrument fault could have changed LEAN, EXTEND and PLUG.
+
 ## The result
 
 **All 13 statements L1 to L13 build as staked, G4 reads each SAME, and each prints no axiom beyond `propext`,
-`Classical.choice`, `Quot.sound` (L2 prints none): LEAN ALL-AS-STATED under amendment 3. `Species.lean` has the same
-blob `1a818cac` at the two generation commits, E1 to E5 build and read SAME, and L1 to L10 read SAME at generation 1:
-EXTEND-NO-EDIT. ConeQuant's `cone_within` and `cone_within_uniform` carry 0 instance binders, and the four fixed terms
-elaborate at `Species` and at `Bare`: PLUG-AS-IS. member_check reads both members OWED (6 and 2 records examined, none
-with standing, 0 of 9 and at most 1 of 7 criterion lines met) and the set NONE-FILLED, the same bytes on two
-checkouts. OBLIG: item 1 OWED-TO B5, B8; item 2 OWED-TO B9, B10; item 3 MET; item 4 RULING-OWED.**
+`Classical.choice`, `Quot.sound` (L2 prints none): LEAN ALL-AS-STATED under amendment 3 (literal reading: L2
+NOT-DECIDED). `Species.lean` has the same blob `1a818cac` at the two generation commits, E1 to E5 build and read SAME,
+and L1 to L10 read SAME at generation 1: EXTEND-NO-EDIT. E1 and E2 apply the generic lemmas L7 and L8, E3 applies
+main's generic `cone_iff_cross`, and all five run on a placeholder `Probe`; in the stake's own words, EXTEND is close to
+a property of `Sum` (stake :723). ConeQuant's `cone_within` and `cone_within_uniform` carry 0 instance binders, and the
+four fixed terms elaborate at `Species` and at `Bare`: PLUG-AS-IS (binder-freeness of a theorem quantified over any
+`S`; no hypothesis of the plug is met, since no member's `x`, `t` or `D` exists: OBLIG item 2). member_check reads both
+members OWED by script: none of the 6 and 2 premise or test records tied by task field has standing (each is held
+`reported`); none meets a B5 criterion line; one meets one B8 line. The set reads NONE-FILLED, the same bytes on two
+checkouts; it is the conjunction of two lone-member answers, and the pair was never read as a pair. The by-hand second
+reading is owed. OBLIG: item 1 OWED-TO B5, B8; item 2 OWED-TO B9, B10; item 3 MET; item 4 RULING-OWED.**
 
 ConeQuant arrived between the two passes of this run: the first pass ran gates G0 to G6 with ConeQuant absent; main,
 holding `lean/CIRISHolon/ConeQuant.lean` (B16a), was merged into this branch at `3904cb58`; the second pass built
@@ -23,10 +33,10 @@ holding `lean/CIRISHolon/ConeQuant.lean` (B16a), was merged into this branch at 
 
 | rule | answer | expected (section) | reads |
 |---|---|---|---|
-| LEAN | ALL-AS-STATED (1 of 3), read under amendment 3; the literal word of 4.1 gives the tuple (AS-STATED, NOT-DECIDED, AS-STATED x 11) | ALL-AS-STATED | `local_route_gen0.log`: Species, SpeciesCopies exit 0, no `sorry`; G4 13 of 13 SAME; AxiomAudit exit 0 (5651 declarations); `read_axioms.log`: L1, L3 to L13 list the three; L2 lists none |
-| EXTEND | EXTEND-NO-EDIT (1 of 3) | EXTEND-NO-EDIT | `blob_check_real.log`: BLOBS EQUAL, `1a818cac2e3d` at `825e74db` and `ad140736`; `local_route_gen1.log`: SpeciesGen1 exit 0, E1 to E5 SAME (5 of 5), L1 to L10 SAME (0 differences) |
-| PLUG | PLUG-AS-IS (1 of 3), present branch (ConeQuant arrived between the passes) | NOT-DECIDED with ConeQuant absent; PLUG-AS-IS when present | `local_route_plug.log`: `cone_within` 0 instance binders, `cone_within_uniform` 0; SpeciesPlug exit 0 (fixed terms at `Species`), PLUG1, PLUG2 SAME; BinderCheck exit 0 (fixed terms at `Bare`) |
-| MEMBER | charged OWED, transverse OWED; set NONE-FILLED (read twice, bytes equal) | NONE-FILLED | `MEMBER_read_A.txt` = `MEMBER_read_B.txt` (sha256 `575b0727...0f39`); ties 18 and 9, premise or test 6 and 2, examined 6 and 2, left out 0 |
+| LEAN | ALL-AS-STATED (1 of 3) under amendment 3 (literal reading: L2 NOT-DECIDED); the literal word of 4.1 gives the tuple (AS-STATED, NOT-DECIDED, AS-STATED x 11); the ruling is open, the research lead's | ALL-AS-STATED | `local_route_gen0.log`: Species, SpeciesCopies exit 0, no `sorry`; G4 13 of 13 SAME; AxiomAudit exit 0 (5651 declarations); `read_axioms.log`: L1, L3 to L13 list the three; L2 lists none |
+| EXTEND | EXTEND-NO-EDIT (1 of 3); generic lemmas on a placeholder, close to a property of `Sum` (stake :723) | EXTEND-NO-EDIT | `blob_check_real.log`: BLOBS EQUAL, `1a818cac2e3d` at `825e74db` and `ad140736`; `local_route_gen1.log`: SpeciesGen1 exit 0, E1 to E5 SAME (5 of 5), L1 to L10 SAME (0 differences) |
+| PLUG | PLUG-AS-IS (1 of 3), present branch (ConeQuant arrived between the passes); binder-freeness only: no hypothesis of the plug is met (OBLIG item 2) | NOT-DECIDED with ConeQuant absent; PLUG-AS-IS when present | `local_route_plug.log`: `cone_within` 0 instance binders, `cone_within_uniform` 0; SpeciesPlug exit 0 (fixed terms at `Species`), PLUG1, PLUG2 SAME; BinderCheck exit 0 (fixed terms at `Bare`) |
+| MEMBER | by script: charged OWED, transverse OWED; set NONE-FILLED (read twice, bytes equal); each member read alone, the pair never read as a pair; the by-hand second reading is owed | NONE-FILLED | `MEMBER_read_A.txt` = `MEMBER_read_B.txt` (sha256 `575b0727...0f39`); ties 18 and 9, premise or test 6 and 2, examined 6 and 2, left out 0 |
 | OBLIG | 1 OWED-TO B5, B8; 2 OWED-TO B9, B10; 3 MET; 4 RULING-OWED (1 of 3, by hand) | the same four | by hand at `7205e131`, below |
 
 ## How each rule was read (section 4, the stake's words)
@@ -46,20 +56,39 @@ holding `lean/CIRISHolon/ConeQuant.lean` (B16a), was merged into this branch at 
   | L2 | `Species.forall_iff` | none | AS-STATED | NOT-DECIDED (L2 has no type variable, so no ADDED form exists) |
   | L3 to L13 | `empty_cone_vacuous` ... `Copies.slow_member_eps` | the three, each | AS-STATED | AS-STATED |
 
+  What the statements are about. L1 counts two constructors (`rfl`). L3 is about `Empty`, not `Species`. L4 to L6
+  (`Species.lean:103-135`) carry the content about `Species`: L5 refuses a lone member, L6 is `cone_iff_cross` at
+  `S := Species`. L7 to L10 (`Species.lean:140-177`) are generic over any type and say nothing of `Species`. L11 to
+  L13 are on copies (`SpeciesCopies.lean:16-22`) and not on ConeQuant's definitions (`ConeQuant.lean:33`): the text is
+  identical, no theorem links them, and their restatement on ConeQuant is owed (Owed, item 3).
+
   The second instrument also proves L2 with no axiom (`G7_second.log`). Amendment 3 flags this for the research
   lead: the literal word would grade L2 NOT-DECIDED because its proof uses fewer axioms. Both grades stand side by
-  side here; the answer under the amendments is ALL-AS-STATED.
+  side here; the answer under the amendments is ALL-AS-STATED. Amendment 3 was written at 02:40, after the second
+  instrument's axiom lists were seen (`d6e3f03e`, 02:14); it says so. Its sentence "Nothing else in the stake
+  changes" holds for the text; the grade of one statement moves under the literal reading. That is the open ruling
+  for the research lead (Owed, item 4).
 - **EXTEND (4.2), at the generation-1 commit.** Blob ids equal (EXTEND-EDIT does not fire). E1 to E5 build as
   stated: SpeciesGen1 exit 0, no `sorry`, G4 5 of 5 SAME (EXTEND-ADDED and EXTEND-FAILS do not fire). G4 reads L1 to
   L10 SAME at `ad140736`: 0 differences. EXTEND-NO-EDIT. E5 (`gen1_reader`) prints no axiom; EXTEND reads builds,
   not axioms, so the literal and amended words give the same answer. G4's count over the two files is 18, the bar.
+  What carries it: E1 is L7 at `Sum.inl`, E2 is L8, E3 is main's generic `cone_iff_cross` with the binder split by
+  hand, E4 is `rfl`, and E5's reader is defined by fiat (`SpeciesGen1.lean:44-48`, `rfl`). `Probe` is a placeholder
+  (`SpeciesGen1.lean:13`). L1 to L10 reading SAME follows from the equal blob. A failing extension would be a changed
+  blob or an E line that fails. No plant is a failing extension: G3's plant changes one comment byte (BLOBS DIFFER)
+  and G4's plant is the `[Nonempty P]` copy (DIFFERENCE). The plants show only that the instruments see an edit.
 - **PLUG (4.3), at the PLUG commit.** ConeQuant.lean is in the built library (`lake build CIRISHolon` exit 0,
   `after_merge_build.log`; the local route built SpeciesPlug against it). G5 on the built constants:
   `CIRISHolon.ConeQuant.cone_within` 0 instance binders, `cone_within_uniform` 0 (PLUG-ADDED does not fire). The
   fixed terms elaborate: `species_cone_within`, `species_cone_within_uniform` in `SpeciesPlug.lean` exit 0, no
   `sorry`, pinned in the audit (exit 0, 6740 declarations), the three axioms each; `bare_cone_within`,
   `bare_cone_within_uniform` in `BinderCheck.lean` exit 0 at `Bare` (no instance). PLUG-FAILS does not fire.
-  PLUG-AS-IS. G4 at the PLUG commit: 13 + 5 + 2 = 20, the bar.
+  PLUG-AS-IS. G4 at the PLUG commit: 13 + 5 + 2 = 20, the bar. This is binder-freeness only. `cone_within` takes
+  `{S : Type*}` with no instance (`ConeQuant.lean:179`), so any type elaborates by instantiation; the `Bare` terms
+  repeat the binder count. G5's plant shows that the instrument lists a binder; no plant makes a fixed term fail to
+  elaborate. No hypothesis of the plug is met: no member's `x`, `t` or `D` exists (OBLIG item 2), and the types allow
+  an instantiation on an unfilled slot (stake :514, :720). `local_route_plug.log` line 2 prints one dirty path under
+  `lean/` and `b14a_runs/` at the PLUG commit; the log does not name it.
 - **MEMBER (4.4, amendment 2).** member_check at CIRISHolon `7205e131` and CIRISStudy `77074cff`: the checker read
   11185 records (7203 hold, 3445 pending, 537 fail), so NOT-READ does not fire. Both GANTT rows carry every frozen
   quote verbatim. Charged (B5): 18 ties (background 2, limit 10, premise 5, test 1); 6 premise or test statements, 6
@@ -70,6 +99,13 @@ holding `lean/CIRISHolon/ConeQuant.lean` (B16a), was merged into this branch at 
   twice, on this worktree and on a `git archive` checkout of the same two commits: the outputs are byte-equal
   (`MEMBER_read.log`). Under the set condition as sealed (a `place` ground) the answer is the same: the set condition
   is reached only when both members are FILLED-BY-WORDS, and neither is.
+  What this reading is. It is by script. The records are tied by the use record's `task` field, the earlier authors'
+  tagging, under the frozen task match. All 8 examined records are held `reported`, so none has standing; the counts
+  of criterion lines are a property of those tagged records, not of the poles. The 10 and 5 limit ties say attempts
+  were NOT-READ or contradicted; OWED does not separate "not yet identified" from "attempted and refuted". Each member
+  is read alone, and the set's answer is the conjunction of two lone answers. The joint run is looked at only when both
+  are FILLED-BY-WORDS (stake :473-477), so no record about the pair was searched for: the pair was never read as a pair
+  (M-LONE-READ-FOR-A-JOINT, M-JOINT-NOT-MEASURED). The by-hand second reading (section 9) is owed (Owed, item 1).
 - **OBLIG (4.5), by hand at `7205e131`.** Item 1: no committed census of gapless poles under the forced reader (a
   search of the tree for one finds none outside this task's own files): OWED-TO B5, B8; recorded beside it, the
   reader is declared (`Species.reader`, `Species.lean:62`) and the seven corners carry their reason
@@ -77,16 +113,26 @@ holding `lean/CIRISHolon/ConeQuant.lean` (B16a), was merged into this branch at 
   B10. Item 3: `pairCase` is defined in `Species.lean` (`:73`, `measuredApart`): MET; whether `S` holds one cross
   equation of content or two is OWED-TO B8, B10, B13. Item 4: no value of `F` with a derivation is committed; `F` is
   M4's and underived: RULING-OWED; `species_cone_within_uniform` now states the form.
+- **The reader is a constant (M-READER-LEFT-OUT).** `Species.reader := fun _ => Reader.forcedFixedStart`
+  (`Species.lean:62`), and E5 is `rfl`. "Same reader" is a tag in the definition, not a shared object and not a
+  measured fact. The set cannot show that any member was read by the forced reader; that is checked in records, by
+  words only (stake :716-717).
 
 ## G7: the two instruments compared (section 9)
 
-The second instrument (`second_blind/SpeciesIndep.lean`, written blind at `d6e3f03e`) proves L1 to L13 and E1 to E5
+The second instrument (`second_blind/SpeciesIndep.lean`) was written by a separate agent at `d6e3f03e`; what it opened
+is not recorded. It covers L, E and the G0 refutation only (not the blob test, PLUG's present branch, MEMBER or
+OBLIG). It proves L1 to L13 and E1 to E5
 with no added hypothesis (exit 0, no `sorry`, no axiom outside the three; L2 and E5 none) and refutes the G0 plant
 with `B14aSecond.G0_plant_refuted`. Its grades against the first's: L1 to L13 AS-STATED in both (AGREE); E1 to E5
 build in both, so EXTEND's build branch agrees (the blob and G4 parts are the first instrument's alone); PLUG: the
 first reads PLUG-AS-IS, the second NOT-DECIDED (it was briefed before ConeQuant arrived). That difference is reported,
 not resolved; a blind second account of the four fixed terms is owed (amendment 4 item 7). Taken as generated, not
 re-checked: that the second's statements are the staked types (no `#stmt_check` was run on the `B14aSecond` names).
+The independent reader observed that its L3 to L5 proofs closely match `Species.lean:99-119` (`⟨hc, fun s => s.elim⟩`,
+`h.common Species.charged 0 0`, `h.common Species.transverse 0 0`). That is a natural convergence, and it is also what
+a seen draft would give. Its blindness is unverified: no brief is committed and it sat in a tree that held
+`SpeciesDraft.lean`. Every AGREE in this section rests on that unverified blindness.
 
 ## Runs
 
@@ -160,7 +206,9 @@ draft built, the probe's E3 to E5, the source text of `cone_within`); amendment 
 while the instrument was built; the first pass's blob check printed BLOBS EQUAL before this read; amendment 2 saw the
 set's NONE-FILLED in two scenarios; section 4.5 grades OBLIG's items from the record it read at the freeze.
 Amendment 2 (MEMBER's joint run) and amendment 3 (the axiom word) changed rules after a look; the comparisons to the
-rules as sealed stay beside those to the rules as amended.
+rules as sealed stay beside those to the rules as amended. Amendment 2 is inert for this answer: the set condition is
+reached only when both members are FILLED. Amendment 3 was written after the second instrument's axiom lists were
+seen, and it moves L2's grade under the literal reading: the ruling is open, the research lead's.
 
 ## Which later task takes which outcome (section 6)
 
@@ -183,8 +231,70 @@ and 2 to B5, B8, B9, B10; item 4 to the research lead.
 5. Runs 1 and 3 (CI), on the research lead's push.
 6. `CAMPAIGNS.md` in the same batch (section 13): a root document, left to the research lead.
 
+## What this does not show
+
+From the stake's section 16 (:712-732) and the independent read:
+
+- No pole is identified. `Species.charged` and `Species.transverse` name slots, not particles.
+- No member's `x`, `t` or `D` exists. No `R_s`, no `D_s`, no pair `ZE`, `ZB` and no joint of the members' reads is
+  measured.
+- `Species` is not shown complete: no census of gapless poles under the forced reader is on record (OBLIG item 1).
+- The types do not check the reader, the pair case or the left-out tags. The reader is a constant in the definition.
+- The set holds one cross equation of content under `measuredApart`, not two.
+- PLUG shows binder-freeness, not that any hypothesis of the plug can be met. The types allow B16 to instantiate an
+  unfilled slot.
+- EXTEND is not a property of the physics. It tests the library file and L1 to L10 only; downstream B14 and B16
+  statements are restated at each generation. No plant is a failing extension.
+- A new generation's content cannot be built from earlier reads plus a new one; it is one joint run over the whole.
+- The `eps_s` are not independent: they share the pair's error.
+- The set statement has no content without one `F` fixed before the read; `F` is underived.
+- MEMBER's phrase match does not identify a pole, and J3 is not read by it. The pair was never read as a pair. The
+  by-hand second reading is owed.
+- L7 to L10 say nothing of `Species`. L11 to L13 are on copies, not on ConeQuant's definitions.
+- The second instrument's blindness is unverified, and it does not cover PLUG's present branch, MEMBER or OBLIG.
+- These answers were seen before the freeze. This is a proof check, not forward evidence.
+- CI has not run: runs 1 and 3 wait on the research lead's push.
+- No chance is given for any answer.
+
 ## Taken as generated, not re-checked
 
 - The gate logs of the two passes (`dd807c17` and earlier), the amendments and the merge-check logs: read, not rerun.
 - The second instrument's return and its statements' types.
 - Sections 0, 11 and 14 of the stake, as they stand there.
+
+## Corrections after the independent read
+
+The read: `/private/tmp/claude-501/s/948155736116/scratchpad/b14a-read/READ.md` (verdict AMEND WORDING; scratch, not
+committed). Each correction was checked against what it cites before it was applied. No number, no rule's answer and
+no gate result changed.
+
+1. Title. Old: "LEAN ALL-AS-STATED, EXTEND-NO-EDIT, PLUG-AS-IS, MEMBER NONE-FILLED, OBLIG as expected". New: "LEAN
+   ALL-AS-STATED under amendment 3 (literal reading: L2 NOT-DECIDED), EXTEND-NO-EDIT, PLUG-AS-IS, MEMBER NONE-FILLED
+   by script (by-hand second reading owed), OBLIG as expected". Applied as written.
+2. The result, EXTEND. Old: "E1 to E5 build and read SAME, and L1 to L10 read SAME at generation 1: EXTEND-NO-EDIT."
+   New: the same, then "E1 and E2 apply the generic lemmas L7 and L8, E3 applies main's generic `cone_iff_cross`, and
+   all five run on a placeholder `Probe`; in the stake's own words, EXTEND is close to a property of `Sum` (stake
+   :723)." Applied tighter: the read's "E1 to E5 use the generic lemmas L7 to L9" does not hold. E3 is proved from
+   `cone_iff_cross`, not L9; E4 and E5 are `rfl` (`SpeciesGen1.lean:16-48`).
+3. The result, MEMBER. Old: "6 and 2 records examined, none with standing, 0 of 9 and at most 1 of 7 criterion lines
+   met". New: "none of the 6 and 2 premise or test records tied by task field has standing (each is held `reported`);
+   none meets a B5 criterion line; one meets one B8 line. ... it is the conjunction of two lone-member answers, and the
+   pair was never read as a pair. The by-hand second reading is owed." Applied tighter: the read says "the 6 and 2
+   records tied by task field"; 18 and 9 are tied, 6 and 2 are the premise or test records examined
+   (`MEMBER_read_A.txt`).
+4. PLUG-AS-IS, in the result and the table. Old: "PLUG-AS-IS". New: "PLUG-AS-IS (binder-freeness of a theorem
+   quantified over any `S`; no hypothesis of the plug is met, since no member's `x`, `t` or `D` exists: OBLIG item
+   2)". Applied.
+5. The L3 to L13 row. Old: the row alone. New: a paragraph under the table: L7 to L10 are generic over any type; L11 to
+   L13 are on copies (`SpeciesCopies.lean:16-22`), not on ConeQuant's definitions (`ConeQuant.lean:33`). Applied, with
+   L3 (about `Empty`) and the content-bearing L4 to L6 named.
+6. G7. Old: "written blind at `d6e3f03e`". New: "written by a separate agent at `d6e3f03e`; what it opened is not
+   recorded. It covers L, E and the G0 refutation only", with the reader's observation on L3 to L5 and "every AGREE in
+   this section rests on that unverified blindness". Applied.
+7. A section "What this does not show". Old: none. New: the section above, from stake :712-732 and the read. Applied.
+
+Also added at the lead's direction: the head line "a proof check of answers seen before the freeze, not forward
+evidence"; LEAN's literal reading in the result and the table; amendment 3 as the open ruling (LEAN and Sealing);
+EXTEND's plants as instruments that see an edit, not failing extensions; MEMBER's reading by script, standing, tagging
+and pair; the reader as a constant (M-READER-LEFT-OUT). Two citations in the read were wrong and are corrected here:
+the set condition is at stake :473-477, not :445-452; E5's reader is at `SpeciesGen1.lean:44-48`, not :48-51.

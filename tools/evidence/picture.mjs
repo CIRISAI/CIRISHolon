@@ -2,6 +2,7 @@
 // (path.mjs), so it is computed from the plan in the tree given. One self-contained SVG: no script, no external
 // request. Optional: a column of claims that need work (from a delta file), joined to the tasks that cover them.
 import fs from "node:fs";
+import { RAG, RAG_TINT } from "./taskpic.mjs";
 import path from "node:path";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -12,17 +13,17 @@ export const STYLE = {
   "met": { fill: "#1f4e79", text: "#ffffff", glyph: "✓", dash: "", stroke: "#0b2239" },
   "part done": { fill: "#5b8fc7", text: "#ffffff", glyph: "◐", dash: "", stroke: "#1f4e79" },
   "planned, not run": { fill: "#b9d3ee", text: "#10263d", glyph: "○", dash: "5 3", stroke: "#1f4e79" },
-  "not started": { fill: "#eef3f9", text: "#10263d", glyph: "·", dash: "", stroke: "#5b7894" },
-  "blocked": { fill: "url(#hatch)", text: "#10263d", glyph: "⊘", dash: "", stroke: "#5b7894" },
-  "not re-evaluated": { fill: "#ffffff", text: "#10263d", glyph: "", dash: "2 3", stroke: "#8a9aab" },
+  "not started": { fill: "#eef3f9", text: "#10263d", glyph: "·", dash: "5 3", stroke: "#5b7894" },
+  "blocked": { fill: "url(#hatch)", text: "#10263d", glyph: "⊘", dash: "2 3", stroke: "#5b7894" },
+  "not re-evaluated": { fill: "#ffffff", text: "#10263d", glyph: "", dash: "1 4", stroke: "#8a9aab" },
 };
 // a leg's drawn weight: colour and dash by its class, width by the experiments under it (legs.mjs)
 export const LEG_STYLE = {
-  "thick green": { stroke: "#1b7837", fill: "#d9f0d3", dash: "", base: 5, per: 0.8 },
-  "medium green": { stroke: "#5aae61", fill: "#eef8ea", dash: "", base: 2, per: 0.6 },
-  "amber, against": { stroke: "#b35806", fill: "#fde0c5", dash: "", base: 1.2, per: 0.4 },
-  "amber": { stroke: "#e08214", fill: "#fff1dc", dash: "", base: 1.2, per: 0.4 },
-  "red": { stroke: "#b2182b", fill: "#fbe3e5", dash: "6 4", base: 1.4, per: 0 },
+  "thick green": { stroke: RAG.G, fill: RAG_TINT.G, dash: "", base: 5, per: 0.8, rag: "G" },
+  "medium green": { stroke: RAG.G, fill: RAG_TINT.G, dash: "", base: 2, per: 0.6, rag: "G" },
+  "amber, against": { stroke: RAG.A, fill: RAG_TINT.A, dash: "", base: 1.8, per: 0.4, rag: "A" },
+  "amber": { stroke: RAG.A, fill: RAG_TINT.A, dash: "", base: 1.2, per: 0.4, rag: "A" },
+  "red": { stroke: RAG.R, fill: RAG_TINT.R, dash: "6 4", base: 1.4, per: 0, rag: "R" },
   "grey": { stroke: "#878787", fill: "#f2f2f2", dash: "1.5 3", base: 1.4, per: 0 },
 };
 const styleOf = (w) => STYLE[Object.keys(STYLE).find((k) => w.startsWith(k))] || STYLE["not re-evaluated"];
@@ -132,7 +133,7 @@ export function picture(v, opts = {}) {
   // edges the proposal removes, drawn faint red and dotted where both ends are drawn
   if (v.proposal) for (const [a, b] of v.proposal.removed) if (pos.has(a) && pos.has(b)) {
     const pa = pos.get(a), pb = pos.get(b), x1 = pa.x + boxW, y1 = pa.y + boxH / 2, x2 = pb.x, y2 = pb.y + boxH / 2, mx = (x1 + x2) / 2;
-    o.push(`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 2},${y2}" fill="none" stroke="#b2182b" stroke-width="1.6" stroke-opacity="0.6" stroke-dasharray="2 4"/>`);
+    o.push(`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 2},${y2}" fill="none" stroke="#5b3f8c" stroke-width="1.6" stroke-opacity="0.6" stroke-dasharray="2 4"/>`);
   }
   for (const [a, b] of edges) {
     const pa = pos.get(a), pb = pos.get(b);
@@ -150,6 +151,7 @@ export function picture(v, opts = {}) {
     const sub = words.length > 15 ? words.slice(0, 14) + "…" : words;
     o.push(`<g><title>${esc(`${t.id}: ${t.title}\nstanding: ${t.standing.words}\nneeds: ${t.requires.join(", ") || "nothing"}\nstatements tied: ${t.graph.statements}`)}</title>`);
     o.push(`<rect x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}" rx="5" fill="${s.fill}" stroke="${onChain ? "#111" : s.stroke}" stroke-width="${through(t.id) === nL ? 3 : onChain ? 2 : 1.2}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""}/>`);
+    if (/^part done/.test(t.standing.words)) o.push(`<rect x="${p.x + 3}" y="${p.y + 3}" width="${boxW - 6}" height="${boxH - 6}" rx="3" fill="none" stroke="#ffffff" stroke-width="1.2"/>`);
     o.push(`<text x="${p.x + 6}" y="${p.y + 15}" font-size="13" font-weight="bold" fill="${s.text}">${esc(t.id)}</text>`);
     o.push(`<text x="${p.x + boxW - 6}" y="${p.y + 15}" font-size="13" text-anchor="end" fill="${s.text}">${esc(s.glyph)}</text>`);
     o.push(`<text x="${p.x + 6}" y="${p.y + 31}" font-size="11" fill="${s.text}">${esc(sub)}</text>`);
@@ -165,20 +167,20 @@ export function picture(v, opts = {}) {
     o.push(`<g><title>${esc(g.items.map((c) => `line ${c.line} [${c.verdict}, ${c.class}; tasks ${c.tasks.join(", ") || "none"}]: ${c.claim}`).join("\n"))}</title>`);
     const ls = g.leg ? LEG_STYLE[g.leg] : null;
     const lw = ls ? ls.base + ls.per * Math.max(...g.items.map((c) => c.width || 1)) : 1;
-    if (ls) o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${ls.fill}" stroke="${ls.stroke}" stroke-width="${Math.min(3, lw)}"${ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`);
-    else o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${g.key === "missing" ? "#fde7e7" : "#fff7e0"}" stroke="${g.key === "missing" ? "#a4161a" : "#b8860b"}" stroke-width="${g.key === "missing" ? 2 : 1}"${g.apart ? ' stroke-dasharray="5 3"' : ""}/>`);
+    if (ls) o.push(`<rect${ls.rag ? ` data-s="${ls.rag}"` : ""} x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${ls.fill}" stroke="${ls.stroke}" stroke-width="${Math.min(3, lw)}"${ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`);
+    else o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${g.key === "missing" ? "#ece6f5" : "#f4f4f6"}" stroke="${g.key === "missing" ? "#5b3f8c" : "#555555"}" stroke-width="${g.key === "missing" ? 2 : 1}"${g.apart ? ' stroke-dasharray="5 3"' : ""}/>`);
     o.push(`<text x="${g.x + 6}" y="${g.y + 16}" font-size="12" fill="#222">${esc(label)}</text>`);
-    if (g.identified) o.push(`<rect x="${g.x + w - 30}" y="${g.y + 4}" width="24" height="16" rx="3" fill="#ffffff" stroke="#1b7837"/><text x="${g.x + w - 18}" y="${g.y + 16}" font-size="11" font-weight="bold" text-anchor="middle" fill="#1b7837">id</text>`);
+    if (g.identified) o.push(`<rect x="${g.x + w - 30}" y="${g.y + 4}" width="24" height="16" rx="3" fill="#ffffff" stroke="#5b3f8c"/><text x="${g.x + w - 18}" y="${g.y + 16}" font-size="11" font-weight="bold" text-anchor="middle" fill="#5b3f8c">id</text>`);
     if (g.apart) o.push(`<text x="${g.x + 6}" y="${g.y + 32}" font-size="11" fill="#555">${esc(g.items.slice(0, 3).map((c) => `l.${c.line}`).join(", ") + (n > 3 ? " …" : ""))} (${esc(kinds)})</text>`);
     o.push(`</g>`);
-    for (const t of g.tasks) { const p = pos.get(t); o.push(`<path d="M${g.x + w},${g.y + h / 2} C${(g.x + w + p.x) / 2},${g.y + h / 2} ${(g.x + w + p.x) / 2},${p.y + boxH / 2} ${p.x},${p.y + boxH / 2}" fill="none" stroke="${ls ? ls.stroke : "#b8860b"}" stroke-width="${lw}" stroke-opacity="${ls ? (/green/.test(g.leg) ? 0.85 : 0.6) : 0.45}"${ls && ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`); }
+    for (const t of g.tasks) { const p = pos.get(t); o.push(`<path${ls && ls.rag ? ` data-s="${ls.rag}"` : ""} d="M${g.x + w},${g.y + h / 2} C${(g.x + w + p.x) / 2},${g.y + h / 2} ${(g.x + w + p.x) / 2},${p.y + boxH / 2} ${p.x},${p.y + boxH / 2}" fill="none" stroke="${ls ? ls.stroke : "#b8860b"}" stroke-width="${lw}" stroke-opacity="${ls ? (/green/.test(g.leg) ? 0.85 : 0.6) : 0.45}"${ls && ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`); }
   }
   // legend, bottom left
   let lx = 14, ly = H - 120 - (claims && claims.legs ? 130 : 0);
   if (claims && claims.legs) {
     o.push(`<text x="${lx}" y="${ly}" font-size="12" font-weight="bold" fill="#111">Legs: each claim on the route, joined to its task, drawn by what is consolidated under it (fixed rules, computed; line width = different experiments, capped)</text>`);
-    (claims.rules || []).forEach(([k, r], i) => { const st = LEG_STYLE[k] || LEG_STYLE["thick green"], yy = ly + 18 + i * 17;
-      if (!LEG_STYLE[k]) o.push(`<rect x="${lx + 50}" y="${yy - 12}" width="22" height="14" rx="3" fill="#fff" stroke="#1b7837"/><text x="${lx + 61}" y="${yy - 1}" font-size="10" font-weight="bold" text-anchor="middle" fill="#1b7837">id</text>`); o.push(`<line x1="${lx}" y1="${yy - 4}" x2="${lx + 46}" y2="${yy - 4}" stroke="${st.stroke}" stroke-width="${st.base + st.per * 2}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/><text x="${lx + (LEG_STYLE[k] ? 54 : 78)}" y="${yy}" font-size="12" fill="#222">${esc(`${k}: ${r}`)}</text>`); });
+    (claims.rules || []).forEach(([k, r], i) => { const st = LEG_STYLE[k] || LEG_STYLE["thick green"], yy = ly + 18 + i * 17, ds = st.rag ? ` data-s="${st.rag}"` : "";
+      if (!LEG_STYLE[k]) o.push(`<rect x="${lx + 50}" y="${yy - 12}" width="22" height="14" rx="3" fill="#fff" stroke="#5b3f8c"/><text x="${lx + 61}" y="${yy - 1}" font-size="10" font-weight="bold" text-anchor="middle" fill="#5b3f8c">id</text>`); o.push(`<line${ds} x1="${lx}" y1="${yy - 4}" x2="${lx + 46}" y2="${yy - 4}" stroke="${st.stroke}" stroke-width="${st.base + st.per * 2}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/><text x="${lx + (LEG_STYLE[k] ? 54 : 78)}" y="${yy}" font-size="12" fill="#222">${esc(`${k}: ${r}`)}</text>`); });
     ly += 130;
   }
   o.push(`<text x="${lx}" y="${ly}" font-size="12" font-weight="bold" fill="#111">Standing (re-evaluation record, else the plan's row)</text>`);
@@ -195,7 +197,7 @@ export function picture(v, opts = {}) {
   if (v.proposal) {
     ly += 24;
     o.push(`<line x1="${lx}" y1="${ly}" x2="${lx + 40}" y2="${ly}" stroke="#2166ac" stroke-width="1.8" stroke-dasharray="7 3"/><text x="${lx + 48}" y="${ly + 4}" font-size="12" fill="#222">an edge the proposal adds (${v.proposal.added.length})</text>`);
-    o.push(`<line x1="${lx + 300}" y1="${ly}" x2="${lx + 340}" y2="${ly}" stroke="#b2182b" stroke-width="1.6" stroke-dasharray="2 4"/><text x="${lx + 348}" y="${ly + 4}" font-size="12" fill="#222">an edge of the tree's table the proposal removes (${v.proposal.removed.length})</text>`);
+    o.push(`<line x1="${lx + 300}" y1="${ly}" x2="${lx + 340}" y2="${ly}" stroke="#5b3f8c" stroke-width="1.6" stroke-dasharray="2 4"/><text x="${lx + 348}" y="${ly + 4}" font-size="12" fill="#222">an edge of the tree's table the proposal removes (${v.proposal.removed.length})</text>`);
     o.push(`<text x="${lx + 720}" y="${ly + 4}" font-size="12" font-weight="bold" fill="#2166ac">${esc(`A proposal from ${v.proposal.source || "an overrides file"}, not the tree's plan: ${v.proposal.treeLayers} layers as the tree has it, ${v.layers} with it.`)}</text>`);
   }
   o.push(`<text x="${lx}" y="${ly + 30}" font-size="11" fill="#555">${esc(opts.foot || "")}</text>`);

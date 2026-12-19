@@ -95,7 +95,8 @@
  },
  "picture": {
   "delta": "steelman_gantt_delta.json",
-  "evaluation": "steelman_evaluation.json"
+  "evaluation": "steelman_evaluation.json",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
  },
  "clusters": {
   "about": "what --clusters and --claim need: the claim records' id prefix, names too generic to join on, the machines named in conditions, where the Lean tree and its duplicates list are",

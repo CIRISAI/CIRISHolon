@@ -14,6 +14,9 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --picture-task ID --png OUT.png   one task for an agent: what it stands on, its claims, what waits, what is on record
+//   --picture-lane NAME --png OUT.png one lane of the plan, titled boxes, readable at 1,500 px
+//   --task ID --brief  the picture's content as text, ending with the commands to request each item
 //   --plan-tree DIR    read GANTT.md from DIR, and the Lean files and pages from --tree
 //   --chain2           the short chain's page (END_TO_END_SHORT_2.md) by its groups, beside the legs citing each link
 //   --requires-overrides F.json   draw the path and picture with proposed Requires edges, labelled a proposal
@@ -40,6 +43,9 @@ import { picture, claimsFrom, writePicture } from "./picture.mjs";
 import { buildLegs, renderWeak } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
+import { buildBrief, renderBrief } from "./brief.mjs";
+import { taskPicture, lanePicture, renderPng } from "./taskpic.mjs";
+import { laneOf } from "./picture.mjs";
 import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -449,6 +455,10 @@ function main(argv) {
     else if (a === "--milestone") o.milestone = argv[++i];
     else if (a === "--requires-overrides") o.overrides = argv[++i];
     else if (a === "--plan-tree") o.planTree = path.resolve(argv[++i]);
+    else if (a === "--brief") o.brief = true;
+    else if (a === "--png") o.png = path.resolve(argv[++i]);
+    else if (a === "--picture-task") { o.q = "picture-task"; o.arg = argv[++i]; }
+    else if (a === "--picture-lane") { o.q = "picture-lane"; o.arg = argv[++i]; }
     else if (a === "--chain2") o.q = "chain2";
     else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
     else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
@@ -480,9 +490,34 @@ function main(argv) {
   const { m, E, ix } = load({ store, forward, tree, config });
   if (o.write && forward) writeGraph(path.join(forward, config.graph_file || "graph.jsonl"), E);
   let q, t;
-  if (o.q === "task") {
+  const pathOf = () => buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+  const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}; ${new Date().toISOString().slice(0, 10)}.`;
+  const pngOut = (svgFile, pic) => { fs.writeFileSync(svgFile, pic.svg); const r = o.png ? renderPng(svgFile, o.png, pic.width, pic.height, (config.picture || {}).chrome) : { png: null }; return r; };
+  if ((o.q === "task" && o.brief) || o.q === "picture-task") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    const B = buildBrief({ m, v, W, t: o.arg, tree, config });
+    if (B.missing) { process.stderr.write(`${B.missing}\n`); return 2; }
+    if (o.q === "picture-task") {
+      const pic = taskPicture(B, { drawn: drawnLine(v) });
+      const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`${o.arg}.svg`);
+      const r = pngOut(svgFile, pic);
+      q = { svg: svgFile, png: r.png, why: r.why || null, width: pic.width, height: pic.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height})${x.why ? `; no PNG: ${x.why}` : ""}.`];
+    } else { q = B; t = () => renderBrief(B, { forward }); }
+  }
+  else if (o.q === "picture-lane") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const pic = lanePicture(v, o.arg, laneOf(v), { drawn: drawnLine(v) });
+    if (pic.missing) { process.stderr.write(`${pic.missing}\n`); return 2; }
+    const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`lane.svg`);
+    const r = pngOut(svgFile, pic);
+    q = { svg: svgFile, png: r.png, width: pic.width, height: pic.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height}).`];
+  }
+  else if (o.q === "task") {
     let legs = null;
-    try { const v = buildPath({ tree, ix, config, forward }); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }
+    try { const v = pathOf(); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }
     q = { ...buildTask({ m, t: o.arg, tree, config, legs }), ties: qTask(ix, o.arg) }; t = (_ix, x) => renderTask(x);
   }
   else if (o.q === "record") { q = qRecord(ix, o.arg); t = tRecord; }
@@ -501,7 +536,8 @@ function main(argv) {
       subtitle: `x: dependency layer, computed from the Requires columns; y: lane, from the lanes table. Heavy: the longest chains. Hover a node for its row.`,
       foot: `Drawn by tools/evidence/graph.mjs from ${v.tree}${v.leanTree ? ` (plan) and ${v.leanTree} (Lean files and pages)` : ""}${claims ? `; ${claims.legs ? `legs: ${claims.items.length} claims on the route, weighed by legs.mjs (${Object.entries(claims.counts).map(([k, n]) => `${n} ${k}`).join(", ")}; ${claims.provedIdentified} of the thick green proved and identified)` : `claims that need work from ${claims.source} (${claims.items.length}, load-bearing or unmarked)`}` : ""}. Standings: ${v.standingsSource}.` });
     const html = writePicture(path.resolve(o.arg), pic.svg, `The plan to ${v.target}`);
-    q = { svg: path.resolve(o.arg), html, height: pic.height, width: pic.width, layers: v.layers, nodes: v.all.length, claims: claims ? claims.items.length : null, lanes: pic.lanes };
+    const pr = o.png ? renderPng(path.resolve(o.arg), o.png, pic.width, pic.height, (config.picture || {}).chrome) : null;
+    q = { svg: path.resolve(o.arg), html, png: pr ? pr.png : null, readableAt1500: false, note: "too many boxes to read at 1,500 px; use --picture-lane NAME for each lane", height: pic.height, width: pic.width, layers: v.layers, nodes: v.all.length, claims: claims ? claims.items.length : null, lanes: pic.lanes };
     t = (_ix, r) => [`Wrote ${r.svg} and ${r.html}: ${r.nodes} nodes on ${r.layers} layers, ${r.width} x ${r.height}${r.claims != null ? `, ${r.claims} claims` : ""}.`];
   }
   else if (o.q === "clusters" || o.q === "cluster") {

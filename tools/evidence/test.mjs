@@ -14,6 +14,9 @@ import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { parsePage2, identificationOf, compareChain } from "./chain2.mjs";
+import { cutWords, fitWords, buildBrief, renderBrief } from "./brief.mjs";
+import { taskPicture, lanePicture, RAG, RAG_TINT } from "./taskpic.mjs";
+import { laneOf } from "./picture.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -607,6 +610,46 @@ test("--chain2: the page by its groups, identifications matched to legs, links w
   assert.deepEqual(R.links[0].legs.map((g) => g.claim), ["steelman.l67.top_speed_is_light"]);
   assert.ok(R.noLeg.some((x) => /36 wells/.test(x)));
   assert.deepEqual(R.greenNoLink.map((g) => g.claim), ["steelman.l9.other"]);
+});
+
+test("labels: cut at a word with an ellipsis, marks dropped, a fallback for empty text, held under a width", () => {
+  assert.equal(cutWords("The **walk** takes the `third` pattern that moves with the read", 8), "The walk takes the third pattern that moves…");
+  assert.equal(cutWords("short and plain", 8), "short and plain");
+  assert.equal(cutWords("Prove the quantitative cone theorem: `", 8), "Prove the quantitative cone theorem");
+  assert.equal(cutWords("", 8, "", "the fallback name"), "the fallback name");
+  assert.equal(cutWords("Derive the encounter, at every occupancy", 3), "Derive the encounter…");
+  const f = fitWords("Derive the encounter rule at every occupancy of the lattice", 6, 24);
+  assert.ok(f.length <= 24 && f.endsWith("…") && !/\s…$/.test(f));
+  assert.ok(!fitWords("one two three", 6, 40).endsWith("…"));
+});
+
+// every element that uses a strength hue carries data-s; no other element does
+const ragLeaks = (svg) => { const hues = [...Object.values(RAG), ...Object.values(RAG_TINT)].map((h) => h.toLowerCase()); return (svg.match(/<[^>]+>/g) || []).filter((tag) => hues.some((h) => tag.toLowerCase().includes(h)) && !/data-s="[GAR]"/.test(tag)); };
+
+test("pictures: red, amber and green are used for strength marks only, each doubled by a letter", () => {
+  const ptree = path.join(root, "plan4"); w(path.join(ptree, "GANTT.md"), planText());
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  const W = { legs: [
+    { claim: "steelman.l1.a", says: "A proved thing about the walk and its beat", colour: "thick green", identified: true, tasks: ["D1"], theorems: ["F.t"], tied: [], against: [] },
+    { claim: "steelman.l2.b", says: "A thin thing", colour: "amber, against", tasks: ["D1"], theorems: [], tied: [{ id: "r.x" }], against: ["x qualifies y"] },
+    { claim: "steelman.l3.c", says: "An owed thing", colour: "red", tasks: ["D1"], theorems: [], tied: [], against: [] },
+    { claim: "steelman.l4.d", says: "A reading", colour: "grey", tasks: ["D1"], theorems: [], tied: [], against: [] }] };
+  const m = fakeModel([]);
+  const B = buildBrief({ m, v, W, t: "D1", tree: ptree, config: {} });
+  assert.deepEqual(B.legs.map((l) => l.rag), ["G", "A", "R", "grey"]);
+  assert.deepEqual(B.standsOn.direct.map((b) => b.id), ["C2", "D2a", "D2b"]);
+  assert.deepEqual(B.standsOn.further.map((b) => b.id), ["C1"]);
+  assert.ok(B.legs.every((l) => l.label && !/^steelman\./.test(l.label)));
+  const { svg } = taskPicture(B, { drawn: "fixture" });
+  assert.deepEqual(ragLeaks(svg), []);
+  for (const L of ["G", "A", "R"]) assert.match(svg, new RegExp(`data-s="${L}"[^>]*>(?:<[^>]+>)*?<text[^>]*>${L}</text>|>${L}</text>`));
+  assert.match(svg, />KEY</);
+  assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(svg)); // nothing below 16 px
+  const lane = lanePicture(v, v.lanes.length ? v.lanes[0].name : "x", laneOf(v), { drawn: "fixture" });
+  if (!lane.missing) assert.deepEqual(ragLeaks(lane.svg), []);
+  const over = picture(v, { claims: { legs: true, rules: [["thick green", "x"], ["amber", "y"], ["red", "z"], ["grey", "w"]], items: W.legs.map((l) => ({ line: 1, claim: l.claim, class: "c", verdict: l.colour, tasks: l.tasks, identified: l.identified, width: 1 })), counts: {}, provedIdentified: 1 } }).svg;
+  assert.deepEqual(ragLeaks(over), []);
+  assert.match(renderBrief(B).join("\n"), /TO REQUEST/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

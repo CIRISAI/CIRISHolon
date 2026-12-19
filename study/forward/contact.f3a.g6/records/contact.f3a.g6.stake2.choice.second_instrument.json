@@ -37,6 +37,13 @@
     }
    },
    "how": "the stake states this; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.fact.frame_fibres_scan"
+   },
+   "how": "frame_fibres.mjs is the float twin printed beside the exact read, gating nothing; taken as generated, not re-checked"
   }
  ]
 }

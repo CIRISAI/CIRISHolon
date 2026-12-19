@@ -25,6 +25,13 @@
     }
    },
    "how": "the stake states this; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.fact.frame_fibres_scan"
+   },
+   "how": "the float scan whose histogram and 131,072 triples the pencil was written to explain (seen first, sealed after); taken as generated, not re-checked"
   }
  ]
 }

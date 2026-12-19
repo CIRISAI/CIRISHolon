@@ -37,6 +37,13 @@
     }
    },
    "how": "the stake states this; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_n_walker.s4_2"
+   },
+   "how": "pair tests do not fix the set's term, so the scope is the pair and the set is handed on; taken as generated, not re-checked"
   }
  ]
 }

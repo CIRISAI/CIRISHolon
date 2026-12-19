@@ -25,6 +25,13 @@
     }
    },
    "how": "the stake states this; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.nu_derive1.s1"
+   },
+   "how": "no read in the record moves, so no binder may assume one does (section 5, item 6); taken as generated, not re-checked"
   }
  ]
 }

@@ -25,6 +25,20 @@
     }
    },
    "how": "the stake states this; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l805.kick_is_turn"
+   },
+   "how": "the leg the CONST and AFFL outcome qualifies without withdrawing; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.choice.what_f3b_and_b4_take"
+   },
+   "how": "the earlier attempt's hand-off, continued from and scoped to one application; taken as generated, not re-checked"
   }
  ]
 }

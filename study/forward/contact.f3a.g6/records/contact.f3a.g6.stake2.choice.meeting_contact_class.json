@@ -37,6 +37,13 @@
     }
    },
    "how": "the stake states this; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.proof.meeting_contact_kick_iff"
+   },
+   "how": "the draft's constant-W case, kept as the case A x y = delta(x, y)(W - 1); taken as generated, not re-checked"
   }
  ]
 }

@@ -57,6 +57,20 @@
     "record": "contact.f3a.g6.question"
    },
    "how": "the same task's question as written by an earlier attempt from the draft at 6604916a; this record is stake draft 2's form of it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.question"
+   },
+   "how": "the earlier attempt's question, continued from; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.drive_program1.s1_6"
+   },
+   "how": "the record's kick is a turn from one class of starts only, so the question asks for every mode; taken as generated, not re-checked"
   }
  ]
 }

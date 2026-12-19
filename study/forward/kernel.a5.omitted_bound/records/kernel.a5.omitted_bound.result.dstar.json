@@ -168,6 +168,41 @@
     "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_G0.log"
    },
    "how": "G0, run 2"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "c(d) is this bound's component with h_j enumerated where the guard admits and K2's hhat_j past it. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.definition.thing, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "the per-component 1e-6 release that d* is read against. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.choice.a4a_profile, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "what hhat_j is."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.choice.a4a_profile"
+   },
+   "how": "the A4a profile: L = 12, 18, 24, side 12, density 1/72, at most 20 labels with the binomial tail taken as generated."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.proof.return_bound_mono"
+   },
+   "how": "that the depth-d bound with hhat_j is at least the bound with h_j, which makes c(d) past the enumerated depths an upper bound."
   }
  ],
  "wrong_if": "A replay of a4a_profile.mjs --candidate K2 at 70262ce0 finds a depth d < 19 at some L in {12, 18, 24} with c(d) 144 <= 1e-6.",

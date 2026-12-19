@@ -157,6 +157,27 @@
     "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_G0.log"
    },
    "how": "G0, run 2"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "column E is this bound, min(2, (2T)^(2d+2)(h_0...h_d)^2/(2d+2)!), formed from the enumerated h_j. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.definition.thing, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.choice.boxes"
+   },
+   "how": "the held-out boxes and when a comparison is informative."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "what hhat_j is: column K and its plant are formed from K2's hhat_j; through this record a change to rca_pair_return1.s2, whose bound column E is, reaches this fact."
   }
  ],
  "wrong_if": "A replay at 70262ce0 finds an informative held-out comparison (component or joint) where the column E bound is below |Delta| - 1e-9, or fewer than 4 informative comparisons.",

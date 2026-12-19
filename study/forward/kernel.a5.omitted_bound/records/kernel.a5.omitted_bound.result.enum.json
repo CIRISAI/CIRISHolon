@@ -157,6 +157,20 @@
     "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_G0.log"
    },
    "how": "G0, run 2"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "the enumerated h_j (pairBasis) that hhat_j is compared against are the majorant norms of this bound. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.definition.thing, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "what hhat_j is, the thing compared."
   }
  ],
  "wrong_if": "A replay at 70262ce0 finds a (box, j) of section 5.1 where K2's hhat_j is below h_j - 1e-9 or below lam_lo_j - 1e-9.",

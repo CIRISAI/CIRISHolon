@@ -178,3 +178,4 @@ import CIRISHolon.OffsetRigidity
 import CIRISHolon.PeriodsAllL
 import CIRISHolon.OneRule
 import CIRISHolon.BeatNodes
+import CIRISHolon.GaugeCandidates

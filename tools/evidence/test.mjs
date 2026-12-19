@@ -1287,3 +1287,38 @@ test("runs: an independent read recorded in an amendment beside the stake counts
   assert.equal(r.independent.length, 1);
   assert.match(r.independent[0].heading, /^D1_AMEND2\.md:1: D1, amendment 2: what the result holds \(wording after an independent reading/);
 });
+
+// ------------------------------------------------------------------ evaluation rows keyed to their records; a link against its target only
+import { assignRows } from "./clusters.mjs";
+import { tiesOf as tiesOf2 } from "./legs.mjs";
+
+test("evaluation rows belong to the records they were written for, never to a bare line; a record added later gets none", () => {
+  const rows = [{ line: 56, claim: "Causal folding lets larger systems be checked against smaller ones.", class: "measured, tentative" }, { line: 412, claim: "The engine's antimatter frame equals the adjoint.", class: "measured" }, { line: 412, claim: "The two sectors are one walk with reads one frame apart.", class: "derived, checked" }];
+  const recs = [
+    { id: "s.l56.larger", says: "Causal folding lets larger systems be checked against smaller exact ones, reworded." },
+    { id: "s.l56.reader_new", says: "With the reader in the state the six contacts give 48." },
+    { id: "s.l412.adjoint", says: "The engine's antimatter frame equals the adjoint of its matter frame." },
+    { id: "s.l412.sectors", says: "The two sectors are one walk with reads one frame apart." },
+    { id: "s.l412.so10_new", says: "SO10Forced proves ten owed statements." },
+  ];
+  const M = assignRows(rows, recs, new Set(["s.l56.larger", "s.l412.adjoint", "s.l412.sectors"]));
+  assert.equal(M.get("s.l56.larger").class, "measured, tentative");
+  assert.equal(M.get("s.l412.adjoint").class, "measured");
+  assert.equal(M.get("s.l412.sectors").class, "derived, checked");
+  assert.equal(M.has("s.l56.reader_new"), false);
+  assert.equal(M.has("s.l412.so10_new"), false);
+});
+
+test("a corrects link counts against its target only, not against the record that corrects", () => {
+  const link = { id: "k", type: "link", relation: "corrects", from: { record: "new.claim" }, to: { record: "old.claim" } };
+  const byId = new Map([["new.claim", { id: "new.claim", grounds: [] }], ["old.claim", { id: "old.claim", grounds: [] }]]);
+  const C = { _c: { byId, linkBy: new Map([["new.claim", [link]], ["old.claim", [link]]]), cmpBy: new Map(), exactOf: new Map(), nearOf: new Map(), expOf: new Map() } };
+  const t = (claim) => tiesOf2({ claim, tasks: [], C, m: { _g: { rec: byId } }, tree: root, cfg: {}, help: null, reties: null }).against;
+  assert.deepEqual(t("old.claim"), ["new.claim corrects old.claim"]);
+  assert.deepEqual(t("new.claim"), []);
+});
+
+test("places: 'file header' or 'file' names no theorem", () => {
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/A5OmittedBound.lean", at: "file header" }), null);
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/SO10Forced.lean", at: "file, SO10-FORCED-1's owed statements" }), null);
+});

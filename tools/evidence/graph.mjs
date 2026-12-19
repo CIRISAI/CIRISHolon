@@ -106,7 +106,7 @@ export function theoremOf(place) {
   const named = /\b(?:theorems?|lemmas?|defs?|abbrev|structure|instance)\s+([A-Za-z_][\w.'!?]*)/.exec(at);
   if (named) return `theorem:${file}.${named[1].split(".").pop()}`;
   const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(at.split(",")[0]);
-  return m && !/^(line|lines|the|at|in|theorems?|lemmas?|section|sections)$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
+  return m && !/^(line|lines|the|at|in|theorems?|lemmas?|section|sections|file|files|header|module)$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
 }
 // a ref of any form as a node: a record, a file digest, a Lean theorem or a place
 export function refNode(ref) {

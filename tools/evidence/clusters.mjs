@@ -313,14 +313,60 @@ export function findClaim(C, q, cfg) {
   return [...byId.keys()].filter((id) => id.startsWith(pre) && id.includes(q)).sort();
 }
 
+// The rows of an evaluation (each with a line and the claim's words) belong to the records they were written for: the
+// records of the claims' folder as it was first committed (git: the commit that added the folder), whose id carries the
+// row's line. At one line, rows pair with them by equal words first, then by the most words shared (a reworded
+// sentence keeps its row), and an original record left over takes its line's first row; a record added later (a
+// re-harvest's new passage at that line) gets no row.
+const wordsOf = (t) => new Set(norm(t).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2));
+export function assignRows(rows, records, original = null) {
+  const out = new Map();
+  const lineOf = (id) => Number((/\bl(\d+)\./.exec(id) || [])[1]) || null;
+  const byLine = new Map(); for (const r of rows) { if (!byLine.has(r.line)) byLine.set(r.line, []); byLine.get(r.line).push(r); }
+  const recByLine = new Map(); for (const x of records) { const n = lineOf(x.id); if (n == null || (original && !original.has(x.id))) continue; if (!recByLine.has(n)) recByLine.set(n, []); recByLine.get(n).push(x); }
+  for (const [n, rs] of byLine) {
+    const cands = (recByLine.get(n) || []).slice(); const left = rs.slice();
+    for (const r of rs) { const k = cands.findIndex((x) => norm(x.says) === norm(r.claim)); if (k >= 0) { out.set(cands[k].id, r); cands.splice(k, 1); left.splice(left.indexOf(r), 1); } }
+    const pairs = [];
+    for (const r of left) for (const x of cands) { const a = wordsOf(r.claim), b = wordsOf(x.says); const both = [...a].filter((w) => b.has(w)).length; pairs.push({ r, x, j: both / Math.max(1, a.size + b.size - both) }); }
+    pairs.sort((p, q) => q.j - p.j);
+    const usedR = new Set(), usedX = new Set();
+    for (const p of pairs) { if (p.j <= 0 || usedR.has(p.r) || usedX.has(p.x.id)) continue; out.set(p.x.id, p.r); usedR.add(p.r); usedX.add(p.x.id); }
+    // an original record left without a row of its own takes its line's first row, as it was written against it
+    for (const x of recByLine.get(n) || []) if (!out.has(x.id)) out.set(x.id, rs.find((r) => norm(r.claim) === norm(x.says)) || rs[0]);
+  }
+  return out;
+}
+// the record ids in a records folder at the commit that first added it
+export function originalIds(dir) {
+  const c = (git(dir, ["log", "--diff-filter=A", "--reverse", "--format=%H", "--", "."]) || "").split("\n")[0];
+  if (!c) return null;
+  const names = git(dir, ["ls-tree", "--name-only", c, "--", "."]);
+  return names ? new Set(names.split("\n").filter((n) => n.endsWith(".json")).map((n) => path.basename(n, ".json"))) : null;
+}
+function rowFor(rows, claim, byId, cfg, key, dirOf) {
+  if (!rows || !rows.length) return null;
+  const pre = cfg.claim_prefix || "";
+  const M = once(`rows|${key}|${byId.size}`, () => {
+    const recs = [...byId.values()].filter((x) => x.id && x.id.startsWith(pre));
+    const dirs = [...new Set(recs.map(dirOf).filter(Boolean))];
+    let original = null;
+    for (const d of dirs) { const o = originalIds(d); if (o) { original = original || new Set(); for (const id of o) original.add(id); } }
+    return assignRows(rows, recs, original);
+  });
+  return M.get(claim) || null;
+}
+
 export function drill(C, m, { claim, tree, forward, cfg }) {
   const { byId, exactOf, nearOf, cmpBy, linkBy, restsOn, theoremsOf, expOf, evidenceOf } = C._c;
   const s = byId.get(claim);
   const lineNo = Number((/\bl(\d+)\./.exec(claim) || [])[1]) || null;
   const rd = (f) => once(`json|${forward}|${f}`, () => { const p = path.resolve(forward || ".", f || ""); return f && fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; });
   const evals = rd(cfg.evaluation) || [], delta = rd(cfg.delta);
-  const ev = evals.find((x) => x.line === lineNo && norm(x.claim) === norm(s.says)) || evals.find((x) => x.line === lineNo) || null;
-  const tie = delta ? (delta.ties.find((t) => t.line === lineNo && norm(t.claim) === norm(s.says)) || delta.ties.find((t) => t.line === lineNo)) : null;
+  // evaluation rows and plan ties are keyed to the record they were written for, never to a bare line number
+  const dirOf = (x) => { const r = m._g.rec.get(x.id); if (!r || !r._file) return null; const root = r._store || (m._g.fwd && m._g.fwd.root) || forward; return root ? path.dirname(path.join(root, r._file)) : null; };
+  const ev = rowFor(evals, claim, byId, cfg, `ev|${forward}`, dirOf);
+  const tie = delta ? rowFor(delta.ties, claim, byId, cfg, `tie|${forward}`, dirOf) : null;
   const usesAll = once("uses", () => { const u = new Map(); for (const r of m._g.rec.values()) if (r.type === "use" && r.statement) { if (!u.has(r.statement.record)) u.set(r.statement.record, []); u.get(r.statement.record).push(r); } return u; });
   const uses = (usesAll.get(claim) || []).map((u) => ({ task: String(u.task).replace(/^.*GANTT\.md\s+/, "").split(":")[0], role: u.role }));
   const siblings = [...byId.keys()].filter((id) => lineNo && id.startsWith(`${cfg.claim_prefix || ""}l${lineNo}.`) && id !== claim);

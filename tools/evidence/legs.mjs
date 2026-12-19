@@ -143,7 +143,8 @@ export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties }) {
   for (const l of linkBy.get(claim) || []) {
     const other = l.from.record === claim ? l.to && l.to.record : l.from.record;
     if (!other || !byId.has(other)) continue;
-    if (AGAINST.has(l.relation)) { out.against.push(`${other} ${l.relation} ${claim}`); continue; }
+    // a link counts against its target only; for its source it is the source's own content
+    if (AGAINST.has(l.relation)) { if (l.to && l.to.record === claim) out.against.push(`${other} ${l.relation} ${claim}`); continue; }
     if (FOR.has(l.relation) && !seen.has(other)) { seen.add(other); tied.push({ id: other, by: `${l.relation} link ${l.id}` }); }
   }
   const named = new Set(); const entry = help ? JSON.stringify(help) : "";

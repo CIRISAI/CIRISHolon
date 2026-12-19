@@ -14,6 +14,8 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --milestones       M1 to M4 by code: tasks, run, met, startable now, blocked and by what, ledger rows, next three on the critical chain
+//   --tree [LABEL=]DIR repeatable (LABEL may hold a slash): the first is the tree for Lean, the ledger and the stores; every one is read for runs (results of frozen stakes)
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
 //   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
@@ -55,6 +57,8 @@ import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
 import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
+import { readRuns } from "./runs.mjs";
+import { buildMilestones, renderMilestones } from "./milestones.mjs";
 import { readStudy, studyRootOf } from "./study.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, taskNode, stageView, renderStage, STAGES } from "./stages.mjs";
@@ -499,6 +503,8 @@ function main(argv) {
     else if (a === "--claim") { o.q = "claim"; o.arg = argv[++i]; }
     else if (a === "--down") { if (argv[i + 1] && LEVELS.includes(argv[i + 1])) o.level = argv[++i]; else if (argv[i + 1] && !argv[i + 1].startsWith("--")) o.downNode = argv[++i]; else o.level = "experiments"; }
     else if (a === "--goals") o.q = "goals";
+    else if (a === "--milestones") o.q = "milestones";
+    else if (a === "--tree") { const x = argv[++i]; const k = x.indexOf("="); (o.trees = o.trees || []).push(k > 0 && fs.existsSync(x.slice(k + 1)) ? { label: x.slice(0, k), dir: path.resolve(x.slice(k + 1)) } : { label: null, dir: path.resolve(x) }); }
     else if (a === "--papers") o.q = "papers";
     else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
     else if (a === "--predictions") o.q = "predictions";
@@ -506,7 +512,7 @@ function main(argv) {
     else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
-    else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
+    else if (["--forward", "--store", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
     else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 25).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
     else { process.stderr.write(`unknown argument: ${a}\n`); return 2; }
   }
@@ -516,7 +522,9 @@ function main(argv) {
   const firstOf = (...ps) => ps.find((p) => p && fs.existsSync(p)) || ps[0];
   const store = path.resolve(o.store || process.env.STUDY_STORE || firstOf(path.resolve(root, config.store_default), common && path.resolve(path.dirname(common), config.store_default)));
   const forward = o.forward ? path.resolve(o.forward) : config.forward_default ? path.resolve(root, config.forward_default) : null;
-  const tree = path.resolve(o.tree || root);
+  const trees = (o.trees && o.trees.length ? o.trees : [{ label: null, dir: path.resolve(root) }]).map((t) => ({ ...t, label: t.label || git(t.dir, ["branch", "--show-current"]) || path.basename(t.dir), commit: git(t.dir, ["rev-parse", "--short", "HEAD"]) }));
+  const tree = trees[0].dir;
+  const runsOf = () => readRuns(trees);
   if (!fs.existsSync(path.join(store, "store", "records"))) { process.stderr.write(`no store at ${store} (give --store)\n`); return 2; }
   if (forward && !fs.existsSync(forward)) { process.stderr.write(`no forward store at ${forward} (give --forward)\n`); return 2; }
   const { m, E, ix } = load({ store, forward, tree, config });
@@ -605,11 +613,18 @@ function main(argv) {
     t = (_ix, x) => [...tTheorem(ix, x), ...(x.prose.length ? x.prose.flatMap((p) => [`NAMED IN WORDS: ${p.theorem} at ${p.at}, by ${p.records.length} statement(s)`, ...p.records.slice(0, 6).map((r) => `  ${r}`)]) : ["Named in no statement's words."])];
   }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
+  else if (o.q === "milestones") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const G = buildGoals({ tree, forward, v, W: null, config, legsByTask: null, m, S: null, runs: runsOf() });
+    q = buildMilestones({ G, v });
+    t = () => renderMilestones(q, { G, v, trees, planLine: `Plan ${v.planFile} in ${v.tree} at ${v.commit ? v.commit.slice(0, 8) : "?"}; standings from ${v.standingsSource}; forward store ${forward || "none"}.` });
+  }
   else if (["goals", "papers", "paper"].includes(o.q) || (o.q === "path" && !o.json && !o.noGoals)) {
     const v = pathOf();
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     let W = null; try { W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { W = null; }
-    const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null, m, S: studyOf() });
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null, m, S: studyOf(), runs: runsOf() });
     const standing = (id) => { const x = v.all.find((y) => y.id === id); return x ? x.standing.words : "?"; };
     const stagesByTask = o.q === "goals" && W ? stagesFor(v, W, v.all.map((x) => x.id)) : null;
     if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing, legsByTask: W ? legsByTaskOf(W) : null, stagesByTask }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }

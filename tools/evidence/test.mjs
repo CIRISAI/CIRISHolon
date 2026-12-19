@@ -995,3 +995,82 @@ test("--predictions: frozen stakes not read, with what they predict and their br
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));
+
+// ------------------------------------------------------------------ runs and --milestones
+import { readRuns, runsInTree, gateRows, gateTally, stakeFacts, answersOf, renderTaskRuns } from "./runs.mjs";
+import { buildMilestones, renderMilestones, chainTo } from "./milestones.mjs";
+
+function runTree(dir, { secondGate = "yes", withInd = false, frozen = true } = {}) {
+  w(path.join(dir, "conformance/u/D1_STAKE.md"), [`# D1: a stake. ${frozen ? "FROZEN 2026-12-19" : "Not frozen"}`, "", "```", "task: D1", frozen ? "status: Frozen 2026-12-19" : "status: draft", "rule.MAIN.answers: NOT-DECIDED | PROVED-AS-STATED | PROVED-ADDED (kind named)", "rule.DEPTH.answers (per L): NOT-READ | DEPTH-d (the depth)", "runs: 3", "```", ""].join("\n"));
+  w(path.join(dir, "conformance/u/d1_runs/logs/GATES.tsv"), ["gate\tgreen\tnote", "G0\tno\tfirst try", "G0\tyes\trerun", `G1\t${secondGate}\t-`, "G2-CI\tnot run\tgates nothing", "column-K\tnot a gate\t-", ""].join("\n"));
+  w(path.join(dir, "conformance/u/D1_RESULTS.md"), ["# D1 results", "", "Stake `D1_STAKE.md`, frozen at `abcdef1234567`. Gates in `d1_runs/logs/GATES.tsv`.", "", "## The result", "",
+    "| rule | answer (1 of 3) | expected |", "|---|---|---|", "| MAIN | PROVED-AS-STATED (1 of 3) | PROVED-ADDED |", "", "DEPTH reads DEPTH-15 at L = 12 and DEPTH-17 at L = 18.", "",
+    "## Owed", "", "Run 3.", ...(withInd ? ["", "## Corrections after the independent read", "", "none"] : []), ""].join("\n"));
+  // a results document whose stake ties no task is not a run of any task
+  w(path.join(dir, "conformance/u/OLD_STAKE.md"), "# OLD. FROZEN 2026-01-01\n");
+  w(path.join(dir, "conformance/u/OLD_RESULTS.md"), "# old\n\nStake `OLD_STAKE.md`.\n");
+  return dir;
+}
+
+test("runs: a frozen stake tied to its task, a results document, every gating gate green; last row stands; answers in the stake's words", () => {
+  const rows = gateRows("gate\tresult\nG1 a\tRED (x)\nG2\tGREEN\nG1 b\tGREEN after amendment\nG3\tNOT RUN; confirming only\n");
+  const T = gateTally(rows);
+  assert.deepEqual([T.gating, T.green], [2, 2]);
+  // a mid-cell GREEN in a table is not a status; a text line's is
+  assert.equal(gateRows("| gate | result |\n|---|---|\n| G1 | (a) 12 of 12 GREEN |\n", { tablesOnly: true }).length, 0);
+  assert.equal(gateTally(gateRows("G0  spine   GREEN  ok\nG1  walk    RED  no\nNot run here: G2\n")).green, 1);
+  const st = stakeFacts("# A5 with A4a. FROZEN\n```\ntask: A5, A4a\nrule.X.answers: NONE | X-ONE (a) | X-d\n```\n");
+  assert.deepEqual(st.tasks, ["A5", "A4a"]);
+  assert.deepEqual(answersOf("X reads X-12 and X-14.", st.rules)[0].answer, "X-12, X-14");
+  const t1 = runTree(path.join(root, "runs1"));
+  const [r] = runsInTree(t1, "main");
+  assert.equal(r.run, true);
+  assert.deepEqual(r.tasks, ["D1"]);
+  assert.equal(r.frozenAt, "abcdef1234567");
+  assert.deepEqual([r.gates.green, r.gates.gating], [2, 2]);
+  assert.deepEqual(r.answers.map((a) => `${a.rule} ${a.answer}`), ["MAIN PROVED-AS-STATED", "DEPTH DEPTH-15, DEPTH-17"]);
+  assert.deepEqual(r.runsMarked, ["1 of 3"]);
+  assert.equal(r.independent.length, 0);
+  // a red gating gate, or a stake not frozen: not run
+  assert.equal(runsInTree(runTree(path.join(root, "runs2"), { secondGate: "no" }), "x")[0].run, false);
+  assert.equal(runsInTree(runTree(path.join(root, "runs3"), { frozen: false }), "x")[0].run, false);
+});
+
+test("runs: several trees, labelled; the same document in two trees is one entry; an independent read is found", () => {
+  const a = runTree(path.join(root, "runsA")), b = runTree(path.join(root, "runsB")), c = runTree(path.join(root, "runsC"), { withInd: true });
+  const R = readRuns([{ label: "main", dir: a }, { label: "forward/x", dir: b }]);
+  assert.equal(R.byTask.get("D1").length, 1);
+  assert.deepEqual(R.byTask.get("D1")[0].trees, ["main", "forward/x"]);
+  const R2 = readRuns([{ label: "main", dir: a }, { label: "fwd", dir: c }]);
+  assert.equal(R2.byTask.get("D1").length, 2);
+  const t = renderTaskRuns("D1", R2, { exit: { at: "GANTT.md:9", text: "First." } }).join("\n");
+  assert.match(t, /D1 RUN \[fwd\]: stake conformance\/u\/D1_STAKE\.md, frozen at abcdef12/);
+  assert.match(t, /independent read: "Corrections after the independent read"/);
+  assert.match(t, /gates: 2 of 2 gating gates green, from conformance\/u\/d1_runs\/logs\/GATES\.tsv/);
+  assert.match(t, /exit still owes: the plan row \(GANTT\.md:9\): "First\." \| the stake asks 3 runs; answers marked 1 of 3 \| the results document's headings: Owed/);
+});
+
+test("--milestones: a run counts as out of the way for what needs it, never as met; blocked by what; the chain's next three", () => {
+  const gt = path.join(root, "goaltree3");
+  w(path.join(gt, "GANTT.md"), ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 1 | C1 | [I](papers/I.md): audit. |", "| M2 · Interacting | 3 | D1–D3 | [IV](papers/IV.md): derive. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|", "| C1 | — | Audit. |", "| D1 | — | First. |", "| D2 | D1 | Second. |", "| D3 | D2 | Third. |", ""].join("\n"));
+  w(path.join(gt, "papers/CLAIMS.tsv"), "id\tsource\tanchor\tclaim\tkind\tlean\tstatus\tnote\tfinding\na\tpapers/IV.md:1\tx\tc\tderived\t-\tRUN\t-\t-\n");
+  runTree(gt);
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  const R = readRuns([{ label: "main", dir: gt }]);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null, runs: R });
+  assert.deepEqual(G.milestones[1].run, ["D1"]);
+  assert.deepEqual(G.milestones[1].startable, ["D2"]);
+  assert.deepEqual(G.milestones[1].remaining, ["D1", "D2", "D3"]);
+  assert.deepEqual(chainTo(v, "M2"), ["D1", "D2", "D3"]);
+  const M = buildMilestones({ G, v });
+  const m2 = M.find((x) => x.id === "M2");
+  assert.deepEqual([m2.tasks.length, m2.run, m2.met, m2.startable, m2.next], [3, ["D1"], [], ["D2"], ["D2", "D3"]]);
+  assert.deepEqual(m2.blocked, [{ id: "D3", by: ["D2"] }]);
+  const t = renderMilestones(M, { G, v, trees: [{ label: "main", dir: gt }], planLine: "Plan GANTT.md." }).join("\n");
+  assert.match(t, /^M2 \| 3 \| 1 \| 0 \| 1 \| 1 \| 1: 0, 0, 1, 0, 0 \| D2, D3$/m);
+  assert.match(t, /blocked \(1\): D3 by D2/);
+  assert.match(t, /D1 RUN \[main\]/);
+  assert.match(renderGoals(G).join("\n"), /TO MEET: 3 of its 3 tasks not met \(1 of them run: D1; a run is not met\)/);
+});

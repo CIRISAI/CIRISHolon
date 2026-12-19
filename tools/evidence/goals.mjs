@@ -12,6 +12,10 @@ import { attachExperiments, studyOfTask, sinceHarvest, ATTACH_RULE, TASK_RULE } 
 import { taskIndex } from "./task.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
 import { marks, STAGES } from "./stages.mjs";
+import { renderTaskRuns } from "./runs.mjs";
+
+// a task's exit: its plan row's deliverable, in its own words, with the place
+export function exitOf(v, id) { const t = v && v.all.find((x) => x.id === id); return t && t.title ? { at: `${v.planFile}:${t.line}`, text: cut(t.title, 400) } : null; }
 
 const uniq = (a) => [...new Set(a)];
 const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 }).trim(); } catch { return null; } };
@@ -75,7 +79,7 @@ export function parseMilestoneTable(text) {
   return out;
 }
 
-export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model = null, S = null }) {
+export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model = null, S = null, runs = null }) {
   const cfg = config.goals || {};
   const missionFile = cfg.mission || "engine/MISSION.md";
   const mission = parseMission(read(path.join(tree, missionFile)), missionFile);
@@ -126,7 +130,11 @@ export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model =
     // readiness, two separate things: STARTABLE (its tasks that can start today: every requirement met, or none, or a
     // per-result check that starts on what exists) and what remains to MEET it. Ready to go: its first tasks (those
     // needing nothing inside it) are all startable, so nothing outside it blocks them, and at least one task is.
-    const done = (id) => /^(met|done)\b/.test((byId.get(id) || { standing: { words: "" } }).standing.words);
+    // a requirement is out of the way when it is met or run (a frozen stake run with every gating gate green; runs.mjs)
+    const isRun = (id) => !!(runs && runs.isRun(id));
+    const done = (id) => /^(met|done)\b/.test((byId.get(id) || { standing: { words: "" } }).standing.words) || isRun(id);
+    const metIds = own.filter((id) => /^(met|done)\b/.test(byId.get(id).standing.words));
+    const runIds = own.filter(isRun);
     const startable = own.filter((id) => !done(id) && (byId.get(id).perResult || byId.get(id).requires.every(done)));
     const first = own.filter((id) => !later.includes(id) && !byId.get(id).requires.some((r) => inside.has(r)));
     const blockers = first.filter((id) => !done(id) && !startable.includes(id)).flatMap((id) => byId.get(id).requires.filter((r) => !done(r)).map((r) => `${id} needs ${r}`));
@@ -136,7 +144,7 @@ export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model =
     const t = tally(rs);
     const checks = own.filter((id) => byId.get(id).perResult);
     const ready = !beyond && startable.length > 0 && !blockers.length;
-    const remaining = own.filter((id) => !done(id));
+    const remaining = own.filter((id) => !metIds.includes(id));
     const legs = own.map((id) => ({ id, legs: legsByTask ? (legsByTask.get(id) || []) : [] }));
     const audit = rs.filter((r) => r.status === "PROVED" || r.status === "NARROWER").map((r) => ({ paper: r.paper, id: r.id, theorem: r.theorem, at: r.at }));
     const statement = rs.filter((r) => r.status === "ABSENT").map((r) => ({ paper: r.paper, id: r.id, claim: r.claim, note: r.note }));
@@ -146,11 +154,11 @@ export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model =
     const st = files.map((f) => leanStanding({ tree, target: path.basename(f), cacheFile: path.join(path.dirname(new URL(import.meta.url).pathname), "lean_builds.json") }));
     const leanFiles = { total: files.length, imported: st.filter((x) => x.imported).length, built: st.filter((x) => x.built && x.built.state === "built").length, sorry: st.filter((x) => x.sorry).length, notImported: st.filter((x) => x.imported === false).map((x) => x.file) };
     const why = beyond ? `beyond the route to ${v.target}: its ${m.total} tasks are not on this path, so readiness is not computed here; ${t.rows} ledger rows`
-      : ready ? `ready to go: ${startable.join(", ")} can start today${checks.length ? ` (${checks.join(", ")} per-result checks that start on what exists)` : ""}; its first tasks (${first.join(", ")}) need nothing outside it that is not met`
+      : ready ? `ready to go: ${startable.join(", ")} can start today${checks.length ? ` (${checks.join(", ")} per-result checks that start on what exists)` : ""}; its first tasks (${first.join(", ")}) need nothing outside it that is neither met nor run`
       : startable.length ? `not ready to go: ${startable.join(", ")} can start today, but its first tasks are blocked from outside: ${blockers.slice(0, 4).join("; ")}${blockers.length > 4 ? ` (+${blockers.length - 4})` : ""}`
       : `not ready to go: none of its tasks can start today; ${blockers.slice(0, 4).join("; ")}${blockers.length > 4 ? ` (+${blockers.length - 4})` : ""}`;
-    const meet = `to meet it: ${remaining.length} of its ${own.length} tasks not met${inside_.length ? `, ${inside_.length} requirement${inside_.length === 1 ? "" : "s"} outside it not met` : ""}; ${t.rows} ledger rows: ${t.PROVED} proved in Lean to audit, ${t.ABSENT} with no Lean statement, ${t.RUN} run to replay, ${t.NARROWER} narrower, ${t.OWED} owed${laterParts.length ? `; later parts counted where their words put them: ${laterParts.join(", ")}` : ""}`;
-    return { ...m, own, ready, why, meet, startable, first, remaining, outside: inside_, laterParts, ledger: t, blockers, checks, legs, toMeet: { audit, statement, replay, owed, leanFiles }, chain: chainSets ? { core: rs.filter((r) => r.chain === "core").length, identified: rs.filter((r) => r.chain === "proved and identified").length, read: rs.filter((r) => r.chain === "read").length, ruled: rs.filter((r) => r.chain === "ruled").length } : null };
+    const meet = `to meet it: ${remaining.length} of its ${own.length} tasks not met${runs ? ` (${runIds.length} of them run: ${runIds.join(", ") || "none"}; a run is not met)` : ""}${inside_.length ? `, ${inside_.length} requirement${inside_.length === 1 ? "" : "s"} outside it not met` : ""}; ${t.rows} ledger rows: ${t.PROVED} proved in Lean to audit, ${t.ABSENT} with no Lean statement, ${t.RUN} run to replay, ${t.NARROWER} narrower, ${t.OWED} owed${laterParts.length ? `; later parts counted where their words put them: ${laterParts.join(", ")}` : ""}`;
+    return { ...m, own, ready, why, meet, startable, run: runIds, met: metIds, first, remaining, outside: inside_, laterParts, ledger: t, blockers, checks, legs, toMeet: { audit, statement, replay, owed, leanFiles }, chain: chainSets ? { core: rs.filter((r) => r.chain === "core").length, identified: rs.filter((r) => r.chain === "proved and identified").length, read: rs.filter((r) => r.chain === "read").length, ruled: rs.filter((r) => r.chain === "ruled").length } : null };
   });
   // our layer under Study's studies: forward experiments by the attachment rule, tasks by the task rule
   const exps = model ? attachExperiments(model, S) : [];
@@ -164,10 +172,11 @@ export function buildGoals({ tree, forward, v, W, config, legsByTask, m: model =
     const tasks = v.all.filter((x) => (taskStudy.get(x.id) || {}).id === st.id).map((x) => x.id);
     return { ...st, experiments: exps.filter((e) => e.study === st.id).map(({ recs, ...e }) => e), tasks, strength: strengthOf(tasks), milestones: st.id === cfg.papers_study ? milestones.map((x) => x.id) : [] };
   }) : [];
-  const G = { mission, dims, decl, milestones, papers, ledgerFile, chain: !!chainSets, tree, S, studies, exps: exps.map(({ recs, ...e }) => e), unattached: exps.filter((e) => !e.study).map((e) => e.id), taskStudy: Object.fromEntries(taskStudy), since: { ...since }, rules: { attach: ATTACH_RULE, task: TASK_RULE } };
+  const G = { runs: runs ? { trees: runs.trees.map((t) => t.label) } : null, mission, dims, decl, milestones, papers, ledgerFile, chain: !!chainSets, tree, S, studies, exps: exps.map(({ recs, ...e }) => e), unattached: exps.filter((e) => !e.study).map((e) => e.id), taskStudy: Object.fromEntries(taskStudy), since: { ...since }, rules: { attach: ATTACH_RULE, task: TASK_RULE } };
   Object.defineProperty(G, "_model", { value: model, enumerable: false });
   Object.defineProperty(G, "_exps", { value: exps, enumerable: false });
   Object.defineProperty(G, "_v", { value: v, enumerable: false });
+  Object.defineProperty(G, "_runs", { value: runs, enumerable: false });
   Object.defineProperty(G, "_config", { value: config, enumerable: false });
   return G;
 }
@@ -182,11 +191,13 @@ function renderMilestone(L, G, ms, { down, standing, indent = "    " }) {
   L.push(`${indent}${ms.id} ${ms.title} [${ms.papers.join(", ") || "no paper"}]: ${head}`);
   if (!ms.why.startsWith("beyond")) {
     L.push(`${indent}  STARTABLE: ${ms.startable.length ? ms.startable.join(", ") : "none today"}. ${ms.why.replace(/^(not )?ready to go: /, "")}`);
+    if (G._runs) L.push(`${indent}  RUN (frozen stake run, every gating gate green; in ${G._runs.trees.map((t) => t.label).join(" + ")}): ${ms.run.length ? ms.run.join(", ") : "none"}`);
     L.push(`${indent}  TO MEET: ${ms.meet.replace(/^to meet it: /, "")}${ms.chain && (ms.chain.core + ms.chain.identified) ? `; ${ms.chain.core} rows in the short chain's core, ${ms.chain.identified} proved and identified` : ""}`);
   } else L.push(`${indent}  ${ms.why}`);
   if (down === ms.id || down === "all") {
     L.push(`${indent}  evidence required: ${cut(ms.evidence.replace(/\[([IVX]+)\]\([^)]*\)/g, "$1"), 220)}`);
     L.push(`${indent}  tasks it adds: ${ms.legs.map(({ id, legs }) => `${id}${standing ? ` [${standing(id)}]` : ""} (legs ${strengthWords(legCount(legs))})`).join("; ")}`);
+    if (G._runs) for (const id of ms.own) L.push(...renderTaskRuns(id, G._runs, { exit: exitOf(G._v, id), indent: indent + "    " }));
     const tm = ms.toMeet;
     L.push(`${indent}  to meet it: ${tm.audit.length} proofs to audit, ${tm.statement.length} claims with no Lean statement, ${tm.replay.length} computations to replay, ${tm.owed.length} owed`);
     if (tm.leanFiles) L.push(`${indent}    the proofs' Lean files: ${tm.leanFiles.total}, ${tm.leanFiles.imported} in the root import list (built by CI's Lean job with the root), ${tm.leanFiles.built} built here (--lean-standing cache), ${tm.leanFiles.sorry} with sorry, ${tm.leanFiles.notImported.length} not imported${tm.leanFiles.notImported.length ? `: ${tm.leanFiles.notImported.join(", ")}` : ""}`);

@@ -510,6 +510,19 @@ assert_standard_axioms CIRISHolon.HandNineReader.overlapN_eq
 assert_no_sorry CIRISHolon.HandNineReader.fresh_fifteen
 assert_standard_axioms CIRISHolon.HandNineReader.fresh_fifteen
 
+-- GAPS 4 (CLEAN_PAPER.md Definition 1.11): a word's step count is its read time; the record's j counts the frames
+-- after the read (CIRISHolon.ReadTime).
+assert_no_sorry CIRISHolon.ReadTime.stepCount_le
+assert_standard_axioms CIRISHolon.ReadTime.stepCount_le
+assert_no_sorry CIRISHolon.ReadTime.orbitShare_frames
+assert_standard_axioms CIRISHolon.ReadTime.orbitShare_frames
+assert_no_sorry CIRISHolon.ReadTime.readPlace_frames
+assert_standard_axioms CIRISHolon.ReadTime.readPlace_frames
+assert_no_sorry CIRISHolon.ReadTime.step_count_is_read_time
+assert_standard_axioms CIRISHolon.ReadTime.step_count_is_read_time
+assert_no_sorry CIRISHolon.ReadTime.record_j_after_read
+assert_standard_axioms CIRISHolon.ReadTime.record_j_after_read
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

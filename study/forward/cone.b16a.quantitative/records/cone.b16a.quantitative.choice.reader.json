@@ -43,6 +43,13 @@
     }
    },
    "how": "the axes differ at a fixed start and agree as the mean over the three starts"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l644.three_alike"
+   },
+   "how": "a wager resting on hand6.s2 (rule missed): the axes read unequal under interaction, so the reader and its fixed start are named. Taken as generated, not re-checked."
   }
  ],
  "native": {

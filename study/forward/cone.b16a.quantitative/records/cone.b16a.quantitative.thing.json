@@ -24,6 +24,13 @@
      "at": "section 2 and section 3.1"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "papers.v.s3"
+   },
+   "how": "an open conclusion: 'the equivalence does not select the ratio', so c^2 = ZB/ZE is an argument of the theorem and not a result. Taken as generated, not re-checked."
   }
  ],
  "native": {

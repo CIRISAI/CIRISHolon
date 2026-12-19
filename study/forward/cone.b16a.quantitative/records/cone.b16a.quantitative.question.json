@@ -37,6 +37,27 @@
     }
    },
    "how": "the GANTT rows that ask it; a draft plan, unreviewed by a person"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_contact_tier.s3_4"
+   },
+   "how": "an open conclusion: the symmetries, positivities and the cross equality 'remain obligations'; these are the binders the question asks to turn into bounds. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l58.cone_iff_cross"
+   },
+   "how": "its 'when' says 'No Z value is on record at any L (B13)', which the question's 'no Z scalar of the theorem ... has been read by anyone' leans on. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.cone_iff_cross"
+   },
+   "how": "cross is the right side of the iff and not a binder: the count of seven hypotheses comes from it"
   }
  ],
  "native": {

@@ -496,7 +496,8 @@ The outline is sound; it does not hold as it stands. What is owed, each worked a
 - **(d) The cutoff, and the zeros stay.** `chi_n`'s width brings back B3's balance: narrow, `chi_n` grows in the strip
   (`e^((a/w)^2)` for a Gaussian); wide, it reaches other nodes. The subtraction cuts each zero's strength and moves no
   zero: the strip stays `min delta_n`, so only `M` improves. With every zero counted the least is `0.00299` (the first
-  HAND-9 survey), and `N = x*/delta_min` is `4,392` a direction at `x* = 13.13`, `8.5e10` points. The balls are what
+  HAND-9 survey), and with no balls `x* = 12.93` (section 2, "`B`, no balls"), so
+  `N'' = 32 ceil(x*/(32 delta_min)) = 4,352` and `N = N'' + 64 = 4,416` a direction, `8.6e10` points. The balls are what
   widen the strip: in a ball's own coordinates the node's zero lies at the ball's scale. The partition is the
   variable change that does that, and its thresholds set the cost, not the value.
 
@@ -531,7 +532,7 @@ The outline is sound; it does not hold as it stands. What is owed, each worked a
 `lean/CIRISHolon/DerivedBars.lean`, registered in `lean/CIRISHolon.lean` after `EndToEnd`. Unchecked here; owed:
 `lake env lean CIRISHolon/DerivedBars.lean`. Theorems: `barB_num`, `share_barB`, `hand_meets`, `hand_fails_edge`,
 `bar_from_spine` (composes `EndToEnd.light_above`, `RipplesEpoch.epoch_window` and `RipplesEpoch.hand_at_epoch`), `b_inside`, `one_speed_cell`, `sign_cell`, `apart_cell`, `window_F0`, `mid_within`;
-section 12's `read_factors`, `crossing_lost`, `leak_sign_free`, `Kb_sign_free`.
+section 12's `read_factors`, `crossing_lost`, `leak_sign_free`, `Kb_sign_free`, `fix_swap`.
 
 Stated, not proved (no `sorry` written):
 - **Grid rule.** For `x >= 14.54`, `2.4 x^(1/2) e^(-x) <= 4.44e-6`; `x >= 14.84`, `<= 3.33e-6`; `x >= 12.93`, `<= 2.10e-5`;
@@ -547,77 +548,165 @@ scale; PLACE-MOVE-1's `nu = 0.5129`; the last move's window `21330 < t < 21480` 
 
 ## 12. Line C on the fresh-reader schedule, derived from the spine
 
+**Read 1's MINUS.** It is a valid outcome under the frozen rules: the sign of a slope of the decaying remainder of `F`
+over beats 22 to 171, set by that remainder's amplitudes at the window's ends. It is not a take at `lambda*`: on this
+schedule nothing that depends on the strength survives the remainder, and the spine predicts no difference between the
+members in the take it models. It belongs under M-FIXED-POINT-TRAJECTORY (`conformance/gravity/MISFITS.md`:28), a
+trajectory read on a carrier at a fixed point of its dynamics.
+
 At the research lead's direction: neither `G` over a window nor `L` at an arbitrary `T` is a spine quantity; derive what
 line C reads on the F carriers' schedule. I read read 1's committed logs (`hand1/carrier1-run`,
 `conformance/unify/hand_carrier1_runs/read1/logs_a1/`) to test the result; no run was made.
 
-**The finding.** On this schedule the spine's take is the same on both members, and every part of `F` that the strength
-moves dies out. What survives, the fidelity's mean over beats `Fbar(k1)`, has a closed form, is read with no window and
-no `T`, and does not depend on `lambda` anywhere in `(0, 2)`. No quantity here has a closed form in `lambda` and `k1`
-whose sign between the `+-pi/4` members the spine predicts. Line C as staked, a read at `lambda*`, is not readable on
-the F carriers. The record's remedy applies (M-FIXED-POINT-TRAJECTORY, `conformance/gravity/MISFITS.md`:28).
+**The finding.**
+- Every part of `F` that the strength moves decays.
+- What survives is the mean over beats of the beat-end fidelity, `Fbar(k1)`. It has a closed form, is read with no
+  window and no `T`, and does not depend on `lambda` anywhere in `(0, 2)`.
+- Line C as staked **is read, but it measures the decaying remainder in a window**: the members share its rates where
+  the CPT conditions of 12.5 hold, and differ in its amplitudes.
 
 **1. What the spine proves about the read.**
 - `ReadWidth.record_overlap` and `ReadStack.fresh_two`: a fresh read multiplies the coherence between two eigen-sectors
   of the read by their records' overlap: `cos 2 theta_h = 1 - lambda` between the plane's halves,
-  `cos theta_h = (1 - lambda/2)^(1/2)` between the plane and the rest, and `1` within a sector. Thirty reads a beat give
-  G-RESET-F's `7.27e-39` and `6.67e-5` (`freset.txt`). No `k1` enters these factors.
-- `CompoundKeep.Kb` with `ReadLeak.leak`: the spine's take on the carrier is the beat's compounded leak
-  `1 - prod_h (1 - lambda (2/3) sin^2(n_h k_a / 2))`. **`DerivedBars.Kb_sign_free`: it is unchanged when any component's
-  sign is turned.** The pair is matched by `k1 -> -k1` on one block (`KEPT_READ1_STAKE.md`:45), so the spine's take is
-  one number on both members: it predicts no sign, and it predicts a zero difference in the take it models.
+  `cos theta_h = (1 - lambda/2)^(1/2)` between the plane and the rest, and `1` within a sector. The thirty reads of two
+  beats give G-RESET-F's `7.27e-39` and `6.67e-5` (`freset.txt`). No `k1` enters these factors.
+- `CompoundKeep.Kb` with `ReadLeak.leak`: the beat's compounded leak `1 - prod_h (1 - lambda (2/3) sin^2(n_h k_a / 2))`.
+  `DerivedBars.Kb_sign_free`: it is unchanged when any component's sign is turned. **`Kb`, order-blind and
+  velocity-free, is `k1`-even.** It carries no velocities, and it ignores the hops' order (`keepOn_perm`). The pair is
+  not `k1 -> -k1` alone: that move also turns `v2` (`KEPT_READ1_STAKE.md`:45-46). So `Kb_sign_free` shows only that
+  the per-hop keep predicts no difference. NU-DOSE-1's `Delta_3 = -1.55e-6` is `k1`-odd through the frame's unitary
+  and its ordering, which `Kb` omits.
 - `NuThirdRead.takes_with` proves that two measured numbers, NU-DOSE-1's `Delta_3` at a weak dose (one frame repeated,
   `F` following one coherence), lie below their bars. "Takes with" is a carried measured row on that quantity, not a
   theorem about the take.
 
-**2. Where the take lives: the beat channel's peripheral part does not see `lambda`.** The beat is the channel
-`Phi_lambda = prod_h (D_lambda o U_h)`: each hop's unitary, then the read's dephasing `D_lambda`, a Schur multiplier by
-the factors above. It is unital and trace-preserving, so it does not increase the Hilbert-Schmidt norm, and neither
-does any hop.
+**2. The beat channel's peripheral part does not see `lambda`.** The beat is the channel
+`Phi = D_15 o Ad_15 o ... o D_1 o Ad_1`: hop `h`'s unitary `Ad_h(X) = U_h X U_h^dagger`, then the read at hop `h`'s place,
+`D_h`, a Schur multiplier by the factors above in that place's sectors. `F(t)` is read at each beat's end. The log's
+"the average after every hop" is the reader's trace, taken after each hop. So `Fbar` is the mean of the beat-end
+sequence.
 
-*Statement (proof given here, not in Lean).* For `0 < lambda < 2`, `X` satisfies `Phi_lambda(X) = mu X` with `|mu| = 1`
-exactly when `X` is block-diagonal in the read's sectors after every hop of the beat, and `U_beat X U_beat^dagger = mu X`.
-*Proof.* `||X|| = ||Phi(X)||` and each step is non-expanding, so each step keeps the norm. At hop `h`, `D_lambda` keeps
-`||Y_h||` only if every cross-sector entry of `Y_h` is zero, since those entries are multiplied by factors of modulus
-below one (`DerivedBars.read_factors`, `crossing_lost`). So `D_lambda` acts as the identity along the way and
-`Phi(X) = U_beat X U_beat^dagger`. Conversely, such an `X` passes every `D_lambda` unchanged. The condition names the
-hops and the sectors only. QED.
+The proof rests on two facts, each standard:
+- (F1) a Schur multiplier whose factors all have modulus at most `1` does not expand the Hilbert-Schmidt norm, since
+  `|kappa_ij x_ij| <= |x_ij|` entry by entry, and conjugation by a unitary keeps it;
+- (F2) for a contraction `T` on a Hilbert space, `T x = x` exactly when `T^* x = x`, so `Fix(T) = Fix(T^*)`.
 
-So `F(t) = F_per(t) + R_lambda(t)`: a `lambda`-free quasi-periodic part and a remainder that decays. **All of the
-strength's effect lives in the decaying remainder**, whose rates are the beat channel's eigenvalues inside the unit
-circle. The cross-sector coherences are gone within a beat (`6.7e-5` and `7.3e-39` survive it); the slower
-eigenvalues set how long `R_lambda` lasts. By the mean ergodic theorem for a contraction, the series' mean over beats is
-`Fbar(k1) = ||E(rho_0)||_2^2`,
-with `rho_0 = |psi_0><psi_0|` and `E` the Hilbert-Schmidt orthogonal projection onto the matrices fixed as above
-(`mu = 1`). That is a closed form in the hops and the sectors, with no `lambda`, no window and no `T`. The instrument
-reads it in one pass of linear algebra on the `64 x 64` matrices: the subspace of `X` block-diagonal after each of the
-fifteen hops and fixed by `U_beat`, then the projection.
+*Statement (proved here in prose; stated in this markdown only, not in Lean).* For `0 < lambda < 2`:
+`Phi(X) = mu X` with `|mu| = 1` exactly when
+- every partial product `Y_h = Ad_h D_(h-1) ... Ad_1 X` is block-diagonal in hop `h`'s sectors, and
+- `U_beat X U_beat^dagger = mu X`.
+
+*Proof.*
+1. By (F1) every step is non-expanding.
+2. `||X|| = ||Phi(X)||`, so every step keeps the norm.
+3. `D_h` multiplies each cross-sector entry by a factor of modulus below one (`DerivedBars.read_factors`). It keeps
+   `||Y_h||` only if those entries are zero (`crossing_lost`).
+4. So every `D_h` acts as the identity along the way, and `Phi(X) = U_beat X U_beat^dagger`.
+5. Conversely, such an `X` passes every `D_h` unchanged.
+
+The condition names the hops and the places only. QED.
+
+So `F(t) = F_per(t) + R_lambda(t)`: a `lambda`-free quasi-periodic part and a remainder `R_lambda` that decays at the
+rates of the eigenvalues inside the unit circle. By the mean ergodic theorem for a contraction, with (F2) making the
+projection orthogonal:
+
+`Fbar(k1) = <rho_0, E rho_0> = ||E(rho_0)||_2^2`,
+
+where `rho_0 = |psi_0><psi_0|` and `E` is the Hilbert-Schmidt orthogonal projection onto `Fix(Phi)`. That is a closed
+form in the hops and the places, with no `lambda`, no window and no `T`.
 
 **3. Tested against read 1's committed logs.**
 - C1's levels are `lambda`-free, as the statement says: `L(T; +pi/8) = 6.343618322e-2` to `6.343618325e-2` and
   `L(T; -pi/8) = 1.329135931` at `lambda = 0.90, 0.9457, 0.946455, 0.95`. That is a spread of `3e-11` over a `0.05`
   change in strength.
-- The third pair's are still moving at beat 171: `L(T; +pi/4)` runs from `1.355400333` (`0.90`) to `1.355413685`
-  (`0.95`), a spread of `1.3e-5`; that is `R_lambda` at beat 171.
-- **Do the members' fixed points differ, and in which direction?** At `T = 171`, `L(-) - L(+)` is `9.74e-5` to
-  `1.093e-4` at all four strengths, so `F(+) > F(-)` there. The `+` member, though, swings by `8.6e-3` (least
-  `0.249302`, `F(T) = 0.25790`), 86 times that split. The logs do not fix the sign of `Fbar(+) - Fbar(-)`; the
-  projection above reads it. The spine predicts no sign for it. The beat is no palindrome, so `k1 -> -k1` is not a
-  symmetry of the schedule, and the two can differ.
+- The third pair's `L(T; +pi/4)` runs from `1.355400333` (`0.90`) to `1.355413685` (`0.95`), a spread of `1.3e-5`: that
+  is the decaying remainder `R_lambda` at beat 171.
+- At `T = 171`, `L(-) - L(+)` is `9.74e-5` to `1.093e-4` at all four strengths. The `+` member swings by `8.6e-3`
+  (least `0.249302`, `F(T) = 0.25790`), 86 times that split.
 
-**4. What line C can read, and what is owed.**
-- **A universal statement (the remedy's first form).** `Cbar`: `Fbar(-pi/4) < Fbar(+pi/4)`, "the member moving with the
-  read keeps less, on the beats' mean". It is read once, since by section 12.2 it holds at every `lambda` in `(0, 2)` or
-  at none. Its bar is the projection's rounding. It decides nothing about `lambda*`, since nothing on this schedule does.
-- **A carrier that provably moves (the second form).** The weak dose, where `F` follows one coherence and `G` is a rate
-  (NU-DOSE-1's D-LAW, first order in the dose). There `fresh_two` gives a constant rate a read, and `takes_with`'s rows
-  are already read: WITH at both measures.
-- **Owed for either:** a theorem giving the sign of the `k1`-odd part of the take. Every quantity the spine has here is
-  `k1`-even (`Kb_sign_free`). The odd part comes from the order of the hops, the direction each member moves on the beat
-  (`-0.119136` against `+0.119136`), which no Lean statement carries.
+**4. The CPT relation between the members.** The record holds half of it. KEPT-READ-1 measured the `k1 -> -k1` partner
+as the walk's CPT image on the kept reader's beat to `1.7e-15`: `max |B(-k1) - (B0 B1 B2)^T(+k1)|`
+(`KEPT_READ1_RESULTS.md`:33-34). Its beside lines (`KEPT_READ1_RESULTS.md`:26) read PLUS (`-9.03e-5`) for the beat
+with a fresh reader each frame, and MINUS (`+6.48e-4`) for one frame repeated with the kept reader. The derivation below is the review's, checked here step by step.
 
-Lean statement of 12.2, stated in this markdown only, unproved here:
-`theorem peripheral_lambda_free (Us : List (Matrix n n ℂ)) (P : Sector n) (l : ℝ) (h0 : 0 < l) (h2 : l < 2)
-  (X : Matrix n n ℂ) (μ : ℂ) (hμ : ‖μ‖ = 1) :
-  beatChannel Us P l X = μ • X ↔ (∀ h, blockDiag P (partialBeat Us h X)) ∧ conjBy (prodU Us) X = μ • X`.
-The two lemmas it rests on at a single entry, `read_factors` and `crossing_lost`, are proved in `DerivedBars.lean`.
+*Conditions.* Hops numbered `1..n`, `n = 15`, with `tau(X) = X^T` in the read basis:
+- (C1) `V_h(-k1) = U_(n+1-h)(+k1)^T` for every hop;
+- (C2) `psi_0^- = conj psi_0^+`, so `rho_0^- = tau rho_0^+`, since `rho` is Hermitian;
+- (C3), **which the review's statement omits:** the read places reversed, `D_(n+1-h) = D_(h-1)` cyclically (with
+  `D_0 = D_n`), up to a shift of every place, which leaves `F` unchanged.
+
+*Step by step.*
+1. **Transpose of one hop.** `(V Y V^dagger)^T = conj(V) Y^T V^T`. With (C1), `conj(V_h) = U_(n+1-h)^dagger` and
+   `V_h^T = U_(n+1-h)`, so `tau Ad_(V_h) tau = Ad*_(n+1-h)`, the HS adjoint of `Ad_(n+1-h)`. Holds.
+2. **The read commutes with `tau`, and is self-adjoint.** `D_h` is a Schur multiplier by a real symmetric factor matrix,
+   so `tau D_h tau = D_h` and `D_h^* = D_h`. Holds.
+3. **The minus beat.** With `Ad_h` for `Ad_(U_h(+k1))`: `tau Phi_- tau = D_n Ad*_1 D_(n-1) Ad*_2 ... D_1 Ad*_n = Psi'^*`,
+   where `Psi' = Ad_n D_1 Ad_(n-1) D_2 ... Ad_1 D_n` is the plus member's hops with each read placed before its hop, at
+   the reversed place. Holds with (C1) alone.
+4. **Exact series identity.** With (C1) and (C2), and `F` real:
+   `F_-(t) = <tau rho, tau Psi'^(*t) tau tau rho> = <rho, Psi'^(*t) rho> = <Psi'^t rho, rho> = F^(Psi')_+(t)`.
+   The minus member's series is the plus member's under the reversed schedule. Holds without (C3).
+5. **Where the review's step needs (C3).** `Psi'` has, before hop `h`, the read at place `n+1-h`; `Phi_+` has, after
+   hop `h-1`, the read at place `h-1`. These are the same channel's reads exactly when `D_(n+1-h) = D_(h-1)`: that is
+   (C3). Then, with `G = Ad_n D_(n-1) ... D_1 Ad_1`, we have `Phi_+ = D_n G` and `Psi' = G D_n`, and `Phi_+ D_n = D_n Psi'`.
+   *Break attempt.* Placement (F) puts the plane after hops `0..14` at `c = 0 1 1 2 2 3 3 3 3 4 4 4 6 6 6` half-cells
+   (`HOP_READ1_STAKE.md`:29-30; `hplace.txt`). No alignment of the reversed list with the forward one is a constant
+   shift or a constant reflection:
+   - `c_j + c_(13-j)` takes `6, 7, 5, ...`;
+   - `c_j + c_(14-j)` takes `6` and `7`;
+   - the differences vary likewise.
+
+   So (C3) does not hold in the position basis on the printed places. It is the first item to compute, below.
+6. **Fixed sets, given (C3).** `Fix(D G) <-> Fix(G D)` by `x -> G x` and `y -> D y` (`DerivedBars.fix_swap`). The proof
+   of 12.2 gives `D_n = id` on both fixed sets, so `Fix(Psi') = Fix(Phi_+)`. Then:
+   - by (F2), `Fix(Phi_-) = tau Fix(Psi'^*) = tau Fix(Psi') = tau Fix(Phi_+)`;
+   - `tau` is HS-unitary, so `E_- = tau E_+ tau`;
+   - `Fbar(-) = ||tau E_+ tau tau rho_0^+||^2 = ||E_+ rho_0^+||^2 = Fbar(+)`, exactly. Holds.
+7. **Rates.** At `lambda*`, each `D_h` is invertible (`1 - lambda = 0.0535`, `cos theta_h = 0.731`, neither zero), so
+   `Phi_+` and `Psi'` are similar. `spec(Phi_-)` is the conjugate of `spec(Psi')`, and the spectrum of a map that keeps
+   Hermiticity is closed under conjugation. So the members share every decay rate and every frequency, and differ only
+   in amplitudes. Further, `F_+(t) = <D_n rho, G (D_n G)^(t-1) rho>` and `F_-(t) = <rho, G (D_n G)^(t-1) D_n rho>`. If
+   `D_n rho_0 = rho_0`, the two series are equal at every beat. Their difference comes only from the start's coherence
+   across the last read's sectors. Holds, given (C3).
+
+**The derivation survives with (C3) added. Under (C1), (C2) and (C3) the forecast is TIE in `Fbar`, and equal decay
+rates.** (C3) fails on the printed places in the position basis unless (C1)'s transpose carries a translation or a
+reflection with it. So the TIE forecast is owed three checks. Each is computed on the schedule's matrices at small size
+with no `lambda` in it, so it reads no staked strength:
+- **(K1), per-hop CPT:** for each hop `h = 1..15` and each pair block, `max |V_h(-k1) - U_(16-h)(+k1)^T|` in the read
+  basis, and the same with a common translation or reflection `S` applied (`S U^T S^dagger`); it passes at rounding.
+- **(K2), the start:** `max |psi_0^- - conj psi_0^+|` (with the same `S`); it passes at rounding.
+- **(K3), the places:** the read's sector projectors after hop `h` of the minus schedule against those before hop
+  `16-h` of the reversed plus schedule (with the same `S`), entry by entry; equal, or not.
+
+**5. What is not line C.** Neither of the two remedies of the record is a line C under the frozen stake:
+- `Cbar`, `Fbar(-pi/4)` against `Fbar(+pi/4)`, is a new quantity with a new instrument and a new bar, so it needs a new
+  stake. Under (C1) to (C3) its forecast is TIE.
+- The weak dose was already read: WITH at both measures (`NuThirdRead.Rows`). Citing it here cites a seen result.
+
+What is owed for a hand-dependent line C is a theorem giving the sign of the `k1`-odd part of the take. The spine
+carries none: `Kb` is `k1`-even, and the odd part lives in the hops' order and the members' velocities on the beat
+(`-0.119136` against `+0.119136`).
+
+### Review (of ac312b7a), its findings recorded
+
+Findings, with the evidence each rests on:
+- **Step 1 held only after a fix.** The pair is not `k1 -> -k1` alone (`KEPT_READ1_STAKE.md`:45-46: that move also
+  turns `v2`). `Kb` has no velocities and ignores hop order (`keepOn_perm`), so it shows only that the per-hop keep
+  predicts no difference. NU-DOSE-1's `Delta_3 = -1.55e-6` is `k1`-odd through the frame's unitary and its ordering.
+- **Step 2 held after fixes.**
+  - The proof's two facts were unnamed; they are (F1) and (F2) above.
+  - The Lean statement written at ac312b7a was not well formed: `beatChannel`, `Sector`, `blockDiag`, `partialBeat`,
+    `conjBy` and `prodU` are undefined, `n` has no `Fintype` or `DecidableEq` binder, and `∀ h` has no type. It is
+    withdrawn; 12.2 is stated in this markdown only.
+  - The read was written as one `D_lambda`; it is `D_h`, at hop `h`'s place.
+  - Which `F` is averaged was unsaid: the beat-end sequence.
+- **Step 3's "cannot be read" did not hold.** Line C is read, and it measures the decaying remainder in a window. The
+  `1.3e-5` spread is that remainder.
+- **Step 4 did not hold.** `Cbar` is a new quantity, instrument and bar: a new stake, with a TIE forecast under CPT. The
+  weak dose is a seen result.
+- **The CPT forecast** is the review's derivation, checked in 12.4. It holds with the read places' reversal (C3) added,
+  and (C3) is not evident on the printed places (12.4, item 5).
+- **B7:** `N = 4,392` was not on the grid rule's multiples of 32. The threshold-free quadrature has no balls, so
+  `x* = 12.93` (section 2's "`B`, no balls" row, target `(2/3)(B/2 - e_f) = 2.08e-5`). It gives
+  `N'' = 32 ceil(x*/(32 x 0.00299)) = 4,352` and `N = N'' + 64 = 4,416` a direction, `8.6e10` points.

@@ -25,6 +25,7 @@ PROVED (unchecked here):
                       `nu` (PLACE-MOVE-1, measured on the kernel) is the one number the spine does not give.
   * `read_factors`, `crossing_lost`  the read's cross-sector factors are below one at every `lam` in `(0, 2)`.
   * `leak_sign_free`, `Kb_sign_free`  the spine's per-hop leak and compounded take are blind to the sign of `k1`.
+  * `fix_swap`        a fixed point of `D o G` gives one of `G o D` (section 12.4).
   * `b_inside`        HAND-6's `b = 2e-5` is inside `B`: a ONE-SPEED read under `b` is one under `B`.
   * `one_speed_cell`, `sign_cell`, `apart_cell`
                       A read `r` within `e` of the true `d`: `|r| + e <= B` gives `|d| <= B`; `r > e` gives `d > 0`;
@@ -166,6 +167,11 @@ theorem Kb_sign_free (lam : ℝ) (k k' : Fin 3 → ℝ) (h : ∀ a, k' a = k a �
     funext t; unfold CIRISHolon.CompoundKeep.hopFactor; rw [leak_sign_free k k' h t]
   unfold CIRISHolon.CompoundKeep.Kb CIRISHolon.CompoundKeep.beatKeep CIRISHolon.CompoundKeep.keepOn
   rw [hf]
+
+/-- **Fixed points pass between `D o G` and `G o D`** (section 12.4): a fixed point `x` of `D o G` gives the fixed point
+    `G x` of `G o D`. -/
+theorem fix_swap {α : Type*} (D G : α → α) (x : α) (h : D (G x) = x) : G (D (G x)) = G x := by
+  rw [h]
 
 end
 

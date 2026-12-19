@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.7 (Replay)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1064, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1293, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1064, {#comp:C.7}"
+     "at": "line 1293, {#comp:C.7}"
     }
    },
    "how": "the paper states it (Computation C.7, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/m1/REPLAY_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/m1/PASS_EQUALITY.tsv",
      "at": "the whole file"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/m1/iii_rate/CI_RUN_50491004804.log",
      "at": "line 11"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/m1/M1_STANDING.md",
      "at": "the document"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/m1/iii_rate/CI_RUN_50491004804.log",
      "at": "the document"
     }

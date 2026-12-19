@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-19",
- "says": "At each class of read operator and in each sector, three occupants of a cell have two states, positive and of trace one, whose marginals on every pair are equal and whose readers, kept across the beat, hold different records. The same holds for site readers. For the read on the spin and on the walk at one place, the two states are the even and the odd parity mixtures of the three occupants' bits: they differ only in the parity of all three. For the read on the walk at every place, they are the two GHZ-like states $|f\\rangle \\pm |h\\rangle$, which differ only in the sign of their three-body coherence.",
+ "says": "Readers shared at a site leave the set in a state private readers do not.",
  "about": {
   "what": "model",
-  "name": "Theorem 2.29 (Three see what pairs do not)"
+  "name": "Theorem 2.29 (Shared readers)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 610, draft for the research lead of 2026-12-19, not posted. 5 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Convergent declarations in another repository, cited by name and not checked here: CIRISOntology:Core.Third.pairwise_blind_to_parity, CIRISOntology:Core.Third.third_sees_parity. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 706, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 610, {#thm:2.29}"
+     "at": "line 706, {#thm:2.29}"
     }
    },
    "how": "the paper states it (Theorem 2.29, mark ✓)"
@@ -32,81 +32,26 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/LocalState.lean",
-     "at": "walker_joint_triple_sees, line 8264 (theorem)"
+     "at": "site_walk_not_lone, line 8254 (theorem)"
     }
    },
-   "how": "LocalState.walker_joint_triple_sees: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
-  },
-  {
-   "role": "proof",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "lean/CIRISHolon/LocalState.lean",
-     "at": "site_joint_triple_sees, line 8272 (theorem)"
-    }
-   },
-   "how": "LocalState.site_joint_triple_sees: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
-  },
-  {
-   "role": "proof",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "lean/CIRISHolon/LocalState.lean",
-     "at": "JointSeesW, line 3301 (def)"
-    }
-   },
-   "how": "LocalState.JointSeesW: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
-  },
-  {
-   "role": "proof",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "lean/CIRISHolon/LocalState.lean",
-     "at": "rhoPar, line 4270 (def)"
-    }
-   },
-   "how": "LocalState.rhoPar: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
-  },
-  {
-   "role": "proof",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "lean/CIRISHolon/LocalState.lean",
-     "at": "rhoJ5, line 7953 (def)"
-    }
-   },
-   "how": "LocalState.rhoJ5: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+   "how": "LocalState.site_walk_not_lone: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.def.1_9"
+    "record": "paper.clean.def.1_10"
    },
-   "how": "the paper's marker: uses def:1.9"
+   "how": "the paper's marker: uses def:1.10"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "found.a9a.local_state_2.run5.proof.walker_joint_triple_sees"
+    "record": "found.a9a.local_state_2.run5.proof.site_walk_not_lone"
    },
-   "how": "holds the same checked declaration LocalState.walker_joint_triple_sees"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "found.a9a.local_state_2.run5.proof.site_joint_triple_sees"
-   },
-   "how": "holds the same checked declaration LocalState.site_joint_triple_sees"
+   "how": "holds the same checked declaration LocalState.site_walk_not_lone"
   }
  ],
  "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",

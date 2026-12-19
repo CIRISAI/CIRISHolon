@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.2 (Thirds are charge)"
  },
- "when": "WHAT: the conserved current normalised to the word charges, and its charged pole. CONFIRMS: a local current conserved by the interacting walk whose charge on each of the sixteen words is the word's charge in thirds, and a pole of the walk that carries it. KILLS: no conserved current of the interacting walk normalised to the word charges (a word whose conserved charge is off its third), or no charged pole. DECIDED BY: conserved current and charged pole. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 746; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
+ "when": "WHAT: the conserved current normalised to the word charges, and its charged pole. CONFIRMS: a local current conserved by the interacting walk whose charge on each of the sixteen words is the word's charge in thirds, and a pole of the walk that carries it. KILLS: a word of the sixteen whose charge under the interacting walk's conserved current is off its charge in thirds, or no pole of the walk that carries the charge. DECIDED BY: conserved current and charged pole. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 931; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 746, {#id:3.2}"
+     "at": "line 931, {#id:3.2}"
     }
    },
    "how": "the paper states the result and the test that decides it (Identification 3.2)"
@@ -37,16 +37,16 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.prop.4_5"
+    "record": "paper.clean.prop.4_6"
    },
-   "how": "done: Proposition 4.5, the origin does not turn"
+   "how": "done: Proposition 4.6, the origin does not turn"
   },
   {
    "role": "proof",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "local_law, line 133 (theorem)"
     }
@@ -58,7 +58,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "run_local_law, line 144 (theorem)"
     }
@@ -70,7 +70,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "beat_local_law, line 160 (theorem)"
     }
@@ -82,7 +82,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "normSq_local_law, line 359 (theorem)"
     }
@@ -94,7 +94,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "charge_local_law, line 375 (theorem)"
     }
@@ -106,7 +106,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "charge_beat_local_law, line 382 (theorem)"
     }
@@ -118,7 +118,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "total_beat, line 250 (theorem)"
     }
@@ -130,7 +130,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "charge_total_beat, line 389 (theorem)"
     }
@@ -142,7 +142,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "matterRun_local_law, line 265 (theorem)"
     }
@@ -154,7 +154,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "antiRun_local_law, line 280 (theorem)"
     }
@@ -166,7 +166,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "charge_matterRun_local_law, line 415 (theorem)"
     }
@@ -178,7 +178,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "keeps_charge, line 395 (theorem)"
     }
@@ -190,7 +190,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "matterRun_total, line 304 (theorem)"
     }
@@ -202,9 +202,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 746"
+     "at": "line 931"
     }
    },
    "how": "owed: the reader-dilated read as a channel, the contact, and the interacting walk's current normalised to the word charges with its charged pole"

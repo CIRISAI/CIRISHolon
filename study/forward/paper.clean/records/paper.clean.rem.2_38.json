@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Given $\\alpha_{em}$, the partners of the supersymmetric running of Ruling 2.34 lie near $0.8$ to $2.8$ TeV, with $\\tan\\beta$ near 49; collider searches read them. A smooth SO(10) unified theory gives the same, so these values do not tell the walk from it, and no result that would kill them as a test of the walk is named; they are stated here, not as a prediction. Heinemeyer, Mondragon and Zoupanos (2008) find a light Higgs with coloured partners above $1.5$ TeV on a finite boundary, a close relative.",
+ "says": "The first frame, computed on the engine as a hot start, leaves thermal gravitons today at $0.70$ K and extra radiation $\\Delta N_{\\text{eff}} = 0.0194$ (at $g_{*s} = 228.75$). No measurement that decides these values, and no result that would exclude them, is named; they are stated here as computed values, not as predictions, and are read against a measurement once a bound on $\\Delta N_{\\text{eff}}$ with a stated uncertainty is opened.",
  "about": {
   "what": "model",
-  "name": "Remark 2.38 (Superpartners)"
+  "name": "Remark 2.38 (Thermal gravitons from the first frame)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 726, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 901, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 726, {#rem:2.38}"
+     "at": "line 901, {#rem:2.38}"
     }
    },
    "how": "the paper states it (Remark 2.38, mark none)"
@@ -32,8 +32,20 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "STEELMAN.md",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "path": "conformance/unify/END_TO_END_SHORT_2.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "path": "conformance/omega/FIRST_HEAT2_RESULTS_PART2.md",
      "at": "the document"
     }
    },

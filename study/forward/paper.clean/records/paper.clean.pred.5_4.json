@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.4 (The three neutrino masses and their sum)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1107, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1336, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1107, {#pred:5.4}"
+     "at": "line 1336, {#pred:5.4}"
     }
    },
    "how": "the paper states it (Prediction 5.4, mark ○)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "STEELMAN.md",
      "at": "the document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/VI.md",
      "at": "the document"
     }
@@ -57,6 +57,13 @@
     "record": "paper.clean.lemma.2_16"
    },
    "how": "the paper's marker: uses lemma:2.16"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_17"
+   },
+   "how": "the paper's marker: uses prop:2.17"
   },
   {
    "role": "rests_on",

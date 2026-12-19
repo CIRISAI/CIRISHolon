@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.4 (The registered check of the sixteen)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 950, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1177, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 950, {#comp:C.4}"
+     "at": "line 1177, {#comp:C.4}"
     }
    },
    "how": "the paper states it (Computation C.4, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/unify/SO10_FORCED1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,19 +44,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/unify/so10_forced_runs/logs/G5_run3.log",
      "at": "lines 4-5"
     }
    },
    "how": "replay: the second instrument forward and reversed, one sha-256 (fa2fa8bf)"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.4_10"
-   },
-   "how": "the paper's marker: uses thm:4.10"
   },
   {
    "role": "rests_on",
@@ -78,6 +71,13 @@
     "record": "paper.clean.thm.4_13"
    },
    "how": "the paper's marker: uses thm:4.13"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_14"
+   },
+   "how": "the paper's marker: uses thm:4.14"
   }
  ],
  "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",

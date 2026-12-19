@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The mathematical object: $-32/9$ with $3/2$, Lemma 2.15 \\\\ Named as: the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004) \\\\ The test that would confirm it: the registered computation of the price at $10^{-6}$ (Conjecture 2.32)",
+ "says": "The mathematical object: $-32/9$ with $3/2$, Lemma 2.15 \\\\ Named as: the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004) \\\\ The test that would confirm it: the registered computation of the price at $10^{-6}$ (Conjecture 2.33) \\\\ Killed by: the coefficient read at $10^{-6}$ lies more than twice its error from $32/9$ (Conjecture 2.33)",
  "about": {
   "what": "world",
   "name": "Identification 3.5 (Corners are the price's coefficient)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 767, draft for the research lead of 2026-12-19, not posted. The test that decides it: the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 955, draft for the research lead of 2026-12-19, not posted. The test that decides it: the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 767, {#id:3.5}"
+     "at": "line 955, {#id:3.5}"
     }
    },
    "how": "the paper states it (Identification 3.5, mark ○)"

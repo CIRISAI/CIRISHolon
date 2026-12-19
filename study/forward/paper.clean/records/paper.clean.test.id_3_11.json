@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.11 (Origin words are leptons)"
  },
- "when": "WHAT: the carriers' reads at the origin. CONFIRMS: the carriers' reads at the origin give the two origin words the lepton doublet's charges and no colour. KILLS: a carrier's read at the origin gives an origin word colour, or charges other than the doublet's. DECIDED BY: the carriers' reads at the origin. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 809; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
+ "when": "WHAT: the carriers' reads at the origin. CONFIRMS: the carriers' reads at the origin give the two origin words the lepton doublet's charges and no colour. KILLS: a carrier's read at the origin gives an origin word colour, or charges other than the lepton doublet's. DECIDED BY: the carriers' reads at the origin. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1003; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 809, {#id:3.11}"
+     "at": "line 1003, {#id:3.11}"
     }
    },
    "how": "the paper states the result and the test that decides it (Identification 3.11)"
@@ -30,9 +30,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.prop.4_5"
+    "record": "paper.clean.prop.4_6"
    },
-   "how": "done: Proposition 4.5, the origin does not turn, and the compounded leak vanishes there alone"
+   "how": "done: Proposition 4.6, the origin does not turn, and the compounded leak vanishes there alone"
   }
  ],
  "native": {

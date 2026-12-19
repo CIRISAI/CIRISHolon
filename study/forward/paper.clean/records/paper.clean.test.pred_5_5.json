@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.5 (The neutrino is its own antiparticle)"
  },
- "when": "WHAT: the value Majorana. CONFIRMS: the deciding result agrees with Majorana, short of every kill below. KILLS: a neutrino shown to differ from its antiparticle. DECIDED BY: a measurement that tells the neutrino from its antiparticle. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1115; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value Majorana. CONFIRMS: the deciding result agrees with Majorana, short of every kill below. KILLS: a neutrino shown to differ from its antiparticle. DECIDED BY: a measurement that tells the neutrino from its antiparticle. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1344; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1115, {#pred:5.5}"
+     "at": "line 1344, {#pred:5.5}"
     }
    },
    "how": "the paper states the result and the test that decides it (Prediction 5.5)"

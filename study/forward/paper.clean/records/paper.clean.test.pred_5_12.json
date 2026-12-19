@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.12 (The lattice's orientation)"
  },
- "when": "WHAT: the value ω(r n) = r - (S/6) r^3 + O(r^5), direction-dependent, S from the direction's components (freedom: given the cell at the Planck length). CONFIRMS: the deciding result agrees with ω(r n) = r - (S/6) r^3 + O(r^5), direction-dependent, S from the direction's components, short of every kill below. KILLS: every orientation of the lattice excluded at a cell of one Planck length by the gamma-ray time-of-flight, sidereal or rest-frame bounds; registered beforehand, these set no bound at the Planck length (they reach a cell of ℓ_* = 5.2 × 10^7 ℓ_P), and the cosmic-ray thresholds, left for a later reading, are expected to exclude or constrain part of the orientations. DECIDED BY: gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds. REGISTERED: FRAME_ORIENT1_STAKE (frozen 2026-12-06 at 1f56a5be, not read). Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1171; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value ω(r n) = r - (S/6) r^3 + O(r^5), direction-dependent, S from the direction's components (freedom: given the cell at the Planck length). CONFIRMS: the deciding result agrees with ω(r n) = r - (S/6) r^3 + O(r^5), direction-dependent, S from the direction's components, short of every kill below. KILLS: every orientation of the lattice excluded at a cell of one Planck length by the gamma-ray time-of-flight, sidereal or rest-frame bounds; registered beforehand, these set no bound at the Planck length (they reach a cell of ℓ_* = 5.2 × 10^7 ℓ_P), and the cosmic-ray thresholds, left for a later reading, are expected to exclude or constrain part of the orientations. DECIDED BY: gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds. REGISTERED: FRAME_ORIENT1_STAKE (frozen 2026-12-06 at 1f56a5be, not read). Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1400; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1171, {#pred:5.12}"
+     "at": "line 1400, {#pred:5.12}"
     }
    },
    "how": "the paper states the result and the test that decides it (Prediction 5.12)"

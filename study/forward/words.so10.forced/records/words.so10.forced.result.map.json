@@ -135,6 +135,13 @@
     "at": "CIRISAI/CIRISHolon f69f8f6ff3b36033cc18f5e2569bcafbccd5e5bd conformance/unify/so10_forced_runs/logs/PG5_run5_plant_compare.log"
    },
    "how": "P-G5 drop-chirality convicted on 14 gating items"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.frame_sixteen1.s1"
+   },
+   "how": "readQ6, the charge the maps are matched to, is the charge measured on the tick walk (FRAME-SIXTEEN-1 S1), carried to corner bits by assumption; taken as generated, not re-checked"
   }
  ],
  "wrong_if": "Any of map96_per_state_axis_orders, orbit_six_of_96, all_maps_per_state, parity_class_per_state, orbit_iff_per_state, per_state_match_in_class fails to elaborate as stated, or the second instrument's affine counts differ from 322,560 maps and 6 matches (per state, per orbit) that are the six axis orders.",

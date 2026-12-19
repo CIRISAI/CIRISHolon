@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Association step for A12 (words.so10.forced, plan records from stake draft 2 at 21dca5a8, records at 7ba327dc):
+// Extended by the association of the results (ae640e99): links from words.so10.forced.result.* and two rests_on.
 // writes the link records from the new records to older ones, adds the rests_on grounds the new statements were
 // missing, and copies every older record a link or ground names into cited/ byte for byte.
 // Idempotent: a ground already present is not added twice; link files are rewritten.
@@ -19,11 +20,11 @@ const r = (id) => ({ record: id });
 const write = (o) => writeFileSync(join(rec, o.id + ".json"), JSON.stringify(o, null, 1) + "\n");
 const short = (id) => id.replace(/^conformance\./, "").replace(/^harvest\./, "").replace(/\./g, "_");
 const links = [];
-const link = (from, relation, to, because) => {
+const link = (from, relation, to, because, tag = TAG) => {
   const f = from.startsWith(P) ? from.slice(P.length) : short(from);
   const t = to.startsWith(P) ? to.slice(P.length) : short(to);
   const id = P + "link." + f.replace(/\./g, "_") + "." + relation + "." + t.replace(/\./g, "_");
-  const o = { spec: "ciris/study/0", type: "link", id, author: AUTHOR, from: r(from), relation, to: r(to), because: because + TAG };
+  const o = { spec: "ciris/study/0", type: "link", id, author: AUTHOR, from: r(from), relation, to: r(to), because: because + tag };
   links.push(o); write(o);
 };
 
@@ -99,6 +100,52 @@ link(P + "proof.charge_ignores_w2", "qualifies", "steelman.l390.forced_charge",
 link(P + "proof.forced_is_generation", "supports", "steelman.l375.sixteen_one_generation",
   "The older: \"the forced sixteen carry exactly one Standard Model generation's weak isospin and hypercharge\". The newer: \"The (4T3, 12Y) multiset of the forced reading equals smGen\", in the checked tree.");
 
+// ---- links from the results (the read of 2026-12-19 06:07:17 -0600 at f69f8f6f, records at ae640e99) -----------
+// Added by the association pass of the results. Every result is a proof check of answers seen before the freeze
+// (the stake's section 10), not forward evidence; the links say how the scored answers stand to older records.
+const RTAG = " The older record is taken as generated, not re-checked; the newer one is the forward study's read of SO10-FORCED-1 (2026-12-19 06:07:17 -0600, f69f8f6f), a proof check of answers seen before the freeze, not forward evidence, unreviewed.";
+const R = (from, relation, to, because) => link(P + "result." + from, relation, to, because, RTAG);
+R("class", "supports", "conformance.omega.sixteen_forced1.s1",
+  "The older: \"exactly 1 of the 65,536 ways to assign the second weak bit to the 16 states gives one generation's weak isospin and hypercharge\". The newer, rule CLASS: \"in each rule class (beat and parity, 16 rules; beat and number of pis, 256; all 65,536 readings) the generation count is 1\", by Lean and by the second instrument.");
+R("class", "supports", "conformance.omega.sixteen_forced1.s2_3",
+  "The older: \"Three planted rules for w2 each fail: w2 = b; w2 = b XOR e ...\". The newer: in the class of the 16 rules on the beat bit and the parity \"the generation count is 1 and the anomaly-free chiral count is 2\": the two (b, e) plants are among the 15 rules that do not give the generation.");
+R("class", "supports", "papers.ii.s2_5",
+  "The older: \"of 65,536 assignments of the last bit on the specified table, one gives the generation\". The newer: \"all 65,536 readings ... the generation count is 1 (count_gen)\", proved and reproduced by the second instrument on this encoding.");
+R("input", "supports", "conformance.omega.sixteen_forced1.s2",
+  "The older: \"On the walk, e equals the parity of the corner bits at all 8 nodes.\" The newer, rule INPUT: \"section 2's one PROVED row (corner parity is the quasi-energy at the node) is decided by input_parity_is_quasi_energy, which has 0 hypotheses\".");
+R("input", "qualifies", "conformance.omega.sixteen_forced1.s3",
+  "The older: \"the rule is now forced by the walk ... the parity making one anomaly-free generation is the walk's own identity between corner parity and that label\". The newer: INPUT-AS-SORTED, one PROVED row (corner parity is the quasi-energy at the node) and \"every row classed IDENTIFICATION, INHERITED, RECORD or CHOICE names a member of I\": the walk supplies that identity alone; the parity rule and the code are inherited and the matching chosen.");
+R("input", "qualifies", "steelman.l383.second_weak_bit",
+  "The older: \"it is the beat read against the node's quasi-energy; the parity rule is an identity of the walk.\" The newer: INPUT-AS-SORTED, with the code's parity rule among the INHERITED rows and only \"corner parity is the quasi-energy at the node\" PROVED of the walk: the identity of the walk is that the parity is the quasi-energy, not the parity rule itself.");
+R("input", "supports", "conformance.omega.frame_sixteen1.s5",
+  "The older: \"The rule is read off the charges and is not yet forced by the walk.\" The newer: INPUT-AS-SORTED, 0 rows FEWER and 0 MORE, with the code's parity rule INHERITED and the matching a CHOICE: the rule is not forced by the walk; what the walk adds is the one PROVED row, the parity as the quasi-energy at the node, which FRAME-SIXTEEN-1 had no observable for.");
+R("afc", "qualifies", "conformance.omega.sixteen_forced1.s3",
+  "The older: \"the parity making one anomaly-free generation is the walk's own identity\". The newer, rule AFC: \"exactly 2 are anomaly-free ... and chiral, the parity completion fA and its complement cA\": the anomaly sums and chirality leave the sixteen and its conjugate; which one is the generation is the orientation, not forced by the walk.");
+R("prefix", "supports", "conformance.omega.sixteen_forced1.s1_3",
+  "The older: \"All 96 tried identifications of colour and beat admit some second weak bit w2.\" The newer, rule PREFIX: \"for every injective map of the 16 states into the 16 four-bit prefixes the anomaly-free chiral readings are the two parity completions of that map and exactly 1 reading gives the generation; the second instrument agrees on all 96 identifications\".");
+R("prefix", "qualifies", "conformance.omega.sixteen_forced1.s3",
+  "The older: \"the rule is now forced by the walk\". The newer: PREFIX-INDEPENDENT, \"for every injective map of the 16 states into the 16 four-bit prefixes ... exactly 1 reading gives the generation\": the one fifth-bit reading follows from the code under any identification of the states, so its uniqueness does not come from the walk's identification.");
+R("prefix", "supports", "papers.ii.s2_5",
+  "The older: \"this uniqueness concerns this encoding only.\" The newer: PREFIX-INDEPENDENT, exactly 1 generation reading \"for every injective map of the 16 states into the 16 four-bit prefixes\": the uniqueness is the five-bit code's, whatever map of the states is taken.");
+R("parclass", "supports", "conformance.omega.sixteen_forced1.s1_3",
+  "The older: \"All 96 tried identifications of colour and beat admit some second weak bit w2.\" The newer, rule PARCLASS: \"all 96 identifications are in it (ident_in_parity_class)\", the parity class of 2 (8!)^2 = 3,251,404,800 maps where the code's parity completion equals forcedBit or its complement on every state.");
+R("map", "supports", "conformance.omega.sixteen_forced1.s1_2",
+  "The older: \"Of 96 ways to assign the colour and beat bits, only 6 give the walk's read-moment charges. These 6 are the axis permutations\". The newer, rule MAP: \"within the 96 identifications ... the maps whose code charge reproduces readQ6 per state, and per closed orbit, are exactly the six axis orders\", by Lean (map96_per_state_axis_orders) and the second instrument.");
+R("map", "supports", "papers.ii.s2_4",
+  "The older: \"the colour test admits six of 96 assignments. The report does not say whether this count was computed or argued.\" The newer: \"within the 96 identifications ... exactly the six axis orders (MAP-FORCED-IN-CLASS, C96 by map96_per_state_axis_orders and orbit_six_of_96 ...)\": the count is computed, in Lean and by a second instrument.");
+R("map", "qualifies", "steelman.l381.colour_six_of_96",
+  "The older: \"The three colour bits are the node's corner bits: of 96 ways to assign colour and beat, only the six colour relabellings give the walk's measured read-moment charges.\" The newer: six within the 96 identifications and the 322,560 affine maps, but \"within the parity class and within all 16! maps they are 2,592 maps, per state and per orbit (MAP-UNDERDETERMINED)\": the six are forced in those two classes only; the matching of colour bits to corner bits is chosen, not forced by the charges.");
+R("map", "corrects", "steelman.l387.nothing_off_charges",
+  "The older: \"Nothing in the sixteen is read off the charges.\" The newer: rule MAP counts \"the maps whose code charge reproduces readQ6 per state\", and the six axis orders are those maps in C96 and CAFF: the matching of the sixteen to the walk's states is read off the charge readQ6.");
+R("target", "supports", "conformance.omega.frame_sixteen1.s2",
+  "The older: \"With five signs and even parity there are 16 words. Their (T3, Y) multiset is one generation's\". The newer, rule TARGET: \"the forced reading's table is smGen\" (compare_target), and the second instrument gives the generation reading 1001011001101001.");
+R("target", "supports", "conformance.omega.frame_sixteen1.s2_2",
+  "The older: \"With odd parity the multiset of (T3, Y) is a different one from a generation's.\" The newer: \"its complement's is the conjugate\" (compare_target): the complementary reading, odd parity at every state, gives the conjugate table, not the generation's.");
+R("target", "supports", "steelman.l375.sixteen_one_generation",
+  "The older: \"the forced sixteen carry exactly one Standard Model generation's weak isospin and hypercharge\". The newer: TARGET-ORIENTED, \"the forced reading's table is smGen, its complement's is the conjugate\", proved and reproduced by the second instrument.");
+R("group", "supports", "conformance.unify.group1.s6",
+  "The older: \"This is not shown to be what the walk selects alone, since the walk forces only a U(1) connection\". The newer, rule GROUP: \"of W(D5)'s 1,920 elements exactly 6 keep every allowed word's walk labels (beat bit, number of pis) ... the colour permutations. Labels only, not the walk's step.\": the walk's labels keep six of Spin(10)'s Weyl group, no more.");
+
 // ---- rests_on grounds the new statements were missing ----------------------------------------------------------
 // A proved statement may not rest on a measured one (the checker fails rests_on_something_weaker): the Lean theorem
 // does not depend on the record, only its reading as the walk's does. Those ties are written as mentions, and the
@@ -122,6 +169,11 @@ addRest(P + "proof.parityl_is_quasi_energy", "conformance.unify.generations1.s2"
   "the corner placement is GENERATIONS1 N1; taken as generated, not re-checked");
 addRest(P + "choice.label_algebras", "conformance.unify.generations1.s2",
   "K5, the node handedness sign cos q_b, is GENERATIONS1's label; taken as generated, not re-checked");
+
+addRest(P + "result.map", "conformance.omega.frame_sixteen1.s1",
+  "readQ6, the charge the maps are matched to, is the charge measured on the tick walk (FRAME-SIXTEEN-1 S1), carried to corner bits by assumption; taken as generated, not re-checked");
+addRest(P + "result.input", "conformance.unify.generations1.s2",
+  "reading the PROVED row as the walk's quasi-energy at the node needs the 8 nodes at the zone corners, GENERATIONS1 N1; taken as generated, not re-checked");
 
 // ---- cited/: every older record named, byte for byte -----------------------------------------------------------
 const stores = [join(STUDY, "fields/nature/holon/store/records"), join(STUDY, "fields/nature/holon-documents/store/records")];

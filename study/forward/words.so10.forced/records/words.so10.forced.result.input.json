@@ -113,6 +113,13 @@
     "at": "CIRISAI/CIRISHolon f69f8f6ff3b36033cc18f5e2569bcafbccd5e5bd conformance/unify/so10_forced_runs/logs/PG5_run5_plant_compare.log"
    },
    "how": "P-G5 drop-chirality convicted on 14 gating items"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.generations1.s2"
+   },
+   "how": "reading the PROVED row as the walk's quasi-energy at the node needs the 8 nodes at the zone corners, GENERATIONS1 N1; taken as generated, not re-checked"
   }
  ],
  "wrong_if": "A rerun of inputs.lean on the frozen olean reports a hypothesis or a member of I in input_parity_is_quasi_energy's closure, or a non-PROVED row whose fact has a hypothesis-free theorem with closure free of I; or the research lead rules that the row is decided by parityL_is_quasi_energy (its closure holds wordOf), which would read INPUT-FEWER-PROVED.",

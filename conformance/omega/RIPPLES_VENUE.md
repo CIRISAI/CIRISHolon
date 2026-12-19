@@ -54,7 +54,8 @@ owed, `RIPPLES_READS_LOG.md:129-130`); D-W's kernel equals `pinsdw.json` (XW1). 
   against `pinsc.json`, `pinsd.json`, `pinsdw.json`, on the certified kernels `60a46681...` (lanes C, D; `git show
   4978dce7:engine/kernel/kernel.wasm`) and `4134a5bc...` (joined, D-W; this branch's `engine/kernel/kernel.wasm`), each checked by
   sha256 before the run. EXACT. Green means this processor gives the pinned bits, and through XC6 and XD6 the device's bits, on
-  every pin the device was certified on.
+  every pin the device was certified on. If `SPEC_S1X_AMEND10.md` is built, XV1 runs again on that kernel, by its new digest,
+  before any `bsumk` output is a read.
 - **XV2, the referee here**: `pinc.rs`, `pind.rs` and `pindw.rs` built and run on this machine; each rewrites its pins file byte for
   byte (`git diff --exit-code`). EXACT. The replay of every call (section 3) runs on this referee, so it must reproduce the pins here
   first. On this machine on 2026-12-18, other tiers' pin scripts that call the platform's `libm` rewrote their tables
@@ -66,7 +67,10 @@ owed, `RIPPLES_READS_LOG.md:129-130`); D-W's kernel equals `pinsdw.json` (XW1). 
 - **XV-P2**: the replay's referee built with `walkc::Platform` (this machine's `sin`, `cos`, `exp`, `ln`) in place of
   `walkc::Kernel`, replaying c-term's pins. Carrier: the referee copy. Nonzero in the pins where this machine's platform functions
   and the transcribed ones round differently; that count is printed before the plant runs, and a count of zero records XV-P2
-  MISSED and asks for a replacement. The replay must print a difference.
+  MISSED and asks for a replacement. XV2 must turn red: the replay prints a difference.
+- **XV-P2b**: the referee's bound tree combined from the bottom up (XC-P1's fault, placed in the referee). Carrier: the referee
+  copy, run through XV2 on this machine. Nonzero in c-term's whole `P_O` at `L = 48` (a tree of four set bits in its length). XV2
+  must turn red.
 
 The plant FAILS if its gate stays green.
 
@@ -94,6 +98,9 @@ gives letter (c), at which the arms "can be read on the certified WebAssembly ke
 the letter ... a red one stops that stake's reads" (`SPEC_S1X_AMEND7.md:750`), and each stake lists G-BIT among the gates run
 before any read (`RIPPLES1_STAKE.md:616`, `RIPPLES2_STAKE.md:522`, `RIPPLES3_STAKE.md:508`). That reading is the lead's.
 
+**G-BIT under ruling 5 has not run.** Letter (c) applies only after it reads red. Until the lead rules,
+`SPEC_S1X_AMEND7.md:750` and `RIPPLES3_AMEND1.md:137-138` ("waiting is not RED ... no line is read") hold the reads.
+
 ## 4. Part A, RIPPLES-1 (amendment 4 at freeze)
 
 RIPPLES-1 amendment 3 item 9's first bullet becomes: lane C's `bsum` records with `b = 10` run on the certified kernel
@@ -111,6 +118,11 @@ workers. Records are independent and the combination is unchanged, so the thread
 Every read is already a kernel read (`RIPPLES2_AMEND1.md:118-128`). This part only states, as section 3 does, that the device's
 G-BIT and G-BIT-P under ruling 5 do not gate step 6 (iv) and (v) on the kernel, if the lead so rules.
 
+**Seen while drafting this part.** For provenance and timing the drafter read `conformance/omega/ripples2_runs/reads/raw_run.txt`
+lines 1 to 20 (the run line, the replay line, and the committed raw `p_j` and `p^ctl` bits) and
+`conformance/omega/ripples2_runs/gates/gates2.txt` lines 1 to 9 (the run line and G-DRAW's printed frequencies against `p_j`). No
+other line of either file was read after; no host was run and nothing was formed from them.
+
 ## 6. Part C, RIPPLES-3 (amendment 3 at freeze)
 
 - **The tier.** The stake's sentence "Hand-written WebAssembly computes `f <= 6` ... The same lane runs native on the GPU for
@@ -121,8 +133,15 @@ G-BIT and G-BIT-P under ruling 5 do not gate step 6 (iv) and (v) on the kernel, 
   (`SPEC_S1X_AMEND7.md:108-116`). These are the bits the device's `mom` over `A_7` was to be audited against, block by block.
 - **G-UNITAL at `f = 7`** on the same calls (`SPEC_S1X_AMEND9.md`, section 7's G-UNITAL row names the device for `F = 7`).
 - **Memory.** One joined-kernel instance is 379 MB (`SPIKE_RIPPLES.md:279-280`); each thread builds its own `A_6`: 3.0 GB on 8.
-- **`AMEND9`'s letter (c) clause** "RIPPLES-3's reads at `f = 7` wait (the kernel holds `f <= 6`)" (`SPEC_S1X_AMEND9.md:204-205`)
-  is replaced, for the kernel route, by this part.
+- **The replay.** Every `sxdw_mom_next` call, every site of `A_7` in it, is replayed by the referee in kernel mode
+  (`holon_unify::ripples_dw::moments_next`, `SPEC_S1X_AMEND9.md`, section 6); one difference voids the run.
+- **The lane contract.** Amendment 9's letter (c) clause "RIPPLES-3's reads at `f = 7` wait (the kernel holds `f <= 6`)"
+  (`SPEC_S1X_AMEND9.md:204-205`), and its G-UNITAL row's device at `F = 7`, are the lane contract's, not the stake's. Their change
+  is `engine/kernel/SPEC_S1X_AMEND11.md`, a SPEC_S1X amendment drafted and committed alone; this part takes effect only after that
+  amendment is frozen.
+- **Seen before this part.** RIPPLES-3's step 5 (i) gate records (`976ff8db`, `conformance/omega/ripples3_runs/gates/`): G-H, G-A,
+  G-FOURIER, G-KERNEL, G-MOVER, G-TRIPLE and G-CONE green with their plants caught; G-TIERS, G-FIG, G-TONE check (a) and G-SLOPE red,
+  each stopped before its plant; and the banked amendment 2 that answers them. No moment of the doubling history was formed.
 
 ## 7. Run time per read line, on 8 threads of this machine
 
@@ -159,23 +178,22 @@ That total leaves out G-SUM and its plant: `specs("g-sum")` is `2 x 64^3` specs 
 point on 1 and 8 threads, kernel and referee; the `absum` rate at G-R6's carrier 1 shape; the chain rate at c-chain's
 `L = 144`, `R = 64` pin; D-W's site rate at XW1's off-point list. Each printed, deciding nothing.
 
-## 8. Feasible here within a week, and what needs a card
+## 8. What fits here, and what needs a card
 
-A week is 168 hours. Memory and scratch fit for every phase in parts (`RIPPLES1_LINEP_SPLIT.md`, section 5); the cube route needs
-6.2 GB alone.
+Memory and scratch fit for every phase in parts (`RIPPLES1_LINEP_SPLIT.md`, section 5, the driver's bound waiting on G-SPLIT's
+printed peak); the cube route needs 6.2 GB alone. The hours are section 7's, divided by `rho` once it is measured; whether a line
+runs here is the lead's.
 
-- **RIPPLES-2**: feasible: its remaining reads are minutes of kernel work. It waits on the lead's reading of G-BIT under ruling 5.
-- **RIPPLES-3**: four host gates wait on amendment 2; the read at `f = 7` is `5.0e7` site evaluations, its time underived.
-- **RIPPLES-1 line P**: 57.5 h at `rho = 1`: within a week when `rho >= 0.34`.
-- **RIPPLES-1, every summand phase**: 105.3 h at `rho = 1`: within a week when `rho >= 0.63`, beside the underived `eps_j`, C-4 and
-  G-C6 sweeps.
-- **Needs a card by definition**: G-BIT and G-BIT-P with ruling 5's four reruns, XW6, XW-P4, XW-P5. **Needs a card by time**: any
-  line above whose hours divided by `rho` pass what the lead allows on this machine, once `rho` is measured; with `bsumk`, line P's
-  hours fall by the factor of `SPEC_S1X_AMEND10.md` section 6.
+- **RIPPLES-2**: its remaining reads are minutes of kernel work. It waits on the lead's reading of G-BIT under ruling 5.
+- **RIPPLES-3**: four host gates wait on amendment 2; the read at `f = 7` is `5.0e7` site evaluations, its time underived; it waits
+  on `SPEC_S1X_AMEND11.md` and the lead's reading of the device gates.
+- **RIPPLES-1 line P**: 57.5 h at `rho = 1`; with `bsumk`, times the factor of `SPEC_S1X_AMEND10.md` section 6.
+- **RIPPLES-1, every summand phase**: 105.3 h at `rho = 1`, beside the underived `eps_j`, C-4 and G-C6 sweeps.
+- **Needs a card by definition**: G-BIT and G-BIT-P with ruling 5's four reruns, XW6, XW-P4, XW-P5.
 
 ## 9. Tasks, in order
 
-1. XV1, XV2 with XV-P1, XV-P2 on this machine; the log in `conformance/omega/ripples_runs_m4/`.
+1. XV1, XV2 with XV-P1, XV-P2, XV-P2b on this machine; the log in `conformance/omega/ripples_runs_m4/`.
 2. The timings of section 7, off point.
 3. The threaded kernel route of `ripples_po.mjs`, the part filter, G-SPLIT with its plants.
 4. The kernel route of `ripples_eps.mjs`.
@@ -184,5 +202,4 @@ A week is 168 hours. Memory and scratch fit for every phase in parts (`RIPPLES1_
 
 ## What was already seen
 
-The record named above. Reading `ripples2_runs/reads/raw_run.txt` and `ripples2_runs/gates/gates2.txt` for provenance and timing,
-the drafter saw the committed raw `p_j` bits and G-DRAW's printed frequencies; no host was run and nothing was formed from them.
+The record named above, and what parts B and C name as seen.

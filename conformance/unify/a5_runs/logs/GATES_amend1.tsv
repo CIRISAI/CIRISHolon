@@ -1,0 +1,10 @@
+gate	green	plant_convicted	log	note
+G0	yes	yes	G0.log	file exit 0, six names on propext/Classical.choice/Quot.sound; twin exit 0; plant exit 1 unsolved goals at RowColHalved.lean:16:60. Lean 4.14.0, lake env lean, nice -n 19
+G-REPRO	yes	yes	gates_a4a_profile.log	27 numbers, max |diff| 2.8e-17 against pair_return.out:19-21; plant theta=pi/12 off by 1.857
+G-COPY	yes	yes	gates_a5_gates.log	55 pairs under the guard, 54 bit for bit equal to pairBasis, N=7 L=4 j=4 refused by pairBasis's preflight (amendment 1); orbit counts equal on 24 boxes; plant |Q|/2 0.128502 vs 0.129987
+G-NORM	not run	not run	-	second instrument labelled_norm.mjs not written: no agent could be spawned that has not read pair_depth's loops; brief written in the forward study's scratch
+G-ENUM	yes (instrument)	yes	gates_a5_gates.log	P1, P2, P4 convicted against h_0 = 0.12998738; candidate comparisons are rule ENUM's read, not taken; G-NORM(b) part depends on the unrun second instrument
+G-HELD	yes	yes	gates_a5_heldout.log	3 boxes admitted (N=3 L=4, N=3 L=8, N=4 L=6), 4 records, 46 informative, 0 violations; plant 12 of 12 violations
+G-COST	yes	yes	gates_a5_gates.log	K2 2 evaluations at every d=0..8; K1 within bar at d=0,1,2, nothing stored; plant stored 60971 destinations
+G-JOINT	yes	yes	gates_a5_heldout.log	4 records one run id each; plant (second call, amendment 1) flagged two ids
+seen	-	-	-	stake line 7 reads "Not frozen." beside the frozen title and status: a wording fault of the freeze commit d8136186, recorded, not edited. Shell clock 2026-12-19 00:3x -0600 at these runs; the task text's 03:20 is not reconciled

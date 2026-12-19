@@ -165,3 +165,8 @@ import CIRISHolon.Paid3
 import CIRISHolon.Paid4
 import CIRISHolon.Paid5
 import CIRISHolon.Paid6
+import CIRISHolon.A5OmittedBound
+import CIRISHolon.Species
+import CIRISHolon.SpeciesCopies
+import CIRISHolon.SpeciesPlug
+import CIRISHolon.ContactTurn

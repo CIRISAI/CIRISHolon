@@ -1,0 +1,390 @@
+ref	what	check	by	result
+cone.b16a.quantitative.set_or_member	study record	record is in a store	code	forward/cone.b16a.quantitative; kind conclusion, strength open, held reported, found 2026-12-18
+cone.b16a.quantitative.set_or_member	study record	study.py check (its own folder)	code	holds
+cone.b16a.quantitative.set_or_member	study record	study.py check (b14a and b16a folders together)	code	holds
+cone.b16a.quantitative.set_or_member	study record	"when" says the draft is unreviewed	code	yes
+cone.b16a.quantitative.set_or_member	study record	ground place (source)	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md:6 exists at a44d861b; worktree file differs
+cone.b16a.quantitative.set_or_member	study record	ground place (source)	code	conformance/gravity/MISFITS.md:96 exists at a44d861b; same bytes in the worktree
+cone.b16a.quantitative.set_or_member	study record	ground place (mentions)	code	conformance/gravity/MISFITS.md:14 exists at a44d861b; same bytes in the worktree
+cone.b16a.quantitative.set_or_member	study record	ground place (source)	code	GANTT.md:160 exists at a44d861b; same bytes in the worktree
+cone.b16a.quantitative.set_or_member	study record	ground record (rests_on)	code	cone.b16a.quantitative.proof.independent_stiffness: exists
+cone.b16a.quantitative.set_or_member	study record	ground record (rests_on)	code	cone.b16a.quantitative.proof.kept_fixed: exists
+cone.b16a.quantitative.set_or_member	study record	ground record (rests_on)	code	cone.b16a.quantitative.thing: exists
+cone.b16a.quantitative.set_or_member	study record	comparison (sealed, match)	code	none on record
+cone.b16a.quantitative.set_or_member	study record	on a disputed list, again or settle run	code	no
+cone.b16a.quantitative.set_or_member	study record	waits for a person (waiting.jsonl)	code	no
+cone.b16a.quantitative.set_or_member	study record	links that qualify, correct or contradict it	code	none (6 links: led_to, qualifies, related)
+cone.b16a.quantitative.set_or_member	study record	tied to tasks (use records)	code	B13 as limit, B14a as limit, B16 as limit, B16a as limit
+cone.b16a.quantitative.thing	study record	record is in a store	code	forward/cone.b16a.quantitative; kind definition, strength undefined, held reported, found 2026-12-18
+cone.b16a.quantitative.thing	study record	study.py check (its own folder)	code	pending (record_not_held)
+cone.b16a.quantitative.thing	study record	study.py check (b14a and b16a folders together)	code	pending (record_not_held)
+cone.b16a.quantitative.thing	study record	"when" says the draft is unreviewed	code	yes
+cone.b16a.quantitative.thing	study record	ground place (source)	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md:2 exists at a44d861b; worktree file differs
+cone.b16a.quantitative.thing	study record	ground record (rests_on)	code	papers.v.s3: exists
+cone.b16a.quantitative.thing	study record	comparison (sealed, match)	code	none on record
+cone.b16a.quantitative.thing	study record	on a disputed list, again or settle run	code	no
+cone.b16a.quantitative.thing	study record	waits for a person (waiting.jsonl)	code	no
+cone.b16a.quantitative.thing	study record	links that qualify, correct or contradict it	code	none (2 links: related)
+cone.b16a.quantitative.thing	study record	tied to tasks (use records)	code	B16a as premise
+cone.b16a.quantitative.proof.cone_iff_cross	study record	record is in a store	code	forward/cone.b16a.quantitative; kind proof, strength proved, held reported, found 2026-12-18
+cone.b16a.quantitative.proof.cone_iff_cross	study record	study.py check (its own folder)	code	holds
+cone.b16a.quantitative.proof.cone_iff_cross	study record	study.py check (b14a and b16a folders together)	code	holds
+cone.b16a.quantitative.proof.cone_iff_cross	study record	"when" says the draft is unreviewed	code	NOT said in "when"
+cone.b16a.quantitative.proof.cone_iff_cross	study record	ground place (proof)	code	lean/CIRISHolon/ContactEndToEnd.lean:101 exists at fd430a56; same bytes in the worktree
+cone.b16a.quantitative.proof.cone_iff_cross	study record	ground place (source)	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md:0 exists at a44d861b; worktree file differs
+cone.b16a.quantitative.proof.cone_iff_cross	study record	comparison (sealed, match)	code	none on record
+cone.b16a.quantitative.proof.cone_iff_cross	study record	on a disputed list, again or settle run	code	no
+cone.b16a.quantitative.proof.cone_iff_cross	study record	waits for a person (waiting.jsonl)	code	no
+cone.b16a.quantitative.proof.cone_iff_cross	study record	links that qualify, correct or contradict it	code	none (3 links: corrects, repeats)
+cone.b16a.quantitative.proof.cone_iff_cross	study record	tied to tasks (use records)	code	B16a as premise
+cone.b16a.quantitative.proof.independent_stiffness	study record	record is in a store	code	forward/cone.b16a.quantitative; kind proof, strength proved, held reported, found 2026-12-18
+cone.b16a.quantitative.proof.independent_stiffness	study record	study.py check (its own folder)	code	holds
+cone.b16a.quantitative.proof.independent_stiffness	study record	study.py check (b14a and b16a folders together)	code	holds
+cone.b16a.quantitative.proof.independent_stiffness	study record	"when" says the draft is unreviewed	code	NOT said in "when"
+cone.b16a.quantitative.proof.independent_stiffness	study record	ground place (proof)	code	lean/CIRISHolon/ContactEndToEnd.lean:128 exists at fd430a56; same bytes in the worktree
+cone.b16a.quantitative.proof.independent_stiffness	study record	ground place (source)	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md:0 exists at a44d861b; worktree file differs
+cone.b16a.quantitative.proof.independent_stiffness	study record	comparison (sealed, match)	code	none on record
+cone.b16a.quantitative.proof.independent_stiffness	study record	on a disputed list, again or settle run	code	no
+cone.b16a.quantitative.proof.independent_stiffness	study record	waits for a person (waiting.jsonl)	code	no
+cone.b16a.quantitative.proof.independent_stiffness	study record	links that qualify, correct or contradict it	code	none (3 links: repeats, supports)
+cone.b16a.quantitative.proof.independent_stiffness	study record	tied to tasks (use records)	code	B16a as limit
+cone.b16a.quantitative.proof.kept_fixed	study record	record is in a store	code	forward/cone.b16a.quantitative; kind proof, strength proved, held reported, found 2026-12-18
+cone.b16a.quantitative.proof.kept_fixed	study record	study.py check (its own folder)	code	holds
+cone.b16a.quantitative.proof.kept_fixed	study record	study.py check (b14a and b16a folders together)	code	holds
+cone.b16a.quantitative.proof.kept_fixed	study record	"when" says the draft is unreviewed	code	NOT said in "when"
+cone.b16a.quantitative.proof.kept_fixed	study record	ground place (proof)	code	lean/CIRISHolon/KeptLeak.lean:135 exists at fd430a56; same bytes in the worktree
+cone.b16a.quantitative.proof.kept_fixed	study record	ground place (source)	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md:0 exists at a44d861b; worktree file differs
+cone.b16a.quantitative.proof.kept_fixed	study record	comparison (sealed, match)	code	none on record
+cone.b16a.quantitative.proof.kept_fixed	study record	on a disputed list, again or settle run	code	no
+cone.b16a.quantitative.proof.kept_fixed	study record	waits for a person (waiting.jsonl)	code	no
+cone.b16a.quantitative.proof.kept_fixed	study record	links that qualify, correct or contradict it	code	none (1 links: repeats)
+cone.b16a.quantitative.proof.kept_fixed	study record	tied to tasks (use records)	code	B16a as limit
+papers.v.s3	study record	record is in a store	code	holon-documents; kind conclusion, strength open, held reported, found 2026-12-15T17:53:12-06:00
+papers.v.s3	study record	study.py check (its own folder)	code	pending (file_not_held)
+papers.v.s3	study record	ground digest (run)	code	experiments/papers.v.json: matches the store file
+papers.v.s3	study record	ground place (source)	code	papers/V.md:36 exists at fd430a56; same bytes in the worktree
+papers.v.s3	study record	comparison (sealed, match)	code	none on record
+papers.v.s3	study record	on a disputed list, again or settle run	code	holon_documents_uses/again/again.json, holon_documents_uses/again/settle/settle.json
+papers.v.s3	study record	waits for a person (waiting.jsonl)	code	holon_documents.use.a12.papers.v.s3: no_method_yet; holon_documents.use.a7.papers.v.s3: no_method_yet; holon_documents.use.b12.papers.v.s3: no_method_yet; holon_documents.use.b15.papers.v.s3: no_method_yet; holon_documents.use.b16.papers.v.s3: no_method_yet; holon_documents.use.b8.papers.v.s3: no_method_yet
+papers.v.s3	study record	links that qualify, correct or contradict it	code	none (1 links: supports)
+papers.v.s3	study record	tied to tasks (use records)	code	A12 as limit, A7 as limit, B12 as premise, B15 as premise, B16 as premise, B8 as premise, B16a as limit
+papers.v.s3	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+papers.v.s3	study record	report digest	code	papers/V.md: matches (worktree)
+papers.v.s3	study record	bank row	code	no bank row
+conformance.unify.rca_contact_tier.s3_4	study record	record is in a store	code	holon; kind conclusion, strength open, held reported, found 2026-12-15T16:49:38-06:00
+conformance.unify.rca_contact_tier.s3_4	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.rca_contact_tier.s3_4	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file
+conformance.unify.rca_contact_tier.s3_4	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:86 exists at fd430a56; same bytes in the worktree
+conformance.unify.rca_contact_tier.s3_4	study record	comparison (sealed, match)	code	none on record
+conformance.unify.rca_contact_tier.s3_4	study record	on a disputed list, again or settle run	code	holon_uses/again/again.json, holon_uses/again/disputed.tsv, holon_uses/again/settle/disputed.tsv, holon_uses/again/settle/settle.json
+conformance.unify.rca_contact_tier.s3_4	study record	waits for a person (waiting.jsonl)	code	holon.use.b14.conformance.unify.rca_contact_tier.s3_4: no_method_yet; holon.use.b15.conformance.unify.rca_contact_tier.s3_4: no_method_yet; holon.use.b16.conformance.unify.rca_contact_tier.s3_4: no_method_yet; holon.use.f9.conformance.unify.rca_contact_tier.s3_4: no_method_yet
+conformance.unify.rca_contact_tier.s3_4	study record	links that qualify, correct or contradict it	code	none (2 links: supports, led_to)
+conformance.unify.rca_contact_tier.s3_4	study record	tied to tasks (use records)	code	B14 as limit, B15 as limit, B16 as limit, F9 as limit, B16a as limit
+conformance.unify.rca_contact_tier.s3_4	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.rca_contact_tier.s3_4	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)
+conformance.unify.rca_contact_tier.s3_4	study record	bank row	code	sealed no; numbers no; rerun no
+conformance.unify.rca_contact_tier.s3_3	study record	record is in a store	code	holon; kind conclusion, strength measured, held reported, found 2026-12-15T16:49:38-06:00
+conformance.unify.rca_contact_tier.s3_3	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.rca_contact_tier.s3_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file
+conformance.unify.rca_contact_tier.s3_3	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:80 exists at fd430a56; same bytes in the worktree
+conformance.unify.rca_contact_tier.s3_3	study record	comparison (sealed, match)	code	none on record
+conformance.unify.rca_contact_tier.s3_3	study record	on a disputed list, again or settle run	code	no
+conformance.unify.rca_contact_tier.s3_3	study record	waits for a person (waiting.jsonl)	code	holon.use.b16.conformance.unify.rca_contact_tier.s3_3: no_method_yet
+conformance.unify.rca_contact_tier.s3_3	study record	links that qualify, correct or contradict it	code	none (1 links: repeats)
+conformance.unify.rca_contact_tier.s3_3	study record	tied to tasks (use records)	code	B16 as premise, B16a as premise
+conformance.unify.rca_contact_tier.s3_3	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.rca_contact_tier.s3_3	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)
+conformance.unify.rca_contact_tier.s3_3	study record	bank row	code	sealed no; numbers no; rerun no
+conformance.unify.rca_kernel_bridges.s1_5	study record	record is in a store	code	holon-documents; kind conclusion, strength open, held reported, found 2026-12-15T17:18:00-06:00
+conformance.unify.rca_kernel_bridges.s1_5	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.rca_kernel_bridges.s1_5	study record	ground digest (run)	code	experiments/conformance.unify.rca_kernel_bridges.json: matches the store file
+conformance.unify.rca_kernel_bridges.s1_5	study record	ground place (source)	code	conformance/unify/RCA_KERNEL_BRIDGES.md:42 exists at fd430a56; same bytes in the worktree
+conformance.unify.rca_kernel_bridges.s1_5	study record	comparison (sealed, match)	code	none on record
+conformance.unify.rca_kernel_bridges.s1_5	study record	on a disputed list, again or settle run	code	no
+conformance.unify.rca_kernel_bridges.s1_5	study record	waits for a person (waiting.jsonl)	code	holon_documents.use.b14.conformance.unify.rca_kernel_bridges.s1_5: no_method_yet
+conformance.unify.rca_kernel_bridges.s1_5	study record	links that qualify, correct or contradict it	code	none (1 links: related)
+conformance.unify.rca_kernel_bridges.s1_5	study record	tied to tasks (use records)	code	B14 as limit, B16a as limit
+conformance.unify.rca_kernel_bridges.s1_5	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.rca_kernel_bridges.s1_5	study record	report digest	code	conformance/unify/RCA_KERNEL_BRIDGES.md: matches (worktree)
+conformance.unify.rca_kernel_bridges.s1_5	study record	bank row	code	no bank row
+conformance.unify.effective_cone2.s2_4	study record	record is in a store	code	holon; kind fact, strength measured, held reported, found 2026-12-15T15:41:38-06:00
+conformance.unify.effective_cone2.s2_4	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.effective_cone2.s2_4	study record	ground digest (run)	code	experiments/conformance.unify.effective_cone2.json: matches the store file
+conformance.unify.effective_cone2.s2_4	study record	ground place (source)	code	conformance/unify/EFFECTIVE_CONE2_RESULTS.md:8 exists at fd430a56; same bytes in the worktree
+conformance.unify.effective_cone2.s2_4	study record	comparison (sealed, match)	code	NOT-READ branch: any gate red or plant not convicted: sealed before, match met
+conformance.unify.effective_cone2.s2_4	study record	on a disputed list, again or settle run	code	holon_stakes/again/again.json, holon_uses/again/settle/settle.json
+conformance.unify.effective_cone2.s2_4	study record	waits for a person (waiting.jsonl)	code	holon.use.a7.conformance.unify.effective_cone2.s2_4: no_method_yet; holon.use.b5.conformance.unify.effective_cone2.s2_4: no_method_yet
+conformance.unify.effective_cone2.s2_4	study record	links that qualify, correct or contradict it	code	none (1 links: supports)
+conformance.unify.effective_cone2.s2_4	study record	tied to tasks (use records)	code	A7 as limit, B5 as limit
+conformance.unify.effective_cone2.s2_4	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.effective_cone2.s2_4	study record	report digest	code	conformance/unify/EFFECTIVE_CONE2_RESULTS.md: matches (worktree)
+conformance.unify.effective_cone2.s2_4	study record	bank row	code	sealed yes; numbers no; rerun no
+conformance.unify.effective_cone2.s2_4	study record	plan frozen before the report (git ancestry)	code	conformance/unify/EFFECTIVE_CONE2_STAKE.md 804e5720 -> d3901997: yes
+conformance.unify.effective_cone2.s2_4	study record	number 3.07e-2 in a kept file (traced.tsv)	code	beside in conformance/unify/join_rate1_runs/READ_C.txt line 19
+conformance.unify.effective_cone2.s2_4	study record	number 1.73e-1 in a kept file (traced.tsv)	code	beside in conformance/unify/SPECTRUM1_RUN.txt line 88
+conformance.unify.effective_cone2.s2_4	study record	number 2e-2 in a kept file (traced.tsv)	code	not looked for by the tracer
+conformance.unify.rca_gauge_cone1.s1_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported, found 2026-12-15T16:37:43-06:00
+conformance.unify.rca_gauge_cone1.s1_3	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.rca_gauge_cone1.s1_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_gauge_cone1.json: matches the store file
+conformance.unify.rca_gauge_cone1.s1_3	study record	ground place (source)	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:22 exists at fd430a56; same bytes in the worktree
+conformance.unify.rca_gauge_cone1.s1_3	study record	comparison (sealed, match)	code	G-GC2 positive stiffness and step stability: sealed before, match missed
+conformance.unify.rca_gauge_cone1.s1_3	study record	on a disputed list, again or settle run	code	holon_uses/again/again.json
+conformance.unify.rca_gauge_cone1.s1_3	study record	waits for a person (waiting.jsonl)	code	no
+conformance.unify.rca_gauge_cone1.s1_3	study record	links that qualify, correct or contradict it	code	none (1 links: related)
+conformance.unify.rca_gauge_cone1.s1_3	study record	tied to tasks (use records)	code	B16a as test
+conformance.unify.rca_gauge_cone1.s1_3	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.rca_gauge_cone1.s1_3	study record	report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches (worktree)
+conformance.unify.rca_gauge_cone1.s1_3	study record	bank row	code	sealed no; numbers no; rerun no
+conformance.unify.rca_gauge_cone1.s1_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md f349de5c -> cfee0519: yes
+conformance.unify.rca_gauge_cone1.s1_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md bd1a8673 -> cfee0519: yes
+conformance.unify.rca_gauge_cone1.s1_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md 0ffa225c -> cfee0519: NO
+conformance.unify.rca_collective1.s4_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported, found 2026-12-15T17:23:35-06:00
+conformance.unify.rca_collective1.s4_2	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.rca_collective1.s4_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_collective1.json: matches the store file
+conformance.unify.rca_collective1.s4_2	study record	ground place (source)	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md:157 exists at fd430a56; same bytes in the worktree
+conformance.unify.rca_collective1.s4_2	study record	comparison (sealed, match)	code	none on record
+conformance.unify.rca_collective1.s4_2	study record	on a disputed list, again or settle run	code	no
+conformance.unify.rca_collective1.s4_2	study record	waits for a person (waiting.jsonl)	code	holon.use.b8.conformance.unify.rca_collective1.s4_2: no_method_yet
+conformance.unify.rca_collective1.s4_2	study record	links that qualify, correct or contradict it	code	none (0 links: none)
+conformance.unify.rca_collective1.s4_2	study record	tied to tasks (use records)	code	B8 as limit
+conformance.unify.rca_collective1.s4_2	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.rca_collective1.s4_2	study record	report digest	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md: matches (worktree)
+conformance.unify.rca_collective1.s4_2	study record	bank row	code	sealed no; numbers no; rerun no
+conformance.unify.hand6.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported, found 2026-12-14T09:17:45-06:00
+conformance.unify.hand6.s2	study record	study.py check (its own folder)	code	pending (file_not_held)
+conformance.unify.hand6.s2	study record	ground digest (run)	code	experiments/conformance.unify.hand6.json: matches the store file
+conformance.unify.hand6.s2	study record	ground place (source)	code	conformance/unify/HAND6_RESULTS.md:47 exists at fd430a56; same bytes in the worktree
+conformance.unify.hand6.s2	study record	comparison (sealed, match)	code	G-Z6: three axes agree within b/3: sealed before, match missed
+conformance.unify.hand6.s2	study record	on a disputed list, again or settle run	code	holon_links/again-contradicts-corrects/again.json, holon_stakes/again/again.json, holon_uses/again/again.json
+conformance.unify.hand6.s2	study record	waits for a person (waiting.jsonl)	code	holon.use.b12.conformance.unify.hand6.s2: no_method_yet; holon.use.b13.conformance.unify.hand6.s2: no_method_yet
+conformance.unify.hand6.s2	study record	links that qualify, correct or contradict it	code	none (1 links: led_to)
+conformance.unify.hand6.s2	study record	tied to tasks (use records)	code	B12 as test, B13 as limit, B16a as test
+conformance.unify.hand6.s2	study record	experiment run again (store/experiments)	code	no: it has not been run again here
+conformance.unify.hand6.s2	study record	report digest	code	conformance/unify/HAND6_RESULTS.md: matches (worktree)
+conformance.unify.hand6.s2	study record	bank row	code	sealed no; numbers no; rerun no
+conformance.unify.hand6.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/HAND6_STAKE.md 8d81ba9c -> 3fb44997: yes
+conformance.unify.hand6.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/HAND6_AMEND1.md cfc1de25 -> 3fb44997: yes
+conformance.unify.hand6.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/HAND6_AMEND2.md efe2440e -> 3fb44997: yes
+conformance.unify.hand6.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/HAND6_AMEND3.md 9bcbf4db -> 3fb44997: yes
+conformance.unify.hand6.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/HAND6_AMEND4.md 0aecf428 -> 3fb44997: yes
+conformance.unify.hand6.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/HAND6_AMEND5.md 40ffdb9d -> 3fb44997: NO
+conformance.unify.hand6.s2	study record	number 7.12e-4 in a kept file (traced.tsv)	code	named in conformance/unify/hand6_runs/READ_LADDER.txt line 8
+conformance.unify.hand6.s2	study record	number 2.19e-2 in a kept file (traced.tsv)	code	named in conformance/unify/hand6_runs/READ_LADDER.txt line 23
+cone.b14a.species.plug	study record	record is in a store	code	forward/cone.b14a.species; kind conclusion, strength open, held reported, found 2026-12-19
+cone.b14a.species.plug	study record	study.py check (its own folder)	code	holds
+cone.b14a.species.plug	study record	study.py check (b14a and b16a folders together)	code	holds
+cone.b14a.species.plug	study record	"when" says the draft is unreviewed	code	yes
+cone.b14a.species.plug	study record	ground place (source)	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md:6 exists at 530c4e2b; same bytes in the worktree
+cone.b14a.species.plug	study record	ground record (rests_on)	code	cone.b14a.species.proof.species_cone_iff_cross: exists
+cone.b14a.species.plug	study record	ground record (rests_on)	code	cone.b14a.species.proof.extension: exists
+cone.b14a.species.plug	study record	ground record (rests_on)	code	cone.b14a.species.proof.uniform_and_slow: exists
+cone.b14a.species.plug	study record	ground record (rests_on)	code	cone.b14a.species.choice.pair_case: exists
+cone.b14a.species.plug	study record	ground record (rests_on)	code	cone.b14a.species.choice.left_out: exists
+cone.b14a.species.plug	study record	comparison (sealed, match)	code	none on record
+cone.b14a.species.plug	study record	on a disputed list, again or settle run	code	no
+cone.b14a.species.plug	study record	waits for a person (waiting.jsonl)	code	no
+cone.b14a.species.plug	study record	links that qualify, correct or contradict it	code	none (0 links: none)
+cone.b14a.species.plug	study record	tied to tasks (use records)	code	B14 as limit, B14a as premise, B16a as limit
+B16A stake section 6 and section 13 (frozen)	evidence file	file exists at the cited commit	code	conformance/unify/B16A_CONE_THEOREM_STAKE.md at 530c4e2b, 814 lines; commit is an ancestor of HEAD: yes
+B16A stake section 6 and section 13 (frozen)	evidence file	/whether S enters/i at line(s) 385-436	code	found at line 385
+B16A stake section 6 and section 13 (frozen)	evidence file	/JOINT-AS-STATED/ at line(s) 651-683	code	found at line 665
+B16A stake section 6 and section 13 (frozen)	evidence file	/B14a/ at line(s) 651-683	code	found at line 655
+B16A stake section 6 and section 13 (frozen)	evidence file	/seven|corner/i at line(s) 651-683	code	found at line 668
+B16A stake section 6 and section 13 (frozen)	evidence file	same bytes in the worktree today	code	yes
+B16A stake section 6 and section 13 (frozen)	evidence file	on origin/main	code	NO
+B16A stake section 6 and section 13 (frozen)	evidence file	fwd-base: no change since the freeze (committed or uncommitted)	code	fwd-base HEAD 59e55b3f; diff vs 530c4e2b: none; working tree: clean
+B16A stake section 6 and section 13 (frozen)	evidence file	fwd-b: same bytes as the freeze	code	yes
+B16A stake section 6 and section 13 (frozen)	evidence file	section 6 range says S has no Nonempty/Fintype hypothesis	code	Nonempty or Fintype named in the stake (lines 218,376)
+B16A stake section 6 and section 13 (frozen)	evidence file	K2 routed to B14a	code	661
+B16A stake section 6 and section 13 (frozen)	evidence file	python3 -B Audit/prereg_audit.py on the stake (worktree copy)	code	 M-ABSENCE-CLAIMED-OF-A-STRUCTURE, M-ADD, M-AGREE, M-ALIGNED, M-B1, M-B2, M-B3, M-BAND-FROM-A-SUPPRESSED-SCATTER, M-BAR-AGAINST-A-WORKING-THERMOSTAT, M-BAR-FROM-THE-READ, M-BASE-RATE-OMITTED, M-BASELINE-STARVED, M-BIN-OVER-TOLERANCE, M-BOUND-HYPOTHESIS-UNMET, M-BUDGET-LAUNDER, M-CACHE-KIND, M-C
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	file exists at the cited commit	code	conformance/unify/END_TO_END_AUDIT_M4.md at 9402562e, 351 lines; commit is an ancestor of HEAD: yes
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	/inductive Species/ at line(s) 282-322	code	found at line 289
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	/charged/ at line(s) 282-322	code	found at line 284
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	/transverse/ at line(s) 282-322	code	found at line 285
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	/new constructor/i at line(s) 282-322	code	found at line 318
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	same bytes in the worktree today	code	yes
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	on origin/main	code	yes, same bytes
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	file exists at the cited commit	code	GANTT.md at 782a9714, 256 lines; commit is an ancestor of HEAD: yes
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	/B14a/ at line(s) 163	code	found at line 163
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	/B5/ at line(s) 159	code	found at line 159
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	/B8/ at line(s) 160	code	found at line 158
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	/B13/ at line(s) 166	code	found at line 164
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	/B16/ at line(s) 168	code	found at line 166
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	same bytes in the worktree today	code	yes
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	on origin/main	code	yes, same bytes
+GANTT.md:163 at the cited tree HEAD	evidence file	file exists at the cited commit	code	GANTT.md at 9402562e, 256 lines; commit is an ancestor of HEAD: yes
+GANTT.md:163 at the cited tree HEAD	evidence file	/B14a/ at line(s) 163	code	found at line 163
+GANTT.md:163 at the cited tree HEAD	evidence file	/B5/ at line(s) 159	code	found at line 159
+GANTT.md:163 at the cited tree HEAD	evidence file	/B8/ at line(s) 160	code	found at line 158
+GANTT.md:163 at the cited tree HEAD	evidence file	same bytes in the worktree today	code	yes
+GANTT.md:163 at the cited tree HEAD	evidence file	on origin/main	code	yes, same bytes
+MISFITS.md:96-98 (relational misfits)	evidence file	file exists at the cited commit	code	conformance/gravity/MISFITS.md at 9402562e, 124 lines; commit is an ancestor of HEAD: yes
+MISFITS.md:96-98 (relational misfits)	evidence file	/M-LONE-READ-FOR-A-JOINT/ at line(s) 96	code	found at line 96
+MISFITS.md:96-98 (relational misfits)	evidence file	/M-READER-LEFT-OUT/ at line(s) 97	code	found at line 97
+MISFITS.md:96-98 (relational misfits)	evidence file	/M-JOINT-NOT-MEASURED/ at line(s) 98	code	found at line 98
+MISFITS.md:96-98 (relational misfits)	evidence file	same bytes in the worktree today	code	yes
+MISFITS.md:96-98 (relational misfits)	evidence file	on origin/main	code	yes, same bytes
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	file exists at the cited commit	code	conformance/gravity/MISFITS.md at 9402562e, 124 lines; commit is an ancestor of HEAD: yes
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	/M-POPULATION-CHOICE/ at line(s) 34	code	found at line 34
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	/M-VACUOUS-SUCCESS/ at line(s) 43	code	found at line 43
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	/M-JOINT-PASS-REGION/ at line(s) 14	code	found at line 14
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	same bytes in the worktree today	code	yes
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	on origin/main	code	yes, same bytes
+CLAUDE.md:63 (seven slow corners)	evidence file	file exists at the cited commit	code	CLAUDE.md at 9402562e, 240 lines; commit is an ancestor of HEAD: yes
+CLAUDE.md:63 (seven slow corners)	evidence file	/seven/i at line(s) 63	code	found at line 63
+CLAUDE.md:63 (seven slow corners)	evidence file	/third|1\/3/i at line(s) 63	code	found at line 63
+CLAUDE.md:63 (seven slow corners)	evidence file	same bytes in the worktree today	code	yes
+CLAUDE.md:63 (seven slow corners)	evidence file	on origin/main	code	yes, same bytes
+study/forward/gantt_reevaluation.json B14a entry (742-758)	evidence file	file exists at the cited commit	code	study/forward/gantt_reevaluation.json at 6015d729, 782 lines; commit is an ancestor of HEAD: yes
+study/forward/gantt_reevaluation.json B14a entry (742-758)	evidence file	/B14a/ at line(s) 742-758	code	found at line 742
+study/forward/gantt_reevaluation.json B14a entry (742-758)	evidence file	/not started/ at line(s) 742-758	code	found at line 744
+study/forward/gantt_reevaluation.json B14a entry (742-758)	evidence file	same bytes in the worktree today	code	yes
+study/forward/gantt_reevaluation.json B14a entry (742-758)	evidence file	on origin/main	code	yes, same bytes
+STEELMAN_GANTT_DELTA.md:175	evidence file	file exists at the cited commit	code	study/forward/STEELMAN_GANTT_DELTA.md at 6015d729, 240 lines; commit is an ancestor of HEAD: yes
+STEELMAN_GANTT_DELTA.md:175	evidence file	/B14a.*each species/ at line(s) 175	code	found at line 175
+STEELMAN_GANTT_DELTA.md:175	evidence file	same bytes in the worktree today	code	yes
+STEELMAN_GANTT_DELTA.md:175	evidence file	on origin/main	code	yes, same bytes
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	declaration at the cited line (worktree)	code	line 101: theorem cone_iff_cross
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	stated binder/conclusion /\{S : Type\*\}/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	stated binder/conclusion /0 < ZE/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	stated binder/conclusion /0 < ZB/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	stated binder/conclusion /EffectiveCone D \(Real\.sqrt \(ZB \/ ZE\)\) ↔ ∀ s, x s \* ZE = ZB \* t s|EffectiveCone .*↔ ∀ s, x s \* ZE = ZB \* t s/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	declaration at the cited line (worktree)	code	line 128: theorem independent_stiffness
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	stated binder/conclusion /0 < v/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	declaration at the cited line (worktree)	code	line 142: theorem contact_end_to_end
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	stated binder/conclusion /\{S : Type\*\}|S : Type\*/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	stated binder/conclusion /cross : ∀ s, x s \* ZE = ZB \* t s/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	declaration at the cited line (worktree)	code	line 538: structure EffectiveCone
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	stated binder/conclusion /\{Species : Type\*\}/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	stated binder/conclusion /0 < c/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	stated binder/conclusion /if i = j then c\s*\^\s*2 else 0/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	declaration at the cited line (worktree)	code	line 588: theorem rca_end_to_end
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	stated binder/conclusion /EffectiveCone/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	declaration at the cited line (worktree)	code	line 135: theorem kept_fixed
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	stated binder/conclusion /0 < c/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	stated binder/conclusion /-4 \* c \+ 4 \/ \(9 \* c\) = 0 ↔ c = 1 \/ 3/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:105 end_form	proof	declaration at the cited line (worktree)	code	line 105: theorem end_form
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:105 end_form	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:105 end_form	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:105 end_form	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:140 corner_alone	proof	declaration at the cited line (worktree)	code	line 140: theorem corner_alone
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:140 corner_alone	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:140 corner_alone	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:140 corner_alone	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	declaration at the cited line (worktree)	code	line 130: theorem corner_thirds_seven
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	stated binder/conclusion /n ≠ fun _ => false/	code	present
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	declaration at the cited line (worktree)	code	line 55: theorem kept_three_thirds
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	declaration at the cited line (worktree)	code	line 71: theorem fresh_three_thirds
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+CIRISHolon@9402562e:lean/CIRISHolon/CompoundKeep.lean:301 frame_read_count_log	proof	declaration at the cited line (worktree)	code	line 301: theorem frame_read_count_log
+CIRISHolon@9402562e:lean/CIRISHolon/CompoundKeep.lean:301 frame_read_count_log	proof	same bytes at 9402562e, in the worktree and on origin/main	code	9402562e same; origin/main same
+CIRISHolon@9402562e:lean/CIRISHolon/CompoundKeep.lean:301 frame_read_count_log	proof	imported by the root on origin/main (so CI's lake build checks it)	code	yes
+CIRISHolon@9402562e:lean/CIRISHolon/CompoundKeep.lean:301 frame_read_count_log	proof	sorry / axiom declarations in the file (grep)	code	sorry 0, axiom 0
+Lean toolchain and the build of the cited modules here (fwd-b/lean)	instrument	lean --version	code	Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+Lean toolchain and the build of the cited modules here (fwd-b/lean)	instrument	lean-toolchain pin	code	leanprover/lean4:v4.14.0
+Lean toolchain and the build of the cited modules here (fwd-b/lean)	instrument	Mathlib checkout is the pinned rev	code	4bbdccd9c5f8 IS lakefile.toml's 4bbdccd9c5f8
+Lean toolchain and the build of the cited modules here (fwd-b/lean)	instrument	built .olean of each cited module exists and is newer than its source (no lake build, per CLAUDE.md)	code	6 of 6 fresh: ContactEndToEnd 2026-12-19T05:51, RelationalEndToEnd 2026-12-19T05:51, KeptLeak 2026-12-19T05:36, Forced 2026-12-19T05:41, ReadStack 2026-12-19T05:39, CompoundKeep 2026-12-19T05:41; log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/cone.b14a.species/sound/build.log
+Lean toolchain and the build of the cited modules here (fwd-b/lean)	instrument	#print axioms of the cited theorems	code	11 asked, 11 answered; outside the standard three: none
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:105 end_form	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:140 corner_alone	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@9402562e:lean/CIRISHolon/CompoundKeep.lean:301 frame_read_count_log	proof	#print axioms here	code	propext, Classical.choice, Quot.sound
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	worktree file is the committed blob at 34d65b46	code	yes
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	34d65b46 is an ancestor of HEAD	code	yes
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	on origin/main	code	no (local draft; no checker but this machine has run it)
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	imported by the root here	code	no
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	sorry / axiom declarations (grep)	code	sorry 0, axiom 0
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	theorems step 2 named are declared	code	all 11 declared (12 theorems in the file)
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	instances Fintype and Nonempty on Species	code	Fintype: yes; Nonempty: yes
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	Species has exactly the constructors charged and transverse	code	charged, transverse
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	lake env lean on a scratch copy with #print axioms (fwd-b/lean library)	code	exit 0; error lines 0; warning lines 0; log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/cone.b14a.species/sound/draft.out
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	#print axioms of every theorem in the draft	code	12 of 12 answered; outside the standard three: none
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	copy def crossResidual matches ConeQuant.lean (fwd-base, untracked) and the frozen stake text	code	ConeQuant: same (whitespace normalized); stake 530c4e2b: same (whitespace normalized)
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	copy structure EffectiveConeWithin matches ConeQuant.lean (fwd-base, untracked) and the frozen stake text	code	ConeQuant: same (whitespace normalized); stake 530c4e2b: same (whitespace normalized)
+scratch:SpeciesProbe.lean (step 2 probe)	proof	file exists	code	/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/cone.b14a.species/lean/SpeciesProbe.lean, sha256 bb550097ede81a95
+scratch:SpeciesProbe.lean (step 2 probe)	proof	sorry / axiom (grep)	code	sorry 0, axiom 0
+scratch:SpeciesProbe.lean (step 2 probe)	proof	lake env lean here with #print axioms	code	exit 0; error lines 0; B14aProbe.EffectiveCone.comp: propext,Classical.choice,Quot.sound; B14aProbe.EffectiveCone.sum_iff: propext,Classical.choice,Quot.sound; B14aProbe.empty_cone: propext,Classical.choice,Quot.sound
+/Users/macmini/CIRISHolon-wt/fwd-base/lean/CIRISHolon/ConeQuant.lean (untracked)	proof	file exists; tracked by git in fwd-base	code	1003 lines; git status: ?? lean/CIRISHolon/ConeQuant.lean; in fwd-b: no
+/Users/macmini/CIRISHolon-wt/fwd-base/lean/CIRISHolon/ConeQuant.lean (untracked)	proof	definitions at lines 24-37	code	crossResidual: line 24, EffectiveConeWithin: line 33
+/Users/macmini/CIRISHolon-wt/fwd-base/lean/CIRISHolon/ConeQuant.lean (untracked)	proof	sorry (grep, comments included)	code	0
+study/forward/cone.b14a.species/records (29 records, commit 8cdf4aa4)	study record	study.py check, folder alone	code	29 records: 12 holds, 17 pending, 0 fails
+study/forward/cone.b14a.species/records (29 records, commit 8cdf4aa4)	study record	study.py check, with cone.b16a.quantitative alongside (merged copy in scratch)	code	29 b14a records: 16 holds, 13 pending, 0 fails; pending reasons: no_method_yet
+study/forward/cone.b14a.species/records (29 records, commit 8cdf4aa4)	study record	worktree records are the committed blobs at 8cdf4aa4	code	yes (29 files)
+study/forward/cone.b14a.species/records (29 records, commit 8cdf4aa4)	study record	author field	code	CIRISHolon forward study, Claude Fable 5.2
+
+ref	what	standing	why	limit
+cone.b16a.quantitative.set_or_member	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	pencil (J1-J11) checked by no machine; from draft 2, text unchanged at the freeze 530c4e2b; every B16a rule NOT-DECIDED
+cone.b16a.quantitative.thing	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	a definition; S carries no structure; checker: pending (record_not_held)
+cone.b16a.quantitative.proof.cone_iff_cross	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	equalities only; no bound, no walk, says nothing about who is in S
+cone.b16a.quantitative.proof.independent_stiffness	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	does not say which pair case B14a is in
+cone.b16a.quantitative.proof.kept_fixed	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	algebra only; reading 1/3 as a membership question is the stake's reading
+papers.v.s3	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	open conclusion; no comparison; checker: pending (file_not_held); named in holon_documents_uses/again/again.json; named in holon_documents_uses/again/settle/settle.json
+conformance.unify.rca_contact_tier.s3_4	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	lists obligations, not results; checker: pending (file_not_held); named in holon_uses/again/again.json; named in holon_uses/again/disputed.tsv; named in holon_uses/again/settle/disputed.tsv; named in holon_uses/again/settle/settle.json
+conformance.unify.rca_contact_tier.s3_3	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	a statement of what Lean proves; checker output not shown in the report; checker: pending (file_not_held)
+conformance.unify.rca_kernel_bridges.s1_5	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued analytically, no run; checker: pending (file_not_held)
+conformance.unify.effective_cone2.s2_4	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	evidence AGAINST an identified charged pole today; checker: pending (file_not_held); named in holon_stakes/again/again.json; named in holon_uses/again/settle/settle.json; 3.07e-2 not traced to a named kept file; 1.73e-1 not traced to a named kept file; 2e-2 not traced to a named kept file
+conformance.unify.rca_gauge_cone1.s1_3	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	rule G-GC2 missed: no positive step-stable pair at L=18; checker: pending (file_not_held); rule "G-GC2 positive stiffness and step stability" missed; named in holon_uses/again/again.json; conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md not frozen before the report
+conformance.unify.rca_collective1.s4_2	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	evidence AGAINST an identified transverse pole today; checker: pending (file_not_held)
+conformance.unify.hand6.s2	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	rule G-Z6 missed; a lesson for per-species residuals; checker: pending (file_not_held); rule "G-Z6: three axes agree within b/3" missed; named in holon_links/again-contradicts-corrects/again.json; named in holon_stakes/again/again.json; named in holon_uses/again/again.json; conformance/unify/HAND6_AMEND5.md not frozen before the report
+cone.b14a.species.plug	study record	taken as generated	exists where named; code checks found nothing against it; content not re-checked	this step's own conclusion, from an unreviewed draft; obligations (1) and (3) wait on reads or a ruling
+B16A stake section 6 and section 13 (frozen)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	a frozen stake, not a result: no Lean in it, every rule NOT-DECIDED; pencil J1-J11 checked by no machine
+END_TO_END_AUDIT_M4.md:282-322 (B14a section)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	readers' page, reviewed by no person; its extension rule (a new constructor) edits earlier proofs by cases, against the task's ask; qualified by cone.b14a.species.link.extension.qualifies.audit_282
+GANTT.md:163 (B14a) with :159 (B5), :160 (B8, B10), :166 (B13-B14), :168 (B16)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	a draft plan reviewed by no person; "identified" and "never empty" cannot both hold today, since no record identifies either pole
+GANTT.md:163 at the cited tree HEAD	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	as above
+MISFITS.md:96-98 (relational misfits)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	registry rows absent from origin/main per the stake's section 14
+MISFITS.md:34, :43, :14 (M-POPULATION-CHOICE, M-VACUOUS-SUCCESS, M-JOINT-PASS-REGION)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	
+CLAUDE.md:63 (seven slow corners)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	a statement in the project notes, not a pole identification
+study/forward/gantt_reevaluation.json B14a entry (742-758)	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	forward reevaluation, unreviewed; not a Study record
+STEELMAN_GANTT_DELTA.md:175	evidence file	taken as generated	exists where named; cited lines say what was cited; content not re-checked	line 175 names the steelman line 59 (step 2 cited line 58); it does not name cone_iff_cross itself
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	equalities only; no bound; says nothing about who is in S or whether S is inhabited
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	does not say which pair case applies
+CIRISHolon@9402562e:lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	cross is a hypothesis; CC8 (a measured cross) is owed
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	holds vacuously over an empty Species type (a definition, not a theorem)
+CIRISHolon@9402562e:lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	takes the cone as a premise
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:135 kept_fixed	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	algebra only; not a pole read; the slow corners as members of S is the stake's reading
+CIRISHolon@9402562e:lean/CIRISHolon/KeptLeak.lean:105 end_form	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	algebra only
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:140 corner_alone	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	orbit shares, not poles; gives no member of S
+CIRISHolon@9402562e:lean/CIRISHolon/Forced.lean:130 corner_thirds_seven	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	orbit shares, not poles
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	does not say which poles exist under each reader
+CIRISHolon@9402562e:lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	as above
+CIRISHolon@9402562e:lean/CIRISHolon/CompoundKeep.lean:301 frame_read_count_log	proof	sound with a limit	exists as cited, same bytes as origin/main, imported by the root; axioms below	a count by decide, not a pole identification
+Lean toolchain and the build of the cited modules here (fwd-b/lean)	instrument	sound with a limit	pinned Lean and Mathlib; fresh oleans from step 2's build; lake env lean answered	lake build not rerun here (CLAUDE.md); oleans from step 2's build 2026-12-18 23:35-23:52; lake prints "manifest out of date"; lake update not run
+CIRISHolon@34d65b46:lean/CIRISHolon/SpeciesDraft.lean	proof	sound with a limit	built here on fwd-b's own library, standard axioms only; draft checks only because it was built here	a draft no person has reviewed; not imported by the root so CI does not build it; Reader, PairCase, LeftOut and pairCase are tags the types cannot check; membership in content (an identified pole) is not in the types
+scratch:SpeciesProbe.lean (step 2 probe)	proof	sound with a limit	built here, standard axioms	scratch only, not committed, read by no one; superseded by SpeciesDraft.lean (same results: restriction, sum, empty vacuity, cone_iff_cross at a two-constructor type)
+/Users/macmini/CIRISHolon-wt/fwd-base/lean/CIRISHolon/ConeQuant.lean (untracked)	proof	taken as generated	exists where named; another job's draft being written; not built or used by this work	untracked and changing; not on this branch; SpeciesDraft does not import it
+study/forward/cone.b14a.species/records (29 records, commit 8cdf4aa4)	study record	sound with a limit	checker: 0 fail; holds and pending as counted	pending = uses with no signed method yet (no_method_yet); records written from an unreviewed draft
+
+# made by study/forward/cone.b14a.species/soundness.mjs at 2026-12-19T05:59:49.155Z; worktree HEAD 6015d729; origin/main b8779ad7; content of every item taken as generated, not re-checked

@@ -1,0 +1,8 @@
+# G6 rerun under amendment 2: work count on the real stores, 2026-12-19 02:07:33 -0600, HEAD 34158ee043a620fe97210703352b62869aba5f04; CIRISStudy 77074cff6e7b70d83e9426db3d0bf89900e7acb6
+# member_check, B14A_SPECIES_STAKE.md section 4.4 (frozen at 19c80c22)
+checker: 10841 records: 7036 hold, 3306 pending, 499 fail
+merged files: 11075; files the checker could not read as a record: 471 (unreadable JSON in a records folder: 0)
+G6 work count, tied uses over all roles and spellings: charged 18
+G6 work count, tied uses over all roles and spellings: transverse 9
+(gate-count mode: no rule answer computed)
+-- exit 0

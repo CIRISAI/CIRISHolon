@@ -206,8 +206,55 @@ assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_channel
 assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
+
+-- A5 (A5_OMITTED_BOUND_STAKE.md): the Schur step, the count majorant, the depth product's monotonicity, the release over r, the ordering against the first trial.
+assert_no_sorry CIRISHolon.A5OmittedBound.row_col_norm
+assert_standard_axioms CIRISHolon.A5OmittedBound.row_col_norm
+assert_no_sorry CIRISHolon.A5OmittedBound.dominate
+assert_standard_axioms CIRISHolon.A5OmittedBound.dominate
+assert_no_sorry CIRISHolon.A5OmittedBound.product_mono
+assert_standard_axioms CIRISHolon.A5OmittedBound.product_mono
+assert_no_sorry CIRISHolon.A5OmittedBound.return_bound_mono
+assert_standard_axioms CIRISHolon.A5OmittedBound.return_bound_mono
+assert_no_sorry CIRISHolon.A5OmittedBound.nine_from_one
+assert_standard_axioms CIRISHolon.A5OmittedBound.nine_from_one
+assert_no_sorry CIRISHolon.A5OmittedBound.first_trial_le
+assert_standard_axioms CIRISHolon.A5OmittedBound.first_trial_le
 assert_no_sorry CIRISHolon.OrderBlind.N_L12
 assert_standard_axioms CIRISHolon.OrderBlind.N_L12
+
+-- B14a (B14A_SPECIES_STAKE.md, frozen at 19c80c22): the thirteen statements L1 to L13 of the species set S.
+assert_no_sorry CIRISHolon.Species.species_card
+assert_standard_axioms CIRISHolon.Species.species_card
+assert_no_sorry CIRISHolon.Species.Species.forall_iff
+assert_standard_axioms CIRISHolon.Species.Species.forall_iff
+assert_no_sorry CIRISHolon.Species.empty_cone_vacuous
+assert_standard_axioms CIRISHolon.Species.empty_cone_vacuous
+assert_no_sorry CIRISHolon.Species.species_cone_can_fail
+assert_standard_axioms CIRISHolon.Species.species_cone_can_fail
+assert_no_sorry CIRISHolon.Species.charged_alone_not_cone
+assert_standard_axioms CIRISHolon.Species.charged_alone_not_cone
+assert_no_sorry CIRISHolon.Species.species_cone_iff_cross
+assert_standard_axioms CIRISHolon.Species.species_cone_iff_cross
+assert_no_sorry CIRISHolon.Species.cone_restrict
+assert_standard_axioms CIRISHolon.Species.cone_restrict
+assert_no_sorry CIRISHolon.Species.cone_sum_iff
+assert_standard_axioms CIRISHolon.Species.cone_sum_iff
+assert_no_sorry CIRISHolon.Species.cross_sum_iff
+assert_standard_axioms CIRISHolon.Species.cross_sum_iff
+assert_no_sorry CIRISHolon.Species.finite_uniform
+assert_standard_axioms CIRISHolon.Species.finite_uniform
+assert_no_sorry CIRISHolon.Species.Copies.within_restrict
+assert_standard_axioms CIRISHolon.Species.Copies.within_restrict
+assert_no_sorry CIRISHolon.Species.Copies.within_sum_iff
+assert_standard_axioms CIRISHolon.Species.Copies.within_sum_iff
+assert_no_sorry CIRISHolon.Species.Copies.slow_member_eps
+assert_standard_axioms CIRISHolon.Species.Copies.slow_member_eps
+-- B14a PLUG (B14A_SPECIES_AMENDMENT_4.md item 1): the plug of S := Species into ConeQuant.
+assert_no_sorry CIRISHolon.Species.Plug.species_cone_within
+assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within
+assert_no_sorry CIRISHolon.Species.Plug.species_cone_within_uniform
+assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within_uniform
 
 -- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
 -- declarations the stake lists, by name.
@@ -253,6 +300,62 @@ assert_not_uses CIRISHolon.ConeQuant.cross_gives_cone_again CIRISHolon.ContactEn
 assert_not_uses CIRISHolon.ConeQuant.cone_within CIRISHolon.ContactEndToEnd.cone_iff_cross
 assert_not_uses CIRISHolon.ConeQuant.cone_within CIRISHolon.ContactEndToEnd.contact_end_to_end
 
+-- F3a (G6) CONTACT-TURN (conformance/unify/F3A_G6_STAKE.md, G2 run 2): the 25 staked theorems, the 3 helpers,
+-- the 14 moved from the draft and the 11 G5 instances of `CIRISHolon.ContactTurn`, 53 pins.
+assert_standard_axioms CIRISHolon.ContactTurn.frame_walk_closed
+assert_standard_axioms CIRISHolon.ContactTurn.kick_c1
+assert_standard_axioms CIRISHolon.ContactTurn.kick_c2
+assert_standard_axioms CIRISHolon.ContactTurn.kick_c3
+assert_standard_axioms CIRISHolon.ContactTurn.frame_eq_one_iff
+assert_standard_axioms CIRISHolon.ContactTurn.constant_kick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.affine_kick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.local_contact_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.local_contact_frame_turn_spread_iff
+assert_standard_axioms CIRISHolon.ContactTurn.pairing_zmod
+assert_standard_axioms CIRISHolon.ContactTurn.pairing_exists
+assert_standard_axioms CIRISHolon.ContactTurn.meetGen_kernel_eq
+assert_standard_axioms CIRISHolon.ContactTurn.meetGen_one_to_one_iff
+assert_standard_axioms CIRISHolon.ContactTurn.meet_kernel_eq
+assert_standard_axioms CIRISHolon.ContactTurn.meet_one_to_one_iff
+assert_standard_axioms CIRISHolon.ContactTurn.meet_transfer_only_identity
+assert_standard_axioms CIRISHolon.ContactTurn.meet_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.lone_kernel_eq
+assert_standard_axioms CIRISHolon.ContactTurn.lone_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.frameZ_axis1_re
+assert_standard_axioms CIRISHolon.ContactTurn.frameZ_three_distinct
+assert_standard_axioms CIRISHolon.ContactTurn.frame_undriven_iff
+assert_standard_axioms CIRISHolon.ContactTurn.delocal_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.lone_reach_dichotomy
+assert_standard_axioms CIRISHolon.ContactTurn.meet_reach_dichotomy
+assert_standard_axioms CIRISHolon.ContactTurn.pointKick_hone
+assert_standard_axioms CIRISHolon.ContactTurn.pointKick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.signKicks_kick_unique
+assert_standard_axioms CIRISHolon.ContactTurn.kick_turn_iff_same_frame
+assert_standard_axioms CIRISHolon.ContactTurn.kick_turn_of_congr_32
+assert_standard_axioms CIRISHolon.ContactTurn.kick_turn_iff_of_inj
+assert_standard_axioms CIRISHolon.ContactTurn.walk_jKj
+assert_standard_axioms CIRISHolon.ContactTurn.walk_turn2_32
+assert_standard_axioms CIRISHolon.ContactTurn.palindrome_flip
+assert_standard_axioms CIRISHolon.ContactTurn.walk_constant_kick_reverses
+assert_standard_axioms CIRISHolon.ContactTurn.walk_not_inj
+assert_standard_axioms CIRISHolon.ContactTurn.walk_kick_not_exactly_proportional
+assert_standard_axioms CIRISHolon.ContactTurn.circulant_kick_constant
+assert_standard_axioms CIRISHolon.ContactTurn.constant_kick_proportional_iff
+assert_standard_axioms CIRISHolon.ContactTurn.local_contact_turns_only_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.meeting_contact_kick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.partner_pays_the_kick
+assert_standard_axioms CIRISHolon.ContactTurn.g5_const
+assert_standard_axioms CIRISHolon.ContactTurn.g5_member_hone
+assert_standard_axioms CIRISHolon.ContactTurn.g5_member_turn
+assert_standard_axioms CIRISHolon.ContactTurn.g5_meet_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.g5_meet_spreads
+assert_standard_axioms CIRISHolon.ContactTurn.g5_meet_swap_two
+assert_standard_axioms CIRISHolon.ContactTurn.g5_frame_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.g5_member_spread_supp
+assert_standard_axioms CIRISHolon.ContactTurn.g5_lone_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.g5_deloc_both
+assert_standard_axioms CIRISHolon.ContactTurn.g5_pairing_grid
+
 end Gate
 
 /-! ### The gate, demonstrated FIRING
@@ -282,6 +385,22 @@ assert_no_sorry CIRISHolon.AuditSelfTest.planted_gap
 /-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.planted_gap depends on non-standard axiom sorryAx -/
 #guard_msgs in
 assert_standard_axioms CIRISHolon.AuditSelfTest.planted_gap
+
+/-! B14a gate G1 plant (B14A_SPECIES_STAKE.md section 8): a non-standard axiom under the
+self-test namespace, after the sweep, and the audit asked about a theorem that uses it.
+This file fails if the audit ever stops refusing it by name. -/
+
+namespace CIRISHolon.AuditSelfTest
+
+axiom planted : False
+
+theorem species_card_planted : Fintype.card CIRISHolon.Species.Species = 2 := planted.elim
+
+end CIRISHolon.AuditSelfTest
+
+/-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.species_card_planted depends on non-standard axiom CIRISHolon.AuditSelfTest.planted -/
+#guard_msgs in
+assert_standard_axioms CIRISHolon.AuditSelfTest.species_card_planted
 
 /-! ### The dependency walk, demonstrated FIRING (B16a CONE-WITHIN, gate G4b)
 

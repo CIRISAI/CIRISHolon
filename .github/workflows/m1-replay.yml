@@ -1,0 +1,193 @@
+name: m1-replay
+# M1's one owed replay: paper III's RUN row III-rate (papers/III.md:48, CLAIMS.tsv III-rate), MOVING-READ-1's
+# `read-a 4 12`, on Linux x86-64, against the committed record conformance/omega/moving_read1_runs/read-a_L12.txt.
+# On the arm64 Mac it gives 1184 of 1296 against the record's 1296 of 1296 (conformance/m1/REPLAY_RESULTS.md, point 1;
+# conformance/m1/iii_rate/III_RATE_REPLAY.md says why and how to read this job).
+#
+# The job REPORTS. It exits 0 whether or not the replay reproduces the record, and prints one line
+# "III-rate (<build>): REPRODUCED" or "III-rate (<build>): NOT REPRODUCED" for each build. No secrets. Actions:
+# actions/checkout@v5 (as verify.yml) and GitHub's own actions/upload-artifact@v4 for the logs; nothing third-party. The Rust toolchain is engine/rust-toolchain.toml's
+# (1.95.0), installed by the runner's rustup on the first cargo call, as in verify.yml.
+on:
+  pull_request:
+    paths:
+      - 'conformance/m1/**'
+      - '.github/workflows/m1-replay.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iii-rate:
+    name: III-rate replay (Linux x86-64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: engine
+    env:
+      RECORD: conformance/omega/moving_read1_runs/read-a_L12.txt
+      RECORD_G0: conformance/omega/moving_read1_runs/g0.txt
+      # the manifest's floor (conformance/m1/MANIFEST.tsv, line III.rate), printed by the record's g0
+      RECORD_PHI: '3.543173e-15'
+      OUT: ${{ github.workspace }}/m1-replay-logs
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - name: Platform
+        run: |
+          mkdir -p "$OUT"
+          {
+            uname -a
+            ldd --version | head -1
+            grep -m1 'model name' /proc/cpuinfo
+            printf 'cpu has fma: '; grep -qw fma /proc/cpuinfo && echo yes || echo no
+            rustc -vV
+          } | tee "$OUT/platform.txt"
+      - name: Build moving_read1 (release, default flags)
+        run: CARGO_TARGET_DIR="$OUT/target-default" nice -n 19 cargo build --release -p holon-closure --bin moving_read1
+      # Rust never contracts a * b + c into a fused multiply-add on its own (not on arm64 either); `+fma` only makes the
+      # instruction available. -fp-contract=fast asks LLVM to fuse wherever it can: the arithmetic of a C compiler
+      # that contracts by default.
+      - name: Build moving_read1 (release, fused multiply-add forced)
+        run: |
+          RUSTFLAGS="-C target-feature=+fma -C llvm-args=-fp-contract=fast" CARGO_TARGET_DIR="$OUT/target-fma" \
+            nice -n 19 cargo build --release -p holon-closure --bin moving_read1
+      # The three sine arguments where macOS libm and the libm crate differ by one ulp (conformance/m1/iii_rate/
+      # III_RATE_REPLAY.md, section 1b). volatile keeps gcc from folding sin() at compile time (gcc folds with MPFR,
+      # correctly rounded), so this prints the runtime glibc libm the Rust binary links.
+      - name: glibc's sine at the three disputed arguments
+        run: |
+          cat > "$RUNNER_TEMP/sin3.c" <<'EOF'
+          #include <math.h>
+          #include <stdio.h>
+          #include <stdint.h>
+          #include <string.h>
+          static double d(uint64_t b) { double x; memcpy(&x, &b, 8); return x; }
+          static uint64_t u(double x) { uint64_t b; memcpy(&b, &x, 8); return b; }
+          int main(void) {
+            const char *name[3] = { "fl(11 pi/4)", "fl(25 pi/4)", "fl(-4 pi/3)" };
+            volatile uint64_t arg[3] = { 0x4021475cc9eedf00ULL, 0x4033a28c59d5433bULL, 0xc010c152382d7365ULL };
+            const uint64_t mac[3] = { 0x3fe6a09e667f3bd5ULL, 0x3fe6a09e667f3bceULL, 0x3febb67ae8584ca8ULL };
+            const uint64_t lcr[3] = { 0x3fe6a09e667f3bd4ULL, 0x3fe6a09e667f3bcdULL, 0x3febb67ae8584ca9ULL };
+            const uint64_t cr[3]  = { 0x3fe6a09e667f3bd4ULL, 0x3fe6a09e667f3bcdULL, 0x3febb67ae8584ca8ULL };
+            for (int i = 0; i < 3; i++) {
+              volatile double x = d(arg[i]);
+              uint64_t g = u(sin(x));
+              printf("sin(%s) glibc %016llx | macOS arm64 %016llx  libm crate %016llx  correctly rounded %016llx | glibc = %s%s%s\n",
+                name[i], (unsigned long long)g, (unsigned long long)mac[i], (unsigned long long)lcr[i], (unsigned long long)cr[i],
+                g == mac[i] ? "macOS " : "", g == lcr[i] ? "libm-crate " : "", g == cr[i] ? "correctly-rounded" : "");
+            }
+            return 0;
+          }
+          EOF
+          gcc -O0 -fno-builtin -o "$RUNNER_TEMP/sin3" "$RUNNER_TEMP/sin3.c" -lm && "$RUNNER_TEMP/sin3" | tee "$OUT/sin3.txt"
+      # A third build: the same read with every sin, cos, sin_cos, exp, ln, atan2, powf routed to the libm crate 0.2.16
+      # (a software libm, the same bits on every machine). The patch is made here, in a copy outside the repository's
+      # crate, which stays untouched. On the Mac this build's log is c63bf495... (own floor) or 91956025... (record floor).
+      - name: Build moving_read1 (release, libm crate, patched copy)
+        run: |
+          C="$RUNNER_TEMP/softcrate"; rm -rf "${C:?}"; mkdir -p "$C"
+          cp -R crates/holon-closure/src "$C/src"; cp rust-toolchain.toml "$C/"
+          printf '[package]\nname = "holon-closure"\nversion = "0.1.0"\nedition = "2021"\npublish = false\n\n[dependencies]\nlibm = "=0.2.16"\n\n[profile.release]\ndebug = true\n\n[workspace]\n' > "$C/Cargo.toml"
+          cat > "$C/src/mathx.rs" <<'EOF'
+          pub trait M { fn m_sin(self) -> f64; fn m_cos(self) -> f64; fn m_sin_cos(self) -> (f64, f64); fn m_exp(self) -> f64; fn m_ln(self) -> f64; fn m_atan2(self, x: f64) -> f64; fn m_powf(self, y: f64) -> f64; }
+          impl M for f64 {
+              fn m_sin(self) -> f64 { libm::sin(self) }
+              fn m_cos(self) -> f64 { libm::cos(self) }
+              fn m_sin_cos(self) -> (f64, f64) { (libm::sin(self), libm::cos(self)) }
+              fn m_exp(self) -> f64 { libm::exp(self) }
+              fn m_ln(self) -> f64 { libm::log(self) }
+              fn m_atan2(self, x: f64) -> f64 { libm::atan2(self, x) }
+              fn m_powf(self, y: f64) -> f64 { libm::pow(self, y) }
+          }
+          EOF
+          echo 'pub mod mathx;' >> "$C/src/lib.rs"
+          for f in held_reads.rs moving_read.rs bin/moving_read1.rs; do
+            perl -pi -e 's/\.sin_cos\(\)/.m_sin_cos()/g; s/\.sin\(\)/.m_sin()/g; s/\.cos\(\)/.m_cos()/g; s/\.exp\(\)/.m_exp()/g; s/\.ln\(\)/.m_ln()/g; s/\.atan2\(/.m_atan2(/g; s/\.powf\(/.m_powf(/g' "$C/src/$f"
+          done
+          for f in held_reads.rs moving_read.rs bin/moving_read1.rs; do
+            m='use crate::mathx::M;'; [ "$f" = bin/moving_read1.rs ] && m='use holon_closure::mathx::M;'
+            awk -v m="$m" '!d && /^use /{print m; d=1} {print}' "$C/src/$f" > "$C/src/$f.new" && mv "$C/src/$f.new" "$C/src/$f"
+          done
+          grep -c 'm_sin\|m_cos\|m_exp' "$C/src/held_reads.rs" "$C/src/moving_read.rs" "$C/src/bin/moving_read1.rs"
+          cd "$C" && CARGO_TARGET_DIR="$OUT/target-libm" nice -n 19 cargo build --release --bin moving_read1
+      - name: Replay g0 then read-a 4 12, twice per build
+        run: |
+          # report, never fail: the runner's bash runs with -e and pipefail; cmp, diff and grep return 1 on a difference
+          set +e +o pipefail
+          R="$GITHUB_WORKSPACE"
+          digest() { sha256sum "$1" | cut -c1-64; }
+          read_line() { grep '^AS1 (iii)' "$1" | sed -E 's/.*\(Gamma, 0, 0\): ([0-9]+ of [0-9]+).*other two classes (.*)$/modes passing \1; largest zero-class value \2/'; }
+          for build in default fma libm; do
+            BIN="$OUT/target-$build/release/moving_read1"
+            sha256sum "$BIN" | tee "$OUT/$build.binary.sha256"
+            for pass in 1 2; do
+              D="$OUT/$build/pass$pass"; mkdir -p "$D"
+              ( cd "$D" && nice -n 19 "$BIN" g0 4 > g0.txt )
+              PHI=$(sed -n 's/^FLOOR phi = \([0-9.e+-]*\).*/\1/p' "$D/g0.txt")
+              t0=$(date +%s)
+              ( cd "$D" && MR1_PHI="$PHI" nice -n 19 "$BIN" read-a 4 12 > read-a_L12.txt )
+              echo "$(( $(date +%s) - t0 ))" > "$D/seconds"
+              echo "$PHI" > "$D/phi"
+              # the manifest runs read-a with the record's floor; if this g0 printed another, run that too
+              if [ "$PHI" != "$RECORD_PHI" ]; then
+                ( cd "$D" && MR1_PHI="$RECORD_PHI" nice -n 19 "$BIN" read-a 4 12 > read-a_L12.record-phi.txt )
+              fi
+            done
+          done
+          {
+          echo "== III-rate replay on $(uname -m), $(ldd --version | head -1)"
+          echo "record: $RECORD sha256 $(digest "$R/$RECORD")"
+          for build in default fma libm; do
+            P1="$OUT/$build/pass1"; P2="$OUT/$build/pass2"
+            echo
+            echo "-- build: $build"
+            echo "g0 floor: pass 1 $(cat "$P1/phi"), pass 2 $(cat "$P2/phi") (record $RECORD_PHI)"
+            cmp -s "$P1/g0.txt" "$R/$RECORD_G0" && echo "g0 log: byte-equal to the record" || echo "g0 log: differs from the record"
+            for p in 1 2; do echo "read-a pass $p: sha256 $(digest "$OUT/$build/pass$p/read-a_L12.txt"), $(cat "$OUT/$build/pass$p/seconds") s"; done
+            cmp -s "$P1/read-a_L12.txt" "$P2/read-a_L12.txt" && echo "pass 1 and pass 2: equal" || echo "pass 1 and pass 2: DIFFER"
+            echo "$(read_line "$P1/read-a_L12.txt")  (record: $(read_line "$R/$RECORD"))"
+            if [ -f "$P1/read-a_L12.record-phi.txt" ]; then
+              echo "with the record's floor $RECORD_PHI: $(read_line "$P1/read-a_L12.record-phi.txt")"
+            fi
+            if cmp -s "$P1/read-a_L12.txt" "$R/$RECORD"; then
+              echo "III-rate ($build): REPRODUCED (byte-equal to the record)"
+            else
+              echo "first differing lines (record <, this run >):"
+              diff "$R/$RECORD" "$P1/read-a_L12.txt" | head -8
+              echo "III-rate ($build): NOT REPRODUCED"
+            fi
+          done
+          echo
+          echo "glibc's sine at the three disputed arguments:"
+          cat "$OUT/sin3.txt"
+          echo "Known logs of the same read (conformance/m1/iii_rate/III_RATE_REPLAY.md):"
+          echo "  6a82814301f11516...  the record, 1296 of 1296, 3.248e-13"
+          echo "  29c4c7556bee4f39...  macOS arm64 libm, 1184 of 1296, 6.863e-13"
+          echo "  6b942f8efa7f1bf7...  macOS x86-64 libm (Rosetta), 1236 of 1296, 5.465e-13"
+          echo "  c63bf495cbd87b16...  the libm crate / wasm32-wasip1 (musl), any machine, own floor 3.219647e-15: 1288 of 1296, 4.580e-13"
+          echo "  919560254084bbb8...  the libm crate at the record's floor, and macOS libm with its two incorrectly rounded sines corrected: 1289 of 1296"
+          echo "  858c6c2c96ddf761...  macOS arm64 libm with fused multiply-add forced, 1077 of 1296, 7.802e-13 (own floor 2.656e-15)"
+          echo "  77ed01d8c87c53e3...  macOS x86-64 libm with fused multiply-add forced, 1174 of 1296, 6.426e-13 (own floor 2.876e-15)"
+          } | tee "$OUT/summary.txt"
+          echo "### III-rate replay" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' "$OUT/summary.txt" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-replay-iii-rate
+          path: |
+            m1-replay-logs/platform.txt
+            m1-replay-logs/summary.txt
+            m1-replay-logs/*.binary.sha256
+            m1-replay-logs/default/
+            m1-replay-logs/fma/
+            m1-replay-logs/libm/
+            m1-replay-logs/sin3.txt
+          retention-days: 30

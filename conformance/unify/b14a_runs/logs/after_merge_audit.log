@@ -1,0 +1,11 @@
+# B14a after the merge of main (3904cb58): Audit/AxiomAudit.lean (both sides' pin lines kept), nice -n 19 lake env lean -j 4
+# date 2026-12-19 02:32:02 -0600  HEAD 9f317214bbbd305b93b6d89799c48d88e45233f4  AxiomAudit.lean sha256 9138af32145ffaca85432c0165fe1deed1d81a5e2899cbe2d0281a07f5645af5
+# conflict markers left in the file: 0
+AUDIT: 6738 declarations under CIRISHolon are sorry-free and use only propext / Classical.choice / Quot.sound
+AUDIT: CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (26 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (26 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (13 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (13 CIRISHolon declarations walked)
+-- AxiomAudit exit 0
+# error lines: 0
+# done 2026-12-19 02:41:31 -0600

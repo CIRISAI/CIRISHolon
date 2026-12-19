@@ -1,0 +1,6 @@
+2026-12-19T02:28:23-0600 G2 plant at 9f317214: node audit_local.mjs --plant
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/plants/G2PlantSorry.lean:1272:8: warning: declaration uses 'sorry'
+/Users/macmini/CIRISHolon-wt/fwd-b/conformance/unify/f3a_runs/plants/G2PlantSorry.lean:1490:0: error: AUDIT FAILURE: CIRISHolon.ContactTurn.g5_member_hone depends on non-standard axiom sorryAx
+G2 plant (plants/G2PlantSorry.lean): exit 1 (want nonzero); names g5_member_hone with sorryAx: yes: CONVICTED
+wall 20 s
+exit 0

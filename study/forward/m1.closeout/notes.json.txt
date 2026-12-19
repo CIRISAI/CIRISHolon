@@ -1,0 +1,15 @@
+{
+  "III.rate": "NOT REPRODUCED on arm64 macOS. Line 5 differs: 1184 of 1296 modes with class rates (Gamma, 0, 0), the other two classes up to 6.863e-13 against the zero bar 3.543e-13, where the record has 1296 of 1296 and 3.248e-13; every other number is the record's. The difference is the sine: macOS libm and the libm crate differ by one ulp at sin(2.75 pi) and sin(6.25 pi), and that alone moves 105 modes; musl (the libm crate, wasm32-wasip1) and a correctly rounded sine each give a third answer, 1289 of 1296 (conformance/m1/iii_rate/ARITH.txt).",
+  "III.rate.L6": "Only line 1 differs: the header gained '(box per MOVING_READ1_AMEND2)' in commit 8c3b34b3, after the L = 6 record was written; the three AS1 lines are the record's.",
+  "I.PERIOD_SPEEDS1": "Two lines differ: which mode is printed as the largest |v_a| (a tie at exactly 1.000000000: [0, 0, 21] axis 3 here, [0, 18, 0] axis 2 in the record) and G2's worst central difference (4.074e-10 here, 4.859e-10 in the record; holds either way). Every count, speed range and verdict is the record's.",
+  "I.float_frame_and_beat": "One line differs: the frame's max |Im tr/2| is 1.1e-16 here and 2.2e-16 in the record; every count, speed and verdict is the record's.",
+  "II.BEAT_CYCLE1": "The plants and beat P's section hold the record's lines as a set (beat P: 36 nodes, the same set in both searches), printed in another order; beat S's unconverged search (the same set: false in both) differs in its counts: 2198 and 4072 nodes here against 2207 and 4068.",
+  "II.HELD_CHARGE1.gates16": "Four lines differ, in the last digits of residuals (4.9e-13 against 4.7e-13, 1.22e-15 against 1.33e-15, error/bar 0.131 against 0.130); every gate is green as in the record.",
+  "II.HELD_CHARGE1.gates32": "Four lines differ, in the last digits of residuals; every gate is green as in the record.",
+  "II.HELD_CHARGE1.exact16": "Four lines differ, in the last digits of residuals; every gate is green as in the record.",
+  "II.HELD_CHARGE1.exact32": "Four lines differ, in the last digits of residuals; every gate is green as in the record.",
+  "II.HELD_CHARGE1.measure32": "1508 of 3343 lines differ, in the low digits of fitted values and residuals, and MS-2 counts 979 failing pairs of 4251 here against 988 in the record (nine pairs sit at their bar); every gate line and every BRANCH line (gates GREEN, MS-1 AB-LINKED, MS-2 RHO-FAILS, MS-3 LIN-SOME, MS-5 N1-TOTAL) is the record's.",
+  "II.HELD_CHARGE1.plants32": "Four lines differ, in the last digits of residuals; every plant is CONVICTED as in the record.",
+  "III.check_tau": "The coefficient -9.832965e-02 reproduces; the linearity residual prints 2.6e-11 where read_order.tex:222 quotes 2.8e-11 (both of order 1e-11, the statement that the response is linear holds).",
+  "II.HELD_READS1": "Nine lines differ, each in the low digits of a residual far under its bar (for example G9 1.332e-15 against 9.992e-16, bar 1e-12); with the numerals removed the log equals the record line for line, so every gate and verdict is the record's. It ran in 177 s here against the record's 1204.8 s."
+}

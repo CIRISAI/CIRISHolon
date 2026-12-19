@@ -1,0 +1,33 @@
+# B14a G7, the second instrument (section 9; amendment 3 for its axiom condition)
+# date 2026-12-19 02:42:21 -0600  HEAD 088f0e38eebac7f3b7e0d1fed34f4622af437e3c  file blob bd4cb34498fa8862ae06cd2f2ec1ccaa2cd188bc (written at d6e3f03e, blind, by a separate agent)
+# lean: Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)  mathlib loaded 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84
+# sorry in file: 0; axiom declarations in file: 0
+../conformance/unify/b14a_runs/second_blind/SpeciesIndep.lean:78:75: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+../conformance/unify/b14a_runs/second_blind/SpeciesIndep.lean:119:25: warning: Local variable 'p' resembles constructor 'B14aSecond.Probe.p' - write '.p' (with a dot) or 'B14aSecond.Probe.p' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+../conformance/unify/b14a_runs/second_blind/SpeciesIndep.lean:136:51: warning: Local variable 'p' resembles constructor 'B14aSecond.Probe.p' - write '.p' (with a dot) or 'B14aSecond.Probe.p' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+'B14aSecond.L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L2' does not depend on any axioms
+'B14aSecond.L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.L13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.E1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B14aSecond.E5' does not depend on any axioms
+'B14aSecond.G0_plant_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- SpeciesIndep exit 0
+# error lines: 0  sorry warnings: 0
+# axiom lines naming anything outside propext, Classical.choice, Quot.sound: 0
+# done 2026-12-19 02:42:28 -0600

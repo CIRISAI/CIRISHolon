@@ -1,0 +1,4 @@
+# why the R-apart and R-joint plants were left out: study.py check on one held-asserted measured statement whose only ground is a run ground with a place ref (2026-12-19 02:06:56 -0600)
+{"spec":"ciris/study/0","type":"statement","id":"x.plant","author":"a","held":"asserted","kind":"fact","strength":"measured","says":"s","about":{"what":"instrument","name":"n"},"when":"w","grounds":[{"role":"run","ref":{"place":{"repo":"CIRISAI/CIRISHolon","commit":"19c80c220138ff042dc935a9619c63285b2a9d71","path":"p"}},"how":"planted"}],"wrong_if":"w"}
+fails    x.plant: ground_not_pinned
+1 records: 0 hold, 0 pending, 1 fail

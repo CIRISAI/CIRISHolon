@@ -1,11 +1,12 @@
-# DE-NU-1 stake: dark energy that does not change and the neutrino sum, one bet, read on DESI's next data release. DRAFT 5, not frozen
+# DE-NU-1 stake: dark energy that does not change and the neutrino sum, one bet, read on DESI's next data release. DRAFT 6, not frozen
 
-DRAFT 5, not frozen. Written 2026-12-19 on branch `forward/predict-de-nu` (worktree from `origin/main` at `664868fe`)
+DRAFT 6, not frozen. Written 2026-12-19 on branch `forward/predict-de-nu` (worktree from `origin/main` at `664868fe`)
 by the CIRISHolon forward study. Draft 3 (`026f686c`) reconciled two parallel mends of draft 1 (draft 2, `fe89df52`;
 draft 2B, `47e18cc8`, kept beside this file as `DE_NU1_STAKE_B.md` with `de_nu1_prefreeze/REVIEW_B.md`, superseded).
 Draft 4 (`bd551939`) mended draft 3 after three attacks by two readers who had not seen the plan (section 12). Draft 5
 mends draft 4 after an independent read that said MEND AGAIN, and after the research lead's ruling of 2026-12-19 on
-the freedom of `w = -1` (section 13, which maps every item of that read to its fix). What follows before any freeze:
+the freedom of `w = -1` (section 13, which maps every item of that read to its fix). Draft 6 mends the kill reads after
+the same reader's read of draft 5 (section 14, "Mend 3"). What follows before any freeze:
 `Audit/prereg_audit.py`, the steps of section 11, then the freeze (the research lead's standing approval of 2026-12-19
 covers freezing after that process). No survey release dated after arXiv:2607.27410v3 was opened. No sealed stake was
 opened. No Lean or cargo build was run for it. It changes nothing already staked: `NU_GAPS1_STAKE.md` keeps the gap
@@ -32,7 +33,7 @@ changing `w` reaches or misses 5 sigma (`CAMPAIGNS.md:953-958`). The arrows mean
 ```
 task: C-DE-NU (paper section 5 Predict; not on GANTT.md's route to M4; campaigns 142 and 118 beside it)
 experiment: de_nu1 (a read of published numbers; numbers file conformance/omega/de_nu1_numbers.tsv committed with the freeze; gate script de_nu1_gates.mjs, instrument de_nu1_read.mjs and second program de_nu1_read2.mjs written after the freeze, before any read)
-status: DRAFT 5, not frozen
+status: DRAFT 6, not frozen
 kind: NATURE (decided by a survey release)
 reference release: DESI's first cosmology paper whose BAO sample goes past DR2 (DR3 or later), arXiv v1 submitted after the freeze commit, with DESI companion papers on the same data release posted within 365 days of that v1 (section 4); none ever posted: every line NOT-READ, and that stands
 read window: 365 days from the reference paper's arXiv v1 submission timestamp (UTC)
@@ -171,7 +172,12 @@ any number of draft 5 was changed; none of it earns anything.
     cosmos.ledger_wager.json:25-50` ("DESI DR3 can neither kill nor support the wager at the Landauer size", and "What
     'DESI DR3 fires' means: the threshold is not stated anywhere in this repository"); `study/forward/
     harvest.conformance.uncert_table1/` (the same rows harvested); `study/forward/steelman_evaluation.json:3402` (the
-    rulings' numbers). The ledger-wager entry's open threshold is not this stake's to fill; this stake states its own.
+    rulings' numbers). The ledger wager is the organised portion's: it reads dark energy as the record's ledger
+    (`TIERS.md` section 4, "The cosmological rung"), and at the Landauer share that portion moves `w` by at most
+    `3.6e-5` (3a), far under any survey's reach, which is why `TIERS.md:238` says DR3 "can neither kill nor support
+    the wager at the Landauer size". W-KILLED is not that wager: it reads the fixed core, the whole dark energy at
+    `w = -1`, against a changing `w` at 5 sigma (R3), which the organised portion cannot absorb (section 7). The
+    wager's open threshold is not this stake's to fill; this stake states its own.
 
 What this stake can earn comes only from the reference release of section 4: data past DR2, posted after the freeze
 commit. A DESI paper on DR2 data posted after the freeze goes into this list as seen and decides nothing.
@@ -327,22 +333,35 @@ given both owed conditions.
   likelihood `chi2` column over the samples within the box of half-width `h_i = sigma_i / 10` about the point in
   each held parameter `i` (`sigma_i` the chains' weighted standard deviation in it; for a set, the box about the set),
   minus the minimum over all samples. Each estimator's error bound is derived below and printed with each `Dchi2`; a
-  line compares `Dchi2` with a bar only where the whole interval lies on one side. Where (A) is not supplied and (B)'s
-  interval straddles the bar, or neither is supplied, that line reads NOT-READ for that combination, and that is
-  said. In the 5 sigma tail a chain holds few samples, so SUM-KILLED and JOINT3-EXCLUDED are in practice read by (A)
+  line compares `Dchi2` with a bar only where the whole interval lies on one side. Where (A) is not supplied, or its
+  convexity checks fail, the read falls to (B); where (B) is not supplied either, or (B)'s interval straddles the bar,
+  that comparison reads NOT-READ for that combination, and that is said. In the 5 sigma tail a chain holds few samples, so SUM-KILLED and JOINT3-EXCLUDED are in practice read by (A)
   or not at all.
-- **(A)'s bound, derived.** Write `f` for `chi2` over the `m` free parameters, `x^` for the point a run returns, `g`
-  its gradient (projected on the free, unconstrained directions) and `mu` the smallest eigenvalue of `f`'s Hessian,
-  both by central differences of step `1e-4 sigma_i`. If `f` is `mu`-strongly convex on a region holding `x^` and the
-  true minimiser, then `0 <= f(x^) - f_min <= |g|^2 / (2 mu)` (the strong-convexity inequality: `f(y) >= f(x) + g.(y -
-  x) + mu |y - x|^2 / 2`, minimised over `y`). Write `e = |g|^2 / (2 mu)` and `delta` for the likelihood code's own
-  numerical noise, the absolute difference of `f(x^)` at the code's default accuracy and at its accuracy settings
-  doubled. The profile at
-  the point then lies in `[f^_p - e_p - delta, f^_p + delta]` and the global minimum in `[f^_G - e_G - delta,
-  f^_G + delta]`, so the true `Dchi2` lies in `[Dchi2^ - e_p - 2 delta, Dchi2^ + e_G + 2 delta]`. The convexity is
-  checked, not proved: `mu > 0` at every one of the `M` end points, and the `M` end values agree within `e + 2 delta`
-  of the lowest; a run that fails either reads NOT-READ for that combination. The lowest of the `M` end values is
-  `f^`.
+- **(A)'s bound, derived.** Work in units of each free parameter's chain standard deviation `sigma_i`, where `chi2`
+  has curvature near `2`. Write `f` for `chi2` over the `m` free parameters, `x^` for the point a run returns, `g` its
+  gradient (projected on the free, unconstrained directions) and `mu` the smallest eigenvalue of `f`'s Hessian.
+  **The noise, an estimate.** `delta` is the absolute difference of `f(x^)` at the code's default accuracy and at its
+  accuracy settings doubled. It is an estimate of the code's noise, not a bound, and the stake uses `2 delta` wherever
+  a noise term enters. **The steps, derived from `delta`.** A central difference of step `h` has error at most
+  `h^2 M3 / 6 + 2 delta / h` for a first derivative and `h^2 M4 / 12 + 8 delta / h^2` for a second, with `M3`, `M4`
+  bounds on the third and fourth derivatives; the stake takes `M3 = M4 = 2`, the curvature's own scale in these units.
+  Minimising each gives `h_g = (6 delta / M3)^(1/3) = (3 delta)^(1/3)` for the gradient and
+  `h_H = (96 delta / M4)^(1/4) = (48 delta)^(1/4)` for the Hessian, and errors `eps_g` and `eps_mu` (the formulas at
+  those steps, per component, summed in quadrature over the `m` components for `eps_g`, and times `m` for `eps_mu` by
+  Gershgorin), printed. Draft 5's fixed `1e-4 sigma_i` is replaced: at a noise `delta` its Hessian error was near
+  `delta / 1e-8`. **The bound.** With `mu_lo = mu - eps_mu` and `g_hi = |g| + eps_g`: if `f` is `mu_lo`-strongly
+  convex on a region holding `x^` and the true minimiser, then `0 <= f(x^) - f_min <= g_hi^2 / (2 mu_lo)` (the
+  strong-convexity inequality: `f(y) >= f(x) + g.(y - x) + mu |y - x|^2 / 2`, minimised over `y`). Write
+  `e = g_hi^2 / (2 mu_lo)`. The profile at the point then lies in `[f^_p - e_p - 2 delta, f^_p + 2 delta]` and the
+  global minimum in `[f^_G - e_G - 2 delta, f^_G + 2 delta]`, so `Dchi2` lies in
+  `[Dchi2^ - e_p - 4 delta, Dchi2^ + e_G + 4 delta]`, an interval resting on the `delta` estimate and on the convexity
+  checks below. **The convexity checks, along the segments.** For each of the `M = 8` runs, `x^` is the lowest end
+  point and `x_j` each other end point: (1) `mu_lo > 0` at `x^`, at every `x_j`, and at the midpoint of every segment
+  `[x^, x_j]`; (2) along every segment, `f` at the midpoint and at the quarter points lies at or below the chord
+  between the ends plus `4 delta` (convexity along the segment); (3) the `M` end values agree within `e + 4 delta` of
+  the lowest. A stalled run in a flat or curved valley fails (1), (2) or (3), because its end point and the true
+  minimiser are joined through a region where `f` is not convex or the values differ. If any check fails, (A) is not
+  used for that comparison and the read falls to (B), printed with the check that failed.
 - **(B)'s bound, derived.** For a Gaussian profile `((x - mu) / sigma)^2` in each held parameter, the box of half-width
   `h` shifts the minimum by at most the sum over held parameters of `(2 abs(x - mu) h + h^2) / sigma^2`; the minimum
   over the `n_bin` samples in the box of their excess over the profile (chi-square with `d` degrees of freedom, `d`
@@ -351,7 +370,17 @@ given both owed conditions.
   minimum over all samples. The bound is the sum of these terms. With `n_bin = 0` the read is NOT-READ.
 - **`sigma(sum)`.** Half the width of the profile interval of the gaps-held fit where `Dchi2 <= 1`; where that
   interval reaches the prior edge `58.75` meV, the distance from the profile's minimum to the interval's upper end.
-  The centre is the profile's minimum.
+  The centre is the profile's minimum. **Each carries an interval:** with `Dchi2` read at each sum as
+  `[Dchi2_lo, Dchi2_hi]` by the estimator used, `sigma(sum)` lies between its value on `Dchi2_hi` and its value on
+  `Dchi2_lo`, and the centre lies in the set of sums where `Dchi2_lo <= 0`. Every comparison built on them, `sigma(sum)
+  <= 0.370` meV and the centre against `60.6 - 2.5 sigma(sum)` and `62.1 + 2.5 sigma(sum)`, is read with both ends of
+  both intervals; where the result is not the same at every end (the interval straddles the edge), that comparison
+  reads NOT-READ for that combination, printed.
+- **Answers under unread comparisons (SUM, JOINT, JOINT3).** A line's answer is the one its rules give under every way
+  of settling its NOT-READ comparisons (each taken both ways, every combination of them). Where the ways give one
+  answer, it stands, and the unread comparisons are printed with it; where they give different answers, the line
+  reads NOT-READ, printed with the answers it lies between. So a kill read in 2 independent combinations by intervals
+  wholly above the bar fires whatever a third combination reads.
 
 **Line W's metric.** For combination `c`, `P0 = (-1, 0)` and `Pc` = the centre of the latest collaboration fit before
 the freeze for the same combination and the same sum setting (arXiv:2607.27410v3 where it gives one, else
@@ -410,12 +439,12 @@ and `0.370` is its 5 sigma at `k = 1`); JOINT3 uses `k = 3`.
 - **SUM-NOT-READ.** No reference release, no gaps-held fit with chains or likelihood in 2 or more combinations within
   the read window, or gate G1 to G6 red.
 - **SUM-KILLED.** In each of 2 independent combinations every point of `60.6` to `62.1` meV stands at
-  `Dchi2 >= 25.00` (R4), read as the smallest `Dchi2` over the range by estimator (A), or by (B) only where (B)'s
-  whole interval lies at or above `25.00`. Ends the join (`STEELMAN.md:919-922`). **Where the kill cannot be read:**
-  in a combination where the smallest `Dchi2` over the range has an interval that straddles `25.00`, that
-  combination's kill reads NOT-READ, printed. If 2 independent combinations are each killed or kill-NOT-READ, with at
-  least one kill-NOT-READ, the line reads SUM-NOT-READ, and that is said: a kill that could hold is not passed over
-  to a later answer.
+  `Dchi2 >= 25.00` (R4): the smallest `Dchi2` over the range, read by (A), or by (B) where (A) is not supplied or
+  fails its checks, has its whole interval at or above `25.00`. This fires first, whatever any other combination
+  reads, including a combination whose kill is NOT-READ. Ends the join (`STEELMAN.md:919-922`).
+- **SUM-NOT-READ (a kill that could hold).** Otherwise, if some 2 independent combinations are each killed or
+  kill-NOT-READ (the interval straddles `25.00`), with at least one kill-NOT-READ, the line reads SUM-NOT-READ, and
+  that is said: a kill that could hold is not passed over to a later answer.
 - **SUM-LEANS-AWAY.** In 1 or more combinations with `sigma(sum) <= 0.370` meV, the centre lies more than
   `2.5 sigma(sum)` outside `60.6` to `62.1` meV (below `60.6 - 2.5 sigma(sum)` or above `62.1 + 2.5 sigma(sum)`).
   A miss short of a kill.
@@ -468,17 +497,21 @@ point; a minimum over a segment is calibrated between `k = 2` (`28.74`) and `k =
 the end that excludes less, `31.81`.
 
 - **JOINT3-NOT-READ.** 0 combinations publish such a fit with chains or likelihood within the read window, or a gate
-  red, or 2 independent combinations are each excluded or exclusion-NOT-READ with at least one exclusion-NOT-READ
-  (the interval of the smallest `Dchi2` over `S` straddles `31.81`; estimators and order as SUM-KILLED's). Then nobody has measured the pair together in this release; that is printed with the result, and JOINT (two
+  red. Then nobody has measured the pair together in this release; that is printed with the result, and JOINT (two
   fresh conditional reads) is no substitute.
 - **JOINT3-EXCLUDED.** The smallest `Dchi2` over `S` is `>= 31.81` in each of 2 independent combinations, read by
-  (A), or by (B) only where its whole interval lies at or above `31.81`. The position excluded as one point. It is
+  (A), or by (B) where (A) is not supplied or fails its checks, with the whole interval at or above `31.81`. It fires
+  before the exclusion-NOT-READ clause below, whatever any other combination reads. The position excluded as one
+  point. It is
   reported and ends nothing by itself, settled by reading the rulings: what ends the frame is ruled in two clauses
   only, a changing `w` at 5 sigma in two independent combinations (R3) and a sum outside `60.6` to `62.1` meV at
   5 sigma with the gaps held in two independent combinations (R4, "What would end the frame", lines 88-91); "One bet,
   not two" (lines 98-103) reads the two clauses as one position and sets no third bar. JOINT3-EXCLUDED is neither
   clause (it excludes a point of `(w0, wa, sum)`, not the sum outside the range), so it carries the weight of a
   reported answer, printed beside W and SUM.
+- **JOINT3-NOT-READ (an exclusion that could hold).** Otherwise, if some 2 independent combinations are each excluded
+  or exclusion-NOT-READ (the interval of the smallest `Dchi2` over `S` straddles `31.81`), with at least one
+  exclusion-NOT-READ, the line reads JOINT3-NOT-READ, and that is said.
 - **JOINT3-ALLOWED.** Anything else (under `31.81` in 1 or more of every independent pair). Reported, earns nothing.
 
 ## 6. Gates, each with a planted fault it must convict
@@ -508,7 +541,7 @@ R3's published figure, and FLOOR, which reads a published bound, are still read.
 | G2 independence | `de_nu1_gates.mjs`: for each pair of combinations counted, the set differences of their `META` data-set lists; green when at least one difference is nonempty; prints the intersection (what the pair shares) and the differences (what it is credited for) | the release's own combination list with one pair's data-set list duplicated into the other: must be refused | the data-set list |
 | G3 convention | `de_nu1_gates.mjs`: W's fit has `w` free against `w = -1` as stated and a sum setting equal, field for field, to `Pc`'s in `de_nu1_numbers.tsv`; SUM's and JOINT's sum side have the sum prior's lower edge at `58.75` meV with the gaps held; FLOOR's at `0`; the `(w0, wa)` prior range equals the release's stated one | (a) a free-to-zero bound offered as gaps-held: refused; (b) a significance quoted under a `(w0, wa)` prior range other than the release's stated one: refused; (c) a `Pc` from a fit with the sum free offered against a release fit with the sum fixed: refused | (a) the sum prior's lower edge, `0` against `58.75` meV; (b) the `(w0, wa)` prior range; (c) the sum setting field |
 | G4 transcription | `de_nu1_gates.mjs`: A and B compared row by row, `value` and `unit` as strings, equal to the last printed digit (EXACT); any difference red | one reader's copy with 1 digit changed: must disagree | the changed digit |
-| G5 metric | `de_nu1_read.mjs`: (i) `Pc = P0` gives `D_c = 0` and the combination refused; (ii) a release centre at `P0` with `Pc` at C1's value gives `GOES`; (iii) a centre 1 sigma from `P0` in `w0` with 0 correlation gives `d0 = 1` within the arithmetic bound; (iv) a tie `d0 = D_c / 2` reads ELSEWHERE; (v) estimator (B) at `S` on a synthetic chain in `(w0, wa, sum)` of known Gaussian likelihood, its `chi2` column exact, within (B)'s bound; (vi) estimator (A) on a synthetic Gaussian likelihood of known profile, `Dchi2` at `S` within (A)'s bound | (a) the correlation's sign flipped on C1's offset `Pc - P0 = (+0.46, -1.39)`, `sigma(w0) = 0.20`, `sigma(wa) = 0.55`, `rho = -0.9`: `D_c = 2.528` must change (to `10.795` at `+0.9`); (b) a chain whose sum prior is cut at `0`: refused as not gaps-held; (c) a synthetic likelihood with a Hessian of one negative eigenvalue at the returned point: (A) must read NOT-READ | (a) the off-diagonal covariance, on an offset in both axes; (b) the sum prior below `58.75` meV; (c) the Hessian's smallest eigenvalue |
+| G5 metric | `de_nu1_read.mjs`: (i) `Pc = P0` gives `D_c = 0` and the combination refused; (ii) a release centre at `P0` with `Pc` at C1's value gives `GOES`; (iii) a centre 1 sigma from `P0` in `w0` with 0 correlation gives `d0 = 1` within the arithmetic bound; (iv) a tie `d0 = D_c / 2` reads ELSEWHERE; (v) estimator (B) at `S` on a synthetic chain in `(w0, wa, sum)` of known Gaussian likelihood, its `chi2` column exact, within (B)'s bound; (vi) estimator (A) on a synthetic Gaussian likelihood of known profile, `Dchi2` at `S` within (A)'s bound | (a) the correlation's sign flipped on C1's offset `Pc - P0 = (+0.46, -1.39)`, `sigma(w0) = 0.20`, `sigma(wa) = 0.55`, `rho = -0.9`: `D_c = 2.528` must change (to `10.795` at `+0.9`); (b) a chain whose sum prior is cut at `0`: refused as not gaps-held; (c) a synthetic likelihood with a Hessian of one negative eigenvalue at the returned point: (A) must fail its checks and fall to (B); (d) a non-convex banana likelihood, `chi2 = (x2 - x1^2)^2 / 0.01 + x1^2` in two free parameters plus a held parameter of known Gaussian profile, with one of the 8 starts stalled in the curved valley (its run capped at one iteration): (A)'s interval must contain the true profile, or (A) must fail its checks and fall to (B) or NOT-READ; an interval on the kill side that excludes the true profile convicts the program | (a) the off-diagonal covariance, on an offset in both axes; (b) the sum prior below `58.75` meV; (c) the Hessian's smallest eigenvalue; (d) the curvature along the segment from the stalled end point to the minimiser |
 | G6 second instrument | `de_nu1_read2.mjs` (Node `.mjs`, a different author), input schema below; it takes its numbers from its own transcription of the published tables, chains and likelihood, not from `de_nu1_numbers.tsv` or A or B, uses the same two estimators, and gives every `D_c`, side and `Dchi2` within the arithmetic bound of `de_nu1_read.mjs`'s | (a) a covariance with rows swapped in one program's input: the two must disagree; (b) one program reading `rho` with the wrong sign in its code: the other must catch it | (a) the swapped rows; (b) the off-diagonal term in the code |
 
 **G6's input schema.** One TSV of its author's transcription, columns `combination`, `fit` (`W`, `SUM`, `FLOOR`,
@@ -695,6 +728,23 @@ was changed. Every item, and its fix:
 | S3 | M-JOINT-NOT-MEASURED's row claimed three reads or a proof (474) | held | the row now says two reads and an argument, with the reverse-order reading as a third check, not three independent reads and not a proof |
 
 The read's checks that passed stand, with the numbers that depended on `D_c >= 5` recomputed above.
+
+## 14. Mend 3
+
+The same reader read draft 5 (`554b6ec5`) and closed M1, M3, M4, M6, M7 and S1 to S3. It found M5's declined part
+safe provided the freeze commit changes only the `numbers pin:` line and the status line, so that the text audited is
+the text frozen; this stake takes that as a condition of its freeze. It found seven new holes, all in the kill reads.
+Each was checked against draft 5's text before it was changed, and each held:
+
+| item | the read (draft 5 line) | checked against the text | the fix in draft 6 |
+|---|---|---|---|
+| N1 | SUM-NOT-READ and JOINT3-NOT-READ carried "2 combinations each killed or kill-NOT-READ"; with A and B killed and C kill-NOT-READ, the pair (A, C) fired NOT-READ ahead of KILLED (410-418, 470-472) | held: the clause sat inside SUM-KILLED and could be read either way | SUM-KILLED and JOINT3-EXCLUDED fire first when 2 independent combinations are killed by intervals wholly above the bar, whatever another combination reads; the could-hold NOT-READ is a separate answer after them (section 5); the general rule for unread comparisons gives the same order (section 4) |
+| N2 | (A)'s strong convexity checked only at end points; a stalled run gives a false kill; `delta` a one-shot estimate (334-345) | held | convexity checked along every segment from the lowest end point to each other end point: `mu_lo > 0` at the midpoints, and `f` at the midpoint and quarter points at or below the chord plus `4 delta`; `delta` called an estimate and used as `2 delta` wherever noise enters (section 4) |
+| N3 | Hessian step `1e-4 sigma_i` against the code's noise makes `mu` noise (336) | held: the Hessian error was near `delta / 1e-8` | steps derived from `delta`: `h_g = (3 delta)^(1/3)`, `h_H = (48 delta)^(1/4)` in units of `sigma_i`, from the central-difference error terms with `M3 = M4 = 2`; `eps_g` and `eps_mu` enter the bound as `|g| + eps_g` and `mu - eps_mu` (section 4) |
+| N4 | G5's plants for (A) test a convex Gaussian only | held | G5 plant (d): a banana likelihood with one start stalled in the curved valley; (A)'s interval must contain the true profile or (A) must fail its checks (section 6) |
+| N5 | an (A) run that failed its checks read NOT-READ with no fall to (B) (344) | held | a failed check falls to (B), printed with the check that failed (section 4) |
+| N6 | `sigma(sum)`, the centre, the `0.370` and the `2.5 sigma` edges carried no interval | held | each carries an interval from the estimator's `Dchi2` bounds; a comparison that straddles its edge reads NOT-READ for that combination; a line's answer stands only if every way of settling its unread comparisons gives it, else NOT-READ (section 4) |
+| N7 | item 15 quoted the ledger wager without saying whose it is | held | item 15: the wager is the organised portion's (`TIERS.md` section 4), moving `w` by at most `3.6e-5` at the Landauer share, hence `TIERS.md:238`; W-KILLED reads the fixed core at `w = -1` against a changing `w` at 5 sigma, which that portion cannot absorb |
 
 misfits: M-LONE-READ-FOR-A-JOINT, M-READER-LEFT-OUT, M-JOINT-NOT-MEASURED, M-BAR-FROM-THE-READ,
 M-RETRODICTION-AS-PREDICTION, M-KILL-DISSOLVED, M-SOLVED-THEN-PREDICTED, M-SCREEN-SCOPE-UNSTATED,

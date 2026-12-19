@@ -20,6 +20,7 @@
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
 //   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
+//   --appendix PAPER.md  the blueprint appendices of a paper with result markers: F (formal verification), C (computations), P (preregistration), D (dependencies), as markdown, headed by the tree's commit
 //   --predictions      every frozen stake not yet read, NATURE then INSTRUMENT: what it predicts, when frozen, what a hit or a miss means; drafts under NOT FROZEN
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
@@ -68,6 +69,7 @@ import { readStudy, studyRootOf } from "./study.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, taskNode, stageView, renderStage, STAGES } from "./stages.mjs";
 import { predictions, renderPredictions } from "./predictions.mjs";
+import { buildAppendix, renderAppendix } from "./appendix.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
@@ -426,7 +428,8 @@ export function qSince(ix, ref, dirs) {
   for (const { tag, dir } of dirs) {
     const top = git(dir, ["rev-parse", "--show-toplevel"]);
     if (!top) { notes.push(`${tag}: not in a git repository`); continue; }
-    const rel = path.relative(top, dir) || ".";
+    const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };
+    const rel = path.relative(real(top), real(dir)) || "."; // a temp folder behind a symlink (/var -> /private/var) is the same folder
     let names;
     if (git(top, ["rev-parse", "--verify", "--quiet", ref + "^{commit}"])) names = git(top, ["diff", "--name-only", "--diff-filter=A", ref, "--", rel]);
     else if (/^\d{4}-\d\d-\d\d/.test(ref)) names = git(top, ["log", `--since=${/^\d{4}-\d\d-\d\d$/.test(ref) ? ref + " 00:00:00" : ref}`, "--diff-filter=A", "--name-only", "--format=", "--", rel]);
@@ -516,6 +519,8 @@ function main(argv) {
     else if (a === "--papers") o.q = "papers";
     else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
     else if (a === "--predictions") o.q = "predictions";
+    else if (a === "--appendix") { o.q = "appendix"; o.arg = path.resolve(argv[++i]); }
+    else if (a === "--as-command") o.command = argv[++i];
     else if (a === "--paper") { o.q = "paper"; o.arg = argv[++i]; }
     else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
@@ -538,6 +543,9 @@ function main(argv) {
   const rowOf = (() => { let P = null; return (id) => { if (!P) { const f = path.join(o.planTree || tree, (config.path || {}).plan || "GANTT.md"); setIdLetters((config.path || {}).id_letters); P = fs.existsSync(f) ? buildPlan(parsePlan(fs.readFileSync(f, "utf8"), config.path || {}), config.path || {}) : { node: new Map() }; } const n = P.node.get(id); return n && n.title ? n.title : null; }; })();
   const metData = readMet(path.join(HERE, (config.met || {}).file || "met.json"));
   const runsOf = () => { if (!runsMemo) { runsMemo = readRuns(trees, { met: metData, rowOf }); runsMemo.closeouts = (config.closeouts || []).map((c) => readCloseout(trees, c)); } return runsMemo; };
+  // --appendix reads the trees; the evidence graph adds its dependencies when a store is there
+  const appendixOut = (ixA) => { const X = buildAppendix({ tree, paper: o.arg, cfg: config.appendix || {}, ix: ixA }); if (X.missing) { process.stderr.write(`${X.missing}\n`); return 2; } process.stdout.write(o.json ? JSON.stringify({ ...X, results: X.results.map(({ decls, ...r }) => ({ ...r, decls: decls.map(({ _d, ...d }) => d) })), F: X.F.map((f) => ({ ref: f.result.ref, status: f.status })), C: X.C.map(({ result, ...c }) => ({ ref: result.ref, ...c })), D: X.D.map((d) => ({ ref: d.result.ref, uses: d.uses })) }, null, 1) + "\n" : renderAppendix(X, { command: o.command || null }).join("\n") + "\n"); return 0; };
+  if (o.q === "appendix" && !fs.existsSync(path.join(store, "store", "records"))) return appendixOut(null);
   if (!fs.existsSync(path.join(store, "store", "records"))) { process.stderr.write(`no store at ${store} (give --store)\n`); return 2; }
   if (forward && !fs.existsSync(forward)) { process.stderr.write(`no forward store at ${forward} (give --forward)\n`); return 2; }
   // with several trees, each tree's forward store is read too (chains.mjs loadForwards), and its Lean files
@@ -619,6 +627,7 @@ function main(argv) {
     const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
     q = stageView({ name: o.arg, v, W, m, tree, config, exps: G._exps, ctx: stageContext({ tree, m, forward, config }) }); t = (_ix, x) => renderStage(x);
   }
+  else if (o.q === "appendix") return appendixOut(ix);
   else if (o.q === "predictions") { q = predictions({ tree, m, natureWords: (config.predictions || {}).nature_words || undefined }); t = (_ix, x) => renderPredictions(x); }
   else if (o.q === "task") {
     let legs = null;

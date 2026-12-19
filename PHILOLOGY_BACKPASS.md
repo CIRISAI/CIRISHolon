@@ -524,15 +524,18 @@ where it can be heard as two more frames, becomes "the two orders of reading".
 
 **ANTIMATTER.** Greek *anti*, against, and *matter* above. Schuster used the word in 1898 for a
 guess at matter of opposite kind; Dirac's equation (1928) made the opposite real, and the positron
-was found in 1932. In the record antimatter is the same frame read in the other order: a read
-before its travel, where matter is a travel and then a read. The step order of the adjoint is the
-reverse, `(R T)' = T' R` for every travel (`Read.read_order_adj`), and the walk's CPT map takes the
-frame to it (`WalkCPT.antiparticle_frame_walk`, `Locks.antiparticle_frame`). That the reversed
-order is what nature calls antimatter is the reading `readFirstIsAntimatter`
-(`ShortChain2.Identifications`); the Lean statement is the order. **GLOSS:** "the same three
-frames, read in the other order", with **SEQUENCE**. Never "negative matter" and never "the mirror
-image": antimatter reverses the order of the steps, and the mirror reverses their left and right.
-**KEEP**, with that sentence.
+was found in 1932. In the record antimatter is the same frame read in the other order: a read before
+its travel, where matter is a travel and then a read. The order of the read is the direction of
+time: a frame run read-first is the frame run backward in time, so antimatter is matter moving
+backward in time, the picture of Stueckelberg (1941) and Feynman (1949), a convergent finding
+(`PRIOR_ART.md`, C11). The step order of the adjoint is the reverse, `(R T)' = T' R` for every
+travel (`Read.read_order_adj`), and the walk's CPT map takes the frame to it
+(`WalkCPT.antiparticle_frame_walk`, `Locks.antiparticle_frame`). That the reversed order is what
+nature calls antimatter is the reading `readFirstIsAntimatter` (`ShortChain2.Identifications`); the
+Lean statement is the order. **GLOSS:** "the same three frames, read in the other order: the frame
+run backward in time", with **SEQUENCE**. Never "negative matter" and never "the mirror image":
+antimatter reverses the order of the steps, which is the direction of time, and the mirror reverses
+their left and right. **KEEP**, with that sentence.
 
 **WORD.** A word is five bits: three say which phases come before the read, two say which beat.
 The five-bit code of one generation is Baez and Huerta's and Wilczek and Zee's; the frame's part is

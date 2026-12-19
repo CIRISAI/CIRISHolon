@@ -22,6 +22,7 @@ import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } 
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
 import { predictions, renderPredictions, kindOf } from "./predictions.mjs";
+import { buildAppendix, renderAppendix, parsePaper, bodyCounts } from "./appendix.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -1352,4 +1353,104 @@ test("legs: a debt is a record whose id slug carries owed, with no proof or run 
   assert.notEqual(l64.colour, "red");
   assert.match(l64.why, /owed, as its sentence says \(scope\): "owed for M1 are Lean statements for six rows"/);
   assert.notEqual(weighLeg(D("steelman.lx.y_owed", "Owed.", null, true)).colour, "red");
+});
+
+// ------------------------------------------------------------------ --appendix: the blueprint appendices of a paper
+function appendixTree(dir) {
+  const W = (p, t) => w(path.join(dir, p), t);
+  const gg = (...a) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { encoding: "utf8" }).trim();
+  fs.mkdirSync(dir, { recursive: true }); gg("init", "-q");
+  W("lean/CIRISHolon.lean", "import CIRISHolon.Walk\n");
+  W("lean/CIRISHolon/Walk.lean", "namespace CIRISHolon.Walk\n\ndef frame (n : Nat) : Nat := n + 1\n\n/-- one cell a frame; a comment saying sorry is no sorry -/\ntheorem top_speed (n : Nat) : frame n = n + 1 := rfl\n\ntheorem gap_owed : 1 = 1 := by\n  sorry\n\ntheorem pinned_one : True := trivial\n\nend CIRISHolon.Walk\n");
+  W("lean/CIRISHolon/Side.lean", "import CIRISHolon.Walk\nnamespace CIRISHolon.Side\nopen Walk\n\ntheorem uses_frame : frame 0 = 1 := rfl\n\nend CIRISHolon.Side\n");
+  W("lean/Audit/AxiomAudit.lean", "import CIRISHolon\nassert_namespace_clean CIRISHolon\nassert_standard_axioms CIRISHolon.Walk.pinned_one\n");
+  W("conformance/m1/LEAN_NAMES.tsv", "name\tmodule\tdeclared_at\tin_root_closure\tbuilt\taxioms\nWalk.top_speed\tCIRISHolon.Walk\tx\tyes\tyes\tpropext\n");
+  W("conformance/RUN1_STAKE.md", "# RUN-1 stake: does the walk move one cell\n\nNot yet frozen.\n\nwitness: `CIRISHolon.Walk.top_speed`\n");
+  gg("add", "."); gg("commit", "-q", "-m", "draft");
+  W("conformance/RUN1_STAKE.md", "# RUN-1 stake (FROZEN 2026-12-01): does the walk move one cell\n\nwitness: `CIRISHolon.Walk.top_speed`\n");
+  gg("add", "."); gg("commit", "-q", "-m", "freeze");
+  const frozeAt = gg("rev-parse", "HEAD");
+  W("conformance/RUN1_RESULTS.md", `# RUN-1 results\n\nStake \`RUN1_STAKE.md\` (frozen ${frozeAt.slice(0, 8)}). Instrument: the kernel (\`run1/kernel.wasm\`, sha256 \`abcdef1234567890\`), host \`run1/h.mjs\`.\n\n## The branch: ONE\n\n## To reproduce\n\n\`\`\`\nnode run1/h.mjs --all\n\`\`\`\n`);
+  W("conformance/OPEN2_STAKE.md", "# OPEN-2 stake (FROZEN 2026-12-02): the ratio\n\n## Branches\n- K: kills\n");
+  W("conformance/BLIND3_STAKE.md", "# BLIND-3 stake (FROZEN 2026-12-03): how far does a read reach\n\nSealed answers below; blind.\n\nSECRET-VALUE-42\n");
+  W("conformance/DRAFT4_STAKE.md", "# DRAFT4 stake: DRAFT, not frozen\n");
+  gg("add", "."); gg("commit", "-q", "-m", "results");
+  W("paper.md", [
+    "# A paper", "",
+    "**Definition 1.1 (Frame).** A frame adds one.", "<!-- {#def:1.1} lean: Walk.frame -->", "",
+    "**Theorem 2.1 (Top speed).** ✓ One cell a frame.", "<!-- {#thm:2.1} lean: Walk.top_speed -->", "",
+    "**Theorem 2.2 (Owed).** ✓ Marked proved, owed in the tree.", "<!-- {#thm:2.2} lean: Walk.gap_owed, Walk.nowhere -->", "",
+    "**Proposition 2.3 (Side).** ✓ Uses the frame from another file under an open.", "<!-- {#prop:2.3} lean: Side.uses_frame, Walk.pinned_one; convergent: Other:Core.Third.coins -->", "",
+    "**Computation C.1 (One cell).** ◇ Run under a frozen stake.", "<!-- {#comp:C.1} run: conformance/RUN1_RESULTS.md; uses: def:1.1 -->", "",
+    "**Prediction 5.1 (Ratio).** ○ Frozen and unread.", "<!-- {#pred:5.1} stake: conformance/OPEN2_STAKE.md, conformance/BLIND3_STAKE.md, conformance/DRAFT4_STAKE.md; test: OPEN-2 -->", "",
+    "**Theorem 6.1 (Stray).** ✓ No marker.", "",
+    "## Appendix F. Formal verification", "", "**Theorem 9.9 (Not read).** ✓", "<!-- {#thm:9.9} lean: Walk.frame -->",
+  ].join("\n"));
+  gg("add", "."); gg("commit", "-q", "-m", "paper");
+  return { frozeAt, head: gg("rev-parse", "HEAD") };
+}
+
+test("--appendix: markers parsed; F reads proved, owed and sorry from the tree, the root import list, and axioms pinned, printed or swept", () => {
+  const dir = path.join(root, "appendix-tree"); const T = appendixTree(dir);
+  const P = parsePaper(fs.readFileSync(path.join(dir, "paper.md"), "utf8"));
+  assert.deepEqual(P.results.map((r) => `${r.kind} ${r.number}${r.mark || ""}`), ["Definition 1.1", "Theorem 2.1✓", "Theorem 2.2✓", "Proposition 2.3✓", "Computation C.1◇", "Prediction 5.1○", "Theorem 6.1✓"]);
+  assert.ok(P.notes.some((n) => /Theorem 6\.1 has no marker/.test(n)));
+  const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.md") });
+  const d = (n) => X.results.flatMap((r) => r.decls).find((x) => x.name === n);
+  assert.equal(d("Walk.top_speed").status, "proved"); // a comment saying sorry is no sorry
+  assert.match(d("Walk.top_speed").axioms, /printed/);
+  assert.equal(d("Walk.gap_owed").status, "owed"); assert.equal(d("Walk.gap_owed").why, "holds sorry");
+  assert.equal(d("Walk.nowhere").status, "owed");
+  assert.match(d("Walk.pinned_one").axioms, /pinned by name/);
+  assert.match(d("Walk.frame").axioms, /namespace sweep/);
+  assert.equal(d("Side.uses_frame").inRoot, false);
+  assert.ok(X.notes.some((n) => /Theorem 2\.2 is marked ✓ and the tree says owed/.test(n)));
+  assert.ok(X.notes.some((n) => /Theorem 6\.1 is marked ✓ and names no Lean declaration/.test(n)));
+  const out = renderAppendix(X, { command: "node graph.mjs --appendix paper.md" }).join("\n");
+  assert.ok(out.startsWith(`## Appendix F. Formal verification\n\n*Appendices F, C, P and D are generated by \`node graph.mjs --appendix paper.md\` at repository commit \`${T.head.slice(0, 12)}\``));
+  assert.match(out, /\| F\.1 \| Definition 1\.1 \| Frame \| `Walk\.frame` \| `CIRISHolon\.Walk` \| proved, no sorry \|/);
+  assert.match(out, /proved, no sorry; not in the root import list/);
+  assert.match(out, /\| Proposition 2\.3 \| Other \| `Core\.Third\.coins` \|/); // a convergent result elsewhere, cited, not checked
+  assert.ok(!/Theorem 9\.9/.test(out), "nothing after ## Appendix is a result");
+});
+
+test("--appendix: C gives stake, freeze commit, instrument and digest, results digest and the reproduction command; P lists sealed stakes by question only and never opens them", () => {
+  const dir = path.join(root, "appendix-tree"); const frozeAt = execFileSync("git", ["-C", dir, "log", "--format=%H", "--grep=^freeze$"], { encoding: "utf8" }).trim();
+  const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.md") });
+  const c = X.C.find((x) => x.result.number === "C.1");
+  assert.equal(c.stake, "conformance/RUN1_STAKE.md");
+  assert.equal(c.freeze, frozeAt.slice(0, 8));
+  assert.equal(c.instrument.file, "run1/kernel.wasm"); assert.equal(c.instrument.digest, "abcdef1234567890");
+  assert.equal(c.reproduce, "node run1/h.mjs --all");
+  assert.equal(c.digest, sha(fs.readFileSync(path.join(dir, "conformance/RUN1_RESULTS.md"), "utf8")).slice(0, 12));
+  const st = (f) => X.P.find((s) => s.stake === `conformance/${f}`);
+  assert.equal(st("RUN1_STAKE.md").read, true); assert.equal(st("RUN1_STAKE.md").date, "2026-12-01");
+  assert.equal(st("OPEN2_STAKE.md").read, false); assert.equal(st("OPEN2_STAKE.md").frozen, true);
+  assert.ok(st("OPEN2_STAKE.md").commit, "the freeze commit is found in git when the head names none");
+  assert.equal(st("BLIND3_STAKE.md").blind, true);
+  assert.equal(st("DRAFT4_STAKE.md").frozen, false);
+  const out = renderAppendix(X).join("\n");
+  assert.ok(!out.includes("SECRET-VALUE-42"), "a sealed stake is never opened past its head");
+  assert.match(out, /how far does a read reach \(sealed\) \| 2026-12-03 \| `[0-9a-f]{8}` \| sealed, not opened \|/);
+  assert.match(out, /`node run1\/h\.mjs --all`/);
+  assert.match(out, /not frozen \(DRAFT\)/);
+});
+
+test("--appendix: D finds uses stated, Lean citations in the same file and under an open, and the stake's witness line", () => {
+  const dir = path.join(root, "appendix-tree");
+  const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.md") });
+  const u = (n) => (X.D.find((x) => x.result.number === n).uses);
+  assert.deepEqual(u("2.1"), [{ ref: "Definition 1.1", how: ["Lean"] }]);
+  assert.deepEqual(u("2.3"), [{ ref: "Definition 1.1", how: ["Lean"] }]);
+  assert.deepEqual(u("C.1").map((x) => `${x.ref}:${x.how.join("+")}`).sort(), ["Definition 1.1:stated", "Theorem 2.1:witness"]);
+  assert.deepEqual(u("1.1"), []);
+});
+
+test("--appendix: the body counts results by kind and mark, and finds a Lean name or a path left in its prose", () => {
+  const clean = bodyCounts(fs.readFileSync(path.join(root, "appendix-tree", "paper.md"), "utf8"));
+  assert.deepEqual(clean.byKind, { Definition: 1, Theorem: 3, Proposition: 1, Computation: 1, Prediction: 1 });
+  assert.equal(clean.byMark["proved and checked"], 4);
+  assert.deepEqual(clean.leanRefs, []); assert.deepEqual(clean.paths, []);
+  const dirty = bodyCounts("**Theorem 1.1 (X).** ✓ By `Walk.top_speed` in Walk.lean, see conformance/RUN1_RESULTS.md.\n<!-- {#thm:1.1} lean: Walk.top_speed -->\n");
+  assert.equal(dirty.leanRefs.length, 2); assert.equal(dirty.paths.length, 1);
 });

@@ -151,8 +151,8 @@ noncomputable def out (θ κ : ℝ) (ψ1 ψ2 : Mode → ℂ) : PR → ℂ := (pa
 /-- A state of the pair that is a product of walker 1 with its reader and walker 2 with its reader. -/
 def IsProduct (Φ : PR → ℂ) : Prop := ∃ u v : LR → ℂ, ∀ p, Φ p = u p.1 * v p.2
 
-/-- A unit vector of one walker. -/
-def IsUnit (ψ : Mode → ℂ) : Prop := ∑ m, Complex.normSq (ψ m) = 1
+/-- A unit vector of one walker (named `IsUnitVec`, not Mathlib's `IsUnit`). -/
+def IsUnitVec (ψ : Mode → ℂ) : Prop := ∑ m, Complex.normSq (ψ m) = 1
 
 /-- The two readers' joint state after the pair's beat (walkers traced). -/
 def readersOf (Φ : PR → ℂ) : Matrix (Bool × Bool) (Bool × Bool) ℂ := fun b c =>
@@ -167,6 +167,61 @@ def reader2 (Φ : PR → ℂ) : Matrix Bool Bool ℂ := fun b c => ∑ d : Bool,
 /-- The product of the two readers' own states: what any description that keeps the readers apart gives. -/
 def readersApart (Φ : PR → ℂ) : Matrix (Bool × Bool) (Bool × Bool) ℂ := fun b c =>
   reader1 Φ b.1 c.1 * reader2 Φ b.2 c.2
+
+/-! ## 3b. The staked starts, the alternatives and the controls (mend 1) -/
+
+/-- The plane wave of box momentum `k` (the momentum `(2π/3) k`, `k` an integer triple mod 3) with spinor `χ`:
+    `ψ(x, t) = 27^{-1/2} exp(+2πi k·x/3) χ t`. -/
+noncomputable def pw (k : Site) (χ : Fin 2 → ℂ) : Mode → ℂ := fun m =>
+  ((Real.sqrt 27)⁻¹ : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * I * (((∑ a, k a * m.1 a : ZMod 3)).val : ℂ) / 3) * χ m.2
+
+/-- The staked spinors: `+z`, `-z`, `+x`, `+y`. -/
+noncomputable def upZ : Fin 2 → ℂ := ![1, 0]
+noncomputable def dnZ : Fin 2 → ℂ := ![0, 1]
+noncomputable def upX : Fin 2 → ℂ := ![((Real.sqrt 2)⁻¹ : ℂ), ((Real.sqrt 2)⁻¹ : ℂ)]
+noncomputable def upY : Fin 2 → ℂ := ![((Real.sqrt 2)⁻¹ : ℂ), I * ((Real.sqrt 2)⁻¹ : ℂ)]
+
+/-- The pure state `|ψ⟩⟨ψ|` of one walker. -/
+def pure (ψ : Mode → ℂ) : Matrix Mode Mode ℂ := fun m m' => ψ m * star (ψ m')
+
+/-- The momentum `(2π/3)(1,0,0)`. -/
+def ex : Site := Pi.single 0 1
+
+/-- The staked lone starts read by LONE-BEAT: `k ≠ 0` (52 of the 54; `k = 0` is the spine's case, reported apart). -/
+noncomputable def loneStart (k : Site) (s : Fin 2) : Matrix Mode Mode ℂ := pure (pw k (if s = 0 then upZ else dnZ))
+
+/-- The seventeen staked pair inputs, in staked order: indices 0-15 nest `k1 ∈ [0, ex]`, `s1 ∈ [+z, -z]`,
+    `k2 ∈ [0, ex]`, `s2 ∈ [+z, -z]` (outermost first); index 16 is the generic input, walker 1 at `k = (1,1,2)` with
+    spin `+x`, walker 2 at `k = (1,2,2)` with spin `+y`. -/
+noncomputable def pairInputs : List ((Mode → ℂ) × (Mode → ℂ)) :=
+  ([(0 : Site), ex].flatMap fun k1 => [upZ, dnZ].flatMap fun s1 => [(0 : Site), ex].flatMap fun k2 =>
+      [upZ, dnZ].map fun s2 => (pw k1 s1, pw k2 s2))
+    ++ [(pw ![1, 1, 2] upX, pw ![1, 2, 2] upY)]
+
+/-- MEET-CROSS (an alternative of MEET-WHEN, not the rule): after a hop on axis `a`, `exp(-i κ A ⊗ A)` on the two
+    spins wherever the two walkers' post-hop sites are equal OR differ along axis `a` only. Diagonal in the sites, so
+    unitary. On `L = 3`, `±w` along `a` covers both nonzero shifts, so this is "meeting anywhere on the hop's line". -/
+noncomputable def meetCross (a : Fin 3) (κ : ℝ) : Matrix PR PR ℂ := fun p q =>
+  if p.1.2 = q.1.2 ∧ p.2.2 = q.2.2 ∧ p.1.1.1 = q.1.1.1 ∧ p.2.1.1 = q.2.1.1 then
+    (if ∀ b : Fin 3, b ≠ a → p.1.1.1 b = p.2.1.1 b then
+      (if p.1.1.2 = q.1.1.2 ∧ p.2.1.2 = q.2.1.2 then (Real.cos κ : ℂ) else 0)
+        - I * (Real.sin κ : ℂ) * colour p.1.1.2 q.1.1.2 * colour p.2.1.2 q.2.1.2
+     else (if p.1.1.2 = q.1.1.2 ∧ p.2.1.2 = q.2.1.2 then 1 else 0))
+  else 0
+
+/-- MEET-SEQ (an alternative of MEET-WHEN): within a hop, walker 1 hops, the meeting, walker 2 hops, the meeting,
+    then the reads. -/
+noncomputable def pairStepSeq (θ κ : ℝ) (s : Fin 3 × ℕ) : Matrix PR PR ℂ :=
+  lift1 (read θ) * lift2 (read θ) * meet κ * lift2 (liftM (hop s.1 s.2)) * meet κ * lift1 (liftM (hop s.1 s.2))
+
+/-- The spin-blind shift (control C-COMMUTE): both spin parts move `+w` along `a`; it commutes with `A`. -/
+noncomputable def hopBlind (a : Fin 3) (w : ℕ) : Matrix Mode Mode ℂ := fun p q =>
+  if p.1 = shiftBy a (w : ZMod 3) q.1 ∧ p.2 = q.2 then 1 else 0
+
+/-- The pair's beat with the spin-blind shift in place of the hop (C-COMMUTE). -/
+noncomputable def pairBeatBlind (θ κ : ℝ) : Matrix PR PR ℂ :=
+  (theHops.reverse.map (fun s => lift1 (read θ) * lift2 (read θ) * meet κ *
+    lift1 (liftM (hopBlind s.1 s.2)) * lift2 (liftM (hopBlind s.1 s.2)))).prod
 
 /-! ## 4. Proved here: the product control, the off-site restriction -/
 
@@ -209,51 +264,94 @@ theorem meet_offsite (κ : ℝ) (p q : PR) (h : p.1.1.1 ≠ p.2.1.1) :
   by_cases h1 : b1 = c1 <;> by_cases h2 : b2 = c2 <;> by_cases h3 : x1 = y1 <;> by_cases h4 : x2 = y2 <;>
     by_cases h5 : s1 = t1 <;> by_cases h6 : s2 = t2 <;> simp [h1, h2, h3, h4, h5, h6]
 
-/-! ## 5. OWED (each a staked statement; `sorry` until proved or refuted after the freeze) -/
 
-/-- OWED (rule LONE-BEAT, the existence half). On the box, at the engine's cadence, the kept reader leaves R different
-    from a fresh reader after every hop, for some state. -/
+/-! ## 4b. The negations of G3's plants, proved before the freeze; none depends on any rule's answer -/
+
+/-- P-L1 is false: the read at `π/60` is not the identity on its diagonal (`cos (π/60) ≠ 1`). -/
+theorem plant_L1_false : ¬ ∀ p : LR, read (Real.pi / 60) p p = 1 := by
+  intro h
+  have h1 := h ((fun _ => 0, 0), false)
+  simp [read] at h1
+  have hlt : Real.cos (Real.pi / 60) < Real.cos 0 :=
+    Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by positivity)
+  rw [Real.cos_zero] at hlt
+  have h2 : Real.cos (Real.pi / 60) = 1 := by exact_mod_cast h1
+  linarith
+
+/-- P-L2 is false: the hop on axis 0 of weight 1 is not the identity (its diagonal entry at the origin is 0). -/
+theorem plant_L2_false : hop 0 1 ≠ 1 := by
+  intro h
+  have h1 := congrFun (congrFun h ((fun _ => 0, 0) : Mode)) ((fun _ => 0, 0) : Mode)
+  have hne : ∀ d : ZMod 3, d ≠ 0 → ((fun _ => (0 : ZMod 3)) : Site) ≠ shiftBy 0 d (fun _ => 0) := by
+    intro d hd heq
+    have := congrFun heq 0
+    simp [shiftBy] at this
+    exact hd this.symm
+  have hz1 : ((1 : ℕ) : ZMod 3) ≠ 0 := by decide
+  have hz2 : -((1 : ℕ) : ZMod 3) ≠ 0 := by decide
+  simp only [hop, Fintype.sum_bool, if_true, Bool.false_eq_true, if_false] at h1
+  rw [if_neg (hne _ hz1), if_neg (hne _ hz2)] at h1
+  simp at h1
+
+/-- P-L3 is false: `meet_offsite` with its hypothesis dropped. At `κ = π` the coincident diagonal entry is `-1`. -/
+theorem plant_L3_false : ¬ ∀ (κ : ℝ) (p q : PR), meet κ p q = (1 : Matrix PR PR ℂ) p q := by
+  intro h
+  have h1 := h Real.pi (((fun _ => 0, 0), false), ((fun _ => 0, 0), false))
+    (((fun _ => 0, 0), false), ((fun _ => 0, 0), false))
+  simp [meet, Real.cos_pi, Real.sin_pi] at h1
+  norm_num at h1
+
+/-! ## 5. OWED (each a staked statement; `sorry` here until decided. After the freeze a statement proved as stated
+goes into `Encounter.lean`; a refuted one goes in as its negation; one not decided is left out of `Encounter.lean`,
+kept here, and recorded as not decided. Every existence is at the staked starts, so its witness lies in the
+instrument's set; the size at the witness is the instrument's, exact or bounded (stake section 6)) -/
+
+/-- OWED (rule LONE-BEAT, F). At a staked lone start with `k ≠ 0` the kept reader leaves R different from a fresh
+    reader after every hop. -/
 theorem box_kept_ne_fresh :
-    ∃ ρ : Matrix Mode Mode ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧ keptR (Real.pi / 60) ρ ≠ freshR (Real.pi / 60) ρ := by
+    ∃ k : Site, ∃ s : Fin 2, k ≠ 0 ∧ keptR (Real.pi / 60) (loneStart k s) ≠ freshR (Real.pi / 60) (loneStart k s) := by
   sorry
 
-/-- OWED (rule LONE-BEAT, the cadence half). The kept reader read once a frame (P-K4's placement) leaves R different
-    from the kept reader read after every hop, for some state. -/
+/-- OWED (rule LONE-BEAT, K). At a staked lone start with `k ≠ 0` the read once a frame (P-K4's placement) leaves R
+    different from the read after every hop. -/
 theorem box_kept_ne_frame :
-    ∃ ρ : Matrix Mode Mode ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧
-      keptR (Real.pi / 60) ρ ≠ chan (frameBeat (Real.pi / 60)) ρ := by
+    ∃ k : Site, ∃ s : Fin 2, k ≠ 0 ∧
+      keptR (Real.pi / 60) (loneStart k s) ≠ chan (frameBeat (Real.pi / 60)) (loneStart k s) := by
   sorry
 
 /-- OWED (control of LONE-BEAT). With the reader inert (`θ = 0`) kept and fresh agree on every state. -/
 theorem box_noread (ρ : Matrix Mode Mode ℂ) : keptR 0 ρ = freshR 0 ρ := by
   sorry
 
-/-- OWED (control of PAIR-JOINT: the pair with no meeting is the lone walker carried to each). With `κ = 0` the pair's
-    beat on a product start is the lone beat applied to each walker with its own reader. -/
+/-- OWED (control of PAIR-JOINT: the pair with no meeting is the lone walker carried to each). -/
 theorem pair_free_is_lone (θ : ℝ) (ψ1 ψ2 : Mode → ℂ) :
     out θ 0 ψ1 ψ2 = fun p => (loneBeat θ).mulVec (withReader ψ1) p.1 * (loneBeat θ).mulVec (withReader ψ2) p.2 := by
   sorry
 
-/-- OWED (rule PAIR-JOINT, the walkers-with-readers half). Under MEET-READ at the staked strength there are two unit
-    walker states whose product start leaves the pair, after one beat, NOT a product of walker 1 with its reader and
-    walker 2 with its reader. By `product_keeps_product` no product description can do this. -/
+/-- OWED (rule PAIR-JOINT, J1). At a staked pair input MEET-READ leaves the pair, after one beat, NOT a product of
+    walker 1 with its reader and walker 2 with its reader. By `product_keeps_product` no product description can. -/
 theorem pair_meet_not_product :
-    ∃ ψ1 ψ2 : Mode → ℂ, IsUnit ψ1 ∧ IsUnit ψ2 ∧ ¬ IsProduct (out (Real.pi / 60) (Real.pi / 60) ψ1 ψ2) := by
+    ∃ inp ∈ pairInputs, ¬ IsProduct (out (Real.pi / 60) (Real.pi / 60) inp.1 inp.2) := by
   sorry
 
-/-- OWED (rule PAIR-JOINT, the record half). Under MEET-READ there are two unit walker states whose product start
-    leaves the two readers' joint record different from the product of their own records: the readers together hold
-    the meeting. -/
+/-- OWED (rule PAIR-JOINT, J2). At a staked pair input the two readers' joint record differs from the product of
+    their own records. -/
 theorem pair_readers_see_meeting :
-    ∃ ψ1 ψ2 : Mode → ℂ, IsUnit ψ1 ∧ IsUnit ψ2 ∧
-      readersOf (out (Real.pi / 60) (Real.pi / 60) ψ1 ψ2) ≠
-        readersApart (out (Real.pi / 60) (Real.pi / 60) ψ1 ψ2) := by
+    ∃ inp ∈ pairInputs, readersOf (out (Real.pi / 60) (Real.pi / 60) inp.1 inp.2) ≠
+        readersApart (out (Real.pi / 60) (Real.pi / 60) inp.1 inp.2) := by
   sorry
 
-/-- OWED (structural, settled by proof before any read; stated so the instrument's reads are not re-tests). The
-    meeting commutes with each walker's read: both are functions of the colour spins and the sites. -/
+/-- OWED (structural). The meeting commutes with each walker's read: both are functions of the colour spins and
+    the sites. -/
 theorem meet_commutes_read (θ κ : ℝ) :
     meet κ * lift1 (read θ) = lift1 (read θ) * meet κ ∧ meet κ * lift2 (read θ) = lift2 (read θ) * meet κ := by
+  sorry
+
+/-- OWED (control C-COMMUTE, the J2 half). With the spin-blind shift in place of the hop every operator of the beat
+    commutes with `A_1` and `A_2`, so the readers' record is the product of their own on every product start. -/
+theorem blind_readers_apart (θ κ : ℝ) (ψ1 ψ2 : Mode → ℂ) :
+    readersOf ((pairBeatBlind θ κ).mulVec (start ψ1 ψ2)) =
+      readersApart ((pairBeatBlind θ κ).mulVec (start ψ1 ψ2)) := by
   sorry
 
 end

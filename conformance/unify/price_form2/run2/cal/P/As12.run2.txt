@@ -1,0 +1,1 @@
+As12.json cal 12,6,0.25,6,12,6,5,0 points 52565760 1.2s BIT-EQUAL

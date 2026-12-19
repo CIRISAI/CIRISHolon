@@ -93,6 +93,12 @@ Every other number of the log is the record's: 1296 modes off the cone, AS1 (i) 
 `Gamma_1 = 1.194707e-1` on every mode. With the numerals removed the log equals the record. The bytes are the same at 1
 and at 4 threads and on both passes. The record names no machine.
 
+A second account of the same difference, by another agent of this session, is in
+`conformance/m1/iii_rate/III_RATE_REPLAY.md` (commit `50af1321`): it adds an x86-64 macOS build under Rosetta (1236 of
+1296), three builds with fused multiply-add forced (1077 to 1260; Rust fuses nothing by default, 0 `fmadd` in the
+arm64 binary), and the mechanism: the zero classes track the walk's floating-point non-unitarity,
+`-(3/h) mean(|q|^2 - 1)`, correlation 0.99 mode by mode. The two accounts agree on every count they share.
+
 ### 1. Which operation differs
 
 `conformance/m1/iii_rate/arith.sh` (output `iii_rate/ARITH.txt`) copies the repository's three instrument files into a

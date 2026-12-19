@@ -12,14 +12,14 @@
   "what": "model",
   "name": "Definition 1.10 (The engine's reader)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72ed53a5, line 215, draft for the research lead of 2026-12-19, not posted. 4 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 93af5dd3, line 215, draft for the research lead of 2026-12-19, not posted. 4 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 215, {#def:1.10}"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "lean/CIRISHolon/HandNineReader.lean",
      "at": "theHops_beat, line 112 (theorem)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "lean/CIRISHolon/HandNineReader.lean",
      "at": "read_add, line 179 (theorem)"
     }
@@ -55,7 +55,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "lean/CIRISHolon/HandNineReader.lean",
      "at": "reads_fifteen, line 197 (theorem)"
     }
@@ -67,7 +67,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "lean/CIRISHolon/HandNineReader.lean",
      "at": "read_branch, line 202 (theorem)"
     }
@@ -79,7 +79,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
+     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
      "path": "STEELMAN.md",
      "at": "the document"
     }

@@ -36,6 +36,18 @@ and the sentence holds. `walker_kept_not_divisible` is proved as stated; its hyp
 per-walker conclusion needs at N = 2. No rule's answer, number or gate result changes. What follows for the frozen
 stake and for what A9b may assume from L-FINE-EXCL is the session lead's; nothing in the stake is edited here.
 
+Corrected by amendment 3 (`A9A_LOCAL_STATE_AMEND3.md`, committed alone at 56e30dee) and proved at ae75d98e in
+`LocalState.lean`, section `Amend3`: `walker_kept_not_divisible_minus_two` (N = 2, minus, any `M` with both
+eigenvalues, no `hcard`), `walker_kept_not_divisible_minus_three` (N = 3, `3 ≤ card M`), `walker_kept_not_divisible_le`
+(the staked theorem with `hcard` weakened to `ε = minus → N ≤ card M`) and `walker_minus_two_fine_sizes` (the fine
+cell's one minus state, trace 1, coherence `-1/2`: `0` kept against `-27/128` fresh at `π/12`, HS² `729/8192`). Gates:
+G1-local 0 errors, 0 `sorry`; G2 no `sorryAx`, the new theorems on `propext`, `Classical.choice`, `Quot.sound`; G4
+0 differences (the docstring of `walker_kept_not_divisible` corrected); plants P-A3-TWO, P-A3-THREE, P-A3-LE,
+P-A3-KEPT, P-A3-FRESH 5 of 5 convicted by an error in the theorem (`a9a_local_state/plants_amend3/plants_amend3.log`);
+G5's T1 and T2 values reproduced exactly from the closed forms (`plants_amend3/closed_form_check.log`). What A9b may
+assume, corrected: in the minus sector, the still-regime reader result per walker wherever `N ≤ card M` (at the fine
+cell N = 1, 2; the sector is zero at N = 3), per site only where `N + 1 ≤ card M`, as staked.
+
 ## The result
 
 **Every gate is green and every plant convicted; all 31 owed statements are proved as stated in

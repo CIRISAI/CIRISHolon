@@ -1,0 +1,976 @@
+ref	what	check	by	result	standing	why	limit
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	record is in a store	code	forward/found.a9a.local_state_2; kind proof, strength proved, held reported			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	ground place (proof)	code	lean/CIRISHolon/LocalState.lean exists at c503c846 and in the worktree			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	ground place (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md exists at 2082dcf2 and in the worktree			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	on a disputed list	code	no			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	tied to tasks	code	A9a as test			
+found.a9a.local_state_2.run2.proof.walker_walk_is_lone	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	per walker only; every travel; Lean file not on origin/main (CI has not built it)
+found.a9a.local_state_2.read.reader_w	study record	record is in a store	code	forward/found.a9a.local_state_2; kind fact, strength measured, held asserted			
+found.a9a.local_state_2.read.reader_w	study record	holds under study.py check	code	pending (file_not_held)			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/reads.txt: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run1_lean.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run3_second.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g3_plants_amend1.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g4_sigcheck.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g5_run3_gate.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g6_plant_PN.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md: matches at worktree, HEAD, 2082dcf2			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (source)	code	conformance/omega/ONE_READ1_STAKE.md: matches at worktree and origin/main			
+found.a9a.local_state_2.read.reader_w	study record	ground digest (source)	code	lean/CIRISHolon/ReaderWalks.lean: matches at worktree, HEAD, origin/main, 7ae40dc3			
+found.a9a.local_state_2.read.reader_w	study record	comparison (sealed, match)	code	rule.READER-W: one answer per class among NOT-READ | CONTROL-BROKEN | NOT-DECIDED | KEPT-NEEDED-PER-WALKER (lone, repeated) | KEPT-PARTIAL-PER-WALKER (lone, repeated) | KEPT-NOT-NEEDED-PER-WALKER (lone, repeated): sealed before, state scored, match met (at most), effect found			
+found.a9a.local_state_2.read.reader_w	study record	on a disputed list	code	no			
+found.a9a.local_state_2.read.reader_w	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.read.reader_w	study record	links (qualifies, corrects, contradicts)	code	none against (2 links: led_to, supports)			
+found.a9a.local_state_2.read.reader_w	study record	tied to tasks	code	none			
+found.a9a.local_state_2.read.reader_w	study record	= standing	code rule over the rows above; the limit is reading		changed	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since	ring Z_3, pi/12 once a frame, not the engine's pi/60 a hop; walkOn and walkAll sealed after (amend 1); checker: pending (file_not_held)
+found.a9a.local_state_2.read.reader_s	study record	record is in a store	code	forward/found.a9a.local_state_2; kind fact, strength measured, held asserted			
+found.a9a.local_state_2.read.reader_s	study record	holds under study.py check	code	pending (file_not_held)			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/reads.txt: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run1_lean.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run3_second.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g3_plants_amend1.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g4_sigcheck.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g5_run3_gate.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g6_plant_PN.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md: matches at worktree, HEAD, 2082dcf2			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (source)	code	conformance/omega/ONE_READ1_STAKE.md: matches at worktree and origin/main			
+found.a9a.local_state_2.read.reader_s	study record	ground digest (source)	code	lean/CIRISHolon/ReaderWalks.lean: matches at worktree, HEAD, origin/main, 7ae40dc3			
+found.a9a.local_state_2.read.reader_s	study record	comparison (sealed, match)	code	rule.READER-S: one answer per class among NOT-READ | CONTROL-BROKEN | NOT-DECIDED | KEPT-NEEDED-SET | SET-SEEN-DIVISIBLE | KEPT-NEEDED-LONE-ONLY | KEPT-NOT-NEEDED | KEPT-PARTIAL: sealed before, state scored, match - (at most), effect found			
+found.a9a.local_state_2.read.reader_s	study record	on a disputed list	code	no			
+found.a9a.local_state_2.read.reader_s	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.read.reader_s	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state_2.read.reader_s qualifies steelman.l75.thirds_whole_kept_reader			
+found.a9a.local_state_2.read.reader_s	study record	tied to tasks	code	none			
+found.a9a.local_state_2.read.reader_s	study record	= standing	code rule over the rows above; the limit is reading		changed	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since	per-site reader: an object of the analysis, the engine has none (read-class REPORT, taken as generated); checker: pending (file_not_held)
+found.a9a.local_state_2.read.joint	study record	record is in a store	code	forward/found.a9a.local_state_2; kind fact, strength measured, held asserted			
+found.a9a.local_state_2.read.joint	study record	holds under study.py check	code	pending (file_not_held)			
+found.a9a.local_state_2.read.joint	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/reads.txt: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run1_lean.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run3_second.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since			
+found.a9a.local_state_2.read.joint	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g3_plants_amend1.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g4_sigcheck.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g5_run3_gate.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g6_plant_PN.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md: matches at worktree, HEAD, 2082dcf2			
+found.a9a.local_state_2.read.joint	study record	ground digest (source)	code	conformance/omega/ONE_READ1_STAKE.md: matches at worktree and origin/main			
+found.a9a.local_state_2.read.joint	study record	ground digest (source)	code	lean/CIRISHolon/ReaderWalks.lean: matches at worktree, HEAD, origin/main, 7ae40dc3			
+found.a9a.local_state_2.read.joint	study record	comparison (sealed, match)	code	rule.JOINT: one answer per class among NOT-READ | CONTROL-BROKEN | NOT-DECIDED | JOINT-TRIPLE-SEES-BOTH | JOINT-TRIPLE-SEES-WALKER-ONLY | JOINT-TRIPLE-SEES-SITE-ONLY | JOINT-PARTIAL | JOINT-PAIRS-SUFFICE: sealed before, state scored, match - (at most), effect found			
+found.a9a.local_state_2.read.joint	study record	on a disputed list	code	no			
+found.a9a.local_state_2.read.joint	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.read.joint	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+found.a9a.local_state_2.read.joint	study record	tied to tasks	code	none			
+found.a9a.local_state_2.read.joint	study record	= standing	code rule over the rows above; the limit is reading		changed	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since	existence only, no size of the difference; a read exposing a correlation already in the input state (per-walker map is a product), not an encounter; checker: pending (file_not_held)
+found.a9a.local_state_2.read.occ3	study record	record is in a store	code	forward/found.a9a.local_state_2; kind fact, strength measured, held asserted			
+found.a9a.local_state_2.read.occ3	study record	holds under study.py check	code	pending (file_not_held)			
+found.a9a.local_state_2.read.occ3	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/reads.txt: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run1_lean.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run3_second.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since			
+found.a9a.local_state_2.read.occ3	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g3_plants_amend1.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g4_sigcheck.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g5_run3_gate.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g6_plant_PN.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.occ3	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md: matches at worktree, HEAD, 2082dcf2			
+found.a9a.local_state_2.read.occ3	study record	comparison (sealed, match)	code	rule.OCC3: NOT-READ | NOT-DECIDED | OCC3-VOID | OCC3-LIVE | OCC3-SPLIT-BOTH | OCC3-SPLIT-BY-READER-ONLY | OCC3-SPLIT-BY-CELL-ONLY | OCC3-SPLIT-BY-RULE-ONLY, read under Q1 reading (a) and (b): sealed before, state scored, match - (at most), effect -			
+found.a9a.local_state_2.read.occ3	study record	on a disputed list	code	no			
+found.a9a.local_state_2.read.occ3	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.read.occ3	study record	links (qualifies, corrects, contradicts)	code	none against (2 links: led_to, repeats)			
+found.a9a.local_state_2.read.occ3	study record	tied to tasks	code	none			
+found.a9a.local_state_2.read.occ3	study record	= standing	code rule over the rows above; the limit is reading		changed	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since	Q1 reading (a) or (b) not ruled; a count already seen (repeats mend1 joint_table_b); checker: pending (file_not_held)
+found.a9a.local_state_2.read.content	study record	record is in a store	code	forward/found.a9a.local_state_2; kind fact, strength measured, held asserted			
+found.a9a.local_state_2.read.content	study record	holds under study.py check	code	pending (file_not_held)			
+found.a9a.local_state_2.read.content	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/reads.txt: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run1_lean.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (run)	code	conformance/unify/a9a_local_state/read/run3_second.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since			
+found.a9a.local_state_2.read.content	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g3_plants_amend1.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g4_sigcheck.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (control)	code	conformance/unify/a9a_local_state/logs/g5_run3_gate.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (control)	code	conformance/unify/a9a_local_state/read/g6_plant_PN.log: matches at worktree, HEAD, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	ground digest (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md: matches at worktree, HEAD, 2082dcf2			
+found.a9a.local_state_2.read.content	study record	ground digest (source)	code	conformance/omega/ONE_READ1_STAKE.md: matches at worktree and origin/main			
+found.a9a.local_state_2.read.content	study record	ground digest (source)	code	lean/CIRISHolon/ReaderWalks.lean: matches at worktree, HEAD, origin/main, 7ae40dc3			
+found.a9a.local_state_2.read.content	study record	comparison (sealed, match)	code	rule.CONTENT: NOT-READ | CONTROL-BROKEN | NOT-DECIDED | CONTENT-DIFFERS | CONTENT-PARTIAL | CONTENT-REFUTED: sealed before, state scored, match met (at most), effect found			
+found.a9a.local_state_2.read.content	study record	on a disputed list	code	no			
+found.a9a.local_state_2.read.content	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.read.content	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: led_to)			
+found.a9a.local_state_2.read.content	study record	tied to tasks	code	none			
+found.a9a.local_state_2.read.content	study record	= standing	code rule over the rows above; the limit is reading		changed	conformance/unify/A9A_LOCAL_STATE_RESULTS.md: matches at 7ae40dc3 only; CHANGED at HEAD since	ring, pi/12 once a frame; checker: pending (file_not_held)
+found.a9a.local_state_2.proof.walker_records	study record	record is in a store	code	forward/found.a9a.local_state_2; kind proof, strength proved, held reported			
+found.a9a.local_state_2.proof.walker_records	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.proof.walker_records	study record	ground place (proof)	code	lean/CIRISHolon/LocalStateDraft.lean exists at 77a0d760 and in the worktree			
+found.a9a.local_state_2.proof.walker_records	study record	ground place (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md exists at 77a0d760 and in the worktree			
+found.a9a.local_state_2.proof.walker_records	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.proof.walker_records	study record	on a disputed list	code	no			
+found.a9a.local_state_2.proof.walker_records	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.proof.walker_records	study record	links (qualifies, corrects, contradicts)	code	none against (2 links: repeats, supports)			
+found.a9a.local_state_2.proof.walker_records	study record	tied to tasks	code	A9a as background, A9a as test			
+found.a9a.local_state_2.proof.walker_records	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	once-a-frame cadence only
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	record is in a store	code	forward/found.a9a.local_state_2; kind proof, strength proved, held reported			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	ground place (proof)	code	lean/CIRISHolon/ReadStack.lean:37 exists at 3599a31c and in the worktree			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	ground place (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md exists at 3599a31c and in the worktree			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	on a disputed list	code	no			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: same_evidence)			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	tied to tasks	code	A9a as premise			
+found.a9a.local_state_2.mend1.proof.readstack_turn_fresh	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	scalar record identities, no modes
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	record is in a store	code	forward/found.a9a.local_state_2; kind proof, strength proved, held reported			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	ground place (proof)	code	lean/CIRISHolon/LocalStateDraft.lean exists at 3599a31c and in the worktree			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	ground place (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md exists at 3599a31c and in the worktree			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	on a disputed list	code	no			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state_2.mend1.proof.site_pairs_blind qualifies steelman.l75.thirds_whole_kept_reader; found.a9a.local_state_2.mend1.proof.site_pairs_blind qualifies undefined			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	tied to tasks	code	A9a as background			
+found.a9a.local_state_2.mend1.proof.site_pairs_blind	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	per-site reader, not an engine object
+found.a9a.local_state_2.mend1.proof.third_parity	study record	record is in a store	code	forward/found.a9a.local_state_2; kind proof, strength proved, held reported			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	ground place (proof)	code	CIRISAI/CIRISOntology CIRISOntology/Core/Third.lean exists at a9833062 and in its working tree (line 157 pairwise_blind_to_parity, line 164 third_sees_parity)			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	ground place (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md exists at 3599a31c and in the worktree			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	on a disputed list	code	no			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	tied to tasks	code	A9a as background			
+found.a9a.local_state_2.mend1.proof.third_parity	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	restated from CIRISOntology Core/Third.lean; taken as generated
+found.a9a.local_state_2.run5.owed_left	study record	record is in a store	code	forward/found.a9a.local_state_2; kind fact, strength measured, held reported			
+found.a9a.local_state_2.run5.owed_left	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.run5.owed_left	study record	ground place (run)	code	conformance/unify/a9a_local_state/logs/g1_local.log exists at 86c42624 and in the worktree			
+found.a9a.local_state_2.run5.owed_left	study record	ground place (run)	code	conformance/unify/a9a_local_state/logs/pass5_lake_build.log exists at 86c42624 and in the worktree			
+found.a9a.local_state_2.run5.owed_left	study record	ground place (source)	code	conformance/unify/A9A_LOCAL_STATE_STAKE_2.md exists at 2082dcf2 and in the worktree			
+found.a9a.local_state_2.run5.owed_left	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.run5.owed_left	study record	on a disputed list	code	no			
+found.a9a.local_state_2.run5.owed_left	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.run5.owed_left	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+found.a9a.local_state_2.run5.owed_left	study record	tied to tasks	code	A9a as limit			
+found.a9a.local_state_2.run5.owed_left	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	A9a's standing (31 of 31 proved); unreviewed
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	record is in a store	code	forward/found.a9a.local_state_2; kind conclusion, strength open, held reported			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	holds under study.py check	code	holds			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	ground place (source)	code	lean/CIRISHolon/ContactEndToEnd.lean:12 exists at 9402562e and in the worktree			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	ground place (proof)	code	lean/CIRISHolon/LocalStateDraft.lean exists at 77a0d760 and in the worktree			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	on a disputed list	code	no			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state_2.conclusion.u2_reader_free qualifies steelman.l55.contacts_24_amplitudes			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	tied to tasks	code	A9a as limit			
+found.a9a.local_state_2.conclusion.u2_reader_free	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	qualifies steelman.l55
+found.a9a.local_state.proof.triple_invisible	study record	record is in a store	code	forward/found.a9a.local_state; kind proof, strength proved, held reported			
+found.a9a.local_state.proof.triple_invisible	study record	holds under study.py check	code	holds			
+found.a9a.local_state.proof.triple_invisible	study record	ground place (source)	code	lean/CIRISHolon/ContactDensity.lean:105 exists at fd430a56 and in the worktree			
+found.a9a.local_state.proof.triple_invisible	study record	ground place (proof)	code	lean/CIRISHolon/ContactDensity.lean:105 exists at fd430a56 and in the worktree			
+found.a9a.local_state.proof.triple_invisible	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state.proof.triple_invisible	study record	on a disputed list	code	no			
+found.a9a.local_state.proof.triple_invisible	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state.proof.triple_invisible	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+found.a9a.local_state.proof.triple_invisible	study record	tied to tasks	code	A9a as limit, A9a as limit			
+found.a9a.local_state.proof.triple_invisible	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	arithmetic only; defines no operator
+found.a9a.local_state.proof.collective_contact	study record	record is in a store	code	forward/found.a9a.local_state; kind proof, strength proved, held reported			
+found.a9a.local_state.proof.collective_contact	study record	holds under study.py check	code	holds			
+found.a9a.local_state.proof.collective_contact	study record	ground place (source)	code	lean/CIRISHolon/ContactDensity.lean:55 exists at fd430a56 and in the worktree			
+found.a9a.local_state.proof.collective_contact	study record	ground place (proof)	code	lean/CIRISHolon/ContactDensity.lean:55 exists at fd430a56 and in the worktree			
+found.a9a.local_state.proof.collective_contact	study record	comparison (sealed, match)	code	none on record			
+found.a9a.local_state.proof.collective_contact	study record	on a disputed list	code	no			
+found.a9a.local_state.proof.collective_contact	study record	waits for a person (waiting.jsonl)	code	no			
+found.a9a.local_state.proof.collective_contact	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state.proof.collective_contact qualifies conformance.unify.rca_cluster.s2_4; found.a9a.local_state.proof.collective_contact qualifies conformance.unify.rca_n_walker.s1_3; found.a9a.local_state.proof.collective_contact qualifies conformance.unify.rca_n_walker.s4			
+found.a9a.local_state.proof.collective_contact	study record	tied to tasks	code	A9a as premise, A9a as premise			
+found.a9a.local_state.proof.collective_contact	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	pair-additive sum assumed, labelled, one word charge
+conformance.unify.rca_n_walker.s4_2	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_n_walker.s4_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_n_walker.s4_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_n_walker.json: matches the store file			
+conformance.unify.rca_n_walker.s4_2	study record	ground place (source)	code	conformance/unify/RCA_N_WALKER_RESULTS.md:90 exists at fd430a56 and in the worktree			
+conformance.unify.rca_n_walker.s4_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_n_walker.s4_2	study record	on a disputed list	code	no			
+conformance.unify.rca_n_walker.s4_2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.rca_n_walker.s4_2	study record	links (qualifies, corrects, contradicts)	code	none against (5 links: supports, led_to)			
+conformance.unify.rca_n_walker.s4_2	study record	tied to tasks	code	A9a as limit			
+conformance.unify.rca_n_walker.s4_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_n_walker.s4_2	study record	report digest	code	conformance/unify/RCA_N_WALKER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_n_walker.s4_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_n_walker.s4_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	triple_invisible shows a term pair tests cannot see, not that it is there; checker: pending (file_not_held)
+conformance.unify.rca_n_walker.s4	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_n_walker.s4	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_n_walker.s4	study record	ground digest (run)	code	experiments/conformance.unify.rca_n_walker.json: matches the store file			
+conformance.unify.rca_n_walker.s4	study record	ground place (source)	code	conformance/unify/RCA_N_WALKER_RESULTS.md:95 exists at fd430a56 and in the worktree			
+conformance.unify.rca_n_walker.s4	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_n_walker.s4	study record	on a disputed list	code	no			
+conformance.unify.rca_n_walker.s4	study record	waits for a person (waiting.jsonl)	code	holon.use.a9.*: no_method_yet			
+conformance.unify.rca_n_walker.s4	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state.proof.collective_contact qualifies conformance.unify.rca_n_walker.s4			
+conformance.unify.rca_n_walker.s4	study record	tied to tasks	code	A9 as test, A9a as test, A9a as background			
+conformance.unify.rca_n_walker.s4	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_n_walker.s4	study record	report digest	code	conformance/unify/RCA_N_WALKER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_n_walker.s4	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_n_walker.s4	study record	number 4.52e-16 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 49			
+conformance.unify.rca_n_walker.s4	study record	kept file still holds 4.52e-16	code	conformance/unify/rca_gauge_cone1/contact.out line 49 holds 4.518280359883027e-16			
+conformance.unify.rca_n_walker.s4	study record	number 0.09419 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 50			
+conformance.unify.rca_n_walker.s4	study record	kept file still holds 0.09419	code	conformance/unify/rca_gauge_cone1/contact.out line 50 holds 0.09419454358300793			
+conformance.unify.rca_n_walker.s4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	labelled, one word charge, pair-sum assumed, tested against an exponential of that same pair-sum; checker: pending (file_not_held); ITS TIE TO A9 WAITS (holon.use.a9: no_method_yet); qualifies by found.a9a.local_state.proof.collective_contact; no plan sealed before the read (unsealed number)
+conformance.unify.rca_n_walker.s1_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_n_walker.s1_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_n_walker.s1_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_n_walker.json: matches the store file			
+conformance.unify.rca_n_walker.s1_3	study record	ground place (source)	code	conformance/unify/RCA_N_WALKER_RESULTS.md:15 exists at fd430a56 and in the worktree			
+conformance.unify.rca_n_walker.s1_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_n_walker.s1_3	study record	on a disputed list	code	no			
+conformance.unify.rca_n_walker.s1_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.rca_n_walker.s1_3	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state.proof.collective_contact qualifies conformance.unify.rca_n_walker.s1_3			
+conformance.unify.rca_n_walker.s1_3	study record	tied to tasks	code	A9a as test, A9a as background			
+conformance.unify.rca_n_walker.s1_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_n_walker.s1_3	study record	report digest	code	conformance/unify/RCA_N_WALKER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_n_walker.s1_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_n_walker.s1_3	study record	number 2.20e-17 in a kept file (traced.tsv)	code	found only beside in conformance/unify/hand1_runs/stage1_d2_list0_trans.txt line 267			
+conformance.unify.rca_n_walker.s1_3	study record	number 3.35e-16 in a kept file (traced.tsv)	code	NOT FOUND in a kept file			
+conformance.unify.rca_n_walker.s1_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	labelled, one word charge, pair-sum assumed; checker: pending (file_not_held); qualifies by found.a9a.local_state.proof.collective_contact; no plan sealed before the read (unsealed number); 2.20e-17: found only beside; 3.35e-16: NOT FOUND in a kept file
+conformance.unify.rca_cluster.s2_4	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_cluster.s2_4	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_cluster.s2_4	study record	ground digest (run)	code	experiments/conformance.unify.rca_cluster.json: matches the store file			
+conformance.unify.rca_cluster.s2_4	study record	ground place (source)	code	conformance/unify/RCA_CLUSTER_RESULTS.md:87 exists at fd430a56 and in the worktree			
+conformance.unify.rca_cluster.s2_4	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_cluster.s2_4	study record	on a disputed list	code	no			
+conformance.unify.rca_cluster.s2_4	study record	waits for a person (waiting.jsonl)	code	holon.use.a6.*: no_method_yet			
+conformance.unify.rca_cluster.s2_4	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state.proof.collective_contact qualifies conformance.unify.rca_cluster.s2_4			
+conformance.unify.rca_cluster.s2_4	study record	tied to tasks	code	A6 as background, A9a as background, A9a as background			
+conformance.unify.rca_cluster.s2_4	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_cluster.s2_4	study record	report digest	code	conformance/unify/RCA_CLUSTER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_cluster.s2_4	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_cluster.s2_4	study record	number 0.002592 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/clusters.out line 19			
+conformance.unify.rca_cluster.s2_4	study record	kept file still holds 0.002592	code	conformance/unify/rca_gauge_cone1/clusters.out line 19 holds 0.0025916008671478252			
+conformance.unify.rca_cluster.s2_4	study record	number 0.05108 in a kept file (traced.tsv)	code	found only beside in conformance/unify/higgs2_runs/READ_raw_1.txt line 537			
+conformance.unify.rca_cluster.s2_4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	labelled, one word charge, pair-sum assumed; N=3, L=4; checker: pending (file_not_held); a tie of it to another task waits (holon.use.a6: no_method_yet); qualifies by found.a9a.local_state.proof.collective_contact; no plan sealed before the read (unsealed number); 0.05108: found only beside
+conformance.unify.rca_contact_tier.s0	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_contact_tier.s0	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_contact_tier.s0	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file			
+conformance.unify.rca_contact_tier.s0	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:4 exists at fd430a56 and in the worktree			
+conformance.unify.rca_contact_tier.s0	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_contact_tier.s0	study record	on a disputed list	code	no			
+conformance.unify.rca_contact_tier.s0	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.rca_contact_tier.s0	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: led_to)			
+conformance.unify.rca_contact_tier.s0	study record	tied to tasks	code	A9a as test, A9a as background			
+conformance.unify.rca_contact_tier.s0	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_contact_tier.s0	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_contact_tier.s0	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_contact_tier.s0	study record	number 0.0218073 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 13			
+conformance.unify.rca_contact_tier.s0	study record	kept file still holds 0.0218073	code	conformance/unify/rca_gauge_cone1/contact.out line 13 holds 0.021807283568078147			
+conformance.unify.rca_contact_tier.s0	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	two distinguishable walkers, L=4; plan missing; checker: pending (file_not_held); no plan sealed before the read (unsealed number)
+conformance.unify.rca_contact_tier.s4_3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_contact_tier.s4_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_contact_tier.s4_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file			
+conformance.unify.rca_contact_tier.s4_3	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:100 exists at fd430a56 and in the worktree			
+conformance.unify.rca_contact_tier.s4_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_contact_tier.s4_3	study record	on a disputed list	code	no			
+conformance.unify.rca_contact_tier.s4_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.rca_contact_tier.s4_3	study record	links (qualifies, corrects, contradicts)	code	none against (2 links: supports, led_to)			
+conformance.unify.rca_contact_tier.s4_3	study record	tied to tasks	code	A9a as limit, A9a as limit			
+conformance.unify.rca_contact_tier.s4_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_contact_tier.s4_3	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_contact_tier.s4_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_contact_tier.s4_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a scope conclusion; checker: pending (file_not_held)
+conformance.unify.relational_return_algebra1.s3_3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.relational_return_algebra1.s3_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.relational_return_algebra1.s3_3	study record	ground digest (run)	code	experiments/conformance.unify.relational_return_algebra1.json: matches the store file			
+conformance.unify.relational_return_algebra1.s3_3	study record	ground place (source)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md:32 exists at fd430a56 and in the worktree			
+conformance.unify.relational_return_algebra1.s3_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.relational_return_algebra1.s3_3	study record	on a disputed list	code	no			
+conformance.unify.relational_return_algebra1.s3_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.relational_return_algebra1.s3_3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.relational_return_algebra1.s3_3	study record	tied to tasks	code	A9a as limit, A9a as limit			
+conformance.unify.relational_return_algebra1.s3_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.relational_return_algebra1.s3_3	study record	report digest	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md: matches (worktree)			
+conformance.unify.relational_return_algebra1.s3_3	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.relational_return_algebra1.s3_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md 73f7d46c -> report f351efc3: yes			
+conformance.unify.relational_return_algebra1.s3_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued from L=3 to L=6, no scaling fit; checker: pending (file_not_held)
+conformance.unify.rca_kernel_bridges.s1	study record	record is in a store	code	holon-documents; kind fact, strength measured, held reported			
+conformance.unify.rca_kernel_bridges.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_kernel_bridges.s1	study record	ground digest (run)	code	experiments/conformance.unify.rca_kernel_bridges.json: matches the store file			
+conformance.unify.rca_kernel_bridges.s1	study record	ground place (source)	code	conformance/unify/RCA_KERNEL_BRIDGES.md:21 exists at fd430a56 and in the worktree			
+conformance.unify.rca_kernel_bridges.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_kernel_bridges.s1	study record	on a disputed list	code	no			
+conformance.unify.rca_kernel_bridges.s1	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.rca_kernel_bridges.s1	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_kernel_bridges.s1	study record	tied to tasks	code	A9a as limit, A9a as limit			
+conformance.unify.rca_kernel_bridges.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_kernel_bridges.s1	study record	report digest	code	conformance/unify/RCA_KERNEL_BRIDGES.md: matches (worktree)			
+conformance.unify.rca_kernel_bridges.s1	study record	bank row	code	no bank row			
+conformance.unify.rca_kernel_bridges.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a code reading; document store; checker: pending (file_not_held)
+conformance.unify.rca_collective1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_collective1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_collective1.s1	study record	ground digest (run)	code	experiments/conformance.unify.rca_collective1.json: matches the store file			
+conformance.unify.rca_collective1.s1	study record	ground place (source)	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md:54 exists at fd430a56 and in the worktree			
+conformance.unify.rca_collective1.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_collective1.s1	study record	on a disputed list	code	no			
+conformance.unify.rca_collective1.s1	study record	waits for a person (waiting.jsonl)	code	holon.use.a4.*: no_method_yet; holon.use.a6.*: no_method_yet			
+conformance.unify.rca_collective1.s1	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: led_to)			
+conformance.unify.rca_collective1.s1	study record	tied to tasks	code	A4 as lesson, A6 as lesson, A9a as lesson, A9a as lesson			
+conformance.unify.rca_collective1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_collective1.s1	study record	report digest	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_collective1.s1	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_collective1.s1	study record	number 8.338 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/collective.out line 5			
+conformance.unify.rca_collective1.s1	study record	kept file still holds 8.338	code	conformance/unify/rca_gauge_cone1/collective.out line 5 holds 8.338369784668856			
+conformance.unify.rca_collective1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	two beats, three walkers; no rule; checker: pending (file_not_held); a tie of it to another task waits (holon.use.a4: no_method_yet); a tie of it to another task waits (holon.use.a6: no_method_yet); no plan sealed before the read (unsealed number)
+conformance.gravity.closure4.s0	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.gravity.closure4.s0	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.gravity.closure4.s0	study record	ground digest (run)	code	experiments/conformance.gravity.closure4.json: matches the store file			
+conformance.gravity.closure4.s0	study record	ground place (source)	code	conformance/gravity/CLOSURE4_RESULTS.md:4 exists at fd430a56 and in the worktree			
+conformance.gravity.closure4.s0	study record	comparison (sealed, match)	code	plant (i) triple-sensitivity: pair-equal states must differ in the triple channel: sealed before, state void, match - (at most), effect -			
+conformance.gravity.closure4.s0	study record	comparison stake digest	code	conformance/gravity/CLOSURE4_PREREG.md: matches at worktree and origin/main			
+conformance.gravity.closure4.s0	study record	freeze commit is an ancestor of the result commit	code	f9a9afdc (conformance/gravity/CLOSURE4_PREREG.md) -> 2f353471: yes			
+conformance.gravity.closure4.s0	study record	on a disputed list	code	no			
+conformance.gravity.closure4.s0	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.gravity.closure4.s0	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: led_to)			
+conformance.gravity.closure4.s0	study record	tied to tasks	code	A9a as lesson, A9a as lesson			
+conformance.gravity.closure4.s0	study record	experiment run again	code	no: it has not been run again here			
+conformance.gravity.closure4.s0	study record	report digest	code	conformance/gravity/CLOSURE4_RESULTS.md: matches (worktree)			
+conformance.gravity.closure4.s0	study record	bank row	code	3 of 7; sealed yes; numbers yes; rerun no			
+conformance.gravity.closure4.s0	study record	plan frozen before the report (git ancestry)	code	conformance/gravity/CLOSURE4_PREREG.md f9a9afdc -> report 2f353471: yes			
+conformance.gravity.closure4.s0	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	another field; plant (i) void; a lesson in kind only; checker: pending (file_not_held)
+unify.hand9.gates.pk4	study record	record is in a store	code	forward/unify.hand9.gates; kind fact, strength measured, held asserted			
+unify.hand9.gates.pk4	study record	holds under study.py check	code	pending (file_not_held)			
+unify.hand9.gates.pk4	study record	ground digest (run)	code	conformance/unify/hand9_runs/gk4_plantpk4.txt: matches at worktree, HEAD, origin/main, 705f9852			
+unify.hand9.gates.pk4	study record	ground digest (run)	code	conformance/unify/hand9_runs/replay_gk1_gk5.txt: matches at worktree, HEAD, origin/main, d0e49452			
+unify.hand9.gates.pk4	study record	comparison (sealed, match)	code	P-K4, the read placed once a frame: sealed before, state scored, match met (at most), effect -			
+unify.hand9.gates.pk4	study record	on a disputed list	code	no			
+unify.hand9.gates.pk4	study record	waits for a person (waiting.jsonl)	code	no			
+unify.hand9.gates.pk4	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+unify.hand9.gates.pk4	study record	tied to tasks	code	B2 as test			
+unify.hand9.gates.pk4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	HAND-9 single-walker tier; unreviewed; checker: pending (file_not_held)
+unify.hand9.gates.gk4	study record	record is in a store	code	forward/unify.hand9.gates; kind fact, strength measured, held asserted			
+unify.hand9.gates.gk4	study record	holds under study.py check	code	pending (file_not_held)			
+unify.hand9.gates.gk4	study record	ground digest (run)	code	conformance/unify/hand9_runs/gk4.txt: matches at worktree, HEAD, origin/main, 705f9852			
+unify.hand9.gates.gk4	study record	ground digest (run)	code	conformance/unify/hand9_runs/replay_gk1_gk5.txt: matches at worktree, HEAD, origin/main, d0e49452			
+unify.hand9.gates.gk4	study record	comparison (sealed, match)	code	G-K4, not the once-a-frame carrier: sealed before, state scored, match met (at most), effect -			
+unify.hand9.gates.gk4	study record	on a disputed list	code	no			
+unify.hand9.gates.gk4	study record	waits for a person (waiting.jsonl)	code	no			
+unify.hand9.gates.gk4	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+unify.hand9.gates.gk4	study record	tied to tasks	code	B2 as premise			
+unify.hand9.gates.gk4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	HAND-9 single-walker tier; unreviewed; checker: pending (file_not_held)
+unify.hand9.gates.no_read	study record	record is in a store	code	forward/unify.hand9.gates; kind fact, strength measured, held asserted			
+unify.hand9.gates.no_read	study record	holds under study.py check	code	pending (file_not_held)			
+unify.hand9.gates.no_read	study record	ground digest (run)	code	conformance/unify/HAND9_AMEND2.md: matches at worktree, HEAD, origin/main, 995854d7			
+unify.hand9.gates.no_read	study record	comparison (sealed, match)	code	The outcome: NOT-READ, TWO, LIGHT-FASTER, ONE-SPEED or LIGHT-SLOWER on d at lam = 1, form 9: sealed before, state not_run, match - (at most), effect -			
+unify.hand9.gates.no_read	study record	freeze commit is an ancestor of the result commit	code	a8826ed8 (conformance/unify/HAND9_STAKE.md) -> 995854d7: NO			
+unify.hand9.gates.no_read	study record	on a disputed list	code	no			
+unify.hand9.gates.no_read	study record	waits for a person (waiting.jsonl)	code	no			
+unify.hand9.gates.no_read	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: related)			
+unify.hand9.gates.no_read	study record	tied to tasks	code	B2 as limit			
+unify.hand9.gates.no_read	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	HAND-9 has no read taken; checker: pending (file_not_held); rule not an ancestor of the result
+steelman.l75.thirds_whole_kept_reader	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l75.thirds_whole_kept_reader	study record	holds under study.py check	code	holds			
+steelman.l75.thirds_whole_kept_reader	study record	ground place (source)	code	STEELMAN.md:75 exists at fd430a56 and in the worktree			
+steelman.l75.thirds_whole_kept_reader	study record	ground place (proof)	code	lean/CIRISHolon/ReadStack.lean exists at fd430a56 and in the worktree			
+steelman.l75.thirds_whole_kept_reader	study record	ground place (proof)	code	lean/CIRISHolon/ReadStack.lean exists at fd430a56 and in the worktree			
+steelman.l75.thirds_whole_kept_reader	study record	comparison (sealed, match)	code	none on record			
+steelman.l75.thirds_whole_kept_reader	study record	on a disputed list	code	no			
+steelman.l75.thirds_whole_kept_reader	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l75.thirds_whole_kept_reader	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state.choice.reader_types qualifies steelman.l75.thirds_whole_kept_reader; found.a9a.local_state_2.mend1.proof.site_pairs_blind qualifies steelman.l75.thirds_whole_kept_reader; found.a9a.local_state_2.proof.site_reader_sum qualifies steelman.l75.thirds_whole_kept_reader; found.a9a.local_state_2.read.reader_s qualifies steelman.l75.thirds_whole_kept_reader			
+steelman.l75.thirds_whole_kept_reader	study record	tied to tasks	code	A9a as premise, A9a as premise			
+steelman.l75.thirds_whole_kept_reader	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	leg amber, 4 against: "only" compares kept and fresh alone; qualified by A9a READER-S and site records (NEEDS_ANOTHER_LOOK); qualifies by found.a9a.local_state.choice.reader_types; qualifies by found.a9a.local_state_2.mend1.proof.site_pairs_blind; qualifies by found.a9a.local_state_2.proof.site_reader_sum; qualifies by found.a9a.local_state_2.read.reader_s
+steelman.l55.contacts_24_amplitudes	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l55.contacts_24_amplitudes	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l55.contacts_24_amplitudes	study record	ground place (source)	code	STEELMAN.md:55 exists at fd430a56 and in the worktree			
+steelman.l55.contacts_24_amplitudes	study record	ground place (proof)	code	lean/CIRISHolon/ContactEndToEnd.lean exists at fd430a56 and in the worktree			
+steelman.l55.contacts_24_amplitudes	study record	comparison (sealed, match)	code	none on record			
+steelman.l55.contacts_24_amplitudes	study record	on a disputed list	code	no			
+steelman.l55.contacts_24_amplitudes	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l55.contacts_24_amplitudes	study record	links (qualifies, corrects, contradicts)	code	found.a9a.local_state_2.conclusion.u2_reader_free qualifies steelman.l55.contacts_24_amplitudes			
+steelman.l55.contacts_24_amplitudes	study record	tied to tasks	code	A9a as premise, A9a as limit			
+steelman.l55.contacts_24_amplitudes	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	leg amber: two occupants with no reader in the state; qualified by u2_reader_free; checker: pending (record_not_held); qualifies by found.a9a.local_state_2.conclusion.u2_reader_free
+steelman.l83.finite_density_owed	study record	record is in a store	code	forward/steelman.claims; kind question, strength open, held reported			
+steelman.l83.finite_density_owed	study record	holds under study.py check	code	holds			
+steelman.l83.finite_density_owed	study record	ground place (source)	code	STEELMAN.md:83 exists at fd430a56 and in the worktree			
+steelman.l83.finite_density_owed	study record	ground place (source)	code	conformance/unify/END_TO_END.md exists at fd430a56 and in the worktree			
+steelman.l83.finite_density_owed	study record	comparison (sealed, match)	code	none on record			
+steelman.l83.finite_density_owed	study record	on a disputed list	code	no			
+steelman.l83.finite_density_owed	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l83.finite_density_owed	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: led_to)			
+steelman.l83.finite_density_owed	study record	tied to tasks	code	A9a as test, A9a as test, A11 as test, A9b as test, C12 as test, C19 as test, D5 as test			
+steelman.l83.finite_density_owed	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	leg red, class owed: nothing carries it
+conformance.unify.kept_read1.s3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.kept_read1.s3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.kept_read1.s3	study record	ground digest (run)	code	experiments/conformance.unify.kept_read1.json: matches the store file			
+conformance.unify.kept_read1.s3	study record	ground place (source)	code	conformance/unify/KEPT_READ1_RESULTS.md:61 exists at fd430a56 and in the worktree			
+conformance.unify.kept_read1.s3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.kept_read1.s3	study record	on a disputed list	code	no			
+conformance.unify.kept_read1.s3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.kept_read1.s3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.kept_read1.s3	study record	tied to tasks	code	none			
+conformance.unify.kept_read1.s3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.kept_read1.s3	study record	report digest	code	conformance/unify/KEPT_READ1_RESULTS.md: matches (worktree)			
+conformance.unify.kept_read1.s3	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.unify.kept_read1.s3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_STAKE.md f42d1f35 -> report a5e93f9e: yes			
+conformance.unify.kept_read1.s3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_AMEND1.md b3a90279 -> report a5e93f9e: yes			
+conformance.unify.kept_read1.s3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_AMEND2.md 0b3544df -> report a5e93f9e: NO			
+conformance.unify.kept_read1.s3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	proposed, not run; checker: pending (file_not_held); conformance/unify/KEPT_READ1_AMEND2.md was not frozen before the report
+conformance.unify.kept_read1.s2_2	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.kept_read1.s2_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.kept_read1.s2_2	study record	ground digest (run)	code	experiments/conformance.unify.kept_read1.json: matches the store file			
+conformance.unify.kept_read1.s2_2	study record	ground place (source)	code	conformance/unify/KEPT_READ1_RESULTS.md:39 exists at fd430a56 and in the worktree			
+conformance.unify.kept_read1.s2_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.kept_read1.s2_2	study record	on a disputed list	code	no			
+conformance.unify.kept_read1.s2_2	study record	waits for a person (waiting.jsonl)	code	holon.use.b2.*: no_method_yet			
+conformance.unify.kept_read1.s2_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.kept_read1.s2_2	study record	tied to tasks	code	B2 as lesson			
+conformance.unify.kept_read1.s2_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.kept_read1.s2_2	study record	report digest	code	conformance/unify/KEPT_READ1_RESULTS.md: matches (worktree)			
+conformance.unify.kept_read1.s2_2	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.unify.kept_read1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_STAKE.md f42d1f35 -> report a5e93f9e: yes			
+conformance.unify.kept_read1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_AMEND1.md b3a90279 -> report a5e93f9e: yes			
+conformance.unify.kept_read1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_AMEND2.md 0b3544df -> report a5e93f9e: NO			
+conformance.unify.kept_read1.s2_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a lesson about gates; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b2: no_method_yet); conformance/unify/KEPT_READ1_AMEND2.md was not frozen before the report
+conformance.unify.kept_read1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.kept_read1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.kept_read1.s1	study record	ground digest (run)	code	experiments/conformance.unify.kept_read1.json: matches the store file			
+conformance.unify.kept_read1.s1	study record	ground place (source)	code	conformance/unify/KEPT_READ1_RESULTS.md:21 exists at fd430a56 and in the worktree			
+conformance.unify.kept_read1.s1	study record	comparison (sealed, match)	code	M3K staked line (exactly one branch fires; forecast PLUS): sealed before, state scored, match missed (at most), effect found			
+conformance.unify.kept_read1.s1	study record	comparison stake digest	code	conformance/unify/KEPT_READ1_STAKE.md: matches at worktree and origin/main			
+conformance.unify.kept_read1.s1	study record	freeze commit is an ancestor of the result commit	code	abce0f12 (conformance/unify/KEPT_READ1_STAKE.md) -> a5e93f9e: yes			
+conformance.unify.kept_read1.s1	study record	on a disputed list	code	no			
+conformance.unify.kept_read1.s1	study record	waits for a person (waiting.jsonl)	code	holon.use.b2.*: no_method_yet			
+conformance.unify.kept_read1.s1	study record	links (qualifies, corrects, contradicts)	code	none against (2 links: related, led_to)			
+conformance.unify.kept_read1.s1	study record	tied to tasks	code	B2 as test, B4a as lesson			
+conformance.unify.kept_read1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.kept_read1.s1	study record	report digest	code	conformance/unify/KEPT_READ1_RESULTS.md: matches (worktree)			
+conformance.unify.kept_read1.s1	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.unify.kept_read1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_STAKE.md f42d1f35 -> report a5e93f9e: yes			
+conformance.unify.kept_read1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_AMEND1.md b3a90279 -> report a5e93f9e: yes			
+conformance.unify.kept_read1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/unify/KEPT_READ1_AMEND2.md 0b3544df -> report a5e93f9e: NO			
+conformance.unify.kept_read1.s1	study record	number 1.594597e-4 in a kept file (traced.tsv)	code	found in conformance/unify/hop_read1/logs/replayk1.txt line 3			
+conformance.unify.kept_read1.s1	study record	kept file still holds 1.594597e-4	code	conformance/unify/hop_read1/logs/replayk1.txt line 3 holds 1.594597168e-4			
+conformance.unify.kept_read1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a missed forecast (fired MINUS); checker: pending (file_not_held); rule "M3K staked line (exactly one branch fires; forecast PLUS)" missed; a tie of it to another task waits (holon.use.b2: no_method_yet); no plan sealed before the read (unsealed number); conformance/unify/KEPT_READ1_AMEND2.md was not frozen before the report
+credits.2026_12.none_integrable_occ3	study record	record is in a store	code	forward/credits.2026_12; kind fact, strength measured, held reported			
+credits.2026_12.none_integrable_occ3	study record	holds under study.py check	code	pending (file_not_held)			
+credits.2026_12.none_integrable_occ3	study record	ground digest (source)	code	d8c31e9d3e48: not in files.jsonl and no place named			
+credits.2026_12.none_integrable_occ3	study record	comparison (sealed, match)	code	none on record			
+credits.2026_12.none_integrable_occ3	study record	on a disputed list	code	no			
+credits.2026_12.none_integrable_occ3	study record	waits for a person (waiting.jsonl)	code	no			
+credits.2026_12.none_integrable_occ3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+credits.2026_12.none_integrable_occ3	study record	tied to tasks	code	A9b as background, A9a as background, A9a as background			
+credits.2026_12.none_integrable_occ3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a narrow search to 2026-12-18; who searched and how not on record; checker: pending (file_not_held)
+conformance.water_observatory.rung2.s2_5	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.water_observatory.rung2.s2_5	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.water_observatory.rung2.s2_5	study record	ground digest (run)	code	experiments/conformance.water_observatory.rung2.json: matches the store file			
+conformance.water_observatory.rung2.s2_5	study record	ground place (source)	code	conformance/water_observatory/RUNG2_RESULTS.md:43 exists at fd430a56 and in the worktree			
+conformance.water_observatory.rung2.s2_5	study record	comparison (sealed, match)	code	G5 — Leg A collision form budget: sealed before, state scored, match missed (at most), effect none			
+conformance.water_observatory.rung2.s2_5	study record	comparison stake digest	code	conformance/water_observatory/RUNG2_PREREG.md: matches at worktree and origin/main			
+conformance.water_observatory.rung2.s2_5	study record	freeze commit is an ancestor of the result commit	code	aee5317b (conformance/water_observatory/RUNG2_PREREG.md) -> ad2b6c60: yes			
+conformance.water_observatory.rung2.s2_5	study record	on a disputed list	code	no			
+conformance.water_observatory.rung2.s2_5	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.water_observatory.rung2.s2_5	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: repeats)			
+conformance.water_observatory.rung2.s2_5	study record	tied to tasks	code	none			
+conformance.water_observatory.rung2.s2_5	study record	experiment run again	code	no: it has not been run again here			
+conformance.water_observatory.rung2.s2_5	study record	report digest	code	conformance/water_observatory/RUNG2_RESULTS.md: matches (worktree)			
+conformance.water_observatory.rung2.s2_5	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_PREREG.md aee5317b -> report ad2b6c60: yes			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_1.md b03534d5 -> report ad2b6c60: NO			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_2.md 897b434f -> report ad2b6c60: NO			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_3.md 2cb85e2d -> report ad2b6c60: NO			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_4.md 6bb00b4a -> report ad2b6c60: NO			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_5.md bf1b6e9e -> report ad2b6c60: NO			
+conformance.water_observatory.rung2.s2_5	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_6.md 76204429 -> report ad2b6c60: NO			
+conformance.water_observatory.rung2.s2_5	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	missed rule on A9's path; another field; checker: pending (file_not_held); rule "G5 — Leg A collision form budget" missed; no plan sealed before the read (unsealed number); conformance/water_observatory/RUNG2_AMENDMENT_1.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_2.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_3.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_4.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_5.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_6.md was not frozen before the report
+conformance.water_observatory.view_search.s1_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.water_observatory.view_search.s1_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.water_observatory.view_search.s1_3	study record	ground digest (run)	code	experiments/conformance.water_observatory.view_search.json: matches the store file			
+conformance.water_observatory.view_search.s1_3	study record	ground place (source)	code	conformance/water_observatory/VIEW_SEARCH_RESULTS.md:17 exists at fd430a56 and in the worktree			
+conformance.water_observatory.view_search.s1_3	study record	comparison (sealed, match)	code	Amended S4 — spatial view exceeds blind view by at least 0.05: sealed unknown, state scored, match met (at most), effect found			
+conformance.water_observatory.view_search.s1_3	study record	comparison stake digest	code	conformance/water_observatory/VIEW_SEARCH_AMENDMENT_1.md: matches at worktree and origin/main			
+conformance.water_observatory.view_search.s1_3	study record	freeze commit is an ancestor of the result commit	code	dd453283 (conformance/water_observatory/VIEW_SEARCH_AMENDMENT_1.md) -> dd453283: yes			
+conformance.water_observatory.view_search.s1_3	study record	comparison (sealed, match)	code	S4 — blind relabelling placebo under 0.1 of bound: sealed before, state scored, match missed (at most), effect found			
+conformance.water_observatory.view_search.s1_3	study record	comparison stake digest	code	conformance/water_observatory/VIEW_SEARCH_PREREG.md: CHANGED since f9f3f735 (matches there, not in the worktree or on origin/main)			
+conformance.water_observatory.view_search.s1_3	study record	freeze commit is an ancestor of the result commit	code	f9f3f735 (conformance/water_observatory/VIEW_SEARCH_PREREG.md) -> dd453283: yes			
+conformance.water_observatory.view_search.s1_3	study record	on a disputed list	code	no			
+conformance.water_observatory.view_search.s1_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.water_observatory.view_search.s1_3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.water_observatory.view_search.s1_3	study record	tied to tasks	code	none			
+conformance.water_observatory.view_search.s1_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.water_observatory.view_search.s1_3	study record	report digest	code	conformance/water_observatory/VIEW_SEARCH_RESULTS.md: matches (worktree)			
+conformance.water_observatory.view_search.s1_3	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.water_observatory.view_search.s1_3	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/VIEW_SEARCH_PREREG.md f9f3f735 -> report dd453283: yes			
+conformance.water_observatory.view_search.s1_3	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/VIEW_SEARCH_AMENDMENT_1.md dd453283 -> report dd453283: NO			
+conformance.water_observatory.view_search.s1_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	missed rule on A9's path; another field; checker: pending (file_not_held); stake file of "S4 — blind relabelling placebo under 0.1 of bound": conformance/water_observatory/VIEW_SEARCH_PREREG.md: CHANGED since f9f3f735 (matches there, not in the worktree or on origin/main); rule "S4 — blind relabelling placebo under 0.1 of bound" missed; no plan sealed before the read (unsealed number); conformance/water_observatory/VIEW_SEARCH_AMENDMENT_1.md was not frozen before the report
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_walk_is_lone {N : ℕ} (A : Matrix WalkMode WalkMode ℂ) (line 2843)			
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	declaration at HEAD	code	line 2843			
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:2843 walker_walk_is_lone	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 ≤ N ∧ N ≤ 3) : (line 8221)			
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	declaration at HEAD	code	line 8221			
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:8221 walker_kept_not_divisible_walk	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_joint_triple_sees (ε : Sign) (c : AClass) : JointSeesW (classA c) ε := by (line 8262)			
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	declaration at HEAD	code	line 8262			
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:8262 walker_joint_triple_sees	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem site_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 ≤ N ∧ N ≤ 3) : (line 8237)			
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	declaration at HEAD	code	line 8237			
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:8237 site_kept_not_divisible_walk	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem site_walk_not_lone {N : ℕ} (ε : Sign) (c : AClass) (hN : 2 ≤ N ∧ N ≤ 3) : (line 8252)			
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	declaration at HEAD	code	line 8252			
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:8252 site_walk_not_lone	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem site_joint_triple_sees (ε : Sign) (c : AClass) : JointSeesS (classA c) ε := by (line 8270)			
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	declaration at HEAD	code	line 8270			
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:8270 site_joint_triple_sees	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2673 walk_meets_and_separates	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walk_meets_and_separates : (line 2673)			
+lean/CIRISHolon/LocalState.lean:2673 walk_meets_and_separates	proof	declaration at HEAD	code	line 2673			
+lean/CIRISHolon/LocalState.lean:2673 walk_meets_and_separates	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2673 walk_meets_and_separates	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2673 walk_meets_and_separates	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2673 walk_meets_and_separates	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2682 walk_orbit_covers	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walk_orbit_covers : (line 2682)			
+lean/CIRISHolon/LocalState.lean:2682 walk_orbit_covers	proof	declaration at HEAD	code	line 2682			
+lean/CIRISHolon/LocalState.lean:2682 walk_orbit_covers	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2682 walk_orbit_covers	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2682 walk_orbit_covers	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2682 walk_orbit_covers	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem joint_noread_blind (A : Matrix WalkMode WalkMode ℂ) (ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMod (line 3324)			
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	declaration at HEAD	code	line 3324			
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:3324 joint_noread_blind	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem joint_siteOnly_blind (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (line 3357)			
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	declaration at HEAD	code	line 3357			
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/LocalState.lean:3357 joint_siteOnly_blind	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:3385 walker_joint_siteOnly_false	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_joint_siteOnly_false (ε : Sign) : ¬ JointSeesW (diagonal (fun m => (aDeg m : ℂ))) ε := by (line 3385)			
+lean/CIRISHolon/LocalState.lean:3385 walker_joint_siteOnly_false	proof	declaration at HEAD	code	line 3385			
+lean/CIRISHolon/LocalState.lean:3385 walker_joint_siteOnly_false	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:3385 walker_joint_siteOnly_false	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:3385 walker_joint_siteOnly_false	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:3385 walker_joint_siteOnly_false	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:3390 site_joint_siteOnly_false	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem site_joint_siteOnly_false (ε : Sign) : ¬ JointSeesS (diagonal (fun m => (aDeg m : ℂ))) ε := by (line 3390)			
+lean/CIRISHolon/LocalState.lean:3390 site_joint_siteOnly_false	proof	declaration at HEAD	code	line 3390			
+lean/CIRISHolon/LocalState.lean:3390 site_joint_siteOnly_false	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:3390 site_joint_siteOnly_false	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:3390 site_joint_siteOnly_false	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:3390 site_joint_siteOnly_false	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:545 site_pairs_blind_triple_sees	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem site_pairs_blind_triple_sees : (line 545)			
+lean/CIRISHolon/LocalState.lean:545 site_pairs_blind_triple_sees	proof	declaration at HEAD	code	line 545			
+lean/CIRISHolon/LocalState.lean:545 site_pairs_blind_triple_sees	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:545 site_pairs_blind_triple_sees	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:545 site_pairs_blind_triple_sees	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:545 site_pairs_blind_triple_sees	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:558 walker_pairs_see	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_pairs_see : (line 558)			
+lean/CIRISHolon/LocalState.lean:558 walker_pairs_see	proof	declaration at HEAD	code	line 558			
+lean/CIRISHolon/LocalState.lean:558 walker_pairs_see	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:558 walker_pairs_see	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:558 walker_pairs_see	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:558 walker_pairs_see	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2690 walkBeatW	proof	declaration at file:line (cited commit 9ed2ee1b)	code	noncomputable def walkBeatW {N : ℕ} (A : Matrix WalkMode WalkMode ℂ) : (line 2690)			
+lean/CIRISHolon/LocalState.lean:2690 walkBeatW	proof	declaration at HEAD	code	line 2690			
+lean/CIRISHolon/LocalState.lean:2690 walkBeatW	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2690 walkBeatW	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2690 walkBeatW	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2690 walkBeatW	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:3299 JointSeesW	proof	declaration at file:line (cited commit 9ed2ee1b)	code	def JointSeesW (A : Matrix WalkMode WalkMode ℂ) (ε : Sign) : Prop := (line 3299)			
+lean/CIRISHolon/LocalState.lean:3299 JointSeesW	proof	declaration at HEAD	code	line 3299			
+lean/CIRISHolon/LocalState.lean:3299 JointSeesW	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:3299 JointSeesW	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:3299 JointSeesW	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:3299 JointSeesW	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2728 classA	proof	declaration at file:line (cited commit 9ed2ee1b)	code	noncomputable def classA : AClass → Matrix WalkMode WalkMode ℂ (line 2728)			
+lean/CIRISHolon/LocalState.lean:2728 classA	proof	declaration at HEAD	code	line 2728			
+lean/CIRISHolon/LocalState.lean:2728 classA	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2728 classA	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2728 classA	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2728 classA	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2712 nAxis	proof	declaration at file:line (cited commit 9ed2ee1b)	code	noncomputable def nAxis : Matrix (Fin 2) (Fin 2) ℂ := (line 2712)			
+lean/CIRISHolon/LocalState.lean:2712 nAxis	proof	declaration at HEAD	code	line 2712			
+lean/CIRISHolon/LocalState.lean:2712 nAxis	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2712 nAxis	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2712 nAxis	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2712 nAxis	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:3767 walker_spin_record_patterns	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_spin_record_patterns (ρ : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) : (line 3767)			
+lean/CIRISHolon/LocalState.lean:3767 walker_spin_record_patterns	proof	declaration at HEAD	code	line 3767			
+lean/CIRISHolon/LocalState.lean:3767 walker_spin_record_patterns	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:3767 walker_spin_record_patterns	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:3767 walker_spin_record_patterns	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:3767 walker_spin_record_patterns	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2926 walker_kept_not_divisible_walk_spin	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_kept_not_divisible_walk_spin {N : ℕ} (ε : Sign) (hN : 1 ≤ N ∧ N ≤ 3) : (line 2926)			
+lean/CIRISHolon/LocalState.lean:2926 walker_kept_not_divisible_walk_spin	proof	declaration at HEAD	code	line 2926			
+lean/CIRISHolon/LocalState.lean:2926 walker_kept_not_divisible_walk_spin	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2926 walker_kept_not_divisible_walk_spin	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2926 walker_kept_not_divisible_walk_spin	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2926 walker_kept_not_divisible_walk_spin	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:4214 walker_kept_not_divisible_walk_walkOn	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_kept_not_divisible_walk_walkOn {N : ℕ} (ε : Sign) (hN : 1 ≤ N ∧ N ≤ 3) : (line 4214)			
+lean/CIRISHolon/LocalState.lean:4214 walker_kept_not_divisible_walk_walkOn	proof	declaration at HEAD	code	line 4214			
+lean/CIRISHolon/LocalState.lean:4214 walker_kept_not_divisible_walk_walkOn	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:4214 walker_kept_not_divisible_walk_walkOn	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:4214 walker_kept_not_divisible_walk_walkOn	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:4214 walker_kept_not_divisible_walk_walkOn	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:6265 walker_kept_not_divisible_walk_walkAll	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_kept_not_divisible_walk_walkAll {N : ℕ} (ε : Sign) (hN : 1 ≤ N ∧ N ≤ 3) : (line 6265)			
+lean/CIRISHolon/LocalState.lean:6265 walker_kept_not_divisible_walk_walkAll	proof	declaration at HEAD	code	line 6265			
+lean/CIRISHolon/LocalState.lean:6265 walker_kept_not_divisible_walk_walkAll	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:6265 walker_kept_not_divisible_walk_walkAll	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:6265 walker_kept_not_divisible_walk_walkAll	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:6265 walker_kept_not_divisible_walk_walkAll	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:8190 walker_joint_triple_sees_walkAll	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem walker_joint_triple_sees_walkAll (ε : Sign) : JointSeesW (classA .walkAll) ε := by (line 8190)			
+lean/CIRISHolon/LocalState.lean:8190 walker_joint_triple_sees_walkAll	proof	declaration at HEAD	code	line 8190			
+lean/CIRISHolon/LocalState.lean:8190 walker_joint_triple_sees_walkAll	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:8190 walker_joint_triple_sees_walkAll	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:8190 walker_joint_triple_sees_walkAll	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:8190 walker_joint_triple_sees_walkAll	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2696 walkBeatS	proof	declaration at file:line (cited commit 9ed2ee1b)	code	noncomputable def walkBeatS {N : ℕ} (A : Matrix WalkMode WalkMode ℂ) : (line 2696)			
+lean/CIRISHolon/LocalState.lean:2696 walkBeatS	proof	declaration at HEAD	code	line 2696			
+lean/CIRISHolon/LocalState.lean:2696 walkBeatS	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2696 walkBeatS	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2696 walkBeatS	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2696 walkBeatS	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/LocalState.lean:2755 loneCarriedS	proof	declaration at file:line (cited commit 9ed2ee1b)	code	noncomputable def loneCarriedS {N : ℕ} (A : Matrix WalkMode WalkMode ℂ) (line 2755)			
+lean/CIRISHolon/LocalState.lean:2755 loneCarriedS	proof	declaration at HEAD	code	line 2755			
+lean/CIRISHolon/LocalState.lean:2755 loneCarriedS	proof	file on origin/main (CI builds it) / imported by the root	code	NOT on origin/main: CI has not built it; root import yes at 9ed2ee1b, no on origin/main			
+lean/CIRISHolon/LocalState.lean:2755 loneCarriedS	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/LocalState.lean:2755 loneCarriedS	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/LocalState.lean:2755 loneCarriedS	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	ring Z_3 with a permutation travel, pi/12 once a frame, N fixed in a cell; the engine's 15-hop pi/60 beat with spin-turning travel is not reached (only walker_walk_is_lone holds for every travel); keeps namespace CIRISHolon.LocalStateDraft; not on origin/main (CI has not built it); unreviewed; not on origin/main: checked only by the build on this Mac
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem collective_contact {n : ℕ} (x y z a : Fin n → Op d) (q : ℂ) (line 55)			
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	declaration at HEAD	code	line 55			
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/ContactDensity.lean:55 collective_contact	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	pair-additive generator assumed, labelled, one word charge q; triple_invisible is arithmetic and defines no operator
+lean/CIRISHolon/ContactDensity.lean:52 eightContact	proof	declaration at file:line (cited commit 9ed2ee1b)	code	def eightContact {n : ℕ} (x y z a : Fin n → Op d) (q : ℂ) : Op d := (line 52)			
+lean/CIRISHolon/ContactDensity.lean:52 eightContact	proof	declaration at HEAD	code	line 52			
+lean/CIRISHolon/ContactDensity.lean:52 eightContact	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ContactDensity.lean:52 eightContact	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ContactDensity.lean:52 eightContact	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ContactDensity.lean:52 eightContact	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	pair-additive generator assumed, labelled, one word charge q; triple_invisible is arithmetic and defines no operator
+lean/CIRISHolon/ContactDensity.lean:71 contact_phase	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem contact_phase {n : ℕ} (x y z a : Fin n → Op d) (q J M : ℂ) (line 71)			
+lean/CIRISHolon/ContactDensity.lean:71 contact_phase	proof	declaration at HEAD	code	line 71			
+lean/CIRISHolon/ContactDensity.lean:71 contact_phase	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ContactDensity.lean:71 contact_phase	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ContactDensity.lean:71 contact_phase	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ContactDensity.lean:71 contact_phase	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	pair-additive generator assumed, labelled, one word charge q; triple_invisible is arithmetic and defines no operator
+lean/CIRISHolon/ContactDensity.lean:87 conserved_iff	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem conserved_iff (U : Op d) (b : d → ℂ) : (line 87)			
+lean/CIRISHolon/ContactDensity.lean:87 conserved_iff	proof	declaration at HEAD	code	line 87			
+lean/CIRISHolon/ContactDensity.lean:87 conserved_iff	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ContactDensity.lean:87 conserved_iff	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ContactDensity.lean:87 conserved_iff	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ContactDensity.lean:87 conserved_iff	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	pair-additive generator assumed, labelled, one word charge q; triple_invisible is arithmetic and defines no operator
+lean/CIRISHolon/ContactDensity.lean:103 triple	proof	declaration at file:line (cited commit 9ed2ee1b)	code	def triple (n : ℕ) : ℂ := (n : ℂ) * (n-1) * (n-2) / 6 (line 103)			
+lean/CIRISHolon/ContactDensity.lean:103 triple	proof	declaration at HEAD	code	line 103			
+lean/CIRISHolon/ContactDensity.lean:103 triple	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ContactDensity.lean:103 triple	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ContactDensity.lean:103 triple	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ContactDensity.lean:103 triple	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	pair-additive generator assumed, labelled, one word charge q; triple_invisible is arithmetic and defines no operator
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem triple_invisible : (∀ n ≤ 2, triple n = 0) ∧ triple 3 = 1 := by (line 105)			
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	declaration at HEAD	code	line 105			
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	#print axioms	code	propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/ContactDensity.lean:105 triple_invisible	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry and only the spine's axioms; statement content taken as generated, not re-checked	pair-additive generator assumed, labelled, one word charge q; triple_invisible is arithmetic and defines no operator
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem reader_elimination (lightOnly : ReaderSchedule → Prop) (line 275)			
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	declaration at HEAD	code	line 275			
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	hypotheses carried	code	hFrame and hHop are explicit hypotheses of the statement (carried, not discharged)			
+lean/CIRISHolon/Paid0.lean:275 reader_elimination	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record overlaps only (no modes, no travel); reader_elimination carries hFrame and hHop as caller-supplied hypotheses (P05/P06 not in Lean)
+lean/CIRISHolon/Paid0.lean:260 kept_hop_whole	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem kept_hop_whole : wholeAtBeat ReaderSchedule.keptEveryHop := by (line 260)			
+lean/CIRISHolon/Paid0.lean:260 kept_hop_whole	proof	declaration at HEAD	code	line 260			
+lean/CIRISHolon/Paid0.lean:260 kept_hop_whole	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Paid0.lean:260 kept_hop_whole	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Paid0.lean:260 kept_hop_whole	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Paid0.lean:260 kept_hop_whole	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record overlaps only (no modes, no travel); reader_elimination carries hFrame and hHop as caller-supplied hypotheses (P05/P06 not in Lean)
+lean/CIRISHolon/Paid0.lean:255 kept_frame_whole	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem kept_frame_whole : wholeAtBeat ReaderSchedule.keptOncePerFrame := by (line 255)			
+lean/CIRISHolon/Paid0.lean:255 kept_frame_whole	proof	declaration at HEAD	code	line 255			
+lean/CIRISHolon/Paid0.lean:255 kept_frame_whole	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Paid0.lean:255 kept_frame_whole	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Paid0.lean:255 kept_frame_whole	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Paid0.lean:255 kept_frame_whole	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record overlaps only (no modes, no travel); reader_elimination carries hFrame and hHop as caller-supplied hypotheses (P05/P06 not in Lean)
+lean/CIRISHolon/Paid0.lean:247 fresh_not_whole	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem fresh_not_whole : ¬ wholeAtBeat ReaderSchedule.freshEveryHop := by (line 247)			
+lean/CIRISHolon/Paid0.lean:247 fresh_not_whole	proof	declaration at HEAD	code	line 247			
+lean/CIRISHolon/Paid0.lean:247 fresh_not_whole	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Paid0.lean:247 fresh_not_whole	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Paid0.lean:247 fresh_not_whole	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Paid0.lean:247 fresh_not_whole	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record overlaps only (no modes, no travel); reader_elimination carries hFrame and hHop as caller-supplied hypotheses (P05/P06 not in Lean)
+lean/CIRISHolon/Paid0.lean:220 fresh_N	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem fresh_N {N : ℕ} (u v : Fin N → Fin 2 → ℂ) : (line 220)			
+lean/CIRISHolon/Paid0.lean:220 fresh_N	proof	declaration at HEAD	code	line 220			
+lean/CIRISHolon/Paid0.lean:220 fresh_N	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Paid0.lean:220 fresh_N	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Paid0.lean:220 fresh_N	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Paid0.lean:220 fresh_N	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record overlaps only (no modes, no travel); reader_elimination carries hFrame and hHop as caller-supplied hypotheses (P05/P06 not in Lean)
+lean/CIRISHolon/ReadStack.lean:37 turn_step	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem turn_step (θ θ' a : ℝ) (ha : a ^ 2 = 1) : turnBy θ a (record θ' a) = record (θ + θ') a := by (line 37)			
+lean/CIRISHolon/ReadStack.lean:37 turn_step	proof	declaration at HEAD	code	line 37			
+lean/CIRISHolon/ReadStack.lean:37 turn_step	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ReadStack.lean:37 turn_step	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ReadStack.lean:37 turn_step	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ReadStack.lean:37 turn_step	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record identities; one eigenvalue a with a^2 = 1
+lean/CIRISHolon/ReadStack.lean:50 kept_stack	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem kept_stack (θ : ℝ) (n : ℕ) : (line 50)			
+lean/CIRISHolon/ReadStack.lean:50 kept_stack	proof	declaration at HEAD	code	line 50			
+lean/CIRISHolon/ReadStack.lean:50 kept_stack	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ReadStack.lean:50 kept_stack	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ReadStack.lean:50 kept_stack	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ReadStack.lean:50 kept_stack	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record identities; one eigenvalue a with a^2 = 1
+lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem kept_three_thirds : (line 55)			
+lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	declaration at HEAD	code	line 55			
+lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ReadStack.lean:55 kept_three_thirds	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record identities; one eigenvalue a with a^2 = 1
+lean/CIRISHolon/ReadStack.lean:66 fresh_two	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem fresh_two (u1 u2 v1 v2 : Fin 2 → ℂ) : overlap2 u1 u2 v1 v2 = overlap u1 v1 * overlap u2 v2 := by (line 66)			
+lean/CIRISHolon/ReadStack.lean:66 fresh_two	proof	declaration at HEAD	code	line 66			
+lean/CIRISHolon/ReadStack.lean:66 fresh_two	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ReadStack.lean:66 fresh_two	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ReadStack.lean:66 fresh_two	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ReadStack.lean:66 fresh_two	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record identities; one eigenvalue a with a^2 = 1
+lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem fresh_three_thirds : (line 71)			
+lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	declaration at HEAD	code	line 71			
+lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ReadStack.lean:71 fresh_three_thirds	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record identities; one eigenvalue a with a^2 = 1
+lean/CIRISHolon/RelationalEndToEnd.lean:66 kept_six_twelfths	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem kept_six_twelfths : (line 66)			
+lean/CIRISHolon/RelationalEndToEnd.lean:66 kept_six_twelfths	proof	declaration at HEAD	code	line 66			
+lean/CIRISHolon/RelationalEndToEnd.lean:66 kept_six_twelfths	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/RelationalEndToEnd.lean:66 kept_six_twelfths	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/RelationalEndToEnd.lean:66 kept_six_twelfths	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/RelationalEndToEnd.lean:66 kept_six_twelfths	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	scalar record identity
+lean/CIRISHolon/Antiparticle.lean:338 dilatedRead_eq_kraus	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem dilatedRead_eq_kraus (n : Vec) (θ : ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ) : (line 338)			
+lean/CIRISHolon/Antiparticle.lean:338 dilatedRead_eq_kraus	proof	declaration at HEAD	code	line 338			
+lean/CIRISHolon/Antiparticle.lean:338 dilatedRead_eq_kraus	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Antiparticle.lean:338 dilatedRead_eq_kraus	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Antiparticle.lean:338 dilatedRead_eq_kraus	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Antiparticle.lean:338 dilatedRead_eq_kraus	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	one qubit
+lean/CIRISHolon/OrderBlind.lean:75 subs	proof	declaration at file:line (cited commit 9ed2ee1b)	code	def subs : List (Fin 3 × ℕ) := (line 75)			
+lean/CIRISHolon/OrderBlind.lean:75 subs	proof	declaration at HEAD	code	line 75			
+lean/CIRISHolon/OrderBlind.lean:75 subs	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/OrderBlind.lean:75 subs	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/OrderBlind.lean:75 subs	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/OrderBlind.lean:75 subs	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	spin turns in momentum space, not a position shift; hop weights 1,1,2,1,1 per frame (sum 18) against HAND-9's equal pi/60 shares
+lean/CIRISHolon/OrderBlind.lean:110 beat_unit	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem beat_unit (h : Fin 3 → ℝ) : normSq (walkH subs h 1) = 1 := by (line 110)			
+lean/CIRISHolon/OrderBlind.lean:110 beat_unit	proof	declaration at HEAD	code	line 110			
+lean/CIRISHolon/OrderBlind.lean:110 beat_unit	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/OrderBlind.lean:110 beat_unit	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/OrderBlind.lean:110 beat_unit	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/OrderBlind.lean:110 beat_unit	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	spin turns in momentum space, not a position shift; hop weights 1,1,2,1,1 per frame (sum 18) against HAND-9's equal pi/60 shares
+lean/CIRISHolon/Meeting.lean:40 Pair	proof	declaration at file:line (cited commit 9ed2ee1b)	code	structure Pair where (line 40)			
+lean/CIRISHolon/Meeting.lean:40 Pair	proof	declaration at HEAD	code	line 40			
+lean/CIRISHolon/Meeting.lean:40 Pair	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:40 Pair	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:40 Pair	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:40 Pair	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/Meeting.lean:86 meet_along	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meet_along (c s : ℝ) (q : Pair) : (line 86)			
+lean/CIRISHolon/Meeting.lean:86 meet_along	proof	declaration at HEAD	code	line 86			
+lean/CIRISHolon/Meeting.lean:86 meet_along	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:86 meet_along	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:86 meet_along	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:86 meet_along	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/Meeting.lean:90 meet_whole	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meet_whole (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (q : Pair) : (line 90)			
+lean/CIRISHolon/Meeting.lean:90 meet_whole	proof	declaration at HEAD	code	line 90			
+lean/CIRISHolon/Meeting.lean:90 meet_whole	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:90 meet_whole	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:90 meet_whole	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:90 meet_whole	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/Meeting.lean:98 meet_across_thing	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meet_across_thing (c s tx ty tz px py pz : ℝ) : (line 98)			
+lean/CIRISHolon/Meeting.lean:98 meet_across_thing	proof	declaration at HEAD	code	line 98			
+lean/CIRISHolon/Meeting.lean:98 meet_across_thing	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:98 meet_across_thing	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:98 meet_across_thing	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:98 meet_across_thing	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/Meeting.lean:106 meet_across_partner	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meet_across_partner (c s tx ty tz px py pz : ℝ) : (line 106)			
+lean/CIRISHolon/Meeting.lean:106 meet_across_partner	proof	declaration at HEAD	code	line 106			
+lean/CIRISHolon/Meeting.lean:106 meet_across_partner	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:106 meet_across_partner	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:106 meet_across_partner	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:106 meet_across_partner	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/Meeting.lean:124 meet_back	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meet_back (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (q : Pair) : (line 124)			
+lean/CIRISHolon/Meeting.lean:124 meet_back	proof	declaration at HEAD	code	line 124			
+lean/CIRISHolon/Meeting.lean:124 meet_back	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:124 meet_back	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:124 meet_back	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:124 meet_back	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/Meeting.lean:142 let_go_loses	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem let_go_loses (c s tx ty tz px py pz fx fy fz : ℝ) : (line 142)			
+lean/CIRISHolon/Meeting.lean:142 let_go_loses	proof	declaration at HEAD	code	line 142			
+lean/CIRISHolon/Meeting.lean:142 let_go_loses	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/Meeting.lean:142 let_go_loses	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/Meeting.lean:142 let_go_loses	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/Meeting.lean:142 let_go_loses	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors with an abstract partner, not two walkers on a box
+lean/CIRISHolon/ClosedGroupTurned.lean:220 meeting_on_line_is_hop	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meeting_on_line_is_hop (a : Fin 3) (θ : ℝ) (t : Vec) : (line 220)			
+lean/CIRISHolon/ClosedGroupTurned.lean:220 meeting_on_line_is_hop	proof	declaration at HEAD	code	line 220			
+lean/CIRISHolon/ClosedGroupTurned.lean:220 meeting_on_line_is_hop	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ClosedGroupTurned.lean:220 meeting_on_line_is_hop	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ClosedGroupTurned.lean:220 meeting_on_line_is_hop	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ClosedGroupTurned.lean:220 meeting_on_line_is_hop	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors
+lean/CIRISHolon/ClosedGroupTurned.lean:228 meet_on_line_stays_product	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem meet_on_line_stays_product (θ : ℝ) (t : Vec) : (line 228)			
+lean/CIRISHolon/ClosedGroupTurned.lean:228 meet_on_line_stays_product	proof	declaration at HEAD	code	line 228			
+lean/CIRISHolon/ClosedGroupTurned.lean:228 meet_on_line_stays_product	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ClosedGroupTurned.lean:228 meet_on_line_stays_product	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ClosedGroupTurned.lean:228 meet_on_line_stays_product	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ClosedGroupTurned.lean:228 meet_on_line_stays_product	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	Bloch vectors
+lean/CIRISHolon/ClosedGroupBeat.lean:225 kept_axis	proof	declaration at file:line (cited commit 9ed2ee1b)	code	theorem kept_axis (w : Fin 3 → ℝ) (a : Fin 3) (κ : ℝ) : (line 225)			
+lean/CIRISHolon/ClosedGroupBeat.lean:225 kept_axis	proof	declaration at HEAD	code	line 225			
+lean/CIRISHolon/ClosedGroupBeat.lean:225 kept_axis	proof	file on origin/main (CI builds it) / imported by the root	code	on origin/main, byte-equal to the cited commit; root import yes at 9ed2ee1b, yes on origin/main			
+lean/CIRISHolon/ClosedGroupBeat.lean:225 kept_axis	proof	sorry / axiom declarations in the file (outside comments)	code	0 sorry, 0 axiom declarations			
+lean/CIRISHolon/ClosedGroupBeat.lean:225 kept_axis	proof	built on this Mac	code	lake build 10 modules: exit 0; 0 sorry warnings; Build completed successfully (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/soundness-build.log)			
+lean/CIRISHolon/ClosedGroupBeat.lean:225 kept_axis	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	exists at the line named, its module builds here with no sorry; statement content taken as generated, not re-checked	its header says the branch form being a reduced state of four things is NOT proved
+lean/CIRISHolon/LocalStateDraft.lean:1 (A9a pre-freeze draft)	proof	file at the cited commit / on origin/main	code	present at 9ed2ee1b; on origin/main, DIFFERS from 9ed2ee1b; root import no (outside CI)			
+lean/CIRISHolon/LocalStateDraft.lean:1 (A9a pre-freeze draft)	proof	sorry outside comments	code	31			
+lean/CIRISHolon/LocalStateDraft.lean:1 (A9a pre-freeze draft)	proof	namespace clash with LocalState.lean	code	both files open namespace CIRISHolon.LocalStateDraft			
+lean/CIRISHolon/LocalStateDraft.lean:1 (A9a pre-freeze draft)	proof	step 2 elaboration log	code	/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/build-draft.log: 31 sorry warnings, 0 errors			
+lean/CIRISHolon/LocalStateDraft.lean:1 (A9a pre-freeze draft)	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	a draft with its owed statements as sorry, outside the root; superseded by LocalState.lean	never imported beside LocalState.lean (one namespace); differs from origin/main's copy
+CIRISOntology CIRISOntology/Core/Third.lean (pairwise_blind_to_parity, third_sees_parity)	proof	file exists; theorems declared	code	pairwise_blind_to_parity: line 157; third_sees_parity: line 164; 0 sorry outside comments			
+CIRISOntology CIRISOntology/Core/Third.lean (pairwise_blind_to_parity, third_sees_parity)	proof	= standing	code rule over the rows above; the limit is reading		taken as generated	exists in another repository; not built here	another repository; restated by A9a mend 1
+conformance/unify/HAND9_STAKE.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 4f79571bd157 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/unify/HAND9_STAKE.md	evidence file	reader at 36 +-2	code	line 36			
+conformance/unify/HAND9_STAKE.md	evidence file	π\s*\/\s*60|pi\s*\/\s*60|π\/60 at 40 +-6	code	line 40			
+conformance/unify/HAND9_STAKE.md	evidence file	P-K4 at 166 +-3	code	line 167 (cited 166)			
+conformance/unify/HAND9_STAKE.md	evidence file	P-K5 at 170 +-3	code	line 170			
+conformance/unify/HAND9_STAKE.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	a frozen stake text; equal shares per hop are the lead's word of 2026-12-15
+STEELMAN.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 fb21d606981f at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+STEELMAN.md	evidence file	reader is forced at 75	code	line 75			
+STEELMAN.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	a leg, amber with 4 against
+engine/crates/holon-unify/src/kept9.rs	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 31bc12fa69da at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+engine/crates/holon-unify/src/kept9.rs	evidence file	PI \/ 60\.0 at 46	code	line 46			
+engine/crates/holon-unify/src/kept9.rs	evidence file	form == 10 .*tw at 46	code	line 46			
+engine/crates/holon-unify/src/kept9.rs	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	read, not run; form 9 takes lam pi/60 at every hop, form 10 scales by the hop weight (tw = 2 x weight)
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 6395a67cede7 at 9ed2ee1b; HEAD DIFFERS; origin/main absent; worktree differs			
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	. at 12	code	line 12			
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	. at 23	code	line 23			
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	walker_walk_is_lone anywhere	code	found at line 23			
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	220 anywhere	code	found at line 92			
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	Q3 anywhere	code	found at line 19			
+conformance/unify/A9A_LOCAL_STATE_RESULTS.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	unreviewed by a person; HEAD has since added 240 lines (71fc7dde, scope and sizes after the independent read): cited line numbers are at 9ed2ee1b
+conformance/unify/A9A_LOCAL_STATE_STAKE_2.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 6b865fb7ddbe at 9ed2ee1b; HEAD same; origin/main differs; worktree same			
+conformance/unify/A9A_LOCAL_STATE_STAKE_2.md	evidence file	simultan at 146 +-2	code	line 146			
+conformance/unify/A9A_LOCAL_STATE_STAKE_2.md	evidence file	simultan|at once at 842 +-4	code	line 842			
+conformance/unify/A9A_LOCAL_STATE_STAKE_2.md	evidence file	A9b at 873 +-4	code	line 873			
+conformance/unify/A9A_LOCAL_STATE_STAKE_2.md	evidence file	not claim|does not at 813 +-6	code	line 813			
+conformance/unify/A9A_LOCAL_STATE_STAKE_2.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	frozen at 2082dcf2
+conformance/unify/A9A_LOCAL_STATE_AMEND1.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 479b177dd6d1 at 9ed2ee1b; HEAD same; origin/main absent; worktree same			
+conformance/unify/A9A_LOCAL_STATE_AMEND1.md	evidence file	4\/5|3\/5 at 23 +-10	code	line 21 (cited 23)			
+conformance/unify/A9A_LOCAL_STATE_AMEND1.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	unreviewed
+conformance/unify/A9A_LOCAL_STATE_AMEND2.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 755a0ea6124f at 9ed2ee1b; HEAD same; origin/main absent; worktree same			
+conformance/unify/A9A_LOCAL_STATE_AMEND2.md	evidence file	G5 at 15 +-10	code	line 14 (cited 15)			
+conformance/unify/A9A_LOCAL_STATE_AMEND2.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	unreviewed
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 7e0c8377f7f8 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md	evidence file	translation at 13 +-9	code	line 15 (cited 13)			
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md	evidence file	1\/8 at 57 +-6	code	line 59 (cited 57)			
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	a design audit, not a run
+conformance/unify/RCA_KERNEL_BRIDGES.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 0bc7938df365 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/unify/RCA_KERNEL_BRIDGES.md	evidence file	contact at 50 +-8	code	line 50			
+conformance/unify/RCA_KERNEL_BRIDGES.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	design document; open
+conformance/unify/RCA_N_WALKER_RESULTS.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 a6e7a6db07b0 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/unify/RCA_N_WALKER_RESULTS.md	evidence file	2\.20e-17 anywhere	code	found at line 15			
+conformance/unify/RCA_N_WALKER_RESULTS.md	evidence file	3\.35e-16 anywhere	code	found at line 16			
+conformance/unify/RCA_N_WALKER_RESULTS.md	evidence file	pair at 86 +-6	code	line 90 (cited 86)			
+conformance/unify/RCA_N_WALKER_RESULTS.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	an engineering check, not a stake
+conformance/gravity/MISFITS.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 887e4bd61195 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-PLANT-OBS\*\* at 12	code	line 12			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-BAR-FROM-THE-READ\*\* at 13	code	line 13			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-PLANT-SECTOR\*\* at 15	code	line 15			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-BARE-CHARGE\*\* at 16	code	line 16			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-VOLUME-SCALE\*\* at 18	code	line 18			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-STALE-INSTRUMENT\*\* at 27	code	line 27			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-NONBIJECTIVE-STEP\*\* at 30	code	line 30			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-FOREIGN-DOMAIN-CORROBORATION\*\* at 41	code	line 41			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-VACUOUS-SUCCESS\*\* at 43	code	line 43			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-IDLE-CALIBRATED-TIMEOUT\*\* at 46	code	line 46			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-EXTRAPOLATED-HOLE\*\* at 56	code	line 56			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-BOUND-HYPOTHESIS-UNMET\*\* at 59	code	line 59			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-VALIDATED-NOT-WIRED\*\* at 61	code	line 61			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-RETRODICTION-AS-PREDICTION\*\* at 67	code	line 67			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-SCREEN-SCOPE-UNSTATED\*\* at 69	code	line 69			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-STALE-STANDING-VIEW\*\* at 70	code	line 70			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-CONTROL-CANNOT-FAIL\*\* at 73	code	line 73			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-VERDICT-DROPS-A-STAKE\*\* at 75	code	line 75			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-LEGS-SHARE-A-FOOT\*\* at 80	code	line 80			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-INSTRUMENT-NOT-THE-STATEMENT\*\* at 88	code	line 88			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-ABSENCE-CLAIMED-OF-A-STRUCTURE\*\* at 91	code	line 91			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-SPINE-UNREAD\*\* at 94	code	line 94			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-REGIME\*\* at 95	code	line 95			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-LONE-READ-FOR-A-JOINT\*\* at 96	code	line 96			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-READER-LEFT-OUT\*\* at 97	code	line 97			
+conformance/gravity/MISFITS.md	evidence file	\*\*M-JOINT-NOT-MEASURED\*\* at 98	code	line 98			
+conformance/gravity/MISFITS.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	registry rows; the brief's "no row" is the tool's miss
+GANTT.md	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 315942706623 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+GANTT.md	evidence file	\| A9b \| A9a \| Derive the encounter at 127	code	line 127			
+GANTT.md	evidence file	triple_invisible at 127	code	line 127			
+GANTT.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	the task row
+conformance/unify/hand9_runs/gk4_plantpk4.txt	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 a4513912f56f at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/unify/hand9_runs/gk4_plantpk4.txt	evidence file	. anywhere	code	found at line 1			
+conformance/unify/hand9_runs/gk4_plantpk4.txt	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	plant log; not re-read
+conformance/unify/hand9_runs/gk5_plantpk5.txt	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 199b641a8904 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+conformance/unify/hand9_runs/gk5_plantpk5.txt	evidence file	. anywhere	code	found at line 1			
+conformance/unify/hand9_runs/gk5_plantpk5.txt	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	plant log; not re-read
+study/forward/weak_links.json	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 da5e4c1fba83 at 9ed2ee1b; HEAD same; origin/main same; worktree same			
+study/forward/weak_links.json	evidence file	steelman\.l83\.finite_density_owed anywhere	code	found at line 37			
+study/forward/weak_links.json	evidence file	steelman\.l75\.thirds_whole_kept_reader anywhere	code	found at line 2114			
+study/forward/weak_links.json	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	readers' proposals, not rulings
+study/forward/found.a9a.local_state_2/NEEDS_ANOTHER_LOOK.tsv	evidence file	file at 9ed2ee1b / HEAD / origin/main	code	sha256 f0d7601f2ac9 at 9ed2ee1b; HEAD same; origin/main differs; worktree same			
+study/forward/found.a9a.local_state_2/NEEDS_ANOTHER_LOOK.tsv	evidence file	steelman\.l75 anywhere	code	found at line 7			
+study/forward/found.a9a.local_state_2/NEEDS_ANOTHER_LOOK.tsv	evidence file	u2_reader_free anywhere	code	found at line 2			
+study/forward/found.a9a.local_state_2/NEEDS_ANOTHER_LOOK.tsv	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	a list waiting for a person
+/private/tmp/claude-501/s/948155736116/scratchpad/read-class/REPORT.md	evidence file	file exists (outside the repository)	code	sha256 bc3ebb73e993, 19 lines			
+/private/tmp/claude-501/s/948155736116/scratchpad/read-class/REPORT.md	evidence file	cadence anywhere	code	found at line 10			
+/private/tmp/claude-501/s/948155736116/scratchpad/read-class/REPORT.md	evidence file	per-site reader anywhere	code	found at line 16			
+/private/tmp/claude-501/s/948155736116/scratchpad/read-class/REPORT.md	evidence file	kept9\.rs anywhere	code	found at line 5			
+/private/tmp/claude-501/s/948155736116/scratchpad/read-class/REPORT.md	evidence file	pi\/60|π\/60|PI\/60|PI \/ 60 anywhere	code	found at line 5			
+/private/tmp/claude-501/s/948155736116/scratchpad/read-class/REPORT.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; content not re-checked	an agent's identification, not a Study record; three citations verified by the session lead; unreviewed
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	freeze commit exists and touches the stake	code	2082dcf2 2026-12-19T01:51:49-06:00 A9a LOCAL-STATE-2: freeze; touches stake: yes			
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	freeze is an ancestor of run commit 7ae40dc3	code	yes (2026-12-19T08:30:49-06:00 A9a LOCAL-STATE-2 results: every rule read at all thre)			
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	freeze is an ancestor of run commit 86c42624	code	yes (2026-12-19T08:21:38-06:00 A9a LOCAL-STATE-2 pass 5: Lean gates rerun after the p)			
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	freeze is an ancestor of run commit 3c4e4e93	code	yes (2026-12-19T06:43:19-06:00 A9a LOCAL-STATE-2 G5 run 3 under amendment 2: GREEN by)			
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	committed gate and plant logs	code	61 files under conformance/unify/a9a_local_state at HEAD: g5_compare.mjs, g5_compare2.mjs, g5_compare3.mjs, g5_extract3.mjs, amend1_lean_plants.log, amend1_plants.log, g1_local.log, g2_axioms_LocalState.log, g2_axioms_LocalStateDraft.log, g3_g5_plants.log, g4_plants.log, g4_sigcheck.log			
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	python3 -B Audit/prereg_audit.py on the stake (as it stands at HEAD)	code	exit 0; ADMITTED A9A_LOCAL_STATE_STAKE_2.md			
+A9a LOCAL-STATE-2 (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	freeze before every run commit named, logs committed; content taken as generated	unreviewed by a person; run 2 (CI) not made; Q3 and Q1 not ruled; the read's own files under a9a_local_state/read/
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	freeze commit exists and touches the stake	code	a8826ed8 2026-12-15T10:22:25-06:00 HAND9_STAKE.md FROZEN: one adversarial review (FIX THEN FREEZE, ; touches stake: yes			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	freeze is an ancestor of run commit 705f9852	code	no; the stake as the run's line held it (last set by d48ddc24, 2026-12-15T10:24:40-06:00) is BYTE-EQUAL to the frozen text (2026-12-15T10:43:22-06:00 HAND-9 referee gates G-K2 to G-K5 with plants (hand9_g)			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	committed gate and plant logs	code	26 files under conformance/unify/hand9_runs at HEAD: GK2_MODES.txt, PZ0_PRECHECK_K9.txt, SURVEY_F0_check.txt, SURVEY_K9.txt, SURVEY_K9_lam0082.txt, SURVEY_K9_ownball.txt, gk0_wasm.txt, gk1.err, gk1.txt, gk1_pk1a.err, gk1_pk1a.txt, gk1_pk1b.err			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	python3 -B Audit/prereg_audit.py on the stake (as it stands at HEAD)	code	exit 0; ADMITTED HAND9_STAKE.md			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	figure in gk4_plantpk4.txt	code	e-3[0-9] found			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	figure in gk4.txt	code	3\.60?36?e-05|3\.6036e-5|8\.489e-0?2 found			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	figure in gk5_plantpk5.txt	code	0\.758873 found			
+HAND-9 (conformance/unify/HAND9_STAKE.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	freeze before every run commit named, logs committed; content taken as generated	gates and plants only; no read taken (no HAND9_RESULTS file); logs brought to this tree by d48ddc24 byte for byte; the freeze commit a8826ed8 is on another line; the frozen text reached 705f9852's line byte for byte before it
+engine/crates/holon-unify/src/kept9.rs (HAND-9 kept reader, form 9)	instrument	file at 9ed2ee1b and on origin/main	code	sha256 31bc12fa69da at 9ed2ee1b; origin/main same			
+engine/crates/holon-unify/src/kept9.rs (HAND-9 kept reader, form 9)	instrument	HAND-9 gate records that name the instrument by digest	code	none of unify.hand9.gates.* names kept9.rs or a kernel digest			
+engine/crates/holon-unify/src/kept9.rs (HAND-9 kept reader, form 9)	instrument	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; not built, not run	read, not run; no record ties a binary digest of it to a run; no gate record names it
+arithmetic quoted in steps 1 to 3	derivation	fifteen hops at pi/60 add to pi/4	code	agrees: 0.7853981633974482 against 0.7853981633974483 [HAND9_STAKE.md:36-44 (stake text)]			
+arithmetic quoted in steps 1 to 3	derivation	kept reader, 15 x pi/60: cos(2 n theta) = cos(pi/2) = 0	code	agrees: 2.83276944882399e-16 against 0 [proved (ReadStack.kept_stack, Paid0.kept_hop_whole)]			
+arithmetic quoted in steps 1 to 3	derivation	kept reader, 3 x pi/12: cos(pi/2) = 0	code	agrees: 6.123233995736766e-17 against 0 [proved (ReadStack.kept_three_thirds)]			
+arithmetic quoted in steps 1 to 3	derivation	6 x pi/24 = pi/4	code	agrees: 0.7853981633974483 against 0.7853981633974483 [proved (RelationalEndToEnd.kept_six_twelfths)]			
+arithmetic quoted in steps 1 to 3	derivation	fifteen fresh readers at pi/60: cos(pi/30)^15 > 0	code	agrees: 1 against 1 [proved (Paid0.fresh_not_whole); value 0.920905856]			
+arithmetic quoted in steps 1 to 3	derivation	fresh readers, three frames at pi/12, N = 1: (cos pi/6)^3 = 3 sqrt3/8	code	agrees: 0.6495190528383291 against 0.649519052838329 [proved (ReadStack.fresh_three_thirds, fresh_beat_N)]			
+arithmetic quoted in steps 1 to 3	derivation	triple n = n(n-1)(n-2)/6 at n = 0..3	code	agrees: 0,0,0,1 against 0,0,0,1 [proved (ContactDensity.triple_invisible)]			
+arithmetic quoted in steps 1 to 3	derivation	OCC3 walk's cell, one word, exclusion: none C(6,3), per site x 2^3, per walker C(12,3)	code	agrees: 20,160,220 against 20,160,220 [proved by decide (table_walk); chosen space]			
+arithmetic quoted in steps 1 to 3	derivation	OCC3 fine cell, per walker (a): C(4,3)	code	agrees: 4 against 4 [proved by decide (table_fine); chosen space]			
+arithmetic quoted in steps 1 to 3	derivation	OrderBlind.subs: 15 hops with weights summing to 18 (equal pi/60 shares sum to pi/4 only by count, not by weight)	code	agrees: 15,18 against 15,18 [proved list (OrderBlind.lean:75); step 2's nuance, not reconciled]			
+arithmetic quoted in steps 1 to 3	derivation	OrderBlind.lean:75 weights as written in the file	code	agrees: 1,1,2,1,1,1,1,2,1,1,1,1,2,1,1 against 1,1,2,1,1,1,1,2,1,1,1,1,2,1,1 [read from the file at 9ed2ee1b by code]			
+arithmetic quoted in steps 1 to 3	derivation	HAND-9 P-K4 masses against the G-K4 bar 1e-6: 7.6e-32 < 1e-6 < 3.6036e-5	code	agrees: 1 against 1 [measured (unify.hand9.gates.pk4, gk4)]			
+arithmetic quoted in steps 1 to 3	derivation	= standing	code rule over the rows above; the limit is reading		sound with a limit	12 of 12 quoted figures recompute	arithmetic only; the inputs are proved, measured or chosen as each row says

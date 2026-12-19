@@ -1,85 +1,119 @@
-# Evidence chains: design
+# Evidence chains: design (second version)
 
-A tool that shows, from the working tree it runs in, which claims of this repository stand on
-the strongest evidence chains, read from the CEG claim rows. This page is the design; the
-tool is `tools/evidence/chains.mjs` (Node, no dependencies).
+The first version read the 9 `holon:claim` rows of `standard/rows/claims.json`. The research lead
+corrected that on 2026-12-18. The statements to present are the ones CIRISStudy harvested from this
+repository. This design replaces the first. The tool is `tools/evidence/chains.mjs`, in Node with no
+dependencies. It reads a Study store and a CIRISHolon tree, and writes nothing into either.
 
-## What a chain is here
+## What it reads
 
-A claim row is one entry of `standard/rows/claims.json`, written by `holonc.py --write`: one
-per certificate and per price of a declaration that holds (`HOLON-DECL.md` Section 9). The row
-says only "the checks of the declaration's spec held for this claim over these digests"; it
-does not say the evidence supports the claim (Section 8). A chain is that row followed to the
-end:
+The tool reads only what CIRISStudy's formats define: records of `ciris/study/0`, and the store of
+`ciris/study-store/0` (`records/`, `experiments/`, `files.jsonl`, `rows.jsonl`, `waiting.jsonl`). It
+also reads a field's code-written tables where they are present: `traced.tsv`, `bank.tsv`,
+`questions.json`, `source.json`, and the harness's `disputed.tsv` lists. Anything true of CIRISHolon
+only goes in `tools/evidence/config.json`, never in the code: the stores to read (`holon` and
+`holon-documents`), the task-id pattern inside a use's `task`, the milestone to show first (M4) and
+its plan order (`brief/M4.json`), the four lists still disputed, and `standard/rows/claims.json`.
 
-1. **the row**: holon, read, reader, kind, score, and a body of bound, unit, basis and realised;
-2. **the declaration**: the registry file whose sha256 is the row's `declaration`; it holds the
-   prose the row leaves out (the reader's budget and what it measures, the price's standard
-   error and reading, the kill, what is not claimed, what is owed);
-3. **each `evidence_ref`**: a sha256, mapped to a path by the file's own `names` table, then
-   hashed again here;
-4. **the kind of each file**, from its path: results record, frozen stake or prereg, amendment,
-   run log, gate log, CI gate script (`engine/ci-gates.sh`, present when a `{ gate }` is cited),
-   instrument source, test, run host (example), Lean proof, kernel binary, the cut, the checker
-   and the vocabulary that ran;
-5. **where the record places it**: a closed campaign of `CAMPAIGNS.md` whose record file is
-   among the evidence; a line of an open campaign that names one of the files; a GANTT task
-   whose row names a file, the holon or the campaign; a paper, `CLAIMS.tsv`, `STEELMAN.md`,
-   `END_TO_END.md` or `END_TO_END_SHORT.md` that names a record file or the holon.
+Counted at CIRISStudy `77074cf`, store read from CIRISHolon `fd430a56`:
 
-At `fd430a56` there are **9 rows on 7 holons**, with 65 evidence references (32 distinct
-files). All 32 resolve to a file in the tree and all hash as cited. 53 declarations hold and
-carry no certificate or price, so they have no row; one declaration with a certificate
-(`cosmos.first_frame_shake`) is pending and has no row.
+- `holon`: 6,062 records. These are 3,833 statements (2,942 measured, 891 open, none proved, all
+  `reported`), 1,157 comparisons, 839 links and 233 uses. It also holds 5,829 unsigned rows, 233
+  waiting rows ("no method yet", all of them uses), 2,965 files and 289 experiments.
+- `holon-documents`: 125 statements and 134 uses, from 20 papers and notes.
+- Every statement has exactly one `run` ground (its experiment record, by digest) and one `source`
+  ground (a line of a report at `fd430a56`). Every statement also carries `found` and `harvested`.
 
-## What makes a chain stronger, in the record's own terms
+## What the records mean, and what the tool never says
 
-Only distinctions the standard or `CLAUDE.md` make, each a yes or no the tool can check:
+- A **statement** says what a report says, with its quote. It does not say that it is so.
+- A **use** says where to read for a task (premise, test, limit, lesson, background). It is not a
+  finding.
+- **`met`** says the result is what the sealed rule expected. It never says the claim is true. The
+  readers leaned toward met (brief/README.md, "What is weak"), so every met count is printed as "at
+  most".
+- Nothing here says a question is answered. Whether a record still stands is worked out each run. The
+  tool follows `rests_on` grounds and any recant or withdraw rows. None exist today, and the tool
+  says so.
+- Every statement carries `harvested`. The tool prints "harvested <day>, after the result of
+  <found>". It never calls a statement a prediction. Only a comparison sealed `before` is a rule
+  staked before its result.
+- The tool prints no content from any file in the tree: only paths, digests and the records' own
+  text. Here `sealed.tsv` records plan-before-report order, not blind contents. A record marked
+  sealed is shown as sealed and is never opened.
 
-- **Holds now.** The declaration's answer from `holonc.py --check` is `holds`, `claims.json` is
-  not stale, and every evidence reference resolves and hashes as cited. Pending is never counted
-  as holds (Section 5). A row that fails any of these is shown with the failure, never as holding.
-- **Staked before the run.** A frozen stake or prereg is among the evidence (HSL Section 4.5;
-  `CLAUDE.md`, "Stake first").
-- **Reproduced by a gate in CI.** A `{ gate }` is cited, so `engine/ci-gates.sh` is among the
-  evidence: `TIERS.md`'s IN THE ENGINE, "a CI gate reproduces a number" (HOLON-DECL 4.1).
-- **Cited by the case.** A paper, the claims ledger, the scorecard or the end-to-end ledger
-  names one of its record files or its holon.
-- **Number of distinct record files** among the evidence (results, stakes, amendments, run and
-  gate logs, record notes, tests, Lean proofs), not counting the declaration, the cut, the
-  checker, the vocabulary and engine source.
+## What a chain is
 
-Distinctions the standard makes that the rows cannot yet separate, shown and not ordered on:
-a **witness** (a second party's row; no row is signed, so no claim has one), `recants`,
-`supersedes` and `withdraws` (none exist), a **checked proof** (no row cites a Lean file),
-**planted faults** (the row does not carry a plant count). Kind (floor, bound, closure, price),
-basis, status and standing are shown with a legend, not ranked: the standard does not rank them.
+A chain runs: question (a task) → use (role, why) → statement (says, when, found, harvested,
+strength, kind) → its comparisons (rule, expected, sealed before/after/unknown, met/missed/unclear
+or the verdict where no answer was favoured, runs planned and finished) → links with statements of
+other experiments (repeats, supports and tests on one side; qualifies, corrects and contradicts on
+the other) → evidence by digest.
+
+The evidence step covers these files:
+- the experiment record, which must hash as named;
+- the report at the source line, and the plans and stake files by digest, rehashed in the tree;
+- whether the numbers on the statement's line were found in a kept file (`traced.tsv`; a match is
+  firm when its chance is at most 0.05, or when it shares words);
+- whether the experiment was run again (`experiments/ID.json`, `rerun`);
+- which of the seven things `bank.tsv` finds;
+- whether a `holon:claim` row in `claims.json` cites the same report. This is noted only, as one
+  more kind of ground.
 
 ## The ordering rule
 
-Lexicographic, each key "yes before no" or "more before fewer": holds now; staked before the
-run; reproduced by a CI gate; cited by the case; number of record files; then holon id and read
-as written. No weights and no combined score. Every block prints its keys, and the output
-states the rule.
+Lexicographic, with no weights. These keys are the lead's seven, with two the format adds, at
+places tested against the data:
 
-## Latest state
+1. Nothing about it waits for a person: no comparison, link or tie of it is in the disputed lists.
+   This is HARVEST: "an objection that nobody has checked holds the statement back".
+2. No statement of another experiment corrects or contradicts it.
+3. Its strength: proved, then measured, then open, then wager.
+4. A comparison of its own rule is sealed before and met.
+5. The experiment was run again and still holds.
+6. A statement of a different experiment repeats it, supports it or tests it.
+7. Every number on its line was found firmly in a kept file.
+8. Every evidence digest it names matches the tree today.
+9. Its use role for the task shown: premise or test, then limit, then lesson, then background, then
+   no use.
 
-The tool reads the tree it is run in: it prints the commit, whether the tree has uncommitted
-changes, the sha256 of `claims.json`, and the line `holonc.py --check` prints. It hashes every
-resolved file again and lists any reference whose file is missing or changed.
+Ties go to more agreeing links, then id. On the data, key 1 leaves 3,554 of 3,958 statements. Key 2
+leaves 3,948 and key 3 leaves 3,013 measured. Key 4 is met by 661 and key 6 by 829. Keys 1 to 4 and
+6 together are met by 144. Each chain prints its keys in words.
 
-## What is outside the rows
+Shown beside each chain, never hidden: missed rules, qualifies, corrects and contradicts links,
+disputed items, comparisons sealed after or unknown, and numbers not found.
 
-Closed campaigns in `CAMPAIGNS.md` ("Closed, with their records") give a record per campaign;
-the tool counts those whose record is among no row's evidence, under its own heading, as
-**not CEG-backed**. Open campaigns' reads (today's speed-lane reads among them) have no record
-column, so they are not counted, and the output says so. The Lean end-to-end chain and its
-audit (`END_TO_END_AUDIT_M4.md`, on `docs/f10-audit`, not in this tree) are not claim rows and
-are not read.
+## Latest state and freshness
+
+The header gives:
+- the CIRISStudy commit, the tree's commit, and the commit the store was read at;
+- the latest `harvested` day;
+- the digest counts: matching, changed and missing.
+
+Reports in the tree that match `source.json`'s report patterns, and are absent from the store's
+experiments or differ from their `report_sha256`, are listed as "not harvested yet". None of them is
+given a chain.
 
 ## Output
 
-Terminal: header, ordering rule, the top 12 chains (`--all`, `--holon <id>`, `--task <GANTT
-id>`), then what is not covered. `--json`: everything. `--html <out>`: one self-contained page,
-summary table, each chain expandable, a filter box, light and dark. `tools/evidence/test.mjs`
-runs on a fixture: a resolved chain, a missing file, a changed file, a pending claim, the order.
+The first screen goes by milestone, then by task: M4's 35 in plan order first. Each task gets one
+line: what is on record (uses by role, statements, rules on its path, met at most, missed, waiting).
+Under it go its two strongest chains, one line each, and the main thing against it or owed. A task
+with nothing says so.
+
+- `--all`: every milestone.
+- `--task <id>`: full chains for one task.
+- `--question <id>`: the same, by the id a question has in the store.
+- `--json`: everything.
+- `--html <out>`: one self-contained page, expandable per task and per chain, with a filter, in light
+  and dark, readable on a phone.
+
+`tools/evidence/test.mjs` runs on a small fixture store. It checks:
+- a resolved chain;
+- a missing file and a changed file;
+- a disputed item;
+- a harvested statement never shown as a prediction;
+- `met` shown as "at most";
+- the order;
+- a report not harvested yet.

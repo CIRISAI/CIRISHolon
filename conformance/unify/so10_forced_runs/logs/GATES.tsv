@@ -1,0 +1,10 @@
+gate	plant	result	plant result	log	note
+G1-local run 1	P-G1	GREEN (exit 0, 0 errors, 0 sorry; 265 s; peak 7.9 GB)	CONVICTED (draft-3 owed file: 10 sorry)	G1_run1.log; PG1_plant.log	run 1 against the step-3 draft olean folder; two earlier assemblies of the frozen file failed (G1_run1_attempt1.log, G1_run1_attempt2.log) before the namespace-scoped heartbeat option; olean sha256 e9187f9f...f19ead
+G1-local run 2	P-G1	GREEN (exit 0, 0 errors, 0 sorry; 251 s)	(as above)	G1_draftfresh.log; G1_run2.log	draft olean rebuilt from source into a fresh scratch folder (187 s); frozen olean byte-identical to run 1 (e9187f9f...f19ead)
+G1-CI	none	NOT RUN (CI not run: needs the session lead's push)	none	-	gates nothing
+G2 AXIOM	P-G2	GREEN (104 + 72 declarations sorry-free, standard axioms; every section-3 theorem pinned)	CONVICTED (prefix_independent: sorryAx)	G2_gate.log; PG2_plant.log	scratch copy of Audit/AxiomAudit.lean lines 1-111
+G3 PLANTS run 1	PD1-PD6	RED (PD3, PD4 not convicted by the runner as first written)	PD1, PD2, PD5, PD6 convicted	G3_plants_run1.log; G3_PD4_diagnostic.log	fixed by amendment 1 (SO10_FORCED_AMEND1.md, committed alone), runner updated after it
+G3 PLANTS run 2	PD1-PD6	GREEN (6 of 6 convicted under amendment 1)	PD1 3/3 (a); PD2 3/3 (a); PD3 1/1 (b); PD4 1/2 (c, count_af_chiral; lone_word_not_afc not reached); PD5 1/1 (a); PD6 1/1 (a)	G3_plants_run2.log	(a) error in it, (b) sorryAx after elaboration, (c) truncation at an unpositioned stop
+G4 SIGNATURE AND BODY	P-G4	GREEN (112 declarations compared, 10 sorry replaced, 0 differences, both pins equal; 13 added theorems, 1 added import, 1 standalone option listed)	CONVICTED (1 difference: parityBit body)	G4_gate.log; PG4_plant.log	
+G5 SECOND INSTRUMENT	P-G5	NOT RUN (second.mjs not written: brief placed, RETURN.md absent)	NOT RUN	-	brief at the forward study's scratch second/BRIEF.md
+G6 NOT-THE-TARGET	P-G6, P-G6b	GREEN (106 theorems walked, 0 refused)	P-G6 CONVICTED (1 refusal: smGen, qnList); P-G6b CONVICTED (af_chiral_iff closure holds hyper12 and isospin4)	G6_inputs.log	

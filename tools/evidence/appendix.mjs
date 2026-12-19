@@ -260,9 +260,9 @@ export function renderAppendix(X, { command = null } = {}) {
   if (X.missing) return [X.missing];
   const L = [];
   const fn = fNum(X);
-  L.push(`*Tables generated at repository commit \`${X.commit ? X.commit.slice(0, 12) : "unknown"}\`${X.dirty ? " (with changes not committed)" : ""}, the archived snapshot this paper cites${command ? `, by \`${command}\`` : ""}.*`, "");
-  // F
+  // F, headed by the line that says the four appendices are generated, by which command, at which commit
   L.push("## Appendix F. Formal verification", "");
+  L.push(`*Appendices F, C, P and D are generated${command ? ` by \`${command}\`` : ""} at repository commit \`${X.commit ? X.commit.slice(0, 12) : "unknown"}\`${X.dirty ? " (with changes not committed)" : ""}, the archived snapshot this paper cites. They are pasted unedited.*`, "");
   L.push(`Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no \`sorry\` in its code and its module is in the root import list that CI builds. Axioms are those the audit \`${X.audit.file}\` pins by name, those a printed table records, or the audit's namespace sweep (${X.audit.swept.join(", ") || "none"}), which fails the build on any axiom outside \`propext\`, \`Classical.choice\` and \`Quot.sound\`.`, "");
   L.push("| | result | statement | Lean declaration | module | status | axioms |", "|---|---|---|---|---|---|---|");
   for (const f of X.F) {

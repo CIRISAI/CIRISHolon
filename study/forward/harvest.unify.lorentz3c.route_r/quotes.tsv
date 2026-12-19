@@ -1,0 +1,128 @@
+record	quote	file	line
+harvest.unify.lorentz3c.route_r.price_l2	| level 2 | 11,400,000 | `0.0204695950` | `0.0204696000` | `0.0204695958` |	conformance/unify/LORENTZ3C_ROUTE_R.md	16
+harvest.unify.lorentz3c.route_r.price_l3	| level 3 | 60,450,624 | `0.0205132497` | `0.0205132448` | `0.0205132440` |	conformance/unify/LORENTZ3C_ROUTE_R.md	17
+harvest.unify.lorentz3c.route_r.band_price	**the band price, `X_F = 0.02051`** (per unit of the coupling, at the stake's readout point).	conformance/unify/LORENTZ3C_ROUTE_R.md	12
+harvest.unify.lorentz3c.route_r.band_price	number, the same along the three axes, with no regulator in it:	conformance/unify/LORENTZ3C_ROUTE_R.md	10
+harvest.unify.lorentz3c.route_r.pieces	the PV integral is `-6.13551`, the origin's constant	conformance/unify/LORENTZ3C_ROUTE_R.md	19
+harvest.unify.lorentz3c.route_r.pieces	`1 / (24 pi^2) = 0.0042217`, the volume of `F` `4.959683181`.	conformance/unify/LORENTZ3C_ROUTE_R.md	20
+harvest.unify.lorentz3c.route_r.setting	One setting of `-0.02051` times the coupling	conformance/unify/LORENTZ3C_ROUTE_R.md	20
+harvest.unify.lorentz3c.route_r.setting	cancels it. The setting and the readout point are put in; the region is not.	conformance/unify/LORENTZ3C_ROUTE_R.md	21
+harvest.unify.lorentz3c.route_r.units	`c_e - c_gamma = kappa alpha / pi`, a positive shift a slower electron): `kappa = -4 pi^2 X_F = -0.810`, and	conformance/unify/LORENTZ3C_ROUTE_R.md	24
+harvest.unify.lorentz3c.route_r.units	`c_e - c_gamma = -2.45e-3` at `alpha = 1/105` before the setting. The single frame's electron alone is	conformance/unify/LORENTZ3C_ROUTE_R.md	25
+harvest.unify.lorentz3c.route_r.units	`kappa = -3.063` (`LORENTZ1_RESULTS.md`), and with its partners `-6.5584` (`LORENTZ2_RESULTS.md`).	conformance/unify/LORENTZ3C_ROUTE_R.md	26
+harvest.unify.lorentz3c.route_r.nodes36	The beat's 36 nodes are solved exactly (`geometry/NODES.md`). A	conformance/unify/LORENTZ3C_ROUTE_R.md	30
+harvest.unify.lorentz3c.route_r.log_sources	logarithm needs the photon soft and the walk matrix at `-l` equal to `+1`: the origin and the six axis	conformance/unify/LORENTZ3C_ROUTE_R.md	31
+harvest.unify.lorentz3c.route_r.log_sources	points `+-(2 pi / 3) e_a`, nowhere else in the zone.	conformance/unify/LORENTZ3C_ROUTE_R.md	32
+harvest.unify.lorentz3c.route_r.axis_residue_form	Each gives `G_A = (4 sqrt 3 - 9)(9 ln 3 - 4) / 8 = -1.5247157` and	conformance/unify/LORENTZ3C_ROUTE_R.md	33
+harvest.unify.lorentz3c.route_r.axis_residue_form	`G_delta = -(0.1056761, 1.2657300, 1.8032305)` in units of `1 / (16 pi^2)`, cycled with the axis	conformance/unify/LORENTZ3C_ROUTE_R.md	34
+harvest.unify.lorentz3c.route_r.axis_residue_sphere	(`geometry/RESIDUE1.md`); the sphere gate CG6 measured `-1.52471` and `-(0.10568, 1.26572, 1.80322)`.	conformance/unify/LORENTZ3C_ROUTE_R.md	35
+harvest.unify.lorentz3c.route_r.origin_none	**The origin carries none.** There the two cones are one cone and the vertices are the Ward limit:	conformance/unify/LORENTZ3C_ROUTE_R.md	37
+harvest.unify.lorentz3c.route_r.origin_none	the local integrand is a pure quadrupole and its angular average is zero. What is left is the constant	conformance/unify/LORENTZ3C_ROUTE_R.md	38
+harvest.unify.lorentz3c.route_r.origin_none	`(2/3 + ln[kappa^2 / (xi^2 + (3 p)^2)]) / (16 pi^2)`; the stake's readout `3, 1.8, 0.8` makes the logarithm zero.	conformance/unify/LORENTZ3C_ROUTE_R.md	39
+harvest.unify.lorentz3c.route_r.band_holds_origin	**The first band holds only the origin.** The photon's phase reaches the top of its band on the fold	conformance/unify/LORENTZ3C_ROUTE_R.md	40
+harvest.unify.lorentz3c.route_r.band_holds_origin	`s = 0`; the region inside it is fixed by the photon alone (`geometry/REGION.md`, found by two	conformance/unify/LORENTZ3C_ROUTE_R.md	41
+harvest.unify.lorentz3c.route_r.band_holds_origin	agents and a reviewer independently). The six points `+-(pi / 3) e_a` on its boundary are integrable.	conformance/unify/LORENTZ3C_ROUTE_R.md	42
+harvest.unify.lorentz3c.route_r.frame_same_rule	For the single frame's photon the same rule gives the zone, LORENTZ-1Q's cut.	conformance/unify/LORENTZ3C_ROUTE_R.md	43
+harvest.unify.lorentz3c.route_r.axes_agree_why	**The axes agree.** Moving the beat's last frame to the front conjugates the self-energy and adds a	conformance/unify/LORENTZ3C_ROUTE_R.md	44
+harvest.unify.lorentz3c.route_r.axes_agree_why	term whose three cycled copies cancel point by point (`geometry/RESIDUE3.md`).	conformance/unify/LORENTZ3C_ROUTE_R.md	45
+harvest.unify.lorentz3c.route_r.cg5	| CG5 the cell | 1,000,000 points, 0 disagreements; volume `8.191859062888`, `0.033025` of the zone |	conformance/unify/LORENTZ3C_ROUTE_R.md	51
+harvest.unify.lorentz3c.route_r.cg6	| CG6 the sphere | `G_delta = 0` at the origin, the four off-axis points and the eight corners; pass |	conformance/unify/LORENTZ3C_ROUTE_R.md	52
+harvest.unify.lorentz3c.route_r.cg7	| CG7 Ward | `1.3e-15` on the three lists; pass |	conformance/unify/LORENTZ3C_ROUTE_R.md	53
+harvest.unify.lorentz3c.route_r.cg7b	| CG7b reversal | A, B `1.67`; mirrored links `1.7e-15`: S4's bar is `N` (amendment 1) |	conformance/unify/LORENTZ3C_ROUTE_R.md	54
+harvest.unify.lorentz3c.route_r.cg9	| CG9 soft points | `w_B(2 k_n) <= 6e-8`; `w_B >= 0.508` on the cube away from `0`; pass |	conformance/unify/LORENTZ3C_ROUTE_R.md	55
+harvest.unify.lorentz3c.route_r.rg2	| RG2 route R's resolution | `e_R = 4.4e-5`, bar `5e-4`; pass |	conformance/unify/LORENTZ3C_ROUTE_R.md	56
+harvest.unify.lorentz3c.route_r.rg3	| RG3 route R's axes | agree to `6e-9`; pass |	conformance/unify/LORENTZ3C_ROUTE_R.md	57
+harvest.unify.lorentz3c.route_r.rule_test	| route R's rule on test functions | volume and `1/(r^2 + 0.01)` to `1e-9`, a `1/d^2` peak on the boundary to `2e-6` relative between the top levels |	conformance/unify/LORENTZ3C_ROUTE_R.md	58
+harvest.unify.lorentz3c.route_r.rg1	RG1 holds by construction: the evaluator calls the Rust referee itself, not a port.	conformance/unify/LORENTZ3C_ROUTE_R.md	60
+harvest.unify.lorentz3c.route_r.ladder_off_stake	| `0.1` | `-0.01060189` | `-0.01138422` | `-0.01143817` |	conformance/unify/LORENTZ3C_ROUTE_R.md	68
+harvest.unify.lorentz3c.route_r.ladder_off_stake	| `0.05` | `-0.00063620` | `-0.00099908` | `-0.00102463` |	conformance/unify/LORENTZ3C_ROUTE_R.md	69
+harvest.unify.lorentz3c.route_r.ladder_off_stake	| `0.025` | `0.00710591` | `0.00698529` | `0.00697457` |	conformance/unify/LORENTZ3C_ROUTE_R.md	70
+harvest.unify.lorentz3c.route_r.ladder_off_stake	| `0.0125` | `0.01250153` | `0.01246734` | `0.01246342` |	conformance/unify/LORENTZ3C_ROUTE_R.md	71
+harvest.unify.lorentz3c.route_r.ladder_fit	A fit `X + a mu ln(1 / mu) + c mu` gives `X = 0.02049` from the first three and `0.02094` from the last three	conformance/unify/LORENTZ3C_ROUTE_R.md	73
+harvest.unify.lorentz3c.route_r.ladder_fit	with `a = -0.16`. Amendment 3's S12 wrote the coefficient as `+0.60`; it stands as staked and is read on	conformance/unify/LORENTZ3C_ROUTE_R.md	75
+harvest.unify.lorentz3c.route_r.s12_stands	with `a = -0.16`. Amendment 3's S12 wrote the coefficient as `+0.60`; it stands as staked and is read on	conformance/unify/LORENTZ3C_ROUTE_R.md	75
+harvest.unify.lorentz3c.route_r.s12_stands	the lane's ladder.	conformance/unify/LORENTZ3C_ROUTE_R.md	76
+harvest.unify.lorentz3c.route_r.not_run	(amendment 3) and of the gates run so far. The regulator ladder on the GPU lane (arms N, K, V, F, the	conformance/unify/LORENTZ3C_ROUTE_R.md	4
+harvest.unify.lorentz3c.route_r.not_run	plants, S11 and S12) is not yet run; the campaign's outcome is read when it is.	conformance/unify/LORENTZ3C_ROUTE_R.md	5
+harvest.unify.lorentz3c.route_r.ladder_owed	plants, S11 and S12) is not yet run; the campaign's outcome is read when it is.	conformance/unify/LORENTZ3C_ROUTE_R.md	5
+harvest.unify.lorentz3c.route_r.counts_units	In units of `1 / (16 pi^2)` the band price at the third resolution is `3.23932`. With the origin's	conformance/unify/LORENTZ3C_ROUTE_R.md	86
+harvest.unify.lorentz3c.route_r.counts_units	share `2/3` added back and divided by `ln 3`, the coefficient is `3.54911` at the second resolution and	conformance/unify/LORENTZ3C_ROUTE_R.md	87
+harvest.unify.lorentz3c.route_r.counts_units	`3.55538` at the third. `2^5 / 3^2 = 32/9 = 3.55556`. The reading is	conformance/unify/LORENTZ3C_ROUTE_R.md	88
+harvest.unify.lorentz3c.route_r.counts_reading	16 pi^2 X_F = (2^5 / 3^2) ln 3 - 2/3,    X_F = (16 ln 3 - 3) / (72 pi^2) = 0.0205144,	conformance/unify/LORENTZ3C_ROUTE_R.md	90
+harvest.unify.lorentz3c.route_r.counts_reading	that is, a band integral of `-(16/9) pi ln 3 = -6.135808`. It stands or falls on the fourth resolution	conformance/unify/LORENTZ3C_ROUTE_R.md	92
+harvest.unify.lorentz3c.route_r.other_walk_owed	(the integral between `-6.1360` and `-6.1356`) and on a walk with a different count of sub-steps,	conformance/unify/LORENTZ3C_ROUTE_R.md	93
+harvest.unify.lorentz3c.route_r.other_walk_owed	whose price is to be written down from its counts before it is run. Where the number is made: `91.5 %`	conformance/unify/LORENTZ3C_ROUTE_R.md	94
+harvest.unify.lorentz3c.route_r.where_made	whose price is to be written down from its counts before it is run. Where the number is made: `91.5 %`	conformance/unify/LORENTZ3C_ROUTE_R.md	94
+harvest.unify.lorentz3c.route_r.where_made	of the integral in the layer `r > 1` where the band ends, `35 %` beside the six points where the fold	conformance/unify/LORENTZ3C_ROUTE_R.md	95
+harvest.unify.lorentz3c.route_r.where_made	meets the axes; the integral gives `0.024736` and the origin's share takes `0.004222`.	conformance/unify/LORENTZ3C_ROUTE_R.md	96
+harvest.unify.lorentz3c.route_r.l4_integral	**The fourth resolution (2026-12-03, `lorentz3c_runs/route_r/routeR_L4.txt`, 95,551,488 points).** The band	conformance/unify/LORENTZ3C_ROUTE_R.md	98
+harvest.unify.lorentz3c.route_r.l4_integral	integral is `-6.1356495`, `-6.1356483`, `-6.1356481` on the three axes: inside `-6.1360` to `-6.1356`. The	conformance/unify/LORENTZ3C_ROUTE_R.md	99
+harvest.unify.lorentz3c.route_r.l4_price	price is `0.0205137979`, `0.0205137930`, `0.0205137922`, and the coefficient of `ln 3` is `3.555463`, against	conformance/unify/LORENTZ3C_ROUTE_R.md	100
+harvest.unify.lorentz3c.route_r.l4_coeff	price is `0.0205137979`, `0.0205137930`, `0.0205137922`, and the coefficient of `ln 3` is `3.555463`, against	conformance/unify/LORENTZ3C_ROUTE_R.md	100
+harvest.unify.lorentz3c.route_r.l4_coeff	`32/9 = 3.555556`: a gap of `9.3e-5`, down from `1.7e-4` at the third resolution and `6.4e-3` at the second.	conformance/unify/LORENTZ3C_ROUTE_R.md	101
+harvest.unify.lorentz3c.route_r.two_sides	This rule approaches the reading from above (`-6.12468`, `-6.13551`, `-6.13565`); the second instrument's own	conformance/unify/LORENTZ3C_ROUTE_R.md	102
+harvest.unify.lorentz3c.route_r.two_sides	integral approaches it from below (`-6.14191`, `-6.13887`, `-6.13734` at its three angular levels). The	conformance/unify/LORENTZ3C_ROUTE_R.md	103
+harvest.unify.lorentz3c.route_r.two_sides	reading's `-6.135808` lies between the two. The last step of this rule (`1.4e-4`) is smaller than what is	conformance/unify/LORENTZ3C_ROUTE_R.md	104
+harvest.unify.lorentz3c.route_r.not_pinned	reading's `-6.135808` lies between the two. The last step of this rule (`1.4e-4`) is smaller than what is	conformance/unify/LORENTZ3C_ROUTE_R.md	104
+harvest.unify.lorentz3c.route_r.not_pinned	left (`1.6e-4`), so the fourth resolution passes the test set for it and does not yet pin the coefficient	conformance/unify/LORENTZ3C_ROUTE_R.md	105
+harvest.unify.lorentz3c.route_r.not_pinned	to `1e-5`.	conformance/unify/LORENTZ3C_ROUTE_R.md	106
+harvest.unify.lorentz3c.route_r.rg4	The mirrored-links image of the reversed beat (amendment 4, gate RG4) at the second resolution:	conformance/unify/LORENTZ3C_ROUTE_R.md	108
+harvest.unify.lorentz3c.route_r.rg4	`0.0204695949`, `0.0204695953`, `0.0204696006`, the forward beat's three values with two axes exchanged,	conformance/unify/LORENTZ3C_ROUTE_R.md	109
+harvest.unify.lorentz3c.route_r.rg4	to `5e-9` against a bar of `1e-7`. Met.	conformance/unify/LORENTZ3C_ROUTE_R.md	110
+harvest.unify.lorentz3c.route_r.cg7b_residual	| CG7b reversal | A, B `1.67`; mirrored links `1.7e-15`:	conformance/unify/LORENTZ3C_ROUTE_R.md	54
+harvest.unify.lorentz3c.route_r.cg7b_residual	| transposed (A), scalar links after each frame, as the run uses them | `1.67` |	conformance/unify/LORENTZ3C_AMEND1.md	16
+harvest.unify.lorentz3c.route_r.cg7b_residual	| adjoint (B), the same links | `1.67` |	conformance/unify/LORENTZ3C_AMEND1.md	17
+harvest.unify.lorentz3c.route_r.cg7b_residual	| transposed, scalar links mirrored with the frames | `1.7e-15` |	conformance/unify/LORENTZ3C_AMEND1.md	18
+harvest.unify.lorentz3c.route_r.cg7b_residual	CG7b's residual, the smaller of A and B, does not pass.	conformance/unify/LORENTZ3C_AMEND1.md	20
+harvest.unify.lorentz3c.route_r.cg7b_residual	photon W of each list, at 20 fixed `(z, p, l)`: `<= 1e-12`. It decides S4's bar.	conformance/unify/LORENTZ3C_STAKE.md	148
+harvest.unify.lorentz3c.route_r.cg7b_ruling	## 1. CG7b is a check that picks S4's bar; it is not a gate whose failure ends the reading	conformance/unify/LORENTZ3C_AMEND1.md	6
+harvest.unify.lorentz3c.route_r.cg7b_ruling	The stake calls CG7b a gate, and S4 says what follows "if CG7b passes" and what follows "if it does	conformance/unify/LORENTZ3C_AMEND1.md	8
+harvest.unify.lorentz3c.route_r.cg7b_ruling	not". Outcome Z1 says "a gate fails". Read to the letter, a failed CG7b would end the reading and S4's	conformance/unify/LORENTZ3C_AMEND1.md	9
+harvest.unify.lorentz3c.route_r.cg7b_ruling	second case could never apply. S4's text is the intent: CG7b decides S4's bar and nothing else.	conformance/unify/LORENTZ3C_AMEND1.md	10
+harvest.unify.lorentz3c.route_r.cg7b_ruling	integral of the run. Only the pointwise gates CG5, CG7, CG7b and CG9 had been run when this was written.	conformance/unify/LORENTZ3C_AMEND1.md	4
+harvest.unify.lorentz3c.route_r.cg7b_ruling	- **Z1 no reading.** A gate (S1 included) fails, a plant does not return as stated, or arm K or arm V	conformance/unify/LORENTZ3C_STAKE.md	205
+harvest.unify.lorentz3c.route_r.cg7b_ruling	stake's shared gates (CG1, CG1v, CG2, CG2b, CG5 to CG7, CG9, S1) decide both Z1 and F1.	conformance/unify/LORENTZ3C_AMEND2.md	45
+harvest.unify.lorentz3c.route_r.cg7b_s4_bar	S4's bar is `N` (amendment 1) |	conformance/unify/LORENTZ3C_ROUTE_R.md	54
+harvest.unify.lorentz3c.route_r.cg7b_s4_bar	So, by S4's own second case: **S4's bar is `N`.** The reversed beat is run with the links as staked.	conformance/unify/LORENTZ3C_AMEND1.md	25
+harvest.unify.lorentz3c.route_r.rg1_by_construction	RG1 holds by construction: the evaluator calls the Rust referee itself, not a port.	conformance/unify/LORENTZ3C_ROUTE_R.md	60
+harvest.unify.lorentz3c.route_r.rg1_by_construction	finite-difference derivatives of a port of `sigma_total_band` that agrees with the Rust referee to	conformance/unify/LORENTZ3C_AMEND3.md	26
+harvest.unify.lorentz3c.route_r.rg1_by_construction	`1e-12` at 100 fixed points (gate RG1).	conformance/unify/LORENTZ3C_AMEND3.md	27
+harvest.unify.lorentz3c.route_r.band_origin_only	**The first band holds only the origin.**	conformance/unify/LORENTZ3C_ROUTE_R.md	40
+harvest.unify.lorentz3c.route_r.band_origin_only	It holds the soft point `l = 0` and no other; the six points `+-(pi / 3) e_a` lie on its boundary.	conformance/unify/LORENTZ3C_AMEND2.md	28
+harvest.unify.lorentz3c.route_r.band_origin_only	- Contents: soft point `0` only.	conformance/unify/lorentz3c_runs/REPORT4.md	10
+harvest.unify.lorentz3c.route_r.region_by_photon	The photon's phase reaches the top of its band on the fold	conformance/unify/LORENTZ3C_ROUTE_R.md	40
+harvest.unify.lorentz3c.route_r.region_by_photon	`s = 0`; the region inside it is fixed by the photon alone (`geometry/REGION.md`, found by two	conformance/unify/LORENTZ3C_ROUTE_R.md	41
+harvest.unify.lorentz3c.route_r.region_by_photon	agents and a reviewer independently).	conformance/unify/LORENTZ3C_ROUTE_R.md	42
+harvest.unify.lorentz3c.route_r.boundary_integrable	The six points `+-(pi / 3) e_a` on its boundary are integrable.	conformance/unify/LORENTZ3C_ROUTE_R.md	42
+harvest.unify.lorentz3c.route_r.boundary_integrable	## 2. The resonance on the boundary: integrable, no new logarithm, already present in arm K	conformance/unify/lorentz3c_runs/REPORT4.md	13
+harvest.unify.lorentz3c.route_r.axis_residue_seen	- LORENTZ-1R's sphere measurement (`64 x 128`) under photon W at the photon's soft points in the zone:	conformance/unify/LORENTZ3C_STAKE.md	26
+harvest.unify.lorentz3c.route_r.axis_residue_seen	at each of the six axis points	conformance/unify/LORENTZ3C_STAKE.md	27
+harvest.unify.lorentz3c.route_r.axis_residue_seen	`(+-2 pi / 3, 0, 0)` and permutations `G_delta = -(0.10568, 1.26572, 1.80322)`, the first on the point's	conformance/unify/LORENTZ3C_STAKE.md	28
+harvest.unify.lorentz3c.route_r.axis_residue_seen	own axis and the other two cycled; the sum is `-6.349` on each axis.	conformance/unify/LORENTZ3C_STAKE.md	29
+harvest.unify.lorentz3c.route_r.disclosure_runs	The agent that built the GPU lane ran the beat over arm V's cell (as a weight on the integrand, not	conformance/unify/LORENTZ3C_AMEND1.md	29
+harvest.unify.lorentz3c.route_r.disclosure_runs	by the tetrahedra the stake requires) without being asked and against instruction: photons W and B at	conformance/unify/LORENTZ3C_AMEND1.md	30
+harvest.unify.lorentz3c.route_r.disclosure_runs	`mu = 0.2, 0.1, 0.05, 0.025, 0.0125` (none a staked regulator), started 18:15:13 and finished 18:23:54,	conformance/unify/LORENTZ3C_AMEND1.md	31
+harvest.unify.lorentz3c.route_r.disclosure_runs	before the freeze; and photon W at `mu = 0.00625` (`k = 5`), at piece tolerance `1e-3`, started 18:23:54	conformance/unify/LORENTZ3C_AMEND1.md	32
+harvest.unify.lorentz3c.route_r.disclosure_runs	and finished 18:28:07, 84 seconds after the freeze.	conformance/unify/LORENTZ3C_AMEND1.md	33
+harvest.unify.lorentz3c.route_r.disclosure_runs	`set_aside` (the agent's unrequested cell rows, amendment 1).	conformance/unify/LORENTZ3C_ROUTE_R.md	81
+harvest.unify.lorentz3c.route_r.disclosure_rows_read	The stake's author had seen none of them when the	conformance/unify/LORENTZ3C_AMEND1.md	33
+harvest.unify.lorentz3c.route_r.disclosure_rows_read	stake was frozen, and stopped the run at 18:31 on finding it. The rows were then read. Photon W, cell,	conformance/unify/LORENTZ3C_AMEND1.md	34
+harvest.unify.lorentz3c.route_r.disclosure_rows_read	`delta` (mean of the axes): `0.0320, 0.0842, 0.1373, 0.1735, 0.1939`, and `0.20407` at `k = 5`.	conformance/unify/LORENTZ3C_AMEND1.md	35
+harvest.unify.lorentz3c.route_r.disclosure_ruling	The stake's sentence "No integral over a staked region at a staked regulator beyond those listed in	conformance/unify/LORENTZ3C_AMEND1.md	37
+harvest.unify.lorentz3c.route_r.disclosure_ruling	section 0 was made before this freeze" stands for its author's knowledge and for completed integrals;	conformance/unify/LORENTZ3C_AMEND1.md	38
+harvest.unify.lorentz3c.route_r.disclosure_ruling	one was in progress. S3 predicts no value for arm V, so nothing staked rests on these rows. They are	conformance/unify/LORENTZ3C_AMEND1.md	39
+harvest.unify.lorentz3c.route_r.disclosure_ruling	kept in `lorentz3c_runs/set_aside/` and are not the run's reading.	conformance/unify/LORENTZ3C_AMEND1.md	40
+harvest.unify.lorentz3c.route_r.disclosure_ruling	No integral over a staked region at a staked regulator beyond those listed in section 0 was made	conformance/unify/LORENTZ3C_STAKE.md	5
+harvest.unify.lorentz3c.route_r.ln3_cone	The electron's cone there is three times as wide across as the photon's: the `ln 3`.	conformance/unify/LORENTZ3C_ROUTE_R.md	36
+harvest.unify.lorentz3c.route_r.control_nodes	- **The control list's nodes.** An exact solution of the node equations finds that `control_list()` has	conformance/unify/LORENTZ3C_AMEND2.md	67
+harvest.unify.lorentz3c.route_r.control_nodes	16 isolated nodes and two curves in the plane `k_0 = 0` (`cos k_1 cos k_2 = +-1/2`); `node_list` returns	conformance/unify/LORENTZ3C_AMEND2.md	68
+harvest.unify.lorentz3c.route_r.control_nodes	66 points because it samples the curves.	conformance/unify/LORENTZ3C_AMEND2.md	69
+harvest.unify.lorentz3c.route_r.control_nodes	8. CONTROL (control_list): the node set is NOT discrete. PROVED (Singular, `control.out`): zero set = 16 isolated points plus two real CURVES.	conformance/unify/lorentz3c_runs/geometry/NODES.md	34
+harvest.unify.lorentz3c.route_r.cp4_stands	Their soft images satisfy `cos(l_1 / 2) cos(l_2 / 2) = +-1/2`,	conformance/unify/LORENTZ3C_AMEND2.md	69
+harvest.unify.lorentz3c.route_r.cp4_stands	which no point of arm K's cube does (there the product is `0.75` or more). CP4 stands as staked.	conformance/unify/LORENTZ3C_AMEND2.md	70
+harvest.unify.lorentz3c.route_r.residue2_conditional	THEOREM, conditional on one identity that is verified numerically but not proved symbolically (D, section 3), and on the node list of geo/nodes.	conformance/unify/lorentz3c_runs/geometry/RESIDUE2.md	11
+harvest.unify.lorentz3c.route_r.residue2_conditional	- Identity D is verified (6e-8 relative, 30 points) but not derived.	conformance/unify/lorentz3c_runs/geometry/RESIDUE2.md	122
+harvest.unify.lorentz3c.route_r.residue2_conditional	A local analysis made after the freeze (exploration; to be banked with the records) concludes that on a	conformance/unify/LORENTZ3C_AMEND3.md	7
+harvest.unify.lorentz3c.route_r.residue2_coefficient	The correction is delta_j(mu) = X + 0.60 mu ln(1/mu) + O(mu), the same on the three axes;	conformance/unify/lorentz3c_runs/geometry/RESIDUE2.md	18
+harvest.unify.lorentz3c.route_r.residue2_coefficient	- The 2/3 on the regulator circle and the value 0.6 of the mu ln mu coefficient are numerical, with 1e-7 and 1e-3.	conformance/unify/lorentz3c_runs/geometry/RESIDUE2.md	124
+harvest.unify.lorentz3c.route_r.residue2_coefficient	and the six points `+-(pi / 3) e_a` on its boundary, `delta_j(mu) = X + 0.60 mu ln(1 / mu) + O(mu)` with one `X`	conformance/unify/LORENTZ3C_AMEND3.md	9

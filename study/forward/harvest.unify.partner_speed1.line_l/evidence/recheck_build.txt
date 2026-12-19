@@ -1,0 +1,23 @@
+harvest recheck of SPEC_PARTNER_SPEED_L section 0, 2026-12-18: build_psl.sh's steps (ca95cba0) made by hand in a scratch folder outside the tree; base from git archive 2ecae604, psl/ from git archive ca95cba0; wat2wasm 1.0.41, node v26.3.0
+kernel_h8.wasm at 2ecae604 sha256=91e5f2a664849f599fed2a6ec768c81a0b3feb5293eb0345e138b555ce5d92db
+base: section 1 (type) 602 B equal
+base: section 3 (function) 343 B equal
+base: section 5 (memory) 6 B equal
+base: section 6 (global) 1982 B equal
+base: section 7 (export) 1398 B equal
+base: section 10 (code) 58447 B equal
+base: section 11 (data) 78531 B equal
+OK
+base check exit 0
+fork: section 1 (type) 76 -> 84 entries, the base's 76 first and equal
+fork: section 3 (function) 341 -> 365 entries, the base's 341 first and equal
+fork: section 6 (global) 233 -> 240 entries, the base's 233 first and equal
+fork: section 7 (export) 118 -> 126 entries, the base's 118 first and equal
+fork: code 341 -> 365 bodies, the base's 341 byte-equal
+fork: memory 502 pages, min = max
+fork: section 11 (data) equal
+OK
+fork check exit 0
+size_bytes=144141
+rebuilt fork sha256=0732b654c678851bddff26b91c34c3cfac0b0be91421d6afbe9996dc6107df91
+committed kernel_psl.wasm (ca95cba0) sha256=0732b654c678851bddff26b91c34c3cfac0b0be91421d6afbe9996dc6107df91

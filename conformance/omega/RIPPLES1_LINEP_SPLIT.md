@@ -73,7 +73,8 @@ tree over all its blocks (`ripples1_host.rs:262`), so it checks the combination 
 **G-SPLIT** (off every staked point; on the kernel route of the venue draft, `conformance/omega/RIPPLES_VENUE.md`): a phase with
 line P's 180-spec layout at `L = 96` (the pins' box, `SPEC_S1X_AMEND7.md`, section 6), `m` in `{1, 2, 4, 8, 16}`, `T` drawn by L1's
 generator, seed `0x5358_2026`, in `[0.05, 0.5]`. Run (a) unsplit, (b) split A in 12 parts. And at `L = 128` (`2^11` blocks, off
-point), (c) unsplit, (d) split B with `c = 8` over 8 ranges. EXACT: the concatenated `specs.tsv`, `results.tsv` bodies and
+point), (c) unsplit, (d) split B with `c = 8` over 8 ranges. In (b) and (d), the kernel route run with chunks of `2^6` records,
+against chunks of `2^18`, byte for byte (the boxes have 864 and 2,048 blocks a spec, so at `2^18` no chunk boundary is reached). EXACT: the concatenated `specs.tsv`, `results.tsv` bodies and
 `blocks.bin` of (b) equal (a)'s byte for byte, by `sha256`; (d)'s `S`, `P` and `fnv_o0` per spec equal (c)'s; the replay EQUAL on
 every part. And (e): `pairsumAll` over `2^20` words drawn by L1's generator, seed `0x5358_2026`, against the tree of its range
 trees at `c = 16` and `c = 18` (the `2^16`-group recursion that (d) at `c = 8` does not reach): EXACT. Every differing row printed.
@@ -86,6 +87,10 @@ Each part's peak resident memory and peak scratch printed beside it.
   phase. Nonzero in every spec whose blocks `2^c` and `2^(c+1)` have different sums: one block's sum is dropped and another's
   counted twice. G-SPLIT must turn red. The same plant is also run on (e) at `c = 16`, nonzero in every range pair whose
   boundary words differ.
+
+- **G-SPLIT-P3**, one chunk's records built from its start index plus one. Carrier: the kernel route at chunks of `2^6` in (b).
+  Nonzero in every spec whose shifted chunk's block sums differ from their neighbours': each record of that chunk is the next
+  block's. G-SPLIT must turn red.
 
 The plant FAILS if G-SPLIT stays green.
 

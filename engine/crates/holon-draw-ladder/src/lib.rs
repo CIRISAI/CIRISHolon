@@ -743,9 +743,10 @@ impl Ladder {
             .collect()
     }
 
-    /// The passes to draw at `z`, coarsest scale first is irrelevant: each pass clears depth.
+    /// What each pass at `z` is drawn from, in the passes' own order: the rung, the weight, the camera, the
+    /// tiles as that pass frames them, and whether it is an underlay.
     #[allow(clippy::too_many_arguments)]
-    pub fn passes(&mut self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<Pass> {
+    fn pass_tiles(&mut self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<(usize, f64, Camera, Vec<Tile>, bool)> {
         let host = self.host_share(z);
         let mut out = Vec::new();
         if host >= 1.0 {
@@ -770,8 +771,7 @@ impl Ladder {
                         t.params[PARAM_DIM + 3] *= (weight * u.weight) as f32;
                         t.params[holon_draw::PARAM_RING..holon_draw::PARAM_RING + 3].copy_from_slice(&u.ring);
                     }
-                    let frame = DrawScene { tiles, modal: None }.frame(&ucam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
-                    out.push(Pass { rung: i - 1, weight: weight * u.weight, camera: ucam, frame, under: true });
+                    out.push((i - 1, weight * u.weight, ucam, tiles, true));
                 }
             }
             let mut tiles = self.scenes[i].tiles_in(z, clock, weight, &view);
@@ -787,10 +787,35 @@ impl Ladder {
                 }
                 t.params[PARAM_DIM + 3] *= weight as f32;
             }
-            // the pixel is the acuity: a tile whose detail spans under a pixel is drawn coarse
-            let frame = DrawScene { tiles, modal: None }.frame(&cam, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
-            out.push(Pass { rung: i, weight, camera: cam, frame, under: false });
+            out.push((i, weight, cam, tiles, false));
         }
+        out
+    }
+
+    /// The passes to draw at `z`, coarsest scale first is irrelevant: each pass clears depth.
+    #[allow(clippy::too_many_arguments)]
+    pub fn passes(&mut self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> Vec<Pass> {
+        self.passes_and_tiles(z, yaw, pitch, width, height, dpr, clock).0
+    }
+
+    /// The passes to draw at `z` and, beside each, the tiles it was framed from. A gate that rebuilds a pass's
+    /// frame takes its tiles from here: they come from the one call that drew the frame, so the gate looks at
+    /// the frame the ladder drew. (Asking the scenes a second time is not the same question: a scene may
+    /// answer by what it last drew.)
+    #[allow(clippy::too_many_arguments)]
+    pub fn passes_and_tiles(&mut self, z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> (Vec<Pass>, Vec<Vec<Tile>>) {
+        // the pixel is the acuity: a tile whose detail spans under a pixel is drawn coarse
+        let mut kept = Vec::new();
+        let out: Vec<Pass> = self
+            .pass_tiles(z, yaw, pitch, width, height, dpr, clock)
+            .into_iter()
+            .map(|(rung, weight, camera, tiles, under)| {
+                let scene = DrawScene { tiles, modal: None };
+                let frame = scene.frame(&camera, 1, &Acuity { eps_px: 1.0 }, u64::MAX).unwrap_or(Frame::default());
+                kept.push(scene.tiles);
+                Pass { rung, weight, camera, frame, under }
+            })
+            .collect();
         // WHERE THE PICTURE IS ON THE SCREEN: every instance the weightiest pass draws (its world
         // batches, each record's centre and size projected by the pass's camera, every so many
         // taken so at most 6,000 are kept), its pickable marks, and their box
@@ -847,7 +872,7 @@ impl Ladder {
             }
             (b[0] < b[2] && b[1] < b[3]).then_some(b)
         };
-        out
+        (out, kept)
     }
 
     /// The caption of the rung that carries most weight at `z`: its name, its status, its

@@ -250,6 +250,11 @@ assert_no_sorry CIRISHolon.Species.Copies.within_sum_iff
 assert_standard_axioms CIRISHolon.Species.Copies.within_sum_iff
 assert_no_sorry CIRISHolon.Species.Copies.slow_member_eps
 assert_standard_axioms CIRISHolon.Species.Copies.slow_member_eps
+-- B14a PLUG (B14A_SPECIES_AMENDMENT_4.md item 1): the plug of S := Species into ConeQuant.
+assert_no_sorry CIRISHolon.Species.Plug.species_cone_within
+assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within
+assert_no_sorry CIRISHolon.Species.Plug.species_cone_within_uniform
+assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within_uniform
 
 -- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
 -- declarations the stake lists, by name.

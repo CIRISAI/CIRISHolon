@@ -27,6 +27,13 @@ mkdir -p "$LIB/CIRISHolon" "$LIB/b14a_runs"
 run B14aCheck --root=../conformance/unify -o "$LIB/b14a_runs/B14aCheck.olean" "$R/B14aCheck.lean"
 run Species -o "$LIB/CIRISHolon/Species.olean" CIRISHolon/Species.lean
 run SpeciesCopies -o "$LIB/CIRISHolon/SpeciesCopies.olean" CIRISHolon/SpeciesCopies.lean
+# amendment 4 item 5: with ConeQuant built, SpeciesPlug is compiled to its module BEFORE the root (which imports it)
+if [ -f CIRISHolon/ConeQuant.lean ] && [ -f "$LIB/CIRISHolon/ConeQuant.olean" ] && [ -f CIRISHolon/SpeciesPlug.lean ]; then
+  run SpeciesPlug -o "$LIB/CIRISHolon/SpeciesPlug.olean" CIRISHolon/SpeciesPlug.lean
+  PLUG_BUILT=1
+else
+  PLUG_BUILT=0
+fi
 run root -o "$LIB/CIRISHolon.olean" CIRISHolon.lean
 if [ -f "$R/SpeciesGen1.lean" ]; then
   run SpeciesGen1 --root=../conformance/unify -o "$LIB/b14a_runs/SpeciesGen1.olean" "$R/SpeciesGen1.lean"
@@ -34,7 +41,9 @@ else
   rm -f "$LIB/b14a_runs/SpeciesGen1.olean"
   echo "== SpeciesGen1"; echo "-- SpeciesGen1 ABSENT at this commit (no file)"
 fi
-if [ -f CIRISHolon/ConeQuant.lean ] && [ -f CIRISHolon/SpeciesPlug.lean ]; then
+if [ "$PLUG_BUILT" = 1 ]; then
+  echo "== SpeciesPlug (compiled above, before the root; amendment 4 item 5)"
+elif [ -f CIRISHolon/ConeQuant.lean ] && [ -f CIRISHolon/SpeciesPlug.lean ]; then
   run SpeciesPlug CIRISHolon/SpeciesPlug.lean
 else
   echo "== SpeciesPlug"; echo "-- SpeciesPlug NOT WRITTEN: ConeQuant.lean is not in lean/CIRISHolon at this commit (PLUG branch NOT-DECIDED)"
@@ -44,6 +53,11 @@ if [ -f "$R/SpeciesGen1.lean" ]; then
   run SpeciesStatementsGen1 "$R/SpeciesStatementsGen1.lean"
 else
   echo "== SpeciesStatementsGen1"; echo "-- SpeciesStatementsGen1 not run: its import b14a_runs.SpeciesGen1 is absent at this commit (E1 to E5 ABSENT)"
+fi
+if [ "$PLUG_BUILT" = 1 ]; then
+  run SpeciesStatementsPlug "$R/SpeciesStatementsPlug.lean"
+else
+  echo "== SpeciesStatementsPlug"; echo "-- SpeciesStatementsPlug not run: SpeciesPlug is not built at this commit (PLUG pair ABSENT)"
 fi
 run BinderCheck "$R/BinderCheck.lean"
 run AxiomAudit Audit/AxiomAudit.lean

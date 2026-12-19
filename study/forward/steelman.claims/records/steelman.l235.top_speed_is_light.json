@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "conclusion",
  "field": "nature",
- "says": "That top speed, one cell per frame, is the speed of light.",
+ "says": "That top speed, one cell per frame, is taken to be the speed of light; the choice sets the size of a cell and a frame in metres and seconds, and a choice of units cannot fail.",
  "about": {
   "what": "model",
   "name": "the walk of the palindromic frame"
  },
- "when": "An identification of the walk's maximal group velocity with c. No theorem and no run identifies the lattice's cone with light's; the interacting electron's speed against this limit is the subject of the LORENTZ stakes and of M4's common-cone rows, which are open.",
+ "when": "An identification of the walk's maximal group velocity with c. No theorem and no run identifies the lattice's cone with light's; the interacting electron's speed against this limit is the subject of the LORENTZ stakes and of M4's common-cone rows, which are open. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "open",
  "grounds": [
   {
@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 235"
+     "at": "line 245"
     }
    },
    "how": "the steelman's own sentence"

@@ -6,12 +6,12 @@
  "held": "reported",
  "kind": "conclusion",
  "field": "nature",
- "says": "The rest is counted from the same cell: 8 pi as the share of one act, the horizon, dark energy as a count of frames, the first frame.",
+ "says": "The rest is ruled, then counted from the same cell: given seven principles the research lead ruled, the 8 pi as the share of one act, light's 3/16 and the first frame's fill follow in Lean; the cell and horizon identities need no input; dark energy as a count of frames is the identification.",
  "about": {
   "what": "world",
   "name": "8 pi, the horizon, dark energy and the first frame counted from the cell"
  },
- "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: theory). It carries: The seven ruled principles (holonomics at every scale and on occupation, the first frame's holder of radius two cells); the identification of Lambda with a frame count. Evidence as the evaluation read it: lean/CIRISHolon/EndToEndShort.lean:107-112: link 7 follows from the hypothesis ruled : EndToEnd.Ruled (EndToEnd.lean:277-317: act_fills, light_whole, holder_span, force_whole_every_scale, light_whole_every_scale, fill_is_record and the no-run leg, each 'ruled' by the research lead on 2026-12-13/14). Step11 (StraightLine.lean:2015) is algebraic identities on cellWidth and a horizon formula. Audit on branch docs/f10-audit, END_TO_END_AUDIT_M4.md:10-19: 10 ledger rows are 'ruled', counted apart.",
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: theory). It carries: The seven ruled principles (holonomics at every scale and on occupation, the first frame's holder of radius two cells); the identification of Lambda with a frame count. Evidence as the evaluation read it: lean/CIRISHolon/EndToEndShort.lean:107-112: link 7 follows from the hypothesis ruled : EndToEnd.Ruled (EndToEnd.lean:277-317: act_fills, light_whole, holder_span, force_whole_every_scale, light_whole_every_scale, fill_is_record and the no-run leg, each 'ruled' by the research lead on 2026-12-13/14). Step11 (StraightLine.lean:2015) is algebraic identities on cellWidth and a horizon formula. Audit on branch docs/f10-audit, END_TO_END_AUDIT_M4.md:10-19: 10 ledger rows are 'ruled', counted apart. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "wager",
  "grounds": [
   {
@@ -19,9 +19,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 73"
+     "at": "line 76"
     }
    },
    "how": "the steelman says so; its own label: proved (link 7 of 'one theorem'; 'counted')"
@@ -64,7 +64,7 @@
   }
  ],
  "native": {
-  "id": "STEELMAN.md line 73",
+  "id": "STEELMAN.md line 76",
   "label": "proved (link 7 of 'one theorem'; 'counted')"
  }
 }

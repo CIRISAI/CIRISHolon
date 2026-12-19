@@ -5,12 +5,12 @@
  "author": "CIRISHolon forward study, Claude Fable 5.2",
  "held": "reported",
  "kind": "conclusion",
- "says": "The five-bit code of a generation is Baez and Huerta's (2009), the spinor construction Wilczek and Zee's (1982), SO(10) Georgi's and Fritzsch and Minkowski's: a convergent finding.",
+ "says": "The sixteen with its charges and its chiral, anomaly-free reading is the code of the Spin(10) lineage (Baez and Huerta's five-bit words, Wilczek and Zee's spinor construction, the SO(10) of Georgi and of Fritzsch and Minkowski); the walk builds on that code, a convergent finding credited to them.",
  "about": {
   "what": "record",
   "name": "credits for the five-bit code, the spinor construction and SO(10)"
  },
- "when": "A credit to earlier work; the sources were not opened in the evaluation.",
+ "when": "A credit to earlier work; the sources were not opened in the evaluation. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
  "strength": "open",
  "grounds": [
   {
@@ -18,9 +18,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
      "path": "STEELMAN.md",
-     "at": "line 387"
+     "at": "line 394"
     }
    }
   },
@@ -33,7 +33,7 @@
  ],
  "field": "nature",
  "native": {
-  "id": "STEELMAN.md:387",
+  "id": "STEELMAN.md:394",
   "label": "prior art"
  }
 }

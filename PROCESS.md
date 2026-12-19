@@ -120,6 +120,8 @@ value, or what a gate counts as caught)? If yes, its title says so and it goes t
 | Evidence tool (always `--no-write` on another's store) | `node tools/evidence/graph.mjs --no-write --tree main=. --plan-tree . VIEW` |
 | Views | `--goals`, `--milestones`, `--path`, `--weak`, `--task ID --brief`, `--paper papers/one_walk/one_walk.tex`, `--appendix papers/one_walk/one_walk.tex`, `--predictions`, `--owed` |
 | The paper's records and colours in one step | `tools/evidence/paper_statements.sh` |
+| Land papers (records, then appendices and PDF, each at a clean commit) | `node tools/evidence/paper_land.mjs PAPER...` |
+| Check landed papers at a commit or a tag | `node tools/evidence/paper_land.mjs --check PAPER... --rev REV` |
 | Tool tests | `TMPDIR=<scratch> node tools/evidence/test.mjs` |
 
 ## 7. What is the research lead's alone
@@ -143,6 +145,13 @@ criterion, a bar changed after a look, a ruling on a sealed stake, a DOI, or any
   uses. Code reads it.
 - **Generated appendices.** F (formal declarations), C (computations), P (registrations), D (dependencies), made by
   `--appendix` at a named commit and pasted unedited; their first line names the commit.
-- **The tag.** The paper cites an archived snapshot: the git tag (`one-walk` for `papers/one_walk/one_walk.tex`) at
-  the commit the appendices were generated at.
+- **Landing, in this order.** The body is final and committed. The records are rebuilt at that commit and committed
+  alone. The appendices are generated at the records' commit, pasted, the PDF rebuilt, and the papers committed
+  together. `paper_land.mjs` does the three steps and refuses a tree with changes not committed. Appendices or records
+  made while the tree holds changes name a commit at which the paper's text is not the text they were made from: on
+  2026-12-19 the appendices said so in the paper and 168 citations in the records named lines that did not resolve.
+- **The tag.** The paper cites an archived snapshot: the git tag (`one-walk` for `papers/one_walk/one_walk.tex`). The
+  branch is merged with a merge commit, never a squash, and the tag sits on the merge. Between the commit the
+  appendices name and the tag only the papers differ, so its Lean, code and records are the tag's;
+  `paper_land.mjs --check PAPER... --rev one-walk` checks it.
 - **Owed tests** sit beside the results that owe them.

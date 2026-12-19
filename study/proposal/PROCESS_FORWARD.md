@@ -176,6 +176,13 @@ The paper is a blueprint of the repository, not a second account of it.
 - **The appendices are generated from the repository at a named commit and pasted unedited**: the formal declarations
   of each result (F), each computation's registration and results file with its digest (C), each registration with its
   freeze date and commit and whether it has been read (P), and what each result uses (D).
+- **The paper is landed in one order.** The body is committed first. The records are rebuilt at that commit and
+  committed alone, so each cites a commit at which its statement stands on the line it names. The appendices are then
+  generated at the records' commit and pasted, and the branch is merged with a merge commit, with the tag on the
+  merge. Made in any other order, the appendices and the records name a commit whose text is not the text they were
+  made from: CIRISHolon's paper carried that fault on 2026-12-19 (its appendices said "with changes not committed",
+  and 168 citations named lines that did not resolve) until `tools/evidence/paper_land.mjs` was written to do the
+  steps and to check a landed paper at its tag.
 - **Owed tests are shown beside proved-and-identified results.** A result that is proved but still owes the test that
   would tie it to the world says which test, in the same table. Each owed test is a record of its own: a question
   held open, with a `tests` link to the result it decides, saying what it is, what confirms it, what kills it, what

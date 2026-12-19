@@ -26,7 +26,8 @@ These parts read only Study's formats or file shapes that any project using the 
 | Study's chain of goals | `study.mjs`, `goals.mjs` | reads Study's `harness/studies.json`, `docs/data/index.json`, `harness/conclusions.json`, read only; hangs the project's milestones under Study's studies, never merged with Study's own answer | the project's mission id in Study |
 | Pictures | `taskpic.mjs`, `picture.mjs` | self-contained SVG, PNG by headless Chrome; red, amber and green kept for strength alone (a test fails on any other use) | the Chrome path |
 | Owed tests | `owed.mjs` (on main) | reads the owed-test records back: a test line and tag under each identification and prediction in `--paper`, and `--owed` grouping every owed test as math, computation, measurement; it weighs no leg | the record prefix |
-| Tests | `test.mjs` | 79 tests on fixtures in a temporary folder | none |
+| Landing a paper | `paper_land.mjs` | lands papers in the one order that keeps every citation true (the records rebuilt at a clean commit and committed alone, then every appendix generated at the records' commit, pasted, the PDF rebuilt, the papers committed together) and checks landed papers at a commit or a tag: the appendices name one clean commit in the history, only the papers differ since, the body is the same there, every commit a record cites holds the same body, the PDF names the same commit | the records folder (`--records`), the statements command (`--statements`), the two marker lines of a paper |
+| Tests | `test.mjs` | 80 tests on fixtures in a temporary folder | none |
 | The registration audit | `Audit/prereg_audit.py` (ported from CIRISOntology's) | refuses a freeze: every named proof resolves, every mistake touched is cited, every gate row has a numeric criterion or EXACT, every plant names where it acts | the mistake register's path, the Lean folder |
 | The pre-review check | `Audit/prereview_check.py` | checks a draft's own arithmetic before readers are asked: regions, plants landing where they must, branches covering every outcome | none beyond the convention |
 | The claims audit | `Audit/claims_audit.py` | every formal claim in the papers has a ledger row saying what Lean holds: PROVED, NARROWER, ABSENT, RUN, OWED; it plants faults in itself (`--self-test`) | the ledger and source list |
@@ -88,6 +89,7 @@ without editing it.
 | `legs.mjs` line 198, `clusters.mjs` line 371 | a task is read after `GANTT.md` | use `task_pattern` |
 | `brief.mjs`, `clusters.mjs`, `chain2.mjs` | the word "steelman" in printed text | `labels.claims` |
 | `Audit/prereg_audit.py` | `conformance/gravity/MISFITS.md`, `lean/CIRISHolon/` | `--register`, `--lean` arguments |
+| `paper_land.mjs` (its `RECORDS` default), `paper_statements.sh` | the records folder `study/forward/paper.clean/records`, the generator `study/forward/paper.clean/make_records.mjs` and the paper `papers/one_walk/one_walk.tex` | `paper.records`, `paper.generator`, `paper.path`; today the first two are the options `--records` and `--statements` |
 
 ## CIRISOntology
 

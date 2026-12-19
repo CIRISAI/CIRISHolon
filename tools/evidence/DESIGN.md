@@ -117,3 +117,16 @@ with nothing says so.
 - `met` shown as "at most";
 - the order;
 - a report not harvested yet.
+
+## The blueprint appendices (`--appendix PAPER.md`)
+
+A paper states its results in ordinary notation, numbered, each with a status mark (✓ proved and checked, ◇ computed,
+○ open with its test) and one marker comment after its heading, `<!-- {#thm:2.3} lean: Module.name, ...; run: results
+or stake; stake: frozen stake; uses: labels; test: words -->`. The body then names no file and no declaration. The view
+(`tools/evidence/appendix.mjs`, called from `graph.mjs`) prints four appendices in markdown, headed by the commit the
+tables were generated at: F (each declaration, its module, proved or owed as read from the tree, axioms as the audit
+pins them), C (stake, freeze commit, instrument and digest, results and digest, reproduction command), P (each cited
+stake, frozen when and at which commit, read or unread; sealed stakes by title only, never opened past their head) and
+D (the results each result uses: stated, cited in its Lean code, named on its stake's witness line, or reached through
+the evidence graph). The rules are printed in `APPENDIX_RULES`; `bodyCounts` counts the body's results and any Lean name
+or path left in its prose.

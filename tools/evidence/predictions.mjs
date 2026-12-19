@@ -3,6 +3,7 @@
 // head only and never opened further. Drafts, pre-freeze copies, reviews and superseded versions are not stakes.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const uniq = (a) => [...new Set(a)];
 const clean = (s) => String(s ?? "").replace(/\*\*?|`/g, "").replace(/\s+/g, " ").trim();
@@ -62,6 +63,37 @@ function section(lines, re) {
   return { heading: lines[i].replace(/^#+\s*/, ""), para: para.join(" "), items, line: i + 1 };
 }
 
+// the files in the tree that read a stake: a file beside it whose name starts with its stem and says RESULT or _READ,
+// and a file saying RESULT in a folder <stem>_runs/ or <stem>/ beside it
+export function readersOf(tree, f) {
+  const rel = path.relative(tree, f), dir = path.dirname(f), stem = path.basename(f).replace(/_?STAKE.*\.md$/, "");
+  if (!fs.existsSync(dir)) return [];
+  const sib = fs.readdirSync(dir).filter((x) => stem && x.startsWith(stem) && /RESULT|_READ/i.test(x) && x !== path.basename(f));
+  const runDirs = [`${stem.toLowerCase()}_runs`, stem.toLowerCase()].map((d) => path.join(dir, d)).filter((d) => fs.existsSync(d) && fs.statSync(d).isDirectory());
+  const inRuns = runDirs.flatMap((d) => fs.readdirSync(d).filter((x) => /RESULT/i.test(x)).map((x) => path.relative(tree, path.join(d, x))));
+  return [...sib.map((x) => path.join(path.dirname(rel), x)), ...inRuns];
+}
+export const isBlindHead = (head) => /\bblind\b|sealed (answers?|records?|envelopes?|values?|numbers?)|\bSEALED\b/i.test(head);
+// a stake's freeze from its first 15 lines (the rule above), and the commit that froze it: the one its head names
+// (frozen at SHA), else the first commit that put FROZEN in the file, else the first whose message says frozen, else the one
+// that added it
+export function freezeOf(tree, rel, headLines) {
+  const head = headLines.join(" ");
+  const fr = /\bFROZEN\b[^0-9\n]{0,24}(\d{4}-\d{2}-\d{2})?/i.exec(head);
+  if (!fr) return { frozen: false, draft: "no FROZEN in its head" };
+  if (!FREEZE_ACT(headLines) && (NOT_FROZEN.test(head) || NOT_FROZEN_I.test(head))) return { frozen: false, draft: (NOT_FROZEN.exec(head) || NOT_FROZEN_I.exec(head))[0] };
+  let commit = (/\bfrozen at\s*`?([0-9a-f]{7,40})\b/i.exec(head) || [])[1] || null, date = fr[1] || null;
+  // else the first commit that put FROZEN in it, the first whose message says frozen, the commit that added it
+  const tries = [["-S", "FROZEN"], ["-i", "--grep=frozen"], ["--diff-filter=A"]];
+  for (const t of tries) {
+    if (commit) break;
+    let out = null; try { out = execFileSync("git", ["-C", tree, "log", "--reverse", ...t, "--format=%H %as", "--", rel], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { out = null; }
+    const first = out ? out.split("\n")[0].split(" ") : null;
+    if (first && first[0]) { commit = first[0]; date = date || first[1]; }
+  }
+  return { frozen: true, date, commit };
+}
+
 export function predictions({ tree, m = null, roots = ["conformance", "engine"], natureWords = NATURE_WORDS }) {
   const files = roots.flatMap((r) => walk(path.join(tree, r)));
   const plans = new Set(); if (m && m._g.exps) for (const e of m._g.exps.values()) for (const x of Array.isArray(e.expected) ? e.expected : []) if (e.report && x && x.plan) plans.add(x.plan);
@@ -73,13 +105,9 @@ export function predictions({ tree, m = null, roots = ["conformance", "engine"],
     const fr = /\bFROZEN\b[^0-9\n]{0,24}(\d{4}-\d{2}-\d{2})?/i.exec(head);
     if (!fr) continue;
     if (!FREEZE_ACT(lines) && (NOT_FROZEN.test(head) || NOT_FROZEN_I.test(head))) { const w = (NOT_FROZEN.exec(head) || NOT_FROZEN_I.exec(head))[0]; drafts.push({ file: path.relative(tree, f), says: w }); continue; }
-    const dir = path.dirname(f), stem = path.basename(f).replace(/_?STAKE.*\.md$/, "");
-    const sib = fs.readdirSync(dir).filter((x) => stem && x.startsWith(stem) && /RESULT|_READ/i.test(x) && x !== path.basename(f));
-    const runDirs = [`${stem.toLowerCase()}_runs`, stem.toLowerCase()].map((d) => path.join(dir, d)).filter((d) => fs.existsSync(d) && fs.statSync(d).isDirectory());
-    const inRuns = runDirs.flatMap((d) => fs.readdirSync(d).filter((x) => /RESULT/i.test(x)).map((x) => path.relative(tree, path.join(d, x))));
-    const readBy = [...sib.map((x) => path.join(path.dirname(rel), x)), ...inRuns, ...(plans.has(rel) ? ["a Study experiment's plan"] : []), ...(cmpRead.has(rel) ? ["a comparison met or missed"] : [])];
+    const readBy = [...readersOf(tree, f), ...(plans.has(rel) ? ["a Study experiment's plan"] : []), ...(cmpRead.has(rel) ? ["a comparison met or missed"] : [])];
     if (readBy.length) continue;
-    const blind = /\bblind\b|sealed (answers?|records?|envelopes?|values?|numbers?)|\bSEALED\b/i.test(head);
+    const blind = isBlindHead(head);
     const title = clean((lines.find((l) => /^#\s/.test(l)) || rel).replace(/^#\s*/, ""));
     const p = { file: rel, frozen: fr[1] || "date not given", title: cut(title, 200), blind };
     if (blind) { p.kind = "UNKNOWN"; p.kindWhy = "blind: its deciding sections are not opened"; }

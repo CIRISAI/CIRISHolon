@@ -9,6 +9,7 @@
 #   --build   builds the Rust drivers first (release; CLAUDE.md's build line) into M1_TARGET
 #   --pass N  the pass number (logs go to M1_OUT/passN); run it twice, --pass 1 and --pass 2, and compare
 #   --only    a comma-separated list of manifest ids
+#   M1_SKIP   lines recorded as not run, with the reason: "id=reason;id=reason" (for a line over the hour, per CLAUDE.md)
 #
 # Each line appends one row to M1_OUT/results.tsv:
 #   id pass ran exit seconds log_sha256 record_cmp quoted_found quoted_total missing
@@ -45,7 +46,7 @@ D="$M1_OUT/pass$PASS"
 mkdir -p "$D"
 RES="$M1_OUT/results.tsv"
 [ -f "$RES" ] || printf 'id\tpass\tran\texit\tseconds\tlog_sha256\trecord_cmp\tquoted_found\tquoted_total\tmissing\n' > "$RES"
-notime() { sed -E 's/ *\([0-9]+(\.[0-9]+)? ?s\)//g; s/ *\[[0-9]+(\.[0-9]+)?s\]//g; s/time [0-9]+(\.[0-9]+)?s//g; s/[0-9]+(\.[0-9]+)? s(,|\)| elapsed)/<t>\2/g' "$1"; }
+notime() { sed -E 's/ *\([0-9]+(\.[0-9]+)? ?s\)//g; s/ *\[[0-9]+(\.[0-9]+)?s\]//g; s/time [0-9]+(\.[0-9]+)?s//g; s/[0-9]+(\.[0-9]+)? s(,|\)| elapsed)/<t>\2/g; s/^seconds:? [0-9]+(\.[0-9]+)?$/seconds <t>/' "$1"; }
 digest() { shasum -a 256 "$1" | cut -c1-64; }
 
 grep -v '^#' "$MAN" | tail -n +2 | while IFS=$'\t' read -r id paper tier cites computes cmd srcs srcsha reads record recsha compare quoted est; do
@@ -53,6 +54,7 @@ grep -v '^#' "$MAN" | tail -n +2 | while IFS=$'\t' read -r id paper tier cites c
   row() { printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$PASS" "$1" "$2" "$3" "$4" "$5" "$6" "$7" "$8" >> "$RES"; }
   if [ "$cmd" = "-" ]; then row "n/a" "-" "-" "-" "-" "-" "-" "module, no output"; continue; fi
   reason=""
+  case ";${M1_SKIP:-};" in *";$id="*) r="${M1_SKIP#*$id=}"; reason="no: ${r%%;*}";; esac
   case "$cmd" in *'$PY'*) [ -z "$PY" ] && reason="no: M1_PY not set (needs numpy, sympy, scipy)";; esac
   case "$cmd" in *'$MR1'*) [ -x "$MR1" ] || reason="no: $MR1 not built (--build)";; esac
   case "$cmd" in *'$EX/'*) b=$(printf '%s' "$cmd" | sed -E 's/.*\$EX\/([a-z0-9_]+).*/\1/'); [ -x "$EX/$b" ] || reason="no: $EX/$b not built (--build)";; esac

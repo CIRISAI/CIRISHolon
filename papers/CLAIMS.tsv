@@ -16,15 +16,16 @@
 # allow: P0r7 F5 as SM383
 id	source	anchor	claim	kind	lean	status	note	finding
 # Discovery index. ABSENT denotes a missing Lean counterpart, not a missing analytic argument.
-DISC-01	papers/I.md:28	every nonzero inner displacement	every nonzero inner offset violates the unit group-speed bound	derived	-	ABSENT	Analytic: original 1, eq:v2; candidate: inner_offset_rigidity	-
-DISC-01-outer	papers/I.md:22	conjugates the whole product	outer displacement preserves the spectrum	derived	-	ABSENT	Analytic: original 1, Outer offset; candidate: outer_offset_conjugate	-
+DISC-01	papers/I.md:28	every nonzero inner displacement	every nonzero inner offset violates the unit group-speed bound	derived	Paid4.inner_offset_trace	NARROWER	F_d derived from the frame (inner_offset_trace); the group-speed violation near zero is analytic: original 1, eq:v2; candidate: inner_offset_rigidity	-
+DISC-01-outer	papers/I.md:22	conjugates the whole product	outer displacement preserves the spectrum	derived	Paid4.outer_offset_conjugate	PROVED	-	-
 DISC-01-equality	papers/I.md:29	equality at a regular point	regular equality set on the symmetric frame	derived	OffsetWalk.speed_eq_one_iff	PROVED	-	-
 DISC-02	papers/I.md:39	The only extra periods	period set for every L	derived	-	ABSENT	Analytic: original 2, t:periods; see P2c	-
 DISC-02-count	papers/I.md:44	Counting primitive residues	axis classification and multiplicities	derived	-	ABSENT	Analytic: original 2, t:axis; referee argument, see P2d	-
 DISC-02-grid	papers/I.md:67	6,208 of 32,768 modes	exact finite census	derived	Periods.periods_32	PROVED	L=32 only	-
-DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	-	ABSENT	Analytic: original 3, t:beat; see P3b	-
+DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	Paid4.beat_signed_symmetry, Paid4.beat_axis_and_inverse	PROVED	-	-
+DISC-03-corner	papers/II.md:23	the beat is $\pm1$	the beat is +-1 at the eight zone corners	derived	NuWeakRead.corner_beat	PROVED	corners with every momentum 0 or pi	-
 DISC-04	papers/II.md:27	cumulative	closed-orbit shares at 5 and 10 hops	derived	StraightLine.step3_thirds	PROVED	nonzero turn	-
-DISC-04-weight	papers/II.md:32	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	-	ABSENT	Analytic: original 3, p:dial; see P3h	-
+DISC-04-weight	papers/II.md:32	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	Paid4.reweighted_thirds	PROVED	-	-
 DISC-05	papers/II.md:40	last Boolean column	existence and uniqueness for fixed generation table	derived	Forced.forced_is_generation, Forced.reading_forced_sm	PROVED	-	-
 DISC-05-colour	papers/II.md:41	six of 96	colour choices compatible with charges	derived	Forced.colour_bits_six_of_96	PROVED	-	-
 DISC-06	papers/II.md:43	translation by three	preservation and equivalence of translation classes	derived	ForcedThree.step_three_keeps_class, ForcedThree.step_three_is_the_walk_on_a_class	PROVED	-	-
@@ -49,9 +50,15 @@ DISC-15	papers/V.md:41	two determinants	positive mass forms and determinant phas
 DISC-15-phase	papers/V.md:44	nonreal cyclic product	positive form can retain a complex cyclic product	derived	StrongCP.phase_stays	PROVED	algebraic witness only	-
 # Six-paper spine. The original rows below retain their status and finding IDs.
 I-speed	papers/I.md:13	The simplest way to see the speed bound	unit group-speed bound on the symmetric frame	forced	OffsetWalk.speed_bound, StraightLine.walk_speed_le_one	PROVED	regular band points	-
+I-frame	papers/I.md:13	Lean proves this half-trace for each of the three frames	frame half-trace c1c2c3 on each frame; whole matrix of frame 0	derived	StraightLine.wave_frame_re, CubeWalk.frame_fourteen_matrix	PROVED	frame_fourteen_matrix: frame 0 only	-
+I-support	papers/I.md:15	The support bound is proved separately in real space	one-cell support bound along each axis for every spin rule	forced	StraightLine.Step1	PROVED	-	-
+I-slope	papers/I.md:36	as the gradient of the frame's own phase	the speed is the gradient of the frame's own phase	derived	StraightLine.vel_is_slope, StraightLine.walk_speed_le_one, StraightLine.wave_frame_re	PROVED	-	-
 I-grid	papers/I.md:67	On the 32-grid	exact return census at L=32	forced	Periods.periods_32	PROVED	general-grid argument in original Paper 2	-
 II-thirds	papers/II.md:50	Sum the turn over the closed orbit	exact thirds for a closed cyclic orbit with nonzero turn	forced	StraightLine.step3_thirds	PROVED	-	-
-II-words	papers/II.md:51	One parity gives sixteen words	unique weak-bit reading on the word table	forced	Forced.reading_forced_sm, Forced.forced_is_generation	PROVED	-	-
+II-words	papers/II.md:51	One parity gives sixteen of the 32 words	unique weak-bit reading on the word table	forced	Forced.reading_forced_sm, Forced.forced_is_generation	PROVED	-	-
+II-allowed	papers/II.md:43	the forced words are exactly the sixteen allowed words	the forced reading is the beat against the corner quasi-energy; forced words are the allowed words	derived	Forced.forced_iff_phase, Forced.forced_words_are_allowed	PROVED	-	-
+II-code	papers/II.md:51	Two are chiral and anomaly-free	2 of 65,536 readings chiral and anomaly-free; fifth bit fixed up to complement for every matching; parity is the quasi-energy	derived	SO10Forced.count_af_chiral, SO10Forced.af_chiral_iff, SO10Forced.prefix_independent, SO10Forced.prefix_generation_one, SO10Forced.parityL_is_quasi_energy	PROVED	the matching of states to words is the identification owed to B17a and campaign 90	-
+II-chain	papers/II.md:58	links 4, 7, 10, 11, 12 and 19	the short chain's core links that paper II uses	forced	ShortChain2.chain_core	PROVED	-	-
 II-charge	papers/II.md:52	Compute the squared charge sum	192 units of 1/36	forced	Forced.squared_charge	PROVED	-	-
 II-copy	papers/II.md:53	A step of three cells	three translation classes	forced	ForcedThree.three_copies, ForcedThree.step_three_keeps_class	PROVED	-	-
 III-close	papers/III.md:36	the states $Qz$ and zero	predictive closure criterion and failure witness	derived	RelationalEndToEnd.closure_iff, RelationalEndToEnd.relational_closure_witness	PROVED	linear joint state space	-
@@ -218,13 +225,13 @@ P2k	archive/2026-12-15f/papers/2/returning_modes.tex:265	\begin{theorem}[rest]\l
 P2L	archive/2026-12-15f/papers/2/returning_modes.tex:31	the frame \eqref{eq:U} and, in Section~\ref{s:three}	floor 1 rests on steps 7 and 8	forced	StraightLine.step7_returns, StraightLine.step8_speeds	PROVED	each period occurs; the speeds of the returning waves	-
 # papers/3, the beat and the thirds
 P3a	archive/2026-12-15f/papers/3/beat_thirds.tex:73	\begin{lemma}[the shift]\label{l:shift}	l:shift, the beat carried to itself	forced	StraightLine.beat_turn, StraightLine.frame_turn	PROVED	the list level; the conjugation identities are by hand (paper 3:53); candidate: beat_conj	-
-P3b	archive/2026-12-15f/papers/3/beat_thirds.tex:84	\begin{theorem}[the beat's half-trace]\label{t:beat}	t:beat, the half-trace	derived	-	ABSENT	one ring from Turn, tmul, wave; candidate: beat_re	-
+P3b	archive/2026-12-15f/papers/3/beat_thirds.tex:84	\begin{theorem}[the beat's half-trace]\label{t:beat}	t:beat, the half-trace	derived	Paid4.beat_re	PROVED	one ring from Turn, tmul, wave (Paid4.beat_signed_symmetry)	-
 P3c	archive/2026-12-15f/papers/3/beat_thirds.tex:109	\begin{proposition}[nodes]\label{p:nodes}	p:nodes, the 36 nodes	derived	-	ABSENT	candidate: nodes_listed	-
 P3d	archive/2026-12-15f/papers/3/beat_thirds.tex:137	\begin{theorem}[exact thirds]\label{t:thirds}	t:thirds, for every place q and score	forced	StraightLine.thirds_every_place, StraightLine.cum_eq_cumW, StraightLine.orbitShare_five, StraightLine.orbitShare_ten, StraightLine.colours_make_a_whole, StraightLine.step3_thirds	PROVED	-	-
 P3e	archive/2026-12-15f/papers/3/beat_thirds.tex:48	This is forced by the three alike frames alone	the thirds come from the beat's cycle	forced	StraightLine.step3_thirds	PROVED	any per-step turn gives them (F10): a planted fault on gturn passes	F10
 P3f	archive/2026-12-15f/papers/3/beat_thirds.tex:176	\begin{proposition}[three held waves]\label{p:values}	p:values, three held waves	forced	StraightLine.step9_charge_between_reads, StraightLine.no_single_third	NARROWER	Lean has the shares at place 2 and that no share at place 5 is 1/3 (step9_charge_between_reads, no_single_third); the irrational shares after one frame are by hand	-
 P3g	archive/2026-12-15f/papers/3/beat_thirds.tex:160	\begin{proposition}\label{p:held}	p:held, Phi >= 0 and its zero set	derived	StraightLine.Phi_eq, StraightLine.Phi_nonneg, StraightLine.Phi_eq_zero_iff	PROVED	-	F3
-P3h	archive/2026-12-15f/papers/3/beat_thirds.tex:221	\begin{proposition}[the $+z,+z,-2z$ law]\label{p:dial}	p:dial	derived	-	ABSENT	candidate: dial	-
+P3h	archive/2026-12-15f/papers/3/beat_thirds.tex:221	\begin{proposition}[the $+z,+z,-2z$ law]\label{p:dial}	p:dial	derived	Paid4.reweighted_thirds	PROVED	-	-
 P3i	archive/2026-12-15f/papers/3/beat_thirds.tex:238	The programme from which these notes come reads the turn fraction	the colour reading of the thirds	forced	Forced.corner_thirds, Forced.corner_alone, Forced.origin_no_turn	PROVED	scoped as the Lean states it	-
 P3j	archive/2026-12-15f/papers/3/beat_thirds.tex:35	\paragraph{Place in the tower.} The notes of this series are the floors of one argument	floors 2 and 3 rest on steps 3 and 9	forced	StraightLine.step3_thirds, StraightLine.step9_charge_between_reads, Forced.corner_thirds, Forced.corner_alone, Read.read_moved, StraightLine.sigma	PROVED	-	-
 # papers/4, the interacting walk

@@ -1529,11 +1529,341 @@ def relabelS (π : Equiv.Perm (Fin N)) : Matrix ((Fin N → M) × (V → Bool)) 
 noncomputable def sectorProjS (ε : Sign) : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ :=
   ((N.factorial : ℂ)⁻¹) • ∑ π : Equiv.Perm (Fin N), signC ε π • relabelS π
 
+/-! Second pass (2026-12-19), after the freeze: the per-site read of one occupant is local to that occupant and the
+bit of its own site (`locS`); two such reads of different occupants commute, and relabelling moves the read of `i`
+to the read of `π i`. -/
+
+/-- An operator local to occupant `i` and the bit of the site of its input mode. -/
+noncomputable def locS (site : M → V) (i : Fin N) (g : M → M → Bool → Bool → ℂ) :
+    Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ :=
+  fun x y => if (∀ j, j ≠ i → x.1 j = y.1 j) ∧ (∀ v, v ≠ site (y.1 i) → x.2 v = y.2 v) then
+    g (x.1 i) (y.1 i) (x.2 (site (y.1 i))) (y.2 (site (y.1 i))) else 0
+
+/-- The one-occupant per-site read on its mode and the bit of its site. -/
+noncomputable def wS (A : Matrix M M ℂ) (θ : ℝ) : M → M → Bool → Bool → ℂ :=
+  fun m m' b b' => (if m = m' ∧ b = b' then 1 else 0)
+    - (1 - Real.cos θ : ℂ) * (A * A) m m' * (if b = b' then 1 else 0)
+    - I * (Real.sin θ : ℂ) * A m m' * (if b = b' then 0 else 1)
+
+lemma siteReadOne_locS (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) (i : Fin N) :
+    siteReadOne A θ site i = locS site i (wS A θ) := by
+  ext x y
+  simp only [siteReadOne, locS, wS]
+  by_cases h : (∀ j, j ≠ i → x.1 j = y.1 j) ∧ (∀ v, v ≠ site (y.1 i) → x.2 v = y.2 v)
+  · rw [if_pos h, if_pos h]
+    have e1 : x = y ↔ (x.1 i = y.1 i ∧ x.2 (site (y.1 i)) = y.2 (site (y.1 i))) := by
+      constructor
+      · rintro rfl; exact ⟨rfl, rfl⟩
+      · rintro ⟨h1, h2⟩
+        refine Prod.ext (funext fun j => ?_) (funext fun v => ?_)
+        · by_cases hj : j = i
+          · subst hj; exact h1
+          · exact h.1 j hj
+        · by_cases hv : v = site (y.1 i)
+          · subst hv; exact h2
+          · exact h.2 v hv
+    have e2 : x.2 = y.2 ↔ x.2 (site (y.1 i)) = y.2 (site (y.1 i)) := by
+      constructor
+      · intro h2; rw [h2]
+      · intro h2
+        funext v
+        by_cases hv : v = site (y.1 i)
+        · subst hv; exact h2
+        · exact h.2 v hv
+    simp only [e1, e2]
+  · rw [if_neg h, if_neg h]
+
+/-- A bit kernel that is blind to flipping both bits (the form `α 1 + β σ_x`). -/
+def bitBlind (g : M → M → Bool → Bool → ℂ) : Prop := ∀ m m' b b', g m m' (!b) (!b') = g m m' b b'
+
+lemma wS_bitBlind (A : Matrix M M ℂ) (θ : ℝ) : bitBlind (wS A θ) := by
+  intro m m' b b'
+  cases b <;> cases b' <;> simp [wS]
+
+lemma bitBlind_comm (g h : M → M → Bool → Bool → ℂ) (hg : bitBlind g) (hh : bitBlind h) (m1 m1' m2 m2' : M)
+    (b b' : Bool) :
+    ∑ c : Bool, g m1 m1' b c * h m2 m2' c b' = ∑ c : Bool, h m2 m2' b c * g m1 m1' c b' := by
+  have g1 := hg m1 m1' true true
+  have g2 := hg m1 m1' true false
+  have h1 := hh m2 m2' true true
+  have h2 := hh m2 m2' true false
+  simp only [Bool.not_true, Bool.not_false] at g1 g2 h1 h2
+  cases b <;> cases b' <;> simp only [Fintype.sum_bool] <;>
+    simp only [g1, g2, h1, h2, ← hg m1 m1' false true, ← hh m2 m2' false true, Bool.not_false] <;> ring
+
+lemma locS_mul_apply (site : M → V) (i j : Fin N) (hij : i ≠ j) (g h : M → M → Bool → Bool → ℂ)
+    (x y : (Fin N → M) × (V → Bool)) :
+    (locS site i g * locS site j h) x y =
+      if (∀ k, k ≠ i → k ≠ j → x.1 k = y.1 k) ∧
+          (∀ v, v ≠ site (y.1 i) → v ≠ site (y.1 j) → x.2 v = y.2 v) then
+        (if site (y.1 i) = site (y.1 j) then
+          ∑ c : Bool, g (x.1 i) (y.1 i) (x.2 (site (y.1 i))) c * h (x.1 j) (y.1 j) c (y.2 (site (y.1 j)))
+        else g (x.1 i) (y.1 i) (x.2 (site (y.1 i))) (y.2 (site (y.1 i))) *
+          h (x.1 j) (y.1 j) (x.2 (site (y.1 j))) (y.2 (site (y.1 j))))
+      else 0 := by
+  rw [Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_eq_single (Function.update y.1 j (x.1 j))]
+  rotate_left
+  · intro z1 _ hz1
+    apply Finset.sum_eq_zero
+    intro z2 _
+    simp only [locS]
+    split_ifs with h1 h2
+    · exfalso; apply hz1; funext k
+      by_cases hk : k = j
+      · subst hk; rw [Function.update_same]; exact (h1.1 k (Ne.symm hij)).symm
+      · rw [Function.update_noteq hk]; exact h2.1 k hk
+    · simp
+    · simp
+    · simp
+  · intro h; exact absurd (Finset.mem_univ _) h
+  set u := Function.update y.1 j (x.1 j) with hu_def
+  have hui : u i = y.1 i := Function.update_noteq hij _ _
+  have huj : u j = x.1 j := Function.update_same _ _ _
+  have hu : ∀ k, k ≠ j → u k = y.1 k := fun k hk => Function.update_noteq hk _ _
+  have hP2 : ∀ k, k ≠ j → u k = y.1 k := hu
+  simp only [locS, hui, huj]
+  by_cases hc1 : ∀ k, k ≠ i → k ≠ j → x.1 k = y.1 k
+  · have hP1 : ∀ k, k ≠ i → x.1 k = u k := by
+      intro k hk
+      by_cases hkj : k = j
+      · subst hkj; rw [huj]
+      · rw [hu k hkj]; exact hc1 k hk hkj
+    simp only [show (∀ k, k ≠ i → x.1 k = u k) ↔ True from iff_true_intro hP1,
+      show (∀ k, k ≠ j → u k = y.1 k) ↔ True from iff_true_intro hP2, true_and]
+    by_cases hc2 : ∀ v, v ≠ site (y.1 i) → v ≠ site (y.1 j) → x.2 v = y.2 v
+    · rw [if_pos ⟨hc1, hc2⟩]
+      by_cases hs : site (y.1 i) = site (y.1 j)
+      · rw [if_pos hs, Fintype.sum_bool]
+        rw [Fintype.sum_eq_add (Function.update y.2 (site (y.1 j)) true)
+          (Function.update y.2 (site (y.1 j)) false)]
+        · have hq : ∀ c : Bool, ∀ v, v ≠ site (y.1 i) → x.2 v = Function.update y.2 (site (y.1 j)) c v := by
+            intro c v hv
+            rw [Function.update_noteq (hs ▸ hv)]
+            exact hc2 v hv (hs ▸ hv)
+          have hr : ∀ c : Bool, ∀ v, v ≠ site (y.1 j) → Function.update y.2 (site (y.1 j)) c v = y.2 v :=
+            fun c v hv => Function.update_noteq hv _ _
+          rw [if_pos (hq true), if_pos (hr true), if_pos (hq false), if_pos (hr false)]
+          rw [hs]; simp only [Function.update_same]
+        · intro e
+          have := congrFun e (site (y.1 j))
+          simp at this
+        · rintro z2 ⟨hz1, hz2⟩
+          rw [mul_eq_zero]; right
+          rw [if_neg]
+          intro hz
+          cases hb : z2 (site (y.1 j))
+          · apply hz2; funext v
+            by_cases hv : v = site (y.1 j)
+            · subst hv; rw [Function.update_same, hb]
+            · rw [Function.update_noteq hv]; exact hz v hv
+          · apply hz1; funext v
+            by_cases hv : v = site (y.1 j)
+            · subst hv; rw [Function.update_same, hb]
+            · rw [Function.update_noteq hv]; exact hz v hv
+      · rw [if_neg hs]
+        rw [Finset.sum_eq_single (Function.update y.2 (site (y.1 j)) (x.2 (site (y.1 j))))]
+        · have hq : ∀ v, v ≠ site (y.1 i) → x.2 v =
+              Function.update y.2 (site (y.1 j)) (x.2 (site (y.1 j))) v := by
+            intro v hv
+            by_cases hvj : v = site (y.1 j)
+            · subst hvj; rw [Function.update_same]
+            · rw [Function.update_noteq hvj]; exact hc2 v hv hvj
+          have hr : ∀ v, v ≠ site (y.1 j) →
+              Function.update y.2 (site (y.1 j)) (x.2 (site (y.1 j))) v = y.2 v :=
+            fun v hv => Function.update_noteq hv _ _
+          rw [if_pos hq, if_pos hr, Function.update_noteq hs, Function.update_same]
+        · intro z2 _ hz
+          by_cases hr : ∀ v, v ≠ site (y.1 j) → z2 v = y.2 v
+          · rw [mul_eq_zero]; left
+            rw [if_neg]
+            intro hq
+            apply hz; funext v
+            by_cases hv : v = site (y.1 j)
+            · subst hv; rw [Function.update_same]; exact (hq _ (Ne.symm hs)).symm
+            · rw [Function.update_noteq hv]; exact hr v hv
+          · rw [mul_eq_zero]; right; rw [if_neg hr]
+        · intro h; exact absurd (Finset.mem_univ _) h
+    · rw [if_neg (fun h => hc2 h.2)]
+      apply Finset.sum_eq_zero
+      intro z2 _
+      push_neg at hc2
+      obtain ⟨v, hv1, hv2, hne⟩ := hc2
+      by_cases hq : ∀ v, v ≠ site (y.1 i) → x.2 v = z2 v
+      · rw [mul_eq_zero]; right; rw [if_neg]
+        intro hr; exact hne ((hq v hv1).trans (hr v hv2))
+      · rw [mul_eq_zero]; left; rw [if_neg hq]
+  · rw [if_neg (fun h => hc1 h.1)]
+    apply Finset.sum_eq_zero
+    intro z2 _
+    rw [mul_eq_zero]; left
+    rw [if_neg]
+    rintro ⟨h1, -⟩
+    apply hc1
+    intro k hk hkj
+    rw [h1 k hk, hu k hkj]
+
+lemma locS_comm (site : M → V) (i j : Fin N) (hij : i ≠ j) (g h : M → M → Bool → Bool → ℂ)
+    (hg : bitBlind g) (hh : bitBlind h) :
+    locS site i g * locS site j h = locS site j h * locS site i g := by
+  ext x y
+  rw [locS_mul_apply site i j hij, locS_mul_apply site j i (Ne.symm hij)]
+  have c1 : (∀ k, k ≠ i → k ≠ j → x.1 k = y.1 k) ↔ (∀ k, k ≠ j → k ≠ i → x.1 k = y.1 k) :=
+    ⟨fun h k a b => h k b a, fun h k a b => h k b a⟩
+  have c2 : (∀ v, v ≠ site (y.1 i) → v ≠ site (y.1 j) → x.2 v = y.2 v) ↔
+      (∀ v, v ≠ site (y.1 j) → v ≠ site (y.1 i) → x.2 v = y.2 v) :=
+    ⟨fun h k a b => h k b a, fun h k a b => h k b a⟩
+  simp only [c1, c2]
+  split_ifs with h0 hs hs' hs'
+  · rw [hs]; exact bitBlind_comm g h hg hh _ _ _ _ _ _
+  · exact absurd hs.symm hs'
+  · exact absurd hs'.symm hs
+  · ring
+  · rfl
+
+lemma relabelS_mul_apply {α : Type} (π : Equiv.Perm (Fin N)) (T : Matrix ((Fin N → M) × (V → Bool)) α ℂ)
+    (x : (Fin N → M) × (V → Bool)) (y : α) :
+    ((relabelS π : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) * T) x y =
+      T (x.1 ∘ π, x.2) y := by
+  rw [Matrix.mul_apply, Finset.sum_eq_single (x.1 ∘ π, x.2)]
+  · have : x = (relabel π (x.1 ∘ π), x.2) := by ext i <;> simp [relabel]
+    simp [relabelS, ← this]
+  · intro z _ hz
+    have : x ≠ (relabel π z.1, z.2) := by
+      intro h; apply hz; rw [h]; ext i <;> simp [relabel]
+    simp [relabelS, this]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+lemma mul_relabelS_apply {α : Type} (π : Equiv.Perm (Fin N)) (T : Matrix α ((Fin N → M) × (V → Bool)) ℂ)
+    (x : α) (y : (Fin N → M) × (V → Bool)) :
+    (T * (relabelS π : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ)) x y =
+      T x (relabel π y.1, y.2) := by
+  rw [Matrix.mul_apply, Finset.sum_eq_single (relabel π y.1, y.2)]
+  · simp [relabelS]
+  · intro z _ hz; simp [relabelS, hz]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+lemma relabelS_mul (π σ : Equiv.Perm (Fin N)) :
+    (relabelS π * relabelS σ : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) =
+      relabelS (π * σ) := by
+  ext x y
+  rw [relabelS_mul_apply]
+  simp only [relabelS]
+  congr 1
+  apply propext
+  constructor
+  · intro h
+    have h1 := congrArg Prod.fst h
+    have h2 := congrArg Prod.snd h
+    simp only at h1 h2
+    refine Prod.ext ?_ h2
+    rw [← relabel_mul, ← h1]; funext i; simp [relabel]
+  · intro h
+    rw [h]; ext i <;> simp [relabel, Equiv.Perm.mul_def]
+
+lemma relabelS_locS (site : M → V) (π : Equiv.Perm (Fin N)) (i : Fin N) (g : M → M → Bool → Bool → ℂ) :
+    relabelS π * locS site i g = locS site (π i) g * relabelS π := by
+  ext x y
+  rw [relabelS_mul_apply, mul_relabelS_apply]
+  simp only [locS, relabel, Function.comp, Equiv.symm_apply_apply]
+  have c1 : (∀ j, j ≠ i → x.1 (π j) = y.1 j) ↔ (∀ j, j ≠ π i → x.1 j = y.1 (π.symm j)) := by
+    constructor
+    · intro h j hj
+      have := h (π.symm j) (fun e => hj (by rw [← e]; simp))
+      simpa using this
+    · intro h j hj
+      have := h (π j) (fun e => hj (π.injective e))
+      simpa using this
+  simp only [c1]
+
+lemma relabelS_siteLift (π : Equiv.Perm (Fin N)) (e : M ≃ M) :
+    (relabelS π * siteLift e : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) =
+      siteLift e * relabelS π := by
+  ext x y
+  rw [relabelS_mul_apply, mul_relabelS_apply]
+  simp only [siteLift, liftIdx, relabel]
+  congr 1
+  apply propext
+  constructor
+  · intro h
+    have h1 := congrArg Prod.fst h
+    have h2 := congrArg Prod.snd h
+    simp only at h1 h2
+    refine Prod.ext ?_ h2
+    funext k
+    have := congrFun h1 (π.symm k)
+    simpa using this
+  · intro h
+    rw [h]; ext k <;> simp
+
+lemma relabelS_list (site : M → V) (π : Equiv.Perm (Fin N)) (g : M → M → Bool → Bool → ℂ) (l : List (Fin N)) :
+    relabelS π * (l.map (fun i => locS site i g)).prod =
+      (l.map (fun i => locS site (π i) g)).prod * relabelS π := by
+  induction l with
+  | nil => simp
+  | cons i l ih =>
+    rw [List.map_cons, List.prod_cons, ← Matrix.mul_assoc, relabelS_locS, Matrix.mul_assoc, ih,
+      List.map_cons, List.prod_cons, Matrix.mul_assoc]
+
+lemma relabelS_siteFrameRead (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) (π : Equiv.Perm (Fin N)) :
+    relabelS π * (siteFrameRead A θ site : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) =
+      siteFrameRead A θ site * relabelS π := by
+  have hR : (siteReadOne A θ site : Fin N → Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) =
+      fun i => locS site i (wS A θ) := funext (siteReadOne_locS A θ site)
+  rw [siteFrameRead, hR, relabelS_list]
+  congr 1
+  have hmap : (List.finRange N).map (fun i => locS site (π i) (wS A θ)) =
+      ((List.finRange N).map π).map (fun i => locS site i (wS A θ)) := by
+    rw [List.map_map]; rfl
+  rw [hmap]
+  have hnd : ((List.finRange N).map π).Nodup := (List.nodup_finRange N).map π.injective
+  have hperm : List.Perm ((List.finRange N).map π) (List.finRange N) :=
+    (List.perm_ext_iff_of_nodup hnd (List.nodup_finRange N)).2 (fun a => by
+      simp only [List.mem_map, List.mem_finRange, true_and, iff_true]
+      exact ⟨π.symm a, by simp⟩)
+  apply List.Perm.prod_eq' (hperm.map _)
+  rw [List.pairwise_map]
+  exact hnd.imp (fun hne => locS_comm site _ _ hne _ _ (wS_bitBlind A θ) (wS_bitBlind A θ))
+
+lemma sectorProjS_idem (ε : Sign) :
+    (sectorProjS ε : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) * sectorProjS ε =
+      sectorProjS ε := by
+  unfold sectorProjS
+  rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Finset.sum_mul_sum]
+  simp_rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, relabelS_mul, ← signC_mul]
+  have h : ∀ π : Equiv.Perm (Fin N), ∑ σ, signC ε (π * σ) •
+      (relabelS (π * σ) : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) =
+      ∑ τ, signC ε τ • relabelS τ := fun π =>
+    Equiv.sum_comp (Equiv.mulLeft π)
+      (fun τ => signC ε τ • (relabelS τ : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ))
+  simp_rw [h]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul ℂ,
+    smul_smul]
+  congr 1
+  have : (N.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero N
+  field_simp
+
+lemma comm_sectorProjS (ε : Sign) (T : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ)
+    (hT : ∀ π : Equiv.Perm (Fin N), relabelS π * T = T * relabelS π) :
+    T * sectorProjS ε = sectorProjS ε * T := by
+  unfold sectorProjS
+  rw [Matrix.mul_smul, Matrix.smul_mul, Finset.mul_sum, Finset.sum_mul]
+  congr 1
+  refine Finset.sum_congr rfl (fun π _ => ?_)
+  rw [Matrix.mul_smul, Matrix.smul_mul, hT π]
+
 /-- OWED, STRUCTURAL (a symmetry lemma like `beat_sector_closed`, not a reader theorem). -/
 theorem siteBeat_sector_closed (ε : Sign) (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) :
     (sectorProjS ε : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ) *
       siteBeatMat e1 e2 e3 A θ site * (1 - sectorProjS ε) = 0 := by
-  sorry
+  apply closed_of_comm _ _ (sectorProjS_idem ε)
+  apply comm_sectorProjS
+  intro π
+  simp only [siteBeatMat, ← Matrix.mul_assoc]
+  simp only [Matrix.mul_assoc]
+  rw [← Matrix.mul_assoc (relabelS π), relabelS_siteFrameRead, Matrix.mul_assoc, ← Matrix.mul_assoc (relabelS π),
+    relabelS_siteLift, Matrix.mul_assoc, ← Matrix.mul_assoc (relabelS π), relabelS_siteFrameRead, Matrix.mul_assoc,
+    ← Matrix.mul_assoc (relabelS π), relabelS_siteLift, Matrix.mul_assoc, ← Matrix.mul_assoc (relabelS π),
+    relabelS_siteFrameRead, Matrix.mul_assoc, relabelS_siteLift]
 
 def attach0S : Matrix ((Fin N → M) × (V → Bool)) (Fin N → M) ℂ :=
   fun x f => if x = (f, fun _ => false) then 1 else 0

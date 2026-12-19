@@ -1,4 +1,4 @@
-# lake env lean CIRISHolon/LocalStateDraft.lean  start 2026-12-19 06:47:10 -0600
+# lake env lean CIRISHolon/LocalStateDraft.lean  start 2026-12-19 08:14:22 -0600
 warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
 CIRISHolon/LocalStateDraft.lean:576:8: warning: declaration uses 'sorry'
 CIRISHolon/LocalStateDraft.lean:580:8: warning: declaration uses 'sorry'
@@ -31,4 +31,4 @@ CIRISHolon/LocalStateDraft.lean:1208:8: warning: declaration uses 'sorry'
 CIRISHolon/LocalStateDraft.lean:1213:8: warning: declaration uses 'sorry'
 CIRISHolon/LocalStateDraft.lean:1220:8: warning: declaration uses 'sorry'
 CIRISHolon/LocalStateDraft.lean:1397:8: warning: declaration uses 'sorry'
-# exit 0  end 2026-12-19 06:47:21 -0600  wall 11 s
+# exit 0  end 2026-12-19 08:14:29 -0600  wall 7 s

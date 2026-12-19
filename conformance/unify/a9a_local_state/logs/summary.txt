@@ -1,7 +1,7 @@
-summary 2026-12-19 06:51:17 -0600
-g1_local: errors 0, sorry warnings 4, # exit 0  end 2026-12-19 06:47:10 -0600  wall 129 s
-pg1_draft: errors 0, sorry warnings 31, # exit 0  end 2026-12-19 06:47:21 -0600  wall 11 s
-g2_axioms_LocalState: declarations printed 515, with sorryAx 4, errors 0; sorryAx in: site_kept_not_divisible_walk site_walk_not_lone walker_joint_triple_sees site_joint_triple_sees
+summary 2026-12-19 08:19:48 -0600
+g1_local: errors 0, sorry warnings 0, # exit 0  end 2026-12-19 08:14:22 -0600  wall 195 s
+pg1_draft: errors 0, sorry warnings 31, # exit 0  end 2026-12-19 08:14:29 -0600  wall 7 s
+g2_axioms_LocalState: declarations printed 736, with sorryAx 0, errors 0; sorryAx in: 
 g2_axioms_LocalStateDraft: declarations printed 87, with sorryAx 34, errors 0; sorryAx in: sectorProj_idem sectorProj_relabel sector_closed_of_relabel sector_rank_plus sector_rank_minus sectorProj_ne_one frameRead_relabel labelRead_not_relabel beat_sector_closed walker_kept_not_divisible walker_noread_divisible walker_sector_record siteBeat_sector_closed site_kept_not_divisible site_noread_divisible site_sector_record site_fresh_record walker_coherence_still walker_walk_is_lone walker_kept_not_divisible_walk site_kept_not_divisible_walk site_walk_not_lone siteOnly_kept_fixes_R walker_joint_triple_sees site_joint_triple_sees joint_noread_blind joint_siteOnly_blind walker_joint_siteOnly_false site_joint_siteOnly_false pairEnc_relabel pairEncW_relabel labelCharge_not_relabel labelPair_not_relabel walker_spin_record_patterns
 g4: G4: GREEN
 g4 plants: PLANTS: all convicted

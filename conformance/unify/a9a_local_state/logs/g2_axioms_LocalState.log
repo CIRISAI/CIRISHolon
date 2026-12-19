@@ -1,99 +1,127 @@
-# print_axioms.sh CIRISHolon/LocalState.lean  start 2026-12-19 06:47:21 -0600
+# print_axioms.sh CIRISHolon/LocalState.lean  start 2026-12-19 08:14:29 -0600
 warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:618:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_ne_zero_rel':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:626:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_ne_zero_rel':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:705:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_plus_diag':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:713:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_plus_diag':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:714:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_minus_diag':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:722:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_minus_diag':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:866:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.symOf_surj':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:874:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.symOf_surj':
   [DecidableEq C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:921:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_sign_stab':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:929:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_sign_stab':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:1181:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_right':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1189:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_right':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:1221:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_zero':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1229:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_zero':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:1338:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.Lw_refl':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1346:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.Lw_refl':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:1798:84: warning: unused variable `hN`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1806:84: warning: unused variable `hN`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:1946:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.bitBlind_comm':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1954:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.bitBlind_comm':
   [Fintype M]
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:2266:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotS_zero':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:2274:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotS_zero':
   [Fintype M]
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:2378:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.siteLift_refl':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:2386:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.siteLift_refl':
   [Fintype M]
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:2434:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_relabel':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:2442:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_relabel':
   [Fintype M]
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 Try this: ring_nf
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:3779:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3762:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:3848:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.prod_sum_sum':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3831:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.prod_sum_sum':
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:3989:30: warning: this tactic is never executed
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3972:30: warning: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:3989:30: warning: 'ring' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3972:30: warning: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 Try this: ring_nf
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:4550:13: warning: 'congr 1' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:4533:13: warning: 'congr 1' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:4875:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.W_comp':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:4858:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.W_comp':
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:5207:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5190:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:5311:2: warning: 'done' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5294:2: warning: 'done' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:5593:26: warning: this tactic is never executed
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5576:26: warning: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.HCkVzITQdQ.lean:5593:26: warning: 'rfl' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5576:26: warning: 'rfl' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6324:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6366:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_mul':
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6388:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_one':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6395:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_siteLift':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6411:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.onI5_apply':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6535:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.col_of_LES':
+  [Fintype M]
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'CIRISHolon.LocalStateDraft.card_carried_perWalker' depends on axioms: [propext, Quot.sound]
 'CIRISHolon.LocalStateDraft.card_carried_perSite' depends on axioms: [propext, Quot.sound]
 'CIRISHolon.LocalStateDraft.card_siteReaders_perSite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -268,11 +296,6 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 'CIRISHolon.LocalStateDraft.walkBeatW_siteOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.walkBeatS_siteOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.walker_walk_is_lone' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CIRISHolon.LocalStateDraft.site_kept_not_divisible_walk' depends on axioms: [propext,
- sorryAx,
- Classical.choice,
- Quot.sound]
-'CIRISHolon.LocalStateDraft.site_walk_not_lone' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.spin_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.spin_travel_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.walk_cube_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -316,11 +339,6 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 'CIRISHolon.LocalStateDraft.readersW_RotW' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.readersS_RotS' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CIRISHolon.LocalStateDraft.walker_joint_triple_sees' depends on axioms: [propext,
- sorryAx,
- Classical.choice,
- Quot.sound]
-'CIRISHolon.LocalStateDraft.site_joint_triple_sees' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.joint_noread_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.joint_siteOnly_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.aDeg_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -632,5 +650,232 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 'CIRISHolon.LocalStateDraft.walker_kept_not_divisible_walk_walkAll' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CIRISHolon.LocalStateDraft.sg5_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.star_sg5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sg5_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sg5_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.hS5_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.star_hS5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.hS5_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_sg5_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.hS5_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.hS5_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.hS5_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_siteLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.onI5_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_siteReadOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.list_prod_piT5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_siteFrameRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_walkBeatS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.col_of_LES' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.star_inv_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.WS_of_LES' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.cos_pi12_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sin_pi12_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sqrt23_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.cos_pi12_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sin_pi12_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rG5_walkAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.mul_Tm5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.pp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.qq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.uB5_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.pw5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sg5_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sg5_pow3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sg5_pow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.I_pow3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.I_pow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.classA_walkAll_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_0_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_0_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_0_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_0_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_0_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_2_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_3_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_4_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.u5_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.keptS_walkBeatS5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LES_frame5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.keptS_frame5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.freshS_walk5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.loneKS_eq5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.CL5_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.loneCarriedS_eq5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_cons5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.prod_cons5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.tr05_KP5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.tr05_SP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.colU5_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.colU5_Tm5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.classA_walkAll_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.classA_walkAll_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.classA_walkAll_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.classA_walkAll_sq_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.colU5_rG5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.colU5_uS5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.colU5_fS5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.CL5_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sectorProj_left5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sectorProj_right5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_left5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_right5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_PEP5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_perm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.relabel_one5' depends on axioms: [propext, Quot.sound]
+'CIRISHolon.LocalStateDraft.relabel_swap5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.signC_one5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.signC_swap5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.KP5_eq_W5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_W2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_W3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_W4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sw_C6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.lin_p_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fact2_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fact3_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_walk_not_lone_walkAll2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_tr05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_tr05_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.perm3_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_perm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rl3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rl3_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rl3_02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rl3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rl3_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rl3_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.tail3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.signC_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_tr05_PEP3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.pairs3_ne' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.site_walk_not_lone_walkAll3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.KP5_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LinRep5_KP5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_swap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LinRep5_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_sg5_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_sg5_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fun_eq_vec1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.vec1_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.frame_E5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.frame_E5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fresh1_zero5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.kept1_val5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LinRep5_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fresh_lin5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.tail2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_tr05_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_perm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.wit2_N1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.wit2_N2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.wit2_N3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_kept_not_divisible_walk_walkAll' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_0_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_2_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_0_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_3_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_0_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.xr5_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_rot4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_rot5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.readersS_expand5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.readersS_fun5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LE1_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LE1_read1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LE1_travel1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LE1_beat1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_rot3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sum_prod_pi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.readersW_fun5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rhoJ5_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.phJ5_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.phJ5_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.P_ph5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.P_ph5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.P_fh5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.P_hf5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.relabel_const5' depends on axioms: [Quot.sound]
+'CIRISHolon.LocalStateDraft.P_ff5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.P_hh5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.trace_PEP5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rhoJ5_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rhoJ5_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.std5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rhoJ5_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.rhoJ5_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.Lfun5_rhoJ5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LabJ5_PEP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.Lfun5_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LabJ5_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sgn3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sgn3_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sgn3_02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sgn3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sgn3_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sgn3_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.LabJ5_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.XrW5_02_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.Lfun5_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_joint_triple_sees_walkAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_joint_triple_sees_walkAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_walk_not_lone_walkAll' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.walker_kept_not_divisible_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
-# exit 0  end 2026-12-19 06:50:42 -0600  wall 201 s
+'CIRISHolon.LocalStateDraft.site_kept_not_divisible_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_walk_not_lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_joint_triple_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_joint_triple_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit 0  end 2026-12-19 08:19:30 -0600  wall 301 s

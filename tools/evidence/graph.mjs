@@ -14,6 +14,8 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --plan-tree DIR    read GANTT.md from DIR, and the Lean files and pages from --tree
+//   --chain2           the short chain's page (END_TO_END_SHORT_2.md) by its groups, beside the legs citing each link
 //   --requires-overrides F.json   draw the path and picture with proposed Requires edges, labelled a proposal
 //   --picture OUT.svg  the path as one SVG (and OUT.html): x layer, y lane, the longest chains heavy
 //   --picture-claims OUT.svg   the same with the claims that need work joined to their tasks
@@ -37,6 +39,7 @@ import { buildPath, renderPath } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
 import { buildLegs, renderWeak } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
+import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -445,6 +448,8 @@ function main(argv) {
     else if (a === "--path") o.q = "path";
     else if (a === "--milestone") o.milestone = argv[++i];
     else if (a === "--requires-overrides") o.overrides = argv[++i];
+    else if (a === "--plan-tree") o.planTree = path.resolve(argv[++i]);
+    else if (a === "--chain2") o.q = "chain2";
     else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
     else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
     else if (a === "--picture-legs") { o.q = "picture"; o.arg = argv[++i]; o.legs = true; }
@@ -485,9 +490,9 @@ function main(argv) {
   else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }
   else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
-  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
+  else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
   else if (o.q === "picture") {
-    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null });
+    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     let claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
     if (o.legs) { const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); claims = { legs: true, rules: W.rules, source: "the legs (legs.mjs)", items: W.legs.map((l) => ({ line: l.line, claim: `${l.claim}: ${l.says} [${l.why}]`, class: l.class, verdict: l.colour, tasks: l.tasks, width: l.width })) }; }
@@ -506,8 +511,16 @@ function main(argv) {
     if (o.q === "cluster") { q = [...C.exact, ...C.near].find((x) => x.id === o.arg) || null; t = () => renderCluster(C, o.arg); }
     else { q = o.json ? { stats: C.stats, exact: C.exact.filter((x) => x.members > 1), near: C.near.filter((x) => x.members > 1), links: C.links } : C; t = () => renderClusters(C, { near: o.near }); }
   }
+  else if (o.q === "chain2") {
+    const page = loadPage2(tree, config.chain2 || {});
+    if (!page) { process.stderr.write(`no short chain page in ${tree}\n`); return 2; }
+    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    q = compareChain(page, W); t = (_ix, R) => renderChain2(R);
+  }
   else if (o.q === "weak") {
-    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null });
+    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     const C = buildClusters(m, config.clusters || {});
     q = buildLegs({ C, m, v, tree, forward, config });

@@ -59,7 +59,7 @@ specs per call), or when one spec is too large.
 
 **Definition.** At `L` in `{512, 1024, 2048}` a spec has `L^3 / 2^10 = 2^(3 log2 L - 10)` blocks: `2^17`, `2^20`, `2^23`, each a
 power of two. Part `(c, r)` holds blocks `[r 2^c, (r + 1) 2^c)` of every spec it carries, `c >= 16`. It writes, per spec, the
-range's tree by `sxc_pairsum`. The spec's `S` is the bound tree of its `2^(n - c)` range trees, again by `sxc_pairsum`.
+range's tree by `pairsumAll`. The spec's `S` is the bound tree of its `2^(n - c)` range trees, again by `pairsumAll`.
 
 **Proof that no bit changes.** The bound tree splits over aligned blocks of `2^b` with no bit changed
 (`SPEC_S1X_AMEND7.md:108-116`). With the count a power of two, the spec's tree is the perfect binary tree, and each aligned range
@@ -75,14 +75,17 @@ line P's 180-spec layout at `L = 96` (the pins' box, `SPEC_S1X_AMEND7.md`, secti
 generator, seed `0x5358_2026`, in `[0.05, 0.5]`. Run (a) unsplit, (b) split A in 12 parts. And at `L = 128` (`2^11` blocks, off
 point), (c) unsplit, (d) split B with `c = 8` over 8 ranges. EXACT: the concatenated `specs.tsv`, `results.tsv` bodies and
 `blocks.bin` of (b) equal (a)'s byte for byte, by `sha256`; (d)'s `S`, `P` and `fnv_o0` per spec equal (c)'s; the replay EQUAL on
-every part. Every differing row printed. Each part's peak resident memory and peak scratch printed beside it.
+every part. And (e): `pairsumAll` over `2^20` words drawn by L1's generator, seed `0x5358_2026`, against the tree of its range
+trees at `c = 16` and `c = 18` (the `2^16`-group recursion that (d) at `c = 8` does not reach): EXACT. Every differing row printed.
+Each part's peak resident memory and peak scratch printed beside it.
 
 - **G-SPLIT-P1**, the part filter writing C2's beat rows with the frame's temperature (`temp(t, 0)` in place of `temp(t, p)`,
   `ripples1_host.rs:188-190`). Carrier: split A's filter on the `L = 96` phase. Nonzero in the four parts of C2 on the beat: every
   summand there depends on `T` through `$a_exp`. G-SPLIT must turn red.
 - **G-SPLIT-P2**, one range shifted by one block (`[r 2^c + 1, (r + 1) 2^c + 1)` for `r = 1`). Carrier: split B on the `L = 128`
   phase. Nonzero in every spec whose blocks `2^c` and `2^(c+1)` have different sums: one block's sum is dropped and another's
-  counted twice. G-SPLIT must turn red.
+  counted twice. G-SPLIT must turn red. The same plant is also run on (e) at `c = 16`, nonzero in every range pair whose
+  boundary words differ.
 
 The plant FAILS if G-SPLIT stays green.
 
@@ -92,6 +95,16 @@ From the record's per-block bytes (`SPIKE_RIPPLES.md:80-83`): driver `res` 16 B,
 The replay reads `blocks.bin` as bytes and then as words (`ripples1_host.rs:198-202`): twice the file at its peak. Node's own
 heap beside `res` and each kernel instance (62 MB at 950 pages, 379 MB joined; `SPIKE_RIPPLES.md:279-280`) are not on the record:
 G-SPLIT prints them.
+
+**The kernel route's objects, counted.** As written, the kernel route builds every record of a spec at once
+(`ripples_po.mjs:145`: `Array.from` over `s.nblk` of `rec(s, b)`, each a JavaScript array of 16 numbers), gets back one triple per
+record with two BigInts each (`ripples_po.mjs:54-65`), and `pairsumAll` takes `Array.from(r.o0)`, one BigInt per block
+(`ripples_po.mjs:162`). At `L = 2048` that is `2^23` record arrays, `2^23` triples with `2^24` BigInts, and `2^23` BigInts more,
+per spec, beside `res`. Their bytes are V8's and are underived here. **This draft binds the kernel route chunked:** records are
+built, run and stored into `res` in chunks of `2^18` per spec, and `pairsumAll` reads `res` in groups of `2^16` without
+`Array.from`, so at most `2^18` record arrays and triples exist at once. Chunking moves no bit: each record's outputs depend on its
+own inputs only (`rec(s, blk)`, `ripples_po.mjs:51`), and the groups `pairsumAll` combines are the same values in the same order.
+G-SPLIT's byte compare of `blocks.bin` and `results.tsv` holds the chunked route to the unchunked one at `L = 96` and `128`.
 
 | run | blocks | driver `res` | `blocks.bin` | replay peak | scratch peak, kernel route | scratch peak, device route |
 |---|---|---|---|---|---|---|
@@ -105,7 +118,8 @@ G-SPLIT prints them.
 | gate phase `g-an-sum` as one | `1.44e8` | 2.30 GB | 2.30 GB | 4.60 GB | 2.30 GB | 6.89 GB |
 | gate phase `g-sum` as one | `1.34e8` | 2.15 GB | 2.15 GB | 4.29 GB | 2.15 GB | 6.44 GB |
 
-**Against this Mac.** Memory: every part above, driver and replay run one after the other, stays under 5 GB against 16 GB. Scratch:
+**Against this Mac.** Memory: the replay of every part above stays under 5 GB against 16 GB. The driver's peak is `res` plus
+the chunked route's transients and Node's heap: its bound waits on G-SPLIT's printed peak. Scratch:
 on the kernel route every part fits the 3.8 GB usable, with `blocks.bin` deleted after its replay prints EQUAL
 (`ripples1_lane2.sh:30`; the record keeps each spec's `S`, `P`, count and FNV-1a, `RIPPLES1_AMEND3.md:153-157`). On the device
 route split A's `r-p2048` part (6.04 GB) does not fit; what fits is a finer split A into 36 parts of 5 specs (one `m` and three

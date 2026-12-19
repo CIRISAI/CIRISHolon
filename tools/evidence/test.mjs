@@ -1513,7 +1513,7 @@ test("--appendix: a LaTeX paper's environments and comment markers parse as the 
   assert.match(tex, /\\path\{conformance\/OPEN2_STAKE\.md\} & What is the ratio\? &/, "a configured question replaces the title");
   assert.ok(!/OPEN-2 stake/.test(tex));
   const tl = tex.split("\n");
-  assert.ok(tl.every((l, i) => !/ & /.test(l) || /\\\\\[1\.5pt\]$/.test(l) || tl[i + 1] === "\\midrule"), "every body row the same spacing");
+  assert.ok(tl.every((l, i) => !/ & /.test(l) || /\\\\\[4pt\]$/.test(l) || tl[i + 1] === "\\midrule"), "every body row the same spacing");
   assert.match(tex, /\\textit\{Appendices F, C, P and D are generated at repository commit \\texttt\{[0-9a-f]{12}\}/, "emphasis across a code span");
   fs.rmSync(path.join(dir, "paper.tex"));
 });

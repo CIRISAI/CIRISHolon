@@ -347,6 +347,50 @@ fn nodeprobe(i: usize) -> bool {
     true
 }
 
+/// HAND8_AMEND1 section 4, the check line at the seven corners {0, pi}^3 off the origin: on each pair the node mean
+/// (2 pi)^-3 rho^3 int dOmega S_{j,a}(k_c + rho n) at rho = 1e-2 and 1e-3 (G-Z8 (ii)'s procedure, 16 x 32 nodes, step rho / 1024), its fall,
+/// the value extrapolated in rho^2; the corner's pair average against ConeCount's weight (G-C0 at lam = 0, within 3e-6); RUNS fires
+/// when every fall is below 2 and, on every pair, the summed mean L_c has |L_c| ln(0.9 / 1.8e-4) > b / 3.
+fn corners(lam: f64, nc: usize) -> bool {
+    let np = 2 * nc;
+    println!("(angular rule {nc} x {np})");
+    let table = read_node_table();
+    let cs: Vec<[f64; 3]> = vec![[PI, 0.0, 0.0], [0.0, PI, 0.0], [0.0, 0.0, PI], [PI, PI, 0.0], [PI, 0.0, PI], [0.0, PI, PI], [PI, PI, PI]];
+    let (r1, r2) = (1e-2f64, 1e-3f64);
+    let mut lc = [0.0f64; 6];
+    let mut worst_fall = 0.0f64;
+    let mut min_fall = f64::INFINITY;
+    let mut worst_w = 0.0f64;
+    for k in &cs {
+        let w = table.iter().find(|(x, _)| (0..3).all(|d| (wrap(x[d] - k[d])).abs() < 1e-9)).map(|x| x.1).expect("corner in the table");
+        let mut avg = 0.0;
+        let mut falls = Vec::new();
+        for (p, (j, a)) in pairs().into_iter().enumerate() {
+            let m1 = ellipsoid_mean(lam, *k, None, r1, j, a, nc, np, 6.0);
+            let m2 = ellipsoid_mean(lam, *k, None, r2, j, a, nc, np, 6.0);
+            let ex = (r1 * r1 * m2 - r2 * r2 * m1) / (r1 * r1 - r2 * r2);
+            let fall = (m1 / m2).abs();
+            falls.push(fall);
+            worst_fall = worst_fall.max(fall);
+            min_fall = min_fall.min(fall);
+            lc[p] += ex;
+            avg += ex / 6.0;
+        }
+        worst_w = worst_w.max((avg - w).abs());
+        println!("  corner ({:.0}, {:.0}, {:.0}) pi: pair-average mean {:+.9e} (12 pi^2 x: {:+.5}); ConeCount weight {:+.9e}; falls {:.3} to {:.3}",
+            k[0] / PI, k[1] / PI, k[2] / PI, avg, avg * 12.0 * PI * PI, w, falls.iter().cloned().fold(f64::INFINITY, f64::min), falls.iter().cloned().fold(0.0, f64::max));
+    }
+    let logf = (0.9f64 / 1.8e-4).ln();
+    let b = 2e-5;
+    let all_massless = worst_fall < 2.0;
+    let sum_fires = lc.iter().all(|x| x.abs() * logf > b / 3.0);
+    let runs = all_massless && sum_fires;
+    println!("check line lam {lam}{}: falls {:.3} to {:.3} (RUNS needs every fall below 2); summed means L_c on the six pairs {:?} (forecast -0.030022), |L_c| ln(0.9 / 1.8e-4) against b / 3: RUNS {}",
+        tag(), min_fall, worst_fall, lc.iter().map(|x| (x * 1e6).round() / 1e6).collect::<Vec<_>>(), if runs { "FIRES" } else { "does not fire" });
+    println!("  G-C0 clause: largest |corner mean - ConeCount weight| {:.3e} against 3e-6: {}", worst_w, if worst_w <= 3e-6 { "green" } else { "RED" });
+    if lam == 0.0 { worst_w <= 3e-6 } else { runs }
+}
+
 fn gz4(plant_nf: bool) -> bool {
     let nf2 = if plant_nf { 3.0 } else { 6.0 };
     let table = read_node_table();
@@ -509,6 +553,19 @@ fn main() {
         "gz8ii" => gz8ii(a[1].parse().unwrap()),
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
         "gz4diag" => gz4diag(),
+        "corners" => corners(a[1].parse().unwrap(), a.get(2).map(|x| x.parse().unwrap()).unwrap_or(16)),
+        "cornerprobe" => {
+            let lam: f64 = a[1].parse().unwrap();
+            let k = [a[2].parse::<f64>().unwrap() * PI, a[3].parse::<f64>().unwrap() * PI, a[4].parse::<f64>().unwrap() * PI];
+            for rho in [1e-2, 5e-3, 2.5e-3, 1e-3, 5e-4, 2.5e-4, 1e-4] {
+                let mut avg = [0.0; 3];
+                for (o, (nc, np)) in [(16usize, 32usize), (32, 64), (64, 128)].iter().enumerate() {
+                    for (j, x) in pairs() { avg[o] += ellipsoid_mean(lam, k, None, rho, j, x, *nc, *np, 6.0) / 6.0; }
+                }
+                println!("  rho {rho:.1e}: sphere pair-average mean at 16x32 {:+.9e}, 32x64 {:+.9e}, 64x128 {:+.9e}", avg[0], avg[1], avg[2]);
+            }
+            true
+        }
         "nodeprobe" => nodeprobe(a[1].parse().unwrap()),
         "pins8" => pins8(a[1].parse().unwrap(), a[2].parse().unwrap(), a.get(3).map(|x| x.parse().unwrap()).unwrap_or(0)),
         "jet" => jet_check(a[1].parse().unwrap()),

@@ -1,0 +1,7 @@
+node --version: v26.3.0
+COMMAND: nice -n 19 node second.mjs --order forward > second_forward.tsv
+exit=0 wall_seconds=11
+COMMAND: nice -n 19 node second.mjs --order reversed > second_reversed.tsv
+exit=0 wall_seconds=11
+COMMAND: nice -n 19 node second.mjs --order forward --plant drop-parity > second_plant.tsv
+exit=0 wall_seconds=10

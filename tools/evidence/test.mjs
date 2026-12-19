@@ -1323,13 +1323,13 @@ test("places: 'file header' or 'file' names no theorem", () => {
   assert.equal(theoremOf2({ path: "lean/CIRISHolon/SO10Forced.lean", at: "file, SO10-FORCED-1's owed statements" }), null);
 });
 
-test("legs: a record whose own status says open or owed is red whatever it rests on", () => {
-  const D = (strength) => ({ claim: { class: "", against: [], strength }, proof: { theorems: [], ruled: [] }, evidence: [{ record: "paid.thm", experiment: "e1" }], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } });
-  assert.notEqual(weighLeg(D("reported")).colour, "red");
-  const w = weighLeg(D("open"));
-  assert.equal(w.colour, "red");
-  assert.match(w.why, /its own status says open: a debt/);
-  assert.equal(weighLeg(D("owed")).colour, "red");
-  const P = D("open"); P.claim.ownProofOrRun = true;
-  assert.notEqual(weighLeg(P).colour, "red");   // an open conclusion with its own proof is weighed by the other rules
+test("legs: a debt is a claim whose own sentence says owed (or id ends _owed), with no proof or run of its own: red; open alone is not", () => {
+  const D = (id, says, label = null, own = false) => ({ claim: { id, says, label, class: "", against: [], strength: "open", ownProofOrRun: own }, proof: { theorems: [], ruled: [] }, evidence: [{ record: "paid.thm", experiment: "e1" }], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } });
+  const l88 = weighLeg(D("steelman.l88.rca_takes_owed_hypotheses", "The relational chain takes hypotheses that are owed (F10c, B14, B16)."));
+  assert.equal(l88.colour, "red"); assert.match(l88.why, /a debt: "are owed"|a debt: "owed"/);
+  const l836 = weighLeg(D("steelman.l836.turning_contact_owed", "The contact that turns the walk, repeated on the kept reader, with the size."));
+  assert.equal(l836.colour, "red"); assert.match(l836.why, /id turning_contact_owed/);
+  assert.notEqual(weighLeg(D("steelman.l387.five_bit_code_credit", "The five-bit code is owed to Harari and Shupe.", "prior art")).colour, "red");
+  assert.notEqual(weighLeg(D("steelman.l739.stop_mixing", "The stop mixing follows from a ruling.")).colour, "red");
+  assert.notEqual(weighLeg(D("steelman.lx.y_owed", "Owed.", null, true)).colour, "red");   // its own proof: weighed by the other rules
 });

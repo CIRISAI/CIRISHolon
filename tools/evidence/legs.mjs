@@ -25,7 +25,7 @@ export const LEG_RULES = [
   ["thick green", "a checked theorem in the tree states it, with no measured, ruled or owed input; restatements folded in"],
   ["medium green", "derived and checked given inputs, each input evidenced by 2+ experiments under rules sealed before, met at most, nothing against"],
   ["amber", "one experiment, a rule sealed after, an unchecked derivation, a disagreeing near duplicate, or a wait for a person"],
-  ["red", "owed (its class, or its own status open or owed with no proof or run of its own, whatever it rests on), or nothing on record under it (no theorem named, no record, no derivation document)"],
+  ["red", "owed (its class, or a debt: its own sentence says owed, or its id ends _owed, with no proof or run of its own; never a credit to prior art), whatever it rests on, or nothing on record under it (no theorem named, no record, no derivation document)"],
   ["grey", "an identification or a ruling with nothing proved under it: it is the claim, neither weak nor strong"],
   ["proved and identified", "the proved half carries the weight (drawn thick green, tagged id); the reading is named and owned by a task"],
   ["against", "corrects and contradicts count against; qualifies from a record grounding on a Lean proof or a run is support with scope; a link from a record of a superseded draft (its plan stake not frozen, and a frozen stake's head says it replaces or supersedes it) or from a choice with no proof or run behind it weighs nothing"],
@@ -98,11 +98,13 @@ export function weighLeg(D, opts = {}) {
   let identified = false;
   // the lead's ruling, 2026-12-18: "proven and identified is still strong". An identification resting on a checked
   // theorem with no measured, ruled or owed input is drawn by the theorem rule, marked as identified.
-  // a record whose own status says open or owed, with no proof or run among its own grounds, is a debt: red, whatever it
-  // rests on (its rests_on ties the debt). ("open" is also the format's strength for any unsettled conclusion, so a
-  // conclusion that carries its own proof or run is weighed by the rules below.)
-  const debt = /^(open|owed)\b/i.test(String(D.claim.strength || D.claim.status || "")) && !D.claim.ownProofOrRun;
-  if (debt) { colour = "red"; why = `its own status says ${D.claim.strength || D.claim.status}: a debt (what it rests on shows what the debt is tied to)`; }
+  // a DEBT: the claim's own sentence states that something is owed ("owed", "is owed", "still owed", "remains owed"), or
+  // its id's slug ends in _owed, and no Lean proof or run is among its own grounds; a credit to prior art never is.
+  // A debt is red whatever it rests on (its rests_on shows what the debt is tied to). "Open" alone is no debt.
+  const debtWords = (() => { const m = /\b(?:(?:is|still|remains)\s+)?owed\b/i.exec(String(D.claim.says || "")); if (m) return `"${m[0]}" in its sentence`; const id = String(D.claim.id || ""); return /_owed$/.test(id) ? `id ${id.split(".").slice(-1)[0]}` : null; })();
+  const credit = /credit|prior[ _]art/i.test(`${D.claim.id || ""} ${D.claim.label || ""}`);
+  const debt = !!debtWords && !credit && !D.claim.ownProofOrRun;
+  if (debt) { colour = "red"; why = `a debt: ${debtWords} (what it rests on shows what the debt is tied to)`; }
   else if (isId && cleanThm && !inputs.length && !against.length && !disagree.length && !has.waits) {
     colour = "thick green"; identified = true; by = thms.map((t) => `${t.theorem}${t.by ? ` (tied by ${t.by})` : ""}`); why = `proved and identified: ${by.join(", ")}; the reading is the claim's (class ${cls})`;
   }
@@ -238,7 +240,7 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
     const tasks = D0.claim.tasks.filter((t) => onRoute.has(t));
     if (!tasks.length) continue;
     const s = byId.get(id);
-    const D = { ...D0, claim: { ...D0.claim, strength: s.strength || null, status: s.status || null, ownProofOrRun: (s.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || ""))) },
+    const D = { ...D0, claim: { ...D0.claim, label: (s.native || {}).label || null, strength: s.strength || null, status: s.status || null, ownProofOrRun: (s.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || ""))) },
       derivations: uniq((s.grounds || []).filter((g) => g.ref && g.ref.place && /\.md$/.test(g.ref.place.path) && !(cfg.claim_source && g.ref.place.path === cfg.claim_source)).map((g) => g.ref.place.path)).length,
       observations: D0.evidence.filter((e) => !e.lean && byId.get(e.record) && obsRe.has((byId.get(e.record).about || {}).what)).length,
       waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };

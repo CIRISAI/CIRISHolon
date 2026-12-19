@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The mathematical object: the frame read before its travel, the CPT image of the frame run backward, Theorem 2.9 \\\\ Named as: antimatter, the particle run backward in time; the order of read and travel is the direction of time (Stueckelberg 1941, Feynman 1949: a convergent finding) \\\\ The test that would confirm it: the CPT map and its discarded-state witness on the interacting walk",
+ "says": "The mathematical object: the frame read before its travel, the CPT image of the frame run backward, Theorem 2.9 \\\\ Named as: antimatter, the particle run backward in time; the order of read and travel is the direction of time (Stueckelberg 1941, Feynman 1949: a convergent finding) \\\\ The test that would confirm it: the CPT map and its discarded-state witness on the interacting walk \\\\ Killed by: on the interacting walk, with the reader-dilated read and the contact, the CPT image of the frame run backward differs from the frame read first",
  "about": {
   "what": "world",
   "name": "Identification 3.3 (Read first is antimatter)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 753, draft for the research lead of 2026-12-19, not posted. The test that decides it: CPT on the interacting walk. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 939, draft for the research lead of 2026-12-19, not posted. The test that decides it: CPT on the interacting walk. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 753, {#id:3.3}"
+     "at": "line 939, {#id:3.3}"
     }
    },
    "how": "the paper states it (Identification 3.3, mark ○)"

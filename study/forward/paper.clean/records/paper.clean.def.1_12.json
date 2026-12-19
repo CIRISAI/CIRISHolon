@@ -7,21 +7,21 @@
  "kind": "definition",
  "field": "nature",
  "found": "2026-12-19",
- "says": "A word is allowed when $s_1 s_2 s_3 w_1 w_2 = 1$, an even number of minus signs. On a word, \\[6Q = 3w_1 + (s_1 + s_2 + s_3), \\qquad 4T_3 = w_1 - w_2, \\qquad 12Y = 3w_1 + 3w_2 + 2(s_1 + s_2 + s_3).\\] The charge is that of Baez and Huerta's code (2010) with each colour bit complemented.",
+ "says": "A word is $w = (s_1, s_2, s_3, w_1, w_2) \\in \\{\\pm 1\\}^5$. The three step signs say which of the beat's three steps come before the read; $w_1, w_2$ say which beat. The step count $m(w)$ is the number of frames before the read, the number of $s_i$ equal to $+1$: a read after $m$ frames sits at step $5m$ of the beat, and for every word and every momentum that turns, the one $m \\le 3$ at which the word's charge is the closed group's share at the read is $m(w)$. The count $3 - m(w)$ is the number of frames after the read.",
  "about": {
   "what": "model",
-  "name": "Definition 1.12 (The one parity and the charges)"
+  "name": "Definition 1.12 (Words)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 237, draft for the research lead of 2026-12-19, not posted. 6 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 267, draft for the research lead of 2026-12-19, not posted. 7 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 237, {#def:1.12}"
+     "at": "line 267, {#def:1.12}"
     }
    },
    "how": "the paper states it (Definition 1.12, mark ✓)"
@@ -31,72 +31,84 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "lean/CIRISHolon/StraightLine.lean",
-     "at": "Allowed, line 1106 (abbrev)"
+     "at": "Word, line 1100 (abbrev)"
     }
    },
-   "how": "StraightLine.Allowed: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+   "how": "StraightLine.Word: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
   },
   {
    "role": "proof",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "lean/CIRISHolon/StraightLine.lean",
-     "at": "charge6, line 1122 (def)"
+     "at": "sg, line 1103 (def)"
     }
    },
-   "how": "StraightLine.charge6: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+   "how": "StraightLine.sg: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
   },
   {
    "role": "proof",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "lean/CIRISHolon/StraightLine.lean",
-     "at": "isospin4, line 1125 (def)"
+     "at": "stepCount, line 1111 (def)"
     }
    },
-   "how": "StraightLine.isospin4: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+   "how": "StraightLine.stepCount: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
   },
   {
    "role": "proof",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "lean/CIRISHolon/StraightLine.lean",
-     "at": "hyper12, line 1128 (def)"
-    }
-   },
-   "how": "StraightLine.hyper12: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
-  },
-  {
-   "role": "proof",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "lean/CIRISHolon/WalkObject.lean",
-     "at": "allowed_eq, line 131 (theorem)"
+     "at": "stepCount_eq, line 136 (theorem)"
     }
    },
-   "how": "WalkObject.allowed_eq: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+   "how": "WalkObject.stepCount_eq: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
   },
   {
    "role": "proof",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
-     "path": "lean/CIRISHolon/WalkObject.lean",
-     "at": "sixteen, line 189 (theorem)"
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "path": "lean/CIRISHolon/ReadTime.lean",
+     "at": "step_count_is_read_time, line 55 (theorem)"
     }
    },
-   "how": "WalkObject.sixteen: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+   "how": "ReadTime.step_count_is_read_time: proved, no sorry in its code; module CIRISHolon.ReadTime in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "path": "lean/CIRISHolon/ReadTime.lean",
+     "at": "record_j_after_read, line 69 (theorem)"
+    }
+   },
+   "how": "ReadTime.record_j_after_read: proved, no sorry in its code; module CIRISHolon.ReadTime in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "path": "lean/CIRISHolon/ReadTime.lean",
+     "at": "readPlace_frames, line 48 (theorem)"
+    }
+   },
+   "how": "ReadTime.readPlace_frames: proved, no sorry in its code; module CIRISHolon.ReadTime in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
   }
  ],
  "native": {

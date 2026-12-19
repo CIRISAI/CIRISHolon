@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.3 (Read first is antimatter)"
  },
- "when": "WHAT: the CPT map and its discarded-state witness on the interacting walk. CONFIRMS: on the interacting walk the CPT map carries the frame run backward to the frame read first, and its discarded-state witness shows it. KILLS: on the interacting walk the CPT image of the frame run backward differs from the frame read first. DECIDED BY: CPT on the interacting walk. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 753; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
+ "when": "WHAT: the CPT map and its discarded-state witness on the interacting walk. CONFIRMS: on the interacting walk the CPT map carries the frame run backward to the frame read first, and its discarded-state witness shows it. KILLS: on the interacting walk, with the reader-dilated read and the contact, the CPT image of the frame run backward differs from the frame read first. DECIDED BY: CPT on the interacting walk. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 939; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 753, {#id:3.3}"
+     "at": "line 939, {#id:3.3}"
     }
    },
    "how": "the paper states the result and the test that decides it (Identification 3.3)"
@@ -30,23 +30,23 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_6"
+    "record": "paper.clean.thm.4_7"
    },
-   "how": "done: Theorem 4.6, the adjoint order is antimatter's step order (Read.read_order_adj, WalkCPT.cpt_travel), on the free walk"
+   "how": "done: Theorem 4.7, the adjoint order is antimatter's step order (Read.read_order_adj, WalkCPT.cpt_travel), on the free walk"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_7"
+    "record": "paper.clean.thm.4_8"
    },
-   "how": "done: Theorem 4.7, the antiparticle's frame takes the shares in the opposite step order (Locks.antiparticle_frame)"
+   "how": "done: Theorem 4.8, the antiparticle's frame takes the shares in the opposite step order (Locks.antiparticle_frame)"
   },
   {
    "role": "proof",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "lean/CIRISHolon/WalkCurrent.lean",
      "at": "antiRun_local_law, line 280 (theorem)"
     }
@@ -58,9 +58,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 753"
+     "at": "line 939"
     }
    },
    "how": "owed: the CPT map and its discarded-state witness on the interacting walk (the reader-dilated read and the contact)"

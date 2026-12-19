@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.10 (The walk's reader)"
  },
- "when": "WHAT: the difference of light's price and the electron's on that reader's carrier, computed with the carriers as hypotheses. CONFIRMS: the difference of light's price and the electron's, computed on the kept reader's carrier with the carriers as hypotheses, is the one the reading requires. KILLS: the difference on that carrier does not come out as required, or only a fresh reader or one read a frame gives it. DECIDED BY: the difference of the two prices on the reader's carrier. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 802; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS and KILLS read by hand from the test's words (the paper names no kill for a reading).",
+ "when": "WHAT: the difference of light's price and the electron's on that reader's carrier, computed with the carriers as hypotheses. CONFIRMS: the difference of light's price and the electron's, computed on the kept reader's carrier with the carriers as hypotheses, is the one the reading requires. KILLS: on that carrier at full strength light's one-loop price and the electron's differ by more than 2e-5, or light's price on the reader's two branches differs by more than 2e-5. DECIDED BY: the difference of the two prices on the reader's carrier. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 995; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 802, {#id:3.10}"
+     "at": "line 995, {#id:3.10}"
     }
    },
    "how": "the paper states the result and the test that decides it (Identification 3.10)"
@@ -37,9 +37,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_27"
+    "record": "paper.clean.thm.2_28"
    },
-   "how": "done: Theorem 2.27, the kept reader is needed per walker and per site at every class"
+   "how": "done: Theorem 2.28, the kept reader is needed per walker and per site at every class"
   },
   {
    "role": "rests_on",

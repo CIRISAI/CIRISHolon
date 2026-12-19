@@ -10,5 +10,5 @@
  "to": {
   "record": "steelman.l44.one_in_65536"
  },
- "because": "Both ground on Forced.reading_forced_sm (lean/CIRISHolon/Forced.lean); the paper's Theorem 4.9 states it, checked in this tree."
+ "because": "Both ground on Forced.forced_is_generation (lean/CIRISHolon/Forced.lean); the paper's Theorem 4.9 states it, checked in this tree."
 }

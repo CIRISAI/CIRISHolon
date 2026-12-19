@@ -10,5 +10,5 @@
  "to": {
   "record": "steelman.l197.adjoint_order_antimatter"
  },
- "because": "Both ground on Locks.antiparticle_frame (lean/CIRISHolon/Locks.lean); the paper's Theorem 4.7 states it, checked in this tree."
+ "because": "Both ground on Read.read_order_adj (lean/CIRISHolon/Read.lean); the paper's Theorem 4.7 states it, checked in this tree."
 }

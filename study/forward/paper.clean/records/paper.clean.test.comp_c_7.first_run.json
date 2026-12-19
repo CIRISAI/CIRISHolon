@@ -12,7 +12,7 @@
   "what": "model",
   "name": "the test of Computation C.7 (Replay)"
  },
- "when": "WHAT: F8's first run, CONTACT-EQUIV-1, on the kernel. CONFIRMS: the run made and its record equal to the paper's numbers. KILLS: the run's record differs from the numbers the paper quotes. DECIDED BY: the run, made and replayed. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 1064; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: F8's first run, CONTACT-EQUIV-1, on the kernel. CONFIRMS: the run made and its record equal to the paper's numbers. KILLS: the run's record differs from the numbers the paper quotes. DECIDED BY: the run, made and replayed. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 1293; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1064, {#comp:C.7}"
+     "at": "line 1293, {#comp:C.7}"
     }
    },
    "how": "Computation C.7 says: \"Owed: ... the first run of one of the papers' computations\""
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "conformance/m1/M1_STANDING.md",
      "at": "line 82"
     }

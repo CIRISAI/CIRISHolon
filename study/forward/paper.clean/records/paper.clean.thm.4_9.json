@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Of the 65,536 assignments of the second weak bit, the only one giving a Standard Model generation is the forced one.",
+ "says": "The forced reading gives the sixteen exactly one Standard Model generation's weak isospins and hypercharges, with multiplicity.",
  "about": {
   "what": "model",
-  "name": "Theorem 4.9 (The reading is forced)"
+  "name": "Theorem 4.9 (One generation)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 938, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 1157, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 938, {#thm:4.9}"
+     "at": "line 1157, {#thm:4.9}"
     }
    },
    "how": "the paper states it (Theorem 4.9, mark ✓)"
@@ -32,33 +32,40 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
+     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
      "path": "lean/CIRISHolon/Forced.lean",
-     "at": "reading_forced_sm, line 463 (theorem)"
+     "at": "forced_is_generation, line 435 (theorem)"
     }
    },
-   "how": "Forced.reading_forced_sm: proved, no sorry in its code; module CIRISHolon.Forced in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv)"
+   "how": "Forced.forced_is_generation: proved, no sorry in its code; module CIRISHolon.Forced in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv)"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_8"
+    "record": "paper.clean.thm.2_11"
    },
-   "how": "the paper's marker: uses thm:4.8"
+   "how": "the paper's marker: uses thm:2.11"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_14"
+    "record": "paper.clean.def.1_13"
    },
-   "how": "the paper's marker: uses thm:2.14"
+   "how": "the paper's marker: uses def:1.13"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "weak.reties.thm.forced.reading_forced_sm"
+    "record": "weak.reties.thm.forced.forced_is_generation"
    },
-   "how": "holds the same checked declaration Forced.reading_forced_sm"
+   "how": "holds the same checked declaration Forced.forced_is_generation"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.so10.forced.proof.forced_is_generation"
+   },
+   "how": "holds the same checked declaration Forced.forced_is_generation"
   }
  ],
  "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",

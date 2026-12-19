@@ -1,14 +1,14 @@
-# B16a: the cone theorem with residuals (CONE-WITHIN). DRAFT 2, not frozen
+# B16a: the cone theorem with residuals (CONE-WITHIN). FROZEN 2026-12-18 by the research lead's word
 
 DRAFT 2, mended 2026-12-18 22:41 -0600 after three reader reports on draft 1 (each "fix first"). Not frozen, no Lean
 written, nothing built, nothing run. No person has reviewed it. Written by the forward study of GANTT task B16a, from
 the Lean on main (`ContactEndToEnd.lean`, `FinalThree.lean`, `RelationalEndToEnd.lean`, each the same bytes as
 origin/main fd430a5648037040700b8c19ed79640cc2976e0a), the draft GANTT rows B8 to B16, the audit page
 `END_TO_END_AUDIT_M4.md` and the misfit registry. It changes nothing frozen and moves no row. This is a stake for a
-Lean theorem, not for a kernel read: the instrument is the proof checker. On the machine this was written on the
-toolchain `leanprover/lean4:v4.14.0` is present under `~/.elan` and off the PATH; no worktree holds a `.lake`, so no
-Mathlib is built here, and the disk has 4 GB free, under the floor of 5 GB, so none can be fetched here. The checker
-is therefore CI's until a machine with room is named. Section 18 lists what each reader's hole changed.
+Lean theorem, not for a kernel read: the instrument is the proof checker. When draft 2 was written this Mac had no built Mathlib. Since
+2026-12-18 23:10 -0600 it has: `leanprover/lean4:v4.14.0` under `~/.elan` and the pinned Mathlib prebuilt (the short
+chain draft `ShortChain2` built here, and in CI on pull request 476). So run 2's named machine is this Mac; CI's job
+stays the gate of record. Section 18 lists what each reader's hole changed.
 
 ## The stake block
 
@@ -16,8 +16,8 @@ is therefore CI's until a machine with room is named. Section 18 lists what each
 task: B16a
 experiment: cone.b16a.quantitative
 campaign: 44
-status: draft 2, three reader reports mended, reviewed by no person, not frozen
-frozen_at: at freeze
+status: frozen 2026-12-18 on the research lead's word ("Approved on the freeze, run it"); draft 2 as mended after three reader reports
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 rule.MAIN.quantity: which of four things is true of cone_within as staked (section 3.2's signature, section 3.1's four definitions): it is in the built library and the audit passes on it; a checked counterexample to it exists; a theorem that differs by exactly one named kind K2 to K5 is in the built library; none of these
 rule.MAIN.answers: NOT-DECIDED | REFUTED (the replacement that builds named beside it) | PROVED-AS-STATED | PROVED-ADDED (kind K2 to K5 named)
 rule.MAIN.expected: PROVED-AS-STATED
@@ -39,7 +39,7 @@ rule.TIGHT.answers: NOT-DECIDED | TIGHT-ALL (ratio 1 on all 5) | TIGHT-BUT-REFL 
 rule.TIGHT.expected: TIGHT-BUT-REFL
 rule.TIGHT.chance: missing: the research lead rules no chances on this lane
 runs: 3
-varied: run 1 CI's Lean job on the whole library from its caches; run 2 the file alone (lake env lean CIRISHolon/ConeQuant.lean) on a named machine with the pinned toolchain and room for Mathlib (this Mac has neither a built Mathlib nor the room); run 3 a second CI run of the same commit on a fresh runner. A run not made is named in the result and the rules are read from the runs made, marked "1 of 3" or "2 of 3"
+varied: run 1 CI's Lean job on the whole library from its caches; run 2 the file alone (lake env lean CIRISHolon/ConeQuant.lean) on a named machine with the pinned toolchain and room for Mathlib (this Mac, since 2026-12-18: Lean 4.14.0 and the pinned Mathlib prebuilt); run 3 a second CI run of the same commit on a fresh runner. A run not made is named in the result and the rules are read from the runs made, marked "1 of 3" or "2 of 3"
 rerun: CI's job "Object contract (Lean)" of .github/workflows/verify.yml on the commit (its build and lake env lean Audit/AxiomAudit.lean); by hand from lean/: lake env lean CIRISHolon/ConeQuant.lean; then node conformance/unify/b16a_runs/statement_check.mjs; then node conformance/unify/b16a_runs/cone_within_search.mjs
 cost: writing the Lean about 4 hours by estimate, not timed; each build run within CI's cap of 60 minutes (.github/workflows/verify.yml:75); the second instrument minutes; no run over one hour
 ```

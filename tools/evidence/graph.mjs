@@ -5,7 +5,6 @@
 //
 // QUERY is one of:
 //   --task ID          everything tied to a task by level (claim, proof, evidence, experiments); a forward plan whose every use names the task brings all its records; a stake not frozen is "planned, not run"
-//                      what waits for a person, the experiments
 //   --record ID        what it rests on and what rests on it (any depth), its links, the tasks it serves
 //   --file PATH        every record that names the file, and whether its bytes still match
 //   --digest HEX       the same, by digest

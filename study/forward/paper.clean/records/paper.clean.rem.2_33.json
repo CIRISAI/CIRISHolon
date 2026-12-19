@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Remark 2.33 (Registered checks of the instrument)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 93af5dd3, line 675, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 805e2aa5, line 675, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "93af5dd32916e10d22992c0933721430412bdf46",
+     "commit": "805e2aa5ea621df33fa6ad2ba74c6c8e493888f4",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 675, {#rem:2.33}"
     }

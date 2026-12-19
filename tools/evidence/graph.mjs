@@ -22,6 +22,7 @@
 //   --paper PAPER.md     each numbered result of a paper with result markers, coloured by the leg rules from its Study record
 //   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
 //   --appendix PAPER     the blueprint appendices of a paper with result markers (PAPER.md or PAPER.tex): F (formal verification), C (computations), P (preregistration), D (dependencies), as markdown, or as LaTeX longtables for a .tex paper, headed by the tree's commit
+//   --owed [--paper P] every owed test (records PREFIX.test.*, owed.mjs) grouped MATH, COMPUTATION, MEASUREMENT: what it would settle, registered or not, done so far, which results rest on it; with the Lean drafts' sorry statements outside the root
 //   --predictions      every frozen stake not yet read, NATURE then INSTRUMENT: what it predicts, when frozen, what a hit or a miss means; drafts under NOT FROZEN
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
@@ -72,6 +73,7 @@ import { stageContext, stagesOf, taskNode, stageView, renderStage, STAGES } from
 import { predictions, renderPredictions } from "./predictions.mjs";
 import { buildAppendix, renderAppendix } from "./appendix.mjs";
 import { buildPaperColours, renderPaperColours } from "./paperview.mjs";
+import { buildOwed, renderOwed } from "./owed.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
@@ -521,6 +523,7 @@ function main(argv) {
     else if (a === "--papers") o.q = "papers";
     else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
     else if (a === "--predictions") o.q = "predictions";
+    else if (a === "--owed") o.owed = true;
     else if (a === "--appendix") { o.q = "appendix"; o.arg = path.resolve(argv[++i]); }
     else if (a === "--as-command") o.command = argv[++i];
     else if (a === "--paper") { const x = argv[++i]; if (/\.(md|tex)$/i.test(x) && fs.existsSync(x)) { o.q = "paper-colours"; o.arg = path.resolve(x); } else { o.q = "paper"; o.arg = x; } }
@@ -531,6 +534,7 @@ function main(argv) {
     else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 25).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
     else { process.stderr.write(`unknown argument: ${a}\n`); return 2; }
   }
+  if (o.owed) { if (o.q === "paper-colours") o.owedPaper = o.arg; else if (o.q === "paper") { process.stderr.write(`--owed --paper needs a paper file: ${o.arg}\n`); return 2; } o.q = "owed"; }
   const config = JSON.parse(fs.readFileSync(o.config, "utf8"));
   const root = git(process.cwd(), ["rev-parse", "--show-toplevel"]) || process.cwd();
   const common = git(process.cwd(), ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
@@ -631,6 +635,7 @@ function main(argv) {
   }
   else if (o.q === "appendix") return appendixOut(ix);
   else if (o.q === "paper-colours") { q = buildPaperColours({ C: buildClusters(m, config.clusters || {}), m, tree, forward, config, paper: o.arg }); t = (_ix, x) => renderPaperColours(x); if (o.json) q = { ...q, rows: q.rows.map(({ has, ...r }) => r) }; }
+  else if (o.q === "owed") { q = buildOwed({ recs: m._g.rec, prefix: (config.paper_statements || {}).prefix || "paper.clean", paper: o.owedPaper || null, tree, acfg: config.appendix || {} }); t = (_ix, x) => renderOwed(x); }
   else if (o.q === "predictions") { q = predictions({ tree, m, natureWords: (config.predictions || {}).nature_words || undefined }); t = (_ix, x) => renderPredictions(x); }
   else if (o.q === "task") {
     let legs = null;

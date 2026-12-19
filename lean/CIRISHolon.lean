@@ -169,6 +169,7 @@ import CIRISHolon.LocalStateWords
 import CIRISHolon.Paid4
 import CIRISHolon.Paid5
 import CIRISHolon.Paid6
+import CIRISHolon.Paid7
 import CIRISHolon.A5OmittedBound
 import CIRISHolon.Species
 import CIRISHolon.SpeciesCopies

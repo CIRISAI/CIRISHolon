@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "found.a5.omitted_bound.link.dstar_cap.qualifies.dstar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "found.a5.omitted_bound.result.dstar_cap"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "found.a5.omitted_bound.result.dstar"
+ },
+ "because": "The DSTAR depths are where 288 times the binomial weight of samples with more than d spectators falls below 1e-6: from depth 4 on every incomplete sample carries the trivial cap 2, so the depths use no hhat_j of K2 past depth 3 and say nothing of how fast the omitted history decays."
+}

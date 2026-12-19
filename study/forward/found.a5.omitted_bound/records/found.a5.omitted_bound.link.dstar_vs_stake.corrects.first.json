@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "found.a5.omitted_bound.link.dstar_vs_stake.corrects.first",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "found.a5.omitted_bound.result.dstar.vs.stake"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.a5.omitted_bound.result.dstar.vs.stake"
+ },
+ "because": "The first comparison scored COMPLETE-ONLY with effect none from the defective profile; this one scores DSTAR-15, 17, 17 with effect found from the fixed profile, under the same rule, sealed after (amendment 3 section 2)."
+}

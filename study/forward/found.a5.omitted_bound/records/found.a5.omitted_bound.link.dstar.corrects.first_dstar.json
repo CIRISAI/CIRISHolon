@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "found.a5.omitted_bound.link.dstar.corrects.first_dstar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "found.a5.omitted_bound.result.dstar"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.a5.omitted_bound.result.dstar"
+ },
+ "because": "The first DSTAR result (COMPLETE-ONLY at L = 12, 18, 24; d = 19 rows 43.64, 50.47, 52.06) came from a profile that zeroed a sample only where the copy's size guard let its layer walk reach d = n (n = 0, 1, 2), so samples of 3 to 19 spectators kept K2's capped bound at d >= n, where the stake (lines 47, 70-71, 302) makes the omitted part zero. Amendment 3 (83484f90) withdrew it and fixed the instrument (6007cd9e), with G-COMPLETE and a blind second program (G-SECOND) green and their plants convicted. The fixed profile reads DSTAR-15, 17, 17. The old record's file stays as written; the results document keeps it as withdrawn. The old record is taken as generated, not re-checked."
+}

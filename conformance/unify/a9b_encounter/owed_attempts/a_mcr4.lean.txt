@@ -1,0 +1,334 @@
+/-
+CIRISHolon.EncounterDraft: the intended definitions and statements of A9b's first stake, ENCOUNTER-1
+(`conformance/unify/A9B_ENCOUNTER1_STAKE.md`). DRAFT, written 2026-12-19 by the forward study of GANTT task A9b.
+NOT imported by `CIRISHolon.lean`. Checked on its own with `lake env lean CIRISHolon/EncounterDraft.lean` from
+`lean/`. A `sorry` is allowed in THIS file only and marks a statement the stake owes (its section 3, OWED); every
+other declaration here is proved. Nothing here is reviewed.
+
+THE OBJECT. Walkers on the smallest box, `Z_3^3` (periodic), each with a spin; the beat is the engine's fifteen hops
+(`OrderBlind.subs`, the referee's SUBS, axis and weight in time order); the hop on axis `a` of weight `w` is the
+spin-conditioned shift written as a unitary on site and spin: the part with spin `+1` along `a` moves `+w` cells
+along `a`, the part with spin `-1` moves `-w` (`hop`). After each hop the read of HAND-9 (`HAND9_STAKE.md:36-44`,
+taken as generated): `exp(-i θ (A ⊗ σ_x))`, `A` the spin along colour's axis `n = (1,1,1)/sqrt 3`, on the walker's
+own reader bit, kept across the beat (`read`). At `θ = π/60` the fifteen turns add to `π/4`.
+
+THE READER. Each walker carries its own reader bit, started at `false` at the beat's start, kept across the fifteen
+hops, traced at the beat's end (`attach`, `traceR`, `keptR`). The fresh description is its own channel: a new bit
+after every hop, traced after it (`freshR`). The once-a-frame placement (HAND-9's planted fault P-K4: `5 θ` after
+hops 5, 10, 15) is `frameBeat`.
+
+THE MEETING RULE (MEET-READ). "A read is a meeting" (`Meeting.lean`'s header, FRAME.md): when two walkers are at one
+site after a hop, each is read by the other, with the other's colour spin in the reader's place: `exp(-i κ A ⊗ A)`
+on the pair's spins at that site, the identity when they are at different sites (`meet`). The staked strength is the
+read's own share, `κ = θ = π/60`, at every hop where they share a site. Order within a hop: the hop, then the
+meeting, then each walker's read (`pairStep`). Two walkers only: what the rule gives at three is A9b-2's.
+-/
+import Mathlib
+import CIRISHolon.OrderBlind
+
+namespace CIRISHolon.EncounterDraft
+
+open Matrix Complex
+open scoped ComplexOrder
+
+noncomputable section
+
+/-! ## 1. The box, the spin, the hop -/
+
+/-- A site of the smallest box: three cells along each of the three axes, periodic. -/
+abbrev Site := Fin 3 → ZMod 3
+
+/-- A walker's mode: a site and a spin (spin `0` is `+z`, spin `1` is `-z`). One word, not written. -/
+abbrev Mode := Site × Fin 2
+
+/-- The Pauli matrices `σ_x, σ_y, σ_z`. -/
+def pauli : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ :=
+  ![!![0, 1; 1, 0], !![0, -I; I, 0], !![1, 0; 0, -1]]
+
+/-- The spin along colour's axis `n = (1,1,1)/sqrt 3`: the read's `A` (HAND-9). -/
+noncomputable def colour : Matrix (Fin 2) (Fin 2) ℂ :=
+  (((Real.sqrt 3)⁻¹ : ℝ) : ℂ) • (pauli 0 + pauli 1 + pauli 2)
+
+/-- The projector on spin `+1` (`b = true`) or `-1` (`b = false`) along axis `a`. -/
+noncomputable def spinProj (a : Fin 3) (b : Bool) : Matrix (Fin 2) (Fin 2) ℂ :=
+  (1 / 2 : ℂ) • (1 + (if b then (1 : ℂ) else -1) • pauli a)
+
+/-- The site moved by `d` cells along axis `a`. -/
+def shiftBy (a : Fin 3) (d : ZMod 3) (x : Site) : Site := x + Pi.single a d
+
+/-- **The hop** on axis `a`, weight `w`: the spin-conditioned shift as a unitary on site and spin. -/
+noncomputable def hop (a : Fin 3) (w : ℕ) : Matrix Mode Mode ℂ := fun p q =>
+  ∑ b : Bool, if p.1 = shiftBy a (if b then (w : ZMod 3) else -(w : ZMod 3)) q.1 then spinProj a b p.2 q.2 else 0
+
+/-- The beat's fifteen hops in time order: the referee's SUBS (`OrderBlind.subs`). -/
+def theHops : List (Fin 3 × ℕ) := OrderBlind.subs
+
+theorem theHops_length : theHops.length = 15 := rfl
+
+/-! ## 2. One walker with its kept reader -/
+
+/-- A walker's mode with its reader bit. -/
+abbrev LR := Mode × Bool
+
+/-- **The read** `exp(-i θ (A ⊗ σ_x))` on the walker's spin and its own reader bit (`A = colour`, `A ^ 2 = 1`). -/
+noncomputable def read (θ : ℝ) : Matrix LR LR ℂ := fun p q =>
+  if p.1.1 = q.1.1 then
+    (if p.1.2 = q.1.2 ∧ p.2 = q.2 then (Real.cos θ : ℂ) else 0)
+      - I * (Real.sin θ : ℂ) * colour p.1.2 q.1.2 * (if p.2 = q.2 then 0 else 1)
+  else 0
+
+/-- An operator on the modes, the reader untouched. -/
+def liftM (M : Matrix Mode Mode ℂ) : Matrix LR LR ℂ := fun p q => M p.1 q.1 * (if p.2 = q.2 then 1 else 0)
+
+/-- One hop and its read. -/
+noncomputable def step (θ : ℝ) (s : Fin 3 × ℕ) : Matrix LR LR ℂ := read θ * liftM (hop s.1 s.2)
+
+/-- **The lone walker's beat with its kept reader**: fifteen hops, a read after each, later hops on the left. -/
+noncomputable def loneBeat (θ : ℝ) : Matrix LR LR ℂ := (theHops.reverse.map (step θ)).prod
+
+/-- The once-a-frame placement (HAND-9's P-K4): no read after hops 1-4, 6-9, 11-14; `5 θ` after hops 5, 10, 15. -/
+noncomputable def stepF (θ : ℝ) (i : ℕ) (s : Fin 3 × ℕ) : Matrix LR LR ℂ :=
+  if i % 5 = 4 then read (5 * θ) * liftM (hop s.1 s.2) else liftM (hop s.1 s.2)
+
+/-- The once-a-frame beat, a planted fault. -/
+noncomputable def frameBeat (θ : ℝ) : Matrix LR LR ℂ :=
+  ((List.range 15).reverse.map (fun i => stepF θ i (theHops.getD i (0, 0)))).prod
+
+/-- The modes with the reader in its start state `false`. -/
+def attach : Matrix LR Mode ℂ := fun p m => if p = (m, false) then 1 else 0
+
+/-- **The retained view R**: the reader traced out. -/
+def traceR (ρ : Matrix LR LR ℂ) : Matrix Mode Mode ℂ := fun m m' => ∑ b : Bool, ρ (m, b) (m', b)
+
+/-- What R becomes under `U` with a reader started at `false` and traced after `U`. -/
+noncomputable def chan (U : Matrix LR LR ℂ) (ρ : Matrix Mode Mode ℂ) : Matrix Mode Mode ℂ :=
+  traceR ((U * attach) * ρ * (U * attach)ᴴ)
+
+/-- The kept reader across the beat. -/
+noncomputable def keptR (θ : ℝ) (ρ : Matrix Mode Mode ℂ) : Matrix Mode Mode ℂ := chan (loneBeat θ) ρ
+
+/-- **The fresh description**: a new reader after every hop, traced after it. -/
+noncomputable def freshR (θ : ℝ) (ρ : Matrix Mode Mode ℂ) : Matrix Mode Mode ℂ :=
+  theHops.foldl (fun σ s => chan (step θ s) σ) ρ
+
+/-! ## 3. Two walkers, each with its kept reader, and the meeting rule -/
+
+/-- Two walkers, each with its own reader bit. Labelled. -/
+abbrev PR := LR × LR
+
+/-- An operator on walker 1 and its reader. -/
+def lift1 (M : Matrix LR LR ℂ) : Matrix PR PR ℂ := fun p q => M p.1 q.1 * (if p.2 = q.2 then 1 else 0)
+
+/-- An operator on walker 2 and its reader. -/
+def lift2 (M : Matrix LR LR ℂ) : Matrix PR PR ℂ := fun p q => (if p.1 = q.1 then 1 else 0) * M p.2 q.2
+
+/-- **The meeting rule MEET-READ**: at one site, `exp(-i κ A ⊗ A)` on the two spins; elsewhere the identity. The
+    readers and the sites are untouched. -/
+noncomputable def meet (κ : ℝ) : Matrix PR PR ℂ := fun p q =>
+  if p.1.2 = q.1.2 ∧ p.2.2 = q.2.2 ∧ p.1.1.1 = q.1.1.1 ∧ p.2.1.1 = q.2.1.1 then
+    (if p.1.1.1 = p.2.1.1 then
+      (if p.1.1.2 = q.1.1.2 ∧ p.2.1.2 = q.2.1.2 then (Real.cos κ : ℂ) else 0)
+        - I * (Real.sin κ : ℂ) * colour p.1.1.2 q.1.1.2 * colour p.2.1.2 q.2.1.2
+     else (if p.1.1.2 = q.1.1.2 ∧ p.2.1.2 = q.2.1.2 then 1 else 0))
+  else 0
+
+/-- One hop of the pair: both hop, then the meeting, then each walker's read. -/
+noncomputable def pairStep (θ κ : ℝ) (s : Fin 3 × ℕ) : Matrix PR PR ℂ :=
+  lift1 (read θ) * lift2 (read θ) * meet κ * lift1 (liftM (hop s.1 s.2)) * lift2 (liftM (hop s.1 s.2))
+
+/-- **The pair's beat** under MEET-READ. -/
+noncomputable def pairBeat (θ κ : ℝ) : Matrix PR PR ℂ := (theHops.reverse.map (pairStep θ κ)).prod
+
+/-- A walker's start state with its reader at `false`. -/
+def withReader (ψ : Mode → ℂ) : LR → ℂ := fun p => if p.2 = false then ψ p.1 else 0
+
+/-- The pair started in the product of two walkers' states, both readers at `false`. -/
+def start (ψ1 ψ2 : Mode → ℂ) : PR → ℂ := fun p => withReader ψ1 p.1 * withReader ψ2 p.2
+
+/-- The pair (walkers and readers) after one beat. -/
+noncomputable def out (θ κ : ℝ) (ψ1 ψ2 : Mode → ℂ) : PR → ℂ := (pairBeat θ κ).mulVec (start ψ1 ψ2)
+
+/-- A state of the pair that is a product of walker 1 with its reader and walker 2 with its reader. -/
+def IsProduct (Φ : PR → ℂ) : Prop := ∃ u v : LR → ℂ, ∀ p, Φ p = u p.1 * v p.2
+
+/-- A unit vector of one walker (named `IsUnitVec`, not Mathlib's `IsUnit`). -/
+def IsUnitVec (ψ : Mode → ℂ) : Prop := ∑ m, Complex.normSq (ψ m) = 1
+
+/-- The two readers' joint state after the pair's beat (walkers traced). -/
+def readersOf (Φ : PR → ℂ) : Matrix (Bool × Bool) (Bool × Bool) ℂ := fun b c =>
+  ∑ m1 : Mode, ∑ m2 : Mode, Φ ((m1, b.1), (m2, b.2)) * star (Φ ((m1, c.1), (m2, c.2)))
+
+/-- Reader 1's state. -/
+def reader1 (Φ : PR → ℂ) : Matrix Bool Bool ℂ := fun b c => ∑ d : Bool, readersOf Φ (b, d) (c, d)
+
+/-- Reader 2's state. -/
+def reader2 (Φ : PR → ℂ) : Matrix Bool Bool ℂ := fun b c => ∑ d : Bool, readersOf Φ (d, b) (d, c)
+
+/-- The product of the two readers' own states: what any description that keeps the readers apart gives. -/
+def readersApart (Φ : PR → ℂ) : Matrix (Bool × Bool) (Bool × Bool) ℂ := fun b c =>
+  reader1 Φ b.1 c.1 * reader2 Φ b.2 c.2
+
+
+theorem read_zero : read 0 = 1 := by
+  ext ⟨⟨x, s⟩, b⟩ ⟨⟨y, t⟩, c⟩
+  simp only [read, Real.cos_zero, Real.sin_zero, Complex.ofReal_one, Complex.ofReal_zero, mul_zero, zero_mul,
+    sub_zero, Matrix.one_apply, Prod.mk.injEq]
+  by_cases h1 : x = y <;> by_cases h2 : s = t <;> by_cases h3 : b = c <;> simp [h1, h2, h3]
+
+theorem liftM_mul (M N : Matrix Mode Mode ℂ) : liftM (M * N) = liftM M * liftM N := by
+  ext ⟨m, b⟩ ⟨m', b'⟩
+  simp only [liftM, Matrix.mul_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl (fun x _ => ?_)
+  cases b <;> cases b' <;> simp [Fintype.sum_bool]
+
+theorem liftM_one : liftM (1 : Matrix Mode Mode ℂ) = 1 := by
+  ext ⟨m, b⟩ ⟨m', b'⟩
+  simp only [liftM, Matrix.one_apply, Prod.mk.injEq]
+  by_cases h1 : m = m' <;> by_cases h2 : b = b' <;> simp [h1, h2]
+
+theorem liftM_attach (V : Matrix Mode Mode ℂ) : liftM V * attach = attach * V := by
+  ext ⟨m, b⟩ m'
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fintype.sum_prod_type]
+  cases b <;> simp [liftM, attach, Fintype.sum_bool]
+
+theorem traceR_attach (X : Matrix Mode Mode ℂ) : traceR (attach * X * attachᴴ) = X := by
+  ext m m'
+  simp only [traceR, Matrix.mul_apply, Matrix.conjTranspose_apply, Fintype.sum_bool]
+  simp [attach]
+
+theorem chan_liftM (V : Matrix Mode Mode ℂ) (ρ : Matrix Mode Mode ℂ) : chan (liftM V) ρ = V * ρ * Vᴴ := by
+  unfold chan
+  rw [liftM_attach, Matrix.conjTranspose_mul, ← traceR_attach (V * ρ * Vᴴ)]
+  simp only [Matrix.mul_assoc]
+
+theorem liftM_prod (l : List (Fin 3 × ℕ)) (f : Fin 3 × ℕ → Matrix Mode Mode ℂ) :
+    (l.map (fun s => liftM (f s))).prod = liftM ((l.map f).prod) := by
+  induction l with
+  | nil => simp [liftM_one]
+  | cons a l ih => simp [List.prod_cons, ih, liftM_mul]
+
+theorem foldl_conj (l : List (Fin 3 × ℕ)) (f : Fin 3 × ℕ → Matrix Mode Mode ℂ) (ρ : Matrix Mode Mode ℂ) :
+    l.foldl (fun σ s => f s * σ * (f s)ᴴ) ρ = (l.reverse.map f).prod * ρ * ((l.reverse.map f).prod)ᴴ := by
+  induction l generalizing ρ with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.foldl_cons]
+    rw [ih]
+    simp only [List.reverse_cons, List.map_append, List.prod_append, List.map_cons,
+      List.map_nil, List.prod_cons, List.prod_nil, mul_one, Matrix.conjTranspose_mul, Matrix.mul_assoc]
+
+theorem box_noread (ρ : Matrix Mode Mode ℂ) : keptR 0 ρ = freshR 0 ρ := by
+  have hs : step 0 = fun s => liftM (hop s.1 s.2) := funext fun s => by simp [step, read_zero]
+  unfold keptR freshR loneBeat
+  rw [hs]
+  simp only [chan_liftM]
+  rw [liftM_prod theHops.reverse (fun s => hop s.1 s.2), chan_liftM]
+  rw [foldl_conj theHops (fun s => hop s.1 s.2) ρ]
+
+theorem meet_zero : meet 0 = 1 := by
+  ext ⟨⟨⟨x1, s1⟩, b1⟩, ⟨⟨x2, s2⟩, b2⟩⟩ ⟨⟨⟨y1, t1⟩, c1⟩, ⟨⟨y2, t2⟩, c2⟩⟩
+  simp only [meet, Real.cos_zero, Real.sin_zero, Complex.ofReal_one, Complex.ofReal_zero, mul_zero, zero_mul,
+    sub_zero, Matrix.one_apply, Prod.mk.injEq]
+  by_cases h1 : b1 = c1 <;> by_cases h2 : b2 = c2 <;> by_cases h3 : x1 = y1 <;> by_cases h4 : x2 = y2 <;>
+    by_cases h5 : s1 = t1 <;> by_cases h6 : s2 = t2 <;> by_cases h7 : x1 = x2 <;> simp [h1, h2, h3, h4, h5, h6, h7]
+
+theorem lift12_apply (M N : Matrix LR LR ℂ) (p q : PR) : (lift1 M * lift2 N) p q = M p.1 q.1 * N p.2 q.2 := by
+  have hr : ∀ r : PR, lift1 M p r * lift2 N r q = if r = (q.1, p.2) then M p.1 q.1 * N p.2 q.2 else 0 := by
+    rintro ⟨r1, r2⟩
+    simp only [lift1, lift2, Prod.mk.injEq]
+    by_cases h1 : r1 = q.1 <;> by_cases h2 : r2 = p.2
+    · subst h1; subst h2; simp
+    · have h2' : ¬ p.2 = r2 := fun h => h2 h.symm
+      simp [h1, h2, h2']
+    · simp [h1, h2]
+    · have h2' : ¬ p.2 = r2 := fun h => h2 h.symm
+      simp [h1, h2, h2']
+  rw [Matrix.mul_apply]
+  simp_rw [hr]
+  simp
+
+theorem lift1_eq (M : Matrix LR LR ℂ) : lift1 M = Matrix.kroneckerMap (· * ·) M 1 := by
+  ext ⟨u, v⟩ ⟨u', v'⟩
+  simp [lift1, Matrix.kroneckerMap_apply, Matrix.one_apply]
+
+theorem lift2_eq (N : Matrix LR LR ℂ) : lift2 N = Matrix.kroneckerMap (· * ·) 1 N := by
+  ext ⟨u, v⟩ ⟨u', v'⟩
+  simp [lift2, Matrix.kroneckerMap_apply, Matrix.one_apply]
+
+theorem lift_comm (M N : Matrix LR LR ℂ) : lift1 M * lift2 N = lift2 N * lift1 M := by
+  rw [lift1_eq, lift2_eq, ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul,
+    Matrix.mul_one, Matrix.one_mul]
+
+theorem lift1_mul (M N : Matrix LR LR ℂ) : lift1 (M * N) = lift1 M * lift1 N := by
+  rw [lift1_eq, lift1_eq, lift1_eq, ← Matrix.mul_kronecker_mul, Matrix.mul_one]
+
+theorem lift2_mul (M N : Matrix LR LR ℂ) : lift2 (M * N) = lift2 M * lift2 N := by
+  rw [lift2_eq, lift2_eq, lift2_eq, ← Matrix.mul_kronecker_mul, Matrix.mul_one]
+
+theorem lift1_one : lift1 (1 : Matrix LR LR ℂ) = 1 := by
+  rw [lift1_eq, Matrix.one_kronecker_one]
+
+theorem lift2_one : lift2 (1 : Matrix LR LR ℂ) = 1 := by
+  rw [lift2_eq, Matrix.one_kronecker_one]
+
+theorem lift_prod (l : List (Fin 3 × ℕ)) (f : Fin 3 × ℕ → Matrix LR LR ℂ) :
+    (l.map (fun s => lift1 (f s) * lift2 (f s))).prod = lift1 (l.map f).prod * lift2 (l.map f).prod := by
+  induction l with
+  | nil => simp [lift1_one, lift2_one]
+  | cons a l ih =>
+    simp only [List.map_cons, List.prod_cons, ih, lift1_mul, lift2_mul]
+    calc lift1 (f a) * lift2 (f a) * (lift1 (l.map f).prod * lift2 (l.map f).prod)
+        = lift1 (f a) * (lift2 (f a) * lift1 (l.map f).prod) * lift2 (l.map f).prod := by
+          simp only [Matrix.mul_assoc]
+      _ = lift1 (f a) * (lift1 (l.map f).prod * lift2 (f a)) * lift2 (l.map f).prod := by
+          rw [lift_comm]
+      _ = lift1 (f a) * lift1 (l.map f).prod * (lift2 (f a) * lift2 (l.map f).prod) := by
+          simp only [Matrix.mul_assoc]
+
+theorem lift_mulVec (U V : Matrix LR LR ℂ) (u v : LR → ℂ) :
+    (lift1 U * lift2 V).mulVec (fun p => u p.1 * v p.2) = fun p => U.mulVec u p.1 * V.mulVec v p.2 := by
+  funext p
+  show ∑ q : PR, (lift1 U * lift2 V) p q * (u q.1 * v q.2) = (∑ a, U p.1 a * u a) * (∑ b, V p.2 b * v b)
+  simp_rw [lift12_apply]
+  rw [Finset.sum_mul_sum, ← Finset.univ_product_univ, Finset.sum_product]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => by ring))
+
+theorem pair_free_is_lone (θ : ℝ) (ψ1 ψ2 : Mode → ℂ) :
+    out θ 0 ψ1 ψ2 = fun p => (loneBeat θ).mulVec (withReader ψ1) p.1 * (loneBeat θ).mulVec (withReader ψ2) p.2 := by
+  have hs : pairStep θ 0 = fun s => lift1 (step θ s) * lift2 (step θ s) := by
+    funext s
+    rw [pairStep, meet_zero, Matrix.mul_one, step, lift1_mul, lift2_mul]
+    calc lift1 (read θ) * lift2 (read θ) * lift1 (liftM (hop s.1 s.2)) * lift2 (liftM (hop s.1 s.2))
+        = lift1 (read θ) * (lift2 (read θ) * lift1 (liftM (hop s.1 s.2))) * lift2 (liftM (hop s.1 s.2)) := by
+          simp only [Matrix.mul_assoc]
+      _ = lift1 (read θ) * (lift1 (liftM (hop s.1 s.2)) * lift2 (read θ)) * lift2 (liftM (hop s.1 s.2)) := by
+          rw [lift_comm]
+      _ = _ := by simp only [Matrix.mul_assoc]
+  unfold out pairBeat
+  rw [hs, lift_prod]
+  exact lift_mulVec _ _ _ _
+
+-- attempt 4 at meet_commutes_read: the walker-2 side first fixed by lift's structure (r.2 = q.2), full simp set
+set_option maxHeartbeats 4000000 in
+theorem meet_commutes_read (θ κ : ℝ) :
+    meet κ * lift1 (read θ) = lift1 (read θ) * meet κ ∧ meet κ * lift2 (read θ) = lift2 (read θ) * meet κ := by
+  constructor
+  · ext p q
+    have hL : ∀ r : PR, lift1 (read θ) r q = if r.2 = q.2 then read θ r.1 q.1 else 0 := by
+      intro r; simp [lift1]
+    have hR : ∀ r : PR, lift1 (read θ) p r = if p.2 = r.2 then read θ p.1 r.1 else 0 := by
+      intro r; simp [lift1]
+    rw [Matrix.mul_apply, Matrix.mul_apply]
+    simp only [hL, hR, mul_ite, ite_mul, mul_zero, zero_mul]
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+    simp only [Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    obtain ⟨⟨⟨x1, s1⟩, b1⟩, ⟨⟨x2, s2⟩, b2⟩⟩ := p
+    obtain ⟨⟨⟨y1, t1⟩, c1⟩, ⟨⟨y2, t2⟩, c2⟩⟩ := q
+    simp only [Fintype.sum_prod_type, Fintype.sum_bool, Fin.sum_univ_two, meet, read]
+    simp only [Finset.sum_add_distrib, ite_add_zero, Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    by_cases h1 : x1 = y1 <;> by_cases h2 : x2 = y2 <;> by_cases h3 : x1 = x2 <;> simp [h1, h2, h3, Finset.sum_add_distrib] <;> ring
+  · sorry
+
+end
+end CIRISHolon.EncounterDraft

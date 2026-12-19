@@ -73,7 +73,7 @@ impl KeptG {
     fn part<T: Sc>(a: &Qg<T>, x: usize) -> T {
         if x == 0 { a[0] } else { (a[1] + a[2] + a[3]) * T::c(1.0 / 3f64.sqrt()) }
     }
-    fn w<T: Sc>(&self, sg: f64, p: [T; 3]) -> Qg<T> {
+    pub fn w<T: Sc>(&self, sg: f64, p: [T; 3]) -> Qg<T> {
         self.product(sg, &[p; 15], &[false; 15])
     }
     fn t1<T: Sc>(&self, sg: f64, t: usize, l: [T; 3], p: [T; 3]) -> Qg<T> {

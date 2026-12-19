@@ -301,6 +301,81 @@ theorem plant_L3_false : ¬ ∀ (κ : ℝ) (p q : PR), meet κ p q = (1 : Matrix
   simp [meet, Real.cos_pi, Real.sin_pi] at h1
   norm_num at h1
 
+/-! ## 4c. G3's mutated forms (mend 2): each negation's own proof, run on the operator with the plant's fault put in,
+must fail BY AN ERROR, and `#guard_msgs` checks that error word for word. If a mutation let the proof through, or
+it failed with another message, `#guard_msgs` itself reports an error and the file no longer elaborates clean (G1,
+G3 red). P-L1: the read made the identity. P-L2: the hop made the identity. P-L3: the meeting made the identity
+everywhere (the site condition dropped). The scripts are the scripts of `plant_L1_false`, `plant_L2_false`,
+`plant_L3_false` with the operator's name replaced, nothing else. -/
+
+/-- P-L1's fault: the read made the identity at every angle. -/
+def readP (_θ : ℝ) : Matrix LR LR ℂ := 1
+
+/-- P-L2's fault: the hop made the identity. -/
+def hopP (_a : Fin 3) (_w : ℕ) : Matrix Mode Mode ℂ := 1
+
+/-- P-L3's fault: the meeting made the identity everywhere. -/
+def meetP (_κ : ℝ) : Matrix PR PR ℂ := 1
+
+/- Metavariables print as `?_`, so no counter's value enters an expected message. -/
+set_option pp.mvars false
+
+/--
+error: mod_cast has type
+  True : Prop
+but is expected to have type
+  Real.cos (Real.pi / 60) = 1 : Prop
+-/
+#guard_msgs in
+example : ¬ ∀ p : LR, readP (Real.pi / 60) p p = 1 := by
+  intro h
+  have h1 := h ((fun _ => 0, 0), false)
+  simp [readP] at h1
+  have hlt : Real.cos (Real.pi / 60) < Real.cos 0 :=
+    Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by positivity)
+  rw [Real.cos_zero] at hlt
+  have h2 : Real.cos (Real.pi / 60) = 1 := by exact_mod_cast h1
+  linarith
+
+/--
+error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  if (fun x => 0) = shiftBy 0 ↑1 fun x => 0 then ?_ else ?_
+h : hopP 0 1 = 1
+hne : ∀ (d : ZMod 3), d ≠ 0 → (fun x => 0) ≠ shiftBy 0 d fun x => 0
+hz1 : ↑1 ≠ 0
+hz2 : -↑1 ≠ 0
+h1 : True
+⊢ False
+-/
+#guard_msgs in
+example : hopP 0 1 ≠ 1 := by
+  intro h
+  have h1 := congrFun (congrFun h ((fun _ => 0, 0) : Mode)) ((fun _ => 0, 0) : Mode)
+  have hne : ∀ d : ZMod 3, d ≠ 0 → ((fun _ => (0 : ZMod 3)) : Site) ≠ shiftBy 0 d (fun _ => 0) := by
+    intro d hd heq
+    have := congrFun heq 0
+    simp [shiftBy] at this
+    exact hd this.symm
+  have hz1 : ((1 : ℕ) : ZMod 3) ≠ 0 := by decide
+  have hz2 : -((1 : ℕ) : ZMod 3) ≠ 0 := by decide
+  simp only [hopP, Fintype.sum_bool, if_true, Bool.false_eq_true, if_false] at h1
+  rw [if_neg (hne _ hz1), if_neg (hne _ hz2)] at h1
+  simp at h1
+
+/--
+error: unsolved goals
+h : ∀ (κ : ℝ) (p q : PR), meetP κ p q = 1 p q
+h1 : True
+⊢ False
+-/
+#guard_msgs in
+example : ¬ ∀ (κ : ℝ) (p q : PR), meetP κ p q = (1 : Matrix PR PR ℂ) p q := by
+  intro h
+  have h1 := h Real.pi (((fun _ => 0, 0), false), ((fun _ => 0, 0), false))
+    (((fun _ => 0, 0), false), ((fun _ => 0, 0), false))
+  simp [meetP, Real.cos_pi, Real.sin_pi] at h1
+  norm_num at h1
+
 /-! ## 5. OWED (each a staked statement; `sorry` here until decided. After the freeze a statement proved as stated
 goes into `Encounter.lean`; a refuted one goes in as its negation; one not decided is left out of `Encounter.lean`,
 kept here, and recorded as not decided. Every existence is at the staked starts, so its witness lies in the

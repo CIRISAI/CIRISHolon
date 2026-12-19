@@ -1,0 +1,36 @@
+name: regen
+# Makes again, on the reference platform, the committed files whose bytes depend on the platform's maths
+# library (the drawing engine's fixtures, the ladder's built-in curve, the kernel referee's pin tables), and
+# prints what the gates that compare them say. verify's log names a failing gate and not its output; this one
+# shows the output. Run by hand, or by a push to a branch named regen/...; the files come back as the
+# artifact regen-out (tools/regen_platform_files.sh says what is in it).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['regen/**']
+concurrency:
+  group: regen-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regen:
+    name: Make the platform's files again
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install WebAssembly targets
+        run: rustup target add wasm32-unknown-unknown wasm32-wasip1
+      - name: Make the files again and read the gates
+        working-directory: engine
+        env:
+          CARGO_INCREMENTAL: "0"
+        run: ../tools/regen_platform_files.sh ../regen-out
+      - name: The summary
+        if: always()
+        run: cat regen-out/SUMMARY.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regen-out
+          path: regen-out
+          retention-days: 14

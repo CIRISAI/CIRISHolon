@@ -756,9 +756,11 @@ mod tests {
             }
             assert!(close(best.0 / want, 1.0, 5e-4), "T {t}: peak at {} vs {want}", best.0);
         }
-        // Rayleigh-Jeans at long wavelength: B ~ 2 c k T / lambda^4
+        // Rayleigh-Jeans at long wavelength: B ~ 2 c k T / lambda^4. The law's error is x / 2 with
+        // x = h c / (lambda k T): at 1 cm and 300 K x = 0.0048, so it holds to 0.24 %. (At 1 mm x = 0.048 and
+        // the law is 2.4 % off, outside the 1 % asked here: the test as first written could not pass.)
         let (c, k) = (299_792_458.0, 1.380649e-23);
-        let (l, t) = (1e-3, 300.0);
+        let (l, t) = (1e-2, 300.0);
         assert!(close(planck(l, t) / (2.0 * c * k * t / l.powi(4)), 1.0, 1e-2));
         // Planck at 500 nm, 5800 K, to the constants: 2 h c^2 / l^5 / (exp(h c / l k T) - 1)
         let (h, l, t): (f64, f64, f64) = (6.62607015e-34, 500e-9, 5800.0);
@@ -784,14 +786,17 @@ mod tests {
             }
             assert!(close(c.iter().cloned().fold(0.0, f64::max), 1.0, 1e-12), "the brightest channel is 1");
         }
-        // red over blue falls as the body heats
+        // red over blue falls as the body heats, once blue is above the cut: below about 1900 K the blue
+        // channel is negative in linear sRGB and is cut to 0 (as in the published table), and the ratio stays at
+        // its ceiling, so 1200 K and 1800 K are equal and not falling
         let mut last = f64::INFINITY;
         for t in [1200.0, 1800.0, 2500.0, 4000.0, 6000.0, 9000.0] {
             let c = black_body_rgb(t);
             let ratio = c[0] / c[2].max(1e-9);
-            assert!(ratio < last, "T {t}");
+            assert!(ratio < last || c[2] == 0.0, "T {t}");
             last = ratio;
         }
+        assert!(black_body_rgb(1800.0)[2] == 0.0 && black_body_rgb(2500.0)[2] > 0.0, "blue is cut at 1800 K and seen at 2500 K");
         let w = black_body_rgb(6504.0);
         assert!(w.iter().all(|x| *x > 0.93), "about white at 6504 K: {w:?}");
     }

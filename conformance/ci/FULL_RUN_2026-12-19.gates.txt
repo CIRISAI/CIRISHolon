@@ -1,0 +1,141 @@
+PASS  core builds native
+PASS  core builds native (alloc)
+PASS  core builds --target wasm32-unknown-unknown
+PASS  core builds --target wasm32-unknown-unknown (alloc)
+PASS  core builds --target wasm32-wasip1
+PASS  core builds --target wasm32-wasip1 (alloc)
+PASS  core deps are exactly {libm}
+PASS  default build pulls no engine
+PASS  web feature -> wasm32-unknown-unknown
+PASS  grammar tests
+PASS  web decode-filter tests
+PASS  native feature builds
+PASS  holon ball/material fracture tests
+PASS  holon ball game -> wasm32-unknown-unknown
+PASS  holon sandbox certifier/ledger/solver gates
+PASS  holon sandbox -> wasm32-unknown-unknown
+PASS  ciris-sim-core alloc build compiles in fracture::/impact::
+PASS  ciris-sim-core test suite (alloc) passes
+PASS  holon sandbox committed wasm matches its source
+PASS  misfit registry: unique ids, no ghost citations
+PASS  no session-keyed scratch paths in committed instruments
+PASS  machine-keyed instrument paths do not increase (39 against pin 43)
+PASS  gravity instruments import and fast campaigns fresh-run green
+PASS  holon-zx default (no-dep passthrough) builds and tests
+PASS  holon-swarm reaches 34 tests
+PASS  holon-swarm determinism/mutation tests
+PASS  holon-swarm swarm_bench builds
+PASS  holon object: tier conformance, ledger ring, conditioning, recursion
+PASS  holon stabfid reaches 12 tests
+PASS  holon stabfid: exact witness certification, plants rejected, |S_n| identity
+PASS  holon-qasm tier conformance + mutation detection
+PASS  holon-mesh reaches 68 tests
+PASS  holon-mesh mutation/bit-identity tests
+PASS  holon-mesh mesh_bench builds
+PASS  holon-lattice reaches 94 tests
+PASS  holon-lattice conservation/closure/plant tests
+PASS  holon-lattice LG campaign gates (quick arm) all pass
+PASS  holon-tables reaches 63 tests
+PASS  holon-tables merge-law digest: fold invariance, conviction, no false positives
+PASS  holon-tables G1 gate builds (run is a campaign run, not a CI gate)
+PASS  holon-tables leased path: real worker probe, books balance, table unchanged
+PASS  holon-tables live reaper: zero false reaps against real generation
+PASS  holon-resource reaches 36 tests
+PASS  holon-resource: all nine RESOURCE_DESIGN plants (D2,D4,D5,D7,D8,D9,D10,D12,D3b)
+PASS  holon-lens reaches 185 tests
+PASS  holon-lens census/classifier gates pass (plants included)
+PASS  holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)
+PASS  holon-unify reaches 345 tests
+PASS  holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound
+PASS  holon-closure reaches 178 tests
+PASS  holon-closure: merge/part inverse, the rent clause, the edge, the winding
+PASS  holon-closure front ends: the gate from a file (3 plants), the edit ledger (7 plants), a trace that must add up (4 plants)
+FAIL  the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed; node gatedraw.mjs --no-dg5)
+PASS  holon-scene reaches 101 tests
+PASS  holon-scene: the section law, zoom, the edge law, the floor, the verdict, the sums checker
+PASS  holon-scene builds for wasm32-unknown-unknown
+PASS  the toy's wall holds: docs/play cites no record and no record cites it
+PASS  holon-runtime reaches 20 tests
+PASS  holon-runtime: project/reconstruct inverse, torque by finite difference, the free rotor, the rigid clock
+PASS  holon-campaign reaches 33 tests
+PASS  holon-campaign: gate/plant/price/stake/record gates pass, example builds
+PASS  holon-md reaches 4 tests
+PASS  holon-md threaded/serial bit-identity gates pass
+PASS  holon-device reaches 2 tests
+PASS  holon-device: the device class round-trips, and an unknown tag is refused
+PASS  holon-draw reaches 71 tests
+FAIL  holon-draw: a pick names one instance, detail coarsens a tagged mark and never removes it, a modal layer takes every pick, a stale tile not drawn, a far origin keeps its precision
+PASS  INTERFACE.md section 9 matches the CSD/5 registry: 24 primitives, 60 slots, slot before key
+PASS  holon-draw-atoms reaches 8 tests
+PASS  holon-draw-atoms: the hydrogen scenes load and draw one picked sphere per atom; a held atom follows the pointer
+PASS  holon-draw-ladder reaches 159 tests
+FAIL  holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps
+PASS  holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh
+PASS  every non-exempt prereg passes the prereg audit (saw 197)
+PASS  prereg cross-references resolve to a tracked file
+PASS  every non-exempt crate has a stated invocation in ci-gates.sh
+PASS  h3ere2-eval builds and its unit tests pass
+FAIL  holon-draw + holon-draw-atoms gates pass (zero Bevy)
+PASS  holon-chem referee/FCI/pair/E1 gates pass
+FAIL  holon-render ledger/amendment/cluster gates pass
+PASS  q8-mps C2 TDVP gates pass (exactness, order, 4 planted defects fire)
+PASS  holon-draw-atoms compiles cleanly for wasm32 (replaces retired Bevy shell)
+PASS  browser artifact runs (wasm ABI, shipped tables, provenance refusals)
+PASS  workbench artifact runs (ledgered hand, fired fences, bit-identical replay)
+PASS  end pages: every declaration digest, number and link on them resolves
+PASS  archive 2026-12-02: every file is byte for byte as it was moved
+PASS  archive 2026-12-03: every file is byte for byte as it was moved
+PASS  archive 2026-12-03b: every file is byte for byte as it was moved
+PASS  archive 2026-12-04: every file is byte for byte as it was moved
+PASS  archive 2026-12-04b: every file is byte for byte as it was moved
+PASS  archive 2026-12-04c: every file is byte for byte as it was moved
+PASS  archive 2026-12-04d: every file is byte for byte as it was moved
+PASS  archive 2026-12-04e: every file is byte for byte as it was moved
+PASS  archive 2026-12-04f: every file is byte for byte as it was moved
+PASS  archive 2026-12-04g: every file is byte for byte as it was moved
+PASS  archive 2026-12-04h: every file is byte for byte as it was moved
+PASS  archive 2026-12-06: every file is byte for byte as it was moved
+PASS  archive 2026-12-07-paper-drafts: every file is byte for byte as it was moved
+PASS  archive 2026-12-07: every file is byte for byte as it was moved
+PASS  archive 2026-12-08: every file is byte for byte as it was moved
+PASS  archive 2026-12-09: every file is byte for byte as it was moved
+PASS  archive 2026-12-09b: every file is byte for byte as it was moved
+PASS  archive 2026-12-09c: every file is byte for byte as it was moved
+PASS  archive 2026-12-09d: every file is byte for byte as it was moved
+PASS  archive 2026-12-11: every file is byte for byte as it was moved
+PASS  archive 2026-12-12: every file is byte for byte as it was moved
+PASS  archive 2026-12-12b: every file is byte for byte as it was moved
+PASS  archive 2026-12-13: every file is byte for byte as it was moved
+PASS  archive 2026-12-13b: every file is byte for byte as it was moved
+PASS  archive 2026-12-13c: every file is byte for byte as it was moved
+PASS  archive 2026-12-13d: every file is byte for byte as it was moved
+PASS  archive 2026-12-13e: every file is byte for byte as it was moved
+PASS  archive 2026-12-13f: every file is byte for byte as it was moved
+PASS  archive 2026-12-13g: every file is byte for byte as it was moved
+PASS  archive 2026-12-13h: every file is byte for byte as it was moved
+PASS  archive 2026-12-13i: every file is byte for byte as it was moved
+PASS  archive 2026-12-13j: every file is byte for byte as it was moved
+PASS  archive 2026-12-13k: every file is byte for byte as it was moved
+PASS  archive 2026-12-13l: every file is byte for byte as it was moved
+PASS  archive 2026-12-14a: every file is byte for byte as it was moved
+PASS  archive 2026-12-14b: every file is byte for byte as it was moved
+PASS  archive 2026-12-14c: every file is byte for byte as it was moved
+PASS  archive 2026-12-14d: every file is byte for byte as it was moved
+PASS  archive 2026-12-14e: every file is byte for byte as it was moved
+PASS  archive 2026-12-14f: every file is byte for byte as it was moved
+PASS  archive 2026-12-14g: every file is byte for byte as it was moved
+PASS  archive 2026-12-14h: every file is byte for byte as it was moved
+PASS  archive 2026-12-14i: every file is byte for byte as it was moved
+PASS  archive 2026-12-14j: every file is byte for byte as it was moved
+PASS  archive 2026-12-14k: every file is byte for byte as it was moved
+PASS  archive 2026-12-14l: every file is byte for byte as it was moved
+PASS  archive 2026-12-15a: every file is byte for byte as it was moved
+PASS  archive 2026-12-15b: every file is byte for byte as it was moved
+PASS  archive 2026-12-15c: every file is byte for byte as it was moved
+PASS  archive 2026-12-15d: every file is byte for byte as it was moved
+PASS  archive 2026-12-15e: every file is byte for byte as it was moved
+PASS  archive 2026-12-15f: every file is byte for byte as it was moved
+PASS  archive 2026-12-15g: every file is byte for byte as it was moved
+PASS  archive 2026-12-15h: every file is byte for byte as it was moved
+PASS  archive 2026-12-16: every file is byte for byte as it was moved
+PASS  archive 2026-12-18: every file is byte for byte as it was moved

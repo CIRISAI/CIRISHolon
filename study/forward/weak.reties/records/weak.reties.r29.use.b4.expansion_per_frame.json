@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "A sibling the re-tie names: it states the expansion per frame is 1/(2 n), one input to the note's ratio."
+ "why": "A sibling the re-tie names: it states the expansion per frame is 1/(2 n), one input to the note's ratio; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

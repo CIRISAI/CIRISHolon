@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 6 ties Forced.forced_charge, which gives six times the forced word's charge as 6 b + 2 |n| - 6, so at the origin (|n| = 0) the two beat sectors carry charges -1 and 0."
+ "why": "WEAK_LINKS re-tie 6 ties Forced.forced_charge, which gives six times the forced word's charge as 6 b + 2 |n| - 6, so at the origin (|n| = 0) the two beat sectors carry charges -1 and 0; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

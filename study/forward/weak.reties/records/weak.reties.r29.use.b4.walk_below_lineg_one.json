@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "A sibling the re-tie names: it states walkDeficit < 10, line G's weight at G* = 1."
+ "why": "A sibling the re-tie names: it states walkDeficit < 10, line G's weight at G* = 1; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

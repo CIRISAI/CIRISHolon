@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 29 ties 'FirstFillRate.walk_deficit_window and its siblings by name'; it states the walk's write carries between 9.75 and 9.76, against line G's 10."
+ "why": "WEAK_LINKS re-tie 29 ties 'FirstFillRate.walk_deficit_window and its siblings by name'; it states the walk's write carries between 9.75 and 9.76, against line G's 10; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

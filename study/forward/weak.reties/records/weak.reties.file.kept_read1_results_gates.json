@@ -23,7 +23,8 @@
      "path": "conformance/unify/KEPT_READ1_RESULTS.md",
      "at": "The gates, lines 71-79 (G-REPLAY-A8 at line 77-78); staked at KEPT_READ1_STAKE.md line 141"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The re-tie ties RCA_GAUGE_CONE1 'as a record against the C4 to C6 item', and this record says the speed comparison is NOT-READ and 'neither speed nor the gauge coupling was extracted'."
+ "why": "The re-tie ties RCA_GAUGE_CONE1 'as a record against the C4 to C6 item', and this record says the speed comparison is NOT-READ and 'neither speed nor the gauge coupling was extracted'; taken as stated at its generation (record conformance.unify.rca_gauge_cone1.s0) and not re-checked in this pass."
 }

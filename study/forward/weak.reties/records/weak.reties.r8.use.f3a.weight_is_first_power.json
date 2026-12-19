@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 8 names PairLine.weight_is_first_power, which states 'The pair's weight is the first power', the claim's 'a pair is one line with weight c(t) = n . M^t n'."
+ "why": "WEAK_LINKS re-tie 8 names PairLine.weight_is_first_power, which states 'The pair's weight is the first power', the claim's 'a pair is one line with weight c(t) = n . M^t n'; taken as stated at its generation (lean/CIRISHolon/PairLine.lean at c82d662e) and not re-checked in this pass."
 }

@@ -23,7 +23,8 @@
      "path": "conformance/unify/PARTNER_SCALE_NOTE.md",
      "at": "The finding (lines 10-17) and section 3 (lines 58-71), with partner_scale/RUN.txt line 15"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

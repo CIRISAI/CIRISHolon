@@ -23,7 +23,8 @@
      "path": "conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt",
      "at": "lines 1-5"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

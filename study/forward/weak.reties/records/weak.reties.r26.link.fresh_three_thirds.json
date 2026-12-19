@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l915.reader_forced"
  },
- "because": "The re-tie names fresh_three_thirds, which states that a fresh reader each frame leaves overlap 3 sqrt 3 / 8, not 0, the contrast that sets the kept reader apart.",
+ "because": "The re-tie names fresh_three_thirds, which states that a fresh reader each frame leaves overlap 3 sqrt 3 / 8, not 0, the contrast that sets the kept reader apart; taken as stated at its generation (lean/CIRISHolon/ReadStack.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 26 of WEAK_LINKS.md, for the leg steelman.l915.reader_forced"
 }

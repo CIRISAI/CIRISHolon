@@ -23,7 +23,8 @@
      "path": "conformance/unify/EFFECTIVE_CONE2_RESULTS.md",
      "at": "line 5 (Instrument)"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

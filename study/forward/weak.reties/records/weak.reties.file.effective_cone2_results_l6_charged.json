@@ -23,7 +23,8 @@
      "path": "conformance/unify/EFFECTIVE_CONE2_RESULTS.md",
      "at": "section 2, staked table, rows at lines 28-29"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

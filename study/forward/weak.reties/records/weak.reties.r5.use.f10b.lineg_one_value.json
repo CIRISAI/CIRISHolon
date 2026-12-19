@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 5 names lineG_one_value, which states F 1 = -10 for the antiderivative of line G's weight at G = 1, the 10 that the walk's 9.75 to 9.76 is 0.975 of."
+ "why": "WEAK_LINKS re-tie 5 names lineG_one_value, which states F 1 = -10 for the antiderivative of line G's weight at G = 1, the 10 that the walk's 9.75 to 9.76 is 0.975 of; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

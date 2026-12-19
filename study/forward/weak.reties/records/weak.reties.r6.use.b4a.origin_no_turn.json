@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 6 ties Forced.origin_no_turn as the arithmetic, and it states 'The origin does not turn', which places the free words at the origin."
+ "why": "WEAK_LINKS re-tie 6 ties Forced.origin_no_turn as the arithmetic, and it states 'The origin does not turn', which places the free words at the origin; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

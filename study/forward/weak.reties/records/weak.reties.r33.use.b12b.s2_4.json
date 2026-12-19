@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The re-tie ties 'its charged NOT-READ at L = 9 and 12' as against, and this record says the charged outcome is NOT-READ there with G-EC2-2 red at 3.07e-2 and 1.73e-1."
+ "why": "The re-tie ties 'its charged NOT-READ at L = 9 and 12' as against, and this record says the charged outcome is NOT-READ there with G-EC2-2 red at 3.07e-2 and 1.73e-1; taken as stated at its generation (record conformance.unify.effective_cone2.s2_4) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "WEAK_LINKS re-tie R41 ties END_TO_END_AUDIT_M4.md 'as a disagreeing near duplicate'; its count gives the 104 rows as '82 carried, 7 owed, 1 run, 10 ruled, 4 outside' and 140 hypotheses over all entry points."
+ "why": "WEAK_LINKS re-tie R41 ties END_TO_END_AUDIT_M4.md 'as a disagreeing near duplicate'; its count gives the 104 rows as '82 carried, 7 owed, 1 run, 10 ruled, 4 outside' and 140 hypotheses over all entry points; taken as stated at its generation (conformance/unify/END_TO_END_AUDIT_M4.md at c82d662e) and not re-checked in this pass."
 }

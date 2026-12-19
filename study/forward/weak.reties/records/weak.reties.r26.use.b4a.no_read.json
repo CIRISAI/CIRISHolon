@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "background",
- "why": "The re-tie asks to 'record HAND-9 as the staked read that waits', and this record says 'No read of HAND-9 has been taken', with gates G-K0 to G-K5 on record and no integral of the carrier."
+ "why": "The re-tie asks to 'record HAND-9 as the staked read that waits', and this record says 'No read of HAND-9 has been taken', with gates G-K0 to G-K5 on record and no integral of the carrier; taken as stated at its generation (record unify.hand9.gates.no_read) and not re-checked in this pass."
 }

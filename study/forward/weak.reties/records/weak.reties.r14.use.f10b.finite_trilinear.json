@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The help names finite_trilinear for the boundary half, and it states 'the trilinear does not run exactly when A = -M' given h : NoRun S c."
+ "why": "The help names finite_trilinear for the boundary half, and it states 'the trilinear does not run exactly when A = -M' given h : NoRun S c; taken as stated at its generation (lean/CIRISHolon/PartnerScale.lean at c82d662e) and not re-checked in this pass."
 }

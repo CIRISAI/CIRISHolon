@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The help grounds 'the turn is zero at one momentum, the origin, and nowhere else' on law_zero_iff, which states 'G k = 0 iff cos k_a = 1 on every axis'."
+ "why": "The help grounds 'the turn is zero at one momentum, the origin, and nowhere else' on law_zero_iff, which states 'G k = 0 iff cos k_a = 1 on every axis'; taken as stated at its generation (lean/CIRISHolon/ReadLaw.lean at c82d662e) and not re-checked in this pass."
 }

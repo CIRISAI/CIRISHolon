@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie ties the results' row A-K15, and this record lists 'A-K15 and B-K15 (read 2 at lambda = 1, then read 5)' as owed."
+ "why": "The re-tie ties the results' row A-K15, and this record lists 'A-K15 and B-K15 (read 2 at lambda = 1, then read 5)' as owed; taken as stated at its generation (record unify.hand_carrier1.read1.lines_owed) and not re-checked in this pass."
 }

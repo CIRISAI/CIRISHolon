@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 14 asks to 'ground the boundary half on PartnerScale.finite_boundary, finite_trilinear and sum_rule with NoRun listed as a ruled input'; finite_boundary states that A = -M with sigma = M^2 holds every soft term given h : NoRun."
+ "why": "WEAK_LINKS re-tie 14 asks to 'ground the boundary half on PartnerScale.finite_boundary, finite_trilinear and sum_rule with NoRun listed as a ruled input'; finite_boundary states that A = -M with sigma = M^2 holds every soft term given h : NoRun; taken as stated at its generation (lean/CIRISHolon/PartnerScale.lean at c82d662e) and not re-checked in this pass."
 }

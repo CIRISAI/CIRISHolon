@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "A sibling the re-tie names: it states the write is whole at frame 9, which the note's steps take from the ruled write rule."
+ "why": "A sibling the re-tie names: it states the write is whole at frame 9, which the note's steps take from the ruled write rule; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

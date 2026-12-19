@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The re-tie ties PartnerSpeed.slope_positive 'as a checked limit'; it states the partner pair's z-slope at the pole is w/(1 - cos theta) > 0, one-signed, so the cancellation that zeroes the pole's shift does not cancel the speed."
+ "why": "The re-tie ties PartnerSpeed.slope_positive 'as a checked limit'; it states the partner pair's z-slope at the pole is w/(1 - cos theta) > 0, one-signed, so the cancellation that zeroes the pole's shift does not cancel the speed; taken as stated at its generation (lean/CIRISHolon/PartnerSpeed.lean at c82d662e) and not re-checked in this pass."
 }

@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l83.return_algebra_pass"
  },
- "because": "WEAK_LINKS re-tie R38 ties the claim to 'rca_end_to_end's binder returns.noncommuting (RA7) as the Lean statement it feeds'; the theorem takes returns.noncommuting as a hypothesis and concludes Hu != Hd from it.",
+ "because": "WEAK_LINKS re-tie R38 ties the claim to 'rca_end_to_end's binder returns.noncommuting (RA7) as the Lean statement it feeds'; the theorem takes returns.noncommuting as a hypothesis and concludes Hu != Hd from it; taken as stated at its generation (lean/CIRISHolon/RelationalEndToEnd.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 38 of WEAK_LINKS.md, for the leg steelman.l83.return_algebra_pass"
 }

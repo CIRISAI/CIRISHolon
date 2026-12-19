@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l930.first_fill_write"
  },
- "because": "A sibling the re-tie names: it states walkDeficit < 10, line G's weight at G* = 1.",
+ "because": "A sibling the re-tie names: it states walkDeficit < 10, line G's weight at G* = 1; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 29 of WEAK_LINKS.md, for the leg steelman.l930.first_fill_write"
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie ties 'CompoundKeep.Kb_zero_iff as the proved fresh-reader case'; it states for 0 < lam <= 1 that Kb lam k = 0 iff every cos(k a) = 1."
+ "why": "The re-tie ties 'CompoundKeep.Kb_zero_iff as the proved fresh-reader case'; it states for 0 < lam <= 1 that Kb lam k = 0 iff every cos(k a) = 1; taken as stated at its generation (lean/CIRISHolon/CompoundKeep.lean at c82d662e) and not re-checked in this pass."
 }

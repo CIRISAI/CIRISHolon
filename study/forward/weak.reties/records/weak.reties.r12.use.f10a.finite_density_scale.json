@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 12 asks to 'Replace the ground FinalThree.lines with the five theorem names', and finite_density_scale states (rho V)(c/V) = rho c under only V != 0."
+ "why": "WEAK_LINKS re-tie 12 asks to 'Replace the ground FinalThree.lines with the five theorem names', and finite_density_scale states (rho V)(c/V) = rho c under only V != 0; taken as stated at its generation (lean/CIRISHolon/FinalThree.lean at c82d662e) and not re-checked in this pass."
 }

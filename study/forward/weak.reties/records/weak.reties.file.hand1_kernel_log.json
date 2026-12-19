@@ -23,7 +23,8 @@
      "path": "conformance/unify/hand1_runs/KERNEL_LOG.md",
      "at": "lines 3-8 and 21-22"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

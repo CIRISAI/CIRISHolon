@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l753.partner_lines_owed"
  },
- "because": "The help ties 'PARTNER_SPEED1_LINE_E.md as a partial report' with line E's 'value seen before the kernel read', and the file opens 'Line E's value was seen on the referee before the kernel read it (amendment 4)'.",
+ "because": "The help ties 'PARTNER_SPEED1_LINE_E.md as a partial report' with line E's 'value seen before the kernel read', and the file opens 'Line E's value was seen on the referee before the kernel read it (amendment 4)'; taken as stated at its generation (conformance/unify/PARTNER_SPEED1_LINE_E.md at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 22 of WEAK_LINKS.md, for the leg steelman.l753.partner_lines_owed"
 }

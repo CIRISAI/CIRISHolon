@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "background",
- "why": "The help asks to tie Rows 'to audit rows N1 to N4', and the audit classes each of the four fields 'run, gate met' from NU_DOSE1_RESULTS_A8.md:11-12."
+ "why": "The help asks to tie Rows 'to audit rows N1 to N4', and the audit classes each of the four fields 'run, gate met' from NU_DOSE1_RESULTS_A8.md:11-12; taken as stated at its generation (conformance/unify/END_TO_END_AUDIT_M4.md at c82d662e) and not re-checked in this pass."
 }

@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l105.final_three"
  },
- "because": "WEAK_LINKS re-tie 12 asks to 'Replace the ground FinalThree.lines with the five theorem names', and finite_density_scale states (rho V)(c/V) = rho c under only V != 0.",
+ "because": "WEAK_LINKS re-tie 12 asks to 'Replace the ground FinalThree.lines with the five theorem names', and finite_density_scale states (rho V)(c/V) = rho c under only V != 0; taken as stated at its generation (lean/CIRISHolon/FinalThree.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 12 of WEAK_LINKS.md, for the leg steelman.l105.final_three"
 }

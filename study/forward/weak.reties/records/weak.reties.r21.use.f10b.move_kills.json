@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The help grounds part (a) on move_kills, which states 'a move kills the older record' when the new axis is orthogonal to the old (dot n n' = 0)."
+ "why": "The help grounds part (a) on move_kills, which states 'a move kills the older record' when the new axis is orthogonal to the old (dot n n' = 0); taken as stated at its generation (lean/CIRISHolon/RipplesEpoch.lean at c82d662e) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 6 ties Forced.corner_turns as the arithmetic, and it states 'Every corner but the origin turns', so only the origin's two words sit at a corner that does not turn."
+ "why": "WEAK_LINKS re-tie 6 ties Forced.corner_turns as the arithmetic, and it states 'Every corner but the origin turns', so only the origin's two words sit at a corner that does not turn; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

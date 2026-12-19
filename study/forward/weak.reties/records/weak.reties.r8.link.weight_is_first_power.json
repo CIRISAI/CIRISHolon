@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l805.link_read"
  },
- "because": "WEAK_LINKS re-tie 8 names PairLine.weight_is_first_power, which states 'The pair's weight is the first power', the claim's 'a pair is one line with weight c(t) = n . M^t n'.",
+ "because": "WEAK_LINKS re-tie 8 names PairLine.weight_is_first_power, which states 'The pair's weight is the first power', the claim's 'a pair is one line with weight c(t) = n . M^t n'; taken as stated at its generation (lean/CIRISHolon/PairLine.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 8 of WEAK_LINKS.md, for the leg steelman.l805.link_read"
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The help says line L has a gated but unread instrument, and this record says 'No staked read of line L is taken under the contract'."
+ "why": "The help says line L has a gated but unread instrument, and this record says 'No staked read of line L is taken under the contract'; taken as stated at its generation (record harvest.unify.partner_speed1.line_l.no_read) and not re-checked in this pass."
 }

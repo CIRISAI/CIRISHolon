@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie R39 replaces the dangling name 'with the real ones'; held_group_thirds states every held pattern's group of three holds exact thirds at places 5 and 10."
+ "why": "WEAK_LINKS re-tie R39 replaces the dangling name 'with the real ones'; held_group_thirds states every held pattern's group of three holds exact thirds at places 5 and 10; taken as stated at its generation (lean/CIRISHolon/HeldPatterns.lean at c82d662e) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "WEAK_LINKS re-tie 11 ties S4_RESULTS.md, and this record says 'Gates A1 to A8 all pass', A1 being the bits against the referee's pins."
+ "why": "WEAK_LINKS re-tie 11 ties S4_RESULTS.md, and this record says 'Gates A1 to A8 all pass', A1 being the bits against the referee's pins; taken as stated at its generation (record engine.kernel.s4.s2_2) and not re-checked in this pass."
 }

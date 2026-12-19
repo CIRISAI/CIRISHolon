@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "WEAK_LINKS re-tie R44 ties HAND6_AMEND6.md 'as the open stake on the zero's location'; it says 'the linear lambda* = 0.946455 is good to about 1e-3 only' and 'No line and no gate at 0.9400, 0.9450 or 0.9475 has been run'."
+ "why": "WEAK_LINKS re-tie R44 ties HAND6_AMEND6.md 'as the open stake on the zero's location'; it says 'the linear lambda* = 0.946455 is good to about 1e-3 only' and 'No line and no gate at 0.9400, 0.9450 or 0.9475 has been run'; taken as stated at its generation (conformance/unify/HAND6_AMEND6.md at c82d662e) and not re-checked in this pass."
 }

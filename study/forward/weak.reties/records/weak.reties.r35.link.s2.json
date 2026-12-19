@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l73.rest_counted_from_cell"
  },
- "because": "The re-tie ties 'the dark energy share to FRAME-DERIVE-1', and this record gives (R/l)^2 = 0.6849.",
+ "because": "The re-tie ties 'the dark energy share to FRAME-DERIVE-1', and this record gives (R/l)^2 = 0.6849; taken as stated at its generation (record conformance.omega.frame_derive1.s2) and not re-checked in this pass.",
  "native": "re-tie 35 of WEAK_LINKS.md, for the leg steelman.l73.rest_counted_from_cell"
 }

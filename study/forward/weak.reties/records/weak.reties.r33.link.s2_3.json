@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l107.cone1_amend2"
  },
- "because": "WEAK_LINKS re-tie 33 ties 'EFFECTIVE-CONE-2's drift (neutral c_eff 0.7546 to 0.8285 ...)' as against, and this record says c_eff 'drifts from 0.7546 to 0.8285 between L=6 and 12' (FINITE-VOLUME-DRIFT).",
+ "because": "WEAK_LINKS re-tie 33 ties 'EFFECTIVE-CONE-2's drift (neutral c_eff 0.7546 to 0.8285 ...)' as against, and this record says c_eff 'drifts from 0.7546 to 0.8285 between L=6 and 12' (FINITE-VOLUME-DRIFT); taken as stated at its generation (record conformance.unify.effective_cone2.s2_3) and not re-checked in this pass.",
  "native": "re-tie 33 of WEAK_LINKS.md, for the leg steelman.l107.cone1_amend2"
 }

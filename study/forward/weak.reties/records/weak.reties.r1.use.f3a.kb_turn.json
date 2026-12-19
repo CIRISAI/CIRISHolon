@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 1 names Kb_turn among the theorems under the claim, and it states the compounded leak 'is the same on the turned axes, at every strength', with no hypothesis."
+ "why": "WEAK_LINKS re-tie 1 names Kb_turn among the theorems under the claim, and it states the compounded leak 'is the same on the turned axes, at every strength', with no hypothesis; taken as stated at its generation (lean/CIRISHolon/CompoundKeep.lean at c82d662e) and not re-checked in this pass."
 }

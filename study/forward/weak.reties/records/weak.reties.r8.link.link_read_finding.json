@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l805.link_read"
  },
- "because": "WEAK_LINKS re-tie 8 asks to 'count LINK_READ.md as its derivation document', and it says 'with it on both a longitudinal link changes nothing: the beat's spectrum is kept for every z, at every order'.",
+ "because": "WEAK_LINKS re-tie 8 asks to 'count LINK_READ.md as its derivation document', and it says 'with it on both a longitudinal link changes nothing: the beat's spectrum is kept for every z, at every order'; taken as stated at its generation (conformance/unify/LINK_READ.md at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 8 of WEAK_LINKS.md, for the leg steelman.l805.link_read"
 }

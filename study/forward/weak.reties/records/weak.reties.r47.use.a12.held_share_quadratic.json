@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie R47 ties it to the half 'a charge off the thirds, only between the words, at exact shares'; held_share_quadratic states every held share is exactly (a + b sqrt 2)/c."
+ "why": "WEAK_LINKS re-tie R47 ties it to the half 'a charge off the thirds, only between the words, at exact shares'; held_share_quadratic states every held share is exactly (a + b sqrt 2)/c; taken as stated at its generation (lean/CIRISHolon/HeldPatterns.lean at c82d662e) and not re-checked in this pass."
 }

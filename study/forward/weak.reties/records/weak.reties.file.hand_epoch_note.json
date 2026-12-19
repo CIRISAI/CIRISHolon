@@ -23,7 +23,8 @@
      "path": "conformance/omega/HAND_EPOCH_NOTE.md",
      "at": "The finding and The statement that fails, lines 12-26"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

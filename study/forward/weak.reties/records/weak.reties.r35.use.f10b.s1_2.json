@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie ties fill_is_record to FIRST-FILL-1, and this record says the smallest rate at which every point is inside is G* = 1, the rate the fill must reach."
+ "why": "The re-tie ties fill_is_record to FIRST-FILL-1, and this record says the smallest rate at which every point is inside is G* = 1, the rate the fill must reach; taken as stated at its generation (record conformance.omega.first_fill1.s1_2) and not re-checked in this pass."
 }

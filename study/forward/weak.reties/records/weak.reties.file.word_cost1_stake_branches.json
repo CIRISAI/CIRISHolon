@@ -23,7 +23,8 @@
      "path": "conformance/unify/WORD_COST1_STAKE.md",
      "at": "section 7 Branches (lines 144-159) and section 8 Prediction (lines 161-176), at c4e9643c, committed alone before any code"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

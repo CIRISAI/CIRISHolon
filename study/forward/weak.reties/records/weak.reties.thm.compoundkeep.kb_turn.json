@@ -24,7 +24,7 @@
      "at": "Kb_turn, line 290"
     }
    },
-   "how": "Lean theorem, checked by CI at this commit, not run again here"
+   "how": "Lean theorem, checked by CI at this commit, not run again here; taken as stated at its generation and not re-checked in this pass"
   },
   {
    "role": "source",
@@ -36,7 +36,7 @@
      "at": "Kb_turn, line 290"
     }
    },
-   "how": "the theorem's statement as written in the file"
+   "how": "the theorem's statement as written in the file at this commit, taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

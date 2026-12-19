@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The help names 'KEPT-READ-1's bit-for-bit gate as the second read', and the results give G-REPLAY-A8 as '-1.553700760e-6, beba11180d57c800, bit for bit'."
+ "why": "The help names 'KEPT-READ-1's bit-for-bit gate as the second read', and the results give G-REPLAY-A8 as '-1.553700760e-6, beba11180d57c800, bit for bit'; taken as stated at its generation (conformance/unify/KEPT_READ1_RESULTS.md at c82d662e) and not re-checked in this pass."
 }

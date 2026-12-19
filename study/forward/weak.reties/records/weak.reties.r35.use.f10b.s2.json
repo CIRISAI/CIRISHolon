@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie ties 'the dark energy share to FRAME-DERIVE-1', and this record gives (R/l)^2 = 0.6849."
+ "why": "The re-tie ties 'the dark energy share to FRAME-DERIVE-1', and this record gives (R/l)^2 = 0.6849; taken as stated at its generation (record conformance.omega.frame_derive1.s2) and not re-checked in this pass."
 }

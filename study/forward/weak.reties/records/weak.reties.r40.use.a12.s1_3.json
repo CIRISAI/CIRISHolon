@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "WEAK_LINKS re-tie R40 names FRAME-THIRDS-1's T1 rule; the record says 'T1 held', one axis step giving 0.33336 and two giving 0.66670, staked within 2 % before the run."
+ "why": "WEAK_LINKS re-tie R40 names FRAME-THIRDS-1's T1 rule; the record says 'T1 held', one axis step giving 0.33336 and two giving 0.66670, staked within 2 % before the run; taken as stated at its generation (record conformance.omega.frame_thirds1.s1_3) and not re-checked in this pass."
 }

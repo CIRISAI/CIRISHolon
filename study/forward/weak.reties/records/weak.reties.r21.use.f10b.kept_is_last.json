@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 21 grounds part (a), 'the kept write is the last move's', on RipplesEpoch.kept_is_last, which states that at c = 0 'the size standing after move k is that move's write'."
+ "why": "WEAK_LINKS re-tie 21 grounds part (a), 'the kept write is the last move's', on RipplesEpoch.kept_is_last, which states that at c = 0 'the size standing after move k is that move's write'; taken as stated at its generation (lean/CIRISHolon/RipplesEpoch.lean at c82d662e) and not re-checked in this pass."
 }

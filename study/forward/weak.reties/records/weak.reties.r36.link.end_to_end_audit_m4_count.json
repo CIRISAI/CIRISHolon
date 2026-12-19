@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l85.hypotheses_counted"
  },
- "because": "The re-tie's new wording counts every hypothesis in 'END_TO_END.md and END_TO_END_AUDIT_M4.md (140 hypotheses, 55 distinct binders)', and the audit's count table gives the 140, each classed.",
+ "because": "The re-tie's new wording counts every hypothesis in 'END_TO_END.md and END_TO_END_AUDIT_M4.md (140 hypotheses, 55 distinct binders)', and the audit's count table gives the 140, each classed; taken as stated at its generation (conformance/unify/END_TO_END_AUDIT_M4.md at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 36 of WEAK_LINKS.md, for the leg steelman.l85.hypotheses_counted"
 }

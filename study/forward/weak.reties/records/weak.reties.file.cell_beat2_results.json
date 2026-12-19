@@ -23,7 +23,8 @@
      "path": "conformance/unify/CELL_BEAT2_RESULTS.md",
      "at": "'The finding', lines 9-19"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

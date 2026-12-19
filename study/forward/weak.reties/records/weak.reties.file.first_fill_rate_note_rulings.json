@@ -23,7 +23,8 @@
      "path": "conformance/omega/FIRST_FILL_RATE_NOTE.md",
      "at": "ledger, lines 85-103 (rows at 86 and 89, item (a))"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

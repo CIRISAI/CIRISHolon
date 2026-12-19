@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 8 names LinkRead.spectrum_kept in the claim's grounds, and it states 'For every z, the dressed beat has the determinant of z - K the undressed beat has: nothing in its spectrum moves, at any order', with only g i != 0."
+ "why": "WEAK_LINKS re-tie 8 names LinkRead.spectrum_kept in the claim's grounds, and it states 'For every z, the dressed beat has the determinant of z - K the undressed beat has: nothing in its spectrum moves, at any order', with only g i != 0; taken as stated at its generation (lean/CIRISHolon/LinkRead.lean at c82d662e) and not re-checked in this pass."
 }

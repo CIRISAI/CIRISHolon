@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "WEAK_LINKS re-tie 6 asks to tie WORD_COST1_STAKE.md 'as the stake of the word_cost experiment' and to record that its section 8 lists 'states 0 and 1 are free' under 'Forced before the run', so 'branch B3 is a sealed test only of no other word is free'."
+ "why": "WEAK_LINKS re-tie 6 asks to tie WORD_COST1_STAKE.md 'as the stake of the word_cost experiment' and to record that its section 8 lists 'states 0 and 1 are free' under 'Forced before the run', so 'branch B3 is a sealed test only of no other word is free'; taken as stated at its generation (conformance/unify/WORD_COST1_STAKE.md at c82d662e) and not re-checked in this pass."
 }

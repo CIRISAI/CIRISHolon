@@ -23,7 +23,8 @@
      "path": "conformance/unify/END_TO_END_AUDIT_M4.md",
      "at": "section 'The count', lines 10-29"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l875.cancelling_term_owed"
  },
- "because": "The re-tie enters HAND-6 'with its outcomes entered as against', and this record reads LIGHT-SLOWER at lambda = 1 with d = +0.0127773, 639 times the bar.",
+ "because": "The re-tie enters HAND-6 'with its outcomes entered as against', and this record reads LIGHT-SLOWER at lambda = 1 with d = +0.0127773, 639 times the bar; taken as stated at its generation (record conformance.unify.hand6.s0) and not re-checked in this pass.",
  "native": "re-tie 27 of WEAK_LINKS.md, for the leg steelman.l875.cancelling_term_owed"
 }

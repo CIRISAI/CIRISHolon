@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The help names OneSpeed.exchange_placement as the proof of the electron's half, and it states the partner loop equals the gauge loop with lines exchanged exactly for the placement with factor 27."
+ "why": "The help names OneSpeed.exchange_placement as the proof of the electron's half, and it states the partner loop equals the gauge loop with lines exchanged exactly for the placement with factor 27; taken as stated at its generation (lean/CIRISHolon/OneSpeed.lean at c82d662e) and not re-checked in this pass."
 }

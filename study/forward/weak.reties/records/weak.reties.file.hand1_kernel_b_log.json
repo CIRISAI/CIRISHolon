@@ -23,7 +23,8 @@
      "path": "conformance/unify/hand1_runs/KERNEL_B_LOG.md",
      "at": "lines 3-17 (steps B1-B5 and G-H1c)"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

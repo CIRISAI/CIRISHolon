@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 34 names 'StraightLine.beat_axes_alike', which states each axis gets five hops on the beat, four unit and one double."
+ "why": "WEAK_LINKS re-tie 34 names 'StraightLine.beat_axes_alike', which states each axis gets five hops on the beat, four unit and one double; taken as stated at its generation (lean/CIRISHolon/StraightLine.lean at c82d662e) and not re-checked in this pass."
 }

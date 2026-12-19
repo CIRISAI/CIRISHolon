@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "background",
- "why": "WEAK_LINKS re-tie 35 asks to 'tie the audit's ten ruled rows', and the audit's F10b section lists them as 'ten rows on seven fields of Ruled', so the counted things rest on rulings."
+ "why": "WEAK_LINKS re-tie 35 asks to 'tie the audit's ten ruled rows', and the audit's F10b section lists them as 'ten rows on seven fields of Ruled', so the counted things rest on rulings; taken as stated at its generation (conformance/unify/END_TO_END_AUDIT_M4.md at c82d662e) and not re-checked in this pass."
 }

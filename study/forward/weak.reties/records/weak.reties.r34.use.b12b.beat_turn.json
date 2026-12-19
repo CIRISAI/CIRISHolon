@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie names beat_turn, which states turning the axes one place carries the beat to itself up to a one-frame shift."
+ "why": "The re-tie names beat_turn, which states turning the axes one place carries the beat to itself up to a one-frame shift; taken as stated at its generation (lean/CIRISHolon/StraightLine.lean at c82d662e) and not re-checked in this pass."
 }

@@ -23,7 +23,8 @@
      "path": "conformance/omega/FIRST_FILL_RATE_NOTE.md",
      "at": "'The finding', lines 7-15, and 'The steps', lines 24-58"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

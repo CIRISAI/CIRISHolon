@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie names 'HOP-READ-1 as its one read experiment', and this record says the staked M3H test on the every-hop placement with equal shares 'fired MINUS', forecast met, two reads byte-equal."
+ "why": "The re-tie names 'HOP-READ-1 as its one read experiment', and this record says the staked M3H test on the every-hop placement with equal shares 'fired MINUS', forecast met, two reads byte-equal; taken as stated at its generation (record conformance.unify.hop_read1.s1) and not re-checked in this pass."
 }

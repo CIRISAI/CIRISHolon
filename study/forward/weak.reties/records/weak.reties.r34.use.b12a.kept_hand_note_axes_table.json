@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The re-tie ties 'KEPT_HAND_NOTE's 'alike: no' row', and the table marks the every-hop placements 'no; averaged over the three starts'."
+ "why": "The re-tie ties 'KEPT_HAND_NOTE's 'alike: no' row', and the table marks the every-hop placements 'no; averaged over the three starts'; taken as stated at its generation (conformance/unify/KEPT_HAND_NOTE.md at c82d662e) and not re-checked in this pass."
 }

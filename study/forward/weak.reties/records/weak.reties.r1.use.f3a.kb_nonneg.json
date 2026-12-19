@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 1 names Kb_nonneg, which states 0 <= Kb lam k under only 0 <= lam <= 1, the lower half of the claim's bound on the leak."
+ "why": "WEAK_LINKS re-tie 1 names Kb_nonneg, which states 0 <= Kb lam k under only 0 <= lam <= 1, the lower half of the claim's bound on the leak; taken as stated at its generation (lean/CIRISHolon/CompoundKeep.lean at c82d662e) and not re-checked in this pass."
 }

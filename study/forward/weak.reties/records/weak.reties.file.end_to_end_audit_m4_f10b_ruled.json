@@ -23,7 +23,8 @@
      "path": "conformance/unify/END_TO_END_AUDIT_M4.md",
      "at": "section 'F10b: rows that rest on a ruling', lines 265-281, with the rows at lines 86-143"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

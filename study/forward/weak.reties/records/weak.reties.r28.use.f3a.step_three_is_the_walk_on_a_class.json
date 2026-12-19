@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie names step_three_is_the_walk_on_a_class, which states that on each class 3 y + r the three-cell hop is the walk's own hop, so each class carries an exact copy of the walk."
+ "why": "The re-tie names step_three_is_the_walk_on_a_class, which states that on each class 3 y + r the three-cell hop is the walk's own hop, so each class carries an exact copy of the walk; taken as stated at its generation (lean/CIRISHolon/ForcedThree.lean at c82d662e) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie ties fill_is_record 'to ... FILL-WRITE-1', and this record says the kernel's write leaves R_W = 0.9983161, inside the 0.01 bar, W-INSIDE."
+ "why": "The re-tie ties fill_is_record 'to ... FILL-WRITE-1', and this record says the kernel's write leaves R_W = 0.9983161, inside the 0.01 bar, W-INSIDE; taken as stated at its generation (record conformance.omega.fill_write1.s1) and not re-checked in this pass."
 }

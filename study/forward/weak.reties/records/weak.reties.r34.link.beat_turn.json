@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l644.three_alike"
  },
- "because": "The re-tie names beat_turn, which states turning the axes one place carries the beat to itself up to a one-frame shift.",
+ "because": "The re-tie names beat_turn, which states turning the axes one place carries the beat to itself up to a one-frame shift; taken as stated at its generation (lean/CIRISHolon/StraightLine.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 34 of WEAK_LINKS.md, for the leg steelman.l644.three_alike"
 }

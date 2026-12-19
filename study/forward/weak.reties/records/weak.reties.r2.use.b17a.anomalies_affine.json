@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 2 asks to 'tie the leg's zero-sum clause to Forced.anomalies_affine', which states the hypercharge, doublet, coloured and cubic sums vanish together exactly when L = 0, by algebra with no measured input."
+ "why": "WEAK_LINKS re-tie 2 asks to 'tie the leg's zero-sum clause to Forced.anomalies_affine', which states the hypercharge, doublet, coloured and cubic sums vanish together exactly when L = 0, by algebra with no measured input; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

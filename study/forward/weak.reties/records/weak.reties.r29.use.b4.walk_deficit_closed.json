@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "A sibling the re-tie names: it states the walk's write weight in closed form, 16/3 + (2 sqrt 3 + 4 sqrt 6)/3."
+ "why": "A sibling the re-tie names: it states the walk's write weight in closed form, 16/3 + (2 sqrt 3 + 4 sqrt 6)/3; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

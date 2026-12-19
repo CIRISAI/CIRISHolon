@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The help ties 'the line-L gate files', and this record, harvested from L_GATES_kernel.txt, says G-BIT read GREEN under amendment 1 with '0 of 24,250 f64 words' differing from the referee's pins."
+ "why": "The help ties 'the line-L gate files', and this record, harvested from L_GATES_kernel.txt, says G-BIT read GREEN under amendment 1 with '0 of 24,250 f64 words' differing from the referee's pins; taken as stated at its generation (record harvest.unify.partner_speed1.line_l.gbit_amended) and not re-checked in this pass."
 }

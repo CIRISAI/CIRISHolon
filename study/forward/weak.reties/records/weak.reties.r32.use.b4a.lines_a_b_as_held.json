@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie ties the results' row A-K3, and this record says the results carry 'A-K3 fails' from the stake, by derivation and not run in read 1."
+ "why": "The re-tie ties the results' row A-K3, and this record says the results carry 'A-K3 fails' from the stake, by derivation and not run in read 1; taken as stated at its generation (record unify.hand_carrier1.read1.lines_a_b_as_held) and not re-checked in this pass."
 }

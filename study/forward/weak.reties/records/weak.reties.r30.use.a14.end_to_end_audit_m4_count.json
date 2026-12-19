@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "background",
- "why": "WEAK_LINKS re-tie 30 ties 'the audit (END_TO_END_AUDIT_M4.md, 'The count')', which counts '140 ... 94 carried, 13 owed' with the owed list in GANTT IDs, not matched one for one to C1 to C12."
+ "why": "WEAK_LINKS re-tie 30 ties 'the audit (END_TO_END_AUDIT_M4.md, 'The count')', which counts '140 ... 94 carried, 13 owed' with the owed list in GANTT IDs, not matched one for one to C1 to C12; taken as stated at its generation (conformance/unify/END_TO_END_AUDIT_M4.md at c82d662e) and not re-checked in this pass."
 }

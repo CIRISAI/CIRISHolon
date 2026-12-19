@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie names every_site_in_a_class, which states every site is the placing of some site into class p.1 mod 3, one of three."
+ "why": "The re-tie names every_site_in_a_class, which states every site is the placing of some site into class p.1 mod 3, one of three; taken as stated at its generation (lean/CIRISHolon/ForcedThree.lean at c82d662e) and not re-checked in this pass."
 }

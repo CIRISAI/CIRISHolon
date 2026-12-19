@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "WEAK_LINKS re-tie 11 asks to 'Tie S2_RESULTS.md ... to the claim', and this record of it says 'Gates G1 to G8 are marked PASS against the referee's pins'."
+ "why": "WEAK_LINKS re-tie 11 asks to 'Tie S2_RESULTS.md ... to the claim', and this record of it says 'Gates G1 to G8 are marked PASS against the referee's pins'; taken as stated at its generation (record engine.kernel.s2.s2) and not re-checked in this pass."
 }

@@ -4540,8 +4540,10 @@
 {"from":"conformance.omega.frame_thirds1.s1_3","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/omega/FRAME_THIRDS1_RESULTS.md#line 22","kind":"source","role":"place","source":"conformance.omega.frame_thirds1.s1_3"}
 {"from":"conformance.omega.frame_thirds1.s1_3","to":"task:A12","kind":"use","role":"test","source":"weak.reties.r40.use.a12.s1_3"}
 {"from":"conformance.omega.frame_thirds1.s1_4","to":"experiment:conformance.omega.frame_thirds1","kind":"experiment","role":"harvested","source":"conformance.omega.frame_thirds1.s1_4"}
+{"from":"conformance.omega.frame_thirds1.s1_4","to":"steelman.l284.charge_read_place","kind":"link","role":"supports","source":"weak.reties.r40.link.s1_4"}
 {"from":"conformance.omega.frame_thirds1.s1_4","to":"sha-256:aeffa3335f475bddbc68ad1541bbfd6bd2d66dea5fce2b23c44ffb1186de104a","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.omega.frame_thirds1.s1_4"}
 {"from":"conformance.omega.frame_thirds1.s1_4","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/omega/FRAME_THIRDS1_RESULTS.md#line 22","kind":"source","role":"place","source":"conformance.omega.frame_thirds1.s1_4"}
+{"from":"conformance.omega.frame_thirds1.s1_4","to":"task:A12","kind":"use","role":"test","source":"weak.reties.r40.use.a12.s1_4"}
 {"from":"conformance.omega.frame_thirds1.s1_5","to":"clause:e58dcb216eee52b9#T3, the split matters","kind":"comparison","role":"sealed before, met","source":"conformance.omega.frame_thirds1.s1_5.vs.t3_the_split_matters"}
 {"from":"conformance.omega.frame_thirds1.s1_5","to":"experiment:conformance.omega.frame_thirds1","kind":"experiment","role":"harvested","source":"conformance.omega.frame_thirds1.s1_5"}
 {"from":"conformance.omega.frame_thirds1.s1_5","to":"sha-256:aeffa3335f475bddbc68ad1541bbfd6bd2d66dea5fce2b23c44ffb1186de104a","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.omega.frame_thirds1.s1_5"}
@@ -26253,6 +26255,8 @@
 {"from":"weak.reties.r1.use.f3a.kb_turn","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r1.use.f3a.kb_turn"}
 {"from":"weak.reties.r1.use.f3a.kb_zero_iff","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r1.use.f3a.kb_zero_iff"}
 {"from":"weak.reties.r1.use.f3a.no_closing","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r1.use.f3a.no_closing"}
+{"from":"weak.reties.r10.link.colour_bits_six_of_96","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r10.link.colour_bits_six_of_96"}
+{"from":"weak.reties.r10.use.b17a.colour_bits_six_of_96","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r10.use.b17a.colour_bits_six_of_96"}
 {"from":"weak.reties.r11.link.s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.link.s2"}
 {"from":"weak.reties.r11.link.s2_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.link.s2_2"}
 {"from":"weak.reties.r11.use.b1.s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.b1.s2"}
@@ -26361,14 +26365,17 @@
 {"from":"weak.reties.r22.use.b3.partner_speed1_stake_frozen","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r22.use.b3.partner_speed1_stake_frozen"}
 {"from":"weak.reties.r23.link.fails_at_join_epoch","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.link.fails_at_join_epoch"}
 {"from":"weak.reties.r23.link.hand_epoch_note","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.link.hand_epoch_note"}
+{"from":"weak.reties.r23.link.hand_steady","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.link.hand_steady"}
 {"from":"weak.reties.r23.link.one_speed_note_s7","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.link.one_speed_note_s7"}
 {"from":"weak.reties.r23.link.steady_never_whole","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.link.steady_never_whole"}
 {"from":"weak.reties.r23.use.b4.fails_at_join_epoch","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.b4.fails_at_join_epoch"}
 {"from":"weak.reties.r23.use.b4.hand_epoch_note","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.b4.hand_epoch_note"}
+{"from":"weak.reties.r23.use.b4.hand_steady","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.b4.hand_steady"}
 {"from":"weak.reties.r23.use.b4.one_speed_note_s7","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.b4.one_speed_note_s7"}
 {"from":"weak.reties.r23.use.b4.steady_never_whole","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.b4.steady_never_whole"}
 {"from":"weak.reties.r23.use.f3.fails_at_join_epoch","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.f3.fails_at_join_epoch"}
 {"from":"weak.reties.r23.use.f3.hand_epoch_note","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.f3.hand_epoch_note"}
+{"from":"weak.reties.r23.use.f3.hand_steady","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.f3.hand_steady"}
 {"from":"weak.reties.r23.use.f3.one_speed_note_s7","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.f3.one_speed_note_s7"}
 {"from":"weak.reties.r23.use.f3.steady_never_whole","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r23.use.f3.steady_never_whole"}
 {"from":"weak.reties.r24.link.hand1_amend3","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r24.link.hand1_amend3"}
@@ -26609,10 +26616,12 @@
 {"from":"weak.reties.r4.use.f10a.s0","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r4.use.f10a.s0"}
 {"from":"weak.reties.r40.link.held_group_thirds","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.link.held_group_thirds"}
 {"from":"weak.reties.r40.link.s1_3","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.link.s1_3"}
+{"from":"weak.reties.r40.link.s1_4","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.link.s1_4"}
 {"from":"weak.reties.r40.link.step3_thirds","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.link.step3_thirds"}
 {"from":"weak.reties.r40.link.step9_charge_between_reads","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.link.step9_charge_between_reads"}
 {"from":"weak.reties.r40.use.a12.held_group_thirds","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.use.a12.held_group_thirds"}
 {"from":"weak.reties.r40.use.a12.s1_3","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.use.a12.s1_3"}
+{"from":"weak.reties.r40.use.a12.s1_4","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.use.a12.s1_4"}
 {"from":"weak.reties.r40.use.a12.step3_thirds","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.use.a12.step3_thirds"}
 {"from":"weak.reties.r40.use.a12.step9_charge_between_reads","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r40.use.a12.step9_charge_between_reads"}
 {"from":"weak.reties.r41.link.end_to_end_audit_m4_count","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r41.link.end_to_end_audit_m4_count"}
@@ -26897,9 +26906,11 @@
 {"from":"weak.reties.thm.forced.anomalies_affine","to":"theorem:Forced.anomalies_affine","kind":"source","role":"lean/CIRISHolon/Forced.lean, anomalies_affine, line 533, at c82d662e4b61","source":"weak.reties.thm.forced.anomalies_affine"}
 {"from":"weak.reties.thm.forced.anomalies_affine","to":"task:B17a","kind":"use","role":"premise","source":"weak.reties.r2.use.b17a.anomalies_affine"}
 {"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.thm.forced.colour_bits_six_of_96"}
+{"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"steelman.l381.colour_six_of_96","kind":"link","role":"supports","source":"weak.reties.r10.link.colour_bits_six_of_96"}
 {"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"steelman.l390.forced_charge","kind":"link","role":"supports","source":"weak.reties.r18.link.colour_bits_six_of_96"}
 {"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"theorem:Forced.colour_bits_six_of_96","kind":"proof","role":"lean/CIRISHolon/Forced.lean, colour_bits_six_of_96, line 343, at c82d662e4b61","source":"weak.reties.thm.forced.colour_bits_six_of_96"}
 {"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"theorem:Forced.colour_bits_six_of_96","kind":"source","role":"lean/CIRISHolon/Forced.lean, colour_bits_six_of_96, line 343, at c82d662e4b61","source":"weak.reties.thm.forced.colour_bits_six_of_96"}
+{"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"task:B17a","kind":"use","role":"premise","source":"weak.reties.r10.use.b17a.colour_bits_six_of_96"}
 {"from":"weak.reties.thm.forced.colour_bits_six_of_96","to":"task:B17a","kind":"use","role":"premise","source":"weak.reties.r18.use.b17a.colour_bits_six_of_96"}
 {"from":"weak.reties.thm.forced.corner_turns","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.thm.forced.corner_turns"}
 {"from":"weak.reties.thm.forced.corner_turns","to":"steelman.l564.origin_words_leptons","kind":"link","role":"supports","source":"weak.reties.r6.link.corner_turns"}
@@ -26969,6 +26980,12 @@
 {"from":"weak.reties.thm.handepoch.fails_at_join_epoch","to":"theorem:HandEpoch.fails_at_join_epoch","kind":"source","role":"lean/CIRISHolon/HandEpoch.lean, fails_at_join_epoch, line 84, at c82d662e4b61","source":"weak.reties.thm.handepoch.fails_at_join_epoch"}
 {"from":"weak.reties.thm.handepoch.fails_at_join_epoch","to":"task:B4","kind":"use","role":"limit","source":"weak.reties.r23.use.b4.fails_at_join_epoch"}
 {"from":"weak.reties.thm.handepoch.fails_at_join_epoch","to":"task:F3","kind":"use","role":"limit","source":"weak.reties.r23.use.f3.fails_at_join_epoch"}
+{"from":"weak.reties.thm.handepoch.hand_steady","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.thm.handepoch.hand_steady"}
+{"from":"weak.reties.thm.handepoch.hand_steady","to":"steelman.l158.holds_strength","kind":"link","role":"qualifies","source":"weak.reties.r23.link.hand_steady"}
+{"from":"weak.reties.thm.handepoch.hand_steady","to":"theorem:HandEpoch.hand_steady","kind":"proof","role":"lean/CIRISHolon/HandEpoch.lean, hand_steady, line 48, at c82d662e4b61","source":"weak.reties.thm.handepoch.hand_steady"}
+{"from":"weak.reties.thm.handepoch.hand_steady","to":"theorem:HandEpoch.hand_steady","kind":"source","role":"lean/CIRISHolon/HandEpoch.lean, hand_steady, line 48, at c82d662e4b61","source":"weak.reties.thm.handepoch.hand_steady"}
+{"from":"weak.reties.thm.handepoch.hand_steady","to":"task:B4","kind":"use","role":"limit","source":"weak.reties.r23.use.b4.hand_steady"}
+{"from":"weak.reties.thm.handepoch.hand_steady","to":"task:F3","kind":"use","role":"limit","source":"weak.reties.r23.use.f3.hand_steady"}
 {"from":"weak.reties.thm.handepoch.steady_never_whole","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.thm.handepoch.steady_never_whole"}
 {"from":"weak.reties.thm.handepoch.steady_never_whole","to":"steelman.l158.holds_strength","kind":"link","role":"qualifies","source":"weak.reties.r23.link.steady_never_whole"}
 {"from":"weak.reties.thm.handepoch.steady_never_whole","to":"theorem:HandEpoch.steady_never_whole","kind":"proof","role":"lean/CIRISHolon/HandEpoch.lean, steady_never_whole, line 78, at c82d662e4b61","source":"weak.reties.thm.handepoch.steady_never_whole"}

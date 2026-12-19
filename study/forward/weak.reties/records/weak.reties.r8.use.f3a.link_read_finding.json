@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "background",
- "why": "WEAK_LINKS re-tie 8 asks to 'count LINK_READ.md as its derivation document', and it says 'with it on both a longitudinal link changes nothing: the beat's spectrum is kept for every z, at every order'."
+ "why": "WEAK_LINKS re-tie 8 asks to 'count LINK_READ.md as its derivation document', and it says 'with it on both a longitudinal link changes nothing: the beat's spectrum is kept for every z, at every order'; taken as stated at its generation (conformance/unify/LINK_READ.md at c82d662e) and not re-checked in this pass."
 }

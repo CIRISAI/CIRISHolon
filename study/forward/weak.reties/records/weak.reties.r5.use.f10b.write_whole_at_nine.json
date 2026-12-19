@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 5 names write_whole_at_nine in place of the mis-parsed 'FirstFillRate.the', and it states 'Tier one writes a third at each of its frames, 3, 6, 9; three thirds make the whole at ... frame 9'."
+ "why": "WEAK_LINKS re-tie 5 names write_whole_at_nine in place of the mis-parsed 'FirstFillRate.the', and it states 'Tier one writes a third at each of its frames, 3, 6, 9; three thirds make the whole at ... frame 9'; taken as stated at its generation (lean/CIRISHolon/FirstFillRate.lean at c82d662e) and not re-checked in this pass."
 }

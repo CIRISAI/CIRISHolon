@@ -23,7 +23,8 @@
      "path": "conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md",
      "at": "section 4.7 'Layer C', lines 5064-5416 (C1 at 5070 to C12 at 5346; dependency tree near 5380-5416)"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

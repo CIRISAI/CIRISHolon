@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The help asks to 'record the instrument change as an amendment made after the stake', and the results' line 5 says the secular solver was used 'replacing stalled Arnoldi at L = 9, 12', against the stake's line 12 instrument."
+ "why": "The help asks to 'record the instrument change as an amendment made after the stake', and the results' line 5 says the secular solver was used 'replacing stalled Arnoldi at L = 9, 12', against the stake's line 12 instrument; taken as stated at its generation (conformance/unify/EFFECTIVE_CONE2_RESULTS.md at c82d662e) and not re-checked in this pass."
 }

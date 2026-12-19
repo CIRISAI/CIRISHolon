@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 1 names Kb_lt_one among 'checked theorems with no measured, ruled or owed input', and it states Kb lam k < 1 under only 0 <= lam <= 1, the claim's 'below one'."
+ "why": "WEAK_LINKS re-tie 1 names Kb_lt_one among 'checked theorems with no measured, ruled or owed input', and it states Kb lam k < 1 under only 0 <= lam <= 1, the claim's 'below one'; taken as stated at its generation (lean/CIRISHolon/CompoundKeep.lean at c82d662e) and not re-checked in this pass."
 }

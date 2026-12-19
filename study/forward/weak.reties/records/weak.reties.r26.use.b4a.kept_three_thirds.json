@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie names kept_three_thirds, which states that three turns of pi/12 on one kept reader give overlap 0, the 'third of the quarter turn a frame' of the ruling."
+ "why": "The re-tie names kept_three_thirds, which states that three turns of pi/12 on one kept reader give overlap 0, the 'third of the quarter turn a frame' of the ruling; taken as stated at its generation (lean/CIRISHolon/ReadStack.lean at c82d662e) and not re-checked in this pass."
 }

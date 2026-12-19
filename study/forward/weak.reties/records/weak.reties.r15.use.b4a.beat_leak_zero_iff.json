@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The help grounds 'costs nothing there' on ReadLeak.beat_leak_zero_iff, which states the beat's leak is zero exactly where every cos k_a = 1."
+ "why": "The help grounds 'costs nothing there' on ReadLeak.beat_leak_zero_iff, which states the beat's leak is zero exactly where every cos k_a = 1; taken as stated at its generation (lean/CIRISHolon/ReadLeak.lean at c82d662e) and not re-checked in this pass."
 }

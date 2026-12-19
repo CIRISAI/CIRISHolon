@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "WEAK_LINKS re-tie 32 ties 'HAND-CARRIER-1's line A (stake section 4)', which stakes A-K3 as failing on 'the eight corners {0, pi}^3 are massless' and A-K15 as holding or failing by G-Z0 and G-K4."
+ "why": "WEAK_LINKS re-tie 32 ties 'HAND-CARRIER-1's line A (stake section 4)', which stakes A-K3 as failing on 'the eight corners {0, pi}^3 are massless' and A-K15 as holding or failing by G-Z0 and G-K4; taken as stated at its generation (conformance/unify/HAND_CARRIER1_STAKE.md at c82d662e) and not re-checked in this pass."
 }

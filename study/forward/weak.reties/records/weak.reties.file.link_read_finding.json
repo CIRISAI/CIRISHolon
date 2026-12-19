@@ -23,7 +23,8 @@
      "path": "conformance/unify/LINK_READ.md",
      "at": "The finding, lines 16-21, with the witness line 3"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie names KeptLeak.leak_zero_iff, which states the kept reader's branch leak is zero exactly when the turned hops lie along the read's axis n."
+ "why": "The re-tie names KeptLeak.leak_zero_iff, which states the kept reader's branch leak is zero exactly when the turned hops lie along the read's axis n; taken as stated at its generation (lean/CIRISHolon/KeptLeak.lean at c82d662e) and not re-checked in this pass."
 }

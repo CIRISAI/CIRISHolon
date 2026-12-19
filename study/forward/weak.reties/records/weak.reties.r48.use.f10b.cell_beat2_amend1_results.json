@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "WEAK_LINKS re-tie R48 ties CELL-BEAT-2 as an experiment on the same cell; read under amendment 1 with its gates green it gives 'a cell of 0.9559 Planck lengths at the standing read and 0.7792 held by the pump'."
+ "why": "WEAK_LINKS re-tie R48 ties CELL-BEAT-2 as an experiment on the same cell; read under amendment 1 with its gates green it gives 'a cell of 0.9559 Planck lengths at the standing read and 0.7792 held by the pump'; taken as stated at its generation (conformance/unify/CELL_BEAT2_AMEND1_RESULTS.md at c82d662e) and not re-checked in this pass."
 }

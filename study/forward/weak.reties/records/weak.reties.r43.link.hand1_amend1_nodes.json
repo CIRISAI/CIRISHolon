@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l805.light_logarithm"
  },
- "because": "WEAK_LINKS re-tie R43 ties HAND1_AMEND1.md 'as the derivation document for the orbit table'; it derives 'L = c_E - c_B = -1.845477 for each of the 6 pairs' from the 36 nodes.",
+ "because": "WEAK_LINKS re-tie R43 ties HAND1_AMEND1.md 'as the derivation document for the orbit table'; it derives 'L = c_E - c_B = -1.845477 for each of the 6 pairs' from the 36 nodes; taken as stated at its generation (conformance/unify/HAND1_AMEND1.md at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 43 of WEAK_LINKS.md, for the leg steelman.l805.light_logarithm"
 }

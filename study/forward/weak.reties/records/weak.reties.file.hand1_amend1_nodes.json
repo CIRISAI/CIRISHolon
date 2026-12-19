@@ -23,7 +23,8 @@
      "path": "conformance/unify/HAND1_AMEND1.md",
      "at": "'The derivation' and 'The nodes', lines 12-47"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

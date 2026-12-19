@@ -23,7 +23,8 @@
      "path": "conformance/unify/PARTNER_SPEED1_LINE_E.md",
      "at": "lines 1-18"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

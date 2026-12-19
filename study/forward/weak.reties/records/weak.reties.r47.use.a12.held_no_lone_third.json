@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie R47 ties it to the half 'a charge off the thirds, only between the words, at exact shares'; held_no_lone_third states no single held pattern holds 1/3 or 2/3 where it is held."
+ "why": "WEAK_LINKS re-tie R47 ties it to the half 'a charge off the thirds, only between the words, at exact shares'; held_no_lone_third states no single held pattern holds 1/3 or 2/3 where it is held; taken as stated at its generation (lean/CIRISHolon/HeldPatterns.lean at c82d662e) and not re-checked in this pass."
 }

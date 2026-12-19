@@ -23,7 +23,8 @@
      "path": "conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md",
      "at": "section 2.3, lines 1572-1617"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

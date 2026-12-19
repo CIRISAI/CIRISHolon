@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l805.compounded_leak"
  },
- "because": "WEAK_LINKS re-tie 1 names no_closing, which states a band closes 'at every strength in (0, 1] ... exactly at the origin', the claim's 'light is the only massless thing'.",
+ "because": "WEAK_LINKS re-tie 1 names no_closing, which states a band closes 'at every strength in (0, 1] ... exactly at the origin', the claim's 'light is the only massless thing'; taken as stated at its generation (lean/CIRISHolon/CompoundKeep.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 1 of WEAK_LINKS.md, for the leg steelman.l805.compounded_leak"
 }

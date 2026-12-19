@@ -23,7 +23,8 @@
      "path": "conformance/unify/END_TO_END_AUDIT_M4.md",
      "at": "section 'The classes', lines 55-65"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

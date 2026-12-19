@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "limit",
- "why": "The help records that 'a steady hand misses by 334', and fails_at_join_epoch states 'at the join's epoch the record's hand is more than 333 times the bound'."
+ "why": "The help records that 'a steady hand misses by 334', and fails_at_join_epoch states 'at the join's epoch the record's hand is more than 333 times the bound'; taken as stated at its generation (lean/CIRISHolon/HandEpoch.lean at c82d662e) and not re-checked in this pass."
 }

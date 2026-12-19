@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The help ties 'the line-L gate files', and this record says G-K0 read GREEN under amendment 1, worst residual 4.441e-16 against the bar 1e-13."
+ "why": "The help ties 'the line-L gate files', and this record says G-K0 read GREEN under amendment 1, worst residual 4.441e-16 against the bar 1e-13; taken as stated at its generation (record harvest.unify.partner_speed1.line_l.gk0_amended) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 9 grounds the claim on forced_iff_phase, which states the word is allowed 'exactly when its second weak bit is the beat read against whether the quasi-energy at its corner is pi', the claim's second clause."
+ "why": "WEAK_LINKS re-tie 9 grounds the claim on forced_iff_phase, which states the word is allowed 'exactly when its second weak bit is the beat read against whether the quasi-energy at its corner is pi', the claim's second clause; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

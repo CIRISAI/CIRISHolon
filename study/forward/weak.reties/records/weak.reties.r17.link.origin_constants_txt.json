@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l751.origin_constants"
  },
- "because": "The help ties 'the two host files as unstaked runs', and ORIGIN_CONSTANTS.txt prints 'C_O^sel ... times 40 pi^2: 1.00000232', the claim's 2.3e-6.",
+ "because": "The help ties 'the two host files as unstaked runs', and ORIGIN_CONSTANTS.txt prints 'C_O^sel ... times 40 pi^2: 1.00000232', the claim's 2.3e-6; taken as stated at its generation (conformance/unify/partner_scale/ORIGIN_CONSTANTS.txt at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 17 of WEAK_LINKS.md, for the leg steelman.l751.origin_constants"
 }

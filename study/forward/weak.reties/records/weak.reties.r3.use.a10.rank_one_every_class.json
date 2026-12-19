@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 3 ties Tower.rank_one_every_class as the checked algebra, and it states rank one 'for every l and every Gamma != 0', with its one nonzero rate Gamma on the class vector."
+ "why": "WEAK_LINKS re-tie 3 ties Tower.rank_one_every_class as the checked algebra, and it states rank one 'for every l and every Gamma != 0', with its one nonzero rate Gamma on the class vector; taken as stated at its generation (lean/CIRISHolon/Tower.lean at c82d662e) and not re-checked in this pass."
 }

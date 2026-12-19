@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l564.turn_zero_only_origin"
  },
- "because": "WEAK_LINKS re-tie 15 asks to 'ground it on ReadLaw.law_is_subs and ReadLaw.law_zero_iff', and law_is_subs derives the turning law G that the claim record says is 'stated, not derived'.",
+ "because": "WEAK_LINKS re-tie 15 asks to 'ground it on ReadLaw.law_is_subs and ReadLaw.law_zero_iff', and law_is_subs derives the turning law G that the claim record says is 'stated, not derived'; taken as stated at its generation (lean/CIRISHolon/ReadLaw.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 15 of WEAK_LINKS.md, for the leg steelman.l564.turn_zero_only_origin"
 }

@@ -23,7 +23,8 @@
      "path": "conformance/unify/partner_scale/YUKAWA_ORIGIN_REFINE.txt",
      "at": "the Yukawa readout lines at grids 24, 48, 64"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie R37 names EndToEnd.link_first_fill, which 'discharges the deficit profile from the write rule' and states its weight in (9.75, 9.76), under line G's 10."
+ "why": "WEAK_LINKS re-tie R37 names EndToEnd.link_first_fill, which 'discharges the deficit profile from the write rule' and states its weight in (9.75, 9.76), under line G's 10; taken as stated at its generation (lean/CIRISHolon/EndToEnd.lean at c82d662e) and not re-checked in this pass."
 }

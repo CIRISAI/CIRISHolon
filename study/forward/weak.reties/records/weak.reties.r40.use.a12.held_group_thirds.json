@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie R40: 'a group of three read after k of the three frames holds k/3 of the whole' (derived, checked); held_group_thirds states the same thirds for every held pattern's group of three."
+ "why": "WEAK_LINKS re-tie R40: 'a group of three read after k of the three frames holds k/3 of the whole' (derived, checked); held_group_thirds states the same thirds for every held pattern's group of three; taken as stated at its generation (lean/CIRISHolon/HeldPatterns.lean at c82d662e) and not re-checked in this pass."
 }

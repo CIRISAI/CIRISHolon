@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 28 ties 'the whole hop, three' to frame_spans_three_cells, which states each frame's hops total 2 * 3 half-cells."
+ "why": "WEAK_LINKS re-tie 28 ties 'the whole hop, three' to frame_spans_three_cells, which states each frame's hops total 2 * 3 half-cells; taken as stated at its generation (lean/CIRISHolon/ForcedThree.lean at c82d662e) and not re-checked in this pass."
 }

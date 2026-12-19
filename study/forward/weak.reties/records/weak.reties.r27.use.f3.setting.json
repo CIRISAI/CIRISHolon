@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie ties ROUTE R's size, and this record says 'one setting of -0.02051 times the coupling cancels the band price, and that the setting and the readout point are put in', so the cancelling term is not derived there."
+ "why": "The re-tie ties ROUTE R's size, and this record says 'one setting of -0.02051 times the coupling cancels the band price, and that the setting and the readout point are put in', so the cancelling term is not derived there; taken as stated at its generation (record harvest.unify.lorentz3c.route_r.setting) and not re-checked in this pass."
 }

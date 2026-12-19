@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "background",
- "why": "The leg says the stake 'is in redraft', and the stake's header reads 'FROZEN 2026-12-15, committed alone', so the help's experiment has a stake sealed before its reads."
+ "why": "The leg says the stake 'is in redraft', and the stake's header reads 'FROZEN 2026-12-15, committed alone', so the help's experiment has a stake sealed before its reads; taken as stated at its generation (conformance/unify/PARTNER_SPEED1_STAKE.md at c82d662e) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 12 names wilson_trace_invariant, which states 'The trace of the 4-link plaquette is strictly invariant under arbitrary local unitary gauge transformations'."
+ "why": "WEAK_LINKS re-tie 12 names wilson_trace_invariant, which states 'The trace of the 4-link plaquette is strictly invariant under arbitrary local unitary gauge transformations'; taken as stated at its generation (lean/CIRISHolon/FinalThree.lean at c82d662e) and not re-checked in this pass."
 }

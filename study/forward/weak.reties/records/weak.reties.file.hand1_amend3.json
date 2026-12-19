@@ -23,7 +23,8 @@
      "path": "conformance/unify/HAND1_AMEND3.md",
      "at": "lines 1-25 (what has been seen; the gates as amended)"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

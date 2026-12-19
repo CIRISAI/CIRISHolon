@@ -23,7 +23,8 @@
      "path": "conformance/unify/END_TO_END_AUDIT_M4.md",
      "at": "rows N1 to N4, lines 224-227"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

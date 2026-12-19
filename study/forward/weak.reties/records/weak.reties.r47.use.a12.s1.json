@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "WEAK_LINKS re-tie R47 ties it to the half 'a charge off the thirds, only between the words, at exact shares'; HELD-READS-1's record says a diagonal read 'holds no free mode at the word places (0, 5, 10)' and 12, 20, 20, 12 between them."
+ "why": "WEAK_LINKS re-tie R47 ties it to the half 'a charge off the thirds, only between the words, at exact shares'; HELD-READS-1's record says a diagonal read 'holds no free mode at the word places (0, 5, 10)' and 12, 20, 20, 12 between them; taken as stated at its generation (record conformance.omega.held_reads1.s1) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 18 asks to 'tie colour_bits_six_of_96', which states that of 96 ways to read a state as frame and beat bits exactly six give 'the walk's read-moment charge b + |n|/3 - 1'."
+ "why": "WEAK_LINKS re-tie 18 asks to 'tie colour_bits_six_of_96', which states that of 96 ways to read a state as frame and beat bits exactly six give 'the walk's read-moment charge b + |n|/3 - 1'; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

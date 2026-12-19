@@ -23,7 +23,8 @@
      "path": "conformance/omega/DRIVE_PROGRAM1_RESULTS.md",
      "at": "section 'What was already seen', lines 111-116"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

@@ -23,7 +23,8 @@
      "path": "conformance/unify/COMPOUND_KEEP_NOTE.md",
      "at": "opening statement, lines 9-17"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

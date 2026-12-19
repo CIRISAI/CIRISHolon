@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The help ties 'the line-L gate files', and this record says G-WARD read GREEN under amendment 1, worst 1.430e-7 against the bar 1e-6."
+ "why": "The help ties 'the line-L gate files', and this record says G-WARD read GREEN under amendment 1, worst 1.430e-7 against the bar 1e-6; taken as stated at its generation (record harvest.unify.partner_speed1.line_l.gward_amended) and not re-checked in this pass."
 }

@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "test",
- "why": "The re-tie names s1_2, which says on l3 the excess is washed to 2.8e-4 to 7.1e-4 of the record's size on the negative side and each row fires W-ERASED."
+ "why": "The re-tie names s1_2, which says on l3 the excess is washed to 2.8e-4 to 7.1e-4 of the record's size on the negative side and each row fires W-ERASED; taken as stated at its generation (record conformance.omega.dl2_wash1.s1_2) and not re-checked in this pass."
 }

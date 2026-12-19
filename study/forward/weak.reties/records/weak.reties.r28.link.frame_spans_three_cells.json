@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l805.kick_is_turn"
  },
- "because": "WEAK_LINKS re-tie 28 ties 'the whole hop, three' to frame_spans_three_cells, which states each frame's hops total 2 * 3 half-cells.",
+ "because": "WEAK_LINKS re-tie 28 ties 'the whole hop, three' to frame_spans_three_cells, which states each frame's hops total 2 * 3 half-cells; taken as stated at its generation (lean/CIRISHolon/ForcedThree.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 28 of WEAK_LINKS.md, for the leg steelman.l805.kick_is_turn"
 }

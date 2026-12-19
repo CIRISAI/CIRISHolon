@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "The re-tie names classPlace_injective, which states each placing loses nothing, part of the file's 'the classes are the copies, and there are three'."
+ "why": "The re-tie names classPlace_injective, which states each placing loses nothing, part of the file's 'the classes are the copies, and there are three'; taken as stated at its generation (lean/CIRISHolon/ForcedThree.lean at c82d662e) and not re-checked in this pass."
 }

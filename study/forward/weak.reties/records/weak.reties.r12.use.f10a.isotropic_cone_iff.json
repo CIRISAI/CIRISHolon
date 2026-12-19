@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 12 names isotropic_cone_iff, which states 'A cyclic symmetric dispersion tensor has equal axis and body-diagonal slopes if and only if its off-diagonal coupling b = 0'."
+ "why": "WEAK_LINKS re-tie 12 names isotropic_cone_iff, which states 'A cyclic symmetric dispersion tensor has equal axis and body-diagonal slopes if and only if its off-diagonal coupling b = 0'; taken as stated at its generation (lean/CIRISHolon/FinalThree.lean at c82d662e) and not re-checked in this pass."
 }

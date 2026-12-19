@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 6 ties Forced.forced_is_generation, which states the forced reading gives 'exactly the Standard Model generation's weak isospins and hypercharges, with multiplicity', the (2, -6) and (-2, -6) pairs among them."
+ "why": "WEAK_LINKS re-tie 6 ties Forced.forced_is_generation, which states the forced reading gives 'exactly the Standard Model generation's weak isospins and hypercharges, with multiplicity', the (2, -6) and (-2, -6) pairs among them; taken as stated at its generation (lean/CIRISHolon/Forced.lean at c82d662e) and not re-checked in this pass."
 }

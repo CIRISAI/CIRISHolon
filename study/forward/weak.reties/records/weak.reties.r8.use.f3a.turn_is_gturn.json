@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie 8 names LinkRead.turn_is_gturn, which states the read's turn number 'is the record's turn ... 1 - cos (m k)', the claim's 'the read is built of the walk's own hops'."
+ "why": "WEAK_LINKS re-tie 8 names LinkRead.turn_is_gturn, which states the read's turn number 'is the record's turn ... 1 - cos (m k)', the claim's 'the read is built of the walk's own hops'; taken as stated at its generation (lean/CIRISHolon/LinkRead.lean at c82d662e) and not re-checked in this pass."
 }

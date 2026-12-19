@@ -10,6 +10,6 @@
  "to": {
   "record": "steelman.l564.turn_zero_only_origin"
  },
- "because": "The help grounds 'costs nothing there' on ReadLeak.beat_leak_zero_iff, which states the beat's leak is zero exactly where every cos k_a = 1.",
+ "because": "The help grounds 'costs nothing there' on ReadLeak.beat_leak_zero_iff, which states the beat's leak is zero exactly where every cos k_a = 1; taken as stated at its generation (lean/CIRISHolon/ReadLeak.lean at c82d662e) and not re-checked in this pass.",
  "native": "re-tie 15 of WEAK_LINKS.md, for the leg steelman.l564.turn_zero_only_origin"
 }

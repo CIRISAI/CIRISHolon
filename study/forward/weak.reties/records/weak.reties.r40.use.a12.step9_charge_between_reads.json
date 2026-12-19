@@ -11,5 +11,5 @@
   "missing": "no signed method yet"
  },
  "role": "premise",
- "why": "WEAK_LINKS re-tie R40: 'a group of three read after k of the three frames holds k/3 of the whole' (derived, checked); step9_charge_between_reads states the orbit thirds and that the single modes A, B, C do not hold 1/3 at place 5."
+ "why": "WEAK_LINKS re-tie R40: 'a group of three read after k of the three frames holds k/3 of the whole' (derived, checked); step9_charge_between_reads states the orbit thirds and that the single modes A, B, C do not hold 1/3 at place 5; taken as stated at its generation (lean/CIRISHolon/StraightLine.lean at c82d662e) and not re-checked in this pass."
 }

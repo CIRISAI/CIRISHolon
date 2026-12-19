@@ -23,7 +23,8 @@
      "path": "conformance/unify/EFFECTIVE_CONE2_STAKE.md",
      "at": "lines 12-23 (instrument, gates, branches)"
     }
-   }
+   },
+   "how": "taken as stated at its generation and not re-checked in this pass"
   }
  ]
 }

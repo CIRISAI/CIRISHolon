@@ -23,6 +23,8 @@ PROVED (unchecked here):
   * `bar_from_spine` The same, composed from `EndToEnd.light_above` (light's share `3/16`), `RipplesEpoch.epoch_window`
                       (the last move's frame from the ripples' measured `2.099e-9`) and `RipplesEpoch.hand_at_epoch`:
                       `nu` (PLACE-MOVE-1, measured on the kernel) is the one number the spine does not give.
+  * `read_factors`, `crossing_lost`  the read's cross-sector factors are below one at every `lam` in `(0, 2)`.
+  * `leak_sign_free`, `Kb_sign_free`  the spine's per-hop leak and compounded take are blind to the sign of `k1`.
   * `b_inside`        HAND-6's `b = 2e-5` is inside `B`: a ONE-SPEED read under `b` is one under `B`.
   * `one_speed_cell`, `sign_cell`, `apart_cell`
                       A read `r` within `e` of the true `d`: `|r| + e <= B` gives `|d| <= B`; `r > e` gives `d > 0`;
@@ -124,6 +126,46 @@ theorem window_F0 (l : ℝ) :
 theorem mid_within (a D w z : ℝ) (hz1 : a ≤ z) (hz2 : z ≤ a + D) (hD : D ≤ 2 * w) :
     |(a + D / 2) - z| ≤ w := by
   rw [abs_le]; constructor <;> linarith
+
+/-! ## Line C on the fresh-reader schedule (`DERIVED_BARS.md` section 12) -/
+
+/-- **The read's factors across sectors are below one at every strength in `(0, 2)`.** A fresh read at `theta_h`,
+    `cos 2 theta_h = 1 - lam`, multiplies the coherence between the plane's halves by `1 - lam` and between the plane
+    and the rest by `cos theta_h = (1 - lam/2)^(1/2)` (`ReadWidth.record_overlap`, `ReadStack.fresh_two`). -/
+theorem read_factors (l : ℝ) (h0 : 0 < l) (h2 : l < 2) :
+    |1 - l| < 1 ∧ 0 < Real.sqrt (1 - l / 2) ∧ Real.sqrt (1 - l / 2) < 1 := by
+  refine ⟨?_, Real.sqrt_pos.mpr (by linarith), ?_⟩
+  · rw [abs_lt]; constructor <;> linarith
+  · have h := Real.sqrt_lt_sqrt (by linarith : (0 : ℝ) ≤ 1 - l / 2) (by linarith : 1 - l / 2 < 1)
+    rwa [Real.sqrt_one] at h
+
+/-- **A coherence the read crosses keeps its weight only if it is zero.** With `|kappa| < 1`, `kappa^2 a = a` for a
+    weight `a >= 0` exactly when `a = 0`. -/
+theorem crossing_lost (κ a : ℝ) (hκ : |κ| < 1) (ha : 0 ≤ a) : κ ^ 2 * a = a ↔ a = 0 := by
+  constructor
+  · intro h
+    have hk2 : κ ^ 2 < 1 := by rw [← sq_abs]; nlinarith [abs_nonneg κ]
+    by_contra hne
+    have hpos : 0 < a := lt_of_le_of_ne ha (Ne.symm hne)
+    nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - κ ^ 2) hpos]
+  · intro h; rw [h]; ring
+
+/-- A hop's colour-axis leak does not see the sign of any component of the mode. -/
+theorem leak_sign_free (k k' : Fin 3 → ℝ) (h : ∀ a, k' a = k a ∨ k' a = -k a) (t : Fin 3 × ℕ) :
+    CIRISHolon.ReadLeak.leak k' t = CIRISHolon.ReadLeak.leak k t := by
+  unfold CIRISHolon.ReadLeak.leak
+  rcases h t.1 with e | e
+  · rw [e]
+  · rw [e, show (t.2 : ℝ) * -k t.1 / 2 = -((t.2 : ℝ) * k t.1 / 2) by ring, Real.sin_neg, neg_sq]
+
+/-- **The spine's take is the same on both members.** The compounded leak `Kb` (`CompoundKeep.Kb`) at a mode equals
+    its value with any component's sign turned: at `k1 = +pi/4` and `-pi/4` it is one number. -/
+theorem Kb_sign_free (lam : ℝ) (k k' : Fin 3 → ℝ) (h : ∀ a, k' a = k a ∨ k' a = -k a) :
+    CIRISHolon.CompoundKeep.Kb lam k' = CIRISHolon.CompoundKeep.Kb lam k := by
+  have hf : CIRISHolon.CompoundKeep.hopFactor lam k' = CIRISHolon.CompoundKeep.hopFactor lam k := by
+    funext t; unfold CIRISHolon.CompoundKeep.hopFactor; rw [leak_sign_free k k' h t]
+  unfold CIRISHolon.CompoundKeep.Kb CIRISHolon.CompoundKeep.beatKeep CIRISHolon.CompoundKeep.keepOn
+  rw [hf]
 
 end
 

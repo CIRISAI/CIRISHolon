@@ -347,16 +347,16 @@ argument here: the reads are to run on a WebGPU kernel.
 | # | ruling | verdict | by, or what replaces it |
 |---|---|---|---|
 | A1 | HC1 A1: G-RANGE-F's `0.25` dropped | FORCED | the bar's rounding bound holds at any `F_min > 0` (`NU_DOSE1_AMEND5.md`:39-40) |
-| A2 | `T = 171`, window `22..171` | UNSUPPORTED | inherited arithmetic: `171 = ceil(512/3)`, `22 = ceil(171/8)` from NU-DOSE-1's weak dose; replace by a settling rule |
+| A2 | `T = 171`, window `22..171` | UNSUPPORTED | inherited arithmetic: `171 = ceil(512/3)`, `22 = ceil(171/8)` from NU-DOSE-1's weak dose; no settling rule is derived (withdrawn); section 12 removes `T` |
 | A3 | G-RANGE-F reduced to `F_min > 0` | FORCED | `ln F` and `1/F_min` need `F > 0` |
-| A4 | line C reads the slope `G` on a settled carrier | UNSUPPORTED | no Lean statement speaks of a slope; the take is `L = -ln F` (amendment 1 section 1); read `L` past settling |
+| A4 | line C reads the slope `G` on a settled carrier | UNSUPPORTED | no Lean statement speaks of a slope; `L` at a `T` does not replace it (the series oscillate); section 12 |
 | B1 | HAND-9 A1: G-K2 in the record's printed form | DERIVED BUT WITH A CHOICE | derived bound `h + 1e-14`; the exact print is stricter than the derivation |
 | B2 | G-Z0's `0.05` dropped; G-Z0 removed | FORCED; DERIVED | the gap enters only through the strip and G-Z8's denominators; an unconvictable gate is no gate |
-| B3 | the exterior leaves the balls' interiors to the balls | DERIVED BUT WITH A CHOICE | the core cut `R_n/2`; replace by each zero weighted by its partition factor |
+| B3 | the exterior leaves the balls' interiors to the balls | DERIVED BUT WITH A CHOICE | the core cut `R_n/2`; replace by each zero weighted by `|1 - psi|` continued to the zero; survey rerun on the referee |
 | B4 | `delta = 0.02888`, `N = 640` through `17.5` | UNSUPPORTED (the `17.5`) | section 2: `N = 608` at `b`, `544` at `B`, its 27 balls taken out of the budget |
 | B5 | the ball cut `0.1` | NO PHYSICAL CONTENT | section 4 |
 | B6 | `h_max = 2^-11` | DERIVED BUT WITH A CHOICE | no stencil straddles `phi1`'s branch; the choice: move `h`, not the branch |
-| B7 | exterior grid plus node balls | DERIVED BUT WITH A CHOICE | one valid quadrature; a threshold-free one exists (below) |
+| B7 | exterior grid plus node balls | DERIVED BUT WITH A CHOICE | one valid quadrature; the threshold-free one keeps every zero's strip, so the least `delta_n` sets its grid (below) |
 | C1 | codes `12`, `13` | CONVENTION, NO EFFECT | labels |
 | C2 | keep `((3 - lam) + lam cos x)/3`; `lam` in the vertex numerators | FORCED | `CompoundKeep.hopFactor` (CompoundKeep.lean:123), `ReadLeak.leak` (:33), `half_leak` (:27); the chain rule |
 | C3 | the strength within the read, not a multiplier | FORCED | a fresh read turned `theta` takes `1 - cos 2 theta` (`NuShareStrength.strength`, :32; `ReadWidth.record_overlap`, :35), so each hop's leak scales by it |
@@ -377,10 +377,9 @@ NOT-READ into a read and could select neither MINUS nor PLUS: no `Delta` existed
 No theorem gives them. NU-DOSE-1 set `T = 512` frames and the window `64..512` (`T/8` to `T`) for one frame repeated at
 a weak dose, `h = 2/512`, where `F` falls as one exponential and the first eighth is the transient
 (`NU_DOSE1_STAKE.md`:51, :63). KEPT-READ-1 carried it to beats, `171 = ceil(512/3)`, and HOP-READ-1 and this stake
-copied it. On the F carriers at `lambda_3` the series levels off: C1's members hold `F = 0.938534` and `0.264706` at
-beats 171 and 172 alike. The derived replacement reads the level take: `T` is the first beat past which
-`|L(t + 1) - L(t)| <= z_L` a beat holds on every staked series to the end of a fixed horizon, with the horizon stated
-and the stationarity printed.
+copied it. **The settling rule proposed here at 64dfd878 is withdrawn.** It compared a beat's `|Delta L|` with `z_L`,
+about `3e-10`, a rounding bar, while the printed rates are about `1e-4` a beat: on read 1's evidence it never fires,
+and its fixed horizon is a new bare number. Section 12 gives line C a quantity with no `T`.
 
 ### A3. G-RANGE-F at `F_min > 0`
 
@@ -400,13 +399,17 @@ beat or two, and the window measures what the walk then does with the population
 `G(+pi/4) = -7.35e-5`, a fidelity rising over the window. A negative take is not a take. M-FIXED-POINT-TRAJECTORY
 (`MISFITS.md`:28) names the fault: a trajectory read on a carrier at a fixed point of its dynamics.
 
-**Verdict and replacement.** The slope is unsupported on the F carriers. The record's own definition of the take is
-`L(t) = -ln F(t)` (amendment 1 section 1); the derived read is `Delta_L = L(T; -pi/4) - L(T; +pi/4)` past settling
-(A2), bar `2 z_L`. NU-DOSE-1's weak-dose `G` is its first-order limit as `lambda -> 0`.
+**Verdict.** The slope is unsupported on the F carriers. **`L` at `T` does not replace it.** Read 1's log
+(`hand1/carrier1-run`, `conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.946455_1.txt`:3-4, and
+`frange_0.946455.txt`):
+- `Delta = 1.262e-4` a beat over 149 beats would build `0.0188` in `ln F`; `Delta_L` at `T` is `9.82e-5`, `191` times
+  smaller.
+- The `+` member's least `F` is `0.249302` against its `F(T) = 0.25790`; the `-` member's least is `0.257419`, below its
+  `F(T) = 0.25787`.
+So the pair's series cross or oscillate over the window, and `Delta_L`'s sign depends on `T`. **MINUS under either is
+shown at `T = 171` only.** Section 12 derives what the schedule lets line C read.
 
-**What was seen.** Read 1 printed both: `Delta = +1.262e-4` and `Delta_L = +9.82e-5` against `2 z_L = 5.9e-10`, the
-same sign at all four strengths. Line C at `lambda_3` reads MINUS under either; F0 holds either way. The ruling to keep
-`G` was made before any `Delta` existed and could not favour a branch; the replacement moves no read taken.
+**What was seen.** The ruling to keep `G` was made before any `Delta` existed and could not favour a branch.
 
 ### B1. G-K2 in the record's printed form
 
@@ -440,6 +443,14 @@ the leak at the centre, `erfc(R/(2 sigma))/2`, and its spectrum at the grid, `e^
 `sigma* = (R/N)^(1/2)`: `R/9.2` at `R = 0.147`, `N = 576`, and `R/12` at `R = 0.25`. At `R/18` the spectrum at
 `R = 0.147`, `N = 576` is `3.9e-3`.
 
+**The weight at a complex zero.** The zeros are complex, so the factor is `|1 - psi_n|` continued to the zero, not its
+value on the real axis. At a zero at the node's place and depth `delta`, `1 - psi_n = erfc((R_n/2 - i delta)/sigma)/2`,
+`sigma = R_n/9`, and `|erfc(x - i y)| ~ e^(y^2 - x^2) / (pi^(1/2) |x - i y|)`: the real-axis weight grows by about
+`e^((delta/sigma)^2)`. At `R_n = 0.147`: `delta = 0.0289` gives `2.1e-9` (`21` times the real axis's `9.8e-11`), `0.05`
+gives `9.8e-7`; at `R_n = 0.25`, `delta = 0.1` gives `3.3e-5`; at `delta = R_n/2` the factor is `4e-2`, no suppression.
+The real-axis weight understates every zero's. **The survey is rerun on the referee** with each zero weighted by the
+continued `|1 - psi_n|`, its `delta` and the node's `R_n` printed together.
+
 ### B6. `h_max = 2^-11`
 
 The second difference divides by `h^2` whatever its two branches of `phi1` disagree by. So no stencil straddles
@@ -465,10 +476,29 @@ A formulation where the integrand's analytic structure sets the quadrature and i
    56 (2014), theorem 3.2). The remainder `S - sum chi_n S_n^cone` keeps the zeros' places with their strength cut by
    two orders in the gap, so `M(a)` at `a < min delta_n` comes from the cone forms.
 
-That leaves no threshold: every node is subtracted, and `N` follows from the theorem. Its choices are the cutoff
-`chi_n`, the strip `a`, and the order of the subtraction, each with a derived error term. The resolution gates read it
-as they read the present layout. Owed: the cone forms on the four-band carrier with a mass gradient (HAND-6 section 5's
-4 by 3 velocity matrix at `(pi - theta) eps`), and the theorem's statement in Lean.
+The outline is sound; it does not hold as it stands. What is owed, each worked as far as the record allows:
+
+- **(a) Gapless nodes and the origin.** Where `sin m = 0` the strip is `0`, and the origin's massless cone is not
+  analytic at the real axis, so no strip theorem applies there. The origin is massless at every strength
+  (`CompoundKeep.Kb_zero_iff`: the compounded leak vanishes at the origin and nowhere else), so its separate treatment
+  stays: the origin's ball, with `ConeCount.origin_cancels` (E - B = 0, no logarithm) and `GappedNoLog.bounded_no_log`.
+  A node is gapless otherwise only at a closing, which section 6 keeps rungs off.
+- **(b) The theorem's normalisation and its 3-d form.** Trefethen and Weideman's theorem 3.2 bounds the integral over
+  `[0, 2 pi)` by `4 pi M / (e^(a N) - 1)`; the read is a mean, `(2 pi)^-3` times the integral, so per direction the
+  bound is `2 M / (e^(a N) - 1)`. In 3-d, with `Q_j` the trapezoid mean and `I_j` the exact mean in direction `j`,
+  `Q1 Q2 Q3 - I1 I2 I3 = (Q1 - I1) Q2 Q3 + I1 (Q2 - I2) Q3 + I1 I2 (Q3 - I3)`, and each `Q_j`, `I_j` has norm at most `1`
+  in the sup norm, so the error is at most `sum_j 2 M_j / (e^(a_j N) - 1)`, `M_j` the bound in the strip
+  `|Im k_j| < a_j` uniform over the other two components real. Stated, not proved in Lean.
+- **(c) `M` for the remainder.** Subtracting the cone forms leaves the next order of each node's expansion, in
+  `k - k_n` and in the gap. Its bound in the strip is that next order's, not the cone's: owed as a bound, or read on
+  the referee on the strip's two boundary lines (the maximum of a bounded periodic analytic function in a strip is on
+  its edges) with a Cauchy estimate from a wider strip `a' < min delta_n` for the sampling.
+- **(d) The cutoff, and the zeros stay.** `chi_n`'s width brings back B3's balance: narrow, `chi_n` grows in the strip
+  (`e^((a/w)^2)` for a Gaussian); wide, it reaches other nodes. The subtraction cuts each zero's strength and moves no
+  zero: the strip stays `min delta_n`, so only `M` improves. With every zero counted the least is `0.00299` (the first
+  HAND-9 survey), and `N = x*/delta_min` is `4,392` a direction at `x* = 13.13`, `8.5e10` points. The balls are what
+  widen the strip: in a ball's own coordinates the node's zero lies at the ball's scale. The partition is the
+  variable change that does that, and its thresholds set the cost, not the value.
 
 ### C. `SPEC_HAND9_MASS` amendment 1 (f965259e)
 
@@ -500,7 +530,8 @@ as they read the present layout. Owed: the cone forms on the four-band carrier w
 
 `lean/CIRISHolon/DerivedBars.lean`, registered in `lean/CIRISHolon.lean` after `EndToEnd`. Unchecked here; owed:
 `lake env lean CIRISHolon/DerivedBars.lean`. Theorems: `barB_num`, `share_barB`, `hand_meets`, `hand_fails_edge`,
-`bar_from_spine` (composes `EndToEnd.light_above`, `RipplesEpoch.epoch_window` and `RipplesEpoch.hand_at_epoch`), `b_inside`, `one_speed_cell`, `sign_cell`, `apart_cell`, `window_F0`, `mid_within`.
+`bar_from_spine` (composes `EndToEnd.light_above`, `RipplesEpoch.epoch_window` and `RipplesEpoch.hand_at_epoch`), `b_inside`, `one_speed_cell`, `sign_cell`, `apart_cell`, `window_F0`, `mid_within`;
+section 12's `read_factors`, `crossing_lost`, `leak_sign_free`, `Kb_sign_free`.
 
 Stated, not proved (no `sorry` written):
 - **Grid rule.** For `x >= 14.54`, `2.4 x^(1/2) e^(-x) <= 4.44e-6`; `x >= 14.84`, `<= 3.33e-6`; `x >= 12.93`, `<= 2.10e-5`;
@@ -513,3 +544,80 @@ Stated, not proved (no `sorry` written):
 The regime of every number here: the beat of `beat_list()`; HAND-5's four-band carrier on forms F0, F3, F5 and K9 at
 the strengths named; `d` at zero external momentum as HAND-6 reads it; light's share `3/16` at and above the breaking
 scale; PLACE-MOVE-1's `nu = 0.5129`; the last move's window `21330 < t < 21480` from the ripples' `2.099e-9`.
+
+## 12. Line C on the fresh-reader schedule, derived from the spine
+
+At the research lead's direction: neither `G` over a window nor `L` at an arbitrary `T` is a spine quantity; derive what
+line C reads on the F carriers' schedule. I read read 1's committed logs (`hand1/carrier1-run`,
+`conformance/unify/hand_carrier1_runs/read1/logs_a1/`) to test the result; no run was made.
+
+**The finding.** On this schedule the spine's take is the same on both members, and every part of `F` that the strength
+moves dies out. What survives, the fidelity's mean over beats `Fbar(k1)`, has a closed form, is read with no window and
+no `T`, and does not depend on `lambda` anywhere in `(0, 2)`. No quantity here has a closed form in `lambda` and `k1`
+whose sign between the `+-pi/4` members the spine predicts. Line C as staked, a read at `lambda*`, is not readable on
+the F carriers. The record's remedy applies (M-FIXED-POINT-TRAJECTORY, `conformance/gravity/MISFITS.md`:28).
+
+**1. What the spine proves about the read.**
+- `ReadWidth.record_overlap` and `ReadStack.fresh_two`: a fresh read multiplies the coherence between two eigen-sectors
+  of the read by their records' overlap: `cos 2 theta_h = 1 - lambda` between the plane's halves,
+  `cos theta_h = (1 - lambda/2)^(1/2)` between the plane and the rest, and `1` within a sector. Thirty reads a beat give
+  G-RESET-F's `7.27e-39` and `6.67e-5` (`freset.txt`). No `k1` enters these factors.
+- `CompoundKeep.Kb` with `ReadLeak.leak`: the spine's take on the carrier is the beat's compounded leak
+  `1 - prod_h (1 - lambda (2/3) sin^2(n_h k_a / 2))`. **`DerivedBars.Kb_sign_free`: it is unchanged when any component's
+  sign is turned.** The pair is matched by `k1 -> -k1` on one block (`KEPT_READ1_STAKE.md`:45), so the spine's take is
+  one number on both members: it predicts no sign, and it predicts a zero difference in the take it models.
+- `NuThirdRead.takes_with` proves that two measured numbers, NU-DOSE-1's `Delta_3` at a weak dose (one frame repeated,
+  `F` following one coherence), lie below their bars. "Takes with" is a carried measured row on that quantity, not a
+  theorem about the take.
+
+**2. Where the take lives: the beat channel's peripheral part does not see `lambda`.** The beat is the channel
+`Phi_lambda = prod_h (D_lambda o U_h)`: each hop's unitary, then the read's dephasing `D_lambda`, a Schur multiplier by
+the factors above. It is unital and trace-preserving, so it does not increase the Hilbert-Schmidt norm, and neither
+does any hop.
+
+*Statement (proof given here, not in Lean).* For `0 < lambda < 2`, `X` satisfies `Phi_lambda(X) = mu X` with `|mu| = 1`
+exactly when `X` is block-diagonal in the read's sectors after every hop of the beat, and `U_beat X U_beat^dagger = mu X`.
+*Proof.* `||X|| = ||Phi(X)||` and each step is non-expanding, so each step keeps the norm. At hop `h`, `D_lambda` keeps
+`||Y_h||` only if every cross-sector entry of `Y_h` is zero, since those entries are multiplied by factors of modulus
+below one (`DerivedBars.read_factors`, `crossing_lost`). So `D_lambda` acts as the identity along the way and
+`Phi(X) = U_beat X U_beat^dagger`. Conversely, such an `X` passes every `D_lambda` unchanged. The condition names the
+hops and the sectors only. QED.
+
+So `F(t) = F_per(t) + R_lambda(t)`: a `lambda`-free quasi-periodic part and a remainder that decays. **All of the
+strength's effect lives in the decaying remainder**, whose rates are the beat channel's eigenvalues inside the unit
+circle. The cross-sector coherences are gone within a beat (`6.7e-5` and `7.3e-39` survive it); the slower
+eigenvalues set how long `R_lambda` lasts. By the mean ergodic theorem for a contraction, the series' mean over beats is
+`Fbar(k1) = ||E(rho_0)||_2^2`,
+with `rho_0 = |psi_0><psi_0|` and `E` the Hilbert-Schmidt orthogonal projection onto the matrices fixed as above
+(`mu = 1`). That is a closed form in the hops and the sectors, with no `lambda`, no window and no `T`. The instrument
+reads it in one pass of linear algebra on the `64 x 64` matrices: the subspace of `X` block-diagonal after each of the
+fifteen hops and fixed by `U_beat`, then the projection.
+
+**3. Tested against read 1's committed logs.**
+- C1's levels are `lambda`-free, as the statement says: `L(T; +pi/8) = 6.343618322e-2` to `6.343618325e-2` and
+  `L(T; -pi/8) = 1.329135931` at `lambda = 0.90, 0.9457, 0.946455, 0.95`. That is a spread of `3e-11` over a `0.05`
+  change in strength.
+- The third pair's are still moving at beat 171: `L(T; +pi/4)` runs from `1.355400333` (`0.90`) to `1.355413685`
+  (`0.95`), a spread of `1.3e-5`; that is `R_lambda` at beat 171.
+- **Do the members' fixed points differ, and in which direction?** At `T = 171`, `L(-) - L(+)` is `9.74e-5` to
+  `1.093e-4` at all four strengths, so `F(+) > F(-)` there. The `+` member, though, swings by `8.6e-3` (least
+  `0.249302`, `F(T) = 0.25790`), 86 times that split. The logs do not fix the sign of `Fbar(+) - Fbar(-)`; the
+  projection above reads it. The spine predicts no sign for it. The beat is no palindrome, so `k1 -> -k1` is not a
+  symmetry of the schedule, and the two can differ.
+
+**4. What line C can read, and what is owed.**
+- **A universal statement (the remedy's first form).** `Cbar`: `Fbar(-pi/4) < Fbar(+pi/4)`, "the member moving with the
+  read keeps less, on the beats' mean". It is read once, since by section 12.2 it holds at every `lambda` in `(0, 2)` or
+  at none. Its bar is the projection's rounding. It decides nothing about `lambda*`, since nothing on this schedule does.
+- **A carrier that provably moves (the second form).** The weak dose, where `F` follows one coherence and `G` is a rate
+  (NU-DOSE-1's D-LAW, first order in the dose). There `fresh_two` gives a constant rate a read, and `takes_with`'s rows
+  are already read: WITH at both measures.
+- **Owed for either:** a theorem giving the sign of the `k1`-odd part of the take. Every quantity the spine has here is
+  `k1`-even (`Kb_sign_free`). The odd part comes from the order of the hops, the direction each member moves on the beat
+  (`-0.119136` against `+0.119136`), which no Lean statement carries.
+
+Lean statement of 12.2, stated in this markdown only, unproved here:
+`theorem peripheral_lambda_free (Us : List (Matrix n n ℂ)) (P : Sector n) (l : ℝ) (h0 : 0 < l) (h2 : l < 2)
+  (X : Matrix n n ℂ) (μ : ℂ) (hμ : ‖μ‖ = 1) :
+  beatChannel Us P l X = μ • X ↔ (∀ h, blockDiag P (partialBeat Us h X)) ∧ conjBy (prodU Us) X = μ • X`.
+The two lemmas it rests on at a single entry, `read_factors` and `crossing_lost`, are proved in `DerivedBars.lean`.

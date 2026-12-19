@@ -348,7 +348,7 @@ export function drill(C, m, { claim, tree, forward, cfg }) {
   const experiments = expIds.map((id) => {
     const e = m._g.exps.get(id);
     if (!e) return { id, missing: "no experiment record in the stores (a forward experiment, or a cited copy)" };
-    const plans = (e.expected || []).map((p) => ({ plan: p.plan, sha256: p.sha256, first_on_record: p.first_on_record, before_the_report: p.before_the_report }));
+    const plans = (Array.isArray(e.expected) ? e.expected : []).map((p) => ({ plan: p.plan, sha256: p.sha256, first_on_record: p.first_on_record || "", before_the_report: p.before_the_report }));
     const stem = path.basename(e.report || "", ".md").replace(/_RESULTS?$/i, "").toLowerCase();
     const dir = path.dirname(e.report || "");
     const kept = once(`kept|${id}`, () => [...m._g.fileByDigest.values()].filter((f) => f.at && (f.at.startsWith(`${dir}/${stem}/`) || f.at.startsWith(`${dir}/${stem}_`))));

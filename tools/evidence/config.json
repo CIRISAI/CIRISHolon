@@ -132,5 +132,15 @@
    "Owed": "owed"
   },
   "chain_theorem": "EndToEndShort.short_chain"
+ },
+ "legs": {
+  "about": "how --weak and the picture weigh a leg; the rules are printed with every view",
+  "grey_classes": "theory|definition|ruled|ruling|identification|prior art",
+  "claim_source": "STEELMAN.md",
+  "observation_what": [
+   "value"
+  ],
+  "weak_links": "weak_links.json",
+  "width_cap": 6
  }
 }

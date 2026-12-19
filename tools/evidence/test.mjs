@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
+import { weighLeg } from "./legs.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -491,6 +492,24 @@ test("--requires-overrides: proposed edges beside the table, labelled, with what
   assert.equal(v.proposal.failed.length, 1);
   assert.match(renderPath(v).join("\n"), /A PROPOSAL, NOT THE TREE'S PLAN/);
   assert.match(picture(v, {}).svg, /an edge the proposal adds/);
+});
+
+test("legs: the five weights follow the printed rules", () => {
+  const D = (o) => ({ claim: { class: o.cls, against: o.against || [] }, proof: { theorems: o.thms || [], ruled: [] }, evidence: o.ev || [], derivations: o.der || 0, waits: o.waits || 0 });
+  const thm = (inputs = []) => ({ theorem: "F.t", at: "lean/F.lean:3", corollaries: ["G.lean:9 x (restates it)"], inputs });
+  const ev = (exps, cmps, against = []) => ({ record: "r", near: { experiments: exps, how: [], conditions: {}, disagree: [] }, comparisons: cmps, against });
+  const met = { sealed: "before", match: "met" };
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()] })).colour, "thick green");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm([{ kind: "ruled", type: "Ruled" }])] })).colour, "medium green");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2"], [met])] })).colour, "medium green");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1"], [met])] })).colour, "amber");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2"], [met, { sealed: "after", match: "met" }])] })).colour, "amber");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm([{ kind: "measured", type: "Rows" }])] })).colour, "amber");
+  assert.equal(weighLeg(D({ cls: "measured", ev: [ev(["e1"], [met])], against: ["x contradicts r"] })).colour, "amber, against");
+  assert.equal(weighLeg(D({ cls: "owed", der: 1 })).colour, "red");
+  assert.equal(weighLeg(D({ cls: "measured, tentative" })).colour, "red");
+  assert.equal(weighLeg(D({ cls: "theory" })).colour, "grey");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2", "e3"], [met])] })).width, 3);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

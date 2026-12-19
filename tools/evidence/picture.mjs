@@ -16,6 +16,15 @@ export const STYLE = {
   "blocked": { fill: "url(#hatch)", text: "#10263d", glyph: "⊘", dash: "", stroke: "#5b7894" },
   "not re-evaluated": { fill: "#ffffff", text: "#10263d", glyph: "", dash: "2 3", stroke: "#8a9aab" },
 };
+// a leg's drawn weight: colour and dash by its class, width by the experiments under it (legs.mjs)
+export const LEG_STYLE = {
+  "thick green": { stroke: "#1b7837", fill: "#d9f0d3", dash: "", base: 5, per: 0.8 },
+  "medium green": { stroke: "#5aae61", fill: "#eef8ea", dash: "", base: 2, per: 0.6 },
+  "amber, against": { stroke: "#b35806", fill: "#fde0c5", dash: "", base: 1.2, per: 0.4 },
+  "amber": { stroke: "#e08214", fill: "#fff1dc", dash: "", base: 1.2, per: 0.4 },
+  "red": { stroke: "#b2182b", fill: "#fbe3e5", dash: "6 4", base: 1.4, per: 0 },
+  "grey": { stroke: "#878787", fill: "#f2f2f2", dash: "1.5 3", base: 1.4, per: 0 },
+};
 const styleOf = (w) => STYLE[Object.keys(STYLE).find((k) => w.startsWith(k))] || STYLE["not re-evaluated"];
 
 // a lane for each task: named in its Start column, then named after an arrow in its handoffs, then named at all
@@ -44,6 +53,7 @@ export function picture(v, opts = {}) {
   // the claim column, if asked
   const claims = opts.claims || null;
   const W = claims ? 1900 : 1600, left = claims ? 480 : 180, right = 30, top = 92;
+  if (claims && claims.legs) claims.items.forEach((c) => { c.verdict = c.verdict || "red"; });
   const colW = (W - left - right) / nL, boxW = Math.min(104, colW - 14), boxH = 38, rowH = 58;
   // cells: (band, layer) -> ids; band height from its fullest cell
   const cell = new Map();
@@ -80,17 +90,18 @@ export function picture(v, opts = {}) {
     for (const c of claims.items) {
       const onCanvas = c.tasks.filter((t) => byId.has(t));
       // joined to the first task the delta names that is on the canvas; the others are in its tooltip
-      const key = c.verdict === "missing" ? "missing" : onCanvas.length ? onCanvas[0] : c.tasks.length ? "beyond" : "none";
-      if (!groups.has(key)) groups.set(key, { key, tasks: onCanvas.length && c.verdict !== "missing" ? [onCanvas[0]] : [], items: [] });
+      const key = c.verdict === "missing" ? "missing" : onCanvas.length ? (claims.legs ? `${onCanvas[0]}|${c.verdict}` : onCanvas[0]) : c.tasks.length ? "beyond" : "none";
+      if (!groups.has(key)) groups.set(key, { key, tasks: onCanvas.length && c.verdict !== "missing" ? [onCanvas[0]] : [], items: [], leg: claims.legs && onCanvas.length ? c.verdict : null });
       groups.get(key).items.push(c);
     }
-    const order = [...groups.values()].filter((g) => g.tasks.length).sort((a, b) => Math.min(...a.tasks.map((t) => pos.get(t).y)) - Math.min(...b.tasks.map((t) => pos.get(t).y)));
+    const LO = Object.keys(LEG_STYLE);
+    const order = [...groups.values()].filter((g) => g.tasks.length).sort((a, b) => (Math.min(...a.tasks.map((t) => pos.get(t).y)) - Math.min(...b.tasks.map((t) => pos.get(t).y))) || (LO.indexOf(a.leg) - LO.indexOf(b.leg)));
     let cy = top;
-    for (const g of order) { const ty = Math.min(...g.tasks.map((t) => pos.get(t).y)); cy = Math.max(cy, ty + 6); claimNodes.push({ ...g, x: 14, y: cy }); cy += 30; }
+    for (const g of order) { const ty = Math.min(...g.tasks.map((t) => pos.get(t).y)); cy = Math.max(cy, ty + 6); claimNodes.push({ ...g, x: 14, y: cy }); cy += claims.legs ? 26 : 30; }
     claimTop = cy + 20;
     for (const k of ["missing", "beyond", "none"]) if (groups.has(k)) { claimNodes.push({ ...groups.get(k), x: 14, y: claimTop, apart: true }); claimTop += 50; }
   }
-  const H = Math.max(H0, claimTop) + 150 + (v.proposal ? 24 : 0);
+  const H = Math.max(H0, claimTop) + 150 + (v.proposal ? 24 : 0) + (claims && claims.legs ? 110 : 0);
   const o = [];
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`);
   o.push(`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b7c4d1" stroke-width="2.5"/></pattern>`);
@@ -152,14 +163,22 @@ export function picture(v, opts = {}) {
     const kinds = uniq(g.items.map((c) => c.verdict)).join(", ");
     const w = 270, h = g.apart ? 40 : 24;
     o.push(`<g><title>${esc(g.items.map((c) => `line ${c.line} [${c.verdict}, ${c.class}; tasks ${c.tasks.join(", ") || "none"}]: ${c.claim}`).join("\n"))}</title>`);
-    o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${g.key === "missing" ? "#fde7e7" : "#fff7e0"}" stroke="${g.key === "missing" ? "#a4161a" : "#b8860b"}" stroke-width="${g.key === "missing" ? 2 : 1}"${g.apart ? ' stroke-dasharray="5 3"' : ""}/>`);
+    const ls = g.leg ? LEG_STYLE[g.leg] : null;
+    const lw = ls ? ls.base + ls.per * Math.max(...g.items.map((c) => c.width || 1)) : 1;
+    if (ls) o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${ls.fill}" stroke="${ls.stroke}" stroke-width="${Math.min(3, lw)}"${ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`);
+    else o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${g.key === "missing" ? "#fde7e7" : "#fff7e0"}" stroke="${g.key === "missing" ? "#a4161a" : "#b8860b"}" stroke-width="${g.key === "missing" ? 2 : 1}"${g.apart ? ' stroke-dasharray="5 3"' : ""}/>`);
     o.push(`<text x="${g.x + 6}" y="${g.y + 16}" font-size="12" fill="#222">${esc(label)}</text>`);
     if (g.apart) o.push(`<text x="${g.x + 6}" y="${g.y + 32}" font-size="11" fill="#555">${esc(g.items.slice(0, 3).map((c) => `l.${c.line}`).join(", ") + (n > 3 ? " …" : ""))} (${esc(kinds)})</text>`);
     o.push(`</g>`);
-    for (const t of g.tasks) { const p = pos.get(t); o.push(`<path d="M${g.x + w},${g.y + h / 2} C${(g.x + w + p.x) / 2},${g.y + h / 2} ${(g.x + w + p.x) / 2},${p.y + boxH / 2} ${p.x},${p.y + boxH / 2}" fill="none" stroke="#b8860b" stroke-width="1" stroke-opacity="0.45"/>`); }
+    for (const t of g.tasks) { const p = pos.get(t); o.push(`<path d="M${g.x + w},${g.y + h / 2} C${(g.x + w + p.x) / 2},${g.y + h / 2} ${(g.x + w + p.x) / 2},${p.y + boxH / 2} ${p.x},${p.y + boxH / 2}" fill="none" stroke="${ls ? ls.stroke : "#b8860b"}" stroke-width="${lw}" stroke-opacity="${ls ? (/green/.test(g.leg) ? 0.85 : 0.6) : 0.45}"${ls && ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`); }
   }
   // legend, bottom left
-  let lx = 14, ly = H - 120;
+  let lx = 14, ly = H - 120 - (claims && claims.legs ? 110 : 0);
+  if (claims && claims.legs) {
+    o.push(`<text x="${lx}" y="${ly}" font-size="12" font-weight="bold" fill="#111">Legs: each claim on the route, joined to its task, drawn by what is consolidated under it (fixed rules, computed; line width = different experiments, capped)</text>`);
+    (claims.rules || []).forEach(([k, r], i) => { const st = LEG_STYLE[k], yy = ly + 18 + i * 17; o.push(`<line x1="${lx}" y1="${yy - 4}" x2="${lx + 46}" y2="${yy - 4}" stroke="${st.stroke}" stroke-width="${st.base + st.per * 2}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/><text x="${lx + 54}" y="${yy}" font-size="12" fill="#222">${esc(`${k}: ${r}`)}</text>`); });
+    ly += 110;
+  }
   o.push(`<text x="${lx}" y="${ly}" font-size="12" font-weight="bold" fill="#111">Standing (re-evaluation record, else the plan's row)</text>`);
   Object.entries(STYLE).forEach(([k, s], i) => {
     const x = lx + i * 190, yy = ly + 10;

@@ -18,8 +18,10 @@
 //   --requires-overrides F.json   draw the path and picture with proposed Requires edges, labelled a proposal
 //   --picture OUT.svg  the path as one SVG (and OUT.html): x layer, y lane, the longest chains heavy
 //   --picture-claims OUT.svg   the same with the claims that need work joined to their tasks
+//   --picture-legs OUT.svg     the same with every leg (claim on the route) drawn by its weight
 //   --clusters [--near]  statements that are one finding (exact) or one claim under other conditions (near)
 //   --cluster ID       one cluster's members; --write-links writes the link records the format allows
+//   --weak [--all]     the legs (claims on the route to the target) that are not green, weakest first
 //   --claim ID|LINE    a claim at the claim level; --down LEVEL (proof, evidence, experiments) or --down for all
 //   --chain            the chain theorem's page, step by step, with what the records say of each (also --short)
 //   --step N           one step of the chain, expanded to its records
@@ -34,6 +36,7 @@ import { build } from "./chains.mjs";
 import { buildShort, renderShort, renderStep } from "./short.mjs";
 import { buildPath, renderPath } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
+import { buildLegs, renderWeak } from "./legs.mjs";
 import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -444,7 +447,10 @@ function main(argv) {
     else if (a === "--requires-overrides") o.overrides = argv[++i];
     else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
     else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
+    else if (a === "--picture-legs") { o.q = "picture"; o.arg = argv[++i]; o.legs = true; }
     else if (a === "--clusters") o.q = "clusters";
+    else if (a === "--weak") o.q = "weak";
+    else if (a === "--all") o.all = true;
     else if (a === "--near") o.near = true;
     else if (a === "--write-links") o.writeLinks = true;
     else if (a === "--cluster") { o.q = "cluster"; o.arg = argv[++i]; }
@@ -479,11 +485,12 @@ function main(argv) {
   else if (o.q === "picture") {
     const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null });
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
-    const claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
+    let claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
+    if (o.legs) { const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); claims = { legs: true, rules: W.rules, source: "the legs (legs.mjs)", items: W.legs.map((l) => ({ line: l.line, claim: `${l.claim}: ${l.says} [${l.why}]`, class: l.class, verdict: l.colour, tasks: l.tasks, width: l.width })) }; }
     const label = `${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "no commit"}${v.branch ? ` (${v.branch})` : ""}`;
     const pic = picture(v, { claims, title: `The plan to ${v.target}: ${v.layers} layers, ${v.all.length} tasks and parts (${label})${v.proposal ? ", WITH A PROPOSAL" : ""}`,
       subtitle: `x: dependency layer, computed from the Requires columns; y: lane, from the lanes table. Heavy: the longest chains. Hover a node for its row.`,
-      foot: `Drawn by tools/evidence/graph.mjs from ${v.tree}${claims ? `; claims that need work from ${claims.source} (${claims.items.length}, load-bearing or unmarked)` : ""}. Standings: ${v.standingsSource}.` });
+      foot: `Drawn by tools/evidence/graph.mjs from ${v.tree}${claims ? `; ${claims.legs ? `legs: ${claims.items.length} claims on the route, weighed by legs.mjs` : `claims that need work from ${claims.source} (${claims.items.length}, load-bearing or unmarked)`}` : ""}. Standings: ${v.standingsSource}.` });
     const html = writePicture(path.resolve(o.arg), pic.svg, `The plan to ${v.target}`);
     q = { svg: path.resolve(o.arg), html, height: pic.height, width: pic.width, layers: v.layers, nodes: v.all.length, claims: claims ? claims.items.length : null, lanes: pic.lanes };
     t = (_ix, r) => [`Wrote ${r.svg} and ${r.html}: ${r.nodes} nodes on ${r.layers} layers, ${r.width} x ${r.height}${r.claims != null ? `, ${r.claims} claims` : ""}.`];
@@ -494,6 +501,14 @@ function main(argv) {
     if (o.writeLinks && forward) { const fs2 = writeLinks(path.join(forward, cc.links_dir || "graph.clusters/records"), C.links, cc.author || "by code"); process.stderr.write(`wrote ${fs2.length} link records\n`); }
     if (o.q === "cluster") { q = [...C.exact, ...C.near].find((x) => x.id === o.arg) || null; t = () => renderCluster(C, o.arg); }
     else { q = o.json ? { stats: C.stats, exact: C.exact.filter((x) => x.members > 1), near: C.near.filter((x) => x.members > 1), links: C.links } : C; t = () => renderClusters(C, { near: o.near }); }
+  }
+  else if (o.q === "weak") {
+    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null });
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const C = buildClusters(m, config.clusters || {});
+    q = buildLegs({ C, m, v, tree, forward, config });
+    if (o.json) q = { ...q, legs: q.legs.map(({ downstreamTasks, ...l }) => l) };
+    t = (_ix, W) => renderWeak(W, { all: o.all });
   }
   else if (o.q === "claim") {
     const cc = { ...(config.clusters || {}), ...(config.picture || {}) };

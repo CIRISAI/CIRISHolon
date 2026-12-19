@@ -481,6 +481,35 @@ assert_standard_axioms CIRISHolon.WalkObject.reads_stack
 assert_no_sorry CIRISHolon.WalkObject.sixteen
 assert_standard_axioms CIRISHolon.WalkObject.sixteen
 
+-- HAND-9's reader (HAND9_STAKE.md section 2; CLEAN_PAPER.md Definition 1.10): kept across the fifteen hops, pi/60 a hop
+-- (CIRISHolon.HandNineReader; definitions copied from EncounterDraft sections 1 and 2).
+assert_no_sorry CIRISHolon.HandNineReader.theHops_beat
+assert_standard_axioms CIRISHolon.HandNineReader.theHops_beat
+assert_no_sorry CIRISHolon.HandNineReader.colour_sq
+assert_standard_axioms CIRISHolon.HandNineReader.colour_sq
+assert_no_sorry CIRISHolon.HandNineReader.flip_sq
+assert_standard_axioms CIRISHolon.HandNineReader.flip_sq
+assert_no_sorry CIRISHolon.HandNineReader.read_eq
+assert_standard_axioms CIRISHolon.HandNineReader.read_eq
+assert_no_sorry CIRISHolon.HandNineReader.read_zero
+assert_standard_axioms CIRISHolon.HandNineReader.read_zero
+assert_no_sorry CIRISHolon.HandNineReader.read_add
+assert_standard_axioms CIRISHolon.HandNineReader.read_add
+assert_no_sorry CIRISHolon.HandNineReader.reads_pow
+assert_standard_axioms CIRISHolon.HandNineReader.reads_pow
+assert_no_sorry CIRISHolon.HandNineReader.reads_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.reads_fifteen
+assert_no_sorry CIRISHolon.HandNineReader.read_branch
+assert_standard_axioms CIRISHolon.HandNineReader.read_branch
+assert_no_sorry CIRISHolon.HandNineReader.kept_iter
+assert_standard_axioms CIRISHolon.HandNineReader.kept_iter
+assert_no_sorry CIRISHolon.HandNineReader.kept_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.kept_fifteen
+assert_no_sorry CIRISHolon.HandNineReader.overlapN_eq
+assert_standard_axioms CIRISHolon.HandNineReader.overlapN_eq
+assert_no_sorry CIRISHolon.HandNineReader.fresh_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.fresh_fifteen
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

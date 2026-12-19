@@ -34,6 +34,13 @@
         },
         "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/GATES_SUMMARY.log"
       }
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "contact.f3a.g6.stake2.proof.driven_frame_scaled_mode"
+      },
+      "how": "the rule's turn is read against drivenZ, which drivenZ_eq (lean/CIRISHolon/ContactTurn.lean:510-514) rewrites by Drive.driven_frame_scaled_mode (lean/CIRISHolon/DriveProgram.lean:110), imported, not proved again in this run; the stake marks it settled, not tested again; taken as generated, not re-checked"
     }
   ],
   "wrong_if": "Run 2 fails, or a checked contact and setting against it is found.",

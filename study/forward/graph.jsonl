@@ -4087,10 +4087,12 @@
 {"from":"conformance.omega.first_fill1.s1","to":"sha-256:fe070a9b56776462af2809c125d81782da1ae742318882f1a5660d067c09711d","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.omega.first_fill1.s1"}
 {"from":"conformance.omega.first_fill1.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/omega/FIRST_FILL1_RESULTS.md#line 20","kind":"source","role":"place","source":"conformance.omega.first_fill1.s1"}
 {"from":"conformance.omega.first_fill1.s1_2","to":"experiment:conformance.omega.first_fill1","kind":"experiment","role":"harvested","source":"conformance.omega.first_fill1.s1_2"}
+{"from":"conformance.omega.first_fill1.s1_2","to":"steelman.l122.fill_derived_run","kind":"link","role":"related","source":"weak.reties.r46.link.first_fill1_s1_2"}
 {"from":"conformance.omega.first_fill1.s1_2","to":"steelman.l73.rest_counted_from_cell","kind":"link","role":"tests","source":"weak.reties.r35.link.s1_2"}
 {"from":"conformance.omega.first_fill1.s1_2","to":"sha-256:fe070a9b56776462af2809c125d81782da1ae742318882f1a5660d067c09711d","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.omega.first_fill1.s1_2"}
 {"from":"conformance.omega.first_fill1.s1_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/omega/FIRST_FILL1_RESULTS.md#line 21","kind":"source","role":"place","source":"conformance.omega.first_fill1.s1_2"}
 {"from":"conformance.omega.first_fill1.s1_2","to":"task:F10b","kind":"use","role":"test","source":"weak.reties.r35.use.f10b.s1_2"}
+{"from":"conformance.omega.first_fill1.s1_2","to":"task:F10b","kind":"use","role":"background","source":"weak.reties.r46.use.f10b.first_fill1_s1_2"}
 {"from":"conformance.omega.first_fill1.s2","to":"experiment:conformance.omega.first_fill1","kind":"experiment","role":"harvested","source":"conformance.omega.first_fill1.s2"}
 {"from":"conformance.omega.first_fill1.s2","to":"sha-256:fe070a9b56776462af2809c125d81782da1ae742318882f1a5660d067c09711d","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.omega.first_fill1.s2"}
 {"from":"conformance.omega.first_fill1.s2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/omega/FIRST_FILL1_RESULTS.md#line 47","kind":"source","role":"place","source":"conformance.omega.first_fill1.s2"}
@@ -7705,8 +7707,10 @@
 {"from":"conformance.unify.carry_wall1.s5_3","to":"sha-256:495f26074e7cecc7ab07eed7a39973acd2c74ffb06d61bb54778c2bd5f67f77f","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.carry_wall1.s5_3"}
 {"from":"conformance.unify.carry_wall1.s5_3","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/CARRY_WALL1_RESULTS.md#line 89","kind":"source","role":"place","source":"conformance.unify.carry_wall1.s5_3"}
 {"from":"conformance.unify.cell1.s1","to":"experiment:conformance.unify.cell1","kind":"experiment","role":"harvested","source":"conformance.unify.cell1.s1"}
+{"from":"conformance.unify.cell1.s1","to":"steelman.l73.rest_counted_from_cell","kind":"link","role":"tests","source":"weak.reties.r35.link.cell1_s1"}
 {"from":"conformance.unify.cell1.s1","to":"sha-256:6bd90166f685ce4529f52ae34f73dfe7f8dd0effa0f4fe00b4ceafa883b721da","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.cell1.s1"}
 {"from":"conformance.unify.cell1.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/CELL1_RESULTS.md#line 7","kind":"source","role":"place","source":"conformance.unify.cell1.s1"}
+{"from":"conformance.unify.cell1.s1","to":"task:F10b","kind":"use","role":"test","source":"weak.reties.r35.use.f10b.cell1_s1"}
 {"from":"conformance.unify.cell1.s1_2","to":"experiment:conformance.unify.cell1","kind":"experiment","role":"harvested","source":"conformance.unify.cell1.s1_2"}
 {"from":"conformance.unify.cell1.s1_2","to":"sha-256:6bd90166f685ce4529f52ae34f73dfe7f8dd0effa0f4fe00b4ceafa883b721da","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.cell1.s1_2"}
 {"from":"conformance.unify.cell1.s1_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/CELL1_RESULTS.md#line 22","kind":"source","role":"place","source":"conformance.unify.cell1.s1_2"}
@@ -13899,8 +13903,11 @@
 {"from":"engine.kernel.s3.s1_3","to":"sha-256:bfa3174b590c16391f762942e6f448b4d2a42a5d796e0a74e07ee507613ed8d0","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s3.s1_3"}
 {"from":"engine.kernel.s3.s1_3","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S3_RESULTS.md#line 7","kind":"source","role":"place","source":"engine.kernel.s3.s1_3"}
 {"from":"engine.kernel.s3.s2","to":"experiment:engine.kernel.s3","kind":"experiment","role":"harvested","source":"engine.kernel.s3.s2"}
+{"from":"engine.kernel.s3.s2","to":"steelman.l175.kernel_s0_s4","kind":"link","role":"supports","source":"weak.reties.r11.link.s3_s2"}
 {"from":"engine.kernel.s3.s2","to":"sha-256:bfa3174b590c16391f762942e6f448b4d2a42a5d796e0a74e07ee507613ed8d0","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s3.s2"}
 {"from":"engine.kernel.s3.s2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S3_RESULTS.md#line 14","kind":"source","role":"place","source":"engine.kernel.s3.s2"}
+{"from":"engine.kernel.s3.s2","to":"task:B1","kind":"use","role":"test","source":"weak.reties.r11.use.b1.s3_s2"}
+{"from":"engine.kernel.s3.s2","to":"task:F9","kind":"use","role":"test","source":"weak.reties.r11.use.f9.s3_s2"}
 {"from":"engine.kernel.s3.s2_2","to":"experiment:engine.kernel.s3","kind":"experiment","role":"harvested","source":"engine.kernel.s3.s2_2"}
 {"from":"engine.kernel.s3.s2_2","to":"sha-256:bfa3174b590c16391f762942e6f448b4d2a42a5d796e0a74e07ee507613ed8d0","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s3.s2_2"}
 {"from":"engine.kernel.s3.s2_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S3_RESULTS.md#line 15","kind":"source","role":"place","source":"engine.kernel.s3.s2_2"}
@@ -13932,8 +13939,11 @@
 {"from":"engine.kernel.s4.s1_2","to":"sha-256:7b61631f60ee7796e0a191415cae442de6d82f87f3a9ceed5bd25ba84946d4e6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s4.s1_2"}
 {"from":"engine.kernel.s4.s1_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S4_RESULTS.md#line 9","kind":"source","role":"place","source":"engine.kernel.s4.s1_2"}
 {"from":"engine.kernel.s4.s2","to":"experiment:engine.kernel.s4","kind":"experiment","role":"harvested","source":"engine.kernel.s4.s2"}
+{"from":"engine.kernel.s4.s2","to":"steelman.l175.kernel_s0_s4","kind":"link","role":"supports","source":"weak.reties.r11.link.s4_s2"}
 {"from":"engine.kernel.s4.s2","to":"sha-256:7b61631f60ee7796e0a191415cae442de6d82f87f3a9ceed5bd25ba84946d4e6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s4.s2"}
 {"from":"engine.kernel.s4.s2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S4_RESULTS.md#line 15","kind":"source","role":"place","source":"engine.kernel.s4.s2"}
+{"from":"engine.kernel.s4.s2","to":"task:B1","kind":"use","role":"test","source":"weak.reties.r11.use.b1.s4_s2"}
+{"from":"engine.kernel.s4.s2","to":"task:F9","kind":"use","role":"test","source":"weak.reties.r11.use.f9.s4_s2"}
 {"from":"engine.kernel.s4.s2_2","to":"experiment:engine.kernel.s4","kind":"experiment","role":"harvested","source":"engine.kernel.s4.s2_2"}
 {"from":"engine.kernel.s4.s2_2","to":"steelman.l175.kernel_s0_s4","kind":"link","role":"supports","source":"weak.reties.r11.link.s2_2"}
 {"from":"engine.kernel.s4.s2_2","to":"sha-256:7b61631f60ee7796e0a191415cae442de6d82f87f3a9ceed5bd25ba84946d4e6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s4.s2_2"}
@@ -26259,10 +26269,16 @@
 {"from":"weak.reties.r10.use.b17a.colour_bits_six_of_96","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r10.use.b17a.colour_bits_six_of_96"}
 {"from":"weak.reties.r11.link.s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.link.s2"}
 {"from":"weak.reties.r11.link.s2_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.link.s2_2"}
+{"from":"weak.reties.r11.link.s3_s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.link.s3_s2"}
+{"from":"weak.reties.r11.link.s4_s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.link.s4_s2"}
 {"from":"weak.reties.r11.use.b1.s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.b1.s2"}
 {"from":"weak.reties.r11.use.b1.s2_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.b1.s2_2"}
+{"from":"weak.reties.r11.use.b1.s3_s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.b1.s3_s2"}
+{"from":"weak.reties.r11.use.b1.s4_s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.b1.s4_s2"}
 {"from":"weak.reties.r11.use.f9.s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.f9.s2"}
 {"from":"weak.reties.r11.use.f9.s2_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.f9.s2_2"}
+{"from":"weak.reties.r11.use.f9.s3_s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.f9.s3_s2"}
+{"from":"weak.reties.r11.use.f9.s4_s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r11.use.f9.s4_s2"}
 {"from":"weak.reties.r12.link.cp_witness_nonzero","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r12.link.cp_witness_nonzero"}
 {"from":"weak.reties.r12.link.cyclic_reflection_forces_isotropy","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r12.link.cyclic_reflection_forces_isotropy"}
 {"from":"weak.reties.r12.link.finite_density_scale","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r12.link.finite_density_scale"}
@@ -26576,10 +26592,12 @@
 {"from":"weak.reties.r34.use.b12b.s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r34.use.b12b.s1_2"}
 {"from":"weak.reties.r34.use.b12b.s5","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r34.use.b12b.s5"}
 {"from":"weak.reties.r34.use.b12b.step2_three_frames_one_beat","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r34.use.b12b.step2_three_frames_one_beat"}
+{"from":"weak.reties.r35.link.cell1_s1","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.link.cell1_s1"}
 {"from":"weak.reties.r35.link.end_to_end_audit_m4_f10b_ruled","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.link.end_to_end_audit_m4_f10b_ruled"}
 {"from":"weak.reties.r35.link.s1","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.link.s1"}
 {"from":"weak.reties.r35.link.s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.link.s1_2"}
 {"from":"weak.reties.r35.link.s2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.link.s2"}
+{"from":"weak.reties.r35.use.f10b.cell1_s1","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.use.f10b.cell1_s1"}
 {"from":"weak.reties.r35.use.f10b.end_to_end_audit_m4_f10b_ruled","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.use.f10b.end_to_end_audit_m4_f10b_ruled"}
 {"from":"weak.reties.r35.use.f10b.s1","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.use.f10b.s1"}
 {"from":"weak.reties.r35.use.f10b.s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r35.use.f10b.s1_2"}
@@ -26656,11 +26674,13 @@
 {"from":"weak.reties.r45.use.b4a.all_36","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r45.use.b4a.all_36"}
 {"from":"weak.reties.r45.use.b4a.kept_iff","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r45.use.b4a.kept_iff"}
 {"from":"weak.reties.r45.use.b4a.origin_cancels","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r45.use.b4a.origin_cancels"}
+{"from":"weak.reties.r46.link.first_fill1_s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.link.first_fill1_s1_2"}
 {"from":"weak.reties.r46.link.first_fill_rate_note","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.link.first_fill_rate_note"}
 {"from":"weak.reties.r46.link.s1","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.link.s1"}
 {"from":"weak.reties.r46.link.s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.link.s1_2"}
 {"from":"weak.reties.r46.link.walk_deficit_closed","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.link.walk_deficit_closed"}
 {"from":"weak.reties.r46.link.walk_deficit_window","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.link.walk_deficit_window"}
+{"from":"weak.reties.r46.use.f10b.first_fill1_s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.use.f10b.first_fill1_s1_2"}
 {"from":"weak.reties.r46.use.f10b.first_fill_rate_note","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.use.f10b.first_fill_rate_note"}
 {"from":"weak.reties.r46.use.f10b.s1","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.use.f10b.s1"}
 {"from":"weak.reties.r46.use.f10b.s1_2","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.r46.use.f10b.s1_2"}

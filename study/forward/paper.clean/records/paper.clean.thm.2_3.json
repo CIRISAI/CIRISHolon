@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.3 (Three frames, one beat)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 328, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 328, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 328, {#thm:2.3}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "step2_three_frames_one_beat, line 474 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "beat_axes_alike, line 450 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "beat_length, line 430 (theorem)"
     }

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.4 (Sixteen is a generation)"
  },
- "when": "WHAT: the interacting rule's sectors, and the map from physical observables to the sixteen. CONFIRMS: the interacting rule's sectors are the sixteen under the forced reading, and the physical observables of one generation map one to one onto them. KILLS: a sector of the interacting rule outside the sixteen, or an observable of one generation that no word carries. DECIDED BY: the map of observables. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 947; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
+ "when": "WHAT: the interacting rule's sectors, and the map from physical observables to the sixteen. CONFIRMS: the interacting rule's sectors are the sixteen under the forced reading, and the physical observables of one generation map one to one onto them. KILLS: a sector of the interacting rule outside the sixteen, or an observable of one generation that no word carries. DECIDED BY: the map of observables. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 947; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 947, {#id:3.4}"
     }

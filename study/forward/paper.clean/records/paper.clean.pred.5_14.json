@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.14 (The sealed questions about the early sky)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1418, draft for the research lead of 2026-12-19, not posted. The test that decides it: each sealed registration's own reading. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1418, draft for the research lead of 2026-12-19, not posted. The test that decides it: each sealed registration's own reading. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1418, {#pred:5.14}"
     }

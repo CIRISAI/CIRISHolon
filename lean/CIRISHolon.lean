@@ -156,3 +156,8 @@ import CIRISHolon.ContactDensity
 import CIRISHolon.ClusterResponse
 import CIRISHolon.CollectiveResponse
 import CIRISHolon.PairReturn
+import CIRISHolon.ShortChain2
+import CIRISHolon.Paid0
+import CIRISHolon.Paid1
+import CIRISHolon.Paid2
+import CIRISHolon.Paid3

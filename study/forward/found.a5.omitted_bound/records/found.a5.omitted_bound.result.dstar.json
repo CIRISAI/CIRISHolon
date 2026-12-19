@@ -79,7 +79,7 @@
     },
     "at": "CIRISAI/CIRISHolon 542861cce5af053ee5eb9048b33bc7283a6c69cc conformance/unify/a5_runs/logs/amend3_G_SECOND.log"
    },
-   "how": "G-SECOND: the blind second program against run 1 on 1,387 keys, largest relative difference 1.15e-14 against 1e-12, 0 faults; plant (the unfixed table) 572 faults; convicted"
+   "how": "G-SECOND: the second program (written separately from a sheet that states the zeroing rule) against run 1 on 1,387 keys, largest relative difference 1.15e-14 against 1e-12, 0 faults; plant (the unfixed table) 572 faults; convicted"
   },
   {
    "role": "control",

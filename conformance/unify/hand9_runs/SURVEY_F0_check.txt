@@ -1,4 +1,4 @@
-# hand9_survey F0 1 --no-balls (engine/crates/holon-kernel-ref/examples/hand9_survey.rs), run from engine/ under nice -n 19 on this Mac (Apple M4), one thread, 2026-12-18
+# hand9_survey F0 1 --no-balls (engine/crates/holon-kernel-ref/examples/hand9_survey.rs), run from engine/ under nice -n 19 on this Mac (Apple M4), one thread, 2026-12-18; under 5 s
 HAND-9 survey, form F0, lam 1, no node left out
 the nodes (record's start): mass, half-gap at the node, R_n, g_n (descent in r_n < R_n) and its place, v_max, r_0, shells and points
   node 0 origin: m 0.000000e0, half-gap 0.000000e0; the origin's own ball (HAND-6)
@@ -38,21 +38,31 @@ the nodes (record's start): mass, half-gap at the node, R_n, g_n (descent in r_n
   node 34 (pi,pi,0): m 5.333333e0, half-gap 9.498520e-1; R_n 0.25000 (nearest node 2.6486, |n|_T - 0.9 3.5429); g_n 8.936662e-1 at offset (2.05e-8, 2.50e-1, 0.00e0); v_max 0.33333; r_0 8.3781e-2; shells 2, points 184320; step-halved shells 4, points 917504
   node 35 (pi,pi,pi): m 8.000000e0, half-gap 1.424778e0; R_n 0.25000 (nearest node 1.1540, |n|_T - 0.9 4.5414); g_n 1.424778e0 at offset (0.00e0, 0.00e0, 0.00e0); v_max 0.33333; r_0 1.3357e-1; shells 1, points 110592; step-halved shells 2, points 524288
 balled nodes: 0 (g_n < 0.1); their points: rule 0, step-halved rule 0; smallest g_n inf (node 0)
-G-Z0: 53 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished; 53 outside the balls' cores
+G-Z0: 53 minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished, the balls' cores in; 64 minima of the exterior (the cores left out, steps into a core refused)
+    exterior minimum 0.11104 at (-0.5197, 0.5197, 0.5197) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11104 at (0.5197, 0.5197, -0.5197) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11104 at (-0.5197, -0.5197, -0.5197) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11104 at (0.5197, -0.5197, 0.5197) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11178 at (-0.5196, -0.5196, 0.5196) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11178 at (-0.5196, 0.5196, -0.5196) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11178 at (0.5196, 0.5196, 0.5196) pi; nearest ball node 0 at r_n / R_n = inf
+    exterior minimum 0.11178 at (0.5196, -0.5196, -0.5196) pi; nearest ball node 0 at r_n / R_n = inf
   half-gap 0.11104 x 4 at (-0.5197, 0.5197, 0.5197) pi
   half-gap 0.11178 x 4 at (-0.5196, -0.5196, 0.5196) pi
   half-gap 0.34744 x 12 at (-0.1475, -0.6665, 0.1475) pi
   half-gap 0.45680 x 12 at (0.0718, -0.0718, 0.9926) pi
   half-gap 0.69519 x 4 at (-0.3008, -0.3008, -0.3008) pi
   half-gap 0.76239 x 6 at (-1.0000, 0.1985, -1.0000) pi
-  half-gap 0.97525 x 6 at (-0.2738, -0.0000, -0.0000) pi
-  half-gap 1.19015 x 4 at (0.2583, -0.2583, -0.2583) pi
+  half-gap 0.90306 x 6 at (0.0832, -0.0000, -0.0469) pi
+  half-gap 0.90308 x 5 at (-0.0466, 0.0833, -0.0000) pi
   g_f = 0.11104 (the minima 0.11104, the spheres inf)
-  strips: through the minima 0.06864 (4 not converged); the 3 x 48^2 family smallest 0.06873, 1 % 0.1316, median 0.5006 (6792 lines, 120 not converged); through the 20 ridge points 1.21687 (52 not converged); delta 0.06864
+  of the exterior's minima 0 lie on a core's sphere and 64 off them; the strip through those off them 0.06864
+  strips: through the minima 0.06864 (15 not converged); the 3 x 48^2 family smallest 0.06873, 1 % 0.1316, median 0.5006 (6792 lines, 120 not converged); through the 20 ridge points 1.21687 (52 not converged); delta 0.06864
   grid: N = 288, N' = 256, N'' = 224
   points: exterior N^3 = 2.3888e7, N'^3 = 1.6777e7, N''^3 = 1.1239e7
   G-Z3 forecast: 1.98e-6 at N'' = 224, 2.35e-7 at N' = 256, 2.77e-8 at N = 288
 G-Z8 (i), the exterior: g_f = 0.11104; r_c = max(0.1, 2 g / 3) = 0.1000; bar 0.99 g = 0.10993; denominator bound 1 / (2 sin(0.99 g)) = 4.5574
+ridges: 0 of HAND-1's 20 points lie in a ball's core (left out below)
 ridges: 20 points; smallest half-gap 1.2583; smallest half-gap minus the bound 3.454e-6 (>= -1e-12); smallest bound 1.2578 (>= 0.95, else held by the strip); half-gap >= g_f: true
 max |d_j m| on a 64^3 grid: 1.73159 at (-0.9844, -0.3281, -0.5781) pi; the series-side stencil bound 0.5 max |d_j m| 2^-10 = 8.455e-4 (< 1e-3: true)
 the origin's gap law: half-gap at |k| = 0.1 over 4,000 directions 0.30012 to 0.30029 (3 |k| = 0.30000); largest |half-gap - 3 |k|| / 3 |k| out to |k| = 0.27: the minimum over directions 1.415e-3, every direction 5.369e-3

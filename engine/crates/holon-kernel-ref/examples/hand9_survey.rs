@@ -10,7 +10,7 @@
 //!
 //!   cargo run --release -p holon-kernel-ref --example hand9_survey -- <K9|K10|K11|F0> [lam] [--no-balls]
 //! `--no-balls` runs the exterior with no node left out (the check on F0: HAND-6's `0.11104` and `0.0687`).
-use holon_unify::hand6::{cos_omega, gap_minima_f, grids, half_gap_f, mass, node_velocity, ridge_bound_f, strip_at_f, torus_r, Form};
+use holon_unify::hand6::{GapMin, cos_omega, gap_minima_f, grids, half_gap_f, mass, node_velocity, ridge_bound_f, strip_at_f, torus_r, Form};
 use std::f64::consts::PI;
 
 fn add(a: [f64; 3], b: [f64; 3]) -> [f64; 3] { [a[0] + b[0], a[1] + b[1], a[2] + b[2]] }
@@ -140,8 +140,51 @@ fn main() {
 
     // ---- the exterior: minima off the origin, the cores left out, and each core's sphere
     let mins_all = gap_minima_f(form, lam, 60, 0.3);
-    let mins: Vec<_> = mins_all.iter().copied().filter(|m| !in_core(m.k)).collect();
-    println!("G-Z0: {} minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished; {} outside the balls' cores", mins_all.len(), mins.len());
+    // the exterior's own minima: the 60^3 grid with the cores' points left out, each local minimum polished by the same
+    // pattern search with every step into a core or into |k|_T <= 0.3 refused (a minimum on a core's sphere is found so)
+    let mins: Vec<GapMin> = {
+        let n = 60usize;
+        let h = 2.0 * PI / n as f64;
+        let at = |i: usize| -PI + (i as f64 + 0.5) * h;
+        let out_of = |k: [f64; 3]| torus_r(k) <= 0.3 || in_core(k);
+        let mut vals = vec![f64::INFINITY; n * n * n];
+        for i in 0..n { for j in 0..n { for l in 0..n {
+            let k = [at(i), at(j), at(l)];
+            if !out_of(k) { vals[(i * n + j) * n + l] = hg(k); }
+        } } }
+        let idx = |i: isize, j: isize, l: isize| -> usize { let m = n as isize; ((((i + m) % m) * m + (j + m) % m) * m + (l + m) % m) as usize };
+        let mut out: Vec<GapMin> = Vec::new();
+        for i in 0..n as isize { for j in 0..n as isize { for l in 0..n as isize {
+            let v = vals[idx(i, j, l)];
+            if !v.is_finite() { continue; }
+            let mut is_min = true;
+            'nb: for di in -1..=1 { for dj in -1..=1 { for dl in -1..=1 {
+                if (di, dj, dl) != (0, 0, 0) && vals[idx(i + di, j + dj, l + dl)] < v { is_min = false; break 'nb; }
+            } } }
+            if !is_min { continue; }
+            let (mut k, mut fv, mut step) = ([at(i as usize), at(j as usize), at(l as usize)], v, h / 2.0);
+            while step > 1e-12 {
+                let mut moved = false;
+                for d in 0..3 { for sg in [1.0, -1.0] {
+                    let mut kt = k;
+                    kt[d] += sg * step;
+                    if out_of(kt) { continue; }
+                    let ft = hg(kt);
+                    if ft < fv { k = kt; fv = ft; moved = true; }
+                } }
+                if !moved { step *= 0.5; }
+            }
+            let kw = [wrap(k[0]), wrap(k[1]), wrap(k[2])];
+            if !out.iter().any(|m| (0..3).all(|d| wrap(m.k[d] - kw[d]).abs() < 1e-6)) { out.push(GapMin { k: kw, gap: fv }); }
+        } } }
+        out.sort_by(|a, b| a.gap.total_cmp(&b.gap));
+        out
+    };
+    println!("G-Z0: {} minima of the half-gap off the origin (|k|_T > 0.3) on a 60^3 grid, polished, the balls' cores in; {} minima of the exterior (the cores left out, steps into a core refused)", mins_all.len(), mins.len());
+    for m in mins.iter().take(8) {
+        let near = balls.iter().map(|b| (torus_r(sub(m.k, b.c)) / b.big_r, b.i)).fold((f64::INFINITY, 0), |x, y| if y.0 < x.0 { y } else { x });
+        println!("    exterior minimum {:.5} at ({:.4}, {:.4}, {:.4}) pi; nearest ball node {} at r_n / R_n = {:.4}", m.gap, m.k[0] / PI, m.k[1] / PI, m.k[2] / PI, near.1, near.0);
+    }
     let mut shown: Vec<f64> = Vec::new();
     for m in &mins {
         let g = (m.gap * 1e5).round() / 1e5;
@@ -174,6 +217,20 @@ fn main() {
     println!("  g_f = {g:.5} (the minima {g_min:.5}, the spheres {g_sph:.5})");
 
     // strips through the minima
+    let on_sphere = |k: [f64; 3]| balls.iter().any(|b| (torus_r(sub(k, b.c)) / b.big_r - 0.5).abs() < 1e-6);
+    let mut s_off = f64::INFINITY;
+    let mut n_off = 0usize;
+    for m in mins.iter().filter(|m| !on_sphere(m.k)) {
+        n_off += 1;
+        for d in 0..3 {
+            let mut p = m.k;
+            let t0 = p[d];
+            p[d] = 0.0;
+            let x = strip_at_f(form, lam, p, d, t0);
+            if x.is_finite() { s_off = s_off.min(x); }
+        }
+    }
+    println!("  of the exterior's minima {} lie on a core's sphere and {n_off} off them; the strip through those off them {s_off:.5}", mins.len() - n_off);
     let mut s_min = f64::INFINITY;
     let mut failed = 0usize;
     for m in &mins {
@@ -243,7 +300,9 @@ fn main() {
         println!("G-Z8 (i), ball of node {}: 0.99 g_n = {:.6e}; bound 1 / (2 sin(0.99 g_n)) = {:.4e}", b.i, 0.99 * b.g, 1.0 / (2.0 * (0.99 * b.g).sin()));
     }
     let (mut worst_excess, mut bmin, mut hgmin) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
-    for k in &rp {
+    let rp_in = rp.iter().filter(|k| in_core(**k)).count();
+    println!("ridges: {rp_in} of HAND-1's 20 points lie in a ball's core (left out below)");
+    for k in rp.iter().filter(|k| !in_core(**k)) {
         let h = hg(*k);
         let b = ridge_bound_f(form, lam, *k);
         worst_excess = worst_excess.min(h - b);
@@ -251,7 +310,7 @@ fn main() {
         hgmin = hgmin.min(h);
     }
     println!("ridges: {} points; smallest half-gap {:.4}; smallest half-gap minus the bound {:.3e} (>= -1e-12); smallest bound {:.4} (>= 0.95, else held by the strip); half-gap >= g_f: {}",
-        rp.len(), hgmin, worst_excess, bmin, hgmin >= g);
+        rp.len() - rp_in, hgmin, worst_excess, bmin, hgmin >= g);
 
     // ---- max |d_j m| on a 64^3 grid (central differences at 1e-5) and the series-side stencil bound
     let ng = 64usize;

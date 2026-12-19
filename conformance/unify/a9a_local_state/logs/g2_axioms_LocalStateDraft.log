@@ -1,4 +1,4 @@
-# print_axioms.sh CIRISHolon/LocalStateDraft.lean  start 2026-12-19 03:49:38 -0600
+# print_axioms.sh CIRISHolon/LocalStateDraft.lean  start 2026-12-19 06:07:18 -0600
 warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
 'CIRISHolon.LocalStateDraft.card_carried_perWalker' depends on axioms: [propext, Quot.sound]
 'CIRISHolon.LocalStateDraft.card_carried_perSite' depends on axioms: [propext, Quot.sound]
@@ -111,4 +111,4 @@ warning: manifest out of date: git revision of dependency 'mathlib' changed; use
  sorryAx,
  Classical.choice,
  Quot.sound]
-# exit 0  end 2026-12-19 03:49:56 -0600  wall 18 s
+# exit 0  end 2026-12-19 06:07:38 -0600  wall 20 s

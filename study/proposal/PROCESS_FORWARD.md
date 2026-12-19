@@ -183,8 +183,7 @@ The paper is a blueprint of the repository, not a second account of it.
   and carries a second tag, test open, registered or read.
 
 *Incident: `papers/one_walk/one_walk.tex` was written this way; its records (`study/forward/paper.clean/`) are made
-from the markers by code, and a test reports every result's standing from them. On branch `tools/owed-tests`
-(`01b49171`) the same generator writes 51 owed-test records, and `--owed` lists them grouped as math, computation and
+from the markers by code, and a test reports every result's standing from them. On main, the same generator writes 51 owed-test records, and `--owed` lists them grouped as math, computation and
 measurement.*
 
 ## Where this comes from

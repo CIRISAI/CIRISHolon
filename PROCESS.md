@@ -118,7 +118,7 @@ value, or what a gate counts as caught)? If yes, its title says so and it goes t
 | Study's record checker | `python3 ../CIRISStudy/format/study.py check study/forward/<experiment>/held` |
 | The forward workflow (stages plan, run, conclude, learn) | `study/workflows/study-forward.js` |
 | Evidence tool (always `--no-write` on another's store) | `node tools/evidence/graph.mjs --no-write --tree main=. --plan-tree . VIEW` |
-| Views | `--goals`, `--milestones`, `--path`, `--weak`, `--task ID --brief`, `--paper papers/one_walk/one_walk.tex`, `--appendix papers/one_walk/one_walk.tex`, `--predictions`; `--owed` on branch `tools/owed-tests` (`01b49171`) |
+| Views | `--goals`, `--milestones`, `--path`, `--weak`, `--task ID --brief`, `--paper papers/one_walk/one_walk.tex`, `--appendix papers/one_walk/one_walk.tex`, `--predictions`, `--owed` |
 | The paper's records and colours in one step | `tools/evidence/paper_statements.sh` |
 | Tool tests | `TMPDIR=<scratch> node tools/evidence/test.mjs` |
 

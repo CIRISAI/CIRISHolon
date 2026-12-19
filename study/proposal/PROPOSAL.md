@@ -128,7 +128,7 @@ Each addition is for a case the forward records met and wrote in free text, wher
 
 | Addition | The case that needed it | Today's workaround |
 |---|---|---|
-| **An owed test**: a `question` statement, strength `open`, with a `tests` link to the result it decides, and labelled fields `what`, `confirms`, `kills`, `decided_by`, `registered`, a `group` (`math`, `computation`, `measurement`) and a `state` (`open`, `registered`, `read`). A `tests` link from an open question is not support, and an open test turns nothing amber or red | the 51 owed-test records `paper.clean.test.*` on branch `tools/owed-tests` (`01b49171`), one for each identification, each prediction not yet compared, Conjecture 2.32 and the owed parts of Computations C.6 and C.7; the `--owed` view groups them, and each identification keeps thick green with a second tag, test open, registered or read; also B16a's tolerance F (`cone.b16a.quantitative.owed.tolerance_f`) and CIRISOntology's `promote` | Study's existing `tests` relation, with the five fields as labelled sentences in `when` and the group and state in `native.label`; a `tests` link from one had lent its proof grounds to the result it tests, and turned Computation C.7 thick green, until a rule in `owed.mjs` stopped it |
+| **An owed test**: a `question` statement, strength `open`, with a `tests` link to the result it decides, and labelled fields `what`, `confirms`, `kills`, `decided_by`, `registered`, a `group` (`math`, `computation`, `measurement`) and a `state` (`open`, `registered`, `read`). A `tests` link from an open question is not support, and an open test turns nothing amber or red | the 51 owed-test records `paper.clean.test.*` on main (`358b66d7`), one for each identification, each prediction not yet compared, Conjecture 2.32 and the owed parts of Computations C.6 and C.7; the `--owed` view groups them, and each identification keeps thick green with a second tag, test open, registered or read; also B16a's tolerance F (`cone.b16a.quantitative.owed.tolerance_f`) and CIRISOntology's `promote` | Study's existing `tests` relation, with the five fields as labelled sentences in `when` and the group and state in `native.label`; a `tests` link from one had lent its proof grounds to the result it tests, and turned Computation C.7 thick green, until a rule in `owed.mjs` stopped it |
 | **`decided_by`** on any statement of strength `open` or `wager`, not only an owed test: the measurement that will settle it | Prediction 5.1, whose record puts "Decided by: the first result stating the ratio at 0.5 % or better" inside `says`; DE-NU-1's reference release and 365-day window | in `says` and `when` |
 | **Ground role `replay`**: a run made again whose outputs equal the first, with `how` saying what was compared (bytes, a digest) | `paper.clean.comp.c_1` names two runs with `how` "replay: ... byte-equal (cmp)"; the tool's `replayOf` reads that word | role `run`, with "replay" as the first word of `how` |
 | **A form for `sealed_by`** when `sealed` is `before`: `{"freeze": place at the freeze commit, "audit": run, "reads": [{"by", "model", "verdict", "ref"}]}` | A9a's freeze at `2082dcf2` after six readings; `found.a9a.local_state_2.run.freeze_check` records the freeze as a fact about a file, and the reads are only in the commit message | a separate statement, and prose |
@@ -144,7 +144,7 @@ Two rules to add to the text:
 - Under **Link and Use**, for `tests` (already in Study's relation list, used here with a new case): "**A `tests` link
   from a `question` held open is an owed test of the record it names.** It lends that record nothing: no proof or run
   of the question's counts toward it, and it turns nothing against it." The case: the 51 owed-test records of
-  `tools/owed-tests` (`01b49171`), and Computation C.7, which turned thick green through such a link before
+  main (`358b66d7`), and Computation C.7, which turned thick green through such a link before
   `owed.mjs` refused it.
 - Under **Still weak**, replace "**`chance` belongs in the stake.** The situation language's stake lists the possible
   answers and has no place for how likely each one is. Until it does, the comparison copies the number." with: "A
@@ -187,7 +187,7 @@ them on CIRISHolon and on one more repository before they move.
 Bring `study/workflows/study-forward.js` with them: it refuses its `run` stage without a freeze commit, and every
 handoff is a record Study's checker reads.
 
-**Owed tests:** `tools/evidence/owed.mjs` and the `--owed` view (branch `tools/owed-tests`, `01b49171`) read the
+**Owed tests:** `tools/evidence/owed.mjs` and the `--owed` view (on main) read the
 owed-test records back: `--paper` prints a test line and tag under each identification and prediction, and `--owed`
 lists every owed test grouped as math, computation and measurement. They move with the other general modules.
 

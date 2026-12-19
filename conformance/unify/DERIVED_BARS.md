@@ -271,6 +271,164 @@ What would make one false: two rules of a gate sharing an error, which each gate
 dropped. Here `B`, `x*`, `2w`, the strip clause and the floors of A5 are derived; `0.95`, `0.02`, the `0.1` floor of
 A4, the `12` of G-BALL and the separators of A6 drop with no number in their place.
 
+## 11. The rulings, questioned
+
+At the research lead's word, "Question all those rulings": every rule of the speed lane's instrument made today, by the
+lead or by team-lead on the lead's behalf, asked whether the spine or a derivation on the record forces it. Cost is no
+argument here: the reads are to run on a WebGPU kernel.
+
+| # | ruling | verdict | by, or what replaces it |
+|---|---|---|---|
+| A1 | HC1 A1: G-RANGE-F's `0.25` dropped | FORCED | the bar's rounding bound holds at any `F_min > 0` (`NU_DOSE1_AMEND5.md`:39-40) |
+| A2 | `T = 171`, window `22..171` | UNSUPPORTED | inherited arithmetic: `171 = ceil(512/3)`, `22 = ceil(171/8)` from NU-DOSE-1's weak dose; replace by a settling rule |
+| A3 | G-RANGE-F reduced to `F_min > 0` | FORCED | `ln F` and `1/F_min` need `F > 0` |
+| A4 | line C reads the slope `G` on a settled carrier | UNSUPPORTED | no Lean statement speaks of a slope; the take is `L = -ln F` (amendment 1 section 1); read `L` past settling |
+| B1 | HAND-9 A1: G-K2 in the record's printed form | DERIVED BUT WITH A CHOICE | derived bound `h + 1e-14`; the exact print is stricter than the derivation |
+| B2 | G-Z0's `0.05` dropped; G-Z0 removed | FORCED; DERIVED | the gap enters only through the strip and G-Z8's denominators; an unconvictable gate is no gate |
+| B3 | the exterior leaves the balls' interiors to the balls | DERIVED BUT WITH A CHOICE | the core cut `R_n/2`; replace by each zero weighted by its partition factor |
+| B4 | `delta = 0.02888`, `N = 640` through `17.5` | UNSUPPORTED (the `17.5`) | section 2: `N = 576` at `b`, `512` at `B` |
+| B5 | the ball cut `0.1` | NO PHYSICAL CONTENT | section 4 |
+| B6 | `h_max = 2^-11` | DERIVED BUT WITH A CHOICE | no stencil straddles `phi1`'s branch; the choice: move `h`, not the branch |
+| B7 | exterior grid plus node balls | DERIVED BUT WITH A CHOICE | one valid quadrature; a threshold-free one exists (below) |
+| C1 | codes `12`, `13` | CONVENTION, NO EFFECT | labels |
+| C2 | keep `((3 - lam) + lam cos x)/3`; `lam` in the vertex numerators | FORCED | `CompoundKeep.hopFactor` (CompoundKeep.lean:123), `ReadLeak.leak` (:33), `half_leak` (:27); the chain rule |
+| C3 | the strength within the read, not a multiplier | FORCED | a fresh read turned `theta` takes `1 - cos 2 theta` (`NuShareStrength.strength`, :32; `ReadWidth.record_overlap`, :35), so each hop's leak scales by it |
+| C4 | G-IN1's bar | DERIVED | first-order rounding bounds; products of two first-order terms under `3e-27` |
+| C5 | `lam > 1` refused at `12`, `13` | FORCED | `CompoundKeep.factor_ge` (:128) and `ln_k`'s domain `[1/3, 3]` |
+| D1 | light and the electron on the processor path | CONVENTION, NO EFFECT | the same WebAssembly kernel; on HAND-8 the processor equals the card in every field |
+| D2 | "bits certify a read" | DERIVED BUT WITH A CHOICE | bits certify the implementation against its referee; the value's accuracy is the resolution gates' |
+
+### A1. The `0.25` dropped
+
+The bar `z_G = c_T (30 n + 15) eps / F_min` comes from rounding moving `ln F(t)` by at most `n eps t / F_min` over
+`F >= F_min`; it holds at every `F_min > 0`. The `0.25` entered NU-DOSE-1 amendment 4 with no derivation. Dropping it
+is forced by the bar's own form. Seen first: `0.249302`, the third pair's least `F` at `lambda_3`. The ruling turned a
+NOT-READ into a read and could select neither MINUS nor PLUS: no `Delta` existed.
+
+### A2. `T = 171` and the window `22..171`
+
+No theorem gives them. NU-DOSE-1 set `T = 512` frames and the window `64..512` (`T/8` to `T`) for one frame repeated at
+a weak dose, `h = 2/512`, where `F` falls as one exponential and the first eighth is the transient
+(`NU_DOSE1_STAKE.md`:51, :63). KEPT-READ-1 carried it to beats, `171 = ceil(512/3)`, and HOP-READ-1 and this stake
+copied it. On the F carriers at `lambda_3` the series levels off: C1's members hold `F = 0.938534` and `0.264706` at
+beats 171 and 172 alike. The derived replacement reads the level take: `T` is the first beat past which
+`|L(t + 1) - L(t)| <= z_L` a beat holds on every staked series to the end of a fixed horizon, with the horizon stated
+and the stationarity printed.
+
+### A3. G-RANGE-F at `F_min > 0`
+
+Forced: `ln F` is taken and the bar divides by `F_min`. Its plant (a start set to zero) is nonzero in `F`.
+
+### A4. The slope on a carrier that settles
+
+**What the Lean says.** `NuThirdRead.Rows` (NuThirdRead.lean:52-60) carries `Delta` as a measured row and
+`takes_with` (:62) reads its sign against a bar: Lean takes the rule "the walk takes more from the member whose `G` is
+larger" from the stake and proves nothing about it. `ReadStack.fresh_two` (ReadStack.lean:66) says fresh readers
+multiply their overlaps, so a coherence falls at a constant rate a read. That gives a rate only while the member's
+fidelity follows one coherence. NU-DOSE-1's D-LAW is first order in the dose, where it does.
+
+**What the F carriers do.** At `lambda_3` one beat multiplies the plane-with-rest coherence by `c^30 = 6.67e-5` and the
+coherence between the plane's halves by `7.3e-39` (amendment 1 section 4): the read has taken what it takes within a
+beat or two, and the window measures what the walk then does with the populations. Read 1's own numbers show it:
+`G(+pi/4) = -7.35e-5`, a fidelity rising over the window. A negative take is not a take. M-FIXED-POINT-TRAJECTORY
+(`MISFITS.md`:28) names the fault: a trajectory read on a carrier at a fixed point of its dynamics.
+
+**Verdict and replacement.** The slope is unsupported on the F carriers. The record's own definition of the take is
+`L(t) = -ln F(t)` (amendment 1 section 1); the derived read is `Delta_L = L(T; -pi/4) - L(T; +pi/4)` past settling
+(A2), bar `2 z_L`. NU-DOSE-1's weak-dose `G` is its first-order limit as `lambda -> 0`.
+
+**What was seen.** Read 1 printed both: `Delta = +1.262e-4` and `Delta_L = +9.82e-5` against `2 z_L = 5.9e-10`, the
+same sign at all four strengths. Line C at `lambda_3` reads MINUS under either; F0 holds either way. The ruling to keep
+`G` was made before any `Delta` existed and could not favour a branch; the replacement moves no read taken.
+
+### B1. G-K2 in the record's printed form
+
+The record holds 13 significant digits; a value and its own print differ by up to the half unit `h`. The derived
+comparison is `|m - r| <= |m - v| + |v - r| <= 1e-14 + h` (`HAND9_AMEND1.md` section 3). The exact print match is
+stricter than that: a correct referee within `1e-14` of a cell edge prints differently, and the nearest of the 72 lies
+`1.3e-16` from an edge. The choice: exact form over the derived bound. Seen first: `3.705e-14` red, and 72 of 72
+equal in print. It gates the mass against its record and no branch of `d`.
+
+### B2. G-Z0's `0.05`, and G-Z0 removed
+
+The read takes the gap through two places: the strip, which sets the grid, and G-Z8 (i)'s denominator bound. A floor
+on the gap protects neither: forced to drop. G-Z0 then held only the ridge clause, which P-Z0b no longer convicted once
+the cores' ridge points went to the balls; a gate no plant convicts is removed (M-CONTROL-CANNOT-FAIL). Under section 3
+the ridge lines join the strip family, which is construction, not a gate. Seen first: `g_f = 0.03849`, which the
+frozen G-Z0 read NOT READ. The ruling decided read against not read, with no value of `d`.
+
+### B3. The exterior leaves the balls' interiors to the balls
+
+The exterior integrand is `(1 - psi_O - sum_n psi_n) S`. A complex zero of `S` aliases into the grid weighted by that
+factor at the zero. `1 - psi_n` is `erfc(4.5)/2 = 9.8e-11` at a node, and `1/2` on the core's sphere `r_n = R_n/2`.
+Dropping a zero in the core is derived near the node and not near the sphere: the cut at `R_n/2` is the choice. The
+derived rule weighs each zero: the forecast is `sum_z w_z P_z e^(-delta_z N)`, `w_z = 1 - psi` at the zero, and `N`
+meets light's grid share with no core cut. Seen first: both surveys, `delta = 0.00299` with every zero counted and
+`0.02888` with the core's dropped. The ruling was made with the grid's size known, which this section does not accept
+as a ground; under the weighted rule the survey is rerun on the referee.
+
+The stake writes `psi_n` as "HAND-6's partition with its proportions". HAND-6's is a width of `R/18` (`0.05` at
+`R = 0.9`); `psi_n`'s is `R_n/9`. The words are wrong, and `R_n/9` is the better width. The partition's two errors are
+the leak at the centre, `erfc(R/(2 sigma))/2`, and its spectrum at the grid, `e^(-sigma^2 N^2 / 4)`. They balance at
+`sigma* = (R/N)^(1/2)`: `R/9.2` at `R = 0.147`, `N = 576`, and `R/12` at `R = 0.25`. At `R/18` the spectrum at
+`R = 0.147`, `N = 576` is `3.9e-3`.
+
+### B6. `h_max = 2^-11`
+
+The second difference divides by `h^2` whatever its two branches of `phi1` disagree by. So no stencil straddles
+`|z| = 1e-3` (`SPEC_HAND5.md`:107). The bound `|z| <= 0.5 max |d_j m| h` with the continuum bound `3.2010`, a Lipschitz
+bound over the grid, gives `7.8e-4` at `2^-11`. Derived. The choice: shrink `h` on forms 9 to 11 rather than move the
+branch point or carry the jet in the series form everywhere. The step-halved line halves it as before.
+
+### B7. Is the partition forced
+
+No. It is one quadrature among several, and its thresholds (`0.1`, `R_n`, the core cut, `r_0`) come from a survey.
+A formulation where the integrand's analytic structure sets the quadrature and its bound directly:
+
+1. **The nodes are given by the spine.** `NoLogAtOne.rep` and `ConeCount` list the 36 nodes; `MirrorCarrier.node_carrier`
+   (MirrorCarrier.lean:67) gives each node's carrier `s mix(m)`, gapped exactly when `sin m != 0` (`WilsonRead.gap_iff`,
+   WilsonRead.lean:56), and the node's velocity matrix gives its cone. Each node's complex zero lies at the strip
+   `delta_n = dist(m_n, pi Z) / v_n` in the cone's form, with no search.
+2. **Subtract each node's cone.** The massive cone's static response has a closed form (HAND-6's review, item 3:
+   `S_phi = (E^2 - k_e^2)/(2 E^5)` and the link's `E^-7` part). Subtract `chi_n S_n^cone` at every node, `chi_n` a smooth
+   periodic cutoff, and integrate each subtracted piece in node-centred coordinates, where it is a one-dimensional
+   radial integral of a known function.
+3. **The trapezoid theorem sets `N`.** For a periodic function analytic in a strip of half-width `a` and bounded there by
+   `M`, the trapezoid rule's error is at most `2 M / (e^(a N) - 1)` in each direction (Trefethen and Weideman, SIAM Review
+   56 (2014), theorem 3.2). The remainder `S - sum chi_n S_n^cone` keeps the zeros' places with their strength cut by
+   two orders in the gap, so `M(a)` at `a < min delta_n` comes from the cone forms.
+
+That leaves no threshold: every node is subtracted, and `N` follows from the theorem. Its choices are the cutoff
+`chi_n`, the strip `a`, and the order of the subtraction, each with a derived error term. The resolution gates read it
+as they read the present layout. Owed: the cone forms on the four-band carrier with a mass gradient (HAND-6 section 5's
+4 by 3 velocity matrix at `(pi - theta) eps`), and the theorem's statement in Lean.
+
+### C. `SPEC_HAND9_MASS` amendment 1 (f965259e)
+
+- **The keep and the vertices (C2).** `CompoundKeep.hopFactor lam k t = 1 - lam * leak k t` (CompoundKeep.lean:123),
+  `leak = (2/3) sin^2(x/2)` (ReadLeak.lean:33), `sin^2(x/2) = (1 - cos x)/2` (`half_leak`, :27): the keep is
+  `((3 - lam) + lam cos x)/3`. Differentiating `-ln r_t` puts `lam` in every numerator that carries the leak's
+  derivative. Forced.
+- **Within the read (C3).** A fresh read turned `theta` keeps the overlap `cos 2 theta` of its two records
+  (`ReadWidth.record_overlap`, :35), so it takes `lambda = 1 - cos 2 theta` (`NuShareStrength.strength`, :32) of each hop's
+  off-axis coherence. The leak then scales hop by hop, which is `hopFactor`. A multiplier on the compounded mass is a
+  different carrier below `1`: forced against it, and G-IN1 with P-IN1 (`0.054` at `(pi/3) e_a`) tells them apart.
+- **G-IN1's bar (C4).** The sum of each operation's rounding at first order, with the record's `l1_sincos` and `ln_k`
+  bounds. Derived; the model's one choice, first order, leaves under `3e-27`.
+- **The range (C5).** Every keep at `lam <= 1` is at least `1/3` (`factor_ge`, :128), so every ratio `ln_k` takes is in
+  `[1/3, 3]`. Forced.
+- **The codes (C1).** Labels; no effect.
+
+### D. The venue
+
+- **D1.** The processor path runs the same WebAssembly kernel G-K0 certifies against the referee. B1's replay of HAND-8
+  gave the card's lines in every field but threads and seconds. The venue changes no bit: no effect on the outcome.
+- **D2. "Bits certify a read."** Bit equality certifies that the instrument computes what the referee specifies, in
+  the order it specifies. It certifies nothing about how near that is to the integral: that is G-Z3, G-BALL and the
+  step halving. **For the WebGPU kernel:** WGSL's core has no 64-bit float. Bit equality with an `f64` referee needs
+  `f64` emulated exactly in integer operations, or the certification becomes a derived error bound against the
+  referee, as G-IN1's is. Which one is a ruling owed before the port's first gate.
+
 ## 10. Lean
 
 `lean/CIRISHolon/DerivedBars.lean`, registered in `lean/CIRISHolon.lean` after `EndToEnd`. Unchecked here; owed:

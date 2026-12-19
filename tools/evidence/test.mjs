@@ -753,14 +753,16 @@ test("--task: the relational three as the stake names them and as the reviewers'
   const mk = (E, stake, extra = []) => [
     { type: "statement", id: `${E}.c`, kind: "choice", says: "The reader is typed. M-READER-LEFT-OUT is not discharged: the type is empty.", about: { what: "m", name: "c" }, when: "x", found: E.endsWith("_2") ? "2026-12-19" : "2026-12-18", grounds: [{ role: "source", ref: place(stake) }], _experiment: E },
     { type: "use", id: `${E}.u`, statement: { record: "old.s" }, task: "GANTT.md A9a: x", role: "premise", why: "x", _experiment: E }, ...extra];
-  const recs = [...mk("found.a9a.local_state", "S1_STAKE.md"), ...mk("found.a9a.local_state_2", "S2_STAKE.md"), { type: "statement", id: "old.s", says: "old", about: { what: "m", name: "o" }, when: "x", grounds: [] }];
+  const vac = { type: "statement", id: "found.a9a.local_state_2.v", kind: "fact", says: "The gate answering M-JOINT-NOT-MEASURED is vacuous: it reads one reader.", about: { what: "m", name: "v" }, when: "x", grounds: [], _experiment: "found.a9a.local_state_2" };
+  const recs = [...mk("found.a9a.local_state", "S1_STAKE.md"), ...mk("found.a9a.local_state_2", "S2_STAKE.md", [vac]), { type: "statement", id: "old.s", says: "old", about: { what: "m", name: "o" }, when: "x", grounds: [] }];
   const m = fakeModel(recs);
   for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
   const q = buildTask({ m, t: "A9a", tree: tt, config: {} });
   assert.deepEqual(q.experiments.map((e) => [e.id, e.supersededBy || null]), [["found.a9a.local_state_2", null], ["found.a9a.local_state", "found.a9a.local_state_2"]]);
   const t = renderTask(q).join("\n");
   assert.match(t, /M-READER-LEFT-OUT: named in the stake, with a discharge; reviewers: not discharged \(1 record/);
-  assert.match(t, /M-JOINT-NOT-MEASURED: not named; reviewers: no objection on record/);
+  assert.match(t, /M-JOINT-NOT-MEASURED: not named; reviewers: vacuous \(1 record: found\.a9a\.local_state_2\.v\)/);
+  assert.doesNotMatch(t, /M-JOINT-NOT-MEASURED: not named; reviewers: not discharged/);
   assert.doesNotMatch(t, /answered/);
 });
 

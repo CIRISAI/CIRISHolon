@@ -141,9 +141,13 @@ export function buildTask({ m, t, tree, config, legs = null }) {
     const fwdRoot = m._g.fwd && m._g.fwd.root;
     const nal = fwdRoot && fs.existsSync(path.join(fwdRoot, e, cfg.needs_another_look || "NEEDS_ANOTHER_LOOK.tsv")) ? fs.readFileSync(path.join(fwdRoot, e, cfg.needs_another_look || "NEEDS_ANOTHER_LOOK.tsv"), "utf8").split("\n").slice(1).filter(Boolean) : [];
     const reviewers = Object.fromEntries(RELATIONAL_MISFITS.map((mid) => {
-      const hits = rs.filter((r) => { const txt = `${r.says || ""} ${r.when || ""} ${r.because || ""} ${r.why || ""}`; return txt.split(/(?<=[.;])\s+/).some((sen) => sen.includes(mid) && /not discharged|is repeated|repeats? it|repeated under|refused|not answered|cannot|vacuous|does not|fails?\b/i.test(sen) && !/chosen to answer|to answer M-|answers? M-/i.test(sen)); }).map((r) => r.id);
+      // each record with the word its sentence uses ("vacuous", "not discharged", "refused", ...), printed as written
+      const WORD = /not discharged|is repeated|repeats? it|repeated under|refused|not answered|cannot|vacuous|does not|fails?\b/i;
+      const found = rs.map((r) => { const txt = `${r.says || ""} ${r.when || ""} ${r.because || ""} ${r.why || ""}`; const sen = txt.split(/(?<=[.;])\s+/).find((x) => x.includes(mid) && WORD.test(x) && !/chosen to answer|to answer M-|answers? M-/i.test(x)); return sen ? { id: r.id, word: WORD.exec(sen)[0].toLowerCase().replace(/^(is repeated|repeats? it|repeated under)$/, "repeated").replace(/^fail$/, "fails") } : null; }).filter(Boolean);
+      const hits = found.map((x) => x.id);
+      const words = [...new Set(found.map((x) => x.word))].map((w) => ({ word: w, records: found.filter((x) => x.word === w).map((x) => x.id) }));
       const rows = nal.filter((l) => l.includes(mid)).length;
-      return [mid, { records: hits, nalRows: rows }];
+      return [mid, { records: hits, words, nalRows: rows }];
     }));
     return { id: e, records: rs.length, kinds: Object.entries(rs.reduce((a, r) => { const k = r.type === "statement" ? r.kind : r.type; a[k] = (a[k] || 0) + 1; return a; }, {})).map(([k, n]) => `${n} ${k}`).join(", "),
       state: cmps.length || runs ? `run: ${cmps.length} comparisons (${cmps.filter((c) => c.sealed === "before").length} sealed before; ${cmps.filter((c) => c.match === "met").length} met at most, ${cmps.filter((c) => c.match === "missed").length} missed)` : "planned, not run",
@@ -184,7 +188,7 @@ export function renderTask(q) {
       if (ls.groups.length > 6) L.push(`      (+${ls.groups.length - 6} more headings)`);
     }
     L.push("    the relational three (the tool cannot judge a discharge; it reports what the stake and the reviewers' records say):");
-    for (const r of ls.relational) { const rv = e.reviewers ? e.reviewers[r.id] : { records: [], nalRows: 0 }; L.push(`      ${r.id}: ${r.answered === null ? "stake not read" : r.answered ? "named in the stake, with a discharge" : r.named ? "named in the stake, no discharge beside it" : "not named"}; reviewers: ${rv.records.length ? `not discharged (${rv.records.length} record${rv.records.length === 1 ? "" : "s"}: ${rv.records.slice(0, 2).join(", ")}${rv.records.length > 2 ? ", …" : ""})` : "no objection on record"}${rv.nalRows ? `; ${rv.nalRows} row(s) of NEEDS_ANOTHER_LOOK.tsv name it` : ""}`); }
+    for (const r of ls.relational) { const rv = e.reviewers ? e.reviewers[r.id] : { records: [], nalRows: 0 }; L.push(`      ${r.id}: ${r.answered === null ? "stake not read" : r.answered ? "named in the stake, with a discharge" : r.named ? "named in the stake, no discharge beside it" : "not named"}; reviewers: ${rv.records.length ? (rv.words || [{ word: "not discharged", records: rv.records }]).map((x) => `${x.word} (${x.records.length} record${x.records.length === 1 ? "" : "s"}: ${x.records.slice(0, 2).join(", ")}${x.records.length > 2 ? ", …" : ""})`).join("; ") : "no objection on record"}${rv.nalRows ? `; ${rv.nalRows} row(s) of NEEDS_ANOTHER_LOOK.tsv name it` : ""}`); }
     L.push(`    lesson records: ${e.lessonStatements.length} statements of kind lesson, ${e.lessonUses.length} uses as lesson`);
   }
   return L;

@@ -13,7 +13,7 @@ import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
-import { parsePage2, identificationOf, compareChain } from "./chain2.mjs";
+import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
 import { cutWords, fitWords, buildBrief, renderBrief } from "./brief.mjs";
 import { taskPicture, lanePicture, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -650,6 +650,23 @@ test("pictures: red, amber and green are used for strength marks only, each doub
   const over = picture(v, { claims: { legs: true, rules: [["thick green", "x"], ["amber", "y"], ["red", "z"], ["grey", "w"]], items: W.legs.map((l) => ({ line: 1, claim: l.claim, class: "c", verdict: l.colour, tasks: l.tasks, identified: l.identified, width: 1 })), counts: {}, provedIdentified: 1 } }).svg;
   assert.deepEqual(ragLeaks(over), []);
   assert.match(renderBrief(B).join("\n"), /TO REQUEST/);
+});
+
+test("--chain2: the Lean file maps each conjunct's Prop to the theorems its proof term cites, and each identification to its citations", () => {
+  const lean = ["def CoreProp : Prop :=", "    -- 1. the top speed", "    Step1 ∧", "    (∀ r : Fin 3, A.pos r = A.pos r) ∧", "    Step3", "",
+    "theorem chain_core : CoreProp := by", "  unfold CoreProp", "  have gg := Grp.link_gauge", "  exact ⟨step1_one_cell_per_frame, fun r => (CubeWalk.frame_in_cell r).2.2, ⟨gg.1, step3_thirds⟩⟩", "",
+    "structure Identifications where", "  /-- The top speed (`Step1`, `OffsetWalk.speed_bound`) is light. Tested by the cone (GANTT B13, B16). -/", "  topSpeedIsLight : Prop",
+    "  /-- The reader is one (STEELMAN line 75). Tested by HAND-9 (GANTT B2). -/", "  readerIsForced : Prop", ""].join("\n");
+  const L = parseLean2(lean);
+  assert.equal(L.conjuncts.length, 3);
+  assert.deepEqual(L.conjuncts[0].proof, ["step1_one_cell_per_frame"]);
+  assert.deepEqual(L.conjuncts[1].proof, ["CubeWalk.frame_in_cell"]);
+  assert.deepEqual(L.conjuncts[2].proof, ["Grp.link_gauge", "step3_thirds"]);
+  assert.deepEqual(L.ids.map((x) => [x.field, x.theorems, x.line]), [["topSpeedIsLight", ["step1_one_cell_per_frame", "OffsetWalk.speed_bound"], null], ["readerIsForced", [], 75]]);
+  const page = { leanParse: {}, identified: [{ field: "topSpeedIsLight", theorems: L.ids[0].theorems }, { field: "readerIsForced", theorems: [], line: 75 }] };
+  assert.equal(identificationOf(page, { claim: "steelman.l235.x", line: 235, tasks: [], theorems: ["StraightLine.step1_one_cell_per_frame"] }).field, "topSpeedIsLight");
+  assert.equal(identificationOf(page, { claim: "steelman.l75.y", line: 75, tasks: [], theorems: [] }).field, "readerIsForced");
+  assert.equal(identificationOf(page, { claim: "steelman.l9.top_speed_is_light", line: 9, tasks: [], theorems: [] }), null);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

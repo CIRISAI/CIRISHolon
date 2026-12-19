@@ -8,7 +8,7 @@ root="$(cd "$here/../../../.." && pwd)"
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$root/lean" || exit 2
 fail=0
-for p in IdFibre Const MeetTwo Closed; do
+for p in IdFibre Const MeetTwo Closed Deloc; do
   plant="$here/Refute$p.lean"; twin="$here/Refute${p}Twin.lean"
   out="$(lake env lean "$plant" 2>&1)"; pe=$?
   if printf '%s' "$out" | grep -q "declaration uses 'sorry'"; then pe=99; echo "Refute$p: uses sorry"; fi

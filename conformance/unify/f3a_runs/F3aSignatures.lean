@@ -12,6 +12,13 @@ Draft 3 (after a fourth reader): adds MEMBER's spread form local_contact_frame_t
 here from local_contact_frame_turn_iff, with its helpers pointKick, pointKick_hone, pointKick_iff and
 signKicks_kick_unique), rule LONE (lonePos, loneKernel, lone_kernel_eq, lone_frame_turn_iff: the lone control at
 one place), and G5(f) g5_member_spread_supp and G5(g) g5_lone_undriven. The draft-2 declarations are unchanged.
+Draft 4 (after a fifth reader: LONE and TAG are one fact): adds rule DELOC, delocal_frame_turn_iff (a contact that
+reaches one mode when zero and every mode but at most one when nonzero turns only when zero and undriven), with
+frameZ_axis1_re and frameZ_three_distinct (the frame values at (0,0,0), (1,0,0), (2,0,0), closed) and
+frame_undriven_iff (closed from affine_kick_iff); the two spreads lone_reach_dichotomy and meet_reach_dichotomy
+(owed) with the definition meetReach (the tagged coordinate, the partner's quantified away); and closes
+lone_frame_turn_iff and meet_frame_turn_iff here as instances of delocal_frame_turn_iff, and G5(h) g5_deloc_both.
+Their statements are unchanged; every draft-3 statement is unchanged.
 -/
 import CIRISHolon.ForcedThree
 import Mathlib.Data.ZMod.Basic
@@ -151,6 +158,98 @@ theorem local_contact_frame_turn_spread_iff {α : Type*} [Zero α] (g : Z3 → �
     exact (local_contact_frame_turn_iff (pointKick s) (pointKick_hone s) m).mpr
       ⟨s, hs, fun k k' => pointKick_iff s k k'⟩ k k' ((pointKick_iff s k k').mpr ((hiff k k').mp hk))
 
+/-! ## Rule DELOC (draft 4): a localised contact, applied once, spreads; a spread contact does not turn -/
+
+/-- The frame at a mode on the first axis: its real part is `cos (π j / 16)`. Closed here (draft 4). -/
+theorem frameZ_axis1_re (j : ℕ) (hj : j < 32) :
+    ((frameZ ((j : ZMod 32), 0, 0) : (ℍ[ℝ])ˣ) : ℍ[ℝ]).re = cos (π * j / 16) := by
+  have hv : ((j : ZMod 32)).val = j := ZMod.val_natCast_of_lt hj
+  have e0 : π * ((0 : ℤ) : ℝ) / 32 = 0 := by simp
+  have e2 : π * ((2 * 0 : ℤ) : ℝ) / 32 = 0 := by simp
+  simp only [frameZ, hv, ZMod.val_zero, Nat.cast_zero, frame, Units.val_mul, walkTurn_val, e0, e2, qrot_zero,
+    one_mul, mul_one, qrot_add]
+  rw [qrot_x]
+  show cos _ = _
+  congr 1; push_cast; ring
+
+/-- The frame values at `(0,0,0)`, `(1,0,0)`, `(2,0,0)` are three different units. Closed here (draft 4). -/
+theorem frameZ_three_distinct :
+    frameZ (0, 0, 0) ≠ frameZ (1, 0, 0) ∧ frameZ (0, 0, 0) ≠ frameZ (2, 0, 0) ∧
+      frameZ (1, 0, 0) ≠ frameZ (2, 0, 0) := by
+  have r0 := frameZ_axis1_re 0 (by norm_num)
+  have r1 := frameZ_axis1_re 1 (by norm_num)
+  have r2 := frameZ_axis1_re 2 (by norm_num)
+  simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at r0 r1 r2
+  have hinj : ∀ a b : ℝ, 0 ≤ a → a ≤ π → 0 ≤ b → b ≤ π → cos a = cos b → a = b :=
+    fun a b ha ha' hb hb' h => Real.injOn_cos ⟨ha, ha'⟩ ⟨hb, hb'⟩ h
+  have hp := Real.pi_pos
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · have := congrArg (fun u : (ℍ[ℝ])ˣ => ((u : ℍ[ℝ])).re) h
+    simp only [r0, r1] at this
+    have := hinj _ _ (by positivity) (by nlinarith) (by positivity) (by nlinarith) this
+    nlinarith
+  · have := congrArg (fun u : (ℍ[ℝ])ˣ => ((u : ℍ[ℝ])).re) h
+    simp only [r0, r2] at this
+    have := hinj _ _ (by positivity) (by nlinarith) (by positivity) (by nlinarith) this
+    nlinarith
+  · have := congrArg (fun u : (ℍ[ℝ])ˣ => ((u : ℍ[ℝ])).re) h
+    simp only [r1, r2] at this
+    have := hinj _ _ (by positivity) (by nlinarith) (by positivity) (by nlinarith) this
+    nlinarith
+
+/-- CONST at `s = 0` on the grid: the frame is the driven frame at every mode exactly when `m` is undriven modulo
+32. Closed here FROM `affine_kick_iff` at `D = 1`, `c = 0` (so it rests on AFFL's owed proof). -/
+theorem frame_undriven_iff (m : ℤ × ℤ × ℤ) :
+    (∀ k : Z3, frameZ k = drivenZ m k) ↔
+      ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1) := by
+  have h := affine_kick_iff 1 0 m
+  simp only [one_mul, add_zero] at h
+  rw [h]
+  constructor
+  · rintro ⟨e, he, hD⟩
+    have he1 : e = (1, 1, 1) := by
+      simp only [signKicks, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at he
+      rcases he with ⟨-, rfl⟩ | ⟨h1, -⟩ | ⟨h1, -⟩ | ⟨h1, -⟩
+      · rfl
+      all_goals exact absurd h1 (by decide)
+    subst he1
+    have h111 : ((1, 1, 1) : Z3) = 1 := rfl
+    rw [h111, one_mul] at hD
+    exact hD.symm
+  · intro hm
+    exact ⟨(1, 1, 1), by decide, by rw [hm]; rfl⟩
+
+/-- **DELOC.** The delocalisation fact, in one statement. `Reach k k'` says the contact reaches mode `k'` from
+mode `k`; `z` says the contact is zero. If a zero contact reaches `k` alone from `k` (`hz`), and a nonzero one
+reaches every mode but at most one from every `k` (`hnz`: it spreads), then every reached mode is in the frame's
+fibre of `m k`, at every `k`, exactly when the contact is zero and `m` is undriven modulo 32. LONE and TAG are its two
+instances (their `Reach`: the one-place contact's modes; the tagged coordinate of the pair modes, the partner's
+coordinate idle). Closed here from `frameZ_three_distinct` (closed) and `frame_undriven_iff` (resting on AFFL). -/
+theorem delocal_frame_turn_iff (Reach : Z3 → Z3 → Prop) (z : Prop)
+    (hz : z → ∀ k k' : Z3, Reach k k' ↔ k' = k)
+    (hnz : ¬ z → ∀ k : Z3, ∃ u : Z3, ∀ k' : Z3, k' ≠ u → Reach k k') (m : ℤ × ℤ × ℤ) :
+    (∀ k k' : Z3, Reach k k' → frameZ k' = drivenZ m k) ↔
+      z ∧ ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1) := by
+  constructor
+  · intro H
+    by_cases hz' : z
+    · exact ⟨hz', (frame_undriven_iff m).mp fun k => H k k ((hz hz' k k).mpr rfl)⟩
+    · exfalso
+      obtain ⟨u, hu⟩ := hnz hz' 0
+      obtain ⟨h01, h02, h12⟩ := frameZ_three_distinct
+      have key : ∀ a b : Z3, a ≠ u → b ≠ u → frameZ a = frameZ b :=
+        fun a b ha hb => (H 0 a (hu a ha)).trans (H 0 b (hu b hb)).symm
+      by_cases ha : ((0, 0, 0) : Z3) = u
+      · subst ha
+        exact h12 (key _ _ (by decide) (by decide))
+      · by_cases hb : ((1, 0, 0) : Z3) = u
+        · subst hb
+          exact h02 (key _ _ (by decide) (by decide))
+        · exact h01 (key _ _ ha hb)
+  · rintro ⟨hz', hm⟩ k k' hr
+    rw [(hz hz' k k').mp hr]
+    exact (frame_undriven_iff m).mpr hm k
+
 /-! ## Rule MEET: the pair, a contact acting only where the two meet -/
 
 /-- A pairing of positions and modes on a finite group: the plane waves and their orthogonality. -/
@@ -228,6 +327,19 @@ theorem meetGen_one_to_one_iff [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pa
     (∀ p : X × X, ∃! p' : X × X, meetGenKernel P A p' p ≠ 0) ↔ A = 0 := by
   sorry
 
+/-- The tagged thing's reach (draft 4): `k'` is reached from `k` when some pair mode with tagged coordinate `k'` is
+reached from `(k, b)` for some partner mode `b`. The partner's coordinate is idle: it is quantified away. -/
+def meetReach (P : Pairing X) (A : X → X → Matrix ι ι ℂ) (k k' : X) : Prop :=
+  ∃ b : X, ∃ p' : X × X, meetGenKernel P A p' (k, b) ≠ 0 ∧ p'.1 = k'
+
+/-- **TAG's spread (draft 4), the pair's rank argument.** The zero meeting contact moves the tagged thing nowhere; a
+nonzero one reaches every tagged mode but at most one from every `k` (from `meetGen_kernel_eq` and the invertible
+transform: some block `Â(P', P) ≠ 0`, and from `(k, P − k)` every `(k', P' − k')` but at most one is reached). -/
+theorem meet_reach_dichotomy [Nonempty ι] (P : Pairing X) (A : X → X → Matrix ι ι ℂ) :
+    (A = 0 → ∀ k k' : X, meetReach P A k k' ↔ k' = k) ∧
+      (¬ A = 0 → ∀ k : X, ∃ u : X, ∀ k' : X, k' ≠ u → meetReach P A k k') := by
+  sorry
+
 /-- **MEET, the turn read by the tagged thing alone, on the walk's grid.** Every pair mode the contact reaches
 from `(k, b)` puts the tagged thing in the frame's fibre of `m k` exactly when the contact is zero and `m` is
 the undriven setting modulo 32. -/
@@ -235,7 +347,12 @@ theorem meet_frame_turn_iff [Nonempty ι] (P : Pairing Z3) (A : Z3 → Z3 → Ma
     (m : ℤ × ℤ × ℤ) :
     (∀ k b : Z3, ∀ p' : Z3 × Z3, meetGenKernel P A p' (k, b) ≠ 0 → frameZ p'.1 = drivenZ m k) ↔
       A = 0 ∧ ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1) := by
-  sorry
+  have e : (∀ k b : Z3, ∀ p' : Z3 × Z3, meetGenKernel P A p' (k, b) ≠ 0 → frameZ p'.1 = drivenZ m k) ↔
+      ∀ k k' : Z3, meetReach P A k k' → frameZ k' = drivenZ m k :=
+    ⟨fun H k k' ⟨b, p', hk, he⟩ => he ▸ H k b p' hk, fun H k b p' hk => H k p'.1 ⟨b, p', hk, rfl⟩⟩
+  rw [e]
+  exact delocal_frame_turn_iff (meetReach P A) (A = 0) (meet_reach_dichotomy P A).1
+    (meet_reach_dichotomy P A).2 m
 
 /-! ## Rule LONE (draft 3): the lone control, one walker's contact at ONE place, read like TAG -/
 
@@ -254,13 +371,21 @@ theorem lone_kernel_eq (P : Pairing X) (x₀ : X) (A : Matrix ι ι ℂ) (k' k :
       (if k' = k then (Fintype.card X : ℂ) • (1 : Matrix ι ι ℂ) else 0) + (P.χ (-k') x₀ * P.χ k x₀) • A := by
   sorry
 
+/-- **LONE's spread (draft 4).** The zero one-place contact moves no mode; a nonzero one reaches every mode but at
+most one (`k` itself) from every `k` (from `lone_kernel_eq`: `χ(k − k')(x₀) ≠ 0`). -/
+theorem lone_reach_dichotomy [Nonempty ι] (P : Pairing X) (x₀ : X) (A : Matrix ι ι ℂ) :
+    (A = 0 → ∀ k k' : X, loneKernel P x₀ A k' k ≠ 0 ↔ k' = k) ∧
+      (¬ A = 0 → ∀ k : X, ∃ u : X, ∀ k' : X, k' ≠ u → loneKernel P x₀ A k' k ≠ 0) := by
+  sorry
+
 /-- **LONE, the turn read by the walker alone, on the walk's grid.** Every mode the one-place contact reaches from
 `k` is in the frame's fibre of `m k` exactly when the contact is zero and `m` is the undriven setting modulo 32.
 TAG's statement with the pair replaced by one walker and the meeting subspace by one place. -/
 theorem lone_frame_turn_iff [Nonempty ι] (P : Pairing Z3) (x₀ : Z3) (A : Matrix ι ι ℂ) (m : ℤ × ℤ × ℤ) :
     (∀ k k' : Z3, loneKernel P x₀ A k' k ≠ 0 → frameZ k' = drivenZ m k) ↔
       A = 0 ∧ ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1) := by
-  sorry
+  exact delocal_frame_turn_iff (fun k k' => loneKernel P x₀ A k' k ≠ 0) (A = 0)
+    (lone_reach_dichotomy P x₀ A).1 (lone_reach_dichotomy P x₀ A).2 m
 
 /-! ## G5: named instances (not vacuous) -/
 
@@ -305,5 +430,14 @@ theorem g5_member_spread_supp : ∃ t : Z3, stag t ≠ 0 := ⟨(0, 16, 16), by d
 theorem g5_lone_undriven (P : Pairing Z3) (x₀ : Z3) :
     ∀ k k' : Z3, loneKernel P x₀ (0 : Matrix Unit Unit ℂ) k' k ≠ 0 → frameZ k' = drivenZ (1, 1, 1) k := by
   sorry
+
+/-- G5(h) (draft 4): DELOC's hypotheses are met both ways: the identity reach with `z` true, and the full reach (every
+mode from every mode) with `z` false. Closed here. -/
+theorem g5_deloc_both :
+    ((True → ∀ k k' : Z3, k' = k ↔ k' = k) ∧
+      (¬ True → ∀ k : Z3, ∃ u : Z3, ∀ k' : Z3, k' ≠ u → k' = k)) ∧
+    ((False → ∀ k k' : Z3, True ↔ k' = k) ∧
+      (¬ False → ∀ k : Z3, ∃ u : Z3, ∀ k' : Z3, k' ≠ u → True)) :=
+  ⟨⟨fun _ _ _ => Iff.rfl, fun h => absurd trivial h⟩, ⟨fun h => h.elim, fun _ _ => ⟨0, fun _ _ => trivial⟩⟩⟩
 
 end CIRISHolon.ContactTurnStake

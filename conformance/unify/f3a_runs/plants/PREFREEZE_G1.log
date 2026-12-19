@@ -4,3 +4,11 @@ RefuteConst: planted refuted exit 0 (want 0); twin same script exit 1 (want nonz
 RefuteMeetTwo: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
 RefuteClosed: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
 runner exit 0
+
+2026-12-19T07:16Z (draft 4: adds Deloc)
+RefuteIdFibre: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
+RefuteConst: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
+RefuteMeetTwo: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
+RefuteClosed: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
+RefuteDeloc: planted refuted exit 0 (want 0); twin same script exit 1 (want nonzero): OK
+runner exit 0

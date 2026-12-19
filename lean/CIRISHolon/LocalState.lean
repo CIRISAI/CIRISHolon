@@ -1255,11 +1255,126 @@ lemma PEP_idem (ε : Sign) (f g : Fin N → M) :
   simp only [← Matrix.mul_assoc, sectorProj_idem_aux]
   rw [Matrix.mul_assoc _ (sectorProj ε) (sectorProj ε), sectorProj_idem_aux]
 
+/-! Proofs written in the second pass (2026-12-19), after the freeze: the per-walker space is a product over the
+occupants. `piT t` is the matrix that acts on occupant `i` by `t i`. -/
+
+/-- A product matrix on labelled lists: occupant `i` acted on by `t i`. -/
+def piT {α β : Type} (t : Fin N → Matrix α β ℂ) : Matrix (Fin N → α) (Fin N → β) ℂ :=
+  fun x y => ∏ i, t i (x i) (y i)
+
+omit [Fintype M] [DecidableEq M] in
+lemma piT_mul {α β γ : Type} [Fintype β] [DecidableEq β] (t : Fin N → Matrix α β ℂ) (s : Fin N → Matrix β γ ℂ) :
+    piT t * piT s = piT (fun i => t i * s i) := by
+  ext x z
+  simp only [piT, Matrix.mul_apply, ← Finset.prod_mul_distrib]
+  exact sum_prod_pi (fun i c => t i (x i) c * s i c (z i))
+
+omit [Fintype M] [DecidableEq M] in
+lemma piT_one {α : Type} [DecidableEq α] : piT (fun _ => (1 : Matrix α α ℂ)) = (1 : Matrix (Fin N → α) (Fin N → α) ℂ) := by
+  ext x y
+  simp only [piT, Matrix.one_apply, Fintype.prod_boole]
+  congr 1
+  exact propext ⟨fun h => funext h, fun h i => congrFun h i⟩
+
+/-- The one-walker read matrix on a mode and its reader bit. -/
+noncomputable def read1 (A : Matrix M M ℂ) (θ : ℝ) : Matrix (M × Bool) (M × Bool) ℂ :=
+  fun p q => (if p = q then 1 else 0) - (1 - Real.cos θ : ℂ) * (A * A) p.1 q.1 * (if p.2 = q.2 then 1 else 0)
+    - I * (Real.sin θ : ℂ) * A p.1 q.1 * (if p.2 = q.2 then 0 else 1)
+
+lemma readOne_piT (A : Matrix M M ℂ) (θ : ℝ) (i : Fin N) :
+    readOne A θ i = piT (Function.update (fun _ => (1 : Matrix (M × Bool) (M × Bool) ℂ)) i (read1 A θ)) := by
+  ext f g
+  simp only [readOne, piT]
+  by_cases h : ∀ j, j ≠ i → f j = g j
+  · rw [if_pos h, Finset.prod_eq_single i]
+    · simp [read1]
+    · intro j _ hj
+      rw [Function.update_noteq hj, Matrix.one_apply, if_pos (h j hj)]
+    · intro h'; exact absurd (Finset.mem_univ _) h'
+  · rw [if_neg h]
+    push_neg at h
+    obtain ⟨j, hj, hne⟩ := h
+    symm
+    apply Finset.prod_eq_zero (Finset.mem_univ j)
+    rw [Function.update_noteq hj, Matrix.one_apply, if_neg hne]
+
+lemma list_prod_piT (r : Matrix (M × Bool) (M × Bool) ℂ) (l : List (Fin N)) (hl : l.Nodup) :
+    (l.map (fun i => piT (Function.update (fun _ => (1 : Matrix (M × Bool) (M × Bool) ℂ)) i r))).prod =
+      piT (fun j => if j ∈ l then r else 1) := by
+  induction l with
+  | nil => simpa using piT_one.symm
+  | cons i l ih =>
+    rw [List.nodup_cons] at hl
+    rw [List.map_cons, List.prod_cons, ih hl.2, piT_mul]
+    refine congrArg piT (funext fun j => ?_)
+    by_cases hj : j = i
+    · subst hj; simp [hl.1]
+    · simp [Function.update_noteq hj, hj]
+
+lemma frameRead_piT (A : Matrix M M ℂ) (θ : ℝ) :
+    (frameRead A θ : Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) = piT (fun _ => read1 A θ) := by
+  rw [frameRead]
+  rw [show (readOne A θ : Fin N → Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) = fun i => piT (Function.update (fun _ => (1 : Matrix (M × Bool) (M × Bool) ℂ)) i (read1 A θ)) from funext (readOne_piT A θ)]
+  rw [list_prod_piT _ _ (List.nodup_finRange N)]
+  simp
+
+omit [Fintype M] [DecidableEq M] in
+lemma liftMat_piT {C : Type} [DecidableEq C] (e : C ≃ C) :
+    (liftMat e : Matrix (Fin N → C) (Fin N → C) ℂ) = piT (fun _ => fun p q => if p = e q then 1 else 0) := by
+  ext x y
+  simp only [liftMat, liftIdx, piT, Fintype.prod_boole]
+  congr 1
+  exact propext ⟨fun h i => congrFun h i, fun h => funext h⟩
+
+/-- The one-walker travel on a mode and its reader bit, and the one-walker attach. -/
+def travel1 (e : M ≃ M) : Matrix (M × Bool) (M × Bool) ℂ :=
+  fun p q => if p = (Equiv.prodCongr e (Equiv.refl Bool)) q then 1 else 0
+
+def att1 : Matrix (M × Bool) M ℂ := fun p m => if p = (m, false) then 1 else 0
+
+omit [Fintype M] in
+lemma attach0_piT :
+    (attach0 : Matrix (Fin N → M × Bool) (Fin N → M) ℂ) = piT (fun _ => att1) := by
+  ext x y
+  simp only [attach0, att1, piT, Fintype.prod_boole]
+  congr 1
+  exact propext ⟨fun h i => congrFun h i, fun h => funext h⟩
+
+/-- The one-walker frame and beat. -/
+noncomputable def frame1 (e : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) : Matrix (M × Bool) (M × Bool) ℂ :=
+  read1 A θ * travel1 e
+
+noncomputable def beat1 (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) : Matrix (M × Bool) (M × Bool) ℂ :=
+  frame1 e3 A θ * frame1 e2 A θ * frame1 e1 A θ
+
+lemma frameW_piT (e : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) :
+    (frameW e A θ : Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) = piT (fun _ => frame1 e A θ) := by
+  rw [frameW, frameRead_piT, liftMat_piT, piT_mul]; rfl
+
+lemma beat_piT (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) :
+    (beat e1 e2 e3 A θ : Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) = piT (fun _ => beat1 e1 e2 e3 A θ) := by
+  rw [beat, frameW_piT, frameW_piT, frameW_piT, piT_mul, piT_mul]; rfl
+
+/-- The kept map of the beat, in product form: one isometry per occupant. -/
+lemma beat_attach0_piT (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) :
+    (beat e1 e2 e3 A θ * attach0 : Matrix (Fin N → M × Bool) (Fin N → M) ℂ) =
+      piT (fun _ => beat1 e1 e2 e3 A θ * att1) := by
+  rw [beat_piT, attach0_piT, piT_mul]
+
+omit [Fintype M] [DecidableEq M] in
+lemma relabelMat_piT {α : Type} [Fintype α] [DecidableEq α] (t : Matrix α α ℂ) (π : Equiv.Perm (Fin N)) :
+    relabelMat π * (piT (fun _ => t) : Matrix (Fin N → α) (Fin N → α) ℂ) = piT (fun _ => t) * relabelMat π := by
+  ext x y
+  rw [relabelMat_mul_apply, mul_relabelMat_apply]
+  simp only [piT, relabel, Function.comp]
+  rw [← Equiv.prod_comp π (fun i => t (x i) (y (π.symm i)))]
+  simp
+
 /-- OWED. **R2, the beat's read commutes with relabelling** when `A` is the same for every occupant. -/
 theorem frameRead_relabel (A : Matrix M M ℂ) (θ : ℝ) (π : Equiv.Perm (Fin N)) :
     relabelMat π * (frameRead A θ : Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) =
       frameRead A θ * relabelMat π := by
-  sorry
+  rw [frameRead_piT, relabelMat_piT]
 
 /-- OWED. **R2 can fail**: a generator that depends on the label does not commute with the swap of two occupants. -/
 theorem labelRead_not_relabel :
@@ -1310,7 +1425,7 @@ theorem labelRead_not_relabel :
 theorem beat_sector_closed (ε : Sign) (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ) :
     (sectorProj ε : Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) * beat e1 e2 e3 A θ *
       (1 - sectorProj ε) = 0 := by
-  sorry
+  exact sector_closed_of_relabel ε _ (fun π => by rw [beat_piT]; exact relabelMat_piT _ π)
 
 /-- OWED. **THE READER THEOREM, per walker (closure on R, a statement that can fail).** With the reader KEPT across
     the beat, the reader-free view R of the set does NOT close frame to frame: there is a state of the set in the
@@ -2027,7 +2142,14 @@ lemma walkBeatS_siteOnly {N : ℕ} (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 �
 theorem walker_walk_is_lone {N : ℕ} (A : Matrix WalkMode WalkMode ℂ)
     (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
     keptW (walkBeatW A) ρ = loneCarriedW A ρ := by
-  sorry
+  have hK : ∀ x m, loneKW A x m = (beat1 walkTravel walkTravel walkTravel A (Real.pi / 12) * att1 : Matrix (WalkMode × Bool) WalkMode ℂ) x m := by
+    intro x m
+    simp only [loneKW, walkBeatW, beat_attach0_piT, piT, Fin.prod_univ_one]
+  funext f g
+  simp only [keptW, walkBeatW, beat_attach0_piT, traceW, loneCarriedW, hK, Matrix.mul_apply,
+    Matrix.conjTranspose_apply, piT, Finset.sum_mul]
+  refine Finset.sum_congr rfl (fun b _ => ?_)
+  rw [Finset.sum_comm]
 
 /-! ### The reader theorems on the walk's cell, per class (MEND 3) -/
 

@@ -1322,3 +1322,14 @@ test("places: 'file header' or 'file' names no theorem", () => {
   assert.equal(theoremOf2({ path: "lean/CIRISHolon/A5OmittedBound.lean", at: "file header" }), null);
   assert.equal(theoremOf2({ path: "lean/CIRISHolon/SO10Forced.lean", at: "file, SO10-FORCED-1's owed statements" }), null);
 });
+
+test("legs: a record whose own status says open or owed is red whatever it rests on", () => {
+  const D = (strength) => ({ claim: { class: "", against: [], strength }, proof: { theorems: [], ruled: [] }, evidence: [{ record: "paid.thm", experiment: "e1" }], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } });
+  assert.notEqual(weighLeg(D("reported")).colour, "red");
+  const w = weighLeg(D("open"));
+  assert.equal(w.colour, "red");
+  assert.match(w.why, /its own status says open: a debt/);
+  assert.equal(weighLeg(D("owed")).colour, "red");
+  const P = D("open"); P.claim.ownProofOrRun = true;
+  assert.notEqual(weighLeg(P).colour, "red");   // an open conclusion with its own proof is weighed by the other rules
+});

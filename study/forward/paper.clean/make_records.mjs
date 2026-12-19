@@ -90,18 +90,18 @@ const SAME = {
   "pred:5.11": ["steelman.l700.dark_sixteen"],
   "pred:5.12": ["steelman.l910.tau_yukawa_need"],
   "pred:5.14": ["steelman.l649.three_families"],
-  "pred:5.19": ["steelman.l159.nu_gaps1"],
-  "pred:5.20": ["steelman.l728.nu_masses_rule"],
-  "pred:5.21": ["steelman.l700.dark_sixteen"],
-  "pred:5.24": ["steelman.l723.couplings_alpha_em"],
-  "pred:5.25": ["steelman.l742.higgs2_read"],
-  "pred:5.29": ["steelman.l907.rank_join_root3"],
-  "pred:5.30": ["steelman.l651.top_bottom_tau"],
+  "pred:5.17": ["steelman.l159.nu_gaps1"],
+  "pred:5.18": ["steelman.l728.nu_masses_rule"],
+  "pred:5.19": ["steelman.l700.dark_sixteen"],
+  "pred:5.22": ["steelman.l723.couplings_alpha_em"],
+  "pred:5.23": ["steelman.l742.higgs2_read"],
+  "pred:5.27": ["steelman.l907.rank_join_root3"],
+  "pred:5.28": ["steelman.l651.top_bottom_tau"],
 };
 
 // results whose words hold two claims: the declarations of the second part, where its words start, and why
 const SPLIT = {
-  "thm:2.25": { part: ["ChainPremised.short_chain_of_measured"], at: "and it gives the earlier chain", suffix: "restates", clause: "that it gives the earlier chain's statement word for word", why: "the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none" },
+  "cor:2.25": { part: ["ChainPremised.short_chain_of_measured"], at: "A second checked form", suffix: "restates", clause: "that a second checked form, with the computed rows and the three values as named hypotheses, gives the longer statement that adds them", why: "the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none" },
 };
 // computations run again: each replay on record, a run ground whose "how" starts with "replay" (the tool checks the
 // file shows the outputs equal, or that two such files are equal with the scheduler's lines removed)

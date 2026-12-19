@@ -12,14 +12,14 @@
   "what": "model",
   "name": "Definition 1.11 (Words)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 98, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 98, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 98, {#def:1.11}"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "Word, line 1100 (abbrev)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "sg, line 1103 (def)"
     }
@@ -55,7 +55,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "stepCount, line 1111 (def)"
     }

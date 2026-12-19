@@ -9,9 +9,10 @@ import { execFileSync } from "node:child_process";
 import { fitWords } from "./brief.mjs";
 
 // strength of evidence, the only use of these three hues; data-s marks every element that uses one
-export const RAG = { G: "#1b7a3a", A: "#d98c00", R: "#c0392b" };
-export const RAG_TINT = { G: "#d7eedd", A: "#fbe9c6", R: "#f6d5d1" };
-export const RAG_WORD = { G: "proved", A: "thin, amended or something against", R: "owed or nothing on record" };
+// P, replayed: a computation run again with byte-equal outputs, between proved (G) and amber (A)
+export const RAG = { G: "#1b7a3a", P: "#1f6f8b", A: "#d98c00", R: "#c0392b" };
+export const RAG_TINT = { G: "#d7eedd", P: "#d3e7ee", A: "#fbe9c6", R: "#f6d5d1" };
+export const RAG_WORD = { G: "proved", P: "replayed, byte-equal outputs", A: "thin, amended or something against", R: "owed or nothing on record" };
 export const INK = { black: "#111111", text: "#1d1d1d", soft: "#555555", rule: "#8a8a8a", faint: "#d4d4d4", panel: "#f4f4f6", blue: "#1f4e9c", blueFill: "#dce8f8", purple: "#5b3f8c", purpleFill: "#ece6f5", greyLeg: "#b8b8b8", greyLegFill: "#eeeeee" };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -58,6 +59,7 @@ function badge(o, x, y, rag, identified) {
 function keySvg(o, x, y, w, drawn, extra = []) {
   const items = [
     ["rag", "G", "G green: proved, or proved and identified"],
+    ["rag", "P", "P teal: replayed, outputs byte-equal"],
     ["rag", "A", "A amber: thin, amended, or against"],
     ["rag", "R", "R red: owed, or nothing on record"],
     ["grey", null, "– grey: identified, nothing proved"],
@@ -296,7 +298,7 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
   const me = here ? byId.get(here) : null;
   const near = new Set(me ? [...me.requires, ...v.all.filter((t) => t.requires.includes(here)).map((t) => t.id)] : []);
   const crit = v.critical.map((c) => c.id), critSet = new Set(crit);
-  const rag = (c) => (/green/.test(c) ? "G" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
+  const rag = (c) => (/green/.test(c) ? "G" : c === "replayed" ? "P" : /amber/.test(c) ? "A" : c === "red" ? "R" : "grey");
   // rows
   const cell = new Map(); for (const t of v.all) { const k = `${laneIdx(t.id)}:${t.layer}`; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(t.id); }
   const rowH = [...Array(lanesN).keys()].map((b) => Math.max(b === (here && laneMap.has(here) ? laneMap.get(here) : -1) ? 100 : 70, Math.max(1, ...[...Array(nL).keys()].map((l) => (cell.get(`${b}:${l + 1}`) || []).length)) * (chipH + rowGap) + 22));
@@ -312,9 +314,9 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
     const mine = me && laneIdx(here) === b;
     o.push(`<rect x="14" y="${rowTop[b]}" width="${W - 28}" height="${rowH[b] - 4}" rx="6" fill="${b % 2 ? INK.panel : "#ffffff"}" stroke="${mine ? INK.blue : INK.faint}" stroke-width="${mine ? 2.5 : 1}"/>`);
     o.push(`<text x="24" y="${rowTop[b] + 24}" font-size="17" font-weight="bold" fill="${INK.text}">${esc(fitWords(laneName(b), 4, 24))}</text>`);
-    const cnt = { G: 0, A: 0, R: 0 }; const seen = new Set();
+    const cnt = { G: 0, P: 0, A: 0, R: 0 }; const seen = new Set();
     for (const t of v.all) if (laneIdx(t.id) === b) for (const l of legsByTask.get(t.id) || []) if (!seen.has(l.claim)) { seen.add(l.claim); const r = rag(l.colour); if (cnt[r] != null) cnt[r]++; }
-    let cx = 24; for (const r of ["G", "A", "R"]) { o.push(`<rect data-s="${r}" x="${cx}" y="${rowTop[b] + 34}" width="56" height="24" rx="4" fill="${RAG[r]}"/><text x="${cx + 28}" y="${rowTop[b] + 52}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${r} ${cnt[r]}</text>`); cx += 64; }
+    let cx = 24; for (const r of ["G", "P", "A", "R"].filter((x) => x !== "P" || cnt.P)) { o.push(`<rect data-s="${r}" x="${cx}" y="${rowTop[b] + 34}" width="56" height="24" rx="4" fill="${RAG[r]}"/><text x="${cx + 28}" y="${rowTop[b] + 52}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${r} ${cnt[r]}</text>`); cx += 64; }
   }
   for (const m of v.milestones.filter((m) => !m.shownOnly)) { const x = left + m.layer * colW; o.push(`<line x1="${x}" y1="${top - 34}" x2="${x}" y2="${gridBottom}" stroke="${INK.purple}" stroke-width="2" stroke-dasharray="7 5"/><text x="${x - 6}" y="${top - 36}" font-size="17" font-weight="bold" text-anchor="end" fill="${INK.purple}">${esc(m.id)}</text>`); }
   // edges: the critical chain, and the task's own requirements and dependents
@@ -344,7 +346,7 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
       boxSvg(o, { x, y: yy, w: bw, h: bh, id: bw >= 250 ? `${t.id} · layer ${t.layer}` : t.id, title: t.title, standing: t.standing.words, critical: critSet.has(t.id), fill: isMe ? INK.blueFill : "#ffffff", font: 18, sub: 16, lines: 2 });
       if (near.has(t.id) || isMe) o.push(`<rect x="${x - 3}" y="${yy - 3}" width="${bw + 6}" height="${bh + 6}" rx="8" fill="none" stroke="${INK.blue}" stroke-width="2.5"/>`);
       const ls = (legsByTask.get(t.id) || []).map((l) => rag(l.colour));
-      const order = ["G", "A", "R"], present = order.filter((r) => ls.includes(r));
+      const order = ["G", "P", "A", "R"], present = order.filter((r) => ls.includes(r));
       const chipsAt = yy + bh - 30;
       if (!ls.length) o.push(`<text x="${x + 12}" y="${chipsAt + 18}" font-size="16" fill="${INK.soft}">no claim tied</text>`);
       else {

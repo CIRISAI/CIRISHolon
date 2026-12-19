@@ -7,31 +7,31 @@
  "kind": "definition",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The engine's reader is one reader kept across the beat and turned at every step by $\\pi/60$: a third of the quarter turn a frame, one whole bit a beat. The third class of Definition 1.9 matches it in generator, placement and total turn and takes $\\pi/12$ once a frame; the cadence is task A9b's. That the reader is this one is ruled and banked until HAND-9 reads (Identification 3.10).",
+ "says": "⚑ The engine's reader is one reader kept across the beat and turned at every step by $\\pi/60$: a third of the quarter turn a frame, one whole bit a beat. The third class of Definition 1.9 matches it in generator, placement and total turn and takes $\\pi/12$ once a frame; the cadence is task A9b's. That the reader is this one is ruled and banked until HAND-9 reads (Identification 3.10).",
  "about": {
   "what": "model",
   "name": "Definition 1.10 (The engine's reader)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 92, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 92, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 92, {#def:1.10}"
     }
    },
-   "how": "the paper states it (Definition 1.10, mark none)"
+   "how": "the paper states it (Definition 1.10, mark ⚑)"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "STEELMAN.md",
      "at": "the document"
     }

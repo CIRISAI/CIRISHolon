@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Every group of three holds exact thirds (Theorem 2.7), and no lone held pattern holds a third: for every held pattern on the eight-grid, $\\operatorname{sh}(\\cdot, 5) \\neq 1/3$, $\\operatorname{sh}(\\cdot, 10) \\neq 2/3$, and the same at every step where it is held; 0 of 108.",
+ "says": "Every group of three holds exact thirds (Theorem 2.7), and no lone held pattern holds a third: for every held pattern on the eight-grid, $\\operatorname{sh}(\\cdot, 5) \\neq 1/3$, $\\operatorname{sh}(\\cdot, 10) \\neq 2/3$, and the same at every step where it is held; 0 of 108. The 36 patterns held at exactly one place take exactly 27 distinct shares there.",
  "about": {
   "what": "model",
   "name": "Theorem 4.12 (No lone third)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 515, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 793afdf3, line 523, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 515, {#thm:4.12}"
+     "at": "line 523, {#thm:4.12}"
     }
    },
    "how": "the paper states it (Theorem 4.12, mark ✓)"
@@ -32,12 +32,24 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
      "path": "lean/CIRISHolon/HeldPatterns.lean",
      "at": "held_no_lone_third, line 1142 (theorem)"
     }
    },
    "how": "HeldPatterns.held_no_lone_third: proved, no sorry in its code; module CIRISHolon.HeldPatterns in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "793afdf3e0ca786eb6658928f39c012a3c31d184",
+     "path": "lean/CIRISHolon/Paid7.lean",
+     "at": "one_place_shares_27, line 133 (theorem)"
+    }
+   },
+   "how": "Paid7.one_place_shares_27: proved, no sorry in its code; module CIRISHolon.Paid7 in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
   },
   {
    "role": "rests_on",

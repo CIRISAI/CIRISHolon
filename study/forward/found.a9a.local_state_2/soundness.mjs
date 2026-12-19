@@ -8,6 +8,12 @@
 //   NO_LEAN=1 to skip the build, ELAN_BIN (default ~/.elan/bin), SCRATCH (where the build log and the axiom file go).
 // Reads only; writes SOUNDNESS.tsv and, in SCRATCH, build.log and Axioms.lean. Never runs lake update or lake exe cache.
 // Content of every item is taken as generated, not re-checked.
+// Step 4 (2026-12-19, after draft 2 was written at 77a0d760 / 70ca3e02): adds draft 2's own records, its Lean draft
+// lean/CIRISHolon/LocalStateDraft.lean (elaborated with lake env lean, axioms printed), Paid0.lean on lean/pay-owed,
+// the HAND-CARRIER-1 read, ONE_READ1, stake 2, the spine check file, and draft 2's quoted arithmetic.
+// The repository's CLAUDE.md says "Do not run lake build": by default the cited modules are NOT rebuilt; their .olean
+// files are checked to be newer than their sources and the axiom file is elaborated against them with lake env lean.
+// LAKE_BUILD=1 restores the lake build of the cited modules (the earlier attempt's behaviour).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -150,6 +156,8 @@ const RECORDS = [
   ['credits.2026_12.none_integrable_occ3', [], 'a narrow search; who searched and how is not on record'],
   ['conformance.water_observatory.rung2_a2.s3_2', [], 'another field; its tie to A9 as limit is disputed; NOT USED by this work'],
 ];
+for (const [id, d] of rec) if (where.get(id).store === 'forward/found.a9a.local_state_2' && d.type === 'statement')
+  RECORDS.push([id, [], 'written from draft 2 of the A9a stake (77a0d760), which no person has reviewed or frozen; its Lean draft is not imported by the root (outside CI)']);
 const expOf = (id) => id.replace(/\.s\d+(_\d+)?$/, '');
 for (const [id, nums, limit] of RECORDS) {
   const what = 'study record'; const d = rec.get(id); const lim = [limit]; let standing = 'taken as generated'; const why = [];
@@ -248,7 +256,8 @@ if (!process.env.NO_GH) {
 const PROOFS = [
   ['RelationalEndToEnd', [[125, 'frame_boundary_schedule_one_class'], [144, 'stationary_mixing_requires_distinct_reductions'], [158, 'heavyDoublet_comm_det'], [179, 'rank_one_no_CP'], [213, 'PredictivelyClosed'], [222, 'relational_closure_witness'], [241, 'relational_not_closed'], [251, 'closure_iff'], [551, 'MicroscopicFoundation']], 'E, P, Q, T abstract: P + Q = id and P Q = 0 are hypotheses; no cell state, no reader placement is instantiated; at P = 1 closure is vacuous'],
   ['ReadStack', [[37, 'turn_step'], [50, 'kept_stack'], [55, 'kept_three_thirds'], [66, 'fresh_two'], [71, 'fresh_three_thirds']], 'one walker eigenvalue a = +-1, one reader bit starting in |0>, three frames, pi/12 put in by hand; A^2 = 1 (ReaderWalks has A^2 = P: not reconciled on record)'],
-  ['ReadWidth', [[29, 'record']], 'one reader bit in Fin 2 -> C'],
+  ['ReadWidth', [[29, 'record'], [35, 'record_overlap'], [47, 'one_bit_iff']], 'one reader bit in Fin 2 -> C, one walker eigenvalue'],
+  ['Locks', [[153, 'sixteen_words']], 'a different statement from StraightLine.sixteen_words (total = 16 by norm_num): name collision'],
   ['Antiparticle', [[338, 'dilatedRead_eq_kraus']], 'one two-level system, one fresh bath bit traced out; no kept bath'],
   ['Meeting', [[40, 'Pair'], [90, 'meet_whole'], [98, 'meet_across_thing'], [106, 'meet_across_partner'], [124, 'meet_back'], [142, 'let_go_loses']], 'exactly two two-level things as 15 expectation values (not amplitudes); c^2 + s^2 = 1 a hypothesis; no site, no exchange, no third thing'],
   ['ReaderWalks', [[33, 'span_mul'], [41, 'span_comm'], [48, 'span_commutes_turn']], 'four algebraic hypotheses on P, A (P P = P, A A = P, P A = A, A P = A); the reader is three numbers per read, not a factor of a type'],
@@ -273,7 +282,7 @@ const SIG = { closure_iff: [/P \+ Q = /, /P\.comp Q = 0|P ∘ₗ Q = 0/, /Predic
 const DECL = /^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+(\S+)/;
 // --- Lean on this machine: build the cited modules, print the axioms of the cited theorems ---
 const ELAN = process.env.ELAN_BIN || `${os.homedir()}/.elan/bin`;
-const SCR = process.env.SCRATCH || (fs.existsSync('/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9a.local_state_2') ? '/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9a.local_state_2/sound' : fs.mkdtempSync(path.join(os.tmpdir(), 'a9a2-')));
+const SCR = process.env.SCRATCH || (fs.existsSync('/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9a.local_state_2') ? '/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9a.local_state_2/sound3' : fs.mkdtempSync(path.join(os.tmpdir(), 'a9a2-')));
 fs.mkdirSync(SCR, { recursive: true });
 const leanEnv = { ...process.env, PATH: `${ELAN}:${process.env.PATH}` };
 const run = (cmd, args, cwd) => { const r = spawnSync(cmd, args, { cwd, env: leanEnv, encoding: 'utf8', maxBuffer: 1 << 28 }); return { code: r.status ?? -1, out: (r.stdout || '') + (r.stderr || '') }; };
@@ -287,8 +296,14 @@ if (!process.env.NO_LEAN) {
   const have = (sh('git', ['-C', path.join(LEANDIR, '.lake/packages/mathlib'), 'rev-parse', 'HEAD']) || '').trim();
   mathlib = `Mathlib checkout ${have.slice(0, 12)} ${have === pin ? 'IS' : 'is NOT'} the rev lakefile.toml pins (${pin.slice(0, 12)}); .lake/packages -> ${fs.existsSync(path.join(LEANDIR, '.lake/packages')) ? fs.realpathSync(path.join(LEANDIR, '.lake/packages')) : 'absent'}`;
   const mods = PROOFS.filter(p => reachHead.has(`CIRISHolon.${p[0]}`)).map(p => `CIRISHolon.${p[0]}`);
-  let r; for (let k = 0; k < 6; k++) { r = run('nice', ['-n', '19', 'lake', 'build', ...mods], LEANDIR); if (r.code === 0 || !/lock/i.test(r.out)) break; execFileSync('sleep', ['30']); }
-  fs.writeFileSync(path.join(SCR, 'build.log'), `${new Date().toISOString()}\nlake build ${mods.join(' ')}\n${r.out}\nexit ${r.code}\n`);
+  let r;
+  if (process.env.LAKE_BUILD) { for (let k = 0; k < 6; k++) { r = run('nice', ['-n', '19', 'lake', 'build', ...mods], LEANDIR); if (r.code === 0 || !/lock/i.test(r.out)) break; execFileSync('sleep', ['30']); } }
+  else {   // no lake build (CLAUDE.md): each cited module's .olean must exist and be newer than its source
+    const lines = mods.map(m => { const src = path.join(LEANDIR, m.replace(/\./g, '/') + '.lean'), ol = path.join(LEANDIR, '.lake/build/lib', m.replace(/\./g, '/') + '.olean'); const ok = fs.existsSync(ol) && fs.statSync(ol).mtimeMs >= fs.statSync(src).mtimeMs; return `${ok ? 'Replayed' : 'error: stale or missing olean'} ${m} (${fs.existsSync(ol) ? fs.statSync(ol).mtime.toISOString() : 'no olean'})`; });
+    const bad = lines.filter(l => l.startsWith('error')).length;
+    r = { code: bad ? 1 : 0, out: `no lake build (CLAUDE.md); .olean newer than source for each module:\n${lines.join('\n')}\n${bad ? '' : 'Build completed successfully (olean check)'}` };
+  }
+  fs.writeFileSync(path.join(SCR, 'build.log'), `${new Date().toISOString()}\n${process.env.LAKE_BUILD ? 'lake build' : 'olean check'} ${mods.join(' ')}\n${r.out}\nexit ${r.code}\n`);
   build = { code: r.code, mods, errs: (r.out.match(/^error.*$/gm) || []).length, sorry: (r.out.match(/declaration uses 'sorry'/g) || []).length, done: /Build completed successfully/.test(r.out), replayed: (r.out.match(/Replayed CIRISHolon\./g) || []).length, built: (r.out.match(/Built CIRISHolon\./g) || []).length, manifest: /manifest out of date/.test(r.out) };
   const names = [];
   for (const [file, decls] of PROOFS) { if (!reachHead.has(`CIRISHolon.${file}`)) continue; const L = linesAt('WORK', `lean/CIRISHolon/${file}.lean`) || []; for (const [line, name] of decls) { const at = lineOf(L, name, line); if (!at || !/^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+)?(theorem|lemma)\s/.test(L[at - 1])) continue; const ns = nsOf(L, at); names.push([file, name, ns ? `${ns}.${name}` : name]); } }
@@ -306,11 +321,11 @@ const STD = new Set(['propext', 'Classical.choice', 'Quot.sound']);
   add(ref, what, 'lean --version inside lean/', 'code', leanVer);
   add(ref, what, 'pinned toolchain', 'code', `lean-toolchain: ${(fs.readFileSync(path.join(LEANDIR, 'lean-toolchain'), 'utf8')).trim()}`);
   add(ref, what, 'Mathlib used is the pinned revision', 'code', mathlib || 'not checked');
-  add(ref, what, 'lake build of the cited modules here', 'code', build ? `exit ${build.code}; "Build completed successfully": ${build.done ? 'yes' : 'NO'}; ${build.mods.length} modules asked; ${build.built} built, ${build.replayed} replayed from the build folder (lake compares source hashes); error lines ${build.errs}; sorry warnings ${build.sorry}; manifest warning ${build.manifest ? 'yes (lake-manifest.json out of date; lake update NOT run)' : 'no'}; log ${path.join(SCR, 'build.log')}` : 'not run');
+  add(ref, what, process.env.LAKE_BUILD ? 'lake build of the cited modules here' : 'cited modules compiled (no lake build, per CLAUDE.md: .olean newer than source; the axiom file elaborates against them)', 'code', build ? `exit ${build.code}; "Build completed successfully": ${build.done ? 'yes' : 'NO'}; ${build.mods.length} modules asked; ${process.env.LAKE_BUILD ? `${build.built} built, ${build.replayed} replayed from the build folder (lake compares source hashes)` : `${build.replayed} with an .olean newer than the source (mtime; not a hash check)`}; error lines ${build.errs}; sorry warnings ${build.sorry}; manifest warning ${build.manifest ? 'yes (lake-manifest.json out of date; lake update NOT run)' : 'no'}; log ${path.join(SCR, 'build.log')}` : 'not run');
   add(ref, what, '#print axioms of the cited theorems', 'code', build ? `${axErr}; outside {propext, Classical.choice, Quot.sound}: ${[...axioms].filter(([, v]) => v.some(x => !STD.has(x))).map(([k, v]) => `${k}: ${v.join(',')}`).join('; ') || 'none'}; file ${path.join(SCR, 'Axioms.lean')}` : 'not run');
   add(ref, what, 'lake and lean on the default PATH', 'code', sh('which', ['lake']) ? 'yes' : `no: only under ${ELAN}`);
   const ok = build && build.code === 0 && /4\.14\.0/.test(leanVer) && /IS the rev/.test(mathlib);
-  stand.push({ ref, what, standing: ok ? 'sound with a limit' : 'unchecked', why: ok ? 'Lean 4.14.0 runs, the Mathlib checkout is the pinned revision, the cited modules build with exit 0' : 'the build did not run or did not pass here', limit: (build && build.manifest ? 'lake prints "manifest out of date" (lake update not run, as instructed); ' : '') + 'packages are a symlink to another worktree\'s shared Mathlib; lake is not on the default PATH; modules lake reports as replayed were compiled in an earlier build of this worktree and are accepted by lake on matching source hashes, not compiled afresh in this run' });
+  stand.push({ ref, what, standing: ok ? 'sound with a limit' : 'unchecked', why: ok ? `Lean 4.14.0 runs, the Mathlib checkout is the pinned revision, the cited modules ${process.env.LAKE_BUILD ? 'build with exit 0' : 'have .olean files newer than their sources (no lake build, per CLAUDE.md) and the axiom file elaborates against them with exit 0'}` : 'the build did not run or did not pass here', limit: (build && build.manifest ? 'lake prints "manifest out of date" (lake update not run, as instructed); ' : '') + 'packages are a symlink to another worktree\'s shared Mathlib; lake is not on the default PATH; modules lake reports as replayed were compiled in an earlier build of this worktree and are accepted by lake on matching source hashes, not compiled afresh in this run' });
 }
 for (const [file, decls, carried] of PROOFS) {
   const commit = CITED; const p = `lean/CIRISHolon/${file}.lean`; const what = 'proof'; const ref = `${p} at ${commit.slice(0, 8)}`; let standing = 'sound with a limit'; const why = [], lim = [];
@@ -358,13 +373,85 @@ for (const [file, decls, carried] of PROOFS) {
   }
   stand.push({ ref, what, standing, why: why.join('; '), limit: lim.join('; ') });
 }
-// what does not exist: the redraft's own Lean file
+// the redraft's own Lean file: draft 2's LocalStateDraft.lean (a draft the root does not import)
+const DRAFT_OWED = ['sectorProj_idem', 'sectorProj_relabel', 'sector_rank_plus', 'sector_rank_minus', 'sectorProj_ne_one', 'frameRead_relabel', 'labelRead_not_relabel', 'beat_sector_closed', 'fresh_not_closed', 'pairEnc_relabel', 'labelCharge_not_relabel'];
+const DRAFT_CITED = [[133, 'card_carried_perWalker'], [141, 'card_siteReaders_perSite'], [190, 'card_cell_oneWord'], [200, 'table_fine'], [243, 'table_walk'], [255, 'table_pair_ports'], [360, 'walker_N1'], [365, 'walker_N2'], [376, 'walker_N3'], [390, 'site_N1'], [394, 'site_N2'], [409, 'site_N3'], [425, 'fresh_beat_N'], [452, 'closed_of_comm'], [461, 'lift_relabel'], [586, 'plant_A_convicted'], [589, 'plant_B_convicted'], [594, 'plant_C_convicted'], [598, 'plant_D_convicted']];
 {
-  const ref = 'lean/CIRISHolon/LocalState.lean, LocalStateDraft.lean, Plants/LocalStatePlants.lean'; const what = 'proof';
-  const hits = (sh('find', [path.join(TREE, 'lean'), '-name', 'LocalState*', '-not', '-path', '*/.lake/*']) || '').trim();
-  const imp = (linesAt('WORK', 'lean/CIRISHolon.lean') || []).filter(l => /LocalState/.test(l)).length;
-  add(ref, what, 'file exists in the worktree; imported by the root', 'code', `find lean -name 'LocalState*': ${hits || 'nothing'}; root import lines naming it: ${imp}`);
-  stand.push({ ref, what, standing: 'missing', why: 'no Lean file for A9a\'s state space exists: the definition is owed by the redraft', limit: 'a draft file the root does not import is outside lake build of the default target and outside Audit/AxiomAudit.lean (which imports CIRISHolon only); "typechecks" will mean it elaborates here, not that CI checks it' });
+  const p = 'lean/CIRISHolon/LocalStateDraft.lean'; const ref = `${p} at 77a0d760 (draft 2's Lean draft)`; const what = 'proof'; const lim = []; const why = []; let standing = 'sound with a limit';
+  const L = linesAt('77a0d760bec96c78f2d22fc1a318586aef2a2db7', p); const W = fs.existsSync(path.join(TREE, p)) ? fs.readFileSync(path.join(TREE, p)) : null;
+  if (!L || !W) { add(ref, what, 'file exists at 77a0d760 and in the worktree', 'code', `77a0d760: ${L ? 'yes' : 'NO'}; worktree: ${W ? 'yes' : 'NO'}`); stand.push({ ref, what, standing: 'missing', why: 'draft file not found', limit: '' }); }
+  else {
+    const same = sha(W) === sha(show('77a0d760bec96c78f2d22fc1a318586aef2a2db7', p));
+    add(ref, what, 'file exists at 77a0d760 and in the worktree, same bytes', 'code', `yes; ${same ? 'identical' : 'DIFFERS'}; sha256 ${sha(W).slice(0, 16)}; ${L.length} lines`);
+    const old = (sh('find', [path.join(TREE, 'lean'), '-name', 'LocalState*', '-not', '-path', '*/.lake/*']) || '').trim().split('\n').map(f => path.relative(TREE, f));
+    const imp = (linesAt('WORK', 'lean/CIRISHolon.lean') || []).filter(l => /LocalState/.test(l)).length;
+    add(ref, what, 'imported by the root (inside CI\'s lake build and Audit/AxiomAudit.lean)', 'code', `root import lines naming LocalState: ${imp}; files named LocalState*: ${old.join(', ')}; on origin/main: ${show('origin/main', p) ? 'yes' : 'no'}`);
+    lim.push('a draft no checker has run: not imported by the root, not on origin/main, so CI has not built it and the axiom audit does not sweep it');
+    const found = DRAFT_CITED.map(([line, name]) => { const at = lineOf(L, name, line); return !at ? `${name}: NOT FOUND` : (at === line ? `${name}@${line}` : `${name} cited ${line}, is at ${at}`); });
+    const nf = found.filter(f => /NOT FOUND/.test(f)).length;
+    add(ref, what, 'declarations the records cite exist at the cited lines', 'code', found.join(', '));
+    if (nf) { standing = 'missing'; why.push(`${nf} cited declaration(s) not found`); }
+    if (found.some(f => / is at /.test(f))) lim.push(`line numbers differ from the records: ${found.filter(f => / is at /.test(f)).join(', ')}`);
+    const code = L.join('\n').replace(/\/-[\s\S]*?-\//g, '').replace(/--.*$/gm, '');
+    const CL = code.split('\n');
+    const sorried = []; let cur = null; for (const l of CL) { const m = l.match(DECL); if (m) cur = m[2]; if (/\bsorry\b/.test(l) && cur) sorried.push(cur); }
+    const ax = (code.match(/^\s*axiom\s/gm) || []).length, adm = (code.match(/\b(admit|native_decide)\b/g) || []).length;
+    const extra = sorried.filter(n => !DRAFT_OWED.includes(n)), lack = DRAFT_OWED.filter(n => !sorried.includes(n));
+    add(ref, what, 'sorry only on the 11 theorems the stake lists as OWED; no axiom, admit or native_decide (grep, comments stripped)', 'code', `sorry ${sorried.length} on: ${sorried.join(', ')}; outside the owed list: ${extra.join(', ') || 'none'}; owed without sorry: ${lack.join(', ') || 'none'}; axiom ${ax}, admit/native_decide ${adm}`);
+    if (extra.length || ax || adm) { standing = 'unsound'; why.push(`sorry outside the owed list or an axiom: ${extra.join(', ')} ax ${ax} adm ${adm}`); }
+    lim.push(`11 statements are OWED (sorry): ${DRAFT_OWED.join(', ')}; anything resting on them, or on the sector projector's rank and closure, is not proved`);
+    // elaborate a scratch copy with #print axioms for the cited proved declarations
+    if (!process.env.NO_LEAN) {
+      const proved = DRAFT_CITED.map(([line, name]) => { const at = lineOf(L, name, line); return at ? [name, `${nsOf(L, at) ? nsOf(L, at) + '.' : ''}${name}`] : null; }).filter(Boolean);
+      const copy = path.join(SCR, 'LocalStateDraftAxioms.lean');
+      fs.writeFileSync(copy, W.toString('utf8') + '\n' + proved.map(([, q]) => `#print axioms ${q}`).join('\n') + '\n#print axioms CIRISHolon.LocalStateDraft.beat_sector_closed\n');
+      const t0 = Date.now(); const a = run('nice', ['-n', '19', 'lake', 'env', 'lean', copy], LEANDIR); const secs = ((Date.now() - t0) / 1000).toFixed(0);
+      fs.writeFileSync(path.join(SCR, 'draft_axioms.out'), a.out + `\nexit ${a.code}\n`);
+      const errs = (a.out.match(/: error:/g) || []).length, sw = (a.out.match(/declaration uses 'sorry'/g) || []).length;
+      add(ref, what, 'elaborates here (lake env lean on a copy with #print axioms appended; Lean 4.14.0, pinned Mathlib)', 'code', `exit ${a.code}, ${errs} error(s), ${sw} sorry warning(s), ${secs} s; output ${path.join(SCR, 'draft_axioms.out')}`);
+      const axm = new Map(); for (const m of a.out.matchAll(/'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))/g)) axm.set(m[1], m[3] ? [] : m[2].split(',').map(x => x.trim()).filter(Boolean));
+      const bad = proved.filter(([, q]) => (axm.get(q) || ['NO ANSWER']).some(x => !STD.has(x)));
+      add(ref, what, '#print axioms of the cited proved declarations', 'code', `${proved.length} asked, ${proved.filter(([, q]) => axm.has(q)).length} answered; outside {propext, Classical.choice, Quot.sound}: ${bad.map(([n, q]) => `${n}: ${(axm.get(q) || ['NO ANSWER']).join(',')}`).join('; ') || 'none'}; control beat_sector_closed: ${(axm.get('CIRISHolon.LocalStateDraft.beat_sector_closed') || ['NO ANSWER']).join(',')}`);
+      if (a.code !== 0 || errs) { standing = 'unsound'; why.push(`does not elaborate here: exit ${a.code}, ${errs} errors`); }
+      else if (bad.length) { standing = bad.some(([, q]) => (axm.get(q) || []).includes('sorryAx')) ? 'unsound' : 'unchecked'; why.push(`axioms outside the standard three on ${bad.map(b => b[0]).join(', ')}`); }
+      else why.push(`elaborates here with 0 errors; the ${proved.length} cited proved declarations use only propext, Classical.choice, Quot.sound; sorry only on the 11 owed statements`);
+    } else { lim.push('not elaborated in this run (NO_LEAN)'); standing = 'unchecked'; why.push('not elaborated in this run'); }
+    add(ref, what, 'what the statements say (reader in the type, joint table, N = 1, 2, 3)', 'reading', 'not re-read: taken from step 3\'s return and the draft\'s header; the draft has not been reviewed');
+    lim.push('unreviewed and not frozen; the counts are on chosen spaces (one fine site, the walk\'s 3-site cell, the 6 PAIR_B pulses); pi/12 per frame is put in, as in ReadStack; statement content taken as generated, not re-checked');
+  }
+  stand.push({ ref, what, standing, why: why.join('; '), limit: lim.join('; ') });
+}
+// Paid0.lean on lean/pay-owed: newer than the harvest, not merged into this worktree
+{
+  const C = '6530b7755bd4fd81b8d28179ecaea2d92af5c9d4'; const p = 'lean/CIRISHolon/Paid0.lean'; const ref = `${p} at ${C.slice(0, 8)} (branch lean/pay-owed)`; const what = 'proof'; const lim = []; const why = []; let standing = 'taken as generated';
+  const L = linesAt(C, p);
+  if (!L) { add(ref, what, 'file exists at the cited commit', 'code', 'MISSING'); stand.push({ ref, what, standing: 'missing', why: `${p} not in ${C.slice(0, 8)}`, limit: '' }); }
+  else {
+    const br = (git('branch', '-a', '--contains', C) || '').split('\n').map(x => x.replace(/^[*+ ]+/, '').trim()).filter(Boolean);
+    add(ref, what, 'commit and branch', 'code', `${C.slice(0, 8)} on: ${br.join(', ')}; ancestor of this worktree's HEAD: ${sh('git', ['merge-base', '--is-ancestor', C, 'HEAD']) !== null ? 'yes' : 'no'}; of origin/main: ${sh('git', ['merge-base', '--is-ancestor', C, 'origin/main']) !== null ? 'yes' : 'no'}; remote branch origin/lean/pay-owed: ${git('rev-parse', '--verify', '-q', 'origin/lean/pay-owed') ? 'yes' : 'none (not pushed)'}`);
+    const cites = [[130, 'split_overlap'], [143, 'kept_reader_only'], [220, 'fresh_N'], [275, 'reader_elimination']];
+    add(ref, what, 'each declaration exists at the cited line', 'code', cites.map(([l, n]) => { const at = lineOf(L, n, l); return !at ? `${n}: NOT FOUND` : at === l ? `${n}@${l}` : `${n} cited ${l}, is at ${at}`; }).join(', '));
+    if (cites.some(([l, n]) => !lineOf(L, n, l))) { standing = 'missing'; why.push('a cited declaration is not found'); }
+    const pf = L.findIndex(l => /theorem kept_reader_only_false/.test(l)) + 1; const inComment = pf && L.slice(0, pf).join('\n').lastIndexOf('/-') > L.slice(0, pf).join('\n').lastIndexOf('-/');
+    add(ref, what, 'planted false kept_reader_only_false', 'code', pf ? `at line ${pf}; inside a comment block: ${inComment ? 'yes (a PLANTED-FALSE block for a later CI check, not compiled)' : 'NO: compiled as a theorem'}` : 'not found');
+    if (pf && !inComment) { standing = 'unsound'; why.push('the planted false statement is compiled'); }
+    const sig = (n, res) => { const at = lineOf(L, n, null); const end = L.findIndex((l, i) => i >= at - 1 && /:= by|:=$/.test(l)); const t = L.slice(at - 1, end + 1).join(' '); return res.map(re => `${re.test(t) ? '' : 'NOT '}${re.source}`).join(', '); };
+    add(ref, what, 'hypotheses named in the signatures (regex)', 'code', `kept_reader_only: ${sig('kept_reader_only', [/n₁ \+ n₂ \+ n₃ = 3/, /n₁ = 3 ∨ n₂ = 3 ∨ n₃ = 3/])}; reader_elimination: ${sig('reader_elimination', [/hFrame/, /hHop/, /lightOnly/])}`);
+    const code = L.join('\n').replace(/\/-[\s\S]*?-\//g, '').replace(/--.*$/gm, '');
+    add(ref, what, 'no sorry, admit, native_decide or axiom (grep, comments stripped)', 'code', `sorry ${(code.match(/\bsorry\b/g) || []).length}, admit/native_decide ${(code.match(/\b(admit|native_decide)\b/g) || []).length}, axiom ${(code.match(/^\s*axiom\s/gm) || []).length}`);
+    add(ref, what, 'imported by the root at that commit', 'code', (linesAt(C, 'lean/CIRISHolon.lean') || []).some(l => /^import CIRISHolon\.Paid0\s*$/.test(l)) ? 'yes' : 'no');
+    const pw = '/Users/macmini/CIRISHolon-wt/pay/lean'; const ol = `${pw}/.lake/build/lib/CIRISHolon/Paid0.olean`, src = `${pw}/CIRISHolon/Paid0.lean`;
+    const same = fs.existsSync(src) && sha(fs.readFileSync(src)) === sha(show(C, p));
+    add(ref, what, 'built on this machine (the pay worktree\'s .olean newer than a source identical to the commit\'s); not rebuilt here', 'code', fs.existsSync(ol) ? `olean ${fs.statSync(ol).mtime.toISOString()}, source ${fs.statSync(src).mtime.toISOString()}; source identical to ${C.slice(0, 8)}: ${same ? 'yes' : 'NO'}; newer: ${fs.statSync(ol).mtimeMs >= fs.statSync(src).mtimeMs ? 'yes' : 'NO'}` : 'no olean found in the pay worktree');
+    let ciP = 'not asked (NO_GH)'; let ciPass = false;
+    if (!process.env.NO_GH) { const o = sh('gh', ['run', 'list', '--branch', 'lean/pay-owed', '--workflow', 'verify.yml', '--limit', '10', '--json', 'headSha,status,conclusion,databaseId,createdAt']); const runs = o ? JSON.parse(o).filter(r => r.headSha === C) : null;
+      if (!runs) ciP = 'gh gave no answer'; else if (!runs.length) ciP = `no verify run at ${C.slice(0, 8)}`; else { const r = runs[0]; const jobs = sh('gh', ['run', 'view', String(r.databaseId), '--json', 'jobs', '-q', '.jobs[] | "\\(.name)=\\(.status)/\\(.conclusion)"']) || ''; const lean = jobs.split('\n').find(l => /Lean/.test(l)) || 'Lean job not listed'; ciP = `verify run ${r.databaseId} at ${C.slice(0, 8)} (${r.createdAt}): run ${r.status}${r.conclusion ? '/' + r.conclusion : ''}; ${lean}`; ciPass = /Lean[^=]*=completed\/success/.test(lean); } }
+    add(ref, what, 'CI built it (verify.yml on the branch)', 'code', ciP);
+    if (ciPass) { standing = 'sound with a limit'; why.push('CI\'s Lean job passed at this commit'); }
+    why.push('exists where named with the cited declarations; no sorry by grep; the planted false is a comment; an .olean of it exists on this machine; not built in this run and not in CI');
+    lim.push((ciPass ? 'not merged into fwd-base or main: cite by branch and commit only;' : 'not merged into fwd-base or main, CI not passed when this ran: cite by branch and commit only;') + ' still one bit with readers split by reads, not occupants sharing one reader; reader_elimination rests on hFrame and hHop (P05, P06, not in Lean); content taken as generated, not re-checked');
+  }
+  stand.push({ ref, what, standing, why: why.join('; '), limit: lim.join('; ') });
 }
 
 // ---------- 3. documents and registry rows at file:line (evidence files) ----------
@@ -391,6 +478,11 @@ const DOCS = [
   [`${STUDY}/fields/nature/holon/brief/README.md`, 'ABS', [[50, /lesson/i, 34]], 'written from the harvest at fd430a56'],
   [`${STUDY}/fields/nature/holon/brief/M4/A9.md`, 'ABS', [[null, /rca_n_walker\.s4/, 0], [null, /closure4/, 0]], 'the brief is for the undivided A9; its other ties are another field and are not used'],
   [`${STUDY}/fields/nature/holon/brief/M4/A9a.md`, 'ABS', [], 'the task text points at brief/M4/<TASK>.md; no brief for A9a or A9b was made by the harvest'],
+  // step 4 additions
+  ['conformance/unify/A9A_LOCAL_STATE_STAKE_2.md', '77a0d760bec96c78f2d22fc1a318586aef2a2db7', [[1, /LOCAL-STATE-2/, 0], [22, /WHY THIS WORK/, 0], [66, /^## 0\./, 0], [118, /LocalStateDraft\.lean/, 0], [203, /one joint table/i, 0], [258, /Questions for the research lead/, 0], [275, /Gates, each with its planted fault/, 0], [340, /second instrument/i, 0], [455, /What each open choice gives A9b/, 0]], 'draft 2: not frozen, not reviewed; written by the same author as its records'],
+  ['conformance/omega/ONE_READ1_STAKE.md', 'WORK', [[92, /A = n \. sigma.*A\^2 = I/, 0], [124, /three families/, 0]], 'the walk\'s read generator A^2 = 1 (and P_on in three families); conflicts in form with ReaderWalks\' A^2 = P; nothing on record reconciles them'],
+  ['conformance/unify/HAND_CARRIER1_RESULTS.md', '0727a16633201e908ab9a5157c41113713a37f80', [[109, /G-RESET-F.*5\.551e-16.*4\.330e-13.*4\.348e-3/, 0], [1, /0\.946455.*MINUS/, 0]], 'read 1 under amendment 1; unreviewed; the ONE or MANY decision is still owed; another task (B4a), bears on kept against fresh reader only'],
+  ['/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9a.local_state_2/spine2/Reach.lean', 'ABS', [[null, /collective_contact/, 0], [null, /card_powersetCard|Sym\.card_sym_eq_choose/, 0]], 'a scratch check file, not committed; it can be cleared'],
 ];
 for (const [p, commit, checks, limit] of DOCS) {
   const what = 'evidence file'; const tag = commit === 'ABS' ? p : `${p} at ${commit === 'WORK' ? 'the worktree (HEAD ' + HEAD.slice(0, 8) + ')' : commit.slice(0, 8)}`;
@@ -508,6 +600,33 @@ for (const [k, report, viaWat] of INSTR) {
   add(ref, what, 'the summary that stands in for them', 'code', rd ? `found.a9a.local_state.choice.redraft exists; its "when" is ${String(rd.when || '').length} characters` : 'choice.redraft NOT FOUND');
   stand.push({ ref, what, standing: hits.length ? 'taken as generated' : 'missing', why: hits.length ? 'a review file exists' : 'not found in the trees searched: only the author\'s summary in choice.redraft exists, so the hole counts cannot be traced to a file', limit: 'the redraft\'s owed list rests on one unreviewed summary written by the draft\'s own author' });
 }
+{
+  const ref = 'step 2\'s spine check (scratchpad spine2/Reach.lean, reach.out)'; const what = 'instrument';
+  const o = '/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9a.local_state_2/spine2/reach.out'; const t = fs.existsSync(o) ? fs.readFileSync(o, 'utf8') : null;
+  add(ref, what, 'output exists; error lines', 'code', t === null ? 'MISSING' : `${t.split('\n').length} lines; ': error' lines ${(t.match(/: error/g) || []).length}`);
+  stand.push({ ref, what, standing: t === null ? 'missing' : ((t.match(/: error/g) || []).length ? 'unsound' : 'sound with a limit'), why: t === null ? 'not found' : 'the check file elaborated with no errors when step 2 ran it (not rerun here)', limit: 'scratch, not committed; shows that collective_contact holds with every operator = 1 on Unit (so it selects no statistics) and that the Mathlib count lemmas exist' });
+}
+{
+  const name = 'HAND-CARRIER-1 read 1'; const what = 'result'; const R = '0727a16633201e908ab9a5157c41113713a37f80'; const ref = `${name} (conformance/unify/HAND_CARRIER1_RESULTS.md at ${R.slice(0, 8)})`; const lim = []; const why = []; let standing = 'taken as generated';
+  const anc = (a, b) => sh('git', ['merge-base', '--is-ancestor', a, b]) !== null;
+  const fz = '6845c609'; add(ref, what, 'stake freeze commit is an ancestor of the result commit', 'code', `${fz} (${(git('log', '-1', '--format=%cI %s', fz) || '').trim().slice(0, 90)}) -> ${R.slice(0, 8)}: ${anc(fz, R) ? 'yes' : 'NO'}`);
+  if (!anc(fz, R)) { standing = 'unsound'; why.push('freeze not before the result'); }
+  const am = (git('log', '--format=%h %cI %s', `${fz}..${R}`, '--', 'conformance/unify/HAND_CARRIER1_AMEND1.md', 'conformance/unify/HAND_CARRIER1_STAKE.md') || '').trim().split('\n').filter(Boolean);
+  add(ref, what, 'stake or amendment commits between the freeze and the result', 'code', `${am.length}: ${am.map(l => l.slice(0, 120)).join(' | ')}`);
+  if (am.some(l => /after .* seen|was seen/i.test(l))) lim.push('amendment 1 dropped a refusal (G-RANGE-F 0.25) after 0.249302 was seen and before any line C read, at the research lead\'s word (disclosed in the commit message)');
+  const sums = (show(R, 'conformance/unify/hand_carrier1_runs/SHA256SUMS') || '').toString().split('\n').filter(Boolean);
+  let ok = 0, bad = []; for (const l of sums) { const [d, f] = l.split(/\s+/); const b = show(R, `conformance/unify/hand_carrier1_runs/${f}`); if (b && sha(b) === d) ok++; else bad.push(f); }
+  add(ref, what, 'kept logs match SHA256SUMS at the result commit', 'code', `${ok} of ${sums.length} match${bad.length ? `; not matching or absent: ${bad.slice(0, 6).join(', ')}` : ''}`);
+  if (bad.length) lim.push(`${bad.length} file(s) in SHA256SUMS do not match or are absent at the result commit`);
+  const same = (p) => { const w = fs.existsSync(path.join(TREE, p)) ? fs.readFileSync(path.join(TREE, p)) : null; const c = show(R, p); return w && c ? (sha(w) === sha(c) ? 'identical' : 'DIFFERS') : 'absent'; };
+  add(ref, what, 'report and stake in this worktree against the result commit', 'code', `results ${same('conformance/unify/HAND_CARRIER1_RESULTS.md')}; stake ${same('conformance/unify/HAND_CARRIER1_STAKE.md')}; on origin/main: ${show('origin/main', 'conformance/unify/HAND_CARRIER1_RESULTS.md') ? 'yes' : 'no'}`);
+  let pa; try { pa = 'exit 0: ' + execFileSync('python3', ['-B', 'Audit/prereg_audit.py', 'conformance/unify/HAND_CARRIER1_STAKE.md'], { cwd: TREE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim().split('\n').slice(-1)[0]; } catch (e) { pa = 'exit nonzero: ' + ((e.stdout || '') + (e.stderr || '')).trim().split('\n').slice(0, 3).join(' / '); lim.push('today\'s prereg audit refuses the stake'); }
+  add(ref, what, 'python3 -B Audit/prereg_audit.py on the stake', 'code', pa.slice(0, 300));
+  add(ref, what, 'in a Study store', 'code', [...filesIdx.values()].some(e => /HAND_CARRIER1/.test(e.at || e.path || '')) ? 'yes' : 'no: newer than the harvest');
+  why.push('frozen before its read; its logs match their sums; content (G-RESET-F, line C MINUS) taken as generated, not re-checked');
+  lim.push('unreviewed; task B4a, not A9a; the F carriers\' reader is fresh after every hop, so it bears on kept against fresh reader (M-READER-LEFT-OUT) and decides nothing about occupants sharing a reader; the ONE or MANY decision is owed');
+  stand.push({ ref, what, standing, why: why.join('; '), limit: lim.join('; ') });
+}
 // ---------- 5. arithmetic quoted by step 2 (derivation steps) ----------
 {
   const ref = 'arithmetic quoted in step 2\'s returns'; const what = 'derivation'; const C = (n, k) => { if (k > n) return 0n; let r = 1n; for (let i = 1n; i <= BigInt(k); i++) r = r * (BigInt(n) - BigInt(k) + i) / i; return r; };
@@ -529,7 +648,16 @@ for (const [k, report, viaWat] of INSTR) {
   eq('KeptLeak fixed point -4c + 4/(9c) at c = 1/3', -4 / 3 + 4 / (9 / 3), 0, 'proved (KeptLeak.kept_fixed)');
   eq('RELATIONAL-RETURN-ALGEBRA-1 dimension at L=6: 6^3 x 4', 6 ** 3 * 4, 864, 'measured condition quoted by step 2 (dim 864); 4 = two spins of two walkers at fixed total momentum is this script\'s reading');
   eq('16 allowed words: half of 2^5', 2 ** 5 / 2, 16, 'proved (StraightLine.sixteen_words)');
-  stand.push({ ref, what, standing: t.every(Boolean) ? 'sound with a limit' : 'unsound', why: t.every(Boolean) ? `${t.length} of ${t.length} quoted figures recompute` : `${t.filter(x => !x).length} figure(s) do not recompute`, limit: 'arithmetic only: no derivation of the local state WITH its reader is on record to check; every count is on a chosen space (one fine site, the walk\'s cell, the fixed-total-momentum pair) and must carry that space; the split table for 3, 2+1, 1+1+1 is a proposal, not a theorem; all made with the record in view; no review on record' });
+  // draft 2's quoted figures (step 3's return); C(m, k) exclusion, C(m+k-1, k) multiset, m^k labelled
+  eq('draft 2, one word, N = 3, exclusion, fine cell (1 site, 2 spins): no reader C(2,3), per site x 2^1, per walker C(2x2, 3)', [C(2, 3), C(2, 3) * 2n, C(4, 3)].join(','), '0,0,4', 'chosen space; counts proved in the draft (table_fine), recomputed here');
+  eq('draft 2, one word, N = 3, exclusion, walk\'s cell (3 sites x 2 spins): no reader C(6,3), per site x 2^3, per walker C(12,3)', [C(6, 3), C(6, 3) * 8n, C(12, 3)].join(','), '20,160,220', 'chosen space; draft table_walk');
+  eq('draft 2, pair ports on 6 PAIR_B pulses, one word, 2 occupants, labelled/multiset/exclusion: none (4 spin pairs), per site (x 2), per walker (modes spin x bit = 4)', [[4n, C(3, 2), C(2, 2)], [8n, C(3, 2) * 2n, C(2, 2) * 2n], [16n, C(5, 2), C(4, 2)]].map(r => r.map(x => 6n * x).join('/')).join(' '), '24/18/6 48/36/12 96/60/36', 'chosen space; draft table_pair_ports; the per-site factor 2 is one shared reader bit on one site');
+  const siteOv = (S1, S2) => Math.cos((S1 - S2) * Math.PI / 4);
+  eq('draft 2, per-site shared kept reader over 3 frames at pi/12: overlap cos((S1 - S2) pi/4); N=1 (+) vs (-), N=2 (+,+) vs (-,-), N=3 (+,+,+) vs (+,-,-)', [siteOv(1, -1), siteOv(2, -2), siteOv(3, -1)].map(x => Math.abs(x) < 1e-15 ? 0 : Math.round(x * 1e12) / 1e12).join(','), '0,-1,-1', 'proved in the draft (site_N1..N3), recomputed from the formula cos(alpha - beta) of overlap_record; pi/12 put in');
+  eq('draft 2, per-site reader records the sum mod 4: (+,+) and (-,-) give the same record up to sign (|overlap| = 1)', Math.abs(siteOv(2, -2)), 1, 'reading of site_N2: the shared reader keeps a joint quantity, not each occupant\'s bit');
+  eq('draft 2, outside fresh reader for N occupants: (3 sqrt3 / 8)^N at N = 1, 2, 3 (nonzero)', [1, 2, 3].map(n => ((3 * Math.sqrt(3) / 8) ** n).toFixed(9)).join(','), [3 * Math.sqrt(3) / 8, 27 / 64, 81 * Math.sqrt(3) / 512].map(x => x.toFixed(9)).join(','), 'proved in the draft (fresh_beat_N: nonzero only); values computed here');
+  eq('draft 2, reader values: per walker 2^N at N = 1, 2, 3; per site 2^|V| at |V| = 1, 3', [2, 4, 8, 2, 8].join(','), [2 ** 1, 2 ** 2, 2 ** 3, 2 ** 1, 2 ** 3].join(','), 'card_carried_perWalker, card_siteReaders_perSite');
+  stand.push({ ref, what, standing: t.every(Boolean) ? 'sound with a limit' : 'unsound', why: t.every(Boolean) ? `${t.length} of ${t.length} quoted figures recompute` : `${t.filter(x => !x).length} figure(s) do not recompute`, limit: 'arithmetic only: draft 2\'s counts are proved in a draft no one has reviewed, outside CI, and recomputed here; every count is on a chosen space (one fine site, the walk\'s cell, the fixed-total-momentum pair) and must carry that space; the split table for 3, 2+1, 1+1+1 is a proposal, not a theorem; all made with the record in view; no review on record' });
 }
 
 // ---------- write ----------

@@ -1,4 +1,4 @@
-# F3a (G6): what a contact must do to turn the walk, and whether a meeting of two can. STAKE DRAFT 5
+# F3a (G6): what a contact must do to turn the walk, and whether a meeting of two can. STAKE. FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 5)
 
 DRAFT 5, written 2026-12-19 by the forward study of GANTT task F3a (G6 of campaign 148, for 44 and 133). Not
 frozen. No person has reviewed it. Three adversarial readers read draft 1 (96901890) and each returned "fix first";
@@ -35,8 +35,8 @@ earlier attempt left 33 Study records in `study/forward/contact.f3a.g6/records/`
 task: F3a
 experiment: contact.f3a.g6
 campaign: 148
-status: draft 5, not frozen, unreviewed by a person; three adversarial readings of draft 1, a fourth of draft 2, a fifth of draft 3 and a sixth of draft 4 mended
-frozen_at: at freeze
+status: FROZEN 2026-12-19 under the research lead's standing approval of that date ("You have the approval to autonomously freeze and run the program from here"); the text is draft 5; unreviewed by a person; three adversarial readings of draft 1, a fourth of draft 2, a fifth of draft 3 and a sixth of draft 4 mended
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 rule.CLOSED.quantity: whether frame_walk_closed (section 3.1) is in the built library, verbatim, and the axiom audit passes on it: the walk's frame at (t1,t2,t3) equals (cos f3 cos f2 cos f1, cos f3 cos f2 sin f1, cos f3 sin f2, sin f3) with fa = pi ta / 16. G1 plant (d) gates it: (d) red or unshown makes CLOSED alone read NOT-DECIDED, no other rule
 rule.CLOSED.answers: REFUTED (a checked mode where a component differs) | PROVED-AS-STATED | PROVED-ADDED (kind named, section 3.6) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
 rule.CLOSED.expected: PROVED-AS-STATED, a CHECK, not a prediction: the pencil of section 3.1, checked by hand by one reader

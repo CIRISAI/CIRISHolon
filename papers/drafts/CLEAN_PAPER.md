@@ -383,7 +383,7 @@ GLOSS or AMEND.
 | bound | Old French *bodne*, a boundary stone | nothing passes one cell per frame | KEEP |
 | read | Old English *rǣdan*, to counsel, to solve; Latin *legere*, to gather | a meeting between a thing and what it sits in | GLOSS: "things read each other" |
 | keep | Late Old English *cēpan*, to seize, to hold; the innermost tower of a castle | what a read leaves whole along its axis | AMEND: `e` is the read's keep, not its strength |
-| reader | Old English *rǣdere*, one who reads | the two-state bit the read turns, kept across the beat; the read is what it undergoes | AMEND: "the reader is the read" is withdrawn |
+| reader | Old English *rǣdere*, one who reads | the one that reads and the one being read: the kept two-state bit, turned by the same read that turns the thing it reads; kept across the beat | KEEP: things read each other |
 | axis | Latin *axis*, the axle a wheel turns on | the one direction a read leaves alone | KEEP |
 | travel | Old French *travailler*, to toil | the half of the frame in which a thing works its way outward | KEEP |
 | third | Old English *þridda*, one part of three alike | one frame of the three before the read | KEEP |

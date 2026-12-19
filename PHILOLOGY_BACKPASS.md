@@ -98,19 +98,21 @@ for FAST below applies it.
 *legere* is both to gather and to read. A read is a meeting between a thing and the bath it sits
 in: on a thing's flavour vector, a damping about an axis, `R_n(e) = e I + (1 - e) n n^T`. Paper 0
 proves twenty-two theorems for every read at once (`lean/CIRISHolon/Read.lean`). It is the change
-of the read, and nothing else, that leaves matter. **GLOSS:** "things read each other".
+of the read, and nothing else, that leaves matter. **GLOSS:** "things read each other"; "the
+reader" is "the read".
 
 **READER.** Old English *rǣdere*, one who reads or counsels, from *rǣdan* above. The reader is the
-thing that is turned. In the walk it is a two-state bit that starts in `|0>`; a read about the
-axis with eigenvalue `a` leaves it at `record theta a = (cos theta, -i a sin theta)`, and a
-further read turns it further (`ReadStack.turn_step`). One reader kept across the beat takes
-three turns of `pi/12` to one whole bit; a fresh reader each frame leaves `8/27` unwritten
-(`ReadStack.kept_three_thirds`, `fresh_three_thirds`). So the reader is an object of its own, kept
-or renewed, and the chain counts it: one reader kept across the beat and turned at every hop
-(`STEELMAN.md`, "The read's reader is forced"; `conformance/unify/HAND9_STAKE.md`, section 2). The
-read is what is done to it. **AMEND:** an earlier gloss, "the reader is the read", ran the two
-together and is withdrawn: the reader is what is kept, and the read is what it undergoes. Say
-"the reader" for the bit, "the read" for the meeting.
+one that reads and also the one being read: a read is a meeting, and each party to it is turned by
+it. In the walk the reader is a two-state bit that starts in `|0>`; a read about the axis with
+eigenvalue `a` leaves it at `record theta a = (cos theta, -i a sin theta)`, and a further read turns
+it further (`ReadStack.turn_step`). The same read turns the thing read: the read is
+`exp(-i theta A (x) sigma_x)`, one operator on both, and neither leaves it as it came. One reader
+kept across the beat takes three turns of `pi/12` to one whole bit; a fresh reader each frame leaves
+`8/27` unwritten (`ReadStack.kept_three_thirds`, `fresh_three_thirds`). So the reader is an object
+of its own, kept or renewed, and the chain counts it: one reader kept across the beat and turned at
+every hop (`STEELMAN.md`, "The read's reader is forced"; `conformance/unify/HAND9_STAKE.md`, section
+2). **KEEP**, with **READ**'s gloss "things read each other": the reader reads and is read in the
+same act. Say "the reader" for the kept bit, "the read" for the meeting.
 
 **THE KEEP.** Late Old English *cēpan*: to seize, to hold, to watch over. A *keep* is also the
 innermost tower of a castle, the part that holds when the rest falls (English from the 1580s). A
@@ -652,9 +654,9 @@ In this pass:
 - *Faster* carries its second term and its place everywhere. `CLAUDE.md` step 10 keeps its
   sentence and gains the drive as the hand that picks the frames, with the chip's numbers; its
   rules name the three places an experiment is made.
-- *Reader* is the bit that is turned and kept; *read* is the meeting. The gloss "the reader is the
-  read" is withdrawn. Eight words gain headwords: reader, antimatter, parity, generation, copy,
-  family, gauge, well.
+- *Reader* is the one that reads and the one being read: the kept bit, turned by the same read
+  that turns the thing it reads. Eight words gain headwords: reader, antimatter, parity,
+  generation, copy, family, gauge, well.
 - "No reread" (`ONE_READ1_RULING_ORDER.md`) is replaced by the reread and its comparison
   (`one_read1/TS_REREAD.md`).
 - "The chip reads the walk" was struck in review before any run; the chip's waits choose

@@ -36,3 +36,18 @@ that computes no answer.
 
 Nothing else in the stake changes. This changes a rule after a look at its set outcome (above); the result must say
 so, and the comparison to the rule as sealed stays beside the one to the rule as amended.
+
+## Audit form (added to bring this file to `Audit/prereg_audit.py`; no content changed)
+
+The lines below restate, in the form the repository's audit reads, what the text above already says.
+
+witness: none (item 1, MEMBER's set condition: a comparison by `member_check.mjs` of the pinned refs of two records' `run` grounds; a read of records, no theorem)
+witness: none (item 2, G6's joint plants R-apart and R-joint rebuilt on files: planted records; no theorem)
+witness: none (item 3, G6 run again whole: a rerun order; no theorem)
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-BAR-FROM-THE-READ.
+- M-PLANT-OBS: the first R-apart and R-joint were not made for this instrument as it reads records: the checker left them out (`ground_not_pinned`), so they never reached the set condition. Item 2 rebuilds them on files held in the scratch folder, so the planted records hold and reach it.
+- M-PLANT-SECTOR: see the plants line below.
+- M-BAR-FROM-THE-READ: the amendment was written after the set's NONE-FILLED was printed for two scenarios (said above, "Also seen"); no bar moved: what G6 requires of each plant and every answer of MEMBER are unchanged, and only the way "one joint run" is named changed. The result keeps the comparison to the rule as sealed beside the one to the rule as amended.
+
+plants: R-apart and R-joint are nonzero in the run ground: R-apart's two `run` grounds are files of different digests, R-joint's are one file of one digest, and every other field of the pair is the R+ pair's. The gate fails (BLOCKS MEMBER) unless R-apart reads BOTH-FILLED-APART and R-joint reads BOTH-FILLED (item 2), with the other eight plants as section 8 requires and the real-store work count above 0 for each member (18 and 9 when counted).

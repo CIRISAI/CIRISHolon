@@ -60,6 +60,20 @@
     }
    },
    "how": "read as code"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "the majorant orbit matrix and the Duhamel product that hhat_j is fed into; the domination of the kernel's block by the majorant is s2's prose. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1.s2"
+   },
+   "how": "the uniform tagged source, the only source the bound covers (the 'without a state' start). Taken as generated, not re-checked."
   }
  ],
  "numbers": [

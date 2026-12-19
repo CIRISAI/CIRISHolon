@@ -25,6 +25,20 @@
     }
    },
    "how": "the stake states this choice; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "d* is the first depth meeting this release rule, applied to the r = 2 component (c(d)*144 <= 1e-6). Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "base_n(d) is s2's capped return bound, with hhat_j where enumeration stops. Taken as generated, not re-checked."
   }
  ]
 }

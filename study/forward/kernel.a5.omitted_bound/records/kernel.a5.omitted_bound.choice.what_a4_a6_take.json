@@ -37,6 +37,20 @@
     }
    },
    "how": "read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l56.larger_against_smaller"
+   },
+   "how": "COMPLETE-ONLY is named as this claim's 'would hurt' outcome (weak_links.json:344-400). Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "release and NOT-READ, which each outcome hands to A4, are this rule's. Taken as generated, not re-checked."
   }
  ]
 }

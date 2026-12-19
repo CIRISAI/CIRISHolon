@@ -45,6 +45,13 @@
      "path": "conformance/unify/a5_runs/plants/RowColTwin.lean"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s3_3"
+   },
+   "how": "G-REPRO must reproduce this depth-1 row (0.110938, 0.121210, 0.123791 in the kept file) to 1e-9. Taken as generated, not re-checked."
   }
  ]
 }

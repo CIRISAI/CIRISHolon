@@ -25,6 +25,13 @@
     }
    },
    "how": "the stake states this choice; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1.s2"
+   },
+   "how": "candidate K3 is this excitation-rank majorant F_j from A_j and B_j. Taken as generated, not re-checked."
   }
  ]
 }

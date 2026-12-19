@@ -49,6 +49,27 @@
     }
    },
    "how": "read as code: the recorded h_j is computed by building layer j+1, which is the step A5 must remove"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "the bound the question restates, min(2, (2T)^(2d+2)(h_0...h_d)^2/(2d+2)!), whose h_d needs layer d+1. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s4_2"
+   },
+   "how": "the layer-two sizes (60,971 multisets at 20 labels, L = 12) that make building layer d+1 unaffordable, hence 'never by building layer j+1'. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "the per-component 1e-6 release rule that d* is defined against. Taken as generated, not re-checked."
   }
  ]
 }

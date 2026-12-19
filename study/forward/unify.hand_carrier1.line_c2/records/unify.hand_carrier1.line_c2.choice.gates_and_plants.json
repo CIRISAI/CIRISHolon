@@ -56,6 +56,41 @@
     "record": "unify.hand_carrier1.read1.g_reset_f"
    },
    "how": "the per-read factors under G-FIX0's closed form and b_w"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   },
+   "how": "G-FORK's kernel digest 3b92a917 and plant kernel 410c2a81, unchanged from read 1"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   },
+   "how": "G-REPLAY-R1's targets: the kept L(171) values and Delta_L of both pairs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   },
+   "how": "G-REPLAY-R1's targets: each member's least F"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_stages_beside"
+   },
+   "how": "the 0.90 stage is G-REPLAY-R1's plant of a wrong strength"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.amend1_reset_closed_form"
+   },
+   "how": "the closed form under G-FIX0; a derivation with no Lean theorem under it"
   }
  ],
  "native": {

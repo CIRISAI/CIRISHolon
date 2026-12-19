@@ -25,6 +25,13 @@
     }
    },
    "how": "reading the draft stake"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_dose1_a7.s2_2"
+   },
+   "how": "an earlier staked read that could not decide what it was asked"
   }
  ],
  "native": {

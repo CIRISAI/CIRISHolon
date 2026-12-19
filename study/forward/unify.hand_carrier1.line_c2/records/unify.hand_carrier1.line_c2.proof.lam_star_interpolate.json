@@ -38,6 +38,13 @@
     }
    },
    "how": "fixes where line C is read; the strength is a linear interpolate"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.hand6.s0_3"
+   },
+   "how": "the harvested statement of the same interpolate; the theorem carries HAND-6's numbers as definitions"
   }
  ]
 }

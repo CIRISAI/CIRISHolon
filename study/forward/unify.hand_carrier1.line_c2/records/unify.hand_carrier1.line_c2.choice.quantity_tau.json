@@ -37,6 +37,20 @@
    "ref": {
     "record": "unify.hand_carrier1.line_c2.proof.contraction_fixed_set"
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.amend1_rulings"
+   },
+   "how": "T = 171 and the window 22 to 171 are carried, and every series on this schedule levels off: the reason tau has no window"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   },
+   "how": "the k1 = +pi/4 member's least F lies under its level at beat 171: the undershoot that makes tau a centroid of a signed take"
   }
  ],
  "native": {

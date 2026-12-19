@@ -38,6 +38,13 @@
     }
    },
    "how": "the stake names it as not a statement about the take at this schedule or strength"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_dose1_a8.s0_5"
+   },
+   "how": "the harvested record of the report that cites the Lean table built on this theorem"
   }
  ]
 }

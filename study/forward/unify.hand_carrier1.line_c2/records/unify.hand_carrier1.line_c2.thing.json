@@ -49,6 +49,20 @@
     }
    },
    "how": "the fresh read's turn T+- = P_off + P_on (c +- i s s_n)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   },
+   "how": "the kernel's digest as read 1's gate found it"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.hop_read1.s1"
+   },
+   "how": "the line read 1 took placement (F) from, on a kept reader; no sign is carried from it"
   }
  ],
  "native": {

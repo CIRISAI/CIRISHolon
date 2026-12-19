@@ -43,6 +43,34 @@
     }
    },
    "how": "b_w for thirty fresh reads with the hops off, and read 1's z_L"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_reset_f"
+   },
+   "how": "b_w = (30 n + 30) eps is the bound that gate held"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   },
+   "how": "the least F of each pair enters z_R"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   },
+   "how": "z_L and the L(171) values that z_R is a bar on"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_dose1.s4"
+   },
+   "how": "an earlier case of underived bars in this family; a lesson taken, nothing measured carried"
   }
  ],
  "native": {

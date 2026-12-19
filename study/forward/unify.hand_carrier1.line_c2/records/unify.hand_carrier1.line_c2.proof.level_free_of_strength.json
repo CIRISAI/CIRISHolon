@@ -52,6 +52,18 @@
     }
    },
    "how": "the draft stake says so; the result is cited there, not proved in Lean"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "af120c0793121225188435dfa45b134df17311a2",
+     "path": "conformance/unify/DERIVED_BARS.md",
+     "at": "section 12, the finding and part 2, lines 561 to 583"
+    }
+   },
+   "how": "an unreviewed derivation that argues the same on (0, 2); not stood on"
   }
  ]
 }

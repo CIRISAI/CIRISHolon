@@ -25,6 +25,20 @@
     }
    },
    "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   },
+   "how": "the kernel fork.wasm 3b92a917, unchanged"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.gravity.einstein_adm1.s3_3"
+   },
+   "how": "M-FIXED-POINT-TRAJECTORY, whose first remedy (a statement read over the whole map) the instrument takes"
   }
  ],
  "native": {

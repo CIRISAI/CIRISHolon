@@ -25,6 +25,13 @@
     }
    },
    "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   },
+   "how": "L(171; +pi/4) moving across 0.90 to 0.95, in view when TAU-SEES was named as expected"
   }
  ],
  "native": {

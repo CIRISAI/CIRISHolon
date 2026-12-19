@@ -25,6 +25,60 @@
     }
    },
    "how": "reading the draft stake"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "af120c0793121225188435dfa45b134df17311a2",
+     "path": "conformance/unify/DERIVED_BARS.md",
+     "at": "section 12"
+    }
+   },
+   "how": "left unused; read at this commit"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_dose1_a4.s1"
+   },
+   "how": "AGAINST at 0.946455 on one frame; its comparison is disputed"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.kept_read1.s1_5"
+   },
+   "how": "the measured CPT distance; its comparison is disputed"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_pass2.s3"
+   },
+   "how": "the take per frame of contact; its comparison is disputed"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_dose1_a5.s1_3"
+   },
+   "how": "NU-DOSE-1's WITH window, another schedule"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.kept_read1.s1_3"
+   },
+   "how": "the fresh reader a frame, PLUS, another schedule and strength"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.hand6.s0_3"
+   },
+   "how": "0.946455 as line B's zero, a linear interpolate"
   }
  ],
  "native": {

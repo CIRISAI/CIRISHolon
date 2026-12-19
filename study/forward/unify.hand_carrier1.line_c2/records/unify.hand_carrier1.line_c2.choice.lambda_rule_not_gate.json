@@ -31,6 +31,18 @@
    "ref": {
     "record": "unify.hand_carrier1.line_c2.proof.level_free_of_strength"
    }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "af120c0793121225188435dfa45b134df17311a2",
+     "path": "conformance/unify/DERIVED_BARS.md",
+     "at": "section 12, part 2, line 583"
+    }
+   },
+   "how": "the unreviewed derivation whose central statement rule LAMBDA also tests; not assumed"
   }
  ],
  "native": {

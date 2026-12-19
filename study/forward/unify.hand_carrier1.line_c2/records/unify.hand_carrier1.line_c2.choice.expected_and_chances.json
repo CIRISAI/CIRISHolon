@@ -37,6 +37,27 @@
    "ref": {
     "record": "unify.hand_carrier1.read1.level_take_beside"
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_stages_beside"
+   },
+   "how": "MINUS at 0.90, 0.95 and 0.9457 was seen, so nothing here is sealed 'before'"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.development_checks"
+   },
+   "how": "the checks at 0.5 and 0, seen with no kept file"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.kept_read1.s1"
+   },
+   "how": "a forecast of this sign that missed once on the beat"
   }
  ],
  "native": {

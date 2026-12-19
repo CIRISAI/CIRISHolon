@@ -101,9 +101,10 @@ arm64 binary), and the mechanism: the zero classes track the walk's floating-poi
 
 ### 1. Which operation differs
 
-`conformance/m1/iii_rate/arith.sh` (output `iii_rate/ARITH.txt`) copies the repository's three instrument files into a
-work folder, routes every `sin`, `cos`, `exp`, `ln`, `atan2` and `powf` through `iii_rate/soft.rs.txt`, and builds the
-read four ways. Nothing in the repository's instrument changes.
+A diagnostic (`arith.sh`, kept outside the repository with its output, dumps and `soft.rs.txt` and handed to the iii-rate
+agent, which owns `conformance/m1/iii_rate/`) copies the repository's three instrument files into a work folder, routes
+every `sin`, `cos`, `exp`, `ln`, `atan2` and `powf` through a switch between the platform's libm and the `libm` crate,
+and builds the read four ways. Nothing in the repository's instrument changes.
 
 | arithmetic | g0's floor `phi` | modes `(Gamma, 0, 0)`, at the record's bar | largest zero class |
 |---|---|---|---|
@@ -127,7 +128,7 @@ read four ways. Nothing in the repository's instrument changes.
 
 ### 2. How the failing modes are distributed
 
-From per-mode dumps of the three zero classes (`iii_rate/ana.mjs`):
+From per-mode dumps of the three zero classes (the diagnostic's `ana.mjs`):
 
 - **Not a structure in momentum.** The 112 failing modes on macOS fall in 32 of the 55 classes of `|n|` (up to sign and
   permutation), spread like the modes themselves; the 7 that fail on musl and on the correctly rounded sine are among

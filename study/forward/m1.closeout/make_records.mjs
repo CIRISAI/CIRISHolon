@@ -81,14 +81,14 @@ for (const m of man) {
 }
 
 
-// III-rate: what kind of difference it is (conformance/m1/iii_rate/).
+// III-rate: what kind of difference it is (REPLAY_RESULTS.md; the diagnostic was handed to the iii-rate agent).
 write({ ...base('statement', 'm1.closeout.iii_rate.sine'), held: 'asserted', kind: 'fact', field: 'nature', found: '2026-12-19T01:10:00-06:00',
   says: 'III-rate\'s read at L = 12 depends on the platform\'s sine at the level of one ulp: macOS libm gives 1184 of 1296 modes (largest zero class 6.863e-13), the libm crate 0.2.16, wasm32-wasip1 under node and a correctly rounded sine each give 1289 of 1296 (4.580e-13), the record 1296 of 1296 (3.248e-13); switching only sin changes the count, and the platform and the libm crate differ at three arguments by one ulp each, two of which (sin(2.75 pi), sin(6.25 pi)) move 105 modes across the zero bar 3.543e-13.',
   about: { what: 'instrument', name: 'MOVING-READ-1 read-a at L = 12 (moving_read1.rs, moving_read.rs, held_reads.rs) under four arithmetics' },
-  when: `${meta.machine}; conformance/m1/iii_rate/arith.sh: the repository's three instrument files copied to a work folder, every sin, cos, exp, ln, atan2 and powf routed through soft.rs.txt, MR1_PHI = 3.543173e-15; rustc 1.95.0, node v26 WASI for the wasm32-wasip1 build; 2026-12-19. The record names no machine; glibc was not available here. Written by one agent, no second reader.`,
+  when: `${meta.machine}; a diagnostic outside the repository (arith.sh, handed to the iii-rate agent): the repository's three instrument files copied to a work folder, every sin, cos, exp, ln, atan2 and powf routed through a switch between the platform libm and the libm crate, MR1_PHI = 3.543173e-15; rustc 1.95.0, node v26 WASI for the wasm32-wasip1 build; 2026-12-19. The record names no machine; glibc was not available here. Written by one agent, no second reader.`,
   strength: 'measured',
-  grounds: [fileRef('conformance/m1/iii_rate/ARITH.txt', 'the diagnostic\'s output'), fileRef('conformance/m1/iii_rate/arith.sh', 'the diagnostic', 'source'), fileRef('conformance/m1/iii_rate/soft.rs.txt', 'the switch between libms', 'source'), fileRef('conformance/omega/moving_read1_runs/read-a_L12.txt', 'the record', 'source')],
-  wrong_if: 'arith.sh rerun here gives other counts, or the macOS build with only sin from the libm crate gives other than 1289.',
+  grounds: [fileRef('conformance/m1/REPLAY_RESULTS.md', 'section III-rate does not reproduce on arm64 macOS: the per-function switch, the three arguments and the four counts'), fileRef('conformance/omega/moving_read1_runs/read-a_L12.txt', 'the record', 'source')],
+  wrong_if: 'the diagnostic rerun here gives other counts, or the macOS build with only sin from the libm crate gives other than 1289.',
   numbers: [{ name: 'modes (Gamma, 0, 0), macOS libm', value: '1184', unit: 'modes', out_of: '1296' }, { name: 'modes (Gamma, 0, 0), libm crate, wasm32-wasip1, correctly rounded sine', value: '1289', unit: 'modes', out_of: '1296' }, { name: 'modes (Gamma, 0, 0), the record', value: '1296', unit: 'modes', out_of: '1296' }, { name: 'largest zero class over the four arithmetics, in units of 1e-13', value: '6.863', unit: '1e-13' }] });
 write({ ...base('use', 'm1.closeout.iii_rate.sine.use.f9'), statement: { record: 'm1.closeout.iii_rate.sine' }, task: 'CIRISHolon GANTT F9', method: { missing: 'no signed method yet' }, role: 'limit',
   why: 'F9 asks byte-equal logs from a digest-pinned instrument; III-rate\'s count rests on a bar that one ulp of the platform\'s sine crosses, so its replay is pinned to an arithmetic, and a Linux replay is owed.' });

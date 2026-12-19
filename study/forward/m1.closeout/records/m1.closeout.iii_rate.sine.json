@@ -12,7 +12,7 @@
     "what": "instrument",
     "name": "MOVING-READ-1 read-a at L = 12 (moving_read1.rs, moving_read.rs, held_reads.rs) under four arithmetics"
   },
-  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; conformance/m1/iii_rate/arith.sh: the repository's three instrument files copied to a work folder, every sin, cos, exp, ln, atan2 and powf routed through soft.rs.txt, MR1_PHI = 3.543173e-15; rustc 1.95.0, node v26 WASI for the wasm32-wasip1 build; 2026-12-19. The record names no machine; glibc was not available here. Written by one agent, no second reader.",
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; a diagnostic outside the repository (arith.sh, handed to the iii-rate agent): the repository's three instrument files copied to a work folder, every sin, cos, exp, ln, atan2 and powf routed through a switch between the platform libm and the libm crate, MR1_PHI = 3.543173e-15; rustc 1.95.0, node v26 WASI for the wasm32-wasip1 build; 2026-12-19. The record names no machine; glibc was not available here. Written by one agent, no second reader.",
   "strength": "measured",
   "grounds": [
     {
@@ -20,33 +20,11 @@
       "ref": {
         "file": {
           "alg": "sha-256",
-          "value": "576ccb7d560049f025babc01dc1ffb45b87f89df7e91efb03ca0b408d0939a3f"
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
         },
-        "at": "conformance/m1/iii_rate/ARITH.txt"
+        "at": "conformance/m1/REPLAY_RESULTS.md"
       },
-      "how": "the diagnostic's output"
-    },
-    {
-      "role": "source",
-      "ref": {
-        "file": {
-          "alg": "sha-256",
-          "value": "a2311bf2eaf3c1b3b4432ae943a3dc64ca8a33be887893d3ab3d304c2954c9b0"
-        },
-        "at": "conformance/m1/iii_rate/arith.sh"
-      },
-      "how": "the diagnostic"
-    },
-    {
-      "role": "source",
-      "ref": {
-        "file": {
-          "alg": "sha-256",
-          "value": "add5e349ccd37eb8f1493a57ff668ff7202474e0e2f44e2b6a725e4d65780fbe"
-        },
-        "at": "conformance/m1/iii_rate/soft.rs.txt"
-      },
-      "how": "the switch between libms"
+      "how": "section III-rate does not reproduce on arm64 macOS: the per-function switch, the three arguments and the four counts"
     },
     {
       "role": "source",
@@ -60,7 +38,7 @@
       "how": "the record"
     }
   ],
-  "wrong_if": "arith.sh rerun here gives other counts, or the macOS build with only sin from the libm crate gives other than 1289.",
+  "wrong_if": "the diagnostic rerun here gives other counts, or the macOS build with only sin from the libm crate gives other than 1289.",
   "numbers": [
     {
       "name": "modes (Gamma, 0, 0), macOS libm",

@@ -1,0 +1,3636 @@
+{
+ "files": 163,
+ "theorems": 2923,
+ "sameStatement": [
+  {
+   "statement": "(v0:Fin 3)⊢ rot v0 0 = 1",
+   "members": [
+    "AxisCopies.lean:37 CIRISHolon.AxisCopies.rot_zero",
+    "CarrierSpectrum.lean:588 CIRISHolon.CarrierSpectrum.rot_zero",
+    "NormalGap.lean:650 CIRISHolon.NormalGap.rot_zero"
+   ]
+  },
+  {
+   "statement": "⊢ ∀ v0,pauli v0 ≠ R345t * pauli 1 * R345",
+   "members": [
+    "Boundaries.lean:138 CIRISHolon.Boundaries.magic_wall",
+    "Stabilizer.lean:164 CIRISHolon.Object.pullback_not_pauli"
+   ]
+  },
+  {
+   "statement": "{v0:Type*}[Sub v0](v1 v2 v3 v4 v5 v6 v7 v8:Matrix n n v0)⊢ fromBlocks v1 v3 v5 v7 - fromBlocks v2 v4 v6 v8 = fromBlocks(v1 - v2)(v3 - v4)(v5 - v6)(v7 - v8)",
+   "members": [
+    "CarrierSpectrum.lean:82 CIRISHolon.CarrierSpectrum.fromBlocks_sub'",
+    "NormalGap.lean:206 CIRISHolon.NormalGap.fromBlocks_sub'"
+   ]
+  },
+  {
+   "statement": "(v0:ℝ)(v1:Fin 3 → ℝ)(v2:ℂ)(v3:IsLevel(W v0 v1)v2)⊢ ‖v2‖ = 1",
+   "members": [
+    "CarrierSpectrum.lean:309 CIRISHolon.CarrierSpectrum.level_norm",
+    "NormalGap.lean:418 CIRISHolon.NormalGap.level_norm"
+   ]
+  },
+  {
+   "statement": "(v0 v1:Fin 3 → ℝ)⊢ 0 ≤ d1 v0 v1",
+   "members": [
+    "CarrierSpectrum.lean:384 CIRISHolon.CarrierSpectrum.d1_nonneg",
+    "NormalGap.lean:328 CIRISHolon.NormalGap.d1_nonneg"
+   ]
+  },
+  {
+   "statement": "(v0 v1:ℂ)(v2:‖v1‖ = 1)⊢ ‖1 - v0 * star v1‖ = ‖v1 - v0‖",
+   "members": [
+    "CarrierSpectrum.lean:502 CIRISHolon.CarrierSpectrum.denom_eq",
+    "NormalGap.lean:563 CIRISHolon.NormalGap.denom_eq"
+   ]
+  },
+  {
+   "statement": "(v0 v1:Fin 3 → ℝ)⊢ d1(v0 + v1)v0 = |v1 0| + |v1 1| + |v1 2|",
+   "members": [
+    "CarrierSpectrum.lean:518 CIRISHolon.CarrierSpectrum.d1_shift",
+    "NormalGap.lean:581 CIRISHolon.NormalGap.d1_shift"
+   ]
+  },
+  {
+   "statement": "(v0 v1:Fin 3 → ℝ)(v2:ℝ)(v3:v1 ∈ Metric.closedBall(0:Fin 3 → ℝ)v2)⊢ d1(v0 + v1)v0 ≤ 3 * v2",
+   "members": [
+    "CarrierSpectrum.lean:521 CIRISHolon.CarrierSpectrum.d1_ball",
+    "NormalGap.lean:584 CIRISHolon.NormalGap.d1_ball"
+   ]
+  },
+  {
+   "statement": "(v0 v1 v2:Fin 3 → ℝ)(v3 v4 v5:ℝ)(v6:v1 ∈ Metric.closedBall(0:Fin 3 → ℝ)v3)(v7:∀ j,|v2 j| ≤ 1)(v8:0 < v4)(v9:v4 < v5)⊢ d1(v0 +(v1 + v4 • v2))v0 ≤ 3 *(v3 + v5)",
+   "members": [
+    "CarrierSpectrum.lean:528 CIRISHolon.CarrierSpectrum.d1_ball_shift",
+    "NormalGap.lean:591 CIRISHolon.NormalGap.d1_ball_shift"
+   ]
+  },
+  {
+   "statement": "(v0 v1 v2:ℝ)(v3:0 < v2)(v4 v5:(Fin 3 → ℝ)→ ℝ → ℝ)(v6:ℝ)(v7:∀ k,|v4 k v6| ≤ v1)(v8:∀ k ∈ Metric.closedBall(0:Fin 3 → ℝ)v0,v2 ≤ v5 k v6)⊢ |respGen v0 v4 v5 v6| ≤ v1 / v2 *(MeasureTheory.volume(Metric.closedBall(0:Fin 3 → ℝ)v0)).toReal",
+   "members": [
+    "CarrierSpectrum.lean:542 CIRISHolon.CarrierSpectrum.respGen_bounded_ball",
+    "NormalGap.lean:605 CIRISHolon.NormalGap.respGen_bounded_ball"
+   ]
+  },
+  {
+   "statement": "(v0 v1:ℝ)⊢ rot 0 v0 * rot 0 v1 = rot 0(v0 + v1)",
+   "members": [
+    "CarrierSpectrum.lean:591 CIRISHolon.CarrierSpectrum.rot0_add",
+    "NormalGap.lean:653 CIRISHolon.NormalGap.rot0_add"
+   ]
+  },
+  {
+   "statement": "⊢ Qb(rep 1)=((-1:ℝ):ℍ[ℝ])",
+   "members": [
+    "CarrierSpectrum.lean:596 CIRISHolon.CarrierSpectrum.node_rep1",
+    "NormalGap.lean:658 CIRISHolon.NormalGap.node_rep1"
+   ]
+  },
+  {
+   "statement": "(v0:Fin 10)⊢ mass 1(rep v0)= orbitM v0",
+   "members": [
+    "CarrierSpectrum.lean:603 CIRISHolon.CarrierSpectrum.mass_rep",
+    "NormalGap.lean:665 CIRISHolon.NormalGap.mass_rep"
+   ]
+  },
+  {
+   "statement": "(v0:Vec)(v1:dot v0 v0 = 1)(v2:Fin 3)(v3:ℝ)⊢ read v0 0(turnAbout v2 v3 v0)= contactVec id(-v0)(lossChance v0 v2 v3)v0",
+   "members": [
+    "ClosedGroup.lean:486 CIRISHolon.ClosedGroup.hop_read_is_contact",
+    "ForceWhole.lean:98 CIRISHolon.ForceWhole.read_take_is_chance"
+   ]
+  },
+  {
+   "statement": "(v0:Fin 3)⊢ colour v0 ^ 2 = 1 / 3",
+   "members": [
+    "ClosedGroup.lean:510 CIRISHolon.ClosedGroup.colour_sq",
+    "EndToEnd.lean:636 CIRISHolon.EndToEnd.colour_third_from_turn"
+   ]
+  },
+  {
+   "statement": "{v0:Type*}[Fintype v0][DecidableEq v0](v1 v2:(Fin 3 → ℝ)→ ℝ)(v3:∀ v6,v1 v6 = G v6 / 3)(v4:∀ v6,v2 v6 =(subs.map(fun t => lossChance colour t.1((t.2:ℝ)* v6 t.1))).sum)(v5:ℂ)(v6:Fin 3 → ℝ)⊢ v1 v6 = v2 v6 ∧ v2 v6 = G v6 / 3 ∧ carrier((v5 • 1:Matrix v0 v0 ℂ))(v5 • 1)(v1 v6 / 2)= v5 • mix(v2 v6)",
+   "members": [
+    "ClosedGroupBeat.lean:340 CIRISHolon.ClosedGroupBeat.one_function_left",
+    "ClosedGroupTurned.lean:441 CIRISHolon.ClosedGroupTurned.one_function_stands"
+   ]
+  },
+  {
+   "statement": "(v0:ℝ)⊢ A v0 ∈ Matrix.unitaryGroup(Fin 2)ℂ",
+   "members": [
+    "EndToEnd.lean:1864 CIRISHolon.EndToEnd.travelA_unit",
+    "WalkCPT.lean:62 CIRISHolon.WalkCPT.A_unit"
+   ]
+  },
+  {
+   "statement": "(v0:ℝ)⊢ B v0 ∈ Matrix.unitaryGroup(Fin 2)ℂ",
+   "members": [
+    "EndToEnd.lean:1872 CIRISHolon.EndToEnd.travelB_unit",
+    "WalkCPT.lean:70 CIRISHolon.WalkCPT.B_unit"
+   ]
+  },
+  {
+   "statement": "(v0:ℝ)⊢ C v0 ∈ Matrix.unitaryGroup(Fin 2)ℂ",
+   "members": [
+    "EndToEnd.lean:1880 CIRISHolon.EndToEnd.travelC_unit",
+    "WalkCPT.lean:78 CIRISHolon.WalkCPT.C_unit"
+   ]
+  },
+  {
+   "statement": "(v0 v1 v2:ℝ)⊢ travel v0 v1 v2 ∈ Matrix.unitaryGroup(Fin 2)ℂ",
+   "members": [
+    "EndToEnd.lean:1887 CIRISHolon.EndToEnd.travel_unit",
+    "WalkCPT.lean:85 CIRISHolon.WalkCPT.travel_unit"
+   ]
+  },
+  {
+   "statement": "(v0 v1:ℝ)(v2:v0 ^ 2 + v1 ^ 2 = 1)(v3:Pair)⊢ whole(meet v0 v1 v3)= whole v3",
+   "members": [
+    "ForceWhole.lean:236 CIRISHolon.ForceWhole.pair_whole_every_strength",
+    "Meeting.lean:90 CIRISHolon.Meeting.meet_whole"
+   ]
+  },
+  {
+   "statement": "(v0:n → ℂ)(v1:∀ i,v0 i ≠ 0)(v2 v3:Matrix n n ℂ)(v4:ℂ)⊢(v4 •(1:Matrix n n ℂ)- dress v0 v2 * dress v0 v3).det =(v4 •(1:Matrix n n ℂ)- v2 * v3).det",
+   "members": [
+    "ForceWholeJoin.lean:144 CIRISHolon.ForceWholeJoin.link_is_pure_gauge",
+    "LinkRead.lean:201 CIRISHolon.LinkRead.spectrum_kept"
+   ]
+  },
+  {
+   "statement": "(v0:Axis → ℝ)⊢ ∀ v1 v2:List SubStep,wave v0(v1 ++ v2)= tmul(wave v0 v2)(wave v0 v1)",
+   "members": [
+    "HeldPatterns.lean:81 CIRISHolon.HeldPatterns.wave_append",
+    "NuWeakRead.lean:167 CIRISHolon.NuWeakRead.wave_app"
+   ]
+  },
+  {
+   "statement": "(v0:ℤ√2)⊢ f2 v0 = v0.re + v0.im * sqrt 2",
+   "members": [
+    "HeldPatterns.lean:303 CIRISHolon.HeldPatterns.f2_apply",
+    "OrderBlind.lean:192 CIRISHolon.OrderBlind.f2_apply"
+   ]
+  },
+  {
+   "statement": "(v0:ℕ)(v1:v0 < 8)⊢ cos(pi * v0 / 4)= f2(cs2 v0).1 / 2 ∧ sin(pi * v0 / 4)= f2(cs2 v0).2 / 2",
+   "members": [
+    "HeldPatterns.lean:343 CIRISHolon.HeldPatterns.cs2_lt8",
+    "OrderBlind.lean:212 CIRISHolon.OrderBlind.cs2_nat"
+   ]
+  },
+  {
+   "statement": "{v0:ℝ → ℝ → ℝ → ℝ}(v1:FromTrace v0)(v2 v3 v4:ℝ)⊢ v0 v2(-v3)v4 = v0 v2 v3 v4",
+   "members": [
+    "NuCount.lean:45 CIRISHolon.NuCount.image_same_turn",
+    "NuOrbits.lean:75 CIRISHolon.NuOrbits.fromTrace_even"
+   ]
+  },
+  {
+   "statement": "⊢ 1 - fastWith.v = 0",
+   "members": [
+    "NuMember.lean:115 CIRISHolon.NuMember.fast_with_heavy",
+    "NuOrbits.lean:214 CIRISHolon.NuOrbits.heavy_g_zero"
+   ]
+  },
+  {
+   "statement": "⊢(0.0056998:ℝ)< 1 - sqrt 3 / 2 ∧ 1 - sqrt 3 / 2 < 0.6242268 ∧(0.0056998:ℝ)< 1 / 3 ∧(1 / 3:ℝ)< 0.6242268",
+   "members": [
+    "NuThirdRead.lean:41 CIRISHolon.NuThirdRead.both_in_window",
+    "ReadStack.lean:82 CIRISHolon.ReadStack.thirds_in_window"
+   ]
+  },
+  {
+   "statement": "(v0:Vec)(v1:dot v0 v0 = 1)(v2:v0 2 ^ 2 < 1)(v3 v4:ℝ)(v5:0 < v4)(v6:v4 * 30 < 2 * pi)(v7:Axis → ℝ)⊢ read v0 v3(rotZ(v4 * Phi v7)v0)= v0 ↔ ∀ v8,cos(v7 v8)= 1",
+   "members": [
+    "ReadEdges.lean:118 CIRISHolon.ReadEdges.left_alone_iff_origin",
+    "Tower.lean:451 CIRISHolon.Tower.one_momentum_left_alone"
+   ]
+  },
+  {
+   "statement": "(v0:Vec)⊢(pauli v0).map star = pauli v0 ↔ v0 1 = 0",
+   "members": [
+    "ReadEdges.lean:156 CIRISHolon.ReadEdges.conj_pauli_iff",
+    "Tower.lean:332 CIRISHolon.Tower.antimatter_axis"
+   ]
+  },
+  {
+   "statement": "⊢ Step1",
+   "members": [
+    "StraightLine.lean:417 CIRISHolon.StraightLine.step1_one_cell_per_frame",
+    "Tower.lean:58 CIRISHolon.Tower.one_cell_per_frame"
+   ]
+  },
+  {
+   "statement": "⊢ Step4",
+   "members": [
+    "StraightLine.lean:880 CIRISHolon.StraightLine.step4_frame_read_backward",
+    "Tower.lean:312 CIRISHolon.Tower.backward_is_mirror"
+   ]
+  },
+  {
+   "statement": "⊢ Fintype.card{w:Word // Allowed w}= 16",
+   "members": [
+    "StraightLine.lean:1133 CIRISHolon.StraightLine.sixteen_words",
+    "Tower.lean:263 CIRISHolon.Tower.sixteen"
+   ]
+  },
+  {
+   "statement": "(v0:Axis → ℝ)(v1:(cos(v0 0)* cos(v0 1)* cos(v0 2))^ 2 ≠ 1)⊢ vel(v0 0)(cos(v0 1)* cos(v0 2))^ 2 + vel(v0 1)(cos(v0 0)* cos(v0 2))^ 2 + vel(v0 2)(cos(v0 0)* cos(v0 1))^ 2 ≤ 1",
+   "members": [
+    "StraightLine.lean:1586 CIRISHolon.StraightLine.walk_speed_le_one",
+    "Tower.lean:159 CIRISHolon.Tower.walk_speed"
+   ]
+  },
+  {
+   "statement": "(v0:Axis → ℝ)(v1:Phi v0 ≠ 0)(v2:Word)⊢(charge6 v2:ℝ)= 6 *((v2.2.2.2.1.toNat:ℝ)+ orbitShare v0(5 * stepCount v2)- 1)",
+   "members": [
+    "StraightLine.lean:1637 CIRISHolon.StraightLine.charge_is_read_place",
+    "Tower.lean:196 CIRISHolon.Tower.charge_is_where_read"
+   ]
+  },
+  {
+   "statement": "(v0:Vec)(v1:ℝ)⊢ Reach(siteRead v0 v1)(fun _ => 0)",
+   "members": [
+    "StraightLine.lean:2631 CIRISHolon.StraightLine.siteRead_reach",
+    "Tower.lean:64 CIRISHolon.Tower.read_moves_nothing"
+   ]
+  }
+ ],
+ "sameConclusionDifferentHypotheses": [
+  {
+   "conclusion": "2 * sin(μ v0)- 5 *(d1 v6 v2 + d1 v7 v2)≤ ‖v8 - v9‖",
+   "members": [
+    {
+     "at": "CarrierSpectrum.lean:479 CIRISHolon.CarrierSpectrum.node_gap_closed",
+     "hyps": [
+      "(v0:Fin 10)",
+      "(v1:v0 ≠ 0)",
+      "(v2:Fin 3 → ℝ)",
+      "(v3:ℝ)",
+      "(v4:Qb v2 =(v3:ℍ[ℝ]))",
+      "(v5:mass 1 v2 = orbitM v0)",
+      "(v6 v7:Fin 3 → ℝ)",
+      "(v8 v9:ℂ)",
+      "(v10:IsLevel(W 1 v6)v8)",
+      "(v11:0 ≤ v8.im)",
+      "(v12:IsLevel(W 1 v7)v9)",
+      "(v13:v9.im ≤ 0)"
+     ]
+    },
+    {
+     "at": "NormalGap.lean:520 CIRISHolon.NormalGap.node_gap_4x4",
+     "hyps": [
+      "(v0:Fin 10)",
+      "(v1:v0 ≠ 0)",
+      "(v2:Fin 3 → ℝ)",
+      "(v3:ℝ)",
+      "(v4:Qb v2 =(v3:ℍ[ℝ]))",
+      "(v5:mass 1 v2 = orbitM v0)",
+      "(v6 v7:Fin 3 → ℝ)",
+      "(v8 v9:ℂ)",
+      "(v10:‖v8 - v3 * exp(-(mass 1 v2 * I))‖ ≤ 5 * d1 v6 v2)",
+      "(v11:‖v9 - v3 * exp(mass 1 v2 * I)‖ ≤ 5 * d1 v7 v2)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "2 * sin(μ v0)- 5 *(d1 v6 v2 + d1 v7 v2)≤ ‖1 - v8 * star v9‖",
+   "members": [
+    {
+     "at": "CarrierSpectrum.lean:509 CIRISHolon.CarrierSpectrum.floquet_denominator_ge",
+     "hyps": [
+      "(v0:Fin 10)",
+      "(v1:v0 ≠ 0)",
+      "(v2:Fin 3 → ℝ)",
+      "(v3:ℝ)",
+      "(v4:Qb v2 =(v3:ℍ[ℝ]))",
+      "(v5:mass 1 v2 = orbitM v0)",
+      "(v6 v7:Fin 3 → ℝ)",
+      "(v8 v9:ℂ)",
+      "(v10:IsLevel(W 1 v6)v8)",
+      "(v11:0 ≤ v8.im)",
+      "(v12:IsLevel(W 1 v7)v9)",
+      "(v13:v9.im ≤ 0)"
+     ]
+    },
+    {
+     "at": "NormalGap.lean:570 CIRISHolon.NormalGap.floquet_denominator_ge",
+     "hyps": [
+      "(v0:Fin 10)",
+      "(v1:v0 ≠ 0)",
+      "(v2:Fin 3 → ℝ)",
+      "(v3:ℝ)",
+      "(v4:Qb v2 =(v3:ℍ[ℝ]))",
+      "(v5:mass 1 v2 = orbitM v0)",
+      "(v6 v7:Fin 3 → ℝ)",
+      "(v8 v9:ℂ)",
+      "(v10:IsLevel(W 1 v7)v9)",
+      "(v11:‖v8 - v3 * exp(-(mass 1 v2 * I))‖ ≤ 5 * d1 v6 v2)",
+      "(v12:‖v9 - v3 * exp(mass 1 v2 * I)‖ ≤ 5 * d1 v7 v2)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "HasLogCoeff(respGen v6 v17(fun v19 v20 => ‖1 - v13 v19 v20 * star(v14 v19 v20)‖))0",
+   "members": [
+    {
+     "at": "CarrierSpectrum.lean:561 CIRISHolon.CarrierSpectrum.node_no_log_closed",
+     "hyps": [
+      "(v0:Fin 10)",
+      "(v1:v0 ≠ 0)",
+      "(v2:Fin 3 → ℝ)",
+      "(v3:ℝ)",
+      "(v4:Qb v2 =(v3:ℍ[ℝ]))",
+      "(v5:mass 1 v2 = orbitM v0)",
+      "(v6 v7 v8:ℝ)",
+      "(v9:0 < v8)",
+      "(v10:Fin 3 → ℝ)",
+      "(v11:∀ j,|v10 j| ≤ 1)",
+      "(v12:15 *(2 * v6 + v8)< 2 * sin(μ v0))",
+      "(v13 v14:(Fin 3 → ℝ)→ ℝ → ℂ)",
+      "(v15:∀ v19 ∈ Metric.closedBall(0:Fin 3 → ℝ)v6,∀ v20,0 < v20 → v20 < v8 → IsLevel(W 1(v2 + v19))(v13 v19 v20)∧ 0 ≤(v13 v19 v20).im)",
+      "(v16:∀ v19 ∈ Metric.closedBall(0:Fin 3 → ℝ)v6,∀ v20,0 < v20 → v20 < v8 → IsLevel(W 1(v2 +(v19 + v20 • v10)))(v14 v19 v20)∧(v14 v19 v20).im ≤ 0)",
+      "(v17:(Fin 3 → ℝ)→ ℝ → ℝ)",
+      "(v18:∀ v19 v20,0 < v20 → v20 < v8 → |v17 v19 v20| ≤ v7)"
+     ]
+    },
+    {
+     "at": "NormalGap.lean:623 CIRISHolon.NormalGap.node_no_log_4x4",
+     "hyps": [
+      "(v0:Fin 10)",
+      "(v1:v0 ≠ 0)",
+      "(v2:Fin 3 → ℝ)",
+      "(v3:ℝ)",
+      "(v4:Qb v2 =(v3:ℍ[ℝ]))",
+      "(v5:mass 1 v2 = orbitM v0)",
+      "(v6 v7 v8:ℝ)",
+      "(v9:0 < v8)",
+      "(v10:Fin 3 → ℝ)",
+      "(v11:∀ j,|v10 j| ≤ 1)",
+      "(v12:15 *(2 * v6 + v8)< 2 * sin(μ v0))",
+      "(v13 v14:(Fin 3 → ℝ)→ ℝ → ℂ)",
+      "(v15:∀ v19 ∈ Metric.closedBall(0:Fin 3 → ℝ)v6,∀ v20,0 < v20 → v20 < v8 → ‖v13 v19 v20 - v3 * exp(-(mass 1 v2 * I))‖ ≤ 5 * d1(v2 + v19)v2)",
+      "(v16:∀ v19 ∈ Metric.closedBall(0:Fin 3 → ℝ)v6,∀ v20,0 < v20 → v20 < v8 → IsLevel(W 1(v2 +(v19 + v20 • v10)))(v14 v19 v20)∧ ‖v14 v19 v20 - v3 * exp(mass 1 v2 * I)‖ ≤ 5 * d1(v2 +(v19 + v20 • v10))v2)",
+      "(v17:(Fin 3 → ℝ)→ ℝ → ℝ)",
+      "(v18:∀ v19 v20,0 < v20 → v20 < v8 → |v17 v19 v20| ≤ v7)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "(slabFn v0 v1)^[v3](v2,true)=(v2 +(v3:ℤ),true)",
+   "members": [
+    {
+     "at": "Drive.lean:517 CIRISHolon.Drive.slab_front_outside_left",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:ℕ)",
+      "(v4:v2 +(v3:ℤ)≤ v0)"
+     ]
+    },
+    {
+     "at": "Drive.lean:528 CIRISHolon.Drive.slab_front_outside_right",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:ℕ)",
+      "(v4:v1 ≤ v2)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "(slabFn v0 v1)^[v3](v2,false)=(v2 -(v3:ℤ),false)",
+   "members": [
+    {
+     "at": "Drive.lean:538 CIRISHolon.Drive.slab_front_outside_left_false",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:ℕ)",
+      "(v4:v2 < v0)",
+      "(v5:v0 < v1)"
+     ]
+    },
+    {
+     "at": "Drive.lean:549 CIRISHolon.Drive.slab_front_outside_right_false",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:ℕ)",
+      "(v4:v1 - 1 +(v3:ℤ)≤ v2)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "(⇑(mTickEquiv v0 v1 v2 v3 v4(-1)))^[v6](v5,true)=(v5 +(v6:ℤ)* v2,true)",
+   "members": [
+    {
+     "at": "Drive.lean:1187 CIRISHolon.Drive.uNeg_iter_left_true",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:0 ≤ v2)",
+      "(v4:v2 ≤ v1 - v0)",
+      "(v5:ℤ)",
+      "(v6:ℕ)",
+      "(v7:v5 +(v6:ℤ)* v2 < v0)"
+     ]
+    },
+    {
+     "at": "Drive.lean:1201 CIRISHolon.Drive.uNeg_iter_right_true",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:0 ≤ v2)",
+      "(v4:v2 ≤ v1 - v0)",
+      "(v5:ℤ)",
+      "(v6:ℕ)",
+      "(v7:v1 ≤ v5)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "(⇑(mTickEquiv v0 v1 v2 v3 v4(-1)))^[v6](v5,false)=(v5 -(v6:ℤ)* v2,false)",
+   "members": [
+    {
+     "at": "Drive.lean:1214 CIRISHolon.Drive.uNeg_iter_left_false",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:0 ≤ v2)",
+      "(v4:v2 ≤ v1 - v0)",
+      "(v5:ℤ)",
+      "(v6:ℕ)",
+      "(v7:v5 < v0)"
+     ]
+    },
+    {
+     "at": "Drive.lean:1227 CIRISHolon.Drive.uNeg_iter_right_false",
+     "hyps": [
+      "(v0 v1 v2:ℤ)",
+      "(v3:0 ≤ v2)",
+      "(v4:v2 ≤ v1 - v0)",
+      "(v5:ℤ)",
+      "(v6:ℕ)",
+      "(v7:v1 +(v6:ℤ)* v2 ≤ v5)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "(∀ v6 ∈ Set.Icc v0 v1,v3 v6 = 1 / 2 ∧ 4 * pi /((v3 v6:ℚ):ℝ)= 8 * pi)∧ v3 v0 = 1 / 2 ∧ 4 * pi /((v3 v0:ℚ):ℝ)= 8 * pi ∧ v3 v0 = v3 v1 ∧ oneLoopCoeff v3 v0 v1 = 0",
+   "members": [
+    {
+     "at": "EndToEnd.lean:1153 CIRISHolon.EndToEnd.carry_paid_above",
+     "hyps": [
+      "(v0 v1:ℝ)",
+      "(v2:v0 ≤ v1)",
+      "(v3:ℝ → ℚ)",
+      "(v4:ℝ → ℚ → ℚ → ℚ)",
+      "(v5:∀ v6,v0 ≤ v6 → WritesWhole(act v0 v3 v4 v6))"
+     ]
+    },
+    {
+     "at": "GaugeCarryPaid.lean:99 CIRISHolon.GaugeCarryPaid.carry_paid",
+     "hyps": [
+      "(v0 v1:ℝ)",
+      "(v2:v0 ≤ v1)",
+      "(v3:ℝ → ℚ)",
+      "(v4:ℝ → ℚ → ℚ → ℚ)",
+      "(v5:∀ v6,WritesWhole(act v0 v3 v4 v6))"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "orbitShare(corner v0)5 = 1 / 3 ∧ orbitShare(corner v0)10 = 2 / 3",
+   "members": [
+    {
+     "at": "Forced.lean:110 CIRISHolon.Forced.corner_thirds",
+     "hyps": [
+      "(v0:Axis → Bool)",
+      "(v1:pis v0 ≠ 0)"
+     ]
+    },
+    {
+     "at": "Forced.lean:130 CIRISHolon.Forced.corner_thirds_seven",
+     "hyps": [
+      "(v0:Axis → Bool)",
+      "(v1:v0 ≠ fun _ => false)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "cos(pi * v0 / 4)= f2(cs2 v0).1 / 2 ∧ sin(pi * v0 / 4)= f2(cs2 v0).2 / 2",
+   "members": [
+    {
+     "at": "HeldPatterns.lean:371 CIRISHolon.HeldPatterns.cs2_real",
+     "hyps": [
+      "(v0:ℕ)"
+     ]
+    },
+    {
+     "at": "OrderBlind.lean:247 CIRISHolon.OrderBlind.cs2_real",
+     "hyps": [
+      "(v0:ℤ)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "∃ v3 v4 v5:ℤ,v5 ≠ 0 ∧ share(grid8 v0)v2 =(v3 + v4 * sqrt 2)/ v5",
+   "members": [
+    {
+     "at": "HeldPatterns.lean:676 CIRISHolon.HeldPatterns.grid8_share_quadratic",
+     "hyps": [
+      "(v0:Axis → Fin 8)",
+      "(v1:Phi(grid8 v0)≠ 0)",
+      "(v2:ℕ)"
+     ]
+    },
+    {
+     "at": "HeldPatterns.lean:1088 CIRISHolon.HeldPatterns.held_share_quadratic",
+     "hyps": [
+      "(v0:Axis → Fin 8)",
+      "(v1:Held(grid8 v0))",
+      "(v2:ℕ)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "shardedFold v0 = shardedFold v1",
+   "members": [
+    {
+     "at": "MergeLaw.lean:63 CIRISHolon.MergeLaw.shardedFold_invariant",
+     "hyps": [
+      "{v0 v1:Multiset(Multiset M)}",
+      "{v2:Multiset M}",
+      "(v3:IsSharding v0 v2)",
+      "(v4:IsSharding v1 v2)"
+     ]
+    },
+    {
+     "at": "MergeLaw.lean:114 CIRISHolon.MergeLaw.lanes_shardedFold_invariant",
+     "hyps": [
+      "{v0 v1:Multiset(Multiset Lanes)}",
+      "{v2:Multiset Lanes}",
+      "(v3:IsSharding v0 v2)",
+      "(v4:IsSharding v1 v2)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "run v0(v1 ++ v2)v3 = run v0 v2(run v0 v1 v3)",
+   "members": [
+    {
+     "at": "OrderBlind.lean:596 CIRISHolon.OrderBlind.run_append",
+     "hyps": [
+      "(v0:P → V → V)",
+      "(v1 v2:List P)",
+      "(v3:V)"
+     ]
+    },
+    {
+     "at": "StraightLine.lean:252 CIRISHolon.StraightLine.run_append",
+     "hyps": [
+      "(v0:Spin V)",
+      "(v1 v2:List SubStep)",
+      "(v3:Site → V)"
+     ]
+    }
+   ]
+  },
+  {
+   "conclusion": "HasSection v0 v2 ↔ LoopFree v0 v2",
+   "members": [
+    {
+     "at": "SectionHolonomy.lean:205 CIRISHolon.SectionHolonomy.section_iff_loopFree_three",
+     "hyps": [
+      "(v0:Fin 3 → Fin 3)",
+      "(v1:Function.Bijective v0)",
+      "(v2:Fin 3 → ZMod 2)"
+     ]
+    },
+    {
+     "at": "SectionHolonomy.lean:212 CIRISHolon.SectionHolonomy.section_iff_loopFree_four",
+     "hyps": [
+      "(v0:Fin 4 → Fin 4)",
+      "(v1:Function.Bijective v0)",
+      "(v2:Fin 4 → ZMod 2)"
+     ]
+    }
+   ]
+  }
+ ],
+ "restatements": [
+  {
+   "at": "Antiparticle.lean:398 CIRISHolon.Antiparticle.antiparticle_frame_dilated",
+   "target": "Locks.lean:242 CIRISHolon.Locks.antiparticle_frame",
+   "via": "Locks.antiparticle_frame thetaGrp F (readUnitaryGrp n hn θ) hF (readUnitaryGrp_cpt n hn θ hny)"
+  },
+  {
+   "at": "Boundaries.lean:138 CIRISHolon.Boundaries.magic_wall",
+   "target": "Stabilizer.lean:164 CIRISHolon.Object.pullback_not_pauli",
+   "via": "CIRISHolon.Object.pullback_not_pauli"
+  },
+  {
+   "at": "Break.lean:124 CIRISHolon.Break.gauge_safety_common",
+   "target": "Break.lean:106 CIRISHolon.Break.gauge_safety",
+   "via": "gauge_safety hpe w hA s s (Gauge.rfl' v f s)"
+  },
+  {
+   "at": "ClosedGroup.lean:201 CIRISHolon.ClosedGroup.turnZ_zero_angle",
+   "target": "Contact.lean:57 CIRISHolon.Contact.turnZ_fixes_iff",
+   "via": "(turnZ_fixes_iff 0 v).mpr (Or.inl Real.cos_zero)"
+  },
+  {
+   "at": "ClosedGroup.lean:252 CIRISHolon.ClosedGroup.group_kept_of_each_kept",
+   "target": "ClosedGroup.lean:228 CIRISHolon.ClosedGroup.group_kept_iff",
+   "via": "(group_kept_iff n hn hoff e φ).mpr (each_whole_sum_whole φ ((all_kept_iff n hn hoff e φ).mp h))"
+  },
+  {
+   "at": "ClosedGroup.lean:392 CIRISHolon.ClosedGroup.kept_frame_is_travel",
+   "target": "StraightLine.lean:2645 CIRISHolon.StraightLine.siteRead_fixes",
+   "via": "siteRead_fixes n e _ hkept"
+  },
+  {
+   "at": "ClosedGroupBeat.lean:165 CIRISHolon.ClosedGroupBeat.meetG_length",
+   "target": "ClosedGroupBeat.lean:132 CIRISHolon.ClosedGroupBeat.turnAbout_length",
+   "via": "turnAbout_length a _ _"
+  },
+  {
+   "at": "ClosedGroupBeat.lean:340 CIRISHolon.ClosedGroupBeat.one_function_left",
+   "target": "ClosedGroupTurned.lean:441 CIRISHolon.ClosedGroupTurned.one_function_stands",
+   "via": "one_function_stands (ι := ι) m a H_mass H_pump s k"
+  },
+  {
+   "at": "ClosedGroupHand.lean:73 CIRISHolon.ClosedGroupHand.branch_frame_is_driven",
+   "target": "DriveProgram.lean:110 CIRISHolon.Drive.driven_frame_scaled_mode",
+   "via": "(Drive.driven_frame_scaled_mode h _ _ _ k₁ k₂ k₃).symm"
+  },
+  {
+   "at": "ClosedGroupTurned.lean:129 CIRISHolon.ClosedGroupTurned.frame_meetAlong",
+   "target": "ClosedGroupTurned.lean:119 CIRISHolon.ClosedGroupTurned.frame_to_back",
+   "via": "frame_to_back a _"
+  },
+  {
+   "at": "Closure.lean:57 CIRISHolon.Closure.bridge_sequence_collides",
+   "target": "Closure.lean:44 CIRISHolon.Closure.collision_refutes_memoryless",
+   "via": "collision_refutes_memoryless rfl (by decide)"
+  },
+  {
+   "at": "DriveProgram.lean:323 CIRISHolon.Drive.walk_frame_period_32",
+   "target": "DriveProgram.lean:186 CIRISHolon.Drive.frame_period_32",
+   "via": "frame_period_32 walk_adds walk_period32 t₁ t₂ t₃"
+  },
+  {
+   "at": "DriveProgram.lean:330 CIRISHolon.Drive.walk_driven_frame_mod_32",
+   "target": "DriveProgram.lean:221 CIRISHolon.Drive.driven_frame_mod_32",
+   "via": "driven_frame_mod_32 walk_adds walk_period32 m₁ m₂ m₃ k₁ k₂ k₃"
+  },
+  {
+   "at": "EndToEnd.lean:522 CIRISHolon.EndToEnd.write_rule_at_corners",
+   "target": "EndToEnd.lean:508 CIRISHolon.EndToEnd.write_rule",
+   "via": "write_rule _ (Forced.corner_turns n (Forced.pis_ne_zero_of_ne n hn))"
+  },
+  {
+   "at": "EndToEnd.lean:729 CIRISHolon.EndToEnd.whole_sixteen_light_at_corners",
+   "target": "EndToEnd.lean:712 CIRISHolon.EndToEnd.whole_sixteen_light",
+   "via": "whole_sixteen_light _ (Forced.corner_turns n (Forced.pis_ne_zero_of_ne n hn))"
+  },
+  {
+   "at": "EndToEnd.lean:809 CIRISHolon.EndToEnd.ladder_whole_on_colour",
+   "target": "RipplesGroup.lean:76 CIRISHolon.RipplesGroup.group_gives_whole",
+   "via": "RipplesGroup.group_gives_whole ClosedGroup.colour keystone.2.2.1.2 colour_off_z e j u q c x hx"
+  },
+  {
+   "at": "EndToEnd.lean:899 CIRISHolon.EndToEnd.massive_writes_thirds",
+   "target": "EndToEnd.lean:508 CIRISHolon.EndToEnd.write_rule",
+   "via": "write_rule k ((massive_iff_turns lam hl0 hl1 k).mp hm)"
+  },
+  {
+   "at": "EndToEnd.lean:912 CIRISHolon.EndToEnd.corners_massive",
+   "target": "EndToEnd.lean:894 CIRISHolon.EndToEnd.massive_iff_turns",
+   "via": "(massive_iff_turns lam hl0 hl1 _).mpr (Forced.corner_turns n (Forced.pis_ne_zero_of_ne n hn))"
+  },
+  {
+   "at": "EndToEnd.lean:942 CIRISHolon.EndToEnd.kept_one_cell",
+   "target": "EndToEnd.lean:873 CIRISHolon.EndToEnd.link_carrier",
+   "via": "(link_carrier.2.2.2) S r e ψ (hk r)"
+  },
+  {
+   "at": "EndToEnd.lean:953 CIRISHolon.EndToEnd.charge_is_written",
+   "target": "StraightLine.lean:1637 CIRISHolon.StraightLine.charge_is_read_place",
+   "via": "charge_is_read_place k hk w"
+  },
+  {
+   "at": "EndToEnd.lean:1024 CIRISHolon.EndToEnd.light_coupling",
+   "target": "ForceWhole.lean:214 CIRISHolon.ForceWhole.light_whole",
+   "via": "ForceWhole.light_whole r.lightCoupling _ (fun _ _ => rfl) r.light_whole"
+  },
+  {
+   "at": "EndToEnd.lean:1120 CIRISHolon.EndToEnd.cellA_sq",
+   "target": "EndToEnd.lean:828 CIRISHolon.EndToEnd.cell_from_one_word",
+   "via": "cell_from_one_word.2"
+  },
+  {
+   "at": "EndToEnd.lean:1263 CIRISHolon.EndToEnd.expansion_at_cell",
+   "target": "FirstFillRate.lean:43 CIRISHolon.FirstFillRate.expansion_per_frame",
+   "via": "FirstFillRate.expansion_per_frame h cellA n M hh (by linarith [cellA_bounds.1]) hn hM"
+  },
+  {
+   "at": "ForceWhole.lean:98 CIRISHolon.ForceWhole.read_take_is_chance",
+   "target": "ClosedGroup.lean:486 CIRISHolon.ClosedGroup.hop_read_is_contact",
+   "via": "ClosedGroup.hop_read_is_contact n hn a φ"
+  },
+  {
+   "at": "ForceWhole.lean:104 CIRISHolon.ForceWhole.copy_share",
+   "target": "ThirdShare.lean:67 CIRISHolon.ThirdShare.copy_holds_third",
+   "via": "ThirdShare.copy_holds_third 1 l a"
+  },
+  {
+   "at": "ForceWhole.lean:108 CIRISHolon.ForceWhole.copies_whole",
+   "target": "ThirdShare.lean:76 CIRISHolon.ThirdShare.thirds_make_whole",
+   "via": "ThirdShare.thirds_make_whole 1 l"
+  },
+  {
+   "at": "ForceWhole.lean:236 CIRISHolon.ForceWhole.pair_whole_every_strength",
+   "target": "Meeting.lean:90 CIRISHolon.Meeting.meet_whole",
+   "via": "Meeting.meet_whole c s h q"
+  },
+  {
+   "at": "ForceWhole.lean:243 CIRISHolon.ForceWhole.taken_at_strength",
+   "target": "ClosedGroup.lean:604 CIRISHolon.ClosedGroup.taken_goes_to_joint",
+   "via": "(ClosedGroup.taken_goes_to_joint c s tx ty tz px py pz h).2"
+  },
+  {
+   "at": "ForceWhole.lean:263 CIRISHolon.ForceWhole.kept_returns",
+   "target": "ClosedGroup.lean:722 CIRISHolon.ClosedGroup.kept_partner_puts_back",
+   "via": "(ClosedGroup.kept_partner_puts_back tx ty tz px py pz).2"
+  },
+  {
+   "at": "ForceWholeCarry.lean:57 CIRISHolon.ForceWholeCarry.whole_at_scale",
+   "target": "ForceWhole.lean:185 CIRISHolon.ForceWhole.force_whole",
+   "via": "ForceWhole.force_whole g p hm hone"
+  },
+  {
+   "at": "ForceWholeJoin.lean:85 CIRISHolon.ForceWholeJoin.dressed_turn_mode",
+   "target": "LinkRead.lean:155 CIRISHolon.LinkRead.turnOp_on_mode",
+   "via": "LinkRead.turnOp_on_mode _ _ _ lam (dressed_mode g hg T v lam hT) (dressed_mode g hg Tinv v lam⁻¹ hTi) m"
+  },
+  {
+   "at": "ForceWholeJoin.lean:138 CIRISHolon.ForceWholeJoin.join_coupling",
+   "target": "ForceWhole.lean:165 CIRISHolon.ForceWhole.colour_coupling",
+   "via": "ForceWhole.colour_coupling a (w * A)"
+  },
+  {
+   "at": "ForceWholeJoin.lean:144 CIRISHolon.ForceWholeJoin.link_is_pure_gauge",
+   "target": "LinkRead.lean:201 CIRISHolon.LinkRead.spectrum_kept",
+   "via": "LinkRead.spectrum_kept g hg W R z"
+  },
+  {
+   "at": "Forced.lean:130 CIRISHolon.Forced.corner_thirds_seven",
+   "target": "Forced.lean:110 CIRISHolon.Forced.corner_thirds",
+   "via": "corner_thirds n (pis_ne_zero_of_ne n hn)"
+  },
+  {
+   "at": "ForcedThree.lean:60 CIRISHolon.ForcedThree.tripled_is_driven",
+   "target": "DriveProgram.lean:110 CIRISHolon.Drive.driven_frame_scaled_mode",
+   "via": "(Drive.driven_frame_scaled_mode h 3 3 3 k₁ k₂ k₃).symm"
+  },
+  {
+   "at": "ForcedThree.lean:67 CIRISHolon.ForcedThree.three_copies",
+   "target": "DriveProgram.lean:206 CIRISHolon.Drive.frame_period_32_mul",
+   "via": "Drive.frame_period_32_mul h p q₁ q₂ q₃ j j j"
+  },
+  {
+   "at": "FrobOrient.lean:163 CIRISHolon.FrobOrient.conjClass_conjBy",
+   "target": "FrobOrient.lean:153 CIRISHolon.FrobOrient.conjClass_eq_of_isConj",
+   "via": "(conjClass_eq_of_isConj ⟨h, rfl⟩).symm"
+  },
+  {
+   "at": "FrobOrient.lean:241 CIRISHolon.FrobOrient.orientedReading_gauge_invariant",
+   "target": "FrobOrient.lean:163 CIRISHolon.FrobOrient.conjClass_conjBy",
+   "via": "conjClass_conjBy h g"
+  },
+  {
+   "at": "FrobOrient.lean:267 CIRISHolon.FrobOrient.oriented_detects_orientation",
+   "target": "FrobOrient.lean:205 CIRISHolon.FrobOrient.frob_generator_classes_ne",
+   "via": "frob_generator_classes_ne"
+  },
+  {
+   "at": "GappedNoLog.lean:174 CIRISHolon.GappedNoLog.gapped_no_log",
+   "target": "GappedNoLog.lean:65 CIRISHolon.GappedNoLog.bounded_no_log",
+   "via": "bounded_no_log _ _ δ hδ (fun q h0 h1 => resp_bounded m Λ C hm N e q (fun k => hN k q h0 h1))"
+  },
+  {
+   "at": "GaugeGroup.lean:1152 GaugeGroup.summary_mem",
+   "target": "GaugeGroup.lean:1146 GaugeGroup.candidates_summary",
+   "via": "candidates_summary ▸ List.mem_map_of_mem _ hc"
+  },
+  {
+   "at": "HeldPatterns.lean:656 CIRISHolon.HeldPatterns.Phi_model",
+   "target": "HeldPatterns.lean:644 CIRISHolon.HeldPatterns.cum_model",
+   "via": "cum_model j 15"
+  },
+  {
+   "at": "HeldPatterns.lean:1088 CIRISHolon.HeldPatterns.held_share_quadratic",
+   "target": "HeldPatterns.lean:676 CIRISHolon.HeldPatterns.grid8_share_quadratic",
+   "via": "grid8_share_quadratic j (held_Phi_ne_zero j hj) p"
+  },
+  {
+   "at": "Ladder.lean:133 Ladder.meets_tier",
+   "target": "SceneCert.lean:93 Generator.under_tier",
+   "via": "Generator.under_tier t (collapse l) c s"
+  },
+  {
+   "at": "LightFamilies.lean:249 CIRISHolon.LightFamilies.word_blind_mixing_diagonal",
+   "target": "LightFamilies.lean:238 CIRISHolon.LightFamilies.word_blind_no_mixing",
+   "via": "word_blind_no_mixing T hT (u i) (d j) (lev i) (lev j) (hu i) (hd j) (fun h => hij (hlev h))"
+  },
+  {
+   "at": "LinkRead.lean:186 CIRISHolon.LinkRead.beat_dress",
+   "target": "LinkRead.lean:89 CIRISHolon.LinkRead.dress_mul",
+   "via": "(dress_mul g hg W R).symm"
+  },
+  {
+   "at": "Locks.lean:242 CIRISHolon.Locks.antiparticle_frame",
+   "target": "Locks.lean:229 CIRISHolon.Locks.frame_reversed",
+   "via": "frame_reversed (fun X => theta X⁻¹) (inv_conj_reverses theta) F U hF hU"
+  },
+  {
+   "at": "MergeLaw.lean:114 CIRISHolon.MergeLaw.lanes_shardedFold_invariant",
+   "target": "MergeLaw.lean:63 CIRISHolon.MergeLaw.shardedFold_invariant",
+   "via": "shardedFold_invariant h₁ h₂"
+  },
+  {
+   "at": "MergeLaw.lean:122 CIRISHolon.MergeLaw.lanes_digest_convicts",
+   "target": "MergeLaw.lean:88 CIRISHolon.MergeLaw.digest_convicts",
+   "via": "digest_convicts (laneDigest p) shards claimed h"
+  },
+  {
+   "at": "MirrorKeeps.lean:107 CIRISHolon.MirrorKeeps.even_part_misses_odd",
+   "target": "MirrorKeeps.lean:49 CIRISHolon.MirrorKeeps.read_blind_to_odd",
+   "via": "read_blind_to_odd R φ hφ (walk_keeps_odd R H hH hv)"
+  },
+  {
+   "at": "Mixing.lean:622 CIRISHolon.Mixing.alpha_eq_one_of_injective",
+   "target": "Mixing.lean:612 CIRISHolon.Mixing.alpha_detKernel_eq_one",
+   "via": "alpha_detKernel_eq_one ⟨a, b, fun h => hab (hf h)⟩"
+  },
+  {
+   "at": "MixingAxis.lean:79 CIRISHolon.MixingAxis.record_reads_common",
+   "target": "MixingAxis.lean:66 CIRISHolon.MixingAxis.common_mass_states",
+   "via": "(common_mass_states _ _ (rate_commutes Γ l) (rate_commutes Γ' l')).1"
+  },
+  {
+   "at": "MixingMirror.lean:117 CIRISHolon.MixingMirror.mixing_selection",
+   "target": "MixingMirror.lean:80 CIRISHolon.MixingMirror.parity_orthogonal",
+   "via": "parity_orthogonal R hR (hpu i) (hu i) (hd j) hij"
+  },
+  {
+   "at": "NodeVertex.lean:85 CIRISHolon.NodeVertex.hop_unit",
+   "target": "NodeGap.lean:143 CIRISHolon.NodeGap.norm_unit",
+   "via": "NodeGap.norm_unit _ (OrderBlind.rot_normSq _ _)"
+  },
+  {
+   "at": "NodeVertex.lean:232 CIRISHolon.NodeVertex.node_no_log",
+   "target": "GappedNoLog.lean:65 CIRISHolon.GappedNoLog.bounded_no_log",
+   "via": "GappedNoLog.bounded_no_log _ _ δ hδ (fun q h0 h1 => respGen_bounded Λ C g hg N D q (fun k => hN k q h0 h1) (fun k => hD "
+  },
+  {
+   "at": "NormalGap.lean:258 CIRISHolon.NormalGap.norm_mix_le_one",
+   "target": "NormalGap.lean:178 CIRISHolon.NormalGap.norm_le_of_ct_mul",
+   "via": "norm_le_of_ct_mul _ 1 1 zero_le_one zero_le_one (by rw [mix_unitary, Complex.ofReal_one, one_smul]) (by norm_num)"
+  },
+  {
+   "at": "NormalGap.lean:345 CIRISHolon.NormalGap.norm_diag_le_one",
+   "target": "NormalGap.lean:178 CIRISHolon.NormalGap.norm_le_of_ct_mul",
+   "via": "norm_le_of_ct_mul _ 1 1 zero_le_one zero_le_one (by rw [diag_unitary, Complex.ofReal_one, one_smul]) (by norm_num)"
+  },
+  {
+   "at": "NuCount.lean:45 CIRISHolon.NuCount.image_same_turn",
+   "target": "NuOrbits.lean:75 CIRISHolon.NuOrbits.fromTrace_even",
+   "via": "NuOrbits.fromTrace_even h k₁ k₂ k₃"
+  },
+  {
+   "at": "NuMember.lean:81 CIRISHolon.NuMember.rule_against_third",
+   "target": "NuOrbits.lean:222 CIRISHolon.NuOrbits.rule_image_third",
+   "via": "NuOrbits.rule_image_third"
+  },
+  {
+   "at": "NuMember.lean:108 CIRISHolon.NuMember.rule_line_middle",
+   "target": "NuMember.lean:96 CIRISHolon.NuMember.axis_plane_kept_iff",
+   "via": "(axis_plane_kept_iff a t ht).mp hU"
+  },
+  {
+   "at": "NuMember.lean:115 CIRISHolon.NuMember.fast_with_heavy",
+   "target": "NuOrbits.lean:214 CIRISHolon.NuOrbits.heavy_g_zero",
+   "via": "NuOrbits.heavy_g_zero"
+  },
+  {
+   "at": "NuMember.lean:124 CIRISHolon.NuMember.third_with",
+   "target": "Locks.lean:195 CIRISHolon.Locks.rule_third",
+   "via": "Locks.rule_third"
+  },
+  {
+   "at": "NuOrbitMember.lean:256 CIRISHolon.NuOrbitMember.colour_diagonal_not_kept",
+   "target": "NuOrbitMember.lean:236 CIRISHolon.NuOrbitMember.planeN_off_middle_not_kept",
+   "via": "planeN_off_middle_not_kept _ (Or.inl one_ne_zero) t ht"
+  },
+  {
+   "at": "NuThirdRead.lean:37 CIRISHolon.NuThirdRead.weight_third",
+   "target": "NuShareStrength.lean:49 CIRISHolon.NuShareStrength.share_of_weight",
+   "via": "share_of_weight θ (1 / 3) h"
+  },
+  {
+   "at": "NuWords.lean:76 CIRISHolon.NuWords.heavy_off_free",
+   "target": "NuWords.lean:59 CIRISHolon.NuWords.rows_off_corners",
+   "via": "(rows_off_corners allPi 1 (Or.inl rfl) 0).1"
+  },
+  {
+   "at": "Object.lean:271 CIRISHolon.Object.diag_not_closed_under_coherence",
+   "target": "Object.lean:91 CIRISHolon.Object.nonfactoring_iff_not_closed",
+   "via": "(nonfactoring_iff_not_closed).mp ⟨ρplus, ρmix, fun _ => hadamard_splits_diagonal.1, hadamard_splits_diagonal.2⟩"
+  },
+  {
+   "at": "OneSpeed.lean:212 CIRISHolon.OneSpeed.carrier_supercharge",
+   "target": "OneSpeed.lean:61 CIRISHolon.OneSpeed.intertwine",
+   "via": "intertwine _ _ (carrier_law U V s hU hV hUV hVU θ) χ a b"
+  },
+  {
+   "at": "OrderBlind.lean:399 CIRISHolon.OrderBlind.block_L12",
+   "target": "OrderBlind.lean:115 CIRISHolon.OrderBlind.half_turn",
+   "via": "half_turn _ (beat_unit _) (beatVC_L12_copies m h j)"
+  },
+  {
+   "at": "OrderBlind.lean:654 CIRISHolon.OrderBlind.order_blind_reversed",
+   "target": "OrderBlind.lean:626 CIRISHolon.OrderBlind.fidelity_adjoint",
+   "via": "fidelity_adjoint A B W W hA hB hW ρ hρ hρ s"
+  },
+  {
+   "at": "OwedPay.lean:83 CIRISHolon.OwedPay.rate_commutes",
+   "target": "OwedPay.lean:54 CIRISHolon.OwedPay.commutes_of_invariant",
+   "via": "commutes_of_invariant _ (rate_invariant Γ l)"
+  },
+  {
+   "at": "Read.lean:126 CIRISHolon.Read.read_order",
+   "target": "Read.lean:118 CIRISHolon.Read.read_order_adj",
+   "via": "read_order_adj n e T T hT v w"
+  },
+  {
+   "at": "ReadStack.lean:50 CIRISHolon.ReadStack.kept_stack",
+   "target": "ReadWidth.lean:35 CIRISHolon.ReadWidth.record_overlap",
+   "via": "record_overlap (n * θ)"
+  },
+  {
+   "at": "ReadStack.lean:82 CIRISHolon.ReadStack.thirds_in_window",
+   "target": "NuThirdRead.lean:41 CIRISHolon.NuThirdRead.both_in_window",
+   "via": "NuThirdRead.both_in_window"
+  },
+  {
+   "at": "RelationalEndToEnd.lean:125 CIRISHolon.RelationalEndToEnd.frame_boundary_schedule_one_class",
+   "target": "OneClass.lean:132 CIRISHolon.OneClass.plane_in_one_class_from_frame",
+   "via": "OneClass.plane_in_one_class_from_frame.2.2 r t ht n"
+  },
+  {
+   "at": "RelationalEndToEnd.lean:494 CIRISHolon.RelationalEndToEnd.cayley_resolvent_hermitian",
+   "target": "RelationalEndToEnd.lean:459 CIRISHolon.RelationalEndToEnd.cayley_hermitian",
+   "via": "by apply cayley_hermitian W B (R * B) hW rw [← Matrix.mul_assoc, hR, Matrix.one_mul]"
+  },
+  {
+   "at": "RipplesTilt.lean:58 CIRISHolon.RipplesTilt.wholeOnLadder_eq",
+   "target": "RipplesTilt.lean:50 CIRISHolon.RipplesTilt.whole_shift",
+   "via": "whole_shift j u"
+  },
+  {
+   "at": "RipplesTilt.lean:104 CIRISHolon.RipplesTilt.tilt_chain",
+   "target": "RipplesTilt.lean:78 CIRISHolon.RipplesTilt.log_slope",
+   "via": "log_slope 1 c x hx"
+  },
+  {
+   "at": "ScenePopulation.lean:117 CIRISHolon.ScenePopulation.edgeView_total",
+   "target": "ScenePopulation.lean:61 CIRISHolon.ScenePopulation.pop_total",
+   "via": "pop_total _ _"
+  },
+  {
+   "at": "StraightLine.lean:777 CIRISHolon.StraightLine.adjoint_of_travel_then_read",
+   "target": "Locks.lean:229 CIRISHolon.Locks.frame_reversed",
+   "via": "CIRISHolon.Locks.frame_reversed star (fun a b => star_mul a b) T R hT hR"
+  },
+  {
+   "at": "StraightLine.lean:914 CIRISHolon.StraightLine.no_change_no_matter",
+   "target": "StraightLine.lean:907 CIRISHolon.StraightLine.shifted_reads_same_count",
+   "via": "shifted_reads_same_count E (fun _ => R) (fun _ => R) y0 tr h0 (fun _ => rfl) (fun _ y => htr y) n"
+  },
+  {
+   "at": "StraightLine.lean:1550 CIRISHolon.StraightLine.vel_axis_sq_neg",
+   "target": "StraightLine.lean:1540 CIRISHolon.StraightLine.vel_axis_sq_of_sq",
+   "via": "vel_axis_sq_of_sq x (-1) hx (by norm_num)"
+  },
+  {
+   "at": "StraightLine.lean:2110 CIRISHolon.StraightLine.cut_same_walk",
+   "target": "StraightLine.lean:2055 CIRISHolon.StraightLine.same_units",
+   "via": "same_units S (cut_units c)"
+  },
+  {
+   "at": "StraightLine.lean:2541 CIRISHolon.StraightLine.five_frame_zero",
+   "target": "StraightLine.lean:2484 CIRISHolon.StraightLine.five_is_least",
+   "via": "five_is_least ((1 : ℕ) : ℝ) ((1 : ℕ) : ℝ) ((2 : ℕ) : ℝ) ((1 : ℕ) : ℝ) ((1 : ℕ) : ℝ) (by norm_num) (by norm_num) (by norm"
+  },
+  {
+   "at": "StraightLine.lean:2631 CIRISHolon.StraightLine.siteRead_reach",
+   "target": "StraightLine.lean:294 CIRISHolon.StraightLine.reach_onsite",
+   "via": "reach_onsite (fun _ v => Read.read n e v)"
+  },
+  {
+   "at": "StraightLine.lean:2656 CIRISHolon.StraightLine.no_change_no_matter_read",
+   "target": "StraightLine.lean:914 CIRISHolon.StraightLine.no_change_no_matter",
+   "via": "no_change_no_matter (walkFrame S) (siteRead n e) ψ0 (alongAxis n) (siteRead_fixes n e ψ0 h0) (alongAxis_siteRead n hn e)"
+  },
+  {
+   "at": "StrongCP.lean:125 CIRISHolon.StrongCP.form_det_arg",
+   "target": "StrongCP.lean:119 CIRISHolon.StrongCP.arg_of_nonneg",
+   "via": "arg_of_nonneg _ (form_det_nonneg M h)"
+  },
+  {
+   "at": "Tower.lean:58 CIRISHolon.Tower.one_cell_per_frame",
+   "target": "StraightLine.lean:417 CIRISHolon.StraightLine.step1_one_cell_per_frame",
+   "via": "step1_one_cell_per_frame"
+  },
+  {
+   "at": "Tower.lean:64 CIRISHolon.Tower.read_moves_nothing",
+   "target": "StraightLine.lean:2631 CIRISHolon.StraightLine.siteRead_reach",
+   "via": "siteRead_reach n e"
+  },
+  {
+   "at": "Tower.lean:112 CIRISHolon.Tower.never_faster_than_one",
+   "target": "OffsetWalk.lean:139 CIRISHolon.OffsetWalk.speed_bound",
+   "via": "OffsetWalk.speed_bound k₁ k₂ k₃ h"
+  },
+  {
+   "at": "Tower.lean:159 CIRISHolon.Tower.walk_speed",
+   "target": "StraightLine.lean:1586 CIRISHolon.StraightLine.walk_speed_le_one",
+   "via": "walk_speed_le_one k h"
+  },
+  {
+   "at": "Tower.lean:196 CIRISHolon.Tower.charge_is_where_read",
+   "target": "StraightLine.lean:1637 CIRISHolon.StraightLine.charge_is_read_place",
+   "via": "charge_is_read_place k hk w"
+  },
+  {
+   "at": "Tower.lean:263 CIRISHolon.Tower.sixteen",
+   "target": "StraightLine.lean:1133 CIRISHolon.StraightLine.sixteen_words",
+   "via": "sixteen_words"
+  },
+  {
+   "at": "Tower.lean:312 CIRISHolon.Tower.backward_is_mirror",
+   "target": "StraightLine.lean:880 CIRISHolon.StraightLine.step4_frame_read_backward",
+   "via": "step4_frame_read_backward"
+  },
+  {
+   "at": "Tower.lean:332 CIRISHolon.Tower.antimatter_axis",
+   "target": "ReadEdges.lean:156 CIRISHolon.ReadEdges.conj_pauli_iff",
+   "via": "ReadEdges.conj_pauli_iff n"
+  },
+  {
+   "at": "Tower.lean:451 CIRISHolon.Tower.one_momentum_left_alone",
+   "target": "ReadEdges.lean:118 CIRISHolon.ReadEdges.left_alone_iff_origin",
+   "via": "ReadEdges.left_alone_iff_origin n hn h2 e δ hδ hδ' k"
+  },
+  {
+   "at": "Transport.lean:227 CIRISHolon.Transport.orientation_claim_path",
+   "target": "Transport.lean:62 ClaimTransport.carry_path_independent",
+   "via": "ClaimTransport.carry_path_independent sandboxCrystalClaims sandboxGrainClaims grainCrystalClaims orientation_state_path "
+  },
+  {
+   "at": "Tune.lean:92 CIRISHolon.Tune.exact_never_degraded",
+   "target": "Tune.lean:63 CIRISHolon.Tune.select_sound",
+   "via": "select_sound .exactness cs c hc"
+  },
+  {
+   "at": "Tune.lean:98 CIRISHolon.Tune.frame_budget_held",
+   "target": "Tune.lean:63 CIRISHolon.Tune.select_sound",
+   "via": "select_sound (.latency b) cs c hc"
+  },
+  {
+   "at": "TurnBranch.lean:59 CIRISHolon.TurnBranch.halfturn_keeps_plain_walk",
+   "target": "TurnBranch.lean:43 CIRISHolon.TurnBranch.halfturn_keeps_walk",
+   "via": "halfturn_keeps_walk rot h s hrot (fun _ x => x) (fun _ _ => rfl) steps k"
+  },
+  {
+   "at": "Vacuum.lean:216 CIRISHolon.Vacuum.gaussBoth_promoteBare",
+   "target": "BareCharge.lean:184 CIRISHolon.BareCharge.gaussBoth_bare",
+   "via": "gaussBoth_bare T u"
+  },
+  {
+   "at": "Vacuum.lean:245 CIRISHolon.Vacuum.vacuum_tier_closed",
+   "target": "Tier.lean:28 Tier.closed",
+   "via": "vacuumTier.closed"
+  },
+  {
+   "at": "WalkCPT.lean:198 CIRISHolon.WalkCPT.antiparticle_frame_walk",
+   "target": "Locks.lean:242 CIRISHolon.Locks.antiparticle_frame",
+   "via": "Locks.antiparticle_frame cpt travelOp (readOp ClosedGroup.colour ClosedGroup.colour_unit θ) cpt_travel (cpt_read _ _ θ)"
+  }
+ ],
+ "shortChain": [
+  {
+   "i": 1,
+   "conjunct": "Step1",
+   "statedBy": [
+    "EndToEnd.lean:486 CIRISHolon.EndToEnd.link_ground",
+    "EndToEnd.lean:873 CIRISHolon.EndToEnd.link_carrier",
+    "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+    "StraightLine.lean:417 CIRISHolon.StraightLine.step1_one_cell_per_frame",
+    "StraightLine.lean:2666 CIRISHolon.StraightLine.straight_line",
+    "Tower.lean:58 CIRISHolon.Tower.one_cell_per_frame",
+    "Tower.lean:483 CIRISHolon.Tower.tower"
+   ]
+  },
+  {
+   "i": 2,
+   "conjunct": "∀ v0:Fin 3,pos(5 * v0.val + 5)= pos(5 * v0.val)+ fun _ => 2",
+   "statedBy": []
+  },
+  {
+   "i": 3,
+   "conjunct": "pos 15 =(fun _ => 2 * 3)",
+   "statedBy": [
+    "CubeWalk.lean:94 CIRISHolon.CubeWalk.beat_three_cells"
+   ]
+  },
+  {
+   "i": 4,
+   "conjunct": "Step2",
+   "statedBy": [
+    "EndToEnd.lean:486 CIRISHolon.EndToEnd.link_ground",
+    "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+    "StraightLine.lean:474 CIRISHolon.StraightLine.step2_three_frames_one_beat",
+    "StraightLine.lean:2666 CIRISHolon.StraightLine.straight_line",
+    "Tower.lean:189 CIRISHolon.Tower.beat_and_thirds",
+    "Tower.lean:483 CIRISHolon.Tower.tower"
+   ]
+  },
+  {
+   "i": 5,
+   "conjunct": "∀(v0 v1 v2:ℤ)(j:Fin 3),frame walkTurn(v0 +(j:ℤ)* 32)(v1 +(j:ℤ)* 32)(v2 +(j:ℤ)* 32)= frame walkTurn v0 v1 v2",
+   "statedBy": [
+    "EndToEnd.lean:960 CIRISHolon.EndToEnd.link_matter"
+   ]
+  },
+  {
+   "i": 6,
+   "conjunct": "overlap(record(pi / 4)1)(record(pi / 4)(-1))= 0",
+   "statedBy": [
+    "ReadWidth.lean:54 CIRISHolon.ReadWidth.quarter_turn"
+   ]
+  },
+  {
+   "i": 7,
+   "conjunct": "(3:ℝ)*(pi / 12)= pi / 4",
+   "statedBy": [
+    "ReadStack.lean:55 CIRISHolon.ReadStack.kept_three_thirds"
+   ]
+  },
+  {
+   "i": 8,
+   "conjunct": "overlap(record((3:ℕ)*(pi / 12))1)(record((3:ℕ)*(pi / 12))(-1))= 0",
+   "statedBy": [
+    "ReadStack.lean:55 CIRISHolon.ReadStack.kept_three_thirds"
+   ]
+  },
+  {
+   "i": 9,
+   "conjunct": "Step3",
+   "statedBy": [
+    "EndToEnd.lean:486 CIRISHolon.EndToEnd.link_ground",
+    "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+    "StraightLine.lean:681 CIRISHolon.StraightLine.step3_thirds",
+    "StraightLine.lean:2666 CIRISHolon.StraightLine.straight_line",
+    "Tower.lean:189 CIRISHolon.Tower.beat_and_thirds",
+    "Tower.lean:483 CIRISHolon.Tower.tower"
+   ]
+  },
+  {
+   "i": 10,
+   "conjunct": "∀(v0 v1:Fin 3 → ℝ),dot v0 v0 = 1 →(dot v1 v1 - dot v0 v1 ^ 2 = 0 ↔ v1 = fun v2 => dot v0 v1 * v0 v2)",
+   "statedBy": []
+  },
+  {
+   "i": 11,
+   "conjunct": "∀ v0:ℝ,cpt(readOp colour colour_unit v0 * travelOp)⁻¹ = travelOp * readOp colour colour_unit v0",
+   "statedBy": [
+    "EndToEnd.lean:1929 CIRISHolon.EndToEnd.link_walk_cpt",
+    "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced"
+   ]
+  },
+  {
+   "i": 12,
+   "conjunct": "∀ v0:State,walkOf(kCorner v0)(frame 0)=⟨cornerSign v0,0,0,0⟩",
+   "statedBy": []
+  },
+  {
+   "i": 13,
+   "conjunct": "Fintype.card{w:Word // Allowed w}= 16",
+   "statedBy": [
+    "EndToEnd.lean:486 CIRISHolon.EndToEnd.link_ground",
+    "EndToEnd.lean:960 CIRISHolon.EndToEnd.link_matter",
+    "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced",
+    "EndToEndGroup.lean:20 CIRISHolon.EndToEndGroup.link_gauge_group",
+    "StraightLine.lean:1133 CIRISHolon.StraightLine.sixteen_words",
+    "Tower.lean:263 CIRISHolon.Tower.sixteen",
+    "Tower.lean:483 CIRISHolon.Tower.tower"
+   ]
+  },
+  {
+   "i": 14,
+   "conjunct": "sumOver(fun v0 _ => v0 * v0)= 16 / 3",
+   "statedBy": [
+    "Whole.lean:79 CIRISHolon.Whole.charge_sq"
+   ]
+  },
+  {
+   "i": 15,
+   "conjunct": "∑ v0:Fin 10,count v0 = 36",
+   "statedBy": [
+    "ConeCount.lean:96 CIRISHolon.ConeCount.count_36"
+   ]
+  },
+  {
+   "i": 16,
+   "conjunct": "(-4 * 1 + 4 /(9 * 1):ℚ)= -32 / 9",
+   "statedBy": [
+    "KeptLeak.lean:132 CIRISHolon.KeptLeak.kept_W_one"
+   ]
+  },
+  {
+   "i": 17,
+   "conjunct": "(3 / 2:ℝ)*(32 / 9)= 16 / 3",
+   "statedBy": [
+    "EndToEndShort.lean:27 CIRISHolon.EndToEndShort.coefficient"
+   ]
+  },
+  {
+   "i": 18,
+   "conjunct": "(16 / 3:ℝ)/(24 * pi ^ 2)= 2 /(9 * pi ^ 2)",
+   "statedBy": [
+    "EndToEndShort.lean:27 CIRISHolon.EndToEndShort.coefficient"
+   ]
+  },
+  {
+   "i": 19,
+   "conjunct": "2 /(9 * pi ^ 2)* log 3 - 1 /(24 * pi ^ 2)=(16 * log 3 - 3)/(72 * pi ^ 2)",
+   "statedBy": [
+    "EndToEndShort.lean:37 CIRISHolon.EndToEndShort.price_form"
+   ]
+  },
+  {
+   "i": 20,
+   "conjunct": "ruleMass(-1)= 1",
+   "statedBy": [
+    "EndToEnd.lean:1586 CIRISHolon.EndToEnd.link_nu_rows",
+    "Locks.lean:186 CIRISHolon.Locks.rule_lightest",
+    "NuCount.lean:51 CIRISHolon.NuCount.four_light"
+   ]
+  },
+  {
+   "i": 21,
+   "conjunct": "ruleMass 0 = 4",
+   "statedBy": [
+    "EndToEnd.lean:1586 CIRISHolon.EndToEnd.link_nu_rows",
+    "Locks.lean:187 CIRISHolon.Locks.rule_second",
+    "NuCount.lean:51 CIRISHolon.NuCount.four_light"
+   ]
+  },
+  {
+   "i": 22,
+   "conjunct": "ruleMass(1 / sqrt 3)= 12 + 6 * sqrt 3",
+   "statedBy": [
+    "EndToEnd.lean:1586 CIRISHolon.EndToEnd.link_nu_rows",
+    "Locks.lean:195 CIRISHolon.Locks.rule_third",
+    "NuCount.lean:51 CIRISHolon.NuCount.four_light",
+    "NuPass.lean:60 CIRISHolon.NuPass.both_members_massive"
+   ]
+  },
+  {
+   "i": 23,
+   "conjunct": "33.36 < gapRatio",
+   "statedBy": [
+    "EndToEnd.lean:991 CIRISHolon.EndToEnd.neutrino_gaps",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+    "Locks.lean:213 CIRISHolon.Locks.gapRatio_bounds",
+    "NuOrder.lean:87 CIRISHolon.NuOrder.with_table",
+    "NuThirdRead.lean:74 CIRISHolon.NuThirdRead.third_read_table",
+    "ReadStack.lean:89 CIRISHolon.ReadStack.stack_table"
+   ]
+  },
+  {
+   "i": 24,
+   "conjunct": "gapRatio < 33.362",
+   "statedBy": [
+    "EndToEnd.lean:991 CIRISHolon.EndToEnd.neutrino_gaps",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+    "Locks.lean:213 CIRISHolon.Locks.gapRatio_bounds",
+    "NuOrder.lean:87 CIRISHolon.NuOrder.with_table",
+    "NuThirdRead.lean:74 CIRISHolon.NuThirdRead.third_read_table",
+    "ReadStack.lean:89 CIRISHolon.ReadStack.stack_table"
+   ]
+  },
+  {
+   "i": 25,
+   "conjunct": "#Rows.deltaT < -#Rows.barT",
+   "statedBy": [
+    "NuThirdRead.lean:62 CIRISHolon.NuThirdRead.takes_with"
+   ]
+  },
+  {
+   "i": 26,
+   "conjunct": "#Rows.deltaW < -#Rows.barW",
+   "statedBy": [
+    "NuThirdRead.lean:62 CIRISHolon.NuThirdRead.takes_with"
+   ]
+  },
+  {
+   "i": 27,
+   "conjunct": "4 * pi / coupling colour 0 #Ruled.actAngle = 8 * pi",
+   "statedBy": [
+    "EndToEnd.lean:1015 CIRISHolon.EndToEnd.force_coupling",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end"
+   ]
+  },
+  {
+   "i": 28,
+   "conjunct": "#Ruled.lightCoupling = 3 / 16",
+   "statedBy": [
+    "EndToEnd.lean:1024 CIRISHolon.EndToEnd.light_coupling",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end"
+   ]
+  },
+  {
+   "i": 29,
+   "conjunct": "Step11",
+   "statedBy": [
+    "EndToEnd.lean:486 CIRISHolon.EndToEnd.link_ground",
+    "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+    "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+    "StraightLine.lean:2025 CIRISHolon.StraightLine.step11_cell_and_two_portions",
+    "StraightLine.lean:2666 CIRISHolon.StraightLine.straight_line"
+   ]
+  },
+  {
+   "i": 30,
+   "conjunct": "#Ruled.fillDeficit 0 = 1",
+   "statedBy": [
+    "EndToEnd.lean:1249 CIRISHolon.EndToEnd.fill_ruled",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled"
+   ]
+  },
+  {
+   "i": 31,
+   "conjunct": "#Ruled.fillDeficit 1 = 2 / 3",
+   "statedBy": [
+    "EndToEnd.lean:1249 CIRISHolon.EndToEnd.fill_ruled",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled"
+   ]
+  },
+  {
+   "i": 32,
+   "conjunct": "#Ruled.fillDeficit 2 = 1 / 3",
+   "statedBy": [
+    "EndToEnd.lean:1249 CIRISHolon.EndToEnd.fill_ruled",
+    "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled"
+   ]
+  }
+ ],
+ "entryPoints": [
+  {
+   "at": "ContactEndToEnd.lean:142 CIRISHolon.ContactEndToEnd.contact_end_to_end",
+   "conjuncts": 7,
+   "sharesWith": {
+    "CIRISHolon.RelationalEndToEnd.rca_end_to_end": 3
+   }
+  },
+  {
+   "at": "EndToEnd.lean:2069 CIRISHolon.EndToEnd.end_to_end_forced",
+   "conjuncts": 59,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 13,
+    "CIRISHolon.EndToEnd.end_to_end": 13,
+    "CIRISHolon.EndToEndShort.short_chain": 6,
+    "CIRISHolon.StraightLine.step1_one_cell_per_frame": 1,
+    "CIRISHolon.StraightLine.step2_three_frames_one_beat": 1,
+    "CIRISHolon.StraightLine.step3_thirds": 1,
+    "CIRISHolon.StraightLine.step4_frame_read_backward": 1,
+    "CIRISHolon.StraightLine.step5_no_change_no_matter": 1,
+    "CIRISHolon.StraightLine.step6_sixteen": 1,
+    "CIRISHolon.StraightLine.step7_returns": 1,
+    "CIRISHolon.StraightLine.step8_speeds": 1,
+    "CIRISHolon.StraightLine.step9_charge_between_reads": 1,
+    "CIRISHolon.StraightLine.step10_speed_limit_is_a_setting": 1,
+    "CIRISHolon.StraightLine.step11_cell_and_two_portions": 1,
+    "CIRISHolon.StraightLine.step12_cuts_one_walk": 1,
+    "CIRISHolon.StraightLine.step12_five_is_least": 1,
+    "CIRISHolon.StraightLine.straight_line": 13,
+    "CIRISHolon.Tower.tower": 12
+   }
+  },
+  {
+   "at": "EndToEnd.lean:2198 CIRISHolon.EndToEnd.end_to_end_ruled",
+   "conjuncts": 31,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 13,
+    "CIRISHolon.EndToEnd.end_to_end": 18,
+    "CIRISHolon.EndToEndShort.short_chain": 9,
+    "CIRISHolon.StraightLine.step1_one_cell_per_frame": 1,
+    "CIRISHolon.StraightLine.step2_three_frames_one_beat": 1,
+    "CIRISHolon.StraightLine.step3_thirds": 1,
+    "CIRISHolon.StraightLine.step4_frame_read_backward": 1,
+    "CIRISHolon.StraightLine.step5_no_change_no_matter": 1,
+    "CIRISHolon.StraightLine.step6_sixteen": 1,
+    "CIRISHolon.StraightLine.step7_returns": 1,
+    "CIRISHolon.StraightLine.step8_speeds": 1,
+    "CIRISHolon.StraightLine.step9_charge_between_reads": 1,
+    "CIRISHolon.StraightLine.step10_speed_limit_is_a_setting": 1,
+    "CIRISHolon.StraightLine.step11_cell_and_two_portions": 1,
+    "CIRISHolon.StraightLine.step12_cuts_one_walk": 1,
+    "CIRISHolon.StraightLine.step12_five_is_least": 1,
+    "CIRISHolon.StraightLine.straight_line": 13,
+    "CIRISHolon.Tower.tower": 10
+   }
+  },
+  {
+   "at": "EndToEnd.lean:2243 CIRISHolon.EndToEnd.end_to_end",
+   "conjuncts": 50,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 13,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 18,
+    "CIRISHolon.EndToEndShort.short_chain": 8,
+    "CIRISHolon.StraightLine.step1_one_cell_per_frame": 1,
+    "CIRISHolon.StraightLine.step2_three_frames_one_beat": 1,
+    "CIRISHolon.StraightLine.step3_thirds": 1,
+    "CIRISHolon.StraightLine.step4_frame_read_backward": 1,
+    "CIRISHolon.StraightLine.step5_no_change_no_matter": 1,
+    "CIRISHolon.StraightLine.step6_sixteen": 1,
+    "CIRISHolon.StraightLine.step7_returns": 1,
+    "CIRISHolon.StraightLine.step8_speeds": 1,
+    "CIRISHolon.StraightLine.step9_charge_between_reads": 1,
+    "CIRISHolon.StraightLine.step10_speed_limit_is_a_setting": 1,
+    "CIRISHolon.StraightLine.step11_cell_and_two_portions": 1,
+    "CIRISHolon.StraightLine.step12_cuts_one_walk": 1,
+    "CIRISHolon.StraightLine.step12_five_is_least": 1,
+    "CIRISHolon.StraightLine.straight_line": 13,
+    "CIRISHolon.Tower.tower": 10
+   }
+  },
+  {
+   "at": "EndToEndShort.lean:65 CIRISHolon.EndToEndShort.short_chain",
+   "conjuncts": 32,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 6,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 9,
+    "CIRISHolon.EndToEnd.end_to_end": 8,
+    "CIRISHolon.StraightLine.step1_one_cell_per_frame": 1,
+    "CIRISHolon.StraightLine.step2_three_frames_one_beat": 1,
+    "CIRISHolon.StraightLine.step3_thirds": 1,
+    "CIRISHolon.StraightLine.step11_cell_and_two_portions": 1,
+    "CIRISHolon.StraightLine.straight_line": 4,
+    "CIRISHolon.Tower.tower": 4
+   }
+  },
+  {
+   "at": "ForceWholeJoin.lean:192 CIRISHolon.ForceWholeJoin.chain_first_order",
+   "conjuncts": 3,
+   "sharesWith": {}
+  },
+  {
+   "at": "ForceWholeJoin.lean:206 CIRISHolon.ForceWholeJoin.chain_exact",
+   "conjuncts": 1,
+   "sharesWith": {}
+  },
+  {
+   "at": "RelationalEndToEnd.lean:588 CIRISHolon.RelationalEndToEnd.rca_end_to_end",
+   "conjuncts": 13,
+   "sharesWith": {
+    "CIRISHolon.ContactEndToEnd.contact_end_to_end": 3
+   }
+  },
+  {
+   "at": "RipplesTilt.lean:69 CIRISHolon.RipplesTilt.chain_variance",
+   "conjuncts": 1,
+   "sharesWith": {}
+  },
+  {
+   "at": "StraightLine.lean:417 CIRISHolon.StraightLine.step1_one_cell_per_frame",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.EndToEndShort.short_chain": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:474 CIRISHolon.StraightLine.step2_three_frames_one_beat",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.EndToEndShort.short_chain": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:681 CIRISHolon.StraightLine.step3_thirds",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.EndToEndShort.short_chain": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:880 CIRISHolon.StraightLine.step4_frame_read_backward",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:977 CIRISHolon.StraightLine.chain_le",
+   "conjuncts": 1,
+   "sharesWith": {}
+  },
+  {
+   "at": "StraightLine.lean:984 CIRISHolon.StraightLine.chain_succ",
+   "conjuncts": 1,
+   "sharesWith": {}
+  },
+  {
+   "at": "StraightLine.lean:1082 CIRISHolon.StraightLine.step5_no_change_no_matter",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:1214 CIRISHolon.StraightLine.step6_sixteen",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:1434 CIRISHolon.StraightLine.step7_returns",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:1574 CIRISHolon.StraightLine.step8_speeds",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:1812 CIRISHolon.StraightLine.step3_met",
+   "conjuncts": 3,
+   "sharesWith": {}
+  },
+  {
+   "at": "StraightLine.lean:1891 CIRISHolon.StraightLine.step9_charge_between_reads",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:1939 CIRISHolon.StraightLine.step10_speed_limit_is_a_setting",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:2025 CIRISHolon.StraightLine.step11_cell_and_two_portions",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.EndToEndShort.short_chain": 1,
+    "CIRISHolon.StraightLine.straight_line": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:2170 CIRISHolon.StraightLine.step12_cuts_one_walk",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:2599 CIRISHolon.StraightLine.step12_five_is_least",
+   "conjuncts": 1,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 1,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 1,
+    "CIRISHolon.EndToEnd.end_to_end": 1,
+    "CIRISHolon.StraightLine.straight_line": 1,
+    "CIRISHolon.Tower.tower": 1
+   }
+  },
+  {
+   "at": "StraightLine.lean:2666 CIRISHolon.StraightLine.straight_line",
+   "conjuncts": 13,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 13,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 13,
+    "CIRISHolon.EndToEnd.end_to_end": 13,
+    "CIRISHolon.EndToEndShort.short_chain": 4,
+    "CIRISHolon.StraightLine.step1_one_cell_per_frame": 1,
+    "CIRISHolon.StraightLine.step2_three_frames_one_beat": 1,
+    "CIRISHolon.StraightLine.step3_thirds": 1,
+    "CIRISHolon.StraightLine.step4_frame_read_backward": 1,
+    "CIRISHolon.StraightLine.step5_no_change_no_matter": 1,
+    "CIRISHolon.StraightLine.step6_sixteen": 1,
+    "CIRISHolon.StraightLine.step7_returns": 1,
+    "CIRISHolon.StraightLine.step8_speeds": 1,
+    "CIRISHolon.StraightLine.step9_charge_between_reads": 1,
+    "CIRISHolon.StraightLine.step10_speed_limit_is_a_setting": 1,
+    "CIRISHolon.StraightLine.step11_cell_and_two_portions": 1,
+    "CIRISHolon.StraightLine.step12_cuts_one_walk": 1,
+    "CIRISHolon.StraightLine.step12_five_is_least": 1,
+    "CIRISHolon.Tower.tower": 10
+   }
+  },
+  {
+   "at": "Tower.lean:483 CIRISHolon.Tower.tower",
+   "conjuncts": 14,
+   "sharesWith": {
+    "CIRISHolon.EndToEnd.end_to_end_forced": 12,
+    "CIRISHolon.EndToEnd.end_to_end_ruled": 10,
+    "CIRISHolon.EndToEnd.end_to_end": 10,
+    "CIRISHolon.EndToEndShort.short_chain": 4,
+    "CIRISHolon.StraightLine.step1_one_cell_per_frame": 1,
+    "CIRISHolon.StraightLine.step2_three_frames_one_beat": 1,
+    "CIRISHolon.StraightLine.step3_thirds": 1,
+    "CIRISHolon.StraightLine.step4_frame_read_backward": 1,
+    "CIRISHolon.StraightLine.step5_no_change_no_matter": 1,
+    "CIRISHolon.StraightLine.step7_returns": 1,
+    "CIRISHolon.StraightLine.step8_speeds": 1,
+    "CIRISHolon.StraightLine.step9_charge_between_reads": 1,
+    "CIRISHolon.StraightLine.step12_cuts_one_walk": 1,
+    "CIRISHolon.StraightLine.step12_five_is_least": 1,
+    "CIRISHolon.StraightLine.straight_line": 10
+   }
+  }
+ ],
+ "dischargeable": [
+  {
+   "at": "AdmDescent.lean:134 CIRISHolon.AdmDescent.descend_of_orbitRep_eq",
+   "hypothesis": "h : orbitRep x = orbitRep y",
+   "provedBy": [
+    "AdmDescent.lean:139 CIRISHolon.AdmDescent.descend_injective"
+   ],
+   "more": 0
+  },
+  {
+   "at": "AdmDescent.lean:139 CIRISHolon.AdmDescent.descend_injective",
+   "hypothesis": "h : descend x = descend y",
+   "provedBy": [
+    "AdmDescent.lean:134 CIRISHolon.AdmDescent.descend_of_orbitRep_eq"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:51 CIRISHolon.Break.Gauge.view",
+   "hypothesis": "h : Gauge v f x y",
+   "provedBy": [
+    "Break.lean:49 CIRISHolon.Break.Gauge.rfl'",
+    "Break.lean:54 CIRISHolon.Break.Gauge.trans'",
+    "Break.lean:150 CIRISHolon.Break.gauge_of_view_of_closed"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:54 CIRISHolon.Break.Gauge.trans'",
+   "hypothesis": "h₁ : Gauge v f x y",
+   "provedBy": [
+    "Break.lean:49 CIRISHolon.Break.Gauge.rfl'",
+    "Break.lean:150 CIRISHolon.Break.gauge_of_view_of_closed"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:54 CIRISHolon.Break.Gauge.trans'",
+   "hypothesis": "h₂ : Gauge v f y z",
+   "provedBy": [
+    "Break.lean:49 CIRISHolon.Break.Gauge.rfl'",
+    "Break.lean:150 CIRISHolon.Break.gauge_of_view_of_closed"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:59 CIRISHolon.Break.Gauge.step",
+   "hypothesis": "h : Gauge v f x y",
+   "provedBy": [
+    "Break.lean:49 CIRISHolon.Break.Gauge.rfl'",
+    "Break.lean:54 CIRISHolon.Break.Gauge.trans'",
+    "Break.lean:150 CIRISHolon.Break.gauge_of_view_of_closed"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:139 CIRISHolon.Break.view_iterate",
+   "hypothesis": "hF : ∀ s, v (f s) = F (v s)",
+   "provedBy": [
+    "ClosureDerives.lean:57 CIRISHolon.ClosureDerives.closure_determines_dynamics"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:150 CIRISHolon.Break.gauge_of_view_of_closed",
+   "hypothesis": "hF : ∀ s, v (f s) = F (v s)",
+   "provedBy": [
+    "ClosureDerives.lean:57 CIRISHolon.ClosureDerives.closure_determines_dynamics"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:160 CIRISHolon.Break.vcov_preservesGauge_of_closed",
+   "hypothesis": "hF : ∀ s, v (f s) = F (v s)",
+   "provedBy": [
+    "ClosureDerives.lean:57 CIRISHolon.ClosureDerives.closure_determines_dynamics"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Break.lean:160 CIRISHolon.Break.vcov_preservesGauge_of_closed",
+   "hypothesis": "ha : ∀ s, v (a s) = α (v s)",
+   "provedBy": [
+    "ClosureDerives.lean:57 CIRISHolon.ClosureDerives.closure_determines_dynamics"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Budget.lean:70 CIRISHolon.Budget.dependsWithinUpTo_mono_err",
+   "hypothesis": "hF : DependsWithinUpTo d r ε F",
+   "provedBy": [
+    "Budget.lean:76 CIRISHolon.Budget.dependsWithinUpTo_mono_radius",
+    "Budget.lean:99 CIRISHolon.Budget.dependsWithinUpTo_of_lip"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Budget.lean:76 CIRISHolon.Budget.dependsWithinUpTo_mono_radius",
+   "hypothesis": "hF : DependsWithinUpTo d r ε F",
+   "provedBy": [
+    "Budget.lean:70 CIRISHolon.Budget.dependsWithinUpTo_mono_err",
+    "Budget.lean:99 CIRISHolon.Budget.dependsWithinUpTo_of_lip"
+   ],
+   "more": 0
+  },
+  {
+   "at": "ChipClosure.lean:45 CIRISHolon.ChipClosure.joint_return",
+   "hypothesis": "hg : Function.Periodic g (a : ℤ)",
+   "provedBy": [
+    "ChipClosure.lean:37 CIRISHolon.ChipClosure.periodic_of_dvd"
+   ],
+   "more": 0
+  },
+  {
+   "at": "ChipClosure.lean:45 CIRISHolon.ChipClosure.joint_return",
+   "hypothesis": "hh : Function.Periodic h (b : ℤ)",
+   "provedBy": [
+    "ChipClosure.lean:37 CIRISHolon.ChipClosure.periodic_of_dvd"
+   ],
+   "more": 0
+  },
+  {
+   "at": "ForceWholeJoin.lean:76 CIRISHolon.ForceWholeJoin.dressed_mode",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "ForceWholeJoin.lean:85 CIRISHolon.ForceWholeJoin.dressed_turn_mode",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "ForceWholeJoin.lean:144 CIRISHolon.ForceWholeJoin.link_is_pure_gauge",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "HeldPatterns.lean:676 CIRISHolon.HeldPatterns.grid8_share_quadratic",
+   "hypothesis": "hP : Phi (grid8 j) ≠ 0",
+   "provedBy": [
+    "HeldPatterns.lean:1077 CIRISHolon.HeldPatterns.held_Phi_ne_zero"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LightFamilies.lean:204 CIRISHolon.LightFamilies.ladder_crit",
+   "hypothesis": "hσ : σ = 1 ∨ σ = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:70 CIRISHolon.LinkRead.inv_cancel",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:79 CIRISHolon.LinkRead.cancel_inv",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:89 CIRISHolon.LinkRead.dress_mul",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:112 CIRISHolon.LinkRead.dress_one",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:116 CIRISHolon.LinkRead.dress_pow",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:178 CIRISHolon.LinkRead.turnOp_dress",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:186 CIRISHolon.LinkRead.beat_dress",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:190 CIRISHolon.LinkRead.dress_det",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:194 CIRISHolon.LinkRead.dress_trace",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "LinkRead.lean:201 CIRISHolon.LinkRead.spectrum_kept",
+   "hypothesis": "hg : ∀ i, g i ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  },
+  {
+   "at": "MixingMirror.lean:80 CIRISHolon.MixingMirror.parity_orthogonal",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NormalGap.lean:531 CIRISHolon.NormalGap.node_gap_levels",
+   "hypothesis": "hzb : 5 * d1 k kn < ‖z - s * exp (NodeVertex.mass 1 kn * I)‖",
+   "provedBy": [
+    "NormalGap.lean:552 CIRISHolon.NormalGap.clusters_disjoint"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuCount.lean:80 CIRISHolon.NuCount.heavy_iff",
+   "hypothesis": "hd : d = 1 ∨ d = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuCount.lean:86 CIRISHolon.NuCount.with_is_heavy_side",
+   "hypothesis": "hd : d = 1 ∨ d = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuLoop.lean:59 CIRISHolon.NuLoop.rows_middle",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuLoop.lean:67 CIRISHolon.NuLoop.rows_colour",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuMember.lean:131 CIRISHolon.NuMember.third_rule_iff",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuOrbitMember.lean:77 CIRISHolon.NuOrbitMember.pre_eigen",
+   "hypothesis": "hε : ε = 1 ∨ ε = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuOrbitMember.lean:85 CIRISHolon.NuOrbitMember.pre_sq",
+   "hypothesis": "hε : ε = 1 ∨ ε = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuOrbitMember.lean:96 CIRISHolon.NuOrbitMember.proj_eigen",
+   "hypothesis": "hε : ε = 1 ∨ ε = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuOrbitMember.lean:101 CIRISHolon.NuOrbitMember.proj_idem",
+   "hypothesis": "hε : ε = 1 ∨ ε = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuStep9.lean:31 CIRISHolon.NuStep9.fast_turn",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuStep9.lean:59 CIRISHolon.NuStep9.fast_share",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuStep9.lean:78 CIRISHolon.NuStep9.third_share",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuStep9.lean:98 CIRISHolon.NuStep9.rows_group_thirds",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWeak.lean:63 CIRISHolon.NuWeak.rows_parity",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWeakRead.lean:310 CIRISHolon.NuWeakRead.beat_fast",
+   "hypothesis": "hs : sg = 1 ∨ sg = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWeakRead.lean:343 CIRISHolon.NuWeakRead.beat_third",
+   "hypothesis": "hs : sg = 1 ∨ sg = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWeakRead.lean:439 CIRISHolon.NuWeakRead.values_third",
+   "hypothesis": "hs : sg = 1 ∨ sg = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWords.lean:38 CIRISHolon.NuWords.fast_cos",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWords.lean:48 CIRISHolon.NuWords.third_cos",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "NuWords.lean:59 CIRISHolon.NuWords.rows_off_corners",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Object.lean:365 CIRISHolon.Object.phase_II_within_system_core",
+   "hypothesis": "hcore : Factors (fun x => (w x, s x)) c",
+   "provedBy": [
+    "Object.lean:286 CIRISHolon.Object.factors_prod_left"
+   ],
+   "more": 0
+  },
+  {
+   "at": "PartnerTime.lean:31 CIRISHolon.PartnerTime.pencil_zero",
+   "hypothesis": "hs : s = 1 ∨ s = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Periods.lean:170 CIRISHolon.Periods.hasPeriod_unique",
+   "hypothesis": "h1 : HasPeriod ω P₁",
+   "provedBy": [
+    "Periods.lean:38 CIRISHolon.Periods.hasPeriod_of_coprime",
+    "StraightLine.lean:1303 CIRISHolon.StraightLine.hasPeriod_of_turn"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Periods.lean:170 CIRISHolon.Periods.hasPeriod_unique",
+   "hypothesis": "h2 : HasPeriod ω P₂",
+   "provedBy": [
+    "Periods.lean:38 CIRISHolon.Periods.hasPeriod_of_coprime",
+    "StraightLine.lean:1303 CIRISHolon.StraightLine.hasPeriod_of_turn"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Periods.lean:461 CIRISHolon.Periods.non_special_no_period",
+   "hypothesis": "hε : ε = 1 ∨ ε = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "Periods.lean:576 CIRISHolon.Periods.hasPeriod_of_axis_cos",
+   "hypothesis": "hε : ε = 1 ∨ ε = -1",
+   "provedBy": [
+    "ClosedGroupHand.lean:98 CIRISHolon.ClosedGroupHand.kept_is_not_drive",
+    "OrderBlind.lean:122 CIRISHolon.OrderBlind.on_cone"
+   ],
+   "more": 0
+  },
+  {
+   "at": "RipplesGroup.lean:63 CIRISHolon.RipplesGroup.one_record_shift",
+   "hypothesis": "ho : ∀ i, o i = o 0",
+   "provedBy": [
+    "EndToEnd.lean:1965 CIRISHolon.EndToEnd.steady_const"
+   ],
+   "more": 0
+  },
+  {
+   "at": "SectionHolonomy.lean:127 CIRISHolon.SectionHolonomy.eq_zero_of_fixed",
+   "hypothesis": "h : LoopFree m c",
+   "provedBy": [
+    "SectionHolonomy.lean:117 CIRISHolon.SectionHolonomy.hol_eq_zero_of_hasSection"
+   ],
+   "more": 0
+  },
+  {
+   "at": "SectionHolonomy.lean:186 CIRISHolon.SectionHolonomy.loopFreeB_of_loopFree",
+   "hypothesis": "h : LoopFree m c",
+   "provedBy": [
+    "SectionHolonomy.lean:117 CIRISHolon.SectionHolonomy.hol_eq_zero_of_hasSection"
+   ],
+   "more": 0
+  },
+  {
+   "at": "StrongCP.lean:86 CIRISHolon.StrongCP.beat_takes",
+   "hypothesis": "hR : (1 - Rᴴ * R).PosSemidef",
+   "provedBy": [
+    "StrongCP.lean:70 CIRISHolon.StrongCP.kept_of_pair"
+   ],
+   "more": 0
+  },
+  {
+   "at": "WordCost.lean:290 CIRISHolon.WordCost.held_norm_le",
+   "hypothesis": "hf : f = (1 - a) • M f + a • n",
+   "provedBy": [
+    "WordCost.lean:316 CIRISHolon.WordCost.free_mode_held"
+   ],
+   "more": 0
+  },
+  {
+   "at": "WordCost.lean:306 CIRISHolon.WordCost.held_share_le",
+   "hypothesis": "hf : f = (1 - a) • M f + a • n",
+   "provedBy": [
+    "WordCost.lean:316 CIRISHolon.WordCost.free_mode_held"
+   ],
+   "more": 0
+  },
+  {
+   "at": "WordCost.lean:333 CIRISHolon.WordCost.held_is_contact_stationary",
+   "hypothesis": "hf : f = (1 - a) • M f + a • n",
+   "provedBy": [
+    "WordCost.lean:316 CIRISHolon.WordCost.free_mode_held"
+   ],
+   "more": 0
+  },
+  {
+   "at": "WriteWhere.lean:275 CIRISHolon.WriteWhere.every_site_changes",
+   "hypothesis": "ha : ∀ x, a x ≠ 0",
+   "provedBy": [
+    "LinkRead.lean:132 CIRISHolon.LinkRead.ne_zero_of_unit"
+   ],
+   "more": 0
+  }
+ ],
+ "structures": [
+  {
+   "at": "BareCharge.lean:81",
+   "name": "M2",
+   "fields": [
+    {
+     "field": "a",
+     "type": "ℤ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "b",
+     "type": "ℤ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "c",
+     "type": "ℤ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "d",
+     "type": "ℤ",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Carrier.lean:62",
+   "name": "Carrier",
+   "fields": [
+    {
+     "field": "State",
+     "type": "Type",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "Op",
+     "type": "Type",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "zero",
+     "type": "Op",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "add",
+     "type": "Op → Op → Op",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "eval",
+     "type": "Op → State → ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "eval_zero",
+     "type": "∀ s, eval zero s = 0",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "eval_add",
+     "type": "∀ (o₁ o₂ : Op) (s : State), eval (add o₁ o₂) s = eval o₁ s + eval o₂ s",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Carrier.lean:153",
+   "name": "Transport",
+   "fields": [
+    {
+     "field": "lift",
+     "type": "A.State → B.State",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "picture",
+     "type": "A.Op → B.Op",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "square",
+     "type": "∀ (o : A.Op) (s : A.State), B.eval (picture o) (lift s) = A.eval o s",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "picture_zero",
+     "type": "picture A.zero = B.zero",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "picture_add",
+     "type": "∀ o₁ o₂ : A.Op, picture (A.add o₁ o₂) = B.add (picture o₁) (picture o₂)",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Carrier.lean:246",
+   "name": "Tower",
+   "fields": [
+    {
+     "field": "carrier",
+     "type": "ℕ → Carrier",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "rung",
+     "type": "∀ n : ℕ, Transport (carrier n) (carrier (n + 1))",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Carrier.lean:301",
+   "name": "Node",
+   "fields": [
+    {
+     "field": "name",
+     "type": "String",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "price",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "closureBudget",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "conservationBudget",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "ContactEndToEnd.lean:34",
+   "name": "Stage",
+   "fields": [
+    {
+     "field": "travel",
+     "type": "E →ₗ[ℂ] E",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "kick",
+     "type": "E →ₗ[ℂ] SpinPair",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "put",
+     "type": "SpinPair →ₗ[ℂ] E",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "DriveProgram.lean:178",
+   "name": "Period32",
+   "fields": [
+    {
+     "field": "central",
+     "type": "∀ g, z * g = g * z",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "square",
+     "type": "z * z = 1",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "outer",
+     "type": "turn 0 32 = z",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "middle",
+     "type": "turn 1 32 = z",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "inner",
+     "type": "turn 2 64 = 1",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "EndToEnd.lean:277",
+   "name": "Ruled",
+   "fields": [
+    {
+     "field": "actAngle",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "act_fills",
+     "type": "(8 * (ForceWhole.coupling ClosedGroup.colour 0 actAngle / 4)) * Real.log 16 = Real.log 16",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "lightCoupling",
+     "type": "ℚ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "light_whole",
+     "type": "Whole.sumOver (fun q _ => lightCoupling * (q * q)) = 1",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "holderAcross",
+     "type": "ℕ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "holder_span",
+     "type": "holderAcross = 2 * 2",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "forceAt",
+     "type": "ℝ → ℝ → ℚ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "brokenAt",
+     "type": "ℝ → ℝ → ℚ → ℚ → ℚ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "force_whole_every_scale",
+     "type": "∀ v μ, v ≤ μ → GaugeCarryPaid.WritesWhole (GaugeCarryPaid.act v (forceAt v) (brokenAt v) μ)",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "lightAt",
+     "type": "ℝ → ℝ → ℚ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "light_whole_every_scale",
+     "type": "∀ v μ, v ≤ μ → Whole.sumOver (fun q _ => lightAt v μ * (q * q)) = 1",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "fillDeficit",
+     "type": "ℕ → ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "fill_is_record",
+     "type": "∃ k : Axis → ℝ, Phi k ≠ 0 ∧ ∀ t, fillDeficit t = 1 - orbitShare k (5 * t)",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "legYukawa",
+     "type": "Fin 3 → ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "soft_hold",
+     "type": "PartnerScale.NoRun legYukawa legC",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "EndToEnd.lean:321",
+   "name": "Measured",
+   "fields": [
+    {
+     "field": "lnK1",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "lnK1_window",
+     "type": "62.40 ≤ lnK1 ∧ lnK1 ≤ 62.42",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "rhoQ",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "rhoQ_pos",
+     "type": "0 < rhoQ",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "rhoQ_value",
+     "type": "rhoQ = 2.2404",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "vu",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "vu_value",
+     "type": "vu = 174.10",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "planck",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "planck_value",
+     "type": "planck = 1.22089e19",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "pivotY",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "pivotY_window",
+     "type": "64.02 ≤ pivotY ∧ pivotY ≤ 64.05",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "amplitude",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "amplitude_value",
+     "type": "amplitude = 2.099e-9",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "epoch",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "epoch_pos",
+     "type": "0 < epoch",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "epoch_size",
+     "type": "(1 / 4) * Real.log 2 * (pivotY / Real.log 3) ^ 2 / (4 * Real.log 3) / (Real.pi * (StraightLine.cellWidth (Real.log 16) / 3) ^ 2 * (6 * epoch) ^ 2) = amplitude",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "alphaInvMZ",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "alphaInvMZ_value",
+     "type": "alphaInvMZ = 127.95",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "EndToEnd.lean:357",
+   "name": "EngineRead",
+   "fields": [
+    {
+     "field": "x0",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "x0_value",
+     "type": "x0 = 0.0213699295377",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dGamma90",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dGamma90_value",
+     "type": "dGamma90 = 6.614754691e-3",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dF90",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dF90_value",
+     "type": "dF90 = 0.021923451550",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dGamma95",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dGamma95_value",
+     "type": "dGamma95 = 2.282753457e-2",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dF95",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dF95_value",
+     "type": "dF95 = 0.021659187058",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dGamma1",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dGamma1_value",
+     "type": "dGamma1 = 3.414723001e-2",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dF1",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dF1_value",
+     "type": "dF1 = 0.0213699295377",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "nu",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "nu_value",
+     "type": "nu = 0.5129",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "hH0",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "hH0_value",
+     "type": "hH0 = 25.1067",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "ctTurn",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "ctTurn_value",
+     "type": "ctTurn = 1.88e-4",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "partnerScale",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "partnerScale_value",
+     "type": "partnerScale = 796.62",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "wallScale",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "wallScale_value",
+     "type": "wallScale = 7.83e15",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "EndToEnd.lean:464",
+   "name": "Owed",
+   "fields": [
+    {
+     "field": "weakRead",
+     "type": "NuOrbits.Row → Bool",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "weak_light",
+     "type": "∀ r, r ≠ NuOrbits.Row.fastWith → (weakRead r = true ↔ r = NuOrbits.Row.fastAgainst ∨ r = NuOrbits.Row.rest ∨ r = NuOrbits.Row.thirdWith)",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "m1",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "m1_link",
+     "type": "m1 = m.rhoQ",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "strength",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "share",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "share_range",
+     "type": "4 * Real.pi / m.alphaInvMZ ≤ share ∧ share ≤ 3 / 16",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "last_write_whole",
+     "type": "2 * m.epoch ≤ e.nu / (share * |dLin strength|)",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "FrobOrient.lean:56",
+   "name": "F21",
+   "fields": [
+    {
+     "field": "z",
+     "type": "ZMod 7",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "w",
+     "type": "ZMod 3",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "GaugeGroup.lean:92",
+   "name": "Alg",
+   "fields": [
+    {
+     "field": "name",
+     "type": "String",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "rank",
+     "type": "Nat",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "C",
+     "type": "List (List Int)",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "d",
+     "type": "List Int",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "pos",
+     "type": "List (List Int)",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "GaugeGroup.lean:198",
+   "name": "Cand",
+   "fields": [
+    {
+     "field": "g",
+     "type": "Alg",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "hw",
+     "type": "List Int",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "GaugeGroup.lean:244",
+   "name": "RootD",
+   "fields": [
+    {
+     "field": "mk",
+     "type": ":",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "a",
+     "type": "List Nat",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "h",
+     "type": "Nat",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "key",
+     "type": "Nat",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "aa",
+     "type": "Int",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "da",
+     "type": "List Int",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "GaugeGroup.lean:1216",
+   "name": "Emb",
+   "fields": [
+    {
+     "field": "a",
+     "type": "List Int",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "b",
+     "type": "List Int",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "c",
+     "type": "List Int",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "HeldPatterns.lean:382",
+   "name": "TurnZ2",
+   "fields": [
+    {
+     "field": "re",
+     "type": "ℤ√2",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "i",
+     "type": "ℤ√2",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "j",
+     "type": "ℤ√2",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "k",
+     "type": "ℤ√2",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Limits.lean:102",
+   "name": "Limit",
+   "fields": [
+    {
+     "field": "name",
+     "type": "String",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "statement",
+     "type": "String",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "strength",
+     "type": "Strength",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "moved_or_broken_by",
+     "type": "String",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "mechanized",
+     "type": "Bool",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Meeting.lean:40",
+   "name": "Pair",
+   "fields": [
+    {
+     "field": "tx",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "ty",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "tz",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "px",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "py",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "pz",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "xx",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "xy",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "xz",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "yx",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "yy",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "yz",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "zx",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "zy",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "zz",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Mixing.lean:29",
+   "name": "IsDist",
+   "fields": [
+    {
+     "field": "nonneg",
+     "type": "∀ a, 0 ≤ μ a",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "sum_one",
+     "type": "∑ a, μ a = 1",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Mixing.lean:132",
+   "name": "IsStoch",
+   "fields": [
+    {
+     "field": "nonneg",
+     "type": "∀ x y, 0 ≤ T x y",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "row_sum",
+     "type": "∀ x, ∑ y, T x y = 1",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "NeutrinoSeesaw.lean:188",
+   "name": "Measured",
+   "fields": [
+    {
+     "field": "v",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "v_pos",
+     "type": "0 < v",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "sinBeta",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "sinBeta_pos",
+     "type": "0 < sinBeta",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "NuThirdRead.lean:51",
+   "name": "Rows",
+   "fields": [
+    {
+     "field": "deltaT",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "barT",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "deltaW",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "barW",
+     "type": "ℝ",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "deltaT_value",
+     "type": "deltaT = -1.553700760e-6",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "barT_value",
+     "type": "barT = 8.9978e-14",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "deltaW_value",
+     "type": "deltaW = -5.579014276e-6",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "barW_value",
+     "type": "barW = 9.6389e-14",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Omega.lean:37",
+   "name": "Holon",
+   "fields": [
+    {
+     "field": "view",
+     "type": "S → V",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dyn",
+     "type": "S → S",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Omega.lean:49",
+   "name": "Coarsening",
+   "fields": [
+    {
+     "field": "map",
+     "type": "V → W",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "view_eq",
+     "type": "∀ s, K.view s = map (H.view s)",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dyn_eq",
+     "type": "∀ s, K.dyn s = H.dyn s",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "OrderBlind.lean:136",
+   "name": "Q",
+   "fields": [
+    {
+     "field": "r",
+     "type": "ℤ√d",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "i",
+     "type": "ℤ√d",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "j",
+     "type": "ℤ√d",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "k",
+     "type": "ℤ√d",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "SceneCert.lean:64",
+   "name": "Generator",
+   "fields": [
+    {
+     "field": "gen",
+     "type": "C → S → F",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "aggregates",
+     "type": "∀ c s, v (gen c s) = c",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "StraightLine.lean:148",
+   "name": "SubStep",
+   "fields": [
+    {
+     "field": "axis",
+     "type": "Axis",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "size",
+     "type": "ℕ",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "StraightLine.lean:207",
+   "name": "Spin",
+   "fields": [
+    {
+     "field": "up",
+     "type": "Axis → V → V",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "dn",
+     "type": "Axis → V → V",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "up_add",
+     "type": "∀ a v w, up a (v + w) = up a v + up a w",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dn_add",
+     "type": "∀ a v w, dn a (v + w) = dn a v + dn a w",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "up_up",
+     "type": "∀ a v, up a (up a v) = up a v",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dn_dn",
+     "type": "∀ a v, dn a (dn a v) = dn a v",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "up_dn",
+     "type": "∀ a v, up a (dn a v) = 0",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "dn_up",
+     "type": "∀ a v, dn a (up a v) = 0",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "whole",
+     "type": "∀ a v, up a v + dn a v = v",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "ThirdFamily.lean:243",
+   "name": "EngineRead",
+   "fields": [
+    {
+     "field": "tanBeta",
+     "type": "ℝ := 49.2588",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "topPole",
+     "type": "ℝ := 173.266",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "topPoleMasses1",
+     "type": "ℝ := 174.79",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Tier.lean:17",
+   "name": "Tier",
+   "fields": [
+    {
+     "field": "view",
+     "type": "X → C",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "step",
+     "type": "X → X",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "rate",
+     "type": "C → C",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "certifies",
+     "type": "view ∘ step = rate ∘ view",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Transport.lean:79",
+   "name": "Certificate",
+   "fields": [
+    {
+     "field": "valid",
+     "type": "Q → Prop",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Tune.lean:35",
+   "name": "Config",
+   "fields": [
+    {
+     "field": "exact",
+     "type": "Bool",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "cost",
+     "type": "ℕ",
+     "prop": false,
+     "statedBy": []
+    }
+   ]
+  },
+  {
+   "at": "Vacuum.lean:102",
+   "name": "VacuumCarrier",
+   "fields": [
+    {
+     "field": "config",
+     "type": "PlaquetteConfig",
+     "prop": false,
+     "statedBy": []
+    },
+    {
+     "field": "zero_flux",
+     "type": "∀ v, IsZeroFlux (config v)",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "gauss_free",
+     "type": "∀ v, gauss config v = 0",
+     "prop": true,
+     "statedBy": []
+    },
+    {
+     "field": "energy_zero",
+     "type": "totalElectricEnergy config = 0",
+     "prop": true,
+     "statedBy": []
+    }
+   ]
+  }
+ ]
+}

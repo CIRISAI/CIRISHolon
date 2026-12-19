@@ -5,6 +5,14 @@ proofs written after the freeze): the definitions and statements of the A9a stak
 `lake build` target and outside `Audit/AxiomAudit.lean`. It is checked on its own with
 `lake env lean CIRISHolon/LocalStateDraft.lean` from `lean/`: that it elaborates is what "typechecks" means here.
 
+STATUS AFTER THE SECOND PASS (2026-12-19, not reviewed): 26 of the 31 owed statements are proved here (19 in the
+first pass, 731cc355; `sector_rank_plus`, `sector_rank_minus`, `frameRead_relabel`, `beat_sector_closed`,
+`walker_sector_record`, `siteBeat_sector_closed`, `walker_walk_is_lone` in the second). Five stay owed, each with
+`sorry`: `walker_kept_not_divisible_walk`, `site_kept_not_divisible_walk`, `site_walk_not_lone`,
+`walker_joint_triple_sees`, `site_joint_triple_sees`. For the first three the instance at the class `spin` is proved
+as a separate lemma (`walker_kept_not_divisible_walk_spin`, `site_kept_not_divisible_walk_spin`,
+`site_walk_not_lone_spin`); the classes `walkOn`, `walkAll` are not done. So the file is not imported by the root.
+
 A `sorry` is allowed in THIS file only, and marks a statement the stake stakes as a theorem to be proved after the
 freeze (section "OWED" below lists them). Every other declaration is proved here. When the stake is frozen the proved
 part moves to `CIRISHolon/LocalState.lean`, imported by the root, and each `sorry` is either proved there or reported
@@ -3112,13 +3120,6 @@ theorem site_walk_not_lone_spin {N : ℕ} (ε : Sign) (hN : 2 ≤ N ∧ N ≤ 3)
     · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
         Matrix.head_cons, Matrix.tail_cons, spinSign_s0, spinSign_s1]; ring
     · simpa only [Matrix.cons_val_zero, spinSign_s0, spinSign_s1] using h6
-
-lemma wts00 : walkTravel.symm (0, 0) = (2, 0) := by decide
-lemma wts10 : walkTravel.symm (1, 0) = (0, 0) := by decide
-lemma wts20 : walkTravel.symm (2, 0) = (1, 0) := by decide
-lemma wts01 : walkTravel.symm (0, 1) = (1, 1) := by decide
-lemma wts11 : walkTravel.symm (1, 1) = (2, 1) := by decide
-lemma wts21 : walkTravel.symm (2, 1) = (0, 1) := by decide
 
 lemma site_kept_spin_key {N : ℕ} (ε : Sign) (f g : Fin N → WalkMode) (hf : Function.Injective f)
     (hg : Function.Injective g)

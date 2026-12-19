@@ -102,6 +102,18 @@ export function buildPlan(plan, cfg = {}) {
         const n = ensure(seg[j]);
         n.own = true; n.title = r.title; n.line = r.line; n.rowTasks = r.tasks; n.standingRow = r.standing;
         const src = perMember ? semi[j] : reqSegs[k] ?? "";
+        // "Per result; for M4, A8 and B5, …": the row's own words. The check starts on what exists; its later
+        // milestone's part is its own node, "F8·M4", requiring what the words name
+        const pr = /^\s*Per result\b[;,]?\s*(?:for\s+(M\d)\s*,?\s*(.*))?$/i.exec(src);
+        if (pr) {
+          n.perResult = { milestone: pr[1] || null, text: src.trim() };
+          if (pr[1] && pr[2]) {
+            const part = ensure(`${seg[j]}·${pr[1]}`);
+            part.own = true; part.title = `${seg[j]}'s ${pr[1]} part: ${r.title}`; part.line = r.line; part.standingRow = r.standing; part.perResultOf = seg[j]; part.perResultMilestone = pr[1];
+            const q = reqIds(pr[2], part.id); q.ids.forEach((x) => part.requires.add(x)); part.conditional.push(...q.cond);
+          }
+          continue;
+        }
         if (src.trim() && !/^[—-]$/.test(src.trim())) {
           const q = reqIds(src, seg[j]);
           q.ids.forEach((x) => n.requires.add(x)); n.conditional.push(...q.cond); n.notes.push(...q.notes);
@@ -141,6 +153,7 @@ export function buildPlan(plan, cfg = {}) {
     const own = uniq([...idsIn(m.adds).flatMap((x) => expand(x, m.id)), ...[...assigned].filter(([, v]) => v === m.id).map(([k]) => k)]);
     return { ...m, own };
   });
+  for (const n of node.values()) if (n.perResultOf) { const m = ms.find((x) => x.id === n.perResultMilestone); if (m && !m.own.includes(n.id)) m.own.push(n.id); }
   let cum = [];
   for (const m of ms) { cum = uniq([...cum, ...m.own]); m.cumulative = cum; }
   return { node, partsOf, commonRead, milestones: ms, warnings, assigned };
@@ -231,7 +244,8 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
   const reevalDate = reevalPath ? git(path.dirname(reevalPath), ["log", "-1", "--format=%cs", "--", path.basename(reevalPath)]) : null;
   const rmap = new Map(reeval.map((r) => [r.task, r]));
   const standingOf = (id) => {
-    const own = rmap.get(id), parent = rmap.get(id.replace(/[a-z]$/, ""));
+    const base = id.replace(/·.*$/, "");
+    const own = rmap.get(id) || (base !== id ? rmap.get(base) : null), parent = rmap.get(base.replace(/[a-z]$/, ""));
     const row = P.node.get(id) && P.node.get(id).standingRow;
     const r = own ? { standing: own.standing, source: `${cfg.reevaluation} ${reevalDate || ""}`.trim() } : parent && parent.task !== id ? { standing: parent.standing, source: `${cfg.reevaluation}, task ${parent.task}`, inherited: true } : null;
     return { reeval: r, row, words: r ? r.standing + (r.inherited ? ` (${parent.task}'s)` : "") : row ? `${row} (plan row)` : "not re-evaluated", differ: r && row && r.standing !== row && !r.inherited ? `re-evaluation ${r.standing}, plan row ${row}` : null };
@@ -250,7 +264,7 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
     }
     return { statements: st, met, missed, waits, inForwardPlans: forward };
   };
-  const task = (id) => ({ id, layer: Ly.layer.get(id), requires: P.node.get(id).req.slice().sort(byId), conditional: P.node.get(id).conditional, title: P.node.get(id).title, line: P.node.get(id).line, standing: standingOf(id), graph: graphOf([id]) });
+  const task = (id) => ({ id, layer: Ly.layer.get(id), perResult: P.node.get(id).perResult || null, perResultOf: P.node.get(id).perResultOf || null, requires: P.node.get(id).req.slice().sort(byId), conditional: P.node.get(id).conditional, title: P.node.get(id).title, line: P.node.get(id).line, standing: standingOf(id), graph: graphOf([id]) });
   const layersOut = Ly.byLayer.map((ids, i) => {
     const sc = {};
     for (const id of ids) { const s = standingOf(id).words.replace(/ \(.*\)$/, ""); sc[s] = (sc[s] || 0) + 1; }
@@ -263,13 +277,13 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
   const needsLater = (t) => { const k = firstMs.get(t); const seen = new Set(); const st = [...P.node.get(t).req]; while (st.length) { const y = st.pop(); if (seen.has(y) || !P.node.has(y)) continue; seen.add(y); if ((firstMs.get(y) ?? -1) > k) return y; st.push(...P.node.get(y).req); } return null; };
   const msOut = P.milestones.map((x) => {
     const k = P.milestones.indexOf(x);
-    if (k > P.milestones.indexOf(tm)) return { id: x.id, title: x.title, total: x.total, nodes: x.cumulative.length, shownOnly: true };
+    if (k > P.milestones.indexOf(tm)) return { id: x.id, title: x.title, total: x.total, nodes: x.cumulative.length, shownOnly: true, added: x.own };
     const layerOf = (t) => Ly.layer.get(t) || layers(P, [t]).n;
     const own = x.cumulative.filter((t) => !needsLater(t) || firstMs.get(needsLater(t)) <= k);
     const past = x.cumulative.filter((t) => !own.includes(t)).sort(byId);
     const L = Math.max(0, ...own.map(layerOf));
     const LA = Math.max(0, ...x.cumulative.map(layerOf));
-    return { id: x.id, title: x.title, total: x.total, nodes: x.cumulative.length, layer: L, exits: own.filter((t) => layerOf(t) === L).sort(byId),
+    return { id: x.id, title: x.title, total: x.total, nodes: x.cumulative.length, added: x.own, layer: L, exits: own.filter((t) => layerOf(t) === L).sort(byId),
       past: past.map((t) => `${t} (needs ${needsLater(t)})`), layerAll: LA,
       addedLayer: Math.max(0, ...x.own.map(layerOf)), addedExits: x.own.filter((t) => layerOf(t) === Math.max(0, ...x.own.map(layerOf))).sort(byId), exitsAll: x.cumulative.filter((t) => layerOf(t) === LA).sort(byId) };
   });
@@ -374,6 +388,8 @@ export function renderPath(v) {
   L.push(...wrap(`${v.target} needs ${v.nodes} tasks and lettered parts. ${v.layers} LAYERS: the shortest route to ${v.target}'s exit is ${v.layers} sequential steps.`));
   L.push(...wrap(`Milestones: ${v.milestones.map((m) => m.shownOnly ? `${m.id} ${m.total ?? m.nodes} tasks (not drawn)` : `${m.id} at layer ${m.layer} (exit ${m.exits.join(", ")}${m.addedLayer !== m.layer ? `; its own tasks end at layer ${m.addedLayer}, ${m.addedExits.join(", ")}` : ""})`).join("; ")}.`));
   const past = v.milestones.filter((m) => !m.shownOnly && m.past.length);
+  const per = v.all.filter((t) => t.perResultOf);
+  if (per.length) L.push(...wrap(`Per result: ${per.map((t) => `${t.perResultOf} starts at layer ${v.all.find((x) => x.id === t.perResultOf).layer} on what exists, and ${t.id} sits at layer ${t.layer}`).join("; ")}. This is the row's own "Per result" wording, not a change to the plan.`));
   if (past.length) L.push(...wrap(`Reaching past their milestone (checks applied per result, counted where their requirement is): ${uniq(past.flatMap((m) => m.past)).join(", ")}; counting them, ${v.target} is reached at layer ${v.milestones.find((m) => m.id === v.target).layerAll}.`));
   for (const w of [...v.warnings, ...v.cycles.map((c) => `cycle: ${c}`)]) L.push(...wrap(`WARNING: ${w}`));
   L.push(...wrap(`With every lettered part merged into its task, the same Requires give ${v.merged.layers} layers${v.merged.cycles.length ? ` and ${v.merged.cycles.length} cycle(s), e.g. ${v.merged.cycles[0]}` : ""}.`));

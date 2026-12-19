@@ -1496,9 +1496,10 @@ test("--appendix: a LaTeX paper's environments and comment markers parse as the 
   const tex = renderAppendix(X).join("\n");
   assert.match(tex, /^\\section\*\{Appendix F\. Formal verification\}/);
   assert.match(tex, /\\begin\{longtable\}/);
-  assert.match(tex, /\\texttt\{Walk\.\\allowbreak\{\}top\\_speed\}/);
+  assert.match(tex, /\\texttt\{Walk\.\\allowbreak\{\}top\\_\\allowbreak\{\}speed\}/);
   assert.match(tex, /\\path\{conformance\/RUN1_RESULTS\.md\}/);
   assert.ok(!/^\|/m.test(tex), "no markdown table is left");
+  assert.match(tex, /\\textit\{Appendices F, C, P and D are generated at repository commit \\texttt\{[0-9a-f]{12}\}/, "emphasis across a code span");
   fs.rmSync(path.join(dir, "paper.tex"));
 });
 

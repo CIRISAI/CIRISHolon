@@ -296,14 +296,15 @@ export function renderAppendix(X, opts = {}) {
 // ------------------------------------------------------------------ LaTeX: the same appendices as longtables
 export const texEscape = (s) => String(s).replace(/\\/g, "\\textbackslash{}").replace(/([&%$#_{}])/g, "\\$1").replace(/~/g, "\\textasciitilde{}").replace(/\^/g, "\\textasciicircum{}");
 // code: a path breaks at its slashes (\path, url package); a name breaks after its dots
-const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/\./g, ".\\allowbreak{}")}}`);
+const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/([./]|\\_)/g, "$1\\allowbreak{}")}}`);
 export function texInline(s) {
   const out = [];
   for (const part of String(s).split(/(`[^`]*`)/)) {
     if (/^`[^`]*`$/.test(part)) { out.push(texCode(part.slice(1, -1))); continue; }
-    out.push(texEscape(part).replace(/\*([^*]+)\*/g, "\\textit{$1}").replace(/✓/g, "\\mkproved{}").replace(/◇/g, "\\mkcomputed{}").replace(/○/g, "\\mkopen{}"));
+    out.push(texEscape(part).replace(/✓/g, "\\mkproved{}").replace(/◇/g, "\\mkcomputed{}").replace(/○/g, "\\mkopen{}"));
   }
-  return out.join("");
+  // emphasis may span a code span, so it is read on the whole line
+  return out.join("").replace(/\*([^*]+)\*/g, "\\textit{$1}");
 }
 export function mdToTex(lines) {
   const L = [];
@@ -315,7 +316,9 @@ export function mdToTex(lines) {
     if (/^\|/.test(l)) {
       const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); i--;
       const head = cells(rows[0]), body = rows.slice(2).map(cells);
-      const w = head.map((_, k) => Math.min(60, Math.max(4, ...[head, ...body].map((r) => (r[k] || "").length))));
+      // a column's weight: its longest cell (capped), and never less than its longest unbroken word
+      const word = (c) => Math.max(0, ...String(c || "").replace(/`/g, "").split(/\s+/).map((x) => x.length));
+      const w = head.map((_, k) => { const col = [head, ...body].map((r) => r[k] || ""); return Math.max(Math.min(50, Math.max(4, ...col.map((c) => c.length))), Math.min(26, Math.max(...col.map(word))) + 3); });
       const tot = w.reduce((a, b) => a + b, 0);
       const spec = w.map((x) => `p{${(0.98 * x / tot).toFixed(3)}\\linewidth}`).join("");
       L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{@{}${spec}@{}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");

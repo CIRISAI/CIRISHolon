@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.6 (Copies are families)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 724, draft for the research lead of 2026-12-19, not posted. The test that decides it: what breaks rank one. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72ed53a5, line 774, draft for the research lead of 2026-12-19, not posted. The test that decides it: what breaks rank one. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 724, {#id:3.6}"
+     "at": "line 774, {#id:3.6}"
     }
    },
    "how": "the paper states it (Identification 3.6, mark ○)"

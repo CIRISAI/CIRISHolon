@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.25 (The join at rank one)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1228, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72ed53a5, line 1278, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1228, {#pred:5.25}"
+     "at": "line 1278, {#pred:5.25}"
     }
    },
    "how": "the paper states it (Prediction 5.25, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "conformance/unify/RANK_JOIN1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "STEELMAN.md",
      "at": "the document"
     }

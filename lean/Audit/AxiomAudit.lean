@@ -256,6 +256,22 @@ assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within
 assert_no_sorry CIRISHolon.Species.Plug.species_cone_within_uniform
 assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within_uniform
 
+-- A9a clause "word" (A9A_LOCAL_STATE_STAKE_2.md row 3): the multi-word rows as type sizes and sector ranks.
+assert_no_sorry CIRISHolon.LocalStateWords.card_words
+assert_standard_axioms CIRISHolon.LocalStateWords.card_words
+assert_no_sorry CIRISHolon.LocalStateWords.card_wordsNone
+assert_standard_axioms CIRISHolon.LocalStateWords.card_wordsNone
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_typed
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_typed
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words2
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words2
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words3
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words3
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector_numbers
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector_numbers
+
 -- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
 -- declarations the stake lists, by name.
 assert_standard_axioms CIRISHolon.ConeQuant.cone_within

@@ -1,8 +1,10 @@
-# The owed theorems paid in Lean, 2026-12-18
+# The owed theorems paid in Lean, 2026-12-18 (first round) and 2026-12-19 (second round)
 
 **CI's Lean job has not run on these files. It is the check, and until it passes at the commit that carries them nothing below is on the record as proved.** The job is `Object contract (Lean)` in `.github/workflows/verify.yml`: `lake build` of the root `CIRISHolon`, then `lake env lean Audit/AxiomAudit.lean`.
 
 What was done short of that, and is a report and not the check: on this Mac each of the four files was compiled with `lean` v4.14.0 against the manifest's Mathlib (revision 4bbdccd9), outside `lake`, by its reviewer and again at this join. At the join the four were also imported together in one scratch file, with a sweep of the namespaces `CIRISHolon.Paid0` to `CIRISHolon.Paid3` for `sorryAx` and non-standard axioms: no error, no warning, no name declared twice, and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`. `Paid2.lean` was first compiled in its real import set at the join. The root `lean/CIRISHolon.lean` itself was not built here.
+
+**Second round (2026-12-19).** Three more files, `lean/CIRISHolon/Paid4.lean`, `Paid5.lean` and `Paid6.lean`, imported by the root after `Paid3` in that order. This time the whole library was built here with `lake` (`lake build` from `lean/`: "Build completed successfully", linter warnings only), and the axiom audit was run here as CI runs it (`lake env lean Audit/AxiomAudit.lean`: 6417 declarations under `CIRISHolon` sorry-free, standard axioms only). That is still a report from one Mac and not CI's job. No file in the second round has `sorry`, `native_decide` or a new axiom, and none concludes `True`.
 
 The four files are `lean/CIRISHolon/Paid0.lean`, `Paid1.lean`, `Paid2.lean` and `Paid3.lean`. `lean/CIRISHolon.lean` imports them in that order, after `ShortChain2`. None imports another, and each imports only modules the root already carries, so there is no cycle. Each declares inside its own namespace (`Paid3`'s two term elaborators inside `CIRISHolonGen.Paid3`).
 
@@ -10,15 +12,22 @@ Every existing statement these cite is taken as true as generated. Each new theo
 
 ## Counts
 
-| outcome | items |
-|---|---|
-| proved as stated | 32 |
-| proved with an added hypothesis, or in part | 13 |
-| not attempted | 24 |
-| not Lean (runs, observations, ties, identifications) | 6 |
-| all | 75 |
+Each item is counted once, at its latest outcome. The second round revisited five first-round items that were not attempted (P01, P29, P39, P48, P67) and added 19 items: the six rows of the first milestone's ledger with no Lean statement (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03, DISC-04-weight), two from the short chain's strengthening list (S1-hand-interval, S11-ruled-walk) and eleven remainders of first-round items paid in part (suffix `r`: P02r, P15r, P23r, P25r, P26r, P27r, P44r, P47r, P56r, P58r, P60r). A first-round item paid in part keeps its first-round outcome; its remainder is its own item.
 
-Seven of the paid items are paid in part and the ledger must not mark them closed: P15 (one direction), P27, P44 (the act's half), P47, P56, P58, P60. "Proved as stated" says the Lean statement is the one the item asked for; it does not say CI has passed.
+| outcome | first round | second round | both rounds |
+|---|---|---|---|
+| proved as stated | 32 | 10 | 42 |
+| proved with an added hypothesis, or in part | 13 | 6 | 19 |
+| refuted | 0 | 1 | 1 |
+| not attempted | 24 | 26 | 26 |
+| not Lean (runs, observations, ties, identifications) | 6 | 0 | 6 |
+| all | 75 | 43 | 94 |
+
+The second round's 43 items are the five revisited, the 19 first-round items still not attempted, and the 19 new ones. Its "added hypothesis, or in part" row is P60r (added hypothesis) and DISC-01, S1-hand-interval, P48, P01, P39 (in part). "Both rounds" is 75 + 19 new items: the five revisited move out of "not attempted" (24 - 5 = 19, plus seven new items not attempted).
+
+Seven of the first round's paid items are paid in part and the ledger must not mark them closed: P15 (one direction), P27, P44 (the act's half), P47, P56, P58, P60. The second round paid the remainders of P44, P47, P56, P58 and P60 (P60r with an added hypothesis), refuted P15's remainder as worded, and left P27r not attempted. "Proved as stated" says the Lean statement is the one the item asked for; it does not say CI has passed.
+
+Findings of the second round for the research lead: (1) `hand_two_rows` conjunct 5 (`nu / ct < 2729`) does not survive rounding of the last printed digit: at the corner nu = 0.51295, ct = 1.875e-4 the ratio is above 2729; `Paid4.hand_two_rows_in_bars` proves 2736 instead and proves the negation of 2729 over the bars. (2) P15's converse as worded is false: at t3 = 8 the frame is the quaternion k for every t1 and t2 (`Paid4.frame_half_turn_middle`).
 
 ## The table
 
@@ -70,6 +79,30 @@ Seven of the paid items are paid in part and the ledger must not mark them close
 | P66 | Owed.weak_light's form derived from a weak read defined on the rows. | weak_light_derived (defs toNuRow, walkWeakRead) (`Paid0.lean`) | proved as stated | none | The set of five rows. | The weak read off the corners; its direction is still owed. | `steelman.l72.third_pattern_with_read`, `steelman.l83.finite_density_owed`; F10b, B4a, C19 | Low: compiled here in its real import set. |
 | P69 | Written derivations owed to F10b: E6 to E7's count and tilt band, campaign 136's product, campaign 130's root 3, C21's m1^4, B25 to B27's share range. | `count_shift`, `tilt_band_iff`, pivot_in_band; product_numbers, `product_antitone`, product_read_outside; join_factor_numbers, `root3_inside_rounding`, `root3_inside_iff`, root3_error_asked; m1_fourth, m1_fourth_from_horizon; share_range_from_running (`Paid1.lean`) | proved with an added hypothesis | E6 to E7: countN is H0's form; a(t), H(t), T(t) are not derived. 136: the product from the reader's own diagrams is not derived. 130: rho, the propagated error, is not on the record. C21: hFriedmann, hHorizon, hLink (m^4 = rho, Owed.m1_link in fourth-power form). B25 to B27: hRun, hZ, hStar. | By part: counts and bands are of one number each; share_range_from_running is of one coupling and its docstring refuses the joint of three. | Does not enter. | `steelman.l660.early_universe_row`, `steelman.l656.matter_excess`, `steelman.l907.rank_join_root3`, `steelman.l807.last_write`; F10b, E7, C15, C21 | Low: compiled here. m1_fourth's rpow chain is the exposed part. Findings: the factor is 1.7317 at 0.600649 and sqrt 3 lies inside the rounding of 0.601 alone; the 7.823 read and its alternative 2.764 both lie above every product a coupling ≥ 0.501876 asks. |
 
+## Second round
+
+Files `Paid4.lean` (labels DISC, P15r to P67, S1, S11), `Paid5.lean` (P01) and `Paid6.lean` (P39). Each row was checked by a reviewer against the three misfits; the reviewers' corrections are in the outcome column (P39 from "added hypothesis" to "in part"). Items of this round not attempted are in "Not attempted" below, with the round named.
+
+| item | what was owed | theorem (file) | outcome | added hypothesis, if any | one thing or the set | reader | leg and task it serves | risk in CI |
+|---|---|---|---|---|---|---|---|---|
+| DISC-01-outer | M1 ledger, paper I: outer displacement preserves the spectrum. | `Q.outer_offset_conjugate`, with outer_conj, `outer_same_re`, `frameOuter_zero` (`Paid4.lean`) | proved as stated | none | One frame of one walker; the statement is about the frame, not a joint claim. | Does not enter. | `steelman.l235.top_speed_is_light`; M1, F10b | Low: built here with the root. |
+| DISC-03 | M1 ledger, paper II: the beat's half-trace and its exact signed symmetry class. | `Q.beat_signed_symmetry`, `Q.beat_axis_and_inverse`, with beat_re, `symmetry_iff`, `card_24`, `beat_neg` (`Paid4.lean`) | proved as stated | none | One beat of one walker; the count 24 of 48 is over the set of signed permutations. | Does not enter. | M1, F10b; P30's symmetry reduction | Low: built here. The frames' closed forms are computed from walkH, not entered by hand. |
+| DISC-04-weight | M1 ledger, paper II: single-axis reweighting shifts the shares by +z, +z, -2z. | `reweighted_thirds`, with Phi_eq_Y, `tripleFrame_forms` (`Paid4.lean`) | proved as stated | none | The set: the three cyclic copies read together; each share is of the triple's sum. | Does not enter. | `steelman.l43.reweight_shares`; M1, F10b | Low: built here. |
+| P29 | B12a's U(T k) conjugacy: the frame's matrix under the axis turn. | `Q.frame_turn_conjugate`, with V_conj, `conj_F0`, `conj_F1`, `conj_F2`, `beat_turn_conj` (`Paid4.lean`) | proved as stated | none | One walker's frames and beat, and its turned copy: a covariance of one walker's travel. | Does not enter. | B12a; M4 route B12b, B13 | Low: built here. |
+| P44r | The act's half of P44: the coupling at theta* and the act-fills form. | `act_at_thetaStar`, with coupling_colour (`Paid4.lean`) | proved as stated | none | The set of sixteen words. | Does not enter. | `steelman.l650.eight_pi_couplings`, `steelman.l105.short_chain`; F10b | Low: built here. That the walk's act sits at theta* stays an identification (P75). |
+| P47r | P47's general equality: the interior strata as edge and face middles at every site. | `middles_odd_count`, with one_odd_bool, `two_odd_bool` (`Paid4.lean`) | proved as stated | none | One site, one walker's position. Refused for the joint 141x gap lift of its leg, which is the set's claim. | Does not enter. | `steelman.l77.screen_141_lift` (one walker only); B4a | Low: built here. |
+| P56r | The hand's last move read from the fields, the literal gone. | `hand_last_move_read` (`Paid4.lean`) | proved as stated | none | One read, and the pair of prices. | PLACE-MOVE-1's carrier; does not enter the arithmetic. | `steelman.l158.holds_strength`, `steelman.l805.hand_strength`, `steelman.l807.last_write`; F10a, B4 | Low: built here. The proof uses the value equalities nu_value and x0_value; the robust form is S1-hand-interval. |
+| P58r | The steady read on e.x0 over an interval. | `hand_steady_read` (`Paid4.lean`) | proved as stated | none (the steadiness is the named hypothesis hX, and it stays B4's work, P23) | One read on one carrier. | HAND-5's carrier; does not enter. | `steelman.l643.hand_numbers`, `steelman.l805.hand6_prices`; F10a, B4a | Low: built here. |
+| P67 | One aggregate reaching the eighteen uncited theorems. | `unreached_eighteen` (`Paid4.lean`) | proved as stated | none | The set of eighteen theorems; each conjunct is `type_of%` of a named EndToEnd theorem, so none is copied by hand. | Does not enter. | `steelman.l795.hypothesis_count`; F10a | Low: built here. Not wired into an entry point: end_to_end is read-only. |
+| S11-ruled-walk | The ruled chain's fields read from the walk, 3/16 not assumed. | `chain_ruled_walk`, `RuledWalk.ofRuled`, `chain_ruled_via_walk` (structure RuledWalk) (`Paid4.lean`) | proved as stated | none | The set of sixteen words; the fill is of one state. | Does not enter. | `steelman.l105.short_chain`, `steelman.l390.forced_charge`; F10b | Low: built here. 3/16 follows from Paid0.walk_sixteen; every Ruled maps to a RuledWalk. |
+| P60r | epoch_window on a measured band, not one value. | `epoch_window_band`, `epoch_window_planck_band` (`Paid4.lean`) | proved with an added hypothesis | The band ends 2.070e-9 and 2.128e-9: this file's reading of Planck 2018's one sigma, A_s = (2.099 +- 0.029)e-9. The record names only the central value. The general form holds for any lo and hi. | One measured size. | Does not enter. | `steelman.l807.last_write`; F10b, F10a | Low: built here. |
+| DISC-01 | M1 ledger, paper I: every nonzero inner offset violates the unit group-speed bound. | `inner_offset_trace`, with inner_middle (`Paid4.lean`) | proved in part | none | One frame of one walker. | Does not enter. | `steelman.l235.top_speed_is_light`; M1, F10b | Low: built here. Owed: that every d != 0 has momenta arbitrarily near zero with group speed above 1. |
+| S1-hand-interval | hand_two_rows robust to the last printed digit of nu, ct and x0. | `hand_two_rows_in_bars` (structure HandReads) (`Paid4.lean`) | proved in part | Half-unit bars on the last printed digit of nu, ct and x0: the record gives no error bars. | One read per field; the conclusion is about the pair of rows. | Does not enter. | `steelman.l643.hand_numbers`, `steelman.l805.hand_strength`; F10a, B4a | Low: built here. Five of six conjuncts hold for every read in the bars; conjunct 5's 2729 is refuted at a corner and 2736 is proved (a finding for the lead). |
+| P48 | Completeness of GaugeGroup.candidates. | `candidates_exactly_class`, with InClass, `box_facts`, `keys_nodup` (`Paid4.lean`) | proved in part | none | The set of candidates. | Does not enter. | `steelman.l645.gauge_group_4_of_132`; END_TO_END_SHORT_2 item 6 | Low: built here, by decide. Owed: that `groups` lists every compact simple algebra of rank at most 8. |
+| P01 | A9b's encounter rule and finite-density state on a Lean state space. | `encounter_eq_sum_cells`, `encounter_offsite`, `encounter_lone`, `encounter_injective`, `encounter_relabel`, `encounter_one_cell`, `cell_collective`, `cell_contact`, `triple_low`, `triple_three`, `relational_unique`, `low_occupancy_does_not_fix`, `uniform_occ`, `uniform_pairs`, `uniform_density_scale`, `shift_occ`, `shift_maxOcc`, `shift_encounter`, `shift_iterate_encounter`, `shift_uniform` (`Paid5.lean`) | proved in part | relational_unique: Relational for both rules (pair-additivity, the open half of A9b, as a named hypothesis) and an injection e : W into Lambda with a LinearOrder on W. cell_contact: one word charge q per cell. low_occupancy_does_not_fix shows Relational cannot be dropped. | The set: whole placements, a cell's walkers together, rules on joint placements. encounter_lone shows a member absent from the joint term; it is not a lone read. | Does not enter: no read is involved. | `steelman.l83.finite_density_owed`; A9b, A10, A9a | Low: built here. Owed: pair-additivity of the real rule; mixed charges in one cell (A10); the walk's spin-dependent shift (only the one-translation skeleton is paid); A9a's statistics and modes per cell. shift_encounter is near immediate and uniform_density_scale puts the c/V weight in its statement: skeleton, labelled so. |
+| P39 | A12's map for charge, charge component only. | `iota_eq_of_thirds`, `iota_exact_iff`, `charge_map_expectation`, `expectation_forces_pointwise`, `orbitShare_of_Phi_zero`, `group_read_exact_iff_turns`, `nonturning_breaks_map`, `origin_Phi_zero`, `charge_map_group_state`, `held_charge_map`, `sixteen_read_neutral` (`Paid6.lean`) | proved in part | A14FrameThirds R k (R at 0, 5, 10, 15 hops is 0, 1/3, 2/3, 1 on the support); iota_exact_iff shows it is equivalent to exactness on the sixteen, so for a general R the equation is the hypothesis restated. hTurn (Phi k != 0) for the orbitShare instance; nonturning_breaks_map refutes the equation without it. | The set for the expectations (the state's whole support) and for sixteen_read_neutral; the sixteen at one momentum for the exactness theorems; one word or one held pattern for iota_eq_of_thirds and held_charge_map. | Mixed. For the orbitShare instance the three colours read together, tied to a kept reader by Paid0.kept_reader_only. For the general-R theorems the reader is left to R: M-READER-LEFT-OUT, so they are refused as reader-bearing claims and cite only as the algebra of the hypothesis. | `steelman.l941.held_charge_derived`, `steelman.l354.drive_follows_share`; A12, A11, A14 | Low: built here. Owed: the word, copy and interaction components; U_RCA (A14) and A11's state; P36 for l354. l941 is served only for the charge value on held patterns. |
+| P15r | P15's converse: frames agree only when the kick is congruent modulo 32. | `frame_half_turn_middle`, with qrot_y_k, `qrot_x_k` (`Paid4.lean`) | refuted (part a); part b not proved | none | One walker's frame over a family of modes. | Does not enter. | `steelman.l805.kick_is_turn`, `steelman.l516.one_term.one_speed`; F3a, F3, F3b, B4 | Low: built here. The counterexample is a theorem: at t3 = 8 the frame is k for every t1, t2. The converse off t3 = 8 (mod 16) is not proved. |
+
 ## Not paid in Lean
 
 ### Runs, observations, ties and identifications
@@ -87,34 +120,36 @@ These are not theorems. Each stays with the task that owns it.
 
 ### Not attempted
 
-No theorem was written. The reason is the writer's, from the header of `Paid0.lean`.
+No theorem was written. The first round's reasons are the writer's, from the header of `Paid0.lean`; each of these 19 was on the second round's list and again not attempted, with the second round's reason (from the ledger at the end of `Paid4.lean`) after "Second round:". The seven new items not attempted in the second round follow.
 
 | item | what is owed, and why no theorem |
 |---|---|
-| P01 | A9b's encounter rule and finite-density state: no state space in Lean yet (A9a); the derivation is not written. |
-| P05 | The kept every-hop carrier's leak per beat: Lean has no definition of that carrier's beat (only KeptLeak's forms). It enters P07 as hypothesis hHop. |
-| P06 | The kept once-a-frame leak's zero set: the leak as a function of k is not defined in Lean. It enters P07 as hypothesis hFrame. |
-| P14 | The charge read of the CPT image: WalkCPT acts on spin and bath, share on the travel's sub-steps; no map joins them. |
-| P17 | The drive's reach of X2's 15 frames from 11,520 starts: U8 and X2 are not Lean objects. |
-| P18 | The frame-read leak L_f: R_f is not defined in Lean (only ConeCount.share 57). |
-| P20 | The gap at (pi, pi, pi) in the five frame weights: the kept operator on frame weights is not defined in Lean. |
-| P21 | The side the walk takes for four reader schedules: needs the beat's blocks at leading order, not in Lean. |
-| P22 | A5's truncation bound b(d, L, N): the pair-transfer expansion is not defined in Lean. |
-| P24 | B17a's lattice current: differentiating every charged travel needs the travel's link dependence, not in Lean. |
-| P29 | B12a's U(T k) conjugacy: needs the frame's matrix under the axis turn; not done. |
-| P30 | The node table's algebra and the 36 nodes' handedness: NODES.md's orbits are outside Lean. |
-| P35 | R_fill's window and line G's G: line G's weight is proved at G = 1 only; the improper integral in G is not. |
-| P36 | HELD-CHARGE-1's response: the drive's response is not defined in Lean. |
-| P37 | MS-1's response: the drive's response is not defined in Lean. |
-| P38 | 27 distinct shares of the 36 held patterns: needs HeldPatterns' slice tables re-reduced; not done. |
-| P39 | A12's map for charge: waits on A11 and A14. |
-| P48 | Completeness of GaugeGroup.candidates: the class's defining predicate is not written in Lean. |
-| P50 | The three floors' read matrices: need ReadAny's carriers restated; not done. |
-| P51 | N4's float enclosure: needs ReadAny's carriers restated; not done. |
-| P65 | W-SHARP's centroid 1.6255: its closed form is not in Lean. |
-| P67 | One aggregate reaching eighteen uncited theorems: eighteen statements would be copied by hand unchecked; the ledger should mark them unreached. |
-| P68 | B21, act_fills from the walk: owed derivation B19 to B21. |
-| P70 | RANK-JOIN's sqrt 3: the join's Dirac coupling is not a Lean object. |
+| P05 | The kept every-hop carrier's leak per beat: Lean has no definition of that carrier's beat (only KeptLeak's forms). It enters P07 as hypothesis hHop. Second round: the kept carriers' beat is not a Lean object. |
+| P06 | The kept once-a-frame leak's zero set: the leak as a function of k is not defined in Lean. It enters P07 as hypothesis hFrame. Second round: the leak as a function of k is not a Lean object. |
+| P14 | The charge read of the CPT image: WalkCPT acts on spin and bath, share on the travel's sub-steps; no map joins them. Second round: no map joins WalkCPT's spin-and-bath action to share's sub-steps. |
+| P17 | The drive's reach of X2's 15 frames from 11,520 starts: U8 and X2 are not Lean objects. Second round: U8 and X2 are not Lean objects. |
+| P18 | The frame-read leak L_f: R_f is not defined in Lean (only ConeCount.share 57). Second round: R_f is not a Lean object. |
+| P20 | The gap at (pi, pi, pi) in the five frame weights: the kept operator on frame weights is not defined in Lean. Second round: the kept operator on frame weights is not a Lean object. |
+| P21 | The side the walk takes for four reader schedules: needs the beat's blocks at leading order, not in Lean. Second round: the beat's blocks at leading order are not in Lean. |
+| P22 | A5's truncation bound b(d, L, N): the pair-transfer expansion is not defined in Lean. Second round: the pair-transfer expansion is not defined in Lean. |
+| P24 | B17a's lattice current: differentiating every charged travel needs the travel's link dependence, not in Lean. Second round: the travel's link dependence is not in Lean. |
+| P30 | The node table's algebra and the 36 nodes' handedness: NODES.md's orbits are outside Lean. Second round: NODES.md's orbits as a table were not entered. |
+| P35 | R_fill's window and line G's G: line G's weight is proved at G = 1 only; the improper integral in G is not. Second round: the improper integral in G is not in Lean. |
+| P36 | HELD-CHARGE-1's response: the drive's response is not defined in Lean. Second round: the drive's response is not defined in Lean. |
+| P37 | MS-1's response: the drive's response is not defined in Lean. Second round: the drive's response is not defined in Lean. |
+| P38 | 27 distinct shares of the 36 held patterns: needs HeldPatterns' slice tables re-reduced; not done. Second round: which read place's share the "27 distinct" counts is not fixed in Lean; the slice tables were not re-reduced. |
+| P50 | The three floors' read matrices: need ReadAny's carriers restated; not done. Second round: ReadAny's carriers restated for the floors were not written. |
+| P51 | N4's float enclosure: needs ReadAny's carriers restated; not done. Second round: ReadAny's carriers and an interval enclosure were not written. |
+| P65 | W-SHARP's centroid 1.6255: its closed form is not in Lean. Second round: the centroid's closed form is not stated on the record in a form found. |
+| P68 | B21, act_fills from the walk: owed derivation B19 to B21. Second round: the derivation B19 to B21 is owed in prose. |
+| P70 | RANK-JOIN's sqrt 3: the join's Dirac coupling is not a Lean object. Second round: the join's Dirac coupling is not a Lean object. |
+| DISC-02 | M1 ledger, paper I: the period set for every L. Second round: the cyclotomic valuation argument for every L is not in Lean. |
+| DISC-02-count | M1 ledger, paper I: the axis classification and multiplicities. Second round: rests on DISC-02's axis reduction. |
+| P02r | P02's remainder: a float model discharging the rounding hypotheses. Second round: no float model (round to nearest, unit roundoff) for a kernel tier. |
+| P23r | P23's remainder: the contact derived from the walk. Second round: that derivation is not written (F3). |
+| P25r | P25's remainder: the walk's operator as F + J B with 24 ports. Second round: the two-walker Floquet operator is not a Lean object in that form. |
+| P26r | P26's remainder: hinv (B7a). Second round: needs B7a's link phase space and the determinant's expansion. |
+| P27r | P27's remainder: the Gauss constraint. Second round: needs B7a's link phase space. |
 
 ### Owed inside the paid items
 
@@ -122,7 +157,9 @@ No theorem was written. The reason is the writer's, from the header of `Paid0.le
 - P07: P05 and P06, which enter as `hHop` and `hFrame`.
 - P10: the lead's ruling on the table's cells.
 - P11: the page-side diff script under `tools/` with its line in CI, and the 24 rows left out of `END_TO_END.md`.
-- P15: the converse. P23: the contact derived from the walk (F3), and HAND-9's line in affine form. P25: the walk's operator as `F + J B` with 24 ports. P26: `hinv` (B7a). P27: the Gauss constraint. P47: the general equality.
+- P15: the converse, refuted as worded in the second round (P15r). P23: the contact derived from the walk (F3), and HAND-9's line in affine form. P25: the walk's operator as `F + J B` with 24 ports. P26: `hinv` (B7a). P27: the Gauss constraint. P47: the general equality, paid in the second round (P47r). P44, P56, P58: paid in the second round (P44r, P56r, P58r); P60: P60r with an added band.
+- Second round, in part: DISC-01 (the group-speed violation near zero); S1-hand-interval (conjunct 5 at 2729 refuted); P48 (that `groups` lists every compact simple algebra of rank at most 8); P01 (pair-additivity of the real rule, A10's mixed charges, the walk's own shift, A9a's statistics); P39 (A12's other components, U_RCA, A11's state, P36).
+- P39: the general-R theorems leave the reader to R (M-READER-LEFT-OUT) and are refused as reader-bearing claims. P47r: refused for the joint 141x lift.
 - P19, P32, P33, P47: each is of one thing and is refused for the joint claim of its leg, as its row says.
 
 ## Planted false variants
@@ -135,5 +172,8 @@ Each true theorem is followed by a block comment holding its statement with one 
 | `lean/CIRISHolon/Paid1.lean` | `/- PLANTED FALSE` | 42 | 222, 245, 267, 284, 298, 314, 330, 346, 364, 384, 399, 440, 470, 505, 525, 549, 580, 611, 636, 658, 675, 698, 720, 743, 777, 813, 851, 876, 904, 945, 976, 1006, 1035, 1057, 1087, 1118, 1140, 1163, 1190, 1217, 1251, 1295 |
 | `lean/CIRISHolon/Paid2.lean` | `/- PLANTED FALSE VARIANT` | 17 | 68, 118, 156, 187, 231, 258, 301, 322, 346, 364, 378, 399, 418, 456, 492, 580, 618 |
 | `lean/CIRISHolon/Paid3.lean` | `/- PLANTED FALSE VARIANT` | 12 | 155, 170, 202, 220, 239, 257, 311, 325, 422, 437, 461, 479 |
+| `lean/CIRISHolon/Paid4.lean` | `/- PLANTED-FALSE` | 16 | 125, 433, 451, 474, 501, 555, 589, 628, 696, 735, 754, 823, 893, 927, 972, 1041 |
+| `lean/CIRISHolon/Paid5.lean` | `/- PLANTED-FALSE` | 12 | 106, 128, 152, 172, 253, 285, 327, 344, 490, 567, 589, 632 |
+| `lean/CIRISHolon/Paid6.lean` | `/- PLANTED-FALSE` | 9 | 80, 111, 134, 161, 195, 232, 252, 274, 299 |
 
-109 blocks in all. The planted names end in `_false` in `Paid0.lean` and in `_planted` in the other three.
+109 blocks in the first round's files, 37 in the second's (146 in all). In the second round the blocks marked CHECKED in each file were built against the module and failed, as the writers report: 7 in `Paid4.lean`, 4 in `Paid5.lean`, 4 in `Paid6.lean`. The reviewers did not re-run them. The planted names end in `_false` in `Paid0.lean` and in `_planted` in the other three.

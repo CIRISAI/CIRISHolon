@@ -711,6 +711,18 @@ declare -A REF_ALLOW=(
   ["sim_engine/NL_BRIDGE.md::tokenizer.json"]=1
   # Category 3, cross-branch provenance (see the comment block above):
   ["sim_engine/MESH_DESIGN.md::JULES_3D_TRIAGE.md"]=1
+  # SCAFFOLD.md section 15 is S5's stake (a148983e, "committed alone before any S5 code", merged from scaffold/s5),
+  # so its text is not edited to follow later moves. Each entry names what its citation points at:
+  # - species_md.rs existed (0ae5a309's parent) and moved into holon-matter as crates/holon-matter/src/md.rs
+  #   (cube/stage1-matter); holon-render re-exports it as species_md.
+  # - export_water.rs is the token line 1 of data/water_slab.txt prints, the exporter's name before d57e4bc1
+  #   renamed it to examples/export_water_slab.rs; the stake quotes it as that token.
+  # - SPEC_S5c.md and SPEC_S5f.md are the contracts the stake says S5c to S5f owe "before their code". They were
+  #   never written: a finding, not a move. Owner: the S5 lane. Exit: each entry goes when its contract is committed.
+  ["sim_engine/SCAFFOLD.md::species_md.rs"]=1
+  ["sim_engine/SCAFFOLD.md::export_water.rs"]=1
+  ["sim_engine/SCAFFOLD.md::SPEC_S5c.md"]=1
+  ["sim_engine/SCAFFOLD.md::SPEC_S5f.md"]=1
 )
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null)
 ref_fail=0

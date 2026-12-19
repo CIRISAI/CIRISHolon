@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.10 (The reader is forced)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 499, draft for the research lead of 2026-12-19, not posted. The test that decides it: HAND-9. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 5cde65d9, line 499, draft for the research lead of 2026-12-19, not posted. The test that decides it: HAND-9. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -21,7 +21,7 @@
     "place": {
      "repo": "CIRISAI/CIRISHolon",
      "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
-     "path": "papers/drafts/CLEAN_PAPER.md",
+     "path": "papers/ONE_WALK.md",
      "at": "line 499, {#id:3.10}"
     }
    },

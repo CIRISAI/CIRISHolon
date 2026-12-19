@@ -2,8 +2,7 @@
 
 Eric Moore, Independent researcher · 19 December 2026
 
-*Draft for the research lead. Not posted, not registered, no DOI. Archived snapshot: repository
-github.com/CIRISAI/CIRISHolon at commit `439e319fe3ee`, the commit the generated appendices name.*
+*Version 1, 19 December 2026. Archived snapshot: repository github.com/CIRISAI/CIRISHolon at tag `one-walk-v1`. The appendices name the commit they were generated at; its Lean, code and records are those of the tag.*
 
 **Abstract.** We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to
 a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and

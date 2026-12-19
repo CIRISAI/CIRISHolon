@@ -1,4 +1,4 @@
-// Writes the Study records of papers/drafts/CLEAN_PAPER.md: one statement for each numbered result, and links to the
+// Writes the Study records of papers/ONE_WALK.md: one statement for each numbered result, and links to the
 // steelman claim records that state the same result. Run from the repository root:
 //   node study/forward/paper.clean/make_records.mjs
 // Reads the paper's markers with tools/evidence/appendix.mjs (the same parser --appendix uses) and the forward store's
@@ -10,7 +10,7 @@ import { buildAppendix } from "../../../tools/evidence/appendix.mjs";
 import { theoremOf } from "../../../tools/evidence/graph.mjs";
 
 const TREE = process.cwd();
-const PAPER = "papers/drafts/CLEAN_PAPER.md";
+const PAPER = "papers/ONE_WALK.md";
 const OUT = path.join(TREE, "study/forward/paper.clean/records");
 const FWD = path.join(TREE, "study/forward");
 const REPO = "CIRISAI/CIRISHolon";

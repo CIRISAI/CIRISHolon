@@ -13,6 +13,10 @@ A pattern moves at most one cell per frame. Three frames turn the directions thr
 
 **Paper III answers that question.** Retain the correlations needed to predict the next step. Paper IV constructs the encounters that bring them back. Paper V asks which returns persist as particles and how fast they travel. Paper VI takes that spectrum, in one set of units, to the first frame and the observable sky.
 
+## The paper
+
+[**One walk: the object, its constants, and what they are named**](ONE_WALK.md) (version 1, 19 December 2026). Define, derive, identify, prove, predict, explain, in one article: every result numbered, each proved one checked in Lean (Appendix F), each computation replayed (Appendix C), each prediction preregistered (Appendix P). The six papers below are the treatise it summarises.
+
 ## Three parts, six papers
 
 These are the technical outlines and evidence map for the series. The [original manuscripts, PDFs, checks and drafts](../archive/2026-12-15f/papers/) are preserved together.

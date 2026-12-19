@@ -8,7 +8,7 @@ each field down: `WalkObject.frame_eq`, `WalkObject.beat_eq`, ... prove from the
 IS the existing definition. `WalkObject.the` is the object built from those definitions, and `WalkObject.unique` says it is
 the only one.
 
-THE FIELDS (each with its defining law; the paper's numbering on main, `papers/drafts/CLEAN_PAPER.md`):
+THE FIELDS (each with its defining law; the paper's numbering on main, `papers/ONE_WALK.md`):
   * `odd`        Definition 1.1, the grid's kind of place: the number of odd coordinates of a site
                  (`StraightLine.Site`, half-cells on `Z^3`).                                   = `CubeWalk.oddCount`
   * `step`       Definitions 1.2, 1.3: for every spin rule, the step along an axis by `n` half-cells.

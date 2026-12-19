@@ -241,7 +241,7 @@ The stake's four sentences (section 19) stand, with "by a proof still owed" now 
    these puts the fifth bit at the walk's quasi-energy with the record's orientation (`per_state_match_in_class`), which
    comes from how the code's charge formula sits on the labels.
 4. What would pick one matching is something that tells states of equal charge apart; using the corner bits as the walk's
-   momenta and the beat sector is the identification still to be paid for, by B17a's current and campaign 90's joint run.
+   momenta and the beat sector is the identification owed to B17a's current and campaign 90's joint run.
 
 ## Taken as generated, not re-checked
 

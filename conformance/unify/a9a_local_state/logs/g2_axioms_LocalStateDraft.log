@@ -1,0 +1,114 @@
+# print_axioms.sh CIRISHolon/LocalStateDraft.lean  start 2026-12-19 02:37:45 -0600
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+'CIRISHolon.LocalStateDraft.card_carried_perWalker' depends on axioms: [propext, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_carried_perSite' depends on axioms: [propext, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_siteReaders_perSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_siteReaders_perWalker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_multiset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_cell_oneWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_cellNone_oneWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_exclMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.card_exclMode_oneWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.table_readingB' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.table_fine' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.table_walk' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.table_pair_ports' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.turnBy_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.turnBy_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.overlap_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.siteFrame_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.siteBeat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fresh_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.pm1_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.cos_quarter_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_N1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_N2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_N3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_N1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_N2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_N3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_pairs_blind_triple_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_pairs_see' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.fresh_beat_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.closed_of_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.comm_sectorProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sectorProj_idem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sectorProj_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sector_closed_of_relabel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.sector_rank_plus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sector_rank_minus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.sectorProj_ne_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.lift_relabel' depends on axioms: [Quot.sound]
+'CIRISHolon.LocalStateDraft.active_exchange_eq_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.frameRead_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.labelRead_not_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.beat_sector_closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_kept_not_divisible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_noread_divisible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_sector_record' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.siteBeat_sector_closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_kept_not_divisible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_noread_divisible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_sector_record' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.site_fresh_record' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_coherence_still' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walk_meets_and_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walk_orbit_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_walk_is_lone' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_kept_not_divisible_walk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.site_kept_not_divisible_walk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.site_walk_not_lone' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.siteOnly_kept_fixes_R' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_joint_triple_sees' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.site_joint_triple_sees' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.joint_noread_blind' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.joint_siteOnly_blind' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.aDeg_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.aDeg_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_joint_siteOnly_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.site_joint_siteOnly_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.pairEnc_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.pairEncW_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.labelCharge_not_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.labelPair_not_relabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_A_convicted' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.plant_B_convicted' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.plant_C_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_D_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_P_convicted' depends on axioms: [propext]
+'CIRISHolon.LocalStateDraft.cos_pi_div_six_pow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_H_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_H_convicted_N2_N3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_H2_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_HS_convicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.plant_JT_convicted' depends on axioms: [propext, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_spin_record_patterns' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+# exit 0  end 2026-12-19 02:38:10 -0600  wall 25 s

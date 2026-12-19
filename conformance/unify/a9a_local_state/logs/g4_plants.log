@@ -1,0 +1,12 @@
+self-check (draft against draft): 0 difference(s); 0 sorry proof(s) replaced; 0 helper(s) added; draft items 175 (theorems 87, of them sorry 31); listed bodies not found in the draft: 0
+P-K (SiteReaders .perSite with body Unit): 1 difference(s); 0 sorry proof(s) replaced; 0 helper(s) added; draft items 175 (theorems 87, of them sorry 31); listed bodies not found in the draft: 0
+  DIFF def:SiteReaders: body differs
+  P-K CONVICTED
+P-L (Carried .perWalker with body M): 1 difference(s); 0 sorry proof(s) replaced; 0 helper(s) added; draft items 175 (theorems 87, of them sorry 31); listed bodies not found in the draft: 0
+  DIFF def:Carried: body differs
+  P-L CONVICTED
+P-Q (frameW with the travel lifted on M × Bool instead of e × id_Bool): 1 difference(s); 0 sorry proof(s) replaced; 0 helper(s) added; draft items 175 (theorems 87, of them sorry 31); listed bodies not found in the draft: 0
+  DIFF def:frameW: body differs
+  P-Q CONVICTED
+PLANTS: all convicted
+# exit 0

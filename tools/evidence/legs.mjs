@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { drill, leanIndex, binders } from "./clusters.mjs";
 import { theoremOf } from "./graph.mjs";
+import { loadPage2, identificationOf } from "./chain2.mjs";
 
 const uniq = (a) => [...new Set(a)];
 export const ORDER = ["red", "amber, against", "amber", "grey", "medium green", "thick green"];
@@ -25,7 +26,8 @@ export const LEG_RULES = [
   ["medium green", "derived and checked given inputs, each input evidenced by 2+ experiments under rules sealed before, met at most, nothing against"],
   ["amber", "one experiment, a rule sealed after, an unchecked derivation, a disagreeing near duplicate, or a wait for a person"],
   ["red", "owed, or nothing on record under it (no theorem named, no record, no derivation document)"],
-  ["grey", "an identification or a ruling: it is the claim, neither weak nor strong"],
+  ["grey", "an identification or a ruling with nothing proved under it: it is the claim, neither weak nor strong"],
+  ["proved and identified", "the proved half carries the weight (drawn thick green, tagged id); the reading is named and owned by a task"],
 ];
 
 // D: the claim drilled (its own grounds) plus D.ties, what is tied to it (tiesOf below)
@@ -64,7 +66,15 @@ export function weighLeg(D, opts = {}) {
   let colour, why, by = null;
   const nothing = !named && !recs.length && !leanIn.length && !derivs;
   const evidenced = (e) => e.near && e.near.experiments.length >= 2 && (e.comparisons || []).some((c) => c.sealed === "before" && c.match === "met") && !(e.comparisons || []).some((c) => c.match === "missed" || c.sealed === "after") && !(e.against || []).length;
-  if (greyRe.test(cls) && !/derived|measured/.test(cls)) { colour = "grey"; why = `class ${cls}`; }
+  const isId = greyRe.test(cls) && !/derived|measured/.test(cls);
+  const cleanThm = thms.length && !leanIn.some((b) => ["measured", "ruled", "owed"].includes(b.kind));
+  let identified = false;
+  // the lead's ruling, 2026-12-18: "proven and identified is still strong". An identification resting on a checked
+  // theorem with no measured, ruled or owed input is drawn by the theorem rule, marked as identified.
+  if (isId && cleanThm && !inputs.length && !against.length && !disagree.length && !has.waits) {
+    colour = "thick green"; identified = true; by = thms.map((t) => `${t.theorem}${t.by ? ` (tied by ${t.by})` : ""}`); why = `proved and identified: ${by.join(", ")}; the reading is the claim's (class ${cls})`;
+  }
+  else if (isId) { colour = "grey"; why = `class ${cls}${thms.length ? "; its theorem takes a measured, ruled or owed input, or something is against it" : "; nothing proved under it"}`; }
   else if (/owed/.test(cls) || nothing) { colour = "red"; why = /owed/.test(cls) ? "class owed" : "nothing on record under it or tied to it"; }
   else if (thms.length && !leanIn.some((b) => ["measured", "ruled", "owed"].includes(b.kind)) && !inputs.length && !against.length && !disagree.length && !has.waits) {
     colour = "thick green"; by = thms.map((t) => `${t.theorem}${t.by ? ` (tied by ${t.by})` : ""}`); why = `${by.join(", ")}, no input`;
@@ -90,7 +100,7 @@ export function weighLeg(D, opts = {}) {
       why = r.join("; ") || `class ${cls}`;
     }
   }
-  return { colour, why, by, against: against.slice(0, 12), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
+  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
 }
 
 // what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
@@ -203,20 +213,27 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   for (const l of legs) l.downstream.legs += uniq(l.downstreamTasks.flatMap((t) => byTask.get(t) || [])).filter((c) => c !== l.claim).length;
   legs.sort((a, b) => ORDER.indexOf(a.colour) - ORDER.indexOf(b.colour) || b.downstream.legs - a.downstream.legs || a.claim.localeCompare(b.claim));
   const counts = {}; for (const l of legs) counts[l.colour] = (counts[l.colour] || 0) + 1;
-  return { target: v.target, legs, counts, helpFile: help ? cfg.weak_links || "weak_links.json" : null, rules: LEG_RULES };
+  // the identifications table of the short chain's page, if the tree holds it: the test and the owning task
+  const page = loadPage2(tree, config.chain2 || {});
+  if (page) for (const l of legs) if (l.identified || l.colour === "grey") { const r = identificationOf(page, l); if (r) l.identification = { field: r.field, test: r.test, owner: r.gantt, page: page.page }; }
+  const provedIdentified = legs.filter((l) => l.identified).length;
+  return { target: v.target, legs, counts, provedIdentified, page: page ? page.page : null, helpFile: help ? cfg.weak_links || "weak_links.json" : null, rules: LEG_RULES };
 }
 
 export function renderWeak(W, { all = false, top = 40 } = {}) {
   const L = [];
-  L.push(`LEGS on the route to ${W.target}: ${W.legs.length} claims tied to a task it needs. ${Object.entries(W.counts).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([k, n]) => `${n} ${k}`).join(", ")}.`);
+  L.push(`LEGS on the route to ${W.target}: ${W.legs.length} claims tied to a task it needs. ${Object.entries(W.counts).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([k, n]) => `${n} ${k}`).join(", ")}; of the thick green, ${W.provedIdentified} proved and identified.`);
   L.push("Rules (fixed, computed, not a judgment):", ...W.rules.map(([k, r]) => `  ${k}: ${r}`));
   L.push(W.helpFile ? `"What would help" is read from ${W.helpFile}: a reader's proposal, not a record.` : `"What would help": no weak_links.json; the slot is left for a reader's proposal (a derivation, a theorem, an experiment, an observation; the class it would move to; the downstream legs that move with it).`);
   const weak = W.legs.filter((l) => all || !/green/.test(l.colour));
+  const pid = W.legs.filter((l) => l.identified);
+  if (pid.length) { L.push("", `PROVED AND IDENTIFIED (${pid.length}): the proved half carries the weight; the reading is named and owned by a task`); for (const l of pid) L.push(`  ${l.claim} → ${l.tasks.join(", ")} | ${(l.theorems || []).slice(0, 3).join(", ")}${l.identification ? ` | test: ${l.identification.test} | owner: ${l.identification.owner}` : ""}`); }
   L.push("", `WEAK LEGS, weakest first (red, amber with something against, amber, grey): ${weak.length}`);
   for (const l of weak.slice(0, top)) {
     L.push(`${l.colour.toUpperCase()}  ${l.claim}${l.line ? ` (line ${l.line})` : ""} → ${l.tasks.join(", ")} | ${l.why} | downstream: ${l.downstream.legs} legs, ${l.downstream.tasks} tasks`);
     L.push(`    ${l.says.length > 110 ? l.says.slice(0, 109) + "…" : l.says}`);
     L.push(`    has: ${hasLine(l.has)}`);
+    if (l.identification) L.push(`    identified as ${l.identification.field} (${l.identification.page}): tested by ${l.identification.test}; owned by ${l.identification.owner}`);
     if (l.help) L.push(`    would help (a reader's proposal): ${["derivation", "theorem", "experiment", "observation"].map((k) => l.help[k] ? `${k}: ${typeof l.help[k] === "string" ? l.help[k] : JSON.stringify(l.help[k])}` : null).filter(Boolean).join("; ")}`);
     else L.push(`    would help: [derivation | theorem | experiment | observation] -> moves to ? ; carries ${l.downstream.legs} downstream legs`);
   }

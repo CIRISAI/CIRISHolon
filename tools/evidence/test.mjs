@@ -13,6 +13,7 @@ import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
+import { parsePage2, identificationOf, compareChain } from "./chain2.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -574,6 +575,38 @@ test("--task: a task with no claim shows its forward plan by level, planned not 
   assert.match(t, /no steelman claim is tied/);
   assert.match(t, /planned, not run/);
   assert.match(t, /ties to 2 lessons registered/);
+});
+
+test("legs: proved and identified is strong; a pure identification stays grey", () => {
+  const D = (o) => ({ claim: { class: o.cls, against: o.against || [] }, proof: { theorems: o.thms || [], ruled: [] }, evidence: [], derivations: 0, waits: 0 });
+  const thm = (inputs = []) => ({ theorem: "StraightLine.step1", at: "lean/S.lean:3", corollaries: [], inputs });
+  const a = weighLeg(D({ cls: "theory", thms: [thm()] }));
+  assert.equal(a.colour, "thick green"); assert.equal(a.identified, true);
+  assert.equal(weighLeg(D({ cls: "theory" })).colour, "grey");
+  assert.equal(weighLeg(D({ cls: "theory", thms: [thm([{ kind: "ruled", type: "Ruled" }])] })).colour, "grey");
+  assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()] })).identified, false);
+});
+
+const PAGE2 = ["# End to end, short", "", "## 1. Proved, with no input (`chain_core`)", "", "1. A pattern moves one cell (`Step1`, `StraightLine.step1`). **proved**",
+  "2. The beat has 36 wells (`ConeCount.count_36`). **proved**", "", "## 2. Identified", "", "| field | the reading | what would test it | GANTT |", "|---|---|---|---|",
+  "| `topSpeedIsLight` | one cell a frame is light | the common cone | B13, B16 (M4) |", "| `sixteenIsGeneration` | the sixteen are a generation | the sectors | A10, A12 |", "",
+  "## 3. Read (`chain_measured`)", "", "**The walk takes the third pattern.** **read** (`NuThirdRead.takes_with`)", "", "## 4. Ruled", "", "- **`8 pi` as the share:** `Ruled.actAngle`. **ruled**", ""].join("\n");
+
+test("--chain2: the page by its groups, identifications matched to legs, links with no leg and green legs with no link", () => {
+  const P = parsePage2(PAGE2);
+  assert.deepEqual(P.proved.map((l) => [l.n, l.theorems]), [[1, ["Step1", "StraightLine.step1"]], [2, ["ConeCount.count_36"]]]);
+  assert.deepEqual(P.identified.map((r) => [r.field, r.tasks]), [["topSpeedIsLight", ["B13", "B16"]], ["sixteenIsGeneration", ["A10", "A12"]]]);
+  assert.equal(P.read[0].theorems[0], "NuThirdRead.takes_with");
+  assert.equal(P.ruled.length, 1);
+  assert.equal(identificationOf(P, { claim: "steelman.l67.top_speed_is_light", tasks: ["B14"] }).field, "topSpeedIsLight");
+  assert.equal(identificationOf(P, { claim: "steelman.l23.one_generation", tasks: ["A12"] }).field, "sixteenIsGeneration");
+  const W = { legs: [
+    { claim: "steelman.l67.top_speed_is_light", colour: "thick green", identified: true, tasks: ["B14"], theorems: ["StraightLine.step1"] },
+    { claim: "steelman.l9.other", colour: "thick green", identified: false, tasks: ["A1"], theorems: ["Other.thing"] }] };
+  const R = compareChain({ page: "P.md", lean: null, ...P }, W);
+  assert.deepEqual(R.links[0].legs.map((g) => g.claim), ["steelman.l67.top_speed_is_light"]);
+  assert.ok(R.noLeg.some((x) => /36 wells/.test(x)));
+  assert.deepEqual(R.greenNoLink.map((g) => g.claim), ["steelman.l9.other"]);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

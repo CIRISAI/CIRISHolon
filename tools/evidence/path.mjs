@@ -199,10 +199,10 @@ export function applyOverrides(P, ov) {
   return { source: ov.source || null, about: ov.about || null, applied, failed, added, removed };
 }
 
-export function buildPath({ tree, ix, config, forward, milestone, overrides = null }) {
+export function buildPath({ tree, ix, config, forward, milestone, overrides = null, planTree = null }) {
   const cfg = config.path || {};
   setIdLetters(cfg.id_letters);
-  const file = path.join(tree, cfg.plan || "GANTT.md");
+  const file = path.join(planTree || tree, cfg.plan || "GANTT.md");
   if (!fs.existsSync(file)) return { tree, missing: cfg.plan || "GANTT.md" };
   const plan = parsePlan(fs.readFileSync(file, "utf8"), cfg);
   const P = buildPlan(plan, cfg);
@@ -330,12 +330,12 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
     return { layers: ly.n, cycles: ly.cycles };
   })();
   const transverseCheck = (a, b) => reach(a, b);
-  const commit = git(tree, ["rev-parse", "HEAD"]), branch = git(tree, ["branch", "--show-current"]);
-  const blobCommit = git(tree, ["log", "-1", "--format=%h %cs", "--", cfg.plan || "GANTT.md"]);
+  const commit = git(planTree || tree, ["rev-parse", "HEAD"]), branch = git(planTree || tree, ["branch", "--show-current"]);
+  const blobCommit = git(planTree || tree, ["log", "-1", "--format=%h %cs", "--", cfg.plan || "GANTT.md"]);
   return {
     merged, reachesWithout: (a, b) => !transverseCheck(a, b),
     proposal: proposal ? { source: proposal.source, about: proposal.about, applied: proposal.applied, failed: proposal.failed, added: proposal.added, removed: proposal.removed, treeLayers: proposal.treeLayers } : null,
-    tree, commit, branch, planFile: cfg.plan || "GANTT.md", planCommit: blobCommit, target,
+    tree: planTree || tree, leanTree: planTree ? tree : null, commit, branch, planFile: cfg.plan || "GANTT.md", planCommit: blobCommit, target,
     nodes: Ly.closure.size, layers: Ly.n, layersOut, milestones: msOut,
     critical: critical.map(task), chainsOfMaxLength: chainsAll.length, chains: chainsAll,
     nearChains: chains(P, Ly, [...Ly.closure].filter((x) => Ly.layer.get(x) === Ly.n - 1 && tm.cumulative.includes(x)), 200),

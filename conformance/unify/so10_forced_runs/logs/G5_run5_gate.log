@@ -1,0 +1,73 @@
+G5 SECOND INSTRUMENT, SO10-FORCED-1 (stake conformance/unify/SO10_FORCED_STAKE.md, frozen at 7c4b7330d43687e7a51b32f2f1f8db4d73230e8e,
+unchanged since: git diff 7c4b7330 HEAD on the stake is empty). Run 5 of the stake's block, the first under amendment 3
+(conformance/unify/SO10_FORCED_AMEND3.md, 129f0357; addendum so10_forced_runs/SECOND_SPEC_AMEND3.md, sha256
+f3fa79183953670ca3e98b8231bedefe362ae08f58e8e8fb652a656c57fc05f0). Read by the forward study of A12 (the gate runner),
+2026-12-19 (shell clock 06:02 to 06:05 -0600; the session brief gives 14:10 -0600 as its own time, the shell's clock is quoted
+here). G1-local, G2, G3 run 2, G4, G6 not rerun (green, plants convicted, logs/GATES.tsv). No Lean process run.
+
+VERDICT: G5 GREEN. P-G5 (drop-chirality) CONVICTED.
+- opened.log: 0 of 18 lines forbidden (sheet's list less the eight exempt paths).
+- forward and reversed outputs byte-identical (sha256 b11e830ad4cb1056d10c42f99cb7c4a79e2c1b12402baecc0303b5ba742638e1).
+- the gate's three reruns byte-identical to the author's three output files (logs/G5_run5.log).
+- every gating comparison of g5check.mjs (d879f915...) HOLDS: 37 single lines (32 gating, 5 reported only, all 37 HOLD),
+  map96[*]_each (96 maps), maprand[*]_each (1000 maps), affine_match_every_state_are_axis_orders (6 entries, 6 distinct
+  axis orders, c = 0000, all in the parity class); comparator verdict PASSES, failing_items 0 (logs/G5_run5_compare.log).
+  The comparator read on the gate's own reruns gives the same verdict (logs/G5_run5_compare_gate_rerun.log).
+- P-G5: on second_plant.tsv (byte-identical to the gate's plant rerun) 14 gating comparisons DIFFER (afc_count 2 -> 1602,
+  afc_readings, chiral_zero_subset[y1+y3] and [y1+y3+yd+yc] 2 -> 1602, plant_afc 12 -> 396 and 0 -> 5544, BE_afc_rules
+  2 -> 6, BN_afc_rules 2 -> 18, map96 and maprand AFC totals and all-or-none counts, both per-map families); CONVICTED
+  (logs/PG5_run5_plant_compare.log). The AFC count 2 does not hold on the plant output.
+
+THIS RUN CONFIRMS WHAT WAS ALREADY LOOKED AT. Before this gate ran, the amendment's author ran a format-only check, declared in
+amendment 3 (section "Amended procedure", item 4): run 4's forward and plant outputs, rewritten by a scratch transform into the
+addendum's names and formats (the two compare reading lines, which run 4 did not print, filled in by hand), were read by the
+comparator with no missing line. And the G5 run 4 log (logs/G5_run4_gate.log, G5_run4_names_sidebyside.tsv) already matched
+every printed value by hand against Lean's or the stake's. So the values read green here had been seen; this run confirms them
+under the addendum's fixed names, from the author's own output layer, with no hand step between output and comparator.
+
+WHAT WAS COMMITTED BEFORE THE GATE
+- 2cf9a104: the delivered files as delivered (second.mjs sha256 58854ee2a2f50f12267f6d5f1dd9cb9a3a4fb2e3eb31e1265e474eadcf1f158c,
+  opened.log with SECOND_SPEC_AMEND3.md appended, second_forward.tsv, second_reversed.tsv, second_plant.tsv sha256
+  3e53eb462aa078a4493193adb66b93c9d99e6c8a3037b82f8510a9772a7f37ed, second_run.log), a copy of the author's return
+  (logs/G5_second_author2_RETURN3.md, byte-identical to scratchpad/so10-second-2/RETURN3.md and to the forward study's copy
+  second/RETURN3.md) and of its session output (logs/G5_second_author2_RETURN3_session_out.txt), and the diff of second.mjs
+  against the run-4 one (logs/G5_run5_second_mjs_diff_vs_3c956842.diff). The author: the same headless Sonnet session that
+  wrote second.mjs under amendment 2 (started in scratchpad/so10-second-2, outside the repository), resumed with the addendum.
+  Its brief for this round is not on disk as a file; Q6 of amendment 3 is moot (the session was resumed).
+- 8392c73c: g5check.mjs updated as amendment 3 says: SECOND_SPEC_AMEND3.md is the eighth exempt path. Names and formats: no
+  update needed; the 37 single names each appear exactly once in the author's forward output, 96 map96[ lines, 1000 maprand[
+  lines, 16 chiral_zero_subset[ lines, one affine_match_every_state_list line. No expected value or check touched.
+
+DID ANYTHING BUT PRINTING CHANGE IN second.mjs (58854ee2 against 40214f5f at 3c956842; 41 insertions, 34 deletions)?
+No computed quantity changed. Every changed line is in the output layer:
+- baseScan collects, inside the same test (e.key === GENKEY / GENNEG) that the run-4 counts used, the reading strings into
+  genList and negList; the counts r.gen and r.genneg are computed as before. This is the one newly collected quantity, the
+  lists the addendum asks for (output 4), and the author says so in its return.
+- out() names changed to the addendum's; afc readings joined into one sorted list; chiral_zero_subset names bracketed.
+- rule classes: the same gen, af, afc, keys counts printed under new names; the line X_rules (16, 256) dropped.
+- map96: the per-map line renamed; c printed as c0 c1 c2 left to right (cs = c bit 0, bit 1, bit 2; bit r of c is the xor on
+  n_{p(r)}, as the sheet's prefix formula); the per-map results kept in an array and summed for the four aggregates and
+  map96_count (= idx, as before); charge96_maps dropped.
+- maprand: the per-map line renamed (the prefix= field dropped from the value); the running totals replaced by the same
+  sums over the kept array; the Boolean "every map all-or-none" replaced by the addendum's count of maps whose B is true.
+- affine: names changed; the per-state lines joined into one sorted list with the addendum's entry format; the row strings
+  (bs) unchanged.
+The scan, evalItems, the prefix construction, the random generator and seed (20261219), the shuffle, the affine
+enumeration and the group part are untouched. The four dropped lines (charge96_maps, classBE_rules, classBN_rules, the
+negation count) are named by no part of the addendum; the comparator reads none of them.
+
+THE AUTHOR'S READINGS OF THE ADDENDUM (from RETURN3.md; taken as generated, not re-checked)
+- C in map96 names written c0 c1 c2 left to right. maprand[K] is draw order 0 to 999. Reading strings by state number,
+  the same in both orders. Neither naming reading moves a compared value: the per-map checks require every map line, by any
+  name, to read generation=1,afc=2,afc_all_or_none_allowed=true, and the aggregates sum over all lines.
+
+GATE-RUNNER FAULT, VOID AND RECORDED (logs/G5_run5_attempt1.log): the first attempt at the three reruns passed the arguments
+as one word (zsh does not split an unquoted variable); second.mjs refused each with exit 2 ("need --order forward|reversed")
+and printed nothing; no output was read and the empty files were removed. Those refusals appended no line to opened.log
+(checked: opened.log grew by exactly three self-reads, the three good reruns).
+
+A DEFECT OF THE SHEET, RECORDED (amendment 3; no compared value changes): the H_k check as the sheet writes it fails with |0>
+as true (H_k = -Z/2). The group part gates nothing in G5.
+
+No output differs from Lean's or the stake's value; nothing was fixed on either side. The rules G5 gates may now be read
+(every gate green and every plant convicted; G1-CI not run, gates nothing).

@@ -1,0 +1,13 @@
+G5 run 5 (amendment 3), by the forward study (gate runner), 2026-12-19 06:02:53 -0600
+node v26.3.0; cwd conformance/unify/so10_forced_runs; second.mjs sha256 58854ee2a2f50f12267f6d5f1dd9cb9a3a4fb2e3eb31e1265e474eadcf1f158c; g5check.mjs sha256 d879f9157fdb4a9050430f08793242c25b22ddc98980a51020ce159d5bd93561
+need --order forward|reversed
+COMMAND: nice -n 19 node second.mjs --order forward > logs/G5_run5_forward.tsv; exit=2; wall_s=0; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+need --order forward|reversed
+COMMAND: nice -n 19 node second.mjs --order reversed > logs/G5_run5_reversed.tsv; exit=2; wall_s=0; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+need --order forward|reversed
+COMMAND: nice -n 19 node second.mjs --order forward --plant drop-chirality > logs/G5_run5_forward_plant.tsv; exit=2; wall_s=0; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RERUN vs AUTHOR: logs/G5_run5_forward.tsv DIFFERS from second_forward.tsv
+RERUN vs AUTHOR: logs/G5_run5_reversed.tsv DIFFERS from second_reversed.tsv
+RERUN vs AUTHOR: logs/G5_run5_forward_plant.tsv DIFFERS from second_plant.tsv
+finished 06:02:53 -0600
+ATTEMPT 1 VOID (the gate runner's shell, zsh, passed the arguments as one word; second.mjs refused with exit 2 and printed nothing; no output read; outputs empty, removed)

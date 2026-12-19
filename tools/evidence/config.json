@@ -63,5 +63,28 @@
    "field": "task",
    "words": "the tasks re-evaluated in the forward store, read only for their ids"
   }
- ]
+ ],
+ "short_chain": {
+  "about": "the chain on one page and the theorem that proves it; the tool's first view",
+  "page": "conformance/unify/END_TO_END_SHORT.md",
+  "lean": "lean/CIRISHolon/EndToEndShort.lean",
+  "theorem": "short_chain",
+  "entry_points": [
+   {
+    "name": "rca_end_to_end",
+    "file": "lean/CIRISHolon/RelationalEndToEnd.lean"
+   },
+   {
+    "name": "contact_end_to_end",
+    "file": "lean/CIRISHolon/ContactEndToEnd.lean"
+   },
+   {
+    "name": "end_to_end",
+    "file": "lean/CIRISHolon/EndToEnd.lean"
+   }
+  ],
+  "audit": "conformance/unify/END_TO_END_AUDIT_M4.md",
+  "evaluation": "steelman_evaluation.json",
+  "gantt": "GANTT.md"
+ }
 }

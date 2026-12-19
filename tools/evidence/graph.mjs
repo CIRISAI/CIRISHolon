@@ -13,7 +13,9 @@
 //   --falls ID         everything that needs another look if ID is taken back (rests_on closure), and its tasks
 //   --orphans          statements tied to no task, tasks with no statement, rests_on naming a record no store holds
 //   --since REF        what was added since a commit or a date
-//   --counts           nodes and edges by kind for each store (the default)
+//   --short            the chain on one page, step by step, with what the records say of each (the default)
+//   --step N           one step of the short chain, expanded to its records
+//   --counts           nodes and edges by kind for each store
 // Lists are strongest first by the order of chains.mjs. Nothing here judges a standing or ranks tasks.
 import fs from "node:fs";
 import path from "node:path";
@@ -21,6 +23,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { build } from "./chains.mjs";
+import { buildShort, renderShort, renderStep } from "./short.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const hexOf = (d) => (typeof d === "string" ? d.replace(/^sha-256:/, "") : d && d.value ? d.value : null);
@@ -416,7 +419,7 @@ export function taskListOf(m, config, forward) {
 }
 
 function main(argv) {
-  const o = { json: false, write: true, config: path.join(HERE, "config.json"), q: "counts", arg: null };
+  const o = { json: false, write: true, config: path.join(HERE, "config.json"), q: "short", arg: null };
   const Q = { "--task": "task", "--record": "record", "--file": "file", "--digest": "digest", "--theorem": "theorem", "--falls": "falls", "--since": "since" };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -424,9 +427,11 @@ function main(argv) {
     else if (a === "--no-write") o.write = false;
     else if (a === "--orphans") o.q = "orphans";
     else if (a === "--counts") o.q = "counts";
+    else if (a === "--short") o.q = "short";
+    else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
     else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
-    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 19).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
+    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 21).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
     else { process.stderr.write(`unknown argument: ${a}\n`); return 2; }
   }
   const config = JSON.parse(fs.readFileSync(o.config, "utf8"));
@@ -447,6 +452,8 @@ function main(argv) {
   else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }
   else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
+  else if (o.q === "short") { q = buildShort({ tree, ix, config, forward }); t = (_ix, v) => renderShort(v); }
+  else if (o.q === "step") { const v = buildShort({ tree, ix, config, forward }); q = v.steps.find((x) => x.n === Number(o.arg)) || null; t = () => renderStep(v, o.arg, m); }
   else if (o.q === "orphans") { q = qOrphans(ix, taskListOf(m, config, forward)); t = tOrphans; }
   else if (o.q === "since") { q = qSince(ix, o.arg, [...m._g.fields.map((f) => ({ tag: f.tag, dir: f.dir })), ...(forward ? [{ tag: "forward", dir: forward }] : [])]); t = tSince; }
   else {

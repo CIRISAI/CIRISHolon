@@ -9,6 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
+import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -288,6 +289,74 @@ test("--since: what was added since a commit or a date", () => {
 
 test("no edge of the graph says a record stands or ranks a task", () => {
   for (const e of G.E) assert.doesNotMatch(`${e.kind} ${e.role}`, /stands|falls|true|rank|score/i);
+});
+
+// ------------------------------------------------------------------ the short chain
+
+const shortTree = path.join(root, "short");
+w(path.join(shortTree, "doc", "SHORT.md"), [
+  "# Short", "", "The chain in three links. Its hypotheses are named, the rows (`Spine.Rows`).", "",
+  "**1. One cell a frame.**", "`Spine.step_one`. **proved**", "",
+  "**2. The rows are read.**", "`Spine.rows_read`, `other_name`. **read**", "Owed: a second read (X-RUN-2).", "",
+  "**3. A step nothing touches.**", "`Spine.lonely_step`. **proved**", "",
+  "## Owed", "", "- one thing", "",
+].join("\n"));
+w(path.join(shortTree, "lean", "P", "Spine.lean"), [
+  "namespace P", "structure Rows where", "  x : ℝ", "  x_value : x = 1", "  bar_value : x < 2", "",
+  "theorem step_one : True := trivial", "",
+  "theorem chain (rows : Spine.Rows) :", "    -- 1. one cell", "    True ∧", "    -- 2. rows", "    (rows.x = 1 ∧ True) := by",
+  "  refine ⟨step_one, rows_read rows⟩", "end P", ""].join("\n"));
+w(path.join(shortTree, "doc", "AUDIT.md"), "| # | hypothesis | class | evidence |\n|---|---|---|---|\n| N1 | `x_value` | run, gate met | `A_RESULTS.md:2` |\n");
+w(path.join(forward, "eval.json"), JSON.stringify([
+  { line: 1, claim: "One cell a frame.", class: "derived, checked", evidence: "Spine.step_one", steelman_calls_it: "proved" },
+  { line: 2, claim: "One cell a frame is light.", class: "theory", evidence: "step_one does not say light", steelman_calls_it: "proved" }]));
+const sconfig = { ...gconfig, short_chain: { page: "doc/SHORT.md", lean: "lean/P/Spine.lean", theorem: "chain", entry_points: [], audit: "doc/AUDIT.md", evaluation: "eval.json", gantt: "GANTT.md" } };
+const V = buildShort({ tree: shortTree, ix, config: sconfig, forward });
+
+test("--short: the page's steps in its own order, the theorem's conclusions, binders and Prop fields", () => {
+  assert.deepEqual(V.steps.map((s) => [s.n, s.word]), [[1, "proved"], [2, "read"], [3, "proved"]]);
+  assert.equal(V.counts.conclusions, 2);
+  assert.equal(V.counts.proofTerms, 2);
+  assert.deepEqual(V.counts.theoremBinders, ["rows : Spine.Rows"]);
+  assert.deepEqual(V.hypotheses.map((h) => h.name), ["x_value", "bar_value"]);
+  assert.deepEqual(V.steps[1].lean.uses, ["rows"]);
+  assert.deepEqual(V.hypotheses[0].audit.classes, ["run"]);
+  assert.equal(V.hypotheses[1].audit.rows.length, 0);
+  const text = renderShort(V);
+  assert.ok(text.length <= 60, `${text.length} lines`);
+  assert.match(text.join("\n"), /Owed: |page owes: a second read/);
+});
+
+test("--short: a step with nothing on record says so", () => {
+  const s3 = V.steps.find((s) => s.n === 3);
+  assert.equal(s3.graph.statements, 0);
+  assert.ok(s3.disagree.noConclusion);
+  const t = renderShort(V).join("\n");
+  assert.match(t, /3\. A step nothing touches\.\n[^\n]*no conclusion in the theorem[\s\S]*?Graph:\s+nothing on record/);
+  assert.match(t, /the theorem's link|no conclusion in the theorem/);
+  // and the step a record grounds on shows it
+  assert.equal(V.steps[0].graph.statements, 1);
+});
+
+test("--short: a count mismatch between page and theorem is printed with both counts", () => {
+  assert.ok(V.mismatch.includes("the page states 3 steps; the theorem marks 2 links"));
+  assert.ok(!V.mismatch.some((x) => /names the hypotheses/.test(x)));
+  assert.match(renderShort(V).join("\n"), /PAGE AND THEOREM DIFFER: the page states 3 steps; the theorem marks 2 links\./);
+  assert.deepEqual(V.steps[1].disagree.notInTheorem.map((n) => n.split(".").pop()), ["other_name"]);
+});
+
+test("--short: two sources' classes that disagree are both shown", () => {
+  assert.deepEqual(V.steps[0].evaluation.classes, { "derived, checked": 1, theory: 1 });
+  const t = renderShort(V).join("\n");
+  assert.match(t, /Evaluation: derived, checked 1, theory 1/);
+  assert.match(t, /page "proved", evaluation also theory/);
+  assert.deepEqual(V.foot.checked, []);
+  assert.match(renderStep(V, 1, G.m).join("\n"), /\[theory\]: One cell a frame is light/);
+});
+
+test("--short: a tree with no page says so", () => {
+  const v = buildShort({ tree: path.join(root, "tree"), ix, config: sconfig, forward });
+  assert.match(renderShort(v)[0], /^No short chain/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

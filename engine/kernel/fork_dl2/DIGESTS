@@ -1,4 +1,4 @@
-# SPEC_S1X amendment 8, amendment 4: lane W2's kept fragments, each byte for byte from engine/kernel/src at the base commit.
+# SPEC_S1X amendment 8, amendment 6: lane W2's kept fragments, each byte for byte from engine/kernel/src at the base commit.
 # Columns: sha256, fragment, commit.
 2ca72effdfe150e07d0edd92d0bd1b573a42750ea4fc00a6a0c9f19a8850beda  01_splitmix.wat  2d13e062
 e4ea56cde319faf456dc1bebcee73273731d015b1c357c112325d6f5c6b38bdf  10_walk.wat  2d13e062

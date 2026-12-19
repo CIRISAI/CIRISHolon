@@ -14,7 +14,7 @@
 //!        wframes fwcell <dir> <prefix> <K> <z_ext> <z0> <z_first> <prof> <n,n,...>   SPEC_S1X amendment 8, amendment 4: FILL-WRITE-1
 //!        wframes fwx <dir> <name> <K> <z_ext> <z0> <z_first> <prof>          its x, g, w, wc tables and indices (crate 4 x_write1)
 //!        (start: empty | filled | twice | x0=<v> | <N_i>; the added rate D_X = G / z_first, row 12's G12 / z_first)
-//!        wframes dlcell <dir> <prefix> <width> <row> <line> <variant> <n,n,...>       SPEC_S1X amendment 8, amendment 4 (DL2-WASH-1)
+//!        wframes dlcell <dir> <prefix> <width> <row> <line> <variant> <n,n,...>       SPEC_S1X amendment 8, amendment 6 (DL2-WASH-1)
 //!        wframes dlode <dir> <prefix> <width> <row> <line> <variant> <s> <n,n,...>   G-ODE's continuation on [60, 120]
 //!        (tables: m (u64), decays 1.0, OM_P, SV, H, OM_PERP)
 //! Each line printed: name, K, m, decays (bits), FNV-1a 64 of the file, sha256 is the caller's.
@@ -71,7 +71,7 @@ fn fput(dir: &str, name: &str, v: &[f64]) -> String {
     std::fs::write(format!("{}/{}.bin", dir, name), &b).unwrap();
     format!("{:016x}", fnv(v.iter().map(|x| x.to_bits())))
 }
-/// SPEC_S1X amendment 8, amendment 4: one DL2 table file.
+/// SPEC_S1X amendment 8, amendment 6: one DL2 table file.
 fn dlput(dir: &str, name: &str, t: &(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)) {
     let m = t.2.len();
     let mut b: Vec<u8> = Vec::with_capacity(16 + 32 * m);

@@ -1,4 +1,4 @@
-//! SPEC_S1X amendment 8, amendment 4: lane W2's referee side (`walkw_dl2::D2`, kernel mode, or platform mode with `--platform`) and
+//! SPEC_S1X amendment 8, amendment 6: lane W2's referee side (`walkw_dl2::D2`, kernel mode, or platform mode with `--platform`) and
 //! the tail's first-order equation in Rust (G-ARITH's second side), on crate 4's `x_dl2` rates.
 //! usage: dl2_ref cell <dir> <prefix> <p> <kappa> <read 0|1> <n,n,n built> <l,l,l labels> [--platform] [--start h0 .. h17]
 //!        dl2_ref tail <width> <row> <line> <variant> <s> <p> <kappa> <n_M> <h> <z_end> <yER0> <yER1> <yER2> <yRE0> <yRE1> <yRE2> [nocomm|flip]

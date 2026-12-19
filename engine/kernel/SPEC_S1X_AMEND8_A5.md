@@ -1,7 +1,7 @@
 # SPEC_S1X amendment 8, amendment 5: TF3-WALK-1's kernel fork (lane W3), its builder in crate 4, its referee and host
 
-Committed alone on `omega/tf3-walk1` before any code of this file is written, built or run. Amendment 8 and its amendments 1 to 4
-stand in every line this file does not replace. TF3-WALK-1's frozen stake (`conformance/omega/TF3_WALK1_STAKE.md`, `89e0fa49`)
+Committed alone on `omega/tf3-walk1` before any code of this file is written, built or run. Amendment 8 and its amendments 1 to 3 and 6
+(lane W2, `SPEC_S1X_AMEND8_A6.md`, amendment 4 on its branch) stand in every line this file does not replace. TF3-WALK-1's frozen stake (`conformance/omega/TF3_WALK1_STAKE.md`, `89e0fa49`)
 stands in every line. This file changes no bar, no branch and no forecast of the stake.
 
 misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-PROVENANCE-OVERREACH, M-STALE-INSTRUMENT, M-CONTROL-CANNOT-FAIL, M-IDLE-CALIBRATED-TIMEOUT, M-FIRST-VIOLATION-ONLY, M-LOOP-BLIND.

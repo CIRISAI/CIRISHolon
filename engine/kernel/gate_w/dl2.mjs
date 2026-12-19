@@ -1,4 +1,4 @@
-// SPEC_S1X amendment 8, amendment 4: DL2-WASH-1 (conformance/omega/DL2_WASH1_STAKE.md, frozen at 6ab32110; amendment 1) on lane W2.
+// SPEC_S1X amendment 8, amendment 6: DL2-WASH-1 (conformance/omega/DL2_WASH1_STAKE.md, frozen at 6ab32110; amendment 1) on lane W2.
 //   DL2_TARGET=<cargo target dir> LANEW_CERT=<488faa8a kernel.wasm> node gate_w/dl2.mjs cost|gates|read <scratch_dir> <out.txt>
 // Tables are wframes' (dlcell, dlode; crate 4 x_dl2), built, walked and deleted cell by cell. The kernel is the fork
 // (fork_dl2/kernel_dl2.wasm, built by fork_dl2/build.sh); the referee is dl2_ref (kernel and platform modes); the general path is the

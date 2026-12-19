@@ -1,6 +1,6 @@
 //! DL2-WASH-1 (campaign 121): the `Delta L = 2` washout in the two-sector walk, with the lighter heavy states on the orthogonal
 //! direction. Stake `conformance/omega/DL2_WASH1_STAKE.md` (frozen at `6ab32110`), its amendment 1; bound into frozen crate 4 by
-//! `engine/kernel/SPEC_S1X_AMEND8_A4.md`. The items between the two span markers are copied verbatim into crate 4's `x_dl2.rs`.
+//! `engine/kernel/SPEC_S1X_AMEND8_A6.md`. The items between the two span markers are copied verbatim into crate 4's `x_dl2.rs`.
 //!
 //! The rates of the stake's section 2, the record's thermal source at `Z0` with the washout on `p` and the washout on `perp`, the
 //! frame tables (`om_p`, `sv`, `h` from `tick_data` on `p`'s source; `om_perp` from `tick_data` on `perp`'s), G-ODE's continuation on

@@ -1,4 +1,4 @@
-//! SPEC_S1X amendment 8, amendment 4: lane W2's referee, the twin of `kernel/fork_dl2/g0_dl2walk.wat` in two modes. In kernel mode
+//! SPEC_S1X amendment 8, amendment 6: lane W2's referee, the twin of `kernel/fork_dl2/g0_dl2walk.wat` in two modes. In kernel mode
 //! `exp` is S4's `exp_k`; in platform mode it is `f64::exp`. Every line is in the unit's order: TS's kind-0 walk (`two_sector.rs`
 //! `walk_y`, orders 2 and 1) with the travel's `perp` line, and the kind-0 read of `read_y`.
 use crate::two_sector::Mode;

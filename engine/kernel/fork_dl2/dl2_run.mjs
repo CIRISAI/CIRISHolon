@@ -1,4 +1,4 @@
-// SPEC_S1X amendment 8, amendment 4: lane W2's runner. Loads a dlcell/dlode table file (m, decays, OM_P, SV, H, OM_PERP) into the
+// SPEC_S1X amendment 8, amendment 6: lane W2's runner. Loads a dlcell/dlode table file (m, decays, OM_P, SV, H, OM_PERP) into the
 // fork's tables and runs dl_net; returns the kernel's bits (hexadecimal), the end states and the kernel's sha256. Also lane W's
 // sxw_net on the same OM_P, SV, H, in any module that carries lane W (XD3: the fork's own module and the certified 488faa8a).
 import { readFileSync } from 'node:fs';

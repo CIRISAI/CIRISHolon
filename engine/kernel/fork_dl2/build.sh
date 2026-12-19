@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPEC_S1X amendment 8, amendment 4: build lane W2, the fork. Every fragment of engine/kernel/src but 00_memory.wat, byte for byte,
+# SPEC_S1X amendment 8, amendment 6: build lane W2, the fork. Every fragment of engine/kernel/src but 00_memory.wat, byte for byte,
 # with this directory's 00_memory.wat (the memory line 2176) and g0_dl2walk.wat, wrapped in (module ...) in name order.
 # usage: fork_dl2/build.sh [out.wasm] [--base]   --base: the base's own 00_memory.wat and no unit (XD0 (b): rebuilds the base)
 set -euo pipefail

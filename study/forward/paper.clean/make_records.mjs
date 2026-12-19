@@ -111,9 +111,6 @@ const SPLIT = {
 // computations run again: each replay on record, a run ground whose "how" starts with "replay" (the tool checks the
 // file shows the outputs equal, or that two such files are equal with the scheduler's lines removed)
 const REPLAY = {
-  "comp:C.3": [
-    ["conformance/unify/price_form2/RUN2.md", "lines 1-8", "replay: the price's committed cells (32 calibration cells, 5 band cells) recomputed on the certified WASM kernel f48c20f7, 37 of 37 bit-equal to the committed records"],
-  ],
   "comp:C.1": [
     ["conformance/unify/a9a_local_state/read/run3_second.log", "lines 2-4", "replay: the second instrument run forward and reversed, both outputs sha-256 748fd64d, byte-equal (cmp), and equal to G5 run 3's"],
     ["conformance/unify/a9a_local_state/logs/g5_runs_sha256.log", "lines 2-5", "replay: the second instrument's runs A, B, C and this pass's run 1, one sha-256"],

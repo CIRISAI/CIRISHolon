@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.3 (The price)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at d53f28bb, line 603, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 603, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 603, {#comp:C.3}"
     }
@@ -32,19 +32,43 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
-     "path": "conformance/unify/price_form2/RUN2.md",
-     "at": "lines 1-8"
+     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "path": "conformance/unify/PRICE_FORM1_RESULTS.md",
+     "at": "line 9"
     }
    },
-   "how": "replay: the price's committed cells (32 calibration cells, 5 band cells) recomputed on the certified WASM kernel f48c20f7, 37 of 37 bit-equal to the committed records"
+   "how": "replay: PRICE-FORM-1's gate G-L2 (i), the GPU native layout's rows above level 2 bit-equal to the port, the same cells on two tiers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "path": "engine/kernel/L2J_RESULTS.md",
+     "at": "line 24"
+    }
+   },
+   "how": "replay: outcome (g)'s LJ1 totals check, P level 2's per-direction partials and the lane's 24 totals equal to the referee's, bit for bit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
+     "path": "conformance/unify/price_form2/RUN2.md",
+     "at": "lines 3-6"
+    }
+   },
+   "how": "replay: PRICE-FORM-2 run 2, the committed cells of P (all 32 calibration cells; band cells A9, As12, ST2, ST4, ST8) recomputed on the certified WASM kernel f48c20f7 on the CPU, 37 of 37 bit-equal to the GPU lane's records"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
      "at": "the document"
     }
@@ -56,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "conformance/unify/END_TO_END_SHORT_2.md",
      "at": "the document"
     }

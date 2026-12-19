@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.25 (Dark energy's share today)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at d53f28bb, line 1211, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b577dd63, line 1211, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1211, {#pred:5.25}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d53f28bbe1ce9730ae30aa4fb3d7291c1cba0e59",
+     "commit": "b577dd638d63614c265fb419675499b600948316",
      "path": "conformance/omega/FRAME_DERIVE1_RESULTS.md",
      "at": "the results document"
     }

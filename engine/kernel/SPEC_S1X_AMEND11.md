@@ -31,9 +31,12 @@ witnesses)
 3. **Section 9's letter (c) clause** "RIPPLES-3's reads at `f = 7` wait (the kernel holds `f <= 6`)" (`SPEC_S1X_AMEND9.md:204-205`)
    reads: at (c) RIPPLES-3's reads at `f = 7` are taken on the kernel by item 1. Letters (a) and (d) stand. XW6, XW-P4 and XW-P5
    keep their place in the lane's letter; whether they gate a read made on the kernel is the research lead's ruling
-   (`conformance/omega/RIPPLES_LEAD_BRIEF.md`, section 2).
+   (`conformance/omega/RIPPLES_LEAD_BRIEF.md`, section 2). XW6 and G-BIT have not run; letter (c) applies only after one reads red.
+  Until the lead rules, `RIPPLES3_AMEND1.md:131-138` holds the `f = 7` reads.
 4. **The replay.** Every `sxdw_mom_next` call of item 1 is replayed by `holon_unify::ripples_dw::moments_next` in kernel mode
    (`engine/crates/holon-unify/src/ripples_dw.rs:146`); one difference voids the run (`RIPPLES3_AMEND1.md:120-125`).
+
+This amendment changes no RIPPLES-3 text; the venue's part C (`conformance/omega/RIPPLES_VENUE.md`) moves those reads.
 
 ## 2. Why the bits are the device's
 
@@ -46,10 +49,15 @@ combined (`SPEC_S1X_AMEND9.md`, section 1).
 
 - **XW7**: on the tripling list at `F = 4` and the off-point list `m = (1, 3, 5, 7, 9, 11)` (XW1's), `sxdw_mom_next` over every site
   of `A_(F + 1)` in aligned ranges of `2^10` combined by `sxc_pairsum`, against one `sxdw_mom_next` call over the whole cube and
-  against the referee's `moments_next`: EXACT.
+  against the referee's `moments_next`; and on ruling 5's `f = 5` pins (`ydiv = 32`, `reach = 31`, `l = 243`), tree TL, the one tree
+  that rounds there, at a non-dyadic `l` (`SPEC_S1X_AMEND9.md:26`, `:171`): EXACT.
 - **XW-P7**: the ranges taken at `2^10 + 1` sites with the next range starting where the last ended plus one (one site dropped per
   boundary). Carrier: the runner's range loop. Nonzero in every tree whose dropped sites carry weight: `U` at every boundary site
-  within the reach. XW7 must turn red. The plant FAILS if XW7 stays green.
+  within the reach. XW7 must turn red.
+- **XW-P7b**: the range trees combined left to right in place of `sxc_pairsum`. Carrier: the runner's combination. Nonzero in TL
+  on ruling 5's `f = 5` pins, where TL's sums round. XW7 must turn red on TL.
+
+The plant FAILS if XW7 stays green.
 
 ## 4. Memory
 

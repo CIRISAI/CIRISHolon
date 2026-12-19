@@ -25,11 +25,12 @@ form is `word & 0xff`. On `12` and `13`, bit `0x100` is **P-M0** (HAND-8's plant
 codes) and bit `0x200` is **P-IN0** (section 4). Light: the word at `H5_IN + 0x40`; electron: `h5e_form(word)` at
 `0x014` of page 501.
 
-**The strength's range.** At `12` and `13` a call that evaluates the mass, `m1_a` or `m2_a` with `lam > 1.0` is refused
-the same way. The reason (`HAND_CARRIER1_STAKE.md` section 9 item 4): `ln_k` holds on `[1/3, 3]`
-(`SPEC_HAND8_MASS.md` section 3), and at `0 <= lam <= 1` every keep is in `[1/3, 1]` (`CompoundKeep.factor_ge`,
-`factor_le`), so every ratio of two keeps, which `psi1` and `ln_k` take, is in `[1/3, 3]`. `lam` keeps its range
-`[0, 4]` at the other words.
+**The strength's range.** At `12` and `13` a call that evaluates the mass, `m1_a` or `m2_a` with the given `lam > 1.0`,
+before P-IN0's scaling, is refused the same way: on the electron at every export that evaluates them, returning `+0.0`;
+on light at the point's call and in the device layout. The reason (`HAND_CARRIER1_STAKE.md` section 9 item 4): `ln_k`
+holds on `[1/3, 3]` (`SPEC_HAND8_MASS.md` section 3), and at `0 <= lam <= 1` every keep is in `[1/3, 1]`
+(`CompoundKeep.factor_ge`, `factor_le`), so every ratio of two keeps, which `psi1` and `ln_k` take, is in `[1/3, 3]`.
+`lam` keeps its range `[0, 4]` at the other words.
 
 ## 2. The functions at `f = 12` and `f = 13`
 
@@ -90,21 +91,29 @@ of logarithms.
   HAND-6's 1,400 modes and HAND-5's 1,000 electron points. By section 2 it holds by construction of the operations.
 - **P-IN0** (bit `0x200` on `12` and `13`, in the kernel alone): the strength within the forms scaled by `1 + 1e-6`,
   `lam_i = lam * (1.0 + 1e-6)` in every place `lam` enters section 2; this is each hop's leak `lam * leak_t` scaled by
-  `1 + 1e-6`. It is nonzero in the mass at every mode where some `cs_t != 1`. G-IN0 must fail (bits differ).
+  `1 + 1e-6`. It is nonzero in the mass at every mode where some `cs_t != 1`. G-IN0 must fail (bits differ). The range
+  reads the `lam` given, so P-IN0 at `lam = 1` is not refused.
 - **G-IN1 (within `z_IN1`)**, the stake's: at `lam = 0.5` and `0.8`, at HAND-9's 1,000 LCG modes of G-K2
   (`hand9_runs/GK2_MODES.txt`), the kernel's `m` at `12` and `13` equals section 3's referee value within `z_IN1`:
   `7.8e-14` at `12`; `9.2e-14 + 1.9e-15 |m|` at `13` (section 5).
-- **P-IN1**, the stake's: the strength applied as a multiplier, `lam * K_b(1, p)`: at `(pi/3) e_a` on form 12 at
-  `lam = 0.8`, `0.6070988` against `0.6614993`; G-IN1 fails by `0.054`. It is nonzero in the mass at every mode with
-  `K_b(1, p) != 0`, the strength's place in the mass, the sector the plant acts on.
+- **P-IN1**, the stake's (in the driver): the words `3` and `5` in place of `12` and `13`, the strength as a multiplier.
+  At `(pi/3) e_a` on `12` at `lam = 0.8`, `0.6070988` against `0.6614993`. Pre-checked on the 1,000 modes before G-IN1
+  is judged; G-IN1 must fail: at that mode it fails by `0.054`. On `12` it is nonzero wherever two hops leak
+  (`lam (1 - lam) a b` for leaks `a`, `b`), on `13` wherever one does: the strength's place in the mass, the sector the
+  plant acts on.
+- **G-M1 on `12` and `13`**, the stake's at every rung: HAND-8's G-M1 with each hop's lattice keep
+  `((3 - lam) + lam T_s)/3` at the rung's `lam`, its bars as frozen (every keep at `lam <= 1` is at least its keep at
+  `1`, so `max |g| <= 13.2` and the floors stand). **P-IN2** (in the referee): the numerators without `lam`, the stake's
+  swap of `(2.0 + cs_t)` alone; G-M1 must fail, pre-checked before the gate is judged. G-M2 on `12` and `13` is read at
+  `lam = 1`, where G-IN0 makes it HAND-8's.
 
 ## 5. G-IN1's bar, derived
 
 From the record: `u = 2^-53`, half the `f64` unit at `1`; `l1_sincos` within `5e-16` of the true `sin` and `cos`
-(`SPEC_L1_AMEND1.md`, LG2(a): within `4e-16` of the platform's, the platform's within half a unit); `ln_k`'s series
-truncation below `1.3e-19` (`SPEC_HAND8_MASS.md` section 3). Every keep is at least `1/3` at `lam <= 1`
-(`CompoundKeep.factor_ge`). Errors are bounded to first order; the products of two first-order terms are below
-`3e-27`.
+(`SPEC_L1_AMEND1.md`, LG2(a): within `4e-16` of the platform's, the platform's within half a unit), on the trig script's
+range, which holds every `|tw_t p_{a_t}|` of G-K2's modes; `ln_k`'s series truncation below `1.3e-19`
+(`SPEC_HAND8_MASS.md` section 3). Every keep is at least `1/3` at `lam <= 1` (`CompoundKeep.factor_ge`). Errors are
+bounded to first order; the products of two first-order terms are below `3e-27`.
 
 1. **The kernel's keep.** `3.0 - lam` errs by at most `3u`, `lam * cs_t` by `lam 5e-16 + u`, their sum by `3u`, the
    division by `u`: `|r_t - r| <= (7u + 5e-16)/3 + u = 5.4e-16`, relative `1.62e-15`.
@@ -115,8 +124,8 @@ truncation below `1.3e-19` (`SPEC_HAND8_MASS.md` section 3). Every keep is at le
 4. **Form 12.** `1.0 - P` adds `u` on each side, and `P <= 1`: `|m - K_b| <= 2.59e-14 + 5.15e-14 + 2u = 7.8e-14`.
 5. **`ln_k`.** `z = (x - 1)/(x + 1)` errs by at most `3u` relative; `y = z * z` by `7u`; Horner's rounding at each step
    is carried by the remaining powers of `y <= 1/4`, so the series errs by at most `2u sum 4^-j = (8/3) u` plus `u` from
-   its coefficients, and `y`'s error moves `atl` by at most `7u (atl - 1)/atl <= 0.8u`; the last product `u`: `8.5u`
-   relative, `8.5u ln 3 = 1.04e-15` absolute on `[1/3, 3]`.
+   its coefficients, and `y`'s error moves `atl` by at most `7u y atl'(y)/atl <= 0.75u` at `y = 1/4`; the last product
+   `u`: `8.42u`, inside `8.5u` relative, `8.5u ln 3 = 1.04e-15` absolute on `[1/3, 3]`.
 6. **Form 13, the kernel.** Each hop: `|delta r| / r <= 1.62e-15` plus `ln_k`'s `1.04e-15`: `2.66e-15`; fifteen hops
    `3.99e-14`; the sum's fourteen roundings at most `14u |Gamma|`.
 7. **Form 13, the referee.** `Pr`'s `5.15e-14` relative is `5.15e-14` in `Gamma`; `lnq` adds `2u (|Gamma| + 0.35)` from
@@ -140,12 +149,14 @@ it.
 - G-IN1's referee route (section 3): `CompoundKeep`'s forms taken literally, on the record's certified `l1_sincos` and
   `lnq`, not the platform's `sin` and `log`, so that the bar rests on bounds the record holds.
 - The stake writes the change as `(2.0 + cs_t)` becoming `((3.0 - lam) + lam * cs_t)`. The vertices also carry `lam` in
-  their numerators (section 2, "The derivation"); this amendment writes them so, and G-IN1 reads only `m`, so no gate of
-  the stake reads that difference.
+  their numerators (section 2, "The derivation"); this amendment writes them so. G-IN1 reads only `m`; the vertices at
+  `lam < 1` are read by G-M1 on `12` and `13` at each rung (section 4).
 
 misfits: M-REFEREE-FIT-FORM (G-IN1's referee values are `CompoundKeep`'s closed forms, no extrapolation), M-PLANT-OBS
 (P-IN0 is nonzero in the mass wherever a leak is; P-IN1 by `0.054`), M-PLANT-SECTOR (P-IN1 acts on the strength's place
-in the mass), M-BAR-FROM-THE-READ (G-IN1's bar is derived from the rounding of both sides, before any code or read)
+in the mass), M-VOLUME-SCALE (G-M1 on `12` and `13` keeps HAND-8's lattices, `L = 64` for F5 and `L = 16` for F3, with
+their frozen floors: at `lam <= 1` no keep falls below its keep at `1`), M-BAR-FROM-THE-READ (G-IN1's bar is derived
+from the rounding of both sides, before any code or read)
 
 witness: `CIRISHolon.CompoundKeep.Kb_eq_one_sub_exp`, `CIRISHolon.CompoundKeep.factor_ge`,
 `CIRISHolon.CompoundKeep.factor_le`, `CIRISHolon.ReadLeak.half_leak`, `CIRISHolon.ReadLeak.colour_leak`

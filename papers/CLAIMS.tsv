@@ -22,7 +22,7 @@ DISC-01-equality	papers/I.md:29	equality at a regular point	regular equality set
 DISC-02	papers/I.md:39	The only extra periods	period set for every L	derived	-	ABSENT	Analytic: original 2, t:periods; see P2c	-
 DISC-02-count	papers/I.md:44	Counting primitive residues	axis classification and multiplicities	derived	-	ABSENT	Analytic: original 2, t:axis; referee argument, see P2d	-
 DISC-02-grid	papers/I.md:67	6,208 of 32,768 modes	exact finite census	derived	Periods.periods_32	PROVED	L=32 only	-
-DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	-	ABSENT	Analytic: original 3, t:beat; see P3b	-
+DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	BeatTrace.beat_half_trace,BeatTrace.symmetry_iff_even,BeatTrace.symmetries_24	PROVED	closed form, (a) 24 of 48, (b) axis; (c) and the 384-map search not stated	-
 DISC-04	papers/II.md:27	cumulative	closed-orbit shares at 5 and 10 hops	derived	StraightLine.step3_thirds	PROVED	nonzero turn	-
 DISC-04-weight	papers/II.md:32	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	ThirdsWeight.plus_z_minus_two_z	PROVED	one orbit, score 1-cos; multi-orbit combination not stated	-
 DISC-05	papers/II.md:40	last Boolean column	existence and uniqueness for fixed generation table	derived	Forced.forced_is_generation, Forced.reading_forced_sm	PROVED	-	-

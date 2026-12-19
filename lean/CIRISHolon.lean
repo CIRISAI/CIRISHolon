@@ -173,3 +173,4 @@ import CIRISHolon.SpeciesCopies
 import CIRISHolon.SpeciesPlug
 import CIRISHolon.ContactTurn
 import CIRISHolon.ThirdsWeight
+import CIRISHolon.BeatTrace

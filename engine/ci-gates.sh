@@ -800,7 +800,7 @@ fi
 # coverage gain, which is what the file above calls suppression. Owner: the Q-series
 # lane. Exit: a results document recording the five retro-refusals, after which the
 # glob takes `../engine/*_PREREG.md` too.
-PREREG_EXEMPT="GF2A_AMENDMENT_1.md GRAVITY_BRIDGE0_PREREG.md GRAVITY_BRIDGE0_V2_PREREG.md GRAVITY_BRIDGE1_PREREG.md GRAVITY_BRIDGE2_PREREG.md GRAVITY_BRIDGE3_PREREG.md GRAVITY_BRIDGE5_PREREG.md GRAVITY_BRIDGE6_PREREG.md CROSSFACE1_PREREG.md OMEGA_CIRCUITS1_PREREG.md"
+PREREG_EXEMPT="GF2A_AMENDMENT_1.md GRAVITY_BRIDGE0_PREREG.md GRAVITY_BRIDGE0_V2_PREREG.md GRAVITY_BRIDGE1_PREREG.md GRAVITY_BRIDGE2_PREREG.md GRAVITY_BRIDGE3_PREREG.md GRAVITY_BRIDGE5_PREREG.md GRAVITY_BRIDGE6_PREREG.md CROSSFACE1_PREREG.md OMEGA_CIRCUITS1_PREREG.md PART_B_REDUNDANCY_PREREG.md"
 # GF2A_AMENDMENT_1: added with the amendment widening, NOT to hide it. It refuses on
 # `witness: macro_law_forced`, which is a CIRISOntology theorem (Core/Closure.lean) and
 # resolves in no lean/ file of THIS repo; the amendment's own text says so in words and
@@ -818,6 +818,12 @@ PREREG_EXEMPT="GF2A_AMENDMENT_1.md GRAVITY_BRIDGE0_PREREG.md GRAVITY_BRIDGE0_V2_
 # same remedy the seven gravity names took) and delete these two entries. An
 # allowlist entry is legitimate only when the break has an owner and an exit; these
 # have both, and the break is one citation line, not a defect in either campaign.
+#
+# PART_B_REDUNDANCY_PREREG (conformance/darwin, frozen 2026-11-29 at e375dd95, unrun; it came in with the
+# 2026-12-18 landing, PR 475): added NOT to hide it. It refuses for want of a `witness:` line, a `misfits:` line
+# (contacts plant, sector, local) and a carrier-sector statement for its plant P1. It is frozen and unrun, so its
+# text is not edited to comply. Owner: the lead. Exit: the audit footer is added by an amendment committed alone
+# when the stake is next opened, or the lead rules on it; then this entry goes.
 audit_fail=0
 audit_seen=0
 for pre in ../conformance/*/*_PREREG.md ../conformance/*/*AMENDMENT*.md; do

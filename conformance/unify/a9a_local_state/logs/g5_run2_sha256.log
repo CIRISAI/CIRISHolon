@@ -1,0 +1,5 @@
+# the second instrument's second program (enumerate2.mjs, written blind from second/BRIEF2.md), its author's three runs: sha256 of each output (its RETURN2.md, copied unchanged to logs/enumerate2_RETURN.md)
+enumerate2.mjs 51bbeac77db23bfa02d622b9c8015551def69656f1927bdc3321c366cd3a3c4d
+run2A ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)
+run2B ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)
+run2C ba5053be233d47471346a53b9d02157eaccdaecd8a1d016086cfd7489cd73582 (9685108 bytes)

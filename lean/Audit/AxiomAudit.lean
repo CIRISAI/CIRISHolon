@@ -300,6 +300,52 @@ assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within
 assert_no_sorry CIRISHolon.Species.Plug.species_cone_within_uniform
 assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within_uniform
 
+-- A9a clause "word" (A9A_LOCAL_STATE_STAKE_2.md row 3): the multi-word rows as type sizes and sector ranks.
+assert_no_sorry CIRISHolon.LocalStateWords.card_words
+assert_standard_axioms CIRISHolon.LocalStateWords.card_words
+assert_no_sorry CIRISHolon.LocalStateWords.card_wordsNone
+assert_standard_axioms CIRISHolon.LocalStateWords.card_wordsNone
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_typed
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_typed
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words2
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words2
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words3
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words3
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector_numbers
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector_numbers
+
+-- SO(10): the 2,592 per-state matches are the stabiliser of the charge levels, a product of symmetric groups.
+assert_no_sorry CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_standard_axioms CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_no_sorry CIRISHolon.SO10Stabiliser.level_sizes
+assert_standard_axioms CIRISHolon.SO10Stabiliser.level_sizes
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_no_sorry CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_standard_axioms CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_no_sorry CIRISHolon.SO10Stabiliser.card_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.card_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+assert_standard_axioms CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+
+-- P38 (PAID_THEOREMS.md, third round): the 36 one-place held patterns' shares take 27 distinct values.
+assert_no_sorry CIRISHolon.Paid7.qsqrt2_injective
+assert_standard_axioms CIRISHolon.Paid7.qsqrt2_injective
+assert_no_sorry CIRISHolon.Paid7.share_eq_qshare
+assert_standard_axioms CIRISHolon.Paid7.share_eq_qshare
+assert_no_sorry CIRISHolon.Paid7.heldPlace_heldAt
+assert_standard_axioms CIRISHolon.Paid7.heldPlace_heldAt
+assert_no_sorry CIRISHolon.Paid7.heldAt_eq_heldPlace
+assert_standard_axioms CIRISHolon.Paid7.heldAt_eq_heldPlace
+assert_no_sorry CIRISHolon.Paid7.onePlace_qshares_27
+assert_standard_axioms CIRISHolon.Paid7.onePlace_qshares_27
+assert_no_sorry CIRISHolon.Paid7.one_place_shares_27
+assert_standard_axioms CIRISHolon.Paid7.one_place_shares_27
+
 -- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
 -- declarations the stake lists, by name.
 assert_standard_axioms CIRISHolon.ConeQuant.cone_within

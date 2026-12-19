@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.14 (The three families): number: three copies, one heavy; second light scale in the ratios $0.064813 : 0.52621 : 1$; freedom: none (Identification 3.6); decided by: TURN-ONE-2's read (campaign 131); the record names no measurement of nature; killed by: nothing in the walk breaks rank one (two families stay massless).",
+ "says": "Prediction 5.14 (The three families): number: three copies, one heavy; second light scale in the ratios $0.064813 : 0.52621 : 1$; freedom: none (Identification 3.6); decided by: the registered reading of the three light levels' ratios; killed by: nothing in the walk breaks rank one (two families stay massless).",
  "about": {
   "what": "world",
   "name": "Prediction 5.14 (The three families)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 706, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 878, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 706, {#pred:5.14}"
+     "at": "line 878, {#pred:5.14}"
     }
    },
    "how": "the paper states it (Prediction 5.14, mark ○)"
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "STEELMAN.md",
      "at": "the document"
     }
@@ -54,9 +54,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_4"
+    "record": "paper.clean.lemma.2_4"
    },
-   "how": "the paper's marker: uses thm:2.4"
+   "how": "the paper's marker: uses lemma:2.4"
   },
   {
    "role": "rests_on",

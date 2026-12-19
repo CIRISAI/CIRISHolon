@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering): number: $\\Delta m^2_{31}/\\Delta m^2_{21} = ((12 + 6\\sqrt 3)^2 - 1)/15 = 33.3610$; freedom: none; decided by: the first result stating the ratio at 0.5 % or better; killed by: that result more than three sigma from $33.3610$; or an established inverted ordering (branches K, H).",
+ "says": "Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering): number: $\\Delta m^2_{31}/\\Delta m^2_{21} = ((12 + 6\\sqrt 3)^2 - 1)/15 = 33.3610$; freedom: none; decided by: the first result stating the ratio at 0.5 % or better; killed by: that result more than three sigma from $33.3610$; or an established inverted ordering.",
  "about": {
   "what": "world",
   "name": "Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 693, draft for the research lead of 2026-12-19, not posted. The test that decides it: the first result at 0.5 %. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 865, draft for the research lead of 2026-12-19, not posted. The test that decides it: the first result at 0.5 %. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 693, {#pred:5.1}"
+     "at": "line 865, {#pred:5.1}"
     }
    },
    "how": "the paper states it (Prediction 5.1, mark ○)"
@@ -42,9 +42,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_16"
+    "record": "paper.clean.lemma.2_16"
    },
-   "how": "the paper's marker: uses thm:2.16"
+   "how": "the paper's marker: uses lemma:2.16"
   },
   {
    "role": "rests_on",

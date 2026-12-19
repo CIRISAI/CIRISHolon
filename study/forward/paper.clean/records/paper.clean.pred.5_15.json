@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.15 (The price of light's speed, from the beat alone): number: $(16\\ln 3 - 3)/(72\\pi^2) = 0.0205144$; read $0.0205139$; freedom: none (Identification 3.12); decided by: PRICE-FORM-2 at $10^{-6}$; killed by: NOT-32/9: the coefficient more than twice its error from $32/9$ (branches 3, 4).",
+ "says": "Prediction 5.15 (Superpartners): number: near $0.8$ to $2.8$ TeV, $\\tan\\beta$ near 49; freedom: given $\\alpha_{em}$; decided by: collider searches; killed by: shared with a smooth SO(10); not a test between frames.",
  "about": {
   "what": "world",
-  "name": "Prediction 5.15 (The price of light's speed, from the beat alone)"
+  "name": "Prediction 5.15 (Superpartners)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 707, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 879, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 707, {#pred:5.15}"
+     "at": "line 879, {#pred:5.15}"
     }
    },
    "how": "the paper states it (Prediction 5.15, mark ○)"
@@ -32,33 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "78fc675b7bedb41ce9ce1bc97e7f2a60e50aea90",
-     "path": "conformance/unify/PRICE_FORM2_STAKE.md",
-     "at": "head: frozen 2026-12-07"
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "path": "STEELMAN.md",
+     "at": "the document"
     }
    },
-   "how": "the stake, frozen 2026-12-07 at 78fc675b; not read"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.2_15"
-   },
-   "how": "the paper's marker: uses thm:2.15"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.comp.c_3"
-   },
-   "how": "the paper's marker: uses comp:C.3"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.id.3_12"
-   },
-   "how": "the paper's marker: uses id:3.12"
+   "how": "the paper reads the result from it"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

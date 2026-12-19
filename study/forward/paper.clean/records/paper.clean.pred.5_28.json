@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.28 (Dark energy's share today): number: $(n/N)^2 = 0.685$; freedom: given the horizon $N$ in cells; measured: $0.6849$; as the record scores it: equal at the quoted digits.",
+ "says": "Prediction 5.28 (The top at the join): number: the top at the unified coupling $y_U = 1/\\sqrt 3$, one share of three; freedom: given $y_U = 1/\\sqrt 3$; measured: the top mass; as registered or reported: met: the top lies on the measured one; the join closes at a cell of $1.275$ Planck lengths, wide of $1.110$, as registered.",
  "about": {
   "what": "world",
-  "name": "Prediction 5.28 (Dark energy's share today)"
+  "name": "Prediction 5.28 (The top at the join)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 755, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 915, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 755, {#pred:5.28}"
+     "at": "line 915, {#pred:5.28}"
     }
    },
    "how": "the paper states it (Prediction 5.28, mark ◇)"
@@ -32,19 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/omega/FRAME_DERIVE1_RESULTS.md",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "path": "conformance/unify/THIRD_JOIN1_RESULTS.md",
      "at": "the results document"
     }
    },
    "how": "the run's results, as the paper's Appendix C reads them"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.2_17"
-   },
-   "how": "the paper's marker: uses thm:2.17"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

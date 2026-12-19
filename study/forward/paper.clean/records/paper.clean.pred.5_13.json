@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.13 (The lattice's orientation): number: $\\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components; freedom: given the cell at the Planck length; decided by: gamma-ray time of flight; lab sidereal tests; ultra-high-energy cosmic-ray thresholds; killed by: the stake expects time of flight UNCONSTRAINED at the Planck length ($\\ell_* = 5.2 \\times 10^7 \\ell_P$) and the cosmic-ray line, not read in it, EXCLUDED or CONSTRAINED when read.",
+ "says": "Prediction 5.13 (The lattice's orientation): number: $\\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components; freedom: given the cell at the Planck length; decided by: gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds; killed by: registered beforehand: time of flight sets no bound at the Planck length ($\\ell_* = 5.2 \\times 10^7 \\ell_P$), and the cosmic-ray thresholds, when read, exclude or constrain the cell.",
  "about": {
   "what": "world",
   "name": "Prediction 5.13 (The lattice's orientation)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 705, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 877, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 705, {#pred:5.13}"
+     "at": "line 877, {#pred:5.13}"
     }
    },
    "how": "the paper states it (Prediction 5.13, mark ○)"

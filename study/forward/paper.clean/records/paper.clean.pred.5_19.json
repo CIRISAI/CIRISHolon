@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.19 (Ratio of the neutrino gaps): number: $33.3610$; freedom: none; measured: $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$); as the record scores it: branch C: consistent, earns nothing below 0.5 % precision.",
+ "says": "Prediction 5.19 (Dark matter over baryons): number: $16/3 = 5.333$; freedom: none; measured: $5.364 \\pm 0.065$; as registered or reported: pull $-0.47$ (computed on the walk, $5.3333$).",
  "about": {
   "what": "world",
-  "name": "Prediction 5.19 (Ratio of the neutrino gaps)"
+  "name": "Prediction 5.19 (Dark matter over baryons)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 746, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 906, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,32 +20,32 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 746, {#pred:5.19}"
+     "at": "line 906, {#pred:5.19}"
     }
    },
    "how": "the paper states it (Prediction 5.19, mark ◇)"
   },
   {
-   "role": "source",
+   "role": "run",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
-     "path": "conformance/omega/NU_GAPS1_STAKE.md",
-     "at": "head: frozen 2026-12-06"
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "path": "conformance/unify/WORD_COST_RESULTS.md",
+     "at": "the results document"
     }
    },
-   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
+   "how": "the run's results, as the paper's Appendix C reads them"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "path": "STEELMAN.md",
      "at": "the document"
     }
    },
@@ -54,9 +54,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_16"
+    "record": "paper.clean.thm.2_12"
    },
-   "how": "the paper's marker: uses thm:2.16"
+   "how": "the paper's marker: uses thm:2.12"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

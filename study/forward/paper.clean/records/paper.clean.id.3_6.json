@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.6 (Copies are families): the mathematical object: the three copies, Theorem 2.4; named as: the three families (the democratic mass matrix: Harari, Haut and Weyers 1978, a convergent finding); the test that would confirm it: what breaks rank one, the second light scale; owner: C lane (campaign 131).",
+ "says": "Identification 3.6 (Copies are families): the mathematical object: the three copies, Lemma 2.4; named as: the three families (the democratic mass matrix: Harari, Haut and Weyers 1978, a convergent finding); the test that would confirm it: what breaks rank one, and the second light scale (Prediction 5.14).",
  "about": {
   "what": "world",
   "name": "Identification 3.6 (Copies are families)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 494, draft for the research lead of 2026-12-19, not posted. The test that decides it: campaign 131. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 617, draft for the research lead of 2026-12-19, not posted. The test that decides it: what breaks rank one. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 494, {#id:3.6}"
+     "at": "line 617, {#id:3.6}"
     }
    },
    "how": "the paper states it (Identification 3.6, mark ○)"
@@ -30,12 +30,12 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_4"
+    "record": "paper.clean.lemma.2_4"
    },
-   "how": "the paper's marker: uses thm:2.4"
+   "how": "the paper's marker: uses lemma:2.4"
   }
  ],
- "wrong_if": "Its test fails: campaign 131.",
+ "wrong_if": "Its test fails: what breaks rank one.",
  "native": {
   "id": "CLEAN_PAPER.md Identification 3.6",
   "label": "open; class: identification"

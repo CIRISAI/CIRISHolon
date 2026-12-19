@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The ten owed statements, their gates and plants.",
+ "says": "The ten registered statements, each checked by the proof checker; each check was shown able to fail on a planted error, and a second program, run forward and reversed, agrees.",
  "about": {
   "what": "model",
-  "name": "Computation C.4 (SO10-FORCED-1)"
+  "name": "Computation C.4 (The registered check of the sixteen)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 549, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 734, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 549, {#comp:C.4}"
+     "at": "line 734, {#comp:C.4}"
     }
    },
    "how": "the paper states it (Computation C.4, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/unify/SO10_FORCED1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/unify/so10_forced_runs/logs/G5_run3.log",
      "at": "lines 4-5"
     }
@@ -54,30 +54,30 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_5"
+    "record": "paper.clean.thm.4_10"
    },
-   "how": "the paper's marker: uses thm:4.5"
+   "how": "the paper's marker: uses thm:4.10"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_6"
+    "record": "paper.clean.thm.4_11"
    },
-   "how": "the paper's marker: uses thm:4.6"
+   "how": "the paper's marker: uses thm:4.11"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_7"
+    "record": "paper.clean.thm.4_12"
    },
-   "how": "the paper's marker: uses thm:4.7"
+   "how": "the paper's marker: uses thm:4.12"
   },
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.4_8"
+    "record": "paper.clean.thm.4_13"
    },
-   "how": "the paper's marker: uses thm:4.8"
+   "how": "the paper's marker: uses thm:4.13"
   }
  ],
  "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",

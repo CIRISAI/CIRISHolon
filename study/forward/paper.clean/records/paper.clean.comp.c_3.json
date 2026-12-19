@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike on the three directions to seven figures. It enters no conjunct of the chain; its closed form is decided by PRICE-FORM-2 (Prediction 5.15).",
+ "says": "An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike on the three directions to seven figures, converged over six resolutions. It enters no conjunct of the core.",
  "about": {
   "what": "model",
   "name": "Computation C.3 (The price)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 456, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 552, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 456, {#comp:C.3}"
+     "at": "line 552, {#comp:C.3}"
     }
    },
    "how": "the paper states it (Computation C.3, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
      "at": "the document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/unify/END_TO_END_SHORT_2.md",
      "at": "the document"
     }
@@ -54,9 +54,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_15"
+    "record": "paper.clean.lemma.2_15"
    },
-   "how": "the paper's marker: uses thm:2.15"
+   "how": "the paper's marker: uses lemma:2.15"
   }
  ],
  "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",

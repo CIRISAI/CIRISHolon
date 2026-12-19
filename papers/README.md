@@ -15,7 +15,7 @@ A pattern moves at most one cell per frame. Three frames turn the directions thr
 
 ## The paper
 
-[**One walk: the object, its constants, and what they are named**](ONE_WALK.md) (version 1, 19 December 2026). Define, derive, identify, prove, predict, explain, in one article: every result numbered, each proved one checked in Lean (Appendix F), each computation replayed (Appendix C), each prediction preregistered (Appendix P). The six papers below are the treatise it summarises.
+[**One walk: the object, its constants, and what they are named**](ONE_WALK.md) (version 2, 19 December 2026). Define, derive, identify, prove, predict, in one article, with the story as an afterword: every result numbered, each proved one checked in Lean (Appendix F), each computation replayed (Appendix C), each prediction preregistered (Appendix P). The six papers below are the treatise it summarises.
 
 ## Three parts, six papers
 

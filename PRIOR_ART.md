@@ -362,7 +362,7 @@ its `README.md`.
   `conformance/omega/MOVING_READ1_STAKE.md`).
 - **Heraclitus**, the Logos: the account common to all things, which most people do not grasp (fragments B1, B2,
   B50, Diels and Kranz, *Die Fragmente der Vorsokratiker*). The name the story of `papers/ONE_WALK.md`,
-  section 6, gives to shared pattern that lives only in the whole, following CIRISOntology's stance. Not read here in the
+  its afterword, gives to shared pattern that lives only in the whole, following CIRISOntology's stance. Not read here in the
   original; cited through CIRISOntology's `README.md` and `translations/for-aurora.md`.
 - **Peirce**, the laws of nature as habits the universe has taken on: "The Architecture of Theories", *The Monist* 1,
   161 (1891), and "The Law of Mind", *The Monist* 2, 533 (1892); and Thirdness, pattern beyond any dyadic account. The

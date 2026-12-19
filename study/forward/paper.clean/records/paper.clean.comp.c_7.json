@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Every one of the 23 formal names papers I to III cite resolves, builds and prints the standard axioms or fewer. Of 42 computations, 38 ran twice with every rerun equal to its first pass. III-rate's default build reproduces its record byte for byte on Linux CI, sha256 `6a828143...`; the builds with fused multiply-add and with the platform maths library do not. On arm64 macOS it gives 1184 of 1296 modes, one ulp of the platform's sine at two arguments. Owed for M1: formal statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03, DISC-04-weight) and F8's first run, CONTACT-EQUIV-1.",
+ "says": "Every one of the 23 formal names that the series' first three papers cite resolves, builds and depends on the standard axioms or fewer. Of their 42 computations, 38 ran twice, every rerun equal to its first pass. The rate of the third paper's moving read reproduces its recorded output byte for byte on Linux in its default build, sha-256 `6a828143...`; built with fused multiply-add or with the platform's mathematics library it does not, and on arm64 macOS it gives 1184 of 1296 modes, from one unit in the last place of the platform's sine at two arguments. Owed: formal statements for six results of the first two papers, and the first run of one of their computations.",
  "about": {
   "what": "model",
-  "name": "Computation C.7 (M1)"
+  "name": "Computation C.7 (Replay)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 673, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 842, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 673, {#comp:C.7}"
+     "at": "line 842, {#comp:C.7}"
     }
    },
    "how": "the paper states it (Computation C.7, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/m1/REPLAY_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/m1/PASS_EQUALITY.tsv",
      "at": "the whole file"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/m1/iii_rate/CI_RUN_50491004804.log",
      "at": "line 11"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/m1/M1_STANDING.md",
      "at": "the document"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "conformance/m1/iii_rate/CI_RUN_50491004804.log",
      "at": "the document"
     }

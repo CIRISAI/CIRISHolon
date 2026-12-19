@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.23 (The frame's cosmology as one point): number: 13 survey distances; freedom: none; measured: the survey's distances; as the record scores it: $p = 0.153$.",
+ "says": "Prediction 5.23 (The Higgs): number: $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error; freedom: given the partner spectrum; measured: $125.25$ GeV; as registered or reported: inside the range.",
  "about": {
   "what": "world",
-  "name": "Prediction 5.23 (The frame's cosmology as one point)"
+  "name": "Prediction 5.23 (The Higgs)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 750, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 873f2ddb, line 910, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
      "path": "papers/ONE_WALK.md",
-     "at": "line 750, {#pred:5.23}"
+     "at": "line 910, {#pred:5.23}"
     }
    },
    "how": "the paper states it (Prediction 5.23, mark ◇)"
@@ -32,8 +32,8 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/unify/COSMO_POINT1_RESULTS.md",
+     "commit": "873f2ddba06ed13cd6bb04b95b0051dc318cada1",
+     "path": "conformance/unify/HIGGS2_RESULTS.md",
      "at": "the results document"
     }
    },

@@ -13,6 +13,7 @@ const P = "found.a9a.local_state_2.";
 const M = P + "mend1.";
 const D1 = "found.a9a.local_state.";
 const TAG = " Both records are taken as generated, not re-checked; the newer one is written from an unreviewed draft (stake 2 mend 1 at 3599a31c, LocalStateDraft.lean elaborated here, outside CI).";
+const TAG2 = " Both records are taken as generated, not re-checked; the newer one is written from an unreviewed draft (stake 2 at 77a0d760, LocalStateDraft.lean elaborated here, outside CI).";
 const r = (id) => ({ record: id });
 const write = (o) => writeFileSync(join(rec, o.id + ".json"), JSON.stringify(o, null, 1) + "\n");
 const link = (id, from, relation, to, because) =>
@@ -57,7 +58,7 @@ link("retained_view.qualifies.reader_in_state", r(M + "choice.retained_view"), "
 link("occ3_rule.qualifies.u1_pauli_modes", r(M + "choice.occ3_rule"), "qualifies", r(D1 + "choice.u1_pauli_modes"),
   "The older (draft 1): \"Requirement U1 takes the modes of Ripples.pauli_cap ... to be the modes of this walk's occupants\". The newer reads OCC3 \"once under Q1 reading (a) and once under reading (b)\", with expected answers that differ (OCC3-SPLIT-BOTH against OCC3-SPLIT-BY-CELL-ONLY). Draft 1's reading of U1 is one of two, and the choice between them waits for the research lead (Q1)." + TAG);
 
-const led = (id, from, to, because) => link(id, r(from), "led_to", r(to), because + TAG);
+const led = (id, from, to, because) => link(id, r(from), "led_to", r(to), because + (to.startsWith(M) ? TAG : TAG2));
 led("reader_types.led_to.reader_placements", D1 + "choice.reader_types", M + "choice.reader_placements",
   "Draft 1: \"for outsideFresh and for occupant the reader's type is PUnit, and Mode has no reader slot\". Mend 1 keeps \"two placements of the reader as a listed choice, per walker (Fin N -> M x Bool) and per site ((Fin N -> M) x (V -> Bool))\": the PUnit reader is the fault the placements remove.");
 led("reader_in_state.led_to.reader_placements", P + "choice.reader_in_state", M + "choice.reader_placements",

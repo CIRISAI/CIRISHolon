@@ -1,4 +1,4 @@
-# DE-NU-1 stake: dark energy that does not change and the neutrino sum, one bet, read on DESI's next data release. DRAFT 6, not frozen
+# DE-NU-1 stake: dark energy that does not change and the neutrino sum, one bet, read on DESI's next data release. FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 6)
 
 DRAFT 6, not frozen. Written 2026-12-19 on branch `forward/predict-de-nu` (worktree from `origin/main` at `664868fe`)
 by the CIRISHolon forward study. Draft 3 (`026f686c`) reconciled two parallel mends of draft 1 (draft 2, `fe89df52`;
@@ -33,12 +33,12 @@ changing `w` reaches or misses 5 sigma (`CAMPAIGNS.md:953-958`). The arrows mean
 ```
 task: C-DE-NU (paper section 5 Predict; not on GANTT.md's route to M4; campaigns 142 and 118 beside it)
 experiment: de_nu1 (a read of published numbers; numbers file conformance/omega/de_nu1_numbers.tsv committed with the freeze; gate script de_nu1_gates.mjs, instrument de_nu1_read.mjs and second program de_nu1_read2.mjs written after the freeze, before any read)
-status: DRAFT 6, not frozen
+status: FROZEN 2026-12-19 (the text is draft 6; read FREEZE by the independent reader of mend 3)
 kind: NATURE (decided by a survey release)
 reference release: DESI's first cosmology paper whose BAO sample goes past DR2 (DR3 or later), arXiv v1 submitted after the freeze commit, with DESI companion papers on the same data release posted within 365 days of that v1 (section 4); none ever posted: every line NOT-READ, and that stands
 read window: 365 days from the reference paper's arXiv v1 submission timestamp (UTC)
 frozen point: w = -1, P0 = (w0, wa) = (-1, 0); sum 61.37 +- 0.41 meV given the link; not updated by the release
-numbers pin: sha256 of conformance/omega/de_nu1_numbers.tsv, written here in the freeze commit that adds the file
+numbers pin: sha256 4d890fe1135957c78f0fe2bad2e3b4786ac15b8b9ba0fbd8cf6c76c4546cbf8c of conformance/omega/de_nu1_numbers.tsv (added in this commit)
 rule.W.answers: W-NOT-READ | W-KILLED | W-LEANS-AWAY | W-ELSEWHERE | W-HIT | W-NOT-SEPARATED
 rule.SUM.answers: SUM-NOT-READ | SUM-KILLED | SUM-LEANS-AWAY | SUM-HIT | SUM-CONSISTENT
 rule.FLOOR.answers: FLOOR-NOT-READ | FLOOR-PRESSED | FLOOR-CLEAR   (reported; moves nothing)

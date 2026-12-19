@@ -127,8 +127,9 @@ for (const pre of ['map96[', 'maprand[']) {
 // opened.log against SECOND_SPEC.md's list "What you may not read", literally
 if (openedPath) {
   // amendment 2, fault 2: the author's own files by the brief's names and the addendum are not forbidden reads (seven paths)
+  // amendment 3: the addendum SECOND_SPEC_AMEND3.md is allowed like SECOND_SPEC_AMEND2.md (the eighth exempt path)
   const exempt = new Set(['second.mjs', 'opened.log', 'second_forward.tsv', 'second_reversed.tsv', 'second_plant.tsv',
-    'second_run.log', 'SECOND_SPEC_AMEND2.md'].map((f) => '/conformance/unify/so10_forced_runs/' + f));
+    'second_run.log', 'SECOND_SPEC_AMEND2.md', 'SECOND_SPEC_AMEND3.md'].map((f) => '/conformance/unify/so10_forced_runs/' + f));
   const forbidden = [
     [/\/conformance\/unify\/(?!so10_forced_runs\/SECOND_SPEC\.md$)/, 'every file in conformance/unify/ except SECOND_SPEC.md'],
     [/\/lean\//, 'lean/'],

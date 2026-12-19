@@ -51,18 +51,21 @@ in the same sentence added "the read is refused if `F_min < 0.25`" with no deriv
 KEPT-READ-1 and HOP-READ-1 copied the refusal (`KEPT_READ1_STAKE.md`:85, :146; `HOP_READ1_STAKE.md`:62, :118). This
 stake's bar `z_G = c_T (30 n + 15) eps / F_min` (stake section 6) takes `F_min` as HOP-READ-1 does, "the smaller of the
 pair's two least `F` over beats 1 to 171", here over beats 1 to `T`; the rounding bound needs `F >= F_min` at every beat
-up to `t` (`NU_DOSE1_AMEND5.md`), which that `F_min` gives by its definition. The bar's validity is carried by `F_min`,
+up to `t` (`NU_DOSE1_AMEND5.md:39–40`), which that `F_min` gives by its definition. The bar's validity is carried by `F_min`,
 as frozen, at any `F_min > 0`.
 
 `T` stands as frozen: the last beat, at most 171, with `F >= 0.25` on both C1 members, and `T >= 2`. There `0.25` sets
 the window's end from the control and refuses nothing. The choice is made with C1's seen values in view: at `lambda_3`
 C1 holds at `0.938534` and `0.264706` and never crosses `0.25`, so `T = 171` and the window is HOP-READ-1's 22 to 171
 (section 6). No replacement for `T` is derived here.
+Its `0.25` is the underived number this ruling drops from the refusal; it is kept by the frozen `T` clause, outside the
+ruling, and the research lead's word on it is owed before a stage where C1 crosses it.
 
 ## 3. What G-RANGE-F checks, and its plants (fault b)
 
 G-RANGE-F reads, at each stage: `T >= 2`, and `F_min > 0` on each staked pair, C1's two members and the third pair's
-two, over beats 1 to `T`, so every bar is finite. Either failing is red and makes line C NOT-READ until an amendment. In
+two, over beats 1 to `T`, so every bar is finite. The check precedes every slope and bar, so no `ln 0` is
+taken. Either failing is red and makes line C NOT-READ until an amendment. In
 place of the frozen plant ("`T` doubled", which tests the floor and fires only where a staked series is already under
 it), two plants, each pre-checked to fire on this schedule before the gate is judged (HOP-READ-1's G-RANGE;
 M-PLANT-OBS), each convicting while the gate is green, since each acts on the planted series alone:
@@ -240,7 +243,8 @@ place with sign `+1` on a copy and `-1` on the density, and their average), `c =
   bar's validity rests on `F_min`, as frozen.
 - Disclosed: the ruling was made after `0.249302`, the third pair's `k1 = +pi/4` member's least `F` at `lambda_3`, was
   seen (section 6), and before any line C read at a strength in `(0, 1]`. It removes a refusal and selects no branch: no
-  `Delta` at a staked strength has been computed or seen.
+  `Delta` at a staked strength has been computed or seen. Its effect at `lambda_3` was known when ruled: G-RANGE-F, red on
+  `0.249302`, reads green.
 - `T` stays as frozen, chosen with C1's seen values in view (C1 never crosses `0.25`; `T = 171`).
 - The record's remedies for M-FIXED-POINT-TRAJECTORY are a stake made universal or a carrier that provably moves
   (`MISFITS.md:28`); line C reads `G` as frozen, and the level take is printed beside, deciding nothing (section 5).

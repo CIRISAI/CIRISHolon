@@ -202,7 +202,7 @@ Run long jobs under `nice -n 19` with a bounded thread count, one at a time. Whe
 
 GPU jobs run one at a time under `flock` on the machine's GPU lock, each in its own process group: start at or below 75 C, stop at 83 C, kill at 85 C. Hold the lock for the device's own work.
 
-Lean: check one file at a time, from `lean/`, with `lake env lean CIRISHolon/<File>.lean`. Do not run `lake build`.
+Lean 4.14.0 with the pinned Mathlib is installed on this Mac through elan (`export PATH=$HOME/.elan/bin:$PATH`). Check one file at a time, from `lean/`, with `lake env lean CIRISHolon/<File>.lean`; build a module's dependencies with `lake build CIRISHolon.<Module>` when needed. Never run `lake update`. Run one Lean process at a time: a heavy file such as `SO10ForcedDraft.lean` needs about 7 GB. CI builds the whole library.
 
 Work in a git worktree, not the main checkout: other sessions keep work in progress there.
 

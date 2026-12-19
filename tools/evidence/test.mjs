@@ -651,6 +651,7 @@ test("pictures: red, amber and green are used for strength marks only, each doub
   assert.deepEqual(ragLeaks(svg), []);
   for (const L of ["G", "A", "R"]) assert.match(svg, new RegExp(`data-s="${L}"[^>]*>(?:<[^>]+>)*?<text[^>]*>${L}</text>|>${L}</text>`));
   assert.match(svg, />KEY</);
+  assert.match(svg, /G green: proved, or proved and identified/);
   assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(svg)); // nothing below 16 px
   const lane = lanePicture(v, v.lanes.length ? v.lanes[0].name : "x", laneOf(v), { drawn: "fixture" });
   if (!lane.missing) assert.deepEqual(ragLeaks(lane.svg), []);

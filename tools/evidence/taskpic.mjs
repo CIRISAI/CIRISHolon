@@ -57,7 +57,7 @@ function badge(o, x, y, rag, identified) {
 
 function keySvg(o, x, y, w, drawn, extra = []) {
   const items = [
-    ["rag", "G", "G green: proved"],
+    ["rag", "G", "G green: proved, or proved and identified"],
     ["rag", "A", "A amber: thin, amended, or against"],
     ["rag", "R", "R red: owed, or nothing on record"],
     ["grey", null, "– grey: identified, nothing proved"],

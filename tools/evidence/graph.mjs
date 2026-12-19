@@ -14,7 +14,7 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
-//   --qualifies-proposal  a proposal, not applied: legs weighed with "qualifies" from a proved or run result as support with scope, before and after
+//   --against-compare  the legs under the against rule of 2026-12-19 beside the rule before it (qualifies against, drafts weighed)
 //   --milestones       M1 to M4 by code: tasks, run, met, startable now, blocked and by what, ledger rows, next three on the critical chain
 //   --tree [LABEL=]DIR repeatable (LABEL may hold a slash): the first is the tree for Lean, the ledger and the stores; every one is read for runs (results of frozen stakes)
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
@@ -53,7 +53,7 @@ import { build } from "./chains.mjs";
 import { buildShort, renderShort, renderStep } from "./short.mjs";
 import { buildPath, renderPath, parsePlan, buildPlan, setIdLetters } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
-import { buildLegs, renderWeak, ORDER } from "./legs.mjs";
+import { buildLegs, renderWeak, ORDER, LEG_RULES } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
@@ -77,6 +77,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const hexOf = (d) => (typeof d === "string" ? d.replace(/^sha-256:/, "") : d && d.value ? d.value : null);
 const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 }).trim(); } catch { return null; } };
+const uniq = (a) => [...new Set(a)];
 const W = 100;
 const wrap = (text, indent = "", hang = indent + "  ") => {
   const words = String(text).split(/\s+/); const out = []; let line = indent;
@@ -510,7 +511,7 @@ function main(argv) {
     else if (a === "--down") { if (argv[i + 1] && LEVELS.includes(argv[i + 1])) o.level = argv[++i]; else if (argv[i + 1] && !argv[i + 1].startsWith("--")) o.downNode = argv[++i]; else o.level = "experiments"; }
     else if (a === "--goals") o.q = "goals";
     else if (a === "--milestones") o.q = "milestones";
-    else if (a === "--qualifies-proposal") { o.q = "weak"; o.qualifiesProposal = true; }
+    else if (a === "--qualifies-proposal" || a === "--against-compare") { o.q = "weak"; o.qualifiesProposal = true; }
     else if (a === "--tree") { const x = argv[++i]; const k = x.indexOf("="); (o.trees = o.trees || []).push(k > 0 && fs.existsSync(x.slice(k + 1)) ? { label: x.slice(0, k), dir: path.resolve(x.slice(k + 1)) } : { label: null, dir: path.resolve(x) }); }
     else if (a === "--papers") o.q = "papers";
     else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
@@ -699,23 +700,22 @@ function main(argv) {
     if (o.json) q = { ...q, legs: q.legs.map(({ downstreamTasks, ...l }) => l) };
     t = (_ix, W) => renderWeak(W, { all: o.all, runs: runsOf() });
     if (o.qualifiesProposal) {
-      // a proposal, not applied: the legs weighed again with "qualifies" from a proved or run result as support with scope
-      const W1 = buildLegs({ C, m, v, tree, forward, config: { ...config, legs: { ...(config.legs || {}), qualifies_support: true } } });
-      const after = new Map(W1.legs.map((l) => [l.claim, l]));
-      const linkOf = (from, to) => [...m._g.rec.values()].find((r) => r.type === "link" && r.relation === "qualifies" && r.from && r.from.record === from && r.to && r.to.record === to);
-      const W0 = q; const qa = W0.legs.filter((l) => l.qualifiesAgainst.length);
+      // the rule of 2026-12-19 against the rule before it: qualifies counted against, drafts and bare choices weighed
+      const W0 = buildLegs({ C, m, v, tree, forward, config: { ...config, legs: { ...(config.legs || {}), qualifies_support: false, set_aside_drafts: false } } });
+      const W1 = q; const after = new Map(W1.legs.map((l) => [l.claim, l]));
+      const linkOf = (from, to) => [...m._g.rec.values()].find((r) => r.type === "link" && ["qualifies", "corrects", "contradicts"].includes(r.relation) && r.from && r.from.record === from && r.to && r.to.record === to);
+      const qa = W0.legs.filter((l) => l.qualifiesAgainst.length || (after.get(l.claim) || {}).setAside && after.get(l.claim).setAside.length);
       t = () => {
-        const L = [`PROPOSAL, NOT APPLIED: "corrects" and "contradicts" count against; "qualifies" from a proved or run result (its record grounds on a Lean proof or a run) counts as support with scope, its scope clause printed. Legs on the route to ${v.target}: ${W0.legs.length}.`,
-          `TODAY ${qa.length} legs count a "qualifies" link against (${qa.reduce((n, l) => n + l.qualifiesAgainst.length, 0)} links):`];
+        const L = [`AGAINST, THE RULE OF 2026-12-19 BESIDE THE RULE BEFORE IT: ${LEG_RULES.find((r) => r[0] === "against")[1]}. Legs on the route to ${v.target}: ${W1.legs.length}. Superseded experiments: ${W1.supersededExperiments.join(", ") || "none"}.`,
+          `${W0.legs.filter((l) => l.qualifiesAgainst.length).length} legs counted a "qualifies" link against before (${W0.legs.reduce((n, l) => n + l.qualifiesAgainst.length, 0)} links); links set aside now: ${W1.legs.reduce((n, l) => n + l.setAside.length, 0)}; qualifies now support with scope: ${W1.legs.reduce((n, l) => n + l.scoped.length, 0)}.`];
         for (const l of qa) {
           const a = after.get(l.claim);
-          L.push(`  ${l.claim} → ${l.tasks.join(", ")}: ${l.colour} → ${a ? a.colour : "?"}${l.colour === (a && a.colour) ? " (unchanged)" : ""}${a && a.colour !== l.colour ? ` [${a.why}]` : ""}`);
-          for (const x of l.qualifiesAgainst) {
-            const mm = /(?:^|: )(\S+) qualifies (\S+)/.exec(x); const lk = mm ? linkOf(mm[1], mm[2]) : null;
-            const sc = a && a.scoped.includes(x);
-            L.push(`    ${sc ? "support with scope" : "still against (not from a proved or run result)"}: ${x}${lk && lk.because ? ` | scope: ${cut(lk.because, 220)}` : ""}`);
+          L.push(`  ${l.claim} → ${l.tasks.join(", ")}: ${l.colour} → ${a ? a.colour : "?"}${a && a.colour !== l.colour ? ` [${a.why}]` : " (unchanged)"}`);
+          for (const x of uniq([...l.qualifiesAgainst, ...(a ? a.setAside : [])])) {
+            const mm = /(?:^|: )(\S+) (qualifies|corrects|contradicts) (\S+)/.exec(x); const lk = mm ? linkOf(mm[1], mm[3]) : null;
+            const how = a && a.setAside.includes(x) ? "set aside (superseded draft or bare choice)" : a && a.scoped.includes(x) ? "support with scope" : "against";
+            L.push(`    ${how}: ${x}${lk && lk.because ? ` | scope: ${cut(lk.because, 200)}` : ""}`);
           }
-          if (l.untiedTheorems.length) L.push(`    theorem named that the trees given lack: ${l.untiedTheorems.join(", ")}`);
         }
         const counts = (W) => { const c = {}; for (const l of W.legs) c[l.colour] = (c[l.colour] || 0) + 1; return ORDER.map((k) => `${c[k] || 0} ${k}`).join(", "); };
         L.push(`COLOURS BEFORE: ${counts(W0)}`, `COLOURS AFTER:  ${counts(W1)}`);

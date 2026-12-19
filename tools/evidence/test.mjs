@@ -1255,3 +1255,35 @@ test("legs, a proposal: 'qualifies' from a proved or run result is support with 
   assert.equal(weighLeg(D2, { qualifiesSupport: true, isResult: () => true }).colour, "thick green");
   assert.equal(weighLeg(D2, { qualifiesSupport: true, isResult: () => false }).colour, "amber, against");
 });
+
+// ------------------------------------------------------------------ the against rule applied; superseded drafts; a read recorded in an amendment
+import { supersession } from "./legs.mjs";
+
+test("legs: qualifies from a proof or run is support with scope; corrects counts against; a superseded draft's or a bare choice's link weighs nothing", () => {
+  const D = { claim: { class: "derived", against: ["r.proof qualifies c", "old.choice corrects c"] }, proof: { theorems: [{ theorem: "F.t", at: "F.lean:1", inputs: [] }], ruled: [] }, evidence: [], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } };
+  const w0 = weighLeg(D, { qualifiesSupport: true, isResult: (id) => id === "r.proof" });
+  assert.equal(w0.colour, "amber, against");                 // corrects still counts
+  const w1 = weighLeg(D, { qualifiesSupport: true, isResult: (id) => id === "r.proof", setAside: (id) => id === "old.choice" });
+  assert.equal(w1.colour, "thick green");
+  assert.deepEqual([w1.scoped, w1.setAside], [["r.proof qualifies c"], ["old.choice corrects c"]]);
+  assert.match(w1.why, /1 qualifies from a proved or run result: support with scope/);
+  // supersession: draft 1 not frozen, the frozen stake 2's head says it replaces draft 1 by name
+  const st = path.join(root, "supersede");
+  w(path.join(st, "c/X_STAKE.md"), "# X: draft 1\n\nDRAFT 1. Not frozen.\n");
+  w(path.join(st, "c/X_STAKE_2.md"), "# X: draft 2. FROZEN 2026-12-19\n\nNo one has reviewed it. It replaces draft 1 (`c/X_STAKE.md` at 658e11b1), which the readers refused.\n");
+  w(path.join(st, "c/Y_STAKE.md"), "# Y. Frozen 2026-12-02, before any run.\n");
+  w(path.join(st, "c/Z_STAKE.md"), "# Z\n\nWritten before any instrument. The keystone under `c/Y_STAKE.md`.\n");
+  const rec = (e, kind, stake) => ({ _experiment: e, kind, grounds: [{ role: "source", ref: { place: { path: stake } } }] });
+  const S = supersession([rec("e1", "choice", "c/X_STAKE.md"), rec("e1", "question", "c/X_STAKE.md"), rec("e2", "choice", "c/X_STAKE_2.md"), rec("e3", "choice", "c/Z_STAKE.md"), rec("e4", "choice", "c/Y_STAKE.md")], st);
+  assert.deepEqual([...S.supersededExp], ["e1"]);            // Z is named by no frozen stake as replaced
+});
+
+test("runs: an independent read recorded in an amendment beside the stake counts; one before any read does not", () => {
+  const gt = runTree(path.join(root, "amendread"));
+  w(path.join(gt, "conformance/u/D1_AMEND1.md"), "# D1, amendment 1: gate faults found by an independent reader, before any read\n");
+  assert.equal(runsInTree(gt, "x")[0].independent.length, 0);
+  w(path.join(gt, "conformance/u/D1_AMEND2.md"), "# D1, amendment 2: what the result holds (wording after an independent reading; no answer changed)\n");
+  const r = runsInTree(gt, "x")[0];
+  assert.equal(r.independent.length, 1);
+  assert.match(r.independent[0].heading, /^D1_AMEND2\.md:1: D1, amendment 2: what the result holds \(wording after an independent reading/);
+});

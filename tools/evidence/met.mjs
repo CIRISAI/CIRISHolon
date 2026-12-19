@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const MET_RULES = {
-  met: "MET: RUN, the results carry the independent read, and every clause of the plan row is tied in met.json and every tie checks; else the task stays RUN and each clause not covered prints as OWED with its words",
+  met: "RUN, the results carry the independent read, and every clause of the plan row is tied in met.json and every tie checks; else the task stays RUN and each clause not covered prints as OWED with its words",
   clause: "a clause is the row's own words: it must occur in the plan row (whitespace and code marks aside), or it is OWED as not in the row",
   lean: "lean/CIRISHolon/F.lean#name: a declaration (theorem, lemma, def, abbrev, structure, inductive, instance) of that name in F.lean in the first tree given that holds F.lean, with no sorry in its code (comments stripped) up to the next declaration",
   root: "root:lean/CIRISHolon/F.lean: F.lean is imported by lean/CIRISHolon.lean of the tree that holds it, and its code holds no sorry",

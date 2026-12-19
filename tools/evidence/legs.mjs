@@ -15,7 +15,7 @@
 // Width within a colour: the number of different experiments under the leg, capped.
 import fs from "node:fs";
 import path from "node:path";
-import { drill, leanIndex, binders } from "./clusters.mjs";
+import { drill, leanIndex, binders, leanTreesOf } from "./clusters.mjs";
 import { theoremOf } from "./graph.mjs";
 import { loadPage2, identificationOf } from "./chain2.mjs";
 
@@ -28,7 +28,26 @@ export const LEG_RULES = [
   ["red", "owed, or nothing on record under it (no theorem named, no record, no derivation document)"],
   ["grey", "an identification or a ruling with nothing proved under it: it is the claim, neither weak nor strong"],
   ["proved and identified", "the proved half carries the weight (drawn thick green, tagged id); the reading is named and owned by a task"],
+  ["against", "corrects and contradicts count against; qualifies from a record grounding on a Lean proof or a run is support with scope; a link from a record of a superseded draft (its plan stake not frozen, and a frozen stake's head says it replaces or supersedes it) or from a choice with no proof or run behind it weighs nothing"],
 ];
+
+// superseded drafts (see the against rule): records -> the experiments whose plan stake a frozen stake replaces
+export function supersession(records, tree) {
+  const stakeOfExp = new Map();
+  { const votes = new Map(), plans = new Map();
+    for (const r of records) { if (!r._experiment || !["choice", "question", "definition"].includes(r.kind)) continue; plans.set(r._experiment, (plans.get(r._experiment) || 0) + 1);
+      const ps = new Set((r.grounds || []).filter((g) => g.role === "source").map((g) => g.ref && g.ref.place && g.ref.place.path).filter((p) => p && /STAKE[\w.-]*\.md$/.test(p)));
+      for (const p of ps) { const k = r._experiment; if (!votes.has(k)) votes.set(k, new Map()); votes.get(k).set(p, (votes.get(k).get(p) || 0) + 1); } }
+    for (const [e, vm] of votes) { const [p, n] = [...vm].sort((a, b) => b[1] - a[1])[0]; if (n * 2 >= plans.get(e)) stakeOfExp.set(e, p); } }
+  // a stake's heads in every tree given (a branch can hold a later, frozen copy)
+  const headsOf = (p) => leanTreesOf(tree).map((t) => path.join(t, p)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8").split("\n").slice(0, 20).join("\n"));
+  const isFrozen = (h) => { const t = h.split("\n").slice(0, 15).join("\n"); return /\bFROZEN\b/.test(t) || /(^|\.\s+|\n)Frozen\b/.test(t) || /^status:\s*Frozen\b/m.test(t); };
+  const frozenStakes = [...new Set(stakeOfExp.values())].filter((p) => headsOf(p).some(isFrozen));
+  const replaces = (q, p) => { const b = path.basename(p); return headsOf(q).filter(isFrozen).some((h) => h.replace(/\s+/g, " ").split(/(?<=\.)\s+(?=[A-Z])/).some((sent) => sent.includes(b) && /\breplaces?\b|\bsupersede/i.test(sent))); };
+  const supersededStake = (p) => { const hs = headsOf(p); if (!hs.length || hs.some(isFrozen)) return false; return frozenStakes.some((q) => q !== p && replaces(q, p)); };
+  const supersededExp = new Set([...stakeOfExp].filter(([, p]) => supersededStake(p)).map(([e]) => e));
+  return { supersededExp, stakeOfExp };
+}
 
 // D: the claim drilled (its own grounds) plus D.ties, what is tied to it (tiesOf below)
 export function weighLeg(D, opts = {}) {
@@ -62,11 +81,14 @@ export function weighLeg(D, opts = {}) {
     ties: { ...count({ th: tieThm, rec: support, der: T.derivations.length }), against: T.against.length, other: T.other, background: T.background },
   };
   const against0 = [...D.claim.against.filter((a) => !/^disagree:/.test(a)), ...T.against, ...support.flatMap((e) => (e.against || []).map((a) => `${e.record}: ${a}`))];
-  // a PROPOSAL, off unless opts.qualifiesSupport (--qualifies-proposal): a "qualifies" link from a proved or run
-  // result (its record grounds on a Lean proof or a run) narrows scope without contradicting: support with scope
+  // "corrects" and "contradicts" count against; a "qualifies" link from a proved or run result (its record grounds on a
+  // Lean proof or a run) narrows scope without contradicting: support with scope, its scope printed (ruled 2026-12-19).
+  // A link from a record of a superseded draft, or from a choice with no proof or run behind it, weighs nothing.
   const isScope = (a) => { const m = /(?:^|: )(\S+) qualifies /.exec(a); return !!(opts.qualifiesSupport && m && opts.isResult && opts.isResult(m[1])); };
-  const scoped = uniq(against0.filter(isScope));
-  const against = against0.filter((a) => !isScope(a));
+  const fromOf = (a) => { const m = /(?:^|: )(\S+) (?:qualifies|corrects|contradicts) /.exec(a); return m ? m[1] : null; };
+  const aside = uniq(against0.filter((a) => opts.setAside && fromOf(a) && opts.setAside(fromOf(a))));
+  const scoped = uniq(against0.filter((a) => !aside.includes(a) && isScope(a)));
+  const against = against0.filter((a) => !aside.includes(a) && !isScope(a));
   const disagree = [...D.claim.against.filter((a) => /^disagree:/.test(a)), ...support.flatMap((e) => (e.near && e.near.disagree || []).map((d) => `disagree: ${d}`))];
   let colour, why, by = null;
   const nothing = !named && !recs.length && !leanIn.length && !derivs;
@@ -105,7 +127,8 @@ export function weighLeg(D, opts = {}) {
       why = r.join("; ") || `class ${cls}`;
     }
   }
-  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), scoped, qualifiesAgainst: uniq(against0.filter((a) => / qualifies /.test(a))), untiedTheorems: [...ownThm, ...tieThm].filter((t) => !t.at).map((t) => t.theorem), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
+  if (scoped.length) why = `${why}; ${scoped.length} qualif${scoped.length === 1 ? "ies" : "y"} from a proved or run result: support with scope`;
+  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), scoped, setAside: aside, qualifiesAgainst: uniq(against0.filter((a) => / qualifies /.test(a))), untiedTheorems: [...ownThm, ...tieThm].filter((t) => !t.at).map((t) => t.theorem), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
 }
 
 // what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
@@ -198,6 +221,11 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   for (const r of m._g.rec.values()) if (r.type === "use" && r.id.startsWith(pfx)) { const k = new RegExp(`^${pfx.replace(/\./g, "\\.")}r(\\d+)\\.`).exec(r.id); if (!k) continue; for (const leg of legOfRetie.get(k[1]) || []) { if (!reties.has(leg)) reties.set(leg, []); reties.get(leg).push(r); } }
   // a record is a proved or run result when it grounds on a Lean proof or a run
   const isResult = (rid) => { const r = m._g.rec.get(rid); return !!(r && (r.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || "")))); };
+  // superseded drafts: an experiment whose plan stake (the stake its own choice, question and definition records name as
+  // source, for at least half of them) is not frozen, while a frozen stake's head says in one sentence that it replaces
+  // or supersedes that stake by name; and choice records with no proof or run behind them
+  const { supersededExp } = supersession(m._g.rec.values(), tree);
+  const setAside = (rid) => { const r = m._g.rec.get(rid); if (!r) return false; if (r._experiment && supersededExp.has(r._experiment)) return true; return r.kind === "choice" && !isResult(rid); };
   const legs = [];
   for (const id of claims) {
     const D0 = drill(C, m, { claim: id, tree, forward, cfg });
@@ -210,7 +238,7 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
       waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
     D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties });
     D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
-    const w = weighLeg(D, { cfg, cap: cfg.width_cap || 6, qualifiesSupport: !!cfg.qualifies_support, isResult });
+    const w = weighLeg(D, { cfg, cap: cfg.width_cap || 6, qualifiesSupport: cfg.qualifies_support !== false, isResult, setAside: cfg.set_aside_drafts === false ? null : setAside });
     const dt = down(tasks);
     const downstreamLegs = claims.filter((c) => c !== id && (byId.get(c).grounds || []).some((g) => g.role === "rests_on" && g.ref && g.ref.record === id)).length;
     legs.push({ claim: id, says: s.says, line: D0.claim.line, class: D0.claim.class, tasks, next: uniq(tasks.flatMap((t) => succ.get(t) || [])), ...w, tied: D.ties.statements, downstream: { tasks: dt.size, legs: downstreamLegs }, downstreamTasks: [...dt], help: helpOf(id, D0.claim.line) });
@@ -224,7 +252,7 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   const page = loadPage2(tree, config.chain2 || {});
   if (page) for (const l of legs) if (l.identified || l.colour === "grey") { const r = identificationOf(page, l); if (r) l.identification = { field: r.field, test: r.test, owner: r.gantt, page: page.page }; }
   const provedIdentified = legs.filter((l) => l.identified).length;
-  return { target: v.target, legs, counts, provedIdentified, page: page ? page.page : null, helpFile: help ? cfg.weak_links || "weak_links.json" : null, rules: LEG_RULES };
+  return { supersededExperiments: [...supersededExp].sort(), target: v.target, legs, counts, provedIdentified, page: page ? page.page : null, helpFile: help ? cfg.weak_links || "weak_links.json" : null, rules: LEG_RULES };
 }
 
 export function renderWeak(W, { all = false, top = 40, runs = null } = {}) {

@@ -86,5 +86,11 @@
   "audit": "conformance/unify/END_TO_END_AUDIT_M4.md",
   "evaluation": "steelman_evaluation.json",
   "gantt": "GANTT.md"
+ },
+ "path": {
+  "about": "the plan's route to a milestone; the tool's first view",
+  "plan": "GANTT.md",
+  "target": "M4",
+  "reevaluation": "gantt_reevaluation.json"
  }
 }

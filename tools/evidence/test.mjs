@@ -9,6 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
+import { parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
 
@@ -357,6 +358,49 @@ test("--short: two sources' classes that disagree are both shown", () => {
 test("--short: a tree with no page says so", () => {
   const v = buildShort({ tree: path.join(root, "tree"), ix, config: sconfig, forward });
   assert.match(renderShort(v)[0], /^No short chain/);
+});
+
+// ------------------------------------------------------------------ the path to a milestone
+
+const planText = (extra = "") => [
+  "# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+  "| M1 · First | 2 | C1, C2 | the first. |", "| M2 · Second | 4 | D1–D3 | the second. M2 takes the part D2b. |", "",
+  "**Common read = C1 → D1.** Shared.", "",
+  "**Startable now:** C1 and D2a; under way, D3. Under way ahead of a prerequisite: D2b before D2a.", "",
+  "| Tasks | Requires | Deliverable |", "|---|---|---|",
+  "| C1 | — | Start. |", "| C2 | C1 | Second. |",
+  "| D2a, D2b | —; D2a | A part with its own requirement, and one after it. |",
+  "| D1 | C2, D2 | Needs both parts of D2. |",
+  "| D3 | Common read | Through the common read. **Part done:** something. |",
+  ...extra.split("\n").filter(Boolean), ""].join("\n");
+
+test("--path: layers, the critical chain, milestones, and a lettered part with its own requirement", () => {
+  const ptree = path.join(root, "plan1"); w(path.join(ptree, "GANTT.md"), planText());
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  assert.deepEqual(v.layersOut.map((l) => l.tasks), [["C1", "D2a"], ["C2", "D2b"], ["D1"], ["D3"]]);
+  assert.equal(v.layers, 4);
+  assert.deepEqual(v.critical.map((t) => t.id).slice(-2), ["D1", "D3"]);
+  assert.equal(v.chainsOfMaxLength, 2); // C1 → C2 → D1 → D3 and D2a → D2b → D1 → D3
+  assert.deepEqual(v.milestones.map((m) => [m.id, m.layer]), [["M1", 2], ["M2", 4]]);
+  assert.deepEqual(v.all.find((t) => t.id === "D2b").requires, ["D2a"]);
+  assert.deepEqual(v.all.find((t) => t.id === "D1").requires, ["C2", "D2a", "D2b"]);
+  assert.deepEqual(v.startable.computed, ["C1", "D2a"]);
+  assert.deepEqual(v.startable.plan, ["C1", "D2a"]);
+  assert.deepEqual(v.ahead.computed, ["D3"]);
+  assert.deepEqual(v.ahead.plan, ["D2b"]);
+  assert.deepEqual(v.warnings, []);
+  assert.equal(v.commonRead.check.notInTable.length, 0);
+  const t = renderPath(v);
+  assert.ok(t.length <= 50);
+  assert.match(t.join("\n"), /4 LAYERS/);
+});
+
+test("--path: a cycle and a missing id are warned about", () => {
+  const P = buildPlan(parsePlan(planText("| E1 | E2, G9 | One way. |\n| E2 | E1 | The other way. |")));
+  assert.ok(P.warnings.some((x) => /E1 requires G9, which has no row/.test(x)));
+  const L = planLayers(P, ["E1"]);
+  assert.equal(L.cycles.length, 1);
+  assert.match(L.cycles[0], /E1 → E2 → E1|E2 → E1 → E2/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

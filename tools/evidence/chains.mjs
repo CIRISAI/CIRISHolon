@@ -129,7 +129,60 @@ function treeFiles(tree) {
 
 // ---------------------------------------------------------------- the build
 
-export function build({ store, tree, config, studyGit = { commit: null }, treeGit = { commit: null } }) {
+// The places an "at" names, in order. Forms seen: "<repo> <commit> <path>", "<path>", "<path> at <commit>, section 2",
+// "<path> at <commit>; the same bytes as <path> at <commit>", "<path>, not committed; copied to <dir>/".
+export function placesOfAt(at) {
+  const s = String(at || "").trim();
+  const t = s.split(/\s+/);
+  if (t.length >= 3 && /^[0-9a-f]{7,40}$/.test(t[1]) && /\//.test(t[0])) return [{ path: t.slice(2).join(" "), commit: t[1] }];
+  const out = [];
+  const re = /([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*\/?)/g;
+  let m, lastFile = null;
+  const toks = [];
+  while ((m = re.exec(s))) toks.push({ tok: m[1], end: re.lastIndex });
+  for (let i = 0; i < toks.length; i++) {
+    const tok = toks[i].tok;
+    const isDir = tok.endsWith("/") && tok.includes("/");
+    const isFile = !isDir && /\.[A-Za-z0-9]+$/.test(tok) && (tok.includes("/") || /\.(md|json|jsonl|tsv|txt|log|wat|wasm|rs|lean|mjs|sh|toml|wgsl|csv)$/.test(tok));
+    if (!isFile && !isDir) continue;
+    const after = s.slice(toks[i].end, toks[i].end + 14);
+    const c = /^\s+at\s+([0-9a-f]{7,40})\b/.exec(after);
+    if (isFile) { out.push({ path: tok, commit: c ? c[1] : null }); lastFile = tok; }
+    else if (lastFile) out.push({ path: tok + path.basename(lastFile), commit: c ? c[1] : null });
+  }
+  // "P and Q at C": a commit after the last path applies to the ones before it that have none
+  const lastC = [...out].reverse().find((x) => x.commit);
+  for (const x of out) if (!x.commit && lastC && out.indexOf(x) < out.indexOf(lastC) && /\band\b/.test(s)) x.commit = lastC.commit;
+  return out;
+}
+
+// The forward store: <root>/<experiment>/records/*.json, each experiment with an optional cited/ folder of
+// copied older records. A copy is counted only where no store holds the record itself.
+export function loadForward(root) {
+  const out = { root, experiments: [], records: [], cited: [] };
+  if (!root || !exists(root)) return out;
+  for (const d of fs.readdirSync(root).sort()) {
+    const rd = path.join(root, d, "records");
+    if (!exists(rd) || !fs.statSync(rd).isDirectory()) continue;
+    out.experiments.push(d);
+    for (const f of fs.readdirSync(rd).sort()) {
+      if (!f.endsWith(".json")) continue;
+      const buf = fs.readFileSync(path.join(rd, f));
+      out.records.push({ ...JSON.parse(buf.toString("utf8")), _digest: sha256(buf), _field: "forward", _experiment: d, _file: `${d}/records/${f}` });
+    }
+    const cd = path.join(root, d, "cited");
+    for (const f of exists(cd) ? fs.readdirSync(cd).sort() : []) {
+      if (!f.endsWith(".json")) continue;
+      const buf = fs.readFileSync(path.join(cd, f));
+      out.cited.push({ ...JSON.parse(buf.toString("utf8")), _digest: sha256(buf), _field: "cited copy", _citedIn: d, _file: `${d}/cited/${f}` });
+    }
+  }
+  return out;
+}
+
+const repoTop = (dir) => { try { return execFileSync("git", ["-C", dir, "rev-parse", "--show-toplevel"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
+
+export function build({ store, tree, config, forward = null, studyGit = { commit: null }, treeGit = { commit: null } }) {
   const fields = [loadField(store, path.basename(store))];
   for (const a of config.also || []) { const d = path.resolve(store, a); if (exists(path.join(d, "store"))) fields.push(loadField(d, path.basename(d))); }
   const studyRoot = findStudyRoot(store);
@@ -141,12 +194,24 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
     for (const [id, e] of f.experiments) exps.set(id, e);
     for (const x of f.files) fileByDigest.set(hexOf(x.digest), { ...x, _field: f });
   }
+  const fwd = loadForward(forward);
+  const fwdRepo = forward ? repoTop(forward) : null;
+  const dupes = [];
+  for (const r of fwd.records) { if (rec.has(r.id)) dupes.push(r.id); else rec.set(r.id, r); }
+  const citedCount = { copies: fwd.cited.length, heldByAStore: 0, onlyAsCopy: 0, differ: 0 };
+  for (const r of fwd.cited) {
+    const held = rec.get(r.id);
+    if (held && !held._cited) { citedCount.heldByAStore++; if (held._digest !== r._digest) citedCount.differ++; continue; }
+    if (held) continue; // the same copy cited from two experiments
+    citedCount.onlyAsCopy++;
+    rec.set(r.id, { ...r, _cited: true });
+  }
   const statements = [...rec.values()].filter((r) => r.type === "statement");
   const cmpBy = new Map(), linkBy = new Map(), useBy = new Map(), usesByTask = new Map();
   const taskRe = new RegExp(config.task_pattern);
   for (const r of rec.values()) {
     if (r.type === "comparison") push(cmpBy, r.statement.record, r);
-    if (r.type === "link") { push(linkBy, r.from.record, r); push(linkBy, r.to.record, r); }
+    if (r.type === "link") { if (r.from.record) push(linkBy, r.from.record, r); if (r.to.record) push(linkBy, r.to.record, r); }
     if (r.type === "use") {
       const m = taskRe.exec(r.task || "");
       r._task = m ? m[1] : null;
@@ -194,6 +259,46 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
     return h;
   };
   const check = (p, digest) => { const h = inTree(p); return { path: p, digest, state: h === null ? "missing" : h === digest ? "match" : "changed" }; };
+  // a file named by digest with an "at" (either "<repo> <commit> <path>" or a path): where its bytes are today
+  const fwdHash = new Map();
+  const inFwd = (p) => {
+    if (!fwdRepo || !p) return null;
+    if (fwdHash.has(p)) return fwdHash.get(p);
+    const abs = path.join(fwdRepo, p);
+    const h = exists(abs) && fs.statSync(abs).isFile() ? sha256(fs.readFileSync(abs)) : null;
+    fwdHash.set(p, h);
+    return h;
+  };
+  const pathOfAt = (at) => (placesOfAt(at)[0] || { path: String(at || "").trim() }).path;
+  // when the bytes are in neither tree, look at the commit the ref names (git objects only, read only)
+  const atHash = new Map();
+  const atCommitHash = (commit, p) => {
+    const k = commit + ":" + p;
+    if (atHash.has(k)) return atHash.get(k);
+    let h = null;
+    for (const dir of [tree, fwdRepo]) {
+      if (!dir || h) continue;
+      try { h = sha256(execFileSync("git", ["-C", dir, "show", `${commit}:${p}`], { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 30 })); } catch { /* not there */ }
+    }
+    atHash.set(k, h);
+    return h;
+  };
+  // every place an "at" names is tried in turn: the tree, the forward worktree, then the commit it names
+  const checkFile = (digest, at) => {
+    const cands = placesOfAt(at);
+    if (!cands.length) return { path: String(at || ""), digest, state: "missing", where: null };
+    let first = null;
+    for (const { path: p, commit } of cands) {
+      const ht = inTree(p), hf = inFwd(p);
+      if (ht === digest) return { path: p, digest, commit, state: "match", where: "tree" };
+      if (hf === digest) return { path: p, digest, commit, state: "match", where: "forward" };
+      const hc = commit ? atCommitHash(commit, p) : null;
+      const r = { path: p, digest, commit, where: ht !== null ? "tree" : hf !== null ? "forward" : hc !== null ? `commit ${commit.slice(0, 8)}` : null,
+        state: hc === digest ? (ht === null && hf === null ? "match at its commit only" : "match at its commit, changed since") : ht === null && hf === null && hc === null ? (commit ? "missing (its commit is not here either)" : "missing") : "changed" };
+      if (!first || (first.state !== r.state && /^match/.test(r.state))) first = /^match/.test(r.state) || !first ? r : first;
+    }
+    return first;
+  };
 
   // claims.json rows, a ground of another kind: noted only
   const claimPaths = new Set();
@@ -201,6 +306,8 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
   if (exists(cp)) { try { for (const p of Object.values(readJson(cp).names || {})) claimPaths.add(p); } catch { /* unreadable */ } }
 
   const expOf = (s) => {
+    if (s._experiment) return { digest: null, id: s._experiment, exp: null };
+    if (s._cited) return { digest: null, id: null, exp: null };
     const run = (s.grounds || []).find((g) => g.role === "run");
     const d = run && run.ref && run.ref.file ? hexOf(run.ref.file) : null;
     const f = d ? fileByDigest.get(d) : null;
@@ -212,6 +319,7 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
   const chains = new Map();
   for (const s of statements) {
     const { digest: runDigest, id: expId, exp } = expOf(s);
+    if (s._cited) continue;
     stmtExp.set(s.id, expId);
     const src = (s.grounds || []).find((g) => g.role === "source");
     const place = src && src.ref && src.ref.place ? src.ref.place : null;
@@ -230,7 +338,16 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
       grounds.push({ role: "source", what: `${place.path}, ${place.at}, at ${String(place.commit).slice(0, 8)}`, state: c.state });
       if (reportDigest) evidence.push({ kind: "report", ...c });
     }
-    for (const g of s.grounds || []) if (!["run", "source"].includes(g.role)) grounds.push({ role: g.role, what: JSON.stringify(g.ref), state: g.role === "rests_on" ? (rec.has(g.ref.record) ? "present" : "missing") : "" });
+    for (const g of s.grounds || []) {
+      if (g.role === "run" && runDigest) continue;
+      if (g.role === "source" && place && !s._experiment) continue;
+      const ref = g.ref || {};
+      if (ref.record) grounds.push({ role: g.role, what: `record ${ref.record}`, record: ref.record, state: !rec.has(ref.record) ? "missing" : rec.get(ref.record)._cited ? "held as a cited copy" : "held" });
+      else if (ref.file) { const c = checkFile(hexOf(ref.file), ref.at); grounds.push({ role: g.role, what: `${c.path} (${hexOf(ref.file).slice(0, 12)})`, state: /^missing/.test(c.state) ? "missing" : c.state }); evidence.push({ kind: g.role, ...c }); }
+      else if (ref.place) grounds.push({ role: g.role, what: `${ref.place.path}, ${ref.place.at}, at ${String(ref.place.commit).slice(0, 8)}`, place: ref.place, state: inTree(ref.place.path) !== null || inFwd(ref.place.path) !== null ? "present" : "missing" });
+      else if (ref.row) grounds.push({ role: g.role, what: `row ${hexOf(ref.row) || JSON.stringify(ref.row)}`, state: "pending" });
+      else grounds.push({ role: g.role, what: JSON.stringify(ref), state: "" });
+    }
     for (const pl of exp && Array.isArray(exp.expected) ? exp.expected : []) if (pl.plan && pl.sha256) evidence.push({ kind: "plan", before: pl.before_the_report, ...check(pl.plan, pl.sha256) });
 
     // comparisons
@@ -242,7 +359,8 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
 
     // links
     const links = (linkBy.get(s.id) || []).map((l) => {
-      const other = l.from.record === s.id ? l.to.record : l.from.record;
+      const refText = (x) => x.record || (x.place ? `${x.place.path}, ${x.place.at}, at ${String(x.place.commit).slice(0, 8)}` : x.file ? `the file ${hexOf(x.file).slice(0, 12)}` : JSON.stringify(x));
+      const other = l.from.record === s.id ? refText(l.to) : refText(l.from);
       const o = rec.get(other);
       const otherExp = o ? expOf(o).id : null;
       const towardMe = l.to.record === s.id;
@@ -263,6 +381,7 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
     const rerun = exp ? (exp.rerun && exp.rerun.missing ? { done: false, why: exp.rerun.missing } : exp.rerun ? { done: true, what: exp.rerun } : { done: false, why: "no rerun field" }) : { done: false, why: "experiment not found" };
     const rerunHolds = rerun.done && !/fail|differ|not hold/i.test(JSON.stringify(rerun.what));
     const restsOn = (s.grounds || []).filter((g) => g.role === "rests_on").map((g) => g.ref.record);
+    const restsMissing = restsOn.filter((r) => !rec.has(r));
     const recanted = recants.filter((r) => JSON.stringify(r).includes(s.id));
     const metBefore = cmps.filter((c) => c.state === "scored" && c.match === "met" && c.sealed === "before");
 
@@ -281,7 +400,7 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
     for (const l of links) if (l.against) against.push(`${l.words}: ${l.because}`);
     for (const d of disp) against.push(`waits for a person: a ${d.record}${d.clause ? ` of the rule "${d.clause}"` : d.task ? ` to task ${d.task}` : ` with ${d.a === s.id ? d.b : d.a}`}${d.first ? `, first made as ${d.first}` : ""}`);
     for (const c of cmps) if (c.sealed !== "before") against.push(`rule "${c.clause}" sealed ${c.sealed}${c.sealed === "after" ? " (tentative)" : ""}`);
-    for (const e of evidence) if (e.state !== "match") against.push(`${e.kind} ${e.path} ${e.state === "missing" ? "is missing from the tree" : "differs in the tree today from the digest the store holds"}`);
+    for (const e of evidence) if (e.state !== "match") against.push(`${e.kind} ${e.path} ${e.state === "match at its commit only" ? `is not in the tree checked; at ${String(e.commit).slice(0, 8)} its bytes match` : e.state === "match at its commit, changed since" ? `matches at ${String(e.commit).slice(0, 8)} and differs in the tree today` : /^missing/.test(e.state) ? `is missing from the tree${e.state.includes("commit") ? " and its commit is not in this clone" : ""}` : "differs in the tree today from the digest the store holds"}`);
     for (const g of grounds) if (["missing", "changed"].includes(g.state)) against.push(`${g.role} ground ${g.what} is ${g.state}`);
     if (numbers.notFound) against.push(`${plural(numbers.notFound, "number")} on its line not found in a kept file`);
 
@@ -291,7 +410,7 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
       timing: s.harvested ? `harvested ${s.harvested}, after the result${s.found ? " of " + String(s.found).slice(0, 10) : ""}: not a prediction` : "made at the time",
       experiment: expId, asked: exp ? exp.asked : null, report: place ? `${place.path}, ${place.at}` : null, line,
       grounds, evidence, comparisons: cmps, links, numbers, disputed: disp, bank: bank ? BANK.map(([k, l]) => ({ thing: l, has: bank[k] === "yes", note: bank[k + "_found"] })) : null,
-      rerun, stands: restsOn.length === 0 && recanted.length === 0 ? "stands: no rests_on ground and no recant or withdraw row names it" : `needs another look: ${restsOn.length} rests_on, ${recanted.length} recant rows`,
+      rerun, stands: recanted.length ? `needs another look: ${recanted.length} recant or withdraw rows name it` : restsMissing.length ? `needs another look: it rests on ${restsMissing.join(", ")}, which no store holds` : restsOn.length ? `stands: the ${plural(restsOn.length, "record")} it rests on are held and none is taken back` : "stands: no rests_on ground and no recant or withdraw row names it",
       row: rowBy.has(s.id) ? "an unsigned study:statement row" : waitingRow.has(s.id) ? "no row: " + waitingRow.get(s.id).join(", ") : "no row",
       claimRow: exp && (claimPaths.has(exp.report) || (Array.isArray(exp.expected) ? exp.expected : []).some((p) => claimPaths.has(p.plan))) ? "a holon:claim row in standard/rows/claims.json cites this experiment's report or plan" : null,
       keys, against,
@@ -399,8 +518,9 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
   const harvestedDays = C.map((c) => c.harvested).filter(Boolean).sort();
   const readAt = [...new Set([...exps.values()].map((e) => e.read_at).filter(Boolean))];
 
-  return {
+  const model = {
     tool: "tools/evidence/chains.mjs",
+    forward: { root: forward, experiments: fwd.experiments.length, records: fwd.records.length - dupes.length, sameIdAsAStore: dupes, cited: citedCount },
     store, tree, studyRoot,
     fields: fields.map((f) => ({ tag: f.tag, dir: f.dir, records: f.records.length, experiments: f.experiments.size, rows: f.rows.length, waiting: f.waiting.length, files: f.files.length })),
     studyCommit: studyGit.commit, treeCommit: treeGit.commit, treeDirty: treeGit.dirty, readAt,
@@ -426,6 +546,8 @@ export function build({ store, tree, config, studyGit = { commit: null }, treeGi
     sections, notHarvested: notHarvestedU,
     chains: Object.fromEntries(C.map((c) => [c.id, c])),
   };
+  Object.defineProperty(model, "_g", { enumerable: false, value: { rec, exps, fileByDigest, fields, fwd, fwdRepo, checkFile, inTree, inFwd, pathOfAt, placesOfAt, usesByTask, disputed, qfile, keyVector, order, taskView, expOf } });
+  return model;
 }
 
 // ---------------------------------------------------------------- words

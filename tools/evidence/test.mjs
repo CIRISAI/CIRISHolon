@@ -7,7 +7,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
+import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "evidence-fixture-"));
@@ -147,6 +149,145 @@ test("the page makes no external request", () => {
   const html = renderHtml(m);
   assert.doesNotMatch(html, /(src|href)=["']?(https?:)?\/\//i);
   assert.doesNotMatch(html, /@import|url\(/i);
+});
+
+// ------------------------------------------------------------------ the graph, with a forward store
+
+const fwdRepo = path.join(root, "fwd"), forward = path.join(fwdRepo, "study", "forward");
+const g = (...a) => execFileSync("git", ["-C", fwdRepo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { encoding: "utf8" }).trim();
+fs.mkdirSync(fwdRepo, { recursive: true });
+g("init", "-q");
+const st = (id, says, grounds) => ({ spec: "ciris/study/0", type: "statement", id, author: "t", held: "asserted", kind: "fact", strength: "measured",
+  found: "2026-12-18", says, about: { what: "model", name: "x" }, when: "fixture", grounds });
+const rec = (id) => ({ role: "rests_on", ref: { record: id } });
+const fx = [
+  st("fx.f1", "F1 holds.", [{ role: "run", ref: { file: { alg: "sha-256", value: exps.a.reportDigest }, at: `R/T ${"f".repeat(40)} ${exps.a.report}` } },
+    { role: "proof", ref: { place: { repo: "R/T", commit: "f".repeat(40), path: "lean/P/Spine.lean", at: "step_one, line 3" } } }]),
+  st("fx.f2", "F2 holds, on F1.", [rec("fx.f1")]),
+  st("fx.f3", "F3 holds, on F2.", [rec("fx.f2")]),
+  st("fx.f4", "F4 holds, on F3 and on a record no store holds.", [rec("fx.f3"), rec("fx.ghost")]),
+  st("fx.lone", "Tied to nothing.", []),
+  { spec: "ciris/study/0", type: "use", id: "fx.u1", author: "t", statement: { record: "fx.f1" }, task: "R GANTT.md T1a: the forward thing.", method: { missing: "none" }, role: "premise", why: "w" },
+  { spec: "ciris/study/0", type: "use", id: "fx.u4", author: "t", statement: { record: "fx.f4" }, task: "T1a", method: { missing: "none" }, role: "test", why: "w" },
+  { spec: "ciris/study/0", type: "link", id: "fx.l1", author: "t", from: { record: "fx.f2" }, relation: "supports", to: { record: "exp.a.s1" }, because: "b" },
+  { spec: "ciris/study/0", type: "comparison", id: "fx.f1.vs.r", author: "t", statement: { record: "fx.f1" }, stake: { file: { alg: "sha-256", value: exps.a.planDigest }, at: `${exps.a.plan} at ${"f".repeat(8)}` },
+    clause: "rule f", expected: "F1.", chance: { missing: "none" }, sealed: "before", sealed_by: [], runs: { planned: 1, finished: 1 }, state: "scored", match: "met" },
+];
+for (const r of fx) w(path.join(forward, "fx", "records", r.id + ".json"), JSON.stringify(r, null, 1));
+// the same older record copied into two experiments' cited/ folders
+const older = fs.readFileSync(path.join(field, "store", "records", "exp.a.s1.json"));
+w(path.join(forward, "fx", "cited", "exp.a.s1.json"), older);
+w(path.join(forward, "fy", "cited", "exp.a.s1.json"), older);
+g("add", "."); g("commit", "-q", "-m", "fx");
+const c1 = g("rev-parse", "HEAD");
+w(path.join(forward, "fy", "records", "fy.g1.json"), JSON.stringify(st("fy.g1", "G1 holds, on F4.", [rec("fx.f4")])));
+g("add", "."); g("commit", "-q", "-m", "fy");
+const gconfig = { ...config, task_pattern: "(?:^|GANTT(?:\\.md)?\\s+)([A-Z]\\d+[a-z]?)\\b" };
+const G = load({ store: field, tree, config: gconfig, forward });
+const ix = G.ix;
+const screen = (lines) => { assert.ok(lines.length <= 50, `${lines.length} lines`); return lines.join("\n"); };
+
+test("graph: a cited/ copy of a record a store holds is counted once", () => {
+  assert.equal(G.m.forward.cited.copies, 2);
+  assert.equal(G.m.forward.cited.heldByAStore, 2);
+  assert.equal(G.m.forward.cited.onlyAsCopy, 0);
+  assert.equal(G.m.counts.statements, 5 + 6);
+  assert.equal(G.E.filter((e) => e.kind === "comparison" && e.from === "exp.a.s1").length, 1);
+  const c = counts(G.m, G.E);
+  assert.equal(c.forward.nodes.record + 0 >= 6, true);
+  assert.equal(c.x.edges.use, 5);
+  assert.equal(c.forward.edges.use, 2);
+});
+
+test("graph: graph.jsonl holds one line per edge with from, to, kind, role, source", () => {
+  const f = path.join(forward, "graph.jsonl");
+  writeGraph(f, G.E);
+  const lines = fs.readFileSync(f, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(lines.length, G.E.length);
+  for (const l of lines) assert.deepEqual(Object.keys(l), ["from", "to", "kind", "role", "source"]);
+  const kinds = new Set(lines.map((l) => l.kind));
+  for (const k of ["use", "link", "rests_on", "proof", "run", "source", "comparison", "experiment", "file"]) assert.ok(kinds.has(k), k);
+  assert.ok(lines.some((l) => l.kind === "proof" && l.to === "theorem:Spine.step_one"));
+  assert.ok(lines.some((l) => l.kind === "use" && l.to === "task:T1a" && l.role === "premise" && l.source === "fx.u1"));
+  fs.rmSync(f);
+});
+
+test("--task: statements by role, comparisons, against, waiting, experiments", () => {
+  const q = qTask(ix, "T1a");
+  assert.deepEqual(q.roles, { premise: ["fx.f1"], test: ["fx.f4"] });
+  assert.equal(q.comparisons.length, 1);
+  assert.deepEqual(Object.keys(q.experiments), ["fx"]);
+  const t = screen(tTask(ix, q));
+  assert.match(t, /met \(at most\)/);
+  assert.match(t, /not a finding/);
+  const t1 = qTask(ix, "T1");
+  assert.deepEqual(t1.roles.premise, ["exp.b.s1", "exp.e.s1", "exp.c.s1", "exp.d.s1"]); // strongest first
+  assert.equal(t1.waiting.length, 1);
+  assert.ok(t1.against.length >= 3);
+  screen(tTask(ix, t1));
+});
+
+test("--record: rests on and rested on by, to any depth; links; tasks", () => {
+  const q = qRecord(ix, "fx.f2");
+  assert.deepEqual(q.restsOn.map((x) => [x.id, x.depth]), [["fx.f1", 1]]);
+  assert.deepEqual(q.restedOnBy.map((x) => [x.id, x.depth]), [["fx.f3", 1], ["fx.f4", 2], ["fy.g1", 3]]);
+  assert.deepEqual(q.links.map((l) => l.words), ["this supports exp.a.s1"]);
+  const f4 = qRecord(ix, "fx.f4");
+  assert.deepEqual(f4.restsOn.map((x) => [x.id, x.depth, x.held]), [["fx.f3", 1, true], ["fx.ghost", 1, false], ["fx.f2", 2, true], ["fx.f1", 3, true]]);
+  assert.deepEqual(f4.tasks, ["T1a (test)"]);
+  screen(tRecord(ix, f4));
+});
+
+test("--file and --digest: every record that names it, and whether its bytes match", () => {
+  const q = qFile(ix, { file: exps.a.report });
+  const d = q.digests.find((x) => x.digest === exps.a.reportDigest);
+  assert.equal(d.bytes, "match");
+  assert.deepEqual(d.namedBy.map((x) => x.record), ["fx.f1"]);
+  assert.deepEqual(q.reports.map((r) => [r.experiment, r.bytes]), [["exp.a", "match"]]);
+  assert.ok(q.places.some((p) => p.record === "exp.a.s1"));
+  const changed = qFile(ix, { digest: exps.c.planDigest });
+  assert.equal(changed.digests[0].bytes, "changed");
+  screen(tFile(ix, q));
+});
+
+test("--theorem: every record that grounds on a Lean theorem or a place", () => {
+  for (const name of ["Spine.step_one", "Spine", "lean/P/Spine.lean"]) assert.deepEqual(qTheorem(ix, name).records.map((r) => r.record), ["fx.f1"], name);
+  assert.equal(qTheorem(ix, "Other.x").records.length, 0);
+  screen(tTheorem(ix, qTheorem(ix, "Spine.step_one")));
+});
+
+test("--falls: the rests_on closure, depth three and more, with the tasks it serves", () => {
+  const q = qFalls(ix, "fx.f1");
+  assert.deepEqual(q.needsAnotherLook.map((x) => [x.id, x.depth]), [["fx.f2", 1], ["fx.f3", 2], ["fx.f4", 3], ["fy.g1", 4]]);
+  assert.deepEqual(Object.keys(q.tasks), ["T1a"]);
+  assert.deepEqual(q.tasks.T1a.sort(), ["fx.f1", "fx.f4"]);
+  assert.ok(q.attached.some((a) => a.record === "fx.l1"));
+  const t = screen(tFalls(ix, q));
+  assert.match(t, /need another look/);
+  assert.equal(qFalls(ix, "fx.f4").needsAnotherLook.length, 1);
+});
+
+test("--orphans: statements tied to no task, tasks with no statement, rests_on to a record no store holds", () => {
+  const q = qOrphans(ix, ["T1", "T1a", "T2"]);
+  assert.deepEqual(q.statementsWithNoTask.sort(), ["fx.f2", "fx.f3", "fx.lone", "fy.g1"]);
+  assert.deepEqual(q.tasksWithNoStatement, ["T2"]);
+  assert.deepEqual(q.restsOnMissing.map((x) => [x.record, x.names]), [["fx.f4", "fx.ghost"]]);
+  screen(tOrphans(ix, q));
+});
+
+test("--since: what was added since a commit or a date", () => {
+  const dirs = [{ tag: "forward", dir: forward }];
+  const q = qSince(ix, c1, dirs);
+  assert.deepEqual(q.records.map((r) => r.record), ["fy.g1"]);
+  assert.equal(q.edges, 2); // its rests_on and its experiment
+  const all = qSince(ix, "2000-01-01", dirs);
+  assert.equal(all.records.length, fx.length + 1); // no cited copy counted
+  assert.equal(qSince(ix, "nonsense", dirs).notes.length, 1);
+  screen(tSince(ix, q));
+});
+
+test("no edge of the graph says a record stands or ranks a task", () => {
+  for (const e of G.E) assert.doesNotMatch(`${e.kind} ${e.role}`, /stands|falls|true|rank|score/i);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

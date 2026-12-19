@@ -1,0 +1,461 @@
+// The study stores as one graph: the harvested field stores and the forward store, read together.
+// Edges are built by code and written whole to <forward root>/graph.jsonl on every run; never edit it.
+//
+//   node tools/evidence/graph.mjs [--forward DIR] [--store DIR] [--tree DIR] [--config FILE] [--no-write] [--json] QUERY
+//
+// QUERY is one of:
+//   --task ID          what is on record for a task: statements by role, comparisons, what is against,
+//                      what waits for a person, the experiments
+//   --record ID        what it rests on and what rests on it (any depth), its links, the tasks it serves
+//   --file PATH        every record that names the file, and whether its bytes still match
+//   --digest HEX       the same, by digest
+//   --theorem NAME     every record that grounds on a Lean theorem (File.name) or a place (any part of it)
+//   --falls ID         everything that needs another look if ID is taken back (rests_on closure), and its tasks
+//   --orphans          statements tied to no task, tasks with no statement, rests_on naming a record no store holds
+//   --since REF        what was added since a commit or a date
+//   --counts           nodes and edges by kind for each store (the default)
+// Lists are strongest first by the order of chains.mjs. Nothing here judges a standing or ranks tasks.
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { build } from "./chains.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const hexOf = (d) => (typeof d === "string" ? d.replace(/^sha-256:/, "") : d && d.value ? d.value : null);
+const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 }).trim(); } catch { return null; } };
+const W = 100;
+const wrap = (text, indent = "", hang = indent + "  ") => {
+  const words = String(text).split(/\s+/); const out = []; let line = indent;
+  for (const w of words) { if (line.trim() && (line + " " + w).length > W) { out.push(line); line = hang + w; } else line = line.trim() ? line + " " + w : indent + w; }
+  if (line.trim()) out.push(line);
+  return out.join("\n");
+};
+const cut = (s, n = 90) => { s = String(s ?? ""); return s.length > n ? s.slice(0, s.lastIndexOf(" ", n - 3) > 20 ? s.lastIndexOf(" ", n - 3) : n - 3) + " ..." : s; };
+
+// ------------------------------------------------------------------ nodes
+
+export const node = {
+  task: (t) => `task:${t}`,
+  digest: (h) => `sha-256:${h}`,
+  path: (p) => `path:${p}`,
+  exp: (e) => `experiment:${e}`,
+  clause: (h, c) => `clause:${h ? h.slice(0, 16) : "no-stake"}#${c}`,
+  place: (p) => `place:${p.repo}@${String(p.commit).slice(0, 12)}:${p.path}#${p.at}`,
+};
+// a Lean place "name, line N" in File.lean gives the node theorem:File.name
+export function theoremOf(place) {
+  if (!place || !/\.lean$/.test(place.path || "")) return null;
+  const file = path.basename(place.path, ".lean");
+  const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(String(place.at || "").split(",")[0]);
+  return m && !/^line$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
+}
+// a ref of any form as a node: a record, a file digest, a Lean theorem or a place
+export function refNode(ref) {
+  if (!ref) return "none";
+  if (ref.record) return ref.record;
+  if (ref.file) return node.digest(hexOf(ref.file));
+  if (ref.place) return theoremOf(ref.place) || node.place(ref.place);
+  if (ref.row) return `row:${hexOf(ref.row) || JSON.stringify(ref.row)}`;
+  return JSON.stringify(ref);
+}
+export function kindOfNode(n) {
+  const i = n.indexOf(":");
+  const p = i > 0 ? n.slice(0, i) : "";
+  return { task: "task", "sha-256": "digest", path: "path", experiment: "experiment", clause: "clause", place: "place", theorem: "theorem", row: "row" }[p] || "record";
+}
+
+// ------------------------------------------------------------------ edges
+
+export function buildGraph(m) {
+  const g = m._g;
+  const E = [];
+  const add = (from, to, kind, role, source) => E.push({ from, to, kind, role: role ?? "", source });
+  const named = new Map(); // digest and path, once
+  const ats = new Map(); // digest -> every "at" that names it
+  const nameFile = (h, at, source, commit) => {
+    if (!h) return;
+    if (!ats.has(h)) ats.set(h, new Set());
+    ats.get(h).add(at);
+    const p = /^[^/]+\/store\//.test(at) ? at : g.checkFile(h, at).path;
+    const key = h + "\t" + p;
+    if (named.has(key)) return;
+    named.set(key, true);
+    add(node.digest(h), node.path(p), "file", commit ? `named at ${String(commit).slice(0, 12)}` : "named", source);
+  };
+  const atCommit = (at) => { const t = String(at || "").trim().split(/\s+/); return t.length >= 3 && /^[0-9a-f]{7,40}$/.test(t[1]) ? t[1] : null; };
+
+  // files the harvested stores list
+  for (const f of g.fields) for (const x of f.files) {
+    const h = hexOf(x.digest);
+    if (x.at) nameFile(h, x.at, `${f.tag}/files.jsonl`, x.commit);
+    else if (x.path) nameFile(h, `${f.tag}/store/${x.path}`, `${f.tag}/files.jsonl`, null);
+  }
+
+  const recs = [...g.rec.values()].filter((r) => !r._cited || true).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (const r of recs) {
+    if (r.type === "statement") {
+      const e = g.expOf(r).id;
+      if (e) add(r.id, node.exp(e), "experiment", r._field === "forward" ? "forward" : "harvested", r.id);
+      for (const gr of r.grounds || []) {
+        const ref = gr.ref || {};
+        const kind = gr.role;
+        if (ref.record) add(r.id, ref.record, kind, "record", r.id);
+        else if (ref.file) { const h = hexOf(ref.file); add(r.id, node.digest(h), kind, gr.how ? cut(gr.how, 80) : "file", r.id); if (ref.at) nameFile(h, ref.at, r.id, atCommit(ref.at)); }
+        else if (ref.place) {
+          const th = theoremOf(ref.place);
+          add(r.id, th || node.place(ref.place), kind, th ? `${ref.place.path}, ${ref.place.at}, at ${String(ref.place.commit).slice(0, 12)}` : "place", r.id);
+        } else if (ref.row) add(r.id, `row:${hexOf(ref.row) || JSON.stringify(ref.row)}`, kind, "row", r.id);
+      }
+    } else if (r.type === "use") {
+      const t = r._task;
+      add(r.statement.record, t ? node.task(t) : `task:${cut(r.task, 60)}`, "use", r.role, r.id);
+    } else if (r.type === "link") {
+      add(refNode(r.from), refNode(r.to), "link", r.relation, r.id);
+    } else if (r.type === "comparison") {
+      const h = r.stake && r.stake.file ? hexOf(r.stake.file) : null;
+      add(r.statement.record, node.clause(h, r.clause), "comparison", `sealed ${r.sealed}, ${r.match || r.state}`, r.id);
+      if (h && r.stake.at) nameFile(h, r.stake.at, r.id, atCommit(r.stake.at));
+    }
+    if (r._experiment && r.type !== "statement") add(r.id, node.exp(r._experiment), "experiment", "forward", r.id);
+  }
+  Object.defineProperty(E, "ats", { enumerable: false, value: ats });
+  E.sort((a, b) => (a.from + "\t" + a.kind + "\t" + a.to + "\t" + a.source < b.from + "\t" + b.kind + "\t" + b.to + "\t" + b.source ? -1 : 1));
+  return E;
+}
+
+export function storeOf(m, source) {
+  const r = m._g.rec.get(source);
+  if (r) return r._field;
+  return String(source).split("/")[0];
+}
+
+export function counts(m, E) {
+  const by = {};
+  for (const e of E) {
+    const s = storeOf(m, e.source);
+    by[s] ??= { edges: {}, nodes: {}, _n: new Set() };
+    by[s].edges[e.kind] = (by[s].edges[e.kind] || 0) + 1;
+    for (const n of [e.from, e.to]) by[s]._n.add(n);
+  }
+  for (const s of Object.values(by)) { for (const n of s._n) { const k = kindOfNode(n); s.nodes[k] = (s.nodes[k] || 0) + 1; } s.nodeCount = s._n.size; s.edgeCount = Object.values(s.edges).reduce((a, b) => a + b, 0); delete s._n; }
+  return by;
+}
+
+export function writeGraph(file, E) {
+  fs.writeFileSync(file, E.map((e) => JSON.stringify({ from: e.from, to: e.to, kind: e.kind, role: e.role, source: e.source })).join("\n") + "\n");
+}
+
+// ------------------------------------------------------------------ the index
+
+export function index(m, E) {
+  const out = new Map(), inn = new Map();
+  const push = (mp, k, v) => { if (!mp.has(k)) mp.set(k, []); mp.get(k).push(v); };
+  for (const e of E) { push(out, e.from, e); push(inn, e.to, e); }
+  return { out, inn, E, m, ats: E.ats || new Map() };
+}
+
+// closure over rests_on: up = what ID rests on, down = what rests on ID
+export function closure(ix, id, dir) {
+  const seen = new Map([[id, 0]]); const q = [id]; const order = [];
+  while (q.length) {
+    const x = q.shift();
+    const next = dir === "up" ? (ix.out.get(x) || []).filter((e) => e.kind === "rests_on").map((e) => e.to)
+      : (ix.inn.get(x) || []).filter((e) => e.kind === "rests_on").map((e) => e.from);
+    for (const y of next) if (!seen.has(y)) { seen.set(y, seen.get(x) + 1); q.push(y); order.push(y); }
+  }
+  return order.map((y) => ({ id: y, depth: seen.get(y), held: ix.m._g.rec.has(y) }));
+}
+
+const tasksOf = (ix, id) => [...new Set((ix.out.get(id) || []).filter((e) => e.kind === "use").map((e) => `${e.to.replace(/^task:/, "")} (${e.role})`))];
+const statementOf = (m, id) => { const r = m._g.rec.get(id); if (!r) return null; return r.type === "statement" ? id : r.statement ? r.statement.record : r.from ? r.from.record || null : null; };
+
+// strongest first, by the chain order; records with no chain come last, by id
+function strongest(m, ids, roleOf = () => null) {
+  const g = m._g;
+  const withChain = [], rest = [];
+  for (const id of ids) { const s = statementOf(m, id); const c = s && m.chains[s]; if (c) withChain.push({ chain: c, role: roleOf(id), id }); else rest.push({ id }); }
+  g.order(withChain);
+  rest.sort((a, b) => (a.id < b.id ? -1 : 1));
+  return [...withChain, ...rest];
+}
+
+const desc = (m, id) => {
+  const r = m._g.rec.get(id);
+  if (!r) return `${id}: no store holds it`;
+  const where = r._field === "forward" ? `forward ${r._experiment}` : r._cited ? "a cited copy" : r._field;
+  if (r.type === "statement") return `${id} [${r.kind}, ${r.strength || "no strength"}, ${r.held}; ${where}]: ${cut(r.says)}`;
+  if (r.type === "comparison") return `${id} [comparison; ${where}]: "${cut(r.clause, 60)}", sealed ${r.sealed}, ${r.match ? r.match + (r.match === "met" ? " (at most)" : "") : r.state}`;
+  if (r.type === "link") return `${id} [link; ${where}]: ${refNode(r.from)} ${r.relation} ${refNode(r.to)}`;
+  if (r.type === "use") return `${id} [use; ${where}]: ${r.statement.record} -> ${r._task || cut(r.task, 40)} as ${r.role}`;
+  return `${id} [${r.type}]`;
+};
+
+const MAX = 6;
+const list = (L, title, items, fmt, max = MAX) => {
+  L.push(`${title}: ${items.length}${items.length ? "" : " (none)"}`);
+  for (const x of items.slice(0, max)) L.push(wrap(fmt(x), "  ", "      "));
+  if (items.length > max) L.push(`  ... and ${items.length - max} more (--json gives all)`);
+};
+
+// ------------------------------------------------------------------ queries
+
+export function qTask(ix, t) {
+  const m = ix.m, g = m._g;
+  const uses = ix.inn.get(node.task(t)) || [];
+  const byRole = {};
+  for (const e of uses) (byRole[e.role] ??= []).push(e.from);
+  const roles = Object.fromEntries(Object.entries(byRole).map(([r, ids]) => [r, strongest(m, [...new Set(ids)], () => r).map((x) => x.id)]));
+  const stmts = [...new Set(uses.map((e) => e.from))];
+  const cmps = strongest(m, stmts).map((x) => x.id).flatMap((s) => (ix.out.get(s) || []).filter((e) => e.kind === "comparison").map((e) => ({ statement: s, comparison: e.source, clause: e.to, role: e.role })));
+  const against = strongest(m, stmts).filter((x) => x.chain && x.chain.against.length).map((x) => ({ statement: x.id, against: x.chain.against }));
+  const waits = [];
+  for (const d of g.disputed.byTask.get(t) || []) waits.push({ what: `a tie of ${d.statement} to ${t}`, list: d.list });
+  for (const s of stmts) for (const d of (m.chains[s] || { disputed: [] }).disputed) waits.push({ what: `${s}: a ${d.record}, ${d.tie}`, list: d.list });
+  const exps = {};
+  for (const s of stmts) for (const e of ix.out.get(s) || []) if (e.kind === "experiment") exps[e.to.replace(/^experiment:/, "")] = (exps[e.to.replace(/^experiment:/, "")] || 0) + 1;
+  for (const e of uses) { const r = g.rec.get(e.source); if (r && r._experiment) exps[r._experiment] = exps[r._experiment] || 0; }
+  return { task: t, statements: stmts.length, ties: uses.length, roles, comparisons: cmps, against, waiting: waits, experiments: exps };
+}
+export function tTask(ix, q) {
+  const m = ix.m, L = [];
+  L.push(`TASK ${q.task}: ${q.ties} ties from ${q.statements} statements. A tie is where to read, not a finding.`);
+  if (!q.ties) { L.push("Nothing on record is tied to it."); return L; }
+  const ROLE = ["premise", "test", "limit", "lesson", "background"];
+  for (const r of [...ROLE, ...Object.keys(q.roles).filter((x) => !ROLE.includes(x))]) if (q.roles[r]) list(L, `As ${r}`, q.roles[r], (id) => desc(m, id), 3);
+  const met = q.comparisons.filter((c) => /met$/.test(c.role)).length, missed = q.comparisons.filter((c) => /missed$/.test(c.role)).length;
+  list(L, `Comparisons (met ${met} at most, missed ${missed}, other ${q.comparisons.length - met - missed})`, q.comparisons, (c) => `${c.statement}: ${c.role.replace(/met$/, "met (at most)")}; "${cut(c.clause.replace(/^clause:[^#]*#/, ""), 60)}"`, 3);
+  list(L, "Something against", q.against, (x) => `${x.statement}: ${cut(x.against[0], 130)}${x.against.length > 1 ? ` (+${x.against.length - 1} more)` : ""}`, 3);
+  list(L, "Waits for a person", q.waiting, (w) => w.what, 3);
+  L.push(wrap(`Experiments (statements tied from each): ${Object.entries(q.experiments).map(([e, n]) => `${e} (${n})`).join(", ") || "none"}`));
+  return L;
+}
+
+export function qRecord(ix, id) {
+  const m = ix.m;
+  const outs = ix.out.get(id) || [], ins = ix.inn.get(id) || [];
+  return {
+    record: id, held: m._g.rec.has(id), says: desc(m, id),
+    restsOn: closure(ix, id, "up"), restedOnBy: closure(ix, id, "down"),
+    links: [...outs.filter((e) => e.kind === "link").map((e) => ({ link: e.source, words: `this ${e.role} ${e.to}` })), ...ins.filter((e) => e.kind === "link").map((e) => ({ link: e.source, words: `${e.from} ${e.role} this` }))],
+    grounds: outs.filter((e) => !["link", "use", "rests_on", "experiment", "comparison"].includes(e.kind)).map((e) => ({ kind: e.kind, to: e.to })),
+    otherRefs: ins.filter((e) => !["link", "rests_on"].includes(e.kind)).map((e) => ({ kind: e.kind, from: e.from, source: e.source })),
+    comparisons: outs.filter((e) => e.kind === "comparison").map((e) => ({ comparison: e.source, role: e.role })),
+    experiment: (outs.find((e) => e.kind === "experiment") || {}).to || null,
+    tasks: tasksOf(ix, statementOf(m, id) || id),
+  };
+}
+export function tRecord(ix, q) {
+  const L = [wrap(q.says)];
+  if (!q.held && !q.otherRefs.length && !q.restedOnBy.length) return L;
+  if (q.experiment) L.push(`Experiment: ${q.experiment.replace(/^experiment:/, "")}`);
+  list(L, "Rests on (any depth)", q.restsOn, (x) => `${"  ".repeat(x.depth - 1)}${desc(ix.m, x.id)}`);
+  list(L, "Rested on by (any depth)", q.restedOnBy, (x) => `${"  ".repeat(x.depth - 1)}${desc(ix.m, x.id)}`);
+  list(L, "Linked", q.links, (l) => l.words, 4);
+  list(L, "Other grounds", q.grounds, (x) => `${x.kind}: ${x.to}`, 4);
+  if (q.comparisons.length) list(L, "Comparisons", q.comparisons, (c) => `${c.comparison}: ${c.role.replace(/met$/, "met (at most)")}`, 3);
+  if (q.otherRefs.length) list(L, "Named by", q.otherRefs, (x) => `${x.from} (${x.kind})`, 4);
+  L.push(wrap(`Tasks it serves: ${q.tasks.join(", ") || "none"}`));
+  return L;
+}
+
+export function qFile(ix, { file, digest }) {
+  const m = ix.m, g = m._g;
+  const digests = new Set();
+  if (digest) digests.add(hexOf(digest.toLowerCase()));
+  if (file) for (const e of ix.inn.get(node.path(file)) || []) if (e.kind === "file") digests.add(e.from.replace(/^sha-256:/, ""));
+  const rows = [];
+  for (const h of digests) {
+    const paths = (ix.out.get(node.digest(h)) || []).filter((e) => e.kind === "file").map((e) => e.to.replace(/^path:/, ""));
+    for (const p of paths.length ? paths : [null]) {
+      let c = { state: "no path on record" };
+      if (p) {
+        const tries = [...(ix.ats.get(h) || [])].map((at) => g.checkFile(h, at)).filter((x) => x.path === p);
+        c = tries.find((x) => x.state === "match") || tries.find((x) => /^match/.test(x.state)) || tries[0] || g.checkFile(h, p);
+        if (c.commit && /^match at/.test(c.state)) c.state += ` (${String(c.commit).slice(0, 8)})`;
+      }
+      const fromStore = p && /^[^/]+\/store\//.test(p) ? g.fields.find((f) => p.startsWith(f.tag + "/")) : null;
+      if (fromStore) { const e = g.exps.get(path.basename(p, ".json")); c.state = e && e._digest === h ? "match (in the store)" : "differs (in the store)"; }
+      const by = (ix.inn.get(node.digest(h)) || []).filter((e) => e.kind !== "file").map((e) => ({ record: e.from, kind: e.kind, source: e.source }));
+      // a harvested experiment record's statements name it by its digest; its report names the file by path
+      rows.push({ digest: h, path: p, bytes: c.state, where: c.where || null, namedBy: by });
+    }
+  }
+  const places = [];
+  if (file) for (const [n, es] of ix.inn) if (n.startsWith("place:") && n.includes(":" + file + "#")) for (const e of es) places.push({ record: e.from, kind: e.kind, place: n });
+  const reports = file ? [...g.exps.values()].filter((e) => e.report === file).map((e) => ({ experiment: e.id, digest: e.report_sha256, bytes: g.checkFile(e.report_sha256, file).state })) : [];
+  return { file: file || null, digest: digest || null, digests: rows, places, reports };
+}
+export function tFile(ix, q) {
+  const L = [`FILE ${q.file || ""}${q.digest ? ` digest ${q.digest}` : ""}`];
+  for (const r of q.digests.slice(0, 4)) {
+    L.push(wrap(`${r.digest.slice(0, 16)} at ${r.path ?? "no path"}: bytes ${r.bytes}${r.where && !/commit/.test(r.where) ? ` (in the ${r.where === "tree" ? "tree" : "forward worktree"})` : ""}`));
+    const ids = strongest(ix.m, [...new Set(r.namedBy.map((x) => x.record))]);
+    list(L, "  Named by", ids, (x) => `${r.namedBy.filter((y) => y.record === x.id).map((y) => y.kind).join(", ")}: ${desc(ix.m, x.id)}`, 5);
+  }
+  if (q.digests.length > 4) L.push(`... ${q.digests.length - 4} more digests (--json)`);
+  if (q.reports.length) list(L, "Harvested as a report", q.reports, (r) => `${r.experiment}: bytes ${r.bytes}`, 3);
+  if (q.places.length) list(L, "Named as a place", strongest(ix.m, [...new Set(q.places.map((p) => p.record))]), (x) => desc(ix.m, x.id), 5);
+  if (!q.digests.length && !q.places.length && !q.reports.length) L.push("No record names it.");
+  return L;
+}
+
+export function qTheorem(ix, name) {
+  const hits = [];
+  for (const [n, es] of ix.inn) {
+    if (!(n.startsWith("theorem:") || n.startsWith("place:"))) continue;
+    // a name (File.theorem, File or theorem) matches theorem nodes; a path or place text matches places and a theorem's place
+    const asPlace = /[\/# ]/.test(name);
+    const ok = n === `theorem:${name}` || (asPlace ? n.includes(name) : n.startsWith("theorem:") && (n.endsWith("." + name) || n.slice(8).startsWith(name + ".")));
+    for (const e of es) if (ok || (asPlace && n.startsWith("theorem:") && e.role.includes(name))) hits.push({ node: n, record: e.from, kind: e.kind, at: e.role });
+  }
+  return { theorem: name, nodes: [...new Set(hits.map((h) => h.node))], records: hits };
+}
+export function tTheorem(ix, q) {
+  const L = [`THEOREM OR PLACE ${q.theorem}: ${q.nodes.length} node(s), ${q.records.length} ground(s)`];
+  for (const n of q.nodes.slice(0, 5)) {
+    const hs = q.records.filter((h) => h.node === n);
+    list(L, n, strongest(ix.m, [...new Set(hs.map((h) => h.record))]), (x) => `${hs.filter((h) => h.record === x.id).map((h) => h.kind).join(", ")}: ${desc(ix.m, x.id)}`, 5);
+  }
+  if (!q.nodes.length) L.push("No record grounds on it.");
+  return L;
+}
+
+export function qFalls(ix, id) {
+  const m = ix.m;
+  const down = closure(ix, id, "down");
+  const ids = down.map((x) => x.id);
+  const attached = [];
+  for (const s of ids) for (const e of [...(ix.inn.get(s) || []), ...(ix.out.get(s) || [])]) if (["comparison", "use", "link"].includes(e.kind) && e.source !== s) attached.push({ record: e.source, kind: e.kind, on: s });
+  const tasks = {};
+  for (const s of [id, ...ids]) for (const t of tasksOf(ix, s)) (tasks[t.replace(/ \(.*$/, "")] ??= new Set()).add(s);
+  return { record: id, held: m._g.rec.has(id), needsAnotherLook: down, attached, tasks: Object.fromEntries(Object.entries(tasks).map(([t, s]) => [t, [...s]])) };
+}
+export function tFalls(ix, q) {
+  const L = [wrap(`IF ${q.record} IS TAKEN BACK: ${q.needsAnotherLook.length} record(s) rest on it, at any depth, and need another look. Nothing here says they fall; they rest on it.`)];
+  const order = strongest(ix.m, q.needsAnotherLook.map((x) => x.id));
+  const depth = Object.fromEntries(q.needsAnotherLook.map((x) => [x.id, x.depth]));
+  list(L, "Rest on it", order, (x) => `depth ${depth[x.id]}: ${desc(ix.m, x.id)}`, 12);
+  const k = {}; for (const a of q.attached) k[a.kind] = (k[a.kind] || 0) + 1;
+  L.push(`Records about them: ${Object.entries(k).map(([a, n]) => `${n} ${a}`).join(", ") || "none"}`);
+  L.push(wrap(`Tasks they serve (records of these tied to each): ${Object.entries(q.tasks).map(([t, s]) => `${t} (${s.length})`).join(", ") || "none"}`));
+  return L;
+}
+
+export function qOrphans(ix, taskList) {
+  const m = ix.m, g = m._g;
+  const statements = [...g.rec.values()].filter((r) => r.type === "statement" && !r._cited);
+  const noTask = statements.filter((s) => !(ix.out.get(s.id) || []).some((e) => e.kind === "use")).map((s) => s.id);
+  const used = new Set([...ix.inn.keys()].filter((n) => n.startsWith("task:")).map((n) => n.slice(5)));
+  const noStatement = taskList.filter((t) => !used.has(t));
+  const restsMissing = [];
+  for (const e of ix.E) if (e.kind === "rests_on" && !g.rec.has(e.to)) restsMissing.push({ record: e.from, names: e.to, store: storeOf(m, e.source) });
+  const byStore = {}; for (const s of noTask) { const f = g.rec.get(s)._field; byStore[f] = (byStore[f] || 0) + 1; }
+  return { statementsWithNoTask: noTask, byStore, tasksWithNoStatement: noStatement, tasksKnown: taskList.length, restsOnMissing: restsMissing };
+}
+export function tOrphans(ix, q) {
+  const L = [];
+  list(L, `Statements tied to no task (${Object.entries(q.byStore).map(([s, n]) => `${s} ${n}`).join(", ")})`, strongest(ix.m, q.statementsWithNoTask), (x) => desc(ix.m, x.id), 5);
+  L.push(wrap(`Tasks with no statement: ${q.tasksWithNoStatement.length} of ${q.tasksKnown}: ${q.tasksWithNoStatement.join(", ")}`));
+  list(L, "Records whose rests_on names a record no store holds", q.restsOnMissing, (x) => `${x.record} (${x.store}) rests on ${x.names}`, 8);
+  return L;
+}
+
+// what was added since a commit or a date, store by store, from git
+export function qSince(ix, ref, dirs) {
+  const m = ix.m, g = m._g;
+  const added = [], notes = [];
+  for (const { tag, dir } of dirs) {
+    const top = git(dir, ["rev-parse", "--show-toplevel"]);
+    if (!top) { notes.push(`${tag}: not in a git repository`); continue; }
+    const rel = path.relative(top, dir) || ".";
+    let names;
+    if (git(top, ["rev-parse", "--verify", "--quiet", ref + "^{commit}"])) names = git(top, ["diff", "--name-only", "--diff-filter=A", ref, "--", rel]);
+    else if (/^\d{4}-\d\d-\d\d/.test(ref)) names = git(top, ["log", `--since=${/^\d{4}-\d\d-\d\d$/.test(ref) ? ref + " 00:00:00" : ref}`, "--diff-filter=A", "--name-only", "--format=", "--", rel]);
+    else { notes.push(`${tag}: ${ref} is not a commit there`); continue; }
+    const untracked = git(top, ["ls-files", "--others", "--exclude-standard", "--", rel]) || "";
+    for (const f of new Set([...(names || "").split("\n"), ...untracked.split("\n")])) {
+      if (!/\/records\/[^/]+\.json$/.test(f)) continue;
+      const id = path.basename(f, ".json");
+      if (g.rec.has(id) && !g.rec.get(id)._cited && !added.some((a) => a.record === id)) added.push({ record: id, store: tag, file: f, committed: !untracked.split("\n").includes(f) });
+    }
+  }
+  const ids = new Set(added.map((a) => a.record));
+  const edges = ix.E.filter((e) => ids.has(e.source));
+  const k = {}; for (const e of edges) k[e.kind] = (k[e.kind] || 0) + 1;
+  return { since: ref, records: added, edgesByKind: k, edges: edges.length, notes };
+}
+export function tSince(ix, q) {
+  const L = [`SINCE ${q.since}: ${q.records.length} record(s) added, ${q.edges} edge(s) (${Object.entries(q.edgesByKind).map(([a, n]) => `${n} ${a}`).join(", ") || "none"})`];
+  const t = {}; for (const a of q.records) { const r = ix.m._g.rec.get(a.record); const k = `${a.store} ${r.type}`; t[k] = (t[k] || 0) + 1; }
+  L.push(wrap(`By store and type: ${Object.entries(t).map(([a, n]) => `${n} ${a}`).join(", ") || "none"}`));
+  list(L, "Statements added", strongest(ix.m, q.records.map((a) => a.record).filter((id) => ix.m._g.rec.get(id).type === "statement")), (x) => desc(ix.m, x.id), 8);
+  for (const n of q.notes) L.push(n);
+  return L;
+}
+
+// ------------------------------------------------------------------ command line
+
+export function load({ store, forward, tree, config }) {
+  const m = build({ store, tree, config, forward });
+  const E = buildGraph(m);
+  return { m, E, ix: index(m, E) };
+}
+
+export function taskListOf(m, config, forward) {
+  const ts = new Set(Object.keys((m._g.qfile && m._g.qfile.questions) || {}));
+  for (const tl of config.task_lists || []) {
+    const p = path.resolve(forward || ".", tl.path);
+    if (!fs.existsSync(p)) continue;
+    const j = JSON.parse(fs.readFileSync(p, "utf8"));
+    for (const x of Array.isArray(j) ? j : Object.values(j)) if (x && x[tl.field]) ts.add(x[tl.field]);
+  }
+  return [...ts].sort();
+}
+
+function main(argv) {
+  const o = { json: false, write: true, config: path.join(HERE, "config.json"), q: "counts", arg: null };
+  const Q = { "--task": "task", "--record": "record", "--file": "file", "--digest": "digest", "--theorem": "theorem", "--falls": "falls", "--since": "since" };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--json") o.json = true;
+    else if (a === "--no-write") o.write = false;
+    else if (a === "--orphans") o.q = "orphans";
+    else if (a === "--counts") o.q = "counts";
+    else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
+    else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
+    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 19).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
+    else { process.stderr.write(`unknown argument: ${a}\n`); return 2; }
+  }
+  const config = JSON.parse(fs.readFileSync(o.config, "utf8"));
+  const root = git(process.cwd(), ["rev-parse", "--show-toplevel"]) || process.cwd();
+  const common = git(process.cwd(), ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+  const firstOf = (...ps) => ps.find((p) => p && fs.existsSync(p)) || ps[0];
+  const store = path.resolve(o.store || process.env.STUDY_STORE || firstOf(path.resolve(root, config.store_default), common && path.resolve(path.dirname(common), config.store_default)));
+  const forward = o.forward ? path.resolve(o.forward) : config.forward_default ? path.resolve(root, config.forward_default) : null;
+  const tree = path.resolve(o.tree || root);
+  if (!fs.existsSync(path.join(store, "store", "records"))) { process.stderr.write(`no store at ${store} (give --store)\n`); return 2; }
+  if (forward && !fs.existsSync(forward)) { process.stderr.write(`no forward store at ${forward} (give --forward)\n`); return 2; }
+  const { m, E, ix } = load({ store, forward, tree, config });
+  if (o.write && forward) writeGraph(path.join(forward, config.graph_file || "graph.jsonl"), E);
+  let q, t;
+  if (o.q === "task") { q = qTask(ix, o.arg); t = tTask; }
+  else if (o.q === "record") { q = qRecord(ix, o.arg); t = tRecord; }
+  else if (o.q === "file") { q = qFile(ix, { file: o.arg }); t = tFile; }
+  else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }
+  else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
+  else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
+  else if (o.q === "orphans") { q = qOrphans(ix, taskListOf(m, config, forward)); t = tOrphans; }
+  else if (o.q === "since") { q = qSince(ix, o.arg, [...m._g.fields.map((f) => ({ tag: f.tag, dir: f.dir })), ...(forward ? [{ tag: "forward", dir: forward }] : [])]); t = tSince; }
+  else {
+    q = { stores: counts(m, E), edges: E.length, forward: m.forward, wrote: o.write && forward ? path.join(forward, config.graph_file || "graph.jsonl") : null };
+    t = (_ix, c) => [`GRAPH: ${c.edges} edges${c.wrote ? `, written to ${c.wrote}` : ""}. Cited copies: ${c.forward.cited.copies}, ${c.forward.cited.heldByAStore} held by a store and counted there, ${c.forward.cited.onlyAsCopy} only as a copy.`,
+      ...Object.entries(c.stores).flatMap(([s, v]) => [wrap(`${s}: ${v.nodeCount} nodes (${Object.entries(v.nodes).map(([k, n]) => `${n} ${k}`).join(", ")}); ${v.edgeCount} edges (${Object.entries(v.edges).map(([k, n]) => `${n} ${k}`).join(", ")})`)])];
+  }
+  process.stdout.write(o.json ? JSON.stringify(q, null, 1) + "\n" : t(ix, q).join("\n") + "\n");
+  return 0;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));

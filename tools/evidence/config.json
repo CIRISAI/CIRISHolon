@@ -1,17 +1,67 @@
 {
  "about": "What tools/evidence/chains.mjs needs to know that is true of CIRISHolon and its CIRISStudy field only. The code reads the formats ciris/study/0 and ciris/study-store/0; everything named here is a choice of this repository.",
  "store_default": "../CIRISStudy/fields/nature/holon",
- "also": ["../holon-documents"],
- "task_pattern": "GANTT\\.md ([A-G]\\d+[a-z]?):",
+ "also": [
+  "../holon-documents"
+ ],
+ "task_pattern": "(?:^|GANTT(?:\\.md)?\\s+)([A-G]\\d+[a-z]?)\\b",
  "questions": "questions.json",
- "focus": { "group": "M4", "order": "brief/M4.json", "words": "M4 and the 35 tasks it needs, in the order the plan needs them" },
- "group_order": ["M1", "M2", "M3", "M4", "M5"],
+ "focus": {
+  "group": "M4",
+  "order": "brief/M4.json",
+  "words": "M4 and the 35 tasks it needs, in the order the plan needs them"
+ },
+ "group_order": [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
  "disputed": [
-  { "record": "comparison", "path": "harness/runs/holon_stakes/again/disputed.tsv", "tie": ["experiment", "statement", "clause"] },
-  { "record": "link", "path": "harness/runs/holon_links/again-contradicts-corrects/disputed.tsv", "tie": ["a", "b"] },
-  { "record": "use", "path": "harness/runs/holon_uses/again/settle/disputed.tsv", "tie": ["task", "statement"] },
-  { "record": "use", "path": "harness/runs/holon_documents_uses/again/settle/disputed.tsv", "tie": ["task", "statement"] }
+  {
+   "record": "comparison",
+   "path": "harness/runs/holon_stakes/again/disputed.tsv",
+   "tie": [
+    "experiment",
+    "statement",
+    "clause"
+   ]
+  },
+  {
+   "record": "link",
+   "path": "harness/runs/holon_links/again-contradicts-corrects/disputed.tsv",
+   "tie": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "record": "use",
+   "path": "harness/runs/holon_uses/again/settle/disputed.tsv",
+   "tie": [
+    "task",
+    "statement"
+   ]
+  },
+  {
+   "record": "use",
+   "path": "harness/runs/holon_documents_uses/again/settle/disputed.tsv",
+   "tie": [
+    "task",
+    "statement"
+   ]
+  }
  ],
  "claim_rows": "standard/rows/claims.json",
- "luck": 0.05
+ "luck": 0.05,
+ "forward_default": "../study-fwd/study/forward",
+ "graph_file": "graph.jsonl",
+ "task_lists": [
+  {
+   "path": "gantt_reevaluation.json",
+   "field": "task",
+   "words": "the tasks re-evaluated in the forward store, read only for their ids"
+  }
+ ]
 }

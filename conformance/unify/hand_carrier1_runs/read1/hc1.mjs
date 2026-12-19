@@ -5,7 +5,8 @@
 // theta_h = (1/2) arccos(1 - lambda), passed as c = sqrt(1 - lambda/2), s = sqrt(lambda/2). The referee kr1ref gains the same
 // schedule (hopseries, plant token fresh). New stages: fseries (G-SERIES-H on the fresh schedule), freset (G-RESET-F),
 // replayh1 (G-REPLAY-H1), frange (G-RANGE-F), fzero (G-ZERO at G-RANGE-F's T), fread (line C at one lambda); the last three take
-// lambda as a fifth argument, read as the literal f64. HOP-READ-1's text follows, its stages unchanged.
+// lambda as a fifth argument, read as the literal f64. Amendment 1 (1fff8951): T = 171, G-RANGE-F reads F_min > 0 with a
+// zeroed-start plant, no 0.25 refusal, Delta_L and Delta_1L printed beside. HOP-READ-1's text follows, its stages unchanged.
 //
 // HOP-READ-1 (conformance/unify/HOP_READ1_STAKE.md, frozen 44a2e349): KEPT-READ-1's host (kept_read1/kr1.mjs) with the hop
 // schedule added; the fork unchanged. KEPT-READ-1's text follows.
@@ -271,15 +272,9 @@ function Gw(Fs, a, b) { let sx = 0, sy = 0, sxx = 0, sxy = 0, n = 0; for (let t 
 function cTw(a, b) { const tm = (a + b) / 2; let num = 0, den = 0; for (let t = a; t <= b; t++) { num += Math.abs(t - tm) * t; den += (t - tm) * (t - tm); } return num / den; }
 // one member's series on the fresh schedule at lambda, placement (F), over T beats
 function freshSeries(mb, lam, T, plant = 'fresh') { const S = setupHop(mb.k); return hopSeries(S, startHop(S, mb), freshSh(lam), T, { plant }); }
-// G-RANGE-F's T at lambda: from C1's series at the same theta_h, the last beat, at most 171, with F >= 0.25 on both C1
-// members. T counts the beats from beat 1 on with F >= 0.25 on both; last is the last such beat anywhere in 1..171 (the two
-// agree when neither member comes back above 0.25 after it first falls below).
-function setT(lam) {
-  const c1 = [MEMBERS.first_plus, MEMBERS.first_minus].map((mb) => freshSeries(mb, lam, 171));
-  let T = 0; while (T < 171 && c1[0][T] >= 0.25 && c1[1][T] >= 0.25) T++;
-  let last = 0; for (let t = 1; t <= 171; t++) if (c1[0][t - 1] >= 0.25 && c1[1][t - 1] >= 0.25) last = t;
-  return { T, last, c1 };
-}
+// Amendment 1 (HAND_CARRIER1_AMEND1.md, 1fff8951, section 2): T fixed at 171 at every stage, the window 22..171,
+// c_T = 1.930086 (HOP-READ-1's); the 0.25 of T's rule and of the refusal dropped.
+const TA1 = 171;
 const least = (Fs, t) => Math.min(...Fs.slice(0, t));
 // the closed form of k fresh reads at one place with the hops off. A fresh reader is K0 rho K0^dag + K1 rho K1^dag,
 // K0 = P_off + c P_on, K1 = s P_on s_n (KEPT_READ1_STAKE.md, "Its exact form on the kernel"). So: the off-plane block kept;
@@ -591,55 +586,57 @@ if (stage === 'bit') {
   say(`G-REPLAY-H1: M3H Delta ${d.toExponential(9)} [${hx(d)}] against +1.124973672e-3 [3f526e7b485532ea]; plant (theta_h = pi/30) ${dp.toExponential(9)} [${hx(dp)}]`);
   judge('G-REPLAY-H1', hx(d) === '3f526e7b485532ea', hx(dp) !== '3f526e7b485532ea');
 } else if (stage === 'frange') {
-  // HAND-CARRIER-1 G-RANGE-F (F >= 0.25, T >= 2): T from C1's series at the same theta_h; every staked series (the third pair
-  // and C1, both members each) with F >= 0.25 over beats 1..T. Plant: T doubled, pre-checked to fire.
-  const lam = lamOf(); const { T, last, c1 } = setT(lam); const T2 = 2 * T; const Tn = Math.max(171, T2);
-  const ser = {}; for (const [name, mb] of Object.entries(MEMBERS)) ser[name] = freshSeries(mb, lam, Tn);
-  const c1same = same(ser.first_plus.slice(0, 171), c1[0]) && same(ser.first_minus.slice(0, 171), c1[1]);
-  const lows = Object.entries(ser).map(([name, Fs]) => `${name} ${T > 0 ? least(Fs, T).toFixed(6) : '-'}`).join(', ');
-  const plows = Object.entries(ser).map(([name, Fs]) => `${name} ${T2 > 0 ? least(Fs, T2).toFixed(6) : '-'}`).join(', ');
-  const green = T >= 2 && T === last && c1same && Object.values(ser).every((Fs) => least(Fs, T) >= 0.25);
-  const fires = T2 > 0 && Object.values(ser).some((Fs) => least(Fs, T2) < 0.25);
-  const f6 = (x) => (x === undefined ? '-' : x.toFixed(6));
-  say(`G-RANGE-F at lambda ${lamArg} (theta_h ${thetaH(lam).toFixed(6)}): T ${T} (the last beat with F >= 0.25 on both C1 members: ${last}); C1's F at beats T and T + 1: k1 = +pi/8 ${f6(ser.first_plus[T - 1])} ${f6(ser.first_plus[T])}, k1 = -pi/8 ${f6(ser.first_minus[T - 1])} ${f6(ser.first_minus[T])}; window ${Math.ceil(T / 8)} to ${T}, c_T ${T >= 2 ? cTw(Math.ceil(T / 8), T).toFixed(6) : '-'}`);
-  say(`  least F over beats 1..${T}: ${lows}`);
-  say(`  plant (T doubled, ${T2}, pre-check): least F over beats 1..${T2}: ${plows}; ${fires ? 'fires' : 'DOES NOT FIRE'}`);
+  // HAND-CARRIER-1 G-RANGE-F under amendment 1 (1fff8951, section 3): F_min > 0 on every staked pair (C1's two members, the
+  // third pair's two) over beats 1..171, read before any slope, bar or ln F is taken. Plant: the third pair's k1 = +pi/4
+  // member with its start set to zero, F = 0 at every beat, so its pair's F_min = 0: pre-checked to fire.
+  const lam = lamOf(); const T = TA1;
+  const ser = {}; for (const [name, mb] of Object.entries(MEMBERS)) ser[name] = freshSeries(mb, lam, T);
+  const pmin = (a, b) => Math.min(least(ser[a], T), least(ser[b], T));
+  const third = pmin('third_plus', 'third_minus'), first = pmin('first_plus', 'first_minus');
+  const green = third > 0 && first > 0 && Object.values(ser).every((Fs) => Fs.length === T && Fs.every((f) => Number.isFinite(f)));
+  const mb = MEMBERS.third_plus; const S = setupHop(mb.k);
+  const zp = hopSeries(S, new Float64Array(2 * N), freshSh(lam), T, { plant: 'fresh' });
+  const fires = Math.min(least(zp, T), least(ser.third_minus, T)) <= 0 && zp.every((f) => f === 0);
+  say(`G-RANGE-F (amendment 1) at lambda ${lamArg} (theta_h ${thetaH(lam).toFixed(6)}): T ${T}; F_min over beats 1..${T}: third pair ${third.toExponential(6)} (k1 = +pi/4 ${least(ser.third_plus, T).toFixed(6)}, k1 = -pi/4 ${least(ser.third_minus, T).toFixed(6)}), C1 ${first.toExponential(6)} (k1 = +pi/8 ${least(ser.first_plus, T).toFixed(6)}, k1 = -pi/8 ${least(ser.first_minus, T).toFixed(6)}); against F_min > 0`);
+  say(`  plant (the k1 = +pi/4 member's start set to zero, pre-check): its F over beats 1..${T} ${zp.every((f) => f === 0) ? 'zero at every beat' : 'NOT ZERO'}, the pair's F_min ${Math.min(least(zp, T), least(ser.third_minus, T))}; ${fires ? 'fires' : 'DOES NOT FIRE'}`);
   judge('G-RANGE-F', green, fires);
 } else if (stage === 'fzero') {
   // HAND-CARRIER-1 G-ZERO on the fresh schedule: at theta_h = 0 every member's F(t) = 1 within (30 n + 15) eps T over beats
-  // 1..T, T as G-RANGE-F sets it at lambda. Plant: theta_h = pi/120 (off the staked point): convicted.
-  const lam = lamOf(); const { T } = setT(lam);
-  if (T < 2) { say(`G-ZERO at lambda ${lamArg}: T ${T} < 2`); judge('G-ZERO', false, false); }
-  else {
-    const tol = (30 * N + 15) * EPS * T; let worst = 0;
-    for (const mb of Object.values(MEMBERS)) { const S = setupHop(mb.k); const psi = startHop(S, mb); worst = Math.max(worst, ...hopSeries(S, psi, uniform(0), T, { plant: 'fresh' }).map((f) => Math.abs(f - 1))); }
-    const S = setupHop(MEMBERS.third_plus.k); const psi = startHop(S, MEMBERS.third_plus);
-    const pw = Math.max(...hopSeries(S, psi, uniform(Math.PI / 120), T, { plant: 'fresh' }).map((f) => Math.abs(f - 1)));
-    say(`G-ZERO, fresh schedule, T ${T} (G-RANGE-F at lambda ${lamArg}): largest |F - 1| at theta_h = 0 ${worst.toExponential(3)} against (30 n + 15) eps T = ${tol.toExponential(3)}; plant (theta_h = pi/120) ${pw.toExponential(3)}`);
-    judge('G-ZERO', worst <= tol, pw > tol);
-  }
+  // 1..T, T = 171 (amendment 1). Plant: theta_h = pi/120 (off the staked point): convicted.
+  lamOf(); const T = TA1;
+  const tol = (30 * N + 15) * EPS * T; let worst = 0;
+  for (const mb of Object.values(MEMBERS)) { const S = setupHop(mb.k); const psi = startHop(S, mb); worst = Math.max(worst, ...hopSeries(S, psi, uniform(0), T, { plant: 'fresh' }).map((f) => Math.abs(f - 1))); }
+  const S = setupHop(MEMBERS.third_plus.k); const psi = startHop(S, MEMBERS.third_plus);
+  const pw = Math.max(...hopSeries(S, psi, uniform(Math.PI / 120), T, { plant: 'fresh' }).map((f) => Math.abs(f - 1)));
+  say(`G-ZERO, fresh schedule, T ${T} (amendment 1): largest |F - 1| at theta_h = 0 ${worst.toExponential(3)} against (30 n + 15) eps T = ${tol.toExponential(3)}; plant (theta_h = pi/120) ${pw.toExponential(3)}`);
+  judge('G-ZERO', worst <= tol, pw > tol);
 } else if (stage === 'fread') {
-  // HAND-CARRIER-1 line C at lambda on the F carriers' reader: a fresh reader at every hop, its average after every hop, the
-  // turn theta_h = (1/2) arccos(1 - lambda) after every hop; G the slope of -ln F over beats ceil(T/8)..T, T from G-RANGE-F;
-  // z_G = c_T (30 n + 15) eps / F_min.
-  const lam = lamOf(); const sh = freshSh(lam); const { T, last } = setT(lam);
+  // HAND-CARRIER-1 line C at lambda on the F carriers' reader, under amendment 1: a fresh reader at every hop, its average
+  // after every hop, theta_h = (1/2) arccos(1 - lambda); T = 171, G minus the least-squares slope of ln F over beats 22..171,
+  // c_T over that window, z_G = c_T (30 n + 15) eps / F_min, F_min over beats 1..171, refused only at F_min <= 0. Beside,
+  // deciding nothing: Delta_L = L(T; -) - L(T; +), L = -ln F, with 2 z_L, z_L = (30 n + 15) eps T / F_min.
+  const lam = lamOf(); const sh = freshSh(lam); const T = TA1, a = 22, cT = cTw(a, T);
   say(`  line C at lambda ${lamArg} on the F carriers' reader: a fresh reader at every hop, the average after every hop, theta_h ${thetaH(lam).toFixed(6)} (c [${hx(sh.c[0])}], s [${hx(sh.s[0])}]), placement (F), L ${L}, n ${N}`);
-  if (T < 2 || T !== last) { say(`  T ${T}, last ${last}: G-RANGE-F refuses`); say('BRANCH: NOT-READ (G-RANGE-F)'); process.exit(1); }
-  const a = Math.ceil(T / 8), cT = cTw(a, T); const zg = (f) => (cT * (30 * N + 15) * EPS) / f;
-  say(`  T ${T} (G-RANGE-F), window beats ${a} to ${T}, c_T ${cT.toFixed(6)}, bar 2 z_G = 2 c_T (30 n + 15) eps / F_min`);
+  say(`  T ${T} (amendment 1), window beats ${a} to ${T}, c_T ${cT.toFixed(6)}, bar 2 z_G = 2 c_T (30 n + 15) eps / F_min`);
+  const zg = (f) => (cT * (30 * N + 15) * EPS) / f, zl = (f) => ((30 * N + 15) * EPS * T) / f;
   const pair = (x, y) => {
-    const run = (mb) => { const Fs = freshSeries(mb, lam, T); return { g: Gw(Fs, a, T), f: Math.min(...Fs) }; };
+    const run = (mb) => { const Fs = freshSeries(mb, lam, T); const f = Math.min(...Fs); return { Fs, f }; };
     const p = run(x), q = run(y); const fmin = Math.min(p.f, q.f);
-    return { d: q.g - p.g, gp: p.g, gm: q.g, fmin, bar: 2 * zg(fmin) };
+    if (!(fmin > 0)) return { fmin, refused: true };
+    const gp = Gw(p.Fs, a, T), gm = Gw(q.Fs, a, T);
+    const lp = -Math.log(p.Fs[T - 1]), lm = -Math.log(q.Fs[T - 1]);
+    return { d: gm - gp, gp, gm, fmin, bar: 2 * zg(fmin), dl: lm - lp, lp, lm, barL: 2 * zl(fmin) };
   };
-  const cls = (p) => (p.fmin < 0.25 ? 'REFUSED' : p.d < -p.bar ? 'PLUS' : p.d > p.bar ? 'MINUS' : 'TIE');
-  const show = (tag, p) => say(`  ${tag}: G(+) ${p.gp.toExponential(9)} G(-) ${p.gm.toExponential(9)} Delta ${p.d.toExponential(9)} [${hx(p.d)}] bar ${p.bar.toExponential(4)} F_min ${p.fmin.toFixed(6)} ${cls(p)}`);
+  const cls = (p) => (p.refused ? 'REFUSED' : p.d < -p.bar ? 'PLUS' : p.d > p.bar ? 'MINUS' : 'TIE');
+  const show = (tag, p) => { if (p.refused) { say(`  ${tag}: F_min ${p.fmin} REFUSED`); return; }
+    say(`  ${tag}: G(+) ${p.gp.toExponential(9)} G(-) ${p.gm.toExponential(9)} Delta ${p.d.toExponential(9)} [${hx(p.d)}] bar ${p.bar.toExponential(4)} F_min ${p.fmin.toFixed(6)} ${cls(p)}`);
+    say(`    beside, deciding nothing: L(T; +) ${p.lp.toExponential(9)} L(T; -) ${p.lm.toExponential(9)} Delta_L ${p.dl.toExponential(9)} [${hx(p.dl)}] 2 z_L ${p.barL.toExponential(4)}`); };
   const m3 = pair(MEMBERS.third_plus, MEMBERS.third_minus), c1 = pair(MEMBERS.first_plus, MEMBERS.first_minus);
   show('third pair, the fresh reader at every hop, placement (F) (by k1: + is k1 = +pi/4)', m3);
   say(`    by the direction on the beat: the k1 = +pi/4 member moves at -0.119136 (against the read), so ${cls(m3) === 'PLUS' ? 'the member moving against the read is taken more' : cls(m3) === 'MINUS' ? 'the member moving with the read is taken more' : 'no member taken more beyond the bar'}`);
-  show('C1H, first pair (+ is k1 = +pi/8, g = 0)', c1);
-  say(`  C1H: ${c1.d > c1.bar ? 'holds (the k1 = -pi/8 member taken more)' : 'FAILS'}`);
-  say(`BRANCH: ${cls(m3) === 'REFUSED' ? 'NOT-READ (F_min < 0.25)' : cls(m3)}`);
+  show('C1H, first pair (+ is k1 = +pi/8, g = 0); Delta_1L beside', c1);
+  say(`  C1H: ${!c1.refused && c1.d > c1.bar ? 'holds (the k1 = -pi/8 member taken more)' : 'FAILS'}`);
+  say(`BRANCH: ${cls(m3) === 'REFUSED' ? 'NOT-READ (F_min = 0)' : cls(m3)}`);
 } else {
   say('unknown stage'); process.exit(2);
 }

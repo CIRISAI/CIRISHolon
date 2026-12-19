@@ -561,6 +561,51 @@ assert_standard_axioms CIRISHolon.ReadTime.step_count_is_read_time
 assert_no_sorry CIRISHolon.ReadTime.record_j_after_read
 assert_standard_axioms CIRISHolon.ReadTime.record_j_after_read
 
+-- Identification 3.2's test, its mathematical part: the walk's exact local conserved current for its own step and
+-- every charge commuting with the spin rule (CIRISHolon.WalkCurrent).
+assert_no_sorry CIRISHolon.WalkCurrent.local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.local_law
+assert_no_sorry CIRISHolon.WalkCurrent.run_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.run_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.frame_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.frame_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.beat_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.beat_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.total_hop
+assert_standard_axioms CIRISHolon.WalkCurrent.total_hop
+assert_no_sorry CIRISHolon.WalkCurrent.total_run
+assert_standard_axioms CIRISHolon.WalkCurrent.total_run
+assert_no_sorry CIRISHolon.WalkCurrent.total_beat
+assert_standard_axioms CIRISHolon.WalkCurrent.total_beat
+assert_no_sorry CIRISHolon.WalkCurrent.normSq_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.normSq_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.normSq_beat_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.normSq_beat_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.normSq_total_beat
+assert_standard_axioms CIRISHolon.WalkCurrent.normSq_total_beat
+assert_no_sorry CIRISHolon.WalkCurrent.charge_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.charge_beat_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_beat_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.charge_total_beat
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_total_beat
+assert_no_sorry CIRISHolon.WalkCurrent.keeps_charge
+assert_standard_axioms CIRISHolon.WalkCurrent.keeps_charge
+assert_no_sorry CIRISHolon.WalkCurrent.keeps_normSq
+assert_standard_axioms CIRISHolon.WalkCurrent.keeps_normSq
+assert_no_sorry CIRISHolon.WalkCurrent.matterRun_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.matterRun_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.antiRun_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.antiRun_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.matterRun_total
+assert_standard_axioms CIRISHolon.WalkCurrent.matterRun_total
+assert_no_sorry CIRISHolon.WalkCurrent.charge_matterRun_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_matterRun_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.orth_twoComp
+assert_standard_axioms CIRISHolon.WalkCurrent.orth_twoComp
+assert_no_sorry CIRISHolon.WalkCurrent.commutes_upCount
+assert_standard_axioms CIRISHolon.WalkCurrent.commutes_upCount
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

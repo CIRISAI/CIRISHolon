@@ -57,7 +57,9 @@ pub mod loop1;
 // 4 by 4 algebra (hand5), so it is under the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod ps;
-// PARTNER-SPEED-1 line L (kernel/SPEC_PARTNER_SPEED_L.md): the selectron point, bit referee of tier PSL.
+// PARTNER-SPEED-1 line L (kernel/SPEC_PARTNER_SPEED_L.md): the selectron point, bit referee of tier PSL. It uses
+// beat2, hand1, hand5 and loop1, which are native-only, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
 pub mod psl;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]

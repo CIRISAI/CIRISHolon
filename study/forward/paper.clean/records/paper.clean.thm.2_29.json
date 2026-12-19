@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.29 (Three see what pairs do not)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 415, draft for the research lead of 2026-12-19, not posted. 5 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Convergent declarations in another repository, cited by name and not checked here: CIRISOntology:Core.Third.pairwise_blind_to_parity, CIRISOntology:Core.Third.third_sees_parity. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 417, draft for the research lead of 2026-12-19, not posted. 5 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Convergent declarations in another repository, cited by name and not checked here: CIRISOntology:Core.Third.pairwise_blind_to_parity, CIRISOntology:Core.Third.third_sees_parity. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 415, {#thm:2.29}"
+     "at": "line 417, {#thm:2.29}"
     }
    },
    "how": "the paper states it (Theorem 2.29, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "lean/CIRISHolon/LocalState.lean",
      "at": "walker_joint_triple_sees, line 8264 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "lean/CIRISHolon/LocalState.lean",
      "at": "site_joint_triple_sees, line 8272 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "lean/CIRISHolon/LocalState.lean",
      "at": "JointSeesW, line 3301 (def)"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "lean/CIRISHolon/LocalState.lean",
      "at": "rhoPar, line 4270 (def)"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "lean/CIRISHolon/LocalState.lean",
      "at": "rhoJ5, line 7953 (def)"
     }

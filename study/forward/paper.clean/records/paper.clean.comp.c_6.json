@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.6 (The meeting at the engine's cadence, A9b-1)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 612, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 614, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 612, {#comp:C.6}"
+     "at": "line 614, {#comp:C.6}"
     }
    },
    "how": "the paper states it (Computation C.6, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "conformance/unify/A9B_ENCOUNTER1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "conformance/unify/a9b_encounter/logs/compare.txt",
      "at": "the whole file"
     }

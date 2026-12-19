@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Proposition 4.14 (Independent stiffness)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 642, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 644, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 642, {#prop:4.14}"
+     "at": "line 644, {#prop:4.14}"
     }
    },
    "how": "the paper states it (Proposition 4.14, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "lean/CIRISHolon/ContactEndToEnd.lean",
      "at": "independent_stiffness, line 128 (theorem)"
     }

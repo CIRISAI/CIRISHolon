@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.1 (Top speed is light)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 488, draft for the research lead of 2026-12-19, not posted. The test that decides it: common cone on every species. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 490, draft for the research lead of 2026-12-19, not posted. The test that decides it: common cone on every species. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 488, {#id:3.1}"
+     "at": "line 490, {#id:3.1}"
     }
    },
    "how": "the paper states it (Identification 3.1, mark ○)"

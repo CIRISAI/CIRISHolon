@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.5 (Corners are the price's coefficient)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at cb27eadd, line 492, draft for the research lead of 2026-12-19, not posted. The test that decides it: PRICE-FORM-2. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 494, draft for the research lead of 2026-12-19, not posted. The test that decides it: PRICE-FORM-2. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cb27eaddd0c2dedbad6f537e12d941143ce0ebff",
+     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 492, {#id:3.5}"
+     "at": "line 494, {#id:3.5}"
     }
    },
    "how": "the paper states it (Identification 3.5, mark ○)"

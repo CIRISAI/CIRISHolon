@@ -45,6 +45,9 @@ const read = (p) => { try { return fs.readFileSync(p, "utf8"); } catch { return 
 const stripComments = (t) => t.replace(/\/-[\s\S]*?-\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/--[^\n]*/g, "");
 const DECL = /^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?(?:theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([A-Za-z_][\w.'!?]*)/;
 const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+// a registration's question as printed in P: its title without the freeze notice (the date and commit have their own
+// columns) and without a leading work-item code ("A9a: ", "F3a (G6): ")
+export const questionOf = (t) => String(t || "").replace(/\s*\(FROZEN\b[^)]*\)/g, "").replace(/\.?\s*(?:STAKE\.\s*)?FROZEN\b.*$/, "").replace(/^[A-Z]\d+[a-z]?(?:\s*\([A-Z]\d+\))?:\s*/, "").trim();
 
 // ------------------------------------------------------------------ the paper
 
@@ -290,8 +293,8 @@ export function renderAppendix(X, { command = null } = {}) {
   L.push("", `${X.F.length} results, ${X.F.reduce((a, f) => a + f.result.decls.length, 0)} declarations; ${X.F.filter((f) => f.status !== "owed").length} proved, ${X.F.filter((f) => f.status === "owed").length} owed.`, "");
   // C
   L.push("## Appendix C. Computations", "");
-  L.push(`Each row is a computation of the body: the frozen stake it was run under, the commit at which the stake was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot${X.commit ? ` (commit \`${X.commit.slice(0, 12)}\`)` : ""}: the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).`, "");
-  L.push("| result | stake | frozen at | results (sha-256) |", "|---|---|---|---|");
+  L.push(`Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot${X.commit ? ` (commit \`${X.commit.slice(0, 12)}\`)` : ""}: the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).`, "");
+  L.push("| result | registration | frozen at | results (sha-256) |", "|---|---|---|---|");
   for (const c of X.C) {
     const r = c.result;
     if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | no such file |`); continue; }
@@ -303,22 +306,22 @@ export function renderAppendix(X, { command = null } = {}) {
     for (const c of cmds) L.push(`- ${cell(c.result.ref)}, \`${c.results}\`: \`${cell(c.reproduce.split("\n")[0]).replace(/`/g, "")}\`${c.reproduce.includes("\n") ? " (and the lines that follow it there)" : ""}`);
   }
   if ((X.S || []).length) {
-    L.push("", "Records the results are read from that are neither a run nor a stake, with their SHA-256 at the snapshot:", "", "| result | record (sha-256) |", "|---|---|");
+    L.push("", "Records the results are read from that are neither a run nor a registration, with their SHA-256 at the snapshot:", "", "| result | record (sha-256) |", "|---|---|");
     for (const s of X.S) L.push(`| ${cell(s.result.ref)}${s.result.name ? ` (${cell(s.result.name)})` : ""} | \`${s.file}\`${s.digest ? ` (\`${s.digest}\`)` : " (no such file)"} |`);
   }
   L.push("");
   // P
   L.push("## Appendix P. Preregistration", "");
-  L.push("Each frozen stake the paper cites, with its freeze commit and date, and whether a results file reads it. A sealed stake is listed by its question only; it is not opened.", "");
-  L.push("| stake | question | frozen | commit | read |", "|---|---|---|---|---|");
+  L.push("Each registration the paper cites, with the date and commit at which it was frozen, and whether a results file reads it. A registration is a file written and committed alone, then frozen, before its run or its measurement. A sealed registration is listed by its question only; it is not opened.", "");
+  L.push("| registration | question | frozen | commit | read |", "|---|---|---|---|---|");
   for (const s of X.P) {
     if (s.missing) { L.push(`| \`${s.stake}\` | no such file | | | |`); continue; }
-    L.push(`| \`${s.stake}\` | ${cell(s.title)}${s.blind ? " (sealed)" : ""} | ${s.frozen ? s.date || "date not given" : `not frozen (${s.draft || "no FROZEN in its head"})`} | ${s.commit ? `\`${s.commit.slice(0, 8)}\`` : "not found"} | ${s.blind ? "sealed, not opened" : s.read ? `read (${s.readers.map((x) => `\`${path.basename(x)}\``).join(", ")})` : "unread"} |`);
+    L.push(`| \`${s.stake}\` | ${cell(questionOf(s.title))}${s.blind ? " (sealed)" : ""} | ${s.frozen ? s.date || "date not given" : `not frozen (${s.draft || "no FROZEN in its head"})`} | ${s.commit ? `\`${s.commit.slice(0, 8)}\`` : "not found"} | ${s.blind ? "sealed, not opened" : s.read ? `read (${s.readers.map((x) => `\`${path.basename(x)}\``).join(", ")})` : "unread"} |`);
   }
-  L.push("", `${X.P.length} stakes: ${X.P.filter((s) => s.frozen).length} frozen, ${X.P.filter((s) => s.read).length} read, ${X.P.filter((s) => s.frozen && !s.read && !s.blind).length} frozen and unread, ${X.P.filter((s) => s.blind).length} sealed.`, "");
+  L.push("", `${X.P.length} registrations: ${X.P.filter((s) => s.frozen).length} frozen, ${X.P.filter((s) => s.read).length} read, ${X.P.filter((s) => s.frozen && !s.read && !s.blind).length} frozen and unread, ${X.P.filter((s) => s.blind).length} sealed.`, "");
   // D
   L.push("## Appendix D. Dependencies", "");
-  L.push("For each result, the results of this paper it uses: stated in its marker, named in the code of its Lean declarations (Lean), named on its stake's witness line (witness), or reached through the evidence graph, a record grounding on it resting on a record grounding on the other (graph).", "");
+  L.push("For each result, the results of this paper it uses: stated in its marker, named in the code of its Lean declarations (Lean), named on its registration's witness line (witness), or reached through the evidence graph, a record grounding on it resting on a record grounding on the other (graph).", "");
   L.push("| result | uses |", "|---|---|");
   for (const d of X.D) L.push(`| ${cell(d.result.ref)}${d.result.name ? ` (${cell(d.result.name)})` : ""} | ${d.uses.length ? d.uses.map((u) => `${u.ref} (${u.how.join(", ")})`).join("; ") : "none"} |`);
   if (X.notes.length) L.push("", "Notes from the generator:", "", ...X.notes.map((n) => `- ${n}`));

@@ -22,7 +22,7 @@ import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } 
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
 import { predictions, renderPredictions, kindOf } from "./predictions.mjs";
-import { buildAppendix, renderAppendix, parsePaper, bodyCounts, reproductionOf } from "./appendix.mjs";
+import { buildAppendix, renderAppendix, parsePaper, bodyCounts, reproductionOf, questionOf } from "./appendix.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -1441,7 +1441,12 @@ test("--appendix: C gives stake, freeze commit, instrument and digest, results d
   assert.match(out, /`node run1\/h\.mjs --all`/);
   assert.match(out, /not frozen \(DRAFT\)/);
   // C has no instrument or reproduce column: the table is stake, freeze and results; the commands are listed once below it
-  assert.match(out, /\| result \| stake \| frozen at \| results \(sha-256\) \|\n\|---\|---\|---\|---\|/);
+  assert.match(out, /\| result \| registration \| frozen at \| results \(sha-256\) \|\n\|---\|---\|---\|---\|/);
+  // P prints the question without the freeze notice or a work-item code
+  assert.match(out, /\| `conformance\/RUN1_STAKE\.md` \| RUN-1 stake: does the walk move one cell \| 2026-12-01 \|/);
+  assert.equal(questionOf("A9a: the local state of a cell (LOCAL-STATE-2). FROZEN 2026-12-19 under the lead's approval (draft 2)"), "the local state of a cell (LOCAL-STATE-2)");
+  assert.equal(questionOf("F3a (G6): what a contact must do. STAKE. FROZEN 2026-12-19 under approval"), "what a contact must do");
+  assert.equal(questionOf("HOP-READ-1 stake (FROZEN 2026-12-15): the third pair's take"), "HOP-READ-1 stake: the third pair's take");
   assert.ok(!/instrument \(digest\)|\| reproduce \||not recorded in the results' head|not given in the results/.test(out));
   assert.match(out, /Commands the results files name:\n\n- Computation C\.1, `conformance\/RUN1_RESULTS\.md`: `node run1\/h\.mjs --all`/);
   assert.ok(st("OPEN2_STAKE.md"), "a Remark's stake is listed in P");

@@ -1,1 +1,1 @@
-The paper is now LaTeX: [papers/one_walk/one_walk.tex](one_walk/one_walk.tex), built as [papers/one_walk/one_walk.pdf](one_walk/one_walk.pdf).
+The paper is now LaTeX: [papers/one_walk/one_walk.tex](one_walk/one_walk.tex), built as [papers/one_walk/one_walk.pdf](one_walk/one_walk.pdf). It is archived at Zenodo: [10.5281/zenodo.25430729](https://doi.org/10.5281/zenodo.25430729) (this version, the files at the git tag one-walk) and [10.5281/zenodo.25430562](https://doi.org/10.5281/zenodo.25430562) (all versions).

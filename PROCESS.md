@@ -156,4 +156,8 @@ criterion, a bar changed after a look, a ruling on a sealed stake, a DOI, or any
   branch is merged with a merge commit, never a squash, and the tag sits on the merge. Between the commit the
   appendices name and the tag only the papers differ, so its Lean, code and records are the tag's;
   `paper_land.mjs --check PAPER... --rev one-walk` checks it.
+- **The archive.** The research lead registered the paper at Zenodo on 2026-12-19: 10.5281/zenodo.25430729 names
+  this version, and 10.5281/zenodo.25430562 names the paper across its versions. The record holds the tag's
+  `one_walk.pdf` and `one_walk.tex`, byte for byte. A tag that is archived never moves: a later version of the paper
+  takes a new tag, and the research lead adds it to the record as a new version.
 - **Owed tests** sit beside the results that owe them.

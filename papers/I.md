@@ -4,7 +4,7 @@
 
 **Question.** Can we move a little of one step to another place in the frame without changing the speed limit? Which waves return exactly on a finite grid?
 
-*How to read.* Results are numbered by section. A mark follows each number: ✓ proved and checked in Lean 4, ◇ computed, ○ open with its test; a theorem with no mark is proved on paper here, without a formal check. The body names no file and no formal declaration: Appendix F gives each checked result's declarations, module, status and axioms; Appendix C each computation's stake, freeze commit and results, and the archived sources; Appendix P the frozen stakes; Appendix D what each result uses. The appendices are generated at the commit their first line names.
+*How to read.* Results are numbered by section. A mark follows each number: ✓ proved and checked in Lean 4, ◇ computed, ○ open with its test, △ proved on paper and not yet formal, ⚑ ruled by the research lead; a definition with no mark is not formalised. The body names no file and no formal declaration: Appendix F gives each checked result's declarations, module, status and axioms; Appendix C each computation's stake, freeze commit and results, and the archived sources; Appendix P the frozen stakes; Appendix D what each result uses. The appendices are generated at the commit their first line names.
 
 ## 1. The frame and its band
 
@@ -25,8 +25,8 @@ Proof: formally verified (F.1).
 
 *Proof.* The simplest way to see the speed bound is to differentiate away from the band crossings. Write $a_i=\cos^2 k_i$. The squared speed is the sum of $(1-a_i)a_j a_k$ over cyclic indices, divided by $1-a_1a_2a_3$. The numerator counts exactly one failure in three independent Bernoulli trials of success probabilities $a_i$; the denominator counts at least one. Their ratio cannot exceed one. Treat the singular points by the band analysis. ∎ Formally verified (F.2), as the gradient of the frame's own phase (Theorem 2.4).
 
-**Theorem 1.4 (Support bound).** ✓ For every spin rule, after $n$ frames a site depends only on sites within $n$ cells of it along every axis, and the mover is carried exactly one cell in one frame. This is link 1 of the short chain. The support bound is proved separately in real space, and it is a statement distinct from Theorem 1.3.
-<!-- {#thm:1.4} lean: StraightLine.Step1; uses: def:1.1 -->
+**Theorem 1.4 (Support bound).** ✓ For every spin rule, after $n$ frames a site depends only on sites within $n$ cells of it along every axis, and the mover is carried exactly one cell in one frame. This is link 1 of the short chain: every frame obeys the one rule, that a pattern moves at most one cell a frame, and no smaller reach holds for every spin rule. The support bound is proved separately in real space, and it is a statement distinct from Theorem 1.3.
+<!-- {#thm:1.4} lean: StraightLine.Step1, OneRule.OneRule, OneRule.frame_oneRule, OneRule.oneRule_sharp, OneRule.step1_iff_oneRule; uses: def:1.1 -->
 
 Proof: formally verified (F.3).
 
@@ -37,33 +37,33 @@ Proof: formally verified (F.3).
 $$F_d=\tfrac12\operatorname{tr} U_d=c_1c_2c_3-s_1s_3\sin(2dk_2),$$
 
 derived from the frame.
-<!-- {#thm:2.1} lean: Paid4.inner_offset_trace; uses: def:1.1 -->
+<!-- {#thm:2.1} lean: Paid4.inner_offset_trace, OffsetRigidity.innerFrame_re; uses: def:1.1 -->
 
 Proof: formally verified (F.4).
 
 **Theorem 2.2 (The outer split is conjugacy).** ✓ Displacing the outer split by $\eta$ conjugates the whole product by $\exp(-i\eta k_1\sigma_1)$ and changes no eigenphase.
-<!-- {#thm:2.2} lean: Paid4.outer_offset_conjugate; uses: def:1.1 -->
+<!-- {#thm:2.2} lean: Paid4.outer_offset_conjugate, OffsetRigidity.outerFrame_conj, OffsetRigidity.outer_offset_conjugate; uses: def:1.1 -->
 
 Proof: formally verified (F.5).
 
 **Computation C.1 (OFFSET-1).** ◇ Staked before its code, OFFSET-1 finds the inner family exact on all 32,768 modes of the 32-grid at $d=1/8,1/4,3/8,1/2,-1/4$, and the outer conjugation exact on all 32,768 modes at $\eta=1/8,1/4,1/2$.
 <!-- {#comp:C.1} run: conformance/omega/OFFSET1_RESULTS.md; uses: thm:2.1, thm:2.2 -->
 
-**Theorem 2.3 (DISC-01 · Offset rigidity).** For the inner split, expansion at zero gives
+**Theorem 2.3 (DISC-01 · Offset rigidity).** ✓ With the squared speed $|\nabla\omega_d|^2=|\nabla F_d|^2/(1-F_d^2)$, every nonzero inner displacement violates the unit bound: for every real $d\ne0$ there is a real momentum with $F_d^2<1$ at which the squared group speed exceeds one.
+<!-- {#thm:2.3} lean: OffsetRigidity.inner_offset_rigidity, OffsetRigidity.innerFrame_re; uses: thm:2.1, thm:1.3; source: archive/2026-12-15f/papers/1/offset_walk.tex -->
 
-$$|\nabla\omega_d|^2=\frac{|\nabla F_d|^2}{1-F_d^2}=1+\frac{8d k_1 k_2 k_3}{|k|^2}+O(|k|^2).$$
+Proof: formally verified (F.6), at an explicit momentum. The paper's argument is the expansion at zero,
 
-Thus every nonzero inner displacement violates the unit bound.
-<!-- {#thm:2.3} uses: thm:2.1, thm:1.3; source: archive/2026-12-15f/papers/1/offset_walk.tex -->
+$$|\nabla\omega_d|^2=1+\frac{8d k_1 k_2 k_3}{|k|^2}+O(|k|^2):$$
 
-*Proof.* Choose a ray with $d k_1 k_2 k_3>0$. The positive term is linear in distance and dominates the quadratic remainder near zero. ∎ The family is derived formally (Theorem 2.1); the violation near zero is the analytic argument above. For rational $2d=a/b$ in lowest terms use period $2\pi b$ in $k_2$; for irrational $d$ the result concerns a matrix family on real momenta.
+choose a ray with $d k_1 k_2 k_3>0$; the positive term is linear in distance and dominates the quadratic remainder near zero. The expansion itself is the paper's, not stated formally. For rational $2d=a/b$ in lowest terms use period $2\pi b$ in $k_2$; for irrational $d$ the result concerns a matrix family on real momenta.
 
 At $d=1/2$ the added term is the first-order term with which Mlodinow and Brun find that the one-pass walk's speed depends on direction (Phys. Rev. D 112, 074513 (2025), eqs. 43-54); the palindrome removes it.
 
 **Theorem 2.4 (The equality set and the one-pass bound).** ✓ At zero offset the unit bound holds as the gradient of the frame's own phase, and equality at a regular point requires at least two $a_i=1$: only then is the probability of two failures zero. At $d=1/2$ the sharp bound is $|v|^2\le 3/2$, reached at $(\pi/4)^3$.
 <!-- {#thm:2.4} lean: OffsetWalk.speed_eq_one_iff, StraightLine.vel_is_slope, StraightLine.walk_speed_le_one, StraightLine.wave_frame_re, OffsetWalk.three_cylinders, OffsetWalk.three_cylinders_sharp; uses: thm:1.3, thm:2.1 -->
 
-Proof: formally verified (F.6). The unit bound at $d=0$ is link 5 of the short chain. The all-offset argument is analytic (Theorem 2.3).
+Proof: formally verified (F.7). The unit bound at $d=0$ is link 5 of the short chain; the violation at every $d\ne0$ is Theorem 2.3.
 
 The walk at $d=0$, its band and the unit bound are [Cedzich, Joye, Werner and Werner's](https://doi.org/10.1007/s00023-025-01598-4) (§5.4, eqs. 5.15-5.17), and so is the one-pass walk's three-cylinder region at $d=1/2$ (eqs. 5.12-5.14, Fig. 5); the one-pass walk itself appears earlier in Bialynicki-Birula, Chandrashekar, and Mlodinow and Brun. Ours are that the palindromic order builds this walk, the equality set at $d=0$, and the family that joins the two walks.
 
@@ -72,19 +72,19 @@ The walk at $d=0$, its band and the unit bound are [Cedzich, Joye, Werner and We
 **Theorem 3.1 (Return is a root of unity).** ✓ For $d=0$ and $k_j=2\pi n_j/L$, return means the eigenphase is a root of unity, and its order is the first positive return time. At every momentum, so on every grid, a mode first returns after $P$ frames exactly when $\cos k_1\cos k_2\cos k_3=\cos(2\pi a/P)$ for some $a$ prime to $P$ with $2a\le P$.
 <!-- {#thm:3.1} lean: Periods.phase_period_iff; uses: thm:1.2 -->
 
-Proof: formally verified (F.7).
+Proof: formally verified (F.8).
 
-**Theorem 3.2 (DISC-02 · Periods on every grid).** Every divisor of $L$ occurs. The only extra periods are 3 and 6 when $8\mid L$. They occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$ respectively, even if $3\nmid L$.
+**Theorem 3.2 (DISC-02 · Periods on every grid).** △ Every divisor of $L$ occurs. The only extra periods are 3 and 6 when $8\mid L$. They occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$ respectively, even if $3\nmid L$.
 <!-- {#thm:3.2} uses: thm:3.1; source: archive/2026-12-15f/papers/2/returning_modes.tex -->
 
 *Proof sketch.* The periods 1, 2, 3, 4 and 6 are the orders the crystallographic restriction allows. The arithmetic step is to show that outside them two momenta must lie in $\{0,\pi\}$, by the valuation argument and the referee's axis proof of the archived paper 2. Cohn applies the 2-adic valuation to products of cosines (Electron. J. Combin. 6, R14 (1999)), and a MathOverflow answer (question 458827) applies it to a product of two cosines equal to a third. The equation $c_1c_2c_3=\pm\tfrac12$ is the subject of Myerson's tables of rational products of sines of rational angles (Aequationes Math. 45, 70 (1993)). ∎
 
-**Proposition 3.3 (Periods three and six).** ✓ Period 3 holds at $(\pi/4,3\pi/4,0)$, which has the same cosine product as $(\pi/4,\pi/4,\pi)$, and period 6 at $(\pi/4,\pi/4,0)$.
-<!-- {#prop:3.3} lean: StraightLine.period_three, StraightLine.period_six; uses: thm:3.1 -->
+**Proposition 3.3 (The periods that occur on every grid).** ✓ On every $L$-grid every divisor of $L$ is the first return time of a mode (the axis mode $n=(L/r,0,0)$), and when $8\mid L$ periods 3 and 6 occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$, whether or not $3\mid L$; period 3 also holds at $(\pi/4,3\pi/4,0)$, which has the same cosine product. On the 32-grid the first return times are exactly the divisors of 32 together with 3 and 6. That nothing else occurs on a general grid is the analytic part of Theorem 3.2.
+<!-- {#prop:3.3} lean: PeriodsAllL.divisor_occurs, PeriodsAllL.three_six_occur, PeriodsAllL.period_set_32, StraightLine.period_three, StraightLine.period_six; uses: thm:3.1 -->
 
-Proof: formally verified (F.8).
+Proof: formally verified (F.9).
 
-**Theorem 3.4 (DISC-02 · Multiplicities).** Counting primitive residues on the remaining axis gives the following multiplicities, where $\varphi$ is Euler's totient.
+**Theorem 3.4 (DISC-02 · Multiplicities).** △ Counting primitive residues on the remaining axis gives the following multiplicities, where $\varphi$ is Euler's totient.
 <!-- {#thm:3.4} uses: thm:3.2; source: archive/2026-12-15f/papers/2/returning_modes.tex -->
 
 | Grid | First return | Number of modes |
@@ -95,19 +95,19 @@ Proof: formally verified (F.8).
 | Even | Other divisors $r$ | $12\varphi(r)$ |
 | Multiple of 8 | Extra modes at 3 and 6, whether or not already divisors | Add 48 each |
 
-Thus the grid itself changes the list. At $L=15$ it is 1, 3, 5, 15. This is an analytic classification; the finite census of section 4 checks a particular case independently.
+Thus the grid itself changes the list. At $L=15$ it is 1, 3, 5, 15. This is an analytic classification; at $L=32$ the table equals the census for every $r$ (Theorem 4.1).
 
 ## 4. Decisive check
 
-**Theorem 4.1 (The census at $L=32$).** ✓ On the 32-grid, 6,208 of 32,768 modes return. Their periods are 1, 2, 3, 4, 6, 8, 16 and 32. The grid size belongs with this list: the general census of section 3 and this finite census have different scopes.
-<!-- {#thm:4.1} lean: Periods.periods_32; uses: thm:3.1 -->
+**Theorem 4.1 (The census at $L=32$).** ✓ On the 32-grid, 6,208 of 32,768 modes return. Their periods are 1, 2, 3, 4, 6, 8, 16 and 32. At $L=32$ the multiplicity table of Theorem 3.4 equals the census for every $r$. The grid size belongs with this list: the general census of section 3 and this finite census have different scopes.
+<!-- {#thm:4.1} lean: Periods.periods_32, PeriodsAllL.table_32; uses: thm:3.1, thm:3.4 -->
 
-Proof: formally verified (F.9).
+Proof: formally verified (F.10).
 
 **Theorem 4.2 (Speeds of periods three and six).** ✓ The off-axis period-three and period-six speeds are $\sqrt{2/3}$: where two cosines squared are $1/2$ and the third cosine squared is one, the speed is $\sqrt{2/3}$.
 <!-- {#thm:4.2} lean: StraightLine.speed_three_six; uses: prop:3.3, thm:1.3 -->
 
-Proof: formally verified (F.10).
+Proof: formally verified (F.11).
 
 **Computation C.2 (PERIOD-SPEEDS-1).** ◇ PERIOD-SPEEDS-1 reads $0.816497$ on every off-axis period-three and period-six mode of the 32-grid. Its three-frame read gives the slowest speed $0.255122$, which motivates II.
 <!-- {#comp:C.2} run: conformance/omega/PERIOD_SPEEDS1_RESULTS.md; uses: thm:4.2 -->
@@ -115,7 +115,7 @@ Proof: formally verified (F.10).
 **Proposition 4.3 (Degeneracies and rest).** ✓ Where one cosine vanishes the speed is $|c_ac_b|$ along that axis, and where two vanish the wave is at rest.
 <!-- {#prop:4.3} lean: StraightLine.period_four_speed; uses: thm:1.3 -->
 
-Proof: formally verified (F.11).
+Proof: formally verified (F.12).
 
 **Computation C.3 (MASS-PERIOD-1).** ◇ The 368 rest modes at $L=32$ are read by MASS-PERIOD-1.
 <!-- {#comp:C.3} run: conformance/omega/MASS_PERIOD1_RESULTS.md; uses: prop:4.3 -->
@@ -133,7 +133,7 @@ Proof: formally verified (F.11).
 
 ## Appendix F. Formal verification
 
-*Appendices F, C, P and D are generated by `node tools/evidence/graph.mjs --no-write --appendix papers/I.md` at repository commit `8a069c67215d`, the archived snapshot this paper cites. They are pasted unedited.*
+*Appendices F, C, P and D are generated by `node tools/evidence/graph.mjs --no-write --appendix papers/I.md` at repository commit `245e0a98b89f`, the archived snapshot this paper cites. They are pasted unedited.*
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -145,22 +145,35 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 |  |  |  | `StraightLine.walk_speed_le_one` | `CIRISHolon.StraightLine` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
 |  |  |  | `StraightLine.vel_axis_sq` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.3 | Theorem 1.4 | Support bound | `StraightLine.Step1` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OneRule.OneRule` | `CIRISHolon.OneRule` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OneRule.frame_oneRule` | `CIRISHolon.OneRule` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `OneRule.oneRule_sharp` | `CIRISHolon.OneRule` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OneRule.step1_iff_oneRule` | `CIRISHolon.OneRule` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.4 | Theorem 2.1 | The inner offset family | `Paid4.inner_offset_trace` | `CIRISHolon.Paid4` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OffsetRigidity.innerFrame_re` | `CIRISHolon.OffsetRigidity` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.5 | Theorem 2.2 | The outer split is conjugacy | `Paid4.outer_offset_conjugate` | `CIRISHolon.Paid4` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.6 | Theorem 2.4 | The equality set and the one-pass bound | `OffsetWalk.speed_eq_one_iff` | `CIRISHolon.OffsetWalk` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
+|  |  |  | `OffsetRigidity.outerFrame_conj` | `CIRISHolon.OffsetRigidity` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `OffsetRigidity.outer_offset_conjugate` | `CIRISHolon.OffsetRigidity` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+| F.6 | Theorem 2.3 | DISC-01 · Offset rigidity | `OffsetRigidity.inner_offset_rigidity` | `CIRISHolon.OffsetRigidity` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `OffsetRigidity.innerFrame_re` | `CIRISHolon.OffsetRigidity` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+| F.7 | Theorem 2.4 | The equality set and the one-pass bound | `OffsetWalk.speed_eq_one_iff` | `CIRISHolon.OffsetWalk` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
 |  |  |  | `StraightLine.vel_is_slope` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StraightLine.walk_speed_le_one` | `CIRISHolon.StraightLine` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
 |  |  |  | `StraightLine.wave_frame_re` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `OffsetWalk.three_cylinders` | `CIRISHolon.OffsetWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `OffsetWalk.three_cylinders_sharp` | `CIRISHolon.OffsetWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.7 | Theorem 3.1 | Return is a root of unity | `Periods.phase_period_iff` | `CIRISHolon.Periods` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.8 | Proposition 3.3 | Periods three and six | `StraightLine.period_three` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.8 | Theorem 3.1 | Return is a root of unity | `Periods.phase_period_iff` | `CIRISHolon.Periods` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.9 | Proposition 3.3 | The periods that occur on every grid | `PeriodsAllL.divisor_occurs` | `CIRISHolon.PeriodsAllL` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `PeriodsAllL.three_six_occur` | `CIRISHolon.PeriodsAllL` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `PeriodsAllL.period_set_32` | `CIRISHolon.PeriodsAllL` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `StraightLine.period_three` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StraightLine.period_six` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.9 | Theorem 4.1 | The census at $L=32$ | `Periods.periods_32` | `CIRISHolon.Periods` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.10 | Theorem 4.2 | Speeds of periods three and six | `StraightLine.speed_three_six` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.11 | Proposition 4.3 | Degeneracies and rest | `StraightLine.period_four_speed` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.10 | Theorem 4.1 | The census at $L=32$ | `Periods.periods_32` | `CIRISHolon.Periods` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `PeriodsAllL.table_32` | `CIRISHolon.PeriodsAllL` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+| F.11 | Theorem 4.2 | Speeds of periods three and six | `StraightLine.speed_three_six` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.12 | Proposition 4.3 | Degeneracies and rest | `StraightLine.period_four_speed` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 
-11 results, 20 declarations; 11 proved, 0 owed.
+12 results, 33 declarations; 12 proved, 0 owed.
 
 ## Appendix C. Computations
 
@@ -204,15 +217,15 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Theorem 1.3 (Speed bound) | Theorem 1.2 (stated) |
 | Theorem 1.4 (Support bound) | Definition 1.1 (stated) |
 | Theorem 2.1 (The inner offset family) | Definition 1.1 (stated) |
-| Theorem 2.2 (The outer split is conjugacy) | Definition 1.1 (stated) |
+| Theorem 2.2 (The outer split is conjugacy) | Definition 1.1 (stated); Theorem 2.3 (Lean) |
 | Computation C.1 (OFFSET-1) | Theorem 2.1 (stated); Theorem 2.2 (stated) |
 | Theorem 2.3 (DISC-01 · Offset rigidity) | Theorem 2.1 (stated); Theorem 1.3 (stated) |
 | Theorem 2.4 (The equality set and the one-pass bound) | Theorem 1.3 (stated, Lean); Theorem 2.1 (stated) |
 | Theorem 3.1 (Return is a root of unity) | Theorem 1.2 (stated) |
 | Theorem 3.2 (DISC-02 · Periods on every grid) | Theorem 3.1 (stated) |
-| Proposition 3.3 (Periods three and six) | Theorem 3.1 (stated) |
+| Proposition 3.3 (The periods that occur on every grid) | Theorem 3.1 (stated, Lean); Theorem 4.1 (Lean) |
 | Theorem 3.4 (DISC-02 · Multiplicities) | Theorem 3.2 (stated) |
-| Theorem 4.1 (The census at $L=32$) | Theorem 3.1 (stated) |
+| Theorem 4.1 (The census at $L=32$) | Theorem 3.1 (stated); Theorem 3.4 (stated) |
 | Theorem 4.2 (Speeds of periods three and six) | Proposition 3.3 (stated); Theorem 1.3 (stated) |
 | Computation C.2 (PERIOD-SPEEDS-1) | Theorem 4.2 (stated) |
 | Proposition 4.3 (Degeneracies and rest) | Theorem 1.3 (stated) |

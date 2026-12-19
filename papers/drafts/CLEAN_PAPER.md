@@ -23,8 +23,8 @@ what each word meant before and what it names here is Appendix W.
 **How to read this paper.** Every definition and result is numbered by section: Definition 1.4, Theorem 2.6,
 Proposition 4.13, Computation C.3 for a run, Ruling 2.33 for a value the research lead ruled, Identification 3.5 for a
 physical reading, Prediction 5.1. A mark follows each number: ✓ proved and checked in Lean 4 (on a definition: stated in
-Lean and checked), ◇ computed, ○ open, with the test that decides it. A result with no mark is a ruling or a definition
-not formalised. The body states the mathematics in ordinary notation and names no file and no formal declaration. Four
+Lean and checked), ◇ computed, ○ open, with the test that decides it, △ proved on paper and not yet formal, ⚑ ruled by
+the research lead. A definition with no mark is not formalised. The body states the mathematics in ordinary notation and names no file and no formal declaration. Four
 appendices, generated from the repository, carry the rest: Appendix F gives each checked result's formal declarations,
 module, status and axioms; Appendix C each computation's frozen stake, freeze commit, instrument, results file and
 digests; Appendix P each frozen stake the paper cites, with its freeze commit and whether it is read; Appendix D the
@@ -58,9 +58,9 @@ carry $U_a^2 = U_a$ and $D_a^2 = D_a$ and shift by $m + n$. For $n = 0$ the two 
 half-cells: $F_0 = H_a^1 H_b^1 H_c^2 H_b^1 H_a^1$ (as a list, applied left to right). Frame $r$ is frame $0$ with the
 directions turned $r$ places, $a \to b \to c \to a$. The mirror order is Fillion-Gourdeau, MacLean and Laflamme's; the
 splitting is Strang's.
-<!-- {#def:1.5} lean: StraightLine.frame, StraightLine.turn -->
-
-A frame gives each direction two half-cells of steps, one cell. Everything moves by these steps; that is the one rule.
+An update obeys *the one rule* when it moves no value more than one cell, two half-cells, along any direction. A frame
+gives each direction two half-cells of steps, one cell; everything moves by these steps.
+<!-- {#def:1.5} lean: StraightLine.frame, StraightLine.turn, OneRule.OneRule -->
 
 **Definition 1.6 (Beat).** ✓ The beat is $B = F_0 F_1 F_2$, three frames with the directions turned one place each frame.
 The forward piece's site after the first $n$ of its steps is $p(n)$, and its kind of place is $\operatorname{odd}(p(n))$.
@@ -89,7 +89,7 @@ reader is shared by the occupants of a site. The read operator comes in three cl
 place, and on the walk at every place.
 <!-- {#def:1.9} lean: LocalState.frameW, LocalState.readOne, LocalState.frameRead, LocalState.beat, LocalState.keptW, LocalState.freshBeatW, LocalState.traceW, LocalState.keptS, LocalState.freshBeatS, LocalState.AClass, LocalState.classA -->
 
-**Definition 1.10 (The engine's reader).** The engine's reader is one reader kept across the beat and turned at every
+**Definition 1.10 (The engine's reader).** ⚑ The engine's reader is one reader kept across the beat and turned at every
 step by $\pi/60$: a third of the quarter turn a frame, one whole bit a beat. The third class of Definition 1.9 matches it
 in generator, placement and total turn and takes $\pi/12$ once a frame; the cadence is task A9b's. That the reader is
 this one is ruled and banked until HAND-9 reads (Identification 3.10).
@@ -119,9 +119,9 @@ The 24 links below hold with no hypothesis. Theorem 2.25 is their conjunction.
 **Theorem 2.1 (Top speed).** ✓ For every abelian group $V$ and every spin rule on it, each frame moves no value more than
 two half-cells, one cell, along any direction; $n$ frames move it no more than $n$ cells; and the mover, the rule with
 everything riding forward, moves exactly one cell a frame: $(F_r \psi)(x) = \psi(x - (2,2,2))$, two half-cells along each
-direction. The top speed is one
+direction. Every frame obeys the one rule, and no smaller reach holds for every spin rule. The top speed is one
 cell a frame.
-<!-- {#thm:2.1} lean: StraightLine.step1_one_cell_per_frame; uses: def:1.5, prop:1.4 -->
+<!-- {#thm:2.1} lean: StraightLine.step1_one_cell_per_frame, OneRule.frame_oneRule, OneRule.oneRule_sharp, OneRule.step1_iff_oneRule; uses: def:1.5, prop:1.4 -->
 
 *Proof sketch.* A step of size $n$ reaches $n$ half-cells, reaches add under composition, and a frame spends $1 + 1 = 2$
 half-cells on each direction ($a$ and $b$ twice at size 1, $c$ once at size 2). For the mover only the forward parts act
@@ -209,14 +209,19 @@ $\sum_{T_3 \neq 0} 12Y = 0$, and every other anomaly sum is zero.
 
 *Proof.* Enumeration. ∎
 
-**Theorem 2.13 (Thirty-six wells).** ✓ The node counts of the ten orbits sum to 36: the beat's 36 wells.
-<!-- {#thm:2.13} lean: ConeCount.count_36 -->
+**Theorem 2.13 (Thirty-six wells).** ✓ The beat's nodes, the momenta where the beat is $\pm1$, fall in ten orbits of
+sizes $1, 6, 6, 3, 3, 1, 4, 4, 4, 4$: 36 distinct momenta of the zone, at each of which the beat's half-trace is the
+orbit's sign, $+1$ at 14 and $-1$ at 22. They are the beat's 36 wells.
+<!-- {#thm:2.13} lean: ConeCount.count_36, BeatNodes.orbit_sizes, BeatNodes.nodes_36, BeatNodes.nodes_are_nodes, BeatNodes.signs_14_22, BeatNodes.count_36_is_nodes -->
 
-*Proof.* A sum of ten listed integers. ∎
+*Proof.* The half-trace at each listed momentum is computed from the beat's half-trace formula; the sizes and the sum
+are counts. ∎ That no other momentum is a node is the node table's completeness, owed (Identification 3.8).
 
 **Theorem 2.14 (The gauge group).** ✓ Of 132 candidate groups and representations, exactly 4 are consistent: SO(10) on
 the $16$ and its conjugate, $E_6$ on the $27$ and its conjugate. Each holds a generation.
-<!-- {#thm:2.14} lean: EndToEndGroup.link_gauge_group -->
+The 132 are exactly the irreducible representations of dimension 2 to 32 of the thirty compact simple Lie algebras of
+rank at most 8, each listed once.
+<!-- {#thm:2.14} lean: EndToEndGroup.link_gauge_group, GaugeCandidates.link_14_candidates, GaugeCandidates.candidates_exactly, GaugeCandidates.candidates_nodup -->
 
 Proof: formally verified (F.26).
 
@@ -302,17 +307,19 @@ $p(15) = 6$, the bare count of sixteen, and the squared charge on the hand table
 **What each theorem states, and no more.** The record lists twelve places where a link's sentence reads more than its
 theorem. Six bear on the constants above. Theorem 2.5 is the bound for the dispersion $\cos\omega = c_1 c_2 c_3$; that
 this is the $1, 2, 3, 2, 1$ frame's dispersion is the spine's step 7. Theorem 2.6's fresh-reader values are arithmetic;
-that they are the fresh reader's overlaps is a separate lemma, cited in its marker. Theorem 2.14 counts a list of
-candidates; that the 132 are all candidates is the list's construction. Theorem 2.11's "of 32" is the definition of a
+that they are the fresh reader's overlaps is a separate lemma, cited in its marker. Theorem 2.14's 132 are now a
+definition: the list is exactly the searched set. Theorem 2.11's "of 32" is the definition of a
 word, five bits. Theorem 2.21 is an algebraic equivalence; which side holds is the claim's reading. Theorem 2.22 carries
-measured numbers as literals: $0.5129$, $1.88 \times 10^{-4}$ and $\tfrac{3}{16} \cdot 0.0213699295377$. Theorem 2.13 sums
-the node counts of the ten orbits, whose algebra is outside Lean (Identification 3.8).
+measured numbers as literals: $0.5129$, $1.88 \times 10^{-4}$ and $\tfrac{3}{16} \cdot 0.0213699295377$. Theorem 2.13 proves the
+36 listed momenta are nodes; that they are all the nodes is the completeness Identification 3.8 still asks.
 
 ### 2.2 The local state
 
 **Proposition 2.26 (Counting a cell).** ✓ A cell holds a set of up to three walkers. Its statistics, labelled, fermionic
-or bosonic, are defined and counted; under exclusion the count is $\binom{|C|}{N}$, zero for $N > |C|$.
-<!-- {#prop:2.26} lean: LocalState.CellIdx, LocalState.card_cell_oneWord, LocalState.IndexRule, LocalState.card_labelled, LocalState.card_multiset, LocalState.card_exclusion -->
+or bosonic, are defined and counted; under exclusion the count is $\binom{|C|}{N}$, zero for $N > |C|$. The cells of
+several words, $[1,1]$, $[2,1]$ and $[1,1,1]$, are typed state spaces of the counted sizes, and their exchange-sign
+sectors have the multiset or exclusion ranks.
+<!-- {#prop:2.26} lean: LocalState.CellIdx, LocalState.card_cell_oneWord, LocalState.IndexRule, LocalState.card_labelled, LocalState.card_multiset, LocalState.card_exclusion, LocalStateWords.card_words, LocalStateWords.table_words_typed, LocalStateWords.table_words_sector -->
 
 *Proof.* Labelled states are functions, bosonic states multisets, fermionic states subsets of size $N$. ∎
 
@@ -376,14 +383,14 @@ on the three directions to seven figures. It enters no conjunct of the chain; it
 Three values are ruled by the research lead; the chain takes them as fields of one structure of rulings, and the other
 nine fields of that structure enter none of the three.
 
-**Ruling 2.32 (The share of one act).** $4\pi/g^2 = 8\pi$. Holonomics, ruled 2026-12-13: a record is written whole into
+**Ruling 2.32 (The share of one act).** ⚑ $4\pi/g^2 = 8\pi$. Holonomics, ruled 2026-12-13: a record is written whole into
 its cell.
 <!-- {#rul:2.32} lean: EndToEnd.Ruled, ShortChain2.chain_ruled; source: conformance/unify/FORCE_WHOLE.md -->
 
-**Ruling 2.33 (Light's coupling).** $3/16$. The same ruling, on light's act over the sixteen.
+**Ruling 2.33 (Light's coupling).** ⚑ $3/16$. The same ruling, on light's act over the sixteen.
 <!-- {#rul:2.33} lean: ForceWhole.light_whole; source: conformance/unify/FORCE_WHOLE.md -->
 
-**Ruling 2.34 (The first frame's fill).** $1, 2/3, 1/3$. Holonomics extended to a state's occupation, ruled 2026-12-14,
+**Ruling 2.34 (The first frame's fill).** ⚑ $1, 2/3, 1/3$. Holonomics extended to a state's occupation, ruled 2026-12-14,
 "Yes holonomics covers it". The fill's values are Theorem 2.7's thirds.
 <!-- {#rul:2.34} lean: EndToEnd.fill_ruled; source: conformance/omega/FIRST_FILL_RATE_NOTE.md; uses: thm:2.7 -->
 
@@ -400,7 +407,7 @@ Each reading names a mathematical object of sections 1 and 2 as a physical one. 
 | **Identification 3.5 (Corners are the price's coefficient).** ○ | $-32/9$ with $3/2$, Theorem 2.15 | the coefficient of the electron's price | PRICE-FORM-2 at $10^{-6}$ <!-- {#id:3.5} uses: thm:2.15; test: PRICE-FORM-2 --> | F1 (campaign 128) |
 | **Identification 3.6 (Copies are families).** ○ | the three copies, Theorem 2.4 | the three families | what breaks rank one, the second light scale <!-- {#id:3.6} uses: thm:2.4; test: campaign 131 --> | C lane (campaign 131) |
 | **Identification 3.7 (The rule is the neutrino masses).** ○ | $1, 4, 12 + 6\sqrt 3$, Theorem 2.16 | the neutrino masses over the lightest | the rule's rows on the beat, the link $m_1 = \rho_\Lambda^{1/4}$ <!-- {#id:3.7} uses: thm:2.16; test: campaign 118 --> | C1, C19 to C21 (campaign 118) |
-| **Identification 3.8 (Orbits are nodes).** ○ | the ten orbits, Theorem 2.13 | the beat's nodes, so 36 counts its wells | the node table's algebra in Lean <!-- {#id:3.8} uses: thm:2.13; test: B12a --> | B12a |
+| **Identification 3.8 (Orbits are nodes).** ○ | the ten orbits, Theorem 2.13 | the beat's nodes, so 36 counts its wells | that the 36 are all the nodes: the node table's completeness <!-- {#id:3.8} uses: thm:2.13; test: B12a, the node table's completeness --> | B12a |
 | **Identification 3.9 (The share is the unified coupling).** ○ | $4\pi/g^2 = 8\pi$ at the cell, Ruling 2.32 | $1/\alpha_U$ | the conversion from the cell to the meeting scale <!-- {#id:3.9} uses: rul:2.32; test: B21, B22 --> | B21, B22 |
 | **Identification 3.10 (The reader is forced).** ○ | one reader kept across the beat, turned at every step, Definition 1.10 | the read's reader | HAND-9's read on that carrier; the carriers as hypotheses <!-- {#id:3.10} uses: def:1.10; test: HAND-9 --> | B2, B4a |
 | **Identification 3.11 (Origin words are leptons).** ○ | the two words of the sixteen at the origin | the lepton doublet's | the carriers' reads at the origin <!-- {#id:3.11} uses: thm:2.11; test: B4a --> | B4a |
@@ -457,8 +464,9 @@ Proof: formally verified (F.53).
 
 **Theorem 4.6 (2,592 matchings).** ✓ The charges leave 2,592 matchings of the $16!$: every reshuffling of states of equal
 charge. Each puts the fifth bit at the walk's quasi-energy with the record's orientation. The charges do not fix the
-matching.
-<!-- {#thm:4.6} lean: SO10Forced.all_maps_per_state, SO10Forced.orbit_iff_per_state, SO10Forced.per_state_match_in_class; uses: thm:4.5 -->
+matching. The 2,592 are exactly the stabiliser of the charge assignment, the product of the symmetric groups on the
+seven charge levels, of sizes $1, 3, 3, 2, 3, 3, 1$: $2{,}592 = 1!\,3!\,3!\,2!\,3!\,3!\,1!$.
+<!-- {#thm:4.6} lean: SO10Forced.all_maps_per_state, SO10Forced.orbit_iff_per_state, SO10Forced.per_state_match_in_class, SO10Stabiliser.matches_iff_mem_levelStab, SO10Stabiliser.levelStabEquiv, SO10Stabiliser.level_sizes, SO10Stabiliser.card_levelStab; uses: thm:4.5 -->
 
 Proof: formally verified (F.54).
 
@@ -514,8 +522,9 @@ light is the only massless thing (Theorem 2.8). The carriers' stake is not froze
 
 **Theorem 4.12 (No lone third).** ✓ Every group of three holds exact thirds (Theorem 2.7), and no lone held pattern holds
 a third: for every held pattern on the eight-grid, $\operatorname{sh}(\cdot, 5) \neq 1/3$, $\operatorname{sh}(\cdot, 10)
-\neq 2/3$, and the same at every step where it is held; 0 of 108.
-<!-- {#thm:4.12} lean: HeldPatterns.held_no_lone_third; uses: thm:2.7 -->
+\neq 2/3$, and the same at every step where it is held; 0 of 108. The 36 patterns held at exactly one place take exactly
+27 distinct shares there.
+<!-- {#thm:4.12} lean: HeldPatterns.held_no_lone_third, Paid7.one_place_shares_27; uses: thm:2.7 -->
 
 Proof: formally verified (F.60).
 
@@ -747,7 +756,7 @@ Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29; IX, Theorem
 
 ## Appendix F. Formal verification
 
-*Appendices F, C, P and D are generated by `node tools/evidence/graph.mjs --no-write --appendix papers/drafts/CLEAN_PAPER.md` at repository commit `e6da01ad2464`, the archived snapshot this paper cites. They are pasted unedited.*
+*Appendices F, C, P and D are generated by `node tools/evidence/graph.mjs --no-write --appendix papers/drafts/CLEAN_PAPER.md` at repository commit `245e0a98b89f` (with changes not committed), the archived snapshot this paper cites. They are pasted unedited.*
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -763,6 +772,7 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 |  |  |  | `StraightLine.hop_zero` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.5 | Definition 1.5 | Frame | `StraightLine.frame` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StraightLine.turn` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OneRule.OneRule` | `CIRISHolon.OneRule` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.6 | Definition 1.6 | Beat | `StraightLine.beat` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `CubeWalk.pos` | `CIRISHolon.CubeWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.7 | Definition 1.7 | Read and reader | `ReadWidth.record` | `CIRISHolon.ReadWidth` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -791,6 +801,9 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 | F.12 | Definition 1.13 | Corners | `Forced.corner` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StraightLine.frameCos` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.13 | Theorem 2.1 | Top speed | `StraightLine.step1_one_cell_per_frame` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OneRule.frame_oneRule` | `CIRISHolon.OneRule` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `OneRule.oneRule_sharp` | `CIRISHolon.OneRule` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `OneRule.step1_iff_oneRule` | `CIRISHolon.OneRule` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.14 | Theorem 2.2 | A frame crosses its cell | `CubeWalk.frame_in_cell` | `CIRISHolon.CubeWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.15 | Theorem 2.3 | Three frames, one beat | `StraightLine.step2_three_frames_one_beat` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StraightLine.beat_axes_alike` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -809,7 +822,15 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 | F.24 | Theorem 2.12 | Squared charge | `Forced.squared_charge` | `CIRISHolon.Forced` | proved, no sorry | propext, Quot.sound (printed, LEAN_NAMES.tsv) |
 |  |  |  | `Forced.dark_ratio_and_neutron` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.25 | Theorem 2.13 | Thirty-six wells | `ConeCount.count_36` | `CIRISHolon.ConeCount` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `BeatNodes.orbit_sizes` | `CIRISHolon.BeatNodes` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `BeatNodes.nodes_36` | `CIRISHolon.BeatNodes` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `BeatNodes.nodes_are_nodes` | `CIRISHolon.BeatNodes` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `BeatNodes.signs_14_22` | `CIRISHolon.BeatNodes` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `BeatNodes.count_36_is_nodes` | `CIRISHolon.BeatNodes` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.26 | Theorem 2.14 | The gauge group | `EndToEndGroup.link_gauge_group` | `CIRISHolon.EndToEndGroup` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `GaugeCandidates.link_14_candidates` | `CIRISHolon.GaugeCandidates` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `GaugeCandidates.candidates_exactly` | `CIRISHolon.GaugeCandidates` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `GaugeCandidates.candidates_nodup` | `CIRISHolon.GaugeCandidates` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.27 | Theorem 2.15 | The price's coefficient | `KeptLeak.kept_W_one` | `CIRISHolon.KeptLeak` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `EndToEndShort.coefficient` | `CIRISHolon.EndToEndShort` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `EndToEndShort.price_form` | `CIRISHolon.EndToEndShort` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -845,6 +866,9 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 |  |  |  | `LocalState.card_labelled` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `LocalState.card_multiset` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `LocalState.card_exclusion` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `LocalStateWords.card_words` | `CIRISHolon.LocalStateWords` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LocalStateWords.table_words_typed` | `CIRISHolon.LocalStateWords` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LocalStateWords.table_words_sector` | `CIRISHolon.LocalStateWords` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.39 | Theorem 2.27 | The kept reader is needed | `LocalState.walker_kept_not_divisible_walk` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `LocalState.site_kept_not_divisible_walk` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.40 | Theorem 2.28 | Shared readers | `LocalState.site_walk_not_lone` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -876,6 +900,10 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 | F.54 | Theorem 4.6 | 2,592 matchings | `SO10Forced.all_maps_per_state` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `SO10Forced.orbit_iff_per_state` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `SO10Forced.per_state_match_in_class` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `SO10Stabiliser.matches_iff_mem_levelStab` | `CIRISHolon.SO10Stabiliser` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `SO10Stabiliser.levelStabEquiv` | `CIRISHolon.SO10Stabiliser` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `SO10Stabiliser.level_sizes` | `CIRISHolon.SO10Stabiliser` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `SO10Stabiliser.card_levelStab` | `CIRISHolon.SO10Stabiliser` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.55 | Theorem 4.7 | Parity is the frame's cosine sign | `Forced.forced_iff_phase` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `Forced.odd_iff_phase` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.56 | Theorem 4.8 | Six symmetries | `SO10Forced.walk_compatible_six` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -885,6 +913,7 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 | F.59 | Theorem 4.11 | A contact applied once does not turn | `ContactTurn.meet_frame_turn_iff` | `CIRISHolon.ContactTurn` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 |  |  |  | `ContactTurn.constant_kick_iff` | `CIRISHolon.ContactTurn` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.60 | Theorem 4.12 | No lone third | `HeldPatterns.held_no_lone_third` | `CIRISHolon.HeldPatterns` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `Paid7.one_place_shares_27` | `CIRISHolon.Paid7` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.61 | Proposition 4.13 | The origin does not turn | `Forced.origin_no_turn` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.62 | Proposition 4.14 | Independent stiffness | `ContactEndToEnd.independent_stiffness` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.63 | Prediction 5.26 | The ripples' tilt | `RipplesTilt.window_ns` | `CIRISHolon.RipplesTilt` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -897,7 +926,7 @@ Convergent formal results in other repositories, cited by name (not checked by t
 | Theorem 2.29 | CIRISOntology | `Core.Third.pairwise_blind_to_parity` |
 | Theorem 2.29 | CIRISOntology | `Core.Third.third_sees_parity` |
 
-64 results, 136 declarations; 64 proved, 0 owed.
+64 results, 156 declarations; 64 proved, 0 owed.
 
 ## Appendix C. Computations
 
@@ -934,7 +963,7 @@ Records the results are read from that are neither a run nor a stake, with their
 | Computation C.6 (M1) | `conformance/m1/M1_STANDING.md` (`a081a83ad2f9`) |
 | Computation C.6 (M1) | `conformance/m1/iii_rate/CI_RUN_50491004804.log` (`b1923dd9a673`) |
 | Prediction 5.4 (The three neutrino masses and their sum) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.4 (The three neutrino masses and their sum) | `papers/VI.md` (`d1baf6a3083b`) |
+| Prediction 5.4 (The three neutrino masses and their sum) | `papers/VI.md` (`b1c0fa8d76a0`) |
 | Prediction 5.5 (The neutrino is its own antiparticle) | `STEELMAN.md` (`2035c59dc8a0`) |
 | Prediction 5.6 (The proton) | `STEELMAN.md` (`2035c59dc8a0`) |
 | Prediction 5.7 (Primordial gravitational waves) | `STEELMAN.md` (`2035c59dc8a0`) |
@@ -950,7 +979,7 @@ Records the results are read from that are neither a run nor a stake, with their
 | Prediction 5.21 (Dark matter over baryons) | `STEELMAN.md` (`2035c59dc8a0`) |
 | Prediction 5.22 (The background universe from eta alone) | `conformance/unify/TABLE_ROWS1_NOTE.md` (`8aa8e24a871a`) |
 | Prediction 5.22 (The background universe from eta alone) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.26 (The ripples' tilt) | `papers/VI.md` (`d1baf6a3083b`) |
+| Prediction 5.26 (The ripples' tilt) | `papers/VI.md` (`b1c0fa8d76a0`) |
 | Prediction 5.27 (The cell) | `conformance/unify/CLOSED_GROUP.md` (`db82e9d5f5d1`) |
 | Prediction 5.29 (The join at rank one) | `STEELMAN.md` (`2035c59dc8a0`) |
 
@@ -1008,7 +1037,7 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Definition 1.2 (Spin rule) | Definition 1.1 (Lean) |
 | Definition 1.3 (Step) | Definition 1.1 (Lean); Definition 1.2 (Lean) |
 | Proposition 1.4 (Steps add) | Definition 1.3 (stated, Lean); Definition 1.1 (Lean); Definition 1.2 (Lean) |
-| Definition 1.5 (Frame) | none |
+| Definition 1.5 (Frame) | Definition 1.1 (Lean) |
 | Definition 1.6 (Beat) | Definition 1.5 (Lean); Definition 1.1 (Lean) |
 | Definition 1.7 (Read and reader) | none |
 | Proposition 1.8 (Reads stack) | Definition 1.7 (stated, Lean) |
@@ -1017,7 +1046,7 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Definition 1.11 (Words) | none |
 | Definition 1.12 (The one parity and the charges) | Definition 1.11 (Lean) |
 | Definition 1.13 (Corners) | Definition 1.1 (Lean) |
-| Theorem 2.1 (Top speed) | Definition 1.5 (stated); Proposition 1.4 (stated) |
+| Theorem 2.1 (Top speed) | Definition 1.5 (stated, Lean); Proposition 1.4 (stated); Definition 1.2 (Lean); Definition 1.1 (Lean) |
 | Theorem 2.2 (A frame crosses its cell) | Definition 1.6 (stated, Lean); Definition 1.1 (stated, Lean) |
 | Theorem 2.3 (Three frames, one beat) | Definition 1.6 (stated, Lean); Definition 1.1 (Lean) |
 | Theorem 2.4 (Three copies) | none |
@@ -1029,7 +1058,7 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Theorem 2.10 (The corners are still) | Definition 1.13 (stated); Definition 1.5 (Lean) |
 | Theorem 2.11 (Sixteen) | Definition 1.12 (stated); Definition 1.11 (stated) |
 | Theorem 2.12 (Squared charge) | Definition 1.12 (stated, Lean); Definition 1.11 (Lean) |
-| Theorem 2.13 (Thirty-six wells) | none |
+| Theorem 2.13 (Thirty-six wells) | Definition 1.1 (Lean) |
 | Theorem 2.14 (The gauge group) | Definition 1.11 (Lean); Definition 1.12 (Lean) |
 | Theorem 2.15 (The price's coefficient) | none |
 | Theorem 2.16 (The locks) | none |

@@ -460,21 +460,26 @@ test("--clusters: exact by a repeats link and by one number in one run; a suppor
 test("--clusters near: one claim under other conditions, with its spread and a disagreeing member kept", () => {
   const C = buildClusters(fakeModel([
     stmt("p1", { exp: "e.price1", name: "the band price on the beat", when: "N = 128, amendment 1", numbers: [{ name: "price", value: "0.02051" }] }),
-    stmt("p2", { exp: "e.price2", name: "the band price on the beat", when: "N = 160, second pass" }),
+    stmt("p2", { exp: "e.price2", name: "the band price on the beat", when: "N = 160, second pass", numbers: [{ name: "price", value: "0.020512" }] }),
     stmt("p3", { exp: "e.price3", name: "other", numbers: [{ name: "price", value: "0.02060" }] }),
     stmt("q1", { name: "plants" }), stmt("q2", { name: "plants" }),
     stmt("r1"), stmt("r2"), lnk("r2", "supports", "r1"),
     { type: "comparison", id: "p1.vs.x", statement: { record: "p1" }, sealed: "before", match: "met", clause: "x" },
     { type: "comparison", id: "p3.vs.y", statement: { record: "p3" }, sealed: "before", match: "missed", clause: "y" },
-  ]), { generic_names: ["plants"] });
+    stmt("steelman.l5.claim"), stmt("u1", { exp: "e.alpha1", numbers: [{ name: "gap", value: "1.5" }] }), stmt("u2", { exp: "e.beta1", numbers: [{ name: "width", value: "2.5" }] }),
+    lnk("u1", "supports", "steelman.l5.claim"), lnk("u2", "supports", "steelman.l5.claim"),
+  ]), { generic_names: ["plants"], claim_prefix: "steelman." });
+  assert.notEqual(C.near.find((c) => c.ids.includes("u1")), C.near.find((c) => c.ids.includes("u2"))); // no chaining through a claim
+  assert.equal(C.near.find((c) => c.ids.includes("steelman.l5.claim")).members, 1);
   const of = (id) => C.near.find((c) => c.ids.includes(id));
   assert.deepEqual(of("p1").ids, ["p1", "p2", "p3"]);
   assert.deepEqual(of("p1").conditions.grid, ["N = 128", "N = 160"]);
   assert.ok(of("p1").disagree.some((d) => /1 met and 1 missed/.test(d)));
   assert.equal(of("p1").canonical, "p1");
   assert.notEqual(of("q1"), of("q2"));
-  assert.deepEqual(of("r1").ids, ["r1", "r2"]);
-  assert.ok(of("p1").how.includes("the same subject (about.what and about.name)"));
+  assert.notEqual(of("r1"), of("r2")); // a supports link is an edge, not a join
+  assert.ok(of("r2").edges.includes("supports → r1"));
+  assert.ok(of("p1").how.includes("the same campaign family and quantity name"));
 });
 
 test("--requires-overrides: proposed edges beside the table, labelled, with what could not apply", () => {

@@ -8,11 +8,10 @@
 //       conditions (the same run file, else the same `when`);
 //   (4) claim records (config clusters.claim_prefix) grounded on exactly the same Lean theorems and records.
 // NEAR: the same claim under other conditions. Exact clusters joined by
-//   (a) the same about.what and about.name, the name specific (two words or more, not on config's generic list);
 //   (b) the same campaign family (experiment id, its trailing digits dropped) and a quantity name in numbers[];
-//   (c) a supports, tests or qualifies link;
-//   (d) a ground on the same Lean theorem;
-//   (e) the same quantity name with the same number (four digits or more) in numbers[].
+//   (d) a ground on the same Lean theorem.
+// Claim records never join a near group; supports, tests and qualifies links attach a group to the claim it bears on
+// as an edge (printed), so two experiments that bear on one claim stay two groups.
 // Wording alone never joins. Every record stays its own file; a cluster is computed each time, never stored.
 // A statement says what a report says, not that it is so; met is "at most"; nothing here says a question is answered.
 import fs from "node:fs";
@@ -101,7 +100,8 @@ export function buildClusters(m, cfg = {}) {
   // ---- exact
   const E = new UF();
   for (const s of st) E.find(s.id);
-  for (const r of recs) if (r.type === "link" && ["repeats", "same_evidence"].includes(r.relation) && byId.has(r.from.record) && byId.has(r.to && r.to.record)) E.union(r.from.record, r.to.record, `a ${r.relation} link`);
+  const claimEnd = (id) => claimPrefix && String(id).startsWith(claimPrefix);
+  for (const r of recs) if (r.type === "link" && ["repeats", "same_evidence"].includes(r.relation) && byId.has(r.from.record) && byId.has(r.to && r.to.record) && claimEnd(r.from.record) === claimEnd(r.to.record)) E.union(r.from.record, r.to.record, `a ${r.relation} link`);
   const key4 = new Map();
   const put = (M, k, id) => { if (!M.has(k)) M.set(k, []); M.get(k).push(id); };
   const named = (s) => new Set((s.numbers || []).filter((n) => n && n.value != null && (n.name || !UNITLESS.has(norm(n.unit)))).map((n) => `${norm(n.name) || norm(n.unit)}=${numberKey(n.value)}`));
@@ -153,20 +153,18 @@ export function buildClusters(m, cfg = {}) {
   const N = new UF();
   for (const c of exact) N.find(c.id);
   const joinBy = (M, why) => { for (const ids of M.values()) { const u = uniq(ids.map((id) => exactOf.get(id).id)); for (const x of u.slice(1)) N.union(u[0], x, why); } };
-  const ka = new Map(), kb = new Map(), kd = new Map(), ke = new Map();
+  // near duplicates only among statements of one quantity: the same campaign family and quantity name, or the same
+  // Lean theorem. A claim record never joins: links attach groups to the claims they bear on, as edges.
+  const isClaim = (id) => claimPrefix && id.startsWith(claimPrefix);
+  const kb = new Map(), kd = new Map();
   for (const s of st) {
-    const nm = norm(s.about && s.about.name);
-    if (nm && nm.split(" ").length >= 2 && !generic.has(nm)) put(ka, `${s.about.what}|${nm}`, s.id);
+    if (isClaim(s.id)) continue;
     const fam = familyOf(expOf(s));
     if (fam) for (const n of s.numbers || []) if (n && n.name) put(kb, `${fam}|${norm(n.name)}`, s.id);
     for (const t of theoremsOf(s)) put(kd, t, s.id);
-    for (const n of s.numbers || []) if (n && n.name && n.value != null && digitsOf(n.value).length >= 4) put(ke, `${norm(n.name)}=${numberKey(n.value)}`, s.id);
   }
-  joinBy(ka, "the same subject (about.what and about.name)");
   joinBy(kb, "the same campaign family and quantity name");
   joinBy(kd, "a ground on the same Lean theorem");
-  joinBy(ke, "the same named number in another experiment");
-  for (const r of recs) if (r.type === "link" && ["supports", "tests", "qualifies"].includes(r.relation) && exactOf.has(r.from.record) && exactOf.has(r.to && r.to.record)) N.union(exactOf.get(r.from.record).id, exactOf.get(r.to.record).id, `a ${r.relation} link`);
   const near = [];
   for (const [r, xs] of N.groups(exact.map((c) => c.id))) {
     const ids = xs.flatMap((x) => exact.find((c) => c.id === x).ids);
@@ -181,7 +179,8 @@ export function buildClusters(m, cfg = {}) {
     const byName = new Map();
     for (const id of ids) for (const n of byId.get(id).numbers || []) if (n && n.name) { const k = `${norm(n.name)}|${norm(n.unit)}|${norm(byId.get(id).when)}`; if (!byName.has(k)) byName.set(k, new Set()); byName.get(k).add(String(n.value)); }
     for (const [k, vs] of byName) if (vs.size > 1) dis.push(`${k.split("|")[0]}: ${[...vs].join(", ")}`);
-    near.push({ ...d, tier: "near", exact: xs, conditions: Object.fromEntries(Object.entries(cond).map(([k, v]) => [k, [...v].sort()])), disagree: uniq(dis) });
+    const edges = uniq(ids.flatMap((id) => (linkBy.get(id) || []).map((l) => { const o = l.from.record === id ? l.to && l.to.record : l.from.record; return o && !set.has(o) ? `${l.relation} ${l.from.record === id ? "→" : "←"} ${o}` : null; }).filter(Boolean)));
+    near.push({ ...d, tier: "near", exact: xs, edges, conditions: Object.fromEntries(Object.entries(cond).map(([k, v]) => [k, [...v].sort()])), disagree: uniq(dis) });
   }
   near.sort((a, b) => b.members - a.members || a.canonical.localeCompare(b.canonical));
   near.forEach((c, i) => { c.id = `n${i + 1}`; });
@@ -231,6 +230,7 @@ export function renderCluster(C, id) {
   const L = [line(c), `formed by: ${c.how.join("; ") || "one statement"}`];
   if (c.conditions) L.push(`conditions: ${Object.entries(c.conditions).map(([k, v]) => `${k} ${v.join(", ")}`).join("; ") || "none read"}`);
   if (c.disagree && c.disagree.length) L.push(`members that disagree (they stay): ${c.disagree.join("; ")}`);
+  if (c.edges && c.edges.length) L.push(`edges to records outside (links, not joins): ${c.edges.slice(0, 8).join("; ")}${c.edges.length > 8 ? ` (+${c.edges.length - 8})` : ""}`);
   if (c.against.length) L.push(`against: ${c.against.slice(0, 8).join("; ")}${c.against.length > 8 ? ` (+${c.against.length - 8})` : ""}`);
   L.push("MEMBERS");
   for (const m of c.ids) {

@@ -281,7 +281,7 @@ export function binders(tree, at) {
   const head = lines.slice(0, end), out = [];
   for (const m of head.matchAll(/[(\[{]\s*([^\s:()]+(?:\s+[^\s:()]+)*)\s*:\s*([^()\[\]{}]+(?:\([^()]*\)[^()\[\]{}]*)*)[)\]}]/g)) {
     const type = m[2].trim().replace(/\s+/g, " ");
-    out.push({ names: m[1], type, prop: /[=≤<≠∧∨→∀∃]/.test(type) });
+    out.push({ names: m[1], type, prop: /[=≤<≥>≠∧∨↔¬∀∃∈]/.test(type) });
   }
   return out;
 }

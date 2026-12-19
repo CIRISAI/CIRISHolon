@@ -13,6 +13,7 @@ import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
 import { leanIndex } from "./clusters.mjs";
+import { leanLint, hypothesesView, leanStanding, misfitView, proseTheorems } from "./leanviews.mjs";
 import { buildTask, renderTask, resolveTheorem, refLabel, lessonsOf, misfitRegistry } from "./task.mjs";
 import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
 import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief } from "./brief.mjs";
@@ -712,6 +713,31 @@ test("--task: lessons by content under any heading; the relational three answere
   const L = lessonsOf(path.join(lt, "STAKE.md"), null, reg);
   assert.deepEqual(L.groups.map((g) => [g.heading, g.ids]), [["2. Edges", ["M-SPINE-UNREAD"]], ["11. Lessons", ["M-LONE-READ-FOR-A-JOINT", "M-READER-LEFT-OUT"]]]);
   assert.deepEqual(L.relational.map((r) => [r.id, r.answered, r.named]), [["M-LONE-READ-FOR-A-JOINT", true, true], ["M-READER-LEFT-OUT", false, true], ["M-JOINT-NOT-MEASURED", false, false]]);
+});
+
+test("lean views: lint for cases that ignore the case, hypotheses beside citations, standing, misfits, theorems in prose", () => {
+  const lt = path.join(root, "lt4");
+  w(path.join(lt, "lean/CIRISHolon/Reader.lean"), ["def ReaderBits : Stat → Type", "  | .labelled => PUnit", "  | .fermi => PUnit", "  | .bose => PUnit", "",
+    "def Good : Stat → Nat", "  | .labelled => 1", "  | .fermi => 2", "", "theorem cap (ι : Type) (w d : ι → Nat) (hd : ∀ a, d a ≤ 1) : w = w := rfl", "", "theorem bad : True := sorry", ""].join("\n"));
+  w(path.join(lt, "lean/CIRISHolon.lean"), "import CIRISHolon.Reader\n");
+  w(path.join(lt, "conformance/gravity/MISFITS.md"), "| id | lesson | from |\n|---|---|---|\n| **M-READER-LEFT-OUT** | the reader left out | X |\n");
+  w(path.join(lt, "conformance/x/A_STAKE.md"), "# A stake\n\nM-READER-LEFT-OUT: gate G4 reads the reader. Uses Reader.cap for fermi.\n");
+  const L = leanLint(lt, "Reader");
+  assert.deepEqual(L.warnings.map((x) => [x.def, x.arms]), [["ReaderBits", 3]]);
+  const m = fakeModel([{ type: "statement", id: "p.u1", kind: "choice", says: "U1 takes Reader.cap to force fermi statistics.", about: { what: "method", name: "u1" }, when: "x", grounds: [] },
+    { type: "statement", id: "p.l1", kind: "lesson", says: "M-READER-LEFT-OUT again", about: { what: "x", name: "l" }, when: "x", grounds: [] }]);
+  const H = hypothesesView({ m, tree: lt, name: "cap", cfg: { lean_dir: "lean/CIRISHolon" } });
+  assert.equal(H.statement, "w = w");
+  assert.deepEqual(H.binders.map((b) => [b.names, b.prop]), [["ι", false], ["w d", false], ["hd", true]]);
+  assert.deepEqual(H.cites.map((c) => c.id), ["p.u1"]);
+  assert.equal(H.stakes.length, 1);
+  const S = leanStanding({ tree: lt, target: "Reader", cacheFile: path.join(lt, "cache.json") });
+  assert.equal(S.imported, true); assert.equal(S.sorry, 1); assert.equal(S.built, null);
+  const M = misfitView({ m, tree: lt, id: "M-READER-LEFT-OUT", cfg: {} });
+  assert.equal(M.row.lesson, "the reader left out");
+  assert.deepEqual(M.stakes.map((x) => [x.stake, x.against]), [["conformance/x/A_STAKE.md", ["G4"]]]);
+  assert.deepEqual(M.records.map((r) => r.id), ["p.l1"]);
+  assert.deepEqual(proseTheorems(m, lt, { lean_dir: "lean/CIRISHolon" }).idx.get("Reader.cap"), ["p.u1"]);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

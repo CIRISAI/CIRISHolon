@@ -14,6 +14,10 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
+//   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
+//   --lean-standing F  imported by the root, sorry or axiom, and (with --build) whether it builds here, cached by digest
+//   --lean-lint F      definitions by cases whose branches are all the same
 //   --picture-pair ID --out DIR       the pair an agent gets: big-ID (the route, you are here) and task-ID, with the brief
 //   --picture OUT.svg --you-are-here ID  the big picture: lanes as rows, chips by layer, the task's lane opened
 //   --picture-task ID --png OUT.png   one task for an agent: what it stands on, its claims, what waits, what is on record
@@ -48,6 +52,7 @@ import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
+import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
 import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -461,6 +466,11 @@ function main(argv) {
     else if (a === "--requires-overrides") o.overrides = argv[++i];
     else if (a === "--plan-tree") o.planTree = path.resolve(argv[++i]);
     else if (a === "--brief") o.brief = true;
+    else if (a === "--misfit") { o.q = "misfit"; o.arg = argv[++i]; }
+    else if (a === "--hypotheses") { o.q = "hypotheses"; o.arg = argv[++i]; }
+    else if (a === "--lean-standing") { o.q = "lean-standing"; o.arg = argv[++i]; }
+    else if (a === "--lean-lint") { o.q = "lean-lint"; o.arg = argv[++i]; }
+    else if (a === "--build") o.build = true;
     else if (a === "--you-are-here") o.here = argv[++i];
     else if (a === "--picture-pair") { o.q = "picture-pair"; o.arg = argv[++i]; }
     else if (a === "--out") o.out = path.resolve(argv[++i]);
@@ -502,7 +512,11 @@ function main(argv) {
   const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}; ${new Date().toISOString().slice(0, 10)}.`;
   const pngOut = (svgFile, pic) => { fs.writeFileSync(svgFile, pic.svg); const r = o.png ? renderPng(svgFile, o.png, pic.width, pic.height, (config.picture || {}).chrome) : { png: null }; return r; };
   const legsByTaskOf = (W) => { const M = new Map(); for (const l of W.legs) for (const tk of l.tasks) { if (!M.has(tk)) M.set(tk, []); M.get(tk).push(l); } return M; };
-  if (o.q === "picture-pair" || (o.q === "picture" && o.here)) {
+  if (o.q === "misfit") { let v = null; try { v = pathOf(); if (v.missing) v = null; } catch { v = null; } q = misfitView({ m, tree, id: o.arg, cfg: { ...(config.task || {}), ...(config.clusters || {}) }, v }); t = (_ix, x) => renderMisfit(x); }
+  else if (o.q === "hypotheses") { q = hypothesesView({ m, tree, name: o.arg, cfg: config.clusters || {} }); t = (_ix, x) => renderHypotheses(x); }
+  else if (o.q === "lean-standing") { q = leanStanding({ tree, target: o.arg, build: !!o.build, cacheFile: path.join(HERE, (config.lean || {}).build_cache || "lean_builds.json"), cfg: config.lean || {} }); t = (_ix, x) => renderStanding(x); }
+  else if (o.q === "lean-lint") { q = leanLint(tree, o.arg); t = (_ix, x) => renderLint(x); }
+  else if (o.q === "picture-pair" || (o.q === "picture" && o.here)) {
     const v = pathOf();
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     const id = o.q === "picture-pair" ? o.arg : o.here;
@@ -556,7 +570,13 @@ function main(argv) {
   else if (o.q === "record") { q = qRecord(ix, o.arg); t = tRecord; }
   else if (o.q === "file") { q = qFile(ix, { file: o.arg }); t = tFile; }
   else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }
-  else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
+  else if (o.q === "theorem") {
+    q = qTheorem(ix, o.arg);
+    const P = proseTheorems(m, tree, config.clusters || {});
+    const keys = [...P.idx.keys()].filter((k) => k === o.arg || k.endsWith(`.${o.arg}`));
+    q.prose = keys.map((k) => ({ theorem: k, at: P.where.get(k), records: P.idx.get(k) }));
+    t = (_ix, x) => [...tTheorem(ix, x), ...(x.prose.length ? x.prose.flatMap((p) => [`NAMED IN WORDS: ${p.theorem} at ${p.at}, by ${p.records.length} statement(s)`, ...p.records.slice(0, 6).map((r) => `  ${r}`)]) : ["Named in no statement's words."])];
+  }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
   else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
   else if (o.q === "picture") {

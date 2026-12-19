@@ -1,0 +1,19 @@
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_g3.8KdkUe1hAT.lean:350:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  if (fun x => 0) = shiftBy 0 ↑1 fun x => 0 then ?_ else ?_
+h : hopP 0 1 = 1
+h1 : hop 0 1 (fun x => 0, 0) (fun x => 0, 0) = 1 (fun x => 0, 0) (fun x => 0, 0)
+hne : ∀ (d : ZMod 3), d ≠ 0 → (fun x => 0) ≠ shiftBy 0 d fun x => 0
+hz1 : ↑1 ≠ 0
+hz2 : -↑1 ≠ 0
+⊢ False
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_g3.8KdkUe1hAT.lean:338:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  if (fun x => 0) = shiftBy 0 ↑1 fun x => 0 then ?_ else ?_
+h : hopP 0 1 = 1
+h1 : hop 0 1 (fun x => 0, 0) (fun x => 0, 0) = 1 (fun x => 0, 0) (fun x => 0, 0)
+hne : ∀ (d : ZMod 3), d ≠ 0 → (fun x => 0) ≠ shiftBy 0 d fun x => 0
+hz1 : ↑1 ≠ 0
+hz2 : -↑1 ≠ 0
+⊢ False

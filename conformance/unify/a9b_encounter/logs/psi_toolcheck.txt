@@ -1,0 +1,5 @@
+TOOL CHECK OF compare.mjs, NOT GATE G5: run 2's rows (the primary instrument in reversed order) offered in the second instrument's place, to show the comparer counts 607 rows and convicts P-SI. G5 itself waits on the blind author's rows. Class-edge counts are withheld from this log (they bear on no gate here and are read only at G5).
+A9b-1 compare.mjs: primary run1 (607 rows)
+compare.mjs value clause (<a copy of run2/rows.csv offered as if it were the second instrument's>): comparisons 607 (named 607); value clause ok 607
+  P-SI (pair,0,FREE,J1 + 20 eps_P; lone,100,0,IKF + 20 eps_L): reported as differences: pair,0,FREE,J1 yes, lone,100,0,IKF yes: CONVICTED
+tool check: count 607 and P-SI convicted

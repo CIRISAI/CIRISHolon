@@ -1,0 +1,74 @@
+A9b-1 ENCOUNTER-1 primary instrument encounter1.mjs sha256 c75740a6a093a3848d225c7e8fd89cfe3a0708b6d1b516365c2322a31391ecc5
+node v26.3.0 darwin arm64; order staked (run 1)
+prime 1: p = 33554641, least primitive root h = 11, g = h^((p-1)/120) = 23163130
+prime 2: p = 33554761, least primitive root h = 13, g = h^((p-1)/120) = 12221853
+ring checks (i^2=-1, sqrt3^2=3, sqrt2^2=2, zeta3^3=1, cos^2+sin^2=1 at j=1,5,15, zeta^60=-1): p33554641 e1: ok; p33554641 e-1: ok; p33554761 e1: ok; p33554761 e-1: ok
+Phi_120 degree 32; eps_L = 2.22045e-12, eps_P = 9.99201e-12, eps_G4 = 2.22045e-13
+[0.0s] lone leg: 54 starts x (KEPT, FRESH, FRAME) x theta in {pi/60, 0}
+[7.4s] lone: exact block vs full-space residues: 432 of 432 agree (and every exact HS2 real); exact value vs double within eps_L: 216 of 216
+[7.4s] PE support: 13770 of 13770 (site, hop, walker, input) in the other walker's free support
+[7.4s] pair leg: 17 inputs x 16 maps x 5 passes; operators a beat: {"RULE":75,"FREE":75,"CROSS":75,"FRAME":63,"END":61,"SEQ":90,"PE":90,"SWAP":75,"BLIND":75,"CROSS0":75,"FRAME0":63,"END0":61,"SEQ0":90,"PE0":90,"PRR":76,"PWHEN":61}
+[39.3s] input 0 done
+[73.5s] input 1 done
+[106.5s] input 2 done
+[139.4s] input 3 done
+[172.1s] input 4 done
+[205.0s] input 5 done
+[238.1s] input 6 done
+[271.2s] input 7 done
+[304.2s] input 8 done
+[337.6s] input 9 done
+[371.5s] input 10 done
+[405.1s] input 11 done
+[438.2s] input 12 done
+[470.8s] input 13 done
+[503.6s] input 14 done
+[536.4s] input 15 done
+[570.0s] input 16 done
+G6 CONTROLS (stake section 7): counts, and the four plants; whether each control holds is read by the rules, not here.
+  C-FREE: 34 values evaluated (named 34)
+  C-PRODUCT-ENCOUNTER: 17 values evaluated (named 17)
+  C-COMMUTE: 17 values evaluated (named 17)
+  C-INERT: 108 values evaluated (named 108)
+  C-WHEN: 85 values evaluated (named 85)
+  total 261 (named 261): count right
+  P-SWAP (J1 path of C-FREE and C-PRODUCT-ENCOUNTER: SWAP in place of the meeting at kappa = 0): J1 nonzero at a prime on inputs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; CONVICTED (C-FREE fails on the plant)
+  P-RR (C-COMMUTE: BLIND with exp(-i (pi/4) sx (x) sx) on the readers before hop 1): input 0 J2 = 1.94444444444443559e-1 (paper bound >= 1/36 = 2.77778e-2), residues 4660367, 15845304; C-COMMUTE fails on the plant at inputs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; CONVICTED
+  P-DROP (C-INERT: the fresh path at theta = 0 with hop 8 left out): row lone,100,0,IKF = 1.50000000000000000e+0 (paper 3/2), residues 16777322, 16777382; CONVICTED
+  P-WHEN (C-WHEN: END at kappa = 0 as the literal exp(-i (pi/4) A (x) A)): D_END min over inputs 4.29043568530457914e-2 (paper bound > 0.04 on every input), C-WHEN fails on the plant at inputs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; CONVICTED
+G6 GREEN (count 261; plants convicted 4 of 4)
+G4 HOP-REF (stake section 7): the instrument W_+-(k) against the referee kept9.rs w(-+1, p), p_a = k_a (4.0 PI / 3.0)
+  comparisons: 216 components (named 216), 216 within eps_G4 = 2.2204e-13; max |difference| 3.1641e-15 at k=002 branch - component 3; imaginary parts below eps_G4: 216 of 216
+  P-DIR: 208 of 216 components differ by more than eps_G4 (max 1.9146e+0 at k=210 branch + component 2): CONVICTED
+  P-WT: 208 of 216 components differ by more than eps_G4 (max 1.9241e+0 at k=111 branch + component 0): CONVICTED
+  P-ORD: 196 of 216 components differ by more than eps_G4 (max 1.6854e+0 at k=222 branch - component 0): CONVICTED
+G4 GREEN
+G7 OFFSITE (stake section 7): the meeting step on post-hop configurations at distinct sites equals the two reads alone
+  comparisons 168480 (named 168,480); differing (some residue of the difference nonzero) 0
+  P-CROSS (meetCross in place of the meeting): 12960 of 168480 configurations differ; first at hop 1 sites 000 100 spins 00 bits 00: CONVICTED
+G7 GREEN
+G8 WORK (stake section 7): unitarity U U^dag = 1 by residues on the full pair space for the 20 operators; counts of every gate
+  L1:hop:0:1: unitary (every residue of U U^dag - 1 zero)
+  L1:hop:1:1: unitary (every residue of U U^dag - 1 zero)
+  L1:hop:2:2: unitary (every residue of U U^dag - 1 zero)
+  L1:hop:2:1: unitary (every residue of U U^dag - 1 zero)
+  L1:hop:0:2: unitary (every residue of U U^dag - 1 zero)
+  L1:hop:1:2: unitary (every residue of U U^dag - 1 zero)
+  L1:read:1: unitary (every residue of U U^dag - 1 zero)
+  L1:read:5: unitary (every residue of U U^dag - 1 zero)
+  meet:1: unitary (every residue of U U^dag - 1 zero)
+  meet:5: unitary (every residue of U U^dag - 1 zero)
+  meet:15: unitary (every residue of U U^dag - 1 zero)
+  cross:0:1: unitary (every residue of U U^dag - 1 zero)
+  cross:1:1: unitary (every residue of U U^dag - 1 zero)
+  cross:2:1: unitary (every residue of U U^dag - 1 zero)
+  L1:blind:0:1: unitary (every residue of U U^dag - 1 zero)
+  L1:blind:1:1: unitary (every residue of U U^dag - 1 zero)
+  L1:blind:2:2: unitary (every residue of U U^dag - 1 zero)
+  L1:blind:2:1: unitary (every residue of U U^dag - 1 zero)
+  L1:blind:0:2: unitary (every residue of U U^dag - 1 zero)
+  L1:blind:1:2: unitary (every residue of U U^dag - 1 zero)
+  unitarity: 20 of 20 operators (named 20); rows checked 933120
+  counts: {"G4":216,"G6":261,"G7":168480,"G8":20,"lone_rows":216,"pair_rows":306,"when_rows":85} (named: G4 216, G6 261, G7 168480, G8 20; sheet rows 216 + 306 + 85 = 607)
+G8 (instrument part) GREEN (the Lean gates' counts are in run_gates.sh's log)
+[572.3s] done

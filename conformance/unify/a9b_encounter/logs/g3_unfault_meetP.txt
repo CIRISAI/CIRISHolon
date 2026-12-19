@@ -1,0 +1,13 @@
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_g3.FCeafiIHqu.lean:360:76: error: unsolved goals
+h : ∀ (κ : ℝ) (p q : PR), meetP κ p q = 1 p q
+h1 :
+  meet Real.pi (((fun x => 0, 0), false), (fun x => 0, 0), false) (((fun x => 0, 0), false), (fun x => 0, 0), false) = 1
+⊢ False
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_g3.FCeafiIHqu.lean:359:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+error: unsolved goals
+h : ∀ (κ : ℝ) (p q : PR), meetP κ p q = 1 p q
+h1 :
+  meet Real.pi (((fun x => 0, 0), false), (fun x => 0, 0), false) (((fun x => 0, 0), false), (fun x => 0, 0), false) = 1
+⊢ False

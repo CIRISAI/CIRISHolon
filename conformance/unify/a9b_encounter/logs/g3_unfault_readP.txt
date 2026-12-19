@@ -1,0 +1,11 @@
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_g3.TJm9Uex8HS.lean:325:46: error: mod_cast has type
+  read (Real.pi / 60) ((fun x => 0, 0), false) ((fun x => 0, 0), false) = 1 : Prop
+but is expected to have type
+  Real.cos (Real.pi / 60) = 1 : Prop
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_g3.TJm9Uex8HS.lean:317:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+error: mod_cast has type
+  read (Real.pi / 60) ((fun x => 0, 0), false) ((fun x => 0, 0), false) = 1 : Prop
+but is expected to have type
+  Real.cos (Real.pi / 60) = 1 : Prop

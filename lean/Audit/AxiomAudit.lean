@@ -187,6 +187,34 @@ assert_standard_axioms CIRISHolon.A5OmittedBound.first_trial_le
 assert_no_sorry CIRISHolon.OrderBlind.N_L12
 assert_standard_axioms CIRISHolon.OrderBlind.N_L12
 
+-- B14a (B14A_SPECIES_STAKE.md, frozen at 19c80c22): the thirteen statements L1 to L13 of the species set S.
+assert_no_sorry CIRISHolon.Species.species_card
+assert_standard_axioms CIRISHolon.Species.species_card
+assert_no_sorry CIRISHolon.Species.Species.forall_iff
+assert_standard_axioms CIRISHolon.Species.Species.forall_iff
+assert_no_sorry CIRISHolon.Species.empty_cone_vacuous
+assert_standard_axioms CIRISHolon.Species.empty_cone_vacuous
+assert_no_sorry CIRISHolon.Species.species_cone_can_fail
+assert_standard_axioms CIRISHolon.Species.species_cone_can_fail
+assert_no_sorry CIRISHolon.Species.charged_alone_not_cone
+assert_standard_axioms CIRISHolon.Species.charged_alone_not_cone
+assert_no_sorry CIRISHolon.Species.species_cone_iff_cross
+assert_standard_axioms CIRISHolon.Species.species_cone_iff_cross
+assert_no_sorry CIRISHolon.Species.cone_restrict
+assert_standard_axioms CIRISHolon.Species.cone_restrict
+assert_no_sorry CIRISHolon.Species.cone_sum_iff
+assert_standard_axioms CIRISHolon.Species.cone_sum_iff
+assert_no_sorry CIRISHolon.Species.cross_sum_iff
+assert_standard_axioms CIRISHolon.Species.cross_sum_iff
+assert_no_sorry CIRISHolon.Species.finite_uniform
+assert_standard_axioms CIRISHolon.Species.finite_uniform
+assert_no_sorry CIRISHolon.Species.Copies.within_restrict
+assert_standard_axioms CIRISHolon.Species.Copies.within_restrict
+assert_no_sorry CIRISHolon.Species.Copies.within_sum_iff
+assert_standard_axioms CIRISHolon.Species.Copies.within_sum_iff
+assert_no_sorry CIRISHolon.Species.Copies.slow_member_eps
+assert_standard_axioms CIRISHolon.Species.Copies.slow_member_eps
+
 end Gate
 
 /-! ### The gate, demonstrated FIRING
@@ -216,3 +244,19 @@ assert_no_sorry CIRISHolon.AuditSelfTest.planted_gap
 /-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.planted_gap depends on non-standard axiom sorryAx -/
 #guard_msgs in
 assert_standard_axioms CIRISHolon.AuditSelfTest.planted_gap
+
+/-! B14a gate G1 plant (B14A_SPECIES_STAKE.md section 8): a non-standard axiom under the
+self-test namespace, after the sweep, and the audit asked about a theorem that uses it.
+This file fails if the audit ever stops refusing it by name. -/
+
+namespace CIRISHolon.AuditSelfTest
+
+axiom planted : False
+
+theorem species_card_planted : Fintype.card CIRISHolon.Species.Species = 2 := planted.elim
+
+end CIRISHolon.AuditSelfTest
+
+/-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.species_card_planted depends on non-standard axiom CIRISHolon.AuditSelfTest.planted -/
+#guard_msgs in
+assert_standard_axioms CIRISHolon.AuditSelfTest.species_card_planted

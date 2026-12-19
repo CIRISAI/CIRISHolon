@@ -157,3 +157,5 @@ import CIRISHolon.ClusterResponse
 import CIRISHolon.CollectiveResponse
 import CIRISHolon.PairReturn
 import CIRISHolon.A5OmittedBound
+import CIRISHolon.Species
+import CIRISHolon.SpeciesCopies

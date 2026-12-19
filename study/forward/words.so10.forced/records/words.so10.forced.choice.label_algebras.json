@@ -24,6 +24,13 @@
      "at": "section 4 (lines 282-333)"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.generations1.s2"
+   },
+   "how": "K5, the node handedness sign cos q_b, is GENERATIONS1's label; taken as generated, not re-checked"
   }
  ],
  "native": {

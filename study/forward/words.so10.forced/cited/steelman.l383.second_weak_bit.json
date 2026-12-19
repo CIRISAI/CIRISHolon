@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l383.second_weak_bit",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "says": "Of all 65,536 ways to assign the second weak bit, exactly one gives a generation's weak isospin and hypercharge, and it is the beat read against the node's quasi-energy; the parity rule is an identity of the walk.",
+ "about": {
+  "what": "model",
+  "name": "assignments of the second weak bit to the 16 states"
+ },
+ "when": "Carries: Colour = corner bits and w1 = beat (identifications from row 381); smGen by hand; T3 = (w1 - w2)/2, Y = Q - T3 definitions. Derived given those.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 383"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "reading_forced, reading_forced_sm, odd_iff_phase, forced_iff_phase, corner_phase"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.sixteen_forced1.s1"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.sixteen_forced1.s2"
+   }
+  }
+ ],
+ "field": "nature",
+ "native": {
+  "id": "STEELMAN.md:383",
+  "label": "derived, checked"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l387.five_bit_code_credit",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "says": "The five-bit code of a generation is Baez and Huerta's (2009), the spinor construction Wilczek and Zee's (1982), SO(10) Georgi's and Fritzsch and Minkowski's: a convergent finding.",
+ "about": {
+  "what": "record",
+  "name": "credits for the five-bit code, the spinor construction and SO(10)"
+ },
+ "when": "A credit to earlier work; the sources were not opened in the evaluation.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 387"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.frame_sixteen1.s2_3"
+   }
+  }
+ ],
+ "field": "nature",
+ "native": {
+  "id": "STEELMAN.md:387",
+  "label": "prior art"
+ }
+}

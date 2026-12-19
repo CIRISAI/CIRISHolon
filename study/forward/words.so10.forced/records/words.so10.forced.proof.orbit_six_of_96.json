@@ -37,6 +37,13 @@
      "at": "section 3 and section 12"
     }
    }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.omega.frame_sixteen1.s1"
+   },
+   "how": "readQ6 is the charge measured on the tick walk, carried to corner bits by assumption; taken as generated, not re-checked; the theorem itself does not depend on it, its reading as the walk's does"
   }
  ],
  "native": {

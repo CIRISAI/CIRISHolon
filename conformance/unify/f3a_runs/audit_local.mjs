@@ -4,7 +4,7 @@
 //
 // Writes conformance/unify/f3a_runs/ContactTurnAudit.lean: the body of lean/CIRISHolon/ContactTurn.lean, then the three
 // `elab` commands copied verbatim from lean/Audit/AxiomAudit.lean at fd430a56 (assert_no_sorry,
-// assert_standard_axioms, assert_namespace_clean; its lines 31 to 74), then one `assert_standard_axioms` line per pinned
+// assert_standard_axioms, assert_namespace_clean; its lines 29 to 74, amendment 1), then one `assert_standard_axioms` line per pinned
 // declaration (53), then f3a_runs/DepWalk.lean (G3). Checks it with `lake env lean` from lean/; exit 0 required.
 // The file is self-contained (it imports only what ContactTurn.lean imports), so no root olean is needed.
 //
@@ -53,9 +53,9 @@ export function elabs() {
   const src = execFileSync('git', ['-C', root, 'show', 'fd430a5648037040700b8c19ed79640cc2976e0a:lean/Audit/AxiomAudit.lean'],
     { encoding: 'utf8' });
   const lines = src.split('\n');
-  const block = lines.slice(30, 74).join('\n'); // lines 31 to 74: `open Lean Elab Command` and the three elab commands
+  const block = lines.slice(28, 74).join('\n'); // lines 29 to 74: `open Lean Elab Command` and the three elab commands (amendment 1)
   for (const e of ['elab "assert_no_sorry "', 'elab "assert_standard_axioms "', 'elab "assert_namespace_clean "']) {
-    if (!block.includes(e)) throw new Error('AxiomAudit.lean at fd430a56 lines 31-74 lack ' + e);
+    if (!block.includes(e)) throw new Error('AxiomAudit.lean at fd430a56 lines 29-74 lack ' + e);
   }
   return block;
 }

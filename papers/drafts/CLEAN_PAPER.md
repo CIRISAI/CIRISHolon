@@ -17,8 +17,8 @@ known code, the charges leave 2,592 matchings, and the parity is the frame's cos
 each with its test and its owner task. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no
 input, frozen before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no
 primordial B-modes are seen; charge off the thirds appears only in motion; $w = -1$. Sixteen predictions are open and
-twelve are compared with a measurement. The words are the record's words, and the philological backpass says what each
-meant before and what it names here.
+twelve are compared with a measurement. The last section tells, in the record's words, what the universe is and why;
+what each word meant before and what it names here is Appendix W.
 
 **How to read this paper.** Every definition and result is numbered by section: Definition 1.4, Theorem 2.6,
 Proposition 4.13, Computation C.3 for a run, Ruling 2.33 for a value the research lead ruled, Identification 3.5 for a
@@ -28,7 +28,7 @@ not formalised. The body states the mathematics in ordinary notation and names n
 appendices, generated from the repository, carry the rest: Appendix F gives each checked result's formal declarations,
 module, status and axioms; Appendix C each computation's frozen stake, freeze commit, instrument, results file and
 digests; Appendix P each frozen stake the paper cites, with its freeze commit and whether it is read; Appendix D the
-results each result uses. The appendices' first line names the repository commit they were generated at; that commit is
+results each result uses; Appendix W gives the words. The generated appendices' first line names the repository commit they were generated at; that commit is
 the archived snapshot this paper cites. "Proof: formally verified (F.n)" sends the reader to row F.n.
 
 ## 1. Define: the object
@@ -186,7 +186,9 @@ along the read's axis.
 sends $(R_\theta T)^{-1}$ to $T R_\theta$: it turns "travel then read" into "read then travel".
 <!-- {#thm:2.9} lean: WalkCPT.antiparticle_frame_walk -->
 
-Proof: formally verified (F.21).
+Proof: formally verified (F.21). Since $(R_\theta T)^{-1}$ is the frame run backward, the theorem says the frame read
+first is the CPT image of the frame run backward. Its reading, antimatter as matter run backward in time with the order
+of read and travel as time's direction, is Identification 3.3.
 
 **Theorem 2.10 (The corners are still).** ✓ At each corner momentum $k(b)$ the frame acts as a sign $\pm 1$ with no turn.
 The eight corners of the zone are the frame's still points.
@@ -326,11 +328,17 @@ Proof: formally verified (F.39); one witness for each statement.
 
 Proof: formally verified (F.40).
 
-**Theorem 2.29 (Three see what pairs do not).** ✓ Three occupants have two states with the same pairs whose readers hold
-different records.
-<!-- {#thm:2.29} lean: LocalState.walker_joint_triple_sees, LocalState.site_joint_triple_sees; uses: def:1.9 -->
+**Theorem 2.29 (Three see what pairs do not).** ✓ At each class of read operator and in each sector, three occupants of a
+cell have two states, positive and of trace one, whose marginals on every pair are equal and whose readers, kept across
+the beat, hold different records. The same holds for site readers. For the read on the spin and on the walk at one place,
+the two states are the even and the odd parity mixtures of the three occupants' bits: they differ only in the parity of
+all three. For the read on the walk at every place, they are the two GHZ-like states $|f\rangle \pm |h\rangle$, which
+differ only in the sign of their three-body coherence.
+<!-- {#thm:2.29} lean: LocalState.walker_joint_triple_sees, LocalState.site_joint_triple_sees, LocalState.JointSeesW, LocalState.rhoPar, LocalState.rhoJ5; uses: def:1.9; convergent: CIRISOntology:Core.Third.pairwise_blind_to_parity, CIRISOntology:Core.Third.third_sees_parity -->
 
-Proof: formally verified (F.41).
+Proof: formally verified (F.41). Its simplest case is the three-coin state: two fair coins and a third set to their
+parity, where every pair is independent and all three together follow the rule. That case is machine-checked in
+CIRISOntology, a convergent finding; Peirce placed such pattern, his Thirdness, beyond any pairwise account.
 
 **Proposition 2.30 (The per-walker beat).** ✓ For every travel, the per-walker beat is the lone walker's, repeated.
 <!-- {#prop:2.30} lean: LocalState.walker_walk_is_lone; uses: def:1.9 -->
@@ -387,7 +395,7 @@ Each reading names a mathematical object of sections 1 and 2 as a physical one. 
 |---|---|---|---|---|
 | **Identification 3.1 (Top speed is light).** ○ | one cell a frame, Theorems 2.1 and 2.5 | the speed of light | the common cone $Z_x Z_E = Z_B Z_t$ on every species, the common speed against the causal bound <!-- {#id:3.1} uses: thm:2.1, thm:2.5; test: common cone on every species --> | B13, B14, B15b, B16 (M4) |
 | **Identification 3.2 (Thirds are charge).** ○ | the orbit's shares $1/3, 2/3$, Theorem 2.7 | electric charge in units of the proton's | the conserved current normalised to the word charges, and its charged pole <!-- {#id:3.2} uses: thm:2.7; test: conserved current and charged pole --> | B17a, B5, B9; A12 |
-| **Identification 3.3 (Read first is antimatter).** ○ | the frame read before its travel, Theorem 2.9 | antimatter | the CPT map and its discarded-state witness on the interacting walk <!-- {#id:3.3} uses: thm:2.9; test: CPT on the interacting walk --> | M1 (paper III, DISC-08); A12 |
+| **Identification 3.3 (Read first is antimatter).** ○ | the frame read before its travel, the CPT image of the frame run backward, Theorem 2.9 | antimatter, the particle run backward in time; the order of read and travel is the direction of time (Stueckelberg 1941, Feynman 1949: a convergent finding) | the CPT map and its discarded-state witness on the interacting walk <!-- {#id:3.3} uses: thm:2.9; test: CPT on the interacting walk --> | M1 (paper III, DISC-08); A12 |
 | **Identification 3.4 (Sixteen is a generation).** ○ | the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14 | one generation; the unified group | the interacting rule's sectors, the map of observables <!-- {#id:3.4} uses: thm:2.11, thm:2.14; test: the map of observables --> | A10, A12 |
 | **Identification 3.5 (Corners are the price's coefficient).** ○ | $-32/9$ with $3/2$, Theorem 2.15 | the coefficient of the electron's price | PRICE-FORM-2 at $10^{-6}$ <!-- {#id:3.5} uses: thm:2.15; test: PRICE-FORM-2 --> | F1 (campaign 128) |
 | **Identification 3.6 (Copies are families).** ○ | the three copies, Theorem 2.4 | the three families | what breaks rank one, the second light scale <!-- {#id:3.6} uses: thm:2.4; test: campaign 131 --> | C lane (campaign 131) |
@@ -618,411 +626,116 @@ HAND-LADDER-1, LORENTZ-3B, RIPPLES-SIZE-1, TRACE-FRAME-1); they are drafts, not 
 The neutrino ratio is the one prediction on the record frozen before the measurement that decides it. Every other row of
 5.2 was compared after the measurement was known.
 
-## 6. Explain: why these words
 
-The words are the record's. The philological backpass gives each its old sense, what it names here, and a verdict: KEEP,
-GLOSS or AMEND.
+## 6. Explain: what the universe is, and why
 
-| word | what it meant before | what it names here | verdict |
-|---|---|---|---|
-| walk | Old English *wealcan*, to roll; by 1200, to go on foot; Pearson's random walk (1905); the quantum walk of Aharonov, Davidovich and Zagury (1993) | everything moves by steps, one cell at a time | KEEP |
-| frame | Old English *framian*, to make headway; a structure that holds a thing together | one step forward of everything, a travel and a read | KEEP |
-| beat | Old English *bēatan*, to strike; the stroke that marks time in music | three frames, the long step falling on each direction once | AMEND: the frame is the step, three steps make the beat |
-| hop | Old English *hoppian*, to spring | one conditional shift of the walk | KEEP |
-| step | Old English *stæpe*, a pace | a frame is five steps, a beat fifteen | AMEND: "sub-step" becomes "step" on plain pages |
-| turn | Latin *tornare*, to round off on a lathe | the three directions moved one place | KEEP |
-| mirror | Latin *mirari*, to look at | the frame's steps, 1, 2, 3, 2, 1, are their own mirror image | KEEP |
-| speed | Old English *spēd*, success, getting on well | the top speed is one cell per frame | KEEP |
-| bound | Old French *bodne*, a boundary stone | nothing passes one cell per frame | KEEP |
-| read | Old English *rǣdan*, to counsel, to solve; Latin *legere*, to gather | a meeting between a thing and what it sits in | GLOSS: "things read each other" |
-| keep | Late Old English *cēpan*, to seize, to hold; the innermost tower of a castle | what a read leaves whole along its axis | AMEND: $e$ is the read's keep, not its strength |
-| reader | Old English *rǣdere*, one who reads | the one that reads and the one being read: the kept two-state bit, turned by the same read that turns the thing it reads; kept across the beat | KEEP: things read each other |
-| axis | Latin *axis*, the axle a wheel turns on | the one direction a read leaves alone | KEEP |
-| travel | Old French *travailler*, to toil | the half of the frame in which a thing works its way outward | KEEP |
-| third | Old English *þridda*, one part of three alike | one frame of the three before the read | KEEP |
-| charge | Late Latin *carricare*, to load a cart | where in the beat a thing is read | KEEP, as the frame's reading |
-| colour | Latin *color*, the surface a thing shows | which phase of the beat a quark rides | GLOSS |
-| phase | Greek *phasis*, a showing; a face of the Moon | one of the three faces the beat shows in turn | GLOSS: "a phase of the beat" |
-| sequence | Latin *sequi*, to follow | the order of the three phases; matter one order, antimatter the other | GLOSS: "the same three frames, read in the other order" |
-| antimatter | Greek *anti*, against, and matter; Schuster (1898), Dirac (1928) | the frame read before its travel, $(RT)^\dagger = T^\dagger R$ | GLOSS: the other order, never "negative matter" or "the mirror image" |
-| parity | Latin *paritas*, equality; evenness of a number; Wigner's left-right exchange (1927) | an even number of minus signs among a word's five bits | GLOSS: the count's evenness, never the mirror |
-| generation | Latin *generatio*, a begetting; one step of descent | the sixteen allowed words, one Standard Model set | GLOSS: "one set of sixteen" |
-| copy | Latin *copia*, plenty; a transcript | the walk placed again on each of three classes of sites | KEEP |
-| family | Latin *familia*, the household | the three copies, read as nature's three families | GLOSS: "the three copies" until the reading is read |
-| gauge | Old North French *gauge*, a measuring rod; Weyl (1918) | the group of the rules: 4 of 132 candidates are consistent | GLOSS: say which sense |
-| well | Old English *wella*, a spring; a hollow a thing falls into | a node: eight on a frame, 36 on the beat | GLOSS: "a well is a node" |
-| word | five bits | three say which phases come before the read, two which beat; the code is Baez and Huerta's and Wilczek and Zee's | KEEP, with the credit |
-| bit | a piece bitten off; Tukey's binary digit (1947), Shannon's unit (1948) | one difference | GLOSS: "a difference, not a thing stored" |
-| cell | Latin *cella*, a small room; Hooke's rooms in cork (1665) | the smallest place | KEEP |
-| node | Latin *nodus*, a knot | a momentum where the walk's gap closes: eight on a frame, 36 on the beat | KEEP, off the plain pages |
-| price | Latin *pretium*, worth | what an interacting particle pays in speed, $0.0205$ per unit of coupling | KEEP |
-| return | Old French *retorner*, to turn back | a pattern again exactly what it was | KEEP |
-| light, matter | *materia*, timber, building stuff | matter is what turns around and is read; light is what goes on unread | KEEP |
-| record | Latin *recordari*, to bring back to the heart | what is kept and can be brought back | KEEP |
-| adjoint | Latin *adiungere*, to join to | the read run backward | KEEP, in the papers |
-| class | Latin *classis*, the divisions of the Roman people | every read over all axes and keeps, one kind of operation | GLOSS |
-| holon | Koestler (1967), Greek *holos*, whole | a whole that is also a part | KEEP |
+### I. Cells and Frames
 
-The three-phase picture is the backpass's: three phases a third of a turn apart are three frames with the directions
-turned, a balanced load is one of each colour, and swapping two wires is the beat read backward. The picture says
-nothing about the speed of light.
+Space is cells, and time is frames. A cell is the smallest place.
 
-## Appendix F. Formal verification
+Everything moves by one rule. A step along a direction takes what rides forward from behind and what rides back from
+ahead, and two steps along one direction are one longer step.
 
-*Appendices F, C, P and D are generated by `node tools/evidence/graph.mjs --no-write --appendix papers/drafts/CLEAN_PAPER.md` at repository commit `f03a18b56a6d`, the archived snapshot this paper cites. They are pasted unedited.*
+Five steps make a frame. Nothing else is given, and the first truths hold with no hypothesis.
 
-Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+### II. One Cell a Frame
 
-| | result | statement | Lean declaration | module | status | axioms |
-|---|---|---|---|---|---|---|
-| F.1 | Definition 1.1 | Grid | `StraightLine.Site` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.Axis` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `CubeWalk.oddCount` | `CIRISHolon.CubeWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.2 | Definition 1.2 | Spin rule | `StraightLine.Spin` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.3 | Definition 1.3 | Step | `StraightLine.hop` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.move` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.4 | Proposition 1.4 | Steps add | `StraightLine.hop_hop` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.hop_zero` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.5 | Definition 1.5 | Frame | `StraightLine.frame` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.turn` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.6 | Definition 1.6 | Beat | `StraightLine.beat` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `CubeWalk.pos` | `CIRISHolon.CubeWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.7 | Definition 1.7 | Read and reader | `ReadWidth.record` | `CIRISHolon.ReadWidth` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ReadStack.turnBy` | `CIRISHolon.ReadStack` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ReadWidth.overlap` | `CIRISHolon.ReadWidth` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.8 | Proposition 1.8 | Reads stack | `ReadStack.turn_step` | `CIRISHolon.ReadStack` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ReadWidth.record_overlap` | `CIRISHolon.ReadWidth` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.9 | Definition 1.9 | Kept and fresh reader | `LocalState.frameW` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.readOne` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.frameRead` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.beat` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.keptW` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.freshBeatW` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.traceW` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.keptS` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.freshBeatS` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.AClass` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.classA` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.10 | Definition 1.11 | Words | `StraightLine.Word` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.sg` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.stepCount` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.11 | Definition 1.12 | The one parity and the charges | `StraightLine.Allowed` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.charge6` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.isospin4` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.hyper12` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.12 | Definition 1.13 | Corners | `Forced.corner` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.frameCos` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.13 | Theorem 2.1 | Top speed | `StraightLine.step1_one_cell_per_frame` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.14 | Theorem 2.2 | A frame crosses its cell | `CubeWalk.frame_in_cell` | `CIRISHolon.CubeWalk` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.15 | Theorem 2.3 | Three frames, one beat | `StraightLine.step2_three_frames_one_beat` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.beat_axes_alike` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `StraightLine.beat_length` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.16 | Theorem 2.4 | Three copies | `ForcedThree.three_copies` | `CIRISHolon.ForcedThree` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-| F.17 | Theorem 2.5 | Speed bound | `OffsetWalk.speed_bound` | `CIRISHolon.OffsetWalk` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.18 | Theorem 2.6 | Thirds make the whole only on one kept reader | `ReadWidth.quarter_turn` | `CIRISHolon.ReadWidth` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ReadStack.kept_three_thirds` | `CIRISHolon.ReadStack` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ReadStack.fresh_three_thirds` | `CIRISHolon.ReadStack` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ReadStack.fresh_two` | `CIRISHolon.ReadStack` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.19 | Theorem 2.7 | Thirds | `StraightLine.step3_thirds` | `CIRISHolon.StraightLine` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-| F.20 | Theorem 2.8 | The kept reader's leak | `KeptLeak.leak_zero_iff` | `CIRISHolon.KeptLeak` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.21 | Theorem 2.9 | Antimatter's order | `WalkCPT.antiparticle_frame_walk` | `CIRISHolon.WalkCPT` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-| F.22 | Theorem 2.10 | The corners are still | `NuWeakRead.corner_frame` | `CIRISHolon.NuWeakRead` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.23 | Theorem 2.11 | Sixteen | `StraightLine.step6_sixteen` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.24 | Theorem 2.12 | Squared charge | `Forced.squared_charge` | `CIRISHolon.Forced` | proved, no sorry | propext, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `Forced.dark_ratio_and_neutron` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.25 | Theorem 2.13 | Thirty-six wells | `ConeCount.count_36` | `CIRISHolon.ConeCount` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.26 | Theorem 2.14 | The gauge group | `EndToEndGroup.link_gauge_group` | `CIRISHolon.EndToEndGroup` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.27 | Theorem 2.15 | The price's coefficient | `KeptLeak.kept_W_one` | `CIRISHolon.KeptLeak` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `EndToEndShort.coefficient` | `CIRISHolon.EndToEndShort` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `EndToEndShort.price_form` | `CIRISHolon.EndToEndShort` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.28 | Theorem 2.16 | The locks | `Locks.ruleMass` | `CIRISHolon.Locks` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `Locks.rule_lightest` | `CIRISHolon.Locks` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `Locks.rule_second` | `CIRISHolon.Locks` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `Locks.rule_third` | `CIRISHolon.Locks` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `Locks.gapRatio_bounds` | `CIRISHolon.Locks` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.29 | Theorem 2.17 | The cell and its two portions | `StraightLine.step11_cell_and_two_portions` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.30 | Theorem 2.18 | Relational closure | `RelationalEndToEnd.relational_closure_witness` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `RelationalEndToEnd.cyclic_invariant` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `RelationalEndToEnd.cyclic_minimal` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `RelationalEndToEnd.cyclic_reversible` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `RelationalEndToEnd.polar_link_covariant` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `RelationalEndToEnd.frame_boundary_schedule_one_class` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `RelationalEndToEnd.stationary_mixing_requires_distinct_reductions` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `RelationalEndToEnd.rank_one_no_CP` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-|  |  |  | `RelationalEndToEnd.heavyDoublet_comm_det` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-| F.31 | Theorem 2.19 | Interior strata | `RelationalEndToEnd.interior_strata` | `CIRISHolon.RelationalEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.32 | Theorem 2.20 | A kick proportional to the mode is a turn | `ForcedThree.kick_proportional_is_turn` | `CIRISHolon.ForcedThree` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.33 | Theorem 2.21 | The factor 27 | `OneSpeed.exchange_forces_27` | `CIRISHolon.OneSpeed` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.34 | Theorem 2.22 | The light families' turn is not the hand | `EndToEnd.hand_two_rows` | `CIRISHolon.EndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.35 | Theorem 2.23 | The compounded leak | `CompoundKeep.Kb_zero_iff` | `CIRISHolon.CompoundKeep` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.36 | Theorem 2.24 | A longitudinal link keeps the spectrum | `LinkRead.spectrum_kept` | `CIRISHolon.LinkRead` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LinkRead.dress` | `CIRISHolon.LinkRead` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.37 | Theorem 2.25 | The core | `ShortChain2.chain_core` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ShortChain2.CoreProp` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ShortChain2.short_chain_of_2` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `EndToEndShort.short_chain` | `CIRISHolon.EndToEndShort` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.38 | Proposition 2.26 | Counting a cell | `LocalState.CellIdx` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.card_cell_oneWord` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.IndexRule` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.card_labelled` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.card_multiset` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.card_exclusion` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.39 | Theorem 2.27 | The kept reader is needed | `LocalState.walker_kept_not_divisible_walk` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.site_kept_not_divisible_walk` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.40 | Theorem 2.28 | Shared readers | `LocalState.site_walk_not_lone` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.41 | Theorem 2.29 | Three see what pairs do not | `LocalState.walker_joint_triple_sees` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.site_joint_triple_sees` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.42 | Proposition 2.30 | The per-walker beat | `LocalState.walker_walk_is_lone` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.43 | Theorem 2.31 | The corrected minus sector | `LocalState.walker_kept_not_divisible_minus_two` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.walker_kept_not_divisible_minus_three` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.walker_kept_not_divisible_le` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `LocalState.walker_minus_two_fine_sizes` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.44 | Computation C.2 | The third pattern takes with the read | `ShortChain2.chain_measured` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `NuThirdRead.takes_with` | `CIRISHolon.NuThirdRead` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.45 | Ruling 2.32 | The share of one act | `EndToEnd.Ruled` | `CIRISHolon.EndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ShortChain2.chain_ruled` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.46 | Ruling 2.33 | Light's coupling | `ForceWhole.light_whole` | `CIRISHolon.ForceWhole` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.47 | Ruling 2.34 | The first frame's fill | `EndToEnd.fill_ruled` | `CIRISHolon.EndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.48 | Proposition 3.13 | Readings beside the chain | `ShortChain2.short_chain_read` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ShortChain2.Identifications` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.49 | Theorem 4.1 | One generation | `Forced.forced_is_generation` | `CIRISHolon.Forced` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-| F.50 | Theorem 4.2 | The adjoint order is antimatter's step order | `Read.read_order_adj` | `CIRISHolon.Read` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `WalkCPT.cpt_travel` | `CIRISHolon.WalkCPT` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.51 | Theorem 4.3 | Shares by step order | `Locks.antiparticle_frame` | `CIRISHolon.Locks` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.52 | Theorem 4.4 | The reading is forced | `Forced.reading_forced_sm` | `CIRISHolon.Forced` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
-| F.53 | Theorem 4.5 | The sixteen is the known code | `SO10Forced.prefix_independent` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `SO10Forced.prefix_generation_one` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.54 | Theorem 4.6 | 2,592 matchings | `SO10Forced.all_maps_per_state` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `SO10Forced.orbit_iff_per_state` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `SO10Forced.per_state_match_in_class` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.55 | Theorem 4.7 | Parity is the frame's cosine sign | `Forced.forced_iff_phase` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `Forced.odd_iff_phase` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.56 | Theorem 4.8 | Six symmetries | `SO10Forced.walk_compatible_six` | `CIRISHolon.SO10Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.57 | Theorem 4.9 | The cone within residuals | `ConeQuant.cone_within` | `CIRISHolon.ConeQuant` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.58 | Proposition 4.10 | The species set | `Species.species_card` | `CIRISHolon.Species` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-|  |  |  | `Species.cone_sum_iff` | `CIRISHolon.Species` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.59 | Theorem 4.11 | A contact applied once does not turn | `ContactTurn.meet_frame_turn_iff` | `CIRISHolon.ContactTurn` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-|  |  |  | `ContactTurn.constant_kick_iff` | `CIRISHolon.ContactTurn` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.60 | Theorem 4.12 | No lone third | `HeldPatterns.held_no_lone_third` | `CIRISHolon.HeldPatterns` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.61 | Proposition 4.13 | The origin does not turn | `Forced.origin_no_turn` | `CIRISHolon.Forced` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.62 | Proposition 4.14 | Independent stiffness | `ContactEndToEnd.independent_stiffness` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.63 | Prediction 5.26 | The ripples' tilt | `RipplesTilt.window_ns` | `CIRISHolon.RipplesTilt` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.64 | Prediction 5.27 | The cell | `ClosedGroup.cell_of_sixteen` | `CIRISHolon.ClosedGroup` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+A frame gives each direction one cell of steps. So nothing moves more than one cell a frame, whatever it is made of, and
+what rides only forward moves exactly one.
 
-64 results, 133 declarations; 64 proved, 0 owed.
+That is the top speed. Across a frame the forward piece crosses its cell from corner to corner: edge, face, centre, face,
+edge, corner. We name the top speed the speed of light.
 
-## Appendix C. Computations
+### III. Three Frames to a Beat
 
-Each row is a computation of the body: the frozen stake it was run under, the commit at which the stake was frozen, the instrument and its digest where the results record them, the results file with its SHA-256 (first 12 hex digits), and the command that reproduces it where the results give one.
+A frame takes the three directions in order, and on one frame they differ.
 
-| result | stake | frozen at | instrument (digest) | results (sha-256) | reproduce |
-|---|---|---|---|---|---|
-| Computation C.1 (The local state, A9a) | `conformance/unify/A9A_LOCAL_STATE_STAKE_2.md` | `2082dcf2` | not recorded in the results' head | `conformance/unify/A9A_LOCAL_STATE_RESULTS.md` (`d90ae22d3b86`) | not given in the results |
-| Computation C.2 (The third pattern takes with the read) | none named | `2b5cc8f0` | not recorded in the results' head | `conformance/unify/NU_DOSE1_RESULTS_A8.md` (`6a1c206a4a27`) | not given in the results |
-| Computation C.4 (SO10-FORCED-1) | `conformance/unify/SO10_FORCED_STAKE.md` | `7c4b7330` | not recorded in the results' head | `conformance/unify/SO10_FORCED1_RESULTS.md` (`ce8be168588a`) | not given in the results |
-| Theorem 4.9 (The cone within residuals) | `conformance/unify/B16A_CONE_THEOREM_STAKE.md` | `530c4e2b` | not recorded in the results' head | `conformance/unify/B16A_CONE_WITHIN_RESULTS.md` (`296a5b5e9405`) | not given in the results |
-| Proposition 4.10 (The species set) | `conformance/unify/B14A_SPECIES_STAKE.md` | `19c80c22` | not recorded in the results' head | `conformance/unify/B14A_SPECIES_RESULTS.md` (`98d0a05f3ad9`) | not given in the results |
-| Theorem 4.11 (A contact applied once does not turn) | `conformance/unify/F3A_G6_STAKE.md` | `4036538e` | not recorded in the results' head | `conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md` (`8eb4a9cb4f45`) | not given in the results |
-| Computation C.5 (HOP-READ-1) | `conformance/unify/HOP_READ1_STAKE.md` | `44a2e349` | `kept_read1/kernel/fork.wasm` (`3b92a917`) | `conformance/unify/HOP_READ1_RESULTS.md` (`70a1855a6370`) | not given in the results |
-| Computation C.6 (M1) | none named | not found | not recorded in the results' head | `conformance/m1/REPLAY_RESULTS.md` (`e5ea510e86c6`) | not given in the results |
-| Prediction 5.21 (Dark matter over baryons) | `conformance/unify/WORD_COST1_STAKE.md` | `c4e9643c` | not recorded in the results' head | `conformance/unify/WORD_COST_RESULTS.md` (`b7369e69e39d`) | not given in the results |
-| Prediction 5.23 (The frame's cosmology as one point) | `conformance/unify/COSMO_POINT1_STAKE.md` | `85f375c5` | not recorded in the results' head | `conformance/unify/COSMO_POINT1_RESULTS.md` (`1bbcc24ed0a6`) | not given in the results |
-| Prediction 5.24 (One coupling) | none named | not found | not recorded in the results' head | `conformance/unify/TABLE_ROWS2_RESULTS.md` (`113e995c85e0`) | not given in the results |
-| Prediction 5.25 (The Higgs) | `conformance/unify/HIGGS2_STAKE.md` | `b0793e72` | not recorded in the results' head | `conformance/unify/HIGGS2_RESULTS.md` (`39210817ad27`) | not given in the results |
-| Prediction 5.28 (Dark energy's share today) | `conformance/omega/FRAME_DERIVE1_STAKE.md` | not found | not recorded in the results' head | `conformance/omega/FRAME_DERIVE1_RESULTS.md` (`b11c66b74fd2`) | not given in the results |
-| Prediction 5.29 (The join at rank one) | `conformance/unify/RANK_JOIN1_STAKE.md` | `1d7329fc` | not recorded in the results' head | `conformance/unify/RANK_JOIN1_RESULTS.md` (`7b5119d9608e`) | not given in the results |
-| Prediction 5.30 (The top at the join) | `conformance/unify/THIRD_JOIN1_STAKE.md` | `13a8fe73` | not recorded in the results' head | `conformance/unify/THIRD_JOIN1_RESULTS.md` (`118da82985ad`) | not given in the results |
+Turn the directions one place and take the next frame; turn again, and again. Three frames make a beat of fifteen steps,
+and on the beat every direction gets the same steps.
 
-Records the results are read from that are neither a run nor a stake, with their SHA-256 at the snapshot:
+The directions are alike because the beat takes each in its turn.
 
-| result | record (sha-256) |
-|---|---|
-| Definition 1.10 (The engine's reader) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Computation C.3 (The price) | `conformance/unify/LORENTZ3C_ROUTE_R.md` (`ae664e27a9bc`) |
-| Computation C.3 (The price) | `conformance/unify/END_TO_END_SHORT_2.md` (`ad84393685ef`) |
-| Ruling 2.32 (The share of one act) | `conformance/unify/FORCE_WHOLE.md` (`626dfd04103d`) |
-| Ruling 2.33 (Light's coupling) | `conformance/unify/FORCE_WHOLE.md` (`626dfd04103d`) |
-| Ruling 2.34 (The first frame's fill) | `conformance/omega/FIRST_FILL_RATE_NOTE.md` (`ee2817cf2b0b`) |
-| Computation C.6 (M1) | `conformance/m1/M1_STANDING.md` (`a081a83ad2f9`) |
-| Computation C.6 (M1) | `conformance/m1/iii_rate/CI_RUN_50491004804.log` (`b1923dd9a673`) |
-| Prediction 5.4 (The three neutrino masses and their sum) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.4 (The three neutrino masses and their sum) | `papers/VI.md` (`d1baf6a3083b`) |
-| Prediction 5.5 (The neutrino is its own antiparticle) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.6 (The proton) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.7 (Primordial gravitational waves) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.7 (Primordial gravitational waves) | `conformance/omega/FIRST_RIPPLES_NOTE.md` (`ba88e67d00b6`) |
-| Prediction 5.8 (Thermal gravitons and extra radiation) | `conformance/unify/END_TO_END_SHORT_2.md` (`ad84393685ef`) |
-| Prediction 5.9 (Charge off the thirds) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.10 (Dark energy) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.11 (Dark matter) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.12 (The tau coupling at unification) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.14 (The three families) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.16 (Superpartners) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.19 (Ratio of the neutrino gaps) | `conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md` (`46f679cb3499`) |
-| Prediction 5.21 (Dark matter over baryons) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.22 (The background universe from eta alone) | `conformance/unify/TABLE_ROWS1_NOTE.md` (`8aa8e24a871a`) |
-| Prediction 5.22 (The background universe from eta alone) | `STEELMAN.md` (`2035c59dc8a0`) |
-| Prediction 5.26 (The ripples' tilt) | `papers/VI.md` (`d1baf6a3083b`) |
-| Prediction 5.27 (The cell) | `conformance/unify/CLOSED_GROUP.md` (`db82e9d5f5d1`) |
-| Prediction 5.29 (The join at rank one) | `STEELMAN.md` (`2035c59dc8a0`) |
+### IV. Things Read Each Other
 
-## Appendix P. Preregistration
+A frame is a travel and a read. A read is a meeting: a thing and what it sits in turn each other. The reader is the one
+that reads and the one that is read, a record of two states, and a further read turns it further.
 
-Each frozen stake the paper cites, with its freeze commit and date, and whether a results file reads it. A sealed stake is listed by its question only; it is not opened.
+A quarter turn writes one whole bit. A frame's read is a third of it. One reader kept across the beat adds the three
+thirds into the whole bit; a fresh reader each frame never does.
 
-| stake | question | frozen | commit | read |
-|---|---|---|---|---|
-| `conformance/omega/BELL1_STAKE.md` | BELL-1 stake: how non-local is the walk, in correlation and in reach? (sealed) | 2026-12-04 | `98bb83ab` | sealed, not opened |
-| `conformance/omega/FRAME_DERIVE1_STAKE.md` | FRAME-DERIVE-1 stake: the sector offset from one rule, and the record's energy as an identity | not frozen (no FROZEN in its head) | not found | read (`FRAME_DERIVE1_RESULTS.md`) |
-| `conformance/omega/FRAME_ORIENT1_STAKE.md` | FRAME-ORIENT-1 — the lattice's orientation and rest frame, read from the walk's own dispersion | 2026-12-06 | `1f56a5be` | unread |
-| `conformance/omega/HELD_READS2_STAKE.md` | HELD-READS-2 stake: a held state on the spinor, and the momentum the read exchanges with it | 2026-12-03 | `31f9c6b2` | unread |
-| `conformance/omega/NU_GAPS1_STAKE.md` | NU-GAPS-1 stake: the ratio of the two neutrino mass gaps, frozen before the next measurement | 2026-12-06 | `fbbae90b` | unread |
-| `conformance/omega/READ1_STAKE.md` | READ-1 stake: which rule, traced, yields the banked read | 2026-12-04 | `f266b48e` | unread |
-| `conformance/omega/RIPPLES1_STAKE.md` | RIPPLES-1 stake: which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope (sealed) | 2026-12-08 | `0eaaf168` | sealed, not opened |
-| `conformance/omega/RIPPLES2_STAKE.md` | RIPPLES-2 stake: the ladder of ripples a tripling turn gives (sealed) | 2026-12-08 | `f623eba8` | sealed, not opened |
-| `conformance/omega/RIPPLES3_STAKE.md` | RIPPLES-3 stake: the ladder under the doubling history the walk can carry (sealed) | 2026-12-08 | `3b60525e` | sealed, not opened |
-| `conformance/unify/A9A_LOCAL_STATE_STAKE_2.md` | A9a: the local state of a cell, the state of the set of occupants with its reader (LOCAL-STATE-2). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 2, mend 4) | 2026-12-19 | `2082dcf2` | read (`A9A_LOCAL_STATE_RESULTS.md`) |
-| `conformance/unify/B14A_SPECIES_STAKE.md` | B14a: the species set S, its membership, its extension and its plug into B16a. FROZEN 2026-12-19 under the research lead's standing approval | 2026-12-19 | `19c80c22` | read (`B14A_SPECIES_RESULTS.md`) |
-| `conformance/unify/B16A_CONE_THEOREM_STAKE.md` | B16a: the cone theorem with residuals (CONE-WITHIN). FROZEN 2026-12-18 by the research lead's word | 2026-12-18 | `530c4e2b` | read (`B16A_CONE_WITHIN_RESULTS.md`) |
-| `conformance/unify/BANDPRICE_DIAL1_STAKE.md` | BANDPRICE-DIAL-1 stake: the band price under a one-direction drive, uniform (arm H), electron only (arm E) and windowed (arm W) | 2026-12-03 | `06a944a0` | unread |
-| `conformance/unify/CELL_BEAT3_STAKE.md` | CELL-BEAT-3 stake: the wall held by a pump equal to the turn, read at the standing strengths and in the limit of small strength, against the record's cells | 2026-12-13 | `a89f1a00` | unread |
-| `conformance/unify/CELL1B_STAKE.md` | CELL1B stake: the boson weights of the species total, computed in the engine | 2026-11-30 | `1f988687` | unread |
-| `conformance/unify/COSMO_POINT1_STAKE.md` | COSMO-POINT-1: the frame's background as one point against the survey's distances | 2026-12-09 | `85f375c5` | read (`COSMO_POINT1_RESULTS.md`) |
-| `conformance/unify/F3A_G6_STAKE.md` | F3a (G6): what a contact must do to turn the walk, and whether a meeting of two can. STAKE. FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 5) | 2026-12-19 | `4036538e` | read (`F3A_G6_CONTACT_TURN_RESULTS.md`) |
-| `conformance/unify/HAND3_STAKE.md` | HAND-3: light's response on the beat with the read in the loop | 2026-12-09 | `0a2ae3be` | unread |
-| `conformance/unify/HIGGS2_STAKE.md` | HIGGS-2 stake: the light Higgs with multi-TeV stops, and the heavy-Higgs and rare-B limits, at the split spectrum's root and at SPECTRUM-1's 3,851 survivors | 2026-12-14 | `b0793e72` | read (`HIGGS2_RESULTS.md`) |
-| `conformance/unify/HOP_READ1_STAKE.md` | HOP-READ-1 stake (FROZEN 2026-12-15): the third pair's take on the beat, the reader turned at every hop | 2026-12-15 | `44a2e349` | read (`HOP_READ1_RESULTS.md`) |
-| `conformance/unify/JOIN_RATE2_STAKE.md` | JOIN-RATE-2: the reader's rate at the join by GGS's own integrals at the join's coupling, and the one tan beta it gives | 2026-12-14 | `e386291c` | unread |
-| `conformance/unify/LORENTZ3D_STAKE.md` | LORENTZ-3D: the partners on the beat, with light on the beat's first band | 2026-12-03 | `2b771103` | unread |
-| `conformance/unify/NU_DOSE1_STAKE.md` | NU-DOSE-1 stake (FROZEN 2026-12-14): which member of the third orbit the moving read takes more from, and the dose law | 2026-12-14 | `e2b30e3e` | read (`NU_DOSE1_RESULTS.md`, `NU_DOSE1_RESULTS_A4.md`, `NU_DOSE1_RESULTS_A5.md`, `NU_DOSE1_RESULTS_A7.md`, `NU_DOSE1_RESULTS_A8.md`) |
-| `conformance/unify/PRICE_FORM2_STAKE.md` | PRICE-FORM-2 stake (FROZEN 2026-12-07 at G-ORDER step 2): does the frame's own cut pay 32/9 to 1e-6, read on a ladder that takes every setting of the point rule to its limit except R_IN, the stencil's order, the fold search and the photon's 1 - s s formula | 2026-12-07 | `78fc675b` | unread |
-| `conformance/unify/RANK_JOIN1_STAKE.md` | RANK-JOIN-1 stake (FROZEN 2026-12-07): rank one against the join, one coupling, one crossing | 2026-12-07 | `1d7329fc` | read (`RANK_JOIN1_RESULTS.md`) |
-| `conformance/unify/SO10_FORCED_STAKE.md` | A12: how much of one generation's Spin(10) sixteen the walk forces, and how much is chosen or inherited (SO10-FORCED-1). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 4) | 2026-12-19 | `7c4b7330` | read (`SO10_FORCED1_RESULTS.md`) |
-| `conformance/unify/THIRD_JOIN1_STAKE.md` | THIRD-JOIN-1 stake (FROZEN 2026-12-13): the unified coupling as one share of three, read at the top and at the join | 2026-12-13 | `13a8fe73` | read (`THIRD_JOIN1_AMEND4_RESULTS.md`, `THIRD_JOIN1_AMEND_RESULTS.md`, `THIRD_JOIN1_RESULTS.md`) |
-| `conformance/unify/TURN_ONE2_STAKE.md` | TURN-ONE-2: the six copies' ratios at the hand's size, each line reading one level's rate from a start on the form's own vector | 2026-12-15 | `be0fad90` | unread |
-| `conformance/unify/WEAK1_STAKE.md` | WEAK-1 stake: the reversal amplitude carries SU(2) x U(1) charge | 2026-11-30 | `e12be0fc` | unread |
-| `conformance/unify/WEAK1B_STAKE.md` | WEAK-1B stake: the two readings the first arms showed to need a different instrument setting | 2026-11-30 | `b19b4cd2` | unread |
-| `conformance/unify/WORD_COST1_STAKE.md` | WORD-COST-1 stake: does a closed set of words cost the same per word to hold? (sealed) | 2026-12-07 | `c4e9643c` | sealed, not opened |
-| `conformance/unify/WORD_COST2_STAKE.md` | WORD-COST-2 stake: the cost of a word as its held squared charge, on the same carrier (sealed) | 2026-12-07 | `a70bc459` | sealed, not opened |
-| `conformance/unify/WORD_COST3_STAKE.md` | WORD-COST-3 stake: the cost of a closed set, read as one group (sealed) | 2026-12-07 | `522c365f` | sealed, not opened |
-| `conformance/unify/WORLDS_CENSUS1_STAKE.md` | WORLDS-CENSUS-1 stake | 2026-12-04 | `7618568d` | unread |
-| `engine/kernel/KBENCH1_STAKE.md` | KBENCH-1: the kernel against the Rust ladder, side by side, tier by tier (stake) | 2026-12-04 | `3c0b45f2` | unread |
+So a group of three, read together, holds a third of the beat after one frame, two thirds after two, the whole after
+three. One of each colour makes the whole, and no lone pattern holds a third. We name it charge in thirds: thirds are
+never seen alone.
 
-35 stakes: 34 frozen, 12 read, 16 frozen and unread, 7 sealed.
+### V. Time's Arrow
 
-## Appendix D. Dependencies
+Travel, then read: that is the frame. Run the frame backward and look at it through the walk's own mirror of charge,
+parity and time, and it is read, then travel.
 
-For each result, the results of this paper it uses: stated in its marker, named in the code of its Lean declarations (Lean), named on its stake's witness line (witness), or reached through the evidence graph, a record grounding on it resting on a record grounding on the other (graph).
+So the order of the read is the direction of time. Matter is travel, then read; antimatter is the same frame read
+first, the frame run backward. Stueckelberg and Feynman drew the antiparticle as the particle moving backward in time;
+the walk arrives at their picture from its own frame. It is theirs first, and we meet it.
 
-| result | uses |
-|---|---|
-| Definition 1.1 (Grid) | none |
-| Definition 1.2 (Spin rule) | Definition 1.1 (Lean) |
-| Definition 1.3 (Step) | Definition 1.1 (Lean); Definition 1.2 (Lean) |
-| Proposition 1.4 (Steps add) | Definition 1.3 (stated, Lean); Definition 1.1 (Lean); Definition 1.2 (Lean) |
-| Definition 1.5 (Frame) | none |
-| Definition 1.6 (Beat) | Definition 1.5 (Lean); Definition 1.1 (Lean) |
-| Definition 1.7 (Read and reader) | none |
-| Proposition 1.8 (Reads stack) | Definition 1.7 (stated, Lean) |
-| Definition 1.9 (Kept and fresh reader) | none |
-| Definition 1.10 (The engine's reader) | Definition 1.9 (stated) |
-| Definition 1.11 (Words) | none |
-| Definition 1.12 (The one parity and the charges) | Definition 1.11 (Lean) |
-| Definition 1.13 (Corners) | Definition 1.1 (Lean) |
-| Theorem 2.1 (Top speed) | Definition 1.5 (stated); Proposition 1.4 (stated) |
-| Theorem 2.2 (A frame crosses its cell) | Definition 1.6 (stated, Lean); Definition 1.1 (stated, Lean) |
-| Theorem 2.3 (Three frames, one beat) | Definition 1.6 (stated, Lean); Definition 1.1 (Lean) |
-| Theorem 2.4 (Three copies) | none |
-| Theorem 2.5 (Speed bound) | none |
-| Theorem 2.6 (Thirds make the whole only on one kept reader) | Proposition 1.8 (stated); Definition 1.7 (Lean) |
-| Theorem 2.7 (Thirds) | Theorem 2.3 (stated) |
-| Theorem 2.8 (The kept reader's leak) | none |
-| Theorem 2.9 (Antimatter's order) | Theorem 4.2 (Lean); Theorem 4.3 (Lean) |
-| Theorem 2.10 (The corners are still) | Definition 1.13 (stated); Definition 1.5 (Lean) |
-| Theorem 2.11 (Sixteen) | Definition 1.12 (stated); Definition 1.11 (stated) |
-| Theorem 2.12 (Squared charge) | Definition 1.12 (stated, Lean); Definition 1.11 (Lean) |
-| Theorem 2.13 (Thirty-six wells) | none |
-| Theorem 2.14 (The gauge group) | Definition 1.11 (Lean); Definition 1.12 (Lean) |
-| Theorem 2.15 (The price's coefficient) | none |
-| Theorem 2.16 (The locks) | none |
-| Theorem 2.17 (The cell and its two portions) | Definition 1.6 (Lean) |
-| Theorem 2.18 (Relational closure) | none |
-| Theorem 2.19 (Interior strata) | Theorem 2.2 (stated); Definition 1.1 (Lean); Definition 1.6 (Lean) |
-| Theorem 2.20 (A kick proportional to the mode is a turn) | none |
-| Theorem 2.21 (The factor 27) | none |
-| Theorem 2.22 (The light families' turn is not the hand) | none |
-| Theorem 2.23 (The compounded leak) | none |
-| Theorem 2.24 (A longitudinal link keeps the spectrum) | none |
-| Theorem 2.25 (The core) | Theorem 2.1 (stated, Lean); Theorem 2.2 (stated, Lean); Theorem 2.3 (stated, Lean); Theorem 2.4 (stated, Lean); Theorem 2.5 (stated, Lean); Theorem 2.6 (stated, Lean); Theorem 2.7 (stated, Lean); Theorem 2.8 (stated, Lean); Theorem 2.9 (stated, Lean); Theorem 2.10 (stated, Lean); Theorem 2.11 (stated, Lean); Theorem 2.12 (stated, Lean); Theorem 2.13 (stated, Lean); Theorem 2.14 (stated, Lean); Theorem 2.15 (stated, Lean); Theorem 2.16 (stated, Lean); Theorem 2.17 (stated, Lean); Theorem 2.18 (stated, Lean); Theorem 2.19 (stated, Lean); Theorem 2.20 (stated, Lean); Theorem 2.21 (stated, Lean); Theorem 2.22 (stated, Lean); Theorem 2.23 (stated, Lean); Theorem 2.24 (stated, Lean); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.6 (Lean); Definition 1.7 (Lean); Definition 1.11 (Lean); Definition 1.12 (Lean); Ruling 2.32 (Lean); Computation C.2 (Lean); Ruling 2.34 (Lean) |
-| Proposition 2.26 (Counting a cell) | none |
-| Theorem 2.27 (The kept reader is needed) | Definition 1.9 (stated, Lean) |
-| Theorem 2.28 (Shared readers) | Definition 1.9 (stated, Lean) |
-| Theorem 2.29 (Three see what pairs do not) | Definition 1.9 (stated, Lean) |
-| Proposition 2.30 (The per-walker beat) | Definition 1.9 (stated, Lean) |
-| Computation C.1 (The local state, A9a) | Theorem 2.27 (stated); Theorem 2.28 (stated); Theorem 2.29 (stated); Proposition 2.30 (stated); Proposition 2.26 (stated); Proposition 1.8 (witness); Theorem 2.6 (witness) |
-| Theorem 2.31 (The corrected minus sector) | Theorem 2.27 (stated); Definition 1.9 (Lean) |
-| Computation C.2 (The third pattern takes with the read) | Theorem 2.6 (stated); Theorem 4.3 (witness) |
-| Computation C.3 (The price) | Theorem 2.15 (stated) |
-| Ruling 2.32 (The share of one act) | Definition 1.1 (Lean); Ruling 2.34 (Lean) |
-| Ruling 2.33 (Light's coupling) | none |
-| Ruling 2.34 (The first frame's fill) | Theorem 2.7 (stated); Ruling 2.32 (Lean) |
-| Identification 3.1 (Top speed is light) | Theorem 2.1 (stated); Theorem 2.5 (stated) |
-| Identification 3.2 (Thirds are charge) | Theorem 2.7 (stated) |
-| Identification 3.3 (Read first is antimatter) | Theorem 2.9 (stated) |
-| Identification 3.4 (Sixteen is a generation) | Theorem 2.11 (stated); Theorem 2.14 (stated) |
-| Identification 3.5 (Corners are the price's coefficient) | Theorem 2.15 (stated) |
-| Identification 3.6 (Copies are families) | Theorem 2.4 (stated) |
-| Identification 3.7 (The rule is the neutrino masses) | Theorem 2.16 (stated) |
-| Identification 3.8 (Orbits are nodes) | Theorem 2.13 (stated) |
-| Identification 3.9 (The share is the unified coupling) | Ruling 2.32 (stated) |
-| Identification 3.10 (The reader is forced) | Definition 1.10 (stated) |
-| Identification 3.11 (Origin words are leptons) | Theorem 2.11 (stated) |
-| Identification 3.12 (Light is in the first band) | Theorem 2.3 (stated) |
-| Proposition 3.13 (Readings beside the chain) | Theorem 2.25 (stated, Lean); Ruling 2.32 (Lean) |
-| Theorem 4.1 (One generation) | Theorem 2.11 (stated); Definition 1.12 (stated) |
-| Theorem 4.2 (The adjoint order is antimatter's step order) | Theorem 2.9 (stated) |
-| Theorem 4.3 (Shares by step order) | Theorem 4.2 (stated) |
-| Theorem 4.4 (The reading is forced) | Theorem 4.1 (stated, Lean); Theorem 2.14 (stated) |
-| Computation C.4 (SO10-FORCED-1) | Theorem 4.5 (stated); Theorem 4.6 (stated); Theorem 4.7 (stated, witness); Theorem 4.8 (stated) |
-| Theorem 4.5 (The sixteen is the known code) | Definition 1.12 (stated) |
-| Theorem 4.6 (2,592 matchings) | Theorem 4.5 (stated); Definition 1.12 (Lean) |
-| Theorem 4.7 (Parity is the frame's cosine sign) | Definition 1.12 (stated, Lean); Definition 1.13 (stated, Lean) |
-| Theorem 4.8 (Six symmetries) | Theorem 4.5 (stated); Definition 1.11 (Lean); Definition 1.12 (Lean) |
-| Theorem 4.9 (The cone within residuals) | Proposition 4.14 (witness); Theorem 2.6 (witness) |
-| Proposition 4.10 (The species set) | Theorem 4.9 (stated); Proposition 4.14 (witness); Theorem 2.6 (witness); Theorem 2.18 (witness) |
-| Theorem 4.11 (A contact applied once does not turn) | Theorem 2.20 (stated, witness); Theorem 2.18 (witness); Theorem 2.6 (witness) |
-| Computation C.5 (HOP-READ-1) | Definition 1.10 (stated); Theorem 2.6 (stated) |
-| Theorem 4.12 (No lone third) | Theorem 2.7 (stated); Definition 1.1 (Lean) |
-| Proposition 4.13 (The origin does not turn) | Theorem 2.7 (stated); Theorem 2.23 (stated); Definition 1.13 (Lean) |
-| Proposition 4.14 (Independent stiffness) | Theorem 4.9 (stated) |
-| Computation C.6 (M1) | none |
-| Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering) | Theorem 2.16 (stated); Identification 3.7 (stated) |
-| Prediction 5.2 (The two gaps) | Theorem 2.16 (stated) |
-| Prediction 5.3 (The neutrino ordering) | Theorem 2.16 (stated) |
-| Prediction 5.4 (The three neutrino masses and their sum) | Theorem 2.16 (stated); Identification 3.7 (stated) |
-| Prediction 5.5 (The neutrino is its own antiparticle) | none |
-| Prediction 5.6 (The proton) | none |
-| Prediction 5.7 (Primordial gravitational waves) | none |
-| Prediction 5.8 (Thermal gravitons and extra radiation) | none |
-| Prediction 5.9 (Charge off the thirds) | Theorem 2.7 (stated); Theorem 4.12 (stated) |
-| Prediction 5.10 (Dark energy) | none |
-| Prediction 5.11 (Dark matter) | Theorem 2.12 (stated) |
-| Prediction 5.12 (The tau coupling at unification) | none |
-| Prediction 5.13 (The lattice's orientation) | none |
-| Prediction 5.14 (The three families) | Theorem 2.4 (stated); Identification 3.6 (stated); Theorem 2.11 (witness); Theorem 2.20 (witness) |
-| Prediction 5.15 (The price of light's speed, from the beat alone) | Theorem 2.15 (stated); Computation C.3 (stated); Identification 3.12 (stated) |
-| Prediction 5.16 (Superpartners) | none |
-| Prediction 5.17 (The sealed questions) | none |
-| Prediction 5.18 (Stakes on the walk and the kernel) | Proposition 4.13 (witness) |
-| Prediction 5.19 (Ratio of the neutrino gaps) | Theorem 2.16 (stated) |
-| Prediction 5.20 (The two gaps) | Theorem 2.16 (stated) |
-| Prediction 5.21 (Dark matter over baryons) | Theorem 2.12 (stated) |
-| Prediction 5.22 (The background universe from eta alone) | Theorem 2.12 (stated) |
-| Prediction 5.23 (The frame's cosmology as one point) | Theorem 2.17 (witness) |
-| Prediction 5.24 (One coupling) | none |
-| Prediction 5.25 (The Higgs) | none |
-| Prediction 5.26 (The ripples' tilt) | none |
-| Prediction 5.27 (The cell) | Theorem 2.17 (stated) |
-| Prediction 5.28 (Dark energy's share today) | Theorem 2.17 (stated) |
-| Prediction 5.29 (The join at rank one) | none |
-| Prediction 5.30 (The top at the join) | none |
+### VI. Sixteen Words
+
+A thing carries a word of five bits: three say which steps come before its read, two say which beat. One parity, an even
+number of minus signs, allows sixteen words of thirty-two, and their charges cancel in every sum that must cancel.
+
+The parity is the frame's own sign at its corners. Of 132 candidate groups only four are consistent, and each holds such
+a set. Read as the walk reads it, the sixteen are one generation of matter, and of every way to set its last bit only the
+walk's way gives one.
+
+The frame repeats every 32 cells, so a step of three cells holds three copies of every word. We name them the three
+families.
+
+### VII. The Wells and the Price
+
+At the eight corners of its zone the frame stands still: it only flips a sign. These are its wells, and the beat has
+thirty-six.
+
+A thing that meets things pays in speed. On the beat it slows by a price, the same on the three directions, computed on
+the kernel. Seven of the still corners give the price an exact coefficient; whether that coefficient is
+the price is staked, and one run decides it.
+
+### VIII. The Meeting
+
+When walkers share a cell, each read turns its reader. A reader kept across the beat leaves what a fresh reader cannot:
+the history it keeps changes what is left. Readers shared at a place keep what private readers do not.
+
+Three walkers hold what no two of them hold. Two states whose every pair looks the same, differing only in what all
+three share, leave their readers different records.
+
+This is the oldest shape of shared pattern: three coins, the third set by the first two. Every pair is plain luck; the
+three together keep the rule. The meeting keeps it, in the readers' record.
+
+### IX. The Count of Frames
+
+A cell two Planck lengths wide holds one unit of information, and only that width does. The step holds one word counted
+whole, and the cell it gives lies inside the measured range.
+
+The sky's edge is a count of frames. Dark energy's share today is the square of the frames counted over the final
+horizon's, equal to the measured share at its digits. The walk says it does not change, and the sky will decide.
+
+### X. The Leaning Toward What Lasts
+
+Heraclitus gave the shared pattern of things a name, the Logos. Peirce said the laws of nature are the oldest habits,
+taken on and kept. We hold that the walk is the Logos at its smallest: one rule, no dial, and a world built of what its
+meetings keep. That is our stance, and the record above is how we test it.
+
+We hold that what the meeting keeps is what lasts, and that the walk leans toward it. The still corners, the whole bit on
+the kept reader, the pattern three hold together: each is coherence that holds by being renewed, frame after frame, and
+each leaves room for the next meeting.
+
+CIRIS sets one goal before all its rules, Meta-Goal M-1: promote sustainable adaptive coherence, the living conditions
+under which diverse sentient beings may pursue their own flourishing in justice and wonder. CIRISHolon serves it. If the
+world itself is coherence that adapts and lasts, the goal is not imposed on the world; it is the world's own leaning,
+taken up on purpose.
+
+The telling ends here; the record begins.
+
+*Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Theorem 2.25;
+II, Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.7, Proposition 1.8, Theorems
+2.6, 2.7 and 4.12 with Identification 3.2; V, Theorems 2.9 and 4.2 with Identification 3.3; VI, Theorems 2.11, 2.14,
+2.4, 4.1, 4.4 and 4.7 with Identifications 3.4 and 3.6; VII, Theorems 2.10, 2.13 and 2.15, Computation C.3,
+Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29; IX, Theorem 2.17 and Predictions 5.27, 5.28 and
+5.10; X voices the programme's stance, and the words are Appendix W.*

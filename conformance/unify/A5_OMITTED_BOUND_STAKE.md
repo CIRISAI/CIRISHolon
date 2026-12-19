@@ -1,4 +1,4 @@
-# A5 with A4a: the omitted pair-transfer layer, bounded from counts, and the depth 1e-6 asks
+# A5 with A4a: the omitted pair-transfer layer, bounded from counts, and the depth 1e-6 asks (FROZEN 2026-12-19 under the research lead's standing approval of that date)
 
 DRAFT 3 (2026-12-19: draft 2's text brought to the form `Audit/prereg_audit.py` admits; G-JOINT's criterion written
  as the EXACT count it already was, and M-COND-PROBE cited with its reason in section 12; no rule, answer, bar, gate or
@@ -26,8 +26,8 @@ floor is derived. Section 19 lists every hole and its mend.
 ```
 task: A5, A4a
 experiment: kernel.a5.omitted_bound
-status: draft 3, not frozen, unreviewed by a person
-frozen_at: at freeze
+status: Frozen 2026-12-19 under the research lead's standing approval of that date
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 rule.LEAN.quantity: which of four things is true of the six theorems of section 3.1 (row_col_norm, dominate, product_mono, return_bound_mono, nine_from_one, first_trial_le) with their signatures as written there: checked by lake env lean on this machine with #print axioms giving exactly propext, Classical.choice, Quot.sound; a checked counterexample to one; a theorem differing by one named added hypothesis checked; none of these
 rule.LEAN.answers: NOT-DECIDED | REFUTED (the theorem and its counterexample named) | PROVED-AS-STATED | PROVED-ADDED (the added hypothesis and its kind named: positivity, nonemptiness, finiteness, other)
 rule.LEAN.expected: PROVED-AS-STATED

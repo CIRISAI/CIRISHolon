@@ -1,4 +1,4 @@
-# A12: how much of one generation's Spin(10) sixteen the walk forces, and how much is chosen or inherited (SO10-FORCED-1)
+# A12: how much of one generation's Spin(10) sixteen the walk forces, and how much is chosen or inherited (SO10-FORCED-1). FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 4)
 
 DRAFT 4. Not frozen. A fifth reader, independent, read draft 3, recomputed its counts and agreed with all of them, and
 said FREEZE, with notes to carry. Draft 4 carries them (section 20) and changes no statement, rule answer, bar, gate or
@@ -51,8 +51,8 @@ the inherited Spin(10) code gives, so that holon-unify's answer on the matter co
 task: A12
 experiment: words.so10.forced
 campaign: none yet (the research lead's SO(10) question; tie to GANTT A12 to be ruled)
-status: draft 4, draft 3 (mended after a fourth reader, smaller) with the notes of a fifth reader who said freeze carried; no statement, answer, bar, gate or plant changed; not frozen
-frozen_at: at freeze
+status: FROZEN 2026-12-19 under the research lead's standing approval of that date ("You have the approval to autonomously freeze and run the program from here"); the text is draft 4, draft 3 (mended after a fourth reader, smaller) with the notes of a fifth reader who said freeze carried; no statement, answer, bar, gate or plant changed
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 evidence: every answer here is a proof check of work already seen; none is forward evidence
 rule.INPUT.kind: open (decided by the dependency walk of G6, not yet written)
 rule.INPUT.quantity: for each input row of section 2, the class the dependency walk gives it: PROVED from the walk if its named theorem has no hypothesis and its statement's constant closure contains no member of the inherited set I (section 2); otherwise the class written in section 2. The readQ6 row: readQ6 is the code's charge6 on the record's own labels (readQ6_is_code_charge, proved); that it is what the walk reads rests on FRAME-SIXTEEN-1's read moment, on one kept reader read off the code: M-READER-LEFT-OUT not discharged, the kept reader is assumed, owed to B17a's current; the State row is the product State (M-JOINT-NOT-MEASURED, not discharged: owed to campaign 90's joint run)

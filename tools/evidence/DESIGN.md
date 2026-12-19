@@ -46,7 +46,8 @@ Only distinctions the standard or `CLAUDE.md` make, each a yes or no the tool ca
 - **Cited by the case.** A paper, the claims ledger, the scorecard or the end-to-end ledger
   names one of its record files or its holon.
 - **Number of distinct record files** among the evidence (results, stakes, amendments, run and
-  gate logs, tests), not counting the declaration, the cut, the checker and the vocabulary.
+  gate logs, record notes, tests, Lean proofs), not counting the declaration, the cut, the
+  checker, the vocabulary and engine source.
 
 Distinctions the standard makes that the rows cannot yet separate, shown and not ordered on:
 a **witness** (a second party's row; no row is signed, so no claim has one), `recants`,

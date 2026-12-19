@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.25 (The core), restates"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 376, as the last clause of Theorem 2.25. the earlier chain's statement takes the measured rows and the ruled value as hypotheses (short_chain_of_2 and short_chain take NuThirdRead.Rows and EndToEnd.Ruled), while the core, chain_core and CoreProp, takes none. Written 2026-12-19 by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 376, as the last clause of Theorem 2.25. the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none. Written 2026-12-19 by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 376, {#thm:2.25}"
     }
@@ -32,24 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
-     "path": "lean/CIRISHolon/ShortChain2.lean",
-     "at": "short_chain_of_2, line 215 (theorem)"
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
+     "path": "lean/CIRISHolon/ChainPremised.lean",
+     "at": "short_chain_of_measured, line 93 (theorem)"
     }
    },
-   "how": "ShortChain2.short_chain_of_2: proved, no sorry in its code; module CIRISHolon.ShortChain2 in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
-  },
-  {
-   "role": "proof",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
-     "path": "lean/CIRISHolon/EndToEndShort.lean",
-     "at": "short_chain, line 65 (theorem)"
-    }
-   },
-   "how": "EndToEndShort.short_chain: proved, no sorry in its code; module CIRISHolon.EndToEndShort in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+   "how": "ChainPremised.short_chain_of_measured: proved, no sorry in its code; module CIRISHolon.ChainPremised in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
   },
   {
    "role": "rests_on",

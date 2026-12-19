@@ -12,14 +12,14 @@
   "what": "model",
   "name": "Ruling 2.33 (Light's coupling)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 439e319f, line 477, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 477, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 477, {#rul:2.33}"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "lean/CIRISHolon/ForceWhole.lean",
      "at": "light_whole, line 214 (theorem)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "439e319fe3eee850d04333de89db40d45148adb3",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "conformance/unify/FORCE_WHOLE.md",
      "at": "the document"
     }

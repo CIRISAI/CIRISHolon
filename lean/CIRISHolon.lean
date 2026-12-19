@@ -186,5 +186,6 @@ import CIRISHolon.WalkObject
 import CIRISHolon.HandNineReader
 import CIRISHolon.ReadTime
 import CIRISHolon.HandTwoRowsPremised
+import CIRISHolon.ChainPremised
 import CIRISHolon.BeatNodesComplete
 import CIRISHolon.PeriodsExclusion

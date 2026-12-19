@@ -376,7 +376,7 @@ and $\tilde M = D_g M D_g^{-1}$. Then $\det(z - \tilde W \tilde R) = \det(z - W 
 **Theorem 2.25 (The core).** ✓ Theorems 2.1 to 2.24 hold together with no hypothesis: 37 conjuncts on 24 links. Its proof
 uses only the terms of the earlier chain or projections of the named theorems above, and it gives the earlier chain's
 statement word for word.
-<!-- {#thm:2.25} lean: ShortChain2.chain_core, ShortChain2.CoreProp, ShortChain2.short_chain_of_2, EndToEndShort.short_chain; uses: thm:2.1, thm:2.2, thm:2.3, thm:2.4, thm:2.5, thm:2.6, thm:2.7, thm:2.8, thm:2.9, thm:2.10, thm:2.11, thm:2.12, thm:2.13, thm:2.14, thm:2.15, thm:2.16, thm:2.17, thm:2.18, thm:2.19, thm:2.20, thm:2.21, thm:2.22, thm:2.23, thm:2.24 -->
+<!-- {#thm:2.25} lean: ShortChain2.chain_core, ShortChain2.CoreProp, ChainPremised.short_chain_of_measured; uses: thm:2.1, thm:2.2, thm:2.3, thm:2.4, thm:2.5, thm:2.6, thm:2.7, thm:2.8, thm:2.9, thm:2.10, thm:2.11, thm:2.12, thm:2.13, thm:2.14, thm:2.15, thm:2.16, thm:2.17, thm:2.18, thm:2.19, thm:2.20, thm:2.21, thm:2.22, thm:2.23, thm:2.24 -->
 
 Taken out of the core as restatements, and cited once in the passage to the earlier chain: the three turns' overlap,
 $p(15) = 6$, the bare count of sixteen, and the squared charge on the hand table.
@@ -502,7 +502,7 @@ Each reading names a mathematical object of sections 1 and 2 as a physical one. 
 
 **Proposition 3.13 (Readings beside the chain).** ✓ The chain's statement with the twelve readings of the table above
 taken as named hypotheses returns them beside Theorem 2.25 and uses none of them.
-<!-- {#prop:3.13} lean: ShortChain2.short_chain_read, ShortChain2.Identifications; uses: thm:2.25 -->
+<!-- {#prop:3.13} lean: ChainPremised.short_chain_read_of_measured, ShortChain2.Identifications; uses: thm:2.25 -->
 
 ## 4. Prove: what is proved toward each reading
 
@@ -1028,8 +1028,7 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 |  |  |  | `LinkRead.dress` | `CIRISHolon.LinkRead` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.38 | Theorem 2.25 | The core | `ShortChain2.chain_core` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `ShortChain2.CoreProp` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `ShortChain2.short_chain_of_2` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-|  |  |  | `EndToEndShort.short_chain` | `CIRISHolon.EndToEndShort` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+|  |  |  | `ChainPremised.short_chain_of_measured` | `CIRISHolon.ChainPremised` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 | F.39 | Proposition 2.26 | Counting a cell | `LocalState.CellIdx` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `LocalState.card_cell_oneWord` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `LocalState.IndexRule` | `CIRISHolon.LocalState` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
@@ -1060,7 +1059,7 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 | F.48 | Ruling 2.34 | The first frame's fill | `EndToEnd.fill_ruled` | `CIRISHolon.EndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.49 | Identification 3.8 | Orbits are nodes | `BeatNodesComplete.nodes_iff` | `CIRISHolon.BeatNodesComplete` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 |  |  |  | `BeatNodesComplete.nodes_complete` | `CIRISHolon.BeatNodesComplete` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.50 | Proposition 3.13 | Readings beside the chain | `ShortChain2.short_chain_read` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.50 | Proposition 3.13 | Readings beside the chain | `ChainPremised.short_chain_read_of_measured` | `CIRISHolon.ChainPremised` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 |  |  |  | `ShortChain2.Identifications` | `CIRISHolon.ShortChain2` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.51 | Theorem 4.1 | One generation | `Forced.forced_is_generation` | `CIRISHolon.Forced` | proved, no sorry | propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv) |
 | F.52 | Theorem 4.2 | The adjoint order is antimatter's step order | `Read.read_order_adj` | `CIRISHolon.Read` | proved, no sorry | at most the standard three (the audit's namespace sweep) |

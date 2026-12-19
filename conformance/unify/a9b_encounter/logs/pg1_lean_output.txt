@@ -1,0 +1,2 @@
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9b_pg1.DrSMeUs3XO.lean:259:8: warning: declaration uses 'sorry'

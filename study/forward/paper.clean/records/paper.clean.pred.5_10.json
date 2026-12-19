@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.10 (Dark energy)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at b5a28bbb, line 615, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 703, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 615, {#pred:5.10}"
+     "at": "line 703, {#pred:5.10}"
     }
    },
    "how": "the paper states it (Prediction 5.10, mark ○)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "STEELMAN.md",
      "at": "the document"
     }

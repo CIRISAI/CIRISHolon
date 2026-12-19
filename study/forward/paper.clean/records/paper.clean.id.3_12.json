@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.12 (Light is in the first band)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at b5a28bbb, line 433, draft for the research lead of 2026-12-19, not posted. The test that decides it: B8. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 501, draft for the research lead of 2026-12-19, not posted. The test that decides it: B8. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 433, {#id:3.12}"
+     "at": "line 501, {#id:3.12}"
     }
    },
    "how": "the paper states it (Identification 3.12, mark ○)"

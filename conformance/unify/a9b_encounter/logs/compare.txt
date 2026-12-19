@@ -1,0 +1,4 @@
+A9b-1 compare.mjs: primary run1 (607 rows)
+run 1 vs run 2 (run2): 607 sheet rows compared; byte-identical 440; within 2 eps 607 of 607; max |difference| 1.1102e-16 at when,12,PE
+run 1 vs run 2: certificate residues identical at both primes for 726 of 726 quantities (residues are exact; any difference is a fault)
+G5 SECOND INSTRUMENT: no second instrument given: NOT RUNNABLE (red)

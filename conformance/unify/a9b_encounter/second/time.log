@@ -1,0 +1,1 @@
+nice -n 19 ./inst rows.csv > run.log 2>&1  64.94s user 0.04s system 99% cpu 1:05.33 total

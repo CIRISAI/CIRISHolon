@@ -114,4 +114,57 @@ addRests(P + "choice.controls", P + "proof.product_keeps_product",
   "C-PRODUCT-ENCOUNTER is a tautology control by this proof");
 for (const n of ["1", "2", "3"])
   addRests(P + "choice.gates", P + `proof.plant_l${n}_false`, `G3's plant P-L${n} is refuted by this proof`);
+
+// ==== Second association: the reads (records at 2bd068d8; results at 40c516bd, stake frozen at 0b819434) ===========
+const TAG2 = " The newer record is a read of the frozen stake ENCOUNTER-1 (0b819434) on the box model Z_3^3 at pi/60 a hop, written from work no person or independent reader has reviewed (results 40c516bd, records 2bd068d8); the older one is taken as generated, not re-checked.";
+const link2 = (id, from, relation, to, because) =>
+  save({ spec: "ciris/study/0", type: "link", id: P + "link." + id, author: AUTHOR, from, relation, to, because: because + TAG2 });
+
+link2("lone_beat.supports.hand9_gk4", r(P + "read.lone_beat"), "supports", r("unify.hand9.gates.gk4"),
+  "The older: \"the staked mass at the seven corners of {0, pi}^3 off the origin runs from 3.6036e-5 at (pi, pi, pi) to 8.489e-2\" under the per-hop kept read on HAND-9's momentum carrier. The newer, on the box at the same per-hop read: \"HS2(R_kept - R_fresh) is NONZERO ... at 52 of the 52 staked starts with k != 0\", F exactly 8.55416358370915874054e-2. Same direction on a different model; the older was seen before the freeze and formed the expectation, so this is not an independent prediction (the comparison is sealed after).");
+
+link2("lone_beat.supports.hand9_pk4", r(P + "read.lone_beat"), "supports", r("unify.hand9.gates.pk4"),
+  "The older: \"Under P-K4, the read placed once a frame, the seven corners' masses fell to between 1.6e-32 and 7.6e-32\", against the per-hop read's 3.6036e-5 to 8.489e-2. The newer: \"HS2(R_kept - R_frame) is NONZERO at 52 of 52\", K exactly 1.42144172866068889332e-1 at k = (1,2,0): on the box too the once-a-frame read leaves a different state from the per-hop kept read. Box model, not HAND-9's carrier; seen before the freeze, sealed after.");
+
+link2("lone_beat.supports.a9a_reader_w", r(P + "read.lone_beat"), "supports", r(A2 + "read.reader_w"),
+  "The older: \"READER-W reads KEPT-NEEDED-PER-WALKER (lone, repeated) at each of the classes spin, walkOn and walkAll\" on the three-site ring at pi/12 once a frame. The newer: \"LONE-BEAT reads KEPT-NEEDED-BOTH: on one walker with its reader kept across the fifteen hops at pi/60 a hop\", kept against fresh and against the frame read NONZERO at 52 of 52. The kept reader is needed in both, under different reads and models (choice.model_read already qualifies the older for A9b); the newer's two Lean statements are not decided, the certificate decides.");
+
+link2("lone_beat.supports.walker_records", r(P + "read.lone_beat"), "supports", r(A2 + "proof.walker_records"),
+  "The older, proved on the ring: \"With one kept reader carried by each occupant ... joint reader records of overlap 0 ...; a new reader each frame leaves (3 sqrt 3 / 8)^N, not 0 (fresh_beat_N)\": kept and fresh readers leave different records. The newer, measured on the box at pi/60 a hop: \"HS2(R_kept - R_fresh) is NONZERO ... at 52 of the 52 staked starts with k != 0\". Same contrast, a different model and cadence; the newer is a certificate, not a proof.");
+
+link2("lone_beat.supports.k0_spine", r(P + "read.lone_beat"), "supports", r(P + "proof.k0_spine"),
+  "The older (the plan's proof): at k = 0 \"one kept reader at 15 x pi/60 has record overlap cos(pi/2) = 0 (kept_hop_whole) and fifteen fresh readers have cos(pi/30)^15 > 0 (fresh_not_whole); and K = 0 at k = 0 because the reads commute\". The newer: \"The k = 0 starts, printed apart and read by no answer, give KF 2.82689198653316184829e-1 and KM exactly 0\". The measured values agree with the proof's two claims at k = 0; they are read by no answer.");
+
+link2("pair_joint.supports.rca_contact_tier_s0", r(P + "read.pair_joint"), "supports", r("conformance.unify.rca_contact_tier.s0"),
+  "The older, on the engine at L=4: \"the largest absolute determinant of the two-spin amplitude at a fixed pair of sites rose from zero to 0.0218073 with the contact tier\". The newer, on the box (L = 3) under MEET-READ: \"J1 = HS2(rho_12 - rho_1 (x) rho_2) NONZERO at 17 of 17 inputs\" from product starts, exact 1.52418135833546504030e-2 at input 5, and C-FREE Z2. In both a meeting term turns a product into a non-product and the free walk does not; different operators (the contact tier is not MEET-READ, which has no exchange term), so this is agreement in kind only.");
+
+link2("pair_joint.supports.walker_walk_is_lone", r(P + "read.pair_joint"), "supports", r(A2 + "run2.proof.walker_walk_is_lone"),
+  "The older, proved on the ring: \"Per walker, the set's kept beat on the walk's cell is the lone walker's kept beat carried to each occupant, for every A, every N and every state\". The newer, on the box: \"C-FREE, C-PRODUCT-ENCOUNTER and C-COMMUTE hold\" (with no meeting the pair is the lone beat on each, pair_free_is_lone, J1 and J2 Z2 on 34), while under MEET-READ \"J2 ... NONZERO at 17 of 17\". So the box agrees with the older where there is no meeting; the joint comes only with the meeting term, which the older's model does not have.");
+
+link2("g7.supports.rca_contact_tier_s0", r(P + "run.gate.g7"), "supports", r("conformance.unify.rca_contact_tier.s0"),
+  "The older: \"With the second walker moved one site away, into a parity sector that cannot meet, interacting and free outputs agreed exactly.\" The newer, on the box: \"the meeting step (MEET-READ then the two reads) equals the two reads alone on all 168,480 post-hop configurations of two walkers at distinct sites\", every residue zero, with the plant P-CROSS convicted (12,960 differ). Off-site the meeting does nothing in both; different operators and boxes (L = 4 engine contact tier against L = 3 MEET-READ).");
+
+link2("meet_when.supports.kept_read1_s3", r(P + "read.meet_when"), "supports", r("conformance.unify.kept_read1.s3"),
+  "The older: \"The stake would still have to fix the plane's place within a frame and the order of turn and hop.\" The newer: the output under MEET-READ \"differs from the output under each of the four staked alternatives (CROSS, FRAME, END, SEQ)\", D_END max [4.54610150577630e-2, 4.54610150777470e-2] and D_SEQ max [5.79880169559079e-3, 5.79880171557481e-3]: on the box the place of the meeting within the beat changes the output, so it has to be fixed, as the older says of the turn. The older is about the read's placement on the carrier, the newer about the meeting's on the box; WHEN-SEEN-ALL is expected by form.");
+
+// rests_on: the reads stand on the plan's choices and proofs and on the green gate records (not G5's record, which
+// still says NOT RUNNABLE from the first pass; G5 green is tied by its log file, logs/g5.txt, in each read's grounds).
+const plan = (n, how) => [P + n, how];
+const gatesGreen = ["g1", "g2", "g3", "g4", "g6", "g7", "g8"].map((g) => plan("run.gate." + g, `gate ${g.toUpperCase()} green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash`));
+const common = [
+  plan("choice.model_read", "the read: one kept reader per walker at pi/60 a hop"),
+  plan("choice.starts", "the starts the rule is read over"),
+  plan("choice.class_rule", "NONZERO and Z2 as read"),
+  plan("choice.bars", "the eps each class uses"),
+  plan("choice.controls", "the controls that must hold before the rule is read"),
+  ...gatesGreen,
+];
+for (const [ref, how] of [...common, plan("choice.hop_map", "the lone beat tied to the engine's referee by G4"),
+  plan("run.proof.box_noread", "C-INERT agrees with this proof")]) addRests(P + "read.lone_beat", ref, how);
+for (const [ref, how] of [...common, plan("choice.meet_rule", "MEET-READ, the meeting read"), plan("choice.meet_when", "what meeting is"),
+  plan("proof.product_keeps_product", "J1 and J2 are zero for every product description"),
+  plan("run.proof.pair_free_is_lone", "C-FREE agrees with this proof")]) addRests(P + "read.pair_joint", ref, how);
+for (const [ref, how] of [...common, plan("choice.meet_rule", "MEET-READ, the rule each alternative is compared with"),
+  plan("choice.meet_when", "the four alternatives CROSS, FRAME, END, SEQ")]) addRests(P + "read.meet_when", ref, how);
+
 console.log("links and grounds written");

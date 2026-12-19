@@ -1,0 +1,3245 @@
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/lean/a_mcr4.lean:317:2: error: unsolved goals
+case pos
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : x1 = y1
+h2 : x2 = y2
+h3 : x1 = x2
+⊢ ((((if b1 = true ∧ b2 = c2 then
+            if y1 = y2 then
+              ((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if 0 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                  (-((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = true then 0 else I * sin ↑θ * colour 0 t1) -
+                    I * sin ↑κ * colour s1 0 * colour s2 t2 * if 0 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                I * sin ↑κ * colour s1 0 * colour s2 t2 * if c1 = true then 0 else I * sin ↑θ * colour 0 t1
+            else
+              if s1 = 0 ∧ s2 = t2 then
+                (if 0 = t1 ∧ c1 = true then cos ↑θ else 0) - if c1 = true then 0 else I * sin ↑θ * colour 0 t1
+              else 0
+          else 0) +
+          if b1 = false ∧ b2 = c2 then
+            if y1 = y2 then
+              ((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if 0 = t1 ∧ c1 = false then cos ↑θ else 0) +
+                  (-((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = false then 0 else I * sin ↑θ * colour 0 t1) -
+                    I * sin ↑κ * colour s1 0 * colour s2 t2 * if 0 = t1 ∧ c1 = false then cos ↑θ else 0) +
+                I * sin ↑κ * colour s1 0 * colour s2 t2 * if c1 = false then 0 else I * sin ↑θ * colour 0 t1
+            else
+              if s1 = 0 ∧ s2 = t2 then
+                (if 0 = t1 ∧ c1 = false then cos ↑θ else 0) - if c1 = false then 0 else I * sin ↑θ * colour 0 t1
+              else 0
+          else 0) +
+        if b1 = true ∧ b2 = c2 then
+          if y1 = y2 then
+            (-(I * sin ↑κ * colour s2 t2 * colour s1 1 * if 1 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                I * sin ↑κ * colour s2 t2 * colour s1 1 * if c1 = true then 0 else I * sin ↑θ * colour 1 t1) +
+              (((if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if 1 = t1 ∧ c1 = true then cos ↑θ else 0) -
+                (if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = true then 0 else I * sin ↑θ * colour 1 t1)
+          else
+            if s1 = 1 ∧ s2 = t2 then
+              (if 1 = t1 ∧ c1 = true then cos ↑θ else 0) - if c1 = true then 0 else I * sin ↑θ * colour 1 t1
+            else 0
+        else 0) +
+      if b1 = false ∧ b2 = c2 then
+        if y1 = y2 then
+          (-(I * sin ↑κ * colour s2 t2 * colour s1 1 * if 1 = t1 ∧ c1 = false then cos ↑θ else 0) +
+              I * sin ↑κ * colour s2 t2 * colour s1 1 * if c1 = false then 0 else I * sin ↑θ * colour 1 t1) +
+            (((if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if 1 = t1 ∧ c1 = false then cos ↑θ else 0) -
+              (if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = false then 0 else I * sin ↑θ * colour 1 t1)
+        else
+          if s1 = 1 ∧ s2 = t2 then
+            (if 1 = t1 ∧ c1 = false then cos ↑θ else 0) - if c1 = false then 0 else I * sin ↑θ * colour 1 t1
+          else 0
+      else 0) =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                      colour 0 t2) +
+                                                  (I * sin ↑κ * colour 0 t1 *
+                                                      if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    colour 0 t2 +
+                                                (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                                  (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                      colour 0 t2) +
+                                                  (I * sin ↑κ * colour 0 t1 *
+                                                      if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    colour 0 t2 +
+                                                (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                                  (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if y1 = x then
+                                            -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    colour 1 t2) +
+                                                (I * sin ↑κ * colour 0 t1 *
+                                                    if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                  colour 1 t2 +
+                                              (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                                (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if y1 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if y1 = x then
+                                          -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  colour 1 t2) +
+                                              (I * sin ↑κ * colour 0 t1 *
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                colour 1 t2 +
+                                            (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                              (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if y1 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if y1 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if y1 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if y1 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if y1 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if y1 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if y1 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if y1 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if y1 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if y1 = x then
+                                (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                    I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                                      if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if y1 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if y1 = x then
+                              (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                  I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if y1 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if y1 = x then
+                            (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                I * sin ↑κ * colour 1 t1 * colour 1 t2 *
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if y1 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if y1 = x then
+                          (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                              I * sin ↑κ * colour 1 t1 * colour 1 t2 *
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if y1 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if y1 = x then
+                        (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if y1 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if y1 = x then
+                      (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 1 t1 * colour 0 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if y1 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if y1 = x then
+                    (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t1 * colour 1 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if y1 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if y1 = x then
+                  (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t1 * colour 1 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if y1 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case neg
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : x1 = y1
+h2 : x2 = y2
+h3 : ¬x1 = x2
+⊢ ((((if b1 = true ∧ b2 = c2 then
+            if y1 = y2 then
+              ((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if 0 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                  (-((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = true then 0 else I * sin ↑θ * colour 0 t1) -
+                    I * sin ↑κ * colour s1 0 * colour s2 t2 * if 0 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                I * sin ↑κ * colour s1 0 * colour s2 t2 * if c1 = true then 0 else I * sin ↑θ * colour 0 t1
+            else
+              if s1 = 0 ∧ s2 = t2 then
+                (if 0 = t1 ∧ c1 = true then cos ↑θ else 0) - if c1 = true then 0 else I * sin ↑θ * colour 0 t1
+              else 0
+          else 0) +
+          if b1 = false ∧ b2 = c2 then
+            if y1 = y2 then
+              ((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if 0 = t1 ∧ c1 = false then cos ↑θ else 0) +
+                  (-((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = false then 0 else I * sin ↑θ * colour 0 t1) -
+                    I * sin ↑κ * colour s1 0 * colour s2 t2 * if 0 = t1 ∧ c1 = false then cos ↑θ else 0) +
+                I * sin ↑κ * colour s1 0 * colour s2 t2 * if c1 = false then 0 else I * sin ↑θ * colour 0 t1
+            else
+              if s1 = 0 ∧ s2 = t2 then
+                (if 0 = t1 ∧ c1 = false then cos ↑θ else 0) - if c1 = false then 0 else I * sin ↑θ * colour 0 t1
+              else 0
+          else 0) +
+        if b1 = true ∧ b2 = c2 then
+          if y1 = y2 then
+            (-(I * sin ↑κ * colour s2 t2 * colour s1 1 * if 1 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                I * sin ↑κ * colour s2 t2 * colour s1 1 * if c1 = true then 0 else I * sin ↑θ * colour 1 t1) +
+              (((if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if 1 = t1 ∧ c1 = true then cos ↑θ else 0) -
+                (if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = true then 0 else I * sin ↑θ * colour 1 t1)
+          else
+            if s1 = 1 ∧ s2 = t2 then
+              (if 1 = t1 ∧ c1 = true then cos ↑θ else 0) - if c1 = true then 0 else I * sin ↑θ * colour 1 t1
+            else 0
+        else 0) +
+      if b1 = false ∧ b2 = c2 then
+        if y1 = y2 then
+          (-(I * sin ↑κ * colour s2 t2 * colour s1 1 * if 1 = t1 ∧ c1 = false then cos ↑θ else 0) +
+              I * sin ↑κ * colour s2 t2 * colour s1 1 * if c1 = false then 0 else I * sin ↑θ * colour 1 t1) +
+            (((if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if 1 = t1 ∧ c1 = false then cos ↑θ else 0) -
+              (if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = false then 0 else I * sin ↑θ * colour 1 t1)
+        else
+          if s1 = 1 ∧ s2 = t2 then
+            (if 1 = t1 ∧ c1 = false then cos ↑θ else 0) - if c1 = false then 0 else I * sin ↑θ * colour 1 t1
+          else 0
+      else 0) =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                      colour 0 t2) +
+                                                  (I * sin ↑κ * colour 0 t1 *
+                                                      if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    colour 0 t2 +
+                                                (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                                  (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                      colour 0 t2) +
+                                                  (I * sin ↑κ * colour 0 t1 *
+                                                      if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    colour 0 t2 +
+                                                (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                                  (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if y1 = x then
+                                            -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    colour 1 t2) +
+                                                (I * sin ↑κ * colour 0 t1 *
+                                                    if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                  colour 1 t2 +
+                                              (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                                (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if y1 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if y1 = x then
+                                          -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  colour 1 t2) +
+                                              (I * sin ↑κ * colour 0 t1 *
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                colour 1 t2 +
+                                            (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                              (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if y1 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if y1 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if y1 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if y1 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if y1 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if y1 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if y1 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if y1 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if y1 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if y1 = x then
+                                (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                    I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                                      if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if y1 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if y1 = x then
+                              (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                  I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if y1 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if y1 = x then
+                            (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                I * sin ↑κ * colour 1 t1 * colour 1 t2 *
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if y1 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if y1 = x then
+                          (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                              I * sin ↑κ * colour 1 t1 * colour 1 t2 *
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if y1 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if y1 = x then
+                        (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if y1 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if y1 = x then
+                      (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 1 t1 * colour 0 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if y1 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if y1 = x then
+                    (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t1 * colour 1 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if y1 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if y1 = x then
+                  (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t1 * colour 1 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if y1 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case pos
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : x1 = y1
+h2 : ¬x2 = y2
+h3 : x1 = x2
+⊢ 0 =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if y1 = x then
+                                            (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                    colour 1 t2) +
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                              ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                    colour 0 t1 *
+                                                  colour 1 t2 -
+                                                (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if y1 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if y1 = x then
+                                          (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                  colour 1 t2) +
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                            ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                  colour 0 t1 *
+                                                colour 1 t2 -
+                                              (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if y1 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if y1 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if y1 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if y1 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if y1 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if y1 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if y1 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if y1 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if y1 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if y1 = x then
+                                -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                    (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      colour 1 t1 +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if y1 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if y1 = x then
+                              -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                  (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    colour 1 t1 +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if y1 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if y1 = x then
+                            -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  colour 1 t1 +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if y1 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if y1 = x then
+                          -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                              (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                colour 1 t1 +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if y1 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if y1 = x then
+                        (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 0 t2 * colour 1 t1 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if y1 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if y1 = x then
+                      (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 0 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if y1 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if y1 = x then
+                    (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if y1 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if y1 = x then
+                  (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if y1 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case neg
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : x1 = y1
+h2 : ¬x2 = y2
+h3 : ¬x1 = x2
+⊢ 0 =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if y1 = x then
+                                            (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                    colour 1 t2) +
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                              ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                    colour 0 t1 *
+                                                  colour 1 t2 -
+                                                (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if y1 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if y1 = x then
+                                          (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                  colour 1 t2) +
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                            ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                  colour 0 t1 *
+                                                colour 1 t2 -
+                                              (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if y1 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if y1 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if y1 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if y1 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if y1 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if y1 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if y1 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if y1 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if y1 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if y1 = x then
+                                -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                    (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      colour 1 t1 +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if y1 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if y1 = x then
+                              -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                  (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    colour 1 t1 +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if y1 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if y1 = x then
+                            -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  colour 1 t1 +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if y1 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if y1 = x then
+                          -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                              (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                colour 1 t1 +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if y1 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if y1 = x then
+                        (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 0 t2 * colour 1 t1 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if y1 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if y1 = x then
+                      (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 0 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if y1 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if y1 = x then
+                    (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if y1 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if y1 = x then
+                  (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if y1 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case pos
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : ¬x1 = y1
+h2 : x2 = y2
+h3 : x1 = x2
+⊢ ((((if b1 = true ∧ b2 = c2 ∧ y2 = y1 then
+            ((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if 0 = t1 ∧ c1 = true then cos ↑θ else 0) +
+                (-((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = true then 0 else I * sin ↑θ * colour 0 t1) -
+                  I * sin ↑κ * colour s1 0 * colour s2 t2 * if 0 = t1 ∧ c1 = true then cos ↑θ else 0) +
+              I * sin ↑κ * colour s1 0 * colour s2 t2 * if c1 = true then 0 else I * sin ↑θ * colour 0 t1
+          else 0) +
+          if b1 = false ∧ b2 = c2 ∧ y2 = y1 then
+            ((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if 0 = t1 ∧ c1 = false then cos ↑θ else 0) +
+                (-((if s1 = 0 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = false then 0 else I * sin ↑θ * colour 0 t1) -
+                  I * sin ↑κ * colour s1 0 * colour s2 t2 * if 0 = t1 ∧ c1 = false then cos ↑θ else 0) +
+              I * sin ↑κ * colour s1 0 * colour s2 t2 * if c1 = false then 0 else I * sin ↑θ * colour 0 t1
+          else 0) +
+        if b1 = true ∧ b2 = c2 ∧ y2 = y1 then
+          (-(I * sin ↑κ * colour s2 t2 * colour s1 1 * if 1 = t1 ∧ c1 = true then cos ↑θ else 0) +
+              I * sin ↑κ * colour s2 t2 * colour s1 1 * if c1 = true then 0 else I * sin ↑θ * colour 1 t1) +
+            (((if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if 1 = t1 ∧ c1 = true then cos ↑θ else 0) -
+              (if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = true then 0 else I * sin ↑θ * colour 1 t1)
+        else 0) +
+      if b1 = false ∧ b2 = c2 ∧ y2 = y1 then
+        (-(I * sin ↑κ * colour s2 t2 * colour s1 1 * if 1 = t1 ∧ c1 = false then cos ↑θ else 0) +
+            I * sin ↑κ * colour s2 t2 * colour s1 1 * if c1 = false then 0 else I * sin ↑θ * colour 1 t1) +
+          (((if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if 1 = t1 ∧ c1 = false then cos ↑θ else 0) -
+            (if s1 = 1 ∧ s2 = t2 then cos ↑κ else 0) * if c1 = false then 0 else I * sin ↑θ * colour 1 t1)
+      else 0) =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y2 = x then
+                                              -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                      colour 0 t2) +
+                                                  (I * sin ↑κ * colour 0 t1 *
+                                                      if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    colour 0 t2 +
+                                                (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                                  (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y2 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if y2 = x then
+                                              -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                      colour 0 t2) +
+                                                  (I * sin ↑κ * colour 0 t1 *
+                                                      if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    colour 0 t2 +
+                                                (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                                  (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if y2 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if y2 = x then
+                                            -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    colour 1 t2) +
+                                                (I * sin ↑κ * colour 0 t1 *
+                                                    if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                  colour 1 t2 +
+                                              (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                                (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if y2 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if y2 = x then
+                                          -((I * sin ↑κ * colour 0 t1 * if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  colour 1 t2) +
+                                              (I * sin ↑κ * colour 0 t1 *
+                                                  if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                colour 1 t2 +
+                                            (((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                              (if b1 = true then 0 else I * colour s1 0 * sin ↑θ) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if y2 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * colour s1 0 * sin ↑θ
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if y2 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if y2 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if y2 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if y2 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if y2 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if y2 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if y2 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * colour s1 0 * sin ↑θ)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if y2 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * colour s1 0 * sin ↑θ
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if y2 = x then
+                                (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                    I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                                      if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if y2 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if y2 = x then
+                              (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                  I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if y2 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if y2 = x then
+                            (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                                I * sin ↑κ * colour 1 t1 * colour 1 t2 *
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if y2 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if y2 = x then
+                          (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) +
+                              I * sin ↑κ * colour 1 t1 * colour 1 t2 *
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1) +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if y2 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if y2 = x then
+                        (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 1 t1 * colour 0 t2 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if y2 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if y2 = x then
+                      (-(I * sin ↑κ * colour 1 t1 * colour 0 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 1 t1 * colour 0 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if y2 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if y2 = x then
+                    (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t1 * colour 1 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if y2 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if y2 = x then
+                  (-(I * sin ↑κ * colour 1 t1 * colour 1 t2 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t1 * colour 1 t2 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if y2 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case neg
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : ¬x1 = y1
+h2 : x2 = y2
+h3 : ¬x1 = x2
+⊢ 0 =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if x1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if x1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if x1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if x1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if x1 = x then
+                                            (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                    colour 1 t2) +
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                              ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                    colour 0 t1 *
+                                                  colour 1 t2 -
+                                                (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if x1 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if x1 = x then
+                                          (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                  colour 1 t2) +
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                            ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                  colour 0 t1 *
+                                                colour 1 t2 -
+                                              (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if x1 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if x1 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if x1 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if x1 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if x1 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if x1 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if x1 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if x1 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if x1 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if x1 = x then
+                                -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                    (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      colour 1 t1 +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if x1 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if x1 = x then
+                              -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                  (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    colour 1 t1 +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if x1 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if x1 = x then
+                            -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  colour 1 t1 +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if x1 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if x1 = x then
+                          -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                              (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                colour 1 t1 +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if x1 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (y2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if x1 = x then
+                        (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 0 t2 * colour 1 t1 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if x1 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (y2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if x1 = x then
+                      (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 0 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if x1 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (y2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if x1 = x then
+                    (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if x1 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (y2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if x1 = x then
+                  (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if x1 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case pos
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : ¬x1 = y1
+h2 : ¬x2 = y2
+h3 : x1 = x2
+⊢ 0 =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if x2 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if x2 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if x2 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if x2 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if x2 = x then
+                                            (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                    colour 1 t2) +
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                              ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                    colour 0 t1 *
+                                                  colour 1 t2 -
+                                                (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if x2 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if x2 = x then
+                                          (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                  colour 1 t2) +
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                            ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                  colour 0 t1 *
+                                                colour 1 t2 -
+                                              (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if x2 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if x2 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if x2 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if x2 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if x2 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if x2 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if x2 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if x2 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if x2 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if x2 = x then
+                                -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                    (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      colour 1 t1 +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if x2 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if x2 = x then
+                              -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                  (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    colour 1 t1 +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if x2 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if x2 = x then
+                            -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  colour 1 t1 +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if x2 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if x2 = x then
+                          -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                              (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                colour 1 t1 +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if x2 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if x2 = x then
+                        (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 0 t2 * colour 1 t1 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if x2 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if x2 = x then
+                      (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 0 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if x2 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if x2 = x then
+                    (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if x2 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if x2 = x then
+                  (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if x2 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0
+
+case neg
+θ κ : ℝ
+b1 : Bool
+x1 : Site
+s1 : Fin 2
+b2 : Bool
+x2 : Site
+s2 : Fin 2
+hR :
+  ∀ (r : PR),
+    lift1 (read θ) (((x1, s1), b1), (x2, s2), b2) r =
+      if (((x1, s1), b1), (x2, s2), b2).2 = r.2 then read θ (((x1, s1), b1), (x2, s2), b2).1 r.1 else 0
+c1 : Bool
+y1 : Site
+t1 : Fin 2
+c2 : Bool
+y2 : Site
+t2 : Fin 2
+hL :
+  ∀ (r : PR),
+    lift1 (read θ) r (((y1, t1), c1), (y2, t2), c2) =
+      if r.2 = (((y1, t1), c1), (y2, t2), c2).2 then read θ r.1 (((y1, t1), c1), (y2, t2), c2).1 else 0
+h1 : ¬x1 = y1
+h2 : ¬x2 = y2
+h3 : ¬x1 = x2
+⊢ 0 =
+    (((((((((((((((∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                        if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if x1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if x1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                  ∑ x : Site,
+                                    ∑ x_1 : Site,
+                                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                          if x = x_1 then
+                                            if x1 = x then
+                                              (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                      colour 0 t2) +
+                                                  (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) +
+                                                ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                      colour 0 t1 *
+                                                    colour 0 t2 -
+                                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                    if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                                            else 0
+                                          else
+                                            if 0 = t1 ∧ 0 = t2 then
+                                              if x1 = x then
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                  if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                              else 0
+                                            else 0
+                                        else 0
+                                      else 0) +
+                                ∑ x : Site,
+                                  ∑ x_1 : Site,
+                                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                        if x = x_1 then
+                                          if x1 = x then
+                                            (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                    colour 1 t2) +
+                                                (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                              ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                    colour 0 t1 *
+                                                  colour 1 t2 -
+                                                (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                  if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                          else 0
+                                        else
+                                          if 0 = t1 ∧ 1 = t2 then
+                                            if x1 = x then
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                                if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                            else 0
+                                          else 0
+                                      else 0
+                                    else 0) +
+                              ∑ x : Site,
+                                ∑ x_1 : Site,
+                                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                      if x = x_1 then
+                                        if x1 = x then
+                                          (-((if s1 = 0 ∧ b1 = true then cos ↑θ else 0) * I * sin ↑κ * colour 0 t1 *
+                                                  colour 1 t2) +
+                                              (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) +
+                                            ((I * if b1 = true then 0 else I * sin ↑θ * colour s1 0) * sin ↑κ *
+                                                  colour 0 t1 *
+                                                colour 1 t2 -
+                                              (if b1 = true then 0 else I * sin ↑θ * colour s1 0) *
+                                                if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                                        else 0
+                                      else
+                                        if 0 = t1 ∧ 1 = t2 then
+                                          if x1 = x then
+                                            (if s1 = 0 ∧ b1 = true then cos ↑θ else 0) -
+                                              if b1 = true then 0 else I * sin ↑θ * colour s1 0
+                                          else 0
+                                        else 0
+                                    else 0
+                                  else 0) +
+                            ∑ x : Site,
+                              ∑ x_1 : Site,
+                                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                    if x = x_1 then
+                                      if x1 = x then
+                                        (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                                if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                            I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                          (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                              if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                      else 0
+                                    else
+                                      if 0 = t1 ∧ 0 = t2 then
+                                        if x1 = x then
+                                          (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                        else 0
+                                      else 0
+                                  else 0
+                                else 0) +
+                          ∑ x : Site,
+                            ∑ x_1 : Site,
+                              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                                  if x = x_1 then
+                                    if x1 = x then
+                                      (-(I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                              if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                          I * sin ↑κ * colour 0 t1 * colour 0 t2 *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                        (((if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          (if 0 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                                            if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                    else 0
+                                  else
+                                    if 0 = t1 ∧ 0 = t2 then
+                                      if x1 = x then
+                                        (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                      else 0
+                                    else 0
+                                else 0
+                              else 0) +
+                        ∑ x : Site,
+                          ∑ x_1 : Site,
+                            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                                if x = x_1 then
+                                  if x1 = x then
+                                    (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                            if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                        I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                      (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                          if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                  else 0
+                                else
+                                  if 0 = t1 ∧ 1 = t2 then
+                                    if x1 = x then
+                                      (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                    else 0
+                                  else 0
+                              else 0
+                            else 0) +
+                      ∑ x : Site,
+                        ∑ x_1 : Site,
+                          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                              if x = x_1 then
+                                if x1 = x then
+                                  (-(I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                          if s1 = 0 ∧ b1 = false then cos ↑θ else 0) +
+                                      I * sin ↑κ * colour 0 t1 * colour 1 t2 *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0) +
+                                    (((if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      (if 0 = t1 ∧ 1 = t2 then cos ↑κ else 0) *
+                                        if b1 = false then 0 else I * sin ↑θ * colour s1 0)
+                                else 0
+                              else
+                                if 0 = t1 ∧ 1 = t2 then
+                                  if x1 = x then
+                                    (if s1 = 0 ∧ b1 = false then cos ↑θ else 0) -
+                                      if b1 = false then 0 else I * sin ↑θ * colour s1 0
+                                  else 0
+                                else 0
+                            else 0
+                          else 0) +
+                    ∑ x : Site,
+                      ∑ x_1 : Site,
+                        if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                          if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                            if x = x_1 then
+                              if x1 = x then
+                                -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                    (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      colour 1 t1 +
+                                  (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                    (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                      if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                              else 0
+                            else
+                              if 1 = t1 ∧ 0 = t2 then
+                                if x1 = x then
+                                  (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                    if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                                else 0
+                              else 0
+                          else 0
+                        else 0) +
+                  ∑ x : Site,
+                    ∑ x_1 : Site,
+                      if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                        if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                          if x = x_1 then
+                            if x1 = x then
+                              -((I * sin ↑κ * colour 0 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                  (I * sin ↑κ * colour 0 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    colour 1 t1 +
+                                (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) -
+                                  (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                    if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0)
+                            else 0
+                          else
+                            if 1 = t1 ∧ 0 = t2 then
+                              if x1 = x then
+                                (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                  if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                              else 0
+                            else 0
+                        else 0
+                      else 0) +
+                ∑ x : Site,
+                  ∑ x_1 : Site,
+                    if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+                      if c1 = true ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                        if x = x_1 then
+                          if x1 = x then
+                            -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                                (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  colour 1 t1 +
+                              (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                                (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                  if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                          else 0
+                        else
+                          if 1 = t1 ∧ 1 = t2 then
+                            if x1 = x then
+                              (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                                if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                            else 0
+                          else 0
+                      else 0
+                    else 0) +
+              ∑ x : Site,
+                ∑ x_1 : Site,
+                  if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+                    if c1 = true ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                      if x = x_1 then
+                        if x1 = x then
+                          -((I * sin ↑κ * colour 1 t2 * if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * colour 1 t1) +
+                              (I * sin ↑κ * colour 1 t2 * if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                colour 1 t1 +
+                            (((if s1 = 1 ∧ b1 = true then cos ↑θ else 0) * if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) -
+                              (if b1 = true then 0 else I * sin ↑θ * colour s1 1) *
+                                if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0)
+                        else 0
+                      else
+                        if 1 = t1 ∧ 1 = t2 then
+                          if x1 = x then
+                            (if s1 = 1 ∧ b1 = true then cos ↑θ else 0) -
+                              if b1 = true then 0 else I * sin ↑θ * colour s1 1
+                          else 0
+                        else 0
+                    else 0
+                  else 0) +
+            ∑ x : Site,
+              ∑ x_1 : Site,
+                if (x2 = x_1 ∧ s2 = 0) ∧ b2 = true then
+                  if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                    if x = x_1 then
+                      if x1 = x then
+                        (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                            I * sin ↑κ * colour 0 t2 * colour 1 t1 *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                          (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) *
+                              if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                      else 0
+                    else
+                      if 1 = t1 ∧ 0 = t2 then
+                        if x1 = x then
+                          (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                            if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                        else 0
+                      else 0
+                  else 0
+                else 0) +
+          ∑ x : Site,
+            ∑ x_1 : Site,
+              if (x2 = x_1 ∧ s2 = 0) ∧ b2 = false then
+                if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+                  if x = x_1 then
+                    if x1 = x then
+                      (-(I * sin ↑κ * colour 0 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                          I * sin ↑κ * colour 0 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                        (((if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                          (if 1 = t1 ∧ 0 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                    else 0
+                  else
+                    if 1 = t1 ∧ 0 = t2 then
+                      if x1 = x then
+                        (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                      else 0
+                    else 0
+                else 0
+              else 0) +
+        ∑ x : Site,
+          ∑ x_1 : Site,
+            if (x2 = x_1 ∧ s2 = 1) ∧ b2 = true then
+              if c1 = false ∧ c2 = true ∧ x = y1 ∧ x_1 = y2 then
+                if x = x_1 then
+                  if x1 = x then
+                    (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                        I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                      (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                        (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                  else 0
+                else
+                  if 1 = t1 ∧ 1 = t2 then
+                    if x1 = x then
+                      (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                    else 0
+                  else 0
+              else 0
+            else 0) +
+      ∑ x : Site,
+        ∑ x_1 : Site,
+          if (x2 = x_1 ∧ s2 = 1) ∧ b2 = false then
+            if c1 = false ∧ c2 = false ∧ x = y1 ∧ x_1 = y2 then
+              if x = x_1 then
+                if x1 = x then
+                  (-(I * sin ↑κ * colour 1 t2 * colour 1 t1 * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) +
+                      I * sin ↑κ * colour 1 t2 * colour 1 t1 * if b1 = false then 0 else I * sin ↑θ * colour s1 1) +
+                    (((if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if s1 = 1 ∧ b1 = false then cos ↑θ else 0) -
+                      (if 1 = t1 ∧ 1 = t2 then cos ↑κ else 0) * if b1 = false then 0 else I * sin ↑θ * colour s1 1)
+                else 0
+              else
+                if 1 = t1 ∧ 1 = t2 then
+                  if x1 = x then
+                    (if s1 = 1 ∧ b1 = false then cos ↑θ else 0) - if b1 = false then 0 else I * sin ↑θ * colour s1 1
+                  else 0
+                else 0
+            else 0
+          else 0

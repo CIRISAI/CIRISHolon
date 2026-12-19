@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.4 (Sixteen is a generation): the mathematical object: the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14; named as: one generation; the unified group; the test that would confirm it: the interacting rule's sectors, the map of observables; owner: A10, A12.",
+ "says": "Identification 3.4 (Sixteen is a generation): the mathematical object: the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14; named as: one generation; the unified group (Wilczek and Zee 1982; Georgi 1975; Fritzsch and Minkowski 1975: a convergent finding); the test that would confirm it: the interacting rule's sectors, the map of observables; owner: A10, A12.",
  "about": {
   "what": "world",
   "name": "Identification 3.4 (Sixteen is a generation)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at b5a28bbb, line 425, draft for the research lead of 2026-12-19, not posted. The test that decides it: the map of observables. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 493, draft for the research lead of 2026-12-19, not posted. The test that decides it: the map of observables. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 425, {#id:3.4}"
+     "at": "line 493, {#id:3.4}"
     }
    },
    "how": "the paper states it (Identification 3.4, mark ○)"

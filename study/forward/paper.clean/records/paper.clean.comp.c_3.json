@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike on the three directions to seven figures. It enters no conjunct of the chain; its closed form is decided by PRICE-FORM-2 (Prediction 5.14).",
+ "says": "An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike on the three directions to seven figures. It enters no conjunct of the chain; its closed form is decided by PRICE-FORM-2 (Prediction 5.15).",
  "about": {
   "what": "model",
   "name": "Computation C.3 (The price)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at b5a28bbb, line 395, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 457, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 395, {#comp:C.3}"
+     "at": "line 457, {#comp:C.3}"
     }
    },
    "how": "the paper states it (Computation C.3, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
      "at": "the document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "conformance/unify/END_TO_END_SHORT_2.md",
      "at": "the document"
     }

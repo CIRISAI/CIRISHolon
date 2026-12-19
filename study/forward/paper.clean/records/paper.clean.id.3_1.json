@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.1 (Top speed is light): the mathematical object: one cell a frame, Theorems 2.1 and 2.5; named as: the speed of light; the test that would confirm it: the common cone $Z_x Z_E = Z_B Z_t$ on every species, the common speed against the causal bound; owner: B13, B14, B15b, B16 (M4).",
+ "says": "Identification 3.1 (Top speed is light): the mathematical object: one cell a frame, Theorems 2.1 and 2.5; named as: the speed of light (the walk and its bound: Cedzich, Joye, Werner and Werner 2025, a convergent finding); the test that would confirm it: the common cone $Z_x Z_E = Z_B Z_t$ on every species, the common speed against the causal bound; owner: B13, B14, B15b, B16 (M4).",
  "about": {
   "what": "world",
   "name": "Identification 3.1 (Top speed is light)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at b5a28bbb, line 422, draft for the research lead of 2026-12-19, not posted. The test that decides it: common cone on every species. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 5cde65d9, line 490, draft for the research lead of 2026-12-19, not posted. The test that decides it: common cone on every species. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
+     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
      "path": "papers/drafts/CLEAN_PAPER.md",
-     "at": "line 422, {#id:3.1}"
+     "at": "line 490, {#id:3.1}"
     }
    },
    "how": "the paper states it (Identification 3.1, mark ○)"

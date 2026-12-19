@@ -1,0 +1,8 @@
+'CIRISHolon.Encounter.theHops_length' depends on axioms: [propext]
+'CIRISHolon.Encounter.product_keeps_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.Encounter.meet_offsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.Encounter.plant_L1_false' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CIRISHolon.Encounter.plant_L2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.Encounter.plant_L3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.Encounter.box_noread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.Encounter.pair_free_is_lone' depends on axioms: [propext, Classical.choice, Quot.sound]

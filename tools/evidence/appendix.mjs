@@ -15,6 +15,8 @@
 //   uses:  labels of results this one uses, beside those the view finds itself
 //   test:  for an open result, the run or task that decides it (words)
 //   source: a record the result is read from that is neither a run nor a stake (a note, a ruling, a table); listed in C
+//   convergent: formal results of another repository that reach the same statement, Repo:Module.name; listed in F, not
+//          checked here (the view reads only this tree)
 // Nothing after a heading "## Appendix" is read as a result. Nothing here opens a sealed stake past its head.
 import fs from "node:fs";
 import path from "node:path";
@@ -53,7 +55,7 @@ export function parsePaper(text) {
   let cur = null;
   body.forEach((l, i) => {
     const h = HEAD.exec(l);
-    if (h) { cur = { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], test: null }; results.push(cur); }
+    if (h) { cur = { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], convergent: [], test: null }; results.push(cur); }
     const mm = MARK.exec(l);
     if (!mm) return;
     if (!cur) { notes.push(`line ${i + 1}: marker {#${mm[1]}:${mm[2]}} before any numbered result`); return; }
@@ -61,7 +63,7 @@ export function parsePaper(text) {
     if (mm[2] !== cur.number) notes.push(`line ${i + 1}: marker {#${mm[1]}:${mm[2]}} under ${cur.kind} ${cur.number}`);
     cur.label = `${mm[1]}:${mm[2]}`;
     for (const part of mm[3].split(";")) {
-      const k = /^\s*(lean|run|stake|uses|test|source)\s*:\s*([\s\S]*)$/.exec(part);
+      const k = /^\s*(lean|run|stake|uses|test|source|convergent)\s*:\s*([\s\S]*)$/.exec(part);
       if (!k) { if (part.trim()) notes.push(`line ${i + 1}: field not read: ${part.trim()}`); continue; }
       const v = k[2].trim();
       if (k[1] === "test") cur.test = v;
@@ -268,6 +270,11 @@ export function renderAppendix(X, { command = null } = {}) {
   for (const f of X.F) {
     const r = f.result;
     r.decls.forEach((d, k) => L.push(`| ${k ? "" : fn.get(r.ref)} | ${k ? "" : cell(r.ref)} | ${k ? "" : cell(r.name)} | \`${d.name}\` | ${d.module ? `\`CIRISHolon.${d.module}\`` : "none"} | ${d.status === "proved" ? (d.inRoot ? "proved, no sorry" : "proved, no sorry; not in the root import list") : `owed (${d.why})`} | ${cell(d.axioms)} |`));
+  }
+  const conv = X.results.filter((r) => r.convergent.length);
+  if (conv.length) {
+    L.push("", "Convergent formal results in other repositories, cited by name (not checked by this view, which reads only this tree):", "", "| result | repository | declaration |", "|---|---|---|");
+    for (const r of conv) for (const c of r.convergent) { const k = c.indexOf(":"); L.push(`| ${cell(r.ref)} | ${k > 0 ? cell(c.slice(0, k)) : ""} | \`${k > 0 ? c.slice(k + 1) : c}\` |`); }
   }
   L.push("", `${X.F.length} results, ${X.F.reduce((a, f) => a + f.result.decls.length, 0)} declarations; ${X.F.filter((f) => f.status !== "owed").length} proved, ${X.F.filter((f) => f.status === "owed").length} owed.`, "");
   // C

@@ -1,4 +1,4 @@
-# B14a: the species set S, its membership, its extension and its plug into B16a
+# B14a: the species set S, its membership, its extension and its plug into B16a. FROZEN 2026-12-19 under the research lead's standing approval
 
 DRAFT 2, written 2026-12-19 by the forward study of GANTT task B14a (shell clock 2026-12-19 00:17 CST at the start
 of this draft; the freeze records the shell's date at freeze). Draft 1 (ea2de78a) was attacked by three readers who
@@ -34,8 +34,8 @@ mission's question about shared history asks for.
 ```
 task: B14a
 experiment: cone.b14a.species
-status: draft 2, not frozen, unreviewed
-frozen_at: at freeze
+status: frozen 2026-12-19 under the research lead's standing approval of that date ("You have the approval to autonomously freeze and run the program from here"); draft 2 as mended after three readers; unreviewed by a person
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 rule.LEAN.quantity: for each of the thirteen statements of section 3.1 (L1 to L10 in Species.lean; within_restrict, within_sum_iff, slow_member_eps in SpeciesCopies.lean), which of four grades holds at the run's generation-0 commit, read from G0's build outcome, G4's statement-check outcome and G1's axiom outcome (section 4.1)
 rule.LEAN.answers: the 13-tuple of per-statement grades, each one of AS-STATED | ADDED(kind: nonemptiness, finiteness, decidability) | REFUTED (counterexample named) | NOT-DECIDED; summarised ALL-AS-STATED when all 13 are AS-STATED, else the tuple itself
 rule.LEAN.expected: ALL-AS-STATED

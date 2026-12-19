@@ -1,0 +1,97 @@
+CELL-BEAT-3 gates, taken 2026-12-13T12:08:07-06:00, on the fork for chains of 192 sites
+kernel_cell_on192.wasm sha256 32c31faeba96197e1817854a0db07066e523d64491433b2a0c8821e4ab073cb8
+--- G1, the tier: the fork's own pins (seed 3)
+PASS G1 scut: 216 of 216 bit for bit
+PASS G1 share: 24 of 24 bit for bit
+PASS G1 rows: 16 of 16 bit for bit
+the longest chain among the pins: 192 sites, segments to 384
+PASS G1 tier CELL's pins on this kernel: GATE G1 GREEN: 4628 of 4628
+kernel sha256 32c31faeba96197e1817854a0db07066e523d64491433b2a0c8821e4ab073cb8
+pins sha256 ba64c7503c953da6e1e356c8a74b18f143aaf7f8e0988ed5a6fbb8079a7d9422 count 256
+PINS GREEN: 256 of 256 bit for bit
+--- G1, the frozen fragment's pins and tier CELL's on the fork
+PASS G1 phi: 256 of 256 bit for bit
+PASS G1 w: 768 of 768 bit for bit
+PASS G1 fill: 64 of 64 bit for bit
+PASS G1 share: 24 of 24 bit for bit
+PASS G1 scut: 296 of 296 bit for bit
+PASS G1 rows: 4 of 4 bit for bit
+PASS G1 wsum: 4 of 4 bit for bit
+the longest chain among the pins: 96 sites, segments to 192
+PASS G1 tier CELL's pins on this kernel: GATE G1 GREEN: 4628 of 4628
+kernel sha256 32c31faeba96197e1817854a0db07066e523d64491433b2a0c8821e4ab073cb8
+pins sha256 efe2dcf086c01108fc6e48137369e14b1b746b46c7a1c2dd5eccb48021529ba7 count 1416
+PINS GREEN: 1416 of 1416 bit for bit
+--- G1, the twin's frozen pins written again
+the frozen fragment's pins written again: efe2dcf086c01108fc6e48137369e14b1b746b46c7a1c2dd5eccb48021529ba7 (frozen efe2dcf086c01108fc6e48137369e14b1b746b46c7a1c2dd5eccb48021529ba7)
+the fork's pins written again: ba64c7503c953da6e1e356c8a74b18f143aaf7f8e0988ed5a6fbb8079a7d9422 (frozen ba64c7503c953da6e1e356c8a74b18f143aaf7f8e0988ed5a6fbb8079a7d9422)
+imports 0
+VERDICT G1 GREEN
+--- G1E: arm E's own pins, written by the twin's --arm-e mode, then the kernel against them
+57667240f436508cf1f97769d9450ddc5489de15b8e62ccb06a191f1c7fd1a09  pins_cell_on192_arme.json
+PASS G1 w: 24 of 24 bit for bit
+PASS G1 scut: 144 of 144 bit for bit
+PASS G1 rows: 24 of 24 bit for bit
+the longest chain among the pins: 192 sites, segments to 384
+PASS G1 tier CELL's pins on this kernel: GATE G1 GREEN: 4628 of 4628
+kernel sha256 32c31faeba96197e1817854a0db07066e523d64491433b2a0c8821e4ab073cb8
+pins sha256 57667240f436508cf1f97769d9450ddc5489de15b8e62ccb06a191f1c7fd1a09 count 192
+PINS GREEN: 192 of 192 bit for bit
+VERDICT G1E GREEN
+--- P1: one multiply dropped in the fork's eigenvalue routine ($eig, the off-diagonal scale g taken without its multiply by scale; a first choice, h += t t taken as h += t, left the bisection unconverged and ran past 30 minutes on the first pin set, and was stopped)
+planted kernel sha256 36d73d6217d45d89ac583bff58b25e452642aa6267cc0071c93fa06bac2dce01
+FAIL G1 scut: 0 of 216 bit for bit
+FAIL G1 share: 0 of 24 bit for bit
+FAIL G1 rows: 0 of 16 bit for bit
+the longest chain among the pins: 192 sites, segments to 384
+FAIL G1 tier CELL's pins on this kernel: GATE G1 RED: 2580 of 4628 differ
+kernel sha256 36d73d6217d45d89ac583bff58b25e452642aa6267cc0071c93fa06bac2dce01
+pins sha256 ba64c7503c953da6e1e356c8a74b18f143aaf7f8e0988ed5a6fbb8079a7d9422 count 256
+PINS RED: 0 of 256 bit for bit; first misses scut#0, scut#1, scut#2, scut#3, scut#4
+PASS G1 w: 24 of 24 bit for bit
+FAIL G1 scut: 0 of 144 bit for bit
+FAIL G1 rows: 0 of 24 bit for bit
+the longest chain among the pins: 192 sites, segments to 384
+FAIL G1 tier CELL's pins on this kernel: GATE G1 RED: 2580 of 4628 differ
+kernel sha256 36d73d6217d45d89ac583bff58b25e452642aa6267cc0071c93fa06bac2dce01
+pins sha256 57667240f436508cf1f97769d9450ddc5489de15b8e62ccb06a191f1c7fd1a09 count 192
+PINS RED: 24 of 192 bit for bit; first misses scut#8, scut#9, scut#10, scut#11, scut#12
+VERDICT P1 CAUGHT
+--- G1E-PARS, G5P, P5, G5E, G8E, P10, P9, G-BR, P-BR
+PASS G1E-PARS the host's arm E at the three strengths has the parameter blocks of G1E's pins: true, true, true (keep bits 3feff800ffeaac00, 3feff003ff556aa9, 3fefe00ffaabffbc)
+VERDICT G1E-PARS GREEN
+PASS G5P the mean of f* . n_R over RENT-CUT-1's 4,096 modes at delta = h = 0.02, a = 0.01 is 0.1137048929493 against 0.113704892949, difference 3.39e-13 (bar 1e-12)
+VERDICT G5P GREEN
+PASS P5 the pump at a = 0.011: the mean is 0.120794012627, 7.09e-3 from the record's (must exceed 1e-12)
+VERDICT P5 CAUGHT
+PASS G5E-E1 arm E at delta = 0.00146484375: the fixed point's largest residual at 200 momenta is 1.14e-16 (bar 1e-13)
+VERDICT G5E-E1 GREEN
+PASS G8E-E1 arm E at delta = 0.00146484375: the kept length against |a (1 - (1 - a) Z R)^(-1) n_R| at 8 momenta (Phi from 6.53 to 22.11): largest difference 1.33e-14 (bar 16 / a 2^-53 = 1.21e-12)
+VERDICT G8E-E1 GREEN
+PASS P10-E1 the kernel's pump at 1.1 delta, the host's at delta: G5E's smallest residual 6.80e-5 (must exceed 1e-13 at each of 200); G8E's smallest difference 1.09e-2 (must exceed 1.21e-12 at each of 8)
+VERDICT P10-E1 CAUGHT
+PASS P9-E1 the order swapped in the kernel's block: G8E's largest difference 2.54e-4, smallest 2.45e-4 (bar 1.21e-12)
+VERDICT P9-E1 CAUGHT
+PASS G5E-E2 arm E at delta = 0.0029296875: the fixed point's largest residual at 200 momenta is 1.14e-16 (bar 1e-13)
+VERDICT G5E-E2 GREEN
+PASS G8E-E2 arm E at delta = 0.0029296875: the kept length against |a (1 - (1 - a) Z R)^(-1) n_R| at 8 momenta (Phi from 6.53 to 22.11): largest difference 1.03e-14 (bar 16 / a 2^-53 = 6.06e-13)
+VERDICT G8E-E2 GREEN
+PASS P10-E2 the kernel's pump at 1.1 delta, the host's at delta: G5E's smallest residual 1.36e-4 (must exceed 1e-13 at each of 200); G8E's smallest difference 1.09e-2 (must exceed 6.06e-13 at each of 8)
+VERDICT P10-E2 CAUGHT
+PASS P9-E2 the order swapped in the kernel's block: G8E's largest difference 5.08e-4, smallest 4.89e-4 (bar 6.06e-13)
+VERDICT P9-E2 CAUGHT
+PASS G5E-E3 arm E at delta = 0.005859375: the fixed point's largest residual at 200 momenta is 1.15e-16 (bar 1e-13)
+VERDICT G5E-E3 GREEN
+PASS G8E-E3 arm E at delta = 0.005859375: the kept length against |a (1 - (1 - a) Z R)^(-1) n_R| at 8 momenta (Phi from 6.53 to 22.11): largest difference 2.61e-15 (bar 16 / a 2^-53 = 3.03e-13)
+VERDICT G8E-E3 GREEN
+PASS P10-E3 the kernel's pump at 1.1 delta, the host's at delta: G5E's smallest residual 2.73e-4 (must exceed 1e-13 at each of 200); G8E's smallest difference 1.10e-2 (must exceed 3.03e-13 at each of 8)
+VERDICT P10-E3 CAUGHT
+PASS P9-E3 the order swapped in the kernel's block: G8E's largest difference 1.01e-3, smallest 9.75e-4 (bar 3.03e-13)
+VERDICT P9-E3 CAUGHT
+PASS G-BR cells 0.95, 1.0005, 1.04, 1.15, 1.25, 1.2734, 1.3 with margin 1e-3 return BELOW, ONE, BETWEEN, IN, ABOVE-ON, ABOVE-ON, ABOVE-OFF (want BELOW, ONE, BETWEEN, IN, ABOVE-ON, ABOVE-ON, ABOVE-OFF)
+VERDICT G-BR GREEN
+PASS P-BR the interval's edges swapped: BELOW, ONE, BETWEEN, NO-BRANCH(BETWEEN+ABOVE-ON), ABOVE-ON, ABOVE-ON, ABOVE-OFF; the cell 1.15 returns NO-BRANCH(BETWEEN+ABOVE-ON)
+VERDICT P-BR CAUGHT
+GATES3 GREEN
+CHEAP-GATES-DONE
+grace-sched: 120555-350680 done: rc 0, 1867 s, need 0.05 GB (memory.peak 0.07, estimate 0.5)

@@ -1,0 +1,4 @@
+L2G8 P_L1: 13 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> PASS
+L2G8 P_L2: 13 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> PASS
+L2G8 d9_L2: 13 of 13 configurations give the same 24 totals; the other worlds' partials at 38 directions: 304 of 304 equal to the WASM kernel's; error flags 0 -> PASS
+GATE L2G8 PASS

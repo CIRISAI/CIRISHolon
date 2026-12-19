@@ -1,0 +1,17 @@
+grace-sched: 165947-dfe1d4 queued: holon:l2gpu L2J regime+G6 old, peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 165947-dfe1d4 running (cap 4.5 GB, KSM merge on): /tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/tools/gpujob.sh sh -c node gate4_regime.mjs build_native; node gate6_bits.mjs --bin build_native/l2gpu --tag g6
+L2G4-GPU (i)   PASS  5 source files, 692 API names; named: none; inline cvt.rni/cvt.rmi/sqrt.rn present
+L2G4-GPU (ii)  PASS  87 .func, 226 calls (native layout: 23 n_ routines of native.cuh counted as the kernel's own); not the kernel's own: none
+L2G4-GPU (iii) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 2379 of which without .rn 0
+L2G4-GPU (iv)  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off  -DL2_NATIVE"
+L2G4-GPU (v)   PASS  424 device words (GL 160, EXP4 264) against the fragments' 424: 0 differ
+GATE L2G4-GPU PASS
+L2G6 trig   PASS  8205 calls, 8205 bit-equal to the referee's pin, 8205 to the WASM kernel, error flags 0
+L2G6 sigma  PASS  1408 calls, 1408 bit-equal to the referee's pin, 1408 to the WASM kernel, error flags 0
+L2G6 point  PASS  1562 calls, 1562 bit-equal to the referee's pin, 1562 to the WASM kernel, error flags 0
+L2G6 fold   PASS  836 calls, 836 bit-equal to the referee's pin, 836 to the WASM kernel, error flags 0
+L2G6 dir    PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+L2G6 voldir PASS  912 calls, 912 bit-equal to the referee's pin, 912 to the WASM kernel, error flags 0
+L2G6 vol=tot3 PASS  912 of 912 directions: l2_vol_dir equals the GPU's tot_3
+GATE L2G6 (scripts) PASS
+grace-sched: 165947-dfe1d4 done: rc 0, 33 s, need 0.17 GB (memory.peak 0.32, estimate 3)

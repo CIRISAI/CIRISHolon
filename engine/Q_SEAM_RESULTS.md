@@ -1,4 +1,4 @@
-# Q-SEAM RESULTS — the certificate is correct but uninformative, and the share instrument is dead
+# Q-SEAM RESULTS — C1, C2 and C3 fail; C4 = C1 ∧ C3 passes (the conjunction passed; neither component did) and is correct but uninformative against M3; the share instrument is dead
 
 **Verdict up front, both legs, both stated as loudly as a survival would be.**
 

@@ -94,6 +94,23 @@ if (cmd === 'formlaws') {
   if (cmd === 'gbits') { const lane = new Map(lines(`${D}/C1.tab`).map(kv).map(([k, r]) => [k, r.trim()])); const ref = lines(`${D}/BT.ref.tab`).map(kv), pl = lines(`${D}/PB.ref.tab`).map(kv);
     const same = ref.filter(([k, r]) => lane.get(k) === r.trim()).length, differ = pl.filter(([k, r]) => lane.has(k) && lane.get(k) !== r.trim()).length; const green = same === ref.length && ref.length === 96, conv = differ === pl.length && pl.length === 96;
     say(`G-BITS box ${L}: ${same} of ${ref.length} equal; P-BITS ${differ} of ${pl.length} differ`); say(`G-BITS box ${L} ${green ? 'GREEN' : 'RED'}; P-BITS ${conv ? 'CONVICTED' : 'NOT CONVICTED'}`); done(green && conv); }
+} else if (cmd === 'departure') {
+  // amendment 2, section 3: d(L, j), the median over the turn's one-rate cell-starts (not two-level under amendment 1), their
+  // modes one rate by the stake's test, and both windows, of |ln(h_form / h_walk)|; and the slope of ln d against ln eps per box
+  const ROOT = process.argv[3], TU = turnsOf(ROOT);
+  const fitS = (F, a, b) => { const n = b - a + 1; let st = 0, sy = 0; for (let t = a; t <= b; t++) { st += t; sy += Math.log(F[t - 1]); } const mt = st / n, my = sy / n; let stt = 0, sty = 0; for (let t = a; t <= b; t++) { stt += (t - mt) ** 2; sty += (t - mt) * (Math.log(F[t - 1]) - my); } return -sty / stt; };
+  const fo = {}; for (const L of BOXES) for (const l of lines(`${ROOT}/form1/one_L${L}.txt`)) { const w = l.split(' | ')[0].split(' '); fo[`${L}|${w[0]}|${w[1]}|${w[2]}`] = w.slice(3).map(fx); }
+  const out = [], dvals = []; let ok = true;
+  for (const L of BOXES) { const zRate = 4 * L * U, xs = [], ys = [];
+    for (const j of [0, 1, 2]) { const del = []; let used = 0, skipped = 0;
+      for (const [, sfx] of STR) { const tg = tag(j, sfx), tb = table(`${ROOT}/L${L}/${tg}.tab`), keys = [...tb.keys()];
+        for (const i of [1, 2, 4]) { const f = (k) => fo[`${L}|${tg}|${k}|${i}`]; const fOne = keys.filter((k) => f(k) && f(k)[4] > zRate && Math.abs(f(k)[0] - f(k)[2]) <= 0.125 * Math.max(Math.abs(f(k)[0]), Math.abs(f(k)[2]))).length;
+          if (2 * fOne <= keys.length) { skipped++; continue; } used++;
+          for (const k of keys) { const F = tb.get(k)[i]; if (!oneRate(F, zRate) || !f(k)) continue; del.push(Math.abs(Math.log(f(k)[0] / fitS(F, 64, HALF))), Math.abs(Math.log(f(k)[2] / fitS(F, HALF, T)))); } } }
+      const d = median(del); dvals.push(`${L} ${j} ${hx(d)}`); xs.push(Math.log(TU[`${L}|${j}`].eps)); ys.push(Math.log(d)); out.push(`d box ${L} j ${j} eps ${e(TU[`${L}|${j}`].eps, 6)}: ${e(d, 4)} (${del.length} values from ${used} one-rate cell-starts; ${skipped} two-level left out)`); }
+    const sl = lsq(xs, ys), in_ = sl >= 1.5 && sl <= 2.5; ok &&= in_; out.push(`slope box ${L}: ${f(sl, 4)} ${in_ ? 'in [1.5, 2.5]' : 'OUTSIDE [1.5, 2.5]'}`); }
+  out.push(`departure: the order check ${ok ? 'HOLDS on every box' : 'FAILS: the read stops and the nine numbers go to the research lead'}`);
+  for (const s of out) say(s); writeFileSync(`${ROOT}/departure.txt`, dvals.join("\n") + "\n"); done(ok);
 } else if (cmd === 'greplay') {
   const D = process.argv[3]; let ok = 0; for (const [tg, want] of Object.entries(CANON)) { const got = canon(readFileSync(`${D}/${tg}.tab`, 'utf8')); say(`G-REPLAY ${tg}: ${got === want ? 'equal' : 'DIFFERS'}`); if (got === want) ok++; }
   const ls = lines(`${D}/C1.tab`); const w = ls[ls.length - 1].split(' '); w[w.length - 1] = (BigInt('0x' + w[w.length - 1]) ^ 1n).toString(16); ls[ls.length - 1] = w.join(' '); const conv = canon(ls.join('\n')) !== CANON.C1;

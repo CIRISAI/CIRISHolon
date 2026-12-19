@@ -1,0 +1,15 @@
+PARTNER-SPEED-1 line E gates on the referee (F3, lambda = 1)
+G-T2: worst |tr Sigma|/4 at (1, 0) in units of its bar 1.640e-1: GREEN; P-CONTACT 1.500e13: convicts true
+G-S2: worst relative 2.868e-16: GREEN; P-S2 (Z = 1) 1.516e-1: convicts true
+origin r = 1e-2: A r^3 against -1/4 worst 3.021e-5; v_j r^3 against the turned quadrupole worst 9.817e-5; angular mean of v_j r^3 2.317e-2 (units of 1/4)
+origin r = 3e-3: A r^3 against -1/4 worst 2.682e-6; v_j r^3 against the turned quadrupole worst 2.040e-5; angular mean of v_j r^3 2.312e-2 (units of 1/4)
+origin r = 1e-3: A r^3 against -1/4 worst 2.627e-7; v_j r^3 against the turned quadrupole worst 1.357e-5; angular mean of v_j r^3 2.312e-2 (units of 1/4)
+G-LOCAL (r = 1e-3): A 2.627e-7, v 1.357e-5 against 3e-4: GREEN
+G-IR (r = 1e-3): (i) A 2.627e-7 against 1e-3: GREEN; (ii) exact mean (degree 15) 4.955e-7, degree 23 4.955e-7, rule error 1.117e-11 against 1e-4: ok; against the bar 1e-3: GREEN
+  P-LOCAL (gauge routing): A 2.627e-7, v 3.996e0, exact mean 1.010e-6
+  P-LOCAL9 (selectron in beats): A 6.667e-1, v 1.332e0, exact mean 7.578e-7
+  P-IR(i) (selectron sign): A 2.000e0, v 3.996e0, exact mean 4.955e-7
+  P-IR(ii) (eps dropped): A 2.627e-7, v 5.996e0, exact mean 2.000e0
+G-SPLIT (pointwise, 1000 points): worst relative 1.842e-14 against 1e-12: GREEN; P-SPLIT (coupling without sqrt 2) 5.000e-1: convicts true
+cbrt_k against f64::cbrt on [0.9, 1.1]: worst relative 2.220e-16
+DONE

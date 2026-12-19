@@ -1,0 +1,6 @@
+== XR-P23
+AS1 (iii): modes with class rates (Gamma, 0, 0): 1296 of 1296; read class Gamma_1 in [5.337721e-3, 5.337721e-3]; largest |Gamma_1| of the other two classes 1.524e-13
+XR3BAR read-a (iii) count by the class-R rule 1296 of 1296; largest unread |Gamma_1| 1.524e-13, bare bar 3.543e-13, ratio 0.430, e_row 3.448e-11, bar + e_row 3.484e-11
+== XR-P24
+AS1 (iii): modes with class rates (Gamma, 0, 0): 0 of 1296; read class Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |Gamma_1| of the other two classes 6.967e-11
+XR3BAR read-a (iii) count by the class-R rule 0 of 1296; largest unread |Gamma_1| 6.967e-11, bare bar 3.543e-13, ratio 196.645, e_row 3.448e-11, bar + e_row 3.484e-11

@@ -6,7 +6,12 @@
 //! `Z_B`'s numerator `E2[A_a, q e_j] - E2[A_a, 0]` is the driver's `d_re` (the integral of the difference from `q = 0`);
 //! `Z_E`'s is the scalar field's `d_re` (its `E2[phi, 0]` is gate G-R4's). `M_a = E2[A_a, 0]` is read from `--i0` lines.
 //!
-//! usage: hand3_read <file of lines, all strengths> [--i0 <file of --i0 lines>] [--weight n]
+//! Amendment 1 (`HAND3_AMEND1.md`): lines of the fifth driver carry `part=near` (the cones, at each of the 5 points, to
+//! `3e-4 q^2` and half) or `part=ext` (the exterior, at the largest and the smallest `q` to `4e-3 q^2`, the largest again at
+//! half, and the middle one for gate G-X1). The reader adds to each cone value the exterior's line in `q^2` through its two
+//! points, which the logarithm's coefficient cannot see (`HandFit.exterior_two_points`).
+//!
+//! usage: hand3_read <file of lines, all strengths> [--i0 <file of --i0 lines>] [--weight n] [--plant-ext-mid <x>]
 //!        [--plant-zb-keep-m] [--plant-half-wobble] [--plant-half-point <x>] [--plant-log <x>] [--plant-axis0 <x>]
 use holon_unify::lorentz::fit;
 use std::collections::HashMap;
@@ -26,8 +31,11 @@ type Key = (usize, usize, usize, usize, usize); // strength, field, axis, q inde
 
 fn bits(s: &str) -> u64 { u64::from_str_radix(s.trim_start_matches("0x"), 16).unwrap_or(u64::MAX) }
 
-fn load(path: &str, weight: usize) -> HashMap<Key, Rec> {
+/// the whole-zone values by key, and the exterior's own lines (amendment 1)
+fn load(path: &str, weight: usize) -> (HashMap<Key, Rec>, HashMap<Key, Rec>) {
     let mut m = HashMap::new();
+    let mut near: HashMap<Key, Rec> = HashMap::new();
+    let mut ext: HashMap<Key, Rec> = HashMap::new();
     for l in std::fs::read_to_string(path).unwrap_or_default().lines().filter(|l| l.starts_with("OK ")) {
         let kv: HashMap<&str, &str> = l.split_whitespace().filter_map(|t| t.split_once('=')).collect();
         let g = |k: &str| kv.get(k).copied().unwrap_or("");
@@ -37,13 +45,35 @@ fn load(path: &str, weight: usize) -> HashMap<Key, Rec> {
         let (Ok(delta), Ok(q), Ok(tol)) = (g("delta").parse::<f64>(), g("q").parse::<f64>(), g("tol").parse::<f64>()) else { continue };
         if (delta - 1.5 * HS[hi]).abs() > 1e-12 { continue; }
         let Some(qi) = RATIOS.iter().position(|&r| (q / (HS[hi] * r) - 1.0).abs() < 1e-9) else { continue };
-        let ratio = tol / (3e-4 * q * q);
+        let part = g("part");
+        let ratio = tol / (if part == "ext" { 4e-3 } else { 3e-4 } * q * q);
         let class = if (ratio - 1.0).abs() < 1e-3 { 0 } else if (ratio - 0.5).abs() < 1e-3 { 1 } else { continue };
         let f = |k: &str| f64::from_bits(bits(g(k)));
-        m.insert((hi, g("field").parse().unwrap(), g("axis").parse().unwrap(), qi, class),
-            Rec { d_re: f("d_re_bits"), d_im: f("d_im_bits"), capped: g("capped").parse().unwrap_or(0), evals: g("evals").parse().unwrap_or(0) });
+        let key = (hi, g("field").parse().unwrap(), g("axis").parse().unwrap(), qi, class);
+        let rec = Rec { d_re: f("d_re_bits"), d_im: f("d_im_bits"), capped: g("capped").parse().unwrap_or(0), evals: g("evals").parse().unwrap_or(0) };
+        match part {
+            "near" => { near.insert(key, rec); }
+            "ext" => { ext.insert(key, rec); }
+            _ => { m.insert(key, rec); }
+        }
     }
-    m
+    // amendment 1, section 2: the cones' value plus the exterior's line in q^2 through q_1 (index 0) and q_5 (index 4);
+    // the class "half" takes the exterior's q_1 at half and its q_5 as it is
+    for (&(hi, fld, ax, qi, class), n) in &near {
+        if m.contains_key(&(hi, fld, ax, qi, class)) { continue; }
+        let (Some(e1), Some(e5)) = (ext.get(&(hi, fld, ax, 0, class)), ext.get(&(hi, fld, ax, 4, 0))) else { continue };
+        let (q, q1, q5) = (HS[hi] * RATIOS[qi], HS[hi] * RATIOS[0], HS[hi] * RATIOS[4]);
+        let line = |v1: f64, v5: f64| {
+            let (x1, x5) = (v1 / (q1 * q1), v5 / (q5 * q5));
+            q * q * (x5 + (x1 - x5) * (q * q - q5 * q5) / (q1 * q1 - q5 * q5))
+        };
+        let ends = if qi == 0 || qi == 4 { e1.evals + e5.evals } else { 0 };
+        m.insert((hi, fld, ax, qi, class), Rec {
+            d_re: n.d_re + line(e1.d_re, e5.d_re), d_im: n.d_im + line(e1.d_im, e5.d_im),
+            capped: n.capped + e1.capped + e5.capped, evals: n.evals + ends / 2,
+        });
+    }
+    (m, ext)
 }
 
 /// `--i0` lines: (strength, field) -> (re, im) of `E2[field, 0]`
@@ -107,7 +137,7 @@ fn main() {
     let opt = |k: &str| args.iter().position(|a| a == k).map(|i| args[i + 1].clone());
     let has = |k: &str| args.iter().any(|a| a == k);
     let weight: usize = opt("--weight").map(|s| s.parse().unwrap()).unwrap_or(0);
-    let m = load(&args[1], weight);
+    let (m, ext) = load(&args[1], weight);
     let i0 = opt("--i0").map(|p| load_i0(&p, weight)).unwrap_or_default();
     let mut plants = Plants {
         keep_m: None,
@@ -120,6 +150,25 @@ fn main() {
     let mut gate = |name: &str, text: String, ok: bool| { println!("{name}  {text}  {}", if ok { "ok" } else { "RED" }); if !ok { red += 1; } };
     println!("HAND-3, the pair's weight {weight}: {} integrals loaded, {} evaluations, {} boxes at the depth cap",
         m.len(), m.values().map(|r| r.evals).sum::<u64>(), m.values().map(|r| r.capped).sum::<u64>());
+
+    // G-X1 (amendment 1, section 3): at h = 0.01, the scalar field along axis 0 and the link A_1 across it, the exterior at
+    // the middle q against the line in q^2 through its two ends, within 2.66e-3; P-X1 moves the middle value by 0.01
+    if !ext.is_empty() {
+        let plant_mid: f64 = opt("--plant-ext-mid").map(|s| s.parse().unwrap()).unwrap_or(0.0);
+        let hi = 1;
+        let (q1, q3, q5) = (HS[hi] * RATIOS[0], HS[hi] * RATIOS[2], HS[hi] * RATIOS[4]);
+        for fld in [0usize, 2] {
+            let got = (ext.get(&(hi, fld, 0, 0, 0)), ext.get(&(hi, fld, 0, 2, 0)), ext.get(&(hi, fld, 0, 4, 0)));
+            let (Some(e1), Some(e3), Some(e5)) = got else {
+                gate("G-X1", format!("field {fld}: the exterior's three points at h = 0.01 are not all loaded"), false);
+                continue;
+            };
+            let e = |r: &Rec, q: f64| r.d_re / (NF * q * q);
+            let line = e(e5, q5) + (e(e1, q1) - e(e5, q5)) * (q3 * q3 - q5 * q5) / (q1 * q1 - q5 * q5);
+            let miss = (e(e3, q3) + plant_mid - line).abs();
+            gate("G-X1", format!("field {fld}, axis 0, h = 0.01: the exterior at q_3 is {miss:.3e} from the line through q_1 and q_5 (bar 2.66e-3)"), miss <= 2.66e-3);
+        }
+    }
 
     // P-R4b: E2[A_a, 0] not taken off; Z_B at the smallest q of h = 0.02 must move by more than 1e-3
     if has("--plant-zb-keep-m") {

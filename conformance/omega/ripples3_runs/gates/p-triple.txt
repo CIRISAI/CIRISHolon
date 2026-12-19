@@ -1,0 +1,10 @@
+# RIPPLES-3 step 5 (i), lane D-W on the joined kernel (amendment 1 item 6): p-triple
+jobs: engine/kernel/gate_s1x/ripples3_jobs.mjs p-triple; log sha256 8ecbde2c5551e9febc5d7b18fe56b108b6df5a1e0d47a92f842daa245eb7936f, kernel sha256 4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed, host sha256 32d93bc4290c43a013af35e2c8d6ebf32c0fa348e78c58f657b347e8a2b57ede
+RIPPLES3 REPLAY: EQUAL (8 calls)
+  G-TRIPLE lane D's p_1 .. p_5 re-taken on the joined kernel equal raw_p.tsv in bits: true  ok
+  G-TRIPLE j = 1: the coherent recursion's p = 1 - sum TL 4.814814814814814e-1 against lane D's p_j 4.814814814814814e-1: |difference| 0.000e0 (bar 1e-12)  ok
+  G-TRIPLE j = 2: the coherent recursion's p = 1 - sum TL 4.185528120713305e-1 against lane D's p_j 5.411522633744855e-1: |difference| 1.226e-1 (bar 1e-12)  RED
+  G-TRIPLE j = 3: the coherent recursion's p = 1 - sum TL 5.302354823959762e-1 against lane D's p_j 5.486968449931412e-1: |difference| 1.846e-2 (bar 1e-12)  RED
+  G-TRIPLE j = 4: the coherent recursion's p = 1 - sum TL 5.463177297668038e-1 against lane D's p_j 5.486754115226337e-1: |difference| 2.358e-3 (bar 1e-12)  RED
+G-TRIPLE RED
+G-TRIPLE-P m_2 = 2 in the tripling list: caught (the gate is RED)

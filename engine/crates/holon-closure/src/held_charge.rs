@@ -514,6 +514,87 @@ pub fn p_modes_plant(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [
     par_map(ks, threads, |k| p_one_mode(*k, places, &sched, d, n, plant))
 }
 
+/// READ-1 (stake section 12): `p_modes` with the read's strength `s(t, mode, place)` multiplying `h_t` (`t` the beat index, `mode` the index in `ks`,
+/// `place` the read's place). With `s = 1` the result is `p_modes`, bit for bit (G-R4a): `exp(-h * 1.0)` is `exp(-h)`.
+pub fn p_modes_strength(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [f64; 3], threads: usize, s: &(dyn Fn(usize, usize, f64) -> f64 + Sync)) -> Vec<Vec<f64>> {
+    p_modes_read(ks, places, t_n, d, n, threads, s, None, 0)
+}
+
+/// The strength [`p_modes_read`] applies to the read of beat `t`, mode `mi`, at `place` (READ-1 quirks 9 and 19 live here, so that the place-law
+/// routine of G-PLACE measures what the carrier would use).
+pub fn strength_seen(s: &(dyn Fn(usize, usize, f64) -> f64 + Sync), t: usize, mi: usize, place: f64, quirk: u16) -> f64 {
+    let parg = if quirk == 19 { 0.0 } else { place };
+    let mut sv = s(t, mi, parg);
+    if quirk == 9 {
+        sv *= 1.0000001;
+    }
+    sv
+}
+
+/// [`p_modes_strength`] with an optional rotation `rho(t, mode, place)` (radians, about the read axis `n`) added to each read, and `quirk`: the
+/// READ-1 plants that live in this function (8: the read's `e` is the Cayley form `(1 - h/2)/(1 + h/2)`; 9: `s` multiplied by `1.0000001`;
+/// 19: the place argument of `s` and `rho` is always 0). `rho = None` skips the rotation entirely, so the default path is `p_modes`' own.
+pub fn p_modes_read(
+    ks: &[[f64; 3]],
+    places: &[f64],
+    t_n: usize,
+    d: Drive,
+    n: [f64; 3],
+    threads: usize,
+    s: &(dyn Fn(usize, usize, f64) -> f64 + Sync),
+    rho: Option<&(dyn Fn(usize, usize, f64) -> f64 + Sync)>,
+    quirk: u16,
+) -> Vec<Vec<f64>> {
+    let sched = dial_sched(t_n, d);
+    let idx: Vec<usize> = (0..ks.len()).collect();
+    par_map(&idx, threads, |&mi| {
+        let k = ks[mi];
+        let g = gvec(k);
+        let mut f = vec![n; places.len()];
+        for (t, &(delta, h, boost)) in sched.iter().enumerate() {
+            let mut pre = [0.0f64; 16];
+            let mut th = [0.0f64; 15];
+            for sb in 0..15 {
+                th[sb] = delta * g[sb] * if d.axes[SUBS[sb].0] { boost } else { 1.0 };
+                pre[sb + 1] = pre[sb] + th[sb];
+            }
+            for (pi, pl0) in places.iter().enumerate() {
+                let parg = if quirk == 19 { 0.0 } else { *pl0 };
+                let sv = strength_seen(s, t, mi, *pl0, quirk);
+                let e = if quirk == 8 { (1.0 - 0.5 * (h * sv)) / (1.0 + 0.5 * (h * sv)) } else { (-(h * sv)).exp() };
+                let pl = *pl0;
+                let before = if pl >= 15.0 {
+                    pre[15]
+                } else {
+                    let i = pl.floor() as usize;
+                    pre[i] + (pl - i as f64) * th[i]
+                };
+                let after = pre[15] - before;
+                let (s1, c1) = before.sin_cos();
+                rotate_z(&mut f[pi], c1, s1);
+                read_vec(&mut f[pi], &n, e);
+                if let Some(r) = rho {
+                    let rv = r(t, mi, parg);
+                    if rv != 0.0 {
+                        rotate_about(&mut f[pi], n, rv);
+                    }
+                }
+                let (s2, c2) = after.sin_cos();
+                rotate_z(&mut f[pi], c2, s2);
+            }
+        }
+        (0..places.len()).map(|pi| f[pi][0] * n[0] + f[pi][1] * n[1] + f[pi][2] * n[2]).collect::<Vec<f64>>()
+    })
+}
+
+/// `p_modes` with the read's width scaled: `dial_sched`'s width `2.0 / tf * (1.5 - x)` becomes `s * (2.0 / tf * (1.5 - x))`, left operand
+/// `s`; every other bit is `p_modes`'s. At `s = 1.0` the product is exact, so the result is `p_modes`'s bit for bit. The referee of WC's
+/// width scale (SPEC_WC amendment 1, section 5; the kernel's `ht <- s * ht`).
+pub fn p_modes_scaled(ks: &[[f64; 3]], places: &[f64], t_n: usize, d: Drive, n: [f64; 3], s: f64, threads: usize) -> Vec<Vec<f64>> {
+    let sched: Vec<(f64, f64, f64)> = dial_sched(t_n, d).into_iter().map(|(delta, h, boost)| (delta, s * h, boost)).collect();
+    par_map(ks, threads, |k| p_one_mode(*k, places, &sched, d, n, Plant::None))
+}
+
 /// `P_k` at integer `j` by the step-by-step loop (stake: for a list of momenta; the reference of G-REF).
 pub fn p_sequential_modes(ks: &[[f64; 3]], j: usize, t_n: usize, d: Drive, n: [f64; 3], threads: usize) -> Vec<f64> {
     let sched = dial_sched(t_n, d);
@@ -888,6 +969,26 @@ mod tests {
         assert_eq!(nb.iter().map(|h| h.places.len()).sum::<usize>() + l[0].places.len(), l.iter().map(|h| h.places.len()).sum::<usize>());
         let (a, b) = (held_list(16, Plant::None, TH), held_list(16, Plant::Lat16Scale, TH));
         assert!(a.iter().zip(b.iter()).any(|(x, y)| (x.k[0] - y.k[0]).abs() > 1e-9 || (x.k[1] - y.k[1]).abs() > 1e-9));
+    }
+
+    #[test]
+    fn held_charge_p_modes_scaled_at_one_is_p_modes_bit_for_bit() {
+        // the 108 held modes of the 32 lattice (SPEC_WC amendment 1's HELD108), every integer place, T = 256, off the axis of record
+        let ks: Vec<[f64; 3]> = held_list(32, Plant::None, TH).iter().map(|h| h.k).collect();
+        let pl: Vec<f64> = (0..=15).map(|p| p as f64).collect();
+        let chi = 22.0 * PI / 180.0;
+        let n = [chi.sin(), 0.0, chi.cos()];
+        let a = p_modes(&ks, &pl, 256, NO_DRIVE, n, TH);
+        let b = p_modes_scaled(&ks, &pl, 256, NO_DRIVE, n, 1.0, TH);
+        assert_eq!(ks.len(), 108);
+        for (x, y) in a.iter().zip(b.iter()) {
+            for (u, v) in x.iter().zip(y.iter()) {
+                assert_eq!(u.to_bits(), v.to_bits());
+            }
+        }
+        // s != 1 moves every mode (the width scale reaches the read)
+        let c = p_modes_scaled(&ks, &pl, 256, NO_DRIVE, n, 1.3, TH);
+        assert!(a.iter().zip(c.iter()).all(|(x, y)| x.iter().zip(y.iter()).any(|(u, v)| u.to_bits() != v.to_bits())));
     }
 
     #[test]

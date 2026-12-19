@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\begin{document}
+\title{Returning modes of the palindromic split-step walk\\ on a dyadic lattice: periods, speeds and rest}
+\author{Eric Moore\\ Independent researcher}
+\date{6 December 2026}
+\maketitle
+
+\begin{abstract}
+Exact revivals, where a discrete-time quantum walk returns to its initial state after finitely many steps, are a studied property of quantum walks on cycles and finite graphs. Split-step walks are also used as lattice schemes for the Weyl and Dirac equations, and on a finite periodic lattice each momentum mode either returns exactly or never does. We answer which modes return, and after how many frames, for the two-component palindromic walk $U(k)=ABCBA$, whose dispersion is $\cos\omega=\cos k_1\cos k_2\cos k_3$. On the momentum grid $k_j=2\pi n_j/L$ the set of periods is: the divisors of $L$ when $L$ is odd; the divisors of $L$ together with 3 and 6 when $8$ divides $L$; and the divisors of $L$ otherwise. For $L=2^e$, $e\ge3$, we list the returning modes and count them. At $L=32$ (32{,}768 modes) the periods are exactly 1, 2, 3, 4, 6, 8, 16, 32, with 4, 4, 48, 5{,}768, 48, 48, 96, 192 modes, and 26{,}560 modes never return. The proofs use two facts about cyclotomic fields: which real cosines of rational angles lie in $\Q(\zeta_L)$, and the 2-adic size of $\cos\theta$. The speeds are group velocities, the velocities of wave packets built around a returning momentum, and follow from the dispersion. Every mode of period $2^f\ge8$ has speed 1 along an axis. On dyadic lattices every mode of period 3 or 6 has speed $(2/3)^{1/2}$, with components $0$ and $\pm3^{-1/2}$. The modes of period 4 have speeds $|\cos k_a\cos k_b|>0$ along an axis, and speed 0 at the rest modes. A mode is at rest with a turning phase exactly when two of its three momenta are odd multiples of $\pi/2$: $12L-16$ modes when $4\mid L$, 368 at $L=32$, all of period 4. The walk on the whole box is periodic only for $L=1,2,4$. Every statement is proved; the census at $L=32$ and the lattices used as controls were also counted in exact arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The picture.} One step of the walk is a smudge of a reversible kind: it splits a dot of ink into two halves that step opposite ways along one direction, and the step can be undone exactly. One frame smudges along the three directions in the mirror order 1, 2, 3, 2, 1: half a step along directions 1 and 2, a whole step along direction 3, then half a step along 2 and along 1 again. The order reads the same backward, so the frame is its own mirror image. A wave pattern of one wavelength on the lattice carries a dial with two hands that turn opposite ways by a fixed angle each frame. For most patterns the hands never land exactly on their starting marks again. For a few they click home together. On the lattice studied here, 32 cells a side, that happens after 1, 2, 3, 4, 6, 8, 16 or 32 frames. A single pattern of this kind does not travel. A packet built from patterns of nearly the same wavelength does, and the return time of its central pattern tells you much about its speed. Packets around patterns that click home after 8, 16 or 32 frames move at the top speed, one cell per frame. On a lattice whose size is a power of two, as here, packets around patterns that click home after 3 or 6 frames all move at one slower speed. The 4-frame patterns are the exception: their packets run at speeds from standing still to the top speed.
+
+A discrete-time quantum walk is \emph{periodic}, or shows a \emph{full revival}, if some power of its step operator is the identity. This has been studied for walks on cycles and finite graphs: Dukes found the periods of a class of two-state walks on cycles \cite{Dukes}, Konno, Shimizu and Takei proved that the Hadamard walk on the cycle $C_N$ is periodic only for $N=2,4,8$ \cite{KST}, Higuchi, Konno, Sato and Segawa gave the periods of Szegedy and Grover walks on several families of graphs \cite{HKSS}, and Jayakody and Nanayakkara constructed coins that give full revivals of any chosen period in any dimension \cite{JN}. On a cycle or a torus the step is diagonal in momentum, so the walk is periodic exactly when every momentum mode returns, and the methods of \cite{Dukes,KST,HKSS} are about eigenvalues that are roots of unity.
+
+Here the walk is fixed and is not periodic as a whole, and we ask the finer question mode by mode: which momentum modes return, after how many frames, and how fast they move. The walk is the palindromic split-step walk of \cite{Paper1}, a product of one-direction half-steps in the order $1,2,3,2,1$. Split-step walks of this kind are used as lattice schemes for the Weyl and Dirac equations (e.g.\ \cite{BB,FGML}); the palindromic order is the one used by Fillion-Gourdeau, MacLean and Laflamme \cite{FGML}. Its dispersion is $\cos\omega=c_1c_2c_3$, $c_j=\cos k_j$, a band studied by Cedzich, Joye, Werner and Werner \cite{CJWW}. Exact revivals mode by mode have also been studied for the continuum Dirac equation on a torus \cite{ChS}. The answer depends on the size $L$ of the periodic box. We treat every $L$ for the list of periods, the dyadic sizes $L=2^e$ in full, and $L=32$ as the worked case.
+
+The results are these.
+\begin{enumerate}
+\item \textbf{Periods for every $L$} (Theorem~\ref{t:periods}). The set of periods is the set of divisors of $L$, with 3 and 6 added when $8\mid L$. When $L$ is odd, a mode returns exactly when two of its momenta are $0$.
+\item \textbf{Which modes, and how many, on a dyadic lattice} (Theorems~\ref{t:modes} and~\ref{t:dyadic}). Periods $2^f\ge8$ occur only on the lines parallel to an axis through the points of $\pi\Z^3$. Periods 3 and 6 occur only where one momentum is $0$ or $\pi$ and the other two are odd multiples of $\pi/4$ (on general $L$ also on axis lines, when $3\mid L$). For $L=32$ this gives the census of Table~\ref{tab:census}.
+\item \textbf{Speeds} (Proposition~\ref{p:speeds}). Modes of period $2^f\ge8$ have group velocity of length 1 along an axis. Modes of period 3 or 6 on a dyadic lattice have speed $(2/3)^{1/2}$. Modes of period 4 have speeds $|c_ac_b|$ along an axis, the value 0 occurring only at the rest modes.
+\item \textbf{Rest} (Theorem~\ref{t:rest}). The group velocity vanishes with $\sin\omega\ne0$ exactly when two of the $c_j$ vanish.
+\item \textbf{The whole box} (Proposition~\ref{p:box}). The walk on the box is periodic only for $L\in\{1,2,4\}$.
+\end{enumerate}
+Section~\ref{s:three} records, as computed results, the census of the product of three frames with the axes cycled. \paragraph{What kind of evidence.} Every numbered statement except Conjecture~\ref{cj:axis} is proved; the censuses were also recounted in exact arithmetic (Section~\ref{s:verify}); items marked \emph{computed} are not proved. The scope is the kinematics of a family of unitary matrices on a lattice, with no claim about any physical system.
+
+\section{Setting}
+
+We use the Pauli matrices $\sigma_1,\sigma_2,\sigma_3$, and write $c_j=\cos k_j$, $s_j=\sin k_j$. One frame of the walk is
+\begin{equation}
+U(k)=A\,B\,C\,B\,A,\qquad A=e^{-\ii k_1\sigma_1/2},\quad B=e^{-\ii k_2\sigma_2/2},\quad C=e^{-\ii k_3\sigma_3}.
+\label{eq:U}
+\end{equation}
+Multiplying out (using $\sigma_a\sigma_b=\delta_{ab}+\ii\epsilon_{abc}\sigma_c$, first $BCB$ and then $A(BCB)A$),
+\begin{equation}
+U(k)=c_1c_2c_3-\ii\left(s_1c_2c_3\,\sigma_1+s_2c_3\,\sigma_2+s_3\,\sigma_3\right).
+\label{eq:closed}
+\end{equation}
+(Indeed $BCB=c_2c_3-\ii\left(s_2c_3\sigma_2+s_3\sigma_3\right)$, and $A\sigma_1A=A^2\sigma_1$ while $A\sigma_{2,3}A=\sigma_{2,3}$.) We also checked \eqref{eq:closed} symbolically. So $U(k)\in SU(2)$, its half-trace is
+\begin{equation}
+\tfrac12\tr U(k)=c_1c_2c_3 ,
+\label{eq:disp}
+\end{equation}
+as in \cite{Paper1}, and $U$ is $2\pi$-periodic in each $k_j$.
+
+\paragraph{The lattice.} The factors $A$ and $B$ move the two components by half a cell along directions 1 and 2, and $C$ by a whole cell along direction 3. So the walk lives on the sites $x\in\frac12\Z\times\frac12\Z\times\Z$. Fix $L\ge1$. The \emph{box} is this set of sites taken modulo $L$ cells in each direction: $2L$ sites on each of axes 1 and 2, and $L$ sites on axis 3. Its plane waves have momenta $k_j=2\pi n_j/L$, with $n_j\in\{0,\dots,2L-1\}$ on axes 1 and 2 and $n_j\in\{0,\dots,L-1\}$ on axis 3, $4L^3$ plane waves in all. Because $U$ is $2\pi$-periodic, momenta that differ by $2\pi$ give the same matrix. The census counts the $L^3$ classes $k_j=2\pi n_j/L$ with $n_j\in\{0,\dots,L-1\}$, the distinct matrices $U(k)$; each class is carried by four plane waves of the box. We call the classes \emph{modes}. At $L=32$ there are 32{,}768 modes and 131{,}072 plane waves. Periods and the fractions of modes of each period are the same whether one counts classes or plane waves.
+
+\paragraph{Phase and period.} Write $s=c_1c_2c_3$ and $\omega=\arccos s\in[0,\pi]$. Since $\det U=1$, $U=\cos\omega-\ii\sin\omega\,\hat n\cdot\sigma$ for a unit vector $\hat n$ when $\sin\omega\ne0$, and $U=\pm1$ when $\sin\omega=0$. Hence $U^N=\cos N\omega-\ii\sin N\omega\,\hat n\cdot\sigma$ in every case (with any $\hat n$ when $U=\pm1$).
+
+\begin{definition}
+The \emph{period} of a mode is the least $N\ge1$ with $U(k)^N=1$. If there is none, the mode \emph{never returns}. The \emph{projective period} is the least $N\ge1$ with $U(k)^N=\pm1$.
+\end{definition}
+So the period is the least $N$ with $N\omega\in2\pi\Z$, and the projective period is the least $N$ with $N\omega\in\pi\Z$. A mode has period $N$ exactly when $s=\cos(2\pi a/N)$ for an integer $a$ prime to $N$: the period depends on $s$ alone. A state of the box made of returning modes returns after the least common multiple of their periods. The whole walk on the box is periodic exactly when every mode returns.
+
+\paragraph{Group velocity.} Where $\sin\omega\ne0$, differentiating $\cos\omega=c_1c_2c_3$ gives $v=\nabla_k\omega$ as
+\begin{equation}
+v_i=\frac{s_i\,c_jc_l}{\sin\omega}\quad(\{i,j,l\}=\{1,2,3\}),\qquad |v|^2=\frac{e_2-3p}{1-p},
+\label{eq:v}
+\end{equation}
+with $x_j=c_j^2$, $p=x_1x_2x_3$ and $e_2=x_1x_2+x_1x_3+x_2x_3$ (since $s_i^2c_j^2c_l^2=(1-x_i)x_jx_l$ and $\sin^2\omega=1-p$). Speeds are in cells per frame. Where $\sin\omega=0$ (all $k_j\in\pi\Z$) $\omega$ is not differentiable.
+
+\paragraph{What ``speed'' means here.} A returning mode is a single plane wave; its probability density does not move. By the \emph{speed} of a mode we mean its group velocity $v(k)$: the velocity of the centre of a wave packet narrow in momentum around $k$. Such a packet contains neighbouring momenta that in general do not return, so the packet itself does not return. ``A mode of period $N$ moves at speed $u$'' is short for this.
+
+\begin{lemma}[the speed bound and its equality set]\label{l:bound}
+Where $\sin\omega\ne0$, $|v|\le1$, with equality iff exactly two of the $k_j$ are multiples of $\pi$.
+\end{lemma}
+\begin{proof}
+From \eqref{eq:v}, $1-|v|^2=g/(1-p)$ with $g=1-e_2+2p=(1-x_3)(1-x_1x_2)+x_3(1-x_1)(1-x_2)$, a sum of two non-negative terms on $[0,1]^3$. So $g\ge0$. If $x_3<1$, $g=0$ forces $x_1x_2=1$; if $x_3=1$, it forces $x_1=1$ or $x_2=1$. So $g=0$ iff at least two $x_j$ equal 1, and $\sin\omega\ne0$ excludes three.
+\end{proof}
+The inequality is that of Cedzich, Joye, Werner and Werner \cite[Section~5, eqs.~(5.15)--(5.17)]{CJWW}, for a different matrix with the same band; the identity for $g$ is equivalent to their eq.~(5.17). The equality set is \cite[Theorem~1]{Paper1}; the proof is repeated so that this note stands on its own.
+
+\section{Two arithmetic lemmas}
+
+Let $\zeta_m=e^{2\pi\ii/m}$, and let $\Q(\zeta_m)^+=\Q(\zeta_m+\zeta_m^{-1})$ be its real subfield. We use three standard facts (see e.g.\ \cite{Washington}, Chapter~2). (F1) For $m\ge3$ and $\gcd(a,m)=1$, $\Q(\cos(2\pi a/m))=\Q(\zeta_m)^+$, of degree $\varphi(m)/2$ (Lehmer \cite{Lehmer}). (F2) $\Q(\zeta_m)\cap\Q(\zeta_{m'})=\Q(\zeta_{\gcd(m,m')})$. (F3) $\mathrm{Gal}(\Q(\zeta_m)/\Q)\cong(\Z/m\Z)^\times$, with complex conjugation the class of $-1$.
+
+Every $\cos(2\pi n/L)=(\zeta_L^n+\zeta_L^{-n})/2$ lies in $\Q(\zeta_L)$, so on the lattice $s=c_1c_2c_3\in\Q(\zeta_L)$.
+
+\begin{lemma}[which rational angles]\label{l:galois}
+Let $s\in\Q(\zeta_L)$ be real, and $s=\cos(2\pi a/N)$ with $\gcd(a,N)=1$. Then $N\mid L$, or $N=2g$ with $g$ odd and $g\mid L$, or $N\in\{3,4,6\}$.
+\end{lemma}
+\begin{proof}
+For $N=1,2$ the statement holds ($1\mid L$; $2=2\cdot1$). Let $N\ge3$ and $g=\gcd(L,N)$. By (F1) and (F2), $\Q(\zeta_N)^+=\Q(s)\subseteq\Q(\zeta_L)\cap\Q(\zeta_N)=\Q(\zeta_g)$. In $G=\mathrm{Gal}(\Q(\zeta_N)/\Q)\cong(\Z/N\Z)^\times$ the subfield $\Q(\zeta_g)$ is fixed by the subgroup $K$ of classes that reduce to $1$ modulo $g$, and $\Q(\zeta_N)^+$ is fixed by $\{\pm1\}$ (F3). The inclusion of fields means $K\subseteq\{\pm1\}$. Reduction modulo $g$ maps $(\Z/N\Z)^\times$ onto $(\Z/g\Z)^\times$, so $|K|=\varphi(N)/\varphi(g)$. If $|K|=1$, then $\varphi(N)=\varphi(g)$ with $g\mid N$, so $N=g$, or $N=2g$ with $g$ odd. If $K=\{\pm1\}$, then $-1\equiv1\pmod g$, so $g\in\{1,2\}$, and $\varphi(N)=2\varphi(g)=2$, so $N\in\{3,4,6\}$.
+\end{proof}
+The case $g\in\{1,2\}$ is Niven's theorem \cite{Niven} (a rational cosine of a rational angle is $0$, $\pm\tfrac12$ or $\pm1$), and $N\in\{1,2,3,4,6\}$ are the orders allowed by the crystallographic restriction, which rests on the same fact: $2\cos(2\pi/N)\in\Z$ exactly for these $N$.
+
+\paragraph{A 2-adic valuation.} Fix $M$ divisible by $8L$ and by every $2N$ used below, and a valuation $\nu$ on $\Q(\zeta_M)$ above the prime 2, normalised by $\nu(2)=1$. For a root of unity $\eta$ of order $m$ (see \cite{Washington}, Chapter~2):
+\begin{equation}
+\nu(1-\eta)=\begin{cases}\infty,& m=1,\\ 2^{1-r},& m=2^r,\ r\ge1,\\ 0,&\text{otherwise.}\end{cases}
+\label{eq:val}
+\end{equation}
+(If $m$ is not a prime power, the product of $1-\eta'$ over the primitive $m$-th roots $\eta'$ is $\Phi_m(1)=1$, so each factor is a unit. If $m=p^r$, the factors are associates and their product is $\Phi_{p^r}(1)=p$, so $\nu(1-\eta)=\nu(p)/\varphi(p^r)$, which is $0$ for odd $p$.)
+
+For an angle $\theta$, put $\eta(\theta)=-e^{2\ii\theta}$. Then $2\cos\theta=e^{-\ii\theta}(1+e^{2\ii\theta})=e^{-\ii\theta}\,(1-\eta(\theta))$, so
+\begin{equation}
+\nu(\cos\theta)=t(\theta)-1,\qquad t(\theta):=\nu(1-\eta(\theta)).
+\label{eq:t}
+\end{equation}
+
+\begin{lemma}[2-adic size of a cosine]\label{l:val}
+Let $\theta$ be a rational multiple of $2\pi$.
+\begin{enumerate}
+\item[(a)] $t(\theta)=\infty$ iff $\cos\theta=0$; $t(\theta)=1$ iff $\cos\theta=\pm1$; $t(\theta)=\tfrac12$ iff $\theta$ is an odd multiple of $\pi/4$.
+\item[(b)] If $\theta=2\pi a/2^f$ with $a$ odd and $f\ge3$, then $t(\theta)=2^{2-f}$.
+\item[(c)] If $e^{2\ii\theta}$ has an order that is not a power of 2, then $t(\theta)=0$. In particular $t=0$ for $\cos\theta=\pm\frac12$.
+\item[(d)] If $\theta=2\pi n/L$ and $8\nmid L$, then $t(\theta)\in\{0,1,\infty\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All parts follow from \eqref{eq:val}. (a) $\eta=1$ iff $e^{2\ii\theta}=-1$; $\eta$ has order 2 iff $e^{2\ii\theta}=1$; $\eta$ has order 4 iff $e^{2\ii\theta}=\pm\ii$. (b) $e^{2\ii\theta}$ has order $2^{f-1}\ge4$, and $-1$ is an even power of a generator of that group, so $\eta$ has order $2^{f-1}$ and $t=2^{1-(f-1)}$. (c) Multiplying by $-1$ changes only the 2-part of the order, so the order of $\eta$ is not a power of 2. For $\cos\theta=\pm\frac12$, $e^{2\ii\theta}$ has order 3. (d) $e^{2\ii\theta}=\zeta_L^{2n}$ is a power of $\zeta_L^2$, whose order $L/\gcd(2,L)$ has 2-part at most 2 when $8\nmid L$. If $\eta$ had order $2^r$ with $r\ge2$, then $-1=\eta^{2^{r-1}}$ and $e^{2\ii\theta}=-\eta=\eta^{1+2^{r-1}}$ would also have order $2^r\ge4$. So $\eta=1$, $\eta=-1$, or the order of $\eta$ is not a power of 2, and $t\in\{\infty,1,0\}$.
+\end{proof}
+For a mode with $s\ne0$, \eqref{eq:t} gives $\nu(s)=t_1+t_2+t_3-3$, with $t_j=t(k_j)$. If $s=\cos\theta^*$, then also $\nu(s)=t(\theta^*)-1$, so
+\begin{equation}
+t_1+t_2+t_3=2+t(\theta^*).
+\label{eq:sum}
+\end{equation}
+Each $t_j$ lies in $\{0,1\}\cup\{2^{-q}:q\ge1\}$ (by \eqref{eq:val}, $t_j\le1$). For the target angle the cases of Lemma~\ref{l:val} are exhaustive: if $e^{2\ii\theta^*}$ has order $2^r$, then $r=0$ gives $\cos\theta^*=\pm1$ and $t=1$, $r=1$ gives $\cos\theta^*=0$, and $r\ge2$ gives $\theta^*=2\pi a/2^{r+1}$ with $a$ odd and $t=2^{1-r}$; otherwise $t=0$. This equation drives all the case analysis below.
+
+\section{Which modes return}
+
+\begin{theorem}[which modes, for each period]\label{t:modes}
+Let $L\ge1$. A mode $k=2\pi n/L$
+\begin{enumerate}
+\item[(a)] has period 1 or 2 iff every $k_j\in\{0,\pi\}$, with period 1 iff $s=1$;
+\item[(b)] has period 4 iff some $c_j=0$, i.e.\ some $k_j\in\{\pi/2,3\pi/2\}$;
+\item[(c)] has period $2^f$ with $f\ge3$ iff two of the $k_j$ lie in $\{0,\pi\}$ and the third is $2\pi a/2^f$ with $a$ odd;
+\item[(d)] has period 3 or 6 iff either (i) two of the $k_j$ lie in $\{0,\pi\}$ and the third has cosine $\pm\frac12$, or (ii) one $k_j$ lies in $\{0,\pi\}$ and the other two are odd multiples of $\pi/4$. The period is 6 if $s=\frac12$ and 3 if $s=-\frac12$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $|s|=1$ iff every $|c_j|=1$. (b) $s=0$ iff some $c_j=0$; then $\omega=\pi/2$.
+
+(c) A mode has period $2^f$ iff $s=\cos\theta^*$ with $\theta^*=2\pi a/2^f$, $a$ odd. By Lemma~\ref{l:val}(b), \eqref{eq:sum} reads $t_1+t_2+t_3=2+2^{2-f}$, with $0<2^{2-f}\le\frac12$. If at most one $t_j$ equals 1, the sum is at most $1+\frac12+\frac12=2$. If all three equal 1, it is 3. So exactly two $t_j$ equal 1, which by Lemma~\ref{l:val}(a) means two momenta in $\{0,\pi\}$, and the third has $t=2^{2-f}$. By \eqref{eq:val} $\eta(k_a)$ then has order $2^{f-1}\ge4$, so, as in the proof of Lemma~\ref{l:val}(d), $e^{2\ii k_a}$ has order $2^{f-1}$: $2k_a=2\pi b/2^{f-1}$ with $b$ odd, so $k_a=2\pi b/2^f$ or $k_a=2\pi(b+2^{f-1})/2^f$, and in both cases $k_a=2\pi a'/2^f$ with $a'$ odd. Conversely, at such a mode $s=\pm\cos k_a$, and both $\cos k_a$ and $-\cos k_a=\cos(\pi-k_a)$ are cosines of $2\pi b/2^f$ with $b$ odd ($\pi-2\pi a'/2^f=2\pi(2^{f-1}-a')/2^f$), so the period is $2^f$.
+
+(d) Period 3 or 6 means $s=\mp\frac12$, and by Lemma~\ref{l:val}(c), \eqref{eq:sum} reads $t_1+t_2+t_3=2$. If no $t_j$ is 1, the sum is at most $\frac32$. If exactly one is 1, the other two lie in $\{0\}\cup\{2^{-q}\}$ and add to 1, so both are $\frac12$: case (ii). If two are 1, the third is 0, and $s=\pm c_a$ forces $c_a=\pm\frac12$: case (i). Three equal to 1 gives sum 3. Conversely, in case (ii) $s=(\pm1)(\pm2^{-1/2})(\pm2^{-1/2})=\pm\frac12$, and in case (i) $s=\pm\frac12$ directly.
+\end{proof}
+
+\begin{theorem}[the set of periods]\label{t:periods}
+On the lattice $k=2\pi n/L$:
+\begin{enumerate}
+\item[(a)] If $L$ is odd, a mode returns iff at least two of its momenta are $0$. The periods are the divisors of $L$; period $d>1$ has $3\varphi(d)$ modes and period 1 has one; $3L-2$ modes return.
+\item[(b)] If $L$ is even, the periods are the divisors of $L$, together with 3 and 6 when $8\mid L$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Every divisor $d$ of $L$ occurs: the mode $n=(L/d,0,0)$ has $s=\cos(2\pi/d)$ and period $d$.
+
+(a) For odd $L$, no $c_j$ is $0$ or $-1$, and $8\nmid L$, so each $t_j\in\{0,1\}$ by Lemma~\ref{l:val}(d). Let a mode return with $s=\cos\theta^*$. The left side of \eqref{eq:sum} is an integer, so $t(\theta^*)\in\{0,1\}$ (the other values, $2^{2-f}$ for $f\ge3$, are not integers, and $\infty$ would need $s=0$). So at least two $t_j$ equal 1, which means two $c_j=1$, i.e.\ two momenta are $0$. Then $s=c_a=\cos(2\pi n_a/L)$, with period $L/\gcd(n_a,L)$. Conversely every such mode returns. For each $d>1$ there are $\varphi(d)$ values of $n_a$ with $L/\gcd(n_a,L)=d$, on each of three axes.
+
+(b) For even $L$, the case $N=2g$ of Lemma~\ref{l:galois} gives $N\mid L$. So the periods lie in the divisors of $L$ together with 3, 4, 6. Period 4 needs some $c_j=0$, i.e.\ $4\mid L$, and 4 is then a divisor. If $3\mid L$, then 3 and 6 are divisors. If $3\nmid L$, no lattice cosine is $\pm\frac12$, so by Theorem~\ref{t:modes}(d) periods 3 and 6 need case (ii), which needs odd multiples of $\pi/4$ on the lattice, i.e.\ $8\mid L$. When $8\mid L$ the modes $(\pi/4,\pi/4,0)$ and $(\pi/4,\pi/4,\pi)$ have $s=\frac12$ and $s=-\frac12$.
+\end{proof}
+
+So $L=30$ has periods 1, 2, 3, 5, 6, 10, 15, 30 and $L=15$ has 1, 3, 5, 15. $L=12$ has 1, 2, 3, 4, 6, 12 and no 8 or 16. $L=24$ has 1, 2, 3, 4, 6, 8, 12, 24. In particular period 16 occurs iff $16\mid L$, and period 5 iff $5\mid L$.
+
+\begin{conjecture}[other periods lie on axis lines]\label{cj:axis}
+For every $L$, a mode whose period is not in $\{1,2,3,4,6\}$ has two momenta in $\{0,\pi\}$.
+\end{conjecture}
+For odd $L$ this is Theorem~\ref{t:periods}(a), and for periods $2^f$ it is Theorem~\ref{t:modes}(c). The open case is even $L$ and periods with an odd prime factor. Evidence: in exact arithmetic it holds at every mode for every even $L\le48$ (Section~\ref{s:verify}); an independent reader searched every $L$ from 3 to 90 in floating point (tolerance $10^{-11}$) and recounted exactly at $L=24$, $30$, $36$, $40$, $48$, $64$, and found no exception. If it holds, the modes of such a period $N$ number $12\varphi(N)$ for even $L$ with $N\mid L$.
+
+\begin{theorem}[dyadic lattices]\label{t:dyadic}
+Let $L=2^e$ with $e\ge3$. The periods are $1,2,3,4,6$ and $2^f$ for $3\le f\le e$, and the returning modes are exactly those of Theorem~\ref{t:modes}(a), (b), (c) and (d)(ii). The numbers of modes are
+\[
+\begin{array}{c|c|c|c|c|c}
+\text{period} & 1 & 2 & 4 & 3\ \text{and}\ 6 & 2^f,\ 3\le f\le e\\\hline
+\text{modes} & 4 & 4 & L^3-(L-2)^3 & 48\ \text{each} & 3\cdot2^{f+1}
+\end{array}
+\]
+and $(L-2)^3-12L-56$ modes never return.
+\end{theorem}
+\begin{proof}
+The list of periods is Theorem~\ref{t:periods}(b), and $3\nmid L$ rules out Theorem~\ref{t:modes}(d)(i). Counts: the eight points of $\{0,\pi\}^3$ split as four with $s=1$ and four with $s=-1$. Period 4: the modes with some $n_j\in\{L/4,3L/4\}$, $L^3-(L-2)^3$. Period $2^f$: three choices of the axis, four choices of the other two momenta in $\{0,\pi\}$, and $\varphi(2^f)=2^{f-1}$ values $k_a=2\pi a/2^f$ with $a$ odd, so $12\cdot2^{f-1}$. Periods 3 and 6: three choices of the coordinate in $\{0,\pi\}$, two values for it, and four odd multiples of $\pi/4$ for each of the other two, so 96. Moving that coordinate from $0$ to $\pi$ changes the sign of $s$, so 48 have $s=\frac12$ and 48 have $s=-\frac12$. Summing, $\sum_{f=3}^{e}12\cdot2^{f-1}=12(L-4)$, and the returning modes number $8+L^3-(L-2)^3+12(L-4)+96$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{c|r|p{5.6cm}|l|l}
+period & modes & which modes & $|v|$ & components of $v$\\\hline
+1 & 4 & $k\in\{0,\pi\}^3$, $s=1$ & --- & ---\\
+2 & 4 & $k\in\{0,\pi\}^3$, $s=-1$ & --- & ---\\
+3 & 48 & one $k_j\in\{0,\pi\}$, two odd multiples of $\pi/4$, $s=-\frac12$ & $(2/3)^{1/2}$ & $0,\ \pm3^{-1/2},\ \pm3^{-1/2}$\\
+4 & 5{,}768 & some $c_j=0$ & $|c_ac_b|$; $0$ at rest & along one axis, or $0$\\
+6 & 48 & as for 3, with $s=\frac12$ & $(2/3)^{1/2}$ & $0,\ \pm3^{-1/2},\ \pm3^{-1/2}$\\
+8 & 48 & axis lines, $k_a=2\pi a/8$, $a$ odd & 1 & $\pm e_a$\\
+16 & 96 & axis lines, $k_a=2\pi a/16$, $a$ odd & 1 & $\pm e_a$\\
+32 & 192 & axis lines, $k_a=2\pi a/32$, $a$ odd & 1 & $\pm e_a$\\
+never & 26{,}560 & all other modes & $0.064657$ to $0.990253$ & (\emph{computed})\\
+\end{tabular}
+\caption{The census at $L=32$ (Theorem~\ref{t:dyadic} and Proposition~\ref{p:speeds}). ``Axis lines'' means two momenta in $\{0,\pi\}$. At periods 1 and 2, $\omega$ is not differentiable. In the period-4 row, $v=0$ at the 368 modes with two $c_j=0$ (Theorem~\ref{t:rest}). The speed range of the modes that never return is computed (floating point; \texttt{PERIOD\_SPEEDS1\_RUN.txt} at commit \texttt{bfec07cf}), not proved. Speeds are group velocities, in the sense of Section~2.}
+\label{tab:census}
+\end{table}
+
+\begin{corollary}[$L=32$]\label{c:32}
+On the lattice $k_j=2\pi n_j/32$ the periods that occur are exactly $1$, $2$, $3$, $4$, $6$, $8$, $16$, $32$, with $4$, $4$, $48$, $5{,}768$, $48$, $48$, $96$, $192$ modes. In all $6{,}208$ of the $32{,}768$ modes return and $26{,}560$ never return.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{t:dyadic} with $e=5$: $32^3-30^3=5{,}768$, and $3\cdot2^{f+1}=48,96,192$ for $f=3,4,5$.
+\end{proof}
+
+\begin{remark}[projective periods]
+If a return up to sign, $U^N=\pm1$, is enough, the period $N$ becomes $N/2$ for even $N$ and stays $N$ for odd $N$ (since $N\omega\in\pi\Z$ is the condition). At $L=32$ the projective periods are 1, 2, 3, 4, 8, 16, with $8$, $5{,}768$, $96$, $48$, $96$, $192$ modes: periods 3 and 6 merge, as do 1 and 2.
+\end{remark}
+
+\begin{proposition}[the whole box]\label{p:box}
+The walk on the box is periodic, i.e.\ every mode returns, iff $L\in\{1,2,4\}$. Its period is then $L$.
+\end{proposition}
+\begin{proof}
+For $L\in\{1,2,4\}$ every lattice cosine lies in $\{0,\pm1\}$, so every mode returns, with periods 1; 1 and 2; and 1, 2 and 4. Otherwise we exhibit a mode that fails \eqref{eq:sum}; since $t(\theta^*)\ge0$, a returning mode with $s\ne0$ needs $t_1+t_2+t_3\ge2$. Let $\theta=2\pi/L$ and $t=t(\theta)$. If $L\notin\{1,2,4,8\}$, take $n=(1,1,0)$: then $s=\cos^2\theta\ne0$ and $t_1+t_2+t_3=2t+1$. If $L$ is not a power of 2, $e^{2\ii\theta}=\zeta_L^2$ has an order that is not a power of 2, so $t=0$ by Lemma~\ref{l:val}(c). If $L=2^e$ with $e\ge4$, $t=2^{2-e}$ by Lemma~\ref{l:val}(b). In both cases $2t+1<2$. If $L=8$, take $n=(1,1,1)$: $t_j=\frac12$ for each $j$ by Lemma~\ref{l:val}(a), and the sum is $\frac32<2$.
+\end{proof}
+
+\section{Speeds and rest}
+
+\begin{proposition}[speeds of the returning modes]\label{p:speeds}
+Let $L\ge1$.
+\begin{enumerate}
+\item[(a)] Every mode of period $2^f$, $f\ge3$, has $v=\pm e_a$, where $a$ is the axis of Theorem~\ref{t:modes}(c). So $|v|=1$.
+\item[(b)] Every mode of Theorem~\ref{t:modes}(d)(ii) has $|v|=(2/3)^{1/2}$: one component is $0$ and the other two are $\pm3^{-1/2}$. Every mode of Theorem~\ref{t:modes}(d)(i) has $v=\pm e_a$. In particular, when $3\nmid L$ (e.g.\ on a dyadic lattice) every mode of period 3 or 6 has $|v|=(2/3)^{1/2}$ and $\max_i|v_i|=3^{-1/2}$.
+\item[(c)] At a mode of period 4 with exactly one $c_j=0$, $v=\pm c_ac_b\,e_j$, $\{a,b,j\}=\{1,2,3\}$, so $|v|=|c_ac_b|$. With two or three $c_j=0$, $v=0$. The speeds of period-4 modes therefore form the set $\{|c_ac_b|\}$ over lattice cosines, which lies in $[0,1]$ and contains 1. It contains 0 only through the rest modes of Theorem~\ref{t:rest}, where two cosines vanish and $v=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a), and the case (d)(i) in (b): two momenta are multiples of $\pi$, so in \eqref{eq:v} every component but $v_a$ contains a factor $s_j=0$. With $\epsilon=\pm1$ the product of the other two cosines, $s=\epsilon c_a$ and $\sin\omega=|s_a|\ne0$, so $v_a=\epsilon s_a/|s_a|=\pm1$. This is the equality set of Lemma~\ref{l:bound}.
+
+(b) In case (ii) the $x_j$ are $1,\frac12,\frac12$ in some order, so $e_2=\frac12+\frac12+\frac14=\frac54$, $p=\frac14$, and \eqref{eq:v} gives $|v|^2=(\frac54-\frac34)/\frac34=\frac23$. The component along the momentum in $\{0,\pi\}$ has the factor $\sin 0$ or $\sin\pi$, so it is $0$. Each other component has $|s_i|=2^{-1/2}$, $|c_jc_l|=2^{-1/2}$ and $\sin\omega=(1-\frac14)^{1/2}=3^{1/2}/2$, so its size is $\frac12\cdot2/3^{1/2}=3^{-1/2}$.
+
+(c) $s=0$ gives $\sin\omega=1$ and $v_i=s_ic_jc_l$. If $c_j=0$, every component other than $v_j$ contains $c_j$, and $v_j=s_jc_ac_b$ with $s_j=\pm1$. If two cosines vanish, every component contains one of them. The speed $|c_ac_b|$ is $1$ when $k_a,k_b\in\{0,\pi\}$.
+\end{proof}
+
+At $L=32$ the period-4 speeds $|c_ac_b|$, with $|c|\in\{\cos(\pi m/16):0\le m\le8\}$, take 37 distinct values (\emph{computed}, exact arithmetic): the 36 products of two (possibly equal) of the eight nonzero values, and 0. So period 4 does not contain every speed between 0 and 1, but it contains both ends and is spread across the interval. On lattices with $3\mid L$, periods 3 and 6 contain axis-line modes of speed 1 as well; for instance at $L=12$ all of them are of this kind, since $8\nmid12$.
+
+\begin{theorem}[rest]\label{t:rest}
+Let $\sin\omega\ne0$. Then $v=0$ iff at least two of $c_1,c_2,c_3$ vanish, i.e.\ two of the momenta are odd multiples of $\pi/2$ (the third is arbitrary). Every such mode has $\omega=\pi/2$ and period 4. On the lattice there are $12L-16$ such modes when $4\mid L$ and none otherwise; at $L=32$ there are 368.
+\end{theorem}
+\begin{proof}
+If two $c_j$ vanish, every component of \eqref{eq:v} contains one of them, so $v=0$; and $s=0$, so $\sin\omega=1$ and $\omega=\pi/2$. Conversely let $v=0$ with $\sin\omega\ne0$. If no $c_j$ vanishes, then $s_ic_jc_l=0$ forces every $s_i=0$, so every $|c_i|=1$ and $|s|=1$, against $\sin\omega\ne0$. If exactly one vanishes, say $c_3=0$, then $v_3=s_3c_1c_2/\sin\omega$ with $|s_3|=1$ and $c_1c_2\ne0$, so $v_3\ne0$. So at least two vanish. On the lattice, $c_j=0$ needs $n_j\in\{L/4,3L/4\}$, so $4\mid L$. The modes with at least two such coordinates number $3\cdot2\cdot2\cdot(L-2)+8=12L-16$.
+\end{proof}
+At rest, $s=0$ and \eqref{eq:closed} gives $U=-\ii\,\hat n\cdot\sigma$ with $\hat n=(0,\,s_2c_3,\,s_3)$ when $c_1=c_2=0$ (so $s_2=\pm1$ and $\hat n=(0,\pm c_3,s_3)$, which depends on $k_3$), and $\hat n=(0,0,s_3)=\pm e_3$ when $c_1=c_3=0$ or $c_2=c_3=0$. In every case $U^2=-1$: the phase turns by a quarter each frame, and the projective period is 2.
+
+\section{The three-frame product (computed)}\label{s:three}
+
+Let
+\[F_{abc}(k)=e^{-\ii k_a\sigma_a/2}\,e^{-\ii k_b\sigma_b/2}\,e^{-\ii k_c\sigma_c}\,e^{-\ii k_b\sigma_b/2}\,e^{-\ii k_a\sigma_a/2},\]
+so $F_{123}=U$, and let $P=F_{312}F_{231}F_{123}$ be the product of three frames with the axes cycled. Expanding each pair of half-steps, the entries of $F_{abc}$ are polynomials in $c_j$, $s_j$ and $\ii$ with rational coefficients, so on the lattice $L=32$ they lie in $\Q(\zeta_{32})$ (which contains $\ii$). Lemma~\ref{l:galois} applies to $\frac12\tr P$, and the periods of $P$ lie in $\{1,2,3,4,6,8,16,32\}$. The rest of this section is \emph{computed} and not proved: periods $1,2,3,4,6,8,16,32$ of $P$ (in units of $P$) have $8,8,72,720,72,96,192,384$ modes, and $31{,}216$ modes never return (run \path{MASS_PERIOD1_RUN.txt}; reproduced in exact arithmetic, Section~\ref{s:verify}). With speed taken as the gradient of the phase of $P$ divided by three, in cells per frame, no mode of $P$ is at rest, and the slowest returning mode has speed $0.255122$, at period 4 (run \path{PERIOD_SPEEDS1_RUN.txt}; reproduced in floating point).
+
+\section{Verification}\label{s:verify}
+
+\paragraph{The run.} The census was first counted by a floating-point run whose checks, including the expected list of periods, were written down before it was made. The records are \path{conformance/omega/MASS_PERIOD1_RESULTS.md} and \path{MASS_PERIOD1_RUN.txt}, and for the speeds \path{PERIOD_SPEEDS1_RESULTS.md} and \path{PERIOD_SPEEDS1_RUN.txt}, in \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{bfec07cf}. That run takes $\omega$ from the floating-point product \eqref{eq:U}, finds the least $N\le128$ with $|e^{\ii N\omega}-1|$ below $10^{-10}$ and again below $10^{-13}$ (the two agree at every mode), and takes velocities by central differences, which agree with \eqref{eq:v} to $4.9\times10^{-10}$. Its controls at $L=15$ and $L=12$ give periods $1,3,5,15$ and $1,2,3,4,6,12$, as Theorem~\ref{t:periods} requires.
+
+\paragraph{Exact recount.} Independently of that run and of the proofs above, we counted the periods in exact arithmetic in $\Z[\zeta_L]$. With $Y=(2c_1)(2c_2)(2c_3)$ an integer polynomial in $\zeta_L$ reduced modulo the cyclotomic polynomial $\Phi_L$, the Chebyshev recursion $D_0=2$, $D_1=Y$, $D_{N+1}=YD_N-16D_{N-1}$ gives $2\cos N\omega=D_N/4^N$, and the period is the least $N$ with $D_N=2\cdot4^N$. The search stops at the largest $N$ with $\varphi(N)\le2\varphi(L)$, which by (F1) bounds any period. This uses neither Lemma~\ref{l:galois} nor Lemma~\ref{l:val}. Results: at $L=32$ the counts of Corollary~\ref{c:32}; at $L=12$, $15$, $24$, $30$ the run's controls and Theorem~\ref{t:periods}; for every $L\le48$ the set of periods of Theorem~\ref{t:periods}; for $L=8,16,32$ the counts of Theorem~\ref{t:dyadic}. In the same arithmetic, at $L=8,16,32$ every statement of Proposition~\ref{p:speeds} and Theorem~\ref{t:rest} holds at every mode (with $|v|^2$ and $v_i^2$ compared as exact fractions), and the 37 distinct period-4 speeds at $L=32$ were counted. For every even $L\le48$ every mode whose period is not in $\{1,2,3,4,6\}$ was checked to lie on an axis line (Conjecture~\ref{cj:axis}); for odd $L$ this is proved. The closed form \eqref{eq:closed} was checked symbolically. The three-frame census of Section~\ref{s:three} was recomputed exactly with quaternions over $\Z[\zeta_{64}]$, comparing $\frac12\tr P$ with $\pm\frac12$ and $\cos(\pi j/16)$, the candidate values allowed by Lemma~\ref{l:galois} (so this check, unlike the others, uses the lemma); the frame itself, recounted the same way, gave Corollary~\ref{c:32} again; the speeds of Section~\ref{s:three} and the range in Table~\ref{tab:census} were recomputed in floating point. These scripts are archived with this note (DOI to be assigned).
+
+\section{Prior work and conclusion}
+
+\paragraph{Prior work.} Periodicity of discrete-time quantum walks has been studied on cycles \cite{Dukes,KST,AHIK,TFMK} and on finite graphs \cite{HKSS,Saito}. In two dimensions, full revivals of four-state walks occur with period two and no longer \cite{SKKJ}; eigenvalues of walks on the two-dimensional torus are computed in \cite{AKKN}; and walks with full revivals of any period have been constructed in any dimension \cite{JN}. For the continuum Dirac equation on a torus, the states with exact revivals are characterised in \cite{ChS}. We read \cite{TFMK,SKKJ,AKKN,ChS} only at the level of their abstracts. In \cite{Dukes} a period is the least common multiple of the orders of the eigenvalues of the step; \cite{KST} and \cite{HKSS} use cyclotomic polynomials. These works ask whether a whole walk is periodic. We have not found in them, or elsewhere in a search that is not exhaustive, the mode-by-mode census of a fixed three-dimensional walk on a periodic box, or the speeds of its returning modes. The arithmetic is classical: Lemma~\ref{l:galois} combines Lehmer's degree formula \cite{Lehmer}, Niven's theorem \cite{Niven} and the Galois theory of cyclotomic fields \cite{Washington}, and the five periods $1,2,3,4,6$ are the orders of the crystallographic restriction. The equation $c_1c_2c_3=\cos\theta^*$ can be rewritten as a rational linear relation among five cosines of rational angles, the setting of Conway and Jones \cite{CJ}; Lemma~\ref{l:val} is enough here and avoids it. The nearest classical result on products is Myerson's classification of rational products of sines of rational angles \cite{Myerson}, which we have not read. We have not read \cite{Lehmer,Niven,CJ,Washington} either; we use only the standard facts quoted from them. The band and the bound $|v|\le1$ are from \cite[Section~5]{CJWW}; the equality set and the palindromic walk are from \cite{Paper1}, and Lemma~\ref{l:bound} and \eqref{eq:closed} make this note independent of \cite{Paper1}; the palindromic order is from \cite{FGML}.
+
+\paragraph{Conclusion.} Everything in Sections 2 to 5 is proved, including the census at every $L=2^e$ and the periodicity of the whole box. Computed only: the speed range of the modes that never return and the census and speeds of the three-frame product, whose period list alone is proved. Open: Conjecture~\ref{cj:axis}.
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Paper1} E.~Moore, The palindromic split-step quantum walk in three dimensions and its offset family: where the isotropic speed bound holds, Zenodo (2026), DOI to be assigned.
+\bibitem{CJWW} C.~Cedzich, A.~Joye, A.~H.~Werner, R.~F.~Werner, Exponential tail estimates for quantum lattice dynamics, arXiv:2408.02108 (2024).
+\bibitem{FGML} F.~Fillion-Gourdeau, S.~MacLean, R.~Laflamme, Algorithm for the solution of the Dirac equation on digital quantum computers, \emph{Phys.\ Rev.\ A} \textbf{95}, 042343 (2017), arXiv:1611.05484.
+\bibitem{BB} I.~Bialynicki-Birula, Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata, \emph{Phys.\ Rev.\ D} \textbf{49}, 6920 (1994), arXiv:hep-th/9304070.
+\bibitem{Dukes} P.~R.~Dukes, Quantum state revivals in quantum walks on cycles, \emph{Results in Physics} \textbf{4}, 189 (2014), arXiv:1405.7345.
+\bibitem{KST} N.~Konno, Y.~Shimizu, M.~Takei, Periodicity for the Hadamard walk on cycles, arXiv:1504.06396 (2015).
+\bibitem{AHIK} T.~Arai, C.-L.~Ho, Y.~Ide, N.~Konno, Periodicity for space-inhomogeneous quantum walks on the cycle, \emph{Yokohama Math.\ J.} \textbf{62}, 39 (2016), arXiv:1611.09583.
+\bibitem{HKSS} Y.~Higuchi, N.~Konno, I.~Sato, E.~Segawa, Periodicity of the discrete-time quantum walk on a finite graph, \emph{Interdiscip.\ Inf.\ Sci.} \textbf{23}, 75 (2017), DOI 10.4036/iis.2017.A.10.
+\bibitem{Saito} K.~Saito, Periodicity for the Fourier quantum walk on regular graphs, arXiv:1811.03235 (2018).
+\bibitem{JN} M.~N.~Jayakody, A.~Nanayakkara, Full state revivals in higher dimensional quantum walks, arXiv:1806.07032 (2018).
+\bibitem{TFMK} B.~Tregenna, W.~Flanagan, R.~Maile, V.~Kendon, Controlling discrete quantum walks: coins and initial states, \emph{New J.\ Phys.} \textbf{5}, 83 (2003), arXiv:quant-ph/0304204.
+\bibitem{SKKJ} M.~\v{S}tefa\v{n}\'ak, B.~Koll\'ar, T.~Kiss, I.~Jex, Full-revivals in 2-D quantum walks, \emph{Phys.\ Scr.} \textbf{T140}, 014035 (2010), arXiv:1011.2066.
+\bibitem{AKKN} M.~Asano, T.~Komatsu, N.~Konno, A.~Narimatsu, The Fourier and Grover walks on the two-dimensional lattice and torus, arXiv:1811.05302 (2018).
+\bibitem{ChS} F.~Chamizo, O.~P.~Santill\'an, Exact quantum revivals for the Dirac equation, arXiv:2309.12471 (2023).
+\bibitem{Myerson} G.~Myerson, Rational products of sines of rational angles, \emph{Aequationes Math.} \textbf{45}, 70 (1993).
+\bibitem{Lehmer} D.~H.~Lehmer, A note on trigonometric algebraic numbers, \emph{Amer.\ Math.\ Monthly} \textbf{40}, 165 (1933).
+\bibitem{Niven} I.~Niven, \emph{Irrational Numbers}, Carus Mathematical Monographs 11, Mathematical Association of America (1956).
+\bibitem{CJ} J.~H.~Conway, A.~J.~Jones, Trigonometric diophantine equations (On vanishing sums of roots of unity), \emph{Acta Arith.} \textbf{30}, 229 (1976).
+\bibitem{Washington} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics 83, Springer (1997).
+\end{thebibliography}
+\end{document}

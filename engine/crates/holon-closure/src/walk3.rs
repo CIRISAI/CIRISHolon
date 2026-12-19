@@ -40,6 +40,13 @@ impl Walk3 {
         Walk3 { cells, scratch: vec![0.0f64; 4 * N], t: 0, cycle: false }
     }
 
+    /// A walk in a GIVEN state (`4 N` f64, site `i` at `4 i ..`; the frame count `t`; `cycle`): the referee of kernel tier D1 pokes a state the scene never
+    /// reaches by stepping (`holon-kernel-ref` `d1::poke_cells`). Nothing in the scene calls it.
+    pub fn from_cells(cells: Vec<f64>, t: u64, cycle: bool) -> Walk3 {
+        assert_eq!(cells.len(), 4 * N, "a walk has 4 N f64");
+        Walk3 { cells, scratch: vec![0.0f64; 4 * N], t, cycle }
+    }
+
     /// One sub-step `S_axis(n)`: `+` part moves `+n` half-cells, `-` part `-n`.
     fn sub(&mut self, axis: usize, n: usize) {
         let s = STRIDE[axis];

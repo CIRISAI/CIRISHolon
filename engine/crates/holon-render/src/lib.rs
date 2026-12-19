@@ -66,7 +66,9 @@ pub mod waterbox;
 pub mod mw_water;
 /// Rigid TIP3P water by leapfrog and SHAKE: a small slab a phone can step (the water rung's).
 pub mod tip3p;
-pub mod species_md;
+/// The molecular core now lives in `holon-matter` (`holon_matter::md`); this path is kept so
+/// existing callers (`holon_render::species_md::...`) keep compiling. Nothing here is a copy.
+pub use holon_matter::md as species_md;
 pub mod km_world;
 pub mod draw_pack;
 

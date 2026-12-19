@@ -1,0 +1,20 @@
+build: ptx_gate=RED; ptx_f64_arith=598 ptx_f64_without_rn=512 ptx_fma_mad_rcp_approx=152; ptx_allowed: int_mad_lo_hi=8 rcp_rn_f64=4 div_one_sites=4 (amendment 3); ptx 742ce3cc002d7cb7c2d0496f854518be213f4ef092f18b4f680b04a299bf852a; leaves 5b5faeb14406415dbd9da2b8c3d1dbdfa5c9f65247f5979b080b04e3490efd54; wasm 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XC-P7
+build: ptx_forms: fma.rn.f64 152; mad.lo.s32 8; rcp.rn.f64 4; 
+device at start: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 64, 0x0000000000000001
+XC6 c-band: 5152 records; 64x1/1L: diff=4448; 256x127/1L: diff=4448; 1024xlargest/1L: diff=4448; 256xlargest/2L: diff=4448; 256xlargest/5L: diff=4448; twice: identical (first: record 1 (fn 1) O2: device 3fe0000000000001 kernel 3fe0000000000002 (fl 0))
+XC6 c-term: 116452 records; 64x1/1L: diff=58126; 256x127/1L: diff=58126; 1024xlargest/1L: diff=58126; 256xlargest/2L: diff=58126; 256xlargest/5L: diff=58126; twice: identical (first: record 4132 (fn 2) O0: device 3faf5afc06bd8aa3 kernel 3faf5afc06bd8aa1 (fl 0))
+XC6 c-scalar: 512 records; 64x1/1L: diff=2; 256x127/1L: diff=2; 1024xlargest/1L: diff=2; 256xlargest/2L: diff=2; 256xlargest/5L: diff=2; twice: identical (first: record 15 (fn 4) O0: device 3fea1d40abd9455e kernel 3fea1d40abd94560 (fl 0))
+XC6 c-r6: 12841 records; 64x1/1L: diff=9579; 256x127/1L: diff=9579; 1024xlargest/1L: diff=9579; 256xlargest/2L: diff=9579; 256xlargest/5L: diff=9579; twice: identical (first: record 2 (fn 5) O1: device 3f92eaca2b2c082c kernel 3f92eaca2b2c082b (fl 0))
+XC6 c-ladder: 348 records; 64x1/1L: diff=95; 256x127/1L: diff=95; 1024xlargest/1L: diff=95; 256xlargest/2L: diff=95; 256xlargest/5L: diff=95; twice: identical (first: record 66 (fn 8) O0: device 3fc2f94d483bb800 kernel 3fc2f94d483bb801 (fl 0))
+XC6 c-mellin: 534 records; 64x1/1L: diff=166; 256x127/1L: diff=166; 1024xlargest/1L: diff=166; 256xlargest/2L: diff=166; 256xlargest/5L: diff=166; twice: identical (first: record 4 (fn 11) O0: device 3df0a864bfc6fd87 kernel 3df0a864bfc6fdcc (fl 0))
+XC6 c-ln: 8201 records; 64x1/1L: diff=66; 256x127/1L: diff=66; 1024xlargest/1L: diff=66; 256xlargest/2L: diff=66; 256xlargest/5L: diff=66; twice: identical (first: record 0 (fn 14) O0: device bfc1500456826cf1 kernel bfc1500456826cf2 (fl 0))
+XC6 refuse: 12 records; 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 export pairsum: 14 tasks (up to n=65536); 64x1/1L: diff=0; 256x127/1L: diff=0; 1024xlargest/1L: diff=0; 256xlargest/2L: diff=0; 256xlargest/5L: diff=0; twice: identical
+XC6 export line: 128 lines (N=729, fwd+inv); 64x1/1L: diff=128; 256x127/1L: diff=128; 1024xlargest/1L: diff=128; 256xlargest/2L: diff=128; 256xlargest/5L: diff=128; twice: identical (first: line[0] word 2: device 401665311ee8171c kernel 401665311ee81717)
+XC6 export chain: 147 chains (up to L=144, R=64, n=128); 64x1/1L: diff=101; 256x127/1L: diff=101; 1024xlargest/1L: diff=101; 256xlargest/2L: diff=101; 256xlargest/5L: diff=101; twice: identical (first: chain[2] OUTC[0] (L=48,R=3): device 3ffc9923c1b403c1 kernel 3ffc9923c1b403c0)
+XC6 cube (3-pass sxc_line, 27^3): fwd diff=31588, inv diff=33332, flags=0
+XC6 kernel-only note (section 5): sxc_slab (8 pins) runs on kernel only (certified in XC1).
+device at end: NVIDIA GeForce RTX 4090 Laptop GPU, 15 MiB, 74, 0x0000000000000000
+XC6 RED: PTX gate; c-band; c-term; c-scalar; c-r6; c-ladder; c-mellin; c-ln; export line; export chain; cube
+EXIT=1
+GPU_RUN mode bit attempt 1: rc 0, samples 837, max temperature 74 C, thermal/power throttle flags during the run 0x24

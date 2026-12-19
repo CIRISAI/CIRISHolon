@@ -1,0 +1,30 @@
+grace-sched: 211401-c8ba13 queued: holon:c135 light-families read change, peak 0.5 GB (declared), cap 2 GB, low, small (half the floor)
+grace-sched: 211401-c8ba13 running (cap 2.0 GB, KSM merge on): nice -n 19 bash /tmp/claude-1000/s/315028387226/scratchpad/lfr.sh
+lf_readchange L15/T0s0x12.flev L 15 turn [0.0000213623046875,0.0000213623046875,0.0000213623046875] t 0.5 delta 0.001: 72 modes
+  US/delta median 1.2100e+1 max 1.4290e+1; CB/delta median 1.6187e+1 max 1.9005e+1; UB/delta median 1.1458e+1 max 1.8431e+1; J6/delta^2 median 5.2748e+1 max 1.2556e+2; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L15/T0s0x12.flev L 15 turn [0.0000213623046875,0.0000213623046875,0.0000213623046875] t 0.5 delta 0.0001: 72 modes
+  US/delta median 1.2907e+2 max 1.4326e+2; CB/delta median 1.7155e+2 max 1.9100e+2; UB/delta median 1.3472e+2 max 1.8344e+2; J6/delta^2 median 7.2693e+3 max 1.2876e+4; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L21/T0s0x12.flev L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] t 0.5 delta 0.001: 108 modes
+  US/delta median 1.2506e+1 max 1.4149e+1; CB/delta median 1.6737e+1 max 1.8875e+1; UB/delta median 1.5036e+1 max 1.8103e+1; J6/delta^2 median 6.6181e+1 max 1.2842e+2; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L21/T0s0x12.flev L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] t 0.5 delta 0.0001: 108 modes
+  US/delta median 1.2927e+2 max 1.4119e+2; CB/delta median 1.7065e+2 max 1.9025e+2; UB/delta median 1.4677e+2 max 1.8431e+2; J6/delta^2 median 6.1972e+3 max 1.2568e+4; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L27/T0s0x12.flev L 27 turn [0.000011867947048611111,0.000011867947048611111,0.000011867947048611111] t 0.5 delta 0.001: 108 modes
+  US/delta median 1.2106e+1 max 1.4352e+1; CB/delta median 1.6180e+1 max 1.9160e+1; UB/delta median 1.2788e+1 max 1.8707e+1; J6/delta^2 median 5.7474e+1 max 1.2569e+2; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L27/T0s0x12.flev L 27 turn [0.000011867947048611111,0.000011867947048611111,0.000011867947048611111] t 0.5 delta 0.0001: 108 modes
+  US/delta median 1.1803e+2 max 1.4264e+2; CB/delta median 1.5821e+2 max 1.9112e+2; UB/delta median 1.1173e+2 max 1.7968e+2; J6/delta^2 median 6.0212e+3 max 1.2465e+4; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L21/T2s0x12.flev L 21 turn [0.00006103515625,0.00006103515625,0.00006103515625] t 0.5 delta 0.001: 108 modes
+  US/delta median 4.3790e-1 max 2.8167e+0; CB/delta median 5.7702e-1 max 3.7340e+0; UB/delta median 2.9509e-1 max 3.4487e+0; J6/delta^2 median 1.0319e-2 max 6.1674e-1; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L21/T0s0x34.flev L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] t 0.75 delta 0.001: 108 modes
+  US/delta median 6.4665e+0 max 7.4876e+0; CB/delta median 8.4654e+0 max 9.6212e+0; UB/delta median 7.6146e+0 max 9.2355e+0; J6/delta^2 median 1.7449e+1 max 3.3225e+1; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+lf_readchange L21/T0s0x14.flev L 21 turn [0.0000152587890625,0.0000152587890625,0.0000152587890625] t 0.25 delta 0.001: 108 modes
+  US/delta median 3.0744e+1 max 3.3327e+1; CB/delta median 4.1023e+1 max 4.5232e+1; UB/delta median 3.6647e+1 max 4.4235e+1; J6/delta^2 median 4.5177e+2 max 7.1974e+2; least |V_kk| 1.0000e+0
+  the down form's rates against the level file: largest relative difference 0.0000e+0
+grace-sched: 211401-c8ba13 done: rc 0, 727 s, need 0.04 GB (memory.peak 0.05, estimate 0.5)

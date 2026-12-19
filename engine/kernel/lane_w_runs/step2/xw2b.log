@@ -1,0 +1,6 @@
+grace-sched: 090145-80b4e7 queued: holon:lane W step 2 XW2(b), peak 3 GB (declared), cap 4.5 GB, low
+grace-sched: 090145-80b4e7 running (cap 4.5 GB, KSM merge on): bash gate_w/xw2b.sh /home/emoore/CIRISHolon/.claude/tgt-lane-w /tmp/claude-1000/s/194484402520/scratchpad/sub-lanew/xw2b_gate
+XW2(b) FRAME_JOIN1_RUN.txt rows: 32 lines byte for byte
+XW2(b) FIRST-HEAT-2 RUN.txt lines 32, 33: A_late and A_th (A_late -1.8988103e-5 A_th +1.1526611e-3 A_late -1.4450308e-3 A_th +2.7844839e-3 ) byte for byte
+XW2(b) GREEN
+grace-sched: 090145-80b4e7 done: rc 0, 23 s, need 0.05 GB (memory.peak 0.05, estimate 3)

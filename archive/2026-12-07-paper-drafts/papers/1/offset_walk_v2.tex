@@ -1,0 +1,181 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\begin{document}
+\title{A palindromic split-step quantum walk in three dimensions:\\ exact dispersion of its offset family and an isotropic speed bound}
+\author{Eric Moore\\ Independent researcher}
+\date{}
+\maketitle
+
+\begin{abstract}
+A three-dimensional two-component quantum walk is built as the palindromic product $U(k)=ABCBA$ of one-direction half-steps. Its dispersion is $\cos\omega=\cos k_1\cos k_2\cos k_3$. We prove that its group velocity satisfies $|\nabla_k\omega|\le 1$ for every momentum, with equality precisely when exactly two of the three momenta are multiples of $\pi$. Making the two halves of the middle step unequal, $\tfrac12\pm d$, gives a one-parameter family with the exact dispersion \[\cos\omega=\cos k_1\cos k_2\cos k_3-\sin k_1\sin k_3\sin(2dk_2).\] The end $d=\tfrac12$ is the one-pass walk $e^{-\ii k_1\sigma_1}e^{-\ii k_2\sigma_2}e^{-\ii k_3\sigma_3}$ up to conjugation. For every $d\neq0$ the bound fails: at small $k$ by $|v|^2=1+8d\,k_1k_2k_3/|k|^2+O(|k|^2)$, and by a fixed amount near $k_2=m\pi$, where $|v|$ approaches $\sqrt{1+|\sin 2\pi dm|}$. Each single component still obeys $|v_j|\le1$ for $|d|\le\tfrac12$, and $|v|=1$ on the coordinate axes at every $d$. All of this is proved by hand; the trace formula, the two conjugations and the mirror identity are also checked in exact cyclotomic arithmetic at all $32^3=32{,}768$ momenta of a grid.
+\end{abstract}
+
+\noindent\textbf{AI-assisted research by a non-physicist, stated openly.}
+
+\section{The walk and its offset family}
+
+Quantum walks on lattices go back to Aharonov, Davidovich and Zagury \cite{ADZ} and Meyer \cite{Meyer}. We use the Pauli matrices $\sigma_1,\sigma_2,\sigma_3$ and write $c_j=\cos k_j$, $s_j=\sin k_j$. The walk acts on two components, and in momentum space one frame is the $SU(2)$ matrix
+\begin{equation}
+U(k)=A\,B\,C\,B\,A,\qquad A=e^{-\ii k_1\sigma_1/2},\ B=e^{-\ii k_2\sigma_2/2},\ C=e^{-\ii k_3\sigma_3}.
+\label{eq:U}
+\end{equation}
+Directions 1, 2, 3, 2, 1 are taken in turn, with half-cell steps outside. This is the symmetrised product of exponentials of Strang \cite{Strang}. Since $\det U=1$, its eigenvalues are $e^{\pm\ii\omega}$ with $\cos\omega=\tfrac12\tr U$, $\omega\in[0,\pi]$. The group velocity is $v=\nabla_k\omega$. Where $\sin\omega\ne0$, $v=-\nabla_k(\tfrac12\tr U)/\sin\omega$.
+
+\paragraph{Inner offset.} For a real $d$ let
+\begin{equation}
+U_d=A\,B_+\,C\,B_-\,A,\qquad B_\pm=e^{-\ii(1/2\pm d)k_2\sigma_2},
+\label{eq:Ud}
+\end{equation}
+so $U_0=U$. Put $\beta_\pm=(\tfrac12\pm d)k_2$, so $B_\pm=\cos\beta_\pm-\ii\sin\beta_\pm\sigma_2$, $\beta_++\beta_-=k_2$, $\beta_--\beta_+=-2dk_2$.
+
+\paragraph{Momentum range.} $U_0$ is $2\pi$-periodic in each $k_j$ up to sign. For $d\ne0$ this fails in $k_2$: $B_\pm(k_2+2\pi)=-B_\pm(k_2)\,e^{\mp2\pi\ii d\sigma_2}$, so $U_d(k+2\pi N\hat e_2)=\pm U_d(k)$ for all $k$ only when $2dN\in\mathbb Z$. For $d=j/2^n$ with $j$ odd, $n\ge1$, the period is $2\pi\cdot2^{n-1}$: the steps $(\tfrac12\pm d)$ are translations of a lattice $2^{n-1}$ times finer in direction 2 than the half-cell lattice of $U_0$. For other $d$ we treat \eqref{eq:Ud} as a family of $SU(2)$ matrices over $k\in\mathbb R^3$. All statements below are for $k\in\mathbb R^3$ unless a range is named.
+
+\begin{proposition}\label{p:trace}
+$\tfrac12\tr U_d=c_1c_2c_3-s_1s_3\sin(2dk_2)$.
+\end{proposition}
+\begin{proof}
+By cyclicity $\tr U_d=\tr(C\,M)$ with $M=B_-A^2B_+$ and $A^2=c_1-\ii s_1\sigma_1$. Expand with $\sigma_2\sigma_1=-\ii\sigma_3$, $\sigma_1\sigma_2=\ii\sigma_3$. The identity part of $M$ is $c_1(\cos\beta_-\cos\beta_+-\sin\beta_-\sin\beta_+)=c_1\cos k_2$. The $\sigma_3$ part is $\ii s_1(\sin\beta_-\cos\beta_+-\cos\beta_-\sin\beta_+)\sigma_3=-\ii s_1\sin(2dk_2)\sigma_3$. The $\sigma_1,\sigma_2$ parts have zero trace against $C=c_3-\ii s_3\sigma_3$. Hence $\tfrac12\tr(CM)=c_3c_1c_2+(-\ii s_3)(-\ii s_1\sin 2dk_2)=c_1c_2c_3-s_1s_3\sin(2dk_2)$.
+\end{proof}
+
+\paragraph{Outer offset.} With halves $\tfrac12\pm\eta$ of the first direction, $U^\eta=A_+BCBA_-$, $A_\pm=e^{-\ii(1/2\pm\eta)k_1\sigma_1}$. As $A_\pm=V^{\pm1}A$ with $V=e^{-\ii\eta k_1\sigma_1}$ commuting with $A$, we get $U^\eta=VUV^{-1}$: the spectrum, and therefore $\omega$ and $v$, do not depend on $\eta$. Only where the frame starts changes.
+
+\paragraph{The ends of the family.}
+\begin{itemize}
+\item $d=0$: $\cos\omega=c_1c_2c_3$.
+\item $d=\tfrac12$: $B_-=1$, so $U_{1/2}=A\,e^{-\ii k_2\sigma_2}\,C\,A=A^{-1}WA$, where \[W=e^{-\ii k_1\sigma_1}e^{-\ii k_2\sigma_2}e^{-\ii k_3\sigma_3}=A^2e^{-\ii k_2\sigma_2}C\] is the one-pass walk. Its dispersion is $\cos\omega=c_1c_2c_3-s_1s_2s_3$; directly, the only other term of $\tfrac12\tr W$ is $(-\ii)^3s_1s_2s_3\cdot\tfrac12\tr(\sigma_1\sigma_2\sigma_3)=-s_1s_2s_3$, as $\tfrac12\tr(\sigma_1\sigma_2\sigma_3)=\ii$.
+\item $d=-\tfrac12$: $U_{-1/2}=A\,C\,e^{-\ii k_2\sigma_2}A=A\,W^{r}A^{-1}$, where $W^r=Ce^{-\ii k_2\sigma_2}A^2$ is $W$ in reverse order; $\cos\omega=c_1c_2c_3+s_1s_2s_3$.
+\item $d\to-d$: Proposition~\ref{p:trace} gives $\tfrac12\tr U_{-d}(k_1,k_2,k_3)=\tfrac12\tr U_d(-k_1,k_2,k_3)$, so the sign of $d$ is a mirror of one direction.
+\end{itemize}
+\paragraph{Prior work.} A one-pass walk of this kind is that of Mlodinow and Brun \cite{MB1} (their eq.~23), who credit Chandrashekar \cite{Ch} (not read by us). They do not write its dispersion; in two components it follows in one line as $c_1c_2c_3\pm s_1s_2s_3$, the sign set by chirality. The same functional form is the dispersion of the Weyl walk of D'Ariano, Perinotti and coauthors (\cite{DP1}, eq.~10; \cite{DP2}, eq.~7), there on the body-centred cubic lattice and in \cite{DP2} with $k_j/\sqrt3$. We have not found, in the works cited, the family \eqref{eq:Ud} between the palindrome and the one-pass walk, its dispersion, or the speed results below. Our reading of the literature is limited to these works; split-step and operator-split Dirac walks in two and three dimensions have a larger literature that we have not surveyed.
+
+\section{The isotropic speed bound at \texorpdfstring{$d=0$}{d=0}}
+
+\begin{theorem}\label{t:bound}
+Let $\cos\omega=c_1c_2c_3$. At every $k$ outside the degenerate set $\{k_j\in\pi\mathbb Z\ \forall j\}$, $|v|\le1$. Equality holds precisely when exactly two of $k_1,k_2,k_3$ are multiples of $\pi$. At the degenerate set, $|v|\to1$ from every direction.
+\end{theorem}
+\begin{proof}
+Write $F=c_1c_2c_3$. Then $\partial_iF=-s_i\prod_{j\ne i}c_j$, so $v_i=-\partial_iF/\sin\omega=s_i\prod_{j\ne i}c_j/\sin\omega$. Put $x_j=c_j^2$ and $p=x_1x_2x_3$. Then $\sin^2\omega=1-F^2=1-p$ and $s_i^2\prod_{j\ne i}c_j^2=(1-x_i)\prod_{j\ne i}x_j$. Summing over $i$,
+\[
+|v|^2=\frac{\sum_i(1-x_i)\prod_{j\ne i}x_j}{1-p}=\frac{e_2-3p}{1-p},\qquad e_2=x_1x_2+x_1x_3+x_2x_3 .
+\]
+The denominator vanishes exactly when all $x_j=1$, i.e.\ at the degenerate set, where $U=\pm1$ and $\omega\in\{0,\pi\}$ is not differentiable. Elsewhere $1-p>0$ and $|v|^2\le1$ is equivalent to
+\[
+f(x):=e_2-2p\le1\qquad\text{on }[0,1]^3 .
+\]
+$f$ is affine in each variable separately, so its maximum over the cube is attained at a vertex. The values are $f=0$ at vertices with at most one coordinate equal to 1, and $f=1$ at vertices with two ($e_2=1,p=0$) or three ($e_2=3,p=1$) such coordinates. So $f\le1$.
+
+Equality: fix $x_1,x_2$ and write $f=x_1x_2+\lambda x_3$ with slope $\lambda=x_1(1-x_2)+x_2(1-x_1)\ge0$. If $x_3<1$ and $\lambda>0$ then $f<f|_{x_3=1}=1-(1-x_1)(1-x_2)\le1$. If $\lambda=0$ then $(x_1,x_2)\in\{(0,0),(1,1)\}$, giving $f=0$ or $f=1$. So $f=1$ with $x_3<1$ forces $x_1=x_2=1$. If $x_3=1$, $f=1-(1-x_1)(1-x_2)=1$ forces $x_1=1$ or $x_2=1$. By symmetry, $f=1$ iff at least two of the $x_j$ equal 1; outside the degenerate set that is exactly two, i.e.\ $k_i,k_j\in\pi\mathbb Z$ for exactly two indices.
+
+At the degenerate set write $k_j=m_j\pi+q_j$; $|v|^2$ depends only on $x_j=\cos^2q_j$, and for small $q$, $x_j=1-q_j^2+O(q^4)$ gives numerator $e_2-3p=|q|^2+O(q^4)$ and denominator $1-p=|q|^2+O(q^4)$, so $|v|^2\to1$.
+\end{proof}
+The equality set is the family of lines parallel to the axes through the points of $\pi\mathbb Z^3$, minus those points; on them $v$ is a unit vector along the line. Elsewhere the speed is strictly below one cell per frame. The bound is on the Euclidean norm of $v$, so it is the same in every direction; the bound on each single component, which holds for a wider class (Proposition~\ref{p:comp}), would allow $|v|$ up to $\sqrt3$.
+
+\section{The bound fails for every \texorpdfstring{$d\ne0$}{nonzero d}}\label{s:fail}
+
+Write $F_d=\tfrac12\tr U_d$, so $v=-\nabla F_d/\sin\omega$ and $|v|^2=|\nabla F_d|^2/(1-F_d^2)$.
+
+\paragraph{Axes.} On a coordinate axis two momenta vanish, so $F_d=\cos k_j$ there, and every transverse partial derivative of $F_d$ contains a factor $s_i$ ($i\ne j$) or $\sin(2dk_2)$ at $k_2=0$, so it vanishes. Hence $v=\pm\hat e_j$ and $|v|=1$ at every $d$ (for $k_j\notin\pi\mathbb Z$).
+
+\begin{proposition}[single components]\label{p:comp} Where $\sin\omega\ne0$, $|v_1|\le1$, $|v_3|\le1$ and $|v_2|\le\max(1,2|d|)$. In particular $|v_j|\le1$ for all $j$ when $|d|\le\tfrac12$.
+\end{proposition}
+\begin{proof} $U_d$ is a product of factors $e^{-\ii\alpha_sk_{a(s)}\sigma_{a(s)}}$. Differentiating in $k_a$ replaces one factor on direction $a$ at a time, so $-\ii U_d^\dagger\partial_aU_d=-\sum_{s:a(s)=a}\alpha_s\,W_s^\dagger\sigma_aW_s$ with $W_s$ unitary, of operator norm at most $\sum_{s:a(s)=a}|\alpha_s|$: that is $\tfrac12+\tfrac12$, $|\tfrac12+d|+|\tfrac12-d|=\max(1,2|d|)$ and $1$ for $a=1,2,3$. For a simple eigenvalue $e^{\ii\theta}$ with unit eigenvector $\psi$, $\partial_a\theta=\langle\psi|{-\ii}U_d^\dagger\partial_aU_d|\psi\rangle$, and $\theta=\pm\omega$. \end{proof}
+This is the light cone of the walk: one frame moves at most one cell in each direction. It does not bound $|v|$ by $1$.
+
+\paragraph{An explicit counterexample at $d=\tfrac12$.} Take $k=(a,a,a)$, $F=c^3-s^3$ with $c=\cos a$, $s=\sin a$. Then $\partial_iF=-sc(c+s)$ for each $i$, and with $u=sc$, $(c+s)^2=1+2u$, $F=(c-s)(1+u)$, $F^2=(1-2u)(1+u)^2$, so $1-F^2=u^2(3+2u)$. Hence
+\[
+|v|^2=\frac{3u^2(1+2u)}{u^2(3+2u)}=\frac{3(1+2u)}{3+2u}.
+\]
+At $a=\pi/4$, $u=\tfrac12$, $F=0$, $\omega=\pi/2$ and $|v|^2=\tfrac32$: $|v|=\sqrt{3/2}\approx1.2247$, with each component $v_i=1/\sqrt2$. This momentum is a point of the grid below.
+
+\paragraph{Small momentum, every $d\neq0$.} Let $P=k_1k_2k_3$. Expanding Proposition~\ref{p:trace}, $F_d=1-\tfrac12|k|^2-2dP+R$ with $R=O(|k|^4)$ and $\nabla R=O(|k|^3)$ (the $d$-dependent remainder of $s_1s_3\sin 2dk_2$ is of order five). Using $k\cdot\nabla P=3P$ and $|\nabla P|^2=O(|k|^4)$,
+\[
+|\nabla F_d|^2=|k|^2+12dP+O(|k|^4),\qquad 1-F_d^2=|k|^2+4dP+O(|k|^4).
+\]
+As $P/|k|^2=O(|k|)$,
+\begin{equation}
+|v|^2=1+\frac{8d\,k_1k_2k_3}{|k|^2}+O(|k|^2).
+\label{eq:v2}
+\end{equation}
+For any $d\ne0$ choose the signs of $k_j$ so that $dP>0$: $|v|>1$ at small $|k|$. At $d=0$ the first correction is absent, consistent with Theorem~\ref{t:bound}. So within the $d$-family the isotropic bound holds only for the palindrome.
+
+\begin{proposition}[near the points of $\pi\mathbb Z^3$]\label{p:cone} Let $k=\pi m+tq$ with $m\in\mathbb Z^3$, $\kappa=(-1)^{m_2}\sin(2\pi dm_2)$, and $M=1+\kappa(E_{13}+E_{31})$, with eigenvalues $1\pm\kappa$ and $1$. For $q$ with $q^TMq>0$,
+\[\lim_{t\to0}|v|^2=\frac{q^TM^2q}{q^TMq}\le1+|\kappa|,\]
+with the value $1+|\kappa|$ at $q\propto(1,0,\operatorname{sgn}\kappa)$. So $\sup_k|v|\ge\sqrt{1+|\sin2\pi dm_2|}$ for every integer $m_2$.
+\end{proposition}
+\begin{proof} With $\varsigma=(-1)^{m_1+m_2+m_3}$: $c_1c_2c_3=\varsigma(1-\tfrac12t^2|q|^2)+O(t^4)$, $s_1s_3=(-1)^{m_1+m_3}t^2q_1q_3+O(t^4)$ and $\sin(2dk_2)=\sin(2\pi dm_2)+O(t)$, so $\varsigma F_d=1-\tfrac12t^2q^TMq+O(t^3)$. Then $1-F_d^2=t^2q^TMq+O(t^3)$ and $\nabla_kF_d=-\varsigma\,tMq+O(t^2)$, and $|v|^2=|\nabla F_d|^2/(1-F_d^2)$. The bound is the largest eigenvalue of $M$. \end{proof}
+At $m_2=0$ this gives $1$, and \eqref{eq:v2} is the next order. At $d=\tfrac12$, $\kappa=0$ at every $m$. For $d=0.2$ and $m_2=1$ the limit is $\sqrt{1+\sin0.4\pi}\approx1.3968$, larger than the $\sqrt{3/2}$ found at $d=\tfrac12$. When $4dm_2$ is an odd integer (e.g.\ $d=0.05$, $m_2=5$) the limit is $\sqrt2$. We do not determine $\sup_k|v|$.
+
+\paragraph{Computed maxima.} On the grid $k=2\pi m/32$, $m\in\{0,\dots,31\}^3$ (so $k_j\in[0,2\pi)$), restricted to points with $\sin\omega>10^{-3}$, with $\omega$ the phase of the floating-point product $U_d(k)$ and $v$ by central differences of step $10^{-6}$, the run \path{OFFSET1_RUN.txt} reads:
+\begin{center}
+\begin{tabular}{lcccc}
+$d$ & $0$ & $0.05$ & $0.2$ & $0.5$\\\hline
+$\max|v|$ & $1.000000$ & $1.203742$ & $1.396182$ & $1.224745$\\
+$\max_k|v_j|$, each $j$ & $1.000000$ & $1.000000$ & $1.000000$ & $1.000000$
+\end{tabular}
+\end{center}
+These are maxima over that grid and that window, not suprema. For $d=0.05$ and $0.2$ the window $[0,2\pi)$ in $k_2$ is not a period (see \emph{Momentum range}), and another window gives another maximum. The values are consistent with Proposition~\ref{p:cone}: $1.396182$ at $d=0.2$ is taken next to $(\pi,\pi,\pi)$, below the limit $1.3968$; $1.203742$ at $d=0.05$ is taken near $k_2=2\pi$, below the limit $\sqrt{1+\sin0.2\pi}\approx1.2601$ at $m_2=2$. The value at $d=\tfrac12$ is $\sqrt{3/2}$ to the printed digits, as derived at $(\pi/4,\pi/4,\pi/4)$. The second row agrees with Proposition~\ref{p:comp}.
+
+\section{Anisotropy at small momentum}\label{s:aniso}
+
+Let $n=k/|k|$ and $S=n_1^2n_2^2+n_1^2n_3^2+n_2^2n_3^2$. Write $\omega=|k|+\epsilon$.
+Expanding $c_1c_2c_3$ to fourth order,
+\[
+F_0=1-\tfrac12|k|^2+Q,\quad Q=\tfrac1{24}\textstyle\sum k_j^4+\tfrac14\sum_{i<j}k_i^2k_j^2 .
+\]
+Since $1-F_d=\tfrac12|k|^2+O(|k|^3)$ and $\omega=2\arcsin\sqrt{(1-F_d)/2}$, $\epsilon=O(|k|^2)$ and matching order by order is valid. From $\cos\omega=1-\omega^2/2+\omega^4/24-\dots$, matching at fourth order gives $-|k|\epsilon=Q-|k|^4/24=\tfrac16\sum_{i<j}k_i^2k_j^2$ (using $|k|^4=\sum k_j^4+2\sum_{i<j}k_i^2k_j^2$). Hence at $d=0$
+\[
+\omega=|k|-\tfrac16|k|^3S+O(|k|^5):
+\]
+the first unevenness of the palindrome is even in each momentum and of relative order $|k|^2$. That no term of relative order $|k|$ appears is the second-order accuracy of Strang's symmetric splitting \cite{Strang}: $ABCBA=\exp(-\ii k\cdot\sigma+O(|k|^3))$. For $d\ne0$ the product is not symmetric and the splitting is first order. For general $d$, matching the cubic term $-2dP$ of $F_d$ gives $\epsilon=2dP/|k|+\epsilon_3+\dots$, and at the next order
+\begin{equation}
+\omega=|k|+\frac{2d\,k_1k_2k_3}{|k|}-|k|^3\Big(\frac S6+2d^2(n_1n_2n_3)^2\Big)+O(|k|^4).
+\label{eq:omega}
+\end{equation}
+The leading deviation $2dk_1k_2k_3/|k|$ is odd under the mirror of any one direction, proportional to $d$, of relative order $|k|$, and absent at $d=0$. It is the term that makes \eqref{eq:v2} positive for suitable directions. The values $d=\pm\tfrac12$ reproduce the one-pass dispersion $c_1c_2c_3\mp s_1s_2s_3$ with this term at full size. Mlodinow and Brun \cite{MB2} find, for a six-component one-pass walk, a speed that depends on direction at first order in the cell size and is unchanged along the axes. For the two-component family here, the first-order term is $2dk_1k_2k_3/|k|$; it vanishes on the axes and at $d=0$.
+
+\paragraph{Computed reading.} At $k=r(0.6,0.48,0.64)$, $r=0.01$, the quantity $(\omega-r)\,r/(k_1k_2k_3)$ equals $0.097055$, $0.396919$, $0.996149$ at $d=0.05,0.2,0.5$ against $2d=0.1,0.4,1.0$, and $-0.002937$ at $d=0$. By \eqref{eq:omega} the expected differences are $-r\,[S/(6\hat P)+2d^2\hat P]$ with $\hat P=n_1n_2n_3=0.184$, $S=0.325$, namely $-0.0029$, $-0.0031$, $-0.0039$, and the run gives $-0.002945$, $-0.003081$, $-0.003851$ (floating point).
+
+\section{Exact verification}
+
+Proposition~\ref{p:trace}, the two conjugations, the $d=\tfrac12$ identity and the mirror were also checked in exact arithmetic. Theorem~\ref{t:bound}, Propositions~\ref{p:comp} and~\ref{p:cone}, and \eqref{eq:v2}, \eqref{eq:omega} rest on the proofs alone. The code is \path{engine/crates/holon-closure/src/frames_exact.rs} with driver \path{engine/crates/holon-closure/examples/offset1.rs} in \url{https://github.com/CIRISAI/CIRISHolon}. The claims checked were written down first (\path{conformance/omega/OFFSET1_STAKE.md}, commit \path{9093b91bed73082540b2540f0ae5f7700ffa7341}), before the driver and its new routines (\path{242b50ba29049a6ab8b11908f0045b359eaf5ce9}); the exact number ring existed earlier. Results: \path{OFFSET1_RESULTS.md} and \path{OFFSET1_RUN.txt} at \path{be948dc909e36dd1947cd7d326c248b9792c20de}. Theorem~\ref{t:bound} and Propositions~\ref{p:comp}, \ref{p:cone} were not among the claims written down beforehand.
+
+Matrix entries lie in $\mathbb Z[\zeta]$, $\zeta=e^{\ii\pi/128}$, divided by a power of two, with every integer operation overflow-checked. The grid is $k=2\pi m/32$, $m\in\{0,\dots,31\}^3$, $32{,}768$ points. The offsets used are multiples of $1/8$, so all angles are multiples of $\pi/128$ and $\ii=\zeta^{64}$. For $d\notin\tfrac12\mathbb Z$ these are identities evaluated at the grid points, not over a period of $U_d$. Results, each as the number of points at which the exact comparison fails:
+\begin{center}
+\begin{tabular}{ll}
+every constructed matrix unitary & 0 \\
+$U_0$ equals the frame builder, $d=0$ and $\eta=0$ & 0 \\
+Prop.~\ref{p:trace} at $d=\tfrac18,\tfrac14,\tfrac38,\tfrac12,-\tfrac14$ & 0 at each \\
+$U^\eta=VUV^{-1}$ at $\eta=\tfrac18,\tfrac14,\tfrac12$ & 0 at each \\
+$U_{1/2}=A^{-1}WA$ & 0 \\
+$\tr U_{-d}(k)=\tr U_d(-k_1,k_2,k_3)$ at $d=\tfrac18,\tfrac14$ & 0 at each
+\end{tabular}
+\end{center}
+Two deliberate faults were planted at $d=\tfrac14$ to test the instrument: the formula with its sign turned, and the builder with $B_+$ and $B_-$ exchanged. Each fails at $27{,}900$ points, the number ($30\cdot31\cdot30$) at which $s_1s_3\sin(k_2/2)\ne0$, so both are detected.
+
+The \emph{computed} items of Sections~\ref{s:fail} and~\ref{s:aniso} (the grid maxima and the small-$k$ readings) are floating-point readings of the run and are not proved.
+
+\section{Conclusion}
+
+Proved: the dispersion of the offset family; that the outer offset is a conjugation and $d=\pm\tfrac12$ are the one-pass walk and its reverse; the isotropic bound $|v|\le1$ at $d=0$ with its equality set; its failure for every $d\ne0$, at small $k$ and by a fixed amount near $k_2=m\pi$; the single-component bound; and the expansion \eqref{eq:omega}. Computed, with the run cited: the exact check of the identities at $32^3$ grid points, the grid maxima and the small-$k$ readings. Not determined: $\sup_k|v|$ for $d\ne0$. The splitting is Strang's; the one-pass walk is Chandrashekar's and Mlodinow and Brun's; its dispersion has the form of that of the Weyl walk of D'Ariano, Perinotti and coauthors.
+
+\begin{thebibliography}{9}\small
+\bibitem{ADZ} Y.~Aharonov, L.~Davidovich, N.~Zagury, Quantum random walks, \emph{Phys.\ Rev.\ A} \textbf{48}, 1687 (1993).
+\bibitem{Meyer} D.~A.~Meyer, From quantum cellular automata to quantum lattice gases, \emph{J.\ Stat.\ Phys.} \textbf{85}, 551 (1996).
+\bibitem{Strang} G.~Strang, On the construction and comparison of difference schemes, \emph{SIAM J.\ Numer.\ Anal.} \textbf{5}, 506 (1968).
+\bibitem{MB1} L.~Mlodinow, T.~A.~Brun, Discrete spacetime, quantum walks and relativistic wave equations, arXiv:1802.03910.
+\bibitem{Ch} C.~M.~Chandrashekar, Two-state quantum walk on two- and three-dimensional lattices, arXiv:1103.2704.
+\bibitem{MB2} L.~Mlodinow, T.~A.~Brun, Bounds on QCA lattice spacing from data on Lorentz violation, \emph{Phys.\ Rev.\ D} \textbf{112}, 074513 (2025), arXiv:2506.20136.
+\bibitem{DP1} G.~M.~D'Ariano, N.~Mosco, P.~Perinotti, A.~Tosini, Discrete time Dirac quantum walk in 3+1 dimensions, \emph{Entropy} \textbf{18}, 228 (2016), arXiv:1603.06442.
+\bibitem{DP2} A.~Bisio, G.~M.~D'Ariano, P.~Perinotti, Special relativity in a discrete quantum universe, \emph{Phys.\ Rev.\ A} \textbf{94}, 042120 (2016), arXiv:1503.01017.
+\end{thebibliography}
+\end{document}

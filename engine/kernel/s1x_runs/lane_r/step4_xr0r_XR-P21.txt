@@ -1,0 +1,14 @@
+grace-sched: 212453-1e5eb9 queued: holon:S1X-R XR0r XR-P21, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 212453-1e5eb9 running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ node gate_s1x/xr0.mjs /home/emoore/CIRISHolon/.claude/tgt-s1x/xr0 xr0r --plant XR-P21
+build: ptx_gate=RED; ptx_f64_arith=1459 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=1; ptx_allowed: int_mad_lo_hi=10 rcp_rn_f64=5 div_one_sites=4 (amendment 3); ptx cb91f3be6dc068da352d71769ced24351ca9c84850c5f0d924c197b37de8a451; leaves 9878c092f8e04361d246d878982d93dd0baf0648083fd0ec2e3dc401858bb064; wasm 4096c825109dd34f8474ea08ea8771420d5861317a40441b592a5fe131234c12; Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 ; driver 580.142; plant XR-P21
+build: ptx_forms: mad.lo.s32 10; rcp.approx.ftz.f64 1; rcp.rn.f64 5; 
+XR0r: 4194304 arguments (2027330 of 1.0 / x, 2166974 of x / y)
+  shape (block 64, grid 1): 4194304 arguments, 2010695 differ (first: k 0 x 0x7ff0000000000001 y 0x0000000000000000: device 0x0000000000000000 kernel 0x7ff8000000000001)
+  shape (block 128, grid largest): 4194304 arguments, 2010695 differ (first: k 0 x 0x7ff0000000000001 y 0x0000000000000000: device 0x0000000000000000 kernel 0x7ff8000000000001)
+  shape (block 256, grid 127): 4194304 arguments, 2010695 differ (first: k 0 x 0x7ff0000000000001 y 0x0000000000000000: device 0x0000000000000000 kernel 0x7ff8000000000001)
+  shape (block 1024, grid largest): 4194304 arguments, 2010695 differ (first: k 0 x 0x7ff0000000000001 y 0x0000000000000000: device 0x0000000000000000 kernel 0x7ff8000000000001)
+  shape (block 64, grid 1): 4194304 arguments, 2010695 differ (first: k 0 x 0x7ff0000000000001 y 0x0000000000000000: device 0x0000000000000000 kernel 0x7ff8000000000001)
+  twice: 0 differ between the two runs of the first shape
+XR0R RED: the PTX gate; XR0r bits
+GPU_RUN mode bit attempt 1: rc 1, samples 62, max temperature 77 C, thermal/power throttle flags during the run 0x24
+grace-sched: 212453-1e5eb9 done: rc 1, 13 s, need 1.51 GB (memory.peak 1.79, estimate 6)

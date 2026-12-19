@@ -24,7 +24,7 @@ pub use copies3::Copies3;
 pub use encounter::{Encounter, ENCOUNTER_HI, ENCOUNTER_HOME, ENCOUNTER_LO, ENCOUNTER_RUN_S, ENCOUNTER_UNIT, TOGGLE_PAIR, TOGGLE_RING};
 pub use first::{First, FIRST_HI, FIRST_LO, FIRST_UNIT};
 pub use grid::{
-    braid_place, braid_substeps, cell_units, decade_levels, ring_levels, scene1_marks, scene2_from, scene2_marks, Densities, Gap, Grid, Place, Scene1Params, Scene2Params, Sections, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RATE_HI, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG,
+    braid_place, braid_pt, braid_substeps, cell_units, decade_levels, ring_levels, scene1_marks, scene2_from, scene2_marks, Densities, Gap, Grid, Place, Scene1Params, Scene2Params, Sections, CELL_TAG, GAP_RUN_S, GAP_UNIT, GRID_UNIT, RATE_HI, RUN_FRAMES, WALL_TAG, WORLD_LINE_TAG,
 };
 pub use kwalk::{Kindof, Walk, COPIES_HI, COPIES_LO, COPIES_UNIT, MASS_HI, MASS_LO, MASS_UNIT, SHARED_HI, SHARED_LO, SHARED_UNIT, TOP_ENGINE_GEV, TOP_MEASURED_GEV};
 pub use meet::{Meet, C2, MEET_HI, MEET_LO, MEET_UNIT, PARTNER, THING};

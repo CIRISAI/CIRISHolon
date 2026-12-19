@@ -1,0 +1,11 @@
+K1 PASS
+K2 PASS
+K3 PASS  (kernel half: m2/t^2 within 2% of 1-b, and m2 bits via K1 pins; $atan/$cdf/$bin_mass are not exported, so the coarse marks' bytes in the zoom script (4 coarse steps) are what prove them)
+K4 PASS
+K5 PASS
+K6 PASS  (imports=0 pages=499->499)
+K7 PASS  (NaN part only (no pinned or computed f64 is NaN); the SIMD-off validation is build.sh's)
+X1 PASS
+X2 PASS
+S0 kernel gates: 9/9
+K8 kernel: size_bytes=134045 min_mean_frame1_ms=0.007098 (straight, a=0.9, 20 repeats)

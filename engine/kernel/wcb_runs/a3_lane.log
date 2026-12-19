@@ -1,0 +1,33 @@
+    |           |
+    |           help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+WB-P3L planted PTX: a9c81008c5c9e1bc against the unplanted 1536b21cfb074ec4
+    |           |
+    |           help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+WB-P7 planted PTX: a2220946981eff74
+    |           |
+    |           help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+unplanted lane: PTX 1536b21cfb074ec4, equal to its blob at b3e62c57
+  WB-P3L run: GPU_RUN start at 75 C
+  WB-P3L run: WB4full: FAIL (lane pins 990011 bytes against kernel/pinswcc.json 990011 bytes; equal byte for byte: false; first difference at byte 586585: lane …:"0x3ff4403f0d7c7ede"}},{"beat":2,"state":{"flav_digest":"0xd7581224e39811f7","rent_digest":"0x83363957bd5179c7","f":[["… pins …:"0x3ff4403f0d7c7ede"}},{"beat":2,"state":{"flav_digest":"0x060caade50879796","rent_digest":"0xa5cd1dc36f
+  WB-P3L run: GPU_RUN rc 1, max temperature 77 C, pauses 0
+  unplanted run: GPU_RUN start at 74 C
+  unplanted run: WB4full: PASS (lane pins 990011 bytes against kernel/pinswcc.json 990011 bytes; equal byte for byte: true)
+  unplanted run: GPU_RUN rc 0, max temperature 75 C, pauses 0
+  WB-P7 run: GPU_RUN start at 74 C
+  WB-P7 run: WB4full: FAIL (lane pins 990011 bytes against kernel/pinswcc.json 990011 bytes; equal byte for byte: false; first difference at byte 820665: lane …eat":1,"ret":"0x0000000000000000","state":{"flav_digest":"0x94c3410db095c5d1","rent_digest":"0x8421ae126c7ced25","f":[["… pins …eat":1,"ret":"0x0000000000000000","state":{"flav_digest":"0x5cb09be845060801","rent_digest":"0x8421ae126c7
+  WB-P7 run: GPU_RUN rc 1, max temperature 76 C, pauses 0
+WB-P3L landing: the planted lane's pins differ from the unplanted lane's: yes (/home/emoore/CIRISHolon/.claude/wt-wc/engine/kernel/build/pinswcc_lane_p3l.json /home/emoore/CIRISHolon/.claude/wt-wc/engine/kernel/build/pinswcc_lane.json differ: byte 586586, line 1)
+WB4 (full): PASS
+WB-P3L: named WB4 (full); RED (caught)
+WB-P7 (on full): named WB4 (full); RED (caught)
+{"WB4full":true,"WB-P3L":true,"WB-P7full":true}
+exit 0

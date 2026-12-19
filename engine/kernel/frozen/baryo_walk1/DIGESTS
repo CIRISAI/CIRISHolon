@@ -1,0 +1,24 @@
+# SPEC_S1X amendment 8 section 1: frozen crate 4's files and spans, and the files of SPEC_TS's crates 1 and 2 lane W binds.
+# Columns: sha256, local path (from engine/kernel/frozen), repository path, commit[, source lines, local lines].
+6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51  baryo_walk1/examples/frame_join.rs  engine/crates/holon-baryo/examples/frame_join.rs  2e497157
+4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4  two_sector1/closure/src/frame.rs  engine/crates/holon-closure/src/frame.rs  8f96b5c4
+73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86  two_sector1/baryo/src/lib.rs  engine/crates/holon-baryo/src/lib.rs  9d2bfc20
+9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013  two_sector1/baryo/src/walk.rs  engine/crates/holon-baryo/src/walk.rs  9d2bfc20
+51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f  two_sector1/baryo/src/two_sector.rs  engine/crates/holon-baryo/src/two_sector.rs  9d2bfc20
+8fe3bb85294163c219179f1fe0f2fd7adc9b250852ab404792b6a6cb30b9d1a9  baryo_walk1/src/x_join.rs  engine/crates/holon-baryo/examples/frame_join.rs  2e497157  3,61  1,59
+1446c51339bc4da560b2879b11ba5bea2e65af688862481f5eb977a64c177733  baryo_walk1/src/x_join.rs  engine/crates/holon-baryo/examples/frame_join.rs  2e497157  90,90  64,64
+6478ac799dec7e54293a40db1e1ec0cb7e83a8e87a0864ffec8ffcdd1ec4beaa  baryo_walk1/src/x_heat.rs  engine/crates/holon-baryo/examples/first_heat2.rs  13bad2a8  31,34  1,4
+53c37af74e760537451be41f420da81f5fd4770c0103974461415ac747065506  baryo_walk1/src/x_heat.rs  engine/crates/holon-baryo/examples/first_heat2.rs  13bad2a8  129,131  6,8
+cbcaaee3533a87b4ae32c7e5be87ed0316ff9355db7e3bad2e78af53126b26d9  baryo_walk1/src/x_heat.rs  engine/crates/holon-baryo/examples/first_heat2.rs  13bad2a8  196,268  10,82
+fe5dae542e63e0d3572bcff313371315effc199b0ab7469714d8a56910368204  baryo_walk1/src/x_heat.rs  engine/crates/holon-baryo/examples/first_heat2.rs  13bad2a8  309,314  84,89
+813818e55b0c3a78abdac91aab0c22139b6690179b30af3e894cc511404ced44  baryo_walk1/src/x_heat.rs  engine/crates/holon-baryo/examples/first_heat2.rs  13bad2a8  347,375  91,119
+12443a7035e4ba4404cee200b04cc1879013335bcf4cd33553377986faf404ff  baryo_walk1/src/x_heat2.rs  engine/crates/holon-baryo/examples/first_heat2_a2.rs  d61f627e  27,31  2,6
+78678ec0780e8262388bb789d5c0f36290fade78f58bb4ce7ae2c7d8547bff7c  baryo_walk1/src/x_heat2.rs  engine/crates/holon-baryo/examples/first_heat2_a2.rs  d61f627e  34,34  7,7
+c0e879b43ee539e017cf44a0be2ed028b3534b6395c8e54f1b0582245553ae82  baryo_walk1/src/x_heat2.rs  engine/crates/holon-baryo/examples/first_heat2_a2.rs  d61f627e  41,43  8,10
+f2c6311d991506df1b7fd0ad37761c9c7f4fb604f2eb95dc81e42224c80feec3  baryo_walk1/src/x_heat2.rs  engine/crates/holon-baryo/examples/first_heat2_a2.rs  d61f627e  87,155  11,79
+ba654b09547f7d9e8a26b859732b43e9a5d0f8073457cf99936a2ff2ea621f5f  baryo_walk1/src/x_heat2.rs  engine/crates/holon-baryo/examples/first_heat2_a2.rs  d61f627e  209,213  80,84
+771661fc1db84d6850f80f109ce5b8cb34b2e499b9190cdbf3b0eaf3007d641a  baryo_walk1/src/x_fill1.rs  engine/crates/holon-baryo/examples/first_fill1.rs  e50356cd  11,14  2,5
+0e3f187489f8045fbe606b08773baf6149ed58dedc94a7296710c5f5b8899872  baryo_walk1/src/x_fill1.rs  engine/crates/holon-baryo/examples/first_fill1.rs  e50356cd  16,173  6,163
+3006b31587e0248b8430906c21bdb0700b9341d202d17e4b9659b52e0d8219a9  baryo_walk1/src/x_write1.rs  engine/crates/holon-baryo/examples/first_write1.rs  90fed199  15,146  5,136
+d2233dce459bf58e69dd457762fcf7afd26459e4f5831a25d03f09af29980518  baryo_walk1/src/x_dl2.rs  engine/crates/holon-baryo/examples/dl2_wash1.rs  c5fa6ba9  11,13  2,4
+ea3cc2bbe5e3521fa1d9b3ec38daf8b2e64735f5f61c0655ea370eda3d90a087  baryo_walk1/src/x_dl2.rs  engine/crates/holon-baryo/examples/dl2_wash1.rs  c5fa6ba9  15,294  5,284

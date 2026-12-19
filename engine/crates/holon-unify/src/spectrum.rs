@@ -224,6 +224,12 @@ pub fn flow(b: &Boundary, s: &Soft, o: &Opts, q: f64) -> R<State> {
     Ok(State::from_arr(&r))
 }
 
+/// HIGGS-2's `run_state`: the full State from `q0` to `q1` (GeV) by the same equations as [`flow`] (`integrate`).
+pub fn run_state(s: &State, o: &Opts, q0: f64, q1: f64) -> R<State> {
+    if !(q0 > 0.0 && q1 > 0.0) { return Err(Refuse::OutOfRange("scale must be positive")); }
+    Ok(State::from_arr(&integrate(s.to_arr(), o, q0.ln(), q1.ln())?))
+}
+
 /// Gauge and Yukawa couplings only, from `mu0` to `mu1` (either direction), by the same equations.
 pub fn couplings_run(inv: [f64; 3], y: [f64; 3], mu0: f64, mu1: f64, o: &Opts) -> R<([f64; 3], [f64; 3])> {
     let st = State {
@@ -495,6 +501,9 @@ pub fn spectrum_from(b: &Boundary, s: &Soft, o: &Opts, sign: f64, q_start: f64) 
     }
     build(&st, q, b.tan_beta, sign)
 }
+
+/// SPLIT-SPECTRUM-2's `spectrum_at`: the spectrum built from a state at scale `q` (the private `build`, reachable).
+pub fn spectrum_at(s: &State, q: f64, tb: f64, sign: f64) -> R<Spectrum> { build(s, q, tb, sign) }
 
 /// [`spectrum_from`] starting at 1 TeV.
 pub fn spectrum(b: &Boundary, s: &Soft, o: &Opts, sign: f64) -> R<Spectrum> {

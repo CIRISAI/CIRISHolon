@@ -1,0 +1,4 @@
+G6 steps on arm H: g 64 to 128: 1.80e-4, 9.12e-5, 1.48e-4; g 128 to 256: 2.51e-4, 9.34e-5, 2.18e-4; lcap 12 to 96: 1.61e-2, 9.73e-3, 1.52e-2; lcap 96 to 192: 1.61e-4, 1.01e-4, 1.54e-4; at g 128 on axis 0: 2.15e-4; lfac 16 to 32: 4.60e-5, 2.94e-5, 4.39e-5
+FAIL G6 convergence on arm H: largest step 1.61e-2 (bar 1e-3); stated precision p = 2.51e-4
+PASS G7 the screw on arm H: largest difference 8.19e-16 nats (bar 1e-8; three links)
+plant p6: CAUGHT

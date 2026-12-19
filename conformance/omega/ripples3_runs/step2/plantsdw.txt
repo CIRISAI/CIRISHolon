@@ -1,0 +1,4 @@
+XW-P1: XW1 RED -- caught (95 red rows; XW1 RED: doubling; doubling-r1; doubling-r2; doubling-pad; tripling; unit; tblp; offpoint-r0; offpoint-r1; offpoint-r2)
+XW-P2: XW1 RED -- caught (124 red rows; XW1 RED: doubling; doubling-r1; doubling-r2; doubling-pad; tripling; unit; mover; tblp; offpoint-r0; offpoint-r1; offpoint-r2)
+XW-P3a: XW1 RED -- caught (0 red rows; XW1 RED: regime)
+XW-P3b: XW1 RED -- caught (0 red rows; XW1 RED: regime)

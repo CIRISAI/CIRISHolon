@@ -72,6 +72,11 @@ Share of all messages left to someone outside the household (the twin's seat):
   is the bracket; the truth is not measured.
 - **Waits when something holds the message:** quartiles 2, 4 and 8 hours; `0.23` wait
   over 8 hours and `0.045` over 12. These cross the seam between days, which was not scored.
+  The chain's own unbroken runs of a phone off (asleep), printed by the run, have quartiles
+  2, 5 and 8 hours under both joins (`mesh0/results.json`, `waits_with_a_host`,
+  `unbroken_off_runs_quartiles_hours`). The chain was scored on hours asleep, 7 / 9 / 11
+  against the diaries' 8 / 9 / 10, and these waits inherit that difference
+  (`MESH0_REVIEW.md`, finding 5).
 - **The seat's queue** peaks at twice its mean over the day.
 - **Counted apart:** 25,576 phones held by children; 37,564 adults drawn with no phone
   (`0.196` of adults). DEVICES-0 read 0.999 smartphones per adult on average, so the

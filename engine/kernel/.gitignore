@@ -11,3 +11,4 @@ pins_line.json
 pins_line_marks.bin
 pins_line_cells.bin
 pins_line_tail.bin
+build_*/

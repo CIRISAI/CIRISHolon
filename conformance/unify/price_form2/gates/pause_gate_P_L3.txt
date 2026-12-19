@@ -1,0 +1,1 @@
+paused P L3 (300 s SIGSTOP of node and l2gpu): 24 totals equal PRICE-FORM-1 record P_L3: true ; audit true ; void false ; secs 400.5

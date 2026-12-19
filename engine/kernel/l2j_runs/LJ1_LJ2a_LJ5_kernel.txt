@@ -1,0 +1,12 @@
+LJ1 rule2    PASS  244 calls
+LJ1 old      PASS  37 calls
+LJ1 point2   PASS  868 calls
+LJ1 dir2     PASS  10452 calls
+LJ1 cal      PASS  246 calls
+LJ1 refuse2  PASS  10 calls
+point2 clamp count (JP1 needs some): 324 of 852 pinned points have hz or hp on a clamp
+GATE LJ1 (kernel against the referee, every pin) PASS
+GATE LJ2a (the old script) PASS
+GATE LJ5 (vol_dir = tot_3 = CAL_4, bits; 3424 directions) PASS
+LJ3b kernel side (npan, u0, the inner edges recomputed; 40 rules at rmin_k 3..5) PASS
+LJ6 kernel side: imports 0, 499 pages before and after: PASS

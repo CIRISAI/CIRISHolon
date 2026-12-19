@@ -16,6 +16,16 @@ pub mod bk_trig;
 pub mod barrington4k;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod barrington5k;
+// CELL uses L1 (loop1) and CELL's read-on fragment uses CELL, so both are under L1's cfg.
+/// The CELL tier's referee (`kernel/SPEC_CELL.md`): the entropy of a cut of a walk's filled band.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod cell;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod cell_on;
+// L2 (kernel/SPEC_L2.md) uses atom4's exponential and L1's sine and cosine; the HAND-5 electron fork uses it too
+// (kernel/SPEC_HAND5_ELECTRON.md).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod beat2;
 pub mod coarse;
 // COPIES (kernel/SPEC_COPIES.md): three copies as lanes, the read at the beat's two ends.
 pub mod copies;
@@ -23,8 +33,19 @@ pub mod copies;
 pub mod line;
 // LANDSCAPE (kernel/SPEC_LANDSCAPE.md): the carrier's gap over a face of the zone, as the read's strength rises.
 pub mod landscape;
+pub mod partner_loop;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod acuity;
+// D1 (kernel/SPEC_D1.md) drives the ladder's real scene 1 object (`holon-draw-ladder`), so it is not built for wasm32 (nothing there needs it).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod d1;
+pub mod draw;
+// SPEC_B2X: tier X2's referee (uses loop1 and exact3).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod x2;
 pub mod exact;
 pub mod exact3;
+pub mod goldworm;
 pub mod kernel3;
 // LADDER (kernel/SPEC_LADDER.md): the walk on copies and the meeting.
 pub mod ladder;
@@ -32,11 +53,67 @@ pub mod links2;
 // L1 (kernel/SPEC_L1.md) uses atom4's exponential, so it is under the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod loop1;
+// PS (kernel/SPEC_PARTNER_SPEED.md) uses L1 (loop1), L2's trig (beat2), the HAND-5 electron fork (h5e) and HAND-5's
+// 4 by 4 algebra (hand5), so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod ps;
+// PARTNER-SPEED-1 line L (kernel/SPEC_PARTNER_SPEED_L.md): the selectron point, bit referee of tier PSL. It uses
+// beat2, hand1, hand5 and loop1, which are native-only, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod psl;
 // HAND-1 (kernel/SPEC_HAND1.md): static polarisation integrand bit referee.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod hand1;
+// HAND-5 (kernel/SPEC_HAND5.md) with HAND-8's form word uses HAND-1's routines and L1's sincos, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod hand5;
+pub mod kept9;
+// HAND-5 electron (kernel/SPEC_HAND5_ELECTRON.md) uses L2's point set and trig, L1's sincos and HAND-5's 4 by 4 algebra.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod h5e;
+// Lane L (kernel/SPEC_OPENL.md): the open line, uses loop1 and atom4.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod openl;
+pub mod mass8;
 pub mod nucleus3;
 pub mod read1r;
+// S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkx;
+// S1X amendment 2 (lane R): the block lane referee.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkr;
+// SPEC_TS: the two-sector tier referee (platform and kernel modes); its kernel mode reads atom4's exponential, so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod two_sector_scripts;
+// SPEC_S1X amendment 8 (lane W): the baryo walk's lane, its referee in two modes and its scripts.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_scripts;
+// SPEC_S1X amendment 8, amendment 6 (lane W2, DL2-WASH-1): the fork's referee in two modes.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_dl2;
+// SPEC_S1X amendment 8, amendment 5 (lane W3, TF3-WALK-1): the fork's referee in two modes and the tail.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkw_tf3;
+// S1X amendment 7 (lanes C and D, RIPPLES-1 and RIPPLES-2): the two modes of the referee in holon-unify.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod walkc;
+// WC (kernel/SPEC_WC.md) uses L1's sincos and S4's exp in kernel mode, so it is under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins_a1;
+// WC amendments 2 and 3 (kernel/SPEC_WC_AMEND2.md, SPEC_WC_AMEND3.md) read WC's words and pins, so they are under the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins_a2;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod words_pins_a3;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

@@ -1,0 +1,5 @@
+ripples_run: kernel 60a466815a693614..., 1 calls, 1 records, 0 refused, 0.0 s
+plant run: not replayed (a plant is not a read)
+log sha256 383fb144600f7023c40bde1804821977c07f28cdfb8a953aff6bfabbd16b30ca, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+G-CONE keys (planted: two tier-1 blocks given one key) RED: collisions 1; the plant convicts when RED
+G-CONE read frames (planted: tier 3 read at frame 2) RED: reach (3^2 - 1)/2 = 4 against the half-side 13; the plant convicts when RED

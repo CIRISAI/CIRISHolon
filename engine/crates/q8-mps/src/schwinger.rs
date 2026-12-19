@@ -1,4 +1,4 @@
-//! The massless Schwinger model (QED₂) in the Hamer–Kogut spin form, with STATIC unit
+//! The massless Schwinger model (QED₂) in the spin form of Banks, Susskind and Kogut (1976), with STATIC unit
 //! charges entering as the Gauss law's background flux — the SCHWINGER-4 Hamiltonian
 //! (conformance/crystal/SCHWINGER4_PREREG.md, node GF0) on the engine's own DMRG.
 //!

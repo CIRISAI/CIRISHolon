@@ -327,13 +327,18 @@ fn main() {
     // every arm sample the same time window, and min-of-repeats then
     // estimates the uncontended cost rather than the day's average.
     let mut times: Vec<Vec<f64>> = vec![Vec::with_capacity(repeats); shard_counts.len()];
+    let mut cpu_acc: Vec<u64> = vec![0; shard_counts.len()];
     let warm: Vec<Cyc> =
         shard_counts.iter().map(|&s| mesh::fold_amplitude(&src, &y, s)).collect();
     for _ in 0..repeats {
         for (k, &s) in shard_counts.iter().enumerate() {
+            let c0 = cpu_ticks();
             let t0 = std::time::Instant::now();
             let val = mesh::fold_amplitude(&src, &y, s);
             times[k].push(t0.elapsed().as_secs_f64());
+            if let (Some(a), Some(b)) = (c0, cpu_ticks()) {
+                cpu_acc[k] += b - a;
+            }
             assert_eq!(val, warm[k], "mesh: run-to-run drift at shards = {s}");
         }
     }
@@ -347,17 +352,17 @@ fn main() {
         })
         .collect();
 
-    // Second pass, BLOCKED rather than interleaved: total CPU time per arm.
-    // Blocking is fine here precisely because CPU time is contention-immune.
-    let cpu: Vec<Option<u64>> = shard_counts
+    // CPU time comes from the SAME interleaved loop as the wall times, not a
+    // second blocked pass. Measured 2026-08-30: this box throttles to ~54% of
+    // advertised clock under sustained load, so a blocked pass charges the
+    // arms that run later a deeper throttle than the arms that ran first —
+    // which is exactly the shape of the overhead the ratio is trying to
+    // measure. Interleaving makes clock drift common-mode. The cost is tick
+    // quantisation (10 ms) on each sample; summed over the repeats that is a
+    // few percent, and it does not correlate with shard count.
+    let cpu: Vec<Option<u64>> = cpu_acc
         .iter()
-        .map(|&s| {
-            let before = cpu_ticks()?;
-            for _ in 0..repeats {
-                std::hint::black_box(mesh::fold_amplitude(&src, &y, s));
-            }
-            Some(cpu_ticks()? - before)
-        })
+        .map(|&t| if t > 0 { Some(t) } else { None })
         .collect();
 
     // The certificate, at bench scale: every shard count returned the SAME
@@ -376,6 +381,20 @@ fn main() {
 
     let base = results[0].2;
     let cpu_base = cpu[0].unwrap_or(0) as f64;
+    // ABSOLUTE serial cost, wall against CPU. These two numbers discriminate
+    // the two ways a loaded box slows a job down: if wall >> cpu the process
+    // was DESCHEDULED (it did not get a core), if wall ~= cpu it got its core
+    // and ran slower (it lost a shared resource — bandwidth, cache, the
+    // allocator). A probe that gates on "is the box quiet" is measuring only
+    // whichever of these its own workload is sensitive to.
+    if cpu_base > 0.0 {
+        println!(
+            "\n  serial arm, per fold: wall(min) {:.1} ms vs cpu {:.1} ms  \
+             (100 Hz ticks; wall >> cpu = descheduled, wall ~= cpu = slowed in place)",
+            base * 1e3,
+            cpu_base * 10.0 / repeats as f64
+        );
+    }
     println!(
         "\n  shards |   min (ms) |   med (ms) | wall speedup | wall eff | cpu inflation | cpu eff"
     );

@@ -1,0 +1,2 @@
+kernel sha256 4134a5bc22149e92f0d6bae7974aef9c8c194e584f9e33e4fec87b585955e4ed; host sha256 f9c3308c161e1cdbd90edab897ad316b6dce176f13b982ac04ac7e8e9b2830d7
+g-tone.txt re-read on the same replayed logs (tone-a 5deed6629091db93562a73220784d8223d0b6e05705eae6adec7f77013c5cc34, tone-b 5095482c237d19cef07fa18a5f43e458dceb78ca12370ee9e67340eeb0f1e2ae) by the host at sha256 f8604d1ee6916a02b70c7c76fc09e7ee0795ad078c16c5021f1eaf7e7c87fb86 (the jmax fix and a diagnostic-only fit-ends switch; every other gate file is from the host at f9c3308c...)

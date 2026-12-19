@@ -1,5 +1,5 @@
 // B2-BRIDGE host differential gate & read harness (`engine/kernel/gate_b2_bridge.mjs`).
-// Stake: `conformance/omega/B2_BRIDGE_STAKE.md` (FROZEN `33794853`).
+// Stake: `conformance/omega/B2_BRIDGE_STAKE.md` (FROZEN `33794853`); gate B0 as `B2_BRIDGE_AMEND2.md` (`f8bd76ce`) splits it.
 // Usage: node engine/kernel/gate_b2_bridge.mjs <b2_bridge_pins.json>
 
 import { createHash } from 'node:crypto';
@@ -11,12 +11,14 @@ import { tmpdir } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..');
+// B2_BRIDGE_AMEND2.md (f8bd76ce): `--b0-only` runs gate B0 (B0a and B0b) alone and exits with its verdict.
+const b0Only = process.argv[2] === '--b0-only';
 const pinsPath = process.argv[2];
 if (!pinsPath) {
-  console.error('usage: node engine/kernel/gate_b2_bridge.mjs <b2_bridge_pins.json>');
+  console.error('usage: node engine/kernel/gate_b2_bridge.mjs <b2_bridge_pins.json> | --b0-only');
   process.exit(2);
 }
-const pins = JSON.parse(readFileSync(pinsPath, 'utf8'));
+const pins = b0Only ? null : JSON.parse(readFileSync(pinsPath, 'utf8'));
 
 const sha256Bytes = (buf) => createHash('sha256').update(buf).digest('hex');
 const sha256File = (rel) => sha256Bytes(readFileSync(join(repoRoot, rel)));
@@ -64,14 +66,51 @@ const FROZEN_BASELINE = [
   ['engine/kernel/b2/85_barrington2.wat', '1fd42bc38d63f53bc8a109e5cafe6e592faf4ba7b24bd3babea525438d1c87a7'],
 ];
 
+// B2_BRIDGE_AMEND2.md: B0a, the 18 digests that never move, is the gate; B0b, kernel.wasm and the six sums files, is
+// recorded per kernel (printed), and inside each sums file the pins json and table source lines must verify on disk.
+const B0B = new Set(['engine/kernel/kernel.wasm', 'engine/kernel/pins3.sha256', 'engine/kernel/pins1r.sha256',
+  'engine/kernel/pins3p.sha256', 'engine/kernel/pins2.sha256', 'engine/kernel/pins4.sha256', 'engine/kernel/pinsl1.sha256']);
 let b0HashOk = true;
+let b0aCount = 0;
 for (const [rel, want] of FROZEN_BASELINE) {
   const got = sha256File(rel);
+  if (B0B.has(rel)) {
+    console.log(`B0b ${rel}: ${got}${got === want ? ' (= the bridge run on main)' : ''}`);
+    continue;
+  }
+  b0aCount++;
   if (got !== want) {
-    console.error(`B0 FAIL hash ${rel}: got ${got}, want ${want}`);
+    console.error(`B0a FAIL hash ${rel}: got ${got}, want ${want}`);
     b0HashOk = false;
   }
 }
+function sumsContentOk(text) {
+  let n = 0, ok = 0;
+  for (const line of text.split('\n')) {
+    const m = line.match(/^([0-9a-f]{64})  (.+)$/);
+    if (!m || m[2] === 'kernel.wasm') continue;
+    n++;
+    let got = '';
+    try { got = sha256Bytes(readFileSync(join(here, m[2]))); } catch { got = 'MISSING'; }
+    if (got === m[1]) ok++;
+  }
+  return [n, ok];
+}
+let b0bSumsOk = true;
+let b0bLines = 0;
+for (const rel of [...B0B].filter((r) => r.endsWith('.sha256'))) {
+  const [n, ok] = sumsContentOk(readFileSync(join(repoRoot, rel), 'utf8'));
+  b0bLines += n;
+  const pass = n === 2 && ok === 2;
+  if (!pass) b0bSumsOk = false;
+  console.log(`B0b ${rel} content lines (pins json, table source): ${ok}/${n} verify on disk -> ${pass ? 'PASS' : 'FAIL'}`);
+}
+// Plant P-B0b: pins3.sha256's pins3.json line with one hex digit changed must not verify
+const p3 = readFileSync(join(here, 'pins3.sha256'), 'utf8').split('\n').map((l) =>
+  l.endsWith('  pins3.json') ? (l[0] === '0' ? '1' : '0') + l.slice(1) : l).join('\n');
+const [pn, pok] = sumsContentOk(p3);
+const pb0bConvicted = pok < pn;
+console.log(`P-B0b (pins3.sha256 copy, pins3.json line one hex digit changed): ${pok}/${pn} verify -> ${pb0bConvicted ? 'CONVICTED' : 'FAILED'}`);
 const b0Isolated = !existsSync(join(here, 'src', '85_barrington2.wat'));
 
 // Run baseline kernel gates on kernel.wasm
@@ -103,16 +142,18 @@ if (!s1pOk) {
   b0GatesOk = false;
 }
 
-// Plant P-B0: 1-bit flip in an in-memory copy of kernel.wasm
+// Plant P-B0a (B2_BRIDGE_AMEND2.md, B0's own plant restated on one of the 18): 1-bit flip in a copy of b2/b2.wasm
 const kernelBytes = readFileSync(join(here, 'kernel.wasm'));
-const kernelCorrupt = Buffer.from(kernelBytes);
-kernelCorrupt[100] ^= 0x01;
-const pb0Convicted = sha256Bytes(kernelCorrupt) !== FROZEN_BASELINE[0][1];
+const b2Corrupt = Buffer.from(readFileSync(join(here, 'b2', 'b2.wasm')));
+b2Corrupt[100] ^= 0x01;
+const b2Pin = FROZEN_BASELINE.find(([rel]) => rel === 'engine/kernel/b2/b2.wasm')[1];
+const pb0Convicted = sha256Bytes(b2Corrupt) !== b2Pin && pb0bConvicted;
 
-const b0Green = b0HashOk && b0Isolated && b0GatesOk;
+const b0Green = b0HashOk && b0Isolated && b0GatesOk && b0bSumsOk;
 console.log(
-  `GATE B0 (baseline 25/25 SHA-256, B2 isolated, S1/S1R/S1P/S2/S3/S4/L1 gates): ${b0Green ? 'GREEN' : 'RED'} | P-B0=${pb0Convicted ? 'CONVICTED' : 'FAILED'}`
+  `GATE B0 (B0a: ${b0aCount}/18 invariant SHA-256 EXACT, B2 isolated, S1/S1R/S1P/S2/S3/S4/L1 gates; B0b: 7 per-kernel digests printed, ${b0bLines}/12 sums content lines verify): ${b0Green ? 'GREEN' : 'RED'} | P-B0a=${sha256Bytes(b2Corrupt) !== b2Pin ? 'CONVICTED' : 'FAILED'} P-B0b=${pb0bConvicted ? 'CONVICTED' : 'FAILED'}`
 );
+if (b0Only) process.exit(b0Green && pb0Convicted ? 0 : 1);
 
 // ============================================================================
 // Instantiate unmodified kernel.wasm (0 imports)

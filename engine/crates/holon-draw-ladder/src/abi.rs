@@ -302,6 +302,58 @@ pub extern "C" fn hl_story_say(i: u32, t: f64) {
     with((), |s| s.ladder.say = if t.is_finite() && t >= 0.0 { Some((i as usize, t)) } else { None })
 }
 
+/// The WORLD passes only: the first statement of [`hl_view`] (`Ladder::passes`), with no caption, no overlay tile, no labels and no navigation control, so no
+/// screen tile exists. Returns how many passes there are. It is the shipped wasm's side of the kernel tier D1's bridge (`engine/kernel/SPEC_D1.md` section 9, DB1):
+/// read its passes with [`hl_pass_digest`] and the `hl_batch_*` exports. The view's `vp` matrices are kept in step so the `hl_pass_*` readers stay valid.
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub extern "C" fn hl_view_world(z: f64, yaw: f64, pitch: f64, width: f64, height: f64, dpr: f64, clock: f64) -> u32 {
+    with(0, |s| {
+        s.passes = s.ladder.passes(z, yaw, pitch, width, height, dpr, clock);
+        s.vp = s.passes.iter().map(|p| p.camera.relative()).collect();
+        s.passes.len() as u32
+    })
+}
+
+/// The SPEC_A1 camera block (0x180 bytes, `engine/kernel/SPEC_A1.md` section 1) for pass 0 of the last [`hl_view_world`] call, written to
+/// `out_ptr` with `enable = 1`, `cull = 0`, `eps_px` the Rust scene's own (1.0) and the tile table of the pass's world batches. The same
+/// function writes the referee's block (`acu::pass_block`). Returns the number of bytes written, 0 if there is no pass 0 (or `out_ptr` is null).
+#[no_mangle]
+pub extern "C" fn hl_acucam(out_ptr: *mut u8) -> u32 {
+    if out_ptr.is_null() {
+        return 0;
+    }
+    with(0, |s| match s.passes.first() {
+        Some(p) => {
+            let b = crate::acu::pass_block(&p.camera, &p.frame.batches, 0);
+            // SAFETY: the host passed an address in this module's memory with room for 0x180 bytes.
+            unsafe { std::ptr::copy_nonoverlapping(b.as_ptr(), out_ptr, b.len()) };
+            b.len() as u32
+        }
+        None => 0,
+    })
+}
+
+/// `Frame::digest` of pass `p`'s frame: FNV-1a 64 over each batch's tile id, kind, count and bytes, in order (DRAW_ABI R5). Panics on a pass that does not exist, as the
+/// `hl_batch_*` readers do.
+#[no_mangle]
+pub extern "C" fn hl_pass_digest(p: u32) -> u64 {
+    with(0, |s| s.passes.get(p as usize).map_or_else(|| panic!("no such pass"), |x| x.frame.digest()))
+}
+
+/// The three f64 of scene 1's `braid_pt(dir, q, u)` (in cells), written little-endian to `out_ptr` (no alignment needed; a null pointer writes nothing).
+#[no_mangle]
+pub extern "C" fn hl_braid_pt(dir: u32, q: u32, u: f64, out_ptr: *mut f64) {
+    if out_ptr.is_null() {
+        return;
+    }
+    let p = crate::scenes::frame::braid_pt(dir as usize, q as u64, u);
+    for (k, v) in p.iter().enumerate() {
+        // SAFETY: the host passed an address in this module's memory with room for three f64.
+        unsafe { out_ptr.add(k).write_unaligned(*v) };
+    }
+}
+
 /// The control under a pixel (a `nav::` handle), or 0. The last pass is the overlay.
 #[no_mangle]
 pub extern "C" fn hl_pick(x: f64, y: f64) -> u32 {

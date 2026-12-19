@@ -940,8 +940,17 @@ dependencies = [
  "holon-closure",
  "holon-draw",
  "holon-draw-atoms",
+ "holon-gauge4",
  "holon-render",
 ]
+
+[[package]]
+name = "holon-drift1-frozen"
+version = "0.1.0"
+
+[[package]]
+name = "holon-gauge4"
+version = "0.1.0"
 
 [[package]]
 name = "holon-kernel-cmp"
@@ -954,11 +963,21 @@ dependencies = [
 name = "holon-kernel-ref"
 version = "0.1.0"
 dependencies = [
+ "holon",
  "holon-chem",
  "holon-closure",
  "holon-draw",
+ "holon-draw-ladder",
+ "holon-drift1-frozen",
+ "holon-moving-read1-frozen",
+ "holon-qasm",
  "holon-render",
+ "holon-ts-baryo-frozen",
+ "holon-ts-closure-frozen",
+ "holon-ts-spans-frozen",
  "holon-unify",
+ "holon-walkw-frozen",
+ "trace_engine",
 ]
 
 [[package]]
@@ -973,6 +992,13 @@ dependencies = [
 
 [[package]]
 name = "holon-lens"
+version = "0.1.0"
+dependencies = [
+ "holon-closure",
+]
+
+[[package]]
+name = "holon-matter"
 version = "0.1.0"
 dependencies = [
  "holon-closure",
@@ -999,6 +1025,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-moving-read1-frozen"
+version = "0.1.0"
+
+[[package]]
 name = "holon-qasm"
 version = "0.1.0"
 
@@ -1013,6 +1043,7 @@ dependencies = [
  "holon-draw",
  "holon-lattice",
  "holon-lens",
+ "holon-matter",
  "holon-md",
  "holon-runtime",
 ]
@@ -1055,10 +1086,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-ts-baryo-frozen"
+version = "0.1.0"
+dependencies = [
+ "holon-ts-closure-frozen",
+]
+
+[[package]]
+name = "holon-ts-closure-frozen"
+version = "0.1.0"
+
+[[package]]
+name = "holon-ts-spans-frozen"
+version = "0.1.0"
+dependencies = [
+ "holon-ts-baryo-frozen",
+ "holon-ts-closure-frozen",
+]
+
+[[package]]
 name = "holon-unify"
 version = "0.1.0"
 dependencies = [
  "holon-closure",
+]
+
+[[package]]
+name = "holon-walkw-frozen"
+version = "0.1.0"
+dependencies = [
+ "holon-ts-baryo-frozen",
+ "holon-ts-closure-frozen",
 ]
 
 [[package]]
@@ -2453,6 +2511,10 @@ checksum = "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
 dependencies = [
  "winnow",
 ]
+
+[[package]]
+name = "trace_engine"
+version = "0.0.1"
 
 [[package]]
 name = "tracing"

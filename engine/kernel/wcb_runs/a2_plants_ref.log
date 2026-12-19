@@ -1,0 +1,16 @@
+grace-sched: 002435-340f02 queued: holon:WC-A2 ref plants, peak 4 GB (declared), cap 5.5 GB, low
+grace-sched: 002435-340f02 running (cap 5.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-wc/release/examples/plantswcb_ref /home/emoore/CIRISHolon/.claude/drafts/wc_amend2/refplants
+WB-P4: named WB2a; RED (caught); verdict {"WB2a":false,"WB2b":true,"WB2host":true}
+    WB2a: FAIL  3142 matrices of bmats_a2.json equal bloch(n, e) in every bit (by construction); stationary d 7 h 10.24 mode 0: B differs from bloch(n, e)
+    WB2host: PASS  the file's moving lists: BM1 before beat t equals BM0 before beat t + 1 for t < T - 1, BM1 before beat T - 1 is I, 3 x 2 x 256 beats
+    WB2b: PASS  NODES45 state 0, one kind 1 beat on e_j: column j of B in every bit, 14 points, referee (by construction)
+WB-P5: named WB3held, WB3columns; RED (caught); verdict {"WB3columns":false,"WB3held":false,"WB3moving":true}
+    WB3held: FAIL  7 axes x HALF16, CORNERS x {0}, {0, 5, 10}: every FLAV entry within sqrt 3 E'_r (min(N_on, 1/a) + N_off), E'_r = 32 u r + (6 r + 10) u; worst at 995991.8232 of its bar; d 7 carrier 0 mask 1 beat 2: 8.387e-10 against 1.846e-14
+    WB3moving: PASS  (22, 1.0), (67, 1.0), (37, 1.3): every FLAV entry within sqrt 3 x 44 u x N at beats 1, 2, 10, 100, 256; worst at 0.0262 of its bar
+    WB3columns: FAIL  NODES45, 7 axes x 2 widths, one beat from e_j: worst entry 9.671e-9 = 87106116.00 u (bar sqrt 3 x 38 u = 7.307e-15)
+WB-P2: named WB3moving; RED (caught); verdict {"WB3columns":true,"WB3held":true,"WB3moving":false}
+    WB3held: PASS  7 axes x HALF16, CORNERS x {0}, {0, 5, 10}: every FLAV entry within sqrt 3 E'_r (min(N_on, 1/a) + N_off), E'_r = 32 u r + (6 r + 10) u; worst at 0.0238 of its bar
+    WB3moving: FAIL  (22, 1.0), (67, 1.0), (37, 1.3): every FLAV entry within sqrt 3 x 44 u x N at beats 1, 2, 10, 100, 256; worst at 1685756000.3973 of its bar; d 22 s 1 carrier 0 mask 1 beat 2: 2.037e-6 against 1.692e-14
+    WB3columns: PASS  NODES45, 7 axes x 2 widths, one beat from e_j: worst entry 2.220e-16 = 2.00 u (bar sqrt 3 x 38 u = 7.307e-15)
+WC amendment 2 referee plants: 3 of 3 caught
+grace-sched: 002435-340f02 done: rc 0, 32 s, need 0 GB (memory.peak 0.01, estimate 4)

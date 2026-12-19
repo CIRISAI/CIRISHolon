@@ -179,6 +179,6 @@ So the position the record supports is sharpened, not settled: **a tier's conten
 objective inside a window whose edges are the prices of its carried and dropped sectors, and
 observer-relative outside it.** Where the window is wide (the fluid: a decade), the level is
 a fact about the liquid; where it is narrow or empty (the chains: the conscience block's price
-is one SE from its null), the observer's budget is part of what the tier is. That is a
+is `+0.0164 ± 0.0081` against its permutation null `−0.0013`, 2.2 standard errors), the observer's budget is part of what the tier is. That is a
 measurable notion of how objective a level is — the width of its window — and it is the
 first number on this record that bears on the metaphysics rather than on the method.

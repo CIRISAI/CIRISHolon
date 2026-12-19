@@ -102,6 +102,16 @@ result as written on the day.
 | `STANCE.md` | the stance with its positions called wagers, the cosmological rung "no instrument yet" and the count of new at zero | `STANCE.md` |
 | `FRAME.md` | the plain-words account before it was built around the read: no section on what a read does, the thing defined last, three families absent | `FRAME.md` |
 
+## 2026-12-07-paper-drafts
+
+Moved 2026-12-18 from `papers/`, where `origin/papers/drafts-2026-12-07` (`07c8ac19`) had put them beside the six-paper
+series; each keeps its path from the repository root under this folder.
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [papers/1–7](2026-12-07-paper-drafts/papers/) | the numbered papers as drafted on 2026-12-07, sources, PDFs and check scripts | [Six-paper source map](../papers/README.md) |
+| [papers/drafts_open](2026-12-07-paper-drafts/papers/drafts_open/), [papers/tower](2026-12-07-paper-drafts/papers/tower/), [papers/reviews_2026-12-07](2026-12-07-paper-drafts/papers/reviews_2026-12-07/) | open drafts, the tower of that day and the reviews of 2026-12-07 | [Six-paper source map](../papers/README.md) and [2026-12-15f](2026-12-15f/papers/) |
+
 ## 2026-12-08
 
 | file | what it was | where its subject is stated now |
@@ -410,3 +420,9 @@ result as written on the day.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | [GANTT.md](2026-12-16/GANTT.md) | Publication milestones and the 112-task graph before the drive, skip, rent and echo tasks | [Milestones, graph and section G](../GANTT.md) |
+
+## 2026-12-18
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [GANTT.md](2026-12-18/GANTT.md) | The milestones and 112-task graph before the M4 tasks were read against the record of `fd430a56` | [M4 parts, prerequisites and first runs](../GANTT.md) |

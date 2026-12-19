@@ -1,0 +1,9 @@
+pump 0.0025: mean 0.004390, over 3/64 0.0937, cell 0.3060
+pump 0.005: mean 0.011565, over 3/64 0.2467, cell 0.4967
+pump 0.01: mean 0.028341, over 3/64 0.6046, cell 0.7776
+pump 0.02: mean 0.059759, over 3/64 1.2749, cell 1.1291
+  crosses 3/64 at pump 0.01596 (power 1.076 between the two points)
+pump 0.04: mean 0.108977, over 3/64 2.3248, cell 1.5247
+pump 0.08: mean 0.185822, over 3/64 3.9642, cell 1.9910
+pump 0.16: mean 0.318611, over 3/64 6.7970, cell 2.6071
+pump 0.32: mean 0.527970, over 3/64 11.2634, cell 3.3561

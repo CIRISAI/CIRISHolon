@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>G-W-DET: S1X step 1 on this browser's WebGPU</title>
+<!-- SPEC_WGSL.md section 5, G-W-DET (c): the same shader text as the Node gate (fetched as step1.wgsl), the five
+     scripts (fetched as in/<fn>.bin, n records of two f64), one invocation a record at workgroup 256; the sha256 of
+     each function's output (values then flags) is posted to `result`. Served by gate_det.mjs on 127.0.0.1. -->
+<script type="module">
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const res = { ua: navigator.userAgent, fns: {} };
+try {
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!adapter) throw new Error('no WebGPU adapter');
+  res.adapter = { vendor: adapter.info.vendor, architecture: adapter.info.architecture, device: adapter.info.device, description: adapter.info.description };
+  const L = adapter.limits;
+  const dev = await adapter.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: L.maxStorageBufferBindingSize, maxBufferSize: L.maxBufferSize } });
+  const code = await (await fetch('step1.wgsl')).text();
+  res.shader_sha256 = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)));
+  const module = dev.createShaderModule({ code });
+  const errs = (await module.getCompilationInfo()).messages.filter((m) => m.type === 'error');
+  if (errs.length) throw new Error('WGSL: ' + errs.map((m) => m.lineNum + ':' + m.message).join('; '));
+  const pipe = await dev.createComputePipelineAsync({ layout: 'auto', compute: { module, entryPoint: 'main', constants: { WG: 256 } } });
+  const S = GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST;
+  for (const [fn, id] of [['l1_sin', 1], ['l1_cos', 2], ['g_atan', 3], ['g_sqrt', 4], ['g_div', 5]]) {
+    const inp = new Uint8Array(await (await fetch('in/' + fn + '.bin')).arrayBuffer());
+    const n = inp.byteLength / 16;
+    const ib = dev.createBuffer({ size: inp.byteLength, usage: S }); dev.queue.writeBuffer(ib, 0, inp);
+    const ob = dev.createBuffer({ size: n * 8, usage: S }); const fb = dev.createBuffer({ size: n * 4, usage: S });
+    const ub = dev.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); dev.queue.writeBuffer(ub, 0, new Uint32Array([id, 0, n, 0]));
+    const bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [ib, ob, fb, ub].map((buffer, binding) => ({ binding, resource: { buffer } })) });
+    const rb = dev.createBuffer({ size: n * 12, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    const enc = dev.createCommandEncoder(); const pass = enc.beginComputePass();
+    pass.setPipeline(pipe); pass.setBindGroup(0, bg); pass.dispatchWorkgroups(Math.ceil(n / 256)); pass.end();
+    enc.copyBufferToBuffer(ob, 0, rb, 0, n * 8); enc.copyBufferToBuffer(fb, 0, rb, n * 8, n * 4);
+    const t0 = performance.now(); dev.queue.submit([enc.finish()]); await rb.mapAsync(GPUMapMode.READ);
+    const ms = performance.now() - t0;
+    res.fns[fn] = { n, sha256: hex(await crypto.subtle.digest('SHA-256', rb.getMappedRange())), ms };
+    rb.unmap(); [ib, ob, fb, ub, rb].forEach((b) => b.destroy());
+  }
+} catch (e) { res.error = String(e && e.stack || e); }
+await fetch('result', { method: 'POST', body: JSON.stringify(res) });
+document.body.textContent = JSON.stringify(res);
+</script>

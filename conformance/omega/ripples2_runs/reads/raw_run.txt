@@ -1,0 +1,14 @@
+ripples_run: kernel 60a466815a693614..., 26 calls, 6 records, 0 refused, 0.5 s
+replay: 26 calls (5 batches, 21 exports), 6 records, 0 refused by both, 0 records differ, 0 returns differ: EQUAL
+log sha256 5d714372c0153ae2e10098abc5dae487c2e942eb7102f5244c6fe77c49e49335, kernel sha256 60a466815a693614e8848bbc1bd7323139b418eaacafde498a3d5170ece73be9
+# RIPPLES-2 step 6 (ii): the walk's digit sums and the control's leaks, raw bits from lane D on the certified kernel
+# p	j	p_j	sum of w	largest |D_a|	beyond-block weight
+p	1	0x3fded097b425ed08	0x3ff0000000000000	0x3ff0000000000000	0x0000000000000000
+p	2	0x3fe1511e8d2b3183	0x3ff0000000000000	0x4010000000000000	0x0000000000000000
+p	3	0x3fe18eecaf953edb	0x3ff0000000000000	0x402a000000000000	0x0000000000000000
+p	4	0x3fe18ebfbc937d5d	0x3ff0000000000000	0x4044000000000000	0x0000000000000000
+p	5	0x3fe18ebfbc937d5e	0x3ff0000000000000	0x405e400000000000	0x0000000000000000
+# pctl	i	coh return and COH digest	p_i^ctl
+pctl	1	1 01689881e9c12ea5 (n 1, l 3)	0x3fded097b425ed08
+pctl	2	1 bca5a258799960ad (n 4, l 9)	0x3fd5208463bb2be6
+pctl	3	1 7f17e75c840f5e79 (n 6, l 27)	0x3fc1950c47bdedc0

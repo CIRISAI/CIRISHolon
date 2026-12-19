@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>holon-draw SURFACE demo</title>
+<style>html, body { margin: 0; background: #10141c; } canvas { display: block; }</style>
+<canvas id="c" width="960" height="600"></canvas>
+<script type="module">
+// Water over a stepped bed, an ice block, a gold sphere and steam (web/surface_demo.json, written by src/shade.rs
+// `demo_json()`), on either backend: ?gpu=1 for WebGPU (default WebGL), ?surface=0 for what a host draws today
+// without the option (the water and the ice only translucent, by `before_alpha`), ?surface=1 for the surface.
+// Marks the page draws are the fixture's; the page adds no shading.
+import { createDrawer } from './draw.js';
+import { packRecords } from './surface-scene.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+try {
+  const fx = await (await fetch('surface_demo.json')).json();
+  const on = q.get('surface') !== '0';
+  const batches = fx.batches.map((b) => {
+    const recs = !on && b.before_alpha !== undefined ? b.records.map((r) => ({ ...r, rgba: [r.rgba[0], r.rgba[1], r.rgba[2], b.before_alpha] })) : b.records;
+    return { kind: b.kind, count: recs.length, bytes: packRecords(recs, b.kind, b.variant), shade: b.shade, surface: on ? b.surface : undefined };
+  });
+  const vp = new Float32Array(fx.vp), [w, h] = fx.viewport;
+  const opts = { light: fx.light, ambient: fx.ambient, viewport: [0, 0, w, h] };
+  if (q.get('gpu') === '1') {
+    const { createDrawerWebGPU } = await import('./draw-webgpu.js');
+    const adapter = await navigator.gpu.requestAdapter();
+    const device = await adapter.requestDevice();
+    const ctx = canvas.getContext('webgpu');
+    const format = navigator.gpu.getPreferredCanvasFormat();
+    ctx.configure({ device, format, alphaMode: 'opaque' });
+    const drawer = await createDrawerWebGPU(device, { format, sampleCount: 4 });
+    drawer.draw(batches, vp, { ...opts, target: ctx.getCurrentTexture(), clear: [fx.clear[0], fx.clear[1], fx.clear[2], 1] });
+    await device.queue.onSubmittedWorkDone();
+  } else {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+    const drawer = createDrawer(gl, {});
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(fx.clear[0], fx.clear[1], fx.clear[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    drawer.draw(batches, vp, opts);
+    document.body.dataset.glError = String(gl.getError());
+  }
+} catch (e) {
+  document.body.dataset.error = String(e && e.message || e);
+}
+document.body.dataset.ready = '1';
+</script>

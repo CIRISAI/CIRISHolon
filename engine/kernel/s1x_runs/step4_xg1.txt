@@ -1,0 +1,8 @@
+XG1 trig: acos digest equal (4096), atan2 digest equal (4096), 19/19 specials equal
+XG1 mode fn 1: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 mode fn 2: 1024 records, digest equal, 4/4 pinned records equal, ret 1024/1024, refused 0/0
+XG1 edge fn 1: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 edge fn 2: 36 records, digest equal, 36/36 pinned records equal, ret 36/36, refused 0/0
+XG1 refuse: 8/8 calls as pinned
+XG4 regime (this tier): imports 0, memory.grow 0, (memory (;0;) 508 508), memory 508 -> 508 pages (want 508)
+XG1 GREEN

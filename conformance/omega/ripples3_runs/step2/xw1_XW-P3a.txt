@@ -1,0 +1,2 @@
+XW1 regime: imports 1 (Math.sin), want 0
+XW1 RED: regime

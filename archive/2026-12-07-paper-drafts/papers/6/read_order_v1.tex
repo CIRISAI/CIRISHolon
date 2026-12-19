@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TrER}{\mathrm{Tr}_{\mathrm{ER}}}
+\newcommand{\TrRE}{\mathrm{Tr}_{\mathrm{RE}}}
+\newcommand{\Trsym}{\mathrm{Tr}_{\mathrm{sym}}}
+\begin{document}
+\title{Read order on a two-step walk: an exact mirror law, a step-order excess, and its dependence on the starting state}
+\author{Eric Moore\\ Independent researcher}
+\date{6 December 2026}
+\maketitle
+
+\begin{abstract}
+In a dynamics stepped in frames, each frame a travel and then a read, the same history can be run in the other order, a read and then a travel. We study the difference between the two orders. It is an ordering effect that vanishes exactly when the stepping is stationary, which in this setting is a clean form of one of Sakharov's conditions for an excess of matter over antimatter: no departure from stationarity, no excess. Most of what we use is known and is credited first: an antiparticle as a particle run backward (Stueckelberg, Feynman); Sakharov's conditions; leptogenesis (Fukugita and Yanagida) and its decays-and-inverse-decays Boltzmann treatment (Buchm\"uller, Di Bari and Pl\"umacher; Giudice et al.); and, for the two orders of a two-step method, the adjoint of a splitting method and its relation to Lie--Trotter and Strang splitting. What this note adds is the following. (i) Exact, and checked in Lean~4: on the three-axis lattice walk the inverse of travel-then-read is the mirror image of read-then-travel; the two orders, run over one history, sit one frame apart in their reads; and with a read that does not change from frame to frame they leave the same count at every frame. We add, by hand, that on a ladder of frames whose widths grow by a fixed ratio $q$ the read-first walk at read rate $\kappa$ equals the travel-first walk at rate $q\kappa$, exactly. (ii) Computed, in a two-flavour toy of leptogenesis with decays and inverse decays only: the excess between the two orders is first order in the rate at which the read width changes, with the coefficient $d\ln \mathrm{Tr}/d\ln\kappa$ at all 12 cells tested, and the maximal coefficient follows a closed form that passes $3/8$ near washout strength $K=261$, the walk lying within $0.0004$ of it at $K=60$, $261$ and $400$. (iii) Computed, and the question this note ends on: started at the hottest bath allowed by the bound on primordial gravitational waves with no heavy states present, the walk leaves an excess of the \emph{opposite} sign to the one it leaves from a thermal start, and even at the start of the record's own grid a zero initial abundance reverses the sign. The textbook statement that strong washout forgets the start does not hold for this mechanism in this model. The mechanism needs the heavy states in equilibrium at the start, and what puts them there is not derived.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The picture.} Film one frame: a travel, then a look. Run the film backward and you see a look, then a travel; that backward film is the mirror walk. If the scene holds still while it is filmed, the film and its mirror leave the same amount behind. If the scene is changing, they do not match, and what is left over is the excess. Where the film starts turns out to matter.
+
+\paragraph{What is known, and credited first.} That an antiparticle can be read as a particle running backward in time is Stueckelberg's \cite{Stueckelberg} and Feynman's \cite{Feynman}. That an excess of matter needs baryon-number violation, C and CP violation and a departure from thermal equilibrium is Sakharov's \cite{Sakharov}. Producing it from the decays of heavy neutrinos is Fukugita and Yanagida's leptogenesis \cite{FY}; the Boltzmann treatment with decays and inverse decays that our toy uses, with the efficiency, its washout parameter $K$ and its dependence on the initial abundance, is that of Buchm\"uller, Di Bari and Pl\"umacher \cite{BDP} and Giudice, Notari, Raidal, Riotto and Strumia \cite{GNRRS}; flavour decoherence setting the yield is Blanchet, Di Bari and Raffelt \cite{BDR} and Beneke et al.\ \cite{BGFH}. For a dynamics split into two flows, the two orders of the Lie--Trotter product \cite{Trotter} are each other's adjoint method (the method $\psi_h^{*}=\psi_{-h}^{-1}$, which for a two-flow splitting is the same splitting with the flows in reverse order), their symmetric composition is Strang's splitting \cite{Strang}, and the two are conjugate up to the first and last step \cite{BCM}. With frames of constant width, then, the two orders differ only at the ends; that is the splitting literature's statement, and our Corollary~\ref{c:noch} is its exact form for this walk. The order effect and the log-slope below were not found in the leptogenesis papers the record read (\cite{BDR,BGFH}); the Trotter-ordering and quantum-Zeno literature outside leptogenesis was not searched for it beyond the review \cite{BCM}. The author does not claim novelty for any idea here; what follows is credited, and the contribution is stated next.
+
+\paragraph{What this note adds.} Three exact statements about the frame and its two orders, machine-checked in Lean~4; one exact corollary proved by hand (the ladder with widths in fixed ratio turns the order swap into a rescaling of the read rate); a structural proposition (the net is a linear functional of the source history with a kernel independent of the source); and a set of computed records, in one two-flavour model, of the size of the excess and of its dependence on where the walk starts. The results are these.
+\begin{enumerate}
+\item \textbf{The mirror law} (Theorem~\ref{t:mirror}, Lean). On the three-axis walk the inverse of travel-then-read is the mirror image of read-then-travel, with the read inverted and mirrored. In the flavour toy, travel and read are self-adjoint for one inner product, so the adjoint of travel-then-read is read-then-travel (Proposition~\ref{p:adj}).
+\item \textbf{One frame apart; no change, no excess} (Theorem~\ref{t:shift}, Corollary~\ref{c:noch}, Lean). Travel-then-read with reads $R_k$ is read-then-travel with the reads moved one frame later, read once more; with a read that does not change, the two leave the same count at every frame.
+\item \textbf{The ladder rescaling} (Corollary~\ref{c:geo}, by hand). If the read widths grow by a fixed ratio $q$, the read-first walk at rate $\kappa$ equals the travel-first walk at rate $q\kappa$; the first-order law with its remainder follows (Proposition~\ref{p:first}).
+\item \textbf{The step-order law} (Section~\ref{s:computed}, computed). The relative excess is $c/n$ with $c=d\ln\Trsym/d\ln\kappa$ at 12 of 12 cells; on fixed-duration frames it is $-\int\rho\,z^{-2}dz$; the remainder is second order; the maximum of $c$ follows a closed form through $3/8$.
+\item \textbf{The starting state} (Section~\ref{s:start}, computed). From the reheating bound with no heavy states the excess reverses sign; the open question this leaves is stated there.
+\end{enumerate}
+
+\paragraph{What kind of evidence.} Theorems~\ref{t:mirror} and~\ref{t:shift} and Corollary~\ref{c:noch} are proved in the text and are machine-checked in \path{lean/CIRISHolon/StraightLine.lean}, Steps~4 and~5 (\texttt{step4\_\allowbreak frame\_\allowbreak read\_\allowbreak backward}, \texttt{step5\_\allowbreak no\_\allowbreak change\_\allowbreak no\_\allowbreak matter}), of \url{https://github.com/CIRISAI/CIRISHolon} at commit \path{81aa2382}. Proposition~\ref{p:adj}, Corollary~\ref{c:geo} and Propositions~\ref{p:first} and~\ref{p:lin} are proved by hand only, and checked by the scripts of Section~\ref{s:verify}. Everything marked \emph{computed} is read from runs recorded in that repository at that commit, under \path{conformance/}; we name the record for each number, and we recomputed the ones we say we recomputed. The model in which every computed number lives is a two-flavour toy of leptogenesis with \emph{decays and inverse decays only}: $\Delta L=2$ washout and $\Delta L=1$ scatterings are omitted, Yukawa perturbativity is not imposed, and no CP phase is put in (Section~\ref{s:model}). Nothing here shows that nature uses this mechanism, and nothing here derives the observed baryon asymmetry.
+
+\section{Frames and the two orders}\label{s:exact}
+
+\begin{definition}[Two orders over one history]\label{d:orders}
+Let $Y$ be a set of states, $y_0\in Y$, and for each frame $k=0,1,2,\dots$ let $E_k:Y\to Y$ (the travel) and $R_k:Y\to Y$ (the read) be maps. The \emph{travel-first} (ER) run and the \emph{read-first} (RE) run are
+\[ x_0=y_0,\quad x_{k+1}=R_k(E_k(x_k));\qquad y_0^{\prime}=y_0,\quad y^{\prime}_{k+1}=E_k(R_k(y^{\prime}_k)). \]
+We write $x_n=\mathrm{ER}(E,R,y_0)_n$ and $y^{\prime}_n=\mathrm{RE}(E,R,y_0)_n$ (Lean: \texttt{matterRun}, \texttt{antiRun}). A \emph{count} is a map $t:Y\to Z$ to any set; a read \emph{keeps the count} if $t\circ R_k=t$.
+\end{definition}
+
+Both runs use the same history: the same travels and reads in the same frame order. Only the order inside a frame differs.
+
+\subsection{The mirror law on the lattice walk}
+
+We use the walk of \cite{Paper1,Paper3} only through its hops; its returning modes \cite{Paper2} and the reading of one generation as five bits of timing on its beat \cite{Paper5} are not used here. States are maps $\psi:\Z^3\to V$ into an abelian group (sites in half-cells). A spin rule splits each value along axis $a$ into a part riding forward and a part riding back, $v=u_a(v)+d_a(v)$, with $u_a,d_a$ additive, idempotent and $u_a d_a=d_a u_a=0$. The hop of size $n\in\Z$ along $a$ is $(H_a(n)\psi)(x)=u_a\psi(x-n e_a)+d_a\psi(x+n e_a)$. A frame $F_r$ is the product of the five hops of sizes $1,1,2,1,1$ along the axes $a,b,c,b,a$ (axes turned $r$ places), applied in that order; the list of sub-steps is a palindrome. The mirror is $(M\psi)(x)=\psi(-x)$, an involution.
+
+\begin{lemma}\label{l:hops}
+(a) $H_a(m)H_a(n)=H_a(m+n)$ and $H_a(0)=1$; so $H_a(n)^{-1}=H_a(-n)$. (b) $H_a(n)M=MH_a(-n)$. (c) $MF_rM=F_r^{-1}$.
+\end{lemma}
+\begin{proof}
+(a) Expanding $H_a(m)H_a(n)\psi$ gives four terms; the cross terms vanish by $u_ad_a=d_au_a=0$, and $u_a^2=u_a$, $d_a^2=d_a$ leave $u_a\psi(x-(m+n)e_a)+d_a\psi(x+(m+n)e_a)$; at $n=0$ the sum $u_a+d_a$ is the identity. (b) $(H_a(n)M\psi)(x)=u_a\psi(-x+ne_a)+d_a\psi(-x-ne_a)=(MH_a(-n)\psi)(x)$. (c) Write $F_r=H_{s_5}\cdots H_{s_1}$ with $s_1,\dots,s_5$ the sub-steps in time order. By (b), $MF_rM=H_{s_5}(-)\cdots H_{s_1}(-)$, each hop reversed. By (a), $F_r^{-1}=H_{s_1}(-)\cdots H_{s_5}(-)$. The two agree because $s_i=s_{6-i}$.
+\end{proof}
+
+\begin{theorem}[The frame read backward is the mirror walk]\label{t:mirror}
+For every spin rule, every frame $F_r$ and every bijection $R$ of the states, the inverse of travel-then-read $R\circ F_r$ is the mirror image of read-then-travel with the read inverted and mirrored:
+\[ (R\circ F_r)^{-1}=M\circ\big(F_r\circ (MR^{-1}M)\big)\circ M, \]
+as a two-sided inverse. (Lean: \texttt{frame\_read\_backward}, in \texttt{step4\_frame\_read\_backward}.)
+\end{theorem}
+\begin{proof}
+The right side is $MF_rM\,R^{-1}MM=F_r^{-1}R^{-1}$ by Lemma~\ref{l:hops}(c) and $M^2=1$, which is $(RF_r)^{-1}$.
+\end{proof}
+
+The same statement in adjoint form, for the two-flavour toy of Section~\ref{s:model}, is the following; there the reads are not lattice maps but damping steps on a three-component state, and the role of the mirror is played by the adjoint.
+
+\begin{proposition}[Adjoint form]\label{p:adj}
+On $\R^3$ with $y=(A,B,X)$ let $G=\mathrm{diag}(1,1,2)$ and $\langle y,y'\rangle=y^{T}Gy'$. For $0<p<1$ put $\sigma=2\sqrt{p(1-p)}$, $\gamma=2p-1$, $v=(\sigma,-\sigma,\gamma)$, $u=(\sigma/2,-\sigma/2,\gamma)$, and for $\lambda\ge0$, $\omega\ge0$
+\[ R(\lambda)=1+(e^{-\lambda}-1)\,v\,u^{T},\qquad L(\omega)=\mathrm{diag}(e^{-\omega},1,e^{-\omega/2}). \]
+Then (a) $u^Tv=1$, so $R(\lambda)R(\mu)=R(\lambda+\mu)$ and $R(0)=1$; (b) $Gv=2u$, so $R(\lambda)$ is $G$-self-adjoint, and so is $L(\omega)$; (c) the $G$-adjoint of $R(\lambda)L(\omega)$ is $L(\omega)R(\lambda)$; (d) the count $t(y)=A+B$ is kept by every read, $t\circ R(\lambda)=t$, and $R(\lambda)$ fixes every $y$ with $u^Ty=0$, in particular $y=0$.
+\end{proposition}
+\begin{proof}
+(a) $u^Tv=\sigma^2+\gamma^2=4p(1-p)+(2p-1)^2=1$; then $(vu^T)^2=vu^T$, and $(1+\alpha vu^T)(1+\beta vu^T)=1+(\alpha+\beta+\alpha\beta)vu^T$ with $1+\alpha=e^{-\lambda}$, $1+\beta=e^{-\mu}$ gives $1+(e^{-\lambda-\mu}-1)vu^T$. (b) $GR=G+(e^{-\lambda}-1)Gvu^T=G+2(e^{-\lambda}-1)uu^T$, symmetric, so $GR=R^TG$; $L$ is diagonal and commutes with $G$. (c) The $G$-adjoint of a product is the product of the adjoints in reverse order (Lean: \texttt{adjoint\_of\_travel\_then\_read}). (d) $t(v)=\sigma-\sigma=0$; and $R(\lambda)y=y$ when $u^Ty=0$.
+\end{proof}
+
+\paragraph{Computed.} The engine's matrices of the two orders in this toy agree with Proposition~\ref{p:adj}(c) to $0$ at $p=0.5$ and $1.1\times10^{-19}$ at $p=0.3$ on a 64-frame ladder; a read that is not self-adjoint is caught at $1.09\times10^{-3}$ (\path{conformance/omega/FRAME_DERIVE1_RESULTS.md}, A1--A3 and plant). The record writes the read as $1+2fww^TG$ with $w=(s/2,-s/2,c)$; with $s=\sigma$ the self-adjoint form is $w=v/2=(\sigma/2,-\sigma/2,\gamma/2)$, so the third entry there must be read as half the coherence weight. This changes nothing computed.
+
+\subsection{One frame apart}
+
+\begin{theorem}[The two orders sit one frame apart]\label{t:shift}
+In Definition~\ref{d:orders}, let $(S_k)$ be reads with $S_0(y_0)=y_0$ and $S_{k+1}=R_k$ for all $k$. Then for every $n$,
+\[ S_n\big(\mathrm{RE}(E,S,y_0)_n\big)=\mathrm{ER}(E,R,y_0)_n . \]
+If moreover every $S_n$ keeps a count $t$, then $t(\mathrm{ER}(E,R,y_0)_n)=t(\mathrm{RE}(E,S,y_0)_n)$. (Lean: \texttt{one\_frame\_apart}, \texttt{shifted\_reads\_same\_count}; for the lattice walk, the second clause of \texttt{step5\_no\_change\_no\_matter}.)
+\end{theorem}
+\begin{proof}
+Induction on $n$. At $n=0$ it is $S_0y_0=y_0$. If it holds at $n$, then $S_{n+1}(E_n(S_n(y^{\prime}_n)))=R_n(E_n(x_n))=x_{n+1}$. The count statement applies $t$ and $t\circ S_n=t$.
+\end{proof}
+
+\begin{corollary}[No change, no excess]\label{c:noch}
+If every frame uses the same read, $R_k=R$, with $R(y_0)=y_0$ and $t\circ R=t$, then the two orders leave the same count at every frame: $t(\mathrm{ER}_n)=t(\mathrm{RE}_n)$. (Lean: \texttt{no\_change\_no\_matter}; first clause of \texttt{step5\_no\_change\_no\_matter}.)
+\end{corollary}
+\begin{proof}
+Take $S_k=R$ in Theorem~\ref{t:shift}.
+\end{proof}
+
+The travels $E_k$ are arbitrary in both statements: they may change from frame to frame, carry a source, and need not be invertible. Only a change in the read separates the two orders.
+
+\subsection{Read widths: the ladder rescaling and the first-order law}
+
+Now let the reads come from one family, $R_k=R(\kappa h_k)$, with $h_k>0$ the width of frame $k$ and $\kappa\ge0$ the read rate, and suppose $R(\lambda)$ fixes $y_0$ and keeps the count $t$, as in Proposition~\ref{p:adj}(d) with $y_0=0$. Write $\TrER(\kappa;h_0,\dots,h_{N-1})$ and $\TrRE(\kappa;\dots)$ for $t$ after $N$ frames.
+
+\begin{corollary}[The ladder rescaling]\label{c:geo}
+(a) For any $h_N>0$, $\TrRE(\kappa;h_0,\dots,h_{N-1})=\TrER(\kappa;h_1,\dots,h_N)$, the travels unchanged. (b) If $h_{k+1}=qh_k$ for $0\le k\le N-2$, then $\TrRE(\kappa)=\TrER(q\kappa)$ exactly. (c) If all widths are equal, $\TrRE=\TrER$ exactly.
+\end{corollary}
+\begin{proof}
+(a) Apply Theorem~\ref{t:shift} with $S_k=R(\kappa h_k)$ as the read-first reads and $R'_k=R(\kappa h_{k+1})$ as the travel-first reads; $S_0=R(\kappa h_0)$ fixes $y_0$. The read of frame $N-1$ in the travel-first run is applied last and keeps $t$, so $h_N$ does not matter. (b) Then $R(\kappa h_{k+1})=R(q\kappa h_k)$ for $k\le N-2$, and the last read does not matter; so the right side of (a) is the travel-first run at rate $q\kappa$. (c) is (b) with $q=1$, or Corollary~\ref{c:noch}.
+\end{proof}
+
+So on a ladder of $n$ frames per e-fold of $z$, where $q=e^{1/n}$, the relative excess is exactly a difference quotient in the read rate:
+\[ D:=\frac{\TrRE-\TrER}{\Trsym}=\frac{\TrER(e^{1/n}\kappa)-\TrER(\kappa)}{\Trsym(\kappa)}. \]
+When the walk has a large-$n$ limit, $nD\to d\ln\mathrm{Tr}/d\ln\kappa$, the log-slope of the yield in the read rate. The record's identity $c=d\ln\Trsym/d\ln\kappa$ (Section~\ref{s:computed}) is this limit; the exact form at finite $n$ is new to this note.
+
+\begin{proposition}[First-order law with remainder]\label{p:first}
+For general widths let $u^{*}_k=\ln(h_{k+1}/h_k)$, and $F(w)=\TrER$ with read parameters $\lambda_k=\kappa h_ke^{w_k}$. Then $F$ is smooth, and
+\[ \TrRE-\TrER=F(u^{*})-F(0)=\sum_k u^{*}_k\,\partial_kF(0)+\tfrac12\,u^{*T}\,\nabla^2F(\theta u^{*})\,u^{*}\quad\text{for some }\theta\in(0,1). \]
+With $\rho_k=\partial_k\ln F(0)$, the response of the log yield to the read of frame $k$ alone, the relative excess is $\sum_ku^{*}_k\rho_k$ plus the second-order remainder.
+\end{proposition}
+\begin{proof}
+The equality $\TrRE=F(u^{*})$ is Corollary~\ref{c:geo}(a), with $h_N$ chosen freely (the last read does not change $t$). For the reads of Proposition~\ref{p:adj}, $F$ is affine in each $e^{-\lambda_k}$ separately (each read occurs once and is affine in $e^{-\lambda}$), hence smooth in $w$; the rest is Taylor's theorem with the Lagrange remainder.
+\end{proof}
+
+On the three ladders of the record \cite{rec}: for $n$ frames per e-fold, $u^{*}_k=1/n$ and the leading term is $(1/n)\sum_k\rho_k=(1/n)\,d\ln\mathrm{Tr}/d\ln\kappa$; for constant width, $u^{*}_k=0$; for frames of fixed duration in cosmic time in the radiation era, edges $z_k=\sqrt{z_0^2+2k/n_M}$, we find $u^{*}_k=-1/(n_Mz_k^2)+O(n_M^{-2})$, so $n_MD\to-\int\rho(z)\,z^{-2}\,dz$. The weight $z^{-2}$ favours early frames, where there are fewer frames per e-fold. Proposition~\ref{p:first} does not bound the remainder for the walk; its size is computed (C3 below).
+
+\begin{proposition}[The net is linear in the source history]\label{p:lin}
+Let the travels be affine, $E_k(y)=L_ky+s_ke_1$, with $L_k$ and $R_k$ linear and independent of the sources $s_k$, $y_0=0$, and $t$ linear. Then $\TrER-\TrRE=\sum_{k}s_k\,\nu_k$ with
+\[ \nu_k=t\big(R_{N-1}L_{N-1}\cdots R_{k+1}L_{k+1}R_k\,e_1\big)-t\big(L_{N-1}R_{N-1}\cdots L_{k+1}R_{k+1}\,e_1\big), \]
+a kernel fixed by the washout, the reads and the widths alone. In particular, if the heavy abundance present when the bath appears is $N_i$ and the sources are affine in $N_i$, the net is $A_0+N_iA_1$ exactly; and if $\sum_ks_k=0$, the net is $\sum_ks_k(\nu_k-\bar\nu)$ for any constant $\bar\nu$: only the variation of the kernel across frames counts.
+\end{proposition}
+\begin{proof}
+Unroll both recursions; each source enters once and is carried linearly to the end. In the travel-first run, $s_k$ enters before the read of frame $k$; in the read-first run, after it.
+\end{proof}
+
+At $\kappa=0$ the reads are the identity and $\nu_k=0$. The kernel of one order alone at $\kappa=0$ is $t(L_{N-1}\cdots L_{k+1}e_1)=\exp(-\sum_{j>k}\omega_j)$, the unread efficiency kernel: an early frame is weighted by the washout after it, which is why, for the unread yield, a strong washout forgets early sources. With the read on, the component $e_2$ is not washed ($L_ke_2=e_2$), so a read that moves weight into it shields that weight from the washout after it; the kernel $\nu_k$ of an early frame need not then decay with the washout. We record this as a fact of the model's equations, not as an explanation of Section~\ref{s:start}.
+
+\section{The model in which the numbers live}\label{s:model}
+
+All computed numbers are from the two-sector walk of \path{engine/crates/holon-baryo} (\path{walk.rs}, \path{two_sector.rs}), described in \path{conformance/baryo/overshoot1/TWO_SECTOR_WALK.md}. In $z=M/T$, with $M$ the heavy mass, the heavy states obey the decays-and-inverse-decays equation of \cite{BDP} (their Eq.~12), $dN_N/dz=-D(N_N-N_{\mathrm{eq}})$, $D=Kz\,K_1(z)/K_2(z)$, $N_{\mathrm{eq}}=\tfrac12z^2K_2(z)$; the source is $g=D(N_N-N_{\mathrm{eq}})$ and the inverse-decay washout $W=\tfrac K4z^3K_1(z)$, on an 8000-point grid from $z=0.01$ to $60$. Each of two sectors carries a flavour state $(A,B,X)$ in the basis of the decay direction; per frame the travel is $A\mapsto Ae^{-\Omega_k}+S_k$, $X\mapsto Xe^{-\Omega_k/2}$, $B$ unchanged ($\Omega_k$ the washout and $S_k$ the washed source over the frame), and the read is $R(\kappa h_k)$ of Proposition~\ref{p:adj}. The lepton sector runs ER, the antilepton sector RE; both get the same source; there is no CP asymmetry in the decay ($\epsilon=0$). The net is $\TrER-\TrRE=-D\,\Trsym$. Its sign is set by which sector is assigned which order: swapping the assignment flips it exactly, and nothing in the model fixes the assignment. The ordering, not a CP phase, carries the asymmetry, and the net is zero with the read off or the washout off (\path{TWO_SECTOR_WALK.md}, tests (a)--(d)). $\Delta L=2$ washout and $\Delta L=1$ scatterings are omitted.
+
+\section{The step-order law (computed)}\label{s:computed}
+
+All items are computed and read from records at commit \path{81aa2382}; paths are under \path{conformance/}.
+
+\paragraph{C1. No change, no excess, in the engine.} At the joining point ($K=2.864$, $p=0.5$, $\kappa=0.0358$, 64 frames) every read width set to the mean gives a net of exactly $0.0$; the widths reversed in order, the travel untouched, give $-4.390388\times10^{-9}$ against $+3.602721\times10^{-5}$, the opposite sign (\path{omega/FRAME_DERIVE1_RESULTS.md}, A4, A5). Both orders the same gives $|\mathrm{net}|/|\mathrm{total}|\le10^{-12}$ in every run below.
+
+\paragraph{C2. The coefficient is the log-slope, at 12 of 12 cells.} On the ladder of $n$ frames per e-fold (rungs $16$ to $512$, Richardson on the last three), $c=\lim nD$ agrees with a central difference of $\ln\Trsym$ in $\ln\kappa$ at all 12 cells ($K=10$, $46$; $p=0.5$; $\kappa=0.0889$, $0.1581$, $0.2812$, $0.5$, $1$, $5$), worst difference $5.3\times10^{-5}$ against a bound of $5\times10^{-4}$, with $c$ of order $0.01$ to $0.35$. On frames of constant width the excess is $0.0$ exactly at every rung $16$ to $256$ at all 12 cells. On frames of fixed duration the excess is first order in $1/n_M$ (measured order $1.003$ to $1.004$ at $K=10$, $1.02$ at $K=46$, $\kappa\le0.5$), has the opposite sign to the geometric ladder's at every cell with $\kappa\le0.2812$, and matches the predicted coefficient $-\int\rho\,z^{-2}dz$, computed beforehand from the symmetric walk alone, within $0.1$ to $0.5\%$ ($K=10$) and $0.5$ to $1.0\%$ ($K=46$) (\path{baryo/overshoot1/CONST_TAU_WALK.md}, S1--S3; the prediction \path{CONST_TAU_PRED.md} was committed before that walk ran).
+
+\paragraph{C3. The remainder is second order.} At 256 frames per unit, $K=10$, $\kappa=0.1581$, the coefficient is $-0.09842$ against the prediction $-0.09841$; the walk's excess over the prediction falls by $0.22$ to $0.29$ per doubling of the frame count at the ten included cells of twelve, i.e.\ as $1/n^2$ (\path{baryo/overshoot1/FRAMES_256_RESULTS.md}).
+
+\paragraph{C4. The maximal coefficient and its closed form.} Over the read rate, $c$ has a maximum $c_{\max}(K)$. A closed form (\path{unify/ORDER_LIMIT1_RESULTS.md}) gives $c_{\max}\approx1-2/\sqrt{L}$ with $L$ a flux logarithm growing like $\tfrac13\ln K+\ln\ln K$, so $c_{\max}=3/8$ at $L=256/25$, which the form places at $K=260.9$. The walk:
+
+\begin{center}\small
+\begin{tabular}{rccccc}
+$K$ & walk, $p=0.5$ & walk, $p=0.3$ & closed form & form $-$ walk & power-law fit\\\hline
+60 & 0.35335 & 0.35247 & 0.35365 & $+0.00030$ & \\
+261 & 0.37523 & 0.37526 & 0.37500 & $-0.00022$ & 0.3630\\
+400 & 0.38123 & 0.38140 & 0.38084 & $-0.00039$ & 0.3648
+\end{tabular}
+\end{center}
+(\path{baryo/overshoot1/ORDER_K261_RESULTS.md}; $K\le60$ from \path{TWO_SECTOR_WALK.md}, table 6.) The $K=400$ run holds every staked statement. The $K=261$ run was read on its draft bars, by which its unread-yield check fails ($5.45\times10^{-3}$ against $3\times10^{-3}$) and nothing below it is read; the reviewer's bars, set down before the run, would pass all but the gap between the two mixes. The walk climbs on the logarithm, not on the power law, and sits $0.0002$ to $0.0004$ above the form past $K=125$.
+
+\paragraph{C5. The join with the horizon, as computed.} The record converts the walk's net on fixed-duration frames into a heavy mass by taking one frame as one Planck time and joins it to the measured de Sitter horizon (\path{omega/FRAME_JOIN1_RESULTS.md}). At its staked inputs (supersymmetric content, $K=2.864$, a tau-Yukawa reader at $\tan\beta=50$) it finds $n^{*}=1.686\times10^4$ frames per Hubble time, $T=M=1.88\times10^{16}$~GeV, and a predicted final horizon $1.929$ times the measured one, inside its stated band of a factor $2$; across $\tan\beta=45$ to $55$ the ratio runs from $4.45$ to $0.80$. The record states that the band is narrower than the propagated input uncertainty. At the measured cell width of $3.53$ Planck lengths the same relation gives $T=6.43\times10^{15}$~GeV, $1.339$ times the reheating bound $4.8\times10^{15}$~GeV, with the horizon ratio $0.226$, and no width or reader in its range puts both the temperature below the bound and the horizon within a factor two (\path{omega/CELL_WIDTH1_RESULTS.md}). Every one of these numbers assumes the heavy states start in equilibrium at $z=0.01$. That assumption is what the next section tests.
+
+\section{The starting state (computed), and the question it opens}\label{s:start}
+
+\paragraph{The run.} FIRST-HEAT-1 (\path{omega/FIRST_HEAT1_STAKE.md}, rulings \path{FIRST_HEAT1_RULINGS.md}, results \path{FIRST_HEAT1_RESULTS.md}; stake, rulings and instrument each committed before any number) starts the bath at the hottest temperature instant reheating allows under $r<0.036$, $T_{\max}=4.8\times10^{15}$~GeV, so at $z_0=M/T_{\max}=3.91$ (one Planck length per cell) or $1.34$ (the measured width), with \emph{no heavy states present}. Below $z_0$ there is no bath, no source and no washout; the frames start at the bath. All gates (G1--G6) were green on the first build with every planted fault caught; G7's clean cell fails its own $1\%$ rule at the primary maximum and is not read.
+
+\paragraph{FH2: the sign flips.} At the record's thermal roots, heavy mass held, $K=2.864$, the absolute net $A$ (Richardson on $n_M=64,128$, times the source share $\tfrac12$):
+
+\begin{center}\small
+\begin{tabular}{lcccccl}
+row & $z_0$ & $A_{\mathrm{late}}$ & $A_{\mathrm{th}}$ & $R_A=A_{\mathrm{late}}/A_{\mathrm{th}}$ & $R_0$ (efficiency) & branch\\\hline
+$a=1$, $\kappa=0.03582$ & 3.91 & $-1.899\times10^{-5}$ & $+1.153\times10^{-3}$ & $-0.0165$ & $+0.1805$ & DEPARTS, sign flip\\
+$a=3.53$, $\kappa=0.10460$ & 1.34 & $-1.445\times10^{-3}$ & $+2.784\times10^{-3}$ & $-0.519$ & $+0.6534$ & DEPARTS, sign flip
+\end{tabular}
+\end{center}
+$R_0$ is the ratio of the unread yields, late start over thermal start: the textbook efficiency, which keeps its sign and loses only size. The walk's net does not follow it; it reverses. We recomputed all five numbers of each row from the stake's inputs with an independent port of the walk (Section~\ref{s:verify}) and agree to the digits shown. The reversal does not go away when the start is moved earlier: with no heavy states at the record's own first grid point, $z_0=0.01$, the zero start's net over the thermal one is $-2.36$ at $K=2.864$ (recomputed: $-2.359$ at $\kappa=0.03582$) and about $-15.6$ at $K=55.24$, the opposite sign and a larger size (the $K=55$ and $64$ columns fail the convergence gate G6 and are reported by the record as not read).
+
+\paragraph{FH1 and FH3: not read, and why.} FH1 asks whether a late start leaves the measured excess at any heavy mass. On all eight rows the matter-sign maximum is at most $0.0026$ of the measured excess and the antimatter-sign maximum $0.086$ to $0.579$: no row reaches it with either sign. The stake's rule nonetheless marks every row NOT READ: it voids a row whose edge column exceeds $10\%$ of $|Q_{\max}|$, and with a maximum near zero that threshold is near zero and the maximum sits at the table's edge, where $|A|\sim10^{-10}$. The branch the numbers describe (``the late start leaves no matter-sign excess at any mass'') is therefore not the staked reading; the record names this as a fault of the rule for a case added in review, owed as an amendment before FH1 is read again from the same tables. FH3 asks whether strong washout ($K=55.24$, $64.2$) forgets the start; every column fails G6 or the tolerance cap, so it is NOT READ, and the unread ratios are far from $1$ at every column. FH4, the non-thermal source, is not read, as the stake requires on rows not read.
+
+\paragraph{What the run says.} In the decays-and-inverse-decays model, with $\Delta L=2$ washout and $\Delta L=1$ scatterings omitted, the frame's walk cannot leave the measured matter excess from a bath that starts at or below the reheating bound with no heavy states: what it leaves there has the wrong sign. The literature's expectation is different for the efficiency: with zero initial abundance, inverse decays first make a negative asymmetry that later decays cancel unless washout breaks the cancellation \cite[Sec.~2.3]{BDP}, and for $K\gg1$ the early negative part is neglected as efficiently washed out, ``practically equivalent to assuming thermal initial abundance'' \cite[Sec.~2.3.2]{BDP}. For the order difference this equivalence fails here, and FH2 is a read of it.
+
+\paragraph{The question.} The mechanism, as computed, requires the heavy states to be in equilibrium at the start. What puts them there is not derived. The record lists what is owed, each to be staked before it is run:
+\begin{enumerate}
+\item an amendment to FH1's rule for the case $Q_{\max}\le0$, written now that the case has been seen and saying so, and FH1 read again from the same tables;
+\item FH4: a non-thermal source of heavy states at the first heat (decay of the reheating field needs $m_\phi>2M$, above the inflation scale of the same bound at $a=1$; preheating has no such floor), with the sign of what it must supply stated, since a source that puts the heavy states in at equilibrium is what the thermal start already assumes; by Proposition~\ref{p:lin} the answer is one number per row, $A_1$;
+\item why the order difference keeps its start at strong washout, the early inverse-decay phase read directly. Proposition~\ref{p:lin} reduces this to the shape of the kernel $\nu_k$ over early frames, and the unwashed direction noted after it is one candidate; neither is shown to be the reason.
+\end{enumerate}
+Outside this campaign and also owed: $\Delta L=2$ washout, which in the standard treatment would suppress the efficiency by $e^{-79}$ to $e^{-229}$ at these masses (\path{FIRST_HEAT1_STAKE.md}, from \cite{BDP}), and a search of leptogenesis with that washout above $10^{14}$~GeV.
+
+\section{Verification}\label{s:verify}
+
+We did not rebuild the Lean project; the theorem names are those of the file at \path{81aa2382}. The scripts in \path{checks/} (Python~3, \texttt{numpy}, \texttt{scipy}, \texttt{sympy}; single-threaded, each under ten seconds) check:
+\path{check_algebra.py}: Proposition~\ref{p:adj}(a)--(d) symbolically; $u^{*}_k$ on the geometric ladder ($1/n$) and on the fixed-duration ladder ($-\epsilon/z^2+2\epsilon^2/z^4$, $\epsilon=1/n_M$); $L=256/25$ at $3/8$; $T_{\max}=4.78\times10^{15}$~GeV from $r=0.036$ and $g^{*}=228.75$; $z_0=3.910$, $1.339$; the edges $0.9977$, $1.0044$.
+\path{toywalk.py}: a port of the record's source, frame tables and walk.
+\path{check_shift.py}: Corollary~\ref{c:geo}(b) on an exactly geometric ladder with the record's source, $|\TrRE(\kappa)-\TrER(q\kappa)|/\TrRE=0$ and $1.2\times10^{-15}$ at $2000$ and $4000$ frames, while $\TrRE-\TrER$ is $1.4\times10^{-3}$ and $6.9\times10^{-4}$ of it; (c) on equal widths, $0$; on the record's ladder, whose first and last frames are cut, $\le8.4\times10^{-16}$; the coefficient $c=0.315481$ at $K=10$, $p=0.5$, $\kappa=0.1581$, equal to the record's table value, and the log-slope identity there to $1.3\times10^{-5}$.
+\path{check_tau.py}: the fixed-duration coefficient $-9.83296\times10^{-2}$ at the same cell, equal to the record's; linearity in $N_i$ (second difference $2.8\times10^{-11}$ relative); $\int g\,dz=6.7\times10^{-6}$ against $\int|g|\,dz=0.93$ for the zero start.
+\path{check_first_heat.py}: the FH2 rows and the $z_0=0.01$ ratio quoted above.
+All checks pass. Nothing in the records was found wrong except the coherence weight in the record's printed form of the read (Section~\ref{s:exact}, after Proposition~\ref{p:adj}), which does not enter any number.
+
+\section{Prior work and conclusion}
+
+\paragraph{Prior work.} Read: \cite{BDP}, Sections~1 to~2.3.2 in full (decays and inverse decays as the only processes, Eqs.~12--13; the negative early efficiency for $N<N_{\mathrm{eq}}$; the neglect of that part for $K\gg1$); the abstract page of \cite{GNRRS} (its Section~4.1, quoted by the record for the exact cancellation, we could not open); Sections~1.1--1.2 of \cite{BCM}, with the reversed Lie--Trotter order and Strang's form, its adjoint and conjugacy statements seen only through a summary. Not opened, cited from standard bibliographic data: \cite{Stueckelberg,Feynman,Sakharov,FY,Trotter,Strang,BDR,BGFH}. The equation for $z_i^{\max}$ in \cite{BDP} (their Eq.~127, used by the FIRST-HEAT stake) we did not see. The two orders of a split step are each other's adjoint in the sense of \cite{BCM}; Theorem~\ref{t:mirror} is the lattice form of that, with the mirror as the time reversal of the travel. Corollary~\ref{c:geo} and the exact difference-quotient form of the coefficient were not found in what we read.
+
+\paragraph{Conclusion.} Proved, and checked in Lean: the inverse of a frame is the mirror image of its other order (Theorem~\ref{t:mirror}); the two orders sit one frame apart in their reads (Theorem~\ref{t:shift}); with an unchanging read they leave the same count (Corollary~\ref{c:noch}). Proved by hand: the adjoint form in the toy (Proposition~\ref{p:adj}); on a ladder of fixed ratio the order swap is the read rate times that ratio (Corollary~\ref{c:geo}); the first-order law with its remainder (Proposition~\ref{p:first}); linearity of the net in the source (Proposition~\ref{p:lin}). Computed: the coefficient is the log-slope at 12 of 12 cells, $-\int\rho\,z^{-2}dz$ on fixed-duration frames, second order beyond, and its maximum follows a closed form through $3/8$. Computed, and open: started at the reheating bound with no heavy states, the walk's excess reverses sign, and even at the start of its own grid a zero abundance reverses it; the excess computed in this model needs the heavy states in equilibrium at the start, and what puts them there is the question this note leaves.
+
+\section*{Disclosure}
+AI-assisted research by a non-physicist, stated openly.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Paper1} E.~Moore, The palindromic split-step quantum walk in three dimensions and its offset family: where the isotropic speed bound holds, Zenodo (2026), DOI to be assigned.
+\bibitem{Paper2} E.~Moore, Returning modes of the palindromic split-step walk on a dyadic lattice: periods, speeds and rest, Zenodo (2026), DOI to be assigned.
+\bibitem{Paper3} E.~Moore, Three frames with the axes cycled: the beat of the palindromic walk, exact thirds, and the turn fraction between steps, Zenodo (2026), DOI to be assigned.
+\bibitem{Paper5} E.~Moore, Five bits of timing on a three-frame beat: one generation of matter as a word, Zenodo (2026), DOI to be assigned.
+\bibitem{rec} CIRISHolon repository, \url{https://github.com/CIRISAI/CIRISHolon}, commit \path{81aa2382}: \path{conformance/baryo/overshoot1/} and \path{conformance/omega/}, records named in the text.
+\bibitem{Stueckelberg} E.~C.~G.~Stueckelberg, Remarque \`a propos de la cr\'eation de paires de particules en th\'eorie de relativit\'e, \emph{Helv.\ Phys.\ Acta} \textbf{14}, 588 (1941).
+\bibitem{Feynman} R.~P.~Feynman, The theory of positrons, \emph{Phys.\ Rev.} \textbf{76}, 749 (1949).
+\bibitem{Sakharov} A.~D.~Sakharov, Violation of CP invariance, C asymmetry, and baryon asymmetry of the universe, \emph{JETP Lett.} \textbf{5}, 24 (1967).
+\bibitem{FY} M.~Fukugita, T.~Yanagida, Baryogenesis without grand unification, \emph{Phys.\ Lett.\ B} \textbf{174}, 45 (1986).
+\bibitem{BDP} W.~Buchm\"uller, P.~Di Bari, M.~Pl\"umacher, Leptogenesis for pedestrians, \emph{Ann.\ Phys.} \textbf{315}, 305 (2005), arXiv:hep-ph/0401240.
+\bibitem{GNRRS} G.~F.~Giudice, A.~Notari, M.~Raidal, A.~Riotto, A.~Strumia, Towards a complete theory of thermal leptogenesis in the SM and MSSM, \emph{Nucl.\ Phys.\ B} \textbf{685}, 89 (2004), arXiv:hep-ph/0310123.
+\bibitem{BDR} S.~Blanchet, P.~Di Bari, G.~G.~Raffelt, Quantum Zeno effect and the impact of flavor in leptogenesis, \emph{JCAP} \textbf{0703}, 012 (2007), arXiv:hep-ph/0611337.
+\bibitem{BGFH} M.~Beneke et al., arXiv:1007.4783 (2010), as cited by the record (not opened; author list and journal not checked).
+\bibitem{Trotter} H.~F.~Trotter, On the product of semi-groups of operators, \emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{10}, 545 (1959).
+\bibitem{Strang} G.~Strang, On the construction and comparison of difference schemes, \emph{SIAM J.\ Numer.\ Anal.} \textbf{5}, 506 (1968).
+\bibitem{BCM} S.~Blanes, F.~Casas, A.~Murua, Splitting methods for differential equations, arXiv:2401.01722 (2024), to appear in \emph{Acta Numerica}.
+\end{thebibliography}
+\end{document}

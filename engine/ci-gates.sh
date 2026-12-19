@@ -191,7 +191,17 @@ trap - EXIT
 reg_fail=0
 reg_ids=$(grep -oE '\*\*(M-[A-Z0-9-]+)\*\*' ../conformance/gravity/MISFITS.md | tr -d '*' | sort)
 [ "$(echo "$reg_ids" | wc -l)" -eq "$(echo "$reg_ids" | sort -u | wc -l)" ] || { reg_fail=1; echo "  duplicate misfit ids in registry"; }
+# NOT MISFIT IDS (2026-12-19, PR 475): label-shaped strings the scan reads that name no misfit. A gate fault,
+# not a registry gap: each is listed by its exact text, so a tenth id, or one of these cited as a misfit
+# elsewhere in a way the registry lacks, still has to be registered. The scan's sources are not excluded.
+#   M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE: outcome labels of the table in
+#     conformance/kernel_spike/SURVEY_SUSY_COEFFICIENT.md (where m_SUSY falls).
+#   M-F1 M-F5 M-F6: reviewers' finding labels (major findings 1, 5, 6) in conformance/review_ledger/UNIFY_PAPERS.md
+#     and review_ledger/texts/conformance_PRICE_FORM1_{1,2}_*.md.
+#   M-MISALIGNED: a reviewer's outcome label in review_ledger/texts/conformance_KEYSTONE1_0_KEYSTONE1_REVIEW.md.
+MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED "
 for id in $(grep -rhoE '\bM-[A-Z0-9-]+\b' ../conformance/ ../Audit/ 2>/dev/null | sort -u); do
+  case "$MISFIT_LABEL_ALLOW" in *" $id "*) continue;; esac
   echo "$reg_ids" | grep -qx "$id" || { reg_fail=1; echo "  ghost misfit citation: $id"; }
 done
 [ "$reg_fail" -eq 0 ] && ok "misfit registry: unique ids, no ghost citations" \
@@ -482,11 +492,12 @@ cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin1r 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin3p 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pinl1 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pindraw 2>/dev/null >/dev/null \
   && cargo build -q --release -p holon-kernel-cmp --target wasm32-unknown-unknown 2>/dev/null >/dev/null \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
-       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins1r.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3p.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsl1.sha256 >/dev/null 2>&1 && node gatel1.mjs --no-speed >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1 && node gate1r.mjs >/dev/null 2>&1 && node gate3p.mjs --json 2>/dev/null | tail -1 | grep -q '"Q1":true.*"Q2":true.*"Q3":true.*"Q4":true.*"Q6":true.*"Q7":true'); } \
-  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run)" \
-  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed)"
+       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins1r.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3p.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsl1.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsdraw.sha256 >/dev/null 2>&1 && node gatedraw.mjs --no-dg5 >/dev/null 2>&1 && node gatel1.mjs --no-speed >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1 && node gate1r.mjs >/dev/null 2>&1 && node gate3p.mjs --json 2>/dev/null | tail -1 | grep -q '"Q1":true.*"Q2":true.*"Q3":true.*"Q4":true.*"Q6":true.*"Q7":true'); } \
+  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer 17 gates)" \
+  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed; node gatedraw.mjs --no-dg5)"
 
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict
@@ -710,6 +721,18 @@ declare -A REF_ALLOW=(
   ["sim_engine/NL_BRIDGE.md::tokenizer.json"]=1
   # Category 3, cross-branch provenance (see the comment block above):
   ["sim_engine/MESH_DESIGN.md::JULES_3D_TRIAGE.md"]=1
+  # SCAFFOLD.md section 15 is S5's stake (a148983e, "committed alone before any S5 code", merged from scaffold/s5),
+  # so its text is not edited to follow later moves. Each entry names what its citation points at:
+  # - species_md.rs existed (0ae5a309's parent) and moved into holon-matter as crates/holon-matter/src/md.rs
+  #   (cube/stage1-matter); holon-render re-exports it as species_md.
+  # - export_water.rs is the token line 1 of data/water_slab.txt prints, the exporter's name before d57e4bc1
+  #   renamed it to examples/export_water_slab.rs; the stake quotes it as that token.
+  # - SPEC_S5c.md and SPEC_S5f.md are the contracts the stake says S5c to S5f owe "before their code". They were
+  #   never written: a finding, not a move. Owner: the S5 lane. Exit: each entry goes when its contract is committed.
+  ["sim_engine/SCAFFOLD.md::species_md.rs"]=1
+  ["sim_engine/SCAFFOLD.md::export_water.rs"]=1
+  ["sim_engine/SCAFFOLD.md::SPEC_S5c.md"]=1
+  ["sim_engine/SCAFFOLD.md::SPEC_S5f.md"]=1
 )
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null)
 ref_fail=0
@@ -777,7 +800,7 @@ fi
 # coverage gain, which is what the file above calls suppression. Owner: the Q-series
 # lane. Exit: a results document recording the five retro-refusals, after which the
 # glob takes `../engine/*_PREREG.md` too.
-PREREG_EXEMPT="GF2A_AMENDMENT_1.md GRAVITY_BRIDGE0_PREREG.md GRAVITY_BRIDGE0_V2_PREREG.md GRAVITY_BRIDGE1_PREREG.md GRAVITY_BRIDGE2_PREREG.md GRAVITY_BRIDGE3_PREREG.md GRAVITY_BRIDGE5_PREREG.md GRAVITY_BRIDGE6_PREREG.md CROSSFACE1_PREREG.md OMEGA_CIRCUITS1_PREREG.md"
+PREREG_EXEMPT="GF2A_AMENDMENT_1.md GRAVITY_BRIDGE0_PREREG.md GRAVITY_BRIDGE0_V2_PREREG.md GRAVITY_BRIDGE1_PREREG.md GRAVITY_BRIDGE2_PREREG.md GRAVITY_BRIDGE3_PREREG.md GRAVITY_BRIDGE5_PREREG.md GRAVITY_BRIDGE6_PREREG.md CROSSFACE1_PREREG.md OMEGA_CIRCUITS1_PREREG.md PART_B_REDUNDANCY_PREREG.md"
 # GF2A_AMENDMENT_1: added with the amendment widening, NOT to hide it. It refuses on
 # `witness: macro_law_forced`, which is a CIRISOntology theorem (Core/Closure.lean) and
 # resolves in no lean/ file of THIS repo; the amendment's own text says so in words and
@@ -795,6 +818,12 @@ PREREG_EXEMPT="GF2A_AMENDMENT_1.md GRAVITY_BRIDGE0_PREREG.md GRAVITY_BRIDGE0_V2_
 # same remedy the seven gravity names took) and delete these two entries. An
 # allowlist entry is legitimate only when the break has an owner and an exit; these
 # have both, and the break is one citation line, not a defect in either campaign.
+#
+# PART_B_REDUNDANCY_PREREG (conformance/darwin, frozen 2026-11-29 at e375dd95, unrun; it came in with the
+# 2026-12-18 landing, PR 475): added NOT to hide it. It refuses for want of a `witness:` line, a `misfits:` line
+# (contacts plant, sector, local) and a carrier-sector statement for its plant P1. It is frozen and unrun, so its
+# text is not edited to comply. Owner: the lead. Exit: the audit footer is added by an amendment committed alone
+# when the stake is next opened, or the lead rules on it; then this entry goes.
 audit_fail=0
 audit_seen=0
 for pre in ../conformance/*/*_PREREG.md ../conformance/*/*AMENDMENT*.md; do
@@ -878,6 +907,8 @@ declare -A CRATE_ALLOW=(
   ["engine-compare"]="excluded: pulls Rapier, needs std+alloc, would falsify the core's zero-allocation isolation gates"
   ["ciris-sim-wasm-probe"]="excluded: carries its own target/profile configuration for the tri-target bit-identity probe"
   ["ciris-sim-component"]="excluded: WIT adapter with its own release profile and dependency graph"
+  ["holon-gauge4"]="uncovered: lands as work in progress (f0a65361, wip/holon-draw-2026-11-16: not finished or tested). It builds; cargo test -p holon-gauge4 gives 7 passed, 2 failed (the beta 6 plaquette against the published value, the topological charge's flow to an integer). Owner: team-lead. Exit: a real invocation once its tests pass, or crate retirement."
+  ["holon-matter"]="uncovered: stage 1a, tests first (0ae5a309, cube/stage1-matter). It builds; cargo test -p holon-matter gives 43 passed, 17 failed: 16 in tests/props_table.rs, whose data/props_v1.json has no rows yet, and md::tests::metal_bond_graph_and_msd_on_solid_and_liquid, the holon-render test that moved with the file. Owner: team-lead. Exit: a real invocation once the property table is filled and its tests pass."
 )
 crate_fail=0
 for d in crates/*/; do

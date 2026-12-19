@@ -1,0 +1,8 @@
+  G-I f_i at K = 2.864: 1.000000e0 -> 1e0 against the printed 3.36e0  RED
+  G-I |c_z| bound, a = 1: 1.169108e-2 -> 1.17e-2 against the printed 1.17e-2  ok
+  G-I |c_z| bound, a = 3.53: 2.812680e-3 -> 2.81e-3 against the printed 2.81e-3  ok
+  G-I uncorrelated BDI over P_RR: 1.121830e0 -> 1.12e0 against the printed 1.12e0  ok
+  G-I uncorrelated BDI power at k_mid: 2.354720e-9 -> 2.35e-9 against the printed 2.35e-9  ok
+  G-I |S_B / zeta|, correlated: 1.643340e-1 -> 1.64e-1 against the printed 1.64e-1  ok
+  G-I |S_B / zeta|, anticorrelated: 1.744149e-1 -> 1.74e-1 against the printed 1.74e-1  ok
+G-I on its plant, A_0 = 0 (the plant convicts when RED) RED: line I's arithmetic to the printed figures

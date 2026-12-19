@@ -14,6 +14,8 @@ holon-closure = { path = "../holon-closure" }
 # the physics the live rungs call: Newtonian gravity (ciris-sim-core::gravity: the N-body step, Kepler orbits, a galaxy's field, the Zel'dovich web), the grass spring, wind and Brownian motion (ciris-sim-core::ambient), and rigid TIP3P water (holon-render::tip3p)
 holon-render = { path = "../holon-render" }
 ciris-sim-core = { path = "../ciris-sim-core", features = ["alloc"] }
+# zero-dependency, std only: decodes the stored gluon field the gauge4 rung draws
+holon-gauge4 = { path = "../holon-gauge4" }
 
 [lib]
 crate-type = ["cdylib", "rlib"]

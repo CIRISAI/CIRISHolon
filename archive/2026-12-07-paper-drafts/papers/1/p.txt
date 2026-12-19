@@ -1,0 +1,386 @@
+
+A three-eighths upper bound on the stabilizer-rank exponent of face-center magic states
+Skip to main content
+      Report GitHub Issue
+      ×
+      Title:
+      Content selection saved. Describe the issue below:
+      Description:
+      Submit without GitHub
+      Submit in GitHub
+    Why HTML?
+      Report Issue
+      Back to Abstract
+      Download PDF
+      Contents
+      Reading mode
+      Colour theme
+Abstract
+I Introduction and Result
+II Three-letter Stabilizer Dictionary
+III Symmetry Gluing
+IV An Eight-Branch Substitution
+V Discussion
+Acknowledgements
+A Coordinate check of the fifteen-word identity
+B The twenty-four-word witness
+References
+    License: CC BY 4.0
+arXiv:2610.17500v1 [quant-ph] 12 Oct 2026
+A three-eighths upper bound on the stabilizer-rank exponent of face-center magic states
+Samuel Bevins
+Email: sjbevins@wm.edu
+Affiliation: 
+Department of Physics,
+The College of William & Mary,
+Williamsburg, VA 23187, USA
+October 12, 2026
+Abstract
+We give an explicit construction proving that the exact stabilizer rank of  $m$  copies of the qubit face-center magic state is  $O(2^{3m/8})$ . Two symmetry-related fifteen-term identities combine into a twenty-four-term decomposition at twelve copies. The balanced structure of this decomposition yields a substitution that adds eight copies at a cost of eight terms per existing term. The resulting bound  $\gamma_{T}\leq 3/8$  improves the previously published exponent  $\log_{2}(3)/4$ .
+I Introduction and Result
+Stabilizer decompositions express magic states as complex linear combinations of stabilizer states. Their size is an important parameter in classical simulation methods for circuits with nonstabilizer resources [1, 5]. We follow the qubit orbit notation of Labib and Russo [4]. For a pure state  $\lvert\psi\rangle$ , its exact complex stabilizer rank  $\chi(\lvert\psi\rangle)$  is the smallest number of pure stabilizer states whose span contains  $\lvert\psi\rangle$ .
+The qubit  $T$ -type representative is given by
+ | 
+ $\lvert T\rangle=\frac{1}{\sqrt{6+2\sqrt{3}}}\begin{bmatrix}1+\sqrt{3}\\
+1+i\end{bmatrix}\,.$  | 
+ | 
+(1) | 
+Its Bloch vector is  $(1,1,1)/\sqrt{3}$ , at the center of a face of the stabilizer octahedron. Following Bravyi and Kitaev [2], these states form the  $T$ -type orbit. The conventional equatorial  $T$ -state belongs to the  $H$ -type orbit in this convention. Qassim, Pashayan, and Gosset instead denote the face-center state by  $\lvert F\rangle$  [5].
+Define
+ | 
+ $\gamma_{T}=\lim_{m\to\infty}\frac{1}{m}\log_{2}\chi(\lvert T\rangle^{\otimes m})\,.$  | 
+ | 
+(2) | 
+Since stabilizer rank is submultiplicative under tensor products, the sequence  $\log_{2}\chi(\lvert T\rangle^{\otimes m})$  is subadditive. Fekete’s lemma therefore establishes that this limit exists. The previously published bound for this orbit is  $\gamma_{T}\leq\log_{2}(3)/4\simeq 0.39624$  [5, 4].
+These are the  $T$ -type magic states distilled in the Bravyi–Kitaev protocol [2], so the cost of simulating circuits that consume  $m$  of them scales with  $\chi(\lvert T\rangle^{\otimes m})$ .
+Theorem 1.
+For every integer  $j\geq 0$ , there is an explicit decomposition of  $\lvert T\rangle^{\otimes(4+8j)}$  into exactly  $3\cdot 8^{j}$  distinct, nonzero stabilizer summands. Consequently, for every integer  $m\geq 1$ ,
+ | 
+ $\chi(\lvert T\rangle^{\otimes m})\leq 3\cdot 8^{\lceil(m-4)/8\rceil}=O(2^{3m/8})\,,\quad\gamma_{T}\leq\frac{3}{8}\,.$  | 
+ | 
+(3) | 
+The improvement uses two ideas. First, a dictionary symmetry glues two fifteen-term identities into a twenty-four-term witness at twelve copies. Repeating that witness alone would give the exponent  $\log_{2}(24)/12\simeq 0.38208$ . Second, the witness splits into three eight-term groups, yielding a substitution with the better exponent  $\log_{2}(8)/8=3/8$ . Neither step assumes that the constructed decompositions are optimal.
+II Three-letter Stabilizer Dictionary
+Let  $\{a,b\}$  be a basis of  $V=\mathbb{C}^{2}$  and let
+ | 
+ $c=a+b\,,\quad z=\frac{1+i\sqrt{3}}{2}\,,\quad v=a+zb\,.$  | 
+ | 
+(4) | 
+We will use italic letters  $a$ ,  $b$ ,  $c$  for vectors in  $V$  and typewriter letters a, b, c for the corresponding one-letter words. A word such as aabba represents the ordered tensor product  $a\otimes a\otimes b\otimes b\otimes a$ .
+We will also use  $z^{2}=z-1$ ,  $z^{3}=-1$ , and  $z(1-z)=1$ . Let  $R_{k}$  be the smallest number of nonzero words in an expansion of  $v^{\otimes k}$ .
+Define the map  $L:\,V\to(\mathbb{C}^{2})^{\otimes 2}$  by the mapping
+ | 
+ $\displaystyle L(a)$  | 
+ $\displaystyle=u_{0}=(i,i,i,-i)^{\rm T}\,,$  | 
+ | 
+ | 
+ $\displaystyle L(b)$  | 
+ $\displaystyle=u_{1}=(1-i,0,0,1+i)^{\rm T}\,,$  | 
+ | 
+(5) | 
+ | 
+ $\displaystyle L(c)$  | 
+ $\displaystyle=u_{2}=(1,i,i,1)^{\rm T}=u_{0}+u_{1}\,.$  | 
+ | 
+The respective pairs of positive Pauli stabilizers are  $(ZX,XZ)$ ,  $(ZZ,XY)$ , and  $(XX,ZY)$ , with juxtaposition denoting tensor products. Let  $f=(1+\sqrt{3},1+i)^{\rm T}$ . Direct multiplication yields
+ | 
+ $f^{\otimes 2}=\kappa L(v)\,,\quad\kappa=(1+\sqrt{3})(1-i)\,.$  | 
+ | 
+(6) | 
+Since  $f$  is proportional to  $\lvert T\rangle$ , every  $r$ -word expression for  $v^{\otimes k}$  gives a stabilizer decomposition with at most  $r$  terms on  $2k$  qubits. Thus  $\chi(\lvert T\rangle^{\otimes 2k})\leq R_{k}$ . The map  $L$  is injective, and distinct dictionary words produce distinct physical stabilizer rays.
+Our starting point is the three-word identity
+ | 
+ $v^{\otimes 2}=(1-z)\texttt{aa}-\texttt{bb}+z\texttt{cc}\,,\quad R_{2}\leq 3\,.$  | 
+ | 
+(7) | 
+It reproduces the optimal four-copy value  $\chi(\lvert T\rangle^{\otimes 4})=3$  [4].
+III Symmetry Gluing
+The construction begins with the exact identity
+ | 
+ $\displaystyle v^{\otimes 5}=$  | 
+ $\displaystyle-(1+z)\texttt{aaaaa}+(2z-1)\texttt{bbbbb}+(z-2)\texttt{ccccc}$  | 
+ | 
+(8) | 
+ | 
+ | 
+ $\displaystyle+z(\texttt{aabba}+\texttt{bbaaa}-\texttt{abbab}-\texttt{baabb})$  | 
+ | 
+ | 
+ | 
+ $\displaystyle+\texttt{acaca}+\texttt{cacaa}+\texttt{accac}+\texttt{caacc}$  | 
+ | 
+ | 
+ | 
+ $\displaystyle+(1-z)(\texttt{bbccc}+\texttt{ccbbc}+\texttt{bcbcb}+\texttt{cbcbb})\,.$  | 
+ | 
+Appendix A gives a finite coordinate proof. Write  $\alpha_{w}$  for the coefficient of word  $w$  and take  $\alpha_{w}=0$  outside the listed support.
+Define the linear map  $\tau:\,V\to V$  by
+ | 
+ $\tau(a)=b\,,\quad\tau(b)=-c\,,\quad\tau(c)=-a\,.$  | 
+ | 
+(9) | 
+This map satisfies  $\tau^{3}=I$  and  $\tau(v)=-zv$ . Therefore,
+ | 
+ $S=\tau\otimes\tau\otimes\tau\otimes\tau\otimes\tau^{2}$  | 
+ | 
+(10) | 
+fixes  $v^{\otimes 5}$ . Acting with  $S$  on Eq. (8) yields a second fifteen-word expansion with coefficients  $\beta_{w}$ .
+The two supports overlap in exactly six words. On each shared word,  $\alpha_{w}=z\beta_{w}$ .
+ | 
+ $\begin{array}[]{c|cc}\text{Words}&\alpha_{w}&\beta_{w}\\
+\hline\cr\texttt{abbab},\texttt{baabb}&-z&-1\\
+\texttt{acaca},\texttt{cacaa}&1&1-z\\
+\texttt{bbccc},\texttt{ccbbc}&1-z&-z\end{array}$  | 
+ | 
+(11) | 
+Append  $a$  to each word of the first representation, and  $zb$  to the second. For any shared word  $w$ ,
+ | 
+ $\alpha_{w}(wa)+z\beta_{w}(wb)=\alpha_{w}(wc)\,.$  | 
+ | 
+(12) | 
+The equality holds because  $c=a+b$ . Each match replaces two terms by one. We obtain
+ | 
+ $v^{\otimes 6}=\sum_{w\in W}d_{w}w\,,\quad|W|=15+15-6=24\,.$  | 
+ | 
+(13) | 
+Table 1: The exact twenty-four-word identity  $v^{\otimes 6}=\sum_{w\in W}d_{w}w$ . Each first-letter group has eight words, and all twenty-four five-letter suffixes are distinct.
+ $a$ -group | 
+ $d_{w}$  | 
+ $b$ -group | 
+ $d_{w}$  | 
+ $c$ -group | 
+ $d_{w}$  | 
+aaaaaa | 
+ $-(1+z)$  | 
+baabbc | 
+ $-z$  | 
+caacca | 
+ $1$  | 
+aaaabb | 
+ $1+z$  | 
+babacb | 
+ $-z$  | 
+cacaac | 
+ $1$  | 
+aabbaa | 
+ $z$  | 
+bbaaaa | 
+ $z$  | 
+cbbcab | 
+ $1-z$  | 
+aaccbb | 
+ $-1$  | 
+bbbbba | 
+ $2z-1$  | 
+cbcbba | 
+ $1-z$  | 
+ababcb | 
+ $-z$  | 
+bbbbcb | 
+ $2z-1$  | 
+ccaabb | 
+ $-1$  | 
+abbabc | 
+ $-z$  | 
+bbcccc | 
+ $1-z$  | 
+ccbbcc | 
+ $1-z$  | 
+acacac | 
+ $1$  | 
+bcbcba | 
+ $1-z$  | 
+ccccab | 
+ $z-2$  | 
+accaca | 
+ $1$  | 
+bccbab | 
+ $1-z$  | 
+ccccca | 
+ $z-2$  | 
+Table 1 contains the full identity. Exactly eight words begin with each of  $a$ ,  $b$ ,  $c$ . All twenty-four suffixes obtained by deleting the first letter are distinct. This property drives the recursion.
+IV An Eight-Branch Substitution
+Group Eq. (13) by its first letter,
+ | 
+ $v^{\otimes 6}=a\otimes A+b\otimes B+c\otimes C\,,$  | 
+ | 
+(14) | 
+where  $A,B,C\in V^{\otimes 5}$  each contain eight words. Write  $U=v^{\otimes 5}$ . Comparing the coefficients of  $a$  and  $b$  in the first slot gives the tensor identities
+ | 
+ $A+C=U\,,\quad B+C=zU\,.$  | 
+ | 
+(15) | 
+These are equalities of tensors, not of coefficient lists in the linearly dependent dictionary.
+Define the map  $E:\,V\to V^{\otimes 5}$  by
+ | 
+ $E(a)=C\,,\quad E(b)=(1-z)A\,,\quad E(c)=-zB\,.$  | 
+ | 
+(16) | 
+Using the relations in Eq. (15) together with  $z^{2}=z-1$ ,
+ | 
+ $\displaystyle E(a)+E(b)$  | 
+ $\displaystyle=-zB=E(c)\,,$  | 
+ | 
+(17) | 
+ | 
+ $\displaystyle E(v)$  | 
+ $\displaystyle=C+z(1-z)A=U\,.$  | 
+ | 
+Therefore, we see that  $E$  is linear and  $E(v)=v^{\otimes 5}$ . Each letter expands into eight nonzero words. Their supports are disjoint because the first-letter groups of Table 1 have pairwise distinct suffixes.
+Applying  $E$  to the first slot of an  $r$ -word decomposition of  $v^{\otimes k}$  produces  $8r$  words for  $v^{\otimes(k+4)}$ . Words with different input tails retain different tails. For a shared tail, distinct input letters have disjoint output supports. No collisions or cancellations occur, and hence
+ | 
+ $R_{k+4}\leq 8R_{k}\,.$  | 
+ | 
+(18) | 
+Proof of Theorem 1.
+Starting with the three-word decomposition in Eq. (7), apply the substitution  $E$  from Eq. (16) to the first slot  $j$  times. Each application replaces every word with eight distinct nonzero words without collisions. This constructs  $3\cdot 8^{j}$  distinct, nonzero words for  $v^{\otimes(2+4j)}$ . Equations (5) and (6) map these terms to physical stabilizer states on  $4+8j$  qubits.
+Postselecting a qubit of a stabilizer state onto  $\langle 0\rvert$  gives zero or an unnormalized stabilizer state [3],
+so the number of terms cannot increase. Since  $\langle 0|T\rangle\neq 0$ , postselecting  $4+8j-m$  copies leaves a nonzero multiple of  $\lvert T\rangle^{\otimes m}$ .
+Choose  $j=\lceil(m-4)/8\rceil$  to obtain Eq. (3) for every  $m\geq 1$ . In addition,  $j
+V Discussion
+The result reduces the known constructive upper bound on  $\gamma_{T}$  from  $\log_{2}(3)/4\simeq 0.39624$  to  $3/8=0.375$ . It does not determine the optimal exponent, establish a lower bound, or guarantee a particular simulation runtime. We also do not separate  $T$ -type and  $H$ -type orbit exponents. Whether symmetry gluing improves bounds for other magic-state orbits remains open.
+Acknowledgements.
+The author thanks Yunus Bidav for helpful discussions, particularly regarding the design and development of many of the AI tools used in this work.
+Author contributions and use of generative AI
+The author directed this work, verified all results, wrote the final manuscript, and takes full responsibility for its content. The results emerged primarily from AI-assisted research conducted using Claude Opus 5.5 (Anthropic) and Qwen3.8-27b (Alibaba Cloud) running locally. AI systems played a central role in discovering the algebraic identities, developing the constructions and proofs, and producing computational verification code, which is available upon request. AI tools also assisted with drafting and editing the text.
+Appendix A Coordinate check of the fifteen-word identity
+Write the right side of Eq. (8) as  $P\otimes a+Q\otimes b+H\otimes c$ , with
+ | 
+ $\displaystyle P$  | 
+ $\displaystyle=-(1+z)\texttt{aaaa}+z(\texttt{aabb}+\texttt{bbaa})+\texttt{acac}+\texttt{caca}\,,$  | 
+ | 
+(19) | 
+ | 
+ $\displaystyle Q$  | 
+ $\displaystyle=(2z-1)\texttt{bbbb}-z(\texttt{abba}+\texttt{baab})$  | 
+ | 
+ | 
+ | 
+ $\displaystyle+(1-z)(\texttt{bcbc}+\texttt{cbcb})\,,$  | 
+ | 
+ | 
+ $\displaystyle H$  | 
+ $\displaystyle=(z-2)\texttt{cccc}+\texttt{acca}+\texttt{caac}$  | 
+ | 
+ | 
+ | 
+ $\displaystyle+(1-z)(\texttt{bbcc}+\texttt{ccbb})\,.$  | 
+ | 
+Table 2: Coordinate check of Eq. (8). The seven orbits contain all sixteen basis words.
+Basis word | 
+Size | 
+ $P$  | 
+ $Q$  | 
+ $H$  | 
+aaaa | 
+1 | 
+ $1-z$  | 
+ $0$  | 
+ $z$  | 
+aaab | 
+4 | 
+ $1$  | 
+ $0$  | 
+ $z-1$  | 
+aabb | 
+2 | 
+ $z$  | 
+ $0$  | 
+ $-1$  | 
+abab | 
+2 | 
+ $1$  | 
+ $1-z$  | 
+ $z-2$  | 
+abba | 
+2 | 
+ $0$  | 
+ $-z$  | 
+ $z-1$  | 
+abbb | 
+4 | 
+ $0$  | 
+ $1-z$  | 
+ $-1$  | 
+bbbb | 
+1 | 
+ $0$  | 
+ $1$  | 
+ $-z$  | 
+Because  $c=a+b$ , Eq. (8) follows from  $P+H=v^{\otimes 4}$  and  $Q+H=zv^{\otimes 4}$ . The three tensors are invariant under  $(12)(34)$  and  $(13)(24)$ , so it suffices to check the seven orbit representatives in Table II.
+Appendix B The twenty-four-word witness
+Table 1 gives the coefficients in Eq. (13). To reconstruct it, apply  $S$  to Eq. (8), append  $a$  to the nine unmatched words of Eq. (8), and append  $b$  with an extra factor  $z$  to the nine unmatched words of its image. Append  $c$  to the six matched words. Grouping by first letter then determines  $A$ ,  $B$ ,  $C$ , and the substitutions.
+References
+[1]
+S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset, and M. Howard (2019)
+Simulation of quantum circuits by low-rank stabilizer decompositions.
+Quantum 3, pp. 181.
+External Links: Document,
+Link,
+ISSN 2521-327X
+Cited by: §I.
+[2]
+S. Bravyi and A. Kitaev (2005)
+Universal quantum computation with ideal Clifford gates and noisy ancillas.
+Phys. Rev. A 71, pp. 022316.
+External Links: Document,
+Link
+Cited by: §I,
+§I.
+[3]
+D. Gottesman (1997)
+Stabilizer codes and quantum error correction.
+Ph.D. Thesis, California Institute of Technology, Pasadena, CA.
+Note: arXiv:quant-ph/9705052
+External Links: Link
+Cited by: §IV.
+[4]
+F. Labib and V. Russo (2026)
+Stabilizer rank bounds for magic-state orbits.
+External Links: 2605.28586,
+Link
+Cited by: §I,
+§I,
+§II.
+[5]
+H. Qassim, H. Pashayan, and D. Gosset (2021)
+Improved upper bounds on the stabilizer rank of magic states.
+Quantum 5, pp. 606.
+External Links: Document,
+Link,
+ISSN 2521-327X
+Cited by: §I,
+§I,
+§I.
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+        L
+        A
+        T
+        E
+      xml
+    .
+    Instructions for reporting errors
+    We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+      Click the "Report Issue" (
+          ) button, located in the page header.
+    Tip: You can select the relevant text first, to include it in your report.
+    Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+    Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)

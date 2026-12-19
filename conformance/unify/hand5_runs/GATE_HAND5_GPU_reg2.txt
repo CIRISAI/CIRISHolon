@@ -1,0 +1,28 @@
+HAND5-GPU regime-i   PASS  8 source files, 692 API names; named: none; inline cvt.rni/sqrt.rn present
+HAND5-GPU regime-ii  PASS  22 .func/.entry, 156 calls; not the kernel's own: none
+HAND5-GPU regime-iii PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 11801 of which without .rn 0
+HAND5-GPU regime-iv  PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
+HAND5-GPU regime-v   PASS  22 functions reported by ptxas, spill bytes 0; translated from 3cb5be4c..., kernel_h5.wasm 3cb5be4c...
+HAND5-GPU regime-ii (rules) PASS  24 .func/.entry, 89 calls; not the kernel's own: none
+HAND5-GPU regime-iii (rules) PASS  fma 0, min/max.f64 0, f64 add/sub/mul/div/sqrt 11575 of which without .rn 0
+HAND5-GPU regime-iv (rules) PASS  flags "-O3 -arch=sm_89 -fmad=false -prec-div=true -prec-sqrt=true -ftz=false -Xcompiler -fno-fast-math,-ffp-contract=off"
+HAND5-GPU regime-v (rules) PASS  24 functions reported by ptxas, spill bytes 0; translated from 3cb5be4c..., kernel_h5.wasm 3cb5be4c...
+HAND5-GPU build      inline_max=400 (functions of at most that many instructions forceinline: code placement only)
+HAND5-GPU points     PASS  16384 items on 2048 instances, 0 differ, error_flags=0, secs_kernel=0.0177
+HAND5-GPU special    PASS  72 items on 72 instances, 0 differ, error_flags=0, secs_kernel=0.0049
+HAND5-GPU refuse     PASS  14 items on 1 instances, 0 differ, error_flags=0, secs_kernel=0.0026
+HAND5-GPU box64      PASS  64 items on 64 instances, 0 differ, error_flags=0, secs_kernel=0.1223
+HAND5-GPU points-1   PASS  16384 items on 16384 instances, 0 differ
+HAND5-GPU P-W2       PASS  mask 0x1: 0 differ from the planted referee; 54 of 72 differ from the unplanted referee: CAUGHT
+HAND5-GPU P-W3       PASS  mask 0x2: 0 differ from the planted referee; 54 of 72 differ from the unplanted referee: CAUGHT
+HAND5-GPU P-W5       PASS  mask 0x4: 0 differ from the planted referee; 72 of 72 differ from the unplanted referee: CAUGHT
+HAND5-GPU P-W8       PASS  mask 0x8: 0 differ from the planted referee; 18 of 72 differ from the unplanted referee: CAUGHT
+HAND5-GPU REV        PASS  mask 0x10 (the reversed carrier, not a plant): 0 differ from the referee with REV, 72 from the forward referee (reported)
+HAND5-GPU P-W10      PASS  mask 0x20: 0 differ from the planted referee; 72 of 72 differ from the REV referee: CAUGHT
+HAND5-GPU rate       field 0: 262144 points on 16384 instances in 0.03 s: 8.738 million points a second (error_flags=0)
+HAND5-GPU rate       field 0: 262144 points on 32768 instances in 0.0354 s: 7.405 million points a second (error_flags=0)
+HAND5-GPU rate       field 0: 262144 points on 65536 instances in 0.0312 s: 8.402 million points a second (error_flags=0)
+HAND5-GPU rate       field 2: 262144 points on 16384 instances in 0.0708 s: 3.703 million points a second (error_flags=0)
+HAND5-GPU rate       field 2: 262144 points on 32768 instances in 0.0702 s: 3.734 million points a second (error_flags=0)
+HAND5-GPU rate       field 2: 262144 points on 65536 instances in 0.0513 s: 5.110 million points a second (error_flags=0)
+GATE HAND5-GPU PASS

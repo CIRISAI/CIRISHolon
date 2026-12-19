@@ -1,0 +1,5 @@
+kernel kernel_ps.wasm sha256=b9de0061d5d4e32932ddbddcf5381d88278c2bb9698eea68fb38e44596bb39cf
+G-BIT: 376 compared (320 points, 50 sigma, 6 directions), 0 differing: GREEN
+P-BIT (one ulp on m): 33 of 200 points differ: convicts true
+refusals: all four refused, counter 4
+DONE

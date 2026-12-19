@@ -1,0 +1,12 @@
+unit=step1
+plant=none
+nvcc_flags=-O3 -fmad=false -prec-div=true -prec-sqrt=true -arch=sm_89 -Xcompiler -fno-fast-math,-ffp-contract=off
+wasm_sha256=1ffaf3fdc277b329f759c00f2b445f2f82c3d4ef737e145af26b7b480ac1cae4
+leaves_sha256=bec5c049c0ce92d56651cb3e6b6bea8494432f446c0c175252433db39b4f8c01
+ptx_sha256=8dab778f1f04135b4230f256ec159d1860e415589d82423aefcdb683206ff219
+bin_sha256=0bb7f38671f4e8466cc6aa51e6697be5b5ba2f735889b31aa5c7767dfcf725dd
+nvcc=Cuda compilation tools, release 12.0, V12.0.140 Build cuda_12.0.r12.0/compiler.32267302_0 
+driver=580.142
+ptx_f64_arith=91 ptx_f64_without_rn=0 ptx_fma_mad_rcp_approx=0
+ptx_gate=GREEN
+translated 6 functions (g_div, g_sqrt, atan, f187, l1_sincos, f186), 776 statements

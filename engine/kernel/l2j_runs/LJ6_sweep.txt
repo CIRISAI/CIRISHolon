@@ -1,0 +1,26 @@
+grace-sched: 183535-34651a waits: the critical persist:persist-commit-hook-small is waiting for memory; nothing lower takes memory until it starts
+pin writer pin: rc 0
+pin writer pin1r: rc 0
+pin writer pin2: rc 0
+pin writer pin3: rc 0
+pin writer pin3n: rc 0
+pin writer pin3p: rc 0
+pin writer pin4: rc 0
+pin writer pinl1: rc 0
+pins.sha256: pins byte-identical
+pins1r.sha256: pins byte-identical
+pins2.sha256: pins byte-identical
+pins3.sha256: pins byte-identical
+pins3n.sha256: pins byte-identical
+pins3p.sha256: pins byte-identical
+pins4.sha256: pins byte-identical
+pinsl1.sha256: pins byte-identical
+gate: rc 0
+gate1r: rc 0
+gate2: rc 0
+gate3: rc 0
+gate3n: rc 0
+gate3p: rc 1
+gate4: rc 0
+gatel1: rc 0
+grace-sched: 183535-34651a done: rc 0, 29 s, need 0.2 GB (memory.peak 1.2, estimate 6)

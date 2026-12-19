@@ -1,0 +1,11 @@
+XR2(a) referee plant: none
+DIGEST src/moving_read.rs b09054d68778834cd27048c5aaabb6bcf168ab37bdeea7a4612da2abcf391753 equal to amendment 2 section 1 and to 0c74eddc
+DIGEST src/held_reads.rs 4e24b0164e63e95b86b0ac24d0f4d278faae3567610a13bddb929d9a057bfb2d equal to amendment 2 section 1 and to 0c74eddc
+DIGEST examples/moving_read1.rs 4ebadd3469b4572111330aaa1f3cb62170ce1ade85a1ee0a6f3eb89dde3bd098 equal to amendment 2 section 1 and to 0c74eddc
+DIGEST bound/engine/crates/holon-closure/src/lib.rs 285f8a32b8889f95b50f5b589e2781297691aed364f17aa659a446946e141927 equal to amendment 2 section 1 and to 0c74eddc
+DIGEST bound/engine/crates/holon-closure/Cargo.toml de84b1075dc30d8f14c5a08e23a92aeb8f51604755a62dbd23920310150fe24d equal to amendment 2 section 1 and to 0c74eddc
+DIGEST bound/engine/Cargo.lock 23de83168fe5254e40aea5d315126510c6dae2c92d100f2e0738213f9953c9c7 equal to amendment 2 section 1 and to 0c74eddc
+DIGEST bound/engine/rust-toolchain.toml abaf1f54eb1196edc91456db701d18cca13b1e636cd04acaafe872dbf500e2f2 equal to amendment 2 section 1 and to 0c74eddc
+XR2(a) block: 792 calls compared, 0 differ
+XR2(a) read: 2792 calls compared, 0 differ
+XR2(a) GREEN

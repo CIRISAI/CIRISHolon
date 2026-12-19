@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l83.return_algebra_pass",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "The two-walker return-algebra gate reads PASS-MIX-NO-CP at L = 6.",
+ "about": {
+  "what": "instrument",
+  "name": "RELATIONAL-RETURN-ALGEBRA-1 at L = 6"
+ },
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: measured, tentative). It carries: L = 6, PAIR_A, the return-algebra operator. Evidence as the evaluation read it: RELATIONAL_RETURN_ALGEBRA1_STAKE.md (frozen 73f7d46c, Amendment 1 4fc0987a); RESULTS.md:12-31 shows G-RRA1 green under Amendment 1, PASS-MIX-NO-CP for PAIR_A only, and PAIR_B missing the splitting bar.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 83"
+    }
+   },
+   "how": "the steelman says so; its own label: read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.relational_return_algebra1.s2"
+   },
+   "how": "the harvested statement the evaluation names as its evidence"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.relational_return_algebra1.s2_2"
+   },
+   "how": "the harvested statement the evaluation names as its evidence"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.relational_return_algebra1.s1_2"
+   },
+   "how": "the harvested statement the evaluation names as its evidence"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 83",
+  "label": "read"
+ }
+}

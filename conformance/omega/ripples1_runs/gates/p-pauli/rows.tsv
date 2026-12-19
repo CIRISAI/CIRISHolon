@@ -1,0 +1,4 @@
+#tag	L	d	p	state	vertex	rule	par	skip0	S	P	nblk	fnv_o0	audited	audit_differ	device_nonzero_outputs	guard_flags	replay
+p-pauli	512	2,0,0	0	6	0	0	0,0,0	0	0xc1a8000000000000	0xbff8000000000000	131072	0x0edc382ca2622325	130	0	0	0	EQUAL
+p-pauli	512	2,2,0	0	6	0	0	0,0,0	0	0xc1a8000000000000	0xbff8000000000000	131072	0x0edc382ca2622325	130	0	0	0	EQUAL
+p-pauli	512	2,2,2	0	6	0	0	0,0,0	0	0xc1a8000000000000	0xbff8000000000000	131072	0x0edc382ca2622325	130	0	0	0	EQUAL

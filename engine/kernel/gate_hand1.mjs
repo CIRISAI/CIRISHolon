@@ -39,7 +39,7 @@ if (missing.length) {
 
 const IN = X.h1_in_ptr();
 const OUT = X.h1_out_ptr();
-const ptrOk = IN === 0x1F30000 && OUT === 0x1F30100;
+const ptrOk = IN === 0x6F90000 && OUT === 0x6F90100;
 const dv = new DataView(X.memory.buffer);
 const qVecs = pins.q_vecs.map((q) => q.map(F));
 
@@ -100,7 +100,7 @@ if (runPlants) {
     );
   }
   const pagesAfter = X.memory.buffer.byteLength / 65536;
-  const g4 = imports === 0 && ptrOk && pagesBefore === 500 && pagesAfter === 500;
+  const g4 = imports === 0 && ptrOk && pagesBefore === 1786 && pagesAfter === 1786;
   console.log(`HAND1 PLANTS ${allOk && g4 ? 'PASS' : 'FAIL'} (imports=${imports}, pages=${pagesBefore}->${pagesAfter})`);
   process.exit(allOk && g4 ? 0 : 1);
 }
@@ -162,7 +162,7 @@ console.log(`HAND1G1 points  ${badPts === 0 ? 'PASS' : 'FAIL'}  ${pts.length} ca
 console.log(`HAND1G1 special ${badSpec === 0 ? 'PASS' : 'FAIL'}  ${spec.length} calls, ${badSpec} differ`);
 console.log(`HAND1G1 refuse  ${badRef === 0 ? 'PASS' : 'FAIL'}  ${refs.length} calls, ${badRef} differ`);
 const g1 = badPts === 0 && badSpec === 0 && badRef === 0;
-const g4 = imports === 0 && ptrOk && pagesBefore === 500 && pagesAfter === 500;
+const g4 = imports === 0 && ptrOk && pagesBefore === 1786 && pagesAfter === 1786;
 console.log(`GATE HAND1G1 ${g1 ? 'PASS' : 'FAIL'}`);
 console.log(`HAND1G4 regime (kernel side): ${g4 ? 'PASS' : 'FAIL'} imports ${imports}, pages ${pagesBefore} before, ${pagesAfter} after`);
 process.exit(g1 && g4 ? 0 : 1);

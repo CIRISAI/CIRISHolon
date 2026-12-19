@@ -4,6 +4,12 @@
 file's first line; no data row, topline or crosstab. One synthetic script
 (`ties1/review_synthetic.py`). The author's condensation; the draft is kept as written.*
 
+*The script, rerun 2026-12-09 (`conformance/review_ledger/reruns/ties1_review_synthetic.out`),
+gives finding 2's scale walk (`0.251`, `0.345`, `0.415`, `0.443`) and two checks recorded
+nowhere else: an S3-like contrast (kin against friends at 5 to 50 miles, no true
+difference) has a gap of `0.052` of the mean on 2,091 ties; an S4-like urban-minus-rural
+share far away reads `+0.056` against a true `0.04`, gap `0.041`.*
+
 **Verdict.** Three faults would have been frozen.
 
 1. **Who is missing from "closest ties" is measurable in the file and the draft did not

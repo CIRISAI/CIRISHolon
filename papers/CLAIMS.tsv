@@ -22,13 +22,13 @@ DISC-01-equality	papers/I.md:63	equality at a regular point	regular equality set
 DISC-02	papers/I.md:77	The only extra periods	period set for every L	derived	-	ABSENT	Analytic: original 2, t:periods; see P2c	-
 DISC-02-count	papers/I.md:87	Counting primitive residues	axis classification and multiplicities	derived	-	ABSENT	Analytic: original 2, t:axis; referee argument, see P2d	-
 DISC-02-grid	papers/I.md:102	6,208 of 32,768 modes	exact finite census	derived	Periods.periods_32	PROVED	L=32 only	-
-DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	Paid4.beat_signed_symmetry, Paid4.beat_axis_and_inverse	PROVED	-	-
-DISC-03-corner	papers/II.md:23	the beat is $\pm1$	the beat is +-1 at the eight zone corners	derived	NuWeakRead.corner_beat	PROVED	corners with every momentum 0 or pi	-
-DISC-04	papers/II.md:27	cumulative	closed-orbit shares at 5 and 10 hops	derived	StraightLine.step3_thirds	PROVED	nonzero turn	-
-DISC-04-weight	papers/II.md:32	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	Paid4.reweighted_thirds	PROVED	-	-
-DISC-05	papers/II.md:40	last Boolean column	existence and uniqueness for fixed generation table	derived	Forced.forced_is_generation, Forced.reading_forced_sm	PROVED	-	-
-DISC-05-colour	papers/II.md:41	six of 96	colour choices compatible with charges	derived	Forced.colour_bits_six_of_96	PROVED	-	-
-DISC-06	papers/II.md:43	translation by three	preservation and equivalence of translation classes	derived	ForcedThree.step_three_keeps_class, ForcedThree.step_three_is_the_walk_on_a_class	PROVED	-	-
+DISC-03	papers/II.md:25	signed permutations survive	beat half-trace and exact signed symmetry class	derived	Paid4.beat_signed_symmetry, Paid4.beat_axis_and_inverse	PROVED	-	-
+DISC-03-corner	papers/II.md:30	the beat is $\pm1$	the beat is +-1 at the eight zone corners	derived	NuWeakRead.corner_beat	PROVED	corners with every momentum 0 or pi	-
+DISC-04	papers/II.md:35	cumulative	closed-orbit shares at 5 and 10 hops	derived	StraightLine.step3_thirds	PROVED	nonzero turn	-
+DISC-04-weight	papers/II.md:45	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	Paid4.reweighted_thirds	PROVED	-	-
+DISC-05	papers/II.md:56	last Boolean column	existence and uniqueness for fixed generation table	derived	Forced.forced_is_generation, Forced.reading_forced_sm	PROVED	-	-
+DISC-05-colour	papers/II.md:66	six of 96	colour choices compatible with charges	derived	Forced.colour_bits_six_of_96	PROVED	-	-
+DISC-06	papers/II.md:81	translation by three	preservation and equivalence of translation classes	derived	ForcedThree.step_three_keeps_class, ForcedThree.step_three_is_the_walk_on_a_class	PROVED	-	-
 DISC-07	papers/III.md:10	Repeating the schedule	boundary plane offsets remain in one class	derived	RelationalEndToEnd.frame_boundary_schedule_one_class	PROVED	-	-
 DISC-07-mix	papers/III.md:14	a nonzero commutator requires	noncommutation requires distinct reductions	derived	RelationalEndToEnd.stationary_mixing_requires_distinct_reductions	PROVED	-	-
 DISC-07-cp	papers/III.md:17	the determinant therefore vanishes	rank-one and heavy-doublet determinant obstructions	derived	RelationalEndToEnd.rank_one_no_CP, RelationalEndToEnd.heavyDoublet_comm_det	PROVED	-	-
@@ -58,13 +58,13 @@ I-frame	papers/I.md:18	the half-trace of each frame's matrix	frame half-trace c1
 I-support	papers/I.md:28	The support bound is proved separately in real space	one-cell support bound along each axis for every spin rule	forced	StraightLine.Step1	PROVED	-	-
 I-slope	papers/I.md:26	as the gradient of the frame's own phase	the speed is the gradient of the frame's own phase	derived	StraightLine.vel_is_slope, StraightLine.walk_speed_le_one, StraightLine.wave_frame_re	PROVED	-	-
 I-grid	papers/I.md:102	On the 32-grid	exact return census at L=32	forced	Periods.periods_32	PROVED	general-grid argument in original Paper 2	-
-II-thirds	papers/II.md:50	Sum the turn over the closed orbit	exact thirds for a closed cyclic orbit with nonzero turn	forced	StraightLine.step3_thirds	PROVED	-	-
-II-words	papers/II.md:51	One parity gives sixteen of the 32 words	unique weak-bit reading on the word table	forced	Forced.reading_forced_sm, Forced.forced_is_generation	PROVED	-	-
-II-allowed	papers/II.md:43	the forced words are exactly the sixteen allowed words	the forced reading is the beat against the corner quasi-energy; forced words are the allowed words	derived	Forced.forced_iff_phase, Forced.forced_words_are_allowed	PROVED	-	-
-II-code	papers/II.md:51	Two are chiral and anomaly-free	2 of 65,536 readings chiral and anomaly-free; fifth bit fixed up to complement for every matching; parity is the quasi-energy	derived	SO10Forced.count_af_chiral, SO10Forced.af_chiral_iff, SO10Forced.prefix_independent, SO10Forced.prefix_generation_one, SO10Forced.parityL_is_quasi_energy	PROVED	the matching of states to words is the identification owed to B17a and campaign 90	-
-II-chain	papers/II.md:58	links 4, 7, 10, 11, 12 and 19	the short chain's core links that paper II uses	forced	ShortChain2.chain_core	PROVED	-	-
-II-charge	papers/II.md:52	Compute the squared charge sum	192 units of 1/36	forced	Forced.squared_charge	PROVED	-	-
-II-copy	papers/II.md:53	A step of three cells	three translation classes	forced	ForcedThree.three_copies, ForcedThree.step_three_keeps_class	PROVED	-	-
+II-thirds	papers/II.md:101	Sum the turn over the closed orbit	exact thirds for a closed cyclic orbit with nonzero turn	forced	StraightLine.step3_thirds	PROVED	-	-
+II-words	papers/II.md:56	One parity gives sixteen of the 32 words	unique weak-bit reading on the word table	forced	Forced.reading_forced_sm, Forced.forced_is_generation	PROVED	-	-
+II-allowed	papers/II.md:61	the forced words are exactly the sixteen allowed words	the forced reading is the beat against the corner quasi-energy; forced words are the allowed words	derived	Forced.forced_iff_phase, Forced.forced_words_are_allowed	PROVED	-	-
+II-code	papers/II.md:71	Two are chiral and anomaly-free	2 of 65,536 readings chiral and anomaly-free; fifth bit fixed up to complement for every matching; parity is the quasi-energy	derived	SO10Forced.count_af_chiral, SO10Forced.af_chiral_iff, SO10Forced.prefix_independent, SO10Forced.prefix_generation_one, SO10Forced.parityL_is_quasi_energy	PROVED	the matching of states to words is the identification owed to B17a and campaign 90	-
+II-chain	papers/II.md:93	links 4, 7, 10, 11, 12 and 19	the short chain's core links that paper II uses	forced	ShortChain2.chain_core	PROVED	-	-
+II-charge	papers/II.md:76	Compute the squared charge sum	192 units of 1/36	forced	Forced.squared_charge	PROVED	-	-
+II-copy	papers/II.md:81	A step of three cells	three translation classes	forced	ForcedThree.three_copies, ForcedThree.step_three_keeps_class	PROVED	-	-
 III-close	papers/III.md:36	the states $Qz$ and zero	predictive closure criterion and failure witness	derived	RelationalEndToEnd.closure_iff, RelationalEndToEnd.relational_closure_witness	PROVED	linear joint state space	-
 III-hull	papers/III.md:38	the smallest invariant linear space	minimal invariant hull and finite reversible restriction	derived	RelationalEndToEnd.cyclic_minimal, RelationalEndToEnd.cyclic_reversible	PROVED	reversibility uses injectivity and finite dimension	-
 III-rate	papers/III.md:48	1,296 of 1,296 modes	one-class rate matrix at L=12	run	conformance/unify/KEYSTONE1_READ.md, conformance/unify/KEYSTONE1_RULING_2026-12-07.md, conformance/m1/iii_rate/CI_RUN_50491004804.log, conformance/m1/iii_rate/III_RATE_REPLAY.md	RUN	L=12, place 0, d=+3; read under MOVING-READ-1 amendments 1 and 2; a hit under KEYSTONE-1 amendment 1 (convergent: Harari, Haut and Weyers); reproduced byte for byte on Linux CI, 1184 of 1296 on arm64 macOS libm	-

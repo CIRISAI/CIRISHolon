@@ -233,6 +233,14 @@ assert_no_sorry CIRISHolon.walkFrame_oneRule
 assert_standard_axioms CIRISHolon.walkFrame_oneRule
 assert_no_sorry CIRISHolon.step1_iff_oneRule
 assert_standard_axioms CIRISHolon.step1_iff_oneRule
+assert_no_sorry CIRISHolon.BeatNodes.node_value
+assert_standard_axioms CIRISHolon.BeatNodes.node_value
+assert_no_sorry CIRISHolon.BeatNodes.nodes_36
+assert_standard_axioms CIRISHolon.BeatNodes.nodes_36
+assert_no_sorry CIRISHolon.BeatNodes.nodes_are_nodes
+assert_standard_axioms CIRISHolon.BeatNodes.nodes_are_nodes
+assert_no_sorry CIRISHolon.BeatNodes.count_36_is_nodes
+assert_standard_axioms CIRISHolon.BeatNodes.count_36_is_nodes
 -- M1PINS-END
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch

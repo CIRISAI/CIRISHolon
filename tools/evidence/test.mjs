@@ -1459,7 +1459,7 @@ test("--appendix: the body counts results by kind and mark, and finds a Lean nam
 import { buildPaperColours, renderPaperColours, paperRecordId } from "./paperview.mjs";
 import { buildClusters as buildClusters3 } from "./clusters.mjs";
 
-test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside the root and a measured input are not; an identification on a proved result is proved and identified; a prediction is grey; a part prints under its result", () => {
+test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside the root and a measured input are not; an identification on a proved result is proved and identified, a ruling on one stays grey; a prediction is grey; a part prints under its result", () => {
   const dir = path.join(root, "paper-colour-tree"), fwd = path.join(dir, "study", "forward");
   const W = (p, t) => w(path.join(dir, p), t);
   W("lean/CIRISHolon.lean", "import CIRISHolon.Walk\n");
@@ -1471,6 +1471,7 @@ test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside 
     "**Theorem 2.2 (Owed).** ✓ Marked proved, sorry in the tree.", "<!-- {#thm:2.2} lean: Walk.gap_owed -->", "",
     "**Theorem 2.3 (Off the root).** ✓ Its module is not imported.", "<!-- {#thm:2.3} lean: Side.off -->", "",
     "**Theorem 2.4 (Rows).** ✓ Takes the measured rows.", "<!-- {#thm:2.4} lean: Walk.with_rows -->", "",
+    "**Ruling 2.5 (Ruled).** A value the lead ruled, on the top speed.", "<!-- {#rul:2.5} uses: thm:2.1 -->", "",
     "**Identification 3.1 (Speed is light).** ○ The top speed is light's.", "<!-- {#id:3.1} uses: thm:2.1; test: the cone -->", "",
     "**Prediction 5.1 (Ratio).** ○ The ratio is 33.", "<!-- {#pred:5.1} test: a measurement -->", "",
   ].join("\n"));
@@ -1485,6 +1486,7 @@ test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside 
     S("paper.clean.thm.2_2", "proof", "proved and checked; class: derived and checked", [proof("Walk", "gap_owed")], { strength: "proved" }),
     S("paper.clean.thm.2_3", "proof", "proved and checked; class: derived and checked", [proof("Side", "off")], { strength: "proved" }),
     S("paper.clean.thm.2_4", "proof", "proved and checked; class: derived and checked", [proof("Walk", "with_rows")], { strength: "proved" }),
+    S("paper.clean.rul.2_5", "choice", "ruling; class: ruling", [on("paper.clean.thm.2_1")]),
     S("paper.clean.id.3_1", "conclusion", "open; class: identification", [on("paper.clean.thm.2_1")], { strength: "wager" }),
     S("paper.clean.pred.5_1", "conclusion", "open; class: prediction", [], { strength: "open" }),
     // a claim the result supports, grounding on a theorem with a measured input: the link is the result's content, not support for it
@@ -1505,6 +1507,7 @@ test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside 
   assert.equal(c("thm:2.4").colour, "amber"); assert.match(c("thm:2.4").why, /measured Lean input/);
   assert.equal(c("id:3.1").colour, "thick green"); assert.equal(c("id:3.1").identified, true);
   assert.equal(c("pred:5.1").colour, "grey");
+  assert.equal(c("rul:2.5").colour, "grey"); // a proved input is folded into a proof or an identification, never into a ruling
   assert.deepEqual(c("thm:2.1").parts.map((q) => `${q.record} ${q.colour}`), ["paper.clean.thm.2_1.part amber"]);
   assert.deepEqual(V.proved, { total: 5, thick: 2 });
   const out = renderPaperColours(V).join("\n");

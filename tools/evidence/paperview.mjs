@@ -10,7 +10,7 @@ import { binders } from "./clusters.mjs";
 export const PAPER_RULES = [
   ["record", "a result's record is PREFIX.<kind>.<number> (kind: def, thm, prop, lemma, cor, comp, rul, id, pred, conj; the number lower case, dots as underscores); a result with no record is red"],
   ["checked ground", "a proof ground on a Lean file is checked when its declaration (the name its place gives) stands in that file, or in the one file declaring it under that namespace, with no sorry in its code, and its module is in the root import list (appendix.mjs, the rule of Appendix F); the result's own checked grounds are its theorems"],
-  ["proved input", "a rests_on record is a proved input when it is a proof or a definition with at least one proof ground and every proof ground checked, and, when it is itself a result of the paper, it weighs thick green and is not an identification; a proved input's declarations join the result's theorems (folded, as the result's own Lean would use them) and it needs no evidence of its own; any other rests_on record is an input, weighed by the leg rules"],
+  ["proved input", "a rests_on record is a proved input when it is a proof or a definition with at least one proof ground and every proof ground checked, and, when it is itself a result of the paper, it weighs thick green and is not an identification; a proved input needs no evidence of its own, and its declarations join the theorems (folded) of a proof, of a definition stated in Lean and of an identification, never of a computation, a ruling or a definition not formalised; any other rests_on record is an input, weighed by the leg rules"],
   ["class", "the record's class is the words after \"class:\" in its native label; identification and ruling are grey classes (config legs.grey_classes), so an identification resting only on proved inputs is proved and identified (thick green, tagged id) and one with nothing proved under it is grey"],
   ["part", "a clause of a result split into a record of its own (PREFIX.<kind>.<number>.<part>, one claim for each record) is weighed alike and printed under its result; the result's colour is its own record's"],
   ["prediction", "a result of class prediction that is not itself a proof is grey: the claim until the measurement that decides it; its stakes (frozen, sealed, read) print beside it"],
@@ -69,7 +69,10 @@ export function buildPaperColours({ C, m, tree, forward, config, paper }) {
       const cls = classOf(s);
       const own = proofGrounds(s).map((g) => ({ ...g, inputs: g.at ? leanInputs(g.at) : [], corollaries: [] }));
       const proved = restsOn(s).filter(isProvedInput);
-      const folded = proved.flatMap((id) => proofGrounds(byId.get(id)).map((g) => ({ ...g, inputs: leanInputs(g.at), corollaries: [], by: `rests_on ${id}` })));
+      // folded as theorems only into a proof, a definition stated in Lean, or an identification (proved and identified);
+      // a computation, a ruling or a definition not formalised only needs no evidence for them
+      const folds = s.kind === "proof" || (s.kind === "definition" && own.length > 0) || /identification/.test(cls || "");
+      const folded = !folds ? [] : proved.flatMap((id) => proofGrounds(byId.get(id)).map((g) => ({ ...g, inputs: leanInputs(g.at), corollaries: [], by: `rests_on ${id}` })));
       const edit = (D0) => ({ ...D0, claim: { ...D0.claim, class: cls }, proof: { ...D0.proof, theorems: [...own, ...folded], inputs: D0.proof.inputs.filter((i) => !proved.includes(i.record)) }, evidence: D0.evidence.filter((e) => !proved.includes(e.record)) });
       const { D } = prepareLeg(rid, X, edit);
       const w = weighLeg(D, weighOpts(X));

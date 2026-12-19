@@ -330,8 +330,8 @@ export function mdToTex(lines) {
       // the widths sum to the line: each column its share of \linewidth less its own two \tabcolsep, cells ragged right
       const spec = fr.map((x) => `>{\\raggedright\\arraybackslash}p{\\dimexpr ${x.toFixed(4)}\\linewidth-2\\tabcolsep\\relax}`).join("");
       L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{${spec}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");
-      // every row the same gap below it, however many lines its cells take
-      for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\[4pt]`);
+      // every row the same gap below it, however many lines its cells take (a \\noalign space, not a strut)
+      for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\ \\addlinespace[3pt]`);
       L.push("\\bottomrule", "\\end{longtable}}");
       continue;
     }

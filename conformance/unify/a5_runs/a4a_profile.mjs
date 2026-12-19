@@ -3,10 +3,15 @@
 //   --gates-only        run G-REPRO and its plant only (no profile past depth 1: no read is taken)
 //   --candidate K2|K1   the candidate CLOSED admitted (required for the profile)
 //   --reverse           sum samples in reverse order (run 2 of the stake)
+//   --passing K1,K2     the candidates that pass every gate (amendment 2 item 4: the per-j minimum over them is
+//                       reported beside DSTAR, "tighter, not staked"; it answers nothing)
+// Amendment 2 (ad4f6462) item 3: G-COPY at the A4a samples (the copy's h_j against pairBasis(n, 6, j).norms bit
+// for bit at every step the profile uses; EXACT 26 compared at n = 7..19), and the label: an h_j is 'enum' only
+// where so compared, 'copy, unverified' where pairBasis refuses its preflight.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pairReturn} from '../../../engine/kernel/collective.mjs';
-import {pairSizes} from '../../../engine/kernel/pair_depth.mjs';
+import {pairSizes,pairBasis} from '../../../engine/kernel/pair_depth.mjs';
 import {K1,K2,walkLayers} from './a5_counts.mjs';
 
 const out=x=>console.log(JSON.stringify(x));
@@ -83,26 +88,55 @@ for(const r of repro) out({gate:'G-REPRO',L:r.L,N:r.N,c:r.c,tail:r.tail,componen
 out({gate:'G-REPRO',numbers:27,maxAbsDiff:reproDiff,green:reproDiff<=1e-9,
   plant:{what:'T = 6 beats theta with theta = pi/12',maxAbsDiff:plantDiff,convicted:!(plantDiff<=1e-9)},
   truncMaxSubstitutionAllowance:1.2e-17*144});
+
+// ---- G-COPY at the A4a samples (amendment 2 item 3).
+const enumH=samples.map(s=>walkLayers(s.n,S,q));
+const verified=new Set();
+{
+  let steps=0, compared=0, compared7=0, refused=[], differ=[];
+  for(const [k,s] of samples.entries()) {
+    const e=enumH[k];
+    if(!e.norms.length) continue;
+    steps+=e.norms.length;
+    let ref=null;
+    try { ref=pairBasis(s.n,S,e.norms.length-1,q).norms; } catch(err) { if(!(err instanceof RangeError)) throw err; }
+    for(const [j,h] of e.norms.entries()) {
+      // a refusal at the deepest depth: try each depth alone
+      let r=ref&&j<ref.length?ref[j]:null;
+      if(r===null) { try { const nm=pairBasis(s.n,S,j,q).norms; r=j<nm.length?nm[j]:null; } catch(err) { if(!(err instanceof RangeError)) throw err; } }
+      if(r===null) { refused.push({n:s.n,j}); continue; }
+      compared++; if(s.n>=7) compared7++;
+      if(Object.is(r,h)) verified.add(`${s.n}/${j}`); else differ.push({n:s.n,j,copy:h,pairBasis:r});
+    }
+  }
+  out({gate:'G-COPY-A4A',steps,compared,comparedAtN7to19:compared7,refusedByPairBasisPreflight:refused,differ,
+    green:differ.length===0&&compared7===26,note:'EXACT 26 compared at n = 7..19, every pair equal (amendment 2 item 3)'});
+}
 if(gatesOnly) { out({read:'not taken (--gates-only)',finished:new Date().toISOString()}); process.exit(0); }
 
 // ---- The profile past depth 1 (rule DSTAR). Needs the candidate CLOSED admitted.
 if(!['K1','K2'].includes(candidate)) throw new Error('--candidate K1|K2 required for the profile');
 const truncMax=Math.expm1(12*beats*1e-18);
-// enumerated h_j per n by the copy (bit for bit with pairBasis where compared, gate G-COPY), guard of :113
-const enumH=samples.map(s=>walkLayers(s.n,S,q));
-function hFor(k,d) {
+// enumerated h_j per n by the copy (enumH above), labelled 'enum' only where G-COPY-A4A compared it equal
+function hFor(k,d,cand=candidate,minOver=null) {
   const s=samples[k], e=enumH[k], hs=[], src=[];
   for(let j=0;j<=d;j++) {
-    if(j<e.norms.length) { hs.push(e.norms[j]); src.push('enum'); continue; }
+    if(j<e.norms.length) { hs.push(e.norms[j]); src.push(verified.has(`${s.n}/${j}`)?'enum':'copy, unverified'); continue; }
     if(e.complete&&j>=e.norms.length) return {complete:true};
-    if(candidate==='K2') { hs.push(K2(s.n,S,j).hhat); src.push('A5-K2'); continue; }
+    if(minOver) {
+      const vals=minOver.map(c=>c==='K2'?K2(s.n,S,j).hhat:(j<e.levels.length?K1(s.n,S,j,e.levels[j]).hhat:Infinity));
+      const v=Math.min(...vals);
+      if(!Number.isFinite(v)) return {unevaluable:true,at:j};
+      hs.push(v); src.push('min('+minOver.join(',')+')='+minOver[vals.indexOf(v)]); continue;
+    }
+    if(cand==='K2') { hs.push(K2(s.n,S,j).hhat); src.push('A5-K2'); continue; }
     if(j<e.levels.length) { hs.push(K1(s.n,S,j,e.levels[j]).hhat); src.push('A5-K1'); continue; }
     return {unevaluable:true,at:j};
   }
   return {hs,src};
 }
-let stop=null;
-for(const {L,N} of targets) {
+const passing=args.includes('--passing')?args[args.indexOf('--passing')+1].split(','):null;
+function profileOf(L,N,minOver,label) {
   const {prob,tail}=weights(L,N);
   let found=null,last=null;
   for(let d=1;d<=19;d++) {
@@ -110,15 +144,15 @@ for(const {L,N} of targets) {
     const idx=[...prob.keys()];
     if(reverse) idx.reverse();
     for(const k of idx) {
-      const r=hFor(k,d);
+      const r=hFor(k,d,candidate,minOver);
       if(r.unevaluable) { unevaluable=r.at; break; }
       const b=r.complete?0:capped(logBase(r.hs,T));
       if(!r.complete) for(const [j,s] of r.src.entries()) sources[`h${j}`]=(sources[`h${j}`]??new Set()).add(s);
       c+=prob[k]*(b+(d===1?samples[k].trunc:truncMax));
     }
-    if(unevaluable!==null) { out({L,N,d,unevaluableAt:unevaluable}); break; }
+    if(unevaluable!==null) { out({...(label?{report:label}:{}),L,N,d,unevaluableAt:unevaluable}); break; }
     c+=tail;
-    const row={L,N,d,c,r2:c*m*m,meets:c*m*m<=1e-6,sources:Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,[...v]]))};
+    const row={...(label?{report:label}:{}),L,N,d,c,r2:c*m*m,meets:c*m*m<=1e-6,sources:Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,[...v]]))};
     out(row); last=row;
     if(row.meets) { found=row; break; }
   }
@@ -137,6 +171,14 @@ for(const {L,N} of targets) {
       sizes={exact:false,label:'upper count',orbits,dim,travelEdges:travel,storedEdges:stored};
     }
   }
+  return {found,last,sizes};
+}
+for(const {L,N} of targets) {
+  const {found,last,sizes}=profileOf(L,N,null,null);
   out({rule:'DSTAR',L,N,dstar:found?found.d:null,last,sizes});
+  if(passing) {
+    const t=profileOf(L,N,passing,'tighter, not staked');
+    out({report:'tighter, not staked',answersNothing:true,L,N,minOver:passing,depth:t.found?t.found.d:null,last:t.last});
+  }
 }
 out({finished:new Date().toISOString()});

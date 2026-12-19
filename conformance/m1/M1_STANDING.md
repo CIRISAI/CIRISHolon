@@ -72,10 +72,13 @@ show as a difference.
 
    `.github/workflows/m1-replay.yml` (written by the iii-rate agent, which owns `conformance/m1/iii_rate/`) runs the
    same replay twice on ubuntu-latest, default and with fused multiply-add forced.
-2. **The Lean statements for the six rows with none**: DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03,
-   DISC-04-weight. Another job is writing them (PAPERS_REEVALUATION.md section 6 reports DISC-04-weight proved in the
-   untracked `pay/lean/CIRISHolon/Paid4.lean:63-83`, outside the tree and CI); once they land, `conformance/m1/lean_check.sh` checks them as it checked
-   the 23.
+2. **The Lean statements for the six rows that had none** now stand in the tree (`papers/CLAIMS.tsv`): four PROVED,
+   DISC-01 (`OffsetRigidity.inner_offset_rigidity`), DISC-01-outer (`OffsetRigidity.outer_offset_conjugate`), DISC-03
+   (`BeatTrace.symmetries_24`) and DISC-04-weight (`ThirdsWeight.plus_z_minus_two_z`, `Paid4.reweighted_thirds`); two
+   NARROWER, DISC-02 (every divisor occurs and 3, 6 occur when 8 divides L, for every L; the exclusion proved at L = 32
+   and for L a power of two, `PeriodsExclusion.period_set_two_pow`) and DISC-02-count (the table at L = 32,
+   `PeriodsAllL.table_32`). Owed: the exclusion and the count for general L. `conformance/m1/lean_check.sh` checks them as
+   it checked the 23.
 3. **THREE-FAMILIES-1's gates and read**: over an hour each on this Mac (arm B on grids of 256). Tier C: III quotes none of
    its numbers. A run of `three_families1 gates --out DIR` then `read --out DIR` on a quieter machine or with the lead's
    word for a long job.
@@ -98,6 +101,6 @@ show as a difference.
 
 No: M1's proofs check (23 of 23 cited names) and its computations replay twice with equal logs, but III-rate, paper
 III's one RUN row, is NOT REPRODUCED on arm64 macOS (1184 of 1296 against the recorded 1296 of 1296, decided by one ulp
-in two sines against a bar inside the arithmetic's noise), III-rate reproduces byte for byte on Linux x86-64 (`iii_rate/CI_RUN_50491004804.log`), so M1 still lacks the Lean
-statements for six rows (DISC-01, DISC-01-outer, DISC-02, DISC-02-count, DISC-03, DISC-04-weight), and F8's
-CONTACT-EQUIV-1.
+in two sines against a bar inside the arithmetic's noise), III-rate reproduces byte for byte on Linux x86-64 (`iii_rate/CI_RUN_50491004804.log`), and the six rows that had no
+Lean statement now have one (four proved; DISC-02 and DISC-02-count proved at L = 32 and, for the period set, for L a
+power of two, general L owed); M1 still lacks F8's CONTACT-EQUIV-1.

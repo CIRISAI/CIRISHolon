@@ -95,13 +95,13 @@ const SAME = {
   "pred:5.10": ["steelman.l700.dark_sixteen"],
   "pred:5.11": ["steelman.l910.tau_yukawa_need"],
   "pred:5.13": ["steelman.l649.three_families"],
-  "pred:5.16": ["steelman.l159.nu_gaps1"],
-  "pred:5.17": ["steelman.l728.nu_masses_rule"],
-  "pred:5.18": ["steelman.l700.dark_sixteen"],
-  "pred:5.21": ["steelman.l723.couplings_alpha_em"],
-  "pred:5.22": ["steelman.l742.higgs2_read"],
-  "pred:5.26": ["steelman.l907.rank_join_root3"],
-  "pred:5.27": ["steelman.l651.top_bottom_tau"],
+  "pred:5.15": ["steelman.l159.nu_gaps1"],
+  "pred:5.16": ["steelman.l728.nu_masses_rule"],
+  "pred:5.17": ["steelman.l700.dark_sixteen"],
+  "pred:5.20": ["steelman.l723.couplings_alpha_em"],
+  "pred:5.21": ["steelman.l742.higgs2_read"],
+  "pred:5.25": ["steelman.l907.rank_join_root3"],
+  "pred:5.26": ["steelman.l651.top_bottom_tau"],
 };
 
 // results whose words hold two claims: the declarations of the second part, where its words start, and why

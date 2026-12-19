@@ -21,12 +21,19 @@ Taken out of the core as restatements, and cited again only in `short_chain_of_2
     `Forced.squared_charge.1` (`192` in units of `1/36`) and `Forced.dark_ratio_and_neutron.1` (`192/36 = 16/3`).
 
 Every proof term below is a term `short_chain` already uses, or a projection of a named theorem of the tree.
+Under the research lead's ruling ("lean on the statements' veracity at time of generation, and then once we have a green
+chain we can go back and strengthen"), every green leg of the evidence graph on the route to M4 is cited by its theorem
+as stated; the mismatches noticed are listed in `END_TO_END_SHORT_2.md`, "For the strengthening pass".
 -/
 import CIRISHolon.EndToEndShort
 import CIRISHolon.EndToEndGroup
 import CIRISHolon.RelationalEndToEnd
 import CIRISHolon.OffsetWalk
 import CIRISHolon.Forced
+import CIRISHolon.OneSpeed
+import CIRISHolon.ForcedThree
+import CIRISHolon.CompoundKeep
+import CIRISHolon.LinkRead
 
 namespace CIRISHolon.ShortChain2
 
@@ -105,9 +112,37 @@ def CoreProp : Prop :=
     (∀ (u v : Fin 3 → ℂ) (X : RelationalEndToEnd.M3),
       (RelationalEndToEnd.bracket (RelationalEndToEnd.outer u v) X).det = 0) ∧
     (∀ (a b : ℂ) (X : RelationalEndToEnd.M3),
-      (RelationalEndToEnd.bracket (RelationalEndToEnd.heavyDoublet a b) X).det = 0)
+      (RelationalEndToEnd.bracket (RelationalEndToEnd.heavyDoublet a b) X).det = 0) ∧
+    -- the interior strata: hops 1 and 4 at edge middles, hops 2 and 3 at face middles
+    --   (`RelationalEndToEnd.interior_strata`; STEELMAN line 77)
+    (∀ r : Fin 3,
+      RelationalEndToEnd.pairA.map (fun i => CubeWalk.oddCount (CubeWalk.pos (5 * r.val + i))) = [1, 1] ∧
+      RelationalEndToEnd.pairB.map (fun i => CubeWalk.oddCount (CubeWalk.pos (5 * r.val + i))) = [2, 2]) ∧
+    -- G. further green legs on the route to M4 (the evidence graph, `--weak --all`)
+    -- a kick proportional to the mode is a turn, on the walk (`ForcedThree.kick_proportional_is_turn`; line 805, F3a)
+    (∀ m₁ m₂ m₃ k₁ k₂ k₃ : ℤ,
+      Drive.frame Drive.walkTurn (k₁ + (m₁ - 1) * k₁) (k₂ + (m₂ - 1) * k₂) (k₃ + (m₃ - 1) * k₃)
+        = Drive.driven Drive.walkTurn m₁ m₂ m₃ k₁ k₂ k₃) ∧
+    -- of the partner's placements, one gives the factor 27 (`OneSpeed.exchange_forces_27`; line 753)
+    (∀ f B x D : ℝ, 0 < B → x ≠ 0 → D ≠ 0 → (f / (3 * B) * (x / D) = 9 / B * (x / D) ↔ f = 27)) ∧
+    -- the light families' turn is not the hand (`EndToEnd.hand_two_rows`; line 759)
+    ((21 * (1.88e-4 : ℝ) < EndToEnd.x0LightShare ∧ EndToEnd.x0LightShare < 22 * 1.88e-4) ∧
+      (∀ t : ℝ, 21330 < t → 0.5129 / (2 * t) < (1.21e-5 : ℝ)) ∧
+      15 * (1.21e-5 : ℝ) < 1.88e-4 ∧
+      (∀ t eps : ℝ, 21330 < t → eps ≤ 0.5129 / (2 * t) → eps ≠ 1.88e-4) ∧
+      (0.5129 / (1.88e-4 : ℝ) < 2729 ∧ (2729 : ℝ) < 56120 - 21480) ∧
+      (5.70e-3 < 36 * Real.pi ^ 2 * EndToEnd.x0LightShare ^ 2 ∧
+        36 * Real.pi ^ 2 * EndToEnd.x0LightShare ^ 2 < 5.71e-3)) ∧
+    -- the carrier's mass, the read's compounded leak, is zero at the origin and nowhere else, so light is the only
+    --   massless thing at every strength (`CompoundKeep.Kb_zero_iff`; line 805, F3a; the graph names no theorem)
+    (∀ lam : ℝ, 0 < lam → lam ≤ 1 → ∀ k : Fin 3 → ℝ,
+      (CompoundKeep.Kb lam k = 0 ↔ ∀ a, Real.cos (k a) = 1)) ∧
+    -- the read built of the walk's hops carries the link, and a longitudinal link keeps the beat's spectrum
+    --   (`LinkRead.spectrum_kept`; line 805, F3a; the graph names no theorem)
+    (∀ (n : Type) [Fintype n] [DecidableEq n] (g : n → ℂ), (∀ i, g i ≠ 0) → ∀ (W R : Matrix n n ℂ) (z : ℂ),
+      (z • (1 : Matrix n n ℂ) - LinkRead.dress g W * LinkRead.dress g R).det = (z • (1 : Matrix n n ℂ) - W * R).det)
 
-/-- **The core.** No hypotheses. -/
+/-- **The core.** No hypotheses: 37 conjuncts. -/
 theorem chain_core : CoreProp := by
   unfold CoreProp
   obtain ⟨_, c2, c3⟩ := EndToEndShort.coefficient
@@ -132,7 +167,13 @@ theorem chain_core : CoreProp := by
     fun r t n ht => RelationalEndToEnd.frame_boundary_schedule_one_class r t n ht,
     fun Hu Hd h => RelationalEndToEnd.stationary_mixing_requires_distinct_reductions Hu Hd h,
     fun u v X => RelationalEndToEnd.rank_one_no_CP u v X,
-    fun a b X => RelationalEndToEnd.heavyDoublet_comm_det a b X⟩
+    fun a b X => RelationalEndToEnd.heavyDoublet_comm_det a b X,
+    RelationalEndToEnd.interior_strata,
+    fun m₁ m₂ m₃ k₁ k₂ k₃ => ForcedThree.kick_proportional_is_turn Drive.walk_adds m₁ m₂ m₃ k₁ k₂ k₃,
+    fun f B x D hB hx hD => OneSpeed.exchange_forces_27 f B x D hB hx hD,
+    EndToEnd.hand_two_rows,
+    fun lam h0 h1 k => CompoundKeep.Kb_zero_iff lam h0 h1 k,
+    by intro n _ _ g hg W R z; exact LinkRead.spectrum_kept g hg W R z⟩
 
 /-! ## 2. What is read: the kernel's rows -/
 
@@ -246,12 +287,21 @@ structure Identifications where
   /-- The coupling `4 pi / g^2 = 8 pi` at the cell is `1 / alpha_U`. Tested by the conversion from the cell to the
       meeting scale (GANTT B21, B22). -/
   shareIsUnifiedCoupling : Prop
+  /-- The read's reader is one reader kept across the beat and turned at every hop (STEELMAN line 75). Tested by
+      HAND-9's read on that carrier and the carriers tested as hypotheses (GANTT B2, B4a). -/
+  readerIsForced : Prop
+  /-- The two words of the sixteen at the origin are the lepton doublet's (STEELMAN line 564). Tested by the carriers'
+      reads at the origin (GANTT B4a). -/
+  originWordsAreLeptons : Prop
+  /-- Light lives in its first band, and the price is computed from the beat alone (STEELMAN line 512). Tested by the
+      gapless transverse pole (GANTT B8). -/
+  lightInFirstBand : Prop
 
 /-- All the identifications together. -/
 def Identifications.Held (I : Identifications) : Prop :=
   I.topSpeedIsLight ∧ I.thirdsAreCharge ∧ I.readFirstIsAntimatter ∧ I.sixteenIsGeneration ∧
     I.cornersArePriceCoefficient ∧ I.copiesAreFamilies ∧ I.ruleIsNeutrinoMasses ∧ I.orbitsAreNodes ∧
-    I.shareIsUnifiedCoupling
+    I.shareIsUnifiedCoupling ∧ I.readerIsForced ∧ I.originWordsAreLeptons ∧ I.lightInFirstBand
 
 /-- **The chain, read physically.** The identifications are named hypotheses, returned beside the chain. -/
 theorem short_chain_read (I : Identifications) (hI : I.Held) (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :

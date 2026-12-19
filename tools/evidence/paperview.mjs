@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { parsePaper, leanDecls, resolveDecl } from "./appendix.mjs";
 import { legContext, prepareLeg, weighLeg, weighOpts, ORDER } from "./legs.mjs";
 import { binders } from "./clusters.mjs";
+import { isOwedTest, collectTests, texFields, comparedRead, testLine } from "./owed.mjs";
 
 export const PAPER_RULES = [
   ["record", "a result's record is PREFIX.<kind>.<number> (kind: def, thm, prop, lemma, cor, rem, comp, rul, id, pred, conj; the number lower case, dots as underscores); a result with no record is red"],
@@ -14,6 +15,7 @@ export const PAPER_RULES = [
   ["class", "the record's class is the words after \"class:\" in its native label; identification and ruling are grey classes (config legs.grey_classes), so an identification resting only on proved inputs is proved and identified (thick green, tagged id) and one with nothing proved under it is grey"],
   ["part", "a clause of a result split into a record of its own (PREFIX.<kind>.<number>.<part>, one claim for each record) is weighed alike and printed under its result; the result's colour is its own record's"],
   ["prediction", "a result of class prediction that is not itself a proof is grey: the claim until the measurement that decides it; its stakes (frozen, sealed, read) print beside it; a conjecture likewise, until the computation that decides it; a remark that is not a proof is grey: it states no result of its own"],
+  ["tests", "under each identification, prediction and conjecture, its test (owed.mjs): what would decide it, registered or not, what is done so far, and a tag: test open, test registered, or test read: met | missed (a compared prediction's read from the paper's own words); an owed test is never a tie and changes no colour"],
   ["weighing", "then the leg rules, unchanged: thick green needs a checked theorem, no measured, ruled or owed Lean input, no input left and nothing against"],
 ];
 
@@ -32,7 +34,8 @@ export function buildPaperColours({ C, m, tree, forward, config, paper }) {
   const inRoot = (mod) => new RegExp(`^import CIRISHolon\\.${mod.replace(/\./g, "\\.")}\\s*$`, "m").test(rootText);
   const leanDir = acfg.lean_dir || "lean/CIRISHolon";
   // a result's links to the claims it supports are its own content, not support for it: ties count toward it only
-  const X = { ...legContext({ C, m, tree, forward, config }), towardOnly: true };
+  // an owed test (owed.mjs) says what would decide a result, not that it has: it is never a tie, for or against
+  const X = { ...legContext({ C, m, tree, forward, config }), towardOnly: true, notTie: (id) => isOwedTest(C._c.byId.get(id)) };
   const { byId } = C._c;
   const greyRe = new RegExp(X.cfg.grey_classes || "theory|definition|ruled|ruling|identification", "i");
   // a proof ground: its declaration, checked or not, and why
@@ -85,12 +88,19 @@ export function buildPaperColours({ C, m, tree, forward, config, paper }) {
     memo.set(rid, out);
     return out;
   }
+  const textLines = text.split("\n");
+  const testsByRecord = new Map();
+  for (const t of collectTests(m._g.rec)) for (const x of t.tests) { if (!testsByRecord.has(x)) testsByRecord.set(x, []); testsByRecord.get(x).push(t); }
   const rows = P.results.map((r) => {
     const id = paperRecordId(prefix, r.kind, r.number);
     const w = weigh(id);
     // a part: a statement PREFIX.<kind>.<number>.<part>, a clause of the result split into a record of its own
     const parts = [...byId.keys()].filter((k) => k.startsWith(`${id}.`) && byId.get(k).type === "statement").sort().map((k) => ({ record: k, ...weigh(k) }));
-    return { label: r.label, ref: `${r.kind} ${r.number}`, name: r.name, mark: r.mark, record: id, lean: r.lean.length, stakes: r.stake, ...w, parts };
+    // its tests (owed.mjs), and for a prediction compared with a measurement, the read the paper gives
+    const tests = /^(id|pred|conj):/.test(r.label) ? (testsByRecord.get(id) || []) : [];
+    const read = /^pred:/.test(r.label) && !tests.length ? comparedRead(texFields(textLines, r.line)) : null;
+    const testTag = tests.length ? [...new Set(tests.map((t) => t.tag))].join(", ") : read ? read.tag : /^(id|pred|conj):/.test(r.label) ? "no test on record" : null;
+    return { label: r.label, ref: `${r.kind} ${r.number}`, name: r.name, mark: r.mark, record: id, lean: r.lean.length, stakes: r.stake, ...w, parts, tests, read, testTag };
   });
   const counts = {}; for (const r of rows) counts[r.colour] = (counts[r.colour] || 0) + 1;
   const provedRows = rows.filter((r) => r.mark === "✓" && r.lean > 0);
@@ -104,7 +114,7 @@ export function renderPaperColours(V, { all = true } = {}) {
   L.push(`Proved and checked in Lean (mark ✓ and a lean: field): ${V.proved.thick} of ${V.proved.total} thick green.`);
   L.push("Rules (fixed, computed, not a judgment):", ...V.rules.map(([k, r]) => `  ${k}: ${r}`));
   for (const n of V.notes) L.push(`  note: ${n}`);
-  const line = (r) => `  ${r.label.padEnd(10)} ${r.mark || "-"} ${(r.identified ? "thick green, id" : r.colour).padEnd(15)} ${r.record} | ${r.name} | ${r.why}${r.ownUnchecked && r.ownUnchecked.length ? ` | unchecked: ${r.ownUnchecked.join(", ")}` : ""}${r.otherInputs && r.otherInputs.length ? ` | inputs: ${r.otherInputs.join(", ")}` : ""}`;
+  const line = (r) => `  ${r.label.padEnd(10)} ${r.mark || "-"} ${(r.identified ? "thick green, id" : r.colour).padEnd(15)}${r.testTag ? ` [${r.testTag}]` : ""} ${r.record} | ${r.name} | ${r.why}${r.ownUnchecked && r.ownUnchecked.length ? ` | unchecked: ${r.ownUnchecked.join(", ")}` : ""}${r.otherInputs && r.otherInputs.length ? ` | inputs: ${r.otherInputs.join(", ")}` : ""}`;
   const groups = [
     ["PROVED BY CHECKED LEAN (✓ with Lean declarations)", (r) => r.mark === "✓" && r.lean > 0],
     ["COMPUTATIONS (◇)", (r) => /^comp:/.test(r.label)],
@@ -118,7 +128,7 @@ export function renderPaperColours(V, { all = true } = {}) {
     const rs = V.rows.filter((r) => !seen.has(r.label) && f(r)); rs.forEach((r) => seen.add(r.label));
     if (!rs.length) continue;
     L.push("", `${title}: ${rs.length}; ${tally(rs)}`);
-    for (const r of all ? rs : rs.filter((x) => x.colour !== "thick green")) { L.push(line(r)); for (const q of r.parts || []) L.push(`  ${"".padEnd(10)}   part: ${(q.identified ? "thick green, id" : q.colour).padEnd(15)} ${q.record} | ${q.why}`); }
+    for (const r of all ? rs : rs.filter((x) => x.colour !== "thick green")) { L.push(line(r)); for (const t of r.tests || []) L.push(`  ${"".padEnd(10)}   ${t.id === `${r.record.replace(/\.(id|pred|conj)\./, ".test.$1_")}` ? "" : `${t.id}: `}${/^read/.test(t.state) ? `test read: ${t.F.WHAT || t.says}; ${t.done.join("; ")}` : testLine(t)}`); if (r.read) L.push(`  ${"".padEnd(10)}   test read: measured ${r.read.measured || "-"}; as registered or reported: ${r.read.words}`); for (const q of r.parts || []) L.push(`  ${"".padEnd(10)}   part: ${(q.identified ? "thick green, id" : q.colour).padEnd(15)} ${q.record} | ${q.why}`); }
   }
   const rest = V.rows.filter((r) => !seen.has(r.label));
   if (rest.length) { L.push("", `OTHER: ${rest.length}`); for (const r of rest) L.push(line(r)); }

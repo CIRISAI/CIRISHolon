@@ -21,7 +21,7 @@ import { parseLedger, tally, parseMilestoneTable, parseMission, buildGoals, rend
 import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } from "./study.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
-import { predictions, renderPredictions } from "./predictions.mjs";
+import { predictions, renderPredictions, kindOf } from "./predictions.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -992,6 +992,24 @@ test("--predictions: frozen stakes not read, with what they predict and their br
   const t = renderPredictions(P).join("\n");
   assert.match(t, /Z_STAKE\.md \(frozen 2026-12-12\) SEALED/);
   assert.doesNotMatch(t, /SECRET|42/);
+});
+
+test("--predictions: a head saying DRAFT or not frozen is no freeze unless an act of freezing stands; NATURE when the deciding sections name a measurement", () => {
+  const st = path.join(root, "predkind");
+  w(path.join(st, "conformance/c/N_STAKE.md"), "# N stake: a ratio, frozen before the next measurement\n\nWritten and reviewed.\n\n## The prediction\n\nThe ratio is 33.361.\n\n## The test\n\n- Read: the first result posted on arXiv with 0.5 % precision.\n");
+  w(path.join(st, "conformance/c/I_STAKE.md"), "# I stake\n\nFROZEN 2026-12-10.\n\n## Branches\n\n- ONE: the cell is one Planck length within the margin.\n- OFF: it is not; the sphere measurement is reported.\n");
+  w(path.join(st, "conformance/c/D_STAKE.md"), "# D stake. DRAFT, not frozen\n\nDRAFT 1. It changes nothing frozen.\n\n## Branches\n\n- K: the PDG value is missed.\n");
+  w(path.join(st, "conformance/c/F_STAKE.md"), "# F stake. FROZEN 2026-12-19 under the research lead's standing approval (the text is draft 2)\n\nDRAFT 2. Not frozen. No run has been made.\n\n## Branches\n\n- A: the run proves it.\n");
+  w(path.join(st, "conformance/c/T_STAKE.md"), "# T stake\n\n**DRAFT 2026-12-14, revised after one review; frozen on the research lead's standing word of 2026-12-14**\n\n## Outcomes\n\n- HIT: within a factor of a measured ratio.\n");
+  const P = predictions({ tree: st });
+  assert.deepEqual(P.list.map((p) => `${path.basename(p.file)}:${p.kind}`), ["F_STAKE.md:INSTRUMENT", "I_STAKE.md:INSTRUMENT", "N_STAKE.md:NATURE", "T_STAKE.md:NATURE"]);
+  assert.deepEqual(P.drafts.map((d) => path.basename(d.file)), ["D_STAKE.md"]);
+  assert.equal(P.list.find((p) => p.file.endsWith("N_STAKE.md")).kindWord, "arXiv");
+  const t = renderPredictions(P).join("\n");
+  assert.match(t, /NATURE: 2 predictions about nature/);
+  assert.match(t, /INSTRUMENT: 2 stakes on the instrument/);
+  assert.match(t, /NOT FROZEN: 1 stakes[^\n]*\n  conformance\/c\/D_STAKE\.md: head says "DRAFT"/);
+  assert.equal(kindOf(["# x", "## Gates", "- arXiv check"]).kind, "INSTRUMENT"); // a measurement word outside the deciding sections does not count
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

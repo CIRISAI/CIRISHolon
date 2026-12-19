@@ -20,7 +20,7 @@
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
 //   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
-//   --predictions      every frozen stake not yet read: what it predicts, when frozen, what a hit or a miss means
+//   --predictions      every frozen stake not yet read, NATURE then INSTRUMENT: what it predicts, when frozen, what a hit or a miss means; drafts under NOT FROZEN
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
 //   --lean-standing F  imported by the root, sorry or axiom, and (with --build) whether it builds here, cached by digest
@@ -619,7 +619,7 @@ function main(argv) {
     const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
     q = stageView({ name: o.arg, v, W, m, tree, config, exps: G._exps, ctx: stageContext({ tree, m, forward, config }) }); t = (_ix, x) => renderStage(x);
   }
-  else if (o.q === "predictions") { q = predictions({ tree, m }); t = (_ix, x) => renderPredictions(x); }
+  else if (o.q === "predictions") { q = predictions({ tree, m, natureWords: (config.predictions || {}).nature_words || undefined }); t = (_ix, x) => renderPredictions(x); }
   else if (o.q === "task") {
     let legs = null;
     try { const v = pathOf(); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }

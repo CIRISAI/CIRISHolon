@@ -163,5 +163,6 @@
  "met": {
   "file": "met.json",
   "about": "MET ties, clause by clause, checked by met.mjs"
- }
+ },
+  "predictions": {"about":"--predictions: a stake is NATURE when its deciding sections name one of these words (a measurement of nature); otherwise INSTRUMENT","nature_words":["arXiv","NuFIT","PDG","CODATA","Planck 2018","Planck PR3","Planck PR4","Planck data","DESI","KATRIN","JUNO","DUNE","Hyper-K","Euclid","LHAASO","Fermi-LAT","collaboration","survey","experiment","experiments","dataset","searches","measured value","measured ratio","measured mass","observed"]}
 }

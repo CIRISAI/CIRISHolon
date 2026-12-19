@@ -30,9 +30,16 @@ const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(path.join(
 // compare: bytes (byte for byte with the record), notime (byte for byte after the elapsed-time fields are removed),
 // none (no record: the quoted digits decide). quoted: strings the output must contain, separated by " ;; ".
 const L = [];
+// Python runs isolated (-I). -I drops the script's folder from sys.path, so the five scripts that import a sibling module
+// without adding their folder themselves (c3_held_exact.py imports qs2; the four check_*.py import toywalk) are run
+// through runpy with the work folder (a copy) put first on sys.path; every other script runs as `$PY -I script args`.
+const SIBLING = new Set(['c3_held_exact.py', 'check_first_heat.py', 'check_ladders.py', 'check_shift.py', 'check_tau.py']);
+const pyRun = (script, argv) => SIBLING.has(script)
+  ? `$PY -I -c "import sys,runpy; sys.path.insert(0,\\"\\"); sys.argv=[\\"${script}\\"]${argv ? '+\\"' + argv + '\\".split()' : ''}; runpy.run_path(\\"${script}\\", run_name=\\"__main__\\")"`
+  : `$PY -I ${script}${argv ? ' ' + argv : ''}`;
 const py = (paper, tier, cites, dir, script, argv, computes, record, compare, quoted, est) => L.push({
   id: `${paper}.${script.replace(/\.py$/, '')}`, paper, tier, cites, computes,
-  cmd: `cp -R "$R/${A}/${dir}/checks/." . && $PY -s ${script}${argv ? ' ' + argv : ''}`,
+  cmd: `cp -R "$R/${A}/${dir}/checks/." . && ${pyRun(script, argv)}`,
   source: `${A}/${dir}/checks/${script}`, reads: `${A}/${dir}/checks/`, record: record ? `${A}/${dir}/checks/${record}` : '-',
   compare, quoted, est,
 });
@@ -152,7 +159,14 @@ rs('III.THREE_FAMILIES1.read', 'III', 'C', 'three_copies_one_read.tex (records t
   'T, 27 identical cosets', 1000);
 
 // c3 reads the float survey c2 writes (held32.npy): run c2 first in the same folder, its output discarded.
-{ const c3 = L.find((x) => x.id === 'II.c3_held_exact'); c3.cmd = c3.cmd.replace('&& $PY -s c3_held_exact.py', '&& $PY -s c2_held_float.py > /dev/null && $PY -s c3_held_exact.py'); }
+{ const c3 = L.find((x) => x.id === 'II.c3_held_exact'); c3.cmd = c3.cmd.replace('. && $PY -I -c', '. && $PY -I c2_held_float.py > /dev/null && $PY -I -c'); }
+
+// Added after comparing with PAPERS_REEVALUATION.md section 7 (2026-12-19): the exact referee of I's decisive check, and
+// the run behind II's "one of 65,536" (SIXTEEN_FORCED1_RESULTS.md, named by beat_thirds.tex and sixteen.tex).
+rs('I.PERIODS32_CENSUS', 'I', 'D', 'papers/I.md Decisive check ("On the 32-grid, 6,208 of 32,768 modes return"); listed by PAPERS_REEVALUATION.md section 7, named by no linked source', 'PERIODS-32 census: the exact referee of the 32-grid census behind Periods.periods_32',
+  '$EX/periods32_census', `${HC}/periods32_census.rs`, `${O}/PERIODS32_CENSUS_RUN.txt`, 'body', '     0  26560 ;; modes: 32768 ;; G-COUNT: counts against paper 2, Corollary c:32: green', 1);
+rs('II.SIXTEEN_FORCED1', 'II', 'C', 'papers/II.md DISC-05 ("one of 65,536"); SIXTEEN_FORCED1_RESULTS.md, named by beat_thirds.tex and sixteen.tex', 'SIXTEEN-FORCED-1: of 65,536 assignments of the second weak bit, the one that gives a generation',
+  '$EX/sixteen_forced', 'engine/crates/holon-unify/examples/sixteen_forced.rs', `${O}/sixteen_forced1/run.txt`, 'bytes', 'of all 2^16 = 65,536 functions w2 of the state, passing P2 (one generation\'s (T3, Y)): 1', 1);
 
 // ---------- records a source names that no I, II or III statement carries ----------
 const OUT_OF_SCOPE_NOTE = 'named by the archived source for a statement outside papers I to III (it belongs with IV to VI or with the source alone)';
@@ -205,7 +219,7 @@ const paperwork = [];
 // the stake, amendments and rulings of a run the manifest replays are documents of that run, not computations
 const RUN_OF = { KEYSTONE1: 'III.rate', MOVING_READ1: 'III.rate', THREE_FAMILIES1: 'III.THREE_FAMILIES1.gates' };
 // statements a paper carries on a Lean proof, whose run the paper does not cite
-const LEAN_CARRIED = { SIXTEEN_FORCED1_RESULTS: 'II DISC-05 rests on Forced.reading_forced_sm, Forced.forced_is_generation (Lean); II cites no run for it' };
+const LEAN_CARRIED = {};
 for (const [rec, srcs] of [...named].sort()) {
   discovered.push({ kind: 'record named by a source', item: rec });
   if (covered(rec)) continue;
@@ -221,7 +235,8 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 const head = ['id', 'paper', 'tier', 'cites', 'computes', 'command', 'source_files', 'source_sha256', 'reads', 'record', 'record_sha256', 'compare', 'quoted', 'est_seconds'];
 const out = [
   '# M1 manifest (papers I, II, III): written by conformance/m1/manifest.mjs; replayed by conformance/m1/replay.sh.',
-  `# tier A: cited by the paper or its ledger row, or in a checks folder the paper links; B: the checks of a source the paper links; C: an engine run a linked source names as the basis of a statement the paper carries.`,
+  '# Python lines: Python 3.12 with numpy 2.5.5, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0 (the archived scripts pin no versions; a difference that is a library deprecation is recorded as such); Rust lines: rustc 1.95.0 release.',
+  `# tier A: cited by the paper or its ledger row, or in a checks folder the paper links; B: the checks of a source the paper links; C: an engine run a linked source names as the basis of a statement the paper carries; D: a run behind a number the paper quotes that no linked source names (added from PAPERS_REEVALUATION.md section 7).`,
   `# discovered by code: ${discovered.filter((d) => d.kind === 'ledger RUN row').length} ledger RUN rows, ${discovered.filter((d) => d.kind === 'checks script').length} checks scripts in ${linked.size} folders, ${named.size} records named by ${sources.size} linked sources (${outOfScope.length} out of scope and ${paperwork.length} documents of a replayed run, listed at the end).`,
   head.join('\t'),
 ];

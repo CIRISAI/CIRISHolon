@@ -43,8 +43,9 @@ for (const m of lines) {
   const eq = eqB || eqT;
   if (eqB) tally.eq12++; else if (eqT) tally.eq12t++;
   peq.push(`${m.id}\t${eqB ? 'byte-equal' : eqT ? 'equal apart from elapsed times' : 'different'}`);
-  const rec = a.record_cmp === b.record_cmp ? a.record_cmp : `${a.record_cmp} / ${b.record_cmp}`;
-  if (a.record_cmp === 'equal' && b.record_cmp === 'equal') tally.recEq++;
+  const rec0 = a.record_cmp === b.record_cmp ? a.record_cmp : `${a.record_cmp} / ${b.record_cmp}`;
+  const rec = rec0 === 'no record' ? 'no record: a first run' : rec0;
+  if (/^equal( to the record's body.*)?$/.test(a.record_cmp) && a.record_cmp === b.record_cmp) tally.recEq++;
   else if (/apart from elapsed/.test(a.record_cmp) && /equal/.test(b.record_cmp)) tally.recTime++;
   else if (a.record_cmp === 'no record') tally.noRec++;
   else tally.recDiff++;
@@ -53,6 +54,6 @@ for (const m of lines) {
   out.push(`| \`${m.id}\` | ${m.tier} | yes, yes | ${a.exit}, ${b.exit} | ${a.seconds}, ${b.seconds} | \`${a.log_sha256.slice(0, 16)}\` | ${eqB ? 'yes' : eqT ? 'apart from elapsed times' : '**no** (`' + b.log_sha256.slice(0, 16) + '`)'} | ${rec} | ${q} |`);
 }
 out.push('');
-out.push(`Lines ${tally.lines}: ${tally.ran2} ran twice, ${tally.modules} modules with no output, ${tally.notrun} not run. Of the ${tally.ran2} run: two passes byte-equal ${tally.eq12}, equal apart from elapsed times ${tally.eq12t}, different ${tally.ran2 - tally.eq12 - tally.eq12t}; equal to the record byte for byte ${tally.recEq}, equal apart from elapsed times ${tally.recTime}, different from the record ${tally.recDiff}, no record (the quoted digits decide) ${tally.noRec}; every quoted string found ${tally.qAll}, a quoted string missing ${tally.qMiss}.`);
+out.push(`Lines ${tally.lines}: ${tally.ran2} ran twice, ${tally.modules} modules with no output, ${tally.notrun} not run. Of the ${tally.ran2} run: two passes byte-equal ${tally.eq12}, equal apart from elapsed times ${tally.eq12t}, different ${tally.ran2 - tally.eq12 - tally.eq12t}; equal to the record byte for byte ${tally.recEq}, equal apart from elapsed times ${tally.recTime}, different from the record ${tally.recDiff}, no record, so a first run (the quoted digits decide) ${tally.noRec}; every quoted string found ${tally.qAll}, a quoted string missing ${tally.qMiss}.`);
 process.stdout.write(out.join('\n') + '\n');
 if (process.env.M1_PASSEQ) fs.writeFileSync(process.env.M1_PASSEQ, peq.join('\n') + '\n');

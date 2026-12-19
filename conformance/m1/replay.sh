@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # M1 replay: run each line of conformance/m1/MANIFEST.tsv, one at a time under nice -n 19, and compare its output
 # with the committed record byte for byte (compare = bytes), byte for byte after the elapsed-time fields are removed
-# (notime), and in every case look for the digits the paper quotes (the quoted column).
+# (notime), byte for byte with the record's body once its leading # header is removed (body), and in every case look for the digits the paper quotes (the quoted column).
 #
 # Usage:
 #   M1_PY=<python with numpy, sympy, scipy> M1_TARGET=<cargo target dir> M1_OUT=<log dir> conformance/m1/replay.sh [--build] [--pass N] [--only ID[,ID...]]
@@ -37,9 +37,9 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 if [ "$BUILD" = 1 ]; then
   ( cd "$R/engine" && RUSTC_WRAPPER= CARGO_TARGET_DIR="$M1_TARGET" CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 \
       cargo build --release -p holon-closure --bin moving_read1 --example offset1 --example mass_period1 \
-      --example period_speeds1 --example held_reads1 --example held_reads1b --example beat_cycle1 --example held_charge1 \
+      --example period_speeds1 --example held_reads1 --example held_reads1b --example beat_cycle1 --example held_charge1 --example periods32_census \
     && RUSTC_WRAPPER= CARGO_TARGET_DIR="$M1_TARGET" CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 \
-      cargo build --release -p holon-unify --example three_families1 ) || { echo "build failed" >&2; exit 1; }
+      cargo build --release -p holon-unify --example three_families1 --example sixteen_forced ) || { echo "build failed" >&2; exit 1; }
 fi
 
 D="$M1_OUT/pass$PASS"
@@ -69,6 +69,7 @@ grep -v '^#' "$MAN" | tail -n +2 | while IFS=$'\t' read -r id paper tier cites c
   sha=$(digest "$log")
   if [ "$record" = "-" ]; then cmpres="no record"
   elif [ "$compare" = "bytes" ]; then cmp -s "$log" "$R/$record" && cmpres="equal" || cmpres="differs"
+  elif [ "$compare" = "body" ]; then cmp -s "$log" <(sed '/^#/d' "$R/$record" | sed '1{/^$/d;}') && cmpres="equal to the record's body (its # header removed)" || cmpres="differs"
   else
     if cmp -s <(notime "$log") <(notime "$R/$record"); then
       cmp -s "$log" "$R/$record" && cmpres="equal" || cmpres="equal apart from elapsed times"

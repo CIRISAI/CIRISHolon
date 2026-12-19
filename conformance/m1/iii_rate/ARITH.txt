@@ -1,0 +1,33 @@
+binaries: 086168672af3d407 native, 9c6cc4a61ccdfc33 wasm32-wasip1
+libm crate for [none]: 1184 of 1296, largest zero class 6.863e-13
+libm crate for [sin]: 1289 of 1296, largest zero class 4.580e-13
+libm crate for [cos]: 1184 of 1296, largest zero class 6.863e-13
+libm crate for [exp]: 1184 of 1296, largest zero class 6.863e-13
+libm crate for [ln]: 1184 of 1296, largest zero class 6.863e-13
+libm crate for [atan2]: 1184 of 1296, largest zero class 6.863e-13
+libm crate for [powf]: 1184 of 1296, largest zero class 6.863e-13
+libm crate for [sin,cos,exp,ln,atan2,powf]: 1289 of 1296, largest zero class 4.580e-13
+libm crate for [crsin]: 1289 of 1296, largest zero class 4.580e-13
+sin arguments where the platform and libm differ: 3 distinct, 17280 calls
+  x = 8.63937979737193018e0 (x/pi = 2.750000000000) platform 7.07106781186548461e-1 libm 7.07106781186548350e-1 ulps 1 calls 13392
+  x = 1.96349540849362079e1 (x/pi = 6.250000000000) platform 7.07106781186547684e-1 libm 7.07106781186547573e-1 ulps 1 calls 1296
+  x = -4.18879020478639053e0 (x/pi = -1.333333333333) platform 8.66025403784438375e-1 libm 8.66025403784438486e-1 ulps -1 calls 2592
+wasm32-wasip1 under node: 1289 of 1296, largest zero class 4.580e-13
+wasm dump differs from the libm crate dump per mode
+native: modes 1296, failing 112 (by |Gamma| 112, by the pair's difference only 0); max |Gamma_other| 6.863e-13, max pair diff 2.526e-14; quantiles of max|Gamma_other|: median 9.39e-14, 90% 3.20e-13, 99% 5.51e-13
+   the two zero classes share a sign on 1029 of 1296 modes; Gamma_main range 1.1947071e-1..1.1947071e-1
+soft: modes 1296, failing 7 (by |Gamma| 7, by the pair's difference only 0); max |Gamma_other| 4.580e-13, max pair diff 1.306e-14; quantiles of max|Gamma_other|: median 9.19e-14, 90% 2.27e-13, 99% 3.18e-13
+   the two zero classes share a sign on 884 of 1296 modes; Gamma_main range 1.1947071e-1..1.1947071e-1
+wasm: modes 1296, failing 7 (by |Gamma| 7, by the pair's difference only 0); max |Gamma_other| 4.580e-13, max pair diff 1.306e-14; quantiles of max|Gamma_other|: median 9.19e-14, 90% 2.27e-13, 99% 3.18e-13
+   the two zero classes share a sign on 884 of 1296 modes; Gamma_main range 1.1947071e-1..1.1947071e-1
+crsin: modes 1296, failing 7 (by |Gamma| 7, by the pair's difference only 0); max |Gamma_other| 4.580e-13, max pair diff 1.303e-14; quantiles of max|Gamma_other|: median 9.19e-14, 90% 2.27e-13, 99% 3.18e-13
+   the two zero classes share a sign on 869 of 1296 modes; Gamma_main range 1.1947071e-1..1.1947071e-1
+failing modes shared: native & soft 7, native & wasm 7, soft & wasm 7
+|native - soft| per zero-class rate: median 1.17e-16, max 4.84e-13
+relative |native - soft| on Gamma_main: max 3.92e-12
+native: mean of class-1 rate -1.28e-13, class-2 -1.28e-13; rms 2.03e-13
+soft: mean of class-1 rate -4.87e-14, class-2 -4.87e-14; rms 1.22e-13
+wasm: mean of class-1 rate -4.87e-14, class-2 -4.87e-14; rms 1.22e-13
+crsin: mean of class-1 rate -4.87e-14, class-2 -4.87e-14; rms 1.22e-13
+native failing modes by |n| class (sorted min(n,L-n)): {"0,1,5":7,"0,0,1":1,"0,1,2":4,"0,1,4":4,"0,1,6":2,"1,1,6":5,"1,2,5":10,"1,2,3":3,"1,2,2":4,"1,2,4":8,"1,2,6":4,"1,1,2":7,"0,3,3":1,"0,3,5":1,"2,3,3":2,"3,3,6":1,"3,3,4":3,"3,4,5":1,"2,3,5":2,"1,4,4":4,"1,4,6":4,"1,4,5":11,"1,1,4":7,"1,5,6":8,"1,3,6":2,"1,6,6":1,"5,5,6":1,"2,5,5":1,"1,3,4":1,"0,1,1":2}
+all modes by the same class: {"0,0,1":6,"0,0,3":6,"0,0,5":6,"0,1,1":12,"0,1,2":24,"0,1,3":24,"0,1,4":24,"0,1,5":24,"0,1,6":12,"0,2,3":24,"0,2,5":24,"0,3,3":12,"0,3,4":24,"0,3,5":24,"0,3,6":12,"0,4,5":24,"0,5,5":12,"0,5,6":12,"1,1,2":24,"1,1,4":24,"1,1,6":12,"1,2,2":24,"1,2,3":48,"1,2,4":48,"1,2,5":48,"1,2,6":24,"1,3,4":48,"1,3,6":24,"1,4,4":24,"1,4,5":48,"1,4,6":24,"1,5,6":24,"1,6,6":6,"2,2,3":24,"2,2,5":24,"2,3,3":24,"2,3,4":48,"2,3,5":48,"2,3,6":24,"2,4,5":48,"2,5,5":24,"2,5,6":24,"3,3,4":24,"3,3,6":12,"3,4,4":24,"3,4,5":48,"3,4,6":24,"3,5,6":24,"3,6,6":6,"4,4,5":24,"4,5,5":24,"4,5,6":24,"5,5,6":12,"5,6,6":6}

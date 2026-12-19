@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.rul.2_33",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "$3/16$. The same ruling, on light's act over the sixteen.",
+ "about": {
+  "what": "model",
+  "name": "Ruling 2.33 (Light's coupling)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 383, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 383, {#rul:2.33}"
+    }
+   },
+   "how": "the paper states it (Ruling 2.33, mark none)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "lean/CIRISHolon/ForceWhole.lean",
+     "at": "light_whole, line 214 (theorem)"
+    }
+   },
+   "how": "the ruled value as Lean states it (ForceWhole.light_whole); a ruling, not a proof"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "conformance/unify/FORCE_WHOLE.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Ruling 2.33",
+  "label": "ruling; class: ruling"
+ }
+}

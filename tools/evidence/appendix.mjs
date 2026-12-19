@@ -77,7 +77,7 @@ export function parsePaper(text) {
 
 // ------------------------------------------------------------------ the Lean trees
 
-function leanDecls(tree, cfg) {
+export function leanDecls(tree, cfg) {
   const dir = path.join(tree, cfg.lean_dir || "lean/CIRISHolon");
   const files = new Map(); // module -> { rel, code, decls: Map(name -> { line, body }), ns, opens }
   const byName = new Map(); // last name -> [module]

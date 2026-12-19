@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_1",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "All 31 owed statements are proved as stated, every gate green and every plant convicted. These are existence statements at $\\pi/12$ on a three-site ring model, each with one witness; nothing is measured on the engine.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.1 (The local state, A9a)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 348, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 348, {#comp:C.1}"
+    }
+   },
+   "how": "the paper states it (Computation C.1, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "conformance/unify/A9A_LOCAL_STATE_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_27"
+   },
+   "how": "the paper's marker: uses thm:2.27"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_28"
+   },
+   "how": "the paper's marker: uses thm:2.28"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_29"
+   },
+   "how": "the paper's marker: uses thm:2.29"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_30"
+   },
+   "how": "the paper's marker: uses prop:2.30"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_26"
+   },
+   "how": "the paper's marker: uses prop:2.26"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.1",
+  "label": "computed; class: computed"
+ }
+}

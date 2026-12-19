@@ -1458,3 +1458,63 @@ test("--appendix: the body counts results by kind and mark, and finds a Lean nam
   const dirty = bodyCounts("**Theorem 1.1 (X).** ✓ By `Walk.top_speed` in Walk.lean, see conformance/RUN1_RESULTS.md.\n<!-- {#thm:1.1} lean: Walk.top_speed -->\n");
   assert.equal(dirty.leanRefs.length, 2); assert.equal(dirty.paths.length, 1);
 });
+
+// ------------------------------------------------------------------ --paper PAPER.md: each result coloured from its Study record
+import { buildPaperColours, renderPaperColours, paperRecordId } from "./paperview.mjs";
+import { buildClusters as buildClusters3 } from "./clusters.mjs";
+
+test("--paper PAPER.md: a checked proof is thick green; sorry, a module outside the root and a measured input are not; an identification on a proved result is proved and identified, a ruling on one stays grey; a prediction is grey; a part prints under its result", () => {
+  const dir = path.join(root, "paper-colour-tree"), fwd = path.join(dir, "study", "forward");
+  const W = (p, t) => w(path.join(dir, p), t);
+  W("lean/CIRISHolon.lean", "import CIRISHolon.Walk\n");
+  W("lean/CIRISHolon/Walk.lean", "namespace CIRISHolon.Walk\n\nstructure Rows where\n  a : Nat\n\ndef frame (n : Nat) : Nat := n + 1\n\ntheorem top_speed (n : Nat) : frame n = n + 1 := rfl\n\ntheorem gap_owed : 1 = 1 := by\n  sorry\n\ntheorem with_rows (r : Rows) : r.a = r.a := rfl\n\nend CIRISHolon.Walk\n");
+  W("lean/CIRISHolon/Side.lean", "namespace CIRISHolon.Side\n\ntheorem off : True := trivial\n\nend CIRISHolon.Side\n");
+  W("paper.md", [
+    "**Definition 1.1 (Frame).** ✓ A frame adds one.", "<!-- {#def:1.1} lean: Walk.frame -->", "",
+    "**Theorem 2.1 (Top speed).** ✓ One cell a frame.", "<!-- {#thm:2.1} lean: Walk.top_speed; uses: def:1.1 -->", "",
+    "**Theorem 2.2 (Owed).** ✓ Marked proved, sorry in the tree.", "<!-- {#thm:2.2} lean: Walk.gap_owed -->", "",
+    "**Theorem 2.3 (Off the root).** ✓ Its module is not imported.", "<!-- {#thm:2.3} lean: Side.off -->", "",
+    "**Theorem 2.4 (Rows).** ✓ Takes the measured rows.", "<!-- {#thm:2.4} lean: Walk.with_rows -->", "",
+    "**Ruling 2.5 (Ruled).** A value the lead ruled, on the top speed.", "<!-- {#rul:2.5} uses: thm:2.1 -->", "",
+    "**Identification 3.1 (Speed is light).** ○ The top speed is light's.", "<!-- {#id:3.1} uses: thm:2.1; test: the cone -->", "",
+    "**Prediction 5.1 (Ratio).** ○ The ratio is 33.", "<!-- {#pred:5.1} test: a measurement -->", "",
+  ].join("\n"));
+  const P = (p, at) => ({ place: { repo: "R/T", commit: "f".repeat(40), path: p, at } });
+  const S = (id, kind, label, grounds, extra = {}) => ({ spec: "ciris/study/0", type: "statement", id, author: "t", held: "reported", kind, says: id, about: { what: "model", name: id }, when: "fixture", grounds: [{ role: "source", ref: P("paper.md", "line 1") }, ...grounds], native: { id, label }, ...extra });
+  const proof = (file, name) => ({ role: "proof", ref: P(`lean/CIRISHolon/${file}.lean`, `${name}, line 1`) });
+  const on = (id) => ({ role: "rests_on", ref: { record: id } });
+  const recs = [
+    S("paper.clean.def.1_1", "definition", "proved and checked; class: stated in Lean and checked", [proof("Walk", "frame")]),
+    S("paper.clean.thm.2_1", "proof", "proved and checked; class: derived and checked", [proof("Walk", "top_speed"), on("paper.clean.def.1_1")], { strength: "proved" }),
+    S("paper.clean.thm.2_1.part", "proof", "proved and checked; class: derived and checked", [proof("Walk", "with_rows"), on("paper.clean.thm.2_1")], { strength: "proved" }),
+    S("paper.clean.thm.2_2", "proof", "proved and checked; class: derived and checked", [proof("Walk", "gap_owed")], { strength: "proved" }),
+    S("paper.clean.thm.2_3", "proof", "proved and checked; class: derived and checked", [proof("Side", "off")], { strength: "proved" }),
+    S("paper.clean.thm.2_4", "proof", "proved and checked; class: derived and checked", [proof("Walk", "with_rows")], { strength: "proved" }),
+    S("paper.clean.rul.2_5", "choice", "ruling; class: ruling", [on("paper.clean.thm.2_1")]),
+    S("paper.clean.id.3_1", "conclusion", "open; class: identification", [on("paper.clean.thm.2_1")], { strength: "wager" }),
+    S("paper.clean.pred.5_1", "conclusion", "open; class: prediction", [], { strength: "open" }),
+    // a claim the result supports, grounding on a theorem with a measured input: the link is the result's content, not support for it
+    S("other.claim", "conclusion", "the claim", [proof("Walk", "with_rows")], { strength: "open" }),
+    { spec: "ciris/study/0", type: "link", id: "paper.clean.thm.2_1.supports.other", author: "t", from: { record: "paper.clean.thm.2_1" }, relation: "supports", to: { record: "other.claim" }, because: "b" },
+  ];
+  for (const r of recs) w(path.join(fwd, "paper.clean", "records", r.id + ".json"), JSON.stringify(r));
+  const cfgP = { ...config, clusters: { lean_inputs: { Rows: "measured" } } };
+  const L = load({ store: field, tree: dir, config: cfgP, forward: fwd });
+  const V = buildPaperColours({ C: buildClusters3(L.m, cfgP.clusters), m: L.m, tree: dir, forward: fwd, config: cfgP, paper: path.join(dir, "paper.md") });
+  const c = (label) => V.rows.find((r) => r.label === label);
+  assert.equal(paperRecordId("paper.clean", "Theorem", "2.29"), "paper.clean.thm.2_29");
+  assert.equal(c("def:1.1").colour, "thick green");
+  assert.equal(c("thm:2.1").colour, "thick green", c("thm:2.1").why);
+  assert.deepEqual(c("thm:2.1").provedInputs, ["paper.clean.def.1_1"]);
+  assert.notEqual(c("thm:2.2").colour, "thick green"); assert.match(c("thm:2.2").ownUnchecked[0], /sorry in its code/);
+  assert.notEqual(c("thm:2.3").colour, "thick green"); assert.match(c("thm:2.3").ownUnchecked[0], /not in the root import list/);
+  assert.equal(c("thm:2.4").colour, "amber"); assert.match(c("thm:2.4").why, /measured Lean input/);
+  assert.equal(c("id:3.1").colour, "thick green"); assert.equal(c("id:3.1").identified, true);
+  assert.equal(c("pred:5.1").colour, "grey");
+  assert.equal(c("rul:2.5").colour, "grey"); // a proved input is folded into a proof or an identification, never into a ruling
+  assert.deepEqual(c("thm:2.1").parts.map((q) => `${q.record} ${q.colour}`), ["paper.clean.thm.2_1.part amber"]);
+  assert.deepEqual(V.proved, { total: 5, thick: 2 });
+  const out = renderPaperColours(V).join("\n");
+  assert.match(out, /Proved and checked in Lean \(mark ✓ and a lean: field\): 2 of 5 thick green\./);
+  assert.match(out, /part: amber +paper\.clean\.thm\.2_1\.part/);
+});

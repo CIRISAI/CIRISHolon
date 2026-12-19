@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.pred.5_3",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Prediction 5.3 (The neutrino ordering): number: normal; freedom: none; decided by: the ordering established; killed by: inverted.",
+ "about": {
+  "what": "world",
+  "name": "Prediction 5.3 (The neutrino ordering)"
+ },
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 53e5ac69, line 580, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "53e5ac69ba6ef351630565d029f652b745c184f3",
+     "path": "papers/drafts/CLEAN_PAPER.md",
+     "at": "line 580, {#pred:5.3}"
+    }
+   },
+   "how": "the paper states it (Prediction 5.3, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
+     "path": "conformance/omega/NU_GAPS1_STAKE.md",
+     "at": "head: frozen 2026-12-06"
+    }
+   },
+   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_16"
+   },
+   "how": "the paper's marker: uses thm:2.16"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "native": {
+  "id": "CLEAN_PAPER.md Prediction 5.3",
+  "label": "open; class: prediction"
+ }
+}

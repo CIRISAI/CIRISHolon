@@ -172,7 +172,8 @@ stake's answer words." Then read the block where it is present, and keep the pat
 ### `CLAUDE.md`
 
 - The row for `PROCESS.md` says "A copy is in CIRISHolon: change both together." CIRISHolon's `main` at `6dcb090d`
-  holds no `PROCESS.md`. Either name where the copy is, or drop the sentence.
+  held no `PROCESS.md`. This branch adds it at the repository root: `PROCESS.md` is the copy that sentence refers to,
+  with the forward steps added. The sentence stands once this branch lands.
 - Add a row: `forward/` holds the forward workflow (`study-forward.js`, four stages) and `PROCESS_FORWARD.md`.
 
 ### The tools

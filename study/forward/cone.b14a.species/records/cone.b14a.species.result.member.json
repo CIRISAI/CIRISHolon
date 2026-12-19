@@ -91,6 +91,13 @@
         "at": "CIRISAI/CIRISHolon c41b9a82ea32ab69891929abd88c87926d63c34f conformance/unify/B14A_SPECIES_RESULTS.md"
       },
       "how": "the results file"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "cone.b14a.species.stake2.choice.member_rule"
+      },
+      "how": "rule MEMBER as the stake draft wrote it (frozen at 19c80c22; set condition as amended by amendment 2, 34be13cb)"
     }
   ],
   "wrong_if": "A rerun at the same two commits prints a different answer or different counts, the two checkouts' outputs differ, or a hand reading of the tied records (section 9) finds a record with standing that carries every criterion of its row.",

@@ -69,6 +69,13 @@
         "at": "CIRISAI/CIRISHolon c41b9a82ea32ab69891929abd88c87926d63c34f conformance/unify/B14A_SPECIES_RESULTS.md"
       },
       "how": "the results file"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "cone.b14a.species.stake2.choice.lean_grading"
+      },
+      "how": "rule LEAN as the stake draft wrote it (frozen at 19c80c22; read under amendment 3, 6223c7fe)"
     }
   ],
   "wrong_if": "A rebuild at 825e74db fails on any of L1 to L13, the statement check reports a difference, an axiom outside the three is printed for any of them, or the research lead rules the literal reading of section 4.1, under which L2 is NOT-DECIDED and the answer is the tuple.",

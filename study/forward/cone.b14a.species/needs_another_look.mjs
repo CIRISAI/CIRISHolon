@@ -16,7 +16,7 @@
 //    tasks are the task ids written in the cited lines themselves, read by git show.
 // It lists what needs another look. It does not say those records, or those lines, are wrong.
 // Copied unchanged in logic from study/forward/kernel.a5.omitted_bound/needs_another_look.mjs (itself from cone.b16a.quantitative) for cone.b14a.species.
-// It reads every qualifies, corrects or contradicts link in records/, the first-round links of 8cdf4aa4 and the stake2 links alike.
+// It reads every qualifies, corrects or contradicts link in records/, the first-round links of 8cdf4aa4, the stake2 links and the results' links (result.link.*) alike.
 // study.py falls over study/forward cannot leave this study out, so the forward column repeats this study's own records.
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";

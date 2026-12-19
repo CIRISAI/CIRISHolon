@@ -69,6 +69,13 @@
         "at": "CIRISAI/CIRISHolon c41b9a82ea32ab69891929abd88c87926d63c34f conformance/unify/B14A_SPECIES_RESULTS.md"
       },
       "how": "the results file"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "cone.b14a.species.stake2.choice.extension_by_sum"
+      },
+      "how": "rule EXTEND's design: a new generation as a sum type, Species.lean not edited"
     }
   ],
   "wrong_if": "The blob ids differ when recomputed at the two commits, an E statement fails to build, or the statement check reports a difference on E1 to E5 or on L1 to L10 at ad140736.",

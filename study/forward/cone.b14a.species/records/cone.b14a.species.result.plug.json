@@ -80,6 +80,20 @@
         "at": "CIRISAI/CIRISHolon c41b9a82ea32ab69891929abd88c87926d63c34f conformance/unify/B14A_SPECIES_RESULTS.md"
       },
       "how": "the results file"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "cone.b14a.species.stake2.choice.plug_fixed_terms"
+      },
+      "how": "rule PLUG and its four fixed terms, read on the present branch"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "cone.b16a.quantitative.result.main"
+      },
+      "how": "cone_within built as staked (B16a): the theorem the plug elaborates; taken as generated, not re-checked"
     }
   ],
   "wrong_if": "A rebuild at 2f5910ec shows an instance binder on S in cone_within or cone_within_uniform, or any of the four fixed terms fails to elaborate at Species or at Bare.",

@@ -58,6 +58,13 @@
         "at": "CIRISAI/CIRISHolon c41b9a82ea32ab69891929abd88c87926d63c34f conformance/unify/B14A_SPECIES_RESULTS.md"
       },
       "how": "the results file, OBLIG section"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "cone.b14a.species.stake2.choice.oblig_criteria"
+      },
+      "how": "rule OBLIG's criteria for B16a section 13's four items"
     }
   ],
   "wrong_if": "A committed census of gapless poles under the forced reader, a committed definition of a member's x, t or D, or a committed value of F with its derivation exists at 7205e131; or pairCase is absent from Species.lean.",

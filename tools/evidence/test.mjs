@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
-import { weighLeg } from "./legs.mjs";
+import { weighLeg, tiesOf } from "./legs.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -510,6 +510,33 @@ test("legs: the five weights follow the printed rules", () => {
   assert.equal(weighLeg(D({ cls: "measured, tentative" })).colour, "red");
   assert.equal(weighLeg(D({ cls: "theory" })).colour, "grey");
   assert.equal(weighLeg(D({ cls: "derived, checked", thms: [thm()], ev: [ev(["e1", "e2", "e3"], [met])] })).width, 3);
+});
+
+test("legs: what is tied to a claim counts, against links count against, background adds nothing", () => {
+  const ltree = path.join(root, "leantree"); w(path.join(ltree, "lean/CIRISHolon/Keep.lean"), "theorem kb_lt_one (lam : Real) : lam < 1 := sorry\n");
+  const thm = { type: "statement", id: "t.thm", says: "kb < 1", about: { what: "model", name: "Keep.kb_lt_one" }, when: "x", strength: "proved", grounds: [{ role: "proof", ref: { place: { repo: "r", commit: "c", path: "lean/CIRISHolon/Keep.lean", at: "kb_lt_one, line 1" } } }] };
+  const runS = stmt("t.run", { run: "aa", exp: "e.one1" });
+  const doc = { type: "statement", id: "t.doc", says: "a note", about: { what: "record", name: "n" }, when: "x", strength: "reported", grounds: [{ role: "source", ref: { place: { repo: "r", commit: "c", path: "NOTE.md", at: "line 3" } } }] };
+  const bg = stmt("t.bg");
+  const claim = { type: "statement", id: "steelman.l9.c", says: "the leak is below one", about: { what: "model", name: "c" }, when: "x", strength: "measured", grounds: [] };
+  const m = fakeModel([claim, thm, runS, doc, bg,
+    { ...lnk("t.thm", "supports", "steelman.l9.c"), native: "re-tie 1 of W.md, for the leg steelman.l9.c" },
+    lnk("steelman.l9.c", "tests", "t.run"), lnk("t.doc", "supports", "steelman.l9.c"), lnk("t.q", "qualifies", "steelman.l9.c"),
+    { type: "use", id: "weak.reties.r1.use.f3a.bg", statement: { record: "t.bg" }, task: "GANTT.md F3a: x", role: "background", why: "context" }]);
+  m._g.rec.set("t.q", { type: "statement", id: "t.q", says: "q", about: { what: "x", name: "q" }, when: "x", grounds: [] });
+  const C = buildClusters(m, {});
+  const reties = new Map([["steelman.l9.c", [m._g.rec.get("weak.reties.r1.use.f3a.bg")]]]);
+  const T = tiesOf({ claim: "steelman.l9.c", tasks: ["F3a"], C, m, tree: ltree, cfg: { lean_dir: "lean/CIRISHolon" }, reties });
+  assert.deepEqual(T.theorems.map((t) => [t.theorem, t.at]), [["Keep.kb_lt_one", "lean/CIRISHolon/Keep.lean:1"]]);
+  assert.deepEqual(T.records.map((r) => r.record), ["t.run"]);
+  assert.deepEqual(T.derivations, ["NOTE.md"]);
+  assert.equal(T.against.length, 1);
+  assert.equal(T.background, 1);
+  const D = { claim: { class: "derived, unchecked", against: [] }, proof: { theorems: [], ruled: [] }, evidence: [], derivations: 0, waits: 0 };
+  assert.equal(weighLeg({ ...D, ties: T }).colour, "amber, against");
+  assert.equal(weighLeg({ ...D, ties: { ...T, against: [] } }).colour, "thick green");
+  assert.equal(weighLeg(D).colour, "red");
+  assert.match(weighLeg({ ...D, ties: T }).has.ties.theorems + "", /1/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

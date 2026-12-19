@@ -262,7 +262,7 @@ export const LEVELS = ["claim", "proof", "evidence", "experiments"];
 
 const memo = new Map();
 const once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); };
-function leanIndex(tree, cfg) { return once(`lean|${tree}|${cfg.lean_dir}`, () => leanIndex0(tree, cfg)); }
+export function leanIndex(tree, cfg) { return once(`lean|${tree}|${cfg.lean_dir}`, () => leanIndex0(tree, cfg)); }
 function leanIndex0(tree, cfg) {
   const dir = path.join(tree, cfg.lean_dir || "lean/CIRISHolon");
   const where = new Map();
@@ -272,7 +272,7 @@ function leanIndex0(tree, cfg) {
   return { where, dir };
 }
 // a theorem's binders, read from its header up to the colon at depth zero
-function binders(tree, at) {
+export function binders(tree, at) {
   const [f, ln] = at.split(":");
   const lines = fs.readFileSync(path.join(tree, f), "utf8").split("\n").slice(Number(ln) - 1, Number(ln) + 40).join("\n");
   let depth = 0, end = lines.length;

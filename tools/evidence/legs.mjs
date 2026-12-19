@@ -15,7 +15,8 @@
 // Width within a colour: the number of different experiments under the leg, capped.
 import fs from "node:fs";
 import path from "node:path";
-import { drill } from "./clusters.mjs";
+import { drill, leanIndex, binders } from "./clusters.mjs";
+import { theoremOf } from "./graph.mjs";
 
 const uniq = (a) => [...new Set(a)];
 export const ORDER = ["red", "amber, against", "amber", "grey", "medium green", "thick green"];
@@ -27,60 +28,130 @@ export const LEG_RULES = [
   ["grey", "an identification or a ruling: it is the claim, neither weak nor strong"],
 ];
 
+// D: the claim drilled (its own grounds) plus D.ties, what is tied to it (tiesOf below)
 export function weighLeg(D, opts = {}) {
   const cfg = opts.cfg || {};
   const greyRe = new RegExp(cfg.grey_classes || "theory|definition|ruled|ruling|identification", "i");
   const cls = D.claim.class || "";
-  const thms = D.proof.theorems.filter((t) => t.at);
-  const unchecked = D.proof.theorems.filter((t) => !t.at).length + (/unchecked/.test(cls) ? 1 : 0);
-  const leanIn = thms.flatMap((t) => t.inputs.filter((b) => !["hypothesis", "structure"].includes(b.kind)));
-  const recs = D.evidence.filter((e) => !e.lean);
-  const exps = uniq(recs.flatMap((e) => (e.near ? e.near.experiments : e.exact ? e.exact.experiments : [])));
+  const T = D.ties || { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 };
+  const ownThm = D.proof.theorems, tieThm = T.theorems;
+  const thms = [...ownThm, ...tieThm].filter((t) => t.at);
+  const named = ownThm.length + tieThm.length;
+  const unchecked = [...ownThm, ...tieThm].filter((t) => !t.at).length + (/unchecked/.test(cls) && !thms.length ? 1 : 0);
+  const leanIn = thms.flatMap((t) => (t.inputs || []).filter((b) => !["hypothesis", "structure"].includes(b.kind)));
+  const inputs = D.evidence.filter((e) => !e.lean);
+  const support = T.records;
+  const recs = [...inputs, ...support];
+  const exps = uniq(recs.flatMap((e) => (e.near ? e.near.experiments : e.exact ? e.exact.experiments : e.experiment ? [e.experiment] : [])));
   const cmp = recs.flatMap((e) => e.comparisons || []);
   const before = cmp.filter((c) => c.sealed === "before"), after = cmp.filter((c) => c.sealed === "after");
+  const derivs = (D.derivations || 0) + T.derivations.length;
+  const count = (xs) => ({ theorems: xs.th.filter((t) => t.at).length, unchecked: xs.th.filter((t) => !t.at).length, records: xs.rec.length, experiments: uniq(xs.rec.flatMap((e) => (e.near ? e.near.experiments : e.experiment ? [e.experiment] : []))).length, derivations: xs.der });
   const has = {
-    theorems: { checked: thms.length, unchecked, folded: thms.reduce((a, t) => a + t.corollaries.length, 0) },
-    derivations: D.derivations || 0,
+    theorems: { checked: thms.length, unchecked, folded: thms.reduce((a, t) => a + (t.corollaries || []).length, 0) },
+    derivations: derivs,
     experiments: { count: exps.length, before: before.length, after: after.length, met: cmp.filter((c) => c.match === "met").length, missed: cmp.filter((c) => c.match === "missed").length },
     observations: D.observations || 0,
     rulings: leanIn.filter((b) => b.kind === "ruled").length + D.proof.ruled.length,
     identifications: greyRe.test(cls) ? 1 : 0,
     measuredLeanInputs: leanIn.filter((b) => b.kind === "measured").length,
     waits: D.waits || 0,
+    own: count({ th: ownThm, rec: inputs, der: D.derivations || 0 }),
+    ties: { ...count({ th: tieThm, rec: support, der: T.derivations.length }), against: T.against.length, other: T.other, background: T.background },
   };
-  const against = D.claim.against.filter((a) => !/^disagree:/.test(a));
-  const disagree = D.claim.against.filter((a) => /^disagree:/.test(a));
-  let colour, why;
-  const nothing = !D.proof.theorems.length && !recs.length && !leanIn.length && !has.derivations;
+  const against = [...D.claim.against.filter((a) => !/^disagree:/.test(a)), ...T.against, ...support.flatMap((e) => (e.against || []).map((a) => `${e.record}: ${a}`))];
+  const disagree = [...D.claim.against.filter((a) => /^disagree:/.test(a)), ...support.flatMap((e) => (e.near && e.near.disagree || []).map((d) => `disagree: ${d}`))];
+  let colour, why, by = null;
+  const nothing = !named && !recs.length && !leanIn.length && !derivs;
+  const evidenced = (e) => e.near && e.near.experiments.length >= 2 && (e.comparisons || []).some((c) => c.sealed === "before" && c.match === "met") && !(e.comparisons || []).some((c) => c.match === "missed" || c.sealed === "after") && !(e.against || []).length;
   if (greyRe.test(cls) && !/derived|measured/.test(cls)) { colour = "grey"; why = `class ${cls}`; }
-  else if (/owed/.test(cls) || nothing) { colour = "red"; why = /owed/.test(cls) ? "class owed" : "nothing on record under it"; }
-  else if (thms.length && /derived, checked/.test(cls) && !leanIn.some((b) => ["measured", "ruled", "owed"].includes(b.kind)) && !recs.length) { colour = "thick green"; why = `${thms.map((t) => t.theorem).join(", ")}, no input`; }
+  else if (/owed/.test(cls) || nothing) { colour = "red"; why = /owed/.test(cls) ? "class owed" : "nothing on record under it or tied to it"; }
+  else if (thms.length && !leanIn.some((b) => ["measured", "ruled", "owed"].includes(b.kind)) && !inputs.length && !against.length && !disagree.length && !has.waits) {
+    colour = "thick green"; by = thms.map((t) => `${t.theorem}${t.by ? ` (tied by ${t.by})` : ""}`); why = `${by.join(", ")}, no input`;
+  }
   else {
-    const evidenced = (e) => e.near && e.near.experiments.length >= 2 && (e.comparisons || []).some((c) => c.sealed === "before" && c.match === "met") && !(e.comparisons || []).some((c) => c.match === "missed" || c.sealed === "after") && !(e.against || []).length;
-    const ok = /derived, checked/.test(cls) && thms.length > 0 && !unchecked && recs.every(evidenced) && !leanIn.some((b) => b.kind === "measured" || b.kind === "owed") && !disagree.length && !has.waits;
-    if (ok) { colour = "medium green"; why = `derived and checked given ${recs.length} evidenced input${recs.length === 1 ? "" : "s"}${has.rulings ? ` and ${has.rulings} ruling${has.rulings === 1 ? "" : "s"}` : ""}`; }
+    const ok = thms.length > 0 && inputs.every(evidenced) && !leanIn.some((b) => b.kind === "measured" || b.kind === "owed") && !disagree.length && !has.waits && !against.length;
+    if (ok) { colour = "medium green"; by = thms.map((t) => `${t.theorem}${t.by ? ` (tied by ${t.by})` : ""}`); why = `${by.join(", ")} given ${inputs.length} evidenced input${inputs.length === 1 ? "" : "s"}${has.rulings ? ` and ${has.rulings} ruling${has.rulings === 1 ? "" : "s"}` : ""}`; }
     else {
       colour = against.length ? "amber, against" : "amber";
       const r = [];
       if (exps.length === 1) r.push("one experiment");
-      if (recs.length && !exps.length) r.push("inputs with no experiment");
+      if (recs.length && !exps.length) r.push("records with no experiment");
       if (after.length) r.push(`${after.length} rule${after.length === 1 ? "" : "s"} sealed after`);
-      if (recs.some((e) => e.near && (e.comparisons || []).length === 0)) r.push("an input with no rule");
-      if (unchecked) r.push(D.proof.theorems.some((t) => !t.at) ? "a theorem named that the tree's Lean files lack" : "a derivation no machine checked");
-      if (has.derivations && !thms.length && !recs.length) r.push(`${has.derivations} derivation document${has.derivations === 1 ? "" : "s"}, no checked theorem`);
+      if (inputs.some((e) => !evidenced(e))) r.push("an input not evidenced by two experiments under rules sealed before");
+      if (unchecked) r.push([...ownThm, ...tieThm].some((t) => !t.at) ? "a theorem named that the tree's Lean files lack" : "a derivation no machine checked");
+      if (derivs && !thms.length) r.push(`${derivs} derivation document${derivs === 1 ? "" : "s"}, no checked theorem`);
       if (disagree.length) r.push("a near duplicate that disagrees");
       if (has.measuredLeanInputs) r.push(`${has.measuredLeanInputs} measured Lean input${has.measuredLeanInputs === 1 ? "" : "s"} with no record`);
+      if (leanIn.some((b) => b.kind === "ruled") && !/derived/.test(cls)) r.push("a ruled Lean input");
       if (has.waits) r.push("waits for a person");
-      if (!/derived, checked/.test(cls) && /measured/.test(cls)) r.push(`class ${cls}`);
+      if (!thms.length && /measured/.test(cls)) r.push(`class ${cls}`);
       if (against.length) r.push(`${against.length} against`);
       why = r.join("; ") || `class ${cls}`;
     }
   }
-  return { colour, why, has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length };
+  return { colour, why, by, against: against.slice(0, 12), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
+}
+
+// what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
+// against, and statements a use ties to one of the claim's tasks when weak_links.json or a re-tie names them for it
+export function tiesOf({ claim, tasks, C, m, tree, cfg, help, reties }) {
+  const { byId, linkBy, cmpBy, exactOf, nearOf, expOf } = C._c;
+  const FOR = new Set(cfg.tie_relations || ["supports", "tests", "repeats", "same_evidence", "case_of"]);
+  const AGAINST = new Set(cfg.against_relations || ["qualifies", "corrects", "contradicts"]);
+  const out = { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0, statements: [] };
+  const seen = new Set([claim]);
+  const tied = [];
+  for (const l of linkBy.get(claim) || []) {
+    const other = l.from.record === claim ? l.to && l.to.record : l.from.record;
+    if (!other || !byId.has(other)) continue;
+    if (AGAINST.has(l.relation)) { out.against.push(`${other} ${l.relation} ${claim}`); continue; }
+    if (FOR.has(l.relation) && !seen.has(other)) { seen.add(other); tied.push({ id: other, by: `${l.relation} link ${l.id}` }); }
+  }
+  const named = new Set(); const entry = help ? JSON.stringify(help) : "";
+  const fromRetie = (reties && reties.get(claim)) || [];
+  for (const u of fromRetie) {
+    const sid = u.statement && u.statement.record;
+    if (!sid || !byId.has(sid)) continue;
+    const task = String(u.task).replace(/^.*GANTT\.md\s+/, "").split(":")[0];
+    if (!tasks.includes(task)) continue;
+    if (u.role === "background" || /\bbackground\b/i.test(u.why || "")) { if (!seen.has(sid)) { seen.add(sid); out.background++; } continue; }
+    if (!seen.has(sid)) { seen.add(sid); tied.push({ id: sid, by: `use ${u.id} (${u.role})` }); }
+    named.add(sid);
+  }
+  void entry;
+  const lx = leanIndex(tree, cfg);
+  for (const t of tied) {
+    const s = byId.get(t.id);
+    out.statements.push({ id: t.id, by: t.by, strength: s.strength || null });
+    let counted = false;
+    for (const g of s.grounds || []) {
+      const pl = g.ref && g.ref.place;
+      if (g.role === "proof" && pl && /\.lean$/.test(pl.path || "")) {
+        const nm = theoremOf(pl); const key = nm ? nm.replace(/^theorem:/, "") : null;
+        const at = key && lx.where.has(key) ? lx.where.get(key) : null;
+        const inputs = at ? binders(tree, at).map((b) => { const k = (cfg.lean_inputs || {})[b.type.split(".").pop()]; return k ? { ...b, kind: k } : null; }).filter(Boolean) : [];
+        if (key && !out.theorems.some((x) => x.theorem === key)) out.theorems.push({ theorem: key, at, inputs, corollaries: [], by: t.id });
+        counted = true;
+      }
+    }
+    if ((s.grounds || []).some((g) => g.role === "run")) {
+      const x = exactOf.get(t.id), n = nearOf.get(t.id);
+      out.records.push({ record: t.id, by: t.by, exact: x ? { id: x.id, members: x.members, experiments: x.experiments, evidence: x.evidence.length } : null, near: n ? { id: n.id, experiments: n.experiments, disagree: n.disagree, how: n.how, conditions: n.conditions } : { experiments: [expOf(s)].filter(Boolean), disagree: [] }, experiment: expOf(s), comparisons: (cmpBy.get(t.id) || []).map((c) => ({ sealed: c.sealed, match: c.match || c.state, clause: c.clause })), against: (n ? n.against : []) });
+      counted = true;
+    }
+    if (!counted) {
+      const src = (s.grounds || []).find((g) => g.ref && g.ref.place && /\.md$/.test(g.ref.place.path || ""));
+      if (src) { if (!out.derivations.includes(src.ref.place.path)) out.derivations.push(src.ref.place.path); }
+      else out.other++;
+    }
+  }
+  return out;
 }
 
 export function hasLine(h) {
   const p = [];
+  if (h.own && h.ties) p.unshift(`from its own grounds: ${h.own.theorems} theorems checked, ${h.own.records} records (${h.own.experiments} experiments), ${h.own.derivations} derivations / from ties: ${h.ties.theorems} theorems checked${h.ties.unchecked ? ` (${h.ties.unchecked} the tree lacks)` : ""}, ${h.ties.records} records (${h.ties.experiments} experiments), ${h.ties.derivations} derivations, ${h.ties.against} against${h.ties.background ? `, ${h.ties.background} background (adds nothing)` : ""}${h.ties.other ? `, ${h.ties.other} other` : ""} ||`);
   p.push(`theorems ${h.theorems.checked} checked, ${h.theorems.unchecked} unchecked${h.theorems.folded ? ` (+${h.theorems.folded} folded)` : ""}`);
   p.push(`derivations ${h.derivations}`);
   p.push(`experiments ${h.experiments.count} (rules ${h.experiments.before} before, ${h.experiments.after} after; ${h.experiments.met} met at most, ${h.experiments.missed} missed)`);
@@ -104,6 +175,12 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   const rd = (f) => { const p = path.resolve(forward || ".", f || ""); return f && fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; };
   const help = rd(cfg.weak_links || "weak_links.json");
   const helpOf = (id, line) => { if (!help) return null; const xs = Array.isArray(help) ? help : help.legs || []; return xs.find((x) => x.claim === id || (line && x.line === line)) || null; };
+  // re-tie use records, by the leg their re-tie names: a link of the same re-tie says "for the leg <claim>"
+  const reties = new Map(), legOfRetie = new Map();
+  const rx = new RegExp(cfg.retie_native || "re-tie (\\d+) of [^,]*, for the leg (\\S+)");
+  const pfx = cfg.retie_prefix || "weak.reties.";
+  for (const r of m._g.rec.values()) if (r.type === "link" && r.native) { const k = rx.exec(r.native); if (k) { if (!legOfRetie.has(k[1])) legOfRetie.set(k[1], new Set()); legOfRetie.get(k[1]).add(k[2].replace(/[.,;]$/, "")); } }
+  for (const r of m._g.rec.values()) if (r.type === "use" && r.id.startsWith(pfx)) { const k = new RegExp(`^${pfx.replace(/\./g, "\\.")}r(\\d+)\\.`).exec(r.id); if (!k) continue; for (const leg of legOfRetie.get(k[1]) || []) { if (!reties.has(leg)) reties.set(leg, []); reties.get(leg).push(r); } }
   const legs = [];
   for (const id of claims) {
     const D0 = drill(C, m, { claim: id, tree, forward, cfg });
@@ -114,10 +191,12 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
       derivations: uniq((s.grounds || []).filter((g) => g.ref && g.ref.place && /\.md$/.test(g.ref.place.path) && !(cfg.claim_source && g.ref.place.path === cfg.claim_source)).map((g) => g.ref.place.path)).length,
       observations: D0.evidence.filter((e) => !e.lean && byId.get(e.record) && obsRe.has((byId.get(e.record).about || {}).what)).length,
       waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
+    D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties });
+    D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
     const w = weighLeg(D, { cfg, cap: cfg.width_cap || 6 });
     const dt = down(tasks);
     const downstreamLegs = claims.filter((c) => c !== id && (byId.get(c).grounds || []).some((g) => g.role === "rests_on" && g.ref && g.ref.record === id)).length;
-    legs.push({ claim: id, says: s.says, line: D0.claim.line, class: D0.claim.class, tasks, next: uniq(tasks.flatMap((t) => succ.get(t) || [])), ...w, downstream: { tasks: dt.size, legs: downstreamLegs }, downstreamTasks: [...dt], help: helpOf(id, D0.claim.line) });
+    legs.push({ claim: id, says: s.says, line: D0.claim.line, class: D0.claim.class, tasks, next: uniq(tasks.flatMap((t) => succ.get(t) || [])), ...w, tied: D.ties.statements, downstream: { tasks: dt.size, legs: downstreamLegs }, downstreamTasks: [...dt], help: helpOf(id, D0.claim.line) });
   }
   // downstream legs also through the route: claims tied to a task downstream of this leg's tasks
   const byTask = new Map(); for (const l of legs) for (const t of l.tasks) { if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(l.claim); }

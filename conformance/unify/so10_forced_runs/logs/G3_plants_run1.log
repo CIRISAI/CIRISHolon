@@ -1,0 +1,70 @@
+# 2026-12-19 04:19:06 -0600 plants.sh PD1 PD2 PD3 PD4 PD5 PD6; frozen file sha256 621cb8322386951c74f6334bae270aa7354cea801ce96c94778a45a8fdc984e3; Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+## PD1: defining line matched 1 time(s); lines changed 1
+##   105c105
+##   <   6 * (s.2.2.2.toNat : ℤ) + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 6
+##   ---
+##   >   6 * (s.2.2.2.toNat : ℤ) + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 4
+## PD1: exit 1, wall 308 s, errors 5
+##   error at line 830 in readQ6_is_code_charge: tactic 'decide' proved that the proposition
+##   error at line 879 in map96_per_state_axis_orders: tactic 'decide' proved that the proposition
+##   error at line 889 in orbit_six_of_96: tactic 'decide' proved that the proposition
+##   error at line 898 in whole_sum_96: tactic 'decide' proved that the proposition
+##   error at line 933 in owed_orbit_weighted: unsolved goals
+##   must break readQ6_is_code_charge: BROKE
+##   must break map96_per_state_axis_orders: BROKE
+##   must break orbit_six_of_96: BROKE
+PD1: CONVICTED (5 errors; 3 of 3 named theorems broke)
+## PD2: defining line matched 1 time(s); lines changed 1
+##   554c554
+##   <   decide (Allowed (p.1, p.2.1, p.2.2.1, p.2.2.2, true))
+##   ---
+##   >   p.1
+## PD2: exit 1, wall 556 s, errors 3
+##   error at line 561 in parityBit_eq_forcedBit: tactic 'decide' proved that the proposition
+##   error at line 816 in ident_in_parity_class: tactic 'decide' proved that the proposition
+##   error at line 860 in charge_level_parity: tactic 'decide' proved that the proposition
+##   must break parityBit_eq_forcedBit: BROKE
+##   must break ident_in_parity_class: BROKE
+##   must break charge_level_parity: BROKE
+PD2: CONVICTED (3 errors; 3 of 3 named theorems broke)
+## PD3: defining line matched 1 time(s); lines changed 1
+##   795c795
+##   <   (xor (n (x.1 0)) (x.2.1 0), xor (n (x.1 1)) (x.2.1 1), xor (n (x.1 2)) (x.2.1 2), xor s.2.2.2 x.2.2)
+##   ---
+##   >   (xor (n (x.1 0)) (x.2.1 0), xor (n (x.1 1)) (x.2.1 1), xor (n (x.1 2)) (x.2.1 2), xor s.1 x.2.2)
+## PD3: exit 1, wall 213 s, errors 3
+##   error at line 805 in identUnprefix_left: tactic 'decide' proved that the proposition
+##   error at line 816 in ident_in_parity_class: tactic 'decide' proved that the proposition
+##   error at line 879 in map96_per_state_axis_orders: tactic 'decide' proved that the proposition
+##   must break identPrefix_injective: did not break
+PD3: NOT CONVICTED (3 errors; 0 named theorems broke)
+## PD4: defining line matched 1 time(s); lines changed 1
+##   153c153
+##   < def isChiral (a : Acc) : Bool := a.cen != a.neg
+##   ---
+##   > def isChiral (a : Acc) : Bool := true
+## PD4: exit 1, wall 192 s, errors 0
+##   must break count_af_chiral: did not break
+##   must break lone_word_not_afc: did not break
+PD4: NOT CONVICTED (0 errors; 0 named theorems broke)
+## PD5: defining line matched 1 time(s); lines changed 1
+##   1017c1017
+##   < def plant2 : Multiset (ℤ × ℤ) := qnList (fA.set 1 true)
+##   ---
+##   > def plant2 : Multiset (ℤ × ℤ) := qnList (fA.set 1 false)
+## PD5: exit 1, wall 212 s, errors 2
+##   error at line 1033 in plant2_no_afc: tactic 'decide' proved that the proposition
+##   error at line 1032 in plant2_no_afc: unsolved goals
+##   must break plant2_no_afc: BROKE
+PD5: CONVICTED (2 errors; 1 of 1 named theorems broke)
+## PD6: defining line matched 1 time(s); lines changed 1
+##   998c998
+##   <   a 0 * sg w.1 + a 1 * sg w.2.1 + a 2 * sg w.2.2.1 + a 3 * sg w.2.2.2.1 + a 4 * sg w.2.2.2.2
+##   ---
+##   >   a 0 * sg w.1 + a 1 * sg w.2.1 + a 2 * sg w.2.2.1 + a 3 * sg w.2.2.2.1 + - a 4 * sg w.2.2.2.2
+## PD6: exit 1, wall 201 s, errors 1
+##   error at line 1001 in hyper12_is_weight: tactic 'decide' proved that the proposition
+##   must break hyper12_is_weight: BROKE
+PD6: CONVICTED (1 errors; 1 of 1 named theorems broke)
+# convicted 4, not convicted or not run 2
+G3: RED

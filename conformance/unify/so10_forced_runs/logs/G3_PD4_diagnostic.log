@@ -1,0 +1,6 @@
+# 2026-12-19 04:48:28 -0600 DIAGNOSTIC (not a gate read): PD4 mutated file, all messages, to see what G3 saw as exit 1 with 0 positioned errors
+/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/plants/PD4/SO10Forced.lean:153:14: warning: unused variable `a`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+# exit 

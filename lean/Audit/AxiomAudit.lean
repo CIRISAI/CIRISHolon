@@ -272,6 +272,22 @@ assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector
 assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector_numbers
 assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector_numbers
 
+-- SO(10): the 2,592 per-state matches are the stabiliser of the charge levels, a product of symmetric groups.
+assert_no_sorry CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_standard_axioms CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_no_sorry CIRISHolon.SO10Stabiliser.level_sizes
+assert_standard_axioms CIRISHolon.SO10Stabiliser.level_sizes
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_no_sorry CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_standard_axioms CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_no_sorry CIRISHolon.SO10Stabiliser.card_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.card_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+assert_standard_axioms CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+
 -- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
 -- declarations the stake lists, by name.
 assert_standard_axioms CIRISHolon.ConeQuant.cone_within

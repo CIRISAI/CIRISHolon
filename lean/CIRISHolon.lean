@@ -163,6 +163,7 @@ import CIRISHolon.Paid1
 import CIRISHolon.Paid2
 import CIRISHolon.Paid3
 import CIRISHolon.SO10Forced
+import CIRISHolon.SO10Stabiliser
 import CIRISHolon.LocalState
 import CIRISHolon.LocalStateWords
 import CIRISHolon.Paid4

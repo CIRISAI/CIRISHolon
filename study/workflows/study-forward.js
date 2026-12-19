@@ -176,14 +176,29 @@ Return the links, and the list.`, { phase: 'Associate', label: 'associate', sche
 // ====================================================================== PLAN: steps 1-4
 if (a.stage === 'plan') {
   phase('Read')
+  const TID = String(a.task).split(/[ ,:]/)[0]
+  const SCR = '/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/' + a.experiment
+  const orient = await agent(`${HOUSE}
+Step 2, Read, first: draw the picture every reader of this task starts from. Run, from ${a.tool}/.. (the tool's worktree):
+  mkdir -p ${SCR}
+  node ${a.tool}/graph.mjs --picture-pair ${TID} --out ${SCR} --tree ${a.gantt_tree || a.repo} --store ${a.study}/fields/nature/holon --forward ${a.store} --no-write
+It writes big-${TID}.png (the big picture: the whole route to M4 with this task marked "you are here"), task-${TID}.png (the double click: this task, what it stands on, what waits on it, what is already on record) and task-${TID}.brief.txt.
+(see --help if an option's name differs). Then READ the two PNGs with the Read tool and the brief. Return: the three paths (big picture first); whether every label and the key are readable to you; and in under 200 words what the picture shows for this task: what it stands on and how strong that is (green, amber, red), what is already on record that bears on it, what is against, and which lessons are listed. If a command fails, return the error and the paths that did get written; the readers go on without the picture.`,
+    { phase: 'Read', label: 'read:picture', effort: 'low', schema: { type: 'object', required: ['paths', 'shows'], properties: { paths: { type: 'array', items: TEXT }, readable: TEXT, shows: TEXT, error: TEXT } } })
+  const PIC = orient ? `
+START HERE: two pictures and a brief were drawn from the graph: the big picture (the whole route to M4, this task marked "you are here") and the double click on this task. Look at the big picture first for where this work sits and what around it is already green, then the double click for what bears on it directly. Read them first, the PNGs with the Read tool: ${orient.paths.join(', ')}. Red, amber and green on them mean only strength of evidence (green: proved, or proved and identified; amber: thin, amended or with something against; red: owed or nothing on record); the key on the image gives the rest. What the picture shows: ${orient.shows}
+If the picture or the brief lists something already done that bears on your part, pull it in full with the command the brief's "To request" section gives, and use it: do not redo it. In your return, under gaps, list each thing you REQUEST that the picture names but the store does not hold in full, and each thing you expected to see on the picture and did not (so the tool can be extended).` : ''
   const reads = await parallel([
     () => agent(`${HOUSE}
+${PIC}
 Step 2, Read, part one: what is already on record. Code before reading: start with the evidence tool (--path for this task's row and its neighbours, --weak for its legs, --claim --down for each steelman claim tied to it, --clusters for duplicates), then ${a.study}/fields/nature/holon/brief/M4/ (the files for ${a.task_files || 'the task and the tasks it needs first'}), ledger.tsv, bank.tsv and sealed.tsv, then open the records they name. Find every harvested statement, comparison and link that bears on the question: as a premise it can stand on, a test already made, a limit, or a lesson. For each give the record id, what it says, its role, and its standing: strength, its comparison (sealed before or after; met, missed or unclear), whether it is on a disputed list or waits for a person, and what speaks against it (qualifies, corrects, contradicts links). List the rules MISSED on this task's path. "met" counts are the most they could be. List what the harvest does not cover (reports newer than CIRISHolon fd430a56). ${a.read_also || ''}`,
       { phase: 'Read', label: 'read:records', schema: PRIOR }),
     () => agent(`${HOUSE}
+${PIC}
 Step 2, Read, part two: what a proof has already settled, so that it is not tested again (the lesson M-SPINE-UNREAD). Read the Lean spine under ${a.repo}/lean/CIRISHolon/ for every theorem that bears on the question, and state each with file:line and exactly what it assumes and concludes. Say what the proofs do NOT reach. Lean is not installed here: say for each whether it is in the checked tree on origin/main or in an unchecked draft. ${a.proofs_also || ''}`,
       { phase: 'Read', label: 'read:proofs', schema: PRIOR }),
     () => agent(`${HOUSE}
+${PIC}
 Step 2, Read, part three: lessons and the latest work not yet harvested. (a) Read ${a.repo}/conformance/gravity/MISFITS.md and ${a.study}/harness/lessons.json and the "Lessons for the work ahead" in ${a.study}/fields/nature/holon/brief/README.md: name each lesson that applies to this question BY ITS MISFIT ID (M-...), with the registry line, what went wrong the first time, how a plan for this question would repeat it, and the gate or wording that would stop it. Include the lessons the weak-links file and ${a.store}/*/NEEDS_ANOTHER_LOOK.tsv raise for this task. (b) Read the stakes, amendments and results of the experiments this question follows from, in ${a.repo} and in the places given here: ${a.latest || '(none given)'}. Report what each found, in its conditions, with file:line. Mark anything unreviewed as unreviewed.`,
       { phase: 'Read', label: 'read:lessons+latest', schema: PRIOR }),
   ])
@@ -208,7 +223,7 @@ The research lead's rule applies here: do the checks code can do in a few minute
 
   phase('Stake')
   const plan = await agent(`${HOUSE}
-Step 3, Stake. Write the plan for this question: what is tested, why, how, and on what prior results. What step 2 found:
+Step 3, Stake. Write the plan for this question: what is tested, why, how, and on what prior results.${PIC} What step 2 found:
 ${J(prior)}
 What the soundness check found for each of those:
 ${J(sound)}
@@ -243,7 +258,7 @@ Do not run the experiment. Do not open any sealed record. Return the plan in the
     ['bars', 'Check every number. For each bar, tolerance, window, grid, threshold and count in the stake: open the derivation it cites and say whether it derives that number; say whether the number could have been chosen with a result in view (the stake lists what was seen). Check each prior result the plan stands on against its record: does the record say what the plan says it says, and is it disputed, missed or sealed after?'],
   ]
   const attacks = (await parallel(lenses.map(([k, lens]) => () => agent(`${HOUSE}
-Step 4, Attack. You have not seen this plan being written. Read the stake at ${plan.stake_path} in ${a.repo} and this summary of it:
+Step 4, Attack. You have not seen this plan being written.${PIC} Read the stake at ${plan.stake_path} in ${a.repo} and this summary of it:
 ${J(plan)}
 ${lens}
 Read the files; trust no summary. One pass. For each hole: what, where (file:line), the fix, and whether it blocks the freeze.`,

@@ -8,7 +8,8 @@
 //   <!-- {#thm:2.3} lean: StraightLine.step1_one_cell_per_frame, OffsetWalk.speed_bound; uses: def:1.4 -->
 //
 // Kinds: Definition, Theorem, Proposition, Lemma, Corollary, Computation (numbered C.n), Ruling, Identification,
-// Prediction. Marks: ✓ proved and checked, ◇ computed, ○ open with its test. Marker fields, separated by ";":
+// Prediction. Marks: ✓ proved and checked, ◇ computed, ○ open with its test, △ proved on paper and not yet formal,
+// ⚑ ruled by the research lead. Marker fields, separated by ";":
 //   lean:  Lean declarations, Module.name (Module is the file lean/CIRISHolon/Module.lean), comma separated
 //   run:   a results file or a stake whose results the view finds (path from the tree's root)
 //   stake: a frozen stake the result cites (a preregistration)
@@ -34,9 +35,9 @@ export const APPENDIX_RULES = {
 };
 
 const KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Computation|Ruling|Identification|Prediction|Conjecture";
-const HEAD = new RegExp(`\\*\\*(${KINDS})\\s+((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)\\s*(?:\\(([^)]*)\\))?\\.?\\*\\*\\.?\\s*([✓◇○])?`);
+const HEAD = new RegExp(`\\*\\*(${KINDS})\\s+((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)\\s*(?:\\(([^)]*)\\))?\\.?\\*\\*\\.?\\s*([✓◇○△⚑])?`);
 const MARK = /<!--\s*\{#([A-Za-z]+):([\w.]+)\}\s*([\s\S]*?)-->/;
-const MARKWORD = { "✓": "proved and checked", "◇": "computed", "○": "open" };
+const MARKWORD = { "✓": "proved and checked", "◇": "computed", "○": "open", "△": "proved on paper", "⚑": "ruled" };
 const uniq = (a) => [...new Set(a)];
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
@@ -205,6 +206,7 @@ export function buildAppendix({ tree, paper, cfg = {}, ix = null }) {
       F.push({ result: r, status });
       if (r.mark === "✓" && status === "owed") notes.push(`${r.ref} is marked ✓ and the tree says owed`);
     } else if (r.mark === "✓" && !r.run.length) notes.push(`${r.ref} is marked ✓ and names no Lean declaration`);
+    if (r.mark === "△" && r.decls.length && r.decls.every((d) => d.status === "proved")) notes.push(`${r.ref} is marked △ (proved on paper) and every declaration it names is proved in the tree: mark it ✓`);
     for (const x of r.run) {
       const t = read(path.join(tree, x));
       if (t == null) { C.push({ result: r, run: x, missing: true }); notes.push(`${r.ref}: no file ${x}`); continue; }

@@ -1,0 +1,10 @@
+# SO10-FORCED-1 step 7, the read. Stake conformance/unify/SO10_FORCED_STAKE.md frozen at 7c4b7330d43687e7a51b32f2f1f8db4d73230e8e.
+# Shell clock (the session brief gives 14:10 -0600 as its time; the shell's clock is quoted).
+# command (from the repository root): node conformance/unify/so10_forced_runs/read/read.mjs > conformance/unify/so10_forced_runs/read/reads.txt
+# node v26.3.0; tree at b01bcabd6938922b1bfaa9f3f39821ee0f06baaa plus read.mjs (uncommitted at the run, committed with this log)
+# attempt 1: started 2026-12-19 06:07:08 -0600, ended 06:07:09 -0600, exit 1. VOID on the read script's own fault: it parsed
+#   G3's plant cell of GATES.tsv, which lists per-plant fractions (PD1 3/3 ... PD6 1/1), for the word CONVICTED; the
+#   conviction count is in G3's result cell ("6 of 6 convicted under amendment 1"). With faults 1 the script printed
+#   NOT-READ for every rule and no answer. Every other check of attempt 1 held. Its output was not kept.
+# attempt 2: started 2026-12-19 06:07:17 -0600, ended 06:07:17 -0600, exit 0, faults 0. reads.txt.
+# No gate rerun, no Lean process, no instrument rerun: the read takes the committed gate logs and the frozen Lean file.

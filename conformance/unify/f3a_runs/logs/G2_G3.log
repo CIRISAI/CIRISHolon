@@ -1,0 +1,13 @@
+2026-12-19T02:27:57-0600 G2 and G3 run 1 again (amendment 1) at 9f317214: node audit_local.mjs
+DEPWALK: CIRISHolon.ContactTurn.constant_kick_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (45 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.affine_kick_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (43 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.local_contact_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (46 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.local_contact_frame_turn_spread_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (51 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.delocal_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (47 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.meet_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (68 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.lone_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (67 declarations walked)
+checked ContactTurnAudit.lean: exit 0; errors 0; 'sorry' warnings none
+G2 (53 pins, assert_standard_axioms): GREEN
+G3 (dependency walk, 7 declarations): 7 walked clean, no failure: GREEN
+wall 20 s
+exit 0

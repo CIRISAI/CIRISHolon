@@ -25,7 +25,8 @@ These parts read only Study's formats or file shapes that any project using the 
 | Stages | `stages.mjs` | puts each task, claim and experiment at one of six stages: define, derive, identify, prove, predict, explain | the stage rules (printed by `--stage`) |
 | Study's chain of goals | `study.mjs`, `goals.mjs` | reads Study's `harness/studies.json`, `docs/data/index.json`, `harness/conclusions.json`, read only; hangs the project's milestones under Study's studies, never merged with Study's own answer | the project's mission id in Study |
 | Pictures | `taskpic.mjs`, `picture.mjs` | self-contained SVG, PNG by headless Chrome; red, amber and green kept for strength alone (a test fails on any other use) | the Chrome path |
-| Tests | `test.mjs` | 69 tests on fixtures in a temporary folder | none |
+| Owed tests | `owed.mjs` (branch `tools/owed-tests`, `01b49171`) | reads the owed-test records back: a test line and tag under each identification and prediction in `--paper`, and `--owed` grouping every owed test as math, computation, measurement; it weighs no leg | the record prefix |
+| Tests | `test.mjs` | 69 tests (79 on `tools/owed-tests`) on fixtures in a temporary folder | none |
 | The registration audit | `Audit/prereg_audit.py` (ported from CIRISOntology's) | refuses a freeze: every named proof resolves, every mistake touched is cited, every gate row has a numeric criterion or EXACT, every plant names where it acts | the mistake register's path, the Lean folder |
 | The pre-review check | `Audit/prereview_check.py` | checks a draft's own arithmetic before readers are asked: regions, plants landing where they must, branches covering every outcome | none beyond the convention |
 | The claims audit | `Audit/claims_audit.py` | every formal claim in the papers has a ledger row saying what Lean holds: PROVED, NARROWER, ABSENT, RUN, OWED; it plants faults in itself (`--self-test`) | the ledger and source list |
@@ -109,7 +110,7 @@ read.*
   | `witness` (Lean names, audited) | grounds of role `proof`, one per declaration |
   | `basis` (where the measurement lives) | a ground of role `run` or `source` |
   | `confidence` | `when` |
-  | `promote` (what would move it up a level) | the proposed `owes` field |
+  | `promote` (what would move it up a level) | an owed-test record, with a `tests` link to the claim |
 
   A short generator like `paper.clean/make_records.mjs` turns the stance into records. Ontology already keeps the
   rule the paper step asks for: its page is generated from the Lean, so "the page cannot drift from the repository".

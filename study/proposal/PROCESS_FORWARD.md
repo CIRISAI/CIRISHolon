@@ -124,9 +124,15 @@ As in `PROCESS.md`, plus the amendment rule:
 - **Every amendment gets an independent read on one question: does it change any criterion?** A criterion is a rule,
   an answer, a bar, an expected value, or what a gate counts as caught. If the reader says yes, the amendment says so
   in its title and the change goes to the person who asked. *Incident: three of the session's amendments changed a
-  criterion while saying they did not; SO(10) amendment 1 said it changed no bar and widened what gate G3 counts as a
-  plant caught (`SO10_FORCED1_RESULTS.md`, lines 192 and 281), and B14a amendment 3 re-read "the three standard
-  axioms" so that a result the literal words graded NOT-DECIDED was graded AS-STATED.*
+  criterion while saying they did not:*
+  - *SO(10) amendment 1 (`conformance/unify/SO10_FORCED_AMEND1.md`, lines 1 and 46 to 66) changed what counts as a
+    plant breaking a theorem (`sorryAx` dependence, and a stop with no position) and said it changed no bar; the
+    results say so (`SO10_FORCED1_RESULTS.md`, lines 192 and 281).*
+  - *A5 amendment 2 (`A5_OMITTED_BOUND_AMEND2.md`, lines 89 to 91, 111 and 129) added gate G-SET19 as a pass condition
+    of rule CLOSED and a VIOLATED path to rule LOOSE through the new column K, under the heading "answers unchanged".*
+  - *B14a amendment 3 (`B14A_SPECIES_AMENDMENT_3.md`, lines 1, 8 and 52) re-read "the three standard axioms" as "no
+    axiom beyond the three standard ones", written after the second instrument's axiom lists were seen; the result
+    graded AS-STATED where the literal words give NOT-DECIDED (`B14A_SPECIES_RESULTS.md`, line 36).*
 
 ### 8. Score
 
@@ -171,10 +177,15 @@ The paper is a blueprint of the repository, not a second account of it.
   of each result (F), each computation's registration and results file with its digest (C), each registration with its
   freeze date and commit and whether it has been read (P), and what each result uses (D).
 - **Owed tests are shown beside proved-and-identified results.** A result that is proved but still owes the test that
-  would tie it to the world says which test, in the same table.
+  would tie it to the world says which test, in the same table. Each owed test is a record of its own: a question
+  held open, with a `tests` link to the result it decides, saying what it is, what confirms it, what kills it, what
+  decides it and whether a registration covers it. An open test darkens nothing: an identification stays thick green
+  and carries a second tag, test open, registered or read.
 
 *Incident: `papers/one_walk/one_walk.tex` was written this way; its records (`study/forward/paper.clean/`) are made
-from the markers by code, and a test reports every result's standing from them.*
+from the markers by code, and a test reports every result's standing from them. On branch `tools/owed-tests`
+(`01b49171`) the same generator writes 51 owed-test records, and `--owed` lists them grouped as math, computation and
+measurement.*
 
 ## Where this comes from
 
@@ -184,7 +195,7 @@ from the markers by code, and a test reports every result's standing from them.*
 | The sheet | `A9A_LOCAL_STATE_AMEND2.md`; `SO10_FORCED_AMEND3.md`; `A5_OMITTED_BOUND_RESULTS.md`, line 225 |
 | The blind author's session | `SO10_FORCED_AMEND2.md`, lines 32 to 33; `SO10_FORCED1_RESULTS.md`, line 167 |
 | Plants fail by error | `SO10_FORCED_AMEND1.md`; `A9A_LOCAL_STATE_AMEND3.md`, line 145 |
-| The amendment read | `SO10_FORCED1_RESULTS.md`, lines 192 and 272 to 281; `B14A_SPECIES_RESULTS.md`, line 36 |
+| The amendment read | `SO10_FORCED_AMEND1.md`; `A5_OMITTED_BOUND_AMEND2.md`, lines 89 to 91, 111, 129; `B14A_SPECIES_AMENDMENT_3.md`, lines 1, 8, 52 |
 | The post-run read, and the defect made a gate | `A5_OMITTED_BOUND_AMEND3.md`; `F3A_G6_AMEND2.md`; `B16A_CONE_THEOREM_AMEND1.md` |
 | A prediction | `conformance/omega/DE_NU1_STAKE.md`, sections 2 and 7 |
 | Qualifies | `tools/evidence/legs.mjs`; `tools/evidence/HANDOVER.md`, "The against rule applied" |

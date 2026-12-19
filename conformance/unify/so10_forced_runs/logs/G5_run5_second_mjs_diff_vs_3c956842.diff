@@ -1,0 +1,166 @@
+diff --git a/conformance/unify/so10_forced_runs/second.mjs b/conformance/unify/so10_forced_runs/second.mjs
+index f223d485..1027a4da 100644
+--- a/conformance/unify/so10_forced_runs/second.mjs
++++ b/conformance/unify/so10_forced_runs/second.mjs
+@@ -76,14 +76,14 @@ const GENKEY = keyOf(genCodes), GENNEG = keyOf(genNegCodes);
+ // ---------- scan of all 2^16 readings of a state->words table (exact) ----------
+ function readingBits(m) { const bits = new Array(16); for (let j = 0; j < 16; j++) bits[ORDER[j]] = (m >> j) & 1; return bits; }
+ function baseScan(info, opt = {}) {
+-  const r = { nAF: 0, nAFC: 0, afc: [], census: opt.census ? new Map() : null, gen: 0, genneg: 0, sub: new Array(16).fill(0), target: 0, targetAFC: 0 };
++  const r = { nAF: 0, nAFC: 0, afc: [], census: opt.census ? new Map() : null, gen: 0, genneg: 0, genList: [], negList: [], sub: new Array(16).fill(0), target: 0, targetAFC: 0 };
+   for (let m = 0; m < 65536; m++) {
+     const bits = readingBits(m);
+     const e = evalItems(itemsOf(info, bits));
+     if (e.af) r.nAF++;
+     if (e.afc) { r.nAFC++; if (opt.list) r.afc.push(bitsString(bits)); }
+     if (r.census) r.census.set(e.key, (r.census.get(e.key) || 0) + 1);
+-    if (opt.compare) { if (e.key === GENKEY) r.gen++; if (e.key === GENNEG) r.genneg++; }
++    if (opt.compare) { if (e.key === GENKEY) { r.gen++; r.genList.push(bitsString(bits)); } if (e.key === GENNEG) { r.genneg++; r.negList.push(bitsString(bits)); } }
+     if (opt.subsets && e.chiral) {
+       for (let q = 0; q < 16; q++) { let ok = true; for (let t = 0; t < 4; t++) if ((q >> t) & 1 && !e.sums[t]) ok = false; if (ok) r.sub[q]++; }
+     }
+@@ -139,32 +139,32 @@ const baseInfo = makeBaseInfo(null);
+ {
+   const r = baseScan(baseInfo, { list: true, census: true, compare: true, subsets: true });
+   out('afc_count', r.nAFC);
+-  const list = r.afc.slice().sort();
+-  list.forEach((s, i) => out('afc_reading_' + i, s));
+-  out('anomaly_free_count', r.nAF);
++  out('afc_readings', r.afc.slice().sort().join(','));
++  out('af_count', r.nAF);
+   let one = 0, mx = 0;
+   for (const v of r.census.values()) { if (v === 1) one++; if (v > mx) mx = v; }
+   out('census_distinct', r.census.size);
+   out('census_carried_by_exactly_one_reading', one);
+   out('census_max_readings_one_census', mx);
+-  out('compare_readings_census_equals_generation_table', r.gen);
+-  out('compare_readings_census_equals_negated_generation_table', r.genneg);
++  out('compare_generation_count', r.gen);
++  out('compare_generation_readings', r.genList.slice().sort().join(','));
++  out('compare_negation_readings', r.negList.slice().sort().join(','));
+   const nm = ['y1', 'y3', 'yd', 'yc'];
+   for (let q = 0; q < 16; q++) {
+     const names = nm.filter((_, t) => (q >> t) & 1);
+-    out('chiral_zero_subset_{' + names.join(',') + '}', r.sub[q]);
++    out('chiral_zero_subset[' + (names.length ? names.join('+') : 'none') + ']', r.sub[q]);
+   }
+ }
+ 
+ // 6 code plants
+ for (const a of [[1, 2, 3, 4, 5], [0, 0, 0, 3, 3]]) {
+   const r = baseScan(makeBaseInfo(a));
+-  out('plant_code_a=(' + a.join(',') + ')_afc_count', r.nAFC);
++  out('plant_afc[a=' + a.join(',') + ']', r.nAFC);
+ }
+ {
+   const a = [2, 2, 2, 3, 3]; let ok = true;
+   for (let m = 0; m < 32; m++) { const b = [0, 1, 2, 3, 4].map((k) => (m >> k) & 1); if (wordInfo(b, a).Y !== wordInfo(b, null).Y) ok = false; }
+-  out('plant_code_a=(2,2,2,3,3)_equals_hyper12_on_all_32_words', ok);
++  out('plant_a22233_equals_hyper12_on_all_32', ok);
+ }
+ 
+ // 7 reachable plant
+@@ -176,7 +176,7 @@ for (const a of [[1, 2, 3, 4, 5], [0, 0, 0, 3, 3]]) {
+   const r = baseScan(baseInfo, { targetKey: key });
+   out('reachable_F_all_allowed', baseInfo.every((t, s) => t[F[s]].allowed));
+   out('reachable_F1_census_readings', r.target);
+-  out('reachable_F1_census_readings_afc', r.targetAFC);
++  out('reachable_F1_census_afc', r.targetAFC);
+ }
+ 
+ // rule classes
+@@ -191,11 +191,11 @@ function ruleClass(name, nr, bitIndex) {
+     if (e.afc) afc++;
+     keys.add(e.key);
+   }
+-  out(name + '_rules', nr);
+-  out(name + '_generation_census', gen);
+-  out(name + '_anomaly_free', af);
+-  out(name + '_afc', afc);
+-  out(name + '_distinct_censuses', keys.size);
++  const X = name.replace('class', '');
++  out(X + '_generation_census_rules', gen);
++  out(X + '_anomaly_free_rules', af);
++  out(X + '_afc_rules', afc);
++  out('class' + X + '_distinct_censuses', keys.size);
+ }
+ ruleClass('classBE', 16, (s, n) => 2 * n[3] + par3(s));
+ ruleClass('classBN', 256, (s, n) => 4 * n[3] + pis(s));
+@@ -215,37 +215,44 @@ function classSumsMatch(prefix) {
+   const g = scanPrefix(idp), ex = baseScan(baseInfo, { compare: true });
+   out('check_gray_scan_identity_matches_exact', g.gen === ex.gen && g.afc === ex.nAFC);
+   const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+-  let idx = 0, mEvery = 0, mClass = 0, mTotal = 0;
++  let idx = 0, mEvery = 0, mClass = 0, mTotal = 0; const agg96 = [];
+   const sumAll = (() => { let t = 0; for (let s = 0; s < 16; s++) t += readQ6(s); return t; })();
+   for (const p of perms) for (let c = 0; c < 8; c++) for (let f = 0; f < 2; f++) {
+     const prefix = new Array(16);
+     for (const s of ORDER) { const n = stBits(s); let v = 0; for (let r = 0; r < 3; r++) v |= (n[p[r]] ^ ((c >> r) & 1)) << r; v |= (n[3] ^ f) << 3; prefix[s] = v; }
+     const r = scanPrefix(prefix);
+-    out('prefix96_map_' + idx + '_p=' + p.join('') + '_c=' + c + '_f=' + f, 'generation=' + r.gen + ';afc=' + r.afc + ';afc_all_or_none_allowed=' + r.allOrNone);
++    const cs = (c & 1) + '' + ((c >> 1) & 1) + ((c >> 2) & 1);
++    out('map96[p=' + p.join('') + ',c=' + cs + ',f=' + f + ']', 'generation=' + r.gen + ',afc=' + r.afc + ',afc_all_or_none_allowed=' + r.allOrNone);
++    agg96.push(r);
+     if (prefix.every((pp, s) => charge6(pp) === readQ6(s))) mEvery++;
+     if (classSumsMatch(prefix)) mClass++;
+     if (prefix.reduce((t, pp) => t + charge6(pp), 0) === sumAll) mTotal++;
+     idx++;
+   }
+-  out('charge96_maps', idx);
+-  out('charge96_match_readQ6_every_state', mEvery);
+-  out('charge96_match_readQ6_sum_every_class', mClass);
+-  out('charge96_match_readQ6_sum_all_16_states', mTotal);
++  const aggOut = (M, rs) => {
++    out(M + '_maps_with_generation', rs.filter((r) => r.gen !== 0).length);
++    out(M + '_total_generation_readings', rs.reduce((t, r) => t + r.gen, 0));
++    out(M + '_total_afc_readings', rs.reduce((t, r) => t + r.afc, 0));
++    out(M + '_maps_all_or_none_property_true', rs.filter((r) => r.allOrNone).length);
++  };
++  aggOut('map96', agg96);
++  out('map96_count', idx);
++  out('charge96_match_every_state', mEvery);
++  out('charge96_match_class_sums', mClass);
++  out('charge96_match_total_sum', mTotal);
+ 
+   const SEED = 20261219;
+   out('prefix_random_seed', SEED);
+   const rnd = mulberry32(SEED);
+-  let totGen = 0, totAFC = 0, allOK = true;
++  const aggR = [];
+   for (let i = 0; i < 1000; i++) {
+     const perm = []; for (let s = 0; s < 16; s++) perm.push(s);
+     for (let k = 15; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [perm[k], perm[j]] = [perm[j], perm[k]]; }
+     const r = scanPrefix(perm);
+-    out('prefix_random_map_' + i, 'prefix=' + perm.join(',') + ';generation=' + r.gen + ';afc=' + r.afc + ';afc_all_or_none_allowed=' + r.allOrNone);
+-    totGen += r.gen; totAFC += r.afc; if (!r.allOrNone) allOK = false;
++    out('maprand[' + i + ']', 'generation=' + r.gen + ',afc=' + r.afc + ',afc_all_or_none_allowed=' + r.allOrNone);
++    aggR.push(r);
+   }
+-  out('prefix_random_total_generation_readings', totGen);
+-  out('prefix_random_total_afc_readings', totAFC);
+-  out('prefix_random_every_afc_reading_all_or_none_allowed', allOK);
++  aggOut('maprand', aggR);
+ }
+ 
+ // affine prefix maps
+@@ -272,14 +279,14 @@ function classSumsMatch(prefix) {
+     }
+   }
+   out('affine_maps', total);
+-  out('affine_maps_parity_class', inPar);
+-  out('affine_match_readQ6_every_state', mEvery);
+-  out('affine_match_readQ6_every_state_in_parity_class', mEveryPar);
+-  out('affine_match_readQ6_sum_every_class', mClass);
+-  out('affine_match_readQ6_sum_every_class_in_parity_class', mClassPar);
++  out('affine_parity_class', inPar);
++  out('affine_match_every_state', mEvery);
++  out('affine_match_every_state_in_parity_class', mEveryPar);
++  out('affine_match_class_sums', mClass);
++  out('affine_match_class_sums_in_parity_class', mClassPar);
+   matches.sort((x, y) => x.am - y.am || x.c - y.c);
+   const bs = (v) => [0, 1, 2, 3].map((j) => (v >> j) & 1).join('');
+-  matches.forEach((m, i) => out('affine_match_every_state_' + i, 'A_rows(col0..col3)=' + m.rows.map(bs).join('/') + ';c=' + bs(m.c) + ';parity_class=' + m.par));
++  out('affine_match_every_state_list', matches.map((m) => 'A=' + m.rows.map(bs).join('/') + ',c=' + bs(m.c) + ',parity_class=' + m.par).sort().join(';'));
+ }
+ 
+ // ---------- group part ----------

@@ -1,0 +1,43 @@
+forward_equals_reversed	HOLDS	byte compare of logs/G5_run4_forward_plant.tsv and logs/G5_run4_forward_plant.tsv
+afc_count	DIFFERS	got=1602	expected=2	SO10Forced.lean:220 count_af_chiral	gates AFC
+afc_readings	DIFFERS	got=undefined	expected=0110100110010110,1001011001101001	SO10Forced.lean:276 af_chiral_iff ({fA, cA}; fA = sts.map forcedBit)	gates AFC
+compare_generation_count	DIFFERS	got=undefined	expected=1	SO10Forced.lean:212 count_gen (the generation census is carried by 1 reading)	gates CLASS
+compare_generation_readings	DIFFERS	got=undefined	expected=1001011001101001	SO10Forced.lean:310 compare_target (qnList fA = smGen)	gates TARGET (read of proved theorems; G5 integer under AFC)
+compare_negation_readings	DIFFERS	got=undefined	expected=0110100110010110	SO10Forced.lean:310 compare_target (qnList cA = negM smGen)	reported, gates nothing
+af_count	DIFFERS	got=undefined	expected=1602	SO10Forced.lean:216 count_af; stake section 7 PD4 (1,602)	reported, gates nothing
+chiral_zero_subset[y1+y3]	DIFFERS	got=undefined	expected=2	SO10Forced.lean:981 af_two_sums	gates SUMS
+chiral_zero_subset[y1+y3+yd+yc]	DIFFERS	got=undefined	expected=2	SO10Forced.lean:220 count_af_chiral (all four sums)	gates AFC
+plant_afc[a=1,2,3,4,5]	DIFFERS	got=undefined	expected=12	SO10Forced.lean:1006 code_plant_generic	gates PLANTS
+plant_afc[a=0,0,0,3,3]	DIFFERS	got=undefined	expected=0	SO10Forced.lean:1011 code_plant_weak	gates PLANTS
+plant_a22233_equals_hyper12_on_all_32	DIFFERS	got=undefined	expected=true	hyper12_is_weight (stake PD6 must-break theorem)	reported, gates nothing
+reachable_F1_census_readings	HOLDS	got=3	expected=3	SO10Forced.lean:1021 plant2_count	gates PLANTS
+reachable_F1_census_afc	DIFFERS	got=undefined	expected=0	SO10Forced.lean:1031 plant2_no_afc	gates TARGET
+BE_generation_census_rules	DIFFERS	got=undefined	expected=1	SO10Forced.lean:366 be_counts	gates CLASS
+BE_anomaly_free_rules	DIFFERS	got=undefined	expected=6	SO10Forced.lean:366 be_counts	gates CLASS
+BE_afc_rules	DIFFERS	got=undefined	expected=2	SO10Forced.lean:366 be_counts	gates CLASS
+BN_generation_census_rules	DIFFERS	got=undefined	expected=1	SO10Forced.lean:379 bn_counts	gates CLASS
+BN_anomaly_free_rules	DIFFERS	got=undefined	expected=18	SO10Forced.lean:379 bn_counts	gates CLASS
+BN_afc_rules	DIFFERS	got=undefined	expected=2	SO10Forced.lean:379 bn_counts	gates CLASS
+map96_count	DIFFERS	got=undefined	expected=96	stake rule.MAP.quantity (C96 the 96 identifications)	gates PREFIX
+map96_maps_with_generation	DIFFERS	got=undefined	expected=96	SO10Forced.lean:684 prefix_generation_one (1 per map)	gates PREFIX
+map96_total_generation_readings	DIFFERS	got=undefined	expected=96	SO10Forced.lean:684 prefix_generation_one (1 per map)	gates PREFIX
+map96_total_afc_readings	DIFFERS	got=undefined	expected=192	SO10Forced.lean:649 prefix_independent (2 per map)	gates PREFIX
+map96_maps_all_or_none_property_true	DIFFERS	got=undefined	expected=96	SO10Forced.lean:649 prefix_independent (the two parity completions)	gates PREFIX
+maprand_maps_with_generation	DIFFERS	got=undefined	expected=1000	SO10Forced.lean:684 prefix_generation_one	gates PREFIX
+maprand_total_generation_readings	DIFFERS	got=undefined	expected=1000	SO10Forced.lean:684 prefix_generation_one	gates PREFIX
+maprand_total_afc_readings	DIFFERS	got=undefined	expected=2000	SO10Forced.lean:649 prefix_independent	gates PREFIX
+maprand_maps_all_or_none_property_true	DIFFERS	got=undefined	expected=1000	SO10Forced.lean:649 prefix_independent	gates PREFIX
+charge96_match_every_state	DIFFERS	got=undefined	expected=6	SO10Forced.lean:877 map96_per_state_axis_orders (c = 0, f = false: the 6 axis orders)	gates MAP C96 per state
+charge96_match_class_sums	DIFFERS	got=undefined	expected=6	SO10Forced.lean:886 orbit_six_of_96	gates MAP C96 orbit
+charge96_match_total_sum	DIFFERS	got=undefined	expected=96	SO10Forced.lean:894 whole_sum_96	reported, gates nothing
+affine_maps	HOLDS	got=322560	expected=322560	stake rule.MAP.quantity (CAFF the 322,560 affine one-to-one maps)	gates MAP CAFF
+affine_match_every_state	DIFFERS	got=undefined	expected=6	stake rule.MAP.expected (CAFF: 6, the axis orders)	gates MAP CAFF per state
+affine_match_every_state_in_parity_class	DIFFERS	got=undefined	expected=6	stake rule.MAP.expected (all in the parity class)	gates MAP CAFF per state
+affine_match_class_sums	DIFFERS	got=undefined	expected=6	stake rule.MAP.expected (CAFF orbit: 6)	gates MAP CAFF orbit
+affine_match_class_sums_in_parity_class	DIFFERS	got=undefined	expected=6	stake rule.MAP.expected (all in the parity class)	gates MAP CAFF orbit
+affine_parity_class	DIFFERS	got=undefined	expected=21504	stake section 10 (seen at draft 3, scratch aff.py)	reported, gates nothing
+map96[*]_each	DIFFERS	maps=0	not(generation=1,afc=2,all_or_none)=0	SO10Forced.lean:649,684	gates PREFIX
+maprand[*]_each	DIFFERS	maps=0	not(generation=1,afc=2,all_or_none)=0	SO10Forced.lean:649,684	gates PREFIX
+affine_match_every_state_are_axis_orders	DIFFERS	entries=0	distinct_axis_orders=0	stake rule.MAP.expected (the axis orders)	gates MAP CAFF per state
+G5_comparator_verdict	FAILS	failing_items=33
+P-G5_drop-chirality	CONVICTED	gating_items_differing=33

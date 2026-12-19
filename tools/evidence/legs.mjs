@@ -61,7 +61,12 @@ export function weighLeg(D, opts = {}) {
     own: count({ th: ownThm, rec: inputs, der: D.derivations || 0 }),
     ties: { ...count({ th: tieThm, rec: support, der: T.derivations.length }), against: T.against.length, other: T.other, background: T.background },
   };
-  const against = [...D.claim.against.filter((a) => !/^disagree:/.test(a)), ...T.against, ...support.flatMap((e) => (e.against || []).map((a) => `${e.record}: ${a}`))];
+  const against0 = [...D.claim.against.filter((a) => !/^disagree:/.test(a)), ...T.against, ...support.flatMap((e) => (e.against || []).map((a) => `${e.record}: ${a}`))];
+  // a PROPOSAL, off unless opts.qualifiesSupport (--qualifies-proposal): a "qualifies" link from a proved or run
+  // result (its record grounds on a Lean proof or a run) narrows scope without contradicting: support with scope
+  const isScope = (a) => { const m = /(?:^|: )(\S+) qualifies /.exec(a); return !!(opts.qualifiesSupport && m && opts.isResult && opts.isResult(m[1])); };
+  const scoped = uniq(against0.filter(isScope));
+  const against = against0.filter((a) => !isScope(a));
   const disagree = [...D.claim.against.filter((a) => /^disagree:/.test(a)), ...support.flatMap((e) => (e.near && e.near.disagree || []).map((d) => `disagree: ${d}`))];
   let colour, why, by = null;
   const nothing = !named && !recs.length && !leanIn.length && !derivs;
@@ -100,7 +105,7 @@ export function weighLeg(D, opts = {}) {
       why = r.join("; ") || `class ${cls}`;
     }
   }
-  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
+  return { colour, why, by, identified, theorems: thms.map((t) => t.theorem), against: against.slice(0, 12), scoped, qualifiesAgainst: uniq(against0.filter((a) => / qualifies /.test(a))), untiedTheorems: [...ownThm, ...tieThm].filter((t) => !t.at).map((t) => t.theorem), has, width: Math.min(opts.cap || 6, Math.max(1, exps.length)), experiments: exps.length, statementNotCompared: /green/.test(colour) };
 }
 
 // what is tied to a claim beyond its own grounds: link records of a supporting relation either way, links that count
@@ -191,6 +196,8 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
   const pfx = cfg.retie_prefix || "weak.reties.";
   for (const r of m._g.rec.values()) if (r.type === "link" && r.native) { const k = rx.exec(r.native); if (k) { if (!legOfRetie.has(k[1])) legOfRetie.set(k[1], new Set()); legOfRetie.get(k[1]).add(k[2].replace(/[.,;]$/, "")); } }
   for (const r of m._g.rec.values()) if (r.type === "use" && r.id.startsWith(pfx)) { const k = new RegExp(`^${pfx.replace(/\./g, "\\.")}r(\\d+)\\.`).exec(r.id); if (!k) continue; for (const leg of legOfRetie.get(k[1]) || []) { if (!reties.has(leg)) reties.set(leg, []); reties.get(leg).push(r); } }
+  // a record is a proved or run result when it grounds on a Lean proof or a run
+  const isResult = (rid) => { const r = m._g.rec.get(rid); return !!(r && (r.grounds || []).some((g) => g.role === "run" || (g.role === "proof" && g.ref && g.ref.place && /\.lean$/.test(g.ref.place.path || "")))); };
   const legs = [];
   for (const id of claims) {
     const D0 = drill(C, m, { claim: id, tree, forward, cfg });
@@ -203,7 +210,7 @@ export function buildLegs({ C, m, v, tree, forward, config }) {
       waits: [id, ...D0.evidence.map((e) => e.record)].reduce((a, r) => a + ((disputed.byStatement.get(r) || []).length), 0) };
     D.ties = tiesOf({ claim: id, tasks: D0.claim.tasks, C, m, tree, cfg, help: helpOf(id, D0.claim.line), reties });
     D.waits += D.ties.statements.reduce((a, x) => a + ((disputed.byStatement.get(x.id) || []).length), 0);
-    const w = weighLeg(D, { cfg, cap: cfg.width_cap || 6 });
+    const w = weighLeg(D, { cfg, cap: cfg.width_cap || 6, qualifiesSupport: !!cfg.qualifies_support, isResult });
     const dt = down(tasks);
     const downstreamLegs = claims.filter((c) => c !== id && (byId.get(c).grounds || []).some((g) => g.role === "rests_on" && g.ref && g.ref.record === id)).length;
     legs.push({ claim: id, says: s.says, line: D0.claim.line, class: D0.claim.class, tasks, next: uniq(tasks.flatMap((t) => succ.get(t) || [])), ...w, tied: D.ties.statements, downstream: { tasks: dt.size, legs: downstreamLegs }, downstreamTasks: [...dt], help: helpOf(id, D0.claim.line) });

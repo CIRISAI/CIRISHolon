@@ -23,7 +23,7 @@ export const RUN_RULES = {
   gates: "the gate table is the results document's own (a section whose heading says gate or gates, holding a table with a column whose cells start with green, yes, red, no, not run, void or fail); else a file named GATES* that the document names; else the most recently committed GATES* file in a folder the document names (a tie: the shortest name). A gate is a row whose first word starts G and a digit or a hyphen; the last row of a gate stands; a row saying 'gates nothing', 'not a gate' or 'confirming only' does not gate; a gating gate is green when its status reads green or yes",
   run: "RUN: a frozen stake tied to the task, a results document for it, a gate table with at least one gating gate, and every gating gate green",
   proved: "PROVED: a RUN whose results document's lead (the first bold passage of its result section) counts its staked Lean statements as all holding ('all N ... statements ... proved as stated' or 'build as staked' or 'in the file', 'every one of the N staked declarations', 'staked declaration ..., N in all') and no rule answer names REFUTED, ADDED, NOT-DECIDED or NOT-READ",
-  answers: "each rule of the stake block (rule.NAME.answers) with the answer words of the stake found in the results document's rule table (each answer column), else in the document's first sentence that names the rule and one of its answer words",
+  answers: "each rule of the stake block (rule.NAME.answers) with the answer words of the stake found in the results document's rule table (each answer column), else in the document's first sentence that names the rule and one of its answer words; when a cell states its answer 'under amendment N' and names a literal reading, a parenthesis or semicolon clause naming the literal reading is history, not the answer, and the answer prints as standing under amendment N",
   independent: "a heading in the results document that says 'after the independent read' (or 'after the second independent read'): Corrections, Finding or Added after it",
   owes: "the plan row's deliverable (the task's exit, its own words), the runs the stake asks against the runs the answers are marked with ('k of n'), and the results document's headings that say Owed, Awaiting, Open, What this does not show or What a tighter result needs",
 };
@@ -184,6 +184,19 @@ function gatesOf0(doc, docText, tree) {
 
 // ------------------------------------------------------------------ the rule answers
 
+// the operative answer of a cell: a parenthesis or a clause (between semicolons) that names a literal reading is the
+// record's history, not the answer, when the cell states its answer under an amendment; the amendment is kept
+export function operative(cell) {
+  const c = String(cell);
+  const am = /\bunder amendment (\d+)\b/i.exec(c);
+  if (!am || !/\bliteral\b/i.test(c)) return { text: c, amendment: am ? Number(am[1]) : null, literalDropped: false };
+  let t = c;
+  for (let k = 0; k < 4; k++) t = t.replace(/\(([^()]*)\)/g, (m, inner) => (/\bliteral\b/i.test(inner) ? "" : m.replace(/[()]/g, (x) => (x === "(" ? "\u0001" : "\u0002"))));
+  t = t.replace(/\u0001/g, "(").replace(/\u0002/g, ")");
+  t = t.split(";").filter((x) => !/\bliteral\b/i.test(x)).join(";");
+  return { text: t, amendment: Number(am[1]), literalDropped: true };
+}
+
 export function answersOf(docText, rules) {
   const lines = docText.split("\n"), out = [];
   // rule tables: the first header cell is "rule"
@@ -206,14 +219,14 @@ export function answersOf(docText, rules) {
       hits.sort((a, b) => a.i - b.i || b.n - a.n); const out = []; let end = -1; for (const h of hits) if (h.i >= end) { out.push(h.t); end = h.i + h.n; } return uniq(out).filter((x) => x !== rule); };
     const R = rows.get(rule);
     if (R) {
-      const per = new Map();
+      const per = new Map(); let amendedBy = null;
       for (const row of R) {
         let prev = null; const byCol = [];
-        for (const { h, cell } of row) { const f = /^\s*the same\b/i.test(clean(cell)) ? prev : found(cell).join(" / ") || null; if (f) byCol.push({ h, f }); prev = f; }
+        for (const { h, cell } of row) { const op = operative(cell); if (op.literalDropped) amendedBy = op.amendment; const f = /^\s*the same\b/i.test(clean(cell)) ? prev : found(op.text).join(" / ") || null; if (f) byCol.push({ h, f }); prev = f; }
         const k = uniq(byCol.map((x) => x.f)).length === 1 ? byCol[0].f : byCol.map((x) => `${x.h} ${x.f}`).join(", ");
         if (k) per.set(k, (per.get(k) || 0) + 1);
       }
-      if (per.size) { out.push({ rule, answer: [...per].map(([k, n]) => (n > 1 ? `${k} (${n} rows)` : k)).join("; "), from: "rule table" }); continue; }
+      if (per.size) { out.push({ rule, answer: [...per].map(([k, n]) => (n > 1 ? `${k} (${n} rows)` : k)).join("; ") + (amendedBy ? `, standing under amendment ${amendedBy} (the literal reading kept as history)` : ""), from: "rule table", amendment: amendedBy }); continue; }
     }
     // a sentence naming the rule and an answer word
     const re = new RegExp(`(?<![A-Za-z0-9-])${rule.replace(/[-]/g, "\\-")}(?![A-Za-z0-9-])[^.]*`, "g");

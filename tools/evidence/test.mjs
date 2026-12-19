@@ -1221,3 +1221,37 @@ test("close-out: a milestone's replay printed from its folder; a CI log line say
   w(path.join(t, "conformance/m1/iii_rate/ci.log"), "modes passing 1296 of 1296\nIII-rate (default): REPRODUCED (byte-equal to the record)\n");
   assert.match(closeoutLine(readCloseout([{ label: "main", dir: t }], c)), /38 rerun equal; III-rate \(default\) reproduced on Linux CI \(conformance\/m1\/iii_rate\/ci\.log\)$/);
 });
+
+// ------------------------------------------------------------------ the operative answer, a list of theorems, "qualifies" as a proposal
+import { operative } from "./runs.mjs";
+import { theoremOf as theoremOf2 } from "./graph.mjs";
+
+test("answers: a literal reading kept as history beside an amendment's answer is not the answer; the amendment is printed", () => {
+  const cell = "ALL-AS-STATED (1 of 3) under amendment 3 (literal reading: L2 NOT-DECIDED); the literal word of 4.1 gives the tuple (AS-STATED, NOT-DECIDED, AS-STATED x 11); the ruling is open";
+  const op = operative(cell);
+  assert.equal(op.amendment, 3);
+  assert.doesNotMatch(op.text, /NOT-DECIDED/);
+  assert.match(op.text, /ALL-AS-STATED \(1 of 3\) under amendment 3/);
+  assert.equal(operative("NOT-DECIDED (literal reading)").text, "NOT-DECIDED (literal reading)");   // no amendment: untouched
+  const rules = new Map([["LEAN", ["ALL-AS-STATED", "AS-STATED", "NOT-DECIDED"]]]);
+  const a = answersOf(`| rule | answer | expected |\n|---|---|---|\n| LEAN | ${cell} | ALL-AS-STATED |\n`, rules)[0];
+  assert.equal(a.answer, "ALL-AS-STATED, standing under amendment 3 (the literal reading kept as history)");
+});
+
+test("places: 'theorems X (line 190), Y' names X, never a theorem called 'theorems'", () => {
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/Cell.lean", at: "theorems card_cell_oneWord (line 190), table_fine (200)" }), "theorem:Cell.card_cell_oneWord");
+  assert.equal(theoremOf2({ path: "lean/CIRISHolon/Cell.lean", at: "section 5" }), null);
+});
+
+test("legs, a proposal: 'qualifies' from a proved or run result is support with scope only when asked; 'corrects' stays against", () => {
+  const D = { claim: { class: "derived", against: ["r.proof qualifies c", "r.note corrects c"] }, proof: { theorems: [{ theorem: "F.t", at: "F.lean:1", inputs: [] }], ruled: [] }, evidence: [], ties: { theorems: [], records: [], derivations: [], against: [], other: 0, background: 0 } };
+  const before = weighLeg(D, {});
+  assert.equal(before.colour, "amber, against");
+  assert.deepEqual(before.qualifiesAgainst, ["r.proof qualifies c"]);
+  const after = weighLeg(D, { qualifiesSupport: true, isResult: (id) => id === "r.proof" });
+  assert.deepEqual(after.scoped, ["r.proof qualifies c"]);
+  assert.equal(after.colour, "amber, against");   // "corrects" still counts
+  const D2 = { ...D, claim: { ...D.claim, against: ["r.proof qualifies c"] } };
+  assert.equal(weighLeg(D2, { qualifiesSupport: true, isResult: () => true }).colour, "thick green");
+  assert.equal(weighLeg(D2, { qualifiesSupport: true, isResult: () => false }).colour, "amber, against");
+});

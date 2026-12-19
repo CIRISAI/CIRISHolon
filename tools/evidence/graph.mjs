@@ -14,6 +14,7 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --qualifies-proposal  a proposal, not applied: legs weighed with "qualifies" from a proved or run result as support with scope, before and after
 //   --milestones       M1 to M4 by code: tasks, run, met, startable now, blocked and by what, ledger rows, next three on the critical chain
 //   --tree [LABEL=]DIR repeatable (LABEL may hold a slash): the first is the tree for Lean, the ledger and the stores; every one is read for runs (results of frozen stakes)
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
@@ -52,7 +53,7 @@ import { build } from "./chains.mjs";
 import { buildShort, renderShort, renderStep } from "./short.mjs";
 import { buildPath, renderPath, parsePlan, buildPlan, setIdLetters } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
-import { buildLegs, renderWeak } from "./legs.mjs";
+import { buildLegs, renderWeak, ORDER } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
@@ -100,10 +101,11 @@ export function theoremOf(place) {
   if (!place || !/\.lean$/.test(place.path || "")) return null;
   const file = path.basename(place.path, ".lean");
   const at = String(place.at || "");
-  const named = /\b(?:theorem|lemma|def|abbrev|structure|instance)\s+([A-Za-z_][\w.'!?]*)/.exec(at);
+  // "theorem X" or a list "theorems X (line 190), Y": the first name
+  const named = /\b(?:theorems?|lemmas?|defs?|abbrev|structure|instance)\s+([A-Za-z_][\w.'!?]*)/.exec(at);
   if (named) return `theorem:${file}.${named[1].split(".").pop()}`;
   const m = /^\s*([A-Za-z_][\w.'!?]*)/.exec(at.split(",")[0]);
-  return m && !/^(line|lines|the|at|in)$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
+  return m && !/^(line|lines|the|at|in|theorems?|lemmas?|section|sections)$/i.test(m[1]) ? `theorem:${file}.${m[1]}` : null;
 }
 // a ref of any form as a node: a record, a file digest, a Lean theorem or a place
 export function refNode(ref) {
@@ -508,6 +510,7 @@ function main(argv) {
     else if (a === "--down") { if (argv[i + 1] && LEVELS.includes(argv[i + 1])) o.level = argv[++i]; else if (argv[i + 1] && !argv[i + 1].startsWith("--")) o.downNode = argv[++i]; else o.level = "experiments"; }
     else if (a === "--goals") o.q = "goals";
     else if (a === "--milestones") o.q = "milestones";
+    else if (a === "--qualifies-proposal") { o.q = "weak"; o.qualifiesProposal = true; }
     else if (a === "--tree") { const x = argv[++i]; const k = x.indexOf("="); (o.trees = o.trees || []).push(k > 0 && fs.existsSync(x.slice(k + 1)) ? { label: x.slice(0, k), dir: path.resolve(x.slice(k + 1)) } : { label: null, dir: path.resolve(x) }); }
     else if (a === "--papers") o.q = "papers";
     else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
@@ -695,6 +698,30 @@ function main(argv) {
     q = buildLegs({ C, m, v, tree, forward, config });
     if (o.json) q = { ...q, legs: q.legs.map(({ downstreamTasks, ...l }) => l) };
     t = (_ix, W) => renderWeak(W, { all: o.all, runs: runsOf() });
+    if (o.qualifiesProposal) {
+      // a proposal, not applied: the legs weighed again with "qualifies" from a proved or run result as support with scope
+      const W1 = buildLegs({ C, m, v, tree, forward, config: { ...config, legs: { ...(config.legs || {}), qualifies_support: true } } });
+      const after = new Map(W1.legs.map((l) => [l.claim, l]));
+      const linkOf = (from, to) => [...m._g.rec.values()].find((r) => r.type === "link" && r.relation === "qualifies" && r.from && r.from.record === from && r.to && r.to.record === to);
+      const W0 = q; const qa = W0.legs.filter((l) => l.qualifiesAgainst.length);
+      t = () => {
+        const L = [`PROPOSAL, NOT APPLIED: "corrects" and "contradicts" count against; "qualifies" from a proved or run result (its record grounds on a Lean proof or a run) counts as support with scope, its scope clause printed. Legs on the route to ${v.target}: ${W0.legs.length}.`,
+          `TODAY ${qa.length} legs count a "qualifies" link against (${qa.reduce((n, l) => n + l.qualifiesAgainst.length, 0)} links):`];
+        for (const l of qa) {
+          const a = after.get(l.claim);
+          L.push(`  ${l.claim} → ${l.tasks.join(", ")}: ${l.colour} → ${a ? a.colour : "?"}${l.colour === (a && a.colour) ? " (unchanged)" : ""}${a && a.colour !== l.colour ? ` [${a.why}]` : ""}`);
+          for (const x of l.qualifiesAgainst) {
+            const mm = /(?:^|: )(\S+) qualifies (\S+)/.exec(x); const lk = mm ? linkOf(mm[1], mm[2]) : null;
+            const sc = a && a.scoped.includes(x);
+            L.push(`    ${sc ? "support with scope" : "still against (not from a proved or run result)"}: ${x}${lk && lk.because ? ` | scope: ${cut(lk.because, 220)}` : ""}`);
+          }
+          if (l.untiedTheorems.length) L.push(`    theorem named that the trees given lack: ${l.untiedTheorems.join(", ")}`);
+        }
+        const counts = (W) => { const c = {}; for (const l of W.legs) c[l.colour] = (c[l.colour] || 0) + 1; return ORDER.map((k) => `${c[k] || 0} ${k}`).join(", "); };
+        L.push(`COLOURS BEFORE: ${counts(W0)}`, `COLOURS AFTER:  ${counts(W1)}`);
+        return L;
+      };
+    }
   }
   else if (o.q === "claim") {
     const cc = { ...(config.clusters || {}), ...(config.picture || {}) };

@@ -191,7 +191,17 @@ trap - EXIT
 reg_fail=0
 reg_ids=$(grep -oE '\*\*(M-[A-Z0-9-]+)\*\*' ../conformance/gravity/MISFITS.md | tr -d '*' | sort)
 [ "$(echo "$reg_ids" | wc -l)" -eq "$(echo "$reg_ids" | sort -u | wc -l)" ] || { reg_fail=1; echo "  duplicate misfit ids in registry"; }
+# NOT MISFIT IDS (2026-12-19, PR 475): label-shaped strings the scan reads that name no misfit. A gate fault,
+# not a registry gap: each is listed by its exact text, so a tenth id, or one of these cited as a misfit
+# elsewhere in a way the registry lacks, still has to be registered. The scan's sources are not excluded.
+#   M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE: outcome labels of the table in
+#     conformance/kernel_spike/SURVEY_SUSY_COEFFICIENT.md (where m_SUSY falls).
+#   M-F1 M-F5 M-F6: reviewers' finding labels (major findings 1, 5, 6) in conformance/review_ledger/UNIFY_PAPERS.md
+#     and review_ledger/texts/conformance_PRICE_FORM1_{1,2}_*.md.
+#   M-MISALIGNED: a reviewer's outcome label in review_ledger/texts/conformance_KEYSTONE1_0_KEYSTONE1_REVIEW.md.
+MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED "
 for id in $(grep -rhoE '\bM-[A-Z0-9-]+\b' ../conformance/ ../Audit/ 2>/dev/null | sort -u); do
+  case "$MISFIT_LABEL_ALLOW" in *" $id "*) continue;; esac
   echo "$reg_ids" | grep -qx "$id" || { reg_fail=1; echo "  ghost misfit citation: $id"; }
 done
 [ "$reg_fail" -eq 0 ] && ok "misfit registry: unique ids, no ghost citations" \

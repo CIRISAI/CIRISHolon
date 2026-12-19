@@ -1,0 +1,52 @@
+record	quote	file	line
+harvest.omega.join_uncert1.k_join	K_join = 3.335502e65, N_meas = 1.026028e61, r0 = 1.92861	conformance/omega/JOIN_UNCERT1_RUN.txt	1
+harvest.omega.join_uncert1.u0	U0 (instrument check): r0 = 1.92861 (staked 1.9286 +- 0.0001), N_meas = 1.026028e61 (staked 1.026028e61): holds	conformance/omega/JOIN_UNCERT1_RUN.txt	2
+harvest.omega.join_uncert1.u1	U1 (instrument check): holds	conformance/omega/JOIN_UNCERT1_RUN.txt	8
+harvest.omega.join_uncert1.u1	d ln r / d ln y  : numeric -2.956522, paper -2.956522: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	4
+harvest.omega.join_uncert1.u1	d ln r / d ln d  : numeric -1.739130, paper -1.739130: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	5
+harvest.omega.join_uncert1.u1	d ln r / d ln eta: numeric +1.739130, paper +1.739130: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	6
+harvest.omega.join_uncert1.u1	d ln r / d ln c  : numeric -1.478261, paper -1.478261: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	7
+harvest.omega.join_uncert1.p1	P1 (instrument check; y's power reversed in sign): U1 test on y FAILS (must FAIL, so the plant is caught)	conformance/omega/JOIN_UNCERT1_RUN.txt	9
+harvest.omega.join_uncert1.spread_lower_bound	c, the exponent, K, v held fixed, so the spread is a lower bound (with c at 15 % the linear width would be 0.56)	conformance/omega/JOIN_UNCERT1_RUN.txt	10
+harvest.omega.join_uncert1.spread_lower_bound	`c` is held fixed, so the spread is a lower bound: with `c` at `15 %` the linear width would be `0.56`.	conformance/omega/JOIN_UNCERT1_STAKE.md	31
+harvest.omega.join_uncert1.v_rounding	v = 174 is rounded: 246.2197/sqrt 2 = 174.10 shifts r by -0.23 %	conformance/omega/JOIN_UNCERT1_RUN.txt	10
+harvest.omega.join_uncert1.sample	sample: 100000 draws kept, 0 discarded	conformance/omega/JOIN_UNCERT1_RUN.txt	11
+harvest.omega.join_uncert1.percentiles	r: p16 = 1.2076, median = 1.9748, p84 = 3.4095; mean ln r = +0.71011 (ln r0 = +0.65680)	conformance/omega/JOIN_UNCERT1_RUN.txt	12
+harvest.omega.join_uncert1.fraction	fraction in [1/2, 2] = 0.50848 +- 0.00158 (standard error); below 1/2 = 0.00113; above 2 = 0.49039	conformance/omega/JOIN_UNCERT1_RUN.txt	13
+harvest.omega.join_uncert1.fraction	It lies in `[1/2, 2]` in `0.5085 ± 0.0016` of 100,000	conformance/ARITH1_RESULTS.md	12
+harvest.omega.join_uncert1.sweep_10	sigma_y = sigma_d = 0.10: half-width of ln r 0.3432, median 1.9493, fraction in band 0.5301	conformance/omega/JOIN_UNCERT1_RUN.txt	16
+harvest.omega.join_uncert1.sweep_20	sigma_y = sigma_d = 0.20: half-width of ln r 0.7009, median 2.0107, fraction in band 0.4866	conformance/omega/JOIN_UNCERT1_RUN.txt	18
+harvest.omega.join_uncert1.u2	U2: sampled half-width of ln r 0.5190, linear 0.5147, ratio 1.0082: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	19
+harvest.omega.join_uncert1.u2	sigma_y = sigma_d = 0.15: half-width of ln r 0.5190, median 1.9748, fraction in band 0.5085	conformance/omega/JOIN_UNCERT1_RUN.txt	17
+harvest.omega.join_uncert1.linear_fraction	linear normal fraction from the width (printed, not staked): 0.5238	conformance/omega/JOIN_UNCERT1_RUN.txt	20
+harvest.omega.join_uncert1.u3	U3: sampled fraction 0.5085, nonlinear paper figure 0.505, difference 0.0035 (bar 0.02): holds	conformance/omega/JOIN_UNCERT1_RUN.txt	21
+harvest.omega.join_uncert1.u4	U4: median / r0 = 1.0239: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	22
+harvest.omega.join_uncert1.p2	U2 against it FAILS (must FAIL), U3 against it FAILS (must FAIL): plant caught	conformance/omega/JOIN_UNCERT1_RUN.txt	24
+harvest.omega.join_uncert1.p2	P2 (feedback sign wrong): exponents a = 0.596491, b = 0.701754; linear width 0.2079; fraction from it 0.5694	conformance/omega/JOIN_UNCERT1_RUN.txt	23
+harvest.omega.join_uncert1.branch	B4: all hold. R-half: the band holds in about half of the draws (fraction 0.5085)	conformance/omega/JOIN_UNCERT1_RUN.txt	26
+harvest.omega.join_uncert1.branch	reading: R-half: the band holds in about half of the draws (fraction 0.5085 +- 0.0016), conditional on the placeholder widths	conformance/omega/JOIN_UNCERT1_RUN.txt	14
+harvest.omega.join_uncert1.branch	Branch B4, every check holding.	conformance/ARITH1_RESULTS.md	10
+harvest.omega.join_uncert1.holds_half	**The horizon result holds in about half of the draws.**	conformance/ARITH1_RESULTS.md	15
+harvest.omega.join_uncert1.bracket_factor	and the inputs' bracket is a factor `1.67`.	conformance/ARITH1_RESULTS.md	16
+harvest.omega.join_uncert1.measured_inputs_one_percent	`Omega_Lambda`) contribute `1 %`; the spread is the model's.	conformance/ARITH1_RESULTS.md	17
+harvest.omega.join_uncert1.measured_inputs_one_percent	The measured inputs (the matter excess, `H0`,	conformance/ARITH1_RESULTS.md	16
+harvest.omega.join_uncert1.owed_widths	CONDITIONAL on placeholder sigma_y = sigma_d = 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement)	conformance/omega/JOIN_UNCERT1_RUN.txt	10
+harvest.omega.join_uncert1.owed_widths	Measured widths for the two inputs in place of the 15 %.	STEELMAN.md	932
+harvest.omega.join_uncert1.owed_fixed_inputs	c, the exponent, K, v held fixed	conformance/omega/JOIN_UNCERT1_RUN.txt	10
+harvest.omega.join_uncert1.owed_fixed_inputs	uncertainty to be opened at its source (Garbrecht, Glowna, Schwaller, arXiv:1303.5498); held fixed	conformance/omega/JOIN_UNCERT1_STAKE.md	26
+harvest.omega.join_uncert1.owed_fixed_inputs	uncertainty to be opened (unmeasured at washout 2.864); held fixed	conformance/omega/JOIN_UNCERT1_STAKE.md	28
+harvest.omega.join_uncert1.owed_fixed_inputs	uncertainty to be opened at its source; held fixed	conformance/omega/JOIN_UNCERT1_STAKE.md	29
+harvest.omega.join_uncert1.measured_inputs_share	The measured inputs (the matter excess, `H0`,	conformance/ARITH1_RESULTS.md	16
+harvest.omega.join_uncert1.measured_inputs_share	`Omega_Lambda`) contribute `1 %`; the spread is the model's.	conformance/ARITH1_RESULTS.md	17
+harvest.omega.join_uncert1.measured_inputs_share	The terms are `0.4435`, `0.2609`, `0.0114`, `0.0080`, `0.0053`.	conformance/omega/JOIN_UNCERT1_STAKE.md	40
+harvest.omega.join_uncert1.measured_inputs_share	eta_B (0.65 %): width of ln r 0.0114, a factor 1.011; N_meas (Planck 2018, SOURCES1.md; r goes as H0 Omega_Lambda^(1/2)) 0.96 % independent	conformance/UNCERT_TABLE1_RUN.txt	102
+harvest.omega.join_uncert1.bracket_factor_writeup	and the inputs' bracket is a factor `1.67`.	conformance/ARITH1_RESULTS.md	16
+harvest.omega.join_uncert1.bracket_factor_writeup	U2: sampled half-width of ln r 0.5190, linear 0.5147, ratio 1.0082: holds	conformance/omega/JOIN_UNCERT1_RUN.txt	19
+harvest.omega.join_uncert1.bracket_factor_writeup	width of ln r 0.5145, a factor 1.673 at one sigma (total 0.5146); sampled in JOIN_UNCERT1	conformance/UNCERT_TABLE1_RUN.txt	103
+harvest.omega.join_uncert1.owed_fixed_inputs_2	c, the exponent, K, v held fixed	conformance/omega/JOIN_UNCERT1_RUN.txt	10
+harvest.omega.join_uncert1.owed_fixed_inputs_2	uncertainty to be opened at its source (Garbrecht, Glowna, Schwaller, arXiv:1303.5498); held fixed	conformance/omega/JOIN_UNCERT1_STAKE.md	26
+harvest.omega.join_uncert1.owed_fixed_inputs_2	uncertainty to be opened (unmeasured at washout 2.864); held fixed	conformance/omega/JOIN_UNCERT1_STAKE.md	28
+harvest.omega.join_uncert1.owed_fixed_inputs_2	| `K`, `v`, `g*`, `h`, the walk's coefficient | `2.864`, `174`, `228.75`, `25.1067` | uncertainty to be opened at its source; held fixed |	conformance/omega/JOIN_UNCERT1_STAKE.md	29
+harvest.omega.join_uncert1.owed_fixed_inputs_2	It does not open `c`, `H0`, `Omega_Lambda`, the exponent or the walk's own coefficient, and it does not re-run the walk per draw.	conformance/omega/JOIN_UNCERT1_STAKE.md	63
+harvest.omega.join_uncert1.owed_susy_c	the supersymmetric `c` is unretrieved and gives the row `2c` there, outside this campaign	conformance/omega/JOIN_UNCERT1_STAKE.md	26
+harvest.omega.join_uncert1.centre_ln_r	numeric ln r at the centre = 0.656800 (ln r0 = 0.656800)	conformance/omega/JOIN_UNCERT1_RUN.txt	3

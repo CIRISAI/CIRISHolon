@@ -1,0 +1,731 @@
+ref	what	check	by	result	standing	why	limit
+conformance.unify.rca_n_walker.s4_2	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_n_walker.s4_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_n_walker.s4_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_n_walker.json: matches the store file			
+conformance.unify.rca_n_walker.s4_2	study record	ground place (source)	code	conformance/unify/RCA_N_WALKER_RESULTS.md:90 exists at fd430a56 and in the worktree			
+conformance.unify.rca_n_walker.s4_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_n_walker.s4_2	study record	on a disputed list	code	no			
+conformance.unify.rca_n_walker.s4_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_n_walker.s4_2	study record	tied to tasks	code	none			
+conformance.unify.rca_n_walker.s4_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_n_walker.s4_2	study record	report digest	code	conformance/unify/RCA_N_WALKER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_n_walker.s4_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_n_walker.s4_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	triple_invisible is arithmetic on n(n-1)(n-2)/6; it shows a term pair tests cannot see, not that the term is there or not; checker: pending (file_not_held)
+conformance.unify.rca_n_walker.s4	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_n_walker.s4	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_n_walker.s4	study record	ground digest (run)	code	experiments/conformance.unify.rca_n_walker.json: matches the store file			
+conformance.unify.rca_n_walker.s4	study record	ground place (source)	code	conformance/unify/RCA_N_WALKER_RESULTS.md:95 exists at fd430a56 and in the worktree			
+conformance.unify.rca_n_walker.s4	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_n_walker.s4	study record	on a disputed list	code	no			
+conformance.unify.rca_n_walker.s4	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_n_walker.s4	study record	tied to tasks	code	A9 as test			
+conformance.unify.rca_n_walker.s4	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_n_walker.s4	study record	report digest	code	conformance/unify/RCA_N_WALKER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_n_walker.s4	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_n_walker.s4	study record	number 4.52e-16 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 49			
+conformance.unify.rca_n_walker.s4	study record	kept file still holds 4.52e-16	code	conformance/unify/rca_gauge_cone1/contact.out line 49 holds 4.518280359883027e-16			
+conformance.unify.rca_n_walker.s4	study record	number 0.09419 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 50			
+conformance.unify.rca_n_walker.s4	study record	kept file still holds 0.09419	code	conformance/unify/rca_gauge_cone1/contact.out line 50 holds 0.09419454358300793			
+conformance.unify.rca_n_walker.s4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	tests the computation of the pair-additive extension against a Taylor exponential of the same generator; cannot see a three-body term; checker: pending (file_not_held); no plan sealed before the read (unsealed number)
+conformance.unify.rca_n_walker.s1_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_n_walker.s1_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_n_walker.s1_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_n_walker.json: matches the store file			
+conformance.unify.rca_n_walker.s1_3	study record	ground place (source)	code	conformance/unify/RCA_N_WALKER_RESULTS.md:15 exists at fd430a56 and in the worktree			
+conformance.unify.rca_n_walker.s1_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_n_walker.s1_3	study record	on a disputed list	code	no			
+conformance.unify.rca_n_walker.s1_3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_n_walker.s1_3	study record	tied to tasks	code	none			
+conformance.unify.rca_n_walker.s1_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_n_walker.s1_3	study record	report digest	code	conformance/unify/RCA_N_WALKER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_n_walker.s1_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_n_walker.s1_3	study record	number 2.20e-17 in a kept file (traced.tsv)	code	found only beside in conformance/unify/hand1_runs/stage1_d2_list0_trans.txt line 267			
+conformance.unify.rca_n_walker.s1_3	study record	number 3.35e-16 in a kept file (traced.tsv)	code	NOT FOUND in a kept file			
+conformance.unify.rca_n_walker.s1_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	consistency of the assumed pair-sum with itself at occupancy three; checker: pending (file_not_held); no plan sealed before the read (unsealed number); 2.20e-17: found only beside; 3.35e-16: NOT FOUND in a kept file
+conformance.unify.rca_collective1.s1_2	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_collective1.s1_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_collective1.s1_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_collective1.json: matches the store file			
+conformance.unify.rca_collective1.s1_2	study record	ground place (source)	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md:35 exists at fd430a56 and in the worktree			
+conformance.unify.rca_collective1.s1_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_collective1.s1_2	study record	on a disputed list	code	no			
+conformance.unify.rca_collective1.s1_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_collective1.s1_2	study record	tied to tasks	code	none			
+conformance.unify.rca_collective1.s1_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_collective1.s1_2	study record	report digest	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_collective1.s1_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_collective1.s1_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the occupation fold is a quotient on a symmetric product state, not a choice of statistics; checker: pending (file_not_held)
+conformance.unify.rca_collective1.s0	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_collective1.s0	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_collective1.s0	study record	ground digest (run)	code	experiments/conformance.unify.rca_collective1.json: matches the store file			
+conformance.unify.rca_collective1.s0	study record	ground place (source)	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md:6 exists at fd430a56 and in the worktree			
+conformance.unify.rca_collective1.s0	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_collective1.s0	study record	on a disputed list	code	holon_uses/again/disputed.tsv: tie to task A4; second look mend; refused again by check; waits for a person			
+conformance.unify.rca_collective1.s0	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_collective1.s0	study record	tied to tasks	code	A4 as background, A6 as test			
+conformance.unify.rca_collective1.s0	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_collective1.s0	study record	report digest	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_collective1.s0	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_collective1.s0	study record	number 3.41e-13 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/collective.out line 1			
+conformance.unify.rca_collective1.s0	study record	kept file still holds 3.41e-13	code	conformance/unify/rca_gauge_cone1/collective.out line 1 holds 3.410605131648481e-13			
+conformance.unify.rca_collective1.s0	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	report gives no L or beats; said again in papers.iv.s2_3 without a repeats link; checker: pending (file_not_held); its tie to A4 is disputed (not a tie this work uses); no plan sealed before the read (unsealed number)
+conformance.unify.rca_collective1.s3_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_collective1.s3_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_collective1.s3_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_collective1.json: matches the store file			
+conformance.unify.rca_collective1.s3_2	study record	ground place (source)	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md:126 exists at fd430a56 and in the worktree			
+conformance.unify.rca_collective1.s3_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_collective1.s3_2	study record	on a disputed list	code	no			
+conformance.unify.rca_collective1.s3_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_collective1.s3_2	study record	tied to tasks	code	none			
+conformance.unify.rca_collective1.s3_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_collective1.s3_2	study record	report digest	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_collective1.s3_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_collective1.s3_2	study record	number 31,008 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/collective.out line 16			
+conformance.unify.rca_collective1.s3_2	study record	kept file still holds 31,008	code	conformance/unify/rca_gauge_cone1/collective.out line 16 holds 31008			
+conformance.unify.rca_collective1.s3_2	study record	number 2,097,152 in a kept file (traced.tsv)	code	found only beside in conformance/unify/hand6_runs/READ_LADDER.txt line 14			
+conformance.unify.rca_collective1.s3_2	study record	number 187,056 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/collective.out line 24			
+conformance.unify.rca_collective1.s3_2	study record	kept file still holds 187,056	code	conformance/unify/rca_gauge_cone1/collective.out line 24 holds 187056			
+conformance.unify.rca_collective1.s3_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a count of state sizes only; checker: pending (file_not_held); no plan sealed before the read (unsealed number); 2,097,152: found only beside
+conformance.unify.rca_collective1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_collective1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_collective1.s1	study record	ground digest (run)	code	experiments/conformance.unify.rca_collective1.json: matches the store file			
+conformance.unify.rca_collective1.s1	study record	ground place (source)	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md:54 exists at fd430a56 and in the worktree			
+conformance.unify.rca_collective1.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_collective1.s1	study record	on a disputed list	code	no			
+conformance.unify.rca_collective1.s1	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_collective1.s1	study record	tied to tasks	code	A4 as lesson, A6 as lesson			
+conformance.unify.rca_collective1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_collective1.s1	study record	report digest	code	conformance/unify/RCA_COLLECTIVE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_collective1.s1	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_collective1.s1	study record	number 8.338 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/collective.out line 5			
+conformance.unify.rca_collective1.s1	study record	kept file still holds 8.338	code	conformance/unify/rca_gauge_cone1/collective.out line 5 holds 8.338369784668856			
+conformance.unify.rca_collective1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	two beats, three walkers; checker: pending (file_not_held); no plan sealed before the read (unsealed number)
+conformance.unify.rca_contact_tier.s0	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_contact_tier.s0	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_contact_tier.s0	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file			
+conformance.unify.rca_contact_tier.s0	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:4 exists at fd430a56 and in the worktree			
+conformance.unify.rca_contact_tier.s0	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_contact_tier.s0	study record	on a disputed list	code	no			
+conformance.unify.rca_contact_tier.s0	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_contact_tier.s0	study record	tied to tasks	code	none			
+conformance.unify.rca_contact_tier.s0	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_contact_tier.s0	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_contact_tier.s0	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_contact_tier.s0	study record	number 0.0218073 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 13			
+conformance.unify.rca_contact_tier.s0	study record	kept file still holds 0.0218073	code	conformance/unify/rca_gauge_cone1/contact.out line 13 holds 0.021807283568078147			
+conformance.unify.rca_contact_tier.s0	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	two distinguishable walkers only, L=4; said again in papers.iv.s4_3; checker: pending (file_not_held); no plan sealed before the read (unsealed number)
+conformance.unify.rca_contact_tier.s4_3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_contact_tier.s4_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_contact_tier.s4_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file			
+conformance.unify.rca_contact_tier.s4_3	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:100 exists at fd430a56 and in the worktree			
+conformance.unify.rca_contact_tier.s4_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_contact_tier.s4_3	study record	on a disputed list	code	no			
+conformance.unify.rca_contact_tier.s4_3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.rca_contact_tier.s4_3	study record	tied to tasks	code	none			
+conformance.unify.rca_contact_tier.s4_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_contact_tier.s4_3	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_contact_tier.s4_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_contact_tier.s4_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a scope conclusion; checker: pending (file_not_held)
+conformance.unify.rca_contact_tier.s0_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_contact_tier.s0_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_contact_tier.s0_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_contact_tier.json: matches the store file			
+conformance.unify.rca_contact_tier.s0_2	study record	ground place (source)	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md:25 exists at fd430a56 and in the worktree			
+conformance.unify.rca_contact_tier.s0_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_contact_tier.s0_2	study record	on a disputed list	code	no			
+conformance.unify.rca_contact_tier.s0_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_contact_tier.s0_2	study record	tied to tasks	code	none			
+conformance.unify.rca_contact_tier.s0_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_contact_tier.s0_2	study record	report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_contact_tier.s0_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_contact_tier.s0_2	study record	number 1.44e-17 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 22			
+conformance.unify.rca_contact_tier.s0_2	study record	kept file still holds 1.44e-17	code	conformance/unify/rca_gauge_cone1/contact.out line 22 holds 1.4357391453888702e-17			
+conformance.unify.rca_contact_tier.s0_2	study record	number 9.77e-15 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/contact.out line 39			
+conformance.unify.rca_contact_tier.s0_2	study record	kept file still holds 9.77e-15	code	conformance/unify/rca_gauge_cone1/contact.out line 39 holds 9.769962616701378e-15			
+conformance.unify.rca_contact_tier.s0_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	floating-point comparison against a JS referee, not bitwise; checker: pending (file_not_held); no plan sealed before the read (unsealed number)
+conformance.unify.rca_cluster.s3_5	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_cluster.s3_5	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_cluster.s3_5	study record	ground digest (run)	code	experiments/conformance.unify.rca_cluster.json: matches the store file			
+conformance.unify.rca_cluster.s3_5	study record	ground place (source)	code	conformance/unify/RCA_CLUSTER_RESULTS.md:115 exists at fd430a56 and in the worktree			
+conformance.unify.rca_cluster.s3_5	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_cluster.s3_5	study record	on a disputed list	code	no			
+conformance.unify.rca_cluster.s3_5	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_cluster.s3_5	study record	tied to tasks	code	A6 as limit			
+conformance.unify.rca_cluster.s3_5	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_cluster.s3_5	study record	report digest	code	conformance/unify/RCA_CLUSTER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_cluster.s3_5	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_cluster.s3_5	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a scope conclusion; checker: pending (file_not_held)
+conformance.unify.rca_cluster.s2_4	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.rca_cluster.s2_4	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_cluster.s2_4	study record	ground digest (run)	code	experiments/conformance.unify.rca_cluster.json: matches the store file			
+conformance.unify.rca_cluster.s2_4	study record	ground place (source)	code	conformance/unify/RCA_CLUSTER_RESULTS.md:87 exists at fd430a56 and in the worktree			
+conformance.unify.rca_cluster.s2_4	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_cluster.s2_4	study record	on a disputed list	code	no			
+conformance.unify.rca_cluster.s2_4	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_cluster.s2_4	study record	tied to tasks	code	A6 as background			
+conformance.unify.rca_cluster.s2_4	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_cluster.s2_4	study record	report digest	code	conformance/unify/RCA_CLUSTER_RESULTS.md: matches (worktree)			
+conformance.unify.rca_cluster.s2_4	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_cluster.s2_4	study record	number 0.002592 in a kept file (traced.tsv)	code	found in conformance/unify/rca_gauge_cone1/clusters.out line 19			
+conformance.unify.rca_cluster.s2_4	study record	kept file still holds 0.002592	code	conformance/unify/rca_gauge_cone1/clusters.out line 19 holds 0.0025916008671478252			
+conformance.unify.rca_cluster.s2_4	study record	number 0.05108 in a kept file (traced.tsv)	code	found only beside in conformance/unify/higgs2_runs/READ_raw_1.txt line 537			
+conformance.unify.rca_cluster.s2_4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	N=3, L=4, under the assumed pair-sum; checker: pending (file_not_held); no plan sealed before the read (unsealed number); 0.05108: found only beside
+conformance.unify.rca_kernel_bridges.s1	study record	record is in a store	code	holon-documents; kind fact, strength measured, held reported			
+conformance.unify.rca_kernel_bridges.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_kernel_bridges.s1	study record	ground digest (run)	code	experiments/conformance.unify.rca_kernel_bridges.json: matches the store file			
+conformance.unify.rca_kernel_bridges.s1	study record	ground place (source)	code	conformance/unify/RCA_KERNEL_BRIDGES.md:21 exists at fd430a56 and in the worktree			
+conformance.unify.rca_kernel_bridges.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_kernel_bridges.s1	study record	on a disputed list	code	no			
+conformance.unify.rca_kernel_bridges.s1	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_kernel_bridges.s1	study record	tied to tasks	code	none			
+conformance.unify.rca_kernel_bridges.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_kernel_bridges.s1	study record	report digest	code	conformance/unify/RCA_KERNEL_BRIDGES.md: matches (worktree)			
+conformance.unify.rca_kernel_bridges.s1	study record	bank row	code	no bank row			
+conformance.unify.rca_kernel_bridges.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a reading of 20_encounter_simd.wat; document store; checker: pending (file_not_held)
+conformance.unify.rca_causal_check.s0	study record	record is in a store	code	holon-documents; kind conclusion, strength open, held reported			
+conformance.unify.rca_causal_check.s0	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_causal_check.s0	study record	ground digest (run)	code	experiments/conformance.unify.rca_causal_check.json: matches the store file			
+conformance.unify.rca_causal_check.s0	study record	ground place (source)	code	conformance/unify/RCA_CAUSAL_CHECK.md:3 exists at fd430a56 and in the worktree			
+conformance.unify.rca_causal_check.s0	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_causal_check.s0	study record	on a disputed list	code	holon_documents_uses/again/disputed.tsv: tie to task F9; second look stand; refused again by check; waits for a person			
+conformance.unify.rca_causal_check.s0	study record	on a disputed list	code	holon_documents_uses/again/disputed.tsv: tie to task A7; second look mend; refused again by check; waits for a person			
+conformance.unify.rca_causal_check.s0	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_causal_check.s0	study record	tied to tasks	code	A11 as limit, A12 as limit, A13 as limit, A6 as test, A7 as background, A8 as test, B7 as limit, B8 as limit, F9 as test			
+conformance.unify.rca_causal_check.s0	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_causal_check.s0	study record	report digest	code	conformance/unify/RCA_CAUSAL_CHECK.md: matches (worktree)			
+conformance.unify.rca_causal_check.s0	study record	bank row	code	no bank row			
+conformance.unify.rca_causal_check.s0	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	gives no run results; document store; checker: pending (file_not_held); its tie to F9 is disputed (not a tie this work uses); its tie to A7 is disputed (not a tie this work uses)
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	record is in a store	code	holon-documents; kind conclusion, strength open, held reported			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	ground digest (run)	code	experiments/conformance.unify.rca_gauge_cone1_obstruction.json: matches the store file			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	ground place (source)	code	conformance/unify/RCA_GAUGE_CONE1_OBSTRUCTION.md:75 exists at fd430a56 and in the worktree			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	on a disputed list	code	no			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	tied to tasks	code	B6 as premise			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	report digest	code	conformance/unify/RCA_GAUGE_CONE1_OBSTRUCTION.md: matches (worktree)			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	bank row	code	no bank row			
+conformance.unify.rca_gauge_cone1_obstruction.s3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	document store, no bank row; checker: pending (file_not_held)
+conformance.unify.rca_gauge_cone1.s0_2	study record	record is in a store	code	holon; kind conclusion, strength measured, held reported			
+conformance.unify.rca_gauge_cone1.s0_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_gauge_cone1.s0_2	study record	ground digest (run)	code	experiments/conformance.unify.rca_gauge_cone1.json: matches the store file			
+conformance.unify.rca_gauge_cone1.s0_2	study record	ground place (source)	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:8 exists at fd430a56 and in the worktree			
+conformance.unify.rca_gauge_cone1.s0_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_gauge_cone1.s0_2	study record	on a disputed list	code	no			
+conformance.unify.rca_gauge_cone1.s0_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.rca_gauge_cone1.s0_2	study record	tied to tasks	code	A10 as limit, A14 as limit, B15 as limit, B5 as limit, B6 as premise			
+conformance.unify.rca_gauge_cone1.s0_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_gauge_cone1.s0_2	study record	report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_gauge_cone1.s0_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_gauge_cone1.s0_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md f349de5c -> report cfee0519: yes			
+conformance.unify.rca_gauge_cone1.s0_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md bd1a8673 -> report cfee0519: yes			
+conformance.unify.rca_gauge_cone1.s0_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md 0ffa225c -> report cfee0519: NO			
+conformance.unify.rca_gauge_cone1.s0_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	equal-copy sector; G-GC2 missed; checker: pending (file_not_held); no plan sealed before the read (unsealed number); conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md was not frozen before the report
+conformance.unify.word_cost.s7	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.word_cost.s7	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.word_cost.s7	study record	ground digest (run)	code	experiments/conformance.unify.word_cost.json: matches the store file			
+conformance.unify.word_cost.s7	study record	ground place (source)	code	conformance/unify/WORD_COST_RESULTS.md:162 exists at fd430a56 and in the worktree			
+conformance.unify.word_cost.s7	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.word_cost.s7	study record	on a disputed list	code	no			
+conformance.unify.word_cost.s7	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.word_cost.s7	study record	tied to tasks	code	A10 as premise, A14 as premise			
+conformance.unify.word_cost.s7	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.word_cost.s7	study record	report digest	code	conformance/unify/WORD_COST_RESULTS.md: matches (worktree)			
+conformance.unify.word_cost.s7	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.unify.word_cost.s7	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued from the record on the one-body walk; checker: pending (file_not_held)
+conformance.unify.relational_return_algebra1.s2_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.relational_return_algebra1.s2_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.relational_return_algebra1.s2_2	study record	ground digest (run)	code	experiments/conformance.unify.relational_return_algebra1.json: matches the store file			
+conformance.unify.relational_return_algebra1.s2_2	study record	ground place (source)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md:24 exists at fd430a56 and in the worktree			
+conformance.unify.relational_return_algebra1.s2_2	study record	comparison (sealed, match)	code	Branch FAIL-SUPERSELECTION (PAIR_B): sealed before, state scored, match met (at most), effect found			
+conformance.unify.relational_return_algebra1.s2_2	study record	comparison stake digest	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md: matches at worktree and origin/main			
+conformance.unify.relational_return_algebra1.s2_2	study record	freeze commit is an ancestor of the result commit	code	4fc0987a (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md) -> f351efc3: yes			
+conformance.unify.relational_return_algebra1.s2_2	study record	on a disputed list	code	no			
+conformance.unify.relational_return_algebra1.s2_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.relational_return_algebra1.s2_2	study record	tied to tasks	code	none			
+conformance.unify.relational_return_algebra1.s2_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.relational_return_algebra1.s2_2	study record	report digest	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md: matches (worktree)			
+conformance.unify.relational_return_algebra1.s2_2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.relational_return_algebra1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md 73f7d46c -> report f351efc3: yes			
+conformance.unify.relational_return_algebra1.s2_2	study record	number 5.751e-11 in a kept file (traced.tsv)	code	NOT FOUND in a kept file			
+conformance.unify.relational_return_algebra1.s2_2	study record	number 1.752e-11 in a kept file (traced.tsv)	code	NOT FOUND in a kept file			
+conformance.unify.relational_return_algebra1.s2_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	two walkers, charges set by hand, L=6; Amendment 1 changed a gate norm; checker: pending (file_not_held); 5.751e-11: NOT FOUND in a kept file; 1.752e-11: NOT FOUND in a kept file
+conformance.unify.relational_return_algebra1.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.relational_return_algebra1.s2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.relational_return_algebra1.s2	study record	ground digest (run)	code	experiments/conformance.unify.relational_return_algebra1.json: matches the store file			
+conformance.unify.relational_return_algebra1.s2	study record	ground place (source)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md:22 exists at fd430a56 and in the worktree			
+conformance.unify.relational_return_algebra1.s2	study record	comparison (sealed, match)	code	Branch PASS-MIX-NO-CP (PAIR_A): sealed before, state scored, match met (at most), effect found			
+conformance.unify.relational_return_algebra1.s2	study record	comparison stake digest	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md: matches at worktree and origin/main			
+conformance.unify.relational_return_algebra1.s2	study record	freeze commit is an ancestor of the result commit	code	4fc0987a (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md) -> f351efc3: yes			
+conformance.unify.relational_return_algebra1.s2	study record	on a disputed list	code	no			
+conformance.unify.relational_return_algebra1.s2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.relational_return_algebra1.s2	study record	tied to tasks	code	none			
+conformance.unify.relational_return_algebra1.s2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.relational_return_algebra1.s2	study record	report digest	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md: matches (worktree)			
+conformance.unify.relational_return_algebra1.s2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.relational_return_algebra1.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md 73f7d46c -> report f351efc3: yes			
+conformance.unify.relational_return_algebra1.s2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	two walkers, PAIR_A; checker: pending (file_not_held)
+conformance.unify.relational_return_algebra1.s3_3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.relational_return_algebra1.s3_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.relational_return_algebra1.s3_3	study record	ground digest (run)	code	experiments/conformance.unify.relational_return_algebra1.json: matches the store file			
+conformance.unify.relational_return_algebra1.s3_3	study record	ground place (source)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md:32 exists at fd430a56 and in the worktree			
+conformance.unify.relational_return_algebra1.s3_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.relational_return_algebra1.s3_3	study record	on a disputed list	code	no			
+conformance.unify.relational_return_algebra1.s3_3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.relational_return_algebra1.s3_3	study record	tied to tasks	code	none			
+conformance.unify.relational_return_algebra1.s3_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.relational_return_algebra1.s3_3	study record	report digest	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md: matches (worktree)			
+conformance.unify.relational_return_algebra1.s3_3	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.relational_return_algebra1.s3_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md 73f7d46c -> report f351efc3: yes			
+conformance.unify.relational_return_algebra1.s3_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued, no scaling fit; checker: pending (file_not_held)
+conformance.unify.effective_cone1.s6_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.effective_cone1.s6_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.effective_cone1.s6_2	study record	ground digest (run)	code	experiments/conformance.unify.effective_cone1.json: matches the store file			
+conformance.unify.effective_cone1.s6_2	study record	ground place (source)	code	conformance/unify/EFFECTIVE_CONE1_RESULTS.md:61 exists at fd430a56 and in the worktree			
+conformance.unify.effective_cone1.s6_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.effective_cone1.s6_2	study record	on a disputed list	code	no			
+conformance.unify.effective_cone1.s6_2	study record	links (qualifies, corrects, contradicts)	code	conformance.unify.effective_cone2.s2_3 qualifies conformance.unify.effective_cone1.s6_2; conformance.unify.effective_cone2.s3 qualifies conformance.unify.effective_cone1.s6_2; conformance.unify.effective_cone2.s3_2 qualifies conformance.unify.effective_cone1.s6_2; conformance.unify.effective_cone2.s3_3 qualifies conformance.unify.effective_cone1.s6_2			
+conformance.unify.effective_cone1.s6_2	study record	tied to tasks	code	none			
+conformance.unify.effective_cone1.s6_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.effective_cone1.s6_2	study record	report digest	code	conformance/unify/EFFECTIVE_CONE1_RESULTS.md: matches (worktree)			
+conformance.unify.effective_cone1.s6_2	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.effective_cone1.s6_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/EFFECTIVE_CONE1_STAKE.md 73f7d46c -> report f351efc3: yes			
+conformance.unify.effective_cone1.s6_2	study record	number 0.7545 in a kept file (traced.tsv)	code	found only beside in conformance/unify/carry_wall1_runs/floors.tsv line 326			
+conformance.unify.effective_cone1.s6_2	study record	number 0.7605 in a kept file (traced.tsv)	code	found only beside in conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt line 16			
+conformance.unify.effective_cone1.s6_2	study record	number 0.79 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.effective_cone1.s6_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	read under Amendment 2, made after the unamended run was NOT-READ; coupling chosen by hand; checker: pending (file_not_held); qualifies by conformance.unify.effective_cone2.s2_3; qualifies by conformance.unify.effective_cone2.s3; qualifies by conformance.unify.effective_cone2.s3_2; qualifies by conformance.unify.effective_cone2.s3_3; 0.7545: found only beside; 0.7605: found only beside; 0.79: not looked for by the tracer
+conformance.crystal.fermion0.s5	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.crystal.fermion0.s5	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.crystal.fermion0.s5	study record	ground digest (run)	code	experiments/conformance.crystal.fermion0.json: matches the store file			
+conformance.crystal.fermion0.s5	study record	ground place (source)	code	conformance/crystal/FERMION0_RESULTS.md:93 exists at fd430a56 and in the worktree			
+conformance.crystal.fermion0.s5	study record	comparison (sealed, match)	code	none on record			
+conformance.crystal.fermion0.s5	study record	on a disputed list	code	no			
+conformance.crystal.fermion0.s5	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.crystal.fermion0.s5	study record	tied to tasks	code	none			
+conformance.crystal.fermion0.s5	study record	experiment run again	code	no: it has not been run again here			
+conformance.crystal.fermion0.s5	study record	report digest	code	conformance/crystal/FERMION0_RESULTS.md: matches (worktree)			
+conformance.crystal.fermion0.s5	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.crystal.fermion0.s5	study record	plan frozen before the report (git ancestry)	code	conformance/crystal/FERMION0_PREREG.md 7d8734bd -> report c32a26db: yes			
+conformance.crystal.fermion0.s5	study record	plan frozen before the report (git ancestry)	code	conformance/crystal/FERMION0_AMENDMENT_1.md 9b8a40fd -> report c32a26db: yes			
+conformance.crystal.fermion0.s5	study record	plan frozen before the report (git ancestry)	code	conformance/crystal/FERMION0_AMENDMENT_2.md 9d00b20a -> report c32a26db: yes			
+conformance.crystal.fermion0.s5	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	another substrate (toric code, L=12); not evidence about the walk; checker: pending (file_not_held)
+conformance.atomworld.carrier_v2.s12	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.atomworld.carrier_v2.s12	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.atomworld.carrier_v2.s12	study record	ground digest (run)	code	experiments/conformance.atomworld.carrier_v2.json: matches the store file			
+conformance.atomworld.carrier_v2.s12	study record	ground place (source)	code	conformance/atomworld/CARRIER_V2_RESULTS.md:163 exists at fd430a56 and in the worktree			
+conformance.atomworld.carrier_v2.s12	study record	comparison (sealed, match)	code	none on record			
+conformance.atomworld.carrier_v2.s12	study record	on a disputed list	code	no			
+conformance.atomworld.carrier_v2.s12	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.atomworld.carrier_v2.s12	study record	tied to tasks	code	A9 as premise			
+conformance.atomworld.carrier_v2.s12	study record	experiment run again	code	no: it has not been run again here			
+conformance.atomworld.carrier_v2.s12	study record	report digest	code	conformance/atomworld/CARRIER_V2_RESULTS.md: matches (worktree)			
+conformance.atomworld.carrier_v2.s12	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.atomworld.carrier_v2.s12	study record	plan frozen before the report (git ancestry)	code	conformance/atomworld/CARRIER_V2_PREREG.md 7bd3df06 -> report c4245bf9: yes			
+conformance.atomworld.carrier_v2.s12	study record	plan frozen before the report (git ancestry)	code	conformance/atomworld/CARRIER_V2_AMENDMENT_1.md f6240aa4 -> report c4245bf9: NO			
+conformance.atomworld.carrier_v2.s12	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	another field (a file format); not a premise for the walk's cell; checker: pending (file_not_held); no plan sealed before the read (unsealed number); conformance/atomworld/CARRIER_V2_AMENDMENT_1.md was not frozen before the report
+conformance.water_observatory.rung1.s14	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.water_observatory.rung1.s14	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.water_observatory.rung1.s14	study record	ground digest (run)	code	experiments/conformance.water_observatory.rung1.json: matches the store file			
+conformance.water_observatory.rung1.s14	study record	ground place (source)	code	conformance/water_observatory/RUNG1_RESULTS.md:322 exists at fd430a56 and in the worktree			
+conformance.water_observatory.rung1.s14	study record	comparison (sealed, match)	code	G-N2 ladder monotonicity: sealed before, state scored, match met (at most), effect -			
+conformance.water_observatory.rung1.s14	study record	comparison stake digest	code	conformance/water_observatory/RUNG1_PREREG.md: CHANGED since a8c2c9ae (matches there, not in the worktree or on origin/main)			
+conformance.water_observatory.rung1.s14	study record	freeze commit is an ancestor of the result commit	code	a8c2c9ae (conformance/water_observatory/RUNG1_PREREG.md) -> a32202cf: yes			
+conformance.water_observatory.rung1.s14	study record	on a disputed list	code	no			
+conformance.water_observatory.rung1.s14	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.water_observatory.rung1.s14	study record	tied to tasks	code	A9 as test			
+conformance.water_observatory.rung1.s14	study record	experiment run again	code	no: it has not been run again here			
+conformance.water_observatory.rung1.s14	study record	report digest	code	conformance/water_observatory/RUNG1_RESULTS.md: matches (worktree)			
+conformance.water_observatory.rung1.s14	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.water_observatory.rung1.s14	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG1_PREREG.md 683a3393 -> report a32202cf: yes			
+conformance.water_observatory.rung1.s14	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	another field; step 2 says its stake file differs today; checker: pending (file_not_held); stake file of "G-N2 ladder monotonicity": conformance/water_observatory/RUNG1_PREREG.md: CHANGED since a8c2c9ae (matches there, not in the worktree or on origin/main)
+conformance.water_observatory.rung2_a2.s3_2	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.water_observatory.rung2_a2.s3_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.water_observatory.rung2_a2.s3_2	study record	ground digest (run)	code	experiments/conformance.water_observatory.rung2_a2.json: matches the store file			
+conformance.water_observatory.rung2_a2.s3_2	study record	ground place (source)	code	conformance/water_observatory/RUNG2_RESULTS_A2.md:64 exists at fd430a56 and in the worktree			
+conformance.water_observatory.rung2_a2.s3_2	study record	comparison (sealed, match)	code	none on record			
+conformance.water_observatory.rung2_a2.s3_2	study record	on a disputed list	code	holon_uses/again/disputed.tsv: tie to task A9; second look stand; refused again by outside; waits for a person			
+conformance.water_observatory.rung2_a2.s3_2	study record	on a disputed list	code	holon_uses/again/settle/disputed.tsv: tie to task A9; second look as sealed; refused again by check 2 of 2; waits for a person			
+conformance.water_observatory.rung2_a2.s3_2	study record	links (qualifies, corrects, contradicts)	code	none against (2 links: supports)			
+conformance.water_observatory.rung2_a2.s3_2	study record	tied to tasks	code	none			
+conformance.water_observatory.rung2_a2.s3_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.water_observatory.rung2_a2.s3_2	study record	report digest	code	conformance/water_observatory/RUNG2_RESULTS_A2.md: matches (worktree)			
+conformance.water_observatory.rung2_a2.s3_2	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_PREREG.md aee5317b -> report 23a08733: yes			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_1.md b03534d5 -> report 23a08733: NO			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_2.md 897b434f -> report 23a08733: NO			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_3.md 2cb85e2d -> report 23a08733: NO			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_4.md 6bb00b4a -> report 23a08733: NO			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_5.md bf1b6e9e -> report 23a08733: NO			
+conformance.water_observatory.rung2_a2.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/water_observatory/RUNG2_AMENDMENT_6.md 76204429 -> report 23a08733: NO			
+conformance.water_observatory.rung2_a2.s3_2	study record	= standing	code rule over the rows above; the limit is reading		disputed	disputed: A9 | conformance.water_observatory.rung2_a2.s3_2	another field; its tie to A9 as limit is disputed; checker: pending (file_not_held); conformance/water_observatory/RUNG2_AMENDMENT_1.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_2.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_3.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_4.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_5.md was not frozen before the report; conformance/water_observatory/RUNG2_AMENDMENT_6.md was not frozen before the report
+conformance.gravity.closure4.s0	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.gravity.closure4.s0	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.gravity.closure4.s0	study record	ground digest (run)	code	experiments/conformance.gravity.closure4.json: matches the store file			
+conformance.gravity.closure4.s0	study record	ground place (source)	code	conformance/gravity/CLOSURE4_RESULTS.md:4 exists at fd430a56 and in the worktree			
+conformance.gravity.closure4.s0	study record	comparison (sealed, match)	code	plant (i) triple-sensitivity: pair-equal states must differ in the triple channel: sealed before, state void, match - (at most), effect -			
+conformance.gravity.closure4.s0	study record	comparison stake digest	code	conformance/gravity/CLOSURE4_PREREG.md: matches at worktree and origin/main			
+conformance.gravity.closure4.s0	study record	freeze commit is an ancestor of the result commit	code	f9a9afdc (conformance/gravity/CLOSURE4_PREREG.md) -> 2f353471: yes			
+conformance.gravity.closure4.s0	study record	on a disputed list	code	no			
+conformance.gravity.closure4.s0	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.gravity.closure4.s0	study record	tied to tasks	code	none			
+conformance.gravity.closure4.s0	study record	experiment run again	code	no: it has not been run again here			
+conformance.gravity.closure4.s0	study record	report digest	code	conformance/gravity/CLOSURE4_RESULTS.md: matches (worktree)			
+conformance.gravity.closure4.s0	study record	bank row	code	3 of 7; sealed yes; numbers yes; rerun no			
+conformance.gravity.closure4.s0	study record	plan frozen before the report (git ancestry)	code	conformance/gravity/CLOSURE4_PREREG.md f9a9afdc -> report 2f353471: yes			
+conformance.gravity.closure4.s0	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	plant (i) came void; a lesson in kind only; checker: pending (file_not_held)
+steelman.l55.contacts_24_amplitudes	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l55.contacts_24_amplitudes	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l55.contacts_24_amplitudes	study record	ground place (source)	code	STEELMAN.md:55 exists at fd430a56 and in the worktree			
+steelman.l55.contacts_24_amplitudes	study record	ground place (proof)	code	lean/CIRISHolon/ContactEndToEnd.lean exists at fd430a56 and in the worktree			
+steelman.l55.contacts_24_amplitudes	study record	comparison (sealed, match)	code	none on record			
+steelman.l55.contacts_24_amplitudes	study record	on a disputed list	code	no			
+steelman.l55.contacts_24_amplitudes	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l55.contacts_24_amplitudes	study record	tied to tasks	code	none			
+steelman.l55.contacts_24_amplitudes	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the contact generator is a chosen encounter model; U = F + J B checked only numerically at L=6; checker: pending (record_not_held)
+steelman.l83.finite_density_owed	study record	record is in a store	code	forward/steelman.claims; kind question, strength open, held reported			
+steelman.l83.finite_density_owed	study record	holds under study.py check	code	holds			
+steelman.l83.finite_density_owed	study record	ground place (source)	code	STEELMAN.md:83 exists at fd430a56 and in the worktree			
+steelman.l83.finite_density_owed	study record	ground place (source)	code	conformance/unify/END_TO_END.md exists at fd430a56 and in the worktree			
+steelman.l83.finite_density_owed	study record	comparison (sealed, match)	code	none on record			
+steelman.l83.finite_density_owed	study record	on a disputed list	code	no			
+steelman.l83.finite_density_owed	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l83.finite_density_owed	study record	tied to tasks	code	A11 as test, A9b as test, C12 as test, C19 as test, D5 as test			
+steelman.l83.finite_density_owed	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	an open question: nothing reads it
+steelman.l45.copies_mod_three	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l45.copies_mod_three	study record	holds under study.py check	code	holds			
+steelman.l45.copies_mod_three	study record	ground place (source)	code	STEELMAN.md:45 exists at fd430a56 and in the worktree			
+steelman.l45.copies_mod_three	study record	ground place (proof)	code	lean/CIRISHolon/ForcedThree.lean exists at fd430a56 and in the worktree			
+steelman.l45.copies_mod_three	study record	comparison (sealed, match)	code	none on record			
+steelman.l45.copies_mod_three	study record	on a disputed list	code	no			
+steelman.l45.copies_mod_three	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l45.copies_mod_three	study record	tied to tasks	code	none			
+steelman.l45.copies_mod_three	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	reading the three classes as families is an identification
+steelman.l50.closure_iff	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l50.closure_iff	study record	holds under study.py check	code	holds			
+steelman.l50.closure_iff	study record	ground place (source)	code	STEELMAN.md:50 exists at fd430a56 and in the worktree			
+steelman.l50.closure_iff	study record	ground place (proof)	code	lean/CIRISHolon/RelationalEndToEnd.lean exists at fd430a56 and in the worktree			
+steelman.l50.closure_iff	study record	ground place (proof)	code	lean/CIRISHolon/RelationalEndToEnd.lean exists at fd430a56 and in the worktree			
+steelman.l50.closure_iff	study record	comparison (sealed, match)	code	none on record			
+steelman.l50.closure_iff	study record	on a disputed list	code	no			
+steelman.l50.closure_iff	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l50.closure_iff	study record	tied to tasks	code	none			
+steelman.l50.closure_iff	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	linear state descriptions only; nothing shows the walk meets the hypotheses
+steelman.l75.thirds_whole_kept_reader	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l75.thirds_whole_kept_reader	study record	holds under study.py check	code	holds			
+steelman.l75.thirds_whole_kept_reader	study record	ground place (source)	code	STEELMAN.md:75 exists at fd430a56 and in the worktree			
+steelman.l75.thirds_whole_kept_reader	study record	ground place (proof)	code	lean/CIRISHolon/ReadStack.lean exists at fd430a56 and in the worktree			
+steelman.l75.thirds_whole_kept_reader	study record	ground place (proof)	code	lean/CIRISHolon/ReadStack.lean exists at fd430a56 and in the worktree			
+steelman.l75.thirds_whole_kept_reader	study record	comparison (sealed, match)	code	none on record			
+steelman.l75.thirds_whole_kept_reader	study record	on a disputed list	code	no			
+steelman.l75.thirds_whole_kept_reader	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l75.thirds_whole_kept_reader	study record	tied to tasks	code	none			
+steelman.l75.thirds_whole_kept_reader	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	compares kept and fresh only; pi/12 per frame is assigned
+credits.2026_12.none_integrable_occ3	study record	record is in a store	code	forward/credits.2026_12; kind fact, strength measured, held reported			
+credits.2026_12.none_integrable_occ3	study record	holds under study.py check	code	pending (file_not_held)			
+credits.2026_12.none_integrable_occ3	study record	ground digest (source)	code	d8c31e9d3e48: not in files.jsonl			
+credits.2026_12.none_integrable_occ3	study record	comparison (sealed, match)	code	none on record			
+credits.2026_12.none_integrable_occ3	study record	on a disputed list	code	no			
+credits.2026_12.none_integrable_occ3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+credits.2026_12.none_integrable_occ3	study record	tied to tasks	code	A9b as background			
+credits.2026_12.none_integrable_occ3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a narrow search; who searched and how is not on record; checker: pending (file_not_held)
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	each declaration exists at the cited line	code	8 of 8 exact: gather_offsets@15, even_box_wrap@24, collective_square@33, collective_contact@55, contact_phase@71, conserved_iff@87, triple@103, triple_invisible@105			
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 671c77b1ca9f)			
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 5; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: triple, triple_invisible and the file header (lines 1-5, 100-108), agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: pair-additive sum of generators (not the ordered pulse product), labelled family Fin n, one word charge, J and M supplied as hypotheses; triple_invisible is arithmetic only			
+lean/CIRISHolon/ContactDensity.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: pair-additive sum of generators (not the ordered pulse product), labelled family Fin n, one word charge, J and M supplied as hypotheses; triple_invisible is arithmetic only
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	each declaration exists at the cited line	code	6 of 6 exact: SpinPair@12, Ports@13, port_count@15, replay@43, pole_iff_ports@64, forced_solve@89			
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 2713933090a7)			
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 7; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: SpinPair, Ports, port_count (12-16), agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: two walkers at fixed total momentum, away from free poles; U = F + J B and the resolvent laws are hypotheses			
+lean/CIRISHolon/ContactEndToEnd.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: two walkers at fixed total momentum, away from free poles; U = F + J B and the resolvent laws are hypotheses
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	each declaration exists at the cited line	code	8 of 8 exact: orbit_norm@12, reverse_weight@30, lifted_power@35, lifted_pulse@42, incidence@49, contact_hermitian@54, single_crossing@60, orbit_step@68			
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 daade8977bfe)			
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 5; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: the intertwining L U = V L and label-symmetric rows are hypotheses; not shown for the walk's contact			
+lean/CIRISHolon/CollectiveResponse.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: the intertwining L U = V L and label-symmetric rows are hypotheses; not shown for the walk's contact
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	each declaration exists at the cited line	code	4 of 4 exact: thinning@26, linked@45, tail_bound@69, first_pulse@82			
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 27e709b5efa4)			
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 4; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: independent labelled spectators assumed			
+lean/CIRISHolon/ClusterResponse.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: independent labelled spectators assumed
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	each declaration exists at the cited line	code	2 of 2 exact: return_length@9, weighted_rows@27			
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 71d908fbfc5f)			
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 2; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: combinatorics; nothing about the state space			
+lean/CIRISHolon/PairReturn.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: combinatorics; nothing about the state space
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	each declaration exists at the cited line	code	1 of 1 exact: finite_density_scale@43			
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 b57f592b2392)			
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 4; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: assumes encounters add; defines no state			
+lean/CIRISHolon/FinalThree.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: assumes encounters add; defines no state
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	each declaration exists at the cited line	code	13 of 13 exact: six_pulse_geometry@32, interior_strata@45, interior_exhaustive@56, frame_boundary_schedule_one_class@125, stationary_mixing_requires_distinct_reductions@144, relational_closure_witness@222, relational_not_closed@241, closure_iff@251, RELATIONAL_RETURN_ALGEBRA_01@519, EffectiveCone@538, MicroscopicFoundation@551, microscopic_foundation@566, rca_end_to_end@588			
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 86bf53f76480)			
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 7; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: closure_iff (251-256): P + Q = id and P Q = 0 are hypotheses, agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: P, Q, T, the return algebra and the cone are hypotheses; the joint walk is a free variable			
+lean/CIRISHolon/RelationalEndToEnd.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: P, Q, T, the return algebra and the cone are hypotheses; the joint walk is a free variable
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	each declaration exists at the cited line	code	6 of 6 exact: Site@184, Spin@207, Step1@410, Word@1100, Allowed@1106, sixteen_words@1133			
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 29f6d5c16661)			
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: yes			
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: Allowed (1106), sixteen_words (1133, by decide), agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: one-walker amplitude; the word is a label with charges, not a tensor factor of a cell			
+lean/CIRISHolon/StraightLine.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; carried, not discharged: one-walker amplitude; the word is a label with charges, not a tensor factor of a cell
+lean/CIRISHolon/Tower.lean at fd430a56	proof	each declaration exists at the cited line	code	1 of 1 exact: sixteen@263			
+lean/CIRISHolon/Tower.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 00dc2d36598e)			
+lean/CIRISHolon/Tower.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Tower.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: yes			
+lean/CIRISHolon/Tower.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/Tower.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: restates sixteen_words			
+lean/CIRISHolon/Tower.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; carried, not discharged: restates sixteen_words
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	each declaration exists at the cited line	code	7 of 7 exact: three_copies@67, classPlace@78, step_three_keeps_class@81, step_three_is_the_walk_on_a_class@88, classPlace_injective@95, every_site_in_a_class@106, kick_proportional_is_turn@118			
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 2eef5c9a52e3)			
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: three_copies (64-71): AddsAngles and Period32 are hypotheses, agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: turns add and have period 32; the copy is a class of sites, a place label			
+lean/CIRISHolon/ForcedThree.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: turns add and have period 32; the copy is a class of sites, a place label
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	each declaration exists at the cited line	code	2 of 2 exact: six_is_three_and_two@65, class_has_two@139			
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 dde829af51d2)			
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: none noted			
+lean/CIRISHolon/SixCopies.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text
+lean/CIRISHolon/Drive.lean at fd430a56	proof	each declaration exists at the cited line	code	1 of 1 exact: Site@153			
+lean/CIRISHolon/Drive.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 8d21612f45f4)			
+lean/CIRISHolon/Drive.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Drive.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: yes			
+lean/CIRISHolon/Drive.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/Drive.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: none noted			
+lean/CIRISHolon/Drive.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	each declaration exists at the cited line	code	2 of 2 exact: pauli_cap@117, pauli_cap_every_k@135			
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 f74cd6100025)			
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: pauli_cap (112-121): 0 <= d <= 1 are hypotheses hd0, hd1, agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: occupation in [0,1] is a HYPOTHESIS; the fermionic bound is not derived			
+lean/CIRISHolon/Ripples.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: occupation in [0,1] is a HYPOTHESIS; the fermionic bound is not derived
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	each declaration exists at the cited line	code	9 of 9 exact: Pair@40, product@58, meet@66, meet_whole@90, meet_across_thing@98, meet_across_partner@106, meet_back@124, letGo@138, let_go_loses@142			
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 3cd0ffa8323c)			
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: two two-level things only; no n-thing whole			
+lean/CIRISHolon/Meeting.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: two two-level things only; no n-thing whole
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	each declaration exists at the cited line	code	2 of 3 exact, 1 at another line: SB@49, dilatedRead cited 333, is at 332, dilatedRead_eq_kraus@338			
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 2cd09024e358)			
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: yes			
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: the reader is a fresh bath traced out each read			
+lean/CIRISHolon/Antiparticle.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	some line numbers differ from those cited (declaration found in the file); not elaborated here (Lean is not installed); content taken as generated, not re-checked; carried, not discharged: the reader is a fresh bath traced out each read
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	each declaration exists at the cited line	code	5 of 5 exact: S@30, span_mul@33, span_comm@41, span_commutes_turn@48, difference_commutes_turn@54			
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 40b2aa040c79)			
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	read here: S and span_mul (29-33): four hypotheses on P, A, agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: four algebraic hypotheses on P, A; the reader's state is three numbers, not in the type; one walker, one reader bit			
+lean/CIRISHolon/ReaderWalks.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: four algebraic hypotheses on P, A; the reader's state is three numbers, not in the type; one walker, one reader bit
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	each declaration exists at the cited line	code	6 of 6 exact: pair_weights_whole@88, product_pair_weights@94, outcomeWeight@106, act_whole@115, miss_pos@140, never_exactly_one@191			
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 4e1081a5c67f)			
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: the product rule is taken from the record's reads, not derived			
+lean/CIRISHolon/ForceWholeAct.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: the product rule is taken from the record's reads, not derived
+lean/CIRISHolon/Contact.lean at fd430a56	proof	each declaration exists at the cited line	code	3 of 3 exact: beat_contracts@88, kept_iff@139, pair_kept_iff@151			
+lean/CIRISHolon/Contact.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 00cc994d5722)			
+lean/CIRISHolon/Contact.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Contact.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/Contact.lean at fd430a56	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/Contact.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: two independent one-thing statements; no joint state			
+lean/CIRISHolon/Contact.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: two independent one-thing statements; no joint state
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	each declaration exists at the cited line	code	5 of 5 exact: turn_step@37, kept_stack@50, kept_three_thirds@55, fresh_two@66, fresh_three_thirds@71			
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 158baacef84b)			
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	hypotheses and conclusion as step 2 read them	reading	read here: kept_three_thirds (54-57), fresh_three_thirds (70-73), agrees with step 2; the rest not re-read, taken from step 2; carried as hypotheses per step 2: reader bit starts in |0>, coupling a turn about A x sigma_x with A^2 = 1; one reader bit outside any occupancy count			
+lean/CIRISHolon/ReadStack.lean at 4f08990a	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: reader bit starts in |0>, coupling a turn about A x sigma_x with A^2 = 1; one reader bit outside any occupancy count
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	each declaration exists at the cited line	code	4 of 4 exact: leak_drops_P@52, kept_fixed@135, forced_charges@150, kept_WQ_neg@163			
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 a9ac06798132)			
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: the kept carrier of HAND1_AMEND1; one walker's beat			
+lean/CIRISHolon/KeptLeak.lean at 4f08990a	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: the kept carrier of HAND1_AMEND1; one walker's beat
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	each declaration exists at the cited line	code	1 of 1 exact: kept_no_difference@61			
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 776047a77aa2)			
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	reachable from the root import list (the default lake target)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	CI built it (lake build of the default target)	code	verify run 49676200124 at 2de214ec (2026-12-15T23:41:20Z): job "Object contract (Lean)" success; last change to lean/ on main is b20e9716, an ancestor of it			
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: one walker; read at its header only by step 2			
+lean/CIRISHolon/KeptMixing.lean at 4f08990a	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; on origin/main inside the default target; CI's Lean job passed on a commit holding the last change to lean/; no sorry or axiom by grep	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: one walker; read at its header only by step 2
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	each declaration exists at the cited line	code	2 of 2 exact: pairHeld_eq@167, shared_eq@173			
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	file is on origin/main, same bytes as the worktree	code	NOT on origin/main (branch only)			
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	reachable from the root import list (the default lake target)	code	origin/main: NO; worktree: yes			
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	CI built it (lake build of the default target)	code	no: outside the build CI ran on main			
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: read for its header only			
+lean/CIRISHolon/ReadEntropy.lean at 4f08990a	proof	= standing	code rule over the rows above; the limit is reading		unchecked	a draft no checker has run: not on origin/main; Lean is not installed here	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: read for its header only
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	each declaration exists at the cited line	code	5 of 5 exact: kept_factor@40, secular_det@52, cluster_form@72, read_keeps_trace@106, kept_le_fidelity@120			
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	file is on origin/main, same bytes as the worktree	code	yes, identical (sha256 e5a370de8aee)			
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	reachable from the root import list (the default lake target)	code	origin/main: NO; worktree: NO			
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; #print axioms lines 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	CI built it (lake build of the default target)	code	no: outside the build CI ran on main			
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	hypotheses and conclusion as step 2 read them	reading	the file not re-read, taken from step 2; carried as hypotheses per step 2: not relied on			
+lean/CIRISHolon/SixSpin.lean at fd430a56	proof	= standing	code rule over the rows above; the limit is reading		unchecked	a draft no checker has run: on origin/main but imported by nothing the root imports; Lean is not installed here	not elaborated here (Lean is not installed); content taken as generated, not re-checked; not named in AxiomAudit: its #print axioms output is not compared to an expected text; carried, not discharged: not relied on
+conformance/unify/RCA_N_WALKER_RESULTS.md at fd430a56	evidence file	the cited words are at the cited lines	code	97 lines; 3 of 3 found: labelled spin-half walkers of the same w @4; does not select a statistics sector @6; Pair tests alone cannot establish unique @90			
+conformance/unify/RCA_N_WALKER_RESULTS.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_N_WALKER_RESULTS.md at fd430a56	evidence file	digest in the store's files.jsonl	code	matches (the store holds 2 versions of it)			
+conformance/unify/RCA_N_WALKER_RESULTS.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	the scope sentence (lines 3-7) is not harvested as a statement; figures are for the c54f3b28 replay
+conformance/unify/RCA_N_WALKER_CHECK.md at fd430a56	evidence file	the cited words are at the cited lines	code	15 lines; 1 of 1 found: same-charge|labell?ed walkers|pair gener @4 (cited 3)			
+conformance/unify/RCA_N_WALKER_CHECK.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_N_WALKER_CHECK.md at fd430a56	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+conformance/unify/RCA_N_WALKER_CHECK.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	an engineering acceptance list, no chance per outcome
+conformance/unify/RCA_CONTACT_TIER.md at fd430a56	evidence file	the cited words are at the cited lines	code	20 lines; 1 of 1 found: distinguishable two-spin @7 (cited 3)			
+conformance/unify/RCA_CONTACT_TIER.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_CONTACT_TIER.md at fd430a56	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+conformance/unify/RCA_CONTACT_TIER.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	engineering acceptance tests
+conformance/unify/RCA_CONTACT_TIER_RESULTS.md at fd430a56	evidence file	the cited words are at the cited lines	code	105 lines; 1 of 1 found: many-body state @101 (cited 96)			
+conformance/unify/RCA_CONTACT_TIER_RESULTS.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_CONTACT_TIER_RESULTS.md at fd430a56	evidence file	digest in the store's files.jsonl	code	matches (the store holds 3 versions of it)			
+conformance/unify/RCA_CONTACT_TIER_RESULTS.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	against a JS referee, not bitwise
+conformance/unify/RCA_KERNEL_BRIDGES.md at fd430a56	evidence file	the cited words are at the cited lines	code	87 lines; 3 of 3 found: labelled same-charge walkers @6; Recover the contact @50; single-particle amplitudes does not defi @56			
+conformance/unify/RCA_KERNEL_BRIDGES.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_KERNEL_BRIDGES.md at fd430a56	evidence file	digest in the store's files.jsonl	code	matches (the store holds 6 versions of it)			
+conformance/unify/RCA_KERNEL_BRIDGES.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	a plan document
+conformance/unify/RCA_COLLECTIVE1_RESULTS.md at fd430a56	evidence file	the cited words are at the cited lines	code	169 lines; 2 of 2 found: does not impose new particle statistics @36 (cited 35); 31,008 @127			
+conformance/unify/RCA_COLLECTIVE1_RESULTS.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_COLLECTIVE1_RESULTS.md at fd430a56	evidence file	digest in the store's files.jsonl	code	matches (the store holds 2 versions of it)			
+conformance/unify/RCA_COLLECTIVE1_RESULTS.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	read by step 2 at grep lines only
+conformance/unify/RCA_CLUSTER_RESULTS.md at fd430a56	evidence file	the cited words are at the cited lines	code	117 lines; 1 of 1 found: labelled and have the same contact charg @52 (cited 50)			
+conformance/unify/RCA_CLUSTER_RESULTS.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/RCA_CLUSTER_RESULTS.md at fd430a56	evidence file	digest in the store's files.jsonl	code	matches (the store holds 2 versions of it)			
+conformance/unify/RCA_CLUSTER_RESULTS.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md at fd430a56	evidence file	the cited words are at the cited lines	code	5475 lines; 6 of 6 found: rigid common translation @15; does not mix its three copy channels @17; Theorem 2 @166; many-body representation must be specifi @1101 (cited 1097); density .*1\/8.* experimental choice @1799; Spin.*statistics @4624			
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md at fd430a56	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+conformance/unify/ASTRA_FINITE_DENSITY_END_TO_END_2026-12-15.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	an outside audit as supplied, in neither harvested store; its blueprints are proposals, not run; read at the cited lines only (5,474 lines)
+conformance/gravity/MISFITS.md at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	124 lines; 14 of 14 found: M-PLANT-SECTOR @15; M-NONBIJECTIVE-STEP @30; M-FOREIGN-DOMAIN-CORROBORATION @41; M-VALIDATED-NOT-WIRED @61; M-SCREEN-SCOPE-UNSTATED @69; M-STALE-STANDING-VIEW @70; M-CONTROL-CANNOT-FAIL @73; M-INSTRUMENT-NOT-THE-STATEMENT @88; M-ABSENCE-CLAIMED-OF-A-STRUCTURE @91; M-SPINE-UNREAD @94; M-REGIME @95; M-LONE-READ-FOR-A-JOINT @96; M-READER-LEFT-OUT @97; M-JOINT-NOT-MEASURED @98			
+conformance/gravity/MISFITS.md at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; DIFFER (changed on the branch)			
+conformance/gravity/MISFITS.md at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+conformance/gravity/MISFITS.md at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	registry rows; every application of a row to A9a is step 2's reader's own, unreviewed
+conformance/unify/END_TO_END_AUDIT_M4.md at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	351 lines; 2 of 2 found: owed|hypothes @12 (cited 10); statistics @308 (cited 286)			
+conformance/unify/END_TO_END_AUDIT_M4.md at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: no; worktree: yes; 			
+conformance/unify/END_TO_END_AUDIT_M4.md at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+conformance/unify/END_TO_END_AUDIT_M4.md at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	a page awaiting the research lead's ruling; not on origin/main
+study/forward/GANTT_REEVALUATION.md at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	351 lines; 1 of 1 found: \*\*A9\*\*.*not started @10			
+study/forward/GANTT_REEVALUATION.md at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: no; worktree: yes; 			
+study/forward/GANTT_REEVALUATION.md at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+study/forward/GANTT_REEVALUATION.md at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	forward draft of 2026-12-18, unreviewed
+study/forward/WEAK_LINKS.md at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	1862 lines; 2 of 2 found: A9a @50; finite_density_owed|finite-density @60			
+study/forward/WEAK_LINKS.md at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: no; worktree: yes; 			
+study/forward/WEAK_LINKS.md at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+study/forward/WEAK_LINKS.md at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	readers' proposals; not records and not rulings
+study/forward/weak_links.json at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	4270 lines; 1 of 1 found: steelman\.l83\.finite_density_owed @37			
+study/forward/weak_links.json at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: no; worktree: yes; 			
+study/forward/weak_links.json at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+study/forward/weak_links.json at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	
+GANTT.md at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	256 lines; 2 of 2 found: A9a.*Fix the local state space @126; A9b.*A9a.*Derive the encounter @127			
+GANTT.md at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; DIFFER (changed on the branch)			
+GANTT.md at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+GANTT.md at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	the task rows; not on origin/main in this form
+STEELMAN.md at fd430a56	evidence file	the cited words are at the cited lines	code	954 lines; 1 of 1 found: The reader is another part of the joint @89			
+STEELMAN.md at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+STEELMAN.md at fd430a56	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+STEELMAN.md at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	no claim record for line 89
+study/forward/unify.hand_carrier1.line_c2/NEEDS_ANOTHER_LOOK.tsv at the worktree (HEAD 3356f6cd)	evidence file	the cited words are at the cited lines	code	4 lines; 1 of 1 found: f0_holds_lambda3 @2			
+study/forward/unify.hand_carrier1.line_c2/NEEDS_ANOTHER_LOOK.tsv at the worktree (HEAD 3356f6cd)	evidence file	on origin/main and in the worktree	code	origin/main: no; worktree: yes; 			
+study/forward/unify.hand_carrier1.line_c2/NEEDS_ANOTHER_LOOK.tsv at the worktree (HEAD 3356f6cd)	evidence file	digest in the store's files.jsonl	code	not in either store (not harvested)			
+study/forward/unify.hand_carrier1.line_c2/NEEDS_ANOTHER_LOOK.tsv at the worktree (HEAD 3356f6cd)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	names no record this question rests on
+conformance/unify/rca_gauge_cone1/contact.out at fd430a56	evidence file	the cited words are at the cited lines	code	57 lines; 2 of 2 found: 4\.518280359883027e-16 @49; 0\.09419454358300793 @50			
+conformance/unify/rca_gauge_cone1/contact.out at fd430a56	evidence file	on origin/main and in the worktree	code	origin/main: yes; worktree: yes; identical			
+conformance/unify/rca_gauge_cone1/contact.out at fd430a56	evidence file	digest in the store's files.jsonl	code	matches (the store holds 1 version of it)			
+conformance/unify/rca_gauge_cone1/contact.out at fd430a56	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	the kept file behind rca_n_walker.s4
+/Users/macmini/CIRISStudy/harness/lessons.json	evidence file	the cited words are at the cited lines	code	69 lines; 2 of 2 found: condition-dropped @2; silence-told-as-absence @50			
+/Users/macmini/CIRISStudy/harness/lessons.json	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	harness lessons, read whole by step 2
+/Users/macmini/CIRISStudy/fields/nature/holon/brief/README.md	evidence file	the cited words are at the cited lines	code	119 lines; 1 of 1 found: lesson|bank @50			
+/Users/macmini/CIRISStudy/fields/nature/holon/brief/README.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	written from the harvest at fd430a56
+/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/A9.md	evidence file	the cited words are at the cited lines	code	320 lines; 2 of 2 found: rca_n_walker\.s4 @20; closure4 @6			
+/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/A9.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	the brief is for the undivided A9; no brief for A9a or A9b
+/Users/macmini/CIRISHolon-wt/GANTT_PATH_AUDIT.md	evidence file	the cited words are at the cited lines	code	123 lines; 1 of 1 found: A9a @17 (cited 15)			
+/Users/macmini/CIRISHolon-wt/GANTT_PATH_AUDIT.md	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	outside the repo tree; unreviewed; rules nothing
+commit 42f53a55 (the three relational misfits as required rows of every stake)	evidence file	commit exists; in this worktree's HEAD	code	42f53a559cfe0cfa17dc46caf0fae847317bf010; ancestor of HEAD: NO; on: study/forward-b4a; 2026-12-18T22:13:19-06:00 Forward workflow: the tool first, lessons registered against the misfits, the three relational misfits required in every stake			
+commit 42f53a55 (the three relational misfits as required rows of every stake)	evidence file	the three rows at fd430a56 (the harvest's commit)	code	0 of 3 present there: added after the harvest			
+commit 42f53a55 (the three relational misfits as required rows of every stake)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	the commit exists where step 2 said	not in this worktree's HEAD: the rule that every stake carries the three rows is not in the tree this work commits to; the rows themselves are (MISFITS.md:96-98)
+CIRISOntology Core/Third.lean (pairwise_blind_to_parity, third_sees_parity)	proof	file exists	code	repository at /Users/macmini/CIRISOntology			
+CIRISOntology Core/Third.lean (pairwise_blind_to_parity, third_sees_parity)	proof	= standing	code rule over the rows above; the limit is reading		unchecked	cited by MISFITS.md:98 from another repository that is not on this machine	the parallel to triple_invisible rests on the registry row's wording only
+RELATIONAL-RETURN-ALGEBRA-1 (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md)	result	stake first committed in an ancestor of the report's first commit	code	conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md 73f7d46c (2026-12-15T14:54:56-06:00) -> conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md f351efc3 (2026-12-15T15:01:50-06:00): yes			
+RELATIONAL-RETURN-ALGEBRA-1 (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md)	result	stake changed after the report was first committed	code	no			
+RELATIONAL-RETURN-ALGEBRA-1 (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md)	result	amendments on record	code	none found by name			
+RELATIONAL-RETURN-ALGEBRA-1 (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md)	result	python3 -B Audit/prereg_audit.py on the stake	code	exit nonzero: REFUSED RELATIONAL_RETURN_ALGEBRA1_STAKE.md / - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - keyword contact 'plant' -> M-PLANT-OBS without citing it [misfit carries no re			
+RELATIONAL-RETURN-ALGEBRA-1 (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md)	result	gates and planted faults named in the committed report	code	8 gate or plant labels in the report text			
+RELATIONAL-RETURN-ALGEBRA-1 (conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	report and stake exist on origin/main; content not re-checked	two walkers, charges set by hand; G-RRA2 and G-RRA3 comparisons are on the disputed list; today's prereg audit refuses this file (no witness or misfits lines); whether it predates those rules was not checked
+EFFECTIVE-CONE-1 (conformance/unify/EFFECTIVE_CONE1_RESULTS.md)	result	stake first committed in an ancestor of the report's first commit	code	conformance/unify/EFFECTIVE_CONE1_STAKE.md 73f7d46c (2026-12-15T14:54:56-06:00) -> conformance/unify/EFFECTIVE_CONE1_RESULTS.md f351efc3 (2026-12-15T15:01:50-06:00): yes			
+EFFECTIVE-CONE-1 (conformance/unify/EFFECTIVE_CONE1_RESULTS.md)	result	stake changed after the report was first committed	code	yes, 2 commit(s): 3b31f220 2026-12-15T15:23:19-06:00, 55d4c3e2 2026-12-15T15:19:41-06:00			
+EFFECTIVE-CONE-1 (conformance/unify/EFFECTIVE_CONE1_RESULTS.md)	result	amendments on record	code	none found by name			
+EFFECTIVE-CONE-1 (conformance/unify/EFFECTIVE_CONE1_RESULTS.md)	result	python3 -B Audit/prereg_audit.py on the stake	code	exit nonzero: REFUSED EFFECTIVE_CONE1_STAKE.md / - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - keyword contact 'plant' -> M-PLANT-OBS without citing it [misfit carries no registration 			
+EFFECTIVE-CONE-1 (conformance/unify/EFFECTIVE_CONE1_RESULTS.md)	result	gates and planted faults named in the committed report	code	4 gate or plant labels in the report text			
+EFFECTIVE-CONE-1 (conformance/unify/EFFECTIVE_CONE1_RESULTS.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	report and stake exist on origin/main; content not re-checked	the 0.79% read is under Amendment 2, made after a look; the stake file was edited after the report; today's prereg audit refuses this file (no witness or misfits lines); whether it predates those rules was not checked
+FERMION-0 (conformance/crystal/FERMION0_RESULTS.md)	result	stake first committed in an ancestor of the report's first commit	code	conformance/crystal/FERMION0_PREREG.md 7d8734bd (2026-11-11T15:41:41-06:00) -> conformance/crystal/FERMION0_RESULTS.md c32a26db (2026-11-11T16:00:59-06:00): yes			
+FERMION-0 (conformance/crystal/FERMION0_RESULTS.md)	result	stake changed after the report was first committed	code	no			
+FERMION-0 (conformance/crystal/FERMION0_RESULTS.md)	result	amendments on record	code	FERMION0_AMENDMENT_1.md first 9b8a40fd; before the report; FERMION0_AMENDMENT_2.md first 9d00b20a; before the report			
+FERMION-0 (conformance/crystal/FERMION0_RESULTS.md)	result	python3 -B Audit/prereg_audit.py on the stake	code	exit 0: ADMITTED FERMION0_PREREG.md			
+FERMION-0 (conformance/crystal/FERMION0_RESULTS.md)	result	gates and planted faults named in the committed report	code	0 gate or plant labels in the report text			
+FERMION-0 (conformance/crystal/FERMION0_RESULTS.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	report and stake exist on origin/main; content not re-checked	another substrate
+RCA-N-WALKER (conformance/unify/RCA_N_WALKER_RESULTS.md)	result	stake first committed in an ancestor of the report's first commit	code	conformance/unify/RCA_N_WALKER_CHECK.md 21bcb48d (2026-12-15T16:45:29-06:00) -> conformance/unify/RCA_N_WALKER_RESULTS.md c54f3b28 (2026-12-15T16:49:38-06:00): yes			
+RCA-N-WALKER (conformance/unify/RCA_N_WALKER_RESULTS.md)	result	stake changed after the report was first committed	code	no			
+RCA-N-WALKER (conformance/unify/RCA_N_WALKER_RESULTS.md)	result	amendments on record	code	none found by name			
+RCA-N-WALKER (conformance/unify/RCA_N_WALKER_RESULTS.md)	result	python3 -B Audit/prereg_audit.py on the stake	code	exit nonzero: REFUSED RCA_N_WALKER_CHECK.md / - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - keyword contact 'plant' -> M-PLANT-OBS without citing it [misfit carries no registration dat			
+RCA-N-WALKER (conformance/unify/RCA_N_WALKER_RESULTS.md)	result	gates and planted faults named in the committed report	code	0 gate or plant labels in the report text			
+RCA-N-WALKER (conformance/unify/RCA_N_WALKER_RESULTS.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	report and stake exist on origin/main; content not re-checked	an engineering check list, not a stake with chances; today's prereg audit refuses this file (no witness or misfits lines); whether it predates those rules was not checked
+RCA-CONTACT-TIER (conformance/unify/RCA_CONTACT_TIER_RESULTS.md)	result	stake first committed in an ancestor of the report's first commit	code	conformance/unify/RCA_CONTACT_TIER.md 71e852a4 (2026-12-15T16:29:02-06:00) -> conformance/unify/RCA_CONTACT_TIER_RESULTS.md b0976623 (2026-12-15T16:31:45-06:00): yes			
+RCA-CONTACT-TIER (conformance/unify/RCA_CONTACT_TIER_RESULTS.md)	result	stake changed after the report was first committed	code	no			
+RCA-CONTACT-TIER (conformance/unify/RCA_CONTACT_TIER_RESULTS.md)	result	amendments on record	code	none found by name			
+RCA-CONTACT-TIER (conformance/unify/RCA_CONTACT_TIER_RESULTS.md)	result	python3 -B Audit/prereg_audit.py on the stake	code	exit nonzero: REFUSED RCA_CONTACT_TIER.md / - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - keyword contact 'sector' -> M-PLANT-SECTOR without citing it [misfit carries no registration d			
+RCA-CONTACT-TIER (conformance/unify/RCA_CONTACT_TIER_RESULTS.md)	result	gates and planted faults named in the committed report	code	0 gate or plant labels in the report text			
+RCA-CONTACT-TIER (conformance/unify/RCA_CONTACT_TIER_RESULTS.md)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	report and stake exist on origin/main; content not re-checked	an engineering check list, not a stake with chances; today's prereg audit refuses this file (no witness or misfits lines); whether it predates those rules was not checked
+engine/kernel/kernel_walkers_simd.wasm as named by RCA_N_WALKER_RESULTS.md	instrument	kernel file today	code	sha256 474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583 (15279 bytes); origin/main identical			
+engine/kernel/kernel_walkers_simd.wasm as named by RCA_N_WALKER_RESULTS.md	instrument	the digest the report names against the kernel	code	3e2e048b546d: not today's kernel; was the kernel at c54f3b28			
+engine/kernel/kernel_walkers_simd.wasm as named by RCA_N_WALKER_RESULTS.md	instrument	= standing	code rule over the rows above; the limit is reading		changed	the kernel was rebuilt since: the digest the report names is an earlier committed version	the report's numbers are from a kernel that is not the one in the tree today; a replay today runs a different binary
+engine/kernel/kernel_walkers_simd.wasm as named by RCA_CLUSTER_RESULTS.md	instrument	kernel file today	code	sha256 474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583 (15279 bytes); origin/main identical			
+engine/kernel/kernel_walkers_simd.wasm as named by RCA_CLUSTER_RESULTS.md	instrument	the digest the report names against the kernel	code	f0929c725d8c: not today's kernel; was the kernel at 5e7d85ff			
+engine/kernel/kernel_walkers_simd.wasm as named by RCA_CLUSTER_RESULTS.md	instrument	= standing	code rule over the rows above; the limit is reading		changed	the kernel was rebuilt since: the digest the report names is an earlier committed version	the report's numbers are from a kernel that is not the one in the tree today; a replay today runs a different binary
+engine/kernel/kernel_contact_simd.wasm as named by RCA_CONTACT_TIER_RESULTS.md	instrument	kernel file today	code	sha256 a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1 (13807 bytes); origin/main identical			
+engine/kernel/kernel_contact_simd.wasm as named by RCA_CONTACT_TIER_RESULTS.md	instrument	the digest the report names against the kernel	code	a426bb25c184: IS today's kernel			
+engine/kernel/kernel_contact_simd.wasm as named by RCA_CONTACT_TIER_RESULTS.md	instrument	= standing	code rule over the rows above; the limit is reading		sound	the kernel in the tree is the one the report names	
+engine/kernel/kernel_collective_simd.wasm as named by RCA_COLLECTIVE1_RESULTS.md	instrument	kernel file today	code	sha256 5c09dbb3b1619957961a4ea5439a5c115852f98f960de0141b0e3d492efb4bdd (1430 bytes); origin/main identical			
+engine/kernel/kernel_collective_simd.wasm as named by RCA_COLLECTIVE1_RESULTS.md	instrument	the report names this kernel	reading	the report gives the digest as what src_collective_simd/collective.wat builds to, without the file name			
+engine/kernel/kernel_collective_simd.wasm as named by RCA_COLLECTIVE1_RESULTS.md	instrument	the digest the report names against the kernel	code	6b0f028036d2: not today's kernel; was the kernel at ab3edb0a			
+engine/kernel/kernel_collective_simd.wasm as named by RCA_COLLECTIVE1_RESULTS.md	instrument	= standing	code rule over the rows above; the limit is reading		changed	the kernel was rebuilt since: the digest the report names is an earlier committed version	the report's numbers are from a kernel that is not the one in the tree today; a replay today runs a different binary
+engine/kernel/kernel_relational_simd.wasm as named by RELATIONAL_RETURN_ALGEBRA1_RESULTS.md	instrument	kernel file today	code	sha256 9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd (10870 bytes); origin/main identical			
+engine/kernel/kernel_relational_simd.wasm as named by RELATIONAL_RETURN_ALGEBRA1_RESULTS.md	instrument	the report names a digest	code	names kernel_relational_simd.wasm, gives NO digest			
+engine/kernel/kernel_relational_simd.wasm as named by RELATIONAL_RETURN_ALGEBRA1_RESULTS.md	instrument	= standing	code rule over the rows above; the limit is reading		unchecked	the report names the kernel but no digest, so which build it ran cannot be checked by code	the kernel today is 9bbe340a49d1
+engine/kernel/kernel_relational_simd.wasm as named by EFFECTIVE_CONE1_RESULTS.md	instrument	kernel file today	code	sha256 9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd (10870 bytes); origin/main identical			
+engine/kernel/kernel_relational_simd.wasm as named by EFFECTIVE_CONE1_RESULTS.md	instrument	the report names a digest	code	names kernel_relational_simd.wasm, gives NO digest			
+engine/kernel/kernel_relational_simd.wasm as named by EFFECTIVE_CONE1_RESULTS.md	instrument	= standing	code rule over the rows above; the limit is reading		unchecked	the report names the kernel but no digest, so which build it ran cannot be checked by code	the kernel today is 9bbe340a49d1
+arithmetic quoted in step 2's returns	derivation	triple n = n(n-1)(n-2)/6 at n = 0,1,2,3	code	agrees: 0,0,0,1 against 0,0,0,1 [inputs: proved (ContactDensity.triple_invisible)]			
+arithmetic quoted in step 2's returns	derivation	modes per cell if spin, copy and word are all modes: 2 x 3 x 16	code	agrees: 96 against 96 [inputs: 2 chosen reading of spin, 3 proved (three_copies), 16 proved (sixteen_words); the product is step 2's reader's own and assumes three independent factors, which no theorem states]			
+arithmetic quoted in step 2's returns	derivation	ports: 6 pulses x 4 spin-pair amplitudes	code	agrees: 24 against 24 [inputs: proved (ContactEndToEnd.port_count)]			
+arithmetic quoted in step 2's returns	derivation	six labelled walkers, even sector L=4: (2 x 8)^6 amplitudes	code	agrees: 16777216 against 16777216 [inputs: measured figure of RCA_N_WALKER_RESULTS; 8 = L^3/8 is this script's reading of the even sector]			
+arithmetic quoted in step 2's returns	derivation	labelled count quoted beside 31,008: 2^21	code	agrees: 2097152 against 2097152 [inputs: measured figure of RCA_COLLECTIVE1_RESULTS]			
+arithmetic quoted in step 2's returns	derivation	fresh readers, three frames at a third: (cos pi/6)^3	code	agrees: 0.6495190528383291 against 0.649519052838329 [inputs: proved (ReadStack.fresh_three_thirds)]			
+arithmetic quoted in step 2's returns	derivation	fresh readers, weight unwritten (2/3)^3 and written 1 - (2/3)^3	code	agrees: 0.296296296296,0.703703703704 against 0.296296296296,0.703703703704 [inputs: proved (ReadStack.fresh_three_thirds, as the theorem states it)]			
+arithmetic quoted in step 2's returns	derivation	kept reader: cos(2 x 3 x pi/12)	code	agrees: 0 against 0 [inputs: proved (ReadStack.kept_three_thirds); pi/12 per frame is assigned]			
+arithmetic quoted in step 2's returns	derivation	state counts at V=2, N=2, d=1 (audit section 1.8): labelled (2V)^N, fermions C(dV,N), bosons C(dV+N-1,N)	code	agrees: 16,1,3 against 16,1,3 [inputs: formulas as the audit states them; chosen example]			
+arithmetic quoted in step 2's returns	derivation	largest occupancy of one cell: fermions d = 96 modes -> at most 96; labelled and bosonic: no cap	code	agrees: 1 against 1 [inputs: follows from the formulas; d = 96 is the reader's product above]			
+arithmetic quoted in step 2's returns	derivation	KeptLeak fixed point W(c) = -4c + 4/(9c) at c = 1/3	code	agrees: 0 against 0 [inputs: proved (KeptLeak.kept_fixed)]			
+arithmetic quoted in step 2's returns	derivation	= standing	code rule over the rows above; the limit is reading		sound with a limit	11 of 11 quoted figures recompute	this is arithmetic only; no derivation of the local state is on record to check (nothing is tied to A9a); 96 modes per cell is a reader's product, not a theorem; made with the record in view; no review on record

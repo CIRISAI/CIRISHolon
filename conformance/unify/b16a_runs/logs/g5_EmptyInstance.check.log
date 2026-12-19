@@ -1,0 +1,5 @@
+Sat Dec 19 00:15:37 CST 2026
+G5: LEAN_NUM_THREADS=4 nice -n 19 lake env lean ../conformance/unify/b16a_runs/plants/EmptyInstance.lean
+B16aPlant.empty_instance (D : Empty → Matrix (Fin 3) (Fin 3) ℝ) (f : Empty → ℝ) :
+  B16aPlant.EffectiveConeWithin D (√(1 / 1)) f
+exit 0

@@ -1,0 +1,23 @@
+Fri Dec 18 23:34:21 CST 2026
+G1 control: LEAN_NUM_THREADS=4 nice -n 19 lake env lean CIRISHolon/ContactEndToEnd.lean
+'CIRISHolon.ContactEndToEnd.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ContactEndToEnd.pole_iff_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ContactEndToEnd.forced_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ContactEndToEnd.cone_iff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ContactEndToEnd.independent_stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ContactEndToEnd.shifted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ContactEndToEnd.contact_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+G1 plant: LEAN_NUM_THREADS=4 nice -n 19 lake env lean ../conformance/unify/b16a_runs/plants/ConeQuantHalved.lean (sha256 17d8903997bf4b0b37740dae4be5c8d77342d3fbc5d6a08bdf63c25cfa901902)
+../conformance/unify/b16a_runs/plants/ConeQuantHalved.lean:209:2: error: type mismatch
+  within_of_entries (D s) (ZB / ZE) (coneBound (ZB / ZE) (eps s) (da s) (ds s) (dc s) (dr s))
+    (entry_bounds (D s) (x s) (t s) ZE ZB (eps s) (da s) (ds s) (dc s) (dr s) he hb (ht s) (cross s) (axis s) (symm s)
+      (cyc s) (refl s))
+    i j
+has type
+  |D s i j - if i = j then ZB / ZE else 0| ≤ coneBound (ZB / ZE) (eps s) (da s) (ds s) (dc s) (dr s) : Prop
+but is expected to have type
+  |D s i j - if i = j then ZB / ZE else 0| ≤ coneBound (ZB / ZE) (eps s) (da s) (ds s) (dc s) (dr s) / 2 : Prop
+exit 1
+Fri Dec 18 23:34:50 CST 2026

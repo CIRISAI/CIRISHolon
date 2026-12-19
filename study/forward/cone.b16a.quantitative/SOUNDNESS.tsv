@@ -1,0 +1,711 @@
+# SOUNDNESS for cone.b16a.quantitative (task B16a), step 3. Made by soundness_checks.mjs; run it again to remake this table.
+# worktree HEAD 4f08990aca462485506c3e68cf65df383f55367b; origin/main fd430a5648037040700b8c19ed79640cc2976e0a; checker totals: fields/nature/holon/store/records: 6062 records: 842 hold, 5220 pending, 0 fail | fields/nature/holon-documents/store/records: 259 records: 0 hold, 259 pending, 0 fail | study/forward/credits.2026_12/records: 39 records: 7 hold, 32 pending, 0 fail | study/forward/graph.clusters/records: 8 records: 0 hold, 8 pending, 0 fail | study/forward/harvest.baryo.overshoot1.const_tau/records: 102 records: 80 hold, 22 pending, 0 fail | study/forward/harvest.baryo.overshoot1.order_k400/records: 67 records: 26 hold, 41 pending, 0 fail | study/forward/harvest.baryo.overshoot1.predictor_v1/records: 107 records: 60 hold, 47 pending, 0 fail | study/forward/harvest.baryo.t5/records: 100 records: 58 hold, 42 pending, 0 fail | study/forward/harvest.conformance.uncert_table1/records: 108 records: 23 hold, 85 pending, 0 fail | study/forward/harvest.omega.array_drive1/records: 230 records: 102 hold, 128 pending, 0 fail | study/forward/harvest.omega.join_uncert1/records: 54 records: 16 hold, 38 pending, 0 fail | study/forward/harvest.omega.one_read1.referee_gates/records: 151 records: 60 hold, 91 pending, 0 fail | study/forward/harvest.ontology.holonomy_rent/records: 109 records: 66 hold, 43 pending, 0 fail | study/forward/harvest.qasm.bakeoff/records: 45 records: 27 hold, 18 pending, 0 fail | study/forward/harvest.unify.keystone1/records: 104 records: 58 hold, 46 pending, 0 fail | study/forward/harvest.unify.lorentz3/records: 128 records: 99 hold, 29 pending, 0 fail | study/forward/harvest.unify.lorentz3c.route_r/records: 132 records: 70 hold, 62 pending, 0 fail | study/forward/harvest.unify.partner_speed1.line_l/records: 128 records: 42 hold, 86 pending, 0 fail | study/forward/harvest.unify.three_families1/records: 121 records: 54 hold, 67 pending, 0 fail | study/forward/kernel.wgsl.step1/records: 59 records: 27 hold, 32 pending, 0 fail | study/forward/land.all_2026_12_18.join/records: 19 records: 0 hold, 19 pending, 0 fail | study/forward/land.all_2026_12_18.wave_a/records: 19 records: 0 hold, 19 pending, 0 fail | study/forward/land.all_2026_12_18.wave_b/records: 14 records: 0 hold, 14 pending, 0 fail | study/forward/omega.ripples.drafts/records: 4 records: 1 hold, 3 pending, 0 fail | study/forward/plan.reties/records: 45 records: 12 hold, 33 pending, 0 fail | study/forward/steelman.claims/records: 650 records: 179 hold, 471 pending, 0 fail | study/forward/unify.derived_bars.speed_lane/records: 50 records: 1 hold, 49 pending, 0 fail | study/forward/unify.hand8.land/records: 12 records: 0 hold, 12 pending, 0 fail | study/forward/unify.hand8.replay_mac/records: 47 records: 11 hold, 36 pending, 0 fail | study/forward/unify.hand9.gates/records: 59 records: 16 hold, 43 pending, 0 fail | study/forward/unify.hand9.survey/records: 38 records: 7 hold, 31 pending, 0 fail | study/forward/unify.hand_carrier1.line_c2/records: 86 records: 20 hold, 66 pending, 0 fail | study/forward/unify.hand_carrier1.read1/records: 97 records: 23 hold, 74 pending, 0 fail | study/forward/unify.hand_ladder1.stake_draft/records: 13 records: 0 hold, 13 pending, 0 fail
+# Rule applied (the research lead's): code checks existence, digests, ancestry; CONTENT is taken as generated, not re-checked. "sound" here never says a claim is true.
+# Standing is set by code from the flags; 'sound with a limit' carries the limit step 2 recorded or a soft flag (missed rule, draft, place changed since the cited commit, audit refused).
+n	ref	what	check	by	result	standing	why_or_limit
+1	steelman.l58.cone_iff_cross	study record	record exists	code	forward/steelman.claims; type statement; kind proof; strength proved; held reported	sound with a limit	forward record written from the steelman evaluation; the Lean theorem it grounds on is not built here
+1	steelman.l58.cone_iff_cross	study record	format checker (study.py check)	code	holds		
+1	steelman.l58.cone_iff_cross	study record	place (source) STEELMAN.md line 58	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+1	steelman.l58.cone_iff_cross	study record	place (proof) lean/CIRISHolon/ContactEndToEnd.lean cone_iff_cross, line 101	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+1	steelman.l58.cone_iff_cross	study record	comparison	code	none on this statement		
+1	steelman.l58.cone_iff_cross	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+1	steelman.l58.cone_iff_cross	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+1	steelman.l58.cone_iff_cross	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+2	steelman.l59.independent_stiffness	study record	record exists	code	forward/steelman.claims; type statement; kind proof; strength proved; held reported	sound with a limit	forward record; Lean not built here
+2	steelman.l59.independent_stiffness	study record	format checker (study.py check)	code	pending (record_not_held)		
+2	steelman.l59.independent_stiffness	study record	place (source) STEELMAN.md line 59	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+2	steelman.l59.independent_stiffness	study record	place (proof) lean/CIRISHolon/ContactEndToEnd.lean independent_stiffness, line 128	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+2	steelman.l59.independent_stiffness	study record	comparison	code	none on this statement		
+2	steelman.l59.independent_stiffness	study record	uses (task ties) and waiting list	code	2 uses: B10 as premise, B7b as test; waiting.jsonl: none		
+2	steelman.l59.independent_stiffness	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+2	steelman.l59.independent_stiffness	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+3	steelman.l105.rca_end_to_end	study record	record exists	code	forward/steelman.claims; type statement; kind proof; strength proved; held reported	sound with a limit	forward record; the evaluation says the cone conjunct is an assumed input restated
+3	steelman.l105.rca_end_to_end	study record	format checker (study.py check)	code	holds		
+3	steelman.l105.rca_end_to_end	study record	place (source) STEELMAN.md line 105	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+3	steelman.l105.rca_end_to_end	study record	place (proof) lean/CIRISHolon/RelationalEndToEnd.lean rca_end_to_end, lines 588 to 607; polar_link_covariant, line 396	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+3	steelman.l105.rca_end_to_end	study record	comparison	code	none on this statement		
+3	steelman.l105.rca_end_to_end	study record	uses (task ties) and waiting list	code	5 uses: A14 as test, B16 as test, C12 as test, F10b as test, F10c as test; waiting.jsonl: none		
+3	steelman.l105.rca_end_to_end	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+3	steelman.l105.rca_end_to_end	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+4	steelman.l105.final_three	study record	record exists	code	forward/steelman.claims; type statement; kind proof; strength proved; held reported	sound with a limit	its ground names FinalThree by lines, so the evidence tool reports the theorem as lacking; the file and theorems are in the tree
+4	steelman.l105.final_three	study record	format checker (study.py check)	code	holds		
+4	steelman.l105.final_three	study record	place (source) STEELMAN.md line 105	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+4	steelman.l105.final_three	study record	place (proof) lean/CIRISHolon/FinalThree.lean lines 44, 73, 135, 143 and 179	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+4	steelman.l105.final_three	study record	comparison	code	none on this statement		
+4	steelman.l105.final_three	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+4	steelman.l105.final_three	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+4	steelman.l105.final_three	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+5	steelman.l107.cone1_amend2	study record	record exists	code	forward/steelman.claims; type statement; kind conclusion; strength measured; held reported	sound with a limit	measured, tentative; amendment written after two looks
+5	steelman.l107.cone1_amend2	study record	format checker (study.py check)	code	pending (record_not_held)		
+5	steelman.l107.cone1_amend2	study record	place (source) STEELMAN.md line 107	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+5	steelman.l107.cone1_amend2	study record	comparison	code	none on this statement		
+5	steelman.l107.cone1_amend2	study record	uses (task ties) and waiting list	code	2 uses: B12b as test, B13 as test; waiting.jsonl: none		
+5	steelman.l107.cone1_amend2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+5	steelman.l107.cone1_amend2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+6	steelman.l107.cone2_drift	study record	record exists	code	forward/steelman.claims; type statement; kind conclusion; strength measured; held reported	sound with a limit	measured, tentative
+6	steelman.l107.cone2_drift	study record	format checker (study.py check)	code	pending (record_not_held)		
+6	steelman.l107.cone2_drift	study record	place (source) STEELMAN.md line 107	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+6	steelman.l107.cone2_drift	study record	comparison	code	none on this statement		
+6	steelman.l107.cone2_drift	study record	uses (task ties) and waiting list	code	3 uses: A13a as test, B12b as test, B5 as test; waiting.jsonl: none		
+6	steelman.l107.cone2_drift	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+6	steelman.l107.cone2_drift	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+7	steelman.l108.remainder_c1_c12	study record	record exists	code	forward/steelman.claims; type statement; kind question; strength open; held reported	sound with a limit	a question, open; red leg; used as background only
+7	steelman.l108.remainder_c1_c12	study record	format checker (study.py check)	code	holds		
+7	steelman.l108.remainder_c1_c12	study record	place (source) STEELMAN.md line 108	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+7	steelman.l108.remainder_c1_c12	study record	comparison	code	none on this statement		
+7	steelman.l108.remainder_c1_c12	study record	uses (task ties) and waiting list	code	8 uses: A14 as test, B16 as test, B19 as test, C18 as test, C28 as test, D12 as test, E17 as test, F12 as test; waiting.jsonl: none		
+7	steelman.l108.remainder_c1_c12	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+7	steelman.l108.remainder_c1_c12	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+8	steelman.l644.three_alike	study record	record exists	code	forward/steelman.claims; type statement; kind conclusion; strength wager; held reported	sound with a limit	a wager resting on hand6.s2 whose rule G-Z6 was missed
+8	steelman.l644.three_alike	study record	format checker (study.py check)	code	pending (record_not_held)		
+8	steelman.l644.three_alike	study record	place (source) STEELMAN.md line 644	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+8	steelman.l644.three_alike	study record	place (proof) lean/CIRISHolon/StraightLine.lean the beat's axis symmetry (:421); CubeWalk.lean :83, :94	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+8	steelman.l644.three_alike	study record	comparison	code	none on this statement		
+8	steelman.l644.three_alike	study record	uses (task ties) and waiting list	code	2 uses: CIRISHolon GANTT.md (dra as test, CIRISHolon GANTT.md (dra as test; waiting.jsonl: none		
+8	steelman.l644.three_alike	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+8	steelman.l644.three_alike	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+9	steelman.l67.top_speed_is_light	study record	record exists	code	forward/steelman.claims; type statement; kind conclusion; strength wager; held reported	sound with a limit	background only
+9	steelman.l67.top_speed_is_light	study record	format checker (study.py check)	code	holds		
+9	steelman.l67.top_speed_is_light	study record	place (source) STEELMAN.md line 67	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+9	steelman.l67.top_speed_is_light	study record	place (proof) lean/CIRISHolon/StraightLine.lean step1_one_cell_per_frame, line 417	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+9	steelman.l67.top_speed_is_light	study record	comparison	code	none on this statement		
+9	steelman.l67.top_speed_is_light	study record	uses (task ties) and waiting list	code	3 uses: B14 as test, B15b as test, B2 as test; waiting.jsonl: none		
+9	steelman.l67.top_speed_is_light	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+9	steelman.l67.top_speed_is_light	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+10	steelman.l235.top_speed_is_light	study record	record exists	code	forward/steelman.claims; type statement; kind conclusion; strength open; held reported	sound with a limit	background only
+10	steelman.l235.top_speed_is_light	study record	format checker (study.py check)	code	holds		
+10	steelman.l235.top_speed_is_light	study record	place (source) STEELMAN.md line 235	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+10	steelman.l235.top_speed_is_light	study record	place (proof) lean/CIRISHolon/OffsetWalk.lean speed_bound, line 139	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+10	steelman.l235.top_speed_is_light	study record	comparison	code	none on this statement		
+10	steelman.l235.top_speed_is_light	study record	uses (task ties) and waiting list	code	1 uses: B15b as test; waiting.jsonl: none		
+10	steelman.l235.top_speed_is_light	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+10	steelman.l235.top_speed_is_light	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+11	steelman.l83.effective_cone_reads	study record	record exists	code	forward/steelman.claims; type statement; kind conclusion; strength measured; held reported	sound with a limit	measured, tentative
+11	steelman.l83.effective_cone_reads	study record	format checker (study.py check)	code	pending (record_not_held)		
+11	steelman.l83.effective_cone_reads	study record	place (source) STEELMAN.md line 83	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+11	steelman.l83.effective_cone_reads	study record	comparison	code	none on this statement		
+11	steelman.l83.effective_cone_reads	study record	uses (task ties) and waiting list	code	3 uses: A13a as test, B12b as test, B5 as limit; waiting.jsonl: none		
+11	steelman.l83.effective_cone_reads	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+11	steelman.l83.effective_cone_reads	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+12	conformance.unify.rca_contact_tier.s3_3	study record	record exists	code	store; type statement; kind conclusion; strength measured; held reported	sound with a limit	the report shows no proof-checker output
+12	conformance.unify.rca_contact_tier.s3_3	study record	format checker (study.py check)	code	pending (file_not_held)		
+12	conformance.unify.rca_contact_tier.s3_3	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_contact_tier.json: matches		
+12	conformance.unify.rca_contact_tier.s3_3	study record	place (source) conformance/unify/RCA_CONTACT_TIER_RESULTS.md line 80	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+12	conformance.unify.rca_contact_tier.s3_3	study record	experiment conformance.unify.rca_contact_tier: report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches worktree, matches origin/main		
+12	conformance.unify.rca_contact_tier.s3_3	study record	experiment conformance.unify.rca_contact_tier: plan	code	none listed: {"missing":"no plan was found for it"}		
+12	conformance.unify.rca_contact_tier.s3_3	study record	experiment conformance.unify.rca_contact_tier: run again?	code	no (it has not been run again here)		
+12	conformance.unify.rca_contact_tier.s3_3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 16 (rounds 9, same 3, not found 4); of 0 numbers in this statement's words, 0 are in traced.tsv		
+12	conformance.unify.rca_contact_tier.s3_3	study record	comparison	code	none on this statement; none on any statement of its experiment		
+12	conformance.unify.rca_contact_tier.s3_3	study record	uses (task ties) and waiting list	code	1 uses: B16 as premise; waiting.jsonl: holon.use.b16.conformance.unify.rca_contact_tier.s3_3 [no_method_yet]		
+12	conformance.unify.rca_contact_tier.s3_3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (2)		
+12	conformance.unify.rca_contact_tier.s3_3	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+13	conformance.unify.rca_contact_tier.s3_4	study record	record exists	code	store; type statement; kind conclusion; strength open; held reported	sound with a limit	by reading: what is disputed (twice, and again at settle) is its USE to task A12 as a limit, not the statement and not its ties to B14, B15, B16, F9; open conclusion; it waits for a person on that use. code flags: disputed. open conclusion; a use of it to A12 waits for a person
+13	conformance.unify.rca_contact_tier.s3_4	study record	format checker (study.py check)	code	pending (file_not_held)		
+13	conformance.unify.rca_contact_tier.s3_4	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_contact_tier.json: matches		
+13	conformance.unify.rca_contact_tier.s3_4	study record	place (source) conformance/unify/RCA_CONTACT_TIER_RESULTS.md line 86	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+13	conformance.unify.rca_contact_tier.s3_4	study record	experiment conformance.unify.rca_contact_tier: report digest	code	conformance/unify/RCA_CONTACT_TIER_RESULTS.md: matches worktree, matches origin/main		
+13	conformance.unify.rca_contact_tier.s3_4	study record	experiment conformance.unify.rca_contact_tier: plan	code	none listed: {"missing":"no plan was found for it"}		
+13	conformance.unify.rca_contact_tier.s3_4	study record	experiment conformance.unify.rca_contact_tier: run again?	code	no (it has not been run again here)		
+13	conformance.unify.rca_contact_tier.s3_4	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 16 (rounds 9, same 3, not found 4); of 0 numbers in this statement's words, 0 are in traced.tsv		
+13	conformance.unify.rca_contact_tier.s3_4	study record	comparison	code	none on this statement; none on any statement of its experiment		
+13	conformance.unify.rca_contact_tier.s3_4	study record	uses (task ties) and waiting list	code	4 uses: B14 as limit, B15 as limit, B16 as limit, F9 as limit; waiting.jsonl: holon.use.b14.conformance.unify.rca_contact_tier.s3_4 [no_method_yet]; holon.use.b15.conformance.unify.rca_contact_tier.s3_4 [no_method_yet]; holon.use.b16.conformance.unify.rca_contact_tier.s3_4 [no_method_yet]; holon.use.f9.conformance.unify.rca_contact_tier.s3_4 [no_method_yet]		
+13	conformance.unify.rca_contact_tier.s3_4	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (2); holon_uses/again/disputed.tsv (1: A12 | conformance.unify.rca_contact_tier.s3_4); holon_uses/again/settle/disputed.tsv (1: A12 | conformance.unify.rca_contact_tier.s3_4); holon_uses/doubt.tsv (1)		
+13	conformance.unify.rca_contact_tier.s3_4	study record	links	code	1 links; qualifies/corrects/contradicts: none		
+14	conformance.unify.rca_causal.s2_6	study record	record exists	code	store; type statement; kind conclusion; strength open; held reported	sound with a limit	open conclusion, tied to B10 only
+14	conformance.unify.rca_causal.s2_6	study record	format checker (study.py check)	code	pending (file_not_held)		
+14	conformance.unify.rca_causal.s2_6	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_causal.json: matches		
+14	conformance.unify.rca_causal.s2_6	study record	place (source) conformance/unify/RCA_CAUSAL_RESULTS.md line 67	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+14	conformance.unify.rca_causal.s2_6	study record	experiment conformance.unify.rca_causal: report digest	code	conformance/unify/RCA_CAUSAL_RESULTS.md: matches worktree, matches origin/main		
+14	conformance.unify.rca_causal.s2_6	study record	experiment conformance.unify.rca_causal: plan	code	none listed: {"missing":"no plan was found for it"}		
+14	conformance.unify.rca_causal.s2_6	study record	experiment conformance.unify.rca_causal: run again?	code	no (it has not been run again here)		
+14	conformance.unify.rca_causal.s2_6	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 25 (same 5, rounds 17, not found 3); of 0 numbers in this statement's words, 0 are in traced.tsv		
+14	conformance.unify.rca_causal.s2_6	study record	comparison	code	none on this statement; none on any statement of its experiment		
+14	conformance.unify.rca_causal.s2_6	study record	uses (task ties) and waiting list	code	1 uses: B10 as limit; waiting.jsonl: holon.use.b10.conformance.unify.rca_causal.s2_6 [no_method_yet]		
+14	conformance.unify.rca_causal.s2_6	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (2); holon_uses/doubt.tsv (1)		
+14	conformance.unify.rca_causal.s2_6	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+15	conformance.unify.rca_causal.s2_5	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	by reading: what is disputed is its use to task A11 (premise, mended to limit); here it is only named as supported by rca_contact_tier.s3_4. code flags: disputed. named as supported by rca_contact_tier.s3_4
+15	conformance.unify.rca_causal.s2_5	study record	format checker (study.py check)	code	pending (file_not_held)		
+15	conformance.unify.rca_causal.s2_5	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_causal.json: matches		
+15	conformance.unify.rca_causal.s2_5	study record	place (source) conformance/unify/RCA_CAUSAL_RESULTS.md line 63	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+15	conformance.unify.rca_causal.s2_5	study record	experiment conformance.unify.rca_causal: report digest	code	conformance/unify/RCA_CAUSAL_RESULTS.md: matches worktree, matches origin/main		
+15	conformance.unify.rca_causal.s2_5	study record	experiment conformance.unify.rca_causal: plan	code	none listed: {"missing":"no plan was found for it"}		
+15	conformance.unify.rca_causal.s2_5	study record	experiment conformance.unify.rca_causal: run again?	code	no (it has not been run again here)		
+15	conformance.unify.rca_causal.s2_5	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 25 (same 5, rounds 17, not found 3); of 1 numbers in this statement's words, 1 are in traced.tsv: 0.9994674679		
+15	conformance.unify.rca_causal.s2_5	study record	comparison	code	none on this statement; none on any statement of its experiment		
+15	conformance.unify.rca_causal.s2_5	study record	uses (task ties) and waiting list	code	2 uses: A11 as limit, A7 as background; waiting.jsonl: holon.use.a11.conformance.unify.rca_causal.s2_5 [no_method_yet]; holon.use.a7.conformance.unify.rca_causal.s2_5 [no_method_yet]		
+15	conformance.unify.rca_causal.s2_5	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1); holon_uses/again/disputed.tsv (1: A11 | conformance.unify.rca_causal.s2_5); holon_uses/doubt.tsv (1)		
+15	conformance.unify.rca_causal.s2_5	study record	links	code	1 links; qualifies/corrects/contradicts: none		
+16	papers.v.s3	study record	record exists	code	documents; type statement; kind conclusion; strength open; held reported	sound with a limit	open conclusion from a paper; no comparison
+16	papers.v.s3	study record	format checker (study.py check)	code	pending (file_not_held)		
+16	papers.v.s3	study record	evidence digest (run)	code	store experiments/papers.v.json: matches		
+16	papers.v.s3	study record	place (source) papers/V.md line 36	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+16	papers.v.s3	study record	experiment papers.v: report digest	code	papers/V.md: matches worktree, matches origin/main		
+16	papers.v.s3	study record	experiment papers.v: plan	code	none listed: {"missing":"no plan was found for it"}		
+16	papers.v.s3	study record	experiment papers.v: run again?	code	no (it has not been run again here)		
+16	papers.v.s3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 2 (same 2); of 0 numbers in this statement's words, 0 are in traced.tsv		
+16	papers.v.s3	study record	comparison	code	none on this statement; none on any statement of its experiment		
+16	papers.v.s3	study record	uses (task ties) and waiting list	code	6 uses: A12 as limit, A7 as limit, B12 as premise, B15 as premise, B16 as premise, B8 as premise; waiting.jsonl: holon_documents.use.a12.papers.v.s3 [no_method_yet]; holon_documents.use.a7.papers.v.s3 [no_method_yet]; holon_documents.use.b12.papers.v.s3 [no_method_yet]; holon_documents.use.b15.papers.v.s3 [no_method_yet]; holon_documents.use.b16.papers.v.s3 [no_method_yet]; holon_documents.use.b8.papers.v.s3 [no_method_yet]		
+16	papers.v.s3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_documents_uses/doubt.tsv (1)		
+16	papers.v.s3	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+17	papers.v.s2	study record	record exists	code	documents; type statement; kind fact; strength measured; held reported	sound with a limit	no comparison; no condition beyond the sentence
+17	papers.v.s2	study record	format checker (study.py check)	code	pending (file_not_held)		
+17	papers.v.s2	study record	evidence digest (run)	code	store experiments/papers.v.json: matches		
+17	papers.v.s2	study record	place (source) papers/V.md line 17	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+17	papers.v.s2	study record	experiment papers.v: report digest	code	papers/V.md: matches worktree, matches origin/main		
+17	papers.v.s2	study record	experiment papers.v: plan	code	none listed: {"missing":"no plan was found for it"}		
+17	papers.v.s2	study record	experiment papers.v: run again?	code	no (it has not been run again here)		
+17	papers.v.s2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 2 (same 2); of 1 numbers in this statement's words, 1 are in traced.tsv: 0.0205139		
+17	papers.v.s2	study record	comparison	code	none on this statement; none on any statement of its experiment		
+17	papers.v.s2	study record	uses (task ties) and waiting list	code	1 uses: B12 as test; waiting.jsonl: holon_documents.use.b12.papers.v.s2 [no_method_yet]		
+17	papers.v.s2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_documents_uses/doubt.tsv (2)		
+17	papers.v.s2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+18	papers.ii.s2	study record	record exists	code	documents; type statement; kind conclusion; strength open; held reported	sound with a limit	analytic, half-trace only; no comparison
+18	papers.ii.s2	study record	format checker (study.py check)	code	pending (file_not_held)		
+18	papers.ii.s2	study record	evidence digest (run)	code	store experiments/papers.ii.json: matches		
+18	papers.ii.s2	study record	place (source) papers/II.md line 20	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+18	papers.ii.s2	study record	experiment papers.ii: report digest	code	papers/II.md: matches worktree, matches origin/main		
+18	papers.ii.s2	study record	experiment papers.ii: plan	code	none listed: {"missing":"no plan was found for it"}		
+18	papers.ii.s2	study record	experiment papers.ii: run again?	code	no (it has not been run again here)		
+18	papers.ii.s2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 1 (not found 1); of 0 numbers in this statement's words, 0 are in traced.tsv		
+18	papers.ii.s2	study record	comparison	code	none on this statement; none on any statement of its experiment		
+18	papers.ii.s2	study record	uses (task ties) and waiting list	code	1 uses: B12 as limit; waiting.jsonl: holon_documents.use.b12.papers.ii.s2 [no_method_yet]		
+18	papers.ii.s2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+18	papers.ii.s2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+19	conformance.unify.generations1.s4	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	one frame, order (1,2,3)
+19	conformance.unify.generations1.s4	study record	format checker (study.py check)	code	pending (file_not_held)		
+19	conformance.unify.generations1.s4	study record	evidence digest (run)	code	store experiments/conformance.unify.generations1.json: matches		
+19	conformance.unify.generations1.s4	study record	place (source) conformance/unify/GENERATIONS1_RESULTS.md line 69	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+19	conformance.unify.generations1.s4	study record	experiment conformance.unify.generations1: report digest	code	conformance/unify/GENERATIONS1_RESULTS.md: matches worktree, matches origin/main		
+19	conformance.unify.generations1.s4	study record	experiment conformance.unify.generations1: plan digest	code	conformance/unify/GENERATIONS1_STAKE.md: matches worktree; store says before_the_report=true		
+19	conformance.unify.generations1.s4	study record	experiment conformance.unify.generations1: run again?	code	no (it has not been run again here)		
+19	conformance.unify.generations1.s4	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 0 (none); of 0 numbers in this statement's words, 0 are in traced.tsv		
+19	conformance.unify.generations1.s4	study record	comparison	code	none on this statement; the experiment has 6 on other statements: s2 "N1 the count of Weyl nodes" sealed before, met | s2_2 "Plant 1 naive fermion doublers" sealed before, met | s3 "N2 (redone) orbit counts under G_chi and other gro" sealed before, met | s4_2 "Plant 2 symmetric Cayley order" sealed before, met | s4_3 "Plant 3 all six orders" sealed before, met | s5_3 "Kobayashi-Maskawa phase count" sealed before, met		
+19	conformance.unify.generations1.s4	study record	uses (task ties) and waiting list	code	1 uses: B12 as premise; waiting.jsonl: holon.use.b12.conformance.unify.generations1.s4 [no_method_yet]		
+19	conformance.unify.generations1.s4	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+19	conformance.unify.generations1.s4	study record	links	code	3 links; qualifies/corrects/contradicts: none		
+20	conformance.unify.generations1.s3	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	changed	by code and git: the comparison names the stake at commit 8c3c8c03 (digest matches there); the stake in the tree and on origin/main is one line different since commit 0a9a5999 (2026-11-30 19:16:54, 27 seconds after the result commit 45f5e73b and not an ancestor of it: "the pre-run amendment named as one"). The experiment file holds the later digest, which matches the tree. Step 2 stands on generations1.s4, not on s3; s4 has no comparison of its own. code flags: stake-changed. the stake digest the store holds differs from the tree today (step 2)
+20	conformance.unify.generations1.s3	study record	format checker (study.py check)	code	pending (file_not_held)		
+20	conformance.unify.generations1.s3	study record	evidence digest (run)	code	store experiments/conformance.unify.generations1.json: matches		
+20	conformance.unify.generations1.s3	study record	place (source) conformance/unify/GENERATIONS1_RESULTS.md line 48	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+20	conformance.unify.generations1.s3	study record	experiment conformance.unify.generations1: report digest	code	conformance/unify/GENERATIONS1_RESULTS.md: matches worktree, matches origin/main		
+20	conformance.unify.generations1.s3	study record	experiment conformance.unify.generations1: plan digest	code	conformance/unify/GENERATIONS1_STAKE.md: matches worktree; store says before_the_report=true		
+20	conformance.unify.generations1.s3	study record	experiment conformance.unify.generations1: run again?	code	no (it has not been run again here)		
+20	conformance.unify.generations1.s3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 0 (none); of 0 numbers in this statement's words, 0 are in traced.tsv		
+20	conformance.unify.generations1.s3	study record	comparison: N2 (redone) orbit counts under G_chi and other groups	code	sealed before; state scored; match met; runs undefined/undefined; stake conformance/unify/GENERATIONS1_STAKE.md: CHANGED in worktree and origin/main (digest 538dca75fb; at its commit 8c3c8c03 it matches); rule commit 8c3c8c03 IS an ancestor of result commit 45f5e73b; checker: pending (file_not_held)		
+20	conformance.unify.generations1.s3	study record	uses (task ties) and waiting list	code	1 uses: B12 as premise; waiting.jsonl: holon.use.b12.conformance.unify.generations1.s3 [no_method_yet]		
+20	conformance.unify.generations1.s3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+20	conformance.unify.generations1.s3	study record	links	code	1 links; qualifies/corrects/contradicts: none		
+21	conformance.omega.beat_cycle1.s1	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	free walk; rule G4 missed for S on its path
+21	conformance.omega.beat_cycle1.s1	study record	format checker (study.py check)	code	pending (file_not_held)		
+21	conformance.omega.beat_cycle1.s1	study record	evidence digest (run)	code	store experiments/conformance.omega.beat_cycle1.json: matches		
+21	conformance.omega.beat_cycle1.s1	study record	place (source) conformance/omega/BEAT_CYCLE1_RESULTS.md line 10	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+21	conformance.omega.beat_cycle1.s1	study record	experiment conformance.omega.beat_cycle1: report digest	code	conformance/omega/BEAT_CYCLE1_RESULTS.md: matches worktree, matches origin/main		
+21	conformance.omega.beat_cycle1.s1	study record	experiment conformance.omega.beat_cycle1: plan digest	code	conformance/omega/BEAT_CYCLE1_STAKE.md: matches worktree; store says before_the_report=true		
+21	conformance.omega.beat_cycle1.s1	study record	experiment conformance.omega.beat_cycle1: run again?	code	no (it has not been run again here)		
+21	conformance.omega.beat_cycle1.s1	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 27 (same 26, rounds 1); of 2 numbers in this statement's words, 1 are in traced.tsv: 1.54		
+21	conformance.omega.beat_cycle1.s1	study record	comparison: G3 the screw symmetry	code	sealed before; state scored; match met; runs undefined/undefined; stake conformance/omega/BEAT_CYCLE1_STAKE.md: matches worktree and origin/main; rule commit 31dd5f6f IS an ancestor of result commit c35797ea; checker: pending (file_not_held)		
+21	conformance.omega.beat_cycle1.s1	study record	uses (task ties) and waiting list	code	1 uses: B12 as background; waiting.jsonl: holon.use.b12.conformance.omega.beat_cycle1.s1 [no_method_yet]		
+21	conformance.omega.beat_cycle1.s1	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1); holon_stakes/doubt.tsv (1); holon_uses/doubt.tsv (1)		
+21	conformance.omega.beat_cycle1.s1	study record	links	code	3 links; qualifies/corrects/contradicts: none		
+22	conformance.omega.beat_cycle1.s1_3	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	code flags: missed. missed rule (G4 for S)
+22	conformance.omega.beat_cycle1.s1_3	study record	format checker (study.py check)	code	pending (file_not_held)		
+22	conformance.omega.beat_cycle1.s1_3	study record	evidence digest (run)	code	store experiments/conformance.omega.beat_cycle1.json: matches		
+22	conformance.omega.beat_cycle1.s1_3	study record	place (source) conformance/omega/BEAT_CYCLE1_RESULTS.md line 18	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+22	conformance.omega.beat_cycle1.s1_3	study record	experiment conformance.omega.beat_cycle1: report digest	code	conformance/omega/BEAT_CYCLE1_RESULTS.md: matches worktree, matches origin/main		
+22	conformance.omega.beat_cycle1.s1_3	study record	experiment conformance.omega.beat_cycle1: plan digest	code	conformance/omega/BEAT_CYCLE1_STAKE.md: matches worktree; store says before_the_report=true		
+22	conformance.omega.beat_cycle1.s1_3	study record	experiment conformance.omega.beat_cycle1: run again?	code	no (it has not been run again here)		
+22	conformance.omega.beat_cycle1.s1_3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 27 (same 26, rounds 1); of 0 numbers in this statement's words, 0 are in traced.tsv		
+22	conformance.omega.beat_cycle1.s1_3	study record	comparison: G4 two searches agree for P and S	code	sealed before; state scored; match missed; runs undefined/undefined; stake conformance/omega/BEAT_CYCLE1_STAKE.md: matches worktree and origin/main; rule commit 31dd5f6f IS an ancestor of result commit c35797ea; checker: pending (file_not_held)		
+22	conformance.omega.beat_cycle1.s1_3	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+22	conformance.omega.beat_cycle1.s1_3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1)		
+22	conformance.omega.beat_cycle1.s1_3	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+23	conformance.unify.hand6.s2	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	code flags: missed. rule G-Z6 sealed before and MISSED; a price, not D_s; lambda = 1, N = 288
+23	conformance.unify.hand6.s2	study record	format checker (study.py check)	code	pending (file_not_held)		
+23	conformance.unify.hand6.s2	study record	evidence digest (run)	code	store experiments/conformance.unify.hand6.json: matches		
+23	conformance.unify.hand6.s2	study record	place (source) conformance/unify/HAND6_RESULTS.md line 47	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: report digest	code	conformance/unify/HAND6_RESULTS.md: matches worktree, matches origin/main		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_STAKE.md: matches worktree; store says before_the_report=false		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND1.md: matches worktree; store says before_the_report=false		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND2.md: matches worktree; store says before_the_report=false		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND3.md: matches worktree; store says before_the_report=false		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND4.md: matches worktree; store says before_the_report=false		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND5.md: matches worktree; store says before_the_report=false		
+23	conformance.unify.hand6.s2	study record	experiment conformance.unify.hand6: run again?	code	no (it has not been run again here)		
+23	conformance.unify.hand6.s2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 76 (same 55, rounds 19, not found 2); of 3 numbers in this statement's words, 3 are in traced.tsv: 2.19e-2, 2.13e-2, 7.12e-4		
+23	conformance.unify.hand6.s2	study record	comparison: G-Z6: three axes agree within b/3	code	sealed before; state scored; match missed; runs 1/1; stake conformance/unify/HAND6_STAKE.md: matches worktree and origin/main; rule commit 5a26dd60 IS an ancestor of result commit 3fb44997; checker: pending (file_not_held)		
+23	conformance.unify.hand6.s2	study record	uses (task ties) and waiting list	code	2 uses: B12 as test, B13 as limit; waiting.jsonl: holon.use.b12.conformance.unify.hand6.s2 [no_method_yet]; holon.use.b13.conformance.unify.hand6.s2 [no_method_yet]		
+23	conformance.unify.hand6.s2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (4); holon_uses/doubt.tsv (1)		
+23	conformance.unify.hand6.s2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+24	conformance.unify.hand6.s3_2	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	the table gives no pass or fail for G-Z6
+24	conformance.unify.hand6.s3_2	study record	format checker (study.py check)	code	pending (file_not_held)		
+24	conformance.unify.hand6.s3_2	study record	evidence digest (run)	code	store experiments/conformance.unify.hand6.json: matches		
+24	conformance.unify.hand6.s3_2	study record	place (source) conformance/unify/HAND6_RESULTS.md line 66	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: report digest	code	conformance/unify/HAND6_RESULTS.md: matches worktree, matches origin/main		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_STAKE.md: matches worktree; store says before_the_report=false		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND1.md: matches worktree; store says before_the_report=false		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND2.md: matches worktree; store says before_the_report=false		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND3.md: matches worktree; store says before_the_report=false		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND4.md: matches worktree; store says before_the_report=false		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND5.md: matches worktree; store says before_the_report=false		
+24	conformance.unify.hand6.s3_2	study record	experiment conformance.unify.hand6: run again?	code	no (it has not been run again here)		
+24	conformance.unify.hand6.s3_2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 76 (same 55, rounds 19, not found 2); of 3 numbers in this statement's words, 2 are in traced.tsv: 1e-4, 2.19e-2		
+24	conformance.unify.hand6.s3_2	study record	comparison	code	none on this statement; the experiment has 5 on other statements: s0_2 "Ladder rule: branches on sign changes of d across " sealed before, met | s2 "G-Z6: three axes agree within b/3" sealed before, missed | s3 "G-Z3 resolution bar" sealed before, met | s3 "Outcome 2: RUNS test" sealed before, met | s4_2 "Section 5: d is negative at the closing 0.79448 by" sealed before, not_run		
+24	conformance.unify.hand6.s3_2	study record	uses (task ties) and waiting list	code	2 uses: B12 as limit, B13 as limit; waiting.jsonl: holon.use.b12.conformance.unify.hand6.s3_2 [no_method_yet]; holon.use.b13.conformance.unify.hand6.s3_2 [no_method_yet]		
+24	conformance.unify.hand6.s3_2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_stakes/doubt.tsv (1); holon_stakes_try/doubt.tsv (1)		
+24	conformance.unify.hand6.s3_2	study record	links	code	1 links; qualifies/corrects/contradicts: none		
+25	conformance.unify.hand6.s4_2	study record	record exists	code	store; type statement; kind conclusion; strength open; held reported	sound with a limit	rule not run
+25	conformance.unify.hand6.s4_2	study record	format checker (study.py check)	code	pending (file_not_held)		
+25	conformance.unify.hand6.s4_2	study record	evidence digest (run)	code	store experiments/conformance.unify.hand6.json: matches		
+25	conformance.unify.hand6.s4_2	study record	place (source) conformance/unify/HAND6_RESULTS.md line 88	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: report digest	code	conformance/unify/HAND6_RESULTS.md: matches worktree, matches origin/main		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_STAKE.md: matches worktree; store says before_the_report=false		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND1.md: matches worktree; store says before_the_report=false		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND2.md: matches worktree; store says before_the_report=false		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND3.md: matches worktree; store says before_the_report=false		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND4.md: matches worktree; store says before_the_report=false		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: plan digest	code	conformance/unify/HAND6_AMEND5.md: matches worktree; store says before_the_report=false		
+25	conformance.unify.hand6.s4_2	study record	experiment conformance.unify.hand6: run again?	code	no (it has not been run again here)		
+25	conformance.unify.hand6.s4_2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 76 (same 55, rounds 19, not found 2); of 1 numbers in this statement's words, 1 are in traced.tsv: 0.79448		
+25	conformance.unify.hand6.s4_2	study record	comparison: Section 5: d is negative at the closing 0.79448 by derivation	code	sealed before; state not_run; match -; runs undefined/undefined; stake conformance/unify/HAND6_STAKE.md: matches worktree and origin/main; rule commit 5a26dd60 IS an ancestor of result commit 0a9751fc; checker: pending (file_not_held)		
+25	conformance.unify.hand6.s4_2	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+25	conformance.unify.hand6.s4_2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_uses/doubt.tsv (2)		
+25	conformance.unify.hand6.s4_2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	record exists	code	store; type statement; kind conclusion; strength open; held reported	sound with a limit	open conclusion; experiment NOT-READ; amendment 2 dated after the report
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	format checker (study.py check)	code	pending (file_not_held)		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_gauge_cone1.json: matches		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	place (source) conformance/unify/RCA_GAUGE_CONE1_RESULTS.md line 40	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	experiment conformance.unify.rca_gauge_cone1: report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md: matches worktree; store says before_the_report=true		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md: matches worktree; store says before_the_report=false		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	experiment conformance.unify.rca_gauge_cone1: run again?	code	no (it has not been run again here)		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 28 (same 18, rounds 5, not found 5); of 0 numbers in this statement's words, 0 are in traced.tsv		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	comparison	code	none on this statement; the experiment has 5 on other statements: s1 "G-GC0 WASM vs referee conformance" sealed before, met | s1 "G-GC3 instrument vs whole operator" sealed before, met | s1 "P-GC0 planted PAIR_A schedule" sealed before, met | s1 "P-GC3 planted wrong sign" sealed before, met | s1_3 "G-GC2 positive stiffness and step stability" sealed before, missed		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	uses (task ties) and waiting list	code	2 uses: B5 as premise, B6 as premise; waiting.jsonl: holon.use.b5.conformance.unify.rca_gauge_cone1.s2_3 [no_method_yet]; holon.use.b6.conformance.unify.rca_gauge_cone1.s2_3 [no_method_yet]		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+26	conformance.unify.rca_gauge_cone1.s2_3	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	experiment NOT-READ
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	format checker (study.py check)	code	pending (file_not_held)		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_gauge_cone1.json: matches		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	place (source) conformance/unify/RCA_GAUGE_CONE1_RESULTS.md line 40	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	experiment conformance.unify.rca_gauge_cone1: report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md: matches worktree; store says before_the_report=true		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md: matches worktree; store says before_the_report=false		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	experiment conformance.unify.rca_gauge_cone1: run again?	code	no (it has not been run again here)		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 28 (same 18, rounds 5, not found 5); of 3 numbers in this statement's words, 2 are in traced.tsv: 0.088786, 0.005450		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	comparison	code	none on this statement; the experiment has 5 on other statements: s1 "G-GC0 WASM vs referee conformance" sealed before, met | s1 "G-GC3 instrument vs whole operator" sealed before, met | s1 "P-GC0 planted PAIR_A schedule" sealed before, met | s1 "P-GC3 planted wrong sign" sealed before, met | s1_3 "G-GC2 positive stiffness and step stability" sealed before, missed		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	uses (task ties) and waiting list	code	2 uses: B5 as premise, B6 as background; waiting.jsonl: holon.use.b5.conformance.unify.rca_gauge_cone1.s2_2 [no_method_yet]; holon.use.b6.conformance.unify.rca_gauge_cone1.s2_2 [no_method_yet]		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_uses/doubt.tsv (1)		
+27	conformance.unify.rca_gauge_cone1.s2_2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+28	conformance.unify.rca_gauge_cone1.s2	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	experiment NOT-READ
+28	conformance.unify.rca_gauge_cone1.s2	study record	format checker (study.py check)	code	pending (file_not_held)		
+28	conformance.unify.rca_gauge_cone1.s2	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_gauge_cone1.json: matches		
+28	conformance.unify.rca_gauge_cone1.s2	study record	place (source) conformance/unify/RCA_GAUGE_CONE1_RESULTS.md line 39	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+28	conformance.unify.rca_gauge_cone1.s2	study record	experiment conformance.unify.rca_gauge_cone1: report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+28	conformance.unify.rca_gauge_cone1.s2	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+28	conformance.unify.rca_gauge_cone1.s2	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md: matches worktree; store says before_the_report=true		
+28	conformance.unify.rca_gauge_cone1.s2	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md: matches worktree; store says before_the_report=false		
+28	conformance.unify.rca_gauge_cone1.s2	study record	experiment conformance.unify.rca_gauge_cone1: run again?	code	no (it has not been run again here)		
+28	conformance.unify.rca_gauge_cone1.s2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 28 (same 18, rounds 5, not found 5); of 3 numbers in this statement's words, 2 are in traced.tsv: 0.0654498, 0.005450		
+28	conformance.unify.rca_gauge_cone1.s2	study record	comparison	code	none on this statement; the experiment has 5 on other statements: s1 "G-GC0 WASM vs referee conformance" sealed before, met | s1 "G-GC3 instrument vs whole operator" sealed before, met | s1 "P-GC0 planted PAIR_A schedule" sealed before, met | s1 "P-GC3 planted wrong sign" sealed before, met | s1_3 "G-GC2 positive stiffness and step stability" sealed before, missed		
+28	conformance.unify.rca_gauge_cone1.s2	study record	uses (task ties) and waiting list	code	2 uses: B5 as premise, B6 as premise; waiting.jsonl: holon.use.b5.conformance.unify.rca_gauge_cone1.s2 [no_method_yet]; holon.use.b6.conformance.unify.rca_gauge_cone1.s2 [no_method_yet]		
+28	conformance.unify.rca_gauge_cone1.s2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_uses/doubt.tsv (2)		
+28	conformance.unify.rca_gauge_cone1.s2	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	code flags: missed. rule G-GC2 sealed before and MISSED; experiment NOT-READ
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	format checker (study.py check)	code	pending (file_not_held)		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_gauge_cone1.json: matches		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	place (source) conformance/unify/RCA_GAUGE_CONE1_RESULTS.md line 22	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	experiment conformance.unify.rca_gauge_cone1: report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md: matches worktree; store says before_the_report=true		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md: matches worktree; store says before_the_report=false		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	experiment conformance.unify.rca_gauge_cone1: run again?	code	no (it has not been run again here)		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 28 (same 18, rounds 5, not found 5); of 10 numbers in this statement's words, 1 are in traced.tsv: 13848		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	comparison: G-GC2 positive stiffness and step stability	code	sealed before; state scored; match missed; runs 1/3; stake conformance/unify/RCA_GAUGE_CONE1_STAKE.md: matches worktree and origin/main; rule commit f349de5c IS an ancestor of result commit cfee0519; checker: pending (file_not_held)		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_uses/doubt.tsv (3)		
+29	conformance.unify.rca_gauge_cone1.s1_3	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+30	conformance.unify.rca_gauge_cone1.s0	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	disputed	by reading: the scoring of its comparison (UNIVERSAL-CONE-PASS / CONE-SPLIT branches: met, effect none) was refused twice by the check; step 2 uses it only for "the speed comparison is NOT-READ", which the dispute does not deny, but the comparison may not be leaned on as met. code flags: disputed. the experiment speed comparison is NOT-READ
+30	conformance.unify.rca_gauge_cone1.s0	study record	format checker (study.py check)	code	pending (file_not_held)		
+30	conformance.unify.rca_gauge_cone1.s0	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_gauge_cone1.json: matches		
+30	conformance.unify.rca_gauge_cone1.s0	study record	place (source) conformance/unify/RCA_GAUGE_CONE1_RESULTS.md line 6	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+30	conformance.unify.rca_gauge_cone1.s0	study record	experiment conformance.unify.rca_gauge_cone1: report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+30	conformance.unify.rca_gauge_cone1.s0	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+30	conformance.unify.rca_gauge_cone1.s0	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md: matches worktree; store says before_the_report=true		
+30	conformance.unify.rca_gauge_cone1.s0	study record	experiment conformance.unify.rca_gauge_cone1: plan digest	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md: matches worktree; store says before_the_report=false		
+30	conformance.unify.rca_gauge_cone1.s0	study record	experiment conformance.unify.rca_gauge_cone1: run again?	code	no (it has not been run again here)		
+30	conformance.unify.rca_gauge_cone1.s0	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 28 (same 18, rounds 5, not found 5); of 0 numbers in this statement's words, 0 are in traced.tsv		
+30	conformance.unify.rca_gauge_cone1.s0	study record	comparison	code	none on this statement; the experiment has 5 on other statements: s1 "G-GC0 WASM vs referee conformance" sealed before, met | s1 "G-GC3 instrument vs whole operator" sealed before, met | s1 "P-GC0 planted PAIR_A schedule" sealed before, met | s1 "P-GC3 planted wrong sign" sealed before, met | s1_3 "G-GC2 positive stiffness and step stability" sealed before, missed		
+30	conformance.unify.rca_gauge_cone1.s0	study record	uses (task ties) and waiting list	code	3 uses: B5 as background, B6 as background, F9 as limit; waiting.jsonl: holon.use.b5.conformance.unify.rca_gauge_cone1.s0 [no_method_yet]; holon.use.b6.conformance.unify.rca_gauge_cone1.s0 [no_method_yet]; holon.use.f9.conformance.unify.rca_gauge_cone1.s0 [no_method_yet]		
+30	conformance.unify.rca_gauge_cone1.s0	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_stakes/again/disputed.tsv (1: conformance.unify.rca_gauge_cone1 | conformance.unify.rca_gauge_cone1.s0 | UNIVERSAL-CONE-PASS / CONE-SPLIT branches); holon_stakes/doubt.tsv (1); holon_uses/doubt.tsv (3)		
+30	conformance.unify.rca_gauge_cone1.s0	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+31	conformance.unify.rca_kernel_bridges.s0	study record	record exists	code	documents; type statement; kind fact; strength measured; held reported	sound with a limit	not evidence of equal or unequal speeds
+31	conformance.unify.rca_kernel_bridges.s0	study record	format checker (study.py check)	code	pending (file_not_held)		
+31	conformance.unify.rca_kernel_bridges.s0	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_kernel_bridges.json: matches		
+31	conformance.unify.rca_kernel_bridges.s0	study record	place (source) conformance/unify/RCA_KERNEL_BRIDGES.md line 16	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+31	conformance.unify.rca_kernel_bridges.s0	study record	experiment conformance.unify.rca_kernel_bridges: report digest	code	conformance/unify/RCA_KERNEL_BRIDGES.md: matches worktree, matches origin/main		
+31	conformance.unify.rca_kernel_bridges.s0	study record	experiment conformance.unify.rca_kernel_bridges: plan	code	none listed: {"missing":"no plan was found for it"}		
+31	conformance.unify.rca_kernel_bridges.s0	study record	experiment conformance.unify.rca_kernel_bridges: run again?	code	no (it has not been run again here)		
+31	conformance.unify.rca_kernel_bridges.s0	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 2 (same 1, not found 1); of 0 numbers in this statement's words, 0 are in traced.tsv		
+31	conformance.unify.rca_kernel_bridges.s0	study record	comparison	code	none on this statement; none on any statement of its experiment		
+31	conformance.unify.rca_kernel_bridges.s0	study record	uses (task ties) and waiting list	code	3 uses: B15 as limit, B16 as test, B7 as limit; waiting.jsonl: holon_documents.use.b15.conformance.unify.rca_kernel_bridges.s0 [no_method_yet]; holon_documents.use.b16.conformance.unify.rca_kernel_bridges.s0 [no_method_yet]; holon_documents.use.b7.conformance.unify.rca_kernel_bridges.s0 [no_method_yet]		
+31	conformance.unify.rca_kernel_bridges.s0	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_documents_uses/doubt.tsv (1)		
+31	conformance.unify.rca_kernel_bridges.s0	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	record exists	code	documents; type statement; kind conclusion; strength open; held reported	sound with a limit	argued analytically, no run
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	format checker (study.py check)	code	pending (file_not_held)		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	evidence digest (run)	code	store experiments/conformance.unify.rca_kernel_bridges.json: matches		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	place (source) conformance/unify/RCA_KERNEL_BRIDGES.md line 42	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	experiment conformance.unify.rca_kernel_bridges: report digest	code	conformance/unify/RCA_KERNEL_BRIDGES.md: matches worktree, matches origin/main		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	experiment conformance.unify.rca_kernel_bridges: plan	code	none listed: {"missing":"no plan was found for it"}		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	experiment conformance.unify.rca_kernel_bridges: run again?	code	no (it has not been run again here)		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 2 (same 1, not found 1); of 0 numbers in this statement's words, 0 are in traced.tsv		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	comparison	code	none on this statement; none on any statement of its experiment		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	uses (task ties) and waiting list	code	1 uses: B14 as limit; waiting.jsonl: holon_documents.use.b14.conformance.unify.rca_kernel_bridges.s1_5 [no_method_yet]		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+32	conformance.unify.rca_kernel_bridges.s1_5	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+33	conformance.unify.effective_cone1.s5	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	code flags: qualified. window and coupling changed after the unamended run was NOT-READ; two walkers; L = 6
+33	conformance.unify.effective_cone1.s5	study record	format checker (study.py check)	code	pending (file_not_held)		
+33	conformance.unify.effective_cone1.s5	study record	evidence digest (run)	code	store experiments/conformance.unify.effective_cone1.json: matches		
+33	conformance.unify.effective_cone1.s5	study record	place (source) conformance/unify/EFFECTIVE_CONE1_RESULTS.md line 55	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+33	conformance.unify.effective_cone1.s5	study record	experiment conformance.unify.effective_cone1: report digest	code	conformance/unify/EFFECTIVE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+33	conformance.unify.effective_cone1.s5	study record	experiment conformance.unify.effective_cone1: plan digest	code	conformance/unify/EFFECTIVE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+33	conformance.unify.effective_cone1.s5	study record	experiment conformance.unify.effective_cone1: run again?	code	no (it has not been run again here)		
+33	conformance.unify.effective_cone1.s5	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 80 (same 14, percent 4, rounds 18, not found 44); of 8 numbers in this statement's words, 5 are in traced.tsv: 1.24e-3, 2.17e-3, 9.39e-4, 0.363, 0.107		
+33	conformance.unify.effective_cone1.s5	study record	comparison	code	none on this statement; the experiment has 4 on other statements: s1 "G-EC0 SIMD vs scalar bit-exact" sealed before, met | s1 "G-EC1 axis isotropy at L=6" sealed before, met | s1 "P-EC1 planted fault: repeat Frame 0" sealed before, met | s6 "Branch PAIR-B-ROUNDER" sealed before, met		
+33	conformance.unify.effective_cone1.s5	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+33	conformance.unify.effective_cone1.s5	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+33	conformance.unify.effective_cone1.s5	study record	links	code	2 links; qualifies/corrects/contradicts: conformance.unify.effective_cone2.s2 qualifies conformance.unify.effective_cone1.s5; conformance.unify.effective_cone2.s3 qualifies conformance.unify.effective_cone1.s5		
+34	conformance.unify.effective_cone1.s6_2	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	code flags: qualified. amended run; L = 6 only
+34	conformance.unify.effective_cone1.s6_2	study record	format checker (study.py check)	code	pending (file_not_held)		
+34	conformance.unify.effective_cone1.s6_2	study record	evidence digest (run)	code	store experiments/conformance.unify.effective_cone1.json: matches		
+34	conformance.unify.effective_cone1.s6_2	study record	place (source) conformance/unify/EFFECTIVE_CONE1_RESULTS.md line 61	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+34	conformance.unify.effective_cone1.s6_2	study record	experiment conformance.unify.effective_cone1: report digest	code	conformance/unify/EFFECTIVE_CONE1_RESULTS.md: matches worktree, matches origin/main		
+34	conformance.unify.effective_cone1.s6_2	study record	experiment conformance.unify.effective_cone1: plan digest	code	conformance/unify/EFFECTIVE_CONE1_STAKE.md: matches worktree; store says before_the_report=true		
+34	conformance.unify.effective_cone1.s6_2	study record	experiment conformance.unify.effective_cone1: run again?	code	no (it has not been run again here)		
+34	conformance.unify.effective_cone1.s6_2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 80 (same 14, percent 4, rounds 18, not found 44); of 3 numbers in this statement's words, 2 are in traced.tsv: 0.7545, 0.7605		
+34	conformance.unify.effective_cone1.s6_2	study record	comparison	code	none on this statement; the experiment has 4 on other statements: s1 "G-EC0 SIMD vs scalar bit-exact" sealed before, met | s1 "G-EC1 axis isotropy at L=6" sealed before, met | s1 "P-EC1 planted fault: repeat Frame 0" sealed before, met | s6 "Branch PAIR-B-ROUNDER" sealed before, met		
+34	conformance.unify.effective_cone1.s6_2	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+34	conformance.unify.effective_cone1.s6_2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1)		
+34	conformance.unify.effective_cone1.s6_2	study record	links	code	4 links; qualifies/corrects/contradicts: conformance.unify.effective_cone2.s2_3 qualifies conformance.unify.effective_cone1.s6_2; conformance.unify.effective_cone2.s3 qualifies conformance.unify.effective_cone1.s6_2; conformance.unify.effective_cone2.s3_2 qualifies conformance.unify.effective_cone1.s6_2; conformance.unify.effective_cone2.s3_3 qualifies conformance.unify.effective_cone1.s6_2		
+35	conformance.unify.effective_cone2.s2	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	instrument differs from the stake's; charged pole NOT-READ at L = 9, 12
+35	conformance.unify.effective_cone2.s2	study record	format checker (study.py check)	code	pending (file_not_held)		
+35	conformance.unify.effective_cone2.s2	study record	evidence digest (run)	code	store experiments/conformance.unify.effective_cone2.json: matches		
+35	conformance.unify.effective_cone2.s2	study record	place (source) conformance/unify/EFFECTIVE_CONE2_RESULTS.md line 27	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+35	conformance.unify.effective_cone2.s2	study record	experiment conformance.unify.effective_cone2: report digest	code	conformance/unify/EFFECTIVE_CONE2_RESULTS.md: matches worktree, matches origin/main		
+35	conformance.unify.effective_cone2.s2	study record	experiment conformance.unify.effective_cone2: plan digest	code	conformance/unify/EFFECTIVE_CONE2_STAKE.md: matches worktree; store says before_the_report=true		
+35	conformance.unify.effective_cone2.s2	study record	experiment conformance.unify.effective_cone2: run again?	code	no (it has not been run again here)		
+35	conformance.unify.effective_cone2.s2	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 61 (same 13, rounds 20, not found 28); of 6 numbers in this statement's words, 4 are in traced.tsv: 0.107, 0.7546, 1.6291, 0.8285		
+35	conformance.unify.effective_cone2.s2	study record	comparison	code	none on this statement; the experiment has 3 on other statements: s1_2 "P-EC2-0 plant: wrong hop order" sealed before, met | s1_3 "G-EC2-1 axis isotropy at L=9 and 12" sealed before, met | s2_4 "NOT-READ branch: any gate red or plant not convict" sealed before, met		
+35	conformance.unify.effective_cone2.s2	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+35	conformance.unify.effective_cone2.s2	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1)		
+35	conformance.unify.effective_cone2.s2	study record	links	code	1 links; qualifies/corrects/contradicts: conformance.unify.effective_cone2.s2 qualifies conformance.unify.effective_cone1.s5		
+36	conformance.unify.effective_cone2.s2_3	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	branch FINITE-VOLUME-DRIFT
+36	conformance.unify.effective_cone2.s2_3	study record	format checker (study.py check)	code	pending (file_not_held)		
+36	conformance.unify.effective_cone2.s2_3	study record	evidence digest (run)	code	store experiments/conformance.unify.effective_cone2.json: matches		
+36	conformance.unify.effective_cone2.s2_3	study record	place (source) conformance/unify/EFFECTIVE_CONE2_RESULTS.md line 7	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+36	conformance.unify.effective_cone2.s2_3	study record	experiment conformance.unify.effective_cone2: report digest	code	conformance/unify/EFFECTIVE_CONE2_RESULTS.md: matches worktree, matches origin/main		
+36	conformance.unify.effective_cone2.s2_3	study record	experiment conformance.unify.effective_cone2: plan digest	code	conformance/unify/EFFECTIVE_CONE2_STAKE.md: matches worktree; store says before_the_report=true		
+36	conformance.unify.effective_cone2.s2_3	study record	experiment conformance.unify.effective_cone2: run again?	code	no (it has not been run again here)		
+36	conformance.unify.effective_cone2.s2_3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 61 (same 13, rounds 20, not found 28); of 4 numbers in this statement's words, 3 are in traced.tsv: 0.7546, 0.8285, 1.629		
+36	conformance.unify.effective_cone2.s2_3	study record	comparison	code	none on this statement; the experiment has 3 on other statements: s1_2 "P-EC2-0 plant: wrong hop order" sealed before, met | s1_3 "G-EC2-1 axis isotropy at L=9 and 12" sealed before, met | s2_4 "NOT-READ branch: any gate red or plant not convict" sealed before, met		
+36	conformance.unify.effective_cone2.s2_3	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+36	conformance.unify.effective_cone2.s2_3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1); holon_stakes/doubt.tsv (1)		
+36	conformance.unify.effective_cone2.s2_3	study record	links	code	1 links; qualifies/corrects/contradicts: conformance.unify.effective_cone2.s2_3 qualifies conformance.unify.effective_cone1.s6_2		
+37	conformance.unify.effective_cone2.s3	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	qualifies effective_cone1.s5
+37	conformance.unify.effective_cone2.s3	study record	format checker (study.py check)	code	pending (file_not_held)		
+37	conformance.unify.effective_cone2.s3	study record	evidence digest (run)	code	store experiments/conformance.unify.effective_cone2.json: matches		
+37	conformance.unify.effective_cone2.s3	study record	place (source) conformance/unify/EFFECTIVE_CONE2_RESULTS.md line 37	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+37	conformance.unify.effective_cone2.s3	study record	experiment conformance.unify.effective_cone2: report digest	code	conformance/unify/EFFECTIVE_CONE2_RESULTS.md: matches worktree, matches origin/main		
+37	conformance.unify.effective_cone2.s3	study record	experiment conformance.unify.effective_cone2: plan digest	code	conformance/unify/EFFECTIVE_CONE2_STAKE.md: matches worktree; store says before_the_report=true		
+37	conformance.unify.effective_cone2.s3	study record	experiment conformance.unify.effective_cone2: run again?	code	no (it has not been run again here)		
+37	conformance.unify.effective_cone2.s3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 61 (same 13, rounds 20, not found 28); of 5 numbers in this statement's words, 3 are in traced.tsv: 0.107, 0.7546, 0.8285		
+37	conformance.unify.effective_cone2.s3	study record	comparison	code	none on this statement; the experiment has 3 on other statements: s1_2 "P-EC2-0 plant: wrong hop order" sealed before, met | s1_3 "G-EC2-1 axis isotropy at L=9 and 12" sealed before, met | s2_4 "NOT-READ branch: any gate red or plant not convict" sealed before, met		
+37	conformance.unify.effective_cone2.s3	study record	uses (task ties) and waiting list	code	0 uses: none; waiting.jsonl: none		
+37	conformance.unify.effective_cone2.s3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (2); holon_uses/doubt.tsv (1)		
+37	conformance.unify.effective_cone2.s3	study record	links	code	2 links; qualifies/corrects/contradicts: conformance.unify.effective_cone2.s3 qualifies conformance.unify.effective_cone1.s5; conformance.unify.effective_cone2.s3 qualifies conformance.unify.effective_cone1.s6_2		
+38	conformance.unify.lorentz1p.s4_3	study record	record exists	code	store; type statement; kind conclusion; strength open; held reported	sound with a limit	a lesson; open conclusion
+38	conformance.unify.lorentz1p.s4_3	study record	format checker (study.py check)	code	pending (file_not_held)		
+38	conformance.unify.lorentz1p.s4_3	study record	evidence digest (run)	code	store experiments/conformance.unify.lorentz1p.json: matches		
+38	conformance.unify.lorentz1p.s4_3	study record	place (source) conformance/unify/LORENTZ1P_RESULTS.md line 52	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+38	conformance.unify.lorentz1p.s4_3	study record	experiment conformance.unify.lorentz1p: report digest	code	conformance/unify/LORENTZ1P_RESULTS.md: matches worktree, matches origin/main		
+38	conformance.unify.lorentz1p.s4_3	study record	experiment conformance.unify.lorentz1p: plan digest	code	conformance/unify/LORENTZ1P_STAKE.md: matches worktree; store says before_the_report=true		
+38	conformance.unify.lorentz1p.s4_3	study record	experiment conformance.unify.lorentz1p: run again?	code	no (it has not been run again here)		
+38	conformance.unify.lorentz1p.s4_3	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 59 (rounds 31, same 10, not found 18); of 0 numbers in this statement's words, 0 are in traced.tsv		
+38	conformance.unify.lorentz1p.s4_3	study record	comparison	code	none on this statement; the experiment has 11 on other statements: s1 "Z1 no reading" sealed before, met | s1_2 "PG4 the fit: four-term vs three-term intercepts" sealed before, missed | s1_3 "PG5 capped boxes" sealed before, missed | s2 "PG1 the code: eps=0 image reproduces LORENTZ1 piec" sealed before, met | s2 "PG2 the period of the image mean" sealed before, met | s2 "PG3 the shell ratio" sealed before, met | s2 "PG6 the identity: direct cubature vs image form" sealed before, met | s2 "PG7 the gauge vector identity at every image" sealed before, met | ...		
+38	conformance.unify.lorentz1p.s4_3	study record	uses (task ties) and waiting list	code	1 uses: B12 as lesson; waiting.jsonl: holon.use.b12.conformance.unify.lorentz1p.s4_3 [no_method_yet]		
+38	conformance.unify.lorentz1p.s4_3	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_uses/doubt.tsv (1)		
+38	conformance.unify.lorentz1p.s4_3	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+39	conformance.unify.order_limit1.s4	study record	record exists	code	store; type statement; kind fact; strength measured; held reported	sound with a limit	rule unclear (F2, none favoured)
+39	conformance.unify.order_limit1.s4	study record	format checker (study.py check)	code	pending (file_not_held)		
+39	conformance.unify.order_limit1.s4	study record	evidence digest (run)	code	store experiments/conformance.unify.order_limit1.json: matches		
+39	conformance.unify.order_limit1.s4	study record	place (source) conformance/unify/ORDER_LIMIT1_RESULTS.md line 82	code	at commit fd430a56: exists; worktree: same bytes; origin/main: same bytes		
+39	conformance.unify.order_limit1.s4	study record	experiment conformance.unify.order_limit1: report digest	code	conformance/unify/ORDER_LIMIT1_RESULTS.md: matches worktree, matches origin/main		
+39	conformance.unify.order_limit1.s4	study record	experiment conformance.unify.order_limit1: plan digest	code	conformance/unify/ORDER_LIMIT1_STAKE.md: matches worktree; store says before_the_report=true		
+39	conformance.unify.order_limit1.s4	study record	experiment conformance.unify.order_limit1: run again?	code	no (it has not been run again here)		
+39	conformance.unify.order_limit1.s4	study record	numbers traced to a kept file (traced.tsv)	code	experiment rows: 103 (rounds 44, same 29, not found 30); of 6 numbers in this statement's words, 5 are in traced.tsv: 0.5, 0.3707, 0.4248, 0.21, 0.6076		
+39	conformance.unify.order_limit1.s4	study record	comparison: Route F verdicts F1-F4: fit band vs 3/8	code	sealed before; state scored; match unclear; runs undefined/undefined; stake conformance/unify/ORDER_LIMIT1_STAKE.md: matches worktree and origin/main; rule commit 6ff9fb5d IS an ancestor of result commit bbba937d; checker: pending (file_not_held)		
+39	conformance.unify.order_limit1.s4	study record	uses (task ties) and waiting list	code	1 uses: F9 as test; waiting.jsonl: holon.use.f9.conformance.unify.order_limit1.s4 [no_method_yet]		
+39	conformance.unify.order_limit1.s4	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	holon_links/doubt.tsv (1); holon_uses/doubt.tsv (1)		
+39	conformance.unify.order_limit1.s4	study record	links	code	0 links; qualifies/corrects/contradicts: none		
+40	harvest.unify.three_families1.as1	study record	record exists	code	forward/harvest.unify.three_families1; type statement; kind fact; strength measured; held reported	sound with a limit	code flags: unindexed. named as supporting generations1.s4
+40	harvest.unify.three_families1.as1	study record	format checker (study.py check)	code	pending (file_not_held)		
+40	harvest.unify.three_families1.as1	study record	place (source) conformance/unify/three_families1/READ.txt line 115	code	at commit a00e0fe2: exists; worktree: same bytes; origin/main: same bytes		
+40	harvest.unify.three_families1.as1	study record	evidence digest (run)	code	not in files.jsonl		
+40	harvest.unify.three_families1.as1	study record	comparison: AS1, no second threefold in the constant class	code	sealed before; state scored; match met; runs 2/1; stake no stake digest; rule commit bcc14a13 IS an ancestor of result commit e4a5f280; checker: holds		
+40	harvest.unify.three_families1.as1	study record	uses (task ties) and waiting list	code	1 uses: A10 as limit; waiting.jsonl: none		
+40	harvest.unify.three_families1.as1	study record	disputed / doubt / owed / replaced lists of the holon_* runs	code	not on any of 15 lists		
+40	harvest.unify.three_families1.as1	study record	links	code	2 links; qualifies/corrects/contradicts: none		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	declared at the cited line	code	yes: theorem cone_iff_cross {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)	sound with a limit	exact equalities only; all seven hypotheses carried, none discharged from the walk; cross is the right side of the iff, not a hypothesis
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	#print axioms line present for it	code	yes (output not on record here; Lean not installed)		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	binders in the statement (lines 101-108)	code	he:yes hb:yes ht:yes axis:yes symm:yes cyc:yes refl:yes; not binders: cross:absent		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	conclusion is an iff with EffectiveCone on the left	code	found in the statement		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	right side is the cross identity x s * ZE = ZB * t s	code	found in the statement		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	S is a bare type (no Nonempty, no Fintype)	code	found in the statement		
+41	lean/CIRISHolon/ContactEndToEnd.lean:101 cone_iff_cross	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+42	lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	declared at the cited line	code	yes: theorem contact_end_to_end [FiniteDimensional ℂ E]	sound with a limit	conditional: every cone hypothesis is supplied
+42	lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+42	lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+42	lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	#print axioms line present for it	code	yes (output not on record here; Lean not installed)		
+42	lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	binders in the statement (lines 142-160)	code	he:yes hb:yes ht:yes axis:yes symm:yes cyc:yes refl:yes cross:yes		
+42	lean/CIRISHolon/ContactEndToEnd.lean:142 contact_end_to_end	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+43	lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	declared at the cited line	code	yes: theorem independent_stiffness (E₀ B₀ v : ℝ) (hv : 0 < v) :	sound with a limit	says the ratio is not selected; taken as generated
+43	lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+43	lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+43	lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	#print axioms line present for it	code	yes (output not on record here; Lean not installed)		
+43	lean/CIRISHolon/ContactEndToEnd.lean:128 independent_stiffness	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+44	lean/CIRISHolon/ContactEndToEnd.lean:64 pole_iff_ports	proof	declared at the cited line	code	yes: theorem pole_iff_ports (U F : E →ₗ[ℂ] E) (z : ℂ)	sound with a limit	background; says nothing about D, t, x, ZE, ZB
+44	lean/CIRISHolon/ContactEndToEnd.lean:64 pole_iff_ports	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+44	lean/CIRISHolon/ContactEndToEnd.lean:64 pole_iff_ports	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+44	lean/CIRISHolon/ContactEndToEnd.lean:64 pole_iff_ports	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+45	lean/CIRISHolon/ContactEndToEnd.lean:43 replay	proof	declared at the cited line	code	yes: theorem replay {n : ℕ} (s : Fin n → Stage E) (U F J : ℕ → E)	sound with a limit	background
+45	lean/CIRISHolon/ContactEndToEnd.lean:43 replay	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+45	lean/CIRISHolon/ContactEndToEnd.lean:43 replay	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+45	lean/CIRISHolon/ContactEndToEnd.lean:43 replay	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+46	lean/CIRISHolon/ContactEndToEnd.lean:89 forced_solve	proof	declared at the cited line	code	yes: theorem forced_solve (U F : E →ₗ[ℂ] E) (z : ℂ)	sound with a limit	background
+46	lean/CIRISHolon/ContactEndToEnd.lean:89 forced_solve	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+46	lean/CIRISHolon/ContactEndToEnd.lean:89 forced_solve	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+46	lean/CIRISHolon/ContactEndToEnd.lean:89 forced_solve	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+47	lean/CIRISHolon/ContactEndToEnd.lean:23 shifted_zero	proof	declared at the cited line	code	yes: theorem shifted_zero : equalCopyY (Real.pi/288) = 0 ∧	sound with a limit	background
+47	lean/CIRISHolon/ContactEndToEnd.lean:23 shifted_zero	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+47	lean/CIRISHolon/ContactEndToEnd.lean:23 shifted_zero	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+47	lean/CIRISHolon/ContactEndToEnd.lean:23 shifted_zero	proof	#print axioms line present for it	code	yes (output not on record here; Lean not installed)		
+47	lean/CIRISHolon/ContactEndToEnd.lean:23 shifted_zero	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+48	lean/CIRISHolon/ContactEndToEnd.lean:15 port_count	proof	declared at the cited line	code	yes: theorem port_count : (schedule pairB).length * Fintype.card (Fin 4) = 24 := by	sound with a limit	background
+48	lean/CIRISHolon/ContactEndToEnd.lean:15 port_count	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+48	lean/CIRISHolon/ContactEndToEnd.lean:15 port_count	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+48	lean/CIRISHolon/ContactEndToEnd.lean:15 port_count	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+49	lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	declared at the cited line	code	yes: structure EffectiveCone	sound with a limit	a definition; exact entrywise equality with one c; no approximate version exists
+49	lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+49	lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+49	lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	field positive : 0 < c	code	found in the statement		
+49	lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	field common: entrywise equality with c ^ 2 on the diagonal	code	found in the statement		
+49	lean/CIRISHolon/RelationalEndToEnd.lean:538 EffectiveCone	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+50	lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	declared at the cited line	code	yes: theorem rca_end_to_end	sound with a limit	the cone is a premise restated
+50	lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+50	lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+50	lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	takes cone : EffectiveCone D c	code	found in the statement		
+50	lean/CIRISHolon/RelationalEndToEnd.lean:588 rca_end_to_end	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+51	lean/CIRISHolon/RelationalEndToEnd.lean:125 frame_boundary_schedule_one_class	proof	declared at the cited line	code	yes: theorem frame_boundary_schedule_one_class	sound with a limit	ground of the misfit, about mixing, not the cone
+51	lean/CIRISHolon/RelationalEndToEnd.lean:125 frame_boundary_schedule_one_class	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+51	lean/CIRISHolon/RelationalEndToEnd.lean:125 frame_boundary_schedule_one_class	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+51	lean/CIRISHolon/RelationalEndToEnd.lean:125 frame_boundary_schedule_one_class	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+52	lean/CIRISHolon/RelationalEndToEnd.lean:144 stationary_mixing_requires_distinct_reductions	proof	declared at the cited line	code	yes: theorem stationary_mixing_requires_distinct_reductions	sound with a limit	same
+52	lean/CIRISHolon/RelationalEndToEnd.lean:144 stationary_mixing_requires_distinct_reductions	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+52	lean/CIRISHolon/RelationalEndToEnd.lean:144 stationary_mixing_requires_distinct_reductions	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+52	lean/CIRISHolon/RelationalEndToEnd.lean:144 stationary_mixing_requires_distinct_reductions	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+53	lean/CIRISHolon/RelationalEndToEnd.lean:158 heavyDoublet_comm_det	proof	declared at the cited line	code	yes: theorem heavyDoublet_comm_det	sound with a limit	same
+53	lean/CIRISHolon/RelationalEndToEnd.lean:158 heavyDoublet_comm_det	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+53	lean/CIRISHolon/RelationalEndToEnd.lean:158 heavyDoublet_comm_det	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+53	lean/CIRISHolon/RelationalEndToEnd.lean:158 heavyDoublet_comm_det	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+54	lean/CIRISHolon/RelationalEndToEnd.lean:179 rank_one_no_CP	proof	declared at the cited line	code	yes: theorem rank_one_no_CP	sound with a limit	same
+54	lean/CIRISHolon/RelationalEndToEnd.lean:179 rank_one_no_CP	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+54	lean/CIRISHolon/RelationalEndToEnd.lean:179 rank_one_no_CP	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+54	lean/CIRISHolon/RelationalEndToEnd.lean:179 rank_one_no_CP	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+55	lean/CIRISHolon/FinalThree.lean:88 cyclic_symm_entries	proof	declared at the cited line	code	yes: theorem cyclic_symm_entries (C : Matrix (Fin 3) (Fin 3) ℝ)	sound with a limit	exact only
+55	lean/CIRISHolon/FinalThree.lean:88 cyclic_symm_entries	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+55	lean/CIRISHolon/FinalThree.lean:88 cyclic_symm_entries	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+55	lean/CIRISHolon/FinalThree.lean:88 cyclic_symm_entries	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+56	lean/CIRISHolon/FinalThree.lean:112 cyclicQuad	proof	declared at the cited line	code	yes: def cyclicQuad (a b : ℝ) (v : Fin 3 → ℝ) : ℝ :=	sound with a limit	a definition
+56	lean/CIRISHolon/FinalThree.lean:112 cyclicQuad	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+56	lean/CIRISHolon/FinalThree.lean:112 cyclicQuad	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+56	lean/CIRISHolon/FinalThree.lean:112 cyclicQuad	proof	a(v0^2+v1^2+v2^2) + 2b(v0v1+v1v2+v2v0)	code	found in the statement		
+56	lean/CIRISHolon/FinalThree.lean:112 cyclicQuad	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+57	lean/CIRISHolon/FinalThree.lean:136 isotropic_cone_iff	proof	declared at the cited line	code	yes: theorem isotropic_cone_iff (a b : ℝ) :	sound with a limit	exact only
+57	lean/CIRISHolon/FinalThree.lean:136 isotropic_cone_iff	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+57	lean/CIRISHolon/FinalThree.lean:136 isotropic_cone_iff	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+57	lean/CIRISHolon/FinalThree.lean:136 isotropic_cone_iff	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+58	lean/CIRISHolon/FinalThree.lean:144 cyclic_reflection_forces_isotropy	proof	declared at the cited line	code	yes: theorem cyclic_reflection_forces_isotropy (a b : ℝ)	sound with a limit	exact only: no bound of |b| by a reflection residual
+58	lean/CIRISHolon/FinalThree.lean:144 cyclic_reflection_forces_isotropy	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+58	lean/CIRISHolon/FinalThree.lean:144 cyclic_reflection_forces_isotropy	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+58	lean/CIRISHolon/FinalThree.lean:144 cyclic_reflection_forces_isotropy	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+59	lean/CIRISHolon/KeptLeak.lean:114 cone_weight_zero_iff	proof	declared at the cited line	code	yes: theorem cone_weight_zero_iff (s c v : ℝ) (hs : s ≠ 0) (hc : 0 < c) (hv : 0 < v) :	sound with a limit	background; takes the speed as given
+59	lean/CIRISHolon/KeptLeak.lean:114 cone_weight_zero_iff	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+59	lean/CIRISHolon/KeptLeak.lean:114 cone_weight_zero_iff	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+59	lean/CIRISHolon/KeptLeak.lean:114 cone_weight_zero_iff	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+60	lean/CIRISHolon/OneSpeed.lean:299 cone_share	proof	declared at the cited line	code	yes: theorem cone_share (c s : ℝ) (hc : 0 < c) (hs : s ≠ 0) :	sound with a limit	background
+60	lean/CIRISHolon/OneSpeed.lean:299 cone_share	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+60	lean/CIRISHolon/OneSpeed.lean:299 cone_share	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+60	lean/CIRISHolon/OneSpeed.lean:299 cone_share	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+61	lean/CIRISHolon/ConeCount.lean:35 nodeE_eq	proof	declared at the cited line	code	yes: theorem nodeE_eq (c s : ℚ) (hc : c ≠ 0) : nodeE c s = s / c := by	sound with a limit	background
+61	lean/CIRISHolon/ConeCount.lean:35 nodeE_eq	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+61	lean/CIRISHolon/ConeCount.lean:35 nodeE_eq	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+61	lean/CIRISHolon/ConeCount.lean:35 nodeE_eq	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+62	lean/CIRISHolon/ConeCount.lean:43 origin_cancels	proof	declared at the cited line	code	yes: theorem origin_cancels : nodeE 1 1 - nodeB 1 1 = 0 := by	sound with a limit	background
+62	lean/CIRISHolon/ConeCount.lean:43 origin_cancels	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+62	lean/CIRISHolon/ConeCount.lean:43 origin_cancels	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+62	lean/CIRISHolon/ConeCount.lean:43 origin_cancels	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+63	lean/CIRISHolon/StraightLine.lean:439 beat_turn	proof	declared at the cited line	code	yes: theorem beat_turn : beat.map turn = frame 1 ++ frame 2 ++ frame 0 := by decide	sound with a limit	free beat only
+63	lean/CIRISHolon/StraightLine.lean:439 beat_turn	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+63	lean/CIRISHolon/StraightLine.lean:439 beat_turn	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+63	lean/CIRISHolon/StraightLine.lean:439 beat_turn	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+64	lean/CIRISHolon/StraightLine.lean:450 beat_axes_alike	proof	declared at the cited line	code	yes: theorem beat_axes_alike :	sound with a limit	free beat only
+64	lean/CIRISHolon/StraightLine.lean:450 beat_axes_alike	proof	file is the one on origin/main (so CI's lake build covers it)	code	same blob as origin/main fd430a56		
+64	lean/CIRISHolon/StraightLine.lean:450 beat_axes_alike	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+64	lean/CIRISHolon/StraightLine.lean:450 beat_axes_alike	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+65	lean/CIRISHolon/DerivedBars.lean:98 one_speed_cell	proof	declared at the cited line	code	yes: theorem one_speed_cell (d r e B : ℝ) (he : |r - d| ≤ e) (hr : |r| + e ≤ B) : |d| ≤ B := by	sound with a limit	code flags: draft. a DRAFT: the file says UNCHECKED HERE; used only as a pattern (lesson), not stood on
+65	lean/CIRISHolon/DerivedBars.lean:98 one_speed_cell	proof	file is the one on origin/main (so CI's lake build covers it)	code	NOT on origin/main: a draft no checker has run		
+65	lean/CIRISHolon/DerivedBars.lean:98 one_speed_cell	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+65	lean/CIRISHolon/DerivedBars.lean:98 one_speed_cell	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+66	lean/CIRISHolon/DerivedBars.lean:104 sign_cell	proof	declared at the cited line	code	yes: theorem sign_cell (d r e : ℝ) (he : |r - d| ≤ e) (hr : e < r) : 0 < d := by	sound with a limit	code flags: draft. a DRAFT: the file says UNCHECKED HERE; used only as a pattern (lesson), not stood on
+66	lean/CIRISHolon/DerivedBars.lean:104 sign_cell	proof	file is the one on origin/main (so CI's lake build covers it)	code	NOT on origin/main: a draft no checker has run		
+66	lean/CIRISHolon/DerivedBars.lean:104 sign_cell	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+66	lean/CIRISHolon/DerivedBars.lean:104 sign_cell	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+67	lean/CIRISHolon/DerivedBars.lean:109 apart_cell	proof	declared at the cited line	code	yes: theorem apart_cell (d r e B : ℝ) (he : |r - d| ≤ e) (hr : B + e < |r|) : B < |d| := by	sound with a limit	code flags: draft. a DRAFT: the file says UNCHECKED HERE; used only as a pattern (lesson), not stood on
+67	lean/CIRISHolon/DerivedBars.lean:109 apart_cell	proof	file is the one on origin/main (so CI's lake build covers it)	code	NOT on origin/main: a draft no checker has run		
+67	lean/CIRISHolon/DerivedBars.lean:109 apart_cell	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+67	lean/CIRISHolon/DerivedBars.lean:109 apart_cell	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+68	lean/CIRISHolon/DerivedBars.lean:64 hand_meets	proof	declared at the cited line	code	yes: theorem hand_meets (d t : ℝ) (ht0 : 0 < t) (ht : t ≤ tHi) (hd : |d| ≤ barB) :	sound with a limit	code flags: draft. a DRAFT: the file says UNCHECKED HERE; used only as a pattern (lesson), not stood on
+68	lean/CIRISHolon/DerivedBars.lean:64 hand_meets	proof	file is the one on origin/main (so CI's lake build covers it)	code	NOT on origin/main: a draft no checker has run		
+68	lean/CIRISHolon/DerivedBars.lean:64 hand_meets	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+68	lean/CIRISHolon/DerivedBars.lean:64 hand_meets	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+69	lean/CIRISHolon/DerivedBars.lean:73 hand_fails_edge	proof	declared at the cited line	code	yes: theorem hand_fails_edge (d : ℝ) (hd : barB < |d|) : nu / (2 * tHi) < lightShare * |d| := b	sound with a limit	code flags: draft. a DRAFT: the file says UNCHECKED HERE; used only as a pattern (lesson), not stood on
+69	lean/CIRISHolon/DerivedBars.lean:73 hand_fails_edge	proof	file is the one on origin/main (so CI's lake build covers it)	code	NOT on origin/main: a draft no checker has run		
+69	lean/CIRISHolon/DerivedBars.lean:73 hand_fails_edge	proof	no sorry, no axiom declared in the file (comments stripped)	code	sorry: 0; axiom declarations: 0		
+69	lean/CIRISHolon/DerivedBars.lean:73 hand_fails_edge	proof	content (hypotheses discharge, proof correctness)	reading	taken as generated, not re-checked; Lean is not installed on this machine		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 3 has /draft GANTT/	code	yes	sound with a limit	a page for the lead's ruling ("It moves no row"); no review of it on record; the Species type is a proposal in a code block
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 5 has /Method: reading/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 239 has /B16 instantiates `cone_iff_cross`/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 255 has /EC1.*cone\.positive.*owed/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 257 (within 1) has /CC1.*`he\b.*carried/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 258 (within 1) has /CC2.*`hb\b.*carried/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 262 has /CC6.*`cyc`.*carried/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 263 has /CC7.*`refl`.*carried/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 264 has /CC8.*`cross`.*owed/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 282 has /B14a: the species list/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 304 has /c_eff = 0\.7605/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	line 290 (within 12) has /inductive Species|charged|transverse/	code	yes		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	git state	code	last commit f64be9d5 2026-12-18T15:49:38-06:00; origin/main: absent (newer than main); working copy clean		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	a Species definition in lean/CIRISHolon	code	none: the proposal is not in the Lean tree		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	commit f64be9d5 is an ancestor of HEAD, not of origin/main	code	HEAD: true; origin/main: false		
+70	conformance/unify/END_TO_END_AUDIT_M4.md:3,5,239,255,257,258,262,263,264,282,304,290	derivation	content	reading	taken as generated, not re-checked		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 161 has /B12a/	code	yes	sound with a limit	the plan's own wording, a draft GANTT, unreviewed as far as the record shows; it lists cross among hypotheses of cone_iff_cross, which the Lean source does not
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 162 has /B12b/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 163 has /B14a.*never empty/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 164 has /B15a/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 165 has /B16a \| — \| Prove the quantitative cone theorem/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 166 has /R_s\(L\) = \(Z_x\(s\) Z_E − Z_B Z_t\(s\)\) \/ \(Z_B Z_t\(s\)\)/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 168 has /B16 \|.*Instantiate `cone_iff_cross`/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	line 226 has /F10c.*`cross` proved/	code	yes		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	git state	code	last commit 782a9714 2026-12-18T14:35:35-06:00; origin/main: has an older or different version; working copy clean		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	relational misfit ids cited in GANTT.md	code	0 mentions		
+71	GANTT.md:161,162,163,164,165,166,168,226	study record	content	reading	a plan row, not a finding; taken as generated		
+72	study/forward/GANTT_REEVALUATION.md:43	derivation	line 43 has /\*\*B16\*\* Quantitative cone theorem \(B16a\)/	code	yes	sound with a limit	a reader's evaluation of 2026-12-18, not a comparison
+72	study/forward/GANTT_REEVALUATION.md:43	derivation	git state	code	last commit 49d56e97 2026-12-18T19:59:27-06:00; origin/main: absent (newer than main); working copy clean		
+72	study/forward/GANTT_REEVALUATION.md:43	derivation	content	reading	taken as generated, not re-checked		
+73	study/forward/STEELMAN_GANTT_DELTA.md:176	derivation	line 176 has /B16a: the lemma B16 goes through/	code	yes	sound with a limit	a reader's evaluation, background
+73	study/forward/STEELMAN_GANTT_DELTA.md:176	derivation	git state	code	last commit f385b47e 2026-12-18T20:51:58-06:00; origin/main: absent (newer than main); working copy clean		
+73	study/forward/STEELMAN_GANTT_DELTA.md:176	derivation	content	reading	taken as generated, not re-checked		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 3 has /readers' proposals, checked by a second model/	code	yes	sound with a limit	proposals checked by a second model; "not records and not rulings"; unreviewed by a person
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 204 has /steelman\.l108\.remainder_c1_c12/	code	yes		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 362 has /steelman\.l644\.three_alike/	code	yes		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 373 has /Relabel/	code	yes		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 386 has /steelman\.l107\.cone1_amend2/	code	yes		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 416 has /steelman\.l67\.top_speed_is_light/	code	yes		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 1073 (within 20) has /steelman\.l235\.top_speed_is_light/	code	yes, at line 1072		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	line 1088 (within 20) has /bound-pair|two walkers|not light/	code	yes, at line 1087		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	git state	code	last commit d1994219 2026-12-18T21:57:32-06:00; origin/main: absent (newer than main); working copy clean		
+74	study/forward/WEAK_LINKS.md:3,204,362,373,386,416,1073,1088	derivation	content	reading	taken as generated, not re-checked		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 96 has /\*\*M-LONE-READ-FOR-A-JOINT\*\*/	code	yes	sound with a limit	registry rows, not Study records; the three relational rows are not on origin/main and carry no contact keyword in Audit/prereg_audit.py, so no gate fires for them
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 97 has /\*\*M-READER-LEFT-OUT\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 98 has /\*\*M-JOINT-NOT-MEASURED\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 13 has /\*\*M-BAR-FROM-THE-READ\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 43 has /\*\*M-VACUOUS-SUCCESS\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 53 has /\*\*M-FLOOR-UNSTAKED\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 58 has /\*\*M-INEQUALITY-READ-AS-EQUALITY\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 59 has /\*\*M-BOUND-HYPOTHESIS-UNMET\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 73 has /\*\*M-CONTROL-CANNOT-FAIL\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 90 has /\*\*M-WORD-NAMES-THE-WRONG-QUANTITY\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 94 has /\*\*M-SPINE-UNREAD\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	line 95 has /\*\*M-REGIME\*\*/	code	yes		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	git state	code	last commit 323e325d 2026-12-16T11:32:08-06:00; origin/main: has an older or different version; working copy clean		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	registration commit 323e325d	code	323e325d 2026-12-16T11:32:08-06:00 Register three relational misfits; ancestor of HEAD: true; of origin/main: false		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	the three ids on origin/main's MISFITS.md	code	0 of 3 present on origin/main		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	the three ids armed in Audit/prereg_audit.py (grep)	code	0 of 3 named in the script; the audit's own note lists 3 of 3 among misfits with NO contact keyword		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	study/read/holon_misfits.csv rows for the three	code	3 rows: M-LONE-READ-FOR-A-JOINT,One thing was studied alone to find what only a set can  || M-READER-LEFT-OUT,"The reader was treated as outside the system or replaced at e || M-JOINT-NOT-MEASURED,Readers were recorded one at a time and what they hold toge		
+75	conformance/gravity/MISFITS.md:96,97,98,13,43,53,58,59,73,90,94,95	study record	content	reading	the wording of each row taken as generated; how each applies to B16a is step 2's reading, not re-judged		
+76	papers/V.md:32,36,34	study record	line 32 has /symmetry, cyclicity, reflection, axis normalization/	code	yes	sound with a limit	the paper text behind papers.v.s3
+76	papers/V.md:32,36,34	study record	line 36 has /Independent positive additions/	code	yes		
+76	papers/V.md:32,36,34	study record	line 34 (within 4) has /does not select the ratio/	code	yes		
+76	papers/V.md:32,36,34	study record	git state	code	last commit 3a3d40f2 2026-12-15T17:53:12-06:00; origin/main: same bytes; working copy clean		
+76	papers/V.md:32,36,34	study record	content	reading	taken as generated, not re-checked		
+77	/Users/macmini/CIRISHolon-wt/GANTT_PATH_AUDIT.md:99,99	derivation	line 99 (within 4) has /B16a/	code	yes, at line 95	sound with a limit	outside the worktree, not committed there; unreviewed; background
+77	/Users/macmini/CIRISHolon-wt/GANTT_PATH_AUDIT.md:99,99	derivation	line 99 (within 4) has /B14a/	code	yes, at line 96		
+77	/Users/macmini/CIRISHolon-wt/GANTT_PATH_AUDIT.md:99,99	derivation	git state	code	outside the worktree; sha256 68e35894267843fd; not committed there		
+77	/Users/macmini/CIRISHolon-wt/GANTT_PATH_AUDIT.md:99,99	derivation	content	reading	taken as generated, not re-checked		
+78	/Users/macmini/CIRISStudy/harness/lessons.json:1,1,1	study record	line 1 (within 400) has /condition-dropped/	code	yes, at line 2	sound with a limit	lessons named by slug; read-only source
+78	/Users/macmini/CIRISStudy/harness/lessons.json:1,1,1	study record	line 1 (within 400) has /argued-told-as-run/	code	yes, at line 8		
+78	/Users/macmini/CIRISStudy/harness/lessons.json:1,1,1	study record	line 1 (within 400) has /exception-elsewhere/	code	yes, at line 25		
+78	/Users/macmini/CIRISStudy/harness/lessons.json:1,1,1	study record	git state	code	outside the worktree; sha256 8e4b94990e518b8a; not committed there		
+78	/Users/macmini/CIRISStudy/harness/lessons.json:1,1,1	study record	content	reading	taken as generated, not re-checked		
+79	/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/B16.md:1,1	study record	line 1 (within 5) has /B16/	code	yes	sound with a limit	the brief for the parent task; there is no B16a.md
+79	/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/B16.md:1,1	study record	line 1 (within 200) has /cone_iff_cross/	code	yes, at line 15		
+79	/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/B16.md:1,1	study record	git state	code	outside the worktree; sha256 3ad81cc02c139ca1; not committed there		
+79	/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/B16.md:1,1	study record	brief/M4/B16a.md	code	absent		
+79	/Users/macmini/CIRISStudy/fields/nature/holon/brief/M4/B16.md:1,1	study record	content	reading	taken as generated, not re-checked		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	line 37 has /`b = 2e-5`, the agreement bar/	code	yes	sound with a limit	a proposal for the lead; its Lean file is unchecked; speed lane only, says nothing of the cone; used as a pattern, not stood on
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	line 43 has /affordability; it is no derivation/	code	yes		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	line 58 has /B = \(16\/3\) nu \/ \(2 \* 21480\) = 6\.36747e-5/	code	yes		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	line 70 has /`nu = 0\.5129` \| measured/	code	yes		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	line 71 has /`21480` \| derived from a measurement/	code	yes		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	line 530 has /## 10\. Lean/	code	yes		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	git state	code	last commit af120c07 2026-12-18T19:26:24-06:00; origin/main: absent (newer than main); working copy clean		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	recompute B = (16/3) nu / (2 * 21480), nu = 0.5129	code	6.36747e-5 (page: 6.36747e-5; agrees); B / 2e-5 = 3.18 (page: 3.18)		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	inputs	code	nu = 0.5129 measured (PLACE-MOVE-1, per the page); 21480 derived from a measurement; 16/3 from lightShare = 3/16 (a Lean def); the tolerance itself is the ripples' ask		
+80	conformance/unify/DERIVED_BARS.md:37,43,58,70,71,530	derivation	content	reading	whether made with a result in view: the page says b was set from the instrument and B replaces it; a review part is section 12, not opened here		
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	cyclicQuad a b (1,1,0) - cyclicQuad a b (-1,1,0) = 4b (1000 random a, b; inputs: the definition at FinalThree.lean:112, proved file)	code	max deviation 0.00e+0	sound with a limit	numeric spot checks, not proofs; the two algebra steps are owed as Lean lemmas in B16a
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	x/t - ZB/ZE = (ZB/ZE) R_s with R_s = (x ZE - ZB t)/(ZB t) (1000 random positive inputs; R_s as GANTT.md:166 defines it, chosen)	code	max deviation 1.78e-15		
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	hand6.s2: 2.19e-2 / 7.12e-4 ("about 30"; both measured)	code	30.8		
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	effective_cone1.s6_2: 0.7545 against 0.7605 ("0.79% apart"; both measured)	code	0.79% of the larger, 0.80% of the smaller		
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	effective_cone2.s2: c_eff 0.7546 to 0.8285 ("about 10%"; both measured)	code	9.8%		
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	hand6.s2: G-Z6 bar b/3 with b = 2e-5 (chosen: DERIVED_BARS says set from the instrument)	code	6.67e-6; spread 2.19e-2 is 3285 times the bar		
+81	step 2 arithmetic: sizes and the two algebra steps	derivation	made with a result in view? review on record?	reading	the algebra is step 2's own, made on 2026-12-18 with the exact theorem in view; no review of it is on record		
+82	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md (RCA-GAUGE-CONE-1)	result	stake frozen before the read (git ancestry)	code	stake first committed f349de5c; named freeze f349de5c 2026-12-15T16:00:51-06:00; report first committed cfee0519 2026-12-15T16:20:41-06:00; freeze IS a strict ancestor of the report's first commit; stake changed since freeze: no	sound with a limit	code flags: audit-refused. reads NOT-READ; G-GC1 and G-GC2 red; not the operator of B16; amendment 2 is dated after the report
+82	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md (RCA-GAUGE-CONE-1)	result	kept file conformance/unify/rca_gauge_cone1/run_2026-12-15.out	code	committed; sha256 7601539101a5dcf1; origin/main same bytes		
+82	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md (RCA-GAUGE-CONE-1)	result	kept file conformance/unify/rca_gauge_cone1/census_2026-12-15.out	code	committed; sha256 2d82d0396a05636d; origin/main same bytes		
+82	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md (RCA-GAUGE-CONE-1)	result	python3 -B Audit/prereg_audit.py on the stake	code	REFUSED (exit 1), 8 reasons		
+82	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md (RCA-GAUGE-CONE-1)	result	content (gates, numbers)	reading	taken as generated, not re-checked		
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	line 6 has /`NOT-READ` under both the frozen stake and Amendment 1/	code	yes	sound with a limit	the lines step 2 quoted exist as quoted; NOT-READ
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	line 22 has /G-GC2.*5234, -6542, 14567.*5281, -5982, 13848/	code	yes		
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	line 40 has /`sigma_y` is singled out/	code	yes		
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	line 4 has /kernel_relational_simd\.wasm.*9bbe340a/	code	yes		
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	git state	code	last commit 6b8f0123 2026-12-15T16:37:43-06:00; origin/main: same bytes; working copy clean		
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	-6542 and -5982 in the kept run file	code	kept file's L = 18 row, ZB on x, y, z at the two q: [[5233.8,5280.96],[-6541.59,-5982.05],[14567.2,13847.76]]: rounds to the report's six numbers; y is negative at both q		
+83	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:6,22,40,4	result	content	reading	taken as generated, not re-checked		
+84	conformance/unify/EFFECTIVE_CONE1_RESULTS.md (EFFECTIVE-CONE-1)	result	stake frozen before the read (git ancestry)	code	stake first committed 73f7d46c; named freeze 73f7d46c 2026-12-15T14:54:56-06:00; report first committed f351efc3 2026-12-15T15:01:50-06:00; freeze IS a strict ancestor of the report's first commit; stake changed since freeze: YES, by 3b31f220 2026-12-15T15:23:19-06:00 (AFTER the report's first commit), 55d4c3e2 2026-12-15T15:19:41-06:00 (AFTER the report's first commit)	sound with a limit	code flags: audit-refused. as frozen NOT-READ; the quoted numbers come under amendment 2, written after two looks: sealed after for those numbers
+84	conformance/unify/EFFECTIVE_CONE1_RESULTS.md (EFFECTIVE-CONE-1)	result	python3 -B Audit/prereg_audit.py on the stake	code	REFUSED (exit 1), 7 reasons		
+84	conformance/unify/EFFECTIVE_CONE1_RESULTS.md (EFFECTIVE-CONE-1)	result	content (gates, numbers)	reading	taken as generated, not re-checked		
+85	conformance/unify/EFFECTIVE_CONE2_RESULTS.md (EFFECTIVE-CONE-2)	result	stake frozen before the read (git ancestry)	code	stake first committed 804e5720; named freeze 804e5720 2026-12-15T15:25:53-06:00; report first committed d3901997 2026-12-15T15:35:50-06:00; freeze IS a strict ancestor of the report's first commit; stake changed since freeze: no	sound with a limit	code flags: audit-refused. freeze taken as the stake's first commit (none named by step 2); instrument differs from the stake's; G-EC2-0 above the plan's bar
+85	conformance/unify/EFFECTIVE_CONE2_RESULTS.md (EFFECTIVE-CONE-2)	result	python3 -B Audit/prereg_audit.py on the stake	code	REFUSED (exit 1), 6 reasons		
+85	conformance/unify/EFFECTIVE_CONE2_RESULTS.md (EFFECTIVE-CONE-2)	result	content (gates, numbers)	reading	taken as generated, not re-checked		
+86	engine/kernel/kernel_relational_simd.wasm (RCA-GAUGE-CONE-1's kernel)	instrument	sha256 of the kernel in the worktree	code	9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd	sound with a limit	the report prints the digest abbreviated (9bbe340a...d6cdd); the kernel on disk today matches both ends
+86	engine/kernel/kernel_relational_simd.wasm (RCA-GAUGE-CONE-1's kernel)	instrument	matches the digest the report names (9bbe340a...d6cdd)	code	yes, both ends		
+86	engine/kernel/kernel_relational_simd.wasm (RCA-GAUGE-CONE-1's kernel)	instrument	same bytes on origin/main	code	yes		
+86	engine/kernel/kernel_relational_simd.wasm (RCA-GAUGE-CONE-1's kernel)	instrument	kernel last committed before the stake freeze f349de5c	code	0fd14532 2026-12-15T15:52:51-06:00: an ancestor of the freeze		
+87	Lean toolchain on this machine	instrument	lean, lake, elan on PATH or ~/.elan	code	none found	sound with a limit	no proof named here was built in this step; origin/main's CI is the only checker, taken as generated
+87	Lean toolchain on this machine	instrument	toolchain the tree names	code	leanprover/lean4:v4.14.0		
+87	Lean toolchain on this machine	instrument	CI runs lake build (.github/workflows/verify.yml)	code	yes: lean-action at line 78 with build: true at line 81; the axiom audit runs at line 93; the run's result for fd430a56 is not on record here, taken as generated		
+88	evidence tool graph.mjs --task B16a	instrument	ties the tool gives B16a	code	no count line (exit 0): TASK B16a: 0 statements tied (0 by a use, 0 in a forward plan for it, every use of which names it), 0 uses. A tie is whe	sound with a limit	returns nothing for a lettered part; step 2 fell back to grep and to the parent task
+88	evidence tool graph.mjs --task B16a	instrument	forward folder for this study before this step	code	no records/ yet: no stake or record written		

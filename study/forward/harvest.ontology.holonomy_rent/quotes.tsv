@@ -1,0 +1,180 @@
+record	quote	file	line
+harvest.ontology.holonomy_rent.freeze	**Date:** 2026-07-27. **Pre-registration:** `HOLONOMY_RENT_PREREG.md`, committed at **`3ae9c9b`**	scratchpad/HOLONOMY_RENT_RESULTS.md	3
+harvest.ontology.holonomy_rent.freeze	before the instrument was written.	scratchpad/HOLONOMY_RENT_RESULTS.md	4
+harvest.ontology.holonomy_rent.freeze	**Written and committed BEFORE any maintained number is computed.**	scratchpad/HOLONOMY_RENT_PREREG.md	4
+harvest.ontology.holonomy_rent.gate_cq0	worst deviation **1.16e−14** across all 12 published depths × `hol_specrad`, `hol_zero_dist`, `hol_trace` (bar: < 1e−10) | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	32
+harvest.ontology.holonomy_rent.gate_cnoop	`max‖Rep_q(U) − U‖ = 1.50e−14` over both arms × all 15 `q` (bar: < 1e−12) | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	33
+harvest.ontology.holonomy_rent.gate_cancel	| catastrophic cancellation on `‖Hol − I‖` | worst **1.33e−15** over **1296** cells (bar: < 1e−10) | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	34
+harvest.ontology.holonomy_rent.gate_rank	| rank collapse `sv_min/sv_max < 1e−13` | **0 cells** dropped | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	35
+harvest.ontology.holonomy_rent.gate_design	| design = `polar(B)` is the framework's own object | unitary residual `1.81e−14`; the recovered `Deph` spectrum `[0.8082, 1.0000]` matches `exp(−γM·MIN_DWELL·ĥ)` rebuilt from the framework constants to **2.55e−15** | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	37
+harvest.ontology.holonomy_rent.lambda_void	§4 was void and had to be recomputed. **It disagreed by 2.01e−3, and the §4 table was discarded	scratchpad/HOLONOMY_RENT_RESULTS.md	46
+harvest.ontology.holonomy_rent.lambda_void	and recomputed from the re-derived rate.** Every prediction quoted below is the recomputed one.	scratchpad/HOLONOMY_RENT_RESULTS.md	47
+harvest.ontology.holonomy_rent.lambda_void	**Binding:** if the `q = 0` re-derivation disagrees with the received `λ` by more than 1e−3	scratchpad/HOLONOMY_RENT_PREREG.md	88
+harvest.ontology.holonomy_rent.rates	| `specrad^(1/(R−1))` | 0.9651 – 0.9674 | **0.963487** |	scratchpad/HOLONOMY_RENT_RESULTS.md	75
+harvest.ontology.holonomy_rent.rates	| `gain^(1/(R−1))` (rms singular value) | 0.9540 – 0.9547 | **0.959907** |	scratchpad/HOLONOMY_RENT_RESULTS.md	76
+harvest.ontology.holonomy_rent.rates	The two rates differ by ~1.1 percentage points at small R and converge at depth. Both drift with	scratchpad/HOLONOMY_RENT_RESULTS.md	78
+harvest.ontology.holonomy_rent.rates	so **neither is a geometric law over	scratchpad/HOLONOMY_RENT_RESULTS.md	79
+harvest.ontology.holonomy_rent.lambda_used	**λ = 0.959913, ε = 0.040087 per rung.**	scratchpad/HOLONOMY_RENT_RESULTS.md	85
+harvest.ontology.holonomy_rent.corr1_spread	to four decimals". Over all twelve depths the spread is **2.30e−3** — constant to **three**	scratchpad/HOLONOMY_RENT_RESULTS.md	63
+harvest.ontology.holonomy_rent.corr1_spread	decimals, not four — and **the single largest outlier, R = 4 at 0.967377, is one of the five	scratchpad/HOLONOMY_RENT_RESULTS.md	64
+harvest.ontology.holonomy_rent.corr1_spread	fourth decimal. **The verdict is untouched** (the holonomy still decoheres geometrically to zero);	scratchpad/HOLONOMY_RENT_RESULTS.md	66
+harvest.ontology.holonomy_rent.h1_plateau	| **4001** | **0.434945** | **0.704727** | **0.901690** | **0.980243** | **2.521e−66** |	scratchpad/HOLONOMY_RENT_RESULTS.md	103
+harvest.ontology.holonomy_rent.h1_plateau	Constant to six decimals from R ≈ 200 out to R = 4001, while the unmaintained loop has fallen	scratchpad/HOLONOMY_RENT_RESULTS.md	105
+harvest.ontology.holonomy_rent.h1_plateau	**sixty-five orders of magnitude**. Paying rent at the decay rate itself (`q = ε`) holds 43.5 % of	scratchpad/HOLONOMY_RENT_RESULTS.md	106
+harvest.ontology.holonomy_rent.h1_result	Gain stops decaying with R and holds, at **every** `q > 0`. Continuous dosing, R-POL:	scratchpad/HOLONOMY_RENT_RESULTS.md	95
+harvest.ontology.holonomy_rent.h1_result	**Honesty, as pre-registered (§4.4):** this was *expected* and is not offered as a discovery. An	scratchpad/HOLONOMY_RENT_RESULTS.md	109
+harvest.ontology.holonomy_rent.h1_result	**Un-converged cells are not quoted.** At `q` = 0.001, 0.003, 0.01 the pre-registered convergence	scratchpad/HOLONOMY_RENT_RESULTS.md	168
+harvest.ontology.holonomy_rent.h1_result	| NOT MAINTAINABLE | did not fire — a plateau exists at every `q > 0` |	scratchpad/HOLONOMY_RENT_RESULTS.md	329
+harvest.ontology.holonomy_rent.unconverged	**Un-converged cells are not quoted.** At `q` = 0.001, 0.003, 0.01 the pre-registered convergence	scratchpad/HOLONOMY_RENT_RESULTS.md	168
+harvest.ontology.holonomy_rent.unconverged	test (< 1 % relative change across the top quartile of the R grid) fails, exactly as	scratchpad/HOLONOMY_RENT_RESULTS.md	169
+harvest.ontology.holonomy_rent.h2_shape	`G_∞(q)` is monotone in `q` in both arms (checked to 1e−12), → 0 as `q → 0`, and shows **no knee	scratchpad/HOLONOMY_RENT_RESULTS.md	118
+harvest.ontology.holonomy_rent.h2_shape	ratio to exceed 2 while others did not; it is **1.33 / 1.35**, and the largest ratio anywhere on	scratchpad/HOLONOMY_RENT_RESULTS.md	126
+harvest.ontology.holonomy_rent.h2_shape	the grid is **1.55**. **No knee. H2 survives.**	scratchpad/HOLONOMY_RENT_RESULTS.md	127
+harvest.ontology.holonomy_rent.qhalf	PREDICTED   q_half = ε/(2−λ) = 0.038542 = 0.9615 ε	scratchpad/HOLONOMY_RENT_RESULTS.md	137
+harvest.ontology.holonomy_rent.qhalf	MEASURED    q_half (bisection, 40 steps) = 0.044392 = 1.1074 ε	scratchpad/HOLONOMY_RENT_RESULTS.md	138
+harvest.ontology.holonomy_rent.qhalf	ratio measured/predicted = 1.152	scratchpad/HOLONOMY_RENT_RESULTS.md	139
+harvest.ontology.holonomy_rent.h3_residual	**Max |residual| = 9.8 %** over converged cells, against the pre-declared bands	scratchpad/HOLONOMY_RENT_RESULTS.md	163
+harvest.ontology.holonomy_rent.h3_residual	quantitatively, and it lands 0.2 percentage points inside the boundary.** That closeness is stated	scratchpad/HOLONOMY_RENT_RESULTS.md	165
+harvest.ontology.holonomy_rent.h3_residual	`MAINTENANCE_SWEEP_RESULTS.md` reports its own `ε ≤ 0.003` cells. Including them the max residual	scratchpad/HOLONOMY_RENT_RESULTS.md	170
+harvest.ontology.holonomy_rent.h3_residual	is 12.9 %; per prereg §6.5 they may not be read as plateau values and are excluded from the	scratchpad/HOLONOMY_RENT_RESULTS.md	171
+harvest.ontology.holonomy_rent.h3_residual	| 0.01725 | 0.274733 | 0.304528 | **−9.78 %** |	scratchpad/HOLONOMY_RENT_RESULTS.md	154
+harvest.ontology.holonomy_rent.h3_s2	| single-λ closed form | 9.8 % |	scratchpad/HOLONOMY_RENT_RESULTS.md	180
+harvest.ontology.holonomy_rent.h3_s2	| driven by measured per-step rates | **13.7 %** |	scratchpad/HOLONOMY_RENT_RESULTS.md	181
+harvest.ontology.holonomy_rent.h3_s2	**Removing the non-geometricity makes the residual worse, not better.** So the gap is *not* the	scratchpad/HOLONOMY_RENT_RESULTS.md	183
+harvest.ontology.holonomy_rent.h3_cause	received law being mis-specified — it is **operator structure**, and it has a consistent sign: the	scratchpad/HOLONOMY_RENT_RESULTS.md	184
+harvest.ontology.holonomy_rent.h3_cause	measured plateau sits **below** the scalar prediction at every `q`. Misalignment between the	scratchpad/HOLONOMY_RENT_RESULTS.md	185
+harvest.ontology.holonomy_rent.h4_des	| **4001** | **0.061457** | **0.071326** | 0.527800 | 0.939179 | **0.990884** | **0.998785** | 0.108263 |	scratchpad/HOLONOMY_RENT_RESULTS.md	204
+harvest.ontology.holonomy_rent.h4_des	**R-DES — the decoder — holds direction EXACTLY.** Constant to six decimals from R ≈ 200 to	scratchpad/HOLONOMY_RENT_RESULTS.md	206
+harvest.ontology.holonomy_rent.h4_des	R = 4001, fitted slope `d log f / d log R = +0.0000`. A repair that knows the design holds the	scratchpad/HOLONOMY_RENT_RESULTS.md	207
+harvest.ontology.holonomy_rent.h4_pol	| **4001** | **0.061457** | **0.071326** | 0.527800 | 0.939179 | **0.990884** | **0.998785** | 0.108263 |	scratchpad/HOLONOMY_RENT_RESULTS.md	204
+harvest.ontology.holonomy_rent.h4_pol	**R-POL — structure-blind — collapses as a power law.**	scratchpad/HOLONOMY_RENT_RESULTS.md	210
+harvest.ontology.holonomy_rent.h4_pol	| 0.0345 (ε) | 0.061457 | −1.5540 | **≈ 9.7e3** |	scratchpad/HOLONOMY_RENT_RESULTS.md	214
+harvest.ontology.holonomy_rent.h4_pol	| 0.1 | 0.071326 | −1.1084 | ≈ 1.6e4 |	scratchpad/HOLONOMY_RENT_RESULTS.md	215
+harvest.ontology.holonomy_rent.h4_pol	| 0.3 | 0.527800 | −0.2758 | ≈ 1.4e9 |	scratchpad/HOLONOMY_RENT_RESULTS.md	216
+harvest.ontology.holonomy_rent.h4_pol	| 0.7 | 0.939179 | −0.0270 | ≈ 3e69 |	scratchpad/HOLONOMY_RENT_RESULTS.md	217
+harvest.ontology.holonomy_rent.h4_r400	pre-registered grid — R-POL's fidelity read **0.952**, and that looks exactly like success. It was	scratchpad/HOLONOMY_RENT_RESULTS.md	220
+harvest.ontology.holonomy_rent.h4_r400	convergence test is what caught it: fidelity **failed** the < 1 % test at R = 400 and therefore	scratchpad/HOLONOMY_RENT_RESULTS.md	222
+harvest.ontology.holonomy_rent.h4_r400	could not be quoted as a plateau, which is the only reason the extension was run at all.	scratchpad/HOLONOMY_RENT_RESULTS.md	223
+harvest.ontology.holonomy_rent.h4_answer	No prediction was staked on H4's direction. Here is what it did.	scratchpad/HOLONOMY_RENT_RESULTS.md	193
+harvest.ontology.holonomy_rent.h4_answer	law. **H4, the open one, answered: it depends entirely on whether the repair knows the design.**	scratchpad/HOLONOMY_RENT_RESULTS.md	336
+harvest.ontology.holonomy_rent.outcome	| MAINTAINED, faithfully | **partially — for R-DES only.** The decoder holds gain and direction exactly, to R = 4001. |	scratchpad/HOLONOMY_RENT_RESULTS.md	327
+harvest.ontology.holonomy_rent.outcome	| **MAINTAINED IN SIZE, LOST IN STRUCTURE** | **THIS ONE, for R-POL.** Gain plateaus exactly and forever; fidelity decays as a power law to the measured `1/d` floor. |	scratchpad/HOLONOMY_RENT_RESULTS.md	328
+harvest.ontology.holonomy_rent.outcome	| THRESHOLD | did not fire — H2's kill needed a slope ratio > 2 at `q = ε`; measured 1.33 |	scratchpad/HOLONOMY_RENT_RESULTS.md	330
+harvest.ontology.holonomy_rent.outcome	| UNINTERPRETABLE | did not fire — every gate passed; the one pre-registered void (§1's λ tolerance) fired and was honored by recomputing |	scratchpad/HOLONOMY_RENT_RESULTS.md	331
+harvest.ontology.holonomy_rent.below_unmaintained	control's (0.061 vs 0.108 at R = 4001), which settles near ~0.1 rather than going to the floor —	scratchpad/HOLONOMY_RENT_RESULTS.md	231
+harvest.ontology.holonomy_rent.below_unmaintained	surviving dominant subspace only. Reported as an observation, not as a headline.	scratchpad/HOLONOMY_RENT_RESULTS.md	237
+harvest.ontology.holonomy_rent.c_rand	| gain | 0.111865 | 0.223416 | 0.417892 | 0.734148 | 1.000000 |	scratchpad/HOLONOMY_RENT_RESULTS.md	247
+harvest.ontology.holonomy_rent.c_rand	| fidelity | 0.013227 | 0.012459 | 0.018695 | 0.028856 | 0.033074 |	scratchpad/HOLONOMY_RENT_RESULTS.md	248
+harvest.ontology.holonomy_rent.c_rand	**C-RAND plateaus in gain too.** Depositing *anything* of unit size manufactures a plateau. So	scratchpad/HOLONOMY_RENT_RESULTS.md	250
+harvest.ontology.holonomy_rent.c_rand_floor	**And it corrected the prereg.** §7 assumed the fidelity chance floor was `1/√d = 0.125`. C-RAND	scratchpad/HOLONOMY_RENT_RESULTS.md	254
+harvest.ontology.holonomy_rent.c_rand_floor	**measured** it at **0.0155 ≈ 1/d = 0.0156** — the overlap of two independent operators lives in a	scratchpad/HOLONOMY_RENT_RESULTS.md	255
+harvest.ontology.holonomy_rent.c_rand_floor	`d²`-dimensional space, not a `d`-dimensional one. The assumed floor was wrong by 8×. The prereg	scratchpad/HOLONOMY_RENT_RESULTS.md	256
+harvest.ontology.holonomy_rent.gain_not_evidence	**gain alone is not evidence of maintenance** — precisely the pre-registered reason H4 and not H1	scratchpad/HOLONOMY_RENT_RESULTS.md	251
+harvest.ontology.holonomy_rent.gain_not_evidence	is the discovery axis. Without this control, R-POL's flat gain would read as success.	scratchpad/HOLONOMY_RENT_RESULTS.md	252
+harvest.ontology.holonomy_rent.c_norm	**C-NORM (the forbidden self-sealing move, run deliberately).** Gain pinned at **1.000000** by	scratchpad/HOLONOMY_RENT_RESULTS.md	259
+harvest.ontology.holonomy_rent.c_norm	construction; fidelity **0.2623099484969505** against the unmaintained value	scratchpad/HOLONOMY_RENT_RESULTS.md	260
+harvest.ontology.holonomy_rent.c_norm	**0.26230994849695033** at R = 400 — agreement to 16 significant figures, differing in the last	scratchpad/HOLONOMY_RENT_RESULTS.md	261
+harvest.ontology.holonomy_rent.dose_cont_stoch	| ε | 0.434945 | 0.446334 ± 0.303614 | 0.04 |	scratchpad/HOLONOMY_RENT_RESULTS.md	272
+harvest.ontology.holonomy_rent.dose_cont_stoch	**Continuous and stochastic agree** across the whole grid (max 0.31 sd) — geometric repair gaps	scratchpad/HOLONOMY_RENT_RESULTS.md	277
+harvest.ontology.holonomy_rent.dose_periodic	| ε | 29 | 0.341216 | **0.560132** | 0.434945 | 0.597584 |	scratchpad/HOLONOMY_RENT_RESULTS.md	287
+harvest.ontology.holonomy_rent.dose_periodic	**Regular full-strength repair beats spread-thin repair at the same mean effort** — 0.560 vs 0.435	scratchpad/HOLONOMY_RENT_RESULTS.md	292
+harvest.ontology.holonomy_rent.dose_periodic	exactly `1.000000` whenever `round(1/q)` divides 399: a full-strength repair places the operator	scratchpad/HOLONOMY_RENT_RESULTS.md	281
+harvest.ontology.holonomy_rent.dose_reading	single-realization sd, 0.30 at `q = ε`), the 0.125 gap does **not** exceed it and §6.6 does not	scratchpad/HOLONOMY_RENT_RESULTS.md	297
+harvest.ontology.holonomy_rent.dose_reading	wrong instrument for a difference with no sampling in it. **The stricter reading is taken: the	scratchpad/HOLONOMY_RENT_RESULTS.md	299
+harvest.ontology.holonomy_rent.dose_reading	plateau is schedule-dependent, and every `G_∞` quoted in this document names its schedule	scratchpad/HOLONOMY_RENT_RESULTS.md	300
+harvest.ontology.holonomy_rent.posthoc	outside the grid may enter a headline. Four supplementary analyses were run **after** seeing the	scratchpad/HOLONOMY_RENT_RESULTS.md	308
+harvest.ontology.holonomy_rent.posthoc	| **S1** | depth extended to R = 4001 |	scratchpad/HOLONOMY_RENT_RESULTS.md	313
+harvest.ontology.holonomy_rent.posthoc	| **S4** | `q_half` by bisection |	scratchpad/HOLONOMY_RENT_RESULTS.md	316
+harvest.ontology.holonomy_rent.posthoc	No repair form beyond the two declared was tried. **Every post-hoc analysis here made a result	scratchpad/HOLONOMY_RENT_RESULTS.md	318
+harvest.ontology.holonomy_rent.f11	## 0. F-11 STAYS FIRED. This is a different claim.	scratchpad/HOLONOMY_RENT_RESULTS.md	9
+harvest.ontology.holonomy_rent.f11	**F-11 stays fired.** The unmaintained holonomy decoheres; that verdict is the predecessor's, it is	scratchpad/HOLONOMY_RENT_RESULTS.md	353
+harvest.ontology.holonomy_rent.f11	correct, it was reproduced here to 1.2e−14, and nothing in this document overturns it. What is	scratchpad/HOLONOMY_RENT_RESULTS.md	354
+harvest.ontology.holonomy_rent.transfer	`MAINTENANCE_SWEEP_RESULTS.md` — **transfers to a Wilson-loop holonomy of a genuine geometric	scratchpad/HOLONOMY_RENT_RESULTS.md	340
+harvest.ontology.holonomy_rent.transfer	connection**, quantitatively, with a named and signed deviation. That is a third substrate class	scratchpad/HOLONOMY_RENT_RESULTS.md	341
+harvest.ontology.holonomy_rent.transfer	and the first non-discrete one.	scratchpad/HOLONOMY_RENT_RESULTS.md	342
+harvest.ontology.holonomy_rent.restriction	measured here is sharper: **upkeep can restore the design's SIZE exactly and forever while losing	scratchpad/HOLONOMY_RENT_RESULTS.md	346
+harvest.ontology.holonomy_rent.restriction	the design's DIRECTION completely.** The two are separable, a scalar ledger cannot tell them	scratchpad/HOLONOMY_RENT_RESULTS.md	347
+harvest.ontology.holonomy_rent.restriction	apart, and only a repair that reads the design holds the design. That is the same divide	scratchpad/HOLONOMY_RENT_RESULTS.md	348
+harvest.ontology.holonomy_rent.w2	| predecessor "constant to four decimals" | the file's own table, plus recomputation | **wrong** — see §2, correction 1 |	scratchpad/HOLONOMY_RENT_RESULTS.md	391
+harvest.ontology.holonomy_rent.w2	| predecessor `c1 = 0.6257` | the source line and the arithmetic | **wrong comment, right value** — see §2, correction 3 |	scratchpad/HOLONOMY_RENT_RESULTS.md	392
+harvest.ontology.holonomy_rent.w2	| prereg §7 fidelity floor `1/√d` | measured by C-RAND | **wrong** — the floor is `1/d`; corrected in §7 above |	scratchpad/HOLONOMY_RENT_RESULTS.md	393
+harvest.ontology.holonomy_rent.w2	## 12. Warrant reach (W2) — citations re-audited against the primary artifact before commit	scratchpad/HOLONOMY_RENT_RESULTS.md	382
+harvest.ontology.holonomy_rent.scope_report	- **No Lean, no `Stance.lean`, no audit, no page change**, per prereg §9.5.	scratchpad/HOLONOMY_RENT_RESULTS.md	378
+harvest.ontology.holonomy_rent.q_seed_dim	- **One connection, one seed, one dimension.** `d = 64`, seed 20260522, the homogeneous connection	scratchpad/HOLONOMY_RENT_RESULTS.md	370
+harvest.ontology.holonomy_rent.q_seed_dim	seed-independent or dimension-independent; those were not run and are not claimed.	scratchpad/HOLONOMY_RENT_RESULTS.md	372
+harvest.ontology.holonomy_rent.q_nature	- **Nothing about nature.** Every number here is a property of a 64×64 model connection. Which	scratchpad/HOLONOMY_RENT_RESULTS.md	376
+harvest.ontology.holonomy_rent.q_nature	processes in the world carry a maintainable holonomy is untouched and remains open.	scratchpad/HOLONOMY_RENT_RESULTS.md	377
+harvest.ontology.holonomy_rent.q_pomega	- **Nothing about P_ω.** This campaign says nothing about whether a maintained holonomy is a	scratchpad/HOLONOMY_RENT_RESULTS.md	373
+harvest.ontology.holonomy_rent.q_pomega	legitimate construction of P_ω. The predecessor's terminal commitment on the type axis is its	scratchpad/HOLONOMY_RENT_RESULTS.md	374
+harvest.ontology.holonomy_rent.specrad_unflagged	## 1. Gates — all pre-registered gates passed, and the one void that fired was honored	scratchpad/HOLONOMY_RENT_RESULTS.md	28
+harvest.ontology.holonomy_rent.specrad_unflagged	| gate (prereg §6) | reading | verdict |	scratchpad/HOLONOMY_RENT_RESULTS.md	30
+harvest.ontology.holonomy_rent.specrad_unflagged	The two rates differ by ~1.1 percentage points at small R and converge at depth. Both drift with	scratchpad/HOLONOMY_RENT_RESULTS.md	78
+harvest.ontology.holonomy_rent.specrad_unflagged	7. **The spectral-radius instrument.** If `specrad` and `G` per-rung rates differ by `> 1 %` at	scratchpad/HOLONOMY_RENT_PREREG.md	342
+harvest.ontology.holonomy_rent.specrad_unflagged	   `q = 0`, `specrad` is declared instrument-limited (§2.1) and every specrad-based statement,	scratchpad/HOLONOMY_RENT_PREREG.md	343
+harvest.ontology.holonomy_rent.specrad_unflagged	   including the comparison to the predecessor's published law, carries that flag.	scratchpad/HOLONOMY_RENT_PREREG.md	344
+harvest.ontology.holonomy_rent.void_extension	R = 3…400**. Over the predecessor's own range (R ≤ 50) the received 0.9655 is accurate; the	scratchpad/HOLONOMY_RENT_RESULTS.md	80
+harvest.ontology.holonomy_rent.void_extension	disagreement that fired the §1 void appears only on the extension.	scratchpad/HOLONOMY_RENT_RESULTS.md	81
+harvest.ontology.holonomy_rent.gate_unitarity	| accumulated-leg unitarity at R = 400 | forward `5.65e−13`, design `9.27e−13` | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	36
+harvest.ontology.holonomy_rent.corr3_c1	**Correction 3 (recorded, source is read-only).** `build_holonomic_pomega.py:174` comments	scratchpad/HOLONOMY_RENT_RESULTS.md	87
+harvest.ontology.holonomy_rent.corr3_c1	`# 0.6257` for `c1 = (0.31·0.72·1.15)^(1/3)`. The value is **0.63552212827453**, which is what the	scratchpad/HOLONOMY_RENT_RESULTS.md	88
+harvest.ontology.holonomy_rent.corr3_c1	code computes and what every result carries. The comment is wrong; no result depends on it.	scratchpad/HOLONOMY_RENT_RESULTS.md	89
+harvest.ontology.holonomy_rent.corr3_c1	1. **`c1`'s docstring value is wrong in the source.** `build_holonomic_pomega.py` line 174 states	scratchpad/HOLONOMY_RENT_PREREG.md	76
+harvest.ontology.holonomy_rent.h2_third_class	This is the **third substrate class** on which the `q ≥ ε` threshold reading has now failed, and	scratchpad/HOLONOMY_RENT_RESULTS.md	129
+harvest.ontology.holonomy_rent.h2_third_class	the first that is geometric rather than discrete: `MAINTENANCE_SWEEP_RESULTS.md` P5a killed it on	scratchpad/HOLONOMY_RENT_RESULTS.md	130
+harvest.ontology.holonomy_rent.h2_third_class	the spatial lattice and T4 killed it on the LFSR; it dies here on a Wilson-loop holonomy.	scratchpad/HOLONOMY_RENT_RESULTS.md	131
+harvest.ontology.holonomy_rent.dose_closed_forms	at `q = ε`, a 29 % improvement for free. Both schedules have their own closed form and both	scratchpad/HOLONOMY_RENT_RESULTS.md	293
+harvest.ontology.holonomy_rent.dose_closed_forms	overpredict by the same operator-misalignment margin found in §5.	scratchpad/HOLONOMY_RENT_RESULTS.md	294
+harvest.ontology.holonomy_rent.dose_closed_forms	| ε | 29 | 0.341216 | **0.560132** | 0.434945 | 0.597584 |	scratchpad/HOLONOMY_RENT_RESULTS.md	287
+harvest.ontology.holonomy_rent.h4_pol_rows	| 101 | 0.987914 | 0.994034 | 0.998327 | 0.999823 | 0.990870 | 0.998785 | 0.793320 |	scratchpad/HOLONOMY_RENT_RESULTS.md	199
+harvest.ontology.holonomy_rent.h4_pol_rows	| 401 | 0.951929 | 0.973658 | 0.992415 | 0.999243 | 0.990884 | 0.998785 | 0.261755 |	scratchpad/HOLONOMY_RENT_RESULTS.md	200
+harvest.ontology.holonomy_rent.h4_pol_rows	| 1001 | 0.768850 | 0.864750 | 0.959622 | 0.995976 | 0.990884 | 0.998785 | 0.194097 |	scratchpad/HOLONOMY_RENT_RESULTS.md	201
+harvest.ontology.holonomy_rent.h4_pol_rows	| 2001 | 0.340434 | 0.555805 | 0.851034 | 0.984386 | 0.990884 | 0.998785 | 0.109647 |	scratchpad/HOLONOMY_RENT_RESULTS.md	202
+harvest.ontology.holonomy_rent.h4_pol_rows	| 3001 | 0.087761 | 0.248082 | 0.696757 | 0.965322 | 0.990884 | 0.998785 | 0.098601 |	scratchpad/HOLONOMY_RENT_RESULTS.md	203
+harvest.ontology.holonomy_rent.h4_pol_rows	| **4001** | **0.061457** | **0.071326** | 0.527800 | 0.939179 | **0.990884** | **0.998785** | 0.108263 |	scratchpad/HOLONOMY_RENT_RESULTS.md	204
+harvest.ontology.holonomy_rent.h4_pol_law	**R-POL — structure-blind — collapses as a power law.**	scratchpad/HOLONOMY_RENT_RESULTS.md	210
+harvest.ontology.holonomy_rent.h4_pol_law	| q | f(4001) | `d log f / d log R` | R at which it reaches the 1/d floor |	scratchpad/HOLONOMY_RENT_RESULTS.md	212
+harvest.ontology.holonomy_rent.h4_pol_law	| 0.0345 (ε) | 0.061457 | −1.5540 | **≈ 9.7e3** |	scratchpad/HOLONOMY_RENT_RESULTS.md	214
+harvest.ontology.holonomy_rent.h4_pol_law	| 0.1 | 0.071326 | −1.1084 | ≈ 1.6e4 |	scratchpad/HOLONOMY_RENT_RESULTS.md	215
+harvest.ontology.holonomy_rent.h4_pol_law	| 0.3 | 0.527800 | −0.2758 | ≈ 1.4e9 |	scratchpad/HOLONOMY_RENT_RESULTS.md	216
+harvest.ontology.holonomy_rent.h4_pol_law	| 0.7 | 0.939179 | −0.0270 | ≈ 3e69 |	scratchpad/HOLONOMY_RENT_RESULTS.md	217
+harvest.ontology.holonomy_rent.restriction_r	measured here is sharper: **upkeep can restore the design's SIZE exactly and forever while losing	scratchpad/HOLONOMY_RENT_RESULTS.md	346
+harvest.ontology.holonomy_rent.restriction_r	the design's DIRECTION completely.** The two are separable, a scalar ledger cannot tell them	scratchpad/HOLONOMY_RENT_RESULTS.md	347
+harvest.ontology.holonomy_rent.restriction_r	apart, and only a repair that reads the design holds the design. That is the same divide	scratchpad/HOLONOMY_RENT_RESULTS.md	348
+harvest.ontology.holonomy_rent.restriction_r	| **4001** | **0.061457** | **0.071326** | 0.527800 | 0.939179 | **0.990884** | **0.998785** | 0.108263 |	scratchpad/HOLONOMY_RENT_RESULTS.md	204
+harvest.ontology.holonomy_rent.restriction_r	| 0.0345 (ε) | 0.061457 | −1.5540 | **≈ 9.7e3** |	scratchpad/HOLONOMY_RENT_RESULTS.md	214
+harvest.ontology.holonomy_rent.restriction_r	**measured** it at **0.0155 ≈ 1/d = 0.0156** — the overlap of two independent operators lives in a	scratchpad/HOLONOMY_RENT_RESULTS.md	255
+harvest.ontology.holonomy_rent.h4_answer_r	No prediction was staked on H4's direction. Here is what it did.	scratchpad/HOLONOMY_RENT_RESULTS.md	193
+harvest.ontology.holonomy_rent.h4_answer_r	law. **H4, the open one, answered: it depends entirely on whether the repair knows the design.**	scratchpad/HOLONOMY_RENT_RESULTS.md	336
+harvest.ontology.holonomy_rent.h4_answer_r	| **4001** | **0.061457** | **0.071326** | 0.527800 | 0.939179 | **0.990884** | **0.998785** | 0.108263 |	scratchpad/HOLONOMY_RENT_RESULTS.md	204
+harvest.ontology.holonomy_rent.corr1_range	| | 0.965602 | **0.967377** | 0.965601 | 0.965550 | 0.965508 | 0.965523 | 0.965474 | 0.965479 | 0.965337 | 0.965421 | 0.965313 | 0.965080 |	scratchpad/HOLONOMY_RENT_RESULTS.md	60
+harvest.ontology.holonomy_rent.corr1_range	to four decimals". Over all twelve depths the spread is **2.30e−3** — constant to **three**	scratchpad/HOLONOMY_RENT_RESULTS.md	63
+harvest.ontology.holonomy_rent.corr1_range	decimals, not four — and **the single largest outlier, R = 4 at 0.967377, is one of the five	scratchpad/HOLONOMY_RENT_RESULTS.md	64
+harvest.ontology.holonomy_rent.corr1_range	fourth decimal. **The verdict is untouched** (the holonomy still decoheres geometrically to zero);	scratchpad/HOLONOMY_RENT_RESULTS.md	66
+harvest.ontology.holonomy_rent.h4_r400_r	pre-registered grid — R-POL's fidelity read **0.952**, and that looks exactly like success. It was	scratchpad/HOLONOMY_RENT_RESULTS.md	220
+harvest.ontology.holonomy_rent.h4_r400_r	a transient. Only the post-hoc depth extension (§8) exposed the collapse. The pre-registered	scratchpad/HOLONOMY_RENT_RESULTS.md	221
+harvest.ontology.holonomy_rent.h4_r400_r	convergence test is what caught it: fidelity **failed** the < 1 % test at R = 400 and therefore	scratchpad/HOLONOMY_RENT_RESULTS.md	222
+harvest.ontology.holonomy_rent.h4_r400_r	could not be quoted as a plateau, which is the only reason the extension was run at all.	scratchpad/HOLONOMY_RENT_RESULTS.md	223
+harvest.ontology.holonomy_rent.h4_r400_r	5. **Non-convergence read as a plateau.** A cell counts as plateaued only if `G(R,q)` changes by	scratchpad/HOLONOMY_RENT_PREREG.md	335
+harvest.ontology.holonomy_rent.h1_result_r	Gain stops decaying with R and holds, at **every** `q > 0`. Continuous dosing, R-POL:	scratchpad/HOLONOMY_RENT_RESULTS.md	95
+harvest.ontology.holonomy_rent.h1_result_r	**Honesty, as pre-registered (§4.4):** this was *expected* and is not offered as a discovery. An	scratchpad/HOLONOMY_RENT_RESULTS.md	109
+harvest.ontology.holonomy_rent.h1_result_r	**Un-converged cells are not quoted.** At `q` = 0.001, 0.003, 0.01 the pre-registered convergence	scratchpad/HOLONOMY_RENT_RESULTS.md	168
+harvest.ontology.holonomy_rent.h1_result_r	| NOT MAINTAINABLE | did not fire — a plateau exists at every `q > 0` |	scratchpad/HOLONOMY_RENT_RESULTS.md	329
+harvest.ontology.holonomy_rent.h1_result_r	| MAINTAINED, faithfully | **partially — for R-DES only.** The decoder holds gain and direction exactly, to R = 4001. |	scratchpad/HOLONOMY_RENT_RESULTS.md	327
+harvest.ontology.holonomy_rent.gate_cq0_r	| **C-Q0** — connection bit-identical to the predecessor's | worst deviation **1.16e−14** across all 12 published depths × `hol_specrad`, `hol_zero_dist`, `hol_trace` (bar: < 1e−10) | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	32
+harvest.ontology.holonomy_rent.gate_cq0_r	The predecessor's published table shows R = 3, 5, 9, 13, 20, 30, 50 and calls the value "constant	scratchpad/HOLONOMY_RENT_RESULTS.md	62
+harvest.ontology.holonomy_rent.gate_cq0_r	decimals, not four — and **the single largest outlier, R = 4 at 0.967377, is one of the five	scratchpad/HOLONOMY_RENT_RESULTS.md	64
+harvest.ontology.holonomy_rent.gate_cq0_r	depths the published table omits.** Even on the shown subset, 0.9656 and 0.9651 differ in the	scratchpad/HOLONOMY_RENT_RESULTS.md	65
+harvest.ontology.holonomy_rent.gate_cq0_r	| per-rung holonomy eigenvalue `λ` | 0.9655 | `RESULTS.md` headline; `results_holonomic.json` |	scratchpad/HOLONOMY_RENT_PREREG.md	65
+harvest.ontology.holonomy_rent.q1_scope	- **`q = 1` is not evidence.** At full payment the maintained loop is the design loop *by	scratchpad/HOLONOMY_RENT_RESULTS.md	362
+harvest.ontology.holonomy_rent.q1_scope	  construction* (prereg §2.2), which is the `γM = 0` limit the predecessor's Limits §(3) calls	scratchpad/HOLONOMY_RENT_RESULTS.md	363
+harvest.ontology.holonomy_rent.q1_scope	  explicitly excluded. It is a calibration endpoint and no claim rests on it. Every claim above	scratchpad/HOLONOMY_RENT_RESULTS.md	364
+harvest.ontology.holonomy_rent.q1_scope	  rests on the interior `0 < q < 1`, where the dephasing acts at full framework strength and a	scratchpad/HOLONOMY_RENT_RESULTS.md	365
+harvest.ontology.holonomy_rent.q1_scope	| q | ε | 0.1 | 0.3 | 0.7 | 1.0 |	scratchpad/HOLONOMY_RENT_RESULTS.md	245
+harvest.ontology.holonomy_rent.q1_scope	| gain | 0.111865 | 0.223416 | 0.417892 | 0.734148 | 1.000000 |	scratchpad/HOLONOMY_RENT_RESULTS.md	247
+harvest.ontology.holonomy_rent.q1_scope	| fidelity | 0.013227 | 0.012459 | 0.018695 | 0.028856 | 0.033074 |	scratchpad/HOLONOMY_RENT_RESULTS.md	248
+harvest.ontology.holonomy_rent.kills_counts	| UNINTERPRETABLE | did not fire — every gate passed; the one pre-registered void (§1's λ tolerance) fired and was honored by recomputing |	scratchpad/HOLONOMY_RENT_RESULTS.md	331
+harvest.ontology.holonomy_rent.kills_counts	**H1 survives** (calibration, as declared). **H2 survives** — no threshold, and `q_half = 1.11 ε`	scratchpad/HOLONOMY_RENT_RESULTS.md	333
+harvest.ontology.holonomy_rent.kills_counts	against a predicted `0.96 ε`. **H3 survives at 9.8 %**, inside the "transfers quantitatively" band	scratchpad/HOLONOMY_RENT_RESULTS.md	334
+harvest.ontology.holonomy_rent.kills_counts	| rank collapse `sv_min/sv_max < 1e−13` | **0 cells** dropped | **PASS** |	scratchpad/HOLONOMY_RENT_RESULTS.md	35
+harvest.ontology.holonomy_rent.kills_counts	**Un-converged cells are not quoted.** At `q` = 0.001, 0.003, 0.01 the pre-registered convergence	scratchpad/HOLONOMY_RENT_RESULTS.md	168
+harvest.ontology.holonomy_rent.kills_counts	test (< 1 % relative change across the top quartile of the R grid) fails, exactly as	scratchpad/HOLONOMY_RENT_RESULTS.md	169

@@ -1,0 +1,15 @@
+kind	path	sha256	first_commit	commit_time
+stake	conformance/omega/JOIN_UNCERT1_STAKE.md	451bc6d35b2336a9fec582dbaa4c56a2c5897e06b0dac311f09901863ec80fe9	a16a673a1a32f5b5a95ce853772406714f98d554	2026-12-02T15:35:56-06:00
+result (run text, the kept log)	conformance/omega/JOIN_UNCERT1_RUN.txt	c259a84135bbe20508f2f8f31fda77daed404d329936d54749e371671b9efc3b	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00
+result (report shared with ARITH-1 and UNCERT-TABLE-1)	conformance/ARITH1_RESULTS.md	7a5b13ff7bdc4f94b929779e5ed841703b73e048504ad3ccec2e70568ed52bf1	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00
+kept file (instrument source)	engine/crates/holon-closure/examples/join_uncert1.rs	c0da76e53e610c204d412c93e7ce7f89e1b072696a9f3bf0791eba3538df420e	65d566e546a3999bfbd89937271be78ad92a0312	2026-12-02T15:36:06-06:00
+kept file (cited log of another run)	conformance/UNCERT_TABLE1_RUN.txt	2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00
+kept file (cited stake, the source of the bracket)	conformance/omega/FRAME_JOIN1_STAKE.md	c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6	98cae98db870b0bade1ac94b317140029ae88611	2026-11-29T22:55:53-06:00
+kept file (cited log, the banked fixed point)	conformance/omega/FRAME_JOIN1_RUN.txt	62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d	d37bc2cd9941f312dc22dfbfc9d4cadb0b2b09a8	2026-11-30T01:44:20-06:00
+kept file (cited report)	conformance/omega/FRAME_JOIN1_RESULTS.md	1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836	e9d95e798e97d784d26738231f05778874831cbc	2026-11-30T22:19:41-06:00
+kept file (cited report)	conformance/omega/FRAME_CHECKS1_RESULTS.md	81e50fcc40d62a0bfff753d085de1171bb79f4a370c6dad8c265257a28d85219	11919bea925599caabedcbc26a2b024f640bca9b	2026-12-02T12:02:38-06:00
+kept file (cited report)	conformance/omega/JOIN_INPUTS1_RESULTS.md	fa0870158e31fd1ae363a38783a6e87e9be868cc59a8a45f7f68aab2b590d158	4e131a21157ce8fe7e209870eb9f157fd4cfe1b1	2026-12-02T15:32:23-06:00
+kept file (cited source)	conformance/sources/SOURCES1.md	ba4933e9f5cd2aef9dd32f31fb62e1b953a1cfa8fcce9419adbd20c58ef2b0c5	7587455bf2ddcf6df5c59672a0d9c98e57a582cf	2026-12-02T15:19:02-06:00
+kept file (cited source)	conformance/baryo/t5/RESULTS.md	c2f54b4096f40de6c6e1fbe719625d935e8f15f234fd9bc3ea9038373313b7e7	ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93	2026-11-23T20:58:06-06:00
+kept file (cited model code)	engine/crates/holon-closure/src/frame.rs	4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4	ac05e4eedb4dd6e6a83f70c6fc411de551e8a808	2026-12-01T11:38:29-06:00
+kept file (scorecard)	STEELMAN.md	fb21d606981fead7169800ed5fc9251ba69537fc3f37de953c0a2b6d17146bb1	3a3d40f216cab0a60dc9bd4a73bfcaf16077fd04	2026-12-15T17:53:12-06:00

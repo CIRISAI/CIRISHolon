@@ -1,0 +1,5 @@
+Fri Dec 18 23:52:05 CST 2026
+baseline: HEAD's lean/Audit/AxiomAudit.lean (git show HEAD:..., sha256 087656b1fe7b9308d5ab8ee1f137138a08a0aacf956d2a8ca0f3b20fb84c31f4) on the library at HEAD without ConeQuant; LEAN_NUM_THREADS=4 nice -n 19 lake env lean <that copy>
+AUDIT: 5548 declarations under CIRISHolon are sorry-free and use only propext / Classical.choice / Quot.sound
+exit 0
+Sat Dec 19 00:00:26 CST 2026

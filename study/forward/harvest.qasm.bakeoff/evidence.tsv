@@ -1,0 +1,25 @@
+kind	path	sha256	first_commit	commit_time
+stake	conformance/qasm/BAKEOFF_PREREG.md	2909204362dfe80b58e38d17bb7ac9cd4c213d12146ba4588adf7d1265f6a1c3	b831500200687139bc3215ad2cf43ca783390483	2026-09-19T09:04:09-05:00
+stake (audit footer added, body unchanged)	conformance/qasm/BAKEOFF_PREREG.md	f242e3a866b5140e3d9463a4302770e6a61d3e95bd0a9c62eb50b323f1765824	7a24c607c799caa0b24087096a5320380db3adf1	2026-09-21T17:33:05-05:00
+log	conformance/qasm/bakeoff_local_2026-09-19.log	ae5900f580576f20333294eb7f25eb24cc107e201b2383254ec05fc89d8142e1	05aacdff2a519d306e3bb96bc04d0a4744426c9a	2026-09-19T09:08:06-05:00
+result	conformance/qasm/bakeoff_results.json	154310c3c4e49faee85f41ba61badc890c228ca1612c5ce39683fe12a9cf1c94	05aacdff2a519d306e3bb96bc04d0a4744426c9a	2026-09-19T09:08:06-05:00
+result	conformance/qasm/bakeoff_results_ci_2026-09-19.json	576d4607b46eda5565a25117d8995d6f51e19fff1fab8abf91a85be7868acc46	01095861a2c9eab24735ea86af6e125080e67e73	2026-09-19T09:24:02-05:00
+report	conformance/qasm/QASM_SUITE.md	e4f94f9184ca3c03351751892b9833356a49c9feb5f82f1391890f40aeec24b8	05aacdff2a519d306e3bb96bc04d0a4744426c9a	2026-09-19T09:08:06-05:00
+report	conformance/qasm/QASM_SUITE.md	fc28fdfd8d348952b8770fb167ac83e2b5fda986f9a7d3ba99157aba34993310	01095861a2c9eab24735ea86af6e125080e67e73	2026-09-19T09:24:02-05:00
+report (stance line)	STANCE.md	4acc5b1da23528c7269cd0127e474392bc5243757db1c0bbb1647556777b5683	05aacdff2a519d306e3bb96bc04d0a4744426c9a	2026-09-19T09:08:06-05:00
+report (stance line)	STANCE.md	57e0cda67157a79d153e18bc923fdde4fb4f3a08a764c8fb665ec9f1432dd51c	01095861a2c9eab24735ea86af6e125080e67e73	2026-09-19T09:24:02-05:00
+report (stance line)	STANCE.md	75e206da1306cf0144a779f638d73045aad103dda0cbab5c79b0e8fd59367dae	fffba8d4dbed328b58101ea5f2b367ffe5c5f314	2026-11-29T12:50:56-06:00
+report (stance line)	STANCE.md	eaec1d74f147e522649d0c6400a3a7e55faade4ea1fc712bff81a85154cd986f	6cf13d01d353a178024a9ff74ae34ed628b64a20	2026-12-02T15:07:51-06:00
+harness	conformance/qasm/bakeoff.py	4340a1ecb9a94b0f394e5b8fa873e9dd69273ca432cf87fa3e90d6e2e10fce57	5c9c602d2feb2c52443b6d954624f05fe7196696	2026-08-27T14:53:55-05:00
+harness	conformance/qasm/bakeoff.py	0a193846708fb3b75814682f8f6680180a895081a5144abab4e0c96b743ebc0e	05aacdff2a519d306e3bb96bc04d0a4744426c9a	2026-09-19T09:08:06-05:00
+harness	.github/workflows/bakeoff.yml	58c5723c158e7f8f61d48baeec389e5096f43ce299fc3bc9a50f3a1d5d83ba5f	5c9c602d2feb2c52443b6d954624f05fe7196696	2026-08-27T14:53:55-05:00
+harness	.github/workflows/bakeoff.yml	ead27766504f053923882109fca3e0413db5163df028d203b8b3786b572af871	390aa7b0babb0c66b5e838bfd76b32fb5a30d793	2026-08-27T16:50:05-05:00
+ruling	none found: no ruling of the research lead names this experiment (searched BAKEOFF_PREREG.md, QASM_SUITE.md, STANCE.md, commit messages of the four commits)			
+amendment	none found (git log --all -- conformance/qasm/BAKEOFF*; the 2026-09-21 footer is listed above as a stake version)			
+log	not found yet: the printed log of CI dispatch 35448424648 (kept on GitHub Actions only; head 87e98495ed79be8a0bd7f90921f36f15b7439ff9, 2026-09-19T14:20:17Z to 14:23:36Z by gh run view)			
+earlier result (2026-08-27 entries six, eight and ten, as it stood at the local run)	conformance/BENCHMARKS.md	1c2b2c04c9af569fdbf7c4bac2ce3889ea7f8ddf89665c68368d7607b760f161	fc5edc953068a5f931d81ef1c6f3a758b9d959ef	2026-09-01T16:29:32-05:00
+screen (cited for the scope sentence)	conformance/prior_art/QVM_FIELD_2026-11.md	dba5be61eb72d5e336004fcb3138b86cb7d346532123e55f42f0d2551f8c33d4	36bfd80d97fcdd29203ae84a8f1b871dd752edfd	2026-11-23T20:22:41-06:00
+report (TIERS.md, the same scope sentence)	TIERS.md	fef324a96c768fcfd67eecb864911f1a131ac47d65a361e0841aec55f556a554	09a5d6c76ad863c23b397c8f6e504f6f34df7f0f	2026-11-29T12:44:58-06:00
+gate (the prereg audit the footer names, as it stood at the footer commit)	Audit/prereg_audit.py	89171d305503b8db60d0cb7e30b1429239339b58428b760e17d9bb8789fa5eb0	f6d59aca6a45825f09ccabb436c1717a85046fc9	2026-09-05T18:32:48-05:00
+log	not found yet: the logs of the verify runs that read red from 2026-09-19T14:20:13Z (run 35448421164, head 87e98495) to 2026-09-21T20:37:18Z (run 35652220619, head 067dc1b6); 16 failed, then run 35663258380 passed at 7a24c607 (gh run list, read 2026-12-18; kept on GitHub Actions only)			
+session	not read: claude.ai/code/session_011FKZfyypAJ9btMFyrjrkxk, named by commits b8315002 and 05aacdff; where the time of the harness edit and of the local run would be			

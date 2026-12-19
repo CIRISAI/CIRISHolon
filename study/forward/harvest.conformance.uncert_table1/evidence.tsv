@@ -1,0 +1,5 @@
+path	sha256	first_commit	commit_time	kind
+conformance/ARITH1_RESULTS.md	7a5b13ff7bdc4f94b929779e5ed841703b73e048504ad3ccec2e70568ed52bf1	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00	result (shared results file, campaign 93 section)
+conformance/UNCERT_TABLE1_RUN.txt	2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa	ae08ebdd7117fb0dcd394a6598b107ce39f08ad3	2026-12-02T15:37:18-06:00	result (run text, the kept log)
+conformance/UNCERT_TABLE1_STAKE.md	65b95af01b4cc0c5f73a47de63ecb6a5777708ac3bb208da6ed69b960779658b	a16a673a1a32f5b5a95ce853772406714f98d554	2026-12-02T15:35:56-06:00	stake
+engine/crates/holon-unify/examples/uncert_table1.rs	d3a7ca5ae4be7d21de400028a1c38351b8b1fffc40ff7b958cb3966b0e74b78d	65d566e546a3999bfbd89937271be78ad92a0312	2026-12-02T15:36:06-06:00	kept file (instrument)

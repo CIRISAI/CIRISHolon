@@ -1,0 +1,21 @@
+kind	path	sha256	first_commit	commit_time
+stake	conformance/baryo/overshoot1/CONST_TAU_STAKE.md	ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8	a087e648acf189303985781bd1052263a1c45b4e	2026-11-29T19:39:28-06:00
+prediction (stake, S3b)	conformance/baryo/overshoot1/CONST_TAU_PRED.md	5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073	8c0632ac26bd0e714ac811f5d95406ae944ed3cd	2026-11-29T20:24:51-06:00
+result	conformance/baryo/overshoot1/CONST_TAU_WALK.md	acdbb30b129c072836683e951d7869ce94928d77ef8168dd0f88447f95104ffa	7224fcf103b3beb301507dc2b93317ad4a66c912	2026-11-29T22:41:12-06:00
+result	conformance/baryo/overshoot1/CONST_TAU_WALK.md	1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788	82d23b7075f44f50c45b3356d1266dc0d451c493	2026-11-29T22:48:17-06:00
+kept file: tests	engine/crates/holon-baryo/tests/const_tau.rs	ff29152b47eeb59eb0ae82bc07281230881708e4b3d65d94a5e53771b31f1d78	c25906c2396cf021db58254aefc5220603bc7d2a	2026-11-29T19:42:34-06:00
+kept file: tests	engine/crates/holon-baryo/tests/const_tau.rs	491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8	2e49715701352d96da7e7313c543bed34d5b02d9	2026-11-30T15:52:55-06:00
+kept file: example	engine/crates/holon-baryo/examples/const_tau.rs	f5e78062ef81eec4f7eb3294be9e7c26d2414519a52555a048dc4030c291fca3	8b2a8ddc8e6efbb494508af88b5ee463714bc098	2026-11-29T20:19:30-06:00
+kept file: example	engine/crates/holon-baryo/examples/const_tau.rs	074f9660aaa10b28f88a382d5e594504a6e639b6eb38cd20b96fd698333e3db5	7224fcf103b3beb301507dc2b93317ad4a66c912	2026-11-29T22:41:12-06:00
+kept file: example	engine/crates/holon-baryo/examples/const_tau.rs	c7e3f26b07bcd42a4077c90e1447e0195dba80290fce5c82537c8c4767b1d274	82d23b7075f44f50c45b3356d1266dc0d451c493	2026-11-29T22:48:17-06:00
+kept file: example	engine/crates/holon-baryo/examples/const_tau.rs	9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4	2e49715701352d96da7e7313c543bed34d5b02d9	2026-11-30T15:52:55-06:00
+kept file: code at the code commit	engine/crates/holon-baryo/src/walk.rs	be30fa0135c9d1bce6a65216e466589fb685648232f174fe360cd72fc64d9759	8b2a8ddc8e6efbb494508af88b5ee463714bc098	2026-11-29T20:19:30-06:00
+cited by the result: audited code	engine/crates/holon-baryo/src/two_sector.rs	f4d996247b962721e3f88f97154117b5bd7cdc1c956ccbf0e7a1d02ba4ff9ab2	7cd0252c69c3cfce3ecc6fb63b812e62f1056841	2026-11-29T18:17:41-06:00
+cited by the stake and result: banked record	conformance/baryo/overshoot1/TWO_SECTOR_WALK.md	185a52b0211dc2171e87d1ab93de81ec6534c9af1ce4196d8dd5ee08b1de326e	c559b3443f0d3e40e33936417860d0e42637c5d8	2026-11-29T18:37:56-06:00
+cited by the stake: banked record	conformance/baryo/overshoot1/FRAME_COEFF.md	b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404	6d3ea808d68a5e35317d8946ed833cd8e140d278	2026-11-29T17:56:42-06:00
+ruling of another experiment (FIRST-HEAT-2, D0) that names the report as a file it searched; no ruling on this experiment's rules	conformance/omega/FIRST_HEAT2_D0_RULING.md	9d81685fe14ef9a08ad58fd14b17049ae478b06ffc1ef2f6e8be9fefdb930689	387c2413a004c9f5357cd7d32e7aeef7c4520970	2026-12-06T16:37:50-06:00
+later record that names the result: campaign 10 (12 of 12 cells and zero at delta = 0) and campaign 11	CAMPAIGNS.md	ca424c7333105f65d8f21d7db35360b301e93bf58a2e8eabc17378cd58057c02	64a5382220d492120d2936af9eb4e3def9c081fc	2026-12-16T08:49:06-06:00
+amendment	not found: no amendment to CONST_TAU_STAKE.md on any branch (git log --all gives one commit for the file)	-	-	-
+ruling	not found: no ruling of the research lead on this experiment or its rules (searched every file on origin/main for CONST_TAU, and every path ever committed on any branch for const_tau; the one ruling that names the report is the row above, which belongs to FIRST-HEAT-2)	-	-	-
+log	not found yet: no log of any const_tau run is kept (searched every path ever committed on any branch for const_tau; the report names scheduler job 201930-671170 for the prediction run only)	-	-	-
+source of the stake	not found yet: ORDER.md, the mathematical review the stake cites (searched every path ever committed on any branch for ORDER.md; only conformance/omega/ONE_READ1_RULING_ORDER.md, an unrelated ruling)	-	-	-

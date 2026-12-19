@@ -1,0 +1,140 @@
+holds    words.so10.forced.choice.classes
+holds    words.so10.forced.choice.gates
+holds    words.so10.forced.choice.inherited_set
+holds    words.so10.forced.choice.instrument
+pending  words.so10.forced.choice.label_algebras: record_not_held
+holds    words.so10.forced.choice.plants
+holds    words.so10.forced.choice.runs
+holds    words.so10.forced.choice.second_instrument
+holds    words.so10.forced.choice.selection_sums
+pending  words.so10.forced.link.omega_frame_sixteen1_s1.led_to.thing: record_not_held
+pending  words.so10.forced.link.omega_sixteen_forced1_s1_3.led_to.choice_classes: record_not_held
+pending  words.so10.forced.link.proof_af_chiral_iff.qualifies.omega_sixteen_forced1_s3: record_not_held
+pending  words.so10.forced.link.proof_be_counts.supports.omega_sixteen_forced1_s2_3: record_not_held
+pending  words.so10.forced.link.proof_bn_counts.supports.unify_charges1_s4_2: record_not_held
+pending  words.so10.forced.link.proof_charge_ignores_w2.qualifies.steelman_l390_forced_charge: record_not_held
+pending  words.so10.forced.link.proof_charge_sums_vanish.supports.omega_frame_sixteen1_s2: record_not_held
+pending  words.so10.forced.link.proof_colour_bits_six_of_96.corrects.steelman_l387_nothing_off_charges: record_not_held
+pending  words.so10.forced.link.proof_colour_bits_six_of_96.supports.omega_sixteen_forced1_s1_2: record_not_held
+pending  words.so10.forced.link.proof_colour_bits_six_of_96.supports.papers_ii_s2_4: record_not_held
+pending  words.so10.forced.link.proof_complement_other_parity.supports.omega_frame_sixteen1_s2_2: record_not_held
+pending  words.so10.forced.link.proof_corner_alone_all.supports.omega_held_charge1_s2_2: record_not_held
+pending  words.so10.forced.link.proof_corner_thirds.supports.unify_three_families1_ls2: record_not_held
+pending  words.so10.forced.link.proof_forced_iff.supports.omega_sixteen_forced1_s2: record_not_held
+pending  words.so10.forced.link.proof_forced_is_generation.supports.omega_frame_sixteen1_s2: record_not_held
+pending  words.so10.forced.link.proof_forced_is_generation.supports.steelman_l375_sixteen_one_generation: record_not_held
+pending  words.so10.forced.link.proof_forcedbit_is_parity_rule.qualifies.omega_sixteen_forced1_s3: record_not_held
+pending  words.so10.forced.link.proof_forcedbit_is_parity_rule.qualifies.steelman_l383_second_weak_bit: record_not_held
+pending  words.so10.forced.link.proof_gauge_group_four_of_132.supports.unify_group1_s1: record_not_held
+pending  words.so10.forced.link.proof_hyper12_is_weight.supports.omega_frame_sixteen1_s2_3: record_not_held
+pending  words.so10.forced.link.proof_input_parity_is_quasi_energy.supports.omega_sixteen_forced1_s2: record_not_held
+pending  words.so10.forced.link.proof_input_parity_is_quasi_energy.supports.unify_generations1_s2: record_not_held
+pending  words.so10.forced.link.proof_link_gauge_group.qualifies.steelman_l645_gauge_group_4_of_132: record_not_held
+pending  words.so10.forced.link.proof_link_gauge_group.repeats.unify_end_to_end_s7_10: record_not_held
+pending  words.so10.forced.link.proof_reading_forced.supports.omega_sixteen_forced1_s1: record_not_held
+pending  words.so10.forced.link.proof_reading_forced.supports.papers_ii_s2_5: record_not_held
+pending  words.so10.forced.link.proof_walk_compatible_six.supports.unify_group1_s6: record_not_held
+pending  words.so10.forced.link.proof_whole_sum_96.qualifies.omega_sixteen_forced1_s1_2: record_not_held
+pending  words.so10.forced.link.thing.qualifies.steelman_l381_colour_six_of_96: record_not_held
+pending  words.so10.forced.link.thing.qualifies.steelman_l381_states_nodes_sectors: record_not_held
+pending  words.so10.forced.link.unify_generations1_s4.led_to.choice_label_algebras: record_not_held
+holds    words.so10.forced.proof.af_chiral_iff
+holds    words.so10.forced.proof.be_counts
+holds    words.so10.forced.proof.bn_counts
+holds    words.so10.forced.proof.charge_ignores_w2
+holds    words.so10.forced.proof.charge_sums_vanish
+holds    words.so10.forced.proof.colour_bits_six_of_96
+holds    words.so10.forced.proof.compare_target
+holds    words.so10.forced.proof.complement_other_parity
+holds    words.so10.forced.proof.corner_alone_all
+holds    words.so10.forced.proof.corner_thirds
+holds    words.so10.forced.proof.count_af_chiral
+pending  words.so10.forced.proof.forced_charge: record_not_held
+holds    words.so10.forced.proof.forced_iff
+holds    words.so10.forced.proof.forced_is_generation
+holds    words.so10.forced.proof.forcedbit_is_parity_rule
+holds    words.so10.forced.proof.gauge_group_four_of_132
+holds    words.so10.forced.proof.hyper12_is_weight
+pending  words.so10.forced.proof.input_parity_is_quasi_energy: record_not_held
+holds    words.so10.forced.proof.link_gauge_group
+holds    words.so10.forced.proof.lone_word_hypercharge
+holds    words.so10.forced.proof.lone_word_not_afc
+holds    words.so10.forced.proof.odd_iff_phase
+pending  words.so10.forced.proof.orbit_six_of_96: record_not_held
+pending  words.so10.forced.proof.parityl_is_quasi_energy: record_not_held
+holds    words.so10.forced.proof.plant2_no_afc
+holds    words.so10.forced.proof.reading_forced
+holds    words.so10.forced.proof.singlet_sums
+holds    words.so10.forced.proof.tables_not_injective
+holds    words.so10.forced.proof.walk_compatible_six
+holds    words.so10.forced.proof.weyl_count_and_keeps
+holds    words.so10.forced.proof.whole_sum_96
+holds    words.so10.forced.proof.wordvia_id
+pending  words.so10.forced.question: record_not_held
+pending  words.so10.forced.result.afc: file_not_held
+holds    words.so10.forced.result.afc.vs.afc
+pending  words.so10.forced.result.class: file_not_held
+holds    words.so10.forced.result.class.vs.class
+pending  words.so10.forced.result.group: file_not_held
+holds    words.so10.forced.result.group.vs.group
+pending  words.so10.forced.result.input: file_not_held
+holds    words.so10.forced.result.input.vs.input
+pending  words.so10.forced.result.map: file_not_held
+holds    words.so10.forced.result.map.vs.map
+pending  words.so10.forced.result.parclass: file_not_held
+holds    words.so10.forced.result.parclass.vs.parclass
+pending  words.so10.forced.result.plants: file_not_held
+holds    words.so10.forced.result.plants.vs.plants
+pending  words.so10.forced.result.prefix: file_not_held
+holds    words.so10.forced.result.prefix.vs.prefix
+pending  words.so10.forced.result.sums: file_not_held
+holds    words.so10.forced.result.sums.vs.sums
+pending  words.so10.forced.result.target: file_not_held
+holds    words.so10.forced.result.target.vs.target
+pending  words.so10.forced.thing: record_not_held
+pending  words.so10.forced.use.a12.harvest.unify.three_families1.erratum_held_charge: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.harvest.unify.three_families1.ls2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.frame_sixteen1.s1: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.frame_sixteen1.s2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.frame_sixteen1.s2_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.frame_sixteen1.s2_3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.frame_sixteen1.s5: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.held_charge1.s1: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.held_charge1.s2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.held_charge1.s2_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.held_charge1.s3_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s1: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s1_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s1_3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s2_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s2_3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.omega.sixteen_forced1.s3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.papers.ii.s2_4: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.papers.ii.s2_5: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l375.sixteen_one_generation: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l381.colour_six_of_96: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l381.states_nodes_sectors: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l383.second_weak_bit: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l387.five_bit_code_credit: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l387.nothing_off_charges: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l390.forced_charge: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.steelman.l645.gauge_group_4_of_132: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.charges1.s1_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.charges1.s3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.charges1.s4: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.charges1.s4_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.charges1.s9: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.end_to_end.s7_10: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.generations1.s2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.generations1.s3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.generations1.s4: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.generations1.s4_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.group1.s1: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.group1.s1_3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.group1.s2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.group1.s4_2: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.group1.s6: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.rca_gauge_cone1.s2_3: no_method_yet, record_not_held
+pending  words.so10.forced.use.a12.unify.word_cost.s1: no_method_yet, record_not_held
+139 records: 46 hold, 93 pending, 0 fail

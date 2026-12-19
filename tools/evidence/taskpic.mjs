@@ -124,17 +124,24 @@ export function whyStrip(Y, W = 1500, top = 0) {
     }
   };
   const short = (src) => src.replace(/harness\/studies\.json/g, "studies.json").replace(/ Requires columns, by code/, " Requires, by code");
-  for (const l of Y.lines) item(`${l.n}.`, l.text, short(l.source), budget[l.n] || 1);
+  for (const l of Y.lines) if (l.n !== 7) item(`${l.n}.`, l.text, short(l.source), budget[l.n] || 1); // 7 sits under the task's title
   item("WHAT COUNTS:", Y.counts.text, Y.counts.source.replace(/; the generated rule is the research lead's/, "; generated: the lead's rule"), 3);
   const h = y - top + 14;
   o[0] = o[0].replace("HEIGHT", String(h - 8));
   return { svg: o, height: h + 6 };
 }
 
+// the six stages in one line: a black tick for each present, a grey dash for each absent (never red, amber or green)
+export function stageLine(S, x, y) {
+  const parts = ["define", "derive", "identify", "prove", "predict", "explain"].map((k) => S[k] && S[k].on ? `<tspan fill="${INK.black}" font-weight="bold">${k} ✓</tspan>` : `<tspan fill="${INK.rule}">${k} –</tspan>`);
+  return `<text x="${x}" y="${y}" font-size="18" fill="${INK.text}"><tspan font-weight="bold" fill="${INK.blue}">WHERE THIS STANDS </tspan>${parts.join(`<tspan fill="${INK.soft}"> · </tspan>`)}</text>`;
+}
+
 export function taskPicture(B, { drawn = "" } = {}) {
   const W = 1500, o = [], body = [];
   const strip = whyStrip(B.why, W, 0), SH = strip.height;
-  const head = 96;
+  const stages = B.stages || (B.why && (B.why.lines.find((l) => l.n === 7) || {}).stages) || null;
+  const head = stages ? 124 : 96;
   // left: stands on
   let ly = head + 50;
   body.push(`<text x="20" y="${head + 30}" font-size="20" font-weight="bold" fill="${INK.text}">WHAT ${esc(B.task)} STANDS ON</text>`);
@@ -225,7 +232,8 @@ export function taskPicture(B, { drawn = "" } = {}) {
   const H = Math.ceil(y + SH);
   const out = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`, ...strip.svg, `<g transform="translate(0,${SH})">`,
     `<text x="20" y="40" font-size="28" font-weight="bold" fill="${INK.text}">${esc(`${B.task}: ${fitWords(B.title, 10, 70)}`)}</text>`,
-    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(B.where || `What is proven relative to this task, and what to request. Red, amber and green mean strength of evidence only.`)}</text>`, ...o, `</g>`, `</svg>`];
+    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(B.where || `What is proven relative to this task, and what to request. Red, amber and green mean strength of evidence only.`)}</text>`,
+    ...(stages ? [stageLine(stages, 20, 102)] : []), ...o, `</g>`, `</svg>`];
   return { svg: out.join("\n"), width: W, height: H };
 }
 

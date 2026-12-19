@@ -11,6 +11,7 @@ import { leanStanding } from "./leanviews.mjs";
 import { attachExperiments, studyOfTask, sinceHarvest, ATTACH_RULE, TASK_RULE } from "./study.mjs";
 import { taskIndex } from "./task.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
+import { marks, STAGES } from "./stages.mjs";
 
 const uniq = (a) => [...new Set(a)];
 const git = (dir, args) => { try { return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 }).trim(); } catch { return null; } };
@@ -196,12 +197,12 @@ function renderMilestone(L, G, ms, { down, standing, indent = "    " }) {
   }
 }
 
-export function renderGoals(G, { down = null, standing = null, legsByTask = null } = {}) {
+export function renderGoals(G, { down = null, standing = null, legsByTask = null, stagesByTask = null } = {}) {
   const L = [];
   const S = G.S;
   // a task: its WHY block
   if (down && G._v && G._v.all.some((x) => x.id === down)) {
-    return renderWhy(buildWhy({ S, G, v: G._v, t: down, m: G._model, exps: G._exps, tree: G.tree, config: G._config || {} }));
+    return renderWhy(buildWhy({ S, G, v: G._v, t: down, m: G._model, exps: G._exps, tree: G.tree, config: G._config || {}, stages: stagesByTask ? stagesByTask.get(down) : null }));
   }
   if (S && !S.missing) {
     L.push(`STUDY: CIRISStudy at ${S.commit || "?"}, its page data built ${S.built || "?"}; read only (${Object.values(S.files).join(", ")}). Study's words for its levels: mission, study, round, finding, statement, confidence.`);
@@ -220,6 +221,7 @@ export function renderGoals(G, { down = null, standing = null, legsByTask = null
   const d = G.decl;
   L.push(`  GOAL, APPROACH, METHOD: ${d.signed.length ? `${d.signed.length} declaration(s) on record: ${d.signed.map((x) => x.file).join(", ")}` : "none is signed"}`);
   for (const p of d.proposals) L.push(`    ${String(p.status || "proposed").toUpperCase() === "SIGNED" ? "SIGNED" : "PROPOSED, not signed"} (${p.file}): ${cut(p.goal || p.text || "", 100)}${p.meta_dimension ? ` [${p.meta_dimension}]` : ""}${p.approach ? `; approach: ${cut(p.approach, 60)}` : ""}${p.method ? `; method: ${cut(p.method, 50)}` : ""}`);
+  if (stagesByTask) L.push(`STAGES (the programme's six, computed from what is on record; a node can hold several; --stage NAME gives each rule and its evidence): ${STAGES.join(", ")}`);
   L.push("TWO COLUMNS, NEVER MERGED. Confidence is Study's, set by its code: how far the checks reach (high, medium, low, none yet; an answer has the confidence of its weakest point). Strength is ours, set by legs.mjs: what the claim rests on (G proved, or proved and identified; A thin, amended or with something against; R owed or nothing on record; grey an identification or ruling with nothing proved).");
   if (G.studies.length) {
     L.push(`STUDIES (Study's ${G.studies.length} under the mission, in its order; below each, our layer: milestone, task, leg, strength)`);
@@ -227,12 +229,12 @@ export function renderGoals(G, { down = null, standing = null, legsByTask = null
       const bc = Object.entries(st.byConf).map(([k, n]) => `${n} ${k}`).join(", ");
       L.push(`  ${st.id}: "${st.asks}"`);
       L.push(`    Study: answer so far "${st.answer}" | confidence: ${st.confWords} | ${st.reports} reports (${st.reportsRead} read), ${st.statements} statements (${bc || "none"}), ${st.since || "?"} to ${st.to || "?"}`);
-      L.push(`    ours: strength ${strengthWords(st.strength)} (legs of the ${st.tasks.length} task${st.tasks.length === 1 ? "" : "s"} under it)`);
+      L.push(`    ours: strength ${strengthWords(st.strength)} (legs of the ${st.tasks.length} task${st.tasks.length === 1 ? "" : "s"} under it)${stagesByTask && st.tasks.length ? `; stages, tasks at each: ${STAGES.map((k) => `${k} ${st.tasks.filter((id) => (stagesByTask.get(id) || {})[k] && stagesByTask.get(id)[k].on).length}`).join(" · ")}` : ""}`);
       if (st.milestones.length) { L.push(`    MILESTONES (the papers are this study's; ledger rows from ${G.ledgerFile})`); for (const ms of G.milestones) renderMilestone(L, G, ms, { down, standing, indent: "      " }); }
       if (st.experiments.length) L.push(`    forward experiments (${st.experiments.length}): ${st.experiments.map((e) => `${e.id}${e.tasks.length && e.tasks.length <= 4 ? ` [${e.tasks.join(", ")}]` : e.tasks.length ? ` [${e.tasks.length} tasks]` : ""}`).join("; ")}`);
       if (st.tasks.length) {
-        if (down === st.id) for (const id of st.tasks) { const legs = legsByTask ? legsByTask.get(id) || [] : []; const why = (G.taskStudy[id] || {}).by; L.push(`      ${id}${standing ? ` [${standing(id)}]` : ""}: legs ${strengthWords(legCount(legs))}; by ${why}`); for (const l of legs.slice(0, 6)) L.push(`        ${l.colour}: ${cut(l.says || l.claim, 90)} (${l.claim})`); }
-        else L.push(`    tasks (${st.tasks.length}): ${st.tasks.join(", ")}  (--goals --down ${st.id} for each with its legs)`);
+        if (down === st.id) for (const id of st.tasks) { const legs = legsByTask ? legsByTask.get(id) || [] : []; const why = (G.taskStudy[id] || {}).by; L.push(`      ${id}${standing ? ` [${standing(id)}]` : ""}: legs ${strengthWords(legCount(legs))}${stagesByTask && stagesByTask.get(id) ? ` | ${marks(stagesByTask.get(id))}` : ""}; by ${why}`); for (const l of legs.slice(0, 6)) L.push(`        ${l.colour}: ${cut(l.says || l.claim, 90)} (${l.claim})`); }
+        else L.push(`    tasks (${st.tasks.length}): ${st.tasks.join(", ")}  (--goals --down ${st.id} for each with its legs and stages)`);
       }
     }
     L.push(`RULES: ${G.rules.attach}. And ${G.rules.task}.`);

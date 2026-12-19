@@ -14,11 +14,12 @@ dependencies (Node 26). Entry point: `node tools/evidence/graph.mjs [query] --tr
 | `--papers`, `--paper ID` | **Done.** | `goals.mjs`, `graph.mjs` |
 | WHY block | **Done** (2026-12-19). `why.mjs` `buildWhy`: six sourced lines and WHAT COUNTS (discharges from `MISFITS.md`, first clause). Opens `--task --brief`, `--picture-task`, `--picture-pair` (all three files) and `--goals --down <task>`; on the pictures `taskpic.mjs` `whyStrip`, held to a line budget per item (the brief has them whole). The old milestone strip on the big picture is gone. | `why.mjs`, `taskpic.mjs`, `brief.mjs` |
 | Reviewer words | **Done** (2026-12-19). `task.mjs` prints the word the record uses ("vacuous", "repeated", "cannot", …) with its records. | `task.mjs` |
+| The six stages (define, derive, identify, prove, predict, explain) | **Done** (2026-12-19). `stages.mjs`: `STAGE_RULES` (printed by `--stage`), `stagesOf` for a task, leg or experiment; line 7 WHERE THIS STANDS in the WHY block, under the task picture's title (black ticks, grey dashes), a column in `--goals --down <study>` and counts per study. `--stage NAME` lists what is at it and missing it on the route; `--predictions` (`predictions.mjs`) lists frozen stakes not read (blind ones from their head only) and comparisons sealed before and not run. On pay: 30 stakes, 72 comparisons. Explain matches any backpass headword in the node's own text, so it is wide (50 of 54 tasks). | `stages.mjs`, `predictions.mjs` |
 | "axiology" in Study | **Absent** at 77074cf: no match (case-insensitive) in `docs/`, `harness/`, the whole checkout, or `git log --all -S`. | |
 
 ## Running
 
-- Tests: `TMPDIR=<a scratch dir> node tools/evidence/test.mjs` (48 tests, node:test; fixtures in a temp dir, removed on
+- Tests: `TMPDIR=<a scratch dir> node tools/evidence/test.mjs` (50 tests, node:test; fixtures in a temp dir, removed on
   exit). One test reads `git show fd430a56:papers/CLAIMS.tsv` from this repository and skips that assertion if absent.
 - The forward store for current work: `/Users/macmini/CIRISHolon-wt/fwd-base/study/forward`. Main's content:
   `/Users/macmini/CIRISHolon-wt/land-all-a` (identical to origin/main b8779ad7 when written).

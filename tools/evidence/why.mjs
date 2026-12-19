@@ -5,6 +5,7 @@
 import { misfitRegistry, RELATIONAL_MISFITS } from "./task.mjs";
 import { cutClause } from "./brief.mjs";
 import { studyOfTask } from "./study.mjs";
+import { marks } from "./stages.mjs";
 
 const uniq = (a) => [...new Set(a)];
 const plain = (s) => String(s ?? "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*?|`/g, "").replace(/\s+/g, " ").trim();
@@ -22,7 +23,7 @@ export function dischargeOf(lesson) {
 
 export const GENERATED_RULE = "statements on record are taken as generated: request them, do not produce them again";
 
-export function buildWhy({ S, G, v, t, m, exps, tree, config = {} }) {
+export function buildWhy({ S, G, v, t, m, exps, tree, config = {}, stages = null }) {
   const cfg = config.goals || {};
   const byId = new Map(v.all.map((x) => [x.id, x]));
   const me = byId.get(t);
@@ -52,6 +53,8 @@ export function buildWhy({ S, G, v, t, m, exps, tree, config = {} }) {
   const behind = new Set(); { const s = [...direct]; while (s.length) { const x = s.pop(); if (behind.has(x)) continue; behind.add(x); s.push(...(succ.get(x) || [])); } }
   const name = (id) => { const x = byId.get(id); return x ? `${id} (${cutClause(firstSentence(x.title), 44)})` : id; };
   lines.push({ n: 6, text: direct.length ? `Its result lets ${direct.slice(0, 3).map(name).join(", ")}${direct.length > 3 ? ` and ${direct.length - 3} more` : ""} start; ${behind.size} task${behind.size === 1 ? "" : "s"} stand behind it in all` : "Nothing on the route waits on its result", source: `${planFile} Requires columns, by code`, direct, behind: behind.size });
+  // 7: where this stands, the six stages computed from what is on record
+  if (stages) lines.push({ n: 7, text: `WHERE THIS STANDS: ${marks(stages)}`, source: "stages.mjs, by code (--stage NAME for the rule and the evidence)", stages });
   // WHAT COUNTS
   const reg = misfitRegistry(tree, config.task || {});
   const dis = RELATIONAL_MISFITS.map((id) => { const r = reg && reg.rows.get(id); return { id, discharge: r ? dischargeOf(r.lesson) : null, line: r ? r.line : null }; });

@@ -20,6 +20,8 @@ import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief
 import { parseLedger, tally, parseMilestoneTable, parseMission, buildGoals, renderGoals } from "./goals.mjs";
 import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } from "./study.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
+import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
+import { predictions, renderPredictions } from "./predictions.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -898,7 +900,8 @@ test("why: a brief for a task under each of two studies opens with that study's 
   const v = buildPath({ tree: gt, ix: null, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null });
   const config = { path: { plan: "GANTT.md" }, goals: { papers_study: "h-papers" } };
   const G = buildGoals({ tree: gt, forward: null, v, W: null, config, legsByTask: null, m, S });
-  const open = (t) => { const Y = buildWhy({ S, G, v, t, m, exps: G._exps, tree: gt, config }); const B = buildBrief({ m, v, W: null, t, tree: gt, config }); B.why = Y; return { Y, B, text: renderBrief(B).join("\n") }; };
+  const stagesD2 = Object.fromEntries(STAGES.map((k) => [k, { on: k === "prove" || k === "predict", why: [] }]));
+  const open = (t) => { const Y = buildWhy({ S, G, v, t, m, exps: G._exps, tree: gt, config, stages: t === "D2" ? stagesD2 : null }); const B = buildBrief({ m, v, W: null, t, tree: gt, config }); B.why = Y; return { Y, B, text: renderBrief(B).join("\n") }; };
   const a = open("D1"), b = open("D2");
   assert.match(a.text.split("\n").slice(0, 5).join("\n"), /^WHY THIS WORK\n  1\. M-1: "Promote coherence\."[^\n]*\n  2\. Mission CIRISHolon[^\n]*\n  3\. Study h-unify: "Does one rule give the masses\?"/);
   assert.match(b.text.split("\n").slice(0, 5).join("\n"), /  3\. Study h-kernel: "Does the kernel compute what it should\?" Study's answer so far: "Yes, on every case tried\."/);
@@ -907,10 +910,12 @@ test("why: a brief for a task under each of two studies opens with that study's 
   assert.match(a.text, /  6\. Its result lets D2 \(Check the kernel\.\) start; 2 tasks stand behind it in all/);
   assert.match(a.text, /WHAT COUNTS: M-LONE-READ-FOR-A-JOINT: before a freeze, show one thing alone can hold it, or stake the set; M-READER-LEFT-OUT: name the reader, kept or fresh; M-JOINT-NOT-MEASURED: take three reads and measure the joint; and statements on record are taken as generated/);
   assert.ok(a.text.indexOf("WHY THIS WORK") < a.text.indexOf("BRIEF FOR D1"));
-  assert.deepEqual(renderGoals(G, { down: "D2" }), renderWhy(b.Y));
+  assert.match(b.text, /  7\. WHERE THIS STANDS: define – · derive – · identify – · prove ✓ · predict ✓ · explain – \[/);
+  assert.deepEqual(renderGoals(G, { down: "D2", stagesByTask: new Map([["D2", stagesD2]]) }), renderWhy(b.Y));
   // the pictures: the strip at the top, the study's question in it, no red, amber or green, nothing under 16 px
   const tp = taskPicture(b.B, { drawn: "fixture" }).svg;
   const big = bigPicture(v, laneOf(v), new Map(), "D2", { drawn: "fixture", goals: G, why: b.Y }).svg;
+  assert.match(tp, /WHERE THIS STANDS <\/tspan>.*prove ✓.*explain –/);
   for (const svg of [tp, big]) {
     assert.match(svg, /WHY THIS WORK/);
     assert.match(svg, /Does the kernel compute what it should\?/);
@@ -919,6 +924,74 @@ test("why: a brief for a task under each of two studies opens with that study's 
     assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(svg));
     assert.ok(svg.indexOf("WHY THIS WORK") < svg.indexOf("D2:") || svg.indexOf("WHY THIS WORK") < svg.indexOf("The route"));
   }
+});
+
+// a tree for the stage rules: a definition, a checked and an unchecked theorem, a derivation note, a frozen stake, the backpass
+function stageTree(dir) {
+  w(path.join(dir, "lean/CIRISHolon.lean"), "import CIRISHolon.Checked\n");
+  w(path.join(dir, "lean/CIRISHolon/Checked.lean"), "namespace Checked\n\nstructure State where\n  n : Nat\n\ntheorem ok : 1 = 1 := rfl\n\nend Checked\n");
+  w(path.join(dir, "lean/CIRISHolon/Loose.lean"), "namespace Loose\n\ntheorem open1 : 1 = 1 := rfl\n\nend Loose\n");
+  w(path.join(dir, "conformance/c/WALK_NOTE.md"), "a derivation\n");
+  w(path.join(dir, "conformance/c/X_STAKE.md"), "# X stake: does it hold?\n\n**FROZEN 2026-12-10**, committed alone.\n\n## The question\n\nDoes the walk hold its speed?\n\n## Prediction\n\nThe speed is 1 to 1e-9.\n\n## Branches\n\n- B1, hit: the speed is 1 within 1e-9.\n- B2, miss: it is not.\n");
+  w(path.join(dir, "conformance/c/Y_STAKE.md"), "# Y stake\n\n**FROZEN 2026-12-11**\n\n## Prediction\n\nY is 2.\n");
+  w(path.join(dir, "conformance/c/Y_RESULTS.md"), "read\n");
+  w(path.join(dir, "conformance/c/Z_STAKE.md"), "# Z stake (FROZEN 2026-12-12, blind: sealed values)\n\n## Prediction\n\nSECRET 42\n");
+  w(path.join(dir, "conformance/c/draft_prefreeze/W_STAKE.md"), "# W (FROZEN 2026-12-01)\n");
+  w(path.join(dir, "PHILOLOGY_BACKPASS.md"), "# words\n\n**WALK.** Old English. **KEEP.**\n\n**BEAT, PULSE.** A stroke. **AMEND:** say frames.\n\n**FORCED.** no verdict here.\n");
+  return dir;
+}
+
+test("stages: each of the six rules, from what is on record; a node can hold several; marks are ticks and dashes", () => {
+  const st = stageTree(path.join(root, "stagetree"));
+  assert.deepEqual(parseBackpass(fs.readFileSync(path.join(st, "PHILOLOGY_BACKPASS.md"), "utf8")).map((b) => `${b.word}:${b.verdict}`), ["walk:KEEP", "beat:AMEND", "pulse:AMEND"]);
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const recs = [
+    { type: "statement", id: "d.def", kind: "definition", says: "the state", about: { what: "m", name: "x" }, when: "x", grounds: [] },
+    { type: "statement", id: "d.doc", kind: "conclusion", says: "derived", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "source", ref: place("conformance/c/WALK_NOTE.md") }] },
+    { type: "statement", id: "p.fact", kind: "fact", says: "ran", about: { what: "m", name: "x" }, when: "x", grounds: [] },
+    { type: "comparison", id: "p.fact.vs.b1", statement: { record: "p.fact" }, sealed: "before", match: "met", expected: "1" },
+    { type: "comparison", id: "p.fact.vs.b2", statement: { record: "p.fact" }, sealed: "after", match: "missed", expected: "2" }];
+  const m = fakeModel(recs);
+  const ctx = stageContext({ tree: st, m, cacheFile: path.join(st, "no_cache.json") });
+  const at = (n) => stagesOf(n, ctx);
+  const only = (S) => STAGES.filter((k) => S[k].on);
+  const lx = { get: (n) => ctx.where(n) };
+  assert.deepEqual(only(at({ theorems: [{ theorem: "Checked.State", at: lx.get("Checked.State") }] })), ["define"]);
+  assert.deepEqual(only(at({ records: [m._g.rec.get("d.def")] })), ["define"]);
+  assert.deepEqual(only(at({ records: [{ id: "s", grounds: [{ ref: place("engine/kernel/SPEC_WGSL.md") }] }] })), ["define"]);
+  assert.deepEqual(only(at({ theorems: [{ theorem: "Loose.open1", at: lx.get("Loose.open1") }] })), ["derive"]);  // not in the root import list, not built
+  assert.deepEqual(only(at({ records: [m._g.rec.get("d.doc")] })), ["derive"]);
+  assert.deepEqual(only(at({ legs: [{ claim: "steelman.l1", identified: true }] })), ["identify"]);
+  assert.match(at({ legs: [{ claim: "l", identification: { field: "readFirst", test: "the CPT map", owner: "M1" } }] }).identify.why[0], /readFirst; test: the CPT map; owner: M1/);
+  assert.deepEqual(only(at({ legs: [{ claim: "l", class: "identification" }] })), ["identify"]);
+  const P = at({ theorems: [{ theorem: "Checked.ok", at: lx.get("Checked.ok") }] });
+  assert.deepEqual(only(P), ["prove"]); assert.match(P.prove.why[0], /in the root import list/);
+  const Q = at({ records: [m._g.rec.get("p.fact")] });
+  assert.deepEqual(only(Q), ["predict"]); assert.deepEqual(Q.predict.why, ["p.fact.vs.b1: met"]); // sealed after is no prediction
+  assert.deepEqual(only(at({ stakes: ["conformance/c/X_STAKE.md"] })), ["predict"]);
+  assert.deepEqual(only(at({ records: [], own: [], stakes: ["conformance/c/WALK_NOTE.md"] })), []); // not frozen
+  const E = at({ text: "The walk keeps its beats." });
+  assert.deepEqual(only(E), ["explain"]); assert.deepEqual(E.explain.why, ['"walk" KEEP', '"beat" AMEND']);
+  assert.deepEqual(only(at({ text: "forced" })), []); // a headword with no verdict does not count
+  // several at once, and the marks
+  const many = at({ theorems: [{ theorem: "Checked.ok", at: lx.get("Checked.ok") }], records: [m._g.rec.get("d.def")], text: "a walk" });
+  assert.equal(marks(many), "define ✓ · derive – · identify – · prove ✓ · predict – · explain ✓");
+  // a task's own plans count for predict, older statements tied to it for reading do not
+  assert.deepEqual(only(at({ records: [m._g.rec.get("p.fact")], own: [] })), []);
+});
+
+test("--predictions: frozen stakes not read, with what they predict and their branches; a blind stake is never opened", () => {
+  const st = stageTree(path.join(root, "stagetree2"));
+  const P = predictions({ tree: st });
+  assert.deepEqual(P.list.map((p) => p.file), ["conformance/c/X_STAKE.md", "conformance/c/Z_STAKE.md"]); // Y is read; W is a pre-freeze copy
+  const x = P.list[0];
+  assert.equal(x.frozen, "2026-12-10");
+  assert.equal(x.question, "Does the walk hold its speed?");
+  assert.equal(x.predicts, "The speed is 1 to 1e-9.");
+  assert.deepEqual(x.branches, ["B1, hit: the speed is 1 within 1e-9.", "B2, miss: it is not."]);
+  const t = renderPredictions(P).join("\n");
+  assert.match(t, /Z_STAKE\.md \(frozen 2026-12-12\) SEALED/);
+  assert.doesNotMatch(t, /SECRET|42/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

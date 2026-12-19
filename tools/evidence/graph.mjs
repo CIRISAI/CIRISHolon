@@ -16,6 +16,8 @@
 //   --milestone M3     with --path, stop at an earlier milestone
 //   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
+//   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
+//   --predictions      every frozen stake not yet read: what it predicts, when frozen, what a hit or a miss means
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
 //   --lean-standing F  imported by the root, sorry or axiom, and (with --build) whether it builds here, cached by digest
@@ -55,6 +57,8 @@ import { buildBrief, renderBrief } from "./brief.mjs";
 import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
 import { readStudy, studyRootOf } from "./study.mjs";
 import { buildWhy, renderWhy } from "./why.mjs";
+import { stageContext, stagesOf, taskNode, stageView, renderStage, STAGES } from "./stages.mjs";
+import { predictions, renderPredictions } from "./predictions.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
@@ -496,12 +500,14 @@ function main(argv) {
     else if (a === "--down") { if (argv[i + 1] && LEVELS.includes(argv[i + 1])) o.level = argv[++i]; else if (argv[i + 1] && !argv[i + 1].startsWith("--")) o.downNode = argv[++i]; else o.level = "experiments"; }
     else if (a === "--goals") o.q = "goals";
     else if (a === "--papers") o.q = "papers";
+    else if (a === "--stage") { o.q = "stage"; o.arg = argv[++i]; }
+    else if (a === "--predictions") o.q = "predictions";
     else if (a === "--paper") { o.q = "paper"; o.arg = argv[++i]; }
     else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
     else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
-    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 23).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
+    else if (a === "-h" || a === "--help") { process.stdout.write(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(0, 25).map((l) => l.replace(/^\/\/ ?/, "")).join("\n") + "\n"); return 0; }
     else { process.stderr.write(`unknown argument: ${a}\n`); return 2; }
   }
   const config = JSON.parse(fs.readFileSync(o.config, "utf8"));
@@ -520,6 +526,7 @@ function main(argv) {
   const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}; ${new Date().toISOString().slice(0, 10)}.`;
   const pngOut = (svgFile, pic) => { fs.writeFileSync(svgFile, pic.svg); const r = o.png ? renderPng(svgFile, o.png, pic.width, pic.height, (config.picture || {}).chrome) : { png: null }; return r; };
   const studyOf = () => readStudy(studyRootOf(store), (config.goals || {}).study_mission || "holon", { treeForHarvest: tree });
+  const stagesFor = (v, W, ids) => { const ctx = stageContext({ tree, m, forward, config }); return new Map(ids.map((id) => [id, stagesOf(taskNode({ m, t: id.replace(/·.*$/, ""), tree, config, W, v, ctx }), ctx)])); };
   const legsByTaskOf = (W) => { const M = new Map(); for (const l of W.legs) for (const tk of l.tasks) { if (!M.has(tk)) M.set(tk, []); M.get(tk).push(l); } return M; };
   if (o.q === "misfit") { let v = null; try { v = pathOf(); if (v.missing) v = null; } catch { v = null; } q = misfitView({ m, tree, id: o.arg, cfg: { ...(config.task || {}), ...(config.clusters || {}) }, v }); t = (_ix, x) => renderMisfit(x); }
   else if (o.q === "hypotheses") { q = hypothesesView({ m, tree, name: o.arg, cfg: config.clusters || {} }); t = (_ix, x) => renderHypotheses(x); }
@@ -533,7 +540,7 @@ function main(argv) {
     const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
     const lanes = laneOf(v);
     const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
-    const why = buildWhy({ S: G.S, G, v, t: id, m, exps: G._exps, tree, config });
+    const why = buildWhy({ S: G.S, G, v, t: id, m, exps: G._exps, tree, config, stages: stagesFor(v, W, [id]).get(id) });
     const big = bigPicture(v, lanes, legsByTaskOf(W), id, { drawn: drawnLine(v), goals: G, why });
     const chrome = (config.picture || {}).chrome;
     if (o.q === "picture") {
@@ -557,7 +564,7 @@ function main(argv) {
     const B = buildBrief({ m, v, W, t: o.arg, tree, config });
     if (B.missing) { process.stderr.write(`${B.missing}\n`); return 2; }
     B.where = whereLine(v, laneOf(v), o.arg);
-    { const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() }); B.why = buildWhy({ S: G.S, G, v, t: o.arg, m, exps: G._exps, tree, config }); }
+    { const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() }); B.why = buildWhy({ S: G.S, G, v, t: o.arg, m, exps: G._exps, tree, config, stages: stagesFor(v, W, [o.arg]).get(o.arg) }); }
     if (o.q === "picture-task") {
       const pic = taskPicture(B, { drawn: drawnLine(v) });
       const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`${o.arg}.svg`);
@@ -574,6 +581,14 @@ function main(argv) {
     const r = pngOut(svgFile, pic);
     q = { svg: svgFile, png: r.png, width: pic.width, height: pic.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height}).`];
   }
+  else if (o.q === "stage") {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
+    q = stageView({ name: o.arg, v, W, m, tree, config, exps: G._exps, ctx: stageContext({ tree, m, forward, config }) }); t = (_ix, x) => renderStage(x);
+  }
+  else if (o.q === "predictions") { q = predictions({ tree, m }); t = (_ix, x) => renderPredictions(x); }
   else if (o.q === "task") {
     let legs = null;
     try { const v = pathOf(); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }
@@ -596,7 +611,8 @@ function main(argv) {
     let W = null; try { W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { W = null; }
     const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null, m, S: studyOf() });
     const standing = (id) => { const x = v.all.find((y) => y.id === id); return x ? x.standing.words : "?"; };
-    if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing, legsByTask: W ? legsByTaskOf(W) : null }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }
+    const stagesByTask = o.q === "goals" && W ? stagesFor(v, W, v.all.map((x) => x.id)) : null;
+    if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing, legsByTask: W ? legsByTaskOf(W) : null, stagesByTask }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }
     else if (o.q === "papers") { q = G.papers.map(({ rows_, ...p }) => p); t = () => renderPapers(G); }
     else if (o.q === "paper") {
       const lbt = new Map(); if (W) for (const l of W.legs) for (const th of l.theorems || []) { const k = th.split(".").pop(); if (!lbt.has(k)) lbt.set(k, []); lbt.get(k).push(`${l.claim.replace(/^steelman\./, "")} ${l.colour}`); }

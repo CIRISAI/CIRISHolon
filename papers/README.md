@@ -15,7 +15,9 @@ A pattern moves at most one cell per frame. Three frames turn the directions thr
 
 ## The paper
 
-[**One walk: the object, its constants, and what they are named**](one_walk/one_walk.tex) (19 December 2026; [PDF](one_walk/one_walk.pdf)). Define, derive, identify, prove, predict, in one article, with the story as an afterword: every result numbered, each proved one checked in Lean (Appendix F), each computation replayed (Appendix C), each prediction preregistered (Appendix P). The six papers below are the treatise it summarises.
+[**One walk: the object, its constants, and what they are named**](one_walk/one_walk.tex) (19 December 2026; [PDF](one_walk/one_walk.pdf); [doi:10.5281/zenodo.25430729](https://doi.org/10.5281/zenodo.25430729)). Define, derive, identify, prove, predict, in one article, with the story as an afterword: every result numbered, each proved one checked in Lean (Appendix F), each computation replayed (Appendix C), each prediction preregistered (Appendix P). The six papers below are the treatise it summarises.
+
+The archived paper is the one at the git tag one-walk: Zenodo holds its PDF and its LaTeX source, byte for byte. [10.5281/zenodo.25430729](https://doi.org/10.5281/zenodo.25430729) names this version, and [10.5281/zenodo.25430562](https://doi.org/10.5281/zenodo.25430562) names the paper across its versions. The repository at the tag holds the Lean, the code and the records the appendices cite.
 
 ## Three parts, six papers
 

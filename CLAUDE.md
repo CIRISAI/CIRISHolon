@@ -156,6 +156,7 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength), 
 | `ietf/` | the Internet-Draft; submission is the research lead's |
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
+| `PROCESS.md` | the process, in one document: the six verbs, the eleven steps, a registration's life, the thirteen rules, the tools, the paper step |
 | `GANTT.md` | the dependency graph and parallel work (rewrite, do not append); earlier plans and logs in `archive/2026-12-15e/` |
 | `papers/` | the six-paper series: `README.md`, outlines I–VI and `CLAIMS.tsv` |
 | `archive/2026-12-15f/papers/` | the original papers 0–8, drafts, assembled Tower, checks, reviews and original ledger |

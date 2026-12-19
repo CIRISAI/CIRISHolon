@@ -241,8 +241,9 @@ answers seen before the freeze, not forward evidence (the same section). Three t
    `frameCos`; that the states sit at the corner momenta is GENERATIONS1 N1, taken as generated (item 2).
 
 The walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group (`SO10Forced.walk_compatible_six`). The final
-file's added import, 13 helpers and `maxHeartbeats 0` await the research lead's ruling, and every answer carries that
-condition (`SO10_FORCED1_RESULTS.md`, "The result"). The plan row's map from physical observables is not met: 0 of 2
+file differs from the draft and owed files by an added import, 13 helpers and a namespace-scoped `maxHeartbeats 0`
+(`SO10_FORCED1_RESULTS.md`, "The result"); the session lead accepted the three on 2026-12-19 under the research lead's
+standing approval (session record, 2026-12-19). The plan row's map from physical observables is not met: 0 of 2
 clauses covered (`--milestones`, A12).
 
 **Toward the common cone (M4).** The cone theorem with residuals is proved as staked: bounds on each species' cross,
@@ -295,9 +296,11 @@ neither met nor run are A9b, A10, A14 (`--milestones`).
 
 **M1.** Every one of the 23 Lean names papers I to III cite resolves, builds and prints the standard axioms or fewer
 (`conformance/m1/M1_STANDING.md`). Of 42 computations, 38 ran twice with every rerun equal to its first pass (the same
-file). III-rate reproduces its record byte for byte on Linux CI and not on arm64 macOS (`STEELMAN.md` on
-`docs/steelman-2026-12-19`, the M1 paragraph). Owed for M1: Lean statements for six rows (DISC-01, DISC-01-outer,
-DISC-02, DISC-02-count, DISC-03, DISC-04-weight) and F8's first run, CONTACT-EQUIV-1 (the same paragraph).
+file). III-rate's default build reproduces its record byte for byte on Linux CI, sha256 `6a828143...`; the builds
+with fused multiply-add and with `libm` do not (`conformance/m1/iii_rate/CI_RUN_50491004804.log`, on `forward/m4-base`
+at `dddb1863`). On arm64 macOS it gives 1184 of 1296 modes, one ulp of the platform's sine at two arguments
+(`conformance/m1/M1_STANDING.md`). Owed for M1: Lean statements for six rows (DISC-01, DISC-01-outer,
+DISC-02, DISC-02-count, DISC-03, DISC-04-weight) and F8's first run, CONTACT-EQUIV-1 (`M1_STANDING.md`, "Still open for M1", items 2 and 4).
 
 ## 5. Predict: what the walk says before it is measured
 

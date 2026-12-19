@@ -31,10 +31,12 @@ Regenerate (from a CIRISHolon worktree on `tools/evidence-chains`, which holds t
 The harvested stores come from `tools/evidence/config.json` (`store_default`, `also`).
 `--no-write` leaves the file alone; `--json` gives any query whole.
 
-## The seven queries
+## The queries
 
-Each answers in a screen of text, strongest first by the order of `chains.mjs`.
+With no query the tool prints the short chain: `END_TO_END_SHORT.md` and `short_chain`, read from the
+tree given, each step and hypothesis beside what the records say of it. Run it on main after each merge.
 
+    graph.mjs --short --tree <checkout>       # the first view; --step 6 expands one step
     graph.mjs --task B4a                      # ties by role, comparisons, against, waiting, experiments
     graph.mjs --record kernel.wgsl.step1.scope  # rests on and rested on by (any depth), links, tasks
     graph.mjs --file conformance/unify/HAND_CARRIER1_STAKE.md   # who names it; do the bytes match

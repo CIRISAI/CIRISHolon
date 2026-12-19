@@ -25,20 +25,30 @@ read. This draft goes to one adversarial review, then the research lead freezes 
 
 - **HAND-8 at `lambda = 1`** (`HAND8_RESULTS.md` lines 33 to 40, on `hand1/hand6-run` at
   5d040e5d8436778204eca50a40b267c9129517d5): F3 `d(1) = -0.0597277900`, F5 `d(1) = -0.1150757298`, LIGHT-FASTER on both;
-  replayed on this Mac on the processor path, 51 of 51 read lines equal on each form
-  (`/Users/macmini/hand8-recert-runs/REPLAY_MAC.md`). G-IN0 makes forms `12` and `13` at `lambda = 1` HAND-8's forms 3
-  and 5 in every bit, so these are the two ladders' rungs at `1`.
+  replayed on this Mac on the processor path, 51 of 51 read lines equal on each form (`hand_ladder1_runs/REPLAY_MAC.md`,
+  copied byte for byte, sha256 `3a385833...`). G-IN0 makes forms `12` and `13` at `lambda = 1` HAND-8's forms 3 and 5 in
+  every bit, so these are the two ladders' rungs at `1`.
 - **HAND-CARRIER-1 read 1 under amendment 1** (`HAND_CARRIER1_RESULTS.md` at 0727a16633201e908ab9a5157c41113713a37f80):
   line C at `lambda_3 = 0.946455` on the F carriers' reader reads MINUS, `Delta = +1.262097281e-4` (`3f208ae54f123955`)
   against `2 z_G = 6.6528e-12`, three runs byte-equal; the stages `0.90`, `0.95` and `0.9457` beside read MINUS; C1H
   holds at each (`2 z_G1 = 6.2657e-12`); F0 holds at `lambda_3`. One read serves every F carrier at a strength, so line
-  C at `0.90` and `0.95` is already MINUS on F5's and F3's reader there.
+  C at `0.90` and `0.95` is already MINUS on F5's and F3's reader there. Read 1's stage table (0727a166 lines 70 to 73):
+  `Delta = +1.262097281e-4` at `0.946455`, `+1.195218176e-4` at `0.90`, `+1.266067758e-4` at `0.95`,
+  `+1.261232248e-4` at `0.9457`, each against `2 z_G` of `6.62e-12` to `6.66e-12`, all MINUS.
+- Line C at a `lambda*` in `[0.90, 0.95]` lies between two stages read MINUS (`HAND_CARRIER1_RESULTS.md` lines 71 to 72
+  at 0727a166); it is sealed `after`, and a STOPPED on it is reported as such.
+- **HAND-8 amendment 2's surveys at `lambda = 1`** (`HAND8_AMEND2.md` line 22): the smallest half-gap off the origin
+  `g_f = 0.73792` on F3 and `0.24369` on F5.
+- **The research lead's two rulings on HAND-9:** G-Z0's `0.05` dropped; the exterior's checks leave each ball's interior
+  to its ball.
+- **This draft's weight computation** (section 2; `hand_ladder1_runs/cone_sign.mjs` and its outputs, with sha256 in
+  `hand_ladder1_runs/SHA256SUMS`): the four weights, sealed `after`.
 - The parent's section 12 in full.
 
 ## 2. The sign of `(2 pi/3) e_a`'s weight, derived before the first F5 rung
 
-`(2 pi/3) e_a` closes on F5 at `lambda_c = 2(1 - e^(-pi/5)) = 0.9330238`: its fifteen leaks are all `1/2`, so
-`Gamma = -5 ln(1 - lambda/2) = pi` there (`n = 1`).
+`(2 pi/3) e_a` closes on F5 at `lambda_c = 2(1 - e^(-pi/5)) = 0.9330238`: its five hops on axis `a` leak `1/2` each, the
+other ten `0`, so `Gamma = -5 ln(1 - lambda/2) = pi` there (`n = 1`).
 
 - **The table's weight.** `HAND1_AMEND1.md`'s row: six nodes, `U = +1`, `|det V| = 1/8`, electric `+4.0000`, magnetic
   `+1.3750` each; the orbit's weight `6 (4.0000 - 1.3750) = +15.75`, returned with `(-1)^n` at the closing
@@ -49,7 +59,7 @@ read. This draft goes to one adversarial review, then the research lead freezes 
   5 there): the velocity matrix is the 4 by 3 `(J; grad m^T) / 3`. With `J` from the beat's `U(k)` at the node, computed
   for this draft (it returns the table's `+4.0000`, `+1.3750` and `|det V| = 1/8` exactly with no gradient), the weight
   is `w = -15.786`. Its sign is that of `6 (E - B)` with `E - B = 2.6250` without the gradient and `2.6310` with it.
-- **The sign is negative.** So `mu_4` lies in `(0.865, 0.9330)`: at `0.865` the weight `(pi - theta) eps`, `n = 3`, is
+- **The sign is negative.** So `mu_4` lies in `(0.8647, 0.9330)`: at `0.8647` the weight `(pi - theta) eps`, `n = 3`, is
   positive and `d` rises to `+infinity`; at `0.9330` it falls to `-infinity`.
 - **HAND-6's signs on F5, checked by the same matrix.** `(pi - theta) eps` at its three F5 closings, with its gradient:
   `0.3558` (`|grad Gamma| = 0.205`) `w = +9.68`; `0.6394` (`0.617`) `-7.83`; `0.8647` (`1.300`) `+5.52`. The signs the
@@ -58,7 +68,15 @@ read. This draft goes to one adversarial review, then the research lead freezes 
   the four weights above from the beat's `U(k)` and `Gamma`'s gradient and prints them; the reading is the four signs
   `-`, `+`, `-`, `+` (at `0.9330`, `0.3558`, `0.6394`, `0.8647`). Its plant **P-SIGN**: the node's `U` taken as `-1` at
   `(2 pi/3) e_a`, which flips its sign to `+`; G-SIGN fails when the plant's sign stays `-`. A sign other than section
-  2's makes the F5 ladder NOT-READ until an amendment committed alone.
+  2's makes the F5 ladder NOT-READ until an amendment committed alone. **P-SIGN2**: the gradient's row of the velocity
+  matrix altered, turned one axis on, `(g_0, g_1, g_2) -> (g_2, g_0, g_1)`, and taken as `3 grad m` in place of
+  `grad m / 3`; pre-checked before the freeze, it flips `(2 pi/3) e_a` to `+1.7235` (`cone_sign_psign2.out`); G-SIGN
+  fails when the four signs stay. Along the node's own axis no size of the row flips a sign: the sign is that of
+  `tr G - e2(G)`, and a row `c h` adds `c^2 (tr G - h.G.h - 1)` to `e2 - tr`, negative at `(2 pi/3) e_a` for `h = e_a`,
+  where `tr G - G_aa = 0.5`; so the plant turns the row.
+- **The computation**, code and output with sha256, is committed before the freeze (`hand_ladder1_runs/cone_sign.mjs`,
+  `cone_sign.out`, `cone_sign_psign.out`, `cone_sign_psign2.out`, `SHA256SUMS`, at 915ffb8d); the four weights are
+  sealed `after`.
 
 ## 3. The rungs
 
@@ -67,11 +85,10 @@ read. This draft goes to one adversarial review, then the research lead freezes 
 | order | reading | when |
 |---|---|---|
 | 1 | NOT-READ | a gate red, a plant not convicted, HAND-6's outcome 2 (RUNS), its replay differing in a byte, or its survey's amendment not committed before its integral |
-| 2 | OUT OF REACH | its survey finds the exterior's least half-gap below G-Z0's `0.05` (the parent's section 5): recorded, toward no sign |
-| 3 | NO SIGN | TWO fires there, `|delta_plus - delta_minus| > b` on light's side |
-| 4 | `+` | `d > b` |
-| 5 | `0` | `|d| <= b` |
-| 6 | `-` | `d < -b` |
+| 2 | NO SIGN | TWO fires there, `|delta_plus - delta_minus| > b` on light's side |
+| 3 | `+` | `d > b` |
+| 4 | `0` | `|d| <= b` |
+| 5 | `-` | `d < -b` |
 
 `b = 2e-5`. The error budget is HAND-9's gate: `N_gamma` with the balls at most `b/3`, `e_f <= b/3`.
 
@@ -90,11 +107,9 @@ is a closing-free interval whose ends carry opposite infinities; its zero is for
 
 Each piece is halved from its middle: the rung stands at the bracket's middle rounded to four decimals; its sign
 replaces the end of the same sign; the halving ends when the bracket is at most `0.01` wide. A rung reading `0` is the
-zero. No F5 rung stands within `0.02` of `0.466` or `0.828`: a middle there moves to the nearer edge of that band. A
-middle OUT OF REACH moves one step of `0.005` away from the nearer closing, until in reach or no longer within the
-bracket; then the zero is recorded with its bracket and takes no line C (the parent's section 5). After the four zeros,
-or after the parent's STOPPED, one rung at `0.99`: a `+` there brackets two zeros in `(0.9736, 1)`, each halved as
-above.
+zero. A middle reading NO SIGN ends that piece's halving; its zero is recorded with its bracket and takes no line C. No
+F5 rung stands within `0.02` of `0.466` or `0.828`: a middle there moves to the nearer edge of that band. After the four
+zeros are located, one rung at `0.99`: a `+` there brackets two zeros in `(0.9736, 1)`, each halved as above.
 
 **The F3 rule.** No closing, `d(0+) = -infinity`, and `d(1) = -0.0597278` (section 1): a zero needs a rung reading `+`.
 Rungs at `0.9`, `0.8`, `0.6`, `0.4`, `0.2`, in that order. At the first `+`, the bracket above it (to the next rung up
@@ -116,12 +131,12 @@ Every bar is the edge of its table's cells: `<=` on the inner cell, `<` and `>` 
 | line | 1 NOT-READ | 2 FOUND | 3 NONE ON THE LADDER |
 |---|---|---|---|
 | B-F5 | | settled: `mu_1` to `mu_4` derived (the parent's section 5; section 2 here places `mu_4`) | |
-| B-F3 | a rung reads NOT-READ | a rung reads `0` or `+` | every rung in reach reads `-`, OUT OF REACH or NO SIGN |
+| B-F3 | a rung reads NOT-READ | a rung reads `0` or `+` | every rung reads `-` or NO SIGN |
 
 | line | 1 NOT-READ | 2 STOPPED | 3 LOCATED | 4 PART IN REACH |
 |---|---|---|---|---|
-| L-F5 | a rung reads NOT-READ, or G-SIGN fails | line C read MINUS at an earlier `mu` | `mu_1` to `mu_4` and any zero the `0.99` rung brackets located | a zero below the lowest rung in reach, within `0.02` of `0.466` or `0.828`, or behind an OUT OF REACH rung; the rest located |
-| L-F3 | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of F3 | every zero about a `+` rung located, a `0` rung counting as one | a zero below the lowest rung in reach; the rest located |
+| L-F5 | a rung reads NOT-READ, or G-SIGN fails | line C read MINUS at an earlier `mu` | `mu_1` to `mu_4` and any zero the `0.99` rung brackets located | a zero below the lowest rung read, within `0.02` of `0.466` or `0.828`, or behind a NO SIGN rung; the rest located |
+| L-F3 | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of F3 | every zero about a `+` rung located, a `0` rung counting as one | a zero below the lowest rung read, or behind a NO SIGN rung; the rest located |
 
 Line C at each located `lambda*`: the parent's section 6 table (NOT-READ, PLUS, MINUS, TIE), as frozen. C1H fails when
 `Delta_1H <= 2 z_G1`; a failing C1H is printed beside and voids none.
@@ -142,8 +157,7 @@ nonzero in the sector the plant acts on, the quantity its gate reads.
   `0.6070988` against `0.6614993`; G-IN1 fails by `0.054` there, pre-checked on the 1,000 modes.
 - **G-SIGN** with **P-SIGN** (section 2), before the first F5 rung.
 - **G-M0 (i) at `lambda = 0.25`** on `12` and `13` with **P-M0** (bit `0x100`): the kernel's mass equals the referee's
-  in every bit; with P-M0 in, G-M0 (i) fails when the bits stay equal. **G-M0 (ii)** restated on the processor path: the
-  processor path's light lines equal the WebAssembly kernel's in every bit on the same set.
+  in every bit; with P-M0 in, G-M0 (i) fails when the bits stay equal.
 
 **At every rung, before its integral** (each as its frozen stake states it, at the rung's `lambda`):
 
@@ -151,9 +165,15 @@ nonzero in the sector the plant acts on, the quantity its gate reads.
   `1e-8` and `5e-8` on F5, `1e-7` and `3e-6` on F3, each times `(1 + |value|)`): with HAND-8's P-M1 to P-M4 and
   **P-IN2** (in the referee, the numerators without `lam`), each pre-checked to fail. **G-M2** at `lambda = 1` alone,
   where G-IN0 makes it HAND-8's.
+- **G-M0 (ii)** at the rung's `lambda`: the processor path's light lines equal the WebAssembly kernel's in every bit;
+  plant: P-M0 set in the processor path alone; G-M0 (ii) fails when the bits stay equal.
 - HAND-9's **G-BALL** with **P-BALL**: a ball at every node whose half-gap at the rung is below `0.1`.
-- HAND-6's **G-ZT** and **G-Z0 to G-Z8** with their plants; **P-Z0** restated on F5 at the closing nearest the rung, and
-  on F3 as HAND-8's P-Z0, form 3 as a multiplier at `3.141599` (word `3`, since `12` refuses `lambda > 1`).
+- HAND-6's **G-ZT** and **G-Z0 to G-Z8** with their plants, G-Z0 without the `0.05` (the research lead's ruling on
+  HAND-9). The exterior's checks (G-Z0's minima, strips and ridge clause; G-Z8 (i) on the exterior) leave each ball's
+  interior to its ball.
+- **P-Z0** on F5: the strength moved onto the closing nearest the rung, that node's ball removed so the node is left in
+  the exterior (as `HAND9_STAKE.md`:131-134); the exterior's G-Z8 (i) must fail. On F3, HAND-8's P-Z0, word `3` as a
+  multiplier at `3.141599`; G-Z8 (i) must fail.
 - HAND-5's electron gates **G-W0 to G-W9** with their plants, at the rung's `lambda`.
 - The rung's survey amendment, committed alone before its integral: `g_f`, `delta_f`, the grid `N`, the balls and their
   point counts, and the count of calls (HAND-8's section 3 rule, read on the form at the rung).
@@ -168,25 +188,30 @@ G-IN0, G-M0 and every replay EXACT; line C's `z_G` (the parent's amendment 1).
 
 Left open for the research lead, each carried from the frozen record without a derivation on it:
 
-| number | where it is used | its source |
-|---|---|---|
-| `b = 2e-5` | every rung's sign | `HAND6_STAKE.md` line 105, "The bar.", stated without a derivation |
-| `0.05`, G-Z0's least half-gap | OUT OF REACH | `HAND6_STAKE.md` line 152; HAND-8 and HAND-9 take it |
-| `0.1`, the ball cut | G-BALL | `HAND9_STAKE.md` line 110 |
-| `0.01`, the located bracket's width | the halving's end | the parent's section 5 |
-| `0.02` from a weight-0 closing | the F5 rung rule | the parent's section 5 |
-| `0.001`, line C's halving | where line C's stages differ | the parent's section 6 |
-| the F3 rungs `0.9`, `0.8`, `0.6`, `0.4`, `0.2` | the F3 ladder | the parent's section 5 |
-| `0.005`, the step off a closing | the F5 rule, section 3 | set here |
+| number | where it is used | its source | standing |
+|---|---|---|---|
+| `b = 2e-5` | every rung's sign; the error gates, written as `b/3` | `HAND6_STAKE.md` line 105, bare | the lead's: the stake cannot run without it |
+| `0.1`, the ball cut | G-BALL; its bar moves with it | `HAND9_STAKE.md` lines 109 to 110, bare | the lead's |
+| `0.01`, the located bracket's width | the halving's end | the parent's section 5 | the lead's |
+| `0.02` from a weight-0 closing | the F5 rung rule | the parent's section 5 | the lead's |
+| `0.001`, line C's halving | where line C's stages differ | the parent's section 6 | the lead's |
+| the F3 rungs `0.9`, `0.8`, `0.6`, `0.4`, `0.2` | the F3 ladder | the parent's section 5 | the lead's |
+| the rung at `0.99` | the F5 ladder after the four zeros | the parent's section 9 item 4 | the lead's |
+| `17.5` in `N' = 32 ceil(17.5 / (32 delta))` | each rung's grid | `HAND6_STAKE.md` line 127 | the lead's |
+| `0.95`, the ridge bound | G-Z0's ridge clause | `HAND6_STAKE.md` line 155 | the lead's |
+| `0.05`, G-Z0's least half-gap | | `HAND6_STAKE.md` line 152 | ruled out by the research lead on HAND-9; not used here |
 
 Each is ruled by the lead before the freeze, or derived in an amendment committed alone before the first rung.
+
+**Left to the research lead:** with G-Z0's `0.05` gone, nothing caps a rung's price near a closing. What stops a rung
+whose survey's count of calls is beyond the machine is the lead's; this stake sets no number for it.
 
 ## 7. The venue and the runs
 
 The processor path, one long job at a time, under `nice -n 19` with a bounded thread count; light by `hand6_drive.mjs`
 on HAND-9's light fork, the electron by `h5egpu_run.mjs` on HAND-9's electron fork, line C by read 1's `hc1.mjs`. Each
 rung is two runs, the pass and its replay. Processor seconds from HAND-8's replay on this Mac (Apple M4, 8 threads;
-`REPLAY_MAC.md`), light's five lines at `lambda = 1`:
+`hand_ladder1_runs/REPLAY_MAC.md`), light's five lines at `lambda = 1`:
 
 | form | one pass, seconds | a rung (pass and replay) |
 |---|---|---|
@@ -219,10 +244,11 @@ M-PROVENANCE-OVERREACH, M-STALE-INSTRUMENT, M-REFEREE-FIT-FORM, M-CHEAPER-THAN-I
   section 3's table, opposite signs by rungs beyond `b` or by a closing's logarithm with section 2's sign.
 - M-BAR-FROM-THE-READ: every bar is derived or listed in section 6 for the lead; none is set from a value of a read.
 - M-RETRODICTION-AS-PREDICTION: written with section 1 in view; those comparisons are sealed `after`.
-- M-EXIT-DISCRIMINATOR: each ladder records why it stopped: a MINUS, a bracket at width, a rung out of reach, the rungs
+- M-EXIT-DISCRIMINATOR: each ladder records why it stopped: a MINUS, a bracket at width, a NO SIGN rung, the rungs
   spent.
 - M-PLANT-OBS, M-PLANT-SECTOR: P-IN0 on the kernel's mass bits, P-IN1 on the strength's place in the mass (`0.054`),
-  P-IN2 on the vertices' numerators, P-SIGN on the node's `U`; the frozen plants as their stakes give them.
+  P-IN2 on the vertices' numerators, P-SIGN on the node's `U`, P-SIGN2 on the gradient's row; the frozen plants as their
+  stakes give them.
 - M-CONTROL-CANNOT-FAIL: every plant states its failing outcome in section 5; C1H fails when `Delta_1H <= 2 z_G1`.
 - M-LOOP-BLIND: "loop" is the one-loop self-energy of light and the electron, and HAND-5's 1,000 loop points.
 - M-VOLUME-SCALE: G-M1 keeps HAND-8's lattices, `L = 64` (F5) and `L = 16` (F3); line C one box, `L = 16`.

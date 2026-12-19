@@ -1,0 +1,1 @@
+As15.json cal 15,6,0.25,6,15,6,5,0 points 83607552 1.7s BIT-EQUAL

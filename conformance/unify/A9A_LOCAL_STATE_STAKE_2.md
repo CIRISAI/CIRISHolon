@@ -9,7 +9,8 @@ The intended definitions and statements are in `lean/CIRISHolon/LocalStateDraft.
 does not import that file. The file was elaborated on this machine with `lake env lean CIRISHolon/LocalStateDraft.lean`,
 run from `lean/` (Lean 4.14.0, Mathlib at the revision `lakefile.toml` pins). The result: exit 0, 0 errors, and 11
 warnings that a declaration uses `sorry`. Each of the 11 is a theorem this stake stakes, to be proved after the freeze
-(section 3, OWED). A `sorry` is allowed in that draft file and nowhere else.
+(section 3, OWED). A `sorry` is allowed in that draft file and nowhere else. Elaborated again on 2026-12-19 at
+step 3 (Stake), same bytes: exit 0, 0 errors, 11 `sorry`. `python3 -B Audit/prereg_audit.py` on this file: ADMITTED.
 
 The house rule is "do not run `lake build`" (`CLAUDE.md`, "Building and running"). So the file was checked with
 `lake env lean`. That elaborates the file against the built dependencies, which is what `lake build
@@ -21,7 +22,7 @@ The `#print axioms` output for the 21 declarations proved in the file, from a co
 
 ## WHY THIS WORK, top down
 
-M-1, "Promote sustainable adaptive coherence enabling diverse sentient beings to pursue flourishing". Under it is
+Study's Meta-Goal (numbered one there), "Promote sustainable adaptive coherence enabling diverse sentient beings to pursue flourishing". Under it is
 CIRISHolon's mission: "when two walkers meet and separate, how much of their shared history do we need to predict what
 happens next?" Under that is Study's study holon-unify: "Does one rule of the walk give the particles' masses and the
 strengths of the forces?" Under that is the milestone M2, the interacting theory, on the route to M4. A9a heads the
@@ -226,7 +227,7 @@ none" entry.
 The rules read this table and the owed theorems, in this order: NOT-READ first, then NOT-DECIDED, then the rest.
 Exactly one answer a rule.
 
-- **SIGN.**
+- Rule **SIGN**, read EXACT on proved or refuted statements:
   - NOT-READ if a gate of section 7 is red.
   - NOT-DECIDED if any of `frameRead_relabel`, `pairEnc_relabel`, `labelRead_not_relabel`, `labelCharge_not_relabel`
     is NOT DECIDED.
@@ -234,7 +235,7 @@ Exactly one answer a rule.
   - SIGN-PLUS or SIGN-MINUS if a theorem in the frozen file shows one sector not closed under R1..R3 while the other
     is closed. No such theorem is staked, and none is expected.
   - Otherwise SIGN-OPEN.
-- **READER.**
+- Rule **READER**, read EXACT on proved or refuted statements:
   - NOT-READ and NOT-DECIDED as above, on `beat_sector_closed`, `sectorProj_ne_one` and `fresh_not_closed`.
   - FRESH-CLOSED if `fresh_not_closed` is REFUTED. That is a surprise.
   - KEPT-NOT-CLOSED if `beat_sector_closed` is REFUTED.
@@ -243,13 +244,13 @@ Exactly one answer a rule.
   - Otherwise KEPT-BOTH-CONTENT-DIFFERS.
   - The per-site closure is read on the same theorems with the per-site read (its matrix is added at the freeze).
     Until then the READER answer covers perWalker closure and both placements' content, and it says so.
-- **OCC3.** Read on the N = 3 one-word rows.
+- Rule **OCC3**, read EXACT on proved or refuted statements: Read on the N = 3 one-word rows.
   - OCC3-VOID if every entry is 0.
   - OCC3-LIVE if none is 0.
   - OCC3-SPLIT-BY-READER if, within some cell and rule, the entries differ between 0 and non-zero across readers.
   - OCC3-SPLIT-BY-CELL if, within some reader and rule, they so differ across the two cells.
   - OCC3-SPLIT-BOTH if both hold.
-- **MODES.**
+- Rule **MODES**, read EXACT on proved or refuted statements:
   - COPY-IS-A-MODE if the planted copy field is not convicted (draft 1's P7, kept as P-I).
   - WORD-CARRIED or WORD-NOT-CARRIED if a theorem in the frozen file shows the word does, or does not, change under
     an encounter. That is A10's question, and none is staked.
@@ -423,7 +424,7 @@ witness: `CIRISHolon.ReadStack.turn_step`, `CIRISHolon.ReadStack.kept_three_thir
 `CIRISHolon.ContactDensity.triple_invisible`, `CIRISHolon.ContactEndToEnd.port_count`,
 `CIRISHolon.ForcedThree.classPlace_injective`, `CIRISHolon.Ripples.pauli_cap`.
 
-## 12. Stood on, and taken as generated, for the strengthening pass
+## 12. Taken as generated, for the strengthening pass (and what is stood on)
 
 Built here and stood on, with statements taken as generated and not re-checked: ReadStack, ReadWidth,
 RelationalEndToEnd, ContactDensity, ContactEndToEnd, ForcedThree, Ripples. The soundness table
@@ -451,6 +452,19 @@ Taken as generated, not re-checked, each with its limit:
   carried by the walker.
 - Not claimed: that any kernel runs this space.
 - Not claimed: that CI has checked anything. The draft elaborated here, outside CI's target.
+
+- Not stood on: the kernels behind rca_n_walker, rca_cluster and rca_collective1, standing "changed" (each report names
+  an earlier committed build). None of their numbers enters a rule or a gate.
+- Not stood on: `kernel_relational_simd.wasm` as named by the RRA-1 and EFFECTIVE-CONE-1 reports, standing "unchecked"
+  (neither report gives a digest).
+- Not stood on: the three reviewers' reports on draft 1, standing "missing". Only the author's summary
+  (`found.a9a.local_state.choice.redraft`) stands in, taken as generated.
+- Not stood on: brief `fields/nature/holon/brief/M4/A9a.md` and `A9b.md` in CIRISStudy, standing "missing".
+- Not stood on: `conformance.water_observatory.rung2_a2.s3_2`, standing "disputed" (its A9 tie). Another field.
+- Not stood on: `Paid0.kept_reader_only` and siblings on branch lean/pay-owed (6530b775): sound with a limit, CI not
+  passed when checked and not merged into this tree. It answers reads split among readers, not occupants sharing one
+  reader, so nothing here rests on it; it bears on steelman.l75 beside `site_N2`.
+- Not stood on: HAND-CARRIER-1 read 1 (B4a's), unreviewed; it bears on kept against fresh reader only.
 
 ## 14. What each open choice gives A9b
 

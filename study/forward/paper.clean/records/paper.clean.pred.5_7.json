@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $r$ below $10^{-6}$ (the prediction that can be tested); the first frame's computed value is \\mbox{$4.8 \\times 10^{-73}$}: no primordial B-modes at any reachable level \\\\ Freedom. none (a hot first frame, computed on the engine) \\\\ Decided by. LiteBIRD, CMB-S4 \\\\ Killed by. a detection, against the frame's start as written",
+ "says": "Number: $r$ below $10^{-6}$ (the prediction that can be tested); the first frame's computed value is \\mbox{$4.8 \\times 10^{-73}$}: no primordial B-modes at any reachable level \\\\ Freedom: none (a hot first frame, computed on the engine) \\\\ Decided by: LiteBIRD, CMB-S4 \\\\ Killed by: a detection, against the frame's start as written",
  "about": {
   "what": "world",
   "name": "Prediction 5.7 (Primordial gravitational waves)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1066, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1081, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1066, {#pred:5.7}"
+     "at": "line 1081, {#pred:5.7}"
     }
    },
    "how": "the paper states it (Prediction 5.7, mark ○)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "STEELMAN.md",
      "at": "the document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "conformance/omega/FIRST_RIPPLES_NOTE.md",
      "at": "the document"
     }

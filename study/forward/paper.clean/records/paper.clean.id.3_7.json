@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The mathematical object. $1, 4, 12 + 6\\sqrt 3$, Lemma 2.16 \\\\ Named as. the neutrino masses over the lightest (the link's scaling: Fardon, Nelson and Weiner 2004, a convergent finding) \\\\ The test that would confirm it. the rule's rows read on the beat, and the link $m_1 = \\rho_\\Lambda^{1/4}$",
+ "says": "The mathematical object: $1, 4, 12 + 6\\sqrt 3$, Lemma 2.16 \\\\ Named as: the neutrino masses over the lightest (the link's scaling: Fardon, Nelson and Weiner 2004, a convergent finding) \\\\ The test that would confirm it: the rule's rows read on the beat, and the link $m_1 = \\rho_\\Lambda^{1/4}$",
  "about": {
   "what": "world",
   "name": "Identification 3.7 (The rule is the neutrino masses)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 719, draft for the research lead of 2026-12-19, not posted. The test that decides it: the rule's rows on the beat. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 731, draft for the research lead of 2026-12-19, not posted. The test that decides it: the rule's rows on the beat. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 719, {#id:3.7}"
+     "at": "line 731, {#id:3.7}"
     }
    },
    "how": "the paper states it (Identification 3.7, mark ○)"

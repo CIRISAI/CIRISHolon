@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The mathematical object. the first band of the beat \\\\ Named as. light's band; the price from the beat alone \\\\ The test that would confirm it. the gapless transverse pole",
+ "says": "The mathematical object: the first band of the beat \\\\ Named as: light's band; the price from the beat alone \\\\ The test that would confirm it: the gapless transverse pole",
  "about": {
   "what": "world",
   "name": "Identification 3.12 (Light is in the first band)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 754, draft for the research lead of 2026-12-19, not posted. The test that decides it: the gapless transverse pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 766, draft for the research lead of 2026-12-19, not posted. The test that decides it: the gapless transverse pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 754, {#id:3.12}"
+     "at": "line 766, {#id:3.12}"
     }
    },
    "how": "the paper states it (Identification 3.12, mark ○)"

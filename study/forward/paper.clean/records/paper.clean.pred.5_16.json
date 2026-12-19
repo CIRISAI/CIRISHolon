@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $33.3610$ \\\\ Freedom. none \\\\ Measured. $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$) \\\\ As registered or reported. consistent; the registration scores no hit below 0.5 \\% precision",
+ "says": "Number: \\mbox{$7.529 \\times 10^{-5}$}, \\mbox{$2.5118 \\times 10^{-3}$} eV\\textsuperscript{2} \\\\ Freedom: given $m_1$ \\\\ Measured: $7.49 \\pm 0.19$, $2.513 \\pm 0.020$ \\\\ As registered or reported: the rule was found after these data: both fits count as zero",
  "about": {
   "what": "world",
-  "name": "Prediction 5.16 (Ratio of the neutrino gaps)"
+  "name": "Prediction 5.16 (The two gaps)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1142, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1156, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1142, {#pred:5.16}"
+     "at": "line 1156, {#pred:5.16}"
     }
    },
    "how": "the paper states it (Prediction 5.16, mark ◇)"
@@ -38,18 +38,6 @@
     }
    },
    "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
-  },
-  {
-   "role": "source",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
-     "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
-     "at": "the document"
-    }
-   },
-   "how": "the paper reads the result from it"
   },
   {
    "role": "rests_on",

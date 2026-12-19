@@ -1,0 +1,6 @@
+P-A3-TWO: walker_kept_not_divisible_minus_two lines 8308-8342, '(Real.pi / 12)' -> '0' (2); exit 1, wall 226 s, errors 3, inside the theorem 1 (first at line 8340: tactic 'rewrite' failed, did not find instance of the pattern in the target expression): CONVICTED
+P-A3-THREE: walker_kept_not_divisible_minus_three lines 8345-8383, '(Real.pi / 12)' -> '0' (2); exit 1, wall 217 s, errors 2, inside the theorem 1 (first at line 8381: tactic 'rewrite' failed, did not find instance of the pattern in the target expression): CONVICTED
+P-A3-LE: walker_kept_not_divisible_le lines 8387-8406, 'N ≤ Fintype.card M)' -> 'N ≤ Fintype.card M + 1)' (1); exit 1, wall 216 s, errors 1, inside the theorem 1 (first at line 8405: application type mismatch): CONVICTED
+P-A3-KEPT: walker_minus_two_fine_sizes lines 8447-8480, 'walkerFineRho walkerFineF walkerFineG = 0 ∧' -> 'walkerFineRho walkerFineF walkerFineG = -1 / 2 ∧' (1); exit 1, wall 212 s, errors 1, inside the theorem 1 (first at line 8467: unsolved goals): CONVICTED
+P-A3-FRESH: walker_minus_two_fine_sizes lines 8447-8480, '= -27 / 128' -> '= -3 / 8' (1); exit 1, wall 212 s, errors 1, inside the theorem 1 (first at line 8479: ring failed, ring expressions not equal): CONVICTED
+PLANTS: 5 of 5 convicted (all convicted)

@@ -1667,8 +1667,10 @@ theorem beat_sector_closed (ε : Sign) (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ)
     sector `ε` on which the kept beat leaves R different from the fresh description (the per-frame channel three
     times). Regime (M-REGIME): no travel, `A` diagonal with eigenvalues `±1` (`A ^ 2 = 1`), `θ = π/12` per occupant per
     frame (ReadStack's), N = 1, 2, 3, both eigenvalues present, and in the MINUS sector only at least `N + 1` modes
-    (MEND 3: the bound is sign-dependent. In the minus sector it is forced: with `N` modes or fewer the sector is one
-    state or none and kept equals fresh. In the plus sector a repeated mode is allowed, `(+,...,+)` against
+    (MEND 3: the bound is sign-dependent. In the minus sector it is forced only below `N` modes: with fewer than `N`
+    modes the sector is zero and kept equals fresh; with exactly `N` modes the sector is one state and kept still
+    differs from fresh per walker, so `N + 1` is stronger than needed there (amendment 3:
+    `walker_kept_not_divisible_le`, `walker_minus_two_fine_sizes`). In the plus sector a repeated mode is allowed, `(+,...,+)` against
     `(-,...,-)` needs two modes only, and no bound is assumed, so the fine cell's plus sector at N = 2, 3 is staked.)
     This "every `a`" form is kept in the still regime: with no travel every mode's read sum is `3 a(m)`, so no `a`
     with both values gives every mode one record (the fifth reader's degenerate `a` needs the travel). If REFUTED,
@@ -8273,6 +8275,210 @@ theorem site_joint_triple_sees (ε : Sign) (c : AClass) : JointSeesS (classA c) 
   | walkOn => exact site_joint_triple_sees_walkOn ε
   | walkAll => exact site_joint_triple_sees_walkAll ε
 
+
+/-! ## Amendment 3 (`conformance/unify/A9A_LOCAL_STATE_AMEND3.md`, committed alone at 56e30dee, 2026-12-19)
+
+Per walker, still regime, the minus sector with exactly `N` modes. The staked named limit L-FINE-EXCL gave as its reason
+that at the fine cell (two modes) the minus sector at N = 2 is one state, "so kept and fresh agree trivially". One state
+is enough: its coherence between `(+,-)` and `(-,+)` is destroyed by the kept reader and kept by the fresh ones
+(`keptW_still`, `freshW_still`). These statements were written in the amendment before their proofs; the proofs below
+were written after it. `walker_kept_not_divisible` stands as staked, its `hcard` stronger than needed where
+`card M = N`. -/
+
+section Amend3
+
+variable {M : Type} [Fintype M] [DecidableEq M]
+
+lemma amend3_pm (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (hboth : ∃ m m', a m ≠ a m') :
+    ∃ mp mm, a mp = 1 ∧ a mm = -1 := by
+  obtain ⟨m, m', h⟩ := hboth
+  rcases ha m with h1 | h1 <;> rcases ha m' with h2 | h2
+  · exact absurd (h1.trans h2.symm) h
+  · exact ⟨m, m', h1, h2⟩
+  · exact ⟨m', m, h2, h1⟩
+  · exact absurd (h1.trans h2.symm) h
+
+lemma amend3_cos_ne : (Real.cos (Real.pi / 6) : ℂ) ≠ 0 :=
+  fun h => cos_pi_div_six_cube_ne (by rw [h]; norm_num)
+
+/-- AMENDMENT 3. **The reader theorem per walker at N = 2 in the minus sector, with no bound on the modes beyond
+    both eigenvalues.** `walker_kept_not_divisible` at `N = 2`, `ε = minus`, without `hcard`: any `M` holding both
+    eigenvalues (so at least two modes; the fine cell has exactly two). Witness `P|(m+,m-)><(m-,m+)|P`: its entry at
+    `((m+,m-), (m-,m+))` is `(1/2)^2`, multiplied by `0` kept and by `(cos (π/6))^6 = 27/64` fresh. -/
+theorem walker_kept_not_divisible_minus_two (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
+    (hboth : ∃ m m', a m ≠ a m') :
+    ∃ ρ : Matrix (Fin 2 → M) (Fin 2 → M) ℂ, sectorProj Sign.minus * ρ * sectorProj Sign.minus = ρ ∧
+      keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)) ρ ≠
+      freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) ρ := by
+  obtain ⟨mp, mm, hp, hm⟩ := amend3_pm a ha hboth
+  have hpm : mp ≠ mm := fun e => by rw [e, hm] at hp; norm_num at hp
+  have hPf : (sectorProj Sign.minus : Matrix (Fin 2 → M) (Fin 2 → M) ℂ) ![mp, mm] ![mp, mm] ≠ 0 := by
+    apply sectorProj_minus_diag
+    intro i j h; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
+  have hPg : (sectorProj Sign.minus : Matrix (Fin 2 → M) (Fin 2 → M) ℂ) ![mm, mp] ![mm, mp] ≠ 0 := by
+    apply sectorProj_minus_diag
+    intro i j h; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
+  refine ⟨sectorProj Sign.minus * stdBasisMatrix ![mp, mm] ![mm, mp] 1 * sectorProj Sign.minus,
+    PEP_idem _ _ _, ?_⟩
+  rw [keptW_still a ha, freshW_still a ha]
+  intro h
+  have e := congrFun (congrFun h ![mp, mm]) ![mm, mp]
+  simp only at e
+  have hk : ∏ j, (Real.cos (3 * (Real.pi / 12) * a (![mp, mm] j) - 3 * (Real.pi / 12) * a (![mm, mp] j)) : ℂ)
+      = 0 := by
+    rw [Fin.prod_univ_two]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    rw [hp, hm, show 3 * (Real.pi / 12) * 1 - 3 * (Real.pi / 12) * -1 = Real.pi / 2 by ring, Real.cos_pi_div_two]
+    simp
+  have hfr : ∏ j, (Real.cos (Real.pi / 12 * a (![mp, mm] j) - Real.pi / 12 * a (![mm, mp] j)) : ℂ)
+      = (Real.cos (Real.pi / 6) : ℂ) ^ 2 := by
+    rw [Fin.prod_univ_two]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    rw [hp, hm, show Real.pi / 12 * 1 - Real.pi / 12 * -1 = Real.pi / 6 by ring,
+      show Real.pi / 12 * -1 - Real.pi / 12 * 1 = -(Real.pi / 6) by ring, Real.cos_neg]
+    ring
+  rw [hk, hfr, mul_zero, PEP_apply] at e
+  exact mul_ne_zero (mul_ne_zero hPf hPg) (pow_ne_zero 3 (pow_ne_zero 2 amend3_cos_ne)) e.symm
+
+/-- AMENDMENT 3. **The same at N = 3 with exactly three modes or more** (`3 ≤ card M` in place of `4 ≤ card M`).
+    Witness `P|(m+,m-,m3)><(m-,m+,m3)|P`: entry `(1/6)^2`, multiplied by `0` kept and by `(cos (π/6))^6` fresh. -/
+theorem walker_kept_not_divisible_minus_three (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
+    (hboth : ∃ m m', a m ≠ a m') (h3 : 3 ≤ Fintype.card M) :
+    ∃ ρ : Matrix (Fin 3 → M) (Fin 3 → M) ℂ, sectorProj Sign.minus * ρ * sectorProj Sign.minus = ρ ∧
+      keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)) ρ ≠
+      freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) ρ := by
+  obtain ⟨mp, mm, hp, hm⟩ := amend3_pm a ha hboth
+  have hpm : mp ≠ mm := fun e => by rw [e, hm] at hp; norm_num at hp
+  obtain ⟨m3, hm3⟩ := exists_not_mem_of_card ({mp, mm} : Finset M)
+    (lt_of_le_of_lt Finset.card_le_two (by omega))
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hm3
+  have hPf : (sectorProj Sign.minus : Matrix (Fin 3 → M) (Fin 3 → M) ℂ) ![mp, mm, m3] ![mp, mm, m3] ≠ 0 := by
+    apply sectorProj_minus_diag
+    intro i j h; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
+  have hPg : (sectorProj Sign.minus : Matrix (Fin 3 → M) (Fin 3 → M) ℂ) ![mm, mp, m3] ![mm, mp, m3] ≠ 0 := by
+    apply sectorProj_minus_diag
+    intro i j h; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
+  refine ⟨sectorProj Sign.minus * stdBasisMatrix ![mp, mm, m3] ![mm, mp, m3] 1 * sectorProj Sign.minus,
+    PEP_idem _ _ _, ?_⟩
+  rw [keptW_still a ha, freshW_still a ha]
+  intro h
+  have e := congrFun (congrFun h ![mp, mm, m3]) ![mm, mp, m3]
+  simp only at e
+  have hk : ∏ j, (Real.cos (3 * (Real.pi / 12) * a (![mp, mm, m3] j) -
+      3 * (Real.pi / 12) * a (![mm, mp, m3] j)) : ℂ) = 0 := by
+    rw [Fin.prod_univ_three]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    rw [hp, hm, show 3 * (Real.pi / 12) * 1 - 3 * (Real.pi / 12) * -1 = Real.pi / 2 by ring, Real.cos_pi_div_two]
+    simp
+  have hfr : ∏ j, (Real.cos (Real.pi / 12 * a (![mp, mm, m3] j) - Real.pi / 12 * a (![mm, mp, m3] j)) : ℂ)
+      = (Real.cos (Real.pi / 6) : ℂ) ^ 2 := by
+    rw [Fin.prod_univ_three]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+      Matrix.tail_cons, sub_self, Real.cos_zero, Complex.ofReal_one, mul_one]
+    rw [hp, hm, show Real.pi / 12 * 1 - Real.pi / 12 * -1 = Real.pi / 6 by ring,
+      show Real.pi / 12 * -1 - Real.pi / 12 * 1 = -(Real.pi / 6) by ring, Real.cos_neg]
+    ring
+  rw [hk, hfr, mul_zero, PEP_apply] at e
+  exact mul_ne_zero (mul_ne_zero hPf hPg) (pow_ne_zero 3 (pow_ne_zero 2 amend3_cos_ne)) e.symm
+
+/-- AMENDMENT 3. **The reader theorem per walker with the corrected bound**: `walker_kept_not_divisible` with
+    `hcard` weakened from `N + 1 ≤ card M` to `N ≤ card M` (the minus sector not zero). Below `N` modes the minus
+    sector is zero and the bound is forced (plant P-A3-LE). -/
+theorem walker_kept_not_divisible_le {N : ℕ} (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
+    (hboth : ∃ m m', a m ≠ a m') (hcard : ε = Sign.minus → N ≤ Fintype.card M) (hN : 1 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → M) (Fin N → M) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)) ρ ≠
+      freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) ρ := by
+  by_cases hc : ε = Sign.minus → N + 1 ≤ Fintype.card M
+  · exact walker_kept_not_divisible ε a ha hboth hc hN
+  · push_neg at hc
+    obtain ⟨hε, hlt⟩ := hc
+    subst hε
+    have hle := hcard rfl
+    have h2 : 1 < Fintype.card M := by
+      obtain ⟨m, m', h⟩ := hboth
+      exact Fintype.one_lt_card_iff.2 ⟨m, m', fun e => h (e ▸ rfl)⟩
+    obtain ⟨h1, h3⟩ := hN
+    interval_cases N
+    · omega
+    · exact walker_kept_not_divisible_minus_two a ha hboth
+    · exact walker_kept_not_divisible_minus_three a ha hboth hle
+
+/-- The fine cell's eigenvalues `+1, -1` (`σz`), and its two-walker lists `(+,-)` and `(-,+)`. -/
+def walkerFineA : Fin 2 → ℝ := ![1, -1]
+def walkerFineF : Fin 2 → Fin 2 := ![0, 1]
+def walkerFineG : Fin 2 → Fin 2 := ![1, 0]
+
+/-- The one state of the minus sector at the fine cell, N = 2: `(|+-> - |-+>)(<+-| - <-+|) / 2`. -/
+noncomputable def walkerFineRho : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ :=
+  (2 : ℂ) • (sectorProj Sign.minus * stdBasisMatrix walkerFineF walkerFineF 1 * sectorProj Sign.minus)
+
+lemma walkerFine_Pff : (sectorProj Sign.minus : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) walkerFineF walkerFineF
+    = 1 / 2 := by
+  rw [sectorProj_diag_inj Sign.minus walkerFineF (by decide)]
+  norm_num [Nat.factorial]
+
+lemma walkerFine_P_off (x y : Fin 2 → Fin 2) (hxy : x ≠ y) (hs : relabel (Equiv.swap (0 : Fin 2) 1) y = x) :
+    (sectorProj Sign.minus : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) x y = -1 / 2 := by
+  simp only [sectorProj, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul]
+  rw [sum_perm2]
+  simp only [Matrix.smul_apply, relabelMat, relabel_one5, hs, if_neg hxy, if_true, signC, smul_eq_mul,
+    Equiv.Perm.sign_swap (show (0 : Fin 2) ≠ 1 by decide)]
+  norm_num [Nat.factorial]
+
+lemma walkerFine_Pfg : (sectorProj Sign.minus : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) walkerFineF walkerFineG
+    = -1 / 2 :=
+  walkerFine_P_off _ _ (by decide) (relabel_swap5 1 0)
+
+lemma walkerFine_Pgf : (sectorProj Sign.minus : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) walkerFineG walkerFineF
+    = -1 / 2 :=
+  walkerFine_P_off _ _ (by decide) (relabel_swap5 0 1)
+
+lemma walkerFineRho_apply (x y : Fin 2 → Fin 2) :
+    walkerFineRho x y = 2 * ((sectorProj Sign.minus : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) x walkerFineF *
+      sectorProj Sign.minus walkerFineF y) := by
+  rw [walkerFineRho, Matrix.smul_apply, PEP_apply, smul_eq_mul]
+
+/-- AMENDMENT 3. **The sizes at the fine cell, N = 2, minus sector, `θ = π/12`**: the one state of the sector (trace
+    `1/2 + 1/2 = 1`, coherence `-1/2`); its coherence is `0` after the kept beat and `-27/128` after the fresh one
+    (`-1/2` times `cos (π/2) cos (-π/2) = 0` against `-1/2` times `(cos (π/6) cos (-π/6)) ^ 3 = 27/64`). The `(g, f)`
+    entry is the same by the same closed forms, and the diagonal is unchanged by both, so kept minus fresh has
+    Hilbert-Schmidt square `2 (27/128) ^ 2 = 729/8192`. -/
+theorem walker_minus_two_fine_sizes :
+    sectorProj Sign.minus * walkerFineRho * sectorProj Sign.minus = walkerFineRho ∧
+      walkerFineRho walkerFineF walkerFineF = 1 / 2 ∧ walkerFineRho walkerFineG walkerFineG = 1 / 2 ∧
+      walkerFineRho walkerFineF walkerFineG = -1 / 2 ∧
+      keptW (beat (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2))
+        (diagonal (fun m => (walkerFineA m : ℂ))) (Real.pi / 12)) walkerFineRho walkerFineF walkerFineG = 0 ∧
+      freshBeatW (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2))
+        (diagonal (fun m => (walkerFineA m : ℂ))) (Real.pi / 12) walkerFineRho walkerFineF walkerFineG = -27 / 128 := by
+  have hA : ∀ m, walkerFineA m = 1 ∨ walkerFineA m = -1 := by
+    intro m; fin_cases m <;> simp [walkerFineA]
+  have a0 : walkerFineA (walkerFineF 0) = 1 := by simp [walkerFineA, walkerFineF]
+  have a1 : walkerFineA (walkerFineF 1) = -1 := by simp [walkerFineA, walkerFineF]
+  have b0 : walkerFineA (walkerFineG 0) = -1 := by simp [walkerFineA, walkerFineG]
+  have b1 : walkerFineA (walkerFineG 1) = 1 := by simp [walkerFineA, walkerFineG]
+  have hfg : walkerFineRho walkerFineF walkerFineG = -1 / 2 := by
+    rw [walkerFineRho_apply, walkerFine_Pff, walkerFine_Pfg]; norm_num
+  refine ⟨?_, ?_, ?_, hfg, ?_, ?_⟩
+  · rw [walkerFineRho, Matrix.mul_smul, Matrix.smul_mul, PEP_idem]
+  · rw [walkerFineRho_apply, walkerFine_Pff]; norm_num
+  · rw [walkerFineRho_apply, walkerFine_Pgf, walkerFine_Pfg]; norm_num
+  · rw [keptW_still walkerFineA hA]
+    simp only
+    rw [Fin.prod_univ_two, a0, a1, b0, b1,
+      show 3 * (Real.pi / 12) * 1 - 3 * (Real.pi / 12) * -1 = Real.pi / 2 by ring, Real.cos_pi_div_two]
+    simp
+  · rw [freshW_still walkerFineA hA]
+    simp only
+    rw [Fin.prod_univ_two, a0, a1, b0, b1, show Real.pi / 12 * 1 - Real.pi / 12 * -1 = Real.pi / 6 by ring,
+      show Real.pi / 12 * -1 - Real.pi / 12 * 1 = -(Real.pi / 6) by ring, Real.cos_neg, Real.cos_pi_div_six, hfg]
+    have hs : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by
+      rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+    push_cast
+    linear_combination (-(((Real.sqrt 3 : ℝ) : ℂ) ^ 4 + 3 * ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 + 9) / 128) * hs
+
+end Amend3
 end
 
 end CIRISHolon.LocalStateDraft

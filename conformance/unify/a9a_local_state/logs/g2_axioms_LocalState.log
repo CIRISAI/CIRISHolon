@@ -1,122 +1,128 @@
-# print_axioms.sh CIRISHolon/LocalState.lean  start 2026-12-19 08:14:29 -0600
+# print_axioms.sh CIRISHolon/LocalState.lean  start 2026-12-19 09:20:56 -0600
 warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:626:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_ne_zero_rel':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:626:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_ne_zero_rel':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:713:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_plus_diag':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:713:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_plus_diag':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:722:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_minus_diag':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:722:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_minus_diag':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:874:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.symOf_surj':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:874:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.symOf_surj':
   [DecidableEq C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:929:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_sign_stab':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:929:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_sign_stab':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1189:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_right':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:1189:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_right':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1229:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_zero':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:1229:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_zero':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1346:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.Lw_refl':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:1346:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.Lw_refl':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1806:84: warning: unused variable `hN`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:1808:84: warning: unused variable `hN`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:1954:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.bitBlind_comm':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:1956:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.bitBlind_comm':
   [Fintype M]
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:2274:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotS_zero':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:2276:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotS_zero':
   [Fintype M]
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:2386:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.siteLift_refl':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:2388:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.siteLift_refl':
   [Fintype M]
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:2442:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_relabel':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:2444:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_relabel':
   [Fintype M]
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 Try this: ring_nf
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3762:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:3764:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3831:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.prod_sum_sum':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:3833:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.prod_sum_sum':
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3972:30: warning: this tactic is never executed
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:3974:30: warning: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:3972:30: warning: 'ring' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:3974:30: warning: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 Try this: ring_nf
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:4533:13: warning: 'congr 1' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:4535:13: warning: 'congr 1' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:4858:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.W_comp':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:4860:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.W_comp':
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5190:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:5192:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5294:2: warning: 'done' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:5296:2: warning: 'done' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5576:26: warning: this tactic is never executed
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:5578:26: warning: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:5576:26: warning: 'rfl' tactic does nothing
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:5578:26: warning: 'rfl' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6324:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:6326:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6366:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_mul':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:6368:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_mul':
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6388:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_one':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:6390:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_one':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6395:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_siteLift':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:6397:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.LES_siteLift':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6411:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.onI5_apply':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:6413:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.onI5_apply':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.8oKfzYELyq.lean:6535:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.col_of_LES':
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:6537:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.col_of_LES':
+  [Fintype M]
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/var/folders/_n/gb_z9_k16l91yts8ywlz2hch0000gn/T/a9a_axioms.eay4x6X20y.lean:8292:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.amend3_pm':
   [Fintype M]
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -878,4 +884,19 @@ note: this linter can be disabled with `set_option linter.unusedSectionVars fals
 'CIRISHolon.LocalStateDraft.site_walk_not_lone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.walker_joint_triple_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CIRISHolon.LocalStateDraft.site_joint_triple_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
-# exit 0  end 2026-12-19 08:19:30 -0600  wall 301 s
+'CIRISHolon.LocalStateDraft.amend3_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.amend3_cos_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_kept_not_divisible_minus_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_kept_not_divisible_minus_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_kept_not_divisible_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walkerFine_Pff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walkerFine_P_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walkerFine_Pfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walkerFine_Pgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walkerFineRho_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.LocalStateDraft.walker_minus_two_fine_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit 0  end 2026-12-19 09:26:49 -0600  wall 353 s

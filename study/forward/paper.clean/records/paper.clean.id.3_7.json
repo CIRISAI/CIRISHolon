@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.7 (The rule is the neutrino masses)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 5cde65d9, line 496, draft for the research lead of 2026-12-19, not posted. The test that decides it: campaign 118. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 495, draft for the research lead of 2026-12-19, not posted. The test that decides it: campaign 118. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
+     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
      "path": "papers/ONE_WALK.md",
-     "at": "line 496, {#id:3.7}"
+     "at": "line 495, {#id:3.7}"
     }
    },
    "how": "the paper states it (Identification 3.7, mark ○)"

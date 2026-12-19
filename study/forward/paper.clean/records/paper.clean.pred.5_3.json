@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.3 (The neutrino ordering)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 5cde65d9, line 696, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 695, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5cde65d9370e82ae12415dcf284165572bd63994",
+     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
      "path": "papers/ONE_WALK.md",
-     "at": "line 696, {#pred:5.3}"
+     "at": "line 695, {#pred:5.3}"
     }
    },
    "how": "the paper states it (Prediction 5.3, mark ○)"

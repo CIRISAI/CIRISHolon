@@ -361,3 +361,77 @@ L22-premised	papers/ONE_WALK.md:300	one strength cannot serve both the ripples a
 L13-complete	papers/ONE_WALK.md:227	They are the beat's 36 wells.	the beat has no node in the zone outside the 36: P = +-1 at k in (-pi, pi]^3 exactly at the 36 listed momenta	derived	BeatNodesComplete.nodes_iff, BeatNodesComplete.nodes_complete, BeatNodes.nodes_are_nodes	PROVED	completes BeatNodes (which proved the 36 are nodes); route: pairwise real parts of the three frames give a cosine system, solved by a Groebner basis with cofactors checked by ring	-
 L25-premised	papers/ONE_WALK.md:319	it gives the earlier chain's	Theorem 2.25 restated as an implication: the earlier chain's statement word for word follows from the four rows of NU-DOSE-1 amendment 8 (deltaT, barT, deltaW, barW) and three rulings (act_fills, light_whole, fill_is_record) taken as named premises	derived	ChainPremised.short_chain_of_measured, ChainPremised.short_chain_of_2_recovered, ChainPremised.short_chain_recovered	PROVED	the measured rows and rulings enter as premises (NU_DOSE1_RESULTS_A8.md, FORCE_WHOLE.md, FIRST_FILL_RATE_NOTE.md); ShortChain2.short_chain_of_2 and EndToEndShort.short_chain are the instances at the structures' fields	-
 P313-premised	papers/ONE_WALK.md:436	taken as named hypotheses returns them beside Theorem 2.25	Proposition 3.13 as an implication: the identifications beside the core, the read and the rulings, from the four rows of NU-DOSE-1 amendment 8 and three rulings taken as named premises	derived	ChainPremised.short_chain_read_of_measured, ChainPremised.short_chain_read_recovered	PROVED	the measured rows and rulings enter as premises (NU_DOSE1_RESULTS_A8.md, FORCE_WHOLE.md, FIRST_FILL_RATE_NOTE.md); ShortChain2.short_chain_read is the instance at the structures' fields	-
+
+OW-StraightLine-Site	papers/ONE_WALK.md:905	StraightLine.Site	Grid (Appendix F, formal verification)	derived	StraightLine.Site	PROVED	-	-
+OW-StraightLine-Axis	papers/ONE_WALK.md:906	StraightLine.Axis	StraightLine.Axis (Appendix F, formal verification)	derived	StraightLine.Axis	PROVED	-	-
+OW-CubeWalk-oddCount	papers/ONE_WALK.md:907	CubeWalk.oddCount	CubeWalk.oddCount (Appendix F, formal verification)	derived	CubeWalk.oddCount	PROVED	-	-
+OW-StraightLine-Spin	papers/ONE_WALK.md:910	StraightLine.Spin	Spin rule (Appendix F, formal verification)	derived	StraightLine.Spin	PROVED	-	-
+OW-StraightLine-hop	papers/ONE_WALK.md:912	StraightLine.hop	Step (Appendix F, formal verification)	derived	StraightLine.hop	PROVED	-	-
+OW-StraightLine-move	papers/ONE_WALK.md:913	StraightLine.move	StraightLine.move (Appendix F, formal verification)	derived	StraightLine.move	PROVED	-	-
+OW-StraightLine-hop_hop	papers/ONE_WALK.md:915	StraightLine.hop_hop	Steps add (Appendix F, formal verification)	derived	StraightLine.hop_hop	PROVED	-	-
+OW-StraightLine-hop_zero	papers/ONE_WALK.md:916	StraightLine.hop_zero	StraightLine.hop_zero (Appendix F, formal verification)	derived	StraightLine.hop_zero	PROVED	-	-
+OW-StraightLine-frame	papers/ONE_WALK.md:918	StraightLine.frame	Frame (Appendix F, formal verification)	derived	StraightLine.frame	PROVED	-	-
+OW-StraightLine-turn	papers/ONE_WALK.md:919	StraightLine.turn	StraightLine.turn (Appendix F, formal verification)	derived	StraightLine.turn	PROVED	-	-
+OW-StraightLine-beat	papers/ONE_WALK.md:922	StraightLine.beat	Beat (Appendix F, formal verification)	derived	StraightLine.beat	PROVED	-	-
+OW-CubeWalk-pos	papers/ONE_WALK.md:923	CubeWalk.pos	CubeWalk.pos (Appendix F, formal verification)	derived	CubeWalk.pos	PROVED	-	-
+OW-ReadWidth-record	papers/ONE_WALK.md:927	ReadWidth.record	Read and reader (Appendix F, formal verification)	derived	ReadWidth.record	PROVED	-	-
+OW-ReadStack-turnBy	papers/ONE_WALK.md:928	ReadStack.turnBy	ReadStack.turnBy (Appendix F, formal verification)	derived	ReadStack.turnBy	PROVED	-	-
+OW-ReadWidth-overlap	papers/ONE_WALK.md:929	ReadWidth.overlap	ReadWidth.overlap (Appendix F, formal verification)	derived	ReadWidth.overlap	PROVED	-	-
+OW-ReadWidth-record_overlap	papers/ONE_WALK.md:933	ReadWidth.record_overlap	ReadWidth.record_overlap (Appendix F, formal verification)	derived	ReadWidth.record_overlap	PROVED	-	-
+OW-LocalState-frameW	papers/ONE_WALK.md:935	LocalState.frameW	Kept and fresh reader (Appendix F, formal verification)	derived	LocalState.frameW	PROVED	-	-
+OW-LocalState-readOne	papers/ONE_WALK.md:936	LocalState.readOne	LocalState.readOne (Appendix F, formal verification)	derived	LocalState.readOne	PROVED	-	-
+OW-LocalState-frameRead	papers/ONE_WALK.md:937	LocalState.frameRead	LocalState.frameRead (Appendix F, formal verification)	derived	LocalState.frameRead	PROVED	-	-
+OW-LocalState-beat	papers/ONE_WALK.md:938	LocalState.beat	LocalState.beat (Appendix F, formal verification)	derived	LocalState.beat	PROVED	-	-
+OW-LocalState-keptW	papers/ONE_WALK.md:939	LocalState.keptW	LocalState.keptW (Appendix F, formal verification)	derived	LocalState.keptW	PROVED	-	-
+OW-LocalState-freshBeatW	papers/ONE_WALK.md:940	LocalState.freshBeatW	LocalState.freshBeatW (Appendix F, formal verification)	derived	LocalState.freshBeatW	PROVED	-	-
+OW-LocalState-traceW	papers/ONE_WALK.md:941	LocalState.traceW	LocalState.traceW (Appendix F, formal verification)	derived	LocalState.traceW	PROVED	-	-
+OW-LocalState-keptS	papers/ONE_WALK.md:942	LocalState.keptS	LocalState.keptS (Appendix F, formal verification)	derived	LocalState.keptS	PROVED	-	-
+OW-LocalState-freshBeatS	papers/ONE_WALK.md:943	LocalState.freshBeatS	LocalState.freshBeatS (Appendix F, formal verification)	derived	LocalState.freshBeatS	PROVED	-	-
+OW-LocalState-AClass	papers/ONE_WALK.md:944	LocalState.AClass	LocalState.AClass (Appendix F, formal verification)	derived	LocalState.AClass	PROVED	-	-
+OW-LocalState-classA	papers/ONE_WALK.md:945	LocalState.classA	LocalState.classA (Appendix F, formal verification)	derived	LocalState.classA	PROVED	-	-
+OW-StraightLine-Word	papers/ONE_WALK.md:950	StraightLine.Word	Words (Appendix F, formal verification)	derived	StraightLine.Word	PROVED	-	-
+OW-StraightLine-sg	papers/ONE_WALK.md:951	StraightLine.sg	StraightLine.sg (Appendix F, formal verification)	derived	StraightLine.sg	PROVED	-	-
+OW-StraightLine-stepCount	papers/ONE_WALK.md:952	StraightLine.stepCount	StraightLine.stepCount (Appendix F, formal verification)	derived	StraightLine.stepCount	PROVED	-	-
+OW-StraightLine-Allowed	papers/ONE_WALK.md:957	StraightLine.Allowed	The one parity and the charges (Appendix F, formal verification)	derived	StraightLine.Allowed	PROVED	-	-
+OW-StraightLine-charge6	papers/ONE_WALK.md:958	StraightLine.charge6	StraightLine.charge6 (Appendix F, formal verification)	derived	StraightLine.charge6	PROVED	-	-
+OW-StraightLine-isospin4	papers/ONE_WALK.md:959	StraightLine.isospin4	StraightLine.isospin4 (Appendix F, formal verification)	derived	StraightLine.isospin4	PROVED	-	-
+OW-StraightLine-hyper12	papers/ONE_WALK.md:960	StraightLine.hyper12	StraightLine.hyper12 (Appendix F, formal verification)	derived	StraightLine.hyper12	PROVED	-	-
+OW-Forced-corner	papers/ONE_WALK.md:963	Forced.corner	Corners (Appendix F, formal verification)	derived	Forced.corner	PROVED	-	-
+OW-StraightLine-frameCos	papers/ONE_WALK.md:964	StraightLine.frameCos	StraightLine.frameCos (Appendix F, formal verification)	derived	StraightLine.frameCos	PROVED	-	-
+OW-CubeWalk-frame_in_cell	papers/ONE_WALK.md:969	CubeWalk.frame_in_cell	A frame crosses its cell (Appendix F, formal verification)	derived	CubeWalk.frame_in_cell	PROVED	-	-
+OW-StraightLine-beat_axes_alike	papers/ONE_WALK.md:971	StraightLine.beat_axes_alike	StraightLine.beat_axes_alike (Appendix F, formal verification)	derived	StraightLine.beat_axes_alike	PROVED	-	-
+OW-StraightLine-beat_length	papers/ONE_WALK.md:972	StraightLine.beat_length	StraightLine.beat_length (Appendix F, formal verification)	derived	StraightLine.beat_length	PROVED	-	-
+OW-ReadWidth-quarter_turn	papers/ONE_WALK.md:975	ReadWidth.quarter_turn	Thirds make the whole only on one kept reader (Appendix F, formal verification)	derived	ReadWidth.quarter_turn	PROVED	-	-
+OW-NuWeakRead-corner_frame	papers/ONE_WALK.md:985	NuWeakRead.corner_frame	The corners are still (Appendix F, formal verification)	derived	NuWeakRead.corner_frame	PROVED	-	-
+OW-ConeCount-count_36	papers/ONE_WALK.md:989	ConeCount.count_36	Thirty-six wells (Appendix F, formal verification)	derived	ConeCount.count_36	PROVED	-	-
+OW-Locks-ruleMass	papers/ONE_WALK.md:1004	Locks.ruleMass	The locks (Appendix F, formal verification)	derived	Locks.ruleMass	PROVED	-	-
+OW-LinkRead-dress	papers/ONE_WALK.md:1027	LinkRead.dress	LinkRead.dress (Appendix F, formal verification)	derived	LinkRead.dress	PROVED	-	-
+OW-ShortChain2-CoreProp	papers/ONE_WALK.md:1029	ShortChain2.CoreProp	ShortChain2.CoreProp (Appendix F, formal verification)	derived	ShortChain2.CoreProp	PROVED	-	-
+OW-LocalState-CellIdx	papers/ONE_WALK.md:1031	LocalState.CellIdx	Counting a cell (Appendix F, formal verification)	derived	LocalState.CellIdx	PROVED	-	-
+OW-LocalState-card_cell_oneWord	papers/ONE_WALK.md:1032	LocalState.card_cell_oneWord	LocalState.card_cell_oneWord (Appendix F, formal verification)	derived	LocalState.card_cell_oneWord	PROVED	-	-
+OW-LocalState-IndexRule	papers/ONE_WALK.md:1033	LocalState.IndexRule	LocalState.IndexRule (Appendix F, formal verification)	derived	LocalState.IndexRule	PROVED	-	-
+OW-LocalState-card_labelled	papers/ONE_WALK.md:1034	LocalState.card_labelled	LocalState.card_labelled (Appendix F, formal verification)	derived	LocalState.card_labelled	PROVED	-	-
+OW-LocalState-card_multiset	papers/ONE_WALK.md:1035	LocalState.card_multiset	LocalState.card_multiset (Appendix F, formal verification)	derived	LocalState.card_multiset	PROVED	-	-
+OW-LocalState-card_exclusion	papers/ONE_WALK.md:1036	LocalState.card_exclusion	LocalState.card_exclusion (Appendix F, formal verification)	derived	LocalState.card_exclusion	PROVED	-	-
+OW-LocalState-walker_kept_not_divisible_walk	papers/ONE_WALK.md:1040	LocalState.walker_kept_not_divisible_walk	The kept reader is needed (Appendix F, formal verification)	derived	LocalState.walker_kept_not_divisible_walk	PROVED	-	-
+OW-LocalState-site_kept_not_divisible_walk	papers/ONE_WALK.md:1041	LocalState.site_kept_not_divisible_walk	LocalState.site_kept_not_divisible_walk (Appendix F, formal verification)	derived	LocalState.site_kept_not_divisible_walk	PROVED	-	-
+OW-LocalState-site_walk_not_lone	papers/ONE_WALK.md:1042	LocalState.site_walk_not_lone	Shared readers (Appendix F, formal verification)	derived	LocalState.site_walk_not_lone	PROVED	-	-
+OW-LocalState-JointSeesW	papers/ONE_WALK.md:1045	LocalState.JointSeesW	LocalState.JointSeesW (Appendix F, formal verification)	derived	LocalState.JointSeesW	PROVED	-	-
+OW-LocalState-rhoPar	papers/ONE_WALK.md:1046	LocalState.rhoPar	LocalState.rhoPar (Appendix F, formal verification)	derived	LocalState.rhoPar	PROVED	-	-
+OW-LocalState-rhoJ5	papers/ONE_WALK.md:1047	LocalState.rhoJ5	LocalState.rhoJ5 (Appendix F, formal verification)	derived	LocalState.rhoJ5	PROVED	-	-
+OW-LocalState-walker_walk_is_lone	papers/ONE_WALK.md:1048	LocalState.walker_walk_is_lone	The per-walker beat (Appendix F, formal verification)	derived	LocalState.walker_walk_is_lone	PROVED	-	-
+OW-LocalState-walker_kept_not_divisible_minus_two	papers/ONE_WALK.md:1049	LocalState.walker_kept_not_divisible_minus_two	The corrected minus sector (Appendix F, formal verification)	derived	LocalState.walker_kept_not_divisible_minus_two	PROVED	-	-
+OW-LocalState-walker_kept_not_divisible_minus_three	papers/ONE_WALK.md:1050	LocalState.walker_kept_not_divisible_minus_three	LocalState.walker_kept_not_divisible_minus_three (Appendix F, formal verification)	derived	LocalState.walker_kept_not_divisible_minus_three	PROVED	-	-
+OW-LocalState-walker_kept_not_divisible_le	papers/ONE_WALK.md:1051	LocalState.walker_kept_not_divisible_le	LocalState.walker_kept_not_divisible_le (Appendix F, formal verification)	derived	LocalState.walker_kept_not_divisible_le	PROVED	-	-
+OW-LocalState-walker_minus_two_fine_sizes	papers/ONE_WALK.md:1052	LocalState.walker_minus_two_fine_sizes	LocalState.walker_minus_two_fine_sizes (Appendix F, formal verification)	derived	LocalState.walker_minus_two_fine_sizes	PROVED	-	-
+OW-ShortChain2-chain_measured	papers/ONE_WALK.md:1053	ShortChain2.chain_measured	The third pattern takes with the read (Appendix F, formal verification)	derived	ShortChain2.chain_measured	PROVED	-	-
+OW-EndToEnd-Ruled	papers/ONE_WALK.md:1055	EndToEnd.Ruled	The share of one act (Appendix F, formal verification)	derived	EndToEnd.Ruled	PROVED	-	-
+OW-ShortChain2-chain_ruled	papers/ONE_WALK.md:1056	ShortChain2.chain_ruled	ShortChain2.chain_ruled (Appendix F, formal verification)	derived	ShortChain2.chain_ruled	PROVED	-	-
+OW-ForceWhole-light_whole	papers/ONE_WALK.md:1057	ForceWhole.light_whole	Light's coupling (Appendix F, formal verification)	derived	ForceWhole.light_whole	PROVED	-	-
+OW-ShortChain2-Identifications	papers/ONE_WALK.md:1062	ShortChain2.Identifications	ShortChain2.Identifications (Appendix F, formal verification)	derived	ShortChain2.Identifications	PROVED	-	-
+OW-SO10Forced-all_maps_per_state	papers/ONE_WALK.md:1070	SO10Forced.all_maps_per_state	2,592 matchings (Appendix F, formal verification)	derived	SO10Forced.all_maps_per_state	PROVED	-	-
+OW-SO10Forced-orbit_iff_per_state	papers/ONE_WALK.md:1071	SO10Forced.orbit_iff_per_state	SO10Forced.orbit_iff_per_state (Appendix F, formal verification)	derived	SO10Forced.orbit_iff_per_state	PROVED	-	-
+OW-SO10Forced-per_state_match_in_class	papers/ONE_WALK.md:1072	SO10Forced.per_state_match_in_class	SO10Forced.per_state_match_in_class (Appendix F, formal verification)	derived	SO10Forced.per_state_match_in_class	PROVED	-	-
+OW-SO10Forced-walk_compatible_six	papers/ONE_WALK.md:1079	SO10Forced.walk_compatible_six	Six symmetries (Appendix F, formal verification)	derived	SO10Forced.walk_compatible_six	PROVED	-	-
+OW-Species-species_card	papers/ONE_WALK.md:1081	Species.species_card	The species set (Appendix F, formal verification)	derived	Species.species_card	PROVED	-	-
+OW-Species-cone_sum_iff	papers/ONE_WALK.md:1082	Species.cone_sum_iff	Species.cone_sum_iff (Appendix F, formal verification)	derived	Species.cone_sum_iff	PROVED	-	-

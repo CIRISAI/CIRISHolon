@@ -896,7 +896,7 @@ Identification 3.5 and Prediction 5.15; VIII, Theorems 2.27 to 2.29 and Computat
 
 ## Appendix F. Formal verification
 
-*Appendices F, C, P and D are generated at repository commit `439e319fe3ee`, the archived snapshot this paper cites. They are pasted unedited.*
+*Appendices F, C, P and D are generated at repository commit `01ee76b25a49`, the archived snapshot this paper cites. They are pasted unedited.*
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -1096,7 +1096,7 @@ Convergent formal results in other repositories, cited by name (not checked by t
 | Theorem 2.29 | CIRISOntology | `Core.Third.pairwise_blind_to_parity` |
 | Theorem 2.29 | CIRISOntology | `Core.Third.third_sees_parity` |
 
-66 results, 187 declarations; 66 proved, 0 owed.
+66 results, 186 declarations; 66 proved, 0 owed.
 
 ## Appendix C. Computations
 
@@ -1242,7 +1242,7 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Theorem 2.22 (The light families' turn is not the hand) | none |
 | Theorem 2.23 (The compounded leak) | none |
 | Theorem 2.24 (A longitudinal link keeps the spectrum) | none |
-| Theorem 2.25 (The core) | Theorem 2.1 (stated, Lean); Theorem 2.2 (stated, Lean); Theorem 2.3 (stated, Lean); Theorem 2.4 (stated, Lean); Theorem 2.5 (stated, Lean); Theorem 2.6 (stated, Lean); Theorem 2.7 (stated, Lean); Theorem 2.8 (stated, Lean); Theorem 2.9 (stated, Lean); Theorem 2.10 (stated, Lean); Theorem 2.11 (stated, Lean); Theorem 2.12 (stated, Lean); Theorem 2.13 (stated, Lean); Theorem 2.14 (stated, Lean); Theorem 2.15 (stated, Lean); Theorem 2.16 (stated, Lean); Theorem 2.17 (stated, Lean); Theorem 2.18 (stated, Lean); Theorem 2.19 (stated, Lean); Theorem 2.20 (stated, Lean); Theorem 2.21 (stated, Lean); Theorem 2.22 (stated, Lean); Theorem 2.23 (stated, Lean); Theorem 2.24 (stated, Lean); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.6 (Lean); Definition 1.7 (Lean); Definition 1.11 (Lean); Definition 1.12 (Lean); Ruling 2.32 (Lean); Computation C.2 (Lean); Ruling 2.34 (Lean) |
+| Theorem 2.25 (The core) | Theorem 2.1 (stated, Lean); Theorem 2.2 (stated, Lean); Theorem 2.3 (stated, Lean); Theorem 2.4 (stated, Lean); Theorem 2.5 (stated, Lean); Theorem 2.6 (stated, Lean); Theorem 2.7 (stated, Lean); Theorem 2.8 (stated, Lean); Theorem 2.9 (stated, Lean); Theorem 2.10 (stated, Lean); Theorem 2.11 (stated, Lean); Theorem 2.12 (stated, Lean); Theorem 2.13 (stated, Lean); Theorem 2.14 (stated, Lean); Theorem 2.15 (stated, Lean); Theorem 2.16 (stated, Lean); Theorem 2.17 (stated, Lean); Theorem 2.18 (stated, Lean); Theorem 2.19 (stated, Lean); Theorem 2.20 (stated, Lean); Theorem 2.21 (stated, Lean); Theorem 2.22 (stated, Lean); Theorem 2.23 (stated, Lean); Theorem 2.24 (stated, Lean); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.6 (Lean); Definition 1.7 (Lean); Definition 1.11 (Lean); Definition 1.12 (Lean) |
 | Proposition 2.26 (Counting a cell) | none |
 | Theorem 2.27 (The kept reader is needed) | Definition 1.9 (stated, Lean) |
 | Theorem 2.28 (Shared readers) | Definition 1.9 (stated, Lean) |
@@ -1267,7 +1267,7 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Identification 3.10 (The reader is forced) | Definition 1.10 (stated) |
 | Identification 3.11 (Origin words are leptons) | Theorem 2.11 (stated) |
 | Identification 3.12 (Light is in the first band) | Theorem 2.3 (stated) |
-| Proposition 3.13 (Readings beside the chain) | Theorem 2.25 (stated, Lean); Ruling 2.32 (Lean) |
+| Proposition 3.13 (Readings beside the chain) | Theorem 2.25 (stated, Lean); Definition 1.1 (Lean) |
 | Theorem 4.1 (One generation) | Theorem 2.11 (stated); Definition 1.12 (stated) |
 | Theorem 4.2 (The adjoint order is antimatter's step order) | Theorem 2.9 (stated) |
 | Theorem 4.3 (Shares by step order) | Theorem 4.2 (stated) |

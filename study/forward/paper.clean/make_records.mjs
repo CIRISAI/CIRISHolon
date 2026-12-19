@@ -1,4 +1,4 @@
-// Writes the Study records of papers/ONE_WALK.md: one statement for each numbered result, and links to the
+// Writes the Study records of the paper config.paper_statements.paper names (papers/one_walk/one_walk.tex): one statement for each numbered result, and links to the
 // steelman claim records that state the same result. Run from the repository root:
 //   node study/forward/paper.clean/make_records.mjs
 // Reads the paper's markers with tools/evidence/appendix.mjs (the same parser --appendix uses) and the forward store's
@@ -10,7 +10,7 @@ import { buildAppendix } from "../../../tools/evidence/appendix.mjs";
 import { theoremOf } from "../../../tools/evidence/graph.mjs";
 
 const TREE = process.cwd();
-const PAPER = "papers/ONE_WALK.md";
+
 const OUT = path.join(TREE, "study/forward/paper.clean/records");
 const FWD = path.join(TREE, "study/forward");
 const REPO = "CIRISAI/CIRISHolon";
@@ -20,6 +20,8 @@ const git = (args) => execFileSync("git", ["-C", TREE, ...args], { encoding: "ut
 const COMMIT = git(["rev-parse", "HEAD"]);
 const full = (c) => (c && c.length < 40 ? git(["rev-parse", `${c}^{commit}`]) : c);
 const cfg = JSON.parse(fs.readFileSync(path.join(TREE, "tools/evidence/config.json"), "utf8"));
+const PAPER = (cfg.paper_statements || {}).paper || "papers/one_walk/one_walk.tex";
+const TEX = /\.tex$/.test(PAPER);
 const X = buildAppendix({ tree: TREE, paper: path.join(TREE, PAPER), cfg: cfg.appendix || {} });
 const lines = fs.readFileSync(path.join(TREE, PAPER), "utf8").split("\n");
 
@@ -30,7 +32,10 @@ const place = (p, at, commit = COMMIT) => ({ place: { repo: REPO, commit: full(c
 
 // the result's words: a paragraph result from its heading to its marker; a table row as "column: cell"
 const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
+// a LaTeX result's words: from its opening line to its \end, comment lines dropped and the text commands unwrapped
+const unTex = (t) => { let x = t.replace(/\\begin\{\w+\}\[[^\]]*\]/g, "").replace(/\\mk\w+(\{\})?/g, ""); for (let k = 0; k < 4; k++) x = x.replace(/\\(?:textit|emph|textbf|texttt|path)\{([^{}]*)\}/g, "$1"); return x.replace(/\\allowbreak\{\}/g, "").replace(/\s+/g, " ").trim(); };
 function wordsOf(r) {
+  if (TEX) { const out = []; for (let i = r.line - 1; i < lines.length; i++) { if (i > r.line - 1 && /^\s*\\end\{/.test(lines[i])) break; if (!/^\s*%/.test(lines[i])) out.push(lines[i]); } return unTex(out.join(" ")); }
   const head = lines[r.line - 1];
   if (/^\|/.test(head)) {
     let h = r.line - 2; while (h >= 0 && /^\|/.test(lines[h])) h--;
@@ -85,18 +90,18 @@ const SAME = {
   "pred:5.5": ["steelman.l887.neutrino_own_anti"],
   "pred:5.6": ["steelman.l816.proton_stable", "steelman.l929.proton_tree_level"],
   "pred:5.7": ["steelman.l817.no_b_modes"],
-  "pred:5.9": ["steelman.l882.charge_off_thirds"],
-  "pred:5.10": ["steelman.l657.dark_energy_row"],
-  "pred:5.11": ["steelman.l700.dark_sixteen"],
-  "pred:5.12": ["steelman.l910.tau_yukawa_need"],
-  "pred:5.14": ["steelman.l649.three_families"],
-  "pred:5.17": ["steelman.l159.nu_gaps1"],
-  "pred:5.18": ["steelman.l728.nu_masses_rule"],
-  "pred:5.19": ["steelman.l700.dark_sixteen"],
-  "pred:5.22": ["steelman.l723.couplings_alpha_em"],
-  "pred:5.23": ["steelman.l742.higgs2_read"],
-  "pred:5.27": ["steelman.l907.rank_join_root3"],
-  "pred:5.28": ["steelman.l651.top_bottom_tau"],
+  "pred:5.8": ["steelman.l882.charge_off_thirds"],
+  "pred:5.9": ["steelman.l657.dark_energy_row"],
+  "pred:5.10": ["steelman.l700.dark_sixteen"],
+  "pred:5.11": ["steelman.l910.tau_yukawa_need"],
+  "pred:5.13": ["steelman.l649.three_families"],
+  "pred:5.16": ["steelman.l159.nu_gaps1"],
+  "pred:5.17": ["steelman.l728.nu_masses_rule"],
+  "pred:5.18": ["steelman.l700.dark_sixteen"],
+  "pred:5.21": ["steelman.l723.couplings_alpha_em"],
+  "pred:5.22": ["steelman.l742.higgs2_read"],
+  "pred:5.26": ["steelman.l907.rank_join_root3"],
+  "pred:5.27": ["steelman.l651.top_bottom_tau"],
 };
 
 // results whose words hold two claims: the declarations of the second part, where its words start, and why

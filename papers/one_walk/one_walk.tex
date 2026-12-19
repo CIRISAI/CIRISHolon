@@ -1,0 +1,1384 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+
+% Results carry the paper's own numbers (shared by kind within a section, C.n for computations): the number and the
+% name are the environment's optional argument, the status mark follows it, and the marker the evidence tool reads
+% (tools/evidence/appendix.mjs) is the comment line directly under the opening line.
+\newtheoremstyle{numbered}{\medskipamount}{\medskipamount}{\normalfont}{}{\bfseries}{.}{ }{\thmname{#1}\thmnote{ #3}}
+\theoremstyle{numbered}
+\newtheorem*{definition}{Definition}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{remark}{Remark}
+\newtheorem*{computation}{Computation}
+\newtheorem*{ruling}{Ruling}
+\newtheorem*{identification}{Identification}
+\newtheorem*{prediction}{Prediction}
+% status marks: proved and checked in Lean 4, computed, open, proved on paper, follows from the adopted principle
+\newcommand{\mkproved}{\ensuremath{\checkmark}}
+\newcommand{\mkcomputed}{\ensuremath{\lozenge}}
+\newcommand{\mkopen}{\ensuremath{\circ}}
+\newcommand{\mkpaper}{\ensuremath{\triangle}}
+\newcommand{\mkruled}{\ensuremath{\maltese}}
+
+
+\title{One walk: the object, its constants, and what they are named}
+\author{Eric Moore, Independent researcher}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Version 2, 19 December 2026. Archived snapshot: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk-v2}. The appendices name the commit they were generated at; its Lean, code and records are those of the tag.}
+
+\begin{abstract}
+We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis. Twelve follow from the definitions: a top speed of one cell a frame, a frame that crosses its cell, three frames that make the three directions alike, thirds that make a whole bit only on one kept reader, a closed group of three that holds exact thirds, eight still corners, sixteen allowed words with no anomaly and squared charge $16/3$, exactly 36 nodes of the beat, 4 consistent gauge groups of 132, the cell's width, and the strata of a frame. Twelve are standalone, and each is stated beside the object of the walk it bears on: four hold for every family of turns, matrix or evolution of their kind and the walk's own is one (three copies of every word, a kick proportional to the mode is a turn, relational closure, a link that keeps the spectrum); four are analysis or algebra on a formula of the walk written out in the statement (the group speed is at most one, the kept reader's leak, antimatter's step order, the compounded leak zero only at the origin); four are arithmetic (the price's coefficient $-32/9$, the neutrino rule's values $1$, $4$, $12 + 6\sqrt 3$, the factor 27, and one inequality on three computed numbers). Beside these, the local state of a cell of up to three walkers is proved: the kept reader is needed, and three walkers hold what no two hold. At the engine's own cadence two walkers that meet hold a joint that no product holds, and their readers record it (computed, three runs agreeing). One further principle, stated and adopted as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$. No number in the paper is set by hand. Twelve physical readings name these objects as light's speed, electric charge, antimatter, one generation, the price's coefficient, the three families, the neutrino masses, the nodes, the unified coupling, the walk's reader, the lepton doublet and light's band. One reading is proved (the 36 are the beat's nodes); for three every object they name is a checked theorem (top speed, one generation, antimatter's step order); SO(10) is checked: the sixteen is the known code, the charges leave 2,592 matchings, and the parity is the frame's cosine sign. Each other reading is open, with the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, registered before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Fifteen predictions are open and twelve are compared with a measurement. An afterword tells the story; what each word meant before and what it names here is Appendix W.
+\end{abstract}
+
+\paragraph{How to read this paper.} Every result is numbered by section: Definition 1.1, Theorem 2.6, Lemma 2.15, Proposition 4.5, Conjecture 2.32, Remark 2.33, Computation C.3 for a run, Ruling 2.34 for a value that follows from the adopted principle of Section 2.4, Identification 3.5 for a physical reading, Prediction 5.1. Theorems carry the mathematics; lemmas are the algebra, arithmetic and standalone facts the chain of results uses. A mark follows each number: \mkproved{} proved and checked in Lean 4 (on a definition: stated in Lean and checked), \mkcomputed{} computed, \mkopen{} open, with the test that decides it, \mkpaper{} proved on paper, its formal check owed, \mkruled{} follows from the adopted principle of Section 2.4. A definition with no mark is not formalised. The body states the mathematics in ordinary notation and names no file and no formal declaration. Four generated appendices and a glossary carry the rest. Generated from the repository: Appendix F gives each checked result's formal declarations, module, status and axioms; Appendix C each computation's registration, the commit at which it was registered, its results file and digest, and the commands that reproduce it; Appendix P each registration the paper cites, with its date and commit and whether it has been read; Appendix D the results each result uses. Appendix W is the glossary. The generated appendices' first line names the repository commit they were generated at; that commit is the archived snapshot this paper cites. ``Proof: formally verified (F.n)'' sends the reader to row F.n.
+
+A registered computation is one whose question, outputs, checks and the reading of each outcome were written and committed alone, then frozen, before it was computed; each of its checks was first shown able to fail on a planted error, and where the registration asks for it a second program, written separately from the registration alone, computed the same outputs. Appendix C names each computation's registration, or says that none was made. A sealed registration is one registered blind: its expected answers are kept unopened until its reading, and it is listed here by its question only.
+
+\section*{What is new here}
+\addcontentsline{toc}{section}{What is new here}
+
+Six groups of results are distinctive to the walk. They are set apart here from the arithmetic lemmas and from the results this paper credits as convergent with the literature; each is proved and checked in Lean 4.
+
+\begin{enumerate}
+\item \emph{The beat's nodes, classified} (Theorem 2.13, Identification 3.8). The beat of fifteen turned steps equals $\pm 1$ at exactly 36 momenta of the zone, in ten orbits of sizes $1, 6, 6, 3, 3, 1, 4, 4, 4, 4$, with half-trace $+1$ at 14 and $-1$ at 22, and nowhere else. The classification is complete and specific to this walk, and it is the one identification of Section 3 that is fully proved.
+\item \emph{Thirds held only by the trio} (Theorems 2.7 and 4.4). Wherever the beat turns, a cyclic group of three momenta read together holds exactly $0, 1/3, 2/3, 1$ of the beat after $0, 5, 10, 15$ steps. Exhaustively, no lone held pattern on the eight-site grid holds $1/3$ or $2/3$ at any step where it is held (0 of 108), and the 36 patterns held at exactly one place take exactly 27 distinct shares. Fractional charge is held by the trio alone, from the walk itself.
+\item \emph{The kept reader} (Theorems 2.6, 2.27, 2.29 and 2.31, with Computation C.6). Only a reader kept across the beat stacks three reads of a third into one whole bit; a fresh reader each frame leaves $8/27$ unwritten. The kept beat is not divisible: at each of the three classes of read and for $N = 1, 2, 3$ walkers it leaves the walkers' state different from the fresh channel, per walker and per site, the minus sector included. Three walkers have two states with equal marginals on every pair that the kept reader records differently. At the engine's own cadence two walkers that meet hold a joint no product holds, and their readers record it (Computation C.6, exact, three runs agreeing).
+\item \emph{Antimatter's step order} (Theorems 2.9, 4.6 and 4.7). The walk's own CPT map sends the frame run backward to the frame read first, $(R_\theta T)^{-1} \mapsto T R_\theta$, and the antiparticle's frame takes the shares in the opposite step order: Stueckelberg's and Feynman's antiparticle made an operation on a discrete walk.
+\item \emph{The exact SO(10) boundary} (Theorems 4.11, 4.12 and 4.13). The one parity is the sign of the frame's cosine product at the corners; the charges leave exactly 2,592 matchings of the sixteen to the code, the stabiliser of the charge levels, $1!\,3!\,3!\,2!\,3!\,3!\,1!$; and the walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
+\item \emph{The cone within residuals} (Theorem 4.1). Five residual bounds, each necessary and four of them tight, put every species' matrix within $f_s$ of one $c^2 I$, $c^2 = Z_B/Z_E$.
+\end{enumerate}
+
+\section{Define: the object}
+
+The definitions of this section are the fields of one structure, the object; each field is fixed by its defining law, and the walk is the only object that meets them.
+
+\begin{definition}[1.1 (Grid)] \mkproved
+% {#def:1.1} lean: StraightLine.Site, StraightLine.Axis, CubeWalk.oddCount, WalkObject.odd_eq, WalkObject.unique
+A \emph{site} is a point $x \in \mathbb Z^3$, one integer per direction of space, counted in
+half-cells. A \emph{cell} has side two half-cells. A site with no odd coordinate is a corner of a cell; one, two or three odd
+coordinates make it an edge middle, a face middle or the body centre. We write $\operatorname{odd}(x)$ for the number
+of odd coordinates.
+\end{definition}
+
+\begin{definition}[1.2 (Spin rule)] \mkproved
+% {#def:1.2} lean: StraightLine.Spin, WalkObject.step_eq
+Let $V$ be an abelian group. A \emph{spin rule} on $V$ is, for each direction $a$, a pair
+of additive maps $U_a, D_a : V \to V$ with $U_a^2 = U_a$, $D_a^2 = D_a$, $U_a D_a = D_a U_a = 0$ and $U_a + D_a =
+\mathrm{id}$: on each direction every value splits into a part that rides forward and a part that rides back.
+\end{definition}
+
+\begin{definition}[1.3 (Step)] \mkproved
+% {#def:1.3} lean: StraightLine.hop, StraightLine.move, WalkObject.step_eq
+For a field $\psi : \mathbb Z^3 \to V$, the step along direction $a$ by $n$ half-cells is
+\[(H_a^n \psi)(x) = U_a\,\psi(x - n e_a) + D_a\,\psi(x + n e_a).\]
+\end{definition}
+
+The step is that of the split-step quantum walk (Aharonov, Davidovich and Zagury 1993; Meyer 1996). The step as the spin projector along it is Foster and Jacobson's (2016), and a history as a path sum with a factor a turn is Feynman's checkerboard (Feynman and Hibbs 1965): convergent findings.
+
+\begin{proposition}[1.4 (Steps add)] \mkproved
+% {#prop:1.4} lean: StraightLine.hop_hop, StraightLine.hop_zero, WalkObject.steps_add; uses: def:1.3
+$H_a^n H_a^m = H_a^{m+n}$ and $H_a^0 = \mathrm{id}$.
+\end{proposition}
+
+\begin{proof}
+Expand $H_a^n H_a^m \psi$ into four terms. The cross terms carry $U_a D_a$ or $D_a U_a$ and vanish; the others carry $U_a^2 = U_a$ and $D_a^2 = D_a$ and shift by $m + n$. For $n = 0$ the two parts sum to $\psi$.
+\end{proof}
+
+\begin{definition}[1.5 (Frame)] \mkproved
+% {#def:1.5} lean: StraightLine.frame, StraightLine.turn, OneRule.OneRule, WalkObject.frame_eq
+Frame $0$ is the five steps along directions $a, b, c, b, a$ of sizes $1, 1, 2, 1, 1$
+half-cells: $F_0 = H_a^1 H_b^1 H_c^2 H_b^1 H_a^1$ (as a list, applied left to right). Frame $r$ is frame $0$ with the
+directions turned $r$ places, $a \to b \to c \to a$. The mirror order is Fillion-Gourdeau, MacLean and Laflamme's
+(2017); the splitting is Strang's (1968).
+An update obeys \emph{the one rule} when it moves no value more than one cell, two half-cells, along any direction. A frame
+gives each direction two half-cells of steps, one cell; everything moves by these steps.
+\end{definition}
+
+In momentum $k = (k_1, k_2, k_3)$, with the spin rule of the walk, a step along direction $a$ of size $n$ is a turn of
+the spin about axis $a$ by the angle $n k_a$; we write $\operatorname{turn}_a(j)$ for the turn about axis $a$ through
+$\pi j/32$, so that on a grid of momenta $k_a = \pi j/32$ the frame at mode $t = (t_1, t_2, t_3)$ is the palindrome
+\[U(t) = \operatorname{turn}_1(t_1)\,\operatorname{turn}_2(t_2)\,\operatorname{turn}_3(2t_3)\,\operatorname{turn}_2(t_2)\,\operatorname{turn}_1(t_1).\]
+For the walk $\operatorname{turn}_a(j) = \cos(\pi j/32) + \sin(\pi j/32)\,e_a$ in the unit quaternions. The frame's
+dispersion is $\cos\omega = \cos k_1 \cos k_2 \cos k_3$.
+
+\begin{definition}[1.6 (Beat)] \mkproved
+% {#def:1.6} lean: StraightLine.beat, CubeWalk.pos, WalkObject.beat_eq, WalkObject.beat_turned, WalkObject.fifteen_hops
+The beat is $B = F_0 F_1 F_2$, three frames with the directions turned one place each frame.
+The forward piece's site after the first $n$ of its steps is $p(n)$, and its kind of place is $\operatorname{odd}(p(n))$.
+\end{definition}
+
+As a list of (direction, size), the beat's fifteen steps are $(1,1), (2,1), (3,2), (2,1), (1,1)$, $(2,1), (3,1), (1,2), (3,1), (2,1)$, $(3,1), (1,1), (2,2), (1,1), (3,1)$.
+
+\begin{definition}[1.7 (Read and reader)] \mkproved
+% {#def:1.7} lean: ReadWidth.record, ReadStack.turnBy, ReadWidth.overlap, WalkObject.record_eq, WalkObject.turn_eq
+A frame is a travel and a read. The \emph{reader} is a two-state record in
+$\mathbb C^2$. A read of angle $\theta$ on a branch of eigenvalue $a = \pm 1$ leaves it at
+\[r_a(\theta) = (\cos\theta,\; -i a \sin\theta),\]
+and a further read of angle $\theta$ acts by
+$T_a(\theta) = \begin{pmatrix} \cos\theta & -ia\sin\theta \\ -ia\sin\theta & \cos\theta \end{pmatrix}$. Two branches
+are told apart by the overlap $\langle u, v \rangle = \sum_i \bar u_i v_i$ of their records.
+\end{definition}
+
+The read is the phase-damping channel (Nielsen and Chuang 2000), a convergent finding.
+
+\begin{proposition}[1.8 (Reads stack)] \mkproved
+% {#prop:1.8} lean: ReadStack.turn_step, ReadWidth.record_overlap, WalkObject.reads_stack; uses: def:1.7
+For $a^2 = 1$, $T_a(\theta)\, r_a(\theta') = r_a(\theta + \theta')$, and
+$\langle r_1(\theta), r_{-1}(\theta) \rangle = \cos 2\theta$.
+\end{proposition}
+
+\begin{proof}
+The first is the angle-addition formulas with $a^2 = 1$. For the second, $\langle r_1, r_{-1} \rangle = \cos^2\theta + \overline{(-i\sin\theta)}(i \sin\theta) = \cos^2\theta - \sin^2\theta$.
+\end{proof}
+
+\begin{definition}[1.9 (Kept and fresh reader)] \mkproved
+% {#def:1.9} lean: LocalState.frameW, LocalState.readOne, LocalState.frameRead, LocalState.beat, LocalState.keptW, LocalState.freshBeatW, LocalState.traceW, LocalState.keptS, LocalState.freshBeatS, LocalState.AClass, LocalState.classA
+On a cell of $N$ walkers, one frame is the travel on the walkers' modes
+and then each occupant's read on its own reader; the beat is three frames. The \emph{kept} reader starts in one state, is
+carried through the whole beat, and is traced out only at its end. The \emph{fresh} reader is a new reader each frame,
+traced out after each frame. The \emph{retained view} is the state of the walkers with every reader traced out. The \emph{site}
+reader is shared by the occupants of a site. The read operator comes in three classes: on the spin, on the walk at one
+place, and on the walk at every place.
+\end{definition}
+
+The fresh reader is the collision model of Rau (1963) and of Scarani, Ziman, Štelmachovič, Gisin and Bužek (2002), a convergent finding.
+
+\begin{definition}[1.10 (The engine's reader)] \mkproved
+% {#def:1.10} lean: HandNineReader.theHops_beat, HandNineReader.read_add, HandNineReader.reads_fifteen, HandNineReader.read_branch; source: STEELMAN.md; uses: def:1.9, def:1.7
+The engine's reader is one reader kept across the beat and turned after
+every one of the beat's fifteen steps by $\pi/60$: the read $\exp(-i\theta\,(A \otimes \sigma_x))$, with $A$ the spin
+along colour's axis $(1,1,1)/\sqrt 3$, acting on the walker's own reader bit, after each step in time order. On a spin of
+eigenvalue $a$ it acts on the reader as $T_a(\theta)$ of Definition 1.7, and two reads are one read of the summed angle:
+a third of the quarter turn a frame, one whole bit a beat. The third class of Definition 1.9 matches it in generator,
+placement and total turn and takes $\pi/12$ once a frame; Computation C.6 runs at the engine's cadence. That the walk's
+reader is this one is Identification 3.10, with the test that decides it.
+\end{definition}
+
+The read with its reader traced out is Kraus's operator-sum form (1983), and the reader is Stinespring's dilation (1955): a convergent finding.
+
+\begin{definition}[1.11 (Words)] \mkproved
+% {#def:1.11} lean: StraightLine.Word, StraightLine.sg, StraightLine.stepCount, WalkObject.stepCount_eq, ReadTime.step_count_is_read_time, ReadTime.record_j_after_read, ReadTime.readPlace_frames
+A word is $w = (s_1, s_2, s_3, w_1, w_2) \in \{\pm 1\}^5$. The three step signs say which
+of the beat's three steps come before the read; $w_1, w_2$ say which beat. The step count $m(w)$ is the number of frames
+before the read, the number of $s_i$ equal to $+1$: a read after $m$ frames sits at step $5m$ of the beat, and for every
+word and every momentum that turns, the one $m \le 3$ at which the word's charge is the closed group's share at the read
+is $m(w)$. The count $3 - m(w)$ is the number of frames after the read.
+\end{definition}
+
+\begin{definition}[1.12 (The one parity and the charges)] \mkproved
+% {#def:1.12} lean: StraightLine.Allowed, StraightLine.charge6, StraightLine.isospin4, StraightLine.hyper12, WalkObject.allowed_eq, WalkObject.sixteen
+A word is \emph{allowed} when $s_1 s_2 s_3 w_1 w_2 = 1$, an even
+number of minus signs. On a word,
+\[6Q = 3w_1 + (s_1 + s_2 + s_3), \qquad 4T_3 = w_1 - w_2, \qquad 12Y = 3w_1 + 3w_2 + 2(s_1 + s_2 + s_3).\]
+The charge is that of Baez and Huerta's code (2010) with each colour bit complemented.
+\end{definition}
+
+\begin{definition}[1.13 (Corners)] \mkproved
+% {#def:1.13} lean: Forced.corner, StraightLine.frameCos
+A corner of the walk's zone puts each momentum at $0$ or $\pi$ by one bit:
+$k(b) \in \{0, \pi\}^3$ for $b \in \{0,1\}^3$. The frame's cosine product is $c(k) = \cos k_1 \cos k_2 \cos k_3$.
+\end{definition}
+
+\section{Derive: the constants and the dynamics}
+
+\subsection{Proved, with no hypothesis}
+
+The 24 results below hold with no hypothesis; Corollary 2.25 is their conjunction. They are of two kinds, and Appendix D shows which results each one uses.
+
+\emph{From the definitions.} Twelve follow from the definitions of Section 1: Theorems 2.1, 2.2, 2.3, 2.6, 2.7, 2.10, 2.11, 2.12, 2.13, 2.14 and 2.19, and Lemma 2.17.
+
+\emph{Standalone.} Twelve are standalone: their checked statements use none of the definitions, and each is stated beside the object of the walk it bears on. Four hold for every object of their kind, and the walk's own object is one: Lemma 2.4 and Lemma 2.20, for every family of turns whose angles add (the walk's turns are such a family, proved with Lemma 2.4); Theorem 2.18, for every evolution and projection on a finite dimension; Lemma 2.24, for every pair of square matrices. Four are analysis or algebra on a formula of the walk written out in the statement: Theorem 2.5 on the frame's dispersion, Lemma 2.8 on the kept reader's leak, Theorem 2.9 on the walk's travel and read in momentum, and Theorem 2.23 on the beat's fifteen steps listed in the statement. That the formula is the walk's is stated beside each and is not part of the checked statement. Four are arithmetic: Lemmas 2.15, 2.16, 2.21 and 2.22.
+
+\begin{theorem}[2.1 (Top speed)] \mkproved
+% {#thm:2.1} lean: StraightLine.step1_one_cell_per_frame, OneRule.frame_oneRule, OneRule.oneRule_sharp, OneRule.step1_iff_oneRule; uses: def:1.5, prop:1.4
+For every abelian group $V$ and every spin rule on it, each frame moves no value more than
+two half-cells, one cell, along any direction; $n$ frames move it no more than $n$ cells; and the mover, the rule with
+everything riding forward, moves exactly one cell a frame: $(F_r \psi)(x) = \psi(x - (2,2,2))$, two half-cells along each
+direction. Every frame obeys the one rule, and no smaller reach holds for every spin rule. The top speed is one
+cell a frame.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+A step of size $n$ reaches $n$ half-cells, reaches add under composition, and a frame spends $1 + 1 = 2$ half-cells on each direction ($a$ and $b$ twice at size 1, $c$ once at size 2). For the mover only the forward parts act and the shifts add exactly.
+\end{proof}
+
+The walk of this frame is Cedzich, Joye, Werner and Werner's (2025), with its band and its bound (Theorem 2.5): a convergent finding.
+
+\begin{theorem}[2.2 (A frame crosses its cell)] \mkproved
+% {#thm:2.2} lean: CubeWalk.frame_in_cell; uses: def:1.6, def:1.1
+Over one frame the forward piece passes corner, edge middle, face middle,
+body centre, face middle, edge middle, corner: $\operatorname{odd}(p(n)) = 0, 1, 2, 3, 2, 1, 0$ along the frame, and it
+ends one cell away along each direction.
+\end{theorem}
+
+\begin{proof}
+A finite computation on the five steps.
+\end{proof}
+
+The path is the cube's characteristic simplex, its orthoscheme (Coxeter 1948), and its image through the centre: a convergent finding.
+
+\begin{theorem}[2.3 (Three frames, one beat)] \mkproved
+% {#thm:2.3} lean: StraightLine.step2_three_frames_one_beat, StraightLine.beat_axes_alike, StraightLine.beat_length; uses: def:1.6
+The beat is fifteen steps. Turning the directions one place carries $F_r$
+to $F_{r+1}$ and the beat to itself with its first frame moved to the end. On the beat each direction gets four unit
+steps and one double step: the three directions are alike.
+\end{theorem}
+
+\begin{proof}
+A finite check on the list of fifteen steps.
+\end{proof}
+
+Turning the sweep order from step to step is standard in split schemes (Strang 1968; Ryu, Jones and Frank 1995), and the turned frames are Asbóth and Obuse's time frames (2013): a convergent finding.
+
+\begin{lemma}[2.4 (Three copies)] \mkproved
+% {#lemma:2.4} lean: ForcedThree.three_copies, DriveProgram.walk_adds, DriveProgram.walk_period32
+Let $G$ be a group and $\operatorname{turn}_a : \mathbb Z \to G$ ($a = 1, 2, 3$) three
+families of turns whose angles add, $\operatorname{turn}_a(i + j) = \operatorname{turn}_a(i)\,\operatorname{turn}_a(j)$,
+and let the frame at mode $t$ be the palindrome $U(t)$ written after Definition 1.5. Say the family has \emph{period 32}
+when there is a central $z \in G$ with $z^2 = 1$, $\operatorname{turn}_1(32) = \operatorname{turn}_2(32) = z$ and
+$\operatorname{turn}_3(64) = 1$. For such a family, $U(q_1 + 32j,\, q_2 + 32j,\, q_3 + 32j) = U(q_1, q_2, q_3)$ for
+$j = 0, 1, 2$. The walk's turns, $\operatorname{turn}_a(j) = \cos(\pi j/32) + \sin(\pi j/32)\,e_a$ in the unit
+quaternions, add their angles and have period 32 with $z = -1$. On a grid three times finer, a step of three cells
+therefore gives three copies of every word.
+\end{lemma}
+
+\begin{proof}
+Each outer factor is shifted by $\operatorname{turn}(32j) = z^j$, central, and the two outer factors on each axis give $z^{2j} = 1$; the inner factor is shifted by $\operatorname{turn}_3(64j) = 1$. For the walk, $\cos\pi = -1$.
+\end{proof}
+
+\begin{theorem}[2.5 (Speed bound)] \mkproved
+% {#thm:2.5} lean: OffsetWalk.speed_bound
+On the dispersion $\cos\omega = c_1 c_2 c_3$, $c_i = \cos k_i$, $s_i = \sin k_i$,
+wherever $c_1^2 c_2^2 c_3^2 \neq 1$,
+\[|\nabla \omega|^2 = \frac{(s_1 c_2 c_3)^2 + (c_1 s_2 c_3)^2 + (c_1 c_2 s_3)^2}{1 - (c_1 c_2 c_3)^2} \le 1.\]
+The group speed is at most one in every direction.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.18). The dispersion is the frame's (the remark after Definition 1.5); that identification is the series' first paper's and is not part of the checked statement.
+
+Convergent finding: this dispersion and its bound of one are Cedzich, Joye, Werner and Werner's (2025), their Section 5.4, up to exchanging two axes, reversing the momentum and a fixed half-turn of the spin.
+
+\begin{theorem}[2.6 (Thirds make the whole only on one kept reader)] \mkproved
+% {#thm:2.6} lean: ReadWidth.quarter_turn, ReadStack.kept_three_thirds, ReadStack.fresh_three_thirds, ReadStack.fresh_two, HandNineReader.kept_fifteen, HandNineReader.fresh_fifteen, HandNineReader.overlapN_eq; uses: prop:1.8, def:1.10
+A quarter turn of the reader writes one bit:
+$\langle r_1(\pi/4), r_{-1}(\pi/4) \rangle = 0$. Three turns of $\pi/12$ are the quarter turn, on one kept reader. On a
+fresh reader each frame, three thirds leave $\cos^3(\pi/6) = 3\sqrt 3/8 \neq 0$, and $(2/3)^3 = 8/27$ unwritten. On the
+engine's reader, read at every step: fifteen turns of $\pi/60$ on one kept reader leave the branches' records at
+$r_{\pm1}(\pi/4)$, overlap $0$, one bit whole at the beat's end; a fresh reader after each step leaves the joint records
+overlapping by $\cos^{15}(\pi/30) > 0$, and the bit is not whole.
+\end{theorem}
+
+\begin{proof}
+By Proposition 1.8 the overlap after a turn $\theta$ is $\cos 2\theta$, and the kept reader stacks angles: $\cos(2 \cdot 3 \cdot \pi/12) = \cos(\pi/2) = 0$. A fresh reader is traced after each frame, so the overlaps multiply: $\cos^3(2 \cdot \pi/12) = (\sqrt 3/2)^3$. Every step: $15 \cdot \pi/60 = \pi/4$ on the kept reader, and $\cos^{15}(2 \cdot \pi/60)$ on fresh ones.
+\end{proof}
+
+The fresh-reader values are arithmetic in the checked statement; that they are the fresh reader's overlaps is a separate checked lemma, named in Appendix F.
+
+\begin{theorem}[2.7 (Thirds)] \mkproved
+% {#thm:2.7} lean: StraightLine.step3_thirds; uses: thm:2.3
+Let $\Phi(k)$ be the beat's total turn at momentum $k$, $\operatorname{sh}(k, p)$ the share of
+it completed after $p$ of the fifteen steps, and $\sigma$ the cyclic turn of the axes. Wherever $\Phi(k) \neq 0$, a closed
+group of three read together holds $0, 1/3, 2/3, 1$ of the beat after $0, 5, 10, 15$ steps, and
+$\operatorname{sh}(k,5) + \operatorname{sh}(\sigma k, 5) + \operatorname{sh}(\sigma^2 k, 5) = 1$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Turning the axes carries each frame to the next, so $\Phi(\sigma k) = \Phi(k)$, and the turns the three momenta $k, \sigma k, \sigma^2 k$ take in their first frame are the turns $k$ takes in its three frames. Their sum is $\Phi(k)$; divide by $\Phi(k) \neq 0$. The orbit's shares after $5, 10, 15$ steps follow the same way.
+\end{proof}
+
+Charge as a count over three, with colour the place of the odd one, is Harari's and Shupe's (1979), and Furey's $N/3$ spectrum (2015): a convergent finding. Here the three parts are the beat's three frames.
+
+\begin{lemma}[2.8 (The kept reader's leak)] \mkproved
+% {#lemma:2.8} lean: KeptLeak.leak_zero_iff
+For a unit vector $n \in \mathbb R^3$ and $x \in \mathbb R^3$,
+$|x|^2 - (n \cdot x)^2 = 0$ if and only if $x = (n \cdot x)\, n$.
+\end{lemma}
+
+\begin{proof}
+$|x - (n\cdot x) n|^2 = |x|^2 - (n \cdot x)^2$ for $|n| = 1$.
+\end{proof}
+
+For the kept reader read along the unit axis $n$, the leak of a branch per beat is $|x|^2 - (n \cdot x)^2$, where $x$ is the vector part of the beat's steps written as unit quaternions, with their axes turned about $n$ by the reads before them (the whole quarter turn's own read drops out of it exactly). By the lemma the leak is zero exactly when the turned steps lie along the read's axis.
+
+\begin{theorem}[2.9 (Antimatter's order)] \mkproved
+% {#thm:2.9} lean: WalkCPT.antiparticle_frame_walk
+With $R_\theta$ the read on the colour axis and $T$ the travel, the walk's CPT map
+sends $(R_\theta T)^{-1}$ to $T R_\theta$: it turns ``travel then read'' into ``read then travel''.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.22). The travel and the read are written in momentum in the statement; the walk's CPT map is complex conjugation with the half-turn about the middle axis, carrying $(k_1, k_2, k_3)$ to $(k_1, -k_2, k_3)$. Since $(R_\theta T)^{-1}$ is the frame run backward, the theorem says the frame read first is the CPT image of the frame run backward. Its reading, antimatter as matter run backward in time with the order of read and travel as time's direction, is Identification 3.3.
+
+\begin{theorem}[2.10 (The corners are still)] \mkproved
+% {#thm:2.10} lean: NuWeakRead.corner_frame; uses: def:1.13
+At each corner momentum $k(b)$ the frame acts as a sign $\pm 1$ with no turn.
+The eight corners of the zone are the frame's still points.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.23).
+
+The eight corners and their seven doublers are Nielsen and Ninomiya's count (1981; Karsten and Smit 1981), a convergent finding in form.
+
+\begin{theorem}[2.11 (Sixteen)] \mkproved
+% {#thm:2.11} lean: StraightLine.step6_sixteen; uses: def:1.12, def:1.11
+Exactly 16 of the 32 words are allowed. For each value of $w_1$ the allowed words number
+$1, 3, 3, 1$ by step count $m = 0, 1, 2, 3$. Over the allowed words $\sum 6Q = 0$, $\sum 12Y = 0$, $\sum (12Y)^3 = 0$,
+$\sum_{T_3 \neq 0} 12Y = 0$, and every other anomaly sum is zero.
+\end{theorem}
+
+\begin{proof}
+Enumeration of the 32 words.
+\end{proof}
+
+The five signs are Mohapatra and Sakita's (1980) and Wilczek and Zee's (1982), the five-bit code is Baez and Huerta's (2010), and the anomaly conditions fixing the sixteen's hypercharges are Geng and Marshak's (1989) and Minahan, Ramond and Warner's (1990): convergent findings.
+
+\begin{theorem}[2.12 (Squared charge)] \mkproved
+% {#thm:2.12} lean: Forced.squared_charge, Forced.dark_ratio_and_neutron; uses: def:1.12
+$\sum_{\text{allowed}} (6Q)^2 = 192$, so the sixteen carry $\sum Q^2 = 192/36 =
+16/3$.
+\end{theorem}
+
+\begin{proof}
+Enumeration.
+\end{proof}
+
+This trace with $\operatorname{tr} T_3^2 = 2$ gives $\sin^2\theta_W = 3/8$ (Georgi, Quinn and Weinberg 1974), a convergent finding.
+
+\begin{theorem}[2.13 (Thirty-six wells)] \mkproved
+% {#thm:2.13} lean: ConeCount.count_36, BeatNodes.orbit_sizes, BeatNodes.nodes_36, BeatNodes.nodes_are_nodes, BeatNodes.signs_14_22, BeatNodes.count_36_is_nodes, BeatNodesComplete.nodes_iff, BeatNodesComplete.nodes_complete
+The beat's nodes, the momenta where the beat is $\pm1$, fall in ten orbits of
+sizes $1, 6, 6, 3, 3, 1, 4, 4, 4, 4$: 36 distinct momenta of the zone, at each of which the beat's half-trace is the
+orbit's sign, $+1$ at 14 and $-1$ at 22, and there is no other node in the zone: the beat has exactly 36 nodes.
+They are the beat's 36 wells.
+\end{theorem}
+
+\begin{proof}
+The half-trace at each listed momentum is computed from the beat's half-trace formula; the sizes and the sum are counts. For completeness, the three frames' real parts are all $c_1c_2c_3$; a beat equal to $\pm1$ forces three polynomial equations in the cosines, which have finitely many solutions on $[-1,1]^3$ (8 at $+1$, 10 at $-1$), and the half-trace excludes every sign choice outside the 36.
+\end{proof}
+
+\begin{theorem}[2.14 (The gauge group)] \mkproved
+% {#thm:2.14} lean: EndToEndGroup.link_gauge_group, GaugeCandidates.link_14_candidates, GaugeCandidates.candidates_exactly, GaugeCandidates.candidates_nodup
+Of 132 candidate groups and representations, exactly 4 are consistent: SO(10) on
+the $16$ and its conjugate, $E_6$ on the $27$ and its conjugate. Each holds a generation.
+The 132 are exactly the irreducible representations of dimension 2 to 32 of the thirty compact simple Lie algebras of
+rank at most 8, each listed once.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.27). The list of 132 is a definition of the checked statement: it is exactly the searched set.
+
+That SO(10) and $E_6$ are the anomaly-free groups with complex representations holding a generation is Georgi and Glashow's (1972), Georgi's (1975), Fritzsch and Minkowski's (1975) and Gürsey, Ramond and Sikivie's (1976); the search returns them, a convergent finding.
+
+\begin{lemma}[2.15 (The price's coefficient)] \mkproved
+% {#lemma:2.15} lean: KeptLeak.kept_W_one, EndToEndShort.coefficient, EndToEndShort.price_form
+$-4 + 4/9 = -32/9$; $-80/9 + 8 - 8/3 = -32/9$; $\tfrac32 \cdot \tfrac{32}{9} =
+\tfrac{16}{3}$ and $\tfrac{16/3}{24\pi^2} = \tfrac{2}{9\pi^2}$; and
+\[\frac{2}{9\pi^2}\ln 3 - \frac{1}{24\pi^2} = \frac{16\ln 3 - 3}{72\pi^2}.\]
+\end{lemma}
+
+\begin{proof}
+Arithmetic over $\mathbb Q(\pi, \ln 3)$.
+\end{proof}
+
+What the arithmetic computes. Light's speed runs with scale through the massless cones of a \emph{carrier} (the walk with its read placed in the frame, on which light and the charged particles are computed) with one read a frame: the zone's origin and its seven other corners (Theorem 2.10). A cone of sign $s$ (the frame's sign there) and velocity matrix $V$, with $G = V^{\mathsf T} V$, has weights $e = \langle G_{jj} \rangle / |\det V|$ and $b = \langle G_{jj} G_{aa} - G_{ja}^2 \rangle / |\det V|$, averages over the six ordered pairs of distinct axes $(j, a)$, and with light at speed $c$ it weighs $s\,(c\,e - b/c)$. The cones' values are computed from their velocity matrices: the origin $s = +1$, $e = b = 1$; the three corners $\pi e_a$, $s = -1$, $e = 11/3$, $b = 19/27$; the three corners $(\pi, \pi, 0)$ and their turns, $s = +1$, $e = 3$, $b = 1/3$; the corner $(\pi, \pi, \pi)$, $s = -1$, $e = 3$, $b = 1/3$. So $\sum s e = -4$ and $\sum s b = -4/9$, and at light's speed $c = 1$ the total weight is $-4 + 4/9 = -32/9$. The origin weighs $1 - 1 = 0$, so the seven corners carry all of it: $3 \cdot (-1)(11/3 - 19/27) + 3 \cdot (3 - 1/3) - (3 - 1/3) = -80/9 + 8 - 8/3$. With the supersymmetric partners the running is $3/2$ of it, and over $24\pi^2$ that is the coefficient $2/(9\pi^2)$; the closed form proposed for the price is Conjecture 2.32.
+
+\begin{lemma}[2.16 (The neutrino rule's values)] \mkproved
+% {#lemma:2.16} lean: Locks.ruleMass, Locks.rule_lightest, Locks.rule_second, Locks.rule_third, Locks.gapRatio_bounds
+The rule $m(v) = 4/(1 - v)^2$ gives $m(-1) = 1$, $m(0) = 4$ and
+$m(1/\sqrt 3) = 12 + 6\sqrt 3$, and the gap ratio $\big((12 + 6\sqrt 3)^2 - 1\big)/15$ lies strictly between $33.36$ and
+$33.362$.
+\end{lemma}
+
+\begin{proof}
+Evaluation, and interval bounds on $\sqrt 3$.
+\end{proof}
+
+The rule gives a pattern moving at velocity component $v$ along the line of a read moving at light's speed the mass $4/(1 - v)^2$, in units where the pattern moving against the read at light's speed has mass one. The frame's returning modes on the 32-site grid move along an axis with components $\pm 1$ (periods 8, 16 and 32), $\pm 1/\sqrt 3$ (periods 3 and 6) and $0$ (period 4, at rest), by the census of returns of the series' first paper. The row $v = +1$ has $1 - v = 0$: the read never leaves it, and it is the heavy state. The three points of the lemma are the lightest pattern, moving against the read at light's speed ($v = -1$), the pattern at rest along the read's line ($v = 0$), and the pattern of period 3 or 6 moving with the read ($v = 1/\sqrt 3$). That the third light state is the one moving with the read, and not the one at $v = -1/\sqrt 3$ (which would give $12 - 6\sqrt 3$ and a gap ratio between $0.10$ and $0.11$), is part of Identification 3.7.
+
+\begin{lemma}[2.17 (The cell and its two portions)] \mkproved
+% {#lemma:2.17} lean: StraightLine.step11_cell_and_two_portions
+A cell of width $w(k) = 2\sqrt k$ Planck lengths holds $k$ nats,
+$w(k)^2/4 = k$; a cell two wide holds one, and only that width does: $l^2/4 = 1 \iff l = 2$ for $l > 0$. For $l, G > 0$,
+$\frac{3}{8\pi G l^2} \cdot \frac{4\pi l^3}{3} = \frac{1}{2\pi l} \cdot \frac{\pi l^2}{G}$. A carried core and a closed
+portion read together are closed.
+\end{lemma}
+
+\begin{proof}
+The first three are algebra. For the last, let $T$ be the beat: $s$ held means $s \circ T = s$, and $o$ closed means $o \circ T = h \circ o$ for some $h$; then $(s, o) \circ T = (\mathrm{id} \times h) \circ (s, o)$.
+\end{proof}
+
+The area quantum $4\ln k$ with $k$ whole is Bekenstein and Mukhanov's (1995), its one-bit case 't Hooft's (1993), and the horizon's energy as temperature times entropy is Cai and Kim's route (2005): convergent findings.
+
+\begin{theorem}[2.18 (Relational closure)] \mkproved
+% {#thm:2.18} lean: RelationalEndToEnd.relational_closure_witness, RelationalEndToEnd.cyclic_invariant, RelationalEndToEnd.cyclic_minimal, RelationalEndToEnd.cyclic_reversible, RelationalEndToEnd.polar_link_covariant, RelationalEndToEnd.frame_boundary_schedule_one_class, RelationalEndToEnd.stationary_mixing_requires_distinct_reductions, RelationalEndToEnd.rank_one_no_CP, RelationalEndToEnd.heavyDoublet_comm_det
+Let $T$ be an evolution on a finite-dimensional space, $P$ the projection onto
+the retained one-body space and $Q = 1 - P$. (A1) A discarded state that returns to view witnesses that the one-body
+projection is not closed: $P T Q \neq 0$. (A2) The cyclic hull of the retained space is the least invariant extension,
+and on a finite dimension with injective evolution it is reversible. (A3) Projected links between neighbouring closed
+subspaces transform covariantly, with covariant polar factor. (A4) On the external one-body idealisation any
+frame-boundary schedule stays in one class, stationary mixing requires distinct word reductions, and rank-one and
+heavy-doublet forms give zero three-family CP.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.31).
+
+The commutator criterion for CP is Jarlskog's (1985); the projection methods are exact lumpability (Kemeny and Snell 1960) and the projection of Zwanzig (1960) and Mori (1965); a cyclic generation symmetry giving no mixing is Low and Volkas's (2003), a convergent finding.
+
+\begin{theorem}[2.19 (Interior strata)] \mkproved
+% {#thm:2.19} lean: RelationalEndToEnd.interior_strata; uses: thm:2.2
+In every frame, steps 1 and 4 sit at sites with one odd coordinate and steps 2 and
+3 at sites with two: edge middles and face middles.
+\end{theorem}
+
+\begin{proof}
+A finite computation of $\operatorname{odd}(p(5r + i))$.
+\end{proof}
+
+\begin{lemma}[2.20 (A kick proportional to the mode is a turn)] \mkproved
+% {#lemma:2.20} lean: ForcedThree.kick_proportional_is_turn
+For a family of turns whose angles add (Lemma 2.4), the
+frame at momenta $(m_1 k_1, m_2 k_2, m_3 k_3)$ equals the frame at $(k_1, k_2, k_3)$ driven by whole steps
+$(m_1, m_2, m_3)$, in which every step along axis $a$ is the turn applied $m_a$ times.
+\end{lemma}
+
+\begin{proof}
+Angles that add turn $m$ steps of angle $\theta$ into one of angle $m\theta$, factor by factor.
+\end{proof}
+
+\begin{lemma}[2.21 (The factor 27)] \mkproved
+% {#lemma:2.21} lean: OneSpeed.exchange_forces_27
+For real $f, B, x, D$ with $B > 0$ and $x, D \neq 0$,
+$\frac{f}{3B}\cdot\frac{x}{D} = \frac{9}{B}\cdot\frac{x}{D}$ if and only if $f = 27$.
+\end{lemma}
+
+\begin{proof}
+Cancel the nonzero factor $x/(BD)$: $f/3 = 9$.
+\end{proof}
+
+What the equivalence compares. In the electron's one-loop price, the loop of the photino and the selectron has, at fixed loop momentum $l$ and external momentum $p$, the local identity part $\frac{f}{3B}\cdot\frac{x}{D}$, where $B = |l - p|$ is the selectron line's momentum, $x$ and $\rho$ are the loop's two integration variables with $D = x^2 + \rho^2$, and $f$ is the count of placements of the read on the loop. The gauge loop with its two lines exchanged ($|l| \to |l - p|$) has the local part $\frac{9}{B}\cdot\frac{x}{D}$. The two loops agree exactly when $f = 27$.
+
+\begin{lemma}[2.22 (One strength cannot serve both the ripples and charm over top)] \mkproved
+% {#lemma:2.22} lean: HandTwoRowsPremised.hand_two_rows_of_measured, HandTwoRowsPremised.hand_two_rows_recovered, EndToEnd.hand_two_rows
+For all reals $\nu, c_t, x_0$ with
+$\nu = 0.5129$, $c_t = 1.88\times10^{-4}$ and $x_0 = 0.0213699295377$, writing $\epsilon(t) = \nu/(2t)$ and
+$X = \tfrac{3}{16} x_0$: $21 c_t < X < 22 c_t$; for every $t > 21{,}330$, $\epsilon(t) < 1.21 \times 10^{-5}$; and
+$15 \cdot 1.21 \times 10^{-5} < c_t$; so no strength at most $\epsilon(t)$, $t > 21{,}330$, equals $c_t$:
+one strength cannot serve both the ripples and charm over top.
+\end{lemma}
+
+\begin{proof}
+Numerical inequalities between the premises' values.
+\end{proof}
+
+The three numbers are computed on the walk and enter as named premises: $\nu$, the rate at which the read's place moves from one class of the three copies to the next, so that at strength $\epsilon$ it moves once every $\nu/\epsilon$ frames; $c_t$, the turn the measured ratio of the charm and top masses asks of the light families' mass form; $x_0$, the electron's one-loop price on the first-order carrier, whose share $3/16$ is light's. $\epsilon(t)$ is the strength at which the place's last move falls at frame $t$; the early sky's ripples date that move to frame $2.140 \times 10^4$, so $t > 21{,}330$. The bound $1.21 \times 10^{-5}$ and the frame $21{,}330$ are derived windows, not measured numbers.
+
+\begin{theorem}[2.23 (The compounded leak)] \mkproved
+% {#thm:2.23} lean: CompoundKeep.Kb_zero_iff
+For a strength $\lambda \in (0, 1]$ and a momentum $k$, let each step $s$ of
+the beat, of size $n_s$ along axis $a_s$ (the list of fifteen after Definition 1.6), leak
+$p_s(k) = \tfrac23 \sin^2(n_s k_{a_s}/2)$, and let the compounded leak be
+\[K_\lambda(k) = 1 - \prod_{s=1}^{15} \big(1 - \lambda\, p_s(k)\big).\]
+Then $K_\lambda(k) = 0$ if and only if $\cos k_a = 1$ for each $a$: at the origin and nowhere else.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.36). Each factor lies in $[1/3, 1]$, so the product is $1$ exactly when every $p_s = 0$.
+
+A step of the walk along axis $a$ of size $n$ turns the spin by the half-angle $n k_a/2$; a read along the spin's own direction after it finds it gone with weight $(1 - \sigma^2)\sin^2(n k_a/2)$, where $\sigma$ is the spin's component along the step's axis, and on the colour axis every $\sigma^2 = 1/3$. The beat's keep is the product of its fifteen steps' keeps, and $K_\lambda$ is the beat's leak at read strength $\lambda$: the carrier's mass. The theorem says light is the only massless thing on it, at every strength.
+
+The product of survival weights is Misra and Sudarshan's (1977), and a mass term zero at the zone's origin alone is Wilson's (1974): a convergent finding in form.
+
+\begin{lemma}[2.24 (A longitudinal link keeps the spectrum)] \mkproved
+% {#lemma:2.24} lean: LinkRead.spectrum_kept, LinkRead.dress
+For $g$ with no zero entry, let $D_g = \operatorname{diag}(g)$
+and $\tilde M = D_g M D_g^{-1}$. Then $\det(z - \tilde W \tilde R) = \det(z - W R)$ for all $z$.
+\end{lemma}
+
+\begin{proof}
+$\tilde W \tilde R = D_g (W R) D_g^{-1}$, and similar matrices have one characteristic polynomial.
+\end{proof}
+
+A longitudinal link puts the phase $g(x)/g(y)$ on the step from $y$ to $x$, a change of each site's own phase; with $W$ the travel and $R$ the read, the lemma says it moves nothing in the beat's spectrum.
+
+\begin{corollary}[2.25 (The core)] \mkproved
+% {#cor:2.25} lean: ShortChain2.chain_core, ShortChain2.CoreProp, ChainPremised.short_chain_of_measured; uses: thm:2.1, thm:2.2, thm:2.3, lemma:2.4, thm:2.5, thm:2.6, thm:2.7, lemma:2.8, thm:2.9, thm:2.10, thm:2.11, thm:2.12, thm:2.13, thm:2.14, lemma:2.15, lemma:2.16, lemma:2.17, thm:2.18, thm:2.19, lemma:2.20, lemma:2.21, lemma:2.22, thm:2.23, lemma:2.24
+Results 2.1 to 2.24 hold together with no hypothesis: one checked statement of 37
+conjuncts. A second checked form takes the four computed rows of Computation C.2 and the three values of Section 2.4 as
+named hypotheses and gives the longer statement that adds them.
+\end{corollary}
+
+Left out of the core as restatements: the three turns' overlap, $p(15) = 6$, the bare count of sixteen, and the squared charge on a second table of the words.
+
+\subsection{The local state}
+
+\begin{proposition}[2.26 (Counting a cell)] \mkproved
+% {#prop:2.26} lean: LocalState.CellIdx, LocalState.card_cell_oneWord, LocalState.IndexRule, LocalState.card_labelled, LocalState.card_multiset, LocalState.card_exclusion, LocalStateWords.card_words, LocalStateWords.table_words_typed, LocalStateWords.table_words_sector
+A cell holds a set of up to three walkers. Its statistics, labelled, fermionic
+or bosonic, are defined and counted; under exclusion the count is $\binom{|C|}{N}$, zero for $N > |C|$. The cells of
+several words, $[1,1]$, $[2,1]$ and $[1,1,1]$, are typed state spaces of the counted sizes, and their exchange-sign
+sectors have the multiset or exclusion ranks.
+\end{proposition}
+
+\begin{proof}
+Labelled states are functions, bosonic states multisets, fermionic states subsets of size $N$.
+\end{proof}
+
+\begin{theorem}[2.27 (The kept reader is needed)] \mkproved
+% {#thm:2.27} lean: LocalState.walker_kept_not_divisible_walk, LocalState.site_kept_not_divisible_walk; uses: def:1.9
+At each of the three classes of read operator, on the walk's cell with
+the walk's travel, at $N = 1, 2, 3$, the kept beat leaves the retained view different from the fresh channel. The same
+holds for site readers.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.40); one witness for each statement.
+
+The fresh channel is divisible in the sense of Rivas, Huelga and Plenio (2010); the kept beat is not.
+
+\begin{theorem}[2.28 (Shared readers)] \mkproved
+% {#thm:2.28} lean: LocalState.site_walk_not_lone; uses: def:1.9
+Readers shared at a site leave the set in a state private readers do not.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.41).
+
+\begin{theorem}[2.29 (Three see what pairs do not)] \mkproved
+% {#thm:2.29} lean: LocalState.walker_joint_triple_sees, LocalState.site_joint_triple_sees, LocalState.JointSeesW, LocalState.rhoPar, LocalState.rhoJ5; uses: def:1.9; convergent: CIRISOntology:Core.Third.pairwise_blind_to_parity, CIRISOntology:Core.Third.third_sees_parity
+At each class of read operator and in each sector, three occupants of a
+cell have two states, positive and of trace one, whose marginals on every pair are equal and whose readers, kept across
+the beat, hold different records. The same holds for site readers. For the read on the spin and on the walk at one place,
+the two states are the even and the odd parity mixtures of the three occupants' bits: they differ only in the parity of
+all three. For the read on the walk at every place, they are the two GHZ-like states $|f\rangle \pm |h\rangle$, which
+differ only in the sign of their three-body coherence.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.42). Its simplest case is the three-coin state: two fair coins and a third set to their parity, where every pair is independent and all three together follow the rule. That case is machine-checked in CIRISOntology, a convergent finding; Peirce placed such pattern, his Thirdness, beyond any pairwise account. At the third class the pair is of Greenberger, Horne and Zeilinger's form (1989), the family Linden, Popescu and Wootters (2002) found not fixed by its two-party marginals.
+
+\begin{proposition}[2.30 (The per-walker beat)] \mkproved
+% {#prop:2.30} lean: LocalState.walker_walk_is_lone; uses: def:1.9
+For every travel, the per-walker beat is the lone walker's, repeated.
+\end{proposition}
+
+\emph{Proof:} formally verified (F.43).
+
+\begin{theorem}[2.31 (The minus sector)] \mkproved
+% {#thm:2.31} lean: LocalState.walker_kept_not_divisible_minus_two, LocalState.walker_kept_not_divisible_minus_three, LocalState.walker_kept_not_divisible_le, LocalState.walker_minus_two_fine_sizes; uses: thm:2.27
+Per walker at $N = 2$ in the minus sector, on the coherence the kept reader gives
+$0$ and the fresh reader $-27/128$. The kept beat differs from the fresh channel per walker in the minus sector at
+$N = 2$, at $N = 3$, and for every $N \le 3$, with the sizes at which $N = 2$ separates.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.44).
+
+\begin{computation}[C.1 (The local state)] \mkcomputed
+% {#comp:C.1} run: conformance/unify/A9A_LOCAL_STATE_RESULTS.md; uses: thm:2.27, thm:2.28, thm:2.29, prop:2.30, prop:2.26
+The 31 statements registered for the local state of a cell, Proposition 2.26,
+Theorems 2.27 to 2.29 and 2.31 and Proposition 2.30, hold as registered: each is checked by the proof checker, each check
+was shown able to fail on a planted error, and a second program, written separately, agrees. They are existence
+statements at $\pi/12$ on a three-site ring model, each with one witness; nothing is measured on the engine.
+\end{computation}
+
+\subsection{Computed}
+
+\begin{computation}[C.2 (The third pattern takes with the read)] \mkcomputed
+% {#comp:C.2} run: conformance/unify/NU_DOSE1_RESULTS_A8.md; stake: conformance/unify/NU_DOSE1_STAKE.md; lean: ShortChain2.chain_measured, NuThirdRead.takes_with; uses: thm:2.6
+At a frame's third of the bit the walk takes the third
+pattern that moves with the read. On one frame repeated with a fresh reader each frame, at the two strengths that make a
+frame's third of the bit (a third of the turn and a third of the weight), the difference of what the read takes from the
+two members of the third orbit of Lemma 2.16 is $\Delta_3 = -1.5537 \times 10^{-6}$ and $-5.5790 \times 10^{-6}$, against
+bars near $10^{-13}$; the registered computation, in its final revision, was read twice, byte for byte equal. The core's
+longer form carries these rows as computed numbers; no theorem grounds them beyond the carried rows.
+\end{computation}
+
+\begin{computation}[C.3 (The price)] \mkcomputed
+% {#comp:C.3} source: conformance/unify/LORENTZ3C_ROUTE_R.md, conformance/unify/END_TO_END_SHORT_2.md; uses: lemma:2.15
+An interacting particle on the beat slows by $0.0205139$ per unit of coupling, alike
+on the three directions to seven figures, converged over six resolutions. It enters no conjunct of the core.
+\end{computation}
+
+The problem, a lattice with interactions slowing a particle against light by an amount that does not shrink with the cell, is Collins, Perez, Sudarsky, Urrutia and Vucetich's (2004); the value on this walk is a new evaluation.
+
+\begin{conjecture}[2.32 (The price's closed form)] \mkopen
+% {#conj:2.32} stake: conformance/unify/PRICE_FORM2_STAKE.md; uses: lemma:2.15, comp:C.3, id:3.12; test: the registered computation of the price at 1e-6
+The price of Computation C.3 is $(16\ln 3 - 3)/(72\pi^2) = 0.0205144$,
+the coefficient $32/9$ of Lemma 2.15 with $\ln 3$. The computed $0.0205139$ lies within the sixth resolution's error of
+it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its
+error from $32/9$.
+\end{conjecture}
+
+\begin{remark}[2.33 (Registered checks of the instrument)]
+% {#rem:2.33} stake: conformance/omega/HELD_READS2_STAKE.md, conformance/omega/READ1_STAKE.md, conformance/unify/BANDPRICE_DIAL1_STAKE.md, conformance/unify/CELL1B_STAKE.md, conformance/unify/CELL_BEAT3_STAKE.md, conformance/unify/HAND3_STAKE.md, conformance/unify/JOIN_RATE2_STAKE.md, conformance/unify/LORENTZ3D_STAKE.md, conformance/unify/WEAK1_STAKE.md, conformance/unify/WEAK1B_STAKE.md, conformance/unify/WORLDS_CENSUS1_STAKE.md, engine/kernel/KBENCH1_STAKE.md, conformance/omega/BELL1_STAKE.md, conformance/unify/WORD_COST1_STAKE.md, conformance/unify/WORD_COST2_STAKE.md, conformance/unify/WORD_COST3_STAKE.md
+Beside the conjecture, twelve registered checks of the walk and
+its engine wait to be read, each with its own outcomes written before the run: a held state on the spinor and the
+momentum the read exchanges with it; which traced rule yields the read; the band price under a drive along one
+direction; the boson weights of the species total; the wall held by a pump equal to the turn; light's response on the
+beat with the read in the loop; the reader's rate at the join (Prediction 5.26) and the one $\tan\beta$ it gives; the partners on the beat
+with light on its first band; that the reversal amplitude carries $SU(2) \times U(1)$ charge, and the two readings of it
+that need a different setting of the instrument; the census of the 2,048 cuts of the beat; and the hand-written kernel
+against its reference, tier by tier. Four more are sealed: how non-local the walk is, in correlation and in reach; the
+cost of a word, of a word as its squared charge, and of a closed set read as one group. These test the walk and its
+engine, not nature, and are not predictions. Appendix P lists each with its date and commit.
+\end{remark}
+
+\subsection{One adopted principle: a record is written whole}
+
+Every value of Sections 1 to 2.3 follows from the definitions, or is computed. Three values in this paper follow from one further principle, which is adopted, stated here, and carried in the checked statements as a named hypothesis: \emph{a record is written whole into its cell, at every scale.} The read writes one bit whole into one cell (Theorem 2.6); the step holds one word counted whole (Lemma 2.17 and Prediction 5.24). From the principle the three values below are derived in Lean 4; the principle fixes which derivation the paper uses, and no number in them is chosen. No number anywhere in the paper is set by hand; the principle is the one statement beyond the definitions.
+
+\begin{ruling}[2.34 (The share of one act)] \mkruled
+% {#rul:2.34} lean: EndToEnd.Ruled, ShortChain2.chain_ruled; source: conformance/unify/FORCE_WHOLE.md
+$4\pi/g^2 = 8\pi$. A turn by an angle proportional to the charge, then the
+read, takes a word with chance $g^2 q^2$ at first order. If the force's act writes the step whole (the principle: eight
+words of charge $1/2$, each taken with that chance, fill the step's $\ln 16$), then $g^2 = 1/2$ and $4\pi/g^2 = 8\pi$ at
+the cell. With the sixteen one multiplet above the meeting scale, the value is carried there without running.
+\end{ruling}
+
+The value $1/\alpha_U = 8\pi$ at the meeting scale is Pronin and Stepanyantz's (1998), reached another way: a convergent finding.
+
+\begin{ruling}[2.35 (Light's coupling)] \mkruled
+% {#rul:2.35} lean: ForceWhole.light_whole; source: conformance/unify/FORCE_WHOLE.md
+$3/16$. Light takes a word with chance $e^2 Q^2$; if light's act on the complete
+sixteen takes one whole (the principle), then $e^2 \sum Q^2 = 1$, and with $\sum Q^2 = 16/3$ (Theorem 2.12),
+$e^2 = 3/16 = \tfrac12 \cdot \tfrac38$.
+\end{ruling}
+
+\begin{ruling}[2.36 (The first frame's fill)] \mkruled
+% {#rul:2.36} lean: EndToEnd.fill_ruled; source: conformance/omega/FIRST_FILL_RATE_NOTE.md; uses: thm:2.7
+$1, 2/3, 1/3$. The heaviest state's occupation is a record; by the
+principle the first frame writes it in thirds and whole at frame 9, so its deficit on the first three frames of three is
+$1, 2/3, 1/3$: the thirds of Theorem 2.7.
+\end{ruling}
+
+\begin{remark}[2.37 (Thermal gravitons from the first frame)]
+% {#rem:2.37} source: conformance/unify/END_TO_END_SHORT_2.md, conformance/omega/FIRST_HEAT2_RESULTS_PART2.md
+The first frame, computed on the engine as a hot start, leaves
+thermal gravitons today at $0.70$ K and extra radiation $\Delta N_{\text{eff}} = 0.0194$ (at $g_{*s} = 228.75$). No
+measurement that decides these values, and no result that would exclude them, is named; they are stated here as computed
+values, not as predictions, and are read against a measurement once a bound on $\Delta N_{\text{eff}}$ with a stated
+uncertainty is opened.
+\end{remark}
+
+\section{Identify: the twelve readings}
+
+Each reading names a mathematical object of sections 1 and 2 as a physical one. The core neither proves nor assumes it. Section 4 gives, for each, what is proved toward it.
+
+\begin{identification}[3.1 (Top speed is light)] \mkopen
+% {#id:3.1} uses: thm:2.1, thm:2.5; test: common cone on every species
+\emph{The mathematical object.} one cell a frame, Theorems 2.1 and 2.5 \\
+\emph{Named as.} the speed of light (the walk and its bound: Cedzich, Joye, Werner and Werner 2025, a convergent finding) \\
+\emph{The test that would confirm it.} one cone for every species, $Z_x Z_E = Z_B Z_t$, and the common speed against the causal bound
+\end{identification}
+
+\begin{identification}[3.2 (Thirds are charge)] \mkopen
+% {#id:3.2} uses: thm:2.7; test: conserved current and charged pole
+\emph{The mathematical object.} the orbit's shares $1/3, 2/3$, Theorem 2.7 \\
+\emph{Named as.} electric charge in units of the proton's (charge as a count over three: Harari 1979, Shupe 1979, a convergent finding) \\
+\emph{The test that would confirm it.} the conserved current normalised to the word charges, and its charged pole
+\end{identification}
+
+\begin{identification}[3.3 (Read first is antimatter)] \mkopen
+% {#id:3.3} uses: thm:2.9; test: CPT on the interacting walk
+\emph{The mathematical object.} the frame read before its travel, the CPT image of the frame run backward, Theorem 2.9 \\
+\emph{Named as.} antimatter, the particle run backward in time; the order of read and travel is the direction of time (Stueckelberg 1941, Feynman 1949: a convergent finding) \\
+\emph{The test that would confirm it.} the CPT map and its discarded-state witness on the interacting walk
+\end{identification}
+
+\begin{identification}[3.4 (Sixteen is a generation)] \mkopen
+% {#id:3.4} uses: thm:2.11, thm:2.14; test: the map of observables
+\emph{The mathematical object.} the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14 \\
+\emph{Named as.} one generation; the unified group (Wilczek and Zee 1982; Georgi 1975; Fritzsch and Minkowski 1975: a convergent finding) \\
+\emph{The test that would confirm it.} the interacting rule's sectors, and the map from physical observables to the sixteen
+\end{identification}
+
+\begin{identification}[3.5 (Corners are the price's coefficient)] \mkopen
+% {#id:3.5} uses: lemma:2.15; test: the price at 1e-6
+\emph{The mathematical object.} $-32/9$ with $3/2$, Lemma 2.15 \\
+\emph{Named as.} the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004) \\
+\emph{The test that would confirm it.} the registered computation of the price at $10^{-6}$ (Conjecture 2.32)
+\end{identification}
+
+\begin{identification}[3.6 (Copies are families)] \mkopen
+% {#id:3.6} uses: lemma:2.4; test: what breaks rank one
+\emph{The mathematical object.} the three copies, Lemma 2.4 \\
+\emph{Named as.} the three families (the democratic mass matrix: Harari, Haut and Weyers 1978, a convergent finding) \\
+\emph{The test that would confirm it.} what breaks rank one, and the second light scale (Prediction 5.13)
+\end{identification}
+
+\begin{identification}[3.7 (The rule is the neutrino masses)] \mkopen
+% {#id:3.7} uses: lemma:2.16; test: the rule's rows on the beat
+\emph{The mathematical object.} $1, 4, 12 + 6\sqrt 3$, Lemma 2.16 \\
+\emph{Named as.} the neutrino masses over the lightest (the link's scaling: Fardon, Nelson and Weiner 2004, a convergent finding) \\
+\emph{The test that would confirm it.} the rule's rows read on the beat, and the link $m_1 = \rho_\Lambda^{1/4}$
+\end{identification}
+
+\begin{identification}[3.8 (Orbits are nodes)] \mkproved
+% {#id:3.8} lean: BeatNodesComplete.nodes_iff, BeatNodesComplete.nodes_complete; uses: thm:2.13
+\emph{The mathematical object.} the ten orbits, Theorem 2.13 \\
+\emph{Named as.} the beat's nodes, so 36 counts its wells \\
+\emph{The test that would confirm it.} proved: the 36 are exactly the nodes
+\end{identification}
+
+\begin{identification}[3.9 (The share is the unified coupling)] \mkopen
+% {#id:3.9} uses: rul:2.34; test: the conversion from the cell to the meeting scale
+\emph{The mathematical object.} $4\pi/g^2 = 8\pi$ at the cell, Ruling 2.34 \\
+\emph{Named as.} $1/\alpha_U$ (Pronin and Stepanyantz 1998, a convergent finding) \\
+\emph{The test that would confirm it.} the conversion from the cell to the meeting scale
+\end{identification}
+
+\begin{identification}[3.10 (The walk's reader)] \mkopen
+% {#id:3.10} uses: def:1.10; test: the difference of the two prices on the reader's carrier
+\emph{The mathematical object.} one reader kept across the beat, turned at every step, Definition 1.10 \\
+\emph{Named as.} the read's reader \\
+\emph{The test that would confirm it.} the difference of light's price and the electron's on that reader's carrier, computed with the carriers as hypotheses
+\end{identification}
+
+\begin{identification}[3.11 (Origin words are leptons)] \mkopen
+% {#id:3.11} uses: thm:2.11; test: the carriers' reads at the origin
+\emph{The mathematical object.} the two words of the sixteen at the origin \\
+\emph{Named as.} the lepton doublet's \\
+\emph{The test that would confirm it.} the carriers' reads at the origin
+\end{identification}
+
+\begin{identification}[3.12 (Light is in the first band)] \mkopen
+% {#id:3.12} uses: thm:2.3; test: the gapless transverse pole
+\emph{The mathematical object.} the first band of the beat \\
+\emph{Named as.} light's band; the price from the beat alone \\
+\emph{The test that would confirm it.} the gapless transverse pole
+\end{identification}
+
+
+\begin{proposition}[3.13 (Readings beside the core)] \mkproved
+% {#prop:3.13} lean: ChainPremised.short_chain_read_of_measured, ShortChain2.Identifications; uses: cor:2.25
+The core's statement with the twelve readings of the table above
+taken as named hypotheses returns them beside Corollary 2.25 and uses none of them.
+\end{proposition}
+
+\section{Prove: what is proved toward each reading, and the test that decides it}
+
+Each reading of Section 3 in turn: what is proved toward it, then the test that decides it. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.8) and antimatter's step order (Theorems 4.6 and 4.7). Identification 3.8 is proved.
+
+\subsection{Top speed is light (Identification 3.1)}
+
+Proved: one cell a frame for every spin rule, sharp (Theorem 2.1), and the group speed at most one (Theorem 2.5). Toward one cone for every species:
+
+\begin{theorem}[4.1 (The cone within residuals)] \mkproved
+% {#thm:4.1} lean: ConeQuant.cone_within; run: conformance/unify/B16A_CONE_WITHIN_RESULTS.md
+Bounds on each species' cross, axis, symmetry, cyclic and reflection
+residuals put every species' matrix within $f_s$ of one $c^2 I$ with $c^2 = Z_B/Z_E$. Each of the five bounds is needed,
+four are tight, and the reflection term's largest checked ratio is $7/10$.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.51).
+
+\begin{proposition}[4.2 (The species set)] \mkproved
+% {#prop:4.2} lean: Species.species_card, Species.cone_sum_iff; run: conformance/unify/B14A_SPECIES_RESULTS.md; uses: thm:4.1
+The species set is declared with two members, the charged pole and the
+transverse pole, and later poles are added as a sum with the set unedited. Neither pole has been identified on the walk:
+the registered check of membership found no member filled.
+\end{proposition}
+
+\emph{Proof:} formally verified (F.52).
+
+\begin{proposition}[4.3 (Independent stiffness)] \mkproved
+% {#prop:4.3} lean: ContactEndToEnd.independent_stiffness; uses: thm:4.1
+For all $E_0, B_0$ and $v > 0$ there are $e, b > 0$ with $E_0 + e > 0$,
+$B_0 + b > 0$ and $(B_0 + b)/(E_0 + e) = v$. With the gauge action allowed its own electric and magnetic terms, the
+cone leaves $Z_B/Z_E$ free, so the gauge measurement is needed unless the gauge action is shown to be induced by the
+walk.
+\end{proposition}
+
+\begin{proof}
+Take $e = 1 + |E_0| + |B_0|/v$ and $b = v(E_0 + e) - B_0$. Then $E_0 + e \ge 1$, $b \ge v + |B_0| - B_0 \ge v > 0$, and $(B_0 + b)/(E_0 + e) = v$.
+\end{proof}
+
+Test: the common cone $Z_x Z_E = Z_B Z_t$ on every species, with the charged and transverse poles identified on the walk, and the common speed against the causal bound.
+
+\subsection{Thirds are charge (Identification 3.2)}
+
+Proved: a closed group of three holds exact thirds wherever the beat turns (Theorem 2.7), and:
+
+\begin{theorem}[4.4 (No lone third)] \mkproved
+% {#thm:4.4} lean: HeldPatterns.held_no_lone_third, Paid7.one_place_shares_27; uses: thm:2.7
+Every group of three holds exact thirds (Theorem 2.7), and no lone held pattern holds
+a third: for every held pattern on the eight-grid, $\operatorname{sh}(\cdot, 5) \neq 1/3$, $\operatorname{sh}(\cdot, 10)
+\neq 2/3$, and the same at every step where it is held; 0 of 108. The 36 patterns held at exactly one place take exactly
+27 distinct shares there.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.54).
+
+\begin{proposition}[4.5 (The origin does not turn)] \mkproved
+% {#prop:4.5} lean: Forced.origin_no_turn; uses: thm:2.7, thm:2.23
+$\Phi(k(0,0,0)) = 0$. With Theorem 2.23, the compounded leak is zero
+at the origin and nowhere else.
+\end{proposition}
+
+\begin{proof}
+At the origin every step's turn vanishes.
+\end{proof}
+
+Test: the conserved current of the interacting walk, normalised to the word charges, and its charged pole.
+
+\subsection{Read first is antimatter (Identification 3.3)}
+
+Proved: the walk's CPT map turns the frame run backward into the frame read first (Theorem 2.9), and:
+
+\begin{theorem}[4.6 (The adjoint order is antimatter's step order)] \mkproved
+% {#thm:4.6} lean: Read.read_order_adj, WalkCPT.cpt_travel; uses: thm:2.9
+For every travel $T$ with adjoint $T^\dagger$ and every
+read $R$, $\langle R T v, w \rangle = \langle v, T^\dagger R w \rangle$: $(RT)^\dagger = T^\dagger R$. The walk's CPT map
+keeps the travel.
+\end{theorem}
+
+\begin{proof}
+The read is symmetric, $\langle R u, w \rangle = \langle u, R w \rangle$; then move $T$ across.
+\end{proof}
+
+The time reverse of a channel, for a unital channel the adjoint, is Crooks's (2008), a convergent finding.
+
+\begin{theorem}[4.7 (Shares by step order)] \mkproved
+% {#thm:4.7} lean: Locks.antiparticle_frame; uses: thm:4.6
+The antiparticle's frame takes the shares in the opposite step order.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.57).
+
+With Theorem 4.6 this is Stueckelberg's (1941) and Feynman's (1949) antiparticle, a convergent finding.
+
+Test: the CPT map and its discarded-state witness on the interacting walk.
+
+\subsection{Sixteen is a generation (Identification 3.4)}
+
+Proved: sixteen allowed words with every anomaly sum zero (Theorem 2.11), and 4 consistent groups of 132, each holding a generation (Theorem 2.14). The three directions are alike on the beat (Theorem 2.3).
+
+The \emph{forced reading} sets each word's second weak bit to the beat bit read against whether the frame's cosine product is $-1$ at the word's corner (Theorem 4.12).
+
+\begin{theorem}[4.8 (One generation)] \mkproved
+% {#thm:4.8} lean: Forced.forced_is_generation; uses: thm:2.11, def:1.12
+The forced reading gives the sixteen exactly one Standard Model generation's weak
+isospins and hypercharges, with multiplicity.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.58).
+
+\begin{theorem}[4.9 (The reading is forced)] \mkproved
+% {#thm:4.9} lean: Forced.reading_forced_sm; uses: thm:4.8, thm:2.14
+Of the 65,536 assignments of the second weak bit, the only one giving a Standard
+Model generation is the forced one.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.59).
+
+It is a finite instance of the anomaly uniqueness of Geng and Marshak (1989) and Minahan, Ramond and Warner (1990), a convergent finding.
+
+Every registered statement about SO(10) holds as registered: the ten statements of Theorems 4.10 to 4.13. Their answers were known when they were registered, so this is a proof check, not forward evidence.
+
+\begin{computation}[C.4 (The registered check of the sixteen)] \mkcomputed
+% {#comp:C.4} run: conformance/unify/SO10_FORCED1_RESULTS.md; uses: thm:4.10, thm:4.11, thm:4.12, thm:4.13
+The ten registered statements, each checked by the proof checker; each check
+was shown able to fail on a planted error, and a second program, run forward and reversed, agrees.
+\end{computation}
+
+\begin{theorem}[4.10 (The sixteen is the known code)] \mkproved
+% {#thm:4.10} lean: SO10Forced.prefix_independent, SO10Forced.prefix_generation_one; uses: def:1.12
+The five-bit words, the one parity and the charges are inherited from
+Baez and Huerta's (2010) and Wilczek and Zee's (1982) code, after Mohapatra and Sakita (1980), and the code alone fixes
+the fifth bit up to complement for every one-to-one matching of the walk's sixteen states to the code's first four bits.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.60).
+
+\begin{theorem}[4.11 (2,592 matchings)] \mkproved
+% {#thm:4.11} lean: SO10Forced.all_maps_per_state, SO10Forced.orbit_iff_per_state, SO10Forced.per_state_match_in_class, SO10Stabiliser.matches_iff_mem_levelStab, SO10Stabiliser.levelStabEquiv, SO10Stabiliser.level_sizes, SO10Stabiliser.card_levelStab; uses: thm:4.10
+The charges leave 2,592 matchings of the $16!$: every reshuffling of states of equal
+charge. Each puts the fifth bit at the walk's quasi-energy, in the orientation the walk's computed placement gives. The charges do not fix the
+matching. The 2,592 are exactly the stabiliser of the charge assignment, the product of the symmetric groups on the
+seven charge levels, of sizes $1, 3, 3, 2, 3, 3, 1$: $2{,}592 = 1!\,3!\,3!\,2!\,3!\,3!\,1!$.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.61).
+
+\begin{theorem}[4.12 (Parity is the frame's cosine sign)] \mkproved
+% {#thm:4.12} lean: Forced.forced_iff_phase, Forced.odd_iff_phase; uses: def:1.12, def:1.13
+With the states at the corner momenta, a word is allowed exactly
+when its second weak bit is the beat read against whether $c(k(b)) = -1$ at its corner; a state is odd exactly when
+$c(k(b)) = -1$.
+\end{theorem}
+
+\begin{proof}
+$c(k(b)) = (-1)^{b_1 + b_2 + b_3}$, so the condition is the parity of Definition 1.12 written in bits.
+\end{proof}
+That the walk's sixteen states sit at the corner momenta is a computed placement, which the theorem takes as its hypothesis.
+
+\begin{theorem}[4.13 (Six symmetries)] \mkproved
+% {#thm:4.13} lean: SO10Forced.walk_compatible_six; uses: thm:4.10
+The walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.63).
+
+Test: the interacting rule's sectors, and the map from physical observables to the sixteen, which these theorems leave open.
+
+\subsection{Corners are the price's coefficient (Identification 3.5)}
+
+Proved: the seven corners' weight $-32/9$ and its arithmetic to the closed form (Lemma 2.15). Computed: the price $0.0205139$ (Computation C.3). Test: the registered computation of the price at $10^{-6}$ (Conjecture 2.32).
+
+\subsection{Copies are families (Identification 3.6)}
+
+Proved: a step of three cells gives three copies of every word (Lemma 2.4), and a kick proportional to the mode is a turn (Lemma 2.20). Toward what turns the walk:
+
+\begin{theorem}[4.14 (A contact applied once does not turn)] \mkproved
+% {#thm:4.14} lean: ContactTurn.meet_frame_turn_iff, ContactTurn.constant_kick_iff; run: conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md; uses: lemma:2.20
+A contact that is the identity at every place but one, or at
+every pair of places but the meeting places, applied once, does not put every mode it reaches in the driven frame's
+fibre.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.64).
+
+Test: what breaks rank one, and the second light scale (Prediction 5.13).
+
+\subsection{The rule is the neutrino masses (Identification 3.7)}
+
+Proved: the rule's values and the gap ratio (Lemma 2.16). Computed: at a frame's third of the bit the walk takes the third pattern that moves with the read (Computation C.2), and on the engine's reader it does again (Computation C.5). Test: the rule's rows read on the beat, where the three patterns move at $1$, $0.119$ and $1/3$ along the read, and the link $m_1 = \rho_\Lambda^{1/4}$.
+
+\subsection{Orbits are nodes (Identification 3.8)}
+
+Proved: the 36 listed momenta are exactly the beat's nodes (Theorem 2.13).
+
+\subsection{The share is the unified coupling (Identification 3.9)}
+
+Derived from the adopted principle: $4\pi/g^2 = 8\pi$ at the cell, carried to the meeting scale with the sixteen one multiplet (Ruling 2.34). Test: the conversion from the cell to the meeting scale.
+
+\subsection{The walk's reader (Identification 3.10)}
+
+Proved: thirds make the whole only on one kept reader (Theorem 2.6), and the kept reader is needed per walker and per site at every class (Theorem 2.27). With one read a frame the seven other corners stay massless at a third of light's speed; with the read inside the frame light is the only massless thing (Lemma 2.8 and Theorem 2.23). Computed:
+
+\begin{computation}[C.5 (The take on the engine's reader)] \mkcomputed
+% {#comp:C.5} run: conformance/unify/HOP_READ1_RESULTS.md; uses: def:1.10, thm:2.6
+On the engine's reader the walk takes the third pattern that
+moves with the read by $1.12 \times 10^{-3}$ a beat, against a bar of $2.9 \times 10^{-12}$, as registered beforehand;
+read twice, byte for byte equal.
+\end{computation}
+
+\begin{computation}[C.6 (The meeting at the engine's cadence)] \mkcomputed
+% {#comp:C.6} run: conformance/unify/A9B_ENCOUNTER1_RESULTS.md; stake: conformance/unify/A9B_ENCOUNTER1_STAKE.md; uses: def:1.10, thm:2.27, thm:2.29
+On the box $\mathbb Z_3^3$ with the engine's reader,
+fifteen steps at $\pi/60$ a step, the kept reader's state differs from a fresh reader after every step and from one read
+a frame at 52 of the 52 lone starts with $k \neq 0$. Two walkers under one meeting rule, fixed before computing, hold a
+joint at 17 of 17 product starts, and their two readers record it: exactly, in $\mathbb Q(\zeta_{120})$, the joint of
+the pair's state $J_1 = 1.52418135833546504030 \times 10^{-2}$ at input 5 and the joint of the two readers' record
+$J_2 = 5.46785637931058549809 \times 10^{-5}$ at input 10; every product description holds both at zero. With the
+step blind to spin, $J_2$ is zero at 17 of 17 while $J_1$ is not. Each of four other meeting times, at the crossing,
+once a frame, at the beat's end and in sequence, gives a different outcome at 17 of 17. Each check was shown able to fail
+on a planted error; three runs agree: the registered order, the reversed order, and a second program written blind from
+the registration.
+\end{computation}
+
+Test: the difference of light's price and the electron's on this reader's carrier, computed with the carriers as hypotheses.
+
+\subsection{Origin words are leptons (Identification 3.11)}
+
+Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.5). Test: the carriers' reads at the origin.
+
+\subsection{Light is in the first band (Identification 3.12)}
+
+Proved: the three directions are alike on the beat (Theorem 2.3). Test: the gapless transverse pole of the beat's first band.
+
+\subsection{Reproduction of the series' computations}
+
+\begin{computation}[C.7 (Replay)] \mkcomputed
+% {#comp:C.7} run: conformance/m1/REPLAY_RESULTS.md; source: conformance/m1/M1_STANDING.md, conformance/m1/iii_rate/CI_RUN_50491004804.log
+Every one of the 23 formal names that the series' first three papers cite resolves, builds
+and depends on the standard axioms or fewer. Of their 42 computations, 38 ran twice, every rerun equal to its first pass.
+The rate of the third paper's moving read reproduces its recorded output byte for byte on Linux in its default build, sha-256
+\texttt{6a828143.\allowbreak{}.\allowbreak{}.\allowbreak{}}; built with fused multiply-add or with the platform's mathematics library it does not, and on arm64 macOS
+it gives 1184 of 1296 modes, from one unit in the last place of the platform's sine at two arguments. Owed: formal
+statements for six results of the first two papers, and the first run of one of their computations.
+\end{computation}
+
+\section{Predict: what the walk says before nature is measured}
+
+A prediction here is a number the walk gives about nature that no measurement has decided, or one registered before the measurement that decides it. Each row gives the number, its freedom (none, or the one measured value it takes), the measurement that decides it and the result that kills it. The registrations the paper cites that are unread are sixteen frozen and seven sealed (Appendix P). Three of the sixteen are predictions about nature: the neutrino gaps (Predictions 5.1 to 5.3), the lattice's orientation (5.12) and the three families (5.13); three of the seven sealed are questions about the early sky (5.15). The other thirteen and four are registered checks of the walk and its engine, not predictions about nature: Conjecture 2.32 and Remark 2.33. Registrations and runs are in Appendices C and P.
+
+\subsection{Open: no measurement has decided it}
+
+\begin{prediction}[5.1 (Ratio of the two neutrino mass gaps, normal ordering)] \mkopen
+% {#pred:5.1} stake: conformance/omega/NU_GAPS1_STAKE.md; uses: lemma:2.16, id:3.7; test: the first result at 0.5 %
+\emph{Number.} $\Delta m^2_{31}/\Delta m^2_{21} = ((12 + 6\sqrt 3)^2 - 1)/15 = 33.3610$ \\
+\emph{Freedom.} none \\
+\emph{Decided by.} the first result stating the ratio at 0.5 \% or better \\
+\emph{Killed by.} that result more than three sigma from $33.3610$; or an established inverted ordering
+\end{prediction}
+
+\begin{prediction}[5.2 (The two gaps)] \mkopen
+% {#pred:5.2} stake: conformance/omega/NU_GAPS1_STAKE.md; uses: lemma:2.16
+\emph{Number.} $\Delta m^2_{21} = 15\, m_1^2 = 7.5291 \times 10^{-5}$ eV\textsuperscript{2}, $\Delta m^2_{31} = 500.415\, m_1^2 = 2.5118 \times 10^{-3}$ eV\textsuperscript{2} \\
+\emph{Freedom.} given $m_1 = 2.2404$ meV \\
+\emph{Decided by.} each gap at the same standard, read only after 5.1 survives \\
+\emph{Killed by.} either gap beyond three sigma
+\end{prediction}
+
+\begin{prediction}[5.3 (The neutrino ordering)] \mkopen
+% {#pred:5.3} stake: conformance/omega/NU_GAPS1_STAKE.md; uses: lemma:2.16
+\emph{Number.} normal \\
+\emph{Freedom.} none \\
+\emph{Decided by.} the ordering established \\
+\emph{Killed by.} inverted
+\end{prediction}
+
+\begin{prediction}[5.4 (The three neutrino masses and their sum)] \mkopen
+% {#pred:5.4} source: STEELMAN.md, papers/VI.md; uses: lemma:2.16, id:3.7
+\emph{Number.} $2.24$, $8.96$, $50.17$ meV; sum $61.37$ meV \\
+\emph{Freedom.} given $m_1 = \rho_\Lambda^{1/4}$, the measured horizon (Identification 3.7) \\
+\emph{Decided by.} a fit with the measured gaps held that resolves the $2.6$ meV between $61.37$ and $58.75$ meV \\
+\emph{Killed by.} the sum outside $60.6$ to $62.1$ meV at 5 sigma in each of two independent combinations of data
+\end{prediction}
+
+\begin{prediction}[5.5 (The neutrino is its own antiparticle)] \mkopen
+% {#pred:5.5} source: STEELMAN.md
+\emph{Number.} Majorana \\
+\emph{Freedom.} none \\
+\emph{Decided by.} a measurement that tells the neutrino from its antiparticle \\
+\emph{Killed by.} a neutrino shown to differ from its antiparticle
+\end{prediction}
+
+\begin{prediction}[5.6 (The proton)] \mkopen
+% {#pred:5.6} source: STEELMAN.md
+\emph{Number.} stable at tree level behind the wall, a boundary across a fifth direction \\
+\emph{Freedom.} none \\
+\emph{Decided by.} Hyper-Kamiokande, DUNE \\
+\emph{Killed by.} a sighting of proton decay
+\end{prediction}
+
+\begin{prediction}[5.7 (Primordial gravitational waves)] \mkopen
+% {#pred:5.7} source: STEELMAN.md, conformance/omega/FIRST_RIPPLES_NOTE.md
+\emph{Number.} $r$ below $10^{-6}$ (the prediction that can be tested); the first frame's computed value is $4.8 \times 10^{-73}$: no primordial B-modes at any reachable level \\
+\emph{Freedom.} none (a hot first frame, computed on the engine) \\
+\emph{Decided by.} LiteBIRD, CMB-S4 \\
+\emph{Killed by.} a detection, against the frame's start as written
+\end{prediction}
+
+\begin{prediction}[5.8 (Charge off the thirds)] \mkopen
+% {#pred:5.8} source: STEELMAN.md; uses: thm:2.7, thm:4.4
+\emph{Number.} only on things in motion, at one of 27 exact shares or the mean of two or three of them \\
+\emph{Freedom.} none \\
+\emph{Decided by.} fractional-charge searches \\
+\emph{Killed by.} a fractional charge at rest; a free particle of one colour at rest; a charge off the thirds in motion not among the shares
+\end{prediction}
+
+\begin{prediction}[5.9 (Dark energy)] \mkopen
+% {#pred:5.9} source: STEELMAN.md
+\emph{Number.} $w = -1$ \\
+\emph{Freedom.} none \\
+\emph{Decided by.} the equation of state over redshift \\
+\emph{Killed by.} an evolving $w$ at 5 sigma in each of two independent combinations of data (today $2.7$ to $3.2$ sigma)
+\end{prediction}
+
+\begin{prediction}[5.10 (Dark matter)] \mkopen
+% {#pred:5.10} source: STEELMAN.md; uses: thm:2.12
+\emph{Number.} the complete sixteen, $16/3$ of the baryons at every epoch; no direct-detection signal at any mass \\
+\emph{Freedom.} given $\eta$ \\
+\emph{Decided by.} direct-detection searches; the ratio at other epochs \\
+\emph{Killed by.} a direct-detection signal; a ratio that changes with epoch
+\end{prediction}
+
+\begin{prediction}[5.11 (The tau coupling at unification)] \mkopen
+% {#pred:5.11} source: STEELMAN.md
+\emph{Number.} $0.5673$ or above, at $\tan\beta$ near 49 \\
+\emph{Freedom.} given the engine's running \\
+\emph{Decided by.} a measured tau coupling at unification \\
+\emph{Killed by.} a measured value that excludes $0.5673$
+\end{prediction}
+
+\begin{prediction}[5.12 (The lattice's orientation)] \mkopen
+% {#pred:5.12} stake: conformance/omega/FRAME_ORIENT1_STAKE.md
+\emph{Number.} $\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components \\
+\emph{Freedom.} given the cell at the Planck length \\
+\emph{Decided by.} gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds \\
+\emph{Killed by.} registered beforehand: time of flight sets no bound at the Planck length ($\ell_* = 5.2 \times 10^7 \ell_P$), and the cosmic-ray thresholds, when read, exclude or constrain the cell
+\end{prediction}
+
+\begin{prediction}[5.13 (The three families)] \mkopen
+% {#pred:5.13} stake: conformance/unify/TURN_ONE2_STAKE.md; source: STEELMAN.md; uses: lemma:2.4, id:3.6
+\emph{Number.} three copies, one heavy; second light scale in the ratios $0.064813 : 0.52621 : 1$ \\
+\emph{Freedom.} none (Identification 3.6) \\
+\emph{Decided by.} the registered reading of the three light levels' ratios \\
+\emph{Killed by.} nothing in the walk breaks rank one (two families stay massless)
+\end{prediction}
+
+\begin{prediction}[5.14 (Superpartners)] \mkopen
+% {#pred:5.14} source: STEELMAN.md
+\emph{Number.} near $0.8$ to $2.8$ TeV, $\tan\beta$ near 49 \\
+\emph{Freedom.} given $\alpha_{em}$ \\
+\emph{Decided by.} collider searches \\
+\emph{Killed by.} shared with a smooth SO(10); not a test between frames
+\end{prediction}
+
+
+\textbf{Credits for the open predictions.} Prediction 5.4: the link $m_1 \sim \rho_\Lambda^{1/4}$ is Fardon, Nelson and Weiner's scaling (2004). Prediction 5.5: the Majorana neutrino is Majorana's (1937), its mass by the seesaw Minkowski's (1977) and Mohapatra and Senjanović's (1980). Prediction 5.6: the orbifold boundary with its vanishing couplings is Kawamura's (2001) and Hall and Nomura's (2001), and the $\mathbb Z_4^R$ that forbids the dimension-four terms is Lee, Raby, Ratz, Ross, Schieren, Schmidt-Hoberg and Vaudrevange's (2011). Prediction 5.9: dark energy as a vacuum quantity set by the horizon, with no new field, is Van Waerbeke and Zhitnitsky's (2025) as well; their density goes as $H$, the frame's as $H^2$. Prediction 5.11: third-family unification near $\tan\beta = 50$ is Ananthanarayan, Lazarides and Shafi's (1991) and Hall, Rattazzi and Sarid's (1994). Prediction 5.12: the first-order direction term of a one-pass walk, and a bound on the cell from it, are Mlodinow and Brun's (2025); the palindrome removes that term. Prediction 5.13: the democratic mass matrix and its breaking are Harari, Haut and Weyers's (1978) and Fritzsch's (1978). Prediction 5.14: Heinemeyer, Mondragon and Zoupanos (2008) find a light Higgs with coloured partners above $1.5$ TeV on a finite boundary, a close relative. Conjecture 2.32: the problem is Collins, Perez, Sudarsky, Urrutia and Vucetich's (2004). Each is a convergent finding except where called a close relative.
+
+\begin{prediction}[5.15 (The sealed questions about the early sky)] \mkopen
+% {#pred:5.15} stake: conformance/omega/RIPPLES1_STAKE.md, conformance/omega/RIPPLES2_STAKE.md, conformance/omega/RIPPLES3_STAKE.md; test: each sealed registration's own reading
+Sealed, by question only: which state at the walk's
+first frame carries the large-scale scalar spectrum, and with what slope; the ladder of ripples a tripling turn gives;
+the ladder under the doubling history the walk can carry.
+\end{prediction}
+
+\subsection{Compared with a measurement}
+
+\begin{prediction}[5.16 (Ratio of the neutrino gaps)] \mkcomputed
+% {#pred:5.16} stake: conformance/omega/NU_GAPS1_STAKE.md; source: conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md; uses: lemma:2.16
+\emph{Number.} $33.3610$ \\
+\emph{Freedom.} none \\
+\emph{Measured.} $33.45 \pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \pm 0.90$) \\
+\emph{As registered or reported.} consistent; the registration scores no hit below 0.5 \% precision
+\end{prediction}
+
+\begin{prediction}[5.17 (The two gaps)] \mkcomputed
+% {#pred:5.17} stake: conformance/omega/NU_GAPS1_STAKE.md; uses: lemma:2.16
+\emph{Number.} $7.529 \times 10^{-5}$, $2.5118 \times 10^{-3}$ eV\textsuperscript{2} \\
+\emph{Freedom.} given $m_1$ \\
+\emph{Measured.} $7.49 \pm 0.19$, $2.513 \pm 0.020$ \\
+\emph{As registered or reported.} the rule was found after these data: both fits count as zero
+\end{prediction}
+
+\begin{prediction}[5.18 (Dark matter over baryons)] \mkcomputed
+% {#pred:5.18} run: conformance/unify/WORD_COST_RESULTS.md; source: STEELMAN.md; uses: thm:2.12
+\emph{Number.} $16/3 = 5.333$ \\
+\emph{Freedom.} none \\
+\emph{Measured.} $5.364 \pm 0.065$ \\
+\emph{As registered or reported.} pull $-0.47$ (computed on the walk, $5.3333$)
+\end{prediction}
+
+\begin{prediction}[5.19 (The background universe from eta alone)] \mkcomputed
+% {#pred:5.19} source: conformance/unify/TABLE_ROWS1_NOTE.md, STEELMAN.md; uses: thm:2.12
+\emph{Number.} baryons $0.02232$, dark $0.11905$, matter $0.14137$, equality $1 + z = 3379$ \\
+\emph{Freedom.} given $\eta = 6.10 \times 10^{-10}$ \\
+\emph{Measured.} $0.02237(15)$, $0.1200(12)$, $0.1430(11)$, $3402(26)$ \\
+\emph{As registered or reported.} worked by hand after the measurement
+\end{prediction}
+
+\begin{prediction}[5.20 (The frame's cosmology as one point)] \mkcomputed
+% {#pred:5.20} run: conformance/unify/COSMO_POINT1_RESULTS.md
+\emph{Number.} 13 survey distances \\
+\emph{Freedom.} none \\
+\emph{Measured.} the survey's distances \\
+\emph{As registered or reported.} $p = 0.153$
+\end{prediction}
+
+\begin{prediction}[5.21 (One coupling)] \mkcomputed
+% {#pred:5.21} run: conformance/unify/TABLE_ROWS2_RESULTS.md
+\emph{Number.} $\sin^2\theta_W = 0.23165$, $\alpha_s = 0.11793$ \\
+\emph{Freedom.} given $\alpha_{em}$ at the meeting scale \\
+\emph{Measured.} $0.2312$; $0.1180 \pm 0.0009$ \\
+\emph{As registered or reported.} the engine's two-loop run, after the measurement
+\end{prediction}
+
+\begin{prediction}[5.22 (The Higgs)] \mkcomputed
+% {#pred:5.22} run: conformance/unify/HIGGS2_RESULTS.md
+\emph{Number.} $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error \\
+\emph{Freedom.} given the partner spectrum \\
+\emph{Measured.} $125.25$ GeV \\
+\emph{As registered or reported.} inside the range
+\end{prediction}
+
+\begin{prediction}[5.23 (The ripples' tilt)] \mkproved
+% {#pred:5.23} lean: RipplesTilt.window_ns; source: papers/VI.md
+\emph{Number.} $n_s = 0.9688$ ($0.9680$ bare) \\
+\emph{Freedom.} none \\
+\emph{Measured.} $0.9649 \pm 0.0042$ \\
+\emph{As registered or reported.} inside the measured range
+\end{prediction}
+
+\begin{prediction}[5.24 (The cell)] \mkproved
+% {#pred:5.24} lean: ClosedGroup.cell_of_sixteen; source: conformance/unify/CLOSED_GROUP.md; uses: lemma:2.17
+\emph{Number.} $4\sqrt{\ln 2}/3 = 1.110$ Planck lengths \\
+\emph{Freedom.} none \\
+\emph{Measured.} $1.08$ to $1.24$ \\
+\emph{As registered or reported.} inside the measured range (proved)
+\end{prediction}
+
+\begin{prediction}[5.25 (Dark energy's share today)] \mkcomputed
+% {#pred:5.25} run: conformance/omega/FRAME_DERIVE1_RESULTS.md; uses: lemma:2.17
+\emph{Number.} $(n/N)^2 = 0.685$ \\
+\emph{Freedom.} given the horizon $N$ in cells \\
+\emph{Measured.} $0.6849$ \\
+\emph{As registered or reported.} equal at the quoted digits
+\end{prediction}
+
+\begin{prediction}[5.26 (The join at rank one)] \mkcomputed
+% {#pred:5.26} run: conformance/unify/RANK_JOIN1_RESULTS.md; source: STEELMAN.md
+\emph{Number.} $104.6$ GeV Dirac mass \\
+\emph{Freedom.} none (registered) \\
+\emph{Measured.} the join, the Dirac mass at which the matter excess closes, on the walk's fixed point \\
+\emph{As registered or reported.} missed, on the high side; $181.0$ GeV closes it, a factor $1.731$. The factor $\sqrt 3 = 1.7321$ is the whole's coupling over one copy's, proved given that the coupling read at the join is one copy's, a statement adopted after the miss
+\end{prediction}
+
+\begin{prediction}[5.27 (The top at the join)] \mkcomputed
+% {#pred:5.27} run: conformance/unify/THIRD_JOIN1_RESULTS.md
+\emph{Number.} the top at the unified coupling $y_U = 1/\sqrt 3$, one share of three \\
+\emph{Freedom.} given $y_U = 1/\sqrt 3$ \\
+\emph{Measured.} the top mass \\
+\emph{As registered or reported.} met: the top lies on the measured one; the join closes at a cell of $1.275$ Planck lengths, wide of $1.110$, as registered
+\end{prediction}
+
+
+\textbf{Credits for the compared predictions.} Prediction 5.21: two-loop supersymmetric unification with a common threshold is Langacker and Polonsky's (1993). Prediction 5.22: a Higgs near $125$ GeV with coloured partners above $3$ TeV from third-family unification is Ajaib, Gogoladze, Shafi and Un's (2013). Prediction 5.23: the spectrum with the squared logarithm and $n_s = 1 - 2/N$ are Mukhanov and Chibisov's (1981) on Starobinsky's model (1980), with $N$ there the e-folds of inflation and here the count of scales. Prediction 5.24: the area quantum $4 \ln k$ is Bekenstein and Mukhanov's (1995). Prediction 5.25: the flat matter and $\Lambda$ solution is Carroll, Press and Turner's (1992). Prediction 5.26: that up-type Dirac couplings fall short of the matter excess is Branco, Gonzalez Felipe, Joaquim and Rebelo's (2002) and Akhmedov, Frigerio and Smirnov's (2003). Prediction 5.27: $\tan\beta$ near 50 from the top and the tau is Rattazzi, Sarid and Hall's (1994). Each is a convergent finding.
+
+The neutrino ratio is the one prediction registered before the measurement that decides it: on 6 December 2026, with the rule found after the measured gaps then known (Appendix P). Every other row of 5.2 was compared after the measurement was known.
+
+\clearpage
+\appendix
+
+% APPENDICES F, C, P, D: generated by node tools/evidence/graph.mjs --no-write --appendix papers/one_walk/one_walk.tex, pasted unedited between these two lines
+% END OF GENERATED APPENDICES
+
+\section*{Appendix W. The words}
+\addcontentsline{toc}{section}{Appendix W. The words}
+
+The words of this paper are those of the repository's glossary (\texttt{PHILOLOGY\_BACKPASS.\allowbreak{}md}: ``The words of the ground'' for read and reader, ``The words of the walk'', ``The words of the beat'' for antimatter, parity, generation, copy, family and gauge, ``The standing words'' for well). The table is copied from it, without its editorial column; it is not generated.
+
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.096\linewidth}p{0.442\linewidth}p{0.442\linewidth}@{}}
+\toprule
+word & what it meant before & what it names here \\
+\midrule
+\endhead
+walk & Old English \emph{wealcan}, to roll; by 1200, to go on foot; Pearson's random walk (1905); the quantum walk of Aharonov, Davidovich and Zagury (1993) & everything moves by steps, one cell at a time \\
+frame & Old English \emph{framian}, to make headway; a structure that holds a thing together & one step forward of everything, a travel and a read \\
+beat & Old English \emph{bēatan}, to strike; the stroke that marks time in music & three frames, the long step falling on each direction once \\
+hop & Old English \emph{hoppian}, to spring & one conditional shift of the walk \\
+step & Old English \emph{stæpe}, a pace & a frame is five steps, a beat fifteen \\
+turn & Latin \emph{tornare}, to round off on a lathe & the three directions moved one place \\
+mirror & Latin \emph{mirari}, to look at & the frame's steps, 1, 2, 3, 2, 1, are their own mirror image \\
+speed & Old English \emph{spēd}, success, getting on well & the top speed is one cell per frame \\
+bound & Old French \emph{bodne}, a boundary stone & nothing passes one cell per frame \\
+read & Old English \emph{r\={\ae}dan}, to counsel, to solve; Latin \emph{legere}, to gather & a meeting between a thing and what it sits in \\
+keep & Late Old English \emph{cēpan}, to seize, to hold; the innermost tower of a castle & what a read leaves whole along its axis \\
+reader & Old English \emph{r\={\ae}dere}, one who reads & the one that reads and the one being read: the kept two-state bit, turned by the same read that turns the thing it reads; kept across the beat \\
+axis & Latin \emph{axis}, the axle a wheel turns on & the one direction a read leaves alone \\
+travel & Old French \emph{travailler}, to toil & the half of the frame in which a thing works its way outward \\
+third & Old English \emph{þridda}, one part of three alike & one frame of the three before the read \\
+charge & Late Latin \emph{carricare}, to load a cart & where in the beat a thing is read \\
+colour & Latin \emph{color}, the surface a thing shows & which phase of the beat a quark rides \\
+phase & Greek \emph{phasis}, a showing; a face of the Moon & one of the three faces the beat shows in turn \\
+sequence & Latin \emph{sequi}, to follow & the order of the three phases; matter one order, antimatter the other \\
+antimatter & Greek \emph{anti}, against, and matter; Schuster (1898), Dirac (1928) & the frame read before its travel, $(RT)^\dagger = T^\dagger R$ \\
+parity & Latin \emph{paritas}, equality; evenness of a number; Wigner's left-right exchange (1927) & an even number of minus signs among a word's five bits \\
+generation & Latin \emph{generatio}, a begetting; one step of descent & the sixteen allowed words, one Standard Model set \\
+copy & Latin \emph{copia}, plenty; a transcript & the walk placed again on each of three classes of sites \\
+family & Latin \emph{familia}, the household & the three copies, read as nature's three families \\
+gauge & Old North French \emph{gauge}, a measuring rod; Weyl (1918) & the group of the rules: 4 of 132 candidates are consistent \\
+well & Old English \emph{wella}, a spring; a hollow a thing falls into & a node: eight on a frame, 36 on the beat \\
+word & five bits & three say which phases come before the read, two which beat; the code is Baez and Huerta's and Wilczek and Zee's \\
+bit & a piece bitten off; Tukey's binary digit (1947), Shannon's unit (1948) & one difference \\
+cell & Latin \emph{cella}, a small room; Hooke's rooms in cork (1665) & the smallest place \\
+node & Latin \emph{nodus}, a knot & a momentum where the walk's gap closes: eight on a frame, 36 on the beat \\
+price & Latin \emph{pretium}, worth & what an interacting particle pays in speed, $0.0205$ per unit of coupling \\
+return & Old French \emph{retorner}, to turn back & a pattern again exactly what it was \\
+light, matter & \emph{materia}, timber, building stuff & matter is what turns around and is read; light is what goes on unread \\
+record & Latin \emph{recordari}, to bring back to the heart & what is kept and can be brought back \\
+adjoint & Latin \emph{adiungere}, to join to & the read run backward \\
+class & Latin \emph{classis}, the divisions of the Roman people & every read over all axes and keeps, one kind of operation \\
+holon & Koestler (1967), Greek \emph{holos}, whole & a whole that is also a part \\
+\bottomrule
+\end{longtable}}
+
+The three-phase picture is the glossary's (``The picture at the centre: three phases''): three phases a third of a turn apart are three frames with the directions turned, a balanced load is one of each colour, and swapping two wires is the beat read backward. The picture says nothing about the speed of light.
+
+\section*{Afterword: what the universe is, and why}
+\addcontentsline{toc}{section}{Afterword: what the universe is, and why}
+
+\emph{This afterword is the telling; the numbered sections are the claims.}
+
+The walk came out of my work over the past year and a half on the ethics of AI alignment. The CIRIS Constitution sets one goal before all its rules, its Meta-Goal M-1, sustainable adaptive coherence; the CIRISOntology work asked what shared pattern is, the kind that lives only in the whole and that no look at the parts finds. Following those two questions down, to what coherence is and whether the world itself holds it, led to a walk of cells and frames. This afterword tells where the question came from and why it matters to me. It is origin and stance, in my voice; it is not a claim of the paper.
+
+\subsection*{I. Cells and Frames}
+
+Heraclitus had a name for the pattern things share: the Logos. It lives only in the whole. Here is its story, told from the smallest place up.
+
+Space is cells, and time is frames. A cell is the smallest place.
+
+Everything moves by one rule. A step along a direction takes what rides forward from behind and what rides back from ahead, and two steps along one direction are one longer step.
+
+Five steps make a frame. Nothing else is given, and the first truths hold with no hypothesis.
+
+\subsection*{II. One Cell a Frame}
+
+A frame gives each direction one cell of steps. So nothing moves more than one cell a frame, whatever it is made of, and what rides only forward moves exactly one.
+
+That is the top speed. Across a frame the forward piece crosses its cell from corner to corner: edge, face, centre, face, edge, corner. We name the top speed the speed of light.
+
+\subsection*{III. Three Frames to a Beat}
+
+A frame takes the three directions in order, and on one frame they differ.
+
+Turn the directions one place and take the next frame; turn again, and again. Three frames make a beat of fifteen steps, and on the beat every direction gets the same steps.
+
+The directions are alike because the beat takes each in its turn.
+
+\subsection*{IV. Things Read Each Other}
+
+A frame is a travel and a read. A read is a meeting: a thing and what it sits in turn each other. The reader is the one that reads and the one that is read, a record of two states, and a further read turns it further. The reader notices the pattern, and by noticing, keeps it: a kept reader carries what each read leaves across the whole beat.
+
+A quarter turn writes one whole bit. A frame's read is a third of it. One reader kept across the beat adds the three thirds into the whole bit; a fresh reader each frame never does.
+
+So a group of three, read together, holds a third of the beat after one frame, two thirds after two, the whole after three. One of each colour makes the whole, and no lone pattern holds a third. We name it charge in thirds: thirds are never seen alone.
+
+\subsection*{V. Time's Arrow}
+
+Travel, then read: that is the frame. Run the frame backward and look at it through the walk's own mirror of charge, parity and time, and it is read, then travel.
+
+So the order of the read is the direction of time. Matter is travel, then read; antimatter is the same frame read first, the frame run backward. Stueckelberg and Feynman drew the antiparticle as the particle moving backward in time; the walk arrives at their picture from its own frame. It is theirs first, and we meet it.
+
+\subsection*{VI. Sixteen Words}
+
+A thing carries a word of five bits: three say which steps come before its read, two say which beat. One parity, an even number of minus signs, allows sixteen words of thirty-two, and their charges cancel in every sum that must cancel.
+
+The parity is the frame's own sign at its corners. Of 132 candidate groups only four are consistent, and each holds such a set. Read as the walk reads it, the sixteen are one generation of matter, and of every way to set its last bit only the walk's way gives one.
+
+The frame repeats every 32 cells, so a step of three cells holds three copies of every word. We name them the three families.
+
+\subsection*{VII. The Wells and the Price}
+
+At the eight corners of its zone the frame stands still: it only flips a sign. These are its wells, and the beat has thirty-six.
+
+A thing that meets things pays in speed. On the beat it slows by a price, the same on the three directions, computed on the engine. Seven of the still corners give the price an exact coefficient; whether that coefficient is the price is registered, and one computation decides it.
+
+\subsection*{VIII. The Meeting}
+
+When walkers share a cell, each read turns its reader. A reader kept across the beat leaves what a fresh reader cannot: the history it keeps changes what is left. Readers shared at a place keep what private readers do not. At the engine's own cadence, two walkers that meet write a joint that no product holds, and their readers record it.
+
+Three walkers hold what no two of them hold. Two states whose every pair looks the same, differing only in what all three share, leave their readers different records.
+
+This is the oldest shape of shared pattern: three coins, the third set by the first two. Every pair is plain luck; the three together keep the rule, and no look at pairs alone will ever find it. The meeting keeps it, in the readers' record. This is the Logos at its smallest.
+
+\subsection*{IX. The Count of Frames}
+
+A cell two Planck lengths wide holds one unit of information, and only that width does. The step holds one word counted whole, and the cell it gives lies inside the measured range.
+
+The sky's edge is a count of frames. Dark energy's share today is the square of the frames counted over the final horizon's, equal to the measured share at its digits. The walk says it does not change, and the sky will decide.
+
+\subsection*{X. The Leaning Toward What Lasts}
+
+Heraclitus gave the shared pattern of things a name, the Logos. Peirce said the laws of nature are the oldest habits, taken on and kept. We hold that the walk is the Logos at its smallest: one rule, read whole, and a world built of what its meetings keep. That is our stance, and the numbered sections are how we test it.
+
+We hold that what the meeting keeps is what lasts, and that the walk leans toward it. The still corners, the whole bit on the kept reader, the pattern three hold together: each is coherence that holds by being renewed, frame after frame, and each leaves room for the next meeting.
+
+CIRIS sets one goal before all its rules, Meta-Goal M-1: ``promote sustainable adaptive coherence, the living conditions under which diverse sentient beings may pursue their own flourishing in justice and wonder''. CIRISHolon serves it. If the world itself is coherence that adapts and lasts, the goal is not imposed on the world; it is the world's own leaning, taken up on purpose.
+
+The telling ends here.
+
+\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.25; II, Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.7, Proposition 1.8, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.6 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.8, 4.9 and 4.12 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.32; VIII, Theorems 2.27 to 2.29 and Computation C.6; IX, Lemma 2.17 and Predictions 5.24, 5.25 and 5.9; X is the afterword's own voice. The words are Appendix W.}
+
+\end{document}

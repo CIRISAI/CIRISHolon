@@ -1473,6 +1473,35 @@ test("--appendix: D finds uses stated, Lean citations in the same file and under
   assert.deepEqual(u("1.1"), []);
 });
 
+test("--appendix: a LaTeX paper's environments and comment markers parse as the markdown's do, and its appendices are longtables", () => {
+  const dir = path.join(root, "appendix-tree");
+  const md = fs.readFileSync(path.join(dir, "paper.md"), "utf8");
+  const kinds = { "Definition": "definition", "Theorem": "theorem", "Proposition": "proposition", "Computation": "computation", "Prediction": "prediction", "Ruling": "ruling", "Lemma": "lemma", "Remark": "remark" };
+  const marks = { "✓": " \\mkproved", "◇": " \\mkcomputed", "○": " \\mkopen", "△": " \\mkpaper", "⚑": " \\mkruled" };
+  const out = ["\\documentclass{article}", "\\begin{document}"]; let open = null;
+  for (const l of md.split("\n")) {
+    const h = /^\*\*(\w+) ([\w.]+) \(([^)]*)\)\.\*\*\s*([✓◇○△⚑])?\s*(.*)$/.exec(l);
+    const m = /^<!--\s*(\{#[\s\S]*?)\s*-->$/.exec(l);
+    if (/^## Appendix/.test(l)) { if (open) out.push(`\\end{${open}}`); open = null; out.push("\\appendix"); continue; }
+    if (h) { if (open) out.push(`\\end{${open}}`); open = kinds[h[1]]; out.push(`\\begin{${open}}[${h[2]} (${h[3]})]${h[4] ? marks[h[4]] : ""}`, h[5]); }
+    else if (m) out.push(`% ${m[1]}`);
+  }
+  out.push("\\end{document}");
+  fs.writeFileSync(path.join(dir, "paper.tex"), out.join("\n"));
+  const T = parsePaper(out.join("\n")), M = parsePaper(md);
+  assert.equal(T.tex, true);
+  const sig = (P) => P.results.map((r) => `${r.kind} ${r.number} ${r.name} ${r.mark || "-"} ${r.label} ${r.lean.join(",")} ${r.uses.join(",")} ${r.stake.join(",")}`);
+  assert.deepEqual(sig(T), sig(M));
+  const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.tex") });
+  const tex = renderAppendix(X).join("\n");
+  assert.match(tex, /^\\section\*\{Appendix F\. Formal verification\}/);
+  assert.match(tex, /\\begin\{longtable\}/);
+  assert.match(tex, /\\texttt\{Walk\.\\allowbreak\{\}top\\_speed\}/);
+  assert.match(tex, /\\path\{conformance\/RUN1_RESULTS\.md\}/);
+  assert.ok(!/^\|/m.test(tex), "no markdown table is left");
+  fs.rmSync(path.join(dir, "paper.tex"));
+});
+
 test("--appendix: the body counts results by kind and mark, and finds a Lean name or a path left in its prose", () => {
   const clean = bodyCounts(fs.readFileSync(path.join(root, "appendix-tree", "paper.md"), "utf8"));
   assert.deepEqual(clean.byKind, { Definition: 1, Theorem: 4, Proposition: 1, Computation: 1, Prediction: 1, Ruling: 1, Lemma: 1, Remark: 1 });

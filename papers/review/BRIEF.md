@@ -1,10 +1,12 @@
 # Review brief: the clean paper
 
-For an outside reviewer (agy, or any reader). Read `papers/ONE_WALK.md` first, as a referee would: the body,
-then the appendices. Six sections: define, derive, identify, prove, predict, explain. Every numbered result carries a
+For an outside reviewer (agy, or any reader). Read `papers/one_walk/one_walk.pdf` (source `papers/one_walk/one_walk.tex`) first, as a referee would: the body,
+then the appendices. After the abstract, "What is new here" names the distinctive results; then five sections: define, derive, identify,
+prove, predict; then the appendices and an afterword. Every numbered result carries a
 mark: ✓ proved and machine-checked in Lean (Appendix F names the declaration; the repository at the commit named there
-builds it), ◇ computed (Appendix C names the run and its replay), △ proved on paper and not yet formal, ⚑ ruled, ○ open
-with its test. Section 6 is the story; it makes no claim the body does not number.
+builds it), ◇ computed (Appendix C names the run and its replay), △ proved on paper, its formal check owed, ⚑ follows from the
+adopted principle of section 2.4, ○ open with its test. The afterword is the story; it makes no claim the body does not
+number.
 
 What we want back, in this order, each point with the result number and one line of why:
 
@@ -16,9 +18,9 @@ What we want back, in this order, each point with the result number and one line
    listed by question only; do not open them.
 5. Prior art we do not credit (PRIOR_ART.md lists what we credit).
 6. What a referee in mathematical physics would reject first.
-7. The story (section 6): any sentence a reader could take as a claim the body does not support.
+7. The story (the afterword): any sentence a reader could take as a claim the body does not support.
 
 Write the review to `papers/review/REVIEW_<reviewer>_<date>.md` on a branch, or send it however you work; we fold
 each point into the paper or answer it in `papers/review/RESPONSE.md`. The tool that colours the evidence:
-`node tools/evidence/graph.mjs --no-write --paper papers/ONE_WALK.md`; regenerate with
+`node tools/evidence/graph.mjs --no-write --paper papers/one_walk/one_walk.tex`; regenerate with
 `tools/evidence/paper_statements.sh`.

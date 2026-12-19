@@ -51,16 +51,32 @@ export const questionOf = (t) => String(t || "").replace(/\s*\(FROZEN\b[^)]*\)/g
 
 // ------------------------------------------------------------------ the paper
 
+// A LaTeX paper: a numbered result is an environment whose optional argument is its number and name, then a mark macro,
+// and its marker is a comment line in the same form directly under the opening line:
+//   \begin{theorem}[2.13 (Thirty-six wells)] \mkproved
+//   % {#thm:2.13} lean: ConeCount.count_36; uses: def:1.1
+// Nothing after \appendix is read as a result.
+export const isTexPaper = (text) => /\\documentclass\b|\\begin\{document\}/.test(text);
+const TEXKIND = Object.fromEntries(KINDS.split("|").map((k) => [k.toLowerCase(), k]));
+const HEAD_TEX = new RegExp(`\\\\begin\\{(${Object.keys(TEXKIND).join("|")})\\}\\[\\s*((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)\\s*(?:\\((.*)\\))?\\s*\\]\\s*(?:\\\\(mk\\w+))?`);
+const MARK_TEX = /^\s*%\s*\{#([A-Za-z]+):([\w.]+)\}\s*(.*)$/;
+const TEXMARK = { mkproved: "✓", mkcomputed: "◇", mkopen: "○", mkpaper: "△", mkruled: "⚑" };
+function headOf(l, tex) {
+  if (!tex) { const h = HEAD.exec(l); return h && { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null }; }
+  const h = HEAD_TEX.exec(l); return h && { kind: TEXKIND[h[1]], number: h[2], name: (h[3] || "").trim(), mark: TEXMARK[h[4]] || null };
+}
+
 export function parsePaper(text) {
+  const tex = isTexPaper(text);
   const lines = text.split("\n");
-  const stop = lines.findIndex((l) => /^##\s+Appendix\b/i.test(l));
+  const stop = lines.findIndex((l) => (tex ? /^\s*\\appendix\b/.test(l) : /^##\s+Appendix\b/i.test(l)));
   const body = stop < 0 ? lines : lines.slice(0, stop);
   const results = [], notes = [];
   let cur = null;
   body.forEach((l, i) => {
-    const h = HEAD.exec(l);
-    if (h) { cur = { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], convergent: [], test: null }; results.push(cur); }
-    const mm = MARK.exec(l);
+    const h = headOf(l, tex);
+    if (h) { cur = { ...h, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], convergent: [], test: null }; results.push(cur); }
+    const mm = tex ? MARK_TEX.exec(l) : MARK.exec(l);
     if (!mm) return;
     if (!cur) { notes.push(`line ${i + 1}: marker {#${mm[1]}:${mm[2]}} before any numbered result`); return; }
     if (cur.label) { notes.push(`line ${i + 1}: a second marker for ${cur.kind} ${cur.number}`); return; }
@@ -75,7 +91,7 @@ export function parsePaper(text) {
     }
   });
   for (const r of results) if (!r.label) notes.push(`line ${r.line}: ${r.kind} ${r.number} has no marker`);
-  return { results, notes, bodyLines: body.length };
+  return { results, notes, bodyLines: body.length, tex };
 }
 
 // ------------------------------------------------------------------ the Lean trees
@@ -272,7 +288,51 @@ export function buildAppendix({ tree, paper, cfg = {}, ix = null }) {
 const fNum = (X) => { const m = new Map(); X.F.forEach((f, i) => m.set(f.result.ref, `F.${i + 1}`)); return m; };
 export function appendixRefs(X) { return fNum(X); }
 
-export function renderAppendix(X, { command = null } = {}) {
+export function renderAppendix(X, opts = {}) {
+  const md = renderAppendixMd(X, opts);
+  return (opts.format || (/\.tex$/i.test(X.paper || "") ? "tex" : "md")) === "tex" && !X.missing ? mdToTex(md) : md;
+}
+
+// ------------------------------------------------------------------ LaTeX: the same appendices as longtables
+export const texEscape = (s) => String(s).replace(/\\/g, "\\textbackslash{}").replace(/([&%$#_{}])/g, "\\$1").replace(/~/g, "\\textasciitilde{}").replace(/\^/g, "\\textasciicircum{}");
+// code: a path breaks at its slashes (\path, url package); a name breaks after its dots
+const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/\./g, ".\\allowbreak{}")}}`);
+export function texInline(s) {
+  const out = [];
+  for (const part of String(s).split(/(`[^`]*`)/)) {
+    if (/^`[^`]*`$/.test(part)) { out.push(texCode(part.slice(1, -1))); continue; }
+    out.push(texEscape(part).replace(/\*([^*]+)\*/g, "\\textit{$1}").replace(/✓/g, "\\mkproved{}").replace(/◇/g, "\\mkcomputed{}").replace(/○/g, "\\mkopen{}"));
+  }
+  return out.join("");
+}
+export function mdToTex(lines) {
+  const L = [];
+  const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, "|").trim());
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    const h = /^##\s+(.*)$/.exec(l);
+    if (h) { L.push(`\\section*{${texInline(h[1])}}`, `\\addcontentsline{toc}{section}{${texInline(h[1])}}`); continue; }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); i--;
+      const head = cells(rows[0]), body = rows.slice(2).map(cells);
+      const w = head.map((_, k) => Math.min(60, Math.max(4, ...[head, ...body].map((r) => (r[k] || "").length))));
+      const tot = w.reduce((a, b) => a + b, 0);
+      const spec = w.map((x) => `p{${(0.98 * x / tot).toFixed(3)}\\linewidth}`).join("");
+      L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{@{}${spec}@{}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");
+      for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\`);
+      L.push("\\bottomrule", "\\end{longtable}}");
+      continue;
+    }
+    if (/^- /.test(l)) {
+      L.push("\\begin{itemize}"); while (i < lines.length && /^- /.test(lines[i])) L.push(`\\item ${texInline(lines[i++].slice(2))}`); i--; L.push("\\end{itemize}");
+      continue;
+    }
+    L.push(l.trim() ? texInline(l) : "");
+  }
+  return L;
+}
+
+function renderAppendixMd(X, { command = null } = {}) {
   if (X.missing) return [X.missing];
   const L = [];
   const fn = fNum(X);
@@ -333,7 +393,7 @@ export function bodyCounts(text) {
   const P = parsePaper(text);
   const byKind = {}, byMark = {};
   for (const r of P.results) { byKind[r.kind] = (byKind[r.kind] || 0) + 1; const k = r.mark ? MARKWORD[r.mark] : "no mark"; byMark[k] = (byMark[k] || 0) + 1; }
-  const prose = text.split("\n").slice(0, P.bodyLines).join("\n").replace(/<!--[\s\S]*?-->/g, "");
+  const prose = text.split("\n").slice(0, P.bodyLines).filter((l) => !(P.tex && /^\s*%/.test(l))).join("\n").replace(/<!--[\s\S]*?-->/g, "");
   const leanRefs = [...prose.matchAll(/`[^`]*\b[A-Z][A-Za-z0-9]+\.[a-z_][\w'!?]*`|\b[A-Z][A-Za-z0-9]+\.lean\b|`lean\/[^`]*`/g)].map((m) => m[0]);
   const paths = [...prose.matchAll(/\b(?:conformance|lean|papers|tools|engine)\/[\w./-]+/g)].map((m) => m[0]);
   return { byKind, byMark, leanRefs, paths, total: P.results.length };

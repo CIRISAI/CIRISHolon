@@ -20,6 +20,9 @@ PROVED (unchecked here):
                       last write at every epoch the ripples allow.
   * `hand_fails_edge` `|d| > B` fails it at the window's edge `t = 21480`: `B` is the largest bar that holds on the
                       whole window.
+  * `bar_from_spine` The same, composed from `EndToEnd.light_above` (light's share `3/16`), `RipplesEpoch.epoch_window`
+                      (the last move's frame from the ripples' measured `2.099e-9`) and `RipplesEpoch.hand_at_epoch`:
+                      `nu` (PLACE-MOVE-1, measured on the kernel) is the one number the spine does not give.
   * `b_inside`        HAND-6's `b = 2e-5` is inside `B`: a ONE-SPEED read under `b` is one under `B`.
   * `one_speed_cell`, `sign_cell`, `apart_cell`
                       A read `r` within `e` of the true `d`: `|r| + e <= B` gives `|d| <= B`; `r > e` gives `d > 0`;
@@ -42,32 +45,48 @@ def nu : ℝ := 0.5129
 /-- The upper edge of the last move's frame window (`RipplesEpoch.epoch_window`). -/
 def tHi : ℝ := 21480
 /-- Light's coupling squared at and above the breaking scale (`EndToEnd.link_hand`). -/
-def share : ℝ := 3 / 16
-/-- **The derived bar** on `d`: the hand `share * |d|` meets the ripples' `nu / (2 t)` at every `t <= tHi`. -/
-def barB : ℝ := nu / (2 * tHi) / share
+def lightShare : ℝ := 3 / 16
+/-- **The derived bar** on `d`: the hand `lightShare * |d|` meets the ripples' `nu / (2 t)` at every `t <= tHi`. -/
+def barB : ℝ := nu / (2 * tHi) / lightShare
 
-theorem share_pos : 0 < share := by unfold share; norm_num
+theorem shareB_pos : 0 < lightShare := by unfold lightShare; norm_num
 
 theorem barB_num : 6.367e-5 < barB ∧ barB < 6.368e-5 := by
-  unfold barB nu tHi share; constructor <;> norm_num
+  unfold barB nu tHi lightShare; constructor <;> norm_num
 
-theorem share_barB : share * barB = nu / (2 * tHi) := by
-  unfold barB share nu tHi; norm_num
+theorem share_barB : lightShare * barB = nu / (2 * tHi) := by
+  unfold barB lightShare nu tHi; norm_num
 
 /-- `|d| <= B` meets the whole last write at every frame up to the window's edge. -/
 theorem hand_meets (d t : ℝ) (ht0 : 0 < t) (ht : t ≤ tHi) (hd : |d| ≤ barB) :
-    share * |d| ≤ nu / (2 * t) := by
-  have h1 : share * |d| ≤ share * barB := mul_le_mul_of_nonneg_left hd share_pos.le
+    lightShare * |d| ≤ nu / (2 * t) := by
+  have h1 : lightShare * |d| ≤ lightShare * barB := mul_le_mul_of_nonneg_left hd shareB_pos.le
   have h3 : nu / (2 * tHi) ≤ nu / (2 * t) :=
     div_le_div_of_nonneg_left (by unfold nu; norm_num) (by linarith) (by linarith)
   rw [share_barB] at h1
   linarith
 
 /-- `|d| > B` fails it at the window's edge. -/
-theorem hand_fails_edge (d : ℝ) (hd : barB < |d|) : nu / (2 * tHi) < share * |d| := by
-  have h1 : share * barB < share * |d| := mul_lt_mul_of_pos_left hd share_pos
+theorem hand_fails_edge (d : ℝ) (hd : barB < |d|) : nu / (2 * tHi) < lightShare * |d| := by
+  have h1 : lightShare * barB < lightShare * |d| := mul_lt_mul_of_pos_left hd shareB_pos
   rw [share_barB] at h1
   exact h1
+
+/-- **The bar from the spine's statements.** With light's coupling at and above the breaking scale
+    (`EndToEnd.light_above`, from holonomics at every scale), the ripples' measured size placing the last move
+    (`RipplesEpoch.epoch_window`, its hypotheses taken as stated there), and PLACE-MOVE-1's `nu`: a difference within
+    `barB` gives a hand whose last write is whole (`RipplesEpoch.hand_at_epoch`), `2 t <= nu / hand`. -/
+theorem bar_from_spine (r : Ruled) (v μ : ℝ) (hμ : v ≤ μ) (d t C a2 : ℝ) (ht : 0 < t)
+    (ha : a2 = 16 * Real.log 2 / 9) (hC1 : 133.5 < C) (hC2 : C < 134.5)
+    (hA : C / (Real.pi * a2 * (6 * t) ^ 2) = 2.099e-9) (hd0 : d ≠ 0) (hd : |d| ≤ barB) :
+    2 * t ≤ nu / ((r.lightAt v μ : ℝ) * |d|) := by
+  have hw := CIRISHolon.RipplesEpoch.epoch_window t C a2 ht ha hC1 hC2 hA
+  have hl : ((r.lightAt v μ : ℚ) : ℝ) = lightShare := by
+    rw [(light_above r v μ hμ).1]; unfold lightShare; norm_num
+  rw [hl]
+  have hpos : 0 < lightShare * |d| := mul_pos shareB_pos (abs_pos.mpr hd0)
+  have hm := hand_meets d t ht (by unfold tHi; linarith [hw.2]) hd
+  exact (CIRISHolon.RipplesEpoch.hand_at_epoch nu (lightShare * |d|) t hpos ht).2 hm
 
 /-- HAND-6's bar is inside the derived one. -/
 theorem b_inside : (2e-5 : ℝ) < barB := by linarith [barB_num.1]
@@ -98,8 +117,8 @@ theorem window_F0 (l : ℝ) :
   refine ⟨?_, ?_, ?_⟩
   · have h := diff_hand_window 1 barB l one_pos
     simpa using h
-  · rw [lt_div_iff₀ hs]; nlinarith
-  · rw [div_lt_iff₀ hs]; nlinarith
+  · rw [lt_div_iff₀ hs]; nlinarith [hk.1, hk.2, hb.1, hb.2]
+  · rw [div_lt_iff₀ hs]; nlinarith [hk.1, hk.2, hb.1, hb.2]
 
 /-- A zero in a bracket `[a, a + D]`, `D <= 2 w`, lies within `w` of the middle. -/
 theorem mid_within (a D w z : ℝ) (hz1 : a ≤ z) (hz2 : z ≤ a + D) (hD : D ≤ 2 * w) :

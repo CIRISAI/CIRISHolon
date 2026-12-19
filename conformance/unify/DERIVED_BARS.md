@@ -13,22 +13,25 @@ stake and no amendment; each section says what in each stake would change, and t
 
 | # | number | class | derived value or rule | what changes |
 |---|---|---|---|---|
-| 1 | `b = 2e-5` | REPLACED BY A DERIVED RULE | `B = (16/3) nu / (2 * 21480) = 6.367e-5`, `3.18 b`; cells carried with the read's error `e`; the gate `e <= B/2 = 3.18e-5` | HAND-6/8/9, HAND-CARRIER-1 line B, B1b: one bar for line B and line R; no seen branch moves; error gates looser by `2.4` |
-| 2 | `17.5` in `N' = 32 ceil(17.5/(32 delta))` | REPLACED BY A DERIVED RULE | `N'' = 32 ceil(x*/(32 delta))`, `N = N'' + 64`; `x* = 14.54` at `b`, `12.92` at `B` (grid share `B/3`) | HAND-6 at `1`: `288` either way; HAND-9: `640 -> 576` at `b`, `512` at `B` |
+| 1 | `b = 2e-5` | REPLACED BY A DERIVED RULE, on the hand model | `B = (16/3) nu / (2 * 21480) = 6.367e-5`, `3.18 b`; four cells carried with the read's error `e`; the gate `e <= B/2 = 3.18e-5` | HAND-6/8/9, HAND-CARRIER-1 line B, B1b: ONE-SPEED loosened `3.18` times, the error gates `2.39` times; no seen branch moves; line R's `w` (frozen) needs an amendment |
+| 2 | `17.5` in `N' = 32 ceil(17.5/(32 delta))` | REPLACED BY A DERIVED RULE | `N'' = 32 ceil(x*/(32 delta))`, `N = N'' + 64`; `x*` from light's exterior budget after the balls and `e_f` (section 2) | HAND-6 at `1`: `288` at `b`, `256` at `B`; HAND-9: `640 -> 608` at `b`, `544` at `B` |
 | 3 | `0.95`, the ridge bound | REPLACED BY A DERIVED RULE | the ridge points' axis lines in G-Z0's strip family at every form (HAND-8 amendment 2's F3 ruling, made general) | G-Z0's ridge clause; P-Z0b restated as a strip pre-check |
-| 4 | `0.1`, the ball cut; G-BALL's `b/(12 n_b)` | NO PHYSICAL CONTENT | cost only, once the exterior's strip takes every unballed node and one gate holds the total error; the cost optimum is `g_n / v_max < delta_ext` | G-BALL's per-ball bar dropped into the total budget |
-| 5 | `0.01`, the located bracket | REPLACED BY A DERIVED RULE | two rungs: `D <= (8 |d'| w / |d''|)^(1/2)` (`0.011` on F0); one end a closing: `D <= 2 w` (`3.86e-4` on F0) | L-F0, L-F5, L-F3, B1b's halving end |
-| 6 | `0.02` from a weight-0 closing | REPLACED BY A DERIVED RULE | no band: the node ball holds any half-gap above zero; the rung stays off `lambda_c` itself | L-F0, L-F5 PART IN REACH loses that clause; B1b's rung rule |
+| 4 | `0.1`, the ball cut; G-BALL's `b/(12 n_b)` | NO PHYSICAL CONTENT, ruled together with A1 | cost only, once one gate on the total error replaces the per-ball bar and the exterior's strip takes every unballed node; the cost optimum is `g_n / v_max < delta_ext` | G-BALL's per-ball bar dropped into the total budget, in the same ruling |
+| 5 | `0.01`, the located bracket | REPLACED BY A DERIVED RULE | a check rung at the interpolate reading `0` (`|r| + e <= B`) locates the zero; the curvature estimate `(8 |d'| w / |d''|)^(1/2)` (`0.011` on F0) places it; one end a closing: `D <= 2 w` (`3.86e-4` on F0) | L-F0, L-F5, L-F3, B1b's halving end |
+| 6 | `0.02` from a weight-0 closing | REPLACED BY A DERIVED RULE | no band: the node ball holds any half-gap above zero; the rung stays off `lambda_c`; a sign change across the closing is its own cell, STRADDLE | L-F0, L-F5: PART IN REACH loses the band and gains STRADDLE; B1b's rung rule |
 | 7 | `0.001`, line C's halving | REPLACED BY A DERIVED RULE | `2 w`, `3.86e-4` on F0 | never fired: read 1's three F0 stages all MINUS |
 | 8 | F3 rungs `0.9 ... 0.2`; the `0.99` rung | NOT DERIVABLE NOW | owed: a bound on `d_lambda d` on F3 and on `(0.9736, 1]` of F5, or a theorem that `d` rises on F3 | B-F3's NONE stays "on the ladder" |
 | A1 | the split `N_gamma <= b/3`, `e_f <= b/3` | NO PHYSICAL CONTENT | the total `e = N_gamma + balls + e_f <= B/2` | HAND-6/8/9, B1b |
 | A2 | TWO's `b` | REPLACED BY A DERIVED RULE | `|delta_plus - delta_minus| > 2B + e` | none read: amendment 4's axis mean |
-| A3 | RUNS' `b/3`; G-Z2 (iii)'s `b/10`; G-Z5's `b/30` | REPLACED BY A DERIVED RULE | each at light's share of `e` | identities green by `1e3` and more |
+| A3 | RUNS' `b/3`; G-Z2 (iii)'s `b/10`; G-Z5's `b/30` | REPLACED BY A DERIVED RULE | RUNS at light's share of `e`; the two identities at the quadrature budget of one line, their residual being quadrature error and not rounding | identities green by `1e3` and more |
 | A4 | G-Z8 (i)'s `0.99 g` and its cut's `0.1` | REPLACED; NO PHYSICAL CONTENT | `g - tau_desc`; the cut `2g/3` alone | none |
-| A5 | multiples of a floor: G-K1 `10x`, G-M1 `3x`, G-Z1 `1e-7`, G-Z4 `4x` | REPLACED BY A DERIVED RULE | the floor itself (rounding plus truncation) | none read |
+| A5 | multiples of a floor: G-K1 `10x`; G-M1 `3x` at second order and `42x`, `267x` at first; G-Z1 `1e-7`; G-Z4 `4x` | REPLACED BY A DERIVED RULE | the floor itself (rounding plus truncation) | none read; f965259e and B1b keep G-M1's frozen bars |
 | A6 | separators: G-Z8 (ii) `500`, G-Z2 (i) `3`, G-K4 `1e-6`, G-K5 `0.5` | NO PHYSICAL CONTENT | any value strictly between the derived value and its plant's | none |
 | A7 | HAND-CARRIER-1 read 6, rungs down to `0.05` | REPLACED BY A DERIVED RULE | no floor: halving in `(0, pi/8)` with node balls | read 6 |
-| A8 | `P = 0.4` in G-Z3's forecast | DERIVED (an estimate the record makes) | `8 x (8/3)/(12 pi^2) x` the log of scale over gap | forecast only; the gate measures |
+| A8 | `P = 0.4` in G-Z3's forecast, which sets `N` | DERIVED IN FORM, ITS SCALE UNDERIVED | `8 (8/3)/(12 pi^2) ln(s/g)`; `0.4` needs `ln(s/g) = 2.22`, and `s` is named nowhere | sets `N` with `x*`, and so whether G-Z3 can read green |
+| A10 | `h_max = 2^-10`, `2^-11` | DERIVED | no stencil straddles `phi1`'s `1e-3` branch: `0.5 max|d_j m| h_max < 1e-3` (section 11, B6) | none |
+| A11 | B1b (HAND_LADDER1, 0d72c8e4): its `0.99`, `17.5`, `0.95` rows | as items 8, 2, 3 | as there | B1b's section 6 table |
+| A12 | B1b's G-SIGN | DERIVED | the four closing weights' signs from the beat's `U(k)` and the 4 by 3 velocity matrix; an exact match | none |
 | A9 | the layouts' constants (`0.45`, `0.05`, `0.9`, `R_n <= 0.25`, `r_0 = g/(32 v)`, rule orders) | NO PHYSICAL CONTENT | the resolution gates measure the error | none |
 
 ## 1. `b = 2e-5`, the agreement bar
@@ -57,25 +60,46 @@ So `(3/16) |d| <= nu / (2t)` at every `t` the window allows exactly when
 `1.21e-5` it is `6.453e-5`. `B` is the strictest: light's share at its measured floor `4 pi / 127.95` gives a wider
 bar (`window_every_share`).
 
+**What `B` rests on.** `B` is the ripples' ask, and it holds only on the hand model: the hand is a turn of the size of
+the price difference, which the record states (`HandEpoch.lean` header; step 10) and owes as the hand's edge. Its
+three numbers:
+
+| number | standing | source |
+|---|---|---|
+| light's share `3/16` | derived | `EndToEnd.light_above` (EndToEnd.lean:1187), from holonomics at every scale |
+| `nu = 0.5129` | measured on the kernel | PLACE-MOVE-1 (run) |
+| `21480` | derived from a measurement | `RipplesEpoch.epoch_window` from the ripples' measured `2.099e-9` |
+
+`DerivedBars.bar_from_spine` composes `light_above`, `epoch_window` and `hand_at_epoch` with `|d| <= B`: the bar
+follows from those statements, `nu` being the one number they take from a run.
+
 **The derived value differs from the hand-set one:** `B = 6.367e-5` against `b = 2e-5`, `3.18` times wider. `b` is
 inside `B` (`b_inside`): any ONE-SPEED already read under `b` holds under `B`.
 
 **The stake already carries `B`.** HAND-CARRIER-1's line R holds the strength within
 `w = 1.21e-5 / ((3/16) |d'(lambda*)|)` of `lambda*`, the ripples' window. On F0 `|d(l)| <= B` and
 `|l - lambda*| <= B / slopeD` are one set (`DerivedBars.window_F0`), `w = 1.932e-4` (`1.96e-4` with the rounded
-`1.21e-5`). Line B's `b` and line R's `w` are two bars on one quantity; with `B` they are one.
+`1.21e-5`). Line B's `b` and line R's `w` are two bars on one quantity; with `B` they are one. That holds on the linear model
+`dLin` between `0.90` and `0.95` alone: with the curvature the ladder shows (`d'' = -4.22`), the linear `lambda*` lies up
+to `4.0e-3` from the true zero, `21 w` (section 5). Line R's `w` is a bar of a frozen stake; moving it from `1.96e-4`
+to `1.932e-4` needs an amendment of HAND-CARRIER-1.
 
 **The cells, carried with the read's error.** A read `r` within `e` of the true `d`, `e = N_gamma + balls + e_f`:
 
 | cell | when | holds for the true `d` by |
 |---|---|---|
 | ONE-SPEED / rung `0` | `|r| + e <= B` | `one_speed_cell` |
-| LIGHT-SLOWER / `+` | `r > e` and not the cell above | `sign_cell` |
-| LIGHT-FASTER / `-` | `r < -e` and not the first cell | `sign_cell` |
+| LIGHT-SLOWER | `r > B + e` | `apart_cell`, `sign_cell` |
+| LIGHT-FASTER | `r < -(B + e)` | `apart_cell`, `sign_cell` |
+| SIGNED, ONE SPEED UNDECIDED | `B - e < |r| <= B + e` | `sign_cell` alone when `|r| > e` |
 
-Every rung then has exactly one reading when `e <= B/2`: `|r| <= e` gives `|r| + e <= 2e <= B`. **The error gate is
-`e <= B/2 = 3.18e-5`**, against the stake's `2b/3 = 1.33e-5`. `apart_cell` gives `|d| > B` when `|r| > B + e`, which
-HAND-6's outcome statement ("the gap `d` as a number") uses.
+A rung needs only the sign: it reads `0` in the first cell, `+` for `r > e` and `-` for `r < -e` outside it. The
+fourth cell gives a rung its sign and a staked line at full strength no outcome; there the line is UNRESOLVED, as
+HAND-6's ladder line already names it. Every rung has exactly one reading when `e <= B/2`: `|r| <= e` gives
+`|r| + e <= 2e <= B`. **The error gate is `e <= B/2 = 3.18e-5`**, against the stake's `2b/3 = 1.33e-5`.
+
+**The direction.** The larger bar loosens ONE-SPEED `3.18` times and the error gates `2.39` times; it tightens
+nothing.
 
 **What is not derivable now.** The record converts no laboratory bound on `c_e - c_gamma` into a bound on `d`. That
 route is owed as a theorem: the hand `(3/16) d` carried from the cell to the scale of the measurement.
@@ -95,15 +119,25 @@ than the strip's `e^(-0.0686 DN)`, so the strip's law is the slow bound.
 
 **The derivation.** G-Z3 holds `N_gamma = (3/2) max |DD0| <= ` light's budget, so each grid difference is at most
 two thirds of it. The largest difference is `|D0(N) - D0(N'')|`, set by the coarsest grid's error `E(delta N'')`.
-So the rule is `E(delta N'') <= (2/3)` light's budget:
+So the rule is `E(delta N'') <= (2/3)` light's exterior budget:
 
-`N'' = 32 ceil(x* / (32 delta))`, `N' = N'' + 32`, `N = N'' + 64`, `2.4 x*^(1/2) e^(-x*) = (2/3)` light's budget.
+`N'' = 32 ceil(x* / (32 delta))`, `N' = N'' + 32`, `N = N'' + 64`, `2.4 x*^(1/2) e^(-x*) = (2/3)` light's exterior
+budget, where light's exterior budget is the whole error gate less the balls' allowance and the electron's forecast:
 
-At the stake's `2b/9 = 4.44e-6`, `x* = 14.54`; at `B/3 = 2.12e-5` (section 1's `B/2` given to light, the electron's
-`e_f` at `1.07e-14`), `x* = 12.92`. The `17.5` fixes `delta N'` and so `delta N'' = 17.5 - 32 delta`: it changes with
+| bar | read | exterior budget | target `(2/3)(...)` | `x*` |
+|---|---|---|---|---|
+| `b` (stake) | no balls (HAND-6, HAND-8) | `b/3` | `4.44e-6` | `14.54` |
+| `b` (stake) | 27 balls (HAND-9: balls `b/12`) | `b/3 - b/12` | `3.33e-6` | `14.84` |
+| `B` | no balls | `B/2 - e_f` | `2.08e-5` | `12.93` |
+| `B` | 27 balls | `B/2 - B/12 - e_f` | `1.73e-5` | `13.13` |
+
+`e_f = 6e-7` is the forecast the record holds before any read, HAND-5's step from level 3 to level 4 at `lambda = 0`
+(`HAND6_STAKE.md`:96-97); the balls' allowance `B/12` carries the stake's proportion (G-BALL's `n_b` balls at
+`b/(12 n_b)` each), a split with no physical content (A1) that is fixed before the read. `2.4 = 3 x 2 x P` with
+`P = 0.4`: `P` sets `N` through `x*` (A8). The `17.5` fixes `delta N'` and so `delta N'' = 17.5 - 32 delta`: it changes with
 `delta` and ties the wrong grid. It equals the derived rule only at `delta = 0.0925`.
 
-| read | `delta` | staked `N` | `delta N''` staked | `E` at staked `N''` | `N` at `x* = 14.54` | `N` at `x* = 12.92` |
+| read | `delta` | staked `N` | `delta N''` staked | `E` at staked `N''` | `N` at `b` | `N` at `B` |
 |---|---|---|---|---|---|---|
 | HAND-6 `1` | `0.0687` | 288 | 15.39 | `1.95e-6` | 288 | 256 |
 | HAND-6 `0.82` | `0.1387` | 160 | 13.32 | `1.44e-5` | 192 | 160 |
@@ -112,13 +146,13 @@ At the stake's `2b/9 = 4.44e-6`, `x* = 14.54`; at `B/3 = 2.12e-5` (section 1's `
 | HAND-6 `0.95` | `0.1497` | 160 | 14.37 | `5.2e-6` | 192 | 160 |
 | HAND-8 F3 | `0.26806` | 128 | 17.16 | `3.5e-7` | 128 | 128 |
 | HAND-8 F5 | `0.09440` | 224 | 15.10 | `2.6e-6` | 224 | 224 |
-| HAND-9 survey | `0.02888` | 640 | 16.63 | `5.8e-7` | 576 | 512 |
+| HAND-9 survey | `0.02888` | 640 | 16.63 | `5.8e-7` | 608 | 544 |
 
 **What was seen.** At HAND-6's `0.82`, `0.86` and `0.95` the staked coarse grid sat below `x* = 14.54`: the forecast
 exceeded G-Z3's share. The measured `N_gamma` there, `2.9e-7`, `2.5e-6`, `2.4e-7`, was green against `b/3 = 6.7e-6`
 (`HAND6_RESULTS.md`:80-86), and at `lambda = 1` the measured `4.1e-9` sits `6.6` times under the forecast `2.7e-8`:
 the law is conservative, the gate measures, and no read moves. HAND-9, unread: the derived rule takes its exterior
-from `2.62e8` points to `1.91e8` (`x* = 14.54`) or `1.34e8` (`12.92`).
+from `2.62e8` points to `2.25e8` at `b` or `1.61e8` at `B`.
 
 ## 3. `0.95`, the ridge bound
 
@@ -156,7 +190,8 @@ one of `(pi - theta) eps`, two of `(pi, pi, 0)`); and the exterior's least half-
 cut and the strip are one fixed point. Evaluating it is a survey on the referee, owed.
 
 **`b/(12 n_b)`**: a split of one budget between balls; the derived gate is the total (A1). The `12` carries no physical
-content.
+content. **The two are ruled together:** the cut has no physical content only once A1's one gate on the total error
+replaces the per-ball bar. Under the per-ball bar the cut changes `n_b`, and with it every ball's bar.
 
 ## 5. `0.01`, the bracket that ends a ladder's halving
 
@@ -167,9 +202,12 @@ is the linear interpolate between two rungs, or the bracket's middle when one en
 **The derivation.** Every strength within `w` of the zero is one speed to the ripples (section 1), so `lambda*` is
 located when its error is at most `w`.
 - A closing at one end, the middle taken: `D <= 2 w` (`DerivedBars.mid_within`). On F0 `2 w = 3.86e-4`.
-- Two rungs, the linear interpolate: the interpolate errs by at most `|d''| D^2 / (8 |d'|)`, so
-  `D <= (8 |d'| w / |d''|)^(1/2)`, `d'` and `d''` from the rungs (three rungs give `d''`). On F0, from HAND-6's
-  ladder: `d' = 0.3295`, `d'' = -4.22` on `0.86 ... 0.95` and `-1.95` on `0.90 ... 1`, so `D <= 0.0110` and `0.0162`.
+- Two rungs, the linear interpolate: the interpolate errs by at most `|d''| D^2 / (8 |d'|)` with `|d''|` a bound on the
+  bracket. Three rungs give an estimate of `d''`, not a bound, and the theorem is stated, not proved (section 10). So
+  the curvature only places the interpolate: `D <= (8 |d'| w / |d''|)^(1/2)` with `d'' = -4.22` (on `0.86 ... 0.95`) and
+  `-1.95` (on `0.90 ... 1`) gives `D <= 0.0110` and `0.0162` on F0. **What locates the zero is a check rung at the
+  interpolate**: reading `0` there (`|r| + e <= B`) puts `lambda*` in the one-speed set directly (`one_speed_cell`),
+  with no bound on `d''`; reading a sign, the check rung is a new end and the halving goes on.
 
 **Derived against hand-set.** For two-rung brackets on F0 the rule gives `0.011`, beside the `0.01`. For a bracket
 ended by a closing it gives `3.86e-4`, `26` times finer. HAND-6's own `lambda* = 0.946455` stands on a `0.05`
@@ -189,6 +227,13 @@ and the exterior's strip with it; at weight `0` no infinity forces a sign about 
 takes about `13` shells. So no band is needed for reach. What the closing forbids is a rung at `lambda_c` itself, where
 line A fails; four-decimal rung literals miss the transcendental `lambda_c`. A bracket's ends lie on one side of
 `lambda_c`, as `zero_between` needs a closing-free interval; a weight-0 closing gives no sign, so it ends no bracket.
+
+**The straddle.** If `d` reads one sign on one side of a weight-0 closing and the other sign on the other, no one-sided
+bracket holds the zero: `zero_between` needs continuity on a closing-free interval, and the spine does not prove `d`
+continuous across a closing whose cones' logarithms cancel in their sum. That case is its own cell, **STRADDLE**: the
+two rungs nearest the closing and their signs recorded, no zero located, no line C. Owed to close it: a theorem that
+`d` is continuous across a weight-0 closing (the orbit's cone weights sum to `0`, so no logarithm survives in the sum;
+the finite parts' continuity is what is owed).
 
 **What changes.** L-F0's and L-F5's PART IN REACH loses "within `0.02` of a weight-0 closing"; B1b's rule "a middle
 there moves to the nearer edge of that band" goes. Every rung near a closing is a rung with a ball.
@@ -220,23 +265,30 @@ has no such bound. What closes it, either one:
   closed form in `CompoundKeep`);
 - or a theorem that `d` rises on F3 over `(0, 1]` (it is `-infinity` at `0+` and `-0.0597` at `1`), which settles B-F3
   as NONE with no rung.
-Near `0` the record gives the slope already: `D0 ~ -1.845477 ln(1/lambda)`, so `d_lambda d -> 0.9227 / lambda`, and
-there the derived ladder is geometric in `lambda`. Until then B-F3's NONE ON THE LADDER states exactly what was read,
+Near `0` the record gives the slope already: `D0 ~ -1.845477 ln(1/lambda)` (`HAND6_STAKE.md`:256), and light's
+`delta_gamma = D0 / 2` (`HAND6_STAKE.md`:77, per block and per frame), so `d_lambda d -> 0.9227 / lambda` with
+`delta_f` continuous at `0`. `CONE_COUNT.md`'s `L = -1.845477` is the coefficient in `D0`, before the halving that
+makes `delta`; `1.845 / lambda` is `d_lambda D0`. There the derived ladder is geometric in `lambda`. Until then B-F3's NONE ON THE LADDER states exactly what was read,
 its rungs named.
 
 ## 9. Further bare numbers in the stakes and specs
 
 **A1. `N_gamma <= b/3`, `e_f <= b/3`** (HAND-6 section 6 ladder line; HAND-9 section 3; HAND-CARRIER-1 section 5;
 B1b section 3). The split between light and the electron carries no physical content: section 1's cells need the
-total `e <= B/2`. The record's `e_f = 1.07e-14` leaves the budget to light.
+total `e <= B/2`. Before a read the electron's forecast is `6e-7`, HAND-5's step from level 3 to level 4 at
+`lambda = 0`; section 2 takes it, and the balls' allowance, out of light's exterior budget.
 
 **A2. TWO, `|delta_plus - delta_minus| > b`.** One hand puts both polarisations within `B` of the electron only if
 they lie within `2B` of each other: TWO is `|delta_plus - delta_minus| > 2B + e`. Light's axis mean (HAND-6 amendment
 4) gives `delta_plus = delta_minus`; it fires under neither bar.
 
-**A3. RUNS' `b/3`, G-Z2 (iii)'s `b/10`, G-Z5's `b/30`.** Each reads a term that the read's own layout must hold at
-light's error: the origin's logarithm over the ball, and two identities' residuals on the same lines. Each bar is
-light's share of `e`; the `10` and `30` have no derivation. Seen: G-Z5 at most `3.0e-10`, RUNS at most `1.2e-11`
+**A3. RUNS' `b/3`, G-Z2 (iii)'s `b/10`, G-Z5's `b/30`.** RUNS reads the origin's logarithm over the ball, a term of
+`D0` itself: its bar is light's share of `e`. G-Z2 (iii) and G-Z5 are identities whose residuals on the read's layout
+are quadrature error, not rounding: HAND-6 amendment 2 measured `|m0| = 9.2e-10` at `N = 128`, falling as
+`e^(-0.110 DN)` with the grid, far above any rounding floor (`1e-15`). So their derived bar is the quadrature budget
+of one line, `(2/3)` of light's exterior budget, the bar G-Z3 gives each grid difference. A5's rounding floors belong
+to gates comparing two computations of one quantity (referee against hops, kernel against referee), where no
+quadrature enters: the two classes do not conflict. The `10` and `30` have no derivation. Seen: G-Z5 at most `3.0e-10`, RUNS at most `1.2e-11`
 (`HAND6_RESULTS.md`:78), green under either.
 
 **A4. G-Z8 (i), `0.99 g_lambda` and `r_c = max(0.1, 2g/3)`.** The gap bar is `g_lambda - tau_desc`, the descent's
@@ -244,7 +296,9 @@ own convergence tolerance; `0.99` is a hand margin. The cut's floor `0.1` carrie
 `|k| >= 2g/3` the origin's gap law (`3|k|`, checked to `4e-4` out to `0.27`) gives the gap `>= 2g`.
 
 **A5. Multiples of a derived floor.** HAND-9's G-K1 "ten times the floor"; HAND-8's G-M1 "about three times its
-floor"; HAND-6's G-Z1 `1e-7 (1 + |S|)` against the Richardson pair's derived `1.5e-8` relative and `1e-8` absolute;
+floor", which holds at second order (`5e-8` against `1.5e-8` on F5, `3e-6` against `9.5e-7` on F3) and not at first
+(`1e-8` against `3.75e-11`, `267` times, on F5; `1e-7` against `2.4e-9`, `42` times, on F3). f965259e carries G-M1's bars
+"as frozen" to codes `12` and `13`, and B1b's section 6 lists them as derived; they are multiples of the floor; HAND-6's G-Z1 `1e-7 (1 + |S|)` against the Richardson pair's derived `1.5e-8` relative and `1e-8` absolute;
 G-Z4's `3e-6`, "four times the table's rounding". The derived bar is the floor itself, rounding plus truncation, as
 G-IN1's (`SPEC_HAND9_MASS_AMEND1.md` section 5) and G-RESET-F's are.
 
@@ -258,9 +312,22 @@ fall stays near `1000` for every gapped node.
 at `pi/8` of weight `+2.6667`; halving converges in it, with node balls for the small gaps and section 2's grid for the
 returning ridges (section 3). No floor.
 
-**A8. `P = 0.4`** (HAND-6 :176-178): the eight corner regions at `(8/3)/(12 pi^2)` times the log of scale over gap,
-`0.05` each, no cancellation counted (`SURVEY_HAND6.md` section 5). An estimate the record derives; it sets a forecast
-and no branch.
+**A8. `P = 0.4`** (HAND-6 :176-178): the eight corner regions at `(8/3)/(12 pi^2) = 0.0225` times the log of their
+scale over their gap, `0.05` each, no cancellation counted (`SURVEY_HAND6.md` section 5). The form is derived (a cone's
+weight over a log range); `0.05` a region needs `ln(s/g) = 2.22`, and the scale `s` is named nowhere: underived. `P`
+sets `N` through `x*` (section 2), and so whether G-Z3 can read green: a `P` too small gives a grid that G-Z3 reads
+red, NOT READ; G-Z3's third grid keeps an alias at a coincidence of phase from passing. It decides no cell of `d`.
+The derived replacement is section 11's trapezoid bound, whose `M` comes from the node cones.
+
+**A10. `h_max`.** `2^-10` (HAND-6) and `2^-11` (HAND-9 amendment 2 on forms 9 to 11): derived from the stencil's
+`|z| <= 0.5 max|d_j m| h_max < 1e-3`, `phi1`'s branch (section 11, B6).
+
+**A11. B1b (`HAND_LADDER1_STAKE.md` at 0d72c8e4, section 6).** Its open rows `0.99`, `17.5` and `0.95` are items 8, 2
+and 3 here; its `b`, `0.1`, `0.01`, `0.02`, `0.001` and F3 rows are items 1, 4, 5, 6, 7 and 8.
+
+**A12. B1b's G-SIGN.** The four closing weights' signs (`-`, `+`, `-`, `+` at `0.9330`, `0.3558`, `0.6394`, `0.8647`),
+from `HAND1_AMEND1.md`'s node table with `(-1)^n` and the 4 by 3 velocity matrix `(J; grad m^T)/3` (HAND-6 section 5),
+an exact match with two plants. Derived; no bare number.
 
 **A9. Layout constants.** `psi` at `0.45` with width `0.05`, the origin's ball `0.9`, `R_n <= 0.25`,
 `r_0 = g_n/(32 v_max)`, the rules' orders, the step `min(|k|/64, 2^-10)`, HAND-6's ladder strengths. Each is a
@@ -286,7 +353,7 @@ argument here: the reads are to run on a WebGPU kernel.
 | B1 | HAND-9 A1: G-K2 in the record's printed form | DERIVED BUT WITH A CHOICE | derived bound `h + 1e-14`; the exact print is stricter than the derivation |
 | B2 | G-Z0's `0.05` dropped; G-Z0 removed | FORCED; DERIVED | the gap enters only through the strip and G-Z8's denominators; an unconvictable gate is no gate |
 | B3 | the exterior leaves the balls' interiors to the balls | DERIVED BUT WITH A CHOICE | the core cut `R_n/2`; replace by each zero weighted by its partition factor |
-| B4 | `delta = 0.02888`, `N = 640` through `17.5` | UNSUPPORTED (the `17.5`) | section 2: `N = 576` at `b`, `512` at `B` |
+| B4 | `delta = 0.02888`, `N = 640` through `17.5` | UNSUPPORTED (the `17.5`) | section 2: `N = 608` at `b`, `544` at `B`, its 27 balls taken out of the budget |
 | B5 | the ball cut `0.1` | NO PHYSICAL CONTENT | section 4 |
 | B6 | `h_max = 2^-11` | DERIVED BUT WITH A CHOICE | no stencil straddles `phi1`'s branch; the choice: move `h`, not the branch |
 | B7 | exterior grid plus node balls | DERIVED BUT WITH A CHOICE | one valid quadrature; a threshold-free one exists (below) |
@@ -433,10 +500,11 @@ as they read the present layout. Owed: the cone forms on the four-band carrier w
 
 `lean/CIRISHolon/DerivedBars.lean`, registered in `lean/CIRISHolon.lean` after `EndToEnd`. Unchecked here; owed:
 `lake env lean CIRISHolon/DerivedBars.lean`. Theorems: `barB_num`, `share_barB`, `hand_meets`, `hand_fails_edge`,
-`b_inside`, `one_speed_cell`, `sign_cell`, `apart_cell`, `window_F0`, `mid_within`.
+`bar_from_spine` (composes `EndToEnd.light_above`, `RipplesEpoch.epoch_window` and `RipplesEpoch.hand_at_epoch`), `b_inside`, `one_speed_cell`, `sign_cell`, `apart_cell`, `window_F0`, `mid_within`.
 
 Stated, not proved (no `sorry` written):
-- **Grid rule.** For `x >= 14.54`, `2.4 x^(1/2) e^(-x) <= 4.45e-6`; for `x >= 12.92`, `<= 2.13e-5`. Needs a bound on
+- **Grid rule.** For `x >= 14.54`, `2.4 x^(1/2) e^(-x) <= 4.44e-6`; `x >= 14.84`, `<= 3.33e-6`; `x >= 12.93`, `<= 2.10e-5`;
+  `x >= 13.13`, `<= 1.73e-5`. Needs a bound on
   `Real.exp` at these points; the numbers above are from double arithmetic.
 - **Interpolation.** For `d` twice differentiable on `[a, a + D]` with `|d''| <= M`, `|d'| >= s > 0` and a zero inside,
   the linear interpolate's root lies within `M D^2 / (8 s)` of it.

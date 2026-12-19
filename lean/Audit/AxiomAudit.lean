@@ -201,6 +201,11 @@ assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_no_sorry CIRISHolon.Periods.periods_32
 assert_standard_axioms CIRISHolon.Periods.periods_32
+
+-- M1 rows with no Lean statement before 2026-12-19 (DISC-01 to DISC-04-weight), the one rule, chain links 13 and 14.
+assert_no_sorry CIRISHolon.ThirdsWeight.plus_z_minus_two_z
+assert_standard_axioms CIRISHolon.ThirdsWeight.plus_z_minus_two_z
+-- M1PINS-END
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated

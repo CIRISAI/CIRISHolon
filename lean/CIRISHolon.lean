@@ -172,3 +172,4 @@ import CIRISHolon.Species
 import CIRISHolon.SpeciesCopies
 import CIRISHolon.SpeciesPlug
 import CIRISHolon.ContactTurn
+import CIRISHolon.ThirdsWeight

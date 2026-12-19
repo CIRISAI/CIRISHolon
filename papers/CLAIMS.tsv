@@ -24,7 +24,7 @@ DISC-02-count	papers/I.md:44	Counting primitive residues	axis classification and
 DISC-02-grid	papers/I.md:67	6,208 of 32,768 modes	exact finite census	derived	Periods.periods_32	PROVED	L=32 only	-
 DISC-03	papers/II.md:20	signed permutations survive	beat half-trace and exact signed symmetry class	derived	-	ABSENT	Analytic: original 3, t:beat; see P3b	-
 DISC-04	papers/II.md:27	cumulative	closed-orbit shares at 5 and 10 hops	derived	StraightLine.step3_thirds	PROVED	nonzero turn	-
-DISC-04-weight	papers/II.md:32	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	-	ABSENT	Analytic: original 3, p:dial; see P3h	-
+DISC-04-weight	papers/II.md:32	The changes are exactly	single-axis reweighting shifts shares by +z,+z,-2z	derived	ThirdsWeight.plus_z_minus_two_z	PROVED	one orbit, score 1-cos; multi-orbit combination not stated	-
 DISC-05	papers/II.md:40	last Boolean column	existence and uniqueness for fixed generation table	derived	Forced.forced_is_generation, Forced.reading_forced_sm	PROVED	-	-
 DISC-05-colour	papers/II.md:41	six of 96	colour choices compatible with charges	derived	Forced.colour_bits_six_of_96	PROVED	-	-
 DISC-06	papers/II.md:43	translation by three	preservation and equivalence of translation classes	derived	ForcedThree.step_three_keeps_class, ForcedThree.step_three_is_the_walk_on_a_class	PROVED	-	-

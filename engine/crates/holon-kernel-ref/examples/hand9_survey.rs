@@ -230,7 +230,8 @@ fn main() {
             if x.is_finite() { s_off = s_off.min(x); }
         }
     }
-    println!("  of the exterior's minima {} lie on a core's sphere and {n_off} off them; the strip through those off them {s_off:.5}", mins.len() - n_off);
+    let g_off = mins.iter().filter(|m| !on_sphere(m.k)).map(|m| m.gap).fold(f64::INFINITY, f64::min);
+    println!("  of the exterior's minima {} lie on a core's sphere and {n_off} off them, the least of those off them {g_off:.5}; the strip through those off them {s_off:.5}", mins.len() - n_off);
     let mut s_min = f64::INFINITY;
     let mut failed = 0usize;
     for m in &mins {
@@ -300,8 +301,14 @@ fn main() {
         println!("G-Z8 (i), ball of node {}: 0.99 g_n = {:.6e}; bound 1 / (2 sin(0.99 g_n)) = {:.4e}", b.i, 0.99 * b.g, 1.0 / (2.0 * (0.99 * b.g).sin()));
     }
     let (mut worst_excess, mut bmin, mut hgmin) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
+    // the ridge clause as the stake writes it: all 20 of HAND-1's points
+    {
+        let (mut we, mut bm, mut hm) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
+        for k in &rp { let h = hg(*k); let b = ridge_bound_f(form, lam, *k); we = we.min(h - b); bm = bm.min(b); hm = hm.min(h); }
+        println!("ridges, as staked (all 20 points): smallest half-gap {hm:.4}; smallest half-gap minus the bound {we:.3e} (>= -1e-12); smallest bound {bm:.4} (>= 0.95, else held by the strip: ridge strip {s_ridge:.5} >= delta {delta:.5}: {}; half-gap >= g_f {g:.5}: {})", s_ridge >= delta, hm >= g);
+    }
     let rp_in = rp.iter().filter(|k| in_core(**k)).count();
-    println!("ridges: {rp_in} of HAND-1's 20 points lie in a ball's core (left out below)");
+    println!("ridges, beside (deciding nothing): {rp_in} of HAND-1's 20 points lie in a ball's core; the other {}:", rp.len() - rp_in);
     for k in rp.iter().filter(|k| !in_core(**k)) {
         let h = hg(*k);
         let b = ridge_bound_f(form, lam, *k);

@@ -1,0 +1,1 @@
+IN0125_6.json cal 12,6,0.125,6,12,6,5,0 points 92866176 1.4s BIT-EQUAL

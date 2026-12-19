@@ -9,6 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
+import { picture } from "./picture.mjs";
 import { parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -401,6 +402,24 @@ test("--path: a cycle and a missing id are warned about", () => {
   const L = planLayers(P, ["E1"]);
   assert.equal(L.cycles.length, 1);
   assert.match(L.cycles[0], /E1 → E2 → E1|E2 → E1 → E2/);
+});
+
+test("--picture: one self-contained SVG, a node per task, x by layer, milestone rules, the longest chain heavy", () => {
+  const ptree = path.join(root, "plan2"); w(path.join(ptree, "GANTT.md"), planText());
+  const v = buildPath({ tree: ptree, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  const claims = { items: [{ line: 7, claim: "a", class: "derived", verdict: "covered", tasks: ["D1"] }, { line: 8, claim: "b", class: "theory", verdict: "covered", tasks: ["D1", "C1"] }, { line: 9, claim: "c", class: "owed", verdict: "missing", tasks: [] }] };
+  for (const c of [null, claims]) {
+    const { svg } = picture(v, { claims: c });
+    assert.doesNotMatch(svg, /<script|href=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/);
+    for (const id of ["C1", "C2", "D1", "D2a", "D2b", "D3"]) assert.match(svg, new RegExp(`>${id}</text>`));
+    assert.equal((svg.match(/stroke="#7a3e9d"/g) || []).length, 2 + 1); // M1, M2 and the legend
+    assert.ok((svg.match(/stroke-width="3.6"/g) || []).length >= 3 + 1);
+    const x = (id) => Number(svg.match(new RegExp(`<rect x="([0-9.]+)"[^>]*/>\\n<text[^>]*>${id}</text>`))[1]);
+    assert.ok(x("C1") < x("C2") && x("C2") < x("D1") && x("D1") < x("D3") && x("D2a") === x("C1"));
+  }
+  const { svg } = picture(v, { claims });
+  assert.match(svg, /2 claims \(covered\) → D1/);
+  assert.match(svg, /MISSING: no task covers these \(1\)/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

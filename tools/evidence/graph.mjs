@@ -15,6 +15,8 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --picture OUT.svg  the path as one SVG (and OUT.html): x layer, y lane, the longest chains heavy
+//   --picture-claims OUT.svg   the same with the claims that need work joined to their tasks
 //   --chain            the chain theorem's page, step by step, with what the records say of each (also --short)
 //   --step N           one step of the chain, expanded to its records
 //   --counts           nodes and edges by kind for each store
@@ -27,6 +29,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "./chains.mjs";
 import { buildShort, renderShort, renderStep } from "./short.mjs";
 import { buildPath, renderPath } from "./path.mjs";
+import { picture, claimsFrom, writePicture } from "./picture.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const hexOf = (d) => (typeof d === "string" ? d.replace(/^sha-256:/, "") : d && d.value ? d.value : null);
@@ -433,6 +436,8 @@ function main(argv) {
     else if (a === "--short" || a === "--chain") o.q = "short";
     else if (a === "--path") o.q = "path";
     else if (a === "--milestone") o.milestone = argv[++i];
+    else if (a === "--picture") { o.q = "picture"; o.arg = argv[++i]; }
+    else if (a === "--picture-claims") { o.q = "picture"; o.arg = argv[++i]; o.claims = true; }
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
     else if (["--forward", "--store", "--tree", "--config"].includes(a)) o[a.slice(2)] = argv[++i];
@@ -458,6 +463,18 @@ function main(argv) {
   else if (o.q === "theorem") { q = qTheorem(ix, o.arg); t = tTheorem; }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
   else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
+  else if (o.q === "picture") {
+    const v = buildPath({ tree, ix, config, forward, milestone: o.milestone });
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    const claims = o.claims ? claimsFrom(forward, config.picture || {}) : null;
+    const label = `${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "no commit"}${v.branch ? ` (${v.branch})` : ""}`;
+    const pic = picture(v, { claims, title: `The plan to ${v.target}: ${v.layers} layers, ${v.all.length} tasks and parts (${label})`,
+      subtitle: `x: dependency layer, computed from the Requires columns; y: lane, from the lanes table. Heavy: the longest chains. Hover a node for its row.`,
+      foot: `Drawn by tools/evidence/graph.mjs from ${v.tree}${claims ? `; claims that need work from ${claims.source} (${claims.items.length}, load-bearing or unmarked)` : ""}. Standings: ${v.standingsSource}.` });
+    const html = writePicture(path.resolve(o.arg), pic.svg, `The plan to ${v.target}`);
+    q = { svg: path.resolve(o.arg), html, height: pic.height, width: pic.width, layers: v.layers, nodes: v.all.length, claims: claims ? claims.items.length : null, lanes: pic.lanes };
+    t = (_ix, r) => [`Wrote ${r.svg} and ${r.html}: ${r.nodes} nodes on ${r.layers} layers, ${r.width} x ${r.height}${r.claims != null ? `, ${r.claims} claims` : ""}.`];
+  }
   else if (o.q === "short") { q = buildShort({ tree, ix, config, forward }); t = (_ix, v) => renderShort(v); }
   else if (o.q === "step") { const v = buildShort({ tree, ix, config, forward }); q = v.steps.find((x) => x.n === Number(o.arg)) || null; t = () => renderStep(v, o.arg, m); }
   else if (o.q === "orphans") { q = qOrphans(ix, taskListOf(m, config, forward)); t = tOrphans; }

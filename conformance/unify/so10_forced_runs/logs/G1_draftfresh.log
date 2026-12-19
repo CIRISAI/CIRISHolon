@@ -1,0 +1,6 @@
+# 2026-12-19 04:09:04 -0600 g1.sh draftfresh
+# source sha256 8ee4cc63677caa2ca1543f0b291550217cea409a05b8ab66f3607eb16a5c8652  (/private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/g/fresh_src/CIRISHolon/SO10ForcedDraft.lean relative to lean/ when not a scratch copy)
+# Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+# exit 0, wall 187 s, errors 0, sorry warnings 0
+# olean sha256 41c615f2d45b64aa0fd1b74f15e0e14e442c5cdc5640fc4e1be40e100e614597
+draft olean rebuilt from source: ok

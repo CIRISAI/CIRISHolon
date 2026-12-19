@@ -1,0 +1,35 @@
+# 2026-12-19 03:25:46 -0600 G1-local: lake env lean -o <scratch>/CIRISHolon/SO10Forced.olean CIRISHolon/SO10Forced.lean (LEAN_PATH prefix: none)
+# sha256 72169923625b4eda7b3b45d1ab4b3ee3477f7c0472527f525bb221282d0d58d1  CIRISHolon/SO10Forced.lean
+# lean Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+'CIRISHolon.SO10ForcedDraft.count_af_chiral' depends on axioms: [propext]
+'CIRISHolon.SO10ForcedDraft.af_chiral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.compare_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.plant_no_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.plant_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.bn_counts' depends on axioms: [propext]
+'CIRISHolon.SO10ForcedDraft.tables_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.walk_compatible_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.weyl_count_and_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.SO10ForcedDraft.lone_word_hypercharge' depends on axioms: [propext, Quot.sound]
+(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+      215.79 real       166.87 user        45.06 sys
+          6160646144  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            17444847  page reclaims
+                3142  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4682  voluntary context switches
+              477694  involuntary context switches
+       2388858502335  instructions retired
+        884767660305  cycles elapsed
+          7959053888  peak memory footprint
+# exit 1
+# end 2026-12-19 03:29:23 -0600

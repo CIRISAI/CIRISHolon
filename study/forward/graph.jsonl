@@ -13344,6 +13344,84 @@
 {"from":"conformance.water_observatory.view_search.s5","to":"experiment:conformance.water_observatory.view_search","kind":"experiment","role":"harvested","source":"conformance.water_observatory.view_search.s5"}
 {"from":"conformance.water_observatory.view_search.s5","to":"sha-256:187a2cf5f7f37b330bc41aa9e9b8fbc5872625ef31c3ee1c9bedfc0840001ad6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.water_observatory.view_search.s5"}
 {"from":"conformance.water_observatory.view_search.s5","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/water_observatory/VIEW_SEARCH_RESULTS.md#line 64","kind":"source","role":"place","source":"conformance.water_observatory.view_search.s5"}
+{"from":"credits.2026_12.approx_rank_attribution_disagreement","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.approx_rank_attribution_disagreement"}
+{"from":"credits.2026_12.approx_rank_attribution_disagreement","to":"credits.2026_12.labib_russo_approx_rank","kind":"link","role":"qualifies","source":"credits.2026_12.approx_rank_attribution_disagreement.qualifies.labib_russo"}
+{"from":"credits.2026_12.approx_rank_attribution_disagreement","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.approx_rank_attribution_disagreement"}
+{"from":"credits.2026_12.approx_rank_attribution_disagreement.qualifies.labib_russo","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.approx_rank_attribution_disagreement.qualifies.labib_russo"}
+{"from":"credits.2026_12.electric_walk_lr","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.electric_walk_lr"}
+{"from":"credits.2026_12.electric_walk_lr","to":"sha-256:3b9d9bfe0f0b4a612a71daa594c86206addc8c22c44f59800c063d25f34f1234","kind":"source","role":"citation and the session's account of the abstract","source":"credits.2026_12.electric_walk_lr"}
+{"from":"credits.2026_12.electric_walk_lr","to":"task:B15","kind":"use","role":"limit","source":"credits.2026_12.electric_walk_lr.use.b15"}
+{"from":"credits.2026_12.electric_walk_lr.use.b15","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.electric_walk_lr.use.b15"}
+{"from":"credits.2026_12.labib_russo_approx_rank","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.labib_russo_approx_rank"}
+{"from":"credits.2026_12.labib_russo_approx_rank","to":"theorem:Limits.L3","kind":"link","role":"qualifies","source":"credits.2026_12.labib_russo_approx_rank.qualifies.limits_l3"}
+{"from":"credits.2026_12.labib_russo_approx_rank","to":"sha-256:c4f3355edd9708131a1e6c3a794bf84fa8de65c2134445b8dd676295b18ee9ba","kind":"source","role":"citation and the session's account of the abstract","source":"credits.2026_12.labib_russo_approx_rank"}
+{"from":"credits.2026_12.labib_russo_approx_rank.qualifies.limits_l3","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.labib_russo_approx_rank.qualifies.limits_l3"}
+{"from":"credits.2026_12.lean_haar_weingarten","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.lean_haar_weingarten"}
+{"from":"credits.2026_12.lean_haar_weingarten","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.lean_haar_weingarten"}
+{"from":"credits.2026_12.liu_zhou_exact_rank","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.liu_zhou_exact_rank"}
+{"from":"credits.2026_12.liu_zhou_exact_rank","to":"theorem:Boundaries.boundary","kind":"link","role":"qualifies","source":"credits.2026_12.liu_zhou_exact_rank.qualifies.boundaries_3"}
+{"from":"credits.2026_12.liu_zhou_exact_rank","to":"theorem:Limits.L3","kind":"link","role":"qualifies","source":"credits.2026_12.liu_zhou_exact_rank.qualifies.limits_l3"}
+{"from":"credits.2026_12.liu_zhou_exact_rank","to":"sha-256:54fff8a91b61e5967aa1d7fb6fa5eb2bc0e7a993424a39290838675cb3a58f52","kind":"source","role":"citation and the session's account of the abstract","source":"credits.2026_12.liu_zhou_exact_rank"}
+{"from":"credits.2026_12.liu_zhou_exact_rank.qualifies.boundaries_3","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.liu_zhou_exact_rank.qualifies.boundaries_3"}
+{"from":"credits.2026_12.liu_zhou_exact_rank.qualifies.limits_l3","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.liu_zhou_exact_rank.qualifies.limits_l3"}
+{"from":"credits.2026_12.mathlib_pin","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.mathlib_pin"}
+{"from":"credits.2026_12.mathlib_pin","to":"credits.2026_12.mathlib_trapezoid","kind":"link","role":"qualifies","source":"credits.2026_12.mathlib_pin.qualifies.mathlib_trapezoid"}
+{"from":"credits.2026_12.mathlib_pin","to":"sha-256:d0b5c26f5674c5e116c155b8990fac63370cdd2922bd5c885f419ef929dee0ee","kind":"run","role":"the commands and their output","source":"credits.2026_12.mathlib_pin"}
+{"from":"credits.2026_12.mathlib_pin","to":"task:B1b","kind":"use","role":"background","source":"credits.2026_12.mathlib_pin.use.b1b"}
+{"from":"credits.2026_12.mathlib_pin.qualifies.mathlib_trapezoid","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.mathlib_pin.qualifies.mathlib_trapezoid"}
+{"from":"credits.2026_12.mathlib_pin.use.b1b","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.mathlib_pin.use.b1b"}
+{"from":"credits.2026_12.mathlib_trapezoid","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.mathlib_trapezoid"}
+{"from":"credits.2026_12.mathlib_trapezoid","to":"place:CIRISAI/CIRISHolon@af120c079312:conformance/unify/DERIVED_BARS.md#section 11, B7: Is the partition forced, item 3 and (b)","kind":"link","role":"related","source":"credits.2026_12.mathlib_trapezoid.related.derived_bars_b7"}
+{"from":"credits.2026_12.mathlib_trapezoid","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.mathlib_trapezoid"}
+{"from":"credits.2026_12.mathlib_trapezoid","to":"task:B1b","kind":"use","role":"background","source":"credits.2026_12.mathlib_trapezoid.use.b1b"}
+{"from":"credits.2026_12.mathlib_trapezoid.related.derived_bars_b7","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.mathlib_trapezoid.related.derived_bars_b7"}
+{"from":"credits.2026_12.mathlib_trapezoid.use.b1b","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.mathlib_trapezoid.use.b1b"}
+{"from":"credits.2026_12.nielsen_ninomiya_papers","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.nielsen_ninomiya_papers"}
+{"from":"credits.2026_12.nielsen_ninomiya_papers","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.nielsen_ninomiya_papers"}
+{"from":"credits.2026_12.nielsen_ninomiya_papers","to":"task:B6","kind":"use","role":"background","source":"credits.2026_12.nielsen_ninomiya_papers.use.b6"}
+{"from":"credits.2026_12.nielsen_ninomiya_papers.use.b6","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.nielsen_ninomiya_papers.use.b6"}
+{"from":"credits.2026_12.none_finite_density_stationary","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_finite_density_stationary"}
+{"from":"credits.2026_12.none_finite_density_stationary","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_finite_density_stationary"}
+{"from":"credits.2026_12.none_finite_density_stationary","to":"task:A11","kind":"use","role":"background","source":"credits.2026_12.none_finite_density_stationary.use.a11"}
+{"from":"credits.2026_12.none_finite_density_stationary.use.a11","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_finite_density_stationary.use.a11"}
+{"from":"credits.2026_12.none_formal_ergodic","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_formal_ergodic"}
+{"from":"credits.2026_12.none_formal_ergodic","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_formal_ergodic"}
+{"from":"credits.2026_12.none_formal_ergodic","to":"task:B4a","kind":"use","role":"background","source":"credits.2026_12.none_formal_ergodic.use.b4a"}
+{"from":"credits.2026_12.none_formal_ergodic.use.b4a","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_formal_ergodic.use.b4a"}
+{"from":"credits.2026_12.none_formal_float","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_formal_float"}
+{"from":"credits.2026_12.none_formal_float","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_formal_float"}
+{"from":"credits.2026_12.none_formal_float","to":"task:F8","kind":"use","role":"background","source":"credits.2026_12.none_formal_float.use.f8"}
+{"from":"credits.2026_12.none_formal_float","to":"task:F9","kind":"use","role":"background","source":"credits.2026_12.none_formal_float.use.f9"}
+{"from":"credits.2026_12.none_formal_float.use.f8","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_formal_float.use.f8"}
+{"from":"credits.2026_12.none_formal_float.use.f9","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_formal_float.use.f9"}
+{"from":"credits.2026_12.none_index_theorem","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_index_theorem"}
+{"from":"credits.2026_12.none_index_theorem","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_index_theorem"}
+{"from":"credits.2026_12.none_index_theorem","to":"task:B6","kind":"use","role":"background","source":"credits.2026_12.none_index_theorem.use.b6"}
+{"from":"credits.2026_12.none_index_theorem.use.b6","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_index_theorem.use.b6"}
+{"from":"credits.2026_12.none_integrable_occ3","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_integrable_occ3"}
+{"from":"credits.2026_12.none_integrable_occ3","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_integrable_occ3"}
+{"from":"credits.2026_12.none_integrable_occ3","to":"task:A9b","kind":"use","role":"background","source":"credits.2026_12.none_integrable_occ3.use.a9b"}
+{"from":"credits.2026_12.none_integrable_occ3.use.a9b","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_integrable_occ3.use.a9b"}
+{"from":"credits.2026_12.none_interacting_lr","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_interacting_lr"}
+{"from":"credits.2026_12.none_interacting_lr","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_interacting_lr"}
+{"from":"credits.2026_12.none_interacting_lr","to":"task:B15","kind":"use","role":"background","source":"credits.2026_12.none_interacting_lr.use.b15"}
+{"from":"credits.2026_12.none_interacting_lr.use.b15","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_interacting_lr.use.b15"}
+{"from":"credits.2026_12.none_price_lattice_integral","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_price_lattice_integral"}
+{"from":"credits.2026_12.none_price_lattice_integral","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.none_price_lattice_integral"}
+{"from":"credits.2026_12.none_price_lattice_integral","to":"task:F1","kind":"use","role":"background","source":"credits.2026_12.none_price_lattice_integral.use.f1"}
+{"from":"credits.2026_12.none_price_lattice_integral.use.f1","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.none_price_lattice_integral.use.f1"}
+{"from":"credits.2026_12.pra_two_walkers","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.pra_two_walkers"}
+{"from":"credits.2026_12.pra_two_walkers","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.pra_two_walkers"}
+{"from":"credits.2026_12.pra_two_walkers","to":"task:A9","kind":"use","role":"background","source":"credits.2026_12.pra_two_walkers.use.a9"}
+{"from":"credits.2026_12.pra_two_walkers.use.a9","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.pra_two_walkers.use.a9"}
+{"from":"credits.2026_12.rank_upper_below_039","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.rank_upper_below_039"}
+{"from":"credits.2026_12.rank_upper_below_039","to":"theorem:Limits.L3","kind":"link","role":"related","source":"credits.2026_12.rank_upper_below_039.related.limits_l3"}
+{"from":"credits.2026_12.rank_upper_below_039","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.rank_upper_below_039"}
+{"from":"credits.2026_12.rank_upper_below_039.related.limits_l3","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.rank_upper_below_039.related.limits_l3"}
+{"from":"credits.2026_12.two_particle_selection_rules","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.two_particle_selection_rules"}
+{"from":"credits.2026_12.two_particle_selection_rules","to":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","kind":"source","role":"the team lead's account of the two search summaries","source":"credits.2026_12.two_particle_selection_rules"}
+{"from":"credits.2026_12.two_particle_selection_rules","to":"task:A9","kind":"use","role":"background","source":"credits.2026_12.two_particle_selection_rules.use.a9"}
+{"from":"credits.2026_12.two_particle_selection_rules.use.a9","to":"experiment:credits.2026_12","kind":"experiment","role":"forward","source":"credits.2026_12.two_particle_selection_rules.use.a9"}
 {"from":"engine.kernel.copies.s1","to":"experiment:engine.kernel.copies","kind":"experiment","role":"harvested","source":"engine.kernel.copies.s1"}
 {"from":"engine.kernel.copies.s1","to":"sha-256:882dfed93116912567fb570b514570296beeb4f818d9d15b78351287ab6c6e17","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.copies.s1"}
 {"from":"engine.kernel.copies.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/COPIES_RESULTS.md#line 14","kind":"source","role":"place","source":"engine.kernel.copies.s1"}
@@ -15388,6 +15466,7 @@
 {"from":"sha-256:3b7db86360490a1a7313f781e2aa34c44308285c79cd069f65bd3941627547e2","to":"path:conformance/baryo/t5/posthoc_overshoot.py","kind":"file","role":"named at ca2c8cba9ff1","source":"holon/files.jsonl"}
 {"from":"sha-256:3b8c0151c5f7e2c9a670ed16bc863c10844fd85f091d4668600be52188f0d414","to":"path:conformance/unify/BREAK_RANK_ONE1_STAKE.md","kind":"file","role":"named at 13ffec5b6a1e","source":"holon/files.jsonl"}
 {"from":"sha-256:3b953a060cbe570eea341a24becb11020ef401180c89834bc75fde2710625754","to":"path:conformance/water_observatory/RESPONSE1_AMENDMENT_3.md","kind":"file","role":"named at 6093fff05d78","source":"holon/files.jsonl"}
+{"from":"sha-256:3b9d9bfe0f0b4a612a71daa594c86206addc8c22c44f59800c063d25f34f1234","to":"path:study/forward/credits.2026_12/sources/arxiv_2611_20516.txt","kind":"file","role":"named","source":"credits.2026_12.electric_walk_lr"}
 {"from":"sha-256:3bc09d707d09875843175502a6e2a650493d0ec6561d2240f08d0994c2863844","to":"path:conformance/omega/KERNEL_READ1_RESULTS.md","kind":"file","role":"named at 539ce76e2264","source":"holon/files.jsonl"}
 {"from":"sha-256:3bcfd1f5b6c054cb82fd1675bb4012f21bf6b85979a04ae740cc984d9149e93e","to":"path:conformance/water_observatory/TRIPLE_POINT_PREREG.md","kind":"file","role":"named at c5919a22cac0","source":"holon/files.jsonl"}
 {"from":"sha-256:3bd12258a3435cdb2abe052dafdf804a0508b6166bc3101efd6abeece8cffa50","to":"path:lean/CIRISHolon/DerivedBars.lean","kind":"file","role":"named","source":"unify.derived_bars.speed_lane.bar_b"}
@@ -15691,6 +15770,7 @@
 {"from":"sha-256:54b4acb7779a6d2440ac3e5920cebc066686878be9f498c2c23a62456c2bc43c","to":"path:conformance/unify/cross_rate1_runs/logs/gturn_L15.txt","kind":"file","role":"named at e386291c3766","source":"holon/files.jsonl"}
 {"from":"sha-256:54d66691a581b3a7c1bed294577a216bfd3f63af22de8066ed062384a4161c55","to":"path:conformance/unify/MASSES1B_STAKE.md","kind":"file","role":"named at 2e1a8393827a","source":"holon/files.jsonl"}
 {"from":"sha-256:54e173febc4c2c4cd31babdcba2355f944507cdbe25e43e041265765dca644fc","to":"path:holon/store/experiments/conformance.unify.nu_pass1.json","kind":"file","role":"named","source":"holon/files.jsonl"}
+{"from":"sha-256:54fff8a91b61e5967aa1d7fb6fa5eb2bc0e7a993424a39290838675cb3a58f52","to":"path:study/forward/credits.2026_12/sources/arxiv_2612_02236.txt","kind":"file","role":"named","source":"credits.2026_12.liu_zhou_exact_rank"}
 {"from":"sha-256:5517d37e29209b92f0878ea0fea9539d8bb9ae6761430c81d576c27ef07c847d","to":"path:engine/output/q7b_seam/spread_precheck.log","kind":"file","role":"named at 4588d07eb775","source":"holon/files.jsonl"}
 {"from":"sha-256:5523803a0695f0a7ef06902a65a9378f78e07f3080a5e9e249f6866372292288","to":"path:conformance/gravity/bridge6_run.log","kind":"file","role":"named at bf78b6f6a838","source":"holon/files.jsonl"}
 {"from":"sha-256:553c09506232724c6158eed7eb7c188632525aea563c5c39500c78e0cde83ae7","to":"path:conformance/omega/BARRINGTON5_KERNEL_RESULTS.md","kind":"file","role":"named at 5113435a1504","source":"holon/files.jsonl"}
@@ -17030,6 +17110,7 @@
 {"from":"sha-256:c49cd16e78e6b0fe1641e95c20baa64af31e6666c060155ad12a5780f559cebe","to":"path:holon/store/experiments/conformance.unify.order_limit1.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:c4d69755f70b7591267cb4fa67945edac9e3731f518c2c192dc164adbb742f2c","to":"path:engine/crates/holon-unify/examples/lorentz1q.rs","kind":"file","role":"named at e3c9ef3a035e","source":"holon/files.jsonl"}
 {"from":"sha-256:c4e72c09ebfab72ea141e8becdadc590eaf75c5a52b199126594e879e3830bc8","to":"path:conformance/water_observatory/ct2/expectation.json","kind":"file","role":"named at f4fd86f24cf6","source":"holon/files.jsonl"}
+{"from":"sha-256:c4f3355edd9708131a1e6c3a794bf84fa8de65c2134445b8dd676295b18ee9ba","to":"path:study/forward/credits.2026_12/sources/arxiv_2612_22763.txt","kind":"file","role":"named","source":"credits.2026_12.labib_russo_approx_rank"}
 {"from":"sha-256:c50ea6391dcc0f30b89072cb3b155eda46337d43d28f5919a855a0ec3d329464","to":"path:holon/store/experiments/conformance.omega.first_heat3_cell.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:c52c03116760ee14f30343841efd8d6541f7b3b7f9740141dff4fe32dcc8ffff","to":"path:conformance/omega/ONE_READ1_AMEND7.md","kind":"file","role":"named at 98ada586d0d2","source":"holon/files.jsonl"}
 {"from":"sha-256:c5719fdb15d8c7b89f3c2a1941a1379ddbd41c84cb653a745367c452445224bd","to":"path:conformance/water_observatory/field6/exchange_R2.9.json","kind":"file","role":"named at 3fa29af5e08d","source":"holon/files.jsonl"}
@@ -17178,6 +17259,7 @@
 {"from":"sha-256:d06f481b1ebb7ceac9052b69499bf0e50fdf82b1dccb1466fb87cafc3129d9bc","to":"path:conformance/water_observatory/replace0/molsearch2_5ps/hbond_search.txt","kind":"file","role":"named at 50af3435d845","source":"holon/files.jsonl"}
 {"from":"sha-256:d08cd151a0e74e0432c2a47ba2df32ca2473cee64d6a4431664c4b12e31dc08e","to":"path:holon-documents/store/experiments/papers.v.json","kind":"file","role":"named","source":"holon-documents/files.jsonl"}
 {"from":"sha-256:d09d9b54aa967861331d6d2925667dd1b31a05a92909c24e43b639552105debb","to":"path:conformance/unify/CELL1_STAKE.md","kind":"file","role":"named at 59df624095a7","source":"holon/files.jsonl"}
+{"from":"sha-256:d0b5c26f5674c5e116c155b8990fac63370cdd2922bd5c885f419ef929dee0ee","to":"path:study/forward/credits.2026_12/sources/mathlib_pin_check.txt","kind":"file","role":"named","source":"credits.2026_12.mathlib_pin"}
 {"from":"sha-256:d0bb5e12258e9360b5c16b8426f155b6545125b59b312313953b24a45b7993ab","to":"path:holon/store/experiments/conformance.rank.stabfid45_rust.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:d0c968fdf9e845fd9662737b0e49730dafdf18f3ffaa1f96c03222f8200106d2","to":"path:engine/kernel/SPEC_HAND5_ELECTRON_AMEND2.md","kind":"file","role":"named at d6e7ed652da7","source":"holon/files.jsonl"}
 {"from":"sha-256:d0cc1edd4f198540b8e4d5aae436113f9001675169082b3d49b32ae390967d93","to":"path:conformance/water_observatory/census_de4_on.log","kind":"file","role":"named at db02264b0602","source":"holon/files.jsonl"}
@@ -17277,6 +17359,7 @@
 {"from":"sha-256:d8588686580b0ceca58722364c17f8e51cd28aab78cf6a7929b43cc618f80469","to":"path:conformance/unify/RCHARGES1_STAKE.md","kind":"file","role":"named at 0fb96e730b75","source":"holon/files.jsonl"}
 {"from":"sha-256:d891f14c2a61a971d482142587096ee521d4ba9738d8af74a54bdfc2f18e62b4","to":"path:conformance/unify/END_TO_END.md","kind":"file","role":"named at 63be059843ee","source":"holon-documents/files.jsonl"}
 {"from":"sha-256:d8b6d4c18d04f814f66e27b62db88b14d5eb9f7d397c4621f8fd03581341e8e5","to":"path:conformance/crystal/qcd2_sym/x4.0_N8_B1.json","kind":"file","role":"named at ee4dad47f8e1","source":"holon/files.jsonl"}
+{"from":"sha-256:d8c31e9d3e48f4a9be3fd979e554f72cbdd10c039469de5ccbfc2ce02e461aea","to":"path:study/forward/credits.2026_12/sources/search_summaries_2026_12_18.txt","kind":"file","role":"named","source":"credits.2026_12.approx_rank_attribution_disagreement"}
 {"from":"sha-256:d8c5b267c2c9f2fcdd1073d2c6f2c52c43f36624a41fb44b066ad08b09fc9855","to":"path:conformance/water_observatory/ct2/node_twist_R3.4_t90.json","kind":"file","role":"named at f4fd86f24cf6","source":"holon/files.jsonl"}
 {"from":"sha-256:d8f30ea693822f6c0fd0c1e7d1685c535960d7aa6cba5522497c37efbd90b83f","to":"path:conformance/unify/higgs1_runs/GATES_P-H.txt","kind":"file","role":"named at e72e9ffe1803","source":"holon/files.jsonl"}
 {"from":"sha-256:d8f89281a773f1d6e22d48a9ae6b2b7ff6394453183baa6d16eed74db0b29c8c","to":"path:holon/store/experiments/conformance.unify.rcharges1.json","kind":"file","role":"named","source":"holon/files.jsonl"}

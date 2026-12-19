@@ -39,7 +39,7 @@ export function laneOf(v) {
   lanes.forEach((l, i) => { for (const seg of l.handoffs.split("→").slice(1)) for (const x of idsIn(seg.split(/\.\s/)[0]).flatMap(expand)) if (!lane.has(x)) lane.set(x, i); });
   lanes.forEach((l, i) => { for (const x of idsIn(l.handoffs).flatMap(expand)) if (!lane.has(x)) lane.set(x, i); });
   // a part no lane names goes with its task, or with a sibling part
-  for (const x of ids) if (!lane.has(x)) { const b = x.replace(/[a-z]$/, ""); const sib = ids.find((y) => y !== x && y.replace(/[a-z]$/, "") === b && lane.has(y)); if (lane.has(b)) lane.set(x, lane.get(b)); else if (sib) lane.set(x, lane.get(sib)); }
+  for (const x of ids) if (!lane.has(x)) { const b = x.replace(/·.*$/, "").replace(/[a-z]$/, ""); if (lane.has(x.replace(/·.*$/, ""))) { lane.set(x, lane.get(x.replace(/·.*$/, ""))); continue; } const sib = ids.find((y) => y !== x && y.replace(/[a-z]$/, "") === b && lane.has(y)); if (lane.has(b)) lane.set(x, lane.get(b)); else if (sib) lane.set(x, lane.get(sib)); }
   return lane;
 }
 

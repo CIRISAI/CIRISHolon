@@ -659,6 +659,15 @@ test("pictures: red, amber and green are used for strength marks only, each doub
   const big = bigPicture(v, lm, byTask, "D1", { drawn: "fixture" }).svg;
   assert.deepEqual(ragLeaks(big), []);
   assert.match(big, /you are here: D1/);
+  const goals = { mission: { statement: "sustainable adaptive coherence" }, decl: { signed: [], proposals: [] }, milestones: [
+    { id: "M1", title: "Foundations", papers: ["I"], ready: true, own: ["C1"], laterParts: [], ledger: { rows: 3, PROVED: 2, ABSENT: 1, RUN: 0 } },
+    { id: "M2", title: "Interacting", papers: ["IV"], ready: false, own: ["D1"], laterParts: [], ledger: { rows: 1, PROVED: 1, ABSENT: 0, RUN: 0 } }] };
+  const bigG = bigPicture(v, lm, byTask, "D1", { drawn: "fixture", goals }).svg;
+  assert.match(bigG, /M-1<\/tspan> sustainable adaptive coherence/);
+  assert.match(bigG, /Goal: no signed Goal on record/);
+  assert.match(bigG, />READY</); assert.match(bigG, />not ready</);
+  assert.match(bigG, new RegExp(`stroke="${"#1f4e9c"}" stroke-width="3.5" stroke-dasharray`));
+  assert.deepEqual(ragLeaks(bigG), []);
   assert.match(big, />KEY</);
   assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(big));
   assert.match(whereLine(v, lm, "D3"), /layer 4 of 4/);

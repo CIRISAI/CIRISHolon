@@ -529,7 +529,8 @@ function main(argv) {
     if (!v.all.some((x) => x.id === id)) { process.stderr.write(`${id} is not on the route to ${v.target}\n`); return 2; }
     const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
     const lanes = laneOf(v);
-    const big = bigPicture(v, lanes, legsByTaskOf(W), id, { drawn: drawnLine(v) });
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W) });
+    const big = bigPicture(v, lanes, legsByTaskOf(W), id, { drawn: drawnLine(v), goals: G });
     const chrome = (config.picture || {}).chrome;
     if (o.q === "picture") {
       const svgFile = path.resolve(o.arg); fs.writeFileSync(svgFile, big.svg);

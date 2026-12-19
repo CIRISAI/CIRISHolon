@@ -233,13 +233,13 @@ export function renderPng(svgFile, pngFile, width, height, chrome) {
 // cannot be read at 1,500 px: a layer column is under 90 px wide), each lane with its legs counted by strength, the
 // milestone rules, the critical chain in thick black, the task in hand filled blue, what it needs and what waits on
 // it outlined blue, and the task's own lane expanded below into titled boxes with their strongest and weakest legs.
-export function bigPicture(v, laneMap, legsByTask, here, { drawn = "" } = {}) {
+export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = null } = {}) {
   const W = 1500, o = [];
   const names = v.lanes.map((l) => l.name);
   const lanesN = names.length + (v.all.some((t) => !laneMap.has(t.id)) ? 1 : 0);
   const laneName = (i) => names[i] || "Other";
   const laneIdx = (id) => (laneMap.has(id) ? laneMap.get(id) : names.length);
-  const nL = v.layers, left = 250, colW = (W - left - 20) / nL, chipW = Math.min(78, colW - 8), chipH = 30, rowGap = 6;
+  const nL = v.layers, left = 250, colW = (W - left - 20) / nL, chipW = Math.min(78, colW - 8), chipH = 25, rowGap = 4;
   const byId = new Map(v.all.map((t) => [t.id, t]));
   const me = here ? byId.get(here) : null;
   const near = new Set(me ? [...me.requires, ...v.all.filter((t) => t.requires.includes(here)).map((t) => t.id)] : []);
@@ -248,7 +248,7 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "" } = {}) {
   // rows
   const cell = new Map(); for (const t of v.all) { const k = `${laneIdx(t.id)}:${t.layer}`; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(t.id); }
   const rowH = [...Array(lanesN).keys()].map((b) => Math.max(b === (here && laneMap.has(here) ? laneMap.get(here) : -1) ? 100 : 70, Math.max(1, ...[...Array(nL).keys()].map((l) => (cell.get(`${b}:${l + 1}`) || []).length)) * (chipH + rowGap) + 22));
-  const top = 162; const rowTop = []; let y = top; for (let b = 0; b < lanesN; b++) { rowTop.push(y); y += rowH[b]; }
+  const top = 136; const rowTop = []; let y = top; for (let b = 0; b < lanesN; b++) { rowTop.push(y); y += rowH[b]; }
   const gridBottom = y;
   const pos = new Map();
   for (const [k, ids] of cell) { const [b, l] = k.split(":").map(Number); ids.sort(); ids.forEach((id, i) => pos.set(id, { x: left + (l - 1) * colW + (colW - chipW) / 2, y: rowTop[b] + 11 + i * (chipH + rowGap) })); }
@@ -277,7 +277,7 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "" } = {}) {
     o.push(`<rect x="${p.x}" y="${p.y}" width="${chipW}" height="${chipH}" rx="5" fill="${isMe ? INK.blueFill : "#ffffff"}" stroke="${stroke}" stroke-width="${sw}"${b.dash ? ` stroke-dasharray="${b.dash}"` : ""}/>`);
     if (critSet.has(t.id) && (isMe || isNear)) o.push(`<rect x="${p.x - 4}" y="${p.y - 4}" width="${chipW + 8}" height="${chipH + 8}" rx="7" fill="none" stroke="${INK.black}" stroke-width="2"/>`);
     if (b.double) o.push(`<rect x="${p.x + 4}" y="${p.y + 4}" width="${chipW - 8}" height="${chipH - 8}" rx="3" fill="none" stroke="${stroke}" stroke-width="1.2"/>`);
-    o.push(`<text x="${p.x + chipW / 2}" y="${p.y + 21}" font-size="17" font-weight="bold" text-anchor="middle" fill="${faded ? INK.soft : isMe ? INK.blue : INK.text}">${esc(t.id)}</text>`);
+    o.push(`<text x="${p.x + chipW / 2}" y="${p.y + 18}" font-size="16" font-weight="bold" text-anchor="middle" fill="${faded ? INK.soft : isMe ? INK.blue : INK.text}">${esc(t.id)}</text>`);
   }
   // "you are here" in the lane's own label column, with a blue arrow to the chip
   if (me) { const p = pos.get(here), b = laneIdx(here), ly = rowTop[b] + 82; o.push(`<text x="24" y="${ly}" font-size="17" font-weight="bold" fill="${INK.blue}">you are here: ${esc(here)}</text>`); o.push(`<path d="M${24 + 9.5 * (14 + here.length)},${ly - 6} L${p.x - 6},${p.y + chipH / 2}" fill="none" stroke="${INK.blue}" stroke-width="2" stroke-dasharray="4 3"/>`); }
@@ -306,12 +306,29 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "" } = {}) {
     ey += Math.ceil(lane.length / per) * (bh + 14) + 10;
   }
   const kh = keySvg(o, 12, ey, W - 24, drawn, [["blueline", null, "blue outline: what it needs, what waits"], ["milestone", null, "purple dashes: milestone reached"], ["faded", null, "grey border: elsewhere on the route"]]);
-  const H = Math.ceil(ey + kh + 12);
+  // the goals strip: M-1, the goal on record, and the milestones as boxes with readiness in words and border style
+  const strip = [];
+  let SH = 0;
+  if (goals) {
+    const g = goals, mine = me ? (g.milestones.find((ms) => ms.own.includes(here)) || g.milestones.find((ms) => (ms.laterParts || []).some((x) => x.startsWith(here)))) : null;
+    strip.push(`<text x="20" y="30" font-size="17" fill="${INK.text}"><tspan font-weight="bold">M-1</tspan> ${esc(fitWords(g.mission ? g.mission.statement : "no mission file in the tree", 30, 120))}</text>`);
+    const gd = g.decl.signed.length ? `Goal: ${g.decl.signed.length} declaration(s) on record` : g.decl.proposals.length ? `Goal: PROPOSED, not signed: ${fitWords(g.decl.proposals[0].goal || g.decl.proposals[0].text || "", 14, 110)}` : "Goal: no signed Goal on record";
+    strip.push(`<text x="20" y="56" font-size="17" fill="${INK.soft}">${esc(gd)}</text>`);
+    const ms = g.milestones.filter((x) => /^M[1-4]$/.test(x.id)), bw = (W - 40 - (ms.length - 1) * 12) / ms.length;
+    ms.forEach((x, i) => {
+      const bx = 20 + i * (bw + 12), by = 68, isMine = mine && mine.id === x.id, t = x.ledger;
+      strip.push(`<rect x="${bx}" y="${by}" width="${bw}" height="66" rx="6" fill="#ffffff" stroke="${isMine ? INK.blue : INK.black}" stroke-width="${isMine ? 3.5 : x.ready ? 2 : 1.6}"${x.ready ? "" : ' stroke-dasharray="8 5"'}/>`);
+      strip.push(`<text x="${bx + 12}" y="${by + 24}" font-size="18" font-weight="bold" fill="${INK.text}">${esc(`${x.id} ${fitWords(x.title, 3, 22)}`)}</text><text x="${bx + bw - 12}" y="${by + 24}" font-size="16" font-weight="bold" text-anchor="end" fill="${INK.text}">${x.ready ? "READY" : "not ready"}</text>`);
+      strip.push(`<text x="${bx + 12}" y="${by + 50}" font-size="16" fill="${INK.soft}">${esc(`${x.papers.join(", ")}: ${t.rows} rows, ${t.PROVED} proved, ${t.ABSENT} no Lean, ${t.RUN} run`)}</text>`);
+    });
+    strip.push(`<line x1="12" y1="142" x2="${W - 12}" y2="142" stroke="${INK.faint}" stroke-width="2"/>`);
+    SH = 140;
+  }
+  const H = Math.ceil(ey + kh + 12 + SH);
   const head = [
-    `<text x="20" y="40" font-size="28" font-weight="bold" fill="${INK.text}">${esc(`The route to ${v.target}: ${v.all.length} tasks on ${v.layers} layers${me ? ` · you are at ${here}` : ""}`)}</text>`,
-    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(`Lanes as rows, tasks as chips by layer; 52 titled boxes cannot be read at 1,500 px, so your lane is opened below.`)}</text>`,
-    `<text x="20" y="98" font-size="17" fill="${INK.soft}">${esc(me ? whereLine(v, laneMap, here) : "Red, amber and green mean strength of evidence only.")}</text>`];
-  return { svg: [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`, ...head, ...o, `</svg>`].join("\n"), width: W, height: H };
+    `<text x="20" y="40" font-size="26" font-weight="bold" fill="${INK.text}">${esc(`The route to ${v.target}: ${v.all.length} tasks on ${v.layers} layers${me ? ` · you are at ${here}` : ""}`)}</text>`,
+    `<text x="20" y="70" font-size="17" fill="${INK.soft}">${esc(me ? `${whereLine(v, laneMap, here)} Lanes as rows, chips by layer; your lane is opened below.` : "Lanes as rows, chips by layer. Red, amber and green mean strength of evidence only.")}</text>`];
+  return { svg: [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`, ...strip, `<g transform="translate(0,${SH})">`, ...head, ...o, `</g>`, `</svg>`].join("\n"), width: W, height: H };
 }
 const uniqArr = (a) => [...new Set(a)];
 

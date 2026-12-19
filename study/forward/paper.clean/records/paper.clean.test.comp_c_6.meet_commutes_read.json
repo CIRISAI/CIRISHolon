@@ -12,7 +12,7 @@
   "what": "model",
   "name": "the test of Computation C.6 (The meeting at the engine's cadence)"
  },
- "when": "WHAT: prove EncounterDraft.meet_commutes_read as stated (lean/CIRISHolon/EncounterDraft.lean line 421, sorry there). CONFIRMS: proved as stated, or with an added hypothesis named. KILLS: refuted: the statement false as stated. DECIDED BY: a Lean proof or refutation (the stake: proved as stated, proved with an added hypothesis, refuted, not decided). REGISTERED: A9B_ENCOUNTER1_STAKE (frozen 2026-12-19 at 0b819434, read). Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 1267; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: prove EncounterDraft.meet_commutes_read as stated (lean/CIRISHolon/EncounterDraft.lean line 421, sorry there). CONFIRMS: proved as stated, or with an added hypothesis named. KILLS: refuted: the statement false as stated. DECIDED BY: a Lean proof or refutation (the stake: proved as stated, proved with an added hypothesis, refuted, not decided). REGISTERED: A9B_ENCOUNTER1_STAKE (frozen 2026-12-19 at 0b819434, read). Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1267; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1267, {#comp:C.6}"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "conformance/unify/a9b_encounter/DECIDED.md",
      "at": "line 16"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "lean/CIRISHolon/EncounterDraft.lean",
      "at": "meet_commutes_read, line 421 (theorem, sorry)"
     }

@@ -240,5 +240,13 @@
    "conformance/unify/WORLDS_CENSUS1_STAKE.md": "What price does every cut of the beat into smaller steps pay, read from every starting step?",
    "engine/kernel/KBENCH1_STAKE.md": "How does the hand-written kernel compare with its Rust reference, side by side, tier by tier?"
   }
+ },
+ "paper_land": {
+  "about": "how paper_land.mjs lands a paper: the folder of its Study records, the step that rebuilds and checks them, and the gates that must pass on the papers as they would land before anything is committed",
+  "records": "study/forward/paper.clean/records",
+  "statements": "tools/evidence/paper_statements.sh",
+  "gates": [
+   "python3 -B Audit/claims_audit.py"
+  ]
  }
 }

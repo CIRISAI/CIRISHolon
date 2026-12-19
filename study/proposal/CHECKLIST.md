@@ -70,4 +70,7 @@
 - [ ] Every numbered result has a mark (proved, computed, replayed, proved on paper, ruled, open) and a marker that
       code reads.
 - [ ] The appendices are generated at a named commit and pasted unedited.
+- [ ] The paper was landed in order: the body committed, the landing rehearsed with the audits, the records rebuilt
+      at that commit and committed alone, the appendices generated at the records' commit. `paper_land.mjs --check`
+      passes at the tag.
 - [ ] Owed tests are shown beside proved-and-identified results.

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.6 (Copies are families)"
  },
- "when": "WHAT: what breaks rank one, and the second light scale (Prediction 5.13). CONFIRMS: something in the walk breaks rank one and gives the second light scale, the three light levels in the ratios 0.064813 : 0.52621 : 1 (Prediction 5.13). KILLS: nothing in the walk breaks rank one (two families stay massless), as for Prediction 5.13. DECIDED BY: what breaks rank one. REGISTERED: TURN_ONE2_STAKE (frozen 2026-12-15 at be0fad90, not read). Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 963; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
+ "when": "WHAT: what breaks rank one, and the second light scale (Prediction 5.13). CONFIRMS: something in the walk breaks rank one and gives the second light scale, the three light levels in the ratios 0.064813 : 0.52621 : 1 (Prediction 5.13). KILLS: nothing in the walk breaks rank one (two families stay massless), as for Prediction 5.13. DECIDED BY: what breaks rank one. REGISTERED: TURN_ONE2_STAKE (frozen 2026-12-15 at be0fad90, not read). Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 963; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 963, {#id:3.6}"
     }

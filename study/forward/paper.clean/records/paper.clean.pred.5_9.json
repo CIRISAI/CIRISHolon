@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $w = -1$ \\\\ Freedom. none \\\\ Decided by. the equation of state over redshift \\\\ Killed by. an evolving $w$ at 5 sigma in each of two independent combinations of data (today $2.7$ to $3.2$ sigma)",
+ "says": "Number: $w = -1$ \\\\ Freedom: none \\\\ Decided by: the equation of state over redshift \\\\ Killed by: an evolving $w$ at 5 sigma in each of two independent combinations of data (today $2.7$ to $3.2$ sigma)",
  "about": {
   "what": "world",
   "name": "Prediction 5.9 (Dark energy)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1082, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1097, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1082, {#pred:5.9}"
+     "at": "line 1097, {#pred:5.9}"
     }
    },
    "how": "the paper states it (Prediction 5.9, mark ○)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "STEELMAN.md",
      "at": "the document"
     }

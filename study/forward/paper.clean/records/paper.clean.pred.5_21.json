@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $\\sin^2\\theta_W = 0.23165$, $\\alpha_s = 0.11793$ \\\\ Freedom. given $\\alpha_{em}$ at the meeting scale \\\\ Measured. $0.2312$; $0.1180 \\pm 0.0009$ \\\\ As registered or reported. the engine's two-loop run, after the measurement",
+ "says": "Number: $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error \\\\ Freedom: given the partner spectrum \\\\ Measured: $125.25$ GeV \\\\ As registered or reported: inside the range",
  "about": {
   "what": "world",
-  "name": "Prediction 5.21 (One coupling)"
+  "name": "Prediction 5.21 (The Higgs)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1182, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1196, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1182, {#pred:5.21}"
+     "at": "line 1196, {#pred:5.21}"
     }
    },
    "how": "the paper states it (Prediction 5.21, mark ◇)"
@@ -32,8 +32,8 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
-     "path": "conformance/unify/TABLE_ROWS2_RESULTS.md",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "path": "conformance/unify/HIGGS2_RESULTS.md",
      "at": "the results document"
     }
    },

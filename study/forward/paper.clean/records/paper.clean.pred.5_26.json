@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. $104.6$ GeV Dirac mass \\\\ Freedom. none (registered) \\\\ Measured. the join, the Dirac mass at which the matter excess closes, on the walk's fixed point \\\\ As registered or reported. missed, on the high side; $181.0$ GeV closes it, a factor $1.731$. The factor $\\sqrt 3 = 1.7321$ is the whole's coupling over one copy's, proved given that the coupling read at the join is one copy's, a statement adopted after the miss",
+ "says": "Number: the top at the unified coupling $y_U = 1/\\sqrt 3$, one share of three \\\\ Freedom: given $y_U = 1/\\sqrt 3$ \\\\ Measured: the top mass \\\\ As registered or reported: met: the top lies on the measured one; the join closes at a cell of $1.275$ Planck lengths, wide of $1.110$, as registered",
  "about": {
   "what": "world",
-  "name": "Prediction 5.26 (The join at rank one)"
+  "name": "Prediction 5.26 (The top at the join)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1222, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1236, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1222, {#pred:5.26}"
+     "at": "line 1236, {#pred:5.26}"
     }
    },
    "how": "the paper states it (Prediction 5.26, mark ◇)"
@@ -32,24 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
-     "path": "conformance/unify/RANK_JOIN1_RESULTS.md",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "path": "conformance/unify/THIRD_JOIN1_RESULTS.md",
      "at": "the results document"
     }
    },
    "how": "the run's results, as the paper's Appendix C reads them"
-  },
-  {
-   "role": "source",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
-     "path": "STEELMAN.md",
-     "at": "the document"
-    }
-   },
-   "how": "the paper reads the result from it"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

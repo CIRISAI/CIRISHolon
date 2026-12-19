@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number. only on things in motion, at one of 27 exact shares or the mean of two or three of them \\\\ Freedom. none \\\\ Decided by. fractional-charge searches \\\\ Killed by. a fractional charge at rest; a free particle of one colour at rest; a charge off the thirds in motion not among the shares",
+ "says": "Number: only on things in motion, at one of 27 exact shares or the mean of two or three of them \\\\ Freedom: none \\\\ Decided by: fractional-charge searches \\\\ Killed by: a fractional charge at rest; a free particle of one colour at rest; a charge off the thirds in motion not among the shares",
  "about": {
   "what": "world",
   "name": "Prediction 5.8 (Charge off the thirds)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 72921ff0, line 1074, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1089, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1074, {#pred:5.8}"
+     "at": "line 1089, {#pred:5.8}"
     }
    },
    "how": "the paper states it (Prediction 5.8, mark ○)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72921ff0dc203b58e3e8a631751ed35ca7cd890a",
+     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
      "path": "STEELMAN.md",
      "at": "the document"
     }

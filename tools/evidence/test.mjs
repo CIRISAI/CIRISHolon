@@ -1439,7 +1439,7 @@ test("--appendix: C gives stake, freeze commit, instrument and digest, results d
   assert.ok(!out.includes("SECRET-VALUE-42"), "a sealed stake is never opened past its head");
   assert.match(out, /how far does a read reach \(sealed\) \| 2026-12-03 \| `[0-9a-f]{8}` \| sealed, not opened \|/);
   assert.match(out, /`node run1\/h\.mjs --all`/);
-  assert.match(out, /not frozen \(DRAFT\)/);
+  assert.match(out, /\| not registered as frozen \| none recorded \|/);
   // C has no instrument or reproduce column: the table is stake, freeze and results; the commands are listed once below it
   assert.match(out, /\| result \| registration \| frozen at \| results \(sha-256\) \|\n\|---\|---\|---\|---\|/);
   // P prints the question without the freeze notice or a work-item code
@@ -1492,7 +1492,7 @@ test("--appendix: a LaTeX paper's environments and comment markers parse as the 
   assert.equal(T.tex, true);
   const sig = (P) => P.results.map((r) => `${r.kind} ${r.number} ${r.name} ${r.mark || "-"} ${r.label} ${r.lean.join(",")} ${r.uses.join(",")} ${r.stake.join(",")}`);
   assert.deepEqual(sig(T), sig(M));
-  const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.tex") });
+  const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.tex"), cfg: { questions: { "conformance/OPEN2_STAKE.md": "What is the ratio?" } } });
   const tex = renderAppendix(X).join("\n");
   assert.match(tex, /^\\section\*\{Appendix F\. Formal verification\}/);
   assert.match(tex, /\\begin\{longtable\}/);
@@ -1510,6 +1510,10 @@ test("--appendix: a LaTeX paper's environments and comment markers parse as the 
   assert.equal(texCode("lean --root=../conformance/unify"), "\\texttt{lean -{}-root=../\\allowbreak{}conformance/\\allowbreak{}unify}");
   assert.match(tex, /\\path\{conformance\/RUN1_RESULTS\.md\}/);
   assert.ok(!/^\|/m.test(tex), "no markdown table is left");
+  assert.match(tex, /\\path\{conformance\/OPEN2_STAKE\.md\} & What is the ratio\? &/, "a configured question replaces the title");
+  assert.ok(!/OPEN-2 stake/.test(tex));
+  const tl = tex.split("\n");
+  assert.ok(tl.every((l, i) => !/ & /.test(l) || /\\\\ \\addlinespace\[6pt\]$/.test(l) || tl[i + 1] === "\\midrule"), "every body row the same spacing");
   assert.match(tex, /\\textit\{Appendices F, C, P and D are generated at repository commit \\texttt\{[0-9a-f]{12}\}/, "emphasis across a code span");
   fs.rmSync(path.join(dir, "paper.tex"));
 });

@@ -282,7 +282,7 @@ export function buildAppendix({ tree, paper, cfg = {}, ix = null }) {
     return { result: r, uses: [...uses].map(([ref, how]) => ({ ref, how: [...how] })) };
   });
   const cited = [...stakes.values()].sort((a, b) => a.stake.localeCompare(b.stake));
-  return { paper: path.relative(tree, paper) || paper, tree, commit, dirty, rules: APPENDIX_RULES, results: P.results, F, C, S, P: cited, D, notes, audit: { file: A.file, present: A.present, pinned: A.pinned.size, swept: A.swept } };
+  return { paper: path.relative(tree, paper) || paper, tree, commit, dirty, questions: cfg.questions || {}, rules: APPENDIX_RULES, results: P.results, F, C, S, P: cited, D, notes, audit: { file: A.file, present: A.present, pinned: A.pinned.size, swept: A.swept } };
 }
 
 const fNum = (X) => { const m = new Map(); X.F.forEach((f, i) => m.set(f.result.ref, `F.${i + 1}`)); return m; };
@@ -296,7 +296,7 @@ export function renderAppendix(X, opts = {}) {
 // ------------------------------------------------------------------ LaTeX: the same appendices as longtables
 export const texEscape = (s) => String(s).replace(/\\/g, "\\textbackslash{}").replace(/([&%$#_{}])/g, "\\$1").replace(/~/g, "\\textasciitilde{}").replace(/\^/g, "\\textasciicircum{}");
 // code: a path breaks at its slashes (\path, url package); a name breaks after its dots
-// code: a path breaks at its slashes (\path, xurl); a name breaks after a dot before a letter, after a slash or an
+// code: a path breaks at its slashes and underscores only (\path; the paper sets \UrlBreaks); a name breaks after a dot before a letter, after a slash or an
 // underscore, and between a lower-case letter and a capital ("BeatNodes|Complete"); ".." is never split
 export const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/--/g, "-{}-").replace(/(\.(?=[A-Za-z])|\/|\\_|[a-z](?=[A-Z]))/g, "$1\\allowbreak{}")}}`);
 export function texInline(s) {
@@ -321,7 +321,7 @@ export function mdToTex(lines) {
       // a column's width: first room for its longest piece that cannot break (a typewriter letter counted wider than a
       // text letter; about 125 text letters fill the line at this size), then the rest of the line shared by the
       // columns' longest cells (capped)
-      const piece = (c) => Math.max(0, ...String(c || "").split(/\s+/).map((x) => { const code = /`/.test(x); const parts = code ? x.replace(/`/g, "").split(/[/_]|\.(?=[A-Za-z])|(?<=[a-z])(?=[A-Z])/) : [x]; return Math.max(0, ...parts.map((y) => y.length)) * (code ? 1.45 : 1); }));
+      const piece = (c) => Math.max(0, ...String(c || "").split(/\s+/).map((x) => { const code = /`/.test(x), bare = x.replace(/`/g, ""); const parts = !code ? [x] : /\//.test(bare) ? bare.split(/[/_]/) : bare.split(/[/_]|\.(?=[A-Za-z])|(?<=[a-z])(?=[A-Z])/); return Math.max(0, ...parts.map((y) => y.length)) * (code ? 1.45 : 1); }));
       const cols = head.map((_, k) => [head, ...body].map((r) => r[k] || ""));
       const need = cols.map((col) => (Math.max(...col.map(piece)) + 2) / 125);
       const want = cols.map((col) => Math.min(50, Math.max(4, ...col.map((c) => c.length))));
@@ -330,7 +330,8 @@ export function mdToTex(lines) {
       // the widths sum to the line: each column its share of \linewidth less its own two \tabcolsep, cells ragged right
       const spec = fr.map((x) => `>{\\raggedright\\arraybackslash}p{\\dimexpr ${x.toFixed(4)}\\linewidth-2\\tabcolsep\\relax}`).join("");
       L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{${spec}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");
-      for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\`);
+      // every row the same gap below it, however many lines its cells take (a \\noalign space, not a strut)
+      for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\ \\addlinespace[6pt]`);
       L.push("\\bottomrule", "\\end{longtable}}");
       continue;
     }
@@ -369,7 +370,7 @@ function renderAppendixMd(X, { command = null } = {}) {
   for (const c of X.C) {
     const r = c.result;
     if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | no such file |`); continue; }
-    L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "not found"} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} |`);
+    L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "none recorded"} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} |`);
   }
   const cmds = X.C.filter((c) => !c.missing && c.reproduce);
   if (cmds.length) {
@@ -387,7 +388,7 @@ function renderAppendixMd(X, { command = null } = {}) {
   L.push("| registration | question | frozen | commit | read |", "|---|---|---|---|---|");
   for (const s of X.P) {
     if (s.missing) { L.push(`| \`${s.stake}\` | no such file | | | |`); continue; }
-    L.push(`| \`${s.stake}\` | ${cell(questionOf(s.title))}${s.blind ? " (sealed)" : ""} | ${s.frozen ? s.date || "date not given" : `not frozen (${s.draft || "no FROZEN in its head"})`} | ${s.commit ? `\`${s.commit.slice(0, 8)}\`` : "not found"} | ${s.blind ? "sealed, not opened" : s.read ? `read (${s.readers.map((x) => `\`${path.basename(x)}\``).join(", ")})` : "unread"} |`);
+    L.push(`| \`${s.stake}\` | ${cell((X.questions || {})[s.stake] || questionOf(s.title))}${s.blind ? " (sealed)" : ""} | ${s.frozen ? s.date || "date not given" : "not registered as frozen"} | ${s.commit ? `\`${s.commit.slice(0, 8)}\`` : "none recorded"} | ${s.blind ? "sealed, not opened" : s.read ? `read (${s.readers.map((x) => `\`${path.basename(x)}\``).join(", ")})` : "unread"} |`);
   }
   L.push("", `${X.P.length} registrations: ${X.P.filter((s) => s.frozen).length} frozen, ${X.P.filter((s) => s.read).length} read, ${X.P.filter((s) => s.frozen && !s.read && !s.blind).length} frozen and unread, ${X.P.filter((s) => s.blind).length} sealed.`, "");
   // D

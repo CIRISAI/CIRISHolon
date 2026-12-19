@@ -73,6 +73,42 @@ elab "assert_namespace_clean " root:ident : command => do
   logInfo m!"AUDIT: {checked} declarations under {rootName} are sorry-free and \
 use only propext / Classical.choice / Quot.sound"
 
+/-- The constants a declaration's statement and proof term use, walked transitively.
+    The walk descends only into constants of the `CIRISHolon` namespace: a Mathlib
+    lemma is a leaf. Returns whether `forbidden` was met and how many `CIRISHolon`
+    constants were walked. `collectAxioms` cannot answer this: it reports axioms,
+    not which theorems a proof stands on. -/
+partial def Audit.walkUses (env : Environment) (forbidden : Name) :
+    List Name → NameSet → Nat → Bool × Nat
+  | [], _, walked => (false, walked)
+  | n :: rest, seen, walked =>
+    if n == forbidden then (true, walked)
+    else if seen.contains n then Audit.walkUses env forbidden rest seen walked
+    else if !(`CIRISHolon).isPrefixOf n then Audit.walkUses env forbidden rest seen walked
+    else
+      let seen := seen.insert n
+      match env.find? n with
+      | none => Audit.walkUses env forbidden rest seen (walked + 1)
+      | some ci =>
+        let val := match ci with
+          | .thmInfo v => v.value.getUsedConstants
+          | .defnInfo v => v.value.getUsedConstants
+          | .opaqueInfo v => v.value.getUsedConstants
+          | _ => #[]
+        Audit.walkUses env forbidden ((ci.type.getUsedConstants ++ val).toList ++ rest) seen
+          (walked + 1)
+
+/-- Fail if the proof of `n` reaches `forbidden` through any chain of `CIRISHolon`
+    declarations. Reports the number of declarations walked, so a walk that looked at
+    nothing is visible. (B16a CONE-WITHIN, gate G4b.) -/
+elab "assert_not_uses " n:ident f:ident : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
+  let forb ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo f
+  let (found, walked) := Audit.walkUses (← getEnv) forb [name] {} 0
+  if found then
+    throwError "AUDIT FAILURE: {name} reaches {forb} through its proof"
+  logInfo m!"AUDIT: {name} does not reach {forb} ({walked} CIRISHolon declarations walked)"
+
 section Gate
 
 -- (0) THE SWEEP. Everything in the lake, named or not.
@@ -173,6 +209,50 @@ assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
 assert_no_sorry CIRISHolon.OrderBlind.N_L12
 assert_standard_axioms CIRISHolon.OrderBlind.N_L12
 
+-- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
+-- declarations the stake lists, by name.
+assert_standard_axioms CIRISHolon.ConeQuant.cone_within
+assert_standard_axioms CIRISHolon.ConeQuant.within_zero_iff
+assert_standard_axioms CIRISHolon.ConeQuant.quad_eq_cyclicQuad
+assert_standard_axioms CIRISHolon.ConeQuant.cross_gives_cone_again
+assert_standard_axioms CIRISHolon.ConeQuant.within_gives_cross
+assert_standard_axioms CIRISHolon.ConeQuant.quad_within
+assert_standard_axioms CIRISHolon.ConeQuant.cross_from_parts
+assert_standard_axioms CIRISHolon.ConeQuant.cone_within_uniform
+assert_standard_axioms CIRISHolon.ConeQuant.cone_within_spread
+assert_standard_axioms CIRISHolon.ConeQuant.dr_term_sharp
+assert_standard_axioms CIRISHolon.ConeQuant.lone_cross_free
+assert_standard_axioms CIRISHolon.ConeQuant.pair_common_iff
+assert_standard_axioms CIRISHolon.ConeQuant.own_pair_cross_zero
+assert_standard_axioms CIRISHolon.ConeQuant.fixed_pair_constrains
+assert_standard_axioms CIRISHolon.ConeQuant.pair_within
+assert_standard_axioms CIRISHolon.ConeQuant.pair_within_free
+assert_standard_axioms CIRISHolon.ConeQuant.pair_least_eps_lower
+assert_standard_axioms CIRISHolon.ConeQuant.pair_least_eps_attained
+assert_standard_axioms CIRISHolon.ConeQuant.cross_pair_shift
+assert_standard_axioms CIRISHolon.ConeQuant.slow_member
+assert_standard_axioms CIRISHolon.ConeQuant.lone_pass_joint_fail
+assert_standard_axioms CIRISHolon.ConeQuant.need_cross
+assert_standard_axioms CIRISHolon.ConeQuant.need_axis
+assert_standard_axioms CIRISHolon.ConeQuant.need_symm
+assert_standard_axioms CIRISHolon.ConeQuant.need_cyc
+assert_standard_axioms CIRISHolon.ConeQuant.need_refl
+assert_standard_axioms CIRISHolon.ConeQuant.halved_bound_false
+assert_standard_axioms CIRISHolon.ConeQuant.tight_eps
+assert_standard_axioms CIRISHolon.ConeQuant.tight_da
+assert_standard_axioms CIRISHolon.ConeQuant.tight_dc
+assert_standard_axioms CIRISHolon.ConeQuant.tight_ds
+assert_standard_axioms CIRISHolon.ConeQuant.tight_dr
+assert_standard_axioms CIRISHolon.ConeQuant.tight_mix
+assert_standard_axioms CIRISHolon.ConeQuant.work_all_positive
+assert_standard_axioms CIRISHolon.ConeQuant.work_two_members
+
+-- Gate G4b: neither the zero case nor the main theorem stands on the exact theorem.
+assert_not_uses CIRISHolon.ConeQuant.cross_gives_cone_again CIRISHolon.ContactEndToEnd.cone_iff_cross
+assert_not_uses CIRISHolon.ConeQuant.cross_gives_cone_again CIRISHolon.ContactEndToEnd.contact_end_to_end
+assert_not_uses CIRISHolon.ConeQuant.cone_within CIRISHolon.ContactEndToEnd.cone_iff_cross
+assert_not_uses CIRISHolon.ConeQuant.cone_within CIRISHolon.ContactEndToEnd.contact_end_to_end
+
 end Gate
 
 /-! ### The gate, demonstrated FIRING
@@ -202,3 +282,43 @@ assert_no_sorry CIRISHolon.AuditSelfTest.planted_gap
 /-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.planted_gap depends on non-standard axiom sorryAx -/
 #guard_msgs in
 assert_standard_axioms CIRISHolon.AuditSelfTest.planted_gap
+
+/-! ### The dependency walk, demonstrated FIRING (B16a CONE-WITHIN, gate G4b)
+
+A theorem with the binders of the zero case, proved by calling a helper that calls the
+exact theorem. The walk must find the exact theorem two steps down. Declared after the
+sweep, as `planted_gap` is. -/
+
+namespace CIRISHolon.AuditSelfTest
+
+open CIRISHolon.RelationalEndToEnd CIRISHolon.FinalThree Matrix
+
+theorem via_exact_helper {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)
+    (t x : S → ℝ) (ZE ZB : ℝ) (he : 0 < ZE) (hb : 0 < ZB)
+    (ht : ∀ s, 0 < t s) (axis : ∀ s, D s 0 0 = x s / t s)
+    (symm : ∀ s, (D s)ᵀ = D s)
+    (cyc : ∀ s i j, D s (i+1) (j+1) = D s i j)
+    (refl : ∀ s (k : Fin 3 → ℝ), cyclicQuad (D s 0 0) (D s 0 1) ![-k 0, k 1, k 2] =
+      cyclicQuad (D s 0 0) (D s 0 1) k)
+    (cross : ∀ s, x s * ZE = ZB * t s) :
+    EffectiveCone D (Real.sqrt (ZB / ZE)) :=
+  (CIRISHolon.ContactEndToEnd.cone_iff_cross D t x ZE ZB he hb ht axis symm cyc refl).2 cross
+
+theorem cross_gives_cone_again_via_exact {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)
+    (t x : S → ℝ) (ZE ZB : ℝ) (he : 0 < ZE) (hb : 0 < ZB)
+    (ht : ∀ s, 0 < t s) (axis : ∀ s, D s 0 0 = x s / t s)
+    (symm : ∀ s, (D s)ᵀ = D s)
+    (cyc : ∀ s i j, D s (i+1) (j+1) = D s i j)
+    (refl : ∀ s (k : Fin 3 → ℝ), cyclicQuad (D s 0 0) (D s 0 1) ![-k 0, k 1, k 2] =
+      cyclicQuad (D s 0 0) (D s 0 1) k)
+    (cross : ∀ s, x s * ZE = ZB * t s) :
+    EffectiveCone D (Real.sqrt (ZB / ZE)) :=
+  via_exact_helper D t x ZE ZB he hb ht axis symm cyc refl cross
+
+end CIRISHolon.AuditSelfTest
+
+/--
+error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.cross_gives_cone_again_via_exact reaches CIRISHolon.ContactEndToEnd.cone_iff_cross through its proof
+-/
+#guard_msgs in
+assert_not_uses CIRISHolon.AuditSelfTest.cross_gives_cone_again_via_exact CIRISHolon.ContactEndToEnd.cone_iff_cross

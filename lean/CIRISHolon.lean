@@ -152,6 +152,7 @@ import CIRISHolon.EndToEndShort
 import CIRISHolon.RelationalEndToEnd
 import CIRISHolon.FinalThree
 import CIRISHolon.ContactEndToEnd
+import CIRISHolon.ConeQuant
 import CIRISHolon.ContactDensity
 import CIRISHolon.ClusterResponse
 import CIRISHolon.CollectiveResponse

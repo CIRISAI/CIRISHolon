@@ -1,0 +1,5 @@
+Fri Dec 18 23:28:19 CST 2026
+run 2: LEAN_NUM_THREADS=4 nice -n 19 lake env lean CIRISHolon/ConeQuant.lean (from lean/), commit 9402562e50e76d23ccfbb6e783a64b135161ad54, sha256 24a910e9e06f9b2de4290e800db790cd2f3a8e2c3a5e1f6fba6e2c9a75185450
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+LEAN_NUM_THREADS=4 nice -n 19 lake env lean CIRISHolon/ConeQuant.lean  19.14s user 3.08s system 99% cpu 22.281 total
+exit 0

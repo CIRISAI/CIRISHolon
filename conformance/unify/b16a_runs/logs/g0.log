@@ -1,0 +1,20 @@
+Fri Dec 18 23:29:53 CST 2026
+G0 control:
+lean/CIRISHolon/ContactEndToEnd.lean: base 8fb5145f72c82d7f279dc8177b038574f7de8ef3 tree 8fb5145f72c82d7f279dc8177b038574f7de8ef3 same
+lean/CIRISHolon/FinalThree.lean: base 4ae02ef3e4236d79c04185d89034fdf49b9b76ae tree 4ae02ef3e4236d79c04185d89034fdf49b9b76ae same
+lean/CIRISHolon/RelationalEndToEnd.lean: base 5333fe2d18a66ad9fddae651c1bbabae6994b220 tree 5333fe2d18a66ad9fddae651c1bbabae6994b220 same
+lean/Audit/AxiomAudit.lean: 120 added, 0 removed against fd430a56
+lines naming "planted_gap": 5 in base, 5 of them kept unchanged
+lines naming "assert_namespace_clean CIRISHolon": 1 in base, 1 of them kept unchanged
+G0: holds
+exit 0
+
+G0 plant (planted_gap block deleted):
+lean/CIRISHolon/ContactEndToEnd.lean: base 8fb5145f72c82d7f279dc8177b038574f7de8ef3 tree 8fb5145f72c82d7f279dc8177b038574f7de8ef3 same
+lean/CIRISHolon/FinalThree.lean: base 4ae02ef3e4236d79c04185d89034fdf49b9b76ae tree 4ae02ef3e4236d79c04185d89034fdf49b9b76ae same
+lean/CIRISHolon/RelationalEndToEnd.lean: base 5333fe2d18a66ad9fddae651c1bbabae6994b220 tree 5333fe2d18a66ad9fddae651c1bbabae6994b220 same
+conformance/unify/b16a_runs/plants/G0_AxiomAudit_no_planted_gap.lean.txt: 114 added, 9 removed against fd430a56
+lines naming "planted_gap": 5 in base, 0 of them kept unchanged
+lines naming "assert_namespace_clean CIRISHolon": 1 in base, 1 of them kept unchanged
+G0: FAILS (2 fault(s))
+exit 1

@@ -245,6 +245,30 @@ assert_no_sorry CIRISHolon.GaugeCandidates.candidates_exactly
 assert_standard_axioms CIRISHolon.GaugeCandidates.candidates_exactly
 assert_no_sorry CIRISHolon.GaugeCandidates.link_14_candidates
 assert_standard_axioms CIRISHolon.GaugeCandidates.link_14_candidates
+assert_no_sorry CIRISHolon.HandTwoRowsPremised.hand_two_rows_of_measured
+assert_standard_axioms CIRISHolon.HandTwoRowsPremised.hand_two_rows_of_measured
+assert_no_sorry CIRISHolon.HandTwoRowsPremised.hand_two_rows_recovered
+assert_standard_axioms CIRISHolon.HandTwoRowsPremised.hand_two_rows_recovered
+assert_no_sorry CIRISHolon.BeatNodesComplete.pair_re
+assert_standard_axioms CIRISHolon.BeatNodesComplete.pair_re
+assert_no_sorry CIRISHolon.BeatNodesComplete.node_eqs
+assert_standard_axioms CIRISHolon.BeatNodesComplete.node_eqs
+assert_no_sorry CIRISHolon.BeatNodesComplete.csys_plus
+assert_standard_axioms CIRISHolon.BeatNodesComplete.csys_plus
+assert_no_sorry CIRISHolon.BeatNodesComplete.csys_minus
+assert_standard_axioms CIRISHolon.BeatNodesComplete.csys_minus
+assert_no_sorry CIRISHolon.BeatNodesComplete.nodes_complete
+assert_standard_axioms CIRISHolon.BeatNodesComplete.nodes_complete
+assert_no_sorry CIRISHolon.BeatNodesComplete.nodes_iff
+assert_standard_axioms CIRISHolon.BeatNodesComplete.nodes_iff
+assert_no_sorry CIRISHolon.PeriodsExclusion.conj_root
+assert_standard_axioms CIRISHolon.PeriodsExclusion.conj_root
+assert_no_sorry CIRISHolon.PeriodsExclusion.galois
+assert_standard_axioms CIRISHolon.PeriodsExclusion.galois
+assert_no_sorry CIRISHolon.PeriodsExclusion.exclusion_two_pow
+assert_standard_axioms CIRISHolon.PeriodsExclusion.exclusion_two_pow
+assert_no_sorry CIRISHolon.PeriodsExclusion.period_set_two_pow
+assert_standard_axioms CIRISHolon.PeriodsExclusion.period_set_two_pow
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
@@ -447,6 +471,81 @@ assert_standard_axioms CIRISHolon.ContactTurn.g5_deloc_both
 assert_standard_axioms CIRISHolon.ContactTurn.g5_pairing_grid
 
 end Gate
+
+-- The paper's object (CLEAN_PAPER.md section 1, Definitions 1.1 to 1.12): one structure, its fields pinned to the
+-- existing definitions (CIRISHolon.WalkObject).
+assert_no_sorry CIRISHolon.WalkObject.the
+assert_standard_axioms CIRISHolon.WalkObject.the
+assert_no_sorry CIRISHolon.WalkObject.odd_eq
+assert_standard_axioms CIRISHolon.WalkObject.odd_eq
+assert_no_sorry CIRISHolon.WalkObject.step_eq
+assert_standard_axioms CIRISHolon.WalkObject.step_eq
+assert_no_sorry CIRISHolon.WalkObject.frame_eq
+assert_standard_axioms CIRISHolon.WalkObject.frame_eq
+assert_no_sorry CIRISHolon.WalkObject.beat_eq
+assert_standard_axioms CIRISHolon.WalkObject.beat_eq
+assert_no_sorry CIRISHolon.WalkObject.record_eq
+assert_standard_axioms CIRISHolon.WalkObject.record_eq
+assert_no_sorry CIRISHolon.WalkObject.turn_eq
+assert_standard_axioms CIRISHolon.WalkObject.turn_eq
+assert_no_sorry CIRISHolon.WalkObject.allowed_eq
+assert_standard_axioms CIRISHolon.WalkObject.allowed_eq
+assert_no_sorry CIRISHolon.WalkObject.stepCount_eq
+assert_standard_axioms CIRISHolon.WalkObject.stepCount_eq
+assert_no_sorry CIRISHolon.WalkObject.unique
+assert_standard_axioms CIRISHolon.WalkObject.unique
+assert_no_sorry CIRISHolon.WalkObject.fifteen_hops
+assert_standard_axioms CIRISHolon.WalkObject.fifteen_hops
+assert_no_sorry CIRISHolon.WalkObject.beat_turned
+assert_standard_axioms CIRISHolon.WalkObject.beat_turned
+assert_no_sorry CIRISHolon.WalkObject.steps_add
+assert_standard_axioms CIRISHolon.WalkObject.steps_add
+assert_no_sorry CIRISHolon.WalkObject.reads_stack
+assert_standard_axioms CIRISHolon.WalkObject.reads_stack
+assert_no_sorry CIRISHolon.WalkObject.sixteen
+assert_standard_axioms CIRISHolon.WalkObject.sixteen
+
+-- HAND-9's reader (HAND9_STAKE.md section 2; CLEAN_PAPER.md Definition 1.10): kept across the fifteen hops, pi/60 a hop
+-- (CIRISHolon.HandNineReader; definitions copied from EncounterDraft sections 1 and 2).
+assert_no_sorry CIRISHolon.HandNineReader.theHops_beat
+assert_standard_axioms CIRISHolon.HandNineReader.theHops_beat
+assert_no_sorry CIRISHolon.HandNineReader.colour_sq
+assert_standard_axioms CIRISHolon.HandNineReader.colour_sq
+assert_no_sorry CIRISHolon.HandNineReader.flip_sq
+assert_standard_axioms CIRISHolon.HandNineReader.flip_sq
+assert_no_sorry CIRISHolon.HandNineReader.read_eq
+assert_standard_axioms CIRISHolon.HandNineReader.read_eq
+assert_no_sorry CIRISHolon.HandNineReader.read_zero
+assert_standard_axioms CIRISHolon.HandNineReader.read_zero
+assert_no_sorry CIRISHolon.HandNineReader.read_add
+assert_standard_axioms CIRISHolon.HandNineReader.read_add
+assert_no_sorry CIRISHolon.HandNineReader.reads_pow
+assert_standard_axioms CIRISHolon.HandNineReader.reads_pow
+assert_no_sorry CIRISHolon.HandNineReader.reads_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.reads_fifteen
+assert_no_sorry CIRISHolon.HandNineReader.read_branch
+assert_standard_axioms CIRISHolon.HandNineReader.read_branch
+assert_no_sorry CIRISHolon.HandNineReader.kept_iter
+assert_standard_axioms CIRISHolon.HandNineReader.kept_iter
+assert_no_sorry CIRISHolon.HandNineReader.kept_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.kept_fifteen
+assert_no_sorry CIRISHolon.HandNineReader.overlapN_eq
+assert_standard_axioms CIRISHolon.HandNineReader.overlapN_eq
+assert_no_sorry CIRISHolon.HandNineReader.fresh_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.fresh_fifteen
+
+-- GAPS 4 (CLEAN_PAPER.md Definition 1.11): a word's step count is its read time; the record's j counts the frames
+-- after the read (CIRISHolon.ReadTime).
+assert_no_sorry CIRISHolon.ReadTime.stepCount_le
+assert_standard_axioms CIRISHolon.ReadTime.stepCount_le
+assert_no_sorry CIRISHolon.ReadTime.orbitShare_frames
+assert_standard_axioms CIRISHolon.ReadTime.orbitShare_frames
+assert_no_sorry CIRISHolon.ReadTime.readPlace_frames
+assert_standard_axioms CIRISHolon.ReadTime.readPlace_frames
+assert_no_sorry CIRISHolon.ReadTime.step_count_is_read_time
+assert_standard_axioms CIRISHolon.ReadTime.step_count_is_read_time
+assert_no_sorry CIRISHolon.ReadTime.record_j_after_read
+assert_standard_axioms CIRISHolon.ReadTime.record_j_after_read
 
 /-! ### The gate, demonstrated FIRING
 

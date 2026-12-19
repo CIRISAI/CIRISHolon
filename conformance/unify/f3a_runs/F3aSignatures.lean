@@ -19,6 +19,10 @@ frame_undriven_iff (closed from affine_kick_iff); the two spreads lone_reach_dic
 (owed) with the definition meetReach (the tagged coordinate, the partner's quantified away); and closes
 lone_frame_turn_iff and meet_frame_turn_iff here as instances of delocal_frame_turn_iff, and G5(h) g5_deloc_both.
 Their statements are unchanged; every draft-3 statement is unchanged.
+Draft 5 (after a sixth reader): renames MEET part 3 `meet_turns_only_undriven` to `meet_transfer_only_identity` (its
+statement unchanged; its docstring now says what it states, an operator property of the meeting contact, not a turn),
+and adds G5(i) `g5_pairing_grid : Nonempty (Pairing Z3)`, closed from `pairing_exists 32`, so that LONE and TAG are
+tied to a plane-wave pairing on the staked grid. Every other statement is unchanged.
 -/
 import CIRISHolon.ForcedThree
 import Mathlib.Data.ZMod.Basic
@@ -290,10 +294,11 @@ theorem meet_one_to_one_iff [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pairi
     (∀ p : X × X, ∃! p' : X × X, meetKernel P W p' p ≠ 0) ↔ W = 1 := by
   sorry
 
-/-- **MEET, part 3 (F3a's question (ii) for a pair in plane waves).** A meeting contact that sends the
-tagged thing from `k` to `μ k` and its partner from `b` to `b + k - μ k` (the pair keeps its total
-mode), and nowhere else, at every `k` and `b`, does nothing and drives nothing. -/
-theorem meet_turns_only_undriven [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pairing X)
+/-- **MEET, part 3 (an operator property of the meeting contact; NOT a turn statement).** A constant-`W` meeting
+contact whose pair-mode kernel sends every pair mode `(k, b)` to the one pair mode `(μ k, b + k - μ k)` and to no other
+(a one-to-one transfer that keeps the total mode) is the identity: `W = 1` and `μ = id`. A corollary of
+`meet_one_to_one_iff`; named draft 1 to draft 4 `meet_turns_only_undriven`, renamed in draft 5 for what it states. -/
+theorem meet_transfer_only_identity [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pairing X)
     (W : Matrix ι ι ℂ) (μ : X →+ X)
     (h : ∀ k b : X, ∀ p' : X × X, meetKernel P W p' (k, b) ≠ 0 ↔ p' = (μ k, b + k - μ k)) :
     W = 1 ∧ μ = AddMonoidHom.id X := by
@@ -439,5 +444,9 @@ theorem g5_deloc_both :
     ((False → ∀ k k' : Z3, True ↔ k' = k) ∧
       (¬ False → ∀ k : Z3, ∃ u : Z3, ∀ k' : Z3, k' ≠ u → True)) :=
   ⟨⟨fun _ _ _ => Iff.rfl, fun h => absurd trivial h⟩, ⟨fun h => h.elim, fun _ _ => ⟨0, fun _ _ => trivial⟩⟩⟩
+
+/-- G5(i) (draft 5): a plane-wave pairing exists on the staked grid `(ZMod 32)³`, so LONE's and TAG's statements
+over `P : Pairing Z3` are not vacuous. Closed here from `pairing_exists 32` (so it rests on that owed proof). -/
+theorem g5_pairing_grid : Nonempty (Pairing Z3) := pairing_exists 32
 
 end CIRISHolon.ContactTurnStake

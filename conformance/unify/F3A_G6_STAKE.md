@@ -1,26 +1,29 @@
-# F3a (G6): what a contact must do to turn the walk, and whether a meeting of two can. STAKE DRAFT 4
+# F3a (G6): what a contact must do to turn the walk, and whether a meeting of two can. STAKE DRAFT 5
 
-DRAFT 4, written 2026-12-19 by the forward study of GANTT task F3a (G6 of campaign 148, for 44 and 133). Not
+DRAFT 5, written 2026-12-19 by the forward study of GANTT task F3a (G6 of campaign 148, for 44 and 133). Not
 frozen. No person has reviewed it. Three adversarial readers read draft 1 (96901890) and each returned "fix first";
 draft 2 (0f1a3bf4) mended every hole they named (section 17). A fourth, independent reader read draft 2 and returned
 "fix first"; draft 3 (5cf62ec0) mended its holes (section 18). A fifth reader read draft 3 and returned "fix first":
 no statement false, the holes in what the rules mean, the main one that LONE and TAG are one fact. This draft mends
 its holes (section 19) and is reshaped around that fact: rule DELOC (section 3.5c) states it once, and LONE and TAG
-are its two instances. It changes nothing frozen and moves no row. This is a stake for Lean theorems, with one finite computation in exact arithmetic beside them; it is not a
+are its two instances. A sixth reader typechecked draft 4 (129097e2) and returned "fix first": DELOC sound, three
+wording holes blocking; draft 5 mends them (section 20): the quotable sentence, "localised" defined once, and MEET's
+part 3 renamed `meet_transfer_only_identity`. It changes nothing frozen and moves no row. This is a stake for Lean theorems, with one finite computation in exact arithmetic beside them; it is not a
 kernel read, so it names no kernel tier. The instrument of record is the proof checker. The intended statements are
 written as signatures in `conformance/unify/f3a_runs/F3aSignatures.lean`, outside `lean/CIRISHolon/` and out of the
-root import. That file was checked here before this draft was returned: `lake env lean
+root import. That file (draft 5) was checked here before this draft was returned: `lake env lean
 ../conformance/unify/f3a_runs/F3aSignatures.lean` from `lean/`, exit 0, 0 errors, on Lean 4.14.0 with the pinned
-Mathlib. Counted by a script over the file and the checker's `declaration uses 'sorry'` warnings (not by hand): 38
-theorems, 25 with the proof owed (`sorry`) and 13 closed, and 15 definitions (with `Z3` and the structure
-`Pairing`). The 13 closed: `g5_const` and `g5_member_spread_supp` (by `decide`); `g5_deloc_both` (draft 4, by
-terms); `pointKick_hone`, `pointKick_iff`,
+Mathlib. Counted by a script over the file and the checker's `declaration uses 'sorry'` warnings (not by hand): 39
+theorems, 25 with the proof owed (`sorry`) and 14 closed, and 15 definitions (with `Z3` and the structure
+`Pairing`). The 14 closed: `g5_const` and `g5_member_spread_supp` (by `decide`); `g5_deloc_both` (draft 4, by
+terms); `g5_pairing_grid` (draft 5, from `pairing_exists 32`, so resting on it); `pointKick_hone`, `pointKick_iff`,
 `signKicks_kick_unique`; `frameZ_axis1_re` and `frameZ_three_distinct` (draft 4: the frame values at `(0,0,0)`,
 `(1,0,0)`, `(2,0,0)`, from the definition, resting on nothing owed); and five closed from owed statements, so resting
 on them: `local_contact_frame_turn_spread_iff` (on `local_contact_frame_turn_iff`), `frame_undriven_iff` (draft 4,
 on `affine_kick_iff`), `delocal_frame_turn_iff` (draft 4, on `frame_undriven_iff`), and `lone_frame_turn_iff` and
 `meet_frame_turn_iff` (draft 4: each closed as an instance of `delocal_frame_turn_iff`, on the owed spreads
-`lone_reach_dichotomy` and `meet_reach_dichotomy`). Draft 3's file, counted the same way, had 31 theorems, 25 owed, 6
+`lone_reach_dichotomy` and `meet_reach_dichotomy`). Draft 4's file, counted the same way, had 38 theorems, 25 owed,
+13 closed, 15 definitions. Draft 3's file, counted the same way, had 31 theorems, 25 owed, 6
 closed, 14 definitions; draft 2's had 23 theorems, 22 owed and 1 closed (its header's "23 owed" was wrong, as the
 fourth reader said). Section 11 says what was
 seen before it was written: an unreviewed draft of this same task landed in the worktree during step 2, and an
@@ -32,7 +35,7 @@ earlier attempt left 33 Study records in `study/forward/contact.f3a.g6/records/`
 task: F3a
 experiment: contact.f3a.g6
 campaign: 148
-status: draft 4, not frozen, unreviewed by a person; three adversarial readings of draft 1, a fourth of draft 2 and a fifth of draft 3 mended
+status: draft 5, not frozen, unreviewed by a person; three adversarial readings of draft 1, a fourth of draft 2, a fifth of draft 3 and a sixth of draft 4 mended
 frozen_at: at freeze
 rule.CLOSED.quantity: whether frame_walk_closed (section 3.1) is in the built library, verbatim, and the axiom audit passes on it: the walk's frame at (t1,t2,t3) equals (cos f3 cos f2 cos f1, cos f3 cos f2 sin f1, cos f3 sin f2, sin f3) with fa = pi ta / 16. G1 plant (d) gates it: (d) red or unshown makes CLOSED alone read NOT-DECIDED, no other rule
 rule.CLOSED.answers: REFUTED (a checked mode where a component differs) | PROVED-AS-STATED | PROVED-ADDED (kind named, section 3.6) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
@@ -43,19 +46,19 @@ rule.CONST.expected: PROVED-AS-STATED, a CHECK, not a prediction: the pencil of 
 rule.AFFL.quantity: whether affine_kick_iff (a kick k -> D*k + c, componentwise mod 32, is the turn at setting m at every mode exactly when c is a sign kick and D is its sign pattern times m) is in the built library, verbatim, and the audit passes. No G1 plant gates it (G0, G2, G3, G4, G5 do)
 rule.AFFL.answers: REFUTED (a checked (D, c, m) against it) | PROVED-AS-STATED | PROVED-ADDED (kind named) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
 rule.AFFL.expected: PROVED-AS-STATED, a CHECK, not a prediction: the pencil of section 3.3, given by a reader from CLOSED and CONST
-rule.MEMBER.quantity: whether local_contact_frame_turn_iff (a one-walker contact local in position, whose mode kernel is g(k'-k), that sends each mode to exactly one mode, is the turn at setting m at every mode exactly when its one kick and m are a sign kick) and its spread form local_contact_frame_turn_spread_iff (the same with hone replaced by hsupp, g nonzero somewhere: a spreading contact is allowed on the left and the right says it does not spread) are in the built library, verbatim, with the helpers pointKick_hone, pointKick_iff, signKicks_kick_unique, and the audit passes. No G1 plant gates it (G0, G2, G3, G4, G5 do)
+rule.MEMBER.quantity: whether local_contact_frame_turn_iff (a one-walker contact local in position, whose mode kernel is g(k'-k), that sends each mode to exactly one mode, is the turn at setting m at every mode exactly when its one kick and m are a sign kick) and its spread form local_contact_frame_turn_spread_iff (the same with hone replaced by hsupp, g nonzero somewhere: a spreading contact is allowed on the left and the right says it does not spread) are in the built library, verbatim, with the helpers pointKick_hone, pointKick_iff, signKicks_kick_unique, and the audit passes. The contacts with which MEMBER reaches its four settings (a plane-wave phase, such as the staggered one) are NOT localised in the sense of section 3.5c: each is a phase at every place, not the identity off one place or off the meeting places, and each sends a mode to exactly one mode, so DELOC's spread hypothesis does not hold for them; MEMBER's positive result at its four settings stands beside DELOC without contradiction (a localised contact local in position, LONE's with a one-point inner space, spreads, and MEMBER's spread form agrees it does not turn). No G1 plant gates it (G0, G2, G3, G4, G5 do)
 rule.MEMBER.answers: REFUTED (a checked contact and setting against it) | PROVED-AS-STATED | PROVED-ADDED (kind named) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
 rule.MEMBER.expected: PROVED-AS-STATED, a CHECK, not a prediction: the route of section 3.4 from the draft's circulant_kick_constant (seen proved) and CONST; the spread form closed in the signatures file from the hone form
-rule.DELOC.quantity: the delocalisation fact, stated once (section 3.5c): whether delocal_frame_turn_iff (a contact that reaches mode k alone from k when it is zero, and every mode but at most one from every k when it is not, turns the walk at setting m at every mode exactly when it is zero and m = (1,1,1) mod 32) is in the built library, verbatim, with its helpers frameZ_axis1_re, frameZ_three_distinct (the frame values at (0,0,0), (1,0,0), (2,0,0)) and frame_undriven_iff (CONST at s = 0 on the grid), and the audit passes. In words: no localised contact, applied once, is the turn, because localisation spreads. G1 plant (g) gates it: (g) red or unshown makes DELOC alone read NOT-DECIDED, no other rule
+rule.DELOC.quantity: the delocalisation fact, stated once (section 3.5c): whether delocal_frame_turn_iff (a contact that reaches mode k alone from k when it is zero, and every mode but at most one from every k when it is not, turns the walk at setting m at every mode exactly when it is zero and m = (1,1,1) mod 32) is in the built library, verbatim, with its helpers frameZ_axis1_re, frameZ_three_distinct (the frame values at (0,0,0), (1,0,0), (2,0,0)) and frame_undriven_iff (CONST at s = 0 on the grid), and the audit passes. In words, the quotable sentence (the same words stand in section 13): F3a establishes that a nonzero localised contact (section 3.5c: the identity at every place but one place of one walker, or at every pair of places but the meeting places of a pair), applied once, is never the turn: it spreads over modes. The zero contact is the turn only at the undriven setting. The pair adds nothing to this. The repeated contact is untouched and is F3b's. G1 plant (g) gates it: (g) red or unshown makes DELOC alone read NOT-DECIDED, no other rule
 rule.DELOC.answers: REFUTED (a checked Reach, z and m against it) | PROVED-AS-STATED | PROVED-ADDED (kind named) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
 rule.DELOC.expected: PROVED-AS-STATED, a CHECK, not a prediction: delocal_frame_turn_iff, frameZ_axis1_re and frameZ_three_distinct are already closed in the signatures file, frame_undriven_iff closed there from affine_kick_iff; DELOC is open only as far as AFFL is
-rule.LONE.quantity: DELOC's first instance, the ONE-PLACE SUB-CASE (one walker's contact acting at ONE place x0, the identity elsewhere, A on the inner space at x0, no hone, read by the walker: every mode it reaches from k is in the frame's fibre of m k, at every k, exactly when A = 0 and m = (1,1,1) mod 32): whether lone_kernel_eq, lone_reach_dichotomy (the one-place contact spreads: zero reaches k alone, nonzero every k' but k) and lone_frame_turn_iff (closed in the signatures file from the two by delocal_frame_turn_iff) are in the built library, verbatim, and the audit passes. G1 plant (f) gates it: (f) red or unshown makes LONE alone read NOT-DECIDED, no other rule
+rule.LONE.quantity: DELOC's first instance, the ONE-PLACE SUB-CASE (one walker's contact acting at ONE place x0, the identity elsewhere, A on the inner space at x0, no hone, read by the walker: every mode it reaches from k is in the frame's fibre of m k, at every k, exactly when A = 0 and m = (1,1,1) mod 32): whether lone_kernel_eq, lone_reach_dichotomy (the one-place contact spreads: zero reaches k alone, nonzero every k' but k) and lone_frame_turn_iff (closed in the signatures file from the two by delocal_frame_turn_iff) are in the built library, verbatim, and the audit passes. The spread statement lone_reach_dichotomy is owed, and it is what remains for LONE to be read (section 8's order of work, step 2). G1 plant (f) gates it: (f) red or unshown makes LONE alone read NOT-DECIDED, no other rule
 rule.LONE.answers: REFUTED (which declaration, with the checked counterexample) | PROVED-AS-STATED (all three) | PROVED-ADDED (kind named, which declaration) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
 rule.LONE.expected: PROVED-AS-STATED, a CHECK, not a prediction: lone_kernel_eq re-derived by hand by the fifth reader; lone_reach_dichotomy is its one-line consequence (section 3.5b); lone_frame_turn_iff closed from them
-rule.TAG.quantity: DELOC's second instance, THE PAIR'S FORM, WHOSE PARTNER COORDINATE IS IDLE: whether meetGen_kernel_eq's consequence meet_reach_dichotomy (the tagged thing's reach, meetReach, with the partner's mode quantified away: a zero meeting contact moves the tagged thing nowhere, a nonzero one reaches every tagged mode but at most one from every k; the pair's rank argument) and meet_frame_turn_iff (on the 32-grid, every pair mode a meeting contact reaches from (k, b) puts the tagged thing in the frame's fibre of m k, at every (k, b), exactly when A = 0 and m = (1,1,1) mod 32; closed in the signatures file from meet_reach_dichotomy by delocal_frame_turn_iff) are in the built library, verbatim, and the audit passes. A PROVED on TAG IS NOT A RESULT ABOUT THE PAIR: the turn is read on the tagged coordinate alone and the partner's coordinate never enters; it says only that a nonzero meeting contact spreads the tagged thing, which LONE says of one place. G1 plant (e) gates it: (e) red or unshown makes TAG alone read NOT-DECIDED, no other rule
+rule.TAG.quantity: DELOC's second instance, THE PAIR'S FORM, WHOSE PARTNER COORDINATE IS IDLE: whether meetGen_kernel_eq's consequence meet_reach_dichotomy (the tagged thing's reach, meetReach, with the partner's mode quantified away: a zero meeting contact moves the tagged thing nowhere, a nonzero one reaches every tagged mode but at most one from every k; the pair's rank argument) and meet_frame_turn_iff (on the 32-grid, every pair mode a meeting contact reaches from (k, b) puts the tagged thing in the frame's fibre of m k, at every (k, b), exactly when A = 0 and m = (1,1,1) mod 32; closed in the signatures file from meet_reach_dichotomy by delocal_frame_turn_iff) are in the built library, verbatim, and the audit passes. A PROVED on TAG IS NOT A RESULT ABOUT THE PAIR: the turn is read on the tagged coordinate alone and the partner's coordinate never enters; it says only that a nonzero meeting contact spreads the tagged thing, which LONE says of one place. The spread statement meet_reach_dichotomy is owed, and it is what remains for TAG to be read (section 8's order of work, step 2). G1 plant (e) gates it: (e) red or unshown makes TAG alone read NOT-DECIDED, no other rule
 rule.TAG.answers: REFUTED (which declaration, with the checked A and m) | PROVED-AS-STATED (both) | PROVED-ADDED (kind named, which declaration) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; what built listed)
 rule.TAG.expected: PROVED-AS-STATED, a CHECK, not a prediction: meetGen_kernel_eq re-derived by hand by the fifth reader; meet_reach_dichotomy follows from it and the invertible transform (section 3.5); meet_frame_turn_iff closed from it
-rule.MEET.quantity: a structural statement staked for the record (section 3.5); it is NOT a turn statement, and it does NOT discharge M-JOINT-NOT-MEASURED (deferred to G7: one-to-one is a property of the operator, not a joint read of two readers); the one decision that reads it is F3b's and G7's model of a meeting contact (section 13). Whether the pair statements are in the built library, verbatim, and the audit passes: meetGen_kernel_eq and meetGen_one_to_one_iff (any contact acting only on the meeting subspace, V - 1 = P_meet A P_meet, W(x) and total-mode dependence included), meet_kernel_eq, meet_one_to_one_iff and meet_turns_only_undriven (the constant-W case, may be corollaries), pairing_zmod and pairing_exists. G1 plant (c) gates it: (c) red or unshown makes MEET alone read NOT-DECIDED, no other rule
+rule.MEET.quantity: a structural statement staked for the record (section 3.5); it is NOT a turn statement, and it does NOT discharge M-JOINT-NOT-MEASURED (deferred to G7: one-to-one is a property of the operator, not a joint read of two readers); the one decision that reads it is F3b's and G7's model of a meeting contact (section 13). Whether the pair statements are in the built library, verbatim, and the audit passes: meetGen_kernel_eq and meetGen_one_to_one_iff (any contact acting only on the meeting subspace, V - 1 = P_meet A P_meet, W(x) and total-mode dependence included), meet_kernel_eq, meet_one_to_one_iff and meet_transfer_only_identity (the constant-W case, may be corollaries; meet_transfer_only_identity, named meet_turns_only_undriven to draft 4, is an operator property of the meeting contact, not a turn statement), pairing_zmod and pairing_exists. G1 plant (c) gates it: (c) red or unshown makes MEET alone read NOT-DECIDED, no other rule
 rule.MEET.answers: REFUTED (which declaration, with the checked counterexample) | PROVED-AS-STATED (all seven) | PROVED-ADDED (kind named, which declaration) | NOT-DECIDED (every other state, and any hypothesis needed outside section 3.6's table, named, with the declaration it was added to; which of the seven built listed)
 rule.MEET.expected: PROVED-AS-STATED, a CHECK, not a prediction: the pencil of section 3.5, the kernel re-derived by hand by the fifth reader and the swap at card X = 2 by an earlier reader
 rule.AFFINE.quantity: the set of triples (m, D, c) in (Z/32)^3 x (Z/32)^3 x (Z/32)^3 with frame(D1 k1 + c1, D2 k2 + c2, D3 k3 + c3) = frame(m1 k1, m2 k2, m3 k3) at all 32,768 modes k, computed in exact arithmetic in Z[zeta], zeta = exp(i pi / 32); the second instrument for CLOSED, CONST and AFFL; its D = (1,1,1) slice (4 of the 131,072) was seen in float before the pencil was written, so that slice's comparison is sealed after (section 11)
@@ -67,8 +70,8 @@ rule.FIBRES.expected: PENCIL, a CHECK, not a prediction: derived by pencil from 
 rule.*.chance: missing: the research lead rules no chances on this lane
 runs: 3
 varied: run 1 this Mac: lake env lean CIRISHolon/ContactTurn.lean; the generated self-contained audit f3a_runs/ContactTurnAudit.lean (section 8, G2); the plants and their twins; the exact enumerator in natural order (m from 0 to 32767). Run 2 CI's job "Object contract (Lean)" on a fresh runner, which needs a push and so waits on the research lead's word; without it the Lean rules are read "1 of 2". Run 3 this Mac: the exact enumerator in reversed order of m with the frame key a sorted canonical string in place of the packed integer key. A run not made is named in the result
-rerun: exists now: from the root, bash conformance/unify/f3a_runs/plants/run_prefreeze.sh (G1's five refutations before the freeze, (a) to (d) and (g), section 8) and, from lean/, lake env lean ../conformance/unify/f3a_runs/F3aSignatures.lean; node study/forward/contact.f3a.g6/frame_fibres.mjs (float twin, beside the read). To be written after the freeze, in the order of section 8 (the proofs the refutations need first, then plants (e) and (f), then the read of LONE and TAG), each named with the gate it serves: CIRISHolon/ContactTurn.lean (the proofs; every rule); f3a_runs/audit_local.mjs writing f3a_runs/ContactTurnAudit.lean (G2); f3a_runs/plants.mjs and the G1 plants with the true proofs (G1); f3a_runs/DepWalk.lean (G3); f3a_runs/statement_check.mjs (G4, and G5's presence check); f3a_runs/frame_exact.mjs --order natural and --order reverse (G6, AFFINE, FIBRES); f3a_runs/affine_float.mjs (float twin, beside the read); CI's job "Object contract (Lean)" of .github/workflows/verify.yml after a push on the research lead's word (run 2)
-cost: the long piece is the proving, done by agents writing Lean, not a kernel run: about 8 hours by estimate, not timed; its stop is a count: a staked statement that three separate proving attempts (each by a fresh agent, each attempt recorded with the checker's last error) have not closed is scored NOT-DECIDED for its rule, with the attempts listed; each lake env lean seconds to minutes (the draft-4 signature file: exit 0 here, wall time between 20 s and two minutes as the machine is shared; the five pre-freeze refutations about 7 s each when the machine is quiet); the exact enumeration estimated under 30 minutes and stopped at one hour (AFFINE and FIBRES read COULD-NOT, the case returns to the research lead); CI's cap 60 minutes (.github/workflows/verify.yml:75); no run expected over one hour
+rerun: exists now: from the root, bash conformance/unify/f3a_runs/plants/run_prefreeze.sh (G1's five refutations before the freeze, (a) to (d) and (g), section 8) and, from lean/, lake env lean ../conformance/unify/f3a_runs/F3aSignatures.lean; node study/forward/contact.f3a.g6/frame_fibres.mjs (float twin, beside the read). To be written after the freeze, in the order of section 8 (the proofs the refutations need first, with the owed spreads lone_reach_dichotomy and meet_reach_dichotomy, then plants (e) and (f), then the read of LONE and TAG), each named with the gate it serves, and each not runnable until written: the gate is red and its rules NOT-READ until then: CIRISHolon/ContactTurn.lean (the proofs; every rule); f3a_runs/audit_local.mjs writing f3a_runs/ContactTurnAudit.lean (G2); f3a_runs/plants.mjs and the G1 plants with the true proofs (G1); f3a_runs/DepWalk.lean (G3); f3a_runs/statement_check.mjs (G4, and G5's presence check); f3a_runs/frame_exact.mjs --order natural and --order reverse (G6, AFFINE, FIBRES); f3a_runs/affine_float.mjs (float twin, beside the read); CI's job "Object contract (Lean)" of .github/workflows/verify.yml after a push on the research lead's word (run 2)
+cost: the long piece is the proving, done by agents writing Lean, not a kernel run: about 8 hours by estimate, not timed; its stop is a count: a staked statement that three separate proving attempts (each by a fresh agent, each attempt recorded with the checker's last error) have not closed is scored NOT-DECIDED for its rule, with the attempts listed; each lake env lean seconds to minutes (the draft-5 signature file: exit 0 here, wall time between 20 s and two minutes as the machine is shared; the five pre-freeze refutations about 7 s each when the machine is quiet); the exact enumeration estimated under 30 minutes and stopped at one hour (AFFINE and FIBRES read COULD-NOT, the case returns to the research lead); CI's cap 60 minutes (.github/workflows/verify.yml:75); no run expected over one hour
 ```
 
 ## 0. The spine and the record, read first
@@ -124,9 +127,8 @@ So F3a has two halves:
    histogram (FIBRES, computed).
 2. **(ii) Whether one walker, or a meeting of two, can do it.** A member alone first: a one-walker contact local in
    position reaches exactly the four sign settings at the frame level, spreading or not (MEMBER). Then the fact the
-   fifth reader named, stated once (DELOC): a contact supported on a proper subset of places spreads over modes (zero,
-   it reaches one mode; nonzero, every mode but at most one), and a contact that spreads so does not turn; so no
-   localised contact, applied once, is the turn at any setting but the undriven one. It has two instances. LONE is the
+   fifth reader named, stated once (DELOC): a localised contact (section 3.5c) spreads over modes (zero, it reaches
+   one mode; nonzero, every mode but at most one), and a contact that spreads so does not turn. F3a establishes that a nonzero localised contact (section 3.5c: the identity at every place but one place of one walker, or at every pair of places but the meeting places of a pair), applied once, is never the turn: it spreads over modes. The zero contact is the turn only at the undriven setting. The pair adds nothing to this. The repeated contact is untouched and is F3b's. It has two instances. LONE is the
    one-place sub-case: one walker's contact acting at one place only, the identity elsewhere. TAG is the pair's form:
    any contact that is the identity where the two are apart and acts only on the meeting subspace, read by the tagged
    thing alone (the reader the turn names); the partner's coordinate is idle in it, so TAG is LONE's fact with an idle
@@ -347,7 +349,8 @@ theorem meet_kernel_eq (P : Pairing X) (W : Matrix ι ι ℂ) (p' p : X × X) :
         (if p'.1 + p'.2 = p.1 + p.2 then (Fintype.card X : ℂ) • (W - 1) else 0)
 theorem meet_one_to_one_iff [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pairing X) (W : Matrix ι ι ℂ) :
     (∀ p : X × X, ∃! p' : X × X, meetKernel P W p' p ≠ 0) ↔ W = 1
-theorem meet_turns_only_undriven [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pairing X)
+-- MEET part 3, an operator property of the meeting contact, not a turn statement (named meet_turns_only_undriven to draft 4)
+theorem meet_transfer_only_identity [Nonempty ι] (h3 : 3 ≤ Fintype.card X) (P : Pairing X)
     (W : Matrix ι ι ℂ) (μ : X →+ X)
     (h : ∀ k b : X, ∀ p' : X × X, meetKernel P W p' (k, b) ≠ 0 ↔ p' = (μ k, b + k - μ k)) :
     W = 1 ∧ μ = AddMonoidHom.id X
@@ -372,9 +375,11 @@ square `M` then has `M* M = N·1`, so the transform is invertible and needs no f
 (`p' = p`, which adds `N²`), so at least `N − 1 ≥ 2` are reached and `∃!` fails. At `N = 2` with `ι` one point and
 `W = −1` the block at `p' = p` is `4 − 4 = 0` and the other is `−4`: a swap, one to one with `W ≠ 1`. So the bound
 `3 ≤ card X` is derived (one reader checked the swap by hand). The constant-`W` statements are the case
-`A x y = δ(x, y)(W − 1)`, with `Â(P', P) = N δ(P', P)(W − 1)`. `meet_turns_only_undriven` adds nothing to
-`meet_one_to_one_iff`: its hypothesis implies the `∃!` condition, so `W = 1`, and then `μ = id`. It is kept as the
-named joint transfer of `partner_pays_the_kick`, with the general forms the ones that carry weight.
+`A x y = δ(x, y)(W − 1)`, with `Â(P', P) = N δ(P', P)(W − 1)`. `meet_transfer_only_identity` (named
+`meet_turns_only_undriven` to draft 4; renamed in draft 5 because it states an operator property of the meeting
+contact, not a turn) adds nothing to `meet_one_to_one_iff`: its hypothesis implies the `∃!` condition, so `W = 1`, and
+then `μ = id`. It is kept as the named joint transfer of `partner_pays_the_kick`, with the general forms the ones that
+carry weight.
 
 What MEET is. MEET is a structural statement staked for the record. It is not a turn statement (DELOC and its
 instances LONE and TAG decide the turn), and it does NOT discharge M-JOINT-NOT-MEASURED, which is deferred to G7:
@@ -454,11 +459,30 @@ theorem delocal_frame_turn_iff (Reach : Z3 → Z3 → Prop) (z : Prop)
       z ∧ ((m.1 : ZMod 32), (m.2.1 : ZMod 32), (m.2.2 : ZMod 32)) = (1, 1, 1)
 ```
 
+**"Localised", defined once (draft 5).** In this stake a contact is *localised* when it is the identity at every
+place but one place of one walker (LONE's class, `lonePos`, `A` at `x₀`) or at every pair of places but the meeting
+places `(x, x)` of a pair (TAG's class, `meetGenPos`, `A` on the meeting subspace); it is *nonzero* when `A ≠ 0`. These
+are the classes whose spread is staked (`lone_reach_dichotomy`, `meet_reach_dichotomy`). The sixth reader proposed
+"supported on a proper subset of places"; that wording is not used, because support on a proper subset does not by
+itself spread: MEMBER's staggered contact, multiplication by `(−1)^{x₂+x₃}` (section 3.4), differs from the identity on
+half the places only and sends each mode to exactly one mode (`g5_member_hone`). "Localised" is not "local in
+position": local in position is multiplication by a function of position (MEMBER's class, section 2). The contacts with
+which MEMBER reaches its four settings, plane-wave phases such as the staggered one, are local in position and NOT
+localised in this sense (a phase at every place, not the identity off one place or off the meeting places, and one
+reached mode per mode, so DELOC's spread hypothesis does not hold for them); MEMBER's positive result at its four
+settings stands beside DELOC without contradiction. A localised contact that is also local in position (LONE's with a
+one-point inner space) spreads, and MEMBER's spread form agrees that it does not turn.
+
+The quotable sentence, on DELOC, LONE and TAG PROVED-AS-STATED (the same words stand in the stake block and in
+section 13): F3a establishes that a nonzero localised contact (section 3.5c: the identity at every place but one place of one walker, or at every pair of places but the meeting places of a pair), applied once, is never the turn: it spreads over modes. The zero contact is the turn only at the undriven setting. The pair adds nothing to this. The repeated contact is untouched and is F3b's.
+
 What it says, named for what it says: a contact that is localised (zero, it reaches `k` alone from `k`; nonzero, it
 spreads, reaching every mode but at most one from every `k`) is the turn at setting `m` at every mode exactly when it
 is zero and `m` is undriven. The fifth reader's form, "a nonzero contact on a proper subset of places reaches every
-mode but at most one, and a fibre holds at most 1,024 of 32,768 modes", is the same fact; the proof uses three modes
-on the first axis in place of the fibre bound. Its instances: LONE (`Reach` the one-place contact's modes,
+mode but at most one, and a fibre holds at most 1,024 of 32,768 modes", is the same fact for the two localised classes
+above, and not for every proper support (the staggered contact); the proof uses three modes on the first axis in place
+of the fibre bound. `delocal_frame_turn_iff` itself is stated on an abstract reach relation: alone it is a fact about
+no contact, and it says something about a contact only through an instance's spread. Its instances: LONE (`Reach` the one-place contact's modes,
 section 3.5b) and TAG (`Reach` the tagged coordinate of the pair modes, `meetReach`, section 3.5). Each instance owes
 only its spread (`lone_reach_dichotomy`, `meet_reach_dichotomy`), which comes from its kernel's transform.
 
@@ -536,7 +560,7 @@ So that the conclusion is not put in by hand. G4 greps items 1 to 4 and 8 on the
 
 1. No binder of CONST, AFFL, MEMBER (both forms), DELOC, TAG, LONE (their spreads included), `meetGen_kernel_eq` or `meetGen_one_to_one_iff` states that the kick is
    proportional to the mode, or that the frame is one to one (`FrameInjMod32`): the first is the claim under test, the
-   second is false on the walk. Exempt, with its reason: `meet_turns_only_undriven`'s binder `h` names the proportional
+   second is false on the walk. Exempt, with its reason: `meet_transfer_only_identity`'s binder `h` names the proportional
    joint transfer `(μ k, b + k − μ k)` because that is the case it names; it is a corollary of `meet_one_to_one_iff`,
    and the general statements, which carry the weight, have no such binder.
 2. No binder carries a read, a strength, `λ*`, R-ONE (a read's rate is a mass), `CompoundKeep.Kb` as mass, HAND-6,
@@ -560,7 +584,8 @@ the kernel; that is F3b's.
 
 - **What one walker alone holds:** its mode `k` and the frame it feels. MEMBER decides what a contact it carries
   alone, local in position, can do: exactly the four sign settings, with the kick named, and (spread form) a contact
-  that spreads a mode does nothing at any setting. DELOC decides every localised contact at once (zero, it reaches
+  that spreads a mode does nothing at any setting. Its turning contacts are plane-wave phases, local in position and not
+  localised (section 3.5c), so its positive result stands beside DELOC. DELOC decides every localised contact at once (zero, it reaches
   one mode; nonzero, every mode but at most one): staked, and closed in the signatures file up to AFFL, it reaches
   the undriven setting only. LONE is its one-place sub-case. For those four settings one
   alone suffices; for every other setting a contact local in position does not. A lone walker's operator that is not
@@ -572,8 +597,9 @@ the kernel; that is F3b's.
   (`meet_reach_dichotomy`) gives. A PROVED on TAG is not a result about the pair, and LONE against TAG does not
   compare one alone with the pair: both rest on one delocalisation fact for one walker's frame. The classes differ
   (TAG's `A` on the meeting subspace is broader than LONE's one place), so LONE is the sub-case. MEMBER and TAG are
-  different classes too (MEMBER's contact acts at every place), and neither MEMBER against TAG nor MEMBER against MEET
-  is to be read as "pair against one".
+  different classes too (MEMBER's contacts are local in position, and the ones that turn are plane-wave phases, not
+  localised in section 3.5c's sense), and neither MEMBER against TAG nor MEMBER against MEET is to be read as "pair
+  against one".
 - **What only the pair holds:** the transfer between the two, the meeting place, and the total mode. The draft's
   `partner_pays_the_kick` shows that with the total kept, a kick to `m k` on the tagged thing is a change of
   `−(m − 1) k` on the partner, set by the tagged thing's mode. The one staked statement that touches the pair is MEET:
@@ -591,7 +617,7 @@ the kernel; that is F3b's.
   the one walker as reader, mode by mode. On the pair side: `meet_frame_turn_iff` (TAG) takes the tagged thing alone
   as reader, the reader G7 names ("compare its frame with the driven frame at mode `k`"); it drops the partner's
   outgoing mode, which is why it is DELOC's instance and says nothing of the pair. `meetGen_one_to_one_iff`,
-  `meet_one_to_one_iff` and `meet_turns_only_undriven` (MEET) take both walkers as reader: one-to-one on the joint
+  `meet_one_to_one_iff` and `meet_transfer_only_identity` (MEET) take both walkers as reader: one-to-one on the joint
   pair mode, with the total. `meetGen_kernel_eq` and `meet_kernel_eq` state the operator, with no reader. G7's "read
   the momentum of both" is where the joint would be measured.
 - **The reader across hops.** B4's mechanism must act at every hop on the kept reader (CLAUDE.md, "The read's reader
@@ -624,14 +650,17 @@ its clause. G3 gates CONST, AFFL, MEMBER, DELOC, TAG and LONE. G4 and G5 gate on
 compare or instantiate. G6 gates AFFINE and FIBRES and nothing else. A red gate means no answer is read for the rules
 it scopes; the others are read.
 
-The order of work after the freeze (draft 4), so that the red gate on TAG and LONE is lifted before they are read:
+The order of work after the freeze (draft 4; draft 5 names the owed spreads as their own step), so that the red gate
+on TAG and LONE is lifted before they are read:
 1. Prove `pairing_exists`, `meetGen_kernel_eq`, `lone_kernel_eq`, and the frame values at `(0,0,0)`, `(1,0,0)`,
    `(2,0,0)` (`frameZ_axis1_re`, `frameZ_three_distinct`, already closed in the signatures file and carried over
    with the same proofs) first.
-2. Then write G1 plants (e) and (f) as refutations, closed without `sorry`, each with its failing twin under the same
-   script, from those proofs (and `meet_reach_dichotomy`, `lone_reach_dichotomy` as they need), and add them to
-   `plants/run_prefreeze.sh`'s list.
-3. Only then read DELOC's instances, LONE and TAG. DELOC itself, CLOSED, CONST, AFFL, MEMBER and MEET are read when
+2. Prove the two owed spreads, `lone_reach_dichotomy` (from `lone_kernel_eq`) and `meet_reach_dichotomy` (from
+   `meetGen_kernel_eq` and the invertible transform). Each is what remains for its rule (LONE, TAG) to be read: until
+   it is proved its rule is not read.
+3. Then write G1 plants (e) and (f) as refutations, closed without `sorry`, each with its failing twin under the same
+   script, from those proofs, and add them to `plants/run_prefreeze.sh`'s list.
+4. Only then read DELOC's instances, LONE and TAG. DELOC itself, CLOSED, CONST, AFFL, MEMBER and MEET are read when
    their own gates are green, in section 4's order.
 
 How the Lean is checked on this Mac without a forbidden `lake build`: the worktree holds
@@ -644,7 +673,7 @@ each plant has an unplanted twin that must exit 0, so an import or elaboration f
 
 Which instruments exist at this draft. Written and run now: the signatures file (statements typecheck) and, for G1,
 five pre-freeze refutations with their twins, (a) to (d) and (g) (`plants/Refute*.lean`, `plants/run_prefreeze.sh`,
-log `plants/PREFREEZE_G1.log`). To be written after the freeze, in the order of work above, each for the gate named: `ContactTurn.lean` (every rule),
+log `plants/PREFREEZE_G1.log`). To be written after the freeze, in the order of work above, each for the gate named, and each not runnable until written: the gate is red and its rules NOT-READ until then: `ContactTurn.lean` (every rule),
 `audit_local.mjs` and the generated `ContactTurnAudit.lean` (G2), the G1 plants carrying the true proofs and
 `plants.mjs` (G1), `DepWalk.lean` (G3), `statement_check.mjs` (G4 and G5's presence check), `frame_exact.mjs` (G6,
 AFFINE, FIBRES), `affine_float.mjs` (the float twin). G0 needs only `git` and is run as written.
@@ -686,28 +715,31 @@ AFFINE, FIBRES), `affine_float.mjs` (the float twin). G0 needs only `git` and is
   `meetGen_kernel_eq` and `lone_kernel_eq`, owed proofs (the frame values they also need are now closed); their
   refutations are written after the freeze from those proofs, in the order of work above, and until they exist G1
   is red for TAG and LONE alone.
-- **G2 the axiom audit.** Run 1: `audit_local.mjs` writes `f3a_runs/ContactTurnAudit.lean`, the body of
+- **G2 the axiom audit.** Its instrument and its plant are to be written: not runnable until written: the gate is
+  red and its rules NOT-READ until then. Run 1: `audit_local.mjs` writes `f3a_runs/ContactTurnAudit.lean`, the body of
   `ContactTurn.lean` followed by the three `elab` commands copied verbatim from AxiomAudit.lean:34 to 60 and one
   `assert_standard_axioms` line per declaration below, and checks it with `lake env lean`; exit 0 required. Run 2: CI's
-  `Audit/AxiomAudit.lean` with the same pins added. The declarations pinned, 52 in all: the 25 staked theorems
+  `Audit/AxiomAudit.lean` with the same pins added. The declarations pinned, 53 in all: the 25 staked theorems
   (`frame_walk_closed`, `kick_c1`, `kick_c2`, `kick_c3`, `frame_eq_one_iff`, `constant_kick_iff`, `affine_kick_iff`,
   `local_contact_frame_turn_iff`, `local_contact_frame_turn_spread_iff`, `pairing_zmod`, `pairing_exists`,
-  `meetGen_kernel_eq`, `meetGen_one_to_one_iff`, `meet_kernel_eq`, `meet_one_to_one_iff`, `meet_turns_only_undriven`,
+  `meetGen_kernel_eq`, `meetGen_one_to_one_iff`, `meet_kernel_eq`, `meet_one_to_one_iff`, `meet_transfer_only_identity`,
   `meet_frame_turn_iff`, `lone_kernel_eq`, `lone_frame_turn_iff`, and draft 4's `frameZ_axis1_re`,
   `frameZ_three_distinct`, `frame_undriven_iff`, `delocal_frame_turn_iff`, `lone_reach_dichotomy`,
   `meet_reach_dichotomy`), the 3 helpers (`pointKick_hone`, `pointKick_iff`, `signKicks_kick_unique`), the 14 moved
-  theorems of section 3.0, and the 10 G5 instances. Fails on `sorryAx`, a fourth axiom, or a listed declaration absent or
+  theorems of section 3.0, and the 11 G5 instances. Fails on `sorryAx`, a fourth axiom, or a listed declaration absent or
   unpinned. Planted fault: a generated copy with one proof (`g5_member_hone`'s) replaced by `sorry` must fail; and on
   CI the audit's own `planted_gap` (:194) must still be convicted.
-- **G3 the converse is not smuggled in (a dependency walk).** `f3a_runs/DepWalk.lean`, appended to the generated audit
+- **G3 the converse is not smuggled in (a dependency walk).** Its instrument and its plant are to be written: not
+  runnable until written: the gate is red and its rules NOT-READ until then. `f3a_runs/DepWalk.lean`, appended to the generated audit
   file, walks the constants used by the proof terms of `constant_kick_iff`, `affine_kick_iff`,
   `local_contact_frame_turn_iff`, `local_contact_frame_turn_spread_iff`, `delocal_frame_turn_iff`,
   `meet_frame_turn_iff` and `lone_frame_turn_iff`, transitively within the file's namespace, and fails if
   `FrameInjMod32` or `kick_turn_iff_of_inj` is among them (`#print axioms` cannot see this). Planted fault: a
   self-contained plant proving the statement of `constant_kick_iff` (under another name) through `kick_turn_iff_of_inj`
   with `FrameInjMod32 walkTurn` given by `sorry`; the walk must name `FrameInjMod32` on it. G3 fails if it does not.
-- **G4 the statement is the staked one (a comparator, not a verdict).** `statement_check.mjs` compares, after
-  whitespace is normalised, each of the 38 staked theorem signatures (25 staked, 3 helpers, 10 instances) and the 15
+- **G4 the statement is the staked one (a comparator, not a verdict).** Its instrument and its plants are to be
+  written: not runnable until written: the gate is red and its rules NOT-READ until then. `statement_check.mjs`
+  compares, after whitespace is normalised, each of the 39 staked theorem signatures (25 staked, 3 helpers, 11 instances) and the 15
   staked definitions (`phi`, `idFibre`, `signKicks`, `Z3`, `frameZ`, `drivenZ`, `pointKick`, `meetKernel`,
   `meetGenPos`, `meetGenKernel`, `meetReach`, `lonePos`, `loneKernel`, `stag`, and the structure `Pairing`) in `ContactTurn.lean` with `F3aSignatures.lean`, classes each difference by
   section 3.6's table, and greps section 5's items 1 to 4 and 8. It reports SAME, ONE-K (kind), OTHER or ABSENT per
@@ -716,7 +748,8 @@ AFFINE, FIBRES), `affine_float.mjs` (the float twin). G0 needs only `git` and is
   `meetGen_one_to_one_iff` reports ONE-K (K-CARD); `(h8 : t₂ ≠ 8)` added to `frame_walk_closed` reports ONE-K
   (K-NONDEG); `(hW : IsUnit W)` added to `meet_one_to_one_iff` reports ONE-K (K-INNER); `meetKernel`'s
   `if x₁ = x₂` changed to `if x₁ = -x₂` reports OTHER. Fails if any plant is not convicted as named.
-- **G5 not vacuous.** Named instances in the file, each pinned: (a) `g5_const`, `((0,16,16),(1,1,-1)) ∈ signKicks`
+- **G5 not vacuous.** Its presence check (`statement_check.mjs`) and its plant are to be written: not runnable until
+  written: the gate is red and its rules NOT-READ until then. Named instances in the file, each pinned: (a) `g5_const`, `((0,16,16),(1,1,-1)) ∈ signKicks`
   (CONST's right side met); (b) `g5_member_hone`, the staggered contact `stag t = if t = (0,16,16) then 1 else 0`
   meets `hone`; (b') `g5_member_turn`, it meets MEMBER's left side at `m = (1,1,-1)`, the turn itself;
   (c1) `g5_meet_undriven`, at `(ZMod 3)³` (through `pairing_exists 3`), `ι` one point, `W = 1` meets part 3's
@@ -725,8 +758,11 @@ AFFINE, FIBRES), `affine_float.mjs` (the float twin). G0 needs only `git` and is
   (through `pairing_zmod 2`), `W = −1` is one to one and not `1`, so `h3` carries weight; (e) `g5_frame_undriven`,
   `A = 0` meets TAG's left side at `m = (1,1,1)`; (f) `g5_member_spread_supp`, the staggered contact meets the spread
   form's `hsupp` (closed by `decide`); (g) `g5_lone_undriven`, `A = 0` meets LONE's left side at `m = (1,1,1)`; (h) `g5_deloc_both` (draft 4, closed),
-  DELOC's two hypotheses met both ways, the identity reach with `z` true and the full reach with `z` false. Fails if
-  an instance of a rule is absent. Planted fault: a generated
+  DELOC's two hypotheses met both ways, the identity reach with `z` true and the full reach with `z` false; (i)
+  `g5_pairing_grid` (draft 5), `Nonempty (Pairing Z3)`, a plane-wave pairing on the staked grid `(ZMod 32)³`, closed in
+  the signatures file from `pairing_exists 32`: LONE's and TAG's statements quantify over `P : Pairing Z3`, so without
+  it a failed `pairing_exists` at 32 would leave both reading PROVED and vacuous (plants (e) and (f) covered this only
+  implicitly); (i) is an instance of LONE and of TAG. Fails if an instance of a rule is absent. Planted fault: a generated
   copy with `g5_member_turn` deleted must be reported as missing that instance; fails if it is not.
 - **G6 the exact enumerator's controls, and its plant.** Controls: every exact frame has norm 1 exactly (32,768 of
   32,768); `frame(0,0,8)` is `k` exactly; `frame(0,1,0)` is `cos(π/16) + sin(π/16) j` exactly; the exact identity
@@ -802,7 +838,7 @@ one is, it returns to the research lead.
 
 | misfit | the lesson | how this plan would have repeated it | what stops it here |
 |---|---|---|---|
-| M-LONE-READ-FOR-A-JOINT | One thing studied alone cannot yield what only a set holds; show one alone can hold the staked quantity, or stake the set. | Searching one walker's contacts for the turn at every setting, as the steelman's "a contact turns the walk" invites. | Answered negatively for one and for the pair, and both answers rest on ONE delocalisation fact (DELOC, section 3.5c): a localised contact, applied once, spreads over modes (zero, it reaches one; nonzero, every mode but at most one), and a contact that spreads so is not the turn at any setting but the undriven one. LONE is its one-place sub-case; TAG is its pair form, whose partner coordinate is idle, so the pair adds nothing to the turn and a PROVED on TAG is not a result about the pair. MEMBER (local in position, spreading or not) reaches exactly the four sign settings. What touches the pair is MEET, structural and not a turn statement (section 6). The set (the drive's setting, terms beyond pairs, contacts with carried records, a contact repeated over many frames) is named and handed on, unexamined here (section 13). The four no-gos of `RelationalEndToEnd.lean` were checked against the plan: `frame_boundary_schedule_one_class` (:125) is why the drive itself is not the answer to F3; the other three are about mixing and three-family CP and do not bear on a kick. |
+| M-LONE-READ-FOR-A-JOINT | One thing studied alone cannot yield what only a set holds; show one alone can hold the staked quantity, or stake the set. | Searching one walker's contacts for the turn at every setting, as the steelman's "a contact turns the walk" invites. | For one walker, both answers: negatively for a localised contact (DELOC with its sub-case LONE), and one walker suffices at four settings for MEMBER (its plane-wave phases, local in position and not localised, reach exactly the four sign settings `(1, ±1, ±1)`). For the pair: it adds nothing (TAG, DELOC's instance with an idle partner coordinate; a PROVED on TAG is not a result about the pair). Both turn answers rest on ONE delocalisation fact (DELOC, section 3.5c): F3a establishes that a nonzero localised contact (section 3.5c: the identity at every place but one place of one walker, or at every pair of places but the meeting places of a pair), applied once, is never the turn: it spreads over modes. The zero contact is the turn only at the undriven setting. The pair adds nothing to this. The repeated contact is untouched and is F3b's. What touches the pair is MEET, structural and not a turn statement (section 6). For the set (the drive's setting, terms beyond pairs, contacts with carried records, a contact repeated over many frames): not discharged: owed to F3b (section 13). The four no-gos of `RelationalEndToEnd.lean` were checked against the plan: `frame_boundary_schedule_one_class` (:125) is why the drive itself is not the answer to F3; the other three are about mixing and three-family CP and do not bear on a kick. |
 | M-READER-LEFT-OUT | Name the reader, kept or fresh, and what is dropped with its record. | Stating the turn as "the frame equals the driven frame" with no word on who feels it; reading the pair's joint determinism as the tagged thing's turn. | Section 6 names the reader of every declaration. TAG states the turn as the tagged thing reads it, G7's reader, and because that reader drops the partner TAG is DELOC's instance, not a pair result; LONE has the same reader for one walker; MEET is the joint reader's statement and is not cited for the turn. The kept reader across hops is named as not covered (sections 2, 6, 13). |
 | M-JOINT-NOT-MEASURED | Readers agreeing one at a time do not answer what they hold together; measure the joint unless a proof shows fewer suffice. | Proving facts about the tagged thing's frame and the partner's change apart, and never stating what the two hold together. | Not discharged; deferred to G7. MEET states the pair-mode kernel `meetGenKernel` and its one-to-one property (staked for the record, section 3.5); one-to-one is a property of the operator, not a joint read of two readers, so it measures nothing joint. G7 is where the joint is read, with the momentum of both; section 16 names what is not measured. MEET feeds one decision, F3b's and G7's model of a meeting contact (section 13). |
 | M-INEQUALITY-READ-AS-EQUALITY | A statement that claims more than its proof. | Carrying "exactly when" from `kick_proportional_is_turn`'s docstring into F3b and B4; reading MEET's one-to-one failure as "cannot turn". | CONST and AFFL state the true "exactly when" over constant and affine kicks; G3 checks no proof routes through `FrameInjMod32`; MEET's means is worded as one-to-one failure only and is not a turn statement; MEMBER is worded for contacts local in position; TAG's rule says its only pair content is its kernel's spread and that a PROVED on it is not a result about the pair (DELOC's instance). |
@@ -874,14 +910,15 @@ in any row, the row reads as that P row within the class the added kind admits. 
 
 | DELOC | LONE | TAG | what it means | B4 (one application) | F3b |
 |---|---|---|---|---|---|
-| P | P | P | No localised contact, applied once, is the turn at any setting but the undriven one: localisation spreads. One fact, for one walker; the pair adds nothing (TAG is its instance with an idle partner) | B4 loses "F3's contact" as a localised contact applied once, one walker's or a pair's; it names its replacement (the repeated contact, above) before its locating read | names its object: a contact of another class (one keeping the total while reading the tagged thing's mode by a carried record), a set term beyond pairs (`triple_invisible`), or the contact repeated at every hop on the kept reader, with its rate; its control for a pair contact is the one-place lone contact, not MEMBER's staggered phase alone |
+| P | P | P | The quotable sentence (the same words as the stake block and section 3.5c): F3a establishes that a nonzero localised contact (section 3.5c: the identity at every place but one place of one walker, or at every pair of places but the meeting places of a pair), applied once, is never the turn: it spreads over modes. The zero contact is the turn only at the undriven setting. The pair adds nothing to this. The repeated contact is untouched and is F3b's. One fact, for one walker (TAG is its instance with an idle partner) | B4 loses "F3's contact" as a localised contact applied once, one walker's or a pair's; it names its replacement (the repeated contact, above) before its locating read | names its object: a contact of another class (one keeping the total while reading the tagged thing's mode by a carried record), a set term beyond pairs (`triple_invisible`), or the contact repeated at every hop on the kept reader, with its rate; its control for a pair contact is the one-place lone contact, not MEMBER's staggered phase alone |
 | P | P | R | Reachable only if the pair's rank argument (`meet_reach_dichotomy`, from `meetGen_kernel_eq` and the invertible transform) is wrong: TAG's turn is DELOC's instance, so a TAG counterexample with DELOC standing is a meeting contact whose tagged reach does not spread. Surprise of section 10; rerun by a fresh agent reading `meet_reach_dichotomy` | B4 may cite the counterexample only after G7 reads it | builds it as its first meeting-contact candidate, the lone contact as control |
 | P | R | P | Reachable only if `lone_reach_dichotomy` (from `lone_kernel_eq`) is wrong: a one-place contact that does not spread. Surprise; rerun reading `lone_reach_dichotomy`. TAG's answer stands for the meeting class | B4 may cite the one-place counterexample only after G7 | builds it as a one-walker candidate; G7 tests it |
 | P | R | R | Both spreads wrong: both kernels' transforms misread. Surprise; rerun reading both | B4 may cite neither before G7 | builds both counterexamples as candidates; G7 tests them |
 | R | any | any | DELOC refuted: since its proof rests only on `frame_undriven_iff`, AFFL (or CONST at `s = 0`) is wrong; LONE's and TAG's turn statements lose their route and are read by their own declarations (section 4) | B4 waits on the rerun | waits on that half; the extra setting is listed as a candidate |
 | P | P or A | P or A | As the first row, with the added kind (K-INNER, K-CARD, K-PAIRING) named in the corrected words: the result covers only the class the kind admits | as the first row, within the kind | as the first row; a contact outside the kind is not covered and may be built |
-| P | N | any | The instance not decided says nothing; the one decided reads as in its row. A PROVED on TAG alone is still not a result about the pair; a PROVED on LONE alone says it for one place | B4 cites only the decided instance, for one application | does not start on the undecided half; the next run is named |
-| P | any | N | as the row above, with LONE and TAG exchanged | as the row above | as the row above |
+| P | N | N | DELOC alone, neither instance decided: DELOC is stated on an abstract reach relation and is a fact about no contact; F3a then says nothing about any contact's turn | B4 cites nothing from F3a for one application | does not start on the turn half; the next run is the two spreads (section 8, step 2) |
+| P | N | P, A or R | The instance not decided says nothing; the one decided reads as in its row. A PROVED on TAG alone is still not a result about the pair; a PROVED on LONE alone says it for one place | B4 cites only the decided instance, for one application | does not start on the undecided half; the next run is named |
+| P | P, A or R | N | as the row above, with LONE and TAG exchanged | as the row above | as the row above |
 | N | any | any | DELOC not decided (AFFL not built, or G1 (g) red): LONE's and TAG's turns are read by their own declarations if those built by another route, else NOT-DECIDED | B4 waits | F3 stays at "draft" on the turn half |
 
 - **AFFINE SIGN-ONLY, FIBRES PENCIL.** The second instrument agrees with CLOSED, CONST and AFFL.
@@ -931,6 +968,10 @@ in any row, the row reads as that P row within the class the added kind admits. 
   kernel's spread (`meet_reach_dichotomy`); the rest is DELOC, one walker's frame (section 3.5).
 - That a localised contact applied over many frames (B4's repeated contact, the drive) can or cannot turn: DELOC is
   one application; the repeated contact is F3b's (section 13).
+- That every contact supported on a proper subset of places spreads: "localised" is the two classes of section 3.5c,
+  and the staggered contact, the identity on half the places, sends each mode to one mode.
+- That DELOC rests on less than AFFL: it rests on AFFL through `frame_undriven_iff`; deriving `frame_undriven_iff`
+  from CONST at `s = 0` (`constant_kick_iff`) would be lighter and is not done.
 - That a one-walker operator not local in position is limited to the sign settings: MEMBER is for contacts local in
   position.
 - That MEET's one-to-one failure is a statement about the turn: the turn on the pair is TAG's.
@@ -1021,6 +1062,26 @@ because the fifth reader found its decision real and both answers leading somewh
 3.6 is kept closed, for draft 3's reason; G0, G2 to G6 and their plants are kept, with G2's pins and G4's counts
 raised for draft 4's declarations; sections 0, 3.0 to 3.4, 17 and 18 are kept.
 
+## 20. What the sixth reader's holes changed (draft 4 to draft 5)
+
+The sixth reader typechecked the signatures and returned FIX FIRST: DELOC sound, three wording holes blocking, none
+needing new mathematics. Each claim was checked against the files before the text changed.
+
+| hole (sixth reader) | what changed |
+|---|---|
+| 1. The quotable sentence is missing; the table's first row and the M-LONE-READ-FOR-A-JOINT row said "no localised contact, applied once, is the turn at any setting but the undriven one", which implies a contact turns at the undriven setting, where DELOC says only the zero contact does | One sentence, the same words, in the stake block (rule.DELOC), section 3.5c, section 13's row "P P P" and section 12's M-LONE-READ-FOR-A-JOINT row; section 1's wording corrected to it. Checked against `delocal_frame_turn_iff`'s statement (right side `z ∧ m ≡ (1,1,1)`): it holds. One adjustment, below at 2: "supported on a proper subset of places" is replaced by "localised", defined as the two staked classes, because the staggered contact is a counterexample to the proper-subset wording. |
+| 2. "Localised" and "local in position" collide | "Localised" defined once in section 3.5c, as the identity at every place but one place of one walker (LONE's class) or at every pair of places but the meeting places (TAG's class). Not the proposed "supported on a proper subset of places", nor "MEMBER's contact acts at every place": both are false for the staggered contact, multiplication by `(−1)^{x₂+x₃}` (section 3.4), which is the identity on half the places and reaches one mode per mode (`g5_member_hone`). Stated in section 3.5c and in rule.MEMBER that MEMBER's turning contacts (plane-wave phases) are not localised and that MEMBER's positive result at its four settings stands beside DELOC without contradiction; sections 6 and 16 follow. The fifth reader's proper-subset form (section 3.5c, and quoted in section 19's first row) is corrected in 3.5c to the two classes. |
+| 3. `meet_turns_only_undriven` is a pair turn result by name and docstring | Renamed `meet_transfer_only_identity`, statement unchanged; its docstring in the signatures file says it states an operator property of the meeting contact (a one-to-one total-keeping transfer is the identity), not a turn statement. Every place updated: rule.MEET, section 3.5's block and pencil, section 5 item 1, section 6, G2's pins. G4's list compares it under the new name. No plant or script named it (searched `f3a_runs/`). Typechecked after the rename. |
+| Row "P N N" | Added as its own row: DELOC alone is a fact about no contact; the rows with one instance not decided now name the other as P, A or R. |
+| DELOC rests on AFFL | Section 16: deriving `frame_undriven_iff` from CONST at `s = 0` would be lighter and is not done. |
+| LONE and TAG not tied to `pairing_exists` at 32 | G5(i) `g5_pairing_grid : Nonempty (Pairing Z3)`, closed in the signatures file from `pairing_exists 32`, typechecked; an instance of LONE and TAG; G2 pins 53, G4 compares 39 signatures. |
+| Order of work | Section 8: the owed spreads `lone_reach_dichotomy` and `meet_reach_dichotomy` are step 2, before the plants (e), (f) and the read; rule.LONE and rule.TAG each say their spread is what remains for the rule to be read. |
+| Plants marked "to be written" | G2 to G5, the stake block's `rerun` line, section 8's list of instruments and the plants line: "not runnable until written: the gate is red and its rules NOT-READ until then". |
+| The M-LONE-READ-FOR-A-JOINT row | States both answers for one (negative for a localised contact; one walker suffices at four settings for MEMBER) and, for the set, "not discharged: owed to F3b". |
+
+Kept from draft 4, unchanged: every statement of the signatures file but the one renamed (statement unchanged), the
+rules' answers and expectations, the gates and their plants, sections 0, 2, 3.0 to 3.4, 7, 9 to 11, 14, 15, 17 to 19.
+
 misfits: M-LONE-READ-FOR-A-JOINT, M-READER-LEFT-OUT, M-JOINT-NOT-MEASURED, M-INEQUALITY-READ-AS-EQUALITY,
 M-SPINE-UNREAD, M-CONTROL-CANNOT-FAIL, M-VACUOUS-SUCCESS, M-PLANT-OBS, M-PLANT-SECTOR, M-BAR-FROM-THE-READ,
 M-BOUND-HYPOTHESIS-UNMET, M-HOMOG, M-SCREEN-SCOPE-UNSTATED, M-VOLUME-SCALE, M-DEVICE-CLASS, M-REGIME,
@@ -1032,7 +1093,8 @@ plants: G0's copy of the audit file without `planted_gap`; G1's seven (`PlantIdF
 `PlantClosed`, `PlantTag`, `PlantLone`, `PlantDeloc`), each with its twin and each gating its own rule only, and before
 the freeze five of them ((a) to (d), (g)) refuted with their twins failing (`plants/Refute*.lean`, `plants/PREFREEZE_G1.log`); G2's generated copy with one `sorry`, and the audit's own `planted_gap`
 on CI; G3's route through `FrameInjMod32`; G4's five copies; G5's copy without `g5_member_turn`; G6's one-factor sine
-negation. Each changes one term, is nonzero in the sector named beside it, and states the outcome that fails.
+negation. The plants of G2 to G5 are to be written: not runnable until written: the gate is red and its rules NOT-READ
+until then. Each changes one term, is nonzero in the sector named beside it, and states the outcome that fails.
 
 witness: `CIRISHolon.ForcedThree.kick_proportional_is_turn` (the one direction F3a completes; all rules)
 witness: `CIRISHolon.Drive.driven_frame_scaled_mode` (the driven frame is the frame at `m k`; CONST, AFFL, MEMBER, DELOC, LONE, TAG)

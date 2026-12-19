@@ -8,16 +8,16 @@ import { legContext, prepareLeg, weighLeg, weighOpts, ORDER } from "./legs.mjs";
 import { binders } from "./clusters.mjs";
 
 export const PAPER_RULES = [
-  ["record", "a result's record is PREFIX.<kind>.<number> (kind: def, thm, prop, lemma, cor, comp, rul, id, pred, conj; the number lower case, dots as underscores); a result with no record is red"],
+  ["record", "a result's record is PREFIX.<kind>.<number> (kind: def, thm, prop, lemma, cor, rem, comp, rul, id, pred, conj; the number lower case, dots as underscores); a result with no record is red"],
   ["checked ground", "a proof ground on a Lean file is checked when its declaration (the name its place gives) stands in that file, or in the one file declaring it under that namespace, with no sorry in its code, and its module is in the root import list (appendix.mjs, the rule of Appendix F); the result's own checked grounds are its theorems"],
   ["proved input", "a rests_on record is a proved input when it is a proof or a definition with at least one proof ground and every proof ground checked, and, when it is itself a result of the paper, it weighs thick green and is not an identification; a proved input needs no evidence of its own, and its declarations join the theorems (folded) of a proof, of a definition stated in Lean and of an identification, never of a computation, a ruling or a definition not formalised; any other rests_on record is an input, weighed by the leg rules"],
   ["class", "the record's class is the words after \"class:\" in its native label; identification and ruling are grey classes (config legs.grey_classes), so an identification resting only on proved inputs is proved and identified (thick green, tagged id) and one with nothing proved under it is grey"],
   ["part", "a clause of a result split into a record of its own (PREFIX.<kind>.<number>.<part>, one claim for each record) is weighed alike and printed under its result; the result's colour is its own record's"],
-  ["prediction", "a result of class prediction that is not itself a proof is grey: the claim until the measurement that decides it; its stakes (frozen, sealed, read) print beside it"],
+  ["prediction", "a result of class prediction that is not itself a proof is grey: the claim until the measurement that decides it; its stakes (frozen, sealed, read) print beside it; a conjecture likewise, until the computation that decides it; a remark that is not a proof is grey: it states no result of its own"],
   ["weighing", "then the leg rules, unchanged: thick green needs a checked theorem, no measured, ruled or owed Lean input, no input left and nothing against"],
 ];
 
-const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
+const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Remark: "rem", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
 export const paperRecordId = (prefix, kind, number) => `${prefix}.${KIND[kind]}.${String(number).toLowerCase().replace(/\./g, "_")}`;
 const classOf = (s) => ((/\bclass:\s*([^;]+)/.exec((s && s.native && s.native.label) || "") || [])[1] || "").trim() || null;
 
@@ -77,7 +77,8 @@ export function buildPaperColours({ C, m, tree, forward, config, paper }) {
       const { D } = prepareLeg(rid, X, edit);
       const w = weighLeg(D, weighOpts(X));
       out = { ...w, class: cls, ownChecked: own.filter((g) => g.at).length, ownUnchecked: own.filter((g) => !g.at).map((g) => `${g.theorem} (${g.why})`), provedInputs: proved, otherInputs: restsOn(s).filter((x) => !proved.includes(x)) };
-      if (/prediction/.test(cls || "") && s.kind !== "proof") out = { ...out, colour: "grey", identified: false, why: "a prediction: the claim until the measurement that decides it" };
+      if (/prediction|conjecture/.test(cls || "") && s.kind !== "proof") out = { ...out, colour: "grey", identified: false, why: /conjecture/.test(cls) ? "a conjecture: the claim until the computation that decides it" : "a prediction: the claim until the measurement that decides it" };
+      if (/remark/.test(cls || "") && s.kind !== "proof") out = { ...out, colour: "grey", identified: false, why: "a remark: it states no result of its own" };
       void greyRe;
     }
     busy.delete(rid);
@@ -109,7 +110,8 @@ export function renderPaperColours(V, { all = true } = {}) {
     ["COMPUTATIONS (◇)", (r) => /^comp:/.test(r.label)],
     ["RULINGS AND DEFINITIONS NOT FORMALISED", (r) => /^rul:/.test(r.label) || (/^def:/.test(r.label) && !r.lean)],
     ["IDENTIFICATIONS", (r) => /^id:/.test(r.label)],
-    ["PREDICTIONS (not proofs)", (r) => /^pred:/.test(r.label) && !(r.mark === "✓" && r.lean > 0)],
+    ["PREDICTIONS AND CONJECTURES (not proofs)", (r) => /^(pred|conj):/.test(r.label) && !(r.mark === "✓" && r.lean > 0)],
+    ["REMARKS", (r) => /^rem:/.test(r.label)],
   ];
   const seen = new Set();
   for (const [title, f] of groups) {

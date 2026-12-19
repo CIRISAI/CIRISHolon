@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.12 (Light is in the first band): the mathematical object: the first band of the beat; named as: light's band; the price from the beat alone; the test that would confirm it: the gapless transverse pole; owner: B8.",
+ "says": "The mathematical object. the first band of the beat \\\\ Named as. light's band; the price from the beat alone \\\\ The test that would confirm it. the gapless transverse pole",
  "about": {
   "what": "world",
   "name": "Identification 3.12 (Light is in the first band)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 500, draft for the research lead of 2026-12-19, not posted. The test that decides it: B8. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 751, draft for the research lead of 2026-12-19, not posted. The test that decides it: the gapless transverse pole. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 500, {#id:3.12}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 751, {#id:3.12}"
     }
    },
    "how": "the paper states it (Identification 3.12, mark ○)"
@@ -35,7 +35,7 @@
    "how": "the paper's marker: uses thm:2.3"
   }
  ],
- "wrong_if": "Its test fails: B8.",
+ "wrong_if": "Its test fails: the gapless transverse pole.",
  "native": {
   "id": "CLEAN_PAPER.md Identification 3.12",
   "label": "open; class: identification"

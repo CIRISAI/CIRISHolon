@@ -1,4 +1,4 @@
-// Writes the Study records of papers/ONE_WALK.md: one statement for each numbered result, and links to the
+// Writes the Study records of the paper config.paper_statements.paper names (papers/one_walk/one_walk.tex): one statement for each numbered result, and links to the
 // steelman claim records that state the same result. Run from the repository root:
 //   node study/forward/paper.clean/make_records.mjs
 // Reads the paper's markers with tools/evidence/appendix.mjs (the same parser --appendix uses) and the forward store's
@@ -10,7 +10,7 @@ import { buildAppendix } from "../../../tools/evidence/appendix.mjs";
 import { theoremOf } from "../../../tools/evidence/graph.mjs";
 
 const TREE = process.cwd();
-const PAPER = "papers/ONE_WALK.md";
+
 const OUT = path.join(TREE, "study/forward/paper.clean/records");
 const FWD = path.join(TREE, "study/forward");
 const REPO = "CIRISAI/CIRISHolon";
@@ -20,17 +20,22 @@ const git = (args) => execFileSync("git", ["-C", TREE, ...args], { encoding: "ut
 const COMMIT = git(["rev-parse", "HEAD"]);
 const full = (c) => (c && c.length < 40 ? git(["rev-parse", `${c}^{commit}`]) : c);
 const cfg = JSON.parse(fs.readFileSync(path.join(TREE, "tools/evidence/config.json"), "utf8"));
+const PAPER = (cfg.paper_statements || {}).paper || "papers/one_walk/one_walk.tex";
+const TEX = /\.tex$/.test(PAPER);
 const X = buildAppendix({ tree: TREE, paper: path.join(TREE, PAPER), cfg: cfg.appendix || {} });
 const lines = fs.readFileSync(path.join(TREE, PAPER), "utf8").split("\n");
 
-const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
+const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Remark: "rem", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
 const idOf = (kind, number) => `paper.clean.${KIND[kind]}.${number.toLowerCase().replace(/\./g, "_")}`;
 const idOfLabel = new Map(X.results.map((r) => [r.label, idOf(r.kind, r.number)]));
 const place = (p, at, commit = COMMIT) => ({ place: { repo: REPO, commit: full(commit), path: p, at } });
 
 // the result's words: a paragraph result from its heading to its marker; a table row as "column: cell"
 const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
+// a LaTeX result's words: from its opening line to its \end, comment lines dropped and the text commands unwrapped
+const unTex = (t) => { let x = t.replace(/\\begin\{\w+\}\[[^\]]*\]/g, "").replace(/\\mk\w+(\{\})?/g, ""); for (let k = 0; k < 4; k++) x = x.replace(/\\(?:textit|emph|textbf|texttt|path)\{([^{}]*)\}/g, "$1"); return x.replace(/\\allowbreak\{\}/g, "").replace(/\s+/g, " ").trim(); };
 function wordsOf(r) {
+  if (TEX) { const out = []; for (let i = r.line - 1; i < lines.length; i++) { if (i > r.line - 1 && /^\s*\\end\{/.test(lines[i])) break; if (!/^\s*%/.test(lines[i])) out.push(lines[i]); } return unTex(out.join(" ")); }
   const head = lines[r.line - 1];
   if (/^\|/.test(head)) {
     let h = r.line - 2; while (h >= 0 && /^\|/.test(lines[h])) h--;
@@ -85,23 +90,23 @@ const SAME = {
   "pred:5.5": ["steelman.l887.neutrino_own_anti"],
   "pred:5.6": ["steelman.l816.proton_stable", "steelman.l929.proton_tree_level"],
   "pred:5.7": ["steelman.l817.no_b_modes"],
-  "pred:5.9": ["steelman.l882.charge_off_thirds"],
-  "pred:5.10": ["steelman.l657.dark_energy_row"],
-  "pred:5.11": ["steelman.l700.dark_sixteen"],
-  "pred:5.12": ["steelman.l910.tau_yukawa_need"],
-  "pred:5.14": ["steelman.l649.three_families"],
-  "pred:5.19": ["steelman.l159.nu_gaps1"],
-  "pred:5.20": ["steelman.l728.nu_masses_rule"],
-  "pred:5.21": ["steelman.l700.dark_sixteen"],
-  "pred:5.24": ["steelman.l723.couplings_alpha_em"],
-  "pred:5.25": ["steelman.l742.higgs2_read"],
-  "pred:5.29": ["steelman.l907.rank_join_root3"],
-  "pred:5.30": ["steelman.l651.top_bottom_tau"],
+  "pred:5.8": ["steelman.l882.charge_off_thirds"],
+  "pred:5.9": ["steelman.l657.dark_energy_row"],
+  "pred:5.10": ["steelman.l700.dark_sixteen"],
+  "pred:5.11": ["steelman.l910.tau_yukawa_need"],
+  "pred:5.13": ["steelman.l649.three_families"],
+  "pred:5.16": ["steelman.l159.nu_gaps1"],
+  "pred:5.17": ["steelman.l728.nu_masses_rule"],
+  "pred:5.18": ["steelman.l700.dark_sixteen"],
+  "pred:5.21": ["steelman.l723.couplings_alpha_em"],
+  "pred:5.22": ["steelman.l742.higgs2_read"],
+  "pred:5.26": ["steelman.l907.rank_join_root3"],
+  "pred:5.27": ["steelman.l651.top_bottom_tau"],
 };
 
 // results whose words hold two claims: the declarations of the second part, where its words start, and why
 const SPLIT = {
-  "thm:2.25": { part: ["ChainPremised.short_chain_of_measured"], at: "and it gives the earlier chain", suffix: "restates", clause: "that it gives the earlier chain's statement word for word", why: "the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none" },
+  "cor:2.25": { part: ["ChainPremised.short_chain_of_measured"], at: "A second checked form", suffix: "restates", clause: "that a second checked form, with the computed rows and the three values as named hypotheses, gives the longer statement that adds them", why: "the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none" },
 };
 // computations run again: each replay on record, a run ground whose "how" starts with "replay" (the tool checks the
 // file shows the outputs equal, or that two such files are equal with the scheduler's lines removed)
@@ -136,9 +141,9 @@ for (const r of X.results) {
   const id = idOf(r.kind, r.number);
   const proved = r.mark === "✓" && r.decls.length > 0;
   const ruling = r.kind === "Ruling";
-  const kind = ruling ? "choice" : r.kind === "Definition" ? "definition" : proved ? "proof" : r.kind === "Computation" ? "fact" : r.kind === "Identification" || r.kind === "Prediction" ? "conclusion" : "proof";
+  const kind = ruling ? "choice" : r.kind === "Definition" ? "definition" : proved ? "proof" : r.kind === "Computation" ? "fact" : ["Identification", "Prediction", "Conjecture", "Remark"].includes(r.kind) ? "conclusion" : "proof";
   const strength = kind === "definition" || kind === "choice" ? null : { proof: "proved", fact: "measured" }[kind] || (r.kind === "Identification" ? "wager" : "open");
-  const cls = ruling ? "ruling" : r.kind === "Definition" ? (proved ? "stated in Lean and checked" : "definition, not formalised") : proved ? (r.kind === "Prediction" ? "derived and checked; compared with a measurement" : "derived and checked") : r.kind === "Computation" ? "computed" : r.kind === "Identification" ? "identification" : "prediction";
+  const cls = ruling ? "ruling" : r.kind === "Definition" ? (proved ? "stated in Lean and checked" : "definition, not formalised") : proved ? (r.kind === "Prediction" ? "derived and checked; compared with a measurement" : "derived and checked") : r.kind === "Computation" ? "computed" : r.kind === "Identification" ? "identification" : r.kind === "Conjecture" ? "conjecture" : r.kind === "Remark" ? "remark" : "prediction";
   const grounds = [{ role: "source", ref: place(PAPER, `line ${r.line}, {#${r.label}}`), how: `the paper states it (${r.kind} ${r.number}, mark ${r.mark || "none"})` }];
   for (const d of r.decls) {
     const code = fs.readFileSync(path.join(TREE, d.file), "utf8").split("\n")[d.line - 1] || "";

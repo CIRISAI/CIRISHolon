@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.10 (Dark energy): number: $w = -1$; freedom: none; decided by: the equation of state over redshift; killed by: an evolving $w$ at 5 sigma in each of two independent combinations of data (today $2.7$ to $3.2$ sigma).",
+ "says": "Number. the complete sixteen, $16/3$ of the baryons at every epoch; no direct-detection signal at any mass \\\\ Freedom. given $\\eta$ \\\\ Decided by. direct-detection searches; the ratio at other epochs \\\\ Killed by. a direct-detection signal; a ratio that changes with epoch",
  "about": {
   "what": "world",
-  "name": "Prediction 5.10 (Dark energy)"
+  "name": "Prediction 5.10 (Dark matter)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 702, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1087, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 702, {#pred:5.10}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1087, {#pred:5.10}"
     }
    },
    "how": "the paper states it (Prediction 5.10, mark ○)"
@@ -32,12 +32,19 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "STEELMAN.md",
      "at": "the document"
     }
    },
    "how": "the paper reads the result from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_12"
+   },
+   "how": "the paper's marker: uses thm:2.12"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

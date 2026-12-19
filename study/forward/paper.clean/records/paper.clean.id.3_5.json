@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.5 (Corners are the price's coefficient): the mathematical object: $-32/9$ with $3/2$, Theorem 2.15; named as: the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004); the test that would confirm it: PRICE-FORM-2 at $10^{-6}$; owner: F1 (campaign 128).",
+ "says": "The mathematical object. $-32/9$ with $3/2$, Lemma 2.15 \\\\ Named as. the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004) \\\\ The test that would confirm it. the registered computation of the price at $10^{-6}$ (Conjecture 2.32)",
  "about": {
   "what": "world",
   "name": "Identification 3.5 (Corners are the price's coefficient)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 493, draft for the research lead of 2026-12-19, not posted. The test that decides it: PRICE-FORM-2. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 702, draft for the research lead of 2026-12-19, not posted. The test that decides it: the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 493, {#id:3.5}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 702, {#id:3.5}"
     }
    },
    "how": "the paper states it (Identification 3.5, mark ○)"
@@ -30,12 +30,12 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_15"
+    "record": "paper.clean.lemma.2_15"
    },
-   "how": "the paper's marker: uses thm:2.15"
+   "how": "the paper's marker: uses lemma:2.15"
   }
  ],
- "wrong_if": "Its test fails: PRICE-FORM-2.",
+ "wrong_if": "Its test fails: the price at 1e-6.",
  "native": {
   "id": "CLEAN_PAPER.md Identification 3.5",
   "label": "open; class: identification"

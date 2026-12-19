@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.15 (The price of light's speed, from the beat alone): number: $(16\\ln 3 - 3)/(72\\pi^2) = 0.0205144$; read $0.0205139$; freedom: none (Identification 3.12); decided by: PRICE-FORM-2 at $10^{-6}$; killed by: NOT-32/9: the coefficient more than twice its error from $32/9$ (branches 3, 4).",
+ "says": "Sealed, by question only: which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope; the ladder of ripples a tripling turn gives; the ladder under the doubling history the walk can carry.",
  "about": {
   "what": "world",
-  "name": "Prediction 5.15 (The price of light's speed, from the beat alone)"
+  "name": "Prediction 5.15 (The sealed questions about the early sky)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 707, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1130, draft for the research lead of 2026-12-19, not posted. The test that decides it: each sealed registration's own reading. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 707, {#pred:5.15}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1130, {#pred:5.15}"
     }
    },
    "how": "the paper states it (Prediction 5.15, mark ○)"
@@ -32,36 +32,39 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "78fc675b7bedb41ce9ce1bc97e7f2a60e50aea90",
-     "path": "conformance/unify/PRICE_FORM2_STAKE.md",
-     "at": "head: frozen 2026-12-07"
+     "commit": "0eaaf1684f17d56d6d98562e204f7da841054794",
+     "path": "conformance/omega/RIPPLES1_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
     }
    },
-   "how": "the stake, frozen 2026-12-07 at 78fc675b; not read"
+   "how": "sealed stake, by its question only: RIPPLES-1 stake: which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope; frozen 2026-12-08 at 0eaaf168; not read"
   },
   {
-   "role": "rests_on",
+   "role": "source",
    "ref": {
-    "record": "paper.clean.thm.2_15"
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "f623eba8a5bc95ae97717f3edd0ed34bec6858ac",
+     "path": "conformance/omega/RIPPLES2_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
    },
-   "how": "the paper's marker: uses thm:2.15"
+   "how": "sealed stake, by its question only: RIPPLES-2 stake: the ladder of ripples a tripling turn gives; frozen 2026-12-08 at f623eba8; not read"
   },
   {
-   "role": "rests_on",
+   "role": "source",
    "ref": {
-    "record": "paper.clean.comp.c_3"
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3b60525ea251a18e50cacb63b1a4d067e6aadc9d",
+     "path": "conformance/omega/RIPPLES3_STAKE.md",
+     "at": "head only: sealed, not opened past its first lines"
+    }
    },
-   "how": "the paper's marker: uses comp:C.3"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.id.3_12"
-   },
-   "how": "the paper's marker: uses id:3.12"
+   "how": "sealed stake, by its question only: RIPPLES-3 stake: the ladder under the doubling history the walk can carry; frozen 2026-12-08 at 3b60525e; not read"
   }
  ],
- "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch (each sealed registration's own reading).",
  "native": {
   "id": "CLEAN_PAPER.md Prediction 5.15",
   "label": "open; class: prediction"

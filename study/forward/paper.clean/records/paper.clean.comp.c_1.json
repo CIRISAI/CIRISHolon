@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "All 31 owed statements are proved as stated, every gate green and every plant convicted. These are existence statements at $\\pi/12$ on a three-site ring model, each with one witness; nothing is measured on the engine.",
+ "says": "The 31 statements registered for the local state of a cell, Proposition 2.26, Theorems 2.27 to 2.29 and 2.31 and Proposition 2.30, hold as registered: each is checked by the proof checker, each check was shown able to fail on a planted error, and a second program, written separately, agrees. They are existence statements at $\\pi/12$ on a three-site ring model, each with one witness; nothing is measured on the engine.",
  "about": {
   "what": "model",
-  "name": "Computation C.1 (The local state, A9a)"
+  "name": "Computation C.1 (The local state)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 435, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 583, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 435, {#comp:C.1}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 583, {#comp:C.1}"
     }
    },
    "how": "the paper states it (Computation C.1, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "conformance/unify/A9A_LOCAL_STATE_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "conformance/unify/a9a_local_state/read/run3_second.log",
      "at": "lines 2-4"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "conformance/unify/a9a_local_state/logs/g5_runs_sha256.log",
      "at": "lines 2-5"
     }

@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.rul.2_35",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "$3/16$. Light takes a word with chance $e^2 Q^2$; if light's act on the complete sixteen takes one whole (the principle), then $e^2 \\sum Q^2 = 1$, and with $\\sum Q^2 = 16/3$ (Theorem 2.12), $e^2 = 3/16 = \\tfrac12 \\cdot \\tfrac38$.",
+ "about": {
+  "what": "model",
+  "name": "Ruling 2.35 (Light's coupling)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 647, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 647, {#rul:2.35}"
+    }
+   },
+   "how": "the paper states it (Ruling 2.35, mark ⚑)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "lean/CIRISHolon/ForceWhole.lean",
+     "at": "light_whole, line 214 (theorem)"
+    }
+   },
+   "how": "the ruled value as Lean states it (ForceWhole.light_whole); a ruling, not a proof"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/FORCE_WHOLE.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Ruling 2.35",
+  "label": "ruling; class: ruling"
+ }
+}

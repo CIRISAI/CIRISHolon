@@ -7,12 +7,12 @@
  "kind": "fact",
  "field": "nature",
  "found": "2026-12-19",
- "says": "One link is read on the kernel. At a frame's third of the bit the walk takes the third pattern that moves with the read: NU-DOSE-1 amendment 8 gives $\\Delta_3 = -1.5537 \\times 10^{-6}$ and $-5.5790 \\times 10^{-6}$ against bars near $10^{-13}$. The chain carries these rows as measured; no theorem grounds them beyond the carried rows.",
+ "says": "At a frame's third of the bit the walk takes the third pattern that moves with the read. On one frame repeated with a fresh reader each frame, at the two strengths that make a frame's third of the bit (a third of the turn and a third of the weight), the difference of what the read takes from the two members of the third orbit of Lemma 2.16 is $\\Delta_3 = -1.5537 \\times 10^{-6}$ and $-5.5790 \\times 10^{-6}$, against bars near $10^{-13}$; the registered computation, in its final revision, was read twice, byte for byte equal. The core's longer form carries these rows as computed numbers; no theorem grounds them beyond the carried rows.",
  "about": {
   "what": "model",
   "name": "Computation C.2 (The third pattern takes with the read)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 450, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 593, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 450, {#comp:C.2}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 593, {#comp:C.2}"
     }
    },
    "how": "the paper states it (Computation C.2, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "lean/CIRISHolon/ShortChain2.lean",
      "at": "chain_measured, line 186 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "lean/CIRISHolon/NuThirdRead.lean",
      "at": "takes_with, line 62 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "conformance/unify/NU_DOSE1_RESULTS_A8.md",
      "at": "the results document"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "conformance/unify/nu_dose1_run/logs_a8/amend8_1.txt",
      "at": "the whole file"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
      "path": "conformance/unify/nu_dose1_run/logs_a8/amend8_2.txt",
      "at": "the whole file"
     }

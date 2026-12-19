@@ -7,8 +7,8 @@
 //   **Theorem 2.3 (Top speed).** ✓ For every spin rule ...
 //   <!-- {#thm:2.3} lean: StraightLine.step1_one_cell_per_frame, OffsetWalk.speed_bound; uses: def:1.4 -->
 //
-// Kinds: Definition, Theorem, Proposition, Lemma, Corollary, Computation (numbered C.n), Ruling, Identification,
-// Prediction. Marks: ✓ proved and checked, ◇ computed, ○ open with its test, △ proved on paper and not yet formal,
+// Kinds: Definition, Theorem, Proposition, Lemma, Corollary, Remark, Computation (numbered C.n), Ruling,
+// Identification, Prediction, Conjecture. Marks: ✓ proved and checked, ◇ computed, ○ open with its test, △ proved on paper and not yet formal,
 // ⚑ ruled by the research lead. Marker fields, separated by ";":
 //   lean:  Lean declarations, Module.name (Module is the file lean/CIRISHolon/Module.lean), comma separated
 //   run:   a results file or a stake whose results the view finds (path from the tree's root)
@@ -28,13 +28,13 @@ import { freezeOf, readersOf, isBlindHead } from "./predictions.mjs";
 export const APPENDIX_RULES = {
   status: "a Lean declaration is proved when a declaration of that name (theorem, lemma, def, abbrev, structure, inductive, instance, class) stands in lean/CIRISHolon/Module.lean, or in the one file that declares it under that namespace, with no sorry in its code (comments stripped) up to the next declaration; else owed. Its module is in the build when the root import list lean/CIRISHolon.lean imports it",
   axioms: "pinned by name when lean/Audit/AxiomAudit.lean holds assert_standard_axioms for it (the standard three: propext, Classical.choice, Quot.sound); printed when a table of config appendix.axiom_tables lists it; swept when its file is in a namespace the audit's assert_namespace_clean covers (at most the standard three); else not pinned",
-  computation: "a run: field names a results file, or a stake whose results the view finds (a *RESULT* file beside it whose head names it); the stake is the *STAKE*.md the results' head names; the instrument and its digest are read from the results' head line that says Instrument; the reproduction command is the first code block under a heading saying reproduce or replay, else the first code block whose first line runs node, bash, cargo, lake or a script",
+  computation: "a run: field names a results file, or a stake whose results the view finds (a *RESULT* file beside it whose head names it); the stake is the *STAKE*.md the results' head names; the instrument and its digest are read from the results' head line that says Instrument; the reproduction command is the first code block under a heading saying reproduce or replay, else the first code block whose first line runs node, bash, cargo, lake or a script, else a line \"command_runs:\" (or \"command:\"), else the first inline code span that runs node, bash, sh, cargo, lake or python, else the driver or host script the results' head names (node or bash on that file), else the engine example its head names (cargo run --release -p CRATE --example NAME, from engine/)",
   freeze: "the freeze commit is the one the results' or the stake's head names (frozen at SHA, frozen SHA); else the first commit that put FROZEN in the stake, else the first whose message says frozen, else the one that added it; the date is the one beside FROZEN in its head, else that commit's date",
   read: "read when a results or read file beside the stake starts with its stem (predictions.mjs, readers), unread otherwise; a sealed stake (its head says blind or sealed) is listed by its title only and never opened past its first 15 lines",
   dependencies: "a result uses another when its marker says so (uses:), when the code of one of its Lean declarations names a declaration of the other (bare in the same file, Module.name or under an open elsewhere), when its stake's witness: line names one, or when a record of the evidence graph that grounds on it rests on a record that grounds on the other",
 };
 
-const KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Computation|Ruling|Identification|Prediction|Conjecture";
+const KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Remark|Computation|Ruling|Identification|Prediction|Conjecture";
 const HEAD = new RegExp(`\\*\\*(${KINDS})\\s+((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)\\s*(?:\\(([^)]*)\\))?\\.?\\*\\*\\.?\\s*([✓◇○△⚑])?`);
 const MARK = /<!--\s*\{#([A-Za-z]+):([\w.]+)\}\s*([\s\S]*?)-->/;
 const MARKWORD = { "✓": "proved and checked", "◇": "computed", "○": "open", "△": "proved on paper", "⚑": "ruled" };
@@ -45,19 +45,38 @@ const read = (p) => { try { return fs.readFileSync(p, "utf8"); } catch { return 
 const stripComments = (t) => t.replace(/\/-[\s\S]*?-\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/--[^\n]*/g, "");
 const DECL = /^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?(?:theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([A-Za-z_][\w.'!?]*)/;
 const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+// a registration's question as printed in P: its title without the freeze notice (the date and commit have their own
+// columns) and without a leading work-item code ("A9a: ", "F3a (G6): ")
+export const questionOf = (t) => String(t || "").replace(/\s*\(FROZEN\b[^)]*\)/g, "").replace(/\.?\s*(?:STAKE\.\s*)?FROZEN\b.*$/, "").replace(/^[A-Z]\d+[a-z]?(?:\s*\([A-Z]\d+\))?:\s*/, "").trim();
 
 // ------------------------------------------------------------------ the paper
 
+// A LaTeX paper: a numbered result is an environment whose optional argument is its number and name, then a mark macro,
+// and its marker is a comment line in the same form directly under the opening line:
+//   \begin{theorem}[2.13 (Thirty-six wells)] \mkproved
+//   % {#thm:2.13} lean: ConeCount.count_36; uses: def:1.1
+// Nothing after \appendix is read as a result.
+export const isTexPaper = (text) => /\\documentclass\b|\\begin\{document\}/.test(text);
+const TEXKIND = Object.fromEntries(KINDS.split("|").map((k) => [k.toLowerCase(), k]));
+const HEAD_TEX = new RegExp(`\\\\begin\\{(${Object.keys(TEXKIND).join("|")})\\}\\[\\s*((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)\\s*(?:\\((.*)\\))?\\s*\\]\\s*(?:\\\\(mk\\w+))?`);
+const MARK_TEX = /^\s*%\s*\{#([A-Za-z]+):([\w.]+)\}\s*(.*)$/;
+const TEXMARK = { mkproved: "✓", mkcomputed: "◇", mkopen: "○", mkpaper: "△", mkruled: "⚑" };
+function headOf(l, tex) {
+  if (!tex) { const h = HEAD.exec(l); return h && { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null }; }
+  const h = HEAD_TEX.exec(l); return h && { kind: TEXKIND[h[1]], number: h[2], name: (h[3] || "").trim(), mark: TEXMARK[h[4]] || null };
+}
+
 export function parsePaper(text) {
+  const tex = isTexPaper(text);
   const lines = text.split("\n");
-  const stop = lines.findIndex((l) => /^##\s+Appendix\b/i.test(l));
+  const stop = lines.findIndex((l) => (tex ? /^\s*\\appendix\b/.test(l) : /^##\s+Appendix\b/i.test(l)));
   const body = stop < 0 ? lines : lines.slice(0, stop);
   const results = [], notes = [];
   let cur = null;
   body.forEach((l, i) => {
-    const h = HEAD.exec(l);
-    if (h) { cur = { kind: h[1], number: h[2], name: (h[3] || "").trim(), mark: h[4] || null, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], convergent: [], test: null }; results.push(cur); }
-    const mm = MARK.exec(l);
+    const h = headOf(l, tex);
+    if (h) { cur = { ...h, line: i + 1, label: null, lean: [], run: [], stake: [], uses: [], source: [], convergent: [], test: null }; results.push(cur); }
+    const mm = tex ? MARK_TEX.exec(l) : MARK.exec(l);
     if (!mm) return;
     if (!cur) { notes.push(`line ${i + 1}: marker {#${mm[1]}:${mm[2]}} before any numbered result`); return; }
     if (cur.label) { notes.push(`line ${i + 1}: a second marker for ${cur.kind} ${cur.number}`); return; }
@@ -72,7 +91,7 @@ export function parsePaper(text) {
     }
   });
   for (const r of results) if (!r.label) notes.push(`line ${r.line}: ${r.kind} ${r.number} has no marker`);
-  return { results, notes, bodyLines: body.length };
+  return { results, notes, bodyLines: body.length, tex };
 }
 
 // ------------------------------------------------------------------ the Lean trees
@@ -161,6 +180,15 @@ export function reproductionOf(text) {
   const h = lines.findIndex((l) => /^#{2,4}\s.*\b(reproduc|replay)/i.test(l));
   if (h >= 0) { const b = block(h + 1); if (b) return b; }
   for (let k = 0; k < lines.length; k++) if (/^```/.test(lines[k]) && /^\s*(node|bash|sh|cargo|lake|\.\/|python3?)\b/.test(lines[k + 1] || "")) { const b = block(k); if (b) return b; }
+  // no code block: a line naming the commands run, then an inline span that runs a command, then the head's driver or host
+  const cr = lines.map((l) => /^\s*(?:command_runs|commands?)\s*:\s*(.+)$/i.exec(l)).find(Boolean);
+  if (cr) return cr[1].trim();
+  for (const l of lines) { const m = /`((?:node|bash|sh|cargo|lake|python3?)\s[^`]+)`/.exec(l); if (m) return m[1].trim(); }
+  const hd = resultsHead(text).replace(/\n/g, " ");
+  const dv = /\b(?:[Dd]river|[Hh]ost|by)\b[^`]{0,40}`([^`\s]+\.(?:mjs|js|sh))`/.exec(hd);
+  if (dv) return /\.sh$/.test(dv[1]) ? `bash ${dv[1]}` : `node ${dv[1]}`;
+  const ex = /`engine\/crates\/([\w-]+)\/examples\/([\w-]+)\.rs`/.exec(hd);
+  if (ex) return `(from engine/) cargo run --release -p ${ex[1]} --example ${ex[2]}`;
   return null;
 }
 function witnessNames(text) { return uniq(text.split("\n").filter((l) => /^witness:/.test(l)).flatMap((l) => [...l.matchAll(/`([A-Za-z_][\w.'!?]*\.[\w'!?]+)`/g)].map((m) => m[1].replace(/^CIRISHolon\./, "")))); }
@@ -260,7 +288,54 @@ export function buildAppendix({ tree, paper, cfg = {}, ix = null }) {
 const fNum = (X) => { const m = new Map(); X.F.forEach((f, i) => m.set(f.result.ref, `F.${i + 1}`)); return m; };
 export function appendixRefs(X) { return fNum(X); }
 
-export function renderAppendix(X, { command = null } = {}) {
+export function renderAppendix(X, opts = {}) {
+  const md = renderAppendixMd(X, opts);
+  return (opts.format || (/\.tex$/i.test(X.paper || "") ? "tex" : "md")) === "tex" && !X.missing ? mdToTex(md) : md;
+}
+
+// ------------------------------------------------------------------ LaTeX: the same appendices as longtables
+export const texEscape = (s) => String(s).replace(/\\/g, "\\textbackslash{}").replace(/([&%$#_{}])/g, "\\$1").replace(/~/g, "\\textasciitilde{}").replace(/\^/g, "\\textasciicircum{}");
+// code: a path breaks at its slashes (\path, url package); a name breaks after its dots
+const texCode = (c) => (/\//.test(c) && !/\s/.test(c) && !/[{}%#]/.test(c) ? `\\path{${c}}` : `\\texttt{${texEscape(c).replace(/([./]|\\_)/g, "$1\\allowbreak{}")}}`);
+export function texInline(s) {
+  const out = [];
+  for (const part of String(s).split(/(`[^`]*`)/)) {
+    if (/^`[^`]*`$/.test(part)) { out.push(texCode(part.slice(1, -1))); continue; }
+    out.push(texEscape(part).replace(/✓/g, "\\mkproved{}").replace(/◇/g, "\\mkcomputed{}").replace(/○/g, "\\mkopen{}"));
+  }
+  // emphasis may span a code span, so it is read on the whole line
+  return out.join("").replace(/\*([^*]+)\*/g, "\\textit{$1}");
+}
+export function mdToTex(lines) {
+  const L = [];
+  const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, "|").trim());
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    const h = /^##\s+(.*)$/.exec(l);
+    if (h) { L.push(`\\section*{${texInline(h[1])}}`, `\\addcontentsline{toc}{section}{${texInline(h[1])}}`); continue; }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); i--;
+      const head = cells(rows[0]), body = rows.slice(2).map(cells);
+      // a column's weight: its longest cell (capped), and never less than its longest unbroken word
+      const word = (c) => Math.max(0, ...String(c || "").replace(/`/g, "").split(/\s+/).map((x) => x.length));
+      const w = head.map((_, k) => { const col = [head, ...body].map((r) => r[k] || ""); return Math.max(Math.min(50, Math.max(4, ...col.map((c) => c.length))), Math.min(26, Math.max(...col.map(word))) + 3); });
+      const tot = w.reduce((a, b) => a + b, 0);
+      const spec = w.map((x) => `p{${(0.98 * x / tot).toFixed(3)}\\linewidth}`).join("");
+      L.push("{\\scriptsize\\setlength{\\tabcolsep}{2pt}", `\\begin{longtable}{@{}${spec}@{}}`, "\\toprule", `${head.map(texInline).join(" & ")} \\\\`, "\\midrule", "\\endhead");
+      for (const r of body) L.push(`${head.map((_, k) => texInline(r[k] || "")).join(" & ")} \\\\`);
+      L.push("\\bottomrule", "\\end{longtable}}");
+      continue;
+    }
+    if (/^- /.test(l)) {
+      L.push("\\begin{itemize}"); while (i < lines.length && /^- /.test(lines[i])) L.push(`\\item ${texInline(lines[i++].slice(2))}`); i--; L.push("\\end{itemize}");
+      continue;
+    }
+    L.push(l.trim() ? texInline(l) : "");
+  }
+  return L;
+}
+
+function renderAppendixMd(X, { command = null } = {}) {
   if (X.missing) return [X.missing];
   const L = [];
   const fn = fNum(X);
@@ -281,31 +356,35 @@ export function renderAppendix(X, { command = null } = {}) {
   L.push("", `${X.F.length} results, ${X.F.reduce((a, f) => a + f.result.decls.length, 0)} declarations; ${X.F.filter((f) => f.status !== "owed").length} proved, ${X.F.filter((f) => f.status === "owed").length} owed.`, "");
   // C
   L.push("## Appendix C. Computations", "");
-  L.push("Each row is a computation of the body: the frozen stake it was run under, the commit at which the stake was frozen, the instrument and its digest where the results record them, the results file with its SHA-256 (first 12 hex digits), and the command that reproduces it where the results give one.", "");
-  L.push("| result | stake | frozen at | instrument (digest) | results (sha-256) | reproduce |", "|---|---|---|---|---|---|");
+  L.push(`Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot${X.commit ? ` (commit \`${X.commit.slice(0, 12)}\`)` : ""}: the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).`, "");
+  L.push("| result | registration | frozen at | results (sha-256) |", "|---|---|---|---|");
   for (const c of X.C) {
     const r = c.result;
-    if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | | no such file | |`); continue; }
-    const ins = c.instrument ? `${c.instrument.file ? `\`${c.instrument.file}\`` : cell(c.instrument.words.slice(0, 80))}${c.instrument.digest ? ` (\`${c.instrument.digest}\`)` : ""}` : "not recorded in the results' head";
-    L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "not found"} | ${ins} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} | ${c.reproduce ? `\`${cell(c.reproduce.split("\n")[0]).replace(/`/g, "")}\`${c.reproduce.includes("\n") ? " (and following lines)" : ""}` : "not given in the results"} |`);
+    if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | no such file |`); continue; }
+    L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "not found"} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} |`);
+  }
+  const cmds = X.C.filter((c) => !c.missing && c.reproduce);
+  if (cmds.length) {
+    L.push("", "Commands the results files name:", "");
+    for (const c of cmds) L.push(`- ${cell(c.result.ref)}, \`${c.results}\`: \`${cell(c.reproduce.split("\n")[0]).replace(/`/g, "")}\`${c.reproduce.includes("\n") ? " (and the lines that follow it there)" : ""}`);
   }
   if ((X.S || []).length) {
-    L.push("", "Records the results are read from that are neither a run nor a stake, with their SHA-256 at the snapshot:", "", "| result | record (sha-256) |", "|---|---|");
+    L.push("", "Records the results are read from that are neither a run nor a registration, with their SHA-256 at the snapshot:", "", "| result | record (sha-256) |", "|---|---|");
     for (const s of X.S) L.push(`| ${cell(s.result.ref)}${s.result.name ? ` (${cell(s.result.name)})` : ""} | \`${s.file}\`${s.digest ? ` (\`${s.digest}\`)` : " (no such file)"} |`);
   }
   L.push("");
   // P
   L.push("## Appendix P. Preregistration", "");
-  L.push("Each frozen stake the paper cites, with its freeze commit and date, and whether a results file reads it. A sealed stake is listed by its question only; it is not opened.", "");
-  L.push("| stake | question | frozen | commit | read |", "|---|---|---|---|---|");
+  L.push("Each registration the paper cites, with the date and commit at which it was frozen, and whether a results file reads it. A registration is a file written and committed alone, then frozen, before its run or its measurement. A sealed registration is listed by its question only; it is not opened.", "");
+  L.push("| registration | question | frozen | commit | read |", "|---|---|---|---|---|");
   for (const s of X.P) {
     if (s.missing) { L.push(`| \`${s.stake}\` | no such file | | | |`); continue; }
-    L.push(`| \`${s.stake}\` | ${cell(s.title)}${s.blind ? " (sealed)" : ""} | ${s.frozen ? s.date || "date not given" : `not frozen (${s.draft || "no FROZEN in its head"})`} | ${s.commit ? `\`${s.commit.slice(0, 8)}\`` : "not found"} | ${s.blind ? "sealed, not opened" : s.read ? `read (${s.readers.map((x) => `\`${path.basename(x)}\``).join(", ")})` : "unread"} |`);
+    L.push(`| \`${s.stake}\` | ${cell(questionOf(s.title))}${s.blind ? " (sealed)" : ""} | ${s.frozen ? s.date || "date not given" : `not frozen (${s.draft || "no FROZEN in its head"})`} | ${s.commit ? `\`${s.commit.slice(0, 8)}\`` : "not found"} | ${s.blind ? "sealed, not opened" : s.read ? `read (${s.readers.map((x) => `\`${path.basename(x)}\``).join(", ")})` : "unread"} |`);
   }
-  L.push("", `${X.P.length} stakes: ${X.P.filter((s) => s.frozen).length} frozen, ${X.P.filter((s) => s.read).length} read, ${X.P.filter((s) => s.frozen && !s.read && !s.blind).length} frozen and unread, ${X.P.filter((s) => s.blind).length} sealed.`, "");
+  L.push("", `${X.P.length} registrations: ${X.P.filter((s) => s.frozen).length} frozen, ${X.P.filter((s) => s.read).length} read, ${X.P.filter((s) => s.frozen && !s.read && !s.blind).length} frozen and unread, ${X.P.filter((s) => s.blind).length} sealed.`, "");
   // D
   L.push("## Appendix D. Dependencies", "");
-  L.push("For each result, the results of this paper it uses: stated in its marker, named in the code of its Lean declarations (Lean), named on its stake's witness line (witness), or reached through the evidence graph, a record grounding on it resting on a record grounding on the other (graph).", "");
+  L.push("For each result, the results of this paper it uses: stated in its marker, named in the code of its Lean declarations (Lean), named on its registration's witness line (witness), or reached through the evidence graph, a record grounding on it resting on a record grounding on the other (graph).", "");
   L.push("| result | uses |", "|---|---|");
   for (const d of X.D) L.push(`| ${cell(d.result.ref)}${d.result.name ? ` (${cell(d.result.name)})` : ""} | ${d.uses.length ? d.uses.map((u) => `${u.ref} (${u.how.join(", ")})`).join("; ") : "none"} |`);
   if (X.notes.length) L.push("", "Notes from the generator:", "", ...X.notes.map((n) => `- ${n}`));
@@ -317,7 +396,7 @@ export function bodyCounts(text) {
   const P = parsePaper(text);
   const byKind = {}, byMark = {};
   for (const r of P.results) { byKind[r.kind] = (byKind[r.kind] || 0) + 1; const k = r.mark ? MARKWORD[r.mark] : "no mark"; byMark[k] = (byMark[k] || 0) + 1; }
-  const prose = text.split("\n").slice(0, P.bodyLines).join("\n").replace(/<!--[\s\S]*?-->/g, "");
+  const prose = text.split("\n").slice(0, P.bodyLines).filter((l) => !(P.tex && /^\s*%/.test(l))).join("\n").replace(/<!--[\s\S]*?-->/g, "");
   const leanRefs = [...prose.matchAll(/`[^`]*\b[A-Z][A-Za-z0-9]+\.[a-z_][\w'!?]*`|\b[A-Z][A-Za-z0-9]+\.lean\b|`lean\/[^`]*`/g)].map((m) => m[0]);
   const paths = [...prose.matchAll(/\b(?:conformance|lean|papers|tools|engine)\/[\w./-]+/g)].map((m) => m[0]);
   return { byKind, byMark, leanRefs, paths, total: P.results.length };

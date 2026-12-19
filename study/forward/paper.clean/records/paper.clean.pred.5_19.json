@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.19 (Ratio of the neutrino gaps): number: $33.3610$; freedom: none; measured: $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$); as the record scores it: branch C: consistent, earns nothing below 0.5 % precision.",
+ "says": "Number. baryons $0.02232$, dark $0.11905$, matter $0.14137$, equality $1 + z = 3379$ \\\\ Freedom. given $\\eta = 6.10 \\times 10^{-10}$ \\\\ Measured. $0.02237(15)$, $0.1200(12)$, $0.1430(11)$, $3402(26)$ \\\\ As registered or reported. worked by hand after the measurement",
  "about": {
   "what": "world",
-  "name": "Prediction 5.19 (Ratio of the neutrino gaps)"
+  "name": "Prediction 5.19 (The background universe from eta alone)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 746, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1163, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 746, {#pred:5.19}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1163, {#pred:5.19}"
     }
    },
    "how": "the paper states it (Prediction 5.19, mark ◇)"
@@ -32,20 +32,20 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
-     "path": "conformance/omega/NU_GAPS1_STAKE.md",
-     "at": "head: frozen 2026-12-06"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/TABLE_ROWS1_NOTE.md",
+     "at": "the document"
     }
    },
-   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
+   "how": "the paper reads the result from it"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "STEELMAN.md",
      "at": "the document"
     }
    },
@@ -54,9 +54,9 @@
   {
    "role": "rests_on",
    "ref": {
-    "record": "paper.clean.thm.2_16"
+    "record": "paper.clean.thm.2_12"
    },
-   "how": "the paper's marker: uses thm:2.16"
+   "how": "the paper's marker: uses thm:2.12"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

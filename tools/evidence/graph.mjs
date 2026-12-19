@@ -21,7 +21,7 @@
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
 //   --paper PAPER.md     each numbered result of a paper with result markers, coloured by the leg rules from its Study record
 //   --stage NAME       define|derive|identify|prove|predict|explain: what is at that stage on the route, what is missing it
-//   --appendix PAPER.md  the blueprint appendices of a paper with result markers: F (formal verification), C (computations), P (preregistration), D (dependencies), as markdown, headed by the tree's commit
+//   --appendix PAPER     the blueprint appendices of a paper with result markers (PAPER.md or PAPER.tex): F (formal verification), C (computations), P (preregistration), D (dependencies), as markdown, or as LaTeX longtables for a .tex paper, headed by the tree's commit
 //   --predictions      every frozen stake not yet read, NATURE then INSTRUMENT: what it predicts, when frozen, what a hit or a miss means; drafts under NOT FROZEN
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
@@ -523,7 +523,7 @@ function main(argv) {
     else if (a === "--predictions") o.q = "predictions";
     else if (a === "--appendix") { o.q = "appendix"; o.arg = path.resolve(argv[++i]); }
     else if (a === "--as-command") o.command = argv[++i];
-    else if (a === "--paper") { const x = argv[++i]; if (/\.md$/i.test(x) && fs.existsSync(x)) { o.q = "paper-colours"; o.arg = path.resolve(x); } else { o.q = "paper"; o.arg = x; } }
+    else if (a === "--paper") { const x = argv[++i]; if (/\.(md|tex)$/i.test(x) && fs.existsSync(x)) { o.q = "paper-colours"; o.arg = path.resolve(x); } else { o.q = "paper"; o.arg = x; } }
     else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }

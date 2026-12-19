@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.21 (Dark matter over baryons): number: $16/3 = 5.333$; freedom: none; measured: $5.364 \\pm 0.065$; as the record scores it: pull $-0.47$ (run on the walk, $5.3333$).",
+ "says": "Number. $\\sin^2\\theta_W = 0.23165$, $\\alpha_s = 0.11793$ \\\\ Freedom. given $\\alpha_{em}$ at the meeting scale \\\\ Measured. $0.2312$; $0.1180 \\pm 0.0009$ \\\\ As registered or reported. the engine's two-loop run, after the measurement",
  "about": {
   "what": "world",
-  "name": "Prediction 5.21 (Dark matter over baryons)"
+  "name": "Prediction 5.21 (One coupling)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 748, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1179, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 748, {#pred:5.21}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1179, {#pred:5.21}"
     }
    },
    "how": "the paper states it (Prediction 5.21, mark ◇)"
@@ -32,31 +32,12 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/unify/WORD_COST_RESULTS.md",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/TABLE_ROWS2_RESULTS.md",
      "at": "the results document"
     }
    },
    "how": "the run's results, as the paper's Appendix C reads them"
-  },
-  {
-   "role": "source",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "STEELMAN.md",
-     "at": "the document"
-    }
-   },
-   "how": "the paper reads the result from it"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.2_12"
-   },
-   "how": "the paper's marker: uses thm:2.12"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

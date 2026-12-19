@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.22 (The background universe from eta alone): number: baryons $0.02232$, dark $0.11905$, matter $0.14137$, equality $1 + z = 3379$; freedom: given $\\eta = 6.10 \\times 10^{-10}$; measured: $0.02237(15)$, $0.1200(12)$, $0.1430(11)$, $3402(26)$; as the record scores it: worked by hand after the measurement.",
+ "says": "Number. $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error \\\\ Freedom. given the partner spectrum \\\\ Measured. $125.25$ GeV \\\\ As registered or reported. inside the range",
  "about": {
   "what": "world",
-  "name": "Prediction 5.22 (The background universe from eta alone)"
+  "name": "Prediction 5.22 (The Higgs)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 749, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1187, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,43 +20,24 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 749, {#pred:5.22}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1187, {#pred:5.22}"
     }
    },
    "how": "the paper states it (Prediction 5.22, mark ◇)"
   },
   {
-   "role": "source",
+   "role": "run",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/unify/TABLE_ROWS1_NOTE.md",
-     "at": "the document"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/HIGGS2_RESULTS.md",
+     "at": "the results document"
     }
    },
-   "how": "the paper reads the result from it"
-  },
-  {
-   "role": "source",
-   "ref": {
-    "place": {
-     "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "STEELMAN.md",
-     "at": "the document"
-    }
-   },
-   "how": "the paper reads the result from it"
-  },
-  {
-   "role": "rests_on",
-   "ref": {
-    "record": "paper.clean.thm.2_12"
-   },
-   "how": "the paper's marker: uses thm:2.12"
+   "how": "the run's results, as the paper's Appendix C reads them"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Identification 3.11 (Origin words are leptons): the mathematical object: the two words of the sixteen at the origin; named as: the lepton doublet's; the test that would confirm it: the carriers' reads at the origin; owner: B4a.",
+ "says": "The mathematical object. the two words of the sixteen at the origin \\\\ Named as. the lepton doublet's \\\\ The test that would confirm it. the carriers' reads at the origin",
  "about": {
   "what": "world",
   "name": "Identification 3.11 (Origin words are leptons)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 499, draft for the research lead of 2026-12-19, not posted. The test that decides it: B4a. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 744, draft for the research lead of 2026-12-19, not posted. The test that decides it: the carriers' reads at the origin. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 499, {#id:3.11}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 744, {#id:3.11}"
     }
    },
    "how": "the paper states it (Identification 3.11, mark ○)"
@@ -35,7 +35,7 @@
    "how": "the paper's marker: uses thm:2.11"
   }
  ],
- "wrong_if": "Its test fails: B4a.",
+ "wrong_if": "Its test fails: the carriers' reads at the origin.",
  "native": {
   "id": "CLEAN_PAPER.md Identification 3.11",
   "label": "open; class: identification"

@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.16 (Superpartners): number: near $0.8$ to $2.8$ TeV, $\\tan\\beta$ near 49; freedom: given $\\alpha_{em}$; decided by: collider searches (the record names none); killed by: shared with a smooth SO(10); not a test between frames.",
+ "says": "Number. $33.3610$ \\\\ Freedom. none \\\\ Measured. $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$) \\\\ As registered or reported. consistent; the registration scores no hit below 0.5 \\% precision",
  "about": {
   "what": "world",
-  "name": "Prediction 5.16 (Superpartners)"
+  "name": "Prediction 5.16 (Ratio of the neutrino gaps)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 708, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1139, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,29 +20,48 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 708, {#pred:5.16}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1139, {#pred:5.16}"
     }
    },
-   "how": "the paper states it (Prediction 5.16, mark ○)"
+   "how": "the paper states it (Prediction 5.16, mark ◇)"
   },
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "STEELMAN.md",
+     "commit": "fbbae90b150806091e8a243fe893d829976821dc",
+     "path": "conformance/omega/NU_GAPS1_STAKE.md",
+     "at": "head: frozen 2026-12-06"
+    }
+   },
+   "how": "the stake, frozen 2026-12-06 at fbbae90b; not read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
      "at": "the document"
     }
    },
    "how": "the paper reads the result from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_16"
+   },
+   "how": "the paper's marker: uses lemma:2.16"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",
  "native": {
   "id": "CLEAN_PAPER.md Prediction 5.16",
-  "label": "open; class: prediction"
+  "label": "computed; class: prediction"
  }
 }

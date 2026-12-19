@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Prediction 5.25 (The Higgs): number: $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error; freedom: given the partner spectrum; measured: $125.25$ GeV; as the record scores it: inside the range.",
+ "says": "Number. $(n/N)^2 = 0.685$ \\\\ Freedom. given the horizon $N$ in cells \\\\ Measured. $0.6849$ \\\\ As registered or reported. equal at the quoted digits",
  "about": {
   "what": "world",
-  "name": "Prediction 5.25 (The Higgs)"
+  "name": "Prediction 5.25 (Dark energy's share today)"
  },
- "when": "Stated in papers/ONE_WALK.md on main at 01ee76b2, line 752, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 1f9e08e4, line 1211, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "papers/ONE_WALK.md",
-     "at": "line 752, {#pred:5.25}"
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1211, {#pred:5.25}"
     }
    },
    "how": "the paper states it (Prediction 5.25, mark ◇)"
@@ -32,12 +32,19 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "01ee76b25a49b36ac43a63e6747f04af3a49ec59",
-     "path": "conformance/unify/HIGGS2_RESULTS.md",
+     "commit": "1f9e08e4f560003af7f863f682817357fa19fd69",
+     "path": "conformance/omega/FRAME_DERIVE1_RESULTS.md",
      "at": "the results document"
     }
    },
    "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_17"
+   },
+   "how": "the paper's marker: uses lemma:2.17"
   }
  ],
  "wrong_if": "The measurement or run that decides it falls outside the stated value or branch.",

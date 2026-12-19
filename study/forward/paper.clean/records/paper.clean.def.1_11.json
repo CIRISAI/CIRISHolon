@@ -12,16 +12,16 @@
   "what": "model",
   "name": "Definition 1.11 (Words)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 178, draft for the research lead of 2026-12-19, not posted. 7 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72ed53a5, line 228, draft for the research lead of 2026-12-19, not posted. 7 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 178, {#def:1.11}"
+     "at": "line 228, {#def:1.11}"
     }
    },
    "how": "the paper states it (Definition 1.11, mark ✓)"
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "Word, line 1100 (abbrev)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "sg, line 1103 (def)"
     }
@@ -55,7 +55,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "stepCount, line 1111 (def)"
     }
@@ -67,7 +67,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/WalkObject.lean",
      "at": "stepCount_eq, line 136 (theorem)"
     }
@@ -79,7 +79,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/ReadTime.lean",
      "at": "step_count_is_read_time, line 55 (theorem)"
     }
@@ -91,7 +91,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/ReadTime.lean",
      "at": "record_j_after_read, line 69 (theorem)"
     }
@@ -103,7 +103,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "lean/CIRISHolon/ReadTime.lean",
      "at": "readPlace_frames, line 48 (theorem)"
     }

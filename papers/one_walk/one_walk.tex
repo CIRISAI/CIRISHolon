@@ -43,15 +43,65 @@
 \begin{document}
 \maketitle
 
-\noindent\emph{Version 2, 19 December 2026. Archived snapshot: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk-v2}. The appendices name the commit they were generated at; its Lean, code and records are those of the tag.}
+\noindent\emph{Archived snapshot: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. The appendices name the commit they were generated at; its Lean, code and records are those of the tag.}
 
 \begin{abstract}
 We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame, three directions alike on the beat, sixteen allowed words with no anomaly, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, registered before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
 \end{abstract}
 
-\paragraph{How to read this paper.} Every result is numbered by section: Definition 1.1, Theorem 2.6, Lemma 2.15, Proposition 4.5, Conjecture 2.32, Remark 2.33, Computation C.3 for a run, Ruling 2.34 for a value that follows from the adopted principle of Section 2.4, Identification 3.5 for a physical reading, Prediction 5.1. Theorems carry the mathematics; lemmas are the algebra, arithmetic and standalone facts the chain of results uses. A mark follows each number: \mkproved{} proved and checked in Lean 4 (on a definition: stated in Lean and checked), \mkcomputed{} computed, \mkopen{} open, with the test that decides it, \mkruled{} follows from the adopted principle of Section 2.4. A definition with no mark is not formalised. The body states the mathematics in ordinary notation and names no file and no formal declaration. Four generated appendices and a glossary carry the rest. Generated from the repository: Appendix F gives each checked result's formal declarations, module, status and axioms; Appendix C each computation's registration, the commit at which it was registered, its results file and digest, and the commands that reproduce it; Appendix P each registration the paper cites, with its date and commit and whether it has been read; Appendix D the results each result uses. Appendix W is the glossary. The generated appendices' first line names the repository commit they were generated at; that commit is the archived snapshot this paper cites. ``Proof: formally verified (F.n)'' sends the reader to row F.n.
+\section*{How to read this paper}
 
-A registered computation is one whose question, outputs, checks and the reading of each outcome were written and committed alone, then frozen, before it was computed; each of its checks was first shown able to fail on a planted error, and where the registration asks for it a second program, written separately from the registration alone, computed the same outputs. Appendix C names each computation's registration, or says that none was made. A sealed registration is one registered blind: its expected answers are kept unopened until its reading, and it is listed here by its question only.
+\paragraph{Numbering.} Every result is numbered by section. Theorems carry the mathematics; lemmas are the algebra, arithmetic and standalone facts the chain of results uses.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.46\linewidth}p{0.5\linewidth}@{}}
+\toprule
+kind & what it is \\
+\midrule
+Definition 1.1, Theorem 2.6, Lemma 2.15, Proposition 4.5 & the mathematics \\
+Conjecture 2.32, Remark 2.33 & a proposed closed form; a note beside a result \\
+Computation C.3 & a run \\
+Ruling 2.34 & a value that follows from the adopted principle of Section 2.4 \\
+Identification 3.5 & a physical reading of a mathematical object \\
+Prediction 5.1 & a number about nature, with what decides it and what kills it \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Marks.} A mark follows each number.
+
+\begin{center}\small
+\begin{tabular}{@{}cp{0.86\linewidth}@{}}
+\toprule
+mark & meaning \\
+\midrule
+\mkproved{} & proved and checked in Lean 4 (on a definition: stated in Lean and checked) \\
+\mkcomputed{} & computed \\
+\mkopen{} & open, with the test that decides it \\
+\mkruled{} & follows from the adopted principle of Section 2.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent A definition with no mark is not formalised. The body states the mathematics in ordinary notation and names no file and no formal declaration. ``Proof: formally verified (F.n)'' sends the reader to row F.n of Appendix F.
+
+\paragraph{Appendices.} Four are generated from the repository, and their first line names the commit they were generated at, the archived snapshot this paper cites. Appendix W is the glossary.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.78\linewidth}@{}}
+\toprule
+appendix & what it gives \\
+\midrule
+F & each checked result's formal declarations, module, status and axioms \\
+C & each computation's registration, the commit at which it was registered, its results file and digest, and the commands that reproduce it \\
+P & each registration the paper cites, with its date and commit and whether it has been read \\
+D & the results each result uses \\
+W & the words: what each meant before and what it names here \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Registered computations.} A registered computation is one whose question, outputs, checks and the reading of each outcome were written and committed alone, then frozen, before it was computed. Each of its checks was first shown able to fail on a planted error, and where the registration asks for it a second program, written separately from the registration alone, computed the same outputs. Appendix C names each computation's registration, or says that none was made. A sealed registration is one registered blind: its expected answers are kept unopened until its reading, and it is listed here by its question only.
 
 \section*{What is new here}
 \addcontentsline{toc}{section}{What is new here}

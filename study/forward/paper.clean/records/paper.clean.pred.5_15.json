@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.15 (Ratio of the neutrino gaps)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 80e6e891, line 1148, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 72ed53a5, line 1198, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1148, {#pred:5.15}"
+     "at": "line 1198, {#pred:5.15}"
     }
    },
    "how": "the paper states it (Prediction 5.15, mark ◇)"
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "80e6e891871c02b8a44f2f37dfc19c7aa93ed915",
+     "commit": "72ed53a5a636bc46fc3c1ace59237b9e4924e3fd",
      "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
      "at": "the document"
     }

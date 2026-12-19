@@ -119,6 +119,17 @@ theorem species_cone_can_fail : ∃ (D : Species → Fin 3 → Fin 3 → ℝ),
   have := h.common Species.charged 0 0
   simp at this
 
+/-- One member alone does not hold the set's cone (M-LONE-READ-FOR-A-JOINT): the charged
+    member's matrix can be exactly `c² I` while the set's cone fails on the transverse
+    member. Added 2026-12-19 for the B14a stake (draft 1), unreviewed. -/
+theorem charged_alone_not_cone : ∃ (D : Species → Fin 3 → Fin 3 → ℝ),
+    (∀ i j, D Species.charged i j = if i = j then (1:ℝ)^2 else 0) ∧ ¬ EffectiveCone D 1 := by
+  refine ⟨fun s i j => match s with
+    | .charged => if i = j then (1:ℝ)^2 else 0
+    | .transverse => 0, fun i j => rfl, fun h => ?_⟩
+  have := h.common Species.transverse 0 0
+  simp at this
+
 /-! ## 5. Plugging generation 0 into the exact theorem on main -/
 
 /-- `cone_iff_cross` at `S := Species`: the common cone is exactly the two cross

@@ -147,5 +147,10 @@
  "chain2": {
   "page": "conformance/unify/END_TO_END_SHORT_2.md",
   "lean": "lean/CIRISHolon/ShortChain2.lean"
+ },
+ "goals": {
+  "about": "--goals: the Study mission this repository is, and the Study study that holds the papers (the milestones hang under it)",
+  "study_mission": "holon",
+  "papers_study": "holon-papers"
  }
 }

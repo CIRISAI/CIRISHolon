@@ -31,7 +31,8 @@ export function idsIn(text) {
   return out;
 }
 
-const cells = (l) => l.split("|").slice(1, -1).map((x) => x.trim());
+// a table row's cells; a bar inside a code span (`|R_s|`) or escaped (\|) is part of the cell, not a border
+export const cells = (l) => { const out = []; let cur = "", code = false; for (let i = 0; i < l.length; i++) { const c = l[i]; if (c === "\\" && l[i + 1] === "|") { cur += "|"; i++; continue; } if (c === "`") code = !code; if (c === "|" && !code) { out.push(cur); cur = ""; continue; } cur += c; } out.push(cur); return (code ? l.split("|") : out).slice(1, -1).map((x) => x.trim()); };
 
 // ------------------------------------------------------------------ parsing
 

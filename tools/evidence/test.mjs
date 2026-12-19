@@ -18,6 +18,8 @@ import { buildTask, renderTask, resolveTheorem, refLabel, lessonsOf, misfitRegis
 import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
 import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief } from "./brief.mjs";
 import { parseLedger, tally, parseMilestoneTable, parseMission, buildGoals, renderGoals } from "./goals.mjs";
+import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } from "./study.mjs";
+import { buildWhy, renderWhy } from "./why.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -659,15 +661,6 @@ test("pictures: red, amber and green are used for strength marks only, each doub
   const big = bigPicture(v, lm, byTask, "D1", { drawn: "fixture" }).svg;
   assert.deepEqual(ragLeaks(big), []);
   assert.match(big, /you are here: D1/);
-  const goals = { mission: { statement: "sustainable adaptive coherence" }, decl: { signed: [], proposals: [] }, milestones: [
-    { id: "M1", title: "Foundations", papers: ["I"], ready: true, own: ["C1"], laterParts: [], ledger: { rows: 3, PROVED: 2, ABSENT: 1, RUN: 0 } },
-    { id: "M2", title: "Interacting", papers: ["IV"], ready: false, own: ["D1"], laterParts: [], ledger: { rows: 1, PROVED: 1, ABSENT: 0, RUN: 0 } }] };
-  const bigG = bigPicture(v, lm, byTask, "D1", { drawn: "fixture", goals }).svg;
-  assert.match(bigG, /M-1<\/tspan> sustainable adaptive coherence/);
-  assert.match(bigG, /Goal: no signed Goal on record/);
-  assert.match(bigG, />READY</); assert.match(bigG, />not ready</);
-  assert.match(bigG, new RegExp(`stroke="${"#1f4e9c"}" stroke-width="3.5" stroke-dasharray`));
-  assert.deepEqual(ragLeaks(bigG), []);
   assert.match(big, />KEY</);
   assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(big));
   assert.match(whereLine(v, lm, "D3"), /layer 4 of 4/);
@@ -798,10 +791,131 @@ test("goals: a per-result requirement starts on what exists; its later part sits
   assert.deepEqual(G.mission.commitments.map((c) => c.name), ["Autonomy", "Justice"]);
   assert.equal(G.mission.refusals.length, 2);
   assert.equal(G.milestones[0].ready, true);
-  assert.match(G.milestones[0].why, /C1·M2/);
+  assert.match(G.milestones[0].meet, /C1·M2/);
   const t = renderGoals(G).join("\n");
-  assert.match(t, /GOAL: no signed Goal on record/);
-  assert.match(t, /M1 Foundations \[I\]: READY/);
+  assert.match(t, /GOAL, APPROACH, METHOD: none is signed/);
+  assert.match(t, /M1 Foundations \[I\]: READY TO GO \(C1, C2\)/);
+});
+
+test("goals: readiness prints STARTABLE and TO MEET apart; READY only with its list; a milestone blocked from outside is not ready", () => {
+  const gt = path.join(root, "goaltree2");
+  const plan = ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 1 | C1 | [I](papers/I.md): audit. |", "| M2 · Interacting | 3 | D1–D3 | [IV](papers/IV.md): derive. |", "| M3 · Charged | 1 | E1 | [V](papers/V.md): identify. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|",
+    "| C1 | — | Audit. |", "| D1 | — | First. **Not started.** |", "| D2 | D1 | Second, `|x|` kept in the cell. |", "| D3 | D2 | Third. |", "| E1 | D3 | Charged. |", ""].join("\n");
+  w(path.join(gt, "GANTT.md"), plan);
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M3" } }, forward: null });
+  assert.match(v.all.find((x) => x.id === "D2").title, /`\|x\|` kept in the cell/);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null });
+  const [m1, m2, m3] = G.milestones;
+  assert.deepEqual([m1.ready, m2.ready, m3.ready], [true, true, false]);
+  assert.deepEqual(m2.startable, ["D1"]);            // only its first task: D2 and D3 wait on D1
+  assert.deepEqual(m2.remaining, ["D1", "D2", "D3"]);  // nothing in it is started, and the view says so
+  assert.deepEqual(m3.startable, []);
+  assert.match(m3.why, /E1 needs D3/);
+  const t = renderGoals(G).join("\n");
+  assert.match(t, /M2 Interacting \[IV\]: READY TO GO \(D1\)/);
+  assert.match(t, /STARTABLE: D1\./);
+  assert.match(t, /TO MEET: 3 of its 3 tasks not met/);
+  assert.match(t, /M3 Charged \[V\]: not ready to go/);
+  assert.doesNotMatch(t, /READY(?! TO GO \()/);
+});
+
+// a fake CIRISStudy harness: M-1, one mission, two studies (unify, kernel), the page data and its words
+function fakeStudy(dir) {
+  w(path.join(dir, "harness/studies.json"), JSON.stringify({ meta: { name: "Meta-Goal M-1", says: "Promote coherence.", at: "https://x" },
+    missions: [{ id: "holon", name: "CIRISHolon", repo: "R/H", why: "what do two walkers share?", how: "one cell a tick." }],
+    studies: [{ id: "h-papers", mission: "holon", field: "nature", asks: "What do the papers claim?", from: ["papers"] },
+      { id: "h-unify", mission: "holon", field: "nature", asks: "Does one rule give the masses?", from: ["conformance.unify"] },
+      { id: "h-kernel", mission: "holon", field: "nature", asks: "Does the kernel compute what it should?", from: ["engine"] }] }));
+  w(path.join(dir, "docs/data/index.json"), JSON.stringify({ built: "2026-12-18T00:00:00+00:00", meta: {}, missions: [{ id: "holon", at: "f".repeat(40) }],
+    topics: [{ id: "h-papers", conf: "drawn", reports: ["papers.i"] }, { id: "h-unify", conf: "drawn", reports: ["conformance.unify.a1"] }, { id: "h-kernel", conf: "medium", reports: ["engine.k1"] }],
+    studies: [{ id: "papers.i", says: [] , read: true }, { id: "conformance.unify.a1", says: [{ id: "conformance.unify.a1.s1", conf: "medium" }, { id: "conformance.unify.a1.s2", conf: "low" }] }, { id: "engine.k1", says: [{ id: "engine.k1.s1", conf: "medium" }] }] }));
+  w(path.join(dir, "harness/conclusions.json"), JSON.stringify({ "h-kernel": { answer: "Yes, on every case tried.", status: "yes" } }));
+  w(path.join(dir, "docs/data/history.json"), "{}");
+  w(path.join(dir, "docs/app.js"), 'const CONF = { medium: ["medium confidence", "eval"], drawn: ["no answer yet", "unk"], unread: ["not read yet", "unk"] };\n');
+  return dir;
+}
+
+test("study: Study's M-1, mission and studies are read with its own words; experiments and tasks attach by the printed rule", () => {
+  const sd = fakeStudy(path.join(root, "fakestudy"));
+  fs.mkdirSync(path.join(sd, "fields/nature/holon"), { recursive: true });
+  assert.equal(studyRootOf(path.join(sd, "fields/nature/holon")), sd);
+  const S = readStudy(sd, "holon");
+  assert.equal(S.meta.says, "Promote coherence.");
+  assert.equal(S.mission.why, "what do two walkers share?");
+  const u = S.studies.find((x) => x.id === "h-unify"), k = S.studies.find((x) => x.id === "h-kernel");
+  assert.equal(u.answer, "The reports have been read. The answer hasn't been drawn yet.");
+  assert.equal(u.confWords, "no answer yet");
+  assert.deepEqual(u.byConf, { medium: 1, low: 1 });
+  assert.equal(k.answer, "Yes, on every case tried.");
+  assert.equal(k.confWords, "medium confidence");
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const recs = [
+    { type: "statement", id: "conformance.unify.a1.s1", says: "old", about: { what: "m", name: "o" }, when: "x", grounds: [] },
+    { type: "statement", id: "e1.s", says: "x", about: { what: "m", name: "x" }, when: "x", found: "2026-12-19", grounds: [{ role: "source", ref: place("conformance/unify/A_STAKE.md") }, { role: "rests_on", ref: { record: "conformance.unify.a1.s1" } }], _experiment: "e1" },
+    { type: "use", id: "e1.u", statement: { record: "e1.s" }, task: "GANTT.md D1: x", role: "premise", why: "x", _experiment: "e1" },
+    { type: "statement", id: "e2.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "run", ref: { file: { alg: "sha-256", value: "0" }, at: "R/H abc engine/kernel/runs/r.txt" } }], _experiment: "e2" },
+    { type: "use", id: "e2.u", statement: { record: "e2.s" }, task: "GANTT.md D2: x", role: "premise", why: "x", _experiment: "e2" },
+    { type: "statement", id: "unify.x.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [], _experiment: "unify.x" },
+    { type: "statement", id: "misc.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [], _experiment: "misc" }];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const E = attachExperiments(m, S);
+  assert.deepEqual(Object.fromEntries(E.map((e) => [e.id, e.study])), { e1: "h-unify", e2: "h-kernel", misc: null, "unify.x": "h-unify" });
+  assert.equal(studyOfTask(m, "D1", E, S).id, "h-unify");
+  assert.equal(studyOfTask(m, "D2", E, S).id, "h-kernel");
+  assert.equal(studyOfTask(m, "D3", E, S, { papersStudy: "h-papers" }).by, "its milestone's paper");
+  const H = sinceHarvest(E, { ...S, mission: { ...S.mission, atTime: "2026-12-18T00:00:00Z" } });
+  assert.deepEqual(H.experiments.map((x) => x.id), ["e1"]);
+  return { S, m };
+});
+
+test("why: a brief for a task under each of two studies opens with that study's question; the strip leads both pictures", () => {
+  const sd = fakeStudy(path.join(root, "fakestudy2"));
+  const gt = path.join(root, "whytree");
+  const plan = ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 3 | D1–D3 | [I](papers/I.md): audit the proofs. |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|",
+    "| D1 | — | Fix the state. Then more words. |", "| D2 | D1 | Check the kernel. |", "| D3 | D2 | Join. |", ""].join("\n");
+  w(path.join(gt, "GANTT.md"), plan);
+  w(path.join(gt, "conformance/gravity/MISFITS.md"), ["| id | lesson | from |", "|---|---|---|",
+    "| **M-LONE-READ-FOR-A-JOINT** | one alone. DISCHARGE: before a freeze, show one thing alone can hold it, or stake the set | x |",
+    "| **M-READER-LEFT-OUT** | reader. DISCHARGE: name the reader, kept or fresh | x |",
+    "| **M-JOINT-NOT-MEASURED** | joint. DISCHARGE: take three reads and measure the joint; or say so | x |", ""].join("\n"));
+  const S = readStudy(sd, "holon");
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const recs = [
+    { type: "statement", id: "e1.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "source", ref: place("conformance/unify/A_STAKE.md") }], _experiment: "e1" },
+    { type: "use", id: "e1.u", statement: { record: "e1.s" }, task: "GANTT.md D1: x", role: "premise", why: "x", _experiment: "e1" },
+    { type: "statement", id: "e2.s", says: "x", about: { what: "m", name: "x" }, when: "x", grounds: [{ role: "source", ref: place("engine/kernel/K_STAKE.md") }], _experiment: "e2" },
+    { type: "use", id: "e2.u", statement: { record: "e2.s" }, task: "GANTT.md D2: x", role: "premise", why: "x", _experiment: "e2" }];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const v = buildPath({ tree: gt, ix: null, config: { path: { plan: "GANTT.md", target: "M1" } }, forward: null });
+  const config = { path: { plan: "GANTT.md" }, goals: { papers_study: "h-papers" } };
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config, legsByTask: null, m, S });
+  const open = (t) => { const Y = buildWhy({ S, G, v, t, m, exps: G._exps, tree: gt, config }); const B = buildBrief({ m, v, W: null, t, tree: gt, config }); B.why = Y; return { Y, B, text: renderBrief(B).join("\n") }; };
+  const a = open("D1"), b = open("D2");
+  assert.match(a.text.split("\n").slice(0, 5).join("\n"), /^WHY THIS WORK\n  1\. M-1: "Promote coherence\."[^\n]*\n  2\. Mission CIRISHolon[^\n]*\n  3\. Study h-unify: "Does one rule give the masses\?"/);
+  assert.match(b.text.split("\n").slice(0, 5).join("\n"), /  3\. Study h-kernel: "Does the kernel compute what it should\?" Study's answer so far: "Yes, on every case tried\."/);
+  assert.match(a.text, /  4\. Milestone M1 · Foundations, which it serves, requires: "I: audit the proofs\." \[GANTT\.md:5\]/);
+  assert.match(a.text, /  5\. Task D1: "Fix the state\." \[GANTT\.md:9\]/);
+  assert.match(a.text, /  6\. Its result lets D2 \(Check the kernel\.\) start; 2 tasks stand behind it in all/);
+  assert.match(a.text, /WHAT COUNTS: M-LONE-READ-FOR-A-JOINT: before a freeze, show one thing alone can hold it, or stake the set; M-READER-LEFT-OUT: name the reader, kept or fresh; M-JOINT-NOT-MEASURED: take three reads and measure the joint; and statements on record are taken as generated/);
+  assert.ok(a.text.indexOf("WHY THIS WORK") < a.text.indexOf("BRIEF FOR D1"));
+  assert.deepEqual(renderGoals(G, { down: "D2" }), renderWhy(b.Y));
+  // the pictures: the strip at the top, the study's question in it, no red, amber or green, nothing under 16 px
+  const tp = taskPicture(b.B, { drawn: "fixture" }).svg;
+  const big = bigPicture(v, laneOf(v), new Map(), "D2", { drawn: "fixture", goals: G, why: b.Y }).svg;
+  for (const svg of [tp, big]) {
+    assert.match(svg, /WHY THIS WORK/);
+    assert.match(svg, /Does the kernel compute what it should\?/);
+    assert.match(svg, /WHAT COUNTS/);
+    assert.deepEqual(ragLeaks(svg), []);
+    assert.ok(!/font-size="(1[0-5]|[0-9])"/.test(svg));
+    assert.ok(svg.indexOf("WHY THIS WORK") < svg.indexOf("D2:") || svg.indexOf("WHY THIS WORK") < svg.indexOf("The route"));
+  }
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

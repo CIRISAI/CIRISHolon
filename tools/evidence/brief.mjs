@@ -2,6 +2,7 @@
 // on it, what is against, the lessons registered, and the commands to pull each item in full. The same content feeds
 // the picture (taskpic.mjs) and the text (--task ID --brief). Computed each time from the tree, the plan and the stores.
 import { buildTask, lessonsOf, tiedStatements, taskIndex } from "./task.mjs";
+import { renderWhy } from "./why.mjs";
 
 const uniq = (a) => [...new Set(a)];
 
@@ -145,6 +146,7 @@ export function buildBrief({ m, v, W, t, tree, config }) {
 export function renderBrief(B, { forward = null, date = new Date().toISOString().slice(0, 10) } = {}) {
   if (B.missing) return [B.missing];
   const L = [];
+  if (B.why) L.push(...renderWhy(B.why), "");
   const st = (b) => `${b.id} ${b.title} [${b.standing || "?"}]${b.critical ? " (critical chain)" : ""}`;
   L.push(`BRIEF FOR ${B.task}: ${B.title}${B.title.endsWith("…") ? "" : "."} Standing: ${B.standing}.${B.critical ? " On the critical chain." : ""} Layer ${B.layer} of the route to ${B.target}.`);
   L.push(`Drawn from ${B.drawnFrom.plan}; Lean files from ${B.drawnFrom.lean}${forward ? `; forward store ${forward}` : ""}; ${date}. A tie is where to read, not a finding; met is at most.`);

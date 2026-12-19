@@ -69,13 +69,18 @@ function keySvg(o, x, y, w, drawn, extra = []) {
     ["line", null, "line: the right needs the left"],
     ...extra,
   ];
-  const cols = 4, cw = (w - 40) / cols, rowH = 30, rows = Math.ceil(items.length / cols);
+  // columns as wide as their longest label (about 8.3 px a character at 16 px); four if they fit, else three
+  const widthOf = (c) => { const ws = []; items.forEach((it, i) => { const k = i % c; ws[k] = Math.max(ws[k] || 0, 52 + it[2].length * 8.3 + 18); }); return ws; };
+  let cols = 4, cws = widthOf(4); if (cws.reduce((a, b) => a + b, 0) > w - 40) { cols = 3; cws = widthOf(3); }
+  const spare = Math.max(0, (w - 40 - cws.reduce((a, b) => a + b, 0)) / cols); cws = cws.map((x) => x + spare);
+  const colX = cws.map((_, k) => cws.slice(0, k).reduce((a, b) => a + b, 0));
+  const rowH = 30, rows = Math.ceil(items.length / cols);
   const dl = wrapText(drawn, chars(w - 36, 16));
   const h = 56 + rows * rowH + 12 + dl.length * 22;
   o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffffff" stroke="${INK.rule}" stroke-width="1.5"/>`);
   o.push(`<text x="${x + 18}" y="${y + 32}" font-size="20" font-weight="bold" fill="${INK.text}">KEY</text>`);
   items.forEach(([k, v, label], i) => {
-    const cx = x + 20 + (i % cols) * cw, cy = y + 52 + Math.floor(i / cols) * rowH;
+    const cx = x + 20 + colX[i % cols], cy = y + 52 + Math.floor(i / cols) * rowH;
     if (k === "rag") o.push(`<rect data-s="${v}" x="${cx}" y="${cy}" width="26" height="22" rx="4" fill="${RAG[v]}"/><text x="${cx + 13}" y="${cy + 17}" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">${v}</text>`);
     else if (k === "grey") o.push(`<rect x="${cx}" y="${cy}" width="26" height="22" rx="4" fill="${INK.greyLegFill}" stroke="${INK.greyLeg}" stroke-width="2"/>`);
     else if (k === "id") o.push(`<rect x="${cx}" y="${cy + 1}" width="28" height="20" rx="4" fill="#fff" stroke="${INK.purple}" stroke-width="2"/><text x="${cx + 14}" y="${cy + 16}" font-size="16" font-weight="bold" text-anchor="middle" fill="${INK.purple}">id</text>`);
@@ -93,8 +98,41 @@ function keySvg(o, x, y, w, drawn, extra = []) {
   return h;
 }
 
+// WHY THIS WORK as a strip for the top of a picture: six numbered lines and WHAT COUNTS, each with its source in grey,
+// each held to its line budget (a cut is marked "…"; the brief carries every line whole). Returns the SVG and height.
+export function whyStrip(Y, W = 1500, top = 0) {
+  if (!Y || Y.missing) return { svg: [], height: 0 };
+  const font = 16, lh = 20, n = chars(W - 56, font) + 8;
+  const o = [`<rect x="12" y="${top + 8}" width="${W - 24}" height="HEIGHT" rx="8" fill="${INK.panel}" stroke="${INK.rule}" stroke-width="1.2"/>`];
+  let y = top + 32;
+  o.push(`<text x="24" y="${y}" font-size="18" font-weight="bold" fill="${INK.blue}">WHY THIS WORK</text><text x="${W - 24}" y="${y}" font-size="16" text-anchor="end" fill="${INK.soft}">each line with its source; the brief has them whole</text>`);
+  y += 6;
+  const budget = { 1: 1, 2: 2, 3: 2, 4: 2, 5: 2, 6: 1 };
+  const item = (lead, text, source, maxLines) => {
+    const src = `[${source}]`;
+    const room = maxLines * n - lead.length - src.length - 2;
+    const body = text.length > room ? fitWords(text, 1e9, Math.max(20, room)) : text;
+    // tokens: the lead in bold, the text, the source in grey; wrapped at a word
+    const toks = [{ w: lead, k: "b" }, ...body.split(" ").filter(Boolean).map((w) => ({ w, k: "t" })), ...src.split(" ").map((w) => ({ w, k: "s" }))];
+    const lines = []; let cur = [], len = 0;
+    for (const t of toks) { if (cur.length && len + 1 + t.w.length > n) { lines.push(cur); cur = []; len = 0; } len += (cur.length ? 1 : 0) + t.w.length; cur.push(t); }
+    if (cur.length) lines.push(cur);
+    for (const l of lines) {
+      y += lh;
+      const runs = []; for (const t of l) { const last = runs[runs.length - 1]; if (last && last.k === t.k) last.w += " " + t.w; else runs.push({ k: t.k, w: (runs.length ? " " : "") + t.w }); }
+      o.push(`<text x="24" y="${y}" font-size="${font}" fill="${INK.text}">${runs.map((r) => r.k === "b" ? `<tspan font-weight="bold">${esc(r.w)}</tspan>` : r.k === "s" ? `<tspan fill="${INK.soft}">${esc(r.w)}</tspan>` : esc(r.w)).join("")}</text>`);
+    }
+  };
+  for (const l of Y.lines) item(`${l.n}.`, l.text, l.source, budget[l.n] || 1);
+  item("WHAT COUNTS:", Y.counts.text, Y.counts.source.replace(/; the generated rule is the research lead's/, "; generated: the lead's rule"), 3);
+  const h = y - top + 14;
+  o[0] = o[0].replace("HEIGHT", String(h - 8));
+  return { svg: o, height: h + 6 };
+}
+
 export function taskPicture(B, { drawn = "" } = {}) {
   const W = 1500, o = [], body = [];
+  const strip = whyStrip(B.why, W, 0), SH = strip.height;
   const head = 96;
   // left: stands on
   let ly = head + 50;
@@ -179,10 +217,10 @@ export function taskPicture(B, { drawn = "" } = {}) {
   if (B.against.length > 2) { o.push(`<text x="20" y="${ay + 22}" font-size="16" fill="${INK.soft}">+${B.against.length - 2} more (--task ${esc(B.task)} --brief)</text>`); ay += 28; }
   y = ay + 24;
   const kh = keySvg(o, 12, y, W - 24, drawn); y += kh + 12;
-  const H = Math.ceil(y);
-  const out = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
+  const H = Math.ceil(y + SH);
+  const out = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`, `<rect width="${W}" height="${H}" fill="#ffffff"/>`, ...strip.svg, `<g transform="translate(0,${SH})">`,
     `<text x="20" y="40" font-size="28" font-weight="bold" fill="${INK.text}">${esc(`${B.task}: ${fitWords(B.title, 10, 70)}`)}</text>`,
-    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(B.where || `What is proven relative to this task, and what to request. Red, amber and green mean strength of evidence only.`)}</text>`, ...o, `</svg>`];
+    `<text x="20" y="72" font-size="17" fill="${INK.soft}">${esc(B.where || `What is proven relative to this task, and what to request. Red, amber and green mean strength of evidence only.`)}</text>`, ...o, `</g>`, `</svg>`];
   return { svg: out.join("\n"), width: W, height: H };
 }
 
@@ -233,7 +271,8 @@ export function renderPng(svgFile, pngFile, width, height, chrome) {
 // cannot be read at 1,500 px: a layer column is under 90 px wide), each lane with its legs counted by strength, the
 // milestone rules, the critical chain in thick black, the task in hand filled blue, what it needs and what waits on
 // it outlined blue, and the task's own lane expanded below into titled boxes with their strongest and weakest legs.
-export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = null } = {}) {
+export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = null, why = null } = {}) {
+  void goals;
   const W = 1500, o = [];
   const names = v.lanes.map((l) => l.name);
   const lanesN = names.length + (v.all.some((t) => !laneMap.has(t.id)) ? 1 : 0);
@@ -306,24 +345,9 @@ export function bigPicture(v, laneMap, legsByTask, here, { drawn = "", goals = n
     ey += Math.ceil(lane.length / per) * (bh + 14) + 10;
   }
   const kh = keySvg(o, 12, ey, W - 24, drawn, [["blueline", null, "blue outline: what it needs, what waits"], ["milestone", null, "purple dashes: milestone reached"], ["faded", null, "grey border: elsewhere on the route"]]);
-  // the goals strip: M-1, the goal on record, and the milestones as boxes with readiness in words and border style
-  const strip = [];
-  let SH = 0;
-  if (goals) {
-    const g = goals, mine = me ? (g.milestones.find((ms) => ms.own.includes(here)) || g.milestones.find((ms) => (ms.laterParts || []).some((x) => x.startsWith(here)))) : null;
-    strip.push(`<text x="20" y="30" font-size="17" fill="${INK.text}"><tspan font-weight="bold">M-1</tspan> ${esc(fitWords(g.mission ? g.mission.statement : "no mission file in the tree", 30, 120))}</text>`);
-    const gd = g.decl.signed.length ? `Goal: ${g.decl.signed.length} declaration(s) on record` : g.decl.proposals.length ? `Goal: PROPOSED, not signed: ${fitWords(g.decl.proposals[0].goal || g.decl.proposals[0].text || "", 14, 110)}` : "Goal: no signed Goal on record";
-    strip.push(`<text x="20" y="56" font-size="17" fill="${INK.soft}">${esc(gd)}</text>`);
-    const ms = g.milestones.filter((x) => /^M[1-4]$/.test(x.id)), bw = (W - 40 - (ms.length - 1) * 12) / ms.length;
-    ms.forEach((x, i) => {
-      const bx = 20 + i * (bw + 12), by = 68, isMine = mine && mine.id === x.id, t = x.ledger;
-      strip.push(`<rect x="${bx}" y="${by}" width="${bw}" height="66" rx="6" fill="#ffffff" stroke="${isMine ? INK.blue : INK.black}" stroke-width="${isMine ? 3.5 : x.ready ? 2 : 1.6}"${x.ready ? "" : ' stroke-dasharray="8 5"'}/>`);
-      strip.push(`<text x="${bx + 12}" y="${by + 24}" font-size="18" font-weight="bold" fill="${INK.text}">${esc(`${x.id} ${fitWords(x.title, 3, 22)}`)}</text><text x="${bx + bw - 12}" y="${by + 24}" font-size="16" font-weight="bold" text-anchor="end" fill="${INK.text}">${x.ready ? "READY" : "not ready"}</text>`);
-      strip.push(`<text x="${bx + 12}" y="${by + 50}" font-size="16" fill="${INK.soft}">${esc(`${x.papers.join(", ")}: ${t.rows} rows, ${t.PROVED} proved, ${t.ABSENT} no Lean, ${t.RUN} run`)}</text>`);
-    });
-    strip.push(`<line x1="12" y1="142" x2="${W - 12}" y2="142" stroke="${INK.faint}" stroke-width="2"/>`);
-    SH = 140;
-  }
+  // WHY THIS WORK at the top: Study's M-1, mission and study, the milestone and the task in the plan's words
+  const ws = whyStrip(why, W, 0);
+  const strip = ws.svg, SH = ws.height;
   const H = Math.ceil(ey + kh + 12 + SH);
   const head = [
     `<text x="20" y="40" font-size="26" font-weight="bold" fill="${INK.text}">${esc(`The route to ${v.target}: ${v.all.length} tasks on ${v.layers} layers${me ? ` · you are at ${here}` : ""}`)}</text>`,

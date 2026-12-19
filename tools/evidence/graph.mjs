@@ -14,7 +14,7 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
-//   --goals [--down NODE]  M-1, the goal on record, the milestones with their ledger tables and readiness (first in the default view)
+//   --goals [--down NODE]  Study's M-1, mission and studies (confidence), our milestones, experiments and tasks under them (strength); --down M1|study|task
 //   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
@@ -53,6 +53,8 @@ import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
 import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
+import { readStudy, studyRootOf } from "./study.mjs";
+import { buildWhy, renderWhy } from "./why.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
@@ -517,6 +519,7 @@ function main(argv) {
   const pathOf = () => buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });
   const drawnLine = (v) => `Drawn from ${v.planFile} at ${v.commit ? v.commit.slice(0, 8) : "?"} in ${v.tree}; Lean from ${tree}; forward store ${forward || "none"}; ${new Date().toISOString().slice(0, 10)}.`;
   const pngOut = (svgFile, pic) => { fs.writeFileSync(svgFile, pic.svg); const r = o.png ? renderPng(svgFile, o.png, pic.width, pic.height, (config.picture || {}).chrome) : { png: null }; return r; };
+  const studyOf = () => readStudy(studyRootOf(store), (config.goals || {}).study_mission || "holon", { treeForHarvest: tree });
   const legsByTaskOf = (W) => { const M = new Map(); for (const l of W.legs) for (const tk of l.tasks) { if (!M.has(tk)) M.set(tk, []); M.get(tk).push(l); } return M; };
   if (o.q === "misfit") { let v = null; try { v = pathOf(); if (v.missing) v = null; } catch { v = null; } q = misfitView({ m, tree, id: o.arg, cfg: { ...(config.task || {}), ...(config.clusters || {}) }, v }); t = (_ix, x) => renderMisfit(x); }
   else if (o.q === "hypotheses") { q = hypothesesView({ m, tree, name: o.arg, cfg: config.clusters || {} }); t = (_ix, x) => renderHypotheses(x); }
@@ -529,8 +532,9 @@ function main(argv) {
     if (!v.all.some((x) => x.id === id)) { process.stderr.write(`${id} is not on the route to ${v.target}\n`); return 2; }
     const W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config });
     const lanes = laneOf(v);
-    const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W) });
-    const big = bigPicture(v, lanes, legsByTaskOf(W), id, { drawn: drawnLine(v), goals: G });
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() });
+    const why = buildWhy({ S: G.S, G, v, t: id, m, exps: G._exps, tree, config });
+    const big = bigPicture(v, lanes, legsByTaskOf(W), id, { drawn: drawnLine(v), goals: G, why });
     const chrome = (config.picture || {}).chrome;
     if (o.q === "picture") {
       const svgFile = path.resolve(o.arg); fs.writeFileSync(svgFile, big.svg);
@@ -538,7 +542,7 @@ function main(argv) {
       q = { svg: svgFile, png: r.png, width: big.width, height: big.height }; t = (_ix, x) => [`Wrote ${x.svg}${x.png ? ` and ${x.png}` : ""} (${x.width} x ${x.height}).`];
     } else {
       const dir = o.out || process.cwd(); fs.mkdirSync(dir, { recursive: true });
-      const B = buildBrief({ m, v, W, t: id, tree, config }); B.where = whereLine(v, lanes, id);
+      const B = buildBrief({ m, v, W, t: id, tree, config }); B.where = whereLine(v, lanes, id); B.why = why;
       const task = taskPicture(B, { drawn: drawnLine(v) });
       const files = {};
       for (const [name, pic] of [[`big-${id}`, big], [`task-${id}`, task]]) { const sv = path.join(dir, `${name}.svg`); fs.writeFileSync(sv, pic.svg); const r = renderPng(sv, path.join(dir, `${name}.png`), pic.width, pic.height, chrome); files[name] = { svg: sv, png: r.png, size: `${pic.width} x ${pic.height}`, why: r.why || null }; }
@@ -553,6 +557,7 @@ function main(argv) {
     const B = buildBrief({ m, v, W, t: o.arg, tree, config });
     if (B.missing) { process.stderr.write(`${B.missing}\n`); return 2; }
     B.where = whereLine(v, laneOf(v), o.arg);
+    { const G = buildGoals({ tree, forward, v, W, config, legsByTask: legsByTaskOf(W), m, S: studyOf() }); B.why = buildWhy({ S: G.S, G, v, t: o.arg, m, exps: G._exps, tree, config }); }
     if (o.q === "picture-task") {
       const pic = taskPicture(B, { drawn: drawnLine(v) });
       const svgFile = o.png ? o.png.replace(/\.png$/i, "") + ".svg" : path.resolve(`${o.arg}.svg`);
@@ -589,9 +594,9 @@ function main(argv) {
     const v = pathOf();
     if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
     let W = null; try { W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { W = null; }
-    const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null });
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null, m, S: studyOf() });
     const standing = (id) => { const x = v.all.find((y) => y.id === id); return x ? x.standing.words : "?"; };
-    if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }
+    if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing, legsByTask: W ? legsByTaskOf(W) : null }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }
     else if (o.q === "papers") { q = G.papers.map(({ rows_, ...p }) => p); t = () => renderPapers(G); }
     else if (o.q === "paper") {
       const lbt = new Map(); if (W) for (const l of W.legs) for (const th of l.theorems || []) { const k = th.split(".").pop(); if (!lbt.has(k)) lbt.set(k, []); lbt.get(k).push(`${l.claim.replace(/^steelman\./, "")} ${l.colour}`); }
@@ -599,7 +604,7 @@ function main(argv) {
       const readers = rf && fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : null;
       q = G.papers.find((x) => x.paper === o.arg) || null; t = () => renderPaper(G, o.arg, lbt, readers ? (Array.isArray(readers) ? readers : readers.rows || []) : null);
     }
-    else { q = v; t = () => [...renderGoals(G, { standing }), "", ...renderPath(v)]; }
+    else { q = v; t = () => [...renderGoals(G, { standing, legsByTask: W ? legsByTaskOf(W) : null }), "", ...renderPath(v)]; }
   }
   else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
   else if (o.q === "picture") {

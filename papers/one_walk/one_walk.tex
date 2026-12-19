@@ -123,7 +123,7 @@ The beat is $B = F_0 F_1 F_2$, three frames with the directions turned one place
 The forward piece's site after the first $n$ of its steps is $p(n)$, and its kind of place is $\operatorname{odd}(p(n))$.
 \end{definition}
 
-As a list of (direction, size), the beat's fifteen steps are $(1,1), (2,1), (3,2), (2,1), (1,1)$, $(2,1), (3,1), (1,2), (3,1), (2,1)$, $(3,1), (1,1), (2,2), (1,1), (3,1)$.
+As a list of (direction, size), the beat's fifteen steps are $(1,1)$, $(2,1)$, $(3,2)$, $(2,1)$, $(1,1)$, $(2,1)$, $(3,1)$, $(1,2)$, $(3,1)$, $(2,1)$, $(3,1)$, $(1,1)$, $(2,2)$, $(1,1)$, $(3,1)$.
 
 \begin{definition}[1.7 (Read and reader)] \mkproved{}
 % {#def:1.7} lean: ReadWidth.record, ReadStack.turnBy, ReadWidth.overlap, WalkObject.record_eq, WalkObject.turn_eq
@@ -475,8 +475,8 @@ What the equivalence compares. In the electron's one-loop price, the loop of the
 % {#lemma:2.22} lean: HandTwoRowsPremised.hand_two_rows_of_measured, HandTwoRowsPremised.hand_two_rows_recovered, EndToEnd.hand_two_rows
 For all reals $\nu, c_t, x_0$ with
 $\nu = 0.5129$, $c_t = 1.88\times10^{-4}$ and \mbox{$x_0 = 0.0213699295377$}, writing $\epsilon(t) = \nu/(2t)$ and
-$X = \tfrac{3}{16} x_0$: $21 c_t < X < 22 c_t$; for every $t > 21{,}330$, \mbox{$\epsilon(t) < 1.21 \times 10^{-5}$}; and
-\mbox{$15 \cdot 1.21 \times 10^{-5} < c_t$}; so no strength at most $\epsilon(t)$, $t > 21{,}330$, equals $c_t$:
+$X = \tfrac{3}{16} x_0$: $21 c_t < X < 22 c_t$; for every $t > 21{,}330$, $\epsilon(t) < 1.21 {\times} 10^{-5}$; and
+$15 \cdot 1.21 {\times} 10^{-5} < c_t$; so no strength at most $\epsilon(t)$, $t > 21{,}330$, equals $c_t$:
 one strength cannot serve both the ripples and charm over top.
 \end{lemma}
 
@@ -597,7 +597,7 @@ statements at $\pi/12$ on a three-site ring model, each with one witness; nothin
 At a frame's third of the bit the walk takes the third
 pattern that moves with the read. On one frame repeated with a fresh reader each frame, at the two strengths that make a
 frame's third of the bit (a third of the turn and a third of the weight), the difference of what the read takes from the
-two members of the third orbit of Lemma 2.16 is \mbox{$\Delta_3 = -1.5537 \times 10^{-6}$} and \mbox{$-5.5790 \times 10^{-6}$}, against
+two members of the third orbit of Lemma 2.16 is $\Delta_3 = -1.5537 {\times} 10^{-6}$ and \mbox{$-5.5790 \times 10^{-6}$}, against
 bars near $10^{-13}$; the registered computation, in its final revision, was read twice, byte for byte equal. The core's
 longer form carries these rows as computed numbers; no theorem grounds them beyond the carried rows.
 \end{computation}
@@ -612,7 +612,8 @@ The problem, a lattice with interactions slowing a particle against light by an 
 
 \begin{conjecture}[2.32 (The price's closed form)] \mkopen{}
 % {#conj:2.32} stake: conformance/unify/PRICE_FORM2_STAKE.md; uses: lemma:2.15, comp:C.3, id:3.12; test: the registered computation of the price at 1e-6
-The price of Computation C.3 is \mbox{$(16\ln 3 - 3)/(72\pi^2) = 0.0205144$},
+The price of Computation C.3 is
+\[\frac{16\ln 3 - 3}{72\pi^2} = 0.0205144,\]
 the coefficient $32/9$ of Lemma 2.15 with $\ln 3$. The computed \mbox{$0.0205139$} lies within the sixth resolution's error of
 it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its
 error from $32/9$.
@@ -978,8 +979,8 @@ On the box $\mathbb Z_3^3$ with the engine's reader,
 fifteen steps at $\pi/60$ a step, the kept reader's state differs from a fresh reader after every step and from one read
 a frame at 52 of the 52 lone starts with $k \neq 0$. Two walkers under one meeting rule, fixed before computing, hold a
 joint at 17 of 17 product starts, and their two readers record it: exactly, in $\mathbb Q(\zeta_{120})$, the joint of
-the pair's state \mbox{$J_1 = 1.52418135833546504030 \times 10^{-2}$} at input 5 and the joint of the two readers' record
-\mbox{$J_2 = 5.46785637931058549809 \times 10^{-5}$} at input 10; every product description holds both at zero. With the
+the pair's state $J_1 = 1.52418135833546504030 {\times} 10^{-2}$ at input 5 and the joint of the two readers' record
+$J_2 = 5.46785637931058549809 {\times} 10^{-5}$ at input 10; every product description holds both at zero. With the
 step blind to spin, $J_2$ is zero at 17 of 17 while $J_1$ is not. Each of four other meeting times, at the crossing,
 once a frame, at the beat's end and in sequence, gives a different outcome at 17 of 17. Each check was shown able to fail
 on a planted error; three runs agree: the registered order, the reversed order, and a second program written blind from
@@ -1016,7 +1017,7 @@ A prediction here is a number the walk gives about nature that no measurement ha
 
 \begin{prediction}[5.1 (Ratio of the two neutrino mass gaps, normal ordering)] \mkopen{}
 % {#pred:5.1} stake: conformance/omega/NU_GAPS1_STAKE.md; uses: lemma:2.16, id:3.7; test: the first result at 0.5 %
-\emph{Number.} $\Delta m^2_{31}/\Delta m^2_{21} = ((12 + 6\sqrt 3)^2 - 1)/15 = 33.3610$ \\
+\emph{Number.} \[\Delta m^2_{31}/\Delta m^2_{21} = \big((12 + 6\sqrt 3)^2 - 1\big)/15 = 33.3610\]
 \emph{Freedom.} none \\
 \emph{Decided by.} the first result stating the ratio at 0.5 \% or better \\
 \emph{Killed by.} that result more than three sigma from $33.3610$; or an established inverted ordering
@@ -1024,7 +1025,7 @@ A prediction here is a number the walk gives about nature that no measurement ha
 
 \begin{prediction}[5.2 (The two gaps)] \mkopen{}
 % {#pred:5.2} stake: conformance/omega/NU_GAPS1_STAKE.md; uses: lemma:2.16
-\emph{Number.} \mbox{$\Delta m^2_{21} = 15\, m_1^2 = 7.5291 \times 10^{-5}$} eV\textsuperscript{2}, \mbox{$\Delta m^2_{31} = 500.415\, m_1^2 = 2.5118 \times 10^{-3}$} eV\textsuperscript{2} \\
+\emph{Number.} $\Delta m^2_{21} = 15\, m_1^2 = 7.5291 {\times} 10^{-5}$ eV\textsuperscript{2}, $\Delta m^2_{31} = 500.415\, m_1^2 = 2.5118 {\times} 10^{-3}$ eV\textsuperscript{2} \\
 \emph{Freedom.} given $m_1 = 2.2404$ meV \\
 \emph{Decided by.} each gap at the same standard, read only after 5.1 survives \\
 \emph{Killed by.} either gap beyond three sigma
@@ -1107,7 +1108,7 @@ A prediction here is a number the walk gives about nature that no measurement ha
 \emph{Number.} $\omega(r n) = r - (S/6) r^3 + O(r^5)$, direction-dependent, $S$ from the direction's components \\
 \emph{Freedom.} given the cell at the Planck length \\
 \emph{Decided by.} gamma-ray time of flight; laboratory sidereal tests; ultra-high-energy cosmic-ray thresholds \\
-\emph{Killed by.} registered beforehand: time of flight sets no bound at the Planck length (\mbox{$\ell_* = 5.2 \times 10^7 \ell_P$}), and the cosmic-ray thresholds, when read, exclude or constrain the cell
+\emph{Killed by.} registered beforehand: time of flight sets no bound at the Planck length ($\ell_* = 5.2 {\times} 10^7 \ell_P$), and the cosmic-ray thresholds, when read, exclude or constrain the cell
 \end{prediction}
 
 \begin{prediction}[5.13 (The three families)] \mkopen{}
@@ -1251,7 +1252,7 @@ The neutrino ratio is the one prediction registered before the measurement that 
 The words of this paper are those of the repository's glossary (\texttt{PHILOLOGY\_BACKPASS.\allowbreak{}md}: ``The words of the ground'' for read and reader, ``The words of the walk'', ``The words of the beat'' for antimatter, parity, generation, copy, family and gauge, ``The standing words'' for well). The table is copied from it, without its editorial column; it is not generated.
 
 {\small\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}p{0.096\linewidth}p{0.442\linewidth}p{0.442\linewidth}@{}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.44\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.44\linewidth-2\tabcolsep\relax}}
 \toprule
 word & what it meant before & what it names here \\
 \midrule

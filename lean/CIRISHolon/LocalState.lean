@@ -22,6 +22,13 @@ and `walkOn`, both signs (`walker_joint_triple_sees_spin`, `site_joint_triple_se
 (`*_of_ne_walkAll`). No statement is refuted. The class `walkAll` was not attempted beyond a numerical check that
 all five hold there (scratch, not an instrument).
 
+STATUS AFTER THE FOURTH PASS (2026-12-19, not reviewed): `walker_kept_not_divisible_walk` is PROVED at the class
+`walkAll` (`walker_kept_not_divisible_walk_walkAll`, section `Pass4`, N = 1, 2, 3, both signs), and the staked theorem
+is closed by cases on the class; it was moved, statement unchanged, to the end of the file so that its proof can use
+the three class lemmas. Four stay owed, each with `sorry`, because of the class `walkAll` alone:
+`site_kept_not_divisible_walk`, `site_walk_not_lone`, `walker_joint_triple_sees`, `site_joint_triple_sees`. None is
+refuted.
+
 A `sorry` is allowed in THIS file only, and marks a statement the stake stakes as a theorem to be proved after the
 freeze (section "OWED" below lists them). Every other declaration is proved here. When the stake is frozen the proved
 part moves to `CIRISHolon/LocalState.lean`, imported by the root, and each `sorry` is either proved there or reported
@@ -2839,14 +2846,9 @@ theorem walker_walk_is_lone {N : ℕ} (A : Matrix WalkMode WalkMode ℂ)
 
 /-! ### The reader theorems on the walk's cell, per class (MEND 3) -/
 
-/-- OWED. **THE READER THEOREM, per walker, on the walk's cell with the walk's travel, at the class `c` (N = 1, 2,
-    3).** On some state of the set in the sector `ε`, the kept beat leaves R different from the fresh channel with the
-    same travels. N = 1 is the lone walker; by `walker_walk_is_lone` N = 2, 3 carry it to each occupant. -/
-theorem walker_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 ≤ N ∧ N ≤ 3) :
-    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
-      keptW (walkBeatW (classA c)) ρ ≠
-      freshBeatW walkTravel walkTravel walkTravel (classA c) (Real.pi / 12) ρ := by
-  sorry
+/-! `walker_kept_not_divisible_walk` (the reader theorem per walker on the walk's cell, at the class `c`) stood here.
+Pass 4 (2026-12-19) moved it, statement unchanged token for token, to the end of the file (after section `Pass4`),
+where its proof by cases on the class can use the three class lemmas. -/
 
 /-- OWED. **THE READER THEOREM, per site, on the walk's cell with the walk's travel, at the class `c` (N = 1, 2, 3).**
     Three site readers; occupants move between them, meet at a site and share its reader, then separate. On some
@@ -5766,6 +5768,547 @@ theorem site_joint_triple_sees_of_ne_walkAll (ε : Sign) (c : AClass) (hc : c �
   | walkAll => exact absurd rfl hc
 
 end Pass3
+
+
+/-! ## Pass 4 (2026-12-19, not reviewed): the class `walkAll` per walker
+
+At the class `walkAll` every one-walker coefficient is nonzero, so the block lemmas of Pass 3 do not apply. The route
+here avoids the expansion over paths. It works with the ADJOINT (Heisenberg) action of the one-walker kept map on an
+observable, `Hs`, and with the functional `ellW` of a product observable `⊗ W i`. On a site-uniform row vector
+(the zero-momentum spin space, where the walk's travel acts as the identity) the read at `walkAll` acts as
+`cos θ - i sin θ (n ⊗ σ_x)` on (spin, reader), so three frames turn it by `3 θ = π/4` (`colS_kept`) and one frame by
+`θ` (`colS_frame`). The site-uniform spin form `WJ` (`J` antisymmetric, `n J n = -J`) is then sent to
+`(cos² φ - sin² φ) WJ`: to `0` by the kept beat (`φ = π/4`) and to `(√3/2) WJ` by each fresh frame. With `WJ` on
+occupant `0` and the identity on the others (`Wob`), the kept R gives `0` and the fresh R gives `(√3/2)^3` times the
+value on the input, which is not `0` on the sector witnesses `wf1 wg1`, `wf2 wg2`, `wf3 wg3`. -/
+
+section Pass4
+
+lemma nAxis_symm (t t' : Fin 2) : nAxis t t' = nAxis t' t := by
+  fin_cases t <;> fin_cases t' <;> simp [nAxis]
+
+lemma nAxis_star (t t' : Fin 2) : star (nAxis t t') = nAxis t t' := by
+  fin_cases t <;> fin_cases t' <;> simp [nAxis, Complex.conj_ofReal]
+
+lemma nAxis_qp : ((1 / Real.sqrt 3 : ℝ) : ℂ) ^ 2 + ((Real.sqrt (2 / 3) : ℝ) : ℂ) ^ 2 = 1 := by
+  have h : (1 / Real.sqrt 3) ^ 2 + Real.sqrt (2 / 3) ^ 2 = 1 := by
+    rw [div_pow, sqrt3_sq, sqrt23_sq]; norm_num
+  exact_mod_cast h
+
+lemma nAxis_colsq (t t' : Fin 2) : ∑ k, nAxis k t * nAxis k t' = if t = t' then 1 else 0 := by
+  have h := congrFun (congrFun nAxis_mul_self t) t'
+  rw [Matrix.mul_apply, Matrix.one_apply] at h
+  rw [← h]; exact Finset.sum_congr rfl (fun k _ => by rw [nAxis_symm k t])
+
+/-- The spin form `J` (antisymmetric), site-uniform on the walk's cell. -/
+def J2 (t t' : Fin 2) : ℂ := if t = t' then 0 else if t = 0 then 1 else -1
+
+lemma nAxis_00 : nAxis 0 0 = ((1 / Real.sqrt 3 : ℝ) : ℂ) := rfl
+lemma nAxis_01 : nAxis 0 1 = ((Real.sqrt (2 / 3) : ℝ) : ℂ) := rfl
+lemma nAxis_10 : nAxis 1 0 = ((Real.sqrt (2 / 3) : ℝ) : ℂ) := rfl
+lemma nAxis_11 : nAxis 1 1 = -((1 / Real.sqrt 3 : ℝ) : ℂ) := by
+  show ((-(1 / Real.sqrt 3) : ℝ) : ℂ) = _; push_cast; ring
+
+lemma nAxis_J2 (a b : Fin 2) : ∑ t', ∑ t, nAxis a t' * J2 t' t * nAxis t b = - J2 a b := by
+  have key := nAxis_qp
+  fin_cases a <;> fin_cases b <;>
+    simp only [Fin.sum_univ_two, J2, nAxis_00, nAxis_01, nAxis_10, nAxis_11, Fin.zero_eta, Fin.mk_one,
+      Fin.isValue, if_true, if_false, one_ne_zero, zero_ne_one, reduceCtorEq] <;>
+    first | linear_combination key | linear_combination (-1 : ℂ) * key | ring1
+
+lemma walkAll_sq : classA .walkAll * classA .walkAll = 1 := by
+  ext m m'
+  obtain ⟨s, t⟩ := m
+  obtain ⟨s', t'⟩ := m'
+  have hn := congrFun (congrFun nAxis_mul_self t) t'
+  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at hn
+  simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three, Fin.sum_univ_two, classA,
+    Matrix.one_apply, Prod.ext_iff]
+  by_cases hs : s = s'
+  · subst hs; fin_cases s <;> simp [hn]
+  · fin_cases s <;> fin_cases s' <;> simp_all
+
+lemma read1_walkAll (θ : ℝ) (p q : WalkMode × Bool) :
+    read1 (classA .walkAll) θ p q = (if p = q then (Real.cos θ : ℂ) else 0) -
+      I * (Real.sin θ : ℂ) * (if p.1.1 = q.1.1 then nAxis p.1.2 q.1.2 else 0) * (if p.2 = q.2 then 0 else 1) := by
+  unfold read1
+  rw [walkAll_sq, Matrix.one_apply]
+  by_cases h : p = q
+  · subst h; simp [classA]
+  · have : ¬ (p.1 = q.1 ∧ p.2 = q.2) := fun h' => h (Prod.ext h'.1 h'.2)
+    by_cases h1 : p.1 = q.1
+    · have h2 : p.2 ≠ q.2 := fun h2 => this ⟨h1, h2⟩
+      simp [h, h1, h2, classA]
+    · simp [h, h1, classA]
+
+/-! ### Site-uniform row vectors through the walkAll frame -/
+
+/-- One frame's read on a site-uniform row vector (spin, reader bit) at the class `walkAll`. -/
+def stepV (θ : ℝ) (w : Fin 2 → Bool → ℂ) (t : Fin 2) (b : Bool) : ℂ :=
+  (Real.cos θ : ℂ) * w t b + (-I * (Real.sin θ : ℂ)) * ∑ k, nAxis k t * w k (!b)
+
+lemma row_read1 (θ : ℝ) (w : Fin 2 → Bool → ℂ) (q : WalkMode × Bool) :
+    ∑ p : WalkMode × Bool, w p.1.2 p.2 * read1 (classA .walkAll) θ p q = stepV θ w q.1.2 q.2 := by
+  obtain ⟨⟨s, t⟩, b⟩ := q
+  simp only [Fintype.sum_prod_type, Fin.sum_univ_three, Fin.sum_univ_two, Fintype.sum_bool, read1_walkAll,
+    stepV, Prod.mk.injEq]
+  fin_cases s <;> fin_cases t <;> cases b <;> simp <;> ring
+
+lemma row_mul {α : Type} (u : WalkMode × Bool → ℂ) (X : Matrix (WalkMode × Bool) (WalkMode × Bool) ℂ)
+    (Y : Matrix (WalkMode × Bool) α ℂ) (m : α) :
+    ∑ p, u p * (X * Y) p m = ∑ q, (∑ p, u p * X p q) * Y q m := by
+  simp only [Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+lemma row_frame1 {α : Type} (θ : ℝ) (w : Fin 2 → Bool → ℂ) (Y : Matrix (WalkMode × Bool) α ℂ) (m : α) :
+    ∑ p : WalkMode × Bool, w p.1.2 p.2 * (frame1 walkTravel (classA .walkAll) θ * Y) p m =
+      ∑ q : WalkMode × Bool, stepV θ w q.1.2 q.2 * Y q m := by
+  rw [frame1, Matrix.mul_assoc, row_mul]
+  simp only [row_read1]
+  rw [row_mul]
+  refine Finset.sum_congr rfl (fun q _ => ?_)
+  congr 1
+  rw [Finset.sum_eq_single (walkTravel q.1, q.2)]
+  · simp only [travel1, Equiv.prodCongr_apply, Prod.map, Equiv.refl_apply, if_true, mul_one]; rfl
+  · intro p _ hp
+    simp only [travel1, Equiv.prodCongr_apply, Prod.map, Equiv.refl_apply, mul_ite, mul_one, mul_zero]
+    rw [if_neg]; intro h; exact hp h
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+lemma row_att1 (w : Fin 2 → Bool → ℂ) (m : WalkMode) :
+    ∑ q : WalkMode × Bool, w q.1.2 q.2 * att1 q m = w m.2 false := by
+  rw [Finset.sum_eq_single (m, false)]
+  · simp [att1]
+  · intro q _ hq; simp [att1, hq]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+/-- The site-uniform row vectors of the walkAll read: the reader at `r0` and spin `σ0` turned by `φ`. -/
+def Vphi (φ : ℝ) (σ0 : Fin 2) (r0 : Bool) (t : Fin 2) (b : Bool) : ℂ :=
+  if b = r0 then (Real.cos φ : ℂ) * (if t = σ0 then 1 else 0) else -I * (Real.sin φ : ℂ) * nAxis t σ0
+
+lemma stepV_Vphi (θ φ : ℝ) (σ0 : Fin 2) (r0 : Bool) :
+    stepV θ (Vphi φ σ0 r0) = Vphi (φ + θ) σ0 r0 := by
+  funext t b
+  have h1 : ∀ c : ℂ, ∑ k, nAxis k t * (c * nAxis k σ0) = c * (if t = σ0 then 1 else 0) := by
+    intro c; rw [← nAxis_colsq, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  have h2 : ∀ c : ℂ, ∑ k, nAxis k t * (c * (if k = σ0 then 1 else 0)) = c * nAxis t σ0 := by
+    intro c; simp [nAxis_symm σ0 t, mul_comm]
+  by_cases hb : b = r0
+  · subst hb
+    have hn : (!b) ≠ b := by cases b <;> decide
+    simp only [stepV, Vphi, if_true, if_neg hn]
+    rw [show (fun k => nAxis k t * (-I * (Real.sin φ : ℂ) * nAxis k σ0)) =
+      fun k => nAxis k t * ((-I * (Real.sin φ : ℂ)) * nAxis k σ0) from rfl, h1]
+    rw [Real.cos_add]
+    simp only [Complex.ofReal_sub, Complex.ofReal_mul]
+    have hI : I * I = -1 := I_mul_I
+    linear_combination ((Real.sin θ : ℂ) * (Real.sin φ : ℂ) * (if t = σ0 then 1 else 0)) * hI
+  · have hn : (!b) = r0 := by cases b <;> cases r0 <;> simp_all
+    simp only [stepV, Vphi, if_neg hb, hn, if_true]
+    rw [h2, Real.sin_add]
+    simp only [Complex.ofReal_add, Complex.ofReal_mul]
+    ring
+
+lemma Vphi_zero (σ0 : Fin 2) (r0 : Bool) (t : Fin 2) (b : Bool) :
+    Vphi 0 σ0 r0 t b = if t = σ0 ∧ b = r0 then 1 else 0 := by
+  unfold Vphi
+  by_cases hb : b = r0 <;> by_cases ht : t = σ0 <;> simp [hb, ht]
+
+/-- The column sums of a one-walker Kraus column over the sites, at a spin and a reader value. -/
+def colS (k : Matrix (WalkMode × Bool) WalkMode ℂ) (σ : Fin 2) (r : Bool) (m : WalkMode) : ℂ :=
+  ∑ s : Fin 3, k ((s, σ), r) m
+
+lemma colS_row (k : Matrix (WalkMode × Bool) WalkMode ℂ) (σ : Fin 2) (r : Bool) (m : WalkMode) :
+    colS k σ r m = ∑ p : WalkMode × Bool, Vphi 0 σ r p.1.2 p.2 * k p m := by
+  simp only [Vphi_zero, colS, Fintype.sum_prod_type, Fin.sum_univ_three, Fin.sum_univ_two, Fintype.sum_bool]
+  fin_cases σ <;> cases r <;> simp
+
+lemma colS_kept (σ : Fin 2) (r : Bool) (m : WalkMode) :
+    colS (beat1 walkTravel walkTravel walkTravel (classA .walkAll) (Real.pi / 12) * att1) σ r m =
+      Vphi (Real.pi / 4) σ r m.2 false := by
+  rw [colS_row, beat1, Matrix.mul_assoc, Matrix.mul_assoc, row_frame1, stepV_Vphi, row_frame1, stepV_Vphi,
+    row_frame1, stepV_Vphi, row_att1]
+  congr 1; ring
+
+lemma colS_frame (σ : Fin 2) (r : Bool) (m : WalkMode) :
+    colS (frame1 walkTravel (classA .walkAll) (Real.pi / 12) * att1) σ r m =
+      Vphi (Real.pi / 12) σ r m.2 false := by
+  rw [colS_row, row_frame1, stepV_Vphi, row_att1]
+  congr 1; ring
+
+/-! ### The Heisenberg form of a one-walker kept map, and the functional of a product observable -/
+
+/-- The adjoint action of a one-walker coefficient on an observable `W`. -/
+def Hs (C : WalkMode → WalkMode → WalkMode → WalkMode → ℂ) (W : Matrix WalkMode WalkMode ℂ) :
+    Matrix WalkMode WalkMode ℂ :=
+  fun m' m => ∑ x, ∑ y, W y x * C x y m m'
+
+/-- The site-uniform spin form. -/
+def WJ : Matrix WalkMode WalkMode ℂ := fun m m' => J2 m.2 m'.2
+
+lemma Hs_WJ (k : Matrix (WalkMode × Bool) WalkMode ℂ) (m' m : WalkMode) :
+    Hs (coefOf k) WJ m' m = ∑ r, ∑ σ, ∑ σ', J2 σ' σ * colS k σ r m * star (colS k σ' r m') := by
+  simp only [Hs, coefOf, WJ, colS, Fintype.sum_prod_type, Fin.sum_univ_three, Fin.sum_univ_two,
+    Fintype.sum_bool, star_add]
+  ring
+
+lemma Hs_WJ_V (k : Matrix (WalkMode × Bool) WalkMode ℂ) (φ : ℝ)
+    (hk : ∀ σ r m, colS k σ r m = Vphi φ σ r m.2 false) :
+    Hs (coefOf k) WJ = ((Real.cos φ : ℂ) ^ 2 - (Real.sin φ : ℂ) ^ 2) • WJ := by
+  have key : (((Real.sqrt 3)⁻¹ : ℝ) : ℂ) ^ 2 + ((Real.sqrt (2 / 3) : ℝ) : ℂ) ^ 2 = 1 := by
+    have := nAxis_qp; rwa [one_div] at this
+  ext m' m
+  rw [Hs_WJ]
+  simp only [hk, Matrix.smul_apply, smul_eq_mul, WJ]
+  obtain ⟨s, t⟩ := m
+  obtain ⟨s', t'⟩ := m'
+  simp only [Vphi, Fintype.sum_bool, Fin.sum_univ_two, if_true, Bool.false_eq_true, if_false]
+  fin_cases t <;> fin_cases t' <;>
+    simp only [J2, nAxis_00, nAxis_01, nAxis_10, nAxis_11, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true,
+      if_false, one_ne_zero, zero_ne_one, reduceCtorEq, star_mul', star_neg, star_one, star_zero,
+      Complex.star_def, Complex.conj_I, Complex.conj_ofReal, mul_one, mul_zero, zero_mul, add_zero, zero_add] <;>
+    ring_nf <;> (try simp only [Complex.I_sq]) <;>
+    first
+      | ring1
+      | linear_combination (Real.sin φ : ℂ) ^ 2 * key
+      | linear_combination -(Real.sin φ : ℂ) ^ 2 * key
+
+lemma frame1_att1_walkAll (θ : ℝ) (p : WalkMode × Bool) (m : WalkMode) :
+    (frame1 walkTravel (classA .walkAll) θ * att1 : Matrix (WalkMode × Bool) WalkMode ℂ) p m = read1 (classA .walkAll) θ p (walkTravel m, false) := by
+  rw [Matrix.mul_apply, Finset.sum_eq_single (m, false)]
+  · rw [frame1, mul_travel1_apply]; simp [att1]
+  · intro q _ hq; simp [att1, hq]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+lemma classA_walkAll_col_orth (a a' : WalkMode) :
+    ∑ x : WalkMode, (if x.1 = a.1 then nAxis x.2 a.2 else 0) * (if x.1 = a'.1 then nAxis x.2 a'.2 else 0) =
+      if a = a' then 1 else 0 := by
+  obtain ⟨s, t⟩ := a
+  obtain ⟨s', t'⟩ := a'
+  have h := nAxis_colsq t t'
+  simp only [Fintype.sum_prod_type, Fin.sum_univ_three, Prod.mk.injEq] at h ⊢
+  fin_cases s <;> fin_cases s' <;> simp [h]
+
+lemma read1_col_orth (θ : ℝ) (a a' : WalkMode) :
+    ∑ x : WalkMode, ∑ r : Bool, read1 (classA .walkAll) θ (x, r) (a, false) *
+      star (read1 (classA .walkAll) θ (x, r) (a', false)) = if a = a' then 1 else 0 := by
+  have hcs : (Real.cos θ : ℂ) ^ 2 + (Real.sin θ : ℂ) ^ 2 = 1 := by exact_mod_cast Real.cos_sq_add_sin_sq θ
+  have hterm : ∀ x : WalkMode, ∑ r : Bool, read1 (classA .walkAll) θ (x, r) (a, false) *
+      star (read1 (classA .walkAll) θ (x, r) (a', false)) =
+      (Real.sin θ : ℂ) ^ 2 * ((if x.1 = a.1 then nAxis x.2 a.2 else 0) * (if x.1 = a'.1 then nAxis x.2 a'.2 else 0))
+        + (if x = a then (Real.cos θ : ℂ) else 0) * (if x = a' then (Real.cos θ : ℂ) else 0) := by
+    intro x
+    have sα : star (if x.1 = a.1 then nAxis x.2 a.2 else 0) = (if x.1 = a.1 then nAxis x.2 a.2 else 0) := by
+      split_ifs <;> simp [nAxis_star]
+    have sβ : star (if x.1 = a'.1 then nAxis x.2 a'.2 else 0) = (if x.1 = a'.1 then nAxis x.2 a'.2 else 0) := by
+      split_ifs <;> simp [nAxis_star]
+    have sγ : star (if x = a' then (Real.cos θ : ℂ) else 0) = (if x = a' then (Real.cos θ : ℂ) else 0) := by
+      split_ifs <;> simp only [Complex.star_def, Complex.conj_ofReal, map_zero]
+    have sI : star I = -I := by rw [Complex.star_def, Complex.conj_I]
+    have sR : ∀ r : ℝ, star (r : ℂ) = r := fun r => by rw [Complex.star_def, Complex.conj_ofReal]
+    rw [Fintype.sum_bool]
+    simp only [read1_walkAll, Prod.mk.injEq, and_false, if_false, and_true, Bool.true_eq_false,
+      Bool.false_eq_true, if_true, mul_zero, sub_zero, zero_sub, mul_one, star_sub, star_mul', star_neg,
+      sα, sβ, sγ, sI, sR]
+    ring_nf; rw [Complex.I_sq]; ring
+  simp only [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, classA_walkAll_col_orth]
+  simp only [ite_mul, zero_mul, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  by_cases h : a = a'
+  · subst h; simp only [if_true]; linear_combination hcs
+  · have h' : ¬ a' = a := fun e => h e.symm
+    simp [h, h']
+
+lemma Hs_one_frame :
+    Hs (coefOf (frame1 walkTravel (classA .walkAll) (Real.pi / 12) * att1)) 1 = 1 := by
+  ext m' m
+  have h : Hs (coefOf (frame1 walkTravel (classA .walkAll) (Real.pi / 12) * att1)) 1 m' m =
+      ∑ x : WalkMode, ∑ r : Bool, read1 (classA .walkAll) (Real.pi / 12) (x, r) (walkTravel m, false) *
+        star (read1 (classA .walkAll) (Real.pi / 12) (x, r) (walkTravel m', false)) := by
+    simp only [Hs, coefOf, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+      if_true]
+    simp only [frame1_att1_walkAll]
+  rw [h, read1_col_orth, Matrix.one_apply]
+  by_cases hm : m = m'
+  · subst hm; simp
+  · rw [if_neg (fun h => hm (walkTravel.injective h)), if_neg (Ne.symm hm)]
+
+lemma Hs_compC (C2 C1 : WalkMode → WalkMode → WalkMode → WalkMode → ℂ) (W : Matrix WalkMode WalkMode ℂ) :
+    Hs (compC C2 C1) W = Hs C1 (Hs C2 W) := by
+  ext m' m
+  simp only [Hs, compC, Finset.mul_sum, Finset.sum_mul]
+  conv_rhs => arg 2; ext u; rw [Finset.sum_comm]
+  conv_rhs => arg 2; ext u; arg 2; ext x; rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
+  conv_rhs => arg 2; ext x; rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun u _ =>
+    Finset.sum_congr rfl fun v _ => ?_
+  ring
+
+/-- The functional of a product observable `⊗ W i` on the labelled index. -/
+def ellW {N : ℕ} (W : Fin N → Matrix WalkMode WalkMode ℂ) (Y : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    ℂ := ∑ x, ∑ y, (∏ i, W i (y i) (x i)) * Y x y
+
+lemma ellW_SP {N : ℕ} (W : Fin N → Matrix WalkMode WalkMode ℂ) (C : WalkMode → WalkMode → WalkMode → WalkMode → ℂ)
+    (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    ellW W (SP C ρ) = ∑ f, ∑ g, ρ f g * ∏ i, Hs C (W i) (g i) (f i) := by
+  have hR : ∀ f g : Fin N → WalkMode, ∏ i, Hs C (W i) (g i) (f i) =
+      ∑ x : Fin N → WalkMode, ∑ y : Fin N → WalkMode, ∏ i, (W i (y i) (x i) * C (x i) (y i) (f i) (g i)) := by
+    intro f g
+    exact prod_sum_sum (fun i a b => W i b a * C a b (f i) (g i))
+  simp only [hR, ellW, SP, Finset.mul_sum, Finset.sum_mul]
+  conv_rhs => arg 2; ext f; rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
+  conv_rhs => arg 2; ext x; arg 2; ext f; rw [Finset.sum_comm]
+  conv_rhs => arg 2; ext x; rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun f _ =>
+    Finset.sum_congr rfl fun g _ => ?_
+  rw [Finset.prod_mul_distrib]
+  ring
+
+/-! ### Pass 4: the class `walkAll` per walker -/
+
+/-- The per-walker coefficients of the class `walkAll`: kept (three frames, one reader) and one fresh frame. -/
+def CKa : WalkMode → WalkMode → WalkMode → WalkMode → ℂ :=
+  coefOf (beat1 walkTravel walkTravel walkTravel (classA .walkAll) (Real.pi / 12) * att1)
+def CFra : WalkMode → WalkMode → WalkMode → WalkMode → ℂ :=
+  coefOf (frame1 walkTravel (classA .walkAll) (Real.pi / 12) * att1)
+
+lemma keptW_walkAll {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    keptW (walkBeatW (classA .walkAll)) ρ = SP CKa ρ := by
+  apply keptW_eq_SP
+  rw [walkBeatW, beat_attach0_piT]
+
+lemma freshW_walkAll {N : ℕ} (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    freshBeatW walkTravel walkTravel walkTravel (classA .walkAll) (Real.pi / 12) ρ =
+      SP (compC (compC CFra CFra) CFra) ρ := by
+  rw [freshBeatW, keptW_eq_SP _ _ (frameW_attach0 _ _ _), keptW_eq_SP _ _ (frameW_attach0 _ _ _),
+    keptW_eq_SP _ _ (frameW_attach0 _ _ _), SP_comp, SP_comp]
+  rfl
+
+lemma Hs_CKa_WJ : Hs CKa WJ = 0 := by
+  rw [CKa, Hs_WJ_V _ (Real.pi / 4) colS_kept, Real.cos_pi_div_four, Real.sin_pi_div_four, sub_self, zero_smul]
+
+/-- `cos² (π/12) - sin² (π/12) = cos (π/6) = √3/2`. -/
+def kap : ℂ := ((Real.sqrt 3 / 2 : ℝ) : ℂ)
+
+lemma kap_ne : kap ≠ 0 := by
+  unfold kap; exact_mod_cast (div_pos sqrt3_pos two_pos).ne'
+
+lemma Hs_CFra_WJ : Hs CFra WJ = kap • WJ := by
+  rw [CFra, Hs_WJ_V _ (Real.pi / 12) colS_frame]
+  congr 1
+  have h : Real.cos (Real.pi / 12) ^ 2 - Real.sin (Real.pi / 12) ^ 2 = Real.sqrt 3 / 2 := by
+    rw [← Real.cos_pi_div_six, show Real.pi / 6 = 2 * (Real.pi / 12) by ring, Real.cos_two_mul, Real.sin_sq]
+    ring
+  unfold kap; rw [← h]; push_cast; ring
+
+lemma Hs_CF_WJ : Hs (compC (compC CFra CFra) CFra) WJ = (kap ^ 3) • WJ := by
+  rw [Hs_compC, Hs_compC, Hs_CFra_WJ]
+  have hl : ∀ (c : ℂ) (W : Matrix WalkMode WalkMode ℂ), Hs CFra (c • W) = c • Hs CFra W := by
+    intro c W; ext m' m; simp only [Hs, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+  simp only [hl, Hs_CFra_WJ, smul_smul]
+  congr 1; ring
+
+lemma Hs_CF_one : Hs (compC (compC CFra CFra) CFra) 1 = 1 := by
+  rw [Hs_compC, Hs_compC, CFra, Hs_one_frame, Hs_one_frame, Hs_one_frame]
+
+/-- The observable of the per-walker witness: the spin form on occupant `0`, the identity on the others. -/
+def Wob (N : ℕ) : Fin N → Matrix WalkMode WalkMode ℂ := fun i => if i.val = 0 then WJ else 1
+
+lemma ell_kept_walkAll {N : ℕ} (hN : 1 ≤ N) (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    ellW (Wob N) (keptW (walkBeatW (classA .walkAll)) ρ) = 0 := by
+  rw [keptW_walkAll, ellW_SP]
+  refine Finset.sum_eq_zero fun f _ => Finset.sum_eq_zero fun g _ => ?_
+  rw [Finset.prod_eq_zero (Finset.mem_univ (⟨0, hN⟩ : Fin N))]
+  · ring
+  · simp [Wob, Hs_CKa_WJ]
+
+lemma ell_fresh_walkAll {N : ℕ} (hN : 1 ≤ N) (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    ellW (Wob N) (freshBeatW walkTravel walkTravel walkTravel (classA .walkAll) (Real.pi / 12) ρ) =
+      kap ^ 3 * ellW (Wob N) ρ := by
+  rw [freshW_walkAll, ellW_SP]
+  have hW : ∀ i : Fin N, Hs (compC (compC CFra CFra) CFra) (Wob N i) =
+      (if i.val = 0 then kap ^ 3 else 1) • Wob N i := by
+    intro i; by_cases h : i.val = 0 <;> simp [Wob, h, Hs_CF_WJ, Hs_CF_one]
+  have hp : ∏ i : Fin N, (if i.val = 0 then kap ^ 3 else 1) = kap ^ 3 := by
+    rw [Finset.prod_eq_single (⟨0, hN⟩ : Fin N)]
+    · simp
+    · intro i _ hi; rw [if_neg]; intro h; exact hi (Fin.ext h)
+    · intro h; exact absurd (Finset.mem_univ _) h
+  simp only [hW, Matrix.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, hp, ellW, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun g _ => Finset.sum_congr rfl fun f _ => ?_
+  ring
+
+/-! ### Pass 4: the per-walker witness is not zero under the observable -/
+
+lemma ell_PEP_support {N : ℕ} (ε : Sign) (W : Fin N → Matrix WalkMode WalkMode ℂ) (f g : Fin N → WalkMode)
+    (S : Finset ((Fin N → WalkMode) × (Fin N → WalkMode)))
+    (hS : ∀ x y : Fin N → WalkMode, (∃ p : Equiv.Perm (Fin N), x = relabel p f) →
+      (∃ q : Equiv.Perm (Fin N), g = relabel q y) → (∏ i, W i (y i) (x i)) ≠ 0 → (x, y) ∈ S) :
+    ellW W (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
+      ∑ z ∈ S, (∏ i, W i (z.2 i) (z.1 i)) * (sectorProj ε z.1 f * sectorProj ε g z.2) := by
+  simp only [ellW, PEP_apply]
+  rw [← Fintype.sum_prod_type' (fun x y => (∏ i, W i (y i) (x i)) * (sectorProj ε x f * sectorProj ε g y))]
+  symm
+  apply Finset.sum_subset (Finset.subset_univ S)
+  intro z _ hz
+  by_contra hne
+  apply hz
+  have h1 := left_ne_zero_of_mul hne
+  have h2 := right_ne_zero_of_mul hne
+  exact hS z.1 z.2 (sectorProj_ne_zero_rel ε _ _ (left_ne_zero_of_mul h2))
+    (sectorProj_ne_zero_rel ε _ _ (right_ne_zero_of_mul h2)) h1
+
+lemma Wob_prod_ne {N : ℕ} (hN : 1 ≤ N) (x y : Fin N → WalkMode) (h : ∏ i, Wob N i (y i) (x i) ≠ 0) :
+    (y ⟨0, hN⟩).2 ≠ (x ⟨0, hN⟩).2 ∧ ∀ i : Fin N, i.val ≠ 0 → y i = x i := by
+  have hi := Finset.prod_ne_zero_iff.1 h
+  refine ⟨fun e => ?_, fun i hi0 => ?_⟩
+  · have := hi ⟨0, hN⟩ (Finset.mem_univ _)
+    simp only [Wob, if_true, WJ, J2, e] at this
+    exact this rfl
+  · have := hi i (Finset.mem_univ _)
+    simp only [Wob, hi0, if_false] at this
+    by_contra hne
+    exact this (Matrix.one_apply_ne hne)
+
+lemma sectorProj_diag_ne {N : ℕ} (ε : Sign) (x : Fin N → WalkMode) (hx : Function.Injective x) :
+    (sectorProj ε : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) x x ≠ 0 := by
+  cases ε
+  · exact sectorProj_plus_diag x
+  · exact sectorProj_minus_diag x hx
+
+lemma relabel_eq_comp {N : ℕ} (q : Equiv.Perm (Fin N)) (g y : Fin N → WalkMode) (h : g = relabel q y) :
+    y = g ∘ q := by
+  funext i; rw [h]; simp [relabel]
+
+def wf1 : Fin 1 → WalkMode := ![(0, 0)]
+def wg1 : Fin 1 → WalkMode := ![(0, 1)]
+def wf2 : Fin 2 → WalkMode := ![(0, 0), (1, 0)]
+def wg2 : Fin 2 → WalkMode := ![(0, 1), (1, 0)]
+def wf3 : Fin 3 → WalkMode := ![(0, 0), (1, 0), (2, 0)]
+def wg3 : Fin 3 → WalkMode := ![(0, 1), (1, 0), (2, 0)]
+
+lemma wit_dec1 : ∀ p q : Equiv.Perm (Fin 1), (wg1 (q 0)).2 ≠ (wf1 (p.symm 0)).2 →
+    (∀ i : Fin 1, i.val ≠ 0 → wg1 (q i) = wf1 (p.symm i)) →
+    (∀ i, wf1 (p.symm i) = wf1 i) ∧ (∀ i, wg1 (q i) = wg1 i) := by decide
+
+lemma wit_dec2 : ∀ p q : Equiv.Perm (Fin 2), (wg2 (q 0)).2 ≠ (wf2 (p.symm 0)).2 →
+    (∀ i : Fin 2, i.val ≠ 0 → wg2 (q i) = wf2 (p.symm i)) →
+    (∀ i, wf2 (p.symm i) = wf2 i) ∧ (∀ i, wg2 (q i) = wg2 i) := by decide
+
+lemma wit_dec3 : ∀ p q : Equiv.Perm (Fin 3), (wg3 (q 0)).2 ≠ (wf3 (p.symm 0)).2 →
+    (∀ i : Fin 3, i.val ≠ 0 → wg3 (q i) = wf3 (p.symm i)) →
+    ((∀ i, wf3 (p.symm i) = wf3 i) ∧ (∀ i, wg3 (q i) = wg3 i)) ∨
+      ((∀ i, wf3 (p.symm i) = wf3 (Equiv.swap 1 2 i)) ∧ (∀ i, wg3 (q i) = wg3 (Equiv.swap 1 2 i))) := by decide
+
+lemma ell_wit1 (ε : Sign) : ellW (Wob 1) (sectorProj ε * stdBasisMatrix wf1 wg1 1 * sectorProj ε) ≠ 0 := by
+  rw [ell_PEP_support ε _ wf1 wg1 {(wf1, wg1)}]
+  · rw [Finset.sum_singleton]
+    have hv : ∏ i, Wob 1 i (wg1 i) (wf1 i) = -1 := by simp [Wob, WJ, J2, wf1, wg1]
+    rw [hv]
+    exact mul_ne_zero (by norm_num) (mul_ne_zero (sectorProj_diag_ne ε _ (by decide))
+      (sectorProj_diag_ne ε _ (by decide)))
+  · rintro x y ⟨p, hx⟩ ⟨q, hy⟩ hW
+    have hy' := relabel_eq_comp q wg1 y hy
+    subst hx hy'
+    obtain ⟨h0, hi⟩ := Wob_prod_ne (le_refl 1) _ _ hW
+    obtain ⟨h1, h2⟩ := wit_dec1 p q h0 hi
+    simp only [Finset.mem_singleton, Prod.mk.injEq]
+    exact ⟨funext h1, funext h2⟩
+
+lemma ell_wit2 (ε : Sign) : ellW (Wob 2) (sectorProj ε * stdBasisMatrix wf2 wg2 1 * sectorProj ε) ≠ 0 := by
+  rw [ell_PEP_support ε _ wf2 wg2 {(wf2, wg2)}]
+  · rw [Finset.sum_singleton]
+    have hv : ∏ i, Wob 2 i (wg2 i) (wf2 i) = -1 := by
+      simp [Wob, WJ, J2, wf2, wg2, Fin.prod_univ_two, Matrix.one_apply, Matrix.cons_val_one, Matrix.head_cons]
+    rw [hv]
+    exact mul_ne_zero (by norm_num) (mul_ne_zero (sectorProj_diag_ne ε _ (by decide))
+      (sectorProj_diag_ne ε _ (by decide)))
+  · rintro x y ⟨p, hx⟩ ⟨q, hy⟩ hW
+    have hy' := relabel_eq_comp q wg2 y hy
+    subst hx hy'
+    obtain ⟨h0, hi⟩ := Wob_prod_ne (by norm_num) _ _ hW
+    obtain ⟨h1, h2⟩ := wit_dec2 p q h0 hi
+    simp only [Finset.mem_singleton, Prod.mk.injEq]
+    exact ⟨funext h1, funext h2⟩
+
+lemma ell_wit3 (ε : Sign) : ellW (Wob 3) (sectorProj ε * stdBasisMatrix wf3 wg3 1 * sectorProj ε) ≠ 0 := by
+  have hne : (wf3, wg3) ≠ (wf3 ∘ Equiv.swap 1 2, wg3 ∘ Equiv.swap 1 2) := by
+    intro h; have := congrFun (congrArg Prod.fst h) 1; revert this; decide
+  rw [ell_PEP_support ε _ wf3 wg3 {(wf3, wg3), (wf3 ∘ Equiv.swap 1 2, wg3 ∘ Equiv.swap 1 2)}]
+  · rw [Finset.sum_pair hne]
+    have hv1 : ∏ i, Wob 3 i (wg3 i) (wf3 i) = -1 := by
+      simp [Wob, WJ, J2, wf3, wg3, Fin.prod_univ_three, Matrix.one_apply, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.cons_val_two, Matrix.tail_cons]
+    have hv2 : ∏ i, Wob 3 i ((wg3 ∘ Equiv.swap 1 2) i) ((wf3 ∘ Equiv.swap 1 2) i) = -1 := by
+      have e1 : Equiv.swap (1 : Fin 3) 2 1 = 2 := Equiv.swap_apply_left _ _
+      have e2 : Equiv.swap (1 : Fin 3) 2 2 = 1 := Equiv.swap_apply_right _ _
+      have e0 : Equiv.swap (1 : Fin 3) 2 0 = 0 := by decide
+      simp [Wob, WJ, J2, wf3, wg3, Fin.prod_univ_three, e0, e1, e2, Matrix.one_apply, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+        Matrix.tail_cons]
+    have hp1 : (sectorProj ε : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) (wf3 ∘ Equiv.swap 1 2) wf3 =
+        signC ε (Equiv.swap (1 : Fin 3) 2) * sectorProj ε wf3 wf3 := by
+      have e := congrFun (congrFun (relabel_sectorProj (C := WalkMode) (N := 3) ε (Equiv.swap 1 2)) wf3) wf3
+      rw [relabelMat_mul_apply, Matrix.smul_apply, smul_eq_mul] at e
+      exact e
+    have hp2 : (sectorProj ε : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) wg3 (wg3 ∘ Equiv.swap 1 2) =
+        signC ε (Equiv.swap (1 : Fin 3) 2) * sectorProj ε wg3 wg3 := by
+      have e := congrFun (congrFun (sectorProj_relabelR (C := WalkMode) (N := 3) ε (Equiv.swap 1 2)) wg3) wg3
+      rw [mul_relabelMat_apply, Matrix.smul_apply, smul_eq_mul] at e
+      rw [← e]; congr 1
+    simp only at hv2 hp1 hp2 ⊢
+    rw [hv1, hv2, hp1, hp2]
+    have hs := signC_sq (N := 3) ε (Equiv.swap 1 2)
+    have hd := mul_ne_zero (sectorProj_diag_ne ε wf3 (by decide)) (sectorProj_diag_ne ε wg3 (by decide))
+    intro h
+    apply hd
+    linear_combination (-1 / 2 : ℂ) * h + (-1 / 2 : ℂ) * (sectorProj ε wf3 wf3 * sectorProj ε wg3 wg3) * hs
+  · rintro x y ⟨p, hx⟩ ⟨q, hy⟩ hW
+    have hy' := relabel_eq_comp q wg3 y hy
+    subst hx hy'
+    obtain ⟨h0, hi⟩ := Wob_prod_ne (by norm_num) _ _ hW
+    simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq]
+    rcases wit_dec3 p q h0 hi with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · left; exact ⟨funext h1, funext h2⟩
+    · right; exact ⟨funext h1, funext h2⟩
+
+/-- **`walker_kept_not_divisible_walk` at the class `walkAll`** (N = 1, 2, 3, both signs). The observable `Wob`
+    (the site-uniform spin form `J` on occupant `0`, the identity on the others) is sent to `0` by the kept
+    beat's adjoint (`Hs_CKa_WJ`: on the zero-momentum spin space the kept beat is `exp (-i (π/4) n ⊗ σ_x)`, and
+    `J` is odd under `n`) and to `(√3/2)^3 Wob` by the fresh beat's; the sector witness has a nonzero value. -/
+theorem walker_kept_not_divisible_walk_walkAll {N : ℕ} (ε : Sign) (hN : 1 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptW (walkBeatW (classA .walkAll)) ρ ≠
+      freshBeatW walkTravel walkTravel walkTravel (classA .walkAll) (Real.pi / 12) ρ := by
+  obtain ⟨f, g, hfg⟩ : ∃ f g : Fin N → WalkMode,
+      ellW (Wob N) (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) ≠ 0 := by
+    obtain ⟨h1, h3⟩ := hN
+    interval_cases N
+    · exact ⟨_, _, ell_wit1 ε⟩
+    · exact ⟨_, _, ell_wit2 ε⟩
+    · exact ⟨_, _, ell_wit3 ε⟩
+  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
+  have e := congrArg (ellW (Wob N)) h
+  rw [ell_kept_walkAll hN.1, ell_fresh_walkAll hN.1] at e
+  exact hfg ((mul_eq_zero.1 e.symm).resolve_left (pow_ne_zero 3 kap_ne))
+
+end Pass4
+
+/-- OWED, PROVED in pass 4 (moved here from section 7b, statement unchanged). **THE READER THEOREM, per walker, on
+    the walk's cell with the walk's travel, at the class `c` (N = 1, 2, 3).** On some state of the set in the sector
+    `ε`, the kept beat leaves R different from the fresh channel with the same travels. N = 1 is the lone walker; by
+    `walker_walk_is_lone` N = 2, 3 carry it to each occupant. -/
+theorem walker_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptW (walkBeatW (classA c)) ρ ≠
+      freshBeatW walkTravel walkTravel walkTravel (classA c) (Real.pi / 12) ρ := by
+  cases c with
+  | spin => exact walker_kept_not_divisible_walk_spin ε hN
+  | walkOn => exact walker_kept_not_divisible_walk_walkOn ε hN
+  | walkAll => exact walker_kept_not_divisible_walk_walkAll ε hN
 
 end
 

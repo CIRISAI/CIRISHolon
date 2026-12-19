@@ -1,6 +1,6 @@
 //! The pin writer and referee-side gate of kernel tier A1 (`kernel/SPEC_A1.md`, section 9).
 //!
-//! With no argument: writes `engine/kernel/src/ba_table_acu.wat` (the generated level tables, `acuity::table_fragment`) and
+//! With no argument: writes `engine/kernel/wip/kernel-d1/ba_table_acu.wat` (the generated level tables, `acuity::table_fragment`) and
 //! `engine/kernel/pinsacu.json` (the shape is in `kernel/PINSACU_SHAPE.md`). With `AG0`: regenerates the fragment in memory,
 //! compares it with the file on disk byte for byte, checks each `s` and `T` against libm within relative 2^-49, and checks
 //! `hull_shortfall <= s` for every class and level; prints one line per check then `AG0 PASS` or `FAIL` (exit 1).
@@ -647,7 +647,7 @@ fn story_json() -> (String, String) {
 fn write_pins() {
     let t = tables();
     let frag = table_fragment(&t);
-    let wat_path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/src/ba_table_acu.wat");
+    let wat_path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/wip/kernel-d1/ba_table_acu.wat");
     std::fs::write(wat_path, &frag).expect("write ba_table_acu.wat");
     println!("wrote {}", wat_path);
 
@@ -692,7 +692,7 @@ fn gate_ag0() -> bool {
     };
     let t = tables();
     let frag = table_fragment(&t);
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/src/ba_table_acu.wat");
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/wip/kernel-d1/ba_table_acu.wat");
     let disk = std::fs::read_to_string(path).unwrap_or_default();
     check("fragment on disk equals acuity::table_fragment(tables())".to_string(), disk == frag);
     let pi = std::f64::consts::PI;

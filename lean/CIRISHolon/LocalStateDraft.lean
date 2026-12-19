@@ -61,14 +61,31 @@ MEND 2 (2026-12-19), after a fourth reader attacked mend 1:
     `#guard_msgs` block). `site_pairs_blind_triple_sees` and `walker_pairs_see` stay as labelled controls.
   * Plants written: `plant_H_convicted`, `plant_H_convicted_N2_N3`, `plant_H2_convicted`, `plant_HS_convicted`; their
     link to the operator is owed (`walker_coherence_still`, `site_fresh_record`, with `site_sector_record`).
-Elaborated 2026-12-19 with `lake env lean`: 0 errors, 26 `sorry`, each an owed statement below.
+MEND 3 (2026-12-19), after a fifth reader attacked mend 2:
+  * The fifth reader's counterexample holds (computed exactly, `conformance/unify/a9a_local_state/degenerate_joint.mjs`):
+    for a read that depends on the site only, the walk's readers end in one state whatever the modes. Kept as owed
+    theorems (`siteOnly_kept_fixes_R`, `joint_siteOnly_blind`, the latter JOINT's control on the operator), with
+    mend 2's "every `a`" JOINT shown false from it (`walker_joint_siteOnly_false`, `site_joint_siteOnly_false`).
+  * The walk statements are staked per class of read operator (`AClass`, `classA`): `spin` (the spin sign), and the
+    record's `A = P_on s_n` on one site (`walkOn`) or at every site (`walkAll`), `s_n` along the colour axis
+    (`nAxis`). The still-regime statements keep "every diagonal `a`", which no travel can make degenerate.
+  * The per-walker admission is a statement: `walker_walk_is_lone` (the set's kept per-walker beat is the lone walker's
+    carried to each occupant, `loneCarriedW`). The per-site meeting is read against the lone walker carried with
+    private readers: `site_walk_not_lone` (`loneCarriedS`); N = 1 is now an instance of each walk reader theorem.
+  * The still-regime bound `N + 1 ≤ card M` is for the minus sector only.
+  * `pairMargW` is dropped (implied by `pairMargR`); JOINT is `JointSeesW`, `JointSeesS` at a class.
+  * P-JT's link to the operator, class `spin` per walker: `walker_spin_record_patterns`.
+Elaborated 2026-12-19 with `lake env lean`: 0 errors, 31 `sorry`, each an owed statement below.
 OWED (sorry): `sectorProj_idem`, `sectorProj_relabel`, `sector_rank_plus`, `sector_rank_minus`, `sectorProj_ne_one`,
   `frameRead_relabel`, `labelRead_not_relabel`, `beat_sector_closed`, `walker_kept_not_divisible`,
   `walker_noread_divisible`, `walker_sector_record`, `siteBeat_sector_closed`, `site_kept_not_divisible`,
   `site_noread_divisible`, `site_sector_record`, `site_fresh_record`, `walker_coherence_still`,
-  `walker_kept_not_divisible_walk`, `site_kept_not_divisible_walk`, `walker_joint_triple_sees`,
-  `site_joint_triple_sees`, `joint_noread_blind`, `pairEnc_relabel`, `pairEncW_relabel`, `labelCharge_not_relabel`,
-  `labelPair_not_relabel`. `sector_closed_of_relabel` is proved but rests on `sectorProj_idem`.
+  `walker_walk_is_lone`, `walker_kept_not_divisible_walk`, `site_kept_not_divisible_walk`, `site_walk_not_lone`,
+  `siteOnly_kept_fixes_R`, `walker_joint_triple_sees`, `site_joint_triple_sees`, `joint_noread_blind`,
+  `joint_siteOnly_blind`, `pairEnc_relabel`, `pairEncW_relabel`, `labelCharge_not_relabel`,
+  `labelPair_not_relabel`, `walker_spin_record_patterns`. `sector_closed_of_relabel` is proved but rests on
+  `sectorProj_idem`; `walker_joint_siteOnly_false` and `site_joint_siteOnly_false` are proved but rest on
+  `joint_siteOnly_blind`.
 -/
 import Mathlib
 import CIRISHolon.ReadWidth
@@ -701,10 +718,15 @@ theorem beat_sector_closed (ε : Sign) (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ)
     the beat, the reader-free view R of the set does NOT close frame to frame: there is a state of the set in the
     sector `ε` on which the kept beat leaves R different from the fresh description (the per-frame channel three
     times). Regime (M-REGIME): no travel, `A` diagonal with eigenvalues `±1` (`A ^ 2 = 1`), `θ = π/12` per occupant per
-    frame (ReadStack's), N = 1, 2, 3, at least `N + 1` modes with both eigenvalues present. If REFUTED, the per-walker
-    reader can be traced frame by frame without changing R: it holds no history R needs. -/
+    frame (ReadStack's), N = 1, 2, 3, both eigenvalues present, and in the MINUS sector only at least `N + 1` modes
+    (MEND 3: the bound is sign-dependent. In the minus sector it is forced: with `N` modes or fewer the sector is one
+    state or none and kept equals fresh. In the plus sector a repeated mode is allowed, `(+,...,+)` against
+    `(-,...,-)` needs two modes only, and no bound is assumed, so the fine cell's plus sector at N = 2, 3 is staked.)
+    This "every `a`" form is kept in the still regime: with no travel every mode's read sum is `3 a(m)`, so no `a`
+    with both values gives every mode one record (the fifth reader's degenerate `a` needs the travel). If REFUTED,
+    the per-walker reader can be traced frame by frame without changing R: it holds no history R needs. -/
 theorem walker_kept_not_divisible (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
-    (hboth : ∃ m m', a m ≠ a m') (hcard : N + 1 ≤ Fintype.card M) (hN : 1 ≤ N ∧ N ≤ 3) :
+    (hboth : ∃ m m', a m ≠ a m') (hcard : ε = Sign.minus → N + 1 ≤ Fintype.card M) (hN : 1 ≤ N ∧ N ≤ 3) :
     ∃ ρ : Matrix (Fin N → M) (Fin N → M) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)) ρ ≠
       freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) ρ := by
@@ -798,10 +820,11 @@ noncomputable def freshBeatS (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (θ : ℝ
 
 /-- OWED. **THE READER THEOREM, per site (closure on the same R).** At one fine site (`V = Unit`), the kept shared
     reader leaves R different from the fresh description on some sector state. Regime as
-    `walker_kept_not_divisible`. Under exclusion with one word at the fine cell (2 modes) the hypothesis
-    `N + 1 ≤ card M` fails at N = 2, 3: R there is one state and nothing can be told apart. -/
+    `walker_kept_not_divisible`. Under exclusion with one word at the fine cell (2 modes) the minus-sector hypothesis
+    `N + 1 ≤ card M` fails at N = 2, 3: R there is one state or none and nothing can be told apart. The plus sector
+    carries no bound (MEND 3). -/
 theorem site_kept_not_divisible (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
-    (hboth : ∃ m m', a m ≠ a m') (hcard : N + 1 ≤ Fintype.card M) (hN : 1 ≤ N ∧ N ≤ 3) :
+    (hboth : ∃ m m', a m ≠ a m') (hcard : ε = Sign.minus → N + 1 ≤ Fintype.card M) (hN : 1 ≤ N ∧ N ≤ 3) :
     ∃ ρ : Matrix (Fin N → M) (Fin N → M) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptS (V := Unit)
         (siteBeatMat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)
@@ -861,7 +884,20 @@ rotation by `3 θ` and per walker at N = 2, 3 it is N copies of N = 1; the per-s
 exclusion at N = 2, 3 leaves R one-dimensional. Here they are stated again on the walk's cell (three fine sites, one
 of each copy, two spins: 6 modes) with the walk's travel between the reads: spin `0` moves one site forward, spin `1`
 one site back, so two occupants of opposite spin meet at a site and separate inside the beat, and per site they
-share, then leave, a site's reader. -/
+share, then leave, a site's reader.
+
+MEND 3 (a fifth reader, 2026-12-19). Mend 2 staked the walk statements for EVERY diagonal `±1` `a` with both values.
+A site-degenerate `a` (a function of the site only) refutes both JOINT statements: every mode's orbit covers the three
+sites once a beat, so every occupant's read sum is `Σ_v a(v)`, the readers end in ONE state whatever the modes, and
+their record is blind (`joint_siteOnly_blind`, owed; computed exactly in
+`conformance/unify/a9a_local_state/degenerate_joint.mjs` before staking, so SEEN). That finding is kept as a theorem
+and becomes JOINT's control on the operator. The walk statements are now staked per CLASS of read operator
+(`AClass`), each a named matrix: the spin sign (the paper forecast's `A`, diagonal, commuting with the travel), and
+two forms of the record's own read `A = P_on s_n` (ReaderWalks; ONE_READ1_STAKE.md floor 4): `s_n` the spin along the
+colour axis `n = ±(1,1,1)/sqrt 3`, which meets the walk's one hop axis at `n·z = 1/sqrt 3` (azimuth free, A2; taken
+real, `n_y = 0`, the T-even class), with `P_on` the projector on one class of sites (one fine site of the walk's
+cell: `walkOn`) or the identity (`A ^ 2 = 1`, ONE_READ1_STAKE.md:92 and ReadStack's read at every frame:
+`walkAll`). Which class is the walk's is the research lead's ruling (the stake's Q3). -/
 
 /-- A mode of the walk's cell: one of three fine sites, a spin. One word, not written. -/
 abbrev WalkMode := Fin 3 × Fin 2
@@ -887,36 +923,137 @@ theorem walk_meets_and_separates :
     (walkTravel (walkTravel (0, 0))).1 ≠ (walkTravel (walkTravel (2, 1))).1 := by
   decide
 
-/-- The per-walker beat of the walk's cell: the walk's travel before each of the three reads. -/
-noncomputable def walkBeatW {N : ℕ} (a : WalkMode → ℝ) :
+/-- MEND 3. Every mode's orbit under the travel visits each of the three sites exactly once in a beat (after the
+    first, second and third travel), and returns to its start. This is why a site-only `a` gives every mode one read
+    sum, and why a lone occupant meets each site reader once a beat. -/
+theorem walk_orbit_covers :
+    (∀ m : WalkMode, walkTravel (walkTravel (walkTravel m)) = m) ∧
+    (∀ m : WalkMode, ∀ v : Fin 3, (walkTravel m).1 = v ∨ (walkTravel (walkTravel m)).1 = v ∨
+      (walkTravel (walkTravel (walkTravel m))).1 = v) := by
+  decide
+
+/-- MEND 3. The per-walker beat of the walk's cell at a read operator `A` (one matrix for every occupant): the walk's
+    travel before each of the three reads, `θ = π/12`. -/
+noncomputable def walkBeatW {N : ℕ} (A : Matrix WalkMode WalkMode ℂ) :
     Matrix (Fin N → WalkMode × Bool) (Fin N → WalkMode × Bool) ℂ :=
-  beat walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)
+  beat walkTravel walkTravel walkTravel A (Real.pi / 12)
 
-/-- The per-site beat of the walk's cell: three site readers, one at each fine site; an occupant reads the reader of
-    the site it is at after the travel. -/
-noncomputable def walkBeatS {N : ℕ} (a : WalkMode → ℝ) :
+/-- MEND 3. The per-site beat of the walk's cell at `A`: three site readers, one at each fine site; an occupant reads
+    the reader of the site it is at after the travel. -/
+noncomputable def walkBeatS {N : ℕ} (A : Matrix WalkMode WalkMode ℂ) :
     Matrix ((Fin N → WalkMode) × (Fin 3 → Bool)) ((Fin N → WalkMode) × (Fin 3 → Bool)) ℂ :=
-  siteBeatMat walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) Prod.fst
+  siteBeatMat walkTravel walkTravel walkTravel A (Real.pi / 12) Prod.fst
 
-/-- OWED. **THE READER THEOREM, per walker, on the walk's cell with the walk's travel (N = 2, 3).** On some state of
-    the set in the sector `ε`, the kept beat with the travel between the reads leaves R different from the fresh
-    channel with the same travels. Every `A` diagonal `±1` with both eigenvalues (one `A` for every occupant, Q3).
-    No bound on the modes is assumed: the cell has 6. -/
-theorem walker_kept_not_divisible_walk {N : ℕ} (ε : Sign) (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
-    (hboth : ∃ m m', a m ≠ a m') (hN : 2 ≤ N ∧ N ≤ 3) :
-    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
-      keptW (walkBeatW a) ρ ≠
-      freshBeatW walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) ρ := by
+/-! ### The classes of read operator on the walk's cell (MEND 3) -/
+
+/-- The spin sign: `+1` on spin `0` (the forward mover), `-1` on spin `1`. -/
+def spinSign (m : WalkMode) : ℝ := if m.2 = 0 then 1 else -1
+
+/-- The fifth reader's site-degenerate `a`: `+1` at site 0, `-1` at sites 1 and 2, on both spins. -/
+def aDeg (m : WalkMode) : ℝ := if m.1 = 0 then 1 else -1
+
+/-- The spin along the colour axis, in the basis where the walk's travel is a permutation (spin `0` = `+z`, the hop
+    axis): `n·z = 1/sqrt 3` (the colour axis `(1,1,1)/sqrt 3` against one hop axis), the rest along `x`
+    (azimuth free by ONE_READ1_STAKE.md's A2, since the conditional shift commutes with turns about `z`; `n_y = 0`
+    keeps the read in the T-even class `C_T`). Eigenvalues `±1`. -/
+noncomputable def nAxis : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![((1 / Real.sqrt 3 : ℝ) : ℂ), ((Real.sqrt (2 / 3) : ℝ) : ℂ);
+     ((Real.sqrt (2 / 3) : ℝ) : ℂ), ((-(1 / Real.sqrt 3) : ℝ) : ℂ)]
+
+/-- The classes of read operator each walk statement is staked at. `spin`: the spin sign, diagonal, the `A` of the
+    paper forecast; it commutes with the travel (a read along the hop axis). `walkOn`: the record's
+    `A = P_on s_n` (ReaderWalks, `A ^ 2 = P`; ONE_READ1_STAKE.md:124, floor 4), `P_on` on ONE fine site of the cell
+    (site 0; the three are alike under the cell's translation, which commutes with the travel). `walkAll`: the
+    record's `A = s_n` at every site (`A ^ 2 = 1`, ONE_READ1_STAKE.md:92; ReadStack's read at every frame). -/
+inductive AClass
+  | spin
+  | walkOn
+  | walkAll
+  deriving DecidableEq, Fintype
+
+/-- The read operator of each class. -/
+noncomputable def classA : AClass → Matrix WalkMode WalkMode ℂ
+  | .spin => diagonal (fun m => (spinSign m : ℂ))
+  | .walkOn => fun m m' => if m.1 = 0 ∧ m'.1 = 0 then nAxis m.2 m'.2 else 0
+  | .walkAll => fun m m' => if m.1 = m'.1 then nAxis m.2 m'.2 else 0
+
+/-! ### The lone walker carried to `N` occupants (MEND 3: the comparison with N = 1) -/
+
+/-- The lone walker's kept per-walker beat as a map from its start mode to its mode and reader. -/
+noncomputable def loneKW (A : Matrix WalkMode WalkMode ℂ) : Matrix (WalkMode × Bool) WalkMode ℂ :=
+  fun x m => (walkBeatW (N := 1) A * (attach0 : Matrix (Fin 1 → WalkMode × Bool) (Fin 1 → WalkMode) ℂ))
+    (fun _ => x) (fun _ => m)
+
+/-- **The lone walker's kept per-walker beat carried to each of `N` occupants**, each with its own reader, and R
+    read after it. -/
+noncomputable def loneCarriedW {N : ℕ} (A : Matrix WalkMode WalkMode ℂ)
+    (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ :=
+  fun f g => ∑ b : Fin N → Bool, ∑ f' : Fin N → WalkMode, ∑ g' : Fin N → WalkMode,
+    (∏ i, loneKW A (f i, b i) (f' i)) * ρ f' g' * star (∏ i, loneKW A (g i, b i) (g' i))
+
+/-- The lone walker's kept per-site beat (three site readers) as a map from its start mode. -/
+noncomputable def loneKS (A : Matrix WalkMode WalkMode ℂ) : Matrix (WalkMode × (Fin 3 → Bool)) WalkMode ℂ :=
+  fun x m => (walkBeatS (N := 1) A *
+    (attach0S : Matrix ((Fin 1 → WalkMode) × (Fin 3 → Bool)) (Fin 1 → WalkMode) ℂ)) (fun _ => x.1, x.2) (fun _ => m)
+
+/-- **The lone walker's kept per-site beat carried to each of `N` occupants**: each occupant with its OWN three site
+    readers, so no two occupants ever share a reader. What the set's per-site beat adds to this is the meeting. -/
+noncomputable def loneCarriedS {N : ℕ} (A : Matrix WalkMode WalkMode ℂ)
+    (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ :=
+  fun f g => ∑ b : Fin N → Fin 3 → Bool, ∑ f' : Fin N → WalkMode, ∑ g' : Fin N → WalkMode,
+    (∏ i, loneKS A (f i, b i) (f' i)) * ρ f' g' * star (∏ i, loneKS A (g i, b i) (g' i))
+
+/-- OWED, STRUCTURAL (the admission of the fifth reader's hole 2, as a statement). **Per walker the set's kept beat is
+    the lone walker's carried to each occupant**, for every `A`, every `N` and every state: `readOne A θ i` acts on
+    occupant `i` and its reader alone and the lifted travel moves each occupant by the same `e`. So every per-walker
+    READER instance at N = 2, 3 is the lone walker's result repeated, and says nothing about the set. If REFUTED, a
+    definition is at fault (CONTROL-BROKEN). -/
+theorem walker_walk_is_lone {N : ℕ} (A : Matrix WalkMode WalkMode ℂ)
+    (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    keptW (walkBeatW A) ρ = loneCarriedW A ρ := by
   sorry
 
-/-- OWED. **THE READER THEOREM, per site, on the walk's cell with the walk's travel (N = 2, 3).** Three site readers;
-    occupants move between them, meet at a site and share its reader, then separate. On some sector state the kept
-    site readers leave R different from the fresh channel. -/
-theorem site_kept_not_divisible_walk {N : ℕ} (ε : Sign) (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
-    (hboth : ∃ m m', a m ≠ a m') (hN : 2 ≤ N ∧ N ≤ 3) :
+/-! ### The reader theorems on the walk's cell, per class (MEND 3) -/
+
+/-- OWED. **THE READER THEOREM, per walker, on the walk's cell with the walk's travel, at the class `c` (N = 1, 2,
+    3).** On some state of the set in the sector `ε`, the kept beat leaves R different from the fresh channel with the
+    same travels. N = 1 is the lone walker; by `walker_walk_is_lone` N = 2, 3 carry it to each occupant. -/
+theorem walker_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 ≤ N ∧ N ≤ 3) :
     ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
-      keptS (walkBeatS a) ρ ≠
-      freshBeatS walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) Prod.fst ρ := by
+      keptW (walkBeatW (classA c)) ρ ≠
+      freshBeatW walkTravel walkTravel walkTravel (classA c) (Real.pi / 12) ρ := by
+  sorry
+
+/-- OWED. **THE READER THEOREM, per site, on the walk's cell with the walk's travel, at the class `c` (N = 1, 2, 3).**
+    Three site readers; occupants move between them, meet at a site and share its reader, then separate. On some
+    sector state the kept site readers leave R different from the fresh channel. N = 1 is the CONTROL at the same
+    `A`: a lone walker meets each site reader once a beat (`walk_orbit_covers`), yet two branches of it can meet one
+    reader at different frames, so N = 1 can already separate kept from fresh; what N = 2, 3 add is read by
+    `site_walk_not_lone`. -/
+theorem site_kept_not_divisible_walk {N : ℕ} (ε : Sign) (c : AClass) (hN : 1 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA c)) ρ ≠
+      freshBeatS walkTravel walkTravel walkTravel (classA c) (Real.pi / 12) Prod.fst ρ := by
+  sorry
+
+/-- OWED. **THE MEETING, per site, at the class `c` (N = 2, 3): what N = 2, 3 show that N = 1 does not.** On some
+    sector state the set's kept per-site beat leaves R different from the lone walker's kept beat carried to each
+    occupant with readers of its own. PROVED: occupants that share a site reader leave a record of the set that no
+    lone walker's leaves. REFUTED: on this cell the shared readers act on R as private ones do. -/
+theorem site_walk_not_lone {N : ℕ} (ε : Sign) (c : AClass) (hN : 2 ≤ N ∧ N ≤ 3) :
+    ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
+      keptS (walkBeatS (classA c)) ρ ≠ loneCarriedS (classA c) ρ := by
+  sorry
+
+/-- OWED, THE FIFTH READER'S FINDING, kept (the site-degenerate class, part 1). For every `a` that is a function of
+    the site only, the kept beat on the walk's cell leaves R unchanged, per walker and per site, every `N`: each
+    occupant's read sum is `Σ_v a(v)` whatever its mode, so the readers end in one state and the modes return.
+    Computed exactly before staking (`degenerate_joint.mjs`, N = 1, 2, 3, both placements, two rational turns and
+    `π/12` in floating point): SEEN. -/
+theorem siteOnly_kept_fixes_R {N : ℕ} (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
+    (hsite : ∀ m m' : WalkMode, m.1 = m'.1 → a m = a m') (ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
+    keptW (walkBeatW (diagonal (fun m => (a m : ℂ)))) ρ = ρ ∧
+    keptS (walkBeatS (diagonal (fun m => (a m : ℂ)))) ρ = ρ := by
   sorry
 
 /-! ## 7c. The joint: pair marginals of the triple's own state against the triple's reader record (rule JOINT) -/
@@ -939,18 +1076,15 @@ noncomputable def keptStateS {N : ℕ} (U : Matrix ((Fin N → M) × (V → Bool
   let K : Matrix ((Fin N → M) × (V → Bool)) (Fin N → M) ℂ := U * attach0S
   K * ρ * Kᴴ
 
-/-- **The pair marginal of the triple's own state, per walker**: occupant `k` traced out WITH its reader (the
-    reader travels with its walker). The two remaining labels keep their order (`Fin.succAbove k`). -/
-def pairMargW (k : Fin 3) (Φ : Matrix (Fin 3 → M × Bool) (Fin 3 → M × Bool) ℂ) :
-    Matrix (Fin 2 → M × Bool) (Fin 2 → M × Bool) ℂ :=
-  fun x y => ∑ c : M × Bool, Φ (Fin.insertNth (α := fun _ => M × Bool) k c x)
-    (Fin.insertNth (α := fun _ => M × Bool) k c y)
-
 /-- **The triple's reader record, per walker**: the three readers' joint state, every mode traced. -/
 def readersW (Φ : Matrix (Fin 3 → M × Bool) (Fin 3 → M × Bool) ℂ) : Matrix (Fin 3 → Bool) (Fin 3 → Bool) ℂ :=
   fun b b' => ∑ f : Fin 3 → M, Φ (fun i => (f i, b i)) (fun i => (f i, b' i))
 
-/-- **The pair marginal of the triple's own sector state on the modes** (occupant `k` traced out of R's input). -/
+/-- **The pair marginal of the triple's own sector state on the modes** (occupant `k` traced out of R's input).
+    MEND 3: mend 2's second pair marginal `pairMargW` (after the kept beat, readers in) is dropped: per walker the
+    kept beat is a product of one isometry per occupant (`walker_walk_is_lone`), so tracing occupant `k` with its
+    reader after it gives the two others' isometries applied to `pairMargR k ρ`, and its equality follows from
+    `pairMargR`'s. It added nothing. -/
 def pairMargR (k : Fin 3) (ρ : Matrix (Fin 3 → M) (Fin 3 → M) ℂ) : Matrix (Fin 2 → M) (Fin 2 → M) ℂ :=
   fun x y => ∑ c : M, ρ (Fin.insertNth (α := fun _ => M) k c x) (Fin.insertNth (α := fun _ => M) k c y)
 
@@ -962,48 +1096,78 @@ def readersS {N : ℕ} (Φ : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → 
 end Joint
 
 open scoped ComplexOrder in
-/-- OWED. **JOINT, per walker, on the walk's cell with the walk's travel (N = 3).** There are two states of the set
-    of three occupants in the sector `ε` (positive, trace one) whose pair marginals are equal for every pair, before
-    the beat (`pairMargR`) AND after the kept beat with the readers in (`pairMargW`), while the triple's reader record
-    after the kept beat differs. PROVED: the kept readers hold a three-body record no pair holds. REFUTED: on this
-    cell, the pairs fix the triple's reader record. -/
-theorem walker_joint_triple_sees (ε : Sign) (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
-    (hboth : ∃ m m', a m ≠ a m') :
-    ∃ ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ,
-      ρ.PosSemidef ∧ ρ'.PosSemidef ∧ ρ.trace = 1 ∧ ρ'.trace = 1 ∧
-      sectorProj ε * ρ * sectorProj ε = ρ ∧ sectorProj ε * ρ' * sectorProj ε = ρ' ∧
-      (∀ k, pairMargR k ρ = pairMargR k ρ') ∧
-      (∀ k, pairMargW k (keptStateW (walkBeatW a) ρ) = pairMargW k (keptStateW (walkBeatW a) ρ')) ∧
-      readersW (keptStateW (walkBeatW a) ρ) ≠ readersW (keptStateW (walkBeatW a) ρ') := by
-  sorry
+/-- MEND 3. **JOINT, per walker, at a read operator `A`**: two states of the set of three occupants in the sector `ε`
+    (positive, trace one) whose pair marginals are equal for every pair, while the triple's reader record after the
+    kept beat differs. -/
+def JointSeesW (A : Matrix WalkMode WalkMode ℂ) (ε : Sign) : Prop :=
+  ∃ ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ,
+    ρ.PosSemidef ∧ ρ'.PosSemidef ∧ ρ.trace = 1 ∧ ρ'.trace = 1 ∧
+    sectorProj ε * ρ * sectorProj ε = ρ ∧ sectorProj ε * ρ' * sectorProj ε = ρ' ∧
+    (∀ k, pairMargR k ρ = pairMargR k ρ') ∧
+    readersW (keptStateW (walkBeatW A) ρ) ≠ readersW (keptStateW (walkBeatW A) ρ')
 
 open scoped ComplexOrder in
-/-- OWED. **JOINT, per site, on the walk's cell with the walk's travel (N = 3).** Two states of the set of three
-    occupants in the sector `ε` with equal pair marginals for every pair (`pairMargR`), whose three site readers'
-    record after the kept beat differs. (A per-site pair marginal cannot keep "its" readers: the site readers are no
-    occupant's, and with them kept whole every pair marginal would contain the readers' record. So per site the
-    pairs are the pair marginals of the set's state, and the record is the readers' one.) PROVED: the shared site
-    readers hold a three-body record of the set that no pair of the set holds. REFUTED: the pairs fix it. -/
-theorem site_joint_triple_sees (ε : Sign) (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
-    (hboth : ∃ m m', a m ≠ a m') :
-    ∃ ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ,
-      ρ.PosSemidef ∧ ρ'.PosSemidef ∧ ρ.trace = 1 ∧ ρ'.trace = 1 ∧
-      sectorProj ε * ρ * sectorProj ε = ρ ∧ sectorProj ε * ρ' * sectorProj ε = ρ' ∧
-      (∀ k, pairMargR k ρ = pairMargR k ρ') ∧
-      readersS (keptStateS (walkBeatS a) ρ) ≠ readersS (keptStateS (walkBeatS a) ρ') := by
+/-- MEND 3. **JOINT, per site, at a read operator `A`**: the same, with the three site readers' record. (A per-site
+    pair marginal cannot keep "its" readers: the site readers are no occupant's. So per site the pairs are the pair
+    marginals of the set's state, and the record is the readers' one.) -/
+def JointSeesS (A : Matrix WalkMode WalkMode ℂ) (ε : Sign) : Prop :=
+  ∃ ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ,
+    ρ.PosSemidef ∧ ρ'.PosSemidef ∧ ρ.trace = 1 ∧ ρ'.trace = 1 ∧
+    sectorProj ε * ρ * sectorProj ε = ρ ∧ sectorProj ε * ρ' * sectorProj ε = ρ' ∧
+    (∀ k, pairMargR k ρ = pairMargR k ρ') ∧
+    readersS (keptStateS (walkBeatS A) ρ) ≠ readersS (keptStateS (walkBeatS A) ρ')
+
+/-- OWED. **JOINT, per walker, on the walk's cell with the walk's travel (N = 3), at the class `c`.** PROVED: the kept
+    readers hold a three-body record no pair holds. REFUTED: at that class, the pairs fix the triple's reader record. -/
+theorem walker_joint_triple_sees (ε : Sign) (c : AClass) : JointSeesW (classA c) ε := by
+  sorry
+
+/-- OWED. **JOINT, per site, on the walk's cell with the walk's travel (N = 3), at the class `c`.** PROVED: the shared
+    site readers hold a three-body record of the set that no pair of the set holds. REFUTED: the pairs fix it. -/
+theorem site_joint_triple_sees (ε : Sign) (c : AClass) : JointSeesS (classA c) ε := by
   sorry
 
 /-- OWED. **The JOINT controls: with the reader inert (`θ = 0`) no reader record can tell any two states apart**,
-    per walker and per site, on the walk's cell. If REFUTED the record maps are at fault and JOINT is not read. -/
-theorem joint_noread_blind (a : WalkMode → ℝ) (ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ)
+    per walker and per site, on the walk's cell, every `A`. If REFUTED the record maps are at fault and JOINT is not
+    read. -/
+theorem joint_noread_blind (A : Matrix WalkMode WalkMode ℂ) (ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ)
     (h1 : ρ.trace = 1) (h1' : ρ'.trace = 1) :
-    readersW (keptStateW (beat walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) 0) ρ) =
-      readersW (keptStateW (beat walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) 0) ρ') ∧
-    readersS (keptStateS (siteBeatMat walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) 0
-        Prod.fst) ρ) =
-      readersS (keptStateS (siteBeatMat walkTravel walkTravel walkTravel (diagonal (fun m => (a m : ℂ))) 0
-        Prod.fst) ρ') := by
+    readersW (keptStateW (beat walkTravel walkTravel walkTravel A 0) ρ) =
+      readersW (keptStateW (beat walkTravel walkTravel walkTravel A 0) ρ') ∧
+    readersS (keptStateS (siteBeatMat walkTravel walkTravel walkTravel A 0 Prod.fst) ρ) =
+      readersS (keptStateS (siteBeatMat walkTravel walkTravel walkTravel A 0 Prod.fst) ρ') := by
   sorry
+
+/-- OWED, THE FIFTH READER'S FINDING, kept (the site-degenerate class, part 2), and JOINT's control on the operator
+    with the reader ACTIVE (`θ = π/12`). **For a read that depends on the site only, the joint is not seen**: per walker
+    and per site, the triple's reader record after the kept beat is the same for every trace-one state. Computed
+    exactly before staking (`degenerate_joint.mjs`): SEEN. If REFUTED, the record maps or the beat are at fault
+    (CONTROL-BROKEN). -/
+theorem joint_siteOnly_blind (a : WalkMode → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1)
+    (hsite : ∀ m m' : WalkMode, m.1 = m'.1 → a m = a m')
+    (ρ ρ' : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) (h1 : ρ.trace = 1) (h1' : ρ'.trace = 1) :
+    readersW (keptStateW (walkBeatW (diagonal (fun m => (a m : ℂ)))) ρ) =
+      readersW (keptStateW (walkBeatW (diagonal (fun m => (a m : ℂ)))) ρ') ∧
+    readersS (keptStateS (walkBeatS (diagonal (fun m => (a m : ℂ)))) ρ) =
+      readersS (keptStateS (walkBeatS (diagonal (fun m => (a m : ℂ)))) ρ') := by
+  sorry
+
+lemma aDeg_pm (m : WalkMode) : aDeg m = 1 ∨ aDeg m = -1 := by
+  unfold aDeg; split_ifs <;> simp
+
+lemma aDeg_site (m m' : WalkMode) (h : m.1 = m'.1) : aDeg m = aDeg m' := by
+  unfold aDeg; rw [h]
+
+/-- PROVED FROM THE OWED `joint_siteOnly_blind`. **Mend 2's "every `a`" JOINT, per walker, is false**: at the fifth
+    reader's `aDeg` (both values, site only) no two states have different records. -/
+theorem walker_joint_siteOnly_false (ε : Sign) : ¬ JointSeesW (diagonal (fun m => (aDeg m : ℂ))) ε := by
+  rintro ⟨ρ, ρ', -, -, h1, h1', -, -, -, hne⟩
+  exact hne (joint_siteOnly_blind aDeg aDeg_pm aDeg_site ρ ρ' h1 h1').1
+
+/-- PROVED FROM THE OWED `joint_siteOnly_blind`. The same, per site. -/
+theorem site_joint_siteOnly_false (ε : Sign) : ¬ JointSeesS (diagonal (fun m => (aDeg m : ℂ))) ε := by
+  rintro ⟨ρ, ρ', -, -, h1, h1', -, -, -, hne⟩
+  exact hne (joint_siteOnly_blind aDeg aDeg_pm aDeg_site ρ ρ' h1 h1').2
 
 /-! ## 8. The encounter: the requirement R3 and its failure, in one-body and in two-body form -/
 
@@ -1201,6 +1365,38 @@ is false
 #guard_msgs in
 example : (∀ k : Fin 3, ∀ p : Fin 8, pairMarg8 k evenRec p = pairMarg8 k oddRec p) → evenRec 0 = oddRec 0 := by
   decide
+
+/-! MEND 3: the tie of P-JT to the operator (the fifth reader's hole 5). P-JT convicts on abstract weights over the
+eight patterns of three reader bits. For the class `spin`, per walker, the triple's reader record after the kept beat
+IS a weighting of those eight patterns: each occupant's reader ends at `record (π/4) a` with `a` its spin sign (three
+reads of `π/12`, the read commuting with the travel, the modes back after the beat), and the weight of a pattern is
+the total of `ρ`'s DIAGONAL over the labelled mode lists with that spin pattern. The two records at `π/4` are
+orthogonal (`ReadWidth.record_overlap`, `cos (π/2) = 0`), so the record fixes the weights and the weights fix the
+record. With this statement P-JT is a plant on the operator's record for the class `spin` per walker; it shows
+nothing per site and nothing for the classes `walkOn`, `walkAll`. It also says that per walker at the class `spin`
+JOINT reads only `ρ`'s diagonal: a classical statistic of the spin patterns, which uses neither the travel nor any
+coherence. -/
+
+/-- The weight of the spin pattern `x` (bit `i` true = occupant `i` on spin `1`) in a state of three occupants: the
+    sum of `ρ`'s diagonal over the labelled mode lists with that pattern. -/
+def patW (ρ : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) (x : Fin 8) : ℂ :=
+  ∑ f : Fin 3 → WalkMode, if (∀ i, decide ((f i).2 = 1) = bit3 x i) then ρ f f else 0
+
+/-- The spin sign of bit `i` of a pattern. -/
+def bitSign (x : Fin 8) (i : Fin 3) : ℝ := if bit3 x i then -1 else 1
+
+/-- A reader bit as an index of `ReadWidth.record`. -/
+def recIdx (b : Bool) : Fin 2 := if b then 1 else 0
+
+/-- OWED. **P-JT's link to the operator (class `spin`, per walker)**: the triple's reader record after the kept beat is
+    the pattern weights of `ρ`, each carried by the product of the three readers' records at `π/4`. If REFUTED, P-JT
+    is void as a plant on the operator and G3 is red. -/
+theorem walker_spin_record_patterns (ρ : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) :
+    readersW (keptStateW (walkBeatW (classA .spin)) ρ) = fun b b' =>
+      ∑ x : Fin 8, patW ρ x *
+        ((∏ i, ReadWidth.record (Real.pi / 4) (bitSign x i) (recIdx (b i))) *
+          star (∏ i, ReadWidth.record (Real.pi / 4) (bitSign x i) (recIdx (b' i)))) := by
+  sorry
 
 end
 

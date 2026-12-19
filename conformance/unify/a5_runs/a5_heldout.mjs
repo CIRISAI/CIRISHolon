@@ -1,6 +1,8 @@
 // Held-out boxes of conformance/unify/A5_OMITTED_BOUND_STAKE.md (frozen d8136186), section 5.2: gates G-HELD
 // and G-JOINT with their plants, and the comparisons rule LOOSE reads. Run from the repository root:
-//   node conformance/unify/a5_runs/a5_heldout.mjs [--reverse] [--preflight-only] [--read]
+//   node conformance/unify/a5_runs/a5_heldout.mjs [--reverse] [--preflight-only] [--read] [--workers k]
+// --workers k (1..4, default 1) is the worker count of the reference sample() (the stake's 'varied': run 1 four
+// workers, run 2 one); pairReturn takes no worker count.
 // Amendment 2 (ad4f6462) item 1: the comparison as run is column E, the step control (G-HELD reads it); column K,
 // the candidate's bound from its own hhat_j, is added with its plant (K2 with n set to 1 in g; K2 with the pair
 // term of g removed). Column K's plant is run always; column K's candidate comparisons are rule LOOSE's read and
@@ -15,10 +17,11 @@ import {K1,K2,walkLayers} from './a5_counts.mjs';
 const out=x=>console.log(JSON.stringify(x));
 const args=process.argv.slice(2);
 const reverse=args.includes('--reverse'), preflightOnly=args.includes('--preflight-only'), takeRead=args.includes('--read');
+const workers=args.includes('--workers')?Number(args[args.indexOf('--workers')+1]):1;
 const beats=1, source=0.013, theta=Math.PI/24, q=-1/3, T=6*beats*Math.abs(theta), m=12*beats, tol=1e-9;
 const kernel=createHash('sha256').update(readFileSync(new URL('../../../engine/kernel/kernel_collective_simd.wasm',import.meta.url))).digest('hex');
 out({instrument:'a5_heldout.mjs',started:new Date().toISOString(),node:process.version,kernel,
-  regime:{beats,source,theta:'pi/24',q,axis:'N mod 3'},reverse});
+  regime:{beats,source,theta:'pi/24',q,axis:'N mod 3'},reverse,workers});
 
 const seen=new Set(['1/6','2/6','3/6','4/4','5/4','6/4']); // pair_return.out:1-14
 const candidates=[];
@@ -61,7 +64,7 @@ for(const b of order) {
     if(estimate>3600) { out({box:b,dropped:true,reason:'preflight estimate over one hour',estimateSeconds:estimate}); continue; }
   }
   const t0=performance.now();
-  const ref=(await sample({N:b.N,L:b.L,axis,beats,source,theta,q})).at(-1);
+  const ref=(await sample({N:b.N,L:b.L,axis,beats,source,theta,q,workers})).at(-1);
   const full=run({...cfg,depth:b.N-1});
   const fullDelta=Math.max(...distance(full.y.values,ref));
   if(!(fullDelta<1e-9)) { out({box:b,used:false,reason:'complete-depth pairReturn disagrees with sample()',fullDelta}); continue; }

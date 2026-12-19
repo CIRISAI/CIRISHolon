@@ -2,6 +2,9 @@
 // each with its planted fault. Run from the repository root: node conformance/unify/a5_runs/a5_gates.mjs
 // Optional: --dump <file> writes G-COPY's per-orbit row and column sums on N <= 4, L in {4, 6}
 // for gate G-NORM (the second instrument compares by equality).
+// Optional: --reverse (run 2 of the stake): boxes in reverse order, the rows G-ENUM reads in reverse order, and
+// each layer's orbits handed to K1 in reverse order. The copy's own link sums are not reversed (G-COPY compares
+// them bit for bit with pairBasis, which sums in forward order).
 // Count functions: conformance/unify/a5_runs/COUNTS.md (K1, K2; K3 not derived).
 import {writeFileSync} from 'node:fs';
 import {pairBasis,pairSizes} from '../../../engine/kernel/pair_depth.mjs';
@@ -11,14 +14,15 @@ const out=x=>console.log(JSON.stringify(x));
 import {Q,nextLayer,walk,minusOf,sums,K1,K2} from './a5_counts.mjs';
 
 const args=process.argv.slice(2);
+const reverse=args.includes('--reverse');
 const started=new Date().toISOString();
-out({instrument:'a5_gates.mjs',started,node:process.version,stake:'conformance/unify/A5_OMITTED_BOUND_STAKE.md@d8136186'});
+out({instrument:'a5_gates.mjs',started,node:process.version,stake:'conformance/unify/A5_OMITTED_BOUND_STAKE.md@d8136186',reverse});
 
 // ---- G-COPY: the copy reproduces pairBasis norms bit for bit and pairSizes orbit counts on every box of 5.1.
 const boxes=[];
 for(let N=2;N<=7;N++) for(const S of [2,3,4,6]) boxes.push({N,L:2*S,n:N-1,S});
 let copyPairs=0, copyFail=[], enumRows=[], dumps=[];
-for(const b of boxes) {
+for(const b of (reverse?boxes.slice().reverse():boxes)) {
   const t0=performance.now();
   const {levels,steps}=walk(b.n,b.S,Q);
   // pairBasis norms at the deepest depth its preflight admits; compare the prefix.
@@ -59,7 +63,7 @@ if(dumpAt>=0) { writeFileSync(args[dumpAt+1],JSON.stringify(dumps)); out({wrote:
 // ---- G-ENUM: every candidate's hhat_j >= h_j - 1e-9 and >= lam_lo_j - 1e-9 on every (box, j) of 5.1,
 // and R_hat >= every row sum, C_hat >= every column sum of the copy's links.
 const tol=1e-9;
-const cands={K1:(r)=>K1(r.n,r.S,r.j,r.layer),K2:(r)=>K2(r.n,r.S,r.j)};
+const cands={K1:(r)=>K1(r.n,r.S,r.j,reverse?r.layer.slice().reverse():r.layer),K2:(r)=>K2(r.n,r.S,r.j)};
 const genum={};
 for(const [name,f] of Object.entries(cands)) {
   let below=[],belowLam=[],sumFail=[],minGap=Infinity;

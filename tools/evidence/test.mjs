@@ -1,164 +1,152 @@
-// Tests of tools/evidence/chains.mjs on a small fixture: a tiny fake registry, rows and
-// evidence files written to a temporary folder. Run: node tools/evidence/test.mjs
+// Tests of tools/evidence/chains.mjs on a small fixture: a fake Study (format marker, a field store,
+// a disputed list) and a fake CIRISHolon tree, written to a temporary folder.
+// Run: node tools/evidence/test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { build, select, renderText, renderHtml, fmt } from "./chains.mjs";
+import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "evidence-fixture-"));
+const study = path.join(root, "study"), field = path.join(study, "fields", "f", "x"), tree = path.join(root, "tree");
+const w = (p, text) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); return sha(text); };
 
-function reader(id, bound, extra = {}) {
-  return { id, kind: "target", budget: { quantity: `the error of ${id}`, bound, unit: "relative" }, ...extra };
+w(path.join(study, "format", "study.schema.json"), "{}");
+const files = [];
+// the tree: four reports, plans, one report the store never read
+const exps = {
+  a: { report: "c/A_RESULTS.md", plan: "c/A_STAKE.md" },   // the strong one
+  b: { report: "c/B_RESULTS.md", plan: "c/B_STAKE.md" },   // its report will go missing
+  c: { report: "c/C_RESULTS.md", plan: "c/C_STAKE.md" },   // its plan will change
+  d: { report: "c/D_RESULTS.md", plan: "c/D_STAKE.md" },   // disputed
+  e: { report: "c/E_RESULTS.md", plan: "c/E_STAKE.md" },   // agrees with a, nothing else
+};
+for (const [k, e] of Object.entries(exps)) {
+  e.reportDigest = w(path.join(tree, e.report), `report ${k}\nline two says 1.5\n`);
+  e.planDigest = w(path.join(tree, e.plan), `plan ${k}\n`);
+  files.push({ at: e.plan, commit: "f".repeat(40), digest: "sha-256:" + e.planDigest, kind: "plan", repo: "R/T" });
+  files.push({ at: e.report, commit: "f".repeat(40), digest: "sha-256:" + e.reportDigest, kind: "report", repo: "R/T" });
+  const ex = { spec: "ciris/study-experiment/0", id: `exp.${k}`, report: e.report, report_sha256: e.reportDigest, read_at: "f".repeat(40),
+    expected: [{ plan: e.plan, sha256: e.planDigest, before_the_report: true }], rerun: { missing: "it has not been run again here" } };
+  const text = JSON.stringify(ex);
+  e.expDigest = w(path.join(field, "store", "experiments", `exp.${k}.json`), text);
+  files.push({ path: `experiments/exp.${k}.json`, digest: "sha-256:" + e.expDigest, kind: "experiment" });
 }
+w(path.join(tree, "c/NEW_RESULTS.md"), "a report nobody harvested\n");
 
-// Each holon: one certificate (or a price), evidence listed by path. Returns the root.
-function fixture() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "evidence-fixture-"));
-  const w = (p, text) => { fs.mkdirSync(path.dirname(path.join(root, p)), { recursive: true }); fs.writeFileSync(path.join(root, p), text); return sha(text); };
-  const names = {};
-  const file = (p, text) => { const d = w(p, text); names[d] = p; return d; };
-  const tools = [file("standard/tools/holonc.py", "# stand-in\n"), file("standard/vocabulary.json", "{}\n")];
-  const cut = file("standard/registry/ours.cut.json", JSON.stringify({ spec: "ciris/hsl/0", statement: "cut", id: "ours" }));
-  const ev = {
-    resA: file("conformance/a/A1_RESULTS.md", "result A\n"),
-    stakeA: file("conformance/a/A1_STAKE.md", "stake A\n"),
-    resB: file("conformance/b/B1_RESULTS.md", "result B\n"),
-    resC: file("conformance/c/C1_RESULTS.md", "result C\n"),
-    resD: file("conformance/d/D1_RESULTS.md", "result D\n"),
-    gate: file("engine/ci-gates.sh", 'ok "the gate"\n'),
-    resG1: file("conformance/g/G1_RESULTS.md", "g1\n"),
-    resG2: file("conformance/g/G2_RESULTS.md", "g2\n"),
-    resG3: file("conformance/g/G3_RESULTS.md", "g3\n"),
-    resP: file("conformance/p/P1_RESULTS.md", "p\n"),
-  };
-  const claims = [];
-  const decl = (id, kind, value, refs, extra = {}) => {
-    const j = {
-      spec: "ciris/hsl/0", id, name: `the holon ${id}`, status: "measured", standing: "rung",
-      reads: [{ id: "r/x", readers: [reader("x", 0.2)], joint: { is: "single" } }],
-      certificates: kind === "price" ? [] : [{ kind, for: { read: "r/x", of: "reader", reader: "x" }, bound: { value, unit: "relative" }, basis: "realised", evidence: [] }],
-      ...extra,
-    };
-    const d = file(`standard/registry/${id}.json`, JSON.stringify(j));
-    const [e, m] = (() => { const s = String(value); const k = s.includes(".") ? s.split(".")[1].length : 0; return [-k, Number(s.replace(".", ""))]; })();
-    claims.push({
-      dimension: "holon:claim:v1", cohort_scope: "federation", spec: "ciris/hsl/0", holon: id, read: "r/x", of: "reader", reader: "x", cut,
-      kind, score: 1000000, declaration: d, evidence_refs: [d, ...[...tools, cut, ...refs].sort()],
-      body: kind === "price" ? { bound: [e, m], unit: "relative", basis: "price" } : { bound: [-1, 2], unit: "relative", basis: "realised", realised: [e, m] },
-    });
-    return d;
-  };
-  decl("a.staked", "bound", "0.1", [ev.resA, ev.stakeA]);           // staked, no gate
-  decl("b.missing", "bound", "0.1", [ev.resB]);                      // evidence file to be deleted
-  decl("c.changed", "bound", "0.1", [ev.resC]);                      // evidence file to be edited
-  decl("d.pending", "bound", "0.1", [ev.resD]);                      // the checker says pending
-  decl("f.gated", "bound", "0.1", [ev.resA, ev.gate]);               // gate, not staked
-  decl("g.three", "bound", "0.1", [ev.resG1, ev.resG2, ev.resG3]);   // three records, no stake, no gate
-  decl("h.one", "bound", "0.1", [ev.resG1]);                         // one record
-  decl("p.price", "price", "0.039", [ev.resP], { price: { for: { read: "r/x", reader: "x" }, value: 0.039, se: 0.0073, unit: "relative", reads: "carried", evidence: [] }, reads: [{ id: "r/x", readers: [reader("x", 0.02)], joint: { is: "single" } }] });
-  w("standard/rows/claims.json", JSON.stringify({ says: "fixture", names, claims }, null, 1));
-  w("CAMPAIGNS.md", "# Campaigns\n\n## Open\n\n### Lane\n\n- **7. A campaign.** Records: `G1_RESULTS.md`.\n\n## Closed, with their records\n\n| N | Title | Record |\n|---|---|---|\n| A-ONE-1 | The first | `conformance/a/A1_RESULTS.md` |\n| Z-1 | Unbacked | `conformance/z/Z1_RESULTS.md` |\n");
-  w("GANTT.md", "| Tasks | Requires | Deliverable |\n|---|---|---|\n| B4 | — | Read A-ONE-1 again. |\n\n| M4 · x | 3 | B1–B4 |\n");
-  w("papers/CLAIMS.tsv", "key\tclaim\nK1\tsee G2_RESULTS.md\n");
-  const answers = {};
-  for (const c of claims) answers[c.holon + ".json"] = { answer: c.holon === "d.pending" ? "pending" : "holds", waiting: c.holon === "d.pending" ? ["step: held elsewhere"] : [] };
-  answers["ours.cut.json"] = { answer: "holds", waiting: [] };
-  const check = { ran: true, exit: 0, summary: "registry: fixture", stale: [], refused: [], answers };
-  return { root, check, ev };
-}
+const recs = [];
+const statement = (k, says, extra = {}) => recs.push({
+  spec: "ciris/study/0", type: "statement", id: `exp.${k}.s1`, author: "t", held: "reported", kind: "fact", strength: "measured",
+  found: "2026-12-01", harvested: "2026-12-17", says, about: { what: "model", name: "x" }, when: "fixture",
+  grounds: [{ role: "run", ref: { file: { alg: "sha-256", value: exps[k].expDigest } } },
+    { role: "source", ref: { place: { repo: "R/T", commit: "f".repeat(40), path: exps[k].report, at: "line 2" } } }], ...extra });
+statement("a", "A holds.");
+statement("b", "B holds.");
+statement("c", "C holds.");
+statement("d", "D holds.");
+statement("e", "E holds.", { kind: "conclusion", strength: "open" });
+const comparison = (k, match, sealed = "before") => recs.push({ spec: "ciris/study/0", type: "comparison", id: `exp.${k}.s1.vs.r`, author: "t",
+  statement: { record: `exp.${k}.s1` }, stake: { file: { alg: "sha-256", value: exps[k].planDigest }, at: exps[k].plan }, clause: `rule ${k}`, expected: `${k} as staked.`,
+  chance: { missing: "none" }, sealed, sealed_by: [], runs: { planned: 1, finished: 1 }, state: "scored", match, effect: "found", verdict: "x" });
+comparison("a", "met"); comparison("b", "met"); comparison("c", "met"); comparison("d", "met"); comparison("e", "missed");
+recs.push({ spec: "ciris/study/0", type: "link", id: "l1", author: "t", from: { record: "exp.e.s1" }, relation: "supports", to: { record: "exp.a.s1" }, because: "E agrees with A." });
+recs.push({ spec: "ciris/study/0", type: "link", id: "l2", author: "t", from: { record: "exp.e.s1" }, relation: "corrects", to: { record: "exp.c.s1" }, because: "E puts C right." });
+for (const k of Object.keys(exps)) recs.push({ spec: "ciris/study/0", type: "use", id: `u.${k}`, author: "t", statement: { record: `exp.${k}.s1` },
+  task: `R GANTT.md T1: do the thing.`, method: { missing: "none" }, role: k === "a" ? "background" : "premise", why: "it bears" });
+for (const r of recs) w(path.join(field, "store", "records", r.id + ".json"), JSON.stringify(r));
+w(path.join(field, "store", "files.jsonl"), files.map((f) => JSON.stringify(f)).join("\n") + "\n");
+w(path.join(field, "store", "rows.jsonl"), "");
+w(path.join(field, "store", "waiting.jsonl"), "");
+w(path.join(field, "traced.tsv"), "experiment\tline\tnumber\thow\treach\tfile\tat\tas\tplaces\tchance\tshares\nexp.a\t2\t1.5\tsame\tnamed\tc/a.txt\tline 1\t1.5\t1\t0.0\t\nexp.d\t2\t1.5\tnot found\t\t\t\t\t\t\t\n");
+w(path.join(field, "questions.json"), JSON.stringify({ questions: { T1: { words: "do the thing", group: "M1", needs: [] }, T2: { words: "the other thing", group: "M1", needs: ["T1"] } }, groups: { M1: { adds: ["T1", "T2"], words: "the first" } } }));
+w(path.join(field, "source.json"), JSON.stringify({ report: ["_RESULTS\\.md$"], leave: [] }));
+w(path.join(study, "runs", "disputed.tsv"), "source\ttie\tfirst_made_as\tobjection\nexp.d\texp.d | exp.d.s1 | rule d\t{\"match\": \"met\"}\tthe result does not show it\n");
+const config = { task_pattern: "GANTT\\.md ([A-Z]\\d+):", questions: "questions.json", focus: { group: "M1", words: "the first" },
+  disputed: [{ record: "comparison", path: "runs/disputed.tsv", tie: ["experiment", "statement", "clause"] }], luck: 0.05 };
 
-const { root, check } = fixture();
-fs.rmSync(path.join(root, "conformance/b/B1_RESULTS.md"));
-fs.writeFileSync(path.join(root, "conformance/c/C1_RESULTS.md"), "result C, edited after the row\n");
-const model = build(root, check);
-const byHolon = Object.fromEntries(model.chains.map((c) => [c.holon, c]));
+// then: B's report goes missing, C's plan changes
+fs.rmSync(path.join(tree, exps.b.report));
+fs.writeFileSync(path.join(tree, exps.c.plan), "plan c, amended later\n");
+const m = build({ store: field, tree, config });
+const ch = m.chains;
 
-test("a resolved chain holds, and every reference hashes as cited", () => {
-  const a = byHolon["a.staked"];
-  assert.equal(a.holdsNow, true);
-  assert.deepEqual(a.problems, []);
+test("a resolved chain: grounds match, numbers in a kept file, agreed by another experiment, met sealed before", () => {
+  const a = ch["exp.a.s1"];
+  assert.deepEqual(a.grounds.map((g) => g.state), ["match", "match"]);
   assert.ok(a.evidence.every((e) => e.state === "match"));
-  assert.ok(a.evidence.some((e) => e.kind === "stake" && e.path === "conformance/a/A1_STAKE.md"));
-  assert.deepEqual(a.campaigns.find((k) => k.where === "closed"), { where: "closed", id: "A-ONE-1", title: "The first" });
-  assert.deepEqual(a.tasks, ["B4"]);
-  assert.equal(a.claim.realised, "0.1");
-  assert.equal(a.claim.bound, "0.2");
+  assert.equal(a.keys.digestsMatch, true);
+  assert.equal(a.keys.numbersKept, true);
+  assert.equal(a.keys.agreedByOther, true);
+  assert.equal(a.keys.metBefore, true);
+  assert.equal(a.experiment, "exp.a");
+  assert.match(a.stands, /^stands/);
 });
 
-test("a missing evidence file is flagged and the claim does not hold", () => {
-  const b = byHolon["b.missing"];
-  assert.equal(b.holdsNow, false);
-  assert.ok(b.problems.some((p) => p.includes("evidence file missing: conformance/b/B1_RESULTS.md")));
-  assert.equal(model.counts.missing, 1);
+test("a missing evidence file is flagged", () => {
+  const b = ch["exp.b.s1"];
+  assert.equal(b.grounds.find((g) => g.role === "source").state, "missing");
+  assert.equal(b.keys.digestsMatch, false);
+  assert.ok(b.against.some((x) => /missing/.test(x)));
 });
 
 test("a changed evidence file is a digest mismatch and is flagged", () => {
-  const c = byHolon["c.changed"];
-  assert.equal(c.holdsNow, false);
-  assert.ok(c.problems.some((p) => p.startsWith("evidence file changed since the row was written: conformance/c/C1_RESULTS.md")));
-  assert.equal(c.evidence.find((e) => e.path === "conformance/c/C1_RESULTS.md").state, "changed");
-  assert.equal(model.counts.changed, 1);
+  const c = ch["exp.c.s1"];
+  const plan = c.evidence.find((e) => e.path === exps.c.plan);
+  assert.equal(plan.state, "changed");
+  assert.equal(c.keys.digestsMatch, false);
+  assert.ok(c.against.some((x) => x.includes("differs in the tree today")));
+  assert.equal(m.counts.fileCheck.changed, 1);
+  assert.equal(m.counts.fileCheck.missing, 1);
 });
 
-test("a pending claim is never shown as holding", () => {
-  const d = byHolon["d.pending"];
-  assert.equal(d.holdsNow, false);
-  assert.ok(d.problems.some((p) => p.includes("is pending")));
-  const text = renderText(model, select(model, { all: true }), { all: true });
-  const block = text.split("\n").find((l) => / d\.pending: /.test(l));
-  assert.match(block, /DOES NOT HOLD NOW/);
-  assert.doesNotMatch(block, /HOLDS, checked now/);
-  assert.ok(model.notCovered.certificateNotHolding.some((x) => x.id === "d.pending" && x.answer === "pending"));
-  const html = renderHtml(model);
-  const det = html.slice(html.indexOf("<strong>d.pending</strong>"), html.indexOf("</summary>", html.indexOf("<strong>d.pending</strong>")));
-  assert.match(det, /does not hold now/);
+test("a corrects link speaks against the statement it points at, beside it", () => {
+  const c = ch["exp.c.s1"];
+  assert.equal(c.keys.notCorrected, false);
+  assert.ok(c.against.some((x) => x.startsWith("exp.e.s1 corrects this")));
+  assert.equal(ch["exp.e.s1"].keys.notCorrected, true);
 });
 
-test("the checker not running means nothing holds", () => {
-  const m = build(root, { ran: false, why: "no checker", answers: {} });
-  assert.equal(m.counts.holdingNow, 0);
+test("a disputed comparison waits for a person and is shown", () => {
+  const d = ch["exp.d.s1"];
+  assert.equal(d.keys.notWaiting, false);
+  assert.equal(d.disputed.length, 1);
+  assert.match(keyWords(d), /WAITS for a person/);
+  assert.ok(renderHtml(m).includes("Objection: the result does not show it"));
 });
 
-test("the ordering rule: holds now, staked, CI gate, cited, record files, then id", () => {
-  const order = model.chains.map((c) => c.holon);
-  // holding first, by the keys; then those that do not hold
-  assert.deepEqual(order, ["a.staked", "f.gated", "g.three", "h.one", "p.price", "b.missing", "c.changed", "d.pending"]);
-  // g.three and h.one: neither staked nor gated; g.three is cited (G2_RESULTS.md in CLAIMS.tsv) and has more records
-  assert.equal(byHolon["g.three"].keys.cited, true);
-  assert.equal(byHolon["g.three"].keys.recordFiles, 3);
-  assert.equal(byHolon["h.one"].keys.recordFiles, 1);
-  assert.match(model.orderRule, /lexicographically/);
-  assert.match(renderText(model, select(model, {}), {}), /Order\. Chains are ordered lexicographically/);
+test("a harvested statement is never shown as a prediction, and met is shown as at most", () => {
+  for (const c of Object.values(ch)) assert.match(c.timing, /^harvested 2026-12-17, after the result of 2026-12-01: not a prediction$/);
+  const text = renderText(m, { all: true });
+  assert.doesNotMatch(text.replace(/not a prediction|none is a prediction/g, ""), /prediction/i);
+  assert.match(text, /met 4 at most/);
+  assert.match(renderText(m, { task: "T1" }), /Result: met \(at most\)/);
 });
 
-test("a price is read from its numbers, carried when value minus two standard errors is above the budget", () => {
-  const p = byHolon["p.price"];
-  assert.equal(p.claim.price.readsByNumbers, "carried");
-  assert.equal(p.holdsNow, true);
+test("the ordering rule, task by task", () => {
+  const t1 = m.sections[0].tasks.find((t) => t.id === "T1");
+  // a: nothing waiting, not corrected, measured, met before, agreed, numbers kept, digests match (tie background)
+  // b: met before, no agreement; c: corrected; d: waiting; e: open
+  assert.deepEqual(t1.chains.map((x) => x.chain.id), ["exp.a.s1", "exp.b.s1", "exp.e.s1", "exp.c.s1", "exp.d.s1"]);
+  assert.match(m.orderText, /lexicographically/);
+  const t2 = m.sections[0].tasks.find((t) => t.id === "T2");
+  assert.equal(t2.chains.length, 0);
+  assert.match(renderText(m, {}), /Nothing tied to it on record\./);
+  assert.equal(t1.rules.missed, 1);
+  assert.equal(t1.rules.met, 4);
 });
 
-test("filters, milestones and the separate count of closed campaigns without a row", () => {
-  assert.deepEqual(select(model, { task: "B4" }).map((c) => c.holon), ["a.staked", "f.gated"]);
-  assert.deepEqual(select(model, { task: "M4" }).map((c) => c.holon), ["a.staked", "f.gated"]);
-  assert.deepEqual(select(model, { task: "C9" }), []);
-  assert.deepEqual(select(model, { holon: "h.one" }).map((c) => c.holon), ["h.one"]);
-  assert.deepEqual(model.notCovered.closedCampaignsWithoutRow.map((c) => c.id), ["Z-1"]);
+test("a report the store never read is listed as not harvested yet, with no chain", () => {
+  assert.deepEqual(m.notHarvested.map((x) => x.path), ["c/NEW_RESULTS.md"]);
+  assert.ok(!Object.values(ch).some((c) => c.report && c.report.startsWith("c/NEW_RESULTS.md")));
 });
 
 test("the page makes no external request", () => {
-  const html = renderHtml(model);
+  const html = renderHtml(m);
   assert.doesNotMatch(html, /(src|href)=["']?(https?:)?\/\//i);
   assert.doesNotMatch(html, /@import|url\(/i);
-});
-
-test("exact decimals", () => {
-  assert.equal(fmt([-6, 294581]), "0.294581");
-  assert.equal(fmt([-9, 4789342]), "0.004789342");
-  assert.equal(fmt([0, 2]), "2");
-  assert.equal(fmt([-4, -7]), "-0.0007");
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

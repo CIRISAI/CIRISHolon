@@ -1,161 +1,48 @@
 {
- "spec": "ciris/study/0",
- "type": "statement",
- "id": "contact.f3a.g6.result.meet",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
- "held": "asserted",
- "kind": "fact",
- "field": "nature",
- "found": "2026-12-19T02:42:13-06:00",
- "says": "meetGen_kernel_eq, meetGen_one_to_one_iff, meet_kernel_eq, meet_one_to_one_iff, meet_transfer_only_identity (named meet_turns_only_undriven to draft 4), pairing_zmod, pairing_exists: any contact acting only on the meeting subspace of a pair in plane waves on 3 or more places sends some pair mode to two or more unless it is zero. Structural, not a turn statement; it does not measure the joint (M-JOINT-NOT-MEASURED stays with G7). Every staked declaration of rule MEET (7 of 7) is in lean/CIRISHolon/ContactTurn.lean built on this Mac with no sorry, the statement comparator reads each SAME against conformance/unify/f3a_runs/F3aSignatures.lean, each is pinned with the standard axioms only, and no checked counterexample is in the library. Rule MEET reads PROVED-AS-STATED, 1 of 2 runs.",
- "about": {
-  "what": "model",
-  "name": "the meeting contact of a pair as an operator on pair modes (meetGen_kernel_eq, meetGen_one_to_one_iff and companions)"
- },
- "when": "Run 1 of the stake's Lean runs, this Mac, Lean 4.14.0 with the pinned Mathlib prebuilt: lake env lean CIRISHolon/ContactTurn.lean and the generated audit, 2026-12-19 02:41:40 to 02:42:13 -0600 at f0f3f0a9 (ContactTurn.lean unchanged since cebe8bf5); gates G0 to G6 green at 09136d1d after amendment 1 (bbfbf283). Run 2, CI's job \"Object contract (Lean)\", is owed (needs the session lead's push): read 1 of 2. Written by the forward study from its own run; no person has reviewed the stake, the proofs or this result. The gate logs of 09136d1d are taken as generated, not re-checked.",
- "strength": "measured",
- "grounds": [
-  {
-   "role": "run",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "b097ba4c6eb6614ee978b6e3b23ad7466e6c821a4e1145e4717929d8e6401e2b"
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "contact.f3a.g6.result.meet",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T02:42:13-06:00",
+  "says": "meetGen_kernel_eq, meetGen_one_to_one_iff, meet_kernel_eq, meet_one_to_one_iff, meet_transfer_only_identity (named meet_turns_only_undriven to draft 4), pairing_zmod and pairing_exists: take any contact acting only on the meeting subspace, on 3 or more places. Unless it is zero, it sends some pair mode to two or more. All 7 are built, read SAME and are pinned. Rule MEET reads PROVED-AS-STATED, 1 of 2 runs. The result is structural, not a turn statement, and it does not measure the joint.",
+  "about": {
+    "what": "model",
+    "name": "the meeting contact of a pair as an operator on pair modes"
+  },
+  "when": "As for contact.f3a.g6.result.closed; unreviewed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b097ba4c6eb6614ee978b6e3b23ad7466e6c821a4e1145e4717929d8e6401e2b"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/read/READS.txt"
+      }
     },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/read/READS.txt"
-   },
-   "how": "per-declaration table: in library, G4 report, pin, counterexample search"
-  },
-  {
-   "role": "run",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "59c84daafe24cf18c0262a556c6710b0f8fce38984619b7b2727e5aea7769f63"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/READ_lean_run1.log"
-   },
-   "how": "run 1: lake env lean ContactTurn.lean and the generated audit with the G3 walk, 2026-12-19 02:41:40 to 02:42:13 -0600"
-  },
-  {
-   "role": "run",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "24d0c4f2c1e237966477a881d3107208e28b8e71efbee79be6182f0cd1588d37"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac lean/CIRISHolon/ContactTurn.lean"
-   },
-   "how": "the library file checked"
-  },
-  {
-   "role": "control",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "6fbb7d620e042e9d6f383029a87595cf4838bfaef67d027de1d343ed4edbc8b4"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/GATES_SUMMARY.log"
-   },
-   "how": "G0 to G6 green, every plant convicted (gate commit 09136d1d)"
-  },
-  {
-   "role": "control",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "a8f0cd6dc847c91998cda09ecccd6314e02e4e3cc8d6f93595e87743a5edf108"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G4_G5.log"
-   },
-   "how": "G4 comparator 54 SAME with 5 plants convicted; G5 presence with its plant"
-  },
-  {
-   "role": "control",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "f0e6489963dccca7e7a2ff4f93e6fa106c457c94e809c23caf8ae8cb379d1dfa"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G2_G3.log"
-   },
-   "how": "G2 audit and G3 walk after amendment 1"
-  },
-  {
-   "role": "control",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "3eb7146d86b9dd7b7294e731c4fa284ea24eca9926f98b4d94911a75627e9e40"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G2_plant.log"
-   },
-   "how": "G2 plant convicted"
-  },
-  {
-   "role": "control",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "1e6642e1c7a4393edd4890fb95e6eec0d816439a4eef4115bea43d97e0e84cf4"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G1_true_proofs.log"
-   },
-   "how": "G1 plants with the true proofs"
-  },
-  {
-   "role": "control",
-   "ref": {
-    "file": {
-     "alg": "sha-256",
-     "value": "3d22a12b88f1438b20330a0fc62f5512a81aa5915743ca27f028aba9071e339f"
-    },
-    "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G1_refutations.log"
-   },
-   "how": "G1 refutations and failing twins"
-  }
- ],
- "wrong_if": "CI's Lean job (run 2) fails to build ContactTurn.lean or the audit with these pins, or a checked counterexample to a staked declaration of MEET is found.",
- "numbers": [
-  {
-   "name": "staked declarations of the rule in the library, G4 SAME and pinned",
-   "value": "7",
-   "unit": "declarations",
-   "out_of": "7"
-  },
-  {
-   "name": "exit of lake env lean CIRISHolon/ContactTurn.lean",
-   "value": "0",
-   "unit": "exit code"
-  },
-  {
-   "name": "sorry warnings in ContactTurn.lean",
-   "value": "0",
-   "unit": "warnings"
-  },
-  {
-   "name": "AUDIT FAILURE lines in the generated audit",
-   "value": "0",
-   "unit": "lines"
-  },
-  {
-   "name": "pins in the generated audit",
-   "value": "53",
-   "unit": "declarations"
-  },
-  {
-   "name": "checked counterexamples in the library",
-   "value": "0",
-   "unit": "declarations"
-  },
-  {
-   "name": "runs made of those planned for the Lean rules",
-   "value": "1",
-   "unit": "runs",
-   "out_of": "2"
-  }
- ],
- "native": {
-  "id": "F3a rule MEET"
- }
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1e6642e1c7a4393edd4890fb95e6eec0d816439a4eef4115bea43d97e0e84cf4"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G1_true_proofs.log"
+      }
+    }
+  ],
+  "wrong_if": "Run 2 fails, or a checked counterexample at card X >= 3 is found.",
+  "numbers": [
+    {
+      "name": "staked declarations in the library, SAME and pinned",
+      "value": "7",
+      "unit": "declarations",
+      "out_of": "7"
+    }
+  ]
 }

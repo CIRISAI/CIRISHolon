@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "the test of Remark 2.34 (Registered checks of the instrument)"
  },
- "when": "WHAT: CELL-BEAT-3 stake: the wall held by a pump equal to the turn, read at the standing strengths and in the limit of small strength, against the record's cells. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: CELL_BEAT3_STAKE (frozen 2026-12-13 at a89f1a00, not read). Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 778; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: CELL-BEAT-3 stake: the wall held by a pump equal to the turn, read at the standing strengths and in the limit of small strength, against the record's cells. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: CELL_BEAT3_STAKE (frozen 2026-12-13 at a89f1a00, not read). Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 778; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 778, {#rem:2.34}"
     }

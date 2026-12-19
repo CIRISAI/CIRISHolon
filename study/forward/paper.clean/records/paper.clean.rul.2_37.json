@@ -12,14 +12,14 @@
   "what": "model",
   "name": "Ruling 2.37 (The first frame's fill)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 866, draft for the research lead of 2026-12-19, not posted. 10 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 866, draft for the research lead of 2026-12-19, not posted. 10 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). A value the research lead ruled. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 866, {#rul:2.37}"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "fill_ruled, line 1249 (theorem)"
     }
@@ -43,7 +43,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "write_rule, line 508 (theorem)"
     }
@@ -55,7 +55,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "one_frame_writes_a_third, line 514 (theorem)"
     }
@@ -67,7 +67,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "massive_iff_turns, line 894 (theorem)"
     }
@@ -79,7 +79,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/RipplesWrite.lean",
      "at": "tier_beat, line 48 (theorem)"
     }
@@ -91,7 +91,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/RipplesWrite.lean",
      "at": "whole_below, line 53 (theorem)"
     }
@@ -103,7 +103,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/RipplesWrite.lean",
      "at": "held_iff, line 60 (theorem)"
     }
@@ -115,7 +115,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/RipplesWrite.lean",
      "at": "frame_nine, line 73 (theorem)"
     }
@@ -127,7 +127,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/FirstFillRate.lean",
      "at": "write_whole_at_nine, line 59 (theorem)"
     }
@@ -139,7 +139,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/EndToEnd.lean",
      "at": "Ruled, line 277 (structure)"
     }
@@ -151,7 +151,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/omega/FIRST_FILL_RATE_NOTE.md",
      "at": "the document"
     }
@@ -163,7 +163,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "conformance/omega/RIPPLES_WRITE_NOTE.md",
      "at": "the document"
     }

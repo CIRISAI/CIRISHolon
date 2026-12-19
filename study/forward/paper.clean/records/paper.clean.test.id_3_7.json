@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.7 (The rule is the neutrino masses)"
  },
- "when": "WHAT: the rule's rows read on the beat, and the link m_1 = ρ_Λ^1/4. CONFIRMS: the rule's three rows, read on the beat where the three patterns move at 1, 0.119 and 1/3 along the read, give the masses 1, 4 and 12 + 6√3 over the lightest, and m_1 = ρ_Λ^(1/4) (Predictions 5.1 to 5.4). KILLS: the rows read on the beat give masses over the lightest other than 1, 4 and 12 + 6√3 beyond their error, or a measurement that kills Prediction 5.1 or 5.4. DECIDED BY: the rule's rows on the beat. REGISTERED: the rows are not registered; NU-GAPS-1 (frozen 2026-12-06, not read) registers the gap ratio, Prediction 5.1. Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 971; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
+ "when": "WHAT: the rule's rows read on the beat, and the link m_1 = ρ_Λ^1/4. CONFIRMS: the rule's three rows, read on the beat where the three patterns move at 1, 0.119 and 1/3 along the read, give the masses 1, 4 and 12 + 6√3 over the lightest, and m_1 = ρ_Λ^(1/4) (Predictions 5.1 to 5.4). KILLS: the rows read on the beat give masses over the lightest other than 1, 4 and 12 + 6√3 beyond their error, or a measurement that kills Prediction 5.1 or 5.4. DECIDED BY: the rule's rows on the beat. REGISTERED: the rows are not registered; NU-GAPS-1 (frozen 2026-12-06, not read) registers the gap ratio, Prediction 5.1. Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 971; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 971, {#id:3.7}"
     }

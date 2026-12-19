@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.4 (Sixteen is a generation)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 947, draft for the research lead of 2026-12-19, not posted. The test that decides it: the map of observables. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 947, draft for the research lead of 2026-12-19, not posted. The test that decides it: the map of observables. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 947, {#id:3.4}"
     }

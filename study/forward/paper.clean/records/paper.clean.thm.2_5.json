@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.5 (Speed bound)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 58212fc0, line 357, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 003a1aa3, line 357, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 357, {#thm:2.5}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "58212fc0ffbd8b5e79bdb16eb1d30528d5cb7ccf",
+     "commit": "003a1aa3119c11a6b5a9ad440654a1839111cfd6",
      "path": "lean/CIRISHolon/OffsetWalk.lean",
      "at": "speed_bound, line 139 (theorem)"
     }

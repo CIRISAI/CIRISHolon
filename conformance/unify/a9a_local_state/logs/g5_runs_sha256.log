@@ -1,0 +1,5 @@
+# the second instrument's own runs (its RETURN.md, copied unchanged to enumerate_RETURN.md): sha256 of its outputs
+runA e9252569d87ca366c518d28641b1d7187e52a13b2f18ca444fcc42a7bcc744de
+runB e9252569d87ca366c518d28641b1d7187e52a13b2f18ca444fcc42a7bcc744de
+runC e9252569d87ca366c518d28641b1d7187e52a13b2f18ca444fcc42a7bcc744de
+this pass, run 1 (as written, Node v26.3.0): e9252569d87ca366c518d28641b1d7187e52a13b2f18ca444fcc42a7bcc744de

@@ -1,0 +1,26 @@
+# amendment 1 (conformance/unify/A9A_LOCAL_STATE_AMEND1.md, commit 18811d81) plants, run as it says, 2026-12-19 04:02:54 -0600
+# rule (amendment section 2): a numeric plant is convicted when G5's exact value at its entry, at (4/5, 3/5), differs from the asserted value; it FAILS if G5's value equals the asserted one, or if G5 cannot compute the entry.
+# G5 = enumerate.mjs (sha256 cccfd1511bcdfb4fe3ccc2e712ec18cc77c3a2c53be07bd9bb933a8793081ba2), output logs/g5_enumerate_run1.json. Its turns are (3/5, 4/5) and pi/2, not (4/5, 3/5); its three-occupant states are the parity witnesses and one seed, never the amendment's witnesses; it reports HS distances, reader-record diagonals and hashes, never a matrix entry. So it computes none of the 21 entries.
+P-HW-ON: NOT CONVICTED (G5 cannot compute the entry)
+P-HW-ALL: NOT CONVICTED (G5 cannot compute the entry)
+P-HSW-SPIN: NOT CONVICTED (G5 cannot compute the entry)
+P-HSW-ON: NOT CONVICTED (G5 cannot compute the entry)
+P-HSW-ALL: NOT CONVICTED (G5 cannot compute the entry)
+P-SWL-SPIN-P: NOT CONVICTED (G5 cannot compute the entry)
+P-SWL-SPIN-M: NOT CONVICTED (G5 cannot compute the entry)
+P-SWL-ON-P: NOT CONVICTED (G5 cannot compute the entry)
+P-SWL-ON-M: NOT CONVICTED (G5 cannot compute the entry)
+P-SWL-ALL-P: NOT CONVICTED (G5 cannot compute the entry)
+P-SWL-ALL-M: NOT CONVICTED (G5 cannot compute the entry)
+P-JTS-SPIN-P: NOT CONVICTED (G5 cannot compute the entry)
+P-JTS-SPIN-M: NOT CONVICTED (G5 cannot compute the entry)
+P-JTS-ON-P: NOT CONVICTED (G5 cannot compute the entry)
+P-JTS-ON-M: NOT CONVICTED (G5 cannot compute the entry)
+P-JTS-ALL-P: NOT CONVICTED (G5 cannot compute the entry)
+P-JTS-ALL-M: NOT CONVICTED (G5 cannot compute the entry)
+P-JTW-ON-P: NOT CONVICTED (G5 cannot compute the entry)
+P-JTW-ON-M: NOT CONVICTED (G5 cannot compute the entry)
+P-JTW-ALL-P: NOT CONVICTED (G5 cannot compute the entry)
+P-JTW-ALL-M: NOT CONVICTED (G5 cannot compute the entry)
+Lean plants (plants_amend1/PlantsAmend1.lean, logs/amend1_lean_plants.log): exit 0, no message: plant_HSW_spin_convicted, plant_SWL_spin_convicted, plant_JTS_spin_convicted hold and their three #guard_msgs blocks pass: convicted on the arithmetic at pi/12. By the amendment each counts on the operator only when its numeric twin is convicted by G5: not, so they cover no instance.
+NUMERIC PLANTS: 0 of 21 convicted

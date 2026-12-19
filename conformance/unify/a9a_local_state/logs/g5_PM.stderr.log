@@ -1,0 +1,66 @@
+# plant P-M: node plants_g5/enumerate_PM.mjs (enumerate.mjs with the exchange sign dropped: the minus projector built unsigned, i.e. counted as orbits) start 2026-12-19 03:56:39 -0600
+ranks
+rank section 1 1
+rank section 2 2
+rank section 2 1,1
+rank section 3 3
+rank section 3 2,1
+rank section 3 1,1,1
+rank section 4 4
+rank section 4 3,1
+rank section 4 2,2
+rank section 4 2,1,1
+rank section 4 1,1,1,1
+single cos3/5 sin4/5 spin
+single cos3/5 sin4/5 walkOn
+single cos3/5 sin4/5 walkAll
+single cos3/5 sin4/5 siteDegenerate
+single theta=pi/2 spin
+single theta=pi/2 walkOn
+single theta=pi/2 walkAll
+single theta=pi/2 siteDegenerate
+three occupants spin
+   witness_even_plus perWalker done
+   witness_even_plus perSite done
+   witness_odd_plus perWalker done
+   witness_odd_plus perSite done
+   seed_plus perWalker done
+   seed_plus perSite done
+   witness_even_minus perWalker done
+   witness_even_minus perSite done
+   witness_odd_minus perWalker done
+   witness_odd_minus perSite done
+   seed_minus perWalker done
+   seed_minus perSite done
+three occupants walkOn
+   seed_plus perWalker done
+   seed_plus perSite done
+   seed_minus perWalker done
+   seed_minus perSite done
+three occupants walkAll
+   witness_even_plus perWalker done
+   witness_even_plus perSite done
+   witness_odd_plus perWalker done
+   witness_odd_plus perSite done
+   seed_plus perWalker done
+   seed_plus perSite done
+   witness_even_minus perWalker done
+   witness_even_minus perSite done
+   witness_odd_minus perWalker done
+   witness_odd_minus perSite done
+   seed_minus perWalker done
+   seed_minus perSite done
+three occupants siteDegenerate
+   witness_even_plus perWalker done
+   witness_even_plus perSite done
+   witness_odd_plus perWalker done
+   witness_odd_plus perSite done
+   seed_plus perWalker done
+   seed_plus perSite done
+   witness_even_minus perWalker done
+   witness_even_minus perSite done
+   witness_odd_minus perWalker done
+   witness_odd_minus perSite done
+   seed_minus perWalker done
+   seed_minus perSite done
+# exit 0 end 2026-12-19 04:01:05 -0600 wall 266 s

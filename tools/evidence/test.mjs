@@ -12,6 +12,7 @@ import { build, renderText, renderHtml, keyWords } from "./chains.mjs";
 import { picture } from "./picture.mjs";
 import { buildClusters, numberKey } from "./clusters.mjs";
 import { weighLeg, tiesOf } from "./legs.mjs";
+import { buildTask, renderTask } from "./task.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
 import { buildShort, renderShort, renderStep, parseTheorem } from "./short.mjs";
 import { load, qTask, qRecord, qFile, qTheorem, qFalls, qOrphans, qSince, counts, writeGraph, tTask, tRecord, tFile, tTheorem, tFalls, tOrphans, tSince } from "./graph.mjs";
@@ -542,6 +543,37 @@ test("legs: what is tied to a claim counts, against links count against, backgro
   assert.equal(weighLeg({ ...D, ties: { ...T, against: [] } }).colour, "thick green");
   assert.equal(weighLeg(D).colour, "red");
   assert.match(weighLeg({ ...D, ties: T }).has.ties.theorems + "", /1/);
+});
+
+test("--task: a task with no claim shows its forward plan by level, planned not run, and the lessons its stake registers", () => {
+  const ttree = path.join(root, "tasktree");
+  w(path.join(ttree, "conformance/x/LOCAL_STATE_STAKE.md"), "# Local state stake\n\n## LESSONS REGISTERED\n\n| M-LONE-READ-FOR-A-JOINT | ... |\n| M-READER-LEFT-OUT | ... |\n\nJudged not to apply: M-PLANT-SECTOR (no plant).\n\n## Gates\n");
+  w(path.join(ttree, "lean/CIRISHolon/Loc.lean"), "theorem fixed (x : Nat) : x = x := rfl\n");
+  const place = (p, at = "line 1") => ({ place: { repo: "r", commit: "c", path: p, at } });
+  const E = "found.a9a.local_state";
+  const recs = [
+    { type: "statement", id: `${E}.goal`, kind: "question", says: "What fixes the local state?", about: { what: "model", name: "q" }, when: "x", strength: "open", grounds: [{ role: "source", ref: place("conformance/x/LOCAL_STATE_STAKE.md") }], _experiment: E },
+    { type: "statement", id: `${E}.choice1`, kind: "choice", says: "L = 6", about: { what: "method", name: "c" }, when: "x", grounds: [{ role: "source", ref: place("conformance/x/LOCAL_STATE_STAKE.md") }], _experiment: E },
+    { type: "statement", id: `${E}.thm`, kind: "proof", says: "fixed", about: { what: "model", name: "Loc.fixed" }, when: "x", strength: "proved", grounds: [{ role: "proof", ref: place("lean/CIRISHolon/Loc.lean", "fixed, line 1") }], _experiment: E },
+    { type: "statement", id: "old.s1", kind: "fact", says: "an old run", about: { what: "model", name: "o" }, when: "x", strength: "measured", grounds: [{ role: "run", ref: { file: { alg: "sha-256", value: "ab" } } }] },
+    { type: "use", id: `${E}.use1`, statement: { record: "old.s1" }, task: "CIRISHolon GANTT.md A9a: fix the local state", role: "premise", why: "x", _experiment: E },
+    { type: "comparison", id: "old.s1.vs.r", statement: { record: "old.s1" }, sealed: "before", match: "met", clause: "r" },
+  ];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const q = buildTask({ m, t: "A9a", tree: ttree, config: { clusters: { lean_dir: "lean/CIRISHolon" } } });
+  assert.equal(q.statements, 4);
+  assert.equal(q.viaExperiment, 3);
+  assert.deepEqual(q.level.claim.map((x) => x.id), [`${E}.goal`]);
+  assert.equal(q.level.proof[0].theorems[0].at, "lean/CIRISHolon/Loc.lean:1");
+  assert.equal(q.level.evidence[0].comparisons[0].match, "met");
+  assert.equal(q.experiments[0].state, "planned, not run");
+  assert.deepEqual(q.experiments[0].lessons.ids, ["M-LONE-READ-FOR-A-JOINT", "M-READER-LEFT-OUT"]);
+  assert.deepEqual(q.experiments[0].lessons.notApplying, ["M-PLANT-SECTOR"]);
+  const t = renderTask(q).join("\n");
+  assert.match(t, /no steelman claim is tied/);
+  assert.match(t, /planned, not run/);
+  assert.match(t, /ties to 2 lessons registered/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

@@ -7,6 +7,7 @@
 // own row, the statements tied to it, comparisons met (at most) and missed, and what waits for a person.
 // It ranks nothing and judges nothing. Names of the plan's special lines are config (path in config.json).
 import fs from "node:fs";
+import { taskIndex, tiedStatements } from "./task.mjs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
@@ -235,8 +236,10 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
     const r = own ? { standing: own.standing, source: `${cfg.reevaluation} ${reevalDate || ""}`.trim() } : parent && parent.task !== id ? { standing: parent.standing, source: `${cfg.reevaluation}, task ${parent.task}`, inherited: true } : null;
     return { reeval: r, row, words: r ? r.standing + (r.inherited ? ` (${parent.task}'s)` : "") : row ? `${row} (plan row)` : "not re-evaluated", differ: r && row && r.standing !== row && !r.inherited ? `re-evaluation ${r.standing}, plan row ${row}` : null };
   };
+  const TI = m ? taskIndex(m) : null;
   const graphOf = (ids) => {
-    let st = 0, met = 0, missed = 0, waits = 0;
+    let st = 0, met = 0, missed = 0, waits = 0, forward = 0;
+    if (TI) for (const id of ids) { const x = tiedStatements(m, id, TI); forward += x.viaExperiment.length; st += x.viaExperiment.length; }
     for (const id of ids) {
       if (!ix) continue;
       const uses = ix.inn.get(`task:${id}`) || [];
@@ -245,7 +248,7 @@ export function buildPath({ tree, ix, config, forward, milestone, overrides = nu
       for (const s of stmts) { const c = m.chains[s]; if (!c) continue; for (const k of c.comparisons) { if (k.match === "met") met++; if (k.match === "missed") missed++; } if (c.disputed.length) waits++; }
       waits += (m._g.disputed.byTask.get(id) || []).length;
     }
-    return { statements: st, met, missed, waits };
+    return { statements: st, met, missed, waits, inForwardPlans: forward };
   };
   const task = (id) => ({ id, layer: Ly.layer.get(id), requires: P.node.get(id).req.slice().sort(byId), conditional: P.node.get(id).conditional, title: P.node.get(id).title, line: P.node.get(id).line, standing: standingOf(id), graph: graphOf([id]) });
   const layersOut = Ly.byLayer.map((ids, i) => {

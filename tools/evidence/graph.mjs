@@ -4,7 +4,7 @@
 //   node tools/evidence/graph.mjs [--forward DIR] [--store DIR] [--tree DIR] [--config FILE] [--no-write] [--json] QUERY
 //
 // QUERY is one of:
-//   --task ID          what is on record for a task: statements by role, comparisons, what is against,
+//   --task ID          everything tied to a task by level (claim, proof, evidence, experiments); a forward plan whose every use names the task brings all its records; a stake not frozen is "planned, not run"
 //                      what waits for a person, the experiments
 //   --record ID        what it rests on and what rests on it (any depth), its links, the tasks it serves
 //   --file PATH        every record that names the file, and whether its bytes still match
@@ -37,6 +37,7 @@ import { buildShort, renderShort, renderStep } from "./short.mjs";
 import { buildPath, renderPath } from "./path.mjs";
 import { picture, claimsFrom, writePicture } from "./picture.mjs";
 import { buildLegs, renderWeak } from "./legs.mjs";
+import { buildTask, renderTask } from "./task.mjs";
 import { buildClusters, renderClusters, renderCluster, writeLinks, findClaim, drill, renderDrill, LEVELS } from "./clusters.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -475,7 +476,11 @@ function main(argv) {
   const { m, E, ix } = load({ store, forward, tree, config });
   if (o.write && forward) writeGraph(path.join(forward, config.graph_file || "graph.jsonl"), E);
   let q, t;
-  if (o.q === "task") { q = qTask(ix, o.arg); t = tTask; }
+  if (o.q === "task") {
+    let legs = null;
+    try { const v = buildPath({ tree, ix, config, forward }); if (!v.missing) legs = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { legs = null; }
+    q = { ...buildTask({ m, t: o.arg, tree, config, legs }), ties: qTask(ix, o.arg) }; t = (_ix, x) => renderTask(x);
+  }
   else if (o.q === "record") { q = qRecord(ix, o.arg); t = tRecord; }
   else if (o.q === "file") { q = qFile(ix, { file: o.arg }); t = tFile; }
   else if (o.q === "digest") { q = qFile(ix, { digest: o.arg }); t = tFile; }

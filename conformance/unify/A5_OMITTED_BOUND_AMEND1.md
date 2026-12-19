@@ -50,3 +50,21 @@ The first try of every instrument except the second (logs committed with the ins
    computed and is read as not passing the preflight of 5.2, named with its reason (N = 4, 5 at L = 8).
 
 Nothing else changes: no rule, answer, bar, plant value or box set beyond the three items above.
+
+## Audit form (added to bring this file to `Audit/prereg_audit.py`; no content changed)
+
+The lines below restate, in the form the repository's audit reads, what the text above already says.
+
+witness: none (item 1, G-COPY: a comparison made by `a5_gates.mjs` against `pairBasis`; no theorem)
+witness: none (item 2, G-JOINT: a provenance read of run identifiers; no theorem)
+witness: none (item 3, held-out preflight: a reading of the guard of `pair_depth.mjs:113`; no theorem)
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR.
+- M-PLANT-OBS: item 2 is a plant that could not be built as staked; it is rebuilt for this instrument (a second
+  `pairReturn` call with the same arguments) and the conviction is unchanged.
+- M-PLANT-SECTOR: see the plants line below.
+
+plants: item 2's G-JOINT plant is nonzero in the sector it acts on: the gate reads provenance, not values, and the
+planted record's components 7-9 come from a second `pairReturn` call that carries its own run identifier, so the record
+carries two. The gate fails if the planted record does not flag two run identifiers (item 2). G-COPY's plant (`|Q|/2`)
+is not changed by this amendment; it gave 0.128502 against 0.129987 when seen. No plant is added or moved.

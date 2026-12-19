@@ -16,8 +16,10 @@ What is here, and what is not:
 * `dominate`: an entrywise larger nonnegative map gives a larger bound (the count majorant).
 * `product_mono`, `return_bound_mono`: the depth product `(2T)^(2d+2) ∏ h_j² / (2d+2)!` capped at 2
   does not decrease when each `h_j` is replaced by a larger `ĥ_j`.
-* `nine_from_one`: the nine components share one base number times `1`, `12 beats`, `(12 beats)²`;
-  the joint release `every component ≤ ε` is decided by the second-derivative one.
+* `nine_from_one`: the nine components are one base `c = B + tail` times `1`, `12 beats`,
+  `(12 beats)²` (as `collective_boxes.mjs:72` forms them); the release over `r` is decided by
+  the second-derivative one. It joins over `r` only, not over the three Pauli readers.
+* `first_trial_le`: a Schur count bound is never below the enumerated six-trial `h_j`.
 * NOT here: the Duhamel inequality (omitted contribution ≤ the depth product), the claim that the
   labelled majorant dominates the kernel's transfer norm, and the closed-form count functions
   themselves. Those are argued in `RCA_PAIR_RETURN1_RESULTS.md:45-84` (taken as generated) and
@@ -91,18 +93,38 @@ theorem return_bound_mono (T : ℝ) (d : ℕ) (h hhat : ℕ → ℝ)
 where
   pow_nonneg_of_even_exponent (a : ℝ) {n : ℕ} (he : Even n) : 0 ≤ a^n := he.pow_nonneg a
 
-/-- The nine components: one base `b` times `m^r`, `r = 0, 1, 2`, `m = 12 beats ≥ 1`, plus a
-    common tail. All nine are within `ε` iff the `r = 2` one is. -/
-theorem nine_from_one (b tail m ε : ℝ) (hb : 0 ≤ b) (hm : 1 ≤ m) :
-    (b + tail ≤ ε ∧ b*m + tail ≤ ε ∧ b*m^2 + tail ≤ ε) ↔ b*m^2 + tail ≤ ε := by
+/-- The nine components, joined over the derivative order `r` ONLY: the code forms each as one
+    base `c = B + tail` (`B` the sampled truncation sum, `tail` the population tail) times `m^r`,
+    `r = 0, 1, 2`, `m = 12 beats ≥ 1` (`engine/kernel/collective_boxes.mjs:72`,
+    `engine/kernel/collective.mjs:324`). All three orders are within `ε` iff the `r = 2` one is.
+    The three Pauli readers at one `r` share that same number; this theorem says nothing about
+    their joint (the Bloch vector). -/
+theorem nine_from_one (c m ε : ℝ) (hc : 0 ≤ c) (hm : 1 ≤ m) :
+    (c ≤ ε ∧ c*m ≤ ε ∧ c*m^2 ≤ ε) ↔ c*m^2 ≤ ε := by
   constructor
   · exact fun h => h.2.2
   · intro h
-    have h1 : b ≤ b*m := le_mul_of_one_le_right hb hm
-    have h2 : b*m ≤ b*m^2 := by
+    have h1 : c ≤ c*m := le_mul_of_one_le_right hc hm
+    have h2 : c*m ≤ c*m^2 := by
       rw [pow_two, ← mul_assoc]
-      exact le_mul_of_one_le_right (mul_nonneg hb (by linarith)) hm
+      exact le_mul_of_one_le_right (mul_nonneg hc (by linarith)) hm
     exact ⟨by linarith, by linarith, h⟩
+
+/-- The ordering against the enumerated six-trial bound. `engine/kernel/pair_depth.mjs:58-66`
+    starts its trials at the all-ones vector, so its `h_j²` is at most `max_i (Mᵀ M 1)_i`. That
+    first trial is at most `R C` whenever every row sum of `M` is at most `R ≥ 0` and every
+    column sum at most `C`. So a Schur count bound `sqrt (R C)` with `R`, `C` upper bounds on the
+    sums of the enumerated majorant is never below the enumerated `h_j`, at every `j`. -/
+theorem first_trial_le {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (M : κ → ι → ℝ) (R C : ℝ)
+    (nonneg : ∀ k i, 0 ≤ M k i) (hR : 0 ≤ R)
+    (rows : ∀ k, ∑ i, M k i ≤ R)
+    (cols : ∀ i, ∑ k, M k i ≤ C) (i : ι) :
+    ∑ k, M k i * (∑ l, M k l) ≤ R * C := by
+  calc ∑ k, M k i * (∑ l, M k l) ≤ ∑ k, M k i * R :=
+        sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (rows k) (nonneg k i)
+    _ = R * ∑ k, M k i := by rw [← sum_mul]; ring
+    _ ≤ R * C := mul_le_mul_of_nonneg_left (cols i) hR
 
 end
 end CIRISHolon.A5OmittedBound
@@ -112,3 +134,4 @@ end CIRISHolon.A5OmittedBound
 #print axioms CIRISHolon.A5OmittedBound.product_mono
 #print axioms CIRISHolon.A5OmittedBound.return_bound_mono
 #print axioms CIRISHolon.A5OmittedBound.nine_from_one
+#print axioms CIRISHolon.A5OmittedBound.first_trial_le

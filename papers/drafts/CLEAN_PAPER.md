@@ -154,7 +154,7 @@ $$|\nabla \omega|^2 = \frac{(s_1 c_2 c_3)^2 + (c_1 s_2 c_3)^2 + (c_1 c_2 s_3)^2}
 The group speed is at most one in every direction.
 <!-- {#thm:2.5} lean: OffsetWalk.speed_bound -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.17).
 
 **Theorem 2.6 (Thirds make the whole only on one kept reader).** ✓ A quarter turn of the reader writes one bit:
 $\langle r_1(\pi/4), r_{-1}(\pi/4) \rangle = 0$. Three turns of $\pi/12$ are the quarter turn, on one kept reader. On a
@@ -186,13 +186,13 @@ along the read's axis.
 sends $(R_\theta T)^{-1}$ to $T R_\theta$: it turns "travel then read" into "read then travel".
 <!-- {#thm:2.9} lean: WalkCPT.antiparticle_frame_walk -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.21).
 
 **Theorem 2.10 (The corners are still).** ✓ At each corner momentum $k(b)$ the frame acts as a sign $\pm 1$ with no turn.
 The eight corners of the zone are the frame's still points.
 <!-- {#thm:2.10} lean: NuWeakRead.corner_frame; uses: def:1.13 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.22).
 
 **Theorem 2.11 (Sixteen).** ✓ Exactly 16 of the 32 words are allowed. For each value of $w_1$ the allowed words number
 $1, 3, 3, 1$ by step count $m = 0, 1, 2, 3$. Over the allowed words $\sum 6Q = 0$, $\sum 12Y = 0$, $\sum (12Y)^3 = 0$,
@@ -216,7 +216,7 @@ $\sum_{T_3 \neq 0} 12Y = 0$, and every other anomaly sum is zero.
 the $16$ and its conjugate, $E_6$ on the $27$ and its conjugate. Each holds a generation.
 <!-- {#thm:2.14} lean: EndToEndGroup.link_gauge_group -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.26).
 
 **Theorem 2.15 (The price's coefficient).** ✓ The seven corners' exact weight is $-4 + 4/9 = -32/9$; with $3/2$ it gives
 $\tfrac32 \cdot \tfrac{32}{9} = \tfrac{16}{3}$ and $\tfrac{16/3}{24\pi^2} = \tfrac{2}{9\pi^2}$; and
@@ -248,7 +248,7 @@ frame-boundary schedule stays in one class, stationary mixing requires distinct 
 heavy-doublet forms give zero three-family CP.
 <!-- {#thm:2.18} lean: RelationalEndToEnd.relational_closure_witness, RelationalEndToEnd.cyclic_invariant, RelationalEndToEnd.cyclic_minimal, RelationalEndToEnd.cyclic_reversible, RelationalEndToEnd.polar_link_covariant, RelationalEndToEnd.frame_boundary_schedule_one_class, RelationalEndToEnd.stationary_mixing_requires_distinct_reductions, RelationalEndToEnd.rank_one_no_CP, RelationalEndToEnd.heavyDoublet_comm_det -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.30).
 
 **Theorem 2.19 (Interior strata).** ✓ In every frame, steps 1 and 4 sit at sites with one odd coordinate and steps 2 and
 3 at sites with two: edge middles and face middles.
@@ -281,7 +281,7 @@ most $\epsilon_{\text{rip}}$ equals $1.88 \times 10^{-4}$: one strength cannot s
 $K_\lambda(k)$ is zero if and only if $\cos k_a = 1$ for each $a$: at the origin and nowhere else.
 <!-- {#thm:2.23} lean: CompoundKeep.Kb_zero_iff -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.35).
 
 **Theorem 2.24 (A longitudinal link keeps the spectrum).** ✓ For $g$ with no zero entry, let $D_g = \operatorname{diag}(g)$
 and $\tilde M = D_g M D_g^{-1}$. Then $\det(z - \tilde W \tilde R) = \det(z - W R)$ for all $z$.
@@ -319,23 +319,23 @@ the walk's travel, at $N = 1, 2, 3$, the kept beat leaves the retained view diff
 holds for site readers.
 <!-- {#thm:2.27} lean: LocalState.walker_kept_not_divisible_walk, LocalState.site_kept_not_divisible_walk; uses: def:1.9 -->
 
-Proof: formally verified (Appendix F); one witness for each statement.
+Proof: formally verified (F.39); one witness for each statement.
 
 **Theorem 2.28 (Shared readers).** ✓ Readers shared at a site leave the set in a state private readers do not.
 <!-- {#thm:2.28} lean: LocalState.site_walk_not_lone; uses: def:1.9 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.40).
 
 **Theorem 2.29 (Three see what pairs do not).** ✓ Three occupants have two states with the same pairs whose readers hold
 different records.
 <!-- {#thm:2.29} lean: LocalState.walker_joint_triple_sees, LocalState.site_joint_triple_sees; uses: def:1.9 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.41).
 
 **Proposition 2.30 (The per-walker beat).** ✓ For every travel, the per-walker beat is the lone walker's, repeated.
 <!-- {#prop:2.30} lean: LocalState.walker_walk_is_lone; uses: def:1.9 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.42).
 
 **Computation C.1 (The local state, A9a).** ◇ All 31 owed statements are proved as stated, every gate green and every
 plant convicted. These are existence statements at $\pi/12$ on a three-site ring model, each with one witness; nothing is
@@ -348,7 +348,7 @@ statements are proved, at $N = 2$, at $N = 3$, and for every $N \le 3$, with the
 rule's answer changed.
 <!-- {#thm:2.31} lean: LocalState.walker_kept_not_divisible_minus_two, LocalState.walker_kept_not_divisible_minus_three, LocalState.walker_kept_not_divisible_le, LocalState.walker_minus_two_fine_sizes; uses: thm:2.27 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.43).
 
 ### 2.3 Read
 
@@ -411,7 +411,7 @@ Top speed is light rests on Theorems 2.1 and 2.5 under Identification 3.1 (two l
 isospins and hypercharges, with multiplicity.
 <!-- {#thm:4.1} lean: Forced.forced_is_generation; uses: thm:2.11, def:1.12 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.49).
 
 **Theorem 4.2 (The adjoint order is antimatter's step order).** ✓ For every travel $T$ with adjoint $T^\dagger$ and every
 read $R$, $\langle R T v, w \rangle = \langle v, T^\dagger R w \rangle$: $(RT)^\dagger = T^\dagger R$. The walk's CPT map
@@ -423,7 +423,7 @@ keeps the travel.
 **Theorem 4.3 (Shares by step order).** ✓ The antiparticle's frame takes the shares in the opposite step order.
 <!-- {#thm:4.3} lean: Locks.antiparticle_frame; uses: thm:4.2 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.51).
 
 Two more rest on checked theorems and carry readings. The three directions are alike on the beat (Theorem 2.3; class
 theory). Of 132 groups 4 are consistent and hold a generation (Theorem 2.14), and:
@@ -432,7 +432,7 @@ theory). Of 132 groups 4 are consistent and hold a generation (Theorem 2.14), an
 Model generation is the forced one.
 <!-- {#thm:4.4} lean: Forced.reading_forced_sm; uses: thm:4.1, thm:2.14 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.52).
 
 **SO(10), task A12.** Every rule of SO10-FORCED-1 reads its staked answer, and each of the 10 owed statements is proved
 as stated. It is a proof check of answers seen before the freeze, not forward evidence.
@@ -445,14 +445,14 @@ Baez and Huerta's and Wilczek and Zee's code, and the code alone fixes the fifth
 one-to-one matching of the walk's sixteen states to the code's first four bits.
 <!-- {#thm:4.5} lean: SO10Forced.prefix_independent, SO10Forced.prefix_generation_one; uses: def:1.12 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.53).
 
 **Theorem 4.6 (2,592 matchings).** ✓ The charges leave 2,592 matchings of the $16!$: every reshuffling of states of equal
 charge. Each puts the fifth bit at the walk's quasi-energy with the record's orientation. The charges do not fix the
 matching.
 <!-- {#thm:4.6} lean: SO10Forced.all_maps_per_state, SO10Forced.orbit_iff_per_state, SO10Forced.per_state_match_in_class; uses: thm:4.5 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.54).
 
 **Theorem 4.7 (Parity is the frame's cosine sign).** ✓ With the states at the corner momenta, a word is allowed exactly
 when its second weak bit is the beat read against whether $c(k(b)) = -1$ at its corner; a state is odd exactly when
@@ -465,7 +465,7 @@ states sit at the corner momenta is GENERATIONS1 N1, taken as generated.
 **Theorem 4.8 (Six symmetries).** ✓ The walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 <!-- {#thm:4.8} lean: SO10Forced.walk_compatible_six; uses: thm:4.5 -->
 
-Proof: formally verified (Appendix F). The final file differs from the draft and owed files by an added import, 13
+Proof: formally verified (F.56). The final file differs from the draft and owed files by an added import, 13
 helpers and a namespace-scoped heartbeat limit; the session lead accepted the three on 2026-12-19 under the research
 lead's standing approval. The plan row's map from physical observables is not met: 0 of 2 clauses covered.
 
@@ -476,21 +476,21 @@ residuals put every species' matrix within $f_s$ of one $c^2 I$ with $c^2 = Z_B/
 four are tight, and the reflection term's largest checked ratio is $7/10$.
 <!-- {#thm:4.9} lean: ConeQuant.cone_within; run: conformance/unify/B16A_CONE_WITHIN_RESULTS.md -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.57).
 
 **Proposition 4.10 (The species set).** ✓ The species set is declared with two members, the charged pole and the
 transverse pole, and later poles are added as a sum with the set unedited. Neither pole is identified on the walk:
 MEMBER reads NONE-FILLED.
 <!-- {#prop:4.10} lean: Species.species_card, Species.cone_sum_iff; run: conformance/unify/B14A_SPECIES_RESULTS.md; uses: thm:4.9 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.58).
 
 **Theorem 4.11 (A contact applied once does not turn).** ✓ A contact that is the identity at every place but one, or at
 every pair of places but the meeting places, applied once, does not put every mode it reaches in the driven frame's
 fibre.
 <!-- {#thm:4.11} lean: ContactTurn.meet_frame_turn_iff, ContactTurn.constant_kick_iff; run: conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md; uses: thm:2.20 -->
 
-Proof: formally verified (Appendix F). The evidence tool counts B16a and F3a met.
+Proof: formally verified (F.59). The evidence tool counts B16a and F3a met.
 
 **Toward the forced reader.** Thirds make the whole only on one kept reader (Theorem 2.6). The kept reader is needed per
 walker and per site at every class (Theorem 2.27).
@@ -509,7 +509,7 @@ a third: for every held pattern on the eight-grid, $\operatorname{sh}(\cdot, 5) 
 \neq 2/3$, and the same at every step where it is held; 0 of 108.
 <!-- {#thm:4.12} lean: HeldPatterns.held_no_lone_third; uses: thm:2.7 -->
 
-Proof: formally verified (Appendix F).
+Proof: formally verified (F.60).
 
 **Proposition 4.13 (The origin does not turn).** ✓ $\Phi(k(0,0,0)) = 0$. With Theorem 2.23, the compounded leak is zero
 at the origin and nowhere else.

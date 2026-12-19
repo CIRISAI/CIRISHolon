@@ -1,3 +1,5 @@
+DSTAR is withdrawn pending amendment 3: the profile left samples of three or more spectators unzeroed at complete depth.
+
 # A5 with A4a (OMITTED-BOUND): results of the read runs
 
 Stake `conformance/unify/A5_OMITTED_BOUND_STAKE.md`, frozen at d8136186 (unchanged since). Amendment 1

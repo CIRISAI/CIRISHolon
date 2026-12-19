@@ -16,8 +16,8 @@
 # allow: P0r7 F5 as SM383
 id	source	anchor	claim	kind	lean	status	note	finding
 # Discovery index. ABSENT denotes a missing Lean counterpart, not a missing analytic argument.
-DISC-01	papers/I.md:28	every nonzero inner displacement	every nonzero inner offset violates the unit group-speed bound	derived	-	ABSENT	Analytic: original 1, eq:v2; candidate: inner_offset_rigidity	-
-DISC-01-outer	papers/I.md:22	conjugates the whole product	outer displacement preserves the spectrum	derived	-	ABSENT	Analytic: original 1, Outer offset; candidate: outer_offset_conjugate	-
+DISC-01	papers/I.md:28	every nonzero inner displacement	every nonzero inner offset violates the unit group-speed bound	derived	OffsetRigidity.inner_offset_rigidity,OffsetRigidity.innerFrame_re	PROVED	every real d≠0, explicit momentum; speed as |∇F|²/(1-F²); the O(|k|²) expansion not stated	-
+DISC-01-outer	papers/I.md:22	conjugates the whole product	outer displacement preserves the spectrum	derived	OffsetRigidity.outerFrame_conj,OffsetRigidity.outer_offset_conjugate	PROVED	conjugation by the axis-0 turn; half-trace unchanged	-
 DISC-01-equality	papers/I.md:29	equality at a regular point	regular equality set on the symmetric frame	derived	OffsetWalk.speed_eq_one_iff	PROVED	-	-
 DISC-02	papers/I.md:39	The only extra periods	period set for every L	derived	-	ABSENT	Analytic: original 2, t:periods; see P2c	-
 DISC-02-count	papers/I.md:44	Counting primitive residues	axis classification and multiplicities	derived	-	ABSENT	Analytic: original 2, t:axis; referee argument, see P2d	-

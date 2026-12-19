@@ -580,7 +580,7 @@ test("--task: a task with no claim shows its forward plan by level, planned not 
   assert.match(t, /no steelman claim is tied/);
   assert.match(t, /planned, not run/);
   assert.match(t, /lessons the stake names \(registry rows, read from the tree\): 2/);
-  assert.match(t, /M-LONE-READ-FOR-A-JOINT named, no gate or rule beside it/);
+  assert.match(t, /M-LONE-READ-FOR-A-JOINT: named in the stake, no discharge beside it; reviewers: no objection on record/);
 });
 
 test("legs: proved and identified is strong; a pure identification stays grey", () => {
@@ -738,6 +738,25 @@ test("lean views: lint for cases that ignore the case, hypotheses beside citatio
   assert.deepEqual(M.stakes.map((x) => [x.stake, x.against]), [["conformance/x/A_STAKE.md", ["G4"]]]);
   assert.deepEqual(M.records.map((r) => r.id), ["p.l1"]);
   assert.deepEqual(proseTheorems(m, lt, { lean_dir: "lean/CIRISHolon" }).idx.get("Reader.cap"), ["p.u1"]);
+});
+
+test("--task: the relational three as the stake names them and as the reviewers' records find them; a later plan supersedes", () => {
+  const tt = path.join(root, "tt5");
+  w(path.join(tt, "S1_STAKE.md"), "# S1\n\n## 11. Lessons\n\n| M-READER-LEFT-OUT | gate G5 reads the reader |\n");
+  w(path.join(tt, "S2_STAKE.md"), "# S2\n\nnothing\n");
+  const place = (p) => ({ place: { repo: "r", commit: "c", path: p, at: "line 1" } });
+  const mk = (E, stake, extra = []) => [
+    { type: "statement", id: `${E}.c`, kind: "choice", says: "The reader is typed. M-READER-LEFT-OUT is not discharged: the type is empty.", about: { what: "m", name: "c" }, when: "x", found: E.endsWith("_2") ? "2026-12-19" : "2026-12-18", grounds: [{ role: "source", ref: place(stake) }], _experiment: E },
+    { type: "use", id: `${E}.u`, statement: { record: "old.s" }, task: "GANTT.md A9a: x", role: "premise", why: "x", _experiment: E }, ...extra];
+  const recs = [...mk("found.a9a.local_state", "S1_STAKE.md"), ...mk("found.a9a.local_state_2", "S2_STAKE.md"), { type: "statement", id: "old.s", says: "old", about: { what: "m", name: "o" }, when: "x", grounds: [] }];
+  const m = fakeModel(recs);
+  for (const r of recs) if (r._experiment) m._g.rec.get(r.id)._experiment = r._experiment;
+  const q = buildTask({ m, t: "A9a", tree: tt, config: {} });
+  assert.deepEqual(q.experiments.map((e) => [e.id, e.supersededBy || null]), [["found.a9a.local_state_2", null], ["found.a9a.local_state", "found.a9a.local_state_2"]]);
+  const t = renderTask(q).join("\n");
+  assert.match(t, /M-READER-LEFT-OUT: named in the stake, with a discharge; reviewers: not discharged \(1 record/);
+  assert.match(t, /M-JOINT-NOT-MEASURED: not named; reviewers: no objection on record/);
+  assert.doesNotMatch(t, /answered/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

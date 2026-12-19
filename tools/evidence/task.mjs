@@ -76,8 +76,8 @@ export function misfitRegistry(tree, cfg = {}) {
   return { file: path.relative(tree, f), rows };
 }
 // the misfits a stake registers, found by content: every registry id in the stake, grouped under the heading it
-// appears in; the relational three always reported, answered when a line naming one also names a gate, rule, plant or
-// discharge and does not say "not discharged". A stake whose head says it is blind is not read.
+// appears in; the relational three always reported as named with a discharge beside them when a line naming one also
+// names a gate, rule, plant or discharge (a statement of the stake's, never a judgment that the discharge holds) and does not say "not discharged". A stake whose head says it is blind is not read.
 export function lessonsOf(file, atCommit = null, registry = null) {
   let text = file && fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null, from = "the tree";
   if (text == null && atCommit) { text = atCommit(); from = "its commit"; }
@@ -112,7 +112,7 @@ export function buildTask({ m, t, tree, config, legs = null }) {
   const lx = leanIndex(tree, cfg);
   const roleOf = new Map(); for (const u of ts.uses || []) if (u.statement) roleOf.set(u.statement.record, u.role);
   const pre = cfg.claim_prefix || "";
-  const item = (id) => { const s = rec.get(id); return { id, kind: s.kind, strength: s.strength || null, says: s.says, role: roleOf.get(id) || (s._experiment && ts.experiments.includes(s._experiment) ? `in ${s._experiment}` : null) }; };
+  const item = (id) => { const s = rec.get(id); return { id, kind: s.kind || "statement", strength: s.strength || null, says: s.says, role: roleOf.get(id) || (s._experiment && ts.experiments.includes(s._experiment) ? `in ${s._experiment}` : null) }; };
   const level = { claim: [], proof: [], evidence: [], other: [] };
   for (const id of all) {
     const s = rec.get(id);
@@ -136,10 +136,23 @@ export function buildTask({ m, t, tree, config, legs = null }) {
     const L = stake ? lessonsOf(path.join(tree, stake), atCommit, reg) : { ids: [], missing: true, relational: RELATIONAL_MISFITS.map((id) => ({ id, answered: null })) };
     const lessonUses = rs.filter((r) => r.type === "use" && r.role === "lesson").map((r) => r.statement && r.statement.record);
     const lessonStatements = rs.filter((r) => r.type === "statement" && r.kind === "lesson").map((r) => r.id);
+    // what the record says a reviewer found about each relational misfit: a sentence of a record naming it with "not
+    // discharged" (or repeated, refused), and rows of the experiment's NEEDS_ANOTHER_LOOK.tsv that name it
+    const fwdRoot = m._g.fwd && m._g.fwd.root;
+    const nal = fwdRoot && fs.existsSync(path.join(fwdRoot, e, cfg.needs_another_look || "NEEDS_ANOTHER_LOOK.tsv")) ? fs.readFileSync(path.join(fwdRoot, e, cfg.needs_another_look || "NEEDS_ANOTHER_LOOK.tsv"), "utf8").split("\n").slice(1).filter(Boolean) : [];
+    const reviewers = Object.fromEntries(RELATIONAL_MISFITS.map((mid) => {
+      const hits = rs.filter((r) => { const txt = `${r.says || ""} ${r.when || ""} ${r.because || ""} ${r.why || ""}`; return txt.split(/(?<=[.;])\s+/).some((sen) => sen.includes(mid) && /not discharged|is repeated|repeats? it|repeated under|refused|not answered|cannot|vacuous|does not|fails?\b/i.test(sen) && !/chosen to answer|to answer M-|answers? M-/i.test(sen)); }).map((r) => r.id);
+      const rows = nal.filter((l) => l.includes(mid)).length;
+      return [mid, { records: hits, nalRows: rows }];
+    }));
     return { id: e, records: rs.length, kinds: Object.entries(rs.reduce((a, r) => { const k = r.type === "statement" ? r.kind : r.type; a[k] = (a[k] || 0) + 1; return a; }, {})).map(([k, n]) => `${n} ${k}`).join(", "),
       state: cmps.length || runs ? `run: ${cmps.length} comparisons (${cmps.filter((c) => c.sealed === "before").length} sealed before; ${cmps.filter((c) => c.match === "met").length} met at most, ${cmps.filter((c) => c.match === "missed").length} missed)` : "planned, not run",
-      stake, lessons: L, lessonUses, lessonStatements };
+      stake, lessons: L, lessonUses, lessonStatements, reviewers, needsAnotherLook: nal.length, firstFound: rs.map((r) => r.found || "").filter(Boolean).sort()[0] || "" };
   });
+  // a later experiment for the same task supersedes an earlier: "<id>_2" after "<id>", else the later first record
+  const later = (a, b) => { const na = Number((/_(\d+)$/.exec(a.id) || [])[1] || 1), nb = Number((/_(\d+)$/.exec(b.id) || [])[1] || 1); const base = (x) => x.id.replace(/_\d+$/, ""); return base(a) === base(b) ? nb - na : String(b.firstFound).localeCompare(String(a.firstFound)); };
+  experiments.sort(later);
+  for (let i = 1; i < experiments.length; i++) experiments[i].supersededBy = experiments[0].id;
   const legsHere = legs ? legs.legs.filter((l) => l.tasks.includes(t)).map((l) => ({ claim: l.claim, colour: l.colour, why: l.why })) : [];
   return { task: t, statements: all.length, direct: ts.direct.length, viaExperiment: ts.viaExperiment.length, planOwn: (ts.planOwn || []).length, older: (ts.older || []).length, uses: (ts.uses || []).length, legs: legsHere, level, links, experiments };
 }
@@ -160,7 +173,7 @@ export function renderTask(q) {
   L.push("", "EXPERIMENTS");
   if (!q.experiments.length) L.push("  no forward experiment names this task in its uses");
   for (const e of q.experiments) {
-    L.push(`  ${e.id}: ${e.state}; ${e.records} records (${e.kinds})`);
+    L.push(`  ${e.id}${e.supersededBy ? ` (superseded by ${e.supersededBy})` : ""}: ${e.state}; ${e.records} records (${e.kinds})${e.needsAnotherLook ? `; ${e.needsAnotherLook} rows need another look` : ""}`);
     L.push(`    stake: ${e.stake || "none named by place in its records"}`);
     const ls = e.lessons;
     if (ls.blind) L.push("    lessons: the stake calls itself blind; not opened");
@@ -170,7 +183,8 @@ export function renderTask(q) {
       for (const g of ls.groups.slice(0, 6)) L.push(`      under "${g.heading.slice(0, 60)}": ${g.ids.join(", ")}`);
       if (ls.groups.length > 6) L.push(`      (+${ls.groups.length - 6} more headings)`);
     }
-    L.push(`    the relational three: ${ls.relational.map((r) => `${r.id} ${r.answered === null ? "(stake not read)" : r.answered ? "answered" : r.named ? "named, no gate or rule beside it" : "not named"}`).join("; ")}`);
+    L.push("    the relational three (the tool cannot judge a discharge; it reports what the stake and the reviewers' records say):");
+    for (const r of ls.relational) { const rv = e.reviewers ? e.reviewers[r.id] : { records: [], nalRows: 0 }; L.push(`      ${r.id}: ${r.answered === null ? "stake not read" : r.answered ? "named in the stake, with a discharge" : r.named ? "named in the stake, no discharge beside it" : "not named"}; reviewers: ${rv.records.length ? `not discharged (${rv.records.length} record${rv.records.length === 1 ? "" : "s"}: ${rv.records.slice(0, 2).join(", ")}${rv.records.length > 2 ? ", …" : ""})` : "no objection on record"}${rv.nalRows ? `; ${rv.nalRows} row(s) of NEEDS_ANOTHER_LOOK.tsv name it` : ""}`); }
     L.push(`    lesson records: ${e.lessonStatements.length} statements of kind lesson, ${e.lessonUses.length} uses as lesson`);
   }
   return L;

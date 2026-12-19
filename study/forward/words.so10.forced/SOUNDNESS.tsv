@@ -1,0 +1,841 @@
+ref	what	check	by	result	standing	why	limit
+conformance.omega.sixteen_forced1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.sixteen_forced1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s1	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s1	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:11 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s1	study record	on a disputed list	code	holon_links/again-contradicts-corrects/disputed.tsv: comparison ; second look mend; refused again by outside; waits for a person			
+conformance.omega.sixteen_forced1.s1	study record	waits for a person (waiting.jsonl)	code	holon.use.b17.*: no_method_yet			
+conformance.omega.sixteen_forced1.s1	study record	links (qualifies, corrects, contradicts)	code	conformance.omega.sixteen_forced1.s1 corrects conformance.omega.frame_sixteen1.s2			
+conformance.omega.sixteen_forced1.s1	study record	tied to tasks	code	B17 as premise			
+conformance.omega.sixteen_forced1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s1	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s1	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s1	study record	number 65536 in a kept file (traced.tsv)	code	found only beside in conformance/omega/BARRINGTON1_RUN.txt line 17			
+conformance.omega.sixteen_forced1.s1	study record	number 65,536 in a kept file (traced.tsv)	code	found only beside in conformance/omega/BARRINGTON1_RUN.txt line 17			
+conformance.omega.sixteen_forced1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	given colour = corner bits and w1 = beat; no stake on record; the blind review (SIXTEEN_FORCED1_REVIEW.md) says FORCED was guaranteed by arithmetic; 1 of 65,536 holds for every one of the 96 identifications (enum K1); checker: pending (file_not_held); the link "conformance.omega.frame_sixteen1.s5 | conformance.omega.sixteen_forced1.s1" (corrects) is disputed and waits for a person; the record itself is not; a tie of it to another task waits (holon.use.b17: no_method_yet); no plan sealed before the read (unsealed number); 65536: found only beside; 65,536: found only beside
+conformance.omega.sixteen_forced1.s1_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.sixteen_forced1.s1_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s1_2	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s1_2	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:13 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s1_2	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s1_2	study record	on a disputed list	code	no			
+conformance.omega.sixteen_forced1.s1_2	study record	waits for a person (waiting.jsonl)	code	holon.use.b17.*: no_method_yet			
+conformance.omega.sixteen_forced1.s1_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.sixteen_forced1.s1_2	study record	tied to tasks	code	B17 as background			
+conformance.omega.sixteen_forced1.s1_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s1_2	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s1_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s1_2	study record	number 96 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.omega.sixteen_forced1.s1_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	derived only GIVEN the charge formula written on corner bits (evaluation row 381); Ident covers axis orders, complements and a beat flip only; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b17: no_method_yet); no plan sealed before the read (unsealed number); 96: not looked for by the tracer
+conformance.omega.sixteen_forced1.s1_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.sixteen_forced1.s1_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s1_3	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s1_3	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:27 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s1_3	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s1_3	study record	on a disputed list	code	holon_uses/again/disputed.tsv: tie to task B17; second look mend; refused again by check; waits for a person			
+conformance.omega.sixteen_forced1.s1_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.sixteen_forced1.s1_3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.sixteen_forced1.s1_3	study record	tied to tasks	code	none			
+conformance.omega.sixteen_forced1.s1_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s1_3	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s1_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s1_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the w2 count alone selects nothing; checker: pending (file_not_held); its tie to B17 is disputed (not a tie this work uses); no plan sealed before the read (unsealed number)
+conformance.omega.sixteen_forced1.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.sixteen_forced1.s2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s2	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s2	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:25 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s2	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s2	study record	on a disputed list	code	no			
+conformance.omega.sixteen_forced1.s2	study record	waits for a person (waiting.jsonl)	code	holon.use.b17.*: no_method_yet			
+conformance.omega.sixteen_forced1.s2	study record	links (qualifies, corrects, contradicts)	code	conformance.omega.sixteen_forced1.s2 corrects conformance.omega.frame_sixteen1.s2_4			
+conformance.omega.sixteen_forced1.s2	study record	tied to tasks	code	B17 as premise			
+conformance.omega.sixteen_forced1.s2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s2	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the walk content is the identity e = corner parity (review); no stake; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b17: no_method_yet); no plan sealed before the read (unsealed number)
+conformance.omega.sixteen_forced1.s2_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.sixteen_forced1.s2_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s2_2	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s2_2	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:26 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s2_2	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s2_2	study record	on a disputed list	code	no			
+conformance.omega.sixteen_forced1.s2_2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.sixteen_forced1.s2_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.sixteen_forced1.s2_2	study record	tied to tasks	code	none			
+conformance.omega.sixteen_forced1.s2_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s2_2	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s2_2	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s2_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	no Lean; the chirality form exists only in run.txt; checker: pending (file_not_held); no plan sealed before the read (unsealed number)
+conformance.omega.sixteen_forced1.s2_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.sixteen_forced1.s2_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s2_3	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s2_3	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:28 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s2_3	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s2_3	study record	on a disputed list	code	no			
+conformance.omega.sixteen_forced1.s2_3	study record	waits for a person (waiting.jsonl)	code	holon.use.b17.*: no_method_yet			
+conformance.omega.sixteen_forced1.s2_3	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.sixteen_forced1.s2_3	study record	tied to tasks	code	B17 as test			
+conformance.omega.sixteen_forced1.s2_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s2_3	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s2_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s2_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	three planted rules, not a counted class; how each fails is not reported; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b17: no_method_yet); no plan sealed before the read (unsealed number)
+conformance.omega.sixteen_forced1.s3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.omega.sixteen_forced1.s3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.sixteen_forced1.s3	study record	ground digest (run)	code	experiments/conformance.omega.sixteen_forced1.json: matches the store file			
+conformance.omega.sixteen_forced1.s3	study record	ground place (source)	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md:32 exists at fd430a56 and in the worktree			
+conformance.omega.sixteen_forced1.s3	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.sixteen_forced1.s3	study record	on a disputed list	code	no			
+conformance.omega.sixteen_forced1.s3	study record	waits for a person (waiting.jsonl)	code	holon.use.b17.*: no_method_yet			
+conformance.omega.sixteen_forced1.s3	study record	links (qualifies, corrects, contradicts)	code	conformance.omega.sixteen_forced1.s3 corrects conformance.omega.frame_sixteen1.s1_2; conformance.omega.sixteen_forced1.s3 corrects conformance.omega.frame_sixteen1.s5; conformance.omega.sixteen_forced1.s3 corrects conformance.omega.frame_sixteen1.s2; conformance.omega.sixteen_forced1.s3 corrects conformance.omega.frame_sixteen1.s2_4			
+conformance.omega.sixteen_forced1.s3	study record	tied to tasks	code	B17 as premise			
+conformance.omega.sixteen_forced1.s3	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.sixteen_forced1.s3	study record	report digest	code	conformance/omega/SIXTEEN_FORCED1_RESULTS.md: matches (worktree)			
+conformance.omega.sixteen_forced1.s3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.omega.sixteen_forced1.s3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued; evaluation row 387 calls "nothing in the sixteen is read off the charges" stronger than the theorems; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b17: no_method_yet)
+conformance.omega.frame_sixteen1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.frame_sixteen1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.frame_sixteen1.s1	study record	ground digest (run)	code	experiments/conformance.omega.frame_sixteen1.json: matches the store file			
+conformance.omega.frame_sixteen1.s1	study record	ground place (source)	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md:27 exists at fd430a56 and in the worktree			
+conformance.omega.frame_sixteen1.s1	study record	comparison (sealed, match)	code	S1 walk offsets: sealed before, state scored, match met (at most), effect found			
+conformance.omega.frame_sixteen1.s1	study record	comparison stake digest	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md: matches at worktree and origin/main			
+conformance.omega.frame_sixteen1.s1	study record	freeze commit is an ancestor of the result commit	code	fd85d349 (conformance/omega/FRAME_SIXTEEN1_STAKE.md) -> 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s1	study record	on a disputed list	code	no			
+conformance.omega.frame_sixteen1.s1	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.frame_sixteen1.s1	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: repeats)			
+conformance.omega.frame_sixteen1.s1	study record	tied to tasks	code	none			
+conformance.omega.frame_sixteen1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.frame_sixteen1.s1	study record	report digest	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md: matches (worktree)			
+conformance.omega.frame_sixteen1.s1	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.frame_sixteen1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md fd85d349 -> report 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the only measurement behind the read-moment charge; one reader on the two-sector tick walk; stake 54 s before the report; checker: pending (file_not_held)
+conformance.omega.frame_sixteen1.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.frame_sixteen1.s2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.frame_sixteen1.s2	study record	ground digest (run)	code	experiments/conformance.omega.frame_sixteen1.json: matches the store file			
+conformance.omega.frame_sixteen1.s2	study record	ground place (source)	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md:35 exists at fd430a56 and in the worktree			
+conformance.omega.frame_sixteen1.s2	study record	comparison (sealed, match)	code	S2 sixteen words table: sealed before, state scored, match met (at most), effect found			
+conformance.omega.frame_sixteen1.s2	study record	comparison stake digest	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md: matches at worktree and origin/main			
+conformance.omega.frame_sixteen1.s2	study record	freeze commit is an ancestor of the result commit	code	fd85d349 (conformance/omega/FRAME_SIXTEEN1_STAKE.md) -> 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s2	study record	on a disputed list	code	no			
+conformance.omega.frame_sixteen1.s2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.frame_sixteen1.s2	study record	links (qualifies, corrects, contradicts)	code	conformance.omega.sixteen_forced1.s1 corrects conformance.omega.frame_sixteen1.s2; conformance.omega.sixteen_forced1.s3 corrects conformance.omega.frame_sixteen1.s2			
+conformance.omega.frame_sixteen1.s2	study record	tied to tasks	code	none			
+conformance.omega.frame_sixteen1.s2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.frame_sixteen1.s2	study record	report digest	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md: matches (worktree)			
+conformance.omega.frame_sixteen1.s2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.frame_sixteen1.s2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md fd85d349 -> report 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	exact arithmetic on the fixed five-bit code; checker: pending (file_not_held); corrects by conformance.omega.sixteen_forced1.s1; corrects by conformance.omega.sixteen_forced1.s3
+conformance.omega.frame_sixteen1.s2_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.frame_sixteen1.s2_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.frame_sixteen1.s2_2	study record	ground digest (run)	code	experiments/conformance.omega.frame_sixteen1.json: matches the store file			
+conformance.omega.frame_sixteen1.s2_2	study record	ground place (source)	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md:36 exists at fd430a56 and in the worktree			
+conformance.omega.frame_sixteen1.s2_2	study record	comparison (sealed, match)	code	S2 plant: odd parity: sealed before, state scored, match met (at most), effect found			
+conformance.omega.frame_sixteen1.s2_2	study record	comparison stake digest	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md: matches at worktree and origin/main			
+conformance.omega.frame_sixteen1.s2_2	study record	freeze commit is an ancestor of the result commit	code	fd85d349 (conformance/omega/FRAME_SIXTEEN1_STAKE.md) -> 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s2_2	study record	on a disputed list	code	no			
+conformance.omega.frame_sixteen1.s2_2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.frame_sixteen1.s2_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.frame_sixteen1.s2_2	study record	tied to tasks	code	none			
+conformance.omega.frame_sixteen1.s2_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.frame_sixteen1.s2_2	study record	report digest	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md: matches (worktree)			
+conformance.omega.frame_sixteen1.s2_2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.frame_sixteen1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md fd85d349 -> report 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s2_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	plant on the fixed code; checker: pending (file_not_held)
+conformance.omega.frame_sixteen1.s2_3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.omega.frame_sixteen1.s2_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.frame_sixteen1.s2_3	study record	ground digest (run)	code	experiments/conformance.omega.frame_sixteen1.json: matches the store file			
+conformance.omega.frame_sixteen1.s2_3	study record	ground place (source)	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md:37 exists at fd430a56 and in the worktree			
+conformance.omega.frame_sixteen1.s2_3	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.frame_sixteen1.s2_3	study record	on a disputed list	code	no			
+conformance.omega.frame_sixteen1.s2_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.frame_sixteen1.s2_3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.omega.frame_sixteen1.s2_3	study record	tied to tasks	code	none			
+conformance.omega.frame_sixteen1.s2_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.frame_sixteen1.s2_3	study record	report digest	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md: matches (worktree)			
+conformance.omega.frame_sixteen1.s2_3	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.frame_sixteen1.s2_3	study record	plan frozen before the report (git ancestry)	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md fd85d349 -> report 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s2_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	Wilczek-Zee marked "to open": the source was not opened; checker: pending (file_not_held)
+conformance.omega.frame_sixteen1.s5	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.omega.frame_sixteen1.s5	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.frame_sixteen1.s5	study record	ground digest (run)	code	experiments/conformance.omega.frame_sixteen1.json: matches the store file			
+conformance.omega.frame_sixteen1.s5	study record	ground place (source)	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md:51 exists at fd430a56 and in the worktree			
+conformance.omega.frame_sixteen1.s5	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.frame_sixteen1.s5	study record	on a disputed list	code	holon_links/again-contradicts-corrects/disputed.tsv: comparison ; second look mend; refused again by outside; waits for a person			
+conformance.omega.frame_sixteen1.s5	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.omega.frame_sixteen1.s5	study record	links (qualifies, corrects, contradicts)	code	conformance.omega.sixteen_forced1.s3 corrects conformance.omega.frame_sixteen1.s5			
+conformance.omega.frame_sixteen1.s5	study record	tied to tasks	code	none			
+conformance.omega.frame_sixteen1.s5	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.frame_sixteen1.s5	study record	report digest	code	conformance/omega/FRAME_SIXTEEN1_RESULTS.md: matches (worktree)			
+conformance.omega.frame_sixteen1.s5	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.frame_sixteen1.s5	study record	plan frozen before the report (git ancestry)	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md fd85d349 -> report 40ac0c9f: yes			
+conformance.omega.frame_sixteen1.s5	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a lesson; its correction by sixteen_forced1.s1 is disputed; checker: pending (file_not_held); the link "conformance.omega.frame_sixteen1.s5 | conformance.omega.sixteen_forced1.s1" (corrects) is disputed and waits for a person; the record itself is not; corrects by conformance.omega.sixteen_forced1.s3
+conformance.unify.group1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.group1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.group1.s1	study record	ground digest (run)	code	experiments/conformance.unify.group1.json: matches the store file			
+conformance.unify.group1.s1	study record	ground place (source)	code	conformance/unify/GROUP1_RESULTS.md:11 exists at fd430a56 and in the worktree			
+conformance.unify.group1.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.group1.s1	study record	on a disputed list	code	holon_links/again-contradicts-corrects/disputed.tsv: comparison ; second look stand; refused again by check; waits for a person			
+conformance.unify.group1.s1	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.group1.s1	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.group1.s1	study record	tied to tasks	code	none			
+conformance.unify.group1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.group1.s1	study record	report digest	code	conformance/unify/GROUP1_RESULTS.md: matches (worktree)			
+conformance.unify.group1.s1	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.group1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GROUP1_STAKE.md c6916159 -> report 6311c2e1: yes			
+conformance.unify.group1.s1	study record	number 132 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.group1.s1	study record	number 52 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.group1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	hand-made list of 132; regular embeddings only, E8 not searched; the walk enters only through the number 16; checker: pending (file_not_held); the link "conformance.arith1.s3_2 | conformance.unify.group1.s1" (corrects) is disputed and waits for a person; the record itself is not; 132: not looked for by the tracer; 52: not looked for by the tracer
+conformance.unify.group1.s1_3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.group1.s1_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.group1.s1_3	study record	ground digest (run)	code	experiments/conformance.unify.group1.json: matches the store file			
+conformance.unify.group1.s1_3	study record	ground place (source)	code	conformance/unify/GROUP1_RESULTS.md:21 exists at fd430a56 and in the worktree			
+conformance.unify.group1.s1_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.group1.s1_3	study record	on a disputed list	code	no			
+conformance.unify.group1.s1_3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.group1.s1_3	study record	links (qualifies, corrects, contradicts)	code	conformance.arith1.s3_2 qualifies conformance.unify.group1.s1_3			
+conformance.unify.group1.s1_3	study record	tied to tasks	code	none			
+conformance.unify.group1.s1_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.group1.s1_3	study record	report digest	code	conformance/unify/GROUP1_RESULTS.md: matches (worktree)			
+conformance.unify.group1.s1_3	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.group1.s1_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GROUP1_STAKE.md c6916159 -> report 6311c2e1: yes			
+conformance.unify.group1.s1_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the standard chiral-anomaly argument; checker: pending (file_not_held); qualifies by conformance.arith1.s3_2
+conformance.unify.group1.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.group1.s2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.group1.s2	study record	ground digest (run)	code	experiments/conformance.unify.group1.json: matches the store file			
+conformance.unify.group1.s2	study record	ground place (source)	code	conformance/unify/GROUP1_RESULTS.md:38 exists at fd430a56 and in the worktree			
+conformance.unify.group1.s2	study record	comparison (sealed, match)	code	G2: SU(5) holds generation only as sum of two irreps: sealed before, state scored, match met (at most), effect found			
+conformance.unify.group1.s2	study record	comparison stake digest	code	conformance/unify/GROUP1_STAKE.md: CHANGED since a7d8ba12 (matches there, not in the worktree or on origin/main)			
+conformance.unify.group1.s2	study record	freeze commit is an ancestor of the result commit	code	a7d8ba12 (conformance/unify/GROUP1_STAKE.md) -> 6311c2e1: yes			
+conformance.unify.group1.s2	study record	on a disputed list	code	no			
+conformance.unify.group1.s2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.group1.s2	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.group1.s2	study record	tied to tasks	code	none			
+conformance.unify.group1.s2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.group1.s2	study record	report digest	code	conformance/unify/GROUP1_RESULTS.md: matches (worktree)			
+conformance.unify.group1.s2	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.group1.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GROUP1_STAKE.md c6916159 -> report 6311c2e1: yes			
+conformance.unify.group1.s2	study record	number 95 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.group1.s2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	SU(5) multisets of total dimension <= 16; checker: pending (file_not_held); stake file of "G2: SU(5) holds generation only as sum of two irreps": conformance/unify/GROUP1_STAKE.md: CHANGED since a7d8ba12 (matches there, not in the worktree or on origin/main); 95: not looked for by the tracer
+conformance.unify.group1.s4_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.group1.s4_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.group1.s4_2	study record	ground digest (run)	code	experiments/conformance.unify.group1.json: matches the store file			
+conformance.unify.group1.s4_2	study record	ground place (source)	code	conformance/unify/GROUP1_RESULTS.md:71 exists at fd430a56 and in the worktree			
+conformance.unify.group1.s4_2	study record	comparison (sealed, match)	code	P3 (amended): holds for SU(5), SO(10); E6 78 rejected by chirality: sealed before, state scored, match met (at most), effect found			
+conformance.unify.group1.s4_2	study record	comparison stake digest	code	conformance/unify/GROUP1_STAKE.md: CHANGED since a7d8ba12 (matches there, not in the worktree or on origin/main)			
+conformance.unify.group1.s4_2	study record	freeze commit is an ancestor of the result commit	code	a7d8ba12 (conformance/unify/GROUP1_STAKE.md) -> 6311c2e1: yes			
+conformance.unify.group1.s4_2	study record	on a disputed list	code	no			
+conformance.unify.group1.s4_2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.group1.s4_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.group1.s4_2	study record	tied to tasks	code	none			
+conformance.unify.group1.s4_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.group1.s4_2	study record	report digest	code	conformance/unify/GROUP1_RESULTS.md: matches (worktree)			
+conformance.unify.group1.s4_2	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.group1.s4_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GROUP1_STAKE.md c6916159 -> report 6311c2e1: yes			
+conformance.unify.group1.s4_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	P2 and P3 amended after a first test run; checker: pending (file_not_held); stake file of "P3 (amended): holds for SU(5), SO(10); E6 78 rejected by chirality": conformance/unify/GROUP1_STAKE.md: CHANGED since a7d8ba12 (matches there, not in the worktree or on origin/main)
+conformance.unify.group1.s6	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.group1.s6	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.group1.s6	study record	ground digest (run)	code	experiments/conformance.unify.group1.json: matches the store file			
+conformance.unify.group1.s6	study record	ground place (source)	code	conformance/unify/GROUP1_RESULTS.md:104 exists at fd430a56 and in the worktree			
+conformance.unify.group1.s6	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.group1.s6	study record	on a disputed list	code	no			
+conformance.unify.group1.s6	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.group1.s6	study record	links (qualifies, corrects, contradicts)	code	conformance.arith1.s3_2 qualifies conformance.unify.group1.s6			
+conformance.unify.group1.s6	study record	tied to tasks	code	none			
+conformance.unify.group1.s6	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.group1.s6	study record	report digest	code	conformance/unify/GROUP1_RESULTS.md: matches (worktree)			
+conformance.unify.group1.s6	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.group1.s6	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GROUP1_STAKE.md c6916159 -> report 6311c2e1: yes			
+conformance.unify.group1.s6	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued: the walk forces only a U(1) connection; the walk's group action is not shown; checker: pending (file_not_held); qualifies by conformance.arith1.s3_2
+conformance.unify.charges1.s3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.charges1.s3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.charges1.s3	study record	ground digest (run)	code	experiments/conformance.unify.charges1.json: matches the store file			
+conformance.unify.charges1.s3	study record	ground place (source)	code	conformance/unify/CHARGES1_RESULTS.md:56 exists at fd430a56 and in the worktree			
+conformance.unify.charges1.s3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.charges1.s3	study record	on a disputed list	code	no			
+conformance.unify.charges1.s3	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.charges1.s3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.charges1.s3	study record	tied to tasks	code	none			
+conformance.unify.charges1.s3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.charges1.s3	study record	report digest	code	conformance/unify/CHARGES1_RESULTS.md: matches (worktree)			
+conformance.unify.charges1.s3	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.charges1.s3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: yes			
+conformance.unify.charges1.s3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	exhaustive at |6Y| <= 6 in arm A; rule S1 missed (charges1.s1_2); checker: pending (file_not_held)
+conformance.unify.charges1.s4	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.charges1.s4	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.charges1.s4	study record	ground digest (run)	code	experiments/conformance.unify.charges1.json: matches the store file			
+conformance.unify.charges1.s4	study record	ground place (source)	code	conformance/unify/CHARGES1_RESULTS.md:67 exists at fd430a56 and in the worktree			
+conformance.unify.charges1.s4	study record	comparison (sealed, match)	code	S2 16-content solutions lie in the Y, B-L plane (arm B): sealed before, state scored, match met (at most), effect none			
+conformance.unify.charges1.s4	study record	comparison stake digest	code	conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main)			
+conformance.unify.charges1.s4	study record	freeze commit is an ancestor of the result commit	code	d8424838 (conformance/unify/CHARGES1_STAKE.md) -> 8ee9c0f1: yes			
+conformance.unify.charges1.s4	study record	on a disputed list	code	no			
+conformance.unify.charges1.s4	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.charges1.s4	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.charges1.s4	study record	tied to tasks	code	none			
+conformance.unify.charges1.s4	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.charges1.s4	study record	report digest	code	conformance/unify/CHARGES1_RESULTS.md: matches (worktree)			
+conformance.unify.charges1.s4	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.charges1.s4	study record	plan frozen before the report (git ancestry)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: yes			
+conformance.unify.charges1.s4	study record	number 20 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.charges1.s4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a multiplet-level count, not a count over walk-label functions; checker: pending (file_not_held); stake file of "S2 16-content solutions lie in the Y, B-L plane (arm B)": conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main); 20: not looked for by the tracer
+conformance.unify.charges1.s4_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.charges1.s4_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.charges1.s4_2	study record	ground digest (run)	code	experiments/conformance.unify.charges1.json: matches the store file			
+conformance.unify.charges1.s4_2	study record	ground place (source)	code	conformance/unify/CHARGES1_RESULTS.md:80 exists at fd430a56 and in the worktree			
+conformance.unify.charges1.s4_2	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.charges1.s4_2	study record	on a disputed list	code	holon_uses/again/disputed.tsv: tie to task B17; second look mend; refused again by check; waits for a person			
+conformance.unify.charges1.s4_2	study record	waits for a person (waiting.jsonl)	code	holon.use.b17.*: no_method_yet			
+conformance.unify.charges1.s4_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.charges1.s4_2	study record	tied to tasks	code	B17 as limit			
+conformance.unify.charges1.s4_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.charges1.s4_2	study record	report digest	code	conformance/unify/CHARGES1_RESULTS.md: matches (worktree)			
+conformance.unify.charges1.s4_2	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.charges1.s4_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: yes			
+conformance.unify.charges1.s4_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	anomaly freedom alone leaves a one-parameter family Y + t(B-L); checker: pending (file_not_held); its tie to B17 is disputed (not a tie this work uses); a tie of it to another task waits (holon.use.b17: no_method_yet)
+conformance.unify.charges1.s9	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.charges1.s9	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.charges1.s9	study record	ground digest (run)	code	experiments/conformance.unify.charges1.json: matches the store file			
+conformance.unify.charges1.s9	study record	ground place (source)	code	conformance/unify/CHARGES1_RESULTS.md:124 exists at fd430a56 and in the worktree			
+conformance.unify.charges1.s9	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.charges1.s9	study record	on a disputed list	code	no			
+conformance.unify.charges1.s9	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.charges1.s9	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.charges1.s9	study record	tied to tasks	code	none			
+conformance.unify.charges1.s9	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.charges1.s9	study record	report digest	code	conformance/unify/CHARGES1_RESULTS.md: matches (worktree)			
+conformance.unify.charges1.s9	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.charges1.s9	study record	plan frozen before the report (git ancestry)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: yes			
+conformance.unify.charges1.s9	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the report's credits; checker: pending (file_not_held)
+conformance.unify.charges1.s1_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.charges1.s1_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.charges1.s1_2	study record	ground digest (run)	code	experiments/conformance.unify.charges1.json: matches the store file			
+conformance.unify.charges1.s1_2	study record	ground place (source)	code	conformance/unify/CHARGES1_RESULTS.md:112 exists at fd430a56 and in the worktree			
+conformance.unify.charges1.s1_2	study record	comparison (sealed, match)	code	R1 expectation: colourless chiral solutions below 15 states: sealed before, state scored, match met (at most), effect found			
+conformance.unify.charges1.s1_2	study record	comparison stake digest	code	conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main)			
+conformance.unify.charges1.s1_2	study record	freeze commit is an ancestor of the result commit	code	d8424838 (conformance/unify/CHARGES1_STAKE.md) -> 8ee9c0f1: yes			
+conformance.unify.charges1.s1_2	study record	comparison (sealed, match)	code	S1 size and uniqueness (arm A): sealed before, state scored, match missed (at most), effect found			
+conformance.unify.charges1.s1_2	study record	comparison stake digest	code	conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main)			
+conformance.unify.charges1.s1_2	study record	freeze commit is an ancestor of the result commit	code	d8424838 (conformance/unify/CHARGES1_STAKE.md) -> 8ee9c0f1: yes			
+conformance.unify.charges1.s1_2	study record	on a disputed list	code	no			
+conformance.unify.charges1.s1_2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.charges1.s1_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.charges1.s1_2	study record	tied to tasks	code	none			
+conformance.unify.charges1.s1_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.charges1.s1_2	study record	report digest	code	conformance/unify/CHARGES1_RESULTS.md: matches (worktree)			
+conformance.unify.charges1.s1_2	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.charges1.s1_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: yes			
+conformance.unify.charges1.s1_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a rule sealed before and missed; checker: pending (file_not_held); stake file of "R1 expectation: colourless chiral solutions below 15 states": conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main); stake file of "S1 size and uniqueness (arm A)": conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main); rule "S1 size and uniqueness (arm A)" missed
+conformance.unify.charges1.s7_5	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.charges1.s7_5	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.charges1.s7_5	study record	ground digest (run)	code	experiments/conformance.unify.charges1.json: matches the store file			
+conformance.unify.charges1.s7_5	study record	ground place (source)	code	conformance/unify/CHARGES1_RESULTS.md:114 exists at fd430a56 and in the worktree			
+conformance.unify.charges1.s7_5	study record	comparison (sealed, match)	code	P3 plant: bound 5: sealed before, state scored, match missed (at most), effect found			
+conformance.unify.charges1.s7_5	study record	comparison stake digest	code	conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main)			
+conformance.unify.charges1.s7_5	study record	freeze commit is an ancestor of the result commit	code	d8424838 (conformance/unify/CHARGES1_STAKE.md) -> 8ee9c0f1: yes			
+conformance.unify.charges1.s7_5	study record	on a disputed list	code	no			
+conformance.unify.charges1.s7_5	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.charges1.s7_5	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.charges1.s7_5	study record	tied to tasks	code	none			
+conformance.unify.charges1.s7_5	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.charges1.s7_5	study record	report digest	code	conformance/unify/CHARGES1_RESULTS.md: matches (worktree)			
+conformance.unify.charges1.s7_5	study record	bank row	code	1 of 7; sealed yes; numbers no; rerun no			
+conformance.unify.charges1.s7_5	study record	plan frozen before the report (git ancestry)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: yes			
+conformance.unify.charges1.s7_5	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a plant sealed before and missed; checker: pending (file_not_held); stake file of "P3 plant: bound 5": conformance/unify/CHARGES1_STAKE.md: CHANGED since d8424838 (matches there, not in the worktree or on origin/main); rule "P3 plant: bound 5" missed
+conformance.unify.generations1.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.generations1.s2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.generations1.s2	study record	ground digest (run)	code	experiments/conformance.unify.generations1.json: matches the store file			
+conformance.unify.generations1.s2	study record	ground place (source)	code	conformance/unify/GENERATIONS1_RESULTS.md:37 exists at fd430a56 and in the worktree			
+conformance.unify.generations1.s2	study record	comparison (sealed, match)	code	N1 the count of Weyl nodes: sealed before, state scored, match met (at most), effect found			
+conformance.unify.generations1.s2	study record	comparison stake digest	code	conformance/unify/GENERATIONS1_STAKE.md: CHANGED since 8c3c8c03 (matches there, not in the worktree or on origin/main)			
+conformance.unify.generations1.s2	study record	freeze commit is an ancestor of the result commit	code	8c3c8c03 (conformance/unify/GENERATIONS1_STAKE.md) -> 45f5e73b: yes			
+conformance.unify.generations1.s2	study record	on a disputed list	code	no			
+conformance.unify.generations1.s2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.generations1.s2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.generations1.s2	study record	tied to tasks	code	none			
+conformance.unify.generations1.s2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.generations1.s2	study record	report digest	code	conformance/unify/GENERATIONS1_RESULTS.md: matches (worktree)			
+conformance.unify.generations1.s2	study record	bank row	code	2 of 7; sealed yes; numbers yes; rerun no			
+conformance.unify.generations1.s2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GENERATIONS1_STAKE.md 2e84fd5c -> report 45f5e73b: yes			
+conformance.unify.generations1.s2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	source of the 8 Weyl nodes; chi = sign cos q2 is the bit n2 (review M2); checker: pending (file_not_held); stake file of "N1 the count of Weyl nodes": conformance/unify/GENERATIONS1_STAKE.md: CHANGED since 8c3c8c03 (matches there, not in the worktree or on origin/main)
+conformance.unify.generations1.s3	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.generations1.s3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.generations1.s3	study record	ground digest (run)	code	experiments/conformance.unify.generations1.json: matches the store file			
+conformance.unify.generations1.s3	study record	ground place (source)	code	conformance/unify/GENERATIONS1_RESULTS.md:48 exists at fd430a56 and in the worktree			
+conformance.unify.generations1.s3	study record	comparison (sealed, match)	code	N2 (redone) orbit counts under G_chi and other groups: sealed before, state scored, match met (at most), effect found			
+conformance.unify.generations1.s3	study record	comparison stake digest	code	conformance/unify/GENERATIONS1_STAKE.md: CHANGED since 8c3c8c03 (matches there, not in the worktree or on origin/main)			
+conformance.unify.generations1.s3	study record	freeze commit is an ancestor of the result commit	code	8c3c8c03 (conformance/unify/GENERATIONS1_STAKE.md) -> 45f5e73b: yes			
+conformance.unify.generations1.s3	study record	on a disputed list	code	no			
+conformance.unify.generations1.s3	study record	waits for a person (waiting.jsonl)	code	holon.use.b12.*: no_method_yet			
+conformance.unify.generations1.s3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+conformance.unify.generations1.s3	study record	tied to tasks	code	B12 as premise			
+conformance.unify.generations1.s3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.generations1.s3	study record	report digest	code	conformance/unify/GENERATIONS1_RESULTS.md: matches (worktree)			
+conformance.unify.generations1.s3	study record	bank row	code	2 of 7; sealed yes; numbers yes; rerun no			
+conformance.unify.generations1.s3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GENERATIONS1_STAKE.md 2e84fd5c -> report 45f5e73b: yes			
+conformance.unify.generations1.s3	study record	number 64 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.generations1.s3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	no axis permutation is exact on the split walk: no colour S3; checker: pending (file_not_held); stake file of "N2 (redone) orbit counts under G_chi and other groups": conformance/unify/GENERATIONS1_STAKE.md: CHANGED since 8c3c8c03 (matches there, not in the worktree or on origin/main); a tie of it to another task waits (holon.use.b12: no_method_yet); 64: not looked for by the tracer
+conformance.unify.generations1.s4_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.generations1.s4_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.generations1.s4_2	study record	ground digest (run)	code	experiments/conformance.unify.generations1.json: matches the store file			
+conformance.unify.generations1.s4_2	study record	ground place (source)	code	conformance/unify/GENERATIONS1_RESULTS.md:73 exists at fd430a56 and in the worktree			
+conformance.unify.generations1.s4_2	study record	comparison (sealed, match)	code	Plant 2 symmetric Cayley order: sealed before, state scored, match met (at most), effect found			
+conformance.unify.generations1.s4_2	study record	comparison stake digest	code	conformance/unify/GENERATIONS1_STAKE.md: CHANGED since 8c3c8c03 (matches there, not in the worktree or on origin/main)			
+conformance.unify.generations1.s4_2	study record	freeze commit is an ancestor of the result commit	code	8c3c8c03 (conformance/unify/GENERATIONS1_STAKE.md) -> 45f5e73b: yes			
+conformance.unify.generations1.s4_2	study record	on a disputed list	code	no			
+conformance.unify.generations1.s4_2	study record	waits for a person (waiting.jsonl)	code	no			
+conformance.unify.generations1.s4_2	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: repeats)			
+conformance.unify.generations1.s4_2	study record	tied to tasks	code	none			
+conformance.unify.generations1.s4_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.generations1.s4_2	study record	report digest	code	conformance/unify/GENERATIONS1_RESULTS.md: matches (worktree)			
+conformance.unify.generations1.s4_2	study record	bank row	code	2 of 7; sealed yes; numbers yes; rerun no			
+conformance.unify.generations1.s4_2	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GENERATIONS1_STAKE.md 2e84fd5c -> report 45f5e73b: yes			
+conformance.unify.generations1.s4_2	study record	number 384 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.unify.generations1.s4_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	colour triples are orbits only on the symmetric Cayley step; checker: pending (file_not_held); stake file of "Plant 2 symmetric Cayley order": conformance/unify/GENERATIONS1_STAKE.md: CHANGED since 8c3c8c03 (matches there, not in the worktree or on origin/main); 384: not looked for by the tracer
+conformance.unify.generations1.s4	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.generations1.s4	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.generations1.s4	study record	ground digest (run)	code	experiments/conformance.unify.generations1.json: matches the store file			
+conformance.unify.generations1.s4	study record	ground place (source)	code	conformance/unify/GENERATIONS1_RESULTS.md:69 exists at fd430a56 and in the worktree			
+conformance.unify.generations1.s4	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.generations1.s4	study record	on a disputed list	code	no			
+conformance.unify.generations1.s4	study record	waits for a person (waiting.jsonl)	code	holon.use.b12.*: no_method_yet			
+conformance.unify.generations1.s4	study record	links (qualifies, corrects, contradicts)	code	none against (4 links: supports, led_to)			
+conformance.unify.generations1.s4	study record	tied to tasks	code	B12 as premise, B16a as limit			
+conformance.unify.generations1.s4	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.generations1.s4	study record	report digest	code	conformance/unify/GENERATIONS1_RESULTS.md: matches (worktree)			
+conformance.unify.generations1.s4	study record	bank row	code	2 of 7; sealed yes; numbers yes; rerun no			
+conformance.unify.generations1.s4	study record	plan frozen before the report (git ancestry)	code	conformance/unify/GENERATIONS1_STAKE.md 2e84fd5c -> report 45f5e73b: yes			
+conformance.unify.generations1.s4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	no exact map relates the three colour nodes of a class on the walk of the record; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b12: no_method_yet)
+conformance.unify.rca_gauge_cone1.s2_3	study record	record is in a store	code	holon; kind conclusion, strength open, held reported			
+conformance.unify.rca_gauge_cone1.s2_3	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.rca_gauge_cone1.s2_3	study record	ground digest (run)	code	experiments/conformance.unify.rca_gauge_cone1.json: matches the store file			
+conformance.unify.rca_gauge_cone1.s2_3	study record	ground place (source)	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md:40 exists at fd430a56 and in the worktree			
+conformance.unify.rca_gauge_cone1.s2_3	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.rca_gauge_cone1.s2_3	study record	on a disputed list	code	no			
+conformance.unify.rca_gauge_cone1.s2_3	study record	waits for a person (waiting.jsonl)	code	holon.use.b5.*: no_method_yet; holon.use.b6.*: no_method_yet			
+conformance.unify.rca_gauge_cone1.s2_3	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: led_to)			
+conformance.unify.rca_gauge_cone1.s2_3	study record	tied to tasks	code	B5 as premise, B6 as premise, B16a as limit			
+conformance.unify.rca_gauge_cone1.s2_3	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.rca_gauge_cone1.s2_3	study record	report digest	code	conformance/unify/RCA_GAUGE_CONE1_RESULTS.md: matches (worktree)			
+conformance.unify.rca_gauge_cone1.s2_3	study record	bank row	code	0 of 7; sealed no; numbers no; rerun no			
+conformance.unify.rca_gauge_cone1.s2_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_STAKE.md f349de5c -> report cfee0519: yes			
+conformance.unify.rca_gauge_cone1.s2_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md bd1a8673 -> report cfee0519: yes			
+conformance.unify.rca_gauge_cone1.s2_3	study record	plan frozen before the report (git ancestry)	code	conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md 0ffa225c -> report cfee0519: NO			
+conformance.unify.rca_gauge_cone1.s2_3	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	argued; on U_RCA, not the walk of the record; checker: pending (file_not_held); a tie of it to another task waits (holon.use.b5: no_method_yet); a tie of it to another task waits (holon.use.b6: no_method_yet); conformance/unify/RCA_GAUGE_CONE1_AMENDMENT2.md was not frozen before the report
+conformance.unify.end_to_end.s7_10	study record	record is in a store	code	holon-documents; kind fact, strength measured, held reported			
+conformance.unify.end_to_end.s7_10	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.end_to_end.s7_10	study record	ground digest (run)	code	experiments/conformance.unify.end_to_end.json: matches the store file			
+conformance.unify.end_to_end.s7_10	study record	ground place (source)	code	conformance/unify/END_TO_END.md:479 exists at fd430a56 and in the worktree			
+conformance.unify.end_to_end.s7_10	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.end_to_end.s7_10	study record	on a disputed list	code	no			
+conformance.unify.end_to_end.s7_10	study record	waits for a person (waiting.jsonl)	code	holon_documents.use.b7.*: no_method_yet; holon_documents.use.f10.*: no_method_yet			
+conformance.unify.end_to_end.s7_10	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.end_to_end.s7_10	study record	tied to tasks	code	B7 as background, F10 as limit			
+conformance.unify.end_to_end.s7_10	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.end_to_end.s7_10	study record	report digest	code	conformance/unify/END_TO_END.md: matches (worktree)			
+conformance.unify.end_to_end.s7_10	study record	bank row	code	no bank row			
+conformance.unify.end_to_end.s7_10	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	a report of a Lean check; the walk enters only through card = 16; checker: pending (file_not_held); a tie of it to another task waits (holon_documents.use.b7: no_method_yet); a tie of it to another task waits (holon_documents.use.f10: no_method_yet)
+papers.ii.s2_4	study record	record is in a store	code	holon-documents; kind conclusion, strength open, held reported			
+papers.ii.s2_4	study record	holds under study.py check	code	pending (file_not_held)			
+papers.ii.s2_4	study record	ground digest (run)	code	experiments/papers.ii.json: matches the store file			
+papers.ii.s2_4	study record	ground place (source)	code	papers/II.md:40 exists at fd430a56 and in the worktree			
+papers.ii.s2_4	study record	comparison (sealed, match)	code	none on record			
+papers.ii.s2_4	study record	on a disputed list	code	holon_documents_uses/again/disputed.tsv: tie to task A14; second look mend; refused again by check; waits for a person			
+papers.ii.s2_4	study record	waits for a person (waiting.jsonl)	code	holon_documents.use.a10.*: no_method_yet			
+papers.ii.s2_4	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+papers.ii.s2_4	study record	tied to tasks	code	A10 as test			
+papers.ii.s2_4	study record	experiment run again	code	no: it has not been run again here			
+papers.ii.s2_4	study record	report digest	code	papers/II.md: matches (worktree)			
+papers.ii.s2_4	study record	bank row	code	no bank row			
+papers.ii.s2_4	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	the report does not say whether the 6 of 96 was computed; Lean colour_bits_six_of_96 computes it; checker: pending (file_not_held); its tie to A14 is disputed (not a tie this work uses); a tie of it to another task waits (holon_documents.use.a10: no_method_yet)
+papers.ii.s2_5	study record	record is in a store	code	holon-documents; kind conclusion, strength open, held reported			
+papers.ii.s2_5	study record	holds under study.py check	code	pending (file_not_held)			
+papers.ii.s2_5	study record	ground digest (run)	code	experiments/papers.ii.json: matches the store file			
+papers.ii.s2_5	study record	ground place (source)	code	papers/II.md:51 exists at fd430a56 and in the worktree			
+papers.ii.s2_5	study record	comparison (sealed, match)	code	none on record			
+papers.ii.s2_5	study record	on a disputed list	code	no			
+papers.ii.s2_5	study record	waits for a person (waiting.jsonl)	code	no			
+papers.ii.s2_5	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+papers.ii.s2_5	study record	tied to tasks	code	none			
+papers.ii.s2_5	study record	experiment run again	code	no: it has not been run again here			
+papers.ii.s2_5	study record	report digest	code	papers/II.md: matches (worktree)			
+papers.ii.s2_5	study record	bank row	code	no bank row			
+papers.ii.s2_5	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	scope: "this uniqueness concerns this encoding only"; checker: pending (file_not_held)
+conformance.omega.held_charge1.s2_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.held_charge1.s2_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.held_charge1.s2_2	study record	ground digest (run)	code	experiments/conformance.omega.held_charge1.json: matches the store file			
+conformance.omega.held_charge1.s2_2	study record	ground place (source)	code	conformance/omega/HELD_CHARGE1_RESULTS.md:29 exists at fd430a56 and in the worktree			
+conformance.omega.held_charge1.s2_2	study record	comparison (sealed, match)	code	none on record			
+conformance.omega.held_charge1.s2_2	study record	on a disputed list	code	holon_stakes/again/disputed.tsv: comparison EX-4/ORB line: orbit thirds; second look stand; refused again by check; waits for a person			
+conformance.omega.held_charge1.s2_2	study record	waits for a person (waiting.jsonl)	code	holon.use.a10.*: no_method_yet; holon.use.a12.*: no_method_yet			
+conformance.omega.held_charge1.s2_2	study record	links (qualifies, corrects, contradicts)	code	harvest.unify.three_families1.erratum_held_charge qualifies conformance.omega.held_charge1.s2_2			
+conformance.omega.held_charge1.s2_2	study record	tied to tasks	code	A10 as premise, A12 as background, A12 as premise			
+conformance.omega.held_charge1.s2_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.held_charge1.s2_2	study record	report digest	code	conformance/omega/HELD_CHARGE1_RESULTS.md: matches (worktree)			
+conformance.omega.held_charge1.s2_2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.held_charge1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_STAKE.md 99d41da9 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s2_2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_AMEND1.md d33b4e11 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s2_2	study record	= standing	code rule over the rows above; the limit is reading		disputed	disputed: conformance.omega.held_charge1 | conformance.omega.held_charge1.s2_2 | EX-4/ORB line: orbi	true on the lattice's 108 patterns only (erratum); its comparison EX-4/ORB is on a disputed list; checker: pending (file_not_held); a tie of it to another task waits (holon.use.a10: no_method_yet); ITS TIE TO A12 WAITS (holon.use.a12: no_method_yet); qualifies by harvest.unify.three_families1.erratum_held_charge
+conformance.omega.held_charge1.s2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.held_charge1.s2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.held_charge1.s2	study record	ground digest (run)	code	experiments/conformance.omega.held_charge1.json: matches the store file			
+conformance.omega.held_charge1.s2	study record	ground place (source)	code	conformance/omega/HELD_CHARGE1_RESULTS.md:17 exists at fd430a56 and in the worktree			
+conformance.omega.held_charge1.s2	study record	comparison (sealed, match)	code	M line: one-place patterns, map between the words: sealed before, state scored, match missed (at most), effect none			
+conformance.omega.held_charge1.s2	study record	comparison stake digest	code	conformance/omega/HELD_CHARGE1_STAKE.md: matches at worktree and origin/main			
+conformance.omega.held_charge1.s2	study record	freeze commit is an ancestor of the result commit	code	99d41da9 (conformance/omega/HELD_CHARGE1_STAKE.md) -> f5fc591d: yes			
+conformance.omega.held_charge1.s2	study record	on a disputed list	code	no			
+conformance.omega.held_charge1.s2	study record	waits for a person (waiting.jsonl)	code	holon.use.a12.*: no_method_yet			
+conformance.omega.held_charge1.s2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.held_charge1.s2	study record	tied to tasks	code	A12 as background			
+conformance.omega.held_charge1.s2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.held_charge1.s2	study record	report digest	code	conformance/omega/HELD_CHARGE1_RESULTS.md: matches (worktree)			
+conformance.omega.held_charge1.s2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.held_charge1.s2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_STAKE.md 99d41da9 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_AMEND1.md d33b4e11 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	rule M-line sealed before and missed; checker: pending (file_not_held); rule "M line: one-place patterns, map between the words" missed; ITS TIE TO A12 WAITS (holon.use.a12: no_method_yet)
+conformance.omega.held_charge1.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.held_charge1.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.held_charge1.s1	study record	ground digest (run)	code	experiments/conformance.omega.held_charge1.json: matches the store file			
+conformance.omega.held_charge1.s1	study record	ground place (source)	code	conformance/omega/HELD_CHARGE1_RESULTS.md:9 exists at fd430a56 and in the worktree			
+conformance.omega.held_charge1.s1	study record	comparison (sealed, match)	code	G-THM: theorem checked numerically: sealed before, state scored, match met (at most), effect -			
+conformance.omega.held_charge1.s1	study record	comparison stake digest	code	conformance/omega/HELD_CHARGE1_STAKE.md: matches at worktree and origin/main			
+conformance.omega.held_charge1.s1	study record	freeze commit is an ancestor of the result commit	code	99d41da9 (conformance/omega/HELD_CHARGE1_STAKE.md) -> f5fc591d: yes			
+conformance.omega.held_charge1.s1	study record	on a disputed list	code	no			
+conformance.omega.held_charge1.s1	study record	waits for a person (waiting.jsonl)	code	holon.use.a12.*: no_method_yet			
+conformance.omega.held_charge1.s1	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.held_charge1.s1	study record	tied to tasks	code	A12 as test			
+conformance.omega.held_charge1.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.held_charge1.s1	study record	report digest	code	conformance/omega/HELD_CHARGE1_RESULTS.md: matches (worktree)			
+conformance.omega.held_charge1.s1	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.held_charge1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_STAKE.md 99d41da9 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s1	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_AMEND1.md d33b4e11 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s1	study record	number 6.1e-6 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.omega.held_charge1.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	plant xix convicted only after a gate fix made after the staked run; checker: pending (file_not_held); ITS TIE TO A12 WAITS (holon.use.a12: no_method_yet); 6.1e-6: not looked for by the tracer
+conformance.omega.held_charge1.s3_2	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.omega.held_charge1.s3_2	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.omega.held_charge1.s3_2	study record	ground digest (run)	code	experiments/conformance.omega.held_charge1.json: matches the store file			
+conformance.omega.held_charge1.s3_2	study record	ground place (source)	code	conformance/omega/HELD_CHARGE1_RESULTS.md:42 exists at fd430a56 and in the worktree			
+conformance.omega.held_charge1.s3_2	study record	comparison (sealed, match)	code	MS-2: rho depends on mode only through Phi: sealed before, state scored, match missed (at most), effect -			
+conformance.omega.held_charge1.s3_2	study record	comparison stake digest	code	conformance/omega/HELD_CHARGE1_STAKE.md: matches at worktree and origin/main			
+conformance.omega.held_charge1.s3_2	study record	freeze commit is an ancestor of the result commit	code	99d41da9 (conformance/omega/HELD_CHARGE1_STAKE.md) -> f5fc591d: yes			
+conformance.omega.held_charge1.s3_2	study record	on a disputed list	code	no			
+conformance.omega.held_charge1.s3_2	study record	waits for a person (waiting.jsonl)	code	holon.use.a12.*: no_method_yet			
+conformance.omega.held_charge1.s3_2	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.omega.held_charge1.s3_2	study record	tied to tasks	code	A12 as test			
+conformance.omega.held_charge1.s3_2	study record	experiment run again	code	no: it has not been run again here			
+conformance.omega.held_charge1.s3_2	study record	report digest	code	conformance/omega/HELD_CHARGE1_RESULTS.md: matches (worktree)			
+conformance.omega.held_charge1.s3_2	study record	bank row	code	2 of 7; sealed yes; numbers no; rerun no			
+conformance.omega.held_charge1.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_STAKE.md 99d41da9 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s3_2	study record	plan frozen before the report (git ancestry)	code	conformance/omega/HELD_CHARGE1_AMEND1.md d33b4e11 -> report f5fc591d: yes			
+conformance.omega.held_charge1.s3_2	study record	number 988 in a kept file (traced.tsv)	code	not looked for by the tracer			
+conformance.omega.held_charge1.s3_2	study record	number 4,251 in a kept file (traced.tsv)	code	found only beside in conformance/omega/held_charge1/measure_32.txt line 1331			
+conformance.omega.held_charge1.s3_2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	MS-2 sealed before and missed; bears on drive_follows_share, not on the sixteen's count; checker: pending (file_not_held); rule "MS-2: rho depends on mode only through Phi" missed; ITS TIE TO A12 WAITS (holon.use.a12: no_method_yet); 988: not looked for by the tracer; 4,251: found only beside
+harvest.unify.three_families1.ls2	study record	record is in a store	code	forward/harvest.unify.three_families1; kind fact, strength measured, held reported			
+harvest.unify.three_families1.ls2	study record	holds under study.py check	code	pending (file_not_held)			
+harvest.unify.three_families1.ls2	study record	ground place (source)	code	conformance/unify/three_families1/READ.txt:23 exists at a00e0fe2 and in the worktree			
+harvest.unify.three_families1.ls2	study record	ground digest (run)	code	6f0e2f50925f: not in files.jsonl			
+harvest.unify.three_families1.ls2	study record	comparison (sealed, match)	code	LS2, the colour: sealed before, state scored, match met (at most), effect found			
+harvest.unify.three_families1.ls2	study record	on a disputed list	code	no			
+harvest.unify.three_families1.ls2	study record	waits for a person (waiting.jsonl)	code	no			
+harvest.unify.three_families1.ls2	study record	links (qualifies, corrects, contradicts)	code	none against (1 links: supports)			
+harvest.unify.three_families1.ls2	study record	tied to tasks	code	A12 as background			
+harvest.unify.three_families1.ls2	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	forward store; exact in Q(sqrt2); checker: pending (file_not_held)
+harvest.unify.three_families1.erratum_held_charge	study record	record is in a store	code	forward/harvest.unify.three_families1; kind fact, strength measured, held reported			
+harvest.unify.three_families1.erratum_held_charge	study record	holds under study.py check	code	holds			
+harvest.unify.three_families1.erratum_held_charge	study record	ground place (source)	code	conformance/ERRATA_2026-12-07.md:23 exists at 2e719a98 and in the worktree			
+harvest.unify.three_families1.erratum_held_charge	study record	ground place (source)	code	conformance/ERRATA_2026-12-07.md:23 exists at 2e719a98 and in the worktree			
+harvest.unify.three_families1.erratum_held_charge	study record	comparison (sealed, match)	code	none on record			
+harvest.unify.three_families1.erratum_held_charge	study record	on a disputed list	code	no			
+harvest.unify.three_families1.erratum_held_charge	study record	waits for a person (waiting.jsonl)	code	no			
+harvest.unify.three_families1.erratum_held_charge	study record	links (qualifies, corrects, contradicts)	code	harvest.unify.three_families1.erratum_held_charge qualifies conformance.omega.held_charge1.s2_2			
+harvest.unify.three_families1.erratum_held_charge	study record	tied to tasks	code	none			
+harvest.unify.three_families1.erratum_held_charge	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	an erratum row committed after the stake and before the first result
+conformance.unify.word_cost.s1	study record	record is in a store	code	holon; kind fact, strength measured, held reported			
+conformance.unify.word_cost.s1	study record	holds under study.py check	code	pending (file_not_held)			
+conformance.unify.word_cost.s1	study record	ground digest (run)	code	experiments/conformance.unify.word_cost.json: matches the store file			
+conformance.unify.word_cost.s1	study record	ground place (source)	code	conformance/unify/WORD_COST_RESULTS.md:17 exists at fd430a56 and in the worktree			
+conformance.unify.word_cost.s1	study record	comparison (sealed, match)	code	none on record			
+conformance.unify.word_cost.s1	study record	on a disputed list	code	holon_links/again-contradicts-corrects/disputed.tsv: comparison ; second look mend; refused again by check; waits for a person			
+conformance.unify.word_cost.s1	study record	waits for a person (waiting.jsonl)	code	holon.use.a10.*: no_method_yet			
+conformance.unify.word_cost.s1	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+conformance.unify.word_cost.s1	study record	tied to tasks	code	A10 as background			
+conformance.unify.word_cost.s1	study record	experiment run again	code	no: it has not been run again here			
+conformance.unify.word_cost.s1	study record	report digest	code	conformance/unify/WORD_COST_RESULTS.md: matches (worktree)			
+conformance.unify.word_cost.s1	study record	bank row	code	1 of 7; sealed no; numbers no; rerun no			
+conformance.unify.word_cost.s1	study record	number 5.3333 in a kept file (traced.tsv)	code	found in conformance/unify/word_cost/run.txt line 75			
+conformance.unify.word_cost.s1	study record	kept file still holds 5.3333	code	conformance/unify/word_cost/run.txt line 75 holds 5.3333			
+conformance.unify.word_cost.s1	study record	number 4.6192 in a kept file (traced.tsv)	code	found in conformance/unify/word_cost/run.txt line 23			
+conformance.unify.word_cost.s1	study record	kept file still holds 4.6192	code	conformance/unify/word_cost/run.txt line 23 holds 4.6192			
+conformance.unify.word_cost.s1	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	no plan found in bank.tsv; its contradicts-link to word_cost4.s1_2 is disputed; checker: pending (file_not_held); the link "conformance.unify.word_cost.s1 | conformance.unify.word_cost4.s1_2" (contradicts) is disputed and waits for a person; the record itself is not; a tie of it to another task waits (holon.use.a10: no_method_yet); no plan sealed before the read (unsealed number)
+steelman.l23.one_generation	study record	record is in a store	code	forward/steelman.claims; kind conclusion, strength wager, held reported			
+steelman.l23.one_generation	study record	holds under study.py check	code	holds			
+steelman.l23.one_generation	study record	ground place (source)	code	STEELMAN.md:23 exists at fd430a56 and in the worktree			
+steelman.l23.one_generation	study record	ground place (proof)	code	lean/CIRISHolon/Forced.lean exists at fd430a56 and in the worktree			
+steelman.l23.one_generation	study record	comparison (sealed, match)	code	none on record			
+steelman.l23.one_generation	study record	on a disputed list	code	no			
+steelman.l23.one_generation	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l23.one_generation	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l23.one_generation	study record	tied to tasks	code	A12 as test, B17a as test			
+steelman.l23.one_generation	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	forward steelman claim; tied to A12 and B17a
+steelman.l375.sixteen_one_generation	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l375.sixteen_one_generation	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l375.sixteen_one_generation	study record	ground place (source)	code	STEELMAN.md:375 exists at fd430a56 and in the worktree			
+steelman.l375.sixteen_one_generation	study record	ground place (proof)	code	lean/CIRISHolon/StraightLine.lean exists at fd430a56 and in the worktree			
+steelman.l375.sixteen_one_generation	study record	ground place (proof)	code	lean/CIRISHolon/Forced.lean exists at fd430a56 and in the worktree			
+steelman.l375.sixteen_one_generation	study record	comparison (sealed, match)	code	none on record			
+steelman.l375.sixteen_one_generation	study record	on a disputed list	code	no			
+steelman.l375.sixteen_one_generation	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l375.sixteen_one_generation	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l375.sixteen_one_generation	study record	tied to tasks	code	B17a as premise			
+steelman.l375.sixteen_one_generation	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	amber; one experiment; tied to B17a; checker: pending (record_not_held)
+steelman.l377.four_of_132	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l377.four_of_132	study record	holds under study.py check	code	holds			
+steelman.l377.four_of_132	study record	ground place (source)	code	STEELMAN.md:377 exists at fd430a56 and in the worktree			
+steelman.l377.four_of_132	study record	ground place (proof)	code	lean/CIRISHolon/GaugeGroup.lean exists at fd430a56 and in the worktree			
+steelman.l377.four_of_132	study record	comparison (sealed, match)	code	none on record			
+steelman.l377.four_of_132	study record	on a disputed list	code	no			
+steelman.l377.four_of_132	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l377.four_of_132	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l377.four_of_132	study record	tied to tasks	code	none			
+steelman.l377.four_of_132	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	forward steelman claim
+steelman.l381.states_nodes_sectors	study record	record is in a store	code	forward/steelman.claims; kind conclusion, strength wager, held reported			
+steelman.l381.states_nodes_sectors	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l381.states_nodes_sectors	study record	ground place (source)	code	STEELMAN.md:381 exists at fd430a56 and in the worktree			
+steelman.l381.states_nodes_sectors	study record	comparison (sealed, match)	code	none on record			
+steelman.l381.states_nodes_sectors	study record	on a disputed list	code	no			
+steelman.l381.states_nodes_sectors	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l381.states_nodes_sectors	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l381.states_nodes_sectors	study record	tied to tasks	code	none			
+steelman.l381.states_nodes_sectors	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	theory, no Lean; a premise of the forcing result, not an output; product of two records' objects; checker: pending (record_not_held)
+steelman.l381.colour_six_of_96	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l381.colour_six_of_96	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l381.colour_six_of_96	study record	ground place (source)	code	STEELMAN.md:381 exists at fd430a56 and in the worktree			
+steelman.l381.colour_six_of_96	study record	ground place (proof)	code	lean/CIRISHolon/Forced.lean exists at fd430a56 and in the worktree			
+steelman.l381.colour_six_of_96	study record	comparison (sealed, match)	code	none on record			
+steelman.l381.colour_six_of_96	study record	on a disputed list	code	no			
+steelman.l381.colour_six_of_96	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l381.colour_six_of_96	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l381.colour_six_of_96	study record	tied to tasks	code	none			
+steelman.l381.colour_six_of_96	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	selector is the charge formula written on corner bits (an identification); checker: pending (record_not_held)
+steelman.l383.second_weak_bit	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l383.second_weak_bit	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l383.second_weak_bit	study record	ground place (source)	code	STEELMAN.md:383 exists at fd430a56 and in the worktree			
+steelman.l383.second_weak_bit	study record	ground place (proof)	code	lean/CIRISHolon/Forced.lean exists at fd430a56 and in the worktree			
+steelman.l383.second_weak_bit	study record	comparison (sealed, match)	code	none on record			
+steelman.l383.second_weak_bit	study record	on a disputed list	code	no			
+steelman.l383.second_weak_bit	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l383.second_weak_bit	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l383.second_weak_bit	study record	tied to tasks	code	B17a as premise			
+steelman.l383.second_weak_bit	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	amber; rests on two records with no stake; checker: pending (record_not_held)
+steelman.l385.chirality_symmetric_step	study record	record is in a store	code	forward/steelman.claims; kind conclusion, strength open, held reported			
+steelman.l385.chirality_symmetric_step	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l385.chirality_symmetric_step	study record	ground place (source)	code	STEELMAN.md:385 exists at fd430a56 and in the worktree			
+steelman.l385.chirality_symmetric_step	study record	comparison (sealed, match)	code	none on record			
+steelman.l385.chirality_symmetric_step	study record	on a disputed list	code	no			
+steelman.l385.chirality_symmetric_step	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l385.chirality_symmetric_step	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l385.chirality_symmetric_step	study record	tied to tasks	code	none			
+steelman.l385.chirality_symmetric_step	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	derived, unchecked; no Lean; checker: pending (record_not_held)
+steelman.l387.nothing_off_charges	study record	record is in a store	code	forward/steelman.claims; kind conclusion, strength wager, held reported			
+steelman.l387.nothing_off_charges	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l387.nothing_off_charges	study record	ground place (source)	code	STEELMAN.md:387 exists at fd430a56 and in the worktree			
+steelman.l387.nothing_off_charges	study record	comparison (sealed, match)	code	none on record			
+steelman.l387.nothing_off_charges	study record	on a disputed list	code	no			
+steelman.l387.nothing_off_charges	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l387.nothing_off_charges	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l387.nothing_off_charges	study record	tied to tasks	code	none			
+steelman.l387.nothing_off_charges	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	theory, no grounds; stronger than the theorems (EVAL:598); checker: pending (record_not_held)
+steelman.l387.five_bit_code_credit	study record	record is in a store	code	forward/steelman.claims; kind conclusion, strength open, held reported			
+steelman.l387.five_bit_code_credit	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l387.five_bit_code_credit	study record	ground place (source)	code	STEELMAN.md:387 exists at fd430a56 and in the worktree			
+steelman.l387.five_bit_code_credit	study record	comparison (sealed, match)	code	none on record			
+steelman.l387.five_bit_code_credit	study record	on a disputed list	code	no			
+steelman.l387.five_bit_code_credit	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l387.five_bit_code_credit	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l387.five_bit_code_credit	study record	tied to tasks	code	none			
+steelman.l387.five_bit_code_credit	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	credit line; the sources were not opened (literature check owed); checker: pending (record_not_held)
+steelman.l390.forced_charge	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l390.forced_charge	study record	holds under study.py check	code	pending (record_not_held)			
+steelman.l390.forced_charge	study record	ground place (source)	code	STEELMAN.md:390 exists at fd430a56 and in the worktree			
+steelman.l390.forced_charge	study record	ground place (proof)	code	lean/CIRISHolon/Forced.lean exists at fd430a56 and in the worktree			
+steelman.l390.forced_charge	study record	comparison (sealed, match)	code	none on record			
+steelman.l390.forced_charge	study record	on a disputed list	code	no			
+steelman.l390.forced_charge	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l390.forced_charge	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l390.forced_charge	study record	tied to tasks	code	B17a as premise			
+steelman.l390.forced_charge	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	an identity between two formulas; that the second is the walk's rests on FRAME-SIXTEEN-1 S1 and the corner-bit transfer; checker: pending (record_not_held)
+steelman.l645.gauge_group_4_of_132	study record	record is in a store	code	forward/steelman.claims; kind proof, strength proved, held reported			
+steelman.l645.gauge_group_4_of_132	study record	holds under study.py check	code	holds			
+steelman.l645.gauge_group_4_of_132	study record	ground place (source)	code	STEELMAN.md:645 exists at fd430a56 and in the worktree			
+steelman.l645.gauge_group_4_of_132	study record	ground place (proof)	code	lean/CIRISHolon/EndToEndGroup.lean exists at fd430a56 and in the worktree			
+steelman.l645.gauge_group_4_of_132	study record	ground place (proof)	code	lean/CIRISHolon/Forced.lean exists at fd430a56 and in the worktree			
+steelman.l645.gauge_group_4_of_132	study record	comparison (sealed, match)	code	none on record			
+steelman.l645.gauge_group_4_of_132	study record	on a disputed list	code	no			
+steelman.l645.gauge_group_4_of_132	study record	waits for a person (waiting.jsonl)	code	no			
+steelman.l645.gauge_group_4_of_132	study record	links (qualifies, corrects, contradicts)	code	none against (0 links: none)			
+steelman.l645.gauge_group_4_of_132	study record	tied to tasks	code	CIRISHolon GANTT.md as test			
+steelman.l645.gauge_group_4_of_132	study record	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named; code checks found nothing against it; content not re-checked	exhaustive filter over a hand-made list; the hypercharge theorem takes the SM table
+lean/CIRISHolon/Forced.lean at 9402562e	proof	each declaration exists at the cited line	code	24 of 24 exact: corner_phase@85, corner_thirds@110, corner_alone@140, all_pi_lone_third@153, corner_alone_two_pi@161, corner_alone_all@174, State@185, forcedBit@191, wordOf@195, forced_iff@199, odd_iff_phase@207, forced_iff_phase@217, forced_charge@235, target_eq@277, search_all@318, reading_forced@324, colour_bits_six_of_96@343, smGen@426, forced_is_generation@435, censusL_eq@455, reading_forced_sm@463, sixteen_encodings_agree@488, anomalies_affine@533, centring@583			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	stated hypotheses or conclusion in the signature (regex)	code	forced_iff: 1 of 1 | forced_charge: 1 of 1 | reading_forced: 2 of 2 | colour_bits_six_of_96: 2 of 2 | forced_is_generation: 1 of 1 | reading_forced_sm: 1 of 1 | anomalies_affine: 1 of 1			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 eb5749ae54b1)			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:02:36.680Z			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	corner_phase: propext, Classical.choice, Quot.sound | corner_thirds: propext, Classical.choice, Quot.sound | corner_alone: propext, Classical.choice, Quot.sound | all_pi_lone_third: propext, Classical.choice, Quot.sound | corner_alone_two_pi: propext, Classical.choice, Quot.sound | corner_alone_all: propext, Classical.choice, Quot.sound | forced_iff: propext, Quot.sound | odd_iff_phase: propext, Classical.choice, Quot.sound | forced_iff_phase: propext, Classical.choice, Quot.sound | forced_charge: propext, Quot.sound | target_eq: propext | search_all: propext | reading_forced: propext, Quot.sound | colour_bits_six_of_96: propext, Classical.choice, Quot.sound | forced_is_generation: propext, Classical.choice, Quot.sound | censusL_eq: propext | reading_forced_sm: propext, Classical.choice, Quot.sound | sixteen_encodings_agree: propext, Classical.choice, Quot.sound | anomalies_affine: propext, Classical.choice, Quot.sound | centring: propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: State := Bool^4 and wordOf (corner bits -> step bits, beat -> w1) are definitions, i.e. identifications; reading_forced quantifies over the fifth bit only; colour_bits_six_of_96 over 96 bit relabellings only with charge6 fixed; smGen is a comparison in forced_is_generation and a hypothesis in reading_forced_sm; anomalies_affine covers affine Y(m,n) on the fixed parity; the 16-vs-16bar choice is the "!" in forcedBit			
+lean/CIRISHolon/Forced.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: State := Bool^4 and wordOf (corner bits -> step bits, beat -> w1) are definitions, i.e. identifications; reading_forced quantifies over the fifth bit only; colour_bits_six_of_96 over 96 bit relabellings only with charge6 fixed; smGen is a comparison in forced_is_generation and a hypothesis in reading_forced_sm; anomalies_affine covers affine Y(m,n) on the fixed parity; the 16-vs-16bar choice is the "!" in forcedBit
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	each declaration exists at the cited line	code	11 of 11 exact: Word@1100, Allowed@1106, charge6@1122, isospin4@1125, hyper12@1128, sixteen_words@1133, one_three_three_one@1139, charge_sums_vanish@1150, anomalies_A5_A6@1165, other_parity@1181, charge_is_read_place@1637			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	stated hypotheses or conclusion in the signature (regex)	code	sixteen_words: 1 of 1			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 29f6d5c16661)			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: yes			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:02:08.522Z			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	sixteen_words: propext, Quot.sound | one_three_three_one: propext, Quot.sound | charge_sums_vanish: propext, Quot.sound | anomalies_A5_A6: propext, Quot.sound | other_parity: propext, Quot.sound | charge_is_read_place: propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: charge6, isospin4, hyper12 and Allowed are the inherited Baez-Huerta / SU(5) definitions, not derived from the walk; every count holds them fixed; charge_is_read_place carries Phi k != 0			
+lean/CIRISHolon/StraightLine.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: charge6, isospin4, hyper12 and Allowed are the inherited Baez-Huerta / SU(5) definitions, not derived from the walk; every count holds them fixed; charge_is_read_place carries Phi k != 0
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	each declaration exists at the cited line	code	3 of 3 exact: corner_frame@263, corner_beat@267, cornerSign_odd@277			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 b1606b0c8e35)			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:03:12.219Z			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	corner_frame: propext, Classical.choice, Quot.sound | corner_beat: propext, Classical.choice, Quot.sound | cornerSign_odd: propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: that the 8 Weyl nodes ARE these 8 corners is taken from GENERATIONS1, not proved			
+lean/CIRISHolon/NuWeakRead.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: that the 8 Weyl nodes ARE these 8 corners is taken from GENERATIONS1, not proved
+lean/CIRISHolon/Tower.lean at 9402562e	proof	each declaration exists at the cited line	code	1 of 1 exact: sixteen@263			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 00dc2d36598e)			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: yes			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:02:39.494Z			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	sixteen: propext, Quot.sound			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: re-export of StraightLine.sixteen_words			
+lean/CIRISHolon/Tower.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: re-export of StraightLine.sixteen_words
+lean/CIRISHolon/Whole.lean at 9402562e	proof	each declaration exists at the cited line	code	4 of 4 exact: sixteenIso@58, same_words@63, forces_alike@97, weak_angle@102			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 b6d9057eeaa3)			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:01:47.915Z			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	same_words: propext, Classical.choice, Quot.sound | forces_alike: propext, Classical.choice, Quot.sound | weak_angle: propext, Classical.choice, Quot.sound			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: hand table sixteenIso; the 3/5 normalisation comes with the inherited charge formulas			
+lean/CIRISHolon/Whole.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: hand table sixteenIso; the 3/5 normalisation comes with the inherited charge formulas
+lean/CIRISHolon/Locks.lean at 9402562e	proof	each declaration exists at the cited line	code	2 of 2 exact: sixteen@146, antiparticle_frame@242			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 b8a5d61b399d)			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:01:39.029Z			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	antiparticle_frame: propext			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: Locks.sixteen is a hand table; antiparticle_frame is for an abstract group			
+lean/CIRISHolon/Locks.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: Locks.sixteen is a hand table; antiparticle_frame is for an abstract group
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	each declaration exists at the cited line	code	6 of 6 exact: candidates_complete@995, candidates_count@1158, complex_count@1178, complex_anomaly_free_count@1185, Cand.consistent@1332, gauge_group_four_of_132@1380			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	stated hypotheses or conclusion in the signature (regex)	code	candidates_count: 1 of 1 | complex_count: 1 of 1 | gauge_group_four_of_132: 1 of 1			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 dd36bd95fd34)			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:33:49.383Z			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	candidates_complete: propext, Classical.choice, Quot.sound | candidates_count: propext | complex_count: propext | complex_anomaly_free_count: propext | gauge_group_four_of_132: propext, Quot.sound			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: imports nothing from the walk; the 132 list is hand-made (rank <= 8, dimension 2-32, regular embeddings, E8 not searched); HoldsGeneration is a target condition			
+lean/CIRISHolon/GaugeGroup.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: imports nothing from the walk; the 132 list is hand-made (rank <= 8, dimension 2-32, regular embeddings, E8 not searched); HoldsGeneration is a target condition
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	each declaration exists at the cited line	code	1 of 1 exact: link_gauge_group@20			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	stated hypotheses or conclusion in the signature (regex)	code	link_gauge_group: 1 of 1			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	file on origin/main, same bytes as the worktree and the cited commit	code	origin/main fde839bf: identical; cited 9402562e: identical (sha256 a4e498a56c51)			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	reachable from the root import list (the default lake target CI builds)	code	origin/main: yes; worktree: yes			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0; named in Audit/AxiomAudit.lean: no			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	compiled here (.olean newer than source; no lake build per CLAUDE.md)	code	yes, olean 2026-12-19T05:34:05.578Z			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	#print axioms of the cited theorems (lake env lean)	code	link_gauge_group: propext, Quot.sound			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	hypotheses and conclusion as steps 2-3 read them	reading	not re-read here beyond the signature words; carried or not reached, per steps 2-3: joins the 132-search to the walk only by a conjunction with card {Allowed} = 16; not imported by EndToEnd.lean (end_to_end.s6_2)			
+lean/CIRISHolon/EndToEndGroup.lean at 9402562e	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	declarations exist where cited; file identical at 9402562e, in the worktree and on origin/main fde839bf; inside the default target CI builds; no sorry or axiom by grep; compiled here; axioms of the cited theorems within propext, Classical.choice, Quot.sound	statement content taken as generated, not re-checked (compiled shows proved as stated, not that it says what A12 needs); carried, not discharged: joins the 132-search to the walk only by a conjunction with card {Allowed} = 16; not imported by EndToEnd.lean (end_to_end.s6_2)
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	commit is an ancestor of the worktree HEAD; worktree bytes equal the commit's; on origin/main	code	ancestor of HEAD: yes; identical: yes; on origin/main: no; pushed: no remote branch contains it			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	each cited declaration exists at the cited line	code	input_parity_is_quasi_energy@96, assigns_card@207, count_gen@211, count_af@215, count_af_chiral@219, af_chiral_iff@275, compare_target@309, plant_no_reading@332, plant_fails@349, be_counts@365, be_tables_distinct@372, bn_counts@378, bn_tables_distinct@385, tables_not_injective@392, weyl_count_and_keeps@416, walk_compatible_six@425, charge_preserving_six@433, ty_preserving_six@441, lone_word_hypercharge@451			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	no sorry, admit, native_decide or axiom declaration (grep, comments stripped)	code	sorry 0, admit/native_decide 0, axiom 0			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	imported by the root (inside CI's lake build and Audit/AxiomAudit.lean)	code	worktree: no; origin/main: no			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	stated conclusions in the signature (regex)	code	af_chiral_iff: yes, count_af_chiral: yes, count_af: yes, count_gen: yes, assigns_card: yes			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	elaborates here (lake env lean on a copy of the committed file with #print axioms appended)	code	exit 0, 0 error(s), 0 sorry warning(s), 192 s; output /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/words.so10.forced/sound4/draft_axioms.out			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	#print axioms of the cited theorems	code	19 of 19 answered; outside {propext, Classical.choice, Quot.sound}: none			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	review on record	code	none: no review file names SO10ForcedDraft			
+lean/CIRISHolon/SO10ForcedDraft.lean at 1084b15e (draft, not imported by the root)	proof	= standing	code rule over the rows above; the limit is reading		sound with a limit	elaborated here with lake env lean, exit 0, no errors, no sorry, standard axioms only (192 s)	a draft no person has reviewed; outside CI (not imported by the root); the anomaly sums are the instrument's sums over a code, not traces over a representation; colour = corner bits and w1 = beat stay premises; the continuous part of question (3) is not stated (no step acts on Forced.State); statement content taken as generated
+conformance/review_ledger/sources/SIXTEEN_FORCED1_REVIEW.md:5-31	evidence file	file exists; sha256	code	/Users/macmini/CIRISHolon-wt/fwd-base/conformance/review_ledger/sources/SIXTEEN_FORCED1_REVIEW.md (39 lines), sha256 be2906cba57c490e			
+conformance/review_ledger/sources/SIXTEEN_FORCED1_REVIEW.md:5-31	evidence file	committed; on origin/main with the same bytes	code	last commit 0e0f7e59 2026-12-09T12:48:55-06:00; origin/main: identical			
+conformance/review_ledger/sources/SIXTEEN_FORCED1_REVIEW.md:5-31	evidence file	the cited words are at the cited lines (regex)	code	line 5: found; line 14: found; line 23: found			
+conformance/review_ledger/sources/SIXTEEN_FORCED1_REVIEW.md:5-31	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	blind review of a draft stake never frozen; no Study record of it
+study/forward/STEELMAN_EVALUATION.md:594-600 (rows 381-390)	evidence file	file exists; sha256	code	/Users/macmini/CIRISHolon-wt/fwd-base/study/forward/STEELMAN_EVALUATION.md (793 lines), sha256 863e4d09f79260f5			
+study/forward/STEELMAN_EVALUATION.md:594-600 (rows 381-390)	evidence file	committed; on origin/main with the same bytes	code	last commit 261760b2 2026-12-18T20:32:56-06:00; origin/main: identical			
+study/forward/STEELMAN_EVALUATION.md:594-600 (rows 381-390)	evidence file	the cited words are at the cited lines (regex)	code	line 594: found; line 595: found; line 596: found; line 598: found; line 600: found			
+study/forward/STEELMAN_EVALUATION.md:594-600 (rows 381-390)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	the evaluation's sorting; forward, newer than the harvest
+STEELMAN.md:374-394 (SO(10) lines and credit)	evidence file	file exists; sha256	code	/Users/macmini/CIRISHolon-wt/fwd-base/STEELMAN.md (954 lines), sha256 fb21d606981fead7			
+STEELMAN.md:374-394 (SO(10) lines and credit)	evidence file	committed; on origin/main with the same bytes	code	last commit 3a3d40f2 2026-12-15T17:53:12-06:00; origin/main: identical			
+STEELMAN.md:374-394 (SO(10) lines and credit)	evidence file	the cited words are at the cited lines (regex)	code	line 387: found; line 394: found			
+STEELMAN.md:374-394 (SO(10) lines and credit)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	credit lines; the sources (Baez-Huerta 2009, Wilczek-Zee 1982, Georgi, Fritzsch-Minkowski) were not opened: literature check owed
+papers/II.md:38-46	evidence file	file exists; sha256	code	/Users/macmini/CIRISHolon-wt/fwd-base/papers/II.md (59 lines), sha256 65d7c0880eb950e3			
+papers/II.md:38-46	evidence file	committed; on origin/main with the same bytes	code	last commit 3a3d40f2 2026-12-15T17:53:12-06:00; origin/main: identical			
+papers/II.md:38-46	evidence file	the cited words are at the cited lines (regex)	code	line 43: found			
+papers/II.md:38-46	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	paper II's scope sentence
+conformance/omega/SIXTEEN_FORCED1_RESULTS.md:3-15	evidence file	file exists; sha256	code	/Users/macmini/CIRISHolon-wt/fwd-base/conformance/omega/SIXTEEN_FORCED1_RESULTS.md (37 lines), sha256 191251fa598dc52a			
+conformance/omega/SIXTEEN_FORCED1_RESULTS.md:3-15	evidence file	committed; on origin/main with the same bytes	code	last commit 6ef66563 2026-12-07T16:48:59-06:00; origin/main: identical			
+conformance/omega/SIXTEEN_FORCED1_RESULTS.md:3-15	evidence file	the cited words are at the cited lines (regex)	code	line 11: found			
+conformance/omega/SIXTEEN_FORCED1_RESULTS.md:3-15	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	derivation with an exact run and no stake
+/Users/macmini/CIRISHolon-wt/CHANCE_LEDGER.md:40 (row 14, gauge group 4 of 132)	evidence file	file exists; sha256	code	/Users/macmini/CIRISHolon-wt/CHANCE_LEDGER.md (199 lines), sha256 61f8a03292952efe			
+/Users/macmini/CIRISHolon-wt/CHANCE_LEDGER.md:40 (row 14, gauge group 4 of 132)	evidence file	committed	code	outside every git repository (no history, no digest on record)			
+/Users/macmini/CIRISHolon-wt/CHANCE_LEDGER.md:40 (row 14, gauge group 4 of 132)	evidence file	the cited words are at the cited lines (regex)	code	line 40: found			
+/Users/macmini/CIRISHolon-wt/CHANCE_LEDGER.md:40 (row 14, gauge group 4 of 132)	evidence file	= standing	code rule over the rows above; the limit is reading		taken as generated	exists where named with the cited words; content not re-checked	a weight on a hand list; outside every repository; not a record
+enum K1: 96 identifications x 65,536 (big.c)	result	the script is kept beside the table (copied from the earlier attempt's scratch r-o55/ and read3/, identical bytes)	code	enum/big.c sha256 60376af509d8223f			
+enum K1: 96 identifications x 65,536 (big.c)	result	rerun here: each figure step 3 reported is in the output	code	96 generation readings over 6,291,456: yes; every identification has exactly one generation reading: yes; anomaly-free and chiral 192: yes; none neither generation nor conjugate: yes; 6 identifications meet the charge: yes			
+enum K1: 96 identifications x 65,536 (big.c)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	rerun here; all 5 reported figures reproduce	computed outside Lean by scripts no person has reviewed; no rule sealed before; a reproduction shows the code gives these numbers, not that it encodes the question correctly (the same code wrote them)
+enum K2: affine 2^25 (big.c)	result	the script is kept beside the table (copied from the earlier attempt's scratch r-o55/ and read3/, identical bytes)	code	enum/big.c sha256 60376af509d8223f			
+enum K2: affine 2^25 (big.c)	result	rerun here: each figure step 3 reported is in the output	code	generation 322,560: yes; of those 6 meet the charge: yes; anomaly-free, chiral and injective 645,120: yes; injective ones are all generation or conjugate: yes			
+enum K2: affine 2^25 (big.c)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	rerun here; all 4 reported figures reproduce	computed outside Lean by scripts no person has reviewed; no rule sealed before; a reproduction shows the code gives these numbers, not that it encodes the question correctly (the same code wrote them)
+enum subsets: C(32,16) sixteen-word subsets (subsets.c)	result	the script is kept beside the table (copied from the earlier attempt's scratch r-o55/ and read3/, identical bytes)	code	enum/subsets.c sha256 fb3bcaa08e8cc908			
+enum subsets: C(32,16) sixteen-word subsets (subsets.c)	result	rerun here: each figure step 3 reported is in the output	code	601,080,390 subsets; 2 carry the generation: yes; 1,592,636 anomaly-free and chiral; 1,592,632 neither: yes			
+enum subsets: C(32,16) sixteen-word subsets (subsets.c)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	rerun here; all 2 reported figures reproduce	computed outside Lean by scripts no person has reviewed; no rule sealed before; a reproduction shows the code gives these numbers, not that it encodes the question correctly (the same code wrote them)
+enum tables: 65,536 readings give 4,096 tables (tabs.py)	result	the script is kept beside the table (copied from the earlier attempt's scratch r-o55/ and read3/, identical bytes)	code	enum/tabs.py sha256 10250a477942d199			
+enum tables: 65,536 readings give 4,096 tables (tabs.py)	result	rerun here: each figure step 3 reported is in the output	code	4,096 distinct tables, multiplicity up to 81: yes; 256 tables with exactly one reading: yes; 16 (b,e) rules give 16 tables: yes; 256 (b,|n|) rules give 256 tables: yes			
+enum tables: 65,536 readings give 4,096 tables (tabs.py)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	rerun here; all 4 reported figures reproduce	computed outside Lean by scripts no person has reviewed; no rule sealed before; a reproduction shows the code gives these numbers, not that it encodes the question correctly (the same code wrote them)
+enum classes: K0, (b,e), (b,|n|) (count.py)	result	the script is kept beside the table (copied from the earlier attempt's scratch r-o55/ and read3/, identical bytes)	code	enum/count.py sha256 45bf3e10273d9ac2			
+enum classes: K0, (b,e), (b,|n|) (count.py)	result	rerun here: each figure step 3 reported is in the output	code	1,602 anomaly-free (matches draft count_af): yes; 4,096 tables: yes			
+enum classes: K0, (b,e), (b,|n|) (count.py)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	rerun here; all 2 reported figures reproduce	computed outside Lean by scripts no person has reviewed; no rule sealed before; a reproduction shows the code gives these numbers, not that it encodes the question correctly (the same code wrote them)
+enum W(D5): 6 of 1,920 keep the walk labels (d5.py)	result	the script is kept beside the table (copied from the earlier attempt's scratch r-o55/ and read3/, identical bytes)	code	enum/d5.py sha256 fe396d731ecbed7d			
+enum W(D5): 6 of 1,920 keep the walk labels (d5.py)	result	rerun here: each figure step 3 reported is in the output	code	1,920 elements map the sixteen to itself: yes; 6 keep the charge: yes; 6 keep (T3,Y): yes; 6 keep the walk labels: yes			
+enum W(D5): 6 of 1,920 keep the walk labels (d5.py)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	rerun here; all 4 reported figures reproduce	computed outside Lean by scripts no person has reviewed; no rule sealed before; a reproduction shows the code gives these numbers, not that it encodes the question correctly (the same code wrote them)
+CHANCE_LEDGER.md:79-81 hypercharge row weight (16/65,536) and its premise "each assignment gives a different table"	derivation	the premise and the weight are at the cited lines	code	"Each assignment gives a different table": line 79; "16/65536 = 2.4e-4": line 81			
+CHANCE_LEDGER.md:79-81 hypercharge row weight (16/65,536) and its premise "each assignment gives a different table"	derivation	arithmetic (node): tables = prod over the 8 (beat,|n|) classes of (size+1); 16/4096; 16/65536	code	prod = 4096; 16/4096 = 3.91e-3 = 1/256; 16/65536 = 2.44e-4			
+CHANCE_LEDGER.md:79-81 hypercharge row weight (16/65,536) and its premise "each assignment gives a different table"	derivation	the premise against code: tabs.py rerun (multiplicity) and the draft's tables_not_injective (elaborated here)	code	tabs.py: 4,096 distinct tables from 65,536 readings, up to 81 readings per table; tables_not_injective elaborated here: yes			
+CHANCE_LEDGER.md:79-81 hypercharge row weight (16/65,536) and its premise "each assignment gives a different table"	derivation	inputs: proved, measured, chosen	reading	proved: reading_forced (1 of 65,536, fifth bit only); be_tables_distinct (16 rules give 16 tables, draft); measured: none; chosen: the family of 16 boolean rules of (beat, parity), by the ledger author ("the choice of 16 rules as the comparable family is mine"); computed outside Lean: 4,096 tables, 256 single-reading tables			
+CHANCE_LEDGER.md:79-81 hypercharge row weight (16/65,536) and its premise "each assignment gives a different table"	derivation	made with the result in view; review on record	reading	the ledger was written 2026-12-18 with reading_forced in view; no review of the ledger row is on record			
+CHANCE_LEDGER.md:79-81 hypercharge row weight (16/65,536) and its premise "each assignment gives a different table"	derivation	= standing	code rule over the rows above; the limit is reading		unsound	line 79's premise "Each assignment gives a different table" is contradicted by code: 65,536 assignments give 4096 tables (tabs.py rerun) and Lean proves two assignments with the same table (SO10ForcedDraft.tables_not_injective, elaborated here, a draft); the weight 16/65,536 divides by readings, not tables; re-based on tables the family of 16 reaches 16 of 4096 = 3.91e-3	the choice of family stays the ledger author's assumption; whether to re-weigh is for the research lead; tables_not_injective is in an unreviewed draft outside CI
+scratchpad read4/Probe.lean and Probe2.lean (step 2's probe)	derivation	files exist	code	Probe.lean: present, probe.out: present, Probe2.lean: present, probe2.out: present			
+scratchpad read4/Probe.lean and Probe2.lean (step 2's probe)	derivation	axioms printed in its outputs	code	13 answered; outside the standard three: none; error lines in probe.out: 0			
+scratchpad read4/Probe.lean and Probe2.lean (step 2's probe)	derivation	= standing	code rule over the rows above; the limit is reading		taken as generated	scratch only, not committed; its four decide checks (forcedBit = parity solved for w2; charge6 ignores w2; !forcedBit never Allowed; 2 charge6 = hyper12 + 3 isospin4) were not re-run here	scratch can be cleared; not a record
+conformance.omega.frame_sixteen1 (result already read)	result	bank row (sealed, rerun)	code	sealed yes; numbers no; rerun no; has 2 of 7			
+conformance.omega.frame_sixteen1 (result already read)	result	plan frozen before the report (git ancestry; time between)	code	conformance/omega/FRAME_SIXTEEN1_STAKE.md fd85d349 -> report 40ac0c9f: ancestor; 54 s between plan and report first on record			
+conformance.omega.frame_sixteen1 (result already read)	result	plan changed between freeze and report (git log)	code	no			
+conformance.omega.frame_sixteen1 (result already read)	result	repository check: python3 -B Audit/prereg_audit.py on the stake (today's rules)	code	exit 1; REFUSED FRAME_SIXTEEN1_STAKE.md; - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - plants present but no carrier-sector statement (M-PLANT-SECTOR must be discharged in the freeze, not the postmortem)			
+conformance.omega.frame_sixteen1 (result already read)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	plan frozen before the report by git ancestry; numbers and content taken as generated	plan first on record only 54 s before the report; today's prereg_audit refuses the stake (rules added after it was frozen: witness and misfits lines)
+conformance.unify.group1 (result already read)	result	bank row (sealed, rerun)	code	sealed yes; numbers no; rerun no; has 1 of 7			
+conformance.unify.group1 (result already read)	result	plan frozen before the report (git ancestry; time between)	code	conformance/unify/GROUP1_STAKE.md c6916159 -> report 6311c2e1: ancestor; 640 s between plan and report first on record			
+conformance.unify.group1 (result already read)	result	plan changed between freeze and report (git log)	code	a7d8ba12 2026-11-30T19:18:31-06:00 GROUP1 stake: CORRECTION to two plants (the SU(5) 15 has index 9; the E6 ad			
+conformance.unify.group1 (result already read)	result	repository check: python3 -B Audit/prereg_audit.py on the stake (today's rules)	code	exit 1; REFUSED GROUP1_STAKE.md; - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - plants present but no carrier-sector statement (M-PLANT-SECTOR must be discharged in the freeze, not the postmortem)			
+conformance.unify.group1 (result already read)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	plan frozen before the report by git ancestry; numbers and content taken as generated	the plan was changed after the freeze and before the report (1 commit(s)); today's prereg_audit refuses the stake (rules added after it was frozen: witness and misfits lines)
+conformance.unify.charges1 (result already read)	result	bank row (sealed, rerun)	code	sealed yes; numbers no; rerun no; has 1 of 7			
+conformance.unify.charges1 (result already read)	result	plan frozen before the report (git ancestry; time between)	code	conformance/unify/CHARGES1_STAKE.md b00600d6 -> report b6338d36: ancestor; 994 s between plan and report first on record			
+conformance.unify.charges1 (result already read)	result	plan changed between freeze and report (git log)	code	d8424838 2026-11-30T14:26:03-06:00 unify/charges: CHARGES1 second correction, P3 misses on R2 for the same fam | 79e54ae1 2026-11-30T14:24:45-06:00 unify/charges: CHARGES1 CORRECTION, S1 missed on size (a 14-state family), 			
+conformance.unify.charges1 (result already read)	result	repository check: python3 -B Audit/prereg_audit.py on the stake (today's rules)	code	exit 1; REFUSED CHARGES1_STAKE.md; - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - plants present but no carrier-sector statement (M-PLANT-SECTOR must be discharged in the freeze, not the postmortem)			
+conformance.unify.charges1 (result already read)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	plan frozen before the report by git ancestry; numbers and content taken as generated	the plan was changed after the freeze and before the report (2 commit(s)); today's prereg_audit refuses the stake (rules added after it was frozen: witness and misfits lines)
+conformance.unify.generations1 (result already read)	result	bank row (sealed, rerun)	code	sealed yes; numbers yes; rerun no; has 2 of 7			
+conformance.unify.generations1 (result already read)	result	plan frozen before the report (git ancestry; time between)	code	conformance/unify/GENERATIONS1_STAKE.md 2e84fd5c -> report 45f5e73b: ancestor; 267 s between plan and report first on record			
+conformance.unify.generations1 (result already read)	result	plan changed between freeze and report (git log)	code	8c3c8c03 2026-11-30T19:13:16-06:00 GENERATIONS1 stake: CORRECTION before any run, the unitary group of N2 conn			
+conformance.unify.generations1 (result already read)	result	repository check: python3 -B Audit/prereg_audit.py on the stake (today's rules)	code	exit 1; REFUSED GENERATIONS1_STAKE.md; - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - plants present but no carrier-sector statement (M-PLANT-SECTOR must be discharged in the freeze, not the postmortem)			
+conformance.unify.generations1 (result already read)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	plan frozen before the report by git ancestry; numbers and content taken as generated	plan first on record only 267 s before the report; the plan was changed after the freeze and before the report (1 commit(s)); today's prereg_audit refuses the stake (rules added after it was frozen: witness and misfits lines)
+conformance.omega.held_charge1 (result already read)	result	bank row (sealed, rerun)	code	sealed yes; numbers no; rerun no; has 2 of 7			
+conformance.omega.held_charge1 (result already read)	result	plan frozen before the report (git ancestry; time between)	code	conformance/omega/HELD_CHARGE1_STAKE.md 99d41da9 -> report f5fc591d: ancestor; 1842 s between plan and report first on record			
+conformance.omega.held_charge1 (result already read)	result	plan changed between freeze and report (git log)	code	no			
+conformance.omega.held_charge1 (result already read)	result	plan frozen before the report (git ancestry; time between)	code	conformance/omega/HELD_CHARGE1_AMEND1.md d33b4e11 -> report f5fc591d: ancestor; 598 s between plan and report first on record			
+conformance.omega.held_charge1 (result already read)	result	plan changed between freeze and report (git log)	code	no			
+conformance.omega.held_charge1 (result already read)	result	repository check: python3 -B Audit/prereg_audit.py on the stake (today's rules)	code	exit 1; REFUSED HELD_CHARGE1_STAKE.md; - no `witness:` lines — every gate needs its Lean name or `none (reason)` / - no `misfits:` line — the freeze must state which registered misfits it contacts / - plants present but no carrier-sector statement (M-PLANT-SECTOR must be discharged in the freeze, not the postmortem)			
+conformance.omega.held_charge1 (result already read)	result	= standing	code rule over the rows above; the limit is reading		sound with a limit	plan frozen before the report by git ancestry; numbers and content taken as generated	today's prereg_audit refuses the stake (rules added after it was frozen: witness and misfits lines)
+conformance.omega.sixteen_forced1 (result already read)	result	bank row (sealed, rerun)	code	sealed no; numbers no; rerun no; has 0 of 7			
+conformance.omega.sixteen_forced1 (result already read)	result	plan frozen before the report (sealed.tsv, git ancestry)	code	no plan on record			
+conformance.omega.sixteen_forced1 (result already read)	result	= standing	code rule over the rows above; the limit is reading		taken as generated	no plan was frozen: a derivation with an exact run, not a sealed comparison	the blind review says its draft stake could not fail
+engine/crates/holon-unify/examples/sixteen_forced.rs (the SIXTEEN-FORCED-1 instrument)	instrument	same bytes in the worktree, at the harvest commit and on origin/main	code	worktree 6f8593c3e127; fd430a56: identical; origin/main: identical			
+engine/crates/holon-unify/examples/sixteen_forced.rs (the SIXTEEN-FORCED-1 instrument)	instrument	digest named by its record	code	the experiment file names the test by path only (tests: [sixteen_forced.rs]); no digest of the binary or source is on record; not built here (no cargo builds)			
+engine/crates/holon-unify/examples/sixteen_forced.rs (the SIXTEEN-FORCED-1 instrument)	instrument	= standing	code rule over the rows above; the limit is reading		sound with a limit	source exists where named, unchanged since the harvest	no digest on record to compare; not rebuilt or rerun (no cargo builds)
+Lean toolchain on this machine (lean/lean-toolchain, lean/lakefile.toml)	instrument	lean --version inside lean/	code	Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)			
+Lean toolchain on this machine (lean/lean-toolchain, lean/lakefile.toml)	instrument	pinned toolchain	code	lean-toolchain: leanprover/lean4:v4.14.0			
+Lean toolchain on this machine (lean/lean-toolchain, lean/lakefile.toml)	instrument	Mathlib used is the pinned revision	code	Mathlib checkout 4bbdccd9c5f8 IS the rev lakefile.toml pins (4bbdccd9c5f8)			
+Lean toolchain on this machine (lean/lean-toolchain, lean/lakefile.toml)	instrument	#print axioms of the cited theorems in the checked tree	code	40 theorems asked, 40 answered, lake env lean exit 0, 130 s			
+Lean toolchain on this machine (lean/lean-toolchain, lean/lakefile.toml)	instrument	= standing	code rule over the rows above; the limit is reading		sound with a limit	Lean 4.14.0 runs, Mathlib is the pinned revision, the axiom file elaborates with exit 0	no lake build here (CLAUDE.md); .olean freshness is by mtime, not by hash; another agent may build in this worktree at the same time; packages are a symlink to the pay worktree's shared Mathlib

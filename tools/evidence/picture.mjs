@@ -90,8 +90,8 @@ export function picture(v, opts = {}) {
     for (const c of claims.items) {
       const onCanvas = c.tasks.filter((t) => byId.has(t));
       // joined to the first task the delta names that is on the canvas; the others are in its tooltip
-      const key = c.verdict === "missing" ? "missing" : onCanvas.length ? (claims.legs ? `${onCanvas[0]}|${c.verdict}` : onCanvas[0]) : c.tasks.length ? "beyond" : "none";
-      if (!groups.has(key)) groups.set(key, { key, tasks: onCanvas.length && c.verdict !== "missing" ? [onCanvas[0]] : [], items: [], leg: claims.legs && onCanvas.length ? c.verdict : null });
+      const key = c.verdict === "missing" ? "missing" : onCanvas.length ? (claims.legs ? `${onCanvas[0]}|${c.verdict}${c.identified ? "|id" : ""}` : onCanvas[0]) : c.tasks.length ? "beyond" : "none";
+      if (!groups.has(key)) groups.set(key, { key, tasks: onCanvas.length && c.verdict !== "missing" ? [onCanvas[0]] : [], items: [], leg: claims.legs && onCanvas.length ? c.verdict : null, identified: !!c.identified });
       groups.get(key).items.push(c);
     }
     const LO = Object.keys(LEG_STYLE);
@@ -101,7 +101,7 @@ export function picture(v, opts = {}) {
     claimTop = cy + 20;
     for (const k of ["missing", "beyond", "none"]) if (groups.has(k)) { claimNodes.push({ ...groups.get(k), x: 14, y: claimTop, apart: true }); claimTop += 50; }
   }
-  const H = Math.max(H0, claimTop) + 150 + (v.proposal ? 24 : 0) + (claims && claims.legs ? 110 : 0);
+  const H = Math.max(H0, claimTop) + 150 + (v.proposal ? 24 : 0) + (claims && claims.legs ? 130 : 0);
   const o = [];
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif">`);
   o.push(`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b7c4d1" stroke-width="2.5"/></pattern>`);
@@ -168,16 +168,18 @@ export function picture(v, opts = {}) {
     if (ls) o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${ls.fill}" stroke="${ls.stroke}" stroke-width="${Math.min(3, lw)}"${ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`);
     else o.push(`<rect x="${g.x}" y="${g.y}" width="${w}" height="${h}" rx="4" fill="${g.key === "missing" ? "#fde7e7" : "#fff7e0"}" stroke="${g.key === "missing" ? "#a4161a" : "#b8860b"}" stroke-width="${g.key === "missing" ? 2 : 1}"${g.apart ? ' stroke-dasharray="5 3"' : ""}/>`);
     o.push(`<text x="${g.x + 6}" y="${g.y + 16}" font-size="12" fill="#222">${esc(label)}</text>`);
+    if (g.identified) o.push(`<rect x="${g.x + w - 30}" y="${g.y + 4}" width="24" height="16" rx="3" fill="#ffffff" stroke="#1b7837"/><text x="${g.x + w - 18}" y="${g.y + 16}" font-size="11" font-weight="bold" text-anchor="middle" fill="#1b7837">id</text>`);
     if (g.apart) o.push(`<text x="${g.x + 6}" y="${g.y + 32}" font-size="11" fill="#555">${esc(g.items.slice(0, 3).map((c) => `l.${c.line}`).join(", ") + (n > 3 ? " …" : ""))} (${esc(kinds)})</text>`);
     o.push(`</g>`);
     for (const t of g.tasks) { const p = pos.get(t); o.push(`<path d="M${g.x + w},${g.y + h / 2} C${(g.x + w + p.x) / 2},${g.y + h / 2} ${(g.x + w + p.x) / 2},${p.y + boxH / 2} ${p.x},${p.y + boxH / 2}" fill="none" stroke="${ls ? ls.stroke : "#b8860b"}" stroke-width="${lw}" stroke-opacity="${ls ? (/green/.test(g.leg) ? 0.85 : 0.6) : 0.45}"${ls && ls.dash ? ` stroke-dasharray="${ls.dash}"` : ""}/>`); }
   }
   // legend, bottom left
-  let lx = 14, ly = H - 120 - (claims && claims.legs ? 110 : 0);
+  let lx = 14, ly = H - 120 - (claims && claims.legs ? 130 : 0);
   if (claims && claims.legs) {
     o.push(`<text x="${lx}" y="${ly}" font-size="12" font-weight="bold" fill="#111">Legs: each claim on the route, joined to its task, drawn by what is consolidated under it (fixed rules, computed; line width = different experiments, capped)</text>`);
-    (claims.rules || []).forEach(([k, r], i) => { const st = LEG_STYLE[k], yy = ly + 18 + i * 17; o.push(`<line x1="${lx}" y1="${yy - 4}" x2="${lx + 46}" y2="${yy - 4}" stroke="${st.stroke}" stroke-width="${st.base + st.per * 2}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/><text x="${lx + 54}" y="${yy}" font-size="12" fill="#222">${esc(`${k}: ${r}`)}</text>`); });
-    ly += 110;
+    (claims.rules || []).forEach(([k, r], i) => { const st = LEG_STYLE[k] || LEG_STYLE["thick green"], yy = ly + 18 + i * 17;
+      if (!LEG_STYLE[k]) o.push(`<rect x="${lx + 50}" y="${yy - 12}" width="22" height="14" rx="3" fill="#fff" stroke="#1b7837"/><text x="${lx + 61}" y="${yy - 1}" font-size="10" font-weight="bold" text-anchor="middle" fill="#1b7837">id</text>`); o.push(`<line x1="${lx}" y1="${yy - 4}" x2="${lx + 46}" y2="${yy - 4}" stroke="${st.stroke}" stroke-width="${st.base + st.per * 2}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/><text x="${lx + (LEG_STYLE[k] ? 54 : 78)}" y="${yy}" font-size="12" fill="#222">${esc(`${k}: ${r}`)}</text>`); });
+    ly += 130;
   }
   o.push(`<text x="${lx}" y="${ly}" font-size="12" font-weight="bold" fill="#111">Standing (re-evaluation record, else the plan's row)</text>`);
   Object.entries(STYLE).forEach(([k, s], i) => {

@@ -111,6 +111,9 @@ const SPLIT = {
 // computations run again: each replay on record, a run ground whose "how" starts with "replay" (the tool checks the
 // file shows the outputs equal, or that two such files are equal with the scheduler's lines removed)
 const REPLAY = {
+  "comp:C.3": [
+    ["conformance/unify/price_form2/RUN2.md", "lines 1-8", "replay: the price's committed cells (32 calibration cells, 5 band cells) recomputed on the certified WASM kernel f48c20f7, 37 of 37 bit-equal to the committed records"],
+  ],
   "comp:C.1": [
     ["conformance/unify/a9a_local_state/read/run3_second.log", "lines 2-4", "replay: the second instrument run forward and reversed, both outputs sha-256 748fd64d, byte-equal (cmp), and equal to G5 run 3's"],
     ["conformance/unify/a9a_local_state/logs/g5_runs_sha256.log", "lines 2-5", "replay: the second instrument's runs A, B, C and this pass's run 1, one sha-256"],
@@ -118,6 +121,11 @@ const REPLAY = {
   "comp:C.2": [
     ["conformance/unify/nu_dose1_run/logs_a8/amend8_1.txt", null, "replay: the amendment 8 stage read, read 1"],
     ["conformance/unify/nu_dose1_run/logs_a8/amend8_2.txt", null, "replay: the amendment 8 stage read, read 2 (the stake compares the two logs byte for byte, scheduler lines removed)"],
+  ],
+  "comp:C.3": [
+    ["conformance/unify/PRICE_FORM1_RESULTS.md", "line 9", "replay: PRICE-FORM-1's gate G-L2 (i), the GPU native layout's rows above level 2 bit-equal to the port, the same cells on two tiers"],
+    ["engine/kernel/L2J_RESULTS.md", "line 24", "replay: outcome (g)'s LJ1 totals check, P level 2's per-direction partials and the lane's 24 totals equal to the referee's, bit for bit"],
+    ["conformance/unify/price_form2/RUN2.md", "lines 3-6", "replay: PRICE-FORM-2 run 2, the committed cells of P (all 32 calibration cells; band cells A9, As12, ST2, ST4, ST8) recomputed on the certified WASM kernel f48c20f7 on the CPU, 37 of 37 bit-equal to the GPU lane's records"],
   ],
   "comp:C.4": [
     ["conformance/unify/so10_forced_runs/logs/G5_run3.log", "lines 4-5", "replay: the second instrument forward and reversed, one sha-256 (fa2fa8bf)"],

@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "contact.f3a.g6.result.affine.vs.affine",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "contact.f3a.g6.result.affine"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "4036538e44329b7196c8393e62d96c332064c143",
+   "path": "conformance/unify/F3A_G6_STAKE.md",
+   "at": "the stake block, rule.AFFINE, and section 4"
+  }
+ },
+ "clause": "rule AFFINE",
+ "expected": "SIGN-ONLY",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4036538e44329b7196c8393e62d96c332064c143",
+    "path": "conformance/unify/F3A_G6_STAKE.md",
+    "at": "the freeze commit, committed alone; an ancestor of the run's commits"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "SIGN-ONLY (2 of 2)",
+ "why": "Runs 1 and 3 are the enumerator's (the stake block's varied line; run 2 is CI's Lean job and does not read AFFINE). The D = (1,1,1) slice (4 of the 131,072) was seen in float before the pencil, so that slice's comparison is sealed after (section 11); the rest before. effect is left out: the stake names AFFINE the second instrument for CLOSED, CONST and AFFL."
+}

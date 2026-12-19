@@ -22,7 +22,7 @@ import { readStudy, studyRootOf, attachExperiments, studyOfTask, sinceHarvest } 
 import { buildWhy, renderWhy } from "./why.mjs";
 import { stageContext, stagesOf, marks, parseBackpass, STAGES } from "./stages.mjs";
 import { predictions, renderPredictions, kindOf } from "./predictions.mjs";
-import { buildAppendix, renderAppendix, parsePaper, bodyCounts } from "./appendix.mjs";
+import { buildAppendix, renderAppendix, parsePaper, bodyCounts, reproductionOf } from "./appendix.mjs";
 import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
@@ -1361,7 +1361,7 @@ function appendixTree(dir) {
   const gg = (...a) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...a], { encoding: "utf8" }).trim();
   fs.mkdirSync(dir, { recursive: true }); gg("init", "-q");
   W("lean/CIRISHolon.lean", "import CIRISHolon.Walk\n");
-  W("lean/CIRISHolon/Walk.lean", "namespace CIRISHolon.Walk\n\ndef frame (n : Nat) : Nat := n + 1\n\n/-- one cell a frame; a comment saying sorry is no sorry -/\ntheorem top_speed (n : Nat) : frame n = n + 1 := rfl\n\ntheorem gap_owed : 1 = 1 := by\n  sorry\n\ntheorem pinned_one : True := trivial\n\nend CIRISHolon.Walk\n");
+  W("lean/CIRISHolon/Walk.lean", "namespace CIRISHolon.Walk\n\ndef frame (n : Nat) : Nat := n + 1\n\n/-- one cell a frame; a comment saying sorry is no sorry -/\ntheorem top_speed (n : Nat) : frame n = n + 1 := rfl\n\ntheorem gap_owed : 1 = 1 := by\n  sorry\n\ntheorem pinned_one : True := trivial\n\ntheorem two_add : 1 + 1 = 2 := rfl\n\nend CIRISHolon.Walk\n");
   W("lean/CIRISHolon/Side.lean", "import CIRISHolon.Walk\nnamespace CIRISHolon.Side\nopen Walk\n\ntheorem uses_frame : frame 0 = 1 := rfl\n\nend CIRISHolon.Side\n");
   W("lean/Audit/AxiomAudit.lean", "import CIRISHolon\nassert_namespace_clean CIRISHolon\nassert_standard_axioms CIRISHolon.Walk.pinned_one\n");
   W("conformance/m1/LEAN_NAMES.tsv", "name\tmodule\tdeclared_at\tin_root_closure\tbuilt\taxioms\nWalk.top_speed\tCIRISHolon.Walk\tx\tyes\tyes\tpropext\n");
@@ -1386,6 +1386,8 @@ function appendixTree(dir) {
     "**Theorem 6.1 (Stray).** ✓ No marker.", "",
     "**Theorem 6.2 (On paper).** △ Proved on paper; names a proved declaration.", "<!-- {#thm:6.2} lean: Walk.pinned_one -->", "",
     "**Ruling 6.3 (Ruled).** ⚑ A ruled value.", "<!-- {#rul:6.3} -->", "",
+    "**Lemma 6.4 (Arithmetic).** ✓ A lemma, numbered and checked.", "<!-- {#lemma:6.4} lean: Walk.two_add -->", "",
+    "**Remark 6.5 (Registered).** A remark citing a registered stake.", "<!-- {#rem:6.5} stake: conformance/OPEN2_STAKE.md -->", "",
     "## Appendix F. Formal verification", "", "**Theorem 9.9 (Not read).** ✓", "<!-- {#thm:9.9} lean: Walk.frame -->",
   ].join("\n"));
   gg("add", "."); gg("commit", "-q", "-m", "paper");
@@ -1395,7 +1397,8 @@ function appendixTree(dir) {
 test("--appendix: markers parsed; F reads proved, owed and sorry from the tree, the root import list, and axioms pinned, printed or swept", () => {
   const dir = path.join(root, "appendix-tree"); const T = appendixTree(dir);
   const P = parsePaper(fs.readFileSync(path.join(dir, "paper.md"), "utf8"));
-  assert.deepEqual(P.results.map((r) => `${r.kind} ${r.number}${r.mark || ""}`), ["Definition 1.1", "Theorem 2.1✓", "Theorem 2.2✓", "Proposition 2.3✓", "Computation C.1◇", "Prediction 5.1○", "Theorem 6.1✓", "Theorem 6.2△", "Ruling 6.3⚑"]);
+  assert.deepEqual(P.results.map((r) => `${r.kind} ${r.number}${r.mark || ""}`), ["Definition 1.1", "Theorem 2.1✓", "Theorem 2.2✓", "Proposition 2.3✓", "Computation C.1◇", "Prediction 5.1○", "Theorem 6.1✓", "Theorem 6.2△", "Ruling 6.3⚑", "Lemma 6.4✓", "Remark 6.5"]);
+  assert.equal(P.results.find((r) => r.kind === "Remark").label, "rem:6.5"); // a Remark is a numbered result with a marker
   assert.ok(P.notes.some((n) => /Theorem 6\.1 has no marker/.test(n)));
   const X = buildAppendix({ tree: dir, paper: path.join(dir, "paper.md") });
   const d = (n) => X.results.flatMap((r) => r.decls).find((x) => x.name === n);
@@ -1437,6 +1440,22 @@ test("--appendix: C gives stake, freeze commit, instrument and digest, results d
   assert.match(out, /how far does a read reach \(sealed\) \| 2026-12-03 \| `[0-9a-f]{8}` \| sealed, not opened \|/);
   assert.match(out, /`node run1\/h\.mjs --all`/);
   assert.match(out, /not frozen \(DRAFT\)/);
+  // C has no instrument or reproduce column: the table is stake, freeze and results; the commands are listed once below it
+  assert.match(out, /\| result \| stake \| frozen at \| results \(sha-256\) \|\n\|---\|---\|---\|---\|/);
+  assert.ok(!/instrument \(digest\)|\| reproduce \||not recorded in the results' head|not given in the results/.test(out));
+  assert.match(out, /Commands the results files name:\n\n- Computation C\.1, `conformance\/RUN1_RESULTS\.md`: `node run1\/h\.mjs --all`/);
+  assert.ok(st("OPEN2_STAKE.md"), "a Remark's stake is listed in P");
+});
+
+test("--appendix: the reproduction command is read from a code block, a command_runs line, an inline command, or the head's driver", () => {
+  assert.equal(reproductionOf("# R\n\n## To reproduce\n\n```\nnode a.mjs\n```\n"), "node a.mjs");
+  assert.equal(reproductionOf("# R\n\ncommand_runs: node e.mjs --all; node e.mjs --all --reverse\n"), "node e.mjs --all; node e.mjs --all --reverse");
+  assert.equal(reproductionOf("# R\n\n- Run 1: `lake env lean CIRISHolon/X.lean` from `lean/`\n"), "lake env lean CIRISHolon/X.lean");
+  assert.equal(reproductionOf("# R\n\nDriver: `engine/kernel/w.mjs` on `kernel.wasm`.\n"), "node engine/kernel/w.mjs");
+  assert.equal(reproductionOf("# R\n\nstage `a8` and driver `run8.sh` (c76f7106).\n"), "bash run8.sh");
+  assert.equal(reproductionOf("# R\n\nrun twice by `conformance/m1/replay.sh` from the manifest.\n"), "bash conformance/m1/replay.sh");
+  assert.equal(reproductionOf("# R\n\nCode `engine/crates/holon-baryo/examples/frame_derive.rs`; output `RUN.txt`.\n"), "(from engine/) cargo run --release -p holon-baryo --example frame_derive");
+  assert.equal(reproductionOf("# R\n\nNothing here runs.\n"), null);
 });
 
 test("--appendix: D finds uses stated, Lean citations in the same file and under an open, and the stake's witness line", () => {
@@ -1451,9 +1470,9 @@ test("--appendix: D finds uses stated, Lean citations in the same file and under
 
 test("--appendix: the body counts results by kind and mark, and finds a Lean name or a path left in its prose", () => {
   const clean = bodyCounts(fs.readFileSync(path.join(root, "appendix-tree", "paper.md"), "utf8"));
-  assert.deepEqual(clean.byKind, { Definition: 1, Theorem: 4, Proposition: 1, Computation: 1, Prediction: 1, Ruling: 1 });
+  assert.deepEqual(clean.byKind, { Definition: 1, Theorem: 4, Proposition: 1, Computation: 1, Prediction: 1, Ruling: 1, Lemma: 1, Remark: 1 });
   assert.equal(clean.byMark["proved on paper"], 1); assert.equal(clean.byMark.ruled, 1);
-  assert.equal(clean.byMark["proved and checked"], 4);
+  assert.equal(clean.byMark["proved and checked"], 5);
   assert.deepEqual(clean.leanRefs, []); assert.deepEqual(clean.paths, []);
   const dirty = bodyCounts("**Theorem 1.1 (X).** ✓ By `Walk.top_speed` in Walk.lean, see conformance/RUN1_RESULTS.md.\n<!-- {#thm:1.1} lean: Walk.top_speed -->\n");
   assert.equal(dirty.leanRefs.length, 2); assert.equal(dirty.paths.length, 1);

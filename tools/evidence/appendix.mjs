@@ -7,8 +7,8 @@
 //   **Theorem 2.3 (Top speed).** ✓ For every spin rule ...
 //   <!-- {#thm:2.3} lean: StraightLine.step1_one_cell_per_frame, OffsetWalk.speed_bound; uses: def:1.4 -->
 //
-// Kinds: Definition, Theorem, Proposition, Lemma, Corollary, Computation (numbered C.n), Ruling, Identification,
-// Prediction. Marks: ✓ proved and checked, ◇ computed, ○ open with its test, △ proved on paper and not yet formal,
+// Kinds: Definition, Theorem, Proposition, Lemma, Corollary, Remark, Computation (numbered C.n), Ruling,
+// Identification, Prediction, Conjecture. Marks: ✓ proved and checked, ◇ computed, ○ open with its test, △ proved on paper and not yet formal,
 // ⚑ ruled by the research lead. Marker fields, separated by ";":
 //   lean:  Lean declarations, Module.name (Module is the file lean/CIRISHolon/Module.lean), comma separated
 //   run:   a results file or a stake whose results the view finds (path from the tree's root)
@@ -28,13 +28,13 @@ import { freezeOf, readersOf, isBlindHead } from "./predictions.mjs";
 export const APPENDIX_RULES = {
   status: "a Lean declaration is proved when a declaration of that name (theorem, lemma, def, abbrev, structure, inductive, instance, class) stands in lean/CIRISHolon/Module.lean, or in the one file that declares it under that namespace, with no sorry in its code (comments stripped) up to the next declaration; else owed. Its module is in the build when the root import list lean/CIRISHolon.lean imports it",
   axioms: "pinned by name when lean/Audit/AxiomAudit.lean holds assert_standard_axioms for it (the standard three: propext, Classical.choice, Quot.sound); printed when a table of config appendix.axiom_tables lists it; swept when its file is in a namespace the audit's assert_namespace_clean covers (at most the standard three); else not pinned",
-  computation: "a run: field names a results file, or a stake whose results the view finds (a *RESULT* file beside it whose head names it); the stake is the *STAKE*.md the results' head names; the instrument and its digest are read from the results' head line that says Instrument; the reproduction command is the first code block under a heading saying reproduce or replay, else the first code block whose first line runs node, bash, cargo, lake or a script",
+  computation: "a run: field names a results file, or a stake whose results the view finds (a *RESULT* file beside it whose head names it); the stake is the *STAKE*.md the results' head names; the instrument and its digest are read from the results' head line that says Instrument; the reproduction command is the first code block under a heading saying reproduce or replay, else the first code block whose first line runs node, bash, cargo, lake or a script, else a line \"command_runs:\" (or \"command:\"), else the first inline code span that runs node, bash, sh, cargo, lake or python, else the driver or host script the results' head names (node or bash on that file), else the engine example its head names (cargo run --release -p CRATE --example NAME, from engine/)",
   freeze: "the freeze commit is the one the results' or the stake's head names (frozen at SHA, frozen SHA); else the first commit that put FROZEN in the stake, else the first whose message says frozen, else the one that added it; the date is the one beside FROZEN in its head, else that commit's date",
   read: "read when a results or read file beside the stake starts with its stem (predictions.mjs, readers), unread otherwise; a sealed stake (its head says blind or sealed) is listed by its title only and never opened past its first 15 lines",
   dependencies: "a result uses another when its marker says so (uses:), when the code of one of its Lean declarations names a declaration of the other (bare in the same file, Module.name or under an open elsewhere), when its stake's witness: line names one, or when a record of the evidence graph that grounds on it rests on a record that grounds on the other",
 };
 
-const KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Computation|Ruling|Identification|Prediction|Conjecture";
+const KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Remark|Computation|Ruling|Identification|Prediction|Conjecture";
 const HEAD = new RegExp(`\\*\\*(${KINDS})\\s+((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)\\s*(?:\\(([^)]*)\\))?\\.?\\*\\*\\.?\\s*([✓◇○△⚑])?`);
 const MARK = /<!--\s*\{#([A-Za-z]+):([\w.]+)\}\s*([\s\S]*?)-->/;
 const MARKWORD = { "✓": "proved and checked", "◇": "computed", "○": "open", "△": "proved on paper", "⚑": "ruled" };
@@ -161,6 +161,15 @@ export function reproductionOf(text) {
   const h = lines.findIndex((l) => /^#{2,4}\s.*\b(reproduc|replay)/i.test(l));
   if (h >= 0) { const b = block(h + 1); if (b) return b; }
   for (let k = 0; k < lines.length; k++) if (/^```/.test(lines[k]) && /^\s*(node|bash|sh|cargo|lake|\.\/|python3?)\b/.test(lines[k + 1] || "")) { const b = block(k); if (b) return b; }
+  // no code block: a line naming the commands run, then an inline span that runs a command, then the head's driver or host
+  const cr = lines.map((l) => /^\s*(?:command_runs|commands?)\s*:\s*(.+)$/i.exec(l)).find(Boolean);
+  if (cr) return cr[1].trim();
+  for (const l of lines) { const m = /`((?:node|bash|sh|cargo|lake|python3?)\s[^`]+)`/.exec(l); if (m) return m[1].trim(); }
+  const hd = resultsHead(text).replace(/\n/g, " ");
+  const dv = /\b(?:[Dd]river|[Hh]ost|by)\b[^`]{0,40}`([^`\s]+\.(?:mjs|js|sh))`/.exec(hd);
+  if (dv) return /\.sh$/.test(dv[1]) ? `bash ${dv[1]}` : `node ${dv[1]}`;
+  const ex = /`engine\/crates\/([\w-]+)\/examples\/([\w-]+)\.rs`/.exec(hd);
+  if (ex) return `(from engine/) cargo run --release -p ${ex[1]} --example ${ex[2]}`;
   return null;
 }
 function witnessNames(text) { return uniq(text.split("\n").filter((l) => /^witness:/.test(l)).flatMap((l) => [...l.matchAll(/`([A-Za-z_][\w.'!?]*\.[\w'!?]+)`/g)].map((m) => m[1].replace(/^CIRISHolon\./, "")))); }
@@ -281,13 +290,17 @@ export function renderAppendix(X, { command = null } = {}) {
   L.push("", `${X.F.length} results, ${X.F.reduce((a, f) => a + f.result.decls.length, 0)} declarations; ${X.F.filter((f) => f.status !== "owed").length} proved, ${X.F.filter((f) => f.status === "owed").length} owed.`, "");
   // C
   L.push("## Appendix C. Computations", "");
-  L.push("Each row is a computation of the body: the frozen stake it was run under, the commit at which the stake was frozen, the instrument and its digest where the results record them, the results file with its SHA-256 (first 12 hex digits), and the command that reproduces it where the results give one.", "");
-  L.push("| result | stake | frozen at | instrument (digest) | results (sha-256) | reproduce |", "|---|---|---|---|---|---|");
+  L.push(`Each row is a computation of the body: the frozen stake it was run under, the commit at which the stake was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot${X.commit ? ` (commit \`${X.commit.slice(0, 12)}\`)` : ""}: the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).`, "");
+  L.push("| result | stake | frozen at | results (sha-256) |", "|---|---|---|---|");
   for (const c of X.C) {
     const r = c.result;
-    if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | | no such file | |`); continue; }
-    const ins = c.instrument ? `${c.instrument.file ? `\`${c.instrument.file}\`` : cell(c.instrument.words.slice(0, 80))}${c.instrument.digest ? ` (\`${c.instrument.digest}\`)` : ""}` : "not recorded in the results' head";
-    L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "not found"} | ${ins} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} | ${c.reproduce ? `\`${cell(c.reproduce.split("\n")[0]).replace(/`/g, "")}\`${c.reproduce.includes("\n") ? " (and following lines)" : ""}` : "not given in the results"} |`);
+    if (c.missing) { L.push(`| ${cell(r.ref)} | ${cell(c.run)} | | no such file |`); continue; }
+    L.push(`| ${cell(r.ref)}${r.name ? ` (${cell(r.name)})` : ""} | ${c.stake ? `\`${c.stake}\`` : "none named"} | ${c.freeze ? `\`${c.freeze.slice(0, 8)}\`` : "not found"} | ${c.results ? `\`${c.results}\` (\`${c.digest}\`)` : "no results file yet"} |`);
+  }
+  const cmds = X.C.filter((c) => !c.missing && c.reproduce);
+  if (cmds.length) {
+    L.push("", "Commands the results files name:", "");
+    for (const c of cmds) L.push(`- ${cell(c.result.ref)}, \`${c.results}\`: \`${cell(c.reproduce.split("\n")[0]).replace(/`/g, "")}\`${c.reproduce.includes("\n") ? " (and the lines that follow it there)" : ""}`);
   }
   if ((X.S || []).length) {
     L.push("", "Records the results are read from that are neither a run nor a stake, with their SHA-256 at the snapshot:", "", "| result | record (sha-256) |", "|---|---|");

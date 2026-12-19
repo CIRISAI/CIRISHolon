@@ -23,7 +23,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(TREE, "tools/evidence/config.js
 const X = buildAppendix({ tree: TREE, paper: path.join(TREE, PAPER), cfg: cfg.appendix || {} });
 const lines = fs.readFileSync(path.join(TREE, PAPER), "utf8").split("\n");
 
-const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
+const KIND = { Definition: "def", Theorem: "thm", Proposition: "prop", Lemma: "lemma", Corollary: "cor", Remark: "rem", Computation: "comp", Ruling: "rul", Identification: "id", Prediction: "pred", Conjecture: "conj" };
 const idOf = (kind, number) => `paper.clean.${KIND[kind]}.${number.toLowerCase().replace(/\./g, "_")}`;
 const idOfLabel = new Map(X.results.map((r) => [r.label, idOf(r.kind, r.number)]));
 const place = (p, at, commit = COMMIT) => ({ place: { repo: REPO, commit: full(commit), path: p, at } });
@@ -136,9 +136,9 @@ for (const r of X.results) {
   const id = idOf(r.kind, r.number);
   const proved = r.mark === "✓" && r.decls.length > 0;
   const ruling = r.kind === "Ruling";
-  const kind = ruling ? "choice" : r.kind === "Definition" ? "definition" : proved ? "proof" : r.kind === "Computation" ? "fact" : r.kind === "Identification" || r.kind === "Prediction" ? "conclusion" : "proof";
+  const kind = ruling ? "choice" : r.kind === "Definition" ? "definition" : proved ? "proof" : r.kind === "Computation" ? "fact" : ["Identification", "Prediction", "Conjecture", "Remark"].includes(r.kind) ? "conclusion" : "proof";
   const strength = kind === "definition" || kind === "choice" ? null : { proof: "proved", fact: "measured" }[kind] || (r.kind === "Identification" ? "wager" : "open");
-  const cls = ruling ? "ruling" : r.kind === "Definition" ? (proved ? "stated in Lean and checked" : "definition, not formalised") : proved ? (r.kind === "Prediction" ? "derived and checked; compared with a measurement" : "derived and checked") : r.kind === "Computation" ? "computed" : r.kind === "Identification" ? "identification" : "prediction";
+  const cls = ruling ? "ruling" : r.kind === "Definition" ? (proved ? "stated in Lean and checked" : "definition, not formalised") : proved ? (r.kind === "Prediction" ? "derived and checked; compared with a measurement" : "derived and checked") : r.kind === "Computation" ? "computed" : r.kind === "Identification" ? "identification" : r.kind === "Conjecture" ? "conjecture" : r.kind === "Remark" ? "remark" : "prediction";
   const grounds = [{ role: "source", ref: place(PAPER, `line ${r.line}, {#${r.label}}`), how: `the paper states it (${r.kind} ${r.number}, mark ${r.mark || "none"})` }];
   for (const d of r.decls) {
     const code = fs.readFileSync(path.join(TREE, d.file), "utf8").split("\n")[d.line - 1] || "";

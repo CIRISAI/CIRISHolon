@@ -1,66 +1,77 @@
-# lake env lean CIRISHolon/LocalState.lean  start 2026-12-19 02:36:18 -0600
+# lake env lean CIRISHolon/LocalState.lean  start 2026-12-19 03:47:49 -0600
 warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
-CIRISHolon/LocalState.lean:594:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_ne_zero_rel':
+CIRISHolon/LocalState.lean:602:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_ne_zero_rel':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:681:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_plus_diag':
+CIRISHolon/LocalState.lean:689:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_plus_diag':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:690:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_minus_diag':
+CIRISHolon/LocalState.lean:698:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sectorProj_minus_diag':
   [Fintype C]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype C] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:787:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:791:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:954:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_right':
+CIRISHolon/LocalState.lean:850:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.symOf_surj':
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+CIRISHolon/LocalState.lean:905:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_sign_stab':
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+CIRISHolon/LocalState.lean:1165:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_right':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:994:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_zero':
+CIRISHolon/LocalState.lean:1205:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotW_zero':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:1111:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.Lw_refl':
+CIRISHolon/LocalState.lean:1322:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.Lw_refl':
   [Fintype M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:1259:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:1310:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:1367:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:1418:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:1458:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotS_zero':
+CIRISHolon/LocalState.lean:1782:84: warning: unused variable `hN`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+CIRISHolon/LocalState.lean:1930:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.bitBlind_comm':
+  [Fintype M]
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+CIRISHolon/LocalState.lean:2250:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.RotS_zero':
   [Fintype M]
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:1570:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.siteLift_refl':
+CIRISHolon/LocalState.lean:2362:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.siteLift_refl':
   [Fintype M]
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-CIRISHolon/LocalState.lean:1626:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_relabel':
+CIRISHolon/LocalState.lean:2418:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.LocalStateDraft.sum_relabel':
   [Fintype M]
   [DecidableEq M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype M] [DecidableEq M] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 Try this: ring_nf
-CIRISHolon/LocalState.lean:2027:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:2037:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:2049:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:2061:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:2177:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:2182:8: warning: declaration uses 'sorry'
-CIRISHolon/LocalState.lean:2626:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+CIRISHolon/LocalState.lean:2836:8: warning: declaration uses 'sorry'
+CIRISHolon/LocalState.lean:2848:8: warning: declaration uses 'sorry'
+CIRISHolon/LocalState.lean:2860:8: warning: declaration uses 'sorry'
+CIRISHolon/LocalState.lean:3319:8: warning: declaration uses 'sorry'
+CIRISHolon/LocalState.lean:3324:8: warning: declaration uses 'sorry'
+CIRISHolon/LocalState.lean:3768:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-# exit 0  end 2026-12-19 02:36:47 -0600  wall 29 s
+# exit 0  end 2026-12-19 03:48:30 -0600  wall 41 s

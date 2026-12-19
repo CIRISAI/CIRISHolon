@@ -201,6 +201,50 @@ assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
 assert_no_sorry CIRISHolon.Periods.periods_32
 assert_standard_axioms CIRISHolon.Periods.periods_32
+
+-- M1 rows with no Lean statement before 2026-12-19 (DISC-01 to DISC-04-weight), the one rule, chain links 13 and 14.
+assert_no_sorry CIRISHolon.ThirdsWeight.plus_z_minus_two_z
+assert_standard_axioms CIRISHolon.ThirdsWeight.plus_z_minus_two_z
+assert_no_sorry CIRISHolon.BeatTrace.beat_half_trace
+assert_standard_axioms CIRISHolon.BeatTrace.beat_half_trace
+assert_no_sorry CIRISHolon.BeatTrace.symmetry_iff_even
+assert_standard_axioms CIRISHolon.BeatTrace.symmetry_iff_even
+assert_no_sorry CIRISHolon.BeatTrace.symmetries_24
+assert_standard_axioms CIRISHolon.BeatTrace.symmetries_24
+assert_no_sorry CIRISHolon.OffsetRigidity.inner_offset_rigidity
+assert_standard_axioms CIRISHolon.OffsetRigidity.inner_offset_rigidity
+assert_no_sorry CIRISHolon.OffsetRigidity.innerFrame_re
+assert_standard_axioms CIRISHolon.OffsetRigidity.innerFrame_re
+assert_no_sorry CIRISHolon.OffsetRigidity.outerFrame_conj
+assert_standard_axioms CIRISHolon.OffsetRigidity.outerFrame_conj
+assert_no_sorry CIRISHolon.OffsetRigidity.outer_offset_conjugate
+assert_standard_axioms CIRISHolon.OffsetRigidity.outer_offset_conjugate
+assert_no_sorry CIRISHolon.PeriodsAllL.divisor_occurs
+assert_standard_axioms CIRISHolon.PeriodsAllL.divisor_occurs
+assert_no_sorry CIRISHolon.PeriodsAllL.three_six_occur
+assert_standard_axioms CIRISHolon.PeriodsAllL.three_six_occur
+assert_no_sorry CIRISHolon.PeriodsAllL.period_set_32
+assert_standard_axioms CIRISHolon.PeriodsAllL.period_set_32
+assert_no_sorry CIRISHolon.PeriodsAllL.table_32
+assert_standard_axioms CIRISHolon.PeriodsAllL.table_32
+assert_no_sorry CIRISHolon.frame_oneRule
+assert_standard_axioms CIRISHolon.frame_oneRule
+assert_no_sorry CIRISHolon.walkFrame_oneRule
+assert_standard_axioms CIRISHolon.walkFrame_oneRule
+assert_no_sorry CIRISHolon.step1_iff_oneRule
+assert_standard_axioms CIRISHolon.step1_iff_oneRule
+assert_no_sorry CIRISHolon.BeatNodes.node_value
+assert_standard_axioms CIRISHolon.BeatNodes.node_value
+assert_no_sorry CIRISHolon.BeatNodes.nodes_36
+assert_standard_axioms CIRISHolon.BeatNodes.nodes_36
+assert_no_sorry CIRISHolon.BeatNodes.nodes_are_nodes
+assert_standard_axioms CIRISHolon.BeatNodes.nodes_are_nodes
+assert_no_sorry CIRISHolon.BeatNodes.count_36_is_nodes
+assert_standard_axioms CIRISHolon.BeatNodes.count_36_is_nodes
+assert_no_sorry CIRISHolon.GaugeCandidates.candidates_exactly
+assert_standard_axioms CIRISHolon.GaugeCandidates.candidates_exactly
+assert_no_sorry CIRISHolon.GaugeCandidates.link_14_candidates
+assert_standard_axioms CIRISHolon.GaugeCandidates.link_14_candidates
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
@@ -255,6 +299,52 @@ assert_no_sorry CIRISHolon.Species.Plug.species_cone_within
 assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within
 assert_no_sorry CIRISHolon.Species.Plug.species_cone_within_uniform
 assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within_uniform
+
+-- A9a clause "word" (A9A_LOCAL_STATE_STAKE_2.md row 3): the multi-word rows as type sizes and sector ranks.
+assert_no_sorry CIRISHolon.LocalStateWords.card_words
+assert_standard_axioms CIRISHolon.LocalStateWords.card_words
+assert_no_sorry CIRISHolon.LocalStateWords.card_wordsNone
+assert_standard_axioms CIRISHolon.LocalStateWords.card_wordsNone
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_typed
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_typed
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words2
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words2
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words3
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words3
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector_numbers
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector_numbers
+
+-- SO(10): the 2,592 per-state matches are the stabiliser of the charge levels, a product of symmetric groups.
+assert_no_sorry CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_standard_axioms CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_no_sorry CIRISHolon.SO10Stabiliser.level_sizes
+assert_standard_axioms CIRISHolon.SO10Stabiliser.level_sizes
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_no_sorry CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_standard_axioms CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_no_sorry CIRISHolon.SO10Stabiliser.card_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.card_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+assert_standard_axioms CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+
+-- P38 (PAID_THEOREMS.md, third round): the 36 one-place held patterns' shares take 27 distinct values.
+assert_no_sorry CIRISHolon.Paid7.qsqrt2_injective
+assert_standard_axioms CIRISHolon.Paid7.qsqrt2_injective
+assert_no_sorry CIRISHolon.Paid7.share_eq_qshare
+assert_standard_axioms CIRISHolon.Paid7.share_eq_qshare
+assert_no_sorry CIRISHolon.Paid7.heldPlace_heldAt
+assert_standard_axioms CIRISHolon.Paid7.heldPlace_heldAt
+assert_no_sorry CIRISHolon.Paid7.heldAt_eq_heldPlace
+assert_standard_axioms CIRISHolon.Paid7.heldAt_eq_heldPlace
+assert_no_sorry CIRISHolon.Paid7.onePlace_qshares_27
+assert_standard_axioms CIRISHolon.Paid7.onePlace_qshares_27
+assert_no_sorry CIRISHolon.Paid7.one_place_shares_27
+assert_standard_axioms CIRISHolon.Paid7.one_place_shares_27
 
 -- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
 -- declarations the stake lists, by name.

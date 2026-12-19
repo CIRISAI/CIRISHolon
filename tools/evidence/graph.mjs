@@ -14,6 +14,8 @@
 //   --since REF        what was added since a commit or a date
 //   --path             the plan's route to M4 from GANTT.md in --tree: layers, critical chain, milestones (the default)
 //   --milestone M3     with --path, stop at an earlier milestone
+//   --goals [--down NODE]  M-1, the goal on record, the milestones with their ledger tables and readiness (first in the default view)
+//   --papers, --paper ID   the ledger by paper, by code; one paper's rows with their class and legs
 //   --misfit ID        the registry row, the stakes that name it and what they set against it, its records, silent plans
 //   --hypotheses THM   a theorem's binders and conclusion beside every record and stake that cites it
 //   --lean-standing F  imported by the root, sorry or axiom, and (with --build) whether it builds here, cached by digest
@@ -50,6 +52,7 @@ import { buildLegs, renderWeak } from "./legs.mjs";
 import { buildTask, renderTask } from "./task.mjs";
 import { loadPage2, compareChain, renderChain2 } from "./chain2.mjs";
 import { buildBrief, renderBrief } from "./brief.mjs";
+import { buildGoals, renderGoals, renderPapers, renderPaper } from "./goals.mjs";
 import { taskPicture, lanePicture, renderPng, bigPicture, whereLine } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { misfitView, renderMisfit, hypothesesView, renderHypotheses, leanStanding, renderStanding, proseTheorems, leanLint, renderLint } from "./leanviews.mjs";
@@ -488,7 +491,10 @@ function main(argv) {
     else if (a === "--write-links") o.writeLinks = true;
     else if (a === "--cluster") { o.q = "cluster"; o.arg = argv[++i]; }
     else if (a === "--claim") { o.q = "claim"; o.arg = argv[++i]; }
-    else if (a === "--down") { o.level = argv[i + 1] && LEVELS.includes(argv[i + 1]) ? argv[++i] : "experiments"; }
+    else if (a === "--down") { if (argv[i + 1] && LEVELS.includes(argv[i + 1])) o.level = argv[++i]; else if (argv[i + 1] && !argv[i + 1].startsWith("--")) o.downNode = argv[++i]; else o.level = "experiments"; }
+    else if (a === "--goals") o.q = "goals";
+    else if (a === "--papers") o.q = "papers";
+    else if (a === "--paper") { o.q = "paper"; o.arg = argv[++i]; }
     else if (LEVELS.includes(a.slice(2)) && a.startsWith("--")) o.level = a.slice(2);
     else if (a === "--step") { o.q = "step"; o.arg = argv[++i]; }
     else if (Q[a]) { o.q = Q[a]; o.arg = argv[++i]; }
@@ -578,6 +584,22 @@ function main(argv) {
     t = (_ix, x) => [...tTheorem(ix, x), ...(x.prose.length ? x.prose.flatMap((p) => [`NAMED IN WORDS: ${p.theorem} at ${p.at}, by ${p.records.length} statement(s)`, ...p.records.slice(0, 6).map((r) => `  ${r}`)]) : ["Named in no statement's words."])];
   }
   else if (o.q === "falls") { q = qFalls(ix, o.arg); t = tFalls; }
+  else if (["goals", "papers", "paper"].includes(o.q) || (o.q === "path" && !o.json && !o.noGoals)) {
+    const v = pathOf();
+    if (v.missing) { process.stderr.write(`no path: ${v.missing}\n`); return 2; }
+    let W = null; try { W = buildLegs({ C: buildClusters(m, config.clusters || {}), m, v, tree, forward, config }); } catch { W = null; }
+    const G = buildGoals({ tree, forward, v, W, config, legsByTask: W ? legsByTaskOf(W) : null });
+    const standing = (id) => { const x = v.all.find((y) => y.id === id); return x ? x.standing.words : "?"; };
+    if (o.q === "goals") { q = G; t = () => renderGoals(G, { down: o.downNode || null, standing }); if (o.json) q = { ...G, papers: G.papers.map(({ rows_, ...p }) => p) }; }
+    else if (o.q === "papers") { q = G.papers.map(({ rows_, ...p }) => p); t = () => renderPapers(G); }
+    else if (o.q === "paper") {
+      const lbt = new Map(); if (W) for (const l of W.legs) for (const th of l.theorems || []) { const k = th.split(".").pop(); if (!lbt.has(k)) lbt.set(k, []); lbt.get(k).push(`${l.claim.replace(/^steelman\./, "")} ${l.colour}`); }
+      const rf = forward ? path.join(forward, "papers_reevaluation.json") : null;
+      const readers = rf && fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : null;
+      q = G.papers.find((x) => x.paper === o.arg) || null; t = () => renderPaper(G, o.arg, lbt, readers ? (Array.isArray(readers) ? readers : readers.rows || []) : null);
+    }
+    else { q = v; t = () => [...renderGoals(G, { standing }), "", ...renderPath(v)]; }
+  }
   else if (o.q === "path") { q = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree }); t = (_ix, v) => renderPath(v); if (o.json) { const { plan, ...rest } = q; q = rest; } }
   else if (o.q === "picture") {
     const v = buildPath({ tree, ix, config, forward, milestone: o.milestone, overrides: o.overrides ? JSON.parse(fs.readFileSync(o.overrides, "utf8")) : null, planTree: o.planTree });

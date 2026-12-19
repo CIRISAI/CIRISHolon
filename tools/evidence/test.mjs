@@ -17,6 +17,8 @@ import { leanLint, hypothesesView, leanStanding, misfitView, proseTheorems } fro
 import { buildTask, renderTask, resolveTheorem, refLabel, lessonsOf, misfitRegistry } from "./task.mjs";
 import { parsePage2, parseLean2, identificationOf, compareChain } from "./chain2.mjs";
 import { cutWords, fitWords, cutClause, conclusionLabel, buildBrief, renderBrief } from "./brief.mjs";
+import { parseLedger, tally, parseMilestoneTable, parseMission, buildGoals, renderGoals } from "./goals.mjs";
+import { execFileSync as xfs } from "node:child_process";
 import { taskPicture, lanePicture, bigPicture, whereLine, RAG, RAG_TINT } from "./taskpic.mjs";
 import { laneOf } from "./picture.mjs";
 import { applyOverrides, parsePlan, buildPlan, layers as planLayers, buildPath, renderPath } from "./path.mjs";
@@ -757,6 +759,40 @@ test("--task: the relational three as the stake names them and as the reviewers'
   assert.match(t, /M-READER-LEFT-OUT: named in the stake, with a discharge; reviewers: not discharged \(1 record/);
   assert.match(t, /M-JOINT-NOT-MEASURED: not named; reviewers: no objection on record/);
   assert.doesNotMatch(t, /answered/);
+});
+
+test("goals: the ledger table by code reproduces Study's M1 line at fd430a56", () => {
+  let text = null;
+  try { text = xfs("git", ["-C", path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.."), "show", "fd430a56:papers/CLAIMS.tsv"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { text = null; }
+  const fixture = ["# ledger", "id\tsource\tanchor\tclaim\tkind\tlean\tstatus\tnote\tfinding",
+    "a\tpapers/I.md:1\tx\tc\tderived\tA.b\tPROVED\t-\t-", "b\tpapers/I.md:2\tx\tc\tderived\t-\tABSENT\t-\t-", "c\tpapers/III.md:3\tx\tc\trun\tconformance/X.md\tRUN\t-\t-", "d\tSTEELMAN.md:4\tx\tc\tderived\tA.c\tPROVED\t-\t-"].join("\n");
+  const f = parseLedger(fixture);
+  assert.deepEqual(tally(f.filter((r) => ["I", "II", "III"].includes(r.paper))), { rows: 3, PROVED: 1, NARROWER: 0, RUN: 1, ABSENT: 1, OWED: 0 });
+  if (text) assert.deepEqual(tally(parseLedger(text).filter((r) => ["I", "II", "III"].includes(r.paper))), { rows: 28, PROVED: 21, NARROWER: 0, RUN: 1, ABSENT: 6, OWED: 0 });
+});
+
+test("goals: a per-result requirement starts on what exists; its later part sits where its words put it; no signed goal", () => {
+  const gt = path.join(root, "goaltree");
+  const plan = ["# Plan", "", "| Milestone | Total | Tasks added at this milestone | Evidence required |", "|---|---:|---|---|",
+    "| M1 · Foundations | 2 | C1, C2 | [I](papers/I.md): audit the proofs. |", "| M2 · Interacting | 3 | D1 | [IV](papers/IV.md): derive. |", "",
+    "| Lane | Count | Start independently | Handoffs |", "|---|---|---|---|", "| One | 3 | C1 | C1 → D1 |", "",
+    "| Tasks | Requires | Deliverable |", "|---|---|---|",
+    "| C1 | Per result; for M2, D1 | Audit each result. |", "| C2 | — | Second check. |", "| D1 | — | Derive. |", ""].join("\n");
+  w(path.join(gt, "GANTT.md"), plan);
+  w(path.join(gt, "engine/MISSION.md"), "# Mission\n\n## Mission inheritance\n\nCIRISHolon serves CIRIS Meta-Goal M-1: sustainable adaptive coherence.\n\n- **Autonomy:** no hidden engine.\n- **Justice:** compute by declared error.\n\n## Structural refusals\n\n- not a renderer;\n- not a benchmark.\n");
+  w(path.join(gt, "papers/CLAIMS.tsv"), "id\tsource\tanchor\tclaim\tkind\tlean\tstatus\tnote\tfinding\na\tpapers/I.md:1\tx\tc\tderived\t-\tPROVED\t-\t-\n");
+  const v = buildPath({ tree: gt, ix, config: { path: { plan: "GANTT.md", target: "M2" } }, forward: null });
+  assert.equal(v.all.find((t) => t.id === "C1").layer, 1);
+  assert.deepEqual(v.all.find((t) => t.id === "C1·M2").requires, ["D1"]);
+  const G = buildGoals({ tree: gt, forward: null, v, W: null, config: { path: { plan: "GANTT.md" } }, legsByTask: null });
+  assert.equal(G.mission.statement, "sustainable adaptive coherence.");
+  assert.deepEqual(G.mission.commitments.map((c) => c.name), ["Autonomy", "Justice"]);
+  assert.equal(G.mission.refusals.length, 2);
+  assert.equal(G.milestones[0].ready, true);
+  assert.match(G.milestones[0].why, /C1·M2/);
+  const t = renderGoals(G).join("\n");
+  assert.match(t, /GOAL: no signed Goal on record/);
+  assert.match(t, /M1 Foundations \[I\]: READY/);
 });
 
 process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));

@@ -101,7 +101,7 @@ const SAME = {
 
 // results whose words hold two claims: the declarations of the second part, where its words start, and why
 const SPLIT = {
-  "thm:2.25": { part: ["ShortChain2.short_chain_of_2", "EndToEndShort.short_chain"], at: "and it gives the earlier chain", suffix: "restates", clause: "that it gives the earlier chain's statement word for word", why: "the earlier chain's statement takes the measured rows and the ruled value as hypotheses (short_chain_of_2 and short_chain take NuThirdRead.Rows and EndToEnd.Ruled), while the core, chain_core and CoreProp, takes none" },
+  "thm:2.25": { part: ["ChainPremised.short_chain_of_measured"], at: "and it gives the earlier chain", suffix: "restates", clause: "that it gives the earlier chain's statement word for word", why: "the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none" },
 };
 // computations run again: each replay on record, a run ground whose "how" starts with "replay" (the tool checks the
 // file shows the outputs equal, or that two such files are equal with the scheduler's lines removed)

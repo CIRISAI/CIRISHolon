@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.18 (Stakes on the walk and the kernel)"
  },
- "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at 6718c2be, line 629, draft for the research lead of 2026-12-19, not posted. The test that decides it: each stake's own branches. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/drafts/CLEAN_PAPER.md on main at b5a28bbb, line 629, draft for the research lead of 2026-12-19, not posted. The test that decides it: each stake's own branches. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6718c2bebc3378a01b90b09fe72d4796767be372",
+     "commit": "b5a28bbba22e6282a003877b6dca34c175d2786f",
      "path": "papers/drafts/CLEAN_PAPER.md",
      "at": "line 629, {#pred:5.18}"
     }

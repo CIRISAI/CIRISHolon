@@ -82,3 +82,32 @@ export class Windows {
   write(k, byteOffset, bytes) { this.dev.queue.writeBuffer(this.mem, k * W + byteOffset, bytes); }
   destroy() { this.mem.destroy(); this.res.destroy(); }
 }
+
+// ---- S0's own exports (amendment 3, s0_main.wgsl): a call names a first window k0 and a count n
+export const S0_FN = { init: 1, frame: 2, digest: 3, set_view: 4 };
+export const MARKS = 0x12000, LEDGER = 0x10000, RECORD = 52, LEDGER_ROW = 32;
+export class S0Windows extends Windows {
+  async call(fnId, a = [0, 0, 0], k0 = 0, n = this.n) {
+    return await H.dispatch(this.dev, this.pipe, [this.mem, this.res], [{ groups: Math.ceil(n / 64), uniforms: [fnId, n, k0, a[0] >>> 0, a[1] >>> 0, a[2] >>> 0, 0, 0] }], 2);
+  }
+  async range(off, size) { // bytes [off, off + size) of the mem buffer
+    const sz = Math.max(4, (size + 3) & ~3);
+    const rb = this.dev.createBuffer({ size: sz, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    const enc = this.dev.createCommandEncoder(); enc.copyBufferToBuffer(this.mem, off, rb, 0, sz); this.dev.queue.submit([enc.finish()]);
+    await rb.mapAsync(GPUMapMode.READ); const out = new Uint8Array(rb.getMappedRange().slice(0, size)); rb.unmap(); rb.destroy();
+    return out;
+  }
+}
+// SPEC.md section 10's scripts, as docs/holon-draw/checks/kernel_marks.mjs runs them: a list of { view?: [cpp, w], n }
+export function zoomScript() {
+  const script = [];
+  for (let i = 0; i < 100; i++) script.push({ n: 1 });
+  script.push({ view: [2, 300], n: 50 }, { view: [8, 75], n: 50 });
+  for (let i = 0; i < 100; i++) script.push(i === 0 ? { view: [1, 601], n: 1 } : { n: 1 });
+  return script;
+}
+export const straightScript = () => Array.from({ length: 300 }, () => ({ n: 1 }));
+// kernel_marks.mjs's PINNED (pins.json straight[coin].frames[299] and zoom[coin].steps[201])
+export const PINNED = { '1.0': { straight: 0xfce021f9525ae63cn, zoom: 0xc1d59104aac9539en }, '0.9': { straight: 0x979ecea16f0ccd9dn, zoom: 0x291325dea087d0afn } };
+const MASK = (1n << 64n) - 1n;
+export function fnv(h, u8) { for (let i = 0; i < u8.length; i++) h = ((h ^ BigInt(u8[i])) * 0x100000001b3n) & MASK; return h; }

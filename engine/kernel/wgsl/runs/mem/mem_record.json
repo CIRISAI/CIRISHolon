@@ -1,7 +1,7 @@
 {
  "gate": "G-W-MEM",
  "contract": "SPEC_WGSL_AMEND2.md",
- "date": "2026-12-20T04:48:19.343Z",
+ "date": "2026-12-20T04:54:45.331Z",
  "adapter": {
   "vendor": "apple",
   "architecture": "metal-3",
@@ -13,7 +13,7 @@
  "wasm_tools": "wasm-tools 1.263.0",
  "kernel_wasm_sha256": "ce5ead1d0b121d3c5351a825c99e1a3970541ad2377969e153b81969bdf657d8",
  "gate_build_sha256": "90271c12cad103e75ae7425909babe870b38365b3947518269f618834071fa30",
- "f64e_sha256": "d4e377e4fde5a7d7cc5dc9b458a257c665d6131878161cf4a9b2945e98c2323f",
+ "f64e_sha256": "6c010ec29ee440f465d485db24f3ed5f4170110649b661a6f6b9f02c688a46d7",
  "s0mem_main_sha256": "aaf598cc5e86920bede7f88fbb4695a5415b8838b3d07289247ed4c615495e73",
  "window_bytes": 262144,
  "scripts": {
@@ -23,7 +23,7 @@
    "traps": 0,
    "windowsCompared": 1200,
    "first": null,
-   "ms": 2640
+   "ms": 2704
   },
   "acuity": {
    "calls": 2520,
@@ -31,7 +31,7 @@
    "traps": 0,
    "windowsCompared": 840,
    "first": null,
-   "ms": 1959
+   "ms": 2002
   }
  },
  "plants": {
@@ -69,8 +69,8 @@
  "step1_leaves_sha256": "688897ea36ef631ccc8ef942fc1b236b906bb3c4b4fd1e397297d724f9f212c1",
  "step1_leaves_unchanged": true,
  "build": {
-  "shader_sha256": "418e6ed70f38ba6d2bc900cce76da451902407aadcd8b2d3e751639b62035094",
-  "leaves_sha256": "e303a66a6769ab27ac9cefe8a0bc0e16ac4161b9ab1277dc7ddb41ebcc16269a",
+  "shader_sha256": "b19628c944fac70944140697e9a97dd46bc95f982f06174b42ccff2bb3b6841c",
+  "leaves_sha256": "57c558413a778228dfa62adc21a3f6751247ec7c2b24db1c9277433d94cc6561",
   "translate": "translated 18 functions (fine_zero, fine_copy, step_fine, walk_sum4, norm_fine, ledger_post, coarsen, refine, allocate, m2_fine, reach_fine, digest, set_view, set_budget, t, norm, second_moment, reach), 911 statements\nf64_counts={\"f64.mul\":16,\"f64.add\":7,\"f64.sub\":4,\"f64.le\":1,\"f64.convert_i32_s\":1,\"f64.ne\":4,\"f64.convert_i64_u\":2}",
   "source_gate": {
    "gate": "GREEN",

@@ -9,7 +9,7 @@
 // each wrapper, its own number is cleared (and, for a loop, the loop restarts), any other number is carried outward.
 // br_table is an if/else chain. The trap flag `fl` (f64e.wgsl) is tested after every call and every truncation.
 // With --mem <W> (SPEC_WGSL amendment 2), the loads and stores S0 uses go to the memory map, under the CUDA lanes' guard.
-// Refused: recursion, any load or store (without --mem), a mutable global, call_indirect, memory.*, f64.min/max, i32/i64 div and rem,
+// Refused: recursion, any load or store (without --mem), a mutable global, call_indirect, memory.*, i32/i64 div and rem,
 // block parameters, and every instruction not in the table.
 //
 // The front end (the float parser, the module reader, reachability) is s1x/translate.mjs's lines 60 to 165, copied
@@ -168,6 +168,9 @@ const TABLE = {
   'i64.eqz': ['i64e_eqz', ['i64'], 'i32'], 'i64.extend_i32_s': ['i64e_extend_i32_s', ['i32'], 'i64'], 'i64.extend_i32_u': ['i64e_extend_i32_u', ['i32'], 'i64'],
   'i32.wrap_i64': ['i64e_wrap', ['i64'], 'i32'], 'i32.eqz': ['i32e_eqz', ['i32'], 'i32'],
 };
+// SPEC_WGSL amendment 3: f64.min, f64.max; f32.demote_f64 (an f32 is its u32 bits; only with the memory map, which stores it)
+TABLE['f64.min'] = F2('min'); TABLE['f64.max'] = F2('max');
+if (MEM) TABLE['f32.demote_f64'] = ['f64e_demote', ['f64'], 'f32'];
 for (const o of ['add', 'sub', 'mul', 'and', 'or', 'xor', 'shl', 'shr_u', 'shr_s']) { TABLE['i64.' + o] = [`i64e_${o}`, ['i64', 'i64'], 'i64']; TABLE['i32.' + o] = [`i32e_${o}`, ['i32', 'i32'], 'i32']; }
 for (const o of ['eq', 'ne', 'lt_s', 'lt_u', 'le_s', 'le_u', 'gt_s', 'gt_u', 'ge_s', 'ge_u']) { TABLE['i64.' + o] = [`i64e_${o}`, ['i64', 'i64'], 'i32']; TABLE['i32.' + o] = [`i32e_${o}`, ['i32', 'i32'], 'i32']; }
 
@@ -316,7 +319,7 @@ function translate(f) {
       case 'unreachable': emit(`fl = 1u; ${zeroRet()}`); dead = true; break;
       case 'i32.load': case 'i64.load': case 'f64.load': case 'i64.load8_u':
       case 'i32.store': case 'i64.store': case 'f64.store': case 'f32.store': case 'i32.store8': {
-        // amendment 2: the memory map. e = a + o (u32); the guard e >= a, e < W, e a multiple of the width
+        // amendment 2: the memory map. e = a + o (u32); the guard e >= a, e <= W - w, e a multiple of 4 (amendment 4)
         if (!MEM) refuse(`${ins} (in ${f.name})`);
         const ty = op.slice(0, 3); const st = op.includes('store');
         const w = op.endsWith('8') || op.endsWith('8_u') ? 1 : (ty === 'i32' || ty === 'f32' ? 4 : 8);
@@ -329,7 +332,8 @@ function translate(f) {
         const a = pop('i32');
         const e = 't' + (tn++); const ix = 't' + (tn++);
         emit(`let ${e}: u32 = ${a.n} + ${off}u;`);
-        emit(`if (!(${e} >= ${a.n} && ${e} < ${MEM_GUARD}u${w > 1 ? ` && (${e} & ${w - 1}u) == 0u` : ''})) { fl = 1u; ${zeroRet()} }`);
+        // amendment 4: e <= W - w, and e a multiple of 4 for 4- and 8-byte accesses (WebAssembly does not trap on alignment)
+        emit(`if (!(${e} >= ${a.n} && ${e} <= ${MEM_GUARD - w}u${w > 1 ? ` && (${e} & 3u) == 0u` : ''})) { fl = 1u; ${zeroRet()} }`);
         emit(`let ${ix}: u32 = mb + (${e} >> 2u);`);
         if (op === 'i32.store' || op === 'f32.store') emit(`mem[${ix}] = ${val.n};`);
         else if (op === 'i64.store' || op === 'f64.store') emit(`mem[${ix}] = ${val.n}.x; mem[${ix} + 1u] = ${val.n}.y;`);
@@ -355,7 +359,7 @@ function translate(f) {
         const row = TABLE[op];
         if (!row || !row[0]) refuse(`${ins} (in ${f.name})`);
         const [fn, ats, rt, traps] = row;
-        if (op.startsWith('f64.')) count(op);
+        if (op.startsWith('f64.') || op === 'f32.demote_f64') count(op);
         const argv = []; for (let i = ats.length - 1; i >= 0; i--) argv[i] = pop(ats[i]);
         if (op === 'f64.add' && plant === 'XP22-W') {
           // the plant: an f64.mul whose result feeds this add directly becomes one fused operation

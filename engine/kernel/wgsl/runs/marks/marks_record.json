@@ -1,0 +1,145 @@
+{
+ "gate": "G-D-MARKS",
+ "contract": "SPEC_WGSL_AMEND3.md",
+ "date": "2026-12-20T04:54:51.750Z",
+ "adapter": {
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "device": "apple-m4",
+  "description": "Metal driver on macOS Version 26.5.1 (Build 25F80)",
+  "dawn_npm": "0.6.2"
+ },
+ "node": "v26.3.0",
+ "chrome": "Google Chrome 159.0.8154.108",
+ "wasm_tools": "wasm-tools 1.263.0",
+ "kernel_wasm_sha256": "ce5ead1d0b121d3c5351a825c99e1a3970541ad2377969e153b81969bdf657d8",
+ "f64e_sha256": "6c010ec29ee440f465d485db24f3ed5f4170110649b661a6f6b9f02c688a46d7",
+ "s0_main_sha256": "0f3df55f5d8b3273f5cda060163510f675b1cfa3d605d296372d5a6a80cde81d",
+ "node_run": {
+  "frames": 1004,
+  "windows_compared": 1004,
+  "marks_bytes": 4052880,
+  "diffs": 0,
+  "first": null,
+  "pinned": {
+   "straight a=1.0": {
+    "pinned": "0xfce021f9525ae63c",
+    "device": "0xfce021f9525ae63c",
+    "equal": true
+   },
+   "straight a=0.9": {
+    "pinned": "0x979ecea16f0ccd9d",
+    "device": "0x979ecea16f0ccd9d",
+    "equal": true
+   },
+   "zoom a=1.0": {
+    "pinned": "0xc1d59104aac9539e",
+    "device": "0xc1d59104aac9539e",
+    "equal": true
+   },
+   "zoom a=0.9": {
+    "pinned": "0x291325dea087d0af",
+    "device": "0x291325dea087d0af",
+    "equal": true
+   }
+  },
+  "ms": 4215
+ },
+ "chrome_run": {
+  "adapter": {
+   "vendor": "apple",
+   "architecture": "metal-3",
+   "device": "",
+   "description": ""
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "shader_sha256_in_page": "0192818475c539e59940f0709a678403c20c4cf9eb8525044d1d60492c6e561e",
+  "shader_equal": true,
+  "frames": 1004,
+  "diffs": 0,
+  "first": null,
+  "ms": 4886
+ },
+ "plants": {
+  "PA-TIE": {
+   "caught": true,
+   "first": {
+    "where": "straight a=0.9 step 4",
+    "what": "(c) window",
+    "first_byte": "0x3550",
+    "kernel": 92,
+    "device": 93
+   },
+   "frames_until_caught": 8
+  },
+  "KM-PLANT": {
+   "caught": true,
+   "first": {
+    "where": "straight a=0.9 step 300",
+    "what": "(a) digest()",
+    "kernel": "0x979ecea16f0ccd9d",
+    "device": "0x3b1d24368db68e1d"
+   },
+   "frames_until_caught": 600
+  },
+  "PC-TIE": {
+   "caught": true,
+   "diffs": 102,
+   "first": {
+    "index": 801,
+    "kernel": [
+     137,
+     "0x8cdd378b6967b735"
+    ],
+    "chrome": [
+     137,
+     "0xdb5f05b9779af8e5",
+     "fnv 0xdb5f05b9779af8e5",
+     "trap 0"
+    ]
+   }
+  }
+ },
+ "kernel_marks_cpu": {
+  "ok": true,
+  "out": "kernel marks check: 159902 lines held; 77940 records over 1004 frames; pins.json absent (the four end digests compared)"
+ },
+ "build": {
+  "shader_sha256": "0192818475c539e59940f0709a678403c20c4cf9eb8525044d1d60492c6e561e",
+  "leaves_sha256": "fc1a12c57ed57a9e07dc072b2464e3a34553f83ecebf31fe06fa5baf2e06580d",
+  "translate": "translated 25 functions (fine_zero, init, allocate, walk_sum4, norm_fine, fine_copy, ledger_post, coarsen, step_fine, refine, alpha, write_instance, marks_fine, atan, cdf, bin_mass, marks_coarse, reach_fine, reach, m2_fine, second_moment, marks, frame, digest, set_view), 2000 statements\nf64_counts={\"f64.min\":2,\"f64.max\":1,\"f64.mul\":44,\"f64.sub\":15,\"f64.sqrt\":2,\"f64.le\":2,\"f64.add\":28,\"f32.demote_f64\":5,\"f64.ne\":6,\"f64.convert_i32_s\":7,\"f64.abs\":1,\"f64.lt\":6,\"f64.ge\":2,\"f64.reinterpret_i64\":21,\"f64.neg\":3,\"f64.div\":7,\"f64.eq\":1,\"f64.convert_i64_s\":1,\"f64.convert_i64_u\":2}",
+  "source_gate": {
+   "gate": "GREEN",
+   "fail": [],
+   "counts": "f64.min 2/2, f64.max 1/1, f64.mul 44/44, f64.sub 15/15, f64.sqrt 2/2, f64.le 2/2, f64.add 28/28, f32.demote_f64 5/5, f64.ne 6/6, f64.convert_i32_s 7/7, f64.abs 1/1, f64.lt 6/6, f64.ge 2/2, f64.neg 3/3, f64.div 7/7, f64.eq 1/1, f64.convert_i64_s 1/1, f64.convert_i64_u 2/2"
+  },
+  "shader_bytes": 96058,
+  "pa_tie_shader_sha256": "18454c5c869e1d6aea14ce566bdd71b619ce30142b858e77c859c642444904b6"
+ },
+ "verdict": "GREEN",
+ "speed": {
+  "wasm_ms_per_frame": 0.004108750000001844,
+  "wasm_ms_per_frame_with_marks_copy": 0.005083193333339295,
+  "gpu_ms_per_frame_1_window": 5.975113434782603,
+  "gpu_ms_per_frame_1_window_with_readback": 6.356854237458194,
+  "gpu_many": {
+   "64": {
+    "ms_per_dispatch": 6.506,
+    "frames_per_s": 9836
+   },
+   "256": {
+    "ms_per_dispatch": 6.906,
+    "frames_per_s": 37067
+   },
+   "1024": {
+    "ms_per_dispatch": 8.579,
+    "frames_per_s": 119361
+   },
+   "4096": {
+    "ms_per_dispatch": 27.122,
+    "frames_per_s": 151020
+   }
+  },
+  "wasm_frames_per_s_1_thread": 243383
+ }
+}

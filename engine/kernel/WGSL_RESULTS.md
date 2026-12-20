@@ -66,13 +66,67 @@ node gate_det.mjs runs/det
 All three run from `engine/kernel/wgsl/` after `npm ci`, and `gate_arith.mjs` also needs `fma_ref` built with
 `cargo build --release`.
 
+## S0 on WebGPU: the memory map, the marks' operations, and G-D-MARKS (2026-12-19)
+
+Contract: amendments 2 (`8d29daf6`, the memory map and G-W-MEM), 3 (`a49b549d`, `f64.min`, `f64.max`,
+`f32.demote_f64`, G-D-MARKS) and 4 (`33ddfac3`, the map's alignment condition). Base `origin/main` `f942fa46`,
+`kernel.wasm` `ce5ead1d…` (rebuilt byte for byte by wasm-tools 1.263.0), `f64e.wgsl` `6c010ec2…`, Dawn npm 0.6.2,
+Node v26.3.0, Google Chrome 159.0.8154.108.
+
+**S0's `init`, `frame`, `digest` and marks run on WebGPU and give `kernel.wasm`'s bytes after every one of the 1,004
+frames of `SPEC.md` section 10's scripts, in Node and in Chrome, and the four digests `kernel_marks.mjs` pins.**
+
+| gate | read | verdict |
+|---|---|---|
+| G-W-MEM | two windows (a = 1.0, 0.9) of 262,144 bytes; straight (300 `step_fine`) and acuity (coarsen, refine, budgets): 6,120 call results and 2,040 whole windows equal the kernel's, no device trap. The step-1 leaves without `--mem` are byte for byte the certified `688897ea…` | GREEN |
+| G-W-MEM plants | XM-OFF (the first `f64.store` of `$step_fine` at offset + 8): window byte `0x35a0` differs at the first call. XM-GUARD (bound `0x10000`): trap at the first ledger access (`coarsen`) | 2 of 2 CAUGHT |
+| G-W-ARITH, rerun on the new library | 125,641,694 cases over 73 operations EXACT; `f32.demote_f64` 2,621,540, `f64.min` and `f64.max` 2,361,600 each, `i32.trunc_f64_u` 2,359,404 | GREEN |
+| G-W-ARITH plants | the 12 of section 5 with the same counts as the certified run; PA-DEMOTE (ties away) 4,108 differ; PA-MINZ 1 on `min` and 1 on `max` | 14 of 14 CONVICTED |
+| G-D-MARKS, Node | shader `01928184…` (96,058 bytes, 25 functions, source gate GREEN). 1,004 frames: `frame`'s result, `digest()`, FNV-1a over the device's marks and ledger, and all 262,144 bytes of each window (4,052,880 mark bytes) equal the kernel's; the four end digests equal the pins | GREEN |
+| G-D-MARKS, Chrome | the identical shader text (sha256 in the page equal); 1,004 frames: `frame`'s result, `digest()` and the FNV-1a of the read-back marks and ledger equal the kernel's | GREEN |
+| G-D-MARKS plants | PA-TIE in Node: window differs at straight a = 0.9 frame 4. KM-PLANT (`kernel_marks.mjs --plant` on the device window): the digest after straight a = 0.9 frame 300 is `0x3b1d2436…` against the pin `0x979ecea1…`. PC-TIE in Chrome: 102 frames differ | 3 of 3 CAUGHT |
+
+**Speed, measured beside the gate, deciding nothing** (straight a = 0.9, `frame(1)`, mean over frames 2 to 300):
+
+| | ms a frame | frames a second |
+|---|---|---|
+| `kernel.wasm`, V8, 1 thread | 0.0041 (0.0051 with the marks copied out) | 243,383 |
+| GPU, 1 window | 5.975 (6.357 with the count and marks read back) | 167 |
+| GPU, 64 / 256 / 1,024 / 4,096 windows a dispatch | 6.51 / 6.91 / 8.58 / 27.12 a dispatch | 9,836 / 37,067 / 119,361 / 151,020 over all windows |
+
+For S0 the WebAssembly kernel on one thread is faster: 1,454 times faster per frame than one GPU window (1,251
+times with readback), and 1.6 times the GPU's best throughput over 4,096 windows. One frame on the GPU is one
+invocation walking 601 cells in emulated binary64.
+
+**Departures from the letter.**
+
+- Amendment 4: G-D-MARKS's first run was RED on the guard, not on the arithmetic. `$write_instance` writes 8-byte
+  values at `MARKS + 52k`, a multiple of 4; amendment 2's guard asked for a multiple of 8. The guard now asks for a
+  multiple of 4 and `e <= W - w`; G-W-MEM and G-D-MARKS were rerun under it.
+- The translator's loop handling had two faults no step-1 leaf reached (a loop's outer wrapper left on the control
+  stack; numeric branch depths counting the translator's own wrappers). Both are fixed; the step-1 leaves are
+  unchanged.
+- Amendment 3 says 1,004 frames per coin. The scripts are 502 frames a coin (straight 300, zoom 202), 1,004 in all,
+  which is what was run and what `kernel_marks.mjs` counts.
+- G-W-UNIT and G-W-DET were not rerun: the library gained three functions and two plant constants, and no function
+  they reach changed.
+
+**Records:** `wgsl/runs/mem/`, `wgsl/runs/arith/`, `wgsl/runs/marks/` (with the shader `s0.wgsl`). Replay from
+`engine/kernel/wgsl/` after `npm ci`, with wasm-tools 1.263.0 first on PATH:
+
+```
+node gate_mem.mjs runs/mem
+WGSL_FMA_REF=<built fma_ref> WGSL_FMA_IO=<scratch folder> node gate_arith.mjs runs/arith --plants
+node gate_marks.mjs runs/marks
+```
+
 **Owed, as tasks (`SPEC_WGSL.md` section 6):**
 
 - wgpu in Rust (Naga) and mode N on a Vulkan machine;
 - Safari's compiler, once `safaridriver` is enabled (the research lead's setting);
 - lane M;
-- the memory map (lanes R, C, D, W, TS);
+- lanes R, C, D, W, TS on the memory map;
 - the instance units (L2, HAND-1, HAND-5, HAND-5 electron);
 - the hand-written f64 units;
 - the integer units;
-- holon-draw (`engine/crates/holon-draw/WGSL_MIGRATION.md`).
+- holon-draw (`engine/crates/holon-draw/WGSL_MIGRATION.md` section 6, tasks 4 to 6).

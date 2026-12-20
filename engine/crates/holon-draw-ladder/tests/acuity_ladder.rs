@@ -14,7 +14,7 @@ mod gates;
 
 use gates::*;
 use holon_draw::ladder::{rung_camera, Band, Rung, Z_MAX, Z_MIN};
-use holon_draw::{Acuity, Allocator, Camera, Frame, Tile, PARAM_DIM};
+use holon_draw::{Acuity, Allocator, Camera, Frame, Tile};
 use holon_draw_ladder::scenes::micro::{Atoms, Hadron};
 use holon_draw_ladder::{Ladder, Scene};
 use std::sync::Mutex;
@@ -24,14 +24,15 @@ static SOLVER: Mutex<()> = Mutex::new(());
 const NOW: f64 = 1_794_000_000.0;
 const NO_HOST: Band = Band { z_lo: 0.0, z_hi: 0.0, clamp: false };
 
-/// The tiles a pass was built from: the scene asked again exactly as `Ladder::passes` asked
-/// it, with the cross-fade weight put where `passes` puts it.
-fn tiles_of(l: &mut Ladder, rung: usize, z: f64, clock: f64, weight: f64) -> Vec<Tile> {
-    let mut tiles = l.scenes[rung].tiles(z, clock, weight);
-    for t in tiles.iter_mut() {
-        t.params[PARAM_DIM + 3] *= weight as f32;
-    }
-    tiles
+/// The passes at `z` and the tiles each was framed from, out of the one call that drew them
+/// (`Ladder::passes_and_tiles`). Until 2026-12-19 this test asked each scene again itself, by `tiles`; the
+/// ladder had since come to ask by `tiles_in` with the view, to move the encounter scenes' pattern marks and
+/// to draw underlays, so the gate was not looking at the frame the ladder drew.
+#[allow(clippy::too_many_arguments)]
+fn passes_of(l: &mut Ladder, z: f64, yaw: f64, pitch: f64, w: f64, h: f64, clock: f64) -> Vec<(holon_draw_ladder::Pass, Vec<Tile>)> {
+    let (passes, tiles) = l.passes_and_tiles(z, yaw, pitch, w, h, 1.0, clock);
+    assert_eq!(passes.len(), tiles.len(), "z = {z}: one set of tiles a pass");
+    passes.into_iter().zip(tiles).collect()
 }
 
 /// Two frames the same, to the bit (a mark behind the view has no place on screen, and a
@@ -54,8 +55,7 @@ fn on_the_ladder_a_coarse_frame_keeps_the_pick_and_the_report_and_stays_within_i
         while z < Z_MAX {
             l.advance(1.0 / 60.0);
             let clock = NOW + k as f64 / 60.0;
-            for p in l.passes(z, yaw, pitch, w, h, 1.0, clock) {
-                let tiles = tiles_of(&mut l, p.rung, z, clock, p.weight);
+            for (p, tiles) in passes_of(&mut l, z, yaw, pitch, w, h, clock) {
                 let real = frame(&tiles, &p.camera, 1, &Acuity { eps_px: 1.0 });
                 assert!(same_frame(&real, &p.frame), "z = {z}: the gate is not looking at the frame the ladder drew");
                 let (fine, forced) = (frame(&tiles, &p.camera, 1, &AllFine), frame(&tiles, &p.camera, 1, &AllCoarse));
@@ -189,8 +189,7 @@ fn drawing_never_writes_a_whole_ladder_on_a_zoom() {
         while z > Z_MIN + 0.1 {
             l.advance(1.0 / 60.0);
             let clock = NOW + k as f64 / 60.0;
-            for p in l.passes(z, 0.8, 0.42, 1280.0, 800.0, 1.0, clock) {
-                let tiles = tiles_of(&mut l, p.rung, z, clock, p.weight);
+            for (p, tiles) in passes_of(&mut l, z, 0.8, 0.42, 1280.0, 800.0, clock) {
                 let f = frame(&tiles, &p.camera, 1, alloc);
                 coarse += f.coarse;
                 n += 1;

@@ -485,6 +485,14 @@ cargo test -q -p holon-closure --example admit_file --example edit_ledger --exam
 # binary must meet them bit for bit: S0's gates (cells and photons), S1's (three axes) and
 # S2's (charge and the links, the closure rule).
 # No assembler is needed here: the gate is on the committed bytes. Y3/X3 are browser gates.
+# THE DRAW BUFFER (2026-12-19). The draw tier (DRAW_ABI) was certified on its own kernel (a80fa395, kernel/draw-abi,
+# 2026-12-03) and has never been in the joined kernel: no kernel.wasm on the landing line since 2026-12-07 exports
+# draw_ptr and its eleven companions, and its source waits in kernel/wip/kernel-d1/ (not built; joining it needs its
+# own page map and a re-certification). The merge of 2026-12-18 brought the tier's checks into this gate, where they
+# cannot pass: gatedraw.mjs found 2 of 17 leaves green on the joined kernel (missing exports), and pinsdraw.sha256
+# names the tier's own kernel and a source that is not at the path it lists. A fault of the gate, seen in the full
+# run of 2026-12-19 (conformance/ci/FULL_RUN_2026-12-19.md). Here the referee's draw pins are still made and
+# compared (pindraw, the pinsdraw.json line); gatedraw.mjs and the other two lines return with the join.
 cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pin3 2>/dev/null >/dev/null \
@@ -497,9 +505,9 @@ cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && cargo run -q --release -p holon-kernel-ref --example pindraw 2>/dev/null >/dev/null \
   && cargo build -q --release -p holon-kernel-cmp --target wasm32-unknown-unknown 2>/dev/null >/dev/null \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
-       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins1r.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3p.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsl1.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsdraw.sha256 >/dev/null 2>&1 && node gatedraw.mjs --no-dg5 >/dev/null 2>&1 && node gatel1.mjs --no-speed >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1 && node gate1r.mjs >/dev/null 2>&1 && node gate3p.mjs --json 2>/dev/null | tail -1 | grep -q '"Q1":true.*"Q2":true.*"Q3":true.*"Q4":true.*"Q6":true.*"Q7":true'); } \
-  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer 17 gates)" \
-  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed; node gatedraw.mjs --no-dg5)"
+       || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins1r.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3p.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsl1.sha256 >/dev/null 2>&1 && grep '  pinsdraw.json$' pinsdraw.sha256 | sha256sum -c --quiet >/dev/null 2>&1 && node gatel1.mjs --no-speed >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1 && node gate1r.mjs >/dev/null 2>&1 && node gate3p.mjs --json 2>/dev/null | tail -1 | grep -q '"Q1":true.*"Q2":true.*"Q3":true.*"Q4":true.*"Q6":true.*"Q7":true'); } \
+  && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer's pins are the referee's, and its 17 gates are its own kernel's until the tier is joined)" \
+  || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed)"
 
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict

@@ -1,0 +1,82 @@
+{
+ "gate": "G-W-MEM",
+ "contract": "SPEC_WGSL_AMEND2.md",
+ "date": "2026-12-20T04:48:19.343Z",
+ "adapter": {
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "device": "apple-m4",
+  "description": "Metal driver on macOS Version 26.5.1 (Build 25F80)",
+  "dawn_npm": "0.6.2"
+ },
+ "node": "v26.3.0",
+ "wasm_tools": "wasm-tools 1.263.0",
+ "kernel_wasm_sha256": "ce5ead1d0b121d3c5351a825c99e1a3970541ad2377969e153b81969bdf657d8",
+ "gate_build_sha256": "90271c12cad103e75ae7425909babe870b38365b3947518269f618834071fa30",
+ "f64e_sha256": "d4e377e4fde5a7d7cc5dc9b458a257c665d6131878161cf4a9b2945e98c2323f",
+ "s0mem_main_sha256": "aaf598cc5e86920bede7f88fbb4695a5415b8838b3d07289247ed4c615495e73",
+ "window_bytes": 262144,
+ "scripts": {
+  "straight": {
+   "calls": 3600,
+   "diffs": 0,
+   "traps": 0,
+   "windowsCompared": 1200,
+   "first": null,
+   "ms": 2640
+  },
+  "acuity": {
+   "calls": 2520,
+   "diffs": 0,
+   "traps": 0,
+   "windowsCompared": 840,
+   "first": null,
+   "ms": 1959
+  }
+ },
+ "plants": {
+  "XM-OFF": {
+   "calls": 2,
+   "diffs": 1,
+   "traps": 0,
+   "windowsCompared": 2,
+   "first": {
+    "step": 0,
+    "call": "g_step_fine",
+    "coin": 0.9,
+    "window_first_byte": "0x35a0",
+    "kernel": 108,
+    "device": 205
+   },
+   "source_gate": "GREEN",
+   "caught": true
+  },
+  "XM-GUARD": {
+   "calls": 1226,
+   "diffs": 4,
+   "traps": 2,
+   "windowsCompared": 410,
+   "first": {
+    "step": 102,
+    "call": "g_coarsen",
+    "coin": 1,
+    "device": "trap flag 1"
+   },
+   "source_gate": "GREEN",
+   "caught": true
+  }
+ },
+ "step1_leaves_sha256": "688897ea36ef631ccc8ef942fc1b236b906bb3c4b4fd1e397297d724f9f212c1",
+ "step1_leaves_unchanged": true,
+ "build": {
+  "shader_sha256": "418e6ed70f38ba6d2bc900cce76da451902407aadcd8b2d3e751639b62035094",
+  "leaves_sha256": "e303a66a6769ab27ac9cefe8a0bc0e16ac4161b9ab1277dc7ddb41ebcc16269a",
+  "translate": "translated 18 functions (fine_zero, fine_copy, step_fine, walk_sum4, norm_fine, ledger_post, coarsen, refine, allocate, m2_fine, reach_fine, digest, set_view, set_budget, t, norm, second_moment, reach), 911 statements\nf64_counts={\"f64.mul\":16,\"f64.add\":7,\"f64.sub\":4,\"f64.le\":1,\"f64.convert_i32_s\":1,\"f64.ne\":4,\"f64.convert_i64_u\":2}",
+  "source_gate": {
+   "gate": "GREEN",
+   "fail": [],
+   "counts": "f64.mul 16/16, f64.add 7/7, f64.sub 4/4, f64.le 1/1, f64.convert_i32_s 1/1, f64.ne 4/4, f64.convert_i64_u 2/2"
+  }
+ },
+ "verdict": "GREEN"
+}

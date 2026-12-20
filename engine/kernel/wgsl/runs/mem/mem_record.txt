@@ -1,0 +1,11 @@
+G-W-MEM on apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2, Node v26.3.0
+kernel.wasm ce5ead1d0b121d3c; gate build 90271c12cad103e7; f64e.wgsl d4e377e4fde5a7d7
+step-1 leaves without --mem: 688897ea36ef631c = the certified 688897ea
+build main: translated 18 functions (fine_zero, fine_copy, step_fine, walk_sum4, norm_fine, ledger_post, coarsen, refine, allocate, m2_fine, reach_fine, digest, set_view, set_budget, t, norm, second_moment, reach), 911 statements; shader 418e6ed70f38ba6d; source gate GREEN
+build XM-OFF: translated 18 functions (fine_zero, fine_copy, step_fine, walk_sum4, norm_fine, ledger_post, coarsen, refine, allocate, m2_fine, reach_fine, digest, set_view, set_budget, t, norm, second_moment, reach), 911 statements; shader cbae81b0564db0e3; source gate GREEN
+build XM-GUARD: translated 18 functions (fine_zero, fine_copy, step_fine, walk_sum4, norm_fine, ledger_post, coarsen, refine, allocate, m2_fine, reach_fine, digest, set_view, set_budget, t, norm, second_moment, reach), 911 statements; shader 4f501b6b68e1c8d2; source gate GREEN
+straight: 3600 calls on 2 windows, 1200 windows of 262144 bytes compared, 0 differ, 0 device traps -> EXACT (2640 ms)
+acuity: 2520 calls on 2 windows, 840 windows of 262144 bytes compared, 0 differ, 0 device traps -> EXACT (1959 ms)
+plant XM-OFF: CAUGHT at {"step":0,"call":"g_step_fine","coin":0.9,"window_first_byte":"0x35a0","kernel":108,"device":205}
+plant XM-GUARD: CAUGHT at {"step":102,"call":"g_coarsen","coin":1,"device":"trap flag 1"}
+G-W-MEM GREEN

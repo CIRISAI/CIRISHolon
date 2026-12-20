@@ -8,20 +8,26 @@
 // `loop { ... break; }` wrapper; a branch sets the function's `br` register to the target frame and breaks; after
 // each wrapper, its own number is cleared (and, for a loop, the loop restarts), any other number is carried outward.
 // br_table is an if/else chain. The trap flag `fl` (f64e.wgsl) is tested after every call and every truncation.
-// Refused: recursion, any load or store, a mutable global, call_indirect, memory.*, f64.min/max, i32/i64 div and rem,
+// With --mem <W> (SPEC_WGSL amendment 2), the loads and stores S0 uses go to the memory map, under the CUDA lanes' guard.
+// Refused: recursion, any load or store (without --mem), a mutable global, call_indirect, memory.*, f64.min/max, i32/i64 div and rem,
 // block parameters, and every instruction not in the table.
 //
 // The front end (the float parser, the module reader, reachability) is s1x/translate.mjs's lines 60 to 165, copied
 // verbatim below; s1x/translate.mjs itself is not edited (its outputs are pinned by digest).
-// usage: node translate_wgsl.mjs <kernel.wasm> <out.wgsl> <root>[,<root>...] [--plant XP22-W|XP26-W]
+// usage: node translate_wgsl.mjs <kernel.wasm> <out.wgsl> <root>[,<root>...] [--mem <W>] [--plant XP22-W|XP26-W|XM-OFF|XM-GUARD]
 // Prints the counts of f64 instructions by kind (the source gate compares them with the text).
 import { writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
 const plant = args.includes('--plant') ? args[args.indexOf('--plant') + 1] : '';
-if (plant && plant !== 'XP22-W' && plant !== 'XP26-W') { console.error('unknown plant ' + plant); process.exit(2); }
-const [wasmPath, outPath, rootList] = args;
+if (plant && !['XP22-W', 'XP26-W', 'XM-OFF', 'XM-GUARD'].includes(plant)) { console.error('unknown plant ' + plant); process.exit(2); }
+// SPEC_WGSL amendment 2: --mem <W> turns on the memory map (an instance window of W bytes in the storage buffer `mem`)
+const MEM = args.includes('--mem') ? Number(args[args.indexOf('--mem') + 1]) : 0;
+if (args.includes('--mem') && !(Number.isInteger(MEM) && MEM > 0 && MEM % 8 === 0 && MEM <= 2 ** 32)) { console.error('refused: a bad --mem'); process.exit(2); }
+if ((plant === 'XM-OFF' || plant === 'XM-GUARD') && !MEM) { console.error('refused: ' + plant + ' needs --mem'); process.exit(2); }
+const MEM_GUARD = plant === 'XM-GUARD' ? 0x10000 : MEM; // the plant XM-GUARD: the guard's bound 0x10000 in place of W
+const [wasmPath, outPath, rootList] = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && (args[i - 1] === '--plant' || args[i - 1] === '--mem')));
 if (!wasmPath || !outPath || !rootList) { console.error('usage: translate_wgsl.mjs <kernel.wasm> <out.wgsl> <roots>'); process.exit(2); }
 const text = execFileSync('wasm-tools', ['print', wasmPath], { maxBuffer: 1 << 28 }).toString();
 const lines = text.split('\n');
@@ -134,7 +140,7 @@ while (st.length) {
 
 
 // ---- emission (WGSL)
-const WT = { i32: 'u32', i64: 'vec2<u32>', f64: 'vec2<u32>' };
+const WT = { i32: 'u32', i64: 'vec2<u32>', f64: 'vec2<u32>', ...(MEM ? { f32: 'u32' } : {}) }; // an f32 is its 32 bits (amendments 2 and 3)
 const zeroOf = (t) => (t === 'i32' ? '0u' : 'vec2<u32>(0u, 0u)');
 const kname = (n) => 'k_' + n.replace(/[^A-Za-z0-9_]/g, '_');
 const vname = (n) => 'v_' + n.replace(/[^A-Za-z0-9_]/g, '_');
@@ -198,7 +204,8 @@ function translate(f) {
   const zeroRet = () => (f.results.length === 0 ? 'return;' : f.results.length === 1 ? `return ${zeroOf(f.results[0])};` : `return ${structOf(f.results)}(${f.results.map(zeroOf).join(', ')});`);
   const retVals = (vals) => (f.results.length === 0 ? 'return;' : f.results.length === 1 ? `return ${vals[0]};` : `return ${structOf(f.results)}(${vals.join(', ')});`);
   const frameAt = (tok) => {
-    if (/^\d+$/.test(tok)) return ctl[ctl.length - 1 - Number(tok)];
+    // a depth counts WebAssembly's frames only, not the translator's own wrappers (loopouter, ifwrap, plain)
+    if (/^\d+$/.test(tok)) { const real = ctl.filter((c) => c.kind === 'func' || c.kind === 'block' || c.kind === 'loop' || c.kind === 'if'); return real[real.length - 1 - Number(tok)] || refuse('depth ' + tok); }
     const name = tok.startsWith('$') ? tok.slice(1) : tok;
     for (let i = ctl.length - 1; i >= 0; i--) if (ctl[i].label === name) return ctl[i];
     refuse('label ' + tok);
@@ -229,7 +236,8 @@ function translate(f) {
   };
   const closeDispatch = (fr) => {
     // after the wrapper: this frame's number is cleared; another is carried outward if there is a wrapper outside
-    if (fr.kind === 'loop') { emit(`if (br == ${fr.id}u) { br = 0u; continue; }`); emit('break;'); ctl.pop(); emit('}'); }
+    // a loop: the frame, then its outer wrapper (loopouter), leave the control stack; the restart is the outer wrapper's
+    if (fr.kind === 'loop') { ctl.pop(); emit(`if (br == ${fr.id}u) { br = 0u; continue; }`); emit('break;'); ctl.pop(); emit('}'); }
     else ctl.pop();
     if (fr.kind !== 'loop') emit(`if (br == ${fr.id}u) { br = 0u; }`);
     if (ctl.length > 1) emit('if (br != 0u) { break; }');
@@ -281,7 +289,7 @@ function translate(f) {
       }
       case 'end': {
         const fr = ctl[ctl.length - 1];
-        if (fr.kind === 'func' || fr.kind === 'loopouter' || fr.kind === 'ifwrap') refuse('stray end');
+        if (fr.kind === 'func' || fr.kind === 'loopouter' || fr.kind === 'ifwrap') refuse('stray end in ' + f.name);
         if (!dead) { if (fr.kind !== 'loop') assignTo(fr); }
         // the wrapper's closing break only where the end is reachable (no dead statement for the compiler to warn on)
         const fall = (fr.kind === 'if' && !fr.hasElse) || !dead || (fr.kind === 'if' && fr.thenLive);
@@ -306,6 +314,31 @@ function translate(f) {
       }
       case 'return': { const k = f.results.length; const vals = []; for (let i = k - 1; i >= 0; i--) vals[i] = pop(f.results[i]).n; emit(retVals(vals)); dead = true; break; }
       case 'unreachable': emit(`fl = 1u; ${zeroRet()}`); dead = true; break;
+      case 'i32.load': case 'i64.load': case 'f64.load': case 'i64.load8_u':
+      case 'i32.store': case 'i64.store': case 'f64.store': case 'f32.store': case 'i32.store8': {
+        // amendment 2: the memory map. e = a + o (u32); the guard e >= a, e < W, e a multiple of the width
+        if (!MEM) refuse(`${ins} (in ${f.name})`);
+        const ty = op.slice(0, 3); const st = op.includes('store');
+        const w = op.endsWith('8') || op.endsWith('8_u') ? 1 : (ty === 'i32' || ty === 'f32' ? 4 : 8);
+        const mo = rest.trim().match(/^(?:offset=(\d+))?\s*(?:align=(\d+))?$/);
+        if (!mo) refuse('load/store form ' + ins);
+        if (mo[2] !== undefined && !(Number(mo[2]) <= w && [1, 2, 4, 8].includes(Number(mo[2])))) refuse('align ' + ins);
+        let off = mo[1] ? Number(mo[1]) : 0;
+        if (plant === 'XM-OFF' && f.name === 'step_fine' && op === 'f64.store' && !f.xmOff) { off += 8; f.xmOff = true; }
+        const val = st ? pop(op === 'i32.store8' ? 'i32' : ty) : null;
+        const a = pop('i32');
+        const e = 't' + (tn++); const ix = 't' + (tn++);
+        emit(`let ${e}: u32 = ${a.n} + ${off}u;`);
+        emit(`if (!(${e} >= ${a.n} && ${e} < ${MEM_GUARD}u${w > 1 ? ` && (${e} & ${w - 1}u) == 0u` : ''})) { fl = 1u; ${zeroRet()} }`);
+        emit(`let ${ix}: u32 = mb + (${e} >> 2u);`);
+        if (op === 'i32.store' || op === 'f32.store') emit(`mem[${ix}] = ${val.n};`);
+        else if (op === 'i64.store' || op === 'f64.store') emit(`mem[${ix}] = ${val.n}.x; mem[${ix} + 1u] = ${val.n}.y;`);
+        else if (op === 'i32.store8') emit(`mem[${ix}] = (mem[${ix}] & ~(0xffu << ((${e} & 3u) * 8u))) | ((${val.n} & 0xffu) << ((${e} & 3u) * 8u));`);
+        else if (op === 'i32.load') fresh('i32', `mem[${ix}]`);
+        else if (op === 'i64.load8_u') fresh('i64', `vec2<u32>((mem[${ix}] >> ((${e} & 3u) * 8u)) & 0xffu, 0u)`);
+        else fresh(ty, `vec2<u32>(mem[${ix}], mem[${ix} + 1u])`);
+        break;
+      }
       case 'call': {
         const callee = rest.startsWith('$') ? funcs[rest.slice(1)] : funcByIndex[Number(rest)];
         if (!callee) refuse('call ' + rest);
@@ -346,6 +379,8 @@ const parts = [
   '// GENERATED by engine/kernel/wgsl/translate_wgsl.mjs from ' + wasmPath.split('/').pop() + '. Do not edit.',
   `// roots: ${roots.join(', ')}; plant: ${plant || 'none'}`,
 ];
+if (MEM) parts.push(`// memory map (SPEC_WGSL amendment 2): instance windows of ${MEM} bytes; mb is the window's first word`,
+  '@group(0) @binding(0) var<storage, read_write> mem: array<u32>;', 'var<private> mb: u32;');
 const bodies = [];
 let statements = 0;
 for (const n of order) {

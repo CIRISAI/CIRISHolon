@@ -38,10 +38,12 @@ const OPS = [
   ...['add', 'sub', 'mul', 'and', 'or', 'xor', 'shl', 'shr_u', 'shr_s'].map((o) => [`i32.${o}`, 'i32b', `i32.${o}`]),
   ...['eq', 'ne', 'lt_s', 'lt_u', 'le_s', 'le_u', 'gt_s', 'gt_u', 'ge_s', 'ge_u'].map((o) => [`i32.${o}`, 'i32c', `i32.${o}`]),
   ['i32.eqz', 'i32z', 'i32.eqz'],
+  // SPEC_WGSL amendment 3: appended, so the earlier ids do not move
+  ['f64.min', 'fm', 'f64.min'], ['f64.max', 'fm', 'f64.max'], ['f32.demote_f64', 'dm', 'f32.demote_f64'],
 ];
 const OP_ID = Object.fromEntries(OPS.map((o, i) => [o[0], i]));
 // NaN rule (section 1.2): arithmetic results are NaN-checked by (referee NaN) and (device bits = 0x7FF8000000000000)
-const ARITH_F = new Set(['f2', 'f1', 'f1r', 'f3', 'ci32', 'ci64']);
+const ARITH_F = new Set(['f2', 'f1', 'f1r', 'f3', 'ci32', 'ci64', 'fm']);
 
 // ---------------------------------------------------------------- the referee module (written, compared, built)
 function refWat() {
@@ -52,7 +54,8 @@ function refWat() {
     if (!ins) return;
     let e;
     switch (kind) {
-      case 'f2': case 'fb2': e = `(i64.reinterpret_f64 (${ins} ${F(A)} ${F(B)}))`; break;
+      case 'f2': case 'fb2': case 'fm': e = `(i64.reinterpret_f64 (${ins} ${F(A)} ${F(B)}))`; break;
+      case 'dm': e = `(i64.extend_i32_u (i32.reinterpret_f32 (${ins} ${F(A)})))`; break;
       case 'f1': case 'f1r': case 'fb1': e = `(i64.reinterpret_f64 (${ins} ${F(A)}))`; break;
       case 'fc': e = `(i64.extend_i32_u (${ins} ${F(A)} ${F(B)}))`; break;
       case 'ci32': e = `(i64.reinterpret_f64 (${ins} ${W(A)}))`; break;
@@ -119,6 +122,15 @@ function convEdges() {
   return out;
 }
 const EDGES = [...edgeList(), ...NANS];
+// amendment 3: the binary32 edges, each with its binary64 neighbours and its negation
+function demoteEdges() {
+  const out = [];
+  const F32MAX = (2 - 2 ** -23) * 2 ** 127;
+  for (const x of [F32MAX, F32MAX + 2 ** 103, 2 ** 128, 2 ** -126, 2 ** -126 - 2 ** -150, 2 ** -149, 2 ** -150, 3 * 2 ** -150, 1 + 2 ** -24, 1 - 2 ** -25, 1 + 3 * 2 ** -24, 255, 0.5 + 2 ** -25]) {
+    const w = wordsOf(x); out.push(w, nextUpW(w), nextDnW(w), negW(w));
+  }
+  return out;
+}
 const IEDGES = (() => {
   const v = [0n, 1n, -1n, 0x7fffffffn, -0x80000000n, 0x80000000n, 0xffffffffn, (1n << 31n) + 1n, (1n << 31n) - 1n, (1n << 32n) + 1n, (1n << 32n) - 1n, 1n << 32n,
     (1n << 53n) + 1n, (1n << 53n) - 1n, (1n << 63n) - 1n, -(1n << 63n), 0n - (1n << 53n) - 1n, 31n, 32n, 33n, 63n, 64n, 65n, 2n, 0x123456789abcdefn];
@@ -146,16 +158,19 @@ function casesOf(name, kind, id) {
   const put = (set, a, b = [0, 0], c = [0, 0]) => { list.push(a[0], a[1], b[0], b[1], c[0], c[1]); sets[set] = (sets[set] || 0) + 1; };
   const NR = Math.floor((1 << 20) / SCALE); const NS = Math.floor((1 << 18) / SCALE);
   const g = rng(1000 + id);
-  const fl = ['f2', 'f1', 'f1r', 'f3', 'fb1', 'fb2', 'fc', 't32', 't64'].includes(kind);
-  const two = ['f2', 'fb2', 'fc'].includes(kind); const one = ['f1', 'f1r', 'fb1', 't32', 't64'].includes(kind);
+  const fl = ['f2', 'f1', 'f1r', 'f3', 'fb1', 'fb2', 'fc', 't32', 't64', 'fm', 'dm'].includes(kind);
+  const two = ['f2', 'fb2', 'fc', 'fm'].includes(kind); const one = ['f1', 'f1r', 'fb1', 't32', 't64', 'dm'].includes(kind);
   if (fl) {
-    const E = kind === 't32' || kind === 't64' ? [...EDGES, ...convEdges()] : (kind === 'f1r' ? [...EDGES, ...convEdges()] : EDGES);
+    const E = kind === 't32' || kind === 't64' ? [...EDGES, ...convEdges()] : (kind === 'f1r' ? [...EDGES, ...convEdges()] : (kind === 'dm' ? [...EDGES, ...demoteEdges()] : EDGES));
     if (two) for (const a of E) for (const b of E) put('a', a, b);
     else if (one) for (const a of E) put('a', a);
     else { const R = EDGES.filter((_, i) => i % 2 === 0 || i < 6); for (const a of R) for (const b of R) for (const c of R) put('a', a, b, c); }
     // (b) short mantissas
     for (let i = 0; i < NS; i++) {
-      if (kind === 'f2' || kind === 'fc' || kind === 'fb2') {
+      if (kind === 'dm') { const k = 1 + (g() % 30); const E = 1023 - 160 + (g() % 291); const sg = (g() & 1) ? 0x80000000 : 0;
+        let fr = (BigInt(g() & 0xfffff) << 32n) | BigInt(g()); fr &= ((1n << 52n) - 1n) ^ ((1n << BigInt(53 - k)) - 1n);
+        const [lo, hiF] = W2(fr); put('b', [lo, (sg | (E << 20) | hiF) >>> 0]); continue; }
+      if (kind === 'f2' || kind === 'fc' || kind === 'fb2' || kind === 'fm') {
         const Ea = 1 + (g() % 2046); const d = (g() % 61) - 30;
         const a = short(g, Ea); const b = short(g, (name === 'f64.add' || name === 'f64.sub' || kind === 'fc') ? clampE(Ea + d) : 1 + (g() % 2046));
         put('b', a, b);
@@ -183,6 +198,9 @@ function casesOf(name, kind, id) {
       }
     }
     // (d) overflow and underflow
+    if (kind === 'dm') {
+      for (let i = 0; i < NS; i++) { const t = g() % 3; const E = [1151, 897, 874][t] + (g() % 129) - 64; put('d', finite(g, E, E)); }
+    }
     if (kind === 'f2' || kind === 'f3' || kind === 'f1') {
       for (let i = 0; i < NS; i++) {
         const t = g() % 3; // 0 near 2^1024, 1 near 2^-1022, 2 near 2^-1074
@@ -199,7 +217,8 @@ function casesOf(name, kind, id) {
     for (let i = 0; i < NR; i++) put('e', [g(), g()], two || kind === 'f3' ? [g(), g()] : [0, 0], kind === 'f3' ? [g(), g()] : [0, 0]);
     // (f) random finite values
     for (let i = 0; i < NR; i++) {
-      if (name === 'f64.add' || name === 'f64.sub' || kind === 'fc' || kind === 'fb2') { const a = finite(g, 0, 2046); const Ea = (a[1] >>> 20) & 0x7ff; put('f', a, finite(g, clampE(Ea - 32), clampE(Ea + 32))); }
+      if (kind === 'dm') put('f', finite(g, 1023 - 160, 1023 + 130));
+      else if (name === 'f64.add' || name === 'f64.sub' || kind === 'fc' || kind === 'fb2' || kind === 'fm') { const a = finite(g, 0, 2046); const Ea = (a[1] >>> 20) & 0x7ff; put('f', a, finite(g, clampE(Ea - 32), clampE(Ea + 32))); }
       else if (kind === 'f3') { const a = finite(g, 0, 2046); const b = finite(g, 0, 2046); const ep = ((a[1] >>> 20) & 0x7ff) + ((b[1] >>> 20) & 0x7ff) - 1023; put('f', a, b, finite(g, clampE(ep - 64), clampE(ep + 64))); }
       else if (kind === 'f1r' || kind === 't32' || kind === 't64') put('f', finite(g, 1000, 1090));
       else put('f', finite(g, 0, 2046), two ? finite(g, 0, 2046) : [0, 0]);
@@ -280,7 +299,7 @@ function fmaReferee(cases) {
     const a = [cases[6 * k], cases[6 * k + 1]], b = [cases[6 * k + 2], cases[6 * k + 3]], c = [cases[6 * k + 4], cases[6 * k + 5]];
     big[k] = fmaBig(a, b, c); tri[3 * k] = B64(...a); tri[3 * k + 1] = B64(...b); tri[3 * k + 2] = B64(...c);
   }
-  const tdir = '/Users/macmini/CIRISHolon-wt/wgsl-target/fma_io'; mkdirSync(tdir, { recursive: true });
+  const tdir = process.env.WGSL_FMA_IO || '/Users/macmini/CIRISHolon-wt/wgsl-target/fma_io'; mkdirSync(tdir, { recursive: true });
   const ip = join(tdir, 'in.bin'), op = join(tdir, 'out.bin');
   writeFileSync(ip, Buffer.from(tri.buffer));
   execFileSync(process.env.WGSL_FMA_REF || '/Users/macmini/CIRISHolon-wt/wgsl-target/release/wgsl-fma-ref', [ip, op]);
@@ -307,12 +326,13 @@ const NANB = 0x7ff8000000000000n;
 function isNaNBits(b) { return ((b >> 52n) & 0x7ffn) === 0x7ffn && (b & 0xfffffffffffffn) !== 0n; }
 function compare(kind, cases, ref, d) {
   const n = cases.length / 6; let diffs = 0; let first = null;
-  const intOut = !['f2', 'f1', 'f1r', 'f3', 'fb1', 'fb2', 'ci32', 'ci64', 'i64b', 'i64x', 't64'].includes(kind);
+  const intOut = !['f2', 'f1', 'f1r', 'f3', 'fb1', 'fb2', 'fm', 'ci32', 'ci64', 'i64b', 'i64x', 't64'].includes(kind);
   for (let k = 0; k < n; k++) {
     const dbits = B64(d.r[3 * k], d.r[3 * k + 1]); const dfl = d.r[3 * k + 2]; const rb = ref.out[k]; const rt = ref.trap[k];
     let ok;
     if (rt || dfl) ok = !!rt === !!dfl && (rt ? true : dbits === rb);
     else if (ARITH_F.has(kind) && isNaNBits(rb)) ok = dbits === NANB;
+    else if (kind === 'dm' && (rb & 0x7f800000n) === 0x7f800000n && (rb & 0x7fffffn) !== 0n) ok = dbits === 0x7fc00000n; // a binary32 NaN by class
     else if (intOut) ok = dbits === (rb & 0xffffffffn) && d.r[3 * k + 1] === 0;
     else ok = dbits === rb;
     if (!ok) { diffs++; if (!first) first = { k, a: B64(cases[6 * k], cases[6 * k + 1]).toString(16), b: B64(cases[6 * k + 2], cases[6 * k + 3]).toString(16), c: B64(cases[6 * k + 4], cases[6 * k + 5]).toString(16), ref: rt ? 'trap' : rb.toString(16), dev: dfl ? 'trap' : dbits.toString(16) }; }
@@ -324,7 +344,8 @@ function compare(kind, cases, ref, d) {
 const PLANTS = { 'PA-TIE': [1, ['f64.add', 'f64.sub', 'f64.mul', 'f64.div', 'fma', 'f64.convert_i64_s']], 'PA-FTZ': [2, ['f64.add', 'f64.mul', 'f64.div', 'fma']],
   'PA-STICKY': [3, ['f64.add', 'f64.sub', 'f64.mul', 'fma']], 'PA-DIV': [4, ['f64.div']], 'PA-SQRT': [5, ['f64.sqrt']], 'PA-ZERO': [6, ['f64.add', 'f64.sub']],
   'PA-NEAR': [7, ['f64.nearest']], 'PA-FMA': [8, ['fma']], 'PA-TRUNC': [9, ['i32.trunc_f64_s']], 'PA-I64': [10, ['i64.mul']],
-  'PA-SHIFT': [11, ['i64.shl', 'i64.shr_u', 'i64.shr_s']], 'PA-CMP': [12, ['f64.lt']] };
+  'PA-SHIFT': [11, ['i64.shl', 'i64.shr_u', 'i64.shr_s']], 'PA-CMP': [12, ['f64.lt']],
+  'PA-DEMOTE': [13, ['f32.demote_f64']], 'PA-MINZ': [14, ['f64.min', 'f64.max']] }; // the last two: amendment 3
 const only = opt('--ops', null)?.split(',');
 const record = { gate: 'G-W-ARITH', date: new Date().toISOString(), adapter: info, node: process.version, wasm_tools: execFileSync('wasm-tools', ['--version']).toString().trim(),
   f64e_sha256: H.sha256(lib), arith_main_sha256: H.sha256(main), arith_ref_wat_sha256: H.sha256(wat), scale: SCALE, ops: {}, plants: {} };

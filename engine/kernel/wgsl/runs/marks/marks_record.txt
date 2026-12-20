@@ -1,0 +1,21 @@
+G-D-MARKS on apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2, Node v26.3.0, Google Chrome 159.0.8154.108
+kernel.wasm ce5ead1d0b121d3c; f64e.wgsl 6c010ec29ee440f4
+kernel_marks.mjs on kernel.wasm: kernel marks check: 159902 lines held; 77940 records over 1004 frames; pins.json absent (the four end digests compared) -> holds
+shader: translated 25 functions (fine_zero, init, allocate, walk_sum4, norm_fine, fine_copy, ledger_post, coarsen, step_fine, refine, alpha, write_instance, marks_fine, atan, cdf, bin_mass, marks_coarse, reach_fine, reach, m2_fine, second_moment, marks, frame, digest, set_view), 2000 statements; 96058 bytes, sha256 0192818475c539e5; source gate GREEN
+source gate counts (instructions/calls): f64.min 2/2, f64.max 1/1, f64.mul 44/44, f64.sub 15/15, f64.sqrt 2/2, f64.le 2/2, f64.add 28/28, f32.demote_f64 5/5, f64.ne 6/6, f64.convert_i32_s 7/7, f64.abs 1/1, f64.lt 6/6, f64.ge 2/2, f64.neg 3/3, f64.div 7/7, f64.eq 1/1, f64.convert_i64_s 1/1, f64.convert_i64_u 2/2
+Node (Dawn): 1004 frames (two windows, a = 1.0 and 0.9, 502 frames each: straight 300, zoom 202), 1004 windows of 262144 bytes and 4052880 mark bytes compared; 0 differ -> EXACT (4215 ms)
+  pinned end digest straight a=1.0: 0xfce021f9525ae63c = pin
+  pinned end digest straight a=0.9: 0x979ecea16f0ccd9d = pin
+  pinned end digest zoom a=1.0: 0xc1d59104aac9539e = pin
+  pinned end digest zoom a=0.9: 0x291325dea087d0af = pin
+plant PA-TIE: CAUGHT at {"where":"straight a=0.9 step 4","what":"(c) window","first_byte":"0x3550","kernel":92,"device":93}
+plant KM-PLANT: CAUGHT at {"where":"straight a=0.9 step 300","what":"(a) digest()","kernel":"0x979ecea16f0ccd9d","device":"0x3b1d24368db68e1d"}
+Chrome: adapter {"vendor":"apple","architecture":"metal-3","device":"","description":""}; shader in page 0192818475c539e5 = Node's; 1004 frames, frame result, digest() and FNV-1a of the read-back marks and ledger against the kernel: 0 differ -> EXACT
+plant PC-TIE (Chrome given the PA-TIE shader): CAUGHT, 102 frames differ, first {"index":801,"kernel":[137,"0x8cdd378b6967b735"],"chrome":[137,"0xdb5f05b9779af8e5","fnv 0xdb5f05b9779af8e5","trap 0"]}
+G-D-MARKS GREEN
+speed (straight a=0.9, frame(1), mean of 299 frames): WASM 1 thread 0.0041 ms/frame (0.0051 with the marks copied); GPU 1 window 5.975 ms/frame (6.357 with the readback of count and marks)
+  GPU / WASM time per frame: 1454.2x without readback, 1250.6x with
+  GPU 64 windows a dispatch: 6.506 ms, 9836 frames/s over all windows (WASM 1 thread 243383 frames/s)
+  GPU 256 windows a dispatch: 6.906 ms, 37067 frames/s over all windows (WASM 1 thread 243383 frames/s)
+  GPU 1024 windows a dispatch: 8.579 ms, 119361 frames/s over all windows (WASM 1 thread 243383 frames/s)
+  GPU 4096 windows a dispatch: 27.122 ms, 151020 frames/s over all windows (WASM 1 thread 243383 frames/s)

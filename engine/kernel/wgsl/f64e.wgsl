@@ -21,6 +21,8 @@ const P_TRUNC: u32 = 9u;   // i32.trunc_f64_s accepts -2^31 - 1
 const P_I64: u32 = 10u;    // i64.mul drops the cross partial products
 const P_SHIFT: u32 = 11u;  // 64-bit shifts lose the count-zero branch
 const P_CMP: u32 = 12u;    // lt orders -0 before +0
+const P_DEMOTE: u32 = 13u; // demote rounds ties away from zero (amendment 3)
+const P_MINZ: u32 = 14u;   // min and max ignore the sign of a zero (amendment 3)
 
 // The invocation's trap flag (WebAssembly's traps). Set by the truncations; the translated code returns on it.
 var<private> fl: u32;
@@ -433,3 +435,37 @@ fn i32e_le_s(a: u32, b: u32) -> u32 { return select(0u, 1u, bitcast<i32>(a) <= b
 fn i32e_ge_u(a: u32, b: u32) -> u32 { return select(0u, 1u, a >= b); }
 fn i32e_ge_s(a: u32, b: u32) -> u32 { return select(0u, 1u, bitcast<i32>(a) >= bitcast<i32>(b)); }
 fn i32e_eqz(a: u32) -> u32 { return select(0u, 1u, a == 0u); }
+
+// ---------------------------------------------------------------- amendment 3: f64.min, f64.max, f32.demote_f64
+fn f64e_min(a: U2, b: U2) -> U2 {
+  if (f64e_is_nan(a) || f64e_is_nan(b)) { return F64_NAN; }
+  if (f64e_both_zero(a, b) && PLANT != P_MINZ) { return U2(0u, (a.y | b.y) & 0x80000000u); }
+  if (f64e_lt(b, a) != 0u) { return b; }
+  return a;
+}
+fn f64e_max(a: U2, b: U2) -> U2 {
+  if (f64e_is_nan(a) || f64e_is_nan(b)) { return F64_NAN; }
+  if (f64e_both_zero(a, b) && PLANT != P_MINZ) { return U2(0u, (a.y & b.y) & 0x80000000u); }
+  if (f64e_lt(a, b) != 0u) { return b; }
+  return a;
+}
+// binary64 -> binary32 bits, round to nearest, ties to even; the canonical binary32 NaN is 0x7FC00000.
+// m = the 53-bit significand, value m * 2^(E - 1075); the binary32 result keeps m >> sh, sh = 29 (normal) or
+// 926 - E (subnormal, unit 2^-149), rounded on the bits shifted out.
+fn f64e_demote(x: U2) -> u32 {
+  let s = x.y & 0x80000000u; let E = (x.y >> 20u) & 0x7ffu;
+  if (E == 0x7ffu) { if (f64e_is_nan(x)) { return 0x7fc00000u; } return s | 0x7f800000u; }
+  if (E <= 871u) { return s; } // |x| < 2^-151 (zeros and binary64 subnormals included): rounds to zero
+  if (E >= 1151u) { return s | 0x7f800000u; } // |x| >= 2^128
+  let m = U2(x.x, (x.y & 0xfffffu) | 0x100000u);
+  var sh = 29u;
+  if (E < 897u) { sh = 926u - E; } // 30 to 54
+  var q = u2_shr(m, sh);
+  let mask = u2_sub(u2_shl(U2(1u, 0u), sh), U2(1u, 0u));
+  let rem = m & mask; let half = u2_shl(U2(1u, 0u), sh - 1u);
+  if (u2_lt(half, rem) || (u2_eq(rem, half) && ((q.x & 1u) != 0u || PLANT == P_DEMOTE))) { q = u2_add(q, U2(1u, 0u)); }
+  if (E < 897u) { return s | q.x; } // a carry to 2^23 is the smallest normal, bit for bit
+  let b = ((E - 897u) << 23u) + q.x; // q's leading bit adds one to the exponent field; a carry to 2^24 adds two
+  if (b >= 0x7f800000u) { return s | 0x7f800000u; }
+  return s | b;
+}

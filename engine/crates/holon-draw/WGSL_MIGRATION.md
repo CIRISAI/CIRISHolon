@@ -95,15 +95,22 @@ Each gate has a plant it must convict.
 
 ## 6. The tasks, in order
 
+Tasks 1 to 3 are done and certified (`engine/kernel/WGSL_RESULTS.md`, "S0 on WebGPU", 2026-12-19; `SPEC_WGSL`
+amendments 2 to 4). Tasks 4 to 6 are owed.
+
 1. **The memory map** (`SPEC_WGSL.md` section 6, item 3), as an amendment committed alone. A kernel instance's
    memory, the pages a tier touches (S0: 4 pages, 256 KB), is one storage buffer. Every load and store is
    translated against it, under the same guards as the CUDA lanes' maps. Gate: the translator's output on S0's
    `init`/`frame`/`digest` against `kernel.wasm`, with a planted store offset.
 2. **`f32.demote_f64`, `f32.store` and `i32.trunc_f64_u`'s use in the marks** in `f64e.wgsl`, through G-W-ARITH
    with a plant (demote rounding ties away).
-3. **S0 on the GPU:** `init`, `frame`, `digest` and `marks` translated, then G-D-MARKS.
+3. **S0 on the GPU:** `init`, `frame`, `digest` and `marks` translated, then G-D-MARKS. Done: G-D-MARKS is GREEN
+   over 1,004 frames in Node and in Chrome, with its three plants caught.
    - Translated as written, a frame is one invocation walking 601 cells in order. That is correct, and it is serial.
-     For S0's 601 cells the CPU is faster, since a dispatch costs more than the frame.
+     For S0's 601 cells the CPU is faster, since a dispatch costs more than the frame. Measured on the M4:
+     `kernel.wasm` on one V8 thread takes 0.0041 ms a frame and the GPU 5.975 ms, 1,454 times as long. With 4,096
+     windows in one dispatch the GPU steps 151,020 frames a second over all of them, against 243,383 for the one
+     WebAssembly thread.
    - The speed comes from a native layout for the larger tiers (S1P's 3D walk, the ladder tiers): cells across
      invocations, sums kept in the kernel's order in one invocation, as `kernel/gpu/NATIVE.md` did for L2. Each
      native layout is staked on its own.
@@ -114,15 +121,22 @@ Each gate has a plant it must convict.
 6. **The pages and the CEWP dist:** the copy steps, and WebGPU as the default where an adapter exists. These are
    outward-facing, and the research lead approves each one.
 
-## 7. The small piece behind a flag: not taken now
+## 7. What the ladder's tiers need beyond S0
 
-The brief asked to move one small, self-contained piece behind a flag if it could be checked against its existing
-tests without breaking the pages. None qualifies yet:
+The translator was run on each tier's frame routine with the memory map on (2026-12-19), and each module's printed
+text was counted:
 
-- Every kernel path holon-draw loads (S0's `frame`, S1P's walk, the ladder and copies tiers) reads and writes the
-  kernel's memory. The translator refuses memory until task 1's amendment binds the map.
-- The marks need `f32.demote_f64`, which is not in the certified library (task 2).
-- The exact arm (`gpu/exact.wgsl`) is already WGSL, and is checked by `gpu/exact.html`.
+| tier | memory | the translator on its frame routine | in the module's text |
+|---|---|---|---|
+| LADDER (`kernel_ladder.wasm`, `ld_frame`) | 4 pages | refuses `i32.rem_s` (in `ld_read`) | integer remainder and division: `i32.rem_s` 11, `i32.rem_u` 7, `i32.div_u` 4 |
+| S1P (`kernel.wasm`, `w3_frame`) | 262,144 sites inside the joined kernel's 1,786 pages | refuses `i64.rem_u` (in `w3_step`) | |
+| COPIES and LINE (`cp_frame`) | 464 pages, 54,872 sites | refuses `f64x2.splat` (in `cp_read`) | SIMD throughout: 145 and 217 `f64x2` instructions, 19 `i8x16.shuffle` each; `i32.div_s` 2 and `i32.rem_s` 2 each |
+| LANDSCAPE (`kernel_landscape.wasm`, `ls_frame`) | 86 pages | translates: 5 functions | no integer division, no SIMD; not run on the GPU |
 
-Doing either of the first two now would change the contract after its freeze. Each comes first, as its own
-amendment.
+- LADDER is a 601-cell line, as S0 is. Translated as written it is one invocation a frame, as S0 is.
+- At S0's measured 9.9 microseconds a cell, one pass over S1P's 262,144 sites is 2.6 seconds. The larger tiers need a
+  native layout (task 3), and COPIES and LINE need their SIMD translated to scalar pairs first.
+
+A tier goes on a page when it matches the referee bit for bit and beats it on a staked benchmark (`CLAUDE.md`,
+"Kernel and referee"). S0 meets the first and not the second, so no page loads it. The exact arm (`gpu/exact.wgsl`)
+is already WGSL, and is checked by `gpu/exact.html`.

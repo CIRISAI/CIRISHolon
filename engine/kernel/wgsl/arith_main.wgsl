@@ -78,6 +78,9 @@ fn one(op: u32, a: U2, b: U2, c: U2) -> U2 {
     case 67u: { return U2(i32e_ge_s(a.x, b.x), 0u); }
     case 68u: { return U2(i32e_ge_u(a.x, b.x), 0u); }
     case 69u: { return U2(i32e_eqz(a.x), 0u); }
+    case 70u: { return f64e_min(a, b); }
+    case 71u: { return f64e_max(a, b); }
+    case 72u: { return U2(f64e_demote(a), 0u); }
     default: { return U2(0xdeadu, 0xdeadu); }
   }
 }

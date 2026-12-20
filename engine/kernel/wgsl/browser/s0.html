@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>G-D-MARKS: S0 on this browser's WebGPU</title>
+<!-- SPEC_WGSL amendment 3, G-D-MARKS in Chrome: the same shader text as the Node gate (fetched as s0.wgsl), SPEC.md
+     section 10's scripts straight and zoom as docs/holon-draw/checks/kernel_marks.mjs runs them, the coins 1.0 and 0.9
+     as two windows of one dispatch. After every frame: frame's result, digest()'s bits, and FNV-1a 64 over the
+     read-back marks (0x12000, mark_count x 52 bytes) then ledger (0x10000, ledger_count x 32 bytes), and the trap
+     flag. Posted to `result` as six u32 a coin a frame. Served by gate_marks.mjs on 127.0.0.1. -->
+<script type="module">
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const res = { ua: navigator.userAgent, vals: [] };
+const W = 0x40000, MARKS = 0x12000, LEDGER = 0x10000;
+// FNV-1a 64 on two u32 words: h = (h ^ byte) * (2^40 + 0x1b3)
+function fnv(h, u8) {
+  let lo = h[0], hi = h[1];
+  for (let i = 0; i < u8.length; i++) {
+    lo = (lo ^ u8[i]) >>> 0;
+    const p = lo * 0x1b3; const plo = p >>> 0; const carry = Math.floor(p / 4294967296);
+    hi = (Math.imul(hi, 0x1b3) + carry + (lo << 8)) >>> 0; lo = plo;
+  }
+  return [lo, hi];
+}
+const f64w = (x) => { const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, x, true); return [d.getUint32(0, true), d.getUint32(4, true)]; };
+try {
+  const t0 = performance.now();
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!adapter) throw new Error('no WebGPU adapter');
+  res.adapter = { vendor: adapter.info.vendor, architecture: adapter.info.architecture, device: adapter.info.device, description: adapter.info.description };
+  const L = adapter.limits;
+  const dev = await adapter.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: L.maxStorageBufferBindingSize, maxBufferSize: L.maxBufferSize } });
+  const code = await (await fetch('s0.wgsl')).text();
+  res.shader_sha256 = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)));
+  const module = dev.createShaderModule({ code });
+  const errs = (await module.getCompilationInfo()).messages.filter((m) => m.type === 'error');
+  if (errs.length) throw new Error('WGSL: ' + errs.map((m) => m.lineNum + ':' + m.message).join('; '));
+  const pipe = await dev.createComputePipelineAsync({ layout: 'auto', compute: { module, entryPoint: 'main' } });
+  const SU = GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST;
+  const mem = dev.createBuffer({ size: 2 * W, usage: SU }); const rs = dev.createBuffer({ size: 32, usage: SU });
+  const call = async (fn, a = [0, 0, 0], k0 = 0, n = 2) => {
+    const ub = dev.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+    dev.queue.writeBuffer(ub, 0, new Uint32Array([fn, n, k0, a[0] >>> 0, a[1] >>> 0, a[2] >>> 0, 0, 0]));
+    const bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [mem, rs, ub].map((buffer, binding) => ({ binding, resource: { buffer } })) });
+    const enc = dev.createCommandEncoder(); const p = enc.beginComputePass(); p.setPipeline(pipe); p.setBindGroup(0, bg); p.dispatchWorkgroups(1); p.end();
+    dev.queue.submit([enc.finish()]); await dev.queue.onSubmittedWorkDone(); ub.destroy();
+  };
+  const read = async (buf, off, size) => {
+    const sz = Math.max(4, (size + 3) & ~3);
+    const rb = dev.createBuffer({ size: sz, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    const enc = dev.createCommandEncoder(); enc.copyBufferToBuffer(buf, off, rb, 0, sz); dev.queue.submit([enc.finish()]);
+    await rb.mapAsync(GPUMapMode.READ); const out = new Uint8Array(rb.getMappedRange().slice(0, size)); rb.unmap(); rb.destroy(); return out;
+  };
+  const COINS = [1.0, 0.9];
+  const straight = Array.from({ length: 300 }, () => ({ n: 1 }));
+  const zoom = []; for (let i = 0; i < 100; i++) zoom.push({ n: 1 });
+  zoom.push({ view: [2, 300], n: 50 }, { view: [8, 75], n: 50 });
+  for (let i = 0; i < 100; i++) zoom.push(i === 0 ? { view: [1, 601], n: 1 } : { n: 1 });
+  for (const script of [straight, zoom]) {
+    for (let i = 0; i < 2; i++) await call(1, f64w(COINS[i]), i, 1);
+    for (const st of script) {
+      if (st.view) await call(4, [...f64w(st.view[0]), st.view[1]]);
+      await call(2, [st.n, 0, 0]); const fr = new Uint32Array((await read(rs, 0, 32)).buffer);
+      await call(3); const dg = new Uint32Array((await read(rs, 0, 32)).buffer);
+      for (let i = 0; i < 2; i++) {
+        const head = new DataView((await read(mem, i * W + 56, 8)).buffer);
+        const mc = head.getInt32(0, true), lc = head.getInt32(4, true);
+        let h = fnv([0x84222325, 0xcbf29ce4], await read(mem, i * W + MARKS, mc * 52));
+        h = fnv(h, await read(mem, i * W + LEDGER, lc * 32));
+        res.vals.push(fr[4 * i], dg[4 * i], dg[4 * i + 1], h[0], h[1], fr[4 * i + 2] | dg[4 * i + 2]);
+      }
+    }
+  }
+  res.ms = Math.round(performance.now() - t0);
+} catch (e) { res.error = String(e && e.stack || e); }
+await fetch('result', { method: 'POST', body: JSON.stringify(res) });
+</script>

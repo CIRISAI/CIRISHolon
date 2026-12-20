@@ -1,4 +1,4 @@
-G-W-ARITH on apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2, f64e.wgsl d4e377e4fde5a7d7, scale 1
+G-W-ARITH on apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2, f64e.wgsl 6c010ec29ee440f4, scale 1
 f64.add             2885888 cases {"a":2304,"b":262144,"c":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
    plant PA-TIE on f64.add: 43436 differ
    plant PA-FTZ on f64.add: 49271 differ
@@ -95,6 +95,12 @@ i32.gt_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EX
 i32.ge_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
 i32.ge_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
 i32.eqz             1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+f64.min             2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-MINZ on f64.min: 1 differ
+f64.max             2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-MINZ on f64.max: 1 differ
+f32.demote_f64      2621540 cases {"a":100,"b":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-DEMOTE on f32.demote_f64: 4108 differ
 plant PA-TIE: CONVICTED {"f64.add":43436,"f64.sub":43170,"f64.mul":952,"f64.div":41,"fma":5206,"f64.convert_i64_s":4767}
 plant PA-FTZ: CONVICTED {"f64.add":49271,"f64.mul":101086,"f64.div":101188,"fma":95195}
 plant PA-STICKY: CONVICTED {"f64.add":349,"f64.sub":368,"f64.mul":846,"fma":1011}
@@ -107,4 +113,6 @@ plant PA-TRUNC: CONVICTED {"i32.trunc_f64_s":2}
 plant PA-I64: CONVICTED {"i64.mul":1238550}
 plant PA-SHIFT: CONVICTED {"i64.shl":21900,"i64.shr_u":21841,"i64.shr_s":21633}
 plant PA-CMP: CONVICTED {"f64.lt":1}
-G-W-ARITH GREEN: 118296954 cases over 70 operations
+plant PA-DEMOTE: CONVICTED {"f32.demote_f64":4108}
+plant PA-MINZ: CONVICTED {"f64.min":1,"f64.max":1}
+G-W-ARITH GREEN: 125641694 cases over 73 operations

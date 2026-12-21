@@ -1,0 +1,5 @@
+file:///home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/conformance/unify/reader_explore/triple-cell/tri.mjs:122
+  if(createHash('sha256').update(binary).digest('hex')!==DIGEST) throw new Error('walker kernel digest mismatch');
+                                                                       ^
+
+Error: walker kernel digest mismatch

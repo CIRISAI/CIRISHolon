@@ -1,0 +1,6 @@
+1 pulse(s) at coincidence: self retention 0.9894043786 (loss 1.0596e-2), transferred to partner 8.0588e-3, total loss 2.5369e-3
+2 pulse(s) at coincidence: self retention 0.9580261511 (loss 4.1974e-2), transferred to partner 3.1846e-2, total loss 1.0128e-2
+6 pulse(s) at coincidence: self retention 0.6594659465 (loss 3.4053e-1), transferred to partner 2.5122e-1, total loss 8.9316e-2
+self loss of 2 pulses / 1 pulse = 3.961; of 6 pulses / 1 pulse = 32.139
+hand formula for the one-pulse self retention = 0.9894043786
+6 x one-pulse self loss (six independent pulses a beat, coincidence probability 1/V_class each) = 0.063574 half-cell^3 per beat

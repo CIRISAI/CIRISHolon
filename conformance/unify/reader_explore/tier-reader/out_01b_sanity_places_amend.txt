@@ -1,0 +1,12 @@
+coefficients Math  : {"schedule":1,"rot":[-0.02182007762214947,-0.04361938736533599,1,0.01636392213531158,0.03271908282177614,1],"tw":[0.955336489125606,0.29552020666133955,0.7648421872844885,-0.644217687237691,0.4535961214255773,0.8912073600614354]}
+coefficients kernel: {"schedule":1,"rot":[-0.02182007762214947,-0.04361938736533599,1,0.01636392213531158,0.03271908282177614,1],"tw":[0.955336489125606,0.29552020666133955,0.7648421872844885,-0.644217687237691,0.4535961214255773,0.8912073600614354]}
+rot equal bitwise: true  tw equal bitwise: true
+max|kernel beat - input| = 3.445e-2  (the beat moves the state)
+max|kernel - ref| = 0.000e+0
+plant none: max|kernel - planted ref| = 0.000e+0
+plant onebased: max|kernel - planted ref| = 0.000e+0
+plant oldplaces: max|kernel - planted ref| = 3.422e-3
+plant layers: max|kernel - planted ref| = 9.591e-3
+plant twist: max|kernel - planted ref| = 3.175e-2
+max|kernel inverse(kernel beat) - input| = 1.388e-17
+max|kernel inverse - ref inverse| = 0.000e+0

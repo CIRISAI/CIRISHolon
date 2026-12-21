@@ -1,0 +1,11 @@
+
+== C. Lemma 2.21 on the lattice: the driven frame X3 Y3 Z6 Y3 X3 on the fine grid against coarse frame 0, random states.
+L 6 -> 2, free: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 4.56e-17, 4.38e-17, 4.41e-17   (|reduce psi| = 0.1795)
+L 6 -> 2, free, twist: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 7.86e-17, 5.77e-17, 6.80e-17   (|reduce psi| = 0.1795)
+L 6 -> 2, kernel encounter, twist: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 6.08e-17, 6.78e-17, 7.01e-17   (|reduce psi| = 0.1795)
+L 12 -> 4, free: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 5.07e-17, 4.90e-17, 5.25e-17   (|reduce psi| = 0.1974)
+L 12 -> 4, free, twist: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 6.77e-17, 6.79e-17, 6.69e-17   (|reduce psi| = 0.1974)
+L 12 -> 4, kernel encounter, twist: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 7.83e-17, 7.66e-17, 7.21e-17   (|reduce psi| = 0.1974)
+L 18 -> 6, free: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 6.47e-17, 6.18e-17, 6.13e-17   (|reduce psi| = 0.1941)
+L 18 -> 6, free, twist: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 6.77e-17, 6.63e-17, 6.53e-17   (|reduce psi| = 0.1941)
+L 18 -> 6, kernel encounter, twist: |reduce(driven frame c psi) - F_c(reduce psi)| for c = 0,1,2: 7.76e-17, 7.23e-17, 7.07e-17   (|reduce psi| = 0.1941)

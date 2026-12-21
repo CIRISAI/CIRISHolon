@@ -1,0 +1,12 @@
+N=2 L=4 beat 1: tangentNorm2 on 3.99056316 off 4.00000000 on-off -9.437e-3 | first on [-3.34e-16,-5.55e-19] | Re second on -3.99056316 | normHessian on 5.6e-14 | survival on 0.99941306 off 1.00000000
+N=2 L=4 beat 2: tangentNorm2 on 0.00633541 off 0.00000000 on-off 6.335e-3 | first on [-8.30e-17,-1.82e-18] | Re second on -0.00633541 | normHessian on -2.1e-15 | survival on 0.99766503 off 1.00000000
+N=2 L=4 beat 3: tangentNorm2 on 3.97244699 off 4.00000000 on-off -2.755e-2 | first on [-1.12e-16,-9.95e-19] | Re second on -3.97244699 | normHessian on 2.5e-14 | survival on 0.99479396 off 1.00000000
+N=2 L=4 beat 4: tangentNorm2 on 0.02493936 off 0.00000000 on-off 2.494e-2 | first on [-1.53e-16,1.41e-18] | Re second on -0.02493936 | normHessian on -1.9e-15 | survival on 0.99086216 off 1.00000000
+N=2 L=6 beat 1: tangentNorm2 on 1.00054590 off 1.00000000 on-off 5.459e-4 | first on [-6.03e-18,-6.89e-19] | Re second on -1.00054590 | normHessian on 3.0e-12 | survival on 0.99984782 off 1.00000000
+N=2 L=6 beat 2: tangentNorm2 on 4.00071365 off 4.00000000 on-off 7.136e-4 | first on [-6.40e-17,4.94e-19] | Re second on -4.00071365 | normHessian on 1.1e-11 | survival on 0.99953137 off 1.00000000
+N=2 L=6 beat 3: tangentNorm2 on 8.99817601 off 9.00000000 on-off -1.824e-3 | first on [-4.67e-17,-4.68e-18] | Re second on -8.99817601 | normHessian on -8.8e-12 | survival on 0.99896191 off 1.00000000
+N=2 L=6 beat 4: tangentNorm2 on 15.98776340 off 16.00000000 on-off -1.224e-2 | first on [-1.85e-16,1.94e-17] | Re second on -15.98776340 | normHessian on 4.7e-11 | survival on 0.99818314 off 1.00000000
+N=3 L=4 beat 1: tangentNorm2 on 5.97185784 off 6.00000000 on-off -2.814e-2 | first on [-3.57e-14,-5.68e-17] | Re second on -5.97185784 | normHessian on -4.8e-12 | survival on 0.99821868 off 1.00000000
+N=3 L=4 beat 2: tangentNorm2 on 0.01946565 off 0.00000000 on-off 1.947e-2 | first on [-1.84e-16,-1.29e-18] | Re second on -0.01946565 | normHessian on 1.3e-15 | survival on 0.99292758 off 1.00000000
+N=3 L=4 beat 3: tangentNorm2 on 5.91864276 off 6.00000000 on-off -8.136e-2 | first on [2.77e-14,-6.95e-17] | Re second on -5.91864276 | normHessian on 8.8e-13 | survival on 0.98428251 off 1.00000000
+N=3 L=4 beat 4: tangentNorm2 on 0.07597320 off 0.00000000 on-off 7.597e-2 | first on [7.98e-17,-1.15e-16] | Re second on -0.07597320 | normHessian on -1.1e-13 | survival on 0.97253396 off 1.00000000

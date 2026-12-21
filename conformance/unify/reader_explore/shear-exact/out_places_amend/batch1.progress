@@ -1,0 +1,17 @@
+free_N1_L10 exit=0 21:29:39
+free_N1_L12 exit=0 21:29:40
+free_N1_L16 exit=0 21:29:40
+on_N2_L8_phase exit=0 21:29:48
+on_N2_L10_phase exit=0 21:30:16
+on_N2_L12_phase exit=0 21:31:48
+on_N3_L4_enum exit=0 21:31:59
+on_N3_L6_phase exit=0 21:32:54
+echo_N2_L4_enum exit=0 21:32:55
+echo_N2_L6_enum exit=0 21:33:00
+echo_N2_L8_enum exit=0 21:34:01
+echo_N2_L12_phase exit=0 21:34:52
+echo_N3_L6_phase exit=0 21:35:24
+on_N4_L4_phase exit=0 21:36:29
+on_N3_L8_phase exit=0 21:37:23
+echo_N2_L16_phase exit=0 21:38:12
+BATCH1 DONE

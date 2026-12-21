@@ -1,0 +1,143 @@
+== A. free one walker (contact off; exact, kernel N=1, even class): C_off(t), t=0..12
+L= 4 q0: 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+L= 4 y1: 1.0000 -1.0000 1.0000 -1.0000 1.0000 -1.0000 1.0000 -1.0000 1.0000 -1.0000 1.0000 -1.0000 1.0000
+L= 6 q0: 1.0000 0.1021 0.6224 0.1189 0.5604 0.3545 0.1651 0.6706 0.2868 0.8790 -0.0654 0.7215 0.1216
+L= 6 y1: 1.0000 0.2104 -0.0850 0.0916 0.3857 0.3866 -0.0001 -0.0984 0.1718 0.9287 0.2704 -0.0358 0.1500
+L= 8 q0: 1.0000 0.0000 1.0000 0.0000 1.0000 0.0000 1.0000 -0.0000 1.0000 0.0000 1.0000 0.0000 1.0000
+L= 8 y1: 1.0000 -0.2500 -0.0000 -0.2500 1.0000 -0.2500 -0.0000 -0.2500 1.0000 -0.2500 -0.0000 -0.2500 1.0000
+L=10 q0: 1.0000 -0.1895 0.3089 0.1058 0.4962 0.0785 0.3384 0.1981 0.3089 0.0585 0.3457 0.3767 0.1142
+L=10 y1: 1.0000 -0.0336 0.2347 0.2381 -0.0725 0.0907 -0.1380 0.0152 0.0127 0.0438 0.0584 -0.1217 0.0213
+L=12 q0: 1.0000 -0.0713 0.2587 0.4102 0.1670 0.4288 0.1898 0.5206 -0.0241 0.5177 0.3176 0.1400 0.4908
+L=12 y1: 1.0000 -0.1172 0.1851 -0.0242 -0.0890 0.0095 0.0024 -0.1087 0.1354 -0.2658 0.0104 -0.0091 -0.1278
+L=16 q0: 1.0000 -0.1445 0.2208 0.3223 0.4486 -0.0945 0.5597 -0.0614 0.4581 0.3264 0.1922 -0.0664 0.8768
+L=16 y1: 1.0000 -0.1147 0.2399 0.1664 0.0029 -0.0278 -0.0151 0.1684 -0.0552 -0.1111 0.2360 -0.1748 -0.0086
+
+== B. lab frame, contact on: rate constant read from the ratio  g(t) = -ln(X_on(t)/C_off(t)) * V_class / ((N-1) t)  [half-cell^3 per beat]
+   only beats with |C_off| >= 0.1; self = tagged walker, total = self + (N-1) cross; err = SE of the sampled mean (0 for exact enumeration)
+N=2 L= 4 V_class=8 enum(16) q0: t=1: self 0.0676 total 0.0557 | t=2: self 0.1344 total 0.1103 | t=3: self 0.1997 total 0.1628 | t=4: self 0.2626 total 0.2120 | t=5: self 0.3221 total 0.2568 | t=6: self 0.3773 total 0.2958 | t=7: self 0.4270 total 0.3279 | t=8: self 0.4699 total 0.3520 | t=9: self 0.5051 total 0.3675 | t=10: self 0.5318 total 0.3744 | t=11: self 0.5496 total 0.3734 | t=12: self 0.5589 total 0.3659
+N=2 L= 4 V_class=8 enum(16) y1: t=1: self 0.0726 total 0.0560 | t=2: self 0.1446 total 0.1117 | t=3: self 0.2153 total 0.1666 | t=4: self 0.2840 total 0.2205 | t=5: self 0.3498 total 0.2729 | t=6: self 0.4118 total 0.3233 | t=7: self 0.4686 total 0.3712 | t=8: self 0.5191 total 0.4160 | t=9: self 0.5619 total 0.4572 | t=10: self 0.5958 total 0.4942 | t=11: self 0.6199 total 0.5263 | t=12: self 0.6337 total 0.5531
+N=2 L= 6 V_class=27 enum(54) q0: t=1: self 0.0680 total 0.0532 | t=2: self 0.0679 total 0.0548 | t=3: self 0.0775 total 0.0542 | t=4: self 0.0810 total 0.0598 | t=5: self 0.0915 total 0.0667 | t=6: self 0.1106 total 0.0708 | t=7: self 0.1062 total 0.0745 | t=8: self 0.1061 total 0.0609 | t=9: self 0.1210 total 0.0825 | t=11: self 0.1519 total 0.1043 | t=12: self 0.1723 total 0.0887
+N=2 L= 6 V_class=27 enum(54) y1: t=1: self 0.0622 total 0.0580 | t=4: self 0.0840 total 0.0660 | t=5: self 0.0943 total 0.0724 | t=8: self 0.1401 total 0.1008 | t=9: self 0.1190 total 0.0793 | t=10: self 0.1461 total 0.1006 | t=12: self 0.1794 total 0.1043
+N=2 L= 8 V_class=64 enum(128) q0: t=2: self 0.0591 total 0.0544 | t=4: self 0.0768 total 0.0687 | t=6: self 0.1209 total 0.1089 | t=8: self 0.1506 total 0.1352 | t=10: self 0.1894 total 0.1705 | t=12: self 0.2190 total 0.1971
+N=2 L= 8 V_class=64 enum(128) y1: t=1: self 0.0558 total 0.0545 | t=3: self 0.0694 total 0.0670 | t=4: self 0.0755 total 0.0699 | t=5: self 0.1014 total 0.0955 | t=7: self 0.1362 total 0.1294 | t=8: self 0.1484 total 0.1374 | t=9: self 0.1699 total 0.1600 | t=11: self 0.2035 total 0.1927 | t=12: self 0.2159 total 0.2002
+N=2 L=10 V_class=125 phase(64) q0: t=1: self 0.0593+-0.0078 total 0.0628 | t=2: self 0.0552+-0.0032 total 0.0553 | t=3: self 0.0520+-0.0053 total 0.0557 | t=4: self 0.0601+-0.0012 total 0.0531 | t=6: self 0.0652+-0.0014 total 0.0571 | t=7: self 0.0580+-0.0023 total 0.0580 | t=8: self 0.0643+-0.0013 total 0.0539 | t=10: self 0.0725+-0.0011 total 0.0632 | t=11: self 0.0684+-0.0009 total 0.0596 | t=12: self 0.0560+-0.0035 total 0.0399
+N=2 L=10 V_class=125 phase(64) y1: t=2: self 0.0541+-0.0039 total 0.0487 | t=3: self 0.0601+-0.0020 total 0.0476 | t=6: self 0.0641+-0.0032 total 0.0587 | t=11: self 0.0663+-0.0022 total 0.0575
+N=2 L=12 V_class=216 phase(64) q0: t=2: self 0.0536+-0.0029 total 0.0427 | t=3: self 0.0596+-0.0015 total 0.0625 | t=4: self 0.0515+-0.0033 total 0.0428 | t=5: self 0.0599+-0.0009 total 0.0565 | t=6: self 0.0627+-0.0022 total 0.0667 | t=7: self 0.0608+-0.0007 total 0.0536 | t=9: self 0.0656+-0.0006 total 0.0604 | t=10: self 0.0600+-0.0010 total 0.0568 | t=11: self 0.0589+-0.0020 total 0.0561 | t=12: self 0.0682+-0.0006 total 0.0615
+N=2 L=12 V_class=216 phase(64) y1: t=1: self 0.0542+-0.0066 total 0.0595 | t=2: self 0.0561+-0.0031 total 0.0535 | t=7: self 0.0600+-0.0027 total 0.0602 | t=8: self 0.0598+-0.0018 total 0.0531 | t=9: self 0.0653+-0.0010 total 0.0597 | t=12: self 0.0680+-0.0018 total 0.0598
+N=3 L= 4 V_class=8 enum(256) q0: t=1: self 0.0676 total 0.0557 | t=2: self 0.1343 total 0.1102 | t=3: self 0.1994 total 0.1625 | t=4: self 0.2618 total 0.2110 | t=5: self 0.3200 total 0.2542 | t=6: self 0.3725 total 0.2902 | t=7: self 0.4174 total 0.3173 | t=8: self 0.4526 total 0.3342 | t=9: self 0.4769 total 0.3410 | t=10: self 0.4897 total 0.3388 | t=11: self 0.4922 total 0.3305 | t=12: self 0.4868 total 0.3192
+N=3 L= 4 V_class=8 enum(256) y1: t=1: self 0.0726 total 0.0560 | t=2: self 0.1446 total 0.1116 | t=3: self 0.2153 total 0.1665 | t=4: self 0.2838 total 0.2200 | t=5: self 0.3489 total 0.2717 | t=6: self 0.4089 total 0.3207 | t=7: self 0.4620 total 0.3659 | t=8: self 0.5056 total 0.4063 | t=9: self 0.5378 total 0.4407 | t=10: self 0.5571 total 0.4678 | t=11: self 0.5638 total 0.4871 | t=12: self 0.5598 total 0.4982
+N=3 L= 6 V_class=27 phase(32) q0: t=1: self 0.0668+-0.0043 total 0.0550 | t=2: self 0.0681+-0.0003 total 0.0551 | t=3: self 0.0763+-0.0014 total 0.0517 | t=4: self 0.0810+-0.0003 total 0.0591 | t=5: self 0.0918+-0.0004 total 0.0667 | t=6: self 0.1104+-0.0011 total 0.0708 | t=7: self 0.1063+-0.0002 total 0.0744 | t=8: self 0.1054+-0.0006 total 0.0597 | t=9: self 0.1210+-0.0001 total 0.0823 | t=11: self 0.1518+-0.0002 total 0.1038 | t=12: self 0.1705+-0.0011 total 0.0857
+N=3 L= 6 V_class=27 phase(32) y1: t=1: self 0.0628+-0.0016 total 0.0623 | t=4: self 0.0845+-0.0003 total 0.0668 | t=5: self 0.0944+-0.0004 total 0.0730 | t=8: self 0.1411+-0.0007 total 0.1001 | t=9: self 0.1189+-0.0001 total 0.0794 | t=10: self 0.1461+-0.0005 total 0.1016 | t=12: self 0.1805+-0.0007 total 0.1025
+N=3 L= 8 V_class=64 phase(6) q0: t=2: self 0.0592+-0.0000 total 0.0547 | t=4: self 0.0770+-0.0001 total 0.0693 | t=6: self 0.1210+-0.0001 total 0.1092 | t=8: self 0.1509+-0.0001 total 0.1356
+N=3 L= 8 V_class=64 phase(6) y1: t=1: self 0.0556+-0.0005 total 0.0534 | t=3: self 0.0699+-0.0004 total 0.0661 | t=4: self 0.0758+-0.0001 total 0.0697 | t=5: self 0.1015+-0.0003 total 0.0949 | t=7: self 0.1365+-0.0003 total 0.1278 | t=8: self 0.1487+-0.0001 total 0.1371
+N=4 L= 4 V_class=8 phase(64) q0: t=1: self 0.0676+-0.0000 total 0.0552 | t=2: self 0.1344+-0.0001 total 0.1097 | t=3: self 0.1994+-0.0001 total 0.1617 | t=4: self 0.2613+-0.0001 total 0.2095 | t=5: self 0.3184+-0.0001 total 0.2512 | t=6: self 0.3684+-0.0001 total 0.2843 | t=7: self 0.4087+-0.0001 total 0.3070 | t=8: self 0.4372+-0.0001 total 0.3183 | t=9: self 0.4527+-0.0001 total 0.3193 | t=10: self 0.4567+-0.0001 total 0.3129 | t=11: self 0.4524+-0.0001 total 0.3030 | t=12: self 0.4438+-0.0001 total 0.2931
+N=4 L= 4 V_class=8 phase(64) y1: t=1: self 0.0727+-0.0001 total 0.0560 | t=2: self 0.1448+-0.0001 total 0.1116 | t=3: self 0.2156+-0.0001 total 0.1663 | t=4: self 0.2840+-0.0001 total 0.2194 | t=5: self 0.3486+-0.0002 total 0.2703 | t=6: self 0.4070+-0.0001 total 0.3179 | t=7: self 0.4565+-0.0001 total 0.3608 | t=8: self 0.4938+-0.0001 total 0.3976 | t=9: self 0.5166+-0.0001 total 0.4268 | t=10: self 0.5250+-0.0001 total 0.4471 | t=11: self 0.5220+-0.0001 total 0.4583 | t=12: self 0.5120+-0.0001 total 0.4613
+N=4 L= 6 V_class=27 phase(3) q0: t=1: self 0.0675+-0.0006 total 0.0585 | t=2: self 0.0678+-0.0001 total 0.0548 | t=3: self 0.0770+-0.0002 total 0.0544 | t=4: self 0.0811+-0.0000 total 0.0595 | t=5: self 0.0914+-0.0001 total 0.0669 | t=6: self 0.1101+-0.0004 total 0.0719
+N=4 L= 6 V_class=27 phase(3) y1: t=1: self 0.0623+-0.0002 total 0.0569 | t=4: self 0.0839+-0.0002 total 0.0665 | t=5: self 0.0942+-0.0001 total 0.0721
+
+== C. echo: forward T beats with contact, then the one-walker (free) inverse. Loss R(T) = 1 - E_self(T), read q0 (and y1).
+   g_echo(T) = R(T) * V_class / ((N-1) T)  [half-cell^3 per beat]; joint inverse: largest amplitude error and returned mode
+N=2 L= 4 V_class=8 enum(16): joint inverse max|dpsi|=4.96e-15 mode back=0.999999999999999; forward self q0 at T=12: 0.432434
+   T= 1 R_q0=8.4104e-3  R_y1=9.0357e-3  R/T=8.410e-3  g_echo=0.0673
+   T= 2 R_q0=3.3039e-2  R_y1=3.5507e-2  R/T=1.652e-2  g_echo=0.1322
+   T= 3 R_q0=7.2144e-2  R_y1=7.7574e-2  R/T=2.405e-2  g_echo=0.1924
+   T= 4 R_q0=1.2304e-1  R_y1=1.3239e-1  R/T=3.076e-2  g_echo=0.2461
+   T= 6 R_q0=2.4647e-1  R_y1=2.6569e-1  R/T=4.108e-2  g_echo=0.3286
+   T= 8 R_q0=3.7494e-1  R_y1=4.0496e-1  R/T=4.687e-2  g_echo=0.3749
+   T=12 R_q0=5.6757e-1  R_y1=6.1349e-1  R/T=4.730e-2  g_echo=0.3784
+N=2 L= 6 V_class=27 enum(54): joint inverse max|dpsi|=9.77e-16 mode back=1.000000000000002; forward self q0 at T=12: 0.112612
+   T= 1 R_q0=2.2615e-3  R_y1=2.2953e-3  R/T=2.262e-3  g_echo=0.0611
+   T= 2 R_q0=5.0310e-3  R_y1=5.0936e-3  R/T=2.516e-3  g_echo=0.0679
+   T= 3 R_q0=8.2426e-3  R_y1=8.3368e-3  R/T=2.748e-3  g_echo=0.0742
+   T= 4 R_q0=1.2049e-2  R_y1=1.1994e-2  R/T=3.012e-3  g_echo=0.0813
+   T= 6 R_q0=2.1285e-2  R_y1=2.1169e-2  R/T=3.547e-3  g_echo=0.0958
+   T= 8 R_q0=3.2365e-2  R_y1=3.2223e-2  R/T=4.046e-3  g_echo=0.1092
+   T=12 R_q0=6.7493e-2  R_y1=6.7108e-2  R/T=5.624e-3  g_echo=0.1519
+N=2 L= 8 V_class=64 enum(128): joint inverse max|dpsi|=1.50e-15 mode back=1.000000000000000; forward self q0 at T=12: 0.959777
+   T= 1 R_q0=8.7962e-4  R_y1=8.8107e-4  R/T=8.796e-4  g_echo=0.0563
+   T= 2 R_q0=1.8465e-3  R_y1=1.8271e-3  R/T=9.232e-4  g_echo=0.0591
+   T= 4 R_q0=4.7862e-3  R_y1=4.7105e-3  R/T=1.197e-3  g_echo=0.0766
+   T= 8 R_q0=1.8653e-2  R_y1=1.8375e-2  R/T=2.332e-3  g_echo=0.1492
+   T=12 R_q0=4.0223e-2  R_y1=3.9681e-2  R/T=3.352e-3  g_echo=0.2145
+N=2 L=10 V_class=125 phase(16): joint inverse max|dpsi|=3.82e-17 mode back=1.000000000000000; forward self q0 at T=8: 0.307610
+   T= 1 R_q0=4.4347e-4 +- 1.0e-5  R_y1=4.4470e-4  R/T=4.435e-4  g_echo=0.0554 +- 0.0013
+   T= 2 R_q0=9.0584e-4 +- 1.1e-5  R_y1=9.0174e-4  R/T=4.529e-4  g_echo=0.0566 +- 0.0007
+   T= 4 R_q0=1.9893e-3 +- 1.7e-5  R_y1=1.9832e-3  R/T=4.973e-4  g_echo=0.0622 +- 0.0005
+   T= 8 R_q0=4.3925e-3 +- 2.0e-5  R_y1=4.3764e-3  R/T=5.491e-4  g_echo=0.0686 +- 0.0003
+N=2 L=12 V_class=216 phase(16): joint inverse max|dpsi|=3.47e-17 mode back=1.000000000000003; forward self q0 at T=8: -0.023897
+   T= 1 R_q0=2.6531e-4 +- 7.0e-6  R_y1=2.6525e-4  R/T=2.653e-4  g_echo=0.0573 +- 0.0015
+   T= 2 R_q0=5.3274e-4 +- 8.7e-6  R_y1=5.3269e-4  R/T=2.664e-4  g_echo=0.0575 +- 0.0009
+   T= 4 R_q0=1.1050e-3 +- 1.1e-5  R_y1=1.1047e-3  R/T=2.762e-4  g_echo=0.0597 +- 0.0006
+   T= 8 R_q0=2.3444e-3 +- 1.4e-5  R_y1=2.3427e-3  R/T=2.930e-4  g_echo=0.0633 +- 0.0004
+N=2 L=16 V_class=512 phase(8): joint inverse max|dpsi|=1.73e-17 mode back=1.000000000000000; forward self q0 at T=4: 0.448378
+   T= 1 R_q0=1.0848e-4 +- 3.5e-6  R_y1=1.0855e-4  R/T=1.085e-4  g_echo=0.0555 +- 0.0018
+   T= 2 R_q0=2.2088e-4 +- 4.0e-6  R_y1=2.2059e-4  R/T=1.104e-4  g_echo=0.0565 +- 0.0010
+   T= 4 R_q0=4.7365e-4 +- 4.8e-6  R_y1=4.7371e-4  R/T=1.184e-4  g_echo=0.0606 +- 0.0006
+N=2 L=20 V_class=1000 phase(4): joint inverse max|dpsi|=1.14e-17 mode back=1.000000000000001; forward self q0 at T=4: 0.257703
+   T= 1 R_q0=5.4653e-5 +- 1.0e-6  R_y1=5.4749e-5  R/T=5.465e-5  g_echo=0.0547 +- 0.0010
+   T= 2 R_q0=1.1098e-4 +- 1.8e-6  R_y1=1.1106e-4  R/T=5.549e-5  g_echo=0.0555 +- 0.0009
+   T= 4 R_q0=2.3654e-4 +- 1.7e-6  R_y1=2.3668e-4  R/T=5.914e-5  g_echo=0.0591 +- 0.0004
+N=3 L= 4 V_class=8 phase(64): joint inverse max|dpsi|=5.90e-16 mode back=0.999999999999999; forward self q0 at T=8: 0.403764
+   T= 1 R_q0=1.6731e-2 +- 4.7e-5  R_y1=1.7989e-2  R/T=1.673e-2  g_echo=0.0669 +- 0.0002
+   T= 2 R_q0=6.4927e-2 +- 1.8e-4  R_y1=6.9776e-2  R/T=3.246e-2  g_echo=0.1299 +- 0.0004
+   T= 4 R_q0=2.3040e-1 +- 5.6e-4  R_y1=2.4725e-1  R/T=5.760e-2  g_echo=0.2304 +- 0.0006
+   T= 8 R_q0=5.9624e-1 +- 1.2e-3  R_y1=6.3676e-1  R/T=7.453e-2  g_echo=0.2981 +- 0.0006
+N=3 L= 6 V_class=27 phase(8): joint inverse max|dpsi|=5.03e-17 mode back=0.999999999999987; forward self q0 at T=8: 0.269315
+   T= 1 R_q0=4.5078e-3 +- 1.3e-5  R_y1=4.5753e-3  R/T=4.508e-3  g_echo=0.0609 +- 0.0002
+   T= 2 R_q0=1.0046e-2 +- 2.2e-5  R_y1=1.0157e-2  R/T=5.023e-3  g_echo=0.0678 +- 0.0002
+   T= 4 R_q0=2.3981e-2 +- 4.2e-5  R_y1=2.3851e-2  R/T=5.995e-3  g_echo=0.0809 +- 0.0001
+   T= 8 R_q0=6.3806e-2 +- 1.4e-4  R_y1=6.3483e-2  R/T=7.976e-3  g_echo=0.1077 +- 0.0002
+N=3 L= 8 V_class=64 phase(3): joint inverse max|dpsi|=1.21e-17 mode back=1.000000000000000; forward self q0 at T=4: 0.990442
+   T= 1 R_q0=1.7638e-3 +- 6.4e-6  R_y1=1.7675e-3  R/T=1.764e-3  g_echo=0.0564 +- 0.0002
+   T= 2 R_q0=3.6930e-3 +- 9.7e-6  R_y1=3.6546e-3  R/T=1.847e-3  g_echo=0.0591 +- 0.0002
+   T= 4 R_q0=9.5576e-3 +- 1.9e-5  R_y1=9.4105e-3  R/T=2.389e-3  g_echo=0.0765 +- 0.0001
+
+== D. contact-added decay of the tagged walker's current mode per beat against density (from the echo runs)
+   class run: all N walkers in one parity class of V_class=(L/2)^3 sites. Full box: every partner shares the class with weight 1/8 (checked at N=2, L=4), so Gamma_full = Gamma_class/8 at density N/L^3 per half-cell^3 = 8N/L^3 per cell^3.
+   gamma2 = Gamma_full L^3/(N-1) half-cell^3/beat; /24 gives cell^3/frame. k(y1) = 4 pi / L per cell. c = 6 half-cells/beat = 1 cell/frame.
+   N  L  T | density/cell^3 | Gamma_class/beat | Gamma_full/beat | Gamma_full/frame | gamma2 hc^3/beat | gamma2 cell^3/frame | k per cell | Gamma_full/k^2 cells^2/frame | mean free path/L (full box)
+   2  4  1 | 2.500e-1 | 8.410e-3 | 1.051e-3 | 3.504e-4 | 0.0673 | 2.803e-3 | 3.1416 | 3.551e-5 | 1.43e+3
+   2  4 12 | 2.500e-1 | 4.730e-2 | 5.912e-3 | 1.971e-3 | 0.3784 | 1.577e-2 | 3.1416 | 1.997e-4 | 2.54e+2
+   2  6  1 | 7.407e-2 | 2.262e-3 | 2.827e-4 | 9.423e-5 | 0.0611 | 2.544e-3 | 2.0944 | 2.148e-5 | 3.54e+3
+   2  6 12 | 7.407e-2 | 5.624e-3 | 7.030e-4 | 2.343e-4 | 0.1519 | 6.327e-3 | 2.0944 | 5.343e-5 | 1.42e+3
+   2  8  1 | 3.125e-2 | 8.796e-4 | 1.100e-4 | 3.665e-5 | 0.0563 | 2.346e-3 | 1.5708 | 1.485e-5 | 6.82e+3
+   2  8 12 | 3.125e-2 | 3.352e-3 | 4.190e-4 | 1.397e-4 | 0.2145 | 8.938e-3 | 1.5708 | 5.660e-5 | 1.79e+3
+   2 10  1 | 1.600e-2 | 4.435e-4 | 5.543e-5 | 1.848e-5 | 0.0554 | 2.310e-3 | 1.2566 | 1.170e-5 | 1.08e+4
+   2 10  8 | 1.600e-2 | 5.491e-4 | 6.863e-5 | 2.288e-5 | 0.0686 | 2.860e-3 | 1.2566 | 1.449e-5 | 8.74e+3
+   2 12  1 | 9.259e-3 | 2.653e-4 | 3.316e-5 | 1.105e-5 | 0.0573 | 2.388e-3 | 1.0472 | 1.008e-5 | 1.51e+4
+   2 12  8 | 9.259e-3 | 2.930e-4 | 3.663e-5 | 1.221e-5 | 0.0633 | 2.637e-3 | 1.0472 | 1.113e-5 | 1.36e+4
+   2 16  1 | 3.906e-3 | 1.085e-4 | 1.356e-5 | 4.520e-6 | 0.0555 | 2.314e-3 | 0.7854 | 7.328e-6 | 2.77e+4
+   2 16  4 | 3.906e-3 | 1.184e-4 | 1.480e-5 | 4.934e-6 | 0.0606 | 2.526e-3 | 0.7854 | 7.998e-6 | 2.53e+4
+   2 20  1 | 2.000e-3 | 5.465e-5 | 6.832e-6 | 2.277e-6 | 0.0547 | 2.277e-3 | 0.6283 | 5.768e-6 | 4.39e+4
+   2 20  4 | 2.000e-3 | 5.914e-5 | 7.392e-6 | 2.464e-6 | 0.0591 | 2.464e-3 | 0.6283 | 6.241e-6 | 4.06e+4
+   3  4  1 | 3.750e-1 | 1.673e-2 | 2.091e-3 | 6.971e-4 | 0.0669 | 2.789e-3 | 3.1416 | 7.063e-5 | 7.17e+2
+   3  4  8 | 3.750e-1 | 7.453e-2 | 9.316e-3 | 3.105e-3 | 0.2981 | 1.242e-2 | 3.1416 | 3.146e-4 | 1.61e+2
+   3  6  1 | 1.111e-1 | 4.508e-3 | 5.635e-4 | 1.878e-4 | 0.0609 | 2.536e-3 | 2.0944 | 4.282e-5 | 1.77e+3
+   3  6  8 | 1.111e-1 | 7.976e-3 | 9.970e-4 | 3.323e-4 | 0.1077 | 4.486e-3 | 2.0944 | 7.576e-5 | 1.00e+3
+   3  8  1 | 4.688e-2 | 1.764e-3 | 2.205e-4 | 7.349e-5 | 0.0564 | 2.352e-3 | 1.5708 | 2.979e-5 | 3.40e+3
+   3  8  4 | 4.688e-2 | 2.389e-3 | 2.987e-4 | 9.956e-5 | 0.0765 | 3.186e-3 | 1.5708 | 4.035e-5 | 2.51e+3
+
+== E. ratios and checks quoted in REPORT.md
+contact off, N=2 L=6 (54 partner states, 12 beats, 6 mode reads): max |self - one-walker curve| = 9.99e-16, max |cross| = 7.71e-19
+six independent pulses (hand formula, equals kernel one-pulse loss x 6): 0.063574 half-cell^3 per beat
+echo N=2 L=4: g(T)/g(1) = T=1: 1.000, T=2: 1.964, T=3: 2.859, T=4: 3.657, T=6: 4.884, T=8: 5.573, T=12: 5.624; g(1)/six-pulse = 1.058; R_y1/R_q0 at T=1 = 1.0743, at largest T = 1.0809; 12 pi / g(1) = 560 per half-cell^2
+echo N=2 L=6: g(T)/g(1) = T=1: 1.000, T=2: 1.112, T=3: 1.215, T=4: 1.332, T=6: 1.569, T=8: 1.789, T=12: 2.487; g(1)/six-pulse = 0.960; R_y1/R_q0 at T=1 = 1.0149, at largest T = 0.9943; 12 pi / g(1) = 617 per half-cell^2
+echo N=2 L=8: g(T)/g(1) = T=1: 1.000, T=2: 1.050, T=4: 1.360, T=8: 2.651, T=12: 3.811; g(1)/six-pulse = 0.886; R_y1/R_q0 at T=1 = 1.0017, at largest T = 0.9865; 12 pi / g(1) = 670 per half-cell^2
+echo N=2 L=10: g(T)/g(1) = T=1: 1.000, T=2: 1.021, T=4: 1.121, T=8: 1.238; g(1)/six-pulse = 0.872; R_y1/R_q0 at T=1 = 1.0028, at largest T = 0.9963; 12 pi / g(1) = 680 per half-cell^2
+echo N=2 L=12: g(T)/g(1) = T=1: 1.000, T=2: 1.004, T=4: 1.041, T=8: 1.105; g(1)/six-pulse = 0.901; R_y1/R_q0 at T=1 = 0.9998, at largest T = 0.9993; 12 pi / g(1) = 658 per half-cell^2
+echo N=2 L=16: g(T)/g(1) = T=1: 1.000, T=2: 1.018, T=4: 1.092; g(1)/six-pulse = 0.874; R_y1/R_q0 at T=1 = 1.0006, at largest T = 1.0001; 12 pi / g(1) = 679 per half-cell^2
+echo N=2 L=20: g(T)/g(1) = T=1: 1.000, T=2: 1.015, T=4: 1.082; g(1)/six-pulse = 0.860; R_y1/R_q0 at T=1 = 1.0018, at largest T = 1.0006; 12 pi / g(1) = 690 per half-cell^2
+echo N=3 L=4: g(T)/g(1) = T=1: 1.000, T=2: 1.940, T=4: 3.443, T=8: 4.455; g(1)/six-pulse = 1.053; R_y1/R_q0 at T=1 = 1.0752, at largest T = 1.0680; 12 pi / g(1) = 563 per half-cell^2
+echo N=3 L=6: g(T)/g(1) = T=1: 1.000, T=2: 1.114, T=4: 1.330, T=8: 1.769; g(1)/six-pulse = 0.957; R_y1/R_q0 at T=1 = 1.0150, at largest T = 0.9949; 12 pi / g(1) = 619 per half-cell^2
+echo N=3 L=8: g(T)/g(1) = T=1: 1.000, T=2: 1.047, T=4: 1.355; g(1)/six-pulse = 0.888; R_y1/R_q0 at T=1 = 1.0021, at largest T = 0.9846; 12 pi / g(1) = 668 per half-cell^2
+echo per-partner additivity L=4: g(N=3)/g(N=2) = T=1: 0.9947, T=2: 0.9826, T=4: 0.9363, T=8: 0.7951
+echo per-partner additivity L=6: g(N=3)/g(N=2) = T=1: 0.9966, T=2: 0.9985, T=4: 0.9951, T=8: 0.9857
+echo per-partner additivity L=8: g(N=3)/g(N=2) = T=1: 1.0026, T=2: 1.0000, T=4: 0.9985
+lab frame N=2 L=8 q0: total/self = t=2: 0.921, t=4: 0.896, t=6: 0.900, t=8: 0.897, t=10: 0.900, t=12: 0.900
+lab frame N=2 L=10 q0: total/self = t=1: 1.058, t=2: 1.000, t=3: 1.072, t=4: 0.884, t=6: 0.876, t=7: 1.000, t=8: 0.838, t=10: 0.872, t=11: 0.871, t=12: 0.713
+lab frame N=2 L=12 q0: total/self = t=2: 0.795, t=3: 1.048, t=4: 0.832, t=5: 0.943, t=6: 1.064, t=7: 0.882, t=9: 0.921, t=10: 0.948, t=11: 0.954, t=12: 0.901
+lab frame per-partner additivity L=4 q0: g_self(N=3)/g_self(N=2) = t=1: 1.0000, t=2: 0.9997, t=3: 0.9989, t=4: 0.9970, t=5: 0.9935, t=6: 0.9874, t=7: 0.9776, t=8: 0.9632, t=9: 0.9440, t=10: 0.9208, t=11: 0.8955, t=12: 0.8710
+lab frame per-partner additivity L=4 q0: g_self(N=4)/g_self(N=2) = t=1: 1.0008, t=2: 1.0002, t=3: 0.9987, t=4: 0.9952, t=5: 0.9883, t=6: 0.9763, t=7: 0.9573, t=8: 0.9303, t=9: 0.8963, t=10: 0.8588, t=11: 0.8231, t=12: 0.7941
+lab frame per-partner additivity L=6 q0: g_self(N=3)/g_self(N=2) = t=1: 0.9824, t=2: 1.0024, t=3: 0.9840, t=4: 0.9994, t=5: 1.0042, t=6: 0.9986, t=7: 1.0009, t=8: 0.9927, t=9: 1.0001, t=11: 0.9997, t=12: 0.9898
+lab frame per-partner additivity L=6 q0: g_self(N=4)/g_self(N=2) = t=1: 0.9919, t=2: 0.9980, t=3: 0.9935, t=4: 1.0007, t=5: 0.9996, t=6: 0.9957
+lab frame per-partner additivity L=8 q0: g_self(N=3)/g_self(N=2) = t=2: 1.0012, t=4: 1.0027, t=6: 1.0013, t=8: 1.0020

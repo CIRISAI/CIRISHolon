@@ -1,0 +1,47 @@
+# zone averages on the midpoint grid N=16 per 2pi per axis (4096 modes); one beat; walker started on the branch A=+1
+
+1. fresh reader after every step, strength lam = 1 - cos 2 theta
+theta        lam        <R_end>    <L_lam>    <K_lam>    max|L-K|   <L>/<K>   <sum_s lam p_s>
+pi/240    0.000343  0.487665   0.002469   0.001712   2.95e-3   1.4424   0.001713
+pi/120    0.001370  0.487770   0.009841   0.006829   1.17e-2   1.4411   0.006852
+pi/60     0.005478  0.488177   0.038791   0.027014   4.53e-2   1.4360   0.027391
+pi/24     0.034074  0.490591   0.219170   0.156463   2.39e-1   1.4008   0.170371
+pi/12     0.133975  0.495192   0.626620   0.485843   5.53e-1   1.2898   0.669873
+pi/8      0.292893  0.497379   0.881877   0.761115   5.59e-1   1.1587   1.464466
+pi/6      0.500000  0.497885   0.963240   0.905680   3.69e-1   1.0636   2.500000
+pi/5      0.690983  0.497923   0.978088   0.955450   2.04e-1   1.0237   3.454915
+pi/4      1.000000  0.497933   0.982574   0.982574   2.33e-15   1.0000   5.000000
+no read (theta = 0): <R_end> = 0.487630 (the free beat turns the spin; nothing is recorded)
+
+2. kept readers (one reader across the beat): R_end = the kept leak of Lemma 2.8
+engine's reader, pi/60 after every step: <R_end> = 0.487273; max |R_end - (|x|^2 - (n.x)^2)| = 4.44e-16; max |R_end - mode channel| = 2.00e-15
+pi/12 once a frame: <R_end> = 0.478884; max |R_end - (|x|^2 - (n.x)^2)| = 6.66e-16; max |R_end - mode channel| = 1.11e-15
+
+3. light: the small-k law R_end(k) / |k|^2 at |k| = 0.01, along four directions
+direction          free        fresh pi/60  fresh pi/12  fresh pi/4   K_1/k^2     kept engine  kept pi/12 a frame
+(1,1,1)/sqrt3       0.000000     0.007324     0.187883     1.333165     1.333244     0.000073     0.000000
+(1,0,0)             5.998200     5.844060     3.435889     1.333183     1.333244     4.888918     4.974664
+(1,-1,0)/sqrt2      8.997225     8.762340     5.070253     1.333169     1.333244     7.325099     7.461752
+(1,1,-2)/sqrt6      8.997225     8.762355     5.066864     1.333169     1.333244     7.327930     7.461752
+
+4. the kept reader on the diagonal k = kappa (1,1,1): do the two reader branches W+ and W- share a turning axis?
+kappa      engine: sin(angle between axes)  leak        kept pi/12 a frame: sin(angle)  leak
+0.0500       1.861e-3       1.861e-6       7.300e-5       8.155e-9
+0.1963       3.720e-2       6.631e-4       7.341e-3       7.074e-5
+0.4909       9.994e-1       6.770e-2       9.775e-1       3.615e-2
+1.0000       2.290e-1       5.308e-1       7.324e-1       5.911e-1
+1.3744       6.252e-2       1.989e-1       5.607e-1       1.766e-1
+2.0000       1.700e-1       3.118e-1       5.049e-1       3.510e-1
+2.3562       1.874e-1       6.982e-1       4.501e-1       6.329e-1
+3.0000       2.162e-1       5.539e-3       1.490e-1       2.900e-2
+off the diagonal, k = 1.0 (1,1,1) + d (1,-1,0)/sqrt2: sin(angle between the branches' axes), engine's reader
+  d = 0.00: 2.290e-1
+  d = 0.01: 2.284e-1
+  d = 0.02: 2.278e-1
+  d = 0.05: 2.265e-1
+  d = 0.10: 2.261e-1
+  d = 0.20: 2.330e-1
+
+real	0m2.237s
+user	0m1.251s
+sys	0m0.009s

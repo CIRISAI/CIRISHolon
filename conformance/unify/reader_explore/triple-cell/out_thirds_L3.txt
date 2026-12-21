@@ -1,0 +1,34 @@
+# L=3 full coordinates, N=3, k=2pi*(1,0,0)/3 per site, contact OFF, link none; norm2 after the beat 0.99999999999932
+max |run score - (1-cos(size*(k+A)))| = 1.39e-12; with the other sign of A: 1.39e-12
+Y1=1.500000000000 Y2=1.500000000000 Phi=4Y1+Y2=7.500000000000; run frame totals of the triple: 7.500000000010 7.500000000013 7.499999999999
+triple's frame shares (run): 0.333333333333 0.333333333334 0.333333333333; minus 1/3: 1.210e-13 2.552e-13 -3.761e-13
+  lone walker 0 (k=1,0,0) frame shares: 0.400000 0.200000 0.400000
+  lone walker 1 (k=0,0,1) frame shares: 0.200000 0.400000 0.400000
+  lone walker 2 (k=0,1,0) frame shares: 0.400000 0.400000 0.200000
+  weight axis 0 by 1+eps, eps=-0.5: shifts -0.013333333333 0.026666666667 -0.013333333334; record z=-0.013333333333; doubled frame is 1
+  weight axis 0 by 1+eps, eps=0.1: shifts 0.002150537635 -0.004301075269 0.002150537634; record z=0.002150537634; doubled frame is 1
+  weight axis 0 by 1+eps, eps=1: shifts 0.016666666667 -0.033333333333 0.016666666666; record z=0.016666666667; doubled frame is 1
+  weight axis 0 by 1+eps, eps=3: shifts 0.033333333334 -0.066666666666 0.033333333333; record z=0.033333333333; doubled frame is 1
+  weight axis 1 by 1+eps, eps=-0.5: shifts -0.013333333333 -0.013333333333 0.026666666666; record z=-0.013333333333; doubled frame is 2
+  weight axis 1 by 1+eps, eps=0.1: shifts 0.002150537635 0.002150537635 -0.004301075269; record z=0.002150537634; doubled frame is 2
+  weight axis 1 by 1+eps, eps=1: shifts 0.016666666667 0.016666666667 -0.033333333334; record z=0.016666666667; doubled frame is 2
+  weight axis 1 by 1+eps, eps=3: shifts 0.033333333334 0.033333333334 -0.066666666667; record z=0.033333333333; doubled frame is 2
+  weight axis 2 by 1+eps, eps=-0.5: shifts 0.026666666667 -0.013333333333 -0.013333333334; record z=-0.013333333333; doubled frame is 0
+  weight axis 2 by 1+eps, eps=0.1: shifts -0.004301075269 0.002150537635 0.002150537634; record z=0.002150537634; doubled frame is 0
+  weight axis 2 by 1+eps, eps=1: shifts -0.033333333333 0.016666666667 0.016666666666; record z=0.016666666667; doubled frame is 0
+  weight axis 2 by 1+eps, eps=3: shifts -0.066666666667 0.033333333334 0.033333333333; record z=0.033333333333; doubled frame is 0
+# L=3 full coordinates, N=3, k=2pi*(1,2,0)/3 per site, contact OFF, link axis 2 angle 0.37 per site on all three; norm2 after the beat 1.00000000000043
+max |run score - (1-cos(size*(k+A)))| = 1.17e+0; with the other sign of A: 1.26e-12
+Y1=3.000000000000 Y2=3.000000000000 Phi=4Y1+Y2=15.000000000000; run frame totals of the triple: 15.000000000002 15.000000000000 15.000000000000
+triple's frame shares (run): 0.333333333333 0.333333333333 0.333333333333; minus 1/3: 2.864e-14 -1.921e-14 -9.381e-15
+  lone walker 0 (k=1,2,0) frame shares: 0.403132 0.298434 0.298434
+  lone walker 1 (k=2,0,1) frame shares: 0.352160 0.270597 0.377243
+  lone walker 2 (k=0,1,2) frame shares: 0.245756 0.425815 0.328429
+  link along axis 2, A=0.37: shifts of the triple's shares 0.000000000000 -0.000000000000 -0.000000000000; formula z_link=-0.000000000000 (frame 0 takes -2z)
+# L=3 full coordinates, N=3, k=2pi*(1,0,0)/3 per site, contact ON (pi/24, q=-1/3, PAIR_B), link none; norm2 after the beat 0.99999999999995
+max |run score - (1-cos(size*(k+A)))| = 4.60e-3; with the other sign of A: 4.60e-3
+Y1=1.500000000000 Y2=1.500000000000 Phi=4Y1+Y2=7.500000000000; run frame totals of the triple: 7.503190365643 7.512243878651 7.521691376083
+triple's frame shares (run): 0.332925790628 0.333327506142 0.333746703230; minus 1/3: -4.075e-4 -5.827e-6 4.134e-4
+  lone walker 0 (k=1,0,0) frame shares: 0.399283 0.200613 0.400104
+  lone walker 1 (k=0,0,1) frame shares: 0.200054 0.399818 0.400127
+  lone walker 2 (k=0,1,0) frame shares: 0.399398 0.399567 0.201036

@@ -1,0 +1,16 @@
+# L=5 full coordinates, N=3, k=2pi*(1,2,0)/5 per site, contact OFF, link none; norm2 after the beat 0.99999999994098
+triple's frame shares (run): 0.333333333337 0.333333333325 0.333333333338; minus 1/3: 3.209e-12 -8.123e-12 4.914e-12
+  weight axis 0 by 1+eps, eps=1: shifts 0.016666666671 -0.033333333341 0.016666666670; record z=0.016666666667; doubled frame is 1
+  weight axis 1 by 1+eps, eps=1: shifts 0.016666666671 0.016666666657 -0.033333333328; record z=0.016666666667; doubled frame is 2
+  weight axis 2 by 1+eps, eps=1: shifts -0.033333333332 0.016666666659 0.016666666673; record z=0.016666666667; doubled frame is 0
+  per-walker shares of the beat minus 1/3: unweighted 2.204e-12 -2.537e-12 3.324e-13; axis 2 weighted eps=1: -0.083333333 0.008125647 0.075207686
+# L=5 full coordinates, N=3, k=2pi*(1,1,0)/5 per site, contact OFF, link none; norm2 after the beat 0.99999999996855
+triple's frame shares (run): 0.333333333337 0.333333333331 0.333333333332; minus 1/3: 3.515e-12 -2.264e-12 -1.250e-12
+  weight axis 0 by 1+eps, eps=1: shifts -0.007782195206 0.015564390414 -0.007782195208; record z=-0.007782195208; doubled frame is 1
+  weight axis 1 by 1+eps, eps=1: shifts -0.007782195203 -0.007782195211 0.015564390415; record z=-0.007782195208; doubled frame is 2
+  weight axis 2 by 1+eps, eps=1: shifts 0.015564390420 -0.007782195209 -0.007782195210; record z=-0.007782195208; doubled frame is 0
+  per-walker shares of the beat minus 1/3: unweighted 3.335e-12 -5.240e-12 1.904e-12; axis 2 weighted eps=1: -0.083333333 0.041666667 0.041666667
+# L=5 full coordinates, N=3, k=2pi*(1,1,0)/5 per site, contact OFF, link axis 2 angle 0.37 per site on all three; norm2 after the beat 1.00000000002541
+triple's frame shares (run): 0.338915043925 0.330542478039 0.330542478036; minus 1/3: 5.582e-3 -2.791e-3 -2.791e-3
+  link along axis 2, A=0.37: shifts of the triple's shares 0.005581710591 -0.002790855294 -0.002790855297; formula z_link=-0.002790855296 (frame 0 takes -2z)
+  per-walker shares of the beat minus 1/3: unweighted 6.708e-2 -3.354e-2 -3.354e-2; axis 2 weighted eps=1: 0.006464542 -0.003232271 -0.003232271

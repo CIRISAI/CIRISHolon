@@ -1,0 +1,227 @@
+## A. pair additivity of the contact-added one-beat response, L=4 (transverseReturn), added(N=3)/added(N=2), imSecond(N=3)/imSecond(N=2); pairs 3/1
+0 1 added -2.691e-3 -7.985e-3 ratio 2.9671 | imSecond 7.755e-4 2.311e-3 ratio 2.9796
+1 2 added 1.411e-2 4.236e-2 ratio 3.0017 | imSecond 9.491e-5 2.930e-4 ratio 3.0876
+2 0 added 1.555e-4 4.696e-4 ratio 3.0192 | imSecond 1.232e-4 3.828e-4 ratio 3.1069
+## B. density series, exact tensor (current), one beat: added/(N(N-1)) and imSecond/(N(N-1)) times L^3  [per label, per unit partner density, site^3]
+L 2 axes 0 1 N=2: -8.715e-1 | 3.429e-2   N=3: -8.365e-1 | 3.765e-2   N=4: -8.027e-1 | 4.112e-2   N=5: -7.700e-1 | 4.468e-2
+L 2 axes 1 2 N=2: 8.329e-3 | 8.960e-2   N=3: 1.162e-2 | 9.947e-2   N=4: 1.517e-2 | 1.089e-1   N=5: 1.898e-2 | 1.179e-1
+L 2 axes 2 0 N=2: 5.718e-1 | 2.675e-2   N=3: 5.382e-1 | 2.341e-2   N=4: 5.077e-1 | 1.969e-2   N=5: 4.803e-1 | 1.568e-2
+L 3 axes 0 1 N=2: -2.542e-1 | -3.719e-2   N=3: -2.509e-1 | -3.574e-2
+L 3 axes 1 2 N=2: 7.790e-1 | 3.355e-3   N=3: 7.825e-1 | 3.304e-3
+L 3 axes 2 0 N=2: 4.206e-2 | 1.639e-2   N=3: 3.989e-2 | 1.689e-2
+L 4 axes 0 1 N=2: -8.612e-2 | 2.482e-2
+L 4 axes 1 2 N=2: 4.516e-1 | 3.037e-3
+L 4 axes 2 0 N=2: 4.977e-3 | 3.943e-3
+L 6 axes 0 1 N=2: 9.038e-2 | 1.203e-1
+L 6 axes 1 2 N=2: 2.329e-1 | -2.559e-3
+L 6 axes 2 0 N=2: 8.451e-2 | -2.092e-3
+## C. two labels, one beat, box series (transverseReturn): added*L^3/2 and imSecond*L^3/2 per label per unit partner density; relative added/free
+L 4 q 1.5708 axes 0 1 density 3.125e-2 added*L3/2 -8.612e-2 imSecond*L3/2 2.482e-2 added/free -6.728e-4
+L 4 q 1.5708 axes 1 2 density 3.125e-2 added*L3/2 4.516e-1 imSecond*L3/2 3.037e-3 added/free 3.528e-3
+L 4 q 1.5708 axes 2 0 density 3.125e-2 added*L3/2 4.977e-3 imSecond*L3/2 3.943e-3 added/free 3.888e-5
+L 6 q 1.0472 axes 0 1 density 9.259e-3 added*L3/2 9.038e-2 imSecond*L3/2 1.203e-1 added/free 8.368e-4
+L 6 q 1.0472 axes 1 2 density 9.259e-3 added*L3/2 2.329e-1 imSecond*L3/2 -2.559e-3 added/free 2.157e-3
+L 6 q 1.0472 axes 2 0 density 9.259e-3 added*L3/2 8.451e-2 imSecond*L3/2 -2.092e-3 added/free 7.825e-4
+L 8 q 0.7854 axes 0 1 density 3.906e-3 added*L3/2 4.203e-2 imSecond*L3/2 2.350e-1 added/free 4.104e-5
+L 8 q 0.7854 axes 1 2 density 3.906e-3 added*L3/2 3.875e-1 imSecond*L3/2 -7.536e-3 added/free 6.460e-4
+L 8 q 0.7854 axes 2 0 density 3.906e-3 added*L3/2 8.940e-2 imSecond*L3/2 4.673e-3 added/free 1.490e-4
+L 10 q 0.6283 axes 0 1 density 2.000e-3 added*L3/2 -1.733e-1 imSecond*L3/2 2.654e-1 added/free -3.850e-5
+L 10 q 0.6283 axes 1 2 density 2.000e-3 added*L3/2 7.422e-1 imSecond*L3/2 -1.405e-2 added/free 1.949e-4
+L 10 q 0.6283 axes 2 0 density 2.000e-3 added*L3/2 -1.777e-1 imSecond*L3/2 6.779e-3 added/free -4.665e-5
+L 12 q 0.5236 axes 0 1 density 1.157e-3 added*L3/2 -4.894e-1 imSecond*L3/2 2.501e-1 added/free -4.067e-5
+L 12 q 0.5236 axes 1 2 density 1.157e-3 added*L3/2 1.079e+0 imSecond*L3/2 -1.881e-2 added/free 9.610e-5
+L 12 q 0.5236 axes 2 0 density 1.157e-3 added*L3/2 -4.280e-1 imSecond*L3/2 7.172e-3 added/free -3.810e-5
+L 14 q 0.4488 axes 0 1 density 7.289e-4 added*L3/2 -8.160e-1 imSecond*L3/2 2.206e-1 added/free -3.297e-5
+L 14 q 0.4488 axes 1 2 density 7.289e-4 added*L3/2 1.351e+0 imSecond*L3/2 -2.214e-2 added/free 5.647e-5
+L 14 q 0.4488 axes 2 0 density 7.289e-4 added*L3/2 -5.779e-1 imSecond*L3/2 6.430e-3 added/free -2.416e-5
+L 16 q 0.3927 axes 0 1 density 4.883e-4 added*L3/2 -1.110e+0 imSecond*L3/2 1.905e-1 added/free -2.548e-5
+L 16 q 0.3927 axes 1 2 density 4.883e-4 added*L3/2 1.558e+0 imSecond*L3/2 -2.451e-2 added/free 3.644e-5
+L 16 q 0.3927 axes 2 0 density 4.883e-4 added*L3/2 -6.537e-1 imSecond*L3/2 5.583e-3 added/free -1.528e-5
+L 18 q 0.3491 axes 0 1 density 3.429e-4 added*L3/2 -1.361e+0 imSecond*L3/2 1.638e-1 added/free -1.960e-5
+L 18 q 0.3491 axes 1 2 density 3.429e-4 added*L3/2 1.717e+0 imSecond*L3/2 -2.624e-2 added/free 2.501e-5
+L 18 q 0.3491 axes 2 0 density 3.429e-4 added*L3/2 -6.850e-1 imSecond*L3/2 4.807e-3 added/free -9.980e-6
+L 20 q 0.3142 axes 0 1 density 2.500e-4 added*L3/2 -1.568e+0 imSecond*L3/2 1.414e-1 added/free -1.521e-5
+L 20 q 0.3142 axes 1 2 density 2.500e-4 added*L3/2 1.839e+0 imSecond*L3/2 -2.752e-2 added/free 1.796e-5
+L 20 q 0.3142 axes 2 0 density 2.500e-4 added*L3/2 -6.927e-1 imSecond*L3/2 4.146e-3 added/free -6.766e-6
+L 22 q 0.2856 axes 0 1 density 1.878e-4 added*L3/2 -1.739e+0 imSecond*L3/2 1.228e-1 added/free -1.195e-5
+L 22 q 0.2856 axes 1 2 density 1.878e-4 added*L3/2 1.934e+0 imSecond*L3/2 -2.850e-2 added/free 1.335e-5
+L 22 q 0.2856 axes 2 0 density 1.878e-4 added*L3/2 -6.882e-1 imSecond*L3/2 3.595e-3 added/free -4.751e-6
+L 24 q 0.2618 axes 0 1 density 1.447e-4 added*L3/2 -1.880e+0 imSecond*L3/2 1.075e-1 added/free -9.518e-6
+L 24 q 0.2618 axes 1 2 density 1.447e-4 added*L3/2 2.009e+0 imSecond*L3/2 -2.927e-2 added/free 1.021e-5
+L 24 q 0.2618 axes 2 0 density 1.447e-4 added*L3/2 -6.779e-1 imSecond*L3/2 3.140e-3 added/free -3.443e-6
+## C2. orientation sum of added*L^3/2 (three cyclic axis pairs) per L
+L 4 sum added*L3/2 3.704e-1 sum imSecond*L3/2 3.179e-2
+L 6 sum added*L3/2 4.078e-1 sum imSecond*L3/2 1.157e-1
+L 8 sum added*L3/2 5.189e-1 sum imSecond*L3/2 2.321e-1
+L 10 sum added*L3/2 3.913e-1 sum imSecond*L3/2 2.581e-1
+L 12 sum added*L3/2 1.621e-1 sum imSecond*L3/2 2.384e-1
+L 14 sum added*L3/2 -4.333e-2 sum imSecond*L3/2 2.049e-1
+L 16 sum added*L3/2 -2.059e-1 sum imSecond*L3/2 1.715e-1
+L 18 sum added*L3/2 -3.290e-1 sum imSecond*L3/2 1.424e-1
+L 20 sum added*L3/2 -4.223e-1 sum imSecond*L3/2 1.180e-1
+L 22 sum added*L3/2 -4.935e-1 sum imSecond*L3/2 9.793e-2
+L 24 sum added*L3/2 -5.488e-1 sum imSecond*L3/2 8.142e-2
+## D. cumulative current, free period one beat (L=3,6): added/free against beats, and Gamma from -3*added/(free*(t-1/t))
+L 3 N 2 axes 0 1 t=1: -2.092e-3  t=2: -6.937e-3 G=1.387e-2  t=3: -1.161e-2 G=1.306e-2  t=4: -1.605e-2 G=1.284e-2
+L 3 N 3 axes 0 1 t=1: -4.131e-3  t=2: -1.356e-2 G=2.713e-2  t=3: -2.241e-2 G=2.522e-2  t=4: -3.057e-2 G=2.446e-2
+L 3 N 2 axes 1 2 t=1: 6.411e-3  t=2: 1.223e-2 G=-2.446e-2  t=3: 1.777e-2 G=-2.000e-2  t=4: 2.276e-2 G=-1.821e-2
+L 3 N 3 axes 1 2 t=1: 1.288e-2  t=2: 2.466e-2 G=-4.931e-2  t=3: 3.589e-2 G=-4.038e-2  t=4: 4.598e-2 G=-3.679e-2
+L 3 N 2 axes 2 0 t=1: 3.462e-4  t=2: -2.314e-3 G=4.627e-3  t=3: -5.331e-3 G=5.997e-3  t=4: -8.800e-3 G=7.040e-3
+L 3 N 3 axes 2 0 t=1: 6.566e-4  t=2: -4.829e-3 G=9.658e-3  t=3: -1.113e-2 G=1.253e-2  t=4: -1.837e-2 G=1.470e-2
+L 6 N 2 axes 0 1 t=1: 8.368e-4  t=2: 4.126e-4 G=-8.252e-4  t=3: 3.147e-5 G=-3.540e-5
+L 6 N 2 axes 1 2 t=1: 2.157e-3  t=2: 2.955e-3 G=-5.911e-3  t=3: 3.541e-3 G=-3.983e-3
+L 6 N 2 axes 2 0 t=1: 7.825e-4  t=2: 8.054e-4 G=-1.611e-3  t=3: 8.608e-4 G=-9.684e-4
+## E. time-resolved correlator: R(t)=ReC/free, loss=-ln R, kappa=loss*L^3/((N-1) t) [site^3/beat], and -ln(survival)
+corr_a.out N 2 L 4 axes 0 1 t 1 R 0.99804792 ImC/C0 -1.122e-3 loss 1.954e-3 kappa 1.251e-1 -ln surv 5.327e-4
+corr_a.out N 2 L 4 axes 0 1 t 2 R 0.99504313 ImC/C0 1.648e-3 loss 4.969e-3 kappa 1.590e-1 -ln surv 2.123e-3
+corr_a.out N 2 L 4 axes 0 1 t 3 R 0.99108933 ImC/C0 -1.525e-3 loss 8.951e-3 kappa 1.909e-1 -ln surv 4.745e-3
+corr_a.out N 2 L 4 axes 0 1 t 4 R 0.98632930 ImC/C0 7.344e-4 loss 1.377e-2 kappa 2.202e-1 -ln surv 8.360e-3
+corr_a.out N 2 L 4 axes 0 1 t 5 R 0.98093633 ImC/C0 7.057e-4 loss 1.925e-2 kappa 2.464e-1 -ln surv 1.291e-2
+corr_a.out N 2 L 4 axes 0 1 t 6 R 0.97510411 ImC/C0 -2.740e-3 loss 2.521e-2 kappa 2.689e-1 -ln surv 1.833e-2
+corr_a.out N 2 L 4 axes 0 1 t 7 R 0.96903565 ImC/C0 5.278e-3 loss 3.145e-2 kappa 2.876e-1 -ln surv 2.452e-2
+corr_a.out N 2 L 4 axes 0 1 t 8 R 0.96293216 ImC/C0 -8.200e-3 loss 3.777e-2 kappa 3.022e-1 -ln surv 3.140e-2
+corr_a.out N 2 L 4 axes 0 1 t 12 R 0.94156769 ImC/C0 -2.066e-2 loss 6.021e-2 kappa 3.211e-1 -ln surv 6.335e-2
+corr_a.out N 2 L 4 axes 0 1 t 16 R 0.92939060 ImC/C0 -2.726e-2 loss 7.323e-2 kappa 2.929e-1 -ln surv 9.588e-2
+corr_a.out N 2 L 4 axes 0 1 t 20 R 0.92503401 ImC/C0 -2.390e-2 loss 7.792e-2 kappa 2.494e-1 -ln surv 1.201e-1
+corr_a.out N 2 L 4 axes 0 1 t 24 R 0.92269282 ImC/C0 -1.581e-2 loss 8.046e-2 kappa 2.146e-1 -ln surv 1.290e-1
+corr_a.out N 3 L 4 axes 0 1 t 1 R 0.99609516 ImC/C0 -2.234e-3 loss 3.912e-3 kappa 1.252e-1 -ln surv 1.620e-3
+corr_a.out N 3 L 4 axes 0 1 t 2 R 0.99010243 ImC/C0 3.246e-3 loss 9.947e-3 kappa 1.592e-1 -ln surv 6.455e-3
+corr_a.out N 3 L 4 axes 0 1 t 3 R 0.98225224 ImC/C0 -2.938e-3 loss 1.791e-2 kappa 1.910e-1 -ln surv 1.443e-2
+corr_a.out N 3 L 4 axes 0 1 t 4 R 0.97285348 ImC/C0 1.295e-3 loss 2.752e-2 kappa 2.202e-1 -ln surv 2.541e-2
+corr_a.out N 3 L 4 axes 0 1 t 5 R 0.96227149 ImC/C0 1.615e-3 loss 3.846e-2 kappa 2.461e-1 -ln surv 3.923e-2
+corr_a.out N 3 L 4 axes 0 1 t 6 R 0.95090381 ImC/C0 -5.648e-3 loss 5.034e-2 kappa 2.685e-1 -ln surv 5.566e-2
+corr_a.out N 3 L 4 axes 0 1 t 7 R 0.93915570 ImC/C0 1.059e-2 loss 6.277e-2 kappa 2.870e-1 -ln surv 7.444e-2
+corr_a.out N 3 L 4 axes 0 1 t 8 R 0.92741728 ImC/C0 -1.618e-2 loss 7.535e-2 kappa 3.014e-1 -ln surv 9.529e-2
+corr_b.out N 2 L 6 axes 0 1 t 1 R 0.99925732 ImC/C0 1.832e-4 loss 7.430e-4 kappa 1.605e-1 -ln surv 1.556e-4
+corr_b.out N 2 L 6 axes 0 1 t 2 R 0.99840809 ImC/C0 3.351e-4 loss 1.593e-3 kappa 1.721e-1 -ln surv 4.658e-4
+corr_b.out N 2 L 6 axes 0 1 t 3 R 0.99748966 ImC/C0 4.745e-4 loss 2.514e-3 kappa 1.810e-1 -ln surv 1.026e-3
+corr_b.out N 2 L 6 axes 0 1 t 4 R 0.99641943 ImC/C0 5.342e-4 loss 3.587e-3 kappa 1.937e-1 -ln surv 1.796e-3
+corr_b.out N 2 L 6 axes 0 1 t 5 R 0.99520873 ImC/C0 5.205e-4 loss 4.803e-3 kappa 2.075e-1 -ln surv 2.783e-3
+corr_b.out N 2 L 6 axes 0 1 t 6 R 0.99390128 ImC/C0 5.013e-4 loss 6.117e-3 kappa 2.202e-1 -ln surv 3.961e-3
+corr_b.out N 2 L 6 axes 0 1 t 7 R 0.99260270 ImC/C0 5.939e-4 loss 7.425e-3 kappa 2.291e-1 -ln surv 5.320e-3
+corr_b.out N 2 L 6 axes 0 1 t 8 R 0.99118568 ImC/C0 5.241e-4 loss 8.853e-3 kappa 2.390e-1 -ln surv 6.910e-3
+corr_b.out N 2 L 6 axes 0 1 t 12 R 0.98500675 ImC/C0 2.604e-4 loss 1.511e-2 kappa 2.719e-1 -ln surv 1.463e-2
+corr_b.out N 2 L 6 axes 0 1 t 16 R 0.97898960 ImC/C0 1.762e-4 loss 2.123e-2 kappa 2.867e-1 -ln surv 2.399e-2
+corr_b.out N 2 L 8 axes 0 1 t 2 R 0.99956804 ImC/C0 -3.392e-4 loss 4.321e-4 kappa 1.106e-1 -ln surv 1.354e-4
+corr_b.out N 2 L 8 axes 0 1 t 4 R 0.99906086 ImC/C0 6.653e-4 loss 9.396e-4 kappa 1.203e-1 -ln surv 5.391e-4
+corr_b.out N 2 L 8 axes 0 1 t 6 R 0.99839293 ImC/C0 -9.677e-4 loss 1.608e-3 kappa 1.372e-1 -ln surv 1.204e-3
+corr_b.out N 2 L 8 axes 0 1 t 8 R 0.99766623 ImC/C0 1.266e-3 loss 2.336e-3 kappa 1.495e-1 -ln surv 2.120e-3
+corr_c.out N 2 L 2 axes 0 1 t 1 R 0.96800212 ImC/C0 -5.582e-3 loss 3.252e-2 kappa 2.602e-1 -ln surv 8.419e-3
+corr_c.out N 2 L 2 axes 0 1 t 2 R 0.92224894 ImC/C0 -2.083e-2 loss 8.094e-2 kappa 3.238e-1 -ln surv 3.333e-2
+corr_c.out N 2 L 2 axes 0 1 t 3 R 0.87500000 ImC/C0 -4.167e-2 loss 1.335e-1 kappa 3.561e-1 -ln surv 7.366e-2
+corr_c.out N 2 L 2 axes 0 1 t 4 R 0.83891561 ImC/C0 -6.250e-2 loss 1.756e-1 kappa 3.513e-1 -ln surv 1.276e-1
+corr_c.out N 2 L 2 axes 0 1 t 5 R 0.82366455 ImC/C0 -7.775e-2 loss 1.940e-1 kappa 3.104e-1 -ln surv 1.925e-1
+corr_c.out N 2 L 2 axes 0 1 t 6 R 0.83333333 ImC/C0 -8.333e-2 loss 1.823e-1 kappa 2.431e-1 -ln surv 2.648e-1
+corr_c.out N 2 L 2 axes 0 1 t 7 R 0.86533122 ImC/C0 -7.775e-2 loss 1.446e-1 kappa 1.653e-1 -ln surv 3.401e-1
+corr_c.out N 2 L 2 axes 0 1 t 8 R 0.91108439 ImC/C0 -6.250e-2 loss 9.312e-2 kappa 9.312e-2 -ln surv 4.133e-1
+corr_c.out N 2 L 2 axes 0 1 t 12 R 1.00000000 ImC/C0 1.123e-15 loss -8.882e-16 kappa -5.921e-16 -ln surv 5.754e-1
+corr_c.out N 2 L 2 axes 0 1 t 16 R 0.83891561 ImC/C0 -6.250e-2 loss 1.756e-1 kappa 8.782e-2 -ln surv 4.133e-1
+corr_c.out N 3 L 2 axes 0 1 t 1 R 0.93688899 ImC/C0 -1.237e-2 loss 6.519e-2 kappa 2.608e-1 -ln surv 2.662e-2
+corr_c.out N 3 L 2 axes 0 1 t 2 R 0.85161260 ImC/C0 -4.427e-2 loss 1.606e-1 kappa 3.212e-1 -ln surv 1.047e-1
+corr_c.out N 3 L 2 axes 0 1 t 3 R 0.77083333 ImC/C0 -8.333e-2 loss 2.603e-1 kappa 3.470e-1 -ln surv 2.294e-1
+corr_c.out N 3 L 2 axes 0 1 t 4 R 0.71480036 ImC/C0 -1.172e-1 loss 3.358e-1 kappa 3.358e-1 -ln surv 3.941e-1
+corr_c.out N 3 L 2 axes 0 1 t 5 R 0.69331934 ImC/C0 -1.387e-1 loss 3.663e-1 kappa 2.930e-1 -ln surv 5.929e-1
+corr_c.out N 3 L 2 axes 0 1 t 6 R 0.70833333 ImC/C0 -1.458e-1 loss 3.448e-1 kappa 2.299e-1 -ln surv 8.222e-1
+corr_c.out N 3 L 2 axes 0 1 t 7 R 0.75721491 ImC/C0 -1.387e-1 loss 2.781e-1 kappa 1.589e-1 -ln surv 1.082e+0
+corr_c.out N 3 L 2 axes 0 1 t 8 R 0.83207464 ImC/C0 -1.172e-1 loss 1.838e-1 kappa 9.192e-2 -ln surv 1.371e+0
+corr_c.out N 3 L 2 axes 0 1 t 12 R 1.00000000 ImC/C0 2.083e-15 loss -6.661e-16 kappa -2.220e-16 -ln surv 2.326e+0
+corr_c.out N 3 L 2 axes 0 1 t 16 R 0.71480036 ImC/C0 -1.172e-1 loss 3.358e-1 kappa 8.394e-2 -ln surv 1.371e+0
+corr_c.out N 4 L 2 axes 0 1 t 1 R 0.90672134 ImC/C0 -2.036e-2 loss 9.792e-2 kappa 2.611e-1 -ln surv 5.593e-2
+corr_c.out N 4 L 2 axes 0 1 t 2 R 0.78792821 ImC/C0 -6.994e-2 loss 2.383e-1 kappa 3.178e-1 -ln surv 2.187e-1
+corr_c.out N 4 L 2 axes 0 1 t 3 R 0.68489583 ImC/C0 -1.241e-1 loss 3.785e-1 kappa 3.364e-1 -ln surv 4.769e-1
+corr_c.out N 4 L 2 axes 0 1 t 4 R 0.61987682 ImC/C0 -1.643e-1 loss 4.782e-1 kappa 3.188e-1 -ln surv 8.198e-1
+corr_c.out N 4 L 2 axes 0 1 t 5 R 0.59718491 ImC/C0 -1.861e-1 loss 5.155e-1 kappa 2.749e-1 -ln surv 1.240e+0
+corr_c.out N 4 L 2 axes 0 1 t 6 R 0.61458333 ImC/C0 -1.927e-1 loss 4.868e-1 kappa 2.164e-1 -ln surv 1.736e+0
+corr_c.out N 4 L 2 axes 0 1 t 7 R 0.67050974 ImC/C0 -1.860e-1 loss 3.997e-1 kappa 1.523e-1 -ln surv 2.327e+0
+corr_c.out N 4 L 2 axes 0 1 t 8 R 0.76195912 ImC/C0 -1.638e-1 loss 2.719e-1 kappa 9.062e-2 -ln surv 3.079e+0
+corr_c.out N 4 L 2 axes 0 1 t 12 R 1.00000000 ImC/C0 2.784e-15 loss 0.000e+0 kappa 0.000e+0 -ln surv 4.734e+0
+corr_c.out N 4 L 2 axes 0 1 t 16 R 0.61987682 ImC/C0 -1.643e-1 loss 4.782e-1 kappa 7.971e-2 -ln surv 3.079e+0
+corr_c.out N 5 L 2 axes 0 1 t 1 R 0.87755374 ImC/C0 -2.954e-2 loss 1.306e-1 kappa 2.612e-1 -ln surv 9.766e-2
+corr_c.out N 5 L 2 axes 0 1 t 2 R 0.73096254 ImC/C0 -9.747e-2 loss 3.134e-1 kappa 3.134e-1 -ln surv 3.798e-1
+corr_c.out N 5 L 2 axes 0 1 t 3 R 0.61472801 ImC/C0 -1.633e-1 loss 4.866e-1 kappa 3.244e-1 -ln surv 8.270e-1
+corr_c.out N 5 L 2 axes 0 1 t 4 R 0.54781564 ImC/C0 -2.044e-1 loss 6.018e-1 kappa 3.009e-1 -ln surv 1.432e+0
+corr_c.out N 5 L 2 axes 0 1 t 5 R 0.52643570 ImC/C0 -2.229e-1 loss 6.416e-1 kappa 2.567e-1 -ln surv 2.208e+0
+corr_c.out N 5 L 2 axes 0 1 t 6 R 0.54427083 ImC/C0 -2.279e-1 loss 6.083e-1 kappa 2.028e-1 -ln surv 3.177e+0
+corr_c.out N 5 L 2 axes 0 1 t 7 R 0.60106501 ImC/C0 -2.225e-1 loss 5.091e-1 kappa 1.454e-1 -ln surv 4.397e+0
+corr_c.out N 5 L 2 axes 0 1 t 8 R 0.69990571 ImC/C0 -2.026e-1 loss 3.568e-1 kappa 8.920e-2 -ln surv 5.445e+0
+corr_c.out N 5 L 2 axes 0 1 t 12 R 1.00000000 ImC/C0 3.622e-15 loss -2.220e-16 kappa -3.701e-17 -ln surv 2.935e+0
+corr_c.out N 2 L 3 axes 0 1 t 1 R 0.99405856 ImC/C0 1.465e-3 loss 5.959e-3 kappa 1.609e-1 -ln surv 1.236e-3
+corr_c.out N 2 L 3 axes 0 1 t 2 R 0.98726471 ImC/C0 2.681e-3 loss 1.282e-2 kappa 1.730e-1 -ln surv 3.694e-3
+corr_c.out N 2 L 3 axes 0 1 t 3 R 0.97991725 ImC/C0 3.796e-3 loss 2.029e-2 kappa 1.826e-1 -ln surv 8.144e-3
+corr_c.out N 2 L 3 axes 0 1 t 4 R 0.97135545 ImC/C0 4.273e-3 loss 2.906e-2 kappa 1.962e-1 -ln surv 1.428e-2
+corr_c.out N 2 L 3 axes 0 1 t 5 R 0.96166984 ImC/C0 4.164e-3 loss 3.908e-2 kappa 2.111e-1 -ln surv 2.216e-2
+corr_c.out N 2 L 3 axes 0 1 t 6 R 0.95121023 ImC/C0 4.010e-3 loss 5.002e-2 kappa 2.251e-1 -ln surv 3.160e-2
+corr_c.out N 2 L 3 axes 0 1 t 7 R 0.94082161 ImC/C0 4.751e-3 loss 6.100e-2 kappa 2.353e-1 -ln surv 4.255e-2
+corr_c.out N 2 L 3 axes 0 1 t 8 R 0.92948546 ImC/C0 4.193e-3 loss 7.312e-2 kappa 2.468e-1 -ln surv 5.545e-2
+corr_c.out N 2 L 3 axes 0 1 t 12 R 0.88005403 ImC/C0 2.083e-3 loss 1.278e-1 kappa 2.875e-1 -ln surv 1.192e-1
+corr_c.out N 2 L 3 axes 0 1 t 16 R 0.83191680 ImC/C0 1.409e-3 loss 1.840e-1 kappa 3.105e-1 -ln surv 1.992e-1
+corr_c.out N 3 L 3 axes 0 1 t 1 R 0.98812035 ImC/C0 2.851e-3 loss 1.195e-2 kappa 1.613e-1 -ln surv 3.836e-3
+corr_c.out N 3 L 3 axes 0 1 t 2 R 0.97461959 ImC/C0 5.007e-3 loss 2.571e-2 kappa 1.735e-1 -ln surv 1.158e-2
+corr_c.out N 3 L 3 axes 0 1 t 3 R 0.96016546 ImC/C0 6.735e-3 loss 4.065e-2 kappa 1.829e-1 -ln surv 2.557e-2
+corr_c.out N 3 L 3 axes 0 1 t 4 R 0.94350577 ImC/C0 6.988e-3 loss 5.815e-2 kappa 1.963e-1 -ln surv 4.489e-2
+corr_c.out N 3 L 3 axes 0 1 t 5 R 0.92493045 ImC/C0 5.877e-3 loss 7.804e-2 kappa 2.107e-1 -ln surv 6.977e-2
+corr_c.out N 3 L 3 axes 0 1 t 6 R 0.90516515 ImC/C0 4.572e-3 loss 9.964e-2 kappa 2.242e-1 -ln surv 9.966e-2
+corr_c.out N 3 L 3 axes 0 1 t 7 R 0.88597171 ImC/C0 4.859e-3 loss 1.211e-1 kappa 2.335e-1 -ln surv 1.344e-1
+corr_c.out N 3 L 3 axes 0 1 t 8 R 0.86538667 ImC/C0 2.474e-3 loss 1.446e-1 kappa 2.440e-1 -ln surv 1.755e-1
+corr_c.out N 3 L 3 axes 0 1 t 12 R 0.78025330 ImC/C0 -6.086e-3 loss 2.481e-1 kappa 2.792e-1 -ln surv 3.804e-1
+corr_c.out N 3 L 3 axes 0 1 t 16 R 0.70553532 ImC/C0 -9.170e-3 loss 3.488e-1 kappa 2.943e-1 -ln surv 6.378e-1
+corr_d.out N 2 L 6 axes 0 1 t 1 R 0.99925732 ImC/C0 1.832e-4 loss 7.430e-4 kappa 1.605e-1 -ln surv 1.556e-4
+corr_d.out N 2 L 6 axes 0 1 t 2 R 0.99840809 ImC/C0 3.351e-4 loss 1.593e-3 kappa 1.721e-1 -ln surv 4.658e-4
+corr_d.out N 2 L 6 axes 0 1 t 3 R 0.99748966 ImC/C0 4.745e-4 loss 2.514e-3 kappa 1.810e-1 -ln surv 1.026e-3
+corr_d.out N 2 L 6 axes 0 1 t 4 R 0.99641943 ImC/C0 5.342e-4 loss 3.587e-3 kappa 1.937e-1 -ln surv 1.796e-3
+corr_d.out N 2 L 6 axes 0 1 t 5 R 0.99520873 ImC/C0 5.205e-4 loss 4.803e-3 kappa 2.075e-1 -ln surv 2.783e-3
+corr_d.out N 2 L 6 axes 0 1 t 6 R 0.99390128 ImC/C0 5.013e-4 loss 6.117e-3 kappa 2.202e-1 -ln surv 3.961e-3
+corr_d.out N 2 L 6 axes 0 1 t 7 R 0.99260270 ImC/C0 5.939e-4 loss 7.425e-3 kappa 2.291e-1 -ln surv 5.320e-3
+corr_d.out N 2 L 6 axes 0 1 t 8 R 0.99118568 ImC/C0 5.241e-4 loss 8.853e-3 kappa 2.390e-1 -ln surv 6.910e-3
+corr_d.out N 2 L 6 axes 1 2 t 1 R 1.00066723 ImC/C0 -1.105e-5 loss -6.670e-4 kappa -1.441e-1 -ln surv 1.556e-4
+corr_d.out N 2 L 6 axes 1 2 t 2 R 1.00121644 ImC/C0 -2.552e-5 loss -1.216e-3 kappa -1.313e-1 -ln surv 4.658e-4
+corr_d.out N 2 L 6 axes 1 2 t 3 R 1.00166021 ImC/C0 -2.388e-5 loss -1.659e-3 kappa -1.194e-1 -ln surv 1.026e-3
+corr_d.out N 2 L 6 axes 1 2 t 4 R 1.00193137 ImC/C0 3.937e-6 loss -1.930e-3 kappa -1.042e-1 -ln surv 1.796e-3
+corr_d.out N 2 L 6 axes 1 2 t 5 R 1.00197690 ImC/C0 4.599e-5 loss -1.975e-3 kappa -8.532e-2 -ln surv 2.783e-3
+corr_d.out N 2 L 6 axes 1 2 t 6 R 1.00188654 ImC/C0 7.531e-5 loss -1.885e-3 kappa -6.785e-2 -ln surv 3.961e-3
+corr_d.out N 2 L 6 axes 1 2 t 7 R 1.00168914 ImC/C0 1.444e-4 loss -1.688e-3 kappa -5.208e-2 -ln surv 5.320e-3
+corr_d.out N 2 L 6 axes 1 2 t 8 R 1.00133723 ImC/C0 2.402e-4 loss -1.336e-3 kappa -3.608e-2 -ln surv 6.910e-3
+corr_d.out N 2 L 6 axes 2 0 t 1 R 0.99930841 ImC/C0 1.859e-5 loss 6.918e-4 kappa 1.494e-1 -ln surv 1.556e-4
+corr_d.out N 2 L 6 axes 2 0 t 2 R 0.99846940 ImC/C0 4.657e-5 loss 1.532e-3 kappa 1.654e-1 -ln surv 4.658e-4
+corr_d.out N 2 L 6 axes 2 0 t 3 R 0.99751154 ImC/C0 8.761e-5 loss 2.492e-3 kappa 1.794e-1 -ln surv 1.026e-3
+corr_d.out N 2 L 6 axes 2 0 t 4 R 0.99636087 ImC/C0 1.510e-4 loss 3.646e-3 kappa 1.969e-1 -ln surv 1.796e-3
+corr_d.out N 2 L 6 axes 2 0 t 5 R 0.99496486 ImC/C0 2.172e-4 loss 5.048e-3 kappa 2.181e-1 -ln surv 2.783e-3
+corr_d.out N 2 L 6 axes 2 0 t 6 R 0.99344199 ImC/C0 2.643e-4 loss 6.580e-3 kappa 2.369e-1 -ln surv 3.961e-3
+corr_d.out N 2 L 6 axes 2 0 t 7 R 0.99185933 ImC/C0 4.078e-4 loss 8.174e-3 kappa 2.522e-1 -ln surv 5.320e-3
+corr_d.out N 2 L 6 axes 2 0 t 8 R 0.99017302 ImC/C0 5.729e-4 loss 9.876e-3 kappa 2.666e-1 -ln surv 6.910e-3
+corr_d.out N 2 L 4 axes 0 1 t 1 R 0.99804792 ImC/C0 -1.122e-3 loss 1.954e-3 kappa 1.251e-1 -ln surv 5.327e-4
+corr_d.out N 2 L 4 axes 0 1 t 2 R 0.99504313 ImC/C0 1.648e-3 loss 4.969e-3 kappa 1.590e-1 -ln surv 2.123e-3
+corr_d.out N 2 L 4 axes 0 1 t 3 R 0.99108933 ImC/C0 -1.525e-3 loss 8.951e-3 kappa 1.909e-1 -ln surv 4.745e-3
+corr_d.out N 2 L 4 axes 0 1 t 4 R 0.98632930 ImC/C0 7.344e-4 loss 1.377e-2 kappa 2.202e-1 -ln surv 8.360e-3
+corr_d.out N 2 L 4 axes 0 1 t 5 R 0.98093633 ImC/C0 7.057e-4 loss 1.925e-2 kappa 2.464e-1 -ln surv 1.291e-2
+corr_d.out N 2 L 4 axes 0 1 t 6 R 0.97510411 ImC/C0 -2.740e-3 loss 2.521e-2 kappa 2.689e-1 -ln surv 1.833e-2
+corr_d.out N 2 L 4 axes 0 1 t 7 R 0.96903565 ImC/C0 5.278e-3 loss 3.145e-2 kappa 2.876e-1 -ln surv 2.452e-2
+corr_d.out N 2 L 4 axes 0 1 t 8 R 0.96293216 ImC/C0 -8.200e-3 loss 3.777e-2 kappa 3.022e-1 -ln surv 3.140e-2
+corr_d.out N 2 L 4 axes 1 2 t 1 R 1.00214680 ImC/C0 3.114e-5 loss -2.145e-3 kappa -1.372e-1 -ln surv 5.327e-4
+corr_d.out N 2 L 4 axes 1 2 t 2 R 1.00310465 ImC/C0 -1.619e-4 loss -3.100e-3 kappa -9.919e-2 -ln surv 2.123e-3
+corr_d.out N 2 L 4 axes 1 2 t 3 R 1.00286284 ImC/C0 4.446e-4 loss -2.859e-3 kappa -6.099e-2 -ln surv 4.745e-3
+corr_d.out N 2 L 4 axes 1 2 t 4 R 1.00145773 ImC/C0 -9.233e-4 loss -1.457e-3 kappa -2.331e-2 -ln surv 8.360e-3
+corr_d.out N 2 L 4 axes 1 2 t 5 R 0.99896970 ImC/C0 1.629e-3 loss 1.031e-3 kappa 1.319e-2 -ln surv 1.291e-2
+corr_d.out N 2 L 4 axes 1 2 t 6 R 0.99551772 ImC/C0 -2.574e-3 loss 4.492e-3 kappa 4.792e-2 -ln surv 1.833e-2
+corr_d.out N 2 L 4 axes 1 2 t 7 R 0.99125208 ImC/C0 3.752e-3 loss 8.786e-3 kappa 8.033e-2 -ln surv 2.452e-2
+corr_d.out N 2 L 4 axes 1 2 t 8 R 0.98634553 ImC/C0 -5.138e-3 loss 1.375e-2 kappa 1.100e-1 -ln surv 3.140e-2
+corr_d.out N 2 L 4 axes 2 0 t 1 R 0.99788108 ImC/C0 2.714e-6 loss 2.121e-3 kappa 1.358e-1 -ln surv 5.327e-4
+corr_d.out N 2 L 4 axes 2 0 t 2 R 0.99434991 ImC/C0 -1.310e-4 loss 5.666e-3 kappa 1.813e-1 -ln surv 2.123e-3
+corr_d.out N 2 L 4 axes 2 0 t 3 R 0.98948562 ImC/C0 4.583e-4 loss 1.057e-2 kappa 2.255e-1 -ln surv 4.745e-3
+corr_d.out N 2 L 4 axes 2 0 t 4 R 0.98342774 ImC/C0 -1.044e-3 loss 1.671e-2 kappa 2.674e-1 -ln surv 8.360e-3
+corr_d.out N 2 L 4 axes 2 0 t 5 R 0.97636935 ImC/C0 1.924e-3 loss 2.391e-2 kappa 3.061e-1 -ln surv 1.291e-2
+corr_d.out N 2 L 4 axes 2 0 t 6 R 0.96854728 ImC/C0 -3.111e-3 loss 3.196e-2 kappa 3.409e-1 -ln surv 1.833e-2
+corr_d.out N 2 L 4 axes 2 0 t 7 R 0.96022996 ImC/C0 4.586e-3 loss 4.058e-2 kappa 3.710e-1 -ln surv 2.452e-2
+corr_d.out N 2 L 4 axes 2 0 t 8 R 0.95170362 ImC/C0 -6.301e-3 loss 4.950e-2 kappa 3.960e-1 -ln surv 3.140e-2
+corr_e.out N 2 L 10 axes 0 1 t 1 R 0.99988426 ImC/C0 -6.357e-5 loss 1.157e-4 kappa 1.157e-1 -ln surv 2.596e-5
+corr_e.out N 2 L 10 axes 0 1 t 2 R 0.99974620 ImC/C0 4.492e-5 loss 2.538e-4 kappa 1.269e-1 -ln surv 6.741e-5
+corr_e.out N 2 L 10 axes 0 1 t 3 R 0.99970103 ImC/C0 9.338e-5 loss 2.990e-4 kappa 9.967e-2 -ln surv 1.462e-4
+corr_e.out N 2 L 10 axes 0 1 t 4 R 0.99951698 ImC/C0 -2.741e-4 loss 4.831e-4 kappa 1.208e-1 -ln surv 2.429e-4
+corr_e.out N 2 L 10 axes 0 1 t 5 R 0.99935394 ImC/C0 4.153e-4 loss 6.463e-4 kappa 1.293e-1 -ln surv 3.790e-4
+corr_e.out N 2 L 10 axes 0 1 t 6 R 0.99916384 ImC/C0 -3.830e-4 loss 8.365e-4 kappa 1.394e-1 -ln surv 5.396e-4
+corr_e.out N 2 L 12 axes 0 1 t 1 R 0.99993524 ImC/C0 -4.740e-5 loss 6.476e-5 kappa 1.119e-1 -ln surv 1.487e-5
+corr_e.out N 2 L 12 axes 0 1 t 2 R 0.99987096 ImC/C0 9.641e-5 loss 1.291e-4 kappa 1.115e-1 -ln surv 3.637e-5
+corr_e.out N 2 L 12 axes 0 1 t 3 R 0.99979806 ImC/C0 -1.413e-4 loss 2.020e-4 kappa 1.163e-1 -ln surv 7.496e-5
+corr_e.out N 2 L 12 axes 0 1 t 4 R 0.99971970 ImC/C0 1.847e-4 loss 2.803e-4 kappa 1.211e-1 -ln surv 1.276e-4
+corr_e.out N 2 L 12 axes 0 1 t 5 R 0.99963990 ImC/C0 -2.288e-4 loss 3.602e-4 kappa 1.245e-1 -ln surv 1.945e-4
+corr_e.out N 2 L 12 axes 0 1 t 6 R 0.99955630 ImC/C0 2.720e-4 loss 4.438e-4 kappa 1.278e-1 -ln surv 2.756e-4

@@ -1,0 +1,22 @@
+whole bit every step, D_xx (midpoint grids)
+  N = 8, 16, 32 : D_inf = 0.384631  (c = -0.0532, d = 0.0188)
+  N = 16, 32, 64: D_inf = 0.384617  (c = -0.0525, d = 0.0116)
+  N = 32, 48, 64: D_inf = 0.384614  (c = -0.0523, d = 0.0061)
+  offset grid N = 32, 48: D_inf = 0.384613  (c = -0.0404)
+whole bit every step, D_xy
+  N = 16, 32, 64: D_inf = 0.148821  (c = -0.0524, d = 0.0102)
+  offset grid N = 32, 48: D_inf = 0.148819  (c = -0.0404)
+fresh pi/60 a step, mean D
+  midpoint N = 32, 48, 64: D_inf = 3.716620  (c = 6.5816, d = -48.9984)
+  offset grid N = 32, 48: D_inf = 3.739558  (c = -0.2631)
+  offset grid N = 16, 32, 48: D_inf = 3.736865  (c = -0.0477, d = -4.1357)
+fresh pi/12 a frame, mean D
+  offset grid N = 32, 48: D_inf = 0.853276  (c = -0.5261)
+  offset grid N = 16, 32, 48: D_inf = 0.853185  (c = -0.5188, d = -0.1398)
+whole bit every step: along the read's axis D + 2 D_xy = 0.68226, across it D - D_xy = 0.23580, ratio 2.893
+hand chain 0.362650 against D_inf 0.384617: 6.06 % ; lead's grid-8 value 0.372594: 2.74 % above the chain, 3.13 % below D_inf
+  beat 40: D_inf - D_slope = 0.00165, times sqrt(t) = 0.01041
+  beat 60: D_inf - D_slope = 0.00135, times sqrt(t) = 0.01043
+  beat 80: D_inf - D_slope = 0.00118, times sqrt(t) = 0.01052
+whole bit every step: 0.3846 cells^2/frame = 2.069e-27 m^2/s at tier 0
+fresh pi/60 a step: 3.7400 cells^2/frame = 2.012e-26 m^2/s at tier 0

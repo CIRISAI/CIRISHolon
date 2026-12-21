@@ -1,0 +1,53 @@
+A. Theorem 2.7: the share of the beat's turn
+  k = (0.9817, 0.5890, 2.1598) rad/cell, Phi = 4.927497
+    group of three, after 0, 5, 10, 15 steps: 0.000000000000000  0.333333333333333  0.666666666666667  1.000000000000000
+    lone shares after 5 steps, k, sigma k, sigma^2 k: 0.381096  0.296681  0.322224  sum 1.000000000000000
+    lone share of k after each step 1..15: 0.0240 0.0327 0.3484 0.3571 0.3811 0.3898 0.4971 0.5873 0.6946 0.7033 0.8106 0.8346 0.8688 0.8927 1.0000
+  k = (3.1416, 0.0000, 0.0000) rad/cell, Phi = 6.000000
+    group of three, after 0, 5, 10, 15 steps: 0.000000000000000  0.333333333333333  0.666666666666667  1.000000000000000
+    lone shares after 5 steps, k, sigma k, sigma^2 k: 0.333333  0.333333  0.333333  sum 1.000000000000000
+    lone share of k after each step 1..15: 0.1667 0.1667 0.1667 0.1667 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.8333 0.8333 1.0000 1.0000
+  k = (0.9000, -2.1000, 0.4000) rad/cell, Phi = 4.449836
+    group of three, after 0, 5, 10, 15 steps: 0.000000000000000  0.333333333333333  0.666666666666667  1.000000000000000
+    lone shares after 5 steps, k, sigma k, sigma^2 k: 0.288303  0.391884  0.319813  sum 1.000000000000000
+    lone share of k after each step 1..15: 0.0224 0.1353 0.1530 0.2659 0.2883 0.4012 0.4057 0.4907 0.4952 0.6081 0.6126 0.6350 0.9731 0.9955 1.0000
+  100000 random k in (-2pi, 2pi)^3: worst |group share - (0, 1/3, 2/3, 1)| = 4.44e-16 (score 1 - cos);
+    the same with the score -ln(1 - 0.7 p_s) of Theorem 2.24's keep: 4.44e-16; largest |lone share(5) - 1/3| = 0.3262
+
+B. Theorem 2.6: what the kept reader holds after p steps (the two branches A = +1, A = -1 of the spin)
+  engine's reader, pi/60 after every step; k = (0.0000, 0.0000, 0.0000)
+    p=0: turn/(pi/4) 0.000000, told apart 0.000000, record purity 1.000000
+    p=5: turn/(pi/4) 0.333333, told apart 0.500000, record purity 1.000000
+    p=10: turn/(pi/4) 0.666667, told apart 0.866025, record purity 1.000000
+    p=15: turn/(pi/4) 1.000000, told apart 1.000000, record purity 1.000000
+  engine's reader, pi/60 after every step; k = (0.3000, 0.2000, -0.1000)
+    p=0: turn/(pi/4) 0.000000, told apart 0.000000, record purity 1.000000
+    p=5: turn/(pi/4) 0.308387, told apart 0.458002, record purity 0.983494
+    p=10: turn/(pi/4) 0.549010, told apart 0.651747, record purity 0.858245
+    p=15: turn/(pi/4) 0.715098, told apart 0.493856, record purity 0.547803
+  engine's reader, pi/60 after every step; k = (0.9817, 0.5890, 2.1598)
+    p=0: turn/(pi/4) 0.000000, told apart 0.000000, record purity 1.000000
+    p=5: turn/(pi/4) 0.025178, told apart 0.037713, record purity 0.953808
+    p=10: turn/(pi/4) 0.066996, told apart 0.089398, record purity 0.851061
+    p=15: turn/(pi/4) 0.176993, told apart 0.194362, record purity 0.708182
+  pi/12 once a frame; k = (0.0000, 0.0000, 0.0000)
+    p=0: turn/(pi/4) 0.000000, told apart 0.000000, record purity 1.000000
+    p=5: turn/(pi/4) 0.333333, told apart 0.500000, record purity 1.000000
+    p=10: turn/(pi/4) 0.666667, told apart 0.866025, record purity 1.000000
+    p=15: turn/(pi/4) 1.000000, told apart 1.000000, record purity 1.000000
+  pi/12 once a frame; k = (0.3000, 0.2000, -0.1000)
+    p=0: turn/(pi/4) 0.000000, told apart 0.000000, record purity 1.000000
+    p=5: turn/(pi/4) 0.286027, told apart 0.417580, record purity 0.961443
+    p=10: turn/(pi/4) 0.495384, told apart 0.533040, record purity 0.759358
+    p=15: turn/(pi/4) 0.653987, told apart 0.333901, record purity 0.390119
+  pi/12 once a frame; k = (0.9817, 0.5890, 2.1598)
+    p=0: turn/(pi/4) 0.000000, told apart 0.000000, record purity 1.000000
+    p=5: turn/(pi/4) 0.292048, told apart 0.427721, record purity 0.965891
+    p=10: turn/(pi/4) 0.087319, told apart 0.104525, record purity 0.764461
+    p=15: turn/(pi/4) 0.129924, told apart 0.078484, record purity 0.387247
+
+  at k = 0 the kept record is r_a(p theta): turn share p/15, overlap of the two records cos(2 p theta):
+    kept, pi/60 a step, p = 0, 5, 10, 15: overlap 1.000000  0.866025  0.500000  0.000000
+    fresh reader each step, pi/60: joint overlap cos^p(pi/30) 1.000000  0.972908  0.946550  0.920906; no single reader is turned past pi/60 (share 1/15 = 0.066667)
+    kept, pi/12 a frame, after 0, 1, 2, 3 frames: overlap 1.000000  0.866025  0.500000  0.000000
+    fresh reader each frame, pi/12: joint overlap cos^m(pi/6) 1.000000  0.866025  0.750000  0.649519; unwritten weight (2/3)^3 = 0.296296

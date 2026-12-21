@@ -1,0 +1,12 @@
+# Green-Kubo on the beat's map; grid N=64 per 2pi per axis (midpoint); h=0.001
+
+## bit: fresh whole bit (pi/4) after every step   [33.1 s, 262144 modes]
+D_xx D_yy D_zz = 0.383799 0.383799 0.383799 cells^2/frame; mean 0.383799; D_xy D_yz D_zx = 0.148005 0.148005 0.148005
+one-beat part (no memory between beats) mean 0.363076; largest single-mode D 5.216e+1 at k=(-0.0491, -0.0491, -0.0491); max |drift| 4.16e-13
+gap of the beat's Bloch map: min sigma_min(1-T) = 1.909e-2 at k=(-0.0491, -0.0491, 0.0491); modes with gap < 1e-4, 1e-3, 1e-2, 1e-1, 1, >=1: 0, 0, 0, 32, 259049, 3063
+# Green-Kubo on the beat's map; grid N=64 per 2pi per axis (midpoint); h=0.001
+
+## fresh60: fresh reader after every step, pi/60   [29.5 s, 262144 modes]
+D_xx D_yy D_zz = 3.807495 3.807494 3.807495 cells^2/frame; mean 3.807495; D_xy D_yz D_zx = 0.202189 0.202189 0.202189
+one-beat part (no memory between beats) mean 0.257404; largest single-mode D 9.395e+3 at k=(-0.0491, -0.0491, -0.0491); max |drift| 4.17e-13
+gap of the beat's Bloch map: min sigma_min(1-T) = 1.062e-4 at k=(-0.0491, -0.0491, -0.0491); modes with gap < 1e-4, 1e-3, 1e-2, 1e-1, 1, >=1: 0, 4, 43, 262097, 0, 0

@@ -1,0 +1,12 @@
+{"kappa":0.11,"rho":0.01389,"lossPerBeat":0.001528,"beatsBetween":654.5,"pathSites":3927,"pathCells":1964,"qPathAtL24":1028,"boxSideForQPathOne_sites":24680,"labelsInThatBox":208700000000}
+{"kappa":0.11,"rho":0.125,"lossPerBeat":0.01375,"beatsBetween":72.73,"pathSites":436.4,"pathCells":218.2,"qPathAtL24":114.2,"boxSideForQPathOne_sites":2742,"labelsInThatBox":2576000000}
+{"kappa":0.11,"rho":0.000027,"lossPerBeat":0.00000297,"beatsBetween":336700,"pathSites":2020000,"pathCells":1010000,"qPathAtL24":528900,"boxSideForQPathOne_sites":12690000,"labelsInThatBox":55220000000000000}
+{"kappa":0.16,"rho":0.01389,"lossPerBeat":0.002222,"beatsBetween":450,"pathSites":2700,"pathCells":1350,"qPathAtL24":706.9,"boxSideForQPathOne_sites":16960,"labelsInThatBox":67810000000}
+{"kappa":0.16,"rho":0.125,"lossPerBeat":0.02,"beatsBetween":50,"pathSites":300,"pathCells":150,"qPathAtL24":78.54,"boxSideForQPathOne_sites":1885,"labelsInThatBox":837200000}
+{"kappa":0.16,"rho":0.000027,"lossPerBeat":0.00000432,"beatsBetween":231500,"pathSites":1389000,"pathCells":694400,"qPathAtL24":363600,"boxSideForQPathOne_sites":8727000,"labelsInThatBox":17940000000000000}
+{"kappa":0.3,"rho":0.01389,"lossPerBeat":0.004167,"beatsBetween":240,"pathSites":1440,"pathCells":720,"qPathAtL24":377,"boxSideForQPathOne_sites":9048,"labelsInThatBox":10290000000}
+{"kappa":0.3,"rho":0.125,"lossPerBeat":0.0375,"beatsBetween":26.67,"pathSites":160,"pathCells":80,"qPathAtL24":41.89,"boxSideForQPathOne_sites":1005,"labelsInThatBox":127000000}
+{"kappa":0.3,"rho":0.000027,"lossPerBeat":0.0000081,"beatsBetween":123500,"pathSites":740700,"pathCells":370400,"qPathAtL24":193900,"boxSideForQPathOne_sites":4654000,"labelsInThatBox":2722000000000000}
+{"kappa":0.4,"rho":0.01389,"lossPerBeat":0.005556,"beatsBetween":180,"pathSites":1080,"pathCells":540,"qPathAtL24":282.7,"boxSideForQPathOne_sites":6786,"labelsInThatBox":4340000000}
+{"kappa":0.4,"rho":0.125,"lossPerBeat":0.05,"beatsBetween":20,"pathSites":120,"pathCells":60,"qPathAtL24":31.42,"boxSideForQPathOne_sites":754,"labelsInThatBox":53580000}
+{"kappa":0.4,"rho":0.000027,"lossPerBeat":0.0000108,"beatsBetween":92590,"pathSites":555600,"pathCells":277800,"qPathAtL24":145400,"boxSideForQPathOne_sites":3491000,"labelsInThatBox":1148000000000000}

@@ -1,0 +1,44 @@
+{"host":"cluster","L":6,"N":3,"density":"1.39e-2","order":3,"kernelL":6,"p":0.125,"peakKernelMiB":14.5625,"tail":"0.00e+0","maxBound":"2.84e-14","ok":true,"ms":131}
+{"host":"cluster","L":6,"N":4,"density":"1.85e-2","order":4,"kernelL":6,"p":0.125,"peakKernelMiB":42.9375,"tail":"0.00e+0","maxBound":"1.78e-15","ok":true,"ms":483}
+{"host":"cluster","L":6,"N":5,"density":"2.31e-2","order":4,"kernelL":6,"p":0.125,"peakKernelMiB":42.9375,"tail":"2.44e-4","maxBound":"6.99e-2","ok":false,"ms":448}
+{"host":"cluster","L":12,"N":3,"density":"1.74e-3","order":3,"kernelL":12,"p":0.125,"peakKernelMiB":48.375,"tail":"0.00e+0","maxBound":"1.11e-16","ok":true,"ms":653}
+{"host":"cluster","L":12,"N":4,"density":"2.31e-3","order":3,"kernelL":12,"p":0.125,"peakKernelMiB":48.375,"tail":"1.95e-3","maxBound":"5.62e-1","ok":false,"ms":639}
+{"host":"cluster","L":12,"N":24,"density":"1.39e-2","order":3,"kernelL":12,"p":0.125,"peakKernelMiB":48.375,"tail":"5.62e-1","maxBound":"1.62e+2","ok":false,"ms":496}
+{"host":"cluster","L":24,"N":3,"density":"2.17e-4","order":3,"kernelL":12,"p":0.015625,"peakKernelMiB":48.375,"tail":"0.00e+0","maxBound":"1.11e-16","ok":true,"ms":410}
+{"host":"cluster","L":24,"N":4,"density":"2.89e-4","order":3,"kernelL":12,"p":0.015625,"peakKernelMiB":48.375,"tail":"3.81e-6","maxBound":"1.10e-3","ok":false,"ms":373}
+{"host":"cluster","L":96,"N":4,"density":"4.52e-6","order":3,"kernelL":12,"p":0.000244140625,"peakKernelMiB":48.375,"tail":"1.46e-11","maxBound":"4.19e-9","ok":true,"ms":366}
+{"host":"cluster","L":96,"N":8,"density":"9.04e-6","order":3,"kernelL":12,"p":0.000244140625,"peakKernelMiB":48.375,"tail":"5.09e-10","maxBound":"1.47e-7","ok":true,"ms":370}
+{"host":"cluster","L":96,"N":16,"density":"1.81e-5","order":3,"kernelL":12,"p":0.000244140625,"peakKernelMiB":48.375,"tail":"6.61e-9","maxBound":"1.90e-6","ok":false,"ms":581}
+{"host":"walkers layout jet","N":2,"L":10,"even":false,"relative":false,"memoryMiB":1024,"MiB":384.0625,"fits":true}
+{"host":"walkers layout jet","N":2,"L":12,"even":false,"relative":false,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=2, L=12"}
+{"host":"walkers layout jet","N":2,"L":12,"even":false,"relative":false,"memoryMiB":3072,"MiB":1118.9375,"fits":true}
+{"host":"walkers layout jet","N":3,"L":4,"even":false,"relative":false,"memoryMiB":1024,"MiB":207,"fits":true}
+{"host":"walkers layout jet","N":3,"L":5,"even":false,"relative":false,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=3, L=5"}
+{"host":"walkers layout jet","N":3,"L":5,"even":false,"relative":false,"memoryMiB":3072,"MiB":1452,"fits":true}
+{"host":"walkers layout jet","N":3,"L":6,"even":false,"relative":false,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=3, L=6"}
+{"host":"walkers layout jet","N":3,"L":6,"even":false,"relative":false,"memoryMiB":3072,"fits":false,"why":"exact tensor exceeds 3072 MiB: N=3, L=6"}
+{"host":"walkers layout jet","N":4,"L":3,"even":false,"relative":false,"memoryMiB":1024,"MiB":794.5625,"fits":true}
+{"host":"walkers layout jet","N":4,"L":4,"even":false,"relative":false,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=4, L=4"}
+{"host":"walkers layout jet","N":4,"L":4,"even":false,"relative":false,"memoryMiB":3072,"fits":false,"why":"exact tensor exceeds 3072 MiB: N=4, L=4"}
+{"host":"walkers layout jet","N":5,"L":2,"even":false,"relative":false,"memoryMiB":1024,"MiB":110.125,"fits":true}
+{"host":"walkers layout jet","N":6,"L":2,"even":false,"relative":false,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=6, L=2"}
+{"host":"walkers layout jet","N":6,"L":2,"even":false,"relative":false,"memoryMiB":3072,"MiB":1551,"fits":true}
+{"host":"walkers layout jet","N":3,"L":18,"even":true,"relative":true,"memoryMiB":1024,"MiB":405.3125,"fits":true}
+{"host":"walkers layout jet","N":3,"L":24,"even":true,"relative":true,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=3, L=24"}
+{"host":"walkers layout jet","N":3,"L":24,"even":true,"relative":true,"memoryMiB":3072,"MiB":2212.4375,"fits":true}
+{"host":"walkers layout jet","N":4,"L":10,"even":true,"relative":true,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=4, L=10"}
+{"host":"walkers layout jet","N":4,"L":10,"even":true,"relative":true,"memoryMiB":3072,"MiB":2882.5,"fits":true}
+{"host":"walkers layout jet","N":4,"L":12,"even":true,"relative":true,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=4, L=12"}
+{"host":"walkers layout jet","N":4,"L":12,"even":true,"relative":true,"memoryMiB":3072,"fits":false,"why":"exact tensor exceeds 3072 MiB: N=4, L=12"}
+{"host":"walkers layout jet","N":5,"L":6,"even":true,"relative":true,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=5, L=6"}
+{"host":"walkers layout jet","N":5,"L":6,"even":true,"relative":true,"memoryMiB":3072,"MiB":1573,"fits":true}
+{"host":"walkers layout jet","N":6,"L":4,"even":true,"relative":true,"memoryMiB":1024,"MiB":206.125,"fits":true}
+{"host":"walkers layout jet","N":6,"L":6,"even":true,"relative":true,"memoryMiB":1024,"fits":false,"why":"exact tensor exceeds 1024 MiB: N=6, L=6"}
+{"host":"walkers layout jet","N":6,"L":6,"even":true,"relative":true,"memoryMiB":3072,"fits":false,"why":"exact tensor exceeds 3072 MiB: N=6, L=6"}
+{"host":"transverseReturn","N":2,"L":4,"ok":true,"tangentNorm2":3.9973086987878768,"ms":46}
+{"host":"transverseReturn","N":2,"L":24,"ok":true,"tangentNorm2":28.58014124283725,"ms":3517}
+{"host":"transverseReturn","N":2,"L":26,"ok":false,"why":"transverse probe requires complete full-momentum sectors, 4 <= L and dimension <= 60000"}
+{"host":"transverseReturn","N":3,"L":4,"ok":true,"tangentNorm2":5.992014773030602,"ms":1471}
+{"host":"transverseReturn","N":3,"L":6,"ok":false,"why":"transverse probe requires complete full-momentum sectors, 4 <= L and dimension <= 60000"}
+{"host":"transverseReturn","N":4,"L":4,"ok":false,"why":"collective basis exceeds construction budget"}
+exitC=0

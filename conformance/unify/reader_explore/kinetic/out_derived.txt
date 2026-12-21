@@ -1,0 +1,14 @@
+seed 777 L=24: stationary out, beats 4..8: 0.06431 cells^3/beat = 0.02144 cells^3/frame; mean over 8 beats 0.06217 +- 0.00085 cells^3/beat
+seed 4242 L=24 beat 1 per frame: out 0.018637 v 0.018683 J 0.016695 P 0.016459 eta 0.018332
+seed 777  L=24 beat 1 per frame: out 0.018542 v 0.018864 J 0.017050 P 0.016215 eta 0.017875
+seed 4242 increments per beat (out x cells): 0.0559 0.0586 0.0642 0.0649 0.0650 0.0650 0.0651 0.0651
+seed 4242 ratio stationary/one-beat out: 1.1635 ; seed 777: 1.1562
+L=8 against L=16 one-beat: difference in s.e. 3.74
+weighted mean one-beat L=12..24: 0.05538 +- 0.00017 cells^3/beat = 0.01846 cells^3/frame
+cumulative out x cells at beat 4: 12: 0.243115+-0.001332; 16: 0.243588+-0.001808; 20: 0.240601+-0.002309; 24: 0.240102+-0.002863
+dE hist first bin / flat (L=24, beat 1): 1.140
+max relative excursion per axis between the first pulse (after hop 2) and the last (after hop 13), sites: 10 10 6
+frame-formula <v^2> over beat <v^2>: 2.3932
+gamma_eta normal / gamma_eta: stationary 0.3412  one beat L=24 0.3231
+nu/(mfp*c): stationary 0.1002  one beat 0.1001
+fixed-k one-beat values: mean 0.05521 min -0.0339 max 0.0217

@@ -636,3 +636,54 @@ debug `WaterMd`'s own record differs from the file at 145 lines (`T 288.1 K`).
 5. M0 (a) stays a release reading (Amendment 2 item 3). `pin5` runs under `--release` only.
 
 Branch (b) is answered by this amendment; branch (d)'s wall clause by Amendment 4.
+
+## Amendment 7, the gates' readings owed by the independent check (2026-12-21)
+
+Written after the first S5a run and before `pins5.json`. Each item is a reading the stake's gate
+rows name and the first `gate5.mjs`, `pin5.rs` or `kernel5_ref.rs` did not take
+(`S5_RESULTS.md`, the independent check's fixes 4, 5 and 7, and Amendments 4 and 5). No kernel
+line, base, export or operation order changes; `kernel_s5.wasm` keeps its digest `6a762bbe…b375`.
+
+What was already seen when this was written: the first gate run (3 of 8, `pins5.json` absent);
+from the kernel's own `framed5` ledger, 76 rows, 38 dir-3 rows at 38 distinct steps and 38 refresh
+rows, each one step before its dir-3 row; `fence5`'s `−U` −2.4455984369995 and `+U′`
+2.4170721277440; on release `WaterMd`, the NVE run's momentum change less the walls' impulse
+1.187e-8 (z), −9.49e-9 (x), 1.51e-10 (y) amu Å/ps against 2.316137e-5. On this session's machine
+(rustc 1.95.0 `59807616e`, x86-64 Linux, glibc 2.39) the release M0 run reads as the first: 10
+passed, 1 failed (`m0_e`, 8,044 passes past a wall), and `build_s5.sh` gives the same digest.
+
+1. **M4's `E` (§9, `framed5`).** `pins5.json` carries `m4.E`: the number of `framed5` steps at
+   whose refresh the transition counter changed, counted by `Mirror` beside the refresh (a count
+   of the referee's, no kernel value). The gate reads `ledger_count ≤ 2·E` on the kernel's
+   `ledger_count` after `framed5`. M1 holds the kernel's ledger and its per-frame transition
+   counter to `Mirror`'s by bits, so `E` is the kernel's as well.
+2. **M6's dir-3 quantities (Amendment 5 item 1).** For `fence5` and `framed5` the gate takes every
+   row of the kernel's ledger whose `dir` is 3 and compares its quantity, by bits, with the row at
+   the same index of the pinned ledger (`fence5_end.ledger`, `framed5.end.ledger`); the count of
+   dir-3 rows is compared as well. In `fence5` those rows are `−U` and `+U′`.
+3. **M2's SCENE0 rows.** `pins5.json` carries `scene0`, the 17,312 bytes of SCENE0 as the referee
+   builds them from `WaterMd::lattice`'s start (M0 (d) holds them to the record's state). The gate
+   compares the module's SCENE0 with them: the 32-byte header and each of the 144 rows of 120
+   bytes. SCENE1's rows stay read against the record's own parse.
+4. **M4's momentum residual (Amendment 4 item 2), as the gate forms it.** In `slab5(0)` the gate
+   reads the total momentum `P` from V5 (`Σ MASS[k]·v`, from 0.0, sites ascending, per axis)
+   after `m_init` and after the last step, and before every `m_advance(1)` the walls' summed z
+   force from R5 (`K_WALL·(floor − z)` for a centre of mass below the floor,
+   `−K_WALL·(z − ceil)` above the ceiling, `z` in §3's order, `K_WALL` 40.0 as the record's,
+   `floor` and `ceil` from header bytes 656 and 664): the pass a step's kick takes its forces
+   from. The residual is `P_end − P_start`, less `ACCEL·DT·Σ` of those 2,500 forces in z, per
+   axis; each `|residual|` is at most `m_mom_bound`. `m_mom_peak`, the kernel's largest
+   `|P − p0|`, stays pinned by M1 and is printed.
+5. **M0 (a) by bytes.** The exporter's text with the one token exchanged equals
+   `data/water_slab.txt` byte for byte (21,175 bytes), line endings and the final newline
+   included; the count of differing lines is printed beside it.
+6. **M0 (c) and (d) read the force array** through `WaterMd::site_forces` (Amendment 2 item 4;
+   `tip3p.rs`, `9a14394d`): `f` by bits after each init and after every step. The accessor was
+   committed alone, after the first S5 files (`54235f50`) and not before them as Amendment 2
+   item 4 has it; it moves no line the contract cites and M0 (a) reprints the record on the tree
+   that holds it.
+7. **M0 (e)** is read as Amendment 4 item 1 states it: the list complete at every force pass, the
+   count of passes past a wall printed for each run, `Mirror`'s count equal to `WaterMd`'s.
+
+`PINS5_SHAPE.md` carries `m4` and `scene0`. `pins5.sha256` holds the digests of `pins5.json`,
+`src_s5/9a_table5.wat` and `kernel_s5.wasm`, as `pins4.sha256` does for S4.

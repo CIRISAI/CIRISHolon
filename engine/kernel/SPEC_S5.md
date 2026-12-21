@@ -595,3 +595,44 @@ under Amendment 3. The research lead ruled on both.
 amendment (debug only; CONST5 already holds release's bits), M6's reading of `−U` and `+U'` in
 `gate5.mjs`, `E` pinned so M4's `ledger_count ≤ 2·E` is read, the `site_forces` accessor of
 Amendment 2 item 4, SCENE0's rows pinned for M2, and M0 (a) compared by bytes.
+
+## Amendment 6, branch (b): the profile that wrote the record (2026-12-21)
+
+Branch (b) of `SCAFFOLD.md` §15.4 fired at the first run: M0 (a) green, M0 (c) red under debug
+only. This is its amendment, committed alone before any pin.
+
+What was already seen when this was written (`S5_RESULTS.md`, `s5_runs/m0_kernel5_ref_release_pt.log`,
+`s5_runs/m0_kernel5_ref_debug_pt.log`): under release `Mirror` on CONST5 equals `WaterMd` by bits
+after every step of the quench, the NVE run and the bath run. Under debug the build's `powi` gives
+`x6` `0x3f9577699dd496bd` and `x12` `0x3f3cccf07412f38e`, 1 and 2 ulp from CONST5's
+`0x3f9577699dd496be` and `0x3f3cccf07412f390`; `sinh` and `cosh` are equal in both profiles.
+`Mirror` on CONST5 against debug `WaterMd` first differs at quench step 18 (18,297 of 19,000 steps
+differ; NVE 2,361 of 2,500 from step 140; bath 1,923 of 2,000 from step 18). `Mirror` on a table
+rebuilt with the debug build's own `x6` and `x12` equals debug `WaterMd` at every step of all
+three runs. `Mirror` on CONST5, built under debug, regenerates 146 of 146 lines of the record;
+debug `WaterMd`'s own record differs from the file at 145 lines (`T 288.1 K`).
+
+1. **The profile.** The release profile wrote `data/water_slab.txt`: rustc 1.95.0 (`59807616e`,
+   `engine/rust-toolchain.toml`), x86-64 Linux, glibc 2.39, `cargo run --release`
+   (`examples/export_water_slab.rs:6`). CONST5's `sinh`, `cosh`, `x6`, `x12` are that profile's,
+   each the correctly rounded value. `pin5 table` under `--release` regenerates
+   `src_s5/9a_table5.wat` byte for byte, so no byte of CONST5, of the table's FNV or of
+   `kernel_s5.wasm` changes. The debug build's `x6` and `x12` are the `__powidf2` chain
+   (`x2·x4` and `x4·(x4·x4)`), which `pins5.json`'s `const5_report` carries as `chain`.
+2. **M0 (c) under debug** compares `Mirror` on the table rebuilt with the debug build's own `x6`
+   and `x12` (`tip3p.rs:308`'s expressions as that build evaluates them; SCENE0, SCENE1, `sinh`,
+   `cosh` and every row as CONST5 holds them) with the debug `WaterMd`: `r`, `v`, `epot`, `ekin`
+   by bits after every step of the quench and of the NVE run, the force array of Amendment 2
+   item 4, and the swap. That is the stake's reading, "`Mirror` equals `WaterMd` under debug and
+   release": the arithmetic of the law is certified under both profiles, and the two constants are
+   each profile's own. Under release M0 (c) is read on CONST5, as staked.
+3. **M0 (d), (e) and (f) under debug** are read on the same debug lockstep as item 2. The debug
+   lockstep of `Mirror` on CONST5 against debug `WaterMd` is printed (first differing step and
+   count) and gates nothing.
+4. **Kept under both profiles:** `Mirror` on CONST5 regenerates the record's 146 lines
+   (`m3_read_on_mirror_regenerates_the_record`). Under debug this is the release constants'
+   arithmetic run by a debug build, so it holds the referee's own arithmetic to the record in the
+   profile that did not write it.
+5. M0 (a) stays a release reading (Amendment 2 item 3). `pin5` runs under `--release` only.
+
+Branch (b) is answered by this amendment; branch (d)'s wall clause by Amendment 4.

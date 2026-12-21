@@ -1,6 +1,6 @@
-# WATER-WALK-1 stake: the water cube's water computed by the walk, read as a lattice Boltzmann fluid. DRAFT 1 with MENDS 1 and 2, not frozen
+# WATER-WALK-1 stake: the water cube's water computed by the walk, read as a lattice Boltzmann fluid. DRAFT 1 with MENDS 1 to 3, not frozen
 
-DRAFT 1 with MENDS 1 and 2, 2026-12-20, branch `water/walk-water-1` (worktree from `origin/main` at `c1ad14270`). Draft 1
+DRAFT 1 with MENDS 1 to 3, 2026-12-20, branch `water/walk-water-1` (worktree from `origin/main` at `c1ad14270`). Draft 1
 (`50e78a2e1`, with the seen-before fact of `7095a5031`) was written by an agent of the CIRISHolon session at the research
 lead's choice of that day: the 1 km water cube's water computed by the walk itself, in place of the generic
 Navier-Stokes solver it runs today. One adversarial review by a reader who did not write it
@@ -9,8 +9,10 @@ mends, three notes. This text applies every one of them in one pass (section 16 
 research lead's ruling of 2026-12-20 on the read's class (3f). The reviewer's read of mend 1
 (`WATER_WALK1_MEND1_READ.md`, `ffc33ff19`) found every finding resolved and asked for two changes of wording and one note;
 mend 2 makes them (section 17), with line D2's bar taken from the arms' long-wave law at the team lead's decision,
-under the research lead's standing approval to draft and freeze. The freeze is the next step, by others. No code was
-written into the repository for it, no instrument exists, and no run was made on any kernel.
+under the research lead's standing approval to draft and freeze. The read of mend 2 (`WATER_WALK1_MEND2_READ.md`,
+`2de635917`) found those resolved and asked for one more: G3 over the `128^3` boxes line D2 reads; mend 3 makes it
+(section 18). The freeze is the next step, by others. No code was written into the repository for it, no instrument
+exists, and no run was made on any kernel.
 
 Every number in sections 3 and 5 was derived for this draft: moments and shares in exact rational arithmetic; rates,
 speeds and growths from the carrier's linear map in momentum, its eigenvalues by Hessenberg reduction and shifted QR,
@@ -35,8 +37,8 @@ WATER-WALK-2.
 ```
 task: WATER-WALK-1 (the water cube; not on GANTT.md's route to M4)
 experiment: water.walk1 (a lattice Boltzmann reading of the walk's frames on the cube's 64^3 grid)
-status: DRAFT 1 with MENDS 1 and 2 (the review's 14 findings and 3 notes, section 16; the read of mend 1, section 17),
-  not frozen
+status: DRAFT 1 with MENDS 1 to 3 (the review's 14 findings and 3 notes, section 16; the read of mend 1, section 17;
+  the read of mend 2, section 18), not frozen
 carrier: WW-B, the beat-step reading (section 4): the travel of the beat's three frames, then one read a beat by the
   site reader shared by the site's occupants, which keeps the site's mass and momentum and writes the rest
 arms: IND (the frames' places taken independently, read whole at the beat's end, keep 0); COH (the coherent beat, the
@@ -123,6 +125,8 @@ one walker's linear map (section 10): -1 reads what that map gives, and what a s
    point.
 9. **The read of mend 1** (`WATER_WALK1_MEND1_READ.md`, read whole): every finding resolved and every changed number
    reproduced; its verdict asked for line D2's bar and the DOI wording, with a note on CARRY's stability sample.
+10. **The read of mend 2** (`WATER_WALK1_MEND2_READ.md`, read whole): those three resolved and every number rechecked;
+    its verdict asked for G3 over the `128^3` boxes and the buffer size of section 8, with a note on the `k^10` bound.
 
 **The prior-art search, scoped** (M-SCREEN-SCOPE-UNSTATED): `PRIOR_ART.md` was searched for Frisch, Hasslacher,
 Pomeau, d'Humières, Lallemand, McNamara, Zanetti, Higuera, Jiménez, Qian, Succi, Benzi, Meyer, Madelung, Yepez, lattice
@@ -229,7 +233,10 @@ least squares at long waves only (box sizes 192 to 768, away from both staked wa
 and the departure is `0.0770070225 k^4 + 0.105616585 k^6`. Sound is alike in every direction at long waves on IND, with
 the lattice's `k^4` term, and not on COH. The law misses the departure at box size 96, which neither fit nor stake uses,
 by `2.37e-9` (IND) and `1.51e-10` (COH); carried toward `k = 2 pi/64` as `k^10` and toward `k = 2 pi/128` as `k^8`, that
-miss bounds the law's truncation at the staked wavevectors: IND `1.365e-7` and `2.37e-10`, COH `8.73e-9` and `1.52e-11`.
+miss is the truncation bound staked for the law: IND `1.365e-7` and `2.37e-10`, COH `8.73e-9` and `1.52e-11`. Carrying
+it as `k^10` toward the larger wavevector and as `k^8` toward the smaller is the conservative choice both ways: the
+misses scale as `k^8.4` (IND) and `k^8.2` (COH) between box sizes 96 and 64 and as `k^8.9` and `k^8.5` between 96 and
+128, so the bound is 1.9 and 2.0 times the miss at `2 pi/64` and 1.3 and 1.2 times at `2 pi/128`.
 
 At long waves IND has sound `sqrt(7)/2 = 1.322876` cells a beat, alike in every direction; shear viscosity along an axis
 `(51/16)/(7/4)/2 = 51/56 = 0.9107` cells squared a beat; along the face diagonal the slower polarisation has
@@ -355,8 +362,9 @@ by `a`, by compensated sums. Its eigenvalues (QR) give the rates and the sound. 
 `n = 1` and `n = 2` (wavevector `n (2 pi/64)` times the direction) on the box `64 x 1 x 1` (x), `1 x 64 x 1` (y),
 `1 x 1 x 64` (z), `64 x 64 x 1` (`(1,1,0)`), `1 x 64 x 64` (`(0,1,1)`), `64 x 1 x 64` (`(1,0,1)`) and `64^3`
 (`(1,1,1)`), each tied to `64^3` bit for bit by G6. Line D2 also reads its seven directions at the base wavevector
-`2 pi/128` (`n = 1, 2`) on boxes of 128 cells, from `128 x 1 x 1` to `128^3`, each tied to `128^3` by G6. Line E runs
-the `1 x 1 x 64` column for `2^15` beats. Lines A and B read on every run.
+`2 pi/128` (`n = 1, 2`) on boxes of 128 cells, from `128 x 1 x 1` to `128^3`, each tied to `128^3` by G6, and `128^3`
+to the three implementations by G3. Line E runs the `1 x 1 x 64` column for `2^15` beats. Lines A and B read on every
+run.
 
 **The margins, derived.** After one beat a site's `j` carries at most `3 gamma_512 rho` of rounding (`|c_i| <= 3`,
 occupations nonnegative, G4), so an entry of the measured `H` is off by at most `eps_H = 6 gamma_512/a = 3.4925e-10`
@@ -437,7 +445,7 @@ met or its plant is not convicted. Each plant is nonzero in the sector its gate 
 |---|---|---|---|
 | G1 places | the referee builds each frame from its five hops (section 4) and reads the fourteen places with shares `1/4`, `1/16`, `1/32`; the 343 IND shares (home `7/512`, sum 1, moments of 3c) and the coherent beat's 336 (home 0, `S = diag(327/256, 67/32, 5/4)`); EXACT, as rationals | frame 0's middle hop of one half-cell instead of two | the `c` displacement of frame 0's places |
 | G2 derivation | from section 4 alone, by an author who has not read section 3: the referee's momentum-space map of each arm, eigenvalues by QR, gives every derived value of section 5, the frame-step growth `1.026634` at `k = (2 pi 13/64, 0, 0)` and the condition numbers, within `1e-9` absolute | the face share `1/4` replaced by `3/16`, the corner share raised to keep the sum 1 | the second moment, and so the sound speed |
-| G3 bit for bit | the WebAssembly kernel, the Rust referee and the WGSL layout give identical bytes of the state on `64^3` after 16 beats from each staked start, on every arm; EXACT | (a) a fused multiply-add in the sum over places; (b) one site's places summed in reverse order | (a) and (b): the lowest bits of a site's sums |
+| G3 bit for bit | the WebAssembly kernel, the Rust referee and the WGSL layout give identical bytes of the state after 16 beats from each staked start: on `64^3` on every arm, and on `128^3` on IND and COH, the boxes of line D2's second wavevector; EXACT | (a) a fused multiply-add in the sum over places; (b) one site's places summed in reverse order; each on `64^3` and on `128^3`; (c) on `128^3`, the WGSL layout's site index taken modulo 64 along one axis, the `64^3` box's wrap | (a) and (b): the lowest bits of a site's sums; (c) the sites past 64 on that axis |
 | G4 regime | every occupation stays at or above zero in every staked run (`f_c/W_c >= 1 - 12 a/7 > 0.998` at `a = 2^-10` on IND), and the longest rounding chain of a site's beat is at most 512 deep | a start of amplitude `2^0` in `j_x` on IND, where the smallest `f_c/W_c` is `1 - 12/7 = -5/7` | the occupations' sign |
 | G5 control | D3Q19, one step a beat, keep 0: the shear rate per `k^2` at `k = (2 pi/64)(1, 0, 0)` equals `-ln((2 + cos k)/3)/k^2 = 0.1666666380`, both polarisations, within `2^-22` | D3Q19 with its edge share doubled and its rest share lowered to keep the sum 1 | the edge shares |
 | G6 reduced boxes | each reduced box's runs equal the `64^3` runs (for D2's second wavevector, the `128^3` runs) of the same starts bit for bit for 16 beats; EXACT | one site of a `64^3` start moved by one unit in the last place | that site's value |
@@ -469,9 +477,17 @@ laws the other lines keep.
   `engine/crates/holon-kernel-ref/src/water_walk_fourier.rs` (G1 and G2: places from the hops, the momentum-space map,
   QR).
 - **GPU layout**: WebGPU, `engine/kernel/wgsl/water_walk_main.wgsl`, binary64 emulated in u32 on the library of
-  `WGSL_RESULTS.md` (no float type in the shader), one invocation per site of the `64^3` grid, two buffers of the state
-  (8 MiB each for `(rho, j)`); bit for bit with the kernel (G3). The tier's first WebGPU kernel is serial; this one is
-  parallel by site.
+  `WGSL_RESULTS.md` (no float type in the shader), one invocation per site, two buffers of the state; bit for bit with
+  the kernel (G3). The tier's first WebGPU kernel is serial; this one is parallel by site.
+- **Memory.** `(rho, j)` is four binary64 numbers, 32 bytes a site (two u32 each on the GPU): a buffer of the state is
+  8 MiB on `64^3` and 64 MiB on `128^3`, the pair 16 MiB and 128 MiB. CARRY's ten numbers, 80 bytes a site, make 20 MiB a
+  buffer on `64^3` (G3). The kernel tier keeps the record's plan (`engine/kernel/src/00_memory.wat`): fixed pages of
+  65,536 bytes, no import, no growth, the size read by the gates before and after a run. The `128^3` pair takes
+  2,048 pages, and the header with the arm's place table (at most 343 places) one more: 2,049 pages, within WebAssembly's
+  65,536 (4 GiB) and under the 5,788 fixed pages of S1X's lane D-W, whose two buffers hold `127^3` sites each
+  (`engine/kernel/SPEC_S1X_AMEND9.md`, section 5). On WebGPU a 64 MiB buffer is within the default limits every adapter
+  meets (128 MiB a storage binding, 256 MiB a buffer), and the host (`engine/kernel/wgsl/host.mjs`) asks for the adapter's
+  own; one invocation a site on `128^3`, in workgroups of 64, is 32,768 workgroups, under the 65,535 a dimension allows.
 - **Gates and reads**: Node, `conformance/water_observatory/water_walk1/gates.mjs` and `read.mjs`; outputs as TSV with
   every number at 17 significant digits (M-FORMAT-FLOOR).
 - Device class: binary64 everywhere, emulated on the GPU, so the bytes do not depend on the device (M-DEVICE-CLASS).
@@ -677,7 +693,7 @@ in section 4, and its keep is the lumped product of three fresh overlaps. (iv) E
 QR with its condition number, and G2 recomputes it from section 4. (v) **Ruled by the research lead on 2026-12-20:
 reads stay in the record's class, keep 0 to 1, as `Read.lean` holds them; a read past the quarter turn is not admitted.**
 `51/56` is the forced reader's value and line V stakes it; the route to a lower and isotropic viscosity is
-WATER-WALK-2's (reading every `N` beats; what sets `N` and the viscosity). After mend 2: `Audit/prereview_check.py`
+WATER-WALK-2's (reading every `N` beats; what sets `N` and the viscosity). After mend 3: `Audit/prereview_check.py`
 and `Audit/prereg_audit.py`, then the freeze, committed alone.
 
 ## 16. Mend 1, finding by finding
@@ -709,6 +725,13 @@ and `Audit/prereg_audit.py`, then the freeze, committed alone.
 | N1 | line D2's ALIKE edge was IND's own derived value, so IND's ALIKE held by the edge's definition; the prose said `1` to `1.0001`, which was not the block's edge | line D2 staked on each arm's long-wave law, found by least squares at box sizes 192 to 768 away from both staked wavevectors and read at `k = 2 pi/64` and `k = 2 pi/128`: IND `1 + 0.525062878 k^4 + 2.15772569 k^6`, COH `sqrt(67/40) + 0.0770070225 k^4 + 0.105616585 k^6`; each cell the law's value with its truncation bound, each margin from rounding; the region edges written in the prose as in the block; COH's UNEVEN bar the same way (3e, 5, 6, the block) |
 | N2 | sections 2, 11 and 12 said each entry was checked against its DOI, and five carried none | sections 2, 11 and 12 now say each entry that has a DOI; Chapman and Cowling, Braginskii, Airy and Lamb cited by edition and page as read; Zhou (2004) has a Springer DOI, 10.1007/978-3-662-08276-8, now cited with its pages |
 | note | CARRY's stability figure came from a sample the stake did not give | 3e: CARRY's largest `|lambda|` over the same octant grid as IND and COH, 2,196 points `(pi/12)(i, j, k)` with the origin excluded, `0.89152` at `(pi/12)(1, 0, 0)`, and its limit at `k -> 0`; the random points dropped from IND's and COH's sentence, whose maxima are grid points |
+
+## 18. Mend 3, the read of mend 2
+
+| item | what was wrong | what changed, and where |
+|---|---|---|
+| M1 | line D2 reads on boxes up to `128^3`, and G3's three-way identity covered `64^3` only; section 8 gave the `64^3` buffer size | G3 now compares the three implementations on `128^3` (IND and COH) as well as `64^3`, its plants (a) and (b) on both and a plant (c), an index wrapped at 64, on `128^3` (section 6); section 5 says `128^3` is tied to the three by G3; section 8 gives 32 bytes a site, 8 MiB a buffer on `64^3` and 64 MiB on `128^3`, and checks them against the kernel tier's fixed pages (2,049 for the `128^3` pair and header, under the 5,788 of S1X's lane D-W) and WebGPU's default limits (128 MiB a storage binding) |
+| N3 | the truncation bound carries the miss at box size 96 as `k^10`, where the misses scale as about `k^8.4` | kept: one sentence in 3e says the `k^10` and `k^8` carries are the conservative choice, with each arm's measured exponents and the bound's excess (1.9 and 2.0 times the miss at `2 pi/64`, 1.3 and 1.2 at `2 pi/128`); the bound is named the staked truncation bound |
 
 ```prereview
 [
@@ -746,7 +769,7 @@ and `Audit/prereg_audit.py`, then the freeze, committed alone.
  {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "D": ["MET", "BETWEEN"]}, "branches": [{"id": "D-VOID", "when": {"gate": ["fail"]}}, {"id": "D-MET", "when": {"gate": ["pass"], "D": ["MET"]}}, {"id": "D-MISS", "when": {"gate": ["pass"], "D": ["BETWEEN"]}}]},
  {"kind": "branches", "first_match": true, "outcomes": {"gate": ["pass", "fail"], "D2I1": ["ALIKE", "UNEVEN", "BETWEEN"], "D2I2": ["ALIKE", "UNEVEN", "BETWEEN"], "D2C1": ["ALIKE", "UNEVEN", "BETWEEN"], "D2C2": ["ALIKE", "UNEVEN", "BETWEEN"]}, "branches": [{"id": "D2-VOID", "when": {"gate": ["fail"]}}, {"id": "D2-COST", "when": {"gate": ["pass"], "D2I1": ["ALIKE"], "D2I2": ["ALIKE"], "D2C1": ["UNEVEN"], "D2C2": ["UNEVEN"]}}, {"id": "D2-NOCOST", "when": {"gate": ["pass"], "D2I1": ["ALIKE"], "D2I2": ["ALIKE"], "D2C1": ["ALIKE"], "D2C2": ["ALIKE"]}}, {"id": "D2-OTHER-C", "when": {"gate": ["pass"], "D2I1": ["ALIKE"], "D2I2": ["ALIKE"]}}, {"id": "D2-OTHER-I", "when": {"gate": ["pass"]}}]},
  {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "E": ["MET", "BETWEEN"]}, "branches": [{"id": "E-VOID", "when": {"gate": ["fail"]}}, {"id": "E-MET", "when": {"gate": ["pass"], "E": ["MET"]}}, {"id": "E-MISS", "when": {"gate": ["pass"], "E": ["BETWEEN"]}}]},
- {"kind": "numbers", "cited": [{"value": "28.56", "source": "engine/crates/holon-render/tests/km_referees.rs"}, {"value": "0.0014 %", "source": "STANCE.md"}, {"value": "3.90625", "source": "engine/crates/holon-render/src/km_world.rs"}, {"value": "1,454", "source": "engine/kernel/WGSL_RESULTS.md"}, {"value": "33 %", "source": "conformance/mesh/FLUID0_RESULTS.md"}, {"value": "1480 m/s", "source": "textbook: water's speed of sound near 20 C, about 1480 m/s (Kinsler, Frey, Coppens and Sanders, Fundamentals of Acoustics)"}, {"value": "0.3065 %", "source": "derived: IND, the x shear rate per k^2 from n = 1 to n = 2 of 2 pi/64, section 3e"}, {"value": "0.31 %", "source": "derived: the same, rounded"}, {"value": "0.0848 %", "source": "derived: COH, the same, section 3e"}, {"value": "0.00026 %", "source": "derived: D3Q19, the same, from its closed form, section 3e"}, {"value": "32.8 %", "source": "derived: CARRY, the same, section 3e"}, {"value": "0.32 %", "source": "derived: 9.81 m/s^2 times (0.013966 s)^2 over 15.625 m against 2^-13, section 3f"}, {"value": "0.3 %", "source": "derived: draft 1's rounding of the same, corrected in mend 1"}, {"value": "119 %", "source": "derived: exp(0.043 times 32 over 7/4), the density rise over the depth at g = 0.043, section 3f"}]},
+ {"kind": "numbers", "cited": [{"value": "28.56", "source": "engine/crates/holon-render/tests/km_referees.rs"}, {"value": "0.0014 %", "source": "STANCE.md"}, {"value": "3.90625", "source": "engine/crates/holon-render/src/km_world.rs"}, {"value": "1,454", "source": "engine/kernel/WGSL_RESULTS.md"}, {"value": "33 %", "source": "conformance/mesh/FLUID0_RESULTS.md"}, {"value": "1480 m/s", "source": "textbook: water's speed of sound near 20 C, about 1480 m/s (Kinsler, Frey, Coppens and Sanders, Fundamentals of Acoustics)"}, {"value": "0.3065 %", "source": "derived: IND, the x shear rate per k^2 from n = 1 to n = 2 of 2 pi/64, section 3e"}, {"value": "0.31 %", "source": "derived: the same, rounded"}, {"value": "0.0848 %", "source": "derived: COH, the same, section 3e"}, {"value": "0.00026 %", "source": "derived: D3Q19, the same, from its closed form, section 3e"}, {"value": "32.8 %", "source": "derived: CARRY, the same, section 3e"}, {"value": "0.32 %", "source": "derived: 9.81 m/s^2 times (0.013966 s)^2 over 15.625 m against 2^-13, section 3f"}, {"value": "0.3 %", "source": "derived: draft 1's rounding of the same, corrected in mend 1"}, {"value": "119 %", "source": "derived: exp(0.043 times 32 over 7/4), the density rise over the depth at g = 0.043, section 3f"}, {"value": "5,788", "find": "(memory (export \"memory\") 5788 5788)", "source": "engine/kernel/src_dw/00_memory.wat"}, {"value": "65,536", "source": "engine/kernel/src/00_memory.wat"}, {"value": "2,049", "source": "derived: 2 x 128^3 sites x 32 bytes over 65,536 bytes a page, plus one page, section 8"}]},
  {"kind": "new_files", "paths": ["engine/kernel/src/w0_waterwalk.wat", "engine/crates/holon-kernel-ref/src/water_walk.rs", "engine/crates/holon-kernel-ref/src/water_walk_fourier.rs", "engine/kernel/wgsl/water_walk_main.wgsl", "conformance/water_observatory/water_walk1/gates.mjs", "conformance/water_observatory/water_walk1/read.mjs"]}
 ]
 ```

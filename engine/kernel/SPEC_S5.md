@@ -540,3 +540,31 @@ entries stay in their lists). Only the rows that change are given; every other r
 
 Owed, shown to the research lead before it is written: `SCAFFOLD.md` §15.4's table carrying these
 lists. `plants5.mjs` carries them in a commit of its own.
+
+## Amendment 4, the research lead's ruling on the slab's walls (2026-12-21)
+
+The walls are S5a's own: the two harmonic springs in z that hold the 144-molecule slab
+(`K_WALL` 40, faces at −10.815491 and 12.0 Å), part of the record's model in `tip3p.rs`. They are
+not the 1 km cube's. The research lead ruled that the stake accommodates its target, the record.
+
+What was already seen when this was written (`S5_RESULTS.md`, the independent check): the
+record's own code, WaterMd under release, is past a wall at 8,044 of 23,503 force passes
+(`quench` 7,328 of 19,001, first after step 347; NVE 351 of 2,501, first after step 838; bath
+365 of 2,001); the kernel's runs give the same counts. M0 (a) reprints the record byte for byte,
+so the record did not change; the premise "the wall energy is 0.0 at every force pass"
+(`SCAFFOLD.md:514`, M0 (e)) and "the slab never presses a wall" (§9) were the stake's, and false
+for the record.
+
+1. **M0 (e)** reads: the neighbour list is complete at every force pass of the slab scripts. The
+   wall energy is read, not required to vanish: M0 (e) prints the count of force passes past a
+   wall in each script, and the kernel's wall energy is held to the referee's bits by M1 and by
+   M11's rows. Branch (d) no longer fires on the wall clause.
+2. **M4's momentum residual** is the change in total momentum less the walls' impulse,
+   `ACCEL·dt·Σ` of the wall forces over the steps, per axis, at most `mom_bound5`. On release
+   WaterMd this reads 1.187e-8 (z), −9.49e-9 (x), 1.51e-10 (y) amu Å/ps against a bound of
+   2.316137e-5; the walls' impulse in z is −1.815566e3, the whole of the change.
+3. §9's sentence "the slab never presses a wall" is withdrawn.
+
+Branch (b) (M0 (c) red under debug only, CONST5 already holding release's bits) is the stake's
+first match and stands; its amendment, the check's five fixes and the rulings on plants `:553`,
+`:554` and the five plants red outside their lists are owed before `pins5.json`.
